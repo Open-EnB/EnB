@@ -1460,6 +1460,16 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   C2555 in every stand-in subclass that redeclares placeholders: grep descendants first
   (`.work/gc/derived.py`). `tools/re/slotrename.py` renames a slot and its uses across the classes; a use it cannot
   type stays marked UNRESOLVED (finish by hand); mind CRLF files.
+* **slotrename's misses and thunk-order rename pitfalls (run 2026-11-28, R5 / R6):** it also misses calls through
+  template members (`UIInvStripOfClass<T>`), StarbaseInterface members, file-local stub classes and typed locals
+  (`CurrentView->Unknown_14`): only the compiler finds them, and a compile error shows as hundreds of lost pairs in
+  many files, with only the first 50 errors in `compile_errors` of docs/data/imports/app/library.json: read that
+  field first. Renaming an empty inline virtual loses its 1-byte stub pair unless a `symbols_named.json` `replaces`
+  row goes in with the rename (`symbols.py --apply-named` before the verify); a not-exact function's new name also
+  needs a `replaces` row, or sigaudit reads symbols.json's old one. Flipping a virtual to protected breaks
+  free-function callers (a friend line on the same declaration keeps lines and bytes). A tag script must work on the
+  lines that held the old name, not match the new name over whole files (it tags other classes' Hide / Shutdown).
+  A friend we added ourselves is no exception to D290 (b)'s access check.
 * **Client-style virtual calls on members:** a call through the object's own class (reference included) is
   devirtualised; cast to the base class reference (`((DeltaClass &)EndTime)`, `((VectorClass<T>
   &)Entries).Clear()`).
