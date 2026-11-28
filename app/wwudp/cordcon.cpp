@@ -698,9 +698,9 @@ int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value);
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields
 // read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
-// NOT EXACT (0.73, explain.py: shape, 20 masked rows): the client's ntohs / ntohl arguments go through
-// eax (the counter at +3, the CRC at +5, the first loop's seq), ours ecx / edx, and it keeps the channel in
-// ebp over the channel-adding loop where we reload it; attempts.py show 0x8514D0.
+// NOT EXACT (0.96, explain.py: register-only, 13 masked rows): the client's ntohs / ntohl arguments go
+// through eax (the counter at +3, the CRC at +5), ours ecx / edx, and it keeps the channel in ebp and the
+// flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
 bool CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
