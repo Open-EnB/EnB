@@ -276,7 +276,7 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 
 					FAIL_IF(!new_render) return;
 					new_render->Unknown_6A72E0(ability, true);
-					new_render->Unknown_40(slot);
+					new_render->Set_Slot(slot);
 					ShortcutUI->Save_Current();
 				}
 			}

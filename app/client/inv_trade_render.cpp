@@ -63,9 +63,9 @@ InvTradeRenderClass::~InvTradeRenderClass()
 
 // NOT EXACT: 0x68FE10, 26 rows: register and block order (the item's name arm sits after the function's last jump in the client)
 // 0x68FE10
-void InvTradeRenderClass::Unknown_2C(bool force)
+void InvTradeRenderClass::Update_Render(bool force)
 {
-	InventoryRenderClass::Unknown_2C(force);
+	InventoryRenderClass::Update_Render(force);
 	int slot = Unknown20;
 	bool hidden = true;	// NAME 1 [hidden, data, cost, stack, slots, owned, name, item]: neutral
 	if (slot != -1) {

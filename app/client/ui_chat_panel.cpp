@@ -2421,7 +2421,7 @@ void ChatPanelInterface::Unknown_56C180(int window)
 
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(icon_name, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 	FAIL_IF(!texture) return;
-	UnknownA4[3]->Unknown_90(texture.Peek());
+	UnknownA4[3]->Set_Texture(texture.Peek());
 }
 
 // 0x56C6A0

@@ -113,11 +113,11 @@ InventoryRenderClass::~InventoryRenderClass()
 
 
 // 0x68C2D0
-bool InventoryRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
+bool InventoryRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 {
 	CannotUseIndicator = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("item_noskill"));
 	G_ASSERT(CannotUseIndicator);
-	return(SlotDataRenderClass::Unknown_08(sd, robj));
+	return(SlotDataRenderClass::Init(sd, robj));
 }
 
 // 0x68C3E0
@@ -177,7 +177,7 @@ void Unknown68C5A0Class::Unknown_04(ClientItemPropertySpecialClass *property)
 
 // NOT EXACT: 0x68C6B0, masked residue 8 (was 27): Get_Roman_Numeral and 0x68EAE0 out of line as the client's through the two layers and one dead read (D272); left: the client releases inv_data through lea ecx,[eax+0x18] and loads level after the release
 // 0x68C6B0
-void InventoryRenderClass::Unknown_2C(bool force)
+void InventoryRenderClass::Update_Render(bool force)
 {
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *space_client = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 2 [space_client]: its slot
@@ -226,7 +226,7 @@ void InventoryRenderClass::Unknown_2C(bool force)
 
 	}
 done:
-	SlotDataRenderClass::Unknown_2C(force);
+	SlotDataRenderClass::Update_Render(force);
 }
 
 // 0x68CBA0
@@ -425,20 +425,20 @@ void InvItemRenderClass::Unknown_50(int count)
 }
 
 // 0x68D950
-void InvItemRenderClass::Unknown_40(int slot)
+void InvItemRenderClass::Set_Slot(int slot)
 {
 	Unknown5C = Peek_Inv_Data()->Unknown_688830()->Get_Item_Template_ID(slot);
-	SlotDataRenderClass::Unknown_40(slot);
+	SlotDataRenderClass::Set_Slot(slot);
 }
 
 // 0x68D9E0
-void InvItemRenderClass::Unknown_2C(bool force)
+void InvItemRenderClass::Update_Render(bool force)
 {
 	if (Unknown5C != -1) {
 		if (Unknown_68DA20(force)) {
 			force = true;
 		}
-		InventoryRenderClass::Unknown_2C(force);
+		InventoryRenderClass::Update_Render(force);
 	}
 }
 
@@ -460,7 +460,7 @@ bool InvItemRenderClass::Unknown_68DA20(bool force)
 			}
 		}
 		if (Unknown58 != old_count || new_slot != old_slot) {
-			SlotDataRenderClass::Unknown_40(new_slot);
+			SlotDataRenderClass::Set_Slot(new_slot);
 			return(true);
 		}
 	}
@@ -479,9 +479,9 @@ Unknown68DC20Class::Unknown68DC20Class() :
 }
 
 // 0x68DCC0
-bool Unknown68DC20Class::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
+bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 {
-	if (!InventoryRenderClass::Unknown_08(sd, robj)) {
+	if (!InventoryRenderClass::Init(sd, robj)) {
 		return(false);
 	}
 
@@ -630,7 +630,7 @@ Unknown68DC20Class::~Unknown68DC20Class()
 
 // NOT EXACT: 0x68E360, masked residue 15 rows: register only: ours evaluates the two sound ternaries into eax for one merged call, the client pushes the literals in each branch
 // 0x68E360
-void Unknown68DC20Class::Unknown_2C(bool force)
+void Unknown68DC20Class::Update_Render(bool force)
 {
 	static Unknown68E360Class _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
 	DurationClass previous = Unknown78;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, on, wrong, sound]: neutral
@@ -640,7 +640,7 @@ void Unknown68DC20Class::Unknown_2C(bool force)
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	InventoryRenderClass::Unknown_2C(force);
+	InventoryRenderClass::Update_Render(force);
 	int slot = Unknown20;
 	if (slot == -1) {
 		if (force) {

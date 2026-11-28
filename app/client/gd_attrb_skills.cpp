@@ -424,7 +424,7 @@ void AttributeSkillsGadget::Unknown_664890(bool on)
 		texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("co0101.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	}
 	if (texture) {
-		Unknown_90(texture.Peek());
+		Set_Texture(texture.Peek());
 	}
 }
 

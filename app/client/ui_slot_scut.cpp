@@ -254,7 +254,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_0C(int slot)
 
 
 	FAIL_IF(!slot_render) return(NULL);
-	slot_render->Unknown_40(slot);
+	slot_render->Set_Slot(slot);
 	LayerClass layer((SceneClass *)view->Unknown_50(), (CameraClass *)view->Unknown_54());
 	return(new SlotDataShortcutGadget((SlotDataIFaceClass *)SlotIFace, slot_render.Peek(), &layer));
 }

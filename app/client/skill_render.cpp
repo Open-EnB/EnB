@@ -103,9 +103,9 @@ SkillRenderClass::~SkillRenderClass()
 
 
 // 0x6A6250
-bool SkillRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
+bool SkillRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 {
-	if (!SlotDataRenderClass::Unknown_08(sd, robj)) {
+	if (!SlotDataRenderClass::Init(sd, robj)) {
 		return(false);
 	}
 	ValidityIndicator = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("item_dark"));
@@ -136,7 +136,7 @@ bool SkillRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
 
 
 // 0x6A6550
-void SkillRenderClass::Unknown_2C(bool force)
+void SkillRenderClass::Update_Render(bool force)
 {
 	SkillDataClass *skills = Peek_Skill_Data();
 	FAIL_IF(!skills) return;
@@ -145,7 +145,7 @@ void SkillRenderClass::Unknown_2C(bool force)
 	if (slot != -1 && skills->Unknown_6A5470(slot)) {
 		force = true;
 	}
-	SlotDataRenderClass::Unknown_2C(force);
+	SlotDataRenderClass::Update_Render(force);
 
 	if (Unknown38 == 0 || Unknown38 == 1) {
 		int active = skills->Get_Skill_Powerup_Ability_Number();
@@ -299,7 +299,7 @@ const char *SkillRenderClass::Unknown_10(const char *serial_string)
 
 	FAIL_IF(string.empty()) return(0);
 	Unknown_6A72E0(SkillAbilityNamesDatabase::Unknown_815260(string), false);
-	Unknown_40(slot);
+	Set_Slot(slot);
 	return(state);
 }
 
@@ -346,7 +346,7 @@ void SkillRenderClass::Unknown_44(SlotDataRenderClass *render)
 
 
 // 0x6A7020
-void SkillRenderClass::Unknown_40(int slot)
+void SkillRenderClass::Set_Slot(int slot)
 {
 	if (slot == -1) {
 		Unknown34 = -1;
@@ -365,7 +365,7 @@ void SkillRenderClass::Unknown_40(int slot)
 			}
 		}
 	}
-	SlotDataRenderClass::Unknown_40(slot);
+	SlotDataRenderClass::Set_Slot(slot);
 }
 
 
@@ -419,7 +419,7 @@ const char *SkillRenderClass::Unknown_4C() { return(0); }
 void SkillRenderClass::Unknown_6A72E0(int ability, bool update)
 {
 	Unknown34 = ability;
-	if (update) Unknown_2C(true);
+	if (update) Update_Render(true);
 }
 
 

@@ -96,7 +96,7 @@ SlotDataGadget::~SlotDataGadget()
 void SlotDataGadget::Set_Slot(int slot)
 {
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_40(slot);
+	SlotRender->Set_Slot(slot);
 	if (slot == -1) {
 		Set_Tooltip(this, "GD_SLOT_DATA", "NORMAL_SLOT", "Unused Slot");
 	} else {
@@ -237,7 +237,7 @@ void SlotDataGadget::Unknown_670C90(bool on)
 void SlotDataGadget::Unknown_A8(bool arg)
 {
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_2C(arg);
+	SlotRender->Update_Render(arg);
 }
 
 
@@ -260,7 +260,7 @@ RenderObjClass *SlotDataGadget::Unknown_24(Vector3 *position, float *frame, bool
 
 
 
-void SlotDataGadget::Unknown_90(class TextureClass *texture)
+void SlotDataGadget::Set_Texture(class TextureClass *texture)
 {
 	G_ASSERT(false);
 }

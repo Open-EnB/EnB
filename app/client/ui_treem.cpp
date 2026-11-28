@@ -296,15 +296,15 @@ bool UITreeMClass::Refresh()
 				line->PlusMinus->Enable(true);
 				line->Desc->Enable(true);
 				if (item->Flags & 2) {
-					line->PlusMinus->Unknown_90(MinusTexture);
+					line->PlusMinus->Set_Texture(MinusTexture);
 				} else {
-					line->PlusMinus->Unknown_90(PlusTexture);
+					line->PlusMinus->Set_Texture(PlusTexture);
 				}
 			} else {
 				if (item->Level != 0) {
 					line->PlusMinus->Enable(false);
 				} else {
-					line->PlusMinus->Unknown_90(NoneTexture);
+					line->PlusMinus->Set_Texture(NoneTexture);
 					line->PlusMinus->Enable(true);
 				}
 				line->Desc->Enable(true);

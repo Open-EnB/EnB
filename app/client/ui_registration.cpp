@@ -902,7 +902,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	button.Selected = false;
 	button.InFrame = in_frame;
 	if (group != 0) {
-		gadget->Unknown_90(Unknown1B8.Peek());
+		gadget->Set_Texture(Unknown1B8.Peek());
 	}
 	UnknownE8.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
@@ -969,7 +969,7 @@ void RegistrationInterface::Unknown_5F3110()
 void RegistrationInterface::Unknown_5F3250(int id)
 {
 	Unknown_5F3470(UnknownE8[id].Group);
-	UnknownE8[id].Gadget->Unknown_90(Unknown1B4.Peek());
+	UnknownE8[id].Gadget->Set_Texture(Unknown1B4.Peek());
 	UnknownE8[id].Selected = true;
 }
 
@@ -999,7 +999,7 @@ void RegistrationInterface::Unknown_5F3470(unsigned short group)
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
 		if ((*button).second.Group == group) {
-			(*button).second.Gadget->Unknown_90(Unknown1B8.Peek());
+			(*button).second.Gadget->Set_Texture(Unknown1B8.Peek());
 			(*button).second.Selected = false;
 		}
 		button++;

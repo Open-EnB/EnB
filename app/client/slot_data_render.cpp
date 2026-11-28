@@ -47,7 +47,7 @@ SlotDataRenderClass::SlotDataRenderClass() :
 }
 
 // 0x6A7C00
-bool SlotDataRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
+bool SlotDataRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 {
 	REF_PTR_SET(SlotData, sd);
 
@@ -196,7 +196,7 @@ const char *SlotDataRenderClass::Unknown_10(const char *state)
 	FAIL_IF(!state) return(0);
 	std::string string;
 	state = Unknown_6A9660(state, string);
-	Unknown_40(atoi(string.c_str()));
+	Set_Slot(atoi(string.c_str()));
 	return(state);
 }
 // 0x6A8610
@@ -206,10 +206,10 @@ const char *SlotDataRenderClass::Unknown_28(std::string *string)
 	return(0);
 }
 // 0x6A8730
-void SlotDataRenderClass::Unknown_40(int slot)
+void SlotDataRenderClass::Set_Slot(int slot)
 {
 	Unknown20 = slot;
-	Unknown_2C(true);
+	Update_Render(true);
 }
 
 // 0x6A8760
@@ -217,11 +217,11 @@ void SlotDataRenderClass::Unknown_44(SlotDataRenderClass *render)
 {
 
 	FAIL_IF(!render) return;
-	Unknown_40(render->Unknown20);
+	Set_Slot(render->Unknown20);
 }
 
 // 0x6A87A0
-void SlotDataRenderClass::Unknown_2C(bool force)
+void SlotDataRenderClass::Update_Render(bool force)
 {
 	if (!force) return;
 
@@ -314,7 +314,7 @@ void SlotDataRenderClass::Add_To_Scene(SceneClass *scene)
 	G_ASSERT(!robj->Peek_Scene());
 	robj->Add(scene);
 	AddedToScene = true;
-	Unknown_2C(true);
+	Update_Render(true);
 }
 // 0x6A8C40
 void SlotDataRenderClass::Unknown_6A8C40()
@@ -507,7 +507,7 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, Ren
 
 	FAIL_IF(!render) return(0);
 
-	if (!render->Unknown_08(iface->Get_Data(), robj)) {
+	if (!render->Init(iface->Get_Data(), robj)) {
 		render->Release_Ref();
 		render = NULL;
 	}
