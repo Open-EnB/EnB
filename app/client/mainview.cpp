@@ -1387,7 +1387,7 @@ void MainViewClass::Unknown_510D40(Vector3 &arg)
 
 
 
-
+template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
 
 
 
@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// NOT EXACT: masked residue 29, the client's call string (all five finds through Unknown_Find_Set_Field, Find_Field out of line as the client's 0x514B60 / 0x514BD0: its `t && t->Unknown70` tests; Get_Game_ID and DeltaString::Get with seven dead ChatPanel.Peek() reads at the end (D272) cut the string constructors' and the first operator='s assigns as the client); left: the set's extra != 0 test, one AuxDataName slot too many (frame 0x13C / 0x108); attempts.csv 0x512400
+// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no Unknown70 != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1418,8 +1418,8 @@ void MainViewClass::Unknown_512400()
 	AuxDataName target_name("TargetGameID");
 	DeltaTemplateClass<int> *target = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, target_name);
 	if (!target) return;
-	AuxDataName set_name("TargetGameID");
-	DeltaTemplateClass<int> *set = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
+	{AuxDataName set_name("TargetGameID");
+	DeltaTemplateClass<int> *set = Unknown_Find_Field_Layer<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, set_name);
 	if (set && set->Unknown70 > 1 && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
@@ -1427,14 +1427,14 @@ void MainViewClass::Unknown_512400()
 		} else {
 			G_ASSERT(targeting);
 		}
-	}
+	}}
 	if (current_id == (unsigned)target->Value) return;
-	AuxDataName threat_name("TargetThreat");
-	DeltaString *threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);
-	AuxDataName sound_name("TargetThreatSound");
-	DeltaString *threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);
-	AuxDataName level_name("TargetThreatLevel");
-	DeltaTemplateClass<int> *threat_mob_level = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, level_name);
+	DeltaString *threat_data_assessment; {AuxDataName threat_name("TargetThreat");
+	threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);}
+	DeltaString *threat_data_sound; {AuxDataName sound_name("TargetThreatSound");
+	threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);}
+	DeltaTemplateClass<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");
+	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplateClass<int> >((DeltaContainer *)avatar->AuxData, level_name);}
 
 
 
@@ -1450,11 +1450,11 @@ void MainViewClass::Unknown_512400()
 	if (threat_data_assessment) assessment = threat_data_assessment->Get();
 	if (threat_data_sound) sound = threat_data_sound->Get();
 	if (threat_mob_level) level = threat_mob_level->Value;
-	ClientObjectClass *co = Client->Find_Object(target->Value);
+	ClientObjectClass *co = client->Find_Object(target->Value);
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
 		if (Radar) Radar->Unknown_7BD6E0(NULL);
-		if (Cpit) Cpit->Scan->Unknown_60E540(NULL, assessment, sound, -1);
+		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
 		return;
 	}
 	if (co != Unknown_5C() && client->ChatPanel.Peek()) {
@@ -1465,7 +1465,7 @@ void MainViewClass::Unknown_512400()
 		}
 	}
 	if (Radar) Radar->Unknown_7BD6E0(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
 }
 
 
