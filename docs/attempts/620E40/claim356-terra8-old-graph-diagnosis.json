@@ -1,0 +1,14 @@
+{
+  "checked": 122,
+  "changes": [],
+  "diagnostic_explicit_renames": [
+    {
+      "before": "_$E277",
+      "after": "_$E283",
+      "address": [
+        "0x62A6F0"
+      ]
+    }
+  ],
+  "qualification": "DIAGNOSTIC ONLY. Explicit generated-name mapping establishes the source of the raw symbol-set failure; it does not waive that failure or qualify a source change."
+}

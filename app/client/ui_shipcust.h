@@ -22,11 +22,12 @@ class FlashingGadgetEvent;
 class ShipPIPClass;
 class UIAvatrPullClass;
 
-// The window's ship: its description with the models built from it (0x184 bytes; constructor 0x620D20, copy
-// constructor 0x620E40, destructor 0x6210A0, all out of line in this file)
+// The window's ship: its description with the models built from it (0x184 bytes; default constructor 0x620D20,
+// constructor from a description and two services 0x620E40, destructor 0x6210A0, all out of line in this file)
 class Unknown620D20Class	// NAME 1: neutral (D10)
 {
 public:
+	Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager);	// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral
 	Unknown620D20Class();								// 0x620D20
 	~Unknown620D20Class();								// 0x6210A0 (0x621E20, then the five models released)
 

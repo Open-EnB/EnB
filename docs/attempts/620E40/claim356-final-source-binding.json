@@ -1,0 +1,15 @@
+{
+  "source_sha256": {
+    "app/client/ui_shipcust.cpp": "e70f22ac453e2088395defd84d386315fd28cb09860e9ba8ae7580c8e6c98a5d",
+    "app/client/ui_shipcust.h": "415e87bec920ecf85d90bff54fda6502260549c31247e975bead2b1db740264d",
+    "app/shared/shipcust_desc.h": "7031726c7f2eaf645f124ecc9d114c07ac63c34695f9cae7aacbdda3fb1c6041"
+  },
+  "full_consumer_candidate_sha256": {
+    "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+    "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+    "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+  },
+  "cpp_tokens_unchanged": true,
+  "assertion_and_logging_lines_unchanged": true,
+  "comparison": "integrate_candidate.py verifies comment/whitespace-only final formatting against the full1049-consumer source and preserves all assertion/report lines. Fresh root_final objects bind the final source; actual committed gate and cache-object audits follow separately."
+}

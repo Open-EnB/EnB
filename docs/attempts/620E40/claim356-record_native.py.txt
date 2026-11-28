@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,sys
+W=Path(__file__).resolve().parent;R=W.parent.parent;sys.path.insert(0,str(R/'tools/vc6'));import ledger
+delta=json.loads((W/'ordinary-array-after/deltas.json').read_text());graphs=json.loads((W/'approved-array-graphs/summary.json').read_text());assert not delta['pairs']['lost'] and not graphs['changes']
+assert graphs['approved_function_identities']==json.loads((W/'approved-identities.json').read_text())
+rows=[r for r in json.loads((W/'ordinary-array-after/app-matches.json').read_text()) if r['object']=='ui_shipcust.obj'];exact=[r for r in rows if r['status']=='exact']
+state=ledger.load();f=state['app']['files']['ui_shipcust'];old=set(f['in_tree']);f['in_tree']=sorted({r['addresses'][0] for r in exact});assert old<=set(f['in_tree']) and set(f['in_tree'])-old=={'0x620E40','0x621050'}
+f['ambiguous']=sorted({r['addresses'][0] for r in rows if r['status']=='multiple' and r.get('identical')})
+for field,flag in [('tiebreak','caller_tiebreak'),('shared','shared'),('shared_callers','shared_callers'),('short_known','short_known')]:
+ values=sorted({r['addresses'][0] for r in exact if r.get(flag)});f.pop(field,None)
+ if values:f[field]=values
+ledger.save_state(state)
+ledger.describe('app','client/ui_shipcust.cpp',"ShipCustomizeInterface, character-creation ship customization (client __FILE__0xB89DEC,0x620D20-0x62A7C0). Reconstructed preview constructor0x620E40,416bytes,12references and5EHstates, copies description then builds independent models; input reference type inferred (no callers). Supporting621050 copy helper already exact elsewhere. Native VC6 SP4 full1049-unit +2file/address pairs,0lost; complete target/initializer and old43044graph proof in docs/attempts/620E40/claim356-proof.json. Other preexisting functional NOT EXACT methods remain.")
+ledger.describe('app','client/ui_shipcust.h','Inferred declarations/layout for the ship customization window and its preview. Add the three-argument preview constructor0x620E40 (description or owner-at-offset0 input cannot be distinguished without callers); class/parameter spelling remains provisional, with NAME tags. Full source/consumer proof in docs/attempts/620E40/claim356-proof.json.')
+ledger.describe('app','shared/shipcust_desc.h','Ship description and part/settings layouts from retail visitors and consumers. Ship_Name is ordinary26-byte character storage, cleared through its first character; implicit copy at0x620E40 copies it once. Earlier inferred bool/char anonymous union caused a redundant VC6 byte copy. Preserve established byte-loop assignment. Full1049-unit consumer and body/reference/EH proof in docs/attempts/620E40/claim356-proof.json.')
+print('Native ui_shipcust rows recorded with official ledger serializer; source/header descriptions updated.')

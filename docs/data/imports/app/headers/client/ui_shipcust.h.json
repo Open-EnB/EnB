@@ -1,4 +1,4 @@
 {
  "copy": "reconstructed",
- "description": "ShipCustomizeInterface's declaration (ui_shipcust.cpp's window, the client's RTTI; a provisional header name, NAME 1)"
+ "description": "Inferred declarations/layout for the ship customization window and its preview. Add the three-argument preview constructor0x620E40 (description or owner-at-offset0 input cannot be distinguished without callers); class/parameter spelling remains provisional, with NAME tags. Full source/consumer proof in docs/attempts/620E40/claim356-proof.json."
 }

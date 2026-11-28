@@ -1,0 +1,1389 @@
+{
+  "replay_roundtrip_pass": true,
+  "compiled_inputs": [
+    {
+      "run": "terra2",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 420,
+          "raw_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "masked_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111018",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 170,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 190,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 234,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 291,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 298,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 393,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 410,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 118,
+            "client": 116,
+            "residue": 36,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                420,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          },
+          "exact": false,
+          "diagnostic_similarity": "similarity 0.59"
+        }
+      }
+    },
+    {
+      "run": "terra4",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "58b72652fcf010f40828c3bbff0ef43fdc30c5c8e13273cd626c00659062a040",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 422,
+          "raw_sha256": "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0",
+          "masked_sha256": "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111019",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 170,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 190,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 234,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 291,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 298,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 395,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 412,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 120,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                422,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          },
+          "exact": false,
+          "diagnostic_similarity": "similarity 0.59"
+        }
+      }
+    },
+    {
+      "run": "terra5",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "24b47a5d795aa4e3beec90a7bc9ebd44b7a8e2cdbee0175c5ac765096673628a",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 422,
+          "raw_sha256": "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2",
+          "masked_sha256": "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111018",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 170,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 190,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 234,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 291,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 298,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 395,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 412,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 119,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 26,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                422,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          },
+          "exact": false,
+          "diagnostic_similarity": "similarity 0.59"
+        }
+      }
+    },
+    {
+      "run": "terra6",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "5ae919e223404965ce28b345a546f87b4fc6aac5e6703823833f249b628f9619",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 420,
+          "raw_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "masked_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L120652",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 170,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 190,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 234,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 291,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 298,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 393,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 410,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            324,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 118,
+            "client": 116,
+            "residue": 36,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                420,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          },
+          "exact": false,
+          "diagnostic_similarity": "similarity 0.59"
+        }
+      }
+    },
+    {
+      "run": "terra7",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+        "app/shared/shipcust_desc.h": "c188dac2f577b222ad640ab3d9b65adf823ecea60decb39348a367f9209dcebd"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 424,
+          "raw_sha256": "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf",
+          "masked_sha256": "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111018",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 174,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 194,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 238,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 295,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 302,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 397,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 414,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 120,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                424,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov ecx, dword ptr [ebp + 0x30]`, client `mov ecx, dword ptr [ebp + 0x34]`"
+          },
+          "exact": false,
+          "diagnostic_similarity": "similarity 0.59"
+        }
+      }
+    },
+    {
+      "run": "terra8",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+        "app/shared/shipcust_desc.h": "684d7604a9ddd071f96e03a07ba9bf305136e000c525057945763a5a09003a7d"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111010",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 166,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 186,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 230,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 287,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 294,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 389,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 406,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          },
+          "exact": true,
+          "diagnostic_similarity": "similarity 0.89"
+        }
+      }
+    },
+    {
+      "run": "array01",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+        "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+      },
+      "target": null
+    },
+    {
+      "run": "array01b",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+        "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111009",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 166,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 186,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 230,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 287,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 294,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 389,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 406,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          },
+          "exact": true,
+          "diagnostic_similarity": "similarity 0.89"
+        }
+      }
+    },
+    {
+      "run": "array02",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+        "app/client/ui_shipcust.h": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+        "app/shared/shipcust_desc.h": "557f75483cb53f5fcd0905263e1f849fc06fd8ce4ded4bb67a350b9e7985ea37"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111014",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 166,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 186,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 230,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 287,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 294,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 389,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 406,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          },
+          "exact": true,
+          "diagnostic_similarity": "similarity 0.89"
+        }
+      }
+    },
+    {
+      "run": "solowner01",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "862023a3da6d0f77c5c39e82c219ededa2880c44cf3e280da20bf4371bc91e39",
+        "app/client/ui_shipcust.h": "b2b1d6d99643a664c373f223adc30f004d7ee84875b03b2fec051c7c0694b1a4",
+        "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+      },
+      "target": {
+        "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+          "symbol": "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "address": "0x620E40",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "relocations": [
+            {
+              "offset": 3,
+              "width": 4,
+              "kind": 6,
+              "symbol": "$L111009",
+              "addend": "00000000"
+            },
+            {
+              "offset": 9,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 17,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            },
+            {
+              "offset": 34,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7Unknown_PacketDataClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 41,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 166,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7DeltaInterfaceClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 186,
+              "width": 4,
+              "kind": 20,
+              "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 230,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustPartClass@@6B@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 287,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 294,
+              "width": 4,
+              "kind": 6,
+              "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+              "addend": "00000000"
+            },
+            {
+              "offset": 389,
+              "width": 4,
+              "kind": 20,
+              "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+              "addend": "00000000"
+            },
+            {
+              "offset": 406,
+              "width": 4,
+              "kind": 6,
+              "symbol": "__except_list",
+              "addend": "00000000"
+            }
+          ],
+          "unwind": [
+            3,
+            22,
+            [
+              [
+                0,
+                14
+              ],
+              [
+                14,
+                28
+              ],
+              [
+                28,
+                42
+              ],
+              [
+                42,
+                56
+              ],
+              [
+                56,
+                70
+              ]
+            ]
+          ],
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          },
+          "exact": true,
+          "diagnostic_similarity": "similarity 0.89"
+        }
+      },
+      "emitted_ctor_symbols": [
+        "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+        "??0Unknown620D20Class@@QAE@XZ"
+      ],
+      "emitted_settings_copy_symbols": [
+        "??0ShipCustSettingsClass@@QAE@ABV0@@Z"
+      ]
+    },
+    {
+      "run": "solheader01",
+      "source_sha256": {
+        "app/client/ui_shipcust.cpp": "76800185f69c59486786982933a03371947e43bcb766cd50d3939c813dd8499c",
+        "app/client/ui_shipcust.h": "583041244fea70e585b4eb8a5f3bf85280995697966a6633154f18ac4c813b1a",
+        "app/shared/shipcust_desc.h": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+      },
+      "target": {},
+      "emitted_ctor_symbols": [
+        "??0Unknown620D20Class@@QAE@XZ"
+      ],
+      "emitted_settings_copy_symbols": []
+    }
+  ]
+}

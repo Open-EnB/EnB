@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "app/shared/unknown_px_callbacks.cpp",
+    "old_object_sha256": "33c61761d397af6f74fbb3905ee7799c024bb58bf6f4839df56b77ee12d29555",
+    "new_object_sha256": "fb0f7638cc8033d572f4b099a8638b6f1016787dfedf94692ba55ae653030650",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_px_factories.cpp",
+    "old_object_sha256": "4e872b1b93fa0ba4b122fa5e7cb3ea9d24b2c65ed9de4ce30e2a580a34d21ab3",
+    "new_object_sha256": "6015cdbc29cef9ab8654874e085cdb2406e1e90c6c402fb6a754dcb722053c3d",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/unknown_strconv.cpp",
+    "old_object_sha256": "f7749abd1dbe70358cd244a4e5c61a26b2cf4d70f3f7f5640bb367e42ea8f179",
+    "new_object_sha256": "9d2dbeefe81c44626f39aca2847f04edc87f3b27704c00185ed3d20abe567e7e",
+    "checked": 26,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/shared/uvcontrl.cpp",
+    "old_object_sha256": "c119f182749e6cbc5bf6d7e23b65e7fe0fe1e7d9a8fb2971702c2b37bb1f92f6",
+    "new_object_sha256": "ff3b44c89ac72ec4f3d6b768495d3a3827ef61b100b45853474a336f95082f0f",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/bandwidthaccounting.cpp",
+    "old_object_sha256": "c6823a3173fc15a3473098a45ee0d2aa8942b3539ee5c484adf9ab5c8a3ce731",
+    "new_object_sha256": "ed6cdc48714fc04f72478df5752d85102f9390d8a5320297a62e8205dc4238ec",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/cordcon.cpp",
+    "old_object_sha256": "0da27e6b7f2cda981b6c7135e0e1c6663ef7b15cdf96651512895912ccdc8025",
+    "new_object_sha256": "669155e58294584793d818aa3b2d757db75bf439a7e653e21c674f92efd7efbf",
+    "checked": 59,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/cordmgr.cpp",
+    "old_object_sha256": "bbb5a808842c5642b730b7f87653c595d1c573b866e4f763daeced48f155c491",
+    "new_object_sha256": "6540f1650e0ad927c6c756ba317069f21f25bfecaffb0d0332c54d9bb51227bc",
+    "checked": 51,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/unknown_84df30.cpp",
+    "old_object_sha256": "8fd8b9bb9bdf5aebb401dd96efb50c4fa4c59c16414d61eb0dbe1996efde47b2",
+    "new_object_sha256": "9ac31aa7519886608ffcb7f9d36147432ab3514ab1979ccf70c127373e5d1b06",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/unknown_85bf30.cpp",
+    "old_object_sha256": "0fec82db9de79e2799fe786eb8103dd65b05e815c79f55c8de372226244e6f89",
+    "new_object_sha256": "fd8fb7d68c7871ddae8ef8fb464595317a4068a62e1b706bd1c59621bdec9916",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/wwudp/unknown_cordmsg.cpp",
+    "old_object_sha256": "e23125136e52d2e31a13654dd8e6e7102489cb0a08d3fb68e83511fef85557df",
+    "new_object_sha256": "23a89fcc3ec0da4b148349792ca97d66fe9bfbbd31022122ddcf04b5eb18f3e3",
+    "checked": 5,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "binkmovie/BINKMovie.cpp",
+    "old_object_sha256": "dc5445a9a867d260d2ecaffd923cc01019135a69d75f0818973f5aec09c66dc7",
+    "new_object_sha256": "3099f52048f47220ee8980d8fa91913d45c4369b024365a5905cf62a547b3915",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "binkmovie/subtitle.cpp",
+    "old_object_sha256": "8fc2322fae4009210209697c9033be2ff0324531b37ebb027c09785aa0e1ae31",
+    "new_object_sha256": "e576586c3dbb028e5350bccb9d576ae14c4b8a29b135e07e613f500d53f2719a",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "binkmovie/subtitlemanager.cpp",
+    "old_object_sha256": "639b33945a3d2df562178fdd705e8381c39db5dfbfd601285af09440fad3577b",
+    "new_object_sha256": "4ad88520487e353f57eecc7f3a4a1d33742aaeac5a2fcb57e132268c8f633e55",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "binkmovie/subtitleparser.cpp",
+    "old_object_sha256": "21576bd0aa66a45994b1e8e5b1b91c965a57a831b0da4373d1891d0f9d5427ff",
+    "new_object_sha256": "f9aee8de111de349f29d02d1829bf1cf34255f8d1ff68f4d7b680c172ef5a060",
+    "checked": 25,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/configfile.cpp",
+    "old_object_sha256": "7264c6b24fe3e0fb9d6cfb5da9d05c365fd57b36a9e57ee58a72f2e723b1e2fc",
+    "new_object_sha256": "4e2290ccebabadae9b06633eb5adabece90b76fa8eb616676529cb2d1bb2d7f9",
+    "checked": 17,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/critsec.cpp",
+    "old_object_sha256": "df874323d5f153200eed6343986f205104dbf8f616dc7f20d841a7364db39a01",
+    "new_object_sha256": "30c55f55d9b8383ce0837941b0cb4fe703fec1420ddf80bf35d92689c95a7575",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/monod.cpp",
+    "old_object_sha256": "665ce7c3aed732f522416a111dbe55307aa8d19894f13579101a2795f75c1184",
+    "new_object_sha256": "958e28b8d54214e0e9df225196c4ed19530979f62215c7bb148ff758e6dc9988",
+    "checked": 5,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/streamer.cpp",
+    "old_object_sha256": "3502e877c76e4231925c1f87b684f0c5767dcdd30df6920a3c15627d0fcd7080",
+    "new_object_sha256": "531b54fe94d442107302ff47b1534895227d10c4fd37b25443b3c71df894f6a9",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+    "old_object_sha256": "8e33442383370ad81d009d1c1f54a177d502640690e51f4e4d0759f07db23ff0",
+    "new_object_sha256": "8526c0b36c7789a402f5466ec9077f2349c7634c7ef4c85414750c2aa5866a39",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/wdebug.cpp",
+    "old_object_sha256": "e0f55523b7e73184ccb8dac4c5000a614438c1711da83527f356c4fbbebf5f19",
+    "new_object_sha256": "258ff7fc2229897caa51e1dbd3430ba73ab9287303427907a0201dabaf50fb0d",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/wstring.cpp",
+    "old_object_sha256": "51563377af4d9dfb5f819773e781ec72c2b9744a0eccb1f84f780ff4b3fb5aa0",
+    "new_object_sha256": "eabf1bab07af99ae1fb93e3bdde6bb0c85753fed517f787f7ab2cba4e6a996c5",
+    "checked": 43,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/wtime.cpp",
+    "old_object_sha256": "c00ddedfeba701f1992b2380573ab97fec45a119c822d1e74df29b2655c711ec",
+    "new_object_sha256": "74341665da41e390e02d3227b1583af3792e67a836dbe483b9999c917c44a35f",
+    "checked": 51,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wlib/xtime.cpp",
+    "old_object_sha256": "f33d49602e2f9811562b1407904fd26c8a3ccd21a9bbb548468402a712a566a1",
+    "new_object_sha256": "8758d311652e2a863db61130bd389d1e562ffac0d00f5d790d02b7341158f283",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wnet/tcpcon.cpp",
+    "old_object_sha256": "79ab3045c6f499bc1b52210f9cb9b179248eaf33b88bf4c6451b7232bfa2344d",
+    "new_object_sha256": "382bf38cde10e71507a31e41953fe53354adc7b82a398d49dc04c87189daf236",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wnet/tcpmgr.cpp",
+    "old_object_sha256": "8a9a9c3d01fc558e69c79925cdc55c7eb7974a025eff7a7c5e25c67a062fee14",
+    "new_object_sha256": "43385b5f1e17c7c3a4aba9045b78aa90f7f70bd6ea4b6ead0d50a15079b8eee4",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "libs/wwonline/wnet/tcpqueue.cpp",
+    "old_object_sha256": "b33bdc5cbcc48d25b523e4b6a2f48faead8dcaab0d8635209d695ab3b960ba0f",
+    "new_object_sha256": "a8623d0b557c321eb0fe39f14b082c3c4f2af84c1575a62c0978bc1a06313a0a",
+    "checked": 12,
+    "changes": [],
+    "exact_build_source_path_normalized": true
+  },
+  {
+    "unit": "libs/wwonline/wnet/udp.cpp",
+    "old_object_sha256": "dc3b12587a3fe095b9c65df24cb5e9df9c18358975c256a3371ecb406d3f31c5",
+    "new_object_sha256": "edde0d78d9fbf4cdfe2a9345aeec553d22ceb72a2049acfb3f01ceb91f54061d",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/aabtree.cpp",
+    "old_object_sha256": "93c94a5f28276963f66c1440a3e0e080f4eb102b449e4c76357cf12020d4a750",
+    "new_object_sha256": "549b96dbb88616a74dd787bcacaeaaa6f2fb8e608c0d730433abf3f06760a9b3",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/aabtreebuilder.cpp",
+    "old_object_sha256": "a793e4184d374ccefe0b8c421cb5acb3d17ecf8f1fb2ba9bc8ef55af643ab421",
+    "new_object_sha256": "c857fb315c51c478de883cefe1dda58e9e10263c36481c55b5c58d5f5e67d23a",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/agg_def.cpp",
+    "old_object_sha256": "64b449531190053b68b73c0278b2a66c923d0f54958a29d348c8c9ed3a889f1f",
+    "new_object_sha256": "fbb3dac051087013347bb0a4af6ad3ec4800be17edd17f23fda4acc3fbba8cdd",
+    "checked": 61,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/animatedsoundmgr.cpp",
+    "old_object_sha256": "744829011668f664cbd36f7a47c95382d52742150365bcaa9e17ec97a7937409",
+    "new_object_sha256": "d3fffa58c01e70c156c7af446141dd0ac0cfdb804e1401caf943aa2bcf4546be",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/animobj.cpp",
+    "old_object_sha256": "c58fa2d984a80c69a0c2d91b7c0b78d6003eb0d5071f7ab9f5cb44fa7db06327",
+    "new_object_sha256": "d3eaa16a8362f7ea5120f10e6d42308453802b83555742cbe7a6d4a3e7dfb98b",
+    "checked": 89,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/assetmgr.cpp",
+    "old_object_sha256": "0bb01188d8cef6cb65f28155260abb15284459ec6728d61d5b72a224d577ae4b",
+    "new_object_sha256": "031325d4b8b953626c30d47bfde7e5d71a43c4ce74acc5a60bb8bf1247fa81ae",
+    "checked": 134,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/assetstatus.cpp",
+    "old_object_sha256": "6b78b84e3a2bafe6050458977f43bc2878fa89e01a2aa445149f977ee336a279",
+    "new_object_sha256": "0c233f2639228910c64474d0799f490293f10aae73ad342506c6a0a90134d75c",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/bitmaphandler.cpp",
+    "old_object_sha256": "b126d96cc25c572dbe4d7135c88e3b51ceced881d765f0b50b79f404213ae9e9",
+    "new_object_sha256": "93aafac4641eb38370eb27f26ff74f94dd71f9881cd3681a65e0a5bcfe90c8cc",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/bmp2d.cpp",
+    "old_object_sha256": "c72814a6fa571d577221d38e885e6287eee6e983dd839621660366164751f804",
+    "new_object_sha256": "8d1557c6229b99b8dd02b9ae6e6635498c7ccd5fcc6e76980359dd435690ef83",
+    "checked": 107,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/boxrobj.cpp",
+    "old_object_sha256": "6a590e9008f5c878918717647e52b327b9f5594c263086cfc1f9cb3b990f214f",
+    "new_object_sha256": "821b8c51dac62e88f747e961e61280f698bc77c38541c786e3c2ebff02c72dff",
+    "checked": 166,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/bwrender.cpp",
+    "old_object_sha256": "933d35355ab7e761c8a3f92722755f94fdde535753ac0d4f1a7c034d2eca882c",
+    "new_object_sha256": "6594143c98cbe8d725234b1c42120a21d8cb5ade5800901f34fad0444a06934d",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/camera.cpp",
+    "old_object_sha256": "b230f1ca4fd34e791c1cd535adb68e1ff2450ba9c943cd30eb92f7fc4f6c3941",
+    "new_object_sha256": "81d10eb8cf06917fc41be24153c4c85c9e7ad5350294efd7a9c4e8b899e016f9",
+    "checked": 131,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/collect.cpp",
+    "old_object_sha256": "d4c3496ddd8015875cb3ce2c4ae105ee6c84ced5f1a1d1497be88d7a499e3886",
+    "new_object_sha256": "ddd02715beba7703e032aa5ab9d940921377429015fc6a7f82eb9294fee765fe",
+    "checked": 164,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/coltest.cpp",
+    "old_object_sha256": "481c48b9c33be5af18117463ef599113b199edab2fbd9d049c112762dd7a311d",
+    "new_object_sha256": "36d6a6d867164d98fb6eaaf6d5a7a6666a2912bc242ca1c6b9551f68b8c4a125",
+    "checked": 12,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/composite.cpp",
+    "old_object_sha256": "759fa86d7a65c602e86f5f9ef049d1302e2bcb0bfd8764b738fd604d315d64fd",
+    "new_object_sha256": "459333e792481add24fa777ad8a31de33427e88ffdc19020eb9fa38b58acf544",
+    "checked": 113,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dazzle.cpp",
+    "old_object_sha256": "9a6432ca4e9cea2289d1ccd556c460cd0b86666b46b99c06281af696c8851ed6",
+    "new_object_sha256": "d97d77d1609d96b054857a3ccfeb5fe116c6a2ecafd62874aa4fb2b4ad3a581f",
+    "checked": 171,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/ddsfile.cpp",
+    "old_object_sha256": "b868d553fd440892cd208891de8bdcfa1d9b45eea446cc71dc34d7c9a2bb424f",
+    "new_object_sha256": "0f96d9ec5a7ae8d12f3f6a454c4837f36aedaab6f33d086cb7e03c1a10611266",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/decalmsh.cpp",
+    "old_object_sha256": "04f3a0c1bb64dbc55925c625081cca5df2eabd824c227a1e3f1d984c298c0e61",
+    "new_object_sha256": "6f39ddba8fcf12d76728eafd9af56658c45ede69fc2baa6e2b7723faf6409e70",
+    "checked": 102,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/decalsys.cpp",
+    "old_object_sha256": "db06fc85e948d498f2f50957d3c314b5e1bd438b526f17ca3507c2253a9417e1",
+    "new_object_sha256": "ee341c763eafa47ef67569c249e8e8513cc22d0916de79d17cb4218270aac94e",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/distlod.cpp",
+    "old_object_sha256": "da87d16b83e6b6ea64274cee6c5d57af3cb1239ab3d2f01c8f134545e9cb629e",
+    "new_object_sha256": "940b59005ea94404884030959b04fadd42b8a518530ff45494be23992c79e008",
+    "checked": 108,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8caps.cpp",
+    "old_object_sha256": "790529dde042894aec67694fd0372afe650ae90fcb4c283c877a8f24245a2905",
+    "new_object_sha256": "d6d389f8491a07a63797e5d63fb86e7008e38c00ce2fd00736afe30bc6fc5705",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8fvf.cpp",
+    "old_object_sha256": "cf74e6e1abe00e36433768a5efdb823353c06bc0679ce146df8077e02a67284d",
+    "new_object_sha256": "e7a12d2bf143b45b0c98f7712d8b693d77ecc74a86d0ae44a775d386d3379fee",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8indexbuffer.cpp",
+    "old_object_sha256": "a30c1f837822b89c4f8fe8f1440f348765f219c10564c62f33b3b25f5b784b05",
+    "new_object_sha256": "aae1247a8f6cd95c732f7d51a2ae15278b7fc6353ef1e08e522e06376c7222ed",
+    "checked": 31,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

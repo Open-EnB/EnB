@@ -1,0 +1,144 @@
+{
+  "run": "arrayconsumer02",
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "inputs": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "base_sha256": "a2f284c4680b79f381e7064a7f9214cddd2e019fde377d47c1f3f60b1771ba32",
+      "input_sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+      "edits": [
+        {
+          "start": 4035,
+          "end": 4035,
+          "text": "// NOT EXACT: functional (D64)"
+        },
+        {
+          "start": 4036,
+          "end": 4036,
+          "text": "// @0x620E40"
+        },
+        {
+          "start": 4037,
+          "end": 4037,
+          "text": "Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) : Desc(desc), Unknown174(0), Unknown178(0), Unknown17C(0), Unknown180(0)"
+        },
+        {
+          "start": 4038,
+          "end": 4038,
+          "text": "{"
+        },
+        {
+          "start": 4039,
+          "end": 4039,
+          "text": "\tUnknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);"
+        },
+        {
+          "start": 4040,
+          "end": 4040,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "unit": "app/client/ui_shipcust.h",
+      "base_sha256": "55904b471b18fd3d35f9e3635a54c474fb6f390b5961cfdd6f4726d3c985ce3b",
+      "input_sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+      "edits": [
+        {
+          "start": 1018,
+          "end": 1018,
+          "text": "\n\tUnknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager); // NAME 1 [all]: neutral"
+        }
+      ]
+    },
+    {
+      "unit": "app/shared/shipcust_desc.h",
+      "base_sha256": "b13ad8f1f9593b9de1ffaba89a4f9713903407d0b2856fd108c88580635f06df",
+      "input_sha256": "557f75483cb53f5fcd0905263e1f849fc06fd8ce4ded4bb67a350b9e7985ea37",
+      "edits": [
+        {
+          "start": 4499,
+          "end": 4505,
+          "text": "[0]"
+        },
+        {
+          "start": 5153,
+          "end": 5949,
+          "text": ""
+        },
+        {
+          "start": 6412,
+          "end": 6603,
+          "text": ""
+        },
+        {
+          "start": 6624,
+          "end": 6631,
+          "text": " "
+        },
+        {
+          "start": 6661,
+          "end": 6664,
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "replay_verified": true,
+  "compiled": true,
+  "classification": "consumer_preservation_control",
+  "compiler_inputs": [
+    {
+      "object": "tsk_login.obj",
+      "object_sha256": "3a214173d503c58ec7c73a38d4a1dc016cd5ec976d9d7bb5a6a579769d81c173",
+      "response": "/nologo /c /MT /W3 /O2 /Ob2 /GX\n/DWIN32\n/D_WINDOWS\n/DWIN32_LEAN_AND_MEAN\n/DWINVER=0x400\n/DNDEBUG\n/DENABLE_WWPROFILE\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwdebug\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwlib\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwmath\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwsaveload\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwaudio\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\ww3d2\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwshade\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\directx8\\include\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\radtools\\include_enb\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\wwonline\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\sgistl\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\"\n\"e:\\build\\beta\\G\\app\\client\\tasks\\tsk_login.cpp\""
+    },
+    {
+      "object": "ui_avsel.obj",
+      "object_sha256": "7f4c8f78b82e05eda64750bc9a34df53ddacf63b3d27609db1c7dc1a93b7d9c3",
+      "response": "/nologo /c /MT /W3 /O2 /Ob2 /GX\n/DWIN32\n/D_WINDOWS\n/DWIN32_LEAN_AND_MEAN\n/DWINVER=0x400\n/DNDEBUG\n/DENABLE_WWPROFILE\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwdebug\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwlib\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwmath\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwsaveload\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwaudio\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\ww3d2\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwshade\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\directx8\\include\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\radtools\\include_enb\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\wwonline\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\sgistl\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\"\n\"e:\\build\\beta\\G\\app\\client\\ui_avsel.cpp\""
+    }
+  ],
+  "deltas": {
+    "pairs": {
+      "gained": [],
+      "lost": []
+    },
+    "symbol_pairs": {
+      "gained": [
+        [
+          "app/client/ui_avsel.cpp",
+          "_$E275",
+          "0x560360"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/ui_avsel.cpp",
+          "_$E273",
+          "0x560360"
+        ]
+      ]
+    },
+    "all_pairs": {
+      "gained": [],
+      "lost": []
+    },
+    "all_symbol_pairs": {
+      "gained": [
+        [
+          "app/client/ui_avsel.cpp",
+          "_$E275",
+          "0x560360"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/ui_avsel.cpp",
+          "_$E273",
+          "0x560360"
+        ]
+      ]
+    }
+  }
+}

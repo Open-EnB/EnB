@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "app/audio/ambientsoundmanager.cpp",
+    "old_object_sha256": "cf7d7bad737dbad12a2ea0bdb56c1960e0da1de083b7a36792b2dd46696403b3",
+    "new_object_sha256": "b4b321244ace71b0052a95e70ac82b6184607e6206424ad20fbab794bdc066ed",
+    "checked": 70,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/bridgesounds.cpp",
+    "old_object_sha256": "624c9badf309d63c1f45e8bcba7f61bc40d6284688a896a8b8429052baedf907",
+    "new_object_sha256": "78f9457c5d88a0f095e462912995d621caa364b5c3daa707ff255461de9a743a",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/musiccomponent.cpp",
+    "old_object_sha256": "e1a5397a092f74309c9aef0e6541cb0d40738de43887aac70a8557b9ee56036e",
+    "new_object_sha256": "3f7b1d6f6bd79f38759b19a80e89f9e34d41dbde9f048ff476f14e0c687b0d5b",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/musiclist.cpp",
+    "old_object_sha256": "d3838d13424eafee17da6a4dc16f9630154a336690fc5675ba1e40fbe14ab43d",
+    "new_object_sha256": "4392af953a8eea1abe0a1a0638bb058d2572cff4dd27a0a7f26bfc90f7474026",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/musicmanager.cpp",
+    "old_object_sha256": "bc1935974dd42c40bcc8d6648f416be7eece7f747b19d770837067656637740c",
+    "new_object_sha256": "3485404e6fa6087d4d00c6b4ec85c77426548e03810a7af0c1c082b6e4522713",
+    "checked": 31,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/musictheme.cpp",
+    "old_object_sha256": "bda723d40b57dbddc4e527a21c65b9dccbbf0929514050ffcd6968aca7079706",
+    "new_object_sha256": "30e070e11a4e0c12d4ff33a0ed482fbc6f998395e2a6b37e9f4a48e70e2b42aa",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/sectorsound.cpp",
+    "old_object_sha256": "9b3a70b4abd0b3d5708adab493ab13e72119a22c8cff324bb7c51c7e3c55e486",
+    "new_object_sha256": "99f83ca7d89946eb8b4290462c85a3f66d4e23f5fb7a842735b89b53209d2942",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/soundlib.cpp",
+    "old_object_sha256": "a429be5edb041fae25cccbf0de332d367fe547eb10c84651c74a366ca354d10d",
+    "new_object_sha256": "e78bf52ae4aedd2e6e313b025fd340c333dcc17b072b73cd956ea00c4e6a1793",
+    "checked": 85,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/starbasesound.cpp",
+    "old_object_sha256": "79f3b850cab6cff168d7c28ace1137645d1e3491869c9bba757c9e66445ec423",
+    "new_object_sha256": "3c0ebbc2ff81c0e4aa28de9d607d3ce8adda6c05910bd6d229236cd707e13e65",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/surfacetypes.cpp",
+    "old_object_sha256": "892f75c6f7a9806c2f440c58f103b8900511259f828690f75f1b8144fdcdca2c",
+    "new_object_sha256": "e7f52e9b0b4f9ac07d3bd4ad2a9c710c5d0ff92becc8efb316224e37bea47c91",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/audio/unknown_431e30.cpp",
+    "old_object_sha256": "a279c5308329733a7187724dfd990e1296289b2525f94322d86b84c6e86d4948",
+    "new_object_sha256": "0e405b1e96bd402f2a78b81b5c07944813c171544973162825d358f566393383",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/acticon.cpp",
+    "old_object_sha256": "be1ab99a4b3030dfc7aea70393c35e8a682c1201ad20f75ded2c891a86334554",
+    "new_object_sha256": "1bf40cf6a0b0aff3a88c3d95d27e52ce588e00d4d4964a3d6323c89aa4446e3b",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/avatar.cpp",
+    "old_object_sha256": "9dafdbce10de0701fd9917e7c0a0a40ab16418076965ccaaebea3191b58e6052",
+    "new_object_sha256": "e2bde730d7715788177f64d89812de6bf433b411e5dd95e4862935ad5aa6df58",
+    "checked": 267,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/avatar_file.cpp",
+    "old_object_sha256": "60af251ca6f139de3c6957b3057c859d223643e3cb1b0efba266bec347f2b2c6",
+    "new_object_sha256": "68cee714e40e4d67f24d8425f82a41211266c95f1d39e83941fea462f52df7ca",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/avatar_pip.cpp",
+    "old_object_sha256": "5cc220e7f84cbda9d7447963bac1db27f00adb90acbd8c6b493fbced58eb4d7f",
+    "new_object_sha256": "c4447370048b77c4b6a79345b55f5a05bcf11c6bd84044ee820b8d3b56ef606d",
+    "checked": 32,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/backint.cpp",
+    "old_object_sha256": "ce7a51b218544ba9957f54d7c32442d407ef3a6d656ae8e342097e60e0b68012",
+    "new_object_sha256": "fd76e46970f86efdbd0a334a6d6a70cf0d77331c55b1d2c534d4286bfd574906",
+    "checked": 32,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/bar2d.cpp",
+    "old_object_sha256": "b859610ba20e26068d7461437b736a7d2345a2cb8b0d90c7221362bf9d5c5694",
+    "new_object_sha256": "11c508e30c7f209b2e7e7824fd22bb34d45b37f1dfe87b17cea89b7a4623c5f5",
+    "checked": 117,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/bar3d.cpp",
+    "old_object_sha256": "7c3b539e3def44db1c84e292d1b3cb47d66ee1d63940eea3583096e1f61d0b74",
+    "new_object_sha256": "7b17284f23e219f3d967cd4dbbb7496bf83641d57d6de7c053c05185ce528e79",
+    "checked": 113,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/bridge_int.cpp",
+    "old_object_sha256": "9e7cd7692134b33e7dc9e0bb5261614cda65f4a8d64e877fcdf63ae970fe6080",
+    "new_object_sha256": "14c4fef91205a667a07cc54792e0afa39e90248c9ab1e84bbe72cd9e091cc967",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/buff_database.cpp",
+    "old_object_sha256": "bac920bd4535c0a195986f2543fb4200a7e91a2c4085b5bd538f4ba0c43d0021",
+    "new_object_sha256": "fc82015b2458387d0879a9cd36f97a64b62189da674bee8aac8d91a67bcd1f14",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctl.cpp",
+    "old_object_sha256": "8b29373611708b78a93e63f5e488ac937ca743aacb4edbd7de11f07c0ce45106",
+    "new_object_sha256": "587cbddb9b43b1ebf5832b3d07c308592797957e22d8fe0060075d49e8cc0119",
+    "checked": 21,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_dock.cpp",
+    "old_object_sha256": "d504968c30fcf6dd0c8965e7251425e80bcb270a2cc225af7f5830bcf5be7bbe",
+    "new_object_sha256": "cb8302a66fe1b4898f47c9db712627cc72a3f29fd7396c2fc182e0298ccc00f8",
+    "checked": 17,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_emote.cpp",
+    "old_object_sha256": "9f1ece0f593059fed638638c223b258b44dfc8f6cee2a135e31771bdf017a539",
+    "new_object_sha256": "6fa1f496014673af95dcfe5b887ab3f20787af521fb93b895b0e6b7c169e2201",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_entersector.cpp",
+    "old_object_sha256": "1c0650ed02910565c639ec4bcd5a0c6c7e84a00a67985258b5f02111c09eec11",
+    "new_object_sha256": "a439d5a4690745699a0dca26f10622cd98d39e609fa3534e0cbc3a12ff87bfb3",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_land.cpp",
+    "old_object_sha256": "fda3f65913b1d85bf902d5641bb17222d1c8eeaf276dcf1288283c857cd7cf53",
+    "new_object_sha256": "f34a99319be0d006034c98a525cbc4a190d1b645a536316f387daf6f26571d9c",
+    "checked": 19,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_pland.cpp",
+    "old_object_sha256": "f81ee11822ec2c4209b9f3eb8cc0b408f744f5214aef5d14aef282529f7d0bcf",
+    "new_object_sha256": "05891cd857051165730f2c3eb023d874169466252cb2c13030aa92f82704f92e",
+    "checked": 17,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_rescue.cpp",
+    "old_object_sha256": "e98ccd50c2dd40f9b74b060cdcedc6da41e148caca58a8cd1f8a1e73f7115027",
+    "new_object_sha256": "06d9f9ee8ebd5442073f21f0a7dd95152dacf4b69d2f56dfb67894917024bc75",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_stargate.cpp",
+    "old_object_sha256": "1cdf82f02c943ee5dbf0321058bc367bc2797d8988ae4738ab77bb0cae0d65a7",
+    "new_object_sha256": "4aed93384a0f9e9aad807da95477fc00b7e820be26b14b1bdbf8f7851f2f187f",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_takeoff.cpp",
+    "old_object_sha256": "d5d99434ae428bd5200c7098e39a3c99d8f498ee3f863503b5d7f8552ad80602",
+    "new_object_sha256": "71408f2f1a56fcd79f28d589a48c163ec7d64e38bfad2e7f76e1e83673cb835e",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camctrl_tractor.cpp",
+    "old_object_sha256": "284943ece1f7a0d73234344717c068a54f772f9d85b7c5a75b65410f42652ad9",
+    "new_object_sha256": "1095ad88d8cc0f5231ac7e21a01ba2b9035b413159d1eb034872ebc4a6e8d065",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/camera_manager.cpp",
+    "old_object_sha256": "f4ac707f80a2917aa6fd5325aec7f4f86b923dc2805a1ad797875e669427bdb7",
+    "new_object_sha256": "f6e69a01fe447a54b08f68b9934d5b1b8a617641bf5d9c9590374f196d5ac958",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/cameraeffects.cpp",
+    "old_object_sha256": "cbf7eae4a08b46d78713546227753a92bb2f21794a61e6df160a0d5e77b896be",
+    "new_object_sha256": "7d2a4d4d0892dda3959df974f0d7b86b64f0b033dfd0d4ffb97cee13e5079d06",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/cammod.cpp",
+    "old_object_sha256": "048b08718bed9ce070842f71646c61af91236ecdccfa14d5843d8f2a3df23c70",
+    "new_object_sha256": "60907c2b12e634af1c7c621b3af52fde323151a7f901c03d15b044e13cb22ee9",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/cammod_chase.cpp",
+    "old_object_sha256": "abc143451ff282df53915c315a65922903c6652e8b8dc6c2930f9dd6e1ee37ff",
+    "new_object_sha256": "4c916189f4ecc2dd123922113cf568addcd1ab73e85460169a46e71aae2aa3ea",
+    "checked": 22,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/cfaction_database.cpp",
+    "old_object_sha256": "f35f459cb64b0122ff48f04fc01068ec05da50281555799e20d00fd7bef65db0",
+    "new_object_sha256": "158d2a2025e965042c0d4fdf3fe5cda4894bb7dc126aa8180c581685101bc80f",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/charview.cpp",
+    "old_object_sha256": "2baecbd76a77aa55cd4817780ee8e2f9bd586ce65403117e22e1301ffa30a1e1",
+    "new_object_sha256": "af3d1e6c3da60fa1a1ee4d4d15bb1257bdb9618164c5107dadbc450d9652654d",
+    "checked": 116,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/chat_window.cpp",
+    "old_object_sha256": "b65859701c1caa6095f09484539bfdce59fed27880b105f5d8cfe441f7155104",
+    "new_object_sha256": "122e863e97103f01b7fab05a68d1a4eb9024ffc3afa4b3b67ec2df27ae7da77f",
+    "checked": 145,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/chat_window_history.cpp",
+    "old_object_sha256": "0c8ad88d50f720159eb6319af60b2b08f1a03d1dc96defbcc2f08a77a130318c",
+    "new_object_sha256": "efd53178f84a2c9e6e5e5f7ec1aaf30b1214b68e38cadb772719ef53fb9db193",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/chatgadg.cpp",
+    "old_object_sha256": "bd420ab5a3da8800d0f9fa60129eaaeaca6128b5d8de0756f8b6614cd07795af",
+    "new_object_sha256": "f59a1a9df5f261dcb09b7b3f492296e5f494a0a5fa16d2efc392ea5e2bf51d2e",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/client.cpp",
+    "old_object_sha256": "6a1a7993f257f40e41c1482f262bf13f7ab132ff4dfbefdecc296bf65fb88750",
+    "new_object_sha256": "b24fde6668e751e07137ed79ac4da9a7f52f598c09c1c49b6ba27c93a412ee5f",
+    "checked": 98,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/client_lego_impl.cpp",
+    "old_object_sha256": "9a3304ffe3f3492c3a8dc04669698d6850bdb2bc6b86c22368649422fb334a4a",
+    "new_object_sha256": "905812c0b27f05053af571cac0960d91cbe808579eacc385868641524461adaf",
+    "checked": 162,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/client_lego_root.cpp",
+    "old_object_sha256": "b58421746d268564cc04d2c2f74ed76264962efd0ad25e03aadf1b1c533e01d1",
+    "new_object_sha256": "ab5fa74590b5932d59b1fcb4e58c79f0f56d4d635a3066613c5f1f99d1116bee",
+    "checked": 35,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/co.cpp",
+    "old_object_sha256": "8b242d8e4b2a88c15970222517da7d65c52215a6358e4bd54b7a431a3ee8ef74",
+    "new_object_sha256": "f4c5d387ebe9016a3d8f33fdd23f9931d8abc2c827f649b739c6981a90345a86",
+    "checked": 632,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/co_data.cpp",
+    "old_object_sha256": "762be8821d539672cf1ad1ff6a5c6ba47e87ee6c58b7c71d6a3597ae8e674353",
+    "new_object_sha256": "7dbd240ced44135d051404e95aae891d5420eae09453d8ac04b0157e63a1b6f0",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/co_player_relationship.cpp",
+    "old_object_sha256": "89b3d9214952691673c02ad6ae7d6137b9ac2e8e2eb2e5a98552ed5ab04420c8",
+    "new_object_sha256": "35ec44d87857e96d4c5b73b0517f8260a637fb03a4bf2b48d0677f4961217f92",
+    "checked": 69,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/co_subtype_base.cpp",
+    "old_object_sha256": "1fee6274a12df91610745baa6c2e9ad4a1428ef18848527dd94b9446c9475e1f",
+    "new_object_sha256": "4c703132be009245c88f20ebd23631a2827dffe840a8ce2a0fef5236c283d3a1",
+    "checked": 61,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/co_subtypes.cpp",
+    "old_object_sha256": "748c809ce3d6d255e9b9bf521bf4d68e461c2d9b377b93e5bb4eba543ba502c9",
+    "new_object_sha256": "793977a28c0f2f03bd1f9e162f013be5eedf27c5d2b3809d539d44a066be9d47",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/control_key_list.cpp",
+    "old_object_sha256": "f72acc6a785b1753e4a3738d894e8f0a3d069704c2d54f701f241670d72eae0d",
+    "new_object_sha256": "b069d2a43138af71d9ffce56a11a312544e94bca2a2b69523bba67ef98e0e363",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/control_keys_manager.cpp",
+    "old_object_sha256": "2e4e6bb4d65b29370c455ff574f3e1b07e4b58f32f651fce97589e04bbb5030a",
+    "new_object_sha256": "3f65dd5a5fd60a86476e52b43ad9034bcf9acafa12115b3df5eb71ad1330f9f3",
+    "checked": 162,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/client/cpacket.cpp",
+    "old_object_sha256": "30619bef74eaad5f537a15763d33a9c13b665d849f3f20a804c8d06bab6fc54e",
+    "new_object_sha256": "0d7b81a947a3a822743c86390600c913f7da1ddb0e4f115e68d9ae3983c9d638",
+    "checked": 161,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

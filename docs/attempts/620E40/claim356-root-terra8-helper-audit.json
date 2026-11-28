@@ -1,0 +1,35 @@
+{
+  "object_sha256": "c1ce746eea1d64e82a4228b646240438d8c3f7aea8e216a356be3357c5ce8e4c",
+  "source_sha256": "684d7604a9ddd071f96e03a07ba9bf305136e000c525057945763a5a09003a7d",
+  "functions": [
+    {
+      "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+      "va": "0x621050",
+      "length": 63,
+      "relocations": [
+        {
+          "offset": "0x8",
+          "symbol": "??_7DeltaInterfaceClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeadc8",
+          "resolved": "0xaeadc8"
+        },
+        {
+          "offset": "0x38",
+          "symbol": "??_7ShipCustSettingsClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaec91c",
+          "resolved": "0xaec91c"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

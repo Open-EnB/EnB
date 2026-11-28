@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,os,struct,sys
+W=Path(__file__).resolve().parent;R=W.parent.parent;sys.path.insert(0,str(R/'tools/re'))
+os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+from objmatch import CoffObject
+from clientimage import ClientImage
+img=ClientImage();thunks=img.incremental_thunks();o=CoffObject(str(W/'baseline/1/ui_shipcust.obj'));f=next(f for f in o.functions() if f[0]=='_$E277');mapping={};records=[]
+for off,width,kind,sym,add in o.reloc_targets(f[1],f[2],32):
+ if kind!=6:continue
+ linked=struct.unpack('<I',img.data[img.offset(0x62A6F0+off):img.offset(0x62A6F0+off)+4])[0];address=thunks.get(linked,linked);name=sym['name'];mapping[name]=[hex(address)];records.append(dict(offset=off,symbol=name,linked=hex(linked),address=hex(address),addend=add.hex()))
+assert mapping['??_B?1???id@?$ctype@G@std@@$D@@9@51']==['0xc416fc']
+assert mapping['?id@?$ctype@G@std@@$E']==['0x42b320']
+(W/'initializer-known.json').write_text(json.dumps(mapping,indent=2)+'\n')
+(W/'initializer-roles.json').write_text(json.dumps(dict(address='0x62A6F0',bytes=32,records=records,evidence='Source guard is std::ctype<unsigned short>::id guard at0xC416FC, read then set in the same32-byte initializer. The id destruction callback0x42B320 is registered with atexit. Both roles/addresses are independently documented in docs/workflow.md section3.4 guarded string initializers. All before/after named relocation symbols and zero addends are identical; full body proof is performed separately.'),indent=2)+'\n');print(json.dumps(mapping))

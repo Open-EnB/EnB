@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "app/common/target_generator_summary.cpp",
+    "old_object_sha256": "c7ef0b2fda2233f26bc15b84e27292009e08016564fffc907bf80e6510eaade6",
+    "new_object_sha256": "5660457fdf4f57c821e1fa14a1bfe42ea34d4bc01ba18496a03f6466f92c0748",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/tcpconn.cpp",
+    "old_object_sha256": "83517682f9c23c0d7afdff010f4eb481f21b5b5566c33f8eb5593ad93c428acb",
+    "new_object_sha256": "0df1fc56ccee925a225f1d769b1da7d0db1f73f31ff8d026741160870c43c481",
+    "checked": 68,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/udpconn.cpp",
+    "old_object_sha256": "dd44d9e3bcea5eea101cd26a1f7eb0348d24d798a7339d554f57a49afc615acc",
+    "new_object_sha256": "a8a7b1cd766b9fb32798b071d2cd52211ad3df20176eace04e46fa737f4ccaba",
+    "checked": 57,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_835040.cpp",
+    "old_object_sha256": "c4024d8c0eccb57e9f96716876958c6b92bb98d08998ac3b80363db79d95cdad",
+    "new_object_sha256": "0db9d527aff135303565e816088aa3302f36e654d51179eb12d32ce26a2328c5",
+    "checked": 26,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_847d20.cpp",
+    "old_object_sha256": "4f163abb4f269086d5a8eb2fa8f4463c746fcc6a19a2a3b3958054c849a87c28",
+    "new_object_sha256": "13f3ba32a00580458ff65160b705b1ff84ca1676d967cd4ed597cd0738b6b824",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_galaxy.cpp",
+    "old_object_sha256": "57f3de0362a79d62f6d46f115d13f90af8f28b1cfe620e460f4e648a565ec5cc",
+    "new_object_sha256": "b8cbb7722726913bd2fb0c2d14a79746a98fd2746e41ed57a02cc5ef4010a60f",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_listener.cpp",
+    "old_object_sha256": "0f169f46111326b88477693a8410c7bcee300813b8c52ee62e13ede5e6775bcc",
+    "new_object_sha256": "5b414429340c8d1c36526c65123f440aefaed377f0ebae3083ff0f96c5269877",
+    "checked": 12,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_memregistry.cpp",
+    "old_object_sha256": "d223647b72befe0ce942bc7f254888f07443bd39860fd288ca5bd94d013cbb8c",
+    "new_object_sha256": "5dc339a700a7833c10bb2565c86f602ed444e8b20c9b301eaacc975724f06713",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_navlist.cpp",
+    "old_object_sha256": "71a999efdae7840dfbb9a014e6a0965bb114e4a98bb2b247e2e2d45a603e0768",
+    "new_object_sha256": "d234f24c2ffcf51096385893ddfce822c6d1cc207685817fe6e3245f6f22e7a3",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_rate.cpp",
+    "old_object_sha256": "9c9d60695eeabdb0aabbab264f46f0a4f35a6f3685f56f3a4a7be6143c740723",
+    "new_object_sha256": "682dd090106946085479a9e66a8620b9c9418c944799fcd850e1f205a5c916f4",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/unknown_verb.cpp",
+    "old_object_sha256": "5deaf87bf616e6798be57522c4ab0c3a9efbd15ffb917d529b6b425628ec3eac",
+    "new_object_sha256": "2eebb412925146ac307ccca5b06c2902250ac16ca2d5691e52231a93fcea4e3e",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/vendor_defs.cpp",
+    "old_object_sha256": "65aa30b6fda1ab69865bbb0a3362f90a04513c08e7d1b09c4eeb614467e2883a",
+    "new_object_sha256": "4d42da0540102630f4ff69de65a5cac5f0c84f6fd65e8454e91a9f7adf2670fa",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/common/weapontype.cpp",
+    "old_object_sha256": "b303a4bf2549d9fdedb18d090a9816eba75d6f9a7e33cc7022a730ad3e69727e",
+    "new_object_sha256": "0b0a8283e74904d5e4dc0ddcf8e611c3e73b3c6794a255028d479f206676ba8d",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/dbgmgr/dbgmgr.cpp",
+    "old_object_sha256": "ae6f5721f83b5281f394442147dd3f95d89c9d0a3535a32616090b5996c1b9fd",
+    "new_object_sha256": "a7f35ae820202568fa7ac4e4dc41e63cf662eb4f8fc73e4945216f6e7d620474",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/display/display.cpp",
+    "old_object_sha256": "c5650e337a9a35115642ddf29a37130fd2bbc7e64eec3f7886681ddc0d03af1d",
+    "new_object_sha256": "9847e7228337e2cc6ec72be64945a70266000b7f2cab67a1e925cbf6dd8a8363",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/inpdsp.cpp",
+    "old_object_sha256": "ca556c36fa26ed9f0b4d7460b4cf2689281aa846a049f8b0ad2a42f840ac8673",
+    "new_object_sha256": "2b90b109d1b5e77dba4d03c8e1c9cb61e5d4acb5c2ff4902a22cd183d47b98d2",
+    "checked": 32,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/inpkeys.cpp",
+    "old_object_sha256": "2ecb2723ca0c4ff6ce4892c64c0c8c1bd33f70208b19e4f725ce9326d9ad39b2",
+    "new_object_sha256": "a187e9813fe4a4fd1cc7c897b85c37eddc228957cf0493308b163a67700f6203",
+    "checked": 51,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/input.cpp",
+    "old_object_sha256": "4db4d142b578a09e8f43fed2167144b465880652c1773b421ad3605207d37916",
+    "new_object_sha256": "e8495b0ea356b8e16787dd37567d3b30e51537247a7468e98697286742adbe1a",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/unknown_42f360.cpp",
+    "old_object_sha256": "7f1a136f2de47aa8cbe112b860a33ab35e6d536fbd0c91dcc5152de2f81cadfa",
+    "new_object_sha256": "4a346370899351086bf10e5e6068ac090d9fa604475f5fa9af755403d2bd2ac2",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/w32kbd.cpp",
+    "old_object_sha256": "b8de6eea8ac969cc33dd28e9c5dc74f5d712271b49bd458225dca50427832a25",
+    "new_object_sha256": "c91994909216f3687df836573a66cdde5a0388b878d01f348b8901ab50625a52",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/w32mouse.cpp",
+    "old_object_sha256": "33ef153df4aa5f50e3a4d90f53a0e8688555fe122e459ce2e018e61edbd82d1e",
+    "new_object_sha256": "be1b64730aa7c9bf65770adb5ff1e6b130b203dd9ba08dbebae90421804f04f7",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/w32window.cpp",
+    "old_object_sha256": "d189587cee72859812dcbc67860dc62b08640565943eae1cd78d9f77ffa9b364",
+    "new_object_sha256": "f5f273f88cc405343b4a08813a4ead296c07ce3e5c486c2f92e6248acbbd9515",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/input/winmsg.cpp",
+    "old_object_sha256": "31fa84776516344b16a683485a968b86d5b6eb8abffc6e1fbf82a961288b35e7",
+    "new_object_sha256": "4fe63a31eb499ff30951f41a736f5ef8962b64f7c2a66c9f9759ad830300529e",
+    "checked": 19,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/kernel/kernel.cpp",
+    "old_object_sha256": "10f2926500b2ae7c4b6241b14b94d7cb7b522b27879413b60b4edad0de3656eb",
+    "new_object_sha256": "f5dbe8fb70b1f7c547465397fa18b24873fd1a0157ae2b08b6a4c89371d4ef89",
+    "checked": 46,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/main/main.cpp",
+    "old_object_sha256": "22433e9e9f3384c36c7ae5b1407b9032a361c1469197b389c3b9e8da8c4033a5",
+    "new_object_sha256": "7d52c40b5295ab94c9a9f6a3b310781db8edfdeeb2e22692c88ce2a17c69d71d",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/main/main_client.cpp",
+    "old_object_sha256": "a5ae5a27a4d5946d7985cbf24bc609b9a3c3a5928e91ec2701dc75ef0d194674",
+    "new_object_sha256": "4e3b886b5531e31d10129bdc623465e7a3ebf57bbfec9495afcba2f069adc5e3",
+    "checked": 0,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/main/unknown_4441e0.cpp",
+    "old_object_sha256": "2fe5140d4e4a5e57afab2250288ee4f7c994a5b7e65df858df6e44caadf9be90",
+    "new_object_sha256": "f2ac4c01975bd716885a83b1edefbe8a206dc1096d02db98ebc613be1934d909",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/main/unknown_445560.cpp",
+    "old_object_sha256": "b219dd0a3f95963878bcb30d0196b3777744ab451934fdd7c71b5c2346c8fef4",
+    "new_object_sha256": "1d11a830d20c7cd411597084def112d7b2413548fd97d25b9eea1c7770c46ce5",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/clientstub.cpp",
+    "old_object_sha256": "7d0c5d8e39612e25382a9c32d25ac7171f90d2ba347d21053c99c61e89b3f1df",
+    "new_object_sha256": "f1c5715e983e219807781ac49610c936f4b1c04108e62dbcc7c7bafae4294611",
+    "checked": 152,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeadd.cpp",
+    "old_object_sha256": "9008f9231eb6155db786469e6715c0d027a63b6e9468f70fed6d623d6875524f",
+    "new_object_sha256": "f7c68aad06467c4af37c0b8feb60ca718fe0e5d0749341afd882a3777a3f8be6",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeaset.cpp",
+    "old_object_sha256": "96763077a25ef29a1eb3a3bb93e3e383022d2e747aec1508248bc5557415bdb9",
+    "new_object_sha256": "d27cf0234a40eeb8206805a7bc52169711780731a0b448e6c3fe65cd8fb304a3",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeclon.cpp",
+    "old_object_sha256": "b5d9f59e643f969417be676772e314ac8865d42f3db46bd1522134f2c4efc74f",
+    "new_object_sha256": "1458befe9293e4452b4e079a42e1475c62542c896457115deaa23c0e633256b4",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgekv.cpp",
+    "old_object_sha256": "9a1f596701cf7b7e142b7569a0b0f9562e5e3d25c60ac00f2f011b3d6613ba3e",
+    "new_object_sha256": "08e4b6e125a65e80d9e28228e718e02dcb64d15a4c7abf815f5ba33fda581660",
+    "checked": 41,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgelogin.cpp",
+    "old_object_sha256": "84d91c41793b20a9ea4ef8cc8834009f8f264a3e60765c058d385b77ec5d2f57",
+    "new_object_sha256": "7d85719a59e93079e8a23c9904d70cf8d16d1a717966f3d66d5db882703bdc4b",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeobj.cpp",
+    "old_object_sha256": "bff6aa9c6826038fc0b18ac16c13b10f3e2afb6f3065f1da026e541d9b94a9c3",
+    "new_object_sha256": "0318b6ae2ccb2dd2a0bff6221cdbc5a40f7e1391f3d7c7ba5a0b32c86cde0b1a",
+    "checked": 71,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeplan.cpp",
+    "old_object_sha256": "713cab4c5a4b2d8d9a52d71829c5008edafd04647dd7d903cf735e0b6aab97f4",
+    "new_object_sha256": "8cc8b75eecf3f1db91bf8581638bfe169fed11d83546b037b432deb7aa69fdfd",
+    "checked": 42,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgeremove.cpp",
+    "old_object_sha256": "8c3e2d94c830b1a76743ceca50142e02b4d76fe0783fd9e1928f9b611181357a",
+    "new_object_sha256": "1d6d5216fadae4060b2353d24c471460a239abe29a1ee53d62af26d7819d6e04",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgesave.cpp",
+    "old_object_sha256": "6d047c204fbd20f2fb24cfc715f81db8a3830bf7b29a6807384990f08d396e98",
+    "new_object_sha256": "5762b6ed2c0e2e67e013e1e726edcf6b3b4cc24e352ad0f46377266e007b33fc",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/gameedit/pkgespwn.cpp",
+    "old_object_sha256": "0be040aa823a179577b083b23f8478a7ebb47c1f5195a049d7dfea0a5e0dff80",
+    "new_object_sha256": "798d57d88a5a0a44d1bfa4e57f6fcb3502a74b427791196e9924e0111ca7662d",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/packet_data.cpp",
+    "old_object_sha256": "b75434b1174a6343ea344500a4d32e4729dd019418f0bd786bfde031fdd14a74",
+    "new_object_sha256": "0ec2762ec02cc33259d47bbaea0a961b1a61349c4260ab17818ed298de8fc588",
+    "checked": 0,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pk.cpp",
+    "old_object_sha256": "9b8513b379d9fba61fea3497df3d514f0780769f63851324dfc6d54413f9457d",
+    "new_object_sha256": "825f6e1ae7deba876bfb04b966a05d0243fd33240437978895e46f866bb9742c",
+    "checked": 61,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pk_player_object_relationship.cpp",
+    "old_object_sha256": "911fadabe2afd230a7bd20abeba931b9c04095052b245b3a9ca36d74009ff58a",
+    "new_object_sha256": "71a08a57cc41445a0eb93550fc7bf9857cc18d0f72f011455e5c91061d45c6fc",
+    "checked": 65,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pk_sub_parts.cpp",
+    "old_object_sha256": "faa3967eea2ad7aec235268cbcc8af234b62837c16a53b055180c5a07f0f28a1",
+    "new_object_sha256": "6bbcec74b246db9bd508248c7b2d3fb09f379229677e41e531f8992e0dc7f312",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkaction.cpp",
+    "old_object_sha256": "25a37c4d4883f8390b650e70752f4ca19316576faf4e4ffdd276e948eaf50f30",
+    "new_object_sha256": "8d298d0ce225bd17903941d1149765aa5b4c70e2c81a61d3df6739db7c380abf",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkauxdata.cpp",
+    "old_object_sha256": "8f514410b38f70c93f152be53b00b35784d5c8e9da783ed708f099262c3df821",
+    "new_object_sha256": "c7f9d121e2f57b195be5a71871aa35e7dc81d901d6cce679a3c1668478bc14b0",
+    "checked": 28,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkbroadcast.cpp",
+    "old_object_sha256": "838a5ac6c1cb7b84749c7b37b4f56cc2c425231faa001d78e85a929de575fb2f",
+    "new_object_sha256": "ba3f2abbdccaa2523026e5594413455865636bb3d0f4334ecff1e0b758a2f4d1",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkcameracontrol.cpp",
+    "old_object_sha256": "f5f8a0393e29c3968dcd8df618cbef53f122e12dfa0fc06e336ef3f56e4deac3",
+    "new_object_sha256": "be897338f6b9f3a810c66f99ad2d43cfa85fc110ea47d7e3004920dfa15f1efb",
+    "checked": 21,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkchangebaseasset.cpp",
+    "old_object_sha256": "393ce6dbdf4dacba42a3fcaba97f56eb88d97f03d7b97beceb1e995e5f121db2",
+    "new_object_sha256": "ce59d7c3d5ac4a46e4150846b3c9f45d6a1ac169e4bbefdf10612cf544f24e61",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkchatbasicrequest.cpp",
+    "old_object_sha256": "986126874c69b6fbc2a69192d31c70edea51bb23d9f6e54c9a8052ead882d46c",
+    "new_object_sha256": "9df152658ccdd8c1d47748453d5a69850247d76c89a60eb67385108bc385f351",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "app/packets/pkchatproxy.cpp",
+    "old_object_sha256": "6301207a00ce318d7b7e86c0e5ed7a68e4a2d9a88b4761a4e3f9fd637e575f5c",
+    "new_object_sha256": "a944b5582cddd539d38b27b85932bf76d061399e0d10227b790b9846560a1988",
+    "checked": 75,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

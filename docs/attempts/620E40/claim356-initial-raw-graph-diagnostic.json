@@ -1,0 +1,14 @@
+{
+  "changes": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "changes": [
+        {
+          "symbol": "_$E277",
+          "reason": "missing"
+        }
+      ]
+    }
+  ],
+  "explanation": "Raw function-name lookup initially reported the old generated name missing. It was separately proved to identify the same initializer at the same address; this is diagnostic under upstream file/address policy, not a missing function. Complete final graph proof uses the explicit verified function identity below."
+}
