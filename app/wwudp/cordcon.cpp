@@ -994,10 +994,10 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 	}
 	if (flags & 1) {
-		acks = data[10];
-		pos = 11;
+		unsigned char ab; pos += Cord_Get_Byte(data + pos, &ab); acks = ab;
+		
 	}
-	unsigned char resends = data[pos++]; HeaderIn_ = resends;
+	unsigned char resends; pos += Cord_Get_Byte(data + pos, &resends); HeaderIn_ = resends;
 
 	// The ack list: 0 acks one message, 2 every message up to seq, 1 asks for a resend.
 	for (int a = 0; a < acks; a++) {
@@ -1162,7 +1162,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		if (pos == datalen) {
 			return true;
 		}
-		if (pos > datalen) {
+		if (pos >= datalen) {
 			return false;
 		}
 		unsigned short len, channel;
@@ -1980,7 +1980,7 @@ int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value)	// 
 int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value)	// NAME 2: what it does (the client has no name)
 {
 	if (*in < 0x80) {
-		*value = ntohs(*(unsigned short *)in);
+		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
 		return 2;
 	}
 	*value = *(unsigned int *)in;
