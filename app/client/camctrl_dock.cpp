@@ -49,7 +49,7 @@ DockCameraControllerClass::~DockCameraControllerClass()
 }
 
 // @0x792560
-void DockCameraControllerClass::Unknown_04()
+void DockCameraControllerClass::Start()
 {
 	Unknown_792750();
 	Unknown10 = Client->Unknown10BC;
@@ -85,7 +85,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 }
 
 // @0x7926B0
-void DockCameraControllerClass::Unknown_0C()
+void DockCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();

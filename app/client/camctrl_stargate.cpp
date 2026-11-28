@@ -31,7 +31,7 @@ StargateCameraControllerClass::~StargateCameraControllerClass()
 }
 
 // @0x795A50
-void StargateCameraControllerClass::Unknown_04()
+void StargateCameraControllerClass::Start()
 {
 	Unknown_795C80(0);
 	Unknown10 = Client->Unknown10BC;
@@ -94,7 +94,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 }
 
 // @0x795C60
-void StargateCameraControllerClass::Unknown_0C()
+void StargateCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 }

@@ -14,9 +14,9 @@ class TakeoffCameraControllerClass : public CameraControllerClass  // NAME 5: th
 public:
 	TakeoffCameraControllerClass(SpaceClientClass *client);			// 0x7961B0
 	virtual ~TakeoffCameraControllerClass();					// 0x796280, deleting 0x796250
-	virtual void Unknown_04();							// +0x04 0x796300
+	virtual void Start();							// +0x04 0x796300  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x796440
-	virtual void Unknown_0C();							// +0x0C 0x796850
+	virtual void Stop();							// +0x0C 0x796850  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_14();							// +0x14 0x7968F0 (two seconds since the start)
 	void Unknown_796920();								// 0x796920 (places the module, the ship's path)
 

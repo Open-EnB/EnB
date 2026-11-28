@@ -26,9 +26,9 @@ class CameraController02Class : public CameraControllerClass	// NAME 1: neutral 
 public:
 	CameraController02Class(SpaceClientClass *client);			// 0x7979A0
 	virtual ~CameraController02Class();					// 0x797A90, deleting 0x797A60
-	virtual void Unknown_04();							// +0x04 0x797B10
+	virtual void Start();							// +0x04 0x797B10  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x797B50 (the warp's phases 0-4 by the client clock and the warp path)
-	virtual void Unknown_0C();							// +0x0C 0x798130 (stops the phase's module)
+	virtual void Stop();							// +0x0C 0x798130 (stops the phase's module)  // NAME 3: override of the NAME 5 virtual
 	void Unknown_7981B0();								// 0x7981B0 (phase 0's module placement, from the start)
 	void Unknown_798570();								// 0x798570 (phase 3's module placement)
 	void Unknown_7987F0();								// 0x7987F0 (phase 4's module placement)

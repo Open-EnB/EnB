@@ -37,7 +37,7 @@ CameraController08Class::~CameraController08Class()
 }
 
 // @0x797490
-void CameraController08Class::Unknown_04()
+void CameraController08Class::Start()
 {
 	Unknown1C = 1;
 	Unknown_797770();
@@ -48,8 +48,8 @@ void CameraController08Class::Unknown_04()
 // @0x797740
 void CameraController08Class::Unknown_797740()
 {
-	Unknown_0C();
-	Unknown_04();
+	Stop();
+	Start();
 }
 
 // @0x7974D0
@@ -107,7 +107,7 @@ void CameraController08Class::Unknown_797570()
 }
 
 // @0x797720
-void CameraController08Class::Unknown_0C()
+void CameraController08Class::Stop()
 {
 	Unknown0C->Unknown_0C();
 }

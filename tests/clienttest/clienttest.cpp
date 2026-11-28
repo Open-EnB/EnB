@@ -1046,9 +1046,9 @@ class FakeCameraControllerClass : public CameraControllerClass
 {
 public:
 	FakeCameraControllerClass() : CameraControllerClass(0) {}
-	void Unknown_04() {}
+	void Start() {}
 	void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target) { Trace("camera controller +0x08"); *mode = 0; }
-	void Unknown_0C() {}
+	void Stop() {}
 };
 
 static CameraManagerClass *Fake_Camera_Manager(SpaceClientClass *client)

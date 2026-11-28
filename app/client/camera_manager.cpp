@@ -75,7 +75,7 @@ CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 	controller = new CameraController11Class(Client); Controllers.push_back(controller);
 	G_ASSERT(Controllers.size() == STATE_LAST_CONTROLLER);
 	Controllers[State]->Set_Flag(0);
-	Controllers[State]->Unknown_04();
+	Controllers[State]->Start();
 }
 
 // 0x799220
@@ -487,9 +487,9 @@ void CameraManagerClass::Unknown_799E40()
 
 	if (new_state != -1) {
 		FAIL_IF(new_state == State) {return;}
-		Controllers[State]->Unknown_0C();
+		Controllers[State]->Stop();
 		State = new_state;
-		Controllers[State]->Unknown_04();
+		Controllers[State]->Start();
 	}
 	Vector3 pos = Position;
 	Quaternion rot = Orientation;
