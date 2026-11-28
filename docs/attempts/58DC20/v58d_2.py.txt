@@ -1,0 +1,22 @@
+HYPOTHESIS = ('zero register (workflow 3.1.2, 2026-11-27 FB22): the client\'s xor ebx,ebx between the find and the NULL test, '
+              'stored as listed\'s 0 and pushed as Change_Text\'s 0: listed is a zero-initialised local declared before the test')
+FILE = 'app/client/ui_faction.cpp'
+SYMBOL = ''
+ADDRESS = 0x58DC20
+
+TEST = '\tif (!reputation) return;\n'
+L = '\tint listed = 0;\n'
+SH = '\tint shown = 0;\n'
+OR = '\tint order = 0;\n'
+DECLS = SH + L + OR
+REP = '\tDeltaReputationClass *reputation;\n'
+
+FORMS = {
+    'listed_before_test': [(TEST, L + TEST), (DECLS, SH + '\n' + OR)],
+    'listed_top_rep': [(REP, REP[:-1] + ' int listed = 0;\n'), (DECLS, SH + '\n' + OR)],
+    'all_before_test': [(TEST, '\tint shown = 0; int listed = 0; int order = 0;\n' + TEST), (DECLS, '\n\n\n')],
+    'listed_order_before_test': [(TEST, '\tint listed = 0; int order = 0;\n' + TEST), (DECLS, SH + '\n\n')],
+    'listed_first_decl': [('\tDeltaPlayerClass *aux_data = sclient->AuxData;\n',
+                           '\tint listed = 0; DeltaPlayerClass *aux_data = sclient->AuxData;\n'), (DECLS, SH + '\n' + OR)],
+    'listed_noinit_before_test': [(TEST, '\tint listed;\n' + TEST), (DECLS, SH + '\tlisted = 0;\n' + OR)],
+}

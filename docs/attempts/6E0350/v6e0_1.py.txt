@@ -1,0 +1,20 @@
+HYPOTHESIS = 'order: the client loads NumLines before zeroing the counter: the last loop has its own counter (for-init declared), not the clamp loop i'
+FILE = 'app/client/linebox.cpp'
+SYMBOL = ''
+ADDRESS = 0x6E0350
+
+LAST = '\tfor (i = 0; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n'
+CLAMP = '\t\tfor (i = 0; i < 3; i++) {\n\t\t\textent[i] = (min < extent[i]) ? extent[i] : min;\n\t\t}\n'
+CLAMP_K = '\t\tfor (int k = 0; k < 3; k++) {\n\t\t\textent[k] = (min < extent[k]) ? extent[k] : min;\n\t\t}\n'
+
+FORMS = {
+    'last_j': [(LAST, '\tfor (int j = 0; j < NumLines; j++) {\n\t\tLines[j]->Render(rinfo);\n\t}\n')],
+    'own_both': [('\tint i;\n', '\n'), (CLAMP, CLAMP_K),
+                 (LAST, '\tfor (int i = 0; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'i_late': [('\tint i;\n', '\n'), (CLAMP, CLAMP_K),
+               (LAST, '\tint i;\n\tfor (i = 0; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'i_late_init': [('\tint i;\n', '\n'), (CLAMP, CLAMP_K),
+                    (LAST, '\tint i = 0;\n\tfor (; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'clamp_k_only': [(CLAMP, CLAMP_K)],
+    'last_j_unsigned_cmp': [(LAST, '\tfor (int j = 0; NumLines > j; j++) {\n\t\tLines[j]->Render(rinfo);\n\t}\n')],
+}
