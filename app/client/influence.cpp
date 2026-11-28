@@ -332,7 +332,7 @@ NebulaClass::~NebulaClass()
 }
 
 
-// NOT EXACT (0.86, attempts.py 0x7E9560): shape: the client saves ebx / ebp / esi after the Object == NULL return, ours saves ebp / esi at entry
+
 bool NebulaClass::Unknown_08(const Vector3 &position)
 {
 	if (Object == NULL) {
@@ -401,11 +401,11 @@ bool NebulaClass::Unknown_08(const Vector3 &position)
 			scene->Set_Fog_Range(RoomFogNear, RoomFogFar);
 			scene->Set_Fog_Color(RoomFogColor);
 			view->Unknown_513CD0(1);
-			return(true);
+		} else {
+			scene->Set_Fog_Range(BetweenFogNear, BetweenFogFar);
+			scene->Set_Fog_Color(BetweenFogColor);
+			view->Unknown_513CD0(2);
 		}
-		scene->Set_Fog_Range(BetweenFogNear, BetweenFogFar);
-		scene->Set_Fog_Color(BetweenFogColor);
-		view->Unknown_513CD0(2);
 	}
 	return(true);
 }

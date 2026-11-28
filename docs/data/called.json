@@ -666,6 +666,9 @@
 "?Contains@GenericMultiListClass@@QAE_NPAVMultiListObjectClass@@@Z": [
 "0x9D0FF0"
 ],
+"?Contains@MeshClass@@QAE_NABVVector3@@@Z": [
+"0x93EC20"
+],
 "?ConvertBSTRToString@_com_util@@YGPADPAG@Z": [
 "0xA4095B"
 ],
@@ -1283,8 +1286,14 @@
 "?Peek_Camera@LayerClass@@QBEPAVCameraClass@@XZ": [
 "0x967B50"
 ],
+"?Peek_First_Collected_Object_Internal@CullSystemClass@@IAEPAVCullableClass@@XZ": [
+"0x8C8EE0"
+],
 "?Peek_Material_Pass@TexProjectClass@@QAEPAVMaterialPassClass@@XZ": [
 "0x93D6C0"
+],
+"?Peek_Next_Collected_Object_Internal@CullSystemClass@@IAEPAVCullableClass@@PAV2@@Z": [
+"0x8C8EF0"
 ],
 "?Peek_Scene@LayerClass@@QBEPAVSceneClass@@XZ": [
 "0x967B00"
