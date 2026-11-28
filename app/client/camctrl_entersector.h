@@ -13,9 +13,9 @@ class CameraController04Class : public CameraControllerClass	// NAME 1: neutral 
 public:
 	CameraController04Class(SpaceClientClass *client);			// 0x793520
 	virtual ~CameraController04Class();					// 0x7935F0, deleting 0x7935C0
-	virtual void Unknown_04();							// +0x04 0x793670
+	virtual void Start();							// +0x04 0x793670  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x7936A0
-	virtual void Unknown_0C();							// +0x0C 0x793720
+	virtual void Stop();							// +0x0C 0x793720  // NAME 3: override of the NAME 5 virtual
 	void Unknown_793740();								// 0x793740 (places the module)
 
 	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)

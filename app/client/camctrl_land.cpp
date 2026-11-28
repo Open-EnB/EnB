@@ -34,7 +34,7 @@ LandCameraControllerClass::~LandCameraControllerClass()
 }
 
 // @0x793A90
-void LandCameraControllerClass::Unknown_04()
+void LandCameraControllerClass::Start()
 {
 	Unknown_793CE0();
 	Unknown10 = Client->Unknown10BC;
@@ -90,7 +90,7 @@ void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 }
 
 // @0x793C40
-void LandCameraControllerClass::Unknown_0C()
+void LandCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();

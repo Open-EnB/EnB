@@ -13,9 +13,9 @@ class StargateCameraControllerClass : public CameraControllerClass  // NAME 5: t
 public:
 	StargateCameraControllerClass(SpaceClientClass *client);			// 0x795900
 	virtual ~StargateCameraControllerClass();					// 0x7959D0, deleting 0x7959A0
-	virtual void Unknown_04();							// +0x04 0x795A50
+	virtual void Start();							// +0x04 0x795A50  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x795A80
-	virtual void Unknown_0C();							// +0x0C 0x795C60
+	virtual void Stop();							// +0x0C 0x795C60  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Unknown_795C80(bool phase);						// 0x795C80 (places the module for the phase)  // NAME 1 [phase]: what the callers pass
 
 	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)

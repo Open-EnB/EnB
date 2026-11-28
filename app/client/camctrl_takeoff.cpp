@@ -43,7 +43,7 @@ TakeoffCameraControllerClass::~TakeoffCameraControllerClass()
 }
 
 // @0x796300
-void TakeoffCameraControllerClass::Unknown_04()
+void TakeoffCameraControllerClass::Start()
 {
 	Unknown_796920();
 	Unknown5C = false;
@@ -183,7 +183,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 
 
 // @0x796850
-void TakeoffCameraControllerClass::Unknown_0C()
+void TakeoffCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();

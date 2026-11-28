@@ -33,7 +33,7 @@ CameraController02Class::~CameraController02Class()
 }
 
 // 0x797B10
-void CameraController02Class::Unknown_04()
+void CameraController02Class::Start()
 {
 	Unknown10 = 0;
 	Unknown_7981B0();
@@ -154,7 +154,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 }
 
 // 0x798130
-void CameraController02Class::Unknown_0C()
+void CameraController02Class::Stop()
 {
 	switch (Unknown10) {
 		case 0:

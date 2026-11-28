@@ -17,7 +17,7 @@ CameraController01Class::~CameraController01Class()
 }
 
 // @0x794590
-void CameraController01Class::Unknown_04()
+void CameraController01Class::Start()
 {
 	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
 	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
@@ -38,7 +38,7 @@ void CameraController01Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 }
 
 // @0x794670
-void CameraController01Class::Unknown_0C()
+void CameraController01Class::Stop()
 {
 	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
 }

@@ -18,7 +18,7 @@ NullCameraControllerClass::~NullCameraControllerClass()
 }
 
 // 0x798B60
-void NullCameraControllerClass::Unknown_04()
+void NullCameraControllerClass::Start()
 {
 	Unknown0C = Client->Unknown10BC;
 	Unknown10 = Client->Get_Avatar() != NULL;
@@ -30,7 +30,7 @@ void NullCameraControllerClass::Unknown_04()
 void NullCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	if (!Unknown11 && (Flags & 1)) {
-		NullCameraControllerClass::Unknown_04();
+		NullCameraControllerClass::Start();
 	}
 	if (Unknown10) {
 		if (!Client->Get_Avatar()) {
@@ -60,7 +60,7 @@ void NullCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 }
 
 // 0x798CD0
-void NullCameraControllerClass::Unknown_0C()
+void NullCameraControllerClass::Stop()
 {
 }
 

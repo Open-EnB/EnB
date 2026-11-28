@@ -13,9 +13,9 @@ class PLandCameraControllerClass : public CameraControllerClass  // NAME 5: thun
 public:
 	PLandCameraControllerClass(SpaceClientClass *client);			// 0x7946D0
 	virtual ~PLandCameraControllerClass();					// 0x7947C0, deleting 0x794790
-	virtual void Unknown_04();							// +0x04 0x794840
+	virtual void Start();							// +0x04 0x794840  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x794970
-	virtual void Unknown_0C();							// +0x0C 0x7949F0
+	virtual void Stop();							// +0x0C 0x7949F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x794770
 	void Unknown_794A90();								// 0x794A90 (landingpattern.ini: places the module, moves the ship along a spline; not rebuilt)
 

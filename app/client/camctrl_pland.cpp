@@ -43,7 +43,7 @@ PLandCameraControllerClass::~PLandCameraControllerClass()
 }
 
 // @0x794840
-void PLandCameraControllerClass::Unknown_04()
+void PLandCameraControllerClass::Start()
 {
 	Unknown_794A90();
 	Unknown10 = Client->Unknown10BC;
@@ -93,7 +93,7 @@ void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *
 }
 
 // @0x7949F0
-void PLandCameraControllerClass::Unknown_0C()
+void PLandCameraControllerClass::Stop()
 {
 	Unknown0C->Unknown_0C();
 	ClientObjectClass *ship = Client->Get_Avatar();
