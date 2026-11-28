@@ -153,14 +153,14 @@ void SlotDataGadget::Unknown_20(int arg)
 
 
 
-void SlotDataGadget::Unknown_40(bool on)
+void SlotDataGadget::Enable(bool on)
 {
 	if (on) {
 		Unknown_66C360();
 	} else {
 		Unknown_66C2D0();
 	}
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 
@@ -173,9 +173,9 @@ void SlotDataGadget::Unknown_40(bool on)
 
 
 
-bool SlotDataGadget::Unknown_30(float x, float y)
+bool SlotDataGadget::Is_Over(float x, float y)
 {
-	return(RenderObjGadgetClass::Unknown_30(x, y));
+	return(RenderObjGadgetClass::Is_Over(x, y));
 }
 
 

@@ -17,11 +17,11 @@ GadgetShipEquipPipClass::~GadgetShipEquipPipClass()
 }
 
 
-bool GadgetShipEquipPipClass::Unknown_30(float x, float y)
+bool GadgetShipEquipPipClass::Is_Over(float x, float y)
 {
 	Point.X = x;
 	Point.Y = y;
-	return(GadgetPipSceneClass::Unknown_30(x, y));
+	return(GadgetPipSceneClass::Is_Over(x, y));
 }
 
 

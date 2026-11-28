@@ -396,17 +396,17 @@ void ShardInterface::Unknown_616DA0()
 void ShardInterface::Unknown_617190()
 {
 	if (Unknown8C == 0) {
-		Arrows[0]->Unknown_40(false);
+		Arrows[0]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(true);
 	} else {
-		Arrows[0]->Unknown_40(true);
+		Arrows[0]->Enable(true);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(false);
 	}
 	if (Unknown8C >= (int)SortedGalaxies.size() - 6) {
-		Arrows[1]->Unknown_40(false);
+		Arrows[1]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[1])->Unknown_8C(true);
 	} else {
-		Arrows[1]->Unknown_40(true);
+		Arrows[1]->Enable(true);
 		((RenderObjGadgetClass *)Arrows[1])->Unknown_8C(false);
 	}
 }
@@ -438,14 +438,14 @@ void ShardInterface::Unknown_617310()
 	int i;
 	for (i = 0; i < 10; i++) {
 		if ((i != 6 || Unknown9E) && Buttons[i] != NULL) {
-			Buttons[i]->Unknown_40(true);
+			Buttons[i]->Enable(true);
 			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(1.0f);
 		}
 	}
 	for (i = 0; i < 6; i++) {
 		FontSys *pop = Unknown_BE67C4->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
 		if (Unknown8C + i >= (int)SortedGalaxies.size()) {
-			Buttons[i]->Unknown_40(false);
+			Buttons[i]->Enable(false);
 			pop->Set_Hidden(1);
 		} else {
 			pop->Set_Hidden(0);
@@ -454,13 +454,13 @@ void ShardInterface::Unknown_617310()
 	NameGadget->Text->Unknown_Set_2FC(1.0f);
 	for (i = 0; i < 2; i++) {
 		if (Arrows[i]) {
-			Arrows[i]->Unknown_40(true);
+			Arrows[i]->Enable(true);
 		}
 	}
 	if (Unknown9C && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size()) {
 		return;
 	}
-	Buttons[8]->Unknown_40(false);
+	Buttons[8]->Enable(false);
 	Unknown_BE67C4->Get_Style("Accept_fe02a", CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
 }
 
@@ -471,7 +471,7 @@ void ShardInterface::Unknown_617540()
 	int i;
 	for (i = 0; i < 10; i++) {
 		if (Buttons[i] != NULL) {
-			Buttons[i]->Unknown_40(false);
+			Buttons[i]->Enable(false);
 			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
 		}
 	}
@@ -481,7 +481,7 @@ void ShardInterface::Unknown_617540()
 	NameGadget->Text->Unknown_Set_2FC(0.33f);
 	for (i = 0; i < 2; i++) {
 		if (Arrows[i]) {
-			Arrows[i]->Unknown_40(false);
+			Arrows[i]->Enable(false);
 		}
 	}
 }

@@ -455,25 +455,25 @@ void UIRefineryClass::Unknown_5ECEF0()
 		can_stack = false; can_go = false;
 	}
 	if (can_go) {
-		Unknown0BC[2]->Unknown_40(true);
+		Unknown0BC[2]->Enable(true);
 		go->Unknown_Set_2FC(1.0f);
 	} else {
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[2]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[2]->Enable(false);
 		go->Unknown_Set_2FC(0.33f);
 	}
 	if (can_stack) {
-		Unknown0BC[3]->Unknown_40(true);
+		Unknown0BC[3]->Enable(true);
 		stack->Unknown_Set_2FC(1.0f);
 		char text[52];
 		sprintf(text, "Refine %d", iterations->Value + 1);
 		stack->Change_Text(text, 0);
 	} else {
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[3]->Enable(false);
 		stack->Unknown_Set_2FC(0.33f);
 		stack->Change_Text("Refine Stack", 0);
 	}
-	Unknown0BC[1]->Unknown_40(true);
+	Unknown0BC[1]->Enable(true);
 }
 
 // @0x5ED230
@@ -554,8 +554,8 @@ void UIRefineryClass::Unknown_5ED5F0()
 	if (pick >= 0) {
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 2));
 		Unknown0AF0 = 3;
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[3]->Enable(false);
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
@@ -571,8 +571,8 @@ void UIRefineryClass::Unknown_5ED800()
 	if (pick >= 0) {
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(Client->As_Space_Client()), 3));
 		Unknown0AF0 = 3;
-		Unknown0BC[2]->Unknown_40(false);
-		Unknown0BC[3]->Unknown_40(false);
+		Unknown0BC[2]->Enable(false);
+		Unknown0BC[3]->Enable(false);
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));

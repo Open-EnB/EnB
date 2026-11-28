@@ -73,11 +73,11 @@ public:
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { return(NULL); }	// +0x24 0x50A9A0 (the flash's model, where it is and its animation frame)  // NAME 1 [position, frame, indicator]: what 0x6603A0 / 0x6609A0 do with them
 	virtual void Unknown_28(LayerClass *layer) {}						// +0x28 0x50A9C0 (the windows pass their layer)  // NAME 1 [layer]: what the windows pass
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65F4B0 (the event gets the id; the owner's slot +0x44)  // NAME 1 [event, x, y, mask]: what 0x65F780 passes
-	virtual bool Unknown_30(float x, float y) = 0;						// +0x30 (pure; 0x65F780: the pointer over the gadget)  // NAME 1 [x, y]: what 0x65F780 passes
+	virtual bool Is_Over(float x, float y) = 0;						// +0x30 (pure; 0x65F780: the pointer over the gadget)  // NAME 1 [x, y]: what 0x65F780 passes  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65F500 (mask &= +0x10, then slot +0x2C)  // NAME 1 [event, x, y, mask]: what 0x65F780 passes
 	virtual int Unknown_38() { return(0); }								// +0x38 0x50A9E0
 	virtual int Unknown_3C(int arg) { return(0); }						// +0x3C 0x50AA00  // NAME 1 [arg]: neutral
-	virtual void Unknown_40(bool on);									// +0x40 0x65F640 (bit 5 of +0x2C; off: the held gadgets and the flash cleared)  // NAME 1 [on]: neutral
+	virtual void Enable(bool on);									// +0x40 0x65F640 (bit 5 of +0x2C; off: the held gadgets and the flash cleared)  // NAME 1 [on]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_44(unsigned int mask, KernelEventClass *event, GadgetClass *gadget) {}	// +0x44 0x50AA20 (slot +0x2C: an owned gadget's event)  // NAME 1 [mask, event, gadget]: what 0x65F4B0 passes
 	virtual void Set_Owner(GadgetClass *owner) { Owner = owner; }		// +0x48 0x50AA40  // NAME 1: neutral (D10): the member it sets
 	virtual GadgetClass *Get_Owner() { return(Owner); }					// +0x4C 0x50AA60  // NAME 1: neutral (D10): the member it returns
@@ -150,7 +150,7 @@ class RectangleGadgetClass : public GadgetClass  // NAME 2: what it is, a screen
 {
 public:
 	RectangleGadgetClass(int a, int b, int c, int d, int e);	// 0x660D30 (intrface.cpp passes 0, 0, 0, 0, 0)  // NAME 1 [a, b, c, d, e]: neutral
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x660DD0
+	virtual bool Is_Over(float x, float y);							// +0x30 0x660DD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x660E40  // NAME 1 [box]: what it fills  // NAME 3: override of the NAME 5 virtual
 
 	float X;															// +0x30 (the constructor's a / 640: 0x660DD0's test, 0x660E40's box)  // NAME 1: what 0x660DD0 tests

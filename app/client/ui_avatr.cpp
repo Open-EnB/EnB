@@ -64,7 +64,7 @@ public:
 	void Unknown_5859A0();								// 0x5859A0 (0x556290, once the gadget is in)
 	void Show(bool on)		// NAME 1: neutral (D10): inline (0x556630)
 	{
-		Gadget->Unknown_40(on);
+		Gadget->Enable(on);
 		Gadget->Unknown_8C(!on);
 		Pull->Set_Hidden(!on);
 	}
@@ -602,7 +602,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
 	Unknown_556630(0, true);
 	if (Unknown094) {
-		Unknown094->Unknown_40(true);
+		Unknown094->Enable(true);
 	}
 	Unknown_55AFD0();
 	Unknown_556B20(0);
@@ -655,11 +655,11 @@ void AvatarCreationInterface::Unknown_60()
 	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
-		if (Unknown094) Unknown094->Unknown_40(false);
+		if (Unknown094) Unknown094->Enable(false);
 	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
-		if (Unknown094) Unknown094->Unknown_40(true);
+		if (Unknown094) Unknown094->Enable(true);
 	}
 	if (Unknown088 == 2) {
 		Unknown_55A1F0(0);
@@ -911,17 +911,17 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 	switch (tab) {
 		case 0:
 			if (Unknown180) {
-				Unknown180->Gadget->Unknown_40(false);
+				Unknown180->Gadget->Enable(false);
 				Unknown180->Gadget->Unknown_8C(true);
 				Unknown180->Pull->Set_Hidden(true);
 			}
 			if (Unknown160) {
-				Unknown160->Gadget->Unknown_40(false);
+				Unknown160->Gadget->Enable(false);
 				Unknown160->Gadget->Unknown_8C(true);
 				Unknown160->Pull->Set_Hidden(true);
 			}
 			if (Unknown16C) {
-				Unknown16C->Gadget->Unknown_40(false);
+				Unknown16C->Gadget->Enable(false);
 				Unknown16C->Gadget->Unknown_8C(true);
 				Unknown16C->Pull->Set_Hidden(true);
 			}
@@ -929,7 +929,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 		case 1:
 			{
 				for (i = 16; i < 35; i++) {
-					Unknown0D8[i - 16]->Unknown_40(on);
+					Unknown0D8[i - 16]->Enable(on);
 					Unknown0D8[i - 16]->Unknown_8C(!on);
 					if (UIAvatrParts[i].Text) {
 						FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
@@ -937,20 +937,20 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					}
 				}
 				if (Unknown180) {
-					Unknown180->Gadget->Unknown_40(on);
+					Unknown180->Gadget->Enable(on);
 					Unknown180->Gadget->Unknown_8C(!on);
 					Unknown180->Pull->Set_Hidden(!on);
 				}
 				if (Unknown160) {
-					Unknown160->Gadget->Unknown_40(false);
+					Unknown160->Gadget->Enable(false);
 					Unknown160->Gadget->Unknown_8C(true);
 					Unknown160->Pull->Set_Hidden(true);
 				}
 				RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 				if (desc->Desc.Gender == 1) {
-					Unknown0D8[2]->Unknown_40(false);
+					Unknown0D8[2]->Enable(false);
 					Unknown0D8[2]->Unknown_8C(true);
-					Unknown0D8[3]->Unknown_40(false);
+					Unknown0D8[3]->Enable(false);
 					Unknown0D8[3]->Unknown_8C(true);
 					FontSys *text = Unknown_BE67C4->Get_Style("beard_fe_avatar00", model.Peek());
 					if (text) text->Set_Hidden(true);
@@ -959,7 +959,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 			break;
 		case 2:
 			for (i = 35; i < 50; i++) {
-				Unknown124[i - 35]->Unknown_40(on);
+				Unknown124[i - 35]->Enable(on);
 				Unknown124[i - 35]->Unknown_8C(!on);
 				if (UIAvatrParts[i].Text) {
 					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
@@ -967,17 +967,17 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 				}
 			}
 			if (Unknown180) {
-				Unknown180->Gadget->Unknown_40(on);
+				Unknown180->Gadget->Enable(on);
 				Unknown180->Gadget->Unknown_8C(!on);
 				Unknown180->Pull->Set_Hidden(!on);
 			}
 			if (Unknown160) {
-				Unknown160->Gadget->Unknown_40(on);
+				Unknown160->Gadget->Enable(on);
 				Unknown160->Gadget->Unknown_8C(!on);
 				Unknown160->Pull->Set_Hidden(!on);
 			}
 			if (Unknown16C) {
-				Unknown16C->Gadget->Unknown_40(false);
+				Unknown16C->Gadget->Enable(false);
 				Unknown16C->Gadget->Unknown_8C(true);
 				Unknown16C->Pull->Set_Hidden(true);
 			}
@@ -1050,11 +1050,11 @@ void AvatarCreationInterface::Unknown_5571D0()
 	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
-		if (Unknown094) Unknown094->Unknown_40(false);
+		if (Unknown094) Unknown094->Enable(false);
 	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
-		if (Unknown094) Unknown094->Unknown_40(true);
+		if (Unknown094) Unknown094->Enable(true);
 	}
 }
 
@@ -1095,14 +1095,14 @@ void AvatarCreationInterface::Unknown_558170()
 void AvatarCreationInterface::Unknown_5598A0()
 {
 	Unknown_556630(0, true);
-	if (Unknown094) Unknown094->Unknown_40(true);
+	if (Unknown094) Unknown094->Enable(true);
 }
 
 // 0x5598D0
 void AvatarCreationInterface::Unknown_5598D0()
 {
 	Unknown_556630(0, false);
-	if (Unknown094) Unknown094->Unknown_40(false);
+	if (Unknown094) Unknown094->Enable(false);
 }
 
 // The avatar's Desc through avatar.h's Get_Desc, out of line in the client (0x559490, emitted here)
@@ -1258,7 +1258,7 @@ void AvatarCreationInterface::Unknown_55B2D0()
 	desc.Get_Facial_Feature(movable, scale);
 	Unknown17C = (float)scale;
 	if (Unknown088 == 1) {
-		Unknown16C->Gadget->Unknown_40(movable);
+		Unknown16C->Gadget->Enable(movable);
 		Unknown16C->Gadget->Unknown_8C(!movable);
 		Unknown16C->Pull->Set_Hidden(!movable);
 		if (!movable) {
@@ -1269,9 +1269,9 @@ void AvatarCreationInterface::Unknown_55B2D0()
 		if (!(Unknown17C > 1.0f)) {
 			zoom = false;
 		}
-		Unknown0D8[17]->Unknown_40(zoom);
+		Unknown0D8[17]->Enable(zoom);
 		Unknown0D8[17]->Unknown_8C(!zoom);
-		Unknown0D8[18]->Unknown_40(zoom);
+		Unknown0D8[18]->Enable(zoom);
 		Unknown0D8[18]->Unknown_8C(!zoom);
 		if (!zoom) {
 			Unknown170.Z = 1.0f;
@@ -1289,15 +1289,15 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	if (zoom == 1) {
 		Unknown170.Z = WWMath::Max(Unknown170.Z - step, 0.5f);
 		if (Unknown170.Z == 0.5f) {
-			Unknown0D8[17]->Unknown_40(false);
+			Unknown0D8[17]->Enable(false);
 		}
-		Unknown0D8[18]->Unknown_40(true);
+		Unknown0D8[18]->Enable(true);
 	} else if (zoom == 2) {
 		Unknown170.Z = WWMath::Min(step + Unknown170.Z, Unknown17C);
 		if (Unknown170.Z == Unknown17C) {
-			Unknown0D8[18]->Unknown_40(false);
+			Unknown0D8[18]->Enable(false);
 		}
-		Unknown0D8[17]->Unknown_40(true);
+		Unknown0D8[17]->Enable(true);
 	}
 	Unknown_55A550(1, 0, 0, 0);
 }

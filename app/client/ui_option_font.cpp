@@ -155,7 +155,7 @@ void OptionFontInterface::Unknown_54()
 		}
 		SameCheck->Unknown_7E8030(same);
 		if (FontNames.size() <= 1) {
-			SameCheck->Unknown_40(false);
+			SameCheck->Enable(false);
 			SameCheck->Unknown_8C(true);
 			RefCountPtr<FontSys> same_text = Unknown_BE67C4->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
 			if (same_text) {

@@ -254,7 +254,7 @@ void UISymbolChatClass::Unknown_60()
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
-		if (!Gadget->Unknown_30(x, y)) {
+		if (!Gadget->Is_Over(x, y)) {
 			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
 				Unknown_5C();
 			}

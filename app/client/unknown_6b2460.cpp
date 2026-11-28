@@ -182,10 +182,10 @@ void Unknown6B2460Class::Unknown_6B3030()
 		unsigned int index = Top + i;
 		if (index < Items.size()) {
 			RowTexts[i]->Change_Text(Items[index].c_str(), 0);
-			Rows[i]->Unknown_40(true);
+			Rows[i]->Enable(true);
 		} else {
 			RowTexts[i]->Change_Text("", 0);
-			Rows[i]->Unknown_40(false);
+			Rows[i]->Enable(false);
 		}
 	}
 }
@@ -196,7 +196,7 @@ void Unknown6B2460Class::Unknown_6B30D0()
 	Top = -1;
 	Unknown_6B2F60(Items.size());
 	Selected = -1;
-	Buttons[1]->Unknown_40(false);
+	Buttons[1]->Enable(false);
 }
 
 // 0x6B31A0
@@ -206,7 +206,7 @@ void Unknown6B2460Class::Unknown_6B31A0()
 	float y = 0.0f;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Unknown_30(x, y) || Top + i == Selected) {
+		if (Rows[i]->Is_Over(x, y) || Top + i == Selected) {
 			RowTexts[i]->Unknown_6CE910(true);
 		} else {
 			RowTexts[i]->Unknown_6CE910(false);
@@ -220,7 +220,7 @@ void Unknown6B2460Class::Unknown_6B3240(int row)
 	int size = Items.size();
 	if (Top + row < size) {
 		Selected = Top + row;
-		Buttons[1]->Unknown_40(true);
+		Buttons[1]->Enable(true);
 	}
 }
 
@@ -230,17 +230,17 @@ void Unknown6B2460Class::Unknown_6B32B0(bool on)
 	int i;
 	for (i = 0; i < 4; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Rows[i]) {
-			Rows[i]->Unknown_40(on);
+			Rows[i]->Enable(on);
 		}
 	}
 	if (on) {
 		if (Selected < 0) {
-			Buttons[1]->Unknown_40(false);
+			Buttons[1]->Enable(false);
 		}
 	}
 }

@@ -164,9 +164,9 @@ UISliderGadget::~UISliderGadget()
 
 
 
-void UISliderGadget::Unknown_40(bool on)
+void UISliderGadget::Enable(bool on)
 {
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 
@@ -191,7 +191,7 @@ void UISliderGadget::Unknown_40(bool on)
 
 
 
-bool UISliderGadget::Unknown_30(float x, float y)
+bool UISliderGadget::Is_Over(float x, float y)
 {
 	Unknown0C8.X = x * 640.0f - 320.0f;
 	Unknown0C8.Y = (-480.0f * y) + 240.0f;
@@ -208,7 +208,7 @@ bool UISliderGadget::Unknown_30(float x, float y)
 		Unknown0C0.X = 0;
 		Unknown0C0.Y = 0;
 	}
-	return(RenderObjGadgetClass::Unknown_30(x, y));
+	return(RenderObjGadgetClass::Is_Over(x, y));
 }
 
 

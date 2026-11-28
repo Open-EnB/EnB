@@ -226,7 +226,7 @@ void ChatWindowInterface::Unknown_A0(unsigned int count)
 // 0x5701C0
 void ChatWindowInterface::Activate()
 {
-	UnknownA4->Unknown_40(true);
+	UnknownA4->Enable(true);
 	if (UnknownDC->Is_Enabled()) {
 		Unknown_5715F0(true, true);
 		Unknown_571470(true);
@@ -237,7 +237,7 @@ void ChatWindowInterface::Activate()
 // 0x570210
 void ChatWindowInterface::Unknown_5C()
 {
-	UnknownA4->Unknown_40(false);
+	UnknownA4->Enable(false);
 	if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
 	UnknownD8->Hide();
 	InterfaceClass::Unknown_5C();
@@ -513,13 +513,13 @@ void ChatWindowInterface::Unknown_5715F0(bool on, bool force)
 	if (on) {
 		if (!Unknown44) return;
 		InterfaceSortScopeClass scope(this);
-		UnknownDC->Unknown_40(true);
+		UnknownDC->Enable(true);
 		UnknownDC->Unknown_8C(false);
 		const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
 		UnknownD4->Set_Hidden(false);
 		UnknownD8->Unknown_685A30(Create_Peek((SceneClass *)scene));
 	} else {
-		UnknownDC->Unknown_40(false);
+		UnknownDC->Enable(false);
 		UnknownDC->Unknown_8C(true);
 		if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
 		UnknownD4->Set_Hidden(true);

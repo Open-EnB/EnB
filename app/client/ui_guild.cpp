@@ -374,11 +374,11 @@ void UIGuildClass::Unknown_81ABA0()
 		if (index < Unknown0CC.size()) {
 			Unknown138[i]->Change_Text(Unknown0CC[index]->Name.c_str(), 0);
 			Unknown154[i]->Change_Text(Unknown0CC[index]->Location.c_str(), 0);
-			Unknown11C[i]->Unknown_40(true);
+			Unknown11C[i]->Enable(true);
 		} else {
 			Unknown138[i]->Change_Text(" ", 0);
 			Unknown154[i]->Change_Text(" ", 0);
-			Unknown11C[i]->Unknown_40(false);
+			Unknown11C[i]->Enable(false);
 		}
 	}
 }
@@ -451,11 +451,11 @@ void UIGuildClass::Unknown_81AEB0()
 	int last = Unknown0CC.size() - 1;
 	Top = (Top < last) ? Top : last;
 	Unknown_81AAD0(Unknown0CC.size());
-	Unknown0E8[3]->Unknown_40(false);
-	Unknown0E8[4]->Unknown_40(false);
-	Unknown0E8[2]->Unknown_40(false);
-	Unknown0E8[6]->Unknown_40(false);
-	Unknown0E8[11]->Unknown_40(false);
+	Unknown0E8[3]->Enable(false);
+	Unknown0E8[4]->Enable(false);
+	Unknown0E8[2]->Enable(false);
+	Unknown0E8[6]->Enable(false);
+	Unknown0E8[11]->Enable(false);
 }
 
 // 0x81B350
@@ -465,7 +465,7 @@ void UIGuildClass::Unknown_81B350()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Unknown11C[i]->Unknown_30(x, y) || Top + i == Selection) {
+		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
 			Unknown138[i]->Unknown_6CE910(true);
 			Unknown154[i]->Unknown_6CE910(true);
 		} else {
@@ -516,7 +516,7 @@ void UIGuildClass::Unknown_81BA60(bool on)
 	int i;
 	for (i = 0; i < 13; i++) {
 		if (Unknown0E8[i]) {
-			Unknown0E8[i]->Unknown_40(on);
+			Unknown0E8[i]->Enable(on);
 			if (on) {
 				GadgetClass::Set_Tooltip(Unknown0E8[i], "UI_GUILD", Unknown_BA7F10[i]);
 			} else {
@@ -526,35 +526,35 @@ void UIGuildClass::Unknown_81BA60(bool on)
 	}
 	for (i = 0; i < 7; i++) {
 		if (Unknown11C[i]) {
-			Unknown11C[i]->Unknown_40(on);
+			Unknown11C[i]->Enable(on);
 		}
 	}
 	if (on && Client->As_Space_Client()->Unknown_728300()) {
-		Unknown0E8[12]->Unknown_40(Unknown170 & 1);
-		Unknown0E8[10]->Unknown_40((Unknown170 >> 2) & 1);
-		Unknown0E8[1]->Unknown_40((Unknown170 >> 3) & 1);
-		Unknown0E8[2]->Unknown_40((Unknown170 >> 4) & 1);
-		Unknown0E8[7]->Unknown_40((Unknown170 >> 5) & 1);
-		Unknown0E8[5]->Unknown_40((Unknown170 >> 8) & 1);
-		Unknown0E8[8]->Unknown_40((Unknown170 >> 10) & 1);
-		Unknown0E8[9]->Unknown_40((Unknown170 >> 11) & 1);
+		Unknown0E8[12]->Enable(Unknown170 & 1);
+		Unknown0E8[10]->Enable((Unknown170 >> 2) & 1);
+		Unknown0E8[1]->Enable((Unknown170 >> 3) & 1);
+		Unknown0E8[2]->Enable((Unknown170 >> 4) & 1);
+		Unknown0E8[7]->Enable((Unknown170 >> 5) & 1);
+		Unknown0E8[5]->Enable((Unknown170 >> 8) & 1);
+		Unknown0E8[8]->Enable((Unknown170 >> 10) & 1);
+		Unknown0E8[9]->Enable((Unknown170 >> 11) & 1);
 	}
 	if (Selection < 0) {
-		Unknown0E8[2]->Unknown_40(false);
-		Unknown0E8[3]->Unknown_40(false);
-		Unknown0E8[4]->Unknown_40(false);
-		Unknown0E8[6]->Unknown_40(false);
-		Unknown0E8[11]->Unknown_40(false);
+		Unknown0E8[2]->Enable(false);
+		Unknown0E8[3]->Enable(false);
+		Unknown0E8[4]->Enable(false);
+		Unknown0E8[6]->Enable(false);
+		Unknown0E8[11]->Enable(false);
 		Unknown_81ABA0();
 		return;
 	}
 	int rank = Unknown_81C930(Unknown0CC[Selection]->Location);
 	int own = Client->As_Space_Client()->Unknown_728370();
-	Unknown0E8[3]->Unknown_40(rank < Unknown174 && rank < own);
-	Unknown0E8[2]->Unknown_40(rank <= Unknown178 && rank <= own);
-	Unknown0E8[4]->Unknown_40(rank > Unknown17C && rank < own);
-	Unknown0E8[6]->Unknown_40((Unknown170 >> 9) & 1);
-	Unknown0E8[11]->Unknown_40((Unknown170 >> 1) & 1);
+	Unknown0E8[3]->Enable(rank < Unknown174 && rank < own);
+	Unknown0E8[2]->Enable(rank <= Unknown178 && rank <= own);
+	Unknown0E8[4]->Enable(rank > Unknown17C && rank < own);
+	Unknown0E8[6]->Enable((Unknown170 >> 9) & 1);
+	Unknown0E8[11]->Enable((Unknown170 >> 1) & 1);
 	Unknown_81ABA0();
 }
 

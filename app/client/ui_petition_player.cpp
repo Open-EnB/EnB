@@ -152,7 +152,7 @@ void UIPetitionPlayerClass::Unknown_7C(UIViewClass *view, bool arg)
 void UIPetitionPlayerClass::Unknown_5D5F00(int key)
 {
 	for (int i = 2; i <= 6; i++) {
-		Buttons[i]->Unknown_40(i == key);
+		Buttons[i]->Enable(i == key);
 	}
 }
 
@@ -160,7 +160,7 @@ void UIPetitionPlayerClass::Unknown_5D5F00(int key)
 void UIPetitionPlayerClass::Unknown_5D5F40()
 {
 	for (int i = 2; i < 7; i++) {
-		Buttons[i]->Unknown_40(true);
+		Buttons[i]->Enable(true);
 	}
 }
 

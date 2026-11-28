@@ -100,7 +100,7 @@ class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' 
 public:
 	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
 	virtual ~UIScutBankGadgetClass();					// 0x612740 (slot 0x612710)
-	virtual void Unknown_40(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
+	virtual void Enable(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
 	void Unknown_612820(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 3 [num]: the FAIL_IFs'
 
 	RenderObjClass *GroupRObj[NUM_GROUPS];				// +0x64 (FAIL_IF '!GroupRObj[lp]' l.978)  // NAME 3: the FAIL_IF's
@@ -619,7 +619,7 @@ bool UIScutBarClass::Unknown_611BD0(GadgetClass *gadget, int bttn_idx, int group
 	if (show) {
 		Unknown_611F60(group);
 	} else if (gadget) {
-		Bank->Unknown_40(true);
+		Bank->Enable(true);
 	}
 	return(true);
 }
@@ -724,7 +724,7 @@ void UIScutBarClass::Unknown_611F60(int group)
 			GadgetClass::Set_Tooltip(ProxyButtons[lp], "UI_SCUT", "SHORTCUTS");
 		}
 	}
-	Bank->Unknown_40(groups > 1);
+	Bank->Enable(groups > 1);
 }
 
 
@@ -990,10 +990,10 @@ UIScutBankGadgetClass::~UIScutBankGadgetClass()
 }
 
 
-void UIScutBankGadgetClass::Unknown_40(bool on)
+void UIScutBankGadgetClass::Enable(bool on)
 {
 	GroupRObj[Group]->Set_Hidden(!on);
-	ButtonGadgetClass::Unknown_40(on);
+	ButtonGadgetClass::Enable(on);
 }
 
 

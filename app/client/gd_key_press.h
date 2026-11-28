@@ -29,8 +29,8 @@ public:
 	KeyPressGadget();									// 0x66A700 (mask 0xFFFF; sort -1000; off)
 	virtual ~KeyPressGadget();							// +0x00 0x66A7D0 (deleting 0x66A7A0)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66A880 (mask 0x100: the key taken, its release turns the gadget off; else Shift / Ctrl / Alt held)  // NAME 1 [event, x, y, mask]: GadgetClass's
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x66A860 (over it while it is on)  // NAME 1 [x, y]: GadgetClass's
-	virtual void Unknown_40(bool on);					// +0x40 0x66A9C0 (FAIL_IF '!Text && ...' l.117: on clears the key)  // NAME 1 [on]: GadgetClass's
+	virtual bool Is_Over(float x, float y);			// +0x30 0x66A860 (over it while it is on)  // NAME 1 [x, y]: GadgetClass's  // NAME 3: override of the NAME 5 virtual
+	virtual void Enable(bool on);					// +0x40 0x66A9C0 (FAIL_IF '!Text && ...' l.117: on clears the key)  // NAME 1 [on]: GadgetClass's  // NAME 3: override of the NAME 5 virtual
 
 	void Set_Text(const RefCountPtr<FontSys> &text);	// 0x66AAD0 (FAIL_IF 'Is_Enabled()' l.135: the text the key is shown in)  // NAME 3: the client's FAIL_IF 'KeyPressGadget::Set_Text()'; NAME 2 [text]: the member it sets
 	void Unknown_66AB50();								// 0x66AB50 (FAIL_IF '!Text' l.146: the key's name into the text, "????" for none)

@@ -293,8 +293,8 @@ bool UITreeMClass::Refresh()
 				line->String->Change_Text(text, 0);
 			}
 			if (item->Flags & 1) {
-				line->PlusMinus->Unknown_40(true);
-				line->Desc->Unknown_40(true);
+				line->PlusMinus->Enable(true);
+				line->Desc->Enable(true);
 				if (item->Flags & 2) {
 					line->PlusMinus->Unknown_90(MinusTexture);
 				} else {
@@ -302,19 +302,19 @@ bool UITreeMClass::Refresh()
 				}
 			} else {
 				if (item->Level != 0) {
-					line->PlusMinus->Unknown_40(false);
+					line->PlusMinus->Enable(false);
 				} else {
 					line->PlusMinus->Unknown_90(NoneTexture);
-					line->PlusMinus->Unknown_40(true);
+					line->PlusMinus->Enable(true);
 				}
-				line->Desc->Unknown_40(true);
+				line->Desc->Enable(true);
 			}
 			Shown[i] = item;
 			item = Next_Shown(item);
 		} else {
 			line->String->Change_Text(" ", 0);
-			line->PlusMinus->Unknown_40(false);
-			line->Desc->Unknown_40(false);
+			line->PlusMinus->Enable(false);
+			line->Desc->Enable(false);
 			Shown[i] = NULL;
 		}
 	}

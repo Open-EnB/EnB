@@ -71,13 +71,13 @@ void UIGroupOptClass::Unknown_54()
 				GadgetClass::Set_Tooltip(Unknown0AC[i], "UI_FIND_LEAVE", Unknown_B7FD64[i]);
 			}
 			if (i >= 3) {
-				Unknown0AC[i]->Unknown_40(false);
+				Unknown0AC[i]->Enable(false);
 			}
 		}
 		for (i = 0; i < 5; i++) {
 			Unknown0C0[i] = Add_Check_Button(i + 7, Unknown_B7FD7C[i], Unknown_B7FD94[i]);
 			if (i >= 1) {
-				Unknown0C0[i]->Unknown_40(false);
+				Unknown0C0[i]->Enable(false);
 			}
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -286,12 +286,12 @@ void UIGroupOptClass::Unknown_59B910(bool on)
 	int i;
 	for (i = 0; i < 5; i++) {
 		if (Unknown0AC[i]) {
-			Unknown0AC[i]->Unknown_40(on);
+			Unknown0AC[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 5; i++) {
 		if (Unknown0C0[i]) {
-			Unknown0C0[i]->Unknown_40(on);
+			Unknown0C0[i]->Enable(on);
 		}
 	}
 	if (on) {
@@ -303,33 +303,33 @@ void UIGroupOptClass::Unknown_59B910(bool on)
 void UIGroupOptClass::Unknown_59B990()
 {
 	if (Unknown_59BBC0()) {
-		Unknown0AC[1]->Unknown_40(false);
+		Unknown0AC[1]->Enable(false);
 		if (Unknown_59BC00()) {
-			Unknown0AC[4]->Unknown_40(true);
-			Unknown0C0[1]->Unknown_40(true);
-			Unknown0C0[2]->Unknown_40(true);
-			Unknown0C0[3]->Unknown_40(true);
+			Unknown0AC[4]->Enable(true);
+			Unknown0C0[1]->Enable(true);
+			Unknown0C0[2]->Enable(true);
+			Unknown0C0[3]->Enable(true);
 		} else {
-			Unknown0AC[3]->Unknown_40(true);
-			Unknown0C0[1]->Unknown_40(false);
-			Unknown0C0[2]->Unknown_40(false);
-			Unknown0C0[3]->Unknown_40(false);
+			Unknown0AC[3]->Enable(true);
+			Unknown0C0[1]->Enable(false);
+			Unknown0C0[2]->Enable(false);
+			Unknown0C0[3]->Enable(false);
 		}
 		Unknown0C0[1]->Unknown_8C(false);
 		Unknown0C0[2]->Unknown_8C(false);
 		Unknown0C0[3]->Unknown_8C(false);
 	} else {
-		Unknown0AC[1]->Unknown_40(true);
-		Unknown0AC[3]->Unknown_40(false);
-		Unknown0AC[4]->Unknown_40(false);
-		Unknown0C0[1]->Unknown_40(false);
-		Unknown0C0[2]->Unknown_40(false);
+		Unknown0AC[1]->Enable(true);
+		Unknown0AC[3]->Enable(false);
+		Unknown0AC[4]->Enable(false);
+		Unknown0C0[1]->Enable(false);
+		Unknown0C0[2]->Enable(false);
 		Unknown0C0[1]->Unknown_8C(true);
 		Unknown0C0[2]->Unknown_8C(true);
-		Unknown0C0[3]->Unknown_40(true);
+		Unknown0C0[3]->Enable(true);
 		Unknown0C0[3]->Unknown_8C(false);
 	}
-	Unknown0C0[4]->Unknown_40(false);
+	Unknown0C0[4]->Enable(false);
 	Unknown0C0[4]->Unknown_8C(true);
 }
 

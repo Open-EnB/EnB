@@ -56,7 +56,7 @@ void DynamicWindowGadgetClass::Set_Dynamic_Object(const RefCountPtr<DynamicWindo
 
 
 
-bool DynamicWindowGadgetClass::Unknown_30(float x, float y)
+bool DynamicWindowGadgetClass::Is_Over(float x, float y)
 {
 	FAIL_IF(!DynamicObject) {
 		return(false);

@@ -193,7 +193,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 	if (key == 14) return(true);
 
 	if (EditKey) {
-		KeyPress->Unknown_40(false);
+		KeyPress->Enable(false);
 		EditKey = NULL;
 		Refresh();
 	}
@@ -298,7 +298,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 		EditKey = *keys_it;
 		if (EditKey) {
 			FontSys *font = ((RenderObjGadgetClass *)bttn)->Unknown34;	KeyPress->Set_Text(Create_Peek(font));	// NAME 1 [font]: what it holds
-			KeyPress->Unknown_40(true);
+			KeyPress->Enable(true);
 			return(true);
 		}
 		G_ASSERT(false);
@@ -514,22 +514,22 @@ void UIOptionControlKeysClass::Refresh()
 		FAIL_IF(!Secondary[lp]) continue;
 		FAIL_IF(!HardCodedKey[lp]) continue;
 		if (keys_it == CurrentKeys.end()) {
-			Primary[lp]->Unknown_40(false);
-			Secondary[lp]->Unknown_40(false);
+			Primary[lp]->Enable(false);
+			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Set_Hidden(true);
 			KeyName[lp]->Change_Text("", 0);
 			continue;
 		}
 		const std::string &hard_coded = (*keys_it)->Get_Unknown20();	// NAME 1: neutral (D10)
 		if (hard_coded.length() == 0) {
-			Primary[lp]->Unknown_40(true);
-			Secondary[lp]->Unknown_40(true);
+			Primary[lp]->Enable(true);
+			Secondary[lp]->Enable(true);
 			std::string key_text;						// NAME 1: neutral (D10)
 			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_String(0, key_text));
 			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_String(1, key_text));
 		} else {
-			Primary[lp]->Unknown_40(false);
-			Secondary[lp]->Unknown_40(false);
+			Primary[lp]->Enable(false);
+			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Change_Text(hard_coded.c_str(), 0);
 			HardCodedKey[lp]->Set_Hidden(false);
 			HardCodedKey[lp]->Unknown_6CE910(false);

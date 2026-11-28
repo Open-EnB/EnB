@@ -95,10 +95,10 @@ bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 	return(true);
 }
 
-void ResizeGadget::Unknown_40(bool on)
+void ResizeGadget::Enable(bool on)
 {
 	Unknown_8C(!on);
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 void ResizeGadget::Unknown_66BDA0()

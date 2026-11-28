@@ -35,7 +35,7 @@ public:
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(this); }	// +0x08 0x51AD20 (itself)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66C530 (the model and its position, while bit 3)
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x66C5B0 (the layer replaced, the model moved with it)
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)
+	virtual bool Is_Over(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5: thunk order probable, binary.md 5.11

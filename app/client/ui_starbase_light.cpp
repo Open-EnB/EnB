@@ -143,7 +143,7 @@ class Unknown_671300Class : public GadgetClass	// NAME 1: neutral (D10)
 {
 public:
 	Unknown_671300Class(RenderObjClass *area, int a, int b, int c, int d);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 1 [area, a, b, c, d]: neutral
-	virtual bool Unknown_30(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
+	virtual bool Is_Over(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
 	void Unknown_671630();								// 0x671630 (the buttons' flags off)
 	char Unknown30[0x64 - 0x30];						// +0x30
 	bool Unknown64;										// +0x64 (the left button held)
@@ -472,9 +472,9 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[0]->Unknown_8C(false);
 		Slider[1]->Unknown_8C(false);
 		Slider[2]->Unknown_8C(false);
-		Slider[0]->Unknown_40(true);
-		Slider[1]->Unknown_40(true);
-		Slider[2]->Unknown_40(true);
+		Slider[0]->Enable(true);
+		Slider[1]->Enable(true);
+		Slider[2]->Enable(true);
 		Slider[0]->Set_Value(Atten[Current].X, false);
 		Slider[1]->Set_Value(Atten[Current].Y, false);
 		Starbase->Unknown_640F30(Current, Atten[Current].Y);
@@ -493,9 +493,9 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[0]->Unknown_8C(true);
 		Slider[1]->Unknown_8C(true);
 		Slider[2]->Unknown_8C(true);
-		Slider[0]->Unknown_40(false);
-		Slider[1]->Unknown_40(false);
-		Slider[2]->Unknown_40(false);
+		Slider[0]->Enable(false);
+		Slider[1]->Enable(false);
+		Slider[2]->Enable(false);
 		Unknown_647F30(AmbientPosition);
 		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("GO_light02a", InterfaceMesh);
 		char buffer[64];

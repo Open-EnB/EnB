@@ -207,7 +207,7 @@ void UICommandsClass::Unknown_57CB20(bool on)
 {
 	for (int i = 0; i < 2; i++) {
 		if (Buttons[i] != NULL) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 }

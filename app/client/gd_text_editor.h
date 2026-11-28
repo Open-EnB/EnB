@@ -32,7 +32,7 @@ public:
 	TextEditorGadget(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 [iface, model, font, maxlen, text]: what the windows pass; NAME 3 [slider]: the FAIL_IF's
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)  // NAME 1 [event, x, y, mask]: the base's
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's
+	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_68();							// +0x68 0x6725B0 (held: the lines' 0x6CE910 on)
 	virtual void Unknown_6C();							// +0x6C 0x672680 (released: off, the cursor hidden)
 	virtual void Unknown_74();							// +0x74 0x672740 (the cursor into the layer's scene)

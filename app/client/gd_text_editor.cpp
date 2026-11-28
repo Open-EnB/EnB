@@ -204,7 +204,7 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 	}
 }
 // @0x6720A0
-bool TextEditorGadget::Unknown_30(float x, float y)
+bool TextEditorGadget::Is_Over(float x, float y)
 {
 	if (Slider) {
 		if (Slider->Is_Held()) {
@@ -215,7 +215,7 @@ bool TextEditorGadget::Unknown_30(float x, float y)
 			Update_Lines(false);
 		}
 	}
-	return RenderObjGadgetClass::Unknown_30(x, y);
+	return RenderObjGadgetClass::Is_Over(x, y);
 }
 
 // @0x672120
@@ -265,7 +265,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		}
 		if (mask & 5) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
-			if (!RenderObjGadgetClass::Unknown_30(x, y) || Unknown_6735A0(x, y)) {
+			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
 				Drop_Focus();
 			} else if (mask & 1) {
 				Unknown_6732F0(x, y);

@@ -52,7 +52,7 @@ void UIManuUnknownC0Class::Unknown_5B74F0(bool on)
 	if (on) {
 		for (int i = 0; i < 5; i++) {
 			if (Gadgets[i] != NULL) {
-				Gadgets[i]->Unknown_40(false);
+				Gadgets[i]->Enable(false);
 				Gadgets[i]->Unknown_8C(true);
 			}
 			if (Unknown14[i] != NULL) {
@@ -129,7 +129,7 @@ void UIManuUnknownC0Class::Unknown_5B7570(bool *disabled, int primary, int categ
 			}
 			IDs[count] = i;
 			if (Gadgets[count] != NULL) {
-				Gadgets[count]->Unknown_40(true);
+				Gadgets[count]->Enable(true);
 				Gadgets[count]->Unknown_8C(true);
 			}
 			if (Unknown14[count] != NULL) {
@@ -144,7 +144,7 @@ void UIManuUnknownC0Class::Unknown_5B7570(bool *disabled, int primary, int categ
 	for (int j = count; j < 5; j++) {
 		IDs[j] = -1;
 		if (Gadgets[j] != NULL) {
-			Gadgets[j]->Unknown_40(false);
+			Gadgets[j]->Enable(false);
 			Gadgets[count]->Unknown_8C(true);
 		}
 		if (Unknown14[j] != NULL) {
@@ -175,7 +175,7 @@ void UIManuUnknownC0Class::Unknown_5B7880()
 			if (Unknown3C == -1) {
 				Unknown40--;
 				if (Unknown40 >= 0) {
-					Gadgets[Unknown40]->Unknown_40(false);
+					Gadgets[Unknown40]->Enable(false);
 					Gadgets[Unknown40]->Unknown_8C(true);
 					Unknown14[Unknown40]->Set_Hidden(true);
 					return;

@@ -215,7 +215,7 @@ void StarmapPIPClass::Unknown_14()
 	Unknown50 = false;
 	Unknown51 = false;
 	if (ViewportGadget) {
-		ViewportGadget->Unknown_40(false);
+		ViewportGadget->Enable(false);
 	}
 	Unknown48->Set_Hidden(true);
 	Unknown4C->Set_Hidden(true);
@@ -876,7 +876,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 	}
 	Unknown50 = true;
 	if (ViewportGadget) {
-		ViewportGadget->Unknown_40(true);
+		ViewportGadget->Enable(true);
 	}
 	Unknown48->Set_Hidden(false);
 	Unknown4C->Set_Hidden(false);

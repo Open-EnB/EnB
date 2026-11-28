@@ -499,7 +499,7 @@ void ClassSelectInterface::Unknown_5760C0(bool arg)
 {
 	for (int i = 0; i < 14; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(arg);
+			Buttons[i]->Enable(arg);
 			if (Unknown_B7DBCC[i].SubObject) {
 				FontSys *font = Unknown_BE67C4->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
 				if (font) {
@@ -512,7 +512,7 @@ void ClassSelectInterface::Unknown_5760C0(bool arg)
 			}
 		}
 	}
-	Buttons[4]->Unknown_40(false);
+	Buttons[4]->Enable(false);
 	((RenderObjGadgetClass *)Buttons[4])->Unknown_8C(true);
 	Unknown_BE67C4->Get_Style("skill_fe_class00", CharacterView->Peek_Model())->Set_Hidden(1);
 }
@@ -1015,7 +1015,7 @@ void ClassSelectInterface::Unknown_577F20()
 	float x, y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
-		if (SkillGadgets[i] && !SkillGadgets[i]->Unknown_30(x, y)) {
+		if (SkillGadgets[i] && !SkillGadgets[i]->Is_Over(x, y)) {
 			SkillGadgets[i]->Unknown2C_06 = 0;
 		}
 	}

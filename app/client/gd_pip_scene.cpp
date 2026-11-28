@@ -59,7 +59,7 @@ GadgetPipSceneClass::~GadgetPipSceneClass()
 
 
 
-bool GadgetPipSceneClass::Unknown_30(float x, float y)
+bool GadgetPipSceneClass::Is_Over(float x, float y)
 {
 	FAIL_IF(!PIPScene) return(false);
 	if (!Is_Enabled()) {

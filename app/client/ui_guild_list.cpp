@@ -159,7 +159,7 @@ void UIGuildListClass::Unknown_81EC50(bool on)
 {
 	for (int i = 0; i < 2; i++) {
 		if (Unknown0BC[i]) {
-			Unknown0BC[i]->Unknown_40(on);
+			Unknown0BC[i]->Enable(on);
 		}
 	}
 }

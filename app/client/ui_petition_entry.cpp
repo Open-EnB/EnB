@@ -285,7 +285,7 @@ bool UIPetitionEntryClass::Show_Dialog(const char *type)
 	Confirm->Unknown_54();
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
-	DetailsEditor->Unknown_40(false);
+	DetailsEditor->Enable(false);
 	SubjectEditor->Unknown_74(false);
 	return(true);
 }
@@ -332,7 +332,7 @@ bool UIPetitionEntryClass::Close_Dialog()
 	FAIL_IF(!Confirm) return(false);
 	Confirm->Unknown_7C(NULL, 0);
 	Confirm = NULL;
-	DetailsEditor->Unknown_40(true);
+	DetailsEditor->Enable(true);
 	return(true);
 }
 

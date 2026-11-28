@@ -82,7 +82,7 @@ void UIPTradeCreditsClass::Activate()
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		Unknown0C0 = 0;
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Unknown_40(true);
+			Unknown0B0[i]->Enable(true);
 		}
 		Unknown5BB320Class::Activate();
 		Unknown0AC->Unknown_74(true);
@@ -99,7 +99,7 @@ void UIPTradeCreditsClass::Unknown_5C()
 			Unknown0AC->Unknown_74(false);
 		}
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Unknown_40(false);
+			Unknown0B0[i]->Enable(false);
 		}
 		Unknown5BB320Class::Unknown_5C();
 	}

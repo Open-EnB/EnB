@@ -421,7 +421,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 void PlayerTradeInterface::Unknown_5E3750(bool on)
 {
 	for (int i = 0; i < 4; i++) {
-		Unknown0BC[i]->Unknown_40(on);
+		Unknown0BC[i]->Enable(on);
 	}
 	if (on) {
 		if (!Unknown0AC->Active) Unknown0AC->Activate();

@@ -191,9 +191,9 @@ void UIPdaCargoClass::Activate()
 		SlotDataInterface::Activate();
 		Slider->Set_Value(value, false);
 		bool here = View == sc->Unknown135C;
-		Buttons5[0]->Unknown_40(here);
+		Buttons5[0]->Enable(here);
 		Buttons5[0]->Unknown_8C(!here);
-		Buttons5[4]->Unknown_40(true);
+		Buttons5[4]->Enable(true);
 		Unknown_5D0A50(true);
 		Filter->Activate();
 		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);

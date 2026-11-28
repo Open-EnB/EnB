@@ -11984,5 +11984,11 @@
   "symbol": "?Init_Interface@ViewClass@@UAEXXZ",
   "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_08 -> Init_Interface in ViewClass",
   "replaces": "?Unknown_08@ViewClass@@UAEXXZ"
+ },
+ {
+  "address": "0x65C920",
+  "symbol": "?Is_Over@TextGadgetClass@@UAE_NMM@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_30 -> Is_Over in TextGadgetClass",
+  "replaces": "?Unknown_30@TextGadgetClass@@UAE_NMM@Z"
  }
 ]

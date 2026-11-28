@@ -39,7 +39,7 @@ public:
 	virtual ~ShipPIPClass();											// +0x00 0x80B520 (deleting 0x80B4F0; slot +0x80 inline)
 	// +0x04 GadgetClass's 0x65EF90; +0x08..+0x28 GadgetClass's inline defaults
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x80D5E0 (the drags: turn, pan, zoom; the software mouse's cursor)  // NAME 1 [event, x, y, mask]: GadgetClass's
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x80D540 (the pointer over the picture: +0xA4 / +0xA8 from x * 640, y * 480)  // NAME 1 [x, y]: GadgetClass's
+	virtual bool Is_Over(float x, float y);							// +0x30 0x80D540 (the pointer over the picture: +0xA4 / +0xA8 from x * 640, y * 480)  // NAME 1 [x, y]: GadgetClass's  // NAME 5: thunk order confirmed, binary.md 5.11
 	// +0x34 GadgetClass's 0x65F500; +0x38 / +0x3C defaults; +0x40 GadgetClass's 0x65F640; +0x44..+0x70 GadgetClass's
 	virtual void Unknown_74(int race);									// +0x74 0x80BAB0 (the two lights for the type, coloured by race: ui_avatr.cpp passes its race)  // NAME 1 [race]: what ui_avatr.cpp passes (its +0x108)
 	virtual void Unknown_78();											// +0x78 0x80CE10 (the frame: the float parent turns, the camera orbits / zooms / pans by +0xB8..+0xC8)

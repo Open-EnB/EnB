@@ -28,7 +28,7 @@ public:
 	ProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66B240 (ButtonGadgetClass 0x675240 with flags 3)  // NAME 1 [robj, layer, mask]: the base's
 	virtual ~ProxyGadgetClass();						// +0x00 0x66B2E0 (deleting 0x66B2B0)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B390 (the target's slot +0x2C, or the base's without one)  // NAME 1 [event, x, y, mask]: the base's
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x66B320 (the base's, the answer into the target's bit 2; false without a target while the model is hidden)  // NAME 1 [x, y]: the base's
+	virtual bool Is_Over(float x, float y);			// +0x30 0x66B320 (the base's, the answer into the target's bit 2; false without a target while the model is hidden)  // NAME 1 [x, y]: the base's  // NAME 3: override of the NAME 5 virtual
 	virtual void Set_Target(RenderObjGadgetClass *target);	// +0xA4 0x66B300  // NAME 2: the member it sets; NAME 1 [target]: neutral
 	virtual ProxyGadgetClass *Unknown_A8() { return(this); }	// +0xA8 0x66B290 (itself; inline: emitted after the constructor)
 	virtual int Get_Proxy_Id();							// +0xAC 0x66B400 (its own id; acticon.cpp's 0x6762B0 overrides the same slot of unknown_671300.h's class)  // NAME 2: what it returns

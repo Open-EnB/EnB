@@ -136,7 +136,7 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 {
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 }

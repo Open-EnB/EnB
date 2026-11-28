@@ -54,10 +54,10 @@ GadgetInvSlider::~GadgetInvSlider()
 
 
 // 0x66A280
-bool GadgetInvSlider::Unknown_30(float x, float y)
+bool GadgetInvSlider::Is_Over(float x, float y)
 {
 	Unknown_66A3C0(false);
-	return(GadgetSlider::Unknown_30(x, y));
+	return(GadgetSlider::Is_Over(x, y));
 }
 
 

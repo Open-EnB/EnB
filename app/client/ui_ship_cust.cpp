@@ -745,17 +745,17 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
-		it->second.Gadget->Unknown_40(on);
+		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
 			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
 	if (Unknown300 != NULL) {
-		Unknown300->Gadget->Unknown_40(on);
+		Unknown300->Gadget->Enable(on);
 	}
 	if (Unknown2E0 != NULL) {
-		Unknown2E0->Unknown_40(on);
+		Unknown2E0->Enable(on);
 	}
 }
 
@@ -1380,10 +1380,10 @@ void StarbaseShipCustomizeInterface::Unknown_61D260()
 			bool right = (unsigned int)Unknown314 < count - 8;
 			bool left = (unsigned int)Unknown314 > 0;
 			if (Gadgets[0x29].Gadget->Is_Enabled() != right) {
-				Gadgets[0x29].Gadget->Unknown_40(right);
+				Gadgets[0x29].Gadget->Enable(right);
 			}
 			if (Gadgets[0x28].Gadget->Is_Enabled() != left) {
-				Gadgets[0x28].Gadget->Unknown_40(left);
+				Gadgets[0x28].Gadget->Enable(left);
 			}
 			Unknown_61BAC0(2);
 			return;
@@ -1426,11 +1426,11 @@ void StarbaseShipCustomizeInterface::Unknown_61D260()
 			}
 			Unknown_61BA80(Desc.Parts[Unknown30C].Settings[Unknown310].Metal == METAL_NONE);
 			if (*Unknown_61D230() != METAL_NONE) {
-				Gadgets[0x10].Gadget->Unknown_40(false);
-				Gadgets[0x0F].Gadget->Unknown_40(false);
+				Gadgets[0x10].Gadget->Enable(false);
+				Gadgets[0x0F].Gadget->Enable(false);
 			} else {
-				Gadgets[0x10].Gadget->Unknown_40(true);
-				Gadgets[0x0F].Gadget->Unknown_40(true);
+				Gadgets[0x10].Gadget->Enable(true);
+				Gadgets[0x0F].Gadget->Enable(true);
 			}
 			Unknown_61BAC0(4);
 			return;

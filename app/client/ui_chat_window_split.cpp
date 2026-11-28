@@ -264,11 +264,11 @@ void ChatWindowSplitInterface::Unknown_A8()
 {
 	ChatWindowInterface::Unknown_A8();
 	if (UnknownE4) {
-		UnknownF0.Unknown04->Unknown_40(false);
-		if (UnknownE8) Unknown104.Unknown04->Unknown_40(false);
+		UnknownF0.Unknown04->Enable(false);
+		if (UnknownE8) Unknown104.Unknown04->Enable(false);
 	} else {
-		UnknownF0.Unknown04->Unknown_40(true);
-		if (UnknownE8) Unknown104.Unknown04->Unknown_40(true);
+		UnknownF0.Unknown04->Enable(true);
+		if (UnknownE8) Unknown104.Unknown04->Enable(true);
 	}
 }
 

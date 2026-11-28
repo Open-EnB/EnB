@@ -745,7 +745,7 @@ void RegistrationInterface::Unknown_5F2990(bool on)
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
-		(*button).second.Gadget->Unknown_40(on);
+		(*button).second.Gadget->Enable(on);
 		if ((*button).second.Style) {
 			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : UnknownBC->Peek_Model();
 			FontSys *style = Unknown_BE67C4->Get_Style((*button).second.Style, model);

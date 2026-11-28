@@ -222,16 +222,16 @@ void UIRadioMainClass::Unknown_5EA260(bool on)
 {
 	for (int i = 0; i < 4; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	if (State == 1 || State == 3 || Channel == "") {
 		((RenderObjGadgetClass *)Buttons[2])->Unknown_8C(true);
-		Buttons[2]->Unknown_40(false);
+		Buttons[2]->Enable(false);
 	}
 	if (State == 2) {
 		((RenderObjGadgetClass *)Buttons[3])->Unknown_8C(true);
-		Buttons[3]->Unknown_40(false);
+		Buttons[3]->Enable(false);
 	}
 }
 

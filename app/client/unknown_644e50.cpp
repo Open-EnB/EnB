@@ -260,7 +260,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
 		option->Gadget->Unknown_65FFA0(-1);
-		option->Gadget->Unknown_40(usable);
+		option->Gadget->Enable(usable);
 		Options.push_back(option);
 	}
 }
