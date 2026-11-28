@@ -54,7 +54,7 @@ BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unkno
 BuffInterface::~BuffInterface()
 {
 	Unknown_5C();
-	for (int i = 0; i < MAX_BUFFS; i++) Unknown_560FA0(i);	// (inlined)
+	for (int i = 0; i < MAX_BUFFS; i++) Remove_Buff(i);	// (inlined)
 	Unknown_BE67BC->Unload("fc_buff.ini");
 }
 
@@ -153,7 +153,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 }
 
 // 0x560FA0
-void BuffInterface::Unknown_560FA0(int slot)
+void BuffInterface::Remove_Buff(int slot)
 {
 	if (BuffTable[slot]) {
 		InterfaceClass::Unknown_5C();
@@ -231,13 +231,13 @@ void BuffInterface::Unknown_561030()
 				if (buff->Unknown70 > 1) {
 					const char *type = buff->BuffType.Get();
 					if (strcmp(type, "") == 0) {
-						Unknown_560FA0(slot);
+						Remove_Buff(slot);
 					} else if (BuffTable[slot] && BuffTable[slot]->BuffInfo && strcmp(Type_Of(BuffTable[slot]->BuffInfo), type) == 0) {
 						BuffDataClass info;
 						Unknown_5615C0(info, buff);
 						Unknown_560BC0(info, slot);
 					} else {
-						Unknown_560FA0(slot);
+						Remove_Buff(slot);
 						Add_New_Buff(this, buff, type, slot);
 
 
@@ -248,7 +248,7 @@ void BuffInterface::Unknown_561030()
 		for (int i = 0; i < MAX_BUFFS; i++) {
 			if (BuffTable[i]) {
 				if (BuffTable[i]->Unknown_666470()) {
-					Unknown_560FA0(i);
+					Remove_Buff(i);
 				} else if (!BuffTable[i]->Unknown84 && BuffTable[i]->Unknown64) {
 					View->Unknown30->Unknown_6AB8C0();
 					BuffTable[i]->Unknown_6664E0(true);

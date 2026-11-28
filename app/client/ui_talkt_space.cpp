@@ -136,7 +136,7 @@ void SpaceTalkTreeInterface::Unknown_64F630()
 		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Unknown02C;	// NAME 2: the PIP's +0x2C avatar
 		std::string full_name;	// NAME 2: what Get_Full_Name fills
 		avatar->Desc.Get_Full_Name(full_name);
-		Unknown_64C7B0(full_name);
+		Set_NPC_Name(full_name);
 	}
 	if (name) {
 		Unknown_64CFF0();

@@ -117,7 +117,7 @@ RenderObjClass *UIMeshClass::Peek_Object()
 	return(InterfaceMesh);
 }
 
-RenderObjClass *UIMeshClass::Unknown_5B8B20()
+RenderObjClass *UIMeshClass::Get_Object()
 {
 	InterfaceMesh->Add_Ref();
 	return(InterfaceMesh);
@@ -485,7 +485,7 @@ void UIMeshClass::Unknown_5BA0B0(int slot, const char *name)
 	Unknown4C[slot]->Add_Tail(&proc->Node);
 }
 
-void UIMeshClass::Unknown_5BA270(const char *name)
+void UIMeshClass::Play_Sound(const char *name)
 {
 	SoundLibrary::Play_2D_Sound(name, 2);
 }

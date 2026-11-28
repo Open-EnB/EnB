@@ -156,7 +156,7 @@ bool NavigationListBuilder::Unknown_7B7C80(ClientObjectClass *from, ClientObject
 
 // NOT EXACT: order only (the loop's exit reloads co_from before to; ours to first)
 // @0x7B7EF0
-bool NavigationListBuilder::Unknown_7B7EF0(float range, ClientObjectClass *co_from, ClientObjectClass *to)
+bool NavigationListBuilder::Build_Path(float range, ClientObjectClass *co_from, ClientObjectClass *to)
 {
 	Clear();
 	if (to) {

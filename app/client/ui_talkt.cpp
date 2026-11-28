@@ -242,7 +242,7 @@ void TalkTreeInterface::Unknown_54()
 	Reply = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	sprintf(name, "NAME_%s", Unknown_B8BBC4[Mode]);
 	NPCName = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
-	Unknown_64C7B0(std::string(" "));
+	Set_NPC_Name(std::string(" "));
 	Unknown168 = Create_NEW(new DynamicWindowClass("TALK_TREE_WINDOW", 10));
 	Unknown168->Set_Level(3);
 	Unknown_10();
@@ -251,7 +251,7 @@ void TalkTreeInterface::Unknown_54()
 }
 
 // 0x64C7B0
-void TalkTreeInterface::Unknown_64C7B0(const std::string &name)
+void TalkTreeInterface::Set_NPC_Name(const std::string &name)
 {
 
 
@@ -332,7 +332,7 @@ void TalkTreeInterface::Unknown_5C()
 		InterfaceMesh->Unknown_5B9930(-1);
 		Unknown_64D230(2);
 		Unknown_64D230(4);
-		Unknown_64C7B0(std::string(" "));
+		Set_NPC_Name(std::string(" "));
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, TALK_TREE_QUIT));
 	}

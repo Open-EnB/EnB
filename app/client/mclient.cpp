@@ -113,7 +113,7 @@ MovieClientClass::~MovieClientClass()
 		node = next;
 	}
 
-	RSLRegistry->Unknown_763FF0();
+	RSLRegistry->Shutdown();
 	if (MovieName) {
 		delete MovieName;
 		MovieName = NULL;

@@ -223,7 +223,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 			if (Unknown4C) {
 				Unknown48->Remove();
 			}
-			Unknown_7BB110();
+			Hide();
 		}
 		Unknown40 = on;
 		ViewportGadget->Unknown_40(on);

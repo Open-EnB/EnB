@@ -32,7 +32,7 @@ FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjC
 
 FontSysCursor::~FontSysCursor()
 {
-	Unknown_685DD0();
+	Hide();
 	Iface = NULL;
 }
 
@@ -116,7 +116,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 	delete [] buffer;
 }
 
-void FontSysCursor::Unknown_685DD0()
+void FontSysCursor::Hide()
 {
 	if (Peek_Scene()) {
 		Remove();

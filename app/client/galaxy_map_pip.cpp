@@ -191,7 +191,7 @@ void GalaxyMapPIPClass::Unknown_53FD10(const Vector2 &arg)
 void GalaxyMapPIPClass::Unknown_53FD60(const Vector2 &arg)
 {
 	Ease = -1.0f;
-	FocalPoint.Unknown_7A5AA0(arg);
+	FocalPoint.Rotate(arg);
 	FocalPoint.Unknown_7A5890(Camera);
 }
 

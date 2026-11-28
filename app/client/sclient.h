@@ -349,7 +349,7 @@ public:
 class PDAInterfaceUnknownA8Class	// NAME 1: neutral (D10)
 {
 public:
-	StarmapPIPClass *Unknown_7C8DB0(bool on);	// 0x7C8DB0 (its +0xA0, or NULL when its +0x7C is set and +0xA0's 0x693040 says no)  // NAME 1 [on]: what 0x512A00 passes
+	StarmapPIPClass *Get_Starmap_PIP(bool on);	// 0x7C8DB0 (its +0xA0, or NULL when its +0x7C is set and +0xA0's 0x693040 says no)  // NAME 1 [on]: what 0x512A00 passes  // NAME 5: thunk order probable, binary.md 5.11
 };
 
 #ifndef PDAINT_H	// pdaint.cpp's PDA (SpaceClientClass +0x1284; Init news it, 0xC0 bytes), as far as SpaceClientClass and the main view's 0x512A00 use it (pdaint.h's class where it comes first)
@@ -713,7 +713,7 @@ public:
 	virtual void Shutdown();							// +0x10 0x6917A0 (UIViewClass's 0x65B4A0, then +0x58..+0x64 released)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual LoadingViewClass *Unknown_5C() { return(this); }	// +0x5C 0x691630
 	void Unknown_691830(const std::string &source_sector, const std::string &source_system, const std::string &name, const std::string &system);	// 0x691830 (cpacket.cpp: SERVER_HANDOFF 58)  // NAME 1 [source_sector, source_system, name, system]: the packet's fields
-	void Unknown_692330();								// 0x692330 (cpacket.cpp: START 5)
+	void Stop_Loading();								// 0x692330 (cpacket.cpp: START 5)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_692160();								// 0x692160 (SpaceClientClass 0x74BA30, 0x7992F0: 0x691830 with four empty strings)
 
 	int Unknown50;										// +0x50

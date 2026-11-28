@@ -201,7 +201,7 @@ void LoadingViewClass::Unknown_692160()
 }
 
 // 0x692330: START 5: the loading screen's objects and fonts away, then Miles' mixing back
-void LoadingViewClass::Unknown_692330()
+void LoadingViewClass::Stop_Loading()
 {
 	if (Unknown68) {
 		if (Unknown64) {

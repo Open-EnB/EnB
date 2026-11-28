@@ -1833,7 +1833,7 @@ bool ScriptedMovieViewClass::Add_Camera(ScriptedMovieLineClass *params)
 			G_ASSERT((*itor).Mesh);
 			param = params->Unknown_7FFDC0();
 			FAIL_IF((param == NULL) && "User error: Add_Camera: Need bone name") {return(false);}
-			RenderObjClass *robj = (*itor).Mesh->Unknown_5B8B20();
+			RenderObjClass *robj = (*itor).Mesh->Get_Object();
 
 			G_ASSERT(robj);
 			ScriptedMovieCameraStruct camera;

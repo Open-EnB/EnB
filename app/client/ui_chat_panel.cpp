@@ -996,7 +996,7 @@ found:
 		}
 		int kind = Unknown148;
 		if (kind < 6) {
-			Unknown_567930(kind);
+			Set_Default_Channel(kind);
 			if (Unknown148 == 4) {
 				Unknown1F4 = buffer;
 			} else {
@@ -1268,7 +1268,7 @@ void ChatPanelInterface::Unknown_567760()
 }
 
 // 0x567930
-void ChatPanelInterface::Unknown_567930(int channel)
+void ChatPanelInterface::Set_Default_Channel(int channel)
 {
 	Unknown144 = channel;
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Chat_Default_Channel");
@@ -1482,14 +1482,14 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				if (chosen) {
 					_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
 					sclient->Unknown_74D990(0x13, buffer, 0);
-					Unknown_567930(channel);
+					Set_Default_Channel(channel);
 
 
 					Unknown1F4 = name;
 				} else {
 					Unknown1F4 = "";
 					sclient->Unknown_74D990(0x13, "No default destination available for chat.", 0);
-					Unknown_567930(-1);
+					Set_Default_Channel(-1);
 
 
 				}
@@ -1498,7 +1498,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
 				sclient->Unknown_74D990(0x13, buffer, 0);
-				Unknown_567930(channel);
+				Set_Default_Channel(channel);
 
 
 				Unknown1F4 = name;
@@ -2129,7 +2129,7 @@ void ChatPanelInterface::Unknown_569A00()
 			StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
 			if (label) label->Value = Unknown1F4.c_str();
 			int channel = atoi(Unknown_B7C530[i].Number);
-			Unknown_567930(channel);
+			Set_Default_Channel(channel);
 
 
 			char buffer[64];
@@ -2145,7 +2145,7 @@ void ChatPanelInterface::Unknown_569A00()
 		_snprintf(buffer, sizeof(buffer), "Setting chat channel to %s.", text.c_str());
 		sclient->Unknown_74D990(0x13, buffer, 0);
 		Unknown1F4 = name;
-		Unknown_567930(4);
+		Set_Default_Channel(4);
 
 
 		return;

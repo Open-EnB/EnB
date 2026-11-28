@@ -239,7 +239,7 @@ void ChatWindowInterface::Unknown_5C()
 {
 	UnknownA4->Unknown_40(false);
 	if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
-	UnknownD8->Unknown_685DD0();
+	UnknownD8->Hide();
 	InterfaceClass::Unknown_5C();
 }
 
@@ -248,7 +248,7 @@ void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	InterfaceClass::Unknown_7C(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; const int &scene = Unknown44; chat_win->ChatWindow->Unknown_67E180(Create_Peek((SceneClass *)scene));	// NAME 1 [scene]: neutral (D10)
+		ChatWinStruct *chat_win = *it; const int &scene = Unknown44; chat_win->ChatWindow->Change_Scene(Create_Peek((SceneClass *)scene));	// NAME 1 [scene]: neutral (D10)
 	}
 }
 

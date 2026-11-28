@@ -35,7 +35,7 @@ public:
 
 	bool Unknown_7BACD0(const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7BACD0 (FAIL_IF '!vp')  // NAME 2 [vp]: the FAIL_IF's  // NAME 1 [arg]: neutral (true: the 'tl' / 'br' bones, false: the bounding box)
 	bool Unknown_7BB080(UIViewClass *view, int arg1, int arg2);	// 0x7BB080 (FAIL_IF '!view'; UIViewClass::Unknown_65B7A0's poly budget, sort level)  // NAME 2 [view]: the FAIL_IF's  // NAME 1 [arg1, arg2]: neutral
-	bool Unknown_7BB110();								// 0x7BB110 (true: it was in a view)
+	bool Hide();								// 0x7BB110 (true: it was in a view)  // NAME 5: thunk order probable, binary.md 5.11
 
 	SpaceClientClass *Peek_Client() { return(Unknown04); }		// (inline: gd_pip_scene.cpp's FAIL_IF '!PIPScene->Peek_Client()' l.148)  // NAME 3: the FAIL_IF's
 	Vector2 &Rect_Min() { return *(Vector2 *)&Rect.Left; }	// Rect's corners as Vector2s (0x692EF0, 0x7BACD0)  // NAME 1: neutral

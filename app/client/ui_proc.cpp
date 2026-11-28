@@ -238,7 +238,7 @@ bool UIProc5DD8A0Class::Unknown_04()
 // @0x5DD910
 bool UIProc5DD910Class::Unknown_04()
 {
-	UIMesh->Unknown_5BA270(Name);
+	UIMesh->Play_Sound(Name);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }

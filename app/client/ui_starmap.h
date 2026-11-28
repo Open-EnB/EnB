@@ -48,7 +48,7 @@ public:
 	bool Unknown_7C8BA0(int mode);						// 0x7C8BA0 (0 the star map is current, 1 the galaxy map)  // NAME 1 [mode]: neutral
 	void Unknown_7C8C20(int mode);						// 0x7C8C20 (switches the current PIP)  // NAME 1 [mode]: neutral
 	bool Unknown_7C8D90();								// 0x7C8D90
-	StarmapPIPClass *Unknown_7C8DB0(bool on);			// 0x7C8DB0 (the main view's 0x512A00)  // NAME 1 [on]: what 0x512A00 passes
+	StarmapPIPClass *Get_Starmap_PIP(bool on);			// 0x7C8DB0 (the main view's 0x512A00)  // NAME 1 [on]: what 0x512A00 passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_7C8E00(float frame);					// 0x7C8E00  // NAME 2 [frame]: Frame
 	bool Unknown_7C8E50(bool force);					// 0x7C8E50 (the labels)  // NAME 1 [force]: neutral
 	bool Unknown_7C91A0();								// 0x7C91A0 (the "Dest: " label; 0x7C8980 every frame)

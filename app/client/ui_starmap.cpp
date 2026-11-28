@@ -619,7 +619,7 @@ bool StarmapInterface::Unknown_7C8D90()
 }
 
 // @0x7C8DB0
-StarmapPIPClass *StarmapInterface::Unknown_7C8DB0(bool on)
+StarmapPIPClass *StarmapInterface::Get_Starmap_PIP(bool on)
 {
 	if (on && (!Active || !StarmapPip->Unknown_693040())) {
 		return(NULL);
