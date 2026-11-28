@@ -4,6 +4,22 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-11-28 (04:40 PST, night; unattended local run on a Mac, branch names/2026-11-28): brief B's method rounds `n2m1`-`n2m4` (local Qwen3.8-27B, no cloud model): 183 hits, 4,834 -> 5,015 on the order (confirmed 4,639 -> 4,697, probable 195 -> 318); only n2m1 is above chance; no reconstruction change
+
+- **Rounds** (`run_local.py --prefix n2`, resumed 2026-11-27 16:45 and 21:51 under caffeinate; 2.0-2.5 h a round, no failed requests; the run ended by itself after n2m4). Confidence per round, from `tier2_methods.py score` (salted null):
+
+  | round | override groups (confirmed) | single slots (probable) | salted null: false singles expected |
+  |---|---|---|---|
+  | n2m1 | 12 groups, 53 slots | 88 | 16.4 (about 16 %) |
+  | n2m2 | 0 | 21 | 25.7 |
+  | n2m3 | 0 | 11 | 19.6 |
+  | n2m4 | 0 | 10 | 13.1 |
+
+  n2m1's groups (Init / Init_Interface across the view classes, Get_Name across the object classes and so on) are as safe as earlier confirmed names; its singles are about 84 % real. **n2m2-n2m4's 42 single-slot hits are at chance** (the null expects at least as many false as were found): they are in `docs/data/thunk-name-hits.tsv` as steps n2m2-n2m4, grade probable, and are not evidence by themselves. Example: n2m4's `?Hide@SlotDataRenderClass@@MBEPAXXZ` at 0x401447 (0x68B470, our exact `Unknown_24`, `xor eax,eax; ret`) hashes into its 2-bucket window (173-174 of 15,048) only as protected const; the public spelling our declaration has lands in bucket 2,208, and its neighbours +0x14-+0x20 are typed self-casts, so it is a chance hit. 3 of n2m1's hits are also strings in client.exe (`Remove@PxWrapper`, `Process@UIViewClass`, `Init@UIViewClass`).
+- **Class renames:** no verdict changed (270 `keep`, 9 `weak`; only the chances got smaller): TN1's rename list stands.
+- **Calls (D246):** c1: all four rounds' hits recorded with their grade and step (a later chance counts every name tried, so the proposals stay in `proposals/n2m1`-`n2m4`); a rename taken from a single-slot hit needs the code or a string to agree, and n2m2-n2m4's singles are not used at all. c2: the method rounds stop here: the leftover ~1,700 slots get the same answers each round; more rounds of this kind only add chance hits.
+- **Next:** the runner should refuse a round's single-slot hits when the null's expected false count is at least their number (`tier2_methods.py score`), and then drop n2m2-n2m4's singles from the state.
+
 ### 2026-11-27 (18:45 PST, day; run 2026-11-27, week plan session 5, PR #331): the second allowance's first session and the week's review: stuck functions by the escalation (B kind: Opus high standing in for agy Neon, then Fable high) with six new budget levers, two behaviour fixes (a chat-channel rejoin request's name field, a slope test's float sums), B-31 shown not ours, the test plan's P0 status table and RD-02 / AU-02 / LY-01 tools, the emote tables' and cpacket's .data placement: 36 functions made exact (55,968 bytes with 6 shared companions); +43 pairs over the run's baseline, 0 lost outright, five D66 (i) shared holders for /accept-d66
 
 - **Session** Opus coordinator, unattended (week plan session 5, D284), 09:00 -> 18:45. Started clean (session 4's handoff present; #319 and #326 merged; #329 the interactive session's tools PR, #324 / #328 vessellaj's). The meter read 97 % of the first allowance at 09:00 (the reset check of §3: launch nothing); at 09:02 the user said to proceed as if reset, at 09:50 that the allowance was reset (0 %). run/2026-11-27 from origin/master fb6e641d1, baseline .work/imports.fb6e641d1.json, plan log `.work/run-2026-11-27/plan.md` (calls c1-c16 there, briefs in the run folder, traps condensed in `reports/traps.md`); kinds C and D on `tools/2026-11-27` (PR #336). Weekly meter (second allowance) 0 % at 09:50 -> 10 % at the handoff (floor 13, cap 15): about 1.6 points an hour with four to six builders, the launch window closed at 16:00 (plan) with the meter at 10. Gemini week 31.4 % left: at its 30 % floor, no agy launch (c1 continued: an Opus high round stands in for agy Neon, Fable high is the last round).
