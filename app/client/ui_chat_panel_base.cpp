@@ -47,10 +47,10 @@ ChatPanelUIBase::~ChatPanelUIBase()
 }
 
 // 0x56D4F0
-void ChatPanelUIBase::Unknown_58()
+void ChatPanelUIBase::Activate()
 {
 	Closed = 0;
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 

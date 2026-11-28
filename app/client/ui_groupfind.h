@@ -46,10 +46,10 @@ public:
 	UIGroupFindClass(SpaceClientClass *client);					// 0x598DF0 (ui_groupopt.cpp's 0x59AD10)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIGroupFindClass();						// 0x599080 (deleting 0x599050)
 	virtual void Unknown_54();							// +0x54 0x599260 ('tsi25a', 'fa_tsi25a.ini': the buttons, the rows, the slider)
-	virtual void Unknown_58();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)
+	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x599880 (deactivated: both lists emptied)
 	virtual void Unknown_60();							// +0x60 0x5999F0 (every frame: the rows lit, the slider)
-	virtual bool Unknown_68(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_599B10(int count);						// 0x599B10 (the slider over count rows, 8 shown)  // NAME 1 [count]: neutral
 	void Unknown_599B80();								// 0x599B80 (Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_599BC0();								// 0x599BC0 (the rows from Top)

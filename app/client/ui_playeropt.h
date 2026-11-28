@@ -23,10 +23,10 @@ public:
 	PlayerOptionsInterface(SpaceClientClass *client);					// 0x5D8C40  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~PlayerOptionsInterface();						// 0x5D8E90 (deleting 0x5D8E60)
 	virtual void Unknown_54();							// +0x54 0x5D9100 ('tsi27a', 'fa_tsi27a.ini': the buttons, the rows, the slider, the 'Ignore Player' entry)
-	virtual void Unknown_58();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)
+	virtual void Activate();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)
 	virtual void Unknown_60();							// +0x60 0x5D9730 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5D9A40(int count);						// 0x5D9A40 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Unknown_5D9AC0();								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)

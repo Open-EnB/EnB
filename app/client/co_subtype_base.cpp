@@ -23,7 +23,7 @@ int ClientProximityObjectClass::Unknown_40()
 }
 
 // 0x70DCD0
-float ClientProximityObjectClass::Unknown_30()
+float ClientProximityObjectClass::Get_Radius()
 {
 	return(Radius);
 }

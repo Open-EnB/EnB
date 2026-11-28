@@ -115,7 +115,7 @@ public:
 	virtual void Unknown_1C();															// +0x1C 0x4A5490
 	virtual void Unknown_20();															// +0x20 0x4A53A0
 	virtual DeltaContainer *As_Compound() { return this; }				// +0x28 0x4A3CB0
-	virtual void Unknown_48();															// +0x48 0x4A5170
+	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Add(DeltaClass *child);														// 0x4A5670  // NAME 2: describes what it does
 	LookupClass *Get_Lookup();															// 0x4A5510  // NAME 2: after the asserts' Lookup

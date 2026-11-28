@@ -195,7 +195,7 @@ void ShardInterface::Unknown_60()
 
 
 // @0x6164E0
-bool ShardInterface::Unknown_68(int key)
+bool ShardInterface::Process_Input(int key)
 {
 	if (UnknownD0 || UnknownD1 || UnknownD2 || UnknownD3 || UnknownD4 || UnknownD5 || UnknownE8) {
 		return false;

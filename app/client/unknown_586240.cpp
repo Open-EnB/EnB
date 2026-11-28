@@ -75,10 +75,10 @@ void UISpaceLightsClass::Unknown_54()
 			Slider[i]->Unknown_66E460(InterfaceMesh, true, i);
 			if (i == 3) {
 				Slider[i]->Unknown_66FA90(4.0f, 0.01f, true);
-				Slider[3]->Unknown_A4(0.5f, false);
+				Slider[3]->Set_Value(0.5f, false);
 			} else {
 				Slider[i]->Unknown_66FA90(1.9f, 0.1f, true);
-				Slider[i]->Unknown_A4(0.95f, false);
+				Slider[i]->Set_Value(0.95f, false);
 			}
 		}
 		Pull = new UIAvatrPullClass;
@@ -97,11 +97,11 @@ void UISpaceLightsClass::Unknown_54()
 }
 
 // 0x586720
-void UISpaceLightsClass::Unknown_58()
+void UISpaceLightsClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_586940();
 		Unknown_586D90(3);
 	}
@@ -123,7 +123,7 @@ void UISpaceLightsClass::Unknown_60()
 }
 
 // 0x586800
-bool UISpaceLightsClass::Unknown_68(int key)
+bool UISpaceLightsClass::Process_Input(int key)
 {
 	((ClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -242,15 +242,15 @@ void UISpaceLightsClass::Unknown_586D90(int key)
 	int index = key - 3;
 	if (Current != index) {
 		Current = index;
-		Slider[0]->Unknown_A4(Offset[Current].X, false);
-		Slider[1]->Unknown_A4(Offset[Current].Y, false);
-		Slider[2]->Unknown_A4(Offset[Current].Z, false);
+		Slider[0]->Set_Value(Offset[Current].X, false);
+		Slider[1]->Set_Value(Offset[Current].Y, false);
+		Slider[2]->Set_Value(Offset[Current].Z, false);
 		if (Current == 4) {
 			Slider[3]->Unknown_66FA90(1.0f, 0.01f, true);
 		} else {
 			Slider[3]->Unknown_66FA90(4.0f, 0.01f, true);
 		}
-		Slider[3]->Unknown_A4(Intensity[Current], false);
+		Slider[3]->Set_Value(Intensity[Current], false);
 		int i;
 		for (i = 0; i < 4; i++) {
 			SliderValue[i] = Slider[i]->Get_Value();
@@ -274,7 +274,7 @@ void UISpaceLightsClass::Unknown_586F60()
 	}
 	if ((Pull->Gadget->Unknown64 || Pull->Gadget->Unknown65) && Pull->Unknown08) {
 		AABoxClass box;
-		Pull->Gadget->Unknown_64(box);
+		Pull->Gadget->Get_Bounding_Box(box);
 		float y;
 		float x;
 		Unknown_42ECF0(&x, &y);
@@ -314,7 +314,7 @@ void UISpaceLightsClass::Unknown_586F60()
 void UISpaceLightsClass::Unknown_587310(Vector3 point)
 {
 	AABoxClass box;
-	Pull->Gadget->Unknown_64(box);
+	Pull->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;

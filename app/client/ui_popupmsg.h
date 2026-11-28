@@ -32,7 +32,7 @@ public:
 	Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer);	// 0x5DB670  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~Unknown5DB670InterfaceClass();				// 0x5DB9F0 (slot 0x5DB9C0)
 	virtual void Unknown_60();							// 0x5DBB70 (every frame: the 30 second count down)
-	virtual bool Unknown_68(int key);					// 0x5DBD00 (the buttons: 1-6 a site, 7 exit)
+	virtual bool Process_Input(int key);					// 0x5DBD00 (the buttons: 1-6 a site, 7 exit)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DBB00 (the model off the old view's scene, onto the new)
 	void Unknown_5DBD50(int site);						// 0x5DBD50: the site's page opened  // NAME 1 [site]: the G_ASSERT's
 	const char *Get_Site_URL(int site);					// 0x5DBEB0 (G_ASSERT 'site >= 0 && site < NUM_SITES')  // NAME 1: what it returns; NAME 3 [site]: the G_ASSERT's

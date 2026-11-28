@@ -52,9 +52,9 @@ void UIPetitionPlayerClass::Unknown_54()
 }
 
 // 0x5D5A50
-void UIPetitionPlayerClass::Unknown_58()
+void UIPetitionPlayerClass::Activate()
 {
-	UIPetitionAvatarPipClass::Unknown_58();
+	UIPetitionAvatarPipClass::Activate();
 }
 
 // 0x5D5A70
@@ -84,7 +84,7 @@ void UIPetitionPlayerClass::Unknown_64()
 }
 
 // 0x5D5B70
-bool UIPetitionPlayerClass::Unknown_68(int key)
+bool UIPetitionPlayerClass::Process_Input(int key)
 {
 	int type;	// NAME 1: neutral (D10)
 	switch (key) {

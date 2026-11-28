@@ -32,7 +32,7 @@ public:
 	virtual void Unknown_74();							// +0x74 0x66F850
 	virtual void Unknown_78();							// +0x78 0x66F8A0
 	virtual void Unknown_8C(bool on);					// +0x8C 0x66EE20
-	virtual void Unknown_A4(float val, bool arg2);		// +0xA4 0x66FC70
+	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_66E3A0();								// 0x66E3A0
 	void Unknown_66E460(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx);	// 0x66E460

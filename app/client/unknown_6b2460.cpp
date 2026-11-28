@@ -85,11 +85,11 @@ void Unknown6B2460Class::Unknown_54()
 }
 
 // 0x6B2AB0
-void Unknown6B2460Class::Unknown_58()
+void Unknown6B2460Class::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_6B3980();
 		Top = -1;
 		Unknown_6B2F60(0);
@@ -97,7 +97,7 @@ void Unknown6B2460Class::Unknown_58()
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -119,7 +119,7 @@ void Unknown6B2460Class::Unknown_60()
 }
 
 // 0x6B2DF0
-bool Unknown6B2460Class::Unknown_68(int key)
+bool Unknown6B2460Class::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

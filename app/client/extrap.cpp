@@ -28,7 +28,7 @@ Quaternion StateNode::Unknown_08(int time)
 }
 
 
-Vector3 StateNode::Unknown_0C(int time)
+Vector3 StateNode::Get_Velocity(int time)
 {
 	Vector3 velocity;
 	Unknown_1C(time, 0, 0, &velocity, 0, 0, false);

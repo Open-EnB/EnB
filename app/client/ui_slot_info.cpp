@@ -106,7 +106,7 @@ UISlotInfoClass::~UISlotInfoClass()
 
 
 // 0x62FFB0
-void UISlotInfoClass::Unknown_58()
+void UISlotInfoClass::Activate()
 {
 	if (!Active) {
 		if (_ActiveInterface) {
@@ -114,7 +114,7 @@ void UISlotInfoClass::Unknown_58()
 			_ActiveInterface->Unknown_5C();
 		}
 		_ActiveInterface = this;
-		UIDynamicWindowClass::Unknown_58();
+		UIDynamicWindowClass::Activate();
 	}
 }
 

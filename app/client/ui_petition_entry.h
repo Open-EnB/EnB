@@ -26,11 +26,11 @@ public:
 	UIPetitionEntryClass(SpaceClientClass *client);				// 0x5D46E0 (deleting 0x5D4770)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIPetitionEntryClass();					// 0x5D47A0
 	virtual void Unknown_54();							// +0x54 0x5D4890 ('hsi02a': the buttons, the slider, the details editor, the subject line)
-	virtual void Unknown_58();							// +0x58 0x5D4C20 (Pending cleared; the base's)
+	virtual void Activate();							// +0x58 0x5D4C20 (Pending cleared; the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D4C40 (InterfaceClass's)
 	virtual void Unknown_60();							// +0x60 0x5D4C60 (FAIL_IF '!SubjectEditor'; the editors' frame, the dialog's answer)
 	virtual void Unknown_64();							// +0x64 0x5D4DC0 (empty)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D4DE0 (1 exit, 2 back, 3 submit, 4 / 6 the subject's focus, 7 the slider)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D4DE0 (1 exit, 2 back, 3 submit, 4 / 6 the subject's focus, 7 the slider)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_94();							// +0x94 0x5D4F60 (exit: asks first when text was typed)
 	virtual bool Unknown_A0() { return(true); }			// +0xA0 0x5D4750 (submit: the pages send the petition; ui_petition_stuck.cpp's 0x5D7420)
 	virtual bool Show_Dialog(const char *type);			// +0xA4 0x5D53E0 (Confirm made over the view with the dialog type; the editors off)  // NAME 1 [Show_Dialog, type]: what it does; ViewUnknown34Class's

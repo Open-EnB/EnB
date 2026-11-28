@@ -241,12 +241,12 @@ void UITradeClass::Unknown_54()
 
 
 // @0x651390
-void UITradeClass::Unknown_58()
+void UITradeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	FAIL_IF(!PDA) return;
 	PDA->Unknown_695DC0(true);
-	UIInvClass::Unknown_58();
+	UIInvClass::Activate();
 	Unknown_652450(true);
 	Unknown_651F60(0);
 	Unknown178 = 3;
@@ -303,7 +303,7 @@ void UITradeClass::Unknown_60()
 		} else {
 			inv->Unknown_688870((Unknown120[Unknown13C] == -1) ? 0 : (1 << Unknown120[Unknown13C]), 0);
 		}
-		Slider->Unknown_A4(value, 0);
+		Slider->Set_Value(value, 0);
 		Unknown178--;
 	}
 	Unknown0D4[8]->Unknown_40(can_sell);
@@ -402,7 +402,7 @@ void UITradeClass::Unknown_60()
 
 
 // @0x651830
-bool UITradeClass::Unknown_68(int key)
+bool UITradeClass::Process_Input(int key)
 {
 	switch (key) {
 		case 5:
@@ -465,7 +465,7 @@ bool UITradeClass::Unknown_68(int key)
 
 				G_ASSERT(false);
 			} else {
-				return(UIInvClass::Unknown_68(key));
+				return(UIInvClass::Process_Input(key));
 			}
 			break; }
 	return(true);

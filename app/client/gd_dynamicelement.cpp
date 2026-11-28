@@ -21,7 +21,7 @@ bool DynamicElementGadgetClass::Unknown_30(float x, float y)
 	return(false);
 }
 
-void DynamicElementGadgetClass::Unknown_64(AABoxClass &box)
+void DynamicElementGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	Element->Get_Bounds(box);
 }

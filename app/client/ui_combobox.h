@@ -53,10 +53,10 @@ public:
 	UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5786C0 (ui_registration.cpp's 0x5F2F90)  // NAME 1 [owner, layer, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
 	UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5789E0 (ui_pda_cargo.cpp's filter: 'filter', 0x15, 0x14, 0x19, 0xC, 'Combo01')  // NAME 1 [owner, client, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
 	virtual ~UIComboBoxClass();							// +0x00 0x578D50 (deleting 0x5789B0)
-	virtual void Unknown_58();							// +0x58 0x579D80 (the base's)
+	virtual void Activate();							// +0x58 0x579D80 (the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x579DA0 (the base's)
 	virtual void Unknown_60();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)
-	virtual bool Unknown_68(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
 
 	void Init(SpaceClientClass *client);							// 0x5790C0 (the mesh, the animations, the rows, the arrow, the text field, the slider; client NULL: the gadgets on Layer)  // NAME 2: describes what it does; NAME 1 [client]: what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner)

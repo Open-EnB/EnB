@@ -45,12 +45,12 @@ public:
 	ChatWindowInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 3 [history]: the asserts' ChatHistory; NAME 1 [client, edit]: neutral
 	virtual ~ChatWindowInterface();						// 0x56F560 (deleting 0x56F530)
 	virtual void Unknown_54();							// +0x54 0x56F780 (G_ASSERT '!Interface_Mesh()' l.119: the set-up)
-	virtual void Unknown_58();							// +0x58 0x5701C0 (activated)
+	virtual void Activate();							// +0x58 0x5701C0 (activated)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x570210 (deactivated)
 	virtual void Unknown_60();							// +0x60 0x570340 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)
+	virtual bool Process_Input(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Unknown_74(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)  // NAME 3 [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x570260 (onto the view: the windows into its scene)  // NAME 1 [view, arg]: intrface.h's
 	virtual bool Unknown_98(const char *name, const char *ini);	// +0x98 0x56F9F0 (G_ASSERT 'false' l.163: the model's parts)  // NAME 1 [name, ini]: the base's
 	virtual void Unknown_A0(unsigned int count);		// +0xA0 0x56FD30 (the chat windows made, the ring's lines put in them)  // NAME 1 [count]: neutral
@@ -58,7 +58,7 @@ public:
 	virtual void Unknown_A8();							// +0xA8 0x571210 (the frame shown or hidden)
 	virtual void Unknown_AC(bool reply);				// +0xAC 0x570F50 (the text entry's 0x65E7C0; sclient.cpp's 0x744E70 passes true for a reply)  // NAME 1 [reply]: as chatgadg.h
 	virtual void Unknown_B0();							// +0xB0 0x570FF0 (the ring's newest line shown)
-	virtual void Unknown_B4(const char *text);			// +0xB4 0x571170 (FAIL_IF '!DestBttnText' l.425: 0x565C40's 'To %s:')  // NAME 1 [text]: neutral
+	virtual void Set_Destination_Text(const char *text);			// +0xB4 0x571170 (FAIL_IF '!DestBttnText' l.425: 0x565C40's 'To %s:')  // NAME 1 [text]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_B8(int key);					// +0xB8 0x5711C0 (0x5638E0 hands slot +0x68's key on: each window's slot +0x14)  // NAME 1 [key]: what 0x5638E0 passes
 	virtual void Unknown_BC(int lines, unsigned int index);	// +0xBC 0x571860 (scrolled by lines)  // NAME 1 [lines, index]: neutral
 	virtual void Unknown_C0(int lines, unsigned int index);	// +0xC0 0x5718B0 (scrolled back by lines)  // NAME 1 [lines, index]: neutral

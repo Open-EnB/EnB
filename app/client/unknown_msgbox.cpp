@@ -197,7 +197,7 @@ void ViewUnknown34Class::Unknown_588340()
 }
 
 // 0x588480
-void ViewUnknown34Class::Unknown_58()
+void ViewUnknown34Class::Activate()
 {
 	if (!Active && HasOptions) {
 		LocalInterfaceSort sort(Layer.Peek_Scene(), true);
@@ -220,7 +220,7 @@ void ViewUnknown34Class::Unknown_58()
 		if (HTML) {
 			BrowserDelay = 3;
 		}
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -268,13 +268,13 @@ void ViewUnknown34Class::Unknown_588870()
 				Unknown_7CA2D0()->Unknown_7CAD00(7, box, URL.c_str());
 			}
 		} else if (!Unknown_7CA2D0()->Unknown_7CA570(7)) {
-			Unknown_68(1);
+			Process_Input(1);
 		}
 	}
 }
 
 // 0x588A20
-bool ViewUnknown34Class::Unknown_68(int key)
+bool ViewUnknown34Class::Process_Input(int key)
 {
 	if (key) {
 		if (HideOnKey) {
@@ -321,7 +321,7 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 	Queue.front();
 	Queue.front();
 	FollowMouse = follow_mouse;
-	Unknown_58();
+	Activate();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	if (Active) {
 		HideOnKey = hide_on_key;

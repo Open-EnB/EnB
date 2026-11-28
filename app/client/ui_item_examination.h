@@ -28,12 +28,12 @@ public:
 	ItemExaminationInterface(LineDisplayClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 1 [client, item]: neutral
 	virtual ~ItemExaminationInterface();														// 0x5321C0 (deleting 0x532190)
 	virtual void Unknown_54();																// 0x532480 (Escape into the key list)  // NAME 1: neutral (D10)
-	virtual void Unknown_58();																// 0x5324D0  // NAME 1: neutral (D10)
+	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();																// 0x532500 (the panels cleared)  // NAME 1: neutral (D10)
 	virtual void Unknown_60();																// 0x5325C0 (the base's)  // NAME 1: neutral (D10)
-	virtual bool Unknown_68(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x532610 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
-	virtual SlotDataClass *Unknown_90();													// 0x532460 (Item)  // NAME 1: neutral (D10)
+	virtual SlotDataClass *Peek_Slot_Data();													// 0x532460 (Item)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_94();																// 0x532640 (FAIL_IF 'State != UI_CLOSED', '!client', '!space_client')  // NAME 1: neutral (D10)
 
 	enum { UI_CLOSED = 0 };																	// (the FAIL_IF 'State != UI_CLOSED')  // NAME 3: the FAIL_IF's

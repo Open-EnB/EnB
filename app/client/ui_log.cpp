@@ -49,9 +49,9 @@ public:
 	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)
 	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)
-	virtual void Unknown_58();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)
+	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Previous_Page();								// 0x5AB9E0  // NAME 2: what it does
 	void Next_Page();									// 0x5AB8B0  // NAME 2: what it does
 	void Insert_Date();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 2: what it does
@@ -128,18 +128,18 @@ void UILogClass::Unknown_54()
 		Unknown64.Unknown_6870E0(Slider, 9, Get_View(), 1, 1);
 		Unknown64.Unknown_6870E0(Editor, 7, View, 1, 1);
 		Unknown64.Unknown_6870E0(PageEntry, 8, View, 1, 1);
-		Unknown_10();
+		Initialize();
 	}
 }
 
 // 0x5AB3F0
-void UILogClass::Unknown_58()
+void UILogClass::Activate()
 {
 	Page = OptionManagerClass::Instance->Get_Int("Current_Log_Page");
 	Page = (Page >= 999) ? 999 : ((Page < 1) ? 1 : Page);
 	PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
 	Load_Page();
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 }
 
 // 0x5AB510
@@ -174,7 +174,7 @@ void UILogClass::Unknown_60()
 }
 
 // 0x5AB720
-bool UILogClass::Unknown_68(int key)
+bool UILogClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

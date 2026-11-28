@@ -19,7 +19,7 @@ class Unknown515640Class : public InterfaceClass  // NAME 1: neutral (D10)
 public:
 	Unknown515640Class(UIViewClass *view, int unknown);					// 0x515640  // NAME 1 [view, unknown]: InterfaceClass's
 	virtual ~Unknown515640Class();										// 0x5157A0 (scalar deleting 0x515770; thunks 0x515A40 / 0x515A50)
-	virtual void Unknown_58();											// +0x58 0x515840: the gauge made, then InterfaceClass's
+	virtual void Activate();											// +0x58 0x515840: the gauge made, then InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();											// +0x5C 0x515930: the gauge deleted, then InterfaceClass's
 	virtual void Unknown_60();											// +0x60 0x515980: the gauge set to the avatar's height within the client's bounds
 

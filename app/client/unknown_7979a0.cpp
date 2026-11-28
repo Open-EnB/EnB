@@ -82,7 +82,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 					if (dest) {
 						Vector3 dest_pos = dest->Unknown_24();
 						float dist = (dest_pos - Client->Get_Avatar()->Unknown_24()).Length();
-						dist = dist - (dest->Unknown_30() + range);
+						dist = dist - (dest->Get_Radius() + range);
 						float speed = Client->Get_Avatar()->Unknown_2C().Length();
 						if (speed <= 0.001f) {
 							speed = 0.001f;

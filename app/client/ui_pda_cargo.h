@@ -25,10 +25,10 @@ public:
 	UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda);	// 0x5CF9B0 (the kind 10; deleting 0x5CFCB0)  // NAME 1 [client, pda]: what the PDA passes
 	virtual ~UIPdaCargoClass();							// 0x5CFCE0
 	virtual void Unknown_54();							// +0x54 0x5CFE40 (FAIL_IFs '!InterfaceMesh' l.118, '!first_bttn' l.129; G_ASSERT 'font' l.167)
-	virtual void Unknown_58();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)
+	virtual void Activate();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D05E0 (the options saved, the combo's, the base's)
 	virtual void Unknown_60();							// +0x60 0x5D09B0 (every frame: the credits when changed, the combo's, the base's)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5D0A20(bool on);						// 0x5D0A20 (0x695DC0: the base's +0xB8 bit 0)  // NAME 1 [on]: neutral
 	void Unknown_5D0A50(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 1 [all]: as ui_attrb.cpp's 0x547C20

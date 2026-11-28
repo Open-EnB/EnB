@@ -172,10 +172,10 @@ public:
 	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 1 [client]: the base's
 	virtual ~StarbaseLightInterface();					// 0x646290 (deleting 0x646260)
 	virtual void Unknown_54();							// +0x54 0x646360
-	virtual void Unknown_58();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)
+	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x6467B0
 	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
-	virtual bool Unknown_68(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
 	void Unknown_646A00();								// 0x646A00 (the lights read)
 	void Unknown_646E00();								// 0x646E00 (key 2)
@@ -266,13 +266,13 @@ void StarbaseLightInterface::Unknown_54()
 			Slider[i]->Unknown_66E460(InterfaceMesh, true, i);
 			if (i == 2) {
 				Slider[2]->Unknown_66FA90(3.0f, 0.01f, true);
-				Slider[2]->Unknown_A4(0.5f, false);
+				Slider[2]->Set_Value(0.5f, false);
 			} else if (i == 3) {
 				Slider[3]->Unknown_66FA90(3.0f, 0.01f, true);
-				Slider[3]->Unknown_A4(0.75f, false);
+				Slider[3]->Set_Value(0.75f, false);
 			} else {
 				Slider[i]->Unknown_66FA90(1000.0f, 0.1f, true);
-				Slider[i]->Unknown_A4(500.0f, false);
+				Slider[i]->Set_Value(500.0f, false);
 			}
 		}
 		UnknownD8 = new UIAvatrPullClass;
@@ -291,10 +291,10 @@ void StarbaseLightInterface::Unknown_54()
 }
 
 // 0x6466F0
-void StarbaseLightInterface::Unknown_58()
+void StarbaseLightInterface::Activate()
 {
 	if (!Active) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
 		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown135C)->Get_Starbase().Peek();
 		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &UnknownEC);
@@ -320,7 +320,7 @@ void StarbaseLightInterface::Unknown_60()
 }
 
 // 0x646810
-bool StarbaseLightInterface::Unknown_68(int key)
+bool StarbaseLightInterface::Process_Input(int key)
 {
 	((LineDisplayClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -435,7 +435,7 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 		Fill = Slider[3]->Get_Value();
 		if (Atten[Current].X > Atten[Current].Y) {
 			Atten[Current].X = Atten[Current].Y;
-			Slider[0]->Unknown_A4(Atten[Current].X, false);
+			Slider[0]->Set_Value(Atten[Current].X, false);
 		}
 		LightClass *light = Lights[Current];
 		light->Set_Far_Attenuation_Range(Atten[Current].X, Atten[Current].Y);
@@ -475,11 +475,11 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[0]->Unknown_40(true);
 		Slider[1]->Unknown_40(true);
 		Slider[2]->Unknown_40(true);
-		Slider[0]->Unknown_A4(Atten[Current].X, false);
-		Slider[1]->Unknown_A4(Atten[Current].Y, false);
+		Slider[0]->Set_Value(Atten[Current].X, false);
+		Slider[1]->Set_Value(Atten[Current].Y, false);
 		Starbase->Unknown_640F30(Current, Atten[Current].Y);
-		Slider[2]->Unknown_A4(Intensity[Current], false);
-		Slider[3]->Unknown_A4(Fill, false);
+		Slider[2]->Set_Value(Intensity[Current], false);
+		Slider[3]->Set_Value(Fill, false);
 		for (int i = 0; i < 4; i++) {
 			SliderValue[i] = Slider[i]->Get_Value();
 		}
@@ -520,7 +520,7 @@ void StarbaseLightInterface::Unknown_647B30()
 	}
 	if ((((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown64 || ((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown65) && UnknownD8->Unknown08) {
 		AABoxClass box;
-		UnknownD8->Unknown00->Unknown_64(box);
+		UnknownD8->Unknown00->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -561,7 +561,7 @@ void StarbaseLightInterface::Unknown_647B30()
 void StarbaseLightInterface::Unknown_647F30(Vector3 point)
 {
 	AABoxClass box;
-	UnknownD8->Unknown00->Unknown_64(box);
+	UnknownD8->Unknown00->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;

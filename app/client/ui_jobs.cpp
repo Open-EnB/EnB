@@ -148,7 +148,7 @@ void UIJobsClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 
 // @0x5A2010
@@ -163,7 +163,7 @@ void UIJobsClass::Unknown_7C(UIViewClass *view, bool arg)
 static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x5A2050
-void UIJobsClass::Unknown_58()
+void UIJobsClass::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_CLOSED) {
@@ -178,7 +178,7 @@ void UIJobsClass::Unknown_58()
 		if (sclient->Unknown135C) {
 			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC40();
 		}
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown_5A3090();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
@@ -211,7 +211,7 @@ void UIJobsClass::Unknown_60()
 }
 
 // @0x5A25B0
-bool UIJobsClass::Unknown_68(int key)
+bool UIJobsClass::Process_Input(int key)
 {
 	if (!Unknown0C4) {
 		switch (key) {

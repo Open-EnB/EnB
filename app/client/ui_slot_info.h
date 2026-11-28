@@ -22,11 +22,11 @@ class UISlotInfoClass : public UIDynamicWindowClass  // NAME 3: class-from-file 
 public:
 	UISlotInfoClass(LineDisplayClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 1 [client, name]: the base's
 	virtual ~UISlotInfoClass();																// 0x62FEC0 (slot 0x62FE90)
-	virtual void Unknown_58();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 1: neutral (D10)
+	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x630020 (G_ASSERT 'this == _ActiveInterface')  // NAME 1: neutral (D10)
 	virtual int Unknown_88() { return(0); }													// +0x88 0x532150 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
 	virtual int Unknown_8C() { return(0); }													// +0x8C 0x532170 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
-	virtual SlotDataClass *Unknown_90() = 0;												// +0x90  // NAME 1: neutral (D10)
+	virtual SlotDataClass *Peek_Slot_Data() = 0;												// +0x90  // NAME 3: override of the NAME 5 virtual
 	virtual bool Unknown_94() = 0;															// +0x94  // NAME 1: neutral (D10)
 
 	bool Unknown_630070(UIViewClass *view, int slot, bool a, bool b);						// 0x630070 (the slot's information shown beside it; SlotDataInterface's 0x62E8B0)  // NAME 1 [view, slot, a, b]: what 0x62E8B0 passes

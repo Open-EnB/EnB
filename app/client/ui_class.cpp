@@ -301,7 +301,7 @@ void ClassSelectInterface::Unknown_60()
 
 // key 7 alone sets the class under `!= 1` and returns in place (the others break to the end): the client's per-case ebx = 1
 // @0x575660
-bool ClassSelectInterface::Unknown_68(int key)
+bool ClassSelectInterface::Process_Input(int key)
 {
 	if (Flags.Unknown13C || Flags.Unknown13D || Flags.Unknown13E || Flags.Unknown13F || Flags.Unknown140 || Flags.Unknown141) {
 		return(false);

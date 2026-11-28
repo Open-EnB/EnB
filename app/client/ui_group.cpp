@@ -366,7 +366,7 @@ UIGroupMemberClass::~UIGroupMemberClass()
 	}
 	Unknown_5934A0();
 	if (active) {
-		Get_Interface()->Unknown_58();
+		Get_Interface()->Activate();
 	}
 }
 
@@ -464,7 +464,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 
 
 
-			Get_Interface()->Unknown_58();
+			Get_Interface()->Activate();
 			if (Unknown28) {
 				delete Unknown28;
 				Unknown28 = NULL;
@@ -729,7 +729,7 @@ extern unsigned int Unknown_BE5F34;						// gadget.cpp's: the key modifiers (0x5
 
 // 0x5946D0
 // Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; two dead Peek()s in 0x593180 (D272)
-bool GroupInterface::Unknown_68(int key)
+bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 	G_ASSERT(sclient);
@@ -760,7 +760,7 @@ bool GroupInterface::Unknown_68(int key)
 		case 19:
 		case 20:
 		case 21:
-			SymbolChatUI->Unknown_58();
+			SymbolChatUI->Activate();
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 23:
@@ -1444,7 +1444,7 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 					member->Unknown3C->Unknown_28(&Layer);
 					Unknown_5BB4F0(member->Unknown3C);
 				}
-				InterfaceClass::Unknown_58();
+				InterfaceClass::Activate();
 				SoundLibrary::Play_2D_Sound("symbol_chat_1.wav", 2);
 				return;
 			}
@@ -1897,7 +1897,7 @@ void GroupInterface::Unknown_70(ControlKeysManager *manager)
 
 
 // 0x598720
-void GroupInterface::Unknown_74(ControlKeysManager *manager)
+void GroupInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {

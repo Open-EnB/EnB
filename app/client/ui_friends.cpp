@@ -145,11 +145,11 @@ void UIFriendsClass::Unknown_54()
 
 // The vector's clear() (one layer over erase) with ten dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
 // 0x58FBA0
-void UIFriendsClass::Unknown_58()
+void UIFriendsClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		std::vector<FriendsInfoClass *>::iterator it;
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
@@ -205,7 +205,7 @@ void UIFriendsClass::Unknown_60()
 }
 
 // 0x590020
-bool UIFriendsClass::Unknown_68(int key)
+bool UIFriendsClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -215,7 +215,7 @@ bool UIFriendsClass::Unknown_68(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0B0->Unknown_58();
+			Unknown0B0->Activate();
 			Unknown0B0->Unknown_64A2B0("");
 			return(true);
 		case 3:

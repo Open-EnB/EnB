@@ -24,7 +24,7 @@ void GClass::Unknown_4A17B0()
 	}
 }
 
-void GClass::Unknown_10()
+void GClass::Initialize()
 {
 	GenericNode *node = Unknown_04();
 	if (node != NULL) {
@@ -76,10 +76,10 @@ bool GClass::Unknown_30(GClass *target, GClassTargetNode *node)
 
 bool GClass::Unknown_14(int unknown1, int unknown2, char *buffer, int size)
 {
-	if (Unknown_0C() == NULL) {
+	if (Get_Name() == NULL) {
 		return(false);
 	}
-	strncpy(buffer, Unknown_0C(), size);
+	strncpy(buffer, Get_Name(), size);
 	bool result = (unknown2 < 1);
 	return(result);
 }

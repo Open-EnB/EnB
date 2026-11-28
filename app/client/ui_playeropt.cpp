@@ -88,11 +88,11 @@ void PlayerOptionsInterface::Unknown_54()
 }
 
 // 0x5D9410
-void PlayerOptionsInterface::Unknown_58()
+void PlayerOptionsInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5D9BB0();
 		Unknown_5D9C70();
 		Top = -1;
@@ -126,7 +126,7 @@ void PlayerOptionsInterface::Unknown_60()
 }
 
 // 0x5D9870
-bool PlayerOptionsInterface::Unknown_68(int key)
+bool PlayerOptionsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -136,7 +136,7 @@ bool PlayerOptionsInterface::Unknown_68(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0AC->Unknown_58();
+			Unknown0AC->Activate();
 			Unknown0AC->Unknown_64A2B0("");
 			return(true);
 		case 3:

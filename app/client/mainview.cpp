@@ -307,7 +307,7 @@ void MainViewClass::Unknown_08()
 	G_ASSERT(settings_ini.Is_Loaded());
 	FrameInterfaceClass *object = new FrameInterfaceClass(this, Unknown24);
 	object->Unknown_54();
-	object->Unknown_58();
+	object->Activate();
 	Unknown_6B4940(object);
 	REF_PTR_RELEASE(object);
 	Cpit = new CockpitInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
@@ -324,11 +324,11 @@ void MainViewClass::Unknown_08()
 	Unknown1E4->Unknown_7C(this, 0);
 	Unknown1DC = new BackInterfaceClass(this, Unknown110);
 	Unknown1DC->Unknown_54();
-	Unknown1DC->Unknown_58();
+	Unknown1DC->Activate();
 	Unknown_6B4940(Unknown1DC);
 	Unknown138 = new DebrisInterfaceClass(this, Scene, settings_ini);
 	Unknown138->Unknown_54();
-	Unknown138->Unknown_58();
+	Unknown138->Activate();
 	Unknown_6B4940(Unknown138);
 }
 
@@ -1825,7 +1825,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				dir *= oolen_o;
 				float cos;
 				if (dist2 <= far2 && (cos = Vector3::Dot_Product(ray, dir)) >= 0.7071067811865) {
-					float radius = object->Unknown_30();
+					float radius = object->Get_Radius();
 					double size = sqrt(dist2 - radius * radius) * oolen_o;
 					if (size > 0.9999880590209) break;
 					float limit = (size < 0.9961946980917) ? size : 0.9961946980917;
@@ -1845,7 +1845,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
 				float cos;
-				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Unknown_30() * oolen_g >= 0.004886902454025) {
+				if (dist2 <= far2 && (cos = Vector3::Dot_Product(dir, ray)) >= 0.9961946980917 && object->Get_Radius() * oolen_g >= 0.004886902454025) {
 					PickInfoStruct &info = Info[InfoCount];
 					info.Dir = dir; info.Dist2 = dist2; info.Cos = cos; info.CosSize = -1.0f; info.Object = object; info.Occluder = false;
 					if (++InfoCount == 64) goto sort;
@@ -2152,7 +2152,7 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 		bool on = Unknown138->Active;
 		if (on) Unknown138->Unknown_5C();
 		Scene->Remove_All_Render_Objects();
-		if (on) Unknown138->Unknown_58();
+		if (on) Unknown138->Activate();
 	}
 	Client->Unknown_7511A0();
 	if (oldmode == newmode) return;
@@ -2171,11 +2171,11 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 	switch (newmode) {
 		case 0:
 		case 5:
-			Cpit->Unknown_58();
-			Unknown138->Unknown_58();
+			Cpit->Activate();
+			Unknown138->Activate();
 			break;
 		case 1:
-			Cpit->Unknown_58();
+			Cpit->Activate();
 			Unknown138->Unknown_5C();
 			if (Land) Scene->Add_Render_Object(Land);
 			break;
@@ -2189,9 +2189,9 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 
 void MainViewClass::Unknown_5141A0()
 {
-	Cpit->Unknown_58();
-	((ViewUnknown34Class *)Unknown1D4)->Unknown_58();
-	((ViewUnknown34Class *)Group)->Unknown_58();
+	Cpit->Activate();
+	((ViewUnknown34Class *)Unknown1D4)->Activate();
+	((ViewUnknown34Class *)Group)->Activate();
 }
 
 void MainViewClass::Unknown_5141E0()

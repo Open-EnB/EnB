@@ -245,14 +245,14 @@ const Matrix3D &RenderObjGadgetClass::Get_Transform() const
 
 
 
-void RenderObjGadgetClass::Unknown_64(AABoxClass &box)
+void RenderObjGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	G_ASSERT(RObj);
 	if (RObj) {
 		box = RObj->Get_Bounding_Box();
 		return;
 	}
-	GadgetClass::Unknown_64(box);
+	GadgetClass::Get_Bounding_Box(box);
 }
 
 Vector3 RenderObjGadgetClass::Unknown_9C()

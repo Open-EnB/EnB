@@ -134,12 +134,12 @@ void UIAvatarDialogClass::Unknown_54()
 	GadgetClass *gadget = new UIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(gadget, 0xB, View, 1, 0);
 	Pip = new AvatarPipClass;
-	Unknown_10();
+	Initialize();
 }
 
 // NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first)
 // 0x552980
-void UIAvatarDialogClass::Unknown_58()
+void UIAvatarDialogClass::Activate()
 {
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
@@ -167,7 +167,7 @@ void UIAvatarDialogClass::Unknown_58()
 		SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 		Buttons[1]->Unknown_40(false);
 		Buttons[1]->Unknown_8C(true);
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 
@@ -192,7 +192,7 @@ void UIAvatarDialogClass::Unknown_60()
 }
 
 // 0x552CD0
-bool UIAvatarDialogClass::Unknown_68(int key)
+bool UIAvatarDialogClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 	switch (key) {

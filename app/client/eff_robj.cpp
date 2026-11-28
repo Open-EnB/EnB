@@ -60,11 +60,11 @@ Vector3 RObjEffectClass::Unknown_08(const Vector3 &)
 void RObjEffectClass::Set_Source_Object_ID(int game_id)
 {
 	if (Get_Flag(9) && SourceObject) {
-		RObj->Scale(1.0f / SourceObject->Unknown_30());
+		RObj->Scale(1.0f / SourceObject->Get_Radius());
 	}
 	UnaryEffectClass::Set_Source_Object_ID(game_id);
 	if (Get_Flag(9) && SourceObject) {
-		RObj->Scale(SourceObject->Unknown_30());
+		RObj->Scale(SourceObject->Get_Radius());
 	}
 }
 
@@ -97,7 +97,7 @@ void RObjEffectClass::Unknown_1C()
 		Vector3 pos = Transform.Get_Translation();
 		dir = dir - pos;
 		dir.Normalize();
-		pos += dir * SourceObject->Unknown_30();
+		pos += dir * SourceObject->Get_Radius();
 		Transform.Set_Translation(pos);
 	}
 	if (Get_Flag(11)) {
@@ -137,7 +137,7 @@ void Unknown6EF4C0EffectClass::Unknown_18()
 {
 	RObjEffectClass::Unknown_18();
 	if (SourceObject) {
-		Transform.Adjust_Translation(UnknownE4 * SourceObject->Unknown_30());
+		Transform.Adjust_Translation(UnknownE4 * SourceObject->Get_Radius());
 	}
 	RObj->Add(Scene);
 }
@@ -160,7 +160,7 @@ void Unknown6EF4C0EffectClass::Unknown_1C()
 	RObjEffectClass::Unknown_1C();
 	FAIL_IF(!Camera) return;
 	if (SourceObject && Get_Flag(7)) {
-		Transform.Adjust_Translation(UnknownE4 * SourceObject->Unknown_30());
+		Transform.Adjust_Translation(UnknownE4 * SourceObject->Get_Radius());
 	}
 	Vector3 screen;
 	if (Camera->Project(screen, Transform.Get_Translation()) == CameraClass::INSIDE_FRUSTUM) {
@@ -229,7 +229,7 @@ void Unknown6EF910EffectClass::Unknown_20()
 void Unknown6EF910EffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 {
 	if (next == 1 && Get_Flag(14)) {
-		unary->Unknown_2C(RObj->Get_Transform());
+		unary->Set_Transform(RObj->Get_Transform());
 	} else {
 		BinaryEffectClass::Unknown_3C(unary, next);
 	}
@@ -256,11 +256,11 @@ Vector3 RObjLookAtEffectClass::Unknown_08(const Vector3 &)
 void RObjLookAtEffectClass::Set_Source_Object_ID(int game_id)
 {
 	if (Get_Flag(16) && Get_Flag(17) && SourceObject) {
-		RObj->Scale(1.0f / SourceObject->Unknown_30());
+		RObj->Scale(1.0f / SourceObject->Get_Radius());
 	}
 	BinaryEffectClass::Set_Source_Object_ID(game_id);
 	if (Get_Flag(16) && Get_Flag(17) && SourceObject) {
-		RObj->Scale(SourceObject->Unknown_30());
+		RObj->Scale(SourceObject->Get_Radius());
 	}
 }
 
@@ -268,11 +268,11 @@ void RObjLookAtEffectClass::Set_Source_Object_ID(int game_id)
 void RObjLookAtEffectClass::Set_Target_Object_ID(int game_id)
 {
 	if (Get_Flag(16) && !Get_Flag(17) && TargetObject) {
-		RObj->Scale(1.0f / TargetObject->Unknown_30());
+		RObj->Scale(1.0f / TargetObject->Get_Radius());
 	}
 	BinaryEffectClass::Set_Target_Object_ID(game_id);
 	if (Get_Flag(16) && !Get_Flag(17) && TargetObject) {
-		RObj->Scale(TargetObject->Unknown_30());
+		RObj->Scale(TargetObject->Get_Radius());
 	}
 }
 

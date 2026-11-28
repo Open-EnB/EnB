@@ -55,10 +55,10 @@ public:
 	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's
 	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
 	virtual void Unknown_54();							// 0x654E30 (empty)
-	virtual void Unknown_58();							// 0x655330 (opens: the lines shown, the scroll bar set)
+	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x655420 (closes when active)
 	virtual void Unknown_60();							// 0x655440 (the lines shown)
-	virtual bool Unknown_68(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)
+	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 3: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 1: what it does
 	virtual void Add_Child(int id, const char *string, int parent);	// +0x8C 0x6551B0 (an item under the item 'parent')  // NAME 1: what it does
 	virtual bool Refresh();								// +0x90 0x655700 (the lines' texts and buttons from the items; false when unchanged)  // NAME 1: what it does

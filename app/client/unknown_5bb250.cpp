@@ -52,12 +52,12 @@ void Unknown5BB320Class::Unknown_5BB520(GadgetClass *gadget)
 }
 
 // 0x5BB550
-void Unknown5BB320Class::Unknown_58()
+void Unknown5BB320Class::Activate()
 {
 	InterfaceSortScopeClass sort(this);
 
 	InterfaceMesh->Unknown_5B9290((SimpleSceneClass *)Layer.Peek_Scene());
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x5BB5E0

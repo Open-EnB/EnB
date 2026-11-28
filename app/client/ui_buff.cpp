@@ -59,10 +59,10 @@ BuffInterface::~BuffInterface()
 }
 
 // 0x560B30
-void BuffInterface::Unknown_58()
+void BuffInterface::Activate()
 {
 	if (UnknownAC == 0) {
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		UnknownAC = 1;
 	}
 }
@@ -149,7 +149,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 		BuffTable[slot]->Unknown_666440(buffinfo->IsGoodBuff);
 		Unknown_561B40(buffinfo->IsGoodBuff);
 	}
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x560FA0
@@ -162,7 +162,7 @@ void BuffInterface::Remove_Buff(int slot)
 		Unknown64.Unknown_687150(BuffTable[slot]);
 		GadgetClass::Destroy(BuffTable[slot]);
 		BuffTable[slot] = NULL;
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 

@@ -7,11 +7,11 @@ are listed here until better evidence raises their tag. Regenerate with
 
 | Score | Meaning | Names |
 |---|---|---|
-| 5 | the client names it | 882 |
+| 5 | the client names it | 898 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
-| 3 | by convention from a client-named file or sibling | 1900 |
+| 3 | by convention from a client-named file or sibling | 2013 |
 | 2 | describes what the code does | 4970 |
-| 1 | neutral placeholder | 25105 |
+| 1 | neutral placeholder | 24605 |
 
 ## For review (score 3 and below)
 
@@ -103,7 +103,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown2394` | `app/client/aux_roots.h:552` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown2398` | `app/client/aux_roots.h:553` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown80` | `app/client/aux_roots.h:970` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/client/aux_roots.h:972` | untagged neutral name (D10) |
 | 1 | `Unknown420` | `app/client/aux_roots.h:984` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown424` | `app/client/aux_roots.h:985` | neutral (D10): a member, not a field of the tree |
 | 1 | `Unknown428` | `app/client/aux_roots.h:986` | neutral (D10): a member, not a field of the tree |
@@ -116,7 +115,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_hull.h` | `app/client/aux_roots_hull.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_hull.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/client/aux_roots_hull.h:46` | untagged neutral name (D10) |
 | 1 | `aux_roots_item.h` | `app/client/aux_roots_item.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_lego.h` | `app/client/aux_roots_lego.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_manu.h` | `app/client/aux_roots_manu.h:6` | provisional file name (the client's headers are not named by any string) |
@@ -130,7 +128,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_player.h:150` | untagged neutral name (D10) |
 | 1 | `aux_roots_send.h` | `app/client/aux_roots_send.h:5` | provisional file name (a build aid: kept out of aux_roots.cpp, workflow.md 3.3) |
 | 1 | `UnknownSendRootClass` | `app/client/aux_roots_send.h:158` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/client/aux_roots_send.h:196` | untagged neutral name (D10) |
 | 1 | `AuxRootsSendSymbolPadType` | `app/client/aux_roots_send.h:202` | a build aid (SC1) |
 | 1 | `aux_roots_shipinv.h` | `app/client/aux_roots_shipinv.h:6` | provisional file name (the client's headers are not named by any string) |
 | 1 | `aux_roots_skill.h` | `app/client/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
@@ -720,14 +717,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown034` | `app/client/avatar_pip.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown038` | `app/client/avatar_pip.h:60` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/backint.cpp:26` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/backint.cpp:32` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/backint.cpp:43` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/backint.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/backint.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/backint.cpp:123` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/backint.cpp:126` | untagged neutral name (D10) |
 | 1 | `view, scene` | `app/client/backint.h:20` | what 0x50C690 / 0x804800 pass |
 | 1 | `Unknown_54` | `app/client/backint.h:22` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/backint.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/backint.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/backint.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/backint.h:26` | untagged neutral name (D10) |
@@ -919,11 +915,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_land.cpp:107` | untagged neutral name (D10) |
 | 1 | `Unknown13B8` | `app/client/camctrl_land.cpp:115` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/camctrl_land.cpp:124` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/camctrl_land.cpp:126` | untagged neutral name (D10) |
 | 1 | `Unknown08` | `app/client/camctrl_land.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name (D10) |
 | 1 | `Unknown3C` | `app/client/camctrl_land.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown718510Class` | `app/client/camctrl_land.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown_30` | `app/client/camctrl_land.cpp:147` | untagged neutral name (D10) |
 | 1 | `Unknown113C` | `app/client/camctrl_land.cpp:165` | untagged neutral name (D10) |
 | 1 | `CameraModule79C4A0Class` | `app/client/camctrl_land.h:12` | neutral (D10) |
 | 1 | `Unknown_04` | `app/client/camctrl_land.h:17` | untagged neutral name (D10) |
@@ -1007,7 +1003,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown13BC` | `app/client/camctrl_stargate.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5B70` | `app/client/camctrl_stargate.cpp:74` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/camctrl_stargate.cpp:75` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/camctrl_stargate.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_B05038` | `app/client/camctrl_stargate.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_0C` | `app/client/camctrl_stargate.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_stargate.cpp:84` | untagged neutral name (D10) |
@@ -1084,7 +1079,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_797570` | `app/client/camctrl_tractor.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown_79B2B0` | `app/client/camctrl_tractor.cpp:64` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/camctrl_tractor.cpp:92` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/camctrl_tractor.cpp:94` | untagged neutral name (D10) |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_tractor.cpp:95` | untagged neutral name (D10) |
 | 1 | `CameraController08Class` | `app/client/camctrl_tractor.h:11` | neutral (D10) |
 | 1 | `Unknown_04` | `app/client/camctrl_tractor.h:16` | untagged neutral name (D10) |
@@ -1118,7 +1112,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7C` | `app/client/camera_manager.cpp:189` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/camera_manager.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/camera_manager.cpp:197` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/camera_manager.cpp:210` | untagged neutral name (D10) |
 | 1 | `Camera_Target_ID` | `app/client/camera_manager.cpp:232` | neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation) |
 | 1 | `Unknown13B4` | `app/client/camera_manager.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_799DA0` | `app/client/camera_manager.cpp:235` | untagged neutral name (D10) |
@@ -1333,7 +1326,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown24` | `app/client/charview.cpp:441` | untagged neutral name (D10) |
 | 1 | `Unknown28` | `app/client/charview.cpp:441` | untagged neutral name (D10) |
 | 1 | `Unknown_18` | `app/client/charview.cpp:454` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/charview.cpp:458` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/charview.cpp:460` | untagged neutral name (D10) |
 | 1 | `Unknown_67A250` | `app/client/charview.cpp:466` | untagged neutral name (D10) |
 | 1 | `Unknown_67A290` | `app/client/charview.cpp:477` | untagged neutral name (D10) |
@@ -1548,7 +1540,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6809B0` | `app/client/chat_window.cpp:201` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/chat_window.cpp:206` | untagged neutral name (D10) |
 | 1 | `Unknown_67FC60` | `app/client/chat_window.cpp:210` | untagged neutral name (D10) |
-| 1 | `Unknown_14` | `app/client/chat_window.cpp:216` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/client/chat_window.cpp:226` | untagged neutral name (D10) |
 | 1 | `Unknown48` | `app/client/chat_window.cpp:226` | untagged neutral name (D10) |
 | 1 | `Unknown54` | `app/client/chat_window.cpp:226` | untagged neutral name (D10) |
@@ -1567,7 +1558,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownC0` | `app/client/chat_window.cpp:565` | untagged neutral name (D10) |
 | 1 | `UnknownC8` | `app/client/chat_window.cpp:565` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/chat_window.cpp:568` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/chat_window.cpp:570` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/chat_window.cpp:576` | untagged neutral name (D10) |
 | 1 | `Unknown_680320` | `app/client/chat_window.h:49` | untagged neutral name (D10) |
 | 1 | `owner, unknown, index` | `app/client/chat_window.h:57` | neutral (D10) |
@@ -1576,7 +1566,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_0C` | `app/client/chat_window.h:62` | untagged neutral name (D10) |
 | 1 | `unknown` | `app/client/chat_window.h:63` | neutral (D10) |
 | 1 | `Unknown_10` | `app/client/chat_window.h:63` | untagged neutral name (D10) |
-| 1 | `Unknown_14` | `app/client/chat_window.h:64` | untagged neutral name (D10) |
 | 1 | `Unknown_67E670` | `app/client/chat_window.h:66` | neutral (D10) |
 | 1 | `max_lines` | `app/client/chat_window.h:68` | neutral (D10) |
 | 1 | `Unknown_67F7F0` | `app/client/chat_window.h:68` | untagged neutral name (D10) |
@@ -1619,7 +1608,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_682770` | `app/client/chat_window_history.cpp:217` | untagged neutral name (D10) |
 | 1 | `Unknown_682840` | `app/client/chat_window_history.cpp:429` | untagged neutral name (D10) |
 | 1 | `Unknown_682880` | `app/client/chat_window_history.cpp:434` | untagged neutral name (D10) |
-| 1 | `Unknown_14` | `app/client/chat_window_history.cpp:440` | untagged neutral name (D10) |
 | 1 | `Is_Bit_3` | `app/client/chat_window_history.h:40` | neutral (D10) |
 | 1 | `Set_Flag_1` | `app/client/chat_window_history.h:41` | neutral (D10) |
 | 1 | `Set_Bit_3` | `app/client/chat_window_history.h:42` | neutral (D10) |
@@ -1632,7 +1620,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_08` | `app/client/chat_window_history.h:66` | untagged neutral name (D10) |
 | 1 | `Unknown_0C` | `app/client/chat_window_history.h:67` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/chat_window_history.h:68` | neutral (D10) |
-| 1 | `Unknown_14` | `app/client/chat_window_history.h:69` | neutral (D10) |
 | 1 | `index` | `app/client/chat_window_history.h:73` | neutral (D10) |
 | 1 | `Unknown_682730` | `app/client/chat_window_history.h:73` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/chat_window_history.h:74` | neutral (D10) |
@@ -1659,7 +1646,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_65CCD0` | `app/client/chatgadg.cpp:110` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/chatgadg.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown148` | `app/client/chatgadg.cpp:314` | untagged neutral name (D10) |
-| 1 | `Unknown_34` | `app/client/chatgadg.cpp:321` | untagged neutral name (D10) |
 | 1 | `Unknown_74C840` | `app/client/chatgadg.cpp:328` | untagged neutral name (D10) |
 | 1 | `Unknown_781760` | `app/client/chatgadg.cpp:330` | untagged neutral name (D10) |
 | 1 | `Get_Unknown1138` | `app/client/chatgadg.cpp:331` | untagged neutral name (D10) |
@@ -1750,7 +1736,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Remove_Unknown86C` | `app/client/client.cpp:280` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/client/client.cpp:342` | untagged neutral name (D10) |
 | 1 | `Unknown_728180` | `app/client/client.cpp:348` | untagged neutral name (D10) |
-| 1 | `Unknown_34` | `app/client/client.cpp:362` | untagged neutral name (D10) |
 | 1 | `Unknown_728300` | `app/client/client.cpp:408` | untagged neutral name (D10) |
 | 1 | `Unknown_6FFE90` | `app/client/client.cpp:412` | untagged neutral name (D10) |
 | 1 | `Unknown_728330` | `app/client/client.cpp:415` | untagged neutral name (D10) |
@@ -1788,13 +1773,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_764030` | `app/client/client.h:129` | untagged neutral name (D10) |
 | 1 | `Unknown_764060` | `app/client/client.h:129` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/client.h:133` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/client.h:148` | untagged neutral name (D10) |
 | 1 | `Unknown_1C` | `app/client/client.h:151` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/client.h:152` | untagged neutral name (D10) |
 | 1 | `Get_Unknown1138` | `app/client/client.h:154` | neutral (D10): the member it returns |
 | 1 | `Unknown1138` | `app/client/client.h:154` | untagged neutral name (D10) |
-| 1 | `text` | `app/client/client.h:159` | SpaceClientClass's |
-| 1 | `Unknown_34` | `app/client/client.h:159` | untagged neutral name (D10) |
+| 1 | `text` | `app/client/client.h:159` | SpaceClientClass's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Add_Unknown86C` | `app/client/client.h:167` | untagged neutral name (D10) |
 | 1 | `Remove_Unknown86C` | `app/client/client.h:168` | untagged neutral name (D10) |
 | 1 | `Next_Local_ID` | `app/client/client.h:170` | what it does |
@@ -1915,7 +1898,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_732690` | `app/client/co.cpp:165` | untagged neutral name (D10) |
 | 1 | `UnknownRootClass` | `app/client/co.cpp:178` | untagged neutral name (D10) |
 | 1 | `UnknownB007A4Class` | `app/client/co.cpp:296` | untagged neutral name (D10) |
-| 1 | `Unknown_38` | `app/client/co.cpp:297` | untagged neutral name (D10) |
 | 1 | `Unknown_6FCB70` | `app/client/co.cpp:316` | untagged neutral name (D10) |
 | 1 | `Unknown_6F3BF0` | `app/client/co.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_6F3ED0` | `app/client/co.cpp:368` | untagged neutral name (D10) |
@@ -2113,10 +2095,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Count` | `app/client/co.h:155` | neutral |
 | 1 | `Data` | `app/client/co.h:157` | neutral |
 | 1 | `Unknown1C` | `app/client/co.h:160` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/co.h:177` | untagged neutral name (D10) |
 | 1 | `value` | `app/client/co.h:178` | neutral |
 | 1 | `Unknown_34` | `app/client/co.h:178` | untagged neutral name (D10) |
-| 1 | `Unknown_38` | `app/client/co.h:179` | untagged neutral name (D10) |
 | 1 | `Unknown_3C` | `app/client/co.h:180` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/co.h:181` | untagged neutral name (D10) |
 | 1 | `Unknown_44` | `app/client/co.h:182` | untagged neutral name (D10) |
@@ -2275,7 +2255,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BE350C` | `app/client/co_subtype_base.cpp:5` | neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp) |
 | 1 | `Unknown_Dyn04` | `app/client/co_subtype_base.cpp:14` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/co_subtype_base.cpp:20` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/co_subtype_base.cpp:26` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/client/co_subtype_base.cpp:32` | untagged neutral name (D10) |
 | 1 | `Unknown04` | `app/client/co_subtype_base.cpp:34` | untagged neutral name (D10) |
 | 1 | `Unknown_Dyn30` | `app/client/co_subtype_base.cpp:39` | untagged neutral name (D10) |
@@ -2316,7 +2295,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_20` | `app/client/co_subtypes.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/co_subtypes.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_2C` | `app/client/co_subtypes.h:26` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/co_subtypes.h:27` | untagged neutral name (D10) |
 | 1 | `value` | `app/client/co_subtypes.h:28` | as the base's |
 | 1 | `Unknown_34` | `app/client/co_subtypes.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/co_subtypes.h:29` | untagged neutral name (D10) |
@@ -2555,7 +2533,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_74BA30` | `app/client/cpacket.cpp:1543` | untagged neutral name (D10) |
 | 1 | `Unknown_6A0FD0` | `app/client/cpacket.cpp:1599` | untagged neutral name (D10) |
 | 1 | `Unknown1298` | `app/client/cpacket.cpp:1609` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/cpacket.cpp:1610` | untagged neutral name (D10) |
 | 1 | `Unknown_64D230` | `app/client/cpacket.cpp:1621` | untagged neutral name (D10) |
 | 1 | `Unknown_81F810` | `app/client/cpacket.cpp:1632` | untagged neutral name (D10) |
 | 1 | `Unknown_81F780` | `app/client/cpacket.cpp:1643` | untagged neutral name (D10) |
@@ -2582,7 +2559,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown54` | `app/client/cpacket.cpp:2152` | untagged neutral name (D10) |
 | 1 | `Unknown1E4` | `app/client/cpacket.cpp:2173` | untagged neutral name (D10) |
 | 1 | `Unknown1134` | `app/client/cpacket.cpp:2177` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/cpacket.cpp:2177` | untagged neutral name (D10) |
 | 1 | `Unknown_640110` | `app/client/cpacket.cpp:2177` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/cpacket.cpp:2178` | untagged neutral name (D10) |
 | 1 | `Unknown_5E3130` | `app/client/cpacket.cpp:2179` | untagged neutral name (D10) |
@@ -2633,6 +2609,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Avatar_Desc` | `app/client/cpacket.cpp:2776` | neutral (D10): what it returns |
 | 1 | `Unknown_4C48C0` | `app/client/cpacket.cpp:2803` | untagged neutral name (D10) |
 | 1 | `Get_UnknownF8` | `app/client/cpacket.cpp:2819` | untagged neutral name (D10) |
+| 1 | `Unknown_90` | `app/client/cpacket.cpp:2820` | untagged neutral name (D10) |
 | 1 | `Unknown_59A400` | `app/client/cpacket.cpp:2823` | untagged neutral name (D10) |
 | 1 | `Unknown20` | `app/client/cpacket.cpp:2853` | untagged neutral name (D10) |
 | 1 | `Unknown_5913E0` | `app/client/cpacket.cpp:2856` | untagged neutral name (D10) |
@@ -2730,10 +2707,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownE4` | `app/client/debris.h:65` | untagged neutral name (D10) |
 | 1 | `UnknownE8` | `app/client/debris.h:66` | untagged neutral name (D10) |
 | 1 | `UnknownF8` | `app/client/debris.h:68` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/debrsint.cpp:84` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/debrsint.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/debrsint.cpp:98` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/debrsint.cpp:152` | untagged neutral name (D10) |
 | 1 | `Unknown_6BB440` | `app/client/debrsint.cpp:188` | untagged neutral name (D10) |
 | 1 | `UnknownBC` | `app/client/debrsint.cpp:229` | untagged neutral name (D10) |
 | 1 | `Unknown_6BB470` | `app/client/debrsint.cpp:242` | untagged neutral name (D10) |
@@ -2744,11 +2719,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_53E470` | `app/client/debrsint.cpp:408` | untagged neutral name (D10) |
 | 1 | `Unknown_6BB640` | `app/client/debrsint.cpp:410` | untagged neutral name (D10) |
 | 1 | `view, scene, ini` | `app/client/debrsint.h:56` | what 0x50C690 passes |
-| 1 | `Unknown_58` | `app/client/debrsint.h:58` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/debrsint.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/debrsint.h:60` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/debrsint.h:61` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/debrsint.h:61` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/debrsint.h:61` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `ini` | `app/client/debrsint.h:62` | InterfaceClass's |
 | 1 | `Unknown_6C` | `app/client/debrsint.h:62` | untagged neutral name (D10) |
 | 1 | `value` | `app/client/debrsint.h:65` | neutral |
@@ -2801,7 +2774,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7E6060` | `app/client/distance_calc_client.cpp:7` | untagged neutral name (D10) |
 | 1 | `Unknown_831E90` | `app/client/distance_calc_client.cpp:11` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/distance_calc_client.cpp:11` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/distance_calc_client.cpp:11` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6130` | `app/client/distance_calc_client.cpp:18` | untagged neutral name (D10) |
 | 1 | `Unknown_831F10` | `app/client/distance_calc_client.cpp:22` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6200` | `app/client/distance_calc_client.cpp:29` | untagged neutral name (D10) |
@@ -2951,10 +2923,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6E5E00` | `app/client/eff_line.cpp:151` | untagged neutral name (D10) |
 | 1 | `Unknown_6E6030` | `app/client/eff_line.cpp:153` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/eff_line.cpp:178` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/eff_line.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown10BC` | `app/client/eff_line.cpp:216` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/eff_line.cpp:339` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/client/eff_line.cpp:340` | untagged neutral name (D10) |
+| 1 | `Unknown_30` | `app/client/eff_line.cpp:340` | untagged neutral name (D10) |
 | 1 | `Unknown_38` | `app/client/eff_line.cpp:340` | untagged neutral name (D10) |
 | 1 | `position` | `app/client/eff_line.h:30` | the base's |
 | 1 | `Unknown_08` | `app/client/eff_line.h:30` | untagged neutral name (D10) |
@@ -3011,15 +2983,15 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown7` | `app/client/eff_o.cpp:510` | untagged neutral name (D10) |
 | 1 | `Unknown2` | `app/client/eff_o.cpp:537` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/eff_o.cpp:540` | untagged neutral name (D10) |
-| 1 | `Unknown_2C` | `app/client/eff_o.cpp:549` | untagged neutral name (D10) |
 | 1 | `Unknown_725AD0` | `app/client/eff_o.cpp:566` | untagged neutral name (D10) |
 | 1 | `Unknown_6FED80` | `app/client/eff_o.cpp:570` | untagged neutral name (D10) |
 | 1 | `Unknown_6E8F80` | `app/client/eff_o.cpp:633` | untagged neutral name (D10) |
+| 1 | `Unknown_2C` | `app/client/eff_o.cpp:643` | untagged neutral name (D10) |
 | 1 | `Unknown_6E82A0` | `app/client/eff_o.cpp:670` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/eff_o.cpp:695` | untagged neutral name (D10) |
 | 1 | `Unknown_6E87C0` | `app/client/eff_o.cpp:707` | untagged neutral name (D10) |
 | 1 | `Unknown13` | `app/client/eff_o.cpp:733` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/client/eff_o.cpp:791` | untagged neutral name (D10) |
+| 1 | `Unknown_30` | `app/client/eff_o.cpp:800` | untagged neutral name (D10) |
 | 1 | `Unknown_38` | `app/client/eff_o.cpp:805` | untagged neutral name (D10) |
 | 1 | `Unknown_3C` | `app/client/eff_o.cpp:812` | untagged neutral name (D10) |
 | 1 | `Unknown_82ECB0` | `app/client/eff_o.cpp:829` | untagged neutral name (D10) |
@@ -3103,8 +3075,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `arg` | `app/client/eff_o.h:152` | the base's |
 | 1 | `next` | `app/client/eff_o.h:156` | 0x6E6AD0 passes 1 for NextLink |
 | 1 | `game_id` | `app/client/eff_o.h:157` | OBJECT_EFFECT 9's GameID |
-| 1 | `transform` | `app/client/eff_o.h:158` | POINT_EFFECT 10's location |
-| 1 | `Unknown_2C` | `app/client/eff_o.h:158` | untagged neutral name (D10) |
+| 1 | `transform` | `app/client/eff_o.h:158` | POINT_EFFECT 10's location  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `game_id, lego` | `app/client/eff_o.h:160` | what it sets |
 | 1 | `Unknown_6E7810` | `app/client/eff_o.h:160` | untagged neutral name (D10) |
 | 1 | `Unknown_6E7AA0` | `app/client/eff_o.h:161` | untagged neutral name (D10) |
@@ -3113,6 +3084,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `next` | `app/client/eff_o.h:180` | 0x6E6AD0 passes 1 for NextLink |
 | 1 | `game_id` | `app/client/eff_o.h:181` | the packets' SourceGameID |
 | 1 | `game_id, lego` | `app/client/eff_o.h:182` | the packets' SourceGameID, SourceLego |
+| 1 | `Unknown_2C` | `app/client/eff_o.h:182` | untagged neutral name (D10) |
 | 1 | `position` | `app/client/eff_o.h:183` | what it sets |
 | 1 | `Unknown_30` | `app/client/eff_o.h:183` | untagged neutral name (D10) |
 | 1 | `game_id` | `app/client/eff_o.h:184` | the packets' TargetGameID |
@@ -3189,7 +3161,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `invisible` | `app/client/eff_pass.h:42` | ParticleEmitterClass::Set_Invisible's; robj: the FAIL_IF's |
 | 1 | `Unknown_6EECD0` | `app/client/eff_pass.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/client/eff_robj.cpp:54` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/eff_robj.cpp:63` | untagged neutral name (D10) |
 | 1 | `Unknown_18` | `app/client/eff_robj.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown_1C` | `app/client/eff_robj.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/eff_robj.cpp:119` | untagged neutral name (D10) |
@@ -3198,7 +3169,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownE4` | `app/client/eff_robj.cpp:128` | untagged neutral name (D10) |
 | 1 | `Unknown6EF910EffectClass` | `app/client/eff_robj.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown_3C` | `app/client/eff_robj.cpp:229` | untagged neutral name (D10) |
-| 1 | `Unknown_2C` | `app/client/eff_robj.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/eff_robj.cpp:287` | untagged neutral name (D10) |
 | 1 | `client .. cycle_time` | `app/client/eff_robj.h:28` | the base's; robj: the member |
 | 1 | `position` | `app/client/eff_robj.h:30` | the base's |
@@ -3348,7 +3318,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_04` | `app/client/extrap.cpp:15` | untagged neutral name (D10) |
 | 1 | `Unknown_1C` | `app/client/extrap.cpp:18` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/client/extrap.cpp:23` | untagged neutral name (D10) |
-| 1 | `Unknown_0C` | `app/client/extrap.cpp:31` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/extrap.cpp:39` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/client/extrap.cpp:47` | untagged neutral name (D10) |
 | 1 | `Unknown70F250Class` | `app/client/extrap.cpp:251` | untagged neutral name (D10) |
@@ -3357,6 +3326,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown0C` | `app/client/extrap.cpp:283` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/extrap.cpp:284` | untagged neutral name (D10) |
 | 1 | `Unknown710030Class` | `app/client/extrap.cpp:313` | untagged neutral name (D10) |
+| 1 | `Unknown_0C` | `app/client/extrap.cpp:318` | untagged neutral name (D10) |
 | 1 | `Unknown_18` | `app/client/extrap.cpp:364` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/extrap.cpp:447` | untagged neutral name (D10) |
 | 1 | `Unknown710110Class` | `app/client/extrap.cpp:754` | untagged neutral name (D10) |
@@ -3410,7 +3380,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownB027A0Class` | `app/client/extrap.h:7` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/client/extrap.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/client/extrap.h:40` | untagged neutral name (D10) |
-| 1 | `Unknown_0C` | `app/client/extrap.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_10` | `app/client/extrap.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/client/extrap.h:43` | untagged neutral name (D10) |
 | 1 | `Unknown_18` | `app/client/extrap.h:44` | untagged neutral name (D10) |
@@ -3418,6 +3387,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown70F250Class` | `app/client/extrap.h:52` | neutral (D10) |
 | 1 | `packet` | `app/client/extrap.h:55` | what postate's state passes |
 | 1 | `Unknown710030Class` | `app/client/extrap.h:66` | neutral (D10) |
+| 1 | `Unknown_0C` | `app/client/extrap.h:74` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/extrap.h:79` | untagged neutral name (D10) |
 | 1 | `Unknown710530Class` | `app/client/extrap.h:85` | neutral (D10) |
 | 1 | `packet` | `app/client/extrap.h:88` | what 0x710110 passes |
@@ -3776,21 +3746,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D8DC0` | `app/client/fonttexture.cpp:90` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/frameint.cpp:27` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/frameint.cpp:36` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/frameint.cpp:41` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/frameint.cpp:47` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/frameint.cpp:197` | untagged neutral name (D10) |
 | 1 | `Unknown14EC` | `app/client/frameint.cpp:205` | untagged neutral name (D10) |
 | 1 | `UnknownE20` | `app/client/frameint.cpp:207` | untagged neutral name (D10) |
 | 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:240` | untagged neutral name (D10) |
 | 1 | `Unknown_Reset_Statistics` | `app/client/frameint.cpp:256` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/frameint.cpp:291` | untagged neutral name (D10) |
 | 1 | `view, scene` | `app/client/frameint.h:20` | what 0x50C690 passes |
 | 1 | `Unknown_54` | `app/client/frameint.h:22` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/frameint.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/frameint.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/frameint.h:25` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/frameint.h:26` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/frameint.h:26` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/frameint.h:26` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `MinFrameRate` | `app/client/frameint.h:29` | what it keeps |
 | 1 | `MaxFrameRate` | `app/client/frameint.h:30` | what it keeps |
 | 1 | `Unknown_BE5F24` | `app/client/gadget.cpp:19` | untagged neutral name (D10) |
@@ -3865,8 +3831,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6617E0` | `app/client/gadget.cpp:749` | untagged neutral name (D10) |
 | 1 | `Unknown_68` | `app/client/gadget.cpp:764` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/gadget.cpp:790` | untagged neutral name (D10) |
-| 1 | `Unknown_70` | `app/client/gadget.cpp:810` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/gadget.cpp:820` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/gadget.cpp:855` | untagged neutral name (D10) |
 | 1 | `Unknown_6B3D00` | `app/client/gadget.cpp:888` | untagged neutral name (D10) |
 | 1 | `Unknown_6608F0` | `app/client/gadget.cpp:909` | untagged neutral name (D10) |
@@ -3922,11 +3886,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_58` | `app/client/gadget.h:86` | untagged neutral name (D10) |
 | 1 | `Get_Id` | `app/client/gadget.h:87` | neutral (D10): the member it returns |
 | 1 | `Unknown2C_05` | `app/client/gadget.h:88` | untagged neutral name (D10) |
-| 1 | `box` | `app/client/gadget.h:89` | what it fills |
-| 1 | `Unknown_64` | `app/client/gadget.h:89` | untagged neutral name (D10) |
+| 1 | `box` | `app/client/gadget.h:89` | what it fills  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_68` | `app/client/gadget.h:90` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/gadget.h:91` | untagged neutral name (D10) |
-| 1 | `Unknown_70` | `app/client/gadget.h:92` | untagged neutral name (D10) |
 | 1 | `Set_Unknown14` | `app/client/gadget.h:97` | neutral (D10): the member it sets; NAME 1 [text]: neutral |
 | 1 | `Get_Unknown14` | `app/client/gadget.h:98` | neutral (D10): the member it returns |
 | 1 | `Unknown_65F5F0` | `app/client/gadget.h:100` | untagged neutral name (D10) |
@@ -3966,7 +3928,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown2C_0B` | `app/client/gadget.h:142` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0E` | `app/client/gadget.h:145` | untagged neutral name (D10) |
 | 1 | `a, b, c, d, e` | `app/client/gadget.h:152` | neutral |
-| 1 | `box` | `app/client/gadget.h:154` | what it fills |
+| 1 | `box` | `app/client/gadget.h:154` | what it fills  // NAME 3: override of the NAME 5 virtual |
 | 1 | `X` | `app/client/gadget.h:156` | what 0x660DD0 tests |
 | 1 | `Y` | `app/client/gadget.h:157` | what 0x660DD0 tests |
 | 1 | `Width` | `app/client/gadget.h:158` | what 0x660DD0 tests |
@@ -4511,12 +4473,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_C4` | `app/client/gd_buffgadg.h:81` | untagged neutral name (D10) |
 | 1 | `Client` | `app/client/gd_buffgadg.h:82` | its type |
 | 1 | `Unknown_30` | `app/client/gd_dynamicelement.cpp:11` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/gd_dynamicelement.cpp:24` | untagged neutral name (D10) |
 | 1 | `gd_dynamicelement.h` | `app/client/gd_dynamicelement.h:17` | interim header name (D137), see above |
 | 1 | `DynamicElementGadgetClass` | `app/client/gd_dynamicelement.h:25` | what it is (no RTTI, no string) |
 | 1 | `element` | `app/client/gd_dynamicelement.h:28` | what it holds |
 | 1 | `Unknown_30` | `app/client/gd_dynamicelement.h:30` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/gd_dynamicelement.h:31` | untagged neutral name (D10) |
 | 1 | `Element` | `app/client/gd_dynamicelement.h:34` | what it holds |
 | 1 | `robj, a, b, c` | `app/client/gd_dynamicwindow.cpp:8` | as ui_group.h |
 | 1 | `Unknown_496110` | `app/client/gd_dynamicwindow.cpp:8` | untagged neutral name (D10) |
@@ -4578,7 +4538,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66A4E0` | `app/client/gd_inv_slider.cpp:38` | untagged neutral name (D10) |
 | 1 | `Unknown_30` | `app/client/gd_inv_slider.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_66A3C0` | `app/client/gd_inv_slider.cpp:59` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/gd_inv_slider.cpp:65` | untagged neutral name (D10) |
 | 1 | `Unknown_62E940` | `app/client/gd_inv_slider.cpp:69` | untagged neutral name (D10) |
 | 1 | `Unknown_66A300` | `app/client/gd_inv_slider.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_59FE10` | `app/client/gd_inv_slider.cpp:111` | untagged neutral name (D10) |
@@ -4587,8 +4546,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `gd_inv_slider.h` | `app/client/gd_inv_slider.h:4` | provisional header name for gd_inv_slider.cpp |
 | 1 | `x, y` | `app/client/gd_inv_slider.h:21` | GadgetClass's |
 | 1 | `Unknown_30` | `app/client/gd_inv_slider.h:21` | untagged neutral name (D10) |
-| 1 | `val, arg2` | `app/client/gd_inv_slider.h:22` | GadgetSlider's |
-| 1 | `Unknown_A4` | `app/client/gd_inv_slider.h:22` | untagged neutral name (D10) |
+| 1 | `val, arg2` | `app/client/gd_inv_slider.h:22` | GadgetSlider's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `a, b` | `app/client/gd_inv_slider.h:23` | neutral |
 | 1 | `Unknown_66A300` | `app/client/gd_inv_slider.h:23` | untagged neutral name (D10) |
 | 1 | `force` | `app/client/gd_inv_slider.h:24` | neutral |
@@ -4711,7 +4669,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6607D0` | `app/client/gd_robj.cpp:209` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/gd_robj.cpp:216` | untagged neutral name (D10) |
 | 1 | `Unknown_58` | `app/client/gd_robj.cpp:222` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/gd_robj.cpp:248` | untagged neutral name (D10) |
 | 1 | `robj, layer, mask` | `app/client/gd_robj.h:32` | what it does with them |
 | 1 | `robj, mask` | `app/client/gd_robj.h:33` | what it does with them |
 | 1 | `Unknown_24` | `app/client/gd_robj.h:36` | untagged neutral name (D10) |
@@ -4719,7 +4676,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_30` | `app/client/gd_robj.h:38` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/gd_robj.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_58` | `app/client/gd_robj.h:40` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/gd_robj.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/gd_robj.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_78` | `app/client/gd_robj.h:43` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/gd_robj.h:44` | neutral |
@@ -4876,7 +4832,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BE5F28` | `app/client/gd_slider.cpp:451` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/gd_slider.cpp:454` | untagged neutral name (D10) |
 | 1 | `Unknown_A0` | `app/client/gd_slider.cpp:456` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/gd_slider.cpp:469` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/gd_slider.cpp:512` | untagged neutral name (D10) |
 | 1 | `Unknown_78` | `app/client/gd_slider.cpp:523` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/gd_slider.cpp:535` | untagged neutral name (D10) |
@@ -4893,7 +4848,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_74` | `app/client/gd_slider.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown_78` | `app/client/gd_slider.h:33` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/gd_slider.h:34` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/gd_slider.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_66E3A0` | `app/client/gd_slider.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown_66E460` | `app/client/gd_slider.h:38` | untagged neutral name (D10) |
 | 1 | `total, page, a` | `app/client/gd_slider.h:39` | neutral |
@@ -4938,7 +4892,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BE5F28` | `app/client/gd_slot_data.cpp:7` | untagged neutral name (D10) |
 | 1 | `Unknown68` | `app/client/gd_slot_data.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown2C_06` | `app/client/gd_slot_data.cpp:73` | untagged neutral name (D10) |
-| 1 | `Unknown_AC` | `app/client/gd_slot_data.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/gd_slot_data.cpp:99` | untagged neutral name (D10) |
 | 1 | `Unknown_670910` | `app/client/gd_slot_data.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown20` | `app/client/gd_slot_data.cpp:111` | untagged neutral name (D10) |
@@ -5014,8 +4967,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_A4` | `app/client/gd_slot_data.h:60` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/gd_slot_data.h:61` | neutral |
 | 1 | `Unknown_A8` | `app/client/gd_slot_data.h:61` | untagged neutral name (D10) |
-| 1 | `slot` | `app/client/gd_slot_data.h:62` | as the render's |
-| 1 | `Unknown_AC` | `app/client/gd_slot_data.h:62` | untagged neutral name (D10) |
+| 1 | `slot` | `app/client/gd_slot_data.h:62` | as the render's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_670910` | `app/client/gd_slot_data.h:64` | untagged neutral name (D10) |
 | 1 | `Unknown_670950` | `app/client/gd_slot_data.h:65` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/gd_slot_data.h:66` | neutral |
@@ -5094,7 +5046,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_685AB0` | `app/client/gd_text_editor.cpp:411` | untagged neutral name (D10) |
 | 1 | `Unknown_42EE00` | `app/client/gd_text_editor.cpp:522` | untagged neutral name (D10) |
 | 1 | `Unknown_6732A0` | `app/client/gd_text_editor.cpp:548` | untagged neutral name (D10) |
-| 1 | `Unknown_70` | `app/client/gd_text_editor.cpp:552` | untagged neutral name (D10) |
 | 1 | `Unknown_744B60` | `app/client/gd_text_editor.cpp:618` | untagged neutral name (D10) |
 | 1 | `Unknown135C` | `app/client/gd_text_editor.cpp:619` | untagged neutral name (D10) |
 | 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:623` | untagged neutral name (D10) |
@@ -5270,7 +5221,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_64` | `app/client/gutter_radar.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/gutter_radar.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/gutter_radar.cpp:142` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/gutter_radar.cpp:143` | untagged neutral name (D10) |
 | 1 | `Unknown_831E90` | `app/client/gutter_radar.cpp:240` | untagged neutral name (D10) |
 | 1 | `Reticle08` | `app/client/gutter_radar.h:45` | neutral (D10) |
 | 1 | `Reticle0C` | `app/client/gutter_radar.h:46` | neutral (D10) |
@@ -5430,7 +5380,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5418C0` | `app/client/intrface.cpp:94` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/intrface.cpp:97` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/intrface.cpp:143` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/intrface.cpp:175` | untagged neutral name (D10) |
 | 1 | `Unknown58` | `app/client/intrface.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown_686E90` | `app/client/intrface.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/intrface.cpp:196` | untagged neutral name (D10) |
@@ -5441,7 +5390,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C` | `app/client/intrface.cpp:202` | untagged neutral name (D10) |
 | 1 | `Unknown_721F40` | `app/client/intrface.cpp:202` | untagged neutral name (D10) |
 | 1 | `Unknown_721F80` | `app/client/intrface.cpp:229` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/intrface.cpp:233` | untagged neutral name (D10) |
 | 1 | `Unknown_6872A0` | `app/client/intrface.cpp:234` | untagged neutral name (D10) |
 | 1 | `Unknown_686EE0` | `app/client/intrface.cpp:235` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/intrface.cpp:267` | untagged neutral name (D10) |
@@ -5453,6 +5401,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/intrface.cpp:323` | untagged neutral name (D10) |
 | 1 | `Unknown2C` | `app/client/intrface.cpp:323` | untagged neutral name (D10) |
 | 1 | `Unknown_84` | `app/client/intrface.cpp:330` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/intrface.cpp:338` | untagged neutral name (D10) |
 | 1 | `Unknown_5417D0` | `app/client/intrface.cpp:344` | untagged neutral name (D10) |
 | 1 | `Unknown_541800` | `app/client/intrface.cpp:353` | untagged neutral name (D10) |
 | 1 | `Unknown_541930` | `app/client/intrface.cpp:443` | untagged neutral name (D10) |
@@ -5482,16 +5431,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `scene` | `app/client/intrface.h:79` | what intrface.cpp passes |
 | 1 | `Unknown_686F10` | `app/client/intrface.h:79` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/intrface.h:99` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/intrface.h:99` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/intrface.h:100` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/intrface.h:101` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/intrface.h:102` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/intrface.h:103` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/intrface.h:104` | untagged neutral name (D10) |
 | 1 | `ini` | `app/client/intrface.h:105` | what 0x745080 passes |
 | 1 | `Unknown_6C` | `app/client/intrface.h:105` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/intrface.h:106` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/intrface.h:107` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/intrface.h:108` | neutral |
 | 1 | `Unknown_78` | `app/client/intrface.h:108` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/intrface.h:109` | what the callers pass |
@@ -6173,7 +6118,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_08` | `app/client/mainview.cpp:303` | untagged neutral name (D10) |
 | 1 | `Unknown24` | `app/client/mainview.cpp:308` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/mainview.cpp:309` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/mainview.cpp:310` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/mainview.cpp:311` | untagged neutral name (D10) |
 | 1 | `Unknown20` | `app/client/mainview.cpp:313` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/mainview.cpp:321` | untagged neutral name (D10) |
@@ -6263,7 +6207,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_512B10` | `app/client/mainview.cpp:1700` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/mainview.cpp:1790` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/mainview.cpp:1822` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/mainview.cpp:1828` | untagged neutral name (D10) |
 | 1 | `Unknown_7196C0` | `app/client/mainview.cpp:1867` | untagged neutral name (D10) |
 | 1 | `Unknown_719730` | `app/client/mainview.cpp:1868` | untagged neutral name (D10) |
 | 1 | `Unknown_513540` | `app/client/mainview.cpp:1902` | untagged neutral name (D10) |
@@ -6391,7 +6334,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_08` | `app/client/mclient.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/mclient.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown_6E6AD0` | `app/client/mclient.cpp:149` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/mclient.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown_802960` | `app/client/mclient.cpp:181` | untagged neutral name (D10) |
 | 1 | `Unknown_75B320` | `app/client/mclient.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown172` | `app/client/mclient.cpp:195` | untagged neutral name (D10) |
@@ -6408,7 +6350,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `mclient.h` | `app/client/mclient.h:3` | header name assumed from the file |
 | 1 | `task, kernel` | `app/client/mclient.h:13` | what tsk_smovie.cpp passes |
 | 1 | `Unknown_08` | `app/client/mclient.h:17` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/mclient.h:19` | untagged neutral name (D10) |
 | 1 | `focused` | `app/client/mclient.h:20` | the task's Is_Focused() |
 | 1 | `Unknown_1C` | `app/client/mclient.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_7ED100` | `app/client/mclient.h:27` | untagged neutral name (D10) |
@@ -6566,7 +6507,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NavNodeStruct` | `app/client/nav_list_builder.cpp:23` | neutral; the asserts' 'nav_points' |
 | 1 | `Unknown1C` | `app/client/nav_list_builder.cpp:32` | neutral |
 | 1 | `Unknown_7B7C80` | `app/client/nav_list_builder.cpp:51` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/nav_list_builder.cpp:196` | untagged neutral name (D10) |
 | 1 | `Unknown08` | `app/client/nav_list_builder.cpp:282` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/nav_list_builder.cpp:287` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/nav_list_builder.cpp:302` | untagged neutral name (D10) |
@@ -6672,7 +6612,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_58CF60` | `app/client/pdaint.cpp:110` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/pdaint.cpp:143` | untagged neutral name (D10) |
 | 1 | `UnknownB0` | `app/client/pdaint.cpp:154` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/pdaint.cpp:155` | untagged neutral name (D10) |
 | 1 | `Unknown_695780` | `app/client/pdaint.cpp:159` | untagged neutral name (D10) |
 | 1 | `PDA_Window_Active` | `app/client/pdaint.cpp:198` | neutral (D10) |
 | 1 | `Unknown_6956C0` | `app/client/pdaint.cpp:198` | untagged neutral name (D10) |
@@ -6680,7 +6619,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5C` | `app/client/pdaint.cpp:201` | untagged neutral name (D10) |
 | 1 | `pdaint.cpp` | `app/client/pdaint.cpp:204` | neutral (D10) |
 | 1 | `Unknown_694AA0` | `app/client/pdaint.cpp:204` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/pdaint.cpp:209` | untagged neutral name (D10) |
 | 1 | `Unknown_695C50` | `app/client/pdaint.cpp:219` | untagged neutral name (D10) |
 | 1 | `Unknown_695A00` | `app/client/pdaint.cpp:220` | untagged neutral name (D10) |
 | 1 | `Unknown_574220` | `app/client/pdaint.cpp:238` | untagged neutral name (D10) |
@@ -6692,7 +6630,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7C` | `app/client/pdaint.cpp:378` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/pdaint.cpp:456` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/pdaint.cpp:459` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/pdaint.cpp:470` | untagged neutral name (D10) |
 | 1 | `Unknown_695630` | `app/client/pdaint.cpp:485` | untagged neutral name (D10) |
 | 1 | `Unknown_695680` | `app/client/pdaint.cpp:494` | untagged neutral name (D10) |
 | 1 | `Unknown_744560` | `app/client/pdaint.cpp:551` | untagged neutral name (D10) |
@@ -6708,13 +6645,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NUM_BUTTONS` | `app/client/pdaint.h:49` | the set-up's loop over 0xB90A38 |
 | 1 | `client` | `app/client/pdaint.h:50` | neutral |
 | 1 | `Unknown_54` | `app/client/pdaint.h:52` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/pdaint.h:53` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/pdaint.h:54` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/pdaint.h:55` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/pdaint.h:56` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/pdaint.h:56` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/pdaint.h:56` | InterfaceClass's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_70` | `app/client/pdaint.h:57` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/pdaint.h:58` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/pdaint.h:59` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/pdaint.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_695630` | `app/client/pdaint.h:60` | untagged neutral name (D10) |
@@ -7015,7 +6949,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7BCA40` | `app/client/radar_system.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_7BCA70` | `app/client/radar_system.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/radar_system.cpp:110` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/radar_system.cpp:111` | untagged neutral name (D10) |
 | 1 | `Unknown_693020` | `app/client/radar_system.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown_7BD860` | `app/client/radar_system.cpp:116` | untagged neutral name (D10) |
 | 1 | `Unknown_7C0440` | `app/client/radar_system.cpp:122` | untagged neutral name (D10) |
@@ -7061,7 +6994,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4D` | `app/client/radar_system.h:69` | untagged neutral name (D10) |
 | 1 | `Unknown_831F90` | `app/client/radar_system_data_cache.cpp:11` | neutral (D10) |
 | 1 | `Unknown_24` | `app/client/radar_system_data_cache.cpp:30` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/radar_system_data_cache.cpp:31` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5980` | `app/client/radar_system_data_cache.cpp:153` | untagged neutral name (D10) |
 | 1 | `Unknown14` | `app/client/radar_system_data_cache.cpp:173` | untagged neutral name (D10) |
 | 1 | `Unknown08` | `app/client/radar_system_data_cache.cpp:176` | untagged neutral name (D10) |
@@ -7132,7 +7064,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown0F1` | `app/client/sbaseview.cpp:153` | untagged neutral name (D10) |
 | 1 | `Unknown1AC` | `app/client/sbaseview.cpp:156` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/sbaseview.cpp:158` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/sbaseview.cpp:169` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/sbaseview.cpp:182` | untagged neutral name (D10) |
 | 1 | `Unknown174` | `app/client/sbaseview.cpp:183` | untagged neutral name (D10) |
 | 1 | `Unknown178` | `app/client/sbaseview.cpp:184` | untagged neutral name (D10) |
@@ -7240,10 +7171,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown78A910AvatarClass` | `app/client/sbaseview.h:32` | neutral (D10) |
 | 1 | `UIStarbaseUnknown1F8Class` | `app/client/sbaseview.h:50` | neutral (D10) |
 | 1 | `sclient` | `app/client/sbaseview.h:53` | what 0x634140 passes |
-| 1 | `Unknown_58` | `app/client/sbaseview.h:55` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/sbaseview.h:56` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/sbaseview.h:57` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/sbaseview.h:57` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/sbaseview.h:57` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_645510` | `app/client/sbaseview.h:58` | untagged neutral name (D10) |
 | 1 | `Unknown_645A60` | `app/client/sbaseview.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_645CC0` | `app/client/sbaseview.h:60` | untagged neutral name (D10) |
@@ -7317,9 +7246,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6435E0` | `app/client/sbaseview.h:238` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/sbaseview.h:240` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/sbaseview.h:240` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/sbaseview.h:241` | InterfaceClass's; NAME 3 [manager]: the FAIL_IFs' |
+| 1 | `key` | `app/client/sbaseview.h:241` | InterfaceClass's; NAME 3 [manager]: the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_70` | `app/client/sbaseview.h:241` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/sbaseview.h:241` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/sbaseview.h:242` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/sbaseview.h:242` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/sbaseview.h:243` | untagged neutral name (D10) |
@@ -7685,7 +7613,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_584A20` | `app/client/sclient.cpp:649` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/client/sclient.cpp:673` | untagged neutral name (D10) |
 | 1 | `Unknown68` | `app/client/sclient.cpp:675` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/sclient.cpp:686` | untagged neutral name (D10) |
 | 1 | `Unknown_744D80` | `app/client/sclient.cpp:731` | untagged neutral name (D10) |
 | 1 | `Unknown_7429B0` | `app/client/sclient.cpp:744` | untagged neutral name (D10) |
 | 1 | `ViewUnknown34Class` | `app/client/sclient.cpp:753` | untagged neutral name (D10) |
@@ -7876,6 +7803,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_750C20` | `app/client/sclient.cpp:5282` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/sclient.cpp:5289` | untagged neutral name (D10) |
 | 1 | `Unknown_6E9490` | `app/client/sclient.cpp:5292` | untagged neutral name (D10) |
+| 1 | `Unknown_10` | `app/client/sclient.cpp:5294` | untagged neutral name (D10) |
 | 1 | `Unknown_2C` | `app/client/sclient.cpp:5306` | untagged neutral name (D10) |
 | 1 | `Unknown_38` | `app/client/sclient.cpp:5310` | untagged neutral name (D10) |
 | 1 | `Unknown_7511A0` | `app/client/sclient.cpp:5330` | untagged neutral name (D10) |
@@ -7892,7 +7820,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5488` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5492` | untagged neutral name (D10) |
 | 1 | `Unknown_BE5F20` | `app/client/sclient.cpp:5542` | neutral (D10) |
-| 1 | `Unknown_34` | `app/client/sclient.cpp:5546` | untagged neutral name (D10) |
 | 1 | `Unknown05` | `app/client/sclient.cpp:5584` | untagged neutral name (D10) |
 | 1 | `Unknown_640150` | `app/client/sclient.cpp:5626` | untagged neutral name (D10) |
 | 1 | `Unknown_6FF7A0` | `app/client/sclient.cpp:5672` | untagged neutral name (D10) |
@@ -7935,10 +7862,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `type` | `app/client/sclient.h:174` | 0x588A70's |
 | 1 | `Unknown_5896C0` | `app/client/sclient.h:174` | untagged neutral name (D10) |
 | 1 | `Unknown_5890B0` | `app/client/sclient.h:176` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/sclient.h:178` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/sclient.h:179` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/sclient.h:180` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/sclient.h:180` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/sclient.h:180` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_587D50` | `app/client/sclient.h:182` | untagged neutral name (D10) |
 | 1 | `Unknown_588340` | `app/client/sclient.h:183` | untagged neutral name (D10) |
 | 1 | `text, width` | `app/client/sclient.h:184` | 0x588A70's |
@@ -7996,6 +7921,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown1C` | `app/client/sclient.h:267` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/sclient.h:268` | untagged neutral name (D10) |
 | 1 | `Unknown20` | `app/client/sclient.h:268` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/sclient.h:269` | untagged neutral name (D10) |
 | 1 | `Unknown_65B570` | `app/client/sclient.h:271` | untagged neutral name (D10) |
 | 1 | `min, max` | `app/client/sclient.h:272` | CameraClass::Get_View_Plane's |
 | 1 | `Unknown_65B610` | `app/client/sclient.h:272` | untagged neutral name (D10) |
@@ -8067,7 +7993,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5E3050` | `app/client/sclient.h:488` | untagged neutral name (D10) |
 | 1 | `Unknown_5E3130` | `app/client/sclient.h:488` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/sclient.h:492` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/sclient.h:493` | InterfaceClass's |
+| 1 | `key` | `app/client/sclient.h:493` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/sclient.h:494` | what 0x50C690 passes |
 | 1 | `Unknown_7C` | `app/client/sclient.h:494` | untagged neutral name (D10) |
 | 1 | `name, visible, text` | `app/client/sclient.h:495` | neutral |
@@ -8092,6 +8018,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `arg` | `app/client/sclient.h:579` | neutral |
 | 1 | `x, y, skip_avatar, arg4` | `app/client/sclient.h:583` | what the body does with them |
 | 1 | `Unknown_64` | `app/client/sclient.h:584` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/sclient.h:585` | untagged neutral name (D10) |
 | 1 | `Unknown110` | `app/client/sclient.h:585` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/sclient.h:586` | untagged neutral name (D10) |
 | 1 | `Unknown114` | `app/client/sclient.h:586` | untagged neutral name (D10) |
@@ -8280,7 +8207,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_765BE0` | `app/client/sclient.h:895` | untagged neutral name (D10) |
 | 1 | `Unknown_765E40` | `app/client/sclient.h:895` | untagged neutral name (D10) |
 | 1 | `task` | `app/client/sclient.h:903` | ClientTaskClass::Init passes this |
-| 1 | `text` | `app/client/sclient.h:913` | the chat line |
+| 1 | `text` | `app/client/sclient.h:913` | the chat line  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `text` | `app/client/sclient.h:914` | the chat line |
 | 1 | `Unknown_747510` | `app/client/sclient.h:914` | untagged neutral name (D10) |
 | 1 | `text` | `app/client/sclient.h:915` | the chat line |
@@ -8578,7 +8505,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7FFDC0` | `app/client/scriptedmovie.cpp:1434` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9290` | `app/client/scriptedmovie.cpp:1453` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/scriptedmovie.cpp:1550` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/scriptedmovie.cpp:1551` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/scriptedmovie.cpp:1552` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5140` | `app/client/scriptedmovie.cpp:1557` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/scriptedmovie.cpp:1558` | untagged neutral name (D10) |
@@ -9356,7 +9282,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7BF4C0` | `app/client/starmap_data.cpp:20` | untagged neutral name (D10) |
 | 1 | `Unknown_7BF630` | `app/client/starmap_data.cpp:21` | untagged neutral name (D10) |
 | 1 | `Unknown38` | `app/client/starmap_data.cpp:49` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/starmap_data.cpp:150` | untagged neutral name (D10) |
 | 1 | `Unknown0C` | `app/client/starmap_data.cpp:154` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5A40` | `app/client/starmap_data.cpp:260` | untagged neutral name (D10) |
 | 1 | `Unknown_7008B0` | `app/client/starmap_data.cpp:261` | untagged neutral name (D10) |
@@ -9407,7 +9332,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7C1770` | `app/client/starmap_pip.cpp:304` | untagged neutral name (D10) |
 | 1 | `Unknown_491550` | `app/client/starmap_pip.cpp:354` | neutral (D10) |
 | 1 | `Unknown_7C0620` | `app/client/starmap_pip.cpp:356` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/starmap_pip.cpp:367` | untagged neutral name (D10) |
 | 1 | `Unknown_7C1280` | `app/client/starmap_pip.cpp:369` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/starmap_pip.cpp:377` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5A10` | `app/client/starmap_pip.cpp:378` | untagged neutral name (D10) |
@@ -9899,7 +9823,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B08CAC` | `app/client/textgadg.cpp:439` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CC0` | `app/client/textgadg.cpp:442` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE910` | `app/client/textgadg.cpp:453` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/textgadg.cpp:461` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/textgadg.cpp:470` | untagged neutral name (D10) |
 | 1 | `Unknown_685A30` | `app/client/textgadg.cpp:472` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CAC` | `app/client/textgadg.h:34` | neutral (D10) |
@@ -9922,7 +9845,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/textgadg.h:70` | neutral (D10): retail's TextGadgetClass is the base above (thunk order); this class's retail name is not known (its slots are off the order) |
 | 1 | `layer` | `app/client/textgadg.h:75` | what the windows pass |
 | 1 | `Unknown_28` | `app/client/textgadg.h:75` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/textgadg.h:76` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/textgadg.h:77` | neutral |
 | 1 | `Unknown_6AAD10` | `app/client/textgadg.h:79` | untagged neutral name (D10) |
 | 1 | `Set_Unknown58` | `app/client/textgadg.h:80` | neutral (D10) |
@@ -9978,7 +9900,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6CE910` | `app/client/tooltip.cpp:344` | untagged neutral name (D10) |
 | 1 | `Unknown51C800Class` | `app/client/tooltip.cpp:345` | untagged neutral name (D10) |
 | 1 | `Unknown_65B650` | `app/client/tooltip.cpp:362` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/tooltip.cpp:374` | untagged neutral name (D10) |
 | 1 | `view` | `app/client/tooltip.h:34` | what Init passes |
 | 1 | `Unknown_6AB5B0` | `app/client/tooltip.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_6AB850` | `app/client/tooltip.h:37` | untagged neutral name (D10) |
@@ -10040,7 +9961,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C` | `app/client/ui_analyze.cpp:139` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_analyze.cpp:143` | untagged neutral name (D10) |
 | 1 | `Unknown1138` | `app/client/ui_analyze.cpp:163` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_analyze.cpp:181` | untagged neutral name (D10) |
 | 1 | `Unknown_695780` | `app/client/ui_analyze.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown_545610` | `app/client/ui_analyze.cpp:190` | untagged neutral name (D10) |
 | 1 | `Unknown_69DC40` | `app/client/ui_analyze.cpp:191` | untagged neutral name (D10) |
@@ -10060,7 +9980,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownB013ECEnum` | `app/client/ui_analyze.cpp:348` | untagged neutral name (D10) |
 | 1 | `Unknown_545E40` | `app/client/ui_analyze.cpp:388` | untagged neutral name (D10) |
 | 1 | `Unknown_546090` | `app/client/ui_analyze.cpp:398` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_analyze.cpp:404` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_analyze.cpp:410` | untagged neutral name (D10) |
 | 1 | `Unknown_5458B0` | `app/client/ui_analyze.cpp:414` | untagged neutral name (D10) |
 | 1 | `Unknown_545D30` | `app/client/ui_analyze.cpp:418` | untagged neutral name (D10) |
@@ -10076,11 +9995,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_analyze.h:26` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_analyze.h:29` | as ui_manu.cpp's |
 | 1 | `Unknown_54` | `app/client/ui_analyze.h:31` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_analyze.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_analyze.h:33` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_analyze.h:34` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_analyze.h:35` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_analyze.h:35` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_analyze.h:35` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_analyze.h:36` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_analyze.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_544D80` | `app/client/ui_analyze.h:37` | untagged neutral name (D10) |
@@ -10147,7 +10064,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownA0` | `app/client/ui_attrb.cpp:158` | untagged neutral name (D10) |
 | 1 | `UnknownA4` | `app/client/ui_attrb.cpp:159` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_attrb.cpp:164` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_attrb.cpp:170` | untagged neutral name (D10) |
 | 1 | `Unknown_547570` | `app/client/ui_attrb.cpp:175` | untagged neutral name (D10) |
 | 1 | `Unknown_5477C0` | `app/client/ui_attrb.cpp:176` | untagged neutral name (D10) |
 | 1 | `Unknown_547C20` | `app/client/ui_attrb.cpp:177` | untagged neutral name (D10) |
@@ -10158,7 +10074,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7E36B0` | `app/client/ui_attrb.cpp:206` | untagged neutral name (D10) |
 | 1 | `Unknown_744B60` | `app/client/ui_attrb.cpp:208` | untagged neutral name (D10) |
 | 1 | `Unknown_547E40` | `app/client/ui_attrb.cpp:213` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_attrb.cpp:218` | untagged neutral name (D10) |
 | 1 | `Unknown_74C840` | `app/client/ui_attrb.cpp:227` | untagged neutral name (D10) |
 | 1 | `Unknown_547730` | `app/client/ui_attrb.cpp:256` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Valid_547FD0` | `app/client/ui_attrb.cpp:395` | neutral (D10): extra inline layer keeps 0x547FD0's valid null merge unthreaded |
@@ -10169,12 +10084,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_attrb.h:24` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_attrb.h:25` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_attrb.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_attrb.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_attrb.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_5473B0` | `app/client/ui_attrb.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_attrb.h:29` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_attrb.h:30` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_attrb.h:30` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_attrb.h:30` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_547570` | `app/client/ui_attrb.h:31` | untagged neutral name (D10) |
 | 1 | `field, style` | `app/client/ui_attrb.h:32` | neutral |
 | 1 | `Unknown_547730` | `app/client/ui_attrb.h:32` | untagged neutral name (D10) |
@@ -10200,7 +10113,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown548D60Class` | `app/client/ui_attrb.h:58` | neutral (D10), as ui_attrb_skills.cpp's |
 | 1 | `Unknown5BB320Class` | `app/client/ui_attrb.h:58` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_attrb.h:61` | as BioInterface's |
-| 1 | `key` | `app/client/ui_attrb.h:64` | InterfaceClass's |
+| 1 | `key` | `app/client/ui_attrb.h:64` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `list, skill, index` | `app/client/ui_attrb.h:65` | as ui_attrb_skills.cpp's |
 | 1 | `Unknown_548D60` | `app/client/ui_attrb.h:65` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/ui_attrb.h:66` | neutral |
@@ -10268,8 +10181,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownD0` | `app/client/ui_attrb_skill_panel.cpp:120` | untagged neutral name (D10) |
 | 1 | `UnknownD4` | `app/client/ui_attrb_skill_panel.cpp:121` | untagged neutral name (D10) |
 | 1 | `UnknownD8` | `app/client/ui_attrb_skill_panel.cpp:122` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_attrb_skill_panel.cpp:125` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_attrb_skill_panel.cpp:129` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_attrb_skill_panel.cpp:134` | untagged neutral name (D10) |
 | 1 | `AttrbFontSys` | `app/client/ui_attrb_skill_panel.cpp:148` | neutral (D10) |
 | 1 | `Set_Color, r, g, b` | `app/client/ui_attrb_skill_panel.cpp:151` | neutral (D10) |
@@ -10277,7 +10188,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4A4` | `app/client/ui_attrb_skill_panel.cpp:151` | untagged neutral name (D10) |
 | 1 | `Unknown_548D60` | `app/client/ui_attrb_skill_panel.cpp:157` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_attrb_skill_panel.cpp:185` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_attrb_skill_panel.cpp:229` | untagged neutral name (D10) |
 | 1 | `Unknown_5494E0` | `app/client/ui_attrb_skill_panel.cpp:231` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_attrb_skill_panel.cpp:242` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_attrb_skill_panel.cpp:243` | untagged neutral name (D10) |
@@ -10341,7 +10251,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_62D710` | `app/client/ui_attrb_skills.cpp:231` | untagged neutral name (D10) |
 | 1 | `Unknown_663DF0` | `app/client/ui_attrb_skills.cpp:236` | untagged neutral name (D10) |
 | 1 | `UnknownC4` | `app/client/ui_attrb_skills.cpp:238` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_attrb_skills.cpp:241` | untagged neutral name (D10) |
 | 1 | `Unknown_6647F0` | `app/client/ui_attrb_skills.cpp:348` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/ui_attrb_skills.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_6645A0` | `app/client/ui_attrb_skills.cpp:360` | untagged neutral name (D10) |
@@ -10351,7 +10260,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_A4` | `app/client/ui_attrb_skills.cpp:403` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_attrb_skills.cpp:432` | untagged neutral name (D10) |
 | 1 | `Unknown_54B370` | `app/client/ui_attrb_skills.cpp:437` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_attrb_skills.cpp:452` | untagged neutral name (D10) |
 | 1 | `Unknown_664430` | `app/client/ui_attrb_skills.cpp:492` | untagged neutral name (D10) |
 | 1 | `Unknown_687150` | `app/client/ui_attrb_skills.cpp:493` | untagged neutral name (D10) |
 | 1 | `Unknown_BC` | `app/client/ui_attrb_skills.cpp:497` | untagged neutral name (D10) |
@@ -10371,11 +10279,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown546A80Class` | `app/client/ui_attrb_skills.h:12` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_attrb_skills.h:20` | as BioInterface's |
 | 1 | `Unknown_54` | `app/client/ui_attrb_skills.h:22` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_attrb_skills.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_attrb_skills.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_attrb_skills.h:25` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_attrb_skills.h:26` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_attrb_skills.h:26` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_attrb_skills.h:26` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_attrb_skills.h:27` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_attrb_skills.h:27` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/ui_attrb_skills.h:28` | neutral |
@@ -10537,7 +10443,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_78` | `app/client/ui_avatar_cust.cpp:558` | untagged neutral name (D10) |
 | 1 | `Unknown054` | `app/client/ui_avatar_cust.cpp:559` | untagged neutral name (D10) |
 | 1 | `Unknown_1C4` | `app/client/ui_avatar_cust.cpp:559` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_avatar_cust.cpp:570` | untagged neutral name (D10) |
 | 1 | `Unknown_550670` | `app/client/ui_avatar_cust.cpp:582` | untagged neutral name (D10) |
 | 1 | `Unknown_551900` | `app/client/ui_avatar_cust.cpp:590` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_avatar_cust.cpp:594` | untagged neutral name (D10) |
@@ -10579,7 +10484,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54EE40` | `app/client/ui_avatar_cust.cpp:974` | untagged neutral name (D10) |
 | 1 | `Unknown_54EE80` | `app/client/ui_avatar_cust.cpp:983` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/ui_avatar_cust.cpp:1053` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/ui_avatar_cust.cpp:1055` | untagged neutral name (D10) |
 | 1 | `Set_Unknown30C` | `app/client/ui_avatar_cust.cpp:1078` | untagged neutral name (D10) |
 | 1 | `Unknown_671630` | `app/client/ui_avatar_cust.cpp:1084` | untagged neutral name (D10) |
 | 1 | `Unknown_785C00` | `app/client/ui_avatar_cust.cpp:1128` | untagged neutral name (D10) |
@@ -10611,8 +10515,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_551320` | `app/client/ui_avatar_cust.h:38` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_avatar_cust.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_avatar_cust.h:40` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_avatar_cust.h:41` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_avatar_cust.h:41` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_avatar_cust.h:41` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Set_Unknown30C` | `app/client/ui_avatar_cust.h:42` | neutral (D10): inline (0x54F390 computes v first)  // NAME 1 [u, v]: neutral |
 | 1 | `Unknown30C` | `app/client/ui_avatar_cust.h:42` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/ui_avatar_cust.h:43` | neutral |
@@ -10718,8 +10621,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_avatar_dialog.cpp:120` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_avatar_dialog.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_avatar_dialog.cpp:125` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_avatar_dialog.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_avatar_dialog.cpp:142` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/ui_avatar_dialog.cpp:149` | untagged neutral name (D10) |
 | 1 | `Unknown_7E36B0` | `app/client/ui_avatar_dialog.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown_7E3A20` | `app/client/ui_avatar_dialog.cpp:164` | untagged neutral name (D10) |
@@ -10728,7 +10629,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_avatar_dialog.cpp:185` | untagged neutral name (D10) |
 | 1 | `Unknown02C` | `app/client/ui_avatar_dialog.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown220` | `app/client/ui_avatar_dialog.cpp:188` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_avatar_dialog.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown_552D90` | `app/client/ui_avatar_dialog.cpp:210` | untagged neutral name (D10) |
 | 1 | `Unknown_553370` | `app/client/ui_avatar_dialog.cpp:230` | untagged neutral name (D10) |
 | 1 | `Unknown_552FC0` | `app/client/ui_avatar_dialog.cpp:301` | untagged neutral name (D10) |
@@ -10740,11 +10640,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UI_OPEN` | `app/client/ui_avatar_dialog.h:31` | neutral (D10), as ui_analyze.h's |
 | 1 | `client` | `app/client/ui_avatar_dialog.h:35` | what ui_cpit.cpp passes |
 | 1 | `Unknown_54` | `app/client/ui_avatar_dialog.h:37` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_avatar_dialog.h:38` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_avatar_dialog.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_avatar_dialog.h:40` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_avatar_dialog.h:41` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_avatar_dialog.h:41` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_avatar_dialog.h:41` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `answer` | `app/client/ui_avatar_dialog.h:43` | what it holds |
 | 1 | `Unknown_552D90` | `app/client/ui_avatar_dialog.h:43` | untagged neutral name (D10) |
 | 1 | `desc` | `app/client/ui_avatar_dialog.h:44` | what 0x584690 passes |
@@ -10862,8 +10760,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown20` | `app/client/ui_avatr.cpp:357` | untagged neutral name (D10) |
 | 1 | `view, layer, keep` | `app/client/ui_avatr.cpp:364` | neutral |
 | 1 | `Unknown_60` | `app/client/ui_avatr.cpp:366` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_avatr.cpp:367` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_avatr.cpp:367` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_avatr.cpp:367` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_557290` | `app/client/ui_avatr.cpp:368` | untagged neutral name (D10) |
 | 1 | `a, b, c` | `app/client/ui_avatr.cpp:369` | neutral |
 | 1 | `Unknown_557950` | `app/client/ui_avatr.cpp:369` | untagged neutral name (D10) |
@@ -10987,11 +10884,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_55BAC0_Model` | `app/client/ui_avatr.cpp:1305` | neutral (D10). 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0) |
 | 1 | `Unknown_6608F0` | `app/client/ui_avatr.cpp:1324` | untagged neutral name (D10) |
 | 1 | `Unknown_Palette_Model` | `app/client/ui_avatr.cpp:1349` | neutral (D10). Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take) |
+| 1 | `Unknown_68` | `app/client/ui_avatr.cpp:1393` | untagged neutral name (D10) |
 | 1 | `Unknown_77E9D0` | `app/client/ui_avatr.cpp:1418` | untagged neutral name (D10) |
 | 1 | `Unknown_77FC20` | `app/client/ui_avatr.cpp:1456` | untagged neutral name (D10) |
 | 1 | `Unknown_77FD30` | `app/client/ui_avatr.cpp:1470` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/ui_avatr.cpp:1485` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/ui_avatr.cpp:1487` | untagged neutral name (D10) |
 | 1 | `Unknown_77FFA0` | `app/client/ui_avatr.cpp:1514` | untagged neutral name (D10) |
 | 1 | `Unknown_7804A0` | `app/client/ui_avatr.cpp:1515` | untagged neutral name (D10) |
 | 1 | `Unknown_780680` | `app/client/ui_avatr.cpp:1516` | untagged neutral name (D10) |
@@ -11091,7 +10988,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_50` | `app/client/ui_avsel.cpp:417` | untagged neutral name (D10) |
 | 1 | `Unknown_7863E0` | `app/client/ui_avsel.cpp:424` | untagged neutral name (D10) |
 | 1 | `Unknown_786370` | `app/client/ui_avsel.cpp:425` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_avsel.cpp:434` | untagged neutral name (D10) |
 | 1 | `Unknown_55F760` | `app/client/ui_avsel.cpp:448` | untagged neutral name (D10) |
 | 1 | `Unknown_784A50` | `app/client/ui_avsel.cpp:453` | untagged neutral name (D10) |
 | 1 | `Unknown_55E8E0` | `app/client/ui_avsel.cpp:458` | untagged neutral name (D10) |
@@ -11125,7 +11021,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_77E3D0` | `app/client/ui_avsel.cpp:808` | untagged neutral name (D10) |
 | 1 | `Get_Unknown070` | `app/client/ui_avsel.cpp:809` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_avsel.cpp:810` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_avsel.cpp:822` | untagged neutral name (D10) |
 | 1 | `Unknown_55F140` | `app/client/ui_avsel.cpp:876` | untagged neutral name (D10) |
 | 1 | `Unknown1D4` | `app/client/ui_avsel.cpp:883` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_avsel.cpp:901` | untagged neutral name (D10) |
@@ -11144,8 +11039,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_avsel.h:17` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_avsel.h:24` | neutral  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_60` | `app/client/ui_avsel.h:26` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_avsel.h:27` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_avsel.h:27` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_avsel.h:27` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_88` | `app/client/ui_avsel.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_avsel.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_55D9C0` | `app/client/ui_avsel.h:30` | untagged neutral name (D10) |
@@ -11202,20 +11096,15 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown64` | `app/client/ui_bio.cpp:30` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_bio.cpp:30` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_bio.cpp:45` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_bio.cpp:47` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_bio.cpp:51` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_bio.cpp:60` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_bio.cpp:69` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_bio.cpp:75` | untagged neutral name (D10) |
 | 1 | `ui_bio.h` | `app/client/ui_bio.h:5` | provisional header name (the string file 'fa_bio.ini') |
 | 1 | `Unknown5BB320Class` | `app/client/ui_bio.h:14` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_bio.h:17` | what the base's 0x5BB320 takes |
 | 1 | `Unknown_54` | `app/client/ui_bio.h:19` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_bio.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_bio.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_bio.h:22` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_bio.h:23` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_bio.h:23` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_bio.h:23` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `UnknownAC` | `app/client/ui_bio.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_496AE0` | `app/client/ui_buff.cpp:19` | untagged neutral name (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_buff.cpp:46` | untagged neutral name (D10) |
@@ -11223,7 +11112,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown70` | `app/client/ui_buff.cpp:48` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/ui_buff.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_buff.cpp:56` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_buff.cpp:62` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_buff.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_561030` | `app/client/ui_buff.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_560BC0` | `app/client/ui_buff.cpp:87` | untagged neutral name (D10) |
@@ -11256,7 +11144,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_buff.h:14` | untagged neutral name (D10) |
 | 1 | `MAX_BUFFS` | `app/client/ui_buff.h:17` | the ship's BuffArray's count (the loops' 15) |
 | 1 | `view, layer` | `app/client/ui_buff.h:19` | the base 0x5BB250's (0x50C690 passes the main view) |
-| 1 | `Unknown_58` | `app/client/ui_buff.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_buff.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_buff.h:23` | untagged neutral name (D10) |
 | 1 | `info` | `app/client/ui_buff.h:25` | neutral; NAME 3 [slot]: the asserts' 'BuffTable[slot]' |
@@ -11375,7 +11262,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_56C0C0` | `app/client/ui_chat_panel.cpp:490` | untagged neutral name (D10) |
 | 1 | `Unknown_5689D0` | `app/client/ui_chat_panel.cpp:493` | untagged neutral name (D10) |
 | 1 | `UnknownD4` | `app/client/ui_chat_panel.cpp:498` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_panel.cpp:503` | untagged neutral name (D10) |
 | 1 | `Unknown_7E36B0` | `app/client/ui_chat_panel.cpp:506` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_chat_panel.cpp:510` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_panel.cpp:514` | untagged neutral name (D10) |
@@ -11388,7 +11274,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_74D570` | `app/client/ui_chat_panel.cpp:546` | untagged neutral name (D10) |
 | 1 | `Unknown_728300` | `app/client/ui_chat_panel.cpp:550` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_chat_panel.cpp:559` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_panel.cpp:563` | untagged neutral name (D10) |
 | 1 | `Unknown_564030` | `app/client/ui_chat_panel.cpp:569` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_chat_panel.cpp:577` | untagged neutral name (D10) |
 | 1 | `Unknown_750800` | `app/client/ui_chat_panel.cpp:585` | untagged neutral name (D10) |
@@ -11418,7 +11303,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B0` | `app/client/ui_chat_panel.cpp:826` | untagged neutral name (D10) |
 | 1 | `Unknown_5646A0` | `app/client/ui_chat_panel.cpp:833` | untagged neutral name (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_chat_panel.cpp:842` | untagged neutral name (D10) |
-| 1 | `Unknown_B4` | `app/client/ui_chat_panel.cpp:847` | untagged neutral name (D10) |
 | 1 | `Unknown_565BC0` | `app/client/ui_chat_panel.cpp:850` | untagged neutral name (D10) |
 | 1 | `Unknown_564F50` | `app/client/ui_chat_panel.cpp:919` | untagged neutral name (D10) |
 | 1 | `Unknown_565100` | `app/client/ui_chat_panel.cpp:926` | untagged neutral name (D10) |
@@ -11450,7 +11334,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_74C840` | `app/client/ui_chat_panel.cpp:1429` | untagged neutral name (D10) |
 | 1 | `Unknown_5417D0` | `app/client/ui_chat_panel.cpp:1441` | untagged neutral name (D10) |
 | 1 | `Unknown_79B600` | `app/client/ui_chat_panel.cpp:2162` | untagged neutral name (D10) |
-| 1 | `Unknown_34` | `app/client/ui_chat_panel.cpp:2165` | untagged neutral name (D10) |
 | 1 | `Get_Unknown1138` | `app/client/ui_chat_panel.cpp:2261` | untagged neutral name (D10) |
 | 1 | `Unknown24` | `app/client/ui_chat_panel.cpp:2262` | untagged neutral name (D10) |
 | 1 | `Unknown1138` | `app/client/ui_chat_panel.cpp:2268` | untagged neutral name (D10) |
@@ -11458,7 +11341,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_56BA80` | `app/client/ui_chat_panel.cpp:2284` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_chat_panel.cpp:2306` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_chat_panel.cpp:2310` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_chat_panel.cpp:2314` | untagged neutral name (D10) |
 | 1 | `Unknown_6F5A40` | `app/client/ui_chat_panel.cpp:2332` | untagged neutral name (D10) |
 | 1 | `Unknown_56C180` | `app/client/ui_chat_panel.cpp:2370` | untagged neutral name (D10) |
 | 1 | `Unknown_56C730` | `app/client/ui_chat_panel.cpp:2410` | untagged neutral name (D10) |
@@ -11471,15 +11353,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BA8C50` | `app/client/ui_chat_panel.cpp:2513` | neutral (D10) |
 | 1 | `ui_chat_panel.h` | `app/client/ui_chat_panel.h:4` | provisional header name for ui_chat_panel.cpp |
 | 1 | `Unknown_54` | `app/client/ui_chat_panel.h:41` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_panel.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_panel.h:43` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_chat_panel.h:44` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_chat_panel.h:45` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_panel.h:46` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_chat_panel.h:47` | intrface.h's |
 | 1 | `Unknown_7C` | `app/client/ui_chat_panel.h:47` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_chat_panel.h:48` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_chat_panel.h:49` | untagged neutral name (D10) |
 | 1 | `type, text` | `app/client/ui_chat_panel.h:51` | what 0x74D990 passes |
 | 1 | `Unknown_563760` | `app/client/ui_chat_panel.h:51` | untagged neutral name (D10) |
 | 1 | `key` | `app/client/ui_chat_panel.h:52` | neutral |
@@ -11616,7 +11495,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_496AE0` | `app/client/ui_chat_panel_base.cpp:18` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67C4` | `app/client/ui_chat_panel_base.cpp:19` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/ui_chat_panel_base.cpp:20` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_panel_base.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_chat_panel_base.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_chat_panel_base.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_chat_panel_base.cpp:103` | untagged neutral name (D10) |
@@ -11629,7 +11507,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_9C` | `app/client/ui_chat_panel_base.cpp:204` | untagged neutral name (D10) |
 | 1 | `ui_chat_panel_base.h` | `app/client/ui_chat_panel_base.h:4` | provisional header name for ui_chat_panel_base.cpp |
 | 1 | `client` | `app/client/ui_chat_panel_base.h:27` | what 0x561DD0 passes |
-| 1 | `Unknown_58` | `app/client/ui_chat_panel_base.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_chat_panel_base.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_chat_panel_base.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_90` | `app/client/ui_chat_panel_base.h:32` | untagged neutral name (D10) |
@@ -11673,7 +11550,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_571810` | `app/client/ui_chat_window.cpp:209` | untagged neutral name (D10) |
 | 1 | `Unknown_5719A0` | `app/client/ui_chat_window.cpp:221` | untagged neutral name (D10) |
 | 1 | `Unknown_CC` | `app/client/ui_chat_window.cpp:223` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_window.cpp:227` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_chat_window.cpp:229` | untagged neutral name (D10) |
 | 1 | `Unknown_571470` | `app/client/ui_chat_window.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_window.cpp:238` | untagged neutral name (D10) |
@@ -11681,7 +11557,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `scene` | `app/client/ui_chat_window.cpp:251` | neutral (D10) |
 | 1 | `Unknown_60` | `app/client/ui_chat_window.cpp:256` | untagged neutral name (D10) |
 | 1 | `Unknown_67FFD0` | `app/client/ui_chat_window.cpp:260` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_window.cpp:292` | untagged neutral name (D10) |
 | 1 | `Unknown_C4` | `app/client/ui_chat_window.cpp:299` | untagged neutral name (D10) |
 | 1 | `Unknown_C8` | `app/client/ui_chat_window.cpp:302` | untagged neutral name (D10) |
 | 1 | `Unknown_BC` | `app/client/ui_chat_window.cpp:305` | untagged neutral name (D10) |
@@ -11690,7 +11565,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_680670` | `app/client/ui_chat_window.cpp:318` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_chat_window.cpp:328` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_chat_window.cpp:332` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_chat_window.cpp:340` | untagged neutral name (D10) |
 | 1 | `Unknown_571A70` | `app/client/ui_chat_window.cpp:354` | untagged neutral name (D10) |
 | 1 | `Unknown_6804E0` | `app/client/ui_chat_window.cpp:358` | untagged neutral name (D10) |
 | 1 | `Unknown_680700` | `app/client/ui_chat_window.cpp:368` | untagged neutral name (D10) |
@@ -11699,7 +11573,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `scene` | `app/client/ui_chat_window.cpp:383` | neutral (D10) |
 | 1 | `Unknown_B0` | `app/client/ui_chat_window.cpp:404` | untagged neutral name (D10) |
 | 1 | `Unknown_67DA60` | `app/client/ui_chat_window.cpp:408` | untagged neutral name (D10) |
-| 1 | `Unknown_B4` | `app/client/ui_chat_window.cpp:423` | untagged neutral name (D10) |
 | 1 | `Unknown_B8` | `app/client/ui_chat_window.cpp:430` | untagged neutral name (D10) |
 | 1 | `Unknown_571430` | `app/client/ui_chat_window.cpp:477` | untagged neutral name (D10) |
 | 1 | `Unknown_6806C0` | `app/client/ui_chat_window.cpp:480` | untagged neutral name (D10) |
@@ -11722,12 +11595,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ChatWinStruct` | `app/client/ui_chat_window.h:33` | neutral (D10) |
 | 1 | `slider, index` | `app/client/ui_chat_window.h:35` | neutral |
 | 1 | `Unknown_54` | `app/client/ui_chat_window.h:47` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_window.h:48` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_window.h:49` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_chat_window.h:50` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_window.h:51` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_chat_window.h:52` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_chat_window.h:53` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_chat_window.h:54` | intrface.h's |
 | 1 | `Unknown_7C` | `app/client/ui_chat_window.h:54` | untagged neutral name (D10) |
 | 1 | `name, ini` | `app/client/ui_chat_window.h:55` | the base's |
@@ -11739,8 +11609,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `reply` | `app/client/ui_chat_window.h:59` | as chatgadg.h |
 | 1 | `Unknown_AC` | `app/client/ui_chat_window.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_B0` | `app/client/ui_chat_window.h:60` | untagged neutral name (D10) |
-| 1 | `text` | `app/client/ui_chat_window.h:61` | neutral |
-| 1 | `Unknown_B4` | `app/client/ui_chat_window.h:61` | untagged neutral name (D10) |
+| 1 | `text` | `app/client/ui_chat_window.h:61` | neutral  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `key` | `app/client/ui_chat_window.h:62` | what 0x5638E0 passes |
 | 1 | `Unknown_B8` | `app/client/ui_chat_window.h:62` | untagged neutral name (D10) |
 | 1 | `lines, index` | `app/client/ui_chat_window.h:63` | neutral |
@@ -11795,12 +11664,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Set_Unknown70` | `app/client/ui_chat_window_split.cpp:170` | untagged neutral name (D10) |
 | 1 | `Unknown0C` | `app/client/ui_chat_window_split.cpp:172` | untagged neutral name (D10) |
 | 1 | `Unknown_A0` | `app/client/ui_chat_window_split.cpp:187` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_window_split.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_window_split.cpp:199` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_chat_window_split.cpp:205` | untagged neutral name (D10) |
 | 1 | `Unknown88` | `app/client/ui_chat_window_split.cpp:207` | untagged neutral name (D10) |
 | 1 | `Unknown68` | `app/client/ui_chat_window_split.cpp:208` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_window_split.cpp:226` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_chat_window_split.cpp:263` | untagged neutral name (D10) |
 | 1 | `UnknownE4` | `app/client/ui_chat_window_split.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_chat_window_split.cpp:267` | untagged neutral name (D10) |
@@ -11815,10 +11682,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client, history, edit, kind` | `app/client/ui_chat_window_split.h:31` | what 0x56C180 passes |
 | 1 | `Unknown67D430Class` | `app/client/ui_chat_window_split.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_chat_window_split.h:33` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_chat_window_split.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_chat_window_split.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_chat_window_split.h:36` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_chat_window_split.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_chat_window_split.h:38` | untagged neutral name (D10) |
 | 1 | `size, split` | `app/client/ui_chat_window_split.h:40` | the options they are saved as |
 | 1 | `Unknown_5732A0` | `app/client/ui_chat_window_split.h:40` | untagged neutral name (D10) |
@@ -11853,12 +11718,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownBC` | `app/client/ui_cinfo.cpp:93` | untagged neutral name (D10) |
 | 1 | `UnknownC0` | `app/client/ui_cinfo.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_cinfo.cpp:102` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cinfo.cpp:112` | untagged neutral name (D10) |
 | 1 | `Unknown_573E80` | `app/client/ui_cinfo.cpp:117` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_cinfo.cpp:118` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_cinfo.cpp:123` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_cinfo.cpp:134` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_cinfo.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown_695A00` | `app/client/ui_cinfo.cpp:153` | untagged neutral name (D10) |
 | 1 | `Unknown301` | `app/client/ui_cinfo.cpp:246` | untagged neutral name (D10) |
 | 1 | `Unknown_5741A0` | `app/client/ui_cinfo.cpp:256` | untagged neutral name (D10) |
@@ -11871,11 +11734,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `MAX_BUTTONS` | `app/client/ui_cinfo.h:18` | the constructor's loop (buttons 1..4) |
 | 1 | `client` | `app/client/ui_cinfo.h:19` | what the base's 0x5BB320 takes |
 | 1 | `Unknown_54` | `app/client/ui_cinfo.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cinfo.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_cinfo.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_cinfo.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_cinfo.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_cinfo.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_cinfo.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_cinfo.h:26` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_cinfo.h:26` | untagged neutral name (D10) |
 | 1 | `tab` | `app/client/ui_cinfo.h:27` | neutral |
@@ -11956,7 +11817,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_577EE0` | `app/client/ui_class.cpp:296` | untagged neutral name (D10) |
 | 1 | `Unknown_577F20` | `app/client/ui_class.cpp:297` | untagged neutral name (D10) |
 | 1 | `Unknown_575CD0` | `app/client/ui_class.cpp:298` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_class.cpp:304` | untagged neutral name (D10) |
 | 1 | `Unknown13C` | `app/client/ui_class.cpp:306` | untagged neutral name (D10) |
 | 1 | `Unknown13D` | `app/client/ui_class.cpp:306` | untagged neutral name (D10) |
 | 1 | `Unknown13E` | `app/client/ui_class.cpp:306` | untagged neutral name (D10) |
@@ -11992,8 +11852,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_class.h` | `app/client/ui_class.h:3` | provisional header name for ui_class.cpp |
 | 1 | `view, layer` | `app/client/ui_class.h:27` | neutral |
 | 1 | `Unknown_60` | `app/client/ui_class.h:29` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_class.h:30` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_class.h:30` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_class.h:30` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_577B80` | `app/client/ui_class.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown_5779D0` | `app/client/ui_class.h:33` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/ui_class.h:34` | neutral |
@@ -12048,7 +11907,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_30` | `app/client/ui_combobox.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_6D87D0` | `app/client/ui_combobox.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE910` | `app/client/ui_combobox.cpp:101` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_combobox.cpp:150` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_combobox.cpp:185` | untagged neutral name (D10) |
 | 1 | `Unknown_66E460` | `app/client/ui_combobox.cpp:189` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_combobox.cpp:190` | untagged neutral name (D10) |
@@ -12060,13 +11918,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/ui_combobox.cpp:257` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_combobox.cpp:304` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_combobox.cpp:317` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_combobox.cpp:324` | untagged neutral name (D10) |
 | 1 | `Unknown_57A310` | `app/client/ui_combobox.cpp:345` | untagged neutral name (D10) |
 | 1 | `Unknown5C_02` | `app/client/ui_combobox.cpp:354` | untagged neutral name (D10) |
 | 1 | `Unknown_66E3A0` | `app/client/ui_combobox.cpp:420` | untagged neutral name (D10) |
 | 1 | `Unknown_66FD80` | `app/client/ui_combobox.cpp:429` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_combobox.cpp:443` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_combobox.cpp:446` | untagged neutral name (D10) |
 | 1 | `UIComboBoxTextClass` | `app/client/ui_combobox.h:26` | neutral (D10): what the box makes of it |
 | 1 | `mesh, bone, layer, width` | `app/client/ui_combobox.h:29` | the members they set |
 | 1 | `mesh, bone, width` | `app/client/ui_combobox.h:30` | the members they set |
@@ -12075,11 +11931,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Layer` | `app/client/ui_combobox.h:40` | its type |
 | 1 | `owner, layer, model, name, select_key, toggle_key, width, max_rows, style` | `app/client/ui_combobox.h:53` | the members they set |
 | 1 | `owner, client, model, name, select_key, toggle_key, width, max_rows, style` | `app/client/ui_combobox.h:54` | the members they set |
-| 1 | `Unknown_58` | `app/client/ui_combobox.h:56` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_combobox.h:57` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_combobox.h:58` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_combobox.h:59` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_combobox.h:59` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_combobox.h:59` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_combobox.h:60` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_combobox.h:60` | untagged neutral name (D10) |
 | 1 | `Unknown_57A310` | `app/client/ui_combobox.h:63` | untagged neutral name (D10) |
@@ -12097,14 +11951,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_commands.cpp:46` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_commands.cpp:56` | untagged neutral name (D10) |
 | 1 | `Unknown_57C480` | `app/client/ui_commands.cpp:63` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_commands.cpp:68` | untagged neutral name (D10) |
 | 1 | `Unknown_57C8B0` | `app/client/ui_commands.cpp:73` | untagged neutral name (D10) |
 | 1 | `Unknown_57CB20` | `app/client/ui_commands.cpp:74` | untagged neutral name (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_commands.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_commands.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_57C980` | `app/client/ui_commands.cpp:93` | untagged neutral name (D10) |
 | 1 | `Unknown_57CA20` | `app/client/ui_commands.cpp:94` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_commands.cpp:98` | untagged neutral name (D10) |
 | 1 | `Unknown_57CB60` | `app/client/ui_commands.cpp:115` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_commands.cpp:122` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_commands.cpp:164` | untagged neutral name (D10) |
@@ -12119,11 +11971,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UICommandsClass` | `app/client/ui_commands.h:27` | neutral, after its tooltips' section 'UI_COMMANDS' |
 | 1 | `client` | `app/client/ui_commands.h:30` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_commands.h:32` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_commands.h:33` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_commands.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_commands.h:35` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_commands.h:36` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_commands.h:36` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_commands.h:36` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_commands.h:37` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_commands.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown_57C480` | `app/client/ui_commands.h:38` | untagged neutral name (D10) |
@@ -12192,7 +12042,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown170` | `app/client/ui_cpit.cpp:365` | untagged neutral name (D10) |
 | 1 | `Unknown174` | `app/client/ui_cpit.cpp:366` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/ui_cpit.cpp:371` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_cpit.cpp:373` | untagged neutral name (D10) |
 | 1 | `Unknown_Avatar_ID` | `app/client/ui_cpit.cpp:385` | neutral (D10) |
 | 1 | `Unknown_Player_ID` | `app/client/ui_cpit.cpp:386` | neutral (D10) |
 | 1 | `Unknown1138` | `app/client/ui_cpit.cpp:386` | untagged neutral name (D10) |
@@ -12201,19 +12050,16 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `std:` | `app/client/ui_cpit.cpp:395` | neutral (D10) |
 | 1 | `Unknown_BE5BD0` | `app/client/ui_cpit.cpp:395` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_cpit.cpp:416` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cpit.cpp:440` | untagged neutral name (D10) |
 | 1 | `Unknown_582190` | `app/client/ui_cpit.cpp:446` | untagged neutral name (D10) |
 | 1 | `Unknown_584110` | `app/client/ui_cpit.cpp:449` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9830` | `app/client/ui_cpit.cpp:461` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9930` | `app/client/ui_cpit.cpp:462` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_cpit.cpp:473` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_cpit.cpp:624` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_cpit.cpp:644` | untagged neutral name (D10) |
 | 1 | `Unknown_Cpit_Find_Set_Field2` | `app/client/ui_cpit.cpp:698` | neutral (D10), ui_cpit.cpp's if/return form through one more layer (auxdata.h's ternary Unknown_Find_Set_Field in 0x584000: 0x5806E0's copies inline the find); 0x584000: its expansions call the find (0x5806E0) or the set-field layer (0x5821C0) out of line |
 | 1 | `Unknown_Find_Field` | `app/client/ui_cpit.cpp:698` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/client/ui_cpit.cpp:698` | untagged neutral name (D10) |
 | 1 | `Unknown_Cpit_Find_Set_Field` | `app/client/ui_cpit.cpp:698` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_cpit.cpp:702` | untagged neutral name (D10) |
 | 1 | `Unknown_2C` | `app/client/ui_cpit.cpp:711` | untagged neutral name (D10) |
 | 1 | `Unknown_584000` | `app/client/ui_cpit.cpp:723` | untagged neutral name (D10) |
 | 1 | `Unknown_745E40` | `app/client/ui_cpit.cpp:725` | untagged neutral name (D10) |
@@ -12230,6 +12076,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_583790` | `app/client/ui_cpit.cpp:1065` | untagged neutral name (D10) |
 | 1 | `Unknown_583510` | `app/client/ui_cpit.cpp:1066` | untagged neutral name (D10) |
 | 1 | `Unknown_583F70` | `app/client/ui_cpit.cpp:1067` | untagged neutral name (D10) |
+| 1 | `Unknown_10` | `app/client/ui_cpit.cpp:1068` | untagged neutral name (D10) |
 | 1 | `Unknown_750B60` | `app/client/ui_cpit.cpp:1069` | untagged neutral name (D10) |
 | 1 | `Unknown68` | `app/client/ui_cpit.cpp:1072` | untagged neutral name (D10) |
 | 1 | `Unknown_6FC880` | `app/client/ui_cpit.cpp:1082` | untagged neutral name (D10) |
@@ -12298,13 +12145,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_cpit.h:103` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_cpit.h:106` | what 0x50C690 passes |
 | 1 | `Unknown_54` | `app/client/ui_cpit.h:108` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cpit.h:109` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_cpit.h:110` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_cpit.h:111` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_cpit.h:112` | the base's |
-| 1 | `Unknown_68` | `app/client/ui_cpit.h:112` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_cpit.h:112` | the base's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_70` | `app/client/ui_cpit.h:113` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_cpit.h:114` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_cpit.h:115` | the base's |
 | 1 | `Unknown_7C` | `app/client/ui_cpit.h:115` | untagged neutral name (D10) |
 | 1 | `ui` | `app/client/ui_cpit.h:116` | what it compares |
@@ -12378,7 +12222,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown0D8` | `app/client/ui_cpit_inv.cpp:28` | untagged neutral name (D10) |
 | 1 | `Unknown0E0` | `app/client/ui_cpit_inv.cpp:30` | untagged neutral name (D10) |
 | 1 | `Unknown0E1` | `app/client/ui_cpit_inv.cpp:31` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cpit_inv.cpp:46` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9290` | `app/client/ui_cpit_inv.cpp:77` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_cpit_inv.cpp:77` | untagged neutral name (D10) |
 | 1 | `Unknown_585840` | `app/client/ui_cpit_inv.cpp:79` | untagged neutral name (D10) |
@@ -12394,7 +12237,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66E460` | `app/client/ui_cpit_inv.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_66A300` | `app/client/ui_cpit_inv.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_62F4D0` | `app/client/ui_cpit_inv.cpp:111` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_cpit_inv.cpp:115` | untagged neutral name (D10) |
 | 1 | `Unknown_581CE0` | `app/client/ui_cpit_inv.cpp:119` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_cpit_inv.cpp:130` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9410` | `app/client/ui_cpit_inv.cpp:132` | untagged neutral name (D10) |
@@ -12406,11 +12248,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_cpit_inv.h` | `app/client/ui_cpit_inv.h:4` | provisional header name for ui_cpit_inv.cpp |
 | 1 | `cpit, sclient` | `app/client/ui_cpit_inv.h:21` | what the set-up passes; NAME 2 [kind]: UIInvClass's |
 | 1 | `Unknown_54` | `app/client/ui_cpit_inv.h:23` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_cpit_inv.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_cpit_inv.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_cpit_inv.h:26` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_cpit_inv.h:27` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_cpit_inv.h:27` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_cpit_inv.h:27` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_585840` | `app/client/ui_cpit_inv.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown0D8` | `app/client/ui_cpit_inv.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown0E0` | `app/client/ui_cpit_inv.h:34` | untagged neutral name (D10) |
@@ -12425,10 +12265,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/ui_dynamicwindow.cpp:36` | untagged neutral name (D10) |
 | 1 | `Unknown_58ADA0` | `app/client/ui_dynamicwindow.cpp:42` | untagged neutral name (D10) |
 | 1 | `Unknown_687150` | `app/client/ui_dynamicwindow.cpp:45` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_dynamicwindow.cpp:53` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_dynamicwindow.cpp:60` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_dynamicwindow.cpp:66` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_dynamicwindow.cpp:73` | untagged neutral name (D10) |
 | 1 | `Unknown_4F7EF0` | `app/client/ui_dynamicwindow.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_dynamicwindow.cpp:89` | untagged neutral name (D10) |
 | 1 | `Unknown84_04` | `app/client/ui_dynamicwindow.cpp:92` | untagged neutral name (D10) |
@@ -12442,13 +12280,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `text` | `app/client/ui_dynamicwindow.cpp:352` | neutral (D10); evaluated right after font_name's temporary to push only its _Eos out of line (0x58AE90) |
 | 1 | `Unknown_58AE90_Pass` | `app/client/ui_dynamicwindow.cpp:352` | untagged neutral name (D10) |
 | 1 | `ViewUnknown34Class` | `app/client/ui_dynamicwindow.cpp:390` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_dynamicwindow.cpp:396` | untagged neutral name (D10) |
 | 1 | `ui_dynamicwindow.h` | `app/client/ui_dynamicwindow.h:5` | provisional header name for ui_dynamicwindow.cpp |
 | 1 | `client, name` | `app/client/ui_dynamicwindow.h:27` | what it passes on; NAME 2 [level]: Set_Level's |
-| 1 | `Unknown_58` | `app/client/ui_dynamicwindow.h:29` | neutral (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_dynamicwindow.h:30` | neutral (D10) |
 | 1 | `Unknown_60` | `app/client/ui_dynamicwindow.h:31` | neutral (D10) |
-| 1 | `key` | `app/client/ui_dynamicwindow.h:32` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_dynamicwindow.h:32` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_dynamicwindow.h:32` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown84_04` | `app/client/ui_dynamicwindow.h:33` | neutral (D10) |
 | 1 | `Unknown84_08` | `app/client/ui_dynamicwindow.h:34` | neutral (D10) |
 | 1 | `Unknown84_0C` | `app/client/ui_dynamicwindow.h:35` | neutral (D10) |
@@ -12536,11 +12373,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownB8` | `app/client/ui_faction.cpp:126` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_faction.cpp:132` | untagged neutral name (D10) |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_faction.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_faction.cpp:160` | untagged neutral name (D10) |
 | 1 | `Unknown_58DC20` | `app/client/ui_faction.cpp:164` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_faction.cpp:170` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_faction.cpp:179` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_faction.cpp:192` | untagged neutral name (D10) |
 | 1 | `Unknown_Select` | `app/client/ui_faction.cpp:197` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_faction.cpp:226` | neutral (D10) |
 | 1 | `Unknown_Find_Field` | `app/client/ui_faction.cpp:227` | untagged neutral name (D10) |
@@ -12548,7 +12383,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_faction.cpp:242` | untagged neutral name (D10) |
 | 1 | `Set_Unknown14` | `app/client/ui_faction.cpp:275` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_faction.cpp:289` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_faction.cpp:291` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_faction.cpp:355` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_faction.cpp:379` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/ui_faction.cpp:389` | untagged neutral name (D10) |
@@ -12558,11 +12392,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `MAX_BUTTONS` | `app/client/ui_faction.h:18` | the constructor clears 7, 0x58D400 makes 6 (keys 1..6) |
 | 1 | `client` | `app/client/ui_faction.h:19` | as BioInterface's |
 | 1 | `Unknown_54` | `app/client/ui_faction.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_faction.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_faction.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_faction.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_faction.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_faction.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_faction.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_faction.h:26` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_faction.h:26` | untagged neutral name (D10) |
 | 1 | `arg` | `app/client/ui_faction.h:27` | neutral |
@@ -12581,16 +12413,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_faction_panel.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_faction_panel.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_faction_panel.cpp:79` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_faction_panel.cpp:84` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_faction_panel.cpp:87` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_faction_panel.cpp:92` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_faction_panel.cpp:101` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_faction_panel.cpp:104` | untagged neutral name (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_faction_panel.h:26` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_faction_panel.h:29` | as BioInterface's |
 | 1 | `Unknown_54` | `app/client/ui_faction_panel.h:31` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_faction_panel.h:32` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_faction_panel.h:32` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_faction_panel.h:32` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Set_Faction, faction` | `app/client/ui_faction_panel.h:34` | what it does |
 | 1 | `std:` | `app/client/ui_faction_panel.h:36` | neutral (D10) |
 | 1 | `UnknownAC` | `app/client/ui_faction_panel.h:36` | untagged neutral name (D10) |
@@ -12625,7 +12453,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7E8030` | `app/client/ui_friends.cpp:129` | untagged neutral name (D10) |
 | 1 | `Unknown0CD` | `app/client/ui_friends.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_64A270` | `app/client/ui_friends.cpp:136` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_friends.cpp:148` | untagged neutral name (D10) |
 | 1 | `Unknown_590810` | `app/client/ui_friends.cpp:158` | untagged neutral name (D10) |
 | 1 | `Unknown_590480` | `app/client/ui_friends.cpp:160` | untagged neutral name (D10) |
 | 1 | `Unknown_591350` | `app/client/ui_friends.cpp:161` | untagged neutral name (D10) |
@@ -12640,7 +12467,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_friends.cpp:196` | untagged neutral name (D10) |
 | 1 | `Unknown_74D570` | `app/client/ui_friends.cpp:200` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_friends.cpp:208` | untagged neutral name (D10) |
 | 1 | `Unknown_64A2B0` | `app/client/ui_friends.cpp:219` | untagged neutral name (D10) |
 | 1 | `Unknown_5910D0` | `app/client/ui_friends.cpp:223` | untagged neutral name (D10) |
 | 1 | `Unknown_591A30` | `app/client/ui_friends.cpp:227` | untagged neutral name (D10) |
@@ -12679,15 +12505,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `name, location` | `app/client/ui_friends.h:23` | the members they set |
 | 1 | `client` | `app/client/ui_friends.h:35` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_friends.h:37` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_friends.h:38` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_friends.h:38` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_friends.h:38` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_591C30` | `app/client/ui_friends.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_5908B0` | `app/client/ui_friends.h:40` | untagged neutral name (D10) |
 | 1 | `Unknown_5906C0` | `app/client/ui_friends.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_590810` | `app/client/ui_friends.h:42` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/ui_friends.h:43` | neutral |
 | 1 | `Unknown_591030` | `app/client/ui_friends.h:43` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_friends.h:44` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_friends.h:45` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_friends.h:46` | untagged neutral name (D10) |
 | 1 | `Unknown_591350` | `app/client/ui_friends.h:47` | untagged neutral name (D10) |
@@ -12763,7 +12587,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5C` | `app/client/ui_group.cpp:346` | untagged neutral name (D10) |
 | 1 | `Unknown_593790` | `app/client/ui_group.cpp:348` | untagged neutral name (D10) |
 | 1 | `Unknown_5934A0` | `app/client/ui_group.cpp:367` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_group.cpp:369` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_group.cpp:405` | untagged neutral name (D10) |
 | 1 | `Unknown_687150` | `app/client/ui_group.cpp:405` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/ui_group.cpp:424` | untagged neutral name (D10) |
@@ -12802,7 +12625,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_597650` | `app/client/ui_group.cpp:696` | untagged neutral name (D10) |
 | 1 | `Unknown_6603A0` | `app/client/ui_group.cpp:707` | untagged neutral name (D10) |
 | 1 | `Unknown_BE5F34` | `app/client/ui_group.cpp:726` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_group.cpp:732` | untagged neutral name (D10) |
 | 1 | `Unknown_598370` | `app/client/ui_group.cpp:833` | untagged neutral name (D10) |
 | 1 | `Unknown_597E40` | `app/client/ui_group.cpp:834` | untagged neutral name (D10) |
 | 1 | `Unknown_74D690` | `app/client/ui_group.cpp:845` | untagged neutral name (D10) |
@@ -12848,7 +12670,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5982A0` | `app/client/ui_group.cpp:1841` | untagged neutral name (D10) |
 | 1 | `Unknown_Group_Find_Set` | `app/client/ui_group.cpp:1858` | neutral (D10): auxdata.h's find, NULL unless set (+0x70); the dead read spends the inline budget (0x598370; D130, not the client's code) |
 | 1 | `Unknown_70` | `app/client/ui_group.cpp:1889` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_group.cpp:1900` | untagged neutral name (D10) |
 | 1 | `ui_group.h` | `app/client/ui_group.h:4` | provisional header name for ui_group.cpp |
 | 1 | `owner` | `app/client/ui_group.h:22` | what it holds |
 | 1 | `Unknown_5934A0` | `app/client/ui_group.h:25` | untagged neutral name (D10) |
@@ -12893,9 +12714,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client` | `app/client/ui_group.h:87` | what 0x50C690 passes |
 | 1 | `Unknown_54` | `app/client/ui_group.h:89` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_group.h:90` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_group.h:91` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_group.h:92` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_group.h:93` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_group.h:94` | what 0x50C690 passes |
 | 1 | `Unknown_7C` | `app/client/ui_group.h:94` | untagged neutral name (D10) |
 | 1 | `Unknown_5954C0` | `app/client/ui_group.h:95` | untagged neutral name (D10) |
@@ -12964,7 +12783,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_groupfind.cpp:73` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_groupfind.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown0D8` | `app/client/ui_groupfind.cpp:89` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_groupfind.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown_599D00` | `app/client/ui_groupfind.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_599E60` | `app/client/ui_groupfind.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_599B10` | `app/client/ui_groupfind.cpp:111` | untagged neutral name (D10) |
@@ -12972,7 +12790,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_groupfind.cpp:152` | untagged neutral name (D10) |
 | 1 | `Unknown_59A1D0` | `app/client/ui_groupfind.cpp:154` | untagged neutral name (D10) |
 | 1 | `Unknown_599B80` | `app/client/ui_groupfind.cpp:155` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_groupfind.cpp:159` | untagged neutral name (D10) |
 | 1 | `Unknown_599F30` | `app/client/ui_groupfind.cpp:170` | untagged neutral name (D10) |
 | 1 | `Unknown_59A290` | `app/client/ui_groupfind.cpp:181` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_groupfind.cpp:190` | untagged neutral name (D10) |
@@ -12993,11 +12810,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Class` | `app/client/ui_groupfind.h:36` | as the player's |
 | 1 | `client` | `app/client/ui_groupfind.h:46` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_groupfind.h:48` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_groupfind.h:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_groupfind.h:50` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_groupfind.h:51` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_groupfind.h:52` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_groupfind.h:52` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_groupfind.h:52` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `count` | `app/client/ui_groupfind.h:53` | neutral |
 | 1 | `Unknown_599B10` | `app/client/ui_groupfind.h:53` | untagged neutral name (D10) |
 | 1 | `Unknown_599B80` | `app/client/ui_groupfind.h:54` | untagged neutral name (D10) |
@@ -13043,14 +12858,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_groupopt.cpp:64` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.cpp:66` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_groupopt.cpp:74` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_groupopt.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_59B990` | `app/client/ui_groupopt.cpp:92` | untagged neutral name (D10) |
 | 1 | `Unknown_59BC40` | `app/client/ui_groupopt.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Field` | `app/client/ui_groupopt.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/client/ui_groupopt.cpp:189` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_groupopt.cpp:206` | untagged neutral name (D10) |
 | 1 | `game_id` | `app/client/ui_groupopt.cpp:208` | neutral (D10) |
 | 1 | `Unknown_7E8030` | `app/client/ui_groupopt.cpp:257` | untagged neutral name (D10) |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name (D10) |
@@ -13062,11 +12875,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_groupopt.h` | `app/client/ui_groupopt.h:4` | provisional header name for ui_groupopt.cpp |
 | 1 | `client` | `app/client/ui_groupopt.h:19` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_groupopt.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_groupopt.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_groupopt.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_groupopt.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_groupopt.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_groupopt.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_groupopt.h:26` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_90` | `app/client/ui_groupopt.h:27` | untagged neutral name (D10) |
@@ -13117,7 +12928,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_guild.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_guild.cpp:173` | untagged neutral name (D10) |
 | 1 | `Unknown0CD` | `app/client/ui_guild.cpp:181` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_guild.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown_81AE10` | `app/client/ui_guild.cpp:202` | untagged neutral name (D10) |
 | 1 | `Unknown_81AAD0` | `app/client/ui_guild.cpp:205` | untagged neutral name (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_guild.cpp:208` | untagged neutral name (D10) |
@@ -13133,7 +12943,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_81B350` | `app/client/ui_guild.cpp:240` | untagged neutral name (D10) |
 | 1 | `Unknown_81CB90` | `app/client/ui_guild.cpp:241` | untagged neutral name (D10) |
 | 1 | `Unknown0A8` | `app/client/ui_guild.cpp:243` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_guild.cpp:257` | untagged neutral name (D10) |
 | 1 | `Unknown_81B610` | `app/client/ui_guild.cpp:302` | untagged neutral name (D10) |
 | 1 | `Unknown_81B3F0` | `app/client/ui_guild.cpp:328` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_guild.cpp:335` | untagged neutral name (D10) |
@@ -13164,11 +12973,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIGuildClass` | `app/client/ui_guild.h:23` | neutral, after its tooltip section 'UI_GUILD' |
 | 1 | `client` | `app/client/ui_guild.h:26` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_guild.h:28` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_guild.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_guild.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_guild.h:31` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_guild.h:32` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_guild.h:32` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_guild.h:32` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_guild.h:33` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_guild.h:33` | untagged neutral name (D10) |
 | 1 | `count` | `app/client/ui_guild.h:34` | neutral |
@@ -13233,16 +13040,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66E460` | `app/client/ui_guild_list.cpp:43` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_guild_list.cpp:48` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_guild_list.cpp:50` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_guild_list.cpp:68` | untagged neutral name (D10) |
 | 1 | `Unknown_81E9A0` | `app/client/ui_guild_list.cpp:74` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_guild_list.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_81EC50` | `app/client/ui_guild_list.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_guild_list.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_81EB90` | `app/client/ui_guild_list.cpp:90` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_guild_list.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_81EA70` | `app/client/ui_guild_list.cpp:98` | untagged neutral name (D10) |
 | 1 | `Unknown_66FD80` | `app/client/ui_guild_list.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_guild_list.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_guild_list.cpp:114` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_guild_list.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_81EB10` | `app/client/ui_guild_list.cpp:134` | untagged neutral name (D10) |
@@ -13253,11 +13057,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIGuildListClass` | `app/client/ui_guild_list.h:16` | neutral, after its tooltip section 'UI_GUILD_LIST' |
 | 1 | `client` | `app/client/ui_guild_list.h:19` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_guild_list.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_guild_list.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_guild_list.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_guild_list.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_guild_list.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_guild_list.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_guild_list.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_guild_list.h:26` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_guild_list.h:26` | untagged neutral name (D10) |
 | 1 | `count` | `app/client/ui_guild_list.h:27` | neutral |
@@ -13292,16 +13094,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Avatar_ID` | `app/client/ui_hot_keys.cpp:24` | neutral (D10), as ui_cpit.cpp's |
 | 1 | `Unknown_70` | `app/client/ui_hot_keys.cpp:38` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_hot_keys.cpp:40` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_hot_keys.cpp:61` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_hot_keys.cpp:84` | untagged neutral name (D10) |
 | 1 | `ui_hot_keys.h` | `app/client/ui_hot_keys.h:4` | provisional header name for ui_hot_keys.cpp |
 | 1 | `client` | `app/client/ui_hot_keys.h:17` | what Init passes |
-| 1 | `key` | `app/client/ui_hot_keys.h:19` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_hot_keys.h:19` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_hot_keys.h:19` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `manager` | `app/client/ui_hot_keys.h:20` | InterfaceClass's |
 | 1 | `Unknown_70` | `app/client/ui_hot_keys.h:20` | untagged neutral name (D10) |
-| 1 | `manager` | `app/client/ui_hot_keys.h:21` | InterfaceClass's |
-| 1 | `Unknown_74` | `app/client/ui_hot_keys.h:21` | untagged neutral name (D10) |
+| 1 | `manager` | `app/client/ui_hot_keys.h:21` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown59E2C0Class` | `app/client/ui_interrupt.cpp:21` | untagged neutral name (D10) |
 | 1 | `Unknown59E2C0OwnerClass` | `app/client/ui_interrupt.cpp:22` | untagged neutral name (D10) |
 | 1 | `Unknown1C` | `app/client/ui_interrupt.cpp:23` | untagged neutral name (D10) |
@@ -13502,11 +13300,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_65FFC0` | `app/client/ui_item_examination.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_item_examination.cpp:118` | untagged neutral name (D10) |
 | 1 | `Unknown_58ADA0` | `app/client/ui_item_examination.cpp:120` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ui_item_examination.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_item_examination.cpp:129` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_item_examination.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_item_examination.cpp:182` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_item_examination.cpp:187` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_item_examination.cpp:197` | untagged neutral name (D10) |
 | 1 | `LineDisplayClientClass` | `app/client/ui_item_examination.cpp:202` | neutral (D10), as ui_cinfo.cpp declares it |
 | 1 | `Unknown_00` | `app/client/ui_item_examination.cpp:205` | untagged neutral name (D10) |
@@ -13527,14 +13322,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_51A9C0` | `app/client/ui_item_examination.h:21` | untagged neutral name (D10) |
 | 1 | `client, item` | `app/client/ui_item_examination.h:28` | neutral |
 | 1 | `Unknown_54` | `app/client/ui_item_examination.h:30` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_item_examination.h:31` | neutral (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_item_examination.h:32` | neutral (D10) |
 | 1 | `Unknown_60` | `app/client/ui_item_examination.h:33` | neutral (D10) |
-| 1 | `key` | `app/client/ui_item_examination.h:34` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_item_examination.h:34` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_item_examination.h:34` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_item_examination.h:35` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_item_examination.h:35` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ui_item_examination.h:36` | neutral (D10) |
 | 1 | `Unknown_94` | `app/client/ui_item_examination.h:37` | neutral (D10) |
 | 1 | `Item` | `app/client/ui_item_examination.h:41` | neutral (D10) |
 | 1 | `Keys` | `app/client/ui_item_examination.h:42` | neutral (D10) |
@@ -13687,7 +13479,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C` | `app/client/ui_jobs.cpp:146` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_jobs.cpp:155` | untagged neutral name (D10) |
 | 1 | `Unknown1138` | `app/client/ui_jobs.cpp:163` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_jobs.cpp:166` | untagged neutral name (D10) |
 | 1 | `Unknown_5A32B0` | `app/client/ui_jobs.cpp:176` | untagged neutral name (D10) |
 | 1 | `Unknown135C` | `app/client/ui_jobs.cpp:178` | untagged neutral name (D10) |
 | 1 | `Unknown_69DC40` | `app/client/ui_jobs.cpp:179` | untagged neutral name (D10) |
@@ -13699,7 +13490,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_69DC60` | `app/client/ui_jobs.cpp:197` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_jobs.cpp:207` | untagged neutral name (D10) |
 | 1 | `Unknown_5A3400` | `app/client/ui_jobs.cpp:209` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_jobs.cpp:214` | untagged neutral name (D10) |
 | 1 | `Unknown_30` | `app/client/ui_jobs.cpp:220` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_jobs.cpp:220` | untagged neutral name (D10) |
 | 1 | `Unknown_5A2A30` | `app/client/ui_jobs.cpp:235` | untagged neutral name (D10) |
@@ -13749,11 +13539,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_jobs.h:49` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_jobs.h:52` | what 0x69F8F0 passes |
 | 1 | `Unknown_54` | `app/client/ui_jobs.h:54` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_jobs.h:55` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_jobs.h:56` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_jobs.h:57` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_jobs.h:58` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_jobs.h:58` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_jobs.h:58` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_jobs.h:59` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_jobs.h:59` | untagged neutral name (D10) |
 | 1 | `row` | `app/client/ui_jobs.h:60` | neutral |
@@ -13835,11 +13623,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownB8` | `app/client/ui_line_display.cpp:166` | untagged neutral name (D10) |
 | 1 | `UnknownFC` | `app/client/ui_line_display.cpp:168` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_line_display.cpp:202` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_line_display.cpp:237` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_line_display.cpp:244` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_line_display.cpp:281` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_line_display.cpp:284` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_line_display.cpp:288` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_line_display.cpp:317` | untagged neutral name (D10) |
 | 1 | `Unknown_5A8350` | `app/client/ui_line_display.cpp:319` | untagged neutral name (D10) |
 | 1 | `Unknown44` | `app/client/ui_line_display.cpp:320` | untagged neutral name (D10) |
@@ -13848,19 +13634,15 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6CE910` | `app/client/ui_line_display.cpp:401` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE420` | `app/client/ui_line_display.cpp:403` | untagged neutral name (D10) |
 | 1 | `Unknown_541800` | `app/client/ui_line_display.cpp:415` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_line_display.cpp:420` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_line_display.cpp:591` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_line_display.cpp:664` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/client/ui_line_display.cpp:665` | untagged neutral name (D10) |
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_line_display.cpp:688` | untagged neutral name (D10) |
 | 1 | `LineDisplayTextClass` | `app/client/ui_line_display.h:36` | neutral (D10): what the line display keeps per STR-n |
 | 1 | `Unknown_54` | `app/client/ui_line_display.h:81` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_line_display.h:82` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_line_display.h:83` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_line_display.h:84` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_line_display.h:85` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_line_display.h:86` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_line_display.h:87` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_line_display.h:88` | untagged neutral name (D10) |
 | 1 | `Add_Line_7` | `app/client/ui_line_display.h:92` | neutral (D10): Add_Line at priority 7 |
 | 1 | `Add_Line_3` | `app/client/ui_line_display.h:93` | neutral (D10): Add_Line at priority 3 |
@@ -13885,10 +13667,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UILogClass` | `app/client/ui_log.cpp:46` | neutral, after its tooltip section 'UI_LOG' |
 | 1 | `client` | `app/client/ui_log.cpp:49` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_log.cpp:51` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_log.cpp:52` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_log.cpp:53` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_log.cpp:54` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_log.cpp:54` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_log.cpp:54` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Buttons` | `app/client/ui_log.cpp:63` | neutral |
 | 1 | `Slider` | `app/client/ui_log.cpp:64` | neutral |
 | 1 | `Editor` | `app/client/ui_log.cpp:65` | neutral |
@@ -13925,7 +13705,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5FAE70` | `app/client/ui_login.cpp:212` | ui_registration.cpp |
 | 1 | `view, layer` | `app/client/ui_login.cpp:228` | what 0x679160 passes |
 | 1 | `Unknown_60` | `app/client/ui_login.cpp:230` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_login.cpp:231` | untagged neutral name (D10) |
 | 1 | `Unknown_5ADA50` | `app/client/ui_login.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_5AEA60` | `app/client/ui_login.cpp:233` | untagged neutral name (D10) |
 | 1 | `Unknown_5AE120` | `app/client/ui_login.cpp:234` | untagged neutral name (D10) |
@@ -14023,7 +13802,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Set_2FC` | `app/client/ui_login.cpp:667` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_login.cpp:714` | untagged neutral name (D10) |
 | 1 | `Unknown_4C` | `app/client/ui_login.cpp:754` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_login.cpp:798` | untagged neutral name (D10) |
 | 1 | `Unknown_687150` | `app/client/ui_login.cpp:820` | untagged neutral name (D10) |
 | 1 | `Is_Unknown2C_02` | `app/client/ui_login.cpp:867` | untagged neutral name (D10) |
 | 1 | `ViewUnknown34Class` | `app/client/ui_login.cpp:911` | untagged neutral name (D10) |
@@ -14076,7 +13854,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_10` | `app/client/ui_manu.cpp:185` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/client/ui_manu.cpp:185` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_manu.cpp:198` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_manu.cpp:222` | untagged neutral name (D10) |
 | 1 | `player_id` | `app/client/ui_manu.cpp:225` | neutral (D10) |
 | 1 | `Unknown1138` | `app/client/ui_manu.cpp:225` | untagged neutral name (D10) |
 | 1 | `Unknown_695780` | `app/client/ui_manu.cpp:229` | untagged neutral name (D10) |
@@ -14150,7 +13927,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name (D10) |
 | 1 | `Unknown10BC` | `app/client/ui_manu.cpp:536` | untagged neutral name (D10) |
 | 1 | `Unknown_5B6CA0` | `app/client/ui_manu.cpp:540` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_manu.cpp:546` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_manu.cpp:555` | untagged neutral name (D10) |
 | 1 | `Unknown_5B1C20` | `app/client/ui_manu.cpp:561` | untagged neutral name (D10) |
 | 1 | `Unknown_5B1ED0` | `app/client/ui_manu.cpp:574` | untagged neutral name (D10) |
@@ -14181,7 +13957,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66FA90` | `app/client/ui_manu.cpp:825` | untagged neutral name (D10) |
 | 1 | `Unknown_5B28E0` | `app/client/ui_manu.cpp:830` | untagged neutral name (D10) |
 | 1 | `Unknown_5B2990` | `app/client/ui_manu.cpp:847` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_manu.cpp:855` | untagged neutral name (D10) |
 | 1 | `Unknown084` | `app/client/ui_manu.cpp:897` | untagged neutral name (D10) |
 | 1 | `Unknown_5B3B90` | `app/client/ui_manu.cpp:903` | untagged neutral name (D10) |
 | 1 | `Unknown_5B3CA0` | `app/client/ui_manu.cpp:909` | untagged neutral name (D10) |
@@ -14221,11 +13996,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_manu.h:77` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_manu.h:80` | what 0x69F8F0 passes |
 | 1 | `Unknown_54` | `app/client/ui_manu.h:82` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_manu.h:83` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_manu.h:84` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_manu.h:85` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_manu.h:86` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_manu.h:86` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_manu.h:86` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_manu.h:87` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_manu.h:87` | untagged neutral name (D10) |
 | 1 | `index, show, text` | `app/client/ui_manu.h:88` | neutral |
@@ -14477,16 +14250,14 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_65FFA0` | `app/client/ui_mfd.cpp:223` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_mfd.cpp:229` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_mfd.cpp:229` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_mfd.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_mfd.cpp:233` | untagged neutral name (D10) |
 | 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.cpp:252` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_mfd.cpp:255` | untagged neutral name (D10) |
 | 1 | `Unknown_5BCB30` | `app/client/ui_mfd.cpp:260` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_mfd.cpp:263` | untagged neutral name (D10) |
 | 1 | `Unknown_0C` | `app/client/ui_mfd.cpp:266` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_mfd.cpp:270` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_mfd.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfd.cpp:363` | untagged neutral name (D10) |
+| 1 | `Unknown_10` | `app/client/ui_mfd.cpp:366` | untagged neutral name (D10) |
 | 1 | `UnknownObjectWatchClass` | `app/client/ui_mfd.cpp:384` | untagged neutral name (D10) |
 | 1 | `Unknown_90` | `app/client/ui_mfd.cpp:386` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/client/ui_mfd.cpp:401` | untagged neutral name (D10) |
@@ -14498,7 +14269,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6FF7A0` | `app/client/ui_mfd.cpp:644` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/ui_mfd.cpp:655` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:670` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/ui_mfd.cpp:684` | untagged neutral name (D10) |
 | 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:688` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/ui_mfd.cpp:697` | untagged neutral name (D10) |
 | 1 | `Unknown_MFD_Field` | `app/client/ui_mfd.cpp:885` | neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client |
@@ -14529,10 +14299,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `InfoLineStruct` | `app/client/ui_mfd.h:66` | neutral (D10) |
 | 1 | `view, robj, layer, flag` | `app/client/ui_mfd.h:74` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_mfd.h:76` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_mfd.h:77` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_mfd.h:78` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_mfd.h:79` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_mfd.h:80` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_mfd.h:81` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_mfd.h:82` | untagged neutral name (D10) |
 | 1 | `Unknown_90` | `app/client/ui_mfd.h:83` | untagged neutral name (D10) |
@@ -14670,7 +14438,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_40` | `app/client/ui_missn.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | neutral (D10) |
 | 1 | `Unknown_Find_Field` | `app/client/ui_missn.cpp:182` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_missn.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown_5C5330` | `app/client/ui_missn.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_missn.cpp:199` | untagged neutral name (D10) |
 | 1 | `Unknown_5C5DB0` | `app/client/ui_missn.cpp:205` | untagged neutral name (D10) |
@@ -14678,14 +14445,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown70` | `app/client/ui_missn.cpp:221` | untagged neutral name (D10) |
 | 1 | `Unknown1298` | `app/client/ui_missn.cpp:230` | untagged neutral name (D10) |
 | 1 | `Unknown_5C6610` | `app/client/ui_missn.cpp:255` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_missn.cpp:260` | untagged neutral name (D10) |
 | 1 | `Unknown_588A70` | `app/client/ui_missn.cpp:276` | untagged neutral name (D10) |
 | 1 | `Unknown_5C66D0` | `app/client/ui_missn.cpp:279` | untagged neutral name (D10) |
 | 1 | `Unknown_5C4FC0` | `app/client/ui_missn.cpp:308` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_missn.cpp:318` | untagged neutral name (D10) |
 | 1 | `Unknown_5C5500` | `app/client/ui_missn.cpp:357` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_missn.cpp:365` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_missn.cpp:369` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_missn.cpp:420` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE420` | `app/client/ui_missn.cpp:429` | untagged neutral name (D10) |
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_missn.cpp:455` | untagged neutral name (D10) |
@@ -14700,11 +14465,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `MAX_GADGETS` | `app/client/ui_missn.h:26` | the constructor clears 5 (+0xD8..+0xE8) |
 | 1 | `client` | `app/client/ui_missn.h:27` | as BioInterface's |
 | 1 | `Unknown_54` | `app/client/ui_missn.h:29` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_missn.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_missn.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_missn.h:32` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_missn.h:33` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_missn.h:33` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_missn.h:33` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_missn.h:34` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_missn.h:34` | untagged neutral name (D10) |
 | 1 | `missions` | `app/client/ui_missn.h:35` | neutral |
@@ -14726,7 +14489,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown401` | `app/client/ui_mount.cpp:39` | untagged neutral name (D10) |
 | 1 | `Unknown402` | `app/client/ui_mount.cpp:40` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_mount.cpp:49` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_mount.cpp:64` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_mount.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_mount.cpp:200` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_mount.cpp:276` | untagged neutral name (D10) |
@@ -14744,7 +14506,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown0C` | `app/client/ui_mount.h:19` | neutral (D10) |
 | 1 | `client, camera, kind, unused` | `app/client/ui_mount.h:33` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_mount.h:35` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_mount.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_mount.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown3F4` | `app/client/ui_mount.h:47` | neutral (D10) |
 | 1 | `Unknown401` | `app/client/ui_mount.h:51` | neutral (D10) |
@@ -14757,8 +14518,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_option_account.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5C8B90` | `app/client/ui_option_account.cpp:55` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_option_account.cpp:56` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_account.cpp:61` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_account.cpp:77` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_account.cpp:79` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_account.cpp:80` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/ui_option_account.cpp:91` | untagged neutral name (D10) |
@@ -14766,14 +14525,14 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D2700` | `app/client/ui_option_account.cpp:104` | untagged neutral name (D10) |
 | 1 | `font` | `app/client/ui_option_account.cpp:106` | neutral (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_option_account.cpp:107` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_option_account.cpp:114` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_option_account.cpp:114` | untagged neutral name (D10) |
 | 1 | `ui_option_account.h` | `app/client/ui_option_account.h:4` | provisional header name |
 | 1 | `UIOptionAccountClass` | `app/client/ui_option_account.h:10` | neutral, after its tooltips' section 'UI_OPTION_ACCOUNT' |
 | 1 | `client, mode` | `app/client/ui_option_account.h:13` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_account.h:15` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_account.h:16` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_account.h:17` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_account.h:18` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_account.h:18` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_account.h:18` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_5C8B90` | `app/client/ui_option_account.h:19` | untagged neutral name (D10) |
 | 1 | `Mode` | `app/client/ui_option_account.h:22` | neutral (D10) |
 | 1 | `Unknown_BA8C20` | `app/client/ui_option_channel.cpp:18` | neutral (D10): 'General' |
@@ -14799,10 +14558,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_40` | `app/client/ui_option_channel.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_option_channel.cpp:104` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_option_channel.cpp:108` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_channel.cpp:113` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_option_channel.cpp:116` | neutral (D10) |
 | 1 | `Unknown_5C9340` | `app/client/ui_option_channel.cpp:117` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_channel.cpp:131` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_channel.cpp:133` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_channel.cpp:134` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/ui_option_channel.cpp:144` | untagged neutral name (D10) |
@@ -14825,14 +14582,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown24` | `app/client/ui_option_channel.cpp:231` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/ui_option_channel.cpp:232` | untagged neutral name (D10) |
 | 1 | `id` | `app/client/ui_option_channel.cpp:239` | neutral (D10) |
+| 1 | `Unknown_58` | `app/client/ui_option_channel.cpp:250` | untagged neutral name (D10) |
 | 1 | `ui_option_channel.h` | `app/client/ui_option_channel.h:4` | provisional header name |
 | 1 | `UIOptionChannelClass` | `app/client/ui_option_channel.h:13` | neutral, after its tooltips' section 'UI_OPTION_CHANNEL' |
 | 1 | `client, mode` | `app/client/ui_option_channel.h:16` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_channel.h:18` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_channel.h:19` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_channel.h:20` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_channel.h:21` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_channel.h:21` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_channel.h:21` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `on` | `app/client/ui_option_channel.h:22` | GadgetClass's |
 | 1 | `Unknown_5C92D0` | `app/client/ui_option_channel.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C9340` | `app/client/ui_option_channel.h:23` | untagged neutral name (D10) |
@@ -14852,10 +14608,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_40` | `app/client/ui_option_check.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_option_check.cpp:83` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_option_check.cpp:90` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_check.cpp:95` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_option_check.cpp:98` | neutral (D10) |
 | 1 | `Unknown_5C9EB0` | `app/client/ui_option_check.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_check.cpp:113` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_check.cpp:115` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_check.cpp:116` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/ui_option_check.cpp:126` | untagged neutral name (D10) |
@@ -14869,14 +14623,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `sclient` | `app/client/ui_option_check.cpp:193` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_check.cpp:194` | neutral (D10) |
 | 1 | `Unknown_5689D0` | `app/client/ui_option_check.cpp:196` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_option_check.cpp:205` | untagged neutral name (D10) |
 | 1 | `ui_option_check.h` | `app/client/ui_option_check.h:4` | provisional header name |
 | 1 | `UIOptionCheckClass` | `app/client/ui_option_check.h:12` | neutral, after its tooltips' section 'UI_OPTION_CHECK' |
 | 1 | `client, page, mode` | `app/client/ui_option_check.h:15` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_check.h:17` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_check.h:18` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_check.h:19` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_check.h:20` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_check.h:20` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_check.h:20` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `on` | `app/client/ui_option_check.h:21` | GadgetClass's |
 | 1 | `Unknown_5C9E40` | `app/client/ui_option_check.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_5C9EB0` | `app/client/ui_option_check.h:22` | untagged neutral name (D10) |
@@ -14895,9 +14648,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66E460` | `app/client/ui_option_control_keys.cpp:112` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_option_control_keys.cpp:114` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_option_control_keys.cpp:114` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_control_keys.cpp:164` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_control_keys.cpp:174` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_control_keys.cpp:187` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_control_keys.cpp:191` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_control_keys.cpp:192` | neutral (D10) |
 | 1 | `Unknown_40` | `app/client/ui_option_control_keys.cpp:196` | untagged neutral name (D10) |
@@ -14927,7 +14678,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5890B0` | `app/client/ui_option_control_keys.cpp:431` | untagged neutral name (D10) |
 | 1 | `value` | `app/client/ui_option_control_keys.cpp:444` | neutral (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_option_control_keys.cpp:472` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_option_control_keys.cpp:473` | untagged neutral name (D10) |
 | 1 | `std:` | `app/client/ui_option_control_keys.cpp:523` | neutral (D10) |
 | 1 | `Get_Unknown20` | `app/client/ui_option_control_keys.cpp:523` | untagged neutral name (D10) |
 | 1 | `std:` | `app/client/ui_option_control_keys.cpp:527` | neutral (D10) |
@@ -14936,17 +14686,16 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Get_Unknown34` | `app/client/ui_option_control_keys.cpp:595` | untagged neutral name (D10) |
 | 1 | `Unknown_588A70` | `app/client/ui_option_control_keys.cpp:598` | untagged neutral name (D10) |
 | 1 | `ViewUnknown34Class` | `app/client/ui_option_control_keys.cpp:641` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_option_control_keys.cpp:644` | untagged neutral name (D10) |
 | 1 | `ui_option_control_keys.h` | `app/client/ui_option_control_keys.h:4` | provisional header name for ui_option_control_keys.cpp |
 | 1 | `ViewUnknown34Class` | `app/client/ui_option_control_keys.h:12` | untagged neutral name (D10) |
 | 1 | `ui_option_control_keys.h` | `app/client/ui_option_control_keys.h:16` | neutral (D10): the rows the page shows ('LABEL_TEXT%02d_tsi31a' 00-10) |
 | 1 | `UIOptionControlKeysClass` | `app/client/ui_option_control_keys.h:21` | neutral, after its file and tooltips' section 'UI_OPTION_CONTROL_KEYS' |
 | 1 | `client, mode` | `app/client/ui_option_control_keys.h:24` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_control_keys.h:26` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_control_keys.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_control_keys.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_option_control_keys.h:29` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_control_keys.h:30` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_control_keys.h:30` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_control_keys.h:30` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Set_Context, context` | `app/client/ui_option_control_keys.h:32` | ControlKeyDefStruct's |
 | 1 | `Refresh` | `app/client/ui_option_control_keys.h:33` | neutral |
 | 1 | `key` | `app/client/ui_option_control_keys.h:34` | Unknown_68's |
@@ -14977,10 +14726,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `same_text` | `app/client/ui_option_font.cpp:160` | neutral (D10) |
 | 1 | `text_name` | `app/client/ui_option_font.cpp:166` | neutral (D10) |
 | 1 | `track_name` | `app/client/ui_option_font.cpp:171` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_font.cpp:182` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_font.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown_6C49C0` | `app/client/ui_option_font.cpp:192` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_font.cpp:202` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_option_font.cpp:243` | neutral (D10) |
 | 1 | `scale` | `app/client/ui_option_font.cpp:256` | neutral (D10) |
 | 1 | `spacing` | `app/client/ui_option_font.cpp:269` | neutral (D10) |
@@ -14989,7 +14736,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_9C` | `app/client/ui_option_font.cpp:304` | untagged neutral name (D10) |
 | 1 | `Unknown_66FD80` | `app/client/ui_option_font.cpp:307` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_option_font.cpp:379` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_option_font.cpp:381` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE420` | `app/client/ui_option_font.cpp:411` | untagged neutral name (D10) |
 | 1 | `name` | `app/client/ui_option_font.cpp:458` | neutral (D10) |
 | 1 | `shown` | `app/client/ui_option_font.cpp:459` | neutral (D10) |
@@ -15000,11 +14746,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown98` | `app/client/ui_option_font.h:23` | untagged neutral name (D10) |
 | 1 | `client, font_names, labels, title` | `app/client/ui_option_font.h:36` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_font.h:38` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_font.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_font.h:40` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_option_font.h:41` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_font.h:42` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_font.h:42` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_font.h:42` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_9C` | `app/client/ui_option_font.h:43` | untagged neutral name (D10) |
 | 1 | `Update_Slider, index, init` | `app/client/ui_option_font.h:45` | what it does |
 | 1 | `Apply_To_All` | `app/client/ui_option_font.h:46` | what it does |
@@ -15014,8 +14758,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_option_main.cpp:44` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_option_main.cpp:46` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_option_main.cpp:52` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_main.cpp:57` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_main.cpp:73` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_main.cpp:75` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_main.cpp:76` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/ui_option_main.cpp:87` | untagged neutral name (D10) |
@@ -15024,10 +14766,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_option_main.h` | `app/client/ui_option_main.h:4` | provisional header name |
 | 1 | `UIOptionMainClass` | `app/client/ui_option_main.h:10` | neutral, after its tooltips' section 'UI_OPTION_MAIN' |
 | 1 | `Unknown_54` | `app/client/ui_option_main.h:15` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_main.h:16` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_main.h:17` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_main.h:18` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_main.h:18` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_main.h:18` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `on` | `app/client/ui_option_main.h:19` | GadgetClass's |
 | 1 | `Unknown_5CE670` | `app/client/ui_option_main.h:19` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67C4` | `app/client/ui_option_quit.cpp:15` | 0xBE67C4, as ui_login.cpp's |
@@ -15037,10 +14777,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_option_quit.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_option_quit.cpp:51` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_option_quit.cpp:57` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_quit.cpp:65` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_option_quit.cpp:68` | neutral (D10) |
 | 1 | `Unknown_5CECB0` | `app/client/ui_option_quit.cpp:70` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_quit.cpp:83` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_quit.cpp:85` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_quit.cpp:86` | neutral (D10) |
 | 1 | `Unknown_565F30` | `app/client/ui_option_quit.cpp:97` | untagged neutral name (D10) |
@@ -15052,14 +14790,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D2700` | `app/client/ui_option_quit.cpp:147` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_quit.cpp:148` | neutral (D10) |
 | 1 | `Unknown_744B60` | `app/client/ui_option_quit.cpp:149` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_option_quit.cpp:159` | untagged neutral name (D10) |
 | 1 | `ui_option_quit.h` | `app/client/ui_option_quit.h:4` | provisional header name |
 | 1 | `UIOptionQuitClass` | `app/client/ui_option_quit.h:10` | neutral, after its tooltips' section 'UI_OPTION_QUIT' |
 | 1 | `client, mode` | `app/client/ui_option_quit.h:13` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_quit.h:15` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_quit.h:16` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_quit.h:17` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_quit.h:18` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_quit.h:18` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_quit.h:18` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_option_quit.h:19` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_option_quit.h:19` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/ui_option_quit.h:20` | GadgetClass's |
@@ -15079,13 +14816,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_40` | `app/client/ui_option_slider.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_option_slider.cpp:81` | untagged neutral name (D10) |
 | 1 | `track` | `app/client/ui_option_slider.cpp:85` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_slider.cpp:101` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_option_slider.cpp:104` | neutral (D10) |
 | 1 | `Unknown_5CF6C0` | `app/client/ui_option_slider.cpp:106` | untagged neutral name (D10) |
 | 1 | `Unknown_5CF580` | `app/client/ui_option_slider.cpp:107` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_option_slider.cpp:120` | untagged neutral name (D10) |
 | 1 | `Unknown_5CF880` | `app/client/ui_option_slider.cpp:123` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_option_slider.cpp:128` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_option_slider.cpp:130` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_option_slider.cpp:131` | neutral (D10) |
 | 1 | `Unknown_514480` | `app/client/ui_option_slider.cpp:136` | untagged neutral name (D10) |
@@ -15099,7 +14834,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7E8030` | `app/client/ui_option_slider.cpp:206` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_option_slider.cpp:214` | untagged neutral name (D10) |
 | 1 | `option` | `app/client/ui_option_slider.cpp:215` | neutral (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_option_slider.cpp:217` | untagged neutral name (D10) |
 | 1 | `options` | `app/client/ui_option_slider.cpp:227` | neutral (D10) |
 | 1 | `option` | `app/client/ui_option_slider.cpp:229` | neutral (D10) |
 | 1 | `option` | `app/client/ui_option_slider.cpp:236` | neutral (D10) |
@@ -15109,11 +14843,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIOptionSliderClass` | `app/client/ui_option_slider.h:15` | neutral, after its tooltips' section 'UI_OPTION_SLIDER' |
 | 1 | `client, page, mode` | `app/client/ui_option_slider.h:18` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_option_slider.h:20` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_option_slider.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_option_slider.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_option_slider.h:23` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_option_slider.h:24` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_option_slider.h:24` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_option_slider.h:24` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_5CF580` | `app/client/ui_option_slider.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5CF6C0` | `app/client/ui_option_slider.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5CF7E0` | `app/client/ui_option_slider.h:27` | untagged neutral name (D10) |
@@ -15148,8 +14880,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66E460` | `app/client/ui_pda_cargo.cpp:172` | untagged neutral name (D10) |
 | 1 | `Unknown_66A300` | `app/client/ui_pda_cargo.cpp:173` | untagged neutral name (D10) |
 | 1 | `Unknown_62F4D0` | `app/client/ui_pda_cargo.cpp:175` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pda_cargo.cpp:182` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_pda_cargo.cpp:192` | untagged neutral name (D10) |
 | 1 | `Unknown135C` | `app/client/ui_pda_cargo.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_pda_cargo.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_pda_cargo.cpp:195` | untagged neutral name (D10) |
@@ -15157,7 +14887,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown1278` | `app/client/ui_pda_cargo.cpp:199` | untagged neutral name (D10) |
 | 1 | `Unknown_661610` | `app/client/ui_pda_cargo.cpp:199` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_pda_cargo.cpp:205` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_pda_cargo.cpp:218` | untagged neutral name (D10) |
 | 1 | `Unknown_695D70` | `app/client/ui_pda_cargo.cpp:223` | untagged neutral name (D10) |
 | 1 | `Unknown_5D0D20` | `app/client/ui_pda_cargo.cpp:231` | untagged neutral name (D10) |
 | 1 | `Unknown_6607D0` | `app/client/ui_pda_cargo.cpp:232` | untagged neutral name (D10) |
@@ -15175,11 +14904,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NUM_BUTTONS` | `app/client/ui_pda_cargo.h:24` | the set-up's loop over 0xB83820 (gadgets 13..17) |
 | 1 | `client, pda` | `app/client/ui_pda_cargo.h:25` | what the PDA passes |
 | 1 | `Unknown_54` | `app/client/ui_pda_cargo.h:27` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pda_cargo.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_pda_cargo.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_pda_cargo.h:30` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_pda_cargo.h:31` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_pda_cargo.h:31` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_pda_cargo.h:31` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_pda_cargo.h:32` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_pda_cargo.h:32` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/ui_pda_cargo.h:33` | neutral |
@@ -15228,7 +14955,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5D2EB0` | `app/client/ui_pda_equip.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown_6D2310` | `app/client/ui_pda_equip.cpp:179` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_pda_equip.cpp:188` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pda_equip.cpp:219` | untagged neutral name (D10) |
 | 1 | `Unknown_6A34E0` | `app/client/ui_pda_equip.cpp:225` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_pda_equip.cpp:226` | untagged neutral name (D10) |
 | 1 | `Unknown_7BACD0` | `app/client/ui_pda_equip.cpp:237` | untagged neutral name (D10) |
@@ -15240,7 +14966,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_pda_equip.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_5D2B90` | `app/client/ui_pda_equip.cpp:270` | untagged neutral name (D10) |
 | 1 | `Unknown_695A00` | `app/client/ui_pda_equip.cpp:275` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_pda_equip.cpp:275` | untagged neutral name (D10) |
 | 1 | `Unknown_6A3C10` | `app/client/ui_pda_equip.cpp:279` | untagged neutral name (D10) |
 | 1 | `Unknown_B0` | `app/client/ui_pda_equip.cpp:296` | untagged neutral name (D10) |
 | 1 | `Unknown_5D2C50` | `app/client/ui_pda_equip.cpp:299` | untagged neutral name (D10) |
@@ -15259,11 +14984,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NUM_FRAMES` | `app/client/ui_pda_equip.h:42` | the set-up's loops ('w%02d', 's%02d', 'c%02d') |
 | 1 | `client` | `app/client/ui_pda_equip.h:44` | what the PDA passes |
 | 1 | `Unknown_54` | `app/client/ui_pda_equip.h:46` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pda_equip.h:47` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_pda_equip.h:48` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_pda_equip.h:49` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_pda_equip.h:50` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_pda_equip.h:50` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_pda_equip.h:50` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_pda_equip.h:51` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_pda_equip.h:51` | untagged neutral name (D10) |
 | 1 | `Unknown_A4` | `app/client/ui_pda_equip.h:52` | untagged neutral name (D10) |
@@ -15303,13 +15026,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_petition.cpp:74` | untagged neutral name (D10) |
 | 1 | `Unknown_5D3F80` | `app/client/ui_petition.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition.cpp:81` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_petition.cpp:87` | untagged neutral name (D10) |
 | 1 | `Unknown_94` | `app/client/ui_petition.cpp:93` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown_5417D0` | `app/client/ui_petition.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_petition.cpp:137` | untagged neutral name (D10) |
 | 1 | `Unknown_5D4070` | `app/client/ui_petition.cpp:140` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition.cpp:168` | untagged neutral name (D10) |
 | 1 | `Unknown_5D40B0` | `app/client/ui_petition.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_petition.cpp:179` | untagged neutral name (D10) |
 | 1 | `ui_petition.h` | `app/client/ui_petition.h:4` | provisional header name |
@@ -15318,8 +15039,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_petition.h:17` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition.h:18` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition.h:19` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_petition.h:20` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_petition.h:20` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_petition.h:20` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_petition.h:21` | intrface.h's |
 | 1 | `Unknown_7C` | `app/client/ui_petition.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_5D3F80` | `app/client/ui_petition.h:22` | untagged neutral name (D10) |
@@ -15329,15 +15049,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7E4350` | `app/client/ui_petition_avatar_pip.cpp:24` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_avatar_pip.cpp:32` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_petition_avatar_pip.cpp:68` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_petition_avatar_pip.cpp:70` | untagged neutral name (D10) |
 | 1 | `Unknown_7E36B0` | `app/client/ui_petition_avatar_pip.cpp:77` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_avatar_pip.cpp:86` | untagged neutral name (D10) |
 | 1 | `Unknown_7E3A20` | `app/client/ui_petition_avatar_pip.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_avatar_pip.cpp:96` | untagged neutral name (D10) |
 | 1 | `ui_petition_avatar_pip.h` | `app/client/ui_petition_avatar_pip.h:4` | provisional header name for ui_petition_avatar_pip.cpp |
 | 1 | `client` | `app/client/ui_petition_avatar_pip.h:18` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_petition_avatar_pip.h:20` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_avatar_pip.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_avatar_pip.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_avatar_pip.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_B83EC8` | `app/client/ui_petition_entry.cpp:20` | neutral (D10) |
@@ -15353,8 +15070,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:65` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_petition_entry.cpp:70` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_entry.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_entry.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_entry.cpp:154` | untagged neutral name (D10) |
 | 1 | `Unknown_672AD0` | `app/client/ui_petition_entry.cpp:157` | untagged neutral name (D10) |
@@ -15363,7 +15078,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_entry.cpp:165` | untagged neutral name (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_entry.cpp:172` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.cpp:195` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_petition_entry.cpp:200` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_petition_entry.cpp:205` | untagged neutral name (D10) |
 | 1 | `Unknown_94` | `app/client/ui_petition_entry.cpp:217` | untagged neutral name (D10) |
 | 1 | `Unknown_A0` | `app/client/ui_petition_entry.cpp:221` | untagged neutral name (D10) |
@@ -15384,12 +15098,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIPetitionEntryClass` | `app/client/ui_petition_entry.h:23` | neutral, after the file and its tooltips' section 'UI_PETITION_ENTRY' |
 | 1 | `client` | `app/client/ui_petition_entry.h:26` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_petition_entry.h:28` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_entry.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_entry.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_entry.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.h:32` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_petition_entry.h:33` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_petition_entry.h:33` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_petition_entry.h:33` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_94` | `app/client/ui_petition_entry.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown_A0` | `app/client/ui_petition_entry.h:35` | untagged neutral name (D10) |
 | 1 | `Show_Dialog, type` | `app/client/ui_petition_entry.h:36` | what it does; ViewUnknown34Class's |
@@ -15411,13 +15123,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `robj` | `app/client/ui_petition_player.cpp:41` | neutral (D10) |
 | 1 | `offset` | `app/client/ui_petition_player.cpp:44` | neutral (D10) |
 | 1 | `frame` | `app/client/ui_petition_player.cpp:45` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_player.cpp:55` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_player.cpp:61` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_player.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_petition_player.cpp:70` | untagged neutral name (D10) |
 | 1 | `Unknown_5D5F40` | `app/client/ui_petition_player.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition_player.cpp:82` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_petition_player.cpp:87` | untagged neutral name (D10) |
 | 1 | `type` | `app/client/ui_petition_player.cpp:89` | neutral (D10) |
 | 1 | `Unknown_94` | `app/client/ui_petition_player.cpp:94` | untagged neutral name (D10) |
 | 1 | `Unknown_5417D0` | `app/client/ui_petition_player.cpp:134` | untagged neutral name (D10) |
@@ -15428,12 +15138,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIPetitionPlayerClass` | `app/client/ui_petition_player.h:14` | neutral, after its tooltips' section 'UI_PETITION_PLAYER' |
 | 1 | `client` | `app/client/ui_petition_player.h:17` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_petition_player.h:19` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_player.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_player.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_player.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition_player.h:23` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_petition_player.h:24` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_petition_player.h:24` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_petition_player.h:24` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_petition_player.h:25` | intrface.h's |
 | 1 | `Unknown_7C` | `app/client/ui_petition_player.h:25` | untagged neutral name (D10) |
 | 1 | `key` | `app/client/ui_petition_player.h:26` | Unknown_68's |
@@ -15447,7 +15155,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_88` | `app/client/ui_petition_player_entry.cpp:46` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_petition_player_entry.cpp:53` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_petition_player_entry.cpp:60` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_petition_player_entry.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_player_entry.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_player_entry.cpp:176` | untagged neutral name (D10) |
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_player_entry.cpp:179` | untagged neutral name (D10) |
@@ -15469,7 +15176,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_petition_player_entry.cpp:303` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Field` | `app/client/ui_petition_player_entry.cpp:303` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/client/ui_petition_player_entry.cpp:303` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_petition_player_entry.cpp:305` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_petition_player_entry.cpp:310` | untagged neutral name (D10) |
 | 1 | `target` | `app/client/ui_petition_player_entry.cpp:317` | neutral (D10) |
 | 1 | `t` | `app/client/ui_petition_player_entry.cpp:321` | neutral (D10) |
@@ -15483,13 +15189,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client` | `app/client/ui_petition_player_entry.h:15` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_petition_player_entry.h:17` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_petition_player_entry.h:18` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_petition_player_entry.h:19` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_petition_player_entry.h:19` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_petition_player_entry.h:19` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Get_Names, names` | `app/client/ui_petition_player_entry.h:21` | what it does |
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_petition_player_entry.h:23` | untagged neutral name (D10) |
 | 1 | `UIPetitionPlayerEntryClass` | `app/client/ui_petition_player_entry.h:28` | neutral, after the file and its tooltips' section 'UI_PETITION_PLAYER_ENTRY' |
 | 1 | `client, unknown0B8` | `app/client/ui_petition_player_entry.h:31` | neutral |
-| 1 | `Unknown_58` | `app/client/ui_petition_player_entry.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_petition_player_entry.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_petition_player_entry.h:37` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_petition_player_entry.h:38` | intrface.h's |
@@ -15528,21 +15232,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/ui_ping.cpp:102` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_ping.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown51C800Class` | `app/client/ui_ping.cpp:115` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ping.cpp:130` | untagged neutral name (D10) |
 | 1 | `Unknown_5D85B0` | `app/client/ui_ping.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ping.cpp:152` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ping.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown44` | `app/client/ui_ping.cpp:175` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE910` | `app/client/ui_ping.cpp:291` | untagged neutral name (D10) |
 | 1 | `ui_ping.h` | `app/client/ui_ping.h:4` | provisional header name for ui_ping.cpp |
 | 1 | `Unknown51C800Class` | `app/client/ui_ping.h:13` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_ping.h:22` | InterfaceClass's |
 | 1 | `Unknown_54` | `app/client/ui_ping.h:24` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ping.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ping.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ping.h:27` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_ping.h:28` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_ping.h:28` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_ping.h:28` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_5D85B0` | `app/client/ui_ping.h:29` | untagged neutral name (D10) |
 | 1 | `Mesh` | `app/client/ui_ping.h:31` | neutral |
 | 1 | `Efficiency` | `app/client/ui_ping.h:32` | its style's |
@@ -15579,7 +15279,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown2C_0A` | `app/client/ui_playeropt.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown0CD` | `app/client/ui_playeropt.cpp:84` | untagged neutral name (D10) |
 | 1 | `Unknown_64A270` | `app/client/ui_playeropt.cpp:85` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_playeropt.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_5D9BB0` | `app/client/ui_playeropt.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_5D9C70` | `app/client/ui_playeropt.cpp:97` | untagged neutral name (D10) |
 | 1 | `Unknown_5D9A40` | `app/client/ui_playeropt.cpp:99` | untagged neutral name (D10) |
@@ -15591,7 +15290,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5D9FD0` | `app/client/ui_playeropt.cpp:123` | untagged neutral name (D10) |
 | 1 | `Unknown_5DAAD0` | `app/client/ui_playeropt.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_5DA0D0` | `app/client/ui_playeropt.cpp:125` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_playeropt.cpp:129` | untagged neutral name (D10) |
 | 1 | `Unknown_64A2B0` | `app/client/ui_playeropt.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown_5DA340` | `app/client/ui_playeropt.cpp:144` | untagged neutral name (D10) |
 | 1 | `Unknown_5DAB50` | `app/client/ui_playeropt.cpp:148` | untagged neutral name (D10) |
@@ -15618,11 +15316,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_playeropt.h` | `app/client/ui_playeropt.h:4` | provisional header name for ui_playeropt.cpp |
 | 1 | `client` | `app/client/ui_playeropt.h:23` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/ui_playeropt.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_playeropt.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_playeropt.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_playeropt.h:28` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_playeropt.h:29` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_playeropt.h:29` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_playeropt.h:29` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_playeropt.h:30` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_playeropt.h:30` | untagged neutral name (D10) |
 | 1 | `count` | `app/client/ui_playeropt.h:31` | neutral |
@@ -15678,18 +15374,14 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `font` | `app/client/ui_popup_browser.cpp:84` | neutral (D10) |
 | 1 | `back` | `app/client/ui_popup_browser.cpp:87` | neutral (D10) |
 | 1 | `UnknownA4` | `app/client/ui_popup_browser.cpp:91` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_popup_browser.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_5153B0` | `app/client/ui_popup_browser.cpp:100` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_popup_browser.cpp:115` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_popup_browser.cpp:129` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA5C0` | `app/client/ui_popup_browser.cpp:134` | untagged neutral name (D10) |
 | 1 | `client, browser_id, title, url` | `app/client/ui_popup_browser.h:14` | neutral |
 | 1 | `Unknown_54` | `app/client/ui_popup_browser.h:17` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_popup_browser.h:18` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_popup_browser.h:19` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_popup_browser.h:20` | untagged neutral name (D10) |
-| 1 | `id` | `app/client/ui_popup_browser.h:21` | neutral |
-| 1 | `Unknown_68` | `app/client/ui_popup_browser.h:21` | untagged neutral name (D10) |
+| 1 | `id` | `app/client/ui_popup_browser.h:21` | neutral  // NAME 3: override of the NAME 5 virtual |
 | 1 | `UnknownA4` | `app/client/ui_popup_browser.h:24` | untagged neutral name (D10) |
 | 1 | `std:` | `app/client/ui_popup_browser.h:25` | neutral |
 | 1 | `std:` | `app/client/ui_popup_browser.h:26` | neutral |
@@ -15716,7 +15408,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7C` | `app/client/ui_popupmsg.cpp:132` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_popupmsg.cpp:144` | untagged neutral name (D10) |
 | 1 | `Unknown_7693E0` | `app/client/ui_popupmsg.cpp:155` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_popupmsg.cpp:165` | untagged neutral name (D10) |
 | 1 | `Unknown_5DBD50` | `app/client/ui_popupmsg.cpp:174` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA2D0` | `app/client/ui_popupmsg.cpp:187` | untagged neutral name (D10) |
 | 1 | `Unknown_7CB2E0` | `app/client/ui_popupmsg.cpp:187` | untagged neutral name (D10) |
@@ -15724,7 +15415,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5DB670InterfaceClass` | `app/client/ui_popupmsg.h:29` | neutral (D10): charview.cpp's |
 | 1 | `view, layer` | `app/client/ui_popupmsg.h:32` | as LoginInterface's |
 | 1 | `Unknown_60` | `app/client/ui_popupmsg.h:34` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_popupmsg.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_popupmsg.h:36` | untagged neutral name (D10) |
 | 1 | `site` | `app/client/ui_popupmsg.h:37` | the G_ASSERT's |
 | 1 | `Unknown_5DBD50` | `app/client/ui_popupmsg.h:37` | untagged neutral name (D10) |
@@ -15867,7 +15557,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_pterm.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/ui_pterm.cpp:62` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_pterm.cpp:72` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pterm.cpp:81` | untagged neutral name (D10) |
 | 1 | `Unknown5DE6E0Class` | `app/client/ui_pterm.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_5DE7F0` | `app/client/ui_pterm.cpp:89` | untagged neutral name (D10) |
 | 1 | `Unknown_5DE500` | `app/client/ui_pterm.cpp:90` | untagged neutral name (D10) |
@@ -15875,7 +15564,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5DE830` | `app/client/ui_pterm.cpp:107` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_pterm.cpp:114` | untagged neutral name (D10) |
 | 1 | `Unknown_5DE860` | `app/client/ui_pterm.cpp:116` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_pterm.cpp:127` | untagged neutral name (D10) |
 | 1 | `Unknown_5DE880` | `app/client/ui_pterm.cpp:149` | untagged neutral name (D10) |
 | 1 | `Unknown301` | `app/client/ui_pterm.cpp:167` | untagged neutral name (D10) |
 | 1 | `ui_pterm.h` | `app/client/ui_pterm.h:14` | provisional header name for ui_pterm.cpp |
@@ -15884,10 +15572,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `MAX_BUTTONS` | `app/client/ui_pterm.h:30` | the constructor's loop (buttons 1..4) |
 | 1 | `view, layer` | `app/client/ui_pterm.h:32` | as its pages' |
 | 1 | `Unknown_54` | `app/client/ui_pterm.h:34` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_pterm.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_pterm.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_pterm.h:37` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_pterm.h:38` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_pterm.h:39` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_pterm.h:39` | untagged neutral name (D10) |
 | 1 | `page` | `app/client/ui_pterm.h:40` | neutral |
@@ -15910,14 +15596,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown696320Class` | `app/client/ui_ptmis.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptmis.cpp:81` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_ptmis.cpp:90` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_ptmis.cpp:92` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Rows` | `app/client/ui_ptmis.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown0B8` | `app/client/ui_ptmis.cpp:104` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Buttons` | `app/client/ui_ptmis.cpp:114` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptmis.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown_5DF340` | `app/client/ui_ptmis.cpp:149` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptmis.cpp:170` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptmis.cpp:175` | untagged neutral name (D10) |
 | 1 | `Unknown_5DF410` | `app/client/ui_ptmis.cpp:179` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_ptmis.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_ptmis.cpp:202` | untagged neutral name (D10) |
@@ -15934,10 +15617,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Payout` | `app/client/ui_ptmis.h:32` | the style's name |
 | 1 | `view, layer` | `app/client/ui_ptmis.h:39` | as LoginInterface's |
 | 1 | `Unknown_54` | `app/client/ui_ptmis.h:41` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptmis.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptmis.h:43` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptmis.h:44` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptmis.h:45` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_ptmis.h:46` | neutral |
 | 1 | `Unknown_5DF340` | `app/client/ui_ptmis.h:46` | untagged neutral name (D10) |
 | 1 | `Unknown_5DF410` | `app/client/ui_ptmis.h:47` | untagged neutral name (D10) |
@@ -15961,14 +15642,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown696810Class` | `app/client/ui_ptnew.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptnew.cpp:102` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_ptnew.cpp:111` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_ptnew.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Rows` | `app/client/ui_ptnew.cpp:116` | untagged neutral name (D10) |
 | 1 | `Unknown0B8` | `app/client/ui_ptnew.cpp:125` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Buttons` | `app/client/ui_ptnew.cpp:135` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptnew.cpp:159` | untagged neutral name (D10) |
 | 1 | `Unknown_5E0470` | `app/client/ui_ptnew.cpp:170` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptnew.cpp:191` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptnew.cpp:196` | untagged neutral name (D10) |
 | 1 | `Unknown_5E03A0` | `app/client/ui_ptnew.cpp:209` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_ptnew.cpp:209` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_ptnew.cpp:223` | untagged neutral name (D10) |
@@ -15985,10 +15663,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Title` | `app/client/ui_ptnew.h:32` | the style's name |
 | 1 | `view, layer` | `app/client/ui_ptnew.h:39` | as LoginInterface's |
 | 1 | `Unknown_54` | `app/client/ui_ptnew.h:41` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptnew.h:42` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptnew.h:43` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptnew.h:44` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptnew.h:45` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_ptnew.h:46` | neutral |
 | 1 | `Unknown_5E03A0` | `app/client/ui_ptnew.h:46` | untagged neutral name (D10) |
 | 1 | `Unknown_5E0470` | `app/client/ui_ptnew.h:47` | untagged neutral name (D10) |
@@ -16016,14 +15692,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown696CD0Class` | `app/client/ui_ptppl.cpp:81` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptppl.cpp:87` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_ptppl.cpp:98` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_ptppl.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Rows` | `app/client/ui_ptppl.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown0B4` | `app/client/ui_ptppl.cpp:112` | untagged neutral name (D10) |
 | 1 | `Unknown_Make_Buttons` | `app/client/ui_ptppl.cpp:124` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptppl.cpp:148` | untagged neutral name (D10) |
 | 1 | `Unknown_5E1390` | `app/client/ui_ptppl.cpp:159` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptppl.cpp:181` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptppl.cpp:186` | untagged neutral name (D10) |
 | 1 | `Unknown_5E15F0` | `app/client/ui_ptppl.cpp:190` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_ptppl.cpp:201` | untagged neutral name (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_ptppl.cpp:220` | untagged neutral name (D10) |
@@ -16042,10 +15715,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Level` | `app/client/ui_ptppl.h:35` | the style's name |
 | 1 | `view, layer` | `app/client/ui_ptppl.h:42` | as LoginInterface's |
 | 1 | `Unknown_54` | `app/client/ui_ptppl.h:44` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptppl.h:45` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_ptppl.h:46` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ptppl.h:47` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptppl.h:48` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_ptppl.h:49` | neutral |
 | 1 | `Unknown_5E1390` | `app/client/ui_ptppl.h:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5E15F0` | `app/client/ui_ptppl.h:50` | untagged neutral name (D10) |
@@ -16102,7 +15773,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_64A270` | `app/client/ui_ptrade.cpp:142` | untagged neutral name (D10) |
 | 1 | `Unknown_5E26D0` | `app/client/ui_ptrade.cpp:143` | untagged neutral name (D10) |
 | 1 | `Unknown_5E2F70` | `app/client/ui_ptrade.cpp:160` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ptrade.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown_695780` | `app/client/ui_ptrade.cpp:177` | untagged neutral name (D10) |
 | 1 | `Unknown_7E36B0` | `app/client/ui_ptrade.cpp:178` | untagged neutral name (D10) |
 | 1 | `Unknown_5E3340` | `app/client/ui_ptrade.cpp:181` | untagged neutral name (D10) |
@@ -16119,7 +15789,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5E37F0` | `app/client/ui_ptrade.cpp:225` | untagged neutral name (D10) |
 | 1 | `Unknown_7E3A20` | `app/client/ui_ptrade.cpp:226` | untagged neutral name (D10) |
 | 1 | `Unknown1134` | `app/client/ui_ptrade.cpp:227` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ptrade.cpp:240` | untagged neutral name (D10) |
 | 1 | `avatar, id` | `app/client/ui_ptrade.cpp:242` | neutral (D10) |
 | 1 | `Unknown_64A2B0` | `app/client/ui_ptrade.cpp:260` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_ptrade.cpp:272` | untagged neutral name (D10) |
@@ -16147,7 +15816,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_radio_admin.cpp:53` | untagged neutral name (D10) |
 | 1 | `name` | `app/client/ui_radio_admin.cpp:60` | neutral (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_radio_admin.cpp:63` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_admin.cpp:74` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_radio_admin.cpp:77` | neutral (D10) |
 | 1 | `Unknown_5E4DB0` | `app/client/ui_radio_admin.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_5E4E70` | `app/client/ui_radio_admin.cpp:80` | untagged neutral name (D10) |
@@ -16158,7 +15826,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_radio_admin.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown_5E4CD0` | `app/client/ui_radio_admin.cpp:105` | untagged neutral name (D10) |
 | 1 | `Unknown_5E5200` | `app/client/ui_radio_admin.cpp:106` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_radio_admin.cpp:110` | untagged neutral name (D10) |
 | 1 | `Unknown_5E5360` | `app/client/ui_radio_admin.cpp:125` | untagged neutral name (D10) |
 | 1 | `Unknown_5E5290` | `app/client/ui_radio_admin.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_radio_admin.cpp:144` | untagged neutral name (D10) |
@@ -16198,11 +15865,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIRadioAdminClass` | `app/client/ui_radio_admin.h:16` | neutral, after its tooltips' section 'UI_RADIO_ADMIN' |
 | 1 | `client` | `app/client/ui_radio_admin.h:19` | as the other windows' |
 | 1 | `Unknown_54` | `app/client/ui_radio_admin.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_admin.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_radio_admin.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_radio_admin.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_radio_admin.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_radio_admin.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_radio_admin.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `count` | `app/client/ui_radio_admin.h:26` | neutral |
 | 1 | `Unknown_5E4C60` | `app/client/ui_radio_admin.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5E4CD0` | `app/client/ui_radio_admin.h:27` | untagged neutral name (D10) |
@@ -16246,7 +15911,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_8C` | `app/client/ui_radio_entry.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_radio_entry.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_5E6BA0` | `app/client/ui_radio_entry.cpp:62` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_entry.cpp:67` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_radio_entry.cpp:70` | neutral (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_radio_entry.cpp:73` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_radio_entry.cpp:75` | untagged neutral name (D10) |
@@ -16254,7 +15918,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6AAD10` | `app/client/ui_radio_entry.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown39` | `app/client/ui_radio_entry.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_5E6A20` | `app/client/ui_radio_entry.cpp:115` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_radio_entry.cpp:126` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_radio_entry.cpp:184` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_radio_entry.cpp:185` | neutral (D10) |
 | 1 | `Unknown_565F60` | `app/client/ui_radio_entry.cpp:193` | untagged neutral name (D10) |
@@ -16282,11 +15945,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_radio_entry.h:11` | untagged neutral name (D10) |
 | 1 | `client, state` | `app/client/ui_radio_entry.h:17` | what the members hold |
 | 1 | `Unknown_54` | `app/client/ui_radio_entry.h:19` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_entry.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_radio_entry.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_radio_entry.h:22` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_radio_entry.h:23` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_radio_entry.h:23` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_radio_entry.h:23` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `key` | `app/client/ui_radio_entry.h:24` | what 0x5E6840 passes |
 | 1 | `Unknown_5E6A20` | `app/client/ui_radio_entry.h:24` | untagged neutral name (D10) |
 | 1 | `font, text` | `app/client/ui_radio_entry.h:25` | neutral |
@@ -16311,14 +15972,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown64` | `app/client/ui_radio_join.cpp:52` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_radio_join.cpp:52` | untagged neutral name (D10) |
 | 1 | `Unknown_5EB140` | `app/client/ui_radio_join.cpp:54` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_join.cpp:59` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_radio_join.cpp:62` | neutral (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_radio_join.cpp:65` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_radio_join.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_radio_join.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_6AAD10` | `app/client/ui_radio_join.cpp:85` | untagged neutral name (D10) |
 | 1 | `Unknown_5EB2F0` | `app/client/ui_radio_join.cpp:89` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_radio_join.cpp:95` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_radio_join.cpp:97` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_radio_join.cpp:98` | neutral (D10) |
 | 1 | `Unknown_565F60` | `app/client/ui_radio_join.cpp:120` | untagged neutral name (D10) |
@@ -16343,11 +16002,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIRadioJoinClass` | `app/client/ui_radio_join.h:14` | neutral, after its title 'Join Private Channel' |
 | 1 | `client, state` | `app/client/ui_radio_join.h:17` | what the members hold |
 | 1 | `Unknown_54` | `app/client/ui_radio_join.h:19` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_join.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_radio_join.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_radio_join.h:22` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_radio_join.h:23` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_radio_join.h:23` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_radio_join.h:23` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `font, text` | `app/client/ui_radio_join.h:24` | neutral |
 | 1 | `Unknown_5EB0B0` | `app/client/ui_radio_join.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_5EB140` | `app/client/ui_radio_join.h:25` | untagged neutral name (D10) |
@@ -16366,7 +16023,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `name` | `app/client/ui_radio_list.cpp:61` | neutral (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_radio_list.cpp:64` | untagged neutral name (D10) |
 | 1 | `Unknown_5E8C20` | `app/client/ui_radio_list.cpp:68` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_list.cpp:76` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_radio_list.cpp:79` | neutral (D10) |
 | 1 | `Unknown_5E80E0` | `app/client/ui_radio_list.cpp:81` | untagged neutral name (D10) |
 | 1 | `Unknown_5E81A0` | `app/client/ui_radio_list.cpp:82` | untagged neutral name (D10) |
@@ -16378,7 +16034,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_radio_list.cpp:106` | untagged neutral name (D10) |
 | 1 | `Unknown_5E8000` | `app/client/ui_radio_list.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_5E84F0` | `app/client/ui_radio_list.cpp:109` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_radio_list.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown_5E85F0` | `app/client/ui_radio_list.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_5E8580` | `app/client/ui_radio_list.cpp:134` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_radio_list.cpp:143` | untagged neutral name (D10) |
@@ -16415,11 +16070,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIRadioListClass` | `app/client/ui_radio_list.h:16` | neutral, after the window's lists |
 | 1 | `client, state` | `app/client/ui_radio_list.h:19` | what the members hold |
 | 1 | `Unknown_54` | `app/client/ui_radio_list.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_list.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_radio_list.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_radio_list.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_radio_list.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_radio_list.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_radio_list.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `count` | `app/client/ui_radio_list.h:26` | neutral |
 | 1 | `Unknown_5E7F90` | `app/client/ui_radio_list.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5E8000` | `app/client/ui_radio_list.h:27` | untagged neutral name (D10) |
@@ -16459,10 +16112,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_radio_main.cpp:41` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_radio_main.cpp:43` | untagged neutral name (D10) |
 | 1 | `Unknown_5E9BB0` | `app/client/ui_radio_main.cpp:49` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_main.cpp:54` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_radio_main.cpp:57` | neutral (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_radio_main.cpp:61` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_radio_main.cpp:76` | untagged neutral name (D10) |
 | 1 | `Unknown_5E9910` | `app/client/ui_radio_main.cpp:88` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_radio_main.cpp:97` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_radio_main.cpp:98` | neutral (D10) |
@@ -16499,10 +16150,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIRadioMainClass` | `app/client/ui_radio_main.h:12` | neutral, after its tooltips' section 'UI_RADIO_MAIN' |
 | 1 | `client, state, channel` | `app/client/ui_radio_main.h:15` | what the members hold |
 | 1 | `Unknown_54` | `app/client/ui_radio_main.h:17` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_radio_main.h:18` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_radio_main.h:19` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_radio_main.h:20` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_radio_main.h:20` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_radio_main.h:20` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `key` | `app/client/ui_radio_main.h:21` | what 0x5E9890 passes |
 | 1 | `Unknown_5E9910` | `app/client/ui_radio_main.h:21` | untagged neutral name (D10) |
 | 1 | `font, text, id` | `app/client/ui_radio_main.h:22` | neutral |
@@ -16561,7 +16210,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C` | `app/client/ui_refinery.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_refinery.cpp:131` | untagged neutral name (D10) |
 | 1 | `Unknown1138` | `app/client/ui_refinery.cpp:150` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_refinery.cpp:153` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Field` | `app/client/ui_refinery.cpp:155` | untagged neutral name (D10) |
 | 1 | `Unknown_695780` | `app/client/ui_refinery.cpp:161` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED230` | `app/client/ui_refinery.cpp:162` | untagged neutral name (D10) |
@@ -16595,7 +16243,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5B8DF0` | `app/client/ui_refinery.cpp:257` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED530` | `app/client/ui_refinery.cpp:270` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED310` | `app/client/ui_refinery.cpp:281` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_refinery.cpp:286` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_refinery.cpp:296` | untagged neutral name (D10) |
 | 1 | `Unknown_5ECCE0` | `app/client/ui_refinery.cpp:309` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED5F0` | `app/client/ui_refinery.cpp:314` | untagged neutral name (D10) |
@@ -16609,7 +16256,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66FA90` | `app/client/ui_refinery.cpp:483` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED2A0` | `app/client/ui_refinery.cpp:488` | untagged neutral name (D10) |
 | 1 | `Unknown_5ED350` | `app/client/ui_refinery.cpp:505` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_refinery.cpp:512` | untagged neutral name (D10) |
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_refinery.cpp:627` | untagged neutral name (D10) |
@@ -16625,11 +16271,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_refinery.h:20` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_refinery.h:23` | what 0x69F8F0 passes (as ui_manu.h's) |
 | 1 | `Unknown_54` | `app/client/ui_refinery.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_refinery.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_refinery.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_refinery.h:28` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_refinery.h:29` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_refinery.h:29` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_refinery.h:29` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_refinery.h:30` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_refinery.h:30` | untagged neutral name (D10) |
 | 1 | `index, show, text` | `app/client/ui_refinery.h:31` | as ui_manu.h's 0x5B1AF0 |
@@ -16807,7 +16451,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5FB030` | `app/client/ui_registration.cpp:437` | untagged neutral name (D10) |
 | 1 | `Unknown1C0` | `app/client/ui_registration.cpp:453` | untagged neutral name (D10) |
 | 1 | `Unknown1BC` | `app/client/ui_registration.cpp:454` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_registration.cpp:466` | untagged neutral name (D10) |
 | 1 | `UnknownC5` | `app/client/ui_registration.cpp:468` | untagged neutral name (D10) |
 | 1 | `Unknown_5F87D0` | `app/client/ui_registration.cpp:473` | untagged neutral name (D10) |
 | 1 | `Unknown_5FBD30` | `app/client/ui_registration.cpp:477` | untagged neutral name (D10) |
@@ -16868,7 +16511,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5F3510` | `app/client/ui_registration.cpp:1010` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_registration.cpp:1014` | untagged neutral name (D10) |
 | 1 | `Unknown_7CB240` | `app/client/ui_registration.cpp:1034` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_registration.cpp:1274` | untagged neutral name (D10) |
 | 1 | `Unknown_5F8DB0` | `app/client/ui_registration.cpp:1289` | untagged neutral name (D10) |
 | 1 | `Unknown_784E00` | `app/client/ui_registration.cpp:1292` | untagged neutral name (D10) |
 | 1 | `Unknown_784C90` | `app/client/ui_registration.cpp:1299` | untagged neutral name (D10) |
@@ -16986,7 +16628,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `InFrame` | `app/client/ui_registration.h:75` | 0x5F2990's model choice |
 | 1 | `mode` | `app/client/ui_registration.h:81` | neutral |
 | 1 | `Unknown_60` | `app/client/ui_registration.h:83` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_registration.h:84` | untagged neutral name (D10) |
 | 1 | `Unknown_5F00C0` | `app/client/ui_registration.h:85` | untagged neutral name (D10) |
 | 1 | `Unknown_5F00E0` | `app/client/ui_registration.h:86` | untagged neutral name (D10) |
 | 1 | `Unknown_5F0100` | `app/client/ui_registration.h:87` | untagged neutral name (D10) |
@@ -17168,9 +16809,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/ui_scan.cpp:189` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/ui_scan.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/ui_scan.cpp:195` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_scan.cpp:280` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_scan.cpp:295` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_scan.cpp:307` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_scan.cpp:474` | untagged neutral name (D10) |
 | 1 | `Is_Unknown2C_08` | `app/client/ui_scan.cpp:481` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/ui_scan.cpp:482` | untagged neutral name (D10) |
@@ -17235,10 +16874,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BE980Class` | `app/client/ui_scan.h:50` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_scan.h:53` | what 0x57DD20 passes |
 | 1 | `Unknown_54` | `app/client/ui_scan.h:55` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_scan.h:56` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_scan.h:57` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_scan.h:58` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_scan.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_scan.h:60` | untagged neutral name (D10) |
 | 1 | `Unknown_Watch_0C` | `app/client/ui_scan.h:61` | untagged neutral name (D10) |
 | 1 | `target, assessment, sound, level` | `app/client/ui_scan.h:63` | what the main view's 0x512400 passes (TargetThreat, TargetThreatSound, TargetThreatLevel) |
@@ -17272,14 +16909,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6112B0` | `app/client/ui_scut.cpp:125` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_scut.cpp:130` | untagged neutral name (D10) |
 | 1 | `Unknown_611300` | `app/client/ui_scut.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_scut.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown_611710` | `app/client/ui_scut.cpp:141` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_scut.cpp:155` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_scut.cpp:157` | untagged neutral name (D10) |
 | 1 | `Unknown_611F60` | `app/client/ui_scut.cpp:159` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_scut.cpp:164` | untagged neutral name (D10) |
 | 1 | `Unknown_612430` | `app/client/ui_scut.cpp:167` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_scut.cpp:254` | untagged neutral name (D10) |
 | 1 | `Unknown_6120E0` | `app/client/ui_scut.cpp:259` | untagged neutral name (D10) |
 | 1 | `Unknown_610F30` | `app/client/ui_scut.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_611BD0` | `app/client/ui_scut.cpp:268` | untagged neutral name (D10) |
@@ -17352,12 +16986,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `view, layer` | `app/client/ui_scut.h:76` | what 0x57DD20 passes |
 | 1 | `Unknown_54` | `app/client/ui_scut.h:78` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_scut.h:79` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_scut.h:80` | the base's |
-| 1 | `Unknown_68` | `app/client/ui_scut.h:80` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_scut.h:80` | the base's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `manager` | `app/client/ui_scut.h:81` | the base's |
 | 1 | `Unknown_70` | `app/client/ui_scut.h:81` | untagged neutral name (D10) |
-| 1 | `manager` | `app/client/ui_scut.h:82` | the base's |
-| 1 | `Unknown_74` | `app/client/ui_scut.h:82` | untagged neutral name (D10) |
+| 1 | `manager` | `app/client/ui_scut.h:82` | the base's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `gadget` | `app/client/ui_scut.h:84` | 0x611BD0's |
 | 1 | `Unknown_610B00` | `app/client/ui_scut.h:84` | untagged neutral name (D10) |
 | 1 | `Unknown_610C70` | `app/client/ui_scut.h:85` | untagged neutral name (D10) |
@@ -17439,7 +17071,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_616A10` | `app/client/ui_shard.cpp:187` | untagged neutral name (D10) |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_shard.cpp:190` | untagged neutral name (D10) |
 | 1 | `Unknown_6AAD10` | `app/client/ui_shard.cpp:192` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_shard.cpp:198` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_shard.cpp:206` | untagged neutral name (D10) |
 | 1 | `Unknown_6179D0` | `app/client/ui_shard.cpp:219` | untagged neutral name (D10) |
 | 1 | `Unknown_617270` | `app/client/ui_shard.cpp:223` | untagged neutral name (D10) |
@@ -17476,8 +17107,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_shard.h:14` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/ui_shard.h:24` | as LoginInterface's |
 | 1 | `Unknown_60` | `app/client/ui_shard.h:26` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_shard.h:27` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_shard.h:27` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_shard.h:27` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_616A10` | `app/client/ui_shard.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_616DA0` | `app/client/ui_shard.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_617190` | `app/client/ui_shard.h:31` | untagged neutral name (D10) |
@@ -17592,7 +17222,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_78` | `app/client/ui_ship_cust.cpp:236` | untagged neutral name (D10) |
 | 1 | `Unknown_61DF80` | `app/client/ui_ship_cust.cpp:237` | untagged neutral name (D10) |
 | 1 | `Unknown_61B170` | `app/client/ui_ship_cust.cpp:238` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_ship_cust.cpp:245` | untagged neutral name (D10) |
 | 1 | `Unknown_61BAC0` | `app/client/ui_ship_cust.cpp:252` | untagged neutral name (D10) |
 | 1 | `Unknown_61EF60` | `app/client/ui_ship_cust.cpp:278` | untagged neutral name (D10) |
 | 1 | `Unknown_61D260` | `app/client/ui_ship_cust.cpp:289` | untagged neutral name (D10) |
@@ -17632,7 +17261,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.cpp:819` | untagged neutral name (D10) |
 | 1 | `Unknown_61B130` | `app/client/ui_ship_cust.cpp:826` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:842` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/ui_ship_cust.cpp:844` | untagged neutral name (D10) |
 | 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:865` | untagged neutral name (D10) |
 | 1 | `Unknown_671630` | `app/client/ui_ship_cust.cpp:876` | untagged neutral name (D10) |
 | 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:882` | untagged neutral name (D10) |
@@ -17644,7 +17272,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6603A0` | `app/client/ui_ship_cust.cpp:1136` | untagged neutral name (D10) |
 | 1 | `Unknown_6607D0` | `app/client/ui_ship_cust.cpp:1161` | untagged neutral name (D10) |
 | 1 | `Unknown_5B8850` | `app/client/ui_ship_cust.cpp:1201` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_ship_cust.cpp:1231` | untagged neutral name (D10) |
 | 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.cpp:1289` | untagged neutral name (D10) |
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CC4` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name (D10) |
@@ -17689,8 +17316,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `view, layer` | `app/client/ui_ship_cust.h:50` | as ui_avatar_cust.cpp's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_54` | `app/client/ui_ship_cust.h:52` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_ship_cust.h:53` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_ship_cust.h:54` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_ship_cust.h:54` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_ship_cust.h:54` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.h:55` | untagged neutral name (D10) |
 | 1 | `on` | `app/client/ui_ship_cust.h:56` | neutral |
 | 1 | `Unknown_61AC20` | `app/client/ui_ship_cust.h:56` | untagged neutral name (D10) |
@@ -17786,26 +17412,26 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B89C60` | `app/client/ui_shipcust.cpp:125` | neutral (D10) |
 | 1 | `Unknown_B89C80` | `app/client/ui_shipcust.cpp:126` | neutral (D10) |
 | 1 | `Unknown_B89C8C` | `app/client/ui_shipcust.cpp:127` | neutral (D10) |
-| 1 | `Unknown620D20Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:134` | untagged neutral name (D10) |
-| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:135` | untagged neutral name (D10) |
-| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:136` | untagged neutral name (D10) |
-| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:138` | untagged neutral name (D10) |
-| 1 | `Unknown_621E20` | `app/client/ui_shipcust.cpp:154` | untagged neutral name (D10) |
+| 1 | `Unknown620D20Class` | `app/client/ui_shipcust.cpp:136` | untagged neutral name (D10) |
+| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:137` | untagged neutral name (D10) |
+| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:138` | untagged neutral name (D10) |
+| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:139` | untagged neutral name (D10) |
+| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:140` | untagged neutral name (D10) |
+| 1 | `Unknown_621E20` | `app/client/ui_shipcust.cpp:149` | untagged neutral name (D10) |
 | 1 | `Unknown_6211D0` | `app/client/ui_shipcust.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/ui_shipcust.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown04` | `app/client/ui_shipcust.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown_80EFF0` | `app/client/ui_shipcust.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown160` | `app/client/ui_shipcust.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown_621390` | `app/client/ui_shipcust.cpp:234` | untagged neutral name (D10) |
+| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:234` | untagged neutral name (D10) |
 | 1 | `Unknown_80E8C0` | `app/client/ui_shipcust.cpp:252` | untagged neutral name (D10) |
 | 1 | `Unknown_621500` | `app/client/ui_shipcust.cpp:258` | untagged neutral name (D10) |
 | 1 | `Unknown_80FF20` | `app/client/ui_shipcust.cpp:260` | untagged neutral name (D10) |
 | 1 | `Unknown_621530` | `app/client/ui_shipcust.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_621610` | `app/client/ui_shipcust.cpp:307` | untagged neutral name (D10) |
 | 1 | `Unknown_6216D0` | `app/client/ui_shipcust.cpp:327` | untagged neutral name (D10) |
+| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:486` | untagged neutral name (D10) |
 | 1 | `Unknown164` | `app/client/ui_shipcust.cpp:490` | untagged neutral name (D10) |
 | 1 | `Unknown168` | `app/client/ui_shipcust.cpp:492` | untagged neutral name (D10) |
 | 1 | `Unknown16C` | `app/client/ui_shipcust.cpp:494` | untagged neutral name (D10) |
@@ -17865,7 +17491,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_78` | `app/client/ui_shipcust.cpp:663` | untagged neutral name (D10) |
 | 1 | `Unknown_628420` | `app/client/ui_shipcust.cpp:664` | untagged neutral name (D10) |
 | 1 | `Unknown_624E50` | `app/client/ui_shipcust.cpp:665` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_shipcust.cpp:671` | untagged neutral name (D10) |
 | 1 | `Unknown_6257A0` | `app/client/ui_shipcust.cpp:677` | untagged neutral name (D10) |
 | 1 | `Unknown_67B270` | `app/client/ui_shipcust.cpp:720` | untagged neutral name (D10) |
 | 1 | `Unknown_6277A0` | `app/client/ui_shipcust.cpp:726` | untagged neutral name (D10) |
@@ -17902,7 +17527,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_624DF0` | `app/client/ui_shipcust.cpp:1335` | untagged neutral name (D10) |
 | 1 | `Unknown_624E20` | `app/client/ui_shipcust.cpp:1343` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/ui_shipcust.cpp:1359` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/ui_shipcust.cpp:1363` | untagged neutral name (D10) |
 | 1 | `Unknown_6251F0` | `app/client/ui_shipcust.cpp:1392` | untagged neutral name (D10) |
 | 1 | `Unknown_671630` | `app/client/ui_shipcust.cpp:1399` | untagged neutral name (D10) |
 | 1 | `Unknown_627110` | `app/client/ui_shipcust.cpp:1407` | untagged neutral name (D10) |
@@ -17919,7 +17543,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B08CC4` | `app/client/ui_shipcust.cpp:1841` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CB8` | `app/client/ui_shipcust.cpp:1841` | untagged neutral name (D10) |
 | 1 | `Unknown78` | `app/client/ui_shipcust.cpp:1842` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_shipcust.cpp:1864` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/ui_shipcust.cpp:1875` | untagged neutral name (D10) |
 | 1 | `Unknown3C` | `app/client/ui_shipcust.cpp:1877` | untagged neutral name (D10) |
 | 1 | `Unknown_627160` | `app/client/ui_shipcust.cpp:1883` | untagged neutral name (D10) |
@@ -17931,107 +17554,105 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_shipcust.h:15` | untagged neutral name (D10) |
 | 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown620D20Class` | `app/client/ui_shipcust.h:27` | neutral (D10) |
-| 1 | `desc, environmentmapmanager, decalmaterialmanager` | `app/client/ui_shipcust.h:30` | neutral |
-| 1 | `Unknown_6211D0` | `app/client/ui_shipcust.h:34` | untagged neutral name (D10) |
-| 1 | `Unknown_621390` | `app/client/ui_shipcust.h:35` | untagged neutral name (D10) |
-| 1 | `Unknown_621500` | `app/client/ui_shipcust.h:36` | untagged neutral name (D10) |
+| 1 | `Unknown_6211D0` | `app/client/ui_shipcust.h:33` | untagged neutral name (D10) |
+| 1 | `Unknown_621390` | `app/client/ui_shipcust.h:34` | untagged neutral name (D10) |
+| 1 | `Unknown_621500` | `app/client/ui_shipcust.h:35` | untagged neutral name (D10) |
+| 1 | `all` | `app/client/ui_shipcust.h:36` | neutral |
+| 1 | `Unknown_621530` | `app/client/ui_shipcust.h:36` | untagged neutral name (D10) |
 | 1 | `all` | `app/client/ui_shipcust.h:37` | neutral |
-| 1 | `Unknown_621530` | `app/client/ui_shipcust.h:37` | untagged neutral name (D10) |
+| 1 | `Unknown_621610` | `app/client/ui_shipcust.h:37` | untagged neutral name (D10) |
 | 1 | `all` | `app/client/ui_shipcust.h:38` | neutral |
-| 1 | `Unknown_621610` | `app/client/ui_shipcust.h:38` | untagged neutral name (D10) |
-| 1 | `all` | `app/client/ui_shipcust.h:39` | neutral |
-| 1 | `Unknown_6216D0` | `app/client/ui_shipcust.h:39` | untagged neutral name (D10) |
-| 1 | `all` | `app/client/ui_shipcust.h:40` | as 0x6211D0's / 0x621390's |
-| 1 | `Unknown_621790` | `app/client/ui_shipcust.h:40` | untagged neutral name (D10) |
-| 1 | `Unknown_621E20` | `app/client/ui_shipcust.h:41` | untagged neutral name (D10) |
-| 1 | `Desc` | `app/client/ui_shipcust.h:43` | neutral (D10) |
-| 1 | `Unknown160` | `app/client/ui_shipcust.h:44` | neutral (D10) |
-| 1 | `Unknown164` | `app/client/ui_shipcust.h:45` | untagged neutral name (D10) |
-| 1 | `Unknown168` | `app/client/ui_shipcust.h:46` | untagged neutral name (D10) |
-| 1 | `Unknown16C` | `app/client/ui_shipcust.h:47` | untagged neutral name (D10) |
-| 1 | `Unknown170` | `app/client/ui_shipcust.h:48` | untagged neutral name (D10) |
-| 1 | `Unknown174` | `app/client/ui_shipcust.h:49` | untagged neutral name (D10) |
-| 1 | `Unknown178` | `app/client/ui_shipcust.h:50` | untagged neutral name (D10) |
-| 1 | `Unknown17C` | `app/client/ui_shipcust.h:51` | untagged neutral name (D10) |
-| 1 | `Unknown180` | `app/client/ui_shipcust.h:52` | untagged neutral name (D10) |
-| 1 | `ShipCustGadgetStruct` | `app/client/ui_shipcust.h:56` | neutral (D10) |
-| 1 | `Gadget` | `app/client/ui_shipcust.h:58` | neutral (D10) |
-| 1 | `Id` | `app/client/ui_shipcust.h:59` | what it holds |
-| 1 | `Name` | `app/client/ui_shipcust.h:60` | what it holds |
-| 1 | `Style` | `app/client/ui_shipcust.h:61` | what it holds |
-| 1 | `Key` | `app/client/ui_shipcust.h:62` | what it holds |
-| 1 | `Group` | `app/client/ui_shipcust.h:63` | what it holds |
-| 1 | `Selected` | `app/client/ui_shipcust.h:64` | what it holds |
-| 1 | `view, layer, unknown, unknown2` | `app/client/ui_shipcust.h:76` | as charview.cpp's |
-| 1 | `Unknown_60` | `app/client/ui_shipcust.h:78` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_shipcust.h:79` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_shipcust.h:79` | untagged neutral name (D10) |
-| 1 | `arg` | `app/client/ui_shipcust.h:80` | InterfaceClass's |
-| 1 | `Unknown_78` | `app/client/ui_shipcust.h:80` | untagged neutral name (D10) |
-| 1 | `Unknown_624270` | `app/client/ui_shipcust.h:82` | untagged neutral name (D10) |
-| 1 | `on` | `app/client/ui_shipcust.h:83` | neutral |
-| 1 | `Unknown_6249D0` | `app/client/ui_shipcust.h:83` | untagged neutral name (D10) |
-| 1 | `style, on` | `app/client/ui_shipcust.h:84` | neutral |
-| 1 | `Unknown_624AE0` | `app/client/ui_shipcust.h:84` | untagged neutral name (D10) |
-| 1 | `all` | `app/client/ui_shipcust.h:85` | what it does with them |
-| 1 | `Unknown_624B50` | `app/client/ui_shipcust.h:85` | untagged neutral name (D10) |
-| 1 | `Unknown_624D00` | `app/client/ui_shipcust.h:86` | untagged neutral name (D10) |
-| 1 | `Unknown_624D70` | `app/client/ui_shipcust.h:87` | untagged neutral name (D10) |
-| 1 | `Unknown_624DF0` | `app/client/ui_shipcust.h:88` | untagged neutral name (D10) |
-| 1 | `Unknown_624E20` | `app/client/ui_shipcust.h:89` | untagged neutral name (D10) |
-| 1 | `Unknown_624E50` | `app/client/ui_shipcust.h:90` | untagged neutral name (D10) |
-| 1 | `uv` | `app/client/ui_shipcust.h:91` | neutral |
-| 1 | `Unknown_6251F0` | `app/client/ui_shipcust.h:91` | untagged neutral name (D10) |
-| 1 | `Unknown_625260` | `app/client/ui_shipcust.h:92` | untagged neutral name (D10) |
-| 1 | `Unknown_625440` | `app/client/ui_shipcust.h:93` | untagged neutral name (D10) |
-| 1 | `on` | `app/client/ui_shipcust.h:94` | neutral |
-| 1 | `Unknown_625760` | `app/client/ui_shipcust.h:94` | untagged neutral name (D10) |
-| 1 | `id` | `app/client/ui_shipcust.h:95` | neutral |
-| 1 | `Unknown_6257A0` | `app/client/ui_shipcust.h:95` | untagged neutral name (D10) |
+| 1 | `Unknown_6216D0` | `app/client/ui_shipcust.h:38` | untagged neutral name (D10) |
+| 1 | `all` | `app/client/ui_shipcust.h:39` | as 0x6211D0's / 0x621390's |
+| 1 | `Unknown_621790` | `app/client/ui_shipcust.h:39` | untagged neutral name (D10) |
+| 1 | `Unknown_621E20` | `app/client/ui_shipcust.h:40` | untagged neutral name (D10) |
+| 1 | `Desc` | `app/client/ui_shipcust.h:42` | neutral (D10) |
+| 1 | `Unknown160` | `app/client/ui_shipcust.h:43` | neutral (D10) |
+| 1 | `Unknown164` | `app/client/ui_shipcust.h:44` | untagged neutral name (D10) |
+| 1 | `Unknown168` | `app/client/ui_shipcust.h:45` | untagged neutral name (D10) |
+| 1 | `Unknown16C` | `app/client/ui_shipcust.h:46` | untagged neutral name (D10) |
+| 1 | `Unknown170` | `app/client/ui_shipcust.h:47` | untagged neutral name (D10) |
+| 1 | `Unknown174` | `app/client/ui_shipcust.h:48` | untagged neutral name (D10) |
+| 1 | `Unknown178` | `app/client/ui_shipcust.h:49` | untagged neutral name (D10) |
+| 1 | `Unknown17C` | `app/client/ui_shipcust.h:50` | untagged neutral name (D10) |
+| 1 | `Unknown180` | `app/client/ui_shipcust.h:51` | untagged neutral name (D10) |
+| 1 | `ShipCustGadgetStruct` | `app/client/ui_shipcust.h:55` | neutral (D10) |
+| 1 | `Gadget` | `app/client/ui_shipcust.h:57` | neutral (D10) |
+| 1 | `Id` | `app/client/ui_shipcust.h:58` | what it holds |
+| 1 | `Name` | `app/client/ui_shipcust.h:59` | what it holds |
+| 1 | `Style` | `app/client/ui_shipcust.h:60` | what it holds |
+| 1 | `Key` | `app/client/ui_shipcust.h:61` | what it holds |
+| 1 | `Group` | `app/client/ui_shipcust.h:62` | what it holds |
+| 1 | `Selected` | `app/client/ui_shipcust.h:63` | what it holds |
+| 1 | `view, layer, unknown, unknown2` | `app/client/ui_shipcust.h:75` | as charview.cpp's |
+| 1 | `Unknown_60` | `app/client/ui_shipcust.h:77` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_shipcust.h:78` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
+| 1 | `arg` | `app/client/ui_shipcust.h:79` | InterfaceClass's |
+| 1 | `Unknown_78` | `app/client/ui_shipcust.h:79` | untagged neutral name (D10) |
+| 1 | `Unknown_624270` | `app/client/ui_shipcust.h:81` | untagged neutral name (D10) |
+| 1 | `on` | `app/client/ui_shipcust.h:82` | neutral |
+| 1 | `Unknown_6249D0` | `app/client/ui_shipcust.h:82` | untagged neutral name (D10) |
+| 1 | `style, on` | `app/client/ui_shipcust.h:83` | neutral |
+| 1 | `Unknown_624AE0` | `app/client/ui_shipcust.h:83` | untagged neutral name (D10) |
+| 1 | `all` | `app/client/ui_shipcust.h:84` | what it does with them |
+| 1 | `Unknown_624B50` | `app/client/ui_shipcust.h:84` | untagged neutral name (D10) |
+| 1 | `Unknown_624D00` | `app/client/ui_shipcust.h:85` | untagged neutral name (D10) |
+| 1 | `Unknown_624D70` | `app/client/ui_shipcust.h:86` | untagged neutral name (D10) |
+| 1 | `Unknown_624DF0` | `app/client/ui_shipcust.h:87` | untagged neutral name (D10) |
+| 1 | `Unknown_624E20` | `app/client/ui_shipcust.h:88` | untagged neutral name (D10) |
+| 1 | `Unknown_624E50` | `app/client/ui_shipcust.h:89` | untagged neutral name (D10) |
+| 1 | `uv` | `app/client/ui_shipcust.h:90` | neutral |
+| 1 | `Unknown_6251F0` | `app/client/ui_shipcust.h:90` | untagged neutral name (D10) |
+| 1 | `Unknown_625260` | `app/client/ui_shipcust.h:91` | untagged neutral name (D10) |
+| 1 | `Unknown_625440` | `app/client/ui_shipcust.h:92` | untagged neutral name (D10) |
+| 1 | `on` | `app/client/ui_shipcust.h:93` | neutral |
+| 1 | `Unknown_625760` | `app/client/ui_shipcust.h:93` | untagged neutral name (D10) |
+| 1 | `id` | `app/client/ui_shipcust.h:94` | neutral |
+| 1 | `Unknown_6257A0` | `app/client/ui_shipcust.h:94` | untagged neutral name (D10) |
+| 1 | `group` | `app/client/ui_shipcust.h:95` | neutral |
+| 1 | `Unknown_625930` | `app/client/ui_shipcust.h:95` | untagged neutral name (D10) |
 | 1 | `group` | `app/client/ui_shipcust.h:96` | neutral |
-| 1 | `Unknown_625930` | `app/client/ui_shipcust.h:96` | untagged neutral name (D10) |
-| 1 | `group` | `app/client/ui_shipcust.h:97` | neutral |
-| 1 | `Unknown_6259C0` | `app/client/ui_shipcust.h:97` | untagged neutral name (D10) |
-| 1 | `page` | `app/client/ui_shipcust.h:98` | neutral |
-| 1 | `Unknown_625A60` | `app/client/ui_shipcust.h:98` | untagged neutral name (D10) |
-| 1 | `Unknown_627110` | `app/client/ui_shipcust.h:99` | untagged neutral name (D10) |
-| 1 | `Unknown_627160` | `app/client/ui_shipcust.h:100` | untagged neutral name (D10) |
-| 1 | `Unknown_6271A0` | `app/client/ui_shipcust.h:101` | untagged neutral name (D10) |
-| 1 | `Unknown_6271D0` | `app/client/ui_shipcust.h:102` | untagged neutral name (D10) |
-| 1 | `Unknown_627200` | `app/client/ui_shipcust.h:103` | untagged neutral name (D10) |
-| 1 | `color` | `app/client/ui_shipcust.h:104` | neutral |
-| 1 | `Unknown_627730` | `app/client/ui_shipcust.h:104` | untagged neutral name (D10) |
-| 1 | `Unknown_6277A0` | `app/client/ui_shipcust.h:105` | untagged neutral name (D10) |
-| 1 | `Unknown_627FA0` | `app/client/ui_shipcust.h:106` | untagged neutral name (D10) |
-| 1 | `Unknown_6280E0` | `app/client/ui_shipcust.h:107` | untagged neutral name (D10) |
-| 1 | `Unknown_628420` | `app/client/ui_shipcust.h:108` | untagged neutral name (D10) |
-| 1 | `Unknown_628900` | `app/client/ui_shipcust.h:109` | untagged neutral name (D10) |
-| 1 | `CharacterView` | `app/client/ui_shipcust.h:111` | as ui_class.h's |
-| 1 | `LoginTask` | `app/client/ui_shipcust.h:112` | as ui_class.h's |
-| 1 | `Unknown210` | `app/client/ui_shipcust.h:113` | untagged neutral name (D10) |
-| 1 | `Unknown211` | `app/client/ui_shipcust.h:114` | untagged neutral name (D10) |
-| 1 | `Unknown212` | `app/client/ui_shipcust.h:115` | untagged neutral name (D10) |
-| 1 | `Unknown213` | `app/client/ui_shipcust.h:116` | untagged neutral name (D10) |
-| 1 | `Unknown214` | `app/client/ui_shipcust.h:117` | untagged neutral name (D10) |
-| 1 | `Unknown215` | `app/client/ui_shipcust.h:118` | untagged neutral name (D10) |
-| 1 | `Unknown218` | `app/client/ui_shipcust.h:119` | untagged neutral name (D10) |
-| 1 | `Unknown21C` | `app/client/ui_shipcust.h:120` | untagged neutral name (D10) |
-| 1 | `Unknown220` | `app/client/ui_shipcust.h:121` | untagged neutral name (D10) |
-| 1 | `Unknown224` | `app/client/ui_shipcust.h:121` | untagged neutral name (D10) |
-| 1 | `Unknown228` | `app/client/ui_shipcust.h:121` | untagged neutral name (D10) |
-| 1 | `Unknown22C` | `app/client/ui_shipcust.h:122` | untagged neutral name (D10) |
-| 1 | `Layer` | `app/client/ui_shipcust.h:123` | as ui_login.cpp's |
-| 1 | `Page` | `app/client/ui_shipcust.h:124` | what it holds |
-| 1 | `std:` | `app/client/ui_shipcust.h:125` | what it holds |
-| 1 | `Unknown248` | `app/client/ui_shipcust.h:126` | untagged neutral name (D10) |
-| 1 | `Unknown24C` | `app/client/ui_shipcust.h:127` | untagged neutral name (D10) |
-| 1 | `NameGadget` | `app/client/ui_shipcust.h:129` | as ui_login.cpp's |
-| 1 | `Unknown258` | `app/client/ui_shipcust.h:130` | untagged neutral name (D10) |
-| 1 | `Unknown25C` | `app/client/ui_shipcust.h:131` | untagged neutral name (D10) |
-| 1 | `Unknown260` | `app/client/ui_shipcust.h:132` | untagged neutral name (D10) |
-| 1 | `Unknown264` | `app/client/ui_shipcust.h:133` | untagged neutral name (D10) |
-| 1 | `Unknown268` | `app/client/ui_shipcust.h:134` | untagged neutral name (D10) |
-| 1 | `Unknown622180InterfaceClass` | `app/client/ui_shipcust.h:137` | transition alias (charview.cpp) |
+| 1 | `Unknown_6259C0` | `app/client/ui_shipcust.h:96` | untagged neutral name (D10) |
+| 1 | `page` | `app/client/ui_shipcust.h:97` | neutral |
+| 1 | `Unknown_625A60` | `app/client/ui_shipcust.h:97` | untagged neutral name (D10) |
+| 1 | `Unknown_627110` | `app/client/ui_shipcust.h:98` | untagged neutral name (D10) |
+| 1 | `Unknown_627160` | `app/client/ui_shipcust.h:99` | untagged neutral name (D10) |
+| 1 | `Unknown_6271A0` | `app/client/ui_shipcust.h:100` | untagged neutral name (D10) |
+| 1 | `Unknown_6271D0` | `app/client/ui_shipcust.h:101` | untagged neutral name (D10) |
+| 1 | `Unknown_627200` | `app/client/ui_shipcust.h:102` | untagged neutral name (D10) |
+| 1 | `color` | `app/client/ui_shipcust.h:103` | neutral |
+| 1 | `Unknown_627730` | `app/client/ui_shipcust.h:103` | untagged neutral name (D10) |
+| 1 | `Unknown_6277A0` | `app/client/ui_shipcust.h:104` | untagged neutral name (D10) |
+| 1 | `Unknown_627FA0` | `app/client/ui_shipcust.h:105` | untagged neutral name (D10) |
+| 1 | `Unknown_6280E0` | `app/client/ui_shipcust.h:106` | untagged neutral name (D10) |
+| 1 | `Unknown_628420` | `app/client/ui_shipcust.h:107` | untagged neutral name (D10) |
+| 1 | `Unknown_628900` | `app/client/ui_shipcust.h:108` | untagged neutral name (D10) |
+| 1 | `CharacterView` | `app/client/ui_shipcust.h:110` | as ui_class.h's |
+| 1 | `LoginTask` | `app/client/ui_shipcust.h:111` | as ui_class.h's |
+| 1 | `Unknown210` | `app/client/ui_shipcust.h:112` | untagged neutral name (D10) |
+| 1 | `Unknown211` | `app/client/ui_shipcust.h:113` | untagged neutral name (D10) |
+| 1 | `Unknown212` | `app/client/ui_shipcust.h:114` | untagged neutral name (D10) |
+| 1 | `Unknown213` | `app/client/ui_shipcust.h:115` | untagged neutral name (D10) |
+| 1 | `Unknown214` | `app/client/ui_shipcust.h:116` | untagged neutral name (D10) |
+| 1 | `Unknown215` | `app/client/ui_shipcust.h:117` | untagged neutral name (D10) |
+| 1 | `Unknown218` | `app/client/ui_shipcust.h:118` | untagged neutral name (D10) |
+| 1 | `Unknown21C` | `app/client/ui_shipcust.h:119` | untagged neutral name (D10) |
+| 1 | `Unknown220` | `app/client/ui_shipcust.h:120` | untagged neutral name (D10) |
+| 1 | `Unknown224` | `app/client/ui_shipcust.h:120` | untagged neutral name (D10) |
+| 1 | `Unknown228` | `app/client/ui_shipcust.h:120` | untagged neutral name (D10) |
+| 1 | `Unknown22C` | `app/client/ui_shipcust.h:121` | untagged neutral name (D10) |
+| 1 | `Layer` | `app/client/ui_shipcust.h:122` | as ui_login.cpp's |
+| 1 | `Page` | `app/client/ui_shipcust.h:123` | what it holds |
+| 1 | `std:` | `app/client/ui_shipcust.h:124` | what it holds |
+| 1 | `Unknown248` | `app/client/ui_shipcust.h:125` | untagged neutral name (D10) |
+| 1 | `Unknown24C` | `app/client/ui_shipcust.h:126` | untagged neutral name (D10) |
+| 1 | `NameGadget` | `app/client/ui_shipcust.h:128` | as ui_login.cpp's |
+| 1 | `Unknown258` | `app/client/ui_shipcust.h:129` | untagged neutral name (D10) |
+| 1 | `Unknown25C` | `app/client/ui_shipcust.h:130` | untagged neutral name (D10) |
+| 1 | `Unknown260` | `app/client/ui_shipcust.h:131` | untagged neutral name (D10) |
+| 1 | `Unknown264` | `app/client/ui_shipcust.h:132` | untagged neutral name (D10) |
+| 1 | `Unknown268` | `app/client/ui_shipcust.h:133` | untagged neutral name (D10) |
+| 1 | `Unknown622180InterfaceClass` | `app/client/ui_shipcust.h:136` | transition alias (charview.cpp) |
 | 1 | `Unknown0` | `app/client/ui_sinfo.cpp:11` | untagged neutral name (D10) |
 | 1 | `ui_sinfo.h` | `app/client/ui_sinfo.h:4` | provisional header name for ui_sinfo.cpp |
 | 1 | `Unknown0` | `app/client/ui_sinfo.h:19` | neutral (D10) |
@@ -18063,8 +17684,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_815690` | `app/client/ui_skill_info.cpp:124` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/ui_skill_info.cpp:124` | untagged neutral name (D10) |
 | 1 | `UnknownBC` | `app/client/ui_skill_info.cpp:127` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ui_skill_info.cpp:134` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_skill_info.cpp:153` | untagged neutral name (D10) |
 | 1 | `bone, size, box` | `app/client/ui_skill_info.cpp:156` | neutral |
 | 1 | `mesh` | `app/client/ui_skill_info.cpp:162` | SlotDataRenderClass's |
 | 1 | `Unknown_58A580` | `app/client/ui_skill_info.cpp:166` | untagged neutral name (D10) |
@@ -18073,7 +17692,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D01C0` | `app/client/ui_skill_info.cpp:193` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_skill_info.cpp:199` | untagged neutral name (D10) |
 | 1 | `Unknown_62CA20` | `app/client/ui_skill_info.cpp:201` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_skill_info.cpp:207` | untagged neutral name (D10) |
 | 1 | `index` | `app/client/ui_skill_info.cpp:210` | neutral |
 | 1 | `Unknown_6A72E0` | `app/client/ui_skill_info.cpp:212` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_skill_info.cpp:220` | untagged neutral name (D10) |
@@ -18085,13 +17703,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_58ADA0` | `app/client/ui_skill_info.cpp:262` | untagged neutral name (D10) |
 | 1 | `ui_skill_info.h` | `app/client/ui_skill_info.h:5` | provisional header name for ui_skill_info.cpp |
 | 1 | `client, skill` | `app/client/ui_skill_info.h:20` | what 0x630280 passes |
-| 1 | `Unknown_58` | `app/client/ui_skill_info.h:22` | neutral (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_skill_info.h:23` | neutral (D10) |
 | 1 | `Unknown_60` | `app/client/ui_skill_info.h:24` | neutral (D10) |
-| 1 | `key` | `app/client/ui_skill_info.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_skill_info.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_skill_info.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_8C` | `app/client/ui_skill_info.h:26` | neutral (D10) |
-| 1 | `Unknown_90` | `app/client/ui_skill_info.h:27` | neutral (D10) |
 | 1 | `Unknown_94` | `app/client/ui_skill_info.h:28` | neutral (D10) |
 | 1 | `Unknown_62C9E0` | `app/client/ui_skill_info.h:30` | neutral (D10) |
 | 1 | `gadget` | `app/client/ui_skill_info.h:31` | what 0x62D540 passes |
@@ -18130,14 +17745,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_4C` | `app/client/ui_skills.cpp:56` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_skills.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_skills.cpp:57` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_skills.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_skills.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_skills.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_skills.cpp:58` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_skills.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/ui_skills.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_skills.cpp:59` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_skills.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_78` | `app/client/ui_skills.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_skills.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_80` | `app/client/ui_skills.cpp:60` | untagged neutral name (D10) |
@@ -18223,14 +17835,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_4C` | `app/client/ui_slot_data.cpp:48` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_slot_data.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_slot_data.cpp:49` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_slot_data.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_slot_data.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_slot_data.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_slot_data.cpp:50` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_slot_data.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/ui_slot_data.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_slot_data.cpp:51` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_slot_data.cpp:51` | untagged neutral name (D10) |
 | 1 | `Unknown_78` | `app/client/ui_slot_data.cpp:51` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/ui_slot_data.cpp:52` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_slot_data.cpp:52` | untagged neutral name (D10) |
@@ -18284,11 +17893,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6A7990` | `app/client/ui_slot_data.cpp:515` | untagged neutral name (D10) |
 | 1 | `Unknown_B4` | `app/client/ui_slot_data.cpp:562` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_slot_data.cpp:568` | untagged neutral name (D10) |
-| 1 | `Unknown_AC` | `app/client/ui_slot_data.cpp:569` | untagged neutral name (D10) |
 | 1 | `Unknown_A4` | `app/client/ui_slot_data.cpp:578` | untagged neutral name (D10) |
 | 1 | `Unknown_6A7A00` | `app/client/ui_slot_data.cpp:587` | untagged neutral name (D10) |
 | 1 | `Unknown_62EDC0` | `app/client/ui_slot_data.cpp:594` | untagged neutral name (D10) |
 | 1 | `Unknown_BC` | `app/client/ui_slot_data.cpp:661` | untagged neutral name (D10) |
+| 1 | `Unknown_AC` | `app/client/ui_slot_data.cpp:699` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/ui_slot_data.cpp:713` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_slot_data.cpp:714` | untagged neutral name (D10) |
 | 1 | `Unknown_C4` | `app/client/ui_slot_data.cpp:755` | untagged neutral name (D10) |
@@ -18303,12 +17912,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client` | `app/client/ui_slot_data.h:32` | neutral |
 | 1 | `view, unknown` | `app/client/ui_slot_data.h:33` | InterfaceClass's |
 | 1 | `Unknown_54` | `app/client/ui_slot_data.h:35` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_slot_data.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_slot_data.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_slot_data.h:38` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_slot_data.h:39` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_slot_data.h:40` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_slot_data.h:40` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_slot_data.h:40` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_slot_data.h:41` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_slot_data.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_88` | `app/client/ui_slot_data.h:42` | untagged neutral name (D10) |
@@ -18366,7 +17973,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown84_04` | `app/client/ui_slot_info.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/ui_slot_info.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_slot_info.cpp:84` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_slot_info.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_630070` | `app/client/ui_slot_info.cpp:136` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_slot_info.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown_94` | `app/client/ui_slot_info.cpp:148` | untagged neutral name (D10) |
@@ -18376,11 +17982,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_14` | `app/client/ui_slot_info.cpp:248` | untagged neutral name (D10) |
 | 1 | `ui_slot_info.h` | `app/client/ui_slot_info.h:4` | provisional header name for ui_slot_info.cpp |
 | 1 | `client, name` | `app/client/ui_slot_info.h:23` | the base's |
-| 1 | `Unknown_58` | `app/client/ui_slot_info.h:25` | neutral (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_slot_info.h:26` | neutral (D10) |
 | 1 | `Unknown_88` | `app/client/ui_slot_info.h:27` | neutral (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_slot_info.h:28` | neutral (D10) |
-| 1 | `Unknown_90` | `app/client/ui_slot_info.h:29` | neutral (D10) |
 | 1 | `Unknown_94` | `app/client/ui_slot_info.h:30` | neutral (D10) |
 | 1 | `view, slot, a, b` | `app/client/ui_slot_info.h:32` | what 0x62E8B0 passes |
 | 1 | `Unknown_630070` | `app/client/ui_slot_info.h:32` | untagged neutral name (D10) |
@@ -18683,7 +18287,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_63C590` | `app/client/ui_starbase.cpp:1270` | untagged neutral name (D10) |
 | 1 | `Unknown_69F850` | `app/client/ui_starbase.cpp:1292` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_starbase.cpp:1304` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_starbase.cpp:1328` | untagged neutral name (D10) |
 | 1 | `Unknown_6E6E30` | `app/client/ui_starbase.cpp:1359` | untagged neutral name (D10) |
 | 1 | `Unknown_6A2100` | `app/client/ui_starbase.cpp:1366` | untagged neutral name (D10) |
 | 1 | `Unknown_69F480` | `app/client/ui_starbase.cpp:1368` | untagged neutral name (D10) |
@@ -18705,7 +18308,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_63FCB0` | `app/client/ui_starbase.cpp:1461` | untagged neutral name (D10) |
 | 1 | `UnknownB4` | `app/client/ui_starbase.cpp:1465` | untagged neutral name (D10) |
 | 1 | `Unknown_5473B0` | `app/client/ui_starbase.cpp:1466` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_starbase.cpp:1475` | untagged neutral name (D10) |
 | 1 | `Unknown_69CCD0` | `app/client/ui_starbase.cpp:1477` | untagged neutral name (D10) |
 | 1 | `Unknown_63B630` | `app/client/ui_starbase.cpp:1481` | untagged neutral name (D10) |
 | 1 | `Unknown_69E6E0` | `app/client/ui_starbase.cpp:1513` | untagged neutral name (D10) |
@@ -18720,7 +18322,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown310` | `app/client/ui_starbase.cpp:1567` | untagged neutral name (D10) |
 | 1 | `Unknown30C` | `app/client/ui_starbase.cpp:1568` | untagged neutral name (D10) |
 | 1 | `Unknown_Show_Ship` | `app/client/ui_starbase.cpp:1618` | neutral (D10) |
-| 1 | `Unknown_58` | `app/client/ui_starbase.cpp:1622` | untagged neutral name (D10) |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:1628` | untagged neutral name (D10) |
 | 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:1629` | untagged neutral name (D10) |
 | 1 | `Unknown58` | `app/client/ui_starbase.cpp:1638` | untagged neutral name (D10) |
@@ -18874,11 +18475,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown09` | `app/client/ui_starbase_light.cpp:162` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_starbase_light.cpp:172` | the base's |
 | 1 | `Unknown_54` | `app/client/ui_starbase_light.cpp:174` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_starbase_light.cpp:175` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_starbase_light.cpp:176` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_starbase_light.cpp:177` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_starbase_light.cpp:178` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_starbase_light.cpp:178` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_starbase_light.cpp:178` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_646940` | `app/client/ui_starbase_light.cpp:179` | untagged neutral name (D10) |
 | 1 | `Unknown_646A00` | `app/client/ui_starbase_light.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown_646E00` | `app/client/ui_starbase_light.cpp:181` | untagged neutral name (D10) |
@@ -18916,7 +18515,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/ui_starbase_light.cpp:258` | untagged neutral name (D10) |
 | 1 | `Unknown_66E460` | `app/client/ui_starbase_light.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/ui_starbase_light.cpp:268` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_starbase_light.cpp:269` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_starbase_light.cpp:282` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/ui_starbase_light.cpp:286` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_starbase_light.cpp:287` | untagged neutral name (D10) |
@@ -18940,7 +18538,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D2700` | `app/client/ui_starbase_light.cpp:451` | untagged neutral name (D10) |
 | 1 | `Unknown_640EF0` | `app/client/ui_starbase_light.cpp:470` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/ui_starbase_light.cpp:472` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/ui_starbase_light.cpp:523` | untagged neutral name (D10) |
 | 1 | `Unknown_640E90` | `app/client/ui_starbase_light.cpp:552` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67C4` | `app/client/ui_starmap.cpp:30` | neutral (D10) |
 | 1 | `Unknown_BE5F34` | `app/client/ui_starmap.cpp:31` | untagged neutral name (D10) |
@@ -18988,12 +18585,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownA8` | `app/client/ui_starmap.cpp:262` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_starmap.cpp:278` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/ui_starmap.cpp:302` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_starmap.cpp:309` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_starmap.cpp:319` | untagged neutral name (D10) |
 | 1 | `Unknown_7C8E50` | `app/client/ui_starmap.cpp:336` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_starmap.cpp:340` | untagged neutral name (D10) |
 | 1 | `Unknown_7C94C0` | `app/client/ui_starmap.cpp:345` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_starmap.cpp:351` | untagged neutral name (D10) |
 | 1 | `Unknown_7C8C20` | `app/client/ui_starmap.cpp:358` | untagged neutral name (D10) |
 | 1 | `Unknown_7C8BA0` | `app/client/ui_starmap.cpp:358` | untagged neutral name (D10) |
 | 1 | `Unknown_695A00` | `app/client/ui_starmap.cpp:365` | untagged neutral name (D10) |
@@ -19011,12 +18605,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7C0EE0` | `app/client/ui_starmap.cpp:745` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_starmap.h:35` | neutral |
 | 1 | `Unknown_54` | `app/client/ui_starmap.h:37` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_starmap.h:38` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_starmap.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_starmap.h:40` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_starmap.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_70` | `app/client/ui_starmap.h:42` | untagged neutral name (D10) |
-| 1 | `Unknown_74` | `app/client/ui_starmap.h:43` | untagged neutral name (D10) |
 | 1 | `mode` | `app/client/ui_starmap.h:48` | neutral |
 | 1 | `Unknown_7C8BA0` | `app/client/ui_starmap.h:48` | untagged neutral name (D10) |
 | 1 | `mode` | `app/client/ui_starmap.h:49` | neutral |
@@ -19037,16 +18628,16 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown64` | `app/client/ui_string_list.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_string_list.cpp:67` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_string_list.cpp:108` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_string_list.cpp:139` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_string_list.cpp:149` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_string_list.cpp:157` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_string_list.cpp:163` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_string_list.cpp:167` | untagged neutral name (D10) |
 | 1 | `Unknown0B0` | `app/client/ui_string_list.cpp:250` | untagged neutral name (D10) |
 | 1 | `Unknown_675CF0` | `app/client/ui_string_list.cpp:251` | untagged neutral name (D10) |
 | 1 | `Unknown0AC` | `app/client/ui_string_list.cpp:251` | untagged neutral name (D10) |
 | 1 | `Unknown0B4` | `app/client/ui_string_list.cpp:251` | untagged neutral name (D10) |
 | 1 | `Unknown_649090` | `app/client/ui_string_list.cpp:268` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_string_list.cpp:284` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_string_list.cpp:287` | untagged neutral name (D10) |
 | 1 | `ui_string_list.h` | `app/client/ui_string_list.h:14` | provisional header name for ui_string_list.cpp |
 | 1 | `UIStringListItemStruct` | `app/client/ui_string_list.h:27` | neutral (D10) |
 | 1 | `Id` | `app/client/ui_string_list.h:30` | neutral |
@@ -19055,10 +18646,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Text` | `app/client/ui_string_list.h:38` | neutral |
 | 1 | `mesh, view, layer, format, owns_strings, unknown` | `app/client/ui_string_list.h:45` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_string_list.h:47` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_string_list.h:48` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_string_list.h:49` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_string_list.h:50` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_string_list.h:51` | untagged neutral name (D10) |
 | 1 | `Add` | `app/client/ui_string_list.h:52` | what it does |
 | 1 | `Refresh` | `app/client/ui_string_list.h:53` | what it does |
 | 1 | `Clear` | `app/client/ui_string_list.h:54` | what it does |
@@ -19101,8 +18690,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_stringentry.cpp:65` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CAC` | `app/client/ui_stringentry.cpp:65` | untagged neutral name (D10) |
 | 1 | `back` | `app/client/ui_stringentry.cpp:73` | neutral (D10) |
-| 1 | `Unknown_10` | `app/client/ui_stringentry.cpp:75` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_stringentry.cpp:79` | untagged neutral name (D10) |
 | 1 | `sort` | `app/client/ui_stringentry.cpp:82` | neutral (D10) |
 | 1 | `Unknown_40` | `app/client/ui_stringentry.cpp:85` | untagged neutral name (D10) |
 | 1 | `Unknown_74` | `app/client/ui_stringentry.cpp:88` | untagged neutral name (D10) |
@@ -19110,7 +18697,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/ui_stringentry.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_stringentry.cpp:113` | untagged neutral name (D10) |
 | 1 | `Unknown_6AAD10` | `app/client/ui_stringentry.cpp:116` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_stringentry.cpp:125` | untagged neutral name (D10) |
 | 1 | `Unknown_64A220` | `app/client/ui_stringentry.cpp:150` | untagged neutral name (D10) |
 | 1 | `Unknown_64A240` | `app/client/ui_stringentry.cpp:156` | untagged neutral name (D10) |
 | 1 | `Unknown_64A270` | `app/client/ui_stringentry.cpp:165` | untagged neutral name (D10) |
@@ -19120,11 +18706,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_stringentry.h:10` | untagged neutral name (D10) |
 | 1 | `client, a, b` | `app/client/ui_stringentry.h:13` | what the set-up passes |
 | 1 | `Unknown_54` | `app/client/ui_stringentry.h:15` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_stringentry.h:16` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_stringentry.h:17` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_stringentry.h:18` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_stringentry.h:19` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_stringentry.h:19` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_stringentry.h:19` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_64A220` | `app/client/ui_stringentry.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_64A240` | `app/client/ui_stringentry.h:21` | untagged neutral name (D10) |
 | 1 | `text` | `app/client/ui_stringentry.h:22` | neutral |
@@ -19155,25 +18739,22 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_687150` | `app/client/ui_symbolchat.cpp:129` | untagged neutral name (D10) |
 | 1 | `Unknown_64A9B0` | `app/client/ui_symbolchat.cpp:148` | untagged neutral name (D10) |
 | 1 | `Unknown51C800Class` | `app/client/ui_symbolchat.cpp:172` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_symbolchat.cpp:204` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/ui_symbolchat.cpp:215` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_symbolchat.cpp:232` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_symbolchat.cpp:243` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_symbolchat.cpp:251` | untagged neutral name (D10) |
 | 1 | `Unknown_30` | `app/client/ui_symbolchat.cpp:257` | untagged neutral name (D10) |
 | 1 | `Unknown_64B2C0` | `app/client/ui_symbolchat.cpp:266` | untagged neutral name (D10) |
 | 1 | `Unknown_64B2F0` | `app/client/ui_symbolchat.cpp:275` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_symbolchat.cpp:299` | untagged neutral name (D10) |
 | 1 | `ui_symbolchat.h` | `app/client/ui_symbolchat.h:4` | provisional header name for ui_symbolchat.cpp |
 | 1 | `Unknown51C800Class` | `app/client/ui_symbolchat.h:13` | untagged neutral name (D10) |
 | 1 | `UISymbolChatOptionStruct` | `app/client/ui_symbolchat.h:17` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/ui_symbolchat.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/ui_symbolchat.h:25` | untagged neutral name (D10) |
 | 1 | `sclient` | `app/client/ui_symbolchat.h:34` | what 0x594040 passes |
-| 1 | `Unknown_58` | `app/client/ui_symbolchat.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_symbolchat.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_symbolchat.h:38` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_symbolchat.h:39` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_symbolchat.h:39` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_symbolchat.h:39` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_symbolchat.h:40` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_symbolchat.h:40` | untagged neutral name (D10) |
 | 1 | `Unknown_64A9B0` | `app/client/ui_symbolchat.h:41` | untagged neutral name (D10) |
@@ -19218,7 +18799,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C` | `app/client/ui_talkt.cpp:202` | untagged neutral name (D10) |
 | 1 | `Unknown168` | `app/client/ui_talkt.cpp:246` | untagged neutral name (D10) |
 | 1 | `Unknown_64D230` | `app/client/ui_talkt.cpp:249` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_talkt.cpp:272` | untagged neutral name (D10) |
 | 1 | `Unknown_64DF80` | `app/client/ui_talkt.cpp:277` | untagged neutral name (D10) |
 | 1 | `Unknown_64EDC0` | `app/client/ui_talkt.cpp:280` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9830` | `app/client/ui_talkt.cpp:331` | untagged neutral name (D10) |
@@ -19228,7 +18808,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_64D100` | `app/client/ui_talkt.cpp:340` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_talkt.cpp:347` | untagged neutral name (D10) |
 | 1 | `Clear_Responses` | `app/client/ui_talkt.cpp:357` | neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070 |
-| 1 | `Unknown_90` | `app/client/ui_talkt.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_64DB20` | `app/client/ui_talkt.cpp:404` | untagged neutral name (D10) |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt.cpp:408` | untagged neutral name (D10) |
 | 1 | `Unknown_64CFC0` | `app/client/ui_talkt.cpp:417` | untagged neutral name (D10) |
@@ -19237,7 +18816,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_64E430` | `app/client/ui_talkt.cpp:485` | untagged neutral name (D10) |
 | 1 | `Unknown_64D360` | `app/client/ui_talkt.cpp:505` | untagged neutral name (D10) |
 | 1 | `Unknown_64D3E0` | `app/client/ui_talkt.cpp:530` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_talkt.cpp:536` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/ui_talkt.cpp:609` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_talkt.cpp:619` | untagged neutral name (D10) |
 | 1 | `Unknown_64E7A0` | `app/client/ui_talkt.cpp:637` | untagged neutral name (D10) |
@@ -19252,13 +18830,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/ui_talkt.h:16` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/ui_talkt.h:19` | neutral; NAME 2 [mode]: indexes the meshes 'TLI00A' / 'TLI02A' |
 | 1 | `Unknown_54` | `app/client/ui_talkt.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_talkt.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_talkt.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_talkt.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_64` | `app/client/ui_talkt.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_talkt.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_talkt.h:27` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ui_talkt.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_64CF90` | `app/client/ui_talkt.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_64CFC0` | `app/client/ui_talkt.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_64CFF0` | `app/client/ui_talkt.h:32` | untagged neutral name (D10) |
@@ -19303,7 +18878,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_talkt_space.cpp:99` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_talkt_space.cpp:107` | untagged neutral name (D10) |
 | 1 | `Unknown_7E4350` | `app/client/ui_talkt_space.cpp:110` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ui_talkt_space.cpp:114` | untagged neutral name (D10) |
 | 1 | `Unknown_7E36B0` | `app/client/ui_talkt_space.cpp:117` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_talkt_space.cpp:123` | untagged neutral name (D10) |
 | 1 | `Unknown_64F630` | `app/client/ui_talkt_space.cpp:127` | untagged neutral name (D10) |
@@ -19315,29 +18889,25 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_54` | `app/client/ui_talkt_space.h:15` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_talkt_space.h:16` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_talkt_space.h:17` | untagged neutral name (D10) |
-| 1 | `packet` | `app/client/ui_talkt_space.h:18` | the base's |
-| 1 | `Unknown_90` | `app/client/ui_talkt_space.h:18` | untagged neutral name (D10) |
+| 1 | `packet` | `app/client/ui_talkt_space.h:18` | the base's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown_64F630` | `app/client/ui_talkt_space.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67C4` | `app/client/ui_test.cpp:13` | neutral (D10) |
 | 1 | `Unknown_54` | `app/client/ui_test.cpp:34` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_test.cpp:39` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/ui_test.cpp:52` | untagged neutral name (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_test.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown_6B4940` | `app/client/ui_test.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_test.cpp:83` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_test.cpp:87` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_test.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_test.cpp:107` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/ui_test.cpp:120` | untagged neutral name (D10) |
 | 1 | `ui_test.h` | `app/client/ui_test.h:4` | provisional header name |
 | 1 | `Unknown5BB320Class` | `app/client/ui_test.h:13` | untagged neutral name (D10) |
 | 1 | `UITestClass` | `app/client/ui_test.h:19` | neutral, after its 'UITEST' strings |
 | 1 | `view, layer` | `app/client/ui_test.h:22` | Unknown5BB320Class's |
 | 1 | `Unknown_54` | `app/client/ui_test.h:24` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_test.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_test.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_test.h:27` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_test.h:28` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_test.h:28` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_test.h:28` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Windows` | `app/client/ui_test.h:30` | what it holds |
 | 1 | `Files` | `app/client/ui_test.h:31` | what it holds |
 | 1 | `Ini` | `app/client/ui_test.h:32` | what it is |
@@ -19395,7 +18965,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_65FFA0` | `app/client/ui_trade.cpp:203` | untagged neutral name (D10) |
 | 1 | `Unknown_98` | `app/client/ui_trade.cpp:208` | untagged neutral name (D10) |
 | 1 | `Unknown_66A300` | `app/client/ui_trade.cpp:215` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_trade.cpp:244` | untagged neutral name (D10) |
 | 1 | `Unknown_695DC0` | `app/client/ui_trade.cpp:248` | untagged neutral name (D10) |
 | 1 | `Unknown_652450` | `app/client/ui_trade.cpp:250` | untagged neutral name (D10) |
 | 1 | `Unknown_651F60` | `app/client/ui_trade.cpp:251` | untagged neutral name (D10) |
@@ -19412,10 +18981,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_18` | `app/client/ui_trade.cpp:298` | untagged neutral name (D10) |
 | 1 | `Unknown_652030` | `app/client/ui_trade.cpp:302` | untagged neutral name (D10) |
 | 1 | `Unknown_688870` | `app/client/ui_trade.cpp:304` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/ui_trade.cpp:306` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_trade.cpp:309` | untagged neutral name (D10) |
 | 1 | `Unknown_695CE0` | `app/client/ui_trade.cpp:323` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_trade.cpp:405` | untagged neutral name (D10) |
 | 1 | `Unknown_5A02E0` | `app/client/ui_trade.cpp:415` | untagged neutral name (D10) |
 | 1 | `Unknown_652890` | `app/client/ui_trade.cpp:422` | untagged neutral name (D10) |
 | 1 | `Unknown_6531F0` | `app/client/ui_trade.cpp:429` | untagged neutral name (D10) |
@@ -19452,11 +19019,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_653A80` | `app/client/ui_trade.cpp:963` | untagged neutral name (D10) |
 | 1 | `ui_trade.h` | `app/client/ui_trade.h:5` | provisional header name for ui_trade.cpp |
 | 1 | `Unknown_54` | `app/client/ui_trade.h:30` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_trade.h:31` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_trade.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_trade.h:33` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_trade.h:34` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_trade.h:34` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_trade.h:34` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_B0` | `app/client/ui_trade.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown_C8` | `app/client/ui_trade.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_CC` | `app/client/ui_trade.h:37` | untagged neutral name (D10) |
@@ -19506,10 +19071,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown64` | `app/client/ui_treem.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/ui_treem.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_treem.cpp:105` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_treem.cpp:165` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_treem.cpp:176` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_treem.cpp:184` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_treem.cpp:191` | untagged neutral name (D10) |
 | 1 | `Unknown_A8` | `app/client/ui_treem.cpp:195` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/ui_treem.cpp:296` | untagged neutral name (D10) |
 | 1 | `Unknown_90` | `app/client/ui_treem.cpp:299` | untagged neutral name (D10) |
@@ -19517,6 +19080,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_675CF0` | `app/client/ui_treem.cpp:501` | untagged neutral name (D10) |
 | 1 | `Unknown0AC` | `app/client/ui_treem.cpp:501` | untagged neutral name (D10) |
 | 1 | `Unknown0B4` | `app/client/ui_treem.cpp:501` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_treem.cpp:528` | untagged neutral name (D10) |
 | 1 | `ui_treem.h` | `app/client/ui_treem.h:14` | provisional header name for ui_treem.cpp |
 | 1 | `UITreeMItemStruct` | `app/client/ui_treem.h:29` | neutral (D10) |
 | 1 | `Id` | `app/client/ui_treem.h:34` | neutral |
@@ -19527,10 +19091,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `PlusMinus` | `app/client/ui_treem.h:47` | the bone's |
 | 1 | `view, layer, format, owns_strings` | `app/client/ui_treem.h:55` | what it does with them; [mesh] the assert's |
 | 1 | `Unknown_54` | `app/client/ui_treem.h:57` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_treem.h:58` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_treem.h:59` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_treem.h:60` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_treem.h:61` | untagged neutral name (D10) |
 | 1 | `Add` | `app/client/ui_treem.h:62` | what it does |
 | 1 | `Add_Child` | `app/client/ui_treem.h:63` | what it does |
 | 1 | `Refresh` | `app/client/ui_treem.h:64` | what it does |
@@ -19588,26 +19150,23 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66E460` | `app/client/ui_vault.cpp:157` | untagged neutral name (D10) |
 | 1 | `Unknown_66A300` | `app/client/ui_vault.cpp:158` | untagged neutral name (D10) |
 | 1 | `Unknown_62F4D0` | `app/client/ui_vault.cpp:160` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_vault.cpp:174` | untagged neutral name (D10) |
 | 1 | `Unknown1278` | `app/client/ui_vault.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown_661610` | `app/client/ui_vault.cpp:180` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_vault.cpp:185` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_vault.cpp:197` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ui_vault.cpp:204` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_vault.cpp:216` | untagged neutral name (D10) |
 | 1 | `Unknown_657DA0` | `app/client/ui_vault.cpp:224` | untagged neutral name (D10) |
 | 1 | `Unknown_6607D0` | `app/client/ui_vault.cpp:225` | untagged neutral name (D10) |
 | 1 | `Unknown_B0` | `app/client/ui_vault.cpp:248` | untagged neutral name (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_vault.cpp:279` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ui_vault.cpp:305` | untagged neutral name (D10) |
 | 1 | `ui_vault.h` | `app/client/ui_vault.h:4` | provisional header name for ui_vault.cpp |
 | 1 | `NUM_BUTTONS` | `app/client/ui_vault.h:22` | the set-up's loop over 0xB8C2EC (gadgets 37..39) |
 | 1 | `client` | `app/client/ui_vault.h:23` | what the PDA passes |
 | 1 | `Unknown_54` | `app/client/ui_vault.h:25` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_vault.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_vault.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_vault.h:28` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/ui_vault.h:29` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/ui_vault.h:29` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/ui_vault.h:29` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/ui_vault.h:30` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/ui_vault.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_657DA0` | `app/client/ui_vault.h:31` | untagged neutral name (D10) |
@@ -19617,13 +19176,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIVerbButtonMatchStruct` | `app/client/ui_verb.cpp:34` | neutral (D10) |
 | 1 | `UnknownA0` | `app/client/ui_verb.cpp:94` | untagged neutral name (D10) |
 | 1 | `Unknown65B810ViewClass` | `app/client/ui_verb.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_88` | `app/client/ui_verb.cpp:111` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ui_verb.cpp:114` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/ui_verb.cpp:114` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_verb.cpp:117` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_verb.cpp:125` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_verb.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_verb.cpp:136` | untagged neutral name (D10) |
 | 1 | `Unknown_20` | `app/client/ui_verb.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown_79B2B0` | `app/client/ui_verb.cpp:165` | untagged neutral name (D10) |
 | 1 | `Unknown13B8` | `app/client/ui_verb.cpp:166` | untagged neutral name (D10) |
@@ -19655,11 +19210,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownObjectWatchClass` | `app/client/ui_verb.h:39` | untagged neutral name (D10) |
 | 1 | `view, layer, mesh, arg` | `app/client/ui_verb.h:42` | what it does with them |
 | 1 | `Unknown_54` | `app/client/ui_verb.h:44` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/ui_verb.h:45` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/ui_verb.h:46` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/ui_verb.h:47` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ui_verb.h:48` | untagged neutral name (D10) |
-| 1 | `Unknown_88` | `app/client/ui_verb.h:49` | untagged neutral name (D10) |
 | 1 | `Unknown_Watch_0C` | `app/client/ui_verb.h:50` | untagged neutral name (D10) |
 | 1 | `verbs` | `app/client/ui_verb.h:52` | VERB_LIST's field |
 | 1 | `Unknown_658F40` | `app/client/ui_verb.h:52` | untagged neutral name (D10) |
@@ -19703,7 +19255,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6B4940` | `app/client/unknown_514cc0.cpp:24` | untagged neutral name (D10) |
 | 1 | `Unknown515640Class` | `app/client/unknown_515640.cpp:7` | untagged neutral name (D10) |
 | 1 | `Unknown84` | `app/client/unknown_515640.cpp:9` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_515640.cpp:23` | untagged neutral name (D10) |
 | 1 | `Unknown686010Class` | `app/client/unknown_515640.cpp:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_515640.cpp:30` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_515640.cpp:40` | untagged neutral name (D10) |
@@ -19712,7 +19263,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6865E0` | `app/client/unknown_515640.cpp:47` | untagged neutral name (D10) |
 | 1 | `Unknown515640Class` | `app/client/unknown_515640.h:17` | neutral (D10) |
 | 1 | `view, unknown` | `app/client/unknown_515640.h:20` | InterfaceClass's |
-| 1 | `Unknown_58` | `app/client/unknown_515640.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_515640.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_515640.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown686010Class` | `app/client/unknown_515640.h:26` | untagged neutral name (D10) |
@@ -19735,9 +19285,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_56E7F0` | `app/client/unknown_56e170.cpp:84` | untagged neutral name (D10) |
 | 1 | `Unknown51C800Class` | `app/client/unknown_56e170.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/unknown_56e170.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_56e170.cpp:120` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/unknown_56e170.cpp:130` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_56e170.cpp:146` | untagged neutral name (D10) |
 | 1 | `Unknown_56EEB0` | `app/client/unknown_56e170.cpp:157` | untagged neutral name (D10) |
 | 1 | `Unknown_56EED0` | `app/client/unknown_56e170.cpp:162` | untagged neutral name (D10) |
 | 1 | `Unknown_56EFB0` | `app/client/unknown_56e170.cpp:171` | untagged neutral name (D10) |
@@ -19747,10 +19295,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIChatReplyListOptionStruct` | `app/client/unknown_56e170.h:19` | neutral (D10) |
 | 1 | `UIChatReplyListClass` | `app/client/unknown_56e170.h:31` | neutral (D10) |
 | 1 | `client` | `app/client/unknown_56e170.h:34` | what 0x5629E0 passes |
-| 1 | `Unknown_58` | `app/client/unknown_56e170.h:36` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_56e170.h:37` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_56e170.h:38` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_56e170.h:38` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_56e170.h:38` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `names, arg` | `app/client/unknown_56e170.h:39` | what 0x56EED0 passes |
 | 1 | `Unknown_56E7F0` | `app/client/unknown_56e170.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_56EC50` | `app/client/unknown_56e170.h:40` | untagged neutral name (D10) |
@@ -19786,7 +19332,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown18` | `app/client/unknown_585920.cpp:60` | untagged neutral name (D10) |
 | 1 | `Unknown1C` | `app/client/unknown_585920.cpp:61` | untagged neutral name (D10) |
 | 1 | `Unknown20` | `app/client/unknown_585920.cpp:62` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/unknown_585920.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/client/unknown_585920.cpp:276` | untagged neutral name (D10) |
 | 1 | `Unknown_585FD0, camera, point, screen` | `app/client/unknown_585920.cpp:306` | neutral (D10), as ui_starbase.cpp's |
 | 1 | `Unknown_585FD0` | `app/client/unknown_585920.cpp:306` | untagged neutral name (D10) |
@@ -19812,19 +19357,16 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5868D0` | `app/client/unknown_586240.cpp:68` | untagged neutral name (D10) |
 | 1 | `Unknown_66E460` | `app/client/unknown_586240.cpp:75` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/unknown_586240.cpp:77` | untagged neutral name (D10) |
-| 1 | `Unknown_A4` | `app/client/unknown_586240.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/unknown_586240.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/unknown_586240.cpp:92` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/unknown_586240.cpp:93` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/unknown_586240.cpp:93` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/unknown_586240.cpp:95` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_586240.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_586940` | `app/client/unknown_586240.cpp:105` | untagged neutral name (D10) |
 | 1 | `Unknown_586D90` | `app/client/unknown_586240.cpp:106` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_586240.cpp:119` | untagged neutral name (D10) |
 | 1 | `Unknown_586B90` | `app/client/unknown_586240.cpp:121` | untagged neutral name (D10) |
 | 1 | `Unknown_586F60` | `app/client/unknown_586240.cpp:122` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_586240.cpp:126` | untagged neutral name (D10) |
 | 1 | `Unknown_586AA0` | `app/client/unknown_586240.cpp:132` | untagged neutral name (D10) |
 | 1 | `Unknown_586A70` | `app/client/unknown_586240.cpp:137` | untagged neutral name (D10) |
 | 1 | `Unknown_4F37C0` | `app/client/unknown_586240.cpp:171` | untagged neutral name (D10) |
@@ -19841,18 +19383,15 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown2C_0B` | `app/client/unknown_586240.cpp:261` | untagged neutral name (D10) |
 | 1 | `Unknown_6603A0` | `app/client/unknown_586240.cpp:263` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/unknown_586240.cpp:275` | untagged neutral name (D10) |
-| 1 | `Unknown_64` | `app/client/unknown_586240.cpp:277` | untagged neutral name (D10) |
 | 1 | `Unknown_671630` | `app/client/unknown_586240.cpp:310` | untagged neutral name (D10) |
 | 1 | `ViewUnknown34MessageStruct` | `app/client/unknown_586240.cpp:339` | untagged neutral name (D10) |
 | 1 | `unknown_586240.h` | `app/client/unknown_586240.h:6` | interim header name (D137) |
 | 1 | `UISpaceLightsClass` | `app/client/unknown_586240.h:19` | neutral, after its model's 'light01a' names and the starbase's lights panel |
 | 1 | `client` | `app/client/unknown_586240.h:22` | the base's |
 | 1 | `Unknown_54` | `app/client/unknown_586240.h:24` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_586240.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_586240.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_586240.h:27` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_586240.h:28` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_586240.h:28` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_586240.h:28` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown_5868D0` | `app/client/unknown_586240.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown_586940` | `app/client/unknown_586240.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_586A70` | `app/client/unknown_586240.h:31` | untagged neutral name (D10) |
@@ -19880,7 +19419,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/unknown_58b680.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown_Test_70_Above_1` | `app/client/unknown_58b680.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_58b680.cpp:80` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_58b680.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_47FF70` | `app/client/unknown_58b680.cpp:99` | untagged neutral name (D10) |
 | 1 | `UnknownB0` | `app/client/unknown_58b680.cpp:130` | untagged neutral name (D10) |
 | 1 | `Unknown_6FCB20` | `app/client/unknown_58b680.cpp:131` | untagged neutral name (D10) |
@@ -19888,7 +19426,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UIMountHullClass` | `app/client/unknown_58b680.h:18` | neutral, after its base and the field 'Inventory.Hull' it watches |
 | 1 | `client, layer, model, kind` | `app/client/unknown_58b680.h:21` | what it does with them |
 | 1 | `Unknown_54` | `app/client/unknown_58b680.h:23` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_58b680.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_58b680.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_58b680.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_58B850` | `app/client/unknown_58b680.h:28` | untagged neutral name (D10) |
@@ -19904,37 +19441,29 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/unknown_59dea0.cpp:33` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/unknown_59dea0.cpp:39` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/unknown_59dea0.cpp:39` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/unknown_59dea0.cpp:42` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_59dea0.cpp:47` | untagged neutral name (D10) |
 | 1 | `unknown_59dea0.h` | `app/client/unknown_59dea0.h:3` | neutral (D137) |
 | 1 | `Unknown59DEA0Class` | `app/client/unknown_59dea0.h:11` | neutral (D10) |
 | 1 | `client` | `app/client/unknown_59dea0.h:14` | the base's |
 | 1 | `Unknown_54` | `app/client/unknown_59dea0.h:16` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_59dea0.h:17` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_59dea0.h:17` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_59dea0.h:17` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown5B7AB0Class` | `app/client/unknown_5b7ab0.cpp:10` | untagged neutral name (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/unknown_5b7ab0.cpp:11` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/unknown_5b7ab0.cpp:26` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/unknown_5b7ab0.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/unknown_5b7ab0.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown_5BB4F0` | `app/client/unknown_5b7ab0.cpp:30` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/client/unknown_5b7ab0.cpp:43` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_5b7ab0.cpp:47` | untagged neutral name (D10) |
 | 1 | `Unknown_5B8DF0` | `app/client/unknown_5b7ab0.cpp:51` | untagged neutral name (D10) |
 | 1 | `Unknown_5B8EE0` | `app/client/unknown_5b7ab0.cpp:52` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5b7ab0.cpp:56` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_5b7ab0.cpp:62` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_5b7ab0.cpp:88` | untagged neutral name (D10) |
 | 1 | `unknown_5b7ab0.h` | `app/client/unknown_5b7ab0.h:9` | interim placement (D137) |
 | 1 | `Unknown5B7AB0Class` | `app/client/unknown_5b7ab0.h:16` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/unknown_5b7ab0.h:16` | untagged neutral name (D10) |
 | 1 | `view, layer` | `app/client/unknown_5b7ab0.h:19` | what 0x514E70 passes |
 | 1 | `Unknown_54` | `app/client/unknown_5b7ab0.h:21` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_5b7ab0.h:22` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5b7ab0.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_5b7ab0.h:24` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_5b7ab0.h:25` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_5b7ab0.h:25` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_5b7ab0.h:25` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown5BB320Class` | `app/client/unknown_5bb250.cpp:9` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/unknown_5bb250.cpp:30` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/unknown_5bb250.cpp:33` | untagged neutral name (D10) |
@@ -19943,7 +19472,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5B99C0` | `app/client/unknown_5bb250.cpp:45` | untagged neutral name (D10) |
 | 1 | `Unknown_5BB520` | `app/client/unknown_5bb250.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_5B99F0` | `app/client/unknown_5bb250.cpp:51` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_5bb250.cpp:55` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9290` | `app/client/unknown_5bb250.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5bb250.cpp:64` | untagged neutral name (D10) |
 | 1 | `Unknown_5B92B0` | `app/client/unknown_5bb250.cpp:68` | untagged neutral name (D10) |
@@ -19953,7 +19481,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/unknown_5bb250.h:21` | neutral (D10) |
 | 1 | `mesh, client` | `app/client/unknown_5bb250.h:24` | what 0x593BD0 passes |
 | 1 | `mesh, view, layer` | `app/client/unknown_5bb250.h:25` | what 0x57D830 passes |
-| 1 | `Unknown_58` | `app/client/unknown_5bb250.h:27` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5bb250.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_5bb250.h:29` | untagged neutral name (D10) |
 | 1 | `view, arg` | `app/client/unknown_5bb250.h:30` | InterfaceClass's |
@@ -19968,19 +19495,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BE4F0Class` | `app/client/unknown_5dd960.cpp:18` | untagged neutral name (D10) |
 | 1 | `Unknown64` | `app/client/unknown_5dd960.cpp:22` | untagged neutral name (D10) |
 | 1 | `Unknown_6870E0` | `app/client/unknown_5dd960.cpp:22` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_5dd960.cpp:32` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5dd960.cpp:38` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_5dd960.cpp:44` | untagged neutral name (D10) |
 | 1 | `Unknown_74D990` | `app/client/unknown_5dd960.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_5dd960.cpp:65` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/unknown_5dd960.cpp:82` | untagged neutral name (D10) |
+| 1 | `Unknown_58` | `app/client/unknown_5dd960.cpp:84` | untagged neutral name (D10) |
 | 1 | `Unknown5BE4F0Class` | `app/client/unknown_5dd960.h:6` | untagged neutral name (D10) |
 | 1 | `unknown_5dd960.h` | `app/client/unknown_5dd960.h:10` | neutral (D137) |
 | 1 | `Unknown5DD960Class` | `app/client/unknown_5dd960.h:20` | neutral (D10) |
 | 1 | `view, mesh, layer` | `app/client/unknown_5dd960.h:23` | what it does with them |
-| 1 | `Unknown_58` | `app/client/unknown_5dd960.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_5dd960.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_5dd960.h:27` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_5dd960.h:28` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/unknown_5dd960.h:29` | untagged neutral name (D10) |
 | 1 | `Unknown5DE6E0Class` | `app/client/unknown_5de6e0.cpp:8` | untagged neutral name (D10) |
 | 1 | `Unknown_5DE7F0` | `app/client/unknown_5de6e0.cpp:24` | untagged neutral name (D10) |
@@ -20084,9 +19609,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_645510` | `app/client/unknown_644e50.cpp:221` | untagged neutral name (D10) |
 | 1 | `Unknown_74D690` | `app/client/unknown_644e50.cpp:243` | untagged neutral name (D10) |
 | 1 | `Unknown_74D570` | `app/client/unknown_644e50.cpp:243` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_644e50.cpp:283` | untagged neutral name (D10) |
 | 1 | `Unknown_50` | `app/client/unknown_644e50.cpp:293` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_644e50.cpp:309` | untagged neutral name (D10) |
 | 1 | `Unknown_645CC0` | `app/client/unknown_644e50.cpp:320` | untagged neutral name (D10) |
 | 1 | `Unknown_645CE0` | `app/client/unknown_644e50.cpp:326` | untagged neutral name (D10) |
 | 1 | `Unknown_645DC0` | `app/client/unknown_644e50.cpp:335` | untagged neutral name (D10) |
@@ -20112,7 +19635,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/unknown_65a020.cpp:57` | untagged neutral name (D10) |
 | 1 | `Unknown_5BB4F0` | `app/client/unknown_65a020.cpp:58` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/unknown_65a020.cpp:61` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_65a020.cpp:68` | untagged neutral name (D10) |
 | 1 | `Unknown_5153B0` | `app/client/unknown_65a020.cpp:70` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA2D0` | `app/client/unknown_65a020.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA570` | `app/client/unknown_65a020.cpp:78` | untagged neutral name (D10) |
@@ -20120,7 +19642,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_515400` | `app/client/unknown_65a020.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_65a020.cpp:86` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA5C0` | `app/client/unknown_65a020.cpp:90` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_65a020.cpp:96` | untagged neutral name (D10) |
 | 1 | `Unknown_30` | `app/client/unknown_65a020.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_69F440` | `app/client/unknown_65a020.cpp:100` | untagged neutral name (D10) |
 | 1 | `unknown_65a020.h` | `app/client/unknown_65a020.h:4` | provisional name (D137): the client's file sorts between ui_verb.cpp and uiview.cpp |
@@ -20128,11 +19649,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown5BB320Class` | `app/client/unknown_65a020.h:14` | untagged neutral name (D10) |
 | 1 | `client` | `app/client/unknown_65a020.h:17` | what 0x69F8F0 passes |
 | 1 | `Unknown_54` | `app/client/unknown_65a020.h:19` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_65a020.h:20` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_65a020.h:21` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_65a020.h:22` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_65a020.h:23` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_65a020.h:23` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_65a020.h:23` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `Unknown0AC` | `app/client/unknown_65a020.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown0B4` | `app/client/unknown_65a020.h:26` | untagged neutral name (D10) |
 | 1 | `Unknown_66B770Class` | `app/client/unknown_66b770.cpp:4` | untagged neutral name (D10) |
@@ -20229,7 +19748,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/unknown_6af220.cpp:54` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/unknown_6af220.cpp:73` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/unknown_6af220.cpp:77` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_6af220.cpp:92` | untagged neutral name (D10) |
 | 1 | `Unknown_6B1000` | `app/client/unknown_6af220.cpp:97` | untagged neutral name (D10) |
 | 1 | `Unknown_6B02C0` | `app/client/unknown_6af220.cpp:99` | untagged neutral name (D10) |
 | 1 | `Unknown_6B0940` | `app/client/unknown_6af220.cpp:100` | untagged neutral name (D10) |
@@ -20237,7 +19755,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/unknown_6af220.cpp:119` | untagged neutral name (D10) |
 | 1 | `Unknown_6B0340` | `app/client/unknown_6af220.cpp:121` | untagged neutral name (D10) |
 | 1 | `Unknown_6B06C0` | `app/client/unknown_6af220.cpp:122` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_6af220.cpp:126` | untagged neutral name (D10) |
 | 1 | `Unknown_6B0C80` | `app/client/unknown_6af220.cpp:136` | untagged neutral name (D10) |
 | 1 | `Unknown_6B0E90` | `app/client/unknown_6af220.cpp:140` | untagged neutral name (D10) |
 | 1 | `Unknown_6B0820` | `app/client/unknown_6af220.cpp:150` | untagged neutral name (D10) |
@@ -20257,11 +19774,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown6AF220Class` | `app/client/unknown_6af220.h:18` | neutral (D10), as cpacket.cpp's handler 0x73F2E0 names it |
 | 1 | `client` | `app/client/unknown_6af220.h:21` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/unknown_6af220.h:23` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_6af220.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_6af220.h:25` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_6af220.h:26` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_6af220.h:27` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_6af220.h:27` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_6af220.h:27` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/unknown_6af220.h:28` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/unknown_6af220.h:28` | untagged neutral name (D10) |
 | 1 | `count` | `app/client/unknown_6af220.h:29` | neutral |
@@ -20302,7 +19817,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_98` | `app/client/unknown_6b2460.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/unknown_6b2460.cpp:69` | untagged neutral name (D10) |
 | 1 | `Unknown2C_0A` | `app/client/unknown_6b2460.cpp:73` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_6b2460.cpp:88` | untagged neutral name (D10) |
 | 1 | `Unknown_6B3980` | `app/client/unknown_6b2460.cpp:93` | untagged neutral name (D10) |
 | 1 | `Unknown_6B2F60` | `app/client/unknown_6b2460.cpp:95` | untagged neutral name (D10) |
 | 1 | `Unknown_6B32B0` | `app/client/unknown_6b2460.cpp:96` | untagged neutral name (D10) |
@@ -20310,7 +19824,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_60` | `app/client/unknown_6b2460.cpp:115` | untagged neutral name (D10) |
 | 1 | `Unknown_6B2FE0` | `app/client/unknown_6b2460.cpp:117` | untagged neutral name (D10) |
 | 1 | `Unknown_6B31A0` | `app/client/unknown_6b2460.cpp:118` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_6b2460.cpp:122` | untagged neutral name (D10) |
 | 1 | `Unknown_6B35F0` | `app/client/unknown_6b2460.cpp:132` | untagged neutral name (D10) |
 | 1 | `Unknown_6B3810` | `app/client/unknown_6b2460.cpp:136` | untagged neutral name (D10) |
 | 1 | `Unknown_6B3240` | `app/client/unknown_6b2460.cpp:146` | untagged neutral name (D10) |
@@ -20329,11 +19842,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown6B2460Class` | `app/client/unknown_6b2460.h:17` | neutral (D10), as cpacket.cpp's handler 0x73F1F0 names it |
 | 1 | `client` | `app/client/unknown_6b2460.h:20` | ChatPanelUIBase's |
 | 1 | `Unknown_54` | `app/client/unknown_6b2460.h:22` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_6b2460.h:23` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/unknown_6b2460.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown_60` | `app/client/unknown_6b2460.h:25` | untagged neutral name (D10) |
-| 1 | `key` | `app/client/unknown_6b2460.h:26` | InterfaceClass's |
-| 1 | `Unknown_68` | `app/client/unknown_6b2460.h:26` | untagged neutral name (D10) |
+| 1 | `key` | `app/client/unknown_6b2460.h:26` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 1 | `view, arg` | `app/client/unknown_6b2460.h:27` | InterfaceClass's |
 | 1 | `Unknown_7C` | `app/client/unknown_6b2460.h:27` | untagged neutral name (D10) |
 | 1 | `count` | `app/client/unknown_6b2460.h:28` | neutral |
@@ -20572,7 +20083,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `transform, text` | `app/client/unknown_725050.cpp:201` | what 0x7251C0 passes |
 | 1 | `Unknown_831950` | `app/client/unknown_725050.cpp:201` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/client/unknown_725050.cpp:204` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/unknown_725050.cpp:213` | untagged neutral name (D10) |
 | 1 | `Unknown34` | `app/client/unknown_725050.cpp:236` | untagged neutral name (D10) |
 | 1 | `Unknown38` | `app/client/unknown_725050.cpp:239` | untagged neutral name (D10) |
 | 1 | `Unknown729990Struct` | `app/client/unknown_7294d0.cpp:8` | neutral (D10) |
@@ -20702,7 +20212,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_79BF40` | `app/client/unknown_7979a0.cpp:70` | untagged neutral name (D10) |
 | 1 | `Unknown_7BD960` | `app/client/unknown_7979a0.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/unknown_7979a0.cpp:83` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/unknown_7979a0.cpp:85` | untagged neutral name (D10) |
 | 1 | `Unknown_2C` | `app/client/unknown_7979a0.cpp:86` | untagged neutral name (D10) |
 | 1 | `Unknown_7987F0` | `app/client/unknown_7979a0.cpp:94` | untagged neutral name (D10) |
 | 1 | `Unknown_798570` | `app/client/unknown_7979a0.cpp:110` | untagged neutral name (D10) |
@@ -21146,7 +20655,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown51C800Class` | `app/client/unknown_msgbox.cpp:122` | untagged neutral name (D10) |
 | 1 | `Unknown_42A1A0` | `app/client/unknown_msgbox.cpp:146` | untagged neutral name (D10) |
 | 1 | `Unknown_65FFA0` | `app/client/unknown_msgbox.cpp:152` | untagged neutral name (D10) |
-| 1 | `Unknown_58` | `app/client/unknown_msgbox.cpp:200` | untagged neutral name (D10) |
 | 1 | `Unknown_42ECF0` | `app/client/unknown_msgbox.cpp:207` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/client/unknown_msgbox.cpp:217` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA2D0` | `app/client/unknown_msgbox.cpp:233` | untagged neutral name (D10) |
@@ -21155,7 +20663,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_588870` | `app/client/unknown_msgbox.cpp:256` | untagged neutral name (D10) |
 | 1 | `Unknown_7CAD00` | `app/client/unknown_msgbox.cpp:268` | untagged neutral name (D10) |
 | 1 | `Unknown_7CA570` | `app/client/unknown_msgbox.cpp:270` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/unknown_msgbox.cpp:271` | untagged neutral name (D10) |
 | 1 | `Unknown_589140` | `app/client/unknown_msgbox.cpp:309` | untagged neutral name (D10) |
 | 1 | `Unknown_588DC0` | `app/client/unknown_msgbox.cpp:316` | untagged neutral name (D10) |
 | 1 | `Unknown_589CA0` | `app/client/unknown_msgbox.cpp:332` | neutral (D10) (ui_ping.cpp's 0x5D85B0 calls it too) |
@@ -23118,7 +22625,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_0C` | `app/shared/auxdata/delta.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_38` | `app/shared/auxdata/delta.cpp:61` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/shared/auxdata/delta.cpp:69` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/shared/auxdata/delta.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown98` | `app/shared/auxdata/delta.cpp:153` | untagged neutral name (D10) |
 | 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.h:62` | neutral (D10); the counter (0xBE3B44) numbers them |
 | 1 | `DeltaUnknownCounter` | `app/shared/auxdata/delta.h:62` | untagged neutral name (D10) |
@@ -23140,7 +22646,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown80` | `app/shared/auxdata/delta.h:96` | untagged neutral name (D10) |
 | 1 | `Unknown98` | `app/shared/auxdata/delta.h:103` | untagged neutral name (D10) |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.h:105` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/shared/auxdata/delta.h:118` | untagged neutral name (D10) |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_array.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_array.h:63` | untagged neutral name (D10) |
 | 1 | `UnknownTime` | `app/shared/auxdata/delta_interpolator.cpp:8` | untagged neutral name (D10) |
@@ -23241,15 +22746,14 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Sum` | `app/shared/auxdata/unknown_root.cpp:50` | untagged neutral name (D10) |
 | 1 | `Unknown_All` | `app/shared/auxdata/unknown_root.cpp:58` | untagged neutral name (D10) |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/unknown_root.cpp:79` | untagged neutral name (D10) |
-| 1 | `Unknown_48` | `app/shared/auxdata/unknown_root.cpp:117` | untagged neutral name (D10) |
 | 1 | `UnknownA4` | `app/shared/auxdata/unknown_root.cpp:123` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/shared/auxdata/unknown_root.cpp:138` | untagged neutral name (D10) |
 | 1 | `Unknown7C` | `app/shared/auxdata/unknown_root.cpp:141` | untagged neutral name (D10) |
+| 1 | `Unknown_48` | `app/shared/auxdata/unknown_root.cpp:182` | untagged neutral name (D10) |
 | 1 | `unknown_root.h` | `app/shared/auxdata/unknown_root.h:4` | provisional file name, the object has no __FILE__ |
 | 1 | `UnknownRootClass` | `app/shared/auxdata/unknown_root.h:31` | neutral; the root of every aux-data tree (vtable 0xAEAB88). Hints: C# AuxRoot (the reference game model; a schema object, not this class), Net-7 has none (its roots derive from AuxBase directly) |
 | 1 | `Unknown9C` | `app/shared/auxdata/unknown_root.h:42` | untagged neutral name (D10) |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/unknown_root.h:48` | neutral, after UnknownRootClass; it adds the encoder's side (policy, change table) |
-| 1 | `Unknown_48` | `app/shared/auxdata/unknown_root.h:54` | untagged neutral name (D10) |
 | 1 | `UnknownA4` | `app/shared/auxdata/unknown_root.h:60` | untagged neutral name (D10) |
 | 1 | `Unknown_Get_Ticks` | `app/shared/auxdata/unknown_root.h:65` | untagged neutral name (D10) |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:51` | untagged neutral name (D10) |
@@ -23543,7 +23047,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownGadgetBase00Class` | `app/shared/gclass.cpp:9` | untagged neutral name (D10) |
 | 1 | `Unknown_4A17B0` | `app/shared/gclass.cpp:13` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/shared/gclass.cpp:20` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/shared/gclass.cpp:27` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/shared/gclass.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown0C` | `app/shared/gclass.cpp:37` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/shared/gclass.cpp:51` | untagged neutral name (D10) |
@@ -23551,7 +23054,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_30` | `app/shared/gclass.cpp:56` | untagged neutral name (D10) |
 | 1 | `Unknown_44` | `app/shared/gclass.cpp:66` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/shared/gclass.cpp:77` | untagged neutral name (D10) |
-| 1 | `Unknown_0C` | `app/shared/gclass.cpp:79` | untagged neutral name (D10) |
 | 1 | `Unknown_3C` | `app/shared/gclass.cpp:87` | untagged neutral name (D10) |
 | 1 | `Unknown_40` | `app/shared/gclass.cpp:104` | untagged neutral name (D10) |
 | 1 | `Unknown_48` | `app/shared/gclass.cpp:318` | untagged neutral name (D10) |
@@ -23569,8 +23071,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `OldTarget` | `app/shared/gclass.h:57` | neutral (D10) |
 | 1 | `NewTarget` | `app/shared/gclass.h:58` | neutral (D10) |
 | 1 | `that` | `app/shared/gclass.h:65` | neutral |
-| 1 | `Unknown_0C` | `app/shared/gclass.h:67` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `app/shared/gclass.h:68` | untagged neutral name (D10) |
 | 1 | `unknown1, unknown2, buffer, size` | `app/shared/gclass.h:69` | neutral |
 | 1 | `Unknown_14` | `app/shared/gclass.h:69` | untagged neutral name (D10) |
 | 1 | `Unknown_18` | `app/shared/gclass.h:70` | untagged neutral name (D10) |
@@ -24576,6 +24076,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_00` | `app/shared/shipcust_desc.h:52` | untagged neutral name (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:75` | untagged neutral name (D10) |
 | 1 | `Unknown3C` | `app/shared/shipcust_desc.h:80` | untagged neutral name (D10) |
+| 1 | `Ship_Name_Empty` | `app/shared/shipcust_desc.h:122` | what the constructor stores |
 | 1 | `SplineFloatArrayClass` | `app/shared/spline.h:26` | a float array of a set size (0x10 bytes: +0x00 the vtable, +0x04 the values, +0x08 their count, +0x0C the last index) |
 | 1 | `Evaluate, Get_Value, Find_Index` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
 | 1 | `Read, Create` | `app/shared/spline.h:42` | what they do (0x483A20 has no caller: Load 0x4838B0 and Create 0x483BB0 inline it; Create has none) |
@@ -25025,7 +24526,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_04` | `tests/kerneltest/taskstest.cpp:241` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `tests/kerneltest/taskstest.cpp:242` | untagged neutral name (D10) |
 | 1 | `Unknown_0C` | `tests/kerneltest/taskstest.cpp:243` | untagged neutral name (D10) |
-| 1 | `Unknown_10` | `tests/kerneltest/taskstest.cpp:244` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `tests/kerneltest/taskstest.cpp:245` | untagged neutral name (D10) |
 | 1 | `Unknown` | `tests/kerneltest/taskstest.cpp:256` | untagged neutral name (D10) |
 | 1 | `Unknown_Get_Ticks` | `tests/movietest/movietest.cpp:58` | untagged neutral name (D10) |
@@ -25459,7 +24959,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Set_Line_Always` | `app/client/chat_window.h:38` | Set_Line without its test: 0x67E250 compares first |
 | 2 | `indent, scene` | `app/client/chat_window.h:49` | the text after it; +0x34 Add, +0x40 Peek_Scene |
 | 2 | `Line` | `app/client/chat_window.h:51` | what it holds |
-| 2 | `command` | `app/client/chat_window.h:64` | its strings |
+| 2 | `command` | `app/client/chat_window.h:64` | its strings  // NAME 5: thunk order probable, binary.md 5.11 |
 | 2 | `rect` | `app/client/chat_window.h:71` | copied to Rect |
 | 2 | `Get_Slider_Value` | `app/client/chat_window.h:72` | reads the slider's floor of Value |
 | 2 | `Get_Font, index` | `app/client/chat_window.h:78` | what it does |
@@ -25779,7 +25279,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `INI` | `app/client/env_map_manager.h:48` | what it is |
 | 2 | `time` | `app/client/extrap.h:39` | what Unknown_1C takes |
 | 2 | `time` | `app/client/extrap.h:40` | as Unknown_04's |
-| 2 | `time` | `app/client/extrap.h:41` | as Unknown_04's |
+| 2 | `time` | `app/client/extrap.h:41` | as Unknown_04's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 2 | `time` | `app/client/extrap.h:42` | as Unknown_04's |
 | 2 | `time` | `app/client/extrap.h:43` | as Unknown_04's |
 | 2 | `time` | `app/client/extrap.h:44` | as Unknown_04's |
@@ -27491,7 +26991,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Text` | `app/client/ui_mfd.h:69` | what it holds |
 | 2 | `Font` | `app/client/ui_mfd.h:70` | what it holds |
 | 2 | `Type` | `app/client/ui_mfd.h:71` | what it holds |
-| 2 | `key` | `app/client/ui_mfd.h:80` | InterfaceClass's |
+| 2 | `key` | `app/client/ui_mfd.h:80` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 2 | `object` | `app/client/ui_mfd.h:81` | what it holds |
 | 2 | `Add_Item` | `app/client/ui_mfd.h:86` | what it does |
 | 2 | `Set_RObj` | `app/client/ui_mfd.h:87` | what it does |
@@ -27639,7 +27139,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `owner` | `app/client/ui_scan.h:27` | what it holds |
 | 2 | `Owner` | `app/client/ui_scan.h:36` | what it holds |
 | 2 | `std:` | `app/client/ui_scan.h:37` | what it holds |
-| 2 | `key` | `app/client/ui_scan.h:59` | InterfaceClass's |
+| 2 | `key` | `app/client/ui_scan.h:59` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 2 | `object` | `app/client/ui_scan.h:60` | MFDInterface's |
 | 2 | `object` | `app/client/ui_scan.h:65` | what 0x60F1A0 passes |
 | 2 | `event, object` | `app/client/ui_scan.h:66` | the event's type |
@@ -27709,7 +27209,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Updated` | `app/client/ui_slot_scut.h:108` | what it holds |
 | 2 | `std:` | `app/client/ui_slot_scut.h:109` | what it holds |
 | 2 | `vp` | `app/client/ui_starmap.cpp:56` | map_pip.h's |
-| 2 | `key` | `app/client/ui_starmap.h:41` | InterfaceClass's |
+| 2 | `key` | `app/client/ui_starmap.h:41` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 2 | `Get_Frame` | `app/client/ui_starmap.h:45` | what it does |
 | 2 | `Get_Min_Frame` | `app/client/ui_starmap.h:46` | what it does |
 | 2 | `Unknown_Show_How_To` | `app/client/ui_starmap.h:47` | what it does |
@@ -27757,7 +27257,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Start_Flash` | `app/client/ui_verb.h:30` | what it does |
 | 2 | `Stop_Flash` | `app/client/ui_verb.h:31` | what it does |
 | 2 | `Flashed` | `app/client/ui_verb.h:34` | what it holds |
-| 2 | `object` | `app/client/ui_verb.h:49` | what it holds |
+| 2 | `object` | `app/client/ui_verb.h:49` | what it holds  // NAME 5: thunk order probable, binary.md 5.11 |
 | 2 | `Get_Target` | `app/client/ui_verb.h:54` | what it does |
 | 2 | `Find_Button` | `app/client/ui_verb.h:55` | what it does |
 | 2 | `Add_Verb` | `app/client/ui_verb.h:56` | what it does |
@@ -27770,7 +27270,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Buttons` | `app/client/unknown_59dea0.h:19` | what they are |
 | 2 | `Layer` | `app/client/unknown_5bb250.h:37` | what it is |
 | 2 | `Unknown5DD960ButtonNames` | `app/client/unknown_5dd960.cpp:10` | what it holds |
-| 2 | `key` | `app/client/unknown_5dd960.h:28` | InterfaceClass's |
+| 2 | `key` | `app/client/unknown_5dd960.h:28` | InterfaceClass's  // NAME 3: override of the NAME 5 virtual |
 | 2 | `Buttons` | `app/client/unknown_5dd960.h:31` | what it holds |
 | 2 | `Shield` | `app/client/unknown_62a7c0.h:20` | the sub-objects' names |
 | 2 | `Object` | `app/client/unknown_62a7c0.h:21` | what it holds |
@@ -29759,7 +29259,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Set_Race` | `app/shared/shipcust_desc.h:114` | what it does |
 | 2 | `Reset_Parts` | `app/shared/shipcust_desc.h:115` | what it does |
 | 2 | `Set_Profession` | `app/shared/shipcust_desc.h:116` | what it does |
-| 2 | `Ship_Name` | `app/shared/shipcust_desc.h:121` | its key 'ShipName' |
+| 2 | `Ship_Name` | `app/shared/shipcust_desc.h:123` | its key 'ShipName' |
 | 2 | `spline.h` | `app/shared/spline.h:19` | the client's __FILE__ |
 | 2 | `ctors, ~, Load, Save` | `app/shared/spline.h:30` | what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed) |
 | 2 | `Resize` | `app/shared/spline.h:34` | after what it does (0x483820: deletes the values, news size of them set to value) |
@@ -30124,6 +29624,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `AvatarPipClass` | `app/client/avatar_pip.h:35` | class-from-file (D24) for app\client\avatar_pip.cpp |
 | 3 | `Client` | `app/client/avatar_pip.h:49` | the FAIL_IF's |
 | 3 | `PIPView` | `app/client/avatar_pip.h:50` | the FAIL_IF's |
+| 3 | `Activate` | `app/client/backint.h:23` | override of the NAME 5 virtual |
 | 3 | `robj` | `app/client/backint.h:26` | the assert's |
 | 3 | `bar2d.h` | `app/client/bar2d.h:17` | the header of bar2d.cpp |
 | 3 | `bar3d.h` | `app/client/bar3d.h:17` | the header of bar3d.cpp |
@@ -30182,6 +29683,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `RSLRegistryClass` | `app/client/client.h:124` | ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1) |
 | 3 | `ClientClass` | `app/client/client.h:137` | class-from-file (D24) for client.cpp; the client names no class |
 | 3 | `Process_Packets` | `app/client/client.h:147` | SpaceClientClass's string names its override |
+| 3 | `Process_Messages` | `app/client/client.h:148` | override of the NAME 5 virtual |
 | 3 | `Px` | `app/client/client.h:189` | px.cpp's |
 | 3 | `PxProcess` | `app/client/client.h:190` | px_process.cpp's |
 | 3 | `RSLRegistry` | `app/client/client.h:194` | mclient.cpp's G_ASSERT 'RSLRegistry' (l.83) |
@@ -30212,6 +29714,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `debris.h` | `app/client/debris.h:16` | the header of debris.cpp |
 | 3 | `DebrisFieldClass` | `app/client/debris.h:28` | the profile name's ('DebrisFieldClass::Render' 0xB921E4) |
 | 3 | `DebrisInterfaceClass` | `app/client/debrsint.h:53` | class-from-file (D24) for debrsint.cpp, as backint.cpp's BackInterfaceClass |
+| 3 | `Activate` | `app/client/debrsint.h:58` | override of the NAME 5 virtual |
 | 3 | `decal.cpp` | `app/client/decal.cpp:151` | the FAIL_IF's 'i - SECRET_DECALS' |
 | 3 | `i, mat_desc` | `app/client/decal.h:38` | the FAIL_IFs'; NAME 1 [color]: neutral |
 | 3 | `distance_calc_client.h` | `app/client/distance_calc_client.h:15` | header name assumed from the client's distance_calc_client.cpp |
@@ -30326,6 +29829,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `Font` | `app/client/fontsys.h:103` | the assert's |
 | 3 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | the header of fontsys_cursor.cpp |
 | 3 | `FrameInterfaceClass` | `app/client/frameint.h:17` | class-from-file (D24) for frameint.cpp, as backint.cpp's BackInterfaceClass |
+| 3 | `Activate` | `app/client/frameint.h:23` | override of the NAME 5 virtual |
 | 3 | `gadget.h` | `app/client/gadget.h:20` | header name assumed from the client's gadget.cpp |
 | 3 | `Is_Enabled` | `app/client/gadget.h:88` | gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11 |
 | 3 | `Flash` | `app/client/gadget.h:128` | the asserts' |
@@ -30373,6 +29877,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `BuffGadgetClass` | `app/client/gd_buffgadg.h:63` | class-from-file (D24) for app\Client\gd_buffgadg.cpp |
 | 3 | `BuffInfo` | `app/client/gd_buffgadg.h:75` | the assert's 'buffinfo' (ui_buff.cpp) |
 | 3 | `BuffCount` | `app/client/gd_buffgadg.h:80` | the assert's |
+| 3 | `Get_Bounding_Box` | `app/client/gd_dynamicelement.h:31` | override of the NAME 5 virtual |
 | 3 | `gd_dynamicwindow.h` | `app/client/gd_dynamicwindow.h:16` | header name assumed from the client's gd_dynamicwindow.cpp |
 | 3 | `DynamicWindowGadgetClass` | `app/client/gd_dynamicwindow.h:24` | class-from-file (D24) for app\Client\gd_dynamicwindow.cpp |
 | 3 | `DynamicObject` | `app/client/gd_dynamicwindow.h:35` | the FAIL_IF's |
@@ -30382,6 +29887,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `GaugeGadgetClass` | `app/client/gd_gauge.h:77` | class-from-file (D24) for app\Client\gd_gauge.cpp |
 | 3 | `Current` | `app/client/gd_gauge.h:89` | the assert's |
 | 3 | `InvDataClass` | `app/client/gd_inv_slider.cpp:10` | Peek_Inv_Data, inv_data's __FILE__ 0xB90004 |
+| 3 | `Set_Value` | `app/client/gd_inv_slider.cpp:129` | override of the NAME 5 virtual |
 | 3 | `inventory` | `app/client/gd_inv_slider.h:19` | the FAIL_IF's; NAME 1 [layer]: GadgetSlider's |
 | 3 | `event` | `app/client/gd_inv_slider.h:25` | the FAIL_IF's; NAME 1 [slot_data]: as ui_slot_data.cpp's |
 | 3 | `Is_Attached` | `app/client/gd_inv_slider.h:26` | the FAIL_IFs' |
@@ -30432,6 +29938,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `InterfaceStaticSortListClass` | `app/client/interface_static_sort_list.h:97` | class-from-file (D24) for app\client\interface_static_sort_list.cpp |
 | 3 | `intrface.h` | `app/client/intrface.h:22` | header name assumed from the client's intrface.cpp |
 | 3 | `InterfaceClass` | `app/client/intrface.h:93` | by convention (D24) from the client's intrface.cpp (constructors 0x540A90 / 0x540D30, table 0xAEEF98) |
+| 3 | `Activate` | `app/client/intrface.h:100` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/intrface.h:104` | override of the NAME 5 virtual |
+| 3 | `Set_Control_Keys` | `app/client/intrface.h:107` | override of the NAME 5 virtual |
 | 3 | `Is_Active` | `app/client/intrface.h:122` | the asserts' |
 | 3 | `Is_Partially_Deactivated` | `app/client/intrface.h:123` | the assert's |
 | 3 | `View` | `app/client/intrface.h:127` | the assert's |
@@ -30503,6 +30012,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `map_pip.h` | `app/client/map_pip.h:15` | header name assumed from the client's map_pip.cpp |
 | 3 | `ViewportGadget` | `app/client/map_pip.h:63` | the FAIL_IF's |
 | 3 | `Interface` | `app/client/map_pip.h:64` | the FAIL_IF's |
+| 3 | `Process_Messages` | `app/client/mclient.h:19` | override of the NAME 5 virtual |
 | 3 | `mouse_targeting.h` | `app/client/mouse_targeting.h:15` | header name assumed from the client's mouse_targeting.cpp |
 | 3 | `MeshSoundClass` | `app/client/mv3dview.h:30` | class-from-file (D24) for meshsnd.cpp |
 | 3 | `mesh` | `app/client/mv3dview.h:35` | the assert's |
@@ -30518,8 +30028,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `nlp.h` | `app/client/nlp.h:13` | by convention from nlp.cpp |
 | 3 | `option.h` | `app/client/option.h:22` | header name assumed from the client's option.cpp |
 | 3 | `As_Space_Client` | `app/client/pdaint.cpp:30` | the FAIL_IF's in ui_manu.cpp |
+| 3 | `Activate` | `app/client/pdaint.h:53` | override of the NAME 5 virtual |
 | 3 | `manager` | `app/client/pdaint.h:57` | the FAIL_IF's |
-| 3 | `manager` | `app/client/pdaint.h:58` | the FAIL_IF's |
+| 3 | `manager` | `app/client/pdaint.h:58` | the FAIL_IF's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 3 | `num_items, num_slots` | `app/client/pdaint.h:69` | the FAIL_IFs'; NAME 1 [type]: neutral |
 | 3 | `Get_Client` | `app/client/pdaint.h:73` | the FAIL_IFs' |
 | 3 | `OpenedCargoInterface` | `app/client/pdaint.h:82` | the assert's |
@@ -30546,6 +30057,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `sbase_info.h` | `app/client/sbase_info.h:20` | header name assumed from the client's sbase_info.cpp |
 | 3 | `StarbaseNPCClass` | `app/client/sbase_info.h:58` | by the other two classes' names and the assert '!npc' |
 | 3 | `StarbaseInfoClass` | `app/client/sbase_info.h:126` | by convention (D24) from the client's file sbase_info.cpp and its message category 'Starbase Info' |
+| 3 | `Activate` | `app/client/sbaseview.h:55` | override of the NAME 5 virtual |
 | 3 | `AmbientAvatar` | `app/client/sbaseview.h:201` | 0x633180's FAIL_IF '!Avatar && !AmbientAvatar' |
 | 3 | `NameTag` | `app/client/sbaseview.h:202` | 0x633180's FAIL_IF '!NameTag' |
 | 3 | `ExtraBones` | `app/client/sbaseview.h:252` | 0x634140's G_ASSERT 'ExtraBones' (l.862) |
@@ -30569,6 +30081,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `GalaxyMapClient` | `app/client/sclient.h:96` | class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes) |
 | 3 | `EnvironmentMapManagerClass` | `app/client/sclient.h:101` | by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it |
 | 3 | `ProjDecalManagerClass` | `app/client/sclient.h:105` | class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector) |
+| 3 | `Activate` | `app/client/sclient.h:178` | override of the NAME 5 virtual |
 | 3 | `ViewClass` | `app/client/sclient.h:215` | class-from-file (D24) for view.cpp |
 | 3 | `As_Main_View` | `app/client/sclient.h:228` | ui_cpit.cpp's G_ASSERT 'View->As_Main_View()' |
 | 3 | `InterfaceObjects` | `app/client/sclient.h:242` | the assert's |
@@ -30577,6 +30090,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `RadarSystemClass` | `app/client/sclient.h:334` | class-from-file (D24) for radar_system.cpp |
 | 3 | `CameraEffectsClass` | `app/client/sclient.h:428` | class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
 | 3 | `CameraEffectsClass` | `app/client/sclient.h:444` | class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
+| 3 | `Activate` | `app/client/sclient.h:490` | override of the NAME 5 virtual |
 | 3 | `PlayerPIP` | `app/client/sclient.h:507` | the asserts' (line 145) |
 | 3 | `OtherPIP` | `app/client/sclient.h:508` | the asserts' (line 146) |
 | 3 | `State` | `app/client/sclient.h:509` | the destructor's G_ASSERT 'State == UI_CLOSED' (line 82) |
@@ -30718,6 +30232,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `tsk_smovie.h` | `app/client/tasks/tsk_smovie.h:17` | header name assumed from the client's tsk_smovie.cpp |
 | 3 | `textgadg.h` | `app/client/textgadg.h:20` | header name assumed from the client's textgadg.cpp |
 | 3 | `print, s_size, cursorpos, prompt` | `app/client/textgadg.h:50` | the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes |
+| 3 | `Get_Bounding_Box` | `app/client/textgadg.h:76` | override of the NAME 5 virtual |
 | 3 | `pwidth, cp` | `app/client/textgadg.h:81` | the asserts'; NAME 1 [string, font]: neutral |
 | 3 | `TimeMgrClass` | `app/client/time_mgr.h:19` | D24, the client's file time_mgr.cpp |
 | 3 | `tooltip.h` | `app/client/tooltip.h:17` | header name assumed from the client's tooltip.cpp |
@@ -30726,10 +30241,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `As_Space_Client` | `app/client/ui_analyze.cpp:32` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | the assert's |
 | 3 | `UIAnalyzeClass` | `app/client/ui_analyze.h:26` | class-from-file (D24) for app\client\ui_analyze.cpp |
+| 3 | `Activate` | `app/client/ui_analyze.h:32` | override of the NAME 5 virtual |
 | 3 | `State` | `app/client/ui_analyze.h:55` | the destructor's G_ASSERT 'State == UI_CLOSED' |
 | 3 | `As_Space_Client` | `app/client/ui_attrb.cpp:96` | the FAIL_IF's in ui_manu.cpp |
+| 3 | `Activate` | `app/client/ui_attrb.h:26` | override of the NAME 5 virtual |
 | 3 | `SkillDataClass` | `app/client/ui_attrb_skills.cpp:33` | skill_data.cpp |
 | 3 | `As_Space_Client` | `app/client/ui_attrb_skills.cpp:88` | the FAIL_IF's in ui_manu.cpp |
+| 3 | `Activate` | `app/client/ui_attrb_skills.h:23` | override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/ui_attrb_skills.h:43` | Init's FAIL_IF '!InterfaceMesh' (l.121) |
 | 3 | `As_Space_Client` | `app/client/ui_avatar_cust.cpp:136` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `AvatarID` | `app/client/ui_avatar_cust.cpp:139` | client.h's ClientClass::AvatarID |
@@ -30737,21 +30255,27 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `UIAvatarDialogClass` | `app/client/ui_avatar_dialog.h:25` | class-from-file (D24) for ui_avatar_dialog.cpp |
 | 3 | `UI_CLOSED` | `app/client/ui_avatar_dialog.h:30` | the assert's |
 | 3 | `NUM_ANSWERS` | `app/client/ui_avatar_dialog.h:32` | the FAIL_IFs' |
+| 3 | `Activate` | `app/client/ui_avatar_dialog.h:38` | override of the NAME 5 virtual |
 | 3 | `State` | `app/client/ui_avatar_dialog.h:52` | the assert's |
 | 3 | `AvatarRObj` | `app/client/ui_avatar_dialog.h:55` | the FAIL_IF '!AvatarRObj' |
 | 3 | `AvatarCreationInterface` | `app/client/ui_avatr.cpp:361` | the client's RTTI (0xB7B848: SignalBaseClass::MemberCallback<GadgetClass,AvatarCreationInterface,...>) |
 | 3 | `AvatarSelectionInterface` | `app/client/ui_avsel.h:21` | the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>) |
 | 3 | `BuddyReferralUI` | `app/client/ui_avsel.h:69` | the assert's |
+| 3 | `Activate` | `app/client/ui_bio.h:20` | override of the NAME 5 virtual |
 | 3 | `MAX_BUFF_ELEMENTS` | `app/client/ui_buff.cpp:187` | the assert's (the ship's BuffArray.N.Elements count) |
+| 3 | `Activate` | `app/client/ui_buff.h:21` | override of the NAME 5 virtual |
 | 3 | `slot` | `app/client/ui_buff.h:27` | the asserts'  // NAME 5: thunk order probable, binary.md 5.11 |
 | 3 | `BuffTable` | `app/client/ui_buff.h:32` | the asserts' 'BuffTable[slot]' |
 | 3 | `As_Space_Client` | `app/client/ui_chat_panel.cpp:57` | ui_manu.cpp's FAIL_IF's |
 | 3 | `NUM_COMBO` | `app/client/ui_chat_panel.h:28` | the assert's |
+| 3 | `Activate` | `app/client/ui_chat_panel.h:42` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_chat_panel.h:46` | override of the NAME 5 virtual |
 | 3 | `manager` | `app/client/ui_chat_panel.h:48` | the FAIL_IF's |
-| 3 | `manager` | `app/client/ui_chat_panel.h:49` | the FAIL_IF's |
+| 3 | `manager` | `app/client/ui_chat_panel.h:49` | the FAIL_IF's  // NAME 3: override of the NAME 5 virtual |
 | 3 | `chat_int` | `app/client/ui_chat_panel.h:100` | the FAIL_IF's; NAME 1 [event]: neutral |
 | 3 | `ChatInt` | `app/client/ui_chat_panel.h:130` | the assert's 'ChatInt.Peek()' |
 | 3 | `Is_Message_Button_Showing` | `app/client/ui_chat_panel.h:158` | the FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_chat_panel_base.h:29` | override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/ui_chat_panel_base.h:43` | the FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()' (0x56DE60) |
 | 3 | `Interface_Mesh` | `app/client/ui_chat_panel_base.h:44` | ui_chat_window.cpp's assert '!Interface_Mesh()' (0x56F780) |
 | 3 | `MovableBackGadget` | `app/client/ui_chat_panel_base.h:47` | the FAIL_IF 'MovableBackGadget' (0x56D970) |
@@ -30760,30 +30284,39 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `BRBone` | `app/client/ui_chat_window.h:29` | the assert's 'chat_win->BRBone' |
 | 3 | `ChatWindow` | `app/client/ui_chat_window.h:37` | the assert's 'window->ChatWindow' |
 | 3 | `history` | `app/client/ui_chat_window.h:45` | the asserts' ChatHistory; NAME 1 [client, edit]: neutral |
+| 3 | `Activate` | `app/client/ui_chat_window.h:48` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_chat_window.h:51` | override of the NAME 5 virtual |
 | 3 | `manager` | `app/client/ui_chat_window.h:52` | the FAIL_IF's |
-| 3 | `manager` | `app/client/ui_chat_window.h:53` | the FAIL_IF's |
+| 3 | `manager` | `app/client/ui_chat_window.h:53` | the FAIL_IF's  // NAME 3: override of the NAME 5 virtual |
 | 3 | `vp` | `app/client/ui_chat_window.h:79` | the FAIL_IF's |
 | 3 | `ChatHistory` | `app/client/ui_chat_window.h:81` | the assert's '!ChatHistory' |
 | 3 | `std:` | `app/client/ui_chat_window.h:83` | the assert's '!ChatWindows.empty()' |
 | 3 | `DestBttnText` | `app/client/ui_chat_window.h:89` | the assert's '!DestBttnText' |
+| 3 | `Activate` | `app/client/ui_chat_window_split.h:34` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_chat_window_split.h:37` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_cinfo.cpp:25` | the FAIL_IF's in ui_manu.cpp |
+| 3 | `Activate` | `app/client/ui_cinfo.h:22` | override of the NAME 5 virtual |
 | 3 | `Get_Client` | `app/client/ui_cinfo.h:31` | the FAIL_IF's |
 | 3 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | header name by convention (D24) from the client's ui_combobox.cpp |
 | 3 | `UIComboBoxClass` | `app/client/ui_combobox.h:50` | class-from-file (D24) |
+| 3 | `Activate` | `app/client/ui_combobox.h:56` | override of the NAME 5 virtual |
 | 3 | `AttachBone` | `app/client/ui_combobox.h:86` | the assert's |
 | 3 | `std:` | `app/client/ui_commands.h:21` | the ini key |
 | 3 | `std:` | `app/client/ui_commands.h:22` | the ini key |
+| 3 | `Activate` | `app/client/ui_commands.h:33` | override of the NAME 5 virtual |
 | 3 | `CtrnGadgetClass` | `app/client/ui_cpit.cpp:206` | ctrngadg.h's (D24 class-from-file) |
 | 3 | `SoundManagerClass` | `app/client/ui_cpit.cpp:389` | class-from-file (D24) for app\client\sound_manager.cpp |
 | 3 | `manager` | `app/client/ui_cpit.h:113` | the FAIL_IF's |
-| 3 | `manager` | `app/client/ui_cpit.h:114` | the FAIL_IF's |
+| 3 | `manager` | `app/client/ui_cpit.h:114` | the FAIL_IF's  // NAME 3: override of the NAME 5 virtual |
 | 3 | `hulk` | `app/client/ui_cpit.h:118` | the FAIL_IF's |
 | 3 | `HulkUI` | `app/client/ui_cpit.h:143` | the assert's |
 | 3 | `Scan` | `app/client/ui_cpit.h:146` | its file's (ui_scan.cpp) |
 | 3 | `CurrentHarvestable` | `app/client/ui_cpit.h:154` | the asserts' |
 | 3 | `As_Space_Client` | `app/client/ui_cpit_inv.cpp:20` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `UICpitInvClass` | `app/client/ui_cpit_inv.h:18` | class-from-file (D24) for app\Client\ui_cpit_inv.cpp |
+| 3 | `Activate` | `app/client/ui_cpit_inv.h:24` | override of the NAME 5 virtual |
 | 3 | `UIDynamicWindowClass` | `app/client/ui_dynamicwindow.h:24` | class-from-file (D24) for app\Client\ui_dynamicwindow.cpp |
+| 3 | `Activate` | `app/client/ui_dynamicwindow.h:29` | override of the NAME 5 virtual |
 | 3 | `MainWindow` | `app/client/ui_dynamicwindow.h:52` | the FAIL_IF's |
 | 3 | `ui_experience.h` | `app/client/ui_experience.h:5` | provisional header name for ui_experience.cpp |
 | 3 | `UIExperienceClass` | `app/client/ui_experience.h:20` | class-from-file (D24) for app\client\ui_experience.cpp |
@@ -30794,11 +30327,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | header name assumed from the client's ui_faction_panel.cpp |
 | 3 | `As_Space_Client` | `app/client/ui_friends.cpp:31` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UIFriendsClass` | `app/client/ui_friends.h:32` | class-from-file (D24) for app\client\ui_friends.cpp |
+| 3 | `Activate` | `app/client/ui_friends.h:44` | override of the NAME 5 virtual |
 | 3 | `Selection` | `app/client/ui_friends.h:66` | the asserts' |
 | 3 | `std:` | `app/client/ui_friends.h:71` | the asserts' |
 | 3 | `Get_Interface` | `app/client/ui_group.h:24` | the asserts' |
+| 3 | `Process_Input` | `app/client/ui_group.h:91` | override of the NAME 5 virtual |
 | 3 | `manager` | `app/client/ui_group.h:92` | the FAIL_IF's |
-| 3 | `manager` | `app/client/ui_group.h:93` | the FAIL_IF's |
+| 3 | `manager` | `app/client/ui_group.h:93` | the FAIL_IF's  // NAME 3: override of the NAME 5 virtual |
 | 3 | `std:` | `app/client/ui_group.h:96` | the asserts' |
 | 3 | `SymbolChatUI` | `app/client/ui_group.h:127` | the FAIL_IF's |
 | 3 | `Members` | `app/client/ui_group.h:128` | the asserts' |
@@ -30806,10 +30341,14 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `ui_groupfind.cpp` | `app/client/ui_groupfind.cpp:35` | the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3) |
 | 3 | `ui_groupfind.cpp` | `app/client/ui_groupfind.cpp:36` | the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3) |
 | 3 | `UIGroupFindClass` | `app/client/ui_groupfind.h:43` | class-from-file (D24) for ui_groupfind.cpp (its tooltips' 'UI_GROUPFIND') |
+| 3 | `Activate` | `app/client/ui_groupfind.h:49` | override of the NAME 5 virtual |
 | 3 | `std:` | `app/client/ui_groupfind.h:69` | the assert's |
 | 3 | `As_Space_Client` | `app/client/ui_groupopt.cpp:27` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UIGroupOptClass` | `app/client/ui_groupopt.h:16` | class-from-file (D24) for ui_groupopt.cpp |
+| 3 | `Activate` | `app/client/ui_groupopt.h:22` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_guild.cpp:96` | ui_manu.cpp's FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_guild.h:29` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_guild_list.h:22` | override of the NAME 5 virtual |
 | 3 | `ui_hdamg.h` | `app/client/ui_hdamg.h:15` | the header of ui_hdamg.cpp |
 | 3 | `As_Space_Client` | `app/client/ui_hot_keys.cpp:21` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `UIHotKeysClass` | `app/client/ui_hot_keys.h:14` | class-from-file (D24) for app\Client\ui_hot_keys.cpp |
@@ -30838,11 +30377,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `As_Space_Client` | `app/client/ui_jobs.cpp:28` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | the assert's |
 | 3 | `UIJobsClass` | `app/client/ui_jobs.h:49` | class-from-file (D24) for app\client\ui_jobs.cpp |
+| 3 | `Activate` | `app/client/ui_jobs.h:55` | override of the NAME 5 virtual |
 | 3 | `State` | `app/client/ui_jobs.h:88` | the assert's |
 | 3 | `std:` | `app/client/ui_jobs.h:96` | the FAIL_IF's |
 | 3 | `ui_line_display.h` | `app/client/ui_line_display.h:20` | header name assumed from the client's ui_line_display.cpp |
+| 3 | `Activate` | `app/client/ui_line_display.h:82` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_line_display.h:85` | override of the NAME 5 virtual |
+| 3 | `Set_Control_Keys` | `app/client/ui_line_display.h:87` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_log.cpp:28` | ui_manu.cpp's FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_log.cpp:52` | override of the NAME 5 virtual |
 | 3 | `EnvironmentMapManagerClass` | `app/client/ui_login.cpp:211` | by convention (D24) from the client's env_map_manager.cpp |
+| 3 | `Process_Input` | `app/client/ui_login.cpp:231` | override of the NAME 5 virtual |
 | 3 | `event` | `app/client/ui_login.cpp:243` | the FAIL_IF's; NAME 1 [sender]: the callback's type |
 | 3 | `AccountMenu` | `app/client/ui_login.cpp:246` | the G_ASSERT's |
 | 3 | `As_Space_Client` | `app/client/ui_manu.cpp:186` | the FAIL_IF's |
@@ -30850,6 +30395,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `USER_INPUT` | `app/client/ui_manu.h:64` | the asserts' |
 | 3 | `UI_CLOSED` | `app/client/ui_manu.h:70` | the assert's |
 | 3 | `UIManuClass` | `app/client/ui_manu.h:77` | class-from-file (D24) for app\client\ui_manu.cpp |
+| 3 | `Activate` | `app/client/ui_manu.h:83` | override of the NAME 5 virtual |
 | 3 | `bttn_name` | `app/client/ui_manu.h:122` | the FAIL_IF's; NAME 1 [id, tech_level, plain]: neutral |
 | 3 | `tech_level, source` | `app/client/ui_manu.h:124` | the asserts'; NAME 1 [on]: neutral |
 | 3 | `source` | `app/client/ui_manu.h:125` | the assert's; NAME 1 [on]: neutral |
@@ -30859,6 +30405,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `client` | `app/client/ui_mesh.h:29` | the assert's |
 | 3 | `Peek_Object` | `app/client/ui_mesh.h:34` | the assert's |
 | 3 | `InterfaceMesh` | `app/client/ui_mesh.h:76` | the asserts' '(InterfaceMesh != 0)' (l.47) / FAIL_IF '!InterfaceMesh' (l.101) |
+| 3 | `Activate` | `app/client/ui_mfd.h:77` | override of the NAME 5 virtual |
 | 3 | `Set_Turn_To` | `app/client/ui_mfd.h:99` | the client's label |
 | 3 | `Set_Dist` | `app/client/ui_mfd.h:100` | the client's label |
 | 3 | `Set_ETA` | `app/client/ui_mfd.h:101` | the client's label |
@@ -30880,6 +30427,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `As_Space_Client` | `app/client/ui_missn.cpp:30` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:24` | the G_ASSERTs' (l.397, 473, 528); its value from 0x5C4C90's loop |
 | 3 | `NO_CURRENT_MISSION` | `app/client/ui_missn.h:25` | the G_ASSERT's (l.688); its value from the constructor's +0xC8 |
+| 3 | `Activate` | `app/client/ui_missn.h:30` | override of the NAME 5 virtual |
 | 3 | `cur_mission_idx` | `app/client/ui_missn.h:36` | the FAIL_IF's |
 | 3 | `new_mission` | `app/client/ui_missn.h:39` | the FAIL_IFs' |
 | 3 | `Get_Client` | `app/client/ui_missn.h:40` | the FAIL_IF's |
@@ -30889,7 +30437,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `CurrentMission` | `app/client/ui_missn.h:51` | the G_ASSERT's (l.688) |
 | 3 | `CurrentMissions` | `app/client/ui_missn.h:52` | the G_ASSERT's (l.689) |
 | 3 | `UIMountClass` | `app/client/ui_mount.h:30` | class-from-file (D24) for ui_mount.cpp |
+| 3 | `Activate` | `app/client/ui_mount.h:36` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_option_account.h:16` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_option_channel.h:19` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_option_check.h:18` | override of the NAME 5 virtual |
 | 3 | `set` | `app/client/ui_option_control_keys.cpp:346` | control_keys_manager.cpp's 'set' |
+| 3 | `Activate` | `app/client/ui_option_control_keys.h:27` | override of the NAME 5 virtual |
 | 3 | `dialog_name` | `app/client/ui_option_control_keys.h:36` | the FAIL_IF's; NAME 1 [text]: 0x588A70's |
 | 3 | `bttn` | `app/client/ui_option_control_keys.h:37` | the FAIL_IF's; NAME 1 [text]: neutral |
 | 3 | `std:` | `app/client/ui_option_control_keys.h:39` | the FAIL_IF 'keys_it == CurrentKeys.end()' |
@@ -30899,29 +30452,42 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `Secondary` | `app/client/ui_option_control_keys.h:46` | the FAIL_IF '!Secondary[lp]' |
 | 3 | `DialogBoxUI` | `app/client/ui_option_control_keys.h:50` | the FAIL_IF '!DialogBoxUI' |
 | 3 | `DialogBoxID` | `app/client/ui_option_control_keys.h:51` | the FAIL_IF '!DialogBoxID' |
+| 3 | `Activate` | `app/client/ui_option_font.h:39` | override of the NAME 5 virtual |
 | 3 | `std:` | `app/client/ui_option_font.h:53` | the FAIL_IF 'FontNames.empty()' |
+| 3 | `Activate` | `app/client/ui_option_main.h:16` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_option_quit.h:16` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_option_slider.h:21` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_pda_cargo.cpp:37` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `UIPdaCargoClass` | `app/client/ui_pda_cargo.h:21` | class-from-file (D24) for app\Client\ui_pda_cargo.cpp |
+| 3 | `Activate` | `app/client/ui_pda_cargo.h:28` | override of the NAME 5 virtual |
 | 3 | `Get_Client` | `app/client/ui_pda_cargo.h:35` | the FAIL_IF's |
 | 3 | `InterfaceMesh` | `app/client/ui_pda_cargo.h:39` | the FAIL_IF's |
 | 3 | `As_Space_Client` | `app/client/ui_pda_equip.cpp:35` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `UIPdaEquipClass` | `app/client/ui_pda_equip.h:39` | class-from-file (D24) for app\Client\ui_pda_equip.cpp |
 | 3 | `ENGINE_SLOT` | `app/client/ui_pda_equip.h:43` | the asserts' (the last three: 0x5D2850's names) |
+| 3 | `Activate` | `app/client/ui_pda_equip.h:47` | override of the NAME 5 virtual |
 | 3 | `bttn_idx` | `app/client/ui_pda_equip.h:52` | the assert's; NAME 1 [name, index]: the base's |
 | 3 | `Get_Client` | `app/client/ui_pda_equip.h:57` | the FAIL_IF's |
 | 3 | `InterfaceMesh` | `app/client/ui_pda_equip.h:59` | the FAIL_IF's |
 | 3 | `UIPetitionAvatarPipClass` | `app/client/ui_petition_avatar_pip.h:15` | class-from-file (D24) for ui_petition_avatar_pip.cpp |
+| 3 | `Activate` | `app/client/ui_petition_avatar_pip.h:21` | override of the NAME 5 virtual |
 | 3 | `USER_SELECT_NO, USER_SELECT_OK` | `app/client/ui_petition_entry.h:17` | the asserts'; NAME 1 [USER_SELECT_YES]: neutral |
+| 3 | `Activate` | `app/client/ui_petition_entry.h:29` | override of the NAME 5 virtual |
 | 3 | `Get_Client` | `app/client/ui_petition_entry.h:42` | the FAIL_IFs' |
 | 3 | `SubjectEditor` | `app/client/ui_petition_entry.h:45` | the FAIL_IF '!SubjectEditor' |
 | 3 | `Confirm` | `app/client/ui_petition_entry.h:47` | the FAIL_IF '!Confirm' |
+| 3 | `Activate` | `app/client/ui_petition_player.h:20` | override of the NAME 5 virtual |
 | 3 | `choice` | `app/client/ui_petition_player_entry.cpp:179` | the assert's |
 | 3 | `sclient` | `app/client/ui_petition_player_entry.cpp:315` | the FAIL_IF's |
 | 3 | `NameEditor` | `app/client/ui_petition_player_entry.h:23` | the FAIL_IF '!NameEditor' |
+| 3 | `Activate` | `app/client/ui_petition_player_entry.h:34` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_ping.h:25` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_playeropt.cpp:28` | ui_manu.cpp's FAIL_IF's |
 | 3 | `Selection` | `app/client/ui_playeropt.h:52` | the assert's |
 | 3 | `As_Space_Client` | `app/client/ui_popup_browser.cpp:21` | ui_manu.cpp's FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_popup_browser.h:18` | override of the NAME 5 virtual |
 | 3 | `ui_popupmsg.cpp` | `app/client/ui_popupmsg.cpp:61` | the G_ASSERT's |
+| 3 | `Process_Input` | `app/client/ui_popupmsg.h:35` | override of the NAME 5 virtual |
 | 3 | `uimesh` | `app/client/ui_proc.h:17` | the FAIL_IFs' '!uimesh' (0x5DCD20 l.36) |
 | 3 | `uimesh, anim_name` | `app/client/ui_proc.h:35` | the FAIL_IFs'; NAME 1 [loop, a..d]: neutral |
 | 3 | `uimesh, morph_anim` | `app/client/ui_proc.h:43` | the FAIL_IFs'; NAME 1 [loop, a..d]: neutral |
@@ -30933,25 +30499,41 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `DeleteSelf` | `app/client/ui_proc_impl.h:60` | the FAIL_IF's |
 | 3 | `StartFrame` | `app/client/ui_proc_impl.h:62` | the FAIL_IF's 'StartFrame > EndFrame' |
 | 3 | `EndFrame` | `app/client/ui_proc_impl.h:63` | the FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_pterm.h:35` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_pterm.h:38` | override of the NAME 5 virtual |
 | 3 | `UIPTMisClass` | `app/client/ui_ptmis.h:36` | class-from-file (D24) for app\Client\ui_ptmis.cpp |
+| 3 | `Activate` | `app/client/ui_ptmis.h:42` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_ptmis.h:45` | override of the NAME 5 virtual |
 | 3 | `ListScreen` | `app/client/ui_ptmis.h:52` | the G_ASSERT's |
 | 3 | `DescScreen` | `app/client/ui_ptmis.h:53` | the G_ASSERT's |
 | 3 | `UIPTNewClass` | `app/client/ui_ptnew.h:36` | class-from-file (D24) for app\Client\ui_ptnew.cpp |
+| 3 | `Activate` | `app/client/ui_ptnew.h:42` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_ptnew.h:45` | override of the NAME 5 virtual |
 | 3 | `ListScreen` | `app/client/ui_ptnew.h:52` | the G_ASSERT's |
 | 3 | `DescScreen` | `app/client/ui_ptnew.h:53` | the G_ASSERT's |
 | 3 | `UIPTPplClass` | `app/client/ui_ptppl.h:39` | class-from-file (D24) for app\Client\ui_ptppl.cpp |
+| 3 | `Activate` | `app/client/ui_ptppl.h:45` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_ptppl.h:48` | override of the NAME 5 virtual |
 | 3 | `ListScreen` | `app/client/ui_ptppl.h:55` | the G_ASSERT's |
 | 3 | `DescScreen` | `app/client/ui_ptppl.h:56` | the G_ASSERT's |
 | 3 | `As_Space_Client` | `app/client/ui_ptrade.cpp:32` | ui_manu.cpp's FAIL_IF's |
+| 3 | `Activate` | `app/client/ui_radio_admin.h:22` | override of the NAME 5 virtual |
 | 3 | `ui_radio_entry.h` | `app/client/ui_radio_entry.h:4` | header name assumed from the client's ui_radio_entry.cpp |
 | 3 | `UIRadioEntryClass` | `app/client/ui_radio_entry.h:14` | class-from-file (D24) for app\client\ui_radio_entry.cpp |
+| 3 | `Activate` | `app/client/ui_radio_entry.h:20` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_radio_join.h:20` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_radio_list.h:22` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_radio_main.h:18` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_refinery.cpp:30` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UI_CLOSED` | `app/client/ui_refinery.cpp:50` | the assert's |
 | 3 | `UIRefineryClass` | `app/client/ui_refinery.h:20` | class-from-file (D24) for app\client\ui_refinery.cpp |
+| 3 | `Activate` | `app/client/ui_refinery.h:26` | override of the NAME 5 virtual |
 | 3 | `State` | `app/client/ui_refinery.h:60` | the assert's |
 | 3 | `ui_registration.h` | `app/client/ui_registration.h:16` | header name assumed from ui_registration.cpp |
+| 3 | `Process_Input` | `app/client/ui_registration.h:84` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_scan.cpp:27` | the FAIL_IF's |
 | 3 | `Get_Interface` | `app/client/ui_scan.h:29` | the assert's |
+| 3 | `Activate` | `app/client/ui_scan.h:56` | override of the NAME 5 virtual |
 | 3 | `Peek_Object` | `app/client/ui_scan.h:70` | the FAIL_IF's |
 | 3 | `Get_Client` | `app/client/ui_scan.h:71` | the FAIL_IF's |
 | 3 | `ManagedFontClass` | `app/client/ui_scut.cpp:18` | fontmanager.h's (0x6D1D80; a void return linked to no definition: the POC's generated stand-in) |
@@ -30986,24 +30568,29 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
 | 3 | `event, gadget` | `app/client/ui_ship_cust.h:88` | the FAIL_IFs' |
 | 3 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | 0x61B760's G_ASSERT (l.1108) |
-| 3 | `environmentmapmanager` | `app/client/ui_shipcust.h:34` | the assert's |
-| 3 | `decalmaterialmanager` | `app/client/ui_shipcust.h:35` | the assert's; NAME 1 [decal]: neutral |
-| 3 | `event` | `app/client/ui_shipcust.h:109` | the FAIL_IF's; NAME 1 [sender]: the callback's type |
-| 3 | `ColorSliderTexture` | `app/client/ui_shipcust.h:128` | the G_ASSERT's |
+| 3 | `environmentmapmanager` | `app/client/ui_shipcust.h:33` | the assert's |
+| 3 | `decalmaterialmanager` | `app/client/ui_shipcust.h:34` | the assert's; NAME 1 [decal]: neutral |
+| 3 | `event` | `app/client/ui_shipcust.h:108` | the FAIL_IF's; NAME 1 [sender]: the callback's type |
+| 3 | `ColorSliderTexture` | `app/client/ui_shipcust.h:127` | the G_ASSERT's |
 | 3 | `UISInfoClass` | `app/client/ui_sinfo.h:25` | class-from-file (D24) for app\Client\ui_sinfo.cpp |
 | 3 | `FontGroup` | `app/client/ui_skill_info.cpp:38` | the FAIL_IF's 'font_group' |
 | 3 | `UISkillInfoClass` | `app/client/ui_skill_info.h:17` | class-from-file (D24) for app\Client\ui_skill_info.cpp |
+| 3 | `Activate` | `app/client/ui_skill_info.h:22` | override of the NAME 5 virtual |
+| 3 | `Peek_Slot_Data` | `app/client/ui_skill_info.h:27` | override of the NAME 5 virtual |
 | 3 | `SkillRender` | `app/client/ui_skill_info.h:35` | the FAIL_IFs' |
 | 3 | `SkillData` | `app/client/ui_skill_info.h:36` | the FAIL_IFs' |
 | 3 | `DragSlotDataClass` | `app/client/ui_skills.cpp:28` | class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610) |
 | 3 | `Get_Slot` | `app/client/ui_skills.cpp:37` | the assert 'from_slot != SlotDrag->Get_Slot()' |
 | 3 | `UISlotInfoClass` | `app/client/ui_skills.cpp:49` | class-from-file (D24) for app\Client\ui_slot_info.cpp |
+| 3 | `Initialize` | `app/client/ui_skills.cpp:53` | override of the NAME 5 virtual |
 | 3 | `UISkillInfoClass` | `app/client/ui_skills.cpp:66` | class-from-file (D24) for app\Client\ui_skill_info.cpp |
 | 3 | `UISkillsClass` | `app/client/ui_skills.h:14` | class-from-file (D24) for app\Client\ui_skills.cpp |
 | 3 | `DragSlotDataClass` | `app/client/ui_slot_data.cpp:29` | class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610) |
 | 3 | `UISlotInfoClass` | `app/client/ui_slot_data.cpp:41` | class-from-file (D24) for app\Client\ui_slot_info.cpp |
+| 3 | `Initialize` | `app/client/ui_slot_data.cpp:45` | override of the NAME 5 virtual |
 | 3 | `slot_iface` | `app/client/ui_slot_data.cpp:63` | the FAIL_IF's; NAME 2 [name, sclient]: the base's |
 | 3 | `key` | `app/client/ui_slot_data.cpp:66` | as ui_slot_scut.h's |
+| 3 | `Activate` | `app/client/ui_slot_data.h:36` | override of the NAME 5 virtual |
 | 3 | `notch_size` | `app/client/ui_slot_data.h:63` | the FAIL_IFs'; NAME 1 [notches]: neutral |
 | 3 | `notch_size` | `app/client/ui_slot_data.h:64` | the FAIL_IFs'; NAME 1 [notches]: neutral |
 | 3 | `notch_size` | `app/client/ui_slot_data.h:65` | the FAIL_IFs'; NAME 1 [notches]: neutral |
@@ -31016,6 +30603,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `VisibleButtons` | `app/client/ui_slot_data.h:79` | the FAIL_IFs '(VisibleButtons % notch_size) != 0' |
 | 3 | `UISlotInfoClass::_ActiveInterface` | `app/client/ui_slot_info.cpp:22` | the asserts' '_ActiveInterface' |
 | 3 | `UISlotInfoClass` | `app/client/ui_slot_info.h:20` | class-from-file (D24) for app\Client\ui_slot_info.cpp |
+| 3 | `Activate` | `app/client/ui_slot_info.h:25` | override of the NAME 5 virtual |
+| 3 | `Peek_Slot_Data` | `app/client/ui_slot_info.h:29` | override of the NAME 5 virtual |
 | 3 | `_ActiveInterface` | `app/client/ui_slot_info.h:35` | the asserts' |
 | 3 | `SlotRender` | `app/client/ui_slot_scut.h:64` | the FAIL_IF's |
 | 3 | `SlotData` | `app/client/ui_slot_scut.h:88` | the FAIL_IF's |
@@ -31027,9 +30616,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `MAX_FACILITY` | `app/client/ui_starbase.cpp:2900` | the FAIL_IF's |
 | 3 | `As_Space_Client` | `app/client/ui_starbase_light.cpp:46` | ui_manu.cpp's FAIL_IF's |
 | 3 | `AvatarID` | `app/client/ui_starbase_light.cpp:51` | client.h's |
+| 3 | `Activate` | `app/client/ui_starbase_light.cpp:175` | override of the NAME 5 virtual |
 | 3 | `ui_starmap.h` | `app/client/ui_starmap.h:15` | header name assumed from the client's ui_starmap.cpp |
+| 3 | `Activate` | `app/client/ui_starmap.h:38` | override of the NAME 5 virtual |
 | 3 | `manager` | `app/client/ui_starmap.h:42` | the FAIL_IF's |
-| 3 | `manager` | `app/client/ui_starmap.h:43` | the FAIL_IF's |
+| 3 | `manager` | `app/client/ui_starmap.h:43` | the FAIL_IF's  // NAME 3: override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/ui_starmap.h:57` | the FAIL_IF's |
 | 3 | `Viewport` | `app/client/ui_starmap.h:58` | the FAIL_IF's |
 | 3 | `MeshAnim` | `app/client/ui_starmap.h:59` | the FAIL_IF's |
@@ -31042,12 +30633,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `StarbaseTitle` | `app/client/ui_starmap.h:73` | the assert's |
 | 3 | `StarbaseName` | `app/client/ui_starmap.h:74` | the assert's |
 | 3 | `UIStringListClass` | `app/client/ui_string_list.h:42` | class-from-file (D24) for app\Client\ui_string_list.cpp |
+| 3 | `Activate` | `app/client/ui_string_list.h:48` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_string_list.h:51` | override of the NAME 5 virtual |
 | 3 | `std:` | `app/client/ui_string_list.h:60` | the assert's |
+| 3 | `Activate` | `app/client/ui_stringentry.h:16` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/ui_symbolchat.h:36` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_talkt.cpp:31` | ui_manu.cpp's FAIL_IF's |
 | 3 | `BTTN_MORE` | `app/client/ui_talkt.cpp:57` | the FAIL_IF's; NAME 1 [the others]: neutral |
 | 3 | `Quit_Talk_Tree` | `app/client/ui_talkt.cpp:61` | the FAIL_IF's |
-| 3 | `event_id` | `app/client/ui_talkt.h:26` | the FAIL_IFs' |
-| 3 | `packet` | `app/client/ui_talkt.h:28` | the FAIL_IF's '!packet' |
+| 3 | `Activate` | `app/client/ui_talkt.h:22` | override of the NAME 5 virtual |
+| 3 | `event_id` | `app/client/ui_talkt.h:26` | the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual |
+| 3 | `packet` | `app/client/ui_talkt.h:28` | the FAIL_IF's '!packet'  // NAME 5: thunk order probable, binary.md 5.11 |
 | 3 | `action` | `app/client/ui_talkt.h:36` | the FAIL_IF's |
 | 3 | `std:` | `app/client/ui_talkt.h:50` | the FAIL_IF's 'Responses.size()' |
 | 3 | `Buttons` | `app/client/ui_talkt.h:51` | the FAIL_IF's 'Buttons[BTTN_MORE]' |
@@ -31057,22 +30653,38 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `ActiveUI` | `app/client/ui_talkt.h:68` | the asserts' '!ActiveUI' |
 | 3 | `As_Space_Client` | `app/client/ui_talkt_space.cpp:15` | ui_manu.cpp's FAIL_IF's |
 | 3 | `AvatarPIP` | `app/client/ui_talkt_space.h:22` | the FAIL_IF's 'AvatarPIP' (0x64F430, l.102) |
+| 3 | `Activate` | `app/client/ui_test.h:25` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_trade.cpp:45` | ui_manu.cpp's FAIL_IF's |
 | 3 | `UITradeClass` | `app/client/ui_trade.h:25` | class-from-file (D24) for ui_trade.cpp |
+| 3 | `Activate` | `app/client/ui_trade.h:31` | override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/ui_trade.h:60` | the FAIL_IF's |
 | 3 | `PDA` | `app/client/ui_trade.h:72` | the assert's |
 | 3 | `StandardBttnTexture` | `app/client/ui_trade.h:73` | the assert's |
 | 3 | `SelectedBttnTexture` | `app/client/ui_trade.h:74` | the assert's |
 | 3 | `UITreeMClass` | `app/client/ui_treem.h:52` | class-from-file (D24) for app\Client\ui_treem.cpp |
+| 3 | `Activate` | `app/client/ui_treem.h:58` | override of the NAME 5 virtual |
+| 3 | `Process_Input` | `app/client/ui_treem.h:61` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/ui_vault.cpp:33` | the FAIL_IF's in ui_manu.cpp |
 | 3 | `UIVaultClass` | `app/client/ui_vault.h:19` | class-from-file (D24) for app\Client\ui_vault.cpp |
+| 3 | `Activate` | `app/client/ui_vault.h:26` | override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/ui_vault.h:33` | the FAIL_IF's |
 | 3 | `ui_verb.h` | `app/client/ui_verb.h:7` | the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C) |
+| 3 | `Activate` | `app/client/ui_verb.h:45` | override of the NAME 5 virtual |
 | 3 | `uiview.h` | `app/client/uiview.h:15` | the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp') |
+| 3 | `Activate` | `app/client/unknown_515640.h:22` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_56e170.h:36` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_586240.h:25` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_58b680.h:24` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_5b7ab0.h:22` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_5bb250.h:27` | override of the NAME 5 virtual |
 | 3 | `InterfaceMesh` | `app/client/unknown_5bb250.h:36` | the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC) |
+| 3 | `Activate` | `app/client/unknown_5dd960.h:25` | override of the NAME 5 virtual |
 | 3 | `As_Space_Client` | `app/client/unknown_644e50.cpp:46` | ui_manu.cpp's FAIL_IF's |
 | 3 | `AvatarID` | `app/client/unknown_644e50.cpp:51` | client.h's |
 | 3 | `As_Space_Client` | `app/client/unknown_65a020.cpp:23` | ui_manu.cpp's FAIL_IF's |
+| 3 | `Activate` | `app/client/unknown_65a020.h:20` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_6af220.h:24` | override of the NAME 5 virtual |
+| 3 | `Activate` | `app/client/unknown_6b2460.h:23` | override of the NAME 5 virtual |
 | 3 | `CosSize` | `app/client/unknown_7196c0.h:15` | the G_ASSERT's 'cos_occluder_size' |
 | 3 | `InfoCount` | `app/client/unknown_7196c0.h:21` | mainview.cpp's G_ASSERT |
 | 3 | `RSLRegistryClass` | `app/client/unknown_763e00.h:16` | ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1) |
@@ -31834,6 +31446,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `Action` | `app/shared/auxdata/policy.h:81` | after the assert's parameter action (policy.cpp) |
 | 3 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:97` | after the assert's RuleSet (policy.cpp) |
 | 3 | `PolicyClass` | `app/shared/auxdata/policy.h:144` | by convention (D24) from the client's file policy.cpp |
+| 3 | `Initialize` | `app/shared/auxdata/unknown_root.h:54` | override of the NAME 5 virtual |
 | 3 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | header name assumed from the client's avatar_desc.cpp |
 | 3 | `boolpars.h` | `app/shared/boolpars.h:20` | header name assumed from the client's boolpars.cpp |
 | 3 | `BoolParserClass` | `app/shared/boolpars.h:164` | by convention (D24) from the client's file boolpars.cpp (vtable 0xAEA938) |

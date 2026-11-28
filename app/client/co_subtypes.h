@@ -24,7 +24,7 @@ public:
 	virtual void Unknown_20();							// +0x20 0x70E150 (this frame's transform from slot +0x4C, then the base's update)
 	virtual Vector3 Unknown_24();						// +0x24 0x70DD40 (the base's; also the proximity object's +0x34, thunk 0x70E2C0)
 	virtual Vector3 Unknown_2C();						// +0x2C 0x70DDE0 (the base's; also the proximity object's +0x40, thunk 0x70E2D0)
-	virtual float Unknown_30();							// +0x30 0x70DCD0 (Radius)
+	virtual float Get_Radius();							// +0x30 0x70DCD0 (Radius)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_34(float value);				// +0x34 0x70DCF0 (the base's, and the proximity object's +0x04 member)  // NAME 1 [value]: as the base's
 	virtual int Unknown_40();							// +0x40 0x70DCB0 (this)
 	virtual Vector3 Unknown_48();						// +0x48 0x70DD70 (slot +0x4C's x axis)

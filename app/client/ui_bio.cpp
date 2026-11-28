@@ -44,15 +44,15 @@ BioInterface::~BioInterface()
 // 0x560740
 void BioInterface::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 }
 
 // 0x560760
-void BioInterface::Unknown_58()
+void BioInterface::Activate()
 {
 	if (!Active) {
 		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 
@@ -72,7 +72,7 @@ void BioInterface::Unknown_60()
 }
 
 // 0x560800
-bool BioInterface::Unknown_68(int key)
+bool BioInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

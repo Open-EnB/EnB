@@ -18,7 +18,7 @@ public:
 
 	BuffInterface(UIViewClass *view, const LayerClass &layer);	// 0x5608D0 (0xEC bytes; slot 0x5609E0)  // NAME 1 [view, layer]: the base 0x5BB250's (0x50C690 passes the main view)
 	virtual ~BuffInterface();								// 0x560A10
-	virtual void Unknown_58();							// 0x560B30 (the base's, once: Unknown_AC)
+	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x560B60 (the base's, once)
 	virtual void Unknown_60();							// 0x560B90 (0x561030, then the base's)
 

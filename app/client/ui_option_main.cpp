@@ -54,10 +54,10 @@ void UIOptionMainClass::Unknown_54()
 }
 
 // 0x5CE460
-void UIOptionMainClass::Unknown_58()
+void UIOptionMainClass::Activate()
 {
 	if (!Active) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -70,7 +70,7 @@ void UIOptionMainClass::Unknown_5C()
 }
 
 // 0x5CE4A0
-bool UIOptionMainClass::Unknown_68(int key)
+bool UIOptionMainClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)

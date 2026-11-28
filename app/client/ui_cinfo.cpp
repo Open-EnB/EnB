@@ -109,10 +109,10 @@ void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x573CE0
-void CharacterInfoInterface::Unknown_58()
+void CharacterInfoInterface::Activate()
 {
 	if (!Active) {
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown_BE67C4->Add(InterfaceMesh->InterfaceMesh);
 		Unknown_573E80(UnknownB0);
 		UnknownC4[4]->Unknown_40(true);
@@ -137,7 +137,7 @@ void CharacterInfoInterface::Unknown_60()
 }
 
 // 0x573DC0
-bool CharacterInfoInterface::Unknown_68(int key)
+bool CharacterInfoInterface::Process_Input(int key)
 {
 	switch (key) {
 	case 1:
@@ -251,19 +251,19 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 	SpaceClientClass *client = Get_Client()->As_Space_Client();
 	switch (UnknownAC) {
 	case 1:
-		UnknownB4->Unknown_58();
+		UnknownB4->Activate();
 		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->InterfaceMesh);
 		Unknown_5741A0();
 		client->Unknown_744560(4);
 		break;
 	case 2:
-		UnknownB8->Unknown_58();
+		UnknownB8->Activate();
 		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->InterfaceMesh);
 		Unknown_5741A0();
 		client->Unknown_744560(5);
 		break;
 	case 3:
-		UnknownBC->Unknown_58();
+		UnknownBC->Activate();
 		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->InterfaceMesh);
 		Unknown_5741A0();
 		client->Unknown_744560(6);

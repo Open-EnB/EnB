@@ -179,7 +179,7 @@ void UIPdaCargoClass::Unknown_54()
 
 
 // 0x5D03E0
-void UIPdaCargoClass::Unknown_58()
+void UIPdaCargoClass::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	FAIL_IF(!Get_Client()) return;
@@ -188,14 +188,14 @@ void UIPdaCargoClass::Unknown_58()
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
 		float value = Slider->Get_Value();
-		SlotDataInterface::Unknown_58();
-		Slider->Unknown_A4(value, false);
+		SlotDataInterface::Activate();
+		Slider->Set_Value(value, false);
 		bool here = View == sc->Unknown135C;
 		Buttons5[0]->Unknown_40(here);
 		Buttons5[0]->Unknown_8C(!here);
 		Buttons5[4]->Unknown_40(true);
 		Unknown_5D0A50(true);
-		Filter->Unknown_58();
+		Filter->Activate();
 		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
 	}
 }
@@ -215,7 +215,7 @@ void UIPdaCargoClass::Unknown_5C()
 
 
 // 0x5D0620
-bool UIPdaCargoClass::Unknown_68(int key)
+bool UIPdaCargoClass::Process_Input(int key)
 {
 	switch (key) {
 		case 14:
@@ -246,7 +246,7 @@ bool UIPdaCargoClass::Unknown_68(int key)
 		case 21:
 			break;
 		default:
-			return(UIInvClass::Unknown_68(key));
+			return(UIInvClass::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();

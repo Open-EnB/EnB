@@ -23,10 +23,10 @@ public:
 	UIRefineryClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 1 [view, layer]: what 0x69F8F0 passes (as ui_manu.h's)
 	virtual ~UIRefineryClass();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)
 	virtual void Unknown_54();							// 0x5EBC30
-	virtual void Unknown_58();							// 0x5EC270
+	virtual void Activate();							// 0x5EC270  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5EC570
 	virtual void Unknown_60();							// 0x5EC6D0
-	virtual bool Unknown_68(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceClass's, then the two sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5ECBB0(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 1 [index, show, text]: as ui_manu.h's 0x5B1AF0
 	void Unknown_5ECCE0(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 1 [row]: neutral

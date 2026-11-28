@@ -110,7 +110,7 @@ UIPTNewClass::~UIPTNewClass()
 // 0x5DFDC0
 void UIPTNewClass::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 }
 
 inline void UIPTNewClass::Unknown_Make_Rows()
@@ -156,7 +156,7 @@ inline void UIPTNewClass::Unknown_Make_Buttons()
 }
 
 // 0x5DFDE0
-void UIPTNewClass::Unknown_58()
+void UIPTNewClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
@@ -166,7 +166,7 @@ void UIPTNewClass::Unknown_58()
 		Unknown_BE67C4->Add(DescScreen);
 		Unknown_Make_Rows();
 		Unknown_Make_Buttons();
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		Unknown_5E0470();
 	}
 }
@@ -193,7 +193,7 @@ void UIPTNewClass::Unknown_60()
 }
 
 // 0x5E0280
-bool UIPTNewClass::Unknown_68(int key)
+bool UIPTNewClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

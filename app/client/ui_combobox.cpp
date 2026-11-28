@@ -147,7 +147,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 	}
 	AttachBone = Model->Get_Bone_Index(name);
 	Init(NULL);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
@@ -288,9 +288,9 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 }
 
 // 0x579D80
-void UIComboBoxClass::Unknown_58()
+void UIComboBoxClass::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x579DA0
@@ -321,7 +321,7 @@ void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
 
 // NOT EXACT: inline-budget (the client calls Scroll_To_Selected 0x57B2F0 and the items' size(); ours expands them)
 // 0x57A060
-bool UIComboBoxClass::Unknown_68(int key)
+bool UIComboBoxClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -379,7 +379,7 @@ void UIComboBoxClass::Select(int index)
 	}
 	Selected = index;
 	Show_Selected();
-	Owner->Unknown_68(SelectKey);
+	Owner->Process_Input(SelectKey);
 }
 
 // 0x57AD50
@@ -419,7 +419,7 @@ void UIComboBoxClass::Update_Drop_Down()
 					Unknown_5C();
 					Slider->Unknown_66E3A0();
 					Slider->Unknown_40(false);
-					Unknown_58();
+					Activate();
 				}
 			}
 			Update_Rows();
@@ -429,13 +429,13 @@ void UIComboBoxClass::Update_Drop_Down()
 				Slider->Unknown_66FD80(false);
 			}
 			if (State == 0) {
-				Owner->Unknown_68(ToggleKey);
+				Owner->Process_Input(ToggleKey);
 			}
 			break;
 		case 1:
 			if (drop->Is_Hidden()) {
 				Unknown_BE5BC4 = this;
-				Owner->Unknown_68(ToggleKey);
+				Owner->Process_Input(ToggleKey);
 				Unknown_5C();
 				drop->Set_Hidden(0);
 				if ((int)Items.size() > NumRows) {
@@ -443,7 +443,7 @@ void UIComboBoxClass::Update_Drop_Down()
 					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Unknown_40(true);
 					Slider->Unknown_66FD80(false);
-					Slider->Unknown_A4((float)TopItem, 0);
+					Slider->Set_Value((float)TopItem, 0);
 				}
 				if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
 					TopItem = min((unsigned)Selected, Items.size() - NumRows);
@@ -451,7 +451,7 @@ void UIComboBoxClass::Update_Drop_Down()
 				} else {
 					TopItem = 0;
 				}
-				Unknown_58();
+				Activate();
 			}
 			RowsShown += step;
 			if (RowsShown >= (float)NumRows) {
@@ -469,9 +469,9 @@ void UIComboBoxClass::Update_Drop_Down()
 					Slider->Unknown_66E460(Unknown_497300(Mesh->Peek_Object()), false, 0);
 					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Unknown_40(true);
-					Slider->Unknown_A4((float)TopItem, 0);
+					Slider->Set_Value((float)TopItem, 0);
 				}
-				Unknown_58();
+				Activate();
 			}
 			Update_Rows();
 			Anim->Set_Frame(1, RowsShown);

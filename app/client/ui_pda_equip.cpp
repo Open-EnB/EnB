@@ -216,12 +216,12 @@ void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // @0x5D1CA0
-void UIPdaEquipClass::Unknown_58()
+void UIPdaEquipClass::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (Active) return;
 	InterfaceSortScopeClass scope(this);
-	SlotDataInterface::Unknown_58();
+	SlotDataInterface::Activate();
 	Stats->Unknown_6A34E0(true);
 	Exit->Unknown_40(true);
 	RefCountPtr<RenderObjClass> attach = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("ship"));
@@ -272,7 +272,7 @@ void UIPdaEquipClass::Unknown_60()
 
 
 // @0x5D2180
-template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool UIPdaEquipClass::Unknown_68(int key)
+template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool UIPdaEquipClass::Process_Input(int key)
 {
 	FAIL_IF(!InterfaceMesh) return(false);
 	switch (key) {
@@ -281,7 +281,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 			Close_PDA_Of(Get_Client()->As_Space_Client());
 			return(true);
 		case 0xFFF: break;
-		default: return(UIInvClass::Unknown_68(key));
+		default: return(UIInvClass::Process_Input(key));
 	}
 	return(true);
 }

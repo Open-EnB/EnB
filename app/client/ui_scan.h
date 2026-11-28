@@ -53,10 +53,10 @@ public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ScannerInterface();								// 0x60DF90 (deleting 0x60D8A0)
 	virtual void Unknown_54();							// 0x60D8D0
-	virtual void Unknown_58();							// 0x60E1E0
+	virtual void Activate();							// 0x60E1E0  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x60E2C0
 	virtual void Unknown_60();							// 0x60E480
-	virtual bool Unknown_68(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
 	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C
 

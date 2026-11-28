@@ -61,15 +61,15 @@ void Unknown65A020Class::Unknown_54()
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 	RefCountPtr<RenderObjClass> box = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("Box01"));
 	Unknown64.Unknown_6870E0(new UIBackGadget(box), 4, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 // @0x65A4A0
-void Unknown65A020Class::Unknown_58()
+void Unknown65A020Class::Activate()
 {
 	Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	Unknown0B4 = 20;
-	Unknown5BB320Class::Unknown_58();
+	Unknown5BB320Class::Activate();
 }
 
 // @0x65A4E0
@@ -93,7 +93,7 @@ void Unknown65A020Class::Unknown_60()
 }
 
 // @0x65A620
-bool Unknown65A020Class::Unknown_68(int key)
+bool Unknown65A020Class::Process_Input(int key)
 {
 	if (key > 0 && key <= 2) {
 		SoundLibrary::Play_2D_Sound("INTERFACE_MenuSlide01C.wav", 2);

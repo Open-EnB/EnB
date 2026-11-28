@@ -59,7 +59,7 @@ public:
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0
 	virtual SlotDataShortcutGadget *Unknown_A4() { return(NULL); }			// +0xA4 0x670760
 	virtual void Unknown_A8(bool arg);									// +0xA8 0x670CB0 (the render's +0x2C)  // NAME 1 [arg]: neutral
-	virtual void Unknown_AC(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's
+	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's  // NAME 5: thunk order probable, binary.md 5.11
 
 	int Unknown_670910();												// 0x670910 (the render's +0x20, or -1)
 	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)

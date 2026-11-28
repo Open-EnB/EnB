@@ -157,7 +157,7 @@ void Unknown546A80Class::Unknown_54()
 	Unknown9C = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_RANK_ATT", InterfaceMesh.Peek()));
 	UnknownA0 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CREDITS_ATT", InterfaceMesh.Peek()));
 	UnknownA4 = Create_Peek(Unknown_BE67C4->Get_Style("EXP_DEBT_ATT", InterfaceMesh.Peek()));
-	Unknown_10();
+	Initialize();
 }
 
 // @0x5472C0
@@ -167,10 +167,10 @@ void Unknown546A80Class::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // @0x5472F0
-void Unknown546A80Class::Unknown_58()
+void Unknown546A80Class::Activate()
 {
 	if (!Active) {
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		Unknown84->Add_Sub_Object_To_Bone(InterfaceMesh.Peek(), "CHAR_ATTRIB");
 		Unknown_547570();
 		Unknown_5477C0(true);
@@ -215,7 +215,7 @@ void Unknown546A80Class::Unknown_60()
 }
 
 // @0x547550
-bool Unknown546A80Class::Unknown_68(int key)
+bool Unknown546A80Class::Process_Input(int key)
 {
 	return(false);
 }

@@ -150,19 +150,19 @@ void FactionInterface::Unknown_54()
 	UnknownBC->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownBC, 8, View, 1, 0);
 
-	Unknown_10();
+	Initialize();
 }
 
 
 
 
 // 0x58D9F0
-void FactionInterface::Unknown_58()
+void FactionInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Unknown_58DC20(true);
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 
@@ -189,7 +189,7 @@ void FactionInterface::Unknown_60()
 }
 
 // 0x58DB30
-bool FactionInterface::Unknown_68(int key)
+bool FactionInterface::Process_Input(int key)
 {
 	if (key >= 1 && key <= 6) {
 		int index = key - 1;
@@ -288,7 +288,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	}
 	UnknownBC->Unknown_66FA90((float)listed, 6.0f, true);
 	if ((int)UnknownBC->Value != UnknownC0) {
-		UnknownBC->Unknown_A4((float)UnknownC0, false);
+		UnknownBC->Set_Value((float)UnknownC0, false);
 	}
 	reputation->Faction.Children.size(); reputation->Faction.Children.size();	// dead reads (no code): they spend the inline budget, as the client's
 }

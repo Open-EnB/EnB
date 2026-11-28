@@ -92,12 +92,12 @@ void UIOptionCheckClass::Unknown_54()
 }
 
 // 0x5C9C00
-void UIOptionCheckClass::Unknown_58()
+void UIOptionCheckClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		Unknown_5C9EB0();
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -110,7 +110,7 @@ void UIOptionCheckClass::Unknown_5C()
 }
 
 // 0x5C9D00
-bool UIOptionCheckClass::Unknown_68(int key)
+bool UIOptionCheckClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)

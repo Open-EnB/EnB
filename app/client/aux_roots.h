@@ -969,7 +969,7 @@ public:
 		Add(&Cargo);
 		Equipped.Unknown80 = 0xCF;
 		Cargo.Unknown80 = 0xCF;
-		DeltaContainer::Unknown_48();
+		DeltaContainer::Initialize();
 	}
 #else
 	DeltaHulkClass(int unknown);
@@ -999,7 +999,7 @@ public:
 		Name("Name", "")
 	{
 		Add(&Name);
-		DeltaContainer::Unknown_48();
+		DeltaContainer::Initialize();
 	}
 #else
 	DeltaPlanetClass(int unknown);
@@ -1019,7 +1019,7 @@ public:
 		Name("Name", "")
 	{
 		Add(&Name);
-		DeltaContainer::Unknown_48();
+		DeltaContainer::Initialize();
 	}
 #else
 	DeltaStarbaseClass(int unknown);
@@ -1039,7 +1039,7 @@ public:
 		Name("Name", "")
 	{
 		Add(&Name);
-		DeltaContainer::Unknown_48();
+		DeltaContainer::Initialize();
 	}
 #else
 	DeltaStargateClass(int unknown);
@@ -1177,7 +1177,7 @@ inline DeltaShipClass::DeltaShipClass(int unknown) :
 	Add(1, &InterruptibleActivationTime);
 	Add(1, &InterruptProgress);
 	Add(1, &FactionIdentifier);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 
@@ -1200,7 +1200,7 @@ inline DeltaLightClass::DeltaLightClass(int unknown) :
 	Add(&AmbientRGB);
 	Add(&Attenuation);
 	Add(&AttenuationFactors);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 
@@ -1215,7 +1215,7 @@ inline DeltaDecorationClass::DeltaDecorationClass(int unknown) :
 	Add(&Name);
 	Add(&AppearsInRadar);
 	Add(&RadarRange);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 
@@ -1232,7 +1232,7 @@ inline DeltaHarvestableClass::DeltaHarvestableClass(int unknown) :
 	Add(&HarvestableResources);
 	Add(&PercentFull);
 	Add(&TechLevel);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 
@@ -1283,7 +1283,7 @@ inline DeltaManufacturingLabClass::DeltaManufacturingLabClass(int unknown) :
 	Add(&MaximumQuality);
 	Add(&AdditionalIterations);
 	Add(&TechLevelFilterBitfield);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 
@@ -1294,7 +1294,7 @@ inline DeltaComponentClass::DeltaComponentClass(int unknown) :
 	Name("Name", "")
 {
 	Add(&Name);
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 }
 #endif
 

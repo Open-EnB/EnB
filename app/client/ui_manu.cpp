@@ -219,7 +219,7 @@ void UIManuClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 
-void UIManuClass::Unknown_58()
+void UIManuClass::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->Unknown1138, 1));	// NAME 1 [player_id]: neutral (D10)
@@ -249,10 +249,10 @@ void UIManuClass::Unknown_58()
 			Unknown194[i]->Change_Text("", 0);
 		}
 		Unknown0AC->Unknown_69DC40();
-		Unknown0B4->Unknown_58();
-		Unknown0B8->Unknown_58();
-		Unknown0BC->Unknown_58();
-		Unknown5BB320Class::Unknown_58();
+		Unknown0B4->Activate();
+		Unknown0B8->Activate();
+		Unknown0BC->Activate();
+		Unknown5BB320Class::Activate();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
 			Unknown0BA0 = (DeltaContainer *)target->AuxData;
@@ -472,7 +472,7 @@ void UIManuClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1 [Unknown_Find_Changed]: neutral (D10); existing ui_refinery.cpp predicate
 // NOT EXACT: inline budget (the nested PreviousAttempts lookup/Name boundary still differs; ManufactureComponents and Validity Casts 0x5B7210 / 0x5468D0 are recovered) (0x5B1230)
@@ -543,7 +543,7 @@ slider:
 }
 
 // NOT EXACT: inline budget (in the inlined 0x5B1ED0 the client calls both finds out of line, 0x5B70C0) (0x5B16C0)
-bool UIManuClass::Unknown_68(int key)
+bool UIManuClass::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
 		return(true);
@@ -852,10 +852,10 @@ void UIManuClass::Unknown_5B2990()
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
 		if (pick < top) {
-			slider->Unknown_A4((float)pick, 0);
+			slider->Set_Value((float)pick, 0);
 			Unknown_5B2950();
 		} else if (pick > bottom) {
-			slider->Unknown_A4((float)(pick - bottom + top), 0);
+			slider->Set_Value((float)(pick - bottom + top), 0);
 			Unknown_5B2950();
 		}
 	}

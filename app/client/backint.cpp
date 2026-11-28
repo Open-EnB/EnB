@@ -29,9 +29,9 @@ void BackInterfaceClass::Unknown_54()
 }
 
 // 0x53AC00
-void BackInterfaceClass::Unknown_58()
+void BackInterfaceClass::Activate()
 {
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 	RenderObjClass *robj = Override;
 	if (robj == NULL) {
 		robj = Backdrop;

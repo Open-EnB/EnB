@@ -364,7 +364,7 @@ public:
 	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 1 [view, layer, keep]: neutral
 	virtual ~AvatarCreationInterface();					// 0x554B50 (0x554B20 the deleting one)
 	virtual void Unknown_60();							// +0x60 0x554D60 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_557290();								// 0x557290 (id 4)
 	void Unknown_557950(int a, bool b, bool c);			// 0x557950 (the constructor: 2, 1, 0 then 0 .. 6, 1, 0)  // NAME 1 [a, b, c]: neutral
 	void Unknown_5582A0();								// 0x5582A0 (id 1)
@@ -681,7 +681,7 @@ void AvatarCreationInterface::Unknown_60()
 // helper's model ~RefCountPtr out of line at both palette cases as the client's 0x4740B0 (its palette's stays
 // inline). attempts.py show 0x554E80
 // 0x554E80
-bool AvatarCreationInterface::Unknown_68(int key)
+bool AvatarCreationInterface::Process_Input(int key)
 {
 	if (Unknown1C4 || Unknown1C5 || Unknown1C6 || Unknown1C7 || Unknown1C8 || Unknown1C9) {
 		return(false);
@@ -1484,7 +1484,7 @@ void AvatarCreationInterface::Unknown_55A960()
 	}
 	if ((((Unknown_671300Class *)Unknown180->Gadget)->Unknown64 || ((Unknown_671300Class *)Unknown180->Gadget)->Unknown65) && Unknown180->Unknown08) {
 		AABoxClass box;
-		Unknown180->Gadget->Unknown_64(box);
+		Unknown180->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1769,7 +1769,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 	Unknown_671300Class *gadget = (Unknown_671300Class *)pull->Gadget;
 	if ((gadget->Unknown64 || gadget->Unknown65) && pull->Unknown08) {
 		AABoxClass box;
-		gadget->Unknown_64(box);
+		gadget->Get_Bounding_Box(box);
 		float x;
 		float y; float top, left, width, height;
 		Unknown_42ECF0(&x, &y);
@@ -1807,7 +1807,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 void AvatarCreationInterface::Unknown_55AE50()
 {
 	AABoxClass box;
-	Unknown180->Gadget->Unknown_64(box);
+	Unknown180->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y; float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = Unknown08C->Unknown1B8; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
@@ -1845,7 +1845,7 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 		point.Y = WWMath::Max(point.Y + d, 0.0f);
 	}
 	AABoxClass box;
-	pull->Gadget->Unknown_64(box);
+	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
 		point.X = Unknown_BDBB84(0, 100) * 0.01f;

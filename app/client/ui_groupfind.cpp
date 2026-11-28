@@ -100,11 +100,11 @@ void UIGroupFindClass::Unknown_54()
 
 
 // 0x599660
-void UIGroupFindClass::Unknown_58()
+void UIGroupFindClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_599D00();
 		Unknown_599E60();
 		Top = -1;
@@ -156,7 +156,7 @@ void UIGroupFindClass::Unknown_60()
 }
 
 // 0x599A30
-bool UIGroupFindClass::Unknown_68(int key)
+bool UIGroupFindClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

@@ -36,10 +36,10 @@ public:
 	OptionFontInterface(SpaceClientClass *client, const char **font_names, const char **labels, const std::string &title);	// 0x5CC350 (deleting 0x5CC750; NULL-ended lists)  // NAME 1 [client, font_names, labels, title]: what it does with them
 	virtual ~OptionFontInterface();						// 0x5CC780
 	virtual void Unknown_54();							// +0x54 0x5CC9D0 ('opt04a': FAIL_IF 'FontNames.empty()'; the title, the buttons, the check box, the sliders, Escape)
-	virtual void Unknown_58();							// +0x58 0x5CCFC0 (the base's)
+	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)
 	virtual void Unknown_60();							// +0x60 0x5CD720 (empty)
-	virtual bool Unknown_68(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_9C();							// +0x9C 0x5CD740 (the window moved: the sliders laid out again)
 
 	void Update_Slider(int index, bool init);			// 0x5CD780 (FAIL_IF '!::fontDatabase', '!slider': one slider and its text from the font shown)  // NAME 1 [Update_Slider, index, init]: what it does

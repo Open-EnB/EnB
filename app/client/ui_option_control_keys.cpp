@@ -161,12 +161,12 @@ void UIOptionControlKeysClass::Unknown_54()
 
 
 // 0x5CA910
-void UIOptionControlKeysClass::Unknown_58()
+void UIOptionControlKeysClass::Activate()
 {
 	if (!Active) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 		FAIL_IF(!key_manager) return;
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 	}
 }
 
@@ -184,7 +184,7 @@ void UIOptionControlKeysClass::Unknown_5C()
 }
 // The row first and the button by it, and the font in a local: the client's lea eax for the row and its Create_Peek temp in eax
 // 0x5CA9F0
-bool UIOptionControlKeysClass::Unknown_68(int key)
+bool UIOptionControlKeysClass::Process_Input(int key)
 {
 	if (DialogBoxUI) return(true);
 
@@ -470,7 +470,7 @@ void UIOptionControlKeysClass::Set_Context(int context)
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);
 	Slider->Unknown_66FA90((float)CurrentKeys.size(), 11.0f, false);
-	Slider->Unknown_A4(0.0f, false);
+	Slider->Set_Value(0.0f, false);
 	Refresh();
 }
 

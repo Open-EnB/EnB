@@ -190,9 +190,9 @@ void ChatWindowSplitInterface::Unknown_54()
 
 
 // 0x572DE0
-void ChatWindowSplitInterface::Unknown_58()
+void ChatWindowSplitInterface::Activate()
 {
-	ChatWindowInterface::Unknown_58();
+	ChatWindowInterface::Activate();
 }
 
 // 0x572E00
@@ -223,7 +223,7 @@ void ChatWindowSplitInterface::Unknown_60()
 }
 
 // 0x572EE0
-bool ChatWindowSplitInterface::Unknown_68(int key)
+bool ChatWindowSplitInterface::Process_Input(int key)
 {
 	unsigned int mask = Unknown_BE5F34;
 	switch (key) {
@@ -254,7 +254,7 @@ bool ChatWindowSplitInterface::Unknown_68(int key)
 			}
 			break;
 		default:
-			return(ChatWindowInterface::Unknown_68(key));
+			return(ChatWindowInterface::Process_Input(key));
 	}
 	return(true);
 }

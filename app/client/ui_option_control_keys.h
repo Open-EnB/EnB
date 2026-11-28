@@ -24,10 +24,10 @@ public:
 	UIOptionControlKeysClass(SpaceClientClass *client, bool mode);	// 0x5CA010 (deleting 0x5CA180)  // NAME 1 [client, mode]: what it does with them
 	virtual ~UIOptionControlKeysClass();				// 0x5CA1B0
 	virtual void Unknown_54();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape)
-	virtual void Unknown_58();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)
+	virtual void Activate();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CA980 (the dialog box closed; InterfaceClass's when Active)
 	virtual void Unknown_60();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)
-	virtual bool Unknown_68(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	void Set_Context(int context);						// 0x5CB8F0 (FAIL_IF '!key_manager': the mappings of one set, the slider reset)  // NAME 1 [Set_Context, context]: ControlKeyDefStruct's
 	void Refresh();										// 0x5CB9D0 (the rows from the slider's position: FAIL_IF '!KeyName[lp]' ...)  // NAME 1: neutral

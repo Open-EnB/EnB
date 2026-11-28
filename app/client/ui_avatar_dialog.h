@@ -35,10 +35,10 @@ public:
 	UIAvatarDialogClass(SpaceClientClass *client);				// 0x551FB0 (deleting 0x5522B0)  // NAME 1 [client]: what ui_cpit.cpp passes
 	virtual ~UIAvatarDialogClass();						// 0x552310 (G_ASSERT 'State == UI_CLOSED' l.85)
 	virtual void Unknown_54();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)
-	virtual void Unknown_58();							// +0x58 0x552980 (opens: the answers shown, the avatar in the PIP over 'PICTURE', 'message_1.wav')
+	virtual void Activate();							// +0x58 0x552980 (opens: the answers shown, the avatar in the PIP over 'PICTURE', 'message_1.wav')  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x552C20 (closes; the PIP's model off)
 	virtual void Unknown_60();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)
-	virtual bool Unknown_68(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	void Unknown_552D90(int answer);					// 0x552D90 (an answer chosen: its reply said, or closed)  // NAME 1 [answer]: what it holds
 	void Unknown_552FC0(AvatarDescriptionClass *desc);			// 0x552FC0 (FAIL_IF '!AvatarRObj' l.304, '!font' l.310 / l.319: the avatar and its name)  // NAME 1 [desc]: what 0x584690 passes

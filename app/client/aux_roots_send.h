@@ -193,7 +193,7 @@ DeltaPlayerClass::DeltaPlayerClass() :
 	Add(&SectorNum);
 	Add(&ClientSendUITriggers);
 	Add(&GroupInfo);
-	Unknown_48();
+	Initialize();
 }
 #endif
 

@@ -86,10 +86,10 @@ public:
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 2 [manager]: the FAIL_IF's
 	virtual int Get_Id() { return(Id); }								// +0x5C 0x50AAA0  // NAME 1: neutral (D10): the member it returns
 	virtual bool Is_Enabled() const { return(Unknown2C_05); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 3: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_64(AABoxClass &box);							// +0x64 0x6602F0 (zero)  // NAME 1 [box]: what it fills
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6602F0 (zero)  // NAME 1 [box]: what it fills  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_68();											// +0x68 0x6601E0 (G_ASSERT '*sticky == NULL': held by the last event's buttons)
 	virtual void Unknown_6C();											// +0x6C 0x660250 (G_ASSERT '*sticky == this': released)
-	virtual void Unknown_70();											// +0x70 0x6602C0 (both held gadgets' slot +0x6C)
+	virtual void Delete();											// +0x70 0x6602C0 (both held gadgets' slot +0x6C)  // NAME 5: thunk order probable, binary.md 5.11
 
 	static void Destroy(GadgetClass *del_me);							// 0x65EED0 (FAIL_IF '!del_me': DestroyGadgetEvent, slot +0x40 off, 'Destroyed', slot +0x04, deleted)  // NAME 2: describes what it does; NAME 2 [del_me]: the FAIL_IF's
 	static SignalMap &Get_Signal_Map();									// 0x65ECE0: the function-local static 0xBE5EE8 (DestroyGadgetEvent, FlashingGadgetEvent)  // NAME 2: as ControlKeysManager's
@@ -151,7 +151,7 @@ class RectangleGadgetClass : public GadgetClass  // NAME 2: what it is, a screen
 public:
 	RectangleGadgetClass(int a, int b, int c, int d, int e);	// 0x660D30 (intrface.cpp passes 0, 0, 0, 0, 0)  // NAME 1 [a, b, c, d, e]: neutral
 	virtual bool Unknown_30(float x, float y);							// +0x30 0x660DD0
-	virtual void Unknown_64(AABoxClass &box);							// +0x64 0x660E40  // NAME 1 [box]: what it fills
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x660E40  // NAME 1 [box]: what it fills  // NAME 3: override of the NAME 5 virtual
 
 	float X;															// +0x30 (the constructor's a / 640: 0x660DD0's test, 0x660E40's box)  // NAME 1: what 0x660DD0 tests
 	float Y;															// +0x34 (b / 480)  // NAME 1: what 0x660DD0 tests

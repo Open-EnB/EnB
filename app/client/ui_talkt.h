@@ -19,13 +19,13 @@ public:
 	TalkTreeInterface(SpaceClientClass *client, int mode);	// 0x64B6E0 (the starbase view's 0x69F8F0 passes its client and 1; ui_talkt_space.cpp's 0x64F310 its client and 0)  // NAME 1 [client]: neutral; NAME 2 [mode]: indexes the meshes 'TLI00A' / 'TLI02A'
 	~TalkTreeInterface();							// 0x64B940 (table 0xAF8B4C; slot 0x64B910)
 	virtual void Unknown_54();					// +0x54 0x64BCA0
-	virtual void Unknown_58();					// +0x58 0x64C800
+	virtual void Activate();					// +0x58 0x64C800  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();					// +0x5C 0x64C8D0
 	virtual void Unknown_60();					// +0x60 0x64D770
 	virtual void Unknown_64();					// +0x64 0x64DA40
-	virtual bool Unknown_68(int event_id);		// +0x68 0x64D400  // NAME 3 [event_id]: the FAIL_IFs'
+	virtual bool Process_Input(int event_id);		// +0x68 0x64D400  // NAME 3 [event_id]: the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64CC40
-	virtual void Unknown_90(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)  // NAME 3 [packet]: the FAIL_IF's '!packet'
+	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)  // NAME 3 [packet]: the FAIL_IF's '!packet'  // NAME 5: thunk order probable, binary.md 5.11
 
 	const char *Unknown_64CF90();				// 0x64CF90: NPCText, NULL when empty (the starbase view's 0x69C8F0)
 	const char *Unknown_64CFC0();				// 0x64CFC0: PlayerText, NULL when empty

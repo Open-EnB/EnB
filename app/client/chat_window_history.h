@@ -66,7 +66,7 @@ public:
 	virtual int Unknown_08(const Vector3 &color, const std::string &text);  // +0x08 0x6821F0  // NAME 2 [color, text]: what the lines take
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x6821C0  // NAME 2 [color, text]: Unknown_08's
 	virtual int Unknown_10(int unknown);  // +0x10 0x682080  // NAME 1: neutral (D10)
-	virtual bool Unknown_14(const char *command);  // +0x14 0x6828D0  // NAME 1: neutral (D10)
+	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x6828D0  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Set_Font(const RefCountPtr<Font32Bit> &font);  // 0x6817A0  // NAME 2: calls the splitter's Set_Font
 

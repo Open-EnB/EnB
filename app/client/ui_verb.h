@@ -42,12 +42,12 @@ public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
 	virtual ~VerbInterface();								// 0x658280 (deleting 0x658250)
 	virtual void Unknown_54();							// 0x6583B0
-	virtual void Unknown_58();							// 0x6583D0 (only when not active)
+	virtual void Activate();							// 0x6583D0 (only when not active)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x6583F0 (only when active)
 	virtual void Unknown_60();							// 0x658410
-	virtual bool Unknown_68(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert
-	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
-	virtual void Unknown_Watch_0C() { Unknown_88(NULL); }	// second base's +0x0C 0x658220
+	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 3: override of the NAME 5 virtual
+	virtual void Set_Client_Object(ClientObjectClass *object);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Unknown_Watch_0C() { Set_Client_Object(NULL); }	// second base's +0x0C 0x658220
 
 	void Unknown_658F40(const std::set<VerbEnum> *verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 1 [verbs]: VERB_LIST's field
 	void Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 1 [adds, drops]: VERB_UPDATE's fields

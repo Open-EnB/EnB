@@ -252,7 +252,7 @@ Vector3 UnknownB027A0Class::Unknown_10(int time)
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
 	Extrap = Extrap->Unknown_28(time);
-	return(Extrap->Unknown_0C(time));
+	return(Extrap->Get_Velocity(time));
 }
 
 Vector3 UnknownB027A0Class::Unknown_14(int time)
@@ -472,7 +472,7 @@ Vector3 ShipPositionalStateClass::Unknown_10(int time)
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
 	Extrap = Extrap->Unknown_28(time);
-	return(Extrap->Unknown_0C(time));
+	return(Extrap->Get_Velocity(time));
 }
 
 Vector3 ShipPositionalStateClass::Unknown_14(int time)
