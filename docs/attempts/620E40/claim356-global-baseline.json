@@ -1,0 +1,10 @@
+{
+  "revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "units": 1049,
+  "pairs": 43035,
+  "symbol_pairs": 43044,
+  "compile_errors": 0,
+  "missing_recorded_coverage": [],
+  "pair_set_sha256": "bac33478309eb761f513aa94aeab9cc09706a9e377d0c4cb491c7723c84c4271",
+  "symbol_pair_set_sha256": "076fef662ae4d7773b818eaa6019d97b5a9a14c3c73165af7b90b32b01fe0e25"
+}

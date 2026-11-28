@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "ww3d2/render2dsentence.cpp",
+    "old_object_sha256": "0f753005b1889b476dcadac845f511a181f00a541b542888c72a0d65acf32726",
+    "new_object_sha256": "20ec4eeaa1ff9d391705633b41ba67e644573485af5a56252b7df1e8f8809b98",
+    "checked": 106,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/renderobjectrecycler.cpp",
+    "old_object_sha256": "233ca02a06c2e34424f80588ce470b52895f1ac31b1aba55bd9df77114f3734b",
+    "new_object_sha256": "0cb4331c8504093d96512d9fd655f58a91bee7ad0747bb2f2272a89d9351dbf0",
+    "checked": 1,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/rendobj.cpp",
+    "old_object_sha256": "ee43be3c1a1a30ca86108d58e2e335399c6c84fe1490f29f7ccec7ae7db4dee5",
+    "new_object_sha256": "bed7f5c5d05ac8ecb4323d5cfc07250e3417b3d8e1bc6a4768da03d7df0b77ff",
+    "checked": 143,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/rinfo.cpp",
+    "old_object_sha256": "7708ed33b656ef80e08f66ccfd90ec9f9d64db25625bd89edfe774451de9bce5",
+    "new_object_sha256": "814229a963b05e93e0f2886fdc4f822357fc125f740fe967f55b298a23a9913b",
+    "checked": 12,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/ringobj.cpp",
+    "old_object_sha256": "27c81b237eca83fc837c4be3c34d7a0c48c03051c846bd36946e857b798d1300",
+    "new_object_sha256": "fb597584e09b49b7a5aef0f103d3d19179e04451d00c650e2ce06d993c05000a",
+    "checked": 219,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/scene.cpp",
+    "old_object_sha256": "06455262023c0b2076692f0ab3f786c4e09ad965ffe35310c2c7f59a1f170824",
+    "new_object_sha256": "f62092bca0c558e1287d4824b0e935e64d63c60e0860dd160b562c540f8da0d1",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/segline.cpp",
+    "old_object_sha256": "09fbb35262f258c462d4b9d034a84227fa69188d7123143d2d371cce83d87787",
+    "new_object_sha256": "47da03954293f64eb99ad9fdd5a3c2e13308abbdb757e2605a0f4d5fef36cc10",
+    "checked": 158,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/seglinerenderer.cpp",
+    "old_object_sha256": "e5bc9c88250f898fcb7ededb111d447e1b0551a3bd8284bf0574330b525f0454",
+    "new_object_sha256": "889b6cf0495e763d93e77ffce5c46bf04499161d5a8a58d86fb009b7433d29be",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/shader.cpp",
+    "old_object_sha256": "1e070087c7cf758eec1c341c71434610cbf9c0676595aba89cc8a216acfb0b7e",
+    "new_object_sha256": "f535127f81f35a8f22cd9e92abc914f0e1ffcbe17ffab85e85eeac9f0ef7465d",
+    "checked": 33,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/shattersystem.cpp",
+    "old_object_sha256": "62de93b5728f4a6dd631a90a298198cbf75bce44d7774cd9d8818ba0baea7947",
+    "new_object_sha256": "207d67c355a2f12c643ef0940f434e7fa3edd6b28ffb1ca68f78cf996d4ecdbe",
+    "checked": 75,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/snappts.cpp",
+    "old_object_sha256": "3bfcb16e6d66b12512439f900759e2798fa39e47140a943318c63d1a07f51266",
+    "new_object_sha256": "a04af457fe9f8136f1449f9458f5109d8b855829de927904412c7bdde6caea1a",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/sortingrenderer.cpp",
+    "old_object_sha256": "00f8ba1d63af8e9a0997b5734d24a09d53b62269cec940122536194116a9bc67",
+    "new_object_sha256": "eacf260213fe49603b69effc8e3b025418220df34cf216168c781e671a23afcb",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/soundrobj.cpp",
+    "old_object_sha256": "459b10713907274a4cc916ebab3acdd4bc31780472fa040f6e479802206fd009",
+    "new_object_sha256": "82cb74e11071b028ac6d2fc28d7048f013620237cdea0a4a4401552f27763b1f",
+    "checked": 121,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/sphereobj.cpp",
+    "old_object_sha256": "811872c2de19403d22b7fafb32891442c5d0fbe011d715458d55b9d280009767",
+    "new_object_sha256": "65e2b55f3bb35634730afbb888b6657a0e80795d9630e8aa726adad20b1853ce",
+    "checked": 221,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/static_sort_list.cpp",
+    "old_object_sha256": "2ca41fe91702866a744f18be914a8389b79833fd0f633831822452f679d27538",
+    "new_object_sha256": "4de0ac40c3b23fae801d96c121e154ad7c2e3ad1018540645ffb5d95ba60b4d3",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/statistics.cpp",
+    "old_object_sha256": "61d240e2bc11618ec57c91fbc16f4c7704fc848fdfdcf75e7b730bc154403970",
+    "new_object_sha256": "8d59dc648409a65673228be427a1a845337e1aa1a32bffad6b1834fdc2c3c64a",
+    "checked": 39,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/streak.cpp",
+    "old_object_sha256": "49532c87ec6f4c851be609559ad829eb9d8500344528d08ea4e661477fb56f89",
+    "new_object_sha256": "00d0b6e6abad833dbbd565a0e83c409e1361e71465df89317780729f493dec3b",
+    "checked": 107,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/streakRender.cpp",
+    "old_object_sha256": "0d9749b5586a5510ba878aa5a6883d6ab1f9b3e509dfec7e5f413dab51dc7ccd",
+    "new_object_sha256": "5897b4c4622543b0d881b13ac7a1107dc7fcc5fbce1e6af2350fd5fc4eade687",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/stripoptimizer.cpp",
+    "old_object_sha256": "e05bce7c096db3c48edfd2774bea00bc6a37a2ec6afbe6f6edb8fe6159114b5f",
+    "new_object_sha256": "6fdfeff9a1db27cf0d4d71e3eb03067e9ba306e97b4671b5906ab3fda0c75023",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/surfaceclass.cpp",
+    "old_object_sha256": "fef376978a03a94041c3b2092b6a3bb7597a8ad49736593757c037a309f09889",
+    "new_object_sha256": "94d514de2a3a45fc33bd35e1ab8e3c72ce73726ac683b6aa7e90ba418f90ffcc",
+    "checked": 31,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/texproject.cpp",
+    "old_object_sha256": "6666c8a15f9798c6e89b1e8d0c71cf7e316e30d2fa356a8892734c7f39b06c31",
+    "new_object_sha256": "cdd425caa0d59cdaafe5d5a33734cfa5d29e88696d32f8ffe3f776bdfd2ccae0",
+    "checked": 43,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/texture.cpp",
+    "old_object_sha256": "78ead8e02c95e4d5908e331bd666eac4730f104dd295c98ff7af30ab18d3a141",
+    "new_object_sha256": "13ac75d0caa07e55cd820139eafd2b2a51084fb1eebe0fa63d54e4e05de3c16c",
+    "checked": 60,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/textureloader.cpp",
+    "old_object_sha256": "d27000abae90b3b1dee9f12421dcb17ab024803b5259f495694a1a369340445f",
+    "new_object_sha256": "a18a6d941c8f243758319cc70b796f5f73a076eef6cf8dfef9c773bf16026941",
+    "checked": 63,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/texturethumbnail.cpp",
+    "old_object_sha256": "470f45ab0f28d42f5df64664ecc2e765e9935ca8c9087958ecd495e1aa4a9694",
+    "new_object_sha256": "0f6c2038338277798200dc29afd8c66b09419fe5fe222f976abc28acc81915dd",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/txt.cpp",
+    "old_object_sha256": "02c399ffa70278d9f5fd53a4796847ff690a9dfcd5c822affa8da639e461add5",
+    "new_object_sha256": "20eb780ab9245bfe7e4f79fc410ef661f055db1aaca83541c58d9cdb076a1cf7",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/txt2d.cpp",
+    "old_object_sha256": "7e27ad2dea1c5dd28f0cb1f562cdb04b416d9faec8b3a1d2d4205df51b9f56df",
+    "new_object_sha256": "00e618d9bad7b27e9d3f3b8e565dd195a3f6d9bfdd7c1f749b8866417b798e93",
+    "checked": 1,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/unknown_distortion.cpp",
+    "old_object_sha256": "c4b30ef8bcb94d70f25e1ef3c3f52936f72575b286397dc136d359a7820700e1",
+    "new_object_sha256": "e8b913867aabdf74ddc45d4da019d43b915af9c0947780202fa310ac82bdce52",
+    "checked": 153,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/vertmaterial.cpp",
+    "old_object_sha256": "a527e20deca8bea712d690fde3f5c8dba82de9b93130ecfd24850b46ea1e1817",
+    "new_object_sha256": "78944368ff6e31376d7f35e31909c14621aecbd1e8cbe588e306dcf8de6a21a8",
+    "checked": 81,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/visrasterizer.cpp",
+    "old_object_sha256": "78be103eb0d1c4a60efb6e6df268900dc982de213429fe37e3a10e89710f752f",
+    "new_object_sha256": "96581967acbf4923172f93b25a964fd40458126f2c5d44eff1287a2db3f24f3e",
+    "checked": 42,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/w3d_dep.cpp",
+    "old_object_sha256": "e4e4250a3f04dbe2e860bc6bd61f5d565a0160ff3ba1d2fd6cd5f15fff50cd28",
+    "new_object_sha256": "495ed03bf18fffa77e7585bd8b325bb77197ef3eea45eda7f7eafa2f9f5eab35",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/w3d_util.cpp",
+    "old_object_sha256": "5f1535d2819ac6e220cf08f95ca4c41c6d4d14cddae4ab57e09e849a31f83683",
+    "new_object_sha256": "c2fdffd37cacc1e5ddfc25fb4bb5ff04ccf2eea4d6f72c81bc341de19abfa0f0",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/ww3d.cpp",
+    "old_object_sha256": "8a7cf9d940321f7363143b4b33e44589571f37979a8d25230c4d33d6fd66532a",
+    "new_object_sha256": "d6da9c98d6d19262bf322d0020866dfe4313b357d89f8b8bbe43ba9af3e7d09a",
+    "checked": 78,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/ww3dformat.cpp",
+    "old_object_sha256": "000c40fd769e8b157689275b7c68b983fdccec54e474dc8bb7da24b5dce8a77e",
+    "new_object_sha256": "11f470ab4032647d94f604e47a9bc4c3527f15ce0cd4fe903a2b2f02394542d9",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/AudibleSound.cpp",
+    "old_object_sha256": "cf6dbfcb52ccee83604cb0b67a45bd8fed13ab6486661d5491a3bf3037326cb5",
+    "new_object_sha256": "f4504fb844b3f10dad2332eb2a37f58405af29a8c2c6c5513b2ab4ca75294c1c",
+    "checked": 169,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/AudioEvents.cpp",
+    "old_object_sha256": "119fe676d14a0858100318c3315b9e6ac144acf454c65f2e0868e7e7eef2dd65",
+    "new_object_sha256": "9bea0827f81e3bd9799e7febab83f56ea0287c5656b02cb3522e3c2f7933da7c",
+    "checked": 22,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/FilteredSound.cpp",
+    "old_object_sha256": "f7837d11f6f390f38413bac59558f9f1e883d3cfd822e87720741d9e04db8452",
+    "new_object_sha256": "bb402413cdb5155510584f55a3abc1d211e427a1411afc88a36d183c4be1dfd0",
+    "checked": 83,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/Listener.cpp",
+    "old_object_sha256": "32fe33b75a0065957959ec4f1e2b2ec5fa44a335758ee7c442e41003e421e88a",
+    "new_object_sha256": "2af86272fa326734680545453e49c740c98c3e1e0f095d78543308eb1b53b0f8",
+    "checked": 91,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/LogicalListener.cpp",
+    "old_object_sha256": "6f3992e005d639038c1572b47861f0f0669f059cd361b338db7a4726f5796b25",
+    "new_object_sha256": "01a41a8f18a79c6eb0e90beaf2a86665fb64fcd6e183ed9d22f9d3f4e0bf5266",
+    "checked": 51,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/LogicalSound.cpp",
+    "old_object_sha256": "fb9201f419b95cb5ebaca8005ec4581671ad5e58231df14cb1e2d08c1941a3ee",
+    "new_object_sha256": "212e61fc4e8749f83740e35ebbb5af673cf20c24e419c9f3eb3313a4d27b3af9",
+    "checked": 56,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/Sound3D.cpp",
+    "old_object_sha256": "3fc87d7334847c1ae98e8138fb1568b237655d47b4b806163c24464177eacb56",
+    "new_object_sha256": "ffa2bd96e7df8e546ef6b3a47a6a6fef594cd8969100b5e37175772404eff9e7",
+    "checked": 96,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/SoundBuffer.cpp",
+    "old_object_sha256": "cb89e4f701d454237d35be7c93c3c902362e7fabac673692ed30edc4a4ddfb2c",
+    "new_object_sha256": "e6afc067f22e42b2828ce171d045601103920c768eb540ad062c90f89eb723d2",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/SoundPseudo3D.cpp",
+    "old_object_sha256": "d9d77f26238e8fe3d0bc35d0041a5aa489122589c9a1e12a0a50e71dccce5e21",
+    "new_object_sha256": "c80323eb4b90f5a4f4804707fb72ca88459cbd0f5e21b1920432ee24609fe0e3",
+    "checked": 89,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/SoundScene.cpp",
+    "old_object_sha256": "cedb0a7f5decea9d9bf8f063381a2723e61477522f0ac15485a6dfa532413245",
+    "new_object_sha256": "42de652682e093b51cf5dcdf27ed8baa349f4f5b091f35cafeae5bfa156b193c",
+    "checked": 71,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/SoundSceneObj.cpp",
+    "old_object_sha256": "0655f344b8a95739f31dc3b1408306867b563e113c9c0495effad09a9da0ef99",
+    "new_object_sha256": "8648025e4c25de9c4f211bf2bee6d26d6fd3b8045c20d367ef6cfaf3abc0e7fd",
+    "checked": 79,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/Threads.cpp",
+    "old_object_sha256": "dbcbe64149230a82475b33b0702f2ed6843f6a7522ebd8bcdcc9533e0e01ec7d",
+    "new_object_sha256": "e7ed7693837891fc1eef24c4465c9c3c2bf1120062a2e4ea913f15096a8726c1",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/Utils.cpp",
+    "old_object_sha256": "32681b2b265b7f4a14e51dee314b53485737812fe97920ffac5bf0b0b48ab898",
+    "new_object_sha256": "f79c572d30a1fa02d15f9ee24e4bc0bf0211a2434ceed76365d0b5bf3e8d2528",
+    "checked": 0,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/WWAudio.cpp",
+    "old_object_sha256": "16e940552e771b9b09ec8bd2bedbecd60e91bb988f81fa04d9c98ad833ec61f2",
+    "new_object_sha256": "bd10bbd2f161a6332cae04033daa4c899f83fc3864023a1fbcd5372cedbc37ba",
+    "checked": 223,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/listenerhandle.cpp",
+    "old_object_sha256": "ae139d7915687bc1f4b30d5844081971a900a9ec31832d9064a2fb4a0267d30d",
+    "new_object_sha256": "16779bdcb004c712eb8254e5d6b629127ff74b4bc13d5956c43a1b177245ec4b",
+    "checked": 8,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/sound2dhandle.cpp",
+    "old_object_sha256": "c5a5e05aea5cefd2d61fb1bce47f90108b6cae1b7be500393c92887c871a1c95",
+    "new_object_sha256": "f69f3deb7a8306e6235f1353ffa04b2999dbcf6f2d00c89b227e8c6f56322e73",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwaudio/sound3dhandle.cpp",
+    "old_object_sha256": "06f5e2182810094a7da53da8c20b8b89f1ad999911db49323e2f02a3f8b51752",
+    "new_object_sha256": "1bc3c103bb04e2b73ff26c77848848fcf88db491139a44ae395d179cf8df36ba",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

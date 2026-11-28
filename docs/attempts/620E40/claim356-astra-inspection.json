@@ -1,0 +1,832 @@
+{
+  "all_replays_verified": true,
+  "records": [
+    {
+      "run": "terra1",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "cd4ad9f8bce7ba51df8f7fb4fc38b7fc35def54c4135b1f3bd6f7d172be3ca0e"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        }
+      ]
+    },
+    {
+      "run": "terra2",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 420,
+          "raw_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "masked_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 118,
+            "client": 116,
+            "residue": 36,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                420,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "375391bdb5f4c599197de666e9daf234d77188d40c15fd31c76a1aa5d3d52ff0",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "terra4",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "58b72652fcf010f40828c3bbff0ef43fdc30c5c8e13273cd626c00659062a040"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 422,
+          "raw_sha256": "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0",
+          "masked_sha256": "54ee555a6129c172de3a05333a31dec0020ec68f1c6c0555a00671060b4edaf0",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 120,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                422,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "87ffe9cd1549f60743064320db617683d911bba20093691d2e7887f508364f38",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "terra5",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "24b47a5d795aa4e3beec90a7bc9ebd44b7a8e2cdbee0175c5ac765096673628a"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 422,
+          "raw_sha256": "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2",
+          "masked_sha256": "87025c880c033eb77db8076351ccfa1ddcc57e7f48b8b76a981c2d5630eec6f2",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 119,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 26,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                422,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "f53ba00d07d73e4d4de077b0fa4246835f2624ff3e72d5170c6c055f5e41df26",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "terra6",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "5ae919e223404965ce28b345a546f87b4fc6aac5e6703823833f249b628f9619"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 420,
+          "raw_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "masked_sha256": "58a0b6ec44d04911b047f0df9d7b2a05fcce64c7be67f156f3ebe7ec15a1b7e2",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 118,
+            "client": 116,
+            "residue": 36,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                420,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov dword ptr [ebx + 0x158], ecx`, client `mov dword ptr [ebx + 0x15c], ecx`"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "a55e6fba67a0a84ea9dc612dd4db001c274920b1a542f3aa7a1f7daa2d8e7a85",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "terra7",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "c188dac2f577b222ad640ab3d9b65adf823ecea60decb39348a367f9209dcebd"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 424,
+          "raw_sha256": "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf",
+          "masked_sha256": "dfd66d3f23360e85dc7807641f5f7089f8d78da99c2998b204c0f25c114995bf",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 120,
+            "client": 116,
+            "residue": 41,
+            "residue_regs": 23,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                424,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "field-offset",
+            "reason": "a [reg + N] displacement differs: ours `mov ecx, dword ptr [ebp + 0x30]`, client `mov ecx, dword ptr [ebp + 0x34]`"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "603ea9d9e56b518d9c8e4398013c698c2f31df0543c12ef4f842d2ba4e13caca",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "terra8",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "684d7604a9ddd071f96e03a07ba9bf305136e000c525057945763a5a09003a7d"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "c1ce746eea1d64e82a4228b646240438d8c3f7aea8e216a356be3357c5ce8e4c",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "array01",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+        }
+      ],
+      "object_sha256": "fc6e53595466877e8ec7165fcd10eeb6800aac00986bbba5a3463a99678f2560",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "array01b",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "7bd66b496222a67931b211f141a02808435ffaa1b57c8bbf1e2583195cc2deb7",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "array02",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "557f75483cb53f5fcd0905263e1f849fc06fd8ce4ded4bb67a350b9e7985ea37"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E285",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "2ad196330f58d0df7c1099fd791a884383ec576bb8f0dc92aa8ef369919a0b98",
+      "initializer_symbols": [
+        "_$E285"
+      ]
+    },
+    {
+      "run": "solowner01",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "862023a3da6d0f77c5c39e82c219ededa2880c44cf3e280da20bf4371bc91e39"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "b2b1d6d99643a664c373f223adc30f004d7ee84875b03b2fec051c7c0694b1a4"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+        }
+      ],
+      "targets": [
+        {
+          "symbol": "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "length": 416,
+          "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+          "explain": {
+            "symbol": "Unknown620D20Class::Unknown620D20Class",
+            "mangled": "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+            "address": "0x620E40",
+            "ours": 116,
+            "client": 116,
+            "residue": 0,
+            "residue_regs": 0,
+            "tables": [],
+            "branch": {
+              "bytes": [
+                416,
+                416
+              ],
+              "size": 0,
+              "target": 0
+            },
+            "class": "identical",
+            "reason": "nothing differs once stack offsets are masked"
+          }
+        }
+      ],
+      "delta": {
+        "pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "0x621050"
+            ]
+          ],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+              "0x621050"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+              "0x620E40"
+            ],
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "aeb893aaca7be6e906fdfb4a4e65eb8033446f397f52cdddf3ce7072b75ab046",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    },
+    {
+      "run": "solheader01",
+      "inputs": [
+        {
+          "unit": "app/client/ui_shipcust.cpp",
+          "sha256": "76800185f69c59486786982933a03371947e43bcb766cd50d3939c813dd8499c"
+        },
+        {
+          "unit": "app/client/ui_shipcust.h",
+          "sha256": "583041244fea70e585b4eb8a5f3bf85280995697966a6633154f18ac4c813b1a"
+        },
+        {
+          "unit": "app/shared/shipcust_desc.h",
+          "sha256": "0134e2461cf8bacc2da8931da8eebdd55a0fb3fcbd0009d6c8163793f768816e"
+        }
+      ],
+      "targets": [],
+      "delta": {
+        "pairs": {
+          "gained": [],
+          "lost": []
+        },
+        "symbol_pairs": {
+          "gained": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E283",
+              "0x62A6F0"
+            ]
+          ],
+          "lost": [
+            [
+              "app/client/ui_shipcust.cpp",
+              "_$E277",
+              "0x62A6F0"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "74d5ac789ab43aac49386800c82a244703a083e090b2e753550aa886beea8555",
+      "initializer_symbols": [
+        "_$E283"
+      ]
+    }
+  ]
+}

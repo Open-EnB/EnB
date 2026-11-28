@@ -1,0 +1,87 @@
+# Claim 356 Sol high escalation: no qualifying reconstruction
+
+Scope: only 0x620E40, claim https://github.com/Open-EnB/EnB/issues/356,
+base 15e534e2edecca69691741d1533b24f1f147f17b. Root owns production,
+Git and final verification. No production file or Git metadata was changed.
+Compiler/staging gate was explicitly released to root after the second run;
+root now owns it for the complete ordinary-array consumer proof.
+
+I read the startup instructions, complete first/group/focused reports, actual
+captured input edits and source, relevant objdiff/explain output and the
+current class/helper declarations. account.py independently replays all eleven
+captured compiled target inputs against the immutable base and checks their
+hashes. accounting.json contains those source hashes and target code groups.
+The relevant earlier outcomes remain unchanged: six first-pass source forms,
+two focused forms (array01 was a duplicate compilation of array01b), five
+emitted target code groups, with the exact group reached by terra8/array01b/02.
+Terra8 has the rejected bool-object/lifetime issue. array01b is the legal
+ordinary-char-array version but loses _$E277. array02 additionally loses a
+ui_avsel initializer symbol. Terra1 failed before compiling; terra3 has no
+captured input or compilation. No missing prior artifact is reconstructed here.
+
+Two new, purposeful source forms were compiled with the mandated native Python,
+canonical runner/flags/include order and immutable tracked tree. Both captured
+input.json files contain verified lossless character edits, base/input hashes
+and complete source snapshots. Neither is a flag, name or counter sweep.
+
+| Run | Question tested | Actual result |
+| --- | --- | --- |
+| solowner01 | Could the source be another preview owner, with Desc at offset zero, rather than directly a ShipCustDescClass? | Ordinary three-argument constructor taking const Unknown620D20Class&, initializing Desc(source.Desc). 416 bytes, zero residue, exact same raw/masked group as array01b. All 122 old file pairs survive. _$E277 becomes _$E283, so it fails the required symbol-pair gate. |
+| solheader01 | Does ordinary header ownership of the constructor explain a missing source organization layer? | In-class constructor body, using the established inline-descriptor-ctor style. No artificial call/reference forces emission. The claimed constructor and settings copy helper are both absent from the object. All 122 old file pairs survive; _$E277 still becomes _$E283. No target gain and the symbol loss remains. |
+
+The owner-reference form is a legitimate semantic possibility because it copies
+only source.Desc and builds independent model handles, rather than sharing the
+source's five handles and four variants. The callee reads only the source's
+first 0x160 bytes and no direct caller is known. Thus its signature cannot be
+confirmed or rejected by the byte match. I did not invent default null service
+arguments to turn it into an ordinary C++ copy constructor; those defaults lack
+evidence and would add domain assumptions. solowner01's mangled signature is
+??0Unknown620D20Class@@QAE@ABV0@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z.
+It changes the inferred source type, not the copied state or lifetimes.
+
+solowner01's raw/masked executable hash is
+e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e,
+the existing exact group. owner01-audit.json proves all 416 executable bytes,
+12 reference targets/addends, handler/FuncInfo, five unwind states and cleanup
+graphs, and literal payloads. owner01-preservation.json compares all 122 prior
+exact graphs: the only change is the missing original generated _$E277 symbol.
+This audit does not waive that loss or confirm the inferred argument type.
+
+solheader01 gives a useful causal limit: emitting the target, its settings-copy
+helper and its EH graph is not necessary for the initializer's +6 renumbering.
+A normally parsed, unused in-class constructor body already gives _$E283.
+This does not isolate an individual source token/declaration as the cause.
+No symbol arithmetic was used to compensate it. Its absent constructor was
+confirmed from actual CoffObject.functions() inventory in accounting.json;
+it is not merely an analyzer signature-selection failure.
+
+There is no remaining supported helper/lifetime change in this tier. Ordinary
+description copy construction already explains the four parts by two settings
+and correct 0x621050 helper, while ordinary RefCountPtr construction gives the
+observed five cleanup states. Default-constructing Desc and assigning later
+would introduce real reset/default work absent from retail. A new char-buffer
+wrapper, fabricated destructor, forced inline emission, arbitrary declaration
+removal/addition, changed parameter spellings, or extra dead operations would
+serve compiler state without binary/source evidence. Those were not compiled.
+The original bool union already has a demonstrated extra-copy residue; moving
+the out-of-line definition was already tested and duplicated prior output.
+Retesting those directions without new evidence has no concrete purpose.
+
+The remaining obstacle is original raw symbol identity, not the claimed
+constructor's instructions, relocations or cleanup. New evidence that could
+reopen it includes an actual caller establishing source type/default arguments,
+an independently demonstrated source ownership/helper correction in these real
+classes, or legitimate declaration/header changes supported by client evidence
+that incidentally preserve all affected identities. Such a change would still
+need the full consumer proof. The existing exact-body result alone provides no
+authority to change a generated name or accept its loss.
+
+New forms: 2. New executable target code groups: 0 (one prior exact group and
+one non-emission). New compiler-invalid/semantic-invalid forms: 0. New target
+gain eligible for integration: 0. All new sources remain private scratch.
+
+Replay: .work/claim-356/sol/prepare.py, account.py and accounting.json.
+Compiler inputs/results: .work/claim-356/runs/solowner01/ and solheader01/.
+Audit commands use the existing explicit-object audit.py and preservation.py;
+the exact owner symbol, source/object hashes and audit inputs are in the JSON
+receipts. Root's complete shared-header consumer run is separate and ongoing.

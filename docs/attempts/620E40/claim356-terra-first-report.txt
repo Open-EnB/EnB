@@ -1,0 +1,18 @@
+# 0x620E40 first pass (Terra high)
+
+Retail: direct description pointer/reference + environment service + material service; 0 direct callers found, so pointer vs reference and original source spelling remain inferred. Description member copy builds four parts x two settings using helper 0x621050, then five zero handles/four zero variants, then 0x621790 with Selected_Decal sentinel translated to zero else incremented. Constructor retires 12 argument bytes. No previous attempts logged.
+
+Every compiled source and replay edit/hash is in .work/claim-356/runs/NAME/input.json and inputs/. Canonical runner, base 15e534e2edecca69691741d1533b24f1f147f17b. All six compiled forms preserve 122 file/address pairs, gain auxiliary 0x621050, but replace baseline generated symbol _$E277 with _$E283 at 0x62A6F0. This is a symbol/address loss even though code address is unchanged. Do not count the auxiliary helper as a claimed new gain.
+
+| Run | Form | executable bytes | raw/masked SHA256 prefix | explain residue |
+|---|---|---:|---|---:|
+| terra2 | Desc(desc), direct ternary | 420 | 58a0b6ec44d04911 | 36 |
+| terra4 | decal local with if/else | 422 | 54ee555a6129c172 | 41 |
+| terra5 | increment local then sentinel check | 422 | 87025c880c033eb7 | 41 |
+| terra6 | terra2 definition at file end | 420 | 58a0b6ec44d04911 | 36 |
+| terra7 | terra2, swap declarations within real anonymous union | 424 | dfd66d3f23360e85 | 41 |
+| terra8 | terra2, char array and bool-view initialization | 416 | e92f9217eb8e0008 | 0 |
+
+Same raw and masked hashes for each group; terra2/terra6 byte-duplicate despite different EH section index, with five identical-sized unwind states. Other four groups differ. Full objdiff and analysis.json sit in each run folder. In terra2 implicit union copy emits first-byte read/store and full array copy; compiler schedules later member copies and call setup differently. The swapped union worsens the body. In terra8 copying the array removes that duplicate, giving candidate masked exact 0x620E40. The retail body, twelve relocation targets/addends, handler, predecessor states, and five cleanup states pass audit .work/claim-356/terra-first/audit8.json with explicitly evidenced vtable mapping .work/claim-356/terra-first/known.json. This is a candidate, not final proof of shared-header safety or source semantics: the bool view uses reinterpret_cast<bool *> into char storage; under the C++ object model pointer alias/lifetime rules need review. Root must test all consumers including preserved default-constructor output; raw-symbol loss also remains unresolved. File-end placement did not address that loss.
+
+terra1 was assertion-line guard failure before compilation, preserved input.json; terra3 failed before input capture or launch because the preparatory script left a partial overlay, and was never compiled. form4 (read decal from incoming description) was generated but not tested; it has different overlap semantics and cannot solve the preceding implicit-copy divergence. No other generated input compiled. Compiler gate released immediately after terra8 candidate. No production files modified.

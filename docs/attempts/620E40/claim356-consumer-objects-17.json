@@ -1,0 +1,402 @@
+[
+  {
+    "unit": "ww3d2/dx8polygonrenderer.cpp",
+    "old_object_sha256": "cbfc777d11ca4ce53a6df0b9dbb68b1d0b4edcaef572a6d53268886dcfa14ad6",
+    "new_object_sha256": "c2aa1d08381b50e82fcfa3ac3764c4486ed88c3e8c92ab58b38fb47f6b7e2f9d",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8renderer.cpp",
+    "old_object_sha256": "ceb65bc8d278fb0cb8ef108e53fd3ef667d13a21dbd92ac87706b1d18bd733a6",
+    "new_object_sha256": "da4d0d2d3986ebf4df2cbcd934a4723ce905aba1770ae9b60e0ef44b4120f007",
+    "checked": 110,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8rendererdebugger.cpp",
+    "old_object_sha256": "a66fcba9d1c2b9086565e94ce560f030d2c9fb92dd2135756db111e9d222a732",
+    "new_object_sha256": "9d10e8bddbc0ab1b83b9e388929f3896695c68b4219e9b9a60ab1a7798513014",
+    "checked": 13,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8texman.cpp",
+    "old_object_sha256": "7434cd790a0c06b7a6e0e7e2c206d2916170f5ab8fbb6d460bbda3b72f4fd9c2",
+    "new_object_sha256": "5309564b759727dd650c208e65cb8a05385b05e43d0942bbe2853ca29d563d03",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8vertexbuffer.cpp",
+    "old_object_sha256": "3d9906fe398f39197745ff8277867d0bbc7a665e2dd545441437953f02e5cc20",
+    "new_object_sha256": "900f2427eba47805726dc7a3d89dac8c37d7520ee8748042520b8172241ca56b",
+    "checked": 41,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8webbrowser.cpp",
+    "old_object_sha256": "1e1e5a3cdabb2f32765a0358ca8c039cb2121d671068c85b9b0989fc1a9f1837",
+    "new_object_sha256": "b47ffc24c7445ef7af108fd364582d9375980175f60fd991dea5024f29dff3d2",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dx8wrapper.cpp",
+    "old_object_sha256": "12c3b327e450a0bdbab7ec63be299dbcaa371b4c2f0c9882eb319920d9270751",
+    "new_object_sha256": "46877ef712e24549ac4624c7af203eb1ba4a228174e1a03990df136c4b4290f2",
+    "checked": 172,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/dynamesh.cpp",
+    "old_object_sha256": "dd4538ba889e84c491b895c6aa1a0327a466943151e922f4ba5cd70dc64a133c",
+    "new_object_sha256": "cc7b947f0e1206a974f2280cd88319bcc4ef8715f277300ca110da5b61eed13a",
+    "checked": 139,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/font3d.cpp",
+    "old_object_sha256": "b8ab8de67cb15e701ca7a1401dbbf8ab532976af2cdd5cf1dc39276045ded866",
+    "new_object_sha256": "493e092abe2012ac3b8dfe1752395aa994a21b46f2ea5522864bf5be76c961fa",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/formconv.cpp",
+    "old_object_sha256": "49b8445243f50bb0d3ac6728b9442bfd17859819ac1df38d9106832250a208d3",
+    "new_object_sha256": "b983d804c1c089765c0d5fa805c7bdd1d3cf0a03c7776a6041e265eb6e7c14d7",
+    "checked": 5,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/framgrab.cpp",
+    "old_object_sha256": "fd90e34bcc3e4cb953f6e516111a488d17851aa2ecb94cce368daeb4265f1531",
+    "new_object_sha256": "bc2fcec28453afcc1a8470b48f73688f8ecdeb9cb653d312bf8376ebcaf44d71",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hanim.cpp",
+    "old_object_sha256": "d04e329067910c08f1755d33867f258c61bec9c2c49d8bcb421e99342bea17f3",
+    "new_object_sha256": "d6832df45de22c0dcc8be1904875e1618a414fc6029c33a9b1efb7ce5a8ccb84",
+    "checked": 68,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hanimmgr.cpp",
+    "old_object_sha256": "56291bec16543fb9aa959e107fb365e5e40616135c882b1fb8c29b9ad7a805d4",
+    "new_object_sha256": "a39b6bfeb3e181b0db4c8bb4ad85c56f593fe51500fba46178d0a54cdd82e8df",
+    "checked": 21,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hcanim.cpp",
+    "old_object_sha256": "147bb3ae670f4a1adc923a32e4059994916307cea1e7f56a25bcdd042bcfb6ec",
+    "new_object_sha256": "f735b4ecf6580fdc5b8cbab5edfe84966df80ea36b7be9214e728c72e81423ac",
+    "checked": 49,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hlod.cpp",
+    "old_object_sha256": "8981079438640e8133dec896aeb0cf52d98db20d58c425cc0eb49fe6141dbaf8",
+    "new_object_sha256": "7af66fcc0ee135c81dd899f2dea6cfa3a21815bd333728bd9297a8292b3eb90c",
+    "checked": 159,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hmdldef.cpp",
+    "old_object_sha256": "f04cf0f5698bffd51e49ed9a858405224c9f0f44c67f7f59da9249c3dd12163b",
+    "new_object_sha256": "6e8d615d0f311896d26cde18c43d273cf83ecdb461fd9ff34dd20370aae75192",
+    "checked": 18,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hmorphanim.cpp",
+    "old_object_sha256": "32f18707b24ac7b74d2b933e04af365d1050abd0a596805e71e192f24915caeb",
+    "new_object_sha256": "23d2ea87e4f230f78838587813ce24ee3f98fe6c79ab06dd8cc58f2f358b2c6d",
+    "checked": 66,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/hrawanim.cpp",
+    "old_object_sha256": "546042048a551b8d33552d4d82581a21f382b3c5ae5ed447f77751a40b6ed52f",
+    "new_object_sha256": "edfffd1c7b53026d3a4afb686a2cd6c1d2037eb288697343b164f298d0a7e666",
+    "checked": 47,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/htree.cpp",
+    "old_object_sha256": "cd1d4e783d5702035cd75bf8c0371708eceb6aacf6545d724e7e5a46cbcb249d",
+    "new_object_sha256": "f293bd0ba9a9fc17555cf2f09adf80328f60f06d2dd74b6fe385ea00ccc1e9eb",
+    "checked": 31,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/htreemgr.cpp",
+    "old_object_sha256": "59cd2afc4eb0a80393412ad0c37736de286b556a931caa5d1cbf176d877ea24d",
+    "new_object_sha256": "0e9b803ca6d79cd3b97a047d49d162f2e3416051002eb805c4389ce92edf7a66",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/intersec.cpp",
+    "old_object_sha256": "f8755e1f8a3529a5b4030dba23425266a46cd47f1cd20295d5d1ff21db7c2c60",
+    "new_object_sha256": "750b8456225a4995b855240b08a738c1ec203449c33cc297dafd47552037fa60",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/layer.cpp",
+    "old_object_sha256": "a8a732fd145d48bf061237471a3de2c52849aaa5377fff191e1dfb73f8577cee",
+    "new_object_sha256": "48c53e67c84947f5f47ed6e0d533acf4a6cc203cd740a8e53e67630161051e49",
+    "checked": 15,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/light.cpp",
+    "old_object_sha256": "0d054478571ed0f615f0f29f6a606ec5edd3282a2ba4d85c44f922b06dffa968",
+    "new_object_sha256": "60b04e79a82b5748973828d25551c91e356580fa6fc1b27a6d59015971e4eeb2",
+    "checked": 113,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/lightenvironment.cpp",
+    "old_object_sha256": "4b52f22c4459e7be96fc1df24b2da14147e95aca543f416a0b16dd48d7386582",
+    "new_object_sha256": "39f779cb0cb9019fbe3227f3077235bf8a2c962c86bb8fb9a5da0a7647da05f1",
+    "checked": 16,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/line3d.cpp",
+    "old_object_sha256": "3bae41d018bb2f00fd153332a7f720f8cd04fcc74d6a0f951c713eaf87d430cd",
+    "new_object_sha256": "5e31eaeb4de821fd34eaab39c6f973f69585bf05e6a600a14193f0f1d9290ce4",
+    "checked": 108,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/linegrp.cpp",
+    "old_object_sha256": "d7ac0b23a73ba0b88cf38b230c4ce821839222dbe2c3ee4e7edc1f0f76de193a",
+    "new_object_sha256": "3e6faac25ff1ce7b640108f2db553f745311a7d4368d3722dad5926078f6f813",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/mapper.cpp",
+    "old_object_sha256": "3a5edb79d07a047bd156646f92f485974901132d32c48de1814d496ca49f986d",
+    "new_object_sha256": "2fa56e49b5a3d1f6185306fa762408dcb966898e75bb9310e5fde7244c911704",
+    "checked": 146,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/matinfo.cpp",
+    "old_object_sha256": "6b46bb6807652c77a7a52bbe38654fd9c2e7c28e36e228d1adb11df5947f7597",
+    "new_object_sha256": "6bc92696b3fb32b3d31595ff2170eaacc03a0f28ad686e4b5f925f8d48dc06a5",
+    "checked": 73,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/matpass.cpp",
+    "old_object_sha256": "49c996a0a2b50304aad67c7584bf2ad75cad07c6b7bf341fa7de516c1b1f7233",
+    "new_object_sha256": "257fbeb9783e507c53453188cffde5b61baeeb9b08cd6b0b01ba84ddc85deeae",
+    "checked": 12,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/matrixmapper.cpp",
+    "old_object_sha256": "6b361bf1d3a25a0a18cb94fdd03fa0fb7f1e4f57c523dc18aaa9f00c35db40a1",
+    "new_object_sha256": "6d17ece4f659a1eda580b12b1232cfd2f39da7f3e8d065ac2b6f3ecf27d6906f",
+    "checked": 29,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/mesh.cpp",
+    "old_object_sha256": "d101ee21865f670965fc72443a6cab7ca442540cc9bf02921c29198944cf0505",
+    "new_object_sha256": "590999db7ec7f1209d32116118efd8b2bdf663e610e82c2e9e4c60908d0d0d83",
+    "checked": 154,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/meshbuild.cpp",
+    "old_object_sha256": "3b3c43cf5d7b34c7b8a17f2a9ff2bb01413c50e6568a167ece650d4946dd24d9",
+    "new_object_sha256": "ca9b58f6e3385455aeb0dd1cb467dd822fb4715eb8afe96c652c99603be125c8",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/meshgeometry.cpp",
+    "old_object_sha256": "5bbdff20108c3ba21441efd36f56f5f35a446a1083af813d82faa8bbc1d53c48",
+    "new_object_sha256": "ffcb7897f128cbb38b0a9c9cc511cf21335946c73de97e27c86e21019b5f60e8",
+    "checked": 72,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/meshmatdesc.cpp",
+    "old_object_sha256": "b646264750f7a356b1becfae6d23dbb010950b5263927fdb733197698ce4fb99",
+    "new_object_sha256": "1e8cd7c490bff8efa810848d62e471a6d42661d232e90449f3970348a170d15b",
+    "checked": 50,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/meshmdl.cpp",
+    "old_object_sha256": "8a2091214c606bb5eaed6f61a7944bf4e32bd7032bf520e532a6cd49cabdc3e0",
+    "new_object_sha256": "a35a1fd65efa46c096ed32760b177c7ac09f477e8248e6dd53ebdc6ee947e9ac",
+    "checked": 86,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/meshmdlio.cpp",
+    "old_object_sha256": "15cbf4b4f5fb6d62bb8f505b9841e44449f0328952e20923c18342187b211377",
+    "new_object_sha256": "3dd22d7bceed6cdf220902d0f43731211a725969e9ee69a852086ce5d376bee6",
+    "checked": 119,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/metalmap.cpp",
+    "old_object_sha256": "7c68de26394b5eb887eeed4b99c5ade901389ca5e10e7a7ab284a2747c478de0",
+    "new_object_sha256": "81ba4dee037407d77471db770fd3de42ea1a2ebe847990dfd244fec6a113e3b2",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/missingtexture.cpp",
+    "old_object_sha256": "61452b80b9cc6ea98ff427e4f6030d3a3d0909fd8da9a1c90f4b3a645ae77e80",
+    "new_object_sha256": "70f2f409c06e94c9e2768f6b01a5b4b08509ad2b0804c4d1e00beb14de003ae0",
+    "checked": 5,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/motchan.cpp",
+    "old_object_sha256": "cc8af98544ccd4a69b32b60bf1df4854c9b2c6aa9c4eac5a321f1090036f8ad4",
+    "new_object_sha256": "cc2761220cc9b1dbe60bd2359fa435d42a57bdb8cbd724dd8f2b895f2bcb2b5d",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/nullrobj.cpp",
+    "old_object_sha256": "35408a0bf2d88acf9e69dc5815410dafc28493245cc44320e1e472e2fca21f54",
+    "new_object_sha256": "234c542e458e747810c9cc74d0493457b15fb9fb0414bbeb1758e7e133ab3c28",
+    "checked": 109,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/part_buf.cpp",
+    "old_object_sha256": "cb769086356b6bc0905bc3f33345bf98f5140ce670698a91c575d40d695abf79",
+    "new_object_sha256": "e647171bf0b0a1c626e95432af37c1c5a80805bcd18166ecff8f9d3f5553a9e6",
+    "checked": 186,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/part_emt.cpp",
+    "old_object_sha256": "e549f18418aacf781df2354e67514f770aa0181c2f479733364d8d740155f186",
+    "new_object_sha256": "78648a904b396ed74e57899e5d6d73c95cb7301b709b3ab3e5deaa43115ddf62",
+    "checked": 155,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/part_ldr.cpp",
+    "old_object_sha256": "8be3d50aae066218a767faff851ee61b6f2df45913cadf2c9b8ea54e233821d9",
+    "new_object_sha256": "5f02328a9c821e02d18f4a0b0053a02b09dd8832bd8f9e6a7cf9197ae2793d9e",
+    "checked": 96,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/pivot.cpp",
+    "old_object_sha256": "7a562d944fef3f84c00efb196a53f32d973a7200b4134f76e2ebb2c1b775fa11",
+    "new_object_sha256": "6bf49c3c8dfd4c826fa173938fa33b69899261caf3b28cb17f80d1b7568d3c15",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/pointgr.cpp",
+    "old_object_sha256": "611a09cc5c36009a9102a9b90f4904dd7492fa1089a38217d9fccd5656088c4a",
+    "new_object_sha256": "80a90f2cda2c6a1a40a16557bfc126b02ff6c361b90f97154b611b5e0da8bba2",
+    "checked": 85,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/polyinfo.cpp",
+    "old_object_sha256": "ed1baab0974b9e03061e8e5da24073d6420bd83f30ed8d175a38105722bbdfd9",
+    "new_object_sha256": "5be107cef31119f98cbf09af68defc6a9226a88c635d8528e0b0352cb9d8eb18",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/predlod.cpp",
+    "old_object_sha256": "4323b24f6815ca4780b147d0fbe88f5c6a3b41e849131f09e6b3913df28a5502",
+    "new_object_sha256": "544a502b2037486f63da0208ba831045ded89d503595f2e9c8345d71bc56296d",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/projector.cpp",
+    "old_object_sha256": "bd6efcba4321b8f3f69f1f5e29e88b5c83a4420a368ef41cdd54a55140d33786",
+    "new_object_sha256": "7636b54fb37540ee5ace045fe8345539bfa591793e88c5a5a6341edf22e78ea6",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/proto.cpp",
+    "old_object_sha256": "5a48154b1ef7d9de8424127d03c0a856d778bb36a158e1bde66af675f82a4199",
+    "new_object_sha256": "1b7f4cccf65e16836eb1c2a34e47159df351bdcc6c98f9391967ed62a37a9629",
+    "checked": 20,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "ww3d2/render2d.cpp",
+    "old_object_sha256": "1a2920c863c79a2c9fba57aac8b5deb3cf924ce8680145ee3179c5a291d3357b",
+    "new_object_sha256": "50e453aaa379ddaaa33b1afff88847661e87e354219ff405cc1802dae3da70ca",
+    "checked": 93,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

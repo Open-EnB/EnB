@@ -1,0 +1,355 @@
+{
+  "run": "root_final2",
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "inputs": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "base_sha256": "a2f284c4680b79f381e7064a7f9214cddd2e019fde377d47c1f3f60b1771ba32",
+      "input_sha256": "e70f22ac453e2088395defd84d386315fd28cb09860e9ba8ae7580c8e6c98a5d",
+      "edits": [
+        {
+          "start": 4036,
+          "end": 4036,
+          "text": "// @0x620E40"
+        },
+        {
+          "start": 4037,
+          "end": 4037,
+          "text": "Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) :"
+        },
+        {
+          "start": 4038,
+          "end": 4038,
+          "text": "\tDesc(desc),"
+        },
+        {
+          "start": 4039,
+          "end": 4039,
+          "text": "\tUnknown174(0),"
+        },
+        {
+          "start": 4040,
+          "end": 4040,
+          "text": "\tUnknown178(0),\n\tUnknown17C(0),\n\tUnknown180(0)\n{\n\tUnknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);\n}"
+        },
+        {
+          "start": 4244,
+          "end": 4249,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "unit": "app/client/ui_shipcust.h",
+      "base_sha256": "55904b471b18fd3d35f9e3635a54c474fb6f390b5961cfdd6f4726d3c985ce3b",
+      "input_sha256": "415e87bec920ecf85d90bff54fda6502260549c31247e975bead2b1db740264d",
+      "edits": [
+        {
+          "start": 856,
+          "end": 856,
+          "text": "default "
+        },
+        {
+          "start": 877,
+          "end": 882,
+          "text": ""
+        },
+        {
+          "start": 897,
+          "end": 897,
+          "text": " from a description and two services"
+        },
+        {
+          "start": 1018,
+          "end": 1018,
+          "text": "\n\tUnknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager);\t// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral"
+        }
+      ]
+    },
+    {
+      "unit": "app/shared/shipcust_desc.h",
+      "base_sha256": "b13ad8f1f9593b9de1ffaba89a4f9713903407d0b2856fd108c88580635f06df",
+      "input_sha256": "7031726c7f2eaf645f124ecc9d114c07ac63c34695f9cae7aacbdda3fb1c6041",
+      "edits": [
+        {
+          "start": 4499,
+          "end": 4505,
+          "text": "[0]"
+        },
+        {
+          "start": 5266,
+          "end": 5271,
+          "text": "."
+        },
+        {
+          "start": 5276,
+          "end": 5349,
+          "text": "T"
+        },
+        {
+          "start": 5375,
+          "end": 5375,
+          "text": "with "
+        },
+        {
+          "start": 5376,
+          "end": 5381,
+          "text": ""
+        },
+        {
+          "start": 5391,
+          "end": 5391,
+          "text": "; retain the established assignment form."
+        },
+        {
+          "start": 6412,
+          "end": 6603,
+          "text": ""
+        },
+        {
+          "start": 6634,
+          "end": 6634,
+          "text": "+0x14 (0x620E40 copies the full array once)  // "
+        },
+        {
+          "start": 6661,
+          "end": 6664,
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "replay_verified": true,
+  "compiled": true,
+  "classification": "coordinator_control",
+  "compiler_inputs": [
+    {
+      "object": "ui_shipcust.obj",
+      "object_sha256": "81dc36427fc5d99ba926d0f6c216e2fbbae7c9ffbe8f7fe213f62716c8a8f94e",
+      "response": "/nologo /c /MT /W3 /O2 /Ob2 /GX\n/DWIN32\n/D_WINDOWS\n/DWIN32_LEAN_AND_MEAN\n/DWINVER=0x400\n/DNDEBUG\n/DENABLE_WWPROFILE\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwdebug\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwlib\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwmath\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwsaveload\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwaudio\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\ww3d2\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\wwshade\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\directx8\\include\"\n/I\"Z:C:\\EnBDevelopment\\SDK\\radtools\\include_enb\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\wwonline\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\\libs\\sgistl\"\n/I\"Z:\\home\\dev\\Projects\\EnB\\.work\\claim-356\\build-tree\"\n\"e:\\build\\beta\\G\\app\\client\\ui_shipcust.cpp\""
+    }
+  ],
+  "deltas": {
+    "pairs": {
+      "gained": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "0x620E40"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "0x621050"
+        ]
+      ],
+      "lost": []
+    },
+    "symbol_pairs": {
+      "gained": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+          "0x621050"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "0x620E40"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "_$E283",
+          "0x62A6F0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "_$E277",
+          "0x62A6F0"
+        ]
+      ]
+    },
+    "all_pairs": {
+      "gained": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "0x620E40"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "0x621050"
+        ]
+      ],
+      "lost": []
+    },
+    "all_symbol_pairs": {
+      "gained": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+          "0x621050"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+          "0x620E40"
+        ],
+        [
+          "app/client/ui_shipcust.cpp",
+          "_$E283",
+          "0x62A6F0"
+        ]
+      ],
+      "lost": [
+        [
+          "app/client/ui_shipcust.cpp",
+          "_$E277",
+          "0x62A6F0"
+        ]
+      ]
+    }
+  },
+  "analysis": {
+    "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z": {
+      "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+      "address": "0x620E40",
+      "length": 416,
+      "raw_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+      "masked_sha256": "e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e",
+      "relocations": [
+        {
+          "offset": 3,
+          "width": 4,
+          "kind": 6,
+          "symbol": "$L111009",
+          "addend": "00000000"
+        },
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": 6,
+          "symbol": "__except_list",
+          "addend": "00000000"
+        },
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": 6,
+          "symbol": "__except_list",
+          "addend": "00000000"
+        },
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7Unknown_PacketDataClass@@6B@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 41,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7DeltaInterfaceClass@@6B@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 166,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7DeltaInterfaceClass@@6B@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 186,
+          "width": 4,
+          "kind": 20,
+          "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+          "addend": "00000000"
+        },
+        {
+          "offset": 230,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7ShipCustPartClass@@6B@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 287,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 294,
+          "width": 4,
+          "kind": 6,
+          "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+          "addend": "00000000"
+        },
+        {
+          "offset": 389,
+          "width": 4,
+          "kind": 20,
+          "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+          "addend": "00000000"
+        },
+        {
+          "offset": 406,
+          "width": 4,
+          "kind": 6,
+          "symbol": "__except_list",
+          "addend": "00000000"
+        }
+      ],
+      "unwind": [
+        3,
+        22,
+        [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            42,
+            56
+          ],
+          [
+            56,
+            70
+          ]
+        ]
+      ],
+      "explain": {
+        "symbol": "Unknown620D20Class::Unknown620D20Class",
+        "mangled": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+        "address": "0x620E40",
+        "ours": 116,
+        "client": 116,
+        "residue": 0,
+        "residue_regs": 0,
+        "tables": [],
+        "branch": {
+          "bytes": [
+            416,
+            416
+          ],
+          "size": 0,
+          "target": 0
+        },
+        "class": "identical",
+        "reason": "nothing differs once stack offsets are masked"
+      },
+      "exact": true,
+      "diagnostic_similarity": "similarity 0.89"
+    }
+  }
+}

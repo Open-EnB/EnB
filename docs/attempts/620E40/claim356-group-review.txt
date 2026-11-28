@@ -1,0 +1,114 @@
+# Whole-group review: 0x620E40, initial read-only assessment
+
+Base 15e534e2edecca69691741d1533b24f1f147f17b; original claim is only
+0x620E40. Baseline is 122 source-file/address and 122 source-file/symbol/address
+pairs in ui_shipcust, target absent. Original attempts history was empty. Other
+unmatched 0x621390 and 0x624E50 are outside the claim. 0x621050 is already exact
+globally in recustomization_cost; its new ui_shipcust occurrence is an incidental
+additional holder, not a newly reconstructed function.
+
+Read the first worker's inputs, reports, per-run explanations and diffs, source
+types and related source. The guard failure terra1 changed physical assertion
+lines and never compiled. terra3 contains no captured input or result; first
+worker reports preparation failure before launch. Compiled terra2 (420 bytes,
+36 rows) uses implicit copy with bool/char union; terra4 and terra5 use two
+local-decal calculations and produce 422 bytes/41 rows each; terra6 moves the
+terra2 body to file end and is byte-duplicate; terra7 reverses the real union
+members and produces 424 bytes/41 rows. terra8 replaces the union with a char
+array and clears its first byte via a bool pointer, producing 416 bytes/zero
+masked rows; .work/claim-356/terra-first/audit8.json shows body, relocations,
+five unwind states, handler graph and literals checked. All six compiled inputs
+have no file/address losses, but each loses _$E277 at 0x62A6F0 and gains _$E283
+there. User requires the symbol/address set too. Candidate is unqualified.
+
+The first byte of the name is copied separately and again within the full
+26-byte array in terra2. That extra operation alters the subsequent register and
+instruction schedule. app/shared/shipcust_desc.h:96 already writes its
+assignment explicitly to avoid the same VC6 union-copy issue; packet constructors
+at app/packets/pkrecustomize.cpp and pkglobalcreatecharacter.cpp validate that
+single full-array copying is a real recurring client operation. The ctor's
+description-initializer form gives the correct four-by-two copy-construction
+shape and helper call, five zero RefCountPtr members, four zero variants, and
+direct 0x621790 sentinel translation. Default 0x620D20, dtor 0x6210A0 and
+0x621790 are established neighboring context, and ui_ship_cust.cpp's
+Desc/Selected_Decal use supports the shared representation and translation.
+No direct caller has established the original reference-vs-pointer spelling.
+
+Grounded new lead for a fresh high worker: replace the inferred anonymous union
+with the observed char array and initialize Ship_Name[0] = false (or 0) in the
+default constructor. This writes the live char object legally, and first-byte
+zeroing is normal in app/shared/unknown_login_data.cpp:22 and
+app/client/avatar_file.h:31. terra7 merely reverses the union, so this direct
+char-store has not been tested. It should preserve terra8's ordinary implicit
+array copy for the claimed constructor, but the original login-constructor
+boolean-view schedule may change: test 0x767240 and all header consumers with
+full pair/graph checks. tsk_login.cpp:1413 labels 0x767240 NOT EXACT, so its
+header comment must not be mistaken for a recorded exact pair; use the actual
+baseline to determine what is preserved. An ordinary char write is preferable
+to the terra8 bool-pointer write: conversion to bool* does not itself create a
+bool object in the live char array, and the character-type object-representation
+access rule does not justify the reverse typed access. Equal VC6 x86 byte stores
+alone do not establish valid C++ lifetime or aliasing semantics.
+
+Second grounded coupled lead, routed to the fresh high worker: once the union is
+removed, remove the explicit assignment workaround and use the implicit memberwise
+assignment. Its existing comment specifically attributes the written-out form to
+the duplicate union copy; app/client/ui_avsel.cpp:1292 identifies retail
+0x55D8A0 as the implicit operator. The explicit code copies all data members in
+declaration order. Unknown_PacketDataClass and DeltaInterfaceClass contain no
+nonstatic data or user-defined assignment, so ordinary base assignments add no
+data-state changes. The existing operator 0x55D8A0 has baseline holders in
+ui_shipcust, ui_avsel and tsk_login, and inlining may change. Validate the
+operator, each affected caller and both pair sets across all consumers; any
+change in generated initializer number is a measured consequence, not the
+motivation for an artificial counter adjustment.
+
+Focused outcomes: array01b (ordinary char store, explicit assignment) and
+array02 (ordinary char store, implicit assignment) each produce the same
+416-byte target raw/masked hash e92f9217eb8e0008cb96e9ab0972bc42bae66a55f5b6ddb1a074f79e238b800e
+as terra8 and each preserve 122 ui_shipcust file/address pairs. array01b loses
+symbol _$E277 to _$E283, and array02 loses it to _$E285, at the same 0x62A6F0;
+neither passes the required symbol-pair gate. Captured actual inputs, deltas,
+analysis and diffs are under .work/claim-356/runs/array01b and array02. Their
+source/object-bound audits pass 12 references and five EH states; the worker's
+preservation comparisons show only the missing _$E277 among 122 ui_shipcust
+graphs in each. Targeted consumer runs cover ui_avsel and tsk_login: array01b
+preserves both pair sets and all 64 + 88 compared graphs; array02 preserves the
+file/address sets and all 88 login graphs, but loses ui_avsel _$E273 at 0x560360
+to _$E275, the only change among its 64 compared graphs. See
+.work/claim-356/array-focused/*-audit.json and *-preservation.json and
+.work/claim-356/runs/arrayconsumer01 and arrayconsumer02. This is not an
+all-consumer proof. Ordinary char write avoids terra8's type/lifetime objection;
+implicit assignment introduces a second symbol loss and does not resolve the
+original one. Neither qualifies. Reopen on evidence of a real source change
+that preserves the generated identities and then run the full consumer audit.
+
+Independent symbol obstruction: objdump on baseline ui_shipcust.obj identifies
+_$E277 as std::ctype<unsigned short>::id's guarded initializer, by references
+to its guard, id destructor and atexit. Workflow 3.4 documents this initializer
+as end-of-file template-pass generated. terra6 kept the declaration in the
+header and moved only the definition, with the same _$E283 result, so body
+placement alone is disproved. It is not a ship-specific global and mere code
+equivalence does not satisfy the user's explicit both-set gate. No evidence-led
+source change that preserves the generated identity is established; no fake
+declarations, arbitrary identifiers, spelling sweeps, or waiver is proposed.
+
+Further read-only object comparison: _$E277 and the associated _$S278 become
+_$E283 and _$S284 respectively. Local labels $L103122 -> $L103127 and
+$L103881 -> $L103886 in terra6, whose new definition is at file end. GNU
+objdump displays same-offset COFF labels under unrelated .text sections; the
+COFF symbol table places these labels in sections 50 and 291 respectively,
+not in the default constructor, which is section 22. Workflow 3.4 records
+VC6's compiler state sensitivity to prototypes, their parameters and other
+declarations. This supports a file-wide compiler-state effect, but the saved
+objects do not isolate whether the +6 initializer numbering derives from the
+prototype, new body or EH artifacts; the five cleanup states' count is not proof
+of causation. No declaration-only compile was captured. The changed local labels
+and matching body placement alone cannot establish compiler pass ordering.
+
+Root owns compilation and independently audits all affected consumers. This
+review has not mutated production sources, compiler state, snapshots, Git or
+metadata; the fresh high worker compiled the two routed hypotheses and the
+targeted consumers. No additional supported group lead is identified; the
+required fresh Sol high investigation should receive all saved source inputs,
+results, audits and the unresolved symbol-pair condition.

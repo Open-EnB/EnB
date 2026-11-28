@@ -1,0 +1,117 @@
+{
+  "claim": 356,
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "source_sha256": {
+    "app/client/ui_shipcust.cpp": "e70f22ac453e2088395defd84d386315fd28cb09860e9ba8ae7580c8e6c98a5d",
+    "app/client/ui_shipcust.h": "415e87bec920ecf85d90bff54fda6502260549c31247e975bead2b1db740264d",
+    "app/shared/shipcust_desc.h": "7031726c7f2eaf645f124ecc9d114c07ac63c34695f9cae7aacbdda3fb1c6041"
+  },
+  "newly_exact": [
+    {
+      "address": "0x620E40",
+      "unit": "app/client/ui_shipcust.cpp",
+      "bytes": 416,
+      "relocations": 12,
+      "EH_states": 5
+    }
+  ],
+  "incidental_extra_holder": {
+    "address": "0x621050",
+    "unit": "app/client/ui_shipcust.cpp",
+    "already_exact_in": "app/common/recustomization_cost.cpp",
+    "new_function": false
+  },
+  "remaining_claimed_not_exact": [],
+  "primary_pairs_before": 122,
+  "primary_pairs_after": 124,
+  "all_consumer_units": 1049,
+  "file_pairs": {
+    "before": 43035,
+    "after": 43037,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "0x621050"
+      ]
+    ],
+    "lost": []
+  },
+  "raw_symbol_pairs": {
+    "before": 43044,
+    "after": 43046,
+    "gained": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+        "0x621050"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+        "0x620E40"
+      ],
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E283",
+        "0x62A6F0"
+      ]
+    ],
+    "lost": [
+      [
+        "app/client/ui_shipcust.cpp",
+        "_$E277",
+        "0x62A6F0"
+      ]
+    ]
+  },
+  "old_graphs_checked": 43044,
+  "changed_old_graphs": [],
+  "verified_generated_identity": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "address": "0x62A6F0",
+      "before": "_$E277",
+      "after": "_$E283",
+      "length": 32,
+      "approval": "User approved keeping claim356 after clarification that upstream vc6-verify preserves file/address pairs, while generated-symbol renumbering is diagnostic. Independently audit both32-byte initializer bodies and all4reference targets/addends to the same retail function before using this graph identity."
+    }
+  ],
+  "initializer_body_bytes": 32,
+  "initializer_references": 4,
+  "initializer_before_after_full_audits": "PASS; independently same retail body/targets at0x62A6F0",
+  "graph_normalization": "Explicit before/after build-root prefix on source filename literals for non-app units only (existing D283 variation), preserving the identical relative filename and requiring a real file inside the respective snapshot; proven shared buffer symbol identity; followed EH handler/table placement. All other fixed code bytes, relocation symbols/addends/literal bytes, FuncInfo fields, predecessor states and cleanup bodies compared.",
+  "compile_errors": 0,
+  "missing_recorded_coverage": [],
+  "target_full_body_reference_addend_literal_and_EH_audit": "PASS; root-final-audit.json, final source hash bound",
+  "source_type_limit": "No callers distinguish the inferred direct ShipCustDescClass reference from a preview-owner reference with Desc at offset0; both tested forms emit the same target. Class/parameter spelling is inferred and tagged.",
+  "counts": {
+    "distinct_investigation_source_forms": 10,
+    "semantically_ineligible_forms": 1,
+    "target_trial_compiles": 14,
+    "consumer_trial_compiles": 4,
+    "coordinator_controls": 3,
+    "matching_failure_repeated_controls": 1,
+    "guard_failures_before_compiler": 1,
+    "preparation_failure_before_capture": 1,
+    "raw_target_groups": 5,
+    "masked_target_groups": 5,
+    "non_emission_cases": 1,
+    "Astra_new_forms": 0,
+    "baseline_single_TU_compiles": 1,
+    "full_before_units": 1049,
+    "full_after_units": 1049
+  },
+  "models": [
+    "gpt-6.1-terra high",
+    "gpt-6.1-terra xhigh",
+    "gpt-6.1-sol high",
+    "gpt-6-astra high",
+    "Codex coordinator"
+  ],
+  "policy": "Upstream AGENTS/CONTRIBUTING and verify_pr preserve library/file/address pairs. Raw compiler-generated symbol numbering is diagnostic, not an upstream loss. User explicitly approved verified initializer identity; local gate now follows general upstream pair policy with no rename allowlist or bypass.",
+  "limitations": "Object-level code/reference/EH proof, not a full linked-client-image placement claim. The existing non-app snapshot-root filename variation is normalized only for the same real relative source path. Final actual committed-revision preflight/cache-object audits remain a separate required local completion check; hosted verification decides the merge."
+}

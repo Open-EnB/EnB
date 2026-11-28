@@ -1,0 +1,51 @@
+{
+  "object_sha256": "5602c2f81d745d991b67036080d754b7a0cc84b1e857d50f46469ec3932b0939",
+  "source_sha256": "a2f284c4680b79f381e7064a7f9214cddd2e019fde377d47c1f3f60b1771ba32",
+  "functions": [
+    {
+      "symbol": "_$E277",
+      "va": "0x62a6f0",
+      "length": 32,
+      "relocations": [
+        {
+          "offset": "0x2",
+          "symbol": "??_B?1???id@?$ctype@G@std@@$D@@9@51",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xc416fc",
+          "resolved": "0xc416fc"
+        },
+        {
+          "offset": "0x10",
+          "symbol": "??_B?1???id@?$ctype@G@std@@$D@@9@51",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xc416fc",
+          "resolved": "0xc416fc"
+        },
+        {
+          "offset": "0x15",
+          "symbol": "?id@?$ctype@G@std@@$E",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x40ff88",
+          "resolved": "0x42b320"
+        },
+        {
+          "offset": "0x1a",
+          "symbol": "_atexit",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa25f00",
+          "resolved": "0xa25f00"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
