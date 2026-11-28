@@ -252,7 +252,7 @@ void BuffInterface::Unknown_561030()
 				} else if (!BuffTable[i]->Unknown84 && BuffTable[i]->Unknown64) {
 					View->Unknown30->Unknown_6AB8C0();
 					BuffTable[i]->Unknown_6664E0(true);
-				} else if (BuffTable[i]->Unknown84 && !BuffTable[i]->Unknown_30(x, y)) {
+				} else if (BuffTable[i]->Unknown84 && !BuffTable[i]->Is_Over(x, y)) {
 					BuffTable[i]->Unknown_6664E0(false);
 				}
 				if (BuffTable[i]) {

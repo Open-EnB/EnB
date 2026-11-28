@@ -77,20 +77,20 @@ void UIOptionSliderClass::Unknown_54()
 			Sliders[i] = Add_Slider(i + 6, 0);
 			Sliders[i]->Unknown_66E460(InterfaceMesh, 1, i);
 			if (Unknown_B836F8[Page][i]) {
-				Sliders[i]->Unknown_40(true);
+				Sliders[i]->Enable(true);
 				Sliders[i]->Unknown_8C(false);
 			} else {
 				char name[32];
 				_snprintf(name, sizeof(name), "track%02d", i);
 				RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));	// NAME 1: neutral (D10)
 				track->Set_Hidden(true);
-				Sliders[i]->Unknown_40(false);
+				Sliders[i]->Enable(false);
 				Sliders[i]->Unknown_8C(true);
 			}
 		}
 		Check = Add_Check_Button(12, "check00", NULL);
 		if (Page) {
-			Buttons[3]->Unknown_40(false);
+			Buttons[3]->Enable(false);
 			((RenderObjGadgetClass *)Buttons[3])->Unknown_8C(true);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -187,10 +187,10 @@ void UIOptionSliderClass::Unknown_5CF580()
 			RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700(name, InterfaceMesh);	// NAME 1: neutral (D10)
 			if (Check->Checked) {
 				text->Unknown_Set_2FC(0.33f);
-				Sliders[i]->Unknown_40(false);
+				Sliders[i]->Enable(false);
 			} else {
 				text->Unknown_Set_2FC(1.0f);
-				Sliders[i]->Unknown_40(true);
+				Sliders[i]->Enable(true);
 			}
 		}
 	}
@@ -207,7 +207,7 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 		}
 	} else {
 		((RenderObjGadgetClass *)Check)->Unknown_8C(true);
-		Check->Unknown_40(false);
+		Check->Enable(false);
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {

@@ -201,7 +201,7 @@ void BoundedUIBackGadget::Unknown_674D70()
 }
 
 // @0x674DE0
-bool BoundedUIBackGadget::Unknown_30(float x, float y)
+bool BoundedUIBackGadget::Is_Over(float x, float y)
 {
 	RenderObjClass *robj = RObj;
 	FAIL_IF (!robj) {

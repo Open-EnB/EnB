@@ -440,7 +440,7 @@ void ShipPIPClass::Unknown_78()
 }
 
 // @0x80D540
-bool ShipPIPClass::Unknown_30(float x, float y)
+bool ShipPIPClass::Is_Over(float x, float y)
 {
 	if (Is_Enabled()) {
 		int px = (int)(x * 640.0f - Unknown064.X);
@@ -546,7 +546,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				mouse->Unknown_515120(0x18);
 			}
 			Unknown_42ED80();
-			Unknown_30(Unknown_42EC90(), Unknown_42ECC0());
+			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
 			Unknown09C = Unknown0A4;
 			Unknown0A0 = Unknown0A8;
 			return(true);
@@ -569,7 +569,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				}
 			}
 			Unknown_42ED80();
-			Unknown_30(Unknown_42EC90(), Unknown_42ECC0());
+			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
 			Unknown0A0 = Unknown0A8;
 			return(true);
 		}

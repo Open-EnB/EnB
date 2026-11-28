@@ -199,14 +199,14 @@ void Unknown6AF220Class::Unknown_6B0460()
 		if (index < Items.size()) {
 			if (Unknown_6B0390(index)) {
 				RowTexts[i]->Change_Text(Names[Items[index]].c_str(), 0);
-				Rows[i]->Unknown_40(false);
+				Rows[i]->Enable(false);
 			} else {
 				RowTexts[i]->Change_Text(Items[index].c_str(), 0);
-				Rows[i]->Unknown_40(true);
+				Rows[i]->Enable(true);
 			}
 		} else {
 			RowTexts[i]->Change_Text("", 0);
-			Rows[i]->Unknown_40(false);
+			Rows[i]->Enable(false);
 		}
 	}
 }
@@ -217,7 +217,7 @@ void Unknown6AF220Class::Unknown_6B05F0()
 	Top = -1;
 	Unknown_6B02C0(Items.size());
 	Selected = -1;
-	Buttons[1]->Unknown_40(false);
+	Buttons[1]->Enable(false);
 }
 
 // 0x6B06C0
@@ -228,7 +228,7 @@ void Unknown6AF220Class::Unknown_6B06C0()
 	Names.size();	// dead read (D130, not the client's code): spends the inline budget so slot +0x60 calls this function out of line as the client does
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Unknown_30(x, y) || Top + i == Selected || Unknown_6B0390(Top + i)) {
+		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Unknown_6B0390(Top + i)) {
 			RowTexts[i]->Unknown_6CE910(true);
 		} else {
 			RowTexts[i]->Unknown_6CE910(false);
@@ -244,9 +244,9 @@ void Unknown6AF220Class::Unknown_6B0820(int row)
 		int index = Top + row;
 		Selected = index;
 		if (Unknown_6B0390(index)) {
-			Buttons[1]->Unknown_40(false);
+			Buttons[1]->Enable(false);
 		} else {
-			Buttons[1]->Unknown_40(true);
+			Buttons[1]->Enable(true);
 		}
 	}
 }
@@ -257,17 +257,17 @@ void Unknown6AF220Class::Unknown_6B0940(bool on)
 	int i;
 	for (i = 0; i < 4; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Rows[i]) {
-			Rows[i]->Unknown_40(on);
+			Rows[i]->Enable(on);
 		}
 	}
 	if (on) {
 		if (Selected < 0) {
-			Buttons[1]->Unknown_40(false);
+			Buttons[1]->Enable(false);
 		}
 	}
 }

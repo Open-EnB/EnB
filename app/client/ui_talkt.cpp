@@ -433,7 +433,7 @@ void TalkTreeInterface::Unknown_64D100()
 {
 	PlayerText.erase();
 	for (int lp = 1; lp <= ANSWER_COUNT; lp++) {
-		Buttons[lp]->Unknown_40(false);
+		Buttons[lp]->Enable(false);
 	}
 	Unknown_64DF80(true);
 	if (Unknown174 != -1) {
@@ -470,16 +470,16 @@ void TalkTreeInterface::Unknown_64D230(int action)
 			G_ASSERT(false);
 			return;
 		case 1:
-			Buttons[BTTN_SKILL]->Unknown_40(true);
+			Buttons[BTTN_SKILL]->Enable(true);
 			return;
 		case 2:
-			Buttons[BTTN_SKILL]->Unknown_40(false);
+			Buttons[BTTN_SKILL]->Enable(false);
 			return;
 		case 3:
-			Buttons[BTTN_TRADE]->Unknown_40(true);
+			Buttons[BTTN_TRADE]->Enable(true);
 			return;
 		case 4:
-			Buttons[BTTN_TRADE]->Unknown_40(false);
+			Buttons[BTTN_TRADE]->Enable(false);
 			return;
 		case 5:
 			Unknown_64E430(!Active);
@@ -547,7 +547,7 @@ bool TalkTreeInterface::Process_Input(int event_id)
 				return(true);
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Buttons[BTTN_MORE]->Unknown_40(false);
+			Buttons[BTTN_MORE]->Enable(false);
 			Unknown_64DB20(false);
 			return(true);
 		case 9:
@@ -719,7 +719,7 @@ void TalkTreeInterface::Unknown_64DB20(bool restart)
 			Unknown150 = true;
 		}
 	}
-	Buttons[BTTN_MORE]->Unknown_40(more);
+	Buttons[BTTN_MORE]->Enable(more);
 	Reply->Set_Hidden(more);
 }
 
@@ -787,10 +787,10 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 			}
 			font->Change_Text(text.c_str(), 0);
 			font->Set_Hidden(false);
-			Buttons[lp + 1]->Unknown_40(true);
+			Buttons[lp + 1]->Enable(true);
 		} else {
 			font->Set_Hidden(true);
-			Buttons[lp + 1]->Unknown_40(false);
+			Buttons[lp + 1]->Enable(false);
 			Unknown16C[lp] = false;
 		}
 	}

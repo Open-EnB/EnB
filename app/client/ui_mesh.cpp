@@ -375,7 +375,7 @@ void UIMeshClass::Unknown_5B9A20(int id, bool on)
 {
 	for (SLNode<GadgetClass> *n = Gadgets.Head(); n != NULL; n = n->Next()) {
 		if (n->Data()->Get_Id() == id) {
-			n->Data()->Unknown_40(!on);
+			n->Data()->Enable(!on);
 		}
 	}
 }

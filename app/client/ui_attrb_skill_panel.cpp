@@ -239,13 +239,13 @@ void Unknown548D60Class::Unknown_548D60(SkillDataClass *list, int skill, int ind
 void Unknown548D60Class::Unknown_5494E0(bool on)
 {
 	if (on) {
-		UnknownB4->Unknown_40(true);
+		UnknownB4->Enable(true);
 		UnknownB4->Unknown_8C(false);
 		UnknownCC->Set_Hidden(false);
 		UnknownD4->Set_Hidden(true);
 		return;
 	}
-	UnknownB4->Unknown_40(false);
+	UnknownB4->Enable(false);
 	UnknownB4->Unknown_8C(true);
 	UnknownCC->Set_Hidden(true);
 	UnknownD4->Set_Hidden(false);

@@ -471,10 +471,10 @@ void UIVerbButtonClass::Set_Verb(VerbEnum verb)
 {
 	Verb = verb;
 	if ((verb & 0xFFFF) == 0) {
-		Unknown_40(true);
+		Enable(true);
 		Start_Flash();
 	} else {
-		Unknown_40(false);
+		Enable(false);
 		Stop_Flash();
 	}
 }

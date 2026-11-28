@@ -125,7 +125,7 @@ void UIOptionMainClass::Unknown_5CE670(bool on)
 {
 	for (int i = 0; i < 8; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 }

@@ -422,12 +422,12 @@ void UIManuClass::Unknown_54()
 	for (int level = 1; level <= NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; level++) {
 		UIManuRowStruct &row = Unknown11C[level - 1]; char name[32]; _snprintf(name, 32, "T_LEV_ON_%02d", level);
 		row.Gadget = Unknown_5B6410(level + 0x20, name, level, false);
-		row.Gadget->Unknown_40(true);
+		row.Gadget->Enable(true);
 		row.Gadget->Unknown_8C(false);
 		row.Gadget->Unknown_7E8030(false);
 		_snprintf(name, 32, "T_LEV_OFF_%02d", level);
 		row.Unknown04 = Unknown_5B6410(level + 0x2A, name, level, true);
-		row.Unknown04->Unknown_40(false);
+		row.Unknown04->Enable(false);
 		row.Unknown04->Unknown_8C(true);
 		row.Unknown04->Unknown_7E8030(false);
 	}
@@ -801,15 +801,15 @@ void UIManuClass::Unknown_5B2480()
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(Unknown0BA0, "Validity");
 	bool valid = (validity && validity->Unknown70 && validity->Value == 13) ? true : false;
 	if (Unknown0BA4 == 0 && valid) {
-		Unknown0CC[6]->Unknown_40(true);
+		Unknown0CC[6]->Enable(true);
 		go->Unknown_Set_2FC(1.0f);
 	} else {
-		Unknown0CC[6]->Unknown_40(false);
+		Unknown0CC[6]->Enable(false);
 		go->Unknown_Set_2FC(0.33f);
 		Unknown_5B1AF0(2, true, "");
 		Unknown_5B1AF0(3, true, "");
 	}
-	Unknown0CC[1]->Unknown_40(true);
+	Unknown0CC[1]->Enable(true);
 }
 
 // 0x5B2820
@@ -1060,7 +1060,7 @@ void UIManuClass::Unknown_5B3A70()
 		if (Unknown0BC) {
 			Unknown0BC->Unknown_62F5B0(false);
 		}
-		Unknown0CC[6]->Unknown_40(false);
+		Unknown0CC[6]->Enable(false);
 		FontSys *style = Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
 		style->Unknown2F4[2] = 0.33f;
 		style->Unknown4C5 = false;
@@ -1239,11 +1239,11 @@ void UIManuClass::Unknown_5B42F0(int level)
 	}
 	if (texture && !texture->Is_Missing_Texture()) {
 		RenderObjClass *robj = Unknown0CC[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
-		Unknown0CC[level + 2]->Unknown_40(true);
+		Unknown0CC[level + 2]->Enable(true);
 		Unknown0CC[level + 2]->Unknown_8C(false);
 		Unknown110[level]->Set_Hidden(false);
 	} else {
-		Unknown0CC[level + 2]->Unknown_40(false);
+		Unknown0CC[level + 2]->Enable(false);
 		Unknown0CC[level + 2]->Unknown_8C(true);
 		Unknown110[level]->Set_Hidden(true);
 	}
@@ -1285,7 +1285,7 @@ void UIManuClass::Unknown_5B4850()
 {
 	int player = Client->As_Space_Client()->Unknown1138;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
-	Unknown0CC[6]->Unknown_40(false);
+	Unknown0CC[6]->Enable(false);
 	RefCountPtr<FontSys> go = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 	go->Unknown_Set_2FC(0.33f);
 	Unknown_5B1AF0(2, true, "");
@@ -1818,7 +1818,7 @@ void UIManuClass::Unknown_5B6CA0()
 {
 	bool on = (!Unknown0BAD && Unknown0B98 == 3 && Unknown0BC0 <= Unknown_B8183C) ? true : false;
 	for (int i = 0; i < 10; i++) {
-		Unknown11C[i].Gadget->Unknown_40(on);
+		Unknown11C[i].Gadget->Enable(on);
 		Unknown11C[i].Gadget->Unknown_8C(!on);
 	}
 }

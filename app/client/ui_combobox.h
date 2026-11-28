@@ -29,7 +29,7 @@ public:
 	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 1 [mesh, bone, layer, width]: the members they set
 	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width);	// 0x578210 (an empty layer)  // NAME 1 [mesh, bone, width]: the members they set
 	virtual ~UIComboBoxTextClass();						// +0x00 0x5782B0 (deleting 0x5781E0)
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)
+	virtual bool Is_Over(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)  // NAME 3: override of the NAME 5 virtual
 
 	void Init();										// 0x578350 (the text 'Combobox_Default' onto the bone)  // NAME 2: describes what it does
 	void Set_Text(const char *text);					// 0x578670  // NAME 2: describes what it does; NAME 1 [text]: neutral

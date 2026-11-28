@@ -160,7 +160,7 @@ void MissionInterface::Unknown_54()
 	forfeit->Release_Ref();
 	if (UnknownD8[4]->Is_Enabled()) {
 		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-		UnknownD8[4]->Unknown_40(false);
+		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
 		}
@@ -238,7 +238,7 @@ void MissionInterface::Unknown_60()
 	if (!on) {
 		if (UnknownD8[4]->Is_Enabled() != false) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(false);
+			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
 			}
@@ -246,7 +246,7 @@ void MissionInterface::Unknown_60()
 	} else {
 		if (UnknownD8[4]->Is_Enabled() != true) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(true);
+			UnknownD8[4]->Enable(true);
 			if (font) {
 				font->Set_Hidden(false);
 			}
@@ -519,7 +519,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
 		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-		UnknownD8[4]->Unknown_40(false);
+		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
 		}
@@ -610,7 +610,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		if (!sclient->Unknown1298 || !sclient->Unknown1298->Active) {
 			if (UnknownD8[4]->Is_Enabled() != true) {
 				FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-				UnknownD8[4]->Unknown_40(true);
+				UnknownD8[4]->Enable(true);
 				if (font) {
 					font->Set_Hidden(false);
 				}
@@ -619,7 +619,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	} else {
 		if (UnknownD8[4]->Is_Enabled()) {
 			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Unknown_40(false);
+			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
 			}

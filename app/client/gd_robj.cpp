@@ -163,7 +163,7 @@ TextureClass *RenderObjGadgetClass::Peek_Texture()
 	return(Unknown_4960C0(RObj, 0));
 }
 
-bool RenderObjGadgetClass::Unknown_30(float x, float y)
+bool RenderObjGadgetClass::Is_Over(float x, float y)
 {
 	if (RObj && !RObj->Is_Hidden() && RObj->Peek_Scene()) {
 		return(Unknown_496960(RObj, x, y, Layer));

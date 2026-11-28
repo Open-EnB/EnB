@@ -78,14 +78,14 @@ void UICpitInvClass::Activate()
 	if (!Unknown0E0) {
 		Unknown_585840();
 	}
-	Unknown0D8->Unknown_40(true);
+	Unknown0D8->Enable(true);
 	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
 }
 
 // @0x585440
 void UICpitInvClass::Unknown_5C()
 {
-	Unknown0D8->Unknown_40(false);
+	Unknown0D8->Enable(false);
 	if (Unknown0E0) {
 		Unknown_585840();
 	}

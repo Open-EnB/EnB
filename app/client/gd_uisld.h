@@ -30,8 +30,8 @@ public:
 	virtual ~UISliderGadget();							// +0x00 0x675810 (the pull's bone put back and released; deleting 0x6754C0)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x675C10 (FAIL_IF '!retval': the pull while it is held, else the bar)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x675A90 (pressed, dragged, released)
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x675900 (the pointer on the pull, else the base's)
-	virtual void Unknown_40(bool on);					// +0x40 0x6758E0 (the base's)
+	virtual bool Is_Over(float x, float y);			// +0x30 0x675900 (the pointer on the pull, else the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual void Enable(bool on);					// +0x40 0x6758E0 (the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_8C(bool on);					// +0x8C 0x675CA0 (the pull hidden with the bar)
 	virtual void Unknown_A4(int top);					// +0xA4 0x675D30 (the first row: clamped, the pull's bone moved; 'SR_rollover14b.wav' when it changes)  // NAME 1 [top]: what it sets
 	virtual int Unknown_A8() { return(Unknown0B4); }	// +0xA8 0x675460 (the first row shown)

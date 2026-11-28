@@ -176,7 +176,7 @@ void UIPetitionClass::Unknown_5D3F80()
 void UIPetitionClass::Unknown_5D4070(int key)
 {
 	for (int i = 2; i <= 7; i++) {
-		Buttons[i]->Unknown_40(i == key);
+		Buttons[i]->Enable(i == key);
 	}
 }
 
@@ -184,7 +184,7 @@ void UIPetitionClass::Unknown_5D4070(int key)
 void UIPetitionClass::Unknown_5D40B0()
 {
 	for (int i = 2; i < 8; i++) {
-		Buttons[i]->Unknown_40(true);
+		Buttons[i]->Enable(true);
 	}
 	if (Buttons[5]) {
 		GadgetClass::Set_Tooltip(Buttons[5], "UI_PETITION", "GAMEPLAY");

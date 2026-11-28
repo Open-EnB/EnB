@@ -56,7 +56,7 @@ void UIRadioEntryClass::Unknown_54()
 			Unknown64.Unknown_6870E0(ConfirmGadget, 8, View, 1, 0);
 		} else {
 			((RenderObjGadgetClass *)Buttons[2])->Unknown_8C(true);
-			Buttons[2]->Unknown_40(false);
+			Buttons[2]->Enable(false);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown_5E6BA0();

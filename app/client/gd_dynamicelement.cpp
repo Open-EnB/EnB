@@ -8,7 +8,7 @@ DynamicElementGadgetClass::DynamicElementGadgetClass(DynamicWindowElement *eleme
 {
 }
 
-bool DynamicElementGadgetClass::Unknown_30(float x, float y)
+bool DynamicElementGadgetClass::Is_Over(float x, float y)
 {
 	AABoxClass box;
 	Element->Get_Bounds(box);

@@ -11,14 +11,14 @@ KeyPressGadget::KeyPressGadget() :
 	Unknown44(0)
 {
 	Unknown_65FFA0(-1000);
-	GadgetClass::Unknown_40(false);
+	GadgetClass::Enable(false);
 }
 
 KeyPressGadget::~KeyPressGadget()
 {
 }
 
-bool KeyPressGadget::Unknown_30(float x, float y)
+bool KeyPressGadget::Is_Over(float x, float y)
 {
 	return(Is_Enabled() ? true : false);
 }
@@ -29,7 +29,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		Event = *event;
 		if (Event.Is_Up()) {
 			Event.Flags ^= 0x1000;
-			Unknown_40(false);
+			Enable(false);
 		} else {
 			Unknown_66AB50();
 		}
@@ -44,7 +44,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		if (Unknown_42EC60(0x12, 0)) Event.Flags |= 0x400;
 	}
 	if (Unknown44 && Event.Flags == 0 && Event.Key == 0) {
-		Unknown_40(false);
+		Enable(false);
 		return(false);
 	}
 	Unknown_66AB50();
@@ -111,7 +111,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 
 
 
-void KeyPressGadget::Unknown_40(bool on)
+void KeyPressGadget::Enable(bool on)
 {
 	if (on) {
 		FAIL_IF(!Text && "KeyPressGadget::Set_Text() must be called first!") return;
@@ -123,7 +123,7 @@ void KeyPressGadget::Unknown_40(bool on)
 		Text->Unknown_6CE910(false);
 		Text = NULL;
 	}
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 

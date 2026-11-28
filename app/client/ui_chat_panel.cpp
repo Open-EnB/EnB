@@ -583,7 +583,7 @@ bool ChatPanelInterface::Process_Input(int key)
 			return(true);
 		case 4:
 			sclient->Unknown_750800();
-			if (UnknownA4[4]) UnknownA4[4]->Unknown_40(false);
+			if (UnknownA4[4]) UnknownA4[4]->Enable(false);
 			return(true);
 		case 5:
 		case 6:
@@ -725,7 +725,7 @@ void ChatPanelInterface::Unknown_563DC0(bool on)
 		Unknown_564150(false);
 		Unknown_564400(false);
 		UnknownA4[5]->Set_Unknown14(NULL);
-		UnknownA4[5]->Unknown_40(false);
+		UnknownA4[5]->Enable(false);
 		Unknown267 = false;
 	}
 }
@@ -784,8 +784,8 @@ void ChatPanelInterface::Unknown_564150(bool on)
 	big_robj->Set_Hidden(!on);
 	bigbutframe->Set_Hidden(!on);
 	UnknownA4[2]->Unknown_8C(!on);
-	UnknownA4[2]->Unknown_40(on);
-	UnknownA4[5]->Unknown_40(on);
+	UnknownA4[2]->Enable(on);
+	UnknownA4[5]->Enable(on);
 	if (on) GadgetClass::Set_Tooltip(UnknownA4[5], "UI_CHAT_PANEL", "AVATAR_THEM");
 }
 
@@ -800,8 +800,8 @@ void ChatPanelInterface::Unknown_564400(bool on)
 	small_robj->Set_Hidden(!on);
 	smallbutframe->Set_Hidden(!on);
 	UnknownA4[1]->Unknown_8C(!on);
-	UnknownA4[1]->Unknown_40(on);
-	UnknownA4[5]->Unknown_40(!on);
+	UnknownA4[1]->Enable(on);
+	UnknownA4[5]->Enable(!on);
 	if (on) UnknownA4[5]->Set_Unknown14(NULL);
 }
 
@@ -2290,7 +2290,7 @@ bool ChatPanelInterface::Unknown_56BA80()
 void ChatPanelInterface::Unknown_56BAA0(bool show, const char *text)
 {
 	if (!UnknownA4[4]) return;
-	UnknownA4[4]->Unknown_40(show);
+	UnknownA4[4]->Enable(show);
 	UnknownA4[4]->Unknown_8C(!show);
 	if (text) {
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("message_TSI05B", Interface_Mesh()));

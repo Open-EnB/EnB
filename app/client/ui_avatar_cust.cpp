@@ -528,7 +528,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown0B8->Unknown_84(Unknown0BC);
 	Unknown_54DC20(Unknown0B0, true);
 	if (Unknown0B8) {
-		Unknown0B8->Unknown_40(true);
+		Unknown0B8->Enable(true);
 	}
 	Initialize();
 	Unknown_7C(View, true);
@@ -731,7 +731,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 	switch (mode) {
 		case 1:
 			for (i = 14; i < 29; i++) {
-				Unknown204[i - 14]->Unknown_40(on);
+				Unknown204[i - 14]->Enable(on);
 				Unknown204[i - 14]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i].Text) {
 					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
@@ -739,19 +739,19 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				}
 			}
 			if (Unknown31C) {
-				Unknown31C->Unknown00->Unknown_40(on);
+				Unknown31C->Unknown00->Enable(on);
 				Unknown31C->Unknown00->Unknown_8C(!on);
 				Unknown31C->Unknown04->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
-				Unknown2FC->Unknown00->Unknown_40(false);
+				Unknown2FC->Unknown00->Enable(false);
 				Unknown2FC->Unknown00->Unknown_8C(true);
 				Unknown2FC->Unknown04->Set_Hidden(true);
 			}
 			if (Unknown0BC->Get_Desc()->Gender == 1) {
-				Unknown204[2]->Unknown_40(false);
+				Unknown204[2]->Enable(false);
 				Unknown204[2]->Unknown_8C(true);
-				Unknown204[3]->Unknown_40(false);
+				Unknown204[3]->Enable(false);
 				Unknown204[3]->Unknown_8C(true);
 				FontSys *text = Unknown_BE67C4->Get_Style("beard_buy_avatar00", model.Peek());
 				if (text) text->Set_Hidden(true);
@@ -759,7 +759,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 			break;
 		case 2:
 			for (i = 29; i < 40; i++) {
-				Unknown240[i - 29]->Unknown_40(on);
+				Unknown240[i - 29]->Enable(on);
 				Unknown240[i - 29]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i].Text) {
 					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
@@ -767,17 +767,17 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				}
 			}
 			if (Unknown31C) {
-				Unknown31C->Unknown00->Unknown_40(on);
+				Unknown31C->Unknown00->Enable(on);
 				Unknown31C->Unknown00->Unknown_8C(!on);
 				Unknown31C->Unknown04->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
-				Unknown2FC->Unknown00->Unknown_40(false);
+				Unknown2FC->Unknown00->Enable(false);
 				Unknown2FC->Unknown00->Unknown_8C(true);
 				Unknown2FC->Unknown04->Set_Hidden(true);
 			}
 			if (Unknown308) {
-				Unknown308->Unknown00->Unknown_40(false);
+				Unknown308->Unknown00->Enable(false);
 				Unknown308->Unknown00->Unknown_8C(true);
 				Unknown308->Unknown04->Set_Hidden(true);
 			}
@@ -975,7 +975,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EE40()
 {
 	Unknown_54DC20(Unknown0B0, true);
 	if (Unknown0B8) {
-		Unknown0B8->Unknown_40(true);
+		Unknown0B8->Enable(true);
 	}
 }
 
@@ -984,7 +984,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EE80()
 {
 	Unknown_54DC20(Unknown0B0, false);
 	if (Unknown0B8) {
-		Unknown0B8->Unknown_40(false);
+		Unknown0B8->Enable(false);
 	}
 }
 
@@ -1277,7 +1277,7 @@ void StarbaseAvatarCreationInterface::Unknown_5502F0()
 	desc.Get_Facial_Feature(movable, scale);
 	Unknown318 = (float)scale;
 	if (Unknown0B0 == 1) {
-		Unknown308->Unknown00->Unknown_40(movable);
+		Unknown308->Unknown00->Enable(movable);
 		Unknown308->Unknown00->Unknown_8C(!movable);
 		Unknown308->Unknown04->Set_Hidden(!movable);
 		if (!movable) {
@@ -1285,9 +1285,9 @@ void StarbaseAvatarCreationInterface::Unknown_5502F0()
 			Unknown30C.Y = 0.5f;
 		}
 		bool zoom = Unknown318 > 1.0f;
-		Unknown204[13]->Unknown_40(zoom);
+		Unknown204[13]->Enable(zoom);
 		Unknown204[13]->Unknown_8C(!zoom);
-		Unknown204[14]->Unknown_40(zoom);
+		Unknown204[14]->Enable(zoom);
 		Unknown204[14]->Unknown_8C(!zoom);
 		if (!zoom) {
 			Unknown30C.Z = 1.0f;
@@ -1305,15 +1305,15 @@ void StarbaseAvatarCreationInterface::Unknown_550550(int dir)
 	if (dir == 1) {
 		Unknown30C.Z = WWMath::Max(Unknown30C.Z - step, 0.5f);
 		if (Unknown30C.Z == 0.5f) {
-			Unknown204[13]->Unknown_40(false);
+			Unknown204[13]->Enable(false);
 		}
-		Unknown204[14]->Unknown_40(true);
+		Unknown204[14]->Enable(true);
 	} else if (dir == 2) {
 		Unknown30C.Z = WWMath::Min(step + Unknown30C.Z, Unknown318);
 		if (Unknown30C.Z == Unknown318) {
-			Unknown204[14]->Unknown_40(false);
+			Unknown204[14]->Enable(false);
 		}
-		Unknown204[13]->Unknown_40(true);
+		Unknown204[13]->Enable(true);
 	}
 	Unknown_54F6F0(1, false, 0, 0);
 	Unknown_551BF0();
@@ -2299,17 +2299,17 @@ void StarbaseAvatarCreationInterface::Unknown_551B20(bool on)
 {
 	int i;
 	for (i = 0; i < 14; i++) {
-		if (Unknown1CC[i]) Unknown1CC[i]->Unknown_40(on);
+		if (Unknown1CC[i]) Unknown1CC[i]->Enable(on);
 	}
 	for (i = 0; i < 15; i++) {
-		if (Unknown204[i]) Unknown204[i]->Unknown_40(on);
+		if (Unknown204[i]) Unknown204[i]->Enable(on);
 	}
 	for (i = 0; i < 11; i++) {
-		if (Unknown240[i]) Unknown240[i]->Unknown_40(on);
+		if (Unknown240[i]) Unknown240[i]->Enable(on);
 	}
-	if (Unknown0B8) Unknown0B8->Unknown_40(on);
-	if (Unknown31C) Unknown31C->Unknown00->Unknown_40(on);
-	if (Unknown308) Unknown308->Unknown00->Unknown_40(on);
+	if (Unknown0B8) Unknown0B8->Enable(on);
+	if (Unknown31C) Unknown31C->Unknown00->Enable(on);
+	if (Unknown308) Unknown308->Unknown00->Enable(on);
 }
 
 // 0x551BF0

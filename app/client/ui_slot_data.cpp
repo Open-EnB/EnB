@@ -564,11 +564,11 @@ void SlotDataInterface::Unknown_B4(int slot, int index)
 	SlotDataGadget *gadget = Buttons[index];
 	FAIL_IF(!gadget) return;
 	if (index < VisibleButtons && slot != -1) {
-		gadget->Unknown_40(true);
+		gadget->Enable(true);
 		gadget->Unknown_8C(false);
 		gadget->Set_Slot(slot);
 	} else {
-		gadget->Unknown_40(false);
+		gadget->Enable(false);
 		if (UnknownB8_3) {
 			gadget->Unknown_8C(true);
 		}

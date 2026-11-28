@@ -84,7 +84,7 @@ class BoundedUIBackGadget : public UIBackGadget	// NAME 2: answers the pointer o
 public:
 	BoundedUIBackGadget(const RefCountPtr<RenderObjClass> &model);	// 0x674C10  // NAME 1 [model]: what ui_starmap.cpp passes
 	virtual ~BoundedUIBackGadget();						// +0x00 0x674D50 (deleting 0x674D20)
-	virtual bool Unknown_30(float x, float y);			// +0x30 0x674DE0  // NAME 1 [x, y]: the base's
+	virtual bool Is_Over(float x, float y);			// +0x30 0x674DE0  // NAME 1 [x, y]: the base's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_674D70();								// 0x674D70 (FAIL_IF '!robj': the bones' indices; inlined in the constructor)
 
 	int Unknown60;										// +0x60 ('back_tl')

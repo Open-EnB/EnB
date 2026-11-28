@@ -671,7 +671,7 @@ void GroupInterface::Unknown_54()
 				}
 			}
 		}
-		Unknown0C0[i]->Unknown_40(false);
+		Unknown0C0[i]->Enable(false);
 		Unknown0C0[i]->Unknown_8C(true);
 	}
 	Unknown0E4 = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("formation_butto"));
@@ -1039,14 +1039,14 @@ void GroupInterface::Unknown_595530()
 			Unknown_5BB4F0(member->Unknown40);
 			GadgetClass::Set_Tooltip(member->Unknown40, "UI_GROUP", "INFO");
 			if (Unknown0F1) {
-				member->Unknown40->Unknown_40(false);
+				member->Unknown40->Enable(false);
 			}
 			member->Unknown44 = new ButtonGadgetClass(frame.Peek(), Layer, 0x50, 3);
 			member->Unknown44->Unknown_65FFA0(-1);
 			Unknown64.Unknown_6870E0(member->Unknown44, index + 17, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown44);
 			if (Unknown0F1) {
-				member->Unknown44->Unknown_40(false);
+				member->Unknown44->Enable(false);
 			}
 			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1056,7 +1056,7 @@ void GroupInterface::Unknown_595530()
 			Unknown64.Unknown_6870E0(member->Unknown48, index + 41, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown48);
 			if (Unknown0F1) {
-				member->Unknown48->Unknown_40(false);
+				member->Unknown48->Enable(false);
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1066,7 +1066,7 @@ void GroupInterface::Unknown_595530()
 			Unknown64.Unknown_6870E0(member->Unknown4C, index + 29, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->Unknown4C);
 			if (Unknown0F1) {
-				member->Unknown4C->Unknown_40(false);
+				member->Unknown4C->Enable(false);
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1078,7 +1078,7 @@ void GroupInterface::Unknown_595530()
 				GadgetClass::Set_Tooltip(member->Unknown50, "UI_FORMATION", "BOOT");
 			} else {
 				member->Unknown50->Unknown_8C(true);
-				member->Unknown50->Unknown_40(false);
+				member->Unknown50->Enable(false);
 			}
 			member->Unknown_593790();
 			member->Unknown_593830(member->Unknown34);
@@ -1422,10 +1422,10 @@ void GroupInterface::Unknown_597000(bool on)
 {
 	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
 		UIGroupMemberClass *member = *it;
-		member->Unknown40->Unknown_40(on);
-		member->Unknown44->Unknown_40(on);
-		member->Unknown48->Unknown_40(on);
-		member->Unknown4C->Unknown_40(on);
+		member->Unknown40->Enable(on);
+		member->Unknown44->Enable(on);
+		member->Unknown48->Enable(on);
+		member->Unknown4C->Enable(on);
 	}
 }
 
@@ -1685,12 +1685,12 @@ void GroupInterface::Unknown_597BF0()
 	for (int i = 1; i <= 3; i++) {
 		if (Unknown0F1) {
 			if (i == 3) {
-				Unknown0C0[2]->Unknown_40(true);
+				Unknown0C0[2]->Enable(true);
 			} else {
-				Unknown0C0[i - 1]->Unknown_40(false);
+				Unknown0C0[i - 1]->Enable(false);
 			}
 		} else {
-			Unknown0C0[i - 1]->Unknown_40(true);
+			Unknown0C0[i - 1]->Enable(true);
 		}
 		Unknown0C0[i - 1]->Unknown_8C(false);
 	}
@@ -1717,7 +1717,7 @@ void GroupInterface::Unknown_597D10()
 	}
 	Unknown_598370();
 	for (int i = 0; i < 3; i++) {
-		Unknown0C0[i]->Unknown_40(false);
+		Unknown0C0[i]->Enable(false);
 		Unknown0C0[i]->Unknown_8C(true);
 	}
 	if (Unknown0C0[0]) {
@@ -1759,29 +1759,29 @@ void GroupInterface::Unknown_597E40(bool value)
 	}
 	Unknown0F0 = value;
 	for (int i = 3; i < 9; i++) {
-		Unknown0C0[i]->Unknown_40(Unknown0F0);
+		Unknown0C0[i]->Enable(Unknown0F0);
 		Unknown0C0[i]->Unknown_8C(!Unknown0F0);
 	}
 	if (!value) return;
 	if (sclient->Unknown_74D690()) {
-		Unknown0C0[3]->Unknown_40(false);
-		Unknown0C0[4]->Unknown_40(false);
+		Unknown0C0[3]->Enable(false);
+		Unknown0C0[4]->Enable(false);
 		DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
 			if (group && group->Formation.Value) return;
 		}
-		Unknown0C0[5]->Unknown_40(false);
+		Unknown0C0[5]->Enable(false);
 		return;
 	}
-	Unknown0C0[5]->Unknown_40(false);
-	Unknown0C0[6]->Unknown_40(false);
-	Unknown0C0[8]->Unknown_40(false);
-	Unknown0C0[7]->Unknown_40(false);
+	Unknown0C0[5]->Enable(false);
+	Unknown0C0[6]->Enable(false);
+	Unknown0C0[8]->Enable(false);
+	Unknown0C0[7]->Enable(false);
 	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	DeltaGroupInfoClass *group;
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
-		Unknown0C0[4]->Unknown_40(false);
+		Unknown0C0[4]->Enable(false);
 	}
 	aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	if (aux) {
@@ -1797,7 +1797,7 @@ void GroupInterface::Unknown_597E40(bool value)
 		}
 	}
 set:
-	Unknown0C0[3]->Unknown_40(false);
+	Unknown0C0[3]->Enable(false);
 }
 
 

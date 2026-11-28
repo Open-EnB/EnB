@@ -1852,8 +1852,8 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);
 	if ((Function & 2) && iface) iface->Unknown_8C(false);
-	if (Function & 4) gadget->Unknown_40(true);
-	if (Function & 8) gadget->Unknown_40(false);
+	if (Function & 4) gadget->Enable(true);
+	if (Function & 8) gadget->Enable(false);
 	if ((Function & 0x10) && sclient->CurrentView) gadget->Unknown_6603A0(1, sclient->CurrentView->Unknown_1C());
 	if ((Function & 0x20) && sclient->CurrentView) gadget->Unknown_6607D0();
 	return(true);

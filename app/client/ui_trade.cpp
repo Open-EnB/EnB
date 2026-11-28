@@ -306,8 +306,8 @@ void UITradeClass::Unknown_60()
 		Slider->Set_Value(value, 0);
 		Unknown178--;
 	}
-	Unknown0D4[8]->Unknown_40(can_sell);
-	Unknown0D4[9]->Unknown_40(can_sell_stack);
+	Unknown0D4[8]->Enable(can_sell);
+	Unknown0D4[9]->Enable(can_sell_stack);
 	int slot = UnknownB4;
 	bool can_buy = false;
 	bool can_buy_stack = false;
@@ -318,8 +318,8 @@ void UITradeClass::Unknown_60()
 			if (item->Unknown50 > 1) can_buy_stack = true;
 		}
 	}
-	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Unknown_40(can_buy);
-	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Unknown_40(can_buy_stack);
+	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
+	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Enable(can_buy_stack);
 	if (!PDA->Unknown_695CE0()) Unknown_5C();
 	UIInvClass::Unknown_60();
 }
@@ -672,7 +672,7 @@ void UITradeClass::Unknown_652360()
 		}
 		ButtonGadgetClass *bttn = Unknown0D4[i];
 		FAIL_IF(!bttn) continue;
-		bttn->Unknown_40(enable);
+		bttn->Enable(enable);
 
 
 

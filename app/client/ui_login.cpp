@@ -661,7 +661,7 @@ void LoginInterface::Unknown_5AE160()
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(true);
+			Buttons[i]->Enable(true);
 			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(1.0f);
@@ -682,7 +682,7 @@ void LoginInterface::Unknown_5AE240()
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(false);
+			Buttons[i]->Enable(false);
 			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(0.33f);
@@ -836,7 +836,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 {
 	for (int i = 0; i < 4; i++) {
 		if (AccountButtons[i]) {
-			AccountButtons[i]->Unknown_40(on);
+			AccountButtons[i]->Enable(on);
 			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B8111C[i], AccountMenu.Peek());
 			if (text) {
 				text->Unknown_Set_2FC(on ? 1.0f : 0.33f);
@@ -844,7 +844,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 		}
 	}
 	if (Unknown_5FADE0()) {
-		AccountButtons[2]->Unknown_40(false);
+		AccountButtons[2]->Enable(false);
 		FontSys *text = Unknown_BE67C4->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);

@@ -223,7 +223,7 @@ void UIPdaEquipClass::Activate()
 	InterfaceSortScopeClass scope(this);
 	SlotDataInterface::Activate();
 	Stats->Unknown_6A34E0(true);
-	Exit->Unknown_40(true);
+	Exit->Enable(true);
 	RefCountPtr<RenderObjClass> attach = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("ship"));
 
 

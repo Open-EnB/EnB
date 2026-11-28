@@ -233,9 +233,9 @@ inline float GadgetSlider::Unknown_6705A0()
 }
 
 // @0x66EDE0
-void GadgetSlider::Unknown_40(bool on)
+void GadgetSlider::Enable(bool on)
 {
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 	Unknown_8C(!on);
 }
 
@@ -263,7 +263,7 @@ void GadgetSlider::Unknown_8C(bool on)
 }
 
 // @0x66EF00
-bool GadgetSlider::Unknown_30(float x, float y)
+bool GadgetSlider::Is_Over(float x, float y)
 {
 	if (Thumb == NULL) {
 		return(false);
@@ -460,7 +460,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				return(true);
 			}
 			if (mask & 0x22) {
-				Unknown_30(x, y);
+				Is_Over(x, y);
 				GadgetClass::Unknown_2C(event, x, y, mask);
 			}
 		} else if (mask & 0x1000) {

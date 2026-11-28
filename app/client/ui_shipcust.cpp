@@ -1257,17 +1257,17 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 {
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
-		it->second.Gadget->Unknown_40(on);
+		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
 			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
 	if (Unknown24C != NULL) {
-		Unknown24C->Gadget->Unknown_40(on);
+		Unknown24C->Gadget->Enable(on);
 	}
 	if (Unknown22C != NULL) {
-		Unknown22C->Unknown_40(on);
+		Unknown22C->Enable(on);
 	}
 }
 
@@ -2016,10 +2016,10 @@ void ShipCustomizeInterface::Unknown_6277A0()
 			bool right = (unsigned int)Unknown260 < count - 9;
 			bool left = (unsigned int)Unknown260 > 0;
 			if (Gadgets[0x2A].Gadget->Is_Enabled() != right) {
-				Gadgets[0x2A].Gadget->Unknown_40(right);
+				Gadgets[0x2A].Gadget->Enable(right);
 			}
 			if (Gadgets[0x29].Gadget->Is_Enabled() != left) {
-				Gadgets[0x29].Gadget->Unknown_40(left);
+				Gadgets[0x29].Gadget->Enable(left);
 			}
 			Unknown_6257A0(2);
 			return;
@@ -2062,11 +2062,11 @@ void ShipCustomizeInterface::Unknown_6277A0()
 			}
 			Unknown_625760(*Unknown_6271D0() == METAL_NONE);
 			if (*Unknown_6271D0() != METAL_NONE) {
-				Gadgets[0x11].Gadget->Unknown_40(false);
-				Gadgets[0x10].Gadget->Unknown_40(false);
+				Gadgets[0x11].Gadget->Enable(false);
+				Gadgets[0x10].Gadget->Enable(false);
 			} else {
-				Gadgets[0x11].Gadget->Unknown_40(true);
-				Gadgets[0x10].Gadget->Unknown_40(true);
+				Gadgets[0x11].Gadget->Enable(true);
+				Gadgets[0x10].Gadget->Enable(true);
 			}
 			Unknown_6257A0(4);
 			return;

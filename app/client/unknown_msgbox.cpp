@@ -441,7 +441,7 @@ bool ViewUnknown34Class::Unknown_5898F0(float x, float y)
 {
 	if (Active) {
 		for (int i = 0; i < OptionCount; i++) {
-			if (OptionGadgets[i]->Unknown_30(x, y)) {
+			if (OptionGadgets[i]->Is_Over(x, y)) {
 				return(true);
 			}
 		}

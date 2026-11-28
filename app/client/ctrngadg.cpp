@@ -64,9 +64,9 @@ CtrnGadgetClass::CtrnGadgetClass(int x, int y, int width, int height, LineDispla
 }
 
 // @0x50AB30
-bool CtrnGadgetClass::Unknown_30(float x, float y)
+bool CtrnGadgetClass::Is_Over(float x, float y)
 {
-	if (RectangleGadgetClass::Unknown_30(x, y)) {
+	if (RectangleGadgetClass::Is_Over(x, y)) {
 		if (!Unknown44) return(true);
 		if (!Unknown_42EC60(0x12, 0) && (Unknown_42EC60(0x10, 0) || Unknown_42EC60(0x11, 0))) return(true);	// VK_MENU; VK_SHIFT, VK_CONTROL
 	}

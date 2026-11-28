@@ -814,7 +814,7 @@ void StarbaseInterface::Unknown_54()
 					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown128[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
 					Unknown118[i] = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, 5, 3);
 					Unknown118[i]->Unknown2C_0A = true;
-					Unknown118[i]->Unknown_40(false);
+					Unknown118[i]->Enable(false);
 					Unknown118[i]->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(Unknown118[i], i + 0x16, View, true, false);
 					int key = Unknown_B8AABC[Room * 4 + i];
@@ -1187,12 +1187,12 @@ void StarbaseInterface::Unknown_88()
 	int i;
 	for (i = 0; i < 4; i++) {
 		if (UnknownF8[i]) {
-			UnknownF8[i]->Unknown_40(false);
+			UnknownF8[i]->Enable(false);
 		}
 	}
 	for (i = 0; i < 14; i++) {
 		if (Unknown13C[i] && Unknown13C[i]->Unknown14) {
-			Unknown13C[i]->Unknown14->Unknown_40(false);
+			Unknown13C[i]->Unknown14->Enable(false);
 		}
 	}
 	SpaceClientClass *client = ((LineDisplayClientClass *)Client)->As_Space_Client();
@@ -1229,13 +1229,13 @@ void StarbaseInterface::Unknown_8C() {
 		int i;
 		for (i = 0; i < 4; i++) {
 			if (UnknownF8[i]) {
-				UnknownF8[i]->Unknown_40(true);
+				UnknownF8[i]->Enable(true);
 			}
 		}
 		for (i = 0; i < 14; i++) {
 			if (Unknown13C[i]) {
 				if (Unknown13C[i]->Unknown14) {
-					Unknown13C[i]->Unknown14->Unknown_40(true);
+					Unknown13C[i]->Unknown14->Enable(true);
 				}
 				if (Unknown13C[i]->AmbientAvatar) {
 					Unknown13C[i]->AmbientAvatar->Unknown_78A200();
@@ -1886,16 +1886,16 @@ void StarbaseInterface::Unknown_639630()
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->Unknown380 || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
 		if (Unknown180) {
-			Unknown180->Unknown_40(false);
+			Unknown180->Enable(false);
 		}
 		for (i = 0; i < 4; i++) {
 			if (UnknownF8[i]) {
-				UnknownF8[i]->Unknown_40(false);
+				UnknownF8[i]->Enable(false);
 			}
 		}
 		for (i = 0; i < 14; i++) {
 			if (Unknown13C[i]) {
-				Unknown13C[i]->Unknown14->Unknown_40(false);
+				Unknown13C[i]->Unknown14->Enable(false);
 			}
 		}
 		UIStarbaseUnknownD4TableClass::iterator it;
@@ -1903,7 +1903,7 @@ void StarbaseInterface::Unknown_639630()
 			UIStarbaseUnknownCCClass *savatar = it.Cur->Value;
 			FAIL_IF(!savatar) continue;
 			if (savatar->Unknown14) {
-				savatar->Unknown14->Unknown_40(false);
+				savatar->Unknown14->Enable(false);
 			}
 		}
 		return;
@@ -1924,13 +1924,13 @@ void StarbaseInterface::Unknown_639630()
 	if (!Room && Unknown180) {
 		if (Unknown_Is_Shown(Unknown180) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown180)->Peek_Render_Obj(), 100.0f)) {
 			Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown180)->Peek_Render_Obj(), 100.0f);
-			Unknown180->Unknown_40(true);
+			Unknown180->Enable(true);
 			if (!busy) {
 				sclient->Mouse->Unknown_515120(7);
 			}
 			UnknownB0->Unknown_6A0E80("Exit Starbase");
 		} else {
-			Unknown180->Unknown_40(false);
+			Unknown180->Enable(false);
 		}
 	}
 	for (i = 0; i < 4; i++) {
@@ -1940,14 +1940,14 @@ void StarbaseInterface::Unknown_639630()
 
 				StarbaseFacilityClass *facility = RoomInfo->Find_Facility(i);
 				FAIL_IF(!facility) {
-					UnknownF8[i]->Unknown_40(false);
+					UnknownF8[i]->Enable(false);
 					continue;
 				}
-				UnknownF8[i]->Unknown_40(true);
+				UnknownF8[i]->Enable(true);
 				UnknownB0->Unknown_6A0E80(Unknown_B90BF8[facility->Type]);
 				if (!busy) sclient->Mouse->Unknown_515120(6);
 			} else {
-				UnknownF8[i]->Unknown_40(false);
+				UnknownF8[i]->Enable(false);
 			}
 		}
 	}
@@ -1962,11 +1962,11 @@ void StarbaseInterface::Unknown_639630()
 				obj = Unknown13C[i]->AmbientAvatar.Peek();
 			}
 			if (Unknown_Is_Shown(gadget) && !((RenderObjGadgetClass *)gadget)->Peek_Render_Obj()->Is_Hidden() && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), obj, 6.0f)) {
-				Unknown13C[i]->Unknown14->Unknown_40(true);
+				Unknown13C[i]->Unknown14->Enable(true);
 				if (!obj) UnknownB0->Unknown_6A0E80("Black Market");
 				if (!busy) sclient->Mouse->Unknown_515120(5);
 			} else {
-				Unknown13C[i]->Unknown14->Unknown_40(false);
+				Unknown13C[i]->Unknown14->Enable(false);
 			}
 		}
 	}
@@ -1984,13 +1984,13 @@ void StarbaseInterface::Unknown_639630()
 				}
 				if (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {
 					UnknownB0->Unknown_6A0E80("");
-					savatar->Unknown14->Unknown_40(true);
+					savatar->Unknown14->Enable(true);
 				} else {
 					UnknownB0->Unknown_6A0E80("Busy");
-					savatar->Unknown14->Unknown_40(false);
+					savatar->Unknown14->Enable(false);
 				}
 			} else {
-				savatar->Unknown14->Unknown_40(false);
+				savatar->Unknown14->Enable(false);
 			}
 		}
 	}

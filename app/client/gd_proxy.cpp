@@ -27,12 +27,12 @@ void ProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 }
 
 
-bool ProxyGadgetClass::Unknown_30(float x, float y)
+bool ProxyGadgetClass::Is_Over(float x, float y)
 {
 	if (!Target && Peek_Render_Obj()->Is_Hidden()) {
 		return(false);
 	}
-	bool over = ButtonGadgetClass::Unknown_30(x, y);
+	bool over = ButtonGadgetClass::Is_Over(x, y);
 	if (Target) {
 		Target->Unknown2C_02 = over;
 	}

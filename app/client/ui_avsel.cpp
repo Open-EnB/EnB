@@ -730,7 +730,7 @@ void AvatarSelectionInterface::Unknown_55E070()
 		float x, y;
 		Unknown_42ECF0(&x, &y);
 		for (int i = 0; i < 5; i++) {
-			if (Unknown0D0[i] && Unknown0D0[i]->Unknown_30(x, y) && Unknown090 != i && y < 0.85f) {
+			if (Unknown0D0[i] && Unknown0D0[i]->Is_Over(x, y) && Unknown090 != i && y < 0.85f) {
 				highlighted = true;
 				for (int j = 0; j < 5; j++) {
 					GadgetClass *gadget = Unknown0D0[j];
@@ -898,7 +898,7 @@ void AvatarSelectionInterface::Unknown_55ED20()
 	if (BuddyReferralUI) {
 		for (i = 0; i < 2; i++) {
 			if (Unknown10C[i]) {
-				Unknown10C[i]->Unknown_40(true);
+				Unknown10C[i]->Enable(true);
 				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
 					text->Unknown_Set_2FC(1.0f);
@@ -909,7 +909,7 @@ void AvatarSelectionInterface::Unknown_55ED20()
 	}
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && !Unknown09C[i]->Is_Enabled()) {
-			Unknown09C[i]->Unknown_40(true);
+			Unknown09C[i]->Enable(true);
 			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], Unknown084->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(1.0f);
@@ -917,7 +917,7 @@ void AvatarSelectionInterface::Unknown_55ED20()
 		}
 	}
 	if (Unknown118 && !Unknown118->Is_Enabled()) {
-		Unknown118->Unknown_40(true);
+		Unknown118->Enable(true);
 		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", Unknown084->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(1.0f);
@@ -928,14 +928,14 @@ void AvatarSelectionInterface::Unknown_55ED20()
 		}
 	}
 	if (Unknown090 < 0 || !Unknown0E4[Unknown090]) {
-		Unknown09C[5]->Unknown_40(false);
+		Unknown09C[5]->Enable(false);
 		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[5], Unknown084->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
 		}
 	}
 	if (Unknown090 < 0) {
-		Unknown09C[6]->Unknown_40(false);
+		Unknown09C[6]->Enable(false);
 		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[6], Unknown084->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
@@ -952,7 +952,7 @@ void AvatarSelectionInterface::Unknown_55EF90()
 	if (BuddyReferralUI) {
 		for (i = 0; i < 2; i++) {
 			if (Unknown10C[i]) {
-				Unknown10C[i]->Unknown_40(false);
+				Unknown10C[i]->Enable(false);
 				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
 					text->Unknown_Set_2FC(0.33f);
@@ -963,7 +963,7 @@ void AvatarSelectionInterface::Unknown_55EF90()
 	}
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && Unknown09C[i]->Is_Enabled()) {
-			Unknown09C[i]->Unknown_40(false);
+			Unknown09C[i]->Enable(false);
 			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], Unknown084->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(0.33f);
@@ -971,7 +971,7 @@ void AvatarSelectionInterface::Unknown_55EF90()
 		}
 	}
 	if (Unknown118 && Unknown118->Is_Enabled()) {
-		Unknown118->Unknown_40(false);
+		Unknown118->Enable(false);
 		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", Unknown084->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
@@ -1236,7 +1236,7 @@ void AvatarSelectionInterface::Unknown_55FDC0(bool on)
 {
 	for (int i = 0; i < 2; i++) {
 		if (Unknown10C[i]) {
-			Unknown10C[i]->Unknown_40(on);
+			Unknown10C[i]->Enable(on);
 			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 			if (text) {
 				text->Unknown_Set_2FC(on ? 1.0f : 0.33f);

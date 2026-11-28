@@ -154,14 +154,14 @@ void UILogClass::Unknown_60()
 		Unknown0C8 = false;
 	}
 	if (Page <= 1) {
-		Buttons[2]->Unknown_40(false);
+		Buttons[2]->Enable(false);
 	} else {
-		Buttons[2]->Unknown_40(true);
+		Buttons[2]->Enable(true);
 	}
 	if (Page >= 999) {
-		Buttons[3]->Unknown_40(false);
+		Buttons[3]->Enable(false);
 	} else {
-		Buttons[3]->Unknown_40(true);
+		Buttons[3]->Enable(true);
 	}
 	if (Unknown0C9 && !PageEntry->Active) {
 		Save_Page();

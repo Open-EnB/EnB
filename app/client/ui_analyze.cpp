@@ -198,9 +198,9 @@ void UIAnalyzeClass::Activate()
 		if (target) {
 			Unknown10C = (DeltaContainer *)target->AuxData;
 		}
-		Unknown0E0[2]->Unknown_40(false);
-		Unknown0E0[3]->Unknown_40(false);
-		Unknown0E0[4]->Unknown_40(false);
+		Unknown0E0[2]->Enable(false);
+		Unknown0E0[3]->Enable(false);
+		Unknown0E0[4]->Enable(false);
 		sclient->Unknown_744560(0x19);
 	}
 }
@@ -569,8 +569,8 @@ void UIAnalyzeClass::Unknown_545190()
 // @0x545610
 void UIAnalyzeClass::Unknown_545610()
 {
-	Unknown0E0[6]->Unknown_40(true);
-	Unknown0E0[1]->Unknown_40(true);
+	Unknown0E0[6]->Enable(true);
+	Unknown0E0[1]->Enable(true);
 	Unknown0E0[2]->Unknown_8C(true);
 	Unknown0E0[3]->Unknown_8C(true);
 	Unknown0E0[4]->Unknown_8C(true);
@@ -580,7 +580,7 @@ void UIAnalyzeClass::Unknown_545610()
 	AuxDataName name("Validity");
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
 	if (!validity) {
-		Unknown0E0[5]->Unknown_40(false);
+		Unknown0E0[5]->Enable(false);
 		Unknown_544C50(1, true, "");
 		return;
 	}
@@ -607,7 +607,7 @@ void UIAnalyzeClass::Unknown_545610()
 			break;
 	}
 	Unknown_544C50(1, true, go);
-	Unknown0E0[5]->Unknown_40(on);
+	Unknown0E0[5]->Enable(on);
 }
 
 
@@ -638,7 +638,7 @@ void UIAnalyzeClass::Unknown_5458B0()
 	}
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Analyze_Player_Id(Client->As_Space_Client()), 2));
 	Unknown_546000();
-	Unknown0E0[5]->Unknown_40(false);
+	Unknown0E0[5]->Enable(false);
 	Unknown_544C50(1, true, "");
 }
 
@@ -745,11 +745,11 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 	}
 	if (texture && !texture->Is_Missing_Texture()) {
 		RenderObjClass *robj = Unknown0E0[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
-		Unknown0E0[level + 2]->Unknown_40(true);
+		Unknown0E0[level + 2]->Enable(true);
 		Unknown0E0[level + 2]->Unknown_8C(false);
 		Unknown0FC[level]->Set_Hidden(false);
 	} else {
-		Unknown0E0[level + 2]->Unknown_40(false);
+		Unknown0E0[level + 2]->Enable(false);
 		Unknown0E0[level + 2]->Unknown_8C(true);
 		Unknown0FC[level]->Set_Hidden(true);
 	}

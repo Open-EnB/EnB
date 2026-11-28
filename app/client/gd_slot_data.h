@@ -52,8 +52,8 @@ public:
 	virtual void Unknown_20(int arg);									// +0x20 0x670990 (the tooltip from the render)  // NAME 1 [arg]: the base's
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x670CF0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)
-	virtual bool Unknown_30(float x, float y);							// +0x30 0x670AF0
-	virtual void Unknown_40(bool on);									// +0x40 0x670AB0
+	virtual bool Is_Over(float x, float y);							// +0x30 0x670AF0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Enable(bool on);									// +0x40 0x670AB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_90(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')
 	virtual Vector3 Unknown_9C();										// +0x9C 0x670D50 (the base's, darkened when the render says so)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0

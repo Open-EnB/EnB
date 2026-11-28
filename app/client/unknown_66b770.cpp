@@ -17,7 +17,7 @@ Unknown_66B770Class::~Unknown_66B770Class()
 {
 }
 
-void Unknown_66B770Class::Unknown_40(bool on)
+void Unknown_66B770Class::Enable(bool on)
 {
 	if (on) {
 		if ((Unknown60 & 4) == 4) {
@@ -36,7 +36,7 @@ void Unknown_66B770Class::Unknown_40(bool on)
 			Unknown_8C(true);
 		}
 	}
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 // 0x66B910

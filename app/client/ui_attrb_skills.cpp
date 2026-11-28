@@ -429,10 +429,10 @@ void AttributeSkillsInterface::Activate()
 		UnknownEC = -1;
 		UnknownF0 = 5;
 		UnknownE4 = false;
-		UnknownDC->Unknown_40(true);
-		UnknownE0->Unknown_40(false);
-		UnknownD4->Unknown_40(false);
-		UnknownD8->Unknown_40(true);
+		UnknownDC->Enable(true);
+		UnknownE0->Enable(false);
+		UnknownD4->Enable(false);
+		UnknownD8->Enable(true);
 		UnknownC0->Activate();
 		Unknown_54B370();
 		Unknown_54A900();
@@ -530,19 +530,19 @@ void AttributeSkillsInterface::Unknown_54B140()
 			} else {
 				UnknownD8->Set_Value(Slider_Value(UnknownD4), false);
 			}
-			UnknownDC->Unknown_40(false);
-			UnknownE0->Unknown_40(false);
-			UnknownD4->Unknown_40(false);
-			UnknownD8->Unknown_40(false);
+			UnknownDC->Enable(false);
+			UnknownE0->Enable(false);
+			UnknownD4->Enable(false);
+			UnknownD8->Enable(false);
 		Unknown_54A900();
 		return;
 	}
 	if (common) {
 			Unknown_54B370();
-			UnknownDC->Unknown_40(!UnknownE4);
-			UnknownE0->Unknown_40(UnknownE4);
-			UnknownD4->Unknown_40(UnknownE4);
-			UnknownD8->Unknown_40(!UnknownE4);
+			UnknownDC->Enable(!UnknownE4);
+			UnknownE0->Enable(UnknownE4);
+			UnknownD4->Enable(UnknownE4);
+			UnknownD8->Enable(!UnknownE4);
 	}
 	Unknown_54A900();
 }

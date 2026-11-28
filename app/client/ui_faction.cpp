@@ -46,7 +46,7 @@ class Unknown58E210Class : public ButtonGadgetClass  // NAME 1: neutral (D10)
 public:
 	Unknown58E210Class(UIMeshClass *mesh, int index);	// 0x58E210 (FAIL_IFs '!uimesh' / '!robj' / '!sobj': 'HIGHLIGHT%02d', 'LOVE_BAR%02d', 'HATE_BAR%02d', 'NAME%02d_TSI30A')  // NAME 1 [mesh, index]: neutral
 	virtual ~Unknown58E210Class();						// 0x58E620 (deleting 0x58E5F0)
-	virtual void Unknown_40(bool on);					// +0x40 0x58E6F0 (the gauges hidden when off, then the base's)  // NAME 1 [on]: GadgetClass's
+	virtual void Enable(bool on);					// +0x40 0x58E6F0 (the gauges hidden when off, then the base's)  // NAME 1 [on]: GadgetClass's
 	void Unknown_58E740(const std::string &faction, float reaction);	// 0x58E740 (the faction's name, the reaction / 10000 on the two gauges)  // NAME 1 [faction, reaction]: neutral
 
 	std::string Unknown64;								// +0x64 (the faction: what 0x58EFC0 takes)
@@ -269,7 +269,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 			if (i >= UnknownC0 && shown < 6) {
 				float reaction = ((DeltaFaction *)reputation->Faction.Children[index])->Reaction.Value;
 				UnknownC8[shown]->Unknown_58E740(name, reaction);
-				UnknownC8[shown]->Unknown_40(true);
+				UnknownC8[shown]->Enable(true);
 				char text[32];
 				_snprintf(text, 32, "Reaction : %1.1f", reaction);
 				UnknownC8[shown]->Set_Unknown14(text);
@@ -278,7 +278,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		}
 	}
 	for (; shown < 6; shown++) {
-		UnknownC8[shown]->Unknown_40(false);
+		UnknownC8[shown]->Enable(false);
 	}
 
 	if (UnknownC0 && UnknownC0 + 6 > listed) {
@@ -374,11 +374,11 @@ Unknown58E210Class::~Unknown58E210Class()
 }
 
 // 0x58E6F0
-void Unknown58E210Class::Unknown_40(bool on)
+void Unknown58E210Class::Enable(bool on)
 {
 	Unknown74->Unknown_8C(!on);
 	Unknown78->Unknown_8C(!on);
-	GadgetClass::Unknown_40(on);
+	GadgetClass::Enable(on);
 }
 
 // 0x58E740

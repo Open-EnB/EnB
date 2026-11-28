@@ -161,10 +161,10 @@ void UIRadioListClass::Unknown_5E8040()
 		unsigned int index = Top + i;	// NAME 1: neutral (D10)
 		if (index < Names.size()) {
 			Texts[i]->Change_Text(Names[index].c_str(), 0);
-			Rows[i]->Unknown_40(true);
+			Rows[i]->Enable(true);
 		} else {
 			Texts[i]->Change_Text("", 0);
-			Rows[i]->Unknown_40(false);
+			Rows[i]->Enable(false);
 		}
 	}
 }
@@ -202,7 +202,7 @@ void UIRadioListClass::Unknown_5E8240()
 	Top = -1;
 	Unknown_5E7F90(Names.size());
 	Selection = -1;
-	Buttons[1]->Unknown_40(false);
+	Buttons[1]->Enable(false);
 }
 
 // 0x5E84F0
@@ -212,7 +212,7 @@ void UIRadioListClass::Unknown_5E84F0()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Unknown_30(x, y) || Top + i == Selection) {
+		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
 			Texts[i]->Unknown_6CE910(true);
 		} else {
 			Texts[i]->Unknown_6CE910(false);
@@ -226,7 +226,7 @@ void UIRadioListClass::Unknown_5E8580(int index)
 	if (State != 1) {
 		Selection = index + Top;
 		if (Selection >= 0 && Selection < (int)Names.size()) {
-			Buttons[1]->Unknown_40(true);
+			Buttons[1]->Enable(true);
 		}
 	}
 }
@@ -274,20 +274,20 @@ void UIRadioListClass::Unknown_5E8860(bool on)
 	int i;
 	for (i = 0; i < 3; i++) {
 		if (Buttons[i]) {
-			Buttons[i]->Unknown_40(on);
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
 		if (Rows[i]) {
-			Rows[i]->Unknown_40(on);
+			Rows[i]->Enable(on);
 		}
 	}
 	if (on && Selection < 0) {
 		if (State == 0) {
-			Buttons[1]->Unknown_40(false);
+			Buttons[1]->Enable(false);
 		} else if (State == 1) {
 			((RenderObjGadgetClass *)Buttons[2])->Unknown_8C(true);
-			Buttons[2]->Unknown_40(false);
+			Buttons[2]->Enable(false);
 		}
 	}
 }

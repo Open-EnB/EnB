@@ -135,7 +135,7 @@ void UIJobsClass::Unknown_54()
 		_snprintf(name, sizeof(name), "Reward%02d_JNEWS00", i + 1);
 		Unknown14C[i].Reward = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
-	Unknown0F8[1]->Unknown_40(false);
+	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
 	Unknown0AC = new GadgetSlider(false);
 	Unknown0AC->Unknown_66E460(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
@@ -508,13 +508,13 @@ void UIJobsClass::Unknown_5A3090()
 			Unknown14C[i].Level->Change_Text(JobInfo[index]->Unknown14.c_str(), 0);
 			Unknown14C[i].Sponsor->Change_Text(JobInfo[index]->Unknown24.c_str(), 0);
 			Unknown14C[i].Reward->Change_Text(JobInfo[index]->Unknown34.c_str(), 0);
-			Unknown124[i]->Unknown_40(true);
+			Unknown124[i]->Enable(true);
 		} else {
 			Unknown14C[i].Type->Change_Text("", 0);
 			Unknown14C[i].Level->Change_Text("", 0);
 			Unknown14C[i].Sponsor->Change_Text("", 0);
 			Unknown14C[i].Reward->Change_Text("", 0);
-			Unknown124[i]->Unknown_40(false);
+			Unknown124[i]->Enable(false);
 		}
 		Unknown_5A2FB0(i);
 	}
@@ -524,12 +524,12 @@ void UIJobsClass::Unknown_5A3090()
 void UIJobsClass::Unknown_5A3240()
 {
 	if (Unknown0CC >= 0) {
-		Unknown0F8[10]->Unknown_40(true);
+		Unknown0F8[10]->Enable(true);
 	} else {
-		Unknown0F8[10]->Unknown_40(false);
+		Unknown0F8[10]->Enable(false);
 	}
-	Unknown0F8[2]->Unknown_40(true);
-	Unknown0F8[1]->Unknown_40(false);
+	Unknown0F8[2]->Enable(true);
+	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
 }
 
@@ -538,7 +538,7 @@ void UIJobsClass::Unknown_5A32B0()
 {
 	Unknown_5A3390(0);
 	Unknown_5A3930(NULL, NULL, NULL);
-	Unknown0F8[10]->Unknown_40(false);
+	Unknown0F8[10]->Enable(false);
 	Unknown_5A3090();
 	Unknown_5A3240();
 }
@@ -677,7 +677,7 @@ void UIJobsClass::Unknown_5A3F10(JobDescriptionPacketClass *packet)
 {
 	if (packet->StillAvail) {
 		Unknown_5A3930(packet->Title, packet->Description, JobInfo[Unknown0CC]->Unknown34.c_str());
-		Unknown0F8[10]->Unknown_40(true);
+		Unknown0F8[10]->Enable(true);
 		Unknown0C4 = 0;
 	} else {
 		Unknown_5A3930("Job no longer available", "Sorry, this job has either just been taken by another player or has been retracted by the sponsor", "");
@@ -870,7 +870,7 @@ void UIJobsClass::Unknown_5A3FB0(JobAcceptReplyPacketClass *packet)
 		Unknown0CC = -1;
 		Unknown0D0 = 0;
 	}
-	Unknown0F8[10]->Unknown_40(false);
+	Unknown0F8[10]->Enable(false);
 	Unknown_5A3AF0();
 }
 

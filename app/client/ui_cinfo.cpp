@@ -115,7 +115,7 @@ void CharacterInfoInterface::Activate()
 		Unknown5BB320Class::Activate();
 		Unknown_BE67C4->Add(InterfaceMesh->InterfaceMesh);
 		Unknown_573E80(UnknownB0);
-		UnknownC4[4]->Unknown_40(true);
+		UnknownC4[4]->Enable(true);
 	}
 }
 
