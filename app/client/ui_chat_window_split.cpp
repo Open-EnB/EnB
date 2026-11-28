@@ -76,7 +76,7 @@ ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, Unk
 
 
 
-// 0x572040  // NOT EXACT: register-only (W2, 0.76): the second Remove_Anim_Combo_Data argument is loaded before the first call (esi); the client loads it into ecx after it
+// 0x572040  // NOT EXACT: register-only (D11, residue 3): the second Remove_Anim_Combo_Data argument loads into eax after this; the client's into ecx, pushed before this is loaded
 ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = Unknown11C;
@@ -98,8 +98,8 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	}
 	if (UnknownEC) {
 		HAnimComboDataClass *size = UnknownF0.Unknown00;
-		HAnimComboDataClass *split = Unknown104.Unknown00;
 		UnknownEC->Remove_Anim_Combo_Data(size);
+		HAnimComboDataClass *split = Unknown104.Unknown00;
 		UnknownEC->Remove_Anim_Combo_Data(split);
 	}
 	delete UnknownEC;
