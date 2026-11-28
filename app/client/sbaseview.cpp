@@ -125,9 +125,9 @@ StarbaseViewClass::~StarbaseViewClass()
 // and chat interfaces and the two lights
 // (exact: trade / group get Get_Client(), whose inline layer gives the client's push-before-lea order and store
 // before the temporary's release; one black Vector3 for both lights puts the second light's temporary in the first slot)
-void StarbaseViewClass::Unknown_04()
+void StarbaseViewClass::Init()
 {
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	LocalInterfaceSort sort(this, true);
 	Unknown68 = new ScriptedMovieViewerSettingsStruct;
 	Unknown70 = Create_NEW(new Unknown761C80Class);
@@ -293,9 +293,9 @@ inline int Unknown_84(Unknown5BB320Class *starbase) { return((int)starbase->Inte
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
-void StarbaseViewClass::Unknown_14()
+void StarbaseViewClass::Process()
 {
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	if (Unknown5C == 11) {
 		if (Unknown190->Unknown_64CF90()) {
 			switch (Unknown50) {

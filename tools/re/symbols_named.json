@@ -11972,5 +11972,17 @@
   "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
   "replaces": "j_?Unknown_38@ClientObjectClass@@UAEXXZ",
   "kind": "thunk"
+ },
+ {
+  "address": "0x65A710",
+  "symbol": "?Init_Interface@UIViewClass@@UAEXXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_08 -> Init_Interface in UIViewClass",
+  "replaces": "?Unknown_08@UIViewClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6B4540",
+  "symbol": "?Init_Interface@ViewClass@@UAEXXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_08 -> Init_Interface in ViewClass",
+  "replaces": "?Unknown_08@ViewClass@@UAEXXZ"
  }
 ]

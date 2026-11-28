@@ -54,14 +54,14 @@ Movie3DViewClass::Movie3DViewClass(ClientTaskClass *task, int movie) :
 }
 
 // @0x7EF220
-void Movie3DViewClass::Unknown_04()
+void Movie3DViewClass::Init()
 {
 	Scene = new SimpleSceneClass;
 	Camera = new CameraClass;
 	Camera->Set_Clip_Planes(20.0f, 100000.0f);
 	Camera->Set_View_Plane(0.97738439f, 0.71558499f);
 	Camera->Set_Viewport(Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f));
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	if (MovieIndex == 0) {
 		INI.Get_String("TEST", "Section", "", TestSection, 255);
 		Movies[0].Movie = INI.Get_Int("TEST", "Play", -1);
@@ -91,7 +91,7 @@ void Movie3DViewClass::Unknown_04()
 }
 
 // @0x7EF5D0
-void Movie3DViewClass::Unknown_08()
+void Movie3DViewClass::Init_Interface()
 {
 }
 
@@ -181,13 +181,13 @@ void Movie3DViewClass::Unknown_18(bool arg)
 }
 
 // @0x7EFAE0
-void Movie3DViewClass::Unknown_14()
+void Movie3DViewClass::Process()
 {
 	int i = Meshes.Count();
 	while (i--) {
 		Meshes[i]->Unknown_5B9410();
 	}
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	Unknown_7F06C0();
 }
 

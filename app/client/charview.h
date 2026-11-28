@@ -83,8 +83,8 @@ class CharacterViewClass : public UIViewClass	// NAME 1 [CharacterViewClass]: th
 public:
 	CharacterViewClass(LoginTaskClass *task, int mode);	// 0x678450 (Create_Character_View 0x769D60 passes its Step)  // NAME 2 [mode]: the FAIL_IF's 'mode'
 	// +0x00 the implicit destructor 0x678970 (it stores no vtable; deleting 0x678820)
-	virtual void Unknown_04();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)
-	virtual void Unknown_08();							// +0x08 0x679160: the mode's screen
+	virtual void Init();							// +0x04 0x678B70 (the constructor calls it: the scenes, cameras, music, env maps)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Init_Interface();							// +0x08 0x679160: the mode's screen  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Render(bool on);					// +0x0C 0x679930 (LoginTaskClass::Render passes true): the frame  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Shutdown();							// +0x10 0x679510 Shutdown (LoginTaskClass::Delete_Character_View)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_18(bool on);					// +0x18 0x67A210 (the screen's +0x58 when on, +0x5C when not)  // NAME 1 [on]: what it selects

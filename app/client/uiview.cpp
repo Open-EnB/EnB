@@ -29,7 +29,7 @@ UIViewClass::~UIViewClass()
 
 // 0x65A820: slot +0x04: the gadget list, the scenes and cameras, the cameras set up (+0x40), the +0x30 object and the
 // interface object over a layer of the 2-D scene and camera
-void UIViewClass::Unknown_04()
+void UIViewClass::Init()
 {
 	Unknown2C = new GadgetListManagerClass;
 	Unknown24 = new SimpleSceneClass;
@@ -118,11 +118,11 @@ int UIViewClass::Render(bool on)
 }
 
 // 0x65B470: slot +0x14: the interface object, the +0x30 object, then the base
-void UIViewClass::Unknown_14()
+void UIViewClass::Process()
 {
 	Unknown34->Unknown_588870();
 	Unknown30->Unknown_6AB5B0();
-	ViewClass::Unknown_14();
+	ViewClass::Process();
 }
 
 // 0x65B4A0: slot +0x10: Shutdown, Init's counterpart

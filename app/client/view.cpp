@@ -79,7 +79,7 @@ void ViewClass::Shutdown()
 }
 
 // 0x6B4860: slot +0x14: every interface object's +0x64, or its +0x60 under a sort object when its +0x7C is set
-void ViewClass::Unknown_14()
+void ViewClass::Process()
 {
 	for (SLNode<InterfaceClass> *node = InterfaceObjects.Head(); node != NULL; node = node->Next()) {
 		InterfaceClass *inter = node->Data();
