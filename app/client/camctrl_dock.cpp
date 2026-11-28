@@ -119,12 +119,12 @@ void DockCameraControllerClass::Stop()
 }
 
 // @0x792750
-// NOT EXACT: registers only (566/566 rows, the client's stack slots; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
+// NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void DockCameraControllerClass::Unknown_792750()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13AC);
+	int id = Client->Unknown13AC;
+	ClientObjectClass *target = Client->Find_Object(id);
 	bool failed = false;
-
 
 
 	FAIL_IF(!target) {
@@ -202,7 +202,7 @@ void DockCameraControllerClass::Unknown_792750()
 		start = end + start_offset;
 		speed = ini.Get_Float(section, "Speed", Unknown_B04AF0);
 		Unknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;
-		if (Get_Flag(0)) {
+		if (Flags & 1) {
 			lead = ini.Get_Float(section, "EnterLead", Unknown_B04AF4);
 		} else if (Get_Flag(1)) {
 			Vector3 temp = start;
@@ -287,4 +287,7 @@ void DockCameraControllerClass::Unknown_792750()
 ** read gives that (camctrl.h's Get_Flag); a plain inline or a bitfield is CSE'd into one load.
 ** 0x792750 reads the rotation inline with rows built right to left (Unknown_Rotate; the library's Rotate_Vector
 ** member is a call) and adds the bone's translation to the end point (end = Get_Translation(); end += rotated).
+** (D5, 2026-11-28) The Duration test is a plain 'Flags & 1': the client issues its 'test byte ptr [esi+8], 1'
+** between the Duration fmul and its fstp, which a volatile read does not allow; the target's id is a local
+** (Find_Object(id)), the inline layer the client's eax / ecx / edx rotation from Get_Avatar on needs.
 */
