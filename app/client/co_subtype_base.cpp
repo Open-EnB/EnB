@@ -36,7 +36,7 @@ void ClientProximityObjectClass::Unknown_34(float value)
 }
 
 // 0x70DD20
-const char *ClientProximityObjectClass::Unknown_Dyn30()
+const char *ClientProximityObjectClass::Get_Name()
 {
 	return("Unnamed ClientProximityObject");
 }

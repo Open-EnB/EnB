@@ -11990,5 +11990,17 @@
   "symbol": "?Is_Over@TextGadgetClass@@UAE_NMM@Z",
   "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_30 -> Is_Over in TextGadgetClass",
   "replaces": "?Unknown_30@TextGadgetClass@@UAE_NMM@Z"
+ },
+ {
+  "address": "0x44B310",
+  "symbol": "?Get_Name@DynamicObjectClass@@UAEPBDXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_Dyn30 -> Get_Name in DynamicObjectClass",
+  "replaces": "?Unknown_Dyn30@DynamicObjectClass@@UAEPBDXZ"
+ },
+ {
+  "address": "0x70DD20",
+  "symbol": "?Get_Name@ClientProximityObjectClass@@UAEPBDXZ",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_Dyn30 -> Get_Name in ClientProximityObjectClass",
+  "replaces": "?Unknown_Dyn30@ClientProximityObjectClass@@UAEPBDXZ"
  }
 ]
