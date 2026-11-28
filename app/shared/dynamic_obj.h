@@ -40,7 +40,7 @@ public:
 	virtual bool Unknown_Dyn24(int a) { return(false); }	// +0x24 0x44B2B0  // NAME 1 [a]: neutral
 	virtual bool Unknown_Dyn28(int a, int b) { return(false); }	// +0x28 0x44B2D0  // NAME 1 [a, b]: neutral
 	virtual bool Unknown_Dyn2C() { return(false); }		// +0x2C 0x44B2F0
-	virtual const char *Unknown_Dyn30() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310
+	virtual const char *Get_Name() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual Vector3 Unknown_24() = 0;					// +0x34 (named after ClientObjectClass's slot +0x24, see above)
 	virtual Vector3 Unknown_Dyn38() { return(Vector3(1.0f, 0.0f, 0.0f)); }	// +0x38 0x44B330
 	virtual Matrix3D Unknown_Dyn3C() { return(Matrix3D(Unknown_24())); }	// +0x3C 0x44B360 (the identity at slot +0x34's position)
