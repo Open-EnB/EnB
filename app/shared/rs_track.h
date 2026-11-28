@@ -40,7 +40,7 @@ public:
 	int Unknown_45A470(INIClass &ini, const char *section);		// 0x45A470 ('NEXT', -1)
 	int Unknown_45A4A0(INIClass &ini, const char *section);		// 0x45A4A0 ('LINK', -1)
 	int Unknown_45A4D0(INIClass &ini, const char *section);		// 0x45A4D0 ('MESSAGE', 0)
-	float Unknown_45A500(INIClass &ini, const char *section);		// 0x45A500 ('DURATION', 0)
+	protected: float Get_Duration(INIClass &ini, const char *section); public:		// 0x45A500 ('DURATION', 0)  // NAME 5: thunk order probable, binary.md 5.11
 	unsigned int Unknown_45A530(INIClass &ini, const char *section);	// 0x45A530 (the RS_ flags)
 	char *Unknown_45A6F0(INIClass &ini, const char *section);		// 0x45A6F0 ('INITSTR', allocated)
 	RenderStateClass *Unknown_45A720(int id);						// 0x45A720  // NAME 1 [id]: neutral
@@ -129,7 +129,7 @@ public:
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x458B20
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x458B70
 	virtual void Unknown_1C(RsTrackClass *owner);					// +0x1C 0x458BC0
-	void Unknown_458AE0(const char *bone_path);						// 0x458AE0  // NAME 1 [bone_path]: neutral
+	protected: void Set_Bone_Name(const char *bone_path); public:						// 0x458AE0  // NAME 1 [bone_path]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 
 	char *Unknown44;												// +0x44 (the bone path RsTrackClass::Unknown_1D0 / Unknown_461D60 take)  // NAME 1: neutral (D10)
 	int Unknown48;													// +0x48 (Unknown_1D0's last argument)  // NAME 1: neutral (D10)

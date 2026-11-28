@@ -431,7 +431,7 @@ int AdvancedPositionalUpdatePacketClass::Print(char *buffer, int)
 		ImpartedVelocity.X, ImpartedVelocity.Y, ImpartedVelocity.Z, ImpartedSpin, ImpartedRoll, ImpartedPitch, MovementID, UpdatePeriod));
 }
 
-bool AdvancedPositionalUpdatePacketClass::Unknown_8ADB20()
+bool AdvancedPositionalUpdatePacketClass::Is_Moving()
 {
 	return(fabs(CurrentSpeed) > 0.00001f || fabs(SetSpeed) > 0.00001f || ImpartedVelocity.Length2() > 0.00001f);
 }

@@ -7,11 +7,11 @@ are listed here until better evidence raises their tag. Regenerate with
 
 | Score | Meaning | Names |
 |---|---|---|
-| 5 | the client names it | 878 |
+| 5 | the client names it | 882 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 1900 |
 | 2 | describes what the code does | 4970 |
-| 1 | neutral placeholder | 25120 |
+| 1 | neutral placeholder | 25105 |
 
 ## For review (score 3 and below)
 
@@ -6846,7 +6846,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_716400` | `app/client/postate.cpp:363` | untagged neutral name (D10) |
 | 1 | `Unknown_7165D0` | `app/client/postate.cpp:395` | untagged neutral name (D10) |
 | 1 | `Unknown_7166A0` | `app/client/postate.cpp:400` | untagged neutral name (D10) |
-| 1 | `Unknown_8ADB20` | `app/client/postate.cpp:426` | untagged neutral name (D10) |
 | 1 | `Unknown_38` | `app/client/postate.cpp:432` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/client/postate.cpp:434` | untagged neutral name (D10) |
 | 1 | `Unknown7119B0Class` | `app/client/postate.cpp:450` | untagged neutral name (D10) |
@@ -22171,7 +22170,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `file_factory` | `app/main/main_client.cpp:426` | what it is |
 | 1 | `test_path` | `app/main/main_client.cpp:464` | its text |
 | 1 | `message_server` | `app/main/main_client.cpp:471` | its step text |
-| 1 | `Unknown_8B2230` | `app/main/main_client.cpp:475` | untagged neutral name (D10) |
 | 1 | `wsa_data` | `app/main/main_client.cpp:486` | its type |
 | 1 | `reduction` | `app/main/main_client.cpp:501` | what it gives |
 | 1 | `splash` | `app/main/main_client.cpp:508` | 0x6A9E40's 'Splash::Render' |
@@ -23080,13 +23078,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown10` | `app/packets/pkupdate.cpp:13` | untagged neutral name (D10) |
 | 1 | `Unknown1C` | `app/packets/pkupdate.cpp:14` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/packets/pkupdate.cpp:83` | untagged neutral name (D10) |
-| 1 | `Unknown_8ADB20` | `app/packets/pkupdate.cpp:434` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkupdate.h:24` | untagged neutral name (D10) |
 | 1 | `Unknown2C` | `app/packets/pkupdate.h:32` | untagged neutral name (D10) |
 | 1 | `Unknown30` | `app/packets/pkupdate.h:33` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/packets/pkupdate.h:37` | untagged neutral name (D10) |
 | 1 | `Unknown1C` | `app/packets/pkupdate.h:38` | untagged neutral name (D10) |
-| 1 | `Unknown_8ADB20` | `app/packets/pkupdate.h:133` | neutral (D10) |
 | 1 | `pkverbrequest` | `app/packets/pkverbrequest.h:16` | provisional, pk + its first named class's name |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkverbrequest.h:25` | untagged neutral name (D10) |
 | 1 | `game_id, drops, adds` | `app/packets/pkverbrequest.h:62` | the members' |
@@ -23373,12 +23369,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown08` | `app/shared/definition_manager.h:221` | neutral placeholder (D10) |
 | 1 | `Unknown04` | `app/shared/dynamic_obj.cpp:11` | untagged neutral name (D10) |
 | 1 | `Unknown08` | `app/shared/dynamic_obj.cpp:21` | untagged neutral name (D10) |
-| 1 | `Unknown_456730` | `app/shared/dynamic_obj.cpp:71` | untagged neutral name (D10) |
 | 1 | `Unknown_Dyn68` | `app/shared/dynamic_obj.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_Dyn6C` | `app/shared/dynamic_obj.cpp:91` | untagged neutral name (D10) |
 | 1 | `Unknown_44AF50` | `app/shared/dynamic_obj.cpp:97` | untagged neutral name (D10) |
 | 1 | `Unknown_456F60` | `app/shared/dynamic_obj.cpp:99` | untagged neutral name (D10) |
-| 1 | `Unknown_44AF80` | `app/shared/dynamic_obj.cpp:103` | untagged neutral name (D10) |
 | 1 | `Unknown_457190` | `app/shared/dynamic_obj.cpp:105` | untagged neutral name (D10) |
 | 1 | `Unknown_44AFB0` | `app/shared/dynamic_obj.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_4575E0` | `app/shared/dynamic_obj.cpp:111` | untagged neutral name (D10) |
@@ -23450,8 +23444,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_DynA4` | `app/shared/dynamic_obj.h:72` | untagged neutral name (D10) |
 | 1 | `type, callback, radius` | `app/shared/dynamic_obj.h:74` | the factory 0x452140's |
 | 1 | `Unknown_44AF50` | `app/shared/dynamic_obj.h:74` | untagged neutral name (D10) |
-| 1 | `type, callback, extent` | `app/shared/dynamic_obj.h:75` | the factory 0x452460's |
-| 1 | `Unknown_44AF80` | `app/shared/dynamic_obj.h:75` | untagged neutral name (D10) |
+| 1 | `type, callback, extent` | `app/shared/dynamic_obj.h:75` | the factory 0x452460's  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `callback` | `app/shared/dynamic_obj.h:76` | as PxWrapper's |
 | 1 | `Unknown_44AFB0` | `app/shared/dynamic_obj.h:76` | untagged neutral name (D10) |
 | 1 | `Unknown_44AFD0` | `app/shared/dynamic_obj.h:77` | untagged neutral name (D10) |
@@ -23776,11 +23769,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown20` | `app/shared/message.h:99` | untagged neutral name (D10) |
 | 1 | `Unknown38` | `app/shared/message.h:100` | untagged neutral name (D10) |
 | 1 | `Set_Internal_Server_Protocol` | `app/shared/message.h:104` | the getter's pair |
-| 1 | `Unknown_8B2230` | `app/shared/message/msgserv.cpp:46` | untagged neutral name (D10) |
 | 1 | `Unknown_4BCCB0` | `app/shared/message/msgserv.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_4BCD30` | `app/shared/message/msgserv.cpp:70` | untagged neutral name (D10) |
 | 1 | `msgserv.h` | `app/shared/message/msgserv.h:18` | msgserv.cpp's header |
-| 1 | `Unknown_8B2230` | `app/shared/message/msgserv.h:37` | neutral (D10) |
 | 1 | `Unknown_4BE0F0` | `app/shared/message_filter.cpp:25` | untagged neutral name (D10) |
 | 1 | `Unknown_4BE1E0` | `app/shared/message_filter.cpp:38` | untagged neutral name (D10) |
 | 1 | `Unknown_4BE2C0` | `app/shared/message_filter.cpp:63` | untagged neutral name (D10) |
@@ -23987,7 +23978,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_4567D0` | `app/shared/px_wrapper.cpp:25` | untagged neutral name (D10) |
 | 1 | `Unknown_456840` | `app/shared/px_wrapper.cpp:47` | untagged neutral name (D10) |
 | 1 | `Unknown_456890` | `app/shared/px_wrapper.cpp:48` | untagged neutral name (D10) |
-| 1 | `Unknown_456730` | `app/shared/px_wrapper.cpp:109` | untagged neutral name (D10) |
 | 1 | `Unknown_4568E0` | `app/shared/px_wrapper.cpp:203` | untagged neutral name (D10) |
 | 1 | `Unknown_456900` | `app/shared/px_wrapper.cpp:245` | untagged neutral name (D10) |
 | 1 | `Unknown_456F60` | `app/shared/px_wrapper.cpp:301` | untagged neutral name (D10) |
@@ -24005,7 +23995,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_452460` | `app/shared/px_wrapper.h:32` | untagged neutral name (D10) |
 | 1 | `owner` | `app/shared/px_wrapper.h:37` | it stores it at +0x00 |
 | 1 | `owner, src` | `app/shared/px_wrapper.h:38` | as above |
-| 1 | `Unknown_456730` | `app/shared/px_wrapper.h:44` | untagged neutral name (D10) |
 | 1 | `value` | `app/shared/px_wrapper.h:45` | what it stores |
 | 1 | `Unknown_4567D0` | `app/shared/px_wrapper.h:45` | untagged neutral name (D10) |
 | 1 | `value` | `app/shared/px_wrapper.h:46` | what it stores |
@@ -24237,7 +24226,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_45A470` | `app/shared/rs_list.cpp:60` | untagged neutral name (D10) |
 | 1 | `Unknown_45A4A0` | `app/shared/rs_list.cpp:66` | untagged neutral name (D10) |
 | 1 | `Unknown_45A4D0` | `app/shared/rs_list.cpp:72` | untagged neutral name (D10) |
-| 1 | `Unknown_45A500` | `app/shared/rs_list.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown_45A530` | `app/shared/rs_list.cpp:84` | untagged neutral name (D10) |
 | 1 | `Unknown_45A6F0` | `app/shared/rs_list.cpp:105` | untagged neutral name (D10) |
 | 1 | `Unknown_45A720` | `app/shared/rs_list.cpp:111` | untagged neutral name (D10) |
@@ -24432,7 +24420,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_45A470` | `app/shared/rs_track.h:40` | untagged neutral name (D10) |
 | 1 | `Unknown_45A4A0` | `app/shared/rs_track.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_45A4D0` | `app/shared/rs_track.h:42` | untagged neutral name (D10) |
-| 1 | `Unknown_45A500` | `app/shared/rs_track.h:43` | untagged neutral name (D10) |
 | 1 | `Unknown_45A530` | `app/shared/rs_track.h:44` | untagged neutral name (D10) |
 | 1 | `Unknown_45A6F0` | `app/shared/rs_track.h:45` | untagged neutral name (D10) |
 | 1 | `id` | `app/shared/rs_track.h:46` | neutral |
@@ -24493,8 +24480,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NextID` | `app/shared/rs_track.h:115` | after NextRenderState |
 | 1 | `bone_path, arg` | `app/shared/rs_track.h:124` | what 0x458B20 passes on |
 | 1 | `Unknown_1C` | `app/shared/rs_track.h:131` | untagged neutral name (D10) |
-| 1 | `bone_path` | `app/shared/rs_track.h:132` | neutral |
-| 1 | `Unknown_458AE0` | `app/shared/rs_track.h:132` | untagged neutral name (D10) |
+| 1 | `bone_path` | `app/shared/rs_track.h:132` | neutral  // NAME 5: thunk order probable, binary.md 5.11 |
 | 1 | `Unknown44` | `app/shared/rs_track.h:134` | neutral (D10) |
 | 1 | `Unknown48` | `app/shared/rs_track.h:135` | neutral (D10) |
 | 1 | `Unknown458C10Class` | `app/shared/rs_track.h:143` | neutral (D10); rs.ini TYPE 'effect_pass' (rs_eff_p.cpp, 0x34 bytes; the client's debug text names it RenderStateEffectPassClass) |
@@ -24673,7 +24659,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown48` | `app/shared/unknown_458710.cpp:22` | untagged neutral name (D10) |
 | 1 | `Unknown44` | `app/shared/unknown_458710.cpp:25` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/shared/unknown_458710.cpp:56` | untagged neutral name (D10) |
-| 1 | `Unknown_458AE0` | `app/shared/unknown_458710.cpp:70` | untagged neutral name (D10) |
 | 1 | `Unknown_14` | `app/shared/unknown_458710.cpp:80` | untagged neutral name (D10) |
 | 1 | `Unknown_457E10` | `app/shared/unknown_458710.cpp:82` | untagged neutral name (D10) |
 | 1 | `Unknown_1D0` | `app/shared/unknown_458710.cpp:87` | untagged neutral name (D10) |

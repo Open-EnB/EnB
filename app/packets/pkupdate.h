@@ -130,7 +130,7 @@ public:
 	bool Has_DesiredZ();	// 0x8AD810 (flag 6: not the default, +-1000 by RotZ's sign)  // NAME 2: what it tests
 	bool Has_Imparted();	// 0x8AD890 (flag 7: ImpartedVelocity, -Spin, -Roll, -Pitch)  // NAME 2: what it tests
 	bool Has_Update_Period() const;	// 0x8AD980 (flag 8: not 500)  // NAME 2: what it tests
-	bool Unknown_8ADB20();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 1: neutral (D10)
+	bool Is_Moving();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 5: thunk order probable, binary.md 5.11
 	AdvancedPositionalUpdatePacketClass *Clone();	// 0x8ADBA0 (never called: a new copy)  // NAME 2: what it does
 
 	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='

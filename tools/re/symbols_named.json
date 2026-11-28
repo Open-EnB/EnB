@@ -10390,5 +10390,117 @@
   "evidence": "thunk order probable (n2m1 single, slot 0x4111E9, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
   "replaces": "j_?Unknown_7812A0@AvatarClass@@QAEXPAVMeshClass@@0@Z",
   "kind": "thunk"
+ },
+ {
+  "address": "0x8ADB20",
+  "symbol": "?Is_Moving@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x405047, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_8ADB20@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x405047",
+  "symbol": "j_?Is_Moving@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x405047, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_8ADB20@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B2230",
+  "symbol": "?Initialize@MessageServerClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413F66, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_8B2230@MessageServerClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x413F66",
+  "symbol": "j_?Initialize@MessageServerClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x413F66, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_8B2230@MessageServerClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x456730",
+  "symbol": "?Remove@PxWrapper@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410DC0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_456730@PxWrapper@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x410DC0",
+  "symbol": "j_?Remove@PxWrapper@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x410DC0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_456730@PxWrapper@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x458AE0",
+  "symbol": "?Set_Bone_Name@RenderStateBoneClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x417D19, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_458AE0@RenderStateBoneClass@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x417D19",
+  "symbol": "j_?Set_Bone_Name@RenderStateBoneClass@@IAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x417D19, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_458AE0@RenderStateBoneClass@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B7730",
+  "symbol": "?assign@Wstring@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403378, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_Set@Wstring@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x403378",
+  "symbol": "j_?assign@Wstring@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403378, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_Set@Wstring@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x44AF80",
+  "symbol": "?Set_Update_Function@DynamicObjectClass@@IBEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40EFED, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_44AF80@DynamicObjectClass@@QAEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40EFED",
+  "symbol": "j_?Set_Update_Function@DynamicObjectClass@@IBEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40EFED, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_44AF80@DynamicObjectClass@@QAEPAXHP6AXPAV1@0H@ZABVVector3@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x45A500",
+  "symbol": "?Get_Duration@RenderStateListClass@@IAEMAAVINIClass@@PBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40A3B7, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_45A500@RenderStateListClass@@QAEMAAVINIClass@@PBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40A3B7",
+  "symbol": "j_?Get_Duration@RenderStateListClass@@IAEMAAVINIClass@@PBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40A3B7, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_45A500@RenderStateListClass@@QAEMAAVINIClass@@PBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x8B7800",
+  "symbol": "?assign@Wstring@@QAEXABV1@@Z",
+  "evidence": "the sibling overload of 0x8B7730 assign: ?assign@Wstring@@QAEXABV1@@Z hashes into slot 0x40185C near part (gapguess test, R6); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_Set@Wstring@@QAEXABV1@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40185C",
+  "symbol": "j_?assign@Wstring@@QAEXABV1@@Z",
+  "evidence": "the sibling overload of 0x8B7730 assign: ?assign@Wstring@@QAEXABV1@@Z hashes into slot 0x40185C near part (gapguess test, R6); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_Set@Wstring@@QAEXABV1@@Z",
+  "kind": "thunk"
  }
 ]

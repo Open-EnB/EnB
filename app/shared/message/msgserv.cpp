@@ -43,7 +43,7 @@ MessageServerClass::~MessageServerClass()
 }
 
 // 0x8B2230
-void MessageServerClass::Unknown_8B2230()
+void MessageServerClass::Initialize()
 {
 	G_ASSERT(Get_Internal_Server_Protocol() == NULL);
 	Server.Unknown_4BCCB0();
