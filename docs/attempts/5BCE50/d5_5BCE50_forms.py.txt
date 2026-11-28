@@ -1,0 +1,116 @@
+import re
+HYPOTHESIS = ('0x5BCE50 b1: line is a memory variable in the client (esi cached, reloaded from its slot after '
+              'inline string ops; no ebx): forms that keep line out of the global allocation')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+_src = open(r'C:/EnBDevelopment/EnB/.work/wt/D5/app/client/ui_mfd.cpp', encoding='utf-8').read()
+_a = _src.index('void MFDInterface::Update_Line(InfoLineStruct &line, bool force)\n')
+_b = _src.index('\n}\n', _a) + 3
+BASE = _src[_a:_b]
+SIG = 'void MFDInterface::Update_Line(InfoLineStruct &line, bool force)\n{\n'
+assert BASE.startswith(SIG)
+BODY = BASE[len(SIG):]
+
+
+def via_ptr(decl, extra=''):
+    body = BODY.replace('line.', 'lp->')
+    return SIG + '\t' + decl + '\n' + extra + body
+
+
+FORMS = {
+    'ptr': via_ptr('InfoLineStruct *lp = &line;'),
+    'ptr_addr': via_ptr('InfoLineStruct *lp = &line;', '\tInfoLineStruct **lpp = &lp;\n'),
+    'ptr_addr_use': via_ptr('InfoLineStruct *lp = &line;', '\tInfoLineStruct **lpp = &lp; (void)*lpp;\n'),
+    'flags_mem': BASE.replace('\t\tif (flags & 1) {\n\t\t\tdelete', '\t\tif (value.Flags & 1) {\n\t\t\tdelete'),
+    'ptr_volatile': via_ptr('InfoLineStruct * volatile lp = &line;'),
+    'text_ptr': SIG + '\tint *store = (int *)line.Text;\n' + BODY.replace('*(int *)line.Text', '*store'),
+}
+assert FORMS['flags_mem'] != BASE
+HYPOTHESIS = ('0x5BCE50 b2: value.Flags & 1 at the delete (the client rereads the flags after the strncpys) combined '
+              'with the minutes != 0 nesting (the client je to the %is block placed last), flags-local forms')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+_src = open(r'C:/EnBDevelopment/EnB/.work/wt/D5/app/client/ui_mfd.cpp', encoding='utf-8').read()
+_a = _src.index('void MFDInterface::Update_Line(InfoLineStruct &line, bool force)\n')
+_b = _src.index('\n}\n', _a) + 3
+BASE = _src[_a:_b]
+
+
+def rep(s, old, new, n=1):
+    assert s.count(old) == n, (old, s.count(old))
+    return s.replace(old, new)
+
+
+FM = rep(BASE, '\t\tif (flags & 1) {\n\t\t\tdelete', '\t\tif (value.Flags & 1) {\n\t\t\tdelete')
+
+MIN_OLD = ('\t\t\tif (minutes == 0) {\n'
+           '\t\t\t\tsprintf(text, "%is", value.Int);\n'
+           '\t\t\t\t*(int *)line.Text = value.Int;\n'
+           '\t\t\t} else if (minutes < 60) {\n'
+           '\t\t\t\tsprintf(text, "%im%is", minutes, value.Int % 60);\n'
+           '\t\t\t\t*(int *)line.Text = value.Int;\n'
+           '\t\t\t} else {\n'
+           '\t\t\t\tstrcpy(text, "+1hr");\n'
+           '\t\t\t\t*(int *)line.Text = value.Int;\n'
+           '\t\t\t}\n')
+MIN_NZ = ('\t\t\tif (minutes != 0) {\n'
+          '\t\t\t\tif (minutes < 60) {\n'
+          '\t\t\t\t\tsprintf(text, "%im%is", minutes, value.Int % 60);\n'
+          '\t\t\t\t\t*(int *)line.Text = value.Int;\n'
+          '\t\t\t\t} else {\n'
+          '\t\t\t\t\tstrcpy(text, "+1hr");\n'
+          '\t\t\t\t\t*(int *)line.Text = value.Int;\n'
+          '\t\t\t\t}\n'
+          '\t\t\t} else {\n'
+          '\t\t\t\tsprintf(text, "%is", value.Int);\n'
+          '\t\t\t\t*(int *)line.Text = value.Int;\n'
+          '\t\t\t}\n')
+MIN_NZ_ELSEIF = ('\t\t\tif (minutes != 0 && minutes < 60) {\n'
+                 '\t\t\t\tsprintf(text, "%im%is", minutes, value.Int % 60);\n'
+                 '\t\t\t\t*(int *)line.Text = value.Int;\n'
+                 '\t\t\t} else if (minutes != 0) {\n'
+                 '\t\t\t\tstrcpy(text, "+1hr");\n'
+                 '\t\t\t\t*(int *)line.Text = value.Int;\n'
+                 '\t\t\t} else {\n'
+                 '\t\t\t\tsprintf(text, "%is", value.Int);\n'
+                 '\t\t\t\t*(int *)line.Text = value.Int;\n'
+                 '\t\t\t}\n')
+
+NZ = rep(FM, MIN_OLD, MIN_NZ)
+NOLOCAL = rep(rep(FM, '\tunsigned int flags = value.Flags;\n', ''), 'flags &', 'value.Flags &', 7)
+NOLOCAL = rep(NOLOCAL, 'value.Flags & 1;\n\t\tif', 'value.Flags & 1;\n\t\tif')
+
+FORMS = {
+    'fm': FM,
+    'fm_nz': NZ,
+    'fm_nz_elseif': rep(FM, MIN_OLD, MIN_NZ_ELSEIF),
+    'fm_nz_nolocal': rep(NOLOCAL, MIN_OLD, MIN_NZ),
+    'fm_nz_bool': rep(NZ, 'int allocated = flags & 1;', 'bool allocated = (flags & 1) != 0;'),
+    'fm_nz_int_flags': rep(NZ, 'unsigned int flags = value.Flags;', 'int flags = value.Flags;'),
+}
+HYPOTHESIS = ('0x5BCE50 b3: on fm_nz, forms that change line\'s use count / web (the client caches line in esi '
+              'and reloads it from its slot after each inline string op; ours gives it ebx for the whole function)')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+exec(open(r'C:/EnBDevelopment/EnB/.work/wt/D5/.work/D5/v_mfd2.py', encoding='utf-8').read().split('FORMS = {')[0])
+
+B = NZ
+STORE = '*(int *)line.Text = value.Int;'
+n = B.count(STORE)
+FORMS = {
+    'nz': B,
+    'ref_alias': rep(B, '\tUIMFDValueStruct value;\n', '\tUIMFDValueStruct value;\n\tInfoLineStruct &l = line;\n').replace('line.', 'l.'),
+    'memcpy_store': B.replace(STORE, 'memcpy(line.Text, &value.Int, 4);'),
+    'type_local': rep(B, '\tGet_Value(line.Type, value);\n', '\tint type = line.Type;\n\tGet_Value(type, value);\n'),
+    'font_last': rep(B, '\tline.Font->Change_Text(str.c_str(), 0);\n', '\tFontSys *font = line.Font;\n\tfont->Change_Text(str.c_str(), 0);\n') if 'FontSys' in open(r'C:/EnBDevelopment/EnB/.work/wt/D5/app/client/ui_mfd.h', encoding='utf-8').read() else B,
+    'store_end': None,
+}
+del FORMS['store_end']
+if FORMS['font_last'] is B:
+    del FORMS['font_last']

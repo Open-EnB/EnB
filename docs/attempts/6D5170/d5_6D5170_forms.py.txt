@@ -1,0 +1,43 @@
+HYPOTHESIS = ('0x6D5170 b1: the 4-loop\'s zero register (xor ecx, the counter i = 0) one store earlier in the client: '
+              'where i is set to 0, how the loop is written')
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = ''
+ADDRESS = 0x6D5170
+
+L117 = '\tUnknown26C = 0;\n'
+L118 = '\tUnknown270 = 0;\n'
+LOOP = '\tfor (i = 0; i < 4; i++) Unknown274[12 + i] = 0; '
+INIT = '\t((UnknownFontSys2B4Struct *)&Width)->Init();\n'
+
+FORMS = {
+    'i0_before26c': [(L117, '\ti = 0; Unknown26C = 0;\n'), (LOOP, '\tfor (; i < 4; i++) Unknown274[12 + i] = 0; ')],
+    'i0_after26c': [(L117, '\tUnknown26C = 0; i = 0;\n'), (LOOP, '\tfor (; i < 4; i++) Unknown274[12 + i] = 0; ')],
+    'i0_after270': [(L118, '\tUnknown270 = 0; i = 0;\n'), (LOOP, '\tfor (; i < 4; i++) Unknown274[12 + i] = 0; ')],
+    'i0_afterinit': [(INIT, '\t((UnknownFontSys2B4Struct *)&Width)->Init(); i = 0;\n'), (LOOP, '\tfor (; i < 4; i++) Unknown274[12 + i] = 0; ')],
+    'while_loop': [(L117, '\ti = 0; Unknown26C = 0;\n'), (LOOP, '\twhile (i < 4) Unknown274[12 + i++] = 0; ')],
+    'ptr_loop': [(LOOP, '\tfor (i = 0; i < 4; i++) (Unknown274 + 12)[i] = 0; ')],
+    'j_local': [(L117, '\tint j = 0; Unknown26C = 0;\n'), (LOOP, '\tfor (; j < 4; j++) Unknown274[12 + j] = 0; ')],
+    'loop16_first12': [(LOOP, '\tfor (i = 0; i < 4; i++) Unknown274[i + 12] = 0; ')],
+}
+HYPOTHESIS = ('0x6D5170 b2: the 4-loop\'s zero register (xor ecx) one store earlier in the client: i = 0 before the '
+              '+0x26C store, chained / grouped stores of +0x26C / +0x270, the loop over a local pointer')
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = ''
+ADDRESS = 0x6D5170
+
+INIT = '\t((UnknownFontSys2B4Struct *)&Width)->Init();\n'
+L117 = INIT + '\tUnknown26C = 0;\n'
+L118 = INIT + '\tUnknown26C = 0;\n\tUnknown270 = 0;\n'
+LOOP = '\tfor (i = 0; i < 4; i++) Unknown274[12 + i] = 0; '
+NOI = '\tfor (; i < 4; i++) Unknown274[12 + i] = 0; '
+
+FORMS = {
+    'i0_before26c': [(L117, INIT + '\ti = 0; Unknown26C = 0;\n'), (LOOP, NOI)],
+    'i0_init_line': [(L117, '\t((UnknownFontSys2B4Struct *)&Width)->Init(); i = 0;\n\tUnknown26C = 0;\n'), (LOOP, NOI)],
+    'while_loop': [(L117, INIT + '\ti = 0; Unknown26C = 0;\n'), (LOOP, '\twhile (i < 4) Unknown274[12 + i++] = 0; ')],
+    'j_local': [(L117, INIT + '\tint j = 0; Unknown26C = 0;\n'), (LOOP, '\tfor (; j < 4; j++) Unknown274[12 + j] = 0; ')],
+    'chain_26c_270': [(L118, INIT + '\tUnknown26C = Unknown270 = 0;\n\n')],
+    'chain_i': [(L117, INIT + '\tUnknown26C = i = 0;\n'), (LOOP, NOI)],
+    'p_loop': [(LOOP, '\tfor (int *p = &Unknown274[12]; p < &Unknown274[16]; p++) *p = 0; ')],
+    'i0_before_init': [(L117, '\ti = 0; ((UnknownFontSys2B4Struct *)&Width)->Init();\n\tUnknown26C = 0;\n'), (LOOP, NOI)],
+}
