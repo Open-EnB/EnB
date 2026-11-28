@@ -494,7 +494,7 @@ void UITradeClass::Unknown_D0()
 // @0x651DB0
 void UITradeClass::Unknown_C8()
 {
-	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Unknown_90(StandardBttnTexture.Peek());
+	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Set_Texture(StandardBttnTexture.Peek());
 	int slot = UnknownB4;
 	bool changed = (Unknown170 != slot);
 	Unknown170 = slot;
@@ -502,7 +502,7 @@ void UITradeClass::Unknown_C8()
 		Unknown170 = Find_Shown(slot) - UnknownA8;
 	}
 	if ((unsigned int)Unknown170 < 5) {
-		Unknown108[Unknown170]->Unknown_90(SelectedBttnTexture.Peek());
+		Unknown108[Unknown170]->Set_Texture(SelectedBttnTexture.Peek());
 		if (changed) Close_Box();
 	}
 }

@@ -34,7 +34,7 @@ InventoryManuRenderClass::~InventoryManuRenderClass()
 }
 
 // 0x68B5E0
-void InventoryManuRenderClass::Unknown_2C(bool force)
+void InventoryManuRenderClass::Update_Render(bool force)
 {
 	int slot = Unknown20;	// NAME 1 [slot, data, item, count]: neutral
 	if (slot != -1) {
@@ -74,7 +74,7 @@ void InventoryManuRenderClass::Unknown_2C(bool force)
 	} else if (force) {
 		Unknown_6A8FE0(LevelText);
 	}
-	SlotDataRenderClass::Unknown_2C(force);
+	SlotDataRenderClass::Update_Render(force);
 }
 
 // 0x68B860

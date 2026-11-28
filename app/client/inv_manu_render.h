@@ -27,7 +27,7 @@ public:
 	virtual ~InventoryManuRenderClass();											// +0x04 0x68B540 (deleting 0x68B510)
 	virtual void *Unknown_1C() { return(this); }							// +0x1C 0x68B4F0
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68B980
-	virtual void Unknown_2C(bool force);									// +0x2C 0x68B5E0
+	virtual void Update_Render(bool force);									// +0x2C 0x68B5E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Unknown_30(int level);										// +0x30 0x68BD60
 	virtual TextureClass *Unknown_34();										// +0x34 0x68B860
 

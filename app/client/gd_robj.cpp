@@ -153,7 +153,7 @@ void RenderObjGadgetClass::Unknown_8C(bool on)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_90(TextureClass *texture)
+void RenderObjGadgetClass::Set_Texture(TextureClass *texture)
 {
 	Unknown_495FD0(RObj, texture, 0);
 }

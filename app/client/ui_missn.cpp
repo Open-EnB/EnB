@@ -529,7 +529,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		FAIL_IF(new_mission < 0) return;
 	}
 	if (CurrentMission != NO_CURRENT_MISSION) {
-		UnknownD8[CurrentMission + 1]->Unknown_90(StandardBttnTexture);
+		UnknownD8[CurrentMission + 1]->Set_Texture(StandardBttnTexture);
 	}
 	CurrentMission = new_mission;
 
@@ -552,7 +552,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	sclient->Unknown_744560(8);
 	DescriptionPanel->Set_Hidden(false);
-	UnknownD8[CurrentMission + 1]->Unknown_90(SelectedBttnTexture);
+	UnknownD8[CurrentMission + 1]->Set_Texture(SelectedBttnTexture);
 	std::string text;
 	const char *reward = mission->Reward.Get();
 	if (reward && *reward) {

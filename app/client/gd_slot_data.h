@@ -54,7 +54,7 @@ public:
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)
 	virtual bool Is_Over(float x, float y);							// +0x30 0x670AF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Enable(bool on);									// +0x40 0x670AB0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_90(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')
+	virtual void Set_Texture(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual Vector3 Unknown_9C();										// +0x9C 0x670D50 (the base's, darkened when the render says so)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0
 	virtual SlotDataShortcutGadget *Unknown_A4() { return(NULL); }			// +0xA4 0x670760

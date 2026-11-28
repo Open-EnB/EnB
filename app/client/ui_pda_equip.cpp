@@ -373,7 +373,7 @@ void UIPdaEquipClass::Unknown_B0()
 		FAIL_IF(weapon_idx > LAST_WEAPON_SLOT) break;
 		if (Frames[weapon_idx]) {
 			Frames[weapon_idx]->Set_Hidden(0);
-			Buttons[weapon_idx]->RenderObjGadgetClass::Unknown_90(blank.Peek());
+			Buttons[weapon_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[weapon_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[weapon_idx], "UI_PDA_EQUIP", "FUTURE_WEAPON");
 		} weapon_idx++; i++;
@@ -386,7 +386,7 @@ void UIPdaEquipClass::Unknown_B0()
 		FAIL_IF(device_idx > LAST_SYSTEM_SLOT) break;
 		if (Frames[device_idx]) {
 			Frames[device_idx]->Set_Hidden(0);
-			Buttons[device_idx]->RenderObjGadgetClass::Unknown_90(blank.Peek());
+			Buttons[device_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[device_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[device_idx], "UI_PDA_EQUIP", "FUTURE_DEVICE");
 		} device_idx++; i++;

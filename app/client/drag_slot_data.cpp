@@ -153,7 +153,7 @@ void DragSlotDataClass::Unknown_685500(int slot, int mode, bool arg)
 	Unknown1C = mode;
 	Unknown20 = arg;
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_40(slot);
+	SlotRender->Set_Slot(slot);
 }
 
 // 0x685570
@@ -195,7 +195,7 @@ bool DragSlotDataClass::Cancel()
 	if (SMouseDragClass::Cancel()) {
 		FAIL_IF(!SlotRender) return(true);
 		SlotRender->Unknown_6A8C40();
-		SlotRender->Unknown_40(-1);
+		SlotRender->Set_Slot(-1);
 		return(true);
 	}
 	return(false);

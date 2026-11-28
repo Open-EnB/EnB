@@ -33,7 +33,7 @@ public:
 class SlotDataRenderClass : public RefCountClass	// NAME 2: slot_data_render.cpp's file, the asserts' 'slot_render'
 {
 public:
-	virtual void Unknown_08();
+	virtual void Init();  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_0C(std::string &key);			// +0x0C (0x631540: the slot's %d_Key)  // NAME 2 [key]: what 0x614FB0 makes of it
 	virtual int Unknown_10(const char *key); 			// +0x10 (0x631270: restores the slot from a %d_Key)  // NAME 2 [key]: the FAIL_IF's
 	virtual void Unknown_14();
@@ -42,12 +42,12 @@ public:
 	virtual void Unknown_20();
 	virtual void Unknown_24();
 	virtual void Unknown_28();
-	virtual void Unknown_2C();
+	virtual void Update_Render();  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_30();
 	virtual void Unknown_34();
 	virtual void Unknown_38();
 	virtual void Unknown_3C();
-	virtual void Unknown_40(int slot);					// +0x40 (0x631000)  // NAME 2 [slot]: what 0x62DA30 passes
+	virtual void Set_Slot(int slot);					// +0x40 (0x631000)  // NAME 2 [slot]: what 0x62DA30 passes  // NAME 5: thunk order confirmed, binary.md 5.11
 
 
 };
