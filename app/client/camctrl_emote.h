@@ -15,8 +15,8 @@ public:
 	virtual ~EmoteCameraControllerClass();					// 0x7931B0, deleting 0x793180
 	virtual void Start();							// +0x04 0x793230  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x793250
-	virtual void Stop();							// +0x0C 0x793280  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Unknown_7932A0();								// 0x7932A0 (places the module)
+	protected: virtual void Stop();							// +0x0C 0x793280  // NAME 5: thunk order confirmed, binary.md 5.11
+	public: void Unknown_7932A0();								// 0x7932A0 (places the module)
 
 	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
 };
