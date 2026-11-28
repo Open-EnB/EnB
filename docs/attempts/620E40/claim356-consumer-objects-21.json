@@ -1,0 +1,394 @@
+[
+  {
+    "unit": "wwmath/lineseg.cpp",
+    "old_object_sha256": "842122774069afb4ca796d7bfda3ec8c7aa791106838807bb4277db0f4bfb7ed",
+    "new_object_sha256": "5f34d5027ee553d4474bc2a5806e0a3682af814b94c69f6ffab7f4a443dba2b4",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/lookuptable.cpp",
+    "old_object_sha256": "ff2e4f761f0bd5fb66bdfec02a14c5274d3a21e1239bb146ff21c72bb1b69171",
+    "new_object_sha256": "c4254618888be26190a8a45e2405575c5e68ff3007a04099e7ca2cc2595f7be5",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/matrix3.cpp",
+    "old_object_sha256": "75d5d242f5e42e8c4fadd2a8d2cb542e35dcb33982c951455199ef1402f489ba",
+    "new_object_sha256": "9ccd18037f3f49967f46acc39188a0be5935ab2091897a33147a2ce1d693c3da",
+    "checked": 24,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/matrix3d.cpp",
+    "old_object_sha256": "418be9674a0752666d6323a137f9987acbfc06b9c55032c5183e35ac7be23294",
+    "new_object_sha256": "e9c8f2b190970768d5780f85ed3542745b6a5bc397fb47e3ef7d70d2e9e11db4",
+    "checked": 35,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/matrix4.cpp",
+    "old_object_sha256": "48c903e99fb38bb61d3e8d8b5e18647c6fb601c8e072b78817dda7a61e10de14",
+    "new_object_sha256": "0b16c2de3babcf27420a767fdc2ed8e75b013f51221c38a3ac89ef0317b26e6e",
+    "checked": 6,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/obbox.cpp",
+    "old_object_sha256": "e194f8ed27eae95e0b8a554ebb6322633624a6922801743c401ddc0e8ed18a19",
+    "new_object_sha256": "29342323fc282b28ea956a1501209d70db78a226bf59b6e013e5a2a86d5e34ae",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/ode.cpp",
+    "old_object_sha256": "52947108975ad1b66eb98c2f0b3173c671c3632ed94b7fdbf64fe3113c7f8fa5",
+    "new_object_sha256": "28c3e1b713222b0a90bd47f97d518ecac44b6b9aa97478f8af6128e14340ec15",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/pot.cpp",
+    "old_object_sha256": "ee04190852af00ef20da34d29d3e6c30634c363ec564179a1fc1c39edf14d09c",
+    "new_object_sha256": "ea4177cfd1855cdec6818bf3ea33c1cfc32abfba8c2bb2e8ab426a4271ffac11",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/quat.cpp",
+    "old_object_sha256": "78f405e7037717d39024f44a55b83072703cda8c282e33350ce4d3d9e2984216",
+    "new_object_sha256": "6f0231274e287ff494a23d2c5e96ce7b1f5e0a602a56c3e71ec8ed3e643f34be",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/tcbspline.cpp",
+    "old_object_sha256": "e8321b271caea0ac7586b9ce70ba0ad0be097bf8191a0a74cfc906188ac838f6",
+    "new_object_sha256": "7862969181010a90ae9b9e5bfe74ecadab7959c7a3a42fbd7f12d93668a9f20b",
+    "checked": 39,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/tri.cpp",
+    "old_object_sha256": "adf1ee6f92530786c86fc416a1407fbd7fb14a1e1fcfe8532924a5ecda863b42",
+    "new_object_sha256": "d33e292a878616fdf84930f1bc671b0b9419454310ba694d6e0f935a3f6b41d0",
+    "checked": 2,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/v3_rnd.cpp",
+    "old_object_sha256": "5ee591451bc4a7473e8892390f2e5eaad690cff9430aa5fe705021800983bc3a",
+    "new_object_sha256": "c9ab4662fad065b9700e535d9b91f47e8eba7673fcb47077bf1b7e9964c3ece1",
+    "checked": 36,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/vehiclecurve.cpp",
+    "old_object_sha256": "dc564df71b054a97a1168dc19c871eff66e2a3a48f20c87553accb15e6959b92",
+    "new_object_sha256": "54727a441be443045ac197993ec1d1c234719948f83177bfa6937e6de4e64e1b",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/vp.cpp",
+    "old_object_sha256": "148689f721e33a09958e70a75934478e28d686a901e8a556e760c977491193b0",
+    "new_object_sha256": "aafd06530233378b281571dbad2405ea11ccd2c4dbaae82eab9c1ec67d2963ac",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwmath/wwmath.cpp",
+    "old_object_sha256": "3cc520a6a49d84853291329d893597605e7291e5474ff41d56c8f8c3c4617ea9",
+    "new_object_sha256": "485cf29750f2d6b0993c0b9d2b41b2a5b0b10e65aa444439466cc4eafb37e482",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/definition.cpp",
+    "old_object_sha256": "84dcd60353a88fb4ef973f8ffab1508a6c595c59fa9645627b85a03a0ae4c251",
+    "new_object_sha256": "29a68223eb2fc9247b28310defd7696450168d578f6e5320721c6e53951a5094",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/definitionfactory.cpp",
+    "old_object_sha256": "f6681398058a941de47cbe903cd5477ee967f520844ccdf427dd0a1d21a57804",
+    "new_object_sha256": "04ded4317f68eeb67c0edf1e048b4ada7b05e9b38f7bb656ca007dec1700fedc",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/definitionfactorymgr.cpp",
+    "old_object_sha256": "f589ca23a05f88e1a6967d17a92e5e31eb2f5fe45271e1ea1de0989bdaa32cdc",
+    "new_object_sha256": "134d1e88ca09f22c54eacc78081d6e2c12b263e5a475604d9ec9328427a0c684",
+    "checked": 10,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/definitionmgr.cpp",
+    "old_object_sha256": "7dfd37f8bed71644d0cf34710b16f8a3d266f12023be4ec28fb14c232fabf2a6",
+    "new_object_sha256": "3aeb2634c2c400b8ab3a8db0ab7e14ba18def28bb19f05aae685981e379b8f00",
+    "checked": 48,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/parameter.cpp",
+    "old_object_sha256": "ad635fa7cf3085e04a4b3d5dc53381774fc2a3b34afa42cdd99da3048d21cb71",
+    "new_object_sha256": "2247785f282117b0e72b1a860a5d04cba4ae28f252e991e8f28fd7e70b859999",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/persistfactory.cpp",
+    "old_object_sha256": "cf51fb6f567f2b665f41d47ccf0ae715b0bed200708d8161c9ac430ff41683ea",
+    "new_object_sha256": "e36dfee11a6817e8b2434bf21c29d9ee723517c07e075822cac3c020923b3f9f",
+    "checked": 4,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/pointerremap.cpp",
+    "old_object_sha256": "dfd86b22007603cc79762503e91a574d0b7b9299e517c1185177e86de9b5ce54",
+    "new_object_sha256": "07113418304fbbabbba3882c8d584d2448e85d562bc814df003b3aca6319d49b",
+    "checked": 35,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/saveload.cpp",
+    "old_object_sha256": "cfbca6844022f76a43868fb84cd065161eeb671cbf5ab139be1b4daeb5932382",
+    "new_object_sha256": "6240d18e814789953630682ab8b9ef0303ae4de169e47d3108a6cb6f47c81d79",
+    "checked": 38,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/saveloadstatus.cpp",
+    "old_object_sha256": "2fafcd412193b1d867f1c833e95afbcd78475983652ef00d860007e31726dedc",
+    "new_object_sha256": "aca1492e602cd78a8a8b8347757801980e3204fe54b0cc3f95799bd605b82a30",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/saveloadsubsystem.cpp",
+    "old_object_sha256": "3d8f96973e81a538e586f22796f9f81d5756b24f15548aefa8b2c4211143e945",
+    "new_object_sha256": "53db30c670d12bf89266a6dd7ef20295a2c31ad3d6211e069835cb0aee130331",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/twiddler.cpp",
+    "old_object_sha256": "165c4dbffb5b42ebf7496e7670c4214739622bdba19e72650eb694389514e26e",
+    "new_object_sha256": "da9ae11a611fa4644fbd12ecc2962c1a03a2313f82decb5141dd4ddb084ead02",
+    "checked": 53,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwsaveload/wwsaveload.cpp",
+    "old_object_sha256": "1c9a30e04ddee2a539a26c8b65b09c205c48e3b26c122042324816025c9e8b5d",
+    "new_object_sha256": "11a22d3e3f6480b458048629840c3129ff45f1defdbc0018dde9ab05b24e0875",
+    "checked": 1,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd6bumpdiff.cpp",
+    "old_object_sha256": "5ebe451505352355bf19d2c17cb84752dbc6eeccd47beeabf7ebf91793639147",
+    "new_object_sha256": "f4ca07235ffaf2d810788466d8d049a628ed995efe28a6526e5451353bedf668",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd6bumpspec.cpp",
+    "old_object_sha256": "95350a155b7fedd50213353710bfd0b3aba24de9ca3c2e822fb1a0025adfbac8",
+    "new_object_sha256": "c8aa80e9d539c57d3aa415f202b654604b014c2e04c90fa5f0da5f4ff604a1c2",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd7bumpdiff.cpp",
+    "old_object_sha256": "bf66108e71697aba579c49ac834b0169cb148301ce3f06b0b332bf3493447d87",
+    "new_object_sha256": "1ce3ccf9b6d4a1d7fd24cb4b3906916d9e57717e43d07b1c0be070d41922dc68",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd7bumpspec.cpp",
+    "old_object_sha256": "ed48d073bc27f673cca21861e1321ff9e12fcd1e0ead6632679e243585b170ea",
+    "new_object_sha256": "aebe1867637282053a2a5c05d7c2299bc8bf2ea672793747473a2a42557b2ec4",
+    "checked": 34,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd8bumpdiff.cpp",
+    "old_object_sha256": "ad7413be1b1c97dae0735d44ed2772c5a61446feb1c529bec2ff380b23d7b2d2",
+    "new_object_sha256": "d46535e6d6634a527d48df1631175799af539e1ebf5c1c378dec8c2a157a89df",
+    "checked": 43,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shd8bumpspec.cpp",
+    "old_object_sha256": "21d03ee3a5ed9fe9de61b49b1d595481cb8088096ba7b5fd5b0a78a333e7bbbb",
+    "new_object_sha256": "595ee57e2dbbfb06bdc2a766229828bc72251a3a3a99149cf600b19686f584e0",
+    "checked": 44,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdbumpdiff.cpp",
+    "old_object_sha256": "59d942eb64356dbb56a350afb3016b6c9af485006c53f3871aa6a3a7e7d1dd6c",
+    "new_object_sha256": "1815f4227679facb93d204904beea1f6e2261fe02e842a0b53ad4da21c5789b3",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdbumpspec.cpp",
+    "old_object_sha256": "1956fc55c31dd8ae68ab2a7860b592b4a48f91e356e845af8fe2c41fd9fbcf9b",
+    "new_object_sha256": "4d4bd02b7096765801fb6904ec3602b572de4f2f77a3f71b53f5c19f128b2040",
+    "checked": 40,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdcubemap.cpp",
+    "old_object_sha256": "e5125ef6871297eabe2814f8bc0ac0bab60799f6b6ce7500a0c91d7e6d7fc00a",
+    "new_object_sha256": "3bdee0af868e80fbfaebb2374cde868063851da236955300e3323ff748e18fa8",
+    "checked": 55,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shddef.cpp",
+    "old_object_sha256": "54fcb79a1dd94a619ee64ac5c32f6e69c966144f53171c288894be59259c1db3",
+    "new_object_sha256": "bc329dc26a3dad5bf295ae6896b19ed5f6cacb4a9f0d8c833e9c8b9bdf7fb874",
+    "checked": 27,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shddeffactory.cpp",
+    "old_object_sha256": "4ef11780416670b93ea995739b341dae9dcd7e0a4b25ad64ac6b801573023759",
+    "new_object_sha256": "e654f81abd809f4c729ccc5b9296f27e4b2c441478d422284a71803d7f962d76",
+    "checked": 3,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shddefmanager.cpp",
+    "old_object_sha256": "c7a70d34ca184ea14c06628a428391d4e9ccf19b549e0ba4f0fcd544b0302a60",
+    "new_object_sha256": "87f1907a9768ee2367d0e97f8196c483c8442fe30bd356e8b3c304376b0ca74a",
+    "checked": 14,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdforcelinks.cpp",
+    "old_object_sha256": "dd043b2c8d7ed79bed323d831cc5c1ea2b1b247832cc8b7a8d68d20938d5c136",
+    "new_object_sha256": "6883b51fa24d90bce8680af62868637c6d85a258dcc780aeeafe344f88744330",
+    "checked": 1,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdglossmask.cpp",
+    "old_object_sha256": "9e8d1f323629da0cf862e88f92d3e10af5f541da2169bd30adadea31ed0a53c7",
+    "new_object_sha256": "a3b54f5d47ec0ee58bf1ba84cf037b28008a5d609744f38446ab66ac447ea4f8",
+    "checked": 55,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdhwshader.cpp",
+    "old_object_sha256": "08768cae0b0f889f101f5f1b8f92b66b70d973211b48e0f4d01c42c325424702",
+    "new_object_sha256": "d0597c34b897c5203fe848e0461e58b886c5998c2ef52c0317cb08064786b960",
+    "checked": 23,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdinterface.cpp",
+    "old_object_sha256": "4974dab4270f024f629a54d9b1a1aa639f11777e4cd7dc3e2f66a44ca64f5e21",
+    "new_object_sha256": "25d77baf55dc23a2fb4501dcf3e003e05a19e03132104a2bf5d6163932555a83",
+    "checked": 11,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdlib.cpp",
+    "old_object_sha256": "0f8618409542391983c00927b2423f4b4b6f9a8e01773ef2ae0358ae5c0d4ca7",
+    "new_object_sha256": "cb291853efa84c4b66861252bef0e5388854d1be7a0e86adeb17b351ab656e96",
+    "checked": 7,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdloader.cpp",
+    "old_object_sha256": "e692d101d85d2aa4c38b4a0413317a294c651c33a17254790fa77de3c9459595",
+    "new_object_sha256": "fbb3ff6b161011770960ff7eb4d28628be28c80935fda80cbb4729f29868e433",
+    "checked": 9,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdmesh.cpp",
+    "old_object_sha256": "78793dec5d0c0c72a40214939cc0f81f076dea0f782c92865e6e1ae1b5a53472",
+    "new_object_sha256": "b5d3de524b8c8b8207489b5d676e8714a35bf11827bbd7d46cbf5201180b069e",
+    "checked": 124,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdrenderer.cpp",
+    "old_object_sha256": "bda19caaf3044d3501d0e692dff273106ade20148a851f6ffd4a8b2c4b458499",
+    "new_object_sha256": "20789662dcfbc3bb0b058a4da7e0fb5ea21155819e0655f8b64ecd089d1098e7",
+    "checked": 36,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdsimple.cpp",
+    "old_object_sha256": "4169f3e6913bf142a0abf33dad7da63a38c9eac1b80518a4b1a06e0807edfcf5",
+    "new_object_sha256": "63126c10f6fa74777880667494200445ae764aaca9bf2777365e3891da31ddc2",
+    "checked": 55,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  },
+  {
+    "unit": "wwshade/shdsubmesh.cpp",
+    "old_object_sha256": "4fec781ed4dfbe758e0d772ebbdf9bed63397a4f9ba5fc7e5979acd2809baf5c",
+    "new_object_sha256": "d95d151270069315e1acecb14e860f1cd75440e727f3132edaac49e34d4abaa7",
+    "checked": 30,
+    "changes": [],
+    "exact_build_source_path_normalized": false
+  }
+]

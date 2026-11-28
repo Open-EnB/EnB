@@ -1,0 +1,50 @@
+"""Read-only replay/output review of the captured claim-356 experiments."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+W = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(W / "tree/tools/re"))
+from objmatch import CoffObject
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+records = []
+for name in ("terra1", "terra2", "terra4", "terra5", "terra6", "terra7",
+             "terra8", "array01", "array01b", "array02", "solowner01", "solheader01"):
+    run = W / "runs" / name
+    meta = json.loads((run / "input.json").read_text())
+    record = {"run": name, "inputs": []}
+    for item in meta["inputs"]:
+        base_bytes = (W / "tree" / item["unit"]).read_bytes()
+        assert sha(base_bytes) == item["base_sha256"]
+        replay = base_bytes.decode()
+        for edit in reversed(item["edits"]):
+            replay = replay[:edit["start"]] + edit["text"] + replay[edit["end"]:]
+        captured = (run / "inputs" / item["unit"]).read_bytes()
+        assert replay.encode() == captured
+        assert sha(captured) == item["input_sha256"]
+        record["inputs"].append({"unit": item["unit"], "sha256": sha(captured)})
+    path = run / "analysis.json"
+    if path.exists():
+        analysis = json.loads(path.read_text())
+        record["targets"] = [{k: value[k] for k in ("symbol", "length", "raw_sha256", "masked_sha256", "explain")}
+                             for value in analysis.values()]
+    path = run / "deltas.json"
+    if path.exists():
+        delta = json.loads(path.read_text())
+        record["delta"] = {k: delta[k] for k in ("pairs", "symbol_pairs")}
+    path = run / "ui_shipcust/ui_shipcust.obj"
+    if path.exists():
+        obj = CoffObject(str(path))
+        record["object_sha256"] = sha(path.read_bytes())
+        record["initializer_symbols"] = [symbol for symbol, *_ in obj.functions() if symbol.startswith("_$E")]
+    records.append(record)
+
+out = W / "astra/inspection.json"
+out.write_text(json.dumps({"all_replays_verified": True, "records": records}, indent=2) + "\n")
+for row in records:
+    print(row["run"], [(r["length"], r["raw_sha256"][:16], r["explain"]["residue"])
+                       for r in row.get("targets", [])], row.get("initializer_symbols", []))

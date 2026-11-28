@@ -1,0 +1,174 @@
+{
+  "claim": 356,
+  "address": "0x620E40",
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "original_recorded_history": [],
+  "inputs": [
+    {
+      "run": "array01",
+      "classification": "compiled_matching_failure_repeated_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-array01.json"
+    },
+    {
+      "run": "array01b",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-array01b.json"
+    },
+    {
+      "run": "array02",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-array02.json"
+    },
+    {
+      "run": "arrayconsumer01",
+      "classification": "consumer_preservation_control",
+      "compiled": true,
+      "compiler_units": 2,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-arrayconsumer01.json"
+    },
+    {
+      "run": "arrayconsumer02",
+      "classification": "consumer_preservation_control",
+      "compiled": true,
+      "compiler_units": 2,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-arrayconsumer02.json"
+    },
+    {
+      "run": "root_control",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_control.json"
+    },
+    {
+      "run": "root_final",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_final.json"
+    },
+    {
+      "run": "root_final2",
+      "classification": "coordinator_control",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-root_final2.json"
+    },
+    {
+      "run": "solheader01",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-solheader01.json"
+    },
+    {
+      "run": "solowner01",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-solowner01.json"
+    },
+    {
+      "run": "terra1",
+      "classification": "guard_failure_before_compiler",
+      "compiled": false,
+      "compiler_units": 0,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-terra1.json"
+    },
+    {
+      "run": "terra2",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra2.json"
+    },
+    {
+      "run": "terra4",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra4.json"
+    },
+    {
+      "run": "terra5",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra5.json"
+    },
+    {
+      "run": "terra6",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra6.json"
+    },
+    {
+      "run": "terra7",
+      "classification": "changed_compiled_input",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": true,
+      "record": "docs/attempts/620E40/claim356-terra7.json"
+    },
+    {
+      "run": "terra8",
+      "classification": "rejected_type_alias_lifetime_diagnostic",
+      "compiled": true,
+      "compiler_units": 1,
+      "target_source_form": false,
+      "record": "docs/attempts/620E40/claim356-terra8.json"
+    }
+  ],
+  "raw_groups": 5,
+  "masked_groups": 5,
+  "outcome": "NEWLY EXACT claimed constructor0x620E40,416bytes; +2file/address pairs,0lost, one incidental holder of previously exact621050. Full old43044graphs preserved including proven generated initializer identity. User approved informational generated-name churn; upstream pair policy imposes no raw-name rejection.",
+  "replay": "Load each input unit from base_revision, verify base_sha256; apply character edits last-to-first; verify input_sha256. All captured inputs round-trip. Compile with canonical configuration and app alias. Source-form count excludes guard/preparation failures and repeated matching-failure controls.",
+  "supporting_helper": "0x621050 already exact globally in recustomization_cost.cpp; an extra ui_shipcust.cpp holder is not a new reconstructed function.",
+  "type_rejection": "terra8 cast is excluded; array01b ordinary character write also matches with no unsafe typed view.",
+  "proof_limits": "Whole target and helper audits in explicit candidate objects do not waive any raw symbol/address loss or establish all-consumer safety. Final actual source hashes/fresh committed objects and both pair sets are required.",
+  "all_consumer_proof": "docs/attempts/620E40/claim356-proof.json",
+  "Astra": "Completed final independent investigation with zero new forms; no additional source-backed hypothesis. Zero-form review is not a compilation attempt.",
+  "proof": "docs/attempts/620E40/claim356-proof.json",
+  "counts": {
+    "distinct_investigation_source_forms": 10,
+    "semantically_ineligible_forms": 1,
+    "target_trial_compiles": 14,
+    "consumer_trial_compiles": 4,
+    "coordinator_controls": 3,
+    "matching_failure_repeated_controls": 1,
+    "guard_failures_before_compiler": 1,
+    "preparation_failure_before_capture": 1,
+    "raw_target_groups": 5,
+    "masked_target_groups": 5,
+    "non_emission_cases": 1,
+    "Astra_new_forms": 0,
+    "baseline_single_TU_compiles": 1,
+    "full_before_units": 1049,
+    "full_after_units": 1049
+  },
+  "scope": "Production ui_shipcust.cpp plus constructor declaration ui_shipcust.h and real character storage shipcust_desc.h; all1049registered consumers checked.",
+  "escalation": "Terra individual, mandatory group/focused, Sol and final Astra completed. Astra found no new source-backed test and added0forms. The source already matched; only the clone-local symbol-name restriction was erroneous relative to upstream policy.",
+  "remaining_claimed_not_exact": []
+}

@@ -1,0 +1,17 @@
+{
+  "distinct_investigation_source_forms": 10,
+  "semantically_ineligible_forms": 1,
+  "target_trial_compiles": 14,
+  "consumer_trial_compiles": 4,
+  "coordinator_controls": 3,
+  "matching_failure_repeated_controls": 1,
+  "guard_failures_before_compiler": 1,
+  "preparation_failure_before_capture": 1,
+  "raw_target_groups": 5,
+  "masked_target_groups": 5,
+  "non_emission_cases": 1,
+  "Astra_new_forms": 0,
+  "baseline_single_TU_compiles": 1,
+  "full_before_units": 1049,
+  "full_after_units": 1049
+}

@@ -1,0 +1,36 @@
+{
+  "run": "terra1",
+  "base_revision": "15e534e2edecca69691741d1533b24f1f147f17b",
+  "inputs": [
+    {
+      "unit": "app/client/ui_shipcust.cpp",
+      "base_sha256": "a2f284c4680b79f381e7064a7f9214cddd2e019fde377d47c1f3f60b1771ba32",
+      "input_sha256": "cd4ad9f8bce7ba51df8f7fb4fc38b7fc35def54c4135b1f3bd6f7d172be3ca0e",
+      "edits": [
+        {
+          "start": 4165,
+          "end": 4165,
+          "text": "\n\n// NOT EXACT: functional (D64)\n// @0x620E40\nUnknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) : Desc(desc), Unknown174(0), Unknown178(0), Unknown17C(0), Unknown180(0)\n{\n\tUnknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);\n}"
+        }
+      ]
+    },
+    {
+      "unit": "app/client/ui_shipcust.h",
+      "base_sha256": "55904b471b18fd3d35f9e3635a54c474fb6f390b5961cfdd6f4726d3c985ce3b",
+      "input_sha256": "be012a3bfbf9d8f348f9cb4d3541c9e83b698ae8a58eae28141e20e45b8a29b8",
+      "edits": [
+        {
+          "start": 1018,
+          "end": 1018,
+          "text": "\n\tUnknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager); // NAME 1 [all]: neutral"
+        }
+      ]
+    }
+  ],
+  "replay_verified": true,
+  "compiled": false,
+  "classification": "guard_failure_before_compiler",
+  "failure": {
+    "error": "old assertion/log moved or changed:app/client/ui_shipcust.cpp"
+  }
+}

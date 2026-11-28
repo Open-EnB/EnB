@@ -1,0 +1,28 @@
+from pathlib import Path
+import hashlib,json,re
+W=Path(__file__).resolve().parent;R=W.parent.parent;src=W/'runs/array01b/inputs';out=W/'final-inputs';out.mkdir()
+def guard(s):return [(i,l.strip()) for i,l in enumerate(s.splitlines(),1) if re.search(r'\b(?:FAIL_IF|G_ASSERT|WWASSERT|INFMSG|WWDEBUG_SAY)\s*\(|__LINE__',l)]
+def tokens(s):return re.sub(r'\s+','',re.sub(r'//[^\n]*|/\*[\s\S]*?\*/','',s))
+for p in src.rglob('*'):
+ if not p.is_file():continue
+ rel=p.relative_to(src);s=p.read_text();old=s
+ if str(rel)=='app/client/ui_shipcust.cpp':
+  original='// NOT EXACT: functional (D64)\n// @0x620E40\nUnknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) : Desc(desc), Unknown174(0), Unknown178(0), Unknown17C(0), Unknown180(0)\n{\n\tUnknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);\n}\n'
+  replacement='\n// @0x620E40\nUnknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) :\n\tDesc(desc),\n\tUnknown174(0),\n\tUnknown178(0),\n\tUnknown17C(0),\n\tUnknown180(0)\n{\n\tUnknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);\n}\n'
+  assert s.count(original)==1;s=s.replace(original,replacement)
+  dtor=s.index('Unknown620D20Class::~Unknown620D20Class()');start=s.index('}',dtor)+1;end=s.index('// @0x6211D0',start);padding=s[start:end];added=replacement.count('\n')-original.count('\n');assert not padding.strip();assert padding.count('\n')>added;s=s[:start]+padding[added:]+s[end:]
+  assert guard(old)==guard(s)
+  # Existing notes remain at the end; add reconstruction provenance without moving assertions.
+  s+='\n// Claim356: 0x620E40 copies the description and rebuilds independent preview models (416 bytes).\n// The first argument type/reference spelling is inferred: no caller distinguishes a description\n// from a preview owner whose description is at offset zero. Full proof: docs/attempts/620E40/claim356-proof.json.\n'
+ elif str(rel)=='app/client/ui_shipcust.h':
+  s=s.replace('// constructor 0x620E40, destructor 0x6210A0, all out of line in this file)','// constructor from a description and two services 0x620E40, destructor 0x6210A0, all out of line in this file)')
+  s=s.replace('// The window\'s ship: its description with the models built from it (0x184 bytes; constructor 0x620D20, copy','// The window\'s ship: its description with the models built from it (0x184 bytes; default constructor 0x620D20,')
+  s=s.replace('); // NAME 1 [all]: neutral',');\t// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral')
+ else:
+  assert str(rel)=='app/shared/shipcust_desc.h'
+  s=s.replace("\t// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window): the\n\t// implicit copy of the union below copies its bool apart before the name; the client copies the name as one byte loop", "\t// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window).\n\t// The client copies the name with a byte loop; retain the established assignment form.")
+  s=s.replace("\tchar Ship_Name[0x1A]; // NAME 2: its key 'ShipName'", "\tchar Ship_Name[0x1A];\t\t\t\t\t\t\t// +0x14 (0x620E40 copies the full array once)  // NAME 2: its key 'ShipName'")
+ assert tokens(old)==tokens(s),str(rel)
+ dest=out/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(s);(R/rel).write_text(s)
+paths=[str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()];hashes={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in paths}
+(W/'integrated-paths.json').write_text(json.dumps(paths,indent=2)+'\n');(W/'integrated-source-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n');print(json.dumps(dict(paths=paths,source_hashes=hashes,tokens_unchanged_from_full_consumer_candidate=True)))

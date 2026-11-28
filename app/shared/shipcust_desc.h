@@ -79,7 +79,7 @@ public:
 		Tech_Level(0), Hull_Style(0), Wing_Style(0), Ship_Name_Color(1.0F, 1.0F, 1.0F),
 		Unknown3C(0.5F, 0.5F), Selected_Decal(0x7FFFFFF)
 	{
-		Ship_Name_Empty = false;
+		Ship_Name[0] = false;
 		Set_Race(0);
 		Set_Profession(0);
 		Reset_Parts();
@@ -91,8 +91,8 @@ public:
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4F6620  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4F6730  // NAME 2: what it does
 	virtual void Unknown_00(KVEncoderClass *visitor);				// second table +0x00 0x4F6750 (thunk 0x40AEE8)
-	// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window): the
-	// implicit copy of the union below copies its bool apart before the name; the client copies the name as one byte loop
+	// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window).
+	// The client copies the name with a byte loop; retain the established assignment form.
 	ShipCustDescClass &operator=(const ShipCustDescClass &that)
 	{
 		Tech_Level = that.Tech_Level;
@@ -118,10 +118,8 @@ public:
 	int Tech_Level;										// +0x08 NAME 2: its key 'TechLevel'
 	int Hull_Style;										// +0x0C NAME 2: its key 'HullStyle'
 	int Wing_Style;										// +0x10 NAME 2: its key 'WingStyle'
-	union {												// +0x14 (the constructors clear the first byte as a bool: tsk_login.cpp's 0x767240 matches only so)
-		bool Ship_Name_Empty;							// NAME 1: what the constructor stores
-		char Ship_Name[0x1A];							// NAME 2: its key 'ShipName'
-	};
+	char Ship_Name[0x1A];							// +0x14 (0x620E40 copies the full array once)  // NAME 2: its key 'ShipName'
+
 	Vector3 Ship_Name_Color;							// +0x30 NAME 2: its key 'ShipNameColor'
 	Vector2 Unknown3C;									// +0x3C (neither written nor a key)
 	int Selected_Decal;									// +0x44 NAME 2: its key 'SelectedDecal'

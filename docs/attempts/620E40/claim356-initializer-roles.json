@@ -1,0 +1,28 @@
+{
+  "address": "0x62A6F0",
+  "bytes": 32,
+  "records": [
+    {
+      "offset": 2,
+      "symbol": "??_B?1???id@?$ctype@G@std@@$D@@9@51",
+      "linked": "0xc416fc",
+      "address": "0xc416fc",
+      "addend": "00000000"
+    },
+    {
+      "offset": 16,
+      "symbol": "??_B?1???id@?$ctype@G@std@@$D@@9@51",
+      "linked": "0xc416fc",
+      "address": "0xc416fc",
+      "addend": "00000000"
+    },
+    {
+      "offset": 21,
+      "symbol": "?id@?$ctype@G@std@@$E",
+      "linked": "0x40ff88",
+      "address": "0x42b320",
+      "addend": "00000000"
+    }
+  ],
+  "evidence": "Source guard is std::ctype<unsigned short>::id guard at0xC416FC, read then set in the same32-byte initializer. The id destruction callback0x42B320 is registered with atexit. Both roles/addresses are independently documented in docs/workflow.md section3.4 guarded string initializers. All before/after named relocation symbols and zero addends are identical; full body proof is performed separately."
+}

@@ -1,0 +1,82 @@
+# Claim 356 Astra high escalation: zero new forms
+
+Scope is the granted 0x620E40 constructor only, base
+15e534e2edecca69691741d1533b24f1f147f17b. No qualifying source change was found.
+This is a zero-form investigation, not another compilation round or a claim
+that every equivalent C++ program has been tried. Root retained exclusive
+compiler/shared-staging ownership throughout; I did not compile, mutate
+production, edit metadata, run Git writes, or contact GitHub.
+
+I read the full first-pass, group, array-focused and Sol reports, current
+attempt rows, the actual captured input edits and source, target diffs and
+explain results, pair deltas, and relevant audit receipts. inspect.py verifies
+every base/input hash and lossless replay for all twelve captured inputs
+(terra1 included), then reads the actual objects' initializer symbols.
+inspection.json records the receipts. There are eleven compiled target inputs,
+ten distinct source forms (array01/array01b repeat one input), five emitted
+target code groups and one non-emission form. terra3 has no captured input
+and was never compiled; I did not reconstruct missing evidence.
+
+The body-level conclusion survives this review: the ordinary array form
+array01b has the retail 416-byte body, twelve checked references and five
+cleanup states. Its 26-byte copy removes the extra first-byte union copy seen
+in terra2/4/5/6; reversing that union in terra7 does not remove the duplicate.
+The local-decal forms change scheduling and do not fix the copy. terra6 is a
+byte duplicate of terra2. terra8, array01b, array02 and solowner01 share the
+same exact executable group e92f9217eb8e0008. terra8's bool-pointer store is
+excluded on type/lifetime grounds, while array01b's char store is ordinary.
+
+The remaining primary obstruction is unchanged: baseline _$E277 at 0x62A6F0
+becomes _$E283 (array02: _$E285). The associated guard also renumbers.
+This is a required raw symbol/address loss despite unchanged file/address
+coverage and the earlier diagnostic graph comparison. solheader01 still
+renumbers it without emitting the claimed constructor or copy helper; hence
+emission of the target/EH/helper is not a necessary cause. Nothing in these
+measurements isolates the +6 to one declaration, parameter or cleanup state.
+I did not reinterpret the requirement as equivalence after renaming.
+
+Additional source investigation focused on real lifetime/ownership levers:
+
+- wwlib/ref_ptr.h's existing default constructor sets Referent to zero.
+  Its real destructor owns the reference. Five separate RefCountPtr members
+  and their cleanup states agree with the exact default constructor, destructor
+  and target. No evidence of a missing shared model-owner helper or nested
+  container was found. Fabricating one to alter compiler bookkeeping would
+  not be an evidence-backed reconstruction.
+- The existing DummyPtrType-null RefCountPtr constructor is a legal alternate
+  spelling for explicit null member initialization. There is no observed
+  different operation/lifetime or compiler evidence predicting preservation
+  of _$E277 from selecting it, so no null/default spelling probe was compiled.
+- Ship_Name_Empty occurs only in its declaration and default-constructor
+  store. All actual name use supports the existing ordinary array hypothesis.
+  The written assignment workaround and its removal have already been tested;
+  removing it adds another initializer loss in ui_avsel. Neither needs another
+  spelling round. An explicit copy helper is unsupported where implicit copy
+  construction already reproduces the observed member and base operations.
+- The owner-reference alternative cannot be distinguished from a descriptor
+  reference by the callee's offset-zero reads. Default service arguments lack
+  caller evidence. Inventing defaults would not establish a source correction
+  or explain the symbol obstruction. Moving the definition and using ordinary
+  header ownership are already tested; artificial template instantiation or
+  forced uses would add unsupported source structure.
+
+Thus no distinct, source-backed hypothesis with a predicted useful outcome
+remains in this tier. No flags, pragmas, dead operations, counter/name sweeps,
+padding, fake types, declaration removal, or generated-name waiver was tried.
+New forms 0; new target code groups 0; new qualified gains 0.
+
+The targeted consumer results were inspected: array01b preserves both sets
+and all 64 ui_avsel + 88 tsk_login graphs, while array02 loses ui_avsel's
+_$E273 at 0x560360. Root's independent 1,049-unit ordinary-array comparison
+was still in progress when this report was written; this report does not
+claim full-consumer preservation. A real loss found there may supply a new
+type/source lever, and root can return that evidence for reassessment.
+
+Otherwise reopen only on new client/caller evidence that establishes an
+actual missing ownership/helper/signature correction or another independently
+justified source change that incidentally preserves every required pair.
+The exact body alone supplies neither permission nor a meaningful new lever.
+
+Artifacts are confined to .work/claim-356/astra/inspect.py, inspection.json and
+this report. Model: gpt-6.2-astra, high. No compiler/VM lease was acquired;
+root remains responsible for global proof, attempt metadata and final outcome.

@@ -30,7 +30,8 @@
  "name": "common/recustomization_cost.cpp",
  "shared": [
   "0x42B320",
-  "0x42F250"
+  "0x42F250",
+  "0x621050"
  ],
  "short_known": [
   "0x42B320"

@@ -1,0 +1,228 @@
+{
+  "object_sha256": "2ad196330f58d0df7c1099fd791a884383ec576bb8f0dc92aa8ef369919a0b98",
+  "source_sha256": "04885b213171004704f8768b9659578934f4b7beaf3ad20b36f7a1f00972815f",
+  "functions": [
+    {
+      "symbol": "??0Unknown620D20Class@@QAE@ABVShipCustDescClass@@PAVEnvironmentMapManagerClass@@PAVSClientUnknown1334Class@@@Z",
+      "va": "0x620e40",
+      "length": 416,
+      "relocations": [
+        {
+          "offset": "0x3",
+          "symbol": "$L111014",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaba486",
+          "resolved": "0xaba486"
+        },
+        {
+          "offset": "0x9",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x11",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x22",
+          "symbol": "??_7Unknown_PacketDataClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeb9ec",
+          "resolved": "0xaeb9ec"
+        },
+        {
+          "offset": "0x29",
+          "symbol": "??_7DeltaInterfaceClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeadc8",
+          "resolved": "0xaeadc8"
+        },
+        {
+          "offset": "0xa6",
+          "symbol": "??_7DeltaInterfaceClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaeadc8",
+          "resolved": "0xaeadc8"
+        },
+        {
+          "offset": "0xba",
+          "symbol": "??0ShipCustSettingsClass@@QAE@ABV0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x4069e7",
+          "resolved": "0x621050"
+        },
+        {
+          "offset": "0xe6",
+          "symbol": "??_7ShipCustPartClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaf78bc",
+          "resolved": "0xaf78bc"
+        },
+        {
+          "offset": "0x11f",
+          "symbol": "??_7ShipCustDescClass@@6BUnknown_PacketDataClass@@@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaf78a0",
+          "resolved": "0xaf78a0"
+        },
+        {
+          "offset": "0x126",
+          "symbol": "??_7ShipCustDescClass@@6BDeltaInterfaceClass@@@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaf789c",
+          "resolved": "0xaf789c"
+        },
+        {
+          "offset": "0x185",
+          "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x4171d4",
+          "resolved": "0x621790"
+        },
+        {
+          "offset": "0x196",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        }
+      ],
+      "handler": "0xaba486",
+      "states": [
+        {
+          "state": 0,
+          "va": "0xaba440",
+          "relocations": [
+            {
+              "offset": "0xa",
+              "symbol": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40e2d2",
+              "resolved": "0x4740b0"
+            }
+          ]
+        },
+        {
+          "state": 1,
+          "va": "0xaba44e",
+          "relocations": [
+            {
+              "offset": "0xa",
+              "symbol": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40e2d2",
+              "resolved": "0x4740b0"
+            }
+          ]
+        },
+        {
+          "state": 2,
+          "va": "0xaba45c",
+          "relocations": [
+            {
+              "offset": "0xa",
+              "symbol": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40e2d2",
+              "resolved": "0x4740b0"
+            }
+          ]
+        },
+        {
+          "state": 3,
+          "va": "0xaba46a",
+          "relocations": [
+            {
+              "offset": "0xa",
+              "symbol": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40e2d2",
+              "resolved": "0x4740b0"
+            }
+          ]
+        },
+        {
+          "state": 4,
+          "va": "0xaba478",
+          "relocations": [
+            {
+              "offset": "0xa",
+              "symbol": "??1?$RefCountPtr@VRenderObjClass@@@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x40e2d2",
+              "resolved": "0x4740b0"
+            }
+          ]
+        }
+      ],
+      "predecessors": [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "handler_relocations": [
+        {
+          "offset": "0x1",
+          "symbol": "$T111009",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb382f8",
+          "resolved": "0xb382f8"
+        },
+        {
+          "offset": "0x6",
+          "symbol": "___CxxFrameHandler",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa25ac4",
+          "resolved": "0xa25ac4"
+        }
+      ],
+      "funcinfo_values_compiled": [
+        429065504,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "funcinfo_values_retail": [
+        429065504,
+        5,
+        11764504,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

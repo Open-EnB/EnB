@@ -1,0 +1,28 @@
+from pathlib import Path
+import hashlib, json, sys
+
+W = Path('/home/dev/Projects/EnB/.work/claim-356')
+sys.path.insert(0, str(W / 'tree/tools/re'))
+from objmatch import CoffObject
+
+records = []
+for name in ['terra2', 'terra4', 'terra5', 'terra6', 'terra7', 'terra8', 'array01', 'array01b', 'array02', 'solowner01', 'solheader01']:
+    run = W / 'runs' / name
+    meta = json.loads((run / 'input.json').read_text())
+    for item in meta['inputs']:
+        base = (W / 'tree' / item['unit']).read_text()
+        replay = base
+        for edit in reversed(item['edits']):
+            replay = replay[:edit['start']] + edit['text'] + replay[edit['end']:]
+        captured = (run / 'inputs' / item['unit']).read_bytes()
+        assert replay.encode() == captured
+        assert hashlib.sha256(captured).hexdigest() == item['input_sha256']
+    analysis = json.loads((run / 'analysis.json').read_text()) if (run / 'analysis.json').exists() else None
+    record = dict(run=name, source_sha256={i['unit']:i['input_sha256'] for i in meta['inputs']}, target=analysis)
+    if name.startswith('sol'):
+        obj = CoffObject(str(run / 'ui_shipcust/ui_shipcust.obj'))
+        record['emitted_ctor_symbols'] = [s for s,*_ in obj.functions() if s.startswith('??0Unknown620D20Class@@')]
+        record['emitted_settings_copy_symbols'] = [s for s,*_ in obj.functions() if s.startswith('??0ShipCustSettingsClass@@QAE@ABV0@@Z')]
+    records.append(record)
+(W / 'sol' / 'accounting.json').write_text(json.dumps(dict(replay_roundtrip_pass=True, compiled_inputs=records),indent=2)+'\n')
+print('All 11 captured compiled inputs replay exactly; 2 new Sol forms.')
