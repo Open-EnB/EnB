@@ -1070,6 +1070,9 @@
 "?Get_Valid_Texture_Format@@YA?AW4WW3DFormat@@W41@_N@Z": [
 "0x9689A0"
 ],
+"?Get_Vertex_Normal_Array@MeshGeometryClass@@QAEPBVVector3@@XZ": [
+"0x92C680"
+],
 "?Get_Vertical_FOV@CameraClass@@QBEMXZ": [
 "0x945970"
 ],
