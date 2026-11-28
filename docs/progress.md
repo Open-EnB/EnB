@@ -18,6 +18,22 @@ Newest first within each section. Dates are when the entry was written.
 - **Verified vs not:** every landing's verify and link check (one sync.tar flake retried); harness check at aebd35987 (clienttest 102 / 102 trace equal, udpreplay alex3, handshake 54 / 54, linkgate whole) and at the handoff head 3b92538f8 (all libraries build; clienttest 102 / 102 trace equal; udpreplay alex3 equal, handshake 54 / 54; linkgate whole); the pad sweep (D279) once at the handoff: send pad 3 -> 33 (window 24..43), aux pad 6 unchanged (no value makes 0x7014B0 exact; nothing lost), +2 (0x701D70, 0x74D990), no pad-held pair left; imagediff at 3b92538f8 (D286, masked): the one client build 119,500 of 8,641,881 client bytes in place (1.38 %, +769 over 6464ec6d2), the exact build 1,313,325 (15.20 %, +17,129 over 15.00 %). Not run: e2e on the default replay set.
 - **For the user:** progress.md §3 P-AP1 / P-AP2 (AntaresProxy-Rust: RS21 placement for our builds; a payload-dump switch).
 
+### 2026-11-28 (04:40 PST, night; unattended local run on a Mac, branch names/2026-11-28): brief B's method rounds `n2m1`-`n2m4` (local Qwen3.8-27B, no cloud model): 183 hits, 4,834 -> 5,015 on the order (confirmed 4,639 -> 4,697, probable 195 -> 318); only n2m1 is above chance; no reconstruction change
+
+- **Rounds** (`run_local.py --prefix n2`, resumed 2026-11-27 16:45 and 21:51 under caffeinate; 2.0-2.5 h a round, no failed requests; the run ended by itself after n2m4). Confidence per round, from `tier2_methods.py score` (salted null):
+
+  | round | override groups (confirmed) | single slots (probable) | salted null: false singles expected |
+  |---|---|---|---|
+  | n2m1 | 12 groups, 53 slots | 88 | 16.4 (about 16 %) |
+  | n2m2 | 0 | 21 | 25.7 |
+  | n2m3 | 0 | 11 | 19.6 |
+  | n2m4 | 0 | 10 | 13.1 |
+
+  n2m1's groups (Init / Init_Interface across the view classes, Get_Name across the object classes and so on) are as safe as earlier confirmed names; its singles are about 84 % real. **n2m2-n2m4's 42 single-slot hits are at chance** (the null expects at least as many false as were found): they are in `docs/data/thunk-name-hits.tsv` as steps n2m2-n2m4, grade probable, and are not evidence by themselves. Example: n2m4's `?Hide@SlotDataRenderClass@@MBEPAXXZ` at 0x401447 (0x68B470, our exact `Unknown_24`, `xor eax,eax; ret`) hashes into its 2-bucket window (173-174 of 15,048) only as protected const; the public spelling our declaration has lands in bucket 2,208, and its neighbours +0x14-+0x20 are typed self-casts, so it is a chance hit. 3 of n2m1's hits are also strings in client.exe (`Remove@PxWrapper`, `Process@UIViewClass`, `Init@UIViewClass`).
+- **Class renames:** no verdict changed (270 `keep`, 9 `weak`; only the chances got smaller): TN1's rename list stands.
+- **Calls (D246):** c1: all four rounds' hits recorded with their grade and step (a later chance counts every name tried, so the proposals stay in `proposals/n2m1`-`n2m4`); a rename taken from a single-slot hit needs the code or a string to agree, and n2m2-n2m4's singles are not used at all. c2: the method rounds stop here: the leftover ~1,700 slots get the same answers each round; more rounds of this kind only add chance hits.
+- **Next:** the runner should refuse a round's single-slot hits when the null's expected false count is at least their number (`tier2_methods.py score`), and then drop n2m2-n2m4's singles from the state.
+
 ### 2026-11-27 (22:10 PST, evening; interactive session on run/2026-11-27, PR #346): the thunk order's class names in the source (TN1: all 270 `keep` rows), D56 widened to the thunk order, 22 unknown-named files renamed by class and object order, the night's plan for an Opus coordinator; +0 pairs, 0 lost outright (655 pairs move with the renamed files, D66 iv)
 
 - **Session** Fable, interactive (the user present), to 22:10; not a coordinator run: every edit scripted in the main tree, each step one verify (`verify.py --pool 1`, 11 libraries) and `pairs_cmp.py HEAD docs/data/imports`. run/2026-11-27 restarted from origin/master 64e8e4f55 (the day's run of the same date was merged as #331), baseline `.work/imports.64e8e4f55.json`, draft PR #346. Not pushed at the time of writing beyond the start commit unless the last line below says so. Weekly meter 12 % at 22:01.
