@@ -373,7 +373,7 @@ void ShipPIPClass::Unknown_84(const RefCountPtr<RenderObjClass> &model)
 	Unknown_90();
 }
 
-// NOT EXACT: ShipPIPClass, frame (the trackball's Matrix3D inverse and Quaternion swap stack slots, 0x64 against 0x24)
+// NOT EXACT: ShipPIPClass, order (one mov ecx, edi two FPU rows late in the inlined Translate(-center); attempts.py show 0x80CE10)
 // @0x80CE10
 void ShipPIPClass::Unknown_78()
 {
@@ -412,7 +412,7 @@ void ShipPIPClass::Unknown_78()
 	}
 	if (Unknown0C0 == 0.0f && Unknown0C4 == 0.0f) {
 		if (Unknown0C8 != 0.0f) {
-			float distance = Unknown_80E7A0() * time * Unknown0C8;
+			float distance = Unknown_80E7A0() * time; distance *= Unknown0C8;
 			Unknown_Zoom(this, distance);
 			Unknown_90();
 			return;
@@ -434,7 +434,7 @@ void ShipPIPClass::Unknown_78()
 			return;
 		}
 	} else {
-		Unknown_80E020(Unknown_80E7A0() * time * Unknown0C0, Unknown_80E7A0() * Unknown0C4 * time);
+		Unknown_80E020((Unknown_80E7A0() * time) * Unknown0C0, Unknown_80E7A0() * Unknown0C4 * time);
 		Unknown_90();
 	}
 }
