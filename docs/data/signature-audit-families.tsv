@@ -1,9 +1,4 @@
 index	ref_slot	ref_name	slot	target	side	grade	field	override	confirmed	name
-1	0x405DDF	?Init@LoadingViewClass@@UAEXXZ	0x40636B	0x678B70	ours	exact	method	Unknown_04	Init	?Unknown_04@CharacterViewClass@@UAEXXZ
-1	0x405DDF	?Init@LoadingViewClass@@UAEXXZ	0x408C9C	0x65A820	ours	exact	method	Unknown_04	Init	?Unknown_04@UIViewClass@@UAEXXZ
-1	0x405DDF	?Init@LoadingViewClass@@UAEXXZ	0x40B3D4	0x50BA60	ours	exact	method	Unknown_04	Init	?Unknown_04@MainViewClass@@UAEXXZ
-1	0x405DDF	?Init@LoadingViewClass@@UAEXXZ	0x4160E5	0x69B5E0	ours	exact	method	Unknown_04	Init	?Unknown_04@StarbaseViewClass@@UAEXXZ
-1	0x40636B	?Init@CharacterViewClass@@UAEXXZ	0x405DDF	0x691770	ours	exact	method	Unknown_04	Init	?Unknown_04@LoadingViewClass@@UAEXXZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4012A3	0x89B460	state-off	-	method	Build	Encode	?Build@ManufactureItemCatagoryPacketClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x404007	0x85EB20	state-off	-	method	Build	Encode	?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x404D36	0x8673C0	state-off	-	method	Build	Encode	?Build@Packet_00B3Class@@UAEPAVPacketClass@@XZ
@@ -26,125 +21,57 @@ index	ref_slot	ref_name	slot	target	side	grade	field	override	confirmed	name
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4179F4	0x889740	state-off	-	method	Build	Encode	?Build@Packet_00ADClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x418F66	0x876880	state-off	-	method	Build	Encode	?Build@Action2PacketClass@@UAEPAVPacketClass@@XZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x401A41	0x794590	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController01Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x401A41	0x794590	ours	exact	method	Unknown_04	Start	?Unknown_04@CameraController01Class@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x403729	0x793670	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController04Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x403729	0x793670	ours	exact	method	Unknown_04	Start	?Unknown_04@CameraController04Class@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4037FB	0x797490	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController08Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4037FB	0x797490	ours	exact	method	Unknown_04	Start	?Unknown_04@CameraController08Class@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40776B	0x797B10	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController02Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40776B	0x797B10	ours	exact	method	Unknown_04	Start	?Unknown_04@CameraController02Class@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40AF51	0x796300	state-off	-	method	Unknown_04	Start	?Unknown_04@TakeoffCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40AF51	0x796300	ours	exact	method	Unknown_04	Start	?Unknown_04@TakeoffCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40F47A	0x795A50	ours	exact	method	Unknown_04	Start	?Unknown_04@StargateCameraControllerClass@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4101A4	0x795500	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController11Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4101A4	0x795500	ours	exact	method	Unknown_04	Start	?Unknown_04@CameraController11Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x412599	0x794840	ours	exact	method	Unknown_04	Start	?Unknown_04@PLandCameraControllerClass@@UAEXXZ
 1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x414880	0x792560	state-off	-	method	Unknown_04	Start	?Unknown_04@DockCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x414880	0x792560	ours	exact	method	Unknown_04	Start	?Unknown_04@DockCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x415483	0x793A90	ours	exact	method	Unknown_04	Start	?Unknown_04@LandCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x41754E	0x798B60	ours	exact	method	Unknown_04	Start	?Unknown_04@NullCameraControllerClass@@UAEXXZ
-1	0x40F47A	?Start@StargateCameraControllerClass@@UAEXXZ	0x408157	0x793230	ours	exact	method	Unknown_04	Start	?Unknown_04@EmoteCameraControllerClass@@UAEXXZ
-2	0x405F65	?Init_Interface@UIViewClass@@UAEXXZ	0x406465	0x514E70	ours	exact	method	Unknown_08	Init_Interface	?Unknown_08@MenuViewClass@@UAEXXZ
-2	0x405F65	?Init_Interface@UIViewClass@@UAEXXZ	0x40DEFE	0x679160	ours	exact	method	Unknown_08	Init_Interface	?Unknown_08@CharacterViewClass@@UAEXXZ
-2	0x405F65	?Init_Interface@UIViewClass@@UAEXXZ	0x40E47B	0x50C690	ours	exact	method	Unknown_08	Init_Interface	?Unknown_08@MainViewClass@@UAEXXZ
-2	0x405F65	?Init_Interface@UIViewClass@@UAEXXZ	0x416397	0x6B4540	ours	exact	method	Unknown_08	Init_Interface	?Unknown_08@ViewClass@@UAEXXZ
-2	0x406465	?Init_Interface@MenuViewClass@@UAEXXZ	0x405F65	0x65A710	ours	exact	method	Unknown_08	Init_Interface	?Unknown_08@UIViewClass@@UAEXXZ
 2	0x401055	?Process_Packet@IncapacitanceRescueConfirmationPacket@@UAE_NPAX@Z	0x4127B0	0x861AE0	retail	probable	const	const		?Process_Packet@Packet_7532Class@@MBE_NPAX@Z
 2	0x40958E	?Init@SlotDataRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x4074DC	0x68DCC0	state-off	-	method	Unknown_08	Init	?Unknown_08@Unknown68DC20Class@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
-2	0x40958E	?Init@SlotDataRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x4074DC	0x68DCC0	ours	exact	method	Unknown_08	Init	?Unknown_08@Unknown68DC20Class@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
-2	0x40958E	?Init@SlotDataRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x40F7AE	0x68C2D0	ours	exact	method	Unknown_08	Init	?Unknown_08@InventoryRenderClass@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
-2	0x40958E	?Init@SlotDataRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x4189CB	0x6A6250	ours	exact	method	Unknown_08	Init	?Unknown_08@SkillRenderClass@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
-2	0x40F7AE	?Init@InventoryRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x40958E	0x6A7C00	ours	exact	method	Unknown_08	Init	?Unknown_08@SlotDataRenderClass@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	retail	confirmed	const		const	?Stop@PLandCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@PLandCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	ours	exact	const		const	?Unknown_0C@PLandCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	ours	exact	const		const	?Stop@PLandCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x405E34	0x793C40	retail	confirmed	const		const	?Stop@LandCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x405E34	0x793C40	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@LandCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x405E34	0x793C40	ours	exact	const		const	?Unknown_0C@LandCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x405E34	0x793C40	ours	exact	const		const	?Stop@LandCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController01Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	state-off	-	const		const	?Unknown_0C@CameraController01Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@CameraController01Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	ours	exact	const		const	?Unknown_0C@CameraController01Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	ours	exact	const		const	?Stop@CameraController01Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	retail	confirmed	const		const	?Stop@NullCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@NullCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	ours	exact	const		const	?Unknown_0C@NullCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	ours	exact	const		const	?Stop@NullCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController04Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	state-off	-	const		const	?Unknown_0C@CameraController04Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@CameraController04Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	ours	exact	const		const	?Unknown_0C@CameraController04Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	ours	exact	const		const	?Stop@CameraController04Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController02Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	state-off	-	const		const	?Unknown_0C@CameraController02Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@CameraController02Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	ours	exact	const		const	?Unknown_0C@CameraController02Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	ours	exact	const		const	?Stop@CameraController02Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	retail	confirmed	const		const	?Stop@StargateCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@StargateCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	ours	exact	const		const	?Unknown_0C@StargateCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	ours	exact	const		const	?Stop@StargateCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	retail	confirmed	const		const	?Stop@TakeoffCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@TakeoffCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	ours	exact	const		const	?Unknown_0C@TakeoffCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	ours	exact	const		const	?Stop@TakeoffCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	retail	confirmed	const		const	?Stop@DockCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@DockCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	ours	exact	const		const	?Unknown_0C@DockCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	ours	exact	const		const	?Stop@DockCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController08Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	state-off	-	const		const	?Unknown_0C@CameraController08Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@CameraController08Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	ours	exact	const		const	?Unknown_0C@CameraController08Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	ours	exact	const		const	?Stop@CameraController08Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController11Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	state-off	-	const		const	?Unknown_0C@CameraController11Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@CameraController11Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	ours	exact	const		const	?Unknown_0C@CameraController11Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	ours	exact	const		const	?Stop@CameraController11Class@@UAEXXZ
 3	0x404575	?Stop@PLandCameraControllerClass@@UAEXXZ	0x402211	0x793280	retail	confirmed	const	const		?Stop@EmoteCameraControllerClass@@MBEXXZ
-3	0x404575	?Stop@PLandCameraControllerClass@@UAEXXZ	0x402211	0x793280	ours	exact	method	Unknown_0C	Stop	?Unknown_0C@EmoteCameraControllerClass@@UAEXXZ
 4	0x405F79	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ	0x41330E	0x50A900	retail	confirmed	ret	PAVSlotDataGadget@@ (class SlotDataGadget *)	PAV1@ (class #1 *)	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ
 4	0x405F79	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ	0x41330E	0x50A900	ours	exact	ret	PAVSlotDataGadget@@ (class SlotDataGadget *)	PAV1@ (class #1 *)	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ
 4	0x41330E	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ	0x405F79	0x670740	retail	confirmed	ret	PAV1@ (class #1 *)	PAVSlotDataGadget@@ (class SlotDataGadget *)	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ
 4	0x41330E	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ	0x405F79	0x670740	ours	exact	ret	PAV1@ (class #1 *)	PAVSlotDataGadget@@ (class SlotDataGadget *)	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ
 4	0x403116	?Shutdown@ViewClass@@UAEXXZ	0x419079	0x65B8B0	state-off	-	method	Unknown_10	Shutdown	?Unknown_10@Unknown65B810ViewClass@@UAEXXZ
-5	0x403490	?Process@MainViewClass@@UAEXXZ	0x404318	0x801E60	ours	exact	method	Unknown_14	Process	?Unknown_14@ScriptedMovieViewClass@@UAEXXZ
-5	0x403490	?Process@MainViewClass@@UAEXXZ	0x409F5C	0x69C8F0	ours	exact	method	Unknown_14	Process	?Unknown_14@StarbaseViewClass@@UAEXXZ
-5	0x403490	?Process@MainViewClass@@UAEXXZ	0x40E13D	0x65B470	ours	exact	method	Unknown_14	Process	?Unknown_14@UIViewClass@@UAEXXZ
-5	0x403490	?Process@MainViewClass@@UAEXXZ	0x415B90	0x6B4860	ours	exact	method	Unknown_14	Process	?Unknown_14@ViewClass@@UAEXXZ
-5	0x404318	?Process@ScriptedMovieViewClass@@UAEXXZ	0x403490	0x5129D0	ours	exact	method	Unknown_14	Process	?Unknown_14@MainViewClass@@UAEXXZ
 11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x4015E6	0x6A87A0	state-off	-	method	Unknown_2C	Update_Render	?Unknown_2C@SlotDataRenderClass@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x4015E6	0x6A87A0	ours	exact	method	Unknown_2C	Update_Render	?Unknown_2C@SlotDataRenderClass@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x4079CD	0x68C6B0	ours	not	method	Unknown_2C	Update_Render	?Unknown_2C@InventoryRenderClass@@UAEX_N@Z
 11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x411847	0x68E360	state-off	-	method	Unknown_2C	Update_Render	?Unknown_2C@Unknown68DC20Class@@UAEX_N@Z
 11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x411847	0x68E360	ours	not	method	Unknown_2C	Update_Render	?Unknown_2C@Unknown68DC20Class@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x411EC3	0x68B5E0	ours	exact	method	Unknown_2C	Update_Render	?Unknown_2C@InventoryManuRenderClass@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x4135DE	0x68FE10	ours	not	method	Unknown_2C	Update_Render	?Unknown_2C@InvTradeRenderClass@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x41368D	0x6A6550	ours	exact	method	Unknown_2C	Update_Render	?Unknown_2C@SkillRenderClass@@UAEX_N@Z
-11	0x4079CD	?Update_Render@InventoryRenderClass@@UAEX_N@Z	0x402D56	0x68D9E0	ours	exact	method	Unknown_2C	Update_Render	?Unknown_2C@InvItemRenderClass@@UAEX_N@Z
-12	0x40D783	?Get_Name@ClientProximityObjectClass@@UAEPBDXZ	0x418C23	0x44B310	ours	exact	method	Unknown_Dyn30	Get_Name	?Unknown_Dyn30@DynamicObjectClass@@UAEPBDXZ
-12	0x418C23	?Get_Name@DynamicObjectClass@@UAEPBDXZ	0x40D783	0x70DD20	ours	exact	method	Unknown_Dyn30	Get_Name	?Unknown_Dyn30@ClientProximityObjectClass@@UAEPBDXZ
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x402455	0x674DE0	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@BoundedUIBackGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x402455	0x674DE0	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@BoundedUIBackGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x405F74	0x6720A0	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@TextEditorGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x40632A	0x670AF0	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@SlotDataGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x40D60C	0x65C920	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@TextGadgetClass@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x40DDF5	0x66EF00	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@GadgetSlider@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x4104DD	0x668C80	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@DynamicWindowGadgetClass@@UAE_NMM@Z
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x411C2F	0x660DD0	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@RectangleGadgetClass@@UAE_NMM@Z
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x411C2F	0x660DD0	ours	not	method	Unknown_30	Is_Over	?Unknown_30@RectangleGadgetClass@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x4127A1	0x663950	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@AttributeSkillsGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x415A96	0x66C4C0	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@RenderObjGadgetClass@@UAE_NMM@Z
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x418AF2	0x50AB30	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@CtrnGadgetClass@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x418AF2	0x50AB30	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@CtrnGadgetClass@@UAE_NMM@Z
-12	0x405F74	?Is_Over@TextEditorGadget@@UAE_NMM@Z	0x401F4B	0x80D540	ours	exact	method	Unknown_30	Is_Over	?Unknown_30@ShipPIPClass@@UAE_NMM@Z
 16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x405F4C	0x66B840	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown_66B770Class@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x405F4C	0x66B840	ours	exact	method	Unknown_40	Enable	?Unknown_40@Unknown_66B770Class@@UAEX_N@Z
 16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x40757C	0x65F640	state-off	-	method	Unknown_40	Enable	?Unknown_40@GadgetClass@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x40757C	0x65F640	ours	exact	method	Unknown_40	Enable	?Unknown_40@GadgetClass@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x4111C6	0x670AB0	ours	exact	method	Unknown_40	Enable	?Unknown_40@SlotDataGadget@@UAEX_N@Z
 16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x4120B7	0x58E6F0	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown58E210Class@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x4120B7	0x58E6F0	ours	exact	method	Unknown_40	Enable	?Unknown_40@Unknown58E210Class@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x413D13	0x66EDE0	ours	exact	method	Unknown_40	Enable	?Unknown_40@GadgetSlider@@UAEX_N@Z
 16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x41879B	0x6127E0	state-off	-	method	Unknown_40	Enable	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x41879B	0x6127E0	ours	exact	method	Unknown_40	Enable	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z
-16	0x4111C6	?Enable@SlotDataGadget@@UAEX_N@Z	0x40D2BF	0x66BD60	ours	exact	method	Unknown_40	Enable	?Unknown_40@ResizeGadget@@UAEX_N@Z
-16	0x403247	?Set_Slot@SlotDataRenderClass@@UAEXH@Z	0x4089A4	0x68D950	ours	exact	method	Unknown_40	Set_Slot	?Unknown_40@InvItemRenderClass@@UAEXH@Z
-16	0x403247	?Set_Slot@SlotDataRenderClass@@UAEXH@Z	0x40FF8D	0x6A7020	ours	exact	method	Unknown_40	Set_Slot	?Unknown_40@SkillRenderClass@@UAEXH@Z
-16	0x4089A4	?Set_Slot@InvItemRenderClass@@UAEXH@Z	0x403247	0x6A8730	ours	exact	method	Unknown_40	Set_Slot	?Unknown_40@SlotDataRenderClass@@UAEXH@Z
 26	0x40777A	?Apply_Projectors@ProjectionSceneClass@@UAEXAAVCameraClass@@@Z	0x408D5F	0x75F8B0	ours	not	param1	PAVCameraClass@@ (class CameraClass *)	AAVCameraClass@@ (class CameraClass &)	?Apply_Projectors@ENBSceneClass@@UAEXPAVCameraClass@@@Z
 26	0x408D5F	?Apply_Projectors@ENBSceneClass@@UAEXAAVCameraClass@@@Z	0x40777A	0x495990	ours	exact	param1	PAVCameraClass@@ (class CameraClass *)	AAVCameraClass@@ (class CameraClass &)	?Apply_Projectors@ProjectionSceneClass@@UAEXPAVCameraClass@@@Z
-36	0x4085A8	?Set_Texture@RenderObjGadgetClass@@UAEXPAVTextureClass@@@Z	0x4097EB	0x670D20	ours	exact	method	Unknown_90	Set_Texture	?Unknown_90@SlotDataGadget@@UAEXPAVTextureClass@@@Z
-36	0x4097EB	?Set_Texture@SlotDataGadget@@UAEXPAVTextureClass@@@Z	0x4085A8	0x66C470	ours	exact	method	Unknown_90	Set_Texture	?Unknown_90@RenderObjGadgetClass@@UAEXPAVTextureClass@@@Z
