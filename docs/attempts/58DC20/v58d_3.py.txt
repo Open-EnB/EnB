@@ -1,0 +1,20 @@
+HYPOTHESIS = ('round 2 (live ranges): the client spills reputation across the body where esi holds name: name / reaction '
+              'declared at function scope change which variable keeps a callee-saved register')
+FILE = 'app/client/ui_faction.cpp'
+SYMBOL = ''
+ADDRESS = 0x58DC20
+
+REP = '\tDeltaReputationClass *reputation;\n'
+NAME = '\t\tconst char *name = ((DeltaFaction *)reputation->Faction.Children[index])->Name.Get();\n'
+REAC = '\t\t\t\tfloat reaction = ((DeltaFaction *)reputation->Faction.Children[index])->Reaction.Value;\n'
+OR = '\tint order = 0;\n'
+
+FORMS = {
+    'name_top': [(REP, REP[:-1] + ' const char *name;\n'), (NAME, NAME.replace('const char *name', 'name'))],
+    'name_loopdecl': [(OR, OR[:-1] + ' const char *name;\n'), (NAME, NAME.replace('const char *name', 'name'))],
+    'reac_top': [(REP, REP[:-1] + ' float reaction;\n'), (REAC, REAC.replace('float reaction', 'reaction'))],
+    'name_reac_top': [(REP, REP[:-1] + ' const char *name; float reaction;\n'),
+                      (NAME, NAME.replace('const char *name', 'name')), (REAC, REAC.replace('float reaction', 'reaction'))],
+    'name_with_index': [('\t\tint index = -1;\n', '\t\tint index = -1; const char *name;\n'),
+                        (NAME, NAME.replace('const char *name', 'name'))],
+}
