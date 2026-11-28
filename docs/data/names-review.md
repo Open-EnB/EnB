@@ -6056,7 +6056,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown28` | `app/client/mainview.cpp:427` | untagged neutral name (D10) |
 | 1 | `Unknown_50CCF0` | `app/client/mainview.cpp:445` | untagged neutral name (D10) |
 | 1 | `Unknown50` | `app/client/mainview.cpp:451` | untagged neutral name (D10) |
-| 1 | `Get_Unknown54` | `app/client/mainview.cpp:452` | untagged neutral name (D10) |
+| 1 | `Unknown54` | `app/client/mainview.cpp:452` | untagged neutral name (D10) |
 | 1 | `Unknown_50CE00` | `app/client/mainview.cpp:455` | untagged neutral name (D10) |
 | 1 | `Unknown_50CF70` | `app/client/mainview.cpp:474` | untagged neutral name (D10) |
 | 1 | `Unknown_510D40` | `app/client/mainview.cpp:482` | untagged neutral name (D10) |
