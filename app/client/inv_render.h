@@ -29,8 +29,8 @@ class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order 
 public:
 	InventoryRenderClass(bool arg);												// 0x68BF10  // NAME 1 [arg]: neutral
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
-	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
+	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
 	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Unknown_30(int level);										// +0x30 0x68D690
