@@ -212,7 +212,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	ScriptedCamera->Set_View_Plane(DEG_TO_RADF(56.0f), DEG_TO_RADF(41.0f));
 	ScriptedCamera->Set_Viewport(Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f));
 	for (int i = 0; i < MAX_LIGHTS_PER_SCENE; i++) Lights[i] = NULL;
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	Unknown_7FF230();
 	SpaceClientClass *sclient = (SpaceClientClass *)ClientInterface->Unknown_00()->As_Space_Client();
 	if (sclient != NULL) {
@@ -734,7 +734,7 @@ void Unknown_7FF3D0();					// 0x7FF3D0 (the file before this one: the screen fad
 
 
 // 0x801E60: the view's frame (slot +0x14): the fade-out at the end time, the script, the objects, the sounds, the fades, the orbitals
-void ScriptedMovieViewClass::Unknown_14()
+void ScriptedMovieViewClass::Process()
 {
 	unsigned int frame_time = WW3D::Get_Frame_Time();
 	if (Unknown16C && !Unknown170 && Unknown80 >= Unknown16C) {
@@ -755,7 +755,7 @@ void ScriptedMovieViewClass::Unknown_14()
 		FAIL_IF((*itor).Mesh == NULL) {return;}
 		(*itor).Mesh->Unknown_5B9410();
 	}
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	Unknown_802420();
 	CameraEffects->Unknown_34();
 	Unknown_802AD0(frame_time);

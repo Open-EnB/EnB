@@ -17,7 +17,7 @@ MenuViewClass::~MenuViewClass()
 }
 
 // 0x514E70: slot +0x08: its interface object over a layer of the base's scene and camera
-void MenuViewClass::Unknown_08()
+void MenuViewClass::Init_Interface()
 {
 	Unknown4C = new Unknown5B7AB0Class(this, LayerClass(Unknown1C, Unknown20.Peek()));
 	Unknown4C->Unknown_54();

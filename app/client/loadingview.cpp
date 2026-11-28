@@ -57,9 +57,9 @@ LoadingViewClass::~LoadingViewClass()
 }
 
 // 0x691770: slot +0x04: the base's Init, then both scenes' fog off
-void LoadingViewClass::Unknown_04()
+void LoadingViewClass::Init()
 {
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	Unknown1C->Set_Fog_Enable(false);
 	Unknown24->Set_Fog_Enable(false);
 }

@@ -293,7 +293,7 @@ void LoginTaskClass::Run()
 	}
 
 	if (CharacterView && CharacterView->Unknown34 && CharacterView->Unknown34->Active) {
-		CharacterView->Unknown_14();
+		CharacterView->Process();
 		if (CharacterView->Unknown34->Is_HTML() && !Unknown0018->Unknown24) {
 			Unknown0018->Unknown_5153B0();
 		}
@@ -363,13 +363,13 @@ void LoginTaskClass::Run()
 
 
 			FAIL_IF(!CharacterView) return;
-			CharacterView->Unknown_14();
+			CharacterView->Process();
 			break;
 
 		case 7:
 			if (!Unknown0030) {
 				if (CharacterView) {
-					CharacterView->Unknown_14();
+					CharacterView->Process();
 				}
 			} else if (Unknown_4C()) {
 				Set_Step(1, false);
@@ -389,7 +389,7 @@ void LoginTaskClass::Run()
 
 
 				FAIL_IF(!CharacterView) return;
-				CharacterView->Unknown_14();
+				CharacterView->Process();
 			} else {
 				Unknown001D = false;
 				Set_Step(2, false);

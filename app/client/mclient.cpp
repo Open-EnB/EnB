@@ -193,7 +193,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	}
 	SoundManager->Unknown_75B320();
 	if (!View->Unknown172) {
-		View->Unknown_14();
+		View->Process();
 		return(0);
 	}
 	unsigned int time = Unknown_Get_Ticks();
@@ -225,7 +225,7 @@ int MovieClientClass::Do_Frame(bool focused)
 		Unknown10BC = View->Unknown164 - PausedTime + time;
 		WW3D::Sync(Unknown10BC);
 	}
-	View->Unknown_14();
+	View->Process();
 	Unknown_08();
 	return(0);
 }

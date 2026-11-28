@@ -182,9 +182,9 @@ MainViewClass::~MainViewClass()
 }
 
 // 0x50BA60: Init (exact: Get_Client() for the orbitals and the stars; its inline layer gives the lights' and stars' assignment order)
-void MainViewClass::Unknown_04()
+void MainViewClass::Init()
 {
-	UIViewClass::Unknown_04();
+	UIViewClass::Init();
 	Unknown1C->Set_Fog_Enable(false);
 	Unknown110 = new SimpleSceneClass;
 	Unknown114 = new SimpleSceneClass;
@@ -300,7 +300,7 @@ void MainViewClass::Shutdown()
 
 // 0x50C690: slot +0x08: settings.ini and the interface objects (made, on through +0x54 / +0x58, given to 0x6B4940)
 // (the layers take the base's +0x20 through RefCountPtr::Peek: LD4)
-void MainViewClass::Unknown_08()
+void MainViewClass::Init_Interface()
 {
 	INIClass settings_ini;
 	settings_ini.Load("settings.ini");
@@ -1597,10 +1597,10 @@ void MainViewClass::Unknown_512400()
 
 
 
-void MainViewClass::Unknown_14()
+void MainViewClass::Process()
 {
 	Unknown_512400();
-	UIViewClass::Unknown_14();
+	UIViewClass::Process();
 	CameraEffects->Unknown_34();
 }
 

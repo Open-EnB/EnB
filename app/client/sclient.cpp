@@ -435,14 +435,14 @@ void SpaceClientClass::Init()
 	Bridge = new BridgeInterface(this);
 	HotKeys = new UIHotKeysClass(this);
 	MainView = new MainViewClass(Task);
-	MainView->Unknown_04();
-	MainView->Unknown_08();
+	MainView->Init();
+	MainView->Init_Interface();
 	LoadingView = new LoadingViewClass(Task);
-	LoadingView->Unknown_04();
+	LoadingView->Init();
 	EnvironmentMapManager->Load("envmaps.ini");
 	Unknown1358 = new MenuViewClass(Task);
-	Unknown1358->Unknown_04();
-	Unknown1358->Unknown_08();
+	Unknown1358->Init();
+	Unknown1358->Init_Interface();
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->Unknown_54();
 	Unknown129C->Unknown_7C(MainView, 0);
@@ -862,7 +862,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	SoundManager->Unknown_75B320();
 	if (!Unknown1198) {
 		Process_AI();
-		CurrentView->Unknown_14();
+		CurrentView->Process();
 		if (Bridge->Scene.Peek()) {
 			Bridge->Do_Frame((CameraClass *)MainView->Unknown_7C());
 		}
@@ -4089,8 +4089,8 @@ void SpaceClientClass::Unknown_74BC20(int arg)
 
 	G_ASSERT(!Movie3DView);
 	Movie3DView = new Movie3DViewClass(Task, arg);
-	Movie3DView->Unknown_04();
-	Movie3DView->Unknown_08();
+	Movie3DView->Init();
+	Movie3DView->Init_Interface();
 	Unknown1370 = ViewMode;
 	Unknown_745F30(3);
 }
@@ -5838,8 +5838,8 @@ void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)
 		Unknown1324 = starbase_id;
 		Unknown_750A70(starbase_id);
 		Unknown135C = new StarbaseViewClass(Task, Unknown1324);
-		Unknown135C->Unknown_04();
-		Unknown135C->Unknown_08();
+		Unknown135C->Init();
+		Unknown135C->Init_Interface();
 		Unknown_745F30(4);
 	}
 }
