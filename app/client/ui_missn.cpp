@@ -222,7 +222,7 @@ void MissionInterface::Unknown_60()
 		Unknown_5C5330(false);
 	} else {
 		for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
-			Unknown_5C5AC0(i, false);
+			Render_Time(i, false);
 		}
 	}
 
@@ -359,7 +359,7 @@ void MissionInterface::Unknown_5C5330(bool arg)
 				Unknown_5C5DB0(CurrentMission);
 			}
 		} else {
-			Unknown_5C5AC0(i, true);
+			Render_Time(i, true);
 		}
 	}
 	UnknownB8->Unknown_66FA90((float)count, 3.0f, true);
@@ -415,14 +415,14 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	const char *name = mission ? mission->Name.Get() : NULL;
 	if (!name || !*name) {
 		CurrentMissions[cur_mission_idx] = NULL;
-		Unknown_5C5AC0(cur_mission_idx, true);
+		Render_Time(cur_mission_idx, true);
 		mission_num_font->Change_Text(" ", 0);
 		textgrp->Unknown_6D0A70(desc_name, " ");
 		title_grp->Unknown_6D0A70(title_name, " ");
 		return;
 	}
 
-	Unknown_5C5AC0(cur_mission_idx, true);
+	Render_Time(cur_mission_idx, true);
 	int stage = mission->Stage.Value;
 	int stage_idx = stage - 1;
 
@@ -468,7 +468,7 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 
 
 // 0x5C5AC0
-void MissionInterface::Unknown_5C5AC0(unsigned int cur_mission_idx, bool arg)
+void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 {
 	FAIL_IF(cur_mission_idx >= MISSIONS_PER_PAGE) return;
 	DeltaMission *mission = CurrentMissions[cur_mission_idx];

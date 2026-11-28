@@ -588,7 +588,7 @@ void SpaceClientClass::Shutdown()
 	delete LoadingView;
 	LoadingView = NULL;
 	if (RSLRegistry) {
-		RSLRegistry->Unknown_763FF0();
+		RSLRegistry->Shutdown();
 		delete RSLRegistry;
 		RSLRegistry = NULL;
 	}

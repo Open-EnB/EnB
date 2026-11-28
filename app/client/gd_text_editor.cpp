@@ -304,7 +304,7 @@ void TextEditorGadget::Unknown_6C()
 		RefCountPtr<FontSys> line = *it;
 		line->Unknown_6CE910(false);
 	}
-	Cursor->Unknown_685DD0();
+	Cursor->Hide();
 }
 
 // @0x672740
@@ -414,7 +414,7 @@ void TextEditorGadget::Update_Lines(bool split)
 		index++;
 	}
 	if (!shown || Unknown_BE5F24 != this) {
-		Cursor->Unknown_685DD0();
+		Cursor->Hide();
 	}
 }
 

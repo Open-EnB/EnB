@@ -33,7 +33,7 @@ ChatWindowClass::~ChatWindowClass()
 	Unknown74 = NULL;
 }
 
-void ChatWindowClass::Unknown_67E180(const RefCountPtr<SceneClass> &scene)
+void ChatWindowClass::Change_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	Scene = scene;
 	for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {

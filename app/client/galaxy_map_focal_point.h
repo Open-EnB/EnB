@@ -33,7 +33,7 @@ public:
 	void Unknown_7A5820(const Matrix3D &transform);		// 0x7A5820 (no caller in the client)  // NAME 1 [transform]: what it stores
 	void Unknown_7A5890(const RefCountPtr<CameraClass> &camera);	// 0x7A5890 (FAIL_IF '!camera')  // NAME 2 [camera]: the FAIL_IF's
 	void Unknown_7A5980(const Vector2 &arg, const Vector2 &min, const Vector2 &max);	// 0x7A5980 (moves in the view's plane, scaled by the distance, then clamps; 0x53FD10 passes the renderer's +0x14 / +0x1C)  // NAME 1 [arg, min, max]: neutral
-	void Unknown_7A5AA0(const Vector2 &arg);			// 0x7A5AA0 (rotates by it, then keeps the angles in range)  // NAME 1 [arg]: neutral
+	void Rotate(const Vector2 &arg);			// 0x7A5AA0 (rotates by it, then keeps the angles in range)  // NAME 1 [arg]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_7A5E10(float arg);						// 0x7A5E10 (scales the distance, between +0x34 and +0x38; 0x53FCA0)  // NAME 1 [arg]: neutral
 	void Unknown_7A5ED0(const GalaxyMapFocalPoint &a, const GalaxyMapFocalPoint &b, float t);	// 0x7A5ED0 (Lerp of the transforms and distances)  // NAME 2 [a, b, t]: what Lerp takes
 

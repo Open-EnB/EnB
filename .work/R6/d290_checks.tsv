@@ -1,0 +1,238 @@
+slot	address	retail_method	check	evidence	verdict
+0x407DBF	0x7283F0	Has_Debug_Mode@ClientClass	calling convention	retail E / ours E (our object exact at 0x7283F0: the callers' cleanup is the one the bytes give)	pass
+0x407DBF	0x7283F0	Has_Debug_Mode@ClientClass	name	the body is Get_Ship (slot +0x30), FAIL_IF '!ship' (client.cpp l.443), then the ship's 0x700400: whether its GuildName / GuildRank / GuildRankName / tag colours changed; gutter_data.cpp's guild label redraws on it. Nothing of a debug mode	refuted
+0x41944D	0x6E48A0	Set_Transform@UnaryEffectClass	calling convention	retail E / ours E (our object exact at 0x6E48A0: the callers' cleanup is the one the bytes give)	pass
+0x41944D	0x6E48A0	Set_Transform@UnaryEffectClass	override	UnaryEffectClass introduces +0x2C (EffectClass has no such slot); retail signature = ours	pass
+0x41944D	0x6E48A0	Set_Transform@UnaryEffectClass	name	copies the Matrix3D into Transform (+0x94)	pass
+0x401E51	0x70F100	Get_Velocity@StateNode	calling convention	retail E / ours E (our object exact at 0x70F100: the callers' cleanup is the one the bytes give)	pass
+0x401E51	0x70F100	Get_Velocity@StateNode	override	StateNode introduces +0x0C; signature = ours	pass
+0x401E51	0x70F100	Get_Velocity@StateNode	name	returns the velocity output of +0x1C for the time	pass
+0x41344E	0x685DD0	Hide@FontSysCursor	calling convention	retail E / ours E (our object exact at 0x685DD0: the callers' cleanup is the one the bytes give)	pass
+0x41344E	0x685DD0	Hide@FontSysCursor	name	takes the cursor out of its scene	pass
+0x41146E	0x7A5AA0	Rotate@GalaxyMapFocalPoint	calling convention	retail E / ours E (our object exact at 0x7A5AA0: the callers' cleanup is the one the bytes give)	pass
+0x41146E	0x7A5AA0	Rotate@GalaxyMapFocalPoint	name	rotates the focal point by the vector, keeps the angles in range	pass
+0x415D52	0x6E1940	Change_Current_Position@LocalInterfaceSort	access	protected: no caller of 0x6E1940 in client.exe (callers / refs empty), none in our source	pass
+0x415D52	0x6E1940	Change_Current_Position@LocalInterfaceSort	calling convention	retail E / ours E (our object exact at 0x6E1940: the callers' cleanup is the one the bytes give)	pass
+0x415D52	0x6E1940	Change_Current_Position@LocalInterfaceSort	name	moves the item to the front or back list	pass
+0x4036C0	0x7B7EF0	Build_Path@NavigationListBuilder	calling convention	retail E / ours E (our object exact at 0x7B7EF0: the callers' cleanup is the one the bytes give)	pass
+0x4036C0	0x7B7EF0	Build_Path@NavigationListBuilder	name	builds the navigation path between the two objects	pass
+0x409B7E	0x78F9F0	Release@PersonalityClass	access	protected virtual: Unknown_790260Class::Unknown_790360 (0x790360, personality.cpp) calls it at 0x7903D0 (call [eax] on its Data member); not derived from PersonalityClass, no friend	refuted
+0x409B7E	0x78F9F0	Release@PersonalityClass	calling convention	retail E / ours E (our object exact at 0x78F9F0: the callers' cleanup is the one the bytes give)	pass
+0x409B7E	0x78F9F0	Release@PersonalityClass	override	PersonalityClass +0x00, no base	pass
+0x409B7E	0x78F9F0	Release@PersonalityClass	name	frees the name, moods and body animations	pass
+0x403B1B	0x7BB110	Hide@PIPSceneClass	calling convention	retail E / ours E (our object exact at 0x7BB110: the callers' cleanup is the one the bytes give)	pass
+0x403B1B	0x7BB110	Hide@PIPSceneClass	name	takes the scene out of its view (true when it was in one)	pass
+0x41413C	0x6A7AB0	Get_Signal_Map@SlotDataClass	access	protected static: callers SlotDataInterface 0x62DF90 / 0x62E320 (ui_slot_data.cpp), SlotDataShortcutInterface ctor 0x630490 / dtor 0x6307B0, GadgetInvSlider 0x669FB0 / 0x66A190; none derived from SlotDataClass, no friend	refuted
+0x41413C	0x6A7AB0	Get_Signal_Map@SlotDataClass	calling convention	retail A / ours A (our object exact at 0x6A7AB0: the callers' cleanup is the one the bytes give)	pass
+0x41413C	0x6A7AB0	Get_Signal_Map@SlotDataClass	name	returns the class's static SignalMap	pass
+0x40D9EA	0x560FA0	Remove_Buff@BuffInterface	access	private: no out-of-line caller (inlined); our callers are BuffInterface's dtor 0x560A10 and 0x561030	pass
+0x40D9EA	0x560FA0	Remove_Buff@BuffInterface	calling convention	retail E / ours E (our object exact at 0x560FA0: the callers' cleanup is the one the bytes give)	pass
+0x40D9EA	0x560FA0	Remove_Buff@BuffInterface	name	takes the buff slot's gadget off	pass
+0x416810	0x571170	Set_Destination_Text@ChatWindowInterface	calling convention	retail E / ours E (our object exact at 0x571170: the callers' cleanup is the one the bytes give)	pass
+0x416810	0x571170	Set_Destination_Text@ChatWindowInterface	override	ChatWindowInterface introduces +0xB4; signature = ours	pass
+0x416810	0x571170	Set_Destination_Text@ChatWindowInterface	name	FAIL_IF '!DestBttnText': sets the destination button's text	pass
+0x407CD4	0x57F080	Activate@CockpitInterface	calling convention	retail E / ours E (our object exact at 0x57F080: the callers' cleanup is the one the bytes give)	pass
+0x407CD4	0x57F080	Activate@CockpitInterface	override	InterfaceClass +0x58 (0x541010, off the order) and Unknown5BB320Class +0x58: void(), non-const as retail's; the four Activate singles (0x407CD4, 0x40692E, 0x414B32, 0x403A9E) agree on one family	pass
+0x407CD4	0x57F080	Activate@CockpitInterface	name	InterfaceClass +0x58 is the activation (G_ASSERT '!PartialDeactivatedGadget')	pass
+0x40692E	0x58D9F0	Activate@FactionInterface	calling convention	retail E / ours E (our object exact at 0x58D9F0: the callers' cleanup is the one the bytes give)	pass
+0x40692E	0x58D9F0	Activate@FactionInterface	override	as 0x407CD4 (InterfaceClass +0x58 family)	pass
+0x40692E	0x58D9F0	Activate@FactionInterface	name	as 0x407CD4	pass
+0x404633	0x5C5AC0	Render_Time@MissionInterface	const	0x5C5AC0: ebp = this (0x5C5ACE), only loads through it; no store to this	pass
+0x404633	0x5C5AC0	Render_Time@MissionInterface	access	private: callers MissionInterface 0x5C4C90, 0x5C5330, 0x5C5500 (twice)	pass
+0x404633	0x5C5AC0	Render_Time@MissionInterface	calling convention	retail E / ours E (our object exact at 0x5C5AC0: the callers' cleanup is the one the bytes give)	pass
+0x404633	0x5C5AC0	Render_Time@MissionInterface	name	a row's time left ('Time%02d_TSI22A')	pass
+0x414B32	0x5D9410	Activate@PlayerOptionsInterface	calling convention	retail E / ours E (our object exact at 0x5D9410: the callers' cleanup is the one the bytes give)	pass
+0x414B32	0x5D9410	Activate@PlayerOptionsInterface	override	as 0x407CD4 (InterfaceClass +0x58 family)	pass
+0x414B32	0x5D9410	Activate@PlayerOptionsInterface	name	as 0x407CD4	pass
+0x40F15F	0x610E10	Find_Group@ShortcutInterface	access	private: caller ShortcutGadgetsInterface::Build 0x614FB0 (0x6150AC), another class, no friend	refuted
+0x40F15F	0x610E10	Find_Group@ShortcutInterface	calling convention	retail E / ours E (our object exact at 0x610E10: the callers' cleanup is the one the bytes give)	pass
+0x40F15F	0x610E10	Find_Group@ShortcutInterface	name	finds the bar / group / button of a gadget (FAIL_IFs l.353-356)	pass
+0x40D3C8	0x7C8DB0	Get_Starmap_PIP@StarmapInterface	calling convention	retail E / ours E (our object exact at 0x7C8DB0: the callers' cleanup is the one the bytes give)	pass
+0x40D3C8	0x7C8DB0	Get_Starmap_PIP@StarmapInterface	name	returns its StarmapPIPClass (+0xA0)	pass
+0x4168C4	0x64C7B0	Set_NPC_Name@TalkTreeInterface	calling convention	retail E / ours E (our object exact at 0x64C7B0: the callers' cleanup is the one the bytes give)	pass
+0x4168C4	0x64C7B0	Set_NPC_Name@TalkTreeInterface	name	FAIL_IF '!NPCName': sets the NPC name text	pass
+0x407360	0x64F520	Process_Packet@SpaceTalkTreeInterface	calling convention	retail E / ours E (our object exact at 0x64F520: the callers' cleanup is the one the bytes give)	pass
+0x407360	0x64F520	Process_Packet@SpaceTalkTreeInterface	override	TalkTreeInterface +0x90 (0x64CC90): same signature; ?Process_Packet@TalkTreeInterface@@UAEXPAVTalkTreePacketClass@@@Z hashes into its slot 0x4043C7's near part (2213 in 2209-2215, chance 0.0004)	pass
+0x407360	0x64F520	Process_Packet@SpaceTalkTreeInterface	name	handles the TALK_TREE packet	pass
+0x4125A8	0x763FF0	Shutdown@RSLRegistryClass	calling convention	retail E / ours E (our object exact at 0x763FF0: the callers' cleanup is the one the bytes give)	pass
+0x4125A8	0x763FF0	Shutdown@RSLRegistryClass	name	deletes every list, from SpaceClientClass::Shutdown	pass
+0x405047	0x8ADB20	Is_Moving@AdvancedPositionalUpdatePacketClass	calling convention	retail E / ours E (our object exact at 0x8ADB20: the callers' cleanup is the one the bytes give)	pass
+0x405047	0x8ADB20	Is_Moving@AdvancedPositionalUpdatePacketClass	name	CurrentSpeed / SetSpeed above epsilon or an imparted velocity	pass
+0x4082D3	0x4A5170	Initialize@DeltaContainer	calling convention	retail E / ours E (our object exact at 0x4A5170: the callers' cleanup is the one the bytes give)	pass
+0x4082D3	0x4A5170	Initialize@DeltaContainer	override	DeltaContainer introduces +0x48; signature = ours	pass
+0x4082D3	0x4A5170	Initialize@DeltaContainer	name	called by the delta classes' constructors and the aux root's creation	pass
+0x413F66	0x8B2230	Initialize@MessageServerClass	calling convention	retail E / ours E (our object exact at 0x8B2230: the callers' cleanup is the one the bytes give)	pass
+0x413F66	0x8B2230	Initialize@MessageServerClass	name	listens and installs the server, from WinMain	pass
+0x410DC0	0x456730	Remove@PxWrapper	calling convention	retail E / ours E (our object exact at 0x456730: the callers' cleanup is the one the bytes give)	pass
+0x410DC0	0x456730	Remove@PxWrapper	name	FAIL_IF '!List': leaves its list; 'Remove@PxWrapper' is one of the 3 n2m1 hits that are also client.exe strings (progress.md 2026-11-28 04:40): support	pass
+0x4042CD	0x457E90	Delete_Render_State@RenderStateClass	const	0x457E90: stores [ecx+0x28] at 0x457E98 and [ecx+4] / [ecx+8] at 0x457EB7 / 0x457EBE, ecx = this	refuted
+0x4042CD	0x457E90	Delete_Render_State@RenderStateClass	access	private: callers are RenderStateClass's derived classes (RenderStateBoneClass 0x458B70, RenderStateHAnimClass 0x459FA0, RenderStateRenderObjClass 0x45EED0, RenderStateSoundClass 0x45FC50, 0x459060, 0x459440): private refuses derived callers, no friend	refuted
+0x4042CD	0x457E90	Delete_Render_State@RenderStateClass	calling convention	retail E / ours E (our object exact at 0x457E90: the callers' cleanup is the one the bytes give)	pass
+0x4042CD	0x457E90	Delete_Render_State@RenderStateClass	name	flag off, unlinked from its list	pass
+0x417D19	0x458AE0	Set_Bone_Name@RenderStateBoneClass	access	protected: no caller in client.exe or our source	pass
+0x417D19	0x458AE0	Set_Bone_Name@RenderStateBoneClass	calling convention	retail E / ours E (our object exact at 0x458AE0: the callers' cleanup is the one the bytes give)	pass
+0x417D19	0x458AE0	Set_Bone_Name@RenderStateBoneClass	name	stores the bone path	pass
+0x402667	0x658C90	Set_Client_Object@VerbInterface	calling convention	retail E / ours E (our object exact at 0x658C90: the callers' cleanup is the one the bytes give)	pass
+0x402667	0x658C90	Set_Client_Object@VerbInterface	override	VerbInterface introduces +0x88; signature = ours	pass
+0x402667	0x658C90	Set_Client_Object@VerbInterface	name	sets the watched object (the dtor passes NULL)	pass
+0x403378	0x8B7730	assign@Wstring	calling convention	retail E / ours E (our object exact at 0x8B7730: the callers' cleanup is the one the bytes give)	pass
+0x403378	0x8B7730	assign@Wstring	name	sets the string without a result; the sibling overload ?assign@Wstring@@QAEXABV1@@Z hashes into its slot 0x40185C's near part too: support	pass
+0x402392	0x79B2B0	Set_Bit@CameraManagerClass	const	0x79B2B0: eax = this (0x79B2B0), mov / or [eax+8] at 0x79B2DB / 0x79B2E5	refuted
+0x402392	0x79B2B0	Set_Bit@CameraManagerClass	access	protected: 33 callers in other classes (CockpitInterface 0x583250, VerbInterface 0x658430, ClientObjectClass 0x6F3C60, CameraControlPacketClass::Process_Packet 0x739FF0, DockCameraControllerClass 0x792590 ...)	refuted
+0x402392	0x79B2B0	Set_Bit@CameraManagerClass	calling convention	retail E / ours E (our object exact at 0x79B2B0: the callers' cleanup is the one the bytes give)	pass
+0x402392	0x79B2B0	Set_Bit@CameraManagerClass	name	ors a bit into +0x8	pass
+0x40E5F7	0x79B600	Is_Camera_State_Valid@CameraManagerClass	access	protected: callers ChatPanelInterface 0x569A00 (0x56B063), CockpitInterface 0x5821C0 (0x58247D, 0x582CFA)	refuted
+0x40E5F7	0x79B600	Is_Camera_State_Valid@CameraManagerClass	calling convention	retail E / ours E (our object exact at 0x79B600: the callers' cleanup is the one the bytes give)	pass
+0x40E5F7	0x79B600	Is_Camera_State_Valid@CameraManagerClass	name	true for camera states 5, 6, 7, 9	pass
+0x409F6B	0x67E4C0	Handle_Chat_Command@ChatWindowClass	calling convention	retail E / ours E (our object exact at 0x67E4C0: the callers' cleanup is the one the bytes give)	pass
+0x409F6B	0x67E4C0	Handle_Chat_Command@ChatWindowClass	override	ChatWindowHistory +0x14 (0x6828D0): same signature; ?Handle_Chat_Command@ChatWindowHistory@@UAE_NPBD@Z hashes into slot 0x414A1F's near part (11823 in 11823-11828, chance 0.0004)	pass
+0x409F6B	0x67E4C0	Handle_Chat_Command@ChatWindowClass	name	'/chat render', '/chat extra', '/chat build'	pass
+0x41592E	0x67E180	Change_Scene@ChatWindowClass	calling convention	retail E / ours E (our object exact at 0x67E180: the callers' cleanup is the one the bytes give)	pass
+0x41592E	0x67E180	Change_Scene@ChatWindowClass	name	FAIL_IF l.147: changes the window's scene	pass
+0x40A853	0x70DCD0	Get_Radius@ClientProximityObjectClass	calling convention	retail E / ours E (our object exact at 0x70DCD0: the callers' cleanup is the one the bytes give)	pass
+0x40A853	0x70DCD0	Get_Radius@ClientProximityObjectClass	override	ClientObjectClass +0x30 (0x6F2CC0, returns Radius): same signature; ?Get_Radius@ClientObjectClass@@UAEMXZ hashes into slot 0x412DA5's near part (10656, chance 0.0002)	pass
+0x40A853	0x70DCD0	Get_Radius@ClientProximityObjectClass	name	returns Radius	pass
+0x40D805	0x6602C0	Delete@GadgetClass	calling convention	retail E / ours E (our object exact at 0x6602C0: the callers' cleanup is the one the bytes give)	pass
+0x40D805	0x6602C0	Delete@GadgetClass	override	GadgetClass introduces +0x70	pass
+0x40D805	0x6602C0	Delete@GadgetClass	name	both held gadgets' slot +0x6C	pass
+0x41923B	0x6602F0	Get_Bounding_Box@GadgetClass	const	0x6602F0: the six stores go through eax = [esp+4] (the box argument); the overrides 0x660E40, 0x668840, 0x66C7D0, 0x6AB080 store only into the box too	pass
+0x41923B	0x6602F0	Get_Bounding_Box@GadgetClass	calling convention	retail E / ours E (our object exact at 0x6602F0: the callers' cleanup is the one the bytes give)	pass
+0x41923B	0x6602F0	Get_Bounding_Box@GadgetClass	override	GadgetClass introduces +0x64; RenderObjGadgetClass's single (0x418179) is const too; the other overrides (RectangleGadgetClass, DynamicElementGadgetClass, UnknownTextGadgetClass) store only into the box	pass
+0x41923B	0x6602F0	Get_Bounding_Box@GadgetClass	name	fills the box (zero for the base)	pass
+0x402A1D	0x692330	Stop_Loading@LoadingViewClass	calling convention	retail E / ours E (our object exact at 0x692330: the callers' cleanup is the one the bytes give)	pass
+0x402A1D	0x692330	Stop_Loading@LoadingViewClass	name	the loading view stopped (START packet, cockpit)	pass
+0x40477D	0x695110	Set_Control_Keys@PDAInterface	calling convention	retail E / ours E (our object exact at 0x695110: the callers' cleanup is the one the bytes give)	pass
+0x40477D	0x695110	Set_Control_Keys@PDAInterface	override	InterfaceClass +0x74 (0x515730, empty, off the order): same signature	pass
+0x40477D	0x695110	Set_Control_Keys@PDAInterface	name	FAIL_IF '!manager': keeps the ControlKeysManager	pass
+0x4117CF	0x567930	Set_Default_Channel@ChatPanelInterface	access	private: no out-of-line caller; our callers are ChatPanelInterface 0x565390, 0x5689D0, 0x569A00	pass
+0x4117CF	0x567930	Set_Default_Channel@ChatPanelInterface	calling convention	retail E / ours E (our object exact at 0x567930: the callers' cleanup is the one the bytes give)	pass
+0x4117CF	0x567930	Set_Default_Channel@ChatPanelInterface	name	saves 'Chat_Default_Channel'	pass
+0x412F5D	0x56BA80	Is_Focused@ChatPanelInterface	access	private: caller SpaceClientClass::Do_Frame 0x742B60 (0x742D09), no friend	refuted
+0x412F5D	0x56BA80	Is_Focused@ChatPanelInterface	calling convention	retail E / ours E (our object exact at 0x56BA80: the callers' cleanup is the one the bytes give)	pass
+0x412F5D	0x56BA80	Is_Focused@ChatPanelInterface	name	returns a focus flag	pass
+0x4027CF	0x532460	Peek_Slot_Data@ItemExaminationInterface	calling convention	retail E / ours E (our object exact at 0x532460: the callers' cleanup is the one the bytes give)	pass
+0x4027CF	0x532460	Peek_Slot_Data@ItemExaminationInterface	override	UISlotInfoClass +0x90 (pure): same signature	pass
+0x4027CF	0x532460	Peek_Slot_Data@ItemExaminationInterface	name	returns Item without a reference	pass
+0x403A9E	0x5324D0	Activate@ItemExaminationInterface	calling convention	retail E / ours E (our object exact at 0x5324D0: the callers' cleanup is the one the bytes give)	pass
+0x403A9E	0x5324D0	Activate@ItemExaminationInterface	override	as 0x407CD4 (InterfaceClass +0x58 family)	pass
+0x403A9E	0x5324D0	Activate@ItemExaminationInterface	name	as 0x407CD4	pass
+0x40DD00	0x5BA270	Play_Sound@UIMeshClass	calling convention	retail E / ours E (our object exact at 0x5BA270: the callers' cleanup is the one the bytes give)	pass
+0x40DD00	0x5BA270	Play_Sound@UIMeshClass	name	plays a 2-D sound	pass
+0x4133D1	0x5B8B20	Get_Object@UIMeshClass	calling convention	retail E / ours E (our object exact at 0x5B8B20: the callers' cleanup is the one the bytes give)	pass
+0x4133D1	0x5B8B20	Get_Object@UIMeshClass	name	returns the model with a reference added	pass
+0x411982	0x4A1A10	Get_Name@GClass	calling convention	retail E / ours E (our object exact at 0x4A1A10: the callers' cleanup is the one the bytes give)	pass
+0x411982	0x4A1A10	Get_Name@GClass	override	GClass introduces +0x0C	pass
+0x411982	0x4A1A10	Get_Name@GClass	name	the base returns NULL; +0x14 copies the name into a buffer	pass
+0x404D18	0x693E70	Process_Input@PDAInterface	calling convention	retail E / ours E (our object exact at 0x693E70: the callers' cleanup is the one the bytes give)	pass
+0x404D18	0x693E70	Process_Input@PDAInterface	override	InterfaceClass +0x68 (0x5156D0, returns false, off the order): same signature	pass
+0x404D18	0x693E70	Process_Input@PDAInterface	name	buttons and keys	pass
+0x40EFED	0x44AF80	Set_Update_Function@DynamicObjectClass	const	0x44AF80: loads [ecx+0x20] and calls PxWrapper 0x457190; no store	pass
+0x40EFED	0x44AF80	Set_Update_Function@DynamicObjectClass	access	protected: no caller in client.exe or our source	pass
+0x40EFED	0x44AF80	Set_Update_Function@DynamicObjectClass	calling convention	retail E / ours E (our object exact at 0x44AF80: the callers' cleanup is the one the bytes give)	pass
+0x40EFED	0x44AF80	Set_Update_Function@DynamicObjectClass	name	hands the callback and extent to its PxWrapper	pass
+0x40EC96	0x4A1800	Initialize@GClass	calling convention	retail E / ours E (our object exact at 0x4A1800: the callers' cleanup is the one the bytes give)	pass
+0x40EC96	0x4A1800	Initialize@GClass	override	GClass introduces +0x10	pass
+0x40EC96	0x4A1800	Initialize@GClass	name	puts the node into the class list	pass
+0x403265	0x45AA40	Notify_Callbacks@RenderStateListClass	access	private: caller RsTrackClass::Set_User_Data 0x4614A0 (0x4614BB; RsTrack holds a RenderStateList member, not derived), no friend	refuted
+0x403265	0x45AA40	Notify_Callbacks@RenderStateListClass	calling convention	retail E / ours E (our object exact at 0x45AA40: the callers' cleanup is the one the bytes give)	pass
+0x403265	0x45AA40	Notify_Callbacks@RenderStateListClass	name	passes the value to the callbacks	pass
+0x40A3B7	0x45A500	Get_Duration@RenderStateListClass	access	protected: no caller in client.exe or our source	pass
+0x40A3B7	0x45A500	Get_Duration@RenderStateListClass	calling convention	retail E / ours E (our object exact at 0x45A500: the callers' cleanup is the one the bytes give)	pass
+0x40A3B7	0x45A500	Get_Duration@RenderStateListClass	name	reads 'DURATION'	pass
+0x402117	0x66FC70	Set_Value@GadgetSlider	calling convention	retail E / ours E (our object exact at 0x66FC70: the callers' cleanup is the one the bytes give)	pass
+0x402117	0x66FC70	Set_Value@GadgetSlider	override	GadgetSlider introduces +0xA4 (GadgetInvSlider overrides it)	pass
+0x402117	0x66FC70	Set_Value@GadgetSlider	name	sets the slider value	pass
+0x406541	0x7A50A0	Add_Sector@GalaxyMapClient	calling convention	retail E / ours E (our object exact at 0x7A50A0: the callers' cleanup is the one the bytes give)	pass
+0x406541	0x7A50A0	Add_Sector@GalaxyMapClient	name	GALAXY_MAP types 6, 7, 8, 11: a sector	pass
+0x40BA91	0x7A4FC0	Add_System@GalaxyMapClient	calling convention	retail E / ours E (our object exact at 0x7A4FC0: the callers' cleanup is the one the bytes give)	pass
+0x40BA91	0x7A4FC0	Add_System@GalaxyMapClient	name	type 5: a system	pass
+0x40C5BD	0x7A5180	Add_Gate@GalaxyMapClient	calling convention	retail E / ours E (our object exact at 0x7A5180: the callers' cleanup is the one the bytes give)	pass
+0x40C5BD	0x7A5180	Add_Gate@GalaxyMapClient	name	type 9: a gate	pass
+0x4150B4	0x7A5260	Remove_Data@GalaxyMapClient	calling convention	retail E / ours E (our object exact at 0x7A5260: the callers' cleanup is the one the bytes give)	pass
+0x4150B4	0x7A5260	Remove_Data@GalaxyMapClient	name	type 2: ids to remove	pass
+0x40911F	0x670890	Set_Slot@SlotDataGadget	calling convention	retail E / ours E (our object exact at 0x670890: the callers' cleanup is the one the bytes give)	pass
+0x40911F	0x670890	Set_Slot@SlotDataGadget	override	SlotDataGadget introduces +0xAC	pass
+0x40911F	0x670890	Set_Slot@SlotDataGadget	name	sets the slot (the render's +0x40, the tooltip)	pass
+0x4076A8	0x74C9D0	Set_Current_Talk_Tree@SpaceClientClass	calling convention	retail E / ours E (our object exact at 0x74C9D0: the callers' cleanup is the one the bytes give)	pass
+0x4076A8	0x74C9D0	Set_Current_Talk_Tree@SpaceClientClass	name	sets the current talk tree (Unknown1298)	pass
+0x40F551	0x7428F0	Process_Messages@SpaceClientClass	calling convention	retail E / ours E (our object exact at 0x7428F0: the callers' cleanup is the one the bytes give)	pass
+0x40F551	0x7428F0	Process_Messages@SpaceClientClass	override	ClientClass +0x10 (pure; MiniClientClass overrides it): same signature	pass
+0x40F551	0x7428F0	Process_Messages@SpaceClientClass	name	pumps the window's message queue	pass
+0x40FBBE	0x74D870	Is_In_PVP@SpaceClientClass	const	0x74D870: no store through this	pass
+0x40FBBE	0x74D870	Is_In_PVP@SpaceClientClass	calling convention	retail E / ours E (our object exact at 0x74D870: the callers' cleanup is the one the bytes give)	pass
+0x40FBBE	0x74D870	Is_In_PVP@SpaceClientClass	name	the debug object's IsInPVP	pass
+0x4179CC	0x6A7310	Peek_Skill_Data@SkillRenderClass	const	0x6A7310: no store through this	pass
+0x4179CC	0x6A7310	Peek_Skill_Data@SkillRenderClass	calling convention	retail E / ours E (our object exact at 0x6A7310: the callers' cleanup is the one the bytes give)	pass
+0x4179CC	0x6A7310	Peek_Skill_Data@SkillRenderClass	name	returns its SkillDataClass without a reference	pass
+0x40EDC7	0x74ABC0	Handle_Command@SpaceClientClass	calling convention	retail E / ours E (our object exact at 0x74ABC0: the callers' cleanup is the one the bytes give)	pass
+0x40EDC7	0x74ABC0	Handle_Command@SpaceClientClass	override	ClientClass +0x34 (0x7281F0): same signature; ?Handle_Command@ClientClass@@UAE_NPBD@Z hashes into slot 0x406294's near part (3519 in 3516-3520, chance 0.0003)	pass
+0x40EDC7	0x74ABC0	Handle_Command@SpaceClientClass	name	the chat line's '/' commands	pass
+0x41000F	0x67A6C0	Create_Narrator@CharacterViewClass	calling convention	retail E / ours E (our object exact at 0x67A6C0: the callers' cleanup is the one the bytes give)	pass
+0x41000F	0x67A6C0	Create_Narrator@CharacterViewClass	name	G_ASSERT 'NarratorRObj': the narrator made	pass
+0x418C73	0x67A9B0	Release@CharacterViewClass	const	0x67A9B0: edi = this (0x67A9B7), mov [edi+ebx*4+0x1B8], 0 at 0x67AA81	refuted
+0x418C73	0x67A9B0	Release@CharacterViewClass	access	protected: callers AvatarCreationInterface / AvatarSelectionInterface / ClassSelectInterface / LoginInterface / ShardInterface / ShipCustomizeInterface destructors, RegistrationInterface 0x5F0F10 / 0x5F1660 / 0x5F2280; none derived	refuted
+0x418C73	0x67A9B0	Release@CharacterViewClass	calling convention	retail E / ours E (our object exact at 0x67A9B0: the callers' cleanup is the one the bytes give)	pass
+0x418C73	0x67A9B0	Release@CharacterViewClass	name	releases a model kind	pass
+0x40B811	0x50D430	Render_Dazzles@MainViewClass	access	protected: callers MainViewClass 0x50E090 / 0x50E6E0 (Render_Gas_Giant_Mode, Render_Space_Mode, Render_Planet_Mode in our source)	pass
+0x40B811	0x50D430	Render_Dazzles@MainViewClass	calling convention	retail E / ours E (our object exact at 0x50D430: the callers' cleanup is the one the bytes give)	pass
+0x40B811	0x50D430	Render_Dazzles@MainViewClass	name	renders between the near / far planes after the dazzles' pass	pass
+0x4191D2	0x5146D0	Update_Settings@MainViewClass	calling convention	retail E / ours E (our object exact at 0x5146D0: the callers' cleanup is the one the bytes give)	pass
+0x4191D2	0x5146D0	Update_Settings@MainViewClass	name	called by the option sliders	pass
+0x413C82	0x5594B0	Set_Avatar_Description@CharacterViewClass	calling convention	retail E / ours E (our object exact at 0x5594B0: the callers' cleanup is the one the bytes give)	pass
+0x413C82	0x5594B0	Set_Avatar_Description@CharacterViewClass	name	stores the description by value (+0x88)	pass
+0x402EAF	0x6F5E40	Is_Organic@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6F5E40: the callers' cleanup is the one the bytes give)	pass
+0x402EAF	0x6F5E40	Is_Organic@ClientObjectClass	name	the aux data's IsOrganic	pass
+0x40370B	0x6F33F0	Set_Render_Object@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6F33F0: the callers' cleanup is the one the bytes give)	pass
+0x40370B	0x6F33F0	Set_Render_Object@ClientObjectClass	name	the new model from CREATE / CHANGE_BASE_ASSET	pass
+0x403D69	0x6F5BF0	Is_In_Space@ClientObjectClass	access	private: no caller in client.exe or our source	pass
+0x403D69	0x6F5BF0	Is_In_Space@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6F5BF0: the callers' cleanup is the one the bytes give)	pass
+0x403D69	0x6F5BF0	Is_In_Space@ClientObjectClass	name	an object-state test	pass
+0x40657D	0x6FF330	Get_Combat_Level@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6FF330: the callers' cleanup is the one the bytes give)	pass
+0x40657D	0x6FF330	Get_Combat_Level@ClientObjectClass	name	' (%d)' with the aux data's CombatLevel into the string	pass
+0x40AEA7	0x6F39F0	Update_Radius@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6F39F0: the callers' cleanup is the one the bytes give)	pass
+0x40AEA7	0x6F39F0	Update_Radius@ClientObjectClass	override	ClientObjectClass introduces +0x38	pass
+0x40AEA7	0x6F39F0	Update_Radius@ClientObjectClass	name	the radius from cbasset.ini's BASE-n section	pass
+0x40F146	0x6F3BC0	Get_Render_Object@ClientObjectClass	calling convention	retail E / ours E (our object exact at 0x6F3BC0: the callers' cleanup is the one the bytes give)	pass
+0x40F146	0x6F3BC0	Get_Render_Object@ClientObjectClass	name	returns the model with a reference (DECAL releases it)	pass
+0x402AEF	0x66C6C0	Get_Transform@RenderObjGadgetClass	const	0x66C6C0: stores only to the static identity matrix 0xBE5FB8-0xBE5FEC	pass
+0x402AEF	0x66C6C0	Get_Transform@RenderObjGadgetClass	calling convention	retail E / ours E (our object exact at 0x66C6C0: the callers' cleanup is the one the bytes give)	pass
+0x402AEF	0x66C6C0	Get_Transform@RenderObjGadgetClass	name	the model's transform or a static identity	pass
+0x4040C0	0x66C630	Clear_Highlight@RenderObjGadgetClass	access	private virtual: GadgetSlider::Unknown_78 0x66F8A0 calls RenderObjGadgetClass's directly at 0x66F8A3 (a derived class: private refuses it), no friend	refuted
+0x4040C0	0x66C630	Clear_Highlight@RenderObjGadgetClass	calling convention	retail E / ours E (our object exact at 0x66C630: the callers' cleanup is the one the bytes give)	pass
+0x4040C0	0x66C630	Clear_Highlight@RenderObjGadgetClass	override	RenderObjGadgetClass introduces +0x78	pass
+0x4040C0	0x66C630	Clear_Highlight@RenderObjGadgetClass	name	the flash stopped, the model out of its scene	pass
+0x415799	0x66C4A0	Peek_Texture@RenderObjGadgetClass	calling convention	retail E / ours E (our object exact at 0x66C4A0: the callers' cleanup is the one the bytes give)	pass
+0x415799	0x66C4A0	Peek_Texture@RenderObjGadgetClass	name	the model's texture 0	pass
+0x418179	0x66C7D0	Get_Bounding_Box@RenderObjGadgetClass	const	0x66C7D0: esi = this only read ([esi+0x30]); the stores go through ecx = [esp+8] (the box)	pass
+0x418179	0x66C7D0	Get_Bounding_Box@RenderObjGadgetClass	calling convention	retail E / ours E (our object exact at 0x66C7D0: the callers' cleanup is the one the bytes give)	pass
+0x418179	0x66C7D0	Get_Bounding_Box@RenderObjGadgetClass	override	GadgetClass +0x64: const in both singles (0x41923B, 0x418179); signature agrees	pass
+0x418179	0x66C7D0	Get_Bounding_Box@RenderObjGadgetClass	name	G_ASSERT 'RObj': the model's bounding box	pass
+0x409E3A	0x6A8A40	Delete_Texture@SlotDataRenderClass	const	0x6A8A40: esi = this only read (+0x0C, +0x10, +0x18, +0x1C)	pass
+0x409E3A	0x6A8A40	Delete_Texture@SlotDataRenderClass	access	private: InventoryRenderClass::Unknown_68EB10 (0x68F293), a derived class, calls it; no friend	refuted
+0x409E3A	0x6A8A40	Delete_Texture@SlotDataRenderClass	calling convention	retail E / ours E (our object exact at 0x6A8A40: the callers' cleanup is the one the bytes give)	pass
+0x409E3A	0x6A8A40	Delete_Texture@SlotDataRenderClass	name	releases the texture from the model	pass
+0x410744	0x6A89D0	Set_Texture@SlotDataRenderClass	access	protected: no caller in client.exe or our source	pass
+0x410744	0x6A89D0	Set_Texture@SlotDataRenderClass	calling convention	retail E / ours E (our object exact at 0x6A89D0: the callers' cleanup is the one the bytes give)	pass
+0x410744	0x6A89D0	Set_Texture@SlotDataRenderClass	name	sets the texture on the model	pass
+0x412189	0x6A8B60	Add_To_Scene@SlotDataRenderClass	calling convention	retail E / ours E (our object exact at 0x6A8B60: the callers' cleanup is the one the bytes give)	pass
+0x412189	0x6A8B60	Add_To_Scene@SlotDataRenderClass	name	AddedToScene	pass
+0x4140AB	0x6A8CC0	Set_Position@SlotDataRenderClass	calling convention	retail E / ours E (our object exact at 0x6A8CC0: the callers' cleanup is the one the bytes give)	pass
+0x4140AB	0x6A8CC0	Set_Position@SlotDataRenderClass	name	the container's position	pass
+0x402509	0x786B60	Set_Pickable@AvatarClass	calling convention	retail E / ours E (our object exact at 0x786B60: the callers' cleanup is the one the bytes give)	pass
+0x402509	0x786B60	Set_Pickable@AvatarClass	name	flag 1 of the avatar	pass
+0x40524F	0x784EA0	Is_Tutorial_Done@AvatarClass	calling convention	retail E / ours E (our object exact at 0x784EA0: the callers' cleanup is the one the bytes give)	pass
+0x40524F	0x784EA0	Is_Tutorial_Done@AvatarClass	name	TutorialManagerClass::Was_Just_Finished of the name	pass
+0x40D314	0x7861B0	Play_Sound@AvatarClass	access	protected: callers AvatarClass 0x783B50, 0x7860C0	pass
+0x40D314	0x7861B0	Play_Sound@AvatarClass	calling convention	retail E / ours E (our object exact at 0x7861B0: the callers' cleanup is the one the bytes give)	pass
+0x40D314	0x7861B0	Play_Sound@AvatarClass	name	the speech sound into +0x2E8	pass
+0x40F61E	0x781680	Init_NLP@AvatarClass	calling convention	retail E / ours E (our object exact at 0x781680: the callers' cleanup is the one the bytes give)	pass
+0x40F61E	0x781680	Init_NLP@AvatarClass	name	a new PlayerNLP (FAIL_IF 'PlayerNLP != 0')	pass
+0x4111E9	0x7812A0	Copy_Mesh@AvatarClass	access	protected: callers AvatarClass 0x780AF0, 0x780F30	pass
+0x4111E9	0x7812A0	Copy_Mesh@AvatarClass	calling convention	retail E / ours E (our object exact at 0x7812A0: the callers' cleanup is the one the bytes give)	pass
+0x4111E9	0x7812A0	Copy_Mesh@AvatarClass	name	the source mesh's vertices into the copy	pass
+0x4144D4	0x784B80	Init_Animation@AvatarClass	access	protected: callers MessageChatstreamPacketClass::Process_Packet 0x736F10, ClientChatEventPacketClass::Process_Packet 0x73B150	refuted
+0x4144D4	0x784B80	Init_Animation@AvatarClass	calling convention	retail E / ours E (our object exact at 0x784B80: the callers' cleanup is the one the bytes give)	pass
+0x4144D4	0x784B80	Init_Animation@AvatarClass	name	a chat stream's bytes into +0xE8, then 0x784700	pass
+0x416AD1	0x7854B0	Head_Tilt@AvatarClass	const	0x7854B0: esi = this (0x7854B4), fst / fstp [esi+0x260] at 0x7854CF, mov [esi+0x270] at 0x785533 and more	refuted
+0x416AD1	0x7854B0	Head_Tilt@AvatarClass	calling convention	retail E / ours E (our object exact at 0x7854B0: the callers' cleanup is the one the bytes give)	pass
+0x416AD1	0x7854B0	Head_Tilt@AvatarClass	name	the head's random look about (K_Head)	pass

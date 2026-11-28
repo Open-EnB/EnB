@@ -258,7 +258,7 @@ void UIPdaEquipClass::Unknown_58()
 void UIPdaEquipClass::Unknown_5C()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	if (Active) { ShipPip->Unknown_7BB110(); UIInvClass::Unknown_5C(); }
+	if (Active) { ShipPip->Hide(); UIInvClass::Unknown_5C(); }
 }
 
 

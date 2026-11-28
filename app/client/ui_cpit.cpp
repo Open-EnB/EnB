@@ -1069,7 +1069,7 @@ void CockpitInterface::Unknown_60()
 	if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_750B60()) {
 		if (!Unknown13D) {
 			LoadingViewClass *loading = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->LoadingView;
-			if (loading && loading->Unknown68) loading->Unknown_692330();
+			if (loading && loading->Unknown68) loading->Stop_Loading();
 			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745E40(0, false);
 			Unknown144 = 0;

@@ -4398,8 +4398,8 @@
  },
  {
   "address": "0x763FF0",
-  "symbol": "?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
+  "symbol": "?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); renamed ?Shutdown@RSLRegistryClass@@QAEXXZ (R6 2026-11-28)",
   "replaces": "?Unknown_763FF0@Unknown763E00Class@@QAEXXZ"
  },
  {
@@ -9816,5 +9816,271 @@
   "evidence": "Has_DesiredY -> Has_Desired_Y (thunk order, probable); SY1 2026-11-28, symbols_named replaces row for the source rename",
   "replaces": "?Has_DesiredY@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
   "kind": "function"
+ },
+ {
+  "address": "0x685DD0",
+  "symbol": "?Hide@FontSysCursor@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41344E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_685DD0@FontSysCursor@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x41344E",
+  "symbol": "j_?Hide@FontSysCursor@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41344E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_685DD0@FontSysCursor@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5AA0",
+  "symbol": "?Rotate@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41146E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5AA0@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41146E",
+  "symbol": "j_?Rotate@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41146E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5AA0@GalaxyMapFocalPoint@@QAEXABVVector2@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6E1940",
+  "symbol": "?Change_Current_Position@LocalInterfaceSort@@IAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415D52, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6E1940@LocalInterfaceSort@@QAEX_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x415D52",
+  "symbol": "j_?Change_Current_Position@LocalInterfaceSort@@IAEX_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x415D52, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6E1940@LocalInterfaceSort@@QAEX_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7B7EF0",
+  "symbol": "?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4036C0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7B7EF0@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4036C0",
+  "symbol": "j_?Build_Path@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4036C0, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7B7EF0@NavigationListBuilder@@QAE_NMPAVClientObjectClass@@0@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7BB110",
+  "symbol": "?Hide@PIPSceneClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403B1B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7BB110@PIPSceneClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x403B1B",
+  "symbol": "j_?Hide@PIPSceneClass@@QAE_NXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x403B1B, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7BB110@PIPSceneClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x560FA0",
+  "symbol": "?Remove_Buff@BuffInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D9EA, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_560FA0@BuffInterface@@QAEXH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D9EA",
+  "symbol": "j_?Remove_Buff@BuffInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D9EA, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_560FA0@BuffInterface@@QAEXH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5C5AC0",
+  "symbol": "?Render_Time@MissionInterface@@ABEXI_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x404633, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5C5AC0@MissionInterface@@QAEXI_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x404633",
+  "symbol": "j_?Render_Time@MissionInterface@@ABEXI_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x404633, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5C5AC0@MissionInterface@@QAEXI_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7C8DB0",
+  "symbol": "?Get_Starmap_PIP@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D3C8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7C8DB0@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40D3C8",
+  "symbol": "j_?Get_Starmap_PIP@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40D3C8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7C8DB0@StarmapInterface@@QAEPAVStarmapPIPClass@@_N@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x64C7B0",
+  "symbol": "?Set_NPC_Name@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4168C4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_64C7B0@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4168C4",
+  "symbol": "j_?Set_NPC_Name@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4168C4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_64C7B0@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x763FF0",
+  "symbol": "?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4125A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4125A8",
+  "symbol": "j_?Shutdown@RSLRegistryClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4125A8, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_763FF0@RSLRegistryClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x67E180",
+  "symbol": "?Change_Scene@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41592E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_67E180@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x41592E",
+  "symbol": "j_?Change_Scene@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x41592E, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_67E180@ChatWindowClass@@QAEXABV?$RefCountPtr@VSceneClass@@@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x692330",
+  "symbol": "?Stop_Loading@LoadingViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402A1D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_692330@LoadingViewClass@@QAEXXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402A1D",
+  "symbol": "j_?Stop_Loading@LoadingViewClass@@QAEXXZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x402A1D, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_692330@LoadingViewClass@@QAEXXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x567930",
+  "symbol": "?Set_Default_Channel@ChatPanelInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4117CF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_567930@ChatPanelInterface@@QAEXH@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4117CF",
+  "symbol": "j_?Set_Default_Channel@ChatPanelInterface@@AAEXH@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4117CF, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_567930@ChatPanelInterface@@QAEXH@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5BA270",
+  "symbol": "?Play_Sound@UIMeshClass@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40DD00, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5BA270@UIMeshClass@@QAEXPBD@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40DD00",
+  "symbol": "j_?Play_Sound@UIMeshClass@@QAEXPBD@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40DD00, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5BA270@UIMeshClass@@QAEXPBD@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x5B8B20",
+  "symbol": "?Get_Object@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4133D1, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_5B8B20@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4133D1",
+  "symbol": "j_?Get_Object@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4133D1, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_5B8B20@UIMeshClass@@QAEPAVRenderObjClass@@XZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A50A0",
+  "symbol": "?Add_Sector@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x406541, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A50A0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x406541",
+  "symbol": "j_?Add_Sector@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x406541, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A50A0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A4FC0",
+  "symbol": "?Add_System@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40BA91, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A4FC0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40BA91",
+  "symbol": "j_?Add_System@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40BA91, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A4FC0@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5180",
+  "symbol": "?Add_Gate@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40C5BD, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5180@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C5BD",
+  "symbol": "j_?Add_Gate@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x40C5BD, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5180@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x7A5260",
+  "symbol": "?Remove_Data@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4150B4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_7A5260@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "function"
+ },
+ {
+  "address": "0x4150B4",
+  "symbol": "j_?Remove_Data@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "evidence": "thunk order probable (n2m1 single, slot 0x4150B4, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_7A5260@GalaxyMapClient@@QAEXAAVLinearBuffer@@@Z",
+  "kind": "thunk"
  }
 ]

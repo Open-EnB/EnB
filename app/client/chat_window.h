@@ -64,7 +64,7 @@ public:
 	virtual bool Unknown_14(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings
 
 	void Unknown_67E670();  // 0x67E670  // NAME 1: neutral (D10)
-	void Unknown_67E180(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 1 [Unknown_67E180]: neutral (D10)
+	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_67F7F0(unsigned int max_lines);  // 0x67F7F0  // NAME 1 [max_lines]: neutral (D10)
 	void Unknown_67FC60();  // 0x67FC60 (FAIL_IF l.413, l.421)  // NAME 1: neutral (D10)
 	void Unknown_67FFD0();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 1: neutral (D10)

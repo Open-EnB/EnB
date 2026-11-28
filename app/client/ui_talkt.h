@@ -34,7 +34,7 @@ public:
 	bool Unknown_64EEA0();						// 0x64EEA0: the trade window is the active one
 	void Unknown_64EED0();						// 0x64EED0 (0x742530)
 	void Unknown_64D230(int action);			// 0x64D230 (TALK_TREE_ACTION 86)  // NAME 3 [action]: the FAIL_IF's
-	void Unknown_64C7B0(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 1 [name]: what 0x64F630 passes
+	void Set_NPC_Name(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 1 [name]: what 0x64F630 passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_64D360(char *text);			// 0x64D360: a line's text up to its '/' markers  // NAME 1 [text]: what it edits
 	void Unknown_64D100();						// 0x64D100: PlayerText, the answers and the full answer's window cleared
 	void Unknown_64DB20(bool restart);			// 0x64DB20: the next page of NPC lines  // NAME 1 [restart]: what it does

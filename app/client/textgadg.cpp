@@ -375,7 +375,7 @@ UnknownTextGadgetClass::~UnknownTextGadgetClass()
 void UnknownTextGadgetClass::Unknown_74(bool on)
 {
 	if (!on) {
-		Cursor->Unknown_685DD0();
+		Cursor->Hide();
 	}
 	TextGadgetClass::Unknown_74(on);
 }
@@ -454,7 +454,7 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 		}
 	} else {
 		Text->Unknown_6CE910(false);
-		Cursor->Unknown_685DD0();
+		Cursor->Hide();
 	}
 }
 

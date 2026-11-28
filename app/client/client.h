@@ -127,7 +127,7 @@ public:
 	RSLRegistryClass();								// 0x763E00
 	void Unknown_763E70(const char *ini);				// 0x763E70: SpaceClientClass::Init passes 'rs.ini'
 	void *Unknown_764030(int rslid); class RenderStateListClass *Unknown_764060(const char *name);	// 0x764060: the render state list of that name (ui_mesh.cpp's 0x5B8330 asserts 'list')  // NAME 1 [name]: neutral; 0x764030 (co.cpp's model loader: the render state list of a base asset's RSLID)  // NAME 2 [rslid]: the INI key it is read from
-	void Unknown_763FF0();								// 0x763FF0 (SpaceClientClass::Shutdown, before the delete)
+	void Shutdown();								// 0x763FF0 (SpaceClientClass::Shutdown, before the delete)  // NAME 5: thunk order probable, binary.md 5.11
 	~RSLRegistryClass();								// 0x763E30
 
 	char Unknown00[0x10];

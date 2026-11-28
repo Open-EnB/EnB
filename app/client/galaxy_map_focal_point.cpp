@@ -102,7 +102,7 @@ void GalaxyMapFocalPoint::Unknown_7A5980(const Vector2 &arg, const Vector2 &min,
 	Transform[2][3] = 0.0f;
 }
 
-void GalaxyMapFocalPoint::Unknown_7A5AA0(const Vector2 &arg)
+void GalaxyMapFocalPoint::Rotate(const Vector2 &arg)
 {
 	float a = arg.X * 50.0f;
 	Transform.In_Place_Pre_Rotate_Z(DEG_TO_RADF(a));

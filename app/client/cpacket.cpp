@@ -133,7 +133,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	sclient->Unknown1138 = PlayerID;
 	sclient->Unknown_745160();
-	sclient->LoadingView->Unknown_692330();
+	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());
 	sclient->Send_Packet(&StartAckPacketClass(PlayerID));
 	return(true);
@@ -281,10 +281,10 @@ class GalaxyMapClient  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);	// 0x7A4C50 (type 4)  // NAME 1 [sclient, buffer]: what the handler passes
-	void Unknown_7A4FC0(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A50A0(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A5180(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 1 [buffer]: the packet's data
-	void Unknown_7A5260(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 1 [buffer]: the packet's data
+	void Add_System(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Add_Sector(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Add_Gate(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
+	void Remove_Data(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_7A52F0(LinearBuffer &buffer);	// 0x7A52F0 (type 3)  // NAME 1 [buffer]: the packet's data
 };
 
@@ -2359,22 +2359,22 @@ bool GalaxyMapPacketClass::Process_Packet(void *instance)
 	LinearBuffer buffer(Data, Size, 0x400, false);
 	switch (Type) {
 		case 2:
-			map->Unknown_7A5260(buffer);
+			map->Remove_Data(buffer);
 			break;
 		case 4:
 			map->Unknown_7A4C50(sclient, buffer);
 			break;
 		case 5:
-			map->Unknown_7A4FC0(buffer);
+			map->Add_System(buffer);
 			break;
 		case 6:
 		case 7:
 		case 8:
 		case 11:
-			map->Unknown_7A50A0(buffer);
+			map->Add_Sector(buffer);
 			break;
 		case 9:
-			map->Unknown_7A5180(buffer);
+			map->Add_Gate(buffer);
 			break;
 		case 3:
 			map->Unknown_7A52F0(buffer);

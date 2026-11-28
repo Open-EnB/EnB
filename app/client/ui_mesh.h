@@ -32,7 +32,7 @@ public:
 
 	void Unknown_5B8850(const char *name, int count);	// 0x5B8850: the model of that name with count channels (ui_ship_cust.cpp's 0x61BD80: the page's style name, 1)  // NAME 1 [name, count]: neutral
 	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 3: the assert's
-	RenderObjClass *Unknown_5B8B20();					// 0x5B8B20: the model with a reference added (Add_Camera)
+	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5: thunk order probable, binary.md 5.11
 	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 2: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239); NAME 1 [name]: neutral
 	void Unknown_5B8C10(RenderObjClass *robj, float r, float g, float b);	// 0x5B8C10: every vertex material's emissive  // NAME 1 [robj, r, g, b]: neutral
 	void Unknown_5B8CB0(RenderObjClass *robj);			// 0x5B8CB0: the same, 0.35 grey
@@ -64,7 +64,7 @@ public:
 	void Unknown_5B9FB0(const char *name, bool hide);	// 0x5B9FB0: a sub-object hidden or shown  // NAME 1 [name, hide]: neutral
 	bool Unknown_5BA030(const char *name);				// 0x5BA030: a sub-object hidden (true when missing)  // NAME 1 [name]: neutral
 	void Unknown_5BA0B0(int slot, const char *name);	// 0x5BA0B0  // NAME 1 [slot, name]: neutral
-	void Unknown_5BA270(const char *name);				// 0x5BA270: a 2-D sound  // NAME 1 [name]: neutral
+	void Play_Sound(const char *name);				// 0x5BA270: a 2-D sound  // NAME 1 [name]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_5BA2A0(int slot);						// 0x5BA2A0: the channel idle  // NAME 1 [slot]: neutral
 	bool Unknown_5BA320(int index, bool reverse);		// 0x5BA320: the combo's animation at an end  // NAME 1 [index, reverse]: neutral
 	int Unknown_5BA3B0(int slot);						// 0x5BA3B0: the id playing on a channel (-1: none)  // NAME 1 [slot]: neutral

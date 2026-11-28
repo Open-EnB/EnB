@@ -387,7 +387,7 @@ void RadarSystemClass::Unknown_7BD6E0(ClientObjectClass *target)
 				if (!WarpPath->Unknown_7B7C80(Client->Get_Avatar(), Target)) {
 					SoundLibrary::Play_2D_Sound("starmap_path_statement_1.wav", 2);
 				}
-			} else if (!WarpPath->Unknown_7B7EF0(ScanRange, Client->Get_Avatar(), Target)) {
+			} else if (!WarpPath->Build_Path(ScanRange, Client->Get_Avatar(), Target)) {
 				SoundLibrary::Play_2D_Sound("starmap_path_statement_1.wav", 2);
 			}
 		}
@@ -463,7 +463,7 @@ bool RadarSystemClass::Unknown_7BD980()
 
 		G_ASSERT(targeting);
 	}
-	TargetPath->Unknown_7B7EF0(ScanRange, Client->Get_Avatar(), Target);
+	TargetPath->Build_Path(ScanRange, Client->Get_Avatar(), Target);
 	*WarpPath = *TargetPath;
 	return(true);
 }
