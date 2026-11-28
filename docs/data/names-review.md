@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4970 |
-| 1 | neutral placeholder | 24386 |
+| 1 | neutral placeholder | 24389 |
 
 ## For review (score 3 and below)
 
@@ -9702,6 +9702,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B08CBC` | `app/client/textgadg.cpp:350` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CB0` | `app/client/textgadg.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_6AAD10` | `app/client/textgadg.cpp:391` | untagged neutral name (D10) |
+| 1 | `box` | `app/client/textgadg.cpp:414` | neutral (D10) |
 | 1 | `Unknown_6AB190` | `app/client/textgadg.cpp:414` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CB8` | `app/client/textgadg.cpp:416` | untagged neutral name (D10) |
 | 1 | `Unknown_6D88F0` | `app/client/textgadg.cpp:435` | untagged neutral name (D10) |
@@ -11009,6 +11010,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Find_Aux` | `app/client/ui_buff.cpp:188` | untagged neutral name (D10) |
 | 1 | `Unknown_5615C0, info, buff` | `app/client/ui_buff.cpp:191` | neutral (D10) |
 | 1 | `Unknown_5615C0` | `app/client/ui_buff.cpp:191` | untagged neutral name (D10) |
+| 1 | `removal_time` | `app/client/ui_buff.cpp:195` | neutral (D10) |
+| 1 | `element_info` | `app/client/ui_buff.cpp:207` | neutral (D10) |
 | 1 | `Type_Of` | `app/client/ui_buff.cpp:216` | neutral (D10) |
 | 1 | `Unknown_666470` | `app/client/ui_buff.cpp:250` | untagged neutral name (D10) |
 | 1 | `Unknown84` | `app/client/ui_buff.cpp:252` | untagged neutral name (D10) |

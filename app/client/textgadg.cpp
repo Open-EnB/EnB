@@ -386,8 +386,8 @@ void UnknownTextGadgetClass::Unknown_74(bool on)
 
 
 
-// NOT EXACT: registers and stack (0.58; 0x128 bytes of locals in the client, 0x12C here): the client keeps the text
-// in ebx and &Text in ebp (recomputed after the width loop), here &Text in ebx and the text spilled
+// NOT EXACT: registers only, 2 rows: the first two flag tests are test ecx, eax in the client (flags first), test
+// eax, ecx here; the third matches (the box as a reference: Get_Bounding_Box called before any argument is pushed)
 void UnknownTextGadgetClass::Unknown_6AAD10()
 {
 	bool changed = Changed;
@@ -411,7 +411,7 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 		Unknown_6AA340(print, max + 1, &cursorpos, &insert, NULL, Unknown5C);
 		char *string = print;
 		if (Model) {
-			string = Unknown_6AB190(print, Model->Get_Bounding_Box().Extent.X * Unknown58 * 2.0f, font, cursorpos);
+			const AABoxClass &box = Model->Get_Bounding_Box(); string = Unknown_6AB190(print, box.Extent.X * Unknown58 * 2.0f, font, cursorpos);	// NAME 1 [box]: neutral (D10)
 		}
 		if (Flags & Unknown_B08CB8) {
 			if (Active) {
