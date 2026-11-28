@@ -328,7 +328,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	Get_Character_View()->Unknown_67AB20(3, "comp00a");
 	CharacterView->Unknown_67C440(0, 1);
 	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
-	CharacterView->Unknown_67A6C0();
+	CharacterView->Create_Narrator();
 	CharacterView->Unknown_67B4F0(0);
 	Unknown_BE67BC->Load("fa_fe01a.ini");
 	Unknown_BE67C4->Add(model);

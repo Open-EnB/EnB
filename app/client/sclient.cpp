@@ -446,7 +446,7 @@ void SpaceClientClass::Init()
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
 	Unknown129C->Unknown_54();
 	Unknown129C->Unknown_7C(MainView, 0);
-	Unknown_74C9D0(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// dead reads (D272): the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B
+	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// dead reads (D272): the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B
 
 
 
@@ -514,7 +514,7 @@ void SpaceClientClass::Unload_INIs()
 void SpaceClientClass::Shutdown()
 {
 	Unknown129C = NULL;
-	Unknown_74C9D0(NULL);
+	Set_Current_Talk_Tree(NULL);
 	// (0x74C9D0 inlined: the talk tree back to the space one)
 
 	Unknown_742530(0);
@@ -4335,7 +4335,7 @@ int *SpaceClientClass::Unknown_74C960(unsigned id)
 }
 
 // 0x74C9D0
-void SpaceClientClass::Unknown_74C9D0(const RefCountPtr<TalkTreeInterface> &tree)
+void SpaceClientClass::Set_Current_Talk_Tree(const RefCountPtr<TalkTreeInterface> &tree)
 {
 	if (!(tree == Unknown1298)) {
 		if (tree) {
@@ -4528,7 +4528,7 @@ bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
 	if (Unknown_70BAC0(this, co)) {
 		return(false);
 	}
-	return(Unknown_74D870() && co->Unknown_6F5ED0());
+	return(Is_In_PVP() && co->Unknown_6F5ED0());
 }
 
 
@@ -4539,9 +4539,9 @@ bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
 
 
 // 0x74D870
-bool SpaceClientClass::Unknown_74D870()
+bool SpaceClientClass::Is_In_PVP() const
 {
-	ClientObjectClass *co = Get_Avatar();
+	ClientObjectClass *co = const_cast<SpaceClientClass *>(this)->Get_Avatar();
 	FAIL_IF(!co) return(false);
 	return(co->Unknown_6F5ED0());
 }

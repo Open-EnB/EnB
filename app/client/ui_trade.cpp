@@ -186,7 +186,7 @@ void UITradeClass::Unknown_54()
 
 
 
-		StandardBttnTexture = Create_Peek(Unknown108[0]->Unknown_66C4A0());
+		StandardBttnTexture = Create_Peek(Unknown108[0]->Peek_Texture());
 		G_ASSERT(StandardBttnTexture);
 
 

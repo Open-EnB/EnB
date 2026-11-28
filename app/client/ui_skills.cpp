@@ -191,7 +191,7 @@ void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 	if (gadget->Unknown_670910() == -1) return;
 	SkillRenderClass *skill_render = Unknown_6A7380(gadget);
 	FAIL_IF(!skill_render) return;
-	SkillDataClass *data = skill_render->Unknown_6A7310();
+	SkillDataClass *data = skill_render->Peek_Skill_Data();
 	FAIL_IF(!data) return;
 	SkillAbilityDataPeekClass abilities = data->Abilities;
 	int ability = skill_render->Unknown34;

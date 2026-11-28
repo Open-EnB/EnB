@@ -52,13 +52,13 @@ public:
 	virtual const char *Unknown_4C();										// +0x4C 0x6A8980 (the empty slot's texture)
 
 	int Get_Slot() { return(Unknown20); }									// (0x6A6EA0's register)  // NAME 2: the accessor of Unknown20, the slot
-	void Unknown_6A89D0(TextureClass *texture);								// 0x6A89D0  // NAME 1 [texture]: neutral
+	protected: void Set_Texture(TextureClass *texture); public:								// 0x6A89D0  // NAME 1 [texture]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6A8A40(TextureClass *texture);								// 0x6A8A40 (Unknown10's)  // NAME 1 [texture]: neutral
 	void Unknown_6A8AB0(bool on);											// 0x6A8AB0 (Mask on or off the container; inv_render.cpp's)  // NAME 1 [on]: neutral
 	int Unknown_6A8B30();													// 0x6A8B30 (the sort level, or 8)
-	void Unknown_6A8B60(SceneClass *scene);									// 0x6A8B60 (AddedToScene)  // NAME 3 [scene]: its FAIL_IF
+	void Add_To_Scene(SceneClass *scene);									// 0x6A8B60 (AddedToScene)  // NAME 3 [scene]: its FAIL_IF  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6A8C40();													// 0x6A8C40 (off the scene)
-	void Unknown_6A8CC0(const Vector3 &position);							// 0x6A8CC0 (the container's position)  // NAME 2 [position]: RenderObjClass::Set_Position
+	void Set_Position(const Vector3 &position);							// 0x6A8CC0 (the container's position)  // NAME 2 [position]: RenderObjClass::Set_Position  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6A8D00(SlotDataRenderClass *icon);							// 0x6A8D00 (IsSubIcon on)  // NAME 3 [icon]: its FAIL_IF
 	void Unknown_6A8DF0(SlotDataRenderClass *icon);							// 0x6A8DF0 (IsSubIcon off)  // NAME 3 [icon]: its FAIL_IF
 	void Unknown_6A8EC0();													// 0x6A8EC0 (Unknown10 off the scene)

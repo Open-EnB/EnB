@@ -813,7 +813,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			KernelEventClass event;
 			mouse->Unknown28++;
 			ProxyButtons[index]->Save_Sticky(false);
-			Matrix3D pos = shortcut->Unknown_66C6C0();
+			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = true;
@@ -830,7 +830,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			KernelEventClass event(0, 0x1000);
 			ProxyButtons[index]->Save_Sticky(true);
 			if (shortcut) {
-				Matrix3D pos = shortcut->Unknown_66C6C0();
+				Matrix3D pos = shortcut->Get_Transform();
 				shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 4) | 0x1000));
 			}
 			sclient->Unknown_743380(&event);

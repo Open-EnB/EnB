@@ -579,7 +579,7 @@ void CharacterViewClass::Unknown_67A670()
 
 
 // 0x67A6C0
-void CharacterViewClass::Unknown_67A6C0()
+void CharacterViewClass::Create_Narrator()
 {
 	if (NarratorRObj == NULL && ViewRObjs[4] != NULL) {
 		AvatarDescriptionClass *desc = new AvatarDescriptionClass(1, (const char *)NULL);

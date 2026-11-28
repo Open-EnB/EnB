@@ -226,7 +226,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 	if (Type == 2) {
 		robj->Set_LOD_Bias(0.1f);
 	}
-	obj->Unknown_6F33F0(robj, BaseAsset, Scale);
+	obj->Set_Render_Object(robj, BaseAsset, Scale);
 	obj->Unknown_04(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
@@ -234,7 +234,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 		nebula->Unknown_10(GameID);
 		sclient->Add_Unknown86C(nebula);
 		RenderObjClass *null_obj = new Null3DObjClass("NULL");
-		obj->Unknown_6F33F0(null_obj, -1, 1.0f);
+		obj->Set_Render_Object(null_obj, -1, 1.0f);
 		null_obj->Release_Ref();
 	}
 	robj->Release_Ref();
@@ -836,7 +836,7 @@ bool DecalPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80E8C0(model, Decals, sclient->Unknown1334);
 			model->Release_Ref();
@@ -853,7 +853,7 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		Unknown_Set_Colorization(object, Regions);
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80EFF0(model, Regions, sclient->EnvironmentMapManager);
 			model->Release_Ref();
@@ -1063,7 +1063,7 @@ bool NameDecalPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		object->Set_Decal_Name(Name);
-		RenderObjClass *model = object->Unknown_6F3BC0();
+		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80FF20(model, Name, &ColorRGB.X);
 			model->Release_Ref();
@@ -1247,7 +1247,7 @@ bool ChangeBaseAssetPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, &HSVShift.X);
-		object->Unknown_6F33F0(robj, BaseAsset, Scale);
+		object->Set_Render_Object(robj, BaseAsset, Scale);
 		robj->Release_Ref();
 		if (object->Unknown_6F5A40() && sclient->Unknown_744B60()) {
 			sclient->Unknown_74D950();

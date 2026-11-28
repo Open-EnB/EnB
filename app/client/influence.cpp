@@ -107,7 +107,7 @@ void UnknownObjectInfluenceClass::Set_Sub_Object_Name(const char *name)
 void UnknownObjectInfluenceClass::Update_Sphere()
 {
 	if (Object) {
-		RenderObjClass *model = Object->Unknown_6F3BC0();
+		RenderObjClass *model = Object->Get_Render_Object();
 		if (SubObjectName) {
 			RenderObjClass *sub = model->Get_Sub_Object_By_Name(SubObjectName);
 			if (sub) {

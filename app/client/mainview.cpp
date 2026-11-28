@@ -224,7 +224,7 @@ void MainViewClass::Unknown_04()
 	Unknown_514480();
 	GraphicsChanged = true;
 	DefaultChanged = true;
-	Unknown_5146D0();
+	Update_Settings();
 }
 
 // 0x50C2F0: Shutdown (slot +0x10), Init's counterpart: the lights off the +0x120 scene, the dazzle handler and layer, the
@@ -532,7 +532,7 @@ void MainViewClass::Unknown_50D310(float znear, float zfar)
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-void MainViewClass::Unknown_50D430(float znear, float zfar)
+void MainViewClass::Render_Dazzles(float znear, float zfar)
 {
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
@@ -638,7 +638,7 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	Unknown_50CE00(near2, far2);
 	Unknown_50D060();
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
@@ -678,7 +678,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 		Unknown_50CE00(near2, far2);
 	}
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
@@ -728,7 +728,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		}
 	}
 	Unknown_50D310(znear, zfar);
-	Unknown_50D430(near2, far2);
+	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
@@ -2322,13 +2322,13 @@ void MainViewClass::Unknown_5146A0()
 	Unknown_514480();
 	GraphicsChanged = true;
 	DefaultChanged = true;
-	Unknown_5146D0();
+	Update_Settings();
 }
 
 // 0x5146D0
 // 0x5146D0: with 'Graphics_Default' the client's own options and a gamma of 1.2, else the Graphics_* sliders (percent)
 // scaled to the budgets; each clamped, then WW3D's gamma and texture reduction when either changed
-void MainViewClass::Unknown_5146D0()
+void MainViewClass::Update_Settings()
 {
 	bool defaults = false;
 	bool sliders = false;

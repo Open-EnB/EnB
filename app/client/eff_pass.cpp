@@ -78,7 +78,7 @@ void PassEffectClass::Unknown_18()
 		Pass->Peek_Material()->Reset_Mappers();
 	}
 	if (SourceObject) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Unknown_6F3BC0());
+		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
 		if (robj) {
 
 
@@ -195,7 +195,7 @@ void PassEffectClass::Unknown_1C()
 	UnaryEffectClass::Unknown_1C();
 	FAIL_IF(!Camera) return;
 	if (Get_Flag(9) && SourceObject) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Unknown_6F3BC0());
+		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
 		if (robj) {
 			Unknown_6EECD0(robj, true);
 		}
@@ -271,7 +271,7 @@ void PassEffectClass::Unknown_1C()
 void PassEffectClass::Unknown_20()
 {
 	if (SourceObject) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Unknown_6F3BC0());
+		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
 		if (robj) {
 			Unknown_6EECD0(robj, false);
 			UnknownB007A4Class *rend_hook = (UnknownB007A4Class *)robj->Get_Render_Hook(); FAIL_IF(!rend_hook) return;
