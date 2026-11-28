@@ -449,7 +449,7 @@ void MainViewClass::Unknown_50CCF0(float *znear, float *zfar)
 	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(Camera->Get_Horizontal_FOV() * 0.5f);
 	*znear = (1.0f / WWMath::Sqrt(h * h + v * v + 1.0f)) * Orbitals->Unknown50;
-	*zfar = Orbitals->Get_Unknown54();
+	float far_value = Orbitals->Unknown54; *zfar = far_value;
 }
 
 void MainViewClass::Unknown_50CE00(float znear, float zfar)
@@ -611,7 +611,7 @@ WW3DErrorType MainViewClass::Render_Initializing()
 
 
 
-// NOT EXACT: similarity 0.84 (the inlined 0x50CCF0 stores zfar first in the client; scheduling); attempts.csv 0x50DB20
+// NOT EXACT: masked residue 3 (0x50CCF0's far copy through a float local gives the client's early integer mov; left: the inlined 0x50CCF0 keeps the reciprocal in st(1), as 0x50E090); attempts.csv 0x50DB20
 WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Gas_Giant_Mode");
@@ -644,12 +644,12 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: masked residue 64 (the Unknown10FA-set branch first gives the client's 0x50D1E0 / 0x50E6A0 inlining; left: the inlined 0x50CCF0 copies Unknown54 by an early integer mov, scheduling); attempts.csv 0x50E090
+// NOT EXACT: masked residue 3 (the Unknown10FA-set branch first gives the client's 0x50D1E0 / 0x50E6A0 inlining; Get_Client() for the two Unknown10FA reads and 0x50CCF0's far copy through a float local give the client's registers; left: the inlined 0x50CCF0 keeps the reciprocal in st(1) and loads Unknown50 where ours multiplies by memory); attempts.csv 0x50E090
 WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Space_Mode");
 	Update(Camera, false);
-	WW3DErrorType error = WW3D::Begin_Render(Client->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(Get_Client()->Unknown10FA, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -668,7 +668,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	float budget = (float)PolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Client->Unknown10FA) {
+	if (Get_Client()->Unknown10FA) {
 		Unknown_50D1E0();
 		Unknown_50CE00(near2, far2);
 		Unknown_50D060();
@@ -684,7 +684,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: functional from the pseudocode, masked residue 35 (the Unknown10FA-set branch first: VC6 spends the inline budget there as the client); attempts.csv 0x50E6E0
+// NOT EXACT: functional from the pseudocode, masked residue 3 (the Unknown10FA-set branch first: VC6 spends the inline budget there as the client; Get_Client() for the two Unknown10FA reads and 0x50CCF0's far copy through a float local; left: the inlined 0x50CCF0's reciprocal in st(1), as 0x50E090); attempts.csv 0x50E6E0
 WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Planet_Mode");
@@ -694,7 +694,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		under = Land->Has_Sea() && Land->Get_Sea_Level() > position.Z;
 		Update(Camera, under);
 	}
-	WW3DErrorType error = WW3D::Begin_Render(!Client->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(!Get_Client()->Unknown10FA, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -713,7 +713,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	float budget = (float)LandPolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Client->Unknown10FA) {
+	if (Get_Client()->Unknown10FA) {
 		if (!under) {
 			Unknown_50D060();
 			Unknown_50D1E0();
