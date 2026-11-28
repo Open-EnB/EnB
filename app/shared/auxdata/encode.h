@@ -120,7 +120,7 @@ class CompoundRecordClass : public RecordClass, public AutoPoolClass<CompoundRec
 public:
 	CompoundRecordClass(DeltaContainer *compound, bool whole) :
 		Compound(compound),
-		Updated(compound->Children.size()),
+		Updated(compound->Get_Size()),		// 0x4A9C30 calls this one size() out of line in its first record: one layer deeper than the other two
 		Defaulted(compound->Children.size()),
 		Cleared(compound->Children.size()),
 		Whole(whole)
@@ -132,12 +132,13 @@ public:
 
 	BitSet *Get_Bits(int list)  // NAME 2: describes what it does
 	{
+		BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register
 		switch (list) {
-			case 0: return &Updated;
-			case 1: return &Defaulted;
-			case 2: return &Cleared;
+			case 0: bits = &Updated; break;
+			case 1: bits = &Defaulted; break;
+			case 2: bits = &Cleared; break;
 		}
-		return 0;
+		return bits;
 	}
 
 	DeltaContainer *Compound;		// +0x04  // NAME 2: describes what it does

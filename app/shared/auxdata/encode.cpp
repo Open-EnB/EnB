@@ -557,9 +557,9 @@ LinearBuffer *RecordTableClass::Unknown_All(LinearBuffer *buf)
 
 
 
-// NOT EXACT: inline budget, the client calls the first record's first Children.size()
-// (0x4A58C0) out of line, ours inlines it; the rest (the walk's records inline) matches.
-// Tried: Get_Size() in the record's constructor, dead size() reads after the first record.
+// 0x4A9C30: the first record's first count through DeltaContainer::Get_Size() (encode.h) and two dead
+// Children.size() reads (D272) send that one size() (0x4A58C0) out of line as the client; the walk's
+// parent is loaded before its bit
 void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id
 {
 	for (DeltaListNodeClass *node = list->Head; node != 0; node = node->Next) {
@@ -579,14 +579,14 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 					record->Cleared.Set_All();
 					break;
 			}
-			Records[id] = record;
+			Records[id] = record; record->Compound->Children.size(); record->Compound->Children.size();
 		} else {
 			Records[id] = new LeafRecordClass(delta, kind == 0);
 		}
 
 		G_ASSERT(Records[id]);
-		int bit = delta->Unknown78;
-		for (DeltaClass *parent = delta->Parent; parent != 0; parent = parent->Parent) {
+		DeltaClass *parent = delta->Parent; int bit = delta->Unknown78;
+		for (; parent != 0; parent = parent->Parent) {
 			int parent_index = parent->Unknown7C;
 			CompoundRecordClass *record = (CompoundRecordClass *)Records[parent_index];
 			if (record == 0) {
