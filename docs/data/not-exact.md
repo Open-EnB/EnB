@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-402 entries in 208 files.
+401 entries in 207 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -184,7 +184,7 @@ edit the comments in the code, not this file.
 | `app/client/scriptedmovie.cpp:1340` | `ScriptedMovieViewClass::Unknown_803310` | marker | NOT EXACT: inline budget (0.63): the client inlines Shake_Camera and both Toggle_Engine_Trails too; ours calls them (0x7FFD30 is scriptedmovieline.cpp's, out of line as in the client) 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest |
 | `app/client/scriptedmovie.cpp:1918` | `ScriptedMovieViewClass::Attach_Light_To_Bone` | marker | NOT EXACT: after the loop the client knows parent is NULL (no second test before the G_ASSERT); forms: the slot and the mesh tested together, the mesh tested after the assignment (this one) |
 | `app/client/ship_pip.cpp:294` | `ShipPIPClass::Unknown_7C` | marker | NOT EXACT: ShipPIPClass, frame (sub esp 0xA0 against 0x74: the client keeps a Matrix3D temporary for +0x6C's Set(Vector3), the bone index in ebp) @0x80C640 |
-| `app/client/ship_pip.cpp:376` | `ShipPIPClass::Unknown_78` | marker | NOT EXACT: ShipPIPClass, frame (the trackball's Matrix3D inverse and Quaternion swap stack slots, 0x64 against 0x24) @0x80CE10 |
+| `app/client/ship_pip.cpp:376` | `ShipPIPClass::Unknown_78` | marker | NOT EXACT: ShipPIPClass, order (one mov ecx, edi two FPU rows late in the inlined Translate(-center); attempts.py show 0x80CE10) @0x80CE10 |
 | `app/client/ship_pip.cpp:457` | `ShipPIPClass::Unknown_2C` | marker | NOT EXACT: r15/zoom matched (res 116->31, raw 147->41); remaining: r17/r19 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
 | `app/client/ship_stats_display.cpp:149` | `ShipStatsDisplayClass::Unknown_6A34E0` | marker | NOT EXACT: functional from the pseudocode (D64); the arrow's texture pick takes eax / ecx the other way round 0x6A34E0 |
 | `app/client/shortcut_range_gauge.cpp:67` | `ShortcutRangeGaugeClass::Unknown_6A4020` | marker | NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows) 0x6A4020 |
@@ -276,7 +276,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_shipcust.cpp:1349` | `ShipCustomizeInterface::Unknown_624E50` | marker | NOT EXACT: functional (D64) @0x624E50 |
 | `app/client/ui_shipcust.cpp:1908` | `ShipCustomizeInterface::Unknown_627200` | marker | NOT EXACT: functional (D64) @0x627200 |
 | `app/client/ui_skills.cpp:187` | `UISkillsClass::Unknown_62D730` | marker | NOT EXACT: functional (D64), from the pseudocode |
-| `app/client/ui_slot_scut.cpp:90` | `SlotDataShortcutInterface::Update` | marker | NOT EXACT: one out-of-line begin() more than the client in the last set's destructor (attempts.py show 0x6309F0) @0x6309F0 |
 | `app/client/ui_starbase.cpp:678` | `StarbaseInterface::Unknown_54` | marker | NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the '%s_%dmd' animated models (PT3: client bytes read as source, ... |
 | `app/client/ui_starbase.cpp:1619` | `StarbaseInterface::Activate` | marker | NOT EXACT: 0x6366A0, functional (order: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it, a room local gives the client's edi / edx; left: the room's load before the door's (the client's in the else); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person te... |
 | `app/client/ui_starbase.cpp:1872` | `StarbaseInterface::Unknown_639630` | marker | NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB) 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act) |

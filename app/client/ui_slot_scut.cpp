@@ -87,7 +87,7 @@ void SlotDataShortcutInterface::Set_UI(const RefCountPtr<ShortcutInterface> &ui)
 // @0x6309D0
 void SlotDataShortcutInterface::Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data) { Update(slot_data); }
 
-// NOT EXACT: one out-of-line begin() more than the client in the last set's destructor (attempts.py show 0x6309F0)
+// (exact with three dead Slots.size() reads after Save_Current, D272; attempts.py show 0x6309F0)
 // @0x6309F0
 void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 {
@@ -192,7 +192,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 				int slot = *it2;
 				Create_Shortcut(slot, NULL);
 			}
-			Save_Current();
+			Save_Current(); Slots.size(); Slots.size(); Slots.size();	// (dead reads: the budget that inlines the last ~_Tree's begin() as the client)
 		}
 	}
 	Slots.swap(slots);
