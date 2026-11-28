@@ -4,6 +4,29 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-11-28 (13:00 PST, day; interactive session on a Mac, branch names/2026-11-28): open-bfme's naming techniques surveyed for new levers; class names from the strings the binary ties to a class (`tier1d.py`): 7 classes, 32 slots, 5,262 -> 5,294 on the order (confirmed 4,946 -> 4,973, probable 316 -> 321); client.exe has no registration tables; the other builds' strings name no class (`tier1s.py`); no reconstruction change
+
+- **The survey** (github.com/open-bfme: Open-BFME-1, Open-BFME-2, BFME2-Rebuild; read, nothing built or run). Their name sources: the exe's export table (~1,900 mangled names), a sibling exe built from the same tree without optimisation whose asserts carry `Class::method` and `__FILE__` (WorldBuilder; paired by unique strings, exports and Ghidra BSim, then in-object order and call-graph votes), string-to-function tables in `.data` (INI tokens, module factories, `initSubsystem("TheX", &global)`), assert conditions paired with member offsets, two models naming blind with agreement required, and the incremental-link thunk hash we use. Most of their names are marked inferred (9,133 of 9,263 rows in Open-BFME-2's `name_basis.csv`). Checked against client.exe:
+  - **Registration tables: none.** `.data` / `.rdata` hold 14 places where a string pointer is within two dwords of a pointer to a known function: 11 CRT / D3DX, 3 app (`tractor`, `Account`, `startup.arg`). No string is pushed beside a function address for any open class. E&B is not INI-driven.
+  - **Exports:** client.exe has no export directory. **RTTI:** neither other build (§5.13) has a class name retail lacks.
+  - **Strings tied to a class: the gain.** The dictionary search (classsearch2.py) tries 1.86M names on every class, so a class with few open slots never beats chance. `tools/re/thunknames/tier1d.py` proposes a literal only for the classes the binary ties it to (a string of the class's own functions; of a function that calls it; pushed at most 24 bytes before a call of it), as camel joins of the string's words x suffixes, tens to a few thousand candidates per class, scored by `tier2_eval.py --props` with the salted null:
+
+    | our class | retail | slots | chance | string |
+    |---|---|---|---|---|
+    | Packet_006CClass | NotePacketClass | 7 of 9 | 9e-18 | `Note:` |
+    | Packet_00ADClass | GroupServerLoginPacketClass | 6 of 8 | 2e-15 | the name |
+    | Packet_0068Class | RequestGadgetPacketClass | 6 of 9 | 1e-14 | `Request Gadget Control` |
+    | Packet_7532Class | GameEditorPositionalUpdatePacketClass | 5 of 8 | 1e-11 | `GameEditorPositionalUpdate` |
+    | DeltaKnownFormulaClass | KnownFormulaData | 4 of 4 | 4e-09 | `KnownFormula` (a caller's) |
+    | Unknown458C10Class | RenderStateEffectPassClass | 3 of 5 | 4e-06 | a caller's string; `weak` (3 of 12 slots) |
+    | RadarSystemClass | RadarSystem | 2 of 2 | 4e-05 | `radar_system.cpp`; `weak` |
+
+    Steps `t1d` (30 hits) and `t1s` (2) in `docs/data/thunk-name-hits.tsv`; class-renames.tsv: 5 new `keep`, 2 `weak`. None came from an assert condition: ours name locals and members (`rec->Action`), not types. Word subsets of the packet titles and the full suffix list found nothing more; six open packet classes keep description strings that miss (`Request Rescue`, `GameEditorRequestKeyValues`, `Logoff Confirmation`, `ShipName_Validate`, `Manufacture Set SlotID`, `GameEditorCancelKeyValues`).
+  - **The other builds' strings: nothing** (`tier1s.py`, binary.md §5.13's new paragraph): the 2002 client's 288 and the Creator's 1,069 strings retail lacks, tied through the pairing, name no class. Their pairing recipe (order alignment, call-graph votes) was not built: with no names on the sibling side more pairs buy nothing. A second thunk order was already measured in §5.13.
+- **Not applied:** `PlayerNLPClass` -> `NLP` (2 of 2, 8e-5 in the first pass, 1e-3 with the full suffixes; seven scoring passes were run, so a pass at 1e-4 is borderline).
+- **Calls (D246):** c1: a tied-literal class is accepted at the salted null's threshold of its own pass (as the model rounds); the passes' count is stated beside any hit within 10x of the threshold. c2: the sibling inputs were read from the workstation's share and copied to this Mac's `.work/eadata/` and `.work/csc/` (untracked).
+- **Next:** builders rename source from the five new `keep` rows with TN1's list. Two-model blind agreement is the one open-bfme lever left untried; it only matters for what the hash cannot test (classes with no thunked slot, members, globals).
+
 ### 2026-11-28 (06:00 PST, night; run 2026-11-27 night, PR #346): the thunk order's second pass (TN2: the ??_E deleting-dtor thunk rule, retail's packet virtual is Encode not Build, 52 + 57 declarations to retail's decorated names), the signature audit (sigaudit.py), stuck functions by the D271 ladder at Opus medium / high with the night's budget levers, the stashed forms of earlier rounds re-measured, the test plan's UI-08 / SP-06 / SP-11 live (B-31 traced to the test proxy, not the client): 6 functions made exact, about 27 cut; +20 pairs over the run's baseline, 0 lost outright beyond the D66 moves for /accept-d66
 
 - **Session** Opus coordinator, unattended, 22:17 -> 06:00; the plan and its log: `.work/run-2026-11-27-night/plan.md` (approved by the user 2026-11-27 22:05: floor 20 % of the week by 08:00, no Fable, no agy). Builders: Sonnet R1-R3, EN1, L1, SA2a, SY1; Opus medium SA1, B1-B12, T1-T3, S1, S2, F1; Opus high B1h, B2h, B1x, B2x, B6x; landers / checker / doc-filer Sonnet. Weekly meter 12 % -> 20 %. The importer lock was the night's limit (15-35 minutes per verify with six builders), not memory or usage.

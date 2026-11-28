@@ -1189,5 +1189,14 @@ so a slot's 2002 window covers about the same buckets as its retail one:
 - the names of ours off retail's order: 5 of 1,619 fit their 2002 near part (0.57 expected at random), the
   `Xtime` / `Wtime` operators and `ArrayList<TCPMgr::PendingConn>::growVector`: possibly 2002-era names, weak.
 
+**The other builds' strings name no class either** (2026-11-28, `tier1s.py`; open-bfme's sibling-binary lever, where
+the gain comes from strings the sibling has and retail lacks). The 2002 client has 288 strings retail lacks, 233
+referenced by code in 137 functions, of which one has a retail pair (a function that lost a string by 2004 lost its
+masked-body match with it); the Creator has 1,069, 699 referenced. Tied to retail's classes through the pairing (the
+paired function's class, the classes a function calls, its vtable's class) and scored by the hash against the salted
+null: no class from the 2002 client; from the Creator only `RadarSystemClass` -> `RadarSystem` (2 of 2 slots, 4e-5),
+by its `radar_system.cpp` path, which retail's own path gives too. The text is UI help, file names and assert
+conditions on locals. Neither build has an RTTI class name retail lacks.
+
 Left open: the 2002 image's eleven incremental updates as data for LINK's update placement (§5.12 Q1), and the
 2002 / 2004 body differences as dating evidence for EA-derived code (the functions that changed between the two).
