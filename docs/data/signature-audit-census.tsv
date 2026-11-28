@@ -10,9 +10,11 @@ enum	RaceType	1	1
 enum	STATUS	1	1	
 enum	_D3DRENDERSTATETYPE	1	1	
 enum	sockStat	1	1	
+struct-retail	BuffDataClass	1	1	retail struct
 struct-retail	ExprLexerMatchNodeStruct	1	1	retail struct
 struct-retail	FactionStruct	1	1	retail struct
 struct-retail	INISection	2	2	retail struct
+struct-retail	KernelEventClass	1	1	retail struct
 struct-retail	TalkTreeResponseStruct	2	2	retail struct
 struct-retail	WeightInfoStruct	7	7	retail struct
 struct-retail	_Kfn	7	7	retail struct
