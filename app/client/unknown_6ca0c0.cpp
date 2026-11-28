@@ -284,17 +284,17 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			if (style->Object != NULL) {
 				// a ticker: wraps after WrapWidth (screen widths), or after the attached sub-object's box
 				RefCountPtr<RenderObjClass> attach = Create_Get(style->Object->Get_Sub_Object_By_Name(style->Info.Attach));
-				float &scrolled = style->Unknown458;
+
 				if (attach == NULL || style->Info.WrapWidth != 0.0f) {
 					float move = step / style->Unknown4DC;
 					style->Unknown47C.X = style->Unknown47C.X - move;
 					style->Unknown4C5 = false;
 					if (style->Info.WrapWidth > 0.0f) {
-						scrolled = move + scrolled;
+						style->Unknown458 = move + style->Unknown458;
 						float wrap = style->Info.WrapWidth * 640.0f;
-						if (scrolled > wrap) {
+						if (style->Unknown458 > wrap) {
 							style->Unknown47C.X = wrap + style->Unknown47C.X;
-							scrolled = scrolled - wrap;
+							style->Unknown458 = style->Unknown458 - wrap;
 						}
 					}
 				} else {
@@ -307,10 +307,10 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 						float move = step / style->Unknown4DC;
 						style->Unknown47C.X = style->Unknown47C.X - move;
 						style->Unknown4C5 = false;
-						scrolled = move + scrolled;
-						if (scrolled > width) {
+						style->Unknown458 = move + style->Unknown458;
+						if (style->Unknown458 > width) {
 							style->Unknown47C.X = width + box_width + style->Unknown47C.X;
-							scrolled = (float)-box;
+							style->Unknown458 = (float)-box;
 						}
 					}
 				}
@@ -476,7 +476,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 
 		style->Unknown4A4.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->Unknown44C]->RGB.X)) * 0.00392156f;
 		style->Unknown4A4.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->Unknown44C]->RGB.Y)) * 0.00392156f;
-		style->Unknown4A4.Color[2] = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
+		float &z = style->Unknown4A4.Color[2]; z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -525,9 +525,9 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		float dx = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
 		float dy = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
 		style->Unknown488[0] = effect->Intensity * 0.5f - dx;
+		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
 		style->Unknown254[0] = 2;
 		Set_Complete(style, true);
-		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
 		break;
 	}
 
@@ -672,7 +672,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 				}
 				if (style->Unknown405) {
 					// the text saved in Unknown2F0 back
-					style->Info.Text = style->Unknown2F0; style->Info.Text.Peek_Buffer();
+					style->Info.Text = style->Unknown2F0;
 					StringClass text(style->Info.Text); text.Peek_Buffer();
 					Append_Dots(text, style->Unknown406);
 
@@ -694,12 +694,12 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			rect[3] = style->Unknown2C8;
 			style->Unknown414 = 0;
 			memset(style->Unknown303, 0, sizeof(style->Unknown303));
-			style->Unknown254[0] = 0;
-			style->Unknown254[1] = 0;
-			style->Unknown254[2] = 0;
-			style->Unknown254[3] = 0;
-			style->Unknown254[4] = 0;
-			style->Unknown254[5] = 0;
+			int *changed = style->Unknown254; changed[0] = 0;
+			changed[1] = 0;
+			changed[2] = 0;
+			changed[3] = 0;
+			changed[4] = 0;
+			changed[5] = 0;
 		} else {
 			style->Unknown274[11] += delta;
 		}
@@ -747,4 +747,12 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	47C[0] go through the returned reference, an alias store that keeps the next store below it as in the client (the
 **	+0x258 mark after the Z fstp, 0x6CB779 / 0x6CB8A6; +0x458 after the 47C store, 0x6CBC29); SHAKE's Y is .Y, the
 **	operator[] it spent going to REVERT's (inline budget, D272: REVERT's alone costs STAY's operator= its call 0x6CC2AC).
+**	STAY clears Unknown254 through a pointer local (39 -> 36): stores through one pointer keep their order, the client's
+**	+0x254 .. +0x268 (0x6CC482; direct stores come out 25C, 260 first). Its live range costs LETTER's shown a stack slot
+**	(it takes esi, 0x6CB2D8) unless another goes: SCROLL's Unknown458 is used directly (the reference local gave the same
+**	SCROLL code), and STAY's operator= has no dead read (the budget that sends its Get_Length out of line, 0x6CC2AC).
+**	SHAKE stores its marks after both offsets (31 from 35): VC6 lets the direct +0x254 / +0x404 stores rise across the
+**	direct +0x48C store into the fmul's latency but not above the Intensity load (effect may alias style), the client's
+**	0x6CBA40-0x6CBA5A; with Y through operator[] (an alias store) they cannot cross it. GLOW's Z goes through a float
+**	reference to the operator[] element (STAY's 274[11] + delta order, 0x6CC0FC).
 */
