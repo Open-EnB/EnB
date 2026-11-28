@@ -317,15 +317,15 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 
 
 // 0x449EA0
-// NOT EXACT: register (195 masked rows, 94 with registers masked; frame 0x94 and 785 rows as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this sits in esi (spilled) where the client keeps it in ebp, and the registers shift with it (forms in attempts.csv)
+// NOT EXACT: register (185 masked rows, 94 with registers masked; nearest declared before count gives the client's count in ebx; frame 0x94 and 785 rows as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this sits in esi (spilled) where the client keeps it in ebp, and the registers shift with it (forms in attempts.csv)
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
 	Vector3 pos = transforms[Unknown_BE350C ^ 1].Get_Translation();
 	Vector3 delta = target - pos;
 	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();
-	int count = list.size();
 	DynamicObjectClass *nearest = NULL;
+	int count = list.size();
 	bool inside = false;
 	Vector3 away;
 	if (count != 0) {
