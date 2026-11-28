@@ -455,7 +455,7 @@ void CharacterViewClass::Unknown_18(bool on)
 {
 	if (Unknown1B4) {
 		if (on) {
-			Unknown1B4->Unknown_58();
+			Unknown1B4->Activate();
 		} else {
 			Unknown1B4->Unknown_5C();
 		}

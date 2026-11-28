@@ -108,7 +108,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 	}
 	RadarSystemDataCacheClass entry(avatar, 0.0f);
 	Vector3 avatar_pos = avatar->Unknown_24();
-	avatar->Unknown_30();
+	avatar->Get_Radius();
 	MouseTargeting mouse_target(Target);
 	bool on_starmap = (starmap && starmap->Unknown_693020()) ? true : false;
 	if (Unknown4C != on_starmap) {

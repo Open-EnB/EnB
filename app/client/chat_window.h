@@ -61,7 +61,7 @@ public:
 	virtual int Unknown_08(const Vector3 &color, const std::string &text);  // +0x08 0x67E250
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x67E220
 	virtual int Unknown_10(int unknown);  // +0x10 0x67E480  // NAME 1 [unknown]: neutral (D10)
-	virtual bool Unknown_14(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings
+	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_67E670();  // 0x67E670  // NAME 1: neutral (D10)
 	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11

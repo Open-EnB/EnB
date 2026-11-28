@@ -73,11 +73,11 @@ void UIRadioListClass::Unknown_54()
 }
 
 // 0x5E7AD0
-void UIRadioListClass::Unknown_58()
+void UIRadioListClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5E80E0();
 		Unknown_5E81A0();
 		Top = -1;
@@ -110,7 +110,7 @@ void UIRadioListClass::Unknown_60()
 }
 
 // 0x5E7E60
-bool UIRadioListClass::Unknown_68(int key)
+bool UIRadioListClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

@@ -40,14 +40,14 @@ void Unknown5B7AB0Class::Unknown_54()
 	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION5", Layer, 5, 3);
 	Unknown64.Unknown_6870E0(button, 5, View, 1, 0);
 	Unknown_5BB4F0(button);
-	Unknown_10();
+	Initialize();
 }
 
 // 0x5B7EE0
-void Unknown5B7AB0Class::Unknown_58()
+void Unknown5B7AB0Class::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	Unknown5BB320Class::Unknown_58();
+	Unknown5BB320Class::Activate();
 	InterfaceMesh->Unknown_5B8DF0(0, "mu01a.mu01-idl", true, 0, 0, 0, -1);
 	InterfaceMesh->Unknown_5B8EE0(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
 }
@@ -59,7 +59,7 @@ void Unknown5B7AB0Class::Unknown_5C()
 }
 
 // 0x5B7FC0
-bool Unknown5B7AB0Class::Unknown_68(int key)
+bool Unknown5B7AB0Class::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

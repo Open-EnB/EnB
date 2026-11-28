@@ -174,9 +174,9 @@ public:
 	virtual Vector3 Unknown_24();						// +0x24 0x6F4C20: +0x98's slot +0x0C clamped to the client's bounds (G_ASSERT 'pos.Is_Valid()', l.762)
 	virtual Matrix3D Unknown_28(bool thrust);			// +0x28 0x6F4610 the state's transform at the client clock (0x6FEC40 transforms the sphere by it; the per-frame update passes true: the engine-thrust tilt 0x6F3FA0 and the thrust models)  // NAME 2 [thrust]: what true adds
 	virtual Vector3 Unknown_2C();						// +0x2C 0x6F5050
-	virtual float Unknown_30() { return(Radius); }		// +0x30 0x6F2CC0
+	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_34(float value);				// +0x34 0x6F3BA0  // NAME 1 [value]: neutral
-	virtual void Unknown_38();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)
+	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
 	virtual int Unknown_44() { return(0); }				// +0x44 0x6F2D20

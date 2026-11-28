@@ -135,7 +135,7 @@ void ShortcutInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 
-void ShortcutInterface::Unknown_74(ControlKeysManager *manager)
+void ShortcutInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611710(manager);
@@ -154,7 +154,7 @@ ShortcutInterface::~ShortcutInterface()
 
 void ShortcutInterface::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611F60(0);
 	}
@@ -251,7 +251,7 @@ void ShortcutInterface::Unknown_60()
 
 
 
-bool ShortcutInterface::Unknown_68(int key)
+bool ShortcutInterface::Process_Input(int key)
 {
 	switch (key) {
 		default: {

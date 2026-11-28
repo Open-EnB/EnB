@@ -530,7 +530,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	if (Unknown0B8) {
 		Unknown0B8->Unknown_40(true);
 	}
-	Unknown_10();
+	Initialize();
 	Unknown_7C(View, true);
 	Unknown_54DFE0(2);
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
@@ -567,7 +567,7 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 // end's return, je 0x54D401), and case 1 reaching the Login_Mouse_Click tail at the end by goto login (VC6 places
 // it after case 1; 2, 0xD and 0xE then cross-jump back into it: jmp 0x54CC69 / 0x54CC77)
 // 0x54CBC0
-bool StarbaseAvatarCreationInterface::Unknown_68(int key)
+bool StarbaseAvatarCreationInterface::Process_Input(int key)
 {
 	SpaceClientClass *client = Unknown0B4->Client;
 	if (!Unknown3CC) {
@@ -1052,7 +1052,7 @@ void StarbaseAvatarCreationInterface::Unknown_54F390(int arg)
 	}
 	if ((((Unknown_671300Class *)pull->Unknown00)->Unknown64 || ((Unknown_671300Class *)pull->Unknown00)->Unknown65) && pull->Unknown08) {
 		AABoxClass box;
-		pull->Unknown00->Unknown_64(box);
+		pull->Unknown00->Get_Bounding_Box(box);
 		float x;
 		float y;
 		float top, left, width, height;
@@ -1105,7 +1105,7 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 		point.Y = WWMath::Max(point.Y + dv, 0.0f);
 	}
 	AABoxClass box;
-	pull->Unknown00->Unknown_64(box);
+	pull->Unknown00->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
 		point.X = Unknown_BDBB84(0, 100) * 0.01f;
@@ -1136,7 +1136,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 	}
 	if ((((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown64 || ((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown65) && Unknown31C->Unknown08) {
 		AABoxClass box;
-		Unknown31C->Unknown00->Unknown_64(box);
+		Unknown31C->Unknown00->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1217,7 +1217,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 void StarbaseAvatarCreationInterface::Unknown_54FFC0()
 {
 	AABoxClass box;
-	Unknown31C->Unknown00->Unknown_64(box);
+	Unknown31C->Unknown00->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;

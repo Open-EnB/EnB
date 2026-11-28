@@ -85,12 +85,12 @@ void UIGroupOptClass::Unknown_54()
 }
 
 // 0x59B150
-void UIGroupOptClass::Unknown_58()
+void UIGroupOptClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		Unknown_59B990();
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown0A4 = 0;
 		Unknown_59BC40();
 	}
@@ -203,7 +203,7 @@ void UIGroupOptClass::Unknown_60()
 
 
 // 0x59B380
-bool UIGroupOptClass::Unknown_68(int key)
+bool UIGroupOptClass::Process_Input(int key)
 {
 	int game_id; switch (key) {	// NAME 1 [game_id]: neutral (D10)
 		case 1:
@@ -228,7 +228,7 @@ bool UIGroupOptClass::Unknown_68(int key)
 				FindUI->Unknown_5C();
 			} else {
 				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 16, ((ClientClass *)Client)->AvatarID, 0));
-				FindUI->Unknown_58();
+				FindUI->Activate();
 				((RenderObjGadgetClass *)Unknown0AC[2])->Unknown34->Change_Text(Unknown_B7FDB8[1], 0);
 				GadgetClass::Set_Tooltip(Unknown0AC[2], "UI_FIND_LEAVE", "CLOSE_LIST");
 			}

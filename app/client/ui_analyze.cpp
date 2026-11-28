@@ -157,7 +157,7 @@ void UIAnalyzeClass::Unknown_54()
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
 	}
-	Unknown_10();
+	Initialize();
 }
 
 static inline int Analyze_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
@@ -178,7 +178,7 @@ void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // @0x544090
-void UIAnalyzeClass::Unknown_58()
+void UIAnalyzeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -189,10 +189,10 @@ void UIAnalyzeClass::Unknown_58()
 		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown_545610();
 		Unknown0D0->Unknown_69DC40();
-		Unknown0D4->Unknown_58();
-		Unknown0D8->Unknown_58();
-		Unknown0DC->Unknown_58();
-		Unknown5BB320Class::Unknown_58();
+		Unknown0D4->Activate();
+		Unknown0D8->Activate();
+		Unknown0DC->Activate();
+		Unknown5BB320Class::Activate();
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
@@ -401,7 +401,7 @@ void UIAnalyzeClass::Unknown_60()
 }
 
 // @0x544BB0
-bool UIAnalyzeClass::Unknown_68(int key)
+bool UIAnalyzeClass::Process_Input(int key)
 {
 	if (!Unknown110) {
 		switch (key) {

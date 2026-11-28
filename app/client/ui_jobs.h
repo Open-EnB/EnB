@@ -52,10 +52,10 @@ public:
 	UIJobsClass(SpaceClientClass *client);						// 0x5A1170 (the starbase view's 0x69F8F0, case 8)  // NAME 1 [client]: what 0x69F8F0 passes
 	virtual ~UIJobsClass();								// 0x5A1540 (G_ASSERT 'State == UI_CLOSED', l.98; deleting 0x5A1510)
 	virtual void Unknown_54();							// 0x5A1760
-	virtual void Unknown_58();							// 0x5A2050
+	virtual void Activate();							// 0x5A2050  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5A2480
 	virtual void Unknown_60();							// 0x5A2560
-	virtual bool Unknown_68(int key);					// 0x5A25B0  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5A2730(int row);						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for  // NAME 1 [row]: neutral
 	void Unknown_5A2900(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 1 [index, show, text]: as ui_manu.cpp's 0x5B1AF0

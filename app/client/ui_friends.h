@@ -35,13 +35,13 @@ public:
 	UIFriendsClass(SpaceClientClass *client);					// 0x58F210  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIFriendsClass();							// 0x58F450 (deleting 0x58F420)
 	virtual void Unknown_54();							// +0x54 0x58F6B0 ('tsi28a', 'fa_tsi28a.ini': the buttons, the rows, the check buttons, the slider, the 'Friend Player' entry)
-	virtual bool Unknown_68(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_591C30();								// 0x591C30 (key 8)
 	void Unknown_5908B0();								// 0x5908B0: PlayersInfo rebuilt from +0xC4, sorted (by name, or by location with 'offline' last)
 	void Unknown_5906C0();								// 0x5906C0: PlayersInfo's players deleted, the vector emptied (0x5908B0 expands it; the destructor calls it)
 	void Unknown_590810();								// 0x590810: +0xC4's players deleted, the list emptied (the destructor calls it)
 	void Unknown_591030(bool on);						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected  // NAME 1 [on]: neutral
-	virtual void Unknown_58();							// +0x58 0x58FBA0 (activated: both lists emptied, request 0x18 sent, the buttons on)
+	virtual void Activate();							// +0x58 0x58FBA0 (activated: both lists emptied, request 0x18 sent, the buttons on)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x58FDD0 (deactivated: the buttons off, both lists emptied)
 	virtual void Unknown_60();							// +0x60 0x58FF00 (every frame: the slider, the rows, the symbol chat; [3] with a target, [7] in a group)
 	void Unknown_591350();								// 0x591350 (slot +0x60 once +0xAE is set, slot +0x58: request 0x18 sent)

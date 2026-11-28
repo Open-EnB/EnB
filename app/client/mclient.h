@@ -16,7 +16,7 @@ public:
 	virtual void Shutdown();									// +0x04 0x7EC7A0: empty
 	virtual void Unknown_08();									// +0x08 0x7EC7C0: every object's frame, the effects that are done removed (as SpaceClientClass's)
 	virtual void Process_Packets();								// +0x0C 0x7EC970: empty
-	virtual void Unknown_10();									// +0x10 0x7EC990: the window messages (as SpaceClientClass's)
+	virtual void Process_Messages();									// +0x10 0x7EC990: the window messages (as SpaceClientClass's)  // NAME 3: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused);							// +0x14 0x7ECAA0: the clock (paused, or 30 frames a second for -CREATEMOVIE), the view's frame  // NAME 1 [focused]: the task's Is_Focused()
 	virtual int Unknown_1C() { return((int)this); }				// +0x1C 0x7EC550
 	void Handle_Input(KernelEventClass event);					// 0x7ECA50: the view's input  // NAME 2: Pre_Run's events

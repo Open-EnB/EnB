@@ -157,7 +157,7 @@ StarmapInterface::~StarmapInterface()
 // @0x7C6BF0
 void StarmapInterface::Unknown_54()
 {
-	Unknown_10();
+	Initialize();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi26a"));
 
 
@@ -306,7 +306,7 @@ void StarmapInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // @0x7C7EA0
-void StarmapInterface::Unknown_74(ControlKeysManager *manager)
+void StarmapInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
@@ -316,7 +316,7 @@ void StarmapInterface::Unknown_74(ControlKeysManager *manager)
 }
 
 // @0x7C81F0
-void StarmapInterface::Unknown_58()
+void StarmapInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	((UIStarmapPipViewClass *)StarmapPip)->Unknown_04(Create_Peek(this), Viewport, 10);
@@ -332,7 +332,7 @@ void StarmapInterface::Unknown_58()
 	}
 	ResizeUp->Set_Hidden(Maximized);
 	ResizeDown->Set_Hidden(!Maximized);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 	Unknown_7C8E50(true);
 }
 
@@ -348,7 +348,7 @@ void StarmapInterface::Unknown_5C()
 }
 
 // @0x7C8490
-bool StarmapInterface::Unknown_68(int key)
+bool StarmapInterface::Process_Input(int key)
 {
 	bool modified = (Unknown_BE5F34 & 0x70) != 0;
 	switch (key) {

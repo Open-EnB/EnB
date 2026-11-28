@@ -924,7 +924,7 @@ void StarbaseInterface::Unknown_54()
 			robj->Set_Animation(anim.Peek(), 0.0f, 1);
 		n++; }
 
-		Unknown_10();
+		Initialize();
 	}
 }
 
@@ -1325,7 +1325,7 @@ void StarbaseInterface::Unknown_70(ControlKeysManager *manager)
 
 
 // 0x637A90
-void StarbaseInterface::Unknown_74(ControlKeysManager *manager)
+void StarbaseInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys(&Unknown4C, "Move Forward Toggle", 0);
@@ -1472,7 +1472,7 @@ void StarbaseInterface::Unknown_60()
 // @0x00638500
 // 0x638500 (slot +0x68, a key or button: the facilities and NPCs (2..0xF, 0x11..0x14, 100..), 1 leaving the starbase,
 // the movement and camera keys of 0x637130)
-bool StarbaseInterface::Unknown_68(int key)
+bool StarbaseInterface::Process_Input(int key)
 {
 	if (Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active) {
 		return(false);
@@ -1619,10 +1619,10 @@ static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship
 // NOT EXACT: 0x6366A0, functional (order: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it, a room local gives the client's edi / edx; left: the room's load before the door's (the client's in the else); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle; O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
-void StarbaseInterface::Unknown_58()
+void StarbaseInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	Unknown5BB320Class::Unknown_58();
+	Unknown5BB320Class::Activate();
 	Unknown1F8->Unknown_7C(Get_View(), false);
 	int column = Get_Info()->Style;
 	EnvironmentMapManagerClass *env = ((LineDisplayClientClass *)Client)->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);
@@ -2543,7 +2543,7 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 		case 100:
 			UnknownC0.C = index;
 			Unknown1F8->Unknown_645CE0();
-			Unknown1F8->Unknown_58();
+			Unknown1F8->Activate();
 			break;
 	}
 	Unknown_63B5A0();
@@ -2795,7 +2795,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	Unknown64.Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);
 	((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(savatar->Avatar.Peek());
 	UnknownB0->Unknown70.Peek()->Add_Light_Environment(savatar->Avatar.Peek());
-	Unknown5BB320Class::Unknown_58();
+	Unknown5BB320Class::Activate();
 	if (flags & 0x40) {
 		savatar->Avatar->Unknown_7896B0(2);
 	}
@@ -2844,7 +2844,7 @@ void StarbaseInterface::Unknown_63D060(unsigned int id)
 		}
 		UnknownD4.erase(id);
 	}
-	Unknown5BB320Class::Unknown_58();
+	Unknown5BB320Class::Activate();
 }
 
 
@@ -3503,7 +3503,7 @@ void StarbaseInterface::Unknown_640360()
 			Unknown180->Unknown2C_0A = true;
 			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
 		}
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown18C = false;
 	} else if (Unknown184) {
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship");
@@ -3996,7 +3996,7 @@ void StarbaseInterface::Unknown_641FA0()
 			GadgetClass *gadget = savatar->Unknown14;
 			UNKNOWN_DISTANCE_2(gadget)
 		}
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 

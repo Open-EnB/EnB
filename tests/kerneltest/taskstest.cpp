@@ -241,7 +241,7 @@ public:
 	virtual void Unknown_04();
 	virtual void Unknown_08();
 	virtual void Unknown_0C();
-	virtual void Unknown_10();
+	virtual void Process_Messages();
 	virtual void Unknown_14(bool focused);
 	void Load_Script(const char *filename);
 	void Handle_Input(KernelEventClass event);
@@ -266,7 +266,7 @@ void MovieClientClass::Unknown_00() {}
 void MovieClientClass::Unknown_04() {}
 void MovieClientClass::Unknown_08() {}
 void MovieClientClass::Unknown_0C() {}
-void MovieClientClass::Unknown_10() {}
+void MovieClientClass::Process_Messages() {}
 void MovieClientClass::Unknown_14(bool focused)
 {
 	if (!focused) {

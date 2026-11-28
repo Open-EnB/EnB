@@ -16,7 +16,7 @@ public:
 	virtual ~UIPetitionPlayerNameClass();				// 0x5D6B20
 	virtual void Unknown_54();							// +0x54 0x5D6BC0 ('hsi03a': 'exit_Import', 'Entry_Field01', the name box)
 	virtual void Unknown_60();							// +0x60 0x5D6DC0 (FAIL_IF '!NameEditor': the name box's text through 0x4BE9D0 while it has the focus)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D6EE0 (FAIL_IF '!NameEditor', '!sclient': 1 the target's name imported, 2 the focus)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D6EE0 (FAIL_IF '!NameEditor', '!sclient': 1 the target's name imported, 2 the focus)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	bool Get_Names(std::string &names);					// 0x5D7150 (the names typed, when more than 2 printable characters; inlined at 0x5D6550 / 0x5D6890)  // NAME 1 [Get_Names, names]: what it does
 
@@ -31,7 +31,7 @@ public:
 	UIPetitionPlayerEntryClass(SpaceClientClass *client, int unknown0B8);	// 0x5D6080 (deleting 0x5D60D0)  // NAME 1 [client, unknown0B8]: neutral
 	virtual ~UIPetitionPlayerEntryClass();				// 0x5D6100
 	virtual void Unknown_54();							// +0x54 0x5D61E0 (the entry window's, then the name box over it)
-	virtual void Unknown_58();							// +0x58 0x5D6440 (with the name box)
+	virtual void Activate();							// +0x58 0x5D6440 (with the name box)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D6480 (with the name box)
 	virtual void Unknown_60();							// +0x60 0x5D64C0 (the dialog's answer: G_ASSERT 'choice == USER_SELECT_OK')
 	virtual void Unknown_64();							// +0x64 0x5D6530 (the entry window's)

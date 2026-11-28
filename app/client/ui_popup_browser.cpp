@@ -93,10 +93,10 @@ void PopupBrowserInterface::Unknown_54()
 }
 
 // @0x5DB4A0
-void PopupBrowserInterface::Unknown_58()
+void PopupBrowserInterface::Activate()
 {
 	if (!Active) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_5153B0();
 	}
 }
@@ -112,7 +112,7 @@ void PopupBrowserInterface::Unknown_5C()
 }
 
 // @0x5DB530
-bool PopupBrowserInterface::Unknown_68(int id)
+bool PopupBrowserInterface::Process_Input(int id)
 {
 	((LineDisplayClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);

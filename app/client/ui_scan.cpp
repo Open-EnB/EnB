@@ -277,7 +277,7 @@ void ScannerInterface::Create_Mesh()
 }
 
 // @0x60E1E0
-void ScannerInterface::Unknown_58()
+void ScannerInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
@@ -287,7 +287,7 @@ void ScannerInterface::Unknown_58()
 		if (RObj->Peek_Scene() == NULL && scene != NULL) {
 			RObj->Add(scene);
 		}
-		MFDInterface::Unknown_58();
+		MFDInterface::Activate();
 	}
 }
 
@@ -304,7 +304,7 @@ void ScannerInterface::Unknown_5C()
 
 
 // @0x60E300
-bool ScannerInterface::Unknown_68(int key)
+bool ScannerInterface::Process_Input(int key)
 {
 	bool modifier = (Unknown_BE5F34 & 0x70) != 0;
 	bool control = (Unknown_BE5F34 & 0x800) != 0;
@@ -316,7 +316,7 @@ bool ScannerInterface::Unknown_68(int key)
 		default:
 			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !control; }
 			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !control; }
-			else return(MFDInterface::Unknown_68(key));
+			else return(MFDInterface::Process_Input(key));
 	}
 
 
@@ -513,7 +513,7 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 			Unknown_4F7EF0().Add(object, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
 		}
 		Unknown_60EFE0(object);
-		Verb->Unknown_88(Object);
+		Verb->Set_Client_Object(Object);
 		Unknown_60F1A0(true);
 		Unknown_84();
 	}
@@ -528,7 +528,7 @@ UIScanThreatClass::~UIScanThreatClass()
 	}
 	Unknown_60FEE0();
 	if (active) {
-		Owner->Unknown_58();
+		Owner->Activate();
 	}
 
 
@@ -1012,7 +1012,7 @@ void UIScanThreatClass::Unknown_Refresh()
 	}
 	Unknown_60FEE0();
 	if (active) {
-		Owner->Unknown_58();
+		Owner->Activate();
 	}
 }
 

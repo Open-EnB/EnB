@@ -807,7 +807,7 @@ void GadgetClass::Unknown_6C()
 	}
 }
 
-void GadgetClass::Unknown_70()
+void GadgetClass::Delete()
 {
 	if (Unknown_BE5F24) {
 		Unknown_BE5F24->Unknown_6C();
@@ -817,7 +817,7 @@ void GadgetClass::Unknown_70()
 	}
 }
 
-void GadgetClass::Unknown_64(AABoxClass &box)
+void GadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	box.Center.X = 0; box.Center.Y = 0; box.Center.Z = 0; box.Extent.X = 0; box.Extent.Y = 0; box.Extent.Z = 0;
 }
@@ -1098,7 +1098,7 @@ bool RectangleGadgetClass::Unknown_30(float x, float y)
 }
 
 // 0x660E40
-void RectangleGadgetClass::Unknown_64(AABoxClass &box)
+void RectangleGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	box.Center.X = Width * 0.5f + X;
 	box.Center.Y = Height * 0.5f + Y;

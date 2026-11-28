@@ -1548,7 +1548,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 	G_ASSERT(BackInterface);
 	BackInterface->Unknown_54();
-	BackInterface->Unknown_58();
+	BackInterface->Activate();
 	Unknown_6B4940(BackInterface);
 
 	G_ASSERT(ClientInterface);

@@ -28,10 +28,10 @@ public:
 	UITradeClass(SpaceClientClass *client);						// 0x650560 (G_ASSERT 'PDA' l.106)
 	virtual ~UITradeClass();							// 0x6507C0 (deleting 0x650790)
 	virtual void Unknown_54();							// +0x54 0x650A40 (FAIL_IFs l.137-199: the model, the highlights, the buttons, the slider)
-	virtual void Unknown_58();							// +0x58 0x651390 (FAIL_IF '!PDA' l.247: the cargo window opened with it)
+	virtual void Activate();							// +0x58 0x651390 (FAIL_IF '!PDA' l.247: the cargo window opened with it)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x651470 (the box closed, the cargo window closed, the shown slots emptied)
 	virtual void Unknown_60();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)
-	virtual bool Unknown_68(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_B0();							// +0xB0 0x6538E0 (every button's slot from UnknownA8 on, through +0x17C)
 	virtual void Unknown_C8();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)
 	virtual void Unknown_CC();							// +0xCC 0x651C30 (the categories again, then the base's)

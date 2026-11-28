@@ -106,12 +106,12 @@ public:
 	CockpitInterface(MainViewClass *view, const LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes
 	virtual ~CockpitInterface();								// 0x57EB80 (slot 0x57DC50)
 	virtual void Unknown_54();							// 0x57DD20 (G_ASSERT 'View->As_Main_View()' l.289; the main view calls it after construction)
-	virtual void Unknown_58();							// 0x57F080 (the main view's 0x5141A0)
+	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();							// 0x57F1B0 (the main view's 0x5141E0 / 0x514220)
 	virtual void Unknown_60();							// 0x581670
-	virtual bool Unknown_68(int key);					// 0x5806E0  // NAME 1 [key]: the base's
+	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 1 [key]: the base's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Unknown_74(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)  // NAME 3 [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x57F010  // NAME 1 [view, arg]: the base's
 	void Unknown_581CE0(InterfaceClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 1 [ui]: what it compares
 	void Unknown_581E60();								// 0x581E60 (FAIL_IF '!current_target' l.1188)

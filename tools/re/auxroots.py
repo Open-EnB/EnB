@@ -35,7 +35,7 @@ lists the exception), and a compound whose
 constructor calls another compound's (Equipped's items: 0x6FA150 builds a Cargo item) derives from
 that class. Player derives from
 the second root class UnknownSendRootClass (vtable 0xAEAC40, ctor 0x4A3FF0) and calls its
-Unknown_48 (0x4A40B0: the policy and the change table).
+Initialize (0x4A40B0: the policy and the change table).
 """
 import argparse
 import json
@@ -748,7 +748,7 @@ class Gen:
                  f'class {name} : public {basecls}', '{', 'public:']
         inline = root in INLINE_ROOT_VT or root == 'Hulk' or root in INLINE_SEND
         if inline:
-            body = body + ['\tUnknown_48();' if root in INLINE_SEND else '\tDeltaCompoundClass::Unknown_48();']
+            body = body + ['\tInitialize();' if root in INLINE_SEND else '\tDeltaCompoundClass::Initialize();']
         if root and not inline:
             lines.append(f'\t{sig};')
             if ship:
@@ -782,9 +782,9 @@ class Gen:
         lines.append('};')
         self.decl[vt] = '\n'.join(lines)
         if root and not inline:
-            # the client calls the class's own Unknown_48 (0x4A40B0 for Player, 0x4A5170 otherwise)
+            # the client calls the class's own Initialize (0x4A40B0 for Player, 0x4A5170 otherwise)
             ctor = [f'{name}::{sig} :', '\t' + ',\n\t'.join(init), '{'] + body + \
-                   ['\tUnknown_48();' if root in SEND_ROOTS else '\tDeltaCompoundClass::Unknown_48();', '}']
+                   ['\tInitialize();' if root in SEND_ROOTS else '\tDeltaCompoundClass::Initialize();', '}']
             self.root_ctor = '\n'.join(ctor)
         self.order.append(vt)
         return name

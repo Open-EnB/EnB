@@ -44,10 +44,10 @@ public:
 	UIPdaEquipClass(SpaceClientClass *client);					// 0x5D10C0 (the kind 11; deleting 0x5D1220)  // NAME 1 [client]: what the PDA passes
 	virtual ~UIPdaEquipClass();							// 0x5D1A00
 	virtual void Unknown_54();							// +0x54 0x5D1250 (FAIL_IF '!InterfaceMesh' l.110)
-	virtual void Unknown_58();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)
+	virtual void Activate();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)
 	virtual void Unknown_60();							// +0x60 0x5D2150 (every frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Unknown_A4(std::string &name, int index, int bttn_idx);	// +0xA4 0x5D2850 (G_ASSERT l.417: 'WEAPON_SLOT', 'SYSTEM_SLOT' and '_%d', 'ENGINE_SLOT', 'POWER_SLOT', 'SHIELD_SLOT')  // NAME 3 [bttn_idx]: the assert's; NAME 1 [name, index]: the base's
 	virtual void Unknown_B0();							// +0xB0 0x5D2210 (FAIL_IFs l.298, 340, 344, 363, 367, 373, 386: the mounts onto the buttons, the future slots)

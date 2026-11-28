@@ -67,15 +67,15 @@ void UIPetitionEntryClass::Unknown_54()
 		Unknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);
 		Unknown64.Unknown_6870E0(DetailsEditor, 6, View, 1, 1);
 		Unknown64.Unknown_6870E0(SubjectEditor, 8, View, 1, 1);
-		Unknown_10();
+		Initialize();
 	}
 }
 
 // 0x5D4C20
-void UIPetitionEntryClass::Unknown_58()
+void UIPetitionEntryClass::Activate()
 {
 	Pending = 0;
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 }
 
 // 0x5D4C40
@@ -197,7 +197,7 @@ void UIPetitionEntryClass::Unknown_64()
 }
 
 // 0x5D4DE0
-bool UIPetitionEntryClass::Unknown_68(int key)
+bool UIPetitionEntryClass::Process_Input(int key)
 {
 	if (Confirm) return(true);
 	switch (key) {

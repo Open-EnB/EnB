@@ -45,10 +45,10 @@ public:
 	UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 1 [mesh, view, layer, format, owns_strings, unknown]: what it does with them
 	virtual ~UIStringListClass();						// 0x648770 (deleting 0x648740)
 	virtual void Unknown_54();							// 0x648A60 (empty)
-	virtual void Unknown_58();							// 0x648C50 (opens: the lines shown, the scroll bar set)
+	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x648D60 (closes when active)
 	virtual void Unknown_60();							// 0x648D80 (the lines shown)
-	virtual bool Unknown_68(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)
+	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 3: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x648AA0  // NAME 1: what it does
 	virtual bool Refresh();								// +0x8C 0x648E40 (the lines' texts from the items; false when unchanged)  // NAME 1: what it does
 	void Clear();										// 0x648990  // NAME 1: what it does

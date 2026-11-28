@@ -35,12 +35,12 @@ public:
 	StarmapInterface(SpaceClientClass *client);					// 0x7C63D0  // NAME 1 [client]: neutral
 	virtual ~StarmapInterface();							// 0x7C6700 (slot 0x7C66D0)
 	virtual void Unknown_54();							// +0x54 0x7C6BF0 (loads the mesh, the fonts, the buttons)
-	virtual void Unknown_58();							// +0x58 0x7C81F0
+	virtual void Activate();							// +0x58 0x7C81F0  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x7C8440
 	virtual void Unknown_60();							// +0x60 0x7C8980 (per frame)
-	virtual bool Unknown_68(int key);					// +0x68 0x7C8490  // NAME 2 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x7C8490  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x7C7B40 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Unknown_74(ControlKeysManager *manager);	// +0x74 0x7C7EA0 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x7C7EA0 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
 
 	float Get_Frame() { return(Frame); }				// (the x87 load before the inlined 0x7C8E00)  // NAME 2: what it does
 	float Get_Min_Frame() { return(MinFrame); }			// (the same, 0x7C6BF0)  // NAME 2: what it does

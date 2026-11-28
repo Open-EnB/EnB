@@ -127,11 +127,11 @@ void PingInterface::Unknown_54()
 }
 
 // 0x5D83D0
-void PingInterface::Unknown_58()
+void PingInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		Unknown_5D85B0();
 	}
 }
@@ -160,7 +160,7 @@ void PingInterface::Unknown_60()
 }
 
 // 0x5D8510
-bool PingInterface::Unknown_68(int key)
+bool PingInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

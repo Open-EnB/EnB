@@ -111,12 +111,12 @@ void SpaceTalkTreeInterface::Unknown_5C()
 }
 
 // 0x64F520
-void SpaceTalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
+void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
 		AvatarPIP->Unknown_7E36B0(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
 	}
-	TalkTreeInterface::Unknown_90(packet);
+	TalkTreeInterface::Process_Packet(packet);
 }
 
 // 0x64F600

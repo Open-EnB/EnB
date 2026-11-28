@@ -334,7 +334,7 @@ void TextEditorGadget::Set_Text(std::string &text)
 {
 	Edit->Set_String(const_cast<std::string &>(text));	// the client passes it as a reference
 	Update_Lines(true);
-	Slider->Unknown_A4(0, false);
+	Slider->Set_Value(0, false);
 }
 
 // @0x6729F0
@@ -398,7 +398,7 @@ void TextEditorGadget::Update_Lines(bool split)
 			}
 			if (Slider) {
 				Slider->Unknown_66FA90((float)LineCount, (float)rows, true);
-				Slider->Unknown_A4((float)TopLine, false);
+				Slider->Set_Value((float)TopLine, false);
 			}
 		}
 	}
@@ -549,7 +549,7 @@ bool TextEditorGadget::Unknown_6732A0()
 {
 	if (Unknown_BE5F24 != this) {
 		Unknown_BE5F34 = 1;
-		Unknown_70();
+		Delete();
 		Unknown_68();
 		Unknown_A8 = Unknown_42EE00(true);
 		return true;

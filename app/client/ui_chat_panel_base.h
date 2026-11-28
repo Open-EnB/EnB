@@ -26,7 +26,7 @@ class ChatPanelUIBase : public InterfaceClass	// NAME 5: the client's RTTI (the 
 public:
 	ChatPanelUIBase(SpaceClientClass *client);				// 0x56D280  // NAME 1 [client]: what 0x561DD0 passes
 	virtual ~ChatPanelUIBase();					// 0x56D330 (deleting 0x56D300; out of line: ui_starbase.cpp's lights panel 0x646290 calls it)
-	virtual void Unknown_58();							// +0x58 0x56D4F0 (InterfaceClass's: activates; Closed cleared first)
+	virtual void Activate();							// +0x58 0x56D4F0 (InterfaceClass's: activates; Closed cleared first)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name);	// +0x88 0x56DD80 (the model out of the layer and onto robj's bone; FAIL_IF '!robj', the assert's bone_name)
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x56DE60 (the model off robj and back into the layer; FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()')
 	virtual int Unknown_90() { return(0); }				// +0x90 0x5623B0 (emitted with the chat panel's table)

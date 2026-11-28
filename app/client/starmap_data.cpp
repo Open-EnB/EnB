@@ -147,7 +147,7 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 	G_ASSERT(co);
 	if (Add_To_Scene(scene)) {
 		changed = true;
-		Radius = co ? co->Unknown_30() : 0.0f;
+		Radius = co ? co->Get_Radius() : 0.0f;
 	}
 	NavigationDataClass *nav = cache->Get_Navigation_Data();
 	if (nav) {

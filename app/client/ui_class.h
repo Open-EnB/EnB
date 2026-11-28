@@ -27,7 +27,7 @@ public:
 	ClassSelectInterface(UIViewClass *view, LayerClass *layer);	// 0x574710 (charview.cpp's 0x679160, step 3)  // NAME 1 [view, layer]: neutral
 	virtual ~ClassSelectInterface();				// 0x575220 (0x5751F0 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x5754E0 (every frame)
-	virtual bool Unknown_68(int key);				// +0x68 0x575660 (the events)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	void Unknown_577B80();							// 0x577B80
 	void Unknown_5779D0();							// 0x5779D0

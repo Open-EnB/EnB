@@ -17,10 +17,10 @@ public:
 	UIRadioEntryClass(SpaceClientClass *client, int state);		// 0x5E6290 (deleting 0x5E6300)  // NAME 1 [client, state]: what the members hold
 	virtual ~UIRadioEntryClass();						// 0x5E6330
 	virtual void Unknown_54();							// +0x54 0x5E63C0 ('cht04': the buttons 'EXIT', 'TEXT_FIELD00', 'TEXT_FIELD01', 'BUTTON02', 'BUTTON03', the text boxes)
-	virtual void Unknown_58();							// +0x58 0x5E6610
+	virtual void Activate();							// +0x58 0x5E6610  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5E66E0
 	virtual void Unknown_60();							// +0x60 0x5E6700 (every frame: the text boxes; enter moves on, then sends)
-	virtual bool Unknown_68(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5E6A20(int key);						// 0x5E6A20 (cancel or OK per state)  // NAME 1 [key]: what 0x5E6840 passes
 	void Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text);	// 0x5E6B10  // NAME 1 [font, text]: neutral
 	void Unknown_5E6BA0();								// 0x5E6BA0 (the title, the message and the boxes' labels per state)

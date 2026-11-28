@@ -163,7 +163,7 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 			break;
 		case 1:
 		{
-			float radius = Peek_Client_Object()->Unknown_30() * 2.0f;
+			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
 			float angle = (t - 0.25f) * 6.2831855f;
 			float s = WWMath::Sin(angle);
 			float c = WWMath::Cos(angle);
@@ -180,7 +180,7 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 		}
 		case 2:
 		{
-			float radius = Peek_Client_Object()->Unknown_30() * 2.0f;
+			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
 			float angle = (0.25f - t) * 6.2831855f;
 			float s = WWMath::Sin(angle);
 			float c = WWMath::Cos(angle);

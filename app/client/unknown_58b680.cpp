@@ -79,7 +79,7 @@ void UIMountHullClass::Unknown_60()
 			bool shown = Shown;
 			Unknown_5C();
 			Clear();
-			Unknown_58();
+			Activate();
 			if (shown) {
 				Toggle();
 			}
@@ -89,10 +89,10 @@ void UIMountHullClass::Unknown_60()
 }
 
 // 0x58BB10
-void UIMountHullClass::Unknown_58()
+void UIMountHullClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	UIMountClass::Unknown_58();
+	UIMountClass::Activate();
 	ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
 	if (ship) {
 		RenderObjClass *robj = ship->RenderObject;

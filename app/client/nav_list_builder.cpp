@@ -193,7 +193,7 @@ bool NavigationListBuilder::Build_Path(float range, ClientObjectClass *co_from, 
 
 
 				FAIL_IF(nav_points.size() < 2) return(false);
-				Link_Nodes(nav_points, co_from->Unknown_30(), search_range);
+				Link_Nodes(nav_points, co_from->Get_Radius(), search_range);
 				std::vector<NavNodeStruct *> result;
 				found = Find_Path(nav_points, result);
 				if (found) {
@@ -280,9 +280,9 @@ void NavigationListBuilder::Build_Nodes(std::vector<NavNodeStruct *> &nav_points
 	float radius;
 	if (nav) {
 		float extra = nav->Unknown08;
-		radius = dest->Unknown_30() + extra;
+		radius = dest->Get_Radius() + extra;
 	} else {
-		radius = dest->Unknown_30();
+		radius = dest->Get_Radius();
 	}
 	Vector3 pos = dest->Unknown_24();
 	nav_points.push_back(new NavNodeStruct(from, range));

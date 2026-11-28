@@ -56,11 +56,11 @@ void UIRadioJoinClass::Unknown_54()
 }
 
 // 0x5EADD0
-void UIRadioJoinClass::Unknown_58()
+void UIRadioJoinClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -92,7 +92,7 @@ void UIRadioJoinClass::Unknown_60()
 }
 
 // 0x5EAF30
-bool UIRadioJoinClass::Unknown_68(int key)
+bool UIRadioJoinClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)

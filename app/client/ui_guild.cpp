@@ -190,10 +190,10 @@ void UIGuildClass::Unknown_54()
 
 // NOT EXACT: inline budget (the client calls the vector's erase out of line; ours expands it) and one register (0x819FB0)
 // 0x819FB0
-void UIGuildClass::Unknown_58()
+void UIGuildClass::Activate()
 {
 	if (!Is_Active()) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		std::vector<UIGuildMemberClass *>::iterator it;
 		for (it = Unknown0CC.begin(); it != Unknown0CC.end(); it++) {
 			Unknown_Delete_Member(*it);
@@ -209,7 +209,7 @@ void UIGuildClass::Unknown_58()
 		}
 		if (!Client->As_Space_Client()->Unknown_728300()) {
 			Unknown0C0->Unknown_64A270("Create a new Guild");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown0C8 = 24;
 			Unknown_81BA60(false);
@@ -254,7 +254,7 @@ void UIGuildClass::Unknown_60()
 
 // D130: the dead Unknown0CC.size() read after the row click is not the client's: it spends the inline budget so the inlined 0x81B3F0's name assign calls _Eos / _Tidy / _Grow out of line as in the client
 // 0x81A420
-bool UIGuildClass::Unknown_68(int key)
+bool UIGuildClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -266,7 +266,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 2;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C4->Unknown_64A270("Recruit Member");
-			Unknown0C4->Unknown_58();
+			Unknown0C4->Activate();
 			Unknown0C4->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -274,7 +274,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 8;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C0->Unknown_64A270("Enter Guild Message");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -282,7 +282,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 13;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C0->Unknown_64A270("Enter Guild Name");
-			Unknown0C0->Unknown_58();
+			Unknown0C0->Activate();
 			Unknown0C0->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -290,7 +290,7 @@ bool UIGuildClass::Unknown_68(int key)
 			Unknown0C8 = 7;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0C4->Unknown_64A270("Set Member Tag");
-			Unknown0C4->Unknown_58();
+			Unknown0C4->Activate();
 			Unknown0C4->Unknown_64A2B0("");
 			Unknown_81BA60(false);
 			return(true);
@@ -582,7 +582,7 @@ void UIGuildClass::Unknown_81C060(std::vector<std::string> lines)
 void UIGuildClass::Unknown_81C1F0(std::vector<std::string> lines)
 {
 	if (!Unknown0BC->Is_Active()) {
-		Unknown0BC->Unknown_58();
+		Unknown0BC->Activate();
 	}
 	Unknown0BC->Unknown_81EEA0(lines);
 }

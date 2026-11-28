@@ -122,7 +122,7 @@ void ChatWindowInterface::Unknown_54()
 	UnknownD8 = Unknown_685680(this, Create_Peek((RenderObjClass *)Unknown44));
 	UnknownD8->Set_Sort_Level(9);
 	Unknown64.Unknown_6870E0(UnknownA4, 7, View, true, true);
-	Unknown_10();
+	Initialize();
 	Unknown_5715F0(false, true);
 }
 
@@ -224,14 +224,14 @@ void ChatWindowInterface::Unknown_A0(unsigned int count)
 }
 
 // 0x5701C0
-void ChatWindowInterface::Unknown_58()
+void ChatWindowInterface::Activate()
 {
 	UnknownA4->Unknown_40(true);
 	if (UnknownDC->Is_Enabled()) {
 		Unknown_5715F0(true, true);
 		Unknown_571470(true);
 	}
-	ChatPanelUIBase::Unknown_58();
+	ChatPanelUIBase::Activate();
 }
 
 // 0x570210
@@ -289,7 +289,7 @@ void ChatWindowInterface::Unknown_60()
 
 
 // 0x570390
-bool ChatWindowInterface::Unknown_68(int key)
+bool ChatWindowInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -337,7 +337,7 @@ void ChatWindowInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // 0x5708F0
-void ChatWindowInterface::Unknown_74(ControlKeysManager *manager)
+void ChatWindowInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -420,7 +420,7 @@ void ChatWindowInterface::Unknown_B0()
 
 
 // 0x571170
-void ChatWindowInterface::Unknown_B4(const char *text)
+void ChatWindowInterface::Set_Destination_Text(const char *text)
 {
 	FAIL_IF(!DestBttnText) return;
 	DestBttnText->Change_Text(text, 0);
@@ -430,7 +430,7 @@ void ChatWindowInterface::Unknown_B4(const char *text)
 bool ChatWindowInterface::Unknown_B8(int key)
 {
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Unknown_14((const char *)key);
+		ChatWinStruct *chat_win = *it; chat_win->ChatWindow->Handle_Chat_Command((const char *)key);
 	}
 	return(false);
 }

@@ -683,7 +683,7 @@ void SpaceClientClass::Process_Packets()
 }
 
 // 0x7428F0
-void SpaceClientClass::Unknown_10()
+void SpaceClientClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -5543,7 +5543,7 @@ SpaceClientClass *Unknown_BE5F20;	// NAME 1: neutral (D10)
 
 // NOT EXACT: shape (explain.py: 637 instructions, the client 640, residue 48): the client inlines ~reason at /self tag on's return (0x74B077) and jumps /deco into the logoff tail (0x74AD7D), ours shares the out-of-line _Tidy tail there; the returns in each /deco and /self tag branch, the camp packet as a temporary, an options local, a ?: dialog read: no better
 // 0x74ABC0 (slot +0x34: the chat line's '/' commands; true when the line was a command)
-bool SpaceClientClass::Unknown_34(const char *text)
+bool SpaceClientClass::Handle_Command(const char *text)
 {
 	if (strncmp(text, "/group", strlen("/group")) == 0) {
 		return(Unknown_747510(text));
@@ -5688,7 +5688,7 @@ bool SpaceClientClass::Unknown_34(const char *text)
 		Unknown_74D990(0, "TEXTURES FLUSHED", 0);
 		return(true);
 	}
-	return(ClientClass::Unknown_34(text));
+	return(ClientClass::Handle_Command(text));
 }
 
 // 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,

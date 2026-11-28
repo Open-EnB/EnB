@@ -19,10 +19,10 @@ public:
 	UIGuildListClass(SpaceClientClass *client);					// 0x81E030  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIGuildListClass();						// 0x81E1E0 (deleting 0x81E1B0)
 	virtual void Unknown_54();							// +0x54 0x81E3E0 ('tsi36a', 'fa_tsi36a.ini': the two buttons, the nine rows, the slider)
-	virtual void Unknown_58();							// +0x58 0x81E5C0 (activated: the lines emptied, the buttons on)
+	virtual void Activate();							// +0x58 0x81E5C0 (activated: the lines emptied, the buttons on)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x81E770 (deactivated: the buttons off, the lines emptied)
 	virtual void Unknown_60();							// +0x60 0x81E860 (every frame: the slider)
-	virtual bool Unknown_68(int key);					// +0x68 0x81E920 (the buttons 1-2: Unknown0A8 set)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x81E920 (the buttons 1-2: Unknown0A8 set)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x81E970  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_81E9A0(int count);						// 0x81E9A0 (the slider over count lines, 9 shown)  // NAME 1 [count]: neutral
 	void Unknown_81EA70();								// 0x81EA70 (Top from the slider's value; the rows refreshed when it moved)

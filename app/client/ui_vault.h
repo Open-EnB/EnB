@@ -23,10 +23,10 @@ public:
 	UIVaultClass(SpaceClientClass *client);						// 0x656FF0 (the kind 17; deleting 0x6572C0)  // NAME 1 [client]: what the PDA passes
 	virtual ~UIVaultClass();							// 0x6572F0
 	virtual void Unknown_54();							// +0x54 0x657430 (FAIL_IFs '!InterfaceMesh' l.115, '!first_bttn' l.126)
-	virtual void Unknown_58();							// +0x58 0x657970 (FAIL_IF '!InterfaceMesh' l.176)
+	virtual void Activate();							// +0x58 0x657970 (FAIL_IF '!InterfaceMesh' l.176)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x6579F0 (the options saved, the combo's, the base's)
 	virtual void Unknown_60();							// +0x60 0x657A30 (every frame: the combo's, the base's)
-	virtual bool Unknown_68(int key);					// +0x68 0x657AA0 (the buttons 37..39, the filter 42 / 43)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x657AA0 (the buttons 37..39, the filter 42 / 43)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x657A60 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_657DA0(bool reverse);					// 0x657DA0 (the next sort, or the order reversed: 'Inv_Sort_%d_Name', the INVENTORY_SORT packet)  // NAME 2 [reverse]: what it toggles
 

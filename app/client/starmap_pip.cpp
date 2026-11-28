@@ -364,7 +364,7 @@ void StarmapPIPClass::Unknown_7C0620(RadarSystemDataCacheClass *entry)
 	FAIL_IF(!co) return;
 
 	Vector3 pos = co->Unknown_24();
-	float radius = co->Unknown_30();
+	float radius = co->Get_Radius();
 	if (sdata->Update(entry, pos, Scene)) {
 		Unknown_7C1280(pos, radius);
 	}
@@ -866,7 +866,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 		ClientObjectClass *co = node->Get_Record();
 		FAIL_IF(!co) continue;
 		if (co == avatar || Get_Navigation_Data(co, false)) {
-			Unknown_7C1280(co->Unknown_24(), co->Unknown_30());
+			Unknown_7C1280(co->Unknown_24(), co->Get_Radius());
 			found = true;
 		}
 		node = node->Next_Valid();

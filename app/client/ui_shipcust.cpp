@@ -668,7 +668,7 @@ void ShipCustomizeInterface::Unknown_60()
 
 
 // @0x623080
-bool ShipCustomizeInterface::Unknown_68(int key)
+bool ShipCustomizeInterface::Process_Input(int key)
 {
 	if (Unknown211) { return(false); }
 	switch (key) {
@@ -1360,7 +1360,7 @@ void ShipCustomizeInterface::Unknown_624E50()
 
 
 		AABoxClass box;
-		Unknown24C->Gadget->Unknown_64(box);
+		Unknown24C->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1415,7 +1415,7 @@ void ShipCustomizeInterface::Unknown_6251F0(Vector2 uv)
 void ShipCustomizeInterface::Unknown_625260()
 {
 	AABoxClass box;
-	Unknown24C->Gadget->Unknown_64(box);
+	Unknown24C->Gadget->Get_Bounding_Box(box);
 	float y = box.Center.Y - box.Extent.Y; float x = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
@@ -1861,8 +1861,8 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 
 
 
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
 }
 

@@ -370,7 +370,7 @@ void CockpitInterface::Unknown_54()
 	gadget = new UIBackGadget(Unknown_497300(InterfaceMesh->Peek_Object()));
 	gadget->Unknown_28(&Layer);
 	Unknown64.Unknown_6870E0(gadget, 0x4F, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 #include "camera_manager.h"
@@ -437,17 +437,17 @@ void CockpitInterface::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x57F080
-void CockpitInterface::Unknown_58()
+void CockpitInterface::Activate()
 {
 	if (Unknown148 == 0) {
 		InterfaceSortScopeClass sort(this);
 		Unknown148 = 1;
 		ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
 		if (avatar) Unknown_582190(avatar, 0);
-		UnknownDC->Unknown_58();
-		Scan->Unknown_58();
+		UnknownDC->Activate();
+		Scan->Activate();
 		Unknown_584110();
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		LocalInterfaceSort view_sort(View, 0);
 		Unknown0B0->Add(Layer.Peek_Scene());
 	}
@@ -641,7 +641,7 @@ void CockpitInterface::Unknown_70(ControlKeysManager *manager)
 	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
-void CockpitInterface::Unknown_74(ControlKeysManager *manager)
+void CockpitInterface::Set_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -699,7 +699,7 @@ template<class C> inline C *Unknown_Cpit_Find_Set_Field2(DeltaContainer *root, c
 
 // 0x5806E0: the steering keys (the client's key ids 2 .. 21; 0x48, 0x4B .. 0x4E taken, others not)
 // (the cases break to one return(true), the client's single 0x58123F; the inner switches list case 3 first, the client's EH state order; the dead Peeks after the case 10 / 11 and case 12 engine tests spend the inline budget so their 0x584000 copies call the find out of line, 0x546710, as the client's: D272)
-bool CockpitInterface::Unknown_68(int key)
+bool CockpitInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
 	bool lock_speed;
@@ -1205,7 +1205,7 @@ void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
 
 
 
-		if (HulkUI) HulkUI->Unknown_58(); else G_ASSERT(HulkUI);
+		if (HulkUI) HulkUI->Activate(); else G_ASSERT(HulkUI);
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(11);
 	}
 }
@@ -1227,7 +1227,7 @@ void CockpitInterface::Unknown_5820C0(bool on)
 		G_ASSERT(CurrentHarvestable == 0);
 		CurrentHarvestable = Scan->Object;
 		G_ASSERT(CurrentHarvestable != 0);
-		Unknown0CC->Unknown_58();
+		Unknown0CC->Activate();
 	} else {
 		CurrentHarvestable = NULL;
 		Unknown0CC->Unknown_5C();
@@ -2037,7 +2037,7 @@ void CockpitInterface::Unknown_584690(IncapacitanceDetailsPacket *packet)
 	Unknown0E0->Unknown_553370(packet->Unknown128);
 	Unknown0E0->Unknown_553500(first);
 	Unknown0E0->Unknown_5537A0(second);
-	Unknown0E0->Unknown_58();
+	Unknown0E0->Activate();
 	Unknown0E4 = true;
 }
 

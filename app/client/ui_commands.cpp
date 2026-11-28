@@ -65,10 +65,10 @@ void UICommandsClass::Unknown_54()
 }
 
 // @0x57C080
-void UICommandsClass::Unknown_58()
+void UICommandsClass::Activate()
 {
 	if (!Active) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Top = -1;
 		Unknown_57C8B0(Commands.size());
 		Unknown_57CB20(true);
@@ -95,7 +95,7 @@ void UICommandsClass::Unknown_60()
 }
 
 // @0x57C320
-bool UICommandsClass::Unknown_68(int key)
+bool UICommandsClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

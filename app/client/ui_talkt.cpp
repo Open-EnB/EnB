@@ -245,7 +245,7 @@ void TalkTreeInterface::Unknown_54()
 	Set_NPC_Name(std::string(" "));
 	Unknown168 = Create_NEW(new DynamicWindowClass("TALK_TREE_WINDOW", 10));
 	Unknown168->Set_Level(3);
-	Unknown_10();
+	Initialize();
 	Unknown_64D230(2);
 	Unknown_64D230(4);
 }
@@ -269,7 +269,7 @@ void TalkTreeInterface::Set_NPC_Name(const std::string &name)
 }
 
 // 0x64C800
-void TalkTreeInterface::Unknown_58()
+void TalkTreeInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
@@ -280,7 +280,7 @@ void TalkTreeInterface::Unknown_58()
 			Unknown_64EDC0(true);
 		}
 		Unknown158 = 0;
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 	}
 }
 
@@ -356,7 +356,7 @@ void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// NAME 1: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
 // NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the SpeechFile erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
-void TalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
+void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 
 
@@ -394,7 +394,7 @@ void TalkTreeInterface::Unknown_90(TalkTreePacketClass *packet)
 
 	FAIL_IF(!packet) return;
 	if (!Active && !ActiveUI) {
-		Unknown_58();
+		Activate();
 	}
 	Clear_Responses(Responses);
 	packet->Swap_Responses(Responses);
@@ -533,7 +533,7 @@ bool TalkTreeInterface::Unknown_64D3E0()
 }
 
 // 0x64D400; D130: the dead Responses.size() read after the second append is not the client's: it sends that append's _Grow out of line as in the client
-bool TalkTreeInterface::Unknown_68(int event_id)
+bool TalkTreeInterface::Process_Input(int event_id)
 {
 	switch (event_id) {
 		case 6:
@@ -651,7 +651,7 @@ void TalkTreeInterface::Unknown_64()
 				ActiveUI = NULL;
 				Unknown_5C();
 			} else {
-				Unknown_58();
+				Activate();
 				ActiveUI = NULL;
 			}
 		}
@@ -801,7 +801,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bool quit)
 {
 	if (!Active) {
-		Unknown_58();
+		Activate();
 	}
 
 

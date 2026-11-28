@@ -114,9 +114,9 @@ public:
 	}
 };
 
-void UnknownSendRootClass::Unknown_48()
+void UnknownSendRootClass::Initialize()
 {
-	DeltaContainer::Unknown_48();
+	DeltaContainer::Initialize();
 	PolicyIncludeAllClass *rule_set = new PolicyIncludeAllClass;
 	Policy = new PolicyClass;
 	Policy->Add(rule_set);
@@ -167,7 +167,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	* DeltaVisitorClass::Visit_Children 0x4B0860 (another object, unattributed).
 **	The same object also has DeltaClass's inline virtuals 0x4A3C50-0x4A3CB0 and DeltaContainer's
 **	vtable 0xAEABE4 and deleting destructor 0x4A3CD0 (emitted here first: compiler-generated).
-**	* UnknownSendRootClass::Unknown_48 0x4A40B0: the always-true condition comes through one inline
+**	* UnknownSendRootClass::Initialize 0x4A40B0: the always-true condition comes through one inline
 **	  layer (New_Always), so its PolicyConditionClass constructor 0x4A4520 stays out of line as in the
 **	  client (and with it the class's deleting destructor 0x4A4540); the rule's name is a named local
 **	  (the client builds it before pushing Add_Rule's other arguments).

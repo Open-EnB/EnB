@@ -643,7 +643,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->Unknown_10();
 	if (target) {
-		target->Unknown_2C(Matrix3D(Location));
+		target->Set_Transform(Matrix3D(Location));
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-unary effect descriptor %d was given for an effect on a point", EffectDescID);
@@ -1607,7 +1607,7 @@ bool TalkTreePacketClass::Process_Packet(void *instance)
 	WWPROFILE("TalkTreePacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->Unknown1298) {
-		sclient->Unknown1298->Unknown_90(this);
+		sclient->Unknown1298->Process_Packet(this);
 	}
 	return(true);
 }
@@ -2174,7 +2174,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Unknown_58(); if (starbase) starbase->Unknown_640110(8); break;
+			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
 			case 1: trade->Unknown_5C(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 2: trade->Unknown_5E3130(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;

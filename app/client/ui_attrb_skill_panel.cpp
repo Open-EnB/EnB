@@ -122,11 +122,11 @@ void Unknown548D60Class::Unknown_54()
 	UnknownD8 = Create_Peek(Unknown_BE67C4->Get_Style("UPGRADE_COSTS_ATT", InterfaceMesh->Peek_Mesh_Object()));
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 3, View, 1, 0);
-	Unknown_10();
+	Initialize();
 }
 
 // @0x548C50
-bool Unknown548D60Class::Unknown_68(int key)
+bool Unknown548D60Class::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -226,7 +226,7 @@ void Unknown548D60Class::Unknown_548D60(SkillDataClass *list, int skill, int ind
 		_snprintf(buffer, sizeof(buffer), " ");
 	}
 	UnknownD8->Change_Text(buffer, 0);
-	Unknown_58();
+	Activate();
 	if (info->Unknown04 == 0 && !maxed) {
 		Unknown_5494E0(true);
 	} else {

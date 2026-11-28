@@ -28,7 +28,7 @@ RadarSystemDataCacheClass::RadarSystemDataCacheClass(ClientObjectClass *player, 
 {
 	if (Player) {
 		PlayerPosition = Player->Unknown_24();
-		PlayerRadius = Player->Unknown_30();
+		PlayerRadius = Player->Get_Radius();
 	}
 }
 
@@ -180,7 +180,7 @@ bool RadarSystemDataCacheClass::Get_Is_In_Range()
 		IsInRange = true;
 	} else {
 		Vector3 pos = ClientObject->Unknown_24();
-		float radius = ClientObject->Unknown_30();
+		float radius = ClientObject->Get_Radius();
 		IsInRange = Unknown_831F90(PlayerPosition, PlayerRadius, pos, radius, range);
 	}
 	IsInRangeValid = true;

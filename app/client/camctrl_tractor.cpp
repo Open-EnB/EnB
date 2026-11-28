@@ -91,7 +91,7 @@ void CameraController08Class::Unknown_797570()
 	if (target) {
 		Vector3 target_pos = target->Unknown_24();
 		Vector3 delta = target_pos - ship->Unknown_24();
-		float radius = target->Unknown_30();
+		float radius = target->Get_Radius();
 		float distance = CameraManagerClass::Unknown_79B6B0();
 		if (!(delta.Length2() < radius * radius + distance * distance)) {
 			return;

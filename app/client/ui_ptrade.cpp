@@ -146,7 +146,7 @@ void PlayerTradeInterface::Unknown_54()
 	FAIL_IF(OtherPIP) return;
 	PlayerPIP = new AvatarPipClass;
 	OtherPIP = new AvatarPipClass;
-	Unknown_10();
+	Initialize();
 }
 
 // 0x5E26D0
@@ -168,7 +168,7 @@ void PlayerTradeInterface::Unknown_5E2F70(bool on)
 }
 
 // 0x5E26F0
-void PlayerTradeInterface::Unknown_58()
+void PlayerTradeInterface::Activate()
 {
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass sort(this);
@@ -177,7 +177,7 @@ void PlayerTradeInterface::Unknown_58()
 		Unknown0DC = sclient->PDAWindow->Unknown_695780(false);
 		PlayerPIP->Unknown_7E36B0(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
 		OtherPIP->Unknown_7E36B0(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		int id = ((ClientClass *)Client)->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));
@@ -237,7 +237,7 @@ void PlayerTradeInterface::Unknown_60()
 
 // 0x5E2CE0
 
-bool PlayerTradeInterface::Unknown_68(int key)
+bool PlayerTradeInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client(); int avatar; int id; // NAME 1 [avatar, id]: neutral (D10)
 	switch (key) {
@@ -253,7 +253,7 @@ bool PlayerTradeInterface::Unknown_68(int key)
 		case 4:
 		{
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0B4->Unknown_58();
+			Unknown0B4->Activate();
 			char text[0x14];
 			if (Unknown0E0 > MoneyClass()) {
 				_snprintf(text, sizeof(text), "%d", Unknown0E0.Amount);
@@ -424,8 +424,8 @@ void PlayerTradeInterface::Unknown_5E3750(bool on)
 		Unknown0BC[i]->Unknown_40(on);
 	}
 	if (on) {
-		if (!Unknown0AC->Active) Unknown0AC->Unknown_58();
-		if (!Unknown0B0->Active) Unknown0B0->Unknown_58();
+		if (!Unknown0AC->Active) Unknown0AC->Activate();
+		if (!Unknown0B0->Active) Unknown0B0->Activate();
 	} else {
 		if (Unknown0AC->Active) Unknown0AC->Unknown_5C();
 		if (Unknown0B0->Active) Unknown0B0->Unknown_5C();

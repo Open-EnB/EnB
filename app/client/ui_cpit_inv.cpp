@@ -43,10 +43,10 @@ UICpitInvClass::~UICpitInvClass()
 }
 
 // @0x5852D0
-void UICpitInvClass::Unknown_58()
+void UICpitInvClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	SlotDataInterface::Unknown_58();
+	SlotDataInterface::Activate();
 
 
 
@@ -112,7 +112,7 @@ void UICpitInvClass::Unknown_54()
 }
 
 // @0x585780
-bool UICpitInvClass::Unknown_68(int key)
+bool UICpitInvClass::Process_Input(int key)
 {
 	switch (key) {
 		case 9:
@@ -121,7 +121,7 @@ bool UICpitInvClass::Unknown_68(int key)
 		case 10:
 			break;
 		default:
-			return(SlotDataInterface::Unknown_68(key));
+			return(SlotDataInterface::Process_Input(key));
 	}
 	return(true);
 }

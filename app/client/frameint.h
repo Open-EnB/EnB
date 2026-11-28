@@ -20,10 +20,10 @@ public:
 	FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene);	// 0x53E970  // NAME 1 [view, scene]: what 0x50C690 passes
 	virtual ~FrameInterfaceClass();						// 0x53EA70 (deleting 0x53EA40)
 	virtual void Unknown_54();							// +0x54 0x53EAA0 (empty)
-	virtual void Unknown_58();							// +0x58 0x53EAC0 (the base's)
+	virtual void Activate();							// +0x58 0x53EAC0 (the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x53EAE0 (the base's)
 	virtual void Unknown_60();							// +0x60 0x53EB00 (the frame: the rate, the statistics, Message_Stat)
-	virtual bool Unknown_68(int key);					// +0x68 0x53F2A0 (key 0: the lowest and highest reset; G_ASSERT line 299 otherwise)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x53F2A0 (key 0: the lowest and highest reset; G_ASSERT line 299 otherwise)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 
 	float FrameRate;									// +0x84 (nine tenths the last, one tenth this frame's)  // NAME 2: 'Frame Rate = %4.0f'
 	float MinFrameRate;									// +0x88 (starts at 99.4)  // NAME 1: what it keeps

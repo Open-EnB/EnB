@@ -76,7 +76,7 @@ public:
 	ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2);	// 0x622180 (charview.cpp's 0x679160: the mode before was 5, 0; unknown2 a bool: the client tests it as a byte, mov al,[esp+0x50]; test al,al)  // NAME 1 [view, layer, unknown, unknown2]: as charview.cpp's
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
-	virtual bool Unknown_68(int key);				// +0x68 0x623080 (the events)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual bool Unknown_78(void *arg);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [arg]: InterfaceClass's
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)

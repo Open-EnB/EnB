@@ -50,7 +50,7 @@ UIDynamicWindowClass::~UIDynamicWindowClass()
 }
 
 // 0x58A2C0
-void UIDynamicWindowClass::Unknown_58()
+void UIDynamicWindowClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
@@ -58,7 +58,7 @@ void UIDynamicWindowClass::Unknown_58()
 		Vector2 size = MainWindow->Get_Min_Size();
 		MainWindow->Layout_Size(size);
 		MainWindow->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -70,7 +70,7 @@ void UIDynamicWindowClass::Unknown_5C()
 }
 
 // 0x58A3C0
-bool UIDynamicWindowClass::Unknown_68(int key)
+bool UIDynamicWindowClass::Process_Input(int key)
 {
 	if (key != 0xFFFFFF) {
 		InterfaceSortScopeClass sort(this);

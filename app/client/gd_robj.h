@@ -38,7 +38,7 @@ public:
 	virtual bool Unknown_30(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)
-	virtual void Unknown_64(AABoxClass &box);							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_74();											// +0x74 0x66C5F0 (the model into the layer's scene)
 	virtual void Unknown_78();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral

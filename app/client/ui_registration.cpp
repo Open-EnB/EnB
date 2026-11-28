@@ -463,7 +463,7 @@ void RegistrationInterface::Unknown_5F1940()
 }
 
 // @0x5F1A10 (the cases in the jump table's layout order, each through the file's own members as the client inlines them; key 0x30 reads 0xBE5BC4 in the case)
-bool RegistrationInterface::Unknown_68(int key)
+bool RegistrationInterface::Process_Input(int key)
 {
 	if (Flags.UnknownC5 || !Active) {
 		return false;
@@ -1271,8 +1271,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	Unknown_5F3600();
 	if (state == 0x18) {
 		UnknownD4 = 0x18;
-		InterfaceClass::Unknown_58();
-		Unknown_58();
+		InterfaceClass::Activate();
+		Activate();
 		TheDX8MeshRenderer.Invalidate();
 		return;
 	}
@@ -1810,8 +1810,8 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
 			break;
 	}
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // D272: dead reads (nested budget for case 0xC 0x6092D0 cuts)
 }
 

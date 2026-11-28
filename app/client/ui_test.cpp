@@ -36,7 +36,7 @@ void UITestClass::Unknown_54()
 }
 
 // 0x64FB30
-void UITestClass::Unknown_58()
+void UITestClass::Activate()
 {
 	char section[256];
 	char value[256];
@@ -71,7 +71,7 @@ void UITestClass::Unknown_58()
 			UIMeshClass *mesh = new UIMeshClass(value, 1);
 			Windows.Add(new Unknown5BB320Class(mesh, View, Layer));
 			Windows[i]->Unknown_54();
-			Windows[i]->Unknown_58();
+			Windows[i]->Activate();
 			View->Unknown_6B4940(Windows[i]);
 			Unknown_BE67C4->Add(mesh->InterfaceMesh);
 			i++;
@@ -104,7 +104,7 @@ void UITestClass::Unknown_60()
 }
 
 // 0x650080
-bool UITestClass::Unknown_68(int key)
+bool UITestClass::Process_Input(int key)
 {
 	return(false);
 }

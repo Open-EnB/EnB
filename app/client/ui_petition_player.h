@@ -17,11 +17,11 @@ public:
 	UIPetitionPlayerClass(SpaceClientClass *client);				// 0x5D5740 (deleting 0x5D57B0)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIPetitionPlayerClass();					// 0x5D57E0
 	virtual void Unknown_54();							// +0x54 0x5D5880 ('hsi04a': the buttons, the back gadget at 'frame04', the PIP)
-	virtual void Unknown_58();							// +0x58 0x5D5A50 (the base's)
+	virtual void Activate();							// +0x58 0x5D5A50 (the base's)  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5D5A70 (the base's)
 	virtual void Unknown_60();							// +0x60 0x5D5A90 (a closed page released, then the PIP's)
 	virtual void Unknown_64();							// +0x64 0x5D5B50 (empty)
-	virtual bool Unknown_68(int key);					// +0x68 0x5D5B70 (1 exit, 2-6 the players page)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x5D5B70 (1 exit, 2-6 the players page)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D5EC0 (InterfaceClass's, then the page's)  // NAME 1 [view, arg]: intrface.h's
 	void Unknown_5D5F00(int key);						// 0x5D5F00 (buttons 2-6 on but key's; inlined into 0x5D5B70)  // NAME 1 [key]: Unknown_68's
 	void Unknown_5D5F40();								// 0x5D5F40 (buttons 2-6 on; inlined into 0x5D5A90)

@@ -175,7 +175,7 @@ void MissionInterface::Unknown_54()
 	UnknownB8->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownB8, 6, View, 1, 0);
 
-	Unknown_10();
+	Initialize();
 }
 
 // auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
@@ -185,11 +185,11 @@ template<class C> inline C *Unknown_Find_Field_Outlined(DeltaContainer *root, co
 
 
 // 0x5C4BB0
-void MissionInterface::Unknown_58()
+void MissionInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		Unknown5BB320Class::Unknown_58();
+		Unknown5BB320Class::Activate();
 		UnknownBC = 0;
 		Unknown_5C5330(true);
 	}
@@ -257,7 +257,7 @@ void MissionInterface::Unknown_60()
 }
 
 // 0x5C4EA0
-bool MissionInterface::Unknown_68(int key)
+bool MissionInterface::Process_Input(int key)
 {
 	if (key >= 1 && key <= MISSIONS_PER_PAGE) {
 		int index = key - 1;
@@ -366,7 +366,7 @@ void MissionInterface::Unknown_5C5330(bool arg)
 	GadgetSlider *slider = UnknownB8;
 	int page = UnknownBC;
 	if ((int)slider->Value != page) {
-		slider->Unknown_A4((float)page, false);
+		slider->Set_Value((float)page, false);
 	}
 }
 

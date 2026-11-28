@@ -98,11 +98,11 @@ void UIOptionSliderClass::Unknown_54()
 }
 
 // 0x5CF230
-void UIOptionSliderClass::Unknown_58()
+void UIOptionSliderClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown_5CF6C0();
 		Unknown_5CF580();
 	}
@@ -125,7 +125,7 @@ void UIOptionSliderClass::Unknown_60()
 }
 
 // 0x5CF310
-bool UIOptionSliderClass::Unknown_68(int key)
+bool UIOptionSliderClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -214,7 +214,7 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 			Sliders[i]->Unknown_66FA90(100.0f, 1.0f, true);
 			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
 			if (option) {
-				Sliders[i]->Unknown_A4(option->Get_Value(), false);
+				Sliders[i]->Set_Value(option->Get_Value(), false);
 			}
 			Values[i] = option->Get_Value();
 		}

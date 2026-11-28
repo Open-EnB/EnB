@@ -64,12 +64,12 @@ void UIPetitionPlayerEntryClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x5D6440
-void UIPetitionPlayerEntryClass::Unknown_58()
+void UIPetitionPlayerEntryClass::Activate()
 {
 	if (!Active) {
-		UIPetitionEntryClass::Unknown_58();
+		UIPetitionEntryClass::Activate();
 		if (Active) {
-			PlayerName->Unknown_58();
+			PlayerName->Activate();
 		}
 	}
 }
@@ -302,7 +302,7 @@ void UIPetitionPlayerNameClass::Unknown_60()
 
 template<> inline DeltaString *Unknown_Find_Set_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Unknown70) { return(t); } } return(NULL); }	// auxdata.h's Find_Set_Field instance spelled out: its six dead reads (D272, provisional) send rtti.h's Cast 0x5469C0 out of line at both lookups of 0x5D6EE0 (five or seven: not exact)
 // 0x5D6EE0
-bool UIPetitionPlayerNameClass::Unknown_68(int key)
+bool UIPetitionPlayerNameClass::Process_Input(int key)
 {
 	FAIL_IF(!NameEditor) return(false);
 	switch (key) {

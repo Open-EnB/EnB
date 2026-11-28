@@ -135,7 +135,7 @@ DeltaContainer::~DeltaContainer()
 }
 
 
-void DeltaContainer::Unknown_48()
+void DeltaContainer::Initialize()
 {
 	int index = 0;
 	Set_Parent(0, 0, index);

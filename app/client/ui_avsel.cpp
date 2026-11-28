@@ -431,7 +431,7 @@ void AvatarSelectionInterface::Unknown_60()
 
 // (cases 7 and 8 are if / else arms under one return true each, with their own copy of the FE01C block, and the function ends in return false: VC6 then loads 1 per case, holds -1 in esi and the key in ebx, and cross-jumps the copies as the client)
 // 0x55D060
-bool AvatarSelectionInterface::Unknown_68(int key)
+bool AvatarSelectionInterface::Process_Input(int key)
 {
 	if (Unknown0F4 > -1 || Unknown0F0 != 0.0f) {
 		Unknown_55EF90();
@@ -819,7 +819,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 		}
 	}
 	if (!active) {
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -1177,8 +1177,8 @@ void AvatarSelectionInterface::Unknown_55F760()
 	Unknown64.Unknown_6870E0(Unknown114, 4, View, 1, 0);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)2);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 }
 
 
@@ -1219,8 +1219,8 @@ void AvatarSelectionInterface::Unknown_55FBB0()
 	((ControlKeyListClass *)Unknown4C)->Remove(KernelEventClass(0x1B));
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)7);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)10);
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 }
 
 

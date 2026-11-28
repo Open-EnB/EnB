@@ -61,13 +61,13 @@ UIMountClass::~UIMountClass()
 }
 
 // 0x5C7570
-void UIMountClass::Unknown_58()
+void UIMountClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	Build();
 	if (Built) {
 		Shown = false;
-		UIInvClass::Unknown_58();
+		UIInvClass::Activate();
 	}
 }
 

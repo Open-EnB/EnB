@@ -19,7 +19,7 @@ public:
 	GadgetInvSlider(UIInvClass *inventory, LayerClass *layer);	// 0x669FB0 (FAIL_IFs '!Inventory' l.34, '!SlotData' l.37)  // NAME 3 [inventory]: the FAIL_IF's; NAME 1 [layer]: GadgetSlider's
 	virtual ~GadgetInvSlider();						// +0x00 0x66A190 (deleting 0x66A160)
 	virtual bool Unknown_30(float x, float y);			// +0x30 0x66A280 (the count refreshed, then the base's)  // NAME 1 [x, y]: GadgetClass's
-	virtual void Unknown_A4(float val, bool arg2);		// +0xA4 0x66A2B0 (the base's, then the inventory scrolled: 0x62E940)  // NAME 1 [val, arg2]: GadgetSlider's
+	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66A2B0 (the base's, then the inventory scrolled: 0x62E940)  // NAME 1 [val, arg2]: GadgetSlider's  // NAME 3: override of the NAME 5 virtual
 	void Unknown_66A300(int a, int b);					// 0x66A300 (FAIL_IFs '!Inventory' l.90, '!Is_Attached()' l.91: +0x130 / +0x134 by the slider's direction)  // NAME 1 [a, b]: neutral
 	void Unknown_66A3C0(bool force);					// 0x66A3C0 (FAIL_IFs l.106 / 108 / 109 / 110: the notches from the inventory's count)  // NAME 1 [force]: neutral
 	void Unknown_66A4E0(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x66A4E0 (FAIL_IF '!event' l.127: the signal's callback)  // NAME 3 [event]: the FAIL_IF's; NAME 1 [slot_data]: as ui_slot_data.cpp's

@@ -75,7 +75,7 @@ SlotDataGadget::SlotDataGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderCla
 
 SlotDataGadget::~SlotDataGadget()
 {
-	Unknown_AC(-1);
+	Set_Slot(-1);
 	REF_PTR_RELEASE(SlotRender);
 	SlotIFace = NULL;
 }
@@ -93,7 +93,7 @@ SlotDataGadget::~SlotDataGadget()
 
 
 
-void SlotDataGadget::Unknown_AC(int slot)
+void SlotDataGadget::Set_Slot(int slot)
 {
 	FAIL_IF(!SlotRender) return;
 	SlotRender->Unknown_40(slot);

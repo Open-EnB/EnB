@@ -213,7 +213,7 @@ int ChatWindowClass::Unknown_10(int unknown)
 	return result;
 }
 
-bool ChatWindowClass::Unknown_14(const char *command)
+bool ChatWindowClass::Handle_Chat_Command(const char *command)
 {
 	if (strncmp(command, "/chat render", strlen("/chat render")) == 0) {
 		UnknownA0 = atoi(command + strlen("/chat render") + 1);
@@ -567,10 +567,10 @@ void ChatWindowClass::Unknown_680790()
 		}
 		Unknown74->Unknown_66FA90((float)total, (float)Unknown48, true);
 		if (at_end) {
-			Unknown74->Unknown_A4((float)(Unknown98 - Unknown48), true);
+			Unknown74->Set_Value((float)(Unknown98 - Unknown48), true);
 		}
 	} else if (pos != Get_Slider_Value()) {
-		Unknown74->Unknown_A4((float)pos, false);
+		Unknown74->Set_Value((float)pos, false);
 	}
 	Unknown94 = Get_Slider_Value();
 	Unknown74->Unknown_8C(Unknown9E);

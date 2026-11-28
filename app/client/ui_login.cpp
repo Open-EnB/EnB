@@ -228,7 +228,7 @@ public:
 	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer]: what 0x679160 passes
 	virtual ~LoginInterface();							// 0x5AD380 (slot 0x5AD350)
 	virtual void Unknown_60();							// 0x5AD540 (every frame)
-	virtual bool Unknown_68(int key);					// 0x5AD610 (the buttons)
+	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 3: override of the NAME 5 virtual
 	void Unknown_5ADA50();								// 0x5ADA50 (slot +0x60's first call)
 	void Unknown_5AEA60();								// 0x5AEA60 (once the task's +0x1D is set: the account expiry)
 	bool Unknown_5AE120();								// 0x5AE120: no character in any of the five slots
@@ -433,7 +433,7 @@ void LoginInterface::Unknown_60()
 
 
 // 0x5AD610
-bool LoginInterface::Unknown_68(int key)
+bool LoginInterface::Process_Input(int key)
 {
 	if (Unknown0C8) return(false);
 	if (Unknown0C9) return(false);
@@ -795,8 +795,8 @@ void LoginInterface::Unknown_5AE590()
 		Unknown64.Unknown_6870E0(AccountButtons[i], i + 1, View, 1, 0);
 	}
 	Unknown_5AE8E0(true);
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 }
 
 
@@ -826,8 +826,8 @@ void LoginInterface::Unknown_5AE7F0()
 	G_ASSERT(AccountMenu);
 	model->Remove_Sub_Object(AccountMenu.Peek());
 	AccountMenu = NULL;
-	InterfaceClass::Unknown_58();
-	Unknown_58();
+	InterfaceClass::Activate();
+	Activate();
 }
 
 

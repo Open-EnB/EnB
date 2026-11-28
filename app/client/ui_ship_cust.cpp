@@ -205,7 +205,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	Unknown330 = new SClientUnknown1334Class;
 	Unknown330->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1B);
-	Unknown_10();
+	Initialize();
 	Unknown_7C((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
 	Unknown_61E8E0(1);
@@ -242,7 +242,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 
 
 // @0x619470
-bool StarbaseShipCustomizeInterface::Unknown_68(int key)
+bool StarbaseShipCustomizeInterface::Process_Input(int key)
 {
 	if (Unknown235) { return(false); }
 	if (!Unknown334) { return(true); }
@@ -841,7 +841,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 	}
 	if ((Unknown300->Gadget->Unknown64 || Unknown300->Gadget->Unknown65) && Unknown300->Unknown08) {
 		AABoxClass box;
-		Unknown300->Gadget->Unknown_64(box);
+		Unknown300->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -888,7 +888,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B510(Vector2 uv)
 void StarbaseShipCustomizeInterface::Unknown_61B580()
 {
 	AABoxClass box;
-	Unknown300->Gadget->Unknown_64(box);
+	Unknown300->Gadget->Get_Bounding_Box(box);
 	float y = box.Center.Y - box.Extent.Y; float x = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
@@ -1228,7 +1228,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(1);
 			Unknown_61D260();
 			break;
@@ -1263,7 +1263,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));	// dead reads (D272), evaluated before the call (after it: 49): with the three at the end, the client's lookup mix
 			Unknown_61B580();
 			Unknown_61D260();
@@ -1287,7 +1287,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61DAB0();
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(2);
 			{
 				int last = Unknown330->TextureArray.size() - 8;
@@ -1324,7 +1324,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);
-			Unknown_58();
+			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = Unknown_BE67C4->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());

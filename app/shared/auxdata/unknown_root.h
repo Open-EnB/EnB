@@ -51,7 +51,7 @@ class UnknownSendRootClass : public UnknownRootClass
 public:
 	UnknownSendRootClass(int unknown, const char *name);	// 0x4A3FF0 (name isn't used: the client's root is named "Hull")
 	virtual ~UnknownSendRootClass();							// +0x04 0x4A4590 (deleting 0x4A4080)
-	virtual void Unknown_48();										// +0x48 0x4A40B0
+	virtual void Initialize();										// +0x48 0x4A40B0  // NAME 3: override of the NAME 5 virtual
 	// 0x4A4660 (no caller in the client): sets the change table's time, rescans it when a field
 	// moved, and encodes when something changed
 	LinearBuffer *Encode_Changes(unsigned int time);  // NAME 2: describes what it does

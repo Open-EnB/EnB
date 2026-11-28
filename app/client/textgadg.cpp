@@ -458,13 +458,13 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 	}
 }
 
-void UnknownTextGadgetClass::Unknown_64(AABoxClass &box)
+void UnknownTextGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	if (Text) {
 		box = Text->Get_Bounding_Box();
 		return;
 	}
-	GadgetClass::Unknown_64(box);
+	GadgetClass::Get_Bounding_Box(box);
 }
 
 void UnknownTextGadgetClass::Unknown_28(LayerClass *layer)

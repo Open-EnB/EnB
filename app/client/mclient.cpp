@@ -160,7 +160,7 @@ void MovieClientClass::Process_Packets()
 }
 
 // 0x7EC990
-void MovieClientClass::Unknown_10()
+void MovieClientClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {

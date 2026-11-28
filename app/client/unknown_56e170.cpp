@@ -117,7 +117,7 @@ void UIChatReplyListClass::Unknown_56EC50()
 }
 
 // 0x56ED10
-void UIChatReplyListClass::Unknown_58()
+void UIChatReplyListClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -128,7 +128,7 @@ void UIChatReplyListClass::Unknown_58()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
@@ -143,7 +143,7 @@ void UIChatReplyListClass::Unknown_5C()
 }
 
 // 0x56EE70
-bool UIChatReplyListClass::Unknown_68(int key)
+bool UIChatReplyListClass::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;

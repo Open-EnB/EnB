@@ -318,7 +318,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 		if (*text != 0) {
 
 
-			if (*text != '/' || !Client->Unknown_34(text)) {
+			if (*text != '/' || !Client->Handle_Command(text)) {
 				switch (channel) {
 					case 6:
 					case 7:

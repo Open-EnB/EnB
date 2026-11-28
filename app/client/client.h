@@ -145,7 +145,7 @@ public:
 	virtual void Shutdown() = 0;						// +0x04: ClientTaskClass::Shutdown  // NAME 2: what SpaceClientClass's does
 	virtual void Unknown_08() = 0;						// +0x08
 	virtual void Process_Packets() = 0;					// +0x0C (SpaceClientClass: 'SpaceClientClass::Process_Packets')  // NAME 3: SpaceClientClass's string names its override
-	virtual void Unknown_10() = 0;						// +0x10
+	virtual void Process_Messages() = 0;						// +0x10  // NAME 3: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused) = 0;				// +0x14: ClientTaskClass::Sector, 0 .. 5  // NAME 2: what SpaceClientClass's does  // NAME 1 [focused]: Is_Focused()
 	virtual int As_Space_Client() { return(0); }			// +0x18 0x7268E0  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
 	virtual int Unknown_1C() { return(0); }				// +0x1C 0x726900
@@ -156,7 +156,7 @@ public:
 	virtual ClientObjectClass *Get_Avatar() { return(Find_Object(AvatarID)); }	// +0x28 0x726940 (D123)  // NAME 2: what it does
 	virtual unsigned Set_Ship_ID(unsigned id) { unsigned old = ShipID; ShipID = id; return(old); }	// +0x2C 0x726A00  // NAME 2: what it does (Get_Ship's id)
 	virtual ClientObjectClass *Get_Ship() { return(Find_Object(ShipID)); }	// +0x30 0x726A30  // NAME 2: client.cpp's FAIL_IF '!ship' on its result
-	virtual bool Unknown_34(const char *text);			// +0x34 0x7281F0: false (SpaceClientClass 0x74ABC0: the chat line's commands)  // NAME 1 [text]: SpaceClientClass's
+	virtual bool Handle_Command(const char *text);			// +0x34 0x7281F0: false (SpaceClientClass 0x74ABC0: the chat line's commands)  // NAME 1 [text]: SpaceClientClass's  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Toggle_Debug_Mode(int unused);			// +0x38 0x728210 (ret 4: an argument it ignores)  // NAME 2: what it does  // NAME 1 [unused]: never read
 	virtual void Set_Debug_Mode(bool on);				// +0x3C 0x728240 (SpaceClientClass's override logs 'Debug mode turned %s.')  // NAME 2: what it does
 	virtual void Add_Object(ClientObjectClass *object);	// +0x40 0x7274D0 (the assert names 'object')  // NAME 2: what it does

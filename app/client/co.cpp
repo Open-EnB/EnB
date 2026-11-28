@@ -294,7 +294,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 			RenderObject->Add(scene);
 		}
 		RenderObject->Set_Render_Hook(new UnknownB007A4Class);
-		Unknown_38();
+		Update_Radius();
 		if (Unknown118) {
 			Unknown118->Attach_To_Object(RenderObject, -1);
 		}
@@ -317,7 +317,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 }
 
 // 0x6F39F0
-void ClientObjectClass::Unknown_38()
+void ClientObjectClass::Update_Radius()
 {
 	if (RenderObject) {
 		static INIClass ini;

@@ -162,13 +162,13 @@ void UITreeMClass::Add_Child(int id, const char *string, int parent)
 }
 
 
-void UITreeMClass::Unknown_58()
+void UITreeMClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -188,7 +188,7 @@ void UITreeMClass::Unknown_60()
 
 
 // NOT EXACT (0.27, inline-budget): the client calls Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops; ours inlines it
-bool UITreeMClass::Unknown_68(int key)
+bool UITreeMClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

@@ -140,7 +140,7 @@ void GutterRadarClass::Update(RadarSystemDataCacheClass *entry)
 	FAIL_IF(!co) return;
 
 	Vector3 pos = co->Unknown_24();
-	float radius = co->Unknown_30();
+	float radius = co->Get_Radius();
 	bool on_screen = Project(pos, radius);
 	float icon_scale = Get_Icon_Scale(pos, radius); float scale = gdata->Update(Position, Size, on_screen, Scene, icon_scale);
 	if (co == Reticle08->Peek_Client_Object()) {

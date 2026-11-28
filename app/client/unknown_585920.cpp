@@ -93,7 +93,7 @@ void UIAvatrPullClass::Unknown_5859A0()
 {
 	if (Gadget && Pull) {
 		AABoxClass box;
-		Gadget->Unknown_64(box);
+		Gadget->Get_Bounding_Box(box);
 		Matrix3D m = Pull->Get_Transform();
 		m.Set_X_Translation(box.Center.X);
 		m.Set_Y_Translation(box.Center.Y);

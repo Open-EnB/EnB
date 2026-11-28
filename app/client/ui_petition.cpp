@@ -84,7 +84,7 @@ void UIPetitionClass::Unknown_64()
 }
 
 // 0x5D38F0
-bool UIPetitionClass::Unknown_68(int key)
+bool UIPetitionClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -165,7 +165,7 @@ void UIPetitionClass::Unknown_5D3F80()
 			Unknown_5C();
 			Closed = 2;
 		} else if (!Active) {
-			Unknown_58();
+			Activate();
 		}
 		Page = NULL;
 		Unknown_5D40B0();

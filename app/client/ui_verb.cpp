@@ -108,16 +108,16 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 }
 
 
-VerbInterface::~VerbInterface() { Unknown_88(NULL); }
+VerbInterface::~VerbInterface() { Set_Client_Object(NULL); }
 
 
-void VerbInterface::Unknown_54() { Unknown_10(); }
+void VerbInterface::Unknown_54() { Initialize(); }
 
 
-void VerbInterface::Unknown_58()
+void VerbInterface::Activate()
 {
 	if (!Is_Active()) {
-		InterfaceClass::Unknown_58();
+		InterfaceClass::Activate();
 	}
 }
 
@@ -133,7 +133,7 @@ void VerbInterface::Unknown_5C()
 void VerbInterface::Unknown_60() {}
 
 
-bool VerbInterface::Unknown_68(int event)
+bool VerbInterface::Process_Input(int event)
 {
 	SpaceClientClass *client = (SpaceClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client()->As_Space_Client();
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
@@ -260,7 +260,7 @@ bool VerbInterface::Unknown_68(int event)
 }
 
 // NOT EXACT: inline budget (the first Clear_Buttons copy: the client calls size(), inlines erase); the second copy matches
-void VerbInterface::Unknown_88(ClientObjectClass *object)
+void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 {
 	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
 	if (object != old) {
@@ -292,7 +292,7 @@ void VerbInterface::Unknown_88(ClientObjectClass *object)
 			G_ASSERT(Buttons.empty());
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F610(object->Get_Game_ID(), this);
-			Unknown_58();
+			Activate();
 		}
 	}
 }
@@ -315,7 +315,7 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 		Add_Verb(*it);
 	}
 	if (is_active) {
-		Unknown_58();
+		Activate();
 	}
 }
 
@@ -337,7 +337,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 		Add_Verb(*it2);
 	}
 	if (is_active) {
-		Unknown_58();
+		Activate();
 	}
 }
 

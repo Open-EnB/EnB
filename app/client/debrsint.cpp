@@ -81,10 +81,10 @@ DebrisInterfaceClass::~DebrisInterfaceClass()
 }
 
 // 0x53D960
-void DebrisInterfaceClass::Unknown_58()
+void DebrisInterfaceClass::Activate()
 {
 	Fields[Mode]->Add(Peek_Scene());
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 }
 
 // 0x53D9A0
@@ -149,7 +149,7 @@ void DebrisInterfaceClass::Unknown_60()
 
 
 // 0x53D9F0
-bool DebrisInterfaceClass::Unknown_68(int key)
+bool DebrisInterfaceClass::Process_Input(int key)
 {
 	DebrisFieldClass *field = Fields[Mode];
 	switch (key) {
@@ -157,7 +157,7 @@ bool DebrisInterfaceClass::Unknown_68(int key)
 			if (Active) {
 				Unknown_5C();
 			} else {
-				Unknown_58();
+				Activate();
 			}
 			break;
 		case 1:

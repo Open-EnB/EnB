@@ -55,10 +55,10 @@ class DebrisInterfaceClass : public InterfaceClass	// NAME 3: class-from-file (D
 public:
 	DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 1 [view, scene, ini]: what 0x50C690 passes
 	virtual ~DebrisInterfaceClass();					// 0x53D840 (deleting 0x53D7D0)
-	virtual void Unknown_58();							// +0x58 0x53D960: the shown field into the scene, then the base's
+	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x53D9A0: the base's, then the shown field out
 	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)
-	virtual bool Unknown_68(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 1 [key]: InterfaceClass's
+	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 1 [ini]: InterfaceClass's
 
 	void Set_Mode(unsigned mode);						// 0x53DFB0 (SpaceClientClass's DebrisMode, through the main view's 0x513CD0)  // NAME 2: what it sets; NAME 2 [mode]: DebrisMode

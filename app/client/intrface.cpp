@@ -172,7 +172,7 @@ InterfaceClass::~InterfaceClass()
 
 
 
-void InterfaceClass::Unknown_58()
+void InterfaceClass::Activate()
 {
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (!Active && View && Unknown44) {
@@ -230,7 +230,7 @@ void InterfaceClass::Unknown_5C()
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceClass::Unknown_541830, KeysSavedEvent());
 		}
-		Unknown_74(manager);
+		Set_Control_Keys(manager);
 		Unknown64.Unknown_6872A0(View->Get_Unknown04(), Unknown78);
 		Unknown58.Unknown_686EE0();
 		Active = false;
@@ -268,7 +268,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (view == View) {
 		if (View && arg) {
-			Unknown_58();
+			Activate();
 		}
 		return;
 	}
@@ -300,7 +300,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 		Unknown58.Unknown_686F10(View->Unknown_50());
 		View->Unknown_6B4940(this);
 		if (arg) {
-			Unknown_58();
+			Activate();
 		}
 	} else {
 		REF_PTR_RELEASE(((RefCountClass *&)Unknown44));
@@ -400,7 +400,7 @@ void InterfaceClass::Unknown_541830(KeysSavedEvent *event, ControlKeysManager *k
 {
 	FAIL_IF(!key_manager) return;
 	Unknown4C.Unknown_721F80(View->Get_Unknown04(), this);
-	Unknown_74(key_manager);
+	Set_Control_Keys(key_manager);
 	Unknown_70(key_manager);
 	Unknown4C.Unknown_721F40(View->Get_Unknown04(), Unknown70, this);
 }

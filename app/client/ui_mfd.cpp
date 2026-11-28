@@ -229,7 +229,7 @@ void MFDInterface::Unknown_54()
 		Unknown64.Unknown_6870E0(gadget, i, View, 1, 0);
 	}
 	UnknownC8 = new UIPowerClass(RObj, &Layer, (CockpitInterface *)this, -1);
-	Unknown_10();
+	Initialize();
 	MFDInterface::Unknown_88((ClientObjectClass *)-1);
 }
 
@@ -252,10 +252,10 @@ MFDInterface::~MFDInterface()
 	Unknown_5BF4D0();
 }
 
-void MFDInterface::Unknown_58()
+void MFDInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	InterfaceClass::Unknown_58();
+	InterfaceClass::Activate();
 	Current = 0;
 	Unknown_5BCB30();
 }
@@ -267,7 +267,7 @@ void MFDInterface::Unknown_5C()
 	Current = 0;
 }
 
-bool MFDInterface::Unknown_68(int key)
+bool MFDInterface::Process_Input(int key)
 {
 	bool shift = ((Unknown_BE5F34 >> 4) & 1) != 0;
 	bool object = Object != NULL;
@@ -681,7 +681,7 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 		Vector3 a = value.Self->Unknown_24();
 		Vector3 b = value.Target->Unknown_24();
 		float dist = (b - a).Length();
-		dist = dist - (value.Self->Unknown_30() + value.Target->Unknown_30());
+		dist = dist - (value.Self->Get_Radius() + value.Target->Get_Radius());
 		if (dist < 0.0f) {
 			dist = 0.0f;
 		}

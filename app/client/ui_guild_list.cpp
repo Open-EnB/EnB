@@ -65,14 +65,14 @@ void UIGuildListClass::Unknown_54()
 }
 
 // 0x81E5C0
-void UIGuildListClass::Unknown_58()
+void UIGuildListClass::Activate()
 {
 	if (!Is_Active()) {
-		ChatPanelUIBase::Unknown_58();
+		ChatPanelUIBase::Activate();
 		Unknown0AC.clear();
 		Top = -1;
 		Unknown_81E9A0(0);
-		Slider->Unknown_A4(0.0f, false);
+		Slider->Set_Value(0.0f, false);
 		Unknown_81EC50(true);
 		if (Unknown0BC[0]) {
 			((RenderObjGadgetClass *)Unknown0BC[0])->Unknown_66C360();
@@ -100,7 +100,7 @@ void UIGuildListClass::Unknown_60()
 }
 
 // 0x81E920
-bool UIGuildListClass::Unknown_68(int key)
+bool UIGuildListClass::Process_Input(int key)
 {
 	if (key > 0 && key <= 2) {
 		SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
