@@ -187,12 +187,12 @@ void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (the pointer's position,
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 3: the assert's (the ship's BuffArray.N.Elements count)
 template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 1: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
-// NOT EXACT: inline-budget (the client calls string::assign out of line for the first two strings, inlines the third)
+// (the removal time a named local, its own slot as the client's; three dead Children.size() reads on the empty path: D272)
 static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 [Unknown_5615C0, info, buff]: neutral (D10)
 {
 	info.Set_Scrub_Type_Name(std::string(buff->ScrubTypeName.Get()));
 	info.Set_Is_Permanent(buff->IsPermanent.Value);
-	info.Set_Buff_Removal_Time(DurationClass(buff->BuffRemovalTime.Value));
+	DurationClass removal_time(buff->BuffRemovalTime.Value); info.Set_Buff_Removal_Time(removal_time);	// NAME 1 [removal_time]: neutral (D10)
 	unsigned int buff_element_count = buff->Elements.Children.size();
 	G_ASSERT(buff_element_count == MAX_BUFF_ELEMENTS);
 	for (unsigned int i = 0; i < buff_element_count; i++) {
@@ -203,9 +203,9 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 
 
 		G_ASSERT(source_object.empty() == (magnitude == 0));
-		if (!source_object.empty()) {
-			info.Add_Element(BuffElementStruct(source_entity, source_object, magnitude, element->ExpirationTime.Value, element->IsActive.Value));
-		}
+		if (source_object.empty()) { buff->Elements.Children.size(); buff->Elements.Children.size(); buff->Elements.Children.size(); continue; }
+		BuffElementStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Value, element->IsActive.Value);	// NAME 1 [element_info]: neutral (D10)
+		info.Add_Element(element_info);
 	}
 	info.Sort_Elements();
 }
@@ -283,8 +283,8 @@ void BuffInterface::Unknown_561B40(bool good)
 **	Notes (BUFF, 2026-11-04)
 **
 **	The client's object 0x5608D0-0x561DC0 (ui_buff.obj: its __FILE__ 'e:\build\beta\G\app\Client\ui_buff.cpp' at 0xB7C18C),
-**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 and its static helper
-**	0x5615C0 are NOT EXACT (inline budget); the static is defined first (its asserts are on lines 197 / 205, and defined
+**	linked after ui_bio's 0x5608BF and before ui_chat_panel.cpp's constructor 0x561DD0. 0x561030 is NOT EXACT
+**	(inline budget); its static helper 0x5615C0 is exact (D9, 2026-11-28: see attempts.csv); the static is defined first (its asserts are on lines 197 / 205, and defined
 **	after 0x561030 the BuffDataClass destructor 0x561A60 does not match). The COMDATs they bring: the destructors
 **	0x561A60 / 0x5619D0 and the vector's _Destroy 0x561BD0 match; auxdata.h's find 0x561C40 and ~vector 0x561B80 are
 **	inlined in ours. After the slots: the adjustor thunks 0x561D60 (-4) / 0x561D70 (-0x38) of the deleting
