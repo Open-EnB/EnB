@@ -1,0 +1,29 @@
+HYPOTHESIS = ('lever (levers_tonight, D272): dead member sums at the end grow the inline budget: on SB m2 (Peek_Render_Obj at '
+              'UNKNOWN_DISTANCE_2, this ebx / gadget edi as the client) win back the D4 increment\'s inner size() inline')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = ''
+ADDRESS = 0x641FA0
+
+M2 = [
+    ('\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n'
+     '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n'
+     '\t\tVector3 diff =',
+     '\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj() && UnknownC0.D->Avatar) { \\\n'
+     '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj()->Get_Transform().Get_Translation(); \\\n'
+     '\t\tVector3 diff ='),
+]
+END_IN = '\t\tUnknown5BB320Class::Activate();\n\t}\n}\n'
+
+
+def sums(n, indent='\t\t'):
+    return ''.join(f'{indent}(void)(Room + {k + 1});\n' for k in range(n))
+
+
+FORMS = {'m2': list(M2)}
+for n in (1, 2, 3, 4, 6):
+    FORMS[f'm2_end_in{n}'] = M2 + [(END_IN, '\t\tUnknown5BB320Class::Activate();\n' + sums(n) + '\t}\n}\n')]
+for n in (1, 2, 4):
+    FORMS[f'm2_end_out{n}'] = M2 + [(END_IN, '\t\tUnknown5BB320Class::Activate();\n\t}\n' + sums(n, '\t') + '}\n')]
+for n in (1, 3):
+    FORMS[f'm2_d4_after{n}'] = M2 + [('\t\t\tUNKNOWN_DISTANCE_2(gadget)\n\t\t}\n',
+                                      '\t\t\tUNKNOWN_DISTANCE_2(gadget)\n\t\t}\n' + sums(n))]
