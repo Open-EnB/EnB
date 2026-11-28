@@ -12002,5 +12002,17 @@
   "symbol": "?Get_Name@ClientProximityObjectClass@@UAEPBDXZ",
   "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_Dyn30 -> Get_Name in ClientProximityObjectClass",
   "replaces": "?Unknown_Dyn30@ClientProximityObjectClass@@UAEPBDXZ"
+ },
+ {
+  "address": "0x68C6B0",
+  "symbol": "?Update_Render@InventoryRenderClass@@UAEX_N@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_2C -> Update_Render in InventoryRenderClass (R5); not exact, so symbols.json needs the row",
+  "replaces": "?Unknown_2C@InventoryRenderClass@@UAEX_N@Z"
+ },
+ {
+  "address": "0x68FE10",
+  "symbol": "?Update_Render@InvTradeRenderClass@@UAEX_N@Z",
+  "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_2C -> Update_Render in InvTradeRenderClass (R5); not exact, so symbols.json needs the row",
+  "replaces": "?Unknown_2C@InvTradeRenderClass@@UAEX_N@Z"
  }
 ]
