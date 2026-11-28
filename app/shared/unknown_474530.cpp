@@ -564,9 +564,9 @@ static RenderObjClass *Land_Find_Decoration_Mesh(RenderObjClass *robj, bool tree
 
 // 0x47C6A0: a mesh's vertices (scaled, then through tm; normals rotated, not normalised; no normals or uvs give zeros) and its
 // triangles' indices plus base, appended; returns the largest index the triangles use
-// NOT EXACT: order-only (42 masked rows: the client reads tri.J and tri.K into di before the previous maximum's ftol, ours into cx
-// after it. The triangle through a reference, the two returns and `polys && points` give the client's inlining: one
-// more or fewer comparison against NULL moves the third push_back's _Ucopy in or out of line; attempts.csv 0x47C6A0)
+// Each index read into its own unsigned short before its maximum (the client loads tri.J / tri.K into di before the previous
+// maximum's ftol); the triangle through a reference, the two returns, `polys && points`, the plain normals / uv tests and the
+// uncast pushed sums give the client's inlining of the third push_back (attempts.csv 0x47C6A0)
 static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<LandDecorationVertexStruct> &vertices,
 	std::vector<unsigned short> &indices, unsigned short base, const Matrix3D &tm, float scale)	// NAME 2: after what it does
 {
@@ -587,14 +587,14 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<L
 			vertex.Position[1] = pos.Y;
 			vertex.Position[2] = pos.Z;
 			Vector3 normal(0.0f, 0.0f, 0.0f);
-			if (normals != NULL) {
+			if (normals) {
 				normal = tm.Rotate_Vector(normals[i]);
 			}
 			vertex.Normal[0] = normal.X;
 			vertex.Normal[1] = normal.Y;
 			vertex.Normal[2] = normal.Z;
 			Vector2 tex(0.0f, 0.0f);
-			if (uv != NULL) {
+			if (uv) {
 				tex = uv[i];
 			}
 			vertex.UV[0] = tex.X;
@@ -603,12 +603,15 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<L
 		}
 		for (i = 0; i < poly_count; i++) {
 			const TriIndex &tri = polys[i];
-			largest = (unsigned short)WWMath::Max((float)tri.I, (float)largest);
-			indices.push_back((unsigned short)(base + tri.I));
-			largest = (unsigned short)WWMath::Max((float)tri.J, (float)largest);
-			indices.push_back((unsigned short)(base + tri.J));
-			largest = (unsigned short)WWMath::Max((float)tri.K, (float)largest);
-			indices.push_back((unsigned short)(base + tri.K));
+			unsigned short a = tri.I;
+			largest = (unsigned short)WWMath::Max((float)a, (float)largest);
+			indices.push_back(base + a);
+			unsigned short b = tri.J;
+			largest = (unsigned short)WWMath::Max((float)b, (float)largest);
+			indices.push_back(base + b);
+			unsigned short c = tri.K;
+			largest = (unsigned short)WWMath::Max((float)c, (float)largest);
+			indices.push_back(base + c);
 		}
 		return largest;
 	}
