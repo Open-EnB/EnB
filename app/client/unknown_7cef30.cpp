@@ -351,17 +351,6 @@ std::vector<RegistrationUnknown5A8Struct> RegistrationUnknown1ACClass::Unknown_7
 	return list;
 }
 
-inline SubsRequestClass::SubsRequestClass(const std::string &url, const std::string &page, const std::string &version, bool a, bool b) :
-	Unknown04(a),
-	Unknown05(b),
-	Query("")
-{
-	Url = url;
-	Url += "/";
-	Url += page;
-	Add_Param("version", version.c_str()); Query.size(); Query.size();	// D272: 2 dead reads (with the one in ~SubsRequestClass) spend the inline budget that leaves the request's destructor 0x7D4D60 out of line in the functions with six or more parameters (0x7D6A60, 0x7D9790, 0x7DA760, 0x7DAD50, 0x7DB2D0); a third here costs 0x7D4E30 its bdateyear Add_Param(int) inline (B10)
-}
-
 
 bool RegistrationUnknown1ACClass::Unknown_7D47F0(const char *a, const char *b, const char *c, int callback)
 {
@@ -608,7 +597,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D9790(const char *a, const char *b, c
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
 	request.Add_Param("reg-pricing-selection-id", c);
-	request.Add_Param("payment-type", payment_type);
+	request.Add_Param("payment-type", payment_type); request.Query.max_size();	// D272: the dead read spends the top-level budget that sends the gt-pricing Add_Param out of line, as the client
 	if (code != NULL && strlen(code) != 0) {
 		request.Add_Param("reg-validation-code", code);
 	}
@@ -727,6 +716,17 @@ SubsRequestClass::SubsRequestClass(const char *url, const char *page, const char
 	Add_Param("version", version);
 }
 
+SubsRequestClass::SubsRequestClass(const std::string &url, const std::string &page, const std::string &version, bool a, bool b) :
+	Unknown04(a),
+	Unknown05(b),
+	Query("")
+{
+	Url = url;
+	Url += "/";
+	Url += page;
+	Add_Param("version", version);
+}
+
 void SubsRequestClass::Add_Param(const char *name, const char *value)
 {
 	if (Query.length() && *Query.rend() != '&') {
@@ -769,12 +769,14 @@ void SubsRequestClass::Add_Param(const char *name, bool value)
 **   selections 0x7D3570, bundles 0x7D3960, subscription info 0x7D3CC0, credit card types 0x7D4530; between them
 **   ~SubsLoginStruct 0x7D3300 (0x7D3000's unwind calls it) and the records' constructors 0x7D4010 / 0x7D4370.
 ** - 0x7D47F0-0x7DB850: one request function per 'methodCall': a SubsRequestClass on the stack from the globals (the
-**   inline std::string constructor), Add_Param per key ('skin' 'eb' last but in getBillingInfo), then the reader's slot
+**   std::string constructor 0x7DC0B0, expanded), Add_Param per key ('skin' 'eb' last but in getBillingInfo), then the reader's slot
 **   0x34 (request, callback). Optional keys: 'if (p != NULL && strlen(p) != 0)', plain NULL tests in
 **   getCreditCardTypeList. The destructor's out-of-line copies are 0x7D4D60 / 0x7D4E00. The functions with six or more
-**   parameters call 0x7D4D60 where the smaller ones inline it: three dead reads in the inline constructor give that (D130, P2). The record's strings go
+**   parameters call 0x7D4D60 where the smaller ones inline it: the destructor's dead reads give that (D272). The record's strings go
 **   through Add_Param's std::string overload (an inline layer: the client calls Add_Param(const char *) out of line under it).
-** - 0x7DBDA0 / 0x7DC0B0: SubsRequestClass's constructors (no callers); 0x7DC420 / 0x7DC6D0 / 0x7DC8F0: Add_Param,
+** - 0x7DBDA0 / 0x7DC0B0: SubsRequestClass's constructors (no callers; 0x7DC0B0 is defined at its client
+**   position, after the request functions, which expand it: defined before them its out-of-line copy emits the
+**   vtable and the destructor before 0x7D47F0, which then expands the destructor as 0x7D7E10 does); 0x7DC420 / 0x7DC6D0 / 0x7DC8F0: Add_Param,
 **   called out of line where the callers' inline budget runs out (the constructor's 'version' always).
 ** - 0x7DCB10-0x7DFE70: the vector helpers of the readers' records.
 ** Add_Param's '&' test reads the byte before the string (*rend()): the client's, a bug (the reference count byte).
