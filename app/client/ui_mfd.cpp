@@ -491,7 +491,7 @@ ClientObjectClass *MFDInterface::Unknown_5BD500()
 	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
 }
 ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }
-// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx (one more saved register), the client in esi, reloading it from its slot
+// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op
 void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 {
 	UIMFDValueStruct value;
@@ -525,14 +525,16 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 			*(int *)line.Text = value.Int;
 		} else {
 			int minutes = value.Int / 60;
-			if (minutes == 0) {
-				sprintf(text, "%is", value.Int);
-				*(int *)line.Text = value.Int;
-			} else if (minutes < 60) {
-				sprintf(text, "%im%is", minutes, value.Int % 60);
-				*(int *)line.Text = value.Int;
+			if (minutes != 0) {
+				if (minutes < 60) {
+					sprintf(text, "%im%is", minutes, value.Int % 60);
+					*(int *)line.Text = value.Int;
+				} else {
+					strcpy(text, "+1hr");
+					*(int *)line.Text = value.Int;
+				}
 			} else {
-				strcpy(text, "+1hr");
+				sprintf(text, "%is", value.Int);
 				*(int *)line.Text = value.Int;
 			}
 		}
@@ -565,7 +567,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 		strncpy(text, value.String, 0x3F);
 		line.Text[0x3F] = 0;
 		text[0x3F] = 0;
-		if (flags & 1) {
+		if (value.Flags & 1) {
 			delete [] (char *)value.String;
 			value.String = NULL;
 		}
@@ -718,8 +720,6 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 	Set_SP_Percent(per, true);
 	Set_SP_Max(max);
 	if (max.Flags != 0 && per.Flags != 0) {
-
-
 
 
 
