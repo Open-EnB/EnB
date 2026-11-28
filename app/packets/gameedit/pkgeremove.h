@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	Original location: e:\build\beta\G\app\packets\gameedit\pkgerem.h (the name by convention: see the .cpp)
+**	Original location: e:\build\beta\G\app\packets\gameedit\pkgeremove.h (the name by convention: see the .cpp)
 **
 **	The packet class of client 0x861B30-0x861D80 (opcode 30004).
 */
@@ -12,8 +12,8 @@
 #pragma once
 #endif
 
-#ifndef PKGEREM_H  // NAME 3 [pkgerem.h]: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave)
-#define PKGEREM_H
+#ifndef PKGEREMOVE_H  // NAME 3 [pkgeremove.h]: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28)
+#define PKGEREMOVE_H
 
 #include "..\pk.h"
 

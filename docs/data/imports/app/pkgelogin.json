@@ -39,7 +39,7 @@
   "0x85F840"
  ],
  "merged": [],
- "name": "packets/gameedit/pkgelog.cpp",
+ "name": "packets/gameedit/pkgelogin.cpp",
  "shared": [
   "0x42B320",
   "0x52B210",

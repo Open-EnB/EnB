@@ -1,5 +1,5 @@
-// Earth & Beyond client (reconstruction): app\packets\gameedit\pkgerem.cpp. Notes at the end of the file.
-#include "pkgerem.h"
+// Earth & Beyond client (reconstruction): app\packets\gameedit\pkgeremove.cpp. Notes at the end of the file.
+#include "pkgeremove.h"
 #include <stdio.h>
 
 GameEditorRemovePacketClass::GameEditorRemovePacketClass(int game_id) : GameID(game_id)
@@ -35,7 +35,7 @@ bool GameEditorRemovePacketClass::Process_Packet(void *)
 
 
 /*
-**	Reconstruction notes (pkgerem.cpp)
+**	Reconstruction notes (pkgeremove.cpp)
 **
 **	* Client 0x861B30-0x861D80 (0x861B00 is the previous object's guarded static, 0xC416FC; this one's is
 **	  0x861D80): the send-only game-editor packet 30004 (not in the packet switch: its Process_Packet

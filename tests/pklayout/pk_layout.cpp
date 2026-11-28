@@ -985,9 +985,9 @@ LY_OFF(PlayerStatusPacketClass, Unknown38, 0x38)	// header
 LY_SIZE(SectorListPacketClass, 0x18)	// opcode 5010 (pktask.h)
 LY_OFF(SectorListPacketClass, List, 0xC)	// header
 LY_SIZE(RequestSectorListPacket, 0xC)	// opcode 5011 (pktask.h)
-LY_SIZE(GameEditorLoginPacketClass, 0x10)	// opcode 30000 (pkgelog.h)
+LY_SIZE(GameEditorLoginPacketClass, 0x10)	// opcode 30000 (pkgelogin.h)
 LY_OFF(GameEditorLoginPacketClass, EditorProtocolVersion, 0xC)	// client
-LY_SIZE(GameEditorLogoutPacketClass, 0xC)	// opcode 30001 (pkgelog.h)
+LY_SIZE(GameEditorLogoutPacketClass, 0xC)	// opcode 30001 (pkgelogin.h)
 LY_SIZE(Packet_7535Class, 0x20)	// opcode 30005 (gameedit\pkgekv.h)
 LY_OFF(Packet_7535Class, GameID, 0xC)	// header
 LY_OFF(Packet_7535Class, Subscribe, 0x10)	// header

@@ -1,5 +1,5 @@
-// Earth & Beyond client (reconstruction): app\packets\gameedit\pkgelog.cpp. Notes at the end of the file.
-#include "pkgelog.h"
+// Earth & Beyond client (reconstruction): app\packets\gameedit\pkgelogin.cpp. Notes at the end of the file.
+#include "pkgelogin.h"
 #include <stdio.h>
 
 
@@ -82,7 +82,7 @@ bool GameEditorProtocolVersionPacketClass::Process_Packet(void *)
 
 
 /*
-**	Reconstruction notes (pkgelog.cpp)
+**	Reconstruction notes (pkgelogin.cpp)
 **
 **	* Client 0x85F250-0x85F840 (the object ends with the guarded static every <string> includer has,
 **	  0xC416FC, atexit 0x42B320). Drafted from the client by the packet decoder (tools/re/pkdecode.py,

@@ -26,7 +26,7 @@
   "0x861D80"
  ],
  "merged": [],
- "name": "packets/gameedit/pkgerem.cpp",
+ "name": "packets/gameedit/pkgeremove.cpp",
  "shared": [
   "0x42B320",
   "0x52B210",

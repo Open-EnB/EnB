@@ -22354,10 +22354,10 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Packet_7535Class` | `app/packets/gameedit/pkgekv.h:22` | neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues') |
 | 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgekv.h:22` | untagged neutral name (D10) |
 | 1 | `Packet_7536Class` | `app/packets/gameedit/pkgekv.h:41` | neutral (D10): opcode 0x7536 |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgelog.h:22` | untagged neutral name (D10) |
+| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgelogin.h:22` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeobj.h:23` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeplan.h:22` | untagged neutral name (D10) |
-| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgerem.h:21` | untagged neutral name (D10) |
+| 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgeremove.h:21` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgesave.h:21` | untagged neutral name (D10) |
 | 1 | `UnknownPacketBaseClass` | `app/packets/gameedit/pkgespwn.h:21` | untagged neutral name (D10) |
 | 1 | `packet_data.h` | `app/packets/packet_data.h:12` | neutral, what it declares (D10) |
@@ -31338,9 +31338,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `Data` | `app/packets/gameedit/pkgekv.h:67` | the client's assert 'Data' |
 | 3 | `GameID` | `app/packets/gameedit/pkgekv.h:84` | the client's Print text 'GameID=' |
 | 3 | `Data` | `app/packets/gameedit/pkgekv.h:85` | the client's assert 'Data' |
-| 3 | `pkgelog.h` | `app/packets/gameedit/pkgelog.h:16` | by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj) |
-| 3 | `EditorProtocolVersion` | `app/packets/gameedit/pkgelog.h:32` | the client's Print text 'EditorProtocolVersion=' |
-| 3 | `ServerProtocolVersion` | `app/packets/gameedit/pkgelog.h:57` | the client's Print text 'ServerProtocolVersion=' |
+| 3 | `pkgelogin.h` | `app/packets/gameedit/pkgelogin.h:16` | by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj); full words, not the folder's 8-character style (the user's call, 2026-11-28) |
+| 3 | `EditorProtocolVersion` | `app/packets/gameedit/pkgelogin.h:32` | the client's Print text 'EditorProtocolVersion=' |
+| 3 | `ServerProtocolVersion` | `app/packets/gameedit/pkgelogin.h:57` | the client's Print text 'ServerProtocolVersion=' |
 | 3 | `pkgeobj.h` | `app/packets/gameedit/pkgeobj.h:16` | the header of the client's gameedit\pkgeobj.cpp |
 | 3 | `Data` | `app/packets/gameedit/pkgeobj.h:35` | the client's assert 'Data' |
 | 3 | `Data` | `app/packets/gameedit/pkgeobj.h:52` | the client's assert 'Data' |
@@ -31354,8 +31354,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `Data` | `app/packets/gameedit/pkgeplan.h:45` | the client's assert 'Data' and Print text 'Types=' |
 | 3 | `UnitType` | `app/packets/gameedit/pkgeplan.h:61` | the client's Print text 'UnitType=' |
 | 3 | `Data` | `app/packets/gameedit/pkgeplan.h:76` | the client's assert 'Data' and Print text 'Details=' |
-| 3 | `pkgerem.h` | `app/packets/gameedit/pkgerem.h:15` | by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave) |
-| 3 | `GameID` | `app/packets/gameedit/pkgerem.h:31` | the client's Print text 'GameID=' |
+| 3 | `pkgeremove.h` | `app/packets/gameedit/pkgeremove.h:15` | by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28) |
+| 3 | `GameID` | `app/packets/gameedit/pkgeremove.h:31` | the client's Print text 'GameID=' |
 | 3 | `pkgesave.h` | `app/packets/gameedit/pkgesave.h:15` | the header of the client's gameedit\pkgesave.cpp |
 | 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:21` | the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention |
 | 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:34` | the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention |

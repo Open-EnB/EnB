@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
-**	Original location: e:\build\beta\G\app\packets\gameedit\pkgelog.h (the name by convention: see the .cpp)
+**	Original location: e:\build\beta\G\app\packets\gameedit\pkgelogin.h (the name by convention: see the .cpp)
 **
 **	The packet classes of client 0x85F250-0x85F840 rebuilt so far (opcode 30000, 30001); the file's other classes
 **	are still declared in pk_classes.h.
@@ -13,8 +13,8 @@
 #pragma once
 #endif
 
-#ifndef PKGELOG_H  // NAME 3 [pkgelog.h]: by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj)
-#define PKGELOG_H
+#ifndef PKGELOGIN_H  // NAME 3 [pkgelogin.h]: by convention from its class GameEditorLogin / Logout / ProtocolVersion (thunk order) and its place in retail's object order (between pkgekv and pkgeobj); full words, not the folder's 8-character style (the user's call, 2026-11-28)
+#define PKGELOGIN_H
 
 #include "..\pk.h"
 
