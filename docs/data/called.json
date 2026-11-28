@@ -2492,6 +2492,9 @@
 "_strnicmp": [
 "0xA3EE70"
 ],
+"_strrchr": [
+"0xA28450"
+],
 "_strstr": [
 "0xA26870"
 ],
@@ -3019,6 +3022,9 @@
 ],
 "data:?Secret_Palettes@@3V?$vector@PAUUnknown848450Struct@@V?$allocator@PAUUnknown848450Struct@@@std@@@std@@A": [
 "0xBF3F68"
+],
+"data:?SectionBuffer@?1??Make_Section@@YAPBDPBD0PAD@Z@4PADA": [
+"0xBE4E98"
 ],
 "data:?SectorTypeNames@@3PAPADA": [
 "0xBB0AC0"
@@ -3811,6 +3817,9 @@
 ],
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
+],
+"data:?buf@?1??Pair_Value_String@@YAPADPBVKVPairClass@@@Z@4PADA": [
+"0xBE3B60"
 ],
 "data:?fontDatabase@@3PAVFontDatabaseClass@@A": [
 "0xBE67B8"
