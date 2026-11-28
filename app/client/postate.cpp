@@ -423,7 +423,7 @@ void ShipPositionalStateClass::Unknown_30(int time, AdvancedPositionalUpdatePack
 	if ((position - packet->Position).Length2() > 6250000.0f) {
 		duration = 0;
 	} else if (!Unknown_B9489F) {
-		if (!packet->Unknown_8ADB20() && WWMath::Fabs(speed) <= 0.0f) {
+		if (!packet->Is_Moving() && WWMath::Fabs(speed) <= 0.0f) {
 			duration = 500;
 		} else {
 			duration = 5000;
@@ -550,7 +550,7 @@ Unknown717010Class::Unknown717010Class(SpaceClientClass *client, FormationPositi
 void Unknown717010Class::Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time)
 {
 	if (Unknown_B9489E) {
-		bool moving = packet->Unknown_8ADB20();
+		bool moving = packet->Is_Moving();
 		Vector3 position;
 		float speed;
 		Extrap->Unknown_1C(packet->TimeStamp, &position, 0, 0, &speed, 0, true);
