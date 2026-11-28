@@ -826,7 +826,7 @@ void LoginTaskClass::Show_Message(const char *text, const char *button)
 	}
 }
 
-// NOT EXACT: register-only (one 'return true' at the end shares the client's tails; left: the version's Major in edx (client eax) and the CANCEL box's ecx / edx; attempts.py show 0x7698E0)
+
 // 0x7698E0
 bool LoginTaskClass::Unknown_64()
 {
@@ -853,8 +853,8 @@ bool LoginTaskClass::Unknown_64()
 					CharacterView->Unknown34->Unknown_5C();
 				}
 				Unknown0030 = true;
-				Unknown_VersionStruct *version = Unknown_4456C0();
-				GlobalConnection->Send_Packet(&VersionRequestPacketClass(version->Major, version->Minor));
+				Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+				GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 			}
 			return true;
 		}
@@ -894,8 +894,8 @@ bool LoginTaskClass::Unknown_64()
 		G_ASSERT(GlobalConnection);
 		if (GlobalConnection && GlobalConnection->Is_Connected()) {
 			Unknown0030 = true;
-			Unknown_VersionStruct *version = Unknown_4456C0();
-			GlobalConnection->Send_Packet(&VersionRequestPacketClass(version->Major, version->Minor));
+			Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+			GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 		} else {
 			Show_Message("Couldn't connect to the server, try again later.");
 			return false;
