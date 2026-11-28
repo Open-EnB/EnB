@@ -824,7 +824,7 @@ bool Unknown710110Class::Unknown_7104A0()
 }
 
 
-// NOT EXACT: 0x710530 shape: the flag store before the fst as Set_Motion 0x7102B0's; the decay test's two blocks swapped
+// NOT EXACT: 0x710530 order (residue 3): Unknown40's byte store scheduled before Unknown3C's fst (the client stores the speed first)
 Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *packet)
 {
 	Time = packet->TimeStamp;
@@ -843,7 +843,7 @@ Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *pack
 		Unknown44 = (-1.0f * packet->Acceleration) * 10000.0f;
 	}
 	Unknown6C = packet->ImpartedVelocity * 100.0f;
-	if (WWMath::Fabs(Unknown6C.X) >= 0.000001f || WWMath::Fabs(Unknown6C.Y) >= 0.000001f || WWMath::Fabs(Unknown6C.Z) >= 0.000001f) {
+	bool imparted = WWMath::Fabs(Unknown6C.X) >= 0.000001f || WWMath::Fabs(Unknown6C.Y) >= 0.000001f || WWMath::Fabs(Unknown6C.Z) >= 0.000001f; if (imparted) {  // NAME 2: what it holds
 		Unknown78 = (float)pow(0.5, 0.1);
 		Unknown68 = true;
 	} else {

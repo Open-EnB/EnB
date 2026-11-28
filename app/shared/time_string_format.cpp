@@ -15,7 +15,7 @@ std::string Time_String(const MillisecondsClass &time, const MillisecondsClass &
 }
 
 // "1 day, 2 hours, 3 minutes, 4 seconds, 5ms": the units from the largest down
-// NOT EXACT: order: the last Add_Unit's portion copy follows its inline Get here, the client stores the copy first and tests its registers
+// the ms unit: the name string first, then the portion copy, whose Get reads the copy's registers (0x4FEBD2)
 // @0x4FE890
 std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 {
@@ -27,7 +27,7 @@ std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 		&& Add(HoursClass(RemainingTime), " hour", true)
 		&& Add(MinutesClass(RemainingTime), " minute", true)
 		&& Add(SecondsClass(RemainingTime), " second", true)) {
-		Add_Unit(MillisecondsClass(RemainingTime), RemainingTime.Get(), "ms", false);
+		std::string name("ms"); MillisecondsClass portion(RemainingTime); Add_Unit(portion, portion.Get(), name, false);
 	}
 	return Result;
 }

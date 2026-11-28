@@ -829,7 +829,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B130()
 	Unknown_61F180();
 }
 
-// NOT EXACT: register (0.89: Page's test is scheduled into the u / v arithmetic, the client tests it after; Control_Bone's this loaded before the matrix store)
+// NOT EXACT: register (residue 6: Page's load (0x61D1C0 inlined) is scheduled into the u / v arithmetic, the client loads it after v's store; Control_Bone's this loaded before the matrix store)
 // @0x61B170
 void StarbaseShipCustomizeInterface::Unknown_61B170()
 {
@@ -858,11 +858,11 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		tm[0][3] = x - box.Center.X;
 		tm[1][3] = y - box.Center.Y;
 		model->Control_Bone(bone, tm, false);
-		float u = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
-		float v = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
-		Vector3 *color = (Page == 1) ? &Desc.Parts[Unknown30C].Settings[Unknown310].Color : &Desc.Ship_Name_Color;
-		RenderObjGadgetClass *robj = (RenderObjGadgetClass *)Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, u, 1.0f - v, color);
-		Unknown_61B510(Vector2(u, v));
+		Vector2 uv;
+		uv = Vector2((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X), (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
+		Vector3 *color = Unknown_61D1C0();
+		RenderObjGadgetClass *robj = (RenderObjGadgetClass *)Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);
+		Unknown_61B510(uv);
 		if (Page == 1) {
 			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
 			Unknown_61F180();

@@ -223,12 +223,12 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // NAME 1: neutral (D10)
 
 // 0x592C50
-// NOT EXACT: register / frame (the client keeps one temporary's slot for all five Create_NEW results and compares with the zero in ebx; ours gives the loop's its own slot)
+// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / Unknown70 with the zero in ebx; ours gives the loop's its own slot and tests)
 void UIGroupUnknownE8Class::Unknown_592C50()
 {
 	Unknown_592BB0();
 	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Unknown00->Client)->As_Space_Client())->AuxData;
-	int formation = 0;
+
 	if (!aux) {
 		Unknown04 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
 		Unknown_496AE0(Unknown04.Peek(), 1);
@@ -236,7 +236,7 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
-	if (group && group->Unknown70) {
+	if (group && group->Unknown70) { int formation = 0;
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
 			if (!stricmp(name, "Slot Back")) {
@@ -266,7 +266,7 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 				Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
 			}
 			for (int i = 0; i < 5; i++) {
-				position = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
 				if (position >= 0) {
 					Unknown08[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
 					Unknown_496AE0(Unknown08[position].Peek(), 0);
