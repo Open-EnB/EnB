@@ -1137,9 +1137,9 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 
 
 
-
-				INFMSG("Dup ack");
 				DupAcks_++;
+				INFMSG("Dup ack");
+
 			}
 		} else if (kind == 1) {
 			for (std::vector<CordMessage>::iterator it = c->Sent.begin(); it != c->Sent.end(); ++it) {
@@ -1159,12 +1159,12 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 	// The blocks.
 	CordMessage m;
 	while (true) {
-		if (pos == datalen) {
-			return true;
-		}
-		if (pos >= datalen) {
-			return false;
-		}
+		if (pos != datalen) {
+			if (pos >= datalen) {
+				return false;
+			}
+		} else {
+			return true; }
 		unsigned short len, channel;
 		unsigned int seq;
 		pos += Cord_Get_Small(data + pos, &len); int size = len;
@@ -1298,9 +1298,9 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				if (c->Incoming.Length() == 1) {
 					Ready_.push_back(c);
 				}
-				target = (int)c->Incoming.Length() - 1;
+				target = (int)c->Incoming.Length() - 1; c->Incoming.getPointer(&msg, target);
 			}
-			c->Incoming.getPointer(&msg, target); CordMessage &t = *msg;
+			CordMessage &t = *msg;
 			t.Fragments[frag] = 1;
 			memcpy(t.Data + frag * CORD_FRAGMENT_SIZE, data + pos, len);
 			if (seq == first) {
@@ -1324,10 +1324,10 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			}
 		} else {
 			m.Data = new unsigned char[len];
-			m.Fragments = NULL;
-			m.Seq = seq;
 			m.Length = len;
 			m.TotalLength = len;
+			m.Fragments = NULL;
+			m.Seq = seq;
 			m.Time = current.getTime_t();
 			m.Priority = 0;
 			m.Flags = 0;
