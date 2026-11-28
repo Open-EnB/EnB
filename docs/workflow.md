@@ -2643,6 +2643,15 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   lose rows); size equality misled for 8 files. RTPatch's path search patched `common\blood.ini` at the demo's
   `client\ini` copy. 7z's case-insensitive lookup collides MSS32.DLL and mss32.dll. The project's client.exe
   carries Net-7's URL edits in `.data` (P-EA1-2); `.work/eadata/ea2004/` has EA's own.
+* `CharacterStarshipCreator.exe`'s payload `Data1.cab` (28 files, 36.8 MB) is a stream of a second MSI (OLE file at
+  offset 4,385,985). Carving the cab from its `MSCF` header gives LZX data errors, because the stream's sectors are
+  not contiguous. Carve the MSI to the end of the file, extract its streams (7z), then the cab.
+* `rtp_parse.py` misreads `enb-up.exe`'s `release\client.exe` entry (`rtp_map.tsv`: garbage sizes and dates,
+  `old!=2002`): its header carries 4 more bytes than the others. The raw header names one source, 7,962,689 B (the
+  2002 build), and one target, 8,642,625 B: the RTPatch holds no intermediate client.exe.
+* A second thunk table with the same hash (the 2002 build's) is no independent test of a retail name: the
+  slot's 2002 window covers the same buckets, so judge a hit against the conditional null (`null2002.py`: names
+  already in retail's near part, 78 of 102 pass), never against random names (0 of 40,800).
 
 #### eff_robj.cpp / eff_seek.cpp (effects)
 

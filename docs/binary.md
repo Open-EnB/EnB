@@ -1150,3 +1150,44 @@ each link VM (both already in `build.py`), a 8.6 MB image and an `.ilk`. (b) §5
 the line order with `/incremental:no`): +1,133 bytes (~0.01 %), cheap but of little worth, since retail's layout
 is the incremental link's. (c) Keep both builds (D286 as now): the one client build for tests, the exact build for
 the figure. Recommended: (c) until the user takes the test image's behaviour change, then (a).
+
+### 5.13 Other builds of the client (2026-11-28)
+
+Every known EA install source, checked for builds of client.exe (session enb-14, tools in `tools/re/thunknames/`:
+`bodymatch.py`, `oracle2002.py`, `null2002.py`; extracted files in `.work/eadata/versions/` and `.work/eadata/cd/`,
+never in git).
+
+| Source | client.exe | Notes |
+|---|---|---|
+| `eandb_demo.exe` (Wise) | 2002 build, SHA-256 `ab7ffd8f…`, 7,962,689 B | full link 2002-08-24 (NB10 signature 0x3D66F459), **age 12**, file stamp 2002-08-29; the same PDB path as retail; incremental, 18,540 thunks |
+| archive.org `Earth_and_Beyond_EA_Games`, disc 1 (`Execs.cab`) | the same 2002 build | the retail CD of 2002-08-31; disc 2 is sound and DirectX only |
+| `enb-up.exe` (RTPatch) | retail, by one delta | the `release\client.exe` entry names one source (7,962,689 B, the 2002 build) and one target (8,642,625 B): no intermediate version |
+| `CharacterStarshipCreator.exe` (InstallShield) | none; `Character_and_Starship_Creator.exe`, 2002-09-13 | non-incremental, no debug record, no `.reloc`, cl 12.00.8168 (920 objects); built from `c:\projects\g\app\client` (258 source paths), `app\shared`, `common`, `packets`, `audio` and `tools\avatar creator` (7 files of its own) |
+
+**No 2004-02-05 build.** Retail's base link (§5) is in none of these sources: §5.12 Q1's update marks stay out of reach.
+
+**Source files only the 2002 build names** (`__FILE__`): `app\client\chatint.cpp`, `textwin.cpp`, `usermsg.cpp`,
+`ui_item_info.cpp`, `item_range_gauge.cpp`, `libs\wwonline\wnet\tcpmgr.cpp`. Gone from retail; no effect on it.
+
+**The 2002 thunk table is LINK's same hash order.** Retail's app functions matched by masked body (relocations and
+rel32 masked): 5,197 of 18,691 unique in the 2002 build (3,729 of them 64 bytes or more), 7,507 ambiguous, 5,987
+changed or new. 1,230 confirmed retail anchors carried over; 1,219 lie on one non-decreasing run at maxp 8192 and a
+split pointer **P2 in [5974, 5985]** (retail 6,856). The 11 off it are one-line packet methods (`Encode`,
+`Get_Type`, `Get_Data_Size`) whose bodies have twins: wrong pairs of the body match (~1 %), not wrong names.
+Leave-one-out, 88.2 % of the 2002 anchors lie in their near part (retail 99.7 %: the 2002 anchors are about 4x
+sparser).
+
+**What it is worth to the names: little.** The hash is the same and the neighbours are mostly the same functions,
+so a slot's 2002 window covers about the same buckets as its retail one:
+- narrowing: over 3,675 slots with both windows, the median chance of a random name in both near parts is 0.00024
+  against 0.00031 in retail's alone (quartiles of the ratio 0.667 / 1.000 / 1.000); 102 slots without a retail
+  window get one; 2,056 unnamed retail slots have a 2002 window.
+- grading: of retail's 316 probable anchors, 102 have a unique 2002 counterpart and 72 lie in their 2002 near
+  part. A salted null (random names) gives 0 of 40,800, but that is the wrong null: a name already in retail's near
+  part passes the 2002 test with 78.3 expected of 102 (the conditional null, `null2002.py`). **The 2002 table
+  gives no grading evidence**; the probable anchors keep their grade.
+- the names of ours off retail's order: 5 of 1,619 fit their 2002 near part (0.57 expected at random), the
+  `Xtime` / `Wtime` operators and `ArrayList<TCPMgr::PendingConn>::growVector`: possibly 2002-era names, weak.
+
+Left open: the 2002 image's eleven incremental updates as data for LINK's update placement (§5.12 Q1), and the
+2002 / 2004 body differences as dating evidence for EA-derived code (the functions that changed between the two).
