@@ -58,6 +58,7 @@ review and the first local round.
 | `propagate.py` | Writes every confirmed class rename into every off name (qualifiers and parameter types); skips possible class splits (two retail targets, or an anchor still spelling our class). |
 | `loop.py` | propagate -> tier1c -> t1c_keep -> gapguess until a pass adds nothing; appends the hits; `--write` updates the docs/data files. |
 | `export.py` | Writes the state and class-renames.tsv (and once, the hits file from a session's per-step hits). |
+| `bodymatch.py`, `oracle2002.py`, `null2002.py` | The 2002 build (binary.md §5.13; the exe from `--other` / `ENB_CLIENT2002`, never in git): retail's functions matched by masked body, the 2002 thunk table as a second window (P2 fit, leave-one-out, gain, `--test SLOT=NAME`), and the salted / conditional nulls. Same hash as retail's: no grading evidence (the conditional null expects 78 of 102). |
 | `classsearch.py`, `rounds.py`, `null.py` | Round 1 (2026-11-26 morning): the dictionary and the iterated token search with its random-name null. Kept for the dictionary and for reproducing round 1 from IM3's `namecheck.tsv`. |
 
 ## A typical round
@@ -75,3 +76,6 @@ with `tools/re/symbols.py`, and re-run `gapguess.py state` on the new names (pro
 not `exact` go through `tools/re/symbols_named.json` with this evidence. Client wins: record each spelling case in
 docs/conventions.md, and tag each name per D56 (the thunk order is the client's own evidence: NAME 5, the
 review may grade weak acceptances lower).
+
+Which wins where a thunk-order name and our declaration disagree (D290): a `confirmed` name, for every field the bytes do not encode (names, access, method `const`, int / long, pointer / reference with the same code); the bytes, for a field they encode (calling convention, by value / reference or signedness that changes code). A `probable` single-slot name goes into the source only after the code checks fail to refute it: `const` with a store through `this`; private / protected with a caller of another (non-derived, non-friend) class; a calling convention against the callers' stack cleanup; an override's `const` / signature against its base's.
+
