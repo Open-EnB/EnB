@@ -74,7 +74,7 @@ void Movie3DViewClass::Unknown_04()
 		Unknown_7F0460();
 		int ship = INI.Get_Int(Movie->Section, "Ship", 0);
 		if (ship >= 0) {
-			RenderObjClass *model = Client->Get_Avatar()->Unknown_6F3BC0();
+			RenderObjClass *model = Client->Get_Avatar()->Get_Render_Object();
 			Ship->Unknown_47FF70(model);
 			Ship->Set_LOD_Level(model->Get_LOD_Count() - 1);
 			model->Release_Ref();

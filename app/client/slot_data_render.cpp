@@ -257,7 +257,7 @@ int SlotDataRenderClass::Unknown_30(int level)
 }
 
 // 0x6A89D0
-void SlotDataRenderClass::Unknown_6A89D0(TextureClass *texture)
+void SlotDataRenderClass::Set_Texture(TextureClass *texture)
 {
 	if (texture) {
 		Unknown_495FD0(Mesh, texture, 0);
@@ -303,7 +303,7 @@ int SlotDataRenderClass::Unknown_6A8B30()
 	return(8);
 }
 // 0x6A8B60
-void SlotDataRenderClass::Unknown_6A8B60(SceneClass *scene)
+void SlotDataRenderClass::Add_To_Scene(SceneClass *scene)
 {
 	FAIL_IF(!scene) return;
 
@@ -331,7 +331,7 @@ void SlotDataRenderClass::Unknown_6A8C40()
 }
 
 // 0x6A8CC0
-void SlotDataRenderClass::Unknown_6A8CC0(const Vector3 &position)
+void SlotDataRenderClass::Set_Position(const Vector3 &position)
 {
 
 	FAIL_IF(!Container) return;

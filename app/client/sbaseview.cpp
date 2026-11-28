@@ -401,7 +401,7 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Unknown198 = NULL;
 		AvatarUI = NULL;
 		ShipUI = NULL;
-		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74C9D0(RefCountPtr<TalkTreeInterface>());
+		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Set_Current_Talk_Tree(RefCountPtr<TalkTreeInterface>());
 		if (Starbase) {
 			Starbase->Unknown_8C();
 			SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
@@ -1079,7 +1079,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				Unknown190->Unknown_7C(this, false);
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			client->Unknown_74C9D0(Unknown190);
+			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
 			Unknown5C = type;
 			int id = client->Unknown1138;

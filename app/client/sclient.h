@@ -598,7 +598,7 @@ public:
 	void Unknown_50D060();								// 0x50D060 (renders +0x110)
 	void Unknown_50D1E0();								// 0x50D1E0 (renders +0x114 when +0x130 is set)
 	void Unknown_50D310(float znear, float zfar);		// 0x50D310 (renders the +0x10C scene)  // NAME 2 [znear, zfar]: Set_Clip_Planes's
-	void Unknown_50D430(float znear, float zfar);		// 0x50D430 (renders the dazzle layer)  // NAME 2 [znear, zfar]: Set_Clip_Planes's
+	protected: void Render_Dazzles(float znear, float zfar); public:		// 0x50D430 (renders the dazzle layer)  // NAME 2 [znear, zfar]: Set_Clip_Planes's  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_50D520();								// 0x50D520 (the 2-D overlays, 'PB=%d SB=%d LB=%d LOD=%d')
 	void Unknown_510440();								// 0x510440 (0x50D520 with the options' +0x05: the profile text)
 	void Unknown_5103F0(int index);						// 0x5103F0 (the profile iterator into child index unless it is -1; no caller found)  // NAME 1 [index]: Enter_Child's
@@ -646,7 +646,7 @@ public:
 	void Unknown_514010(int oldmode, int newmode);		// 0x514010 (SpaceClientClass 0x745F30: the view mode before and after)  // NAME 3 [newmode]: its G_ASSERT's  // NAME 2 [oldmode]: newmode's counterpart
 	void Unknown_512B10(int x, int y, float *fx, float *fy);	// 0x512B10 (a screen point clamped to the device and divided by its size; inlined in 0x512BB0)  // NAME 1 [x, y, fx, fy]: neutral
 	void Unknown_514480(); void Unknown_5146A0();			// 0x514480 (the Graphics_* options into +0x50..+0x64, the flags +0x68 / +0x69; Doppler_Enabled); 0x5146A0 (calls 0x514480, sets flags, calls 0x5146D0)
-	void Unknown_5146D0();								// 0x5146D0 (Gamma and the budgets from the options or the defaults; WW3D::Set_Gamma, Set_Texture_Reduction)
+	void Update_Settings();								// 0x5146D0 (Gamma and the budgets from the options or the defaults; WW3D::Set_Gamma, Set_Texture_Reduction)  // NAME 5: thunk order probable, binary.md 5.11
 	int Unknown_514400();								// 0x514400 (the cockpit's +0xDC)
 	void Unknown_514450();								// 0x514450 (sets the land's +0x136)
 
@@ -971,7 +971,7 @@ public:
 	bool Unknown_74D690();								// 0x74D690 (CTA_RESPONSE's handler 0x73DAA0, 0x645510): the player leads its group (GroupInfo.IsGroupLeader)
 	bool Unknown_74D780(ClientObjectClass *co);			// 0x74D780: co is another avatar, not skipped by 0x70BAC0, and both are in PvP (FAIL_IFs '!co', '!avatar', ll.4521 / 4524)  // NAME 1 [co]: the FAIL_IF's name
 	bool Unknown_74D8B0(ClientObjectClass *co);			// 0x74D8B0: the debug object's or co's 0x6F5F60 (FAIL_IFs '!player_co', '!co', ll.4552 / 4553)  // NAME 1 [co]: the FAIL_IF's name
-	bool Unknown_74D870();								// 0x74D870: the debug object's 0x6F5ED0 ('IsInPVP'; FAIL_IF '!co', l.4545)
+	bool Is_In_PVP() const;								// 0x74D870: the debug object's 0x6F5ED0 ('IsInPVP'; FAIL_IF '!co', l.4545)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_74BC20(int arg);						// 0x74BC20: the 3-D movie view made and shown, view mode 3 (G_ASSERT '!Movie3DView', l.4090)  // NAME 1 [arg]: neutral
 	void Unknown_74BD10();								// 0x74BD10: the 3-D movie view ended, the view mode before it back (l.4104)
 	void Unknown_74BD90(int arg);						// 0x74BD90: the scripted movie view made, view mode 6 (G_ASSERT '!ScriptedMovieView', l.4117)  // NAME 1 [arg]: neutral
@@ -981,7 +981,7 @@ public:
 	AvatarClass *Unknown_74C840(unsigned id);	// 0x74C840: as 0x74C7B0 through 0x77E610  // NAME 1 [id]: the table's key
 	AvatarClass *Unknown_74C8D0(const char *name);	// 0x74C8D0: as 0x74C840 for the named object's GameID  // NAME 1 [name]: Find_Object's
 	int *Unknown_74C960(unsigned id);					// 0x74C960: Unknown1394's value's +0xF8  // NAME 1 [id]: the table's key
-	void Unknown_74C9D0(const RefCountPtr<TalkTreeInterface> &tree);	// 0x74C9D0: Unknown1298 set, or reset to Unknown129C  // NAME 1 [tree]: what it holds
+	void Set_Current_Talk_Tree(const RefCountPtr<TalkTreeInterface> &tree);	// 0x74C9D0: Unknown1298 set, or reset to Unknown129C  // NAME 1 [tree]: what it holds  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_745F30(int type);						// 0x745F30 (cpacket.cpp: CLIENT_TYPE 60 passes 0, 1 or 5 for the packet's Type 0, 1 or 2)  // NAME 1 [type]: what the handler passes
 	void Unknown_74B680(bool request, int starbase_id);	// 0x74B680 (cpacket.cpp: starbase tow 80 passes 0 and StarbaseID1; true sends STARBASE_REQUEST action 0, false enters the starbase view)  // NAME 1 [request, starbase_id]: what the flag does; what the handler passes
 	void Unknown_74BA30(bool request, int starbase_id, int mode);	// 0x74BA30 (cpacket.cpp: STARBASE_SET 79 passes 0, StarbaseID and 0 / 1 / 5 by its exit mode; sbaseview.cpp passes true: STARBASE_REQUEST action 1)  // NAME 1 [request, starbase_id, mode]: what the flag does; what the handler passes

@@ -389,7 +389,7 @@ bool StarmapInterface::Unknown_68(int key)
 			return(true);
 		}
 		{
-			Matrix3D tm = Buttons[3]->Unknown_66C6C0();
+			Matrix3D tm = Buttons[3]->Get_Transform();
 			Vector3 position = tm.Get_Translation();
 			if (CurrentPip == GalaxyMapPip) {
 				Unknown_Show_How_To(HowToGalaxyMap, position);

@@ -791,7 +791,7 @@ void SlotDataInterface::Unknown_C8()
 		int index = SlotData->Unknown_6A79C0(UnknownB4) - UnknownA8;
 		if (index >= 0 && index < VisibleButtons) {
 			InterfaceSortScopeClass sort(this);
-			Matrix3D tm = Buttons[index]->Unknown_66C6C0();
+			Matrix3D tm = Buttons[index]->Get_Transform();
 			SelectedHilight->Add((SceneClass *)Unknown44);
 			SelectedHilight->Set_Sort_Level(Buttons[index]->RObj->Get_Sort_Level() - 3);
 			tm[2][3] = -1.0f;

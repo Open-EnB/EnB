@@ -112,10 +112,10 @@ bool DragSlotDataClass::Update(float x, float y)
 
 			FAIL_IF(!scene) return(moved);
 			LocalInterfaceSort sort(scene, true);
-			SlotRender->Unknown_6A8B60(scene);
+			SlotRender->Add_To_Scene(scene);
 		}
 		Vector3 position(x * 640.0f - 320.0f, y * -480.0f, -1.0f); position.Y += 240.0f;
-		SlotRender->Unknown_6A8CC0(position);
+		SlotRender->Set_Position(position);
 	}
 	return(moved);
 }

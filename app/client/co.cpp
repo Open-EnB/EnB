@@ -47,7 +47,7 @@ void ClientObjectClass::Unknown_34(float value)
 }
 
 // 0x6F3BC0
-RenderObjClass *ClientObjectClass::Unknown_6F3BC0()
+RenderObjClass *ClientObjectClass::Get_Render_Object()
 {
 	if (RenderObject == 0) {
 		return(RenderObject);
@@ -261,7 +261,7 @@ ClientObjectClass::~ClientObjectClass()
 
 
 // 0x6F33F0
-void ClientObjectClass::Unknown_6F33F0(RenderObjClass *model, int base_asset, float scale)
+void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset, float scale)
 {
 	SceneClass *scene = NULL;
 	if (RenderObject) {
@@ -567,7 +567,7 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 	if (!Unknown_6F5A10()) {
 		return;
 	}
-	if (Unknown_6F5E40()) {
+	if (Is_Organic()) {
 		return;
 	}
 	double target = Unknown_6F3ED0();
@@ -1085,7 +1085,7 @@ bool ClientObjectClass::Unknown_6F5BB0() { if (Type == 13) return(true); return(
 bool ClientObjectClass::Unknown_6F5BD0() { if (Type == 14) return(true); return(false); }
 
 // 0x6F5BF0
-bool ClientObjectClass::Unknown_6F5BF0()
+bool ClientObjectClass::Is_In_Space()
 {
 	if (Type >= 15 && Type <= 24) {
 		return(true);
@@ -1171,7 +1171,7 @@ int ClientObjectClass::Unknown_6F5E20() { return(Type == 38); }
 
 
 // 0x6F5E40
-bool ClientObjectClass::Unknown_6F5E40()
+bool ClientObjectClass::Is_Organic()
 {
 	AuxDataName name("IsOrganic");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
@@ -1192,7 +1192,7 @@ bool ClientObjectClass::Unknown_6F5ED0()
 bool ClientObjectClass::Unknown_6F58B0()
 {
 	if (Unknown_6F5850()) {
-		return(!Unknown_6F5E40());
+		return(!Is_Organic());
 	}
 	return(false);
 }
@@ -2136,7 +2136,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		}
 	}
 	float hull = 0.0f;
-	if (Unknown_6F5E40()) {
+	if (Is_Organic()) {
 		AuxDataName name("ShieldPercent");
 		DeltaInterpolator *t = Unknown_Find_Valid<DeltaInterpolator>((DeltaContainer *)AuxData, name);
 		float shield;
@@ -2196,7 +2196,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 				G_ASSERT(0);
 				break;
 		}
-		bool is_organic = Unknown_6F5E40();
+		bool is_organic = Is_Organic();
 		Unknown150 = Update_Blood_Particles(RenderObject, hull_level, BaseAsset, GameID, is_organic, view, Client, Unknown150);
 	}
 	for (int j = 0; j < 4; j++) {
@@ -2413,7 +2413,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 }
 
 // 0x6FF330
-void ClientObjectClass::Unknown_6FF330(std::string &text)
+void ClientObjectClass::Get_Combat_Level(std::string &text)
 {
 	int level = 0;
 	AuxDataName name("CombatLevel");

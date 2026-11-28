@@ -143,7 +143,7 @@ void MissionInterface::Unknown_54()
 
 
 
-	REF_PTR_SET(StandardBttnTexture, UnknownD8[1]->Unknown_66C4A0());
+	REF_PTR_SET(StandardBttnTexture, UnknownD8[1]->Peek_Texture());
 	G_ASSERT(StandardBttnTexture);
 
 

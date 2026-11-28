@@ -158,7 +158,7 @@ void RenderObjGadgetClass::Unknown_90(TextureClass *texture)
 	Unknown_495FD0(RObj, texture, 0);
 }
 
-TextureClass *RenderObjGadgetClass::Unknown_66C4A0()
+TextureClass *RenderObjGadgetClass::Peek_Texture()
 {
 	return(Unknown_4960C0(RObj, 0));
 }
@@ -225,7 +225,7 @@ void RenderObjGadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	GadgetClass::Unknown_58(manager);
 }
 
-const Matrix3D &RenderObjGadgetClass::Unknown_66C6C0()
+const Matrix3D &RenderObjGadgetClass::Get_Transform() const
 {
 	if (RObj) {
 		return(RObj->Get_Transform());

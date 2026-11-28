@@ -341,7 +341,7 @@ void AvatarClass::Unknown_77D4A0()
 // weights normalised and shown at once (unreferenced; the constructor inlines it)
 void AvatarClass::Unknown_77D7F0()
 {
-	Unknown_781680();
+	Init_NLP();
 	int delay = PlayerNLP->Personality->Get_Fidget_Delay() / 2;
 	Unknown224 = Unknown_BDBB84(0, delay);
 	Unknown_77DA20();
@@ -1330,7 +1330,7 @@ void AvatarClass::Unknown_780AF0()
 		if (obj != NULL && obj->Class_ID() == RenderObjClass::CLASSID_MESH) {
 			RefCountPtr<MeshClass> source = Create_Get((MeshClass *)BodySource->Get_Sub_Object_By_Name(name));
 			RefCountPtr<MeshClass> dest = Create_Get((MeshClass *)BodyObj->Get_Sub_Object_By_Name(name));
-			Unknown_7812A0(source.Peek(), dest.Peek());
+			Copy_Mesh(source.Peek(), dest.Peek());
 			dest->Scale(scale.Y, scale.Z, scale.X);
 		}
 		++i;
@@ -1384,7 +1384,7 @@ void AvatarClass::Unknown_780F30()
 		if (obj->Class_ID() == RenderObjClass::CLASSID_MESH) {
 			RefCountPtr<MeshClass> source = Create_Get((MeshClass *)HeadSource->Get_Sub_Object(i));
 			RefCountPtr<MeshClass> dest = Create_Get((MeshClass *)HeadObj->Get_Sub_Object(i));
-			Unknown_7812A0(source.Peek(), dest.Peek());
+			Copy_Mesh(source.Peek(), dest.Peek());
 			dest->Scale(scale.X, scale.Y, scale.Z);
 		}
 	}
@@ -1410,7 +1410,7 @@ void AvatarClass::Unknown_780F30()
 
 // 0x7812A0
 // (the FAIL_IF on the client's line 1415)
-void AvatarClass::Unknown_7812A0(MeshClass *source_mesh, MeshClass *dest_mesh)
+void AvatarClass::Copy_Mesh(MeshClass *source_mesh, MeshClass *dest_mesh)
 {
 	FAIL_IF(!source_mesh || !dest_mesh) {
 		return;
@@ -1519,7 +1519,7 @@ void AvatarClass::Unknown_781570(int now, int steps)
 
 
 // 0x781680: a new NLP from Desc's personality and lexicon (FAIL_IF on the client's line 1524 when one is there)
-void AvatarClass::Unknown_781680()
+void AvatarClass::Init_NLP()
 {
 	FAIL_IF(PlayerNLP != 0) {
 		return;
@@ -2770,7 +2770,7 @@ void AvatarClass::Unknown_784E00()
 	}
 }
 
-bool AvatarClass::Unknown_784EA0(const char *name) { return(TutorialManagerClass::Instance->Was_Just_Finished(name)); }	// 0x784EA0 (on one line: avatar.cpp's later asserts keep their lines)
+bool AvatarClass::Is_Tutorial_Done(const char *name) { return(TutorialManagerClass::Instance->Was_Just_Finished(name)); }	// 0x784EA0 (on one line: avatar.cpp's later asserts keep their lines)
 
 // 0x784ED0
 void AvatarClass::Unknown_784ED0()
@@ -3131,7 +3131,7 @@ bool AvatarClass::Unknown_7860C0()
 
 
 
-			Unknown_7861B0(line->Speech);
+			Play_Sound(line->Speech);
 			Unknown215 = line->SkipBlend;
 			Unknown_784700();
 			Unknown24C = -1;
@@ -3143,7 +3143,7 @@ bool AvatarClass::Unknown_7860C0()
 
 // 0x7861B0
 // (SpeechSound a RefCountPtr: Create_Get, then its operator=)
-void AvatarClass::Unknown_7861B0(const char *speech)
+void AvatarClass::Play_Sound(const char *speech)
 {
 	Unknown_7862D0();
 	SpeechSound = Create_Get(SoundLibrary::Play_2D_Sound(speech, 1));
@@ -3261,7 +3261,7 @@ void AvatarClass::Unknown_786410(Matrix3D *camera_m, bool close_up)
 }
 
 // 0x786B60
-void AvatarClass::Unknown_786B60(bool keep)
+void AvatarClass::Set_Pickable(bool keep)
 {
 	if (!keep) {
 		Unknown_Inline_786C70();

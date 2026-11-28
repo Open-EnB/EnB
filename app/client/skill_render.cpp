@@ -138,7 +138,7 @@ bool SkillRenderClass::Unknown_08(SlotDataClass *sd, RenderObjClass *robj)
 // 0x6A6550
 void SkillRenderClass::Unknown_2C(bool force)
 {
-	SkillDataClass *skills = Unknown_6A7310();
+	SkillDataClass *skills = Peek_Skill_Data();
 	FAIL_IF(!skills) return;
 
 	int slot = Unknown20;
@@ -199,7 +199,7 @@ void SkillRenderClass::Unknown_2C(bool force)
 			return;
 	}
 
-	SpaceClientClass *sclient = Unknown_6A7310()->Unknown20;
+	SpaceClientClass *sclient = Peek_Skill_Data()->Unknown20;
 
 	FAIL_IF(!sclient) return;
 	ClientObjectClass *a = sclient->Get_Target();
@@ -210,7 +210,7 @@ void SkillRenderClass::Unknown_2C(bool force)
 		}
 	}
 
-	SkillDataClass *skill_data = Unknown_6A7310();
+	SkillDataClass *skill_data = Peek_Skill_Data();
 
 
 
@@ -312,7 +312,7 @@ TextureClass *SkillRenderClass::Unknown_34()
 // 0x6A6EC0
 bool SkillRenderClass::Unknown_38(Vector3 &color)
 {
-	unsigned int level = Unknown_6A7310()->Get_Level(Unknown20);
+	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	color.Set(0.2f, 0.2f, 0.2f);
 	if (Unknown34 >= 0) {
 		Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(Unknown34);
@@ -354,7 +354,7 @@ void SkillRenderClass::Unknown_40(int slot)
 		const Unknown8155B0Struct &s_ability = SkillAbilityNamesDatabase::Unknown_8155B0(slot);
 		FAIL_IF(!s_ability.NumActivatable) return;
 
-		SkillDataClass *skill_data = Unknown_6A7310();
+		SkillDataClass *skill_data = Peek_Skill_Data();
 
 		FAIL_IF(!skill_data) return;
 		unsigned int level = skill_data->Get_Level(slot);
@@ -386,7 +386,7 @@ const char *SkillRenderClass::Unknown_28(std::string *string)
 		return("LOC_SHORTCUT_OPEN");
 	}
 	Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(Unknown34);
-	unsigned int level = Unknown_6A7310()->Get_Level(Unknown20);
+	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	bool enough = ability->Unknown18 <= level;
 	SkillAbilityNamesDatabase::Unknown_815720(string, ability->Unknown10, !enough, level);
 	switch (Unknown38) {
@@ -424,7 +424,7 @@ void SkillRenderClass::Unknown_6A72E0(int ability, bool update)
 
 
 // 0x6A7310
-SkillDataClass *SkillRenderClass::Unknown_6A7310()
+SkillDataClass *SkillRenderClass::Peek_Skill_Data() const
 {
 	SlotDataClass *sd = SlotData; FAIL_IF(!sd) return(0);
 

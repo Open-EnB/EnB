@@ -89,7 +89,7 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 	std::string text("");
 	std::string level("");
 	if (co->Unknown_6F5A10() && !co->Unknown_6F5A40()) {
-		co->Unknown_6FF330(level);
+		co->Get_Combat_Level(level);
 	}
 	if (!NameLabel) {
 		co->Unknown_6FF7A0(text);

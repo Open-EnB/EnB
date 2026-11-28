@@ -135,7 +135,7 @@ void FactionInterface::Unknown_54()
 
 
 
-	StandardBttnTexture = Create_Peek(button->Unknown_66C4A0());
+	StandardBttnTexture = Create_Peek(button->Peek_Texture());
 	G_ASSERT(StandardBttnTexture);
 
 

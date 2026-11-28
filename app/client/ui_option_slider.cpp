@@ -134,7 +134,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -145,7 +145,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			}
 			Unknown_5CF7E0();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -156,7 +156,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			}
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Unknown_5C();
 			Closed = 1;
 			return(true);
@@ -170,7 +170,7 @@ bool UIOptionSliderClass::Unknown_68(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Unknown_5CF580();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_5146D0();
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			return(true);
 	}
 	return(false);

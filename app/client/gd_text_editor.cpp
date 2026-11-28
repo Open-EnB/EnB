@@ -561,7 +561,7 @@ bool TextEditorGadget::Unknown_6732A0()
 // @0x6732F0
 void TextEditorGadget::Unknown_6732F0(float x, float y)
 {
-	const Matrix3D &tm = Unknown_66C6C0();
+	const Matrix3D &tm = Get_Transform();
 	float top = tm[1][3];
 	float left = tm[0][3];
 	float sx = x * 640.0f - 320.0f;

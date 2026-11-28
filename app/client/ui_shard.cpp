@@ -97,7 +97,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
 		CharacterView->Unknown_67B4F0(0);
 	}
-	CharacterView->Unknown_67A6C0();
+	CharacterView->Create_Narrator();
 	if (CharacterView->NarratorRObj->Unknown_7863E0()) {
 		CharacterView->Unknown_67A8D0(0);
 	}
@@ -275,7 +275,7 @@ void ShardInterface::Unknown_616A10()
 		Unknown_617310();
 		CharacterView->NarratorRObj->Unknown_784C90("ChooseShard", false);
 	}
-	if (CharacterView->NarratorRObj->Unknown_784EA0("AllGood")) {
+	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
 		if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-2")) {
 			CharacterView->Unknown_67AE20(0);
 		}

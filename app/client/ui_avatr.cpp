@@ -164,7 +164,7 @@ public:
 	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (charview.h's: the offsets in)
 	void Unknown_67C310(const Vector2 *in, int index);	// 0x67C310
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380
-	void Unknown_5594B0(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral
+	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67C7B0();								// 0x67C7B0
 	void Unknown_67C920(std::string name);				// 0x67C920
 	char Unknown00[0x14];								// +0x00
@@ -1110,7 +1110,7 @@ void AvatarCreationInterface::Unknown_5598D0()
 void AvatarCreationInterface::Unknown_559350()
 {
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	Unknown08C->Unknown_5594B0(*desc->Get_Desc());
+	Unknown08C->Set_Avatar_Description(*desc->Get_Desc());
 	Unknown08C->Unknown_67C270(Unknown184, 7, desc->Desc.Gender);
 	Unknown08C->Unknown_67C310(&Unknown164, desc->Desc.Gender);
 	Unknown08C->Unknown_67C380(&Unknown170, desc->Desc.Gender);
@@ -1118,7 +1118,7 @@ void AvatarCreationInterface::Unknown_559350()
 
 // From the client's 0x5594B0 (AvatarDescriptionClass's assignment)
 // 0x5594B0
-void CharacterViewClass::Unknown_5594B0(AvatarDescriptionClass desc)
+void CharacterViewClass::Set_Avatar_Description(AvatarDescriptionClass desc)
 {
 	Unknown088 = desc;
 }

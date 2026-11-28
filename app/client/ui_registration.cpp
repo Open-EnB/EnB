@@ -355,7 +355,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
-	UnknownBC->Unknown_67A6C0();
+	UnknownBC->Create_Narrator();
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x2D);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)6);
 	Unknown_5F8FD0();

@@ -587,7 +587,7 @@ void StarbaseInterface::Unknown_641B70()
 	}
 	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
 	if (Unknown1B3 && UnknownC0.D != NULL) {
-		UnknownC0.D->Avatar->Unknown_786B60(false);
+		UnknownC0.D->Avatar->Set_Pickable(false);
 	}
 }
 
@@ -851,7 +851,7 @@ void StarbaseInterface::Unknown_54()
 		}
 
 		if (Room == 0) { ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship(); if (ship) {
-			Unknown184 = Create_Get(ship->Unknown_6F3BC0());
+			Unknown184 = Create_Get(ship->Get_Render_Object());
 			Unknown_496AE0(Unknown184.Peek(), false);
 			Unknown_496DB0(Unknown184.Peek());
 			Unknown184->Set_LOD_Bias(100.0f);
@@ -966,7 +966,7 @@ void StarbaseInterface::Unknown_63BDB0(const Matrix3D &transform)
 	}
 	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
 	if (Unknown1B3 && UnknownC0.D != NULL) {
-		UnknownC0.D->Avatar->Unknown_786B60(false);
+		UnknownC0.D->Avatar->Set_Pickable(false);
 	}
 	tm = UnknownC0.D->Avatar->Unknown330;
 	Unknown1EC = tm.Get_Translation();
@@ -1019,7 +1019,7 @@ void StarbaseInterface::Unknown_63C080(const char *name, bool a, bool b)
 	}
 	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
 	if (Unknown1B3 && UnknownC0.D != NULL) {
-		UnknownC0.D->Avatar->Unknown_786B60(false);
+		UnknownC0.D->Avatar->Set_Pickable(false);
 	}
 	tm = UnknownC0.D->Avatar->Unknown330;
 	Unknown1EC = tm.Get_Translation();
@@ -1538,7 +1538,7 @@ bool StarbaseInterface::Unknown_68(int key)
 				if (Unknown1B3) {
 					UnknownC0.D->Avatar->Unknown_786C70();
 				} else if (!(UnknownC0.D->Avatar->Unknown2F8 & 1)) {
-					UnknownC0.D->Avatar->Unknown_786B60(false);
+					UnknownC0.D->Avatar->Set_Pickable(false);
 				}
 				Unknown1B3 = !Unknown1B3;
 			}
@@ -2066,9 +2066,9 @@ void StarbaseInterface::Unknown_63A100()
 				sclient->Mouse->Unknown_515120(0x12);
 			}
 			if ((bool)(((unsigned int)UnknownC0.D->Avatar->Unknown2F8 >> 1) & 1)) {
-				UnknownC0.D->Avatar->Unknown_786B60(false);
+				UnknownC0.D->Avatar->Set_Pickable(false);
 			} else {
-				UnknownC0.D->Avatar->Unknown_786B60(true);
+				UnknownC0.D->Avatar->Set_Pickable(true);
 			}
 		}
 		if (y < 0.5f) {
@@ -2126,9 +2126,9 @@ void StarbaseInterface::Unknown_63A100()
 	}
 	if (Unknown214) {
 		if ((bool)(((unsigned int)UnknownC0.D->Avatar->Unknown2F8 >> 1) & 1)) {
-			UnknownC0.D->Avatar->Unknown_786B60(false);
+			UnknownC0.D->Avatar->Set_Pickable(false);
 		} else {
-			UnknownC0.D->Avatar->Unknown_786B60(true);
+			UnknownC0.D->Avatar->Set_Pickable(true);
 		}
 	} else if (Unknown215) {
 		if (UnknownC0.D->Avatar->Unknown2F8 & 1) {
@@ -3149,7 +3149,7 @@ void StarbaseInterface::Unknown_6418F0()
 	}
 	Unknown190 = (UIStarbaseUnknown190Class *)new ClientObjectClass((ClientClass *)Client, 0x29, ((ClientClass *)Client)->Next_Local_ID());
 	((ClientObjectClass *)Unknown190)->PositionalState = new Unknown7192A0Class(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
-	((ClientObjectClass *)Unknown190)->Unknown_6F33F0(Unknown184.Peek(), -1, 1.0f);
+	((ClientObjectClass *)Unknown190)->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
 	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
 	((ClientObjectClass *)Unknown190)->Unknown_34(sphere.Radius);
 	((ClientClass *)Client)->ClientClass::Add_Object((ClientObjectClass *)Unknown190);
@@ -3483,7 +3483,7 @@ void StarbaseInterface::Unknown_640360()
 		}
 		ClientObjectClass *ship_object = ((ClientClass *)Client)->Get_Ship();
 		if (ship_object) {
-			Unknown184 = Create_Get(ship_object->Unknown_6F3BC0());
+			Unknown184 = Create_Get(ship_object->Get_Render_Object());
 			Unknown_496DB0(Unknown184.Peek());
 			Unknown184->Set_LOD_Bias(100.0f);
 			RenderObjClass *ship = Unknown184.Peek();
