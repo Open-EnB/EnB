@@ -476,7 +476,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 
 		style->Unknown4A4.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->Unknown44C]->RGB.X)) * 0.00392156f;
 		style->Unknown4A4.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->Unknown44C]->RGB.Y)) * 0.00392156f;
-		style->Unknown4A4.Color.Z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
+		style->Unknown4A4.Color[2] = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->Unknown44C]->RGB.Z)) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -502,7 +502,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		TPoint3D<int> mid(second->RGB.X + current->RGB.X, second->RGB.Y + current->RGB.Y, second->RGB.Z + current->RGB.Z); mid = mid / 2;
 		style->Unknown4A4.Color.X = (half.X * wave + mid.X) * 0.00392156f;
 		style->Unknown4A4.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
-		style->Unknown4A4.Color.Z = (half.Z * wave + mid.Z) * 0.00392156f;
+		style->Unknown4A4.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -527,7 +527,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		style->Unknown488[0] = effect->Intensity * 0.5f - dx;
 		style->Unknown254[0] = 2;
 		Set_Complete(style, true);
-		style->Unknown488[1] = effect->Intensity * 0.5f - dy;
+		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
 		break;
 	}
 
@@ -551,7 +551,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			style->Unknown4C5 = false;
 		}
 		if (style->Unknown274[7] == 0 && style->Unknown47C.X != style->Unknown470.X) {
-			style->Unknown47C.X = style->Unknown470.X;
+			style->Unknown47C[0] = style->Unknown470.X;
 			style->Unknown458 = 0;
 			style->Unknown4C5 = false;
 		}
@@ -743,4 +743,8 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	(fimul after the Initial / Intensity compare, 0x6CA313, 0x6CBE75), STRETCH over a rate local; wipe-out UP keeps its
 **	clamp in a local (cmp ecx, eax after the +0x404 store, 0x6CB6A0); STRETCH stores rect[3] through style (fild
 **	Unknown448 hoisted above the +0x42C store, 0x6CC05E). GLOW is always.h's max(C1, Ck) (B1h: its arguments loaded right to left, Ck first, &Colors[k] kept in eax, 0x6CB6FB-0x6CB715; 69 -> 57).
+**	Stores through Vector3::operator[] (D3, run 2026-11-28; 43 -> 39): GLOW's and CYCLE's Z (Color[2]) and REVERT's
+**	47C[0] go through the returned reference, an alias store that keeps the next store below it as in the client (the
+**	+0x258 mark after the Z fstp, 0x6CB779 / 0x6CB8A6; +0x458 after the 47C store, 0x6CBC29); SHAKE's Y is .Y, the
+**	operator[] it spent going to REVERT's (inline budget, D272: REVERT's alone costs STAY's operator= its call 0x6CC2AC).
 */
