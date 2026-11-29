@@ -1,0 +1,169 @@
+HYPOTHESIS = 'W3a r1 (lever: x87 first-definition / operand defined later; block-scoped turn sharing the Fabs slot): turn spill and tilt product order'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_OLD = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+
+
+def turn(body):
+    return (T_OLD, body)
+
+
+def tilt(body):
+    return (K_OLD, body)
+
+
+TURNS = {
+    'tA': '\t\tfloat turn = Unknown80 + Unknown50;\n\t\tTransform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n',
+    'tB': '\t\tfloat turn = Unknown80;\n\t\tturn += Unknown50;\n\t\tTransform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;\n',
+    'tC': '\t\tfloat turn; turn = Unknown80 + Unknown50;\n\t\tTransform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;\n',
+    'tD': '\t\tconst float turn = Unknown80 + Unknown50;\n\t\tTransform.In_Place_Pre_Rotate_Z(turn); Unknown4C = Unknown4C + turn;\n',
+}
+TILTS = {
+    'k0': None,
+    'kA': '\t\tUnknown8C = Unknown8C * Unknown90 - Transform[2][1] / 2048.0f;\n',
+    'kB': '\t\tfloat z = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - z;\n',
+    'kC': '\t\tfloat z = Transform[2][1]; Unknown8C = Unknown90 * Unknown8C - z / 2048.0f;\n',
+    'kD': '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] * (1.0f / 2048.0f);\n',
+    'kE': '\t\tUnknown8C = -(Transform[2][1] / 2048.0f) + Unknown90 * Unknown8C;\n',
+}
+
+FORMS = {}
+for tn, tb in TURNS.items():
+    FORMS[tn] = [turn(tb)]
+for kn, kb in TILTS.items():
+    if kb:
+        FORMS[kn] = [tilt(kb)]
+for kn in ('kB', 'kC', 'kA'):
+    FORMS['tA' + kn] = [turn(TURNS['tA']), tilt(TILTS[kn])]
+HYPOTHESIS = 'W3a r1 b2 (levers: file-static helper layer; x87 first-definition): on kB (tilt term defined first), the turn stored once in an inlined parameter slot'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_OLD = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+K_NEW = '\t\tfloat z = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - z;\n'
+H_ANCHOR = '\n\n// NOT EXACT: 0x710A20 order:'
+
+
+def form(turn_body, helper=None):
+    hunks = [(T_OLD, turn_body), (K_OLD, K_NEW)]
+    if helper:
+        hunks.insert(0, (H_ANCHOR, '\n' + helper + '\n// NOT EXACT: 0x710A20 order:'))
+    return hunks
+
+
+H1 = 'static inline void Turn_Z(Matrix3D & tm, float & heading, float turn) { tm.In_Place_Pre_Rotate_Z(turn); heading += turn; }'
+H2 = 'static inline float Rotate_Z(Matrix3D & tm, float turn) { tm.In_Place_Pre_Rotate_Z(turn); return turn; }'
+H3 = 'static inline void Turn_Z(Matrix3D & tm, float & heading, const float & turn) { tm.In_Place_Pre_Rotate_Z(turn); heading += turn; }'
+
+FORMS = {
+    'kB': form(T_OLD),
+    'h1': form('\t\tTurn_Z(Transform, Unknown4C, Unknown80 + Unknown50);\n\n', H1),
+    'h2': form('\t\tUnknown4C += Rotate_Z(Transform, Unknown80 + Unknown50);\n\n', H2),
+    'h3': form('\t\tTurn_Z(Transform, Unknown4C, Unknown80 + Unknown50);\n\n', H3),
+    't2': form('\t\tfloat turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'),
+    't3': form('\t\tfloat turn = Unknown80; turn += Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'),
+    't4': form('\t\tconst float & turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'),
+}
+HYPOTHESIS = 'W3a r1 b3 (lever: frame: block-scoped no-dtor locals share slots only when all are block-scoped; a function-scope local): on kB, the turn as a function-scope float (one memory slot) or the reused diff'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_OLD = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+K_NEW = '\t\tfloat z = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - z;\n'
+TOP_OLD = 'void Unknown710530Class::Unknown_08()\n{\n\tTransform.Translate_X(Speed);\n'
+D1_OLD = '\t\tfloat diff = Unknown54 - Unknown4C;\n'
+D2_OLD = '\t\tfloat diff = Unknown64 - Unknown5C;\n'
+TURN_USE = '\t\tturn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'
+DIFF_USE = '\t\tdiff = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(diff);\n\t\tUnknown4C += diff;\n'
+
+
+def top(decl):
+    return (TOP_OLD, 'void Unknown710530Class::Unknown_08()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+KB = (K_OLD, K_NEW)
+FORMS = {
+    'f1': [top('float turn;'), (T_OLD, TURN_USE), KB],
+    'f2': [top('float diff;'), (D1_OLD, '\t\tdiff = Unknown54 - Unknown4C;\n'), (D2_OLD, '\t\tdiff = Unknown64 - Unknown5C;\n'), (T_OLD, DIFF_USE), KB],
+    'f3': [top('float diff;'), (D1_OLD, '\t\tdiff = Unknown54 - Unknown4C;\n'), (D2_OLD, '\t\tdiff = Unknown64 - Unknown5C;\n'), KB],
+    'f4': [top('float diff;'), (D1_OLD, '\t\tdiff = Unknown54 - Unknown4C;\n'), (T_OLD, DIFF_USE), KB],
+    'f5': [top('float turn;'), (T_OLD, '\t\tTransform.In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50);\n\t\tUnknown4C += turn;\n'), KB],
+    'f6': [top('float diff, turn;'), (D1_OLD, '\t\tdiff = Unknown54 - Unknown4C;\n'), (D2_OLD, '\t\tdiff = Unknown64 - Unknown5C;\n'), (T_OLD, TURN_USE), KB],
+}
+HYPOTHESIS = 'W3a r1 b4 (lever: CSE through a memory temp; the (s, c) overload of In_Place_Pre_Rotate_Z, args pushed right to left = cos first): on kB, the turn stored once'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_OLD = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+K_NEW = '\t\tfloat z = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - z;\n'
+KB = (K_OLD, K_NEW)
+S = 'Unknown80 + Unknown50'
+
+FORMS = {
+    's1': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(sinf(turn), cosf(turn));\n\t\tUnknown4C += turn;\n'), KB],
+    's2': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(WWMath::Sin(turn), WWMath::Cos(turn));\n\t\tUnknown4C += turn;\n'), KB],
+    's3': [(T_OLD, '\t\tTransform.In_Place_Pre_Rotate_Z(sinf(' + S + '), cosf(' + S + '));\n\t\tUnknown4C += ' + S + ';\n'), KB],
+    's4': [(T_OLD, '\t\tTransform.In_Place_Pre_Rotate_Z(WWMath::Sin(' + S + '), WWMath::Cos(' + S + '));\n\t\tUnknown4C += ' + S + ';\n'), KB],
+    's5': [(T_OLD, '\t\tfloat turn = ' + S + '; float c = cosf(turn); float s = sinf(turn);\n\t\tTransform.In_Place_Pre_Rotate_Z(s, c); Unknown4C += turn;\n'), KB],
+    's6': [(T_OLD, '\t\tfloat turn = ' + S + '; float s = sinf(turn); float c = cosf(turn);\n\t\tTransform.In_Place_Pre_Rotate_Z(s, c); Unknown4C += turn;\n'), KB],
+    's7': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(sin(turn), cos(turn));\n\t\tUnknown4C += turn;\n'), KB],
+    's8': [(T_OLD, '\t\tUnknown4C += ' + S + '; Transform.In_Place_Pre_Rotate_Z(' + S + ');\n\n'), KB],
+}
+HYPOTHESIS = 'W3a r1 b5 (lever: x87 first-definition rule 0x75DEE0; probes): what gives the client fst [esp+4] + reload of the turn (a memory-homed local)'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_OLD = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+K_NEW = '\t\tfloat z = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - z;\n'
+KB = (K_OLD, K_NEW)
+S = 'Unknown80 + Unknown50'
+TOP_OLD = 'void Unknown710530Class::Unknown_08()\n{\n\tTransform.Translate_X(Speed);\n'
+USE = '\t\tturn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'
+
+
+def top(decl):
+    return (TOP_OLD, 'void Unknown710530Class::Unknown_08()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+FORMS = {
+    'z1': [top('float turn = 0.0f;'), (T_OLD, USE)],
+    'z2': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(*&turn);\n\t\tUnknown4C += turn;\n')],
+    'z3': [(T_OLD, '\t\tvolatile float turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n')],
+    'z4': [(T_OLD, '\t\tfloat turn = ' + S + '; float * pturn = &turn; Transform.In_Place_Pre_Rotate_Z(*pturn);\n\t\tUnknown4C += *pturn;\n')],
+    'z5': [(T_OLD, '\t\tfloat turn[1]; turn[0] = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn[0]);\n\t\tUnknown4C += turn[0];\n')],
+    'z6': [(T_OLD, '\t\tconst float & turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n')],
+    'z7': [top('float turn = 0.0f;'), (T_OLD, USE.replace('\t\tturn = ', '\t\tturn += '))],
+    'z8': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += WWMath::Fabs(turn) < 0.0f ? 0.0f : turn;\n')],
+}
+HYPOTHESIS = 'W3a r1 b6 (A13: the client rounds the turn to float; a memory-homed turn matches, z3): explicit (float) casts force the store; and the tilt order beside a memory turn'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+K_TREE = '\t\tfloat correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n'
+K_ORIG = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n'
+S = 'Unknown80 + Unknown50'
+VOL = '\t\tvolatile float turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'
+
+FORMS = {
+    'c1': [(T_OLD, '\t\tTransform.In_Place_Pre_Rotate_Z((float)(' + S + '));\n\t\tUnknown4C += (float)(' + S + ');\n')],
+    'c2': [(T_OLD, '\t\tfloat turn = (float)(' + S + '); Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n')],
+    'c3': [(T_OLD, '\t\tTransform.In_Place_Pre_Rotate_Z(' + S + ');\n\t\tUnknown4C += (float)(' + S + ');\n')],
+    'c4': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += (float)turn;\n')],
+    'c5': [(T_OLD, '\t\tfloat turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z((float)turn);\n\t\tUnknown4C += turn;\n')],
+    'v_orig': [(T_OLD, VOL), (K_TREE, K_ORIG)],
+    'v_mul': [(T_OLD, VOL), (K_TREE, '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] * (1.0f / 2048.0f);\n')],
+    'v_sw': [(T_OLD, VOL), (K_TREE, '\t\tUnknown8C = Unknown8C * Unknown90 - Transform[2][1] / 2048.0f;\n')],
+}

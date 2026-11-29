@@ -1,0 +1,125 @@
+HYPOTHESIS = 'W3a r1 (levers: setters that read back what they stored, 0x4990C0; the class own accessor; a helper returning the new in eax): the mov eax,esi copy before the inlined getter NULL test'
+FILE = 'app/shared/proj_man.cpp'
+SYMBOL = 'ProjectionManagerClass::Setup_Static_Directional_Shadow'
+ADDRESS = 0x493620
+
+GET_OLD = ('StaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n{\n'
+           '\tif (StaticShadowTexMgr == NULL) {\n'
+           '\t\tStaticShadowTexMgr = new StaticShadowTexMgrClass;\n'
+           '\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n')
+PRE = 'StaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n{\n\tif (StaticShadowTexMgr == NULL) {\n'
+ASSERT = '\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n'
+ANCHOR_BLANK = '\n\n\n\n\nStaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n'
+
+
+def getter(new_line, helper=None, assert_line=ASSERT):
+    hunks = [(GET_OLD, PRE + new_line + assert_line)]
+    if helper:
+        # the helper goes on an existing blank line above the getter (no line shift)
+        hunks.insert(0, (ANCHOR_BLANK, '\n\n\n\n' + helper + '\nStaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n'))
+    return hunks
+
+
+H_NEW = 'static StaticShadowTexMgrClass * New_Static_Shadow_Tex_Mgr(void) { return new StaticShadowTexMgrClass; }'
+H_SET = 'static void Set_Static_Shadow_Tex_Mgr(StaticShadowTexMgrClass *& slot, StaticShadowTexMgrClass * mgr) { slot = mgr; }'
+H_SETRET = 'static StaticShadowTexMgrClass * Set_Static_Shadow_Tex_Mgr(StaticShadowTexMgrClass *& slot, StaticShadowTexMgrClass * mgr) { slot = mgr; return slot; }'
+
+FORMS = {
+    'hnew': getter('\t\tStaticShadowTexMgr = New_Static_Shadow_Tex_Mgr();\n', H_NEW),
+    'hset': getter('\t\tSet_Static_Shadow_Tex_Mgr(StaticShadowTexMgr, new StaticShadowTexMgrClass);\n', H_SET),
+    'hsetret': getter('\t\tSet_Static_Shadow_Tex_Mgr(StaticShadowTexMgr, new StaticShadowTexMgrClass);\n', H_SETRET),
+    'refslot': getter('\t\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; slot = new StaticShadowTexMgrClass;\n'),
+    'cref': getter('\t\tStaticShadowTexMgrClass * const & mgr = (StaticShadowTexMgr = new StaticShadowTexMgrClass);\n'),
+    'blk': getter('\t\t{ StaticShadowTexMgrClass * mgr = new StaticShadowTexMgrClass; StaticShadowTexMgr = mgr; }\n'),
+    'paren': getter('\t\t(StaticShadowTexMgr = new StaticShadowTexMgrClass);\n'),
+    'thisp': getter('\t\tthis->StaticShadowTexMgr = new StaticShadowTexMgrClass;\n', None, '\t\tG_ASSERT(this->StaticShadowTexMgr != NULL);\n'),
+}
+HYPOTHESIS = 'W3a r1 b2 (levers: setters that read back what they stored; T *const & slot reference; a pointer zeroed early): refslot gives the client eax copy, now this/zero register ebp/edi swapped'
+FILE = 'app/shared/proj_man.cpp'
+SYMBOL = 'ProjectionManagerClass::Setup_Static_Directional_Shadow'
+ADDRESS = 0x493620
+
+BODY_OLD = ('\tif (StaticShadowTexMgr == NULL) {\n'
+            '\t\tStaticShadowTexMgr = new StaticShadowTexMgrClass;\n'
+            '\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n'
+            '\t}\n'
+            '\tStaticShadowTexMgr->Add_Ref();\n'
+            '\treturn StaticShadowTexMgr;\n')
+ANCHOR_BLANK = '\n\n\n\n\nStaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n'
+
+
+def body(if_line, new_line, add='\tStaticShadowTexMgr->Add_Ref();\n', ret='\treturn StaticShadowTexMgr;\n', helper=None):
+    h = [(BODY_OLD, if_line + new_line + '\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n\t}\n' + add + ret)]
+    if helper:
+        h.insert(0, (ANCHOR_BLANK, '\n\n\n\n' + helper + '\nStaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)\n'))
+    return h
+
+
+IF = '\tif (StaticShadowTexMgr == NULL) {\n'
+REF = '\t\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; slot = new StaticShadowTexMgrClass;\n'
+FORMS = {
+    'refslot': body(IF, REF),
+    'reftop': body('\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; if (slot == NULL) {\n', '\t\tslot = new StaticShadowTexMgrClass;\n'),
+    'reftop2': body('\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; if (slot == NULL) {\n', '\t\tslot = new StaticShadowTexMgrClass;\n',
+                    '\tslot->Add_Ref();\n', '\treturn slot;\n'),
+    'refthis': body(IF, '\t\tStaticShadowTexMgrClass *& slot = this->StaticShadowTexMgr; slot = new StaticShadowTexMgrClass;\n'),
+    'refblk': body(IF, '\t\t{ StaticShadowTexMgrClass *& slot = StaticShadowTexMgr; slot = new StaticShadowTexMgrClass; }\n'),
+    'store': body(IF, '\t\tStore(StaticShadowTexMgr, new StaticShadowTexMgrClass);\n',
+                  helper='static inline StaticShadowTexMgrClass * Store(StaticShadowTexMgrClass *& slot, StaticShadowTexMgrClass * mgr) { return slot = mgr; }'),
+    'ptrslot': body(IF, '\t\tStaticShadowTexMgrClass ** slot = &StaticShadowTexMgr; *slot = new StaticShadowTexMgrClass;\n'),
+    'refret': body(IF, REF, ret='\tStaticShadowTexMgrClass * mgr = StaticShadowTexMgr; return mgr;\n'),
+}
+HYPOTHESIS = 'W3a r1 b3 (levers: a pointer zeroed early / zero register; block-scoped T *self = this, 0x6AAD10; the class own accessor): on refslot (client eax copy), move this to ebp and zero to edi'
+FILE = 'app/shared/proj_man.cpp'
+SYMBOL = 'ProjectionManagerClass::Setup_Static_Directional_Shadow'
+ADDRESS = 0x493620
+
+NEW_OLD = '\t\tStaticShadowTexMgr = new StaticShadowTexMgrClass;\n\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n'
+REF = (NEW_OLD, '\t\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; slot = new StaticShadowTexMgrClass;\n\t\tG_ASSERT(StaticShadowTexMgr != NULL);\n')
+
+TOP = '\tProjectionDefClass * def = caster->ProjectionDef;\n\tif (def == NULL) {\n\t\treturn;\n\t}\n'
+QUAT = '\tQuaternion obj_orientation(1);\n'
+PROJ = '\tTexProjectClass * shadow_projector = new TexProjectClass;\n'
+TEX = '\tStaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Tex_Mgr();\n'
+TYPE = '\tuint32 type_id = caster->Get_Type_ID();\n'
+
+
+def f(*hunks):
+    return [REF] + list(hunks)
+
+
+FORMS = {
+    'nullproj': f((TOP, '\tTexProjectClass * shadow_projector = NULL; ProjectionDefClass * def = caster->ProjectionDef;\n\tif (def == NULL) {\n\t\treturn;\n\t}\n'),
+                  (PROJ, '\tshadow_projector = new TexProjectClass;\n')),
+    'nulltex': f((TOP, '\tStaticShadowTexMgrClass * texmgr = NULL; ProjectionDefClass * def = caster->ProjectionDef;\n\tif (def == NULL) {\n\t\treturn;\n\t}\n'),
+                 (TEX, '\ttexmgr = Get_Static_Shadow_Tex_Mgr();\n')),
+    'quat4': f((QUAT, '\tQuaternion obj_orientation(0.0f, 0.0f, 0.0f, 1.0f);\n')),
+    'quatid': f((QUAT, '\tQuaternion obj_orientation(true);\n')),
+    'notdef': f((TOP, '\tProjectionDefClass * def = caster->ProjectionDef;\n\tif (!def) {\n\t\treturn;\n\t}\n')),
+    'selfget': f(('\tStaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Tex_Mgr();\n\tG_ASSERT(texmgr != NULL);\n',
+                  '\tStaticShadowTexMgrClass * texmgr; { ProjectionManagerClass * self = this; texmgr = self->Get_Static_Shadow_Tex_Mgr(); }\n\tG_ASSERT(texmgr != NULL);\n')),
+    'typefirst': f((TOP + '\n' + TYPE, '\tProjectionDefClass * def = caster->ProjectionDef;\n\tuint32 type_id;\n\tif (def == NULL) {\n\t\treturn;\n\t}\n\ttype_id = caster->Get_Type_ID();\n')),
+    'defnull': f((TOP, '\tProjectionDefClass * def = NULL; def = caster->ProjectionDef;\n\tif (def == NULL) {\n\t\treturn;\n\t}\n')),
+}
+HYPOTHESIS = 'W3a r1 b4 (lever: setters that read back what they stored, 0x4990C0): other spellings of the stored-then-read new value that give the eax copy without the ref slot (which swaps this/zero ebp/edi)'
+FILE = 'app/shared/proj_man.cpp'
+SYMBOL = 'ProjectionManagerClass::Setup_Static_Directional_Shadow'
+ADDRESS = 0x493620
+
+NEW_OLD = '\t\tStaticShadowTexMgr = new StaticShadowTexMgrClass;\n'
+
+
+def n(line):
+    return [(NEW_OLD, line)]
+
+
+FORMS = {
+    'chain1': n('\t\tStaticShadowTexMgrClass * mgr; StaticShadowTexMgr = mgr = new StaticShadowTexMgrClass;\n'),
+    'chain2': n('\t\tStaticShadowTexMgrClass * mgr; mgr = StaticShadowTexMgr = new StaticShadowTexMgrClass;\n'),
+    'chain3': n('\t\tStaticShadowTexMgrClass * mgr = StaticShadowTexMgr = new StaticShadowTexMgrClass;\n'),
+    'cast': n('\t\tStaticShadowTexMgr = (StaticShadowTexMgrClass *)(new StaticShadowTexMgrClass);\n'),
+    'cond': n('\t\tStaticShadowTexMgr = (StaticShadowTexMgr == NULL) ? new StaticShadowTexMgrClass : StaticShadowTexMgr;\n'),
+    'deref': n('\t\t*&StaticShadowTexMgr = new StaticShadowTexMgrClass;\n'),
+    'comma': n('\t\t(void)(StaticShadowTexMgr = new StaticShadowTexMgrClass);\n'),
+    'refthis2': n('\t\tProjectionManagerClass * self = this; self->StaticShadowTexMgr = new StaticShadowTexMgrClass;\n'),
+}

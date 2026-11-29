@@ -894,7 +894,7 @@ Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *pack
 }
 
 
-// NOT EXACT: 0x710A20 order: the turn's spill to the stack and the operand order of three products differ (the client stores the turn once and reloads it)
+// NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C)
 void Unknown710530Class::Unknown_08()
 {
 	Transform.Translate_X(Speed);
@@ -934,7 +934,7 @@ void Unknown710530Class::Unknown_08()
 		Unknown4C += Unknown80 + Unknown50;
 	}
 	if (Unknown88) {
-		Unknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;
+		float correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;
 		Transform.Rotate_X(Unknown8C);
 		if (fabs(Unknown8C) < 0.000001f) {
 			Unknown88 = false;
