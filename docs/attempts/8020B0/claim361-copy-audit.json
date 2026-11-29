@@ -1,0 +1,18 @@
+{
+  "object_sha256": "cc635b5622bdd67fb19dc5e0aab7d71d0d54a68c01c6c0419045ea4d8aa9919a",
+  "source_sha256": "cdc643cd99acf18066f923aec9feba4f65266e0856eb715222e3f76dc2e61020",
+  "functions": [
+    {
+      "symbol": "??0ColorizationHalfStruct@@QAE@ABU0@@Z",
+      "va": "0x780ac0",
+      "length": 31,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

@@ -1,0 +1,27 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x8020B0",
+  "source_provenance": {
+    "base_revision": "94f75ea2a4486718c947729216755cbf4e70775a",
+    "inputs": [
+      {
+        "unit": "app/client/scriptedmovie.cpp",
+        "base_sha256": "ecc80583f9a813eb9c1eb234501455323238eeac3e921afc54735760566f4259",
+        "input_sha256": "cdc643cd99acf18066f923aec9feba4f65266e0856eb715222e3f76dc2e61020",
+        "edits": [
+          {
+            "start": 19746,
+            "end": 19915,
+            "text": "\n"
+          },
+          {
+            "start": 20258,
+            "end": 20744,
+            "text": "\tColorizationHalfStruct primary;\n\tprimary.Unknown00 = metal; primary.Unknown04 = a;\n\tregions.push_back(ColorizationRegionStruct(primary, second));\n\tprimary.Unknown00 = metal; primary.Unknown04 = a;\n\tregions.push_back(ColorizationRegionStruct(primary, second));\n\tprimary.Unknown00 = metal; primary.Unknown04 = a;\n\tregions.push_back(ColorizationRegionStruct(primary, second));\n\tprimary.Unknown00 = metal; primary.Unknown04 = a;\n\tregions.push_back(ColorizationRegionStruct(primary, second));\n"
+          }
+        ]
+      }
+    ]
+  },
+  "classification": "final source; marker removal is formatting control, not a second source hypothesis"
+}

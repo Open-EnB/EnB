@@ -1,0 +1,176 @@
+{
+  "object_sha256": "cc635b5622bdd67fb19dc5e0aab7d71d0d54a68c01c6c0419045ea4d8aa9919a",
+  "source_sha256": "cdc643cd99acf18066f923aec9feba4f65266e0856eb715222e3f76dc2e61020",
+  "functions": [
+    {
+      "symbol": "?Unknown_8020B0@ScriptedMovieViewClass@@QAEXPAVRenderObjClass@@VVector3@@1H@Z",
+      "va": "0x8020b0",
+      "length": 410,
+      "relocations": [
+        {
+          "offset": "0x3",
+          "symbol": "$L117421",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xad5138",
+          "resolved": "0xad5138"
+        },
+        {
+          "offset": "0x9",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x11",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        },
+        {
+          "offset": "0x7c",
+          "symbol": "??0ColorizationHalfStruct@@QAE@ABU0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x404ba1",
+          "resolved": "0x780ac0"
+        },
+        {
+          "offset": "0x91",
+          "symbol": "?insert@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEXPAU?$pair@UColorizationHalfStruct@@U1@@2@IABU32@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x413331",
+          "resolved": "0x62a0a0"
+        },
+        {
+          "offset": "0xbb",
+          "symbol": "??0ColorizationHalfStruct@@QAE@ABU0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x404ba1",
+          "resolved": "0x780ac0"
+        },
+        {
+          "offset": "0xd0",
+          "symbol": "?insert@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEXPAU?$pair@UColorizationHalfStruct@@U1@@2@IABU32@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x413331",
+          "resolved": "0x62a0a0"
+        },
+        {
+          "offset": "0xfa",
+          "symbol": "??0ColorizationHalfStruct@@QAE@ABU0@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x404ba1",
+          "resolved": "0x780ac0"
+        },
+        {
+          "offset": "0x10f",
+          "symbol": "?insert@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEXPAU?$pair@UColorizationHalfStruct@@U1@@2@IABU32@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x413331",
+          "resolved": "0x62a0a0"
+        },
+        {
+          "offset": "0x160",
+          "symbol": "?insert@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEXPAU?$pair@UColorizationHalfStruct@@U1@@2@IABU32@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x413331",
+          "resolved": "0x62a0a0"
+        },
+        {
+          "offset": "0x176",
+          "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvironmentMapManagerClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40187a",
+          "resolved": "0x80eff0"
+        },
+        {
+          "offset": "0x180",
+          "symbol": "??3@YAXPAX@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x412b7a",
+          "resolved": "0x4e9d10"
+        },
+        {
+          "offset": "0x18e",
+          "symbol": "__except_list",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0x0",
+          "resolved": "0x0"
+        }
+      ],
+      "handler": "0xad5138",
+      "states": [
+        {
+          "state": 0,
+          "va": "0xad5130",
+          "relocations": [
+            {
+              "offset": "0x4",
+              "symbol": "??1?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAE@XZ",
+              "kind": 20,
+              "addend": "0x0",
+              "linked": "0x401438",
+              "resolved": "0x628ec0"
+            }
+          ]
+        }
+      ],
+      "predecessors": [
+        -1
+      ],
+      "handler_relocations": [
+        {
+          "offset": "0x1",
+          "symbol": "$T117418",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb53240",
+          "resolved": "0xb53240"
+        },
+        {
+          "offset": "0x6",
+          "symbol": "___CxxFrameHandler",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa25ac4",
+          "resolved": "0xa25ac4"
+        }
+      ],
+      "funcinfo_values_compiled": [
+        429065504,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "funcinfo_values_retail": [
+        429065504,
+        1,
+        11874912,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
