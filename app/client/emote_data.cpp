@@ -16,7 +16,7 @@ static const float WaveTime = 2000.0f;
 static const float LoopTime = 3000.0f;
 static const float RollTime = 2000.0f;
 static const float SpinTime = 1000.0f;
-
+static const float WaveAngle = 0.25f; static const float LoopRadiusScale = 2.0f;	// NAME 1: neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd)
 
 
 
@@ -153,20 +153,20 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT: frame (the client's frame has 4 more bytes of locals; the cases' x87 code follows from it)
+// NOT EXACT: frame (79 masked rows: the client's frame has 4 more bytes of locals and its cases 1 and 2 share the tail from x's Normalize, whose two products load 1/len first; attempts.py show 0x7E70A0)
 Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 {
 	Matrix3D tm(true);
 	switch (Emote) {
 		case 0:
-			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * 0.25f);
+			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);
 			break;
 		case 1:
 		{
-			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
-			float angle = (t - 0.25f) * 6.2831855f;
-			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
+			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+
 			Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);
 			float xs = WWMath::Sin(t * 6.2831855f);
 			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
@@ -180,10 +180,10 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 		}
 		case 2:
 		{
-			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;
-			float angle = (0.25f - t) * 6.2831855f;
-			float s = WWMath::Sin(angle);
-			float c = WWMath::Cos(angle);
+			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
+			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+
 			Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);
 			float xs = WWMath::Sin(t * -6.2831855f);
 			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
