@@ -563,7 +563,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 
 
-
+#pragma auto_inline(off)
 // 0x5A02E0
 bool UIInvClass::Unknown_5A02E0(bool arg)
 {
@@ -575,11 +575,11 @@ bool UIInvClass::Unknown_5A02E0(bool arg)
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
 		InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
-		if (item) num = item->Unknown50;	// (budget-device audit 2026-11-19: a dead item->Name.size() here is no longer needed (the file is exact without it))
+		if (item) num = item->Unknown50;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
 }
-
+#pragma auto_inline(on)
 
 
 
@@ -736,7 +736,7 @@ void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 
 
 
-// NOT EXACT: 0.74, the client's 1154 bytes and blocks (register-only): the client loads the ship's ID, the views, the stack's inventory and the drag's mode through other scratch registers (eax / edx / ecx turned round) and sets the result through cl where this has dl
+// NOT EXACT: register-only, the client's 1154 bytes and blocks since 0x5A02E0 is out of line (37 rows, W4c 2026-11-29): the client loads the ship's ID, the views, the vtables of the 1C / 18 tests and the drag's mode through other scratch registers (eax / edx / ecx turned round) and sets the result through cl where this has dl; a ShipID local assigned in the packet's argument cuts to 22 rows (claim267; attempts.py show 0x5A0740)
 // 0x5A0740
 bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 {
