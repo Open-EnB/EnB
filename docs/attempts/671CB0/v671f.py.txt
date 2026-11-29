@@ -1,0 +1,33 @@
+HYPOTHESIS = ('Set_Render_Obj 0x671CB0 rowsdec (masked 0, raw 19): the client puts height in the dead robj argument slot '
+              '(+4) and first at -36; ours first at +8, height at -40: move the height declaration (block scope, its '
+              'first assignment, before / after first)')
+FILE = 'app/client/gd_text_editor.cpp'
+SYMBOL = ''
+ADDRESS = 0x671CB0
+
+INS = '\t\t\tLines.insert(Lines.end(), 1, first);\n'
+LOOP = (INS, '\t\t\tLines.push_back(first);\n')
+END = '\t\tUpdate_Lines(true);\n\t}\n}\n// @0x6720A0'
+S1 = '\t\tfirst->Unknown47C.X = 0;\n\t\tfirst->Unknown47C.Y = 0;\n'
+S2 = '\t\t\tfirst->Unknown47C.X = 0;\n\t\t\tfirst->Unknown47C.Y = y * 480.0f;\n'
+FOR = '\t\tfor (int i = 0; i < rows - 1; i++) {\n'
+SET1 = (S1, '\t\tfirst->Set_Offset(0, 0);\n\n')
+SET2 = (S2, '\t\t\tfirst->Set_Offset(0, y * 480.0f);\n\n')
+D3 = (END, '\t\tUpdate_Lines(true); first.Peek(); first.Peek(); first.Peek();\n\t}\n}\n// @0x6720A0')
+RD = (FOR, '\t\tfor (rows--; rows > 0; rows--) {\n')
+B = [LOOP, SET1, SET2, RD]
+HDECL = ('\tfloat height;\n\tRenderObjClass *object = RObj;\n', '\n\tRenderObjClass *object = RObj;\n')
+HASS = ('\t\theight = 0;\n', '\t\tfloat height = 0;\n')
+TOPL = '\t\tRenderObjClass *top = object->Get_Container();\n'
+FIRST = '\t\tRefCountPtr<FontSys> first = Create_Get(new FontSys(Font.c_str(), top, NULL));\n'
+
+FORMS = {
+    'rd': B,
+    'rd_d3': B + [D3],
+    'hblock': B + [HDECL, HASS],
+    'hblock_d3': B + [D3, HDECL, HASS],
+    'htop': B + [HDECL, HASS[0:1] + ('\t\theight = 0;\n',), (TOPL, '\t\tfloat height; RenderObjClass *top = object->Get_Container();\n')],
+    'hfirst': B + [HDECL, (FIRST, '\t\tfloat height; ' + FIRST[2:])],
+    'hfirst_d3': B + [D3, HDECL, (FIRST, '\t\tfloat height; ' + FIRST[2:])],
+    'hafter': B + [HDECL, (FIRST, FIRST.rstrip('\n') + ' float height;\n')],
+}

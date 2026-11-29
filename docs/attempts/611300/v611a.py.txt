@@ -1,0 +1,26 @@
+HYPOTHESIS = ('Unknown_611300 (residue 20, register): FirstId + lp through edi and the allocator byte through al. Loop '
+              'shape lever (0x671CB0 tonight: the loop counter form moved the whole register allocation): counter forms '
+              'and the slot number as its own induction variable')
+FILE = 'app/client/ui_scut.cpp'
+SYMBOL = ''
+ADDRESS = 0x611300
+
+SIG = 'void UIScutBarClass::Unknown_611300(ControlKeysManager *manager)\n{\n'
+SP = '\t\tsprintf(name, "Use Slot %d", lp + slot);\n'
+HEAD = SIG + '\tchar name[32];\n\tint slot = Bar * NUM_SHORTCUT_BUTTONS + 1;\n\tfor (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {\n' + SP
+
+
+def head(a, b, c, sp=SP):
+    return (HEAD, SIG + '\t' + a + '\n\t' + b + '\n\t' + c + '\n' + sp)
+
+
+N = 'char name[32];'
+S = 'int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;'
+FORMS = {
+    'lp_outer': [head(N, 'int slot = Bar * NUM_SHORTCUT_BUTTONS + 1; int lp;', 'for (lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {')],
+    'lp_ne': [head(N, S, 'for (int lp = 0; lp != NUM_SHORTCUT_BUTTONS; lp++) {')],
+    'lp_pre': [head(N, S, 'for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; ++lp) {')],
+    'slot_first': [head(S, N, 'for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {')],
+    'slot_plus': [head(N, 'int slot = Bar * NUM_SHORTCUT_BUTTONS;', 'for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {',
+                       '\t\tsprintf(name, "Use Slot %d", slot + lp + 1);\n')],
+}

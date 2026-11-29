@@ -1,0 +1,29 @@
+HYPOTHESIS = ('Unknown_55E070: the else branch vtable load in eax (client edx). Tonight lever (2): a block-scoped copy '
+              'of a pointer read inside a nested block is not copy-propagated there (operand / register choice); '
+              'try block-scoped gadget / self copies in the else and the j == i branch')
+FILE = 'app/client/ui_avsel.cpp'
+SYMBOL = ''
+ADDRESS = 0x55E070
+
+ELSE = ('\t\t\t\t\t} else if (gadget) {\n'
+        '\t\t\t\t\t\trobj = gadget->As_RObjGadget()->RObj;\n'
+        '\t\t\t\t\t\tUnknown_496110(robj, 0.0f, 0.0f, 0.0f);\n')
+EQ = ('\t\t\t\t\t\tif (gadget) {\n'
+      '\t\t\t\t\t\t\trobj = gadget->As_RObjGadget()->RObj;\n'
+      '\t\t\t\t\t\t\tUnknown_496490(robj, 0);\n')
+
+
+def els(a, b):
+    return ('\t\t\t\t\t} else if (gadget) {\n\t\t\t\t\t\t' + a + '\n\t\t\t\t\t\t' + b + '\n')
+
+
+FORMS = {
+    'else_g': [(ELSE, els('GadgetClass *g = gadget; robj = g->As_RObjGadget()->RObj;', 'Unknown_496110(robj, 0.0f, 0.0f, 0.0f);'))],
+    'else_self': [(ELSE, els('AvatarSelectionInterface *self = this; robj = gadget->As_RObjGadget()->RObj;', 'Unknown_496110(robj, 0.0f, 0.0f, 0.0f);'))],
+    'else_selfarr': [(ELSE, els('AvatarSelectionInterface *self = this; robj = self->Unknown0D0[j]->As_RObjGadget()->RObj;', 'Unknown_496110(robj, 0.0f, 0.0f, 0.0f);'))],
+    'else_ro': [(ELSE, els('RenderObjGadgetClass *ro = gadget->As_RObjGadget();', 'Unknown_496110(ro->RObj, 0.0f, 0.0f, 0.0f);'))],
+    'else_ro_robj': [(ELSE, els('RenderObjGadgetClass *ro = gadget->As_RObjGadget(); robj = ro->RObj;', 'Unknown_496110(robj, 0.0f, 0.0f, 0.0f);'))],
+    'both_g': [(EQ, '\t\t\t\t\t\tif (gadget) {\n\t\t\t\t\t\t\tGadgetClass *g = gadget; robj = g->As_RObjGadget()->RObj;\n\t\t\t\t\t\t\tUnknown_496490(robj, 0);\n'),
+               (ELSE, els('GadgetClass *g = gadget; robj = g->As_RObjGadget()->RObj;', 'Unknown_496110(robj, 0.0f, 0.0f, 0.0f);'))],
+    'else_int0': [(ELSE, els('robj = gadget->As_RObjGadget()->RObj;', 'Unknown_496110(robj, 0, 0, 0);'))],
+}
