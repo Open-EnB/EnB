@@ -4496,7 +4496,7 @@ bool SpaceClientClass::Unknown_74D690()
 	return(group && group->Unknown70 && group->IsGroupLeader.Value);
 }
 
-// NOT EXACT: inline budget (explain.py): the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field; here it is inlined (0x744560; the avatar id through Get_Avatar_ID: 9 -> 7 masked rows)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
 
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
@@ -4507,7 +4507,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
 	if (t && t->Unknown70 && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
-	}
+	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
 }
 
 

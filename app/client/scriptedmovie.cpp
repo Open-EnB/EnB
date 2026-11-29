@@ -457,7 +457,7 @@ void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fad
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
-// NOT EXACT: masked residue 4: the client reads the background colour as three dwords (0x801D70 inlined as the client: a named reciprocal times Get_Unknown50, the far plane through a float local)
+// the colour copied in a block through a settings pointer local (the client's [eax+4]/[eax+8]/[eax+0xC] reads, the slot shared); 0x801D70 inlined as the client (a named reciprocal times Get_Unknown50, the far plane through a float local)
 int ScriptedMovieViewClass::Render(bool on)
 {
 
@@ -467,7 +467,7 @@ int ScriptedMovieViewClass::Render(bool on)
 
 	G_ASSERT(ViewerSettings);
 	G_ASSERT(ScriptedScene);
-	int result = WW3D::Begin_Render(on, true, Vector3(ViewerSettings->BackgroundColor));
+	int result; { ScriptedMovieViewerSettingsStruct *settings = ViewerSettings; Vector3 color = settings->BackgroundColor; result = WW3D::Begin_Render(on, true, color); }
 	Unknown_801860();
 	Unknown_8019A0();
 	if (OrbitalScene) {

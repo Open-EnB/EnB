@@ -897,8 +897,14 @@
 "?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
 "0x9ED700"
 ],
+"?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
+"0x993330"
+],
 "?Get_DX8_Render_State_Value_Name@DX8Wrapper@@SAXAAVStringClass@@W4_D3DRENDERSTATETYPE@@I@Z": [
 "0x927BF0"
+],
+"?Get_DX8_Vertices@Debug_Statistics@@YAHXZ": [
+"0x993340"
 ],
 "?Get_Description@SurfaceClass@@QAEXAAUSurfaceDescription@1@@Z": [
 "0x94D720"
