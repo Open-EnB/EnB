@@ -1,0 +1,104 @@
+HYPOTHESIS = 'night lever 3: x87 order by definition placement; the client keeps a third dz copy for the divide (fdivrp): divisor and product as distinct values'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+OLD = "\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+
+def body(new):
+    return [(OLD, new)]
+
+FORMS = {
+    'one_expr': body("\t\tfloat t = -pos.Z / dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'to_minus_pos': body("\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + (to - pos) * t;\n"),
+    'point_pluseq': body("\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos;\n\t\tPoint += dir * t;\n"),
+    'dir_muleq': body("\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tdir *= t;\n\t\tPoint = pos + dir;\n"),
+    'scaled_local': body("\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tVector3 d = dir * t;\n\t\tPoint = pos + d;\n"),
+    't_top_init': [("\tVector3 dir = to - pos;\n", "\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n"),
+                   (OLD, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    't_before_dir': [("\tVector3 dir = to - pos;\n", "\tfloat t = -pos.Z;\n\tVector3 dir = to - pos;\n"),
+                     (OLD, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'dir_assign_later': [("\tVector3 dir = to - pos;\n", "\tVector3 dir;\n\tdir = to - pos;\n")],
+    'dir_copy_minus': [("\tVector3 dir = to - pos;\n", "\tVector3 dir = to;\n\tdir -= pos;\n")],
+    'inv_dz': body("\t\tfloat t = -pos.Z * (1.0f / dir.Z);\n\t\tPoint = pos + dir * t;\n"),
+    'zero_minus': body("\t\tfloat t = (0.0f - pos.Z) / dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'neg_dz_lerp': body("\t\tfloat t = pos.Z / -dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+}
+HYPOTHESIS = 'night lever 3 on t_top_init: a copy local (dz = dir.Z) for one of fabs / divisor / product gives the third fld st(0) copy'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+D0 = "\tVector3 dir = to - pos;\n"
+OLD = "\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+TEST = "\tif (fabs(dir.Z) < WWMATH_EPSILON) {\n"
+
+def f(decl, test, tail):
+    return [(D0, decl), (TEST, test), (OLD, tail)]
+
+TOP = "\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n"
+TOPDZ = "\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n\tfloat dz = dir.Z;\n"
+DZTOP = "\tVector3 dir = to - pos;\n\tfloat dz = dir.Z;\n\tfloat t = -pos.Z;\n"
+LATE = "\tVector3 dir;\n\tdir = to - pos;\n"
+TT = "\tif (fabs(dz) < WWMATH_EPSILON) {\n"
+
+FORMS = {
+    'top_dz_div': f(TOPDZ, TEST, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'top_dz_test': f(TOPDZ, TT, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'top_dz_testdiv': f(TOPDZ, TT, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'dztop_div': f(DZTOP, TEST, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'dztop_testdiv': f(DZTOP, TT, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'top_inner_dz': f(TOP, TEST, "\t\tfloat dz = dir.Z;\n\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'late_dz_div': f(LATE, TEST, "\t\tfloat dz = dir.Z;\n\t\tfloat t = -pos.Z; t /= dz;\n\t\tPoint = pos + dir * t;\n"),
+    'late_one_expr': f(LATE, TEST, "\t\tfloat t = -pos.Z / dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'late_top_t': f("\tVector3 dir;\n\tfloat t = -pos.Z;\n\tdir = to - pos;\n", TEST, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'top_t_eq': f(TOP, TEST, "\t\tt = t / dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+    'top_dir_t': f(TOP, TEST, "\t\tt /= dir.Z;\n\t\tPoint = pos + t * dir;\n"),
+    'top_neg_later': f("\tVector3 dir = to - pos;\n\tfloat t = pos.Z;\n", TEST, "\t\tt = -t / dir.Z;\n\t\tPoint = pos + dir * t;\n"),
+}
+HYPOTHESIS = 'night lever 3, declaration order of from/to/pos/dir/t (definitions earlier or later) on t_top_init'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+HEAD = ("\tVector3 from;\n\tVector3 to;\n\tCamera->Un_Project(to, Vector2((x + x) - 1.0f, -((y + y) - 1.0f)));\n"
+        "\tVector3 pos = Camera->Get_Position();\n\tVector3 dir = to - pos;\n")
+OLD = "\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+UP = "Camera->Un_Project(to, Vector2((x + x) - 1.0f, -((y + y) - 1.0f)));\n"
+TAIL = "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+
+def f(head, tail=TAIL):
+    return [(HEAD, head), (OLD, tail)]
+
+FORMS = {
+    't_first': f("\tfloat t;\n\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tVector3 dir = to - pos;\n\tt = -pos.Z;\n"),
+    'dir_first': f("\tVector3 dir;\n\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tdir = to - pos;\n\tfloat t = -pos.Z;\n"),
+    'pos_first': f("\tVector3 pos;\n\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tpos = Camera->Get_Position();\n\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n"),
+    'pos_dir_first': f("\tVector3 pos;\n\tVector3 dir;\n\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tpos = Camera->Get_Position();\n\tdir = to - pos;\n\tfloat t = -pos.Z;\n"),
+    't_pos_dir_first': f("\tVector3 pos;\n\tVector3 dir;\n\tfloat t;\n\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tpos = Camera->Get_Position();\n\tdir = to - pos;\n\tt = -pos.Z;\n"),
+    't_after_pos': f("\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tfloat t = -pos.Z;\n\tVector3 dir = to - pos;\n"),
+    't_after_pos_late_dir': f("\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tfloat t = -pos.Z;\n\tVector3 dir;\n\tdir = to - pos;\n"),
+    'top_late_dir_t': f("\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tVector3 dir;\n\tdir = to - pos;\n\tfloat t = -pos.Z;\n"),
+    'top_mul_neg': f("\tVector3 from;\n\tVector3 to;\n\t" + UP + "\tVector3 pos = Camera->Get_Position();\n\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n",
+                     "\t\tt /= dir.Z;\n\t\tPoint = dir * t + pos;\n"),
+}
+HYPOTHESIS = 'W6e 0x718830 re-definition device: a dead dir.Z = dir.Z (or t / pos.Z) splits the divisor from the product so the divide pops its own dz copy (fdivrp, third fld st(0))'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+D0 = "\tVector3 dir = to - pos;\n"
+TOP = "\tVector3 dir = to - pos;\n\tfloat t = -pos.Z;\n"
+OLD = "\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+T = "\tif (fabs(dir.Z) < WWMATH_EPSILON) {\n"
+
+FORMS = {
+    'z_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir.Z = dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'z_before_div': [(D0, TOP), (OLD, "\t\tdir.Z = dir.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'z_before_test': [(D0, TOP + "\tdir.Z = dir.Z;\n"), (OLD, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'z_after_div_base': [(OLD, "\t\tfloat t = -pos.Z; t /= dir.Z; dir.Z = dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'z_before_div_base': [(OLD, "\t\tdir.Z = dir.Z; float t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'z2_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir.Z = dir.Z; dir.Z = dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'xz_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir.X = dir.X; dir.Z = dir.Z;\n\t\tPoint = pos + dir * t;\n")],
+    'dir_self_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir = dir;\n\t\tPoint = pos + dir * t;\n")],
+}

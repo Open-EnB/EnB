@@ -1,0 +1,45 @@
+HYPOTHESIS = 'the else arm reloads this / chat_index / info before changed (client) vs changed second (ours): changed is copy-propagated from the force parameter; declaration placement (night lever 3) and re-definitions (W6e 0x718830 self-assign) of changed / info / chat_index'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontDatabaseClass::Set_Font'
+ADDRESS = 0x6C38F0
+
+C0 = "\tbool changed = force;\n"
+I0 = "\tFontInitStruct *info = Get_Info();\n"
+K0 = "\tunsigned int chat_index;\n"
+F0 = "\tFAIL_IF(!Font[chat_index].font32Ptr) return;\n"
+SC = "\tif (scale != 16777215.0f && info->Scale[chat_index] != scale) {\n"
+
+FORMS = {
+    'top_init': [(C0, ""), (I0, "\tbool changed = force;\n" + I0)],
+    'top_decl': [(C0, "\tchanged = force;\n"), (I0, "\tbool changed;\n" + I0)],
+    'after_k': [(C0, ""), (K0, K0 + "\tbool changed = force;\n")],
+    'ne_false': [(C0, "\tbool changed = (force != false);\n")],
+    'ternary': [(C0, "\tbool changed = force ? true : false;\n")],
+    'if_force': [(C0, "\tbool changed = false;\n\tif (force) changed = true;\n")],
+    'self_changed': [(SC, "\tchanged = changed;\n" + SC)],
+    'self_info': [(SC, "\tinfo = info;\n" + SC)],
+    'self_index': [(SC, "\tchat_index = chat_index;\n" + SC)],
+    'self_info_index': [(SC, "\tinfo = info; chat_index = chat_index;\n" + SC)],
+    'self_changed_top': [(C0, C0 + "\tchanged = changed;\n")],
+    'self_force': [(C0, "\tforce = force;\n" + C0)],
+}
+HYPOTHESIS = 'changed declared at the top / after chat_index (night lever 3, definition placement); the font test as a nested if or a flag'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontDatabaseClass::Set_Font'
+ADDRESS = 0x6C38F0
+
+C0 = "\tbool changed = force;\n"
+TOP = "bool force)\n{\n\n\n\tFontInitStruct *info = Get_Info();\n"
+K0 = "\tFAIL_IF(!info) return;\n\tunsigned int chat_index;\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n"
+FT = ("\tif (font_index < AllFonts.size() && info->Font[chat_index] != AllFonts[font_index].c_str()) {\n"
+      "\t\tinfo->Font[chat_index] = AllFonts[font_index].c_str();\n\t\tchanged = true;\n\t}\n")
+
+FORMS = {
+    'top_init': [(C0, ""), (TOP, "bool force)\n{\n\tbool changed = force;\n\n\tFontInitStruct *info = Get_Info();\n")],
+    'top_decl': [(C0, "\tchanged = force;\n"), (TOP, "bool force)\n{\n\tbool changed;\n\n\tFontInitStruct *info = Get_Info();\n")],
+    'top_init_first_info': [(C0, ""), (TOP, "bool force)\n{\n\n\tFontInitStruct *info = Get_Info();\n\tbool changed = force;\n")],
+    'after_k': [(C0, ""), (K0, "\tFAIL_IF(!info) return;\n\tunsigned int chat_index;\n\tbool changed = force;\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n")],
+    'k_top': [(TOP, "bool force)\n{\n\tunsigned int chat_index;\n\n\tFontInitStruct *info = Get_Info();\n"), (K0, "\tFAIL_IF(!info) return;\n\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n")],
+    'nested_if': [(FT, "\tif (font_index < AllFonts.size()) {\n\t\tif (info->Font[chat_index] != AllFonts[font_index].c_str()) {\n\t\t\tinfo->Font[chat_index] = AllFonts[font_index].c_str();\n\t\t\tchanged = true;\n\t\t}\n\t}\n")],
+    'k_top_changed_top': [(C0, ""), (TOP, "bool force)\n{\n\tunsigned int chat_index;\n\tbool changed = force;\n\tFontInitStruct *info = Get_Info();\n"), (K0, "\tFAIL_IF(!info) return;\n\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n")],
+}

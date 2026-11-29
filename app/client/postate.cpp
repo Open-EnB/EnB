@@ -1160,7 +1160,7 @@ int Unknown718510Class::Get_Type()
 	return(13);
 }
 
-// NOT EXACT: shape (17 rows: the client's first Normalize and the up-vector cross product load their operands in another order; five forms; attempts.py show 0x718830)
+// 0x718830 (the dead up.Y / up.Z re-assignments after Slerp and z built per component make VC6 load x.X before up in y's cross product and oolen before z.X / z.Y in z's Normalize, the client's operand orders; y by the out-parameter Cross_Product keeps the client's slots; attempts.py show 0x718830)
 Matrix3D Unknown718510Class::Unknown_08(int time)
 {
 	Vector3 position = Unknown_0C(time);
@@ -1172,10 +1172,10 @@ Matrix3D Unknown718510Class::Unknown_08(int time)
 	}
 	Quaternion up(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);
 	Quaternion end_up(EndUp.X, EndUp.Y, EndUp.Z, 1.0f);
-	Slerp(up, up, end_up, t);
-	Vector3 y = Vector3::Cross_Product((const Vector3 &)up, x);
+	Slerp(up, up, end_up, t); up.Y = up.Y; up.Z = up.Z;
+	Vector3 y; Vector3::Cross_Product((const Vector3 &)up, x, &y);
 	y.Normalize();
-	Vector3 z = Vector3::Cross_Product(x, y);
+	Vector3 z; z.X = Vector3::Cross_Product_X(x, y); z.Y = Vector3::Cross_Product_Y(x, y); z.Z = Vector3::Cross_Product_Z(x, y);
 	z.Normalize();
 	Matrix3D transform;
 	transform.Set(x, y, z, position);

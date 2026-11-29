@@ -1,0 +1,195 @@
+HYPOTHESIS = 'night lever 3 (0x6B88F0): a by-value operator result vs an out-parameter changes the x87 load order; z / y by Cross_Product(a, b, &out), declared earlier or assigned later'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+Z = "\tVector3 z = Vector3::Cross_Product(x, y);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZO = "\tVector3 z;\n\tVector3::Cross_Product(x, y, &z);\n"
+ZA = "\tVector3 z;\n\tz = Vector3::Cross_Product(x, y);\n"
+YA = "\tVector3 y;\n\ty = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+ZN = "\tVector3 z = Normalize(Vector3::Cross_Product(x, y));\n"
+
+FORMS = {
+    'z_out': [(Z, ZO)],
+    'y_out': [(Y, YO)],
+    'yz_out': [(Y, YO), (Z, ZO)],
+    'z_assign': [(Z, ZA)],
+    'y_assign': [(Y, YA)],
+    'yz_assign': [(Y, YA), (Z, ZA)],
+    'z_out_y_assign': [(Y, YA), (Z, ZO)],
+    'z_assign_y_out': [(Y, YO), (Z, ZA)],
+    'z_decl_top': [("\tVector3 position = Unknown_0C(time);\n", "\tVector3 z;\n\tVector3 position = Unknown_0C(time);\n"), (Z, "\tz = Vector3::Cross_Product(x, y);\n")],
+    'z_decl_top_out': [("\tVector3 position = Unknown_0C(time);\n", "\tVector3 z;\n\tVector3 position = Unknown_0C(time);\n"), (Z, "\tVector3::Cross_Product(x, y, &z);\n")],
+    'yz_decl_top_out': [("\tVector3 position = Unknown_0C(time);\n", "\tVector3 y;\n\tVector3 z;\n\tVector3 position = Unknown_0C(time);\n"),
+                        (Y, "\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"), (Z, "\tVector3::Cross_Product(x, y, &z);\n")],
+}
+HYPOTHESIS = 'on y_out: z normalised by another form (free Normalize, Normalized result, a z copy) moves the oolen / z.X definition order (night lever 3)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+
+def f(z):
+    return [(Y, YO), (ZN, z)]
+
+FORMS = {
+    'free_norm': f("\tVector3 z = Normalize(Vector3::Cross_Product(x, y));\n"),
+    'free_norm_self': f("\tVector3 z = Vector3::Cross_Product(x, y);\n\tz = Normalize(z);\n"),
+    'copy_norm': f("\tVector3 c = Vector3::Cross_Product(x, y);\n\tVector3 z = c;\n\tz.Normalize();\n"),
+    'out_tmp_copy': f("\tVector3 c;\n\tVector3::Cross_Product(x, y, &c);\n\tVector3 z = c;\n\tz.Normalize();\n"),
+    'ctor_xyz': f("\tVector3 z(Vector3::Cross_Product_X(x, y), Vector3::Cross_Product_Y(x, y), Vector3::Cross_Product_Z(x, y));\n\tz.Normalize();\n"),
+    'z_ref_norm': f("\tVector3 z = Vector3::Cross_Product(x, y);\n\tVector3 &zr = z;\n\tzr.Normalize();\n"),
+    'y_free_norm': [(Y + "\ty.Normalize();\n", YO + "\ty = Normalize(y);\n")],
+    'x_free_norm': [(Y, YO), ("\tx.Normalize();\n", "\tx = Normalize(x);\n")],
+}
+HYPOTHESIS = 'on y_out + ctor_xyz: each component of z defined on its own (named floats, Set, member stores) so z.Y is also defined before oolen (night lever 3)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+CX = "Vector3::Cross_Product_X(x, y)"
+CY = "Vector3::Cross_Product_Y(x, y)"
+CZ = "Vector3::Cross_Product_Z(x, y)"
+
+def f(z, yform=YO):
+    return [(Y, yform), (ZN, z + "\tz.Normalize();\n")]
+
+FORMS = {
+    'ctor': f("\tVector3 z(%s, %s, %s);\n" % (CX, CY, CZ)),
+    'ctor_ybase': f("\tVector3 z(%s, %s, %s);\n" % (CX, CY, CZ), Y),
+    'named3': f("\tfloat zx = %s;\n\tfloat zy = %s;\n\tfloat zz = %s;\n\tVector3 z(zx, zy, zz);\n" % (CX, CY, CZ)),
+    'named_y': f("\tfloat zy = %s;\n\tVector3 z(%s, zy, %s);\n" % (CY, CX, CZ)),
+    'named_yx': f("\tfloat zy = %s;\n\tfloat zx = %s;\n\tVector3 z(zx, zy, %s);\n" % (CY, CX, CZ)),
+    'set': f("\tVector3 z;\n\tz.Set(%s, %s, %s);\n" % (CX, CY, CZ)),
+    'members': f("\tVector3 z;\n\tz.X = %s;\n\tz.Y = %s;\n\tz.Z = %s;\n" % (CX, CY, CZ)),
+    'members_yxz': f("\tVector3 z;\n\tz.Y = %s;\n\tz.X = %s;\n\tz.Z = %s;\n" % (CY, CX, CZ)),
+    'members_zyx': f("\tVector3 z;\n\tz.Z = %s;\n\tz.Y = %s;\n\tz.X = %s;\n" % (CZ, CY, CX)),
+    'ctor_y_also': [(Y, "\tVector3 y(Vector3::Cross_Product_X((const Vector3 &)up, x), Vector3::Cross_Product_Y((const Vector3 &)up, x), Vector3::Cross_Product_Z((const Vector3 &)up, x));\n"),
+                    (ZN, "\tVector3 z(%s, %s, %s);\n\tz.Normalize();\n" % (CX, CY, CZ))],
+    'ctor_y_named': f("\tVector3 z(%s, %s, %s);\n" % (CX, CY, CZ)) ,
+}
+del FORMS['ctor_y_named']
+HYPOTHESIS = 'on members (z by member stores, res 0 raw 4): the y cross product memory operand order (client loads x before up in y.Y / y.Z): y forms'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+ZM = "\tVector3 z;\n\tz.X = Vector3::Cross_Product_X(x, y);\n\tz.Y = Vector3::Cross_Product_Y(x, y);\n\tz.Z = Vector3::Cross_Product_Z(x, y);\n\tz.Normalize();\n"
+U = "(const Vector3 &)up"
+
+def f(y):
+    return [(Y, y), (ZN, ZM)]
+
+FORMS = {
+    'm_ybase': f(Y),
+    'm_yout': f("\tVector3 y;\n\tVector3::Cross_Product(%s, x, &y);\n" % U),
+    'm_ymembers': f("\tVector3 y;\n\ty.X = Vector3::Cross_Product_X(%s, x);\n\ty.Y = Vector3::Cross_Product_Y(%s, x);\n\ty.Z = Vector3::Cross_Product_Z(%s, x);\n" % (U, U, U)),
+    'm_yctor': f("\tVector3 y(Vector3::Cross_Product_X(%s, x), Vector3::Cross_Product_Y(%s, x), Vector3::Cross_Product_Z(%s, x));\n" % (U, U, U)),
+    'm_yupvec': f("\tVector3 up_vector(up.X, up.Y, up.Z);\n\tVector3 y = Vector3::Cross_Product(up_vector, x);\n"),
+    'm_yupvec_out': f("\tVector3 up_vector(up.X, up.Y, up.Z);\n\tVector3 y;\n\tVector3::Cross_Product(up_vector, x, &y);\n"),
+    'm_yupref': f("\tconst Vector3 &up_vector = (const Vector3 &)up;\n\tVector3 y = Vector3::Cross_Product(up_vector, x);\n"),
+    'm_yneg': f("\tVector3 y = -Vector3::Cross_Product(x, %s);\n" % U),
+    'm_yout_xref': f("\tconst Vector3 &xr = x;\n\tVector3 y;\n\tVector3::Cross_Product(%s, xr, &y);\n" % U),
+}
+HYPOTHESIS = 'on m_yout (res 0 raw 4: up.Z*x.X and up.Y*x.X load up first, the client x.X first): definition order of x vs up (night lever 3)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+ZM = "\tVector3 z;\n\tz.X = Vector3::Cross_Product_X(x, y);\n\tz.Y = Vector3::Cross_Product_Y(x, y);\n\tz.Z = Vector3::Cross_Product_Z(x, y);\n\tz.Normalize();\n"
+BASE = [(Y, YO), (ZN, ZM)]
+X0 = "\tVector3 x = Unknown_10(time);\n"
+UP = "\tQuaternion up(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);\n"
+P0 = "\tVector3 position = Unknown_0C(time);\n"
+
+FORMS = {
+    'x_assign': BASE + [(X0, "\tVector3 x;\n\tx = Unknown_10(time);\n")],
+    'x_decl_top': BASE + [(P0 + X0, "\tVector3 x;\n" + P0 + "\tx = Unknown_10(time);\n")],
+    'up_set': BASE + [(UP, "\tQuaternion up;\n\tup.Set(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);\n")],
+    'up_top': BASE + [(UP, ""), (P0, "\tQuaternion up;\n" + P0), ("\tQuaternion end_up(", "\tup.Set(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);\n\tQuaternion end_up(")],
+    'up_members': BASE + [(UP, "\tQuaternion up;\n\tup.X = StartUp.X;\n\tup.Y = StartUp.Y;\n\tup.Z = StartUp.Z;\n\tup.W = 1.0f;\n")],
+    'up_after_end': BASE + [(UP + "\tQuaternion end_up(EndUp.X, EndUp.Y, EndUp.Z, 1.0f);\n",
+                             "\tQuaternion end_up(EndUp.X, EndUp.Y, EndUp.Z, 1.0f);\n" + UP)],
+    'x_ref_cross': [(Y, "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, (const Vector3 &)x, &y);\n"), (ZN, ZM)],
+    'up_set_top_init': BASE + [(UP, ""), (P0, "\tQuaternion up(StartUp.X, StartUp.Y, StartUp.Z, 1.0f);\n" + P0)],
+}
+HYPOTHESIS = 'on m_yout: a later definition of x.X (self-assign, reference) flips the two up*x.X load orders (night lever 3: VC6 loads first the operand defined later)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+ZM = "\tVector3 z;\n\tz.X = Vector3::Cross_Product_X(x, y);\n\tz.Y = Vector3::Cross_Product_Y(x, y);\n\tz.Z = Vector3::Cross_Product_Z(x, y);\n\tz.Normalize();\n"
+BASE = [(ZN, ZM)]
+XN = "\tx.Normalize();\n"
+SL = "\tSlerp(up, up, end_up, t);\n"
+
+FORMS = {
+    'self_after_norm': BASE + [(XN, XN + "\tx.X = x.X;\n"), (Y, YO)],
+    'self_before_y': BASE + [(Y, "\tx.X = x.X;\n" + YO)],
+    'xyz_before_y': BASE + [(Y, "\tx.Set(x.X, x.Y, x.Z);\n" + YO)],
+    'yo_up_member_cast': BASE + [(Y, "\tVector3 y;\n\tVector3::Cross_Product(*(const Vector3 *)&up, x, &y);\n")],
+    'yo_after_slerp_blank': BASE + [(SL + Y, SL + YO)],
+    'yo_x_copy': BASE + [(Y, "\tVector3 xx = x;\n\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, xx, &y);\n")],
+    'yo_y_decl_top': BASE + [("\tVector3 x = Unknown_10(time);\n", "\tVector3 x = Unknown_10(time);\n\tVector3 y;\n"), (Y, "\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n")],
+    'yo_y_decl_first': BASE + [("\tVector3 position = Unknown_0C(time);\n", "\tVector3 y;\n\tVector3 position = Unknown_0C(time);\n"), (Y, "\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n")],
+}
+HYPOTHESIS = 'on m_yout: operand load order follows a per-variable weight: self-assigns of up.Y / up.Z or x.X (counts) flip the two up*x.X sites'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+Y = "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+YO = "\tVector3 y;\n\tVector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+ZN = "\tVector3 z = Vector3::Cross_Product(x, y);\n\tz.Normalize();\n"
+ZM = "\tVector3 z;\n\tz.X = Vector3::Cross_Product_X(x, y);\n\tz.Y = Vector3::Cross_Product_Y(x, y);\n\tz.Z = Vector3::Cross_Product_Z(x, y);\n\tz.Normalize();\n"
+BASE = [(ZN, ZM)]
+XN = "\tx.Normalize();\n"
+
+FORMS = {
+    'x2': BASE + [(XN, XN + "\tx.X = x.X;\n\tx.X = x.X;\n"), (Y, YO)],
+    'x3': BASE + [(XN, XN + "\tx.X = x.X;\n\tx.X = x.X;\n\tx.X = x.X;\n"), (Y, YO)],
+    'upyz': BASE + [(Y, "\tup.Y = up.Y;\n\tup.Z = up.Z;\n" + YO)],
+    'upz': BASE + [(Y, "\tup.Z = up.Z;\n" + YO)],
+    'upy': BASE + [(Y, "\tup.Y = up.Y;\n" + YO)],
+    'x1_upyz': BASE + [(XN, XN + "\tx.X = x.X;\n"), (Y, "\tup.Y = up.Y;\n\tup.Z = up.Z;\n" + YO)],
+    'xyz_self': BASE + [(XN, XN + "\tx.Y = x.Y;\n\tx.Z = x.Z;\n"), (Y, YO)],
+    'x_end': BASE + [(Y, YO), ("\treturn(transform);\n}\n\nVector3 Unknown718510Class::Unknown_0C", "\tx.X = x.X;\n\treturn(transform);\n}\n\nVector3 Unknown718510Class::Unknown_0C")],
+}
+HYPOTHESIS = 'upyz in its final layout (line count kept) and less device-like spellings of the up.Y / up.Z re-definition'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown718510Class::Unknown_08'
+ADDRESS = 0x718830
+
+OLD = ("\tSlerp(up, up, end_up, t);\n"
+       "\tVector3 y = Vector3::Cross_Product((const Vector3 &)up, x);\n"
+       "\ty.Normalize();\n"
+       "\tVector3 z = Vector3::Cross_Product(x, y);\n"
+       "\tz.Normalize();\n")
+YZ = ("\tVector3 y; Vector3::Cross_Product((const Vector3 &)up, x, &y);\n"
+      "\ty.Normalize();\n"
+      "\tVector3 z; z.X = Vector3::Cross_Product_X(x, y); z.Y = Vector3::Cross_Product_Y(x, y); z.Z = Vector3::Cross_Product_Z(x, y);\n"
+      "\tz.Normalize();\n")
+
+FORMS = {
+    'final': [(OLD, "\tSlerp(up, up, end_up, t); up.Y = up.Y; up.Z = up.Z;\n" + YZ)],
+    'set_self': [(OLD, "\tSlerp(up, up, end_up, t); up.Set(up.X, up.Y, up.Z, up.W);\n" + YZ)],
+    'vec_self': [(OLD, "\tSlerp(up, up, end_up, t); (Vector3 &)up = (const Vector3 &)up;\n" + YZ)],
+    'quat_self': [(OLD, "\tSlerp(up, up, end_up, t); up = up;\n" + YZ)],
+    'zy_self': [(OLD, "\tSlerp(up, up, end_up, t); up.Z = up.Z; up.Y = up.Y;\n" + YZ)],
+}
