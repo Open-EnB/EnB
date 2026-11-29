@@ -1346,7 +1346,7 @@ void ShipCustomizeInterface::Unknown_624E20()
 }
 
 
-// NOT EXACT: functional (D64)
+// NOT EXACT: shape (masked residue 5, D18: ours loads Page into eax before the u / v FPU block, the client compares [Page] after the v store; Control_Bone's this set before the tm[1][3] store)
 // @0x624E50
 void ShipCustomizeInterface::Unknown_624E50()
 {
@@ -1388,7 +1388,7 @@ void ShipCustomizeInterface::Unknown_624E50()
 		float u = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
 		float v = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
 		Vector3 *color = (Page == 1) ? &Desc.Parts[Unknown258].Settings[Unknown25C].Color : &Desc.Ship_Name_Color;
-		RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, u, 1.0f - v, color);
+		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, u, 1.0f - v, color);
 		Unknown_6251F0(Vector2(u, v));
 		if (Page == 1) {
 			Unknown_6211D0(CharacterView->Unknown3A4);

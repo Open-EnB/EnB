@@ -160,7 +160,7 @@ bool InvDataClass::Unknown_18()
 	return(UnknownD8.Changed() ? true : false);
 }
 
-// NOT EXACT: functional from the pseudocode (D64)
+// (slot / index typed as the vectors' unsigned long: the client passes their own address to push_back; slot < count signed)
 // 0x688B90
 bool InvDataClass::Unknown_20()
 {
@@ -168,11 +168,11 @@ bool InvDataClass::Unknown_20()
 		return(false);
 	}
 	SlotDataClass::Unknown_24();
-	Unknown160 = 0;
+	unsigned int &seen = Unknown160; seen = 0;
 	bool filtered = (Unknown164.size() != 0);
+	unsigned long index = 0;
 	int count = Unknown54.Count;
-	int index = 0;
-	for (int slot = 0; slot < count; slot++) {
+	for (unsigned long slot = 0; (int)slot < count; slot++) {
 		int id = Unknown54.Get_Item_Template_ID(slot);
 		bool show = false;
 		if (id != -2) {
@@ -183,7 +183,7 @@ bool InvDataClass::Unknown_20()
 				InvDataPeekItemStruct *item = Unknown54.Get_Item(slot, true);
 				if (Unknown54.Status != 2 && item != NULL) {
 					unsigned int bit = (item->Unknown0C == -1) ? 0 : (1 << item->Unknown0C);
-					Unknown160 |= bit;
+					seen |= bit;
 					if ((Unknown15C & bit) == bit) {
 						if (filtered) {
 							show = (Unknown164.find(id) != Unknown164.end());
