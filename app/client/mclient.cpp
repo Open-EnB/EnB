@@ -130,7 +130,7 @@ void MovieClientClass::Shutdown()
 {
 }
 
-// NOT EXACT: functional (M1): register allocation, the client keeps the next effect node in ebx where this keeps the flag constant 1 (two forms; attempts.py show 0x7EC7C0)
+// The effect loop tests Next() and breaks before reading it: next then wins ebx over the constant 1 (attempts.py show 0x7EC7C0)
 // 0x7EC7C0
 void MovieClientClass::Unknown_08()
 {
@@ -144,7 +144,7 @@ void MovieClientClass::Unknown_08()
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
 	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();
 	while (enode) {
-		HashNodeClass<EffectClass *> *next = enode->Next(); if (!next) break; EffectClass *effect = enode->Get_Record();
+		if (!enode->Next()) break; HashNodeClass<EffectClass *> *next = enode->Next(); EffectClass *effect = enode->Get_Record();
 
 		if (!effect->Unknown_6E6AD0()) {
 			EffectList.Remove(enode);
