@@ -1,0 +1,204 @@
+HYPOTHESIS = "0x485440 R10b round (Opus high): re-measure g2 / ffgoto2; the client's success and fail tails are the same delete block with al = 1 / 0: a bool result local (retval = true innermost, one delete [] name; return retval;) tail-duplicated by VC6, with g2's two dead reads; dead-read count re-swept on it; do { } while (0) break form"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+NEWNAME = '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+PREP = '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+OLD = (SIG + NEWNAME + PREP +
+       '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def dead(n):
+	return (' ' + 'KeyNames.Count(); ' * n) if n else ''
+
+
+def nested(n=2, rv_decl='late', init=False):
+	pre = SIG
+	if rv_decl == 'top':
+		pre += '\tbool retval = false;\n'
+	pre += NEWNAME
+	if rv_decl == 'late':
+		pre += '\tbool retval = false;\n'
+	body = (PREP +
+	        '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;' + dead(n) + '\n\t\t\t*suffix = \'B\';\n'
+	        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n'
+	        '\t\t\t\tretval = true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn retval;\n}\n')
+	return pre + body
+
+
+def dowhile(n=2):
+	return (SIG + NEWNAME + PREP +
+	        '\tdo {\n\t\tSplineEntryClass *entry = Find(name);\n\t\tif (entry == NULL) break;\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry == NULL) break;\n\t\t*g = entry->Curve;' + dead(n) + '\n\t\t*suffix = \'B\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry == NULL) break;\n\t\t*b = entry->Curve;\n\t\tdelete [] name;\n\t\treturn true;\n'
+	        '\t} while (0);\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+G2 = ('\t\t\t*g = entry->Curve;\n', '\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n')
+FAILFIRST_GOTO2 = (SIG + NEWNAME + PREP +
+                   '\tSplineEntryClass *entry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*r = entry->Curve;\n\t*suffix = \'G\';\n'
+                   '\tentry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*g = entry->Curve;' + dead(2) + '\n\t*suffix = \'B\';\n'
+                   '\tentry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*b = entry->Curve;\n\tdelete [] name;\n\treturn true;\n'
+                   'fail:\n\tdelete [] name;\n\treturn false;\n}\n')
+
+FORMS = {
+	'g2': [G2],
+	'ffgoto2': [(OLD, FAILFIRST_GOTO2)],
+	'dw2': [(OLD, dowhile(2))],
+	'dw0': [(OLD, dowhile(0))],
+	'dw4': [(OLD, dowhile(4))],
+}
+for n in (0, 1, 2, 3, 4):
+	FORMS['rv%d' % n] = [(OLD, nested(n))]
+FORMS['rvtop2'] = [(OLD, nested(2, 'top'))]
+FORMS['rvtop4'] = [(OLD, nested(4, 'top'))]
+HYPOTHESIS = ("0x485440 R10b round b: the client's null-return copy, fail and success blocks look like one shared 'delete; return' exit "
+              "tail-duplicated with the value threaded per path (al = 0 / 1 set inside each delete block), while ours cross-jumps the null "
+              "return's al = 0 into the final fail block: the final return computing its value (return entry != NULL, every fail path has "
+              "entry == NULL) so the null return's constant has nothing to merge with; dead-read count re-swept 0-4")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+NEWNAME = '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+PREP = '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+OLD = (SIG + NEWNAME + PREP +
+       '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def dead(n):
+	return (' ' + 'KeyNames.Count(); ' * n) if n else ''
+
+
+def fell(n, ret='\treturn entry != NULL;\n'):
+	"""Nested; the success block falls out; one delete; the value from entry."""
+	return (SIG + NEWNAME + PREP +
+	        '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;' + dead(n) + '\n\t\t\t*suffix = \'B\';\n'
+	        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n'
+	        '\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n' + ret + '}\n')
+
+
+def keep(n, ret='\treturn entry != NULL;\n'):
+	"""g2 with the final return computed."""
+	return (SIG + NEWNAME + PREP +
+	        '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;' + dead(n) + '\n\t\t\t*suffix = \'B\';\n'
+	        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+	        '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n' + ret + '}\n')
+
+
+FORMS = {}
+for n in (0, 1, 2, 3, 4):
+	FORMS['fell%d' % n] = [(OLD, fell(n))]
+for n in (1, 2, 3):
+	FORMS['keep%d' % n] = [(OLD, keep(n))]
+FORMS['fellnz2'] = [(OLD, fell(2, '\treturn entry != 0;\n'))]
+FORMS['fellbang2'] = [(OLD, fell(2, '\treturn !!entry;\n'))]
+FORMS['fellcast2'] = [(OLD, fell(2, '\treturn (bool)(entry != NULL);\n'))]
+HYPOTHESIS = ("0x485440 R10b round c: the success and fail tails as one inlined file-static helper (delete the name, return the "
+              "result) called at both returns, so each tail's al = 0 / 1 comes out of an inline expansion VC6 does not cross-jump with "
+              "the null return's constant; dead-read count re-swept 0-4 (the helper moves the budget); placed above (inlined) and "
+              "__forceinline")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+NE = '// NOT EXACT: inline-budget (the client calls HashListClass::Find out of line for _G only)\n'
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+NEWNAME = '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+PREP = '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+OLD = (SIG + NEWNAME + PREP +
+       '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+H_RES = 'static %s bool Color_Curves_Done(char *name, bool result) { delete [] name; return result; }\n'
+H_FAIL = 'static %s bool Color_Curves_Fail(char *name) { delete [] name; return false; }\n'
+
+
+def dead(n):
+	return (' ' + 'KeyNames.Count(); ' * n) if n else ''
+
+
+def body(n, succ, fail):
+	return (SIG + NEWNAME + PREP +
+	        '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;' + dead(n) + '\n\t\t\t*suffix = \'B\';\n'
+	        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n' + succ +
+	        '\t\t\t}\n\t\t}\n\t}\n' + fail + '}\n')
+
+
+FORMS = {}
+for n in (0, 1, 2, 3, 4):
+	FORMS['done%d' % n] = [(NE, H_RES % 'inline'), (OLD, body(n, '\t\t\t\treturn Color_Curves_Done(name, true);\n',
+	                                                          '\treturn Color_Curves_Done(name, false);\n'))]
+for n in (1, 2, 3):
+	FORMS['fail%d' % n] = [(NE, H_FAIL % 'inline'), (OLD, body(n, '\t\t\t\tdelete [] name;\n\t\t\t\treturn true;\n',
+	                                                          '\treturn Color_Curves_Fail(name);\n'))]
+	FORMS['fdone%d' % n] = [(NE, H_RES % '__forceinline'), (OLD, body(n, '\t\t\t\treturn Color_Curves_Done(name, true);\n',
+	                                                                  '\treturn Color_Curves_Done(name, false);\n'))]
+HYPOTHESIS = ("0x485440 R10b round d: the three lookups as an inline member helper with its own returns (failure-first), the "
+              "caller's `if (helper) { delete; return true; } delete; return false;` / a result local: the helper's constant returns "
+              "jump-thread into the caller's two delete tails (the client's al = 1 / 0 in each delete block) while the caller's null "
+              "return stays its own; dead reads in the helper re-swept 0-4")
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+NE = '// NOT EXACT: inline-budget (the client calls HashListClass::Find out of line for _G only)\n'
+PROT = 'protected:\n// NAME 2: deletes the entries (0x487190)\n'
+DECL = ('protected: bool Color_Curves_Lookup(char *name, char *suffix, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b);\n'
+        '// NAME 2: deletes the entries (0x487190)\n')
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+NEWNAME = '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+PREP = '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+LOOK = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+        '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def dead(n):
+	return ('KeyNames.Count(); ' * n) if n else ''
+
+
+def helper(n, nested=False):
+	h = 'inline bool SplineDatabaseClass::Color_Curves_Lookup(char *name, char *suffix, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b) { '
+	if nested:
+		h += ('SplineEntryClass *entry = Find(name); if (entry != NULL) { *r = entry->Curve; *suffix = \'G\'; entry = Find(name); '
+		      'if (entry != NULL) { *g = entry->Curve; ' + dead(n) + '*suffix = \'B\'; entry = Find(name); '
+		      'if (entry != NULL) { *b = entry->Curve; return true; } } } return false; }\n')
+	else:
+		h += ('SplineEntryClass *entry = Find(name); if (entry == NULL) return false; *r = entry->Curve; *suffix = \'G\'; '
+		      'entry = Find(name); if (entry == NULL) return false; *g = entry->Curve; ' + dead(n) + '*suffix = \'B\'; '
+		      'entry = Find(name); if (entry == NULL) return false; *b = entry->Curve; return true; }\n')
+	return h
+
+
+CALL_IF = ('\tif (Color_Curves_Lookup(name, suffix, r, g, b)) {\n\t\tdelete [] name;\n\t\treturn true;\n\t}\n'
+           '\tdelete [] name;\n\treturn false;\n}\n')
+CALL_RES = '\tbool result = Color_Curves_Lookup(name, suffix, r, g, b);\n\tdelete [] name;\n\treturn result;\n}\n'
+
+
+def form(n, call=CALL_IF, nested=False):
+	return [('app/shared/spln_db.h', PROT, DECL), (NE, helper(n, nested)), (LOOK, call)]
+
+
+FORMS = {}
+for n in (0, 1, 2, 3, 4):
+	FORMS['lkif%d' % n] = form(n)
+for n in (0, 2, 4):
+	FORMS['lkres%d' % n] = form(n, CALL_RES)
+	FORMS['lknest%d' % n] = form(n, CALL_IF, True)
