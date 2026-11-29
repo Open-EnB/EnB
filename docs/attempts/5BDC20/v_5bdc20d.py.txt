@@ -1,0 +1,23 @@
+HYPOTHESIS = "0x5BDC20: const Vector3 &a + (Target + Self) is res 2 with only Target's radius called first; bind Self's radius to a reference / the two objects to locals (night levers: a call made first bound to a reference local; a local holding a call's argument)"
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = 'MFDInterface::Set_ETA'
+ADDRESS = 0x5BDC20
+
+OLD = """		Vector3 a = value.Self->Unknown_24();
+		Vector3 b = value.Target->Unknown_24();
+		float dist = (b - a).Length();
+		dist = dist - (value.Self->Get_Radius() + value.Target->Get_Radius());
+"""
+HEAD = "\t\tconst Vector3 &a = value.Self->Unknown_24();\n\t\tVector3 b = value.Target->Unknown_24();\n\t\tfloat dist = (b - a).Length();\n"
+S, T = 'value.Self->Get_Radius()', 'value.Target->Get_Radius()'
+R = {
+    'ref_rs_a': "\t\tconst float &rs = %s;\n\t\tdist = dist - (rs + %s);\n" % (S, T),
+    'ref_rs_b': "\t\tconst float &rs = %s;\n\t\tdist = dist - (%s + rs);\n" % (S, T),
+    'objs_ts': "\t\tClientObjectClass *self = value.Self;\n\t\tClientObjectClass *target = value.Target;\n\t\tdist = dist - (target->Get_Radius() + self->Get_Radius());\n",
+    'objs_st': "\t\tClientObjectClass *self = value.Self;\n\t\tClientObjectClass *target = value.Target;\n\t\tdist = dist - (self->Get_Radius() + target->Get_Radius());\n",
+    'obj_self_ts': "\t\tClientObjectClass *self = value.Self;\n\t\tdist = dist - (%s + self->Get_Radius());\n" % T,
+    'obj_tgt_ts': "\t\tClientObjectClass *target = value.Target;\n\t\tdist = dist - (target->Get_Radius() + %s);\n" % S,
+    'obj_tgt_st': "\t\tClientObjectClass *target = value.Target;\n\t\tdist = dist - (%s + target->Get_Radius());\n" % S,
+    'obj_self_st': "\t\tClientObjectClass *self = value.Self;\n\t\tdist = dist - (self->Get_Radius() + %s);\n" % T,
+}
+FORMS = {k: [(OLD, HEAD + v)] for k, v in R.items()}

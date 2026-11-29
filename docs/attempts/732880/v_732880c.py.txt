@@ -1,0 +1,31 @@
+HYPOTHESIS = "0x732880: early return + dead std::allocator<char>().max_size() reads (er_alloc4 res 14: only the string ctor's _Tidy(false) left out of line, the client inlines it): sweep count and placement"
+FILE = 'app/client/client_lego_root.cpp'
+SYMBOL = 'ClientLegoRootClass::Update_Attachment'
+ADDRESS = 0x732880
+
+OLD = """	if (lego) {
+		if (data_changed) {
+			std::string data(attachment->Data.Get());
+			lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
+		}
+	}
+}
+"""
+CALL = "\t\tlego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)\n"
+ER = "\tif (!lego) {\n\t\treturn;\n\t}\n\tif (data_changed) {\n"
+D = 'std::allocator<char>().max_size()'
+
+
+def form(head, pre, mid, post, dead=D):
+    rd = lambda n, ind: ''.join('%s%s;\n' % (ind, dead) for _ in range(n))
+    return [(OLD, head + rd(pre, '\t\t') + "\t\tstd::string data(attachment->Data.Get());\n" + rd(mid, '\t\t') + CALL + rd(post, '\t\t') + "\t}\n}\n")]
+
+
+FORMS = {}
+for n in (3, 5, 6, 8, 12):
+    FORMS['er_mid%d' % n] = form(ER, 0, n, 0)
+for n in (1, 2, 4):
+    FORMS['er_pre%d' % n] = form(ER, n, 0, 0)
+    FORMS['er_post%d' % n] = form(ER, 0, 0, n)
+    FORMS['er_mid4_post%d' % n] = form(ER, 0, 4, n)
+FORMS['er_mid4_size1'] = [(OLD, form(ER, 0, 4, 0)[0][1].replace(CALL, '\t\tdata.size();\n' + CALL))]

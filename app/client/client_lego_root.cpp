@@ -99,7 +99,7 @@ void ClientLegoRootClass::Update(void)
 
 
 
-// NOT EXACT: shape (similarity 0.86, every row equal but one: the client's null test of lego at the end jumps past its release to the epilogue, ours to the release; attempts.py show 0x732880)
+// 0x732880: the early return on a null lego threads its test to the epilogue as the client; the four dead max_size() reads are a budget device (D272: without them the data string's _Eos / _Grow / _Tidy inline where the client calls them)
 void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 {
 	FAIL_IF(!AuxData) return;
@@ -183,11 +183,16 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	} else {
 		lego = Find(id);
 	}
-	if (lego) {
-		if (data_changed) {
-			std::string data(attachment->Data.Get());
-			lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
-		}
+	if (!lego) {
+		return;
+	}
+	if (data_changed) {
+		std::allocator<char>().max_size();
+		std::allocator<char>().max_size();
+		std::allocator<char>().max_size();
+		std::allocator<char>().max_size();
+		std::string data(attachment->Data.Get());
+		lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
 	}
 }
 

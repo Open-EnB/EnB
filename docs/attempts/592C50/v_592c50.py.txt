@@ -1,0 +1,46 @@
+HYPOTHESIS = "0x592C50 frame 0xC0 vs 0xBC: the loop's Create_NEW temporary ($T116339) gets its own slot where the client shares the other four's: forms of the loop's locals (position, member, i) that change the temporaries' lifetimes"
+FILE = 'app/client/ui_group.cpp'
+SYMBOL = 'UIGroupUnknownE8Class::Unknown_592C50'
+ADDRESS = 0x592C50
+
+LOOPHEAD = """			for (int i = 0; i < 5; i++) {
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
+				if (position >= 0) {"""
+FORMS = {
+    'own_pos': [(LOOPHEAD, """			for (int i = 0; i < 5; i++) {
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; int position = member->Position.Value;
+				if (position >= 0) {""")],
+    'no_member': [(LOOPHEAD, """			for (int i = 0; i < 5; i++) {
+				position = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
+				if (position >= 0) {""")],
+    'i_outer': [(LOOPHEAD, """			int i;
+			for (i = 0; i < 5; i++) {
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
+				if (position >= 0) {""")],
+    'member_outer': [(LOOPHEAD, """			DeltaGroupMember *member;
+			for (int i = 0; i < 5; i++) {
+				member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
+				if (position >= 0) {""")],
+    'bone_in_blocks': [("""		if (formation) {
+			char bone[64];
+			int position""", """		if (formation) {
+			int position"""), ("""				_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
+				Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+			}
+			for""", """				char bone[64];
+				_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
+				Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+			}
+			for"""), ("""					_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
+					Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+				}
+			}""", """					char bone[64];
+					_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
+					Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+				}
+			}""")],
+    'while_loop': [(LOOPHEAD, """			int i = 0;
+			while (i < 5) {
+				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i++]; position = member->Position.Value;
+				if (position >= 0) {""")],
+}
