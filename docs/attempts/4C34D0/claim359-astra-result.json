@@ -1,0 +1,324 @@
+{
+  "baseline_set": {
+    "span": 608,
+    "executable": 595,
+    "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+    "pattern_sha": "ee610fb87c15034c663d1c128ba1de72f296b11d3eeb5971b6b9a9579e2a1e8c",
+    "zero_masked_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+    "relocations": [
+      [
+        3,
+        4,
+        6,
+        "$L25506",
+        "00000000"
+      ],
+      [
+        9,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ],
+      [
+        17,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ],
+      [
+        59,
+        4,
+        20,
+        "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z",
+        "00000000"
+      ],
+      [
+        183,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        221,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        279,
+        4,
+        20,
+        "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z",
+        "00000000"
+      ],
+      [
+        300,
+        4,
+        6,
+        "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+        "00000000"
+      ],
+      [
+        311,
+        4,
+        20,
+        "?String_To_Value@@YA_NPBDPAM@Z",
+        "00000000"
+      ],
+      [
+        325,
+        4,
+        6,
+        "??_C@_0CK@MBKA@e?3?2build?2beta?2G?2app?2shared?2kv_ac@",
+        "00000000"
+      ],
+      [
+        330,
+        4,
+        6,
+        "??_C@_09DJBH@converted?$AA@",
+        "00000000"
+      ],
+      [
+        335,
+        4,
+        20,
+        "?G_Assert_Report@@YAXPBD0H@Z",
+        "00000000"
+      ],
+      [
+        399,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        433,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        519,
+        4,
+        20,
+        "??3@YAXPAX@Z",
+        "00000000"
+      ],
+      [
+        557,
+        4,
+        6,
+        "??_C@_0CK@MBKA@e?3?2build?2beta?2G?2app?2shared?2kv_ac@",
+        "00000000"
+      ],
+      [
+        562,
+        4,
+        6,
+        "??_C@_0BC@EPBN@index?5?$DO?$DN?5Capacity?$AA@",
+        "00000000"
+      ],
+      [
+        567,
+        4,
+        20,
+        "?Fail_If_Report@@YAXPBD0H@Z",
+        "00000000"
+      ],
+      [
+        585,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ]
+    ]
+  },
+  "candidate_set": {
+    "span": 608,
+    "executable": 595,
+    "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+    "pattern_sha": "ee610fb87c15034c663d1c128ba1de72f296b11d3eeb5971b6b9a9579e2a1e8c",
+    "zero_masked_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+    "relocations": [
+      [
+        3,
+        4,
+        6,
+        "$L25239",
+        "00000000"
+      ],
+      [
+        9,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ],
+      [
+        17,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ],
+      [
+        59,
+        4,
+        20,
+        "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z",
+        "00000000"
+      ],
+      [
+        183,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        221,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        279,
+        4,
+        20,
+        "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z",
+        "00000000"
+      ],
+      [
+        300,
+        4,
+        6,
+        "?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB",
+        "00000000"
+      ],
+      [
+        311,
+        4,
+        20,
+        "?String_To_Value@@YA_NPBDPAM@Z",
+        "00000000"
+      ],
+      [
+        325,
+        4,
+        6,
+        "??_C@_0CK@MBKA@e?3?2build?2beta?2G?2app?2shared?2kv_ac@",
+        "00000000"
+      ],
+      [
+        330,
+        4,
+        6,
+        "??_C@_09DJBH@converted?$AA@",
+        "00000000"
+      ],
+      [
+        335,
+        4,
+        20,
+        "?G_Assert_Report@@YAXPBD0H@Z",
+        "00000000"
+      ],
+      [
+        399,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        433,
+        4,
+        20,
+        "_memchr",
+        "00000000"
+      ],
+      [
+        519,
+        4,
+        20,
+        "??3@YAXPAX@Z",
+        "00000000"
+      ],
+      [
+        557,
+        4,
+        6,
+        "??_C@_0CK@MBKA@e?3?2build?2beta?2G?2app?2shared?2kv_ac@",
+        "00000000"
+      ],
+      [
+        562,
+        4,
+        6,
+        "??_C@_0BC@EPBN@index?5?$DO?$DN?5Capacity?$AA@",
+        "00000000"
+      ],
+      [
+        567,
+        4,
+        20,
+        "?Fail_If_Report@@YAXPBD0H@Z",
+        "00000000"
+      ],
+      [
+        585,
+        4,
+        6,
+        "__except_list",
+        "00000000"
+      ]
+    ]
+  },
+  "whole_object_function_delta": {
+    "added_symbols": [],
+    "removed_symbols": [],
+    "raw_changed": [],
+    "masked_changed": [],
+    "relocations_changed": [
+      "??0AvatarDescriptionClass@@QAE@ABV0@@Z",
+      "??0AvatarDescriptionClass@@QAE@HHH@Z",
+      "??0AvatarDescriptionClass@@QAE@HPBD@Z",
+      "??0AvatarDescriptionClass@@QAE@XZ",
+      "??1?$KVPairTemplateClass@D@@UAE@XZ",
+      "??1?$KVPairTemplateClass@H@@UAE@XZ",
+      "?Add@KVEncoderBaseClass@@QAEXHPBDPAD@Z",
+      "?Add@KVEncoderBaseClass@@QAEXHPBDPAH@Z",
+      "?Clone@?$KVArrayAccessorClass@M@@UBEPAVStringValueClass@@XZ",
+      "?Clone@?$KVPairTemplateClass@D@@UBEPAVKVPairClass@@XZ",
+      "?Clone@?$KVPairTemplateClass@H@@UBEPAVKVPairClass@@XZ",
+      "?Get_Full_Name@AvatarDescriptionClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+      "?Make_Array_Accessor@@YAPAVStringValueClass@@PAMID@Z",
+      "?Set@?$KVArrayAccessorClass@M@@UAEXPBD@Z",
+      "?Unknown_4C1460@AvatarDescriptionClass@@QAEXPBD_N@Z",
+      "?Unknown_4C15F0@AvatarDescriptionClass@@QAEXPBD_N@Z",
+      "?Upgrade@AvatarDescriptionClass@@QAEXXZ",
+      "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z"
+    ]
+  },
+  "pairs": {
+    "before": 84,
+    "after": 84,
+    "gained": [],
+    "lost": []
+  },
+  "symbol_pairs": {
+    "before": 84,
+    "after": 84,
+    "gained": [],
+    "lost": []
+  }
+}

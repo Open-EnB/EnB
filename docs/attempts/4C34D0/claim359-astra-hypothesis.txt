@@ -1,0 +1,28 @@
+Astra diagnostic: in-class Set definition (one form, root gate approved).
+
+Documented lever: docs/workflow.md section 3.4, "Where a template static's
+numbering initialiser lands" (line 1713), distinguishes in-class member bodies
+processed while parsing from out-of-class template members handled in the
+end-of-file pass. Section 3.2 line 1275 confirms virtual template members compile
+on instantiation. This is a compiler-front-end placement lever, distinct from
+the prior include-order and loop-form trials.
+
+VC6 SP4 XSTRING line 63 declares static const size_type npos without an
+initializer; lines 598-600 define its template initializer as -1. Hypothesis:
+moving the existing Set body into its class could bind/instantiate its concrete
+std::string operations before npos's initializer becomes available for folding.
+This is an inference to test, not an established explanation of VC6 behavior.
+The baseline's same-TU npos loads prove symbol emission alone is insufficient.
+
+Move only the existing Set definition into the class. Its statement bytes and
+assertions remain unchanged at lines 56-79. Class fields retain their exact
+order and access. Base StringValueClass fixes virtual slots, including Set at
++0x08, regardless of override declaration order. Move the unchanged real
+Make_Array_Accessor definition below Get; preserve all assertion lines 66/72/93.
+No additional operations, declarations, helpers, include changes or flags.
+
+Prediction if the lever works: two find-failure values and two comparisons
+recover npos memory operands, preserving the retail control/call/EH graph.
+Evaluate raw/masked code and relocation targets, 84 baseline file/address pairs,
+symbol/address pairs and actual helper changes. A duplicate ends this direction;
+any other follow-up needs a new root-reviewed hypothesis.

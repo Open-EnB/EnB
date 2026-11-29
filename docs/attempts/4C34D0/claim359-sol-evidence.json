@@ -1,0 +1,130 @@
+{
+  "compiler_invocations": 0,
+  "functions": [
+    {
+      "name": "?Set@?$KVArrayAccessorClass@M@@UAEXPBD@Z",
+      "coff_span": 608,
+      "relocation_count": 19,
+      "npos_relocations": []
+    },
+    {
+      "name": "?Get@?$KVArrayAccessorClass@M@@UBEPBDXZ",
+      "coff_span": 400,
+      "relocation_count": 14,
+      "npos_relocations": [
+        "0x97"
+      ]
+    }
+  ],
+  "provenance": {
+    "/home/dev/Projects/EnB/.work/claim-359/runs/baseline/avatar_desc/avatar_desc.obj": "2b8c70fdf3db8f4a4ee35376b4e9fab4f1a8fd80e14b70792feadd9b585e2d32",
+    "/home/dev/Projects/EnB/.work/claim-359/tree/app/shared/kv_acc_array.h": "933c6e23feeef6dc5dd68a973bd9ea282ddb7b005a5b7fe3240940ddcbc8fd96",
+    "/home/dev/Projects/EnB/.work/claim-359/tree/app/shared/avatar_desc.cpp": "b0a57c1b5b79beee7d91c58c56d4d9e20cf9f514e69b6022eec1353a7fad8d36",
+    "/home/dev/Toolchains/enb-vc6-sp4/prefix/drive_c/VC6/VC98/Include/XSTRING": "e1d750aeaf53de39680732ebb00ba9df86b58e2c70e40cbbdf67485e5c75ac62",
+    "/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond/release/client.exe": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4"
+  },
+  "prior_groups": [
+    {
+      "run": "baseline",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_literal",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_order0b",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_order1b",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_order2b",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_mid0",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_mid1",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_for",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    },
+    {
+      "run": "terra1_break",
+      "raw_sha": "13afd501366b23815b3630f084839904a9903a26d65706e6af663f7b89c2ee0d",
+      "pattern_sha": "546e637ad9f7992e42340ef4585a78df8b0b2fe444b742f63b5cb80084836a0b",
+      "length": 592
+    },
+    {
+      "run": "terra1_negation",
+      "raw_sha": "05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6",
+      "pattern_sha": "5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050",
+      "length": 608
+    }
+  ],
+  "prior_pairs": [
+    {
+      "run": "baseline",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_literal",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_order0b",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_order1b",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_order2b",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_mid0",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_mid1",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_for",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_break",
+      "pairs": 84
+    },
+    {
+      "run": "terra1_negation",
+      "pairs": 84
+    }
+  ]
+}
