@@ -1,0 +1,43 @@
+"""Bind the table through the exact default ctor and audit every derived slot."""
+from pathlib import Path
+import argparse,hashlib,json,struct,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+from objmatch import CoffObject
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('object');p.add_argument('--matches',required=True);p.add_argument('--source',required=True);p.add_argument('--out',required=True);p.add_argument('--map-out',required=True);a=p.parse_args()
+obj=CoffObject(a.object);rows=json.loads(Path(a.matches).read_text())
+img=ClientImage('/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond/release/client.exe')
+thunks=img.incremental_thunks()
+default='??0Unknown_ChatStreamClass@@QAE@XZ';vt='??_7Unknown_ChatStreamClass@@6B@'
+defaultrow=next(r for r in rows if r['object']==Path(a.object).name and r['symbol']==default)
+assert defaultrow['status']=='exact' and defaultrow['addresses']==['0x4C4430']
+_,sec,start,end=next(f for f in obj.functions() if f[0]==default)
+length=obj.pattern(sec,start,end)[2]
+ref=next(r for r in obj.reloc_targets(sec,start,length) if r[3]['name']==vt)
+off,width,kind,symbol,add=ref;assert width==4 and kind==6
+base=img.u32(0x4C4430+off)-struct.unpack('<I',add)[0];assert base==0xAEBAA8
+vsec=symbol['section']-1;vstart=symbol['value'];refs=obj.reloc_targets(vsec,vstart,44)
+assert len(refs)==11
+slots=[]
+for index,(offset,width,kind,target,add) in enumerate(refs):
+ assert offset==4*index and width==4 and kind==6 and add==bytes(4)
+ linked=img.u32(base+offset);value=thunks.get(linked,linked)
+ row=next(r for r in rows if r['object']==Path(a.object).name and r['symbol']==target['name'])
+ assert row['status']=='exact' and hex(value).upper().replace('0X','0x') in row['addresses'],(target['name'],hex(value),row)
+ slots.append(dict(offset=offset,symbol=target['name'],linked_address=f'0x{linked:X}',address=f'0x{value:X}'))
+assert slots[4]['address']=='0x4C44A0' and slots[4]['offset']==0x10
+target_ctor='??0Unknown_ChatStreamClass@@QAE@PBXH@Z'
+_,s,start,end=next(f for f in obj.functions() if f[0]==target_ctor)
+uses=[dict(offset=o,width=w,kind=k,addend=struct.unpack('<I',add)[0])
+      for o,w,k,t,add in obj.reloc_targets(s,start,obj.pattern(s,start,end)[2]) if t['name']==vt]
+assert len(uses)==2 and sorted(x['addend'] for x in uses)==[0,0x10]
+body=obj.data[obj.sections[s]['raw']+start:obj.sections[s]['raw']+end]
+assert all(x['width']==4 and x['kind']==6 for x in uses)
+slotuse=next(x for x in uses if x['addend']==0x10);assert body[slotuse['offset']-2:slotuse['offset']]==bytes.fromhex('ff15')
+out=dict(object_sha256=hashlib.sha256(Path(a.object).read_bytes()).hexdigest(),
+ source_sha256=hashlib.sha256(Path(a.source).read_bytes()).hexdigest(),
+ base_binding=dict(symbol=vt,address=hex(base),basis='Relocation in independently exact default constructor at0x4C4430'),
+ slots=slots,constructor_uses=uses,clear_slot_address=hex(base+0x10),clear_method='0x4C44A0',
+ full11_slot_parity=True)
+Path(a.out).write_text(json.dumps(out,indent=2)+'\n');Path(a.map_out).write_text(json.dumps({vt:[f'0x{base:X}']},indent=2)+'\n')
+print('PASS: derived vtable11slots; constructor stores table and calls +0x10 ->0x4C44A0')
