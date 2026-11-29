@@ -1,0 +1,15 @@
+"""Bind the unchanged mesh API from canonical exact context and actual thunk."""
+from pathlib import Path
+import argparse,hashlib,json,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('--matches',required=True);p.add_argument('--out',required=True);p.add_argument('--map-out',required=True);a=p.parse_args()
+symbol='?Unknown_5B8850@UIMeshClass@@QAEXPBDH@Z'
+rows=json.loads(Path(a.matches).read_text());row=next(r for r in rows if r['object']=='ui_mesh.obj' and r['symbol']==symbol)
+assert row['status']=='exact' and row['addresses']==['0x5B8850']
+img=ClientImage('/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond/release/client.exe')
+thunks=img.incremental_thunks();assert thunks[0x40ACBD]==0x5B8850
+out=dict(exact_canonical_callee=row,matches_sha256=hashlib.sha256(Path(a.matches).read_bytes()).hexdigest(),retail_call_thunk='0x40ACBD',resolved_target='0x5B8850',
+ basis='Exact existing named callee in canonical full-library context; actual retail incremental thunk followed. Each wrapper relocation name/addend and call destination independently checked by body audit.')
+Path(a.out).write_text(json.dumps(out,indent=2)+'\n');Path(a.map_out).write_text(json.dumps({symbol:['0x5B8850']},indent=2)+'\n')
+print('PASS: existing exact UIMeshClass API and actual retail thunk binding')

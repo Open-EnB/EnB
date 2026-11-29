@@ -1,0 +1,27 @@
+{
+  "object_sha256": "fb40819c060119ab3a6e901c12f5fda412c763f2f8610ee7ad3c5c22e5332c41",
+  "source_sha256": "e67f304384a3bdafe6835851a45b2864cb0d9c6f591a0ed6f505106d06e8e7e3",
+  "functions": [
+    {
+      "symbol": "?Unknown_61E880@StarbaseShipCustomizeInterface@@QAEXPBD@Z",
+      "va": "0x61e880",
+      "length": 21,
+      "relocations": [
+        {
+          "offset": "0xe",
+          "symbol": "?Unknown_5B8850@UIMeshClass@@QAEXPBDH@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40acbd",
+          "resolved": "0x5b8850"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

@@ -1,0 +1,45 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x61E860",
+  "source_provenance": {
+    "run": "reset-terra-01",
+    "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+    "inputs": [
+      {
+        "unit": "app/client/ui_ship_cust.cpp",
+        "base_sha256": "911c65b7b6559192df2f7fc9867382fe21c90ee23ecb22d517b3eb60fe625935",
+        "input_sha256": "3038846f6fe273b2e4ad20dd4c74de46c108e7b0e93a85f967616fd58557a96d",
+        "edits": [
+          {
+            "start": 45405,
+            "end": 45405,
+            "text": "void StarbaseShipCustomizeInterface::Unknown_61E860()\n{\n\tInterfaceMesh->Unknown_5B8850(NULL, 0);\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/ui_ship_cust.h",
+        "base_sha256": "8a4bc0e7f5a40bba2c06caadfe4c40fbe47d6d3bc465c2749ffb1eb3988d68c6",
+        "input_sha256": "f3af54f4eec7c37f1b10bc044dfce259863fa7f0f4ca08688864ee74c22c9e5d",
+        "edits": [
+          {
+            "start": 7059,
+            "end": 7060,
+            "text": "\tvoid Unknown_61E860(); void Unknown_61E880(const char *name); // NAME 1: neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "one valid compiled source form; matched",
+  "exploratory_delta": {
+    "gained": [
+      [
+        "app/client/ui_ship_cust.cpp",
+        "0x61E860"
+      ]
+    ],
+    "lost": []
+  }
+}

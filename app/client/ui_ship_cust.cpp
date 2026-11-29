@@ -2178,6 +2178,16 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 	client->Send_Packet(&RecustomizeShipDonePacketClass(id, Desc));
 }
 
+void StarbaseShipCustomizeInterface::Unknown_61E860()
+{
+	InterfaceMesh->Unknown_5B8850(NULL, 0);
+}
+
+void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
+{
+	InterfaceMesh->Unknown_5B8850(name, 1);
+}
+
 // Notes (CS21, 2026-11-05; SC1, 2026-11-05). The file is the client's ui_ship_cust.cpp (__FILE__ 0xB896B8; its
 // asserts' lines 712 (0x61A4D0), 1108 (0x61B760), 2017 and 2020 (0x61E730) are reached through runs of blank lines:
 // a function added before one of them takes its lines out of the run in front of it).
@@ -2196,5 +2206,5 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 // the client's two maps are separate instantiations (this file's _Nil / _Nilrefs 0xBE5E28 / 0xBE5E24 in 0x618570 and
 // 0x6209D0, ui_shipcust.cpp's 0xBE5E44 in 0x629B70).
 // The events slot +0x68 0x619470 is functional (its switch on the gadget ids 1-0x32 written with merged cases; jump table
-// 0x61A0D8 / 0x61A144). Not exact or not in: the part's assignment 0x619320 (emitted, not exact: its loop pointer starts at +0x08
-// where the client's starts at +0x18) and 0x61E860 / 0x61E880 (InterfaceMesh's 0x5B8850 with (0, 0) and (arg, 1); no callers).
+// 0x61A0D8 / 0x61A144). Not exact: the part's assignment 0x619320 (its loop pointer starts at +0x08, the client's at +0x18).
+// The mesh wrappers 0x61E860 / 0x61E880 call InterfaceMesh's 0x5B8850 with (NULL, 0) and (name, 1); no callers.
