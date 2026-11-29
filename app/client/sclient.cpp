@@ -738,7 +738,7 @@ void SpaceClientClass::Unknown_744D80() {
 	CameraManager->Unknown_79B4B0(CameraMode == 0);
 	{ float fov = mode.FOV; CameraManager->FOV = fov; }	// the client copies it through the FPU (fld / fstp), as in Init
 	Unknown_744C10(); }
-// NOT EXACT: register (explain.py register-only, 2 rows): the client loads the dialog's table into eax for the button > 1 call, ours into edx; the packet is a temporary (a named local cost 6 rows)
+// The packet is a temporary (a named local cost 6 rows); the avatar id through Get_Avatar_ID() gives the client's eax for the button > 1 call's table
 // 0x7429B0 (Do_Frame, after the lost-connection check: the reset-ship question; out of line as the client has it)
 #pragma auto_inline(off)
 void SpaceClientClass::Unknown_7429B0()
@@ -757,7 +757,7 @@ void SpaceClientClass::Unknown_7429B0()
 		if (button == 1) {
 			dialog->Unknown_5C();
 			Unknown1378 = 0;
-			Send_Packet(&ClientChatPacketClass(AvatarID, "/resetship", 4, NULL));
+			Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), "/resetship", 4, NULL));
 
 			return;
 		} else if (button > 1) {
@@ -5175,12 +5175,12 @@ void SpaceClientClass::Unknown_750260(bool reset)
 
 
 
-// NOT EXACT: frame (explain.py: 145 instructions, the client 146; its frame 4 bytes larger): the client keeps the chat panel in a named local ([esp+0x18]) and tests it before taking the queues; as a local (ChatPanel.Peek()) VC6 inlines pop_front / erase (169 instructions); three forms
+// The chat panel in a named local tested before the queues are taken (the client's [esp+0x18]); the dead timedlist.size() after the erase sends erase out of line as the client's (D272), Get_Avatar_ID() gives the client's eax / slots
 // 0x750800 (the chat panel's 0x563280, its message button): yes to the oldest type 1 offer, then the button goes
 void SpaceClientClass::Unknown_750800()
 {
-	std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 3 [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
-	if (ChatPanel && ChatPanel->Is_Message_Button_Showing()) {
+	ChatPanelInterface *panel = ChatPanel.Peek();
+	if (panel && panel->Is_Message_Button_Showing()) { std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 3 [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
 		G_ASSERT(!confirmedlist.empty());
 		if (!confirmedlist.empty()) {
 			int id = confirmedlist.front();
@@ -5188,10 +5188,10 @@ void SpaceClientClass::Unknown_750800()
 			std::deque<int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
 			if (it != timedlist.end()) {
 				timedlist.erase(it);
-			}
-			Send_Packet(&ConfirmedActionResponsePacket(AvatarID, id, true));
+			} (void)timedlist.size();
+			Send_Packet(&ConfirmedActionResponsePacket(Get_Avatar_ID(), id, true));
 		}
-		ChatPanel->Unknown_56BAA0(0, NULL);
+		panel->Unknown_56BAA0(0, NULL);
 	}
 }
 
@@ -5277,7 +5277,7 @@ bool SpaceClientClass::Unknown_750B60()
 
 
 
-// NOT EXACT: stack slots and registers (masked residue 64, was 93; explain.py says field offset): AvatarID read once before the lego test and the view as a temporary give the client's loads; left: the client keeps the time in eax at the loop head, the effect in ebp and the binary in esi, and gives count / desc_id / interval / duration other slots (declaration orders, types and loop forms: no better; attempts.py show 0x750C20)
+// The avatar id through Get_Avatar_ID() at every use (the lego branch's id read after Is_Empty) gives the client's registers and slots; AvatarID read directly cost 64 rows
 // 0x750C20 (no caller references it; debug): testeffects.ini's record INDEX played Count times, Interval apart, from or to the avatar and the point Distance ahead of it, and said in the chat panel
 void SpaceClientClass::Unknown_750C20(int index)
 {
@@ -5293,19 +5293,19 @@ void SpaceClientClass::Unknown_750C20(int index)
 		if (effect) {
 			UnaryEffectClass *unary = effect->Unknown_10();
 			if (unary) {
-				unary->Set_Source_Object_ID(AvatarID);
+				unary->Set_Source_Object_ID(Get_Avatar_ID());
 			} else {
 				BinaryEffectClass *binary = effect->Unknown_14();
 				if (binary) {
 					if (target) {
-						binary->Set_Target_Object_ID(AvatarID);
+						binary->Set_Target_Object_ID(Get_Avatar_ID());
 						binary->Unknown_30(position);
 					} else {
-						unsigned id = AvatarID;
+
 						if (!lego.Is_Empty()) {
-							binary->Unknown_2C(id, lego);
+							binary->Unknown_2C(Get_Avatar_ID(), lego);
 						} else {
-							binary->Set_Source_Object_ID(id);
+							binary->Set_Source_Object_ID(Get_Avatar_ID());
 						}
 						binary->Unknown_38(position);
 					}
