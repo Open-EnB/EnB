@@ -1148,7 +1148,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 					it->SentTime.setMsec(0);
 					CordMessage m = *it;
 					c->Sent.erase(it);
-					c->Sent.insert(c->Sent.begin(), m);
+					c->Sent.insert(c->Sent.begin(), m); (void)c->Sent.size(); (void)c->Sent.size(); (void)c->Sent.size();
 					CORD_HARNESS_COUNT(this, ResendRequests);
 					break;
 				}
