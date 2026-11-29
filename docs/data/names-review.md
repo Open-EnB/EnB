@@ -13838,7 +13838,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ui_manu.h` | `app/client/ui_manu.h:4` | provisional header name for ui_manu.cpp |
 | 1 | `UIManuRowStruct` | `app/client/ui_manu.h:24` | neutral (D10) |
 | 1 | `Unknown04` | `app/client/ui_manu.h:27` | untagged neutral name (D10) |
-| 1 | `UIManuItemClass` | `app/client/ui_manu.h:31` | neutral (D10): the bottom level |
+| 1 | `DeltaClass` | `app/client/ui_manu.h:31` | neutral (D10): the bottom level |
 | 1 | `Unknown000` | `app/client/ui_manu.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown084` | `app/client/ui_manu.h:35` | untagged neutral name (D10) |
 | 1 | `Unknown094` | `app/client/ui_manu.h:36` | untagged neutral name (D10) |
