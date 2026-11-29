@@ -1,0 +1,47 @@
+HYPOTHESIS = 'Unknown_7B99C0 at 1 (je vs jbe): CurLine written as an if / else statement (a real join at the IR level) so the outer if (count) fact does not reach the loop entry test: the != 0 test is kept (je) and not folded'
+FILE = 'app/client/nav_list_line_draw.cpp'
+SYMBOL = ''
+ADDRESS = 0x7B99C0
+
+OLD = '''			CurLine = arg ? count : 0;
+			while (count-- > 0) {
+'''
+
+FORMS = {
+    'ifelse_ne': [(OLD, '\t\t\tif (arg) CurLine = count; else CurLine = 0;\n\t\t\twhile (count--) {\n')],
+    'ifelse_gt': [(OLD, '\t\t\tif (arg) CurLine = count; else CurLine = 0;\n\t\t\twhile (count-- > 0) {\n')],
+    'ifnot_ne': [(OLD, '\t\t\tif (!arg) CurLine = 0; else CurLine = count;\n\t\t\twhile (count--) {\n')],
+    'pre0_ne': [(OLD, '\t\t\tCurLine = 0; if (arg) CurLine = count;\n\t\t\twhile (count--) {\n')],
+    'prec_ne': [(OLD, '\t\t\tCurLine = count; if (!arg) CurLine = 0;\n\t\t\twhile (count--) {\n')],
+    'ifelse_ne0': [(OLD, '\t\t\tif (arg) { CurLine = count; } else { CurLine = 0; }\n\t\t\twhile (count-- != 0) {\n')],
+    'tern_int_ne': [(OLD, '\t\t\tCurLine = arg ? (int)count : 0;\n\t\t\twhile (count--) {\n')],
+    'tern_u_ne': [(OLD, '\t\t\tCurLine = arg ? count : 0u;\n\t\t\twhile (count--) {\n')],
+}
+HYPOTHESIS = 'Unknown_7B99C0 at 1 (je vs jbe): a ZF-only loop test VC6 does not identify with the outer if (count): bool conversions, a by-reference inline helper (the fact on count does not pass through the reference), xor with zero'
+FILE = 'app/client/nav_list_line_draw.cpp'
+SYMBOL = ''
+ADDRESS = 0x7B99C0
+
+OLD = '''			while (count-- > 0) {
+'''
+HDR = '// NOT EXACT: (0.99, attempts.py 0x7B99C0)'
+
+
+def L(cond):
+    return [(OLD, '\t\t\twhile (' + cond + ') {\n')]
+
+
+def H(helper, cond):
+    return [(HDR, helper + ' ' + HDR), (OLD, '\t\t\twhile (' + cond + ') {\n')]
+
+
+FORMS = {
+    'tern_bool': L('count-- > 0 ? true : false'),
+    'bool_cast': L('(bool)(count--)'),
+    'notnot': L('!!count--'),
+    'xor0': L('(count-- ^ 0) != 0'),
+    'ref_more': H('static inline bool More(unsigned int &n) { return n-- != 0; }', 'More(count)'),
+    'ref_more_gt': H('static inline bool More(unsigned int &n) { return n-- > 0; }', 'More(count)'),
+    'ptr_more': H('static inline bool More(unsigned int *n) { return (*n)-- != 0; }', 'More(&count)'),
+    'val_nz': H('static inline bool Nonzero(unsigned int n) { return n != 0; }', 'Nonzero(count--)'),
+}
