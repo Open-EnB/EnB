@@ -43,3 +43,18 @@ FORMS = {
     'nested_if': [(FT, "\tif (font_index < AllFonts.size()) {\n\t\tif (info->Font[chat_index] != AllFonts[font_index].c_str()) {\n\t\t\tinfo->Font[chat_index] = AllFonts[font_index].c_str();\n\t\t\tchanged = true;\n\t\t}\n\t}\n")],
     'k_top_changed_top': [(C0, ""), (TOP, "bool force)\n{\n\tunsigned int chat_index;\n\tbool changed = force;\n\tFontInitStruct *info = Get_Info();\n"), (K0, "\tFAIL_IF(!info) return;\n\n\tfor (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;\n")],
 }
+HYPOTHESIS = 'W6e 0x7A72C0 lever in integers: changed as another type than force (never coalesced with the parameter) moves its reload after this / chat_index / info at the font join'
+FILE = 'app/client/fontdatabase.cpp'
+SYMBOL = 'FontDatabaseClass::Set_Font'
+ADDRESS = 0x6C38F0
+
+C0 = "\tbool changed = force;\n"
+
+FORMS = {
+    'uchar': [(C0, "\tunsigned char changed = force;\n")],
+    'char': [(C0, "\tchar changed = force;\n")],
+    'int': [(C0, "\tint changed = force;\n")],
+    'bool_copy_mid': [(C0, "\tbool f = force;\n\tbool changed = f;\n")],
+    'force_by_ref': [(C0, "\tconst bool &f = force;\n\tbool changed = f;\n")],
+    'changed_ref_param': [(C0, "\tbool changed;\n\tchanged = force;\n")],
+}

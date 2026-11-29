@@ -102,3 +102,44 @@ FORMS = {
     'xz_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir.X = dir.X; dir.Z = dir.Z;\n\t\tPoint = pos + dir * t;\n")],
     'dir_self_after_div': [(D0, TOP), (OLD, "\t\tt /= dir.Z; dir = dir;\n\t\tPoint = pos + dir * t;\n")],
 }
+HYPOTHESIS = 'the client holds dz in two uncoalesced variables (three pops in the near branch): a double copy (another type, never coalesced with dir.Z) for the test / divisor'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+D0 = "\tVector3 dir = to - pos;\n"
+OLD = "\t\tfloat t = -pos.Z; t /= dir.Z;\n\t\tPoint = pos + dir * t;\n"
+T = "\tif (fabs(dir.Z) < WWMATH_EPSILON) {\n"
+TD = "\tif (fabs(dz) < WWMATH_EPSILON) {\n"
+
+FORMS = {
+    'd_test_div': [(D0, D0 + "\tdouble dz = dir.Z;\n"), (T, TD), (OLD, "\t\tfloat t = -pos.Z / dz;\n\t\tPoint = pos + dir * t;\n")],
+    'd_div': [(D0, D0 + "\tdouble dz = dir.Z;\n"), (OLD, "\t\tfloat t = -pos.Z / dz;\n\t\tPoint = pos + dir * t;\n")],
+    'd_test': [(D0, D0 + "\tdouble dz = dir.Z;\n"), (T, TD)],
+    'd_test_div_top': [(D0, D0 + "\tfloat t = -pos.Z;\n\tdouble dz = dir.Z;\n"), (T, TD), (OLD, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n")],
+    'd_div_top': [(D0, D0 + "\tfloat t = -pos.Z;\n\tdouble dz = dir.Z;\n"), (OLD, "\t\tt /= dz;\n\t\tPoint = pos + dir * t;\n")],
+    'd_cast_div': [(OLD, "\t\tfloat t = (float)(-pos.Z / (double)dir.Z);\n\t\tPoint = pos + dir * t;\n")],
+    'd_t': [(OLD, "\t\tdouble t = -pos.Z / dir.Z;\n\t\tPoint = pos + dir * (float)t;\n")],
+    'd_t_top': [(D0, D0 + "\tdouble t = -pos.Z;\n"), (OLD, "\t\tt /= dir.Z;\n\t\tPoint = pos + dir * (float)t;\n")],
+}
+HYPOTHESIS = 'd_test_div_top in a line-count-keeping layout, with --file-check'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A72C0'
+ADDRESS = 0x7A72C0
+
+OLD = ("\tVector3 dir = to - pos;\n"
+       "\tif (fabs(dir.Z) < WWMATH_EPSILON) {\n"
+       "\t\tPoint = pos;\n"
+       "\t} else {\n"
+       "\t\tfloat t = -pos.Z; t /= dir.Z;\n"
+       "\t\tPoint = pos + dir * t;\n")
+NEW = ("\tVector3 dir = to - pos; float t = -pos.Z; double dz = dir.Z;\n"
+       "\tif (fabs(dz) < WWMATH_EPSILON) {\n"
+       "\t\tPoint = pos;\n"
+       "\t} else {\n"
+       "\t\tt /= dz;\n"
+       "\t\tPoint = pos + dir * t;\n")
+
+FORMS = {
+    'final': [(OLD, NEW)],
+}

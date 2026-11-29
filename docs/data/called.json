@@ -1880,6 +1880,9 @@
 "?Transform_To_View_Space@CameraClass@@QBEXAAVVector3@@ABV2@@Z": [
 "0x944D20"
 ],
+"?Un_Project@CameraClass@@QBEXAAVVector3@@ABVVector2@@@Z": [
+"0x944C40"
+],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
 ],

@@ -108,3 +108,104 @@ FORMS = {
     'len2_sqrt': [(OLD, "\tfloat length = (float)sqrt(direction.Length2());\n\tpoint.X = length * t;\n\trate.X = length;\n")],
     'len_ctor_rate': [(OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\trate.X = length;\n\trate.X = rate.X;\n")],
 }
+HYPOTHESIS = 'W6e 0x7A72C0 lever: a double copy (another type, never coalesced) keeps the length twice on the FPU (fld st(0)) with both stores lazy'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+
+FORMS = {
+    'dlen': [(OLD, "\tdouble length = direction.Length();\n\tpoint.X = length * t;\n\trate.X = length;\n")],
+    'dlen_r': [(OLD, "\tdouble length = direction.Length();\n\trate.X = length;\n\tpoint.X = length * t;\n")],
+    'flen_dcopy_p': [(OLD, "\tfloat length = direction.Length();\n\tdouble l = length;\n\tpoint.X = l * t;\n\trate.X = length;\n")],
+    'flen_dcopy_r': [(OLD, "\tfloat length = direction.Length();\n\tdouble l = length;\n\tpoint.X = length * t;\n\trate.X = l;\n")],
+    'rx_dcopy': [(OLD, "\trate.X = direction.Length();\n\tdouble l = rate.X;\n\tpoint.X = l * t;\n")],
+    'dlen_cast': [(OLD, "\tdouble length = direction.Length();\n\tpoint.X = (float)(length * t);\n\trate.X = (float)length;\n")],
+    'rx_cast_d': [(OLD, "\trate.X = direction.Length();\n\tpoint.X = (double)rate.X * t;\n")],
+}
+HYPOTHESIS = 'flen_dcopy_r (r1 exact by a double copy of the length for rate.X) with base_len r2: the copy placement / type / store form'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+
+FORMS = {
+    'r_first': [(OLD, L + "\tdouble l = length;\n\trate.X = l;\n\tpoint.X = length * t;\n")],
+    'copy_after_p': [(OLD, L + "\tpoint.X = length * t;\n\tdouble l = length;\n\trate.X = l;\n")],
+    'rx_direct_d': [(OLD, L + "\tpoint.X = length * t;\n\trate.X = (double)length;\n")],
+    'dcopy_idx': [(OLD, L + "\tdouble l = length;\n\tpoint.X = length * t;\n\trate[0] = l;\n")],
+    'dcopy_idx_p': [(OLD, L + "\tdouble l = length;\n\tpoint[0] = length * t;\n\trate.X = l;\n")],
+    'dcopy_tl': [(OLD, L + "\tdouble l = length;\n\tpoint.X = t * length;\n\trate.X = l;\n")],
+    'ld_copy': [(OLD, L + "\tlong double l = length;\n\tpoint.X = length * t;\n\trate.X = l;\n")],
+    'dcopy_top_l': [("\tVector3 point;\n\tVector3 rate;\n", "\tdouble l;\n\tVector3 point;\n\tVector3 rate;\n"), (OLD, L + "\tl = length;\n\tpoint.X = length * t;\n\trate.X = l;\n")],
+    'dcopy_dir_len': [(OLD, "\tdouble l = direction.Length();\n\tfloat length = l;\n\tpoint.X = length * t;\n\trate.X = l;\n")],
+    'dcopy_selfassign': [(OLD, L + "\tdouble l = length;\n\tpoint.X = length * t;\n\trate.X = l;\n\tlength = length;\n")],
+}
+HYPOTHESIS = 'copy_after_p (r1 exact) with r2 back: the double copy block-scoped, or the later Rotate_Vector / Set_Transform statements reordered by a named local'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+CP = L + "\tpoint.X = length * t;\n\tdouble l = length;\n\trate.X = l;\n"
+TAIL = ("\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position = tm * point;\n\tVector3 facing;\n"
+        "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n")
+
+FORMS = {
+    'block': [(OLD, L + "\tpoint.X = length * t;\n\t{ double l = length; rate.X = l; }\n")],
+    'facing_first': [(OLD, CP), (TAIL, "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 facing;\n\tVector3 position = tm * point;\n"
+                                       "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n")],
+    'named_final': [(OLD, CP), (TAIL, "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position = tm * point;\n\tVector3 facing;\n"
+                                      "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tMatrix3D final_tm = Unknown_82ECB0(facing, position);\n\tRObj->Set_Transform(final_tm);\n")],
+    'pos_assign': [(OLD, CP), (TAIL, "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position;\n\tposition = tm * point;\n\tVector3 facing;\n"
+                                     "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n")],
+    'pos_transform': [(OLD, CP), (TAIL, "\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position;\n\tMatrix3D::Transform_Vector(tm, point, &position);\n\tVector3 facing;\n"
+                                        "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n")],
+    'l_top': [("\tVector3 point;\n\tVector3 rate;\n", "\tVector3 point;\n\tVector3 rate;\n\tdouble l;\n"), (OLD, L + "\tpoint.X = length * t;\n\tl = length;\n\trate.X = l;\n")],
+    'l_float_len_after': [(OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tdouble l = length;\n\trate.X = (float)l;\n")],
+}
+HYPOTHESIS = 'r1 needs the length held twice (uncoalesced copy); r2 needs base_len scheduling: other uncoalesced copies (const double, named double length with float product, double direction length)'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+L = "\tfloat length = direction.Length();\n"
+
+FORMS = {
+    'const_d': [(OLD, L + "\tpoint.X = length * t;\n\tconst double l = length;\n\trate.X = l;\n")],
+    'd_then_f': [(OLD, "\tdouble l = direction.Length();\n\tfloat length = (float)l;\n\tpoint.X = length * t;\n\trate.X = (float)l;\n")],
+    'd_len_p_f': [(OLD, "\tdouble length = direction.Length();\n\tpoint.X = (float)length * t;\n\trate.X = length;\n")],
+    'd_len_t': [(OLD, "\tdouble length = direction.Length();\n\tpoint.X = length * (double)t;\n\trate.X = length;\n")],
+    'f_copy_float': [(OLD, L + "\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n")],
+    'cp_rate_from_pointcalc': [(OLD, L + "\tdouble l = length;\n\tpoint.X = l * t;\n\trate.X = l;\n")],
+    'cp_both_d': [(OLD, L + "\tdouble l = length;\n\tdouble m = length;\n\tpoint.X = l * t;\n\trate.X = m;\n")],
+}
+HYPOTHESIS = 'f_copy_float (r1 exact): r2 push &position / lea ret scheduled before Rotate_Vector: facing / position declaration placement (night lever 3) and an RObj local'
+FILE = 'app/client/eff_seek.cpp'
+SYMBOL = 'SpiralSeekEffectClass::Unknown_1C'
+ADDRESS = 0x6F0D40
+
+OLD = "\trate.X = direction.Length();\n\tpoint.X = rate.X * t;\n"
+CP = "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\tfloat l = length;\n\trate.X = l;\n"
+PR = "\tVector3 point;\n\tVector3 rate;\n"
+TAIL = ("\tMatrix3D tm = Unknown_82ECB0(direction, SourcePosition);\n\tVector3 position = tm * point;\n\tVector3 facing;\n"
+        "\tMatrix3D::Rotate_Vector(tm, rate, &facing);\n\tRObj->Set_Transform(Unknown_82ECB0(facing, position));\n")
+
+def f(*h):
+    return [(OLD, CP)] + list(h)
+
+FORMS = {
+    'facing_top': f((PR, PR + "\tVector3 facing;\n"), (TAIL, TAIL.replace("\tVector3 facing;\n", ""))),
+    'facing_first': f((PR, "\tVector3 facing;\n" + PR), (TAIL, TAIL.replace("\tVector3 facing;\n", ""))),
+    'facing_before_tm': f((TAIL, "\tVector3 facing;\n" + TAIL.replace("\tVector3 facing;\n", ""))),
+    'position_top': f((PR, PR + "\tVector3 position;\n"), (TAIL, TAIL.replace("\tVector3 position = tm * point;\n", "\tposition = tm * point;\n"))),
+    'robj_local': f((TAIL, TAIL.replace("\tRObj->Set_Transform(", "\tRenderObjClass *robj = RObj;\n\trobj->Set_Transform("))),
+    'facing_pos_top': f((PR, PR + "\tVector3 facing;\n\tVector3 position;\n"), (TAIL, TAIL.replace("\tVector3 facing;\n", "").replace("\tVector3 position = tm * point;\n", "\tposition = tm * point;\n"))),
+    'l_before_point': [(OLD, "\tfloat length = direction.Length();\n\tfloat l = length;\n\tpoint.X = length * t;\n\trate.X = l;\n")],
+    'l_block_end': [(OLD, "\tfloat length = direction.Length();\n\tpoint.X = length * t;\n\t{ float l = length; rate.X = l; }\n")],
+}
