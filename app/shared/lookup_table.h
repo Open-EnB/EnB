@@ -52,9 +52,11 @@ public:
 	std::vector<float> Values;																	// +0x08  // NAME 2: the ini key
 };
 
-// One index=value entry of a sampled table
+// One index=value entry of a sampled table. The empty default constructor makes it a non-POD: std::sort's
+// _Median (0x4EFCD0) returns it through memory (lea ecx, slot; one copy), not in edx:eax
 struct LookupSampleStruct  // NAME 2: what it holds (8 bytes)
 {
+	LookupSampleStruct() {}
 	float Index;																						// +0x00  // NAME 2: what it holds
 	float Value;																						// +0x04  // NAME 2: what it holds
 };
