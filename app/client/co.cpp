@@ -1781,8 +1781,8 @@ void ClientObjectClass::Unknown_6FD2C0()
 	Unknown_6FDBD0();
 	Unknown_6FE1E0();
 }
-// NOT EXACT: inline budget (the client calls the array Cast 0x709A40 out of line for DamageSpot and DamageLine and inlines it for DamageBlotch; ours inlines all three; 4 forms, attempts.py show 0x6FD310)
-// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each)
+static inline void Unknown_Damage_Pool(ClientObjectClass *o, const char *field, DeltaArrayClass<ProjectedDecalClass> *&array, bool *changed, int count) { AuxDataName name(field); DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)o->AuxData, name); if (t && t->Unknown70 <= 1) t = NULL; array = t; if (t) { for (int i = 0; i < count; i++) changed[i] = t->Children[i]->Unknown70 > 1; } else { memset(changed, 0, count); } }	// NAME 1: neutral (D10): one damage pool of 0x6FD310, its find and the changed marks (the client calls the array Cast 0x709A40 out of line for DamageSpot and DamageLine, the pools through this, and inlines it for DamageBlotch, written out)
+// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot)  // NOT EXACT: register (48 rows, the three finds: after a failed Cast the client jumps from the assert straight to its NULL exit and holds the 1 in ebx (mov ebx, 1 at the Type <= 1 test); a find returning NULL after its assert gives both (27 rows) but loses the out-of-line finds 0x514B60 / 0x514BD0 / 0x7079B0 and others; attempts.py show 0x6FD310)
 void ClientObjectClass::Unknown_6FD310()
 {
 	if (!Unknown_6F5850()) {
@@ -1798,28 +1798,28 @@ void ClientObjectClass::Unknown_6FD310()
 	bool line_changed[10];
 	bool blotch_changed[5];
 	DeltaArrayClass<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];
-	{
-		AuxDataName name("DamageSpot");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
-		if (t && t->Unknown70 <= 1) t = NULL;
-		arrays[0] = t;
-		if (t) {
-			for (int i = 0; i < 15; i++) spot_changed[i] = t->Children[i]->Unknown70 > 1;
-		} else {
-			memset(spot_changed, 0, sizeof(spot_changed));
-		}
-	}
-	{
-		AuxDataName name("DamageLine");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
-		if (t && t->Unknown70 <= 1) t = NULL;
-		arrays[1] = t;
-		if (t) {
-			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Unknown70 > 1;
-		} else {
-			memset(line_changed, 0, sizeof(line_changed));
-		}
-	}
+	Unknown_Damage_Pool(this, "DamageSpot", arrays[0], spot_changed, 15);
+	Unknown_Damage_Pool(this, "DamageLine", arrays[1], line_changed, 10);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	{
 		AuxDataName name("DamageBlotch");
 		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
@@ -1852,15 +1852,15 @@ void ClientObjectClass::Unknown_6FD310()
 				for (int slot = 0; slot < size; slot++) {
 					if (pool_changed[slot]) {
 						const ProjectedDecalClass &decal = Unknown_Get_Item(array, slot)->Value;
-						if (decal.ProjDecalAssetID < 0) {
-							Clear_Decal_Slot(pool, slot);
-						} else {
+						if (decal.ProjDecalAssetID >= 0) {
 							Generator_PoolID = pool;
 							Generator_SlotID = slot;
 							DecalGeneratorClass *generator = Lock_Decal_Generator();
 							proj_decal_manager->Unknown_7633E0(generator, decal, RenderObject);
 							RenderObject->Create_Decal(generator);
 							Unlock_Decal_Generator(generator);
+						} else {
+							Clear_Decal_Slot(pool, slot);
 						}
 						pool_changed[slot] = false;
 					}
