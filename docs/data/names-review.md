@@ -10,7 +10,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4976 |
+| 2 | describes what the code does | 4978 |
 | 1 | neutral placeholder | 24400 |
 
 ## For review (score 3 and below)
@@ -28662,6 +28662,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Add_Std_String` | `app/shared/kv_string_encoder.h:27` | what it does |
 | 2 | `Add_Tick_Seconds` | `app/shared/kv_time_adds.cpp:14` | what it does |
 | 2 | `Add_Tenths_Seconds` | `app/shared/kv_time_adds.cpp:20` | what it does |
+| 2 | `Copy_Field` | `app/shared/kv_tripl.cpp:47` | describes what it does (not in the client: a one-line layer, D272) |
 | 2 | `Copy_Member` | `app/shared/kv_tripl.h:43` | describes what it does |
 | 2 | `Key` | `app/shared/kv_tripl.h:45` | describes what it does |
 | 2 | `Value` | `app/shared/kv_tripl.h:46` | describes what it does (KVPairClass's analogue) |
@@ -29141,6 +29142,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Clone` | `app/shared/string_value.h:22` | describes what it does |
 | 2 | `Find_Mark` | `app/shared/symbol_substitution.cpp:91` | describes what it does (not in the client: inlined into both searches) |
+| 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
 | 2 | `Add_Symbol` | `app/shared/symbol_substitution.h:30` | describes what it does |
 | 2 | `std:` | `app/shared/symbol_substitution.h:31` | describes what it does |
 | 2 | `Clear` | `app/shared/symbol_substitution.h:32` | describes what it does |

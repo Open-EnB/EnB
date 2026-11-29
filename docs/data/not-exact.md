@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-341 entries in 184 files.
+338 entries in 182 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -301,7 +301,6 @@ edit the comments in the code, not this file.
 | `app/shared/ini_manager.cpp:49` | `INIManager::Get_INI` | marker | NOT EXACT: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy... |
 | `app/shared/kv_acc_array.h:54` | `Set` | marker | NOT EXACT: literal (the client compares the result of find with std::string::npos loaded from memory, ours folds it to -1; float: 0x4C34D0) |
 | `app/shared/kv_list.cpp:10` | `KVListClass::~KVListClass` | marker | NOT EXACT: inline budget, the hashtable destructor's clear() inlines _M_delete_node (the client calls 0x4B7B60) |
-| `app/shared/kv_tripl.cpp:56` | `KVTripleListClass::KVTripleListClass` | marker | NOT EXACT: inline budget, the client inlines the triple's copy constructor here (Copy_Member out of line); ours calls 0x4B85F0 |
 | `app/shared/land.cpp:429` | `LandClass::Limit_Levels` | marker | NOT EXACT: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the queue's first iterator constructor called and... |
 | `app/shared/land.cpp:518` | `LandClass::Update_Patches` | marker | NOT EXACT: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C0) |
 | `app/shared/land.cpp:639` | `LandClass::Set_Color` | mention | NOT EXACT, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its trees: Create_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0x47A2F0 (= VIDTEST 0x416170) fill the patch records that Render draws (both functional; drawcheck frame 900 the original's draws). The zone loader (mainview 0x5137F0) reads land_%04d.dcb with Load_Decorations 0x4795D0 and builds fr... |
@@ -326,8 +325,6 @@ edit the comments in the code, not this file.
 | `app/shared/spln_db.cpp:1732` | `SplineDatabaseClass::Save_Entry_Data` | marker | NOT EXACT: shape / inline budget (the client inlines Save_Curve's switch) |
 | `app/shared/spln_db.cpp:1916` | `SplineDatabaseClass::Load_Entry` | marker | NOT EXACT: shape (the switch's layout; the TYPE_BLEND strings) |
 | `app/shared/stars.cpp:288` | `StarFieldClass::Get_Cost` | mention | NOT EXACT: Load only (the other functions are exact). Load (0.70): the asserts on the client's lines, the frames store as one ternary and powf (r stored before pow) match; left: the Hemisphere branch loads z (sample[1]) last where the client loads it first, the fifth Create_NEW temporary zeroed after its release, frame 0x4C vs 0x50; parked (attempts.csv). Init is exact as bool-flag do / while loop... |
-| `app/shared/symbol_substitution.cpp:99` | `Substitute_Symbols` | marker | NOT EXACT: inline budget, the client calls string::erase(iterator) 0x4E2A00 out of line in the last loop |
-| `app/shared/symbol_substitution.cpp:156` | `Escape_Symbols` | mention | NOT EXACT: Substitute_Symbols, the client calls string::erase(iterator) 0x4E2A00 out of line in the unescape loop (inline budget). |
 | `app/shared/time_string_format.cpp:36` | `TimeStringFormatClass::Add_Unit` | marker | NOT EXACT: inline-budget: Result's two appends inline here, the client calls append(ptr, n) and append(str, 0, npos) @0x4FEDB0 |
 | `app/shared/unique_design_id_lookup.cpp:92` | `UniqueDesignIDLookupClass::Add_Identifier` | marker | NOT EXACT: inline budget (residue 42; the early return gives the client's frame 0xC0), the client calls the pair constructor 0x5024A0 out of line in Map[identifier] |
 | `app/shared/unique_design_id_lookup.cpp:123` | `UniqueDesignIDLookupClass::Add_Identifier` | mention | NOT EXACT: Add_Identifier 0x500760 (inline budget). |
