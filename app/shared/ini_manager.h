@@ -26,7 +26,7 @@ class INIManager : public DefinitionManagerClass<INIClass>  // NAME 5: thunk ord
 {
 public:
 	INIManager();															// 0x4EA080, in ini_manager.cpp: Get_INI calls it
-	// NOT EXACT: register-only (explain.py), eax / ecx / edx rotated in the inlined Free_Unused (0x4EA2B0)
+	// 0x4EA2B0 (exact once Free_Unused reads the count through a drc local, as Remove and Release do)
 	virtual ~INIManager()
 	{
 		Free_Unused();
