@@ -1,0 +1,33 @@
+HYPOTHESIS = "0x62D730 round 4 (night 2026-11-28 lever 2 block-scoped self, the 0x60D8D0 block-scoped no-dtor local swapping a callee-saved pair, the 0x510D40 named local reassigned per use, the day's 'local holding a call's argument at its first site'): the client keeps this in ebp and skill_render in a stack slot (ours the other way), edi only around the abilities copy"
+FILE = 'app/client/ui_skills.cpp'
+SYMBOL = 'UISkillsClass::Unknown_62D730'
+ADDRESS = 0x62D730
+
+IF1 = '\t\tif (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {\n'
+MSG = '\t\t\tClient->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);\n'
+SEND = '\t\t\t((ClientClass *)Client)->Send_Packet(&SkillAbilityPacketClass(((ClientClass *)Client)->AvatarID, 0, ability));\n'
+ABIL = '\tint ability = skill_render->Unknown34;\n\tif (ability != -1) {\n'
+RENDER = '\tSkillRenderClass *skill_render = Unknown_6A7380(gadget);\n'
+PEEK = '\tSkillDataClass *data = skill_render->Peek_Skill_Data();\n'
+ENDF = '\t\t\t((ClientClass *)Client)->Send_Packet(&SkillAbilityPacketClass(((ClientClass *)Client)->AvatarID, 0, ability));\n\t\t}\n\t}\n}\n'
+
+FORMS = {
+	# lever 2: a block-scoped self for the Client reads (declared on the if line)
+	'self': [(ABIL, '\tint ability = skill_render->Unknown34;\n\tif (ability != -1) { UISkillsClass *self = this;\n'),
+	         (IF1, IF1.replace('Client->', 'self->Client->')),
+	         (MSG, MSG.replace('Client->', 'self->Client->')),
+	         (SEND, SEND.replace('Client)', 'self->Client)'))],
+	'selfmsg': [(MSG, '\t\t\tUISkillsClass *self = this; ' + MSG.replace('Client->', 'self->Client->')[3:])],
+	'selfsend': [(SEND, '\t\t\tUISkillsClass *self = this; ' + SEND.replace('Client)', 'self->Client)')[3:])],
+	# the ability read in a block (0x60D8D0)
+	'abilblock': [(ABIL, '\t{ int ability = skill_render->Unknown34;\n\tif (ability != -1) {\n'),
+	              (ENDF, ENDF[:-2] + '}}\n')],
+	'renderref': [(ABIL, '\tint ability = ((SkillRenderClass *const &)skill_render)->Unknown34;\n\tif (ability != -1) {\n')],
+	# a client pointer local per use (0x510D40)
+	'clientlocal': [(MSG, '\t\t\tClientClass *client = (ClientClass *)Client; client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);\n'),
+	                (SEND, '\t\t\tClientClass *client = (ClientClass *)Client; client->Send_Packet(&SkillAbilityPacketClass(client->AvatarID, 0, ability));\n')],
+	'sendlocal': [(SEND, '\t\t\tClientClass *client = (ClientClass *)Client; client->Send_Packet(&SkillAbilityPacketClass(client->AvatarID, 0, ability));\n')],
+	# skill_render's first use through a block-scoped copy
+	'peekblock': [(PEEK, '\tSkillDataClass *data; { SkillRenderClass *r = skill_render; data = r->Peek_Skill_Data(); }\n')],
+	'gadgetarg': [(RENDER, '\tSlotDataGadget *g = gadget; SkillRenderClass *skill_render = Unknown_6A7380(g);\n')],
+}

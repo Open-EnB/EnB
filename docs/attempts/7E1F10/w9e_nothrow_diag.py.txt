@@ -1,0 +1,11 @@
+HYPOTHESIS = "0x7E1F10 diagnostic (not a source form): does the client's EH frame (member unwind states 1, 0) come from a comutil.h whose _bstr_t members lack throw()? Empty throw() specifications stripped by a macro only while comutil.h / comdef.h compile; /GX kept"
+FILE = 'app/client/unknown_7e1e40.cpp'
+SYMBOL = 'Sub14CUnknown18Class::~Sub14CUnknown18Class'
+ADDRESS = 0x7E1F10
+
+INC = '#include "unknown_7e1e40.h"\n'
+
+FORMS = {
+	'nothrow_comutil': [(INC, '#include <windows.h>\n#include <ole2.h>\n#define throw()\n#include <comutil.h>\n#undef throw\n' + INC)],
+	'nothrow_comdef': [(INC, '#include <windows.h>\n#include <ole2.h>\n#define throw()\n#include <comdef.h>\n#undef throw\n' + INC)],
+}
