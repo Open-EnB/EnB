@@ -829,7 +829,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B130()
 	Unknown_61F180();
 }
 
-// NOT EXACT: register (residue 6: Page's load (0x61D1C0 inlined) is scheduled into the u / v arithmetic, the client loads it after v's store; Control_Bone's this loaded before the matrix store)
+// the pull's offset through Matrix3D's Set_X / Set_Y_Translation (the setters sink the stores below Control_Bone's pushes, as the client)
 // @0x61B170
 void StarbaseShipCustomizeInterface::Unknown_61B170()
 {
@@ -855,8 +855,8 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		int bone = model->Get_Sub_Object_Bone_Index(Unknown300->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = Unknown300->Pull->Get_Transform();
-		tm[0][3] = x - box.Center.X;
-		tm[1][3] = y - box.Center.Y;
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
 		Vector2 uv;
 		uv = Vector2((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X), (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
