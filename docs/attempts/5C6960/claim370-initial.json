@@ -1,0 +1,40 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x5C6960",
+  "source_provenance": {
+    "run": "terra_predicate_initial",
+    "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+    "inputs": [
+      {
+        "unit": "app/client/ui_missn.cpp",
+        "base_sha256": "0d1feaa91df50c78020eed8cea9c78c381639b71592476504a34815cd1f6d2a7",
+        "input_sha256": "88fd400b99eeb3b7c6917a2916695cea4639ae0438d2fec0bf1af9115a7911b5",
+        "edits": [
+          {
+            "start": 19174,
+            "end": 19174,
+            "text": "// 0x5C6960\nbool MissionInterface::Unknown_5C6960()\n{\n\tDeltaMission *mission = CurrentMissions[CurrentMission];\n\tif (!mission) return false;\n\tif (mission->IsComplete.Value) return true;\n\tif (mission->IsFailed.Value) return true;\n\tif (mission->IsExpired.Value) return true;\n\treturn mission->IsForfeitable.Value != false;\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/ui_missn.h",
+        "base_sha256": "0c6f2b435d6b5ad8d8d0507436ad3213a87b06554c931a5fc770e40a9c09ff1e",
+        "input_sha256": "f8617a00ea86cf8716dbc6066dea857dddca894f48a686ac8a263adfab895996",
+        "edits": [
+          {
+            "start": 3699,
+            "end": 3700,
+            "text": "\tvoid Unknown_5C68C0(bool arg); bool Unknown_5C6960(); // NAME 1: neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "new compiled form; different final normalization, no gain",
+  "exploratory_delta": {
+    "gained": [],
+    "lost": []
+  }
+}

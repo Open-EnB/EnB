@@ -1,0 +1,45 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x5C68C0",
+  "source_provenance": {
+    "run": "terra_enable_2",
+    "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+    "inputs": [
+      {
+        "unit": "app/client/ui_missn.cpp",
+        "base_sha256": "0d1feaa91df50c78020eed8cea9c78c381639b71592476504a34815cd1f6d2a7",
+        "input_sha256": "3ac353e63975bbd00c7b4abf2996562d6fa8daab7fe91960cf4a4c21425bac61",
+        "edits": [
+          {
+            "start": 19174,
+            "end": 19174,
+            "text": "// 0x5C68C0\nvoid MissionInterface::Unknown_5C68C0(bool arg)\n{\n\tif (UnknownD8[4]->Is_Enabled() != arg) {\n\t\tFontSys *font = Unknown_BE67C4->Get_Style(\"Forfeit_TSI22A\", DescriptionPanel);\n\t\tif (arg) {\n\t\t\tUnknownD8[4]->Enable(true);\n\t\t\tif (font) font->Set_Hidden(false);\n\t\t} else {\n\t\t\tUnknownD8[4]->Enable(false);\n\t\t\tif (font) font->Set_Hidden(true);\n\t\t}\n\t}\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/ui_missn.h",
+        "base_sha256": "0c6f2b435d6b5ad8d8d0507436ad3213a87b06554c931a5fc770e40a9c09ff1e",
+        "input_sha256": "f8617a00ea86cf8716dbc6066dea857dddca894f48a686ac8a263adfab895996",
+        "edits": [
+          {
+            "start": 3699,
+            "end": 3700,
+            "text": "\tvoid Unknown_5C68C0(bool arg); bool Unknown_5C6960(); // NAME 1: neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "one new compiled helper form; matched",
+  "exploratory_delta": {
+    "gained": [
+      [
+        "app/client/ui_missn.cpp",
+        "0x5C68C0"
+      ]
+    ],
+    "lost": []
+  }
+}
