@@ -1,0 +1,17 @@
+{
+  "exact_canonical_callee": {
+    "object": "ui_mesh.obj",
+    "symbol": "?Unknown_5B8850@UIMeshClass@@QAEXPBDH@Z",
+    "name": "UIMeshClass::Unknown_5B8850",
+    "length": 529,
+    "fixed": 457,
+    "addresses": [
+      "0x5B8850"
+    ],
+    "status": "exact"
+  },
+  "matches_sha256": "ef1231fd551e231d2c21365f0ff93a9ef55ffc3cac69639c49a9d6d36a9395c3",
+  "retail_call_thunk": "0x40ACBD",
+  "resolved_target": "0x5B8850",
+  "basis": "Exact existing named callee in canonical full-library context; actual retail incremental thunk followed. Each wrapper relocation name/addend and call destination independently checked by body audit."
+}

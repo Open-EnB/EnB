@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4980 |
-| 1 | neutral placeholder | 24411 |
+| 1 | neutral placeholder | 24415 |
 
 ## For review (score 3 and below)
 
@@ -17141,6 +17141,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown178` | `app/client/ui_ship_cust.cpp:2149` | untagged neutral name (D10) |
 | 1 | `Unknown17C` | `app/client/ui_ship_cust.cpp:2150` | untagged neutral name (D10) |
 | 1 | `Unknown180` | `app/client/ui_ship_cust.cpp:2151` | untagged neutral name (D10) |
+| 1 | `Unknown_61E860` | `app/client/ui_ship_cust.cpp:2181` | untagged neutral name (D10) |
+| 1 | `Unknown_61E880` | `app/client/ui_ship_cust.cpp:2186` | untagged neutral name (D10) |
 | 1 | `ui_ship_cust.h` | `app/client/ui_ship_cust.h:3` | provisional header name for ui_ship_cust.cpp |
 | 1 | `UnknownTextGadgetClass` | `app/client/ui_ship_cust.h:20` | untagged neutral name (D10) |
 | 1 | `SClientUnknown1334Class` | `app/client/ui_ship_cust.h:24` | untagged neutral name (D10) |
@@ -17203,6 +17205,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `desc, cost, a, b, c, d` | `app/client/ui_ship_cust.h:87` | the packet's fields |
 | 1 | `Unknown_61F250` | `app/client/ui_ship_cust.h:87` | untagged neutral name (D10) |
 | 1 | `Unknown_61E730` | `app/client/ui_ship_cust.h:88` | untagged neutral name (D10) |
+| 1 | `Unknown_61E860` | `app/client/ui_ship_cust.h:89` | neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880 |
+| 1 | `Unknown_61E880` | `app/client/ui_ship_cust.h:89` | untagged neutral name (D10) |
 | 1 | `SBaseView` | `app/client/ui_ship_cust.h:90` | neutral (D10) |
 | 1 | `Unknown234` | `app/client/ui_ship_cust.h:91` | untagged neutral name (D10) |
 | 1 | `Unknown235` | `app/client/ui_ship_cust.h:92` | untagged neutral name (D10) |
