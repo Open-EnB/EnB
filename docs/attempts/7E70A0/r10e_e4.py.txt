@@ -1,0 +1,42 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 4: on all_set (13): the client gives case 2 five scalar slots (its Cos result no longer shares '
+              'the angle temporary; frame 0x68) and loads 1/len first in x.Normalize: case-2-only spellings (sdecl, neg, named '
+              'angle) and x / z forms in the merged tail (night 2026-11-28 lever 4: if (0) taking &x after the switch; z by value)')
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('e3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e3_7e70a0.py'))
+_e = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_e)
+FILE, SYMBOL, ADDRESS = _e.FILE, _e.SYMBOL, _e.ADDRESS
+T = '\t\t\t'
+BASE = _e.F()
+N2 = _e.new('-')
+S2 = (T + 's = WWMath::Sin((0.25f - t) * 6.2831855f);\n', T + 'c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')
+S2F = (T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f);\n', T + 'float c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')
+
+
+def case2(new_n2):
+    h = list(BASE)
+    h[2] = (h[2][0], new_n2)
+    return h
+
+
+def tail(old, new):
+    """apply a text replacement to both new case bodies"""
+    h = list(BASE)
+    h[1] = (h[1][0], h[1][1].replace(old, new))
+    h[2] = (h[2][0], h[2][1].replace(old, new))
+    return h
+
+
+RET_OLD = '\t}\n\treturn(tm);\n}\n\nvoid EmoteDataClass::Unknown_7E7620()'
+FORMS = {
+    'sdecl2': case2(N2.replace(S2F[0], T + 'float s;\n' + T + 's = WWMath::Sin((0.25f - t) * 6.2831855f);\n')
+                     .replace(S2F[1], T + 'float c;\n' + T + 'c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')),
+    'neg2': case2(N2.replace('(0.25f - t)', '-(t - 0.25f)')),
+    'sc_decl2': case2(N2.replace(S2F[0] + S2F[1], T + 'float s, c;\n' + T + 's = WWMath::Sin((0.25f - t) * 6.2831855f);\n'
+                                 + T + 'c = WWMath::Cos((0.25f - t) * 6.2831855f);\n')),
+    'xs_pre2': case2(N2.replace(T + 'float xs = WWMath::Sin(t * -6.2831855f);\n', '')
+                       .replace(S2F[0], T + 'float xs = WWMath::Sin(t * -6.2831855f);\n' + S2F[0])),
+    'zret': BASE + [('\t\t\tVector3::Cross_Product(x, y, &z);\n\t\t\tz.Normalize();\n\t\t\ttm.Set(x, y, z, pos);\n\t\t\tbreak;\n\t\t}\n\t\tcase %d:' % n,
+                     '\t\t\tz = Vector3::Cross_Product(x, y);\n\t\t\tz.Normalize();\n\t\t\ttm.Set(x, y, z, pos);\n\t\t\tbreak;\n\t\t}\n\t\tcase %d:' % n)
+                    for n in (2, 3)],
+    'if0_x': BASE + [(RET_OLD, '\t}\n\treturn(tm);\n\tif (0) Vector3::Cross_Product(x, x, &x);\n}\n\nvoid EmoteDataClass::Unknown_7E7620()')],
+}

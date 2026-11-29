@@ -153,10 +153,12 @@ void EmoteDataClass::Unknown_7E6860()
 
 }
 
-// NOT EXACT: frame (79 masked rows: the client's frame has 4 more bytes of locals and its cases 1 and 2 share the tail from x's Normalize, whose two products load 1/len first; attempts.py show 0x7E70A0)
+// NOT EXACT: frame (13 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize loads 1/len first; attempts.py show 0x7E70A0)
 Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 {
 	Matrix3D tm(true);
+	Vector3 pos, x, y, z;
+
 	switch (Emote) {
 		case 0:
 			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);
@@ -167,12 +169,11 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
 			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
 
-			Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);
+			pos.Set(c * radius, 0.0f, (s + 1.0f) * radius);
 			float xs = WWMath::Sin(t * 6.2831855f);
-			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
+			x.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
 			x.Normalize();
-			Vector3 y(0.0f, 1.0f, 0.0f);
-			Vector3 z;
+			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
 			z.Normalize();
 			tm.Set(x, y, z, pos);
@@ -184,12 +185,11 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
 			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
 
-			Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);
+			pos.Set(c * radius, 0.0f, (s - 1.0f) * radius);
 			float xs = WWMath::Sin(t * -6.2831855f);
-			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
+			x.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
 			x.Normalize();
-			Vector3 y(0.0f, 1.0f, 0.0f);
-			Vector3 z;
+			y.Set(0.0f, 1.0f, 0.0f);
 			Vector3::Cross_Product(x, y, &z);
 			z.Normalize();
 			tm.Set(x, y, z, pos);
@@ -333,6 +333,9 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	0x7E7AD0, deque's _Buyback 0x7E7B10, _Freefront 0x7E7CD0, _Growmap 0x7E7D70 and its iterator's
 **	constructor 0x7E7E00. 0x7E79D0 is inlined by the destructor, 0x7E6860, 0x7E7620 and 0x7E7700;
 **	0x7E7620 has no caller (0x7E6860 inlines it).
+**	0x7E70A0: case 1 jumps into case 2 at x's Normalize (0x7E7269 jmp 0x7E731E), so the two cases' tails are
+**	one code: VC6 merges tails on symbols (two byte-identical tails on block-scoped vectors stay apart), so
+**	pos / x / y / z are one set of function-scope vectors, set per case.
 **
 **	The asserts' text names co.h's positional state: 'Peek_Client_Object()->PositionalState' and
 **	'Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'

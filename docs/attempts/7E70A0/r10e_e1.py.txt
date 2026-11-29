@@ -1,0 +1,71 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 1: the client tail-merges case 1 into case 2 from x.Normalize (jmp 0x7E731E); our two tails are '
+              'byte-identical (same slots) yet not merged, so VC6 merges on symbols: x / y / z / pos are one set of variables '
+              'declared outside the cases (function or switch scope)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+
+T = '\t\t\t'
+POS1 = T + 'Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);\n'
+POS2 = T + 'Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);\n'
+X1 = T + 'Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);\n'
+X2 = T + 'Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n'
+Y = T + 'Vector3 y(0.0f, 1.0f, 0.0f);\n'
+Z = T + 'Vector3 z;\n'
+TOP = '\tMatrix3D tm(true);\n'
+SW = '\tswitch (Emote) {\n'
+
+
+def form(names, style='set', top_before=False, scope='func'):
+    """names: which of pos / x / y / z leave the cases; style: set / asg."""
+    def p(v, args):
+        if style == 'set':
+            return T + '%s.Set(%s);\n' % (v, args)
+        return T + '%s = Vector3(%s);\n' % (v, args)
+    h = []
+    decl = '\tVector3 ' + ', '.join(n for n in ('pos', 'x', 'y', 'z') if n in names) + ';\n'
+    if scope == 'func':
+        h.append((TOP + SW, ((decl + TOP) if top_before else (TOP + decl)) + SW))
+    else:
+        h.append((TOP + SW, TOP + SW + decl.replace('\tVector3', '\t\tVector3')))
+    for pos_old, x_old, pargs, xargs in ((POS1, X1, 'c * radius, 0.0f, (s + 1.0f) * radius', 'WWMath::Cos(t * 6.2831855f), 0.0f, xs'),
+                                         (POS2, X2, 'c * radius, 0.0f, (s - 1.0f) * radius', 'WWMath::Cos(t * -6.2831855f), 0.0f, xs')):
+        new_pos = p('pos', pargs) if 'pos' in names else pos_old
+        new_x = p('x', xargs) if 'x' in names else x_old
+        new_y = p('y', '0.0f, 1.0f, 0.0f') if 'y' in names else Y
+        new_z = '' if 'z' in names else Z
+        h.append((pos_old, new_pos))
+        h.append((x_old, new_x))
+        h.append((Y + Z, new_y + new_z))
+    return h
+
+
+# The anchors POS1 / X1 / (Y + Z) occur once per case; trybatch wants unique anchors, so number the hunks per case
+# by extending each anchor with its case's distinct neighbour.
+def uniq(h):
+    out = [h[0]]
+    rest = h[1:]
+    # case 1 hunks: pos1, x1, yz1; case 2 hunks: pos2, x2, yz2
+    (p1, x1, yz1, p2, x2, yz2) = rest
+    out.append(p1)
+    out.append((x1[0] + T + 'x.Normalize();\n' + Y + Z, x1[1] + T + 'x.Normalize();\n' + yz1[1]))
+    out.append(p2)
+    out.append((x2[0] + T + 'x.Normalize();\n' + Y + Z, x2[1] + T + 'x.Normalize();\n' + yz2[1]))
+    return out
+
+
+def F(*a, **k):
+    return uniq(form(*a, **k))
+
+
+FORMS = {
+    'all_set': F(('pos', 'x', 'y', 'z')),
+    'all_asg': F(('pos', 'x', 'y', 'z'), 'asg'),
+    'all_set_top': F(('pos', 'x', 'y', 'z'), top_before=True),
+    'all_set_sw': F(('pos', 'x', 'y', 'z'), scope='switch'),
+    'xyz_set': F(('x', 'y', 'z')),
+    'xyz_asg': F(('x', 'y', 'z'), 'asg'),
+    'xz_set': F(('x', 'z')),
+    'z_only': F(('z',)),
+    'xz_asg_top': F(('x', 'z'), 'asg', top_before=True),
+}

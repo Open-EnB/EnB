@@ -1,0 +1,77 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 3: on all_set (13: frame 0x64 vs 0x68, the client packs case 2 into 5 scalar slots): '
+              'with the vectors at function scope the scalar slots repack; scalars at function scope, a named angle, Sin / Cos '
+              'inside pos (the day lever: block-scoped no-dtor locals share slots only when all are block-scoped)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+
+T = '\t\t\t'
+OLD_TOP = '\tMatrix3D tm(true);\n\tswitch (Emote) {\n'
+
+
+def old(sign):
+    a = '(t - 0.25f)' if sign == '+' else '(0.25f - t)'
+    k = '6.2831855f' if sign == '+' else '-6.2831855f'
+    return (T + 'float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;\n'
+            + T + 'float s = WWMath::Sin(%s * 6.2831855f);\n' % a
+            + T + 'float c = WWMath::Cos(%s * 6.2831855f);\n' % a
+            + '\n'
+            + T + 'Vector3 pos(c * radius, 0.0f, (s %s 1.0f) * radius);\n' % sign
+            + T + 'float xs = WWMath::Sin(t * %s);\n' % k
+            + T + 'Vector3 x(WWMath::Cos(t * %s), 0.0f, xs);\n' % k
+            + T + 'x.Normalize();\n'
+            + T + 'Vector3 y(0.0f, 1.0f, 0.0f);\n'
+            + T + 'Vector3 z;\n')
+
+
+def new(sign, fs=(), sc='plain'):
+    a = '(t - 0.25f)' if sign == '+' else '(0.25f - t)'
+    k = '6.2831855f' if sign == '+' else '-6.2831855f'
+    d = lambda n: '' if n in fs else 'float '
+    out = T + d('radius') + 'radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;\n'
+    if sc == 'plain':
+        out += T + d('s') + 's = WWMath::Sin(%s * 6.2831855f);\n' % a
+        out += T + d('c') + 'c = WWMath::Cos(%s * 6.2831855f);\n' % a
+        out += '\n' + T + 'pos.Set(c * radius, 0.0f, (s %s 1.0f) * radius);\n' % sign
+    elif sc == 'angle':
+        out += T + d('angle') + 'angle = %s * 6.2831855f;\n' % a
+        out += T + d('s') + 's = WWMath::Sin(angle);\n'
+        out += T + d('c') + 'c = WWMath::Cos(angle);\n'
+        out += T + 'pos.Set(c * radius, 0.0f, (s %s 1.0f) * radius);\n' % sign
+    elif sc == 'inpos':
+        out += T + 'pos.Set(WWMath::Cos(%s * 6.2831855f) * radius, 0.0f, (WWMath::Sin(%s * 6.2831855f) %s 1.0f) * radius);\n' % (a, a, sign)
+        out += '\n'
+    elif sc == 'cs':
+        out += T + d('c') + 'c = WWMath::Cos(%s * 6.2831855f);\n' % a
+        out += T + d('s') + 's = WWMath::Sin(%s * 6.2831855f);\n' % a
+        out += '\n' + T + 'pos.Set(c * radius, 0.0f, (s %s 1.0f) * radius);\n' % sign
+    out += T + d('xs') + 'xs = WWMath::Sin(t * %s);\n' % k
+    out += T + 'x.Set(WWMath::Cos(t * %s), 0.0f, xs);\n' % k
+    out += T + 'x.Normalize();\n'
+    out += T + 'y.Set(0.0f, 1.0f, 0.0f);\n'
+    return out
+
+
+def F(fs=(), sc='plain', only2=False):
+    decl = '\tVector3 pos, x, y, z;\n'
+    if fs:
+        decl += '\tfloat ' + ', '.join(fs) + ';\n'
+    h = [(OLD_TOP, '\tMatrix3D tm(true);\n' + decl + '\tswitch (Emote) {\n')]
+    h.append((old('+'), new('+', fs, 'plain' if only2 else sc)))
+    h.append((old('-'), new('-', fs, sc)))
+    return h
+
+
+FORMS = {
+    'all_set': F(),
+    'fs_radius': F(('radius',)),
+    'fs_sc': F(('s', 'c')),
+    'fs_xs': F(('xs',)),
+    'fs_all': F(('radius', 's', 'c', 'xs')),
+    'angle': F(sc='angle'),
+    'angle_only2': F(sc='angle', only2=True),
+    'inpos': F(sc='inpos'),
+    'inpos_only2': F(sc='inpos', only2=True),
+    'cs': F(sc='cs'),
+    'cs_only2': F(sc='cs', only2=True),
+}
