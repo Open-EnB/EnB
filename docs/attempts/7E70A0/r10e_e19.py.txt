@@ -1,0 +1,57 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 19: on XZ (residue 0, frame 0x64 vs 0x68): the client colours the angle before the Sin '
+              'parameter (case 1: angle -8, $T -0xc; ours the reverse) as if the angle were an early-created symbol: a file-static '
+              'sine / cosine helper whose angle parameter feeds both calls (pointer / reference outputs; for the first pair or both pairs)')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+XZ = '\tVector3 pos, x, y, z;\n\tx.X = 0.0f;\n\tx.Z = 0.0f;\n'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+BLANK = 'LoopRadiusScale = 2.0f;\t// NAME 1'
+END = '*/\n'
+assert SRC.endswith(END)
+PROTO_P = 'static void Sin_Cos(float angle, float *s, float *c);'
+PROTO_R = 'static void Sin_Cos(float angle, float &s, float &c);'
+DEF_P = '\nstatic void Sin_Cos(float angle, float *s, float *c)\n{\n\t*s = WWMath::Sin(angle);\n\t*c = WWMath::Cos(angle);\n}\n'
+DEF_R = '\nstatic void Sin_Cos(float angle, float &s, float &c)\n{\n\ts = WWMath::Sin(angle);\n\tc = WWMath::Cos(angle);\n}\n'
+DEF_RET = ('\nstatic float Sin_Cos(float angle, float &c)\n{\n\tc = WWMath::Cos(angle);\n\treturn WWMath::Sin(angle);\n}\n')
+TAIL_OLD = SRC[SRC.rindex('**\tpostate.h'):]
+
+
+def first_pair(sign, kind):
+    a = '(t - 0.25f)' if sign == '+' else '(0.25f - t)'
+    old = (T + 'float s = WWMath::Sin(%s * 6.2831855f);\n' % a + T + 'float c = WWMath::Cos(%s * 6.2831855f);\n' % a)
+    if kind == 'p':
+        new = T + 'float s, c;\n' + T + 'Sin_Cos(%s * 6.2831855f, &s, &c);\n' % a
+    else:
+        new = T + 'float s, c;\n' + T + 'Sin_Cos(%s * 6.2831855f, s, c);\n' % a
+    return old, new
+
+
+def second_pair(sign, kind):
+    k = '6.2831855f' if sign == '+' else '-6.2831855f'
+    old = T + 'float xs = WWMath::Sin(t * %s);\n' % k + T + 'x.Set(WWMath::Cos(t * %s), 0.0f, xs);\n' % k
+    if kind == 'p':
+        new = T + 'float xs, xc;\n' + T + 'Sin_Cos(t * %s, &xs, &xc);\n' % k + T + 'x.Set(xc, 0.0f, xs);\n'
+    else:
+        new = T + 'float xs, xc;\n' + T + 'Sin_Cos(t * %s, xs, xc);\n' % k + T + 'x.Set(xc, 0.0f, xs);\n'
+    return old, new
+
+
+def F(kind, pairs):
+    proto = PROTO_P if kind == 'p' else PROTO_R
+    defn = DEF_P if kind == 'p' else DEF_R
+    h = [(D, XZ), (BLANK, BLANK.replace('\t// NAME 1', ' ' + proto + '\t// NAME 1')), (TAIL_OLD, TAIL_OLD + defn)]
+    for sign in ('+', '-'):
+        if 1 in pairs:
+            h.append(first_pair(sign, kind))
+        if 2 in pairs:
+            h.append(second_pair(sign, kind))
+    return h
+
+
+FORMS = {
+    'p1': F('p', (1,)), 'p12': F('p', (1, 2)), 'p2': F('p', (2,)),
+    'r1': F('r', (1,)), 'r12': F('r', (1, 2)),
+}
