@@ -36,7 +36,7 @@ static const float NAV_LINE_Z = 0.05f;			// 0xB062E8 (read from memory by 0x7B99
 class NavLineClass : public Unknown_466920Class  // NAME 1: neutral (D10): what it draws
 {
 public:
-	NavLineClass(float width, const Vector3 &color, float opacity, int sort) :	// NAME 1 [width, color, opacity, sort]: the base's
+	NavLineClass(int sort, float width, const Vector3 &color, float opacity) :	// NAME 1 [sort, width, color, opacity]: the base's (sort first: 0x7B99C0 loads Sort after Color.X)
 		Unknown_466920Class(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, NAV_LINE_Z), width, color.X, color.Y, color.Z, opacity)
 	{
 		SortLevel = sort;
@@ -58,7 +58,7 @@ void NavListLineDrawClass::Unknown_7B9CD0()
 	Scene = NULL;
 }
 
-// NOT EXACT: (0.98, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); the loop nested in the size test threads begin == 0 to the exit; left: Sort's load (ebx) and the loop test's je
+// NOT EXACT: (0.99, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe)
 // @0x7B99C0
 void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
 {
@@ -73,7 +73,7 @@ void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationL
 			Unknown20 = 0.0f;
 			CurLine = arg ? count : 0;
 			while (count-- > 0) {
-				RefCountPtr<Unknown_466920Class> line = Create_NEW((Unknown_466920Class *)new NavLineClass(Width, Color, Opacity, Sort)); Lines.push_back(line);
+				RefCountPtr<Unknown_466920Class> line = Create_NEW((Unknown_466920Class *)new NavLineClass(Sort, Width, Color, Opacity)); Lines.push_back(line);
 			}
 		}
 	}
