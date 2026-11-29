@@ -1,0 +1,16 @@
+HYPOTHESIS = ('0x6E0350 r18: the class\'s own accessor for the loop bound (0x573E80 lever: Get_Num_Lines, qualified so it '
+              'inlines) loads NumLines before the counter is cleared; r6: a block-scoped self pointer for the corners (lever 2)')
+FILE = 'app/client/linebox.cpp'
+SYMBOL = '?Render@LineBoxClass@@UAEXAAVRenderInfoClass@@@Z'
+ADDRESS = 0x6E0350
+
+LOOP = '\tfor (i = 0; i < NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n'
+
+FORMS = {
+    'acc_q': [(LOOP, '\tfor (i = 0; i < LineBoxClass::Get_Num_Lines(); i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'acc_q_n': [(LOOP, '\tint n = LineBoxClass::Get_Num_Lines(); for (i = 0; i < n; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'acc_q_j': [(LOOP, '\tfor (int j = 0; j < LineBoxClass::Get_Num_Lines(); j++) {\n\t\tLines[j]->Render(rinfo);\n\t}\n')],
+    'this_bound': [(LOOP, '\tfor (i = 0; i < this->NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t}\n')],
+    'self_bound': [(LOOP, '\t{ LineBoxClass *self = this; for (i = 0; i < self->NumLines; i++) {\n\t\tLines[i]->Render(rinfo);\n\t} }\n')],
+    'lines_local': [(LOOP, '\tLine3DClass **lines = Lines; for (i = 0; i < NumLines; i++) {\n\t\tlines[i]->Render(rinfo);\n\t}\n')],
+}
