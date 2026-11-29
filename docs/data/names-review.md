@@ -10,7 +10,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4974 |
+| 2 | describes what the code does | 4973 |
 | 1 | neutral placeholder | 24394 |
 
 ## For review (score 3 and below)
@@ -25274,7 +25274,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `MouseOver` | `app/client/fontstring.h:90` | the ini key |
 | 2 | `MouseClick` | `app/client/fontstring.h:91` | the ini key |
 | 2 | `EffectTriggered` | `app/client/fontstring.h:92` | the ini key |
-| 2 | `Play_Sound_On` | `app/client/fontsys.cpp:359` | inline only: the second Play(Info.SoundOn) site one layer deeper, so its copy's nested expansions are cut in the client's order (D272) |
 | 2 | `Step_Colour` | `app/client/fontsys.cpp:404` | one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code) |
 | 2 | `Pass_Vertex_Color` | `app/client/fontsys.cpp:411` | inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp) |
 | 2 | `Apply_Shader` | `app/client/fontsys.cpp:413` | inline only (Update_Text) |

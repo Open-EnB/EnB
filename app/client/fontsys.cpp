@@ -355,9 +355,9 @@ void FontSys::Unknown_6D5F40(ShaderClass &shader)
 	shader.Set_Depth_Compare(ShaderClass::PASS_ALWAYS);
 }
 
-// 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).
-static inline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(f->Info.SoundOn); }	// NAME 2: inline only: the second Play(Info.SoundOn) site one layer deeper, so its copy's nested expansions are cut in the client's order (D272)
-// NOT EXACT: inline-budget (attempts.csv): masked 69 -> 45 with the second Play behind Play_Sound_On and dead Is_Empty reads (1 at site 1's return, 2 at the end); left: site 2's copy (the client inlines its Get_Length and calls operator=), the frame
+// 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends
+// (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).
+// NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator=
 bool FontSys::Unknown_6D60C0()
 {
 	if (Unknown274[6] == 0) {
@@ -387,10 +387,10 @@ bool FontSys::Unknown_6D60C0()
 		if (Unknown440 == 0 && Unknown300) {
 			Unknown_BE67B4->Play(Info.SoundOn);
 		}
-		Info.Text.Is_Empty(); return false;
+		return false;
 	}
 	if (Unknown440 == 0 && time == 0 && Unknown300) {
-		Play_Sound_On(this);
+		Unknown_BE67B4->Play(Info.SoundOn);
 	}
 	if (Unknown274[6] != 0) {
 		Unknown274[0] = Unknown270;
@@ -398,7 +398,7 @@ bool FontSys::Unknown_6D60C0()
 		Unknown274[3] += frame;
 		Unknown274[1]++;
 	}
-	Info.Text.Is_Empty(); Info.Text.Is_Empty(); return false;
+	return false;
 }
 
 static inline float Step_Colour(float value, float target)	// NAME 2: one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code)
