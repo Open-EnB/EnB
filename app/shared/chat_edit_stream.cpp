@@ -5,11 +5,11 @@
 #include <string.h>
 
 // 0x4C4360
-// NOT EXACT: call form (the client calls 0x4C44A0 through its vtable slot, call [0xAEBAB8]; this compiles to a direct call)
-Unknown_ChatStreamClass::Unknown_ChatStreamClass(const void *data, int size) :
-	Unknown04(NULL),
-	Unknown08(0)
+
+Unknown_ChatStreamClass::Unknown_ChatStreamClass(const void *data, int size)
 {
+	Unknown04 = NULL;
+	Unknown08 = 0;
 	Unknown_4C44E0(data, size);
 }
 

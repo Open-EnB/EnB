@@ -1,0 +1,43 @@
+{
+  "object_sha256": "61c9f0228e119a4925fa5cb3e7242d2fdf5de9a887f7fbf3645db3a83d10e2fc",
+  "source_sha256": "dffda974b0aab0e1bd76ff73b75b1905a67ff031a8f80a74018f21e7e7482ab0",
+  "functions": [
+    {
+      "symbol": "??0Unknown_ChatStreamClass@@QAE@PBXH@Z",
+      "va": "0x4c4360",
+      "length": 76,
+      "relocations": [
+        {
+          "offset": "0xa",
+          "symbol": "??_7Unknown_ChatStreamClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaebaa8",
+          "resolved": "0xaebaa8"
+        },
+        {
+          "offset": "0x16",
+          "symbol": "??_7Unknown_ChatStreamClass@@6B@",
+          "kind": 6,
+          "addend": "0x10",
+          "linked": "0xaebab8",
+          "resolved": "0xaebab8"
+        },
+        {
+          "offset": "0x20",
+          "symbol": "_malloc",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0xa28218",
+          "resolved": "0xa28218"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
