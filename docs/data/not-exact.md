@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-369 entries in 196 files.
+368 entries in 196 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -85,8 +85,7 @@ edit the comments in the code, not this file.
 | `app/client/extrap.cpp:1821` | `Unknown713D70Class::Unknown713D70Class` | marker | NOT EXACT: 0x713D70 scheduling: the epilogue's load of the saved EH link comes after `pop edi` in the client, before the last stores here |
 | `app/client/extrap.cpp:1859` | `Unknown713D70Class::Unknown_7140E0` | marker | NOT EXACT: 0x7140E0 order: the translation's stores, the roll's push and the state's vtable load are scheduled differently |
 | `app/client/extrap.cpp:1984` | `FormationNode::Unknown_1C` | mention | NOT EXACT ones say why above them (docs/data/not-exact.md). Forms that mattered: WW's Equal_Within_Epsilon before Slerp, In_Place_Pre_Rotate_Z for the turn, `float turn = Unknown80; turn += Unknown50;`, WWMath::Min / Max for the speed, assignment (not initialisation) of returned Vector3s where the client copies them, end_time (the parameter) in 0x7119B0. |
-| `app/client/font32bit.cpp:104` | `Font32Bit::Make_Proportional` | marker | NOT EXACT: (D64) register allocation: the client keeps x0 and this in memory and y0 in ebx; ours this in ebx, y0 in memory (the fallback's arms with left = x0 in each, 84 -> 75 masked rows) |
-| `app/client/fontdatabase.cpp:687` | `FontDatabaseClass::Split_Four` | marker | NOT EXACT: register (2 rows: the inlined += stores through [esi + edx], ours [edx + esi]; Parse_Directions' form, exact there, cut 28 -> 2; the copy loop, the test's sense, ch's / the index's types, the loop's spelling changed nothing) |
+| `app/client/font32bit.cpp:119` | `Font32Bit::Make_Proportional` | marker | NOT EXACT: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinSpacing in esi |
 | `app/client/fontdatabase.cpp:751` | `FontDatabaseClass::Remove_String` | marker | NOT EXACT: inline-budget, one row: at the inlined erase's second _M_delete_node site the client calls the pair's ??_G(0) as at the first, ours inlines ~pair (push 1; call _Tidy); the deletion form is right (HT: dead reads after the erase collapse it) |
 | `app/client/fontdatabase.cpp:917` | `FontDatabaseClass::Set_Font` | marker | NOT EXACT: registers (attempts.py show 0x6C38F0): the name and font tests are StringClass's == / != (the client loads chat_name before the buffer, and the font's buffer as strcmp's first argument); left: the font test's two arms each reload chat_index / info before the scale test (ours joins first) |
 | `app/client/fontdatabase.cpp:1348` | `FontStringFilesClass::~FontStringFilesClass` | mention | NOT EXACT), Reload 0x6C1EC0 (the ini files again; the constructor's inline Load is the same plus 0x6C2080: written as one member the constructor inlines, it moved Load_Init's registers), 0x6C2080 (the eight fonts for the resolution: Font32Bit through RefCountPtr's Create_NEW), Get_Blend_Type / Get_Direction / Get_Effect_Type 0x6C2340 / 0x6C2460 / 0x6C25A0 (the ini words to |

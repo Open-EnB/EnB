@@ -10,8 +10,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4973 |
-| 1 | neutral placeholder | 24394 |
+| 2 | describes what the code does | 4974 |
+| 1 | neutral placeholder | 24395 |
 
 ## For review (score 3 and below)
 
