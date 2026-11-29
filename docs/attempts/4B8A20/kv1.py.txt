@@ -1,0 +1,29 @@
+HYPOTHESIS = 'KVTripleList copy ctor: the inlined operator= keeps the triple copy ctor inline (Copy_Member out of line): night 2026-11-28 lever 6 (codeless identity layer around the copied triple), a value-returning one-line layer around new'
+FILE = 'app/shared/kv_tripl.cpp'
+SYMBOL = 'KVTripleListClass::KVTripleListClass(const KVTripleListClass &)'
+ADDRESS = 0x4B8A20
+
+_op = '''KVTripleListClass &KVTripleListClass::operator=(const KVTripleListClass &src)
+{'''
+_add = '''		Add(new KVTripleClass(*entry));'''
+
+_same = 'static inline const KVTripleClass &Same_Triple(const KVTripleClass &t) { return(t); }'
+_new = 'static inline KVTripleClass *New_Triple(const KVTripleClass &t) { return(new KVTripleClass(t)); }'
+_newf = 'static __forceinline KVTripleClass *New_Triple(const KVTripleClass &t) { return(new KVTripleClass(t)); }'
+_samep = 'static inline KVTripleClass *Same_Entry(KVTripleClass *t) { return(t); }'
+
+NL = chr(10)
+
+
+def H(helper):
+    # the helper takes the blank line above operator= (no __LINE__ shift)
+    return (NL + NL + _op, NL + helper + NL + _op)
+
+
+FORMS = {
+    'same_ref': [H(_same), (_add, '''		Add(new KVTripleClass(Same_Triple(*entry)));''')],
+    'same_ptr': [H(_samep), (_add, '''		Add(Same_Entry(new KVTripleClass(*entry)));''')],
+    'new_layer': [H(_new), (_add, '''		Add(New_Triple(*entry));''')],
+    'new_layer_force': [H(_newf), (_add, '''		Add(New_Triple(*entry));''')],
+    'same_ref_entry': [H(_same), (_add, '''		const KVTripleClass &copy = Same_Triple(*entry); Add(new KVTripleClass(copy));''')],
+}
