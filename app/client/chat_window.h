@@ -77,7 +77,7 @@ public:
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatFontSys> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
 	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)
-
+	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
 	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 2: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds
 	GadgetSlider *Unknown74;  // +0x74: the constructor's owner  // NAME 1: neutral (D10)

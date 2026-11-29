@@ -1,0 +1,15 @@
+Worker: Terra, high effort. Scope: 0x680C30 only.
+Retail identity SHA-256: 249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4.
+Retail disassembly: mov eax,[esp+4]; mov [ecx+0xA8],eax; ret 4.
+Executable bytes (13): [raw bytes kept in scratch]. No calls, relocations, or EH. The ECX receiver is the existing ChatWindowClass object; +0xA8 corresponds to its existing int UnknownA8. The return instruction removes one four-byte argument; the body does not establish a return value. Semantic name remains unknown.
+Existing source initializes UnknownA8 to 1, assigns it from /chat build, and uses it in Unknown_67FFD0. Those uses do not establish a better setter name.
+Source form: void ChatWindowClass::Unknown_680C30(int arg) { UnknownA8 = arg; }
+Overlay: /home/dev/Projects/EnB/.work/claim-372/a8-terra/overlay/app/client
+CPP SHA-256: 4f1e50e141a716a35411921e5553bdb757e1d04adf1453c5fb2a0c80773b0071
+Header SHA-256: 67f51e2b2c2f7fcbc24a2f5af0cc65b2488781a4071ebd903741d4553edd7704
+Compiled forms: 1. Run a8-terra-direct: gain app/client/chat_window.cpp 0x680C30, losses none, combined pairs 220 -> 221. Both direct consumers compiled. No repeated or failed compiled forms.
+Raw and masked output groups: the sole compiled form matches all 13 raw bytes; audit.json verifies the entire body against retail and reports zero relocations, no EH handler or states. No masking was needed. Full literal parity true.
+Preservation: chat_window 145 baseline exact bodies checked, 0 changes; ui_chat_window 76 checked, 0 changes. Fixed bytes, relocations, literals and EH graphs checked by preservation.py; pair sets show no losses.
+Receipts: /home/dev/Projects/EnB/.work/claim-372/a8-terra/audit.json and /home/dev/Projects/EnB/.work/claim-372/a8-terra/{chat_window,ui_chat_window}-preservation.json. Full inputs, objects, logs, results and deltas: /home/dev/Projects/EnB/.work/claim-372/runs/a8-terra-direct.
+Noncompiled diagnostics: system Python disassembly failed because capstone is absent; toolchain Python disassembled successfully. REA opened the correct retail SHA but its analysis request did not finish during the investigation and was cancelled; no REA conclusion is claimed. No remaining code-generation hypothesis needed for this address.
+Compile gate released. Root must independently integrate and verify the full library.
