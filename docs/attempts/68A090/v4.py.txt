@@ -1,0 +1,26 @@
+HYPOTHESIS = ('0x68A090: the _Eos address order follows which inline temp VC6 numbers first; codeless inline '
+	'expansions with temps before / inside the fail block (the guild lever\'s max_size internals: a temporary '
+	'allocator<char>().max_size(), char_traits eq / length-free helpers, _cpp_min) shift the numbering without '
+	'the out-of-line call v1\'s null-pointer max_size() became')
+FILE = 'app/client/inv_data_peek.cpp'
+SYMBOL = ''
+ADDRESS = 0x68A090
+
+CAST = '\tDeltaString *encoded_info_delta_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 9));\n'
+FAIL = '\tFAIL_IF(!encoded_info_delta_string) return(NULL);\n'
+RET = '\treturn(encoded_info_delta_string->Get());\n}\n// NOT EXACT: the failure path\'s inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek\'s 0x6A5730)\n// 0x68A270\n'
+
+DEV = {
+	'al': 'std::allocator<char>().max_size(); ',
+	'sa': 'std::string::allocator_type().max_size(); ',
+	'eq': 'std::char_traits<char>::eq(\'a\', \'b\'); ',
+	'mn': 'std::_cpp_min(slot, 0); ',
+	'ti': 'std::char_traits<char>::to_int_type(\'a\'); ',
+}
+
+FORMS = {}
+for k, d in DEV.items():
+	for n in (1, 2):
+		FORMS['%s_pre%d' % (k, n)] = [(CAST + FAIL, CAST + '\t' + d * n + FAIL[1:])]
+		FORMS['%s_in%d' % (k, n)] = [(CAST + FAIL, CAST + '\tFAIL_IF(!encoded_info_delta_string) { ' + d * n + 'return(NULL); }\n')]
+		FORMS['%s_ret%d' % (k, n)] = [(CAST + FAIL + RET, CAST + FAIL + '\t' + d * n + RET[1:])]
