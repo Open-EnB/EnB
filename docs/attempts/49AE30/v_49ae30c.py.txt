@@ -1,0 +1,47 @@
+HYPOTHESIS = "0x49AE30 branch: the ')' return as the function's last return 0 (the loop nested in if (**p != ')')) with the loop's own return 0s kept, so the merged tail homes at the ')' exit"
+FILE = 'app/shared/boolpars.cpp'
+SYMBOL = 'BoolParserClass::Parse_Params'
+ADDRESS = 0x49AE30
+
+OLD = """	if (**p == ')') {
+		return 0;
+	}
+	while (true) {
+		if (count >= 4) {
+			return 0;
+		}
+		param_list[count] = Parse_Param(p);
+		if (param_list[count] == NULL) {
+			return 0;
+		}
+		count++;
+		SKIP_WHITE(p);
+		if (**p != ',') {
+			return count;
+		}
+		(*p)++;
+	}
+}
+"""
+LOOP = """		if (count >= 4) {
+			return 0;
+		}
+		param_list[count] = Parse_Param(p);
+		if (param_list[count] == NULL) {
+			return 0;
+		}
+		count++;
+		SKIP_WHITE(p);
+		if (**p != ',') {
+			return count;
+		}
+		(*p)++;
+"""
+ind = lambda t: ''.join('\t' + l + '\n' if l else '\n' for l in t.split('\n')[:-1])
+FORMS = {
+    'n_while': [(OLD, "\tif (**p != ')') {\n\t\twhile (true) {\n" + ind(ind(LOOP).replace('\t\t\t', '\t\t\t')) .replace('\t\t\t', '\t\t\t') + "\t\t}\n\t}\n\treturn 0;\n}\n")],
+    'n_for': [(OLD, "\tif (**p != ')') {\n\t\tfor (;;) {\n" + ind(LOOP) + "\t\t}\n\t}\n\treturn 0;\n}\n")],
+    'n_do': [(OLD, "\tif (**p != ')') {\n\t\tdo {\n" + ind(LOOP) + "\t\t} while (true);\n\t}\n\treturn 0;\n}\n")],
+    'else_loop': [(OLD, "\tif (**p == ')') {\n\t} else {\n\t\twhile (true) {\n" + ind(LOOP) + "\t\t}\n\t}\n\treturn 0;\n}\n")],
+    'last_ret_count': [(OLD, "\tif (**p != ')') {\n\t\twhile (true) {\n" + ind(LOOP) + "\t\t}\n\t}\n\treturn count;\n}\n")],
+}

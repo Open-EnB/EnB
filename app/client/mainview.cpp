@@ -1224,7 +1224,7 @@ void MainViewClass::Unknown_510420()
 #include "..\..\ww3d2\dx8fvf.h"
 #include "..\..\ww3d2\vertmaterial.h"
 #include "..\..\ww3d2\shader.h"
-// NOT EXACT: frame (0x510D40, 0 masked / 18 raw rows, score 1.00, frame 0x214 = client; DynamicIBAccessClass sits at -0x160 above the 7 Get_Transform spill slots vs client -0x17c below them; attempts.csv)
+// 0x510D40: one corner local set per vertex gives the client's frame (four Vector3 temporaries took slots at the top of it; C1, run 2026-11-28-night)
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
 void MainViewClass::Unknown_510D40(Vector3 &arg)
 {
@@ -1248,16 +1248,21 @@ void MainViewClass::Unknown_510D40(Vector3 &arg)
 		DynamicVBAccessClass::WriteLockClass lock(&vbaccess);
 		unsigned char *vb = (unsigned char *)lock.Get_Formatted_Vertex_Array();
 		const FVFInfoClass &fvf = vbaccess.FVF_Info();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(1.0f, 1.0f, 1.0f);
+		Vector3 corner;
+		corner.Set(1.0f, 1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(1.0f, -1.0f, 1.0f);
+		corner.Set(1.0f, -1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(-1.0f, -1.0f, 1.0f);
+		corner.Set(-1.0f, -1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 		vb += fvf.Get_FVF_Size();
-		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = Vector3(-1.0f, 1.0f, 1.0f);
+		corner.Set(-1.0f, 1.0f, 1.0f);
+		*(Vector3 *)(vb + fvf.Get_Location_Offset()) = corner;
 		*(unsigned *)(vb + fvf.Get_Diffuse_Offset()) = color;
 	}
 	DynamicIBAccessClass ibaccess(BUFFER_TYPE_DYNAMIC_DX8, 2 * 3);
@@ -1277,11 +1282,6 @@ void MainViewClass::Unknown_510D40(Vector3 &arg)
 	DX8Wrapper::Set_Transform(D3DTS_VIEW, view);
 	DX8Wrapper::Set_Transform(D3DTS_PROJECTION, proj);
 }
-
-
-
-
-
 
 
 

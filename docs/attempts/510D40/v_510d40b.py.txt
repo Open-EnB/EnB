@@ -1,0 +1,32 @@
+HYPOTHESIS = "0x510D40: one_corner (a function-scope Vector3 set per corner) is exact; plain-statement spellings of it to land"
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_510D40'
+ADDRESS = 0x510D40
+
+C = ['Vector3(1.0f, 1.0f, 1.0f)', 'Vector3(1.0f, -1.0f, 1.0f)', 'Vector3(-1.0f, -1.0f, 1.0f)', 'Vector3(-1.0f, 1.0f, 1.0f)']
+V = ['(1.0f, 1.0f, 1.0f)', '(1.0f, -1.0f, 1.0f)', '(-1.0f, -1.0f, 1.0f)', '(-1.0f, 1.0f, 1.0f)']
+TOP = """	unsigned color = DX8Wrapper::Convert_Color(arg, 0.0f);
+"""
+BLK = """		const FVFInfoClass &fvf = vbaccess.FVF_Info();
+"""
+STORE = '\t\t*(Vector3 *)(vb + fvf.Get_Location_Offset()) = %s;\n'
+
+
+def f(decl_at, setter):
+    h = []
+    if decl_at == 'top':
+        h.append((TOP, TOP + '\tVector3 corner;\n'))
+    elif decl_at == 'top_before':
+        h.append((TOP, '\tVector3 corner;\n' + TOP))
+    else:
+        h.append((BLK, BLK + '\t\tVector3 corner;\n'))
+    for i in range(4):
+        h.append((STORE % C[i], '\t\t' + setter % V[i] + '\n' + STORE % 'corner'))
+    return h
+
+
+FORMS = {}
+for d in ('top', 'top_before', 'blk'):
+    FORMS[d + '_set'] = f(d, 'corner.Set%s;')
+    FORMS[d + '_assign'] = f(d, 'corner = Vector3%s;')
+FORMS['top_set_sameline'] = [(TOP, TOP + '\tVector3 corner;\n')] + [(STORE % C[i], '\t\tcorner.Set%s; ' % V[i] + STORE[2:] % 'corner') for i in range(4)]
