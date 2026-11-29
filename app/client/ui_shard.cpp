@@ -164,7 +164,7 @@ ShardInterface::~ShardInterface()
 }
 
 
-// NOT EXACT: functional (D64)
+// (0x616220: exact once 0x617660 names its robj local, 2026-11-28)
 // @0x616220
 void ShardInterface::Unknown_60()
 {
@@ -497,7 +497,7 @@ void ShardInterface::Unknown_617660(bool named)
 		texture = WW3DAssetManager::Get_Instance()->Get_Texture("co0102nw.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
 	}
 	if (texture) {
-		Unknown_495FD0(((RenderObjGadgetClass *)Buttons[7])->RObj, texture, 0);
+		RenderObjClass *robj = ((RenderObjGadgetClass *)Buttons[7])->RObj; Unknown_495FD0(robj, texture, 0);	// (robj local: 0x616220's two inlined copies load it into eax as the client does)
 		texture->Release_Ref();
 	}
 }

@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4972 |
-| 1 | neutral placeholder | 24393 |
+| 1 | neutral placeholder | 24394 |
 
 ## For review (score 3 and below)
 
@@ -19012,6 +19012,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6870E0` | `app/client/ui_verb.cpp:405` | untagged neutral name (D10) |
 | 1 | `Unknown2C_06` | `app/client/ui_verb.cpp:406` | untagged neutral name (D10) |
 | 1 | `Unknown_5B8EE0` | `app/client/ui_verb.cpp:409` | untagged neutral name (D10) |
+| 1 | `Verb_Count` | `app/client/ui_verb.cpp:440` | neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does |
 | 1 | `Unknown_687150` | `app/client/ui_verb.cpp:446` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9930` | `app/client/ui_verb.cpp:451` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9830` | `app/client/ui_verb.cpp:452` | untagged neutral name (D10) |

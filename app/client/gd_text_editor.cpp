@@ -557,7 +557,7 @@ bool TextEditorGadget::Unknown_6732A0()
 	return false;
 }
 
-// NOT EXACT: ebx and ebp swapped (length / line), one fcomp scheduled after the column's copy
+// NOT EXACT: order (one fcomp scheduled after the column's copy; length declared after line gave the client's ebx / ebp)
 // @0x6732F0
 void TextEditorGadget::Unknown_6732F0(float x, float y)
 {
@@ -570,13 +570,13 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	float py = top - sy;
 	int count = Split->Count();
 	int row = py / LineHeight + TopLine;
-	int length = 0;
 	if (count == 0) {
 		row = 0;
 	} else if (row >= count - 1) {
 		row = count - 1;
 	}
 	const char *line = Split->Get(row);
+	int length = 0;
 	if (line) {
 		length = strlen(line);
 	}

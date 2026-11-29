@@ -417,7 +417,7 @@ void AttributeSkillsInterface::Unknown_54AB20()
 
 #include "local_interface_sort.h"
 // 0x54A200
-// NOT EXACT: register (similarity 0.71: the inlined 0x54B370 keeps the count in ecx and the gadget in edx, the client the reverse; 0x54B140 inlines it as the client does)
+// NOT EXACT: shape (0x54B370's gadget as a reference to *it gives the client's edx count / ecx gadget, but keeps current - 4 where the client reads [eax - 4])
 void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
@@ -573,7 +573,7 @@ void AttributeSkillsInterface::Unknown_54B370()
 	UnknownF8 = 0;
 	int count = UnknownF0;
 	for (std::vector<AttributeSkillsGadget *>::reverse_iterator it = UnknownC4.rbegin(); it != UnknownC4.rend(); it++) {
-		AttributeSkillsGadget *gadget = *it;
+		AttributeSkillsGadget *&gadget = *it;
 		FAIL_IF(!gadget) return;
 		if (gadget->Unknown110) {
 			count--;
