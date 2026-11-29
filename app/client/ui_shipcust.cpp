@@ -127,6 +127,14 @@ static const char *Unknown_B89C80[] = { "HULL00_fa_ship01", "HULL01_fa_ship01", 
 static const char *Unknown_B89C8C[] = { "WING00_fa_ship01", "WING01_fa_ship01", "WING02_fa_ship01" };	// NAME 1: neutral (D10)
 
 
+// @0x620D20
+Unknown620D20Class::Unknown620D20Class() :
+	Unknown174(0),
+	Unknown178(0),
+	Unknown17C(0),
+	Unknown180(0)
+{
+}
 // @0x620E40
 Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) :
 	Desc(desc),
@@ -136,14 +144,6 @@ Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, Environmen
 	Unknown180(0)
 {
 	Unknown_621790(environmentmapmanager, Desc.Selected_Decal == 0x7FFFFFF ? 0 : Desc.Selected_Decal + 1, decalmaterialmanager);
-}
-// @0x620D20
-Unknown620D20Class::Unknown620D20Class() :
-	Unknown174(0),
-	Unknown178(0),
-	Unknown17C(0),
-	Unknown180(0)
-{
 }
 
 
