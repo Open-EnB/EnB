@@ -1983,7 +1983,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name (D10) |
 | 1 | `Unknown_6FDBD0` | `app/client/co.cpp:1781` | untagged neutral name (D10) |
 | 1 | `Unknown_6FE1E0` | `app/client/co.cpp:1782` | untagged neutral name (D10) |
-| 1 | `Unknown_Damage_Pool` | `app/client/co.cpp:1784` | neutral (D10): one damage pool of 0x6FD310, its find and the changed marks (the client calls the array Cast 0x709A40 out of line for DamageSpot and DamageLine, the pools through this, and inlines it for DamageBlotch, written out) |
+| 1 | `Unknown_Find_Changed` | `app/client/co.cpp:1784` | neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop) |
 | 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Engine_Changed` | `app/client/co.cpp:1936` | neutral (D10) |
 | 1 | `Unknown_Find_Engine_Changed_2L` | `app/client/co.cpp:1937` | neutral (D10) |
@@ -13109,7 +13109,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown1278` | `app/client/ui_inv.cpp:832` | untagged neutral name (D10) |
 | 1 | `Unknown_670950` | `app/client/ui_inv.cpp:841` | untagged neutral name (D10) |
 | 1 | `Unknown_5A0D00` | `app/client/ui_inv.cpp:843` | untagged neutral name (D10) |
-| 1 | `Unknown_5A0EB0` | `app/client/ui_inv.cpp:846` | untagged neutral name (D10) |
+| 1 | `Unknown_5A0EB0` | `app/client/ui_inv.cpp:847` | untagged neutral name (D10) |
 | 1 | `Unknown59E2C0Class` | `app/client/ui_inv.cpp:1021` | untagged neutral name (D10) |
 | 1 | `ui_inv.h` | `app/client/ui_inv.h:4` | provisional header name for ui_inv.cpp |
 | 1 | `client` | `app/client/ui_inv.h:28` | neutral; NAME 2 [kind]: what it chooses |
