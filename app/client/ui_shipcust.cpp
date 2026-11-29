@@ -1346,7 +1346,7 @@ void ShipCustomizeInterface::Unknown_624E20()
 }
 
 
-// NOT EXACT: shape (masked residue 5, D18: ours loads Page into eax before the u / v FPU block, the client compares [Page] after the v store; Control_Bone's this set before the tm[1][3] store)
+// The bone offset through Matrix3D's translation setters (the tm[1][3] store after Control_Bone's pushes) and u / v as one Vector2 built by its constructor (Page compared after the v store): exact (N2)
 // @0x624E50
 void ShipCustomizeInterface::Unknown_624E50()
 {
@@ -1382,14 +1382,14 @@ void ShipCustomizeInterface::Unknown_624E50()
 		int bone = model->Get_Sub_Object_Bone_Index(Unknown24C->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = Unknown24C->Pull->Get_Transform();
-		tm[0][3] = x - box.Center.X;
-		tm[1][3] = y - box.Center.Y;
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
-		float u = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
-		float v = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
+		Vector2 uv((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),
+			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 		Vector3 *color = (Page == 1) ? &Desc.Parts[Unknown258].Settings[Unknown25C].Color : &Desc.Ship_Name_Color;
-		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, u, 1.0f - v, color);
-		Unknown_6251F0(Vector2(u, v));
+		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);
+		Unknown_6251F0(uv);
 		if (Page == 1) {
 			Unknown_6211D0(CharacterView->Unknown3A4);
 		} else {
