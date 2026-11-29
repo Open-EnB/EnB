@@ -1,0 +1,61 @@
+Claim 363: rebuild the chat-stream data constructor at 0x4C4360
+
+Base: 94f75ea2a4486718c947729216755cbf4e70775a.
+Source: app/shared/chat_edit_stream.cpp. Final source SHA-256:
+dffda974b0aab0e1bd76ff73b75b1905a67ff031a8f80a74018f21e7e7482ab0
+
+Move the two existing primitive zero initializations into the constructor body,
+before the unchanged data-loading helper. This matches the exact neighboring
+default constructor's source form and places the implicit derived-vtable store
+before the zero stores as in the client. No new helper, header, dispatch or
+data layout change is used. Both fields are initialized before virtual Clear,
+malloc and the inline memcpy; construction/lifetime and failure behavior are
+unchanged. The base has no data members or user-defined constructor.
+
+The source's old direct-call diagnosis was stale before this work: the current
+baseline already called through the constant vtable slot. The fresh baseline
+instead had two order-only rows. One supported source form solved it, with
+no duplicates, compiler-invalid, semantic-invalid or guard-failed candidates.
+Root's unchanged baseline and final comment-formatting compilation are controls,
+not additional source hypotheses. Complete direct history was empty; the old
+three-form Avatar copy-constructor work is related class-layout evidence only.
+
+The complete 76-byte/31-instruction constructor and its three references pass
+an independent retail audit. The vtable is bound to 0xAEBAA8 through the exact
+default constructor at 0x4C4430. All 11 object slots and zero addends agree with
+the actual client entries through their incremental-link jump thunks. The new
+constructor's store uses table+0; its ff15 call uses table+0x10 (0xAEBAB8),
+which reaches the real Clear method at 0x4C44A0. The third reference is malloc.
+There is no EH prologue or cleanup state in this constructor. All 15 original
+exact functions retain their complete fixed bytes, references/addends/literal
+payloads and applicable EH graphs.
+
+Fresh Terra xhigh group review independently reran the preservation, vtable
+and complete body/reference checks and found no factual blocker. No claimed
+target remains unmatched, so Sol/Astra escalation was unnecessary.
+
+Canonical full-app comparison: 43,037 -> 43,038 file/address pairs, +1, zero
+lost. The only gain is app/chat_edit_stream 0x4C4360. The unchanged baseline
+uses the normal preflight cache of all 760 freshly compiled master app sources
+with matching toolchain/input fingerprint. Pre-commit metadata generation uses
+one freshly compiled final chat-stream object plus 759 unchanged source-hashed
+baseline objects, with actual upstream verify/reducers/serialization. This is
+not claimed as a fresh full-library compile. The final committed preflight
+rebuilds all 760 candidate app sources; its actual result belongs in the handoff.
+The ledger description was corrected with ledger.py describe, removing the
+stale NOT EXACT call-form text without changing any pairs.
+
+The candidate and final source have distinct source-only replay records. Read
+the base_revision source, verify base_sha256, apply edits in reverse offset
+order, then verify input_sha256. Both roundtrips pass. The final stale-marker
+removal is a blank line and shifts no assertion/log expression or physical line.
+Generated name references track the two field assignments' new positions.
+
+Only the claimed cpp changes. Other files are its canonical ledger record,
+generated name/NOT EXACT inventories, the attempt row and source-only proof
+records/scripts. No binary, capture, retail listing or install-folder data is
+included. Detailed final source-bound proof and post-commit receipts are in
+.work/claim-363. Script inputs accept explicit final object/source paths.
+
+Models: gpt-6.1-terra high individual work and fresh xhigh group review, with
+Codex coordinator integration/proof. Accountable: @vessellaj.

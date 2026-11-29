@@ -23435,8 +23435,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Erase` | `app/shared/callback_manager.h:101` | what it does |
 | 1 | `Erase_Protected` | `app/shared/callback_manager.h:102` | what it does |
 | 1 | `Unknown_ChatStreamClass` | `app/shared/chat_edit_stream.cpp:9` | untagged neutral name (D10) |
-| 1 | `Unknown04` | `app/shared/chat_edit_stream.cpp:10` | untagged neutral name (D10) |
-| 1 | `Unknown08` | `app/shared/chat_edit_stream.cpp:11` | untagged neutral name (D10) |
+| 1 | `Unknown04` | `app/shared/chat_edit_stream.cpp:11` | untagged neutral name (D10) |
+| 1 | `Unknown08` | `app/shared/chat_edit_stream.cpp:12` | untagged neutral name (D10) |
 | 1 | `Unknown_4C44E0` | `app/shared/chat_edit_stream.cpp:13` | untagged neutral name (D10) |
 | 1 | `Unknown_00` | `app/shared/chat_edit_stream.cpp:17` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/shared/chat_edit_stream.cpp:23` | untagged neutral name (D10) |

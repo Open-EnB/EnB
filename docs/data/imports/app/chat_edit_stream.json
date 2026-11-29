@@ -1,9 +1,10 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "the chat stream, client 0x4C4360-0x4C4962 (vtable 0xAEBAA8; __FILE__ from 0x4C45B0's 'type <= HIGHWATER' assert, line 94): rebuilt from the client by builder CHAT (2026-11-03), the constructor NOT EXACT (call form)",
+ "description": "the chat stream, client 0x4C4360-0x4C4962 (vtable 0xAEBAA8; __FILE__ from 0x4C45B0's 'type <= HIGHWATER' assert, line 94): rebuilt from the client by builder CHAT (2026-11-03); data constructor 0x4C4360 rebuilt byte-exact using body initialization (claim363), with all 11 vtable slots and virtual clear dispatch independently checked",
  "expected": {},
  "in_tree": [
+  "0x4C4360",
   "0x4C43D0",
   "0x4C43F0",
   "0x4C4410",

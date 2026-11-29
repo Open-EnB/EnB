@@ -1,0 +1,27 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x4C4360",
+  "source_provenance": {
+    "base_revision": "94f75ea2a4486718c947729216755cbf4e70775a",
+    "inputs": [
+      {
+        "unit": "app/shared/chat_edit_stream.cpp",
+        "base_sha256": "a91d7d05a3f80ce9b47524186bfabb4dff9cbe659b0347f02aa2465c0cd5b389",
+        "input_sha256": "dffda974b0aab0e1bd76ff73b75b1905a67ff031a8f80a74018f21e7e7482ab0",
+        "edits": [
+          {
+            "start": 211,
+            "end": 447,
+            "text": "\nUnknown_ChatStreamClass::Unknown_ChatStreamClass(const void *data, int size)\n"
+          },
+          {
+            "start": 449,
+            "end": 449,
+            "text": "\tUnknown04 = NULL;\n\tUnknown08 = 0;\n"
+          }
+        ]
+      }
+    ]
+  },
+  "classification": "final source; marker removal is formatting control, not a second source hypothesis"
+}

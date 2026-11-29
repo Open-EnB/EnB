@@ -1,0 +1,94 @@
+{
+  "object_sha256": "61c9f0228e119a4925fa5cb3e7242d2fdf5de9a887f7fbf3645db3a83d10e2fc",
+  "source_sha256": "dffda974b0aab0e1bd76ff73b75b1905a67ff031a8f80a74018f21e7e7482ab0",
+  "base_binding": {
+    "symbol": "??_7Unknown_ChatStreamClass@@6B@",
+    "address": "0xaebaa8",
+    "basis": "Relocation in independently exact default constructor at0x4C4430"
+  },
+  "slots": [
+    {
+      "offset": 0,
+      "symbol": "?Unknown_00@Unknown_ChatStreamClass@@UAEPADXZ",
+      "linked_address": "0x413B83",
+      "address": "0x4C43D0"
+    },
+    {
+      "offset": 4,
+      "symbol": "?Unknown_04@Unknown_ChatStreamClass@@UAEHXZ",
+      "linked_address": "0x40D0B7",
+      "address": "0x4C43F0"
+    },
+    {
+      "offset": 8,
+      "symbol": "?Unknown_4C48C0@Unknown_ChatStreamClass@@UAEXPAD@Z",
+      "linked_address": "0x402B99",
+      "address": "0x4C48C0"
+    },
+    {
+      "offset": 12,
+      "symbol": "?Unknown_4C4940@Unknown_ChatStreamClass@@UAE_NXZ",
+      "linked_address": "0x410EA1",
+      "address": "0x4C4940"
+    },
+    {
+      "offset": 16,
+      "symbol": "?Unknown_4C44A0@Unknown_ChatStreamClass@@UAEXXZ",
+      "linked_address": "0x40C8C9",
+      "address": "0x4C44A0"
+    },
+    {
+      "offset": 20,
+      "symbol": "?Unknown_4C4850@Unknown_ChatStreamClass@@UAEPAXPBX_N@Z",
+      "linked_address": "0x411324",
+      "address": "0x4C4850"
+    },
+    {
+      "offset": 24,
+      "symbol": "?Unknown_4C47B0@Unknown_ChatStreamClass@@UAEPAXPAV1@_N@Z",
+      "linked_address": "0x40F263",
+      "address": "0x4C47B0"
+    },
+    {
+      "offset": 28,
+      "symbol": "?Unknown_4C46E0@Unknown_ChatStreamClass@@UAEPAXPBX@Z",
+      "linked_address": "0x40CAF4",
+      "address": "0x4C46E0"
+    },
+    {
+      "offset": 32,
+      "symbol": "?Unknown_4C45B0@Unknown_ChatStreamClass@@UAEPAXDEPBDF@Z",
+      "linked_address": "0x40E7E6",
+      "address": "0x4C45B0"
+    },
+    {
+      "offset": 36,
+      "symbol": "?Unknown_4C4410@Unknown_ChatStreamClass@@UAEPAXXZ",
+      "linked_address": "0x40B0C8",
+      "address": "0x4C4410"
+    },
+    {
+      "offset": 40,
+      "symbol": "?Unknown_4C4830@Unknown_ChatStreamClass@@UAEXXZ",
+      "linked_address": "0x413912",
+      "address": "0x4C4830"
+    }
+  ],
+  "constructor_uses": [
+    {
+      "offset": 10,
+      "width": 4,
+      "kind": 6,
+      "addend": 0
+    },
+    {
+      "offset": 22,
+      "width": 4,
+      "kind": 6,
+      "addend": 16
+    }
+  ],
+  "clear_slot_address": "0xaebab8",
+  "clear_method": "0x4C44A0",
+  "full11_slot_parity": true
+}
