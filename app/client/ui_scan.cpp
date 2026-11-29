@@ -65,7 +65,7 @@ ScannerInterface::~ScannerInterface()
 	}
 }
 
-// NOT EXACT: registers (K2: 36 masked rows, was 37; rows 368/369): the client's redundant level != 0 test before level > 1 kept (0x60DD25); left: register choices (ebp/edi/ebx) and the EH state -1 from ebx (the client or ebp, -1)
+// exact (W9b): the sort level a block-scoped local after the frame lookup (its ebp / edi rotation; a function-scope sort swaps them)
 // @0x60D8D0
 void ScannerInterface::Unknown_54()
 {
@@ -225,18 +225,18 @@ void ScannerInterface::Unknown_54()
 	ConFont = Create_Get(new FontSys("MFD_CON", robj, NULL));
 	FactionFont = Create_Get(new FontSys("MFD_FACTION", robj, NULL));
 	int level = robj->Get_Sort_Level();
-	int sort = 8;
+
 	if (level == 0) {
 		RefCountPtr<RenderObjClass> frame = Create_Get(robj->Get_Sub_Object_By_Name("FRAME_SELECT"));
 		if (frame) {
 			level = frame->Get_Sort_Level();
 		}
 	}
-	if (level != 0 && level > 1) {
-		sort = level - 1;
+	{	int sort = 8;
+		if (level != 0 && level > 1) { sort = level - 1; }
+		ConFont->Set_Sort_Level(sort);
+		FactionFont->Set_Sort_Level(sort);
 	}
-	ConFont->Set_Sort_Level(sort);
-	FactionFont->Set_Sort_Level(sort);
 	Unknown5BE980Class::Unknown_54();
 }
 
