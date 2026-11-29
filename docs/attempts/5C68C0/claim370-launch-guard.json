@@ -1,0 +1,7 @@
+{
+  "run": "terra_enable_1",
+  "compiled": false,
+  "classification": "overlay contained a disallowed scratch hypothesis file; rejected before input.json and compilation",
+  "provenance_limit": "No pre-guard source receipt was created. Worker reports same source/header as successful launch; that historical hash claim is not independently asserted.",
+  "hypothesis_text": "1. Direct sibling API and branch form: compare enabled to bool, get font once, branch-specific enable and guarded visibility. Compiler may coalesce the receiver loads and reproduce client graph.\n"
+}

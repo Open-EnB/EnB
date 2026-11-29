@@ -1,0 +1,18 @@
+{
+  "object_sha256": "add45354c50e4752a34cfd4f52efdd4f59988beee9046ebf3a8b7f4945db32d9",
+  "source_sha256": "7c73b4549debfd8d80587c02bfbac79244d3bee96bf9ed1f823752fe27cb86a4",
+  "functions": [
+    {
+      "symbol": "?Unknown_5C6960@MissionInterface@@QAE_NXZ",
+      "va": "0x5c6960",
+      "length": 71,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

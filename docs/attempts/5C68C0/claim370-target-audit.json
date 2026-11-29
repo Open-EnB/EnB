@@ -1,0 +1,43 @@
+{
+  "object_sha256": "add45354c50e4752a34cfd4f52efdd4f59988beee9046ebf3a8b7f4945db32d9",
+  "source_sha256": "7c73b4549debfd8d80587c02bfbac79244d3bee96bf9ed1f823752fe27cb86a4",
+  "functions": [
+    {
+      "symbol": "?Unknown_5C68C0@MissionInterface@@QAEX_N@Z",
+      "va": "0x5c68c0",
+      "length": 115,
+      "relocations": [
+        {
+          "offset": "0x21",
+          "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xbe67c4",
+          "resolved": "0xbe67c4"
+        },
+        {
+          "offset": "0x26",
+          "symbol": "??_C@_0P@LBDP@Forfeit_TSI22A?$AA@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xb826c4",
+          "resolved": "0xb826c4"
+        },
+        {
+          "offset": "0x2b",
+          "symbol": "?Get_Style@FontManagerClass@@QAEPAVFontSys@@PBDPAVRenderObjClass@@@Z",
+          "kind": 20,
+          "addend": "0x0",
+          "linked": "0x40269e",
+          "resolved": "0x6d25d0"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

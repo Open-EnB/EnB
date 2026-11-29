@@ -1,0 +1,65 @@
+Claim 370: rebuild two omitted MissionInterface helpers
+
+Base: aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e.
+Final CPP SHA-256: 7c73b4549debfd8d80587c02bfbac79244d3bee96bf9ed1f823752fe27cb86a4
+Final header SHA-256: f8617a00ea86cf8716dbc6066dea857dddca894f48a686ac8a263adfab895996
+
+0x5C68C0:115 executable bytes, three references, no EH. Compare the forfeit
+gadget's current enabled state with the bool argument; if different, retrieve
+Forfeit_TSI22A and perform branch-specific Enable and optional opposite
+Set_Hidden operations. Font-null checks and callback order are preserved.
+Is_Enabled/Enable use slots 0x60/0x40; font Set_Hidden uses 0x184 (hex).
+The actual FontManager global 0xBE67C4 and Get_Style at 0x6D25D0 are independently
+bound through relocation fields in already-exact same-class 0x5C5DB0, not
+assumed from source spelling. Literal payload, reference targets/addends,
+all code bytes, branch destinations, receivers and returns match retail.
+
+0x5C6960:71 executable bytes, zero references/calls/EH. Read the selected
+mission through CurrentMission and CurrentMissions, null false; completion,
+failure and expiry each return true; otherwise normalize IsForfeitable.Value.
+No index guard is added where the client has none. The four real existing
+DeltaMission Value offsets match 0x67C/0x704/0x78C/0x5F4. All71 raw bytes match retail.
+
+Two fresh Terra high workers independently handled one target each. Enable
+matched its first compiled form. One earlier runner launch rejected an extra
+scratch hypothesis file before input.json/compilation; no compiled form or
+pre-guard source hash is invented for it. Predicate needed two forms: !=false
+produced 75 bytes with an alternate normalization/register tail; ?true:false
+matched 71 bytes. Group review found the first differing initial byte at offset 60
+(60 leading bytes equal), correcting the earlier report's approximate 59.
+Thus three compiled source forms total, no compiler/semantic-invalid forms,
+and one noncompiled launch rejection. Both direct histories were empty.
+
+Both workers' successful overlays were merged without altering any existing
+method body or caller. Only two nonvirtual declarations are added to the
+header, on an old blank line with neutral NAME 1 evidence. No layout or vtable
+changes, new helper types, fake work, volatile, pragmas or flags. All previous
+assert/log expressions and physical lines remain unchanged. A fresh Terra
+xhigh group review independently checked replay hashes and code/operation
+semantics. No claimed target remains unmatched, so Sol/Astra escalation was
+not needed despite the full ladder being authorized.
+
+Canonical record: 43,084 -> 43,086 file/address pairs, +0x5C68C0/+0x5C6960 in ui_missn,
+zero lost. All 76 original ui_missn graphs, 45 ui_cinfo graphs and 115
+ui_line_display graphs are unchanged (236 total). Case-insensitive repository
+include search and group review identify these three direct consumers and no
+transitive header consumers. Canonical metadata adds only the two ui_missn pairs.
+
+Root freshly compiled all 1,049 registered baseline sources; all 43,084 master
+pairs reproduced and metadata stayed unchanged. Pre-commit native metadata
+staging freshly compiled the three header consumers and reused 757 unchanged
+source-hashed baseline app objects, with actual upstream matching/reducers/
+serializer. This is not represented as a fresh full build. The final committed
+preflight independently recompiles all 1,049 registered sources; its actual
+result is recorded in the handoff. Both targets are independently source-bound
+audited in the actual integrated pre-commit object as well.
+
+Each actual compiled worker input has a source-only JSON patch record with
+base revision, original/result hashes and lossless edits. Apply edits in reverse
+offset order and verify hashes. The integrated-source record is a verification
+control, not a fourth source hypothesis. No binaries, retail listings, captures
+or install-folder data are committed. Reproducible proof scripts take explicit
+object/source paths; final post-commit receipts remain in .work/claim-370.
+
+Models: gpt-6.1-terra high individual passes, fresh xhigh group, Codex root
+integration and proof. Accountable: @vessellaj.

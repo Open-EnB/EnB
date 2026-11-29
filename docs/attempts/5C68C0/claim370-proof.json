@@ -1,0 +1,46 @@
+{
+  "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+  "before_pairs": 43084,
+  "after_pairs": 43086,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "ui_missn",
+        "0x5C68C0"
+      ],
+      [
+        "app",
+        "ui_missn",
+        "0x5C6960"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/db2213ad06535a8793915e258adcf483c2807771049d12bb3aa3a3b359a9e3e5/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-370/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/ui_missn.cpp": "7c73b4549debfd8d80587c02bfbac79244d3bee96bf9ed1f823752fe27cb86a4",
+    "app/client/ui_missn.h": "f8617a00ea86cf8716dbc6066dea857dddca894f48a686ac8a263adfab895996"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-370/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/ui_missn.json",
+        "sha256": "fdc2b85f9ea402ae18a2107029de54eaa2e334e020bac292e6de658e09a90d32"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "Three fresh header-consumer TUs plus757 unchanged baseline app objects; final committed preflight separately rebuilds all1049registered sources."
+}

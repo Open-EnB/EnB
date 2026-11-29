@@ -1,0 +1,89 @@
+{
+  "object_sha256": "add45354c50e4752a34cfd4f52efdd4f59988beee9046ebf3a8b7f4945db32d9",
+  "basis": "Actual relocation fields in exact same-class0x5C5DB0, including real jump-thunk targets; no assumed alias from symbol spelling.",
+  "anchor": {
+    "object": "ui_missn.obj",
+    "symbol": "?Unknown_5C5DB0@MissionInterface@@QAEXH@Z",
+    "name": "MissionInterface::Unknown_5C5DB0",
+    "length": 1706,
+    "fixed": 1354,
+    "addresses": [
+      "0x5C5DB0"
+    ],
+    "status": "exact"
+  },
+  "bindings": [
+    {
+      "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+      "offset": "0x4e",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbe67c4",
+      "resolved": "0xbe67c4"
+    },
+    {
+      "symbol": "?Get_Style@FontManagerClass@@QAEPAVFontSys@@PBDPAVRenderObjClass@@@Z",
+      "offset": "0x59",
+      "kind": 20,
+      "addend": 0,
+      "linked": "0x40269e",
+      "resolved": "0x6d25d0"
+    },
+    {
+      "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+      "offset": "0x4fd",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbe67c4",
+      "resolved": "0xbe67c4"
+    },
+    {
+      "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+      "offset": "0x5a2",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbe67c4",
+      "resolved": "0xbe67c4"
+    },
+    {
+      "symbol": "?Get_Style@FontManagerClass@@QAEPAVFontSys@@PBDPAVRenderObjClass@@@Z",
+      "offset": "0x5ad",
+      "kind": 20,
+      "addend": 0,
+      "linked": "0x40269e",
+      "resolved": "0x6d25d0"
+    },
+    {
+      "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+      "offset": "0x5f3",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbe67c4",
+      "resolved": "0xbe67c4"
+    },
+    {
+      "symbol": "?Get_Style@FontManagerClass@@QAEPAVFontSys@@PBDPAVRenderObjClass@@@Z",
+      "offset": "0x5fe",
+      "kind": 20,
+      "addend": 0,
+      "linked": "0x40269e",
+      "resolved": "0x6d25d0"
+    },
+    {
+      "symbol": "?Unknown_BE67C4@@3PAVFontManagerClass@@A",
+      "offset": "0x632",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbe67c4",
+      "resolved": "0xbe67c4"
+    },
+    {
+      "symbol": "?Get_Style@FontManagerClass@@QAEPAVFontSys@@PBDPAVRenderObjClass@@@Z",
+      "offset": "0x63d",
+      "kind": 20,
+      "addend": 0,
+      "linked": "0x40269e",
+      "resolved": "0x6d25d0"
+    }
+  ]
+}
