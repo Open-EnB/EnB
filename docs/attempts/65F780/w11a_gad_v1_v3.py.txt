@@ -1,0 +1,101 @@
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+OLD = ("\t\tif (event.Key == 1) {\n"
+       "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+       "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n"
+       "\t\t} else if (event.Key == 2) {\n"
+       "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+       "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+       "\t\t}\n"
+       "\t\tif (mask == 0) {\n"
+       "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+       "\t\t\t\tmask = 0x1000;\n"
+       "\t\t\t} else { mask = 0x100; }\n"
+       "\t\t}\n")
+K1 = ("\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+      "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n")
+K2 = ("\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+      "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n")
+W = "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) { mask = 0x1000; }\n"
+Z = "\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"
+
+
+def f(body):
+    return [(OLD, body)]
+
+
+FORMS = {
+    'sw': f("\t\tswitch (event.Key) {\n\t\tcase 1:\n" + K1 + "\t\t\tbreak;\n\t\tcase 2:\n" + K2 +
+            "\t\t\tbreak;\n\t\tcase 0x101:\n\t\tcase 0x102:\n\t\t\tmask = 0x1000;\n\t\t\tbreak;\n\t\t}\n" + Z),
+    'sw_def': f("\t\tswitch (event.Key) {\n\t\tcase 1:\n" + K1 + "\t\t\tbreak;\n\t\tcase 2:\n" + K2 +
+                "\t\t\tbreak;\n\t\tdefault:\n" + W + "\t\t\tbreak;\n\t\t}\n" + Z),
+    'nested_else': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else {\n\t\t\tif (event.Key == 2) {\n" + K2 +
+                     "\t\t\t} else" + W[3:] + "\t\t}\n" + Z),
+    'rev2': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else if (event.Key != 2) {\n" + W +
+              "\t\t} else {\n" + K2 + "\t\t}\n" + Z),
+    'sep1': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t}\n\t\tif (event.Key == 2) {\n" + K2 +
+              "\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t}\n" + Z),
+    'sep_all': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t}\n\t\tif (event.Key == 2) {\n" + K2 +
+                 "\t\t}\n\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t}\n" + Z),
+    'goto_w': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else if (event.Key == 2) {\n" + K2 +
+                "\t\t} else goto wheel;\n" + Z.replace("\t\t\tmask = 0x100;\n", "\t\t\tmask = 0x100;\n\t\t\tif (0) {\n\t\twheel:\n"
+                "\t\t\t\tif (event.Key == 0x101 || event.Key == 0x102) mask = 0x1000; else mask = 0x100;\n\t\t\t}\n")),
+    'chain_k1_mask': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else if (event.Key == 2) {\n" + K2 +
+                       "\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t} else {\n"
+                       "\t\t\tmask = 0x100;\n\t\t}\n\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+}
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+OLD = ("\t\t} else if (event.Key == 2) {\n"
+       "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+       "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+       "\t\t}\n"
+       "\t\tif (mask == 0) {\n"
+       "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+       "\t\t\t\tmask = 0x1000;\n"
+       "\t\t\t} else { mask = 0x100; }\n"
+       "\t\t}\n")
+HEAD = ("\t\t} else if (event.Key == 2) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n")
+
+
+def f(body):
+    return [(OLD, HEAD + body)]
+
+
+FORMS = {
+    # the client: key-not-1/2 reaches the 0x101 test straight; its false edge lands on mov ebx,0x100
+    'chain3': f("\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t}\n"
+                "\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+    'chain3_bool': f("\t\t} else {\n\t\t\tbool wheel = (event.Key == 0x101 || event.Key == 0x102);\n"
+                     "\t\t\tif (wheel) mask = 0x1000;\n\t\t}\n"
+                     "\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+    'chain3_else': f("\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t} else {\n"
+                     "\t\t\tmask = 0;\n\t\t}\n"
+                     "\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+    'chain3_nested': f("\t\t} else {\n\t\t\tif (event.Key == 0x101) mask = 0x1000;\n"
+                       "\t\t\telse if (event.Key == 0x102) mask = 0x1000;\n\t\t}\n"
+                       "\t\tif (mask == 0) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+    'chain3_bool_outer': f("\t\t}\n\t\tbool wheel = (event.Key == 0x101 || event.Key == 0x102);\n"
+                           "\t\tif (mask == 0) {\n\t\t\tif (wheel) {\n\t\t\t\tmask = 0x1000;\n"
+                           "\t\t\t} else { mask = 0x100; }\n\t\t}\n"),
+    'inner_bool': f("\t\t}\n\t\tif (mask == 0) {\n\t\t\tbool wheel = (event.Key == 0x101 || event.Key == 0x102);\n"
+                    "\t\t\tif (wheel) {\n\t\t\t\tmask = 0x1000;\n\t\t\t} else { mask = 0x100; }\n\t\t}\n"),
+}
+exec(open('.work/W11a/gad_v2.py').read().split('FORMS = {')[0])
+FORMS = {
+    'nested_else': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else {\n\t\t\tif (event.Key == 2) {\n" + K2 +
+                     "\t\t\t} else " + W[3:] + "\t\t}\n" + Z),
+    'chain3_boolpre': f("\t\tbool wheel = (event.Key == 0x101 || event.Key == 0x102);\n\t\tif (event.Key == 1) {\n" + K1 +
+                        "\t\t} else if (event.Key == 2) {\n" + K2 + "\t\t} else if (wheel) {\n\t\t\tmask = 0x1000;\n\t\t}\n" + Z),
+    'chain3_not': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else if (event.Key == 2) {\n" + K2 +
+                    "\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n\t\t\tmask = 0x1000;\n\t\t}\n"
+                    "\t\tif (!mask) {\n\t\t\tmask = 0x100;\n\t\t}\n"),
+    'chain3_k2sw': f("\t\tif (event.Key == 1) {\n" + K1 + "\t\t} else switch (event.Key) {\n\t\tcase 2:\n" + K2 +
+                     "\t\t\tbreak;\n\t\tcase 0x101:\n\t\tcase 0x102:\n\t\t\tmask = 0x1000;\n\t\t\tbreak;\n\t\t}\n" + Z),
+}
