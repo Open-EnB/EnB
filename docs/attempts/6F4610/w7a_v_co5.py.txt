@@ -1,0 +1,28 @@
+HYPOTHESIS = "0x6F4610: the phase flips back at the first Get_Type triple (the Z clamp): the clamp helpers' form (co.cpp's else-if Clamp_In_Place for Z or X / Y, the Z clamp through a local client pointer, the Z test written at the if)"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return [(BASE, t)]
+
+Z = 'Clamp_Changed(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y)'
+X = 'Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X)'
+Y = 'Clamp_Changed(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y)'
+FORMS = {
+    'z_in_place': r((Z, Z.replace('Clamp_Changed', 'Clamp_In_Place'))),
+    'xy_in_place': r((X, X.replace('Clamp_Changed', 'Clamp_In_Place')), (Y, Y.replace('Clamp_Changed', 'Clamp_In_Place'))),
+    'all_in_place': r((Z, Z.replace('Clamp_Changed', 'Clamp_In_Place')), (X, X.replace('Clamp_Changed', 'Clamp_In_Place')), (Y, Y.replace('Clamp_Changed', 'Clamp_In_Place'))),
+    'z_bool_local': r(('\t\t\tif (' + Z + ') {\n\t\t\t\ttm.Set_Translation(pos);\n', '\t\t\tbool z = ' + Z + ';\n\t\t\tif (z) {\n\t\t\t\ttm.Set_Translation(pos);\n')),
+    'z_min_max_locals': r(('\t\t\tif (' + Z + ') {\n', '\t\t\tfloat zmin = Client->Unknown10D4.X;\n\t\t\tfloat zmax = Client->Unknown10D4.Y;\n\t\t\tif (Clamp_Changed(pos.Z, zmin, zmax)) {\n')),
+    'z_range_ref': r(('\t\t\tif (' + Z + ') {\n', '\t\t\tconst Vector2 &range = Client->Unknown10D4;\n\t\t\tif (Clamp_Changed(pos.Z, range.X, range.Y)) {\n')),
+}

@@ -1,0 +1,16 @@
+HYPOTHESIS = "0x5B8EE0: the client keeps proc in eax and the node in a new register (lea ecx,[eax+4]) with the channel list through esi / edi: the process typed as its own class, the channel list or the node bound to a local, the Vector read through its accessor"
+FILE = 'app/client/ui_mesh.cpp'
+SYMBOL = 'UIMeshClass::Unknown_5B8EE0'
+ADDRESS = 0x5B8EE0
+
+H = 'void UIMeshClass::Unknown_5B8EE0(int slot, int id, const char *anim_name, bool loop, bool a, bool b, int c, int d)\n{\n'
+NEW = 'new UIAnimProcessClass(this, anim_name, loop, a, b, c, d)'
+FORMS = {
+    'derived_local': H + '\tUIAnimProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\tUnknown4C[slot]->Add_Tail(&proc->Node);\n}\n',
+    'list_first': H + '\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\tUIProcListClass *list = Unknown4C[slot];\n\tlist->Add_Tail(&proc->Node);\n}\n',
+    'list_before_new': H + '\tUIProcListClass *list = Unknown4C[slot];\n\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\tlist->Add_Tail(&proc->Node);\n}\n',
+    'id_first': H + '\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Id = id;\n\tproc->Slot = slot;\n\tUnknown4C[slot]->Add_Tail(&proc->Node);\n}\n',
+    'slot_from_proc': H + '\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\t(*Unknown4C[proc->Slot]).Add_Tail(&proc->Node);\n}\n',
+    'vec_ref': H + '\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\tUIProcListClass *&list = Unknown4C[slot];\n\tlist->Add_Tail(&proc->Node);\n}\n',
+    'self': H + '\tUIProcessClass *proc = ' + NEW + ';\n\tproc->Slot = slot;\n\tproc->Id = id;\n\tUIMeshClass *self = this;\n\tself->Unknown4C[slot]->Add_Tail(&proc->Node);\n}\n',
+}

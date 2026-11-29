@@ -1,0 +1,29 @@
+HYPOTHESIS = "0x6F4610's 'test al, al' after 'or al, cl': the client re-tests the or'ed bool, so the or's result passes through a bool value (a named local, |= into x, a helper returning bool) before the if"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read()
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+OLD = ('\t\t\tbool x = Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);\n'
+       '\t\t\tbool y = Clamp_Changed(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);\n'
+       '\t\t\tif (x | y) {\n')
+assert OLD in BASE
+
+def f(new):
+    return BASE.replace(OLD, new)
+
+X = '\t\t\tbool x = Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);\n'
+Y = 'Clamp_Changed(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y)'
+FORMS = {
+    'changed_local': f(X + '\t\t\tbool y = ' + Y + ';\n\t\t\tbool changed = x | y;\n\t\t\tif (changed) {\n'),
+    'or_assign': f(X + '\t\t\tx |= ' + Y + ';\n\t\t\tif (x) {\n'),
+    'or_assign_y': f(X + '\t\t\tbool y = ' + Y + ';\n\t\t\tx |= y;\n\t\t\tif (x) {\n'),
+    'ne_false': f(X + '\t\t\tbool y = ' + Y + ';\n\t\t\tif ((x | y) != false) {\n'),
+    'cast_bool': f(X + '\t\t\tbool y = ' + Y + ';\n\t\t\tif ((bool)(x | y)) {\n'),
+    'inline_both': f('\t\t\tif (Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X) | ' + Y + ') {\n'),
+    'changed_init_or': f('\t\t\tbool changed = false;\n\t\t\tchanged |= Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);\n\t\t\tchanged |= ' + Y + ';\n\t\t\tif (changed) {\n'),
+    'changed_eq': f(X + '\t\t\tbool y = ' + Y + ';\n\t\t\tbool changed = (x || y);\n\t\t\tif (changed) {\n'),
+}

@@ -1,0 +1,30 @@
+HYPOTHESIS = "0x6F4610: the eax / edx phase of the vtable loads from the thrust sound on (night 2026-11-28 lever 11: a TU-level tie-break by the function's local / definition counts): the on / full locals, the turn local, the pos local declared at the top"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return [(BASE, t)]
+
+FORMS = {
+    'on_no_init': r(('\t\t\tbool on = false;\n\n', '\t\t\tbool on;\n\t\t\ton = false;\n')),
+    'full_inline': r(('\t\t\t\tbool full = (t->Value == 2);\n\t\t\t\ton = (t->Value == 1 || Unknown_6FC970());\n\t\t\t\tif (full) {',
+                      '\t\t\t\tint value = t->Value;\n\t\t\t\tbool full = (value == 2);\n\t\t\t\ton = (value == 1 || Unknown_6FC970());\n\t\t\t\tif (full) {')),
+    'turn_double': r(('float turn = Unknown144;', 'double turn = Unknown144;')),
+    'sound_local': r(('\t\t\t\tif (Unknown124 && !Unknown124->Is_In_Scene() && !on) {\n\t\t\t\t\tUnknown124->Add_To_Scene(true);\n\t\t\t\t}\n\t\t\t\tUnknown158[0]->Set_Hidden(true);\n\t\t\t\tUnknown158[1]->Set_Hidden(false);',
+                      '\t\t\t\tAudibleSound *sound = Unknown124;\n\t\t\t\tif (sound && !sound->Is_In_Scene() && !on) {\n\t\t\t\t\tsound->Add_To_Scene(true);\n\t\t\t\t}\n\t\t\t\tUnknown158[0]->Set_Hidden(true);\n\t\t\t\tUnknown158[1]->Set_Hidden(false);')),
+    'pos_top': r(('\tMatrix3D tm = PositionalState->Unknown_08(Client->Unknown10BC);\n', '\tMatrix3D tm = PositionalState->Unknown_08(Client->Unknown10BC);\n\tVector3 pos;\n'),
+                 ('\t\tVector3 pos = tm.Get_Translation();\n\t\tif (PositionalState->Get_Type() != 12', '\t\tpos = tm.Get_Translation();\n\t\tif (PositionalState->Get_Type() != 12')),
+    'dead1': r(('\t\t\tbool on = false;\n\n', '\t\t\tbool on = false;\n\t\t\tint dead0 = 0;\n')),
+    'dead2': r(('\t\t\tbool on = false;\n\n', '\t\t\tbool on = false;\n\t\t\tint dead0 = 0, dead1 = 0;\n')),
+    'dead3': r(('\t\t\tbool on = false;\n\n', '\t\t\tbool on = false;\n\t\t\tint dead0 = 0, dead1 = 0, dead2 = 0;\n')),
+}

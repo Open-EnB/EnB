@@ -1,0 +1,25 @@
+HYPOTHESIS = "0x695FE0: eax / edx of the two vtable loads swapped: an inline layer around the off block or the on call (VC6 numbers an inlined body's temporaries apart), or the bool compared through a local"
+FILE = 'app/client/pdaint.cpp'
+SYMBOL = 'PDAInterface::Unknown_695FE0'
+ADDRESS = 0x695FE0
+
+H = 'void PDAInterface::Unknown_695FE0(bool on)\n{\n'
+OFF_HELP = 'static inline void Unknown_Off(PDAInterface *pda) { pda->Unknown_695F40(); pda->Unknown_5C(); }\n'
+ON_HELP = 'static inline void Unknown_On(PDAInterface *pda) { pda->Activate(); }\n'
+C5_HELP = 'static inline void Unknown_Call5C(PDAInterface *pda) { pda->Unknown_5C(); }\n'
+BODY = '\tif (UnknownBC != on) {\n\t\tUnknownBC = on;\n\t\tif (!on) {\n\t\t\t%s\n\t\t\treturn;\n\t\t}\n\t\t%s\n\t}\n}\n'
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+i = src.index(H)
+BASE = src[i:src.index('\n}\n', i) + 3]
+def hk(text):
+    return [(BASE, text)] if text.index(H) else text
+FORMS0 = {
+    'off_helper': OFF_HELP + H + BODY % ('Unknown_Off(this);', 'Activate();'),
+    'on_helper': ON_HELP + H + BODY % ('Unknown_695F40();\n\t\t\tUnknown_5C();', 'Unknown_On(this);'),
+    'both_helpers': OFF_HELP + ON_HELP + H + BODY % ('Unknown_Off(this);', 'Unknown_On(this);'),
+    'c5_helper': C5_HELP + H + BODY % ('Unknown_695F40();\n\t\t\tUnknown_Call5C(this);', 'Activate();'),
+    'ifelse_off_helper': OFF_HELP + H + '\tif (UnknownBC != on) {\n\t\tUnknownBC = on;\n\t\tif (on) {\n\t\t\tActivate();\n\t\t} else {\n\t\t\tUnknown_Off(this);\n\t\t}\n\t}\n}\n',
+    'local_was': H + '\tbool was = UnknownBC;\n\tif (was != on) {\n\t\tUnknownBC = on;\n\t\tif (!on) {\n\t\t\tUnknown_695F40();\n\t\t\tUnknown_5C();\n\t\t\treturn;\n\t\t}\n\t\tActivate();\n\t}\n}\n',
+    'qualified_5c': H + BODY % ('Unknown_695F40();\n\t\t\tthis->Unknown_5C();', 'this->Activate();'),
+}
+FORMS = {k: hk(v) for k, v in FORMS0.items()}

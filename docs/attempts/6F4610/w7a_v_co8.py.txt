@@ -1,0 +1,30 @@
+HYPOTHESIS = "0x6F4610: the vtable eax / edx phase turns between the find and the sound's Is_In_Scene (a float accessor or double turn moved it, but the client copies turn as an int): the thrust state's reads (an int accessor of DeltaTemplateClass's Value, the on / full computed in other forms)"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+DT = 'app/shared/auxdata/delta_template.h'
+DA = '\tT Value;'
+OLD = '\t\t\t\tbool full = (t->Value == 2);\n\t\t\t\ton = (t->Value == 1 || Unknown_6FC970());\n'
+
+def r(new, hdr=None):
+    assert OLD in BASE
+    out = [(FILE, BASE, BASE.replace(OLD, new, 1))]
+    if hdr:
+        out.insert(0, (DT, DA, hdr + DA))
+    return out
+
+GV = '\tconst T &Get_Value() const { return(Value); }\n'
+GV2 = '\tT Get_Value() const { return(Value); }\n'
+FORMS = {
+    'get_value_ref': r('\t\t\t\tbool full = (t->Get_Value() == 2);\n\t\t\t\ton = (t->Get_Value() == 1 || Unknown_6FC970());\n', GV),
+    'get_value_val': r('\t\t\t\tbool full = (t->Get_Value() == 2);\n\t\t\t\ton = (t->Get_Value() == 1 || Unknown_6FC970());\n', GV2),
+    'on_if': r('\t\t\t\tbool full = (t->Value == 2);\n\t\t\t\tif (t->Value == 1 || Unknown_6FC970()) {\n\t\t\t\t\ton = true;\n\t\t\t\t}\n'),
+    'on_ternary': r('\t\t\t\tbool full = (t->Value == 2);\n\t\t\t\ton = (t->Value == 1) ? true : Unknown_6FC970();\n'),
+    'on_bool_local': r('\t\t\t\tbool full = (t->Value == 2);\n\t\t\t\tbool active = (t->Value == 1 || Unknown_6FC970());\n\t\t\t\ton = active;\n'),
+    'full_after_on_local': r('\t\t\t\tint value = t->Value;\n\t\t\t\tbool full = value == 2;\n\t\t\t\ton = value == 1 || Unknown_6FC970();\n'),
+}
