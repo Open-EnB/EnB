@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4970 |
-| 1 | neutral placeholder | 24389 |
+| 1 | neutral placeholder | 24391 |
 
 ## For review (score 3 and below)
 
@@ -6096,6 +6096,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_4F5140` | `app/client/mainview.cpp:1054` | untagged neutral name (D10) |
 | 1 | `Unknown_5103F0` | `app/client/mainview.cpp:1210` | untagged neutral name (D10) |
 | 1 | `Unknown_510420` | `app/client/mainview.cpp:1215` | untagged neutral name (D10) |
+| 1 | `Unknown_Find_Field_Layer` | `app/client/mainview.cpp:1390` | neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field) |
+| 1 | `Unknown_Find_Field` | `app/client/mainview.cpp:1390` | untagged neutral name (D10) |
 | 1 | `Unknown_512400` | `app/client/mainview.cpp:1409` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/mainview.cpp:1419` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/client/mainview.cpp:1423` | untagged neutral name (D10) |
@@ -14116,11 +14118,11 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_14` | `app/client/ui_mfd.cpp:426` | untagged neutral name (D10) |
 | 1 | `Unknown_5BD500` | `app/client/ui_mfd.cpp:489` | untagged neutral name (D10) |
 | 1 | `Unknown_5BD520` | `app/client/ui_mfd.cpp:493` | untagged neutral name (D10) |
-| 1 | `Unknown_6FF7A0` | `app/client/ui_mfd.cpp:644` | untagged neutral name (D10) |
-| 1 | `Unknown_24` | `app/client/ui_mfd.cpp:655` | untagged neutral name (D10) |
-| 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:670` | untagged neutral name (D10) |
-| 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:688` | untagged neutral name (D10) |
-| 1 | `Unknown_28` | `app/client/ui_mfd.cpp:697` | untagged neutral name (D10) |
+| 1 | `Unknown_6FF7A0` | `app/client/ui_mfd.cpp:646` | untagged neutral name (D10) |
+| 1 | `Unknown_24` | `app/client/ui_mfd.cpp:657` | untagged neutral name (D10) |
+| 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name (D10) |
+| 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:690` | untagged neutral name (D10) |
+| 1 | `Unknown_28` | `app/client/ui_mfd.cpp:699` | untagged neutral name (D10) |
 | 1 | `Unknown_MFD_Field` | `app/client/ui_mfd.cpp:885` | neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client |
 | 1 | `Unknown_MFD_Find` | `app/client/ui_mfd.cpp:885` | untagged neutral name (D10) |
 | 1 | `Unknown10BC` | `app/client/ui_mfd.cpp:894` | untagged neutral name (D10) |
@@ -29156,7 +29158,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `LandDecorationVertexStruct` | `app/shared/unknown_474530.cpp:481` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
 | 2 | `Land_Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:535` | after what it does |
 | 2 | `std:` | `app/shared/unknown_474530.cpp:571` | after what it does |
-| 2 | `LandVertexStruct` | `app/shared/unknown_474530.cpp:890` | the patch vertex, FVF 0x202 (0x4746C0) |
+| 2 | `LandVertexStruct` | `app/shared/unknown_474530.cpp:893` | the patch vertex, FVF 0x202 (0x4746C0) |
 | 2 | `type, ini, name` | `app/shared/unknown_480b10.h:30` | what they are |
 | 2 | `Save` | `app/shared/unknown_480b10.h:33` | what it does |
 | 2 | `Update` | `app/shared/unknown_480b10.h:34` | what it does |
