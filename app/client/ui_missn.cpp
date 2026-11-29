@@ -682,20 +682,20 @@ void MissionInterface::Unknown_5C6610()
 
 
 // 0x5C66D0
-// NOT EXACT: register (the client reloads CurrentMissions[CurrentMission] for the packets' arguments, hoisted above the branch; this keeps the FAIL_IF's pointer)
+// The mission is a reference to its CurrentMissions slot: the client rereads the slot for the packets' arguments
 void MissionInterface::Unknown_5C66D0()
 {
 	FAIL_IF(NO_CURRENT_MISSION == CurrentMission) return;
 	FAIL_IF(!CurrentMissions[CurrentMission]) return;
 	FAIL_IF(!Client) return;
 
-	int id = CurrentMissions[CurrentMission]->ID.Value;
+	DeltaMission *const &m = CurrentMissions[CurrentMission];
 	int playerid = ((ClientClass *)Client)->Unknown1138;
 	if (UnknownC0) {
-		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, id));
+		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);
 	} else {
-		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, id));
+		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
 	Unknown_5C5DB0(-1);
 }

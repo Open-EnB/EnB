@@ -211,7 +211,7 @@ RenderObjClass *Bar3DClass::Clone() const
 {
 	return new Bar3DClass(*this);
 }
-// NOT EXACT: 0.93, shape: the client stores distance * OffsetScale and compares Offset against it in memory (fcom [esp+0x10], Offset kept on je); every Max / MAX / max / if / ternary form tried keeps it on the FPU stack (fcomp st(1)); std::_cpp_max stores it but selects through a pointer
+// NOT EXACT: order (masked 4): Offset copied to a local stores distance * OffsetScale and compares in memory like the client; left: our Offset load sits above the scale load (client: after the store) and Move_Vertex(4) loads X before the vtable
 void Bar3DClass::Render(RenderInfoClass &rinfo)
 {
 	SphereClass sphere = Target->Get_Bounding_Sphere();
@@ -226,7 +226,7 @@ void Bar3DClass::Render(RenderInfoClass &rinfo)
 	}
 	float height = (scale * HeightScale < Height) ? Height : scale * HeightScale;
 	float width = (scale * WidthScale < Width) ? Width : scale * WidthScale;
-	float y = WWMath::Max(Offset, scale * OffsetScale) + sphere.Radius;
+	float off = Offset; float y = WWMath::Max(off, scale * OffsetScale) + sphere.Radius;
 
 
 	Vector3 bottom_left(width * -0.5f, y - height * 0.5f, 0);
