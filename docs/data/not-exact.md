@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-387 entries in 205 files.
+383 entries in 204 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -125,10 +125,6 @@ edit the comments in the code, not this file.
 | `app/client/html/image/gifload.cpp:334` | `HtmlGifImageClass::Decode` | marker | NOT EXACT: 0x76D990, functional (D64): Bennett's structure and the client's branch order (11-26 counter form, len = 0 at its declaration: B12); left: the client pushes ebx / ebp at entry where ours pushes them after the two early returns (a result local through one exit gives the pushes but merges the return-0 exit) |
 | `app/client/html/image/image.cpp:27` | `HtmlImageClass::Draw` | marker | NOT EXACT: 0x76E610, functional (D64): the client builds dest at x, y and subtracts the clip origin in place after the second Get_Width / Get_Height pair (frame order); no form tried matches (see attempts.csv) |
 | `app/client/influence.cpp:125` | `NebulaClass::NebulaClass` | marker | NOT EXACT (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61): VC6 schedules the last block in 80-instruction chunks and the client chunk starts 4 units earlier (4 unreferenced labels before sky_color make it exact: a diagnostic, not the source) |
-| `app/client/inv_data_peek.cpp:155` | `InvDataPeekClass::Get_Instance_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A090 |
-| `app/client/inv_data_peek.cpp:163` | `InvDataPeekClass::Get_Instance_Activated_Effect_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A270 |
-| `app/client/inv_data_peek.cpp:171` | `InvDataPeekClass::Get_Instance_Equip_Effect_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A450 |
-| `app/client/inv_data_peek.cpp:261` | `InvDataPeekClass::Get_Builder_Name` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A8C0 |
 | `app/client/inv_render.cpp:178` | `InventoryRenderClass::Update_Render` | marker | NOT EXACT: 0x68C6B0, masked residue 8 (was 27): Get_Roman_Numeral and 0x68EAE0 out of line as the client's through the two layers and one dead read (D272); left: the client releases inv_data through lea ecx,[eax+0x18] and loads level after the release 0x68C6B0 |
 | `app/client/inv_render.cpp:631` | `Unknown68DC20Class::Update_Render` | marker | NOT EXACT: 0x68E360, masked residue 15 rows: register only: ours evaluates the two sound ternaries into eax for one merged call, the client pushes the literals in each branch 0x68E360 |
 | `app/client/inv_render.cpp:1014` | `Unknown68DC20Class::Unknown_28` | marker | NOT EXACT: 0x68F510, 22 rows: the client multiplies by -3600000 and adds; it calls max_size and _Eos in the last append 0x68F510 |
