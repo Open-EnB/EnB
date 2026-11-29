@@ -1,9 +1,15 @@
 {
   "base": "94f75ea2a4486718c947729216755cbf4e70775a",
   "target": "0x4C34D0",
-  "compiled_inputs": 9,
+  "compiled_inputs": 10,
   "noncompiled_inputs": 3,
   "runs": [
+    {
+      "file": "claim359-astra-inclass.json",
+      "run": "astra_inclass",
+      "compiled": true,
+      "executable_bytes": 595
+    },
     {
       "file": "claim359-terra1-break.json",
       "run": "terra1_break",

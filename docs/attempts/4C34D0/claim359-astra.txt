@@ -1,0 +1,60 @@
+Claim 359: fresh Astra high investigation; park 0x4C34D0 unchanged.
+
+One approved compiler invocation, astra_inclass, following a read-only evidence
+audit. No C/C++ source kept, no production/index/GitHub writes. Exclusive Wine
+gate released after the completed runner. The previously recorded nine compiled
+inputs remain historical; this pass adds exactly one changed compiled input.
+
+New lever tested: in-class instead of out-of-class Set definition. Unlike prior
+include-order trials, workflow.md 3.4 (template-static numbering initializers)
+documents a distinct frontend instantiation pass for these placements; 3.2
+confirms virtual template members compile on instantiation. XSTRING declares
+npos without an initializer at line 63 and defines it at lines 598-600. Earlier
+binding of concrete std::string operations was a specific testable hypothesis,
+not a claim that the timing mechanism had already been established for npos.
+
+The overlay moves the real Set body into its class and the unchanged real
+factory below Get. Set body bytes and assertion lines 66/72/93 are unchanged,
+as are field layout, signatures and inherited virtual slots. No added operation,
+synthetic helper, forced load, flags, pragmas or include/path change was used.
+Nearby accessor declarations support no unique original placement; this was a
+diagnostic based on the documented compiler mechanism, not recovered source.
+
+Result: target duplicates baseline, 595 executable bytes (608 including padding)
+against retail's 609. All four missing npos memory operands remain folded.
+Target has 19 relocations, zero to npos; its sole changed relocation spelling is
+the generated EH label $L25506 -> $L25239. Raw COFF-span SHA-256:
+05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6.
+Executable relocation-masked regex SHA-256 (CoffObject.pattern):
+ee610fb87c15034c663d1c128ba1de72f296b11d3eeb5971b6b9a9579e2a1e8c.
+Both equal baseline under the same measurement; hashes of full-span regexes
+used by older grouping scripts are a different representation.
+
+All 84 file/address pairs and 84 symbol/address pairs are unchanged. Every
+same-name function has identical raw/masked body; no functions added or removed.
+Recursive relocation inspection also preserves Set's 17 reachable COFF sections
+and 258 sections reachable from all functions, including EH/data/external names,
+up to 83 generated label renamings. BSS was treated as zero-initialized storage.
+This establishes duplication of the baseline graph, not retail equivalence.
+explain.py remains relocation (independent D283 path payload), masked residue 6.
+
+The actual XSTRING/retail evidence still supports current find(char,pos)'s
+algorithm. First-of pointer/count reverses memchr's buffer/iteration roles.
+Same-TU existing npos loads rule out symbol-emission-only explanations. Get's
+mixed folding and _Eos call discrepancy remain useful evidence, but Get is
+outside this singleton claim and was not edited or rebuilt independently.
+LegoSplitStruct's historical addition still does not isolate a transferable
+compiler mechanism; the actual commit changed header and genuine definitions.
+
+No supported further local lever remains. A duplicate closes this placement
+direction; alternate in-class arrangements or qualification sweeps would have
+no new evidence. Reopen for a genuine omitted definition/earlier instantiation
+supported by retail/source, or a demonstrated compiler mechanism tied to these
+specific member sites. D283's tools-first item remains independent.
+
+Header base SHA: 933c6e23feeef6dc5dd68a973bd9ea282ddb7b005a5b7fe3240940ddcbc8fd96.
+Header input SHA: 414a205a90ec16e9020fdfc23ec2238b7bef2e29ca544d4594c6f02a6ad77d6b.
+Replay record: ../runs/astra_inclass/input.json. Scratch: hypothesis.txt,
+make_overlay.py, overlay/, overlay-meta.json, inspect_result.py, result.json,
+relocation-graph.json, set-objdiff.txt and set-explain.json beside this report.
+Model: gpt-6.2-astra high. Accountable remains @vessellaj.

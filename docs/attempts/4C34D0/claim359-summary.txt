@@ -60,8 +60,29 @@ to the current find implementation. Text.npos has the same concrete string
 lookup without a demonstrated distinct compiler mechanism. Earlier template
 instantiation or member placement lacks an independently supported missing
 definition. No forced loads, volatile, synthetic ODR uses, dead helpers,
-pragmas or flag workarounds were tested. No Astra escalation: the user's
-active saved workflow requires explicit instruction.
+pragmas or flag workarounds were tested.
+
+The user subsequently requested an Astra high investigation. Astra and root
+identified a specific documented lever: in-class versus out-of-class template
+members are processed in different VC6 instantiation passes. XSTRING declares
+npos before defining its initializer. One new diagnostic moved the unchanged
+Set body into its class, preserving assertions, fields, inherited virtual slots
+and genuine helper behavior. This was a new experiment, not another include
+spelling or loop sweep.
+
+The Astra diagnostic is a raw/masked duplicate of baseline: 595 executable
+bytes and no npos relocations. All 84 file/address and symbol/address pairs
+remain unchanged. No function symbols were added or removed; all same-named
+function bodies have identical raw/masked code. Relocation graph comparison
+accounts for generated-label renames without a graph difference. This is
+comparison against baseline, not proof of parity with retail. No source change
+is kept. The documented placement lever did not explain the constant folding;
+no meaningful supported follow-up remained. The function stays parked.
+
+The claim now totals ten compiled changed inputs and three noncompiled guard
+failures. Nine target bodies duplicate baseline and one loop form is worse.
+All 13 source records replay successfully. Earlier nine-form descriptions
+above describe the initial Terra pass; Astra contributed one additional form.
 
 Reopen only with specific retail/source or reproducible compiler evidence
 explaining these template-member sites, or a genuine missing helper or
@@ -69,10 +90,10 @@ definition. Respect parked status and D283's tools-first dependency.
 
 Replay a source record: read each input from its base_revision, verify its
 base_sha256, apply edits in reverse offset order, then verify input_sha256.
-All 12 roundtrips were checked against actual runner inputs before staging.
+All 13 roundtrips were checked against actual runner inputs before staging.
 Records contain source edits, hashes and diagnostic metadata, not object
 bytes, retail listings, binaries, captures or game-install data. Local scratch
 is .work/claim-359; it is unnecessary for replaying the source patches.
 
-Models: gpt-6.1-terra high/xhigh and gpt-6.1-sol high.
+Models: gpt-6.1-terra high/xhigh, gpt-6.1-sol high, and gpt-6-astra high.
 Accountable: @vessellaj.

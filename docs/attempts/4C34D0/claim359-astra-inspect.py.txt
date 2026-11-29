@@ -1,0 +1,107 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+R = Path('/home/dev/Projects/EnB')
+W = R / '.work/claim-359'
+O = W / 'astra'
+sys.path.insert(0, str(R / 'tools/re'))
+from objmatch import CoffObject
+
+name = '?Set@?$KVArrayAccessorClass@M@@UAEXPBD@Z'
+def inspect(run):
+    path = W / 'runs' / run / 'avatar_desc/avatar_desc.obj'
+    obj = CoffObject(str(path))
+    rows = {}
+    for sym, sec, start, end in obj.functions():
+        body = obj.data[obj.sections[sec]['raw'] + start:obj.sections[sec]['raw'] + end]
+        pattern, fixed, executable = obj.pattern(sec, start, end)
+        masked = bytearray(body)
+        for off, width, kind in obj.relocated(sec, start, end-start):
+            masked[off:off+width] = bytes(width)
+        rels = [[off, width, kind, target['name'], add.hex()]
+                for off, width, kind, target, add in obj.reloc_targets(sec, start, end-start)]
+        rows[sym] = {'span': end-start, 'executable': executable,
+                     'raw_sha': hashlib.sha256(body).hexdigest(),
+                     'pattern_sha': hashlib.sha256(pattern).hexdigest(),
+                     'zero_masked_sha': hashlib.sha256(masked).hexdigest(),
+                     'relocations': rels}
+    return rows
+
+base = inspect('baseline')
+new = inspect('astra_inclass')
+delta = {'added_symbols': sorted(new.keys() - base.keys()),
+         'removed_symbols': sorted(base.keys() - new.keys()),
+         'raw_changed': [n for n in base.keys() & new.keys() if base[n]['raw_sha'] != new[n]['raw_sha']],
+         'masked_changed': [n for n in base.keys() & new.keys() if base[n]['pattern_sha'] != new[n]['pattern_sha']],
+         'relocations_changed': [n for n in base.keys() & new.keys() if base[n]['relocations'] != new[n]['relocations']]}
+for key in delta:
+    delta[key].sort()
+result = {'baseline_set': base[name], 'candidate_set': new[name], 'whole_object_function_delta': delta}
+for kind in ['pairs', 'symbol_pairs']:
+    a = json.loads((W / 'runs/baseline/result.json').read_text())[kind]
+    b = json.loads((W / 'runs/astra_inclass/result.json').read_text())[kind]
+    aset, bset = set(map(tuple, a)), set(map(tuple, b))
+    result[kind] = {'before': len(aset), 'after': len(bset),
+                    'gained': sorted(bset - aset), 'lost': sorted(aset - bset)}
+(O / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+print(json.dumps({k:v for k,v in result.items() if k not in ['baseline_set', 'candidate_set']}, indent=2))
+print(json.dumps({k:v for k,v in new[name].items() if k != 'relocations'}, indent=2))
+os.environ['ENB_RETAIL_INSTALL'] = '/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+obj = W / 'runs/astra_inclass/avatar_desc/avatar_desc.obj'
+for tool, filename, extra in [('objdiff.py', 'set-objdiff.txt', []),
+                              ('explain.py', 'set-explain.json', ['--json'])]:
+    proc = subprocess.run([sys.executable, str(R / 'tools/re' / tool), str(obj), name, '0x4C34D0'] + extra,
+                          capture_output=True, text=True)
+    (O / filename).write_text(proc.stdout + proc.stderr)
+    print(tool, proc.returncode)
+
+# Compare generated label destinations recursively, without accepting labels
+# solely because their spelling differs by a number. Section-local positions,
+# literal bytes, relocation offsets/types/addends and external names must agree.
+a = CoffObject(str(W / 'runs/baseline/avatar_desc/avatar_desc.obj'))
+b = CoffObject(str(obj))
+am = {s['name']: s for s in a.symbols}
+bm = {s['name']: s for s in b.symbols}
+seen = set()
+renames = set()
+def same_symbol(x, y):
+    assert x['value'] == y['value'], (x, y)
+    if x['section'] <= 0 or y['section'] <= 0:
+        assert (x['section'], x['name']) == (y['section'], y['name']), (x, y)
+        return
+    if x['name'] != y['name']:
+        renames.add((x['name'], y['name']))
+    pair = (x['section'] - 1, y['section'] - 1)
+    if pair in seen:
+        return
+    seen.add(pair)
+    xs, ys = a.sections[pair[0]], b.sections[pair[1]]
+    assert (xs['size'], xs['name'], xs['flags']) == (ys['size'], ys['name'], ys['flags'])
+    xb = a.data[xs['raw']:xs['raw']+xs['size']] if xs['raw'] else bytes(xs['size'])
+    yb = b.data[ys['raw']:ys['raw']+ys['size']] if ys['raw'] else bytes(ys['size'])
+    assert xb == yb, {'baseline_symbol': x['name'], 'candidate_symbol': y['name'],
+                      'section': xs['name'], 'differences': [(i, p, q) for i, (p, q) in enumerate(zip(xb, yb)) if p != q]}
+    xr = a.reloc_targets(pair[0], 0, xs['size'])
+    yr = b.reloc_targets(pair[1], 0, ys['size'])
+    assert len(xr) == len(yr)
+    for p, q in zip(xr, yr):
+        assert p[:3] == q[:3] and p[4] == q[4]
+        same_symbol(p[3], q[3])
+same_symbol(am[name], bm[name])
+target_sections = len(seen)
+failures = []
+for function in base.keys() & new.keys():
+    try:
+        same_symbol(am[function], bm[function])
+    except AssertionError as error:
+        failures.append({'function': function, 'error': str(error)})
+graph = {'set_reachable_sections_compared': target_sections,
+         'all_function_reachable_sections_compared': len(seen),
+         'all_function_graph_failures': failures,
+         'equivalent_with_generated_label_renames': sorted(renames)}
+(O / 'relocation-graph.json').write_text(json.dumps(graph, indent=2) + '\n')
+print(json.dumps({'graph_sections': len(seen), 'generated_renames': len(renames)}))
