@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-368 entries in 196 files.
+367 entries in 196 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -367,7 +367,6 @@ edit the comments in the code, not this file.
 | `app/shared/unknown_46c730.cpp:811` | `LandClass::Unknown_470F80` | marker | NOT EXACT: field-offset (289 masked rows, from 293: the corners' zero-offset byte sums load j2 j0 j3 j1, the client j1 j2 j0 j3; the inner rows run on the k1 set with k2 as partner (the client's registers in the row loops); attempts.csv 0x470F80) |
 | `app/shared/unknown_46c730.cpp:1076` | `LandClass::Compute_Horizons` | marker | NOT EXACT: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80) |
 | `app/shared/unknown_474530.cpp:62` | `LandClass::Render` | marker | NOT EXACT: written from the pseudocode (0x474B30); VIDTEST's land scene runs it (D101). The world transforms are the client's Set_Transform(D3DTS_WORLD, identity) (its ??_H arrays and the flags' and ~WORLD_IDENTITY \| WORLD_CHANGED), not Set_World_Identity. From the client's bytes (PT5, 2026-11-20; masked residue 2279 -> 261, frame 0x33C as the client): the static sea list default-constructed (Vect... |
-| `app/shared/unknown_474530.cpp:489` | `LandClass::Create_Decorations` | marker | NOT EXACT: frame and inline-budget (the client's calls and frame size 0x109C; the slots differ (the decorations at esp+0x2C, the client's at +0x34) and the decorations' destructor calls _Destroy where the client's is inline). Read from the client: Load_Prototype_Names 0x478970 inlined, the prototype count in a local, a counted loop, the transform as an identity Matrix3D turned by Rotate_Z (c + 0, ... |
 | `app/shared/unknown_474530.cpp:621` | `LandClass::Build_Decorations` | marker | NOT EXACT: 5 masked rows (attempts.csv 0x47A2F0): the client's RefCountPtr form (0x47A2F0 = VIDTEST 0x416170); the record loop on its own counter p gives the client's [ptr + IV] and all but 5 x87 rows (w * (-X) in the inlined Rotate_Vector); left: frame slots: the client keeps the record counter in i's slot -0x20 and gi at -0x14 (ours gi -0x20, p apart, the check loop's info / texture and the prot... |
 | `app/shared/unknown_474530.cpp:913` | `LandPatchClass::Build_Vertices` | marker | NOT EXACT: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before; i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790) |
 | `app/shared/unknown_499180.cpp:19` | `Unknown_4991F0` | marker | NOT EXACT: x87 operand order (masked residue 2, registers only: the divisor's first product loads (*RayDirection)[0] and multiplies by PlaneNormal[0] at 0x4992D3, the client the other way round; equal values); every sum's association and every other load is the client's; attempts.csv 0x4991F0 @0x4991F0 |
