@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-390 entries in 207 files.
+389 entries in 206 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -125,7 +125,6 @@ edit the comments in the code, not this file.
 | `app/client/html/image/gifload.cpp:334` | `HtmlGifImageClass::Decode` | marker | NOT EXACT: 0x76D990, functional (D64): Bennett's structure and the client's branch order (11-26 counter form, len = 0 at its declaration: B12); left: the client pushes ebx / ebp at entry where ours pushes them after the two early returns (a result local through one exit gives the pushes but merges the return-0 exit) |
 | `app/client/html/image/image.cpp:27` | `HtmlImageClass::Draw` | marker | NOT EXACT: 0x76E610, functional (D64): the client builds dest at x, y and subtracts the clip origin in place after the second Get_Width / Get_Height pair (frame order); no form tried matches (see attempts.csv) |
 | `app/client/influence.cpp:125` | `NebulaClass::NebulaClass` | marker | NOT EXACT (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61): VC6 schedules the last block in 80-instruction chunks and the client chunk starts 4 units earlier (4 unreferenced labels before sky_color make it exact: a diagnostic, not the source) |
-| `app/client/inv_data.cpp:163` | `InvDataClass::Unknown_20` | marker | NOT EXACT: functional from the pseudocode (D64) 0x688B90 |
 | `app/client/inv_data_peek.cpp:155` | `InvDataPeekClass::Get_Instance_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A090 |
 | `app/client/inv_data_peek.cpp:163` | `InvDataPeekClass::Get_Instance_Activated_Effect_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A270 |
 | `app/client/inv_data_peek.cpp:171` | `InvDataPeekClass::Get_Instance_Equip_Effect_Info` | marker | NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730) 0x68A450 |
@@ -265,7 +264,7 @@ edit the comments in the code, not this file.
 | `app/client/ui_ship_cust.cpp:1489` | `StarbaseShipCustomizeInterface::Unknown_61DBF0` | marker | NOT EXACT: register (0.62: the client loads the avatar id into eax, VC6 here into edx; the rest is the same) |
 | `app/client/ui_ship_cust.cpp:2143` | `StarbaseShipCustomizeInterface::Unknown_61F250` | marker | NOT EXACT: functional (D64) @0x61F250 |
 | `app/client/ui_shipcust.cpp:232` | `Unknown620D20Class::Unknown_621390` | marker | NOT EXACT: functional (D64) @0x621390 |
-| `app/client/ui_shipcust.cpp:1349` | `ShipCustomizeInterface::Unknown_624E50` | marker | NOT EXACT: functional (D64) @0x624E50 |
+| `app/client/ui_shipcust.cpp:1349` | `ShipCustomizeInterface::Unknown_624E50` | marker | NOT EXACT: shape (masked residue 5, D18: ours loads Page into eax before the u / v FPU block, the client compares [Page] after the v store; Control_Bone's this set before the tm[1][3] store) @0x624E50 |
 | `app/client/ui_shipcust.cpp:1908` | `ShipCustomizeInterface::Unknown_627200` | marker | NOT EXACT: functional (D64) @0x627200 |
 | `app/client/ui_skills.cpp:187` | `UISkillsClass::Unknown_62D730` | marker | NOT EXACT: functional (D64), from the pseudocode |
 | `app/client/ui_starbase.cpp:678` | `StarbaseInterface::Unknown_54` | marker | NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the '%s_%dmd' animated models (PT3: client bytes read as source, ... |
