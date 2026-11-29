@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4976 |
-| 1 | neutral placeholder | 24396 |
+| 1 | neutral placeholder | 24397 |
 
 ## For review (score 3 and below)
 
@@ -2421,6 +2421,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_728180` | `app/client/cpacket.cpp:384` | untagged neutral name (D10) |
 | 1 | `Unknown715AB0Class` | `app/client/cpacket.cpp:389` | untagged neutral name (D10) |
 | 1 | `Unknown_715C20` | `app/client/cpacket.cpp:395` | untagged neutral name (D10) |
+| 1 | `Positional_State` | `app/client/cpacket.cpp:402` | neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads |
 | 1 | `requests` | `app/client/cpacket.cpp:419` | what it counts |
 | 1 | `Unknown717010Class` | `app/client/cpacket.cpp:425` | untagged neutral name (D10) |
 | 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name (D10) |
@@ -8555,16 +8556,16 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:470` | untagged neutral name (D10) |
 | 1 | `Unknown_515120` | `app/client/ship_pip.cpp:472` | untagged neutral name (D10) |
 | 1 | `Unknown_6C` | `app/client/ship_pip.cpp:482` | untagged neutral name (D10) |
-| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:550` | untagged neutral name (D10) |
-| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:551` | untagged neutral name (D10) |
-| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:551` | untagged neutral name (D10) |
-| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:562` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ship_pip.cpp:580` | untagged neutral name (D10) |
-| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:626` | untagged neutral name (D10) |
-| 1 | `Unknown14` | `app/client/ship_pip.cpp:686` | untagged neutral name (D10) |
-| 1 | `Unknown_08` | `app/client/ship_pip.cpp:686` | untagged neutral name (D10) |
-| 1 | `Unknown0018` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/ship_pip.cpp:689` | untagged neutral name (D10) |
+| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:551` | untagged neutral name (D10) |
+| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:552` | untagged neutral name (D10) |
+| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:552` | untagged neutral name (D10) |
+| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:563` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ship_pip.cpp:581` | untagged neutral name (D10) |
+| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:627` | untagged neutral name (D10) |
+| 1 | `Unknown14` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
+| 1 | `Unknown_08` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
+| 1 | `Unknown0018` | `app/client/ship_pip.cpp:688` | untagged neutral name (D10) |
+| 1 | `Unknown_30` | `app/client/ship_pip.cpp:690` | untagged neutral name (D10) |
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.h:33` | untagged neutral name (D10) |
 | 1 | `type` | `app/client/ship_pip.h:38` | neutral |
 | 1 | `event, x, y, mask` | `app/client/ship_pip.h:41` | GadgetClass's |
