@@ -21,7 +21,7 @@ static float Unknown_B04AF0 = 0.4f;				// NAME 1: neutral (D10): dock.ini's Spee
 static float Unknown_B04AF4 = 1000.0f;			// NAME 1: neutral (D10): EnterLead / ExitLead default
 static float Unknown_B04AF8 = 90.0f;			// NAME 1: neutral (D10): Angle default (degrees)
 static float Unknown_B04AFC = 1.5f;				// NAME 1: neutral (D10): Radius default
-
+static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->Unknown18 = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
 // The 3x3 part of tm applied to v (0x792750's form: inline, rows built right to left, no translation)
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v)	// NAME 1: neutral (D10)
 {
@@ -269,8 +269,8 @@ void DockCameraControllerClass::Unknown_792750()
 	Matrix3D tm;
 	tm.Obj_Look_At(start, end, 0.0f);
 	Vector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
-	Unknown0C->Unknown14 = true;
-	Unknown0C->Unknown18 = Client->AvatarID;
+	Unknown_Dock_Set14(Unknown0C);
+	Unknown_Dock_Set18(Unknown0C, Client->AvatarID);
 	Unknown0C->Unknown_04();
 	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->Unknown10BC, ship->PositionalState);
 }
@@ -290,4 +290,8 @@ void DockCameraControllerClass::Unknown_792750()
 ** (D5, 2026-11-28) The Duration test is a plain 'Flags & 1': the client issues its 'test byte ptr [esi+8], 1'
 ** between the Duration fmul and its fstp, which a volatile read does not allow; the target's id is a local
 ** (Find_Object(id)), the inline layer the client's eax / ecx / edx rotation from Get_Avatar on needs.
+** (D16, 2026-11-28) The module's +0x14 and +0x18 stores go through two inline setters (Unknown_Dock_Set14 /
+** Set18, one line between the statics and Unknown_Rotate, no line shift): the client reloads Client into eax
+** after the +0x14 store and puts the module in ecx (eax / ecx / eax); the plain stores give ecx / edx / eax,
+** the +0x18 setter alone 3 rows, both setters exact. The sibling controllers' plain stores are exact as they are.
 */

@@ -1,0 +1,78 @@
+HYPOTHESIS = ('0x792750 D16 b1 (lever workflow.md 3.1.2 off-by-one register rotation = one inline layer more or less; '
+              'the local-in-push-order lever): r38, ours loads Client into ecx where the client reuses eax. Locals read '
+              'in the client\'s load order (Client, then Unknown0C) at the +0x18 store; an inline layer at the Position / '
+              '+0x14 sites; a module local at the Unknown_04 call')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+POS = '\tVector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }\n'
+U14 = '\tUnknown0C->Unknown14 = true;\n'
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+V4 = '\tUnknown0C->Unknown_04();\n'
+B24 = '\n\n// The 3x3 part of tm applied to v'
+
+
+def H(text):
+    return (B24, '\n' + text + '\n// The 3x3 part of tm applied to v')
+
+
+HPOS = 'static inline void Unknown_Dock_Set_Position(CameraModule79C8E0Class *m, const Vector3 &p) { m->Position.X = p.X; m->Position.Y = p.Y; m->Position.Z = p.Z; }'
+HPOSV = 'static inline void Unknown_Dock_Set_Position(CameraModule79C8E0Class *m, Vector3 p) { m->Position.X = p.X; m->Position.Y = p.Y; m->Position.Z = p.Z; }'
+H14 = 'static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; }'
+
+FORMS = {
+    'two_locals': [(AV, '\t{ SpaceClientClass *client = Client; CameraModule79C8E0Class *module = Unknown0C; module->Unknown18 = client->AvatarID; }\n')],
+    'two_locals_rev': [(AV, '\t{ CameraModule79C8E0Class *module = Unknown0C; SpaceClientClass *client = Client; module->Unknown18 = client->AvatarID; }\n')],
+    'client_local': [(AV, '\t{ SpaceClientClass *client = Client; Unknown0C->Unknown18 = client->AvatarID; }\n')],
+    'module_local': [(AV, '\t{ CameraModule79C8E0Class *module = Unknown0C; module->Unknown18 = Client->AvatarID; }\n')],
+    'two_locals_v4': [(AV + V4, '\t{ SpaceClientClass *client = Client; CameraModule79C8E0Class *module = Unknown0C; module->Unknown18 = client->AvatarID; }\n\tUnknown0C->Unknown_04();\n')],
+    'v4_local': [(V4, '\t{ CameraModule79C8E0Class *module = Unknown0C; module->Unknown_04(); }\n')],
+    'setpos': [H(HPOS), (POS, '\tVector3 position = tm * offset; Unknown_Dock_Set_Position(Unknown0C, position);\n')],
+    'setpos_val': [H(HPOSV), (POS, '\tVector3 position = tm * offset; Unknown_Dock_Set_Position(Unknown0C, position);\n')],
+    'set14': [H(H14), (U14, '\tUnknown_Dock_Set14(Unknown0C);\n')],
+    'setpos_set14': [H(HPOS + ' ' + H14), (POS, '\tVector3 position = tm * offset; Unknown_Dock_Set_Position(Unknown0C, position);\n'),
+                     (U14, '\tUnknown_Dock_Set14(Unknown0C);\n')],
+    'u14_module_local': [(U14, '\t{ CameraModule79C8E0Class *module = Unknown0C; module->Unknown14 = true; }\n')],
+    'pos_block_open': [(POS, '\tVector3 position = tm * offset; CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z;\n')],
+}
+HYPOTHESIS = ('0x792750 D16 b2 (lever 3.1.2 off-by-one rotation = one inline layer): r38 (ours ecx/edx/eax for '
+              'Client / Unknown0C / AvatarID, the client eax/ecx/eax): D5\'s +0x18 setter (3) combined with layers '
+              'at the +0x14, Position and Unknown_04 sites; a layer at Unknown_04 alone; reference / block forms')
+FILE = 'app/client/camctrl_dock.cpp'
+SYMBOL = ''
+ADDRESS = 0x792750
+
+POS = '\tVector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }\n'
+U14 = '\tUnknown0C->Unknown14 = true;\n'
+AV = '\tUnknown0C->Unknown18 = Client->AvatarID;\n'
+V4 = '\tUnknown0C->Unknown_04();\n'
+B24 = '\n\n// The 3x3 part of tm applied to v'
+
+
+def H(text):
+    return (B24, '\n' + text + '\n// The 3x3 part of tm applied to v')
+
+
+HPOS = 'static inline void Unknown_Dock_Set_Position(CameraModule79C8E0Class *m, const Vector3 &p) { m->Position.X = p.X; m->Position.Y = p.Y; m->Position.Z = p.Z; }'
+H14 = 'static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; }'
+H18 = 'static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->Unknown18 = id; }'
+H04 = 'static inline void Unknown_Dock_Start(CameraModuleClass *m) { m->Unknown_04(); }'
+S18 = (AV, '\tUnknown_Dock_Set18(Unknown0C, Client->AvatarID);\n')
+S14 = (U14, '\tUnknown_Dock_Set14(Unknown0C);\n')
+SPOS = (POS, '\tVector3 position = tm * offset; Unknown_Dock_Set_Position(Unknown0C, position);\n')
+S04 = (V4, '\tUnknown_Dock_Start(Unknown0C);\n')
+
+FORMS = {
+    'set18': [H(H18), S18],
+    'set18_set14': [H(H14 + ' ' + H18), S14, S18],
+    'set18_setpos': [H(HPOS + ' ' + H18), SPOS, S18],
+    'set18_start': [H(H18 + ' ' + H04), S18, S04],
+    'start': [H(H04), S04],
+    'set14_start': [H(H14 + ' ' + H04), S14, S04],
+    'set14_set18_start': [H(H14 + ' ' + H18 + ' ' + H04), S14, S18, S04],
+    'module_ref': [(AV, '\t{ CameraModule79C8E0Class &module = *Unknown0C; module.Unknown18 = Client->AvatarID; }\n')],
+    'av_comma_v4': [(AV + V4, '\tUnknown0C->Unknown18 = Client->AvatarID, Unknown0C->Unknown_04();\n\n')],
+    'u14_u18_comma': [(U14 + AV, '\tUnknown0C->Unknown14 = true, Unknown0C->Unknown18 = Client->AvatarID;\n\n')],
+    'av_two_locals_rev_av': [(AV, '\t{ CameraModule79C8E0Class *module = Unknown0C; SpaceClientClass *client = Client; unsigned avatar = client->AvatarID; module->Unknown18 = avatar; }\n')],
+}
