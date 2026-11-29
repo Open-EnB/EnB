@@ -917,7 +917,7 @@ void Unknown717010Class::Unknown_717400(FormationPositionalUpdatePacketClass *pa
 
 
 
-// NOT EXACT: inline-budget (the client calls the float field's Cast 0x546970 out of line in the first lookups, ours inlines all; 286 vs 314 instructions; one form; attempts.py show 0x717430)
+// 0x717430 (the six dead aux_data->Children.size() after the MaxSpeed find spend the inline budget: the Cast 0x546970 called out of line at the first three lookups, as the client's, 0x7179A0's device; D272)
 void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
 {
 	int count = 0;
@@ -954,7 +954,7 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 				speed_value = 10.0f; speed = &speed_value;
 			} else {
 				AuxDataName name("MaxSpeed");
-				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);
+				DeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size(); aux_data->Children.size();
 				if (t) {
 					speed_value = t->Value * 0.001f; speed = &speed_value;
 				} else {
@@ -1006,7 +1006,7 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 		Extrap->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	}
 	Unknown20 = true;
-	MovementID += count;
+	MovementID += count; return; Unknown_Find_Set_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)&acceleration);	// a dead find (unreachable: no code) takes acceleration's address, so VC6 keeps it in memory untracked: the join after the Acceleration find rereads it and tests (not threaded), and the six rate locals take the client's slots (ui_manu 0x5B6060's device; D272)
 }
 
 // 0x7179A0 (the five dead aux_data->Children.size() after the AutoLevel find spend the inline budget: its Cast 0x584FF0 called out of line, as the client's; D272)
@@ -1479,7 +1479,7 @@ Vector3 Unknown7192A0Class::Unknown_14(int time)
 **	'PositionState' on 53-90, type 4's '*move_direction == 0' on 977, type 15's on 1422-1457.
 **	Built: the forwarding state (vtable 0xB026EC), type 1 (0xB02728), the record Unknown714E10Struct
 **	(0x714E10-0x7151D0, no callers), type 9 (0xB02764), the extrapolator base (0xB027A0) with types 3
-**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 NOT EXACT)
+**	(0xB027DC), 5 (0xB02818), 8 (0xB02854), 4 (0xB028A4; its input steps 0x717430 and 0x7179A0 exact by D272 devices)
 **	and 11 (0xB028F0), type 12 (0xB0292C), type 13 (0xB029C0, a HermiteSpline3DClass path; its transform
 **	0x718830 NOT EXACT), type 14 (0xB02A00), type 15 (0xB02A40). Not rebuilt: the statics 0x714820 and
 **	after 0x719620, 0x7196C0. extrap.cpp's classes are declared in postate.h only.

@@ -1,0 +1,33 @@
+HYPOTHESIS = ('diagnostic on m6 (res 4): the client keeps acceleration untracked (reload at the join, no threading of the '
+              'Acceleration not-found edges): a volatile pointer local, an address taken in unreachable code after the last '
+              'statement, an address-taken copy; which of them gives the clients rows (mechanism first, then a client form)')
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+DECL = ('\tfloat *acceleration = 0;\n', None)
+END_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+
+
+def decl(new):
+    return ('\tfloat *acceleration = 0;\n', new)
+
+
+def end(extra):
+    return (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + extra + '\n}')
+
+
+FWD = ('void Unknown717010Class::Unknown_717430(int unknown,',
+       'void Unknown_717430_Probe(float **);\nvoid Unknown717010Class::Unknown_717430(int unknown,')
+
+FORMS = {
+    'volatile_acc': [M6, decl('\tfloat *volatile acceleration = 0;\n')],
+    'volatile_all': [M6, decl('\tfloat *volatile acceleration = 0;\n'),
+                     ('\tfloat *turn_rate = 0;\n', '\tfloat *volatile turn_rate = 0;\n'),
+                     ('\tfloat *tilt_rate = 0;\n', '\tfloat *volatile tilt_rate = 0;\n')],
+    'unreach_probe': [M6, FWD, end(' return; Unknown_717430_Probe(&acceleration);')],
+    'probe_live': [M6, FWD, end(' Unknown_717430_Probe(&acceleration);')],
+}

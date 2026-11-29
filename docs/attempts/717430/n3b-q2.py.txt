@@ -1,0 +1,23 @@
+HYPOTHESIS = ('on m6 (res 4): the acceleration value stored through the pointer just set (acceleration = &acceleration_value; '
+              '*acceleration = v), VC6s alias rule then rereads acceleration at the join (the clients mov eax,[acc]); N3 measured '
+              'through_ptr / ptr_first only on the base, never on m6; with the dead-read count re-swept around it')
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+
+
+def M(n):
+    return (MAXS_OLD, MAXS_OLD + R * n)
+
+
+ACC_OLD = '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n'
+THROUGH = (ACC_OLD, '\t\t\t\tacceleration = &acceleration_value;\n\t\t\t\t*acceleration = t->Value * 0.000001f;\n')
+PFIRST = (ACC_OLD, '\t\t\t\tacceleration = &acceleration_value;\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n')
+
+FORMS = {}
+for n in (0, 3, 4, 5, 6, 7, 8, 10):
+    FORMS['through_m%d' % n] = [M(n), THROUGH] if n else [THROUGH]
+FORMS['pfirst_m6'] = [M(6), PFIRST]
