@@ -39,3 +39,17 @@
 // passed to Make_Value_Map (either parameter position); 'Types[name] = value_map = new ...'; an early
 // return in Make_Value_Map (76 rows); Bind returning data, or the slot through a reference; dead reads of
 // name; a tag local in Bind; the members' definition order; the dead reads moved into Make_Value_Map.
+//
+// Run 2026-11-28 evening, builder E14 (Opus): 95 forms in 10 trybatch batches (variants in the E14 worktree's
+// .work/E14/v79e300_*.py), residue 9 -> 9. Every form with the client's calls and frame compiles to base's code or
+// keeps the same esi / edi swap: Make_Value_Map with a separate 'made' local, a 'void *found' local, a type_info
+// reference, the name assigned apart or 'const char *const', '!value_map', the load inside the if, 'new X()';
+// Bind with a value or key local, without the value_map local, data by reference, a Set_Value layer; one-line
+// layers over Types[name] (Slot by char * or string, Set_Slot, Find_Slot, New_Value_Map); a Type_Name(type) layer
+// (member or free template, in Make_Value_Map or all four sites); dead reads in Bind (Types.size() x1-4, empty,
+// max_size, bucket_count, begin, end, value_map->size / empty); dead ints 1-6 in Get, Bind and Make_Value_Map;
+// Get with create nested, a tag local, Get_Game_ID inside the if / after the new / x2-5, the binder as a pointer,
+// found / result / data-in-call locals, co copied; the value maps' hashtable constructor specialisations dropped
+// or not inline. The swap is decided outside these texts: parked until a function-wide lever turns up.
+// Trap: a trybatch form on data_binder.h alone compiles the tree's header (co_data.h's quoted include finds its
+// tree neighbour): add no-op hunks on co_data.h and g_assert.h.
