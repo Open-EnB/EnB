@@ -1,0 +1,2 @@
+app/client/chat_window.cpp:1: #include "chat_window.h"
+app/client/ui_chat_window.cpp:14: #include "chat_window.h"

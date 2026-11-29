@@ -1,0 +1,32 @@
+"""Bind the existing dispatch table used by the new conditional setter."""
+from pathlib import Path
+import argparse,hashlib,json,struct,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+from objmatch import CoffObject
+from vtables import vtables_in
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('object');p.add_argument('--matches',required=True);p.add_argument('--source',required=True);p.add_argument('--out',required=True);a=p.parse_args()
+obj=CoffObject(a.object);tables=vtables_in(obj);slots=tables['??_7ChatWindowClass@@6B@'];assert len(slots)==6
+rows=json.loads(Path(a.matches).read_text());known={}
+for row in rows:
+ if row['status']=='exact':known.setdefault(row['symbol'],set()).update(int(v,16) for v in row['addresses'])
+img=ClientImage('/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond/release/client.exe')
+thunks=img.incremental_thunks();proof=[]
+for i,symbol in enumerate(slots):
+ pointer=img.u32(0xAFBEF0+4*i);target=thunks.get(pointer,pointer)
+ resolved_symbol=symbol;weak=None
+ if symbol not in known:
+  entry=next(x for x in obj.symbols if x['name']==symbol)
+  assert entry['class']==105 and entry['section']==0
+  symptr=struct.unpack_from('<I',obj.data,8)[0]
+  fallback,kind=struct.unpack_from('<II',obj.data,symptr+18*(entry['index']+1))
+  assert kind==2
+  resolved_symbol=next(x['name'] for x in obj.symbols if x['index']==fallback)
+  weak=dict(fallback_index=fallback,characteristic=kind,fallback_symbol=resolved_symbol)
+ assert target in known.get(resolved_symbol,set()),(i,symbol,hex(target))
+ proof.append(dict(slot=hex(4*i),symbol=symbol,weak_external=weak,matched_symbol=resolved_symbol,pointer=hex(pointer),resolved=hex(target)))
+assert slots[1]=='?Unknown_04@ChatWindowClass@@UAE_NII@Z'
+assert proof[1]['resolved']=='0x67e620'
+result=dict(source_sha256=hashlib.sha256(Path(a.source).read_bytes()).hexdigest(),object_sha256=hashlib.sha256(Path(a.object).read_bytes()).hexdigest(),vtable='0xAFBEF0',slots=proof,
+ conditional_setter='Full raw body audit separately proves unadjusted ECX receiver, reads +54/+48, stores +A4, dispatch slot +4, unchanged-value return and ret4.')
+Path(a.out).write_text(json.dumps(result,indent=2)+'\n');print('PASS: all six ChatWindowClass vtable slots and actual thunks')

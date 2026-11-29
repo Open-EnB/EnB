@@ -628,6 +628,24 @@ void ChatWindowClass::Unknown_6809B0()
 	}
 }
 
+void ChatWindowClass::Unknown_680BD0(int arg)
+{
+	UnknownA0 = arg;
+}
+
+void ChatWindowClass::Unknown_680BF0(int arg)
+{
+	if (UnknownA4 != arg) {
+		UnknownA4 = arg;
+		Unknown_04(Unknown48, Unknown54);
+	}
+}
+
+void ChatWindowClass::Unknown_680C30(int arg)
+{
+	UnknownA8 = arg;
+}
+
 /*
 **	Reconstruction notes (client.exe, the object 0x67DC80-0x68128F; vtable 0xAFBEF0).
 **	The client's __FILE__ 0xB8DAC8 and its first literals: 'Chat_Line_' 0xB8DAAC (the constructor), '!font_ptr' 0xB8DABC.
