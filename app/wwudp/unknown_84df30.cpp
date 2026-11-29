@@ -52,10 +52,17 @@ CordChannel &CordChannel::operator=(const CordChannel &other)
 	return *this;
 }
 
-// 0x84E260, NOT EXACT (functional, 0.88: inline budget): member by member in the client's order (the
-// arrays through wlib's operator=, Incoming through Clear / getPointer / Add, the vectors by clear /
-// push_back, their erase / insert out of line as the client); the client calls Sent's
-// size() out of line, ours inlines it.
+// Sent's count in Copy, a layer over size(): the client calls vector::size() out of line there (both
+// loop tests) and inlines Queue's.
+static inline unsigned int Message_Count(const std::vector<CordMessage> &v)	// NAME 2: what it returns
+{
+	return v.size();
+}
+
+// 0x84E260: member by member in the client's order (the arrays through wlib's operator=, Incoming
+// through Clear / getPointer / Add, the vectors by clear / push_back, their erase / insert out of line as
+// the client); Sent's loop tests through Message_Count with one dead size() read after the loop (D272),
+// which sends its size() out of line as the client.
 void CordChannel::Copy(const CordChannel &other)
 {
 	if (this == &other) {
@@ -82,9 +89,10 @@ void CordChannel::Copy(const CordChannel &other)
 		Queue.push_back(from.Queue[i]);
 	}
 	Sent.clear();
-	for (i = 0; i < from.Sent.size(); i++) {
+	for (i = 0; i < Message_Count(from.Sent); i++) {
 		Sent.push_back(from.Sent[i]);
 	}
+	(void)from.Sent.size();
 	Index = from.Index;
 }
 
