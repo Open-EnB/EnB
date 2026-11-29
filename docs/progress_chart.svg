@@ -26,90 +26,92 @@
     <line x1="70" x2="840" y1="90.0" y2="90.0" class="grid"/><text x="62" y="94.0" class="muted" font-size="11.5" text-anchor="end">80%</text>
     <line x1="70" x2="840" y1="52.0" y2="52.0" class="grid"/><text x="62" y="56.0" class="muted" font-size="11.5" text-anchor="end">100%</text>
     <line x1="70.0" x2="70.0" y1="242" y2="247" class="grid"/><text x="70.0" y="262" class="muted" font-size="11.5" text-anchor="middle">Oct 22</text>
-    <line x1="215.7" x2="215.7" y1="242" y2="247" class="grid"/><text x="215.7" y="262" class="muted" font-size="11.5" text-anchor="middle">Oct 29</text>
-    <line x1="361.4" x2="361.4" y1="242" y2="247" class="grid"/><text x="361.4" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 5</text>
-    <line x1="507.0" x2="507.0" y1="242" y2="247" class="grid"/><text x="507.0" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 12</text>
-    <line x1="652.7" x2="652.7" y1="242" y2="247" class="grid"/><text x="652.7" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 19</text>
-    <line x1="798.4" x2="798.4" y1="242" y2="247" class="grid"/><text x="798.4" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 26</text>
-    <line x1="132.4" x2="132.4" y1="52" y2="242" class="grid" stroke-dasharray="4 3"/><text x="136.4" y="115" class="muted" font-size="11" text-anchor="start">counting rule D80</text>
-    <polyline points="70.0,224.3 90.8,212.1 111.6,204.9 132.4,199.1 153.2,195.0 174.1,172.5 194.9,166.1 215.7,164.1 236.5,161.9 257.3,152.5 278.1,144.5 298.9,140.7 319.7,135.8 340.5,129.4 361.4,122.3 382.2,111.2 403.0,105.9 423.8,99.7 444.6,95.0 465.4,90.5 486.2,82.5 507.0,78.9 527.8,70.6 548.6,66.0 569.5,62.8 590.3,61.7 611.1,59.8 631.9,58.5 652.7,53.5 673.5,53.3 694.3,52.5 715.1,52.1 735.9,52.0 756.8,52.0 777.6,52.1 798.4,52.5 819.2,52.8 840.0,52.5" fill="none" class="l-written" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="211.8" x2="211.8" y1="242" y2="247" class="grid"/><text x="211.8" y="262" class="muted" font-size="11.5" text-anchor="middle">Oct 29</text>
+    <line x1="353.7" x2="353.7" y1="242" y2="247" class="grid"/><text x="353.7" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 5</text>
+    <line x1="495.5" x2="495.5" y1="242" y2="247" class="grid"/><text x="495.5" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 12</text>
+    <line x1="637.4" x2="637.4" y1="242" y2="247" class="grid"/><text x="637.4" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 19</text>
+    <line x1="779.2" x2="779.2" y1="242" y2="247" class="grid"/><text x="779.2" y="262" class="muted" font-size="11.5" text-anchor="middle">Nov 26</text>
+    <line x1="130.8" x2="130.8" y1="52" y2="242" class="grid" stroke-dasharray="4 3"/><text x="134.8" y="115" class="muted" font-size="11" text-anchor="start">counting rule D80</text>
+    <polyline points="70.0,224.3 90.3,212.1 110.5,204.9 130.8,199.1 151.1,195.0 171.3,172.5 191.6,166.1 211.8,164.1 232.1,161.9 252.4,152.5 272.6,144.5 292.9,140.7 313.2,135.8 333.4,129.4 353.7,122.3 373.9,111.2 394.2,105.9 414.5,99.7 434.7,95.0 455.0,90.5 475.3,82.5 495.5,78.9 515.8,70.6 536.1,66.0 556.3,62.8 576.6,61.7 596.8,59.8 617.1,58.5 637.4,53.5 657.6,53.3 677.9,52.5 698.2,52.1 718.4,52.0 738.7,52.0 758.9,52.1 779.2,52.5 799.5,52.8 819.7,52.5 840.0,52.6" fill="none" class="l-written" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="70.0" cy="224.3" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-22: 9.30%</title></circle>
-    <circle cx="90.8" cy="212.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-23: 15.74%</title></circle>
-    <circle cx="111.6" cy="204.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-24: 19.50%</title></circle>
-    <circle cx="132.4" cy="199.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-25: 22.60%</title></circle>
-    <circle cx="153.2" cy="195.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-26: 24.73%</title></circle>
-    <circle cx="174.1" cy="172.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-27: 36.60%</title></circle>
-    <circle cx="194.9" cy="166.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-28: 39.94%</title></circle>
-    <circle cx="215.7" cy="164.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-29: 41.02%</title></circle>
-    <circle cx="236.5" cy="161.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-30: 42.15%</title></circle>
-    <circle cx="257.3" cy="152.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-31: 47.12%</title></circle>
-    <circle cx="278.1" cy="144.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-01: 51.32%</title></circle>
-    <circle cx="298.9" cy="140.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-02: 53.33%</title></circle>
-    <circle cx="319.7" cy="135.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-03: 55.87%</title></circle>
-    <circle cx="340.5" cy="129.4" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-04: 59.26%</title></circle>
-    <circle cx="361.4" cy="122.3" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-05: 62.98%</title></circle>
-    <circle cx="382.2" cy="111.2" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-06: 68.82%</title></circle>
-    <circle cx="403.0" cy="105.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-07: 71.64%</title></circle>
-    <circle cx="423.8" cy="99.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-08: 74.90%</title></circle>
-    <circle cx="444.6" cy="95.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-09: 77.39%</title></circle>
-    <circle cx="465.4" cy="90.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-10: 79.72%</title></circle>
-    <circle cx="486.2" cy="82.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-11: 83.94%</title></circle>
-    <circle cx="507.0" cy="78.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-12: 85.82%</title></circle>
-    <circle cx="527.8" cy="70.6" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-13: 90.22%</title></circle>
-    <circle cx="548.6" cy="66.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-14: 92.61%</title></circle>
-    <circle cx="569.5" cy="62.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-15: 94.33%</title></circle>
-    <circle cx="590.3" cy="61.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-16: 94.91%</title></circle>
-    <circle cx="611.1" cy="59.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-17: 95.88%</title></circle>
-    <circle cx="631.9" cy="58.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-18: 96.57%</title></circle>
-    <circle cx="652.7" cy="53.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-19: 99.22%</title></circle>
-    <circle cx="673.5" cy="53.3" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-20: 99.31%</title></circle>
-    <circle cx="694.3" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-21: 99.73%</title></circle>
-    <circle cx="715.1" cy="52.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-22: 99.96%</title></circle>
-    <circle cx="735.9" cy="52.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-23: 100.00%</title></circle>
-    <circle cx="756.8" cy="52.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-24: 99.98%</title></circle>
-    <circle cx="777.6" cy="52.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-25: 99.92%</title></circle>
-    <circle cx="798.4" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-26: 99.76%</title></circle>
-    <circle cx="819.2" cy="52.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-27: 99.58%</title></circle>
-    <circle cx="840.0" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-28: 99.72%</title></circle>
-    <polyline points="70.0,224.3 90.8,212.1 111.6,204.9 132.4,200.2 153.2,196.5 174.1,177.7 194.9,173.3 215.7,171.4 236.5,169.8 257.3,161.7 278.1,155.4 298.9,151.1 319.7,148.0 340.5,143.6 361.4,136.8 382.2,127.5 403.0,124.1 423.8,118.0 444.6,113.9 465.4,110.3 486.2,102.9 507.0,100.5 527.8,94.1 548.6,91.1 569.5,88.2 590.3,87.5 611.1,85.8 631.9,85.0 652.7,83.5 673.5,79.5 694.3,78.1 715.1,76.4 735.9,75.7 756.8,74.7 777.6,73.7 798.4,70.6 819.2,67.9 840.0,66.4" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="90.3" cy="212.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-23: 15.74%</title></circle>
+    <circle cx="110.5" cy="204.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-24: 19.50%</title></circle>
+    <circle cx="130.8" cy="199.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-25: 22.60%</title></circle>
+    <circle cx="151.1" cy="195.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-26: 24.73%</title></circle>
+    <circle cx="171.3" cy="172.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-27: 36.60%</title></circle>
+    <circle cx="191.6" cy="166.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-28: 39.94%</title></circle>
+    <circle cx="211.8" cy="164.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-29: 41.02%</title></circle>
+    <circle cx="232.1" cy="161.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-30: 42.15%</title></circle>
+    <circle cx="252.4" cy="152.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-10-31: 47.12%</title></circle>
+    <circle cx="272.6" cy="144.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-01: 51.32%</title></circle>
+    <circle cx="292.9" cy="140.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-02: 53.33%</title></circle>
+    <circle cx="313.2" cy="135.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-03: 55.87%</title></circle>
+    <circle cx="333.4" cy="129.4" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-04: 59.26%</title></circle>
+    <circle cx="353.7" cy="122.3" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-05: 62.98%</title></circle>
+    <circle cx="373.9" cy="111.2" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-06: 68.82%</title></circle>
+    <circle cx="394.2" cy="105.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-07: 71.64%</title></circle>
+    <circle cx="414.5" cy="99.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-08: 74.90%</title></circle>
+    <circle cx="434.7" cy="95.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-09: 77.39%</title></circle>
+    <circle cx="455.0" cy="90.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-10: 79.72%</title></circle>
+    <circle cx="475.3" cy="82.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-11: 83.94%</title></circle>
+    <circle cx="495.5" cy="78.9" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-12: 85.82%</title></circle>
+    <circle cx="515.8" cy="70.6" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-13: 90.22%</title></circle>
+    <circle cx="536.1" cy="66.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-14: 92.61%</title></circle>
+    <circle cx="556.3" cy="62.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-15: 94.33%</title></circle>
+    <circle cx="576.6" cy="61.7" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-16: 94.91%</title></circle>
+    <circle cx="596.8" cy="59.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-17: 95.88%</title></circle>
+    <circle cx="617.1" cy="58.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-18: 96.57%</title></circle>
+    <circle cx="637.4" cy="53.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-19: 99.22%</title></circle>
+    <circle cx="657.6" cy="53.3" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-20: 99.31%</title></circle>
+    <circle cx="677.9" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-21: 99.73%</title></circle>
+    <circle cx="698.2" cy="52.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-22: 99.96%</title></circle>
+    <circle cx="718.4" cy="52.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-23: 100.00%</title></circle>
+    <circle cx="738.7" cy="52.0" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-24: 99.98%</title></circle>
+    <circle cx="758.9" cy="52.1" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-25: 99.92%</title></circle>
+    <circle cx="779.2" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-26: 99.76%</title></circle>
+    <circle cx="799.5" cy="52.8" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-27: 99.58%</title></circle>
+    <circle cx="819.7" cy="52.5" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-28: 99.72%</title></circle>
+    <circle cx="840.0" cy="52.6" r="3.2" class="l-written" fill="none" stroke-width="2"><title>2026-11-29: 99.66%</title></circle>
+    <polyline points="70.0,224.3 90.3,212.1 110.5,204.9 130.8,200.2 151.1,196.5 171.3,177.7 191.6,173.3 211.8,171.4 232.1,169.8 252.4,161.7 272.6,155.4 292.9,151.1 313.2,148.0 333.4,143.6 353.7,136.8 373.9,127.5 394.2,124.1 414.5,118.0 434.7,113.9 455.0,110.3 475.3,102.9 495.5,100.5 515.8,94.1 536.1,91.1 556.3,88.2 576.6,87.5 596.8,85.8 617.1,85.0 637.4,83.5 657.6,79.5 677.9,78.1 698.2,76.4 718.4,75.7 738.7,74.7 758.9,73.7 779.2,70.6 799.5,67.9 819.7,66.4 840.0,64.8" fill="none" class="l-exact" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="70.0" cy="224.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-22: 9.30%</title></circle>
-    <circle cx="90.8" cy="212.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-23: 15.74%</title></circle>
-    <circle cx="111.6" cy="204.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-24: 19.50%</title></circle>
-    <circle cx="132.4" cy="200.2" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-25: 21.99%</title></circle>
-    <circle cx="153.2" cy="196.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-26: 23.93%</title></circle>
-    <circle cx="174.1" cy="177.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-27: 33.86%</title></circle>
-    <circle cx="194.9" cy="173.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-28: 36.17%</title></circle>
-    <circle cx="215.7" cy="171.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-29: 37.17%</title></circle>
-    <circle cx="236.5" cy="169.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-30: 37.98%</title></circle>
-    <circle cx="257.3" cy="161.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-31: 42.26%</title></circle>
-    <circle cx="278.1" cy="155.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-01: 45.59%</title></circle>
-    <circle cx="298.9" cy="151.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-02: 47.85%</title></circle>
-    <circle cx="319.7" cy="148.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-03: 49.49%</title></circle>
-    <circle cx="340.5" cy="143.6" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-04: 51.81%</title></circle>
-    <circle cx="361.4" cy="136.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-05: 55.38%</title></circle>
-    <circle cx="382.2" cy="127.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-06: 60.26%</title></circle>
-    <circle cx="403.0" cy="124.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-07: 62.03%</title></circle>
-    <circle cx="423.8" cy="118.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-08: 65.27%</title></circle>
-    <circle cx="444.6" cy="113.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-09: 67.41%</title></circle>
-    <circle cx="465.4" cy="110.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-10: 69.29%</title></circle>
-    <circle cx="486.2" cy="102.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-11: 73.21%</title></circle>
-    <circle cx="507.0" cy="100.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-12: 74.48%</title></circle>
-    <circle cx="527.8" cy="94.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-13: 77.83%</title></circle>
-    <circle cx="548.6" cy="91.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-14: 79.44%</title></circle>
-    <circle cx="569.5" cy="88.2" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-15: 80.94%</title></circle>
-    <circle cx="590.3" cy="87.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-16: 81.32%</title></circle>
-    <circle cx="611.1" cy="85.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-17: 82.20%</title></circle>
-    <circle cx="631.9" cy="85.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-18: 82.64%</title></circle>
-    <circle cx="652.7" cy="83.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-19: 83.43%</title></circle>
-    <circle cx="673.5" cy="79.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-20: 85.54%</title></circle>
-    <circle cx="694.3" cy="78.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-21: 86.27%</title></circle>
-    <circle cx="715.1" cy="76.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-22: 87.17%</title></circle>
-    <circle cx="735.9" cy="75.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-23: 87.54%</title></circle>
-    <circle cx="756.8" cy="74.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-24: 88.04%</title></circle>
-    <circle cx="777.6" cy="73.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-25: 88.57%</title></circle>
-    <circle cx="798.4" cy="70.6" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-26: 90.20%</title></circle>
-    <circle cx="819.2" cy="67.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-27: 91.64%</title></circle>
-    <circle cx="840.0" cy="66.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-28: 92.44%</title></circle>
+    <circle cx="90.3" cy="212.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-23: 15.74%</title></circle>
+    <circle cx="110.5" cy="204.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-24: 19.50%</title></circle>
+    <circle cx="130.8" cy="200.2" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-25: 21.99%</title></circle>
+    <circle cx="151.1" cy="196.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-26: 23.93%</title></circle>
+    <circle cx="171.3" cy="177.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-27: 33.86%</title></circle>
+    <circle cx="191.6" cy="173.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-28: 36.17%</title></circle>
+    <circle cx="211.8" cy="171.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-29: 37.17%</title></circle>
+    <circle cx="232.1" cy="169.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-30: 37.98%</title></circle>
+    <circle cx="252.4" cy="161.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-10-31: 42.26%</title></circle>
+    <circle cx="272.6" cy="155.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-01: 45.59%</title></circle>
+    <circle cx="292.9" cy="151.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-02: 47.85%</title></circle>
+    <circle cx="313.2" cy="148.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-03: 49.49%</title></circle>
+    <circle cx="333.4" cy="143.6" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-04: 51.81%</title></circle>
+    <circle cx="353.7" cy="136.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-05: 55.38%</title></circle>
+    <circle cx="373.9" cy="127.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-06: 60.26%</title></circle>
+    <circle cx="394.2" cy="124.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-07: 62.03%</title></circle>
+    <circle cx="414.5" cy="118.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-08: 65.27%</title></circle>
+    <circle cx="434.7" cy="113.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-09: 67.41%</title></circle>
+    <circle cx="455.0" cy="110.3" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-10: 69.29%</title></circle>
+    <circle cx="475.3" cy="102.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-11: 73.21%</title></circle>
+    <circle cx="495.5" cy="100.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-12: 74.48%</title></circle>
+    <circle cx="515.8" cy="94.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-13: 77.83%</title></circle>
+    <circle cx="536.1" cy="91.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-14: 79.44%</title></circle>
+    <circle cx="556.3" cy="88.2" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-15: 80.94%</title></circle>
+    <circle cx="576.6" cy="87.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-16: 81.32%</title></circle>
+    <circle cx="596.8" cy="85.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-17: 82.20%</title></circle>
+    <circle cx="617.1" cy="85.0" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-18: 82.64%</title></circle>
+    <circle cx="637.4" cy="83.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-19: 83.43%</title></circle>
+    <circle cx="657.6" cy="79.5" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-20: 85.54%</title></circle>
+    <circle cx="677.9" cy="78.1" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-21: 86.27%</title></circle>
+    <circle cx="698.2" cy="76.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-22: 87.17%</title></circle>
+    <circle cx="718.4" cy="75.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-23: 87.54%</title></circle>
+    <circle cx="738.7" cy="74.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-24: 88.04%</title></circle>
+    <circle cx="758.9" cy="73.7" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-25: 88.57%</title></circle>
+    <circle cx="779.2" cy="70.6" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-26: 90.20%</title></circle>
+    <circle cx="799.5" cy="67.9" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-27: 91.64%</title></circle>
+    <circle cx="819.7" cy="66.4" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-28: 92.44%</title></circle>
+    <circle cx="840.0" cy="64.8" r="3.2" class="l-exact" fill="none" stroke-width="2"><title>2026-11-29: 93.28%</title></circle>
     <text x="28" y="286" class="muted" font-size="11">One point per day, from that day's last commit; the D80 rule change (2026-10-25) makes earlier days under-count; every day is measured under today's other rules.</text>
   </g>
 </svg>
