@@ -58,7 +58,7 @@ void NavListLineDrawClass::Unknown_7B9CD0()
 	Scene = NULL;
 }
 
-// NOT EXACT: (0.91, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); left: the client threads the size test's begin == 0 path to the exit
+// NOT EXACT: (0.98, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); the loop nested in the size test threads begin == 0 to the exit; left: Sort's load (ebx) and the loop test's je
 // @0x7B99C0
 void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
 {
@@ -72,9 +72,9 @@ void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationL
 		if (count) {
 			Unknown20 = 0.0f;
 			CurLine = arg ? count : 0;
-		}
-		while (count--) {
-			Lines.push_back(Create_NEW((Unknown_466920Class *)new NavLineClass(Width, Color, Opacity, Sort)));
+			while (count-- > 0) {
+				RefCountPtr<Unknown_466920Class> line = Create_NEW((Unknown_466920Class *)new NavLineClass(Width, Color, Opacity, Sort)); Lines.push_back(line);
+			}
 		}
 	}
 }

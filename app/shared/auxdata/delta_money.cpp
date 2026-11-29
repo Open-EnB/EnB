@@ -17,7 +17,7 @@ bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640 (MoneyCla
 // calls money.cpp's != (0x4A7670); Set_Value tests money.cpp's == (0x4A7150, inlined in the accessor's
 // Set 0x4A7360). Specialisations: the generic ones use MoneyClass's inline member !=
 template<> inline const char *KVPairTemplateClass<MoneyClass>::Get_Type_Name() const { return Type_Name(Value); }
-template<> inline bool KVPairTemplateClass<MoneyClass>::Is_Changed() const { return ::operator!=(Value, Accessor->Get()); }
+template<> inline bool KVPairTemplateClass<MoneyClass>::Is_Changed() const { return ::operator!=(Value, Accessor->Get()); } template<> char *KVPairTemplateClass<MoneyClass>::Get_Value_String(char *buf, int size) const { const MoneyClass &v = Accessor->Get(); return Value_To_String(buf, size, v); }
 void DeltaTemplateClass<MoneyClass>::Set_Value(const MoneyClass &value) { if (!(Value == value)) { Value = value; Unknown_34(this); } }
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
@@ -109,6 +109,7 @@ bool DeltaTemplateClass<MoneyClass>::Write(LinearBuffer &buf)
 **	generic templates, but any declaration added there (or a member in delta_template.h) moves six of
 **	aux_roots.cpp's budget-bound functions (0x7014B0 0x701D70 0x7045F0 0x7048A0 0x705860 0x705A10):
 **	declared here, with specialisations, until that balance is understood (TK5). Assign 0x4A7120 and
-**	operator= 0x4A71A0 (no caller) are the specialisation's out-of-line members (D3, 2026-11-22). Not exact:
-**	Get_Value_String 0x4A7630 (order: the value's halves; attempts.csv).
+**	operator= 0x4A71A0 (no caller) are the specialisation's out-of-line members (D3, 2026-11-22).
+**	Get_Value_String 0x4A7630: the client loads both of the value's halves before buf / size, as a
+**	reference local bound to Accessor->Get() compiles (the generic body loads them between the pushes).
 */
