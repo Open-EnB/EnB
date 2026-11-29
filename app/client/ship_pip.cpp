@@ -456,7 +456,7 @@ bool ShipPIPClass::Is_Over(float x, float y)
 	return(false);
 }
 
-// NOT EXACT: r15/zoom matched (res 116->31, raw 147->41); remaining: r17/r19 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites
+// NOT EXACT: res 26 (raw 34); the second Translate on a Vector3 local of the negated center matches; remaining: r17 Translate FPU order and eax vs ecx at 4 Unknown_80E7D0() sites
 // @0x80D5E0
 bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
@@ -524,7 +524,8 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Vector3 center = inverse.Get_Translation();
 			Unknown06C.Translate(center);
 			Matrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);
-			Unknown06C.Translate(-center.X, -center.Y, -center.Z);
+			Vector3 back(-center.X, -center.Y, -center.Z);
+			Unknown06C.Translate(back);
 			Unknown_90();
 			Unknown09C = Unknown0A4;
 			Unknown0A0 = Unknown0A8;
