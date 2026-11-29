@@ -625,33 +625,33 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 
 
 
-// 0x850FD0
+// 0x850FD0: m through wlib's getPointer; two dead BytesRead_ sums at the end keep both Ready_.erase expansions whole (D272).
 bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 {
 	WWPROFILE("CordCon::read");
 	FAIL_IF(Udp_ == NULL) return false;
-	int count = (int)Ready_.size();
+	int count = (int)Ready_.size(); CordMessage *m;
 	for (int r = 0; r < count; r++) {
 		CordChannel *c = Ready_[r];
-		bool removed = false;
 		int i = 0;
+		bool removed = false;
 		int n = (int)c->Incoming.Length();
 		for (int k = 0; k < n; k++) {
-			CordMessage &m = *c->Incoming.Get(i);
+			c->Incoming.getPointer(&m, i);
 			if (c->Mode == 3) {
-				if (m.Seq < c->Delivered) {
-					m.Free();
+				if (m->Seq < c->Delivered) {
+					m->Free();
 					c->Incoming.Remove(i);
 					removed = true;
 					continue;
 				}
-				if (m.Seq != c->Delivered) {
+				if (m->Seq != c->Delivered) {
 					i++;
 					continue;
 				}
 			}
-			bool incomplete = (m.Flags & 1) && m.Fragments != 0 && m.Length != 0
-				&& memchr(m.Fragments, 0, (m.TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
+			bool incomplete = (m->Flags & 1) && m->Fragments != 0 && m->Length != 0
+				&& memchr(m->Fragments, 0, (m->TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
 			if (incomplete) {
 				i++;
 				continue;
@@ -659,14 +659,14 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 			if (c->Mode == 3 && !peek) {
 				c->Delivered++;
 			}
-			if (m.Length != 0) {
+			if (m->Length != 0) {
 				if (buf != 0) {
-					memcpy(buf, m.Data, m.Length);
+					memcpy(buf, m->Data, m->Length);
 				}
-				*len = (int)m.Length;
+				*len = (int)m->Length;
 				*channel = c->Index;
 				if (!peek) {
-					m.Free();
+					m->Free();
 					c->Incoming.Remove(i);
 				}
 				BytesRead_ += *len;
@@ -690,7 +690,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	if (CloseState_ == 3) {
 		CloseState_ = 4;
 	}
-	return false;
+	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;
 }
 
 int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value);
