@@ -1,0 +1,55 @@
+Claim 374: two omitted StarbaseShipCustomizeInterface mesh wrappers
+
+Base: aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e
+Final source hashes: {"app/client/ui_ship_cust.cpp": "e67f304384a3bdafe6835851a45b2864cb0d9c6f591a0ed6f505106d06e8e7e3", "app/client/ui_ship_cust.h": "f3af54f4eec7c37f1b10bc044dfce259863fa7f0f4ca08688864ee74c22c9e5d"}
+
+61E860:16 executable bytes, load inherited primary-base InterfaceMesh at +84
+into ECX, call existing UIMeshClass::Unknown_5B8850(NULL,0), ret.
+61E880:21 executable bytes, read pointer argument, load same member into ECX,
+call existing UIMeshClass::Unknown_5B8850(name,1), ret4. Both wrappers have one
+REL32 reference, addend zero, no literals, branches or EH. Actual retail
+incremental thunk40ACBD resolves to5B8850. The exact existing named callee's
+canonical full-context row supplies its binding; the complete wrapper audits
+independently check each call's symbol, addend, destination and all other
+body bytes. No secondary-base adjustment or new null guard is introduced.
+
+Two fresh Terra high workers independently matched one target each, each on
+its first compiled source form. Two compiled forms total, no compiler-invalid
+or semantic-invalid forms or repeated compilations. Any noncompiled diagnostic
+limitations are listed separately in the worker reports. Direct and related
+failed histories were empty. Fresh Terra xhigh group review covers individual
+and combined proof. No claimed target remains unmatched, so no Sol or
+authorized Astra escalation was needed.
+
+Only the two omitted bodies and two nonvirtual declarations were added; the
+obsolete EOF notes about these missing wrappers were corrected. The adjacent
+parked part-assignment implementation and all existing methods/callers remain
+unchanged. Declarations replace one old blank header line; layout, virtual
+order, assertion/log expressions and physical lines are preserved. No new
+types, artificial work, flags or padding. Case-insensitive include scan finds
+exactly three direct consumers and no header consumer: ui_ship_cust.cpp,
+cpacket.cpp and sbaseview.cpp. Fresh baseline compiled all three before edits,
+reproducing452pairs. Narrow individual checks preserve133/161/158 original
+body/reference/literal/EH graphs (452total). Canonical full-library context
+credits159 original sbaseview symbols instead of158; independent integrated
+preservation checks preserve all133/161/159 graphs (453total). The additional
+credit is existing context, not a new claimed gain.
+
+Canonical full baseline cache from the prior fresh1049-source build of this
+same master reproduces43084pairs. Precommit metadata staging freshly compiles
+allthree final consumers and reuses757unchanged source-hashed app objects under
+upstream verify/reducers/serializer. It is not a fresh full-library build.
+Canonical combined result43084 ->43086, exactly the two claimed pairs gained,
+none lost; only ui_ship_cust's ledger shard changes. The final committed
+preflight separately rebuilds all1049registered sources; its actual result and
+independent fresh-object target/preservation receipts remain in scratch.
+
+Two worker input JSON records and an integrated verification control preserve
+lossless source edits, Git base/result hashes and replay checks. Apply edits
+in reverse offset order against the named base and verify hashes. Individual
+evidence files stay below64KB. No executable, binary, raw retail code/listing,
+capture or install-folder data is committed. Audit scripts accept explicit
+object/source paths. Root independently reruns final source-bound proof.
+
+Models: gpt-6.1-terra high individual passes, fresh gpt-6.1-terra xhigh group;
+Codex coordination and independent integration. Accountable: @vessellaj.

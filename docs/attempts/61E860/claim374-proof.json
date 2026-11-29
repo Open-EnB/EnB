@@ -1,0 +1,46 @@
+{
+  "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+  "before_pairs": 43084,
+  "after_pairs": 43086,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "ui_ship_cust",
+        "0x61E860"
+      ],
+      [
+        "app",
+        "ui_ship_cust",
+        "0x61E880"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/db2213ad06535a8793915e258adcf483c2807771049d12bb3aa3a3b359a9e3e5/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-374/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/ui_ship_cust.cpp": "e67f304384a3bdafe6835851a45b2864cb0d9c6f591a0ed6f505106d06e8e7e3",
+    "app/client/ui_ship_cust.h": "f3af54f4eec7c37f1b10bc044dfce259863fa7f0f4ca08688864ee74c22c9e5d"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-374/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/ui_ship_cust.json",
+        "sha256": "2638e33a6127c0ed286ab0d1d6ebdf58861e4f2fad68001ccc8b3c97388608f1"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "Three fresh header consumers plus 757 unchanged source-hashed baseline app objects; final committed preflight separately rebuilds all 1049 registered sources."
+}

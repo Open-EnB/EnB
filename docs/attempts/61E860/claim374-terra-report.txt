@@ -1,0 +1,12 @@
+Target 0x61E860: SOLVED, one compiled source form in run reset-terra-01.
+Candidate: InterfaceMesh->Unknown_5B8850(NULL, 0), appended before EOF notes.
+Source overlay /home/dev/Projects/EnB/.work/claim-374/reset-terra/overlay/app/client/ui_ship_cust.cpp
+Source SHA256 3038846f6fe273b2e4ad20dd4c74de46c108e7b0e93a85f967616fd58557a96d
+Header overlay /home/dev/Projects/EnB/.work/claim-374/reset-terra/overlay/app/client/ui_ship_cust.h
+Header SHA256 f3af54f4eec7c37f1b10bc044dfce259863fa7f0f4ca08688864ee74c22c9e5d
+Input capture and replayable patch: /home/dev/Projects/EnB/.work/claim-374/runs/reset-terra-01/input.json (replay verified).
+One distinct raw output, one masked output; no repeats, guard forms, invalid forms or noncompiled variants.
+Retail disassembly shows this+0x84 loaded into ECX, two zero arguments, call through thunk 0x40ACBD, return without stack adjustment. Source class has Unknown5BB320Class as primary base, with UIMeshClass* InterfaceMesh at +0x84. Compiled full body exactly agrees after relocation substitution; no receiver adjustment, branches, literals or EH.
+Audit /home/dev/Projects/EnB/.work/claim-374/reset-terra/audit.json: 16 bytes, single REL32 at +0xB, addend zero, thunk 0x40ACBD resolves to 0x5B8850. Callee binding uses actual canonical full-baseline symbol_pairs row app/client/ui_mesh.cpp, ?Unknown_5B8850@UIMeshClass@@QAEXPBDH@Z, 0x5B8850; map /home/dev/Projects/EnB/.work/claim-374/reset-terra/known-map.json. No unresolved references or literal exceptions.
+Fresh baseline 452 pairs -> 453, +0x61E860, zero losses; no other pair or symbol changes. Prior body/relocation/literal/EH graphs unchanged: ui_ship_cust 133, cpacket 161, sbaseview 158 (452 total); receipts /home/dev/Projects/EnB/.work/claim-374/reset-terra/preserve-*.json.
+No remaining hypotheses required. Gate released immediately after compile; no production or GitHub mutations.
