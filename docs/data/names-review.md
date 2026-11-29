@@ -10,8 +10,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4970 |
-| 1 | neutral placeholder | 24391 |
+| 2 | describes what the code does | 4972 |
+| 1 | neutral placeholder | 24393 |
 
 ## For review (score 3 and below)
 
@@ -829,11 +829,13 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B04AF4` | `app/client/camctrl_dock.cpp:21` | neutral (D10): EnterLead / ExitLead default |
 | 1 | `Unknown_B04AF8` | `app/client/camctrl_dock.cpp:22` | neutral (D10): Angle default (degrees) |
 | 1 | `Unknown_B04AFC` | `app/client/camctrl_dock.cpp:23` | neutral (D10): Radius default |
+| 1 | `Unknown_Dock_Set14` | `app/client/camctrl_dock.cpp:24` | neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16) |
+| 1 | `Unknown14` | `app/client/camctrl_dock.cpp:24` | untagged neutral name (D10) |
+| 1 | `Unknown_Dock_Set18` | `app/client/camctrl_dock.cpp:24` | untagged neutral name (D10) |
+| 1 | `Unknown18` | `app/client/camctrl_dock.cpp:24` | untagged neutral name (D10) |
 | 1 | `Unknown_Rotate` | `app/client/camctrl_dock.cpp:26` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/camctrl_dock.cpp:34` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/camctrl_dock.cpp:35` | untagged neutral name (D10) |
-| 1 | `Unknown14` | `app/client/camctrl_dock.cpp:36` | untagged neutral name (D10) |
-| 1 | `Unknown18` | `app/client/camctrl_dock.cpp:37` | untagged neutral name (D10) |
 | 1 | `Unknown_792750` | `app/client/camctrl_dock.cpp:54` | untagged neutral name (D10) |
 | 1 | `Unknown10BC` | `app/client/camctrl_dock.cpp:55` | untagged neutral name (D10) |
 | 1 | `Unknown_08` | `app/client/camctrl_dock.cpp:59` | untagged neutral name (D10) |
@@ -12810,7 +12812,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_66FA90` | `app/client/ui_guild.cpp:354` | untagged neutral name (D10) |
 | 1 | `Unknown_81ABA0` | `app/client/ui_guild.cpp:364` | untagged neutral name (D10) |
 | 1 | `Unknown_66FD80` | `app/client/ui_guild.cpp:366` | untagged neutral name (D10) |
-| 1 | `Unknown_81AEB0` | `app/client/ui_guild.cpp:408` | untagged neutral name (D10) |
+| 1 | `Unknown_81AEB0` | `app/client/ui_guild.cpp:407` | untagged neutral name (D10) |
 | 1 | `Unknown_42ECF0` | `app/client/ui_guild.cpp:466` | untagged neutral name (D10) |
 | 1 | `Unknown_6CE910` | `app/client/ui_guild.cpp:469` | untagged neutral name (D10) |
 | 1 | `Set_Unknown14` | `app/client/ui_guild.cpp:523` | untagged neutral name (D10) |
@@ -17083,6 +17085,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.cpp:819` | untagged neutral name (D10) |
 | 1 | `Unknown_61B130` | `app/client/ui_ship_cust.cpp:826` | untagged neutral name (D10) |
 | 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:842` | untagged neutral name (D10) |
+| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:863` | untagged neutral name (D10) |
 | 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:865` | untagged neutral name (D10) |
 | 1 | `Unknown_671630` | `app/client/ui_ship_cust.cpp:876` | untagged neutral name (D10) |
 | 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:882` | untagged neutral name (D10) |
@@ -17102,7 +17105,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_28` | `app/client/ui_ship_cust.cpp:1325` | untagged neutral name (D10) |
 | 1 | `Unknown10` | `app/client/ui_ship_cust.cpp:1346` | untagged neutral name (D10) |
 | 1 | `Unknown3C` | `app/client/ui_ship_cust.cpp:1348` | untagged neutral name (D10) |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:1352` | untagged neutral name (D10) |
 | 1 | `Unknown_61D230` | `app/client/ui_ship_cust.cpp:1367` | untagged neutral name (D10) |
 | 1 | `Unknown_61DF40` | `app/client/ui_ship_cust.cpp:1479` | untagged neutral name (D10) |
 | 1 | `Unknown_6608F0` | `app/client/ui_ship_cust.cpp:1975` | untagged neutral name (D10) |
@@ -19697,43 +19699,43 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown2D0` | `app/client/unknown_6ca0c0.cpp:72` | untagged neutral name (D10) |
 | 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:72` | untagged neutral name (D10) |
-| 1 | `Unknown404` | `app/client/unknown_6ca0c0.cpp:75` | untagged neutral name (D10) |
-| 1 | `Unknown_6CA0C0` | `app/client/unknown_6ca0c0.cpp:77` | untagged neutral name (D10) |
-| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:88` | untagged neutral name (D10) |
-| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:89` | untagged neutral name (D10) |
-| 1 | `Unknown494` | `app/client/unknown_6ca0c0.cpp:90` | untagged neutral name (D10) |
-| 1 | `Unknown0C` | `app/client/unknown_6ca0c0.cpp:90` | untagged neutral name (D10) |
-| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:91` | untagged neutral name (D10) |
-| 1 | `Unknown420` | `app/client/unknown_6ca0c0.cpp:93` | untagged neutral name (D10) |
-| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:102` | untagged neutral name (D10) |
-| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:104` | untagged neutral name (D10) |
-| 1 | `Unknown414` | `app/client/unknown_6ca0c0.cpp:207` | untagged neutral name (D10) |
-| 1 | `Unknown303` | `app/client/unknown_6ca0c0.cpp:212` | untagged neutral name (D10) |
-| 1 | `Unknown406` | `app/client/unknown_6ca0c0.cpp:248` | untagged neutral name (D10) |
-| 1 | `Unknown2C4` | `app/client/unknown_6ca0c0.cpp:253` | untagged neutral name (D10) |
-| 1 | `Unknown47C` | `app/client/unknown_6ca0c0.cpp:270` | untagged neutral name (D10) |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:271` | untagged neutral name (D10) |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:275` | untagged neutral name (D10) |
-| 1 | `Unknown458` | `app/client/unknown_6ca0c0.cpp:287` | untagged neutral name (D10) |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:289` | untagged neutral name (D10) |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:303` | untagged neutral name (D10) |
-| 1 | `Unknown302` | `app/client/unknown_6ca0c0.cpp:332` | untagged neutral name (D10) |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:333` | untagged neutral name (D10) |
-| 1 | `Unknown2C8` | `app/client/unknown_6ca0c0.cpp:423` | untagged neutral name (D10) |
-| 1 | `Unknown4A4` | `app/client/unknown_6ca0c0.cpp:477` | untagged neutral name (D10) |
-| 1 | `Unknown44C` | `app/client/unknown_6ca0c0.cpp:477` | untagged neutral name (D10) |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:485` | untagged neutral name (D10) |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:486` | untagged neutral name (D10) |
-| 1 | `Unknown41C` | `app/client/unknown_6ca0c0.cpp:487` | untagged neutral name (D10) |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:527` | untagged neutral name (D10) |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:549` | untagged neutral name (D10) |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:560` | untagged neutral name (D10) |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:618` | untagged neutral name (D10) |
-| 1 | `Unknown_6D5D40` | `app/client/unknown_6ca0c0.cpp:646` | untagged neutral name (D10) |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:657` | untagged neutral name (D10) |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:659` | untagged neutral name (D10) |
-| 1 | `Unknown405` | `app/client/unknown_6ca0c0.cpp:673` | untagged neutral name (D10) |
-| 1 | `Unknown2F0` | `app/client/unknown_6ca0c0.cpp:675` | untagged neutral name (D10) |
+| 1 | `Unknown404` | `app/client/unknown_6ca0c0.cpp:76` | untagged neutral name (D10) |
+| 1 | `Unknown_6CA0C0` | `app/client/unknown_6ca0c0.cpp:78` | untagged neutral name (D10) |
+| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:89` | untagged neutral name (D10) |
+| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:90` | untagged neutral name (D10) |
+| 1 | `Unknown494` | `app/client/unknown_6ca0c0.cpp:91` | untagged neutral name (D10) |
+| 1 | `Unknown0C` | `app/client/unknown_6ca0c0.cpp:91` | untagged neutral name (D10) |
+| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:92` | untagged neutral name (D10) |
+| 1 | `Unknown420` | `app/client/unknown_6ca0c0.cpp:94` | untagged neutral name (D10) |
+| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:103` | untagged neutral name (D10) |
+| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:105` | untagged neutral name (D10) |
+| 1 | `Unknown414` | `app/client/unknown_6ca0c0.cpp:208` | untagged neutral name (D10) |
+| 1 | `Unknown303` | `app/client/unknown_6ca0c0.cpp:213` | untagged neutral name (D10) |
+| 1 | `Unknown406` | `app/client/unknown_6ca0c0.cpp:249` | untagged neutral name (D10) |
+| 1 | `Unknown2C4` | `app/client/unknown_6ca0c0.cpp:254` | untagged neutral name (D10) |
+| 1 | `Unknown47C` | `app/client/unknown_6ca0c0.cpp:271` | untagged neutral name (D10) |
+| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:272` | untagged neutral name (D10) |
+| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:276` | untagged neutral name (D10) |
+| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:290` | untagged neutral name (D10) |
+| 1 | `Unknown458` | `app/client/unknown_6ca0c0.cpp:294` | untagged neutral name (D10) |
+| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:304` | untagged neutral name (D10) |
+| 1 | `Unknown302` | `app/client/unknown_6ca0c0.cpp:333` | untagged neutral name (D10) |
+| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:334` | untagged neutral name (D10) |
+| 1 | `Unknown2C8` | `app/client/unknown_6ca0c0.cpp:424` | untagged neutral name (D10) |
+| 1 | `Unknown4A4` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name (D10) |
+| 1 | `Unknown44C` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name (D10) |
+| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:486` | untagged neutral name (D10) |
+| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:487` | untagged neutral name (D10) |
+| 1 | `Unknown41C` | `app/client/unknown_6ca0c0.cpp:488` | untagged neutral name (D10) |
+| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:528` | untagged neutral name (D10) |
+| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:550` | untagged neutral name (D10) |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:561` | untagged neutral name (D10) |
+| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:619` | untagged neutral name (D10) |
+| 1 | `Unknown_6D5D40` | `app/client/unknown_6ca0c0.cpp:647` | untagged neutral name (D10) |
+| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:658` | untagged neutral name (D10) |
+| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:660` | untagged neutral name (D10) |
+| 1 | `Unknown405` | `app/client/unknown_6ca0c0.cpp:674` | untagged neutral name (D10) |
+| 1 | `Unknown2F0` | `app/client/unknown_6ca0c0.cpp:676` | untagged neutral name (D10) |
 | 1 | `Unknown_BE67B4` | `app/client/unknown_6cce60.cpp:29` | neutral (D10): FontSys's sounds (main_client.cpp declares it so) |
 | 1 | `Unknown_6BCFB0Class` | `app/client/unknown_6cce60.cpp:29` | untagged neutral name (D10) |
 | 1 | `x, y` | `app/client/unknown_6cce60.cpp:30` | neutral |
@@ -20112,28 +20114,28 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_7D3960` | `app/client/unknown_7cef30.cpp:290` | untagged neutral name (D10) |
 | 1 | `Unknown_7D3CC0` | `app/client/unknown_7cef30.cpp:322` | untagged neutral name (D10) |
 | 1 | `Unknown_7D4530` | `app/client/unknown_7cef30.cpp:338` | untagged neutral name (D10) |
-| 1 | `Unknown05` | `app/client/unknown_7cef30.cpp:356` | untagged neutral name (D10) |
-| 1 | `Unknown_7D47F0` | `app/client/unknown_7cef30.cpp:366` | untagged neutral name (D10) |
-| 1 | `Unknown_7D4E30` | `app/client/unknown_7cef30.cpp:383` | untagged neutral name (D10) |
-| 1 | `Unknown_7D5600` | `app/client/unknown_7cef30.cpp:411` | untagged neutral name (D10) |
-| 1 | `Unknown_7D5CE0` | `app/client/unknown_7cef30.cpp:434` | untagged neutral name (D10) |
-| 1 | `Unknown_7D6180` | `app/client/unknown_7cef30.cpp:446` | untagged neutral name (D10) |
-| 1 | `Unknown_7D6A60` | `app/client/unknown_7cef30.cpp:480` | untagged neutral name (D10) |
-| 1 | `Unknown_7D6FE0` | `app/client/unknown_7cef30.cpp:495` | untagged neutral name (D10) |
-| 1 | `Unknown_7D7480` | `app/client/unknown_7cef30.cpp:507` | untagged neutral name (D10) |
-| 1 | `Unknown_7D7920` | `app/client/unknown_7cef30.cpp:519` | untagged neutral name (D10) |
-| 1 | `Unknown_7D7E10` | `app/client/unknown_7cef30.cpp:532` | untagged neutral name (D10) |
-| 1 | `Unknown_7D8380` | `app/client/unknown_7cef30.cpp:548` | untagged neutral name (D10) |
-| 1 | `Unknown_7D88C0` | `app/client/unknown_7cef30.cpp:562` | untagged neutral name (D10) |
-| 1 | `Unknown_7D8D60` | `app/client/unknown_7cef30.cpp:574` | untagged neutral name (D10) |
-| 1 | `Unknown_7D92A0` | `app/client/unknown_7cef30.cpp:588` | untagged neutral name (D10) |
-| 1 | `Unknown_7D9790` | `app/client/unknown_7cef30.cpp:601` | untagged neutral name (D10) |
-| 1 | `Unknown_7D9E20` | `app/client/unknown_7cef30.cpp:626` | untagged neutral name (D10) |
-| 1 | `Unknown_7DA2C0` | `app/client/unknown_7cef30.cpp:638` | untagged neutral name (D10) |
-| 1 | `Unknown_7DA760` | `app/client/unknown_7cef30.cpp:650` | untagged neutral name (D10) |
-| 1 | `Unknown_7DAD50` | `app/client/unknown_7cef30.cpp:669` | untagged neutral name (D10) |
-| 1 | `Unknown_7DB2D0` | `app/client/unknown_7cef30.cpp:684` | untagged neutral name (D10) |
-| 1 | `Unknown_7DB850` | `app/client/unknown_7cef30.cpp:699` | untagged neutral name (D10) |
+| 1 | `Unknown_7D47F0` | `app/client/unknown_7cef30.cpp:355` | untagged neutral name (D10) |
+| 1 | `Unknown_7D4E30` | `app/client/unknown_7cef30.cpp:372` | untagged neutral name (D10) |
+| 1 | `Unknown_7D5600` | `app/client/unknown_7cef30.cpp:400` | untagged neutral name (D10) |
+| 1 | `Unknown_7D5CE0` | `app/client/unknown_7cef30.cpp:423` | untagged neutral name (D10) |
+| 1 | `Unknown_7D6180` | `app/client/unknown_7cef30.cpp:435` | untagged neutral name (D10) |
+| 1 | `Unknown_7D6A60` | `app/client/unknown_7cef30.cpp:469` | untagged neutral name (D10) |
+| 1 | `Unknown_7D6FE0` | `app/client/unknown_7cef30.cpp:484` | untagged neutral name (D10) |
+| 1 | `Unknown_7D7480` | `app/client/unknown_7cef30.cpp:496` | untagged neutral name (D10) |
+| 1 | `Unknown_7D7920` | `app/client/unknown_7cef30.cpp:508` | untagged neutral name (D10) |
+| 1 | `Unknown_7D7E10` | `app/client/unknown_7cef30.cpp:521` | untagged neutral name (D10) |
+| 1 | `Unknown_7D8380` | `app/client/unknown_7cef30.cpp:537` | untagged neutral name (D10) |
+| 1 | `Unknown_7D88C0` | `app/client/unknown_7cef30.cpp:551` | untagged neutral name (D10) |
+| 1 | `Unknown_7D8D60` | `app/client/unknown_7cef30.cpp:563` | untagged neutral name (D10) |
+| 1 | `Unknown_7D92A0` | `app/client/unknown_7cef30.cpp:577` | untagged neutral name (D10) |
+| 1 | `Unknown_7D9790` | `app/client/unknown_7cef30.cpp:590` | untagged neutral name (D10) |
+| 1 | `Unknown_7D9E20` | `app/client/unknown_7cef30.cpp:615` | untagged neutral name (D10) |
+| 1 | `Unknown_7DA2C0` | `app/client/unknown_7cef30.cpp:627` | untagged neutral name (D10) |
+| 1 | `Unknown_7DA760` | `app/client/unknown_7cef30.cpp:639` | untagged neutral name (D10) |
+| 1 | `Unknown_7DAD50` | `app/client/unknown_7cef30.cpp:658` | untagged neutral name (D10) |
+| 1 | `Unknown_7DB2D0` | `app/client/unknown_7cef30.cpp:673` | untagged neutral name (D10) |
+| 1 | `Unknown_7DB850` | `app/client/unknown_7cef30.cpp:688` | untagged neutral name (D10) |
+| 1 | `Unknown05` | `app/client/unknown_7cef30.cpp:710` | untagged neutral name (D10) |
 | 1 | `unknown_7cef30.h` | `app/client/unknown_7cef30.h:3` | PROVISIONAL (D137) |
 | 1 | `Sub14CClass` | `app/client/unknown_7cef30.h:11` | vtable 0xAF7130 (0x5F03B0, _purecall, the shared 0x5F0170 / 0x5F0280 / 0x5F02A0) |
 | 1 | `Slot3, path, index, name` | `app/client/unknown_7cef30.h:16` | slot 0x0C, the reply value at path[index]/name (0x7CF3E0's 'user-status'; 0x7E01B0) |
@@ -25063,6 +25065,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `std:` | `app/client/env_map_manager.h:35` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:43` | what it does |
 | 2 | `INI` | `app/client/env_map_manager.h:48` | what it is |
+| 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
 | 2 | `time` | `app/client/extrap.h:39` | what Unknown_1C takes |
 | 2 | `time` | `app/client/extrap.h:40` | as Unknown_04's |
 | 2 | `time` | `app/client/extrap.h:41` | as Unknown_04's  // NAME 5: thunk order probable, binary.md 5.11 |
@@ -27078,7 +27081,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `std:` | `app/client/unknown_6bb7e0.h:33` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:47` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
 | 2 | `Add_Dots` | `app/client/unknown_6ca0c0.cpp:74` | Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E); the dead read is the layer's budget (D272) |
-| 2 | `Set_Complete` | `app/client/unknown_6ca0c0.cpp:75` | Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here |
+| 2 | `Copy_Text` | `app/client/unknown_6ca0c0.cpp:75` | what it does; an inline layer, the client calls the copy's Get_Length out of line (0x6CC2AC) |
+| 2 | `Set_Complete` | `app/client/unknown_6ca0c0.cpp:76` | Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here |
 | 2 | `FontEffectStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `FontEffectStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `Class_ID` | `app/client/unknown_6e1ab0.h:32` | E&B's class id |
