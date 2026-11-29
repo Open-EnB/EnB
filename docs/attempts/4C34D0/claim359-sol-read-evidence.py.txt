@@ -1,0 +1,55 @@
+"""Read-only Sol escalation evidence; no compiler or source staging."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path('/home/dev/Projects/EnB')
+WORK = ROOT / '.work/claim-359'
+OUT = WORK / 'sol'
+sys.path.insert(0, str(ROOT / 'tools/re'))
+from objmatch import CoffObject
+from clientimage import ClientImage
+
+install = '/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+os.environ['ENB_RETAIL_INSTALL'] = install
+objpath = WORK / 'runs/baseline/avatar_desc/avatar_desc.obj'
+obj = CoffObject(str(objpath))
+client = ClientImage(str(Path(install)/'release/client.exe'))
+names = ['?Set@?$KVArrayAccessorClass@M@@UAEXPBD@Z',
+         '?Get@?$KVArrayAccessorClass@M@@UBEPBDXZ']
+evidence = {'compiler_invocations': 0, 'functions': [], 'provenance': {}}
+for name in names:
+    _, sec, start, end = next(f for f in obj.functions() if f[0] == name)
+    rels = obj.reloc_targets(sec, start, end-start)
+    evidence['functions'].append({
+        'name': name, 'coff_span': end-start, 'relocation_count': len(rels),
+        'npos_relocations': [hex(off) for off, width, kind, sym, add in rels
+                             if sym['name'].startswith('?npos@')],
+    })
+for start, length, filename in [(0x4C32D0, 0x187, 'get-client-disassembly.txt')]:
+    text = '\n'.join(f'{i.address:08X}  {i.mnemonic:<7}{i.op_str}'
+                     for i in client.disasm(start, length)) + '\n'
+    (OUT / filename).write_text(text)
+for name, addr, filename in [(names[0], '0x4C34D0', 'set-objdiff.txt'),
+                             (names[1], '0x4C32D0', 'get-objdiff.txt')]:
+    proc = subprocess.run([sys.executable, str(ROOT/'tools/re/objdiff.py'),
+                           str(objpath), name, addr], capture_output=True,
+                          text=True, check=True)
+    (OUT/filename).write_text(proc.stdout)
+for path in [objpath, WORK/'tree/app/shared/kv_acc_array.h',
+             WORK/'tree/app/shared/avatar_desc.cpp',
+             Path('/home/dev/Toolchains/enb-vc6-sp4/prefix/drive_c/VC6/VC98/Include/XSTRING'),
+             Path(install)/'release/client.exe']:
+    evidence['provenance'][str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+groups = json.loads((WORK/'terra1/groups.json').read_text())
+evidence['prior_groups'] = [{key: row[key] for key in ['run', 'raw_sha', 'pattern_sha', 'length']}
+                            for row in groups]
+evidence['prior_pairs'] = []
+for row in groups:
+    result = json.loads((WORK/'runs'/row['run']/'result.json').read_text())
+    evidence['prior_pairs'].append({'run': row['run'], 'pairs': len(result['pairs'])})
+(OUT/'evidence.json').write_text(json.dumps(evidence, indent=2)+'\n')
+print(json.dumps(evidence['functions'], indent=2))

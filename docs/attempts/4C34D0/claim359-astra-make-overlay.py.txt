@@ -1,0 +1,33 @@
+from pathlib import Path
+import hashlib
+import json
+import re
+
+W = Path('/home/dev/Projects/EnB/.work/claim-359')
+unit = 'app/shared/kv_acc_array.h'
+base = (W / 'tree' / unit).read_text()
+lines = base.splitlines(keepends=True)
+assert lines[35].strip().startswith('virtual void Set(')
+assert lines[42] == '};\n'
+assert lines[54] == 'template<class T> void KVArrayAccessorClass<T>::Set(const char *value)\n'
+helper = ''.join(lines[44:49])
+for line in [36, 43, 45, 46, 47, 48, 49]:
+    lines[line - 1] = '\n'
+lines[54] = 'virtual void Set(const char *value)\n'
+lines[79] = '};\n'
+lines.insert(98, helper + '\n')
+candidate = ''.join(lines)
+assert candidate.splitlines()[55:79] == base.splitlines()[55:79]
+def guards(text):
+    return [(i, s.strip()) for i, s in enumerate(text.splitlines(), 1)
+            if re.search(r'\b(?:FAIL_IF|G_ASSERT|WWASSERT|INFMSG|WWDEBUG_SAY)\s*\(|__LINE__', s)]
+assert guards(base) == guards(candidate)
+out = W / 'astra/overlay' / unit
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(candidate, newline='\n')
+meta = {'unit': unit,
+        'base_sha256': hashlib.sha256(base.encode()).hexdigest(),
+        'input_sha256': hashlib.sha256(candidate.encode()).hexdigest(),
+        'guards': guards(candidate), 'set_body_unchanged': True}
+(W / 'astra/overlay-meta.json').write_text(json.dumps(meta, indent=2) + '\n')
+print(json.dumps(meta))
