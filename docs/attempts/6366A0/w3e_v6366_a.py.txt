@@ -1,0 +1,29 @@
+HYPOTHESIS = 'W3e a: the block-scoped self = this lever (0x6AAD10) and the T *const & slot reference (0x5C66D0) on the Room / Unknown58 register pick'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = ''
+ADDRESS = 0x6366A0
+
+TOP = "\tint i; int room = Room;\n\tif (UnknownB0->Unknown58 == -1) {\n"
+LOOP_OLD = "\t\tfor (i = 0; i < 4; i++) {\n\t\t\tif (Unknown_B8AB3C[room * 4 + i] == UnknownB0->Unknown58) {\n\t\t\t\tUnknown_63C080(Unknown_B8AB7C[room * 4 + i], true, true);\n"
+SELF = "StarbaseInterface *self = this; "
+
+
+def loop(idx, door, extra=''):
+    # extra goes on the for line: no line added (__LINE__ kept)
+    return "\t\t" + extra + "for (i = 0; i < 4; i++) {\n\t\t\tif (Unknown_B8AB3C[" + idx + " * 4 + i] == " + door + ") {\n\t\t\t\tUnknown_63C080(Unknown_B8AB7C[" + idx + " * 4 + i], true, true);\n"
+
+
+NOROOM = (TOP, "\tint i;\n\tif (UnknownB0->Unknown58 == -1) {\n")
+
+FORMS = {
+    'self_room': [NOROOM, (LOOP_OLD, loop('self->Room', 'UnknownB0->Unknown58', SELF))],
+    'self_both': [NOROOM, (LOOP_OLD, loop('self->Room', 'self->UnknownB0->Unknown58', SELF))],
+    'self_local': [NOROOM, (LOOP_OLD, loop('room', 'UnknownB0->Unknown58', SELF + "int room = self->Room; "))],
+    'self_door': [(LOOP_OLD, loop('room', 'self->UnknownB0->Unknown58', SELF))],
+    'self_test': [(TOP, "\tint i; int room = Room;\n\t{ StarbaseInterface *self = this; if (self->UnknownB0->Unknown58 == -1) {\n"),
+                  ("\t\tUnknown1B1 = false;\n\t}\n", "\t\tUnknown1B1 = false;\n\t} }\n")],
+    'cref_b0': [(LOOP_OLD, loop('room', 'b0->Unknown58', "StarbaseViewClass *const &b0 = UnknownB0; "))],
+    'ref_room': [(TOP, "\tint i; const int &room = Room;\n\tif (UnknownB0->Unknown58 == -1) {\n")],
+    'self_top': [(TOP, "\tint i; StarbaseInterface *self = this;\n\tif (UnknownB0->Unknown58 == -1) {\n"),
+                 (LOOP_OLD, loop('self->Room', 'UnknownB0->Unknown58'))],
+}

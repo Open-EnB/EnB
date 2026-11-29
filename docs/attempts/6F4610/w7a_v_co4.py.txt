@@ -1,0 +1,29 @@
+HYPOTHESIS = "0x6F4610: the eax / edx phase moves with the turn's IL (a double turn fixes it): the two turn compares written another way (operands swapped, a named limit, the negated limit computed) keep the float compare"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return [(BASE, t)]
+
+A = 'if (turn < -0.15707964f)'
+B = 'if (turn > 0.15707964f)'
+T0 = '\t\tfloat turn = Unknown144;\n'
+FORMS = {
+    'swapped': r((A, 'if (-0.15707964f > turn)'), (B, 'if (0.15707964f < turn)')),
+    'limit_local': r((T0, T0 + '\t\tfloat limit = 0.15707964f;\n'), (A, 'if (turn < -limit)'), (B, 'if (turn > limit)')),
+    'neg_turn': r((A, 'if (-turn > 0.15707964f)')),
+    'turn_from_this': r((T0, '\t\tfloat turn = this->Unknown144;\n')),
+    'turn_init_twice': r((T0, '\t\tfloat turn = 0.0f;\n\t\tturn = Unknown144;\n')),
+    'turn_after_if': r((T0, ''), ('\t\tif (Unknown170) {\n', '\t\tfloat turn = Unknown144;\n\t\tif (Unknown170) {\n')),
+    'turn_volatile_read': r((T0, '\t\tfloat turn = *(&Unknown144);\n')),
+}

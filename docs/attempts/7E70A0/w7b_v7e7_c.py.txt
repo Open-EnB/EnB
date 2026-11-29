@@ -1,0 +1,56 @@
+HYPOTHESIS = 'client .rdata 0xB075A8 0.25 / 0xB075AC 2.0 follow WaveTime..SpinTime (0xB07598-0xB075A4): two more file-static consts (case 0 amplitude, loop radius scale); plus x construction order (night lever 3)'
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = '?Unknown_7E70A0@EmoteDataClass@@QAE?AVMatrix3D@@M@Z'
+ADDRESS = 0x7E70A0
+
+A1 = '''			float angle = (t - 0.25f) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+A1n = '''			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+
+'''
+A2 = '''			float angle = (0.25f - t) * 6.2831855f;
+			float s = WWMath::Sin(angle);
+			float c = WWMath::Cos(angle);
+'''
+A2n = '''			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+
+'''
+R = '			float radius = Peek_Client_Object()->Get_Radius() * 2.0f;\n'
+Rn = '			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;\n'
+CONST_OLD = 'static const float SpinTime = 1000.0f;\n\n'
+CONST_NEW = 'static const float SpinTime = 1000.0f;\nstatic const float WaveAngle = 0.25f; static const float LoopRadiusScale = 2.0f;\n'
+C0 = '			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * 0.25f);\n'
+C0n = '			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);\n'
+BASE = [(CONST_OLD, CONST_NEW), (C0, C0n), (R + A1, Rn + A1n), (R + A2, Rn + A2n)]
+
+X1 = '''			float xs = WWMath::Sin(t * 6.2831855f);
+			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, xs);
+'''
+X2 = '''			float xs = WWMath::Sin(t * -6.2831855f);
+			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, xs);
+'''
+
+
+def xs(fmt):
+    return [(X1, fmt.replace('K', '6.2831855f')), (X2, fmt.replace('K', '-6.2831855f'))]
+
+
+FORMS = {
+    'k': BASE,
+    'k_x1': BASE + xs('''			Vector3 x;
+			x.Z = WWMath::Sin(t * K); x.X = WWMath::Cos(t * K); x.Y = 0.0f;
+'''),
+    'k_x2': BASE + xs('''			float xs = WWMath::Sin(t * K); float xc = WWMath::Cos(t * K);
+			Vector3 x(xc, 0.0f, xs);
+'''),
+    'k_x3': BASE + xs('''			Vector3 x(0.0f, 0.0f, WWMath::Sin(t * K));
+			x.X = WWMath::Cos(t * K);
+'''),
+    'k_x4': BASE + xs('''			float xs = WWMath::Sin(t * K);
+			Vector3 x; x.Set(WWMath::Cos(t * K), 0.0f, xs);
+'''),
+}

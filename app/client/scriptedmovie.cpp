@@ -457,7 +457,7 @@ void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fad
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
-// NOT EXACT: masked residue 4: the client reads the background colour as three dwords (0x801D70 inlined as the client: a named reciprocal times Get_Unknown50, the far plane through a float local)
+// the colour copied in a block through a settings pointer local (the client's [eax+4]/[eax+8]/[eax+0xC] reads, the slot shared); 0x801D70 inlined as the client (a named reciprocal times Get_Unknown50, the far plane through a float local)
 int ScriptedMovieViewClass::Render(bool on)
 {
 
@@ -467,7 +467,7 @@ int ScriptedMovieViewClass::Render(bool on)
 
 	G_ASSERT(ViewerSettings);
 	G_ASSERT(ScriptedScene);
-	int result = WW3D::Begin_Render(on, true, Vector3(ViewerSettings->BackgroundColor));
+	int result; { ScriptedMovieViewerSettingsStruct *settings = ViewerSettings; Vector3 color = settings->BackgroundColor; result = WW3D::Begin_Render(on, true, color); }
 	Unknown_801860();
 	Unknown_8019A0();
 	if (OrbitalScene) {
@@ -795,7 +795,7 @@ void ScriptedMovieViewClass::Process()
 
 #include "..\packets\pkcolorization.h"
 void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
-
+// Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
 {
@@ -803,15 +803,15 @@ void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Ve
 	ColorizationHalfStruct second;
 	second.Unknown00 = metal;
 	second.Unknown04 = b;
-	ColorizationHalfStruct primary;
-	primary.Unknown00 = metal; primary.Unknown04 = a;
-	regions.push_back(ColorizationRegionStruct(primary, second));
-	primary.Unknown00 = metal; primary.Unknown04 = a;
-	regions.push_back(ColorizationRegionStruct(primary, second));
-	primary.Unknown00 = metal; primary.Unknown04 = a;
-	regions.push_back(ColorizationRegionStruct(primary, second));
-	primary.Unknown00 = metal; primary.Unknown04 = a;
-	regions.push_back(ColorizationRegionStruct(primary, second));
+	ColorizationHalfStruct first;
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
 	Unknown_80EFF0(model, regions, Unknown140);
 }
 

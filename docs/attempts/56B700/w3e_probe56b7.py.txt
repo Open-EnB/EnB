@@ -1,0 +1,75 @@
+# W3e: source forms of 0x56B700 measured through verify's own compile_and_match (lock-free, as .work/fb14/formprobe.py),
+# each at several extern-declaration counts (the tie-break that decides the loop end's reload order).
+# usage (from the worktree root): python .work/W3e/probe56b7.py form1,form2 0,4,8,...
+import os
+import sys
+
+ROOT = os.getcwd()
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'vc6'))
+import importer  # noqa: E402
+from sendpad import lock_free  # noqa: E402
+
+CPP = os.path.join(ROOT, 'app', 'client', 'ui_chat_panel.cpp')
+ADDR = '0x56B700'
+ANCHOR = '// 0x56B700\nvoid ChatPanelInterface::Unknown_56B700()\n'
+NAME = '\t\t\t\tpacket.Unknown24 = std::string(channel->Name);\n'
+SPACE = '\t\t\t\tpacket.Unknown34 = std::string(" "); Unknown228.size(); Unknown228.size();\n'
+PKT = '\t\t\t\tClientChatRequestPacketClass packet(6, ((ClientClass *)Client)->Get_Unknown1138());\n'
+SEND = '\t\t\t\t((ClientClass *)Client)->Send_Packet(&packet);\n'
+LOOP = '\t\tfor (int i = 0; i < 17; i++) { ChatChannelStruct *channel = &Unknown_B7C530[i];\n'
+LAYER = 'static inline const std::string &Chat_Text(const std::string &text) { return(text); } '
+
+FORMS = {
+	'base': [],
+	'id_name': [(ANCHOR, LAYER + ANCHOR), (NAME, NAME.replace('std::string(channel->Name)', 'Chat_Text(std::string(channel->Name))'))],
+	'id_name_nodead': [(ANCHOR, LAYER + ANCHOR), (NAME, NAME.replace('std::string(channel->Name)', 'Chat_Text(std::string(channel->Name))')),
+		(SPACE, SPACE.replace(' Unknown228.size(); Unknown228.size();', ''))],
+	'id_both_nodead': [(ANCHOR, LAYER + ANCHOR), (NAME, NAME.replace('std::string(channel->Name)', 'Chat_Text(std::string(channel->Name))')),
+		(SPACE, '\t\t\t\tpacket.Unknown34 = Chat_Text(std::string(" "));\n')],
+	'self_pkt': [(PKT, '\t\t\t\tChatPanelInterface *self = this; ClientChatRequestPacketClass packet(6, ((ClientClass *)self->Client)->Get_Unknown1138());\n'),
+		(SEND, SEND.replace('Client)', 'self->Client)'))],
+	'self_send': [(SEND, '\t\t\t\t{ ChatPanelInterface *self = this; ((ClientClass *)self->Client)->Send_Packet(&packet); }\n')],
+	'self_loop': [(LOOP, LOOP.replace('{ ChatChannelStruct', '{ ChatPanelInterface *self = this; ChatChannelStruct')),
+		(PKT, PKT.replace('Client)', 'self->Client)')), (SEND, SEND.replace('Client)', 'self->Client)'))],
+}
+OPT = '\tOptionManagerClass *options = OptionManagerClass::Instance;\n\tif (options) {\n\t\tfor (int i = 0; i < 17;'
+R1C = '\t\t\tint id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));\n'
+R1D = '\t\t\tint id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));\n'
+SELFALL = [(PKT, PKT.replace('Client)', 'self->Client)')), (SEND, SEND.replace('Client)', 'self->Client)')),
+	(SPACE, SPACE.replace('Unknown228', 'self->Unknown228')),
+	(R1C, R1C.replace('Client)', 'self->Client)')), (R1D, R1D.replace('Client)', 'self->Client)'))]
+AFTER = OPT.replace('Instance;\n', 'Instance; ChatPanelInterface *self = this;\n', 1)
+FORMS['self_top_after'] = [(OPT, AFTER)] + SELFALL
+FORMS['self_top_before'] = [(OPT, '\tChatPanelInterface *self = this; ' + OPT.lstrip('\t'))] + SELFALL
+FORMS['self_top_loop'] = [(OPT, AFTER)] + SELFALL[:3]
+FORMS['self_if'] = [(OPT, OPT.replace('\tif (options) {\n', '\tif (options) { ChatPanelInterface *self = this;\n'))] + SELFALL
+FORMS['cref_opt'] = [(OPT, OPT.replace('*options', '*const &options'))]
+
+names = sys.argv[1].split(',')
+pads = [int(x) for x in sys.argv[2].split(',')]
+importer.set_agent('W3e')
+lock_free(ROOT)
+orig = open(CPP, 'rb').read()
+text = orig.decode('latin-1')
+assert text.count(ANCHOR) == 1
+with importer.pool_lease(1, None):
+	for name in names:
+		t = text
+		for old, new in FORMS[name]:
+			assert t.count(old) == 1, (name, old[:60], t.count(old))
+			t = t.replace(old, new, 1)
+		row = []
+		for n in pads:
+			pad = ''.join('extern int W3E_PAD_%02d; ' % i for i in range(n))
+			new = t.replace('// 0x56B700\nvoid ChatPanelInterface', pad + '// 0x56B700\nvoid ChatPanelInterface', 1)
+			try:
+				with open(CPP, 'wb') as f:
+					f.write(new.encode('latin-1'))
+				found, out = importer.compile_and_match([CPP], 'w3e-%s-%d' % (name, n))
+			finally:
+				with open(CPP, 'wb') as f:
+					f.write(orig)
+			got = set().union(*found.values()) if found else set()
+			errs = [l for l in out.splitlines() if ' error ' in l][:1]
+			row.append('%d%s/%d%s' % (n, '+' if ADDR in got else '-', len(got), ' ERR ' + errs[0][-80:] if errs else ''))
+		print('%-16s %s' % (name, '  '.join(row)), flush=True)

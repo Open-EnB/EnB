@@ -1,0 +1,16 @@
+HYPOTHESIS = 'night lever: test Next_Valid() and break before reading it into node (0x4A17B0 / 0x7EC7C0) at the walk advance'
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Resolve'
+ADDRESS = 0x487660
+
+OLD = '\t\t} node = node->Next_Valid();\n\t}\n\treturn ok;'
+NEW1 = '\t\t} if (!node->Next_Valid()) break; node = node->Next_Valid();\n\t}\n\treturn ok;'
+NEW2 = '\t\t} if (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t}\n\treturn ok;'
+HEAD_OLD = '\tbool ok = true; while (node != NULL) {'
+HEAD_NEW = '\tbool ok = true; if (node != NULL) for (;;) {'
+
+FORMS = {
+    'brk': [(OLD, NEW1)],
+    'brk_eq': [(OLD, NEW2)],
+    'brk_for': [(OLD, NEW1), (HEAD_OLD, HEAD_NEW)],
+}

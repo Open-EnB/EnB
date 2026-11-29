@@ -1253,7 +1253,7 @@ void GroupInterface::Unknown_5966A0()
 
 template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Unknown_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// NAME 1: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Unknown_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
 // 0x596770
-// NOT EXACT: register, 11 masked rows (FB8; 69 with two dead Members.size() after Add_Member, 116 with the direct finds): the two-layer find sends both finds out of line as the client; the second loop reads the group's i-th member through Unknown_Group_Member (one inline layer: the client's inline cut in both temporaries, 382 / 382 rows, no dead read); the member loop's branch negated (the client lays Remove_Member first, it++ before the test); left: the first loop's compare (the client loads the member name's _Len after pushing the length and pushes the strlen's eax for the 0; 9 rows) and one register pair at the second loop's head (2); attempts.py show 0x596770
+// exact (W9b): both loops read the group's i-th member through Unknown_Group_Member (the first loop's compare and the second loop's head are the client's) and one dead grower (void)(count + 1) after the count gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = (ClientClass *)Client;
@@ -1278,7 +1278,7 @@ void GroupInterface::Unknown_596770(bool arg)
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == ((DeltaGroupMember *)group->Members.Children[i])->Name.String) {
+				if ((*it)->Name == Unknown_Group_Member(group, i)->Name.String) {
 					found = true;
 					break;
 				}
@@ -1305,7 +1305,7 @@ void GroupInterface::Unknown_596770(bool arg)
 				(*it)->ID = id;
 			}
 		}
-		int count = Members.size();
+		int count = Members.size(); (void)(count + 1);
 		if (old_count != count) {
 			if (count == MAX_VISIBLE_GROUP_MEMBERS) {
 				SoundLibrary::Play_2D_Sound("Group_Max", 2);

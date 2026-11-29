@@ -1,0 +1,30 @@
+HYPOTHESIS = ('named_4/5 (the clients calls, 47): VC6 gives edi to the &Sectors CSE and spills the hoisted &Scene (frame 0x64); '
+              'the client keeps &Scene in edi (lea edi,[ebx+0xc] before the sector loop) and recomputes this+0x44 in Remove_Item: '
+              'a named reference local for the scene / the container shifts the weights')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+SL_OLD = '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n'
+CI_OLD = '\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n\t\t\trender->Unknown_7ABFE0();\n'
+
+
+def f(n, extra):
+    return [(OLD, NEW), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')] + extra
+
+
+SCENE_REF = [(SL_OLD, '\tconst RefCountPtr<SceneClass> &scene = Scene; GalaxyMapSectorIteratorClass sectors(GalaxyMap);\n'),
+             (CI_OLD, CI_OLD.replace('Scene))', 'scene))'))]
+SCENE_REF_IN = [(CI_OLD, '\t\tconst RefCountPtr<SceneClass> &scene = Scene; if (!Create_Item(render, Sectors, sectors.Current, scene)) {\n\t\t\trender->Unknown_7ABFE0();\n')]
+SECT_REF = [(SL_OLD, '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); GalaxyMapClient *unused_map = map;\n')]
+
+FORMS = {}
+for n in (2, 4, 5):
+    FORMS['scene_ref_%d' % n] = f(n, SCENE_REF)
+    FORMS['scene_ref_in_%d' % n] = f(n, SCENE_REF_IN)

@@ -1,0 +1,35 @@
+HYPOTHESIS = 'on m6 (res 4, raw 27): the client stores the nine zeros in declaration order (ours scheduled otherwise) and does not know acceleration == 0 at the speed block: the zeros as assignment statements, or as one chained assignment, or the declarations without initializers set in a block'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+
+DECL = ('\tint count = 0;\n\tfloat turn_rate_value = 0.0f;\n\tfloat *turn_rate = 0;\n\tfloat tilt_rate_value = 0.0f;\n\tfloat *tilt_rate = 0;\n'
+        '\tfloat speed_value = 0.0f;\n\tfloat *speed = 0;\n\tfloat acceleration_value = 0.0f;\n\tfloat *acceleration = 0;\n')
+L = [l for l in DECL.split('\n') if l]
+
+
+def d(new):
+    assert new.count('\n') == DECL.count('\n'), new
+    return [M6, (DECL, new)]
+
+
+def split(l):
+    # '\tfloat *x = 0;' -> '\tfloat *x; x = 0;'
+    decl, val = l.split(' = ')
+    name = decl.split()[-1].lstrip('*')
+    return decl + '; ' + name + ' = ' + val
+
+
+FORMS = {
+    'assign_each': d('\n'.join(split(l) for l in L) + '\n'),
+    'decl_then_assign': d('\n'.join(l.split(' = ')[0] + ';' for l in L[:5]) + '\n' +
+                          '\n'.join(l.split(' = ')[0] + ';' for l in L[5:]) + ' ' +
+                          ' '.join(l.split()[-3].lstrip('*') + ' = ' + l.split(' = ')[1] for l in L) + '\n'),
+    'ptrs_chain': d('\n'.join(L[:2] + ['\tfloat *turn_rate;'] + [L[3], '\tfloat *tilt_rate;', L[5], '\tfloat *speed;', L[7],
+                    '\tfloat *acceleration; turn_rate = tilt_rate = speed = acceleration = 0;']) + '\n'),
+    'acc_assign_only': d(DECL.replace('\tfloat *acceleration = 0;\n', '\tfloat *acceleration; acceleration = 0;\n')),
+}

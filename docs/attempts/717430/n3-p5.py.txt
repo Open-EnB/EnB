@@ -1,0 +1,19 @@
+HYPOTHESIS = 'on m6 (res 4): a dead Children.size() read in the join block between the found branch and if (acceleration) keeps the test block from being threaded (the client reloads [acc] at the join)'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+J_OLD = '\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n\t\t\tif (acceleration) {\n'
+
+
+def form(m, j):
+    return [(MAXS_OLD, MAXS_OLD + R * m), (J_OLD, J_OLD.replace('\t\t\t}\n', '\t\t\t}' + R * j + '\n'))]
+
+
+FORMS = {}
+for j in (1, 2, 3, 4, 6):
+    FORMS['m6_j%d' % j] = form(6, j)
+for m, j in ((5, 1), (4, 2), (3, 3), (0, 6), (0, 8)):
+    FORMS['m%d_j%d' % (m, j)] = form(m, j)

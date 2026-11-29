@@ -1,0 +1,18 @@
+HYPOTHESIS = ('0x6B5FD0 / 0x6B56A0: the client compiles the new with cleanup states that die after inlining (0x6B56A0 keeps '
+              'only the byte restore of state 0 before Get_Bool): constructor forms the front end may treat as throwing '
+              'yet the back end folds: a grid count parameter (1.0f / n folded), default arguments, int to float')
+FILE = 'app/client/viewbttn.cpp'
+SYMBOL = '?Unknown_6B5FD0@@YAPAVUnknownAFE0B8Class@@XZ'
+ADDRESS = 0x6B5FD0
+
+H = 'app/client/viewbttn.h'
+HC_OLD = '\tUnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), Unknown0C(0.03125f), Unknown10(0.03125f) {}\n'
+
+FORMS = {
+    'g_default_int': [(H, HC_OLD, '\tUnknownAFE0B8Class(int columns = 32, int rows = 32) : Unknown04(-1), Unknown08(-1), Unknown0C(1.0f / columns), Unknown10(1.0f / rows) {}\n')],
+    'g_default_float': [(H, HC_OLD, '\tUnknownAFE0B8Class(float width = 0.03125f, float height = 0.03125f) : Unknown04(-1), Unknown08(-1), Unknown0C(width), Unknown10(height) {}\n')],
+    'g_body_div': [(H, HC_OLD, '\tUnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1) { Unknown0C = 1.0f / 32; Unknown10 = 1.0f / 32; }\n')],
+    'g_body_int': [(H, HC_OLD, '\tUnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1) { int n = 32; Unknown0C = 1.0f / n; Unknown10 = 1.0f / n; }\n')],
+    'g_default_one': [(H, HC_OLD, '\tUnknownAFE0B8Class(int cells = 32) : Unknown04(-1), Unknown08(-1), Unknown0C(1.0f / cells), Unknown10(1.0f / cells) {}\n')],
+    'g_explicit_this': [(H, HC_OLD, '\tUnknownAFE0B8Class() { this->Unknown04 = -1; this->Unknown08 = -1; this->Unknown0C = 0.03125f; this->Unknown10 = 0.03125f; }\n')],
+}

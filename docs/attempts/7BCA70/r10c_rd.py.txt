@@ -1,0 +1,43 @@
+HYPOTHESIS = 'R10c round (Opus high) from X2 ec1 (21): re-measure, then keep the invalid-path advance apart from the loop end (different source per copy)'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+TR = '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_P = '\t\t\t\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t\t\t\t\tcontinue;'
+IF_OLD = '\t\tif (co->Unknown_24().Is_Valid() && valid) {'
+EC1 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); if (node == NULL) break; continue; } {'
+# the invalid advance ending in the loop condition (continue on non-NULL) instead of break
+EC_CONT = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); if (node) continue; break; } {'
+# the invalid advance through a block-scoped next local (different temp from the end's)
+EC_NEXT = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { HashNodeClass<ClientObjectClass *> *next = node->Next_Valid(); node = next; if (node == NULL) break; continue; } {'
+# end advance through a next local, invalid plain
+TR_NEXT = '\t\t}\n\t\tHashNodeClass<ClientObjectClass *> *next = node->Next_Valid(); node = next; if (node == NULL) break;\n\t} while (true);'
+# the end as while (node) with the break forms only at invalid / rd
+END_NODE = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+
+FORMS = {
+    'ec1': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC1)],
+    'ec_cont': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC_CONT)],
+    'ec_next': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC_NEXT)],
+    'ec1_trnext': [(END_OLD, TR_NEXT), (RD_OLD, RD_P), (IF_OLD, EC1)],
+    'ec1_endnode': [(RD_OLD, RD_P), (IF_OLD, EC1)],
+    'ec_cont_endnode': [(RD_OLD, RD_P), (IF_OLD, EC_CONT)],
+    'ec_cont_plain': [(IF_OLD, EC_CONT)],
+}
+HYPOTHESIS = 'R10c probe: the client form read from its bytes (three plain advances, the invalid one an early continue, while (node) end): where the zero register is used'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+IF_OLD = '\t\tif (co->Unknown_24().Is_Valid() && valid) {'
+EC_BASE = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); continue; } {'
+EC_ELSE_OLD = '\t\t\t}\n\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+EC_ELSE_NEW = '\t\t\t}\n\t\t} else { node = node->Next_Valid(); continue; }\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+
+FORMS = {
+    'plain3': [(IF_OLD, EC_BASE)],
+    'plain3_else': [(EC_ELSE_OLD, EC_ELSE_NEW)],
+}

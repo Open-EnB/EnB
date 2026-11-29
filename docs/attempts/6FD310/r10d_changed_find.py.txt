@@ -1,0 +1,62 @@
+HYPOTHESIS = ('0x6FD310 R10d c: on b\'s written-out changed-field find (30: the client\'s shape, the Cast still inline at Spot / Line): the Cast out of line '
+              'at the early sites by depth (the layer over co.cpp\'s Unknown_Find_Inner) or by dead root-NULL finds after the Line block / Blotch / at the end (D272)')
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_6FD310'
+ADDRESS = 0x6FD310
+
+src = open('app/client/co.cpp', encoding='utf-8').read()
+AT = 'DeltaArrayClass<ProjectedDecalClass>'
+HEAD = 'static inline void Unknown_Damage_Pool('
+assert src.count(HEAD) == 1
+BF = '\t\t%s *t = Unknown_Find_Field<%s >((DeltaContainer *)AuxData, name);\n\t\tif (t && t->Unknown70 <= 1) t = NULL;\n\t\tarrays[2] = t;\n' % (AT, AT)
+assert src.count(BF) == 1
+CALLS = '\tUnknown_Damage_Pool(this, "DamageSpot", arrays[0], spot_changed, 15);\n\tUnknown_Damage_Pool(this, "DamageLine", arrays[1], line_changed, 10);\n' + '\n' * 20
+assert src.count(CALLS) == 1
+BM = '\t\t\tmemset(blotch_changed, 0, sizeof(blotch_changed));\n\t\t}\n\t}\n'
+assert src.count(BM) == 1
+FEND = '\t\t\t\tClear_Pool(pool);\n\t\t\t}\n\t\t}\n\t}\n}\n'
+assert src.count(FEND) == 1, src.count(FEND)
+
+INNER = {
+    'F': 'Unknown_Find_Field<C>(root, name)',
+    'I': 'Unknown_Find_Inner<C>(root, name)',
+}
+
+def wrap(inner):
+    return ('template<class C> static inline C *R10d_Find(DeltaContainer *root, const AuxDataName &name) { C *t = %s; '
+            'if (t) { if (t->Unknown70 > 1) { return(t); } } return(NULL); } ' % INNER[inner])
+
+def block(field, k, arr, n, extra=''):
+    return ('\t{\n\t\tAuxDataName name("%s");\n\t\t%s *t = R10d_Find<%s >((DeltaContainer *)AuxData, name);\n' % (field, AT, AT)
+            + '\t\t;\n\t\tarrays[%d] = t;\n\t\tif (t) {\n\t\t\tfor (int i = 0; i < %d; i++) %s[i] = t->Children[i]->Unknown70 > 1;\n' % (k, n, arr)
+            + '\t\t} else {\n\t\t\tmemset(%s, 0, sizeof(%s));\n\t\t}\n\t%s}\n' % (arr, arr, extra))
+
+DEAD = {
+    'f': 'Unknown_Find_Field<%s >(NULL, name); ' % AT,
+    'r': 'R10d_Find<%s >(NULL, name); ' % AT,
+}
+DEADE = {
+    'f': 'Unknown_Find_Field<%s >(NULL, *(AuxDataName *)this); ' % AT,
+    'r': 'R10d_Find<%s >(NULL, *(AuxDataName *)this); ' % AT,
+}
+
+def form(inner='F', where=None, kind='f', n=0):
+    hunks = [(HEAD, wrap(inner) + HEAD)]
+    ex_line = DEAD[kind] * n if where == 'line' else ''
+    new = block('DamageSpot', 0, 'spot_changed', 15) + block('DamageLine', 1, 'line_changed', 10, ex_line)
+    assert new.count('\n') == CALLS.count('\n')
+    hunks.append((CALLS, new))
+    hunks.append((BF, BF.replace('Unknown_Find_Field<', 'R10d_Find<').replace('\t\tif (t && t->Unknown70 <= 1) t = NULL;\n', '\t\t;\n')))
+    if where == 'blotch':
+        hunks.append((BM, BM[:-3] + '\t' + DEAD[kind] * n + '}\n'))
+    if where == 'end':
+        hunks.append((FEND, FEND[:-2] + '\t' + DEADE[kind] * n + '}\n'))
+    return hunks
+
+FORMS = {'I': form('I')}
+for where in ('line', 'blotch', 'end'):
+    for kind in ('f', 'r'):
+        for n in (1, 2, 3, 4, 6):
+            FORMS['%s_%s%d' % (where, kind, n)] = form('F', where, kind, n)
+for n in (1, 2, 4):
+    FORMS['I_line_f%d' % n] = form('I', 'line', 'f', n)

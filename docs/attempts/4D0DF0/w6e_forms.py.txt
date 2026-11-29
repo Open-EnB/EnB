@@ -1,0 +1,40 @@
+HYPOTHESIS = 'night levers 2 and 4: the not-found join reloads it, &it->Ops, similar (client) vs similar, &it->Ops, it (ours): an address-taken it / similar (unreachable swap after the last return) or a block-scoped self'
+FILE = 'app/shared/expr/expr_math_parser_impl.cpp'
+SYMBOL = 'ExprMathParserImplClass::Add_Similar'
+ADDRESS = 0x4D0DF0
+
+FOR = "\tfor (std::vector<GroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {\n"
+END = "\t\t\t}\n\t\t}\n\t}\n}\n"
+ITOUT = "\tstd::vector<GroupStruct>::iterator it;\n\tfor (it = m_groups.begin(); it != m_groups.end(); ++it) {\n"
+FIND = "\t\t\tstd::vector<std::string>::iterator op = std::find(list.begin(), list.end(), similar);\n"
+
+FORMS = {
+    'swap_it': [(FOR, ITOUT), (END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) std::swap(it, it);\n}\n")],
+    'swap_similar': [(END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) std::swap(similar, similar);\n}\n")],
+    'swap_it_similar': [(FOR, ITOUT), (END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) { std::swap(it, it); std::swap(similar, similar); }\n}\n")],
+    'it_out_only': [(FOR, ITOUT)],
+    'self_end': [(FOR, "\tExprMathParserImplClass *self = this;\n\tfor (std::vector<GroupStruct>::iterator it = self->m_groups.begin(); it != self->m_groups.end(); ++it) {\n")],
+    'self_block': [(FOR, "\t{\n\tExprMathParserImplClass *self = this;\n\tfor (std::vector<GroupStruct>::iterator it = m_groups.begin(); it != self->m_groups.end(); ++it) {\n"), (END, "\t\t\t}\n\t\t}\n\t}\n\t}\n}\n")],
+    'swap_list_ptr': [(FIND, FIND), (END, "\t\t\t}\n\t\t\tif (0) std::swap(op, op);\n\t\t}\n\t}\n}\n")],
+    'swap_type': [(END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) std::swap(type, type);\n}\n")],
+}
+HYPOTHESIS = 'night lever 4 without budget cost: an unreachable free(&x) after the last statement takes it / similar / op / buf address'
+FILE = 'app/shared/expr/expr_math_parser_impl.cpp'
+SYMBOL = 'ExprMathParserImplClass::Add_Similar'
+ADDRESS = 0x4D0DF0
+
+FOR = "\tfor (std::vector<GroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {\n"
+END = "\t\t\t}\n\t\t}\n\t}\n}\n"
+ITOUT = "\tstd::vector<GroupStruct>::iterator it;\n\tfor (it = m_groups.begin(); it != m_groups.end(); ++it) {\n"
+IN_END = "\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\t}\n}\n"
+
+FORMS = {
+    'free_it': [(FOR, ITOUT), (END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) free(&it);\n}\n")],
+    'free_similar': [(END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) free(&similar);\n}\n")],
+    'free_type': [(END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) free(&type);\n}\n")],
+    'free_ops': [(END, "\t\t\t}\n\t\t}\n\t}\n\tif (0) free(&ops);\n}\n")],
+    'free_op_inner': [(IN_END, "\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (0) free(&op);\n\t\t}\n\t}\n}\n")],
+    'free_list_inner': [(IN_END, "\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (0) free(&list);\n\t\t}\n\t}\n}\n")],
+    'free_it_inner': [(IN_END, "\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (0) free(&it);\n\t\t}\n\t}\n}\n")],
+    'free_it_loop_end': [(IN_END, "\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\t\tif (0) free(&it);\n\t}\n}\n")],
+}

@@ -1,0 +1,42 @@
+HYPOTHESIS = 'gutter 0x7B75E0 tonight (an inlined file-static layer keeps its return blocks from the cross-jump): the no-target block first (the client falls through to it), the !ship fail test written twice, through a helper or plain'
+FILE = 'app/client/camctrl_tractor.cpp'
+SYMBOL = ''
+ADDRESS = 0x797570
+
+HDR = '// @0x797570\n'
+OLD = '''	if (target) {
+		Vector3 target_pos = target->Unknown_24();
+		Vector3 delta = target_pos - ship->Unknown_24();
+		float radius = target->Get_Radius();
+		float distance = CameraManagerClass::Unknown_79B6B0();
+		if (!(delta.Length2() < radius * radius + distance * distance)) {
+			return;
+		}
+	}
+	if (!ship) {
+		Unknown1C = 3;
+		return;
+	}
+'''
+TGT = '''		Vector3 target_pos = target->Unknown_24();
+		Vector3 delta = target_pos - ship->Unknown_24();
+		float radius = target->Get_Radius();
+		float distance = CameraManagerClass::Unknown_79B6B0();
+		if (!(delta.Length2() < radius * radius + distance * distance)) {
+			return;
+		}
+'''
+NOSHIP = 'static KW bool Unknown_No_Ship(CameraController08Class *c, ClientObjectClass *ship)\n{\n\tif (!ship) {\n\t\tc->Unknown1C = 3;\n\t\treturn(true);\n\t}\n\treturn(false);\n}\n\n'
+FAIL = '\t\tif (!ship) {\n\t\t\tUnknown1C = 3;\n\t\t\treturn;\n\t\t}\n'
+H = '\t\tif (Unknown_No_Ship(this, ship)) {\n\t\t\treturn;\n\t\t}\n'
+
+def h(kw):
+    return (HDR, NOSHIP.replace('KW ', kw) + HDR)
+
+FORMS = {
+    'plain_null_first': [(OLD, '\tif (!target) {\n' + FAIL + '\t} else {\n' + TGT + FAIL + '\t}\n')],
+    'helper_null_first_s': [h(''), (OLD, '\tif (!target) {\n' + H + '\t} else {\n' + TGT + H + '\t}\n')],
+    'helper_null_first_f': [h('__forceinline '), (OLD, '\tif (!target) {\n' + H + '\t} else {\n' + TGT + H + '\t}\n')],
+    'plain_eqnull': [(OLD, '\tif (target == NULL) {\n' + FAIL + '\t} else {\n' + TGT + FAIL + '\t}\n')],
+    'helper_mixed': [h(''), (OLD, '\tif (!target) {\n' + H + '\t} else {\n' + TGT + FAIL + '\t}\n')],
+}

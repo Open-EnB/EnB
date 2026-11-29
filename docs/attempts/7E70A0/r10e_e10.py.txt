@@ -1,0 +1,48 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 10: on x0 (residue 3: the Z product of x.Normalize loads x.Z first and pops 1/len later; '
+              'frame 0x64 vs 0x68): the x component spellings and case-2 scalar spellings re-measured on x0 (night 2026-11-28 lever 3)')
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('e9', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e9_7e70a0.py'))
+_e = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_e)
+FILE, SYMBOL, ADDRESS = _e.FILE, _e.SYMBOL, _e.ADDRESS
+T = '\t\t\t'
+F = _e.F
+
+
+def xform(kind):
+    def fn(body):
+        for k in ('6.2831855f', '-6.2831855f'):
+            xs = T + 'float xs = WWMath::Sin(t * %s);\n' % k
+            xset = T + 'x.Set(WWMath::Cos(t * %s), 0.0f, xs);\n' % k
+            if kind == 'compz':
+                new = T + 'x.Z = WWMath::Sin(t * %s);\n' % k + T + 'x.X = WWMath::Cos(t * %s);\n' % k + T + 'x.Y = 0.0f;\n'
+            elif kind == 'comp':
+                new = xs + T + 'x.X = WWMath::Cos(t * %s);\n' % k + T + 'x.Y = 0.0f;\n' + T + 'x.Z = xs;\n'
+            elif kind == 'xc':
+                new = xs + T + 'float xc = WWMath::Cos(t * %s);\n' % k + T + 'x.Set(xc, 0.0f, xs);\n'
+            assert body.count(xs + xset) == 1
+            body = body.replace(xs + xset, new)
+        return body
+    return fn
+
+
+def case2(old, new):
+    def fn(body):
+        i = body.index('\t\tcase 2:')
+        c2 = body[i:]
+        assert c2.count(old) == 1, old
+        return body[:i] + c2.replace(old, new)
+    return fn
+
+
+S2 = T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f);\n'
+C2 = T + 'float c = WWMath::Cos((0.25f - t) * 6.2831855f);\n'
+FORMS = {
+    'x0': F(),
+    'compz': F(case_fn=xform('compz')),
+    'comp': F(case_fn=xform('comp')),
+    'xc': F(case_fn=xform('xc')),
+    'cs2': F(case_fn=case2(S2 + C2, C2 + S2)),
+    'neg2': F(case_fn=case2(S2 + C2, S2.replace('(0.25f - t)', '-(t - 0.25f)') + C2.replace('(0.25f - t)', '-(t - 0.25f)'))),
+    'angle2': F(case_fn=case2(S2 + C2, T + 'float angle = (0.25f - t) * 6.2831855f;\n' + T + 'float s = WWMath::Sin(angle);\n'
+                              + T + 'float c = WWMath::Cos(angle);\n')),
+}

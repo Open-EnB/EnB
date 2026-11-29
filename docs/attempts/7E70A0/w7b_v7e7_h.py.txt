@@ -1,0 +1,26 @@
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v7e7_c.py'))
+_c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+HYPOTHESIS = 'tree form: the client packs case 2 into 5 scalar slots (s at -0x14, c at -0xC) where case 1 needs 4 (c reuses the angle temp): case 2 spelled otherwise (angle named in case 2 only, c / s order, pos from s and c inline)'
+FILE = _c.FILE
+SYMBOL = _c.SYMBOL
+ADDRESS = _c.ADDRESS
+S2 = '''			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+'''
+FORMS = {
+    'angle2': [(S2, '''			float angle = (0.25f - t) * 6.2831855f;
+			float s = WWMath::Sin(angle); float c = WWMath::Cos(angle);
+''')],
+    'angle1': [('''			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+''', '''			float angle = (t - 0.25f) * 6.2831855f;
+			float s = WWMath::Sin(angle); float c = WWMath::Cos(angle);
+''')],
+    'neg2': [(S2, '''			float s = WWMath::Sin(-(t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos(-(t - 0.25f) * 6.2831855f);
+''')],
+    'sdecl2': [(S2, '''			float s; s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c; c = WWMath::Cos((0.25f - t) * 6.2831855f);
+''')],
+}

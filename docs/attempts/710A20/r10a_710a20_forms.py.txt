@@ -1,0 +1,92 @@
+HYPOTHESIS = 'Unknown_08 0x710A20 at 5: the client value reused by Unknown4C += is a CSE temporary of Unknown80 + Unknown50 (memory-homed, fst once, reloaded), not a named local (the sibling 0x711050 keeps its named turn on the FPU): forms that let VC6 CSE the sum across the inlined rotation (operand order, a named local for one side only, a reference to the heading) and night lever 4 (a float * already pointing at a local)'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+S = 'Unknown80 + Unknown50'
+
+
+def T(a, b):
+    return [(T_OLD, '\t\t' + a + '\n\t\t' + b + '\n')]
+
+
+FORMS = {
+    'comm_use': T('Transform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);', 'Unknown4C += Unknown50 + Unknown80;'),
+    'comm_both': T('Transform.In_Place_Pre_Rotate_Z(Unknown50 + Unknown80);', 'Unknown4C += Unknown50 + Unknown80;'),
+    'named_rot_expr_use': T('float turn = ' + S + '; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C += ' + S + ';'),
+    'expr_rot_named_use': T('Transform.In_Place_Pre_Rotate_Z(' + S + '); float turn = ' + S + ';', 'Unknown4C += turn;'),
+    'heading_ref': T('float &heading = Unknown4C; Transform.In_Place_Pre_Rotate_Z(' + S + ');', 'heading += ' + S + ';'),
+    'tm_ref': T('Matrix3D &tm = Transform; tm.In_Place_Pre_Rotate_Z(' + S + ');', 'Unknown4C += ' + S + ';'),
+    'ptr_local': T('float turn_value = ' + S + '; float *turn = &turn_value; Transform.In_Place_Pre_Rotate_Z(*turn);', 'Unknown4C += *turn;'),
+    'paren_use': T('Transform.In_Place_Pre_Rotate_Z((Unknown80 + Unknown50));', 'Unknown4C = Unknown4C + (Unknown80 + Unknown50);'),
+}
+HYPOTHESIS = 'Unknown_08 0x710A20 at 5 on HEAD: the base now has the tilt wrong too (client fld [ecx+0x2c] before the product; ours after): night lever 11 (a same-file landing rotated the tie) -> re-sweep the tilt forms (lever 3: definition order) on HEAD, alone and with the volatile probe for the turn (to see whether both halves combine)'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+K_TREE = '\t\tfloat correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n'
+T_OLD = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+VOL = '\t\tvolatile float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n\t\tUnknown4C += turn;\n'
+
+K = {
+    'orig': '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;\n',
+    'kA': '\t\tUnknown8C = Unknown8C * Unknown90 - Transform[2][1] / 2048.0f;\n',
+    'kC': '\t\tfloat z = Transform[2][1]; Unknown8C = Unknown90 * Unknown8C - z / 2048.0f;\n',
+    'kD': '\t\tUnknown8C = Unknown90 * Unknown8C - Transform[2][1] * (1.0f / 2048.0f);\n',
+    'kE': '\t\tUnknown8C = -(Transform[2][1] / 2048.0f) + Unknown90 * Unknown8C;\n',
+    'kF': '\t\tfloat correction = Transform[2][1] * (1.0f / 2048.0f); Unknown8C = Unknown90 * Unknown8C - correction;\n',
+    'kG': '\t\tconst float z = Transform[2][1]; Unknown8C = Unknown90 * Unknown8C - z * (1.0f / 2048.0f);\n',
+}
+
+FORMS = {}
+for n, k in K.items():
+    FORMS[n] = [(K_TREE, k)]
+    if n in ('kC', 'kE', 'kF'):
+        FORMS['vol_' + n] = [(K_TREE, k), (T_OLD, VOL)]
+FORMS['vol_tree'] = [(T_OLD, VOL)]
+HYPOTHESIS = 'Unknown_08 0x710A20: the tilt (2 of the 5 rows, independent of the turn: the volatile probe leaves them): the client loads Transform[2][1] first, then the product, fxch, then the 1/2048 multiply: the row read held early through a Vector4 reference / named row value (lever 3: an earlier definition), the update split into *= / -= statements (the sibling 0x711050 writes (1.0f / 2048.0f))'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+K_TREE = '\t\tfloat correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n'
+
+K = {
+    'row_ref': '\t\tconst Vector4 &row = Transform[2]; Unknown8C = Unknown90 * Unknown8C - row[1] / 2048.0f;\n',
+    'row_ref_y': '\t\tconst Vector4 &row = Transform[2]; Unknown8C = Unknown90 * Unknown8C - row.Y * (1.0f / 2048.0f);\n',
+    'split_mul_sub': '\t\tUnknown8C *= Unknown90; Unknown8C -= Transform[2][1] / 2048.0f;\n',
+    'split_assign': '\t\tUnknown8C = Unknown90 * Unknown8C; Unknown8C -= Transform[2][1] * (1.0f / 2048.0f);\n',
+    'corr_div_stmt': '\t\tfloat correction = Transform[2][1]; correction /= 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n',
+    'neg_first_mul': '\t\tUnknown8C = -Transform[2][1] * (1.0f / 2048.0f) + Unknown90 * Unknown8C;\n',
+    'corr_then_prod': '\t\tfloat correction = Transform[2][1] / 2048.0f; float decay = Unknown90 * Unknown8C; Unknown8C = decay - correction;\n',
+    'prod_then_corr': '\t\tfloat decay = Unknown90 * Unknown8C; float correction = Transform[2][1] / 2048.0f; Unknown8C = decay - correction;\n',
+    'z_ptr': '\t\tconst float *z = &Transform[2][1]; Unknown8C = Unknown90 * Unknown8C - *z / 2048.0f;\n',
+}
+
+FORMS = {n: [(K_TREE, k)] for n, k in K.items()}
+HYPOTHESIS = 'diagnostic, night lever 11: the tilt kB fixed at 00:13 (f11523507) and is wrong on HEAD; the same-file landings since (eacc30f5e Set_Motion / 0x710530, 3d1eeac78 0x7140E0) rotated the tie: revert each hunk in the overlay and see which one flips the tilt back'
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'Unknown710530Class::Unknown_08'
+ADDRESS = 0x710A20
+
+SETTER_NEW = '\t\tSet_Target_Speed(motion, *speed * 100.0f);\n'
+SETTER_OLD = '\t\tmotion->Unknown3C = *speed * 100.0f;\n'
+ACC1_NEW = '\t\t\tfloat accel = -*acceleration; motion->Unknown44 = accel * 10000.0f;\n'
+ACC1_OLD = '\t\t\tmotion->Unknown44 = (-1.0f * *acceleration) * 10000.0f;\n'
+ACC2_NEW = '\t\tfloat accel = -packet->Acceleration; Unknown44 = accel * 10000.0f;\n'
+ACC2_OLD = '\t\tUnknown44 = (-1.0f * packet->Acceleration) * 10000.0f;\n'
+CLAMP_NEW = '\tif (fabs(Unknown54) > 3.0f * WWMATH_PI) {\n\t\tUnknown54 = (Unknown50 < 0.0f) ? -fabs(Unknown54) : fabs(Unknown54);\n'
+CLAMP_OLD = '\tif (fabs(Unknown54) > 3.0f * WWMATH_PI && Unknown50 < 0.0f) {\n\t\tUnknown54 = -fabs(Unknown54);\n'
+TS_NEW = 'look.Rotate_Vector(Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed)));'
+TS_OLD = 'look.Rotate_Vector(Vector3(0.0f, 0.0f, -TractorSpeed));'
+
+FORMS = {
+    'rv_setter': [(SETTER_NEW, SETTER_OLD)],
+    'rv_acc1': [(ACC1_NEW, ACC1_OLD)],
+    'rv_acc2': [(ACC2_NEW, ACC2_OLD)],
+    'rv_clamp': [(CLAMP_NEW, CLAMP_OLD)],
+    'rv_negate': [(TS_NEW, TS_OLD)],
+    'rv_all': [(SETTER_NEW, SETTER_OLD), (ACC1_NEW, ACC1_OLD), (ACC2_NEW, ACC2_OLD), (CLAMP_NEW, CLAMP_OLD), (TS_NEW, TS_OLD)],
+}

@@ -65,7 +65,7 @@ ScannerInterface::~ScannerInterface()
 	}
 }
 
-// NOT EXACT: registers (K2: 36 masked rows, was 37; rows 368/369): the client's redundant level != 0 test before level > 1 kept (0x60DD25); left: register choices (ebp/edi/ebx) and the EH state -1 from ebx (the client or ebp, -1)
+// exact (W9b): the sort level a block-scoped local after the frame lookup (its ebp / edi rotation; a function-scope sort swaps them)
 // @0x60D8D0
 void ScannerInterface::Unknown_54()
 {
@@ -225,18 +225,18 @@ void ScannerInterface::Unknown_54()
 	ConFont = Create_Get(new FontSys("MFD_CON", robj, NULL));
 	FactionFont = Create_Get(new FontSys("MFD_FACTION", robj, NULL));
 	int level = robj->Get_Sort_Level();
-	int sort = 8;
+
 	if (level == 0) {
 		RefCountPtr<RenderObjClass> frame = Create_Get(robj->Get_Sub_Object_By_Name("FRAME_SELECT"));
 		if (frame) {
 			level = frame->Get_Sort_Level();
 		}
 	}
-	if (level != 0 && level > 1) {
-		sort = level - 1;
+	{	int sort = 8;
+		if (level != 0 && level > 1) { sort = level - 1; }
+		ConFont->Set_Sort_Level(sort);
+		FactionFont->Set_Sort_Level(sort);
 	}
-	ConFont->Set_Sort_Level(sort);
-	FactionFont->Set_Sort_Level(sort);
 	Unknown5BE980Class::Unknown_54();
 }
 
@@ -541,7 +541,7 @@ UIScanThreatClass::~UIScanThreatClass()
 #include "co_player_relationship.h"
 template<class C> inline C *Unknown_Scan_Find_Field(char *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); } template<class C> inline C *Unknown_Scan_Find(char *const &root, const char *name) { return(Unknown_Scan_Find_Field<C>(root, name)); } template<class C> inline C *Unknown_Scan_Find_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Find(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Find_Field<C>(root, name); if (!t || !t->Unknown70) return(NULL); return(t); } template<class C> inline C *Unknown_Scan_Changed_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Changed(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Changed_Field<C>(root, name); if (!t || t->Unknown70 <= 1) return(NULL); return(t); }	// NAME 1: neutral (D10): two inline layers (ui_analyze.cpp's form) send the finds out of line as the client (0x60E6A0, the char * root: 0x610290 / 0x514BD0; 0x60F1A0: 0x610370); auxdata.h's Unknown_Find_Set_Field, and one changed since (+0x70 above 1): ui_faction.cpp's
 
-
+static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass((unsigned int)client->Unknown10BC)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  // NAME 1: neutral (D10)
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70 > 1) ? t : NULL); }
 #include "..\..\ww3d2\assetmgr.h"
@@ -552,9 +552,9 @@ template DeltaTemplateClass<DurationClass> *Unknown_Find_Field<DeltaTemplateClas
 template DeltaString *Unknown_Find_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
 // The interrupt display: the 'tsi08c' model on the scanner's 'BONE_INTER' bone, its progress display (+0x2C) and
 // the ability's name on 'MFD_INTERRUPT'; the faction line hidden meanwhile
-// NOT EXACT: inline-budget (IB2; similarity 0.53): the finds out of line as the client (0x610290, 0x514BD0) through two inline
-// layers, and with them the cleared name's assign(const char *, size_type) (0x42D050); the client also reads the time through 0x60ECD0 (the
-// time field's Get_Value, declared in the class and defined inline after it in delta_template.h, D3 2026-11-22); registers differ
+// Exact (W3e 2026-11-29): the clock through Scan_Clock (its return slot gives the client's mov eax, esp before the +0x10BC load), the
+// fallback name as assign(s, strlen(s)) (0x42D050), the ClientClass local for the clock read (S1); the finds out of line as the client
+// (0x610290, 0x514BD0); the time read through 0x60ECD0 (the time field's Get_Value, delta_template.h, D3 2026-11-22)
 // @0x60E6A0
 void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 {
@@ -585,7 +585,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		ClientObjectClass *target = Object;
 		if (!target || !target->AuxData) return;
 		InterruptInfo->Unknown2C->Unknown_59E600();
-		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(DurationClass((unsigned int)client->Unknown10BC)); }
+		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client)); }
 		DeltaTemplateClass<DurationClass> *time = Unknown_Scan_Find<DeltaTemplateClass<DurationClass> >(target->AuxData, "InterruptibleActivationTime");
 		if (time) {
 			InterruptInfo->Unknown2C->Unknown_60ECA0(time->Get_Value());

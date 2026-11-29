@@ -1,0 +1,34 @@
+HYPOTHESIS = ('on gi_4 (49, raw 51): the scene reference after each loops iterator (systems, sectors, gates; one name per loop), '
+              'so the gate loop gets its own hoisted &Scene as the clients esi')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+GATE_ITEM = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n',
+             '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n')
+
+
+def ref(it_line, name, call_old):
+    return [(it_line, it_line[:-1] + ' const RefCountPtr<SceneClass> &%s = Scene;\n' % name),
+            (call_old, call_old.replace('Scene)', '%s)' % name))]
+
+
+SYS = ref('\tGalaxyMapSystemIteratorClass systems(GalaxyMap);\n', 'system_scene',
+          '\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n')
+SEC = ref('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n', 'scene',
+          '\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n')
+GAT = ref('\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n', 'gate_scene',
+          '\t\tCreate_Item(render, Gates, gates.Current, Scene);\n')
+
+FORMS = {}
+for n in (3, 4, 5):
+    base = [(OLD, NEW), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}'), GATE_ITEM]
+    FORMS['ss_%d' % n] = base + SYS + SEC
+    FORMS['ssg_%d' % n] = base + SYS + SEC + GAT
+    FORMS['sg_%d' % n] = base + SEC + GAT

@@ -1,0 +1,35 @@
+HYPOTHESIS = ('scene_ref_4 (a const RefCountPtr<SceneClass> &scene = Scene local before the sector loop: frame 0x60, &Scene in edi '
+              'as the client, raw 192 -> 102, masked 78): the gate loop with or without the reference, and the end-sum sweep 3-9')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+SL_OLD = '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n'
+C2 = '\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n'
+C3 = '\t\tCreate_Item(render, Gates, gates.Current, Scene);\n'
+REF = [(SL_OLD, '\tconst RefCountPtr<SceneClass> &scene = Scene; GalaxyMapSectorIteratorClass sectors(GalaxyMap);\n'),
+       (C2, C2.replace('Scene)', 'scene)'))]
+REF_AFTER = [(SL_OLD, '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'),
+             (C2, C2.replace('Scene)', 'scene)'))]
+G = [(C3, C3.replace('Scene)', 'scene)'))]
+
+
+def f(n, extra, named=True):
+    out = [(END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')] + extra
+    if named:
+        out.append((OLD, NEW))
+    return out
+
+
+FORMS = {}
+for n in (3, 4, 6, 7, 8):
+    FORMS['ref_g_%d' % n] = f(n, REF + G)
+    FORMS['after_%d' % n] = f(n, REF_AFTER)
+    FORMS['after_g_%d' % n] = f(n, REF_AFTER + G)
+    FORMS['ref_plain_%d' % n] = f(n, REF, named=False)

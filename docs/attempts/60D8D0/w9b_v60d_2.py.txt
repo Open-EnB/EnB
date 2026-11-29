@@ -1,0 +1,17 @@
+HYPOTHESIS = 'sort_blockscope at the same line count (the literal was __LINE__): a block-scoped sort / copy flips the ebp/edi rotation'
+FILE = 'app/client/ui_scan.cpp'
+SYMBOL = '?Unknown_54@ScannerInterface@@UAEXXZ'
+ADDRESS = 0x60D8D0
+
+A = "\tif (level != 0 && level > 1) {\n\t\tsort = level - 1;\n\t}\n\tConFont->Set_Sort_Level(sort);\n\tFactionFont->Set_Sort_Level(sort);\n"
+S = "\tint level = robj->Get_Sort_Level();\n\tint sort = 8;\n"
+
+FORMS = {
+    'bs5': [(A, "\t{\tint s = sort;\n\t\tif (level != 0 && level > 1) { s = level - 1; }\n\t\tConFont->Set_Sort_Level(s);\n\t\tFactionFont->Set_Sort_Level(s);\n\t}\n")],
+    'bs_sort': [(S, "\tint level = robj->Get_Sort_Level();\n\n"),
+                (A, "\t{\tint sort = 8;\n\t\tif (level != 0 && level > 1) { sort = level - 1; }\n\t\tConFont->Set_Sort_Level(sort);\n\t\tFactionFont->Set_Sort_Level(sort);\n\t}\n")],
+    'bs_sort_top': [(S, "\tint level = robj->Get_Sort_Level();\n\n"),
+                (A, "\t{\tint sort;\n\t\tif (level != 0 && level > 1) { sort = level - 1; } else { sort = 8; }\n\t\tConFont->Set_Sort_Level(sort);\n\t\tFactionFont->Set_Sort_Level(sort);\n\t}\n")],
+    'bs_level': [(A, "\t{\tint l = level;\n\t\tif (l != 0 && l > 1) { sort = l - 1; }\n\t\tConFont->Set_Sort_Level(sort);\n\t\tFactionFont->Set_Sort_Level(sort);\n\t}\n")],
+    'bs_if_only': [(A, "\t{\tint s = sort;\n\t\tif (level != 0 && level > 1) { s = level - 1; }\n\t\tsort = s;\n\t}\n\tConFont->Set_Sort_Level(sort); FactionFont->Set_Sort_Level(sort);\n")],
+}

@@ -289,8 +289,8 @@ BoolParserClass::~BoolParserClass()
 
 
 
-
-
+static inline void Skip_White(const char **p) { SKIP_WHITE(p); }
+static inline bool Is_End(const char *p) { return *p == '\n' || *p == '\0'; }
 
 void BoolParserClass::Set_Callbacks(BoolEvaluatorMap *callbacks)
 {
@@ -306,9 +306,9 @@ static char *Duplicate_Text(const char *text)	// NAME 2: describes what it does 
 	}
 	return p;
 }
-
-
-// NOT EXACT: inline budget, the client calls the second Parse_And 0x49A900 out of line (ours inlines it)
+inline BoolNodeClass *BoolParserClass::Parse_And_Unrolled(const char **p) { BoolNodeClass *left = Parse_Factor(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "&&", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_Factor(p); if (right == NULL) { return NULL; } return Parse_And_Rest(p, Create_Logic(BoolOperatorClass::OP_AND, left, right)); }
+inline BoolNodeClass *BoolParserClass::Parse_Or_Unrolled(const char **p) { BoolNodeClass *left = Parse_And_Unrolled(p); if (left == NULL) { return NULL; } SKIP_WHITE(p); if (strncmp(*p, "||", 2) != 0) { return left; } *p += 2; BoolNodeClass *right = Parse_And(p); if (right == NULL) { return NULL; } return Parse_Or_Rest(p, Create_Logic(BoolOperatorClass::OP_OR, left, right)); }
+// 0x49A430 (through Parse_Or_Unrolled: the client calls the second Parse_And 0x49A900 out of line; notes at the end)
 BoolExpressionClass *BoolParserClass::Parse(const char *text)
 {
 	if (text == NULL) {
@@ -319,13 +319,13 @@ BoolExpressionClass *BoolParserClass::Parse(const char *text)
 		return NULL;
 	}
 	const char *cursor = p;
-	BoolNodeClass *root = Parse_Or(&cursor);
+	BoolNodeClass *root = Parse_Or_Unrolled(&cursor);
 	if (root == NULL) {
 		delete [] p;
 		return NULL;
 	}
-	SKIP_WHITE(&cursor);
-	if (*cursor != '\n' && *cursor != '\0') {
+	Skip_White(&cursor);
+	if (!Is_End(cursor)) {
 		return NULL;
 	}
 	delete [] p;
@@ -652,6 +652,10 @@ BoolEvaluatorClass *BoolParserClass::Get_Callback(char *name)
 **	calls the parser (no caller of the constructor, Parse or Evaluate). The '_Rest' functions are tail
 **	recursive (VC6 turns them into loops and inlines them one level into Parse_And / Parse_Or, as the
 **	client shows); whitespace is skipped by a macro (every copy inlined). Duplicate_Text is not in the
-**	client: it is what keeps the parse's inline budget near the client's. NOT EXACT: Parse 0x49A430
-**	(inline budget) and Parse_Params 0x49AE30 (shape).
+**	client: it is what keeps the parse's inline budget near the client's. Parse 0x49A430 reaches the
+**	descent through Parse_Or_Unrolled / Parse_And_Unrolled (Parse_Or / Parse_And with one level of
+**	their '_Rest' spelled out, as VC6 inlines it) and the Skip_White / Is_End helpers: with them the
+**	second Parse_And goes out of line as in the client (0x49A900) while the first Parse_And_Rest
+**	level stays inline (inline-budget devices, not the client's names; run 2026-11-28 night, W4a).
+**	NOT EXACT: Parse_Params 0x49AE30 (shape).
 */

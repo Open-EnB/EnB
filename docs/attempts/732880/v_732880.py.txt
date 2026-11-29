@@ -1,0 +1,53 @@
+HYPOTHESIS = "0x732880 branch class (one jump): the client's final lego test jumps to the epilogue past the release and the EH state store; forms of the final test"
+FILE = 'app/client/client_lego_root.cpp'
+SYMBOL = 'ClientLegoRootClass::Update_Attachment'
+ADDRESS = 0x732880
+
+OLD = """	if (lego) {
+		if (data_changed) {
+			std::string data(attachment->Data.Get());
+			lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
+		}
+	}
+}
+"""
+BODY = """			std::string data(attachment->Data.Get());
+			lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
+"""
+FORMS = {
+    'early_return': [(OLD, """	if (!lego) {
+		return;
+	}
+	if (data_changed) {
+""" + BODY + """	}
+}
+""")],
+    'and': [(OLD, """	if (lego && data_changed) {
+""" + BODY + """	}
+}
+""")],
+    'and_rev': [(OLD, """	if (data_changed && lego) {
+""" + BODY + """	}
+}
+""")],
+    'is_null_ret': [(OLD, """	if (lego == NULL) {
+		return;
+	}
+	if (data_changed) {
+""" + BODY + """	}
+}
+""")],
+    'get_test': [(OLD, """	if (lego.Peek() != NULL) {
+		if (data_changed) {
+""" + BODY.replace('\t\t\t', '\t\t\t') + """		}
+	}
+}
+""")],
+    'nested_ret': [(OLD, """	if (lego) {
+		if (!data_changed) {
+			return;
+		}
+""" + BODY.replace('\t\t\t', '\t\t') + """	}
+}
+""")],
+}

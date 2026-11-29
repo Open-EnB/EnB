@@ -10,8 +10,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4974 |
-| 1 | neutral placeholder | 24395 |
+| 2 | describes what the code does | 4980 |
+| 1 | neutral placeholder | 24401 |
 
 ## For review (score 3 and below)
 
@@ -1652,7 +1652,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_65E520` | `app/client/chatgadg.cpp:529` | untagged neutral name (D10) |
 | 1 | `Unknown_65E3E0` | `app/client/chatgadg.cpp:534` | untagged neutral name (D10) |
 | 1 | `Unknown_65E250` | `app/client/chatgadg.cpp:546` | untagged neutral name (D10) |
-| 1 | `Unknown_8B44E0` | `app/client/chatgadg.cpp:624` | untagged neutral name (D10) |
+| 1 | `first` | `app/client/chatgadg.cpp:620` | neutral (D10) |
+| 1 | `Unknown_8B44E0` | `app/client/chatgadg.cpp:626` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/chatgadg.cpp:661` | untagged neutral name (D10) |
 | 1 | `Unknown_5C` | `app/client/chatgadg.cpp:676` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Set_Field` | `app/client/chatgadg.cpp:681` | untagged neutral name (D10) |
@@ -1829,8 +1830,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_1C` | `app/client/client_lego_root.cpp:59` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/client/client_lego_root.cpp:69` | untagged neutral name (D10) |
 | 1 | `Unknown_6FCB70` | `app/client/client_lego_root.cpp:91` | untagged neutral name (D10) |
-| 1 | `Unknown_3C` | `app/client/client_lego_root.cpp:189` | untagged neutral name (D10) |
-| 1 | `UnknownB4` | `app/client/client_lego_root.cpp:203` | untagged neutral name (D10) |
+| 1 | `Unknown_3C` | `app/client/client_lego_root.cpp:195` | untagged neutral name (D10) |
+| 1 | `UnknownB4` | `app/client/client_lego_root.cpp:208` | untagged neutral name (D10) |
 | 1 | `Unknown_1C` | `app/client/client_lego_root.h:30` | untagged neutral name (D10) |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.h:33` | neutral (D10) |
 | 1 | `client_object_events.h` | `app/client/client_object_events.h:3` | neutral header name (D10) |
@@ -1982,6 +1983,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name (D10) |
 | 1 | `Unknown_6FDBD0` | `app/client/co.cpp:1781` | untagged neutral name (D10) |
 | 1 | `Unknown_6FE1E0` | `app/client/co.cpp:1782` | untagged neutral name (D10) |
+| 1 | `Unknown_Find_Changed` | `app/client/co.cpp:1784` | neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop) |
 | 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Engine_Changed` | `app/client/co.cpp:1936` | neutral (D10) |
 | 1 | `Unknown_Find_Engine_Changed_2L` | `app/client/co.cpp:1937` | neutral (D10) |
@@ -2421,6 +2423,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_728180` | `app/client/cpacket.cpp:384` | untagged neutral name (D10) |
 | 1 | `Unknown715AB0Class` | `app/client/cpacket.cpp:389` | untagged neutral name (D10) |
 | 1 | `Unknown_715C20` | `app/client/cpacket.cpp:395` | untagged neutral name (D10) |
+| 1 | `Positional_State` | `app/client/cpacket.cpp:402` | neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads |
 | 1 | `requests` | `app/client/cpacket.cpp:419` | what it counts |
 | 1 | `Unknown717010Class` | `app/client/cpacket.cpp:425` | untagged neutral name (D10) |
 | 1 | `Unknown_717290` | `app/client/cpacket.cpp:425` | untagged neutral name (D10) |
@@ -2637,9 +2640,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown10BC` | `app/client/ctrngadg.cpp:131` | untagged neutral name (D10) |
 | 1 | `Unknown_68` | `app/client/ctrngadg.cpp:145` | untagged neutral name (D10) |
 | 1 | `Unknown28` | `app/client/ctrngadg.cpp:169` | untagged neutral name (D10) |
-| 1 | `Unknown_5153B0` | `app/client/ctrngadg.cpp:206` | untagged neutral name (D10) |
-| 1 | `Unknown_515400` | `app/client/ctrngadg.cpp:210` | untagged neutral name (D10) |
-| 1 | `Unknown_6C` | `app/client/ctrngadg.cpp:213` | untagged neutral name (D10) |
+| 1 | `Unknown_5153B0` | `app/client/ctrngadg.cpp:187` | untagged neutral name (D10) |
+| 1 | `Unknown_515400` | `app/client/ctrngadg.cpp:214` | untagged neutral name (D10) |
+| 1 | `Unknown_6C` | `app/client/ctrngadg.cpp:217` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ctrngadg.h:7` | untagged neutral name (D10) |
 | 1 | `x, y, width, height, client` | `app/client/ctrngadg.h:28` | what the cockpit passes (0, 0, 640, 480) |
 | 1 | `event, x, y, mask` | `app/client/ctrngadg.h:29` | GadgetClass's |
@@ -3217,6 +3220,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client .. robj` | `app/client/eff_warp.h:25` | the base's |
 | 1 | `Unknown_1C` | `app/client/eff_warp.h:26` | untagged neutral name (D10) |
 | 1 | `UnknownDC` | `app/client/eff_warp.h:28` | untagged neutral name (D10) |
+| 1 | `WaveAngle` | `app/client/emote_data.cpp:19` | neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd) |
 | 1 | `Unknown40` | `app/client/emote_data.cpp:34` | untagged neutral name (D10) |
 | 1 | `Unknown_7E79D0` | `app/client/emote_data.cpp:40` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6650` | `app/client/emote_data.cpp:44` | untagged neutral name (D10) |
@@ -3304,7 +3308,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown710110Class` | `app/client/extrap.cpp:754` | untagged neutral name (D10) |
 | 1 | `Unknown710530Class` | `app/client/extrap.cpp:756` | untagged neutral name (D10) |
 | 1 | `Unknown_710260` | `app/client/extrap.cpp:766` | untagged neutral name (D10) |
-| 1 | `Unknown3C` | `app/client/extrap.cpp:781` | untagged neutral name (D10) |
+| 1 | `Unknown3C` | `app/client/extrap.cpp:773` | untagged neutral name (D10) |
 | 1 | `Unknown40` | `app/client/extrap.cpp:783` | untagged neutral name (D10) |
 | 1 | `Unknown44` | `app/client/extrap.cpp:785` | untagged neutral name (D10) |
 | 1 | `Unknown50` | `app/client/extrap.cpp:794` | untagged neutral name (D10) |
@@ -4958,7 +4962,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_685680` | `app/client/gd_text_editor.cpp:143` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CC4` | `app/client/gd_text_editor.cpp:144` | untagged neutral name (D10) |
 | 1 | `Unknown_6D5B10` | `app/client/gd_text_editor.cpp:184` | untagged neutral name (D10) |
-| 1 | `Unknown47C` | `app/client/gd_text_editor.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown_BE5F24` | `app/client/gd_text_editor.cpp:224` | untagged neutral name (D10) |
 | 1 | `Unknown_6735A0` | `app/client/gd_text_editor.cpp:268` | untagged neutral name (D10) |
 | 1 | `Unknown_6732F0` | `app/client/gd_text_editor.cpp:271` | untagged neutral name (D10) |
@@ -5143,7 +5146,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_64` | `app/client/gutter_radar.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/gutter_radar.cpp:108` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/gutter_radar.cpp:142` | untagged neutral name (D10) |
-| 1 | `Unknown_831E90` | `app/client/gutter_radar.cpp:240` | untagged neutral name (D10) |
+| 1 | `Distance_To_Icon_Scale` | `app/client/gutter_radar.cpp:231` | what it computes (inlined into 0x7B75E0 only) |
+| 1 | `Unknown_831E90` | `app/client/gutter_radar.cpp:250` | untagged neutral name (D10) |
 | 1 | `Reticle08` | `app/client/gutter_radar.h:45` | neutral (D10) |
 | 1 | `Reticle0C` | `app/client/gutter_radar.h:46` | neutral (D10) |
 | 1 | `TableDepth` | `app/client/html/htmlview.cpp:456` | 0xBE83F0, counted up by <table>, down by </table>; nothing reads it |
@@ -6423,7 +6427,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NAV_LINE_Z` | `app/client/nav_list_line_draw.cpp:32` | what it is |
 | 1 | `NavLineClass` | `app/client/nav_list_line_draw.cpp:36` | neutral (D10): what it draws |
 | 1 | `Unknown_466920Class` | `app/client/nav_list_line_draw.cpp:36` | untagged neutral name (D10) |
-| 1 | `width, color, opacity, sort` | `app/client/nav_list_line_draw.cpp:39` | the base's |
+| 1 | `sort, width, color, opacity` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
 | 1 | `Unknown_7B9CD0` | `app/client/nav_list_line_draw.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_In_Scene` | `app/client/nav_list_line_draw.cpp:53` | untagged neutral name (D10) |
 | 1 | `Unknown_7B99C0` | `app/client/nav_list_line_draw.cpp:63` | untagged neutral name (D10) |
@@ -8538,34 +8542,34 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown054` | `app/client/ship_pip.cpp:285` | untagged neutral name (D10) |
 | 1 | `Unknown_65B7E0` | `app/client/ship_pip.cpp:289` | untagged neutral name (D10) |
 | 1 | `Unknown_7C` | `app/client/ship_pip.cpp:296` | untagged neutral name (D10) |
-| 1 | `Unknown_65B7A0` | `app/client/ship_pip.cpp:326` | untagged neutral name (D10) |
-| 1 | `Unknown_88` | `app/client/ship_pip.cpp:327` | untagged neutral name (D10) |
-| 1 | `Unknown_8C` | `app/client/ship_pip.cpp:328` | untagged neutral name (D10) |
-| 1 | `Unknown_90` | `app/client/ship_pip.cpp:329` | untagged neutral name (D10) |
-| 1 | `Unknown_Min, Unknown_Zoom, pip, distance` | `app/client/ship_pip.cpp:333` | neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess) |
-| 1 | `Unknown_Min` | `app/client/ship_pip.cpp:334` | untagged neutral name (D10) |
-| 1 | `Unknown_Zoom` | `app/client/ship_pip.cpp:334` | untagged neutral name (D10) |
-| 1 | `Unknown_84` | `app/client/ship_pip.cpp:345` | untagged neutral name (D10) |
-| 1 | `Unknown_78` | `app/client/ship_pip.cpp:378` | untagged neutral name (D10) |
-| 1 | `Unknown_80E7A0` | `app/client/ship_pip.cpp:415` | untagged neutral name (D10) |
-| 1 | `Unknown_80E020` | `app/client/ship_pip.cpp:437` | untagged neutral name (D10) |
-| 1 | `Unknown_2C` | `app/client/ship_pip.cpp:459` | untagged neutral name (D10) |
-| 1 | `Unknown_BE5F24` | `app/client/ship_pip.cpp:466` | untagged neutral name (D10) |
-| 1 | `Unknown_BE5F28` | `app/client/ship_pip.cpp:466` | untagged neutral name (D10) |
-| 1 | `LoginUnknown18Class` | `app/client/ship_pip.cpp:468` | untagged neutral name (D10) |
-| 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:468` | untagged neutral name (D10) |
-| 1 | `Unknown_515120` | `app/client/ship_pip.cpp:470` | untagged neutral name (D10) |
-| 1 | `Unknown_6C` | `app/client/ship_pip.cpp:480` | untagged neutral name (D10) |
-| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:548` | untagged neutral name (D10) |
-| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:549` | untagged neutral name (D10) |
-| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:549` | untagged neutral name (D10) |
-| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:560` | untagged neutral name (D10) |
-| 1 | `Unknown_68` | `app/client/ship_pip.cpp:578` | untagged neutral name (D10) |
-| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:624` | untagged neutral name (D10) |
-| 1 | `Unknown14` | `app/client/ship_pip.cpp:684` | untagged neutral name (D10) |
-| 1 | `Unknown_08` | `app/client/ship_pip.cpp:684` | untagged neutral name (D10) |
-| 1 | `Unknown0018` | `app/client/ship_pip.cpp:685` | untagged neutral name (D10) |
-| 1 | `Unknown_30` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
+| 1 | `Unknown_65B7A0` | `app/client/ship_pip.cpp:328` | untagged neutral name (D10) |
+| 1 | `Unknown_88` | `app/client/ship_pip.cpp:329` | untagged neutral name (D10) |
+| 1 | `Unknown_8C` | `app/client/ship_pip.cpp:330` | untagged neutral name (D10) |
+| 1 | `Unknown_90` | `app/client/ship_pip.cpp:331` | untagged neutral name (D10) |
+| 1 | `Unknown_Min, Unknown_Zoom, pip, distance` | `app/client/ship_pip.cpp:335` | neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess) |
+| 1 | `Unknown_Min` | `app/client/ship_pip.cpp:336` | untagged neutral name (D10) |
+| 1 | `Unknown_Zoom` | `app/client/ship_pip.cpp:336` | untagged neutral name (D10) |
+| 1 | `Unknown_84` | `app/client/ship_pip.cpp:347` | untagged neutral name (D10) |
+| 1 | `Unknown_78` | `app/client/ship_pip.cpp:380` | untagged neutral name (D10) |
+| 1 | `Unknown_80E7A0` | `app/client/ship_pip.cpp:417` | untagged neutral name (D10) |
+| 1 | `Unknown_80E020` | `app/client/ship_pip.cpp:439` | untagged neutral name (D10) |
+| 1 | `Unknown_2C` | `app/client/ship_pip.cpp:461` | untagged neutral name (D10) |
+| 1 | `Unknown_BE5F24` | `app/client/ship_pip.cpp:468` | untagged neutral name (D10) |
+| 1 | `Unknown_BE5F28` | `app/client/ship_pip.cpp:468` | untagged neutral name (D10) |
+| 1 | `LoginUnknown18Class` | `app/client/ship_pip.cpp:470` | untagged neutral name (D10) |
+| 1 | `Unknown_80E7D0` | `app/client/ship_pip.cpp:470` | untagged neutral name (D10) |
+| 1 | `Unknown_515120` | `app/client/ship_pip.cpp:472` | untagged neutral name (D10) |
+| 1 | `Unknown_6C` | `app/client/ship_pip.cpp:482` | untagged neutral name (D10) |
+| 1 | `Unknown_42ED80` | `app/client/ship_pip.cpp:551` | untagged neutral name (D10) |
+| 1 | `Unknown_42EC90` | `app/client/ship_pip.cpp:552` | untagged neutral name (D10) |
+| 1 | `Unknown_42ECC0` | `app/client/ship_pip.cpp:552` | untagged neutral name (D10) |
+| 1 | `Unknown_80E190` | `app/client/ship_pip.cpp:563` | untagged neutral name (D10) |
+| 1 | `Unknown_68` | `app/client/ship_pip.cpp:581` | untagged neutral name (D10) |
+| 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:627` | untagged neutral name (D10) |
+| 1 | `Unknown14` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
+| 1 | `Unknown_08` | `app/client/ship_pip.cpp:687` | untagged neutral name (D10) |
+| 1 | `Unknown0018` | `app/client/ship_pip.cpp:688` | untagged neutral name (D10) |
+| 1 | `Unknown_30` | `app/client/ship_pip.cpp:690` | untagged neutral name (D10) |
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.h:33` | untagged neutral name (D10) |
 | 1 | `type` | `app/client/ship_pip.h:38` | neutral |
 | 1 | `event, x, y, mask` | `app/client/ship_pip.h:41` | GadgetClass's |
@@ -9707,6 +9711,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B08CBC` | `app/client/textgadg.cpp:350` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CB0` | `app/client/textgadg.cpp:359` | untagged neutral name (D10) |
 | 1 | `Unknown_6AAD10` | `app/client/textgadg.cpp:391` | untagged neutral name (D10) |
+| 1 | `self` | `app/client/textgadg.cpp:395` | neutral (D10) |
 | 1 | `box` | `app/client/textgadg.cpp:414` | neutral (D10) |
 | 1 | `Unknown_6AB190` | `app/client/textgadg.cpp:414` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CB8` | `app/client/textgadg.cpp:416` | untagged neutral name (D10) |
@@ -13104,7 +13109,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown1278` | `app/client/ui_inv.cpp:832` | untagged neutral name (D10) |
 | 1 | `Unknown_670950` | `app/client/ui_inv.cpp:841` | untagged neutral name (D10) |
 | 1 | `Unknown_5A0D00` | `app/client/ui_inv.cpp:843` | untagged neutral name (D10) |
-| 1 | `Unknown_5A0EB0` | `app/client/ui_inv.cpp:846` | untagged neutral name (D10) |
+| 1 | `Unknown_5A0EB0` | `app/client/ui_inv.cpp:847` | untagged neutral name (D10) |
 | 1 | `Unknown59E2C0Class` | `app/client/ui_inv.cpp:1021` | untagged neutral name (D10) |
 | 1 | `ui_inv.h` | `app/client/ui_inv.h:4` | provisional header name for ui_inv.cpp |
 | 1 | `client` | `app/client/ui_inv.h:28` | neutral; NAME 2 [kind]: what it chooses |
@@ -14124,7 +14129,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6FF7A0` | `app/client/ui_mfd.cpp:646` | untagged neutral name (D10) |
 | 1 | `Unknown_24` | `app/client/ui_mfd.cpp:657` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name (D10) |
-| 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:690` | untagged neutral name (D10) |
+| 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:691` | untagged neutral name (D10) |
 | 1 | `Unknown_28` | `app/client/ui_mfd.cpp:699` | untagged neutral name (D10) |
 | 1 | `Unknown_MFD_Field` | `app/client/ui_mfd.cpp:885` | neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client |
 | 1 | `Unknown_MFD_Find` | `app/client/ui_mfd.cpp:885` | untagged neutral name (D10) |
@@ -16656,6 +16661,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Scan_Find` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
 | 1 | `Unknown_Scan_Changed_Field` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
 | 1 | `Unknown_Scan_Changed` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
+| 1 | `Scan_Clock` | `app/client/ui_scan.cpp:544` | neutral (D10) |
+| 1 | `Unknown10BC` | `app/client/ui_scan.cpp:544` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_scan.cpp:545` | neutral (D10) |
 | 1 | `Unknown_496AE0` | `app/client/ui_scan.cpp:548` | untagged neutral name (D10) |
 | 1 | `robj, sort_level, dec_if_match` | `app/client/ui_scan.cpp:549` | ui_cpit.cpp's |
@@ -16669,7 +16676,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Set_Sort_Level` | `app/client/ui_scan.cpp:581` | untagged neutral name (D10) |
 | 1 | `Unknown_59E600` | `app/client/ui_scan.cpp:587` | untagged neutral name (D10) |
 | 1 | `Unknown_60EC70` | `app/client/ui_scan.cpp:588` | untagged neutral name (D10) |
-| 1 | `Unknown10BC` | `app/client/ui_scan.cpp:588` | untagged neutral name (D10) |
 | 1 | `Unknown_60ECA0` | `app/client/ui_scan.cpp:591` | untagged neutral name (D10) |
 | 1 | `Unknown` | `app/client/ui_scan.cpp:617` | untagged neutral name (D10) |
 | 1 | `Unknown14` | `app/client/ui_scan.cpp:619` | untagged neutral name (D10) |
@@ -17238,12 +17244,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B89C80` | `app/client/ui_shipcust.cpp:126` | neutral (D10) |
 | 1 | `Unknown_B89C8C` | `app/client/ui_shipcust.cpp:127` | neutral (D10) |
 | 1 | `Unknown620D20Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:134` | untagged neutral name (D10) |
-| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:135` | untagged neutral name (D10) |
-| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:136` | untagged neutral name (D10) |
-| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:138` | untagged neutral name (D10) |
+| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:132` | untagged neutral name (D10) |
+| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:133` | untagged neutral name (D10) |
+| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:134` | untagged neutral name (D10) |
+| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:135` | untagged neutral name (D10) |
+| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:139` | untagged neutral name (D10) |
+| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:146` | untagged neutral name (D10) |
 | 1 | `Unknown_621E20` | `app/client/ui_shipcust.cpp:154` | untagged neutral name (D10) |
 | 1 | `Unknown_6211D0` | `app/client/ui_shipcust.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/ui_shipcust.cpp:180` | untagged neutral name (D10) |
@@ -21372,7 +21378,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BDAAD8` | `app/input/winmsg.cpp:14` | neutral (D10) |
 | 1 | `Unknown_42F940` | `app/input/winmsg.cpp:16` | untagged neutral name (D10) |
 | 1 | `Unknown_42FAC0` | `app/input/winmsg.cpp:22` | untagged neutral name (D10) |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:34` | untagged neutral name (D10) |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:35` | untagged neutral name (D10) |
 | 1 | `winmsg.h` | `app/input/winmsg.h:17` | provisional file name (D10) |
 | 1 | `Unknown_42F940, message, handler` | `app/input/winmsg.h:20` | as main_client.cpp |
 | 1 | `Unknown_42F940` | `app/input/winmsg.h:20` | untagged neutral name (D10) |
@@ -22839,7 +22845,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BE5648` | `app/shared/g_assert.cpp:32` | untagged neutral name (D10) |
 | 1 | `UnknownGadgetBase00Class` | `app/shared/gclass.cpp:9` | untagged neutral name (D10) |
 | 1 | `Unknown_4A17B0` | `app/shared/gclass.cpp:13` | untagged neutral name (D10) |
-| 1 | `Unknown_08` | `app/shared/gclass.cpp:20` | untagged neutral name (D10) |
+| 1 | `Unknown_08` | `app/shared/gclass.cpp:21` | untagged neutral name (D10) |
 | 1 | `Unknown_04` | `app/shared/gclass.cpp:29` | untagged neutral name (D10) |
 | 1 | `Unknown0C` | `app/shared/gclass.cpp:37` | untagged neutral name (D10) |
 | 1 | `Unknown_34` | `app/shared/gclass.cpp:51` | untagged neutral name (D10) |
@@ -24089,17 +24095,17 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `unknown_font_split_string.h` | `app/shared/unknown_font_split_string.h:19` | neutral (D10), file name unknown |
 | 1 | `Unknown_8B4510` | `app/shared/unknown_login_data.cpp:14` | wwonline's 64-bit htonl (a byte-order probe, then two htonl) |
 | 1 | `Unknown_8B4560` | `app/shared/unknown_login_data.cpp:15` | wwonline's 64-bit ntohl |
-| 1 | `Unknown_00` | `app/shared/unknown_login_data.cpp:117` | untagged neutral name (D10) |
-| 1 | `Unknown04` | `app/shared/unknown_login_data.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown08` | `app/shared/unknown_login_data.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown0C` | `app/shared/unknown_login_data.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown18` | `app/shared/unknown_login_data.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown1C` | `app/shared/unknown_login_data.cpp:137` | untagged neutral name (D10) |
-| 1 | `Unknown20` | `app/shared/unknown_login_data.cpp:138` | untagged neutral name (D10) |
-| 1 | `Unknown24` | `app/shared/unknown_login_data.cpp:138` | untagged neutral name (D10) |
-| 1 | `Unknown28` | `app/shared/unknown_login_data.cpp:138` | untagged neutral name (D10) |
-| 1 | `Unknown2C` | `app/shared/unknown_login_data.cpp:138` | untagged neutral name (D10) |
-| 1 | `Unknown44` | `app/shared/unknown_login_data.cpp:138` | untagged neutral name (D10) |
+| 1 | `Unknown_00` | `app/shared/unknown_login_data.cpp:126` | untagged neutral name (D10) |
+| 1 | `Unknown04` | `app/shared/unknown_login_data.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown08` | `app/shared/unknown_login_data.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown0C` | `app/shared/unknown_login_data.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown18` | `app/shared/unknown_login_data.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown1C` | `app/shared/unknown_login_data.cpp:146` | untagged neutral name (D10) |
+| 1 | `Unknown20` | `app/shared/unknown_login_data.cpp:147` | untagged neutral name (D10) |
+| 1 | `Unknown24` | `app/shared/unknown_login_data.cpp:147` | untagged neutral name (D10) |
+| 1 | `Unknown28` | `app/shared/unknown_login_data.cpp:147` | untagged neutral name (D10) |
+| 1 | `Unknown2C` | `app/shared/unknown_login_data.cpp:147` | untagged neutral name (D10) |
+| 1 | `Unknown44` | `app/shared/unknown_login_data.cpp:147` | untagged neutral name (D10) |
 | 1 | `unknown_login_data.h` | `app/shared/unknown_login_data.h:16` | neutral file name (D10) |
 | 1 | `TicketDigestClass` | `app/shared/unknown_login_data.h:23` | what it looks like (20 bytes) |
 | 1 | `TicketClass` | `app/shared/unknown_login_data.h:36` | Init's assert 'kernel && ticket' |
@@ -24644,6 +24650,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Make_Folder` | `app/client/avatar_file.h:55` | what it does |
 | 2 | `sclient, vp` | `app/client/avatar_pip.h:42` | the FAIL_IFs'; NAME 1 [arg]: neutral |
 | 2 | `BackInterfaceClass` | `app/client/backint.h:17` | the member's name 'BackInterface' (the scripted movie's asserts, 0x804800) and the file's |
+| 2 | `Rotate_Bar` | `app/client/bar2d.cpp:10` | describes what it does (not in the client: an inline layer, notes at the end) |
 | 2 | `Bar2DClass` | `app/client/bar2d.h:25` | bar2d.cpp's class (the file name, Westwood's Class suffix, Rectangle3DClass's precedent) |
 | 2 | `color0..3, height, width, x, y, percent, rate, orientation` | `app/client/bar2d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/bar2d.h:35` | E&B's class id |
@@ -25067,7 +25074,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `std:` | `app/client/env_map_manager.h:35` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:43` | what it does |
 | 2 | `INI` | `app/client/env_map_manager.h:48` | what it is |
+| 2 | `Set_Target_Speed` | `app/client/extrap.cpp:773` | what it stores |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
+| 2 | `Negate_Float` | `app/client/extrap.cpp:1859` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `time` | `app/client/extrap.h:39` | what Unknown_1C takes |
 | 2 | `time` | `app/client/extrap.h:40` | as Unknown_04's |
 | 2 | `time` | `app/client/extrap.h:41` | as Unknown_04's  // NAME 5: thunk order probable, binary.md 5.11 |
@@ -26411,7 +26420,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Current_Camera_Mode` | `app/client/soptions.h:45` | what it returns |
 | 2 | `Load_Camera_Mode` | `app/client/soptions.h:49` | what it does  // NAME 1 [ini, section]: the arguments' order is unchecked |
 | 2 | `LastCameraMode` | `app/client/soptions.h:65` | what it holds |
-| 2 | `SoundManager` | `app/client/sound_manager.cpp:128` | what it holds |
+| 2 | `SoundManager` | `app/client/sound_manager.cpp:132` | what it holds |
 | 2 | `Name` | `app/client/sound_manager.h:30` | what 0x75AE30 stores (nstrdup of its name) |
 | 2 | `std:` | `app/client/sound_manager.h:44` | what they hold |
 | 2 | `Sounds` | `app/client/sound_manager.h:45` | what they hold |
@@ -28443,6 +28452,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Create_Constant` | `app/shared/boolpars.h:182` | describes what it does |
 | 2 | `Create_Function` | `app/shared/boolpars.h:183` | describes what it does |
 | 2 | `Get_Callback` | `app/shared/boolpars.h:184` | describes what it does |
+| 2 | `Parse_Or_Unrolled` | `app/shared/boolpars.h:185` | describes what it does |
 | 2 | `Iterator` | `app/shared/callback_manager.h:77` | the assert's variable 'iter' (its member is 'Iter') |
 | 2 | `Type` | `app/shared/chat_edit_stream.h:17` | 0x4C45B0's 'type' assert |
 | 2 | `Chat_Filter_Strip_Spaces` | `app/shared/chat_filter.cpp:6` | erases the spaces |
@@ -28655,6 +28665,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Add_Std_String` | `app/shared/kv_string_encoder.h:27` | what it does |
 | 2 | `Add_Tick_Seconds` | `app/shared/kv_time_adds.cpp:14` | what it does |
 | 2 | `Add_Tenths_Seconds` | `app/shared/kv_time_adds.cpp:20` | what it does |
+| 2 | `Copy_Field` | `app/shared/kv_tripl.cpp:47` | describes what it does (not in the client: a one-line layer, D272) |
 | 2 | `Copy_Member` | `app/shared/kv_tripl.h:43` | describes what it does |
 | 2 | `Key` | `app/shared/kv_tripl.h:45` | describes what it does |
 | 2 | `Value` | `app/shared/kv_tripl.h:46` | describes what it does (KVPairClass's analogue) |
@@ -29134,6 +29145,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Clone` | `app/shared/string_value.h:22` | describes what it does |
 | 2 | `Find_Mark` | `app/shared/symbol_substitution.cpp:91` | describes what it does (not in the client: inlined into both searches) |
+| 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
 | 2 | `Add_Symbol` | `app/shared/symbol_substitution.h:30` | describes what it does |
 | 2 | `std:` | `app/shared/symbol_substitution.h:31` | describes what it does |
 | 2 | `Clear` | `app/shared/symbol_substitution.h:32` | describes what it does |

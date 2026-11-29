@@ -386,13 +386,13 @@ void UnknownTextGadgetClass::Unknown_74(bool on)
 
 
 
-// NOT EXACT: registers only, 2 rows: the first two flag tests are test ecx, eax in the client (flags first), test
-// eax, ecx here; the third matches (the box as a reference: Get_Bounding_Box called before any argument is pushed)
+// 0x6AAD10: the box as a reference (Get_Bounding_Box called before any argument is pushed); the first two flag
+// tests read Flags through a this pointer local (test ecx, eax with Flags first, as in the client)
 void UnknownTextGadgetClass::Unknown_6AAD10()
 {
 	bool changed = Changed;
 	Changed = false;
-	if (changed) {
+	if (changed) { UnknownTextGadgetClass *self = this;	// NAME 1 [self]: neutral (D10)
 		RefCountPtr<Font32Bit> &font = Text->Font;
 		G_ASSERT(font);
 		if (font == NULL) {
@@ -413,7 +413,7 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 		if (Model) {
 			const AABoxClass &box = Model->Get_Bounding_Box(); string = Unknown_6AB190(print, box.Extent.X * Unknown58 * 2.0f, font, cursorpos);	// NAME 1 [box]: neutral (D10)
 		}
-		if (Flags & Unknown_B08CB8) {
+		if (self->Flags & Unknown_B08CB8) {
 			if (Active) {
 				int width;
 				int height;
@@ -436,7 +436,7 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 		}
 		Text->Change_Text(string, 0);
 		Unknown54 = 0;
-		Cursor->Unknown_685AB0(Text, cursorpos, insert, (Flags & Unknown_B08CAC) != 0);
+		Cursor->Unknown_685AB0(Text, cursorpos, insert, (self->Flags & Unknown_B08CAC) != 0);
 	}
 	if (Active) {
 		if (Flags & Unknown_B08CC0) {

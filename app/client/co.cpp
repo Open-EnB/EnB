@@ -1739,7 +1739,7 @@ void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegi
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
 int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);
-inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; for (int i = 0; i < 4; i++) levels[i] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
+inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
 // NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
@@ -1781,8 +1781,8 @@ void ClientObjectClass::Unknown_6FD2C0()
 	Unknown_6FDBD0();
 	Unknown_6FE1E0();
 }
-// NOT EXACT: inline budget (the client calls the array Cast 0x709A40 out of line for DamageSpot and DamageLine and inlines it for DamageBlotch; ours inlines all three; 4 forms, attempts.py show 0x6FD310)
-// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each)
+template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); if (t) { if (t->Unknown70 > 1) { return(t); } } return(NULL); }	// NAME 1: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h's Unknown_Find_Set_Field over the NULL-tail Unknown_Find_Inner: 0x6FD310's damage pools, the client's Cast-success test below each pool's loop)
+// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the two dead finds after the Line pool)
 void ClientObjectClass::Unknown_6FD310()
 {
 	if (!Unknown_6F5850()) {
@@ -1800,8 +1800,8 @@ void ClientObjectClass::Unknown_6FD310()
 	DeltaArrayClass<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];
 	{
 		AuxDataName name("DamageSpot");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
-		if (t && t->Unknown70 <= 1) t = NULL;
+		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
+
 		arrays[0] = t;
 		if (t) {
 			for (int i = 0; i < 15; i++) spot_changed[i] = t->Children[i]->Unknown70 > 1;
@@ -1811,19 +1811,19 @@ void ClientObjectClass::Unknown_6FD310()
 	}
 	{
 		AuxDataName name("DamageLine");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
-		if (t && t->Unknown70 <= 1) t = NULL;
+		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
 		arrays[1] = t;
 		if (t) {
 			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Unknown70 > 1;
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
+		Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >(NULL, name); Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >(NULL, name);	// two dead finds (root NULL: no code, D272) spend the inline budget: the Cast 0x709A40 out of line at Spot and Line as the client's
 	}
 	{
 		AuxDataName name("DamageBlotch");
-		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Field<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
-		if (t && t->Unknown70 <= 1) t = NULL;
+		DeltaArrayClass<ProjectedDecalClass> *t = Unknown_Find_Changed<DeltaArrayClass<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);
+
 		arrays[2] = t;
 		if (t) {
 			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Children[i]->Unknown70 > 1;
@@ -1852,15 +1852,15 @@ void ClientObjectClass::Unknown_6FD310()
 				for (int slot = 0; slot < size; slot++) {
 					if (pool_changed[slot]) {
 						const ProjectedDecalClass &decal = Unknown_Get_Item(array, slot)->Value;
-						if (decal.ProjDecalAssetID < 0) {
-							Clear_Decal_Slot(pool, slot);
-						} else {
+						if (decal.ProjDecalAssetID >= 0) {
 							Generator_PoolID = pool;
 							Generator_SlotID = slot;
 							DecalGeneratorClass *generator = Lock_Decal_Generator();
 							proj_decal_manager->Unknown_7633E0(generator, decal, RenderObject);
 							RenderObject->Create_Decal(generator);
 							Unlock_Decal_Generator(generator);
+						} else {
+							Clear_Decal_Slot(pool, slot);
 						}
 						pool_changed[slot] = false;
 					}
@@ -2205,7 +2205,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 	if (hull_level) Unknown104[4] = hull_level;
 }
 
-// NOT EXACT: register (the client holds the 1 in ebx: levels, hull level, +0x104 stores and the Type <= 1 compare; 10 register-masked rows; attempts.py show 0x6FEAC0)
+// The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (unreferenced in the client) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Unknown_6FEAC0()
 {	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); 	// a dead find (root NULL: no code, P-IB1-1): the bool Cast 0x584FF0 then stays out of line, as the client's
@@ -2651,7 +2651,7 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 **
 **	co.cpp in the client: 0x6F2820-0x700A50 (__FILE__ e:\build\beta\G\app\Client\co.cpp). Not rebuilt
 **	yet: the constructor 0x6F2820, the destructor 0x6F2FE0, the slots +0x20 0x6F3C60 and +0x28 0x6F4610,
-**	the damage / engine / warp members (0x6FCB70, 0x6FE1E0; the warp state 0x6FBEF0, the damage decals 0x6FD310 and the engine sounds 0x6FDBD0 written by DF1, NOT EXACT), 0x6FEF70 (l.2284) and
+**	the damage / engine / warp members (0x6FCB70, 0x6FE1E0; the warp state 0x6FBEF0, the damage decals 0x6FD310 (exact, R10d) and the engine sounds 0x6FDBD0 written by DF1, NOT EXACT), 0x6FEF70 (l.2284) and
 **	0x6F5F60. The aux-data roots' constructors and the CREATE factory 0x6F6000-0x6FBEF0 are the region
 **	tools/re/auxroots.py generates after 0x6F5F60 (D58; aux_roots.cpp until 2026-11-19b). The asserts sit on the client's lines (D25): the blank stretches hold the
 **	members not yet written; members without asserts (0x6FF4B0-0x700400, 0x6FF7A0) sit where room was.
@@ -2685,4 +2685,4 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
-enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05 };	// NAME 1: a build aid (HX1)
+enum CoSymbolPadType { CO_PAD_00, CO_PAD_01 };	// NAME 1: a build aid (HX1)

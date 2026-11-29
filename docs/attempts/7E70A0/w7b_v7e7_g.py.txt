@@ -1,0 +1,17 @@
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v7e7_c.py'))
+_c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+HYPOTHESIS = 'tree form: x.Normalize loads 1/len first (as z, whose address Cross_Product takes): night 2026-11-28 lever 4 (address taken: an unreachable call taking &x after the last return), x through a reference'
+FILE = _c.FILE
+SYMBOL = _c.SYMBOL
+ADDRESS = _c.ADDRESS
+X1, X2 = _c.X1, _c.X2
+N = '			x.Normalize();\n'
+RET = '	return(tm);\n}\n'
+FORMS = {
+    'if0_addr': [(X1 + N, X1 + '			if (0) Vector3::Cross_Product(x, x, &x);\n			x.Normalize();\n'), (X2 + N, X2 + '			if (0) Vector3::Cross_Product(x, x, &x);\n			x.Normalize();\n')],
+    'ref': [(X1 + N, X1 + '			Vector3 &xr = x; xr.Normalize();\n'), (X2 + N, X2 + '			Vector3 &xr = x; xr.Normalize();\n')],
+    'ptr': [(X1 + N, X1 + '			Vector3 *xp = &x; xp->Normalize();\n'), (X2 + N, X2 + '			Vector3 *xp = &x; xp->Normalize();\n')],
+    'copyctor': [(X1, '			float xs = WWMath::Sin(t * 6.2831855f);\n			Vector3 x = Vector3(WWMath::Cos(t * 6.2831855f), 0.0f, xs);\n'),
+                 (X2, '			float xs = WWMath::Sin(t * -6.2831855f);\n			Vector3 x = Vector3(WWMath::Cos(t * -6.2831855f), 0.0f, xs);\n')],
+}

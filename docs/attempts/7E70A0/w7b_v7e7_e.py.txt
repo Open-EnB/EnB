@@ -1,0 +1,53 @@
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v7e7_c.py'))
+_c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+HYPOTHESIS = 'on the consts form: the client frame has 4 more scalar slots (case 2 uses -8..-0x14): spellings of the s / c / xs temporaries (brief day lever: a temporary sharing a slot with a later local -> a named local)'
+FILE = _c.FILE
+SYMBOL = _c.SYMBOL
+ADDRESS = _c.ADDRESS
+BASE = _c.BASE
+S1 = '''			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+
+			Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);
+'''
+S2 = '''			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+
+			Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);
+'''
+
+
+def two(a, b):
+    return BASE + [(S1, a), (S2, b)]
+
+
+FORMS = {
+    'inpos': two('''			Vector3 pos(WWMath::Cos((t - 0.25f) * 6.2831855f) * radius, 0.0f,
+				(WWMath::Sin((t - 0.25f) * 6.2831855f) + 1.0f) * radius);
+
+''', '''			Vector3 pos(WWMath::Cos((0.25f - t) * 6.2831855f) * radius, 0.0f,
+				(WWMath::Sin((0.25f - t) * 6.2831855f) - 1.0f) * radius);
+
+'''),
+    'posset': two('''			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
+			float c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+			Vector3 pos;
+			pos.X = c * radius; pos.Y = 0.0f; pos.Z = (s + 1.0f) * radius;
+''', '''			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
+			float c = WWMath::Cos((0.25f - t) * 6.2831855f);
+			Vector3 pos;
+			pos.X = c * radius; pos.Y = 0.0f; pos.Z = (s - 1.0f) * radius;
+'''),
+    'sc_decl': two('''			float s, c;
+			s = WWMath::Sin((t - 0.25f) * 6.2831855f); c = WWMath::Cos((t - 0.25f) * 6.2831855f);
+			Vector3 pos(c * radius, 0.0f, (s + 1.0f) * radius);
+''', '''			float s, c;
+			s = WWMath::Sin((0.25f - t) * 6.2831855f); c = WWMath::Cos((0.25f - t) * 6.2831855f);
+			Vector3 pos(c * radius, 0.0f, (s - 1.0f) * radius);
+'''),
+    'only2_inpos': two(S1, '''			Vector3 pos(WWMath::Cos((0.25f - t) * 6.2831855f) * radius, 0.0f,
+				(WWMath::Sin((0.25f - t) * 6.2831855f) - 1.0f) * radius);
+
+'''),
+}

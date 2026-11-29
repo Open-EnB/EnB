@@ -1,0 +1,26 @@
+# 0x5EB2F0 UIRadioJoinClass::Unknown_5EB2F0, N2 round 2 (run 2026-11-28 night, Opus high)
+
+Base (tree at 4879fe728): masked 46, rows 254/268. Call strings (inlineprof: T _Tidy 0x42A820, G _Grow 0x42A970,
+E _Eos 0x42A940, A assign(str, pos, n) 0x42CAB0, N assign(ptr, n) 0x42D050, C compare 0x42DB80):
+client CTATTGEATTGATG, base CTATTGEATTGAN (the final temporary inlines its ctor's _Tidy(false) and calls assign(ptr, n);
+the client calls _Tidy, then inlines assign: _Grow called, copy / _Eos inline; the EH state 6 is stored after the copy,
+right before the 0x5680B0 call: the string is built by one constructor).
+
+Line 181 is `\tconst char *name = Entry->Get_Text(); chat->Unknown_5680B0(std::string(name, std::char_traits<char>::length(name)));`
+END below is `\tchat->Unknown225 = true;` followed by K dead sums ` (void)(UnknownA8 + i);` i = 1..K.
+
+Dead sums (the budget grows in steps, position irrelevant: start of function = end):
+  K 1-6: 46 (base). K 7-11: 20 (final: _Grow and _Eos called). K 12-16: 14 (CTATTGEATTGAG: only the final ctor's
+  _Tidy inline where the client calls it; rows 268/268). K 17+: 146 (string1's _Eos inlines).
+  One dead packet.Unknown24.size() before line 181 with K 11-16: 14; two with K 14 / 16: 30 (the call string is the
+  client's, but the _Tidy cut moves to string2's destructor); a read after the final call: back to base.
+  Any spelling of the final string at K 12-16 (explicit allocator, length local, strlen, block-scoped named local,
+  reads between its ctor and the call, a one-line static layer, char* ctor, reads of empty / c_str / max_size): 14 or
+  worse. The final string as the char* ctor: string2 loses its assign inline at every K (CTATTGEATNAG at best, 55).
+
+Without devices, masked 2 (rows 268/268, all inline decisions the client's):
+  `\t{ const char *name = Entry->Get_Text(); std::string text; text = name; chat->Unknown_5680B0(text); }`
+  (also `std::string() = name` / `std::string().assign(name)` as the call's argument, and text.assign(name)).
+  Left: the EH state 6 store before the _Grow call (the object counts as constructed after the default ctor); the
+  client stores it after the copy, so the client built the string with one constructor: not the client's form, kept
+  as a stash only.

@@ -1,0 +1,21 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 8: batch 7 showed the case order is not textual (swapped blocks = base) and only case 1 '
+              '(the first definitions of the shared vectors) reacts to where y is set: night 2026-11-28 lever 3 (first definition '
+              'order) moves the first definitions before case 1 (initialised at the declaration) so case 1 compiles as case 2')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+D = '\tVector3 pos, x, y, z;\n'
+
+
+def F(decl):
+    return [(D, '\t' + decl + '\n')]
+
+
+FORMS = {
+    'x0': F('Vector3 pos, x(0.0f, 0.0f, 0.0f), y, z;'),
+    'y0': F('Vector3 pos, x, y(0.0f, 1.0f, 0.0f), z;'),
+    'z0': F('Vector3 pos, x, y, z(0.0f, 0.0f, 0.0f);'),
+    'p0': F('Vector3 pos(0.0f, 0.0f, 0.0f), x, y, z;'),
+    'all0': F('Vector3 pos(0.0f, 0.0f, 0.0f), x(0.0f, 0.0f, 0.0f), y(0.0f, 1.0f, 0.0f), z(0.0f, 0.0f, 0.0f);'),
+    'xy0': F('Vector3 pos, x(0.0f, 0.0f, 0.0f), y(0.0f, 1.0f, 0.0f), z;'),
+}

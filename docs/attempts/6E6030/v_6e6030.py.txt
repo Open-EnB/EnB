@@ -1,0 +1,41 @@
+HYPOTHESIS = "0x6E6030 frame (raw 4): the client packs operator-'s result temporary into p's own slot (store to p.Y then a self-copy); forms of p = p / a - p that name / scope the temporaries"
+FILE = 'app/client/eff_line.cpp'
+SYMBOL = 'LineEffectClass::Unknown_6E6030'
+ADDRESS = 0x6E6030
+
+OLD = """				if (ax < ay) {
+					p = p / ay - p;
+				} else {
+					p = p / ax - p;
+				}
+"""
+
+
+def both(fmt):
+    return [(OLD, """				if (ax < ay) {
+%s
+				} else {
+%s
+				}
+""" % (fmt.replace('D', 'ay'), fmt.replace('D', 'ax')))]
+
+
+FORMS = {
+    'named_q': both("""					Vector2 q = p / D - p;
+					p = q;"""),
+    'ctor_wrap': both("""					p = Vector2(p / D - p);"""),
+    'block_r': both("""					Vector2 r = p / D;
+					p = r - p;"""),
+    'paren': both("""					p = (p / D) - p;"""),
+    'q_minus_eq': both("""					Vector2 q = p / D;
+					q -= p;
+					p = q;"""),
+    'outer_q': [(OLD, """				Vector2 q;
+				if (ax < ay) {
+					q = p / ay - p;
+				} else {
+					q = p / ax - p;
+				}
+				p = q;
+""")],
+}

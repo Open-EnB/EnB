@@ -1,0 +1,18 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 20 (diagnostic): on XZ (frame 0x64 vs 0x68): the stack-slot colouring order of the '
+              'angle temporaries vs the Sin / Cos parameter copies moved by symbols created earlier: case 0 spelled with a named '
+              'angle / amplitude, the shared-vector declaration before tm')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+XZ = '\tVector3 pos, x, y, z;\n\tx.X = 0.0f;\n\tx.Z = 0.0f;\n'
+C0 = '\t\t\ttm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);\n'
+TOP = '\tMatrix3D tm(true);\n' + D
+FORMS = {
+    'c0_angle': [(D, XZ), (C0, '\t\t\t{ float angle = WWMath::Sin(t * 12.566371f) * WaveAngle; tm.Rotate_X(angle); }\n')],
+    'c0_sin': [(D, XZ), (C0, '\t\t\t{ float s = WWMath::Sin(t * 12.566371f); tm.Rotate_X(s * WaveAngle); }\n')],
+    'vec_before_tm': [(TOP, XZ.replace('\tx.X', '\tMatrix3D tm(true);\n\tx.X', 1))],
+    'xz_after_sw': [(D + '\n\tswitch (Emote) {\n', '\tVector3 pos, x, y, z;\n\n\tswitch (Emote) {\n'),
+                    ('\t\tcase 0:\n\t\t\ttm.Rotate_X', '\t\tcase 0:\n\t\t\ttm.Rotate_X')],
+}
+del FORMS['xz_after_sw']

@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "the ticket and the character slot, client 0x8C06E0-0x8C1B40, the module linked after WWOnline's wnet (PROVISIONAL file name, D10; kernel-map-step9.md 5.1): 13 functions exact; its KV templates 0x8C0C40-0x8C1570 not rebuilt",
+ "description": "the ticket and the character slot, client 0x8C06E0-0x8C1B40, the module linked after WWOnline's wnet (PROVISIONAL file name, D10; kernel-map-step9.md 5.1); its KV templates 0x8C0C40-0x8C1570 come from the shared headers (not rebuilt here) but for the quad pair's Get_Value_String 0x8C0F90, a specialisation (as delta_money.cpp's 0x4A7630)",
  "expected": {},
  "in_tree": [
   "0x42B320",
@@ -17,6 +17,7 @@
   "0x8C0D80",
   "0x8C0EB0",
   "0x8C0F70",
+  "0x8C0F90",
   "0x8C0FD0",
   "0x8C1010",
   "0x8C1040",

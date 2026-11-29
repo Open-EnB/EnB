@@ -1,0 +1,124 @@
+HYPOTHESIS = ('0x639630 W6f b1: night 2026-11-28 lever 2 (block-scoped self = this), lever 5 (__forceinline file-static '
+              'helper) and the 0x734130 return-block lever (continue per branch) on the lit loop last Enable(false), '
+              'which loads [ebp+0x14] into ebp where the client loads ecx')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = '?Unknown_639630@StarbaseInterface@@QAEXXZ'
+ADDRESS = 0x639630
+SRC = open('C:/EnBDevelopment/EnB/.work/wt/W6f/app/client/ui_starbase.cpp', encoding='utf-8').read()
+A = SRC.index('void StarbaseInterface::Unknown_639630()')
+FUNC = SRC[A:SRC.index('
+}
+', A) + 3]
+def F(*edits):
+    t = FUNC
+    for o, n in edits:
+        assert t.count(o) == 1, o
+        t = t.replace(o, n)
+    return [(FILE, FUNC, t)]
+
+SHOWN = 'static inline bool Unknown_Is_Shown(GadgetClass *gadget)'
+SAV = '\t\tUIStarbaseUnknownCCClass *savatar = it.Cur->Value;\n'
+B1 = '\t\t\t\t\tUnknownB0->Unknown_6A0E80("");\n'
+B2 = '\t\t\t\t\tUnknownB0->Unknown_6A0E80("Busy");\n'
+NEAR = '\t\t\tif (Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {\n'
+EN_T = '\t\t\t\t\tsavatar->Unknown14->Enable(true);\n'
+EN_F = '\t\t\t\t\tsavatar->Unknown14->Enable(false);\n'
+ELSE_F = '\t\t\t\tsavatar->Unknown14->Enable(false);\n\t\t\t}\n\t\t}\n\t}\n}\n'
+
+SELF = (SAV, '\t\tUIStarbaseUnknownCCClass *savatar = it.Cur->Value;\tStarbaseInterface *self = this;\n')
+
+FORMS = {
+    'force_shown': [(SHOWN, 'static __forceinline bool Unknown_Is_Shown(GadgetClass *gadget)')],
+    'self_b0': [SELF, (B1, B1.replace('UnknownB0', 'self->UnknownB0')), (B2, B2.replace('UnknownB0', 'self->UnknownB0'))],
+    'self_c0': [SELF, (NEAR, NEAR.replace('UnknownC0', 'self->UnknownC0'))],
+    'self_all': [SELF, (B1, B1.replace('UnknownB0', 'self->UnknownB0')), (B2, B2.replace('UnknownB0', 'self->UnknownB0')),
+                 (NEAR, NEAR.replace('UnknownC0', 'self->UnknownC0').replace('Unknown_63BA70', 'self->Unknown_63BA70'))],
+    'self_near_call': [SELF, (NEAR, NEAR.replace('Unknown_63BA70', 'self->Unknown_63BA70'))],
+    'cont_inner': [(EN_T, EN_T.replace('\n', '\tcontinue;\n'))],
+    'cont_inner2': [(EN_T, EN_T.replace('\n', '\tcontinue;\n')), (EN_F, EN_F.replace('\n', '\tcontinue;\n'))],
+    'const_sav': [(SAV, '\t\tUIStarbaseUnknownCCClass *const savatar = it.Cur->Value;\n')],
+    'else_cont': [(ELSE_F, '\t\t\t\tsavatar->Unknown14->Enable(false);\tcontinue;\n\t\t\t}\n\t\t}\n\t}\n}\n')],
+}
+HYPOTHESIS = ('0x639630 W6f b2: night 2026-11-28 lever 2 (block-scoped self = this) and a const savatar on the lit '
+              'loop last Enable(false), which loads [ebp+0x14] into ebp where the client loads ecx')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = '?Unknown_639630@StarbaseInterface@@QAEXXZ'
+ADDRESS = 0x639630
+
+SRC = open('C:/EnBDevelopment/EnB/.work/wt/W6f/app/client/ui_starbase.cpp', encoding='utf-8').read()
+A = SRC.index('void StarbaseInterface::Unknown_639630()')
+FUNC = SRC[A:SRC.index('\n}\n', A) + 3]
+LIT = FUNC[FUNC.index('\tfor (it = Unknown_Begin(UnknownD4.Table)'):]
+
+
+def F(*edits):
+    t = LIT
+    for o, n in edits:
+        assert t.count(o) == 1, o
+        t = t.replace(o, n)
+    return [(FILE, LIT, t)]
+
+
+SAV = '\t\tUIStarbaseUnknownCCClass *savatar = it.Cur->Value;\n'
+B1 = '\t\t\t\t\tUnknownB0->Unknown_6A0E80("");\n'
+B2 = '\t\t\t\t\tUnknownB0->Unknown_6A0E80("Busy");\n'
+NEAR = '\t\t\tif (Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {\n'
+SELF = (SAV, '\t\tUIStarbaseUnknownCCClass *savatar = it.Cur->Value;\tStarbaseInterface *self = this;\n')
+SB1 = (B1, B1.replace('UnknownB0', 'self->UnknownB0'))
+SB2 = (B2, B2.replace('UnknownB0', 'self->UnknownB0'))
+
+FORMS = {
+    'self_b0': F(SELF, SB1, SB2),
+    'self_b0_busy': F(SELF, SB2),
+    'self_c0': F(SELF, (NEAR, NEAR.replace('UnknownC0', 'self->UnknownC0'))),
+    'self_all': F(SELF, SB1, SB2, (NEAR, NEAR.replace('UnknownC0', 'self->UnknownC0').replace('Unknown_63BA70', 'self->Unknown_63BA70'))),
+    'self_near_call': F(SELF, (NEAR, NEAR.replace('Unknown_63BA70', 'self->Unknown_63BA70'))),
+    'self_in_if': F((NEAR, NEAR.replace('{\n', '{\tStarbaseInterface *self = this;\n')), SB1, SB2),
+    'const_sav': F((SAV, '\t\tUIStarbaseUnknownCCClass *const savatar = it.Cur->Value;\n')),
+}
+HYPOTHESIS = ('0x639630 W6f b3: night 2026-11-28 lever 7 (!bool(a && b) negates a chain as a separate operator==) with '
+              'the branches swapped, and the inner busy test the same way, for the lit loop last Enable(false) ebp/ecx')
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = '?Unknown_639630@StarbaseInterface@@QAEXXZ'
+ADDRESS = 0x639630
+
+T = '\t'
+COND = 'Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)'
+INNER = ('\t\t\t\tif (!busy) {\n'
+         '\t\t\t\t\tsclient->Mouse->Unknown_515120(5);\n'
+         '\t\t\t\t}\n'
+         '\t\t\t\tif (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {\n'
+         '\t\t\t\t\tUnknownB0->Unknown_6A0E80("");\n'
+         '\t\t\t\t\tsavatar->Unknown14->Enable(true);\n'
+         '\t\t\t\t} else {\n'
+         '\t\t\t\t\tUnknownB0->Unknown_6A0E80("Busy");\n'
+         '\t\t\t\t\tsavatar->Unknown14->Enable(false);\n'
+         '\t\t\t\t}\n')
+OFF = '\t\t\t\tsavatar->Unknown14->Enable(false);\n'
+BASE = '\t\t\tif (' + COND + ') {\n' + INNER + '\t\t\t} else {\n' + OFF + '\t\t\t}\n'
+
+INNER_SWAP = INNER.replace(
+    '\t\t\t\tif (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {\n'
+    '\t\t\t\t\tUnknownB0->Unknown_6A0E80("");\n'
+    '\t\t\t\t\tsavatar->Unknown14->Enable(true);\n'
+    '\t\t\t\t} else {\n'
+    '\t\t\t\t\tUnknownB0->Unknown_6A0E80("Busy");\n'
+    '\t\t\t\t\tsavatar->Unknown14->Enable(false);\n',
+    '\t\t\t\tif (!bool(!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00))) {\n'
+    '\t\t\t\t\tUnknownB0->Unknown_6A0E80("Busy");\n'
+    '\t\t\t\t\tsavatar->Unknown14->Enable(false);\n'
+    '\t\t\t\t} else {\n'
+    '\t\t\t\t\tUnknownB0->Unknown_6A0E80("");\n'
+    '\t\t\t\t\tsavatar->Unknown14->Enable(true);\n')
+
+
+def swapped(inner):
+    return '\t\t\tif (!bool(' + COND + ')) {\n' + OFF + '\t\t\t} else {\n' + inner + '\t\t\t}\n'
+
+
+FORMS = {
+    'neg_outer': [(BASE, swapped(INNER))],
+    'neg_outer_inner': [(BASE, swapped(INNER_SWAP))],
+    'neg_inner': [(BASE, BASE.replace(INNER, INNER_SWAP))],
+    'neg_outer_plain': [(BASE, swapped(INNER).replace('if (!bool(' + COND + '))', 'if (!(' + COND + '))'))],
+}

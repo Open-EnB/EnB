@@ -1,0 +1,35 @@
+HYPOTHESIS = ('the gate Remove_Items named item (g7 gi: raw 78 -> 51) on every budget state: with and without the sector scene '
+              'reference, the end-sum count swept 0-9, and the sector insert through a named item too')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW_ITEM = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+            '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Updates.insert(Updates.end(), item);\n\t\t}\n')
+PLAIN = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+         '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+AFTER = [('\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n',
+          '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'),
+         ('\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n',
+          '\t\tif (!Create_Item(render, Sectors, sectors.Current, scene)) {\n')]
+GATE_ITEM = ('\t\t\tRemove_Item(Gates, RefCountPtr<GalaxyMapRenderItemClass>(render));\n',
+             '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Remove_Item(Gates, item);\n')
+
+
+def end(n):
+    return (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')
+
+
+FORMS = {}
+for n in (0, 1, 2, 7, 8, 9):
+    FORMS['gi_%d' % n] = [(OLD, NEW), end(n), GATE_ITEM] + AFTER
+    FORMS['gin_%d' % n] = [(OLD, NEW), end(n), GATE_ITEM]
+for n in (0, 2, 3, 4, 5, 6, 7):
+    FORMS['gp_%d' % n] = [end(n), GATE_ITEM]
+    FORMS['gii_%d' % n] = [(OLD, NEW_ITEM), end(n), GATE_ITEM] + AFTER

@@ -1,0 +1,20 @@
+HYPOTHESIS = 'workflow 3.1.2 x87 definition-count lever (dead-int diagnostic sweep 1..8, then extra definitions of nx/ny/nz / w): the n component loads first in the client'
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = '?Unknown_472F80@LandClass@@IAEXPAE000EABVVector3@@@Z'
+ADDRESS = 0x472F80
+I = '	int i;\n'
+FORMS = {}
+for k in range(1, 9):
+    FORMS['dead%d' % k] = [(I, '	int i; ' + ' '.join('int d%d = 0;' % j for j in range(k)) + '\n')]
+N = '''	float nx = n.X;
+	float ny = n.Y;
+	float nz = n.Z;
+'''
+FORMS['n2def'] = [(N, '''	float nx; nx = n.X;
+	float ny; ny = n.Y;
+	float nz; nz = n.Z;
+''')]
+FORMS['nvec'] = [(N, '''	Vector3 nv(n.X, n.Y, n.Z); float nx = nv.X;
+	float ny = nv.Y;
+	float nz = nv.Z;
+''')]

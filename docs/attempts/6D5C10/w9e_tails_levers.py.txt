@@ -1,0 +1,105 @@
+HYPOTHESIS = "0x6D5C10 round 3b: per-branch return tails in the client's store order (round 2's 17 form) combined with night 2026-11-28 lever 4 (y's address taken after the last return), lever 6 (identity layer at Extent.Y), the 0x7102B0 one-line setter, the untried Vector3 / AABoxClass-member forms on the tails"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Get_Obj_Space_Bounding_Box'
+ADDRESS = 0x6D5C10
+
+TOP = 'void FontSys::Get_Obj_Space_Bounding_Box(AABoxClass &box) const\n{\n'
+OLD = ('\tif (Info.Justify[0] == 1) {\n\t\tbox.Center.Y = -y;\n\t} else if (Info.Justify[0] == 2) {\n'
+       '\t\tbox.Center.Y = y;\n\t} else {\n\t\tbox.Center.Y = 0.0f;\n\t}\n\tbox.Center.Z = 0.0f;\n'
+       '\tbox.Extent.X = x;\n\tbox.Extent.Y = y;\n\tbox.Extent.Z = 0.0f;\n}\n')
+
+
+def tails(ey='y', tail_end='', ext=None):
+	if ext is None:
+		ext = lambda: '\t\tbox.Extent.Z = 0.0f;\n\t\tbox.Extent.X = x;\n\t\tbox.Extent.Y = %s;\n' % ey
+		ext_last = '\tbox.Extent.X = x;\n\tbox.Extent.Y = %s;\n\tbox.Extent.Z = 0.0f;\n' % ey
+	else:
+		ext_last = ext().replace('\t\t', '\t')
+	return ('\tif (Info.Justify[0] == 1) {\n\t\tbox.Center.Y = -y;\n\t\tbox.Center.Z = 0.0f;\n' + ext() +
+	        '\t\treturn;\n\t}\n\tif (Info.Justify[0] == 2) {\n\t\tbox.Center.Y = y;\n\t\tbox.Center.Z = 0.0f;\n' + ext() +
+	        '\t\treturn;\n\t}\n\tbox.Center.Y = 0.0f;\n\tbox.Center.Z = 0.0f;\n' + ext_last + tail_end + '}\n')
+
+
+TAKE = 'static void Take_Float(float *) {}\n'
+SAME = 'static inline const float &Same_Float(const float &v) { return(v); }\n'
+SETY = 'static inline void Set_Extent_Y(AABoxClass &b, float v) { b.Extent.Y = v; }\n'
+SETC = 'static inline void Set_Extent(AABoxClass &b, const Vector3 &v) { b.Extent = v; }\n'
+
+FORMS = {
+	'tails': [(OLD, tails())],
+	'tailaddr': [(TOP, TAKE + TOP), (OLD, tails(tail_end='\treturn;\n\tif (0) Take_Float(&y);\n'))],
+	'tailaddrx': [(TOP, TAKE + TOP), (OLD, tails(tail_end='\treturn;\n\tif (0) { Take_Float(&x); Take_Float(&y); }\n'))],
+	'tailsame': [(TOP, SAME + TOP), (OLD, tails(ey='Same_Float(y)'))],
+	'tailsety': [(TOP, SETY + TOP), (OLD, tails(ext=lambda: '\t\tbox.Extent.Z = 0.0f;\n\t\tbox.Extent.X = x;\n\t\tSet_Extent_Y(box, y);\n'))],
+	'tailvec': [(TOP, SETC + TOP), (OLD, tails(ext=lambda: '\t\tSet_Extent(box, Vector3(x, y, 0.0f));\n'))],
+	'tailinit': [(OLD, tails(ext=lambda: '\t\tbox.Extent.Set(x, y, 0.0f);\n'))],
+	'tailyref': [(OLD, tails(ey='*&y'))],
+}
+HYPOTHESIS = "0x6D5C10 round 3 (night 2026-11-28 levers 2, 3, 4, 6 and the 0x7102B0 inlined one-line void setter): the client copies y into Extent.Y through the FPU (fld [esp] / fstp) in every tail while Center.Y = y is a mov; forms that change how y reaches Extent.Y: address taken after the last return (lever 4), an initialised declaration (lever 3), a codeless identity layer (lever 6), a one-line setter, a double-parameter setter"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Get_Obj_Space_Bounding_Box'
+ADDRESS = 0x6D5C10
+
+TOP = 'void FontSys::Get_Obj_Space_Bounding_Box(AABoxClass &box) const\n{\n'
+END = '\tbox.Extent.Z = 0.0f;\n}\n'
+EY = '\tbox.Extent.Y = y;\n'
+YDECL = '\tfloat y = (float)(Unknown420[3] - Unknown420[2]) * (480.0f / (float)Height) * 0.5f;\n'
+SAME = 'static inline const float &Same_Float(const float &v) { return(v); }\n'
+SETY = 'static inline void Set_Extent_Y(AABoxClass &b, float v) { b.Extent.Y = v; }\n'
+SETD = 'static inline void Set_Extent_Y(AABoxClass &b, double v) { b.Extent.Y = (float)v; }\n'
+TAKE = 'static void Take_Float(float *) {}\n'
+
+FORMS = {
+	# lever 4: y's address taken by an unreachable call after the last return
+	'addr': [(TOP, TAKE + TOP), (END, '\tbox.Extent.Z = 0.0f;\n\treturn;\n\tif (0) Take_Float(&y);\n}\n')],
+	'addrx': [(TOP, TAKE + TOP), (END, '\tbox.Extent.Z = 0.0f;\n\treturn;\n\tif (0) { Take_Float(&x); Take_Float(&y); }\n}\n')],
+	# lever 6: a codeless identity layer around y at the Extent store
+	'same': [(TOP, SAME + TOP), (EY, '\tbox.Extent.Y = Same_Float(y);\n')],
+	# 0x7102B0: an inlined one-line void setter
+	'sety': [(TOP, SETY + TOP), (EY, '\tSet_Extent_Y(box, y);\n')],
+	'setd': [(TOP, SETD + TOP), (EY, '\tSet_Extent_Y(box, y);\n')],
+	# lever 3: y declared first, initialised later (definition order)
+	'ydecl': [(YDECL, '\tfloat y;\n\ty = (float)(Unknown420[3] - Unknown420[2]) * (480.0f / (float)Height) * 0.5f;\n')],
+	# lever 2: a block-scoped self for the Justify reads
+	'extfirst': [(EY, ''), ('\tbox.Center.Z = 0.0f;\n', '\tbox.Center.Z = 0.0f;\n\tbox.Extent.Y = y;\n')],
+	'eyref': [(EY, '\tfloat &ey = box.Extent.Y;\n\tey = y;\n')],
+}
+HYPOTHESIS = "0x6D5C10 round 3c (round 2's untried leads plus night 2026-11-28 lever 6 / lever 8: a struct built by its ctor, a codeless layer around a temporary): Center / Extent as Vector3 locals given to AABoxClass::Init or the AABoxClass(center, extent) ctor, on the flat form and on the per-branch tails"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Get_Obj_Space_Bounding_Box'
+ADDRESS = 0x6D5C10
+
+BODY = ('\tif (Info.Justify[1] == 3) {\n\t\tbox.Center.X = x;\n\t} else if (Info.Justify[1] == 4) {\n\t\tbox.Center.X = -x;\n\t} else {\n\t\tbox.Center.X = 0.0f;\n\t}\n'
+        '\tif (Info.Justify[0] == 1) {\n\t\tbox.Center.Y = -y;\n\t} else if (Info.Justify[0] == 2) {\n'
+        '\t\tbox.Center.Y = y;\n\t} else {\n\t\tbox.Center.Y = 0.0f;\n\t}\n\tbox.Center.Z = 0.0f;\n'
+        '\tbox.Extent.X = x;\n\tbox.Extent.Y = y;\n\tbox.Extent.Z = 0.0f;\n}\n')
+
+
+def flat(final):
+	return (BODY.replace('box.Center.', 'center.').replace('\tbox.Extent.X = x;\n\tbox.Extent.Y = y;\n\tbox.Extent.Z = 0.0f;\n', '')
+	        .replace('\tif (Info.Justify[1] == 3)', '\tVector3 center;\n\tif (Info.Justify[1] == 3)', 1)
+	        .replace('\tcenter.Z = 0.0f;\n', '\tcenter.Z = 0.0f;\n' + final))
+
+
+def tails(final):
+	head = ('\tVector3 center;\n\tif (Info.Justify[1] == 3) {\n\t\tcenter.X = x;\n\t} else if (Info.Justify[1] == 4) {\n\t\tcenter.X = -x;\n\t} else {\n\t\tcenter.X = 0.0f;\n\t}\n')
+	t = lambda cy, ind: (ind + 'center.Y = %s;\n' % cy + ind + 'center.Z = 0.0f;\n' + ''.join(ind + l + '\n' for l in final.strip('\n').split('\n')))
+	return (head + '\tif (Info.Justify[0] == 1) {\n' + t('-y', '\t\t') + '\t\treturn;\n\t}\n\tif (Info.Justify[0] == 2) {\n' + t('y', '\t\t') +
+	        '\t\treturn;\n\t}\n' + t('0.0f', '\t') + '}\n')
+
+
+INIT = '\tbox.Init(center, Vector3(x, y, 0.0f));\n'
+CTOR = '\tbox = AABoxClass(center, Vector3(x, y, 0.0f));\n'
+EXT = '\tVector3 extent(x, y, 0.0f); box.Init(center, extent);\n'
+ASG = '\tbox.Center = center; box.Extent = Vector3(x, y, 0.0f);\n'
+
+FORMS = {
+	'flat_init': [(BODY, flat(INIT))],
+	'flat_ctor': [(BODY, flat(CTOR))],
+	'flat_ext': [(BODY, flat(EXT))],
+	'flat_asg': [(BODY, flat(ASG))],
+	'tail_init': [(BODY, tails(INIT))],
+	'tail_ctor': [(BODY, tails(CTOR))],
+	'tail_ext': [(BODY, tails(EXT))],
+	'tail_asg': [(BODY, tails(ASG))],
+}

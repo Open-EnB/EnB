@@ -1,7 +1,5 @@
 {
- "ambiguous": [
-  "0x474080"
- ],
+ "ambiguous": [],
  "copy": "reconstructed",
  "description": "TextEditorGadgetClass (D24 class-from-file; table 0xAFB3D4, 0xBC bytes), client 0x671790-0x673EB0 (__FILE__ 0xB8D6FC, FAIL_IF '!Slider' on line 361), after Unknown_671300Class 0x671300-0x671790 (D137: no <string> initialiser between 0x6712D0 and 0x673EB0, every gadget object has one) (TE1)",
  "expected": {},
@@ -37,6 +35,7 @@
   "0x51AD60",
   "0x51AD80",
   "0x51ADA0",
+  "0x51C600",
   "0x51C630",
   "0x548150",
   "0x571BA0",
@@ -56,6 +55,7 @@
   "0x671790",
   "0x671B00",
   "0x671B30",
+  "0x671CB0",
   "0x6720A0",
   "0x672120",
   "0x6725B0",
@@ -79,6 +79,7 @@
   "0x673280",
   "0x6732A0",
   "0x673620",
+  "0x6736A0",
   "0x6738A0",
   "0x6738D0",
   "0x673970",
@@ -125,6 +126,7 @@
   "0x51AD60",
   "0x51AD80",
   "0x51ADA0",
+  "0x51C600",
   "0x51C630",
   "0x548150",
   "0x571BA0",

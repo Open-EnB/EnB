@@ -1,0 +1,92 @@
+HYPOTHESIS = 'W3a r1 (levers: T *const & slot reference to the element, 0x5C66D0; block-scoped T *self = this read as self->Member in a nested block, 0x6AAD10): ebx/ebp swap of &pos[self] / &pos[other]'
+FILE = 'app/shared/px_collision.cpp'
+SYMBOL = 'PxCollision::Unknown_453F10'
+ADDRESS = 0x453F10
+
+J_OLD = ('\t\t\tVector3 n = axis[self][j];\n'
+         '\t\t\tfloat d = (pos[other] - pos[self]) * n;\n'
+         '\t\t\tVector3 p = pos[other];\n')
+BEST_OLD = ('\t\t\t\tbest = depth;\n'
+            '\t\t\t\tUnknown14 = p;\n'
+            '\t\t\t\tUnknown20 = false;\n'
+            '\t\t\t\tif (i) {\n'
+            '\t\t\t\t\tUnknown08 = -n;\n'
+            '\t\t\t\t\tUnknown24 = depth;\n'
+            '\t\t\t\t} else {\n'
+            '\t\t\t\t\tUnknown08 = n;\n'
+            '\t\t\t\t\tUnknown24 = depth;\n'
+            '\t\t\t\t}\n')
+BEST_SELF = ('\t\t\t\tbest = depth; PxCollision * me = this;\n'
+             '\t\t\t\tme->Unknown14 = p;\n'
+             '\t\t\t\tme->Unknown20 = false;\n'
+             '\t\t\t\tif (i) {\n'
+             '\t\t\t\t\tme->Unknown08 = -n;\n'
+             '\t\t\t\t\tme->Unknown24 = depth;\n'
+             '\t\t\t\t} else {\n'
+             '\t\t\t\t\tme->Unknown08 = n;\n'
+             '\t\t\t\t\tme->Unknown24 = depth;\n'
+             '\t\t\t\t}\n')
+
+
+def j(first, d, p):
+    return (J_OLD, '\t\t\tVector3 n = axis[self][j]; ' + first + '\n\t\t\t' + d + '\n\t\t\t' + p + '\n')
+
+
+FORMS = {
+    'cpref': [j('Vector3 *const & ps = &pos[self]; Vector3 *const & po = &pos[other];', 'float d = (*po - *ps) * n;', 'Vector3 p = *po;')],
+    'cpref2': [j('Vector3 *const & po = &pos[other]; Vector3 *const & ps = &pos[self];', 'float d = (*po - *ps) * n;', 'Vector3 p = *po;')],
+    'cptr': [j('Vector3 *const ps = &pos[self]; Vector3 *const po = &pos[other];', 'float d = (*po - *ps) * n;', 'Vector3 p = *po;')],
+    'cptr2': [j('Vector3 *const po = &pos[other]; Vector3 *const ps = &pos[self];', 'float d = (*po - *ps) * n;', 'Vector3 p = *po;')],
+    'cref': [j('const Vector3 & po = pos[other]; const Vector3 & ps = pos[self];', 'float d = (po - ps) * n;', 'Vector3 p = po;')],
+    'me': [(BEST_OLD, BEST_SELF)],
+    'meblk': [(BEST_OLD, BEST_SELF.replace('\t\t\t\tbest = depth; PxCollision * me = this;\n', '\t\t\t\tbest = depth; { PxCollision * me = this;\n').replace('\t\t\t\t\tme->Unknown24 = depth;\n\t\t\t\t}\n', '\t\t\t\t\tme->Unknown24 = depth;\n\t\t\t\t} }\n'))],
+    'mecpref': [j('Vector3 *const & ps = &pos[self]; Vector3 *const & po = &pos[other];', 'float d = (*po - *ps) * n;', 'Vector3 p = *po;'), (BEST_OLD, BEST_SELF)],
+}
+HYPOTHESIS = 'W3a r1 b2 (levers: loop-counter declaration / for-init form; a derived local written first creates that cursor first; operand defined later loads first): ebx/ebp swap of &pos[self] / &pos[other] and the k counter'
+FILE = 'app/shared/px_collision.cpp'
+SYMBOL = 'PxCollision::Unknown_453F10'
+ADDRESS = 0x453F10
+
+TOP = '\tint self = 0;\n\tint other = 1;\n'
+FI = '\tfor (int i = 0; i < 2; i++) {\n'
+FJ = '\t\tfor (int j = 0; j < 3; j++) {\n'
+FK = '\t\t\t\tfor (int k = 0; k < 3; k++) {\n'
+P = '\t\t\tVector3 p = pos[other];\n'
+DEPTH = '\t\t\tfloat depth = d + extent[self][j];\n'
+D = '\t\t\tfloat d = (pos[other] - pos[self]) * n;\n'
+IF1 = '\t\tif (i == 1) {\n'
+
+FORMS = {
+    'ktop': [(TOP, '\tint self = 0; int k;\n\tint other = 1;\n'), (FK, '\t\t\t\tfor (k = 0; k < 3; k++) {\n')],
+    'ijktop': [(TOP, '\tint self = 0; int i, j, k;\n\tint other = 1;\n'), (FI, '\tfor (i = 0; i < 2; i++) {\n'), (FJ, '\t\tfor (j = 0; j < 3; j++) {\n'),
+               (FK, '\t\t\t\tfor (k = 0; k < 3; k++) {\n')],
+    'jtop': [(TOP, '\tint self = 0; int j;\n\tint other = 1;\n'), (FJ, '\t\tfor (j = 0; j < 3; j++) {\n')],
+    'pafter': [(P, '\n'), (DEPTH, '\t\t\tfloat depth = d + extent[self][j]; Vector3 p = pos[other];\n')],
+    'depthsw': [(DEPTH, '\t\t\tfloat depth = extent[self][j] + d;\n')],
+    'dot': [(D, '\t\t\tfloat d = Vector3::Dot_Product(pos[other] - pos[self], n);\n')],
+    'ifi': [(IF1, '\t\tif (i) {\n')],
+    'selfi': [(IF1 + '\t\t\tself = 1;\n\t\t\tother = 0;\n\t\t}\n', '\t\t{\n\t\t\tself = i;\n\t\t\tother = 1 - i;\n\t\t}\n')],
+}
+HYPOTHESIS = 'W3a r1 b3 (levers: loop-counter declaration / for-init form; declaration order): ebx/ebp swap of &pos[self] / &pos[other] and the k counter'
+FILE = 'app/shared/px_collision.cpp'
+SYMBOL = 'PxCollision::Unknown_453F10'
+ADDRESS = 0x453F10
+
+TOP = '\tint self = 0;\n\tint other = 1;\n'
+FI = '\tfor (int i = 0; i < 2; i++) {\n'
+FJ = '\t\tfor (int j = 0; j < 3; j++) {\n'
+FK = '\t\t\tfor (int k = 0; k < 3; k++) {\n'
+E = '\t\t\t\tVector3 e = edge[other][k];\n'
+POS = '\tpos[0] = apos;\n\tpos[1] = bpos;\n'
+
+FORMS = {
+    'ktop': [(TOP, '\tint self = 0; int k;\n\tint other = 1;\n'), (FK, '\t\t\tfor (k = 0; k < 3; k++) {\n')],
+    'ijktop': [(TOP, '\tint self = 0; int i, j, k;\n\tint other = 1;\n'), (FI, '\tfor (i = 0; i < 2; i++) {\n'), (FJ, '\t\tfor (j = 0; j < 3; j++) {\n'),
+               (FK, '\t\t\tfor (k = 0; k < 3; k++) {\n')],
+    'kinit': [(FK, '\t\t\tint k = 0; for (; k < 3; k++) {\n')],
+    'otherfirst': [(TOP, '\tint other = 1;\n\tint self = 0;\n')],
+    'eref': [(E, '\t\t\t\tconst Vector3 & e = edge[other][k];\n')],
+    'posfirst': [(POS, '\n\n'), ('\textent[0] = abox.Extent;\n', '\tpos[0] = apos; pos[1] = bpos; extent[0] = abox.Extent;\n')],
+    'kpre': [(FK, '\t\t\tfor (int k = 0; k < 3; ++k) {\n')],
+    'kne': [(FK, '\t\t\tfor (int k = 0; k != 3; k++) {\n')],
+}

@@ -770,15 +770,15 @@ StateNode *Unknown710110Class::Unknown_710260()
 	return(node);
 }
 
-
-// NOT EXACT: 0x7102B0 shape (3 rows): the client stores Unknown3C (fst) before the flag; here the flag store comes first.
-// (-1.0f * a) * 10000 keeps the client's fchs and the two branches' merged fmul (-a * 10000 folds into one constant)
+static inline void Set_Target_Speed(Unknown710530Class *motion, float speed) { motion->Unknown3C = speed; }	// NAME 2: what it stores
+// Set_Motion and 0x710530: the target speed through an inlined setter (the client's fst Unknown3C before the flag's byte store);
+// the negated acceleration in a local keeps the client's fchs and the two branches' merged fmul (-a * 10000 folds into one constant)
 void Unknown710110Class::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
 	Unknown710530Class *motion = (Unknown710530Class *)Current;
 	motion->Unknown_04(time - (time - motion->Time) % 100);
 	if (speed && acceleration) {
-		motion->Unknown3C = *speed * 100.0f;
+		Set_Target_Speed(motion, *speed * 100.0f);
 		float diff = motion->Unknown3C - motion->Speed;
 		motion->Unknown40 = true;
 		if (fabs(diff) < 0.0001f) {
@@ -787,7 +787,7 @@ void Unknown710110Class::Set_Motion(unsigned int time, float *speed, float *acce
 		} else if (diff > 0.0f) {
 			motion->Unknown44 = *acceleration * 10000.0f;
 		} else if (diff < 0.0f) {
-			motion->Unknown44 = (-1.0f * *acceleration) * 10000.0f;
+			float accel = -*acceleration; motion->Unknown44 = accel * 10000.0f;
 		}
 	}
 	if (turn_rate) {
@@ -824,14 +824,14 @@ bool Unknown710110Class::Unknown_7104A0()
 }
 
 
-// NOT EXACT: 0x710530 order (residue 3): Unknown40's byte store scheduled before Unknown3C's fst (the client stores the speed first)
+// 0x710530: the speed block as Set_Motion's; Unknown54 beyond 3 pi takes its magnitude with Unknown50's sign (the client's je to the unnegated store)
 Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *packet)
 {
 	Time = packet->TimeStamp;
 	Transform = Build_Matrix3D(packet->Orientation);
 	Transform.Set_Translation(packet->Position);
 	Speed = packet->CurrentSpeed * 100.0f;
-	Unknown3C = packet->SetSpeed * 100.0f;
+	Set_Target_Speed(this, packet->SetSpeed * 100.0f);
 	float diff = Unknown3C - Speed;
 	Unknown40 = true;
 	if (fabs(diff) < 0.0001f) {
@@ -840,7 +840,7 @@ Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *pack
 	} else if (diff > 0.0f) {
 		Unknown44 = packet->Acceleration * 10000.0f;
 	} else if (diff < 0.0f) {
-		Unknown44 = (-1.0f * packet->Acceleration) * 10000.0f;
+		float accel = -packet->Acceleration; Unknown44 = accel * 10000.0f;
 	}
 	Unknown6C = packet->ImpartedVelocity * 100.0f;
 	bool imparted = WWMath::Fabs(Unknown6C.X) >= 0.000001f || WWMath::Fabs(Unknown6C.Y) >= 0.000001f || WWMath::Fabs(Unknown6C.Z) >= 0.000001f; if (imparted) {  // NAME 2: what it holds
@@ -888,13 +888,13 @@ Unknown710530Class::Unknown710530Class(AdvancedPositionalUpdatePacketClass *pack
 	Unknown4C = Transform.Get_Z_Rotation();
 	Unknown48 = (fabs(Unknown50) > 0.000001f);
 	Unknown54 = packet->DesiredZ;
-	if (fabs(Unknown54) > 3.0f * WWMATH_PI && Unknown50 < 0.0f) {
-		Unknown54 = -fabs(Unknown54);
+	if (fabs(Unknown54) > 3.0f * WWMATH_PI) {
+		Unknown54 = (Unknown50 < 0.0f) ? -fabs(Unknown54) : fabs(Unknown54);
 	}
 }
 
 
-// NOT EXACT: 0x710A20 order: the turn's spill to the stack and the operand order of three products differ (the client stores the turn once and reloads it)
+// NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C)
 void Unknown710530Class::Unknown_08()
 {
 	Transform.Translate_X(Speed);
@@ -934,7 +934,7 @@ void Unknown710530Class::Unknown_08()
 		Unknown4C += Unknown80 + Unknown50;
 	}
 	if (Unknown88) {
-		Unknown8C = Unknown90 * Unknown8C - Transform[2][1] / 2048.0f;
+		float correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;
 		Transform.Rotate_X(Unknown8C);
 		if (fabs(Unknown8C) < 0.000001f) {
 			Unknown88 = false;
@@ -1856,7 +1856,7 @@ Unknown710030Class *Unknown713D70Class::Unknown_0C()
 }
 
 
-// NOT EXACT: 0x7140E0 order: the translation's stores, the roll's push and the state's vtable load are scheduled differently
+static inline float Negate_Float(float x) { return(-x); }	// NAME 2: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
 bool Unknown713D70Class::Unknown_7140E0(Vector3 *result)
 {
 	if (TractorID) {
@@ -1865,8 +1865,8 @@ bool Unknown713D70Class::Unknown_7140E0(Vector3 *result)
 			PositionalStateClass *state = object->PositionalState;
 			if (state) {
 				Matrix3D look;
-				look.Look_At(Transform.Get_Translation(), state->Unknown_1C(Time), 0.0f);
-				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, -TractorSpeed));
+				PositionalStateClass *const &s = state; look.Look_At(Transform.Get_Translation(), s->Unknown_1C(Time), 0.0f);	// the slot reference: the client's translation stores below the roll push and the Time / vtable loads
+				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed)));
 				return(true);
 			}
 		}

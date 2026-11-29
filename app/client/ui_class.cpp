@@ -152,7 +152,7 @@ static int Unknown_5746C0(int index, bool forward)
 #pragma auto_inline(on)
 static inline CameraClass *Camera_Of(CharacterViewClass *v) { return v->Unknown068; }
 inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Unknown_67C920(name); }
-// NOT EXACT: register, 5 masked rows (FB7): the first dialog string's inline _Eos in the other register form (the client keeps n in eax and reloads this after the copy: _Ptr loaded before _Len is stored); sites 2-4 are the client's. The four dialog calls go through the inline Unknown_Dialog: that layer alone sends _Grow out of line (_Tidy / _Copy / _Eos inline), the 31 dead Descriptions.size() reads are gone; attempts.py show 0x574710
+// The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
@@ -210,8 +210,8 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		if (Unknown_B7DBCC[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			Buttons[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
-			Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
+			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
 		}
 	}
 

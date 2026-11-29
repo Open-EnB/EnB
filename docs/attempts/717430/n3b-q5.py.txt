@@ -1,0 +1,30 @@
+HYPOTHESIS = ('acceleration address-taken by an unreachable call after the last statement, built from the clients own helpers '
+              '(ui_manu 0x5B6060 precedent: Unknown_Find_Field(NULL, *(AuxDataName *)&x) after the end): which helper keeps '
+              'the address taken and exact, with the dead Children.size() count re-swept (the dead find may spend the budget itself)')
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+END_OLD = '\tUnknown20 = true;\n\tMovementID += count;\n}'
+
+
+def M(n):
+    return [(MAXS_OLD, MAXS_OLD + R * n)] if n else []
+
+
+def end(extra):
+    return (END_OLD, '\tUnknown20 = true;\n\tMovementID += count;' + extra + '\n}')
+
+
+FF = ' return; Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)&acceleration);'
+FFA = ' return; Unknown_Find_Field<DeltaTemplateClass<float> >(aux_data, *(AuxDataName *)&acceleration);'
+FSF = ' return; Unknown_Find_Set_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)&acceleration);'
+
+FORMS = {}
+for n in (0, 2, 4, 5, 6, 7, 8):
+    FORMS['ff_m%d' % n] = M(n) + [end(FF)]
+FORMS['ffa_m6'] = M(6) + [end(FFA)]
+FORMS['fsf_m6'] = M(6) + [end(FSF)]
+FORMS['fsf_m0'] = [end(FSF)]

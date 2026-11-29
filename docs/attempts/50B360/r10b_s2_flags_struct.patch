@@ -1,0 +1,117 @@
+--- a/app/client/mainview.cpp	2026-11-29 04:29:26.709874000 -0800
++++ b/app/client/mainview.cpp	2026-11-29 04:43:08.136666600 -0800
+@@ -154,10 +154,10 @@
+ 
+ 
+ 
+-// NOT EXACT: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360
++static inline SpaceClientClass *Task_Client(ClientTaskClass *task) { return(task->Client); }
+ MainViewClass::MainViewClass(ClientTaskClass *ctask) :
+ 	Unknown65B810ViewClass(ctask, 0),
+-	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),
++	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), 
+ 	Gamma(0), LandPolyBudget(0), LandLOD(0), PolyBudget(0), TextureReduction(0), Radar(NULL), Unknown84(0),
+ 	Scene(NULL), Unknown110(NULL), Unknown114(NULL), Unknown118(NULL), Unknown11C(NULL), Unknown120(NULL),
+ 	DazzleLayer(NULL), Unknown128(0), Camera(NULL), Unknown130(true),
+@@ -174,7 +174,7 @@
+ 	// (0x50B360 sets the table after the members)
+ 	// (line 176 next)
+ 	G_ASSERT(ctask);
+-	CameraEffects = new CameraEffectsClass(this, ctask->Client);
++	CameraEffectsClass *&effects = CameraEffects; effects = new CameraEffectsClass(this, Task_Client(ctask));
+ }
+ 
+ MainViewClass::~MainViewClass()
+@@ -222,8 +222,8 @@
+ 	StarField = Create_NEW(new StarFieldClass(Get_Client()->StarBudget));
+ 	Unknown114->Add_Render_Object(StarField.Peek());
+ 	Unknown_514480();
+-	GraphicsChanged = true;
+-	DefaultChanged = true;
++	GraphicsFlags.GraphicsChanged = true;
++	GraphicsFlags.DefaultChanged = true;
+ 	Update_Settings();
+ }
+ 
+@@ -2287,31 +2287,31 @@
+ 	float land_detail = OptionManagerClass::Instance->Get_Float("Graphics_Land_Detail");
+ 	float space_poly = OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly");
+ 	float texture_size = OptionManagerClass::Instance->Get_Float("Graphics_Texture_Size");
+-	DefaultChanged = false;
+-	GraphicsChanged = false;
++	GraphicsFlags.DefaultChanged = false;
++	GraphicsFlags.GraphicsChanged = false;
+ 	if (graphics_default != GraphicsDefault) {
+ 		GraphicsDefault = graphics_default;
+-		DefaultChanged = true;
++		GraphicsFlags.DefaultChanged = true;
+ 	}
+ 	if (WWMath::Fabs(gamma - GraphicsGamma) > 1.0f) {
+-		GraphicsChanged = true;
++		GraphicsFlags.GraphicsChanged = true;
+ 		GraphicsGamma = gamma;
+ 	}
+ 	if (WWMath::Fabs(land_poly - GraphicsLandPoly) > 1.0f) {
+-		GraphicsChanged = true;
++		GraphicsFlags.GraphicsChanged = true;
+ 		GraphicsLandPoly = land_poly;
+ 	}
+ 	if (WWMath::Fabs(land_detail - GraphicsLandDetail) > 1.0f) {
+-		GraphicsChanged = true;
++		GraphicsFlags.GraphicsChanged = true;
+ 		GraphicsLandDetail = land_detail;
+ 	}
+ 	if (WWMath::Fabs(space_poly - GraphicsSpacePoly) > 1.0f) {
+-		GraphicsChanged = true;
++		GraphicsFlags.GraphicsChanged = true;
+ 		GraphicsSpacePoly = space_poly;
+ 	}
+ 	if (WWMath::Fabs(texture_size - GraphicsTextureSize) > 1.0f) {
+ 		GraphicsTextureSize = texture_size;
+-		GraphicsChanged = true;
++		GraphicsFlags.GraphicsChanged = true;
+ 	}
+ 	Unknown_C404F8 = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
+ }
+@@ -2320,8 +2320,8 @@
+ void MainViewClass::Unknown_5146A0()
+ {
+ 	Unknown_514480();
+-	GraphicsChanged = true;
+-	DefaultChanged = true;
++	GraphicsFlags.GraphicsChanged = true;
++	GraphicsFlags.DefaultChanged = true;
+ 	Update_Settings();
+ }
+ 
+@@ -2332,7 +2332,7 @@
+ {
+ 	bool defaults = false;
+ 	bool sliders = false;
+-	if (DefaultChanged) {
++	if (GraphicsFlags.DefaultChanged) {
+ 		if (!GraphicsDefault) goto use_sliders;
+ 		Gamma = 1.2f;
+ 		defaults = true;
+@@ -2340,7 +2340,7 @@
+ 		LandLOD = Client->LandLOD;
+ 		PolyBudget = Client->PolyBudget;
+ 		TextureReduction = Client->TextureReduction;
+-	} else if (!GraphicsDefault && GraphicsChanged) {
++	} else if (!GraphicsDefault && GraphicsFlags.GraphicsChanged) {
+ use_sliders:
+ 		Gamma = 1.0f + (GraphicsGamma * 0.01f) * (3.0f - 1.0f);
+ 		sliders = true;
+--- a/app/client/sclient.h	2026-11-29 04:29:26.730011800 -0800
++++ b/app/client/sclient.h	2026-11-29 04:43:08.136666600 -0800
+@@ -656,8 +656,8 @@
+ 	float GraphicsLandDetail;						// +0x5C ('Graphics_Land_Detail')  // NAME 2: its option's
+ 	float GraphicsSpacePoly;							// +0x60 ('Graphics_Space_Poly')  // NAME 2: its option's
+ 	float GraphicsTextureSize;						// +0x64 ('Graphics_Texture_Size')  // NAME 2: its option's
+-	bool GraphicsChanged;							// +0x68 (0x514480: an option moved by more than 1; 0x50BA60 sets it)  // NAME 2: what 0x514480 records
+-	bool DefaultChanged;								// +0x69 (0x514480: 'Graphics_Default' changed; 0x5146D0 tests it)  // NAME 2: what 0x514480 records
++	struct GraphicsFlagsStruct { bool GraphicsChanged; bool DefaultChanged; GraphicsFlagsStruct() : GraphicsChanged(false), DefaultChanged(false) {} } GraphicsFlags;
++
+ 	float Gamma;										// +0x6C (0x5146D0: 1.2 with the defaults, else from the option; 1..3, WW3D::Set_Gamma)  // NAME 2: what it is set to
+ 	int LandPolyBudget;								// +0x70 (0x5146D0: the options' LandPolyBudget, 8000..40000; Render_Planet_Mode's budget)  // NAME 3: the registry value's (soptions.h)
+ 	int LandLOD;										// +0x74 (the options' LandLOD, 0..7)  // NAME 3: the registry value's (soptions.h)

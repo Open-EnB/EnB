@@ -18,10 +18,11 @@ void Unknown_42F940(int message, int (*handler)(int, int))
 	Unknown_BDAAD8.Add_Head(new MessageHandlerStruct(message, handler));
 }
 
-// NOT EXACT: shape: the client keeps Remove's HeadNode test after the search, ours drops it (attempts.csv)
+// The head read into its own local first: the client copies it into the loop register and tests the copy, so Remove's HeadNode test stays
 void Unknown_42FAC0(int message, int (*handler)(int, int))
 {
-	for (SLNode<MessageHandlerStruct> *node = Unknown_BDAAD8.Head(); node != NULL; node = node->Next()) {
+	SLNode<MessageHandlerStruct> *head = Unknown_BDAAD8.Head();
+	for (SLNode<MessageHandlerStruct> *node = head; node != NULL; node = node->Next()) {
 		MessageHandlerStruct *entry = node->Data();
 		if (entry->Message == message && entry->Handler == handler) {
 			Unknown_BDAAD8.Remove(entry);
@@ -47,7 +48,7 @@ int Unknown_42FBA0(int message, int wparam, int lparam)
 **	client.exe: the object after input.cpp's, 0x42F880-0x430450 (no __FILE__, no assert: the file's
 **	name and its place beside w32kbd.cpp are provisional, D137): the list's dynamic initializer and
 **	its atexit destructor 0x42F880 / 0x42F8C0, the add 0x42F940 and dispatch 0x42FBA0 exact, the
-**	remove 0x42FAC0 NOT EXACT (shape), then wwlib's SList<T> instances 0x42FBF0-0x430340 and the node
+**	remove 0x42FAC0 exact (the head in its own local before the loop), then wwlib's SList<T> instances 0x42FBF0-0x430340 and the node
 **	pool's Allocate_Object_Memory / Free_Object_Memory 0x430370 / 0x430450. Its statics are the
 **	list 0xBDAAD8 (vtable, head 0xBDAADC, tail 0xBDAAE0). The handlers are called with (message,
 **	wParam, lParam) through the two-argument type the callers declare.

@@ -1,0 +1,43 @@
+HYPOTHESIS = ('0x5BDED0 a (res 5 re-measured: only Set_SP_Max\'s Cast<float> 0x403459 inline where the client calls it): '
+              'dead reads cut nested expansions only (0x819FB0): a dead accessor read (AuxDataName::Get_String, the '
+              'class\'s own accessor) after the find / at Set_SP_Cur\'s end, swept; a one-line layer over the find so '
+              'the read cuts the Cast (D272 / workflow 3.1.2 "an extra one-line layer picks which nested expansion")')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BDED0
+
+import os
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', FILE), encoding='utf-8').read()
+
+FIND = '\t\tDeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name);'
+assert _src.count(FIND) == 1
+CUR_END = '\t\tvalue.Flags |= 8;\n\t}\n}\ntemplate<class C> inline C *Unknown_MFD_Field'
+assert _src.count(CUR_END) == 1
+LAYER_ANCHOR = 'void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)'
+assert _src.count(LAYER_ANCHOR) == 1
+LAYER = ('template<class C> inline C *Unknown_MFD_Valid(DeltaContainer *root, const AuxDataName &name) '
+         '{ return(Unknown_Find_Valid<C>(root, name)); } ')
+
+
+def after_find(k, layer=False):
+    f = FIND
+    if layer:
+        f = f.replace('Unknown_Find_Valid<', 'Unknown_MFD_Valid<')
+    new = f + ' ' + '(void)name.Get_String(); ' * k
+    edits = [(FIND, new.rstrip())]
+    if layer:
+        edits.append((LAYER_ANCHOR, LAYER + LAYER_ANCHOR))
+    return edits
+
+
+def at_cur_end(k, layer=False):
+    edits = [(CUR_END, '\t\tvalue.Flags |= 8;\n\t}' + ' (void)value.Target;' * 0 +
+              ''.join(' (void)AuxDataName("").Get_String();' for _ in range(0)) +
+              '\n}\ntemplate<class C> inline C *Unknown_MFD_Field')]
+    return edits
+
+
+FORMS = {
+    'f1': after_find(1), 'f2': after_find(2), 'f3': after_find(3), 'f4': after_find(4), 'f6': after_find(6),
+    'L0': after_find(0, True), 'L1': after_find(1, True), 'L2': after_find(2, True), 'L3': after_find(3, True),
+}

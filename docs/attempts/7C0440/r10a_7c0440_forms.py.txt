@@ -1,0 +1,78 @@
+HYPOTHESIS = 'Unknown_7C0440 at 2 (else store before the saved-fs load): the else block is the class setter 0x7C0EA0 (on = false: Unknown60 = 0) inlined, defined earlier in the file; an inlined body enters the IR later than a plain store, so the epilogue load schedules first'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = ''
+ADDRESS = 0x7C0440
+
+OLD = '''	} else {
+		Unknown60 = 0;
+	}
+}'''
+
+FORMS = {
+    'ea0_false': [(OLD, '\t} else {\n\t\tUnknown_7C0EA0(false);\n\t}\n}')],
+    'ea0_zero_cmp': [(OLD, '\t} else {\n\t\tUnknown_7C0EA0(Unknown60 != 0);\n\t}\n}')],
+    'ea0_early': [(OLD, '\t} else {\n\t\tUnknown_7C0EA0(false); return;\n\t}\n}')],
+    'store_ret': [(OLD, '\t} else {\n\t\tUnknown60 = 0; return;\n\t}\n}')],
+}
+HYPOTHESIS = 'Unknown_7C0440 at 2: night 2026-11-28 lever 11 (a TU-level / IR-numbering tie-break) and lever 3 (definition placement): the co local declared earlier (function scope, before the hover tests), the size local at function scope, the layer at function scope; the scheduler tie between the else store and the saved-fs load follows the IR order'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = ''
+ADDRESS = 0x7C0440
+
+HEAD = '''void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target)
+{
+	FAIL_IF(MouseTarget) {'''
+CO = '''		ClientObjectClass *co = Client->Find_Object(Unknown60);'''
+SIZE = '''		float size = Unknown_7BF630();'''
+
+
+def top(decl):
+    return (HEAD, HEAD.replace('{\n\tFAIL_IF', '{\n\t' + decl + ' FAIL_IF'))
+
+
+FORMS = {
+    'co_top': [top('ClientObjectClass *co;'), (CO, '\t\tco = Client->Find_Object(Unknown60);')],
+    'co_top_null': [top('ClientObjectClass *co = NULL;'), (CO, '\t\tco = Client->Find_Object(Unknown60);')],
+    'size_top': [top('float size;'), (SIZE, '\t\tsize = Unknown_7BF630();')],
+    'co_size_top': [top('float size; ClientObjectClass *co;'), (SIZE, '\t\tsize = Unknown_7BF630();'), (CO, '\t\tco = Client->Find_Object(Unknown60);')],
+    'store_null': [('\t} else {\n\t\tUnknown60 = 0;\n\t}\n}', '\t} else {\n\t\tUnknown60 = NULL;\n\t}\n}')],
+    'store_block': [('\t} else {\n\t\tUnknown60 = 0;\n\t}\n}', '\t} else {\n\t\t{ Unknown60 = 0; }\n\t}\n}')],
+}
+"""Find client epilogues of the shape: a member store of 0 through esi and the saved-fs load, in either order,
+followed by pop esi; mov fs:[0], ecx. Prints the containing function start."""
+import bisect
+import re
+import sys
+
+sys.path.insert(0, 'tools/re')
+import clientimage  # noqa: E402
+
+img = clientimage.ClientImage()
+start_va, end_va, raw = img.section('.text')
+blob = img.data[raw:raw + (end_va - start_va)]
+fs = img.function_starts()
+starts = sorted(fs[0] if isinstance(fs, tuple) and isinstance(fs[0], (set, list)) else (fs[0].keys() if isinstance(fs, tuple) else fs))
+A = re.compile(rb'\x8b\x4c\x24(.)\xc7\x46(.)\x00\x00\x00\x00\x5e\x64\x89\x0d\x00\x00\x00\x00', re.S)   # load first (client 0x7C0440)
+B = re.compile(rb'\xc7\x46(.)\x00\x00\x00\x00\x8b\x4c\x24(.)\x5e\x64\x89\x0d\x00\x00\x00\x00', re.S)   # store first
+for name, pat in (('load-first', A), ('store-first', B)):
+    hits = []
+    for m in pat.finditer(blob):
+        va = start_va + m.start()
+        i = bisect.bisect_right(starts, va) - 1
+        hits.append((starts[i] if i >= 0 else 0, va))
+    print(name, len(hits))
+    for f, va in hits[:40]:
+        print('  fn 0x%X at 0x%X' % (f, va))
+
+# broader: saved-fs load, then one member store (imm32 or reg, disp8, any base), then one pop, then the fs restore
+C = re.compile(rb'\x8b\x4c\x24.(?:\xc7[\x40-\x47\x48-\x4f].....|[\x89\x88][\x40-\x7f].)[\x58-\x5f]\x64\x89\x0d\x00\x00\x00\x00', re.S)
+D = re.compile(rb'(?:\xc7[\x40-\x47].....|[\x89\x88][\x40-\x7f].)\x8b\x4c\x24.[\x58-\x5f]\x64\x89\x0d\x00\x00\x00\x00', re.S)
+for name, pat in (('broad load-first', C), ('broad store-first', D)):
+    hits = []
+    for m in pat.finditer(blob):
+        va = start_va + m.start()
+        i = bisect.bisect_right(starts, va) - 1
+        hits.append((starts[i] if i >= 0 else 0, va))
+    print(name, len(hits))
+    for f, va in hits[:30]:
+        print('  fn 0x%X at 0x%X' % (f, va))

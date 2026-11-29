@@ -399,8 +399,8 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 }
 
 
-
-// NOT EXACT: register (the clock drift is the client's through Lag_Add; left: the client loads object->Unknown98 into ebp before the three state calls (0x7343CA, 0x734458, 0x7344DB), ours into ecx; cast locals there change the Is_Valid chain's inline budget; attempts.py show 0x734130)
+static inline PositionalStateClass *Positional_State(PositionalStateClass *state) { return(state); }	// NAME 1: neutral (D10): a codeless identity layer (0x5EB2F0's form) on 0x734130's first two state reads
+// 0x734130 exact: locals for the leaf calls' state (ebp), one return after the avatar chain, the null object returning early (its jump shares the avatar return copy) and two Positional_State layers (the Is_Valid chain's cut set)
 // 0x734130
 bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 {
@@ -414,30 +414,30 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 		sclient->Unknown_728180();
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
-	if (object) { unsigned id = sclient->AvatarID;
+	if (!object) return(true); { unsigned id = sclient->AvatarID;
 		if (GameID == id) {
 			static int requests;	// 0xBE7D6C  // NAME 1: what it counts
 			if (++requests > 32) {
 				sclient->Send_Packet(&RequestTimePacketClass());
 				requests = 0;
 			}
-			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
-				((Unknown717010Class *)object->PositionalState)->Unknown_717290(this, sclient->Unknown10BC); return(true);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
+			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
+				Unknown717010Class *motion = (Unknown717010Class *)object->PositionalState; motion->Unknown_717290(this, sclient->Unknown10BC);
+			} else if (object->PositionalState && Positional_State(object->PositionalState)->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
-					((Unknown717010Class *)state)->Unknown_717290(this, sclient->Unknown10BC); return(true);
+					((Unknown717010Class *)state)->Unknown_717290(this, sclient->Unknown10BC);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new Unknown717010Class(sclient->Unknown10BC, this)); return(true);
+					object->PositionalState->Unknown_24(new Unknown717010Class(sclient->Unknown10BC, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new Unknown717010Class(sclient->Unknown10BC, this); return(true);
-			}
+				object->PositionalState = new Unknown717010Class(sclient->Unknown10BC, this);
+			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
-				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716140(sclient->Unknown10BC, this);
+				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Unknown_716140(sclient->Unknown10BC, this);
 			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 8) {

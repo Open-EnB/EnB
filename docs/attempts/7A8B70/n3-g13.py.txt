@@ -1,0 +1,23 @@
+HYPOTHESIS = 'named_4 (a named bool for Needs_Update, 4 end sums: the clients calls, rows 495/495, res 47, frame 0x64/0x60): the bool declared at function scope (blank line 862) or const, to fix the frame; sum sweep'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = '\t\t} if (render->Needs_Update()) {\n'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+TOP_OLD = 'void GalaxyMapRenderClass::Unknown_7A8B70()\n{\n\n'
+
+
+def f(test, n, top=None):
+    r = [(OLD, test), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')]
+    if top:
+        r.append((TOP_OLD, 'void GalaxyMapRenderClass::Unknown_7A8B70()\n{\n' + top + '\n'))
+    return r
+
+
+FORMS = {}
+for n in (2, 3, 4, 5, 6):
+    FORMS['named_%d' % n] = f('\t\t} bool needs = render->Needs_Update(); if (needs) {\n', n)
+    FORMS['top_%d' % n] = f('\t\t} needs = render->Needs_Update(); if (needs) {\n', n, '\tbool needs;')
+    FORMS['const_%d' % n] = f('\t\t} const bool needs = render->Needs_Update(); if (needs) {\n', n)

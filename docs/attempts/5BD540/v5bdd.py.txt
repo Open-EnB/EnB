@@ -1,0 +1,27 @@
+HYPOTHESIS = ('Get_Value 0x5BD540: __forceinline Get_Heading inlines case 6 heading as the client (res 54 -> 46); left the '
+              'top-level Set_SP_Percent of case 12 inline (client calls 0x5BE120): sweep the case-11 / case-12 dead '
+              'Set_Level counts with it')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+FI = ('static inline int Get_Heading(const Matrix3D &m)', 'static __forceinline int Get_Heading(const Matrix3D &m)')
+C11 = ('\t\t\tSet_SP_Max(value); Set_Level(value); Set_Level(value); Set_Level(value); Set_Level(value);'
+       '\t// four dead Set_Level calls')
+C12 = '\t\t\tSet_SP_Percent(value, false);\n'
+
+
+def form(n11, n12):
+    out = [FI]
+    if n11 != 4:
+        out.append((C11, '\t\t\tSet_SP_Max(value);' + ''.join([' Set_Level(value);'] * n11) + '\t// four dead Set_Level calls'))
+    if n12:
+        out.append((C12, '\t\t\tSet_SP_Percent(value, false); ' + ' '.join(['Set_Level(value);'] * n12) + '\n'))
+    return out
+
+
+FORMS = {}
+for n11 in (0, 2, 3, 4, 5, 6):
+    for n12 in (0, 1, 2, 3):
+        if (n11, n12) != (4, 0):
+            FORMS[f'fi_{n11}_{n12}'] = form(n11, n12)

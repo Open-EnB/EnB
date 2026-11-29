@@ -7,7 +7,8 @@
 #include "..\..\wwmath\matrix3d.h"
 #include "..\..\wwmath\wwmath.h"
 #include "..\shared\g_assert.h"
-// NOT EXACT: inline budget (masked 28): the client inlines Rotate_Z only in case 1 (2 and 3 call 0x577940) and all three dirty flags; ours (the flags as three Set_Dirty_* calls, as the client's inlined Set_Flag triple) inlines Rotate_Z in cases 1 and 2 and calls the first Set_Flag; dead reads, case order, Clamp / Min clamps: no cut (attempts.csv)
+static inline void Rotate_Bar(Matrix3D &tm, float angle) { tm.Rotate_Z(angle); }	// NAME 2: describes what it does (not in the client: an inline layer, notes at the end)
+// 0x6B6900 (cases 2 and 3 turn through Rotate_Bar: the client calls Rotate_Z 0x577940 there and inlines it in case 1; notes at the end)
 Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &color3,
 	float height, float width, float x, float y, float percent, float rate, int orientation) :
 	DynamicMeshClass(4, 8),
@@ -26,7 +27,6 @@ Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vecto
 	if (width < 0) width = 0;
 	Height = height <= 1 ? height : 1;
 	Width = width <= 1 ? width : 1;
-
 
 
 
@@ -74,11 +74,11 @@ Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vecto
 			x += Width;
 			break;
 		case 2:
-			tm.Rotate_Z(WWMATH_PI / 2);
+			Rotate_Bar(tm, WWMATH_PI / 2);
 			y -= Width;
 			break;
 		case 3:
-			tm.Rotate_Z(WWMATH_PI * 1.5f);
+			Rotate_Bar(tm, WWMATH_PI * 1.5f);
 			x += Height;
 			break;
 	}
@@ -383,4 +383,7 @@ void Bar2DClass::Set_Colors(const Vector4 &color0, const Vector4 &color1, const 
 **	DynamicMeshClass::UV (0x6B71E0) and Switch_To_Multi_Vertex_Color (0x6B7230) out of line before it;
 **	0x6B7DC0 / 0x6B7DD0 are the compiler's adjustor thunks for the second and third tables. Nothing in the
 **	client constructs one (no callers of 0x6B6900).
+**	Rotate_Bar is a one-line layer over Matrix3D::Rotate_Z (an inline-budget device, not the client's name; run
+**	2026-11-28 night, W4a): through it cases 2 and 3 call Rotate_Z out of line as the client (0x577940), case 1
+**	inlines it, and the three dirty flags (Set_Dirty_* calls) inline as the client's Set_Flag triple.
 */

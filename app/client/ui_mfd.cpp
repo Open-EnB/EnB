@@ -674,16 +674,17 @@ void MFDInterface::Set_Dist(UIMFDValueStruct &value)
 	}
 }
 
-// NOT EXACT: 0x5BDC20, the two positions' frame slots are swapped (slot order only: binding Self's to a const reference fixes the slots but calls Target's Unknown_30 first)
+// 0x5BDC20: Self's position by const reference gives the client's slots; Target in a local keeps Self's radius call first (C1, run 2026-11-28-night)
 void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
 		value.Int = -1;
 		value.Flags |= 0x20;
-		Vector3 a = value.Self->Unknown_24();
+		const Vector3 &a = value.Self->Unknown_24();
 		Vector3 b = value.Target->Unknown_24();
 		float dist = (b - a).Length();
-		dist = dist - (value.Self->Get_Radius() + value.Target->Get_Radius());
+		ClientObjectClass *target = value.Target;
+		dist = dist - (value.Self->Get_Radius() + target->Get_Radius());
 		if (dist < 0.0f) {
 			dist = 0.0f;
 		}
@@ -693,7 +694,6 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 		}
 	}
 }
-
 void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 {
 	Matrix3D m = value.Target->Unknown_28(true);
@@ -712,7 +712,7 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// NOT EXACT: 0x5BDED0, inline budget: the ShieldPercent find out of line as the client (0x5BF2B0); the client also calls Set_SP_Max's float Cast out of line
+// 0x5BDED0 exact: the ShieldPercent find out of line as the client (0x5BF2B0, two inline layers), Set_SP_Max's Cast<float> out of line through its two dead Get_String reads
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
@@ -908,7 +908,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
 	if (aux != NULL) {
 		AuxDataName name("MaxShieldPower");
-		DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name);
+		DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >(aux, name); (void)name.Get_String(); (void)name.Get_String();	// two dead reads (D272): the inline budget sends Cast<float> 0x403459 out of line in 0x5BDED0 as the client
 		if (max != NULL) {
 			value.Int = (int)max->Value;
 			value.Flags |= 4;

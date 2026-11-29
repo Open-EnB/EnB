@@ -1,0 +1,53 @@
+HYPOTHESIS = 'night 2026-11-28 lever 3 (x87: the operand whose first definition is later loads first; initialise at the declaration to move a definition earlier): w / c / normal components declared at other places'
+FILE = 'app/shared/unknown_46c730.cpp'
+SYMBOL = '?Unknown_472F80@LandClass@@IAEXPAE000EABVVector3@@@Z'
+ADDRESS = 0x472F80
+
+N = '''	const Vector3 &n = Normals[normal];
+	float nx = n.X;
+	float ny = n.Y;
+	float nz = n.Z;
+'''
+L = '''		Vector3 w(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		Vector3 c(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+'''
+I = '	int i;\n'
+FORMS = {
+    'wc_top': [(N, '''	const Vector3 &n = Normals[normal]; Vector3 w; Vector3 c;
+	float nx = n.X;
+	float ny = n.Y;
+	float nz = n.Z;
+'''), (L, '''		w.Set(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		c.Set(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+''')],
+    'wc_top_init': [(N, '''	const Vector3 &n = Normals[normal]; Vector3 w(0.0f, 0.0f, 0.0f); Vector3 c(0.0f, 0.0f, 0.0f);
+	float nx = n.X;
+	float ny = n.Y;
+	float nz = n.Z;
+'''), (L, '''		w.Set(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		c.Set(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+''')],
+    'w_top': [(N, '''	const Vector3 &n = Normals[normal]; Vector3 w;
+	float nx = n.X;
+	float ny = n.Y;
+	float nz = n.Z;
+'''), (L, '''		w.Set(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		Vector3 c(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+''')],
+    'n_late': [(N, '''	const Vector3 &n = Normals[normal];
+	float nx;
+	float ny;
+	float nz;
+'''), (I, '	int i; nx = n.X; ny = n.Y; nz = n.Z;\n')],
+    'nz_late': [(N, '''	const Vector3 &n = Normals[normal];
+	float nx = n.X;
+	float ny = n.Y;
+	float nz;
+'''), (I, '	int i; nz = n.Z;\n')],
+    'wc_i': [(I, '	int i; Vector3 w; Vector3 c;\n'), (L, '''		w.Set(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		c.Set(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+''')],
+    'wc_i_assign': [(I, '	int i; Vector3 w; Vector3 c;\n'), (L, '''		w = Vector3(LandDirectionX[i + 2], LandDirectionY[i + 2], 0.0f);
+		c = Vector3(nz * w.Y, 0.0f, w.X * ny - w.Y * nx);
+''')],
+}

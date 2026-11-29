@@ -1,0 +1,41 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 5: xs computed first in case 2 gave the client frame 0x68 (slots by symbol order): keep the '
+              'code order and move only the declaration of xs (and s / c) in case 2 (or both cases) earlier')
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('e3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e3_7e70a0.py'))
+_e = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_e)
+FILE, SYMBOL, ADDRESS = _e.FILE, _e.SYMBOL, _e.ADDRESS
+T = '\t\t\t'
+BASE = _e.F()
+N1 = _e.new('+')
+N2 = _e.new('-')
+R = T + 'float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;\n'
+XS1 = T + 'float xs = WWMath::Sin(t * 6.2831855f);\n'
+XS2 = T + 'float xs = WWMath::Sin(t * -6.2831855f);\n'
+S1 = T + 'float s = WWMath::Sin((t - 0.25f) * 6.2831855f);\n'
+S2 = T + 'float s = WWMath::Sin((0.25f - t) * 6.2831855f);\n'
+
+
+def mv_xs(n, xs, where, s_line):
+    b = n.replace(xs, xs.replace('float xs', 'xs'))
+    if where == 'top':
+        return T + 'float xs;\n' + b
+    if where == 'after_r':
+        return b.replace(R, R + T + 'float xs;\n')
+    if where == 'after_c':
+        return b.replace('\n\n', '\n' + T + 'float xs;\n\n', 1)
+    if where == 'with_s':
+        return b.replace(s_line, s_line.replace('float s =', 'float xs, s ='))
+
+
+def F(where, both=False):
+    h = list(BASE)
+    h[2] = (h[2][0], mv_xs(N2, XS2, where, S2))
+    if both:
+        h[1] = (h[1][0], mv_xs(N1, XS1, where, S1))
+    return h
+
+
+FORMS = {
+    'xs2_top': F('top'), 'xs2_after_r': F('after_r'), 'xs2_after_c': F('after_c'), 'xs2_with_s': F('with_s'),
+    'xs12_top': F('top', True), 'xs12_after_r': F('after_r', True), 'xs12_after_c': F('after_c', True),
+}

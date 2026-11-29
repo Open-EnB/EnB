@@ -44,16 +44,16 @@ KVTripleClass::KVTripleClass(const char *key, const char *value, const char *typ
 	Copy_Member(Value, sizeof(Value), value);
 	Copy_Member(Type, sizeof(Type), type);
 }
-
+static inline void Copy_Field(KVTripleClass *t, char *m, unsigned int n, const char *v) { t->Copy_Member(m, n, v); }	// NAME 2: describes what it does (not in the client: a one-line layer, D272)
 KVTripleClass::KVTripleClass(const KVTripleClass &src)
 {
-	Copy_Member(Key, sizeof(Key), src.Key);
-	Copy_Member(Value, sizeof(Value), src.Value);
-	Copy_Member(Type, sizeof(Type), src.Type);
+	Copy_Field(this, Key, sizeof(Key), src.Key);
+	Copy_Field(this, Value, sizeof(Value), src.Value);
+	Copy_Field(this, Type, sizeof(Type), src.Type);
 }
 
 KVTripleListClass::KVTripleListClass() {}
-// NOT EXACT: inline budget, the client inlines the triple's copy constructor here (Copy_Member out of line); ours calls 0x4B85F0
+// 0x4B8A20: the triple's copy constructor inlined here with Copy_Member out of line, through the Copy_Field layer (D272)
 KVTripleListClass::KVTripleListClass(const KVTripleListClass &src)
 {
 	*this = src;
@@ -182,5 +182,5 @@ const char *KVTripleListClass::Get_Value(const char *key) const
 **	loop's test); the copy constructor 0x4B8A20 is `*this = src`. The prefix constructor 0x4B8DC0
 **	copies the triples whose key starts with "prefix." under the rest of the key (callers: kv_util.cpp
 **	0x4BB3F0 uses the 3-argument constructor and Add; 0x814A30 the default constructor, Find and the
-**	destructor). Three functions stay inexact, marked at their definitions (attempts.csv).
+**	destructor). Two functions stay inexact, marked at their definitions (attempts.csv).
 */

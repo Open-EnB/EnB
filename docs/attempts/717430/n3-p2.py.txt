@@ -1,0 +1,69 @@
+HYPOTHESIS = 'on maxs6 (6 dead Children.size() after the MaxSpeed find, 45 -> 4): the client reloads acceleration from its slot at a join before if (acceleration); ours duplicates the test into the found branch (lea/test): forms of the acceleration block'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+
+ACC = ('\t\tif (speed) {\n'
+       '\t\t\t\n'
+       '\t\t\tAuxDataName name("Acceleration");\n'
+       '\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);\n'
+       '\t\t\tif (t) {\n'
+       '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n'
+       '\t\t\t\tacceleration = &acceleration_value;\n'
+       '\t\t\t}\n'
+       '\t\t\tif (acceleration) {\n'
+       '\t\t\t\tcount++;\n'
+       '\t\t\t}\n'
+       '\t\t}\n'
+       '\t}\n'
+       '\tif (count == 0) {\n')
+FIND = '\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);\n'
+
+
+def acc(new):
+    assert new.count('\n') == ACC.count('\n'), new
+    return [M6, (ACC, new)]
+
+
+FORMS = {
+    'm6': [M6],
+    # the count test after the speed block (inside move_direction)
+    'after_speed': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                       '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                       '\t\t}\n\t\tif (acceleration) {\n\t\t\tcount++;\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # after the move_direction block
+    'after_move': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                      '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                      '\t\t}\n\t}\n\tif (acceleration) {\n\t\tcount++;\n\t}\n\tif (count == 0) {\n'),
+    # explicit else clearing the pointer
+    'else_null': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                     '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t} else { acceleration = 0; }\n'
+                     '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # pointer stored before the value
+    'ptr_first': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                     '\t\t\tif (t) {\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t}\n'
+                     '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # value stored through the pointer (alias rule pins the reload)
+    'through_ptr': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                       '\t\t\tif (t) {\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t\t*acceleration = t->Value * 0.000001f;\n\t\t\t}\n'
+                       '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # != 0 count increment as a single statement
+    'one_if': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                  '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                  '\t\t\tif (acceleration != 0) count++;\n\t\t\t\n\t\t\t\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # ternary assignment of the pointer
+    'ternary': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                   '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t}\n\t\t\tacceleration = t ? &acceleration_value : 0;\n'
+                   '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+    # count increment inside the found branch, the pointer test kept
+    'count_in_t': acc('\t\tif (speed) {\n\t\t\t\n\t\t\tAuxDataName name("Acceleration");\n' + FIND +
+                      '\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                      '\t\t\tif (acceleration) count++;\n\t\t\t\n\t\t\t\n\t\t}\n\t}\n\tif (count == 0) {\n'),
+}
+for k in (1, 2, 3):
+    FORMS['m6_accr%d' % k] = [M6, (FIND + '\t\t\tif (t) {\n\t\t\t\tacceleration_value',
+                                   FIND.replace('(aux_data, name);', '(aux_data, name);' + R * k) + '\t\t\tif (t) {\n\t\t\t\tacceleration_value')]

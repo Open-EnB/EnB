@@ -113,10 +113,10 @@ void CameraController08Class::Stop()
 }
 
 // @0x797770
-// NOT EXACT: a few operand loads and slots differ (16 rows); functional
+// The target's id in a local first: the no-target branch then loads Client into eax as the client does (W6d)
 void CameraController08Class::Unknown_797770()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13B4);
+	int id = Client->Unknown13B4; ClientObjectClass *target = Client->Find_Object(id);
 	if (!target) {
 		Client->CameraManager->Unknown_79B2B0(0x10);
 		return;

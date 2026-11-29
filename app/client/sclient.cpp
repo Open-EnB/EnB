@@ -4147,7 +4147,7 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1: neutral (D10)
-// NOT EXACT: inline budget (masked residue 7, was 47): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer and two dead size() reads after the find (D272) give the client's registers, slots and calls; left: the client calls the MusicID find's Cast 0x531590 out of line (ours inlines it; one dead spender after it cuts the TradeLevel find instead, a deeper music layer does nothing); attempts.py show 0x74BFB0
+// 0x74BFB0's dead reads (D272): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer; one dead size() after the desc layer and three in it after its find put the MusicID find's Cast 0x531590 and the conversions out of line as the client (exact at 3 and 4 in the layer; 2 after the layer and none in it: the Cast inlined); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
@@ -4165,7 +4165,7 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id); client->Unknown1394.size(); client->Unknown1394.size(); client->Unknown1394.size();
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
@@ -4176,7 +4176,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	if (Unknown_74D730()) type = 1;
 	AvatarDescriptionClass *desc = Unknown_Avatar_Desc(this);
 	Unknown1394.size();
-	Unknown1394.size();
+
 	if (!desc) return;
 	int race = desc->Race;
 
@@ -4496,7 +4496,7 @@ bool SpaceClientClass::Unknown_74D690()
 	return(group && group->Unknown70 && group->IsGroupLeader.Value);
 }
 
-// NOT EXACT: inline budget (explain.py): the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field; here it is inlined (0x744560; the avatar id through Get_Avatar_ID: 9 -> 7 masked rows)
+// 0x744560: the client calls UnknownRTTIClass<DeltaTemplateClass<int> >::Cast out of line in auxdata.h's Unknown_Find_Field: twelve dead Get_Avatar_ID() reads at the end (D272; exact from 11 to 13)
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
 
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
@@ -4507,7 +4507,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 	DeltaTemplateClass<int> *t = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name);
 	if (t && t->Unknown70 && t->Value > 0) {
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
-	}
+	}	Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();Get_Avatar_ID();
 }
 
 

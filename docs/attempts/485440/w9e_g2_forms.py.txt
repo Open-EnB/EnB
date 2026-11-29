@@ -1,0 +1,235 @@
+HYPOTHESIS = "0x485440 round 3b: on HEAD the four dead reads cut lookups 1 and 2 (client: 2 only; night 2026-11-28 lever 11 TU tie-break); dead-read count / placement sweep, and night lever 5 (__forceinline file-static helper re-inlines a nested site dead reads cannot reach) at lookup 1 (and 3); the 0x732880 / 0x7B75E0 return forms on the best"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+G = '\t\t\t*g = entry->Curve;\n'
+R = '\t\t*r = entry->Curve;\n'
+F1 = '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n'
+F3 = "\t\t\t*suffix = 'B';\n\t\t\tentry = Find(name);\n"
+HF = 'static __forceinline SplineEntryClass *Color_Find(SplineDatabaseClass *db, const char *name) { return db->Find(name); }\n'
+HI = 'static inline SplineEntryClass *Color_Find(SplineDatabaseClass *db, const char *name) { return db->Find(name); }\n'
+NULLRET = SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+
+
+def dead(n, at=G):
+	return (at, at[:-1] + ' ' + 'KeyNames.Count(); ' * n + '\n')
+
+
+FORMS = {
+	'g1': [dead(1)],
+	'g2': [dead(2)],
+	'r1': [dead(1, R)],
+	'r2': [dead(2, R)],
+	'r4': [dead(4, R)],
+	'fi1_g4': [(SIG, HF + SIG), (F1, F1.replace('Find(name)', 'Color_Find(this, name)')), dead(4)],
+	'fi13_g4': [(SIG, HF + SIG), (F1, F1.replace('Find(name)', 'Color_Find(this, name)')),
+	            (F3, F3.replace('Find(name)', 'Color_Find(this, name)')), dead(4)],
+	'fi1_g8': [(SIG, HF + SIG), (F1, F1.replace('Find(name)', 'Color_Find(this, name)')), dead(8)],
+	'il3_g4': [(SIG, HI + SIG), (F3, F3.replace('Find(name)', 'Color_Find(this, name)')), dead(4)],
+	'notret_g4': [(NULLRET, NULLRET.replace('if (name == NULL) {', 'if (!name) {')), dead(4)],
+}
+HYPOTHESIS = "0x485440 round 3c on g2 (two dead KeyNames.Count() after the _G lookup: 35 -> 9, left: the name == NULL return merged into the final return false, the client keeps its own epilogue copy): 0x7B75E0 returns inside an inlined file-static helper, 0x732880 `if (!x) return`, dead-read placement / growers (0x44C900), goto forms"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+G = '\t\t\t*g = entry->Curve;\n'
+G2 = (G, '\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n')
+HEAD = SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+TAIL = '\t\t\t\tdelete [] name;\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n'
+H_NAME = ('static inline bool Color_Curves_Name(char *&name, const char *base_name) { name = new char[strlen(base_name) + 3]; '
+          'if (name == NULL) { return false; } return true; }\n')
+H_NAME2 = ('static inline char *Color_Curves_Name(const char *base_name) { char *name = new char[strlen(base_name) + 3]; '
+           'return name; }\n')
+
+FORMS = {
+	'g2': [G2],
+	'notret': [G2, (HEAD, HEAD.replace('if (name == NULL) {', 'if (!name) {'))],
+	'hname': [G2, (HEAD, H_NAME + SIG + '\tchar *name;\n\tif (!Color_Curves_Name(name, base_name)) {\n\t\treturn false;\n\t}\n')],
+	'hname2': [G2, (HEAD, H_NAME2 + SIG + '\tchar *name = Color_Curves_Name(base_name);\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n')],
+	'gotofail': [G2, (TAIL, '\t\t\t\tdelete [] name;\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tgoto fail; fail:\n\tdelete [] name;\n\treturn false;\n}\n')],
+	'g2grow': [(G, '\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); (void)(KeyNames.Count() + 1);\n')],
+	'g2end': [G2, (TAIL, TAIL.replace('\tdelete [] name;\n\treturn false;\n}\n', '\tdelete [] name; KeyNames.Count();\n\treturn false;\n}\n'))],
+	'g2endgrow': [G2, (TAIL, TAIL.replace('\tdelete [] name;\n\treturn false;\n}\n', '\tdelete [] name; (void)(KeyNames.Count() + 1);\n\treturn false;\n}\n'))],
+	'retvar': [G2, (TAIL, TAIL.replace('\tdelete [] name;\n\treturn false;\n}\n', '\tdelete [] name;\n\tbool result = false; return result;\n}\n'))],
+}
+HYPOTHESIS = "0x485440 round 3d on g2: the early return's own epilogue copy (workflow 3.1.2 2026-11-27: an early-return test laid out inline with its own epilogue copy comes from a bool local), the if (name != NULL) wrapper with the dead reads, the null test as a block-scoped no-dtor local (0x60D8D0)"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+G = '\t\t\t*g = entry->Curve;\n'
+G2 = (G, '\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n')
+HEAD = SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+
+
+def head(test, ret='\t\treturn false;\n'):
+	return (HEAD, SIG + '\tchar *name = new char[strlen(base_name) + 3];\n' + test + ret + '\t}\n')
+
+
+FORMS = {
+	'boolok': [G2, head('\tbool ok = (name != NULL); if (!ok) {\n')],
+	'boolfail': [G2, head('\tbool failed = (name == NULL); if (failed) {\n')],
+	'boolblock': [G2, head('\t{ bool failed = (name == NULL); if (failed) {\n', '\t\treturn false;\n\t} }\n')[0:1] +
+	              (SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\t{ bool failed = (name == NULL); if (failed) {\n\t\treturn false;\n\t} }\n',)],
+	'retok': [G2, head('\tbool ok = (name != NULL); if (!ok) {\n', '\t\treturn ok;\n')],
+	'bang': [G2, head('\tif (!name) {\n')],
+	'cmpzero': [G2, head('\tif (name == 0) {\n')],
+	'ret0': [G2, head('\tif (name == NULL) {\n', '\t\treturn 0;\n')],
+}
+FORMS['boolblock'] = [G2, (HEAD, FORMS['boolblock'][1][1])]
+HYPOTHESIS = "0x485440 round 3e on g2: the day's order lever (the textually last return falls into the epilogue): the null return written last, under an if (name != NULL) wrapper, and the failure deletes per level"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+BODY_OLD = (SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+            '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+            '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+            '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+            '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+            '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+WRAP = (SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name != NULL) {\n'
+        '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+        '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+        '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n\t\t\t*suffix = \'B\';\n'
+        '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+        '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n\t}\n\treturn false;\n}\n')
+
+WRAP2 = WRAP.replace('\tdelete [] name;\n\treturn false;\n\t}\n\treturn false;\n}\n', '\tdelete [] name;\n\t\treturn false;\n\t} else {\n\t\treturn false;\n\t}\n}\n')
+WRAP3 = WRAP.replace('\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n', '\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); KeyNames.Count(); \n')
+WRAP1 = WRAP.replace('\t\t\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n', '\t\t\t*g = entry->Curve; KeyNames.Count(); \n')
+
+FORMS = {
+	'wrap': [(BODY_OLD, WRAP)],
+	'wrapelse': [(BODY_OLD, WRAP2)],
+	'wrap3': [(BODY_OLD, WRAP3)],
+	'wrap1': [(BODY_OLD, WRAP1)],
+}
+HYPOTHESIS = "0x485440 round 3f: the client's final fail block sets al before the pops (like the success return) and only the null return's copy sets it in the epilogue: the null return is the one that falls into the epilogue; failure-first forms (each lookup's failure deletes and returns false, the success return last), dead-read count re-swept (1-3) since the layout moves the budget"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+OLD = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def ff(n, goto=False):
+	fail = '\t\tgoto fail;\n' if goto else '\t\tdelete [] name;\n\t\treturn false;\n'
+	dead = ' ' + 'KeyNames.Count(); ' * n if n else ''
+	s = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry == NULL) {\n' + fail + '\t}\n\t*r = entry->Curve;\n\t*suffix = \'G\';\n'
+	     '\tentry = Find(name);\n\tif (entry == NULL) {\n' + fail + '\t}\n\t*g = entry->Curve;' + dead + '\n\t*suffix = \'B\';\n'
+	     '\tentry = Find(name);\n\tif (entry == NULL) {\n' + fail + '\t}\n\t*b = entry->Curve;\n\tdelete [] name;\n\treturn true;\n')
+	if goto:
+		s += 'fail:\n\tdelete [] name;\n\treturn false;\n'
+	return s + '}\n'
+
+
+FORMS = {}
+for n in (0, 1, 2, 3, 4):
+	FORMS['ff%d' % n] = [(OLD, ff(n))]
+	FORMS['ffgoto%d' % n] = [(OLD, ff(n, True))]
+HYPOTHESIS = "0x485440 round 3g from ffgoto2 (19: the null return's own copy and the fail block's al-before-pops now the client's; left: VC6 lays the fail block before the success block, the client after it): the third lookup tested positively (success inline, the fail label after it), dead-read count re-swept"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+OLD = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def form(n, third_pos=True, second_pos=False):
+	dead = ' ' + 'KeyNames.Count(); ' * n if n else ''
+	s = '\tSplineEntryClass *entry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*r = entry->Curve;\n\t*suffix = \'G\';\n'
+	if second_pos:
+		s += ('\tentry = Find(name);\n\tif (entry != NULL) {\n\t\t*g = entry->Curve;' + dead + '\n\t\t*suffix = \'B\';\n'
+		      '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*b = entry->Curve;\n\t\t\tdelete [] name;\n\t\t\treturn true;\n\t\t}\n\t}\n')
+	else:
+		s += '\tentry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*g = entry->Curve;' + dead + '\n\t*suffix = \'B\';\n'
+		if third_pos:
+			s += '\tentry = Find(name);\n\tif (entry != NULL) {\n\t\t*b = entry->Curve;\n\t\tdelete [] name;\n\t\treturn true;\n\t}\n'
+		else:
+			s += '\tentry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*b = entry->Curve;\n\tdelete [] name;\n\treturn true;\n'
+	s += 'fail:\n\tdelete [] name;\n\treturn false;\n}\n'
+	return s
+
+
+FORMS = {}
+for n in (1, 2, 3):
+	FORMS['pos3_%d' % n] = [(OLD, form(n))]
+	FORMS['pos23_%d' % n] = [(OLD, form(n, second_pos=True))]
+HYPOTHESIS = "0x485440 round 3h: between ffgoto2 (fail block before the success block, al set before the pops, null return's own copy) and pos3_2 (fail block last but merged with the null return): an explicit goto fail before the label, the third test inverted / as if-else, the null return through its own label"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+OLD = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+PRE = ('\tSplineEntryClass *entry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*r = entry->Curve;\n\t*suffix = \'G\';\n'
+       '\tentry = Find(name);\n\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n\t*g = entry->Curve; KeyNames.Count(); KeyNames.Count(); \n\t*suffix = \'B\';\n'
+       '\tentry = Find(name);\n')
+FAIL = 'fail:\n\tdelete [] name;\n\treturn false;\n}\n'
+SUCC = '\t*b = entry->Curve;\n\tdelete [] name;\n\treturn true;\n'
+
+FORMS = {
+	'posgoto': [(OLD, PRE + '\tif (entry != NULL) {\n' + SUCC.replace('\t', '\t\t') + '\t}\n\tgoto fail;\n' + FAIL)],
+	'ifelse': [(OLD, PRE + '\tif (entry != NULL) {\n' + SUCC.replace('\t', '\t\t') + '\t} else {\n\t\tgoto fail;\n\t}\n' + FAIL)],
+	'negnot': [(OLD, PRE + '\tif (!entry) {\n\t\tgoto fail;\n\t}\n' + SUCC + FAIL)],
+	'notne': [(OLD, PRE + '\tif (!(entry != NULL)) goto fail;\n' + SUCC + FAIL)],
+	'succ_label': [(OLD, PRE + '\tif (entry != NULL) {\n\t\tgoto found;\n\t}\n' + 'fail:\n\tdelete [] name;\n\treturn false;\nfound:\n' + SUCC + '}\n')],
+	'ffgoto2_ret': [(OLD, PRE + '\tif (entry == NULL) {\n\t\tgoto fail;\n\t}\n' + SUCC + 'fail:\n\tdelete [] name;\n\treturn(false);\n}\n')],
+}
+HYPOTHESIS = "0x485440 round 3i: the client's null-return copy is the function's epilogue (al set in it) and its fail block a mid-function return (al before the pops) placed last: ffgoto2's failure-first body inside if (name != NULL) { ... } with the null return written last (day lever: the textually last return falls into the epilogue)"
+FILE = 'app/shared/spln_db.cpp'
+SYMBOL = 'SplineDatabaseClass::Get_Color_Curves'
+ADDRESS = 0x485440
+
+SIG = 'bool SplineDatabaseClass::Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b)\n{\n'
+OLD = (SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name == NULL) {\n\t\treturn false;\n\t}\n'
+       '\tstrcpy(name, base_name);\n\tstrcat(name, "_R");\n\tchar *suffix = &name[strlen(name) - 1];\n'
+       '\tSplineEntryClass *entry = Find(name);\n\tif (entry != NULL) {\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+       '\t\tentry = Find(name);\n\t\tif (entry != NULL) {\n\t\t\t*g = entry->Curve;\n\t\t\t*suffix = \'B\';\n'
+       '\t\t\tentry = Find(name);\n\t\t\tif (entry != NULL) {\n\t\t\t\t*b = entry->Curve;\n\t\t\t\tdelete [] name;\n'
+       '\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\t}\n\tdelete [] name;\n\treturn false;\n}\n')
+
+
+def body(n=2, third='neg', fail_ret=True, inner_label=True):
+	dead = ' ' + 'KeyNames.Count(); ' * n if n else ''
+	s = (SIG + '\tchar *name = new char[strlen(base_name) + 3];\n\tif (name != NULL) {\n'
+	     '\t\tstrcpy(name, base_name);\n\t\tstrcat(name, "_R");\n\t\tchar *suffix = &name[strlen(name) - 1];\n'
+	     '\t\tSplineEntryClass *entry = Find(name);\n\t\tif (entry == NULL) {\n\t\t\tgoto fail;\n\t\t}\n\t\t*r = entry->Curve;\n\t\t*suffix = \'G\';\n'
+	     '\t\tentry = Find(name);\n\t\tif (entry == NULL) {\n\t\t\tgoto fail;\n\t\t}\n\t\t*g = entry->Curve;' + dead + '\n\t\t*suffix = \'B\';\n'
+	     '\t\tentry = Find(name);\n')
+	if third == 'neg':
+		s += '\t\tif (entry == NULL) {\n\t\t\tgoto fail;\n\t\t}\n\t\t*b = entry->Curve;\n\t\tdelete [] name;\n\t\treturn true;\n'
+	else:
+		s += '\t\tif (entry != NULL) {\n\t\t\t*b = entry->Curve;\n\t\t\tdelete [] name;\n\t\t\treturn true;\n\t\t}\n'
+	s += 'fail:\n\t\tdelete [] name;\n'
+	if fail_ret:
+		s += '\t\treturn false;\n'
+	s += '\t}\n\treturn false;\n}\n'
+	return s
+
+
+FORMS = {
+	'wrapneg2': [(OLD, body())],
+	'wrappos2': [(OLD, body(third='pos'))],
+	'wrapneg2_fall': [(OLD, body(fail_ret=False))],
+	'wrappos2_fall': [(OLD, body(third='pos', fail_ret=False))],
+	'wrapneg1': [(OLD, body(1))],
+	'wrapneg3': [(OLD, body(3))],
+}

@@ -1,0 +1,24 @@
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v7e7_c.py'))
+_c = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_c)
+HYPOTHESIS = 'on the tree form (consts, angle per call): x built with Sin as its Z argument (right-to-left evaluation gives the client Sin-first order without the xs local; night 2026-11-28 lever 3: definition order), y before x'
+FILE = _c.FILE
+SYMBOL = _c.SYMBOL
+ADDRESS = _c.ADDRESS
+X1, X2 = _c.X1, _c.X2
+Y = '			x.Normalize();\n			Vector3 y(0.0f, 1.0f, 0.0f);\n'
+
+
+def xs(fmt, extra=None):
+    h = [(X1, fmt.replace('K', '6.2831855f')), (X2, fmt.replace('K', '-6.2831855f'))]
+    return h
+
+
+FORMS = {
+    'x_inline': [(X1 + Y, '			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, WWMath::Sin(t * 6.2831855f));\n\n' + Y),
+                 (X2 + Y, '			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, WWMath::Sin(t * -6.2831855f));\n\n' + Y)],
+    'y_first': [(X1 + Y, '			Vector3 y(0.0f, 1.0f, 0.0f);\n' + X1 + '			x.Normalize();\n'),
+                (X2 + Y, '			Vector3 y(0.0f, 1.0f, 0.0f);\n' + X2 + '			x.Normalize();\n')],
+    'x_inline_y_first': [(X1 + Y, '			Vector3 y(0.0f, 1.0f, 0.0f);\n			Vector3 x(WWMath::Cos(t * 6.2831855f), 0.0f, WWMath::Sin(t * 6.2831855f));\n			x.Normalize();\n'),
+                         (X2 + Y, '			Vector3 y(0.0f, 1.0f, 0.0f);\n			Vector3 x(WWMath::Cos(t * -6.2831855f), 0.0f, WWMath::Sin(t * -6.2831855f));\n			x.Normalize();\n')],
+}

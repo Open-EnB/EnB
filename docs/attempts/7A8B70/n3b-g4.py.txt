@@ -1,0 +1,33 @@
+HYPOTHESIS = ('named_N: the scene argument as a named const reference local for every Create_Item (declared at the top / before '
+              'each loop, scene_ref_4 gave the clients frame 0x60 and &Scene in edi but moved the gate loop), and the needs bool '
+              'address-taken (an unreachable probe after a trailing continue), with the end-sum sweep')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}%s\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+C1 = '\t\tif (!Create_Item(render, Systems, systems.Current, Scene)) {\n'
+C2 = '\t\tif (!Create_Item(render, Sectors, sectors.Current, Scene)) {\n'
+C3 = '\t\tCreate_Item(render, Gates, gates.Current, Scene);\n'
+TOP = ('\tGalaxyMapClient *map = GalaxyMap;\n', '\tGalaxyMapClient *map = GalaxyMap; const RefCountPtr<SceneClass> &scene = Scene;\n')
+FWD = ('\n\n\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n', '\n\nvoid Unknown_7A8B70_Probe(const void *);\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n')
+
+
+def use(c):
+    return (c, c.replace('Scene)', 'scene)'))
+
+
+def f(n, extra, tail=''):
+    return [(OLD, NEW % tail), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')] + extra
+
+
+FORMS = {}
+for n in (2, 3, 4, 5, 6):
+    FORMS['top_all_%d' % n] = f(n, [TOP, use(C1), use(C2), use(C3)])
+    FORMS['top_sg_%d' % n] = f(n, [TOP, use(C2), use(C3)])
+    FORMS['needs_addr_%d' % n] = f(n, [FWD], ' continue; Unknown_7A8B70_Probe(&needs);')

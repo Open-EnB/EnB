@@ -317,7 +317,7 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 
 
 // 0x449EA0
-// NOT EXACT: register (185 masked rows, 94 with registers masked; nearest declared before count gives the client's count in ebx; frame 0x94 and 785 rows as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this sits in esi (spilled) where the client keeps it in ebp, and the registers shift with it (forms in attempts.csv)
+// NOT EXACT: register (173 masked rows, 55 with registers masked; nearest declared before count gives the client's count in ebx; frame 0x94 and 785 rows as the client; target_climb as Vector2(1, slope) * c keeps the pitch sine / cosine on the FPU as the client, the slope through WWMath::Clamp copies MaxSlope as the client): the pitch turns through Vector2::Rotate_Towards_Vector as the yaw does; this sits in esi (spilled) where the client keeps it in ebp, and the registers shift with it (forms in attempts.csv)
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
@@ -418,7 +418,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				float inv = WWMath::Inv_Sqrt(len2);
 				dir.X = inv * fx;
 				dir.Y = inv * fy;
-				float max_s = MaxSlope; slope = -(inv * away.Z); if (slope < -max_s) slope = -max_s; else if (slope > max_s) slope = max_s;
+				slope = -(inv * away.Z); slope = WWMath::Clamp(slope, -MaxSlope, MaxSlope);
 			}
 		}
 
@@ -436,7 +436,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		bool pos_pitch;
 		if (MaxSlope > 0.0f && (fabs(slope) >= 0.0001f || abs_z >= 0.0001f)) {
 			float c = WWMath::Inv_Sqrt(slope * slope + 1.0f);
-			Vector2 target_climb(c, c * slope);
+			Vector2 target_climb = Vector2(1.0f, slope) * c;
 
 			if (climb.Rotate_Towards_Vector(target_climb, MaxPitchSin, MaxPitchCos, pos_pitch)) {
 				pitch = 0.0f;
@@ -448,9 +448,9 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		} else {
 			climb.Set(1.0f, 0.0f); pitch = 0.0f; Unknown44 = 0.0f;
 		}
-		Vector3 x(climb.X * heading.X, climb.X * heading.Y, climb.Y);
+		Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;
 		pos += x * dist;
-		Vector3 y(-heading.Y, heading.X, 0.0f);
+		Vector3 y; y.X = -heading.Y; y.Y = heading.X; y.Z = 0.0f;
 		Vector3 z(-(climb.Y * heading.X), y.X * climb.Y, heading.X * x.X - y.X * x.Y);
 
 

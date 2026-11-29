@@ -159,7 +159,8 @@ TextEditorGadget::~TextEditorGadget()
 	Slider = NULL;
 }
 
-// NOT EXACT: registers (client this esi, it ebp, line edi with a home at +0x24; here ebx, edi, esi) and the slots of first and height swapped
+// Both lines are push_back: the client calls insert(P, X) 0x6736A0 for the first and, in the loop, push_back's
+// insert(P, X) inlined with insert(P, n, X) out of line; the offsets through FontSys::Set_Offset (one load of first)
 // @0x671CB0
 void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 {
@@ -169,7 +170,6 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 	}
 	Lines.clear();
 	RenderObjGadgetClass::Set_Render_Obj(robj);
-	float height;
 	RenderObjClass *object = RObj;
 	if (object) {
 		RenderObjClass *top = object->Get_Container();
@@ -180,7 +180,7 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		Lines.push_back(first);
 		Split->Set_Font(first->Font);
 		float width = 0;
-		height = 0;
+		float height = 0;
 		first->Unknown_6D5B10(width, height);
 		height = height + 1.0f;
 		height = floor(height);
@@ -191,16 +191,16 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		Width = box.Extent.X * 2;
 		height /= 480.0f;
 		float y = 0;
-		first->Unknown47C.X = 0;
-		first->Unknown47C.Y = 0;
-		for (int i = 0; i < rows - 1; i++) {
+		first->Set_Offset(0, 0);
+		for (rows--; rows > 0; rows--) {
 			first = Create_Get(new FontSys(Font.c_str(), top, NULL));
-			Lines.insert(Lines.end(), 1, first);
+			Lines.push_back(first);
 			y -= height;
-			first->Unknown47C.X = 0;
-			first->Unknown47C.Y = y * 480.0f;
+			first->Set_Offset(0, y * 480.0f);
 		}
 		Update_Lines(true);
+		// three dead reads (D272, not the client's): spend the inline budget that sends the first push_back's insert(P, X) out of line
+		first.Peek(); first.Peek(); first.Peek();
 	}
 }
 // @0x6720A0

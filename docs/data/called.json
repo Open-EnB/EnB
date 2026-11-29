@@ -522,6 +522,9 @@
 "??RRandom4Class@@QAEHHH@Z": [
 "0x9D0510"
 ],
+"??RRandom4Class@@QAEHXZ": [
+"0x9D0410"
+],
 "??RRandomClass@@QAEHHH@Z": [
 "0x9D0000"
 ],
@@ -641,6 +644,12 @@
 ],
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
+],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
 ],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
@@ -894,8 +903,14 @@
 "?Get_Current_Allocated_Memory@WWMemoryLogClass@@SAHH@Z": [
 "0x9ED700"
 ],
+"?Get_DX8_Polygons@Debug_Statistics@@YAHXZ": [
+"0x993330"
+],
 "?Get_DX8_Render_State_Value_Name@DX8Wrapper@@SAXAAVStringClass@@W4_D3DRENDERSTATETYPE@@I@Z": [
 "0x927BF0"
+],
+"?Get_DX8_Vertices@Debug_Statistics@@YAHXZ": [
+"0x993340"
 ],
 "?Get_Description@SurfaceClass@@QAEXAAUSurfaceDescription@1@@Z": [
 "0x94D720"
@@ -1876,6 +1891,9 @@
 ],
 "?Transform_To_View_Space@CameraClass@@QBEXAAVVector3@@ABV2@@Z": [
 "0x944D20"
+],
+"?Un_Project@CameraClass@@QBEXAAVVector3@@ABVVector2@@@Z": [
+"0x944C40"
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
@@ -3749,6 +3767,9 @@
 "data:?_PresetAdditive2DShader@ShaderClass@@2V1@A": [
 "0xC01180"
 ],
+"data:?_PresetAdditiveSolidShader@ShaderClass@@2V1@A": [
+"0xC01134"
+],
 "data:?_PresetAdditiveSpriteShader@ShaderClass@@2V1@A": [
 "0xC010F8"
 ],
@@ -3932,7 +3953,8 @@
 "0xAEEDD0"
 ],
 "data:__real@4@3feb8637bd0000000000": [
-"0xAE7928"
+"0xAE7928",
+"0xB028EC"
 ],
 "data:__real@4@3feccc6cd20000000000": [
 "0xAE7924"
@@ -4185,8 +4207,14 @@
 "data:__real@4@3fff99999a0000000000": [
 "0xAEEC48"
 ],
+"data:__real@4@3fff9c61aa0000000000": [
+"0xB02464"
+],
 "data:__real@4@3fffa000000000000000": [
 "0xB000E8"
+],
+"data:__real@4@3fffbde44f0000000000": [
+"0xAECE70"
 ],
 "data:__real@4@3fffbf0b770000000000": [
 "0xAFFE78"
@@ -4355,6 +4383,9 @@
 "data:__real@4@400bfa00000000000000": [
 "0xAED084"
 ],
+"data:__real@4@400c9c40000000000000": [
+"0xB0246C"
+],
 "data:__real@4@400cea60000000000000": [
 "0xB053CC"
 ],
@@ -4430,6 +4461,12 @@
 "data:__real@4@bfff8000000000000000": [
 "0xAE784C",
 "0xAF2D14"
+],
+"data:__real@4@bfff9c61aa0000000000": [
+"0xB02460"
+],
+"data:__real@4@bfffbde44f0000000000": [
+"0xAECE74"
 ],
 "data:__real@4@c0008000000000000000": [
 "0xAF9B7C"
@@ -4554,8 +4591,14 @@
 "data:__real@8@3fffe666666666666800": [
 "0xAF3AF0"
 ],
+"data:__real@8@4000c90fdb0000000000": [
+"0xAFE200"
+],
 "data:__real@8@40018000000000000000": [
 "0xAF3F10"
+],
+"data:__real@8@400296cbe44000000000": [
+"0xB02470"
 ],
 "data:__real@8@4003c800000000000000": [
 "0xB05880"

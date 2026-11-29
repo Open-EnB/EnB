@@ -1,0 +1,20 @@
+HYPOTHESIS = '0x80D5E0 R10e batch 1: W6g tie-break (count of class-type locals, 0x75FB00) on the two inlined Translate: unused Vector3 / Quaternion locals swept 1..3 on the committed form (nl) and on bc (row 0 exact)'
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_2C'
+ADDRESS = 0x80D5E0
+Q = '\t\t\tUnknown0E8 = false;\n\t\t\tQuaternion q;\n'
+BACK_OLD = '\t\t\tVector3 back(-center.X, -center.Y, -center.Z);\n'
+BC = '\t\t\tVector3 back(center);\n\t\t\tback = -back;\n'
+def U(n, kind='Vector3'):
+    return ''.join('\t\t\t%s unused%d;\n' % (kind, i) for i in range(n))
+def F(n, bc=False, kind='Vector3'):
+    h = [(Q, '\t\t\tUnknown0E8 = false;\n' + U(n, kind) + '\t\t\tQuaternion q;\n')] if n else []
+    if bc:
+        h.append((BACK_OLD, BC))
+    return h
+FORMS = {
+  'u1': F(1), 'u2': F(2), 'u3': F(3),
+  'bc_u1': F(1, True), 'bc_u2': F(2, True), 'bc_u3': F(3, True),
+  'q1': F(1, False, 'Quaternion'), 'bc_q1': F(1, True, 'Quaternion'),
+  'm1': F(1, False, 'Matrix3D'), 'bc_m1': F(1, True, 'Matrix3D'),
+}

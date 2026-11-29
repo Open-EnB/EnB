@@ -1,0 +1,40 @@
+HYPOTHESIS = "0x446000 (raw 8, order: Normalize's / the scale's fmuls take avoid's component and oolen / k in the other order): night lever 3, initialise at the declaration / with one store to move avoid's definition earlier"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = 'SteeringClass::Avoid_Obstacles'
+ADDRESS = 0x446000
+
+DECL = """	Vector3 avoid;
+	avoid.X = lookahead + lookahead;
+	avoid.Y = 0.0f;
+	avoid.Z = 0.0f;
+"""
+HIT = """						avoid.X = local.X - radius;
+						avoid.Y = local.Y;
+						avoid.Z = local.Z;
+"""
+TAIL = """	avoid.X = 0.0f;
+	if (avoid.Length2() < 0.0001f) {
+		avoid.X = 0.0f;
+		avoid.Y = 1.0f;
+		avoid.Z = 0.0f;
+	} else {
+		avoid.Normalize();
+	}
+	avoid *= -MaxSpeed;
+"""
+FORMS = {
+    'init_decl': [(DECL, "\tVector3 avoid(lookahead + lookahead, 0.0f, 0.0f);\n\n\n\n")],
+    'set_decl': [(DECL, "\tVector3 avoid;\n\tavoid.Set(lookahead + lookahead, 0.0f, 0.0f);\n\n\n")],
+    'hit_set': [(HIT, "\t\t\t\t\t\tavoid.Set(local.X - radius, local.Y, local.Z);\n\n\n")],
+    'init_and_hit_set': [(DECL, "\tVector3 avoid(lookahead + lookahead, 0.0f, 0.0f);\n\n\n\n"), (HIT, "\t\t\t\t\t\tavoid.Set(local.X - radius, local.Y, local.Z);\n\n\n")],
+    'tail_set': [(TAIL, TAIL.replace("""		avoid.X = 0.0f;
+		avoid.Y = 1.0f;
+		avoid.Z = 0.0f;
+""", """		avoid.Set(0.0f, 1.0f, 0.0f);
+
+
+"""))],
+    'scale_mul': [(TAIL, TAIL.replace("avoid *= -MaxSpeed;", "avoid = avoid * -MaxSpeed;"))],
+    'scale_neg': [(TAIL, TAIL.replace("avoid *= -MaxSpeed;", "avoid *= MaxSpeed;\n\tavoid = -avoid;"))],
+}
+del FORMS['scale_neg']

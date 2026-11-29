@@ -1,0 +1,27 @@
+HYPOTHESIS = 'the client has a little more top-level spend before the insert than ours (need_5 / emp1_5 states): a one-line file-static layer over the insert taking the converted item by const reference (the conversion temporary stays in the caller), with an end-sum sweep'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+INS_OLD = '\t\t\tUpdates.insert(Updates.end(), render);\n'
+BLANK = '\n\n\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n'
+V = 'std::vector<RefCountPtr<GalaxyMapRenderItemClass> >'
+L1 = 'static void Add_Update(%s &updates, const RefCountPtr<GalaxyMapRenderItemClass> &item) { updates.insert(updates.end(), item); }' % V
+L2 = 'template <class CONTAINER> static void Add_Update(CONTAINER &updates, const RefCountPtr<GalaxyMapRenderItemClass> &item) { updates.insert(updates.end(), item); }'
+L3 = 'static inline void Add_Update(%s &updates, const RefCountPtr<GalaxyMapRenderItemClass> &item) { updates.insert(updates.end(), item); }' % V
+
+
+def f(helper, call, n):
+    return [(BLANK, '\n\n' + helper + '\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n'),
+            (INS_OLD, '\t\t\t' + call + '\n'),
+            (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')]
+
+
+FORMS = {}
+for n in (0, 2, 3, 4, 5, 6, 7, 8, 9):
+    FORMS['st_%d' % n] = f(L1, 'Add_Update(Updates, render);', n)
+    FORMS['tp_%d' % n] = f(L2, 'Add_Update(Updates, render);', n)
+for n in (3, 5, 7):
+    FORMS['in_%d' % n] = f(L3, 'Add_Update(Updates, render);', n)

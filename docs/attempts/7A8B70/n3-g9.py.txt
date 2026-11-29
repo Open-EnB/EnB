@@ -1,0 +1,25 @@
+HYPOTHESIS = 'the client runs out of top-level budget between the sector insert temporary ctor (inline) and its dtor 0x7AE7E0 (out of line): spend a little before the insert (dead reads of several kinds placed before it), the 7 end sums kept or split'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+INS_OLD = '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+
+def form(pre, end_n):
+    return [(INS_OLD, '\t\t} if (render->Needs_Update()) {' + pre + '\n\t\t\tUpdates.insert(Updates.end(), render);'),
+            (END_OLD, '\tUnknown_7A9500();' + S * end_n + '\n}')]
+
+
+FORMS = {}
+for k in range(1, 5):
+    FORMS['pre%d_7' % k] = form(S * k, 7)
+    FORMS['pre%d_r' % k] = form(S * k, 7 - k)
+for k in (1, 2, 3):
+    FORMS['vsz%d_7' % k] = form(' Updates.size();' * k, 7)
+    FORMS['vsz%d_0' % k] = form(' Updates.size();' * k, 0)
+    FORMS['vend%d_7' % k] = form(' Updates.end();' * k, 7)
+    FORMS['peek%d_7' % k] = form(' render.Peek();' * k, 7)
+    FORMS['emp%d_7' % k] = form(' Updates.empty();' * k, 7)

@@ -1,0 +1,33 @@
+# W6d2 2026-11-29: 0x6D60C0 masked 45 -> 32 (not landed: devices only). Form: E10's Play_Sound_On layer, 4 dead Info.Text.Is_Empty() at site 1's return, 1 at the end plus 23-25 dead sums (void)(Unknown440 + k) before the final return. Variants file (trybatch run; needs .work/W6d2/cmt6d60c0.txt = fontsys.cpp's three comment lines above the function):
+HYPOTHESIS = "0x6D60C0 grid 5 from a4_b1_g24 (32: site 2's copy calls Store_Length out of line where the client inlines it and calls one function): the spender's kind / depth and position (between the sites, Get_Length / Peek_Buffer / operator const char *), the sums split"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+
+_l = open('.work/W6d2/cmt6d60c0.txt', newline='').read().split('\n')
+OLDC = '\n'.join(_l[0:3]) + '\n'
+NEWC = ("// 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).\n"
+	"static inline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(f->Info.SoundOn); }	// NAME 2: inline only (D272)\n"
+	"// NOT EXACT: inline-budget (attempts.csv)\n")
+S1 = "			Unknown_BE67B4->Play(Info.SoundOn);\n		}\n		return false;\n	}\n	if (Unknown440 == 0 && time == 0 && Unknown300) {\n		Unknown_BE67B4->Play(Info.SoundOn);\n	}\n"
+END = "		Unknown274[1]++;\n	}\n	return false;\n}\n"
+IE = 'Info.Text.Is_Empty();'
+
+def form(a, end_reads, g, mid='', gs1=0):
+	sums = ' '.join(['(void)(Unknown440 + %d);' % (k + 1) for k in range(g)])
+	s1sums = ' '.join(['(void)(Unknown440 + %d);' % (k + 101) for k in range(gs1)])
+	ra = ' '.join([IE] * a)
+	s1 = "			Unknown_BE67B4->Play(Info.SoundOn);\n		}\n		" + ra + " " + s1sums + " return false;\n	}\n	if (Unknown440 == 0 && time == 0 && Unknown300) {\n		Play_Sound_On(this); " + mid + "\n	}\n"
+	end = "		Unknown274[1]++;\n	}\n	" + end_reads + " " + sums + " return false;\n}\n"
+	return [(OLDC, NEWC), (S1, s1), (END, end)]
+
+FORMS = {'a4_b1_g24': form(4, IE, 24)}
+for name, rd in (('len', 'Info.Text.Get_Length();'), ('peek', 'Info.Text.Peek_Buffer();'), ('conv', '(const char *)Info.Text;')):
+	for g in (20, 24, 28):
+		FORMS['%s_end_g%d' % (name, g)] = form(4, rd, g)
+		FORMS['%s_mid_g%d' % (name, g)] = form(4, IE, g, rd)
+	FORMS['%s_end2_g24' % name] = form(4, IE + ' ' + rd, 24)
+for gs1 in (2, 4, 8):
+	FORMS['split_s1_%d' % gs1] = form(4, IE, 24 - gs1, '', gs1)
+FORMS['ie_mid_g24'] = form(4, '', 24, IE)
+FORMS['ie_mid_end_g24'] = form(3, IE, 24, IE)

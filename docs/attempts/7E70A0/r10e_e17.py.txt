@@ -1,0 +1,45 @@
+HYPOTHESIS = ('0x7E70A0 R10e round 3 batch 17: on XZ (x.X / x.Z initialised at the top: residue 0, only the frame 0x64 vs 0x68 left): '
+              'the client\'s case 2 keeps one more scalar slot (its Cos result apart from the angle temporary): dead inits and '
+              'function-scope scalars re-measured on XZ, xs before s / c in case 2')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+D = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+XZ = '\tVector3 pos, x, y, z;\n\tx.X = 0.0f;\n\tx.Z = 0.0f;\n'
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+b = SRC.index('\t\tcase 2:\n\t\t{\n', a)
+c = SRC.index('\t\tcase 3:\n', b)
+C1, C2 = SRC[a:b], SRC[b:c]
+
+
+def early(block, names):
+    for n in names:
+        block = block.replace('float %s = ' % n, '%s = ' % n)
+    return block.replace('\t\t{\n', '\t\t{\n' + ''.join(T + 'float %s = 0.0f;\n' % n for n in names), 1)
+
+
+def xs_first(block):
+    xs = T + 'float xs = WWMath::Sin(t * -6.2831855f);\n'
+    block = block.replace(xs, '')
+    return block.replace('LoopRadiusScale;\n', 'LoopRadiusScale;\n' + xs, 1)
+
+
+def F(c2=None, top_extra=''):
+    h = [(D, XZ + top_extra)]
+    if c2:
+        h.append((C2, c2(C2)))
+    return h
+
+
+FORMS = {
+    'XZ': F(),
+    'c2': F(lambda b: early(b, ('c',))),
+    's2': F(lambda b: early(b, ('s',))),
+    'xs2': F(lambda b: early(b, ('xs',))),
+    'xs_first2': F(xs_first),
+    'fs_c': F(lambda b: b.replace('float c = ', 'c = '), '\tfloat c;\n'),
+    'fs_s': F(lambda b: b.replace('float s = ', 's = '), '\tfloat s;\n'),
+    'fs_xs': F(lambda b: b.replace('float xs = ', 'xs = '), '\tfloat xs;\n'),
+}

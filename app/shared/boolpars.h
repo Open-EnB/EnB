@@ -182,7 +182,7 @@ protected:
 	BoolNodeClass *Create_Constant(bool value);											// 0x49B3C0  // NAME 2: describes what it does
 	BoolNodeClass *Create_Function(BoolEvaluatorClass *callback, BoolValueStruct **params, int count);	// 0x49B590  // NAME 2: describes what it does
 	BoolEvaluatorClass *Get_Callback(char *name);										// 0x49B5E0  // NAME 2: describes what it does
-
+	BoolNodeClass *Parse_Or_Unrolled(const char **p); BoolNodeClass *Parse_And_Unrolled(const char **p);	// Parse's inline copies of Parse_Or / Parse_And, one level of the rest unrolled  // NAME 2: describes what it does
 	BoolEvaluatorMap *EvaluatorCallbacks;												// +0x04, the client's name (its assert)
 };
 

@@ -86,7 +86,7 @@ bool operator < (const DazzleOccluderStruct &a, const DazzleOccluderStruct &b)
 	return(a.Dist2 < b.Dist2);
 }
 
-// NOT EXACT: all 517 instructions of 0x75DEE0..0x75E510 match (res 539->422, raw 621->424; 422 is 0x75E520..0x75E6D0 int3/atexit tail); only dist2*r2 operand order at 0x75E19E (raw 2) differs
+// dist2's initialised declaration (its first definition before r2's) gives the client's r2-first fmul at 0x75E19E
 // @0x75DEE0
 float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rinfo, DazzleRenderObjClass *dazzle, const Vector3 &point) const
 {
@@ -119,7 +119,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 	occluders.clear();
 	for (it->First(); !it->Is_Done(); it->Next()) {
 		RenderObjClass *obj = it->Current_Item();
-		float dist2;
+		float dist2 = 0.0f;
 		if (obj->Class_ID() != RenderObjClass::CLASSID_LAND) {
 			if (!obj->Is_Visible()) {
 				continue;

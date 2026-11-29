@@ -1,0 +1,76 @@
+HYPOTHESIS = "0x795C80 round (night 2026-11-28 lever 9 / the day's frame lever: a temporary sharing a slot -> a named local at a wider scope; lever 3 definitions earlier): s * distance spills to the dead phase argument's slot [ebp+8] here and to the local [ebp-14] in the client; forms that give s / c a frame local of their own"
+FILE = 'app/client/camctrl_stargate.cpp'
+SYMBOL = 'StargateCameraControllerClass::Unknown_795C80'
+ADDRESS = 0x795C80
+
+POSOFF = '\t\tVector3 pos; Vector3 offset;\n'
+DIST = '\tfloat distance = CameraManagerClass::Unknown_79B6B0();\n'
+SC = '\t\t\tfloat s = WWMath::Sin(angle);\n\t\t\tfloat c = WWMath::Cos(angle); c *= distance; s *= distance;\n'
+SC2 = '\t\t\ts = WWMath::Sin(angle);\n\t\t\tc = WWMath::Cos(angle); c *= distance; s *= distance;\n'
+N1 = '\t\t\toffset.Set(5.0f'
+N0 = '\t\t\toffset.Set(3.0f'
+TM = '\t\t\tMatrix3D tm = gate->Unknown_28(true);\n'
+ATM = '\t\t\tMatrix3D avatar_tm = Client->Get_Avatar()->Unknown_28(false);\n'
+
+ASSIGN = [(SC + N1, SC2 + N1), (SC + N0, SC2 + N0)]
+
+FORMS = {
+	'scfunc': [(DIST, DIST[:-1] + ' float s, c;\n')] + ASSIGN,
+	'scblock': [(POSOFF, POSOFF[:-1] + ' float s, c;\n')] + ASSIGN,
+	'scbranch': [(TM, TM[:-1] + ' float s, c;\n'), (ATM, ATM[:-1] + ' float s, c;\n')] + ASSIGN,
+	'sfunc_init': [(DIST, DIST[:-1] + ' float s = 0.0f, c = 0.0f;\n')] + ASSIGN,
+	'sblock_init': [(POSOFF, POSOFF[:-1] + ' float s = 0.0f; float c = 0.0f;\n')] + ASSIGN,
+	'sonlyfunc': [(DIST, DIST[:-1] + ' float s;\n'),
+	              (SC + N1, SC.replace('float s =', 's =') + N1), (SC + N0, SC.replace('float s =', 's =') + N0)],
+	'sonlyblock': [(POSOFF, POSOFF[:-1] + ' float s;\n'),
+	               (SC + N1, SC.replace('float s =', 's =') + N1), (SC + N0, SC.replace('float s =', 's =') + N0)],
+}
+HYPOTHESIS = "0x795C80 round b: the client spills s * distance to [ebp-0x14], a slot later reused by the pos copy (a temporary sharing a slot with a later local), ours to the dead phase argument [ebp+8]: s * distance as an unnamed temporary at the Set (night 2026-11-28 lever 9's converse), lever 4 (address taken by an unreachable call), the scaled value in a Vector3 member"
+FILE = 'app/client/camctrl_stargate.cpp'
+SYMBOL = 'StargateCameraControllerClass::Unknown_795C80'
+ADDRESS = 0x795C80
+
+C1 = '\t\t\tfloat c = WWMath::Cos(angle); c *= distance; s *= distance;\n\t\t\toffset.Set(5.0f * distance, c * 3.0f, s * 3.0f); pos = tm * offset;\n'
+C0 = '\t\t\tfloat c = WWMath::Cos(angle); c *= distance; s *= distance;\n\t\t\toffset.Set(3.0f * distance, c * 1.5f, s * 1.5f); Matrix3D lookat;\n'
+TOP = 'void StargateCameraControllerClass::Unknown_795C80(bool phase)\n{\n'
+TAKE = 'static void Take_Float(float *) {}\n'
+
+
+def both(f):
+	return [(C1, f(C1)), (C0, f(C0))]
+
+
+FORMS = {
+	'stemp': both(lambda t: t.replace(' s *= distance;', '').replace('s * 3.0f', 's * distance * 3.0f').replace('s * 1.5f', 's * distance * 1.5f')),
+	'sctemp': both(lambda t: t.replace(' c *= distance; s *= distance;', '').replace('c * 3.0f, s * 3.0f', 'c * distance * 3.0f, s * distance * 3.0f').replace('c * 1.5f, s * 1.5f', 'c * distance * 1.5f, s * distance * 1.5f')),
+	'sassign': both(lambda t: t.replace('s *= distance;', 's = s * distance;')),
+	'sfirst': both(lambda t: t.replace('c *= distance; s *= distance;', 's *= distance; c *= distance;')),
+	'saddr': [(TOP, TAKE + TOP)] + both(lambda t: t.replace('s *= distance;', 's *= distance; if (0) Take_Float(&s);')),
+}
+HYPOTHESIS = "0x795C80 round (night 2026-11-28 lever 9 / the day's frame lever: a temporary sharing a slot -> a named local at a wider scope; lever 3 definitions earlier): s * distance spills to the dead phase argument's slot [ebp+8] here and to the local [ebp-14] in the client; forms that give s / c a frame local of their own"
+FILE = 'app/client/camctrl_stargate.cpp'
+SYMBOL = 'StargateCameraControllerClass::Unknown_795C80'
+ADDRESS = 0x795C80
+
+POSOFF = '\t\tVector3 pos; Vector3 offset;\n'
+DIST = 'void StargateCameraControllerClass::Unknown_795C80(bool phase)\n{\n\tFAIL_IF(!Client->Get_Avatar()) {\n\t\treturn;\n\t}\n\n\tfloat distance = CameraManagerClass::Unknown_79B6B0();\n'
+SC = '\t\t\tfloat s = WWMath::Sin(angle);\n\t\t\tfloat c = WWMath::Cos(angle); c *= distance; s *= distance;\n'
+SC2 = '\t\t\ts = WWMath::Sin(angle);\n\t\t\tc = WWMath::Cos(angle); c *= distance; s *= distance;\n'
+N1 = '\t\t\toffset.Set(5.0f'
+N0 = '\t\t\toffset.Set(3.0f'
+TM = '\t\t\tMatrix3D tm = gate->Unknown_28(true);\n'
+ATM = '\t\t\tMatrix3D avatar_tm = Client->Get_Avatar()->Unknown_28(false);\n'
+
+ASSIGN = [(SC + N1, SC2 + N1), (SC + N0, SC2 + N0)]
+
+FORMS = {
+	'scfunc': [(DIST, DIST[:-1] + ' float s, c;\n')] + ASSIGN,
+	'scblock': [(POSOFF, POSOFF[:-1] + ' float s, c;\n')] + ASSIGN,
+	'scbranch': [(TM, TM[:-1] + ' float s, c;\n'), (ATM, ATM[:-1] + ' float s, c;\n')] + ASSIGN,
+	'sfunc_init': [(DIST, DIST[:-1] + ' float s = 0.0f, c = 0.0f;\n')] + ASSIGN,
+	'sblock_init': [(POSOFF, POSOFF[:-1] + ' float s = 0.0f; float c = 0.0f;\n')] + ASSIGN,
+	'sonlyfunc': [(DIST, DIST[:-1] + ' float s;\n'),
+	              (SC + N1, SC.replace('float s =', 's =') + N1), (SC + N0, SC.replace('float s =', 's =') + N0)],
+	'sonlyblock': [(POSOFF, POSOFF[:-1] + ' float s;\n'),
+	               (SC + N1, SC.replace('float s =', 's =') + N1), (SC + N0, SC.replace('float s =', 's =') + N0)],
+}

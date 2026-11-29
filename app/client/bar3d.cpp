@@ -211,7 +211,7 @@ RenderObjClass *Bar3DClass::Clone() const
 {
 	return new Bar3DClass(*this);
 }
-// NOT EXACT: order (masked 4): Offset copied to a local stores distance * OffsetScale and compares in memory like the client; left: our Offset load sits above the scale load (client: after the store) and Move_Vertex(4) loads X before the vtable
+// 0x6B88F0: the product stored to scale before Offset is loaded (y built in steps) and mid from the return-by-value Lerp
 void Bar3DClass::Render(RenderInfoClass &rinfo)
 {
 	SphereClass sphere = Target->Get_Bounding_Sphere();
@@ -226,7 +226,7 @@ void Bar3DClass::Render(RenderInfoClass &rinfo)
 	}
 	float height = (scale * HeightScale < Height) ? Height : scale * HeightScale;
 	float width = (scale * WidthScale < Width) ? Width : scale * WidthScale;
-	float off = Offset; float y = WWMath::Max(off, scale * OffsetScale) + sphere.Radius;
+	scale *= OffsetScale; float y = Offset; if (y <= scale) y = scale; y += sphere.Radius;
 
 
 	Vector3 bottom_left(width * -0.5f, y - height * 0.5f, 0);
@@ -238,8 +238,8 @@ void Bar3DClass::Render(RenderInfoClass &rinfo)
 
 
 
-	Vector3 mid;
-	Vector3::Lerp(bottom_left, bottom_right, Percent.Get_Current(), &mid);
+	Vector3 mid = Lerp(bottom_left, bottom_right, Percent.Get_Current());
+
 
 	Move_Vertex(0, bottom_left.X, bottom_left.Y, bottom_left.Z);
 	Move_Vertex(1, top_left.X, top_left.Y, top_left.Z);

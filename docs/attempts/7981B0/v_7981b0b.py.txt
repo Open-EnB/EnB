@@ -1,0 +1,43 @@
+HYPOTHESIS = "0x7981B0 (raw 4): one's components' definition order moves the x87 operand order (zy_order raw 18): sweep the X chain and the Y/Z scale spellings"
+FILE = 'app/client/unknown_7979a0.cpp'
+SYMBOL = 'CameraController02Class::Unknown_7981B0'
+ADDRESS = 0x7981B0
+
+OLD = """	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
+	one.Y *= 1.25f;
+	one.Z *= 1.25f;
+"""
+FORMS = {
+    'x_two_one': [(OLD, """	Vector3 two(0.0f, c * range, s * range); two.X = one.X = range + range;
+	one.Y *= 1.25f;
+	one.Z *= 1.25f;
+""")],
+    'x_sep': [(OLD, """	Vector3 two(0.0f, c * range, s * range); one.X = range + range; two.X = one.X;
+	one.Y *= 1.25f;
+	one.Z *= 1.25f;
+""")],
+    'x_after_yz': [(OLD, """	Vector3 two(0.0f, c * range, s * range);
+	one.Y *= 1.25f;
+	one.Z *= 1.25f; one.X = two.X = range + range;
+""")],
+    'y_eq': [(OLD, """	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
+	one.Y = one.Y * 1.25f;
+	one.Z = one.Z * 1.25f;
+""")],
+    'z_eq': [(OLD, """	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
+	one.Y *= 1.25f;
+	one.Z = one.Z * 1.25f;
+""")],
+    'y_before_two': [(OLD.replace('one.Y *= 1.25f;\n\tone.Z *= 1.25f;\n', ''), """	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
+""")],
+}
+FORMS['y_before_two'] = [("""	Vector3 one(0.0f, c * range, s * range);
+	s = WWMath::Sin(back);
+	c = WWMath::Cos(back);
+""" + OLD, """	Vector3 one(0.0f, c * range, s * range);
+	one.Y *= 1.25f;
+	one.Z *= 1.25f;
+	s = WWMath::Sin(back);
+	c = WWMath::Cos(back);
+	Vector3 two(0.0f, c * range, s * range); one.X = two.X = range + range;
+""")]

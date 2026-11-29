@@ -1,0 +1,28 @@
+HYPOTHESIS = ('diagnostic on named_N (N3: bool needs = render->Needs_Update(); if (needs); 4-6 end sums give the clients calls, '
+              'residue 47 in registers and frame 0x64/0x60): an address-taken local (the 0x717430 lever: an unreachable probe '
+              'call taking its address) moves VC6s register / slot allocation; which local, if any, gives the clients')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+NEW = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;%s\n'
+       '\t\t} bool needs = render->Needs_Update(); if (needs) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+FWD_OLD = '\n\n\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n'
+FWD = (FWD_OLD, '\n\nvoid Unknown_7A8B70_Probe(const void *);\nvoid GalaxyMapRenderClass::Unknown_7A8B70()\n')
+
+
+def form(n, end_probe='', loop_probe=''):
+    return [FWD, (OLD, NEW % loop_probe),
+            (END_OLD, '\tUnknown_7A9500();' + S * n + (' return; Unknown_7A8B70_Probe(%s);' % end_probe if end_probe else '') + '\n}')]
+
+
+FORMS = {}
+for n in (2, 4, 5, 6):
+    for name in ('map', 'systems', 'sectors', 'gates'):
+        FORMS['%s_%d' % (name, n)] = form(n, '&' + name)
+    FORMS['render_%d' % n] = form(n, '', ' Unknown_7A8B70_Probe(&render);')
+    FORMS['needs_%d' % n] = form(n, '', '')

@@ -1,0 +1,28 @@
+HYPOTHESIS = "0x6F4610: a double turn (frame 0x78) fixes the eax / edx phase (res 246 -> 12): the phase follows the turn local's definition / slot, so the float turn declared elsewhere (function top, before the thrust call, its own block, assigned apart) or the on flag beside it"
+FILE = 'app/client/co.cpp'
+SYMBOL = 'ClientObjectClass::Unknown_28'
+ADDRESS = 0x6F4610
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('Matrix3D ClientObjectClass::Unknown_28(bool thrust)\n{')
+end = src.index('\n}\n', start) + 3
+BASE = src[start:end]
+
+def r(*pairs):
+    t = BASE
+    for o, n in pairs:
+        assert o in t, o
+        t = t.replace(o, n, 1)
+    return [(BASE, t)]
+
+T0 = '\t\tfloat turn = Unknown144;\n'
+FORMS = {
+    'turn_top': r(('\tMatrix3D tm = PositionalState', '\tfloat turn;\n\tMatrix3D tm = PositionalState'), (T0, '\t\tturn = Unknown144;\n')),
+    'turn_top_after_tm': r(('\tif (thrust) {\n', '\tfloat turn;\n\tif (thrust) {\n'), (T0, '\t\tturn = Unknown144;\n')),
+    'turn_split': r((T0, '\t\tfloat turn;\n\t\tturn = Unknown144;\n')),
+    'turn_in_block': r((T0, ''), ('\t\tif (Unknown170) {\n', '\t\tif (Unknown170) {\n\t\t\tfloat turn = Unknown144;\n')),
+    'turn_before_call': r(('\t\tUnknown_6F3FA0(tm);\n' + T0, '\t\tfloat turn;\n\t\tUnknown_6F3FA0(tm);\n\t\tturn = Unknown144;\n')),
+    'on_with_turn': r((T0, T0 + '\t\tbool on = false;\n'), ('\t\t\tbool on = false;\n\n', '\n')),
+    'turn_static_cast': r((T0, '\t\tfloat turn = (float)Unknown144;\n')),
+    'turn_double_float': r((T0, '\t\tdouble turn = Unknown144;\n'), ('if (turn < -0.15707964f)', 'if ((float)turn < -0.15707964f)'), ('if (turn > 0.15707964f)', 'if ((float)turn > 0.15707964f)')),
+}

@@ -1,0 +1,42 @@
+HYPOTHESIS = 'on m6 (res 4): the client does not thread the not-found paths past if (acceleration) (reloads [acc] at the join): declaration order, two-statement value, != NULL, the acc block in its own braces, the found test written t != 0'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+
+DECL = ('\tint count = 0;\n\tfloat turn_rate_value = 0.0f;\n\tfloat *turn_rate = 0;\n\tfloat tilt_rate_value = 0.0f;\n\tfloat *tilt_rate = 0;\n'
+        '\tfloat speed_value = 0.0f;\n\tfloat *speed = 0;\n\tfloat acceleration_value = 0.0f;\n\tfloat *acceleration = 0;\n')
+FIND = '\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);\n'
+ACCB = ('\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+        '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n')
+
+
+def d(new):
+    assert new.count('\n') == DECL.count('\n')
+    return [M6, (DECL, new)]
+
+
+def a(new):
+    assert new.count('\n') == ACCB.count('\n'), new
+    return [M6, (FIND + ACCB, FIND + new)]
+
+
+L = DECL.split('\n')[:-1]
+FORMS = {
+    'acc_first': d('\n'.join([L[0], L[7], L[8]] + L[1:7]) + '\n'),
+    'acc_ptrs_last': d('\n'.join([L[0], L[1], L[3], L[5], L[7], L[2], L[4], L[6], L[8]]) + '\n'),
+    'ptrs_first': d('\n'.join([L[0], L[2], L[4], L[6], L[8], L[1], L[3], L[5], L[7]]) + '\n'),
+    'count_last': d('\n'.join(L[1:] + [L[0]]) + '\n'),
+    'acc_null_decl': d(DECL.replace('float *acceleration = 0;', 'float *acceleration = NULL;')),
+    'two_stmt': a('\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value; acceleration_value *= 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                  '\t\t\tif (acceleration) {\n\t\t\t\tcount++;\n\t\t\t}\n'),
+    'ne_null': a(ACCB.replace('if (acceleration) {', 'if (acceleration != NULL) {')),
+    't_ne': a(ACCB.replace('if (t) {', 'if (t != NULL) {')),
+    'braced': a('\t\t\tif (t) {\n\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n\t\t\t}\n'
+                '\t\t\t{ if (acceleration) {\n\t\t\t\tcount++;\n\t\t\t} }\n'),
+    'count_eq': a(ACCB.replace('count++;', 'count = count + 1;')),
+    'pre_inc': a(ACCB.replace('count++;', '++count;')),
+}

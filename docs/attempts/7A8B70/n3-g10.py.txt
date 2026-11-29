@@ -1,0 +1,30 @@
+HYPOTHESIS = 'emp1_7 (a dead Updates.empty() before the insert, 77 -> 33, frame 0x60) shows the temporary dtor goes out with a little more spend before it, but empty() itself went out of line: put pure dead reads inside the insert full expression (comma), before the temporary dtor; re-sweep the end sums with emp1'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+INS_HEAD = '\t\t} if (render->Needs_Update()) {'
+INS_OLD = INS_HEAD + '\n\t\t\tUpdates.insert(Updates.end(), render);'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+
+def form(pre, call, end_n):
+    return [(INS_OLD, INS_HEAD + pre + '\n\t\t\t' + call + ';'),
+            (END_OLD, '\tUnknown_7A9500();' + S * end_n + '\n}')]
+
+
+CALL = 'Updates.insert(Updates.end(), render)'
+FORMS = {}
+for k in (1, 2, 3, 4):
+    FORMS['csum%d' % k] = form('', CALL + ', (void)(SectorNum + 1)' * k, 7)
+for k in (1, 2, 3):
+    FORMS['cpeek%d' % k] = form('', CALL + ', render.Peek()' * k, 7)
+    FORMS['cend%d' % k] = form('', CALL + ', Updates.end()' * k, 7)
+for k in (1, 2):
+    FORMS['csz%d' % k] = form('', CALL + ', Updates.size()' * k, 7)
+    FORMS['cemp%d' % k] = form('', CALL + ', Updates.empty()' * k, 7)
+for n in (0, 3, 5, 6, 8, 9):
+    FORMS['emp1_%d' % n] = form(' Updates.empty();', CALL, n)
+FORMS['csum1_0'] = form('', CALL + ', (void)(SectorNum + 1)', 0)
+FORMS['csum2_5'] = form('', CALL + ', (void)(SectorNum + 1)' * 2, 5)

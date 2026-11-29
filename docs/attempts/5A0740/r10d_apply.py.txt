@@ -1,0 +1,57 @@
+"""0x5A0740: the inventory-gadget branch returns !Is_Busy() itself (VC6 merges the two tails, the client's registers), with or
+without the ShipID local. Script: writes app/client/ui_inv.cpp (ID=1 in argv[1] adds the local). trybatch: FORMS."""
+import io, sys
+
+PATH = 'app/client/ui_inv.cpp'
+T3 = '\t\t\t'
+OLD = (T3 + 'SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();\n'
+       + T3 + 'if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {\n'
+       + T3 + '\tif (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);\n'
+       + T3 + '\tUnknown_5A0D00(from_slot, inv_gadget);\n'
+       + T3 + '} else {\n'
+       + T3 + '\tif (!target->Unknown_1C() && !target->Unknown_18()) return(handled);\n'
+       + T3 + '\tUnknown_5A0EB0(from_slot, SlotDrag->Unknown1C);\n'
+       + T3 + '}\n'
+       + T3 + 'return(!Is_Busy());\n')
+NEW = (T3 + 'SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();\n'
+       + T3 + 'if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {\n'
+       + T3 + '\tif (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);\n'
+       + T3 + '\tUnknown_5A0D00(from_slot, inv_gadget);\n'
+       + T3 + '\treturn(!Is_Busy());\n'
+       + T3 + '}\n'
+       + T3 + 'if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);\n'
+       + T3 + 'Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);\n'
+       + T3 + 'return(!Is_Busy());\n')
+P = '\t\t\tsclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, from_slot));'
+PID = '\t\t\tunsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));'
+MK0 = '// NOT EXACT: register-only, the client\'s 1154 bytes and blocks since 0x5A02E0 is out of line'
+MK = ('// the drop: a shortcut gadget uses the item, a cargo / vault view transfers it, a vendor buys / sells it, the drag onto a '
+      'gadget makes a shortcut or moves it (0x5A0D00 / 0x5A0EB0); the inventory-gadget branch returns !Is_Busy() itself '
+      '(VC6 merges the two tails as the client\'s registers show) and the use packet takes the ship\'s ID through a game_id local as '
+      'the slot event Unknown_98 0x59FE30 above does (l.488); R10d, attempts.py show 0x5A0740')
+
+
+def build(src, with_id):
+    n0 = src.count('\n')
+    assert src.count(OLD) == 1 and src.count(P) == 1
+    src = src.replace(OLD, NEW)
+    if with_id:
+        src = src.replace(P, PID)
+    i = src.index(MK0)
+    j = src.index('\n', i)
+    src = src[:i] + MK + src[j:]
+    assert src.count('\n') == n0
+    return src
+
+
+if __name__ == '__main__':
+    s = io.open(PATH, encoding='utf-8', newline='').read()
+    io.open(PATH, 'w', encoding='utf-8', newline='').write(build(s, len(sys.argv) > 1 and sys.argv[1] == 'ID=1'))
+    print('written', PATH)
+else:
+    FILE = PATH
+    SYMBOL = 'UIInvClass::Unknown_5A0740'
+    ADDRESS = 0x5A0740
+    HYPOTHESIS = '0x5A0740 R10d final: the gadget branch\'s own return (c\'s dup_ret), with / without the ShipID local'
+    _s = io.open(PATH, encoding='utf-8', newline='').read()
+    FORMS = {'final': [(_s, build(_s, False))], 'final_id': [(_s, build(_s, True))]}

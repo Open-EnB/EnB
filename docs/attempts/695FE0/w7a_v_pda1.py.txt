@@ -1,0 +1,16 @@
+HYPOTHESIS = "0x695FE0: the client's eax for the on block's vtable load (edx for the off block) and its early-out landing on the off block's epilogue: the early return written apart, the branch order / form of the two calls"
+FILE = 'app/client/pdaint.cpp'
+SYMBOL = 'PDAInterface::Unknown_695FE0'
+ADDRESS = 0x695FE0
+
+H = 'void PDAInterface::Unknown_695FE0(bool on)\n{\n'
+FORMS = {
+    'early_on_ret': H + '\tif (UnknownBC == on) {\n\t\treturn;\n\t}\n\tUnknownBC = on;\n\tif (on) {\n\t\tActivate();\n\t\treturn;\n\t}\n\tUnknown_695F40();\n\tUnknown_5C();\n}\n',
+    'early_ifelse': H + '\tif (UnknownBC == on) {\n\t\treturn;\n\t}\n\tUnknownBC = on;\n\tif (on) {\n\t\tActivate();\n\t} else {\n\t\tUnknown_695F40();\n\t\tUnknown_5C();\n\t}\n}\n',
+    'early_notelse': H + '\tif (UnknownBC == on) {\n\t\treturn;\n\t}\n\tUnknownBC = on;\n\tif (!on) {\n\t\tUnknown_695F40();\n\t\tUnknown_5C();\n\t} else {\n\t\tActivate();\n\t}\n}\n',
+    'early_notret': H + '\tif (UnknownBC == on) {\n\t\treturn;\n\t}\n\tUnknownBC = on;\n\tif (!on) {\n\t\tUnknown_695F40();\n\t\tUnknown_5C();\n\t\treturn;\n\t}\n\tActivate();\n}\n',
+    'nested_ifelse_on': H + '\tif (UnknownBC != on) {\n\t\tUnknownBC = on;\n\t\tif (on) {\n\t\t\tActivate();\n\t\t\treturn;\n\t\t}\n\t\tUnknown_695F40();\n\t\tUnknown_5C();\n\t}\n}\n',
+    'self_on': H + '\tif (UnknownBC != on) {\n\t\tUnknownBC = on;\n\t\tPDAInterface *self = this;\n\t\tif (!on) {\n\t\t\tself->Unknown_695F40();\n\t\t\tself->Unknown_5C();\n\t\t\treturn;\n\t\t}\n\t\tself->Activate();\n\t}\n}\n',
+    'ternary_like': H + '\tif (UnknownBC != on) {\n\t\tUnknownBC = on;\n\t\tif (on) {\n\t\t\tActivate();\n\t\t} else {\n\t\t\tUnknown_695F40();\n\t\t\tUnknown_5C();\n\t\t}\n\t}\n}\n',
+    'store_after_test': H + '\tif (UnknownBC != on) {\n\t\tbool was = on;\n\t\tUnknownBC = was;\n\t\tif (!was) {\n\t\t\tUnknown_695F40();\n\t\t\tUnknown_5C();\n\t\t\treturn;\n\t\t}\n\t\tActivate();\n\t}\n}\n',
+}

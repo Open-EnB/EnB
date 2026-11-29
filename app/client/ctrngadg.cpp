@@ -115,7 +115,7 @@ bool CtrnGadgetClass::Is_Over(float x, float y)
 
 
 
-// NOT EXACT: shape, 0.69 (explain.py): the release block is laid out after the Ctrl test, the wheel's default gets its own epilogue, 0 for +0x12B4 from ebx (see attempts.csv)
+// The Shift arm's own tail copy keeps its +0x28 store apart from the Ctrl arm's (VC6 merges only the identical code after it, as the client's jmp to 0x50B0A8); the release block's camera pointer as a local gives its eax / edx vtable loads
 // @0x50ABC0
 bool CtrnGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
@@ -183,6 +183,9 @@ bool CtrnGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 			else if (zoom > 10.0f) zoom = 10.0f;
 			((SpaceClientClass *)Client)->CameraManager->Set_Distance(zoom);
 			((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;
+			Unknown_42ED20(0.5f, 0.5f);
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
+			return(true);
 		} else {
 			if (ctrl) {
 			if (Unknown44) {
@@ -206,7 +209,8 @@ bool CtrnGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_5153B0();
 	return(true);
 release:
-	((SpaceClientClass *)Client)->CameraManager->Unknown28 = false;
+	CameraManagerClass *cam = ((SpaceClientClass *)Client)->CameraManager;
+	cam->Unknown28 = false;
 	((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515400();
 	Unknown44 = true;
 	CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);

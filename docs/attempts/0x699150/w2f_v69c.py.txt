@@ -1,0 +1,17 @@
+HYPOTHESIS = 'the E&B (D87) three-argument hashtable constructor: its body and initialisers (the bucket init written out, _M_buckets() / _M_get_key dropped) move the reserve inline cut; ctl is a control (must change code)'
+FILE = 'app/client/sbase_info.cpp'
+SYMBOL = ''
+ADDRESS = 0x699150
+T = 'libs/sgistl/stl_hashtable.h'
+NOOP = ('libs/sgistl/hash_map.h', '#include "stl_hash_map.h"', '#include "stl_hash_map.h"')
+OLD = ('    : _M_hash(__hf),\n      _M_equals(__eql),\n      _M_get_key(_ExtractKey()),\n      _M_buckets(),\n      _M_num_elements(0)\n  {\n    _M_initialize_buckets(__n);\n  }\n')
+def f(new):
+    return [NOOP, (T, OLD, new)]
+FORMS = {
+    'ctl': f(OLD.replace('_M_num_elements(0)', '_M_num_elements(1)').replace('    _M_initialize_buckets(__n);\n', '    _M_initialize_buckets(__n + 1);\n')),
+    'body': f('    : _M_hash(__hf),\n      _M_equals(__eql),\n      _M_get_key(_ExtractKey()),\n      _M_buckets(),\n      _M_num_elements(0)\n  {\n'
+              '    const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node*) 0); _M_num_elements = 0;\n  }\n'),
+    'nobk': f(OLD.replace('      _M_buckets(),\n', '\n')),
+    'nokey': f(OLD.replace('      _M_get_key(_ExtractKey()),\n', '\n')),
+    'noboth': f(OLD.replace('      _M_buckets(),\n', '\n').replace('      _M_get_key(_ExtractKey()),\n', '\n')),
+}
