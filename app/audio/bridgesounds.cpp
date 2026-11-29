@@ -5,16 +5,16 @@
 #include "..\..\wwlib\ini.h"
 
 // @0x436A60
-// NOT EXACT: register-only (explain.py: same length, 0.74): the client holds the 0 of m_channel in ecx and loads 0.5 into eax before it; here eax holds both in turn
+// the members set in declaration order, m_channel (0x40) last: the client's 0 then sits in ecx beside eax's 0.5
 BridgeSoundManagerClass::BridgeSoundManagerClass() :
 	AmbientSoundManagerClass(3)
 {
-	m_channel = 0;
 	m_fade_out = 500;
 	m_min_delay = 10.0f;
 	m_max_delay = 20.0f;
 	m_min_pan = 0.5f;
 	m_max_pan = 0.5f;
+	m_channel = 0;
 	Load_INI();
 }
 

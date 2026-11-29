@@ -116,7 +116,7 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 
 
 
-// NOT EXACT: tail merge and register (the client keeps the first Set_Color's first stores and jumps to the third; this in esi, ours edi)
+// NOT EXACT: register (masked 5: the else branch's lea &text / &color in edx / eax, the client's ecx / edx); one colour per branch keeps the client's partial Set_Color merge, text.empty() its sete / and eax, 0xff
 // @0x7B54E0
 void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 {
@@ -124,10 +124,10 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 	FAIL_IF(!co) return;
 
 	std::string text;
-	Vector3 color;
 	if (!GuildLabel) {
 		co->Unknown_6FFFF0(text);
 		GuildLabel = Create_NEW(new FontSys("RADAR_NAME", 0, text.c_str()));
+		Vector3 color;
 		if (co->Unknown_700670(color)) {
 			GuildLabel->Set_Color(color);
 		}
@@ -137,13 +137,13 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 		}
 		co->Unknown_6FFFF0(text);
 		GuildLabel->Change_Text(text.c_str(), 0);
+		Vector3 color;
 		if (co->Unknown_700670(color)) {
 			GuildLabel->Set_Color(color);
 		}
 	}
-	GuildLabel->Set_Hidden(text.length() == 0);
-done:
-	;
+	GuildLabel->Set_Hidden(text.empty());
+done:;
 }
 
 // @0x7B57D0
