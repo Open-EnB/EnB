@@ -72,6 +72,7 @@ static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
 	style->Unknown4C4 = style->Unknown2D0.Unknown_6D8DC0(&style->Font, buffer, 0);
 }
 static inline void Add_Dots(StringClass &text) { text += "..."; } static inline void Append_Dots(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 2: Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E); the dead read is the layer's budget (D272)
+static inline void Copy_Text(StringClass &text, const StringClass &from) { text = from; }  // NAME 2: what it does; an inline layer, the client calls the copy's Get_Length out of line (0x6CC2AC)
 static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }  // NAME 2: Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here
 // NOT EXACT: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, inline layers, budget, Append_Dots (RANDLETTER / STAY), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
 void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
@@ -672,14 +673,14 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 				}
 				if (style->Unknown405) {
 					// the text saved in Unknown2F0 back
-					style->Info.Text = style->Unknown2F0;
+					Copy_Text(style->Info.Text, style->Unknown2F0);
 					StringClass text(style->Info.Text); text.Peek_Buffer();
 					Append_Dots(text, style->Unknown406);
 
 
 					char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);
 					rect[1] = style->Unknown2C4 = style->Font->String_Pixel_Width(buffer);
-					rect[3] = style->Unknown2C8 = style->Font->Get_Height();
+					style->Unknown420[3] = style->Unknown2C8 = style->Font->Get_Height();
 				}
 			} else {
 				rotation = -1.0f;
@@ -755,4 +756,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	direct +0x48C store into the fmul's latency but not above the Intensity load (effect may alias style), the client's
 **	0x6CBA40-0x6CBA5A; with Y through operator[] (an alias store) they cannot cross it. GLOW's Z goes through a float
 **	reference to the operator[] element (STAY's 274[11] + delta order, 0x6CC0FC).
+**	STAY's Info.Text = Unknown2F0 goes through a one-line Copy_Text layer and its Unknown2C8 store through style, not
+**	rect (31 -> 29: the destructor's lea above the 2C8 store, 0x6CC3EC; alone the rect change costs the copy's
+**	out-of-line Get_Length, 0x6CC2AC, which the layer keeps).
 */

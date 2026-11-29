@@ -1,0 +1,318 @@
+# ===== .work/D3/b1.py (run 2026-11-28, D3) =====
+HYPOTHESIS = ('D3 batch 1 (round 3, Opus high): the scheduling residues read as dependence edges. The client hoists '
+              'loads above stores (STAY 440 above the 2F8 store, STRETCH Font above the 448 store, SHAKE Intensity '
+              'above the 254 / 404 stores) and keeps stores below FPU code (GLOW 258, REVERT 458): forms that drop '
+              'an alias store (direct member stores) or add one, SHAKE statement orders, the DOWN wipes via style, '
+              'an inline layer for the Unknown254[k] = 2 marks. Base: tree (43); lines kept')
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Unknown_6CA0C0'
+ADDRESS = 0x6CA0C0
+
+import os
+_SRC = open(os.path.join(r'C:\EnBDevelopment\EnB\.work\wt\D3', FILE), newline='').read()
+
+T = '\t'
+T2 = T * 2
+T3 = T * 3
+T4 = T * 4
+
+# STAY else
+ROT = T4 + 'rotation = -1.0f;\n'
+STAY_ROT = [(ROT + T4 + 'style->Unknown270 -= limit;\n', T4 + 'style->Unknown2F4[1] = -1.0f;\n' + T4 + 'style->Unknown270 -= limit;\n')]
+STAY_STAGE = [(ROT + T4 + 'style->Unknown270 -= limit;\n' + T4 + 'style->Unknown274[0] -= limit;\n' + T4 + 'style->Unknown440++;\n',
+               T4 + 'int stage = style->Unknown440; rotation = -1.0f;\n' + T4 + 'style->Unknown270 -= limit;\n'
+               + T4 + 'style->Unknown274[0] -= limit;\n' + T4 + 'style->Unknown440 = stage + 1;\n')]
+
+# STRETCH
+XS = T2 + 'int &xs = style->Unknown448; xs = (int)spacing;\n' + T2 + 'style->Font->Set_XSpacing(style->Unknown448);\n'
+STRETCH_PEEK = [(XS, T2 + 'Font32Bit *font = style->Font.Peek(); int &xs = style->Unknown448; xs = (int)spacing;\n'
+                 + T2 + 'font->Set_XSpacing(style->Unknown448);\n')]
+STRETCH_FREF = [(XS, T2 + 'RefCountPtr<Font32Bit> &font = style->Font; int &xs = style->Unknown448; xs = (int)spacing;\n'
+                 + T2 + 'font->Set_XSpacing(style->Unknown448);\n')]
+
+# GLOW
+GZ = T2 + 'style->Unknown4A4.Color.Z = (float)(max('
+GLOW_ZREF = [(GZ, T2 + 'float &z = style->Unknown4A4.Color.Z; z = (float)(max(')]
+G254 = T2 + 'style->Unknown254[1] = 2;\n' + T2 + 'break;\n' + T + '}\n\n' + T + 'case FONT_EFFECT_DROP: {'
+GLOW_MREF = [(G254, T2 + 'int &mark = style->Unknown254[1]; mark = 2;\n' + T2 + 'break;\n' + T + '}\n\n' + T + 'case FONT_EFFECT_DROP: {')]
+
+# SHAKE
+S0 = T2 + 'style->Unknown488[0] = effect->Intensity * 0.5f - dx;\n'
+S2 = T2 + 'style->Unknown254[0] = 2;\n'
+SC = T2 + 'Set_Complete(style, true);\n'
+S1 = T2 + 'style->Unknown488[1] = effect->Intensity * 0.5f - dy;\n'
+SH = S0 + S2 + SC + S1
+SHAKE_A = [(SH, S0 + S1 + S2 + SC)]
+SHAKE_B = [(SH, S2 + SC + S0 + S1)]
+SHAKE_C = [(SH, S0 + S2 + S1 + SC)]
+SHAKE_D = [(SH, S2 + S0 + SC + S1)]
+
+# DOWN wipes via style
+WIN = T4 + 'rect[3] = amount;\n' + T4 + 'if (amount == style->Unknown2C8) Set_Complete(style, true);\n'
+WIN_S = [(WIN, WIN.replace('rect[3] = amount;', 'style->Unknown420[3] = amount;'))]
+WOUT = T4 + 'rect[2] = amount;\n' + T4 + 'style->Unknown420[3] = style->Unknown2C8;\n'
+WOUT_S = [(WOUT, WOUT.replace('rect[2] = amount;', 'style->Unknown420[2] = amount;'))]
+
+# Unknown254[k] = 2 through an inline layer (as Set_Complete)
+HEAD = 'static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }'
+FN = 'void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)\n'
+_k = _SRC.index(FN)
+_body = _SRC[_k:]
+_new = _body
+for _i in range(6):
+    _new = _new.replace('style->Unknown254[%d] = 2;' % _i, 'Set_Changed(style, %d);' % _i)
+LAYER = [(HEAD, 'static inline void Set_Changed(FontSys *style, int k) { style->Unknown254[k] = 2; } ' + HEAD), (_body, _new)]
+
+FORMS = {
+    'stay_rot': STAY_ROT,
+    'stay_stage': STAY_STAGE,
+    'stretch_peek': STRETCH_PEEK,
+    'stretch_fref': STRETCH_FREF,
+    'glow_zref': GLOW_ZREF,
+    'glow_mref': GLOW_MREF,
+    'glow_zm': GLOW_ZREF + GLOW_MREF,
+    'shake_a': SHAKE_A,
+    'shake_b': SHAKE_B,
+    'shake_c': SHAKE_C,
+    'shake_d': SHAKE_D,
+    'win_s': WIN_S,
+    'wout_s': WOUT_S,
+    'wboth_s': WIN_S + WOUT_S,
+    'layer254': LAYER,
+}
+
+# ===== .work/D3/b5.py (run 2026-11-28, D3) =====
+HYPOTHESIS = ('D3 batch 5, on opz_cz (GLOW and CYCLE Z through Vector3::operator[]: 41): SCROLL LEFT r63 (the x87 sum '
+              'order follows definition order: the width / box_width declarations moved), and the operator[] alias '
+              'store lever on REVERT (47C[0] pins the 458 store after it, 0x6CBC23) and SHAKE (.Y / .X)')
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Unknown_6CA0C0'
+ADDRESS = 0x6CA0C0
+
+T = '\t'
+T2 = T * 2
+T3 = T * 3
+T5 = T * 5
+GZ = T2 + 'style->Unknown4A4.Color.Z = (float)(max('
+OPZ = [(GZ, T2 + 'style->Unknown4A4.Color[2] = (float)(max(')]
+CZ0 = T2 + 'style->Unknown4A4.Color.Z = (half.Z * wave + mid.Z) * 0.00392156f;'
+CZ = [(CZ0, T2 + 'style->Unknown4A4.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;')]
+B = OPZ + CZ
+
+WH = T5 + 'float width, height;\n'
+BW = T5 + 'float box_width = (float)box;\n'
+R63A = [(WH, T5 + 'float height, width;\n')]
+R63B = [(WH, T5 + 'float box_width; float width, height;\n'), (BW, T5 + 'box_width = (float)box;\n')]
+R63C = [(WH, T5 + 'float width; float height;\n')]
+R63D = [(WH, T5 + 'float width, height, box_width;\n'), (BW, T5 + 'box_width = (float)box;\n')]
+
+SH0 = T2 + 'style->Unknown488[0] = effect->Intensity * 0.5f - dx;\n'
+SH1 = T2 + 'style->Unknown488[1] = effect->Intensity * 0.5f - dy;\n'
+SHAKE_Y = [(SH1, SH1.replace('Unknown488[1]', 'Unknown488.Y'))]
+SHAKE_X = [(SH0, SH0.replace('Unknown488[0]', 'Unknown488.X'))]
+
+RV = T3 + 'style->Unknown47C.X = style->Unknown470.X;\n' + T3 + 'style->Unknown458 = 0;\n'
+REV_OP = [(RV, T3 + 'style->Unknown47C[0] = style->Unknown470.X;\n' + T3 + 'style->Unknown458 = 0;\n')]
+
+FORMS = {
+    'b': B,
+    'r63a': B + R63A,
+    'r63b': B + R63B,
+    'r63c': B + R63C,
+    'r63d': B + R63D,
+    'shy': B + SHAKE_Y,
+    'shx': B + SHAKE_X,
+    'shxy': B + SHAKE_X + SHAKE_Y,
+    'rev': B + REV_OP,
+    'rev_shy': B + REV_OP + SHAKE_Y,
+}
+
+# ===== .work/D3/b12.py (run 2026-11-28, D3) =====
+HYPOTHESIS = ('D3 batch 12, on the tree (39): STAY r104, the six Unknown254 resets in the client\'s order (0x6CC482.., '
+              'ours 25C 260 first): stores through a pointer local (alias stores keep their order), an inline reset '
+              'layer, the 440 load above the rotation store (0x6CC40B) with the increment written first')
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Unknown_6CA0C0'
+ADDRESS = 0x6CA0C0
+T = '\t'
+T3 = T * 3
+R = ''.join(T3 + 'style->Unknown254[%d] = 0;\n' % k for k in range(6))
+PTR = [(R, T3 + 'int *changed = style->Unknown254; changed[0] = 0;\n' + ''.join(T3 + 'changed[%d] = 0;\n' % k for k in range(1, 6)))]
+PTR2 = [(R, T3 + 'int *changed = style->Unknown254; changed[0] = 0;\n' + ''.join(T3 + 'style->Unknown254[%d] = 0;\n' % k for k in range(1, 6)))]
+PTR3 = [(R, ''.join(T3 + 'style->Unknown254[%d] = 0;\n' % k for k in range(0, 5)) + T3 + 'int &last = style->Unknown254[5]; last = 0;\n')]
+HEAD = 'static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }'
+LAY = [(HEAD, 'static inline void Clear_Changes(FontSys *style) { style->Unknown254[0] = 0; style->Unknown254[1] = 0; style->Unknown254[2] = 0; style->Unknown254[3] = 0; style->Unknown254[4] = 0; style->Unknown254[5] = 0; } ' + HEAD),
+       (R, T3 + 'Clear_Changes(style);\n' + T3 + '\n' * 1 + (T3 + '\n') * 0 + '\n\n\n\n')]
+REV = [(R, ''.join(T3 + 'style->Unknown254[%d] = 0;\n' % k for k in (5, 4, 3, 2, 1, 0)))]
+FORMS = {
+    'ptr': PTR,
+    'ptr_first': PTR2,
+    'ref_last': PTR3,
+    'layer': LAY,
+    'rev': REV,
+}
+
+# ===== .work/D3/b15.py (run 2026-11-28, D3) =====
+exec(open(r'C:\EnBDevelopment\EnB\.work\wt\D3\.work\D3\b12.py').read())
+HYPOTHESIS = ('D3 batch 15, on the tree (39): the LETTER cluster follows the count of live ranges (batch 13: any dropped '
+              'clamp local cancels the pointer local\'s cost; merging two into one does not): STAY\'s 254 resets '
+              'through a pointer with a free web dropped: RANDLETTER source reference, SCROLL scrolled reference, '
+              'style as this')
+import re
+SRC = open(r'C:\EnBDevelopment\EnB\.work\wt\D3\app\client\unknown_6ca0c0.cpp', newline='').read()
+T2 = T * 2
+A0 = SRC.index('\tcase FONT_EFFECT_RANDLETTER: {')
+A1 = SRC.index('\tcase FONT_EFFECT_SCROLL: {')
+seg = SRC[A0:A1]
+seg2 = seg.replace(T2 + 'const StringClass &source = style->Info.Text;\n', T2 + '\n').replace('source', 'style->Info.Text')
+NOSRC = [(seg, seg2)]
+B0 = SRC.index('\tcase FONT_EFFECT_SCROLL: {')
+B1 = SRC.index('\tcase FONT_EFFECT_MOVE: {')
+sg = SRC[B0:B1]
+sg2 = re.sub(r'\bscrolled\b', 'style->Unknown458', sg.replace('float &scrolled = style->Unknown458;', ''))
+NOSCR = [(sg, sg2)]
+F0 = SRC.index('void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)\n{\n')
+F1 = SRC.index('/*\n**\tReconstruction notes')
+fn = SRC[F0:F1]
+fn2 = fn.replace('\tFontSys *style = this;\n', '\t\n')
+fn2 = re.sub(r'\bstyle->', 'this->', fn2)
+fn2 = re.sub(r'\bstyle\b', 'this', fn2)
+NOSTYLE = [(fn, fn2)]
+FORMS = {
+    'nosrc': NOSRC,
+    'p_nosrc': PTR + NOSRC,
+    'noscr': NOSCR,
+    'p_noscr': PTR + NOSCR,
+    'nostyle': NOSTYLE,
+}
+# PTR applied after NOSTYLE needs 'this'
+FORMS['p_nostyle'] = [(fn, fn2.replace(R.replace('style->', 'this->'), PTR[0][1].replace('style->', 'this->')))]
+
+# ===== .work/D3/b16.py (run 2026-11-28, D3) =====
+exec(open(r'C:\EnBDevelopment\EnB\.work\wt\D3\.work\D3\b15.py').read())
+HYPOTHESIS = ('D3 batch 16, on the tree (39): batch 15 p_noscr (254 resets through a pointer, SCROLL scrolled reference '
+              'dropped: no LETTER cluster, r104 2) costs the STAY operator= budget cluster (r97 22: Get_Length inlined '
+              'where the client calls it): STAY dead read count 0 / 2 / 3 and Append_Dots\' read')
+ST = 'style->Info.Text = style->Unknown2F0; style->Info.Text.Peek_Buffer();'
+PS = lambda k: [(ST, 'style->Info.Text = style->Unknown2F0;' + ' style->Info.Text.Peek_Buffer();' * k)]
+CP = 'StringClass text(style->Info.Text); text.Peek_Buffer();'
+FORMS = {
+    'pns_ps0': PTR + NOSCR + PS(0),
+    'pns_ps2': PTR + NOSCR + PS(2),
+    'pns_ps3': PTR + NOSCR + PS(3),
+    'pns_cp0': PTR + NOSCR + [(CP, 'StringClass text(style->Info.Text);')],
+    'pns_cp2': PTR + NOSCR + [(CP, CP + ' text.Peek_Buffer();')],
+    'pns_ps0_cp2': PTR + NOSCR + PS(0) + [(CP, CP + ' text.Peek_Buffer();')],
+    'pnsrc_ps0': PTR + NOSRC + PS(0),
+}
+
+# ===== .work/D3/b18.py (run 2026-11-28, D3) =====
+HYPOTHESIS = ('D3 batch 18, on the tree (36): the DOWN wipes with the client\'s structure (wipe-in store via style, '
+              'wipe-out amount == 2C8; batch 8: all registers, amount esi for the client\'s edi) retried after the '
+              'web-count change, with one live range added or dropped (source reference, a glow Z reference, high)')
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Unknown_6CA0C0'
+ADDRESS = 0x6CA0C0
+T = '\t'
+T2 = T * 2
+T3 = T * 3
+T4 = T * 4
+WIN = T4 + 'rect[3] = amount;\n' + T4 + 'if (amount == style->Unknown2C8) Set_Complete(style, true);\n'
+WIN_S = [(WIN, WIN.replace('rect[3] = amount;', 'style->Unknown420[3] = amount;'))]
+WO0 = T4 + 'if (style->Unknown420[2] == style->Unknown2C8) Set_Complete(style, true);\n'
+WO = [(WO0, T4 + 'if (amount == style->Unknown2C8) Set_Complete(style, true);\n')]
+WS = WIN_S + WO
+SRC = open(r'C:\EnBDevelopment\EnB\.work\wt\D3\app\client\unknown_6ca0c0.cpp', newline='').read()
+A0 = SRC.index('\tcase FONT_EFFECT_RANDLETTER: {')
+A1 = SRC.index('\tcase FONT_EFFECT_SCROLL: {')
+seg = SRC[A0:A1]
+seg2 = seg.replace(T2 + 'const StringClass &source = style->Info.Text;\n', T2 + '\n').replace('source', 'style->Info.Text')
+NOSRC = [(seg, seg2)]
+GZ = T2 + 'style->Unknown4A4.Color[2] = (float)(max('
+ZREF = [(GZ, T2 + 'float &z = style->Unknown4A4.Color[2]; z = (float)(max(')]
+SH = (T3 + 'float high = effect->Intensity;\n' + T3 + 'if (high < spacing) spacing = high;\n'
+      + T2 + '} else {\n' + T3 + 'spacing = effect->Initial - rate * (float)style->Unknown274[10];\n')
+NO_HIGH = [(SH, T3 + '\n' + T3 + 'if (effect->Intensity < spacing) spacing = effect->Intensity;\n'
+            + T2 + '} else {\n' + T3 + 'spacing = effect->Initial - rate * (float)style->Unknown274[10];\n')]
+FORMS = {
+    'ws': WS,
+    'win': WIN_S,
+    'wo': WO,
+    'ws_nosrc': WS + NOSRC,
+    'ws_zref': WS + ZREF,
+    'ws_nohigh': WS + NO_HIGH,
+    'zref': ZREF,
+}
+
+# ===== .work/D3/b19.py (run 2026-11-28, D3) =====
+HYPOTHESIS = ('D3 batch 19, on the tree (36) + GLOW Z through a float reference (batch 18 zref: 35): MOVE through '
+              'Get_Position\'s returned temporary (r65, fld [eax] at 0x6CB00B) as a const reference; STAY\'s rect[3] / '
+              '2C8 store order against the destructor\'s lea (r103, 0x6CC3EC); STRETCH Font / 448 (r82)')
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Unknown_6CA0C0'
+ADDRESS = 0x6CA0C0
+T = '\t'
+T2 = T * 2
+T3 = T * 3
+T5 = T * 5
+GZ = T2 + 'style->Unknown4A4.Color[2] = (float)(max('
+ZREF = [(GZ, T2 + 'float &z = style->Unknown4A4.Color[2]; z = (float)(max(')]
+P = T3 + 'Vector3 pos = style->Get_Position();\n'
+M_CREF = [(P, T3 + 'const Vector3 &pos = style->Get_Position();\n')]
+H = T5 + 'rect[3] = style->Unknown2C8 = style->Font->Get_Height();\n'
+H1 = [(H, T5 + 'style->Unknown420[3] = style->Unknown2C8 = style->Font->Get_Height();\n')]
+H2 = [(H, T5 + 'style->Unknown2C8 = style->Font->Get_Height(); rect[3] = style->Unknown2C8;\n')]
+H3 = [(H, T5 + 'int height = style->Font->Get_Height(); rect[3] = style->Unknown2C8 = height;\n')]
+XS = T2 + 'int &xs = style->Unknown448; xs = (int)spacing;\n' + T2 + 'style->Font->Set_XSpacing(style->Unknown448);\n'
+S_ASG = [(XS, T2 + '\n' + T2 + 'style->Font->Set_XSpacing(style->Unknown448 = (int)spacing);\n')]
+FORMS = {
+    'z': ZREF,
+    'z_mcref': ZREF + M_CREF,
+    'z_h1': ZREF + H1,
+    'z_h2': ZREF + H2,
+    'z_h3': ZREF + H3,
+    'z_sasg': ZREF + S_ASG,
+    'z_mcref_h1': ZREF + M_CREF + H1,
+}
+
+# ===== .work/D3/b22.py (run 2026-11-28, D3) =====
+exec(open(r'C:\EnBDevelopment\EnB\.work\wt\D3\.work\D3\b19.py').read())
+HYPOTHESIS = ('D3 batch 22, on the tree (36) + zref (35): SHAKE with Y stored directly (.Y, the tree since batch 5) '
+              'and the marks after it: the 254 / 404 stores may move up across the direct 48C store into the fmul '
+              'latency but not above the Intensity load, the client\'s order (0x6CBA40-0x6CBA5A); batch 1 tried the '
+              'orders with Y through operator[] (an alias store they cannot cross)')
+S0 = T2 + 'style->Unknown488[0] = effect->Intensity * 0.5f - dx;\n'
+S2 = T2 + 'style->Unknown254[0] = 2;\n'
+SC = T2 + 'Set_Complete(style, true);\n'
+S1 = T2 + 'style->Unknown488.Y = effect->Intensity * 0.5f - dy;\n'
+SH = S0 + S2 + SC + S1
+X0 = S0.replace('Unknown488[0]', 'Unknown488.X')
+FORMS = {
+    'z_a': ZREF + [(SH, S0 + S1 + S2 + SC)],
+    'z_a2': ZREF + [(SH, S0 + S1 + SC + S2)],
+    'z_c': ZREF + [(SH, S0 + S2 + S1 + SC)],
+    'z_ax': ZREF + [(SH, X0 + S1 + S2 + SC)],
+    'z_b': ZREF + [(SH, S2 + SC + S0 + S1)],
+}
+
+# ===== .work/D3/b26.py (run 2026-11-28, D3) =====
+exec(open(r'C:\EnBDevelopment\EnB\.work\wt\D3\.work\D3\b25.py').read())
+HYPOTHESIS = ('D3 batch 26, on the tree (31): STAY\'s Info.Text = Unknown2F0 behind a one-line file-static inline layer '
+              '(levers 2026-11-27: a later site the client cuts goes behind a layer) so its Get_Length stays out of '
+              'line (0x6CC2AC) whatever the budget; then the forms that cost that cluster (SCROLL sum r63, MOVE r65, '
+              'STAY rect r103, STAY rotation r104)')
+HEAD = 'static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }'
+LAYK = [(HEAD, 'static inline void Copy_Text(StringClass &text, const StringClass &from) { text = from; } ' + HEAD),
+        ('style->Info.Text = style->Unknown2F0;\n', 'Copy_Text(style->Info.Text, style->Unknown2F0);\n')]
+T4 = T * 4
+L = [T4 + 'rotation = -1.0f;\n', T4 + 'style->Unknown270 -= limit;\n', T4 + 'style->Unknown274[0] -= limit;\n', T4 + 'style->Unknown440++;\n']
+RD = [(''.join(L), T4 + 'style->Unknown2F4[1] = -1.0f;\n' + L[1] + L[2] + L[3])]
+FORMS = {
+    'k': LAYK,
+    'k_s6': LAYK + S('style->Unknown47C.X + (width + box_width)'),
+    'k_mcref': LAYK + M_CREF,
+    'k_h1': LAYK + H1,
+    'k_rd': LAYK + RD,
+    'k_all': LAYK + S('style->Unknown47C.X + (width + box_width)') + M_CREF + H1 + RD,
+}
+
