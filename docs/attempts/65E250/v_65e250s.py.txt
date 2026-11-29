@@ -1,0 +1,27 @@
+import itertools
+HYPOTHESIS = "0x65E250 frame: order and names have no effect; a subset of the buffers declared in an inner block (scope changes VC6's slot packing)"
+FILE = 'app/client/chatgadg.cpp'
+SYMBOL = 'ChatGadgetClass::Unknown_65E250'
+ADDRESS = 0x65E250
+
+OLD = """	char message[0x100];
+	char text[0x100];
+	char entry[0x20];
+	char section[0x18];
+	sprintf(entry, "MSG_%d", index);
+	Edit->Get_String(0x100, text);
+	Unknown_8B44E0(sclient->Ticket.Character_ID, section);
+	QuickMessages->Put_String(section, entry, text);
+	QuickMessages->Save("chat.ini");
+	sprintf(message, "Quick message %s has been saved in %s.", entry, "chat.ini");
+	sclient->Unknown_74D990(0, message, 0);
+"""
+DECL = {'m': 'char message[0x100];', 't': 'char text[0x100];', 'e': 'char entry[0x20];', 's': 'char section[0x18];'}
+STMTS = OLD.split('\n')[4:]
+FORMS = {}
+for k in range(1, 5):
+    for sub in itertools.combinations('mtes', k):
+        outer = ''.join('\t%s\n' % DECL[c] for c in 'mtes' if c not in sub)
+        inner = ''.join('\t\t%s\n' % DECL[c] for c in 'mtes' if c in sub)
+        body = ''.join('\t' + l + '\n' for l in STMTS if l)
+        FORMS['in_' + ''.join(sub)] = [(OLD, outer + '\t{\n' + inner + body + '\t}\n')]

@@ -1,0 +1,142 @@
+HYPOTHESIS = "0x49AE30 branch class: the loop's failure exits reach the ')' return-0 tail, not the NULL one: a loop that breaks to one final return 0"
+FILE = 'app/shared/boolpars.cpp'
+SYMBOL = 'BoolParserClass::Parse_Params'
+ADDRESS = 0x49AE30
+
+HEAD = """int BoolParserClass::Parse_Params(const char **p, BoolValueStruct **&param_list)
+{
+	param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list == NULL) {
+		return 0;
+	}
+	int count = 0;
+	SKIP_WHITE(p);
+"""
+
+FORMS = {
+    'break_final': HEAD + """	if (**p == ')') {
+		return 0;
+	}
+	while (count < 4) {
+		param_list[count] = Parse_Param(p);
+		if (param_list[count] == NULL) {
+			break;
+		}
+		count++;
+		SKIP_WHITE(p);
+		if (**p != ',') {
+			return count;
+		}
+		(*p)++;
+	}
+	return 0;
+}
+""",
+    'nested_if': HEAD + """	if (**p != ')') {
+		while (count < 4) {
+			param_list[count] = Parse_Param(p);
+			if (param_list[count] == NULL) {
+				break;
+			}
+			count++;
+			SKIP_WHITE(p);
+			if (**p != ',') {
+				return count;
+			}
+			(*p)++;
+		}
+	}
+	return 0;
+}
+""",
+    'for_break': HEAD + """	if (**p == ')') {
+		return 0;
+	}
+	for (;;) {
+		if (count >= 4) {
+			break;
+		}
+		param_list[count] = Parse_Param(p);
+		if (param_list[count] == NULL) {
+			break;
+		}
+		count++;
+		SKIP_WHITE(p);
+		if (**p != ',') {
+			return count;
+		}
+		(*p)++;
+	}
+	return 0;
+}
+""",
+    'nested_for_break': HEAD + """	if (**p != ')') {
+		for (;;) {
+			if (count >= 4) {
+				break;
+			}
+			param_list[count] = Parse_Param(p);
+			if (param_list[count] == NULL) {
+				break;
+			}
+			count++;
+			SKIP_WHITE(p);
+			if (**p != ',') {
+				return count;
+			}
+			(*p)++;
+		}
+	}
+	return 0;
+}
+""",
+    'else_body': """int BoolParserClass::Parse_Params(const char **p, BoolValueStruct **&param_list)
+{
+	param_list = new BoolValueStruct *[4];
+	G_ASSERT((param_list != NULL));
+	if (param_list != NULL) {
+		int count = 0;
+		SKIP_WHITE(p);
+		if (**p == ')') {
+			return 0;
+		}
+		while (true) {
+			if (count >= 4) {
+				return 0;
+			}
+			param_list[count] = Parse_Param(p);
+			if (param_list[count] == NULL) {
+				return 0;
+			}
+			count++;
+			SKIP_WHITE(p);
+			if (**p != ',') {
+				return count;
+			}
+			(*p)++;
+		}
+	}
+	return 0;
+}
+""",
+    'result_var': HEAD + """	int result = 0;
+	if (**p != ')') {
+		while (count < 4) {
+			param_list[count] = Parse_Param(p);
+			if (param_list[count] == NULL) {
+				break;
+			}
+			count++;
+			SKIP_WHITE(p);
+			if (**p != ',') {
+				result = count;
+				break;
+			}
+			(*p)++;
+		}
+	}
+	return result;
+}
+""",
+}
