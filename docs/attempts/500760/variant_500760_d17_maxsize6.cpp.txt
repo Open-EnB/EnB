@@ -1,0 +1,15 @@
+void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::string &identifier)
+{
+	std::string key(identifier);
+	std::transform(key.begin(), key.end(), key.begin(), tolower);
+	std::stringstream stream;
+	stream << id;
+	std::hash_map<std::string, int>::iterator find_result;
+	if ((find_result = Map.find(key)) != Map.end()) {
+		G_ASSERT(identifier == find_result->first); key.max_size(); key.max_size();
+		return;
+	}
+	INI.Put_String(Section.c_str(), stream.str().c_str(), key.c_str()); key.max_size(); key.max_size(); key.max_size();
+	Map[identifier] = id;
+	key.max_size();
+}
