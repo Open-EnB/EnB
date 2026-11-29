@@ -1,0 +1,60 @@
+"""0x6FD310: the changed-field find over co.cpp's Unknown_Find_Inner, the three pools written out, two dead root-NULL finds
+after the Line pool (D272). Run as a script: writes app/client/co.cpp (line count kept). Imported by trybatch: FORMS['final']."""
+import io, sys
+
+PATH = 'app/client/co.cpp'
+AT = 'DeltaArrayClass<ProjectedDecalClass>'
+
+
+def build(src):
+    lines0 = src.count('\n')
+    i = src.index('static inline void Unknown_Damage_Pool(')
+    j = src.index('\n', i)
+    helper = ('template<class C> static inline C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); '
+              'if (t) { if (t->Unknown70 > 1) { return(t); } } return(NULL); }'
+              '\t// NAME 1: neutral (D10): a field under root that changed (+0x70 > 1), else NULL (as auxdata.h\'s Unknown_Find_Set_Field over the NULL-tail '
+              'Unknown_Find_Inner: 0x6FD310\'s damage pools, the client\'s Cast-success test below each pool\'s loop)')
+    src = src[:i] + helper + src[j:]
+
+    old_marker_start = src.index('// 0x6FD310 (the damage decals:')
+    old_marker_end = src.index('\n', old_marker_start)
+    marker = ('// 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: '
+              'the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: '
+              'the two dead finds after the Line pool)')
+    src = src[:old_marker_start] + marker + src[old_marker_end:]
+
+    calls = ('\tUnknown_Damage_Pool(this, "DamageSpot", arrays[0], spot_changed, 15);\n'
+             '\tUnknown_Damage_Pool(this, "DamageLine", arrays[1], line_changed, 10);\n' + '\n' * 20)
+    assert src.count(calls) == 1
+
+    def block(field, k, arr, n, close='\t}\n'):
+        return ('\t{\n\t\tAuxDataName name("%s");\n\t\t%s *t = Unknown_Find_Changed<%s >((DeltaContainer *)AuxData, name);\n' % (field, AT, AT)
+                + '\n\t\tarrays[%d] = t;\n\t\tif (t) {\n\t\t\tfor (int i = 0; i < %d; i++) %s[i] = t->Children[i]->Unknown70 > 1;\n' % (k, n, arr)
+                + '\t\t} else {\n\t\t\tmemset(%s, 0, sizeof(%s));\n\t\t}\n' % (arr, arr) + close)
+    dead = ('\t\tUnknown_Find_Field<%s >(NULL, name); Unknown_Find_Field<%s >(NULL, name);'
+            '\t// two dead finds (root NULL: no code, D272) spend the inline budget: the Cast 0x709A40 out of line at Spot and Line as the client\'s\n\t}\n' % (AT, AT))
+    new = block('DamageSpot', 0, 'spot_changed', 15) + block('DamageLine', 1, 'line_changed', 10, dead)
+    # the dead finds take the Line block's blank line (the mark-test line): keep the count
+    new = new.replace('\n\t\tarrays[1] = t;', '\t\tarrays[1] = t;', 1) if new.count('\n') > calls.count('\n') else new
+    assert new.count('\n') == calls.count('\n'), (new.count('\n'), calls.count('\n'))
+    src = src.replace(calls, new)
+
+    bf = ('\t\t%s *t = Unknown_Find_Field<%s >((DeltaContainer *)AuxData, name);\n\t\tif (t && t->Unknown70 <= 1) t = NULL;\n\t\tarrays[2] = t;\n' % (AT, AT))
+    assert src.count(bf) == 1
+    src = src.replace(bf, '\t\t%s *t = Unknown_Find_Changed<%s >((DeltaContainer *)AuxData, name);\n\n\t\tarrays[2] = t;\n' % (AT, AT))
+    assert src.count('\n') == lines0
+    return src
+
+
+if __name__ == '__main__':
+    s = io.open(PATH, encoding='utf-8', newline='').read()
+    n = build(s)
+    io.open(PATH, 'w', encoding='utf-8', newline='').write(n)
+    print('written', PATH)
+else:
+    FILE = PATH
+    SYMBOL = 'ClientObjectClass::Unknown_6FD310'
+    ADDRESS = 0x6FD310
+    HYPOTHESIS = '0x6FD310 R10d final: the tree form of c\'s I_line_f2 (helper replaced, blank lines for the mark tests)'
+    _s = io.open(PATH, encoding='utf-8', newline='').read()
+    FORMS = {'final': [(_s, build(_s))]}

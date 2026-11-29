@@ -1,0 +1,52 @@
+HYPOTHESIS = ('0x6D60C0 R10d a: from W6d2\'s best (32: site 2\'s copy calls Store_Length out of line, the client inlines it and calls operator=): '
+              'night 2026-11-28 lever 6 (a codeless identity layer around the argument copied to Play: the ctor-then-operator= expansion), '
+              'lever 5 (__forceinline on the file-static layer), an explicit FontSoundStruct temporary; with and without W6d2\'s devices')
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+
+src = open('app/client/fontsys.cpp', encoding='utf-8').read()
+i = src.index('// 0x6D60C0: the delay before the text shows')
+j = src.index('bool FontSys::Unknown_6D60C0()', i)
+OLDC = src[i:j]
+assert OLDC.count('\n') == 3
+S1 = "\t\t\tUnknown_BE67B4->Play(Info.SoundOn);\n\t\t}\n\t\treturn false;\n\t}\n\tif (Unknown440 == 0 && time == 0 && Unknown300) {\n\t\tUnknown_BE67B4->Play(Info.SoundOn);\n\t}\n"
+assert src.count(S1) == 1
+END = "\t\tUnknown274[1]++;\n\t}\n\treturn false;\n}\n"
+assert src.count(END) >= 1
+k = src.index(END, j)
+IE = 'Info.Text.Is_Empty();'
+
+LAYERS = {
+    'plain': 'static inline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(f->Info.SoundOn); }',
+    'id': 'static inline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(Sound_Same(f->Info.SoundOn)); }',
+    'tmp': 'static inline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(FontSoundStruct(f->Info.SoundOn)); }',
+    'force': 'static __forceinline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(f->Info.SoundOn); }',
+    'force_id': 'static __forceinline void Play_Sound_On(FontSys *f) { Unknown_BE67B4->Play(Sound_Same(f->Info.SoundOn)); }',
+}
+SAME = 'static inline const FontSoundStruct &Sound_Same(const FontSoundStruct &s) { return(s); } '
+
+
+def form(layer='plain', a=4, end_reads=IE, g=24, s1arg='Info.SoundOn', s2='Play_Sound_On(this);'):
+    newc = ('// 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts.\n'
+            + SAME + LAYERS[layer] + '\n// NOT EXACT: inline-budget (attempts.csv)\n')
+    sums = ' '.join(['(void)(Unknown440 + %d);' % (n + 1) for n in range(g)])
+    ra = ' '.join([IE] * a)
+    s1 = ("\t\t\tUnknown_BE67B4->Play(" + s1arg + ");\n\t\t}\n\t\t" + ra + " return false;\n\t}\n\tif (Unknown440 == 0 && time == 0 && Unknown300) {\n\t\t"
+          + s2 + "\n\t}\n")
+    end = "\t\tUnknown274[1]++;\n\t}\n\t" + end_reads + " " + sums + " return false;\n}\n"
+    out = src[:i] + newc + src[j:k].replace(S1, s1) + end + src[k + len(END):]
+    return [(src, out)]
+
+
+FORMS = {'g32': form()}
+for layer in ('id', 'tmp', 'force', 'force_id'):
+    FORMS[layer + '_dev'] = form(layer)
+    FORMS[layer + '_nodev'] = form(layer, 0, '', 0)
+    FORMS[layer + '_a2'] = form(layer, 2, IE + ' ' + IE, 0)
+FORMS['s1id_dev'] = form('plain', s1arg='Sound_Same(Info.SoundOn)')
+FORMS['s1id_nodev'] = form('plain', 0, '', 0, s1arg='Sound_Same(Info.SoundOn)')
+FORMS['s2id_direct_nodev'] = form('plain', 0, '', 0, s2='Unknown_BE67B4->Play(Sound_Same(Info.SoundOn));')
+FORMS['s2id_direct_dev'] = form('plain', s2='Unknown_BE67B4->Play(Sound_Same(Info.SoundOn));')
+FORMS['s2tmp_direct_nodev'] = form('plain', 0, '', 0, s2='Unknown_BE67B4->Play(FontSoundStruct(Info.SoundOn));')
+FORMS['both_id_nodev'] = form('id', 0, '', 0, s1arg='Sound_Same(Info.SoundOn)')
