@@ -1856,7 +1856,7 @@ Unknown710030Class *Unknown713D70Class::Unknown_0C()
 }
 
 
-// NOT EXACT: 0x7140E0 order: the translation's stores, the roll's push and the state's vtable load are scheduled differently
+static inline float Negate_Float(float x) { return(-x); }	// NAME 2: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
 bool Unknown713D70Class::Unknown_7140E0(Vector3 *result)
 {
 	if (TractorID) {
@@ -1865,8 +1865,8 @@ bool Unknown713D70Class::Unknown_7140E0(Vector3 *result)
 			PositionalStateClass *state = object->PositionalState;
 			if (state) {
 				Matrix3D look;
-				look.Look_At(Transform.Get_Translation(), state->Unknown_1C(Time), 0.0f);
-				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, -TractorSpeed));
+				PositionalStateClass *const &s = state; look.Look_At(Transform.Get_Translation(), s->Unknown_1C(Time), 0.0f);	// the slot reference: the client's translation stores below the roll push and the Time / vtable loads
+				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed)));
 				return(true);
 			}
 		}
