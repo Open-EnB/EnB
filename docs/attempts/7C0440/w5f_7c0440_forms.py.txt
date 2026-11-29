@@ -1,0 +1,242 @@
+HYPOTHESIS = 'Unknown_7C0440: the client reads Position.Y as [eax+0x3C] and X through add eax,0x38 / mov eax,[eax]: night 2026-11-28 lever 8 (a Vector2 built by its ctor) and lever 3 (definition order)'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+_old = '''		float size = Unknown_7BF630();
+		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
+			LayerClass(Scene.Peek(), Camera.Peek()));'''
+
+
+def F(pre, x, y, post=''):
+    return [(_old, '		float size = Unknown_7BF630();' + pre + '\n		MouseTarget->Set(' + x + ', ' + y +
+             ', size / ViewportSize.X, size / ViewportSize.Y,\n			LayerClass(Scene.Peek(), Camera.Peek()));' + post)]
+
+
+FORMS = {
+    'copy_ctor': F(' Vector2 pos(ViewportGadget->Position);', 'pos.X', 'pos.Y'),
+    'copy_assign': F(' Vector2 pos = ViewportGadget->Position;', 'pos.X', 'pos.Y'),
+    'xy_ctor': F(' Vector2 pos(ViewportGadget->Position.X, ViewportGadget->Position.Y);', 'pos.X', 'pos.Y'),
+    'arr_ctor': F(' Vector2 pos(&ViewportGadget->Position.X);', 'pos.X', 'pos.Y'),
+    'arr_ctor_idx': F(' Vector2 pos(&ViewportGadget->Position[0]);', 'pos[0]', 'pos[1]'),
+    'ptr': F(' Vector2 *pos = &ViewportGadget->Position;', 'pos->X', 'pos->Y'),
+    'ptr_idx': F(' const Vector2 *pos = &ViewportGadget->Position;', '(*pos)[0]', '(*pos)[1]'),
+    'fptr': F(' const float *pos = &ViewportGadget->Position.X;', 'pos[0]', 'pos[1]'),
+    'tmp_copy_x': F('', 'Vector2(ViewportGadget->Position).X', 'ViewportGadget->Position.Y'),
+    'tmp_copy_both': F('', 'Vector2(ViewportGadget->Position).X', 'Vector2(ViewportGadget->Position).Y'),
+    'pre_copy': [( '	if (MouseTarget) {\n		float size = Unknown_7BF630();\n		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y,',
+                   '	if (MouseTarget) {\n		Vector2 pos(ViewportGadget->Position); float size = Unknown_7BF630();\n		MouseTarget->Set(pos.X, pos.Y,')],
+}
+HYPOTHESIS = 'Unknown_7C0440: X read through add eax,0x38 / mov eax,[eax] and Y as [eax+0x3C] is a const Vector2 & parameter of an inline layer (offset 0 read through the reference); night 2026-11-28 lever 8 (Vector2 ctor) / lever 5 (a one-line layer)'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+_decl = 'float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)'
+_old = '''		float size = Unknown_7BF630();
+		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
+			LayerClass(Scene.Peek(), Camera.Peek()));'''
+
+
+def F(helper, call):
+    return [(_decl, _decl.split('	')[0] + ' ' + helper),
+            (_old, '		float size = Unknown_7BF630();\n		' + call)]
+
+
+_L = 'LayerClass(Scene.Peek(), Camera.Peek())'
+FORMS = {
+    'acc_ref': F('static inline const Vector2 &Position_Of(GadgetPipSceneClass *g) { return g->Position; }',
+                 'MouseTarget->Set(Position_Of(ViewportGadget).X, Position_Of(ViewportGadget).Y, size / ViewportSize.X, size / ViewportSize.Y,\n			' + _L + ');'),
+    'set_ref': F('static inline void Set_Target(MouseTargeting *t, const Vector2 &pos, float w, float h, const LayerClass &layer) { t->Set(pos.X, pos.Y, w, h, layer); }',
+                 'Set_Target(MouseTarget, ViewportGadget->Position, size / ViewportSize.X, size / ViewportSize.Y,\n			' + _L + ');'),
+    'set_ref_layer_first': F('static inline void Set_Target(MouseTargeting *t, const LayerClass &layer, const Vector2 &pos, float w, float h) { t->Set(pos.X, pos.Y, w, h, layer); }',
+                 'Set_Target(MouseTarget, ' + _L + ', ViewportGadget->Position, size / ViewportSize.X, size / ViewportSize.Y);'),
+    'set_ref_size': F('static inline void Set_Target(MouseTargeting *t, const Vector2 &pos, const Vector2 &size, const LayerClass &layer) { t->Set(pos.X, pos.Y, size.X, size.Y, layer); }',
+                 'Set_Target(MouseTarget, ViewportGadget->Position, Vector2(size / ViewportSize.X, size / ViewportSize.Y),\n			' + _L + ');'),
+    'xref': F('static inline float X_Of(const Vector2 &v) { return v.X; }',
+                 'MouseTarget->Set(X_Of(ViewportGadget->Position), ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,\n			' + _L + ');'),
+    'refloc_inner': F('',
+                 '{ const Vector2 &pos = ViewportGadget->Position; MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y,\n			' + _L + '); }'),
+}
+HYPOTHESIS = 'Unknown_7C0440: the client re-takes the LayerClass address with lea (not the ctor eax): a named LayerClass local, combined with the Position address forms (night lever 8 / day frame lever: a named local)'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+_decl = 'float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)'
+_old = '''		float size = Unknown_7BF630();
+		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
+			LayerClass(Scene.Peek(), Camera.Peek()));'''
+
+
+def F(pre, x, y, helper='', pre2=''):
+    f = [(_old, pre2 + '		float size = Unknown_7BF630();\n		LayerClass layer(Scene.Peek(), Camera.Peek());' + pre + '\n		MouseTarget->Set(' + x + ', ' + y +
+          ', size / ViewportSize.X, size / ViewportSize.Y, layer);')]
+    if helper:
+        f.append((_decl, _decl.split('	')[0] + ' ' + helper))
+    return f
+
+
+FORMS = {
+    'named': F('', 'ViewportGadget->Position.X', 'ViewportGadget->Position.Y'),
+    'named_idx': F('', 'ViewportGadget->Position[0]', 'ViewportGadget->Position[1]'),
+    'named_ref': F(' const Vector2 &pos = ViewportGadget->Position;', 'pos.X', 'pos.Y'),
+    'named_ptr': F(' const Vector2 *pos = &ViewportGadget->Position;', 'pos->X', 'pos->Y'),
+    'named_copy': F(' Vector2 pos(ViewportGadget->Position);', 'pos.X', 'pos.Y'),
+    'named_acc': F('', 'Position_Of(ViewportGadget).X', 'Position_Of(ViewportGadget).Y',
+                   'static inline const Vector2 &Position_Of(GadgetPipSceneClass *g) { return g->Position; }'),
+    'named_setref': [(_old, '		float size = Unknown_7BF630();\n		LayerClass layer(Scene.Peek(), Camera.Peek());\n		Set_Target(MouseTarget, ViewportGadget->Position, size / ViewportSize.X, size / ViewportSize.Y, layer);'),
+                     (_decl, _decl.split('	')[0] + ' static inline void Set_Target(MouseTargeting *t, const Vector2 &pos, float w, float h, const LayerClass &layer) { t->Set(pos.X, pos.Y, w, h, layer); }')],
+}
+HYPOTHESIS = 'Unknown_7C0440 from named_ref (residue 2): the else block loads the saved fs before the Unknown60 = 0 store: tail forms (one shared return / early return: 0x734130 lever; a store through a reference, night lever list order)'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+_decl = 'float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)'
+_old = '''		float size = Unknown_7BF630();
+		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
+			LayerClass(Scene.Peek(), Camera.Peek()));'''
+_new = '''		float size = Unknown_7BF630();
+		LayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;
+		MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);'''
+_tail = '''	if (Unknown60) {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	} else {
+		Unknown60 = 0;
+	}
+}'''
+
+
+def F(tail, helper=''):
+    f = [(_old, _new), (_tail, tail)]
+    if helper:
+        f.append((_decl, _decl.split('	')[0] + ' ' + helper))
+    return f
+
+
+FORMS = {
+    'base_named_ref': [(_old, _new)],
+    'early_ret': F('''	if (!Unknown60) {
+		Unknown60 = 0;
+		return;
+	}
+	ClientObjectClass *co = Client->Find_Object(Unknown60);
+	if (co) {
+		Vector3 pos = co->Unknown_24();
+		Unknown_7C1770(pos.X, pos.Y);
+	}
+}'''),
+    'early_ret_inv': F('''	if (Unknown60) {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+		return;
+	}
+	Unknown60 = 0;
+}'''),
+    'co_ret': F('''	if (Unknown60) {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (!co) {
+			return;
+		}
+		Vector3 pos = co->Unknown_24();
+		Unknown_7C1770(pos.X, pos.Y);
+	} else {
+		Unknown60 = 0;
+	}
+}'''),
+    'ref_store': F('''	if (Unknown60) {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	} else {
+		unsigned &id = Unknown60; id = 0;
+	}
+}'''),
+    'idlocal': F('''	unsigned id = Unknown60;
+	if (id) {
+		ClientObjectClass *co = Client->Find_Object(id);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	} else {
+		Unknown60 = 0;
+	}
+}'''),
+    'pos_outer': [(_old, '''		float size = Unknown_7BF630();
+		LayerClass layer(Scene.Peek(), Camera.Peek());
+		MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);'''),
+                  ('''	if (MouseTarget) {
+		float size''', '''	const Vector2 &pos = ViewportGadget->Position; if (MouseTarget) {
+		float size'''),
+                  ('''			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);''', '''			Vector3 p = co->Unknown_24();
+			Unknown_7C1770(p.X, p.Y);''')],
+}
+HYPOTHESIS = 'Unknown_7C0440 batch e from named_ref (residue 2): the else block loads the saved fs before the Unknown60 = 0 store: tail forms (one shared return / early return: 0x734130 lever; a store through a reference, night lever list order)'
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+_decl = 'float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)'
+_old = '''		float size = Unknown_7BF630();
+		MouseTarget->Set(ViewportGadget->Position.X, ViewportGadget->Position.Y, size / ViewportSize.X, size / ViewportSize.Y,
+			LayerClass(Scene.Peek(), Camera.Peek()));'''
+_new = '''		float size = Unknown_7BF630();
+		LayerClass layer(Scene.Peek(), Camera.Peek()); const Vector2 &pos = ViewportGadget->Position;
+		MouseTarget->Set(pos.X, pos.Y, size / ViewportSize.X, size / ViewportSize.Y, layer);'''
+_tail = '''	if (Unknown60) {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	} else {
+		Unknown60 = 0;
+	}
+}'''
+
+
+def F(tail, helper=''):
+    f = [(_old, _new), (_tail, tail)]
+    if helper:
+        f.append((_decl, _decl.split('	')[0] + ' ' + helper))
+    return f
+
+
+FORMS = {
+    'inv_if': F('''	if (!Unknown60) {
+		Unknown60 = 0;
+	} else {
+		ClientObjectClass *co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	}
+}'''),
+    'setter': F(_tail.replace('Unknown60 = 0;', 'Clear_Avatar(this);'), 'static inline void Clear_Avatar(StarmapPIPClass *p) { p->Unknown60 = 0; }'),
+    'self': F(_tail.replace('Unknown60 = 0;', 'StarmapPIPClass *self = this; self->Unknown60 = 0;')),
+    'eq0': F(_tail.replace('	if (Unknown60) {', '	if (Unknown60 != 0) {')),
+    'co_null_else': F('''	ClientObjectClass *co = NULL;
+	if (Unknown60) {
+		co = Client->Find_Object(Unknown60);
+		if (co) {
+			Vector3 pos = co->Unknown_24();
+			Unknown_7C1770(pos.X, pos.Y);
+		}
+	} else {
+		Unknown60 = 0;
+	}
+}'''),
+}
