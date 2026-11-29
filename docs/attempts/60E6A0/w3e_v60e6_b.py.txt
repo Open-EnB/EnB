@@ -1,0 +1,27 @@
+HYPOTHESIS = 'W3e b: the clock as a value-returning one-line layer (the client takes the argument slot address, mov eax, esp, before the 0x10BC load: a return slot), after the 0x5EB2F0 identity layer measured worse (17-18)'
+FILE = 'app/client/ui_scan.cpp'
+SYMBOL = 'ScannerInterface::Unknown_60E6A0'
+ADDRESS = 0x60E6A0
+
+OLD = "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(DurationClass((unsigned int)client->Unknown10BC)); }\n"
+ANCHOR = "// @0x60E6A0\nvoid ScannerInterface::Unknown_60E6A0"
+
+
+def layer(text):
+    return (ANCHOR, "// @0x60E6A0\n" + text + " void ScannerInterface::Unknown_60E6A0")
+
+
+L_PTR = "static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass((unsigned int)client->Unknown10BC)); }"
+L_REF = "static inline DurationClass Scan_Clock(const ClientClass &client) { return(DurationClass((unsigned int)client.Unknown10BC)); }"
+L_NAMED = "static inline DurationClass Scan_Clock(ClientClass *client) { DurationClass time((unsigned int)client->Unknown10BC); return(time); }"
+L_U = "static inline DurationClass Scan_Clock(unsigned int clock) { return(DurationClass(clock)); }"
+L_ID = "static inline DurationClass Scan_Time(DurationClass time) { return(time); }"
+
+FORMS = {
+    'ret_ptr': [layer(L_PTR), (OLD, "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client)); }\n")],
+    'ret_ptr_direct': [layer(L_PTR), (OLD, "\t\tInterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock((ClientClass *)Client));\n")],
+    'ret_ref': [layer(L_REF), (OLD, "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(*client)); }\n")],
+    'ret_named': [layer(L_NAMED), (OLD, "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client)); }\n")],
+    'ret_u': [layer(L_U), (OLD, "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client->Unknown10BC)); }\n")],
+    'id_byval': [layer(L_ID), (OLD, "\t\t{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Time(DurationClass((unsigned int)client->Unknown10BC))); }\n")],
+}

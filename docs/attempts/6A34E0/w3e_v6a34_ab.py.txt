@@ -1,0 +1,86 @@
+HYPOTHESIS = 'W3e a: the block-scoped self = this lever (0x6AAD10) on both arrow picks: the client reloads this once (ecx) and reads +0x80 / +0x84 / +0x88 through it in every arm'
+FILE = 'app/client/ship_stats_display.cpp'
+SYMBOL = ''
+ADDRESS = 0x6A34E0
+
+L_OLD = ("\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *tex;\n\t\t\tif (Values[lp] == value) tex = Unknown80.Peek();\n"
+         "\t\t\telse if (Values[lp] < value) tex = Up.Peek();\n\t\t\telse tex = Down.Peek();\n"
+         "\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);\n")
+F_OLD = ("\t\t\tif (ChangeArrows[0]) {\n\t\t\t\tTextureClass *tex;\n\t\t\t\tif (Values[0] == max_hp) tex = Unknown80.Peek();\n"
+         "\t\t\t\telse if (Values[0] < max_hp) tex = Up.Peek();\n\t\t\t\telse tex = Down.Peek();\n"
+         "\t\t\t\tUnknown_495FD0(ChangeArrows[0].Peek(), tex, 0);\n")
+S = "ShipStatsDisplayClass *self = this; "
+
+
+def lp_form(vals, texs, arrow, at_if=False):
+    v = 'self->Values[lp]' if vals else 'Values[lp]'
+    t = 'self->' if texs else ''
+    a = 'self->ChangeArrows[lp]' if arrow else 'ChangeArrows[lp]'
+    head = ("\t\t{ " + S + "if (" + a + ") {\n") if at_if else ("\t\tif (ChangeArrows[lp]) {\n")
+    decl = "\t\t\tTextureClass *tex;\n" if at_if else "\t\t\t" + S + "TextureClass *tex;\n"
+    return (head + decl + "\t\t\tif (" + v + " == value) tex = " + t + "Unknown80.Peek();\n"
+            "\t\t\telse if (" + v + " < value) tex = " + t + "Up.Peek();\n\t\t\telse tex = " + t + "Down.Peek();\n"
+            "\t\t\tUnknown_495FD0(" + a + ".Peek(), tex, 0);\n")
+
+
+def f_form(vals, texs, arrow):
+    v = 'self->Values[0]' if vals else 'Values[0]'
+    t = 'self->' if texs else ''
+    a = 'self->ChangeArrows[0]' if arrow else 'ChangeArrows[0]'
+    return ("\t\t\tif (ChangeArrows[0]) {\n\t\t\t\t" + S + "TextureClass *tex;\n\t\t\t\tif (" + v + " == max_hp) tex = " + t + "Unknown80.Peek();\n"
+            "\t\t\t\telse if (" + v + " < max_hp) tex = " + t + "Up.Peek();\n\t\t\t\telse tex = " + t + "Down.Peek();\n"
+            "\t\t\t\tUnknown_495FD0(" + a + ".Peek(), tex, 0);\n")
+
+
+AT_IF_CLOSE = ("\t\t\tUnknown_495FD0(self->ChangeArrows[lp].Peek(), tex, 0);\n\t\t}\n\t}\n\tUnknownC8 = false;\n",
+               "\t\t\tUnknown_495FD0(self->ChangeArrows[lp].Peek(), tex, 0);\n\t\t} }\n\t}\n\tUnknownC8 = false;\n")
+
+FORMS = {
+    'lp_all': [(L_OLD, lp_form(True, True, True))],
+    'lp_vt': [(L_OLD, lp_form(True, True, False))],
+    'lp_t': [(L_OLD, lp_form(False, True, False))],
+    'lp_v': [(L_OLD, lp_form(True, False, False))],
+    'lp_ifall': [(L_OLD, lp_form(True, True, True, True)), AT_IF_CLOSE],
+    'f_all': [(F_OLD, f_form(True, True, True))],
+    'f_vt': [(F_OLD, f_form(True, True, False))],
+    'both_vt': [(L_OLD, lp_form(True, True, False)), (F_OLD, f_form(True, True, False))],
+    'both_all': [(L_OLD, lp_form(True, True, True)), (F_OLD, f_form(True, True, True))],
+}
+HYPOTHESIS = 'W3e b: T *const & slot references (0x5C66D0) on the arrow and the picked texture, and the value-returning one-line layer (0x60E6A0 tonight) for the pick'
+FILE = 'app/client/ship_stats_display.cpp'
+SYMBOL = 'ShipStatsDisplayClass::Unknown_6A34E0'
+ADDRESS = 0x6A34E0
+
+L_OLD = ("\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *tex;\n\t\t\tif (Values[lp] == value) tex = Unknown80.Peek();\n"
+         "\t\t\telse if (Values[lp] < value) tex = Up.Peek();\n\t\t\telse tex = Down.Peek();\n"
+         "\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);\n")
+F_OLD = ("\t\t\tif (ChangeArrows[0]) {\n\t\t\t\tTextureClass *tex;\n\t\t\t\tif (Values[0] == max_hp) tex = Unknown80.Peek();\n"
+         "\t\t\t\telse if (Values[0] < max_hp) tex = Up.Peek();\n\t\t\t\telse tex = Down.Peek();\n"
+         "\t\t\t\tUnknown_495FD0(ChangeArrows[0].Peek(), tex, 0);\n")
+ANCHOR = "void ShipStatsDisplayClass::Unknown_6A34E0(bool on)\n"
+PICK = ("static inline TextureClass *Arrow_Texture(ShipStatsDisplayClass *ui, int old_value, int value) { if (old_value == value) return(ui->Unknown80.Peek()); "
+        "else if (old_value < value) return(ui->Up.Peek()); else return(ui->Down.Peek()); } ")
+
+
+def lp(arrow_decl, arrow, tex_lines):
+    return ("\t\tif (ChangeArrows[lp]) {\n\t\t\t" + arrow_decl + "TextureClass *tex;\n" + tex_lines +
+            "\t\t\tUnknown_495FD0(" + arrow + ", tex, 0);\n")
+
+
+TEX = ("\t\t\tif (Values[lp] == value) tex = Unknown80.Peek();\n"
+       "\t\t\telse if (Values[lp] < value) tex = Up.Peek();\n\t\t\telse tex = Down.Peek();\n")
+
+FORMS = {
+    'cref_arrow': [(L_OLD, lp("RenderObjClass *const &arrow = ChangeArrows[lp].Peek(); ", "arrow", TEX))],
+    'cref_arrow_late': [(L_OLD, "\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *tex;\n" + TEX.rstrip('\n') + " RenderObjClass *const &arrow = ChangeArrows[lp].Peek();\n"
+                         "\t\t\tUnknown_495FD0(arrow, tex, 0);\n")],
+    'cref_tex': [(L_OLD, "\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *pick;\n" + TEX.replace('tex =', 'pick =').rstrip('\n') +
+                  " TextureClass *const &tex = pick;\n\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);\n")],
+    'layer_pick': [(ANCHOR, PICK + ANCHOR), (L_OLD, "\t\tif (ChangeArrows[lp]) {\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n"
+                                       "\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), Arrow_Texture(this, Values[lp], value), 0);\n")],
+    'layer_pick_local': [(ANCHOR, PICK + ANCHOR), (L_OLD, "\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *tex = Arrow_Texture(this, Values[lp], value);\n\t\t\t\n\t\t\t\n\t\t\t\n"
+                                 "\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);\n")],
+    'cref_arrow_both': [(L_OLD, lp("RenderObjClass *const &arrow = ChangeArrows[lp].Peek(); ", "arrow", TEX)),
+                        (F_OLD, F_OLD.replace("\t\t\t\tTextureClass *tex;\n", "\t\t\t\tRenderObjClass *const &arrow = ChangeArrows[0].Peek(); TextureClass *tex;\n")
+                         .replace("Unknown_495FD0(ChangeArrows[0].Peek(),", "Unknown_495FD0(arrow,"))],
+}

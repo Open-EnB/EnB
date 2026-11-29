@@ -1,0 +1,47 @@
+HYPOTHESIS = 'W3e a: the block-scoped self = this lever (0x6AAD10) on the Unknown210 test (the client compares it in memory against ebp) and a T *const & slot reference (0x5C66D0) on PlayerNLP (loaded before the name lea)'
+FILE = 'app/client/avatar.cpp'
+SYMBOL = ''
+ADDRESS = 0x781EA0
+
+NAME = "\tchar name[32];\n\tif (Unknown210 != 0) {\n"
+CLOSE = "\t\tUnknown314 = n;\n\t}\n\tstd::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));\n"
+ANIM = "\tstd::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));\n"
+S = "AvatarClass *self = this; "
+
+FORMS = {
+    'self_block': [(NAME, "\tchar name[32];\n\t{ " + S + "if (self->Unknown210 != 0) {\n"),
+                   (CLOSE, "\t\tUnknown314 = n;\n\t} }\n\tstd::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));\n")],
+    'self_block_bool': [(NAME, "\tchar name[32];\n\t{ " + S + "if (self->Unknown210) {\n"),
+                        (CLOSE, "\t\tUnknown314 = n;\n\t} }\n\tstd::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));\n")],
+    'self_fn': [(NAME, "\tchar name[32]; " + S + "\n\tif (self->Unknown210 != 0) {\n")],
+    'self_test_only': [(NAME, "\tchar name[32];\n\tif (((AvatarClass *)this)->Unknown210 != 0) {\n")],
+    'cref_nlp': [(ANIM, "\tPlayerNLPClass *const &nlp = PlayerNLP; std::string anim = Unknown_781D10(nlp->Unknown_78F640(name));\n")],
+    'self_nlp': [(ANIM, "\tAvatarClass *self = this; std::string anim = Unknown_781D10(self->PlayerNLP->Unknown_78F640(name));\n")],
+    'self_block_cref': [(NAME, "\tchar name[32];\n\t{ " + S + "if (self->Unknown210 != 0) {\n"),
+                        (CLOSE, "\t\tUnknown314 = n;\n\t} }\n\tPlayerNLPClass *const &nlp = PlayerNLP; std::string anim = Unknown_781D10(nlp->Unknown_78F640(name));\n")],
+    'self_block_selfnlp': [(NAME, "\tchar name[32];\n\t" + S + "{ if (self->Unknown210 != 0) {\n"),
+                           (CLOSE, "\t\tUnknown314 = n;\n\t} }\n\tstd::string anim = Unknown_781D10(self->PlayerNLP->Unknown_78F640(name));\n")],
+}
+HYPOTHESIS = 'W3e b: the value-returning one-line layer (0x60E6A0 tonight: the return slot address taken inside the layer) for the anim name, and test operand forms of Unknown210 (the client: cmp [esi+0x210], ebp)'
+FILE = 'app/client/avatar.cpp'
+SYMBOL = 'AvatarClass::Unknown_781EA0'
+ADDRESS = 0x781EA0
+
+ANIM = "\tstd::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));\n"
+ANCHOR = "// 0x781EA0\n"
+TEST = "\tif (Unknown210 != 0) {\n"
+PRE = "\tSpeechSound = NULL;\n\tchar name[32];\n"
+L_STR = "static inline std::string Avatar_Anim(AvatarClass *avatar, const char *tag) { return(avatar->Unknown_781D10(avatar->PlayerNLP->Unknown_78F640(tag))); } "
+L_INT = "static inline int Avatar_Anim_Number(PlayerNLPClass *nlp, const char *tag) { return(nlp->Unknown_78F640(tag)); } "
+L_STR2 = "static inline std::string Avatar_Anim(AvatarClass *avatar, int n) { return(avatar->Unknown_781D10(n)); } "
+
+FORMS = {
+    'layer_str': [(ANCHOR, L_STR + ANCHOR), (ANIM, "\tstd::string anim = Avatar_Anim(this, name);\n")],
+    'layer_int': [(ANCHOR, L_INT + ANCHOR), (ANIM, "\tstd::string anim = Unknown_781D10(Avatar_Anim_Number(PlayerNLP, name));\n")],
+    'layer_str_n': [(ANCHOR, L_STR2 + ANCHOR), (ANIM, "\tstd::string anim = Avatar_Anim(this, PlayerNLP->Unknown_78F640(name));\n")],
+    'layer_both': [(ANCHOR, L_INT + L_STR2 + ANCHOR), (ANIM, "\tstd::string anim = Avatar_Anim(this, Avatar_Anim_Number(PlayerNLP, name));\n")],
+    'test_rev': [(PRE + TEST, PRE + "\tif (0 != Unknown210) {\n")],
+    'test_ptr': [(PRE + TEST, PRE + "\tif ((void *)Unknown210 != NULL) {\n")],
+    'test_uns': [(PRE + TEST, PRE + "\tif ((unsigned int)Unknown210 != 0) {\n")],
+    'test_gt': [(PRE + TEST, PRE + "\tif (!(Unknown210 == 0)) {\n")],
+}
