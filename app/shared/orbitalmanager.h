@@ -33,7 +33,7 @@ public:
 	bool Unknown_4F37C0(INIClass *ini);				// 0x4F37C0 (light_sector%04d.ini, else ini's [LIGHTS] / [PICKER])  // NAME 1 [ini]: neutral
 	void Unknown_4F38E0(INIClass &ini);				// 0x4F38E0 ([LIGHTS] and [PICKER])  // NAME 1 [ini]: neutral
 	void Unknown_4F3EF0();								// 0x4F3EF0 (writes them to light_sector%04d.ini: the light editor 0x586800)
-	float Get_Unknown54() const { return(Unknown54); }	// (inline: the main view's 0x50CCF0 copies it through the FPU)  // NAME 1: neutral (D10): the member it returns
+	float Get_Unknown50() const { return(Unknown50); }	// (inline: the main view's 0x50CCF0 and scriptedmovie's 0x801D70 multiply a named reciprocal by it; inlined in 0x50DB20 / 0x50E090 / 0x50E6E0 / 0x8012C0 the fld onto the reciprocal kept in st(1); both read Unknown54 into a float local)  // NAME 1: neutral (D10): the member it returns
 
 	void Update(CameraClass *camera, float time, bool planet);	// 0x4F45A0 (the main view's Update unless its +0x168 is set: the hours, view mode 1)  // NAME 1 [camera, time, planet]: what Update passes
 	float Unknown_4F5090(RenderObjClass *obj);		// 0x4F5090 (an orbital's +0x6C, 1 when obj is none of them)  // NAME 1 [obj]: neutral
