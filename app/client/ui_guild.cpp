@@ -403,7 +403,6 @@ void UIGuildClass::Unknown_81AE10()
 	Unknown0DC.clear();
 }
 
-// NOT EXACT: register only, one row (the cleared selection name's terminator store, [ecx+eax] in the client, [eax+ecx] here) (0x81AEB0)
 // 0x81AEB0
 void UIGuildClass::Unknown_81AEB0()
 {
@@ -440,6 +439,7 @@ void UIGuildClass::Unknown_81AEB0()
 				}
 				i++;
 			} else {
+				Unknown0AC.max_size();	// dead read (D272): the clear's terminator store [ecx+eax] as the client
 				Unknown0AC = "";
 				Selection = -1;
 				break;
