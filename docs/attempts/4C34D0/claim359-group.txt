@@ -1,0 +1,103 @@
+# Claim 359: whole-group and exact-sibling review
+
+Scope: singleton `KVArrayAccessorClass<float>::Set` at 0x4C34D0; baseline revision
+94f75ea2a4486718c947729216755cbf4e70775a. This was read-only: no runner, compiler,
+build-tree mutation, or source changes. The baseline single-TU result has 84 exact
+`(file,address)` pairs; any future change must preserve all of them and pass the
+full consumer/library pair-set and semantic graph checks. Baseline input hashes and
+replay provenance are in `../runs/baseline/input.json`.
+
+## Actual client and object evidence
+
+`../client-disassembly.txt` directly shows four distinct instructions reading the
+same location, 0xAE70A8: 0x4C35BC, 0x4C35C1, 0x4C36B4 and 0x4C36EA. Two are
+find-failure values and two are comparisons. The successful first search jumps at
+0x4C369E to 0x4C35C1, while the later comparison uses 0x4C36EA. This is more
+specific than the original Oct 27 history's shorthand 'two loads'.
+`../baseline-objdiff.txt` shows the corresponding folded -1 instructions and the
+otherwise closely aligned loop. Do not infer retail operands from its REL labels:
+object relocation offsets can be misaligned after an instruction-size difference.
+`../baseline-explain.json` reports executable body sizes 595 versus 609; 608 in
+the raw groups is the COFF span including padding, not the executable body length.
+The same explain output records the independent header `__FILE__` payload mismatch.
+
+The npos memory symbol is already present and used by the baseline object, so its
+mere emission or another same-TU use cannot explain Set. COFF relocations to
+`?npos@?$basic_string@...` occur in these exact siblings, whose addresses are in
+`../runs/baseline/result.json`:
+
+* AvatarDescription copy constructor: offset 0x203 (client load 0x4BEF81).
+* `Get_Full_Name()` at 0x4C1020: offsets 0xCA and 0x131 (client 0x4C10E8 and
+  0x4C1150); its reference overload 0x4C1200: offsets 0x78 and 0x123 (client
+  0x4C1277 and 0x4C1322).
+* `Unknown_4C1460` and `Unknown_4C15F0`: offset 0x56 in each (client 0x4C14B4
+  and 0x4C1644).
+* The `std::string::substr` emitted at 0x4C39B0: offset 0x4D (client 0x4C39FB).
+
+The array accessor's `Get` also has an npos relocation at offset 0x97 (client
+0x4C3366); it has the separately known header-path mismatch and is not presented
+as a complete exact pair. The baseline object's relocations can be reproduced by
+enumerating `CoffObject.functions()` and `reloc_targets` in
+`../runs/baseline/avatar_desc/avatar_desc.obj`. Retail sites are direct
+`ClientImage.disasm` observations, not inferred from the objdiff masking.
+
+The local VC6 `XSTRING` implementation's string-to-string `assign` forwards
+`npos`; `find(char, pos)` forwards to the three-argument find, whose failure returns
+`npos`. Thus the target's failure and comparison loads have distinct source
+origins, even though all reference the same constant. Exact string assignment
+users already exist in this TU (`app/shared/avatar_desc.cpp` 0x4C1460 and 0x4C15F0),
+so adding another synthetic assignment or a dead use has no evidentiary basis.
+
+## Precedent and tested forms
+
+Commit cb5353f16 and `../precedent-history.txt` show that adding the real
+`LegoSplitStruct` constructor 0x844ED0, which performs real string assignment,
+coincided with previously unchanged Pop_Root 0x8444C0 and several other functions
+becoming exact. The constructor was independently supported by retail behavior,
+not inserted to force a reference. This is evidence that source/file state can
+affect earlier functions, not proof of a general mechanism transferable to Set:
+Pop_Root's npos uses occur through vector/string copy and erase, whereas Set uses
+inlined find and explicit comparison; this object's exact siblings already access
+npos. The historical commit changed both the header and cpp and records a
+before/after verification, not an isolated causal experiment on individual
+constructor statements. Current constructor source is `app/common/lego_identifier.cpp`.
+
+Original Oct 27 target history in `../history.txt`: two forms, int and size_type
+for end; no old patch snapshots available. First-pass hypotheses and run inputs
+are `../terra1/hypotheses.txt` and `../runs/terra1_*/input.json` respectively.
+Nine compiled inputs comprise one pre-D283 path-spelling control, three include
+orders, two delayed-include diagnostics and three loop forms. Three additional
+order overlays failed the guard before compilation and are not forms. Eight compiled
+inputs have the baseline raw and masked object bodies; explicit break differs and
+is worse (0.79 versus 0.80) while still folding. `../terra1/groups.json` and
+`../terra1/terra1_break.diff` preserve these comparisons; raw/masked grouping is
+diagnostic, not proof of retail identity or full semantic equivalence. All nine
+preserved the 84 baseline pairs as recorded in their results. D283 now forbids a
+file-by-file include/path fix pending the tools-first item: preserve path/includes
+and disclose this dependency.
+
+## Disposition
+
+The proposed `find_first_of(&Separator, start, 1)` alternative was not in the
+first-pass forms. In VC6 `XSTRING`, its three-argument overload loops over Text
+and calls `traits::find` on the one-byte separator buffer for each character.
+Retail instead calls `memchr` on Text's buffer with the remaining Text length
+and Separator as the searched character (0x4C3583-0x4C3586 and
+0x4C3662-0x4C3665), then repeats with the remaining Text range. That is the
+three-argument `find` implementation's loop, so the pointer/count first-of form
+is not a supported retail source lead despite equivalent single-character search
+results, including a NUL separator. VC6's `find_first_of(char, pos)` forwards
+to the same `find((const char *)&_C, pos, 1)` as `find(char, pos)`, leaving no
+distinct mechanism for the missing npos reads. This is source-level analysis,
+not a compiled-form result.
+
+No concrete, supported new per-function source transform emerged. The existing
+same-object definitions already exercise the specific string-assignment mechanism
+that made the Lego example interesting; replacing real source with arbitrary extra
+assignments, forced loads, synthetic ODR uses, fake members or dead reads would
+not reconstruct evidence. A useful new round requires independent retail/source
+evidence of a missing real definition, a different genuine source shape, or a
+specific compiler behavior that explains why these particular template-member
+find/comparison sites fold despite npos relocations in other members. Continue
+under the two-stalled-round and three-unproductive-batch rules; this review is
+zero compiled forms and does not establish a new testable batch by itself.

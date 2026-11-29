@@ -1,0 +1,98 @@
+# Claim 359: fresh Sol escalation
+
+Disposition: park Set pending a concrete new lever. This escalation made zero
+compiler invocations and changed only its own `sol/` scratch files. It reread the
+original and precedent histories, complete Terra hypothesis/group reports,
+actual saved loop inputs/diffs, native baseline object, direct retail assembly,
+current related headers and VC6 SP4 XSTRING. The historical October round and
+Terra pass already supply the stalled history; this review does not reset it.
+
+## Residue and a new sibling observation
+
+Set remains 595 executable bytes against retail's 609 (COFF span 608). Its 19
+relocations include no npos reference; retail reads 0xAE70A8 at 0x4C35BC,
+0x4C35C1, 0x4C36B4 and 0x4C36EA. These are two find failure results and two
+comparison operands. The known assertion header `__FILE__` payload mismatch is
+independent and remains subject to D283. No path/include or #line fix was made.
+
+Fresh direct inspection found that Get is not an exact sibling apart from its
+header path. Its baseline has 14 relocations, including one npos read at offset
+0x97: append(pointer,count)'s overflow check. In the *same template member*,
+append(count,char)'s overflow check folds npos at offset 0x11A (`or ecx,-1`),
+where retail reads npos at 0x4C33E5. Retail also calls 0x41121B at 0x4C33AF after
+the first append's copy, while ours inlines the corresponding length/NUL stores
+(_Eos in the actual XSTRING source). This narrows the clue to individual STL
+member/inlining state; neither symbol emission nor a blanket rule about being
+inside an outer class template explains it. Get's current source comment saying
+only the header path differs is stale. Get was inspected, not rebuilt.
+
+## Distinct directions investigated
+
+* Verified the actual XSTRING implementation rather than assuming modern STL:
+  find(char,pos) and find_first_of(char,pos) both forward to the identical
+  find(pointer,pos,1). They do not offer separate underlying algorithms.
+* Rejected pointer/count find_first_of: it scans Text character by character and
+  calls traits::find on the one-byte separator buffer. Retail's memchr searches
+  Text with the remaining Text length, and then compares against the stack byte.
+  This is find(pointer,pos,1), already reached by current find(char,pos).
+* Checked the root's Text.npos proposal. Text has the concrete declared type
+  std::string, independent of T; object qualification selects the same static
+  member declared in XSTRING line 63 and defined at line 600. No supplied or
+  discovered exact source example demonstrates distinct VC6 lookup/codegen for
+  this qualification. It could at most directly affect the two comparisons,
+  leaving the two nested find failure returns unexplained. No compile was
+  justified by this spelling alone; no dependent typedef or forced reference
+  was introduced to manufacture a difference.
+* Considered first-instantiation/cached-inline-body state as the narrower
+  mechanism suggested by Get's mixed npos behavior. Current avatar_desc.cpp has
+  no earlier member find call; the real string copy/assignment users and Get's
+  append(pointer,count) already keep npos loads. Examined the actual nearby
+  unknown_4be9d0/unknown_4a1590 declarations and accessor/pair definitions; none
+  supplies a retail-backed missing find user or missing real helper. Adding a
+  synthetic earlier find, moving a made-up helper into this TU, or explicit
+  specialization would assert source evidence we do not have.
+* Considered in-class versus out-of-class template-member placement. Current
+  related KVPairTemplateClass bodies already use the out-of-class form. Neither
+  retail line evidence nor an exact matching accessor establishes an alternate
+  placement that explains this constant behavior; rearranging the class would
+  be another unsupported template-order trial after the previous order failures.
+* Rechecked Lego Pop_Root's real constructor precedent. It supports a file-state
+  effect, not the claim that any extra assignment repairs any folded npos site.
+  The historical change did not isolate its causal statement, and current Set's
+  TU already has real assignments and npos reads. No dead helper/use was added.
+
+## Actual prior forms and semantics
+
+The October history records two forms (int / size_type end), with no preserved
+source patches. Terra compiled nine inputs: one pre-D283 path control, three
+include orders, two delayed includes, three loop forms. Eight have baseline raw
+hash 05ecbc423bc8e6ffc2232863c67572cec198e4a8847e67bba4b416ef70c9a7c6 and
+masked hash 5cfda4daa4d3522647852ba1e8b95afdb53c995cdd5c6c742d4e234ffd269050;
+explicit break is a separate worse group (592-byte span, still folded). All
+nine saved results retain 84 pairs. Three guard rejects were not compiled.
+This Sol escalation adds zero forms and does not claim those pair counts as a
+new full-library verification or a target semantic-graph pass.
+
+Current semantics preserve array clearing, capacity failure before conversion,
+one separator character including NUL, conversion assertion lines 66/72, and a
+trailing-separator requirement. Single-character pointer/count first-of can
+return equivalent search positions, but its actual algorithm contradicts retail;
+pointer-only search on &Separator would additionally lack a terminator guarantee.
+No changed-semantics form, volatile/forced load, pragma, flag, synthetic ODR use,
+or dead helper was compiled.
+
+## Reopening conditions and provenance
+
+A new round needs a real omitted declaration/definition supported by the retail
+object/call graph, an exact analogous template accessor showing the relevant
+source placement/qualification, or a demonstrated VC6 mechanism that explains
+the member-specific mixed npos behavior and maps to genuine current source. Get's
+extra differences may guide a future separately claimed investigation; they do
+not authorize rebuilding it under claim 359. A D283 fix would address the path
+payload independently and would not, by itself, explain four npos loads.
+
+`read_evidence.py` reproduces read-only observations. `evidence.json` records
+source/object/toolchain/client SHA-256 values and all prior raw/masked groups and
+pair counts; `get-client-disassembly.txt`, `get-objdiff.txt` and `set-objdiff.txt`
+preserve the actual observations. Retail SHA-256 is the repository's
+249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4.

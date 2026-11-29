@@ -1,0 +1,78 @@
+Claim 359: park KVArrayAccessorClass<float>::Set at 0x4C34D0
+
+Base: 94f75ea2a4486718c947729216755cbf4e70775a.
+Branch: claim-359-kv-array. No C/C++ changes kept; +0 pairs, 0 lost.
+The fresh avatar_desc.cpp baseline has 84 exact file/address pairs. Each
+compiled trial preserved all 84. No full-library rebuild is claimed: sources,
+headers, ledger and called.json remain unchanged in this evidence-only change.
+
+The complete original direct history is one partial October 27 row, with two
+forms (int versus size_type for end). No archived old patches exist. This
+Terra high pass compiled nine changed inputs in four hypothesis batches:
+
+1. One exact relative header-path spelling control, before the D283 notice.
+   It isolated the known __FILE__ mismatch without changing the npos residue.
+   It is diagnostic only: D283 forbids piecemeal path fixes.
+2. Three include orders, before avatar_desc.h, kv_encoder.h and g_assert.h.
+   All duplicate the target output. Compiler-generated initializer names can
+   change while their file/address pairs remain the same.
+3. Two includes deferred until after genuine earlier definitions. Both
+   duplicate the target output; unusual placement lacks supporting evidence.
+4. A for loop with empty increment, explicit break, and negated equality.
+   Two duplicate the target; break moves its exit, still folds npos, and
+   worsens diagnostic similarity from 0.80 to 0.79.
+
+Three additional include-order inputs failed the assertion-line guard BEFORE
+compilation and are not compiled forms. All 12 attempted overlays have unique
+source-only JSON patch records indexed in claim359-index.json. Root's fresh
+unchanged baseline compile is a separate control, not a changed form. Eight
+compiled target bodies duplicate baseline; the explicit break is the second
+raw/masked output group. Native pair preservation alone does not prove literal,
+relocation or EH parity. No candidate qualified for keeping.
+
+Set has 595 executable bytes versus 609 in retail. The 608-byte raw COFF span
+includes alignment. Four client instructions read npos at 0xAE70A8:
+0x4C35BC, 0x4C35C1, 0x4C36B4 and 0x4C36EA. They are two find-failure values
+and two comparisons; ours folds -1. This is more precise than the old 'two
+loads' summary. Baseline explain.py class is relocation because of the header
+path. The correct-path diagnostic reports shape, residue 6 masked rows.
+The existing D283 path difference is independent and was neither waived nor
+fixed. Diagnostic similarity is not evidence of executable identity.
+
+The mandatory fresh Terra xhigh group review compiled zero forms. The newer
+exact LegoIdentifierClass::Pop_Root at 0x8444C0 became exact after a genuine
+constructor with string assignment followed in its file, but that historical
+change did not isolate the compiler mechanism. This target's object already
+has npos relocations in exact string assignments, its copy constructor,
+Get_Full_Name and substr. Merely emitting npos or adding a use is insufficient.
+See claim359-group.txt for the exact sibling sites and precedent limitations.
+
+The fresh Sol high escalation compiled zero forms. It corrected another old
+assumption: array Get at 0x4C32D0 differs beyond its header path. Its object
+both reads and folds npos in different nested operations; retail additionally
+loads npos at 0x4C33E5 and calls _Eos where ours inlines stores. Get was only
+inspected, not rebuilt or edited: it is outside this singleton claim. The
+report, source-only inspection script and evidence hashes are included here.
+
+Rejected without compiling: find_first_of(pointer, position, 1) reverses the
+retail memchr buffer and iteration structure; its character overload forwards
+to the current find implementation. Text.npos has the same concrete string
+lookup without a demonstrated distinct compiler mechanism. Earlier template
+instantiation or member placement lacks an independently supported missing
+definition. No forced loads, volatile, synthetic ODR uses, dead helpers,
+pragmas or flag workarounds were tested. No Astra escalation: the user's
+active saved workflow requires explicit instruction.
+
+Reopen only with specific retail/source or reproducible compiler evidence
+explaining these template-member sites, or a genuine missing helper or
+definition. Respect parked status and D283's tools-first dependency.
+
+Replay a source record: read each input from its base_revision, verify its
+base_sha256, apply edits in reverse offset order, then verify input_sha256.
+All 12 roundtrips were checked against actual runner inputs before staging.
+Records contain source edits, hashes and diagnostic metadata, not object
+bytes, retail listings, binaries, captures or game-install data. Local scratch
+is .work/claim-359; it is unnecessary for replaying the source patches.
+
+Models: gpt-6.1-terra high/xhigh and gpt-6.1-sol high.
+Accountable: @vessellaj.

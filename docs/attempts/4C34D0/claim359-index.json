@@ -1,0 +1,80 @@
+{
+  "base": "94f75ea2a4486718c947729216755cbf4e70775a",
+  "target": "0x4C34D0",
+  "compiled_inputs": 9,
+  "noncompiled_inputs": 3,
+  "runs": [
+    {
+      "file": "claim359-terra1-break.json",
+      "run": "terra1_break",
+      "compiled": true,
+      "executable_bytes": 590
+    },
+    {
+      "file": "claim359-terra1-for.json",
+      "run": "terra1_for",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-literal.json",
+      "run": "terra1_literal",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-mid0.json",
+      "run": "terra1_mid0",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-mid1.json",
+      "run": "terra1_mid1",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-negation.json",
+      "run": "terra1_negation",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-order0.json",
+      "run": "terra1_order0",
+      "compiled": false,
+      "executable_bytes": null
+    },
+    {
+      "file": "claim359-terra1-order0b.json",
+      "run": "terra1_order0b",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-order1.json",
+      "run": "terra1_order1",
+      "compiled": false,
+      "executable_bytes": null
+    },
+    {
+      "file": "claim359-terra1-order1b.json",
+      "run": "terra1_order1b",
+      "compiled": true,
+      "executable_bytes": 595
+    },
+    {
+      "file": "claim359-terra1-order2.json",
+      "run": "terra1_order2",
+      "compiled": false,
+      "executable_bytes": null
+    },
+    {
+      "file": "claim359-terra1-order2b.json",
+      "run": "terra1_order2b",
+      "compiled": true,
+      "executable_bytes": 595
+    }
+  ]
+}
