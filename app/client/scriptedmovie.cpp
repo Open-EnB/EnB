@@ -795,7 +795,7 @@ void ScriptedMovieViewClass::Process()
 
 #include "..\packets\pkcolorization.h"
 void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
-// NOT EXACT: shape (0.38): the client copies b's half into each region through an out-of-line 16-byte copy (0x780AC0, avatar.cpp's) three times, frame 0x40 to our 0x30
+// Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
 {
@@ -803,15 +803,15 @@ void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Ve
 	ColorizationHalfStruct second;
 	second.Unknown00 = metal;
 	second.Unknown04 = b;
-	ColorizationRegionStruct region;
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
-	region.first.Unknown00 = metal; region.first.Unknown04 = a; region.second = second;
-	regions.push_back(region);
+	ColorizationHalfStruct first;
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
+	first.Unknown00 = metal; first.Unknown04 = a;
+	regions.push_back(ColorizationRegionStruct(first, second));
 	Unknown_80EFF0(model, regions, Unknown140);
 }
 

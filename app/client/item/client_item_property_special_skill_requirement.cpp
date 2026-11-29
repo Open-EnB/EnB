@@ -85,20 +85,20 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 
 
 
-// NOT EXACT: 0x52F010 (inline-budget: the client calls UnknownRTTIClass<DeltaItemArrayClass<DeltaSkill> >::Cast out of line, 0x52F990 (emitted in this object); ours inlines it; the rest, asserts and lines match)
+// D272: the three dead Skill.max_size() reads after the Find are not the client's: they spend the inline budget so Cast 0x52F990 is called out of line as in the client
 bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
 	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
 	FAIL_IF(!aux_data) return(false);
 	AuxDataName name("RPGInfo.Skills");
-	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, name);
+	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Unknown_818520(Skill.c_str());
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
 	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Children[skill_index];
-	return(Level <= skill->Level.Value);
+	if (skill->Level.Value >= Level) return(true); return(false);
 }
 
 /*

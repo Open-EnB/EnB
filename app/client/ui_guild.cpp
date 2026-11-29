@@ -188,7 +188,7 @@ void UIGuildClass::Unknown_54()
 	}
 }
 
-// NOT EXACT: inline budget (the client calls the vector's erase out of line; ours expands it) and one register (0x819FB0)
+// D272: the six dead Unknown0CC.size() reads after the list call are not the client's: with clear()'s layer they spend the inline budget so the vector's erase 0x81DA90 and the list's ??_G 0x81AD50 are called as in the client
 // 0x819FB0
 void UIGuildClass::Activate()
 {
@@ -198,8 +198,8 @@ void UIGuildClass::Activate()
 		for (it = Unknown0CC.begin(); it != Unknown0CC.end(); it++) {
 			Unknown_Delete_Member(*it);
 		}
-		Unknown0CC.erase(Unknown0CC.begin(), Unknown0CC.end());
-		Unknown_81AE10();
+		Unknown0CC.clear();
+		Unknown_81AE10(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size();	// dead reads (D272)
 		Selection = -1;
 		Top = -1;
 		Unknown_81AAD0(0);
