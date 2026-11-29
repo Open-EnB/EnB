@@ -1,0 +1,13 @@
+[
+  {
+    "object": "shiputils.obj",
+    "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvironmentMapManagerClass@@@Z",
+    "name": "Unknown_80EFF0",
+    "length": 29,
+    "fixed": 25,
+    "addresses": [
+      "0x80EFF0"
+    ],
+    "status": "exact"
+  }
+]

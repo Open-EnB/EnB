@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-368 entries in 196 files.
+367 entries in 196 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -164,7 +164,6 @@ edit the comments in the code, not this file.
 | `app/client/sclient.cpp:5715` | `SpaceClientClass::Unknown_750F70` | marker | NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15... |
 | `app/client/sclient.cpp:5748` | `SpaceClientClass::Unknown_64` | marker | NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's) 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener |
 | `app/client/scriptedmovie.cpp:460` | `ScriptedMovieViewClass::Render` | marker | NOT EXACT: masked residue 4: the client reads the background colour as three dwords (0x801D70 inlined as the client: a named reciprocal times Get_Unknown50, the far plane through a float local) |
-| `app/client/scriptedmovie.cpp:798` | `ScriptedMovieViewClass::Unknown_8020B0` | marker | NOT EXACT: shape (0.38): the client copies b's half into each region through an out-of-line 16-byte copy (0x780AC0, avatar.cpp's) three times, frame 0x40 to our 0x30 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0) |
 | `app/client/scriptedmovie.cpp:1340` | `ScriptedMovieViewClass::Unknown_803310` | marker | NOT EXACT: inline budget (0.63): the client inlines Shake_Camera and both Toggle_Engine_Trails too; ours calls them (0x7FFD30 is scriptedmovieline.cpp's, out of line as in the client) 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest |
 | `app/client/scriptedmovie.cpp:1918` | `ScriptedMovieViewClass::Attach_Light_To_Bone` | marker | NOT EXACT: after the loop the client knows parent is NULL (no second test before the G_ASSERT); forms: the slot and the mesh tested together, the mesh tested after the assignment (this one) |
 | `app/client/ship_pip.cpp:294` | `ShipPIPClass::Unknown_7C` | marker | NOT EXACT: ShipPIPClass, frame (sub esp 0xA0 against 0x74: the client keeps a Matrix3D temporary for +0x6C's Set(Vector3), the bone index in ebp) @0x80C640 |
