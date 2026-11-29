@@ -1,0 +1,46 @@
+HYPOTHESIS = ('R10c hd1 (on 8dd2c335f, 12 rows, order-only): the client loads h11 after h00\'s fstp and pops edi before it: '
+              'h11 last-defined via an index local shared with the other loads (the client CSEs (i + 1) & Mask into a slot), '
+              'h11 from the unsigned row / column the client computes once, h11 declared apart from the other heights')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Downhill'
+ADDRESS = 0x463F00
+
+H4 = ('\tfloat h01 = Get_Height(i, j + 1);\n\tfloat h10 = Get_Height(i + 1, j);\n'
+      '\tfloat h00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i + 1, j + 1);\n\tfloat h;\n')
+
+FORMS = {
+    'h11_after_h': [(H4, '\tfloat h01 = Get_Height(i, j + 1);\n\tfloat h10 = Get_Height(i + 1, j);\n'
+                         '\tfloat h00 = Get_Height(i, j);\n\tfloat h;\n\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'h11_decl_first': [(H4, '\tfloat h11;\n\tfloat h01 = Get_Height(i, j + 1);\n\tfloat h10 = Get_Height(i + 1, j);\n'
+                            '\tfloat h00 = Get_Height(i, j);\n\th11 = Get_Height(i + 1, j + 1);\n\tfloat h;\n')],
+    'ij1_locals': [(H4, '\tint i1 = i + 1;\n\tint j1 = j + 1;\n\tfloat h01 = Get_Height(i, j1);\n\tfloat h10 = Get_Height(i1, j);\n'
+                        '\tfloat h00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i1, j1);\n\tfloat h;\n')],
+    'h00_h11_chain': [(H4, '\tfloat h01 = Get_Height(i, j + 1);\n\tfloat h10 = Get_Height(i + 1, j);\n'
+                           '\tfloat h00 = Get_Height(i, j), h11 = Get_Height(i + 1, j + 1);\n\tfloat h;\n')],
+    'h_decl_init': [(H4, '\tfloat h01 = Get_Height(i, j + 1);\n\tfloat h10 = Get_Height(i + 1, j);\n'
+                         '\tfloat h00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i + 1, j + 1);\n\tfloat h = 0.0f;\n')],
+}
+HYPOTHESIS = ('R10c hd2 (12, order-only): the client\'s h11 load (through Heights) stays below the fstp of h10 and h00 (VC6\'s alias rule: '
+              'a store through a pointer pins later loads, workflow 3.1.2 order lever; night lever 4 address taken): h10 / h00 written '
+              'through a pointer or reference (W5a measured reads through one only), h01 kept a plain FPU value')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Downhill'
+ADDRESS = 0x463F00
+
+P = '\tfloat h01 = Get_Height(i, j + 1);\n'
+H3 = P + '\tfloat h10 = Get_Height(i + 1, j);\n\tfloat h00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i + 1, j + 1);\n'
+
+FORMS = {
+    'ptr_both': [(H3, P + '\tfloat h10, h00;\n\tfloat *p = &h10;\n\t*p = Get_Height(i + 1, j);\n\tp = &h00;\n\t*p = Get_Height(i, j);\n'
+                      '\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'ptr_two': [(H3, P + '\tfloat h10, h00;\n\tfloat *p10 = &h10;\n\tfloat *p00 = &h00;\n\t*p10 = Get_Height(i + 1, j);\n'
+                     '\t*p00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'ref_two': [(H3, P + '\tfloat h10, h00;\n\tfloat &r10 = h10;\n\tfloat &r00 = h00;\n\tr10 = Get_Height(i + 1, j);\n'
+                     '\tr00 = Get_Height(i, j);\n\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'ptr_h00': [(H3, P + '\tfloat h10 = Get_Height(i + 1, j);\n\tfloat h00;\n\tfloat *p00 = &h00;\n\t*p00 = Get_Height(i, j);\n'
+                     '\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'ptr_h10': [(H3, P + '\tfloat h10;\n\tfloat *p10 = &h10;\n\t*p10 = Get_Height(i + 1, j);\n\tfloat h00 = Get_Height(i, j);\n'
+                     '\tfloat h11 = Get_Height(i + 1, j + 1);\n')],
+    'ptr_three': [(H3, P + '\tfloat h10, h00, h11;\n\tfloat *p10 = &h10;\n\tfloat *p00 = &h00;\n\tfloat *p11 = &h11;\n'
+                       '\t*p10 = Get_Height(i + 1, j);\n\t*p00 = Get_Height(i, j);\n\t*p11 = Get_Height(i + 1, j + 1);\n')],
+}

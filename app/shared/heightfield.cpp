@@ -259,7 +259,7 @@ void HeightMapClass::Get_Downhill(Vector3 *direction, const Vector2 &pos)
 	*direction = d;
 }
 
-// NOT EXACT: frame (0x464290: 0x34, the client 0x40; 20 masked rows: it spills h01 and the spacings into the edges' slots and copies a.X; attempts.csv)
+// NOT EXACT: shape (0x464290: 17 masked rows, frame 0x40 as the client's with the diagonal built in its own vector s; left: the client spills h01 and stores b.Y after s, and builds the else branch's diagonal in memory too; attempts.csv)
 void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 {
 	float fx = pos.X / XSpacing + HalfSize;
@@ -274,7 +274,8 @@ void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 		float h01 = Get_Height(i, j + 1);
 		Vector3 b;
 		b = Vector3(0.0f, YSpacing, h01 - h00);
-		Vector3 a(XSpacing, YSpacing, h11 - h00);
+		Vector3 s(XSpacing, YSpacing, h11 - h00);
+		Vector3 a(s.X, s.Y, s.Z);
 		Vector3::Cross_Product(a, b, &n);
 		n.Normalize();
 	} else {

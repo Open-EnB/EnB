@@ -1,0 +1,201 @@
+HYPOTHESIS = ('R10c hn1 (on 8dd2c335f, 20 rows, frame 0x34 vs 0x40): the client stores XSpacing / YSpacing to an 8-byte pair '
+              '([0x2c], [0x30]) in BOTH branches and builds the diagonal edge (XSpacing, YSpacing, h11 - h00) from it (one component '
+              'copied to the edge slot, the other loaded): a Vector2 of the spacings per branch, or a Vector3 temporary copied')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+B1 = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 a(XSpacing, YSpacing, h11 - h00);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+
+B1_V2 = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+         '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B2_V2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+         '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')
+B1_V2F = ('\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+          '\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B2_V2F = ('\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+          '\t\tVector3 b(s.X, s.Y, h11 - h00);\n')
+B1_V3 = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+         '\t\tVector3 d(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(d);\n')
+B2_V3 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+         '\t\tVector3 d(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(d);\n')
+
+FORMS = {
+    'v2': [(B1, B1_V2), (B2, B2_V2)],
+    'v2_first': [(B1, B1_V2F), (B2, B2_V2F)],
+    'v2_b1': [(B1, B1_V2)],
+    'v2_b2': [(B2, B2_V2)],
+    'v3copy': [(B1, B1_V3), (B2, B2_V3)],
+    'v2_b1_v3_b2': [(B1, B1_V2), (B2, B2_V3)],
+}
+HYPOTHESIS = ('R10c hn2 (from hn1 v2_b1, 18): the spacing pair stays in memory in the client (no forwarding): the pair assigned '
+              '(ctor then operator=, night lever 6), the edge built from it by assignment, Set, and the second branch the same')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+B1 = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 a(XSpacing, YSpacing, h11 - h00);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+
+B1_V2 = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+         '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B1_V2ASG = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+            '\t\tVector2 s;\n\t\ts = Vector2(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B1_V2A = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+          '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a;\n\t\ta = Vector3(s.X, s.Y, h11 - h00);\n')
+B1_V2SET = ('\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+            '\t\tVector2 s;\n\t\ts.Set(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B1_V2MID = ('\t\tVector3 b;\n\t\tVector2 s(XSpacing, YSpacing);\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+            '\t\tVector3 a(s.X, s.Y, h11 - h00);\n')
+B2_V2ASG = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+            '\t\tVector2 s;\n\t\ts = Vector2(XSpacing, YSpacing);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')
+B2_V2B = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+          '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 b;\n\t\tb = Vector3(s.X, s.Y, h11 - h00);\n')
+B2_ASGA = ('\t\tVector3 a;\n\t\ta = Vector3(XSpacing, 0.0f, h10 - h00);\n'
+           '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')
+
+FORMS = {
+    'b1asg': [(B1, B1_V2ASG)],
+    'b1a': [(B1, B1_V2A)],
+    'b1set': [(B1, B1_V2SET)],
+    'b1mid': [(B1, B1_V2MID)],
+    'b1_b2asg': [(B1, B1_V2), (B2, B2_V2ASG)],
+    'b1_b2b': [(B1, B1_V2), (B2, B2_V2B)],
+    'b1_b2asga': [(B1, B1_V2), (B2, B2_ASGA)],
+    'b1asg_b2asg': [(B1, B1_V2ASG), (B2, B2_V2ASG)],
+}
+HYPOTHESIS = ('R10c hn3 (from v2_b1, 18): the client spills h01, then builds the spacing pair, then stores b.Y and computes h01 - h00: '
+              'branch 1 statement orders around the pair (pair first, b by ctor or assignment, h01 after the pair); branch 2 pair first')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+B1 = ('\t\tfloat h01 = Get_Height(i, j + 1);\n\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 a(XSpacing, YSpacing, h11 - h00);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+H01 = '\t\tfloat h01 = Get_Height(i, j + 1);\n'
+S = '\t\tVector2 s(XSpacing, YSpacing);\n'
+BC = '\t\tVector3 b(0.0f, YSpacing, h01 - h00);\n'
+BA = '\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+A1 = '\t\tVector3 a(s.X, s.Y, h11 - h00);\n'
+B1_V2 = H01 + BA + S + A1
+
+FORMS = {
+    'p1_s_bc': [(B1, H01 + S + BC + A1)],
+    'p2_s_ba': [(B1, H01 + S + BA + A1)],
+    'p3_bc_s': [(B1, H01 + BC + S + A1)],
+    'p4_s_h01_ba': [(B1, S + H01 + BA + A1)],
+    'p5_s_h01_bc': [(B1, S + H01 + BC + A1)],
+    'p6_bdecl_s_h01': [(B1, '\t\tVector3 b;\n' + S + H01 + '\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n' + A1)],
+    'q1_b2_s_first': [(B1, B1_V2), (B2, S + '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')],
+    'q2_b2_a_s_bassign': [(B1, B1_V2), (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n' + S + '\t\tVector3 b;\n\t\tb = Vector3(s.X, s.Y, h11 - h00);\n')],
+}
+HYPOTHESIS = ('R10c hn4 (from v2_b1, 18): the client frame holds three 12-byte vectors past n (0x2c, 0x38, 0x44; Z slots 0x34 / 0x40 unused): '
+              'the diagonal (XSpacing, YSpacing, h11 - h00) is a Vector3 built in memory per branch and the edge built from its '
+              'components; also the float[3] constructor (Vector3(const float vector[3]))')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+A1_OLD = '\t\tVector3 a(XSpacing, YSpacing, h11 - h00);\n'
+B2_OLD = '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n'
+
+FORMS = {
+    'r1_v3comp_b1': [(A1_OLD, '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n')],
+    'r2_v3comp_both': [(A1_OLD, '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n'),
+                       (B2_OLD, '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'r3_v3zero_b1': [(A1_OLD, '\t\tVector3 s(XSpacing, YSpacing, 0.0f);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n')],
+    'r4_v2b1_v3b2': [(A1_OLD, '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, h11 - h00);\n'),
+                     (B2_OLD, '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'r5_arr_b1': [(A1_OLD, '\t\tfloat s[3] = { XSpacing, YSpacing, h11 - h00 };\n\t\tVector3 a(s);\n')],
+    'r6_arr_both': [(A1_OLD, '\t\tfloat s[3] = { XSpacing, YSpacing, h11 - h00 };\n\t\tVector3 a(s);\n'),
+                    (B2_OLD, '\t\tfloat s[3] = { XSpacing, YSpacing, h11 - h00 };\n\t\tVector3 b(s);\n')],
+    'r7_v2_v3dz_b1': [(A1_OLD, '\t\tVector2 s(XSpacing, YSpacing);\n\t\tVector3 a(s.X, s.Y, 0.0f);\n\t\ta.Z = h11 - h00;\n')],
+    'r8_v2b1_line': [(A1_OLD, '\t\tVector2 s(XSpacing, YSpacing); Vector3 a(s.X, s.Y, h11 - h00);\n')],
+}
+HYPOTHESIS = ('R10c hn5 (from hn4 r1, 17, frame 0x40 = the client\'s): the client spills h01, builds the diagonal s, then b: statement '
+              'orders with a Vector3 s in branch 1; the else branch with s (Z from h11 - h00 or unused) in the orders the client loads')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+B1 = ('\t\tfloat h01 = Get_Height(i, j + 1);\n\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 a(XSpacing, YSpacing, h11 - h00);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+H01 = '\t\tfloat h01 = Get_Height(i, j + 1);\n'
+S = '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n'
+S0 = '\t\tVector3 s(XSpacing, YSpacing, 0.0f);\n'
+BC = '\t\tVector3 b(0.0f, YSpacing, h01 - h00);\n'
+BA = '\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+A1 = '\t\tVector3 a(s.X, s.Y, s.Z);\n'
+A1Z = '\t\tVector3 a(s.X, s.Y, h11 - h00);\n'
+R1 = H01 + BA + S + A1
+
+FORMS = {
+    'o1_s_ba': [(B1, H01 + S + BA + A1)],
+    'o2_s_bc': [(B1, H01 + S + BC + A1)],
+    'o3_bc_s': [(B1, H01 + BC + S + A1)],
+    'o4_s0_ba_az': [(B1, H01 + S0 + BA + A1Z)],
+    'o5_s_first': [(B1, S + H01 + BA + A1)],
+    'e1_s_a_b': [(B1, R1), (B2, S + '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'e2_a_s0_b': [(B1, R1), (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n' + S0 + '\t\tVector3 b(s.X, s.Y, h11 - h00);\n')],
+    'e3_s0_a_b': [(B1, R1), (B2, S0 + '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')],
+    'e4_a_s_basg': [(B1, R1), (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n' + S + '\t\tVector3 b;\n\t\tb = Vector3(s.X, s.Y, s.Z);\n')],
+    'e5_aasg_s_b': [(B1, R1), (B2, '\t\tVector3 a;\n\t\ta = Vector3(XSpacing, 0.0f, h10 - h00);\n' + S + '\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+}
+HYPOTHESIS = ('R10c hn6 (on the r1 tree form, 17, frame 0x40): branch 1 orders not yet measured (b declared, s, then b assigned; a '
+              'before b; no h01 local) and the else branch with s and b before a')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+B1 = ('\t\tfloat h01 = Get_Height(i, j + 1);\n\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n'
+      '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n')
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+H01 = '\t\tfloat h01 = Get_Height(i, j + 1);\n'
+S = '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n'
+A1 = '\t\tVector3 a(s.X, s.Y, s.Z);\n'
+
+FORMS = {
+    't1_bdecl_s_basg': [(B1, H01 + '\t\tVector3 b;\n' + S + '\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n' + A1)],
+    't9_s_a_basg': [(B1, H01 + S + A1 + '\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n')],
+    't10_bdecl_s_a_basg': [(B1, H01 + '\t\tVector3 b;\n' + S + A1 + '\t\tb = Vector3(0.0f, YSpacing, h01 - h00);\n')],
+    't11_no_h01': [(B1, '\t\tVector3 b;\n\t\tb = Vector3(0.0f, YSpacing, Get_Height(i, j + 1) - h00);\n' + S + A1)],
+    't12_h01_s_a_bc': [(B1, H01 + S + A1 + '\t\tVector3 b(0.0f, YSpacing, h01 - h00);\n')],
+    't5_else_s_b_a': [(B2, S + '\t\tVector3 b(s.X, s.Y, s.Z);\n\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n')],
+    't13_else_bdecl': [(B2, '\t\tVector3 b;\n\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n' + S + '\t\tb = Vector3(s.X, s.Y, s.Z);\n')],
+}
+HYPOTHESIS = ('R10c hn7 (on r1, 17): the else branch forwards s.X / s.Y and stores s.Z (the client the opposite, as in branch 1): '
+              's.Z dead in the else, one function-scope s assigned per branch (the client\'s s is at 0x2c in both), s before the if')
+FILE = 'app/shared/heightfield.cpp'
+SYMBOL = 'HeightMapClass::Get_Normal'
+ADDRESS = 0x464290
+
+S1 = '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n'
+B2 = ('\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n'
+      '\t\tVector3 b(XSpacing, YSpacing, h11 - h00);\n')
+N = '\tVector3 n;\n'
+
+FORMS = {
+    'u1_else_szdead': [(B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')],
+    'u5_fs_both': [(N, '\tVector3 n;\n\tVector3 s;\n'),
+                   (S1, '\t\ts = Vector3(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n'),
+                   (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\ts = Vector3(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'u6_fs_b1': [(N, '\tVector3 n;\n\tVector3 s;\n'),
+                 (S1, '\t\ts = Vector3(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n')],
+    'u7_before_if': [(N, '\tVector3 n;\n\tVector3 s(XSpacing, YSpacing, h11 - h00);\n'),
+                     (S1, '\t\tVector3 a(s.X, s.Y, s.Z);\n'),
+                     (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'u8_fs_both_set': [(N, '\tVector3 n;\n\tVector3 s;\n'),
+                       (S1, '\t\ts.Set(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(s.X, s.Y, s.Z);\n'),
+                       (B2, '\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\ts.Set(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 b(s.X, s.Y, s.Z);\n')],
+    'u9_b1_scomp_b2_s_b_szdead_bfirst': [(B2, '\t\tVector3 s(XSpacing, YSpacing, h11 - h00);\n\t\tVector3 a(XSpacing, 0.0f, h10 - h00);\n\t\tVector3 b(s.X, s.Y, h11 - h00);\n')],
+}
