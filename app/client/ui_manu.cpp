@@ -475,7 +475,7 @@ void UIManuClass::Unknown_54()
 	Initialize();
 }
 template<class C> C *Unknown_Find_Changed(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1 [Unknown_Find_Changed]: neutral (D10); existing ui_refinery.cpp predicate
-// NOT EXACT: inline budget (the nested PreviousAttempts lookup/Name boundary still differs; ManufactureComponents and Validity Casts 0x5B7210 / 0x5468D0 are recovered) (0x5B1230)
+// NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
 	Unknown_5B5320();
@@ -507,8 +507,8 @@ void UIManuClass::Unknown_60()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			AuxDataName name("Validity");
-			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)Unknown0BA0, name);
+			DeltaTemplateClass<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)
+			{ AuxDataName name("Validity"); validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >((DeltaContainer *)Unknown0BA0, name); }
 			if (Is_Validity_Attempt(validity->Value)) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
@@ -1448,7 +1448,7 @@ public:
 };
 
 
-// NOT EXACT: frame (the NegotiatedCost and ExpectedQuality finds out of line as the client, 0x5466A0 / 0x546710, through two inline layers, and the Casts as the client's; the stack slots differ) (0x5B4B10)
+// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); five dead size reads after the ExpectedQuality site (D272)
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyClass cost;
@@ -1458,9 +1458,9 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplateClass<float> *min = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, AuxDataName("MinimumQuality"));
-	DeltaTemplateClass<float> *max = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, AuxDataName("MaximumQuality"));
-	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(Unknown0BA0, "ExpectedQuality");
+	DeltaTemplateClass<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, name); }
+	DeltaTemplateClass<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Valid<DeltaTemplateClass<float> >((DeltaContainer *)Unknown0BA0, name); }
+	DeltaTemplateClass<float> *expected = Unknown_Find_Valid<DeltaTemplateClass<float> >(Unknown0BA0, "ExpectedQuality"); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size(); ((DeltaContainer *)Unknown0BA0)->Children.size();	// not the client's: five dead size reads (D272) after this site spend the budget backwards: this find goes out of line as the client's 0x546710 and the filter's inlines (exact at 5 with the block-scoped names; 4 res 34, 6 a cliff)
 
 
 
@@ -1500,13 +1500,13 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter = Unknown_Find_Valid<UIManuTechLevelFilterClass>((DeltaContainer *)Unknown0BA0, AuxDataName("TechLevelFilterBitfield"));
+	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Valid<UIManuTechLevelFilterClass>((DeltaContainer *)Unknown0BA0, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi
 	if (filter) { unsigned int bits = filter->Value;
 		for (int i = 1; i < 10; i++) {
 			Unknown_5B67C0(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}
-	(void)(Unknown0BA0 + 1);	// a dead member sum (D272): grows the inline budget at the end (trybatch res 65 -> 38 with the bits hoisted)
+	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
 Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10)  // NAME 3 [item_template_id]: the FAIL_IF's
