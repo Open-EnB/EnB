@@ -9,16 +9,16 @@
 List<DataNode<UnknownGadgetBase00Class *> *> GClass::_Nodes;	// 0xBE39F8 (table 0xAEAB58)
 DynamicVectorClass<GClass *> GClass::_DirtyList;				// 0xBE3A18 (table 0xAEAB5C)
 
-// NOT EXACT: order-only (0.65; the client saves esi before the first test, VC6 after the Is_Valid tests; fifteen forms, attempts.py show 0x4A17B0)
+// 0x4A17B0 calls each listed object's Unknown_08 (the list's end node, whose Next() is NULL, holds none)
 void GClass::Unknown_4A17B0()
 {
 	if (_Nodes.First()->Is_Valid()) {
 		DataNode<UnknownGadgetBase00Class *> *node = _Nodes.First();
 		while (node != NULL) {
+			// the client tests Next() itself and leaves the loop, then reads it again into next
+			if (node->Next() == NULL) break;
 			DataNode<UnknownGadgetBase00Class *> *next = node->Next();
-			if (next != NULL) {
-				node->Get()->Unknown_08();
-			}
+			node->Get()->Unknown_08();
 			node = next;
 		}
 	}

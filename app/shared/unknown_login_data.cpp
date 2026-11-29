@@ -14,6 +14,15 @@
 unsigned __int64 Unknown_8B4510(unsigned __int64 value);	// NAME 1 [Unknown_8B4510]: wwonline's 64-bit htonl (a byte-order probe, then two htonl)
 unsigned __int64 Unknown_8B4560(unsigned __int64 value);	// NAME 1 [Unknown_8B4560]: wwonline's 64-bit ntohl
 
+// 0x8C0F90 the quad pair's text: the client loads both of the value's halves before buf / size, as a
+// reference local bound to Accessor->Get() compiles (kv_pair.h's body loads them between the pushes;
+// the money pair's 0x4A7630, same bytes, delta_money.cpp)
+template<> char *KVPairTemplateClass<__int64>::Get_Value_String(char *buf, int size) const
+{
+	const __int64 &value = Accessor->Get();
+	return Value_To_String(buf, size, value);
+}
+
 // 0x8C06E0
 LoginCharacterClass::LoginCharacterClass() :
 	Slot(0), Sector(0), Galaxy_ID(0), Save_Count(0), ID(0), Account_ID(0), Admin_Level(0), GM_Flag(0),
