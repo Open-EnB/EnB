@@ -448,7 +448,7 @@ void MainViewClass::Unknown_50CCF0(float *znear, float *zfar)
 	FAIL_IF(!zfar) {return;}
 	float v = tan(Camera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(Camera->Get_Horizontal_FOV() * 0.5f);
-	*znear = (1.0f / WWMath::Sqrt(h * h + v * v + 1.0f)) * Orbitals->Unknown50;
+	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * Orbitals->Get_Unknown50();
 	float far_value = Orbitals->Unknown54; *zfar = far_value;
 }
 
@@ -611,7 +611,7 @@ WW3DErrorType MainViewClass::Render_Initializing()
 
 
 
-// NOT EXACT: masked residue 3 (0x50CCF0's far copy through a float local gives the client's early integer mov; left: the inlined 0x50CCF0 keeps the reciprocal in st(1), as 0x50E090); attempts.csv 0x50DB20
+
 WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Gas_Giant_Mode");
@@ -644,7 +644,7 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: masked residue 3 (the Unknown10FA-set branch first gives the client's 0x50D1E0 / 0x50E6A0 inlining; Get_Client() for the two Unknown10FA reads and 0x50CCF0's far copy through a float local give the client's registers; left: the inlined 0x50CCF0 keeps the reciprocal in st(1) and loads Unknown50 where ours multiplies by memory); attempts.csv 0x50E090
+
 WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Space_Mode");
@@ -684,7 +684,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	return(WW3D_ERROR_OK);
 }
 
-// NOT EXACT: functional from the pseudocode, masked residue 3 (the Unknown10FA-set branch first: VC6 spends the inline budget there as the client; Get_Client() for the two Unknown10FA reads and 0x50CCF0's far copy through a float local; left: the inlined 0x50CCF0's reciprocal in st(1), as 0x50E090); attempts.csv 0x50E6E0
+
 WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Planet_Mode");

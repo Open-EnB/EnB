@@ -457,7 +457,7 @@ void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fad
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
-// NOT EXACT: shape (0.83): the client reads the background colour as three dwords and the inlined 0x801D70 copies zfar as an integer before znear
+// NOT EXACT: masked residue 4: the client reads the background colour as three dwords (0x801D70 inlined as the client: a named reciprocal times Get_Unknown50, the far plane through a float local)
 int ScriptedMovieViewClass::Render(bool on)
 {
 
@@ -703,8 +703,8 @@ void ScriptedMovieViewClass::Unknown_801D70(float *znear, float *zfar)
 	G_ASSERT(OrbitalManager);
 	float v = tan(ScriptedCamera->Get_Vertical_FOV() * 0.5f);
 	float h = tan(ScriptedCamera->Get_Horizontal_FOV() * 0.5f);
-	*znear = (1.0f / WWMath::Sqrt(h * h + v * v + 1.0f)) * OrbitalManager->Unknown50;
-	*zfar = OrbitalManager->Get_Unknown54();
+	float scale = 1.0f / WWMath::Sqrt(h * h + v * v + 1.0f); *znear = scale * OrbitalManager->Get_Unknown50();
+	float far_value = OrbitalManager->Unknown54; *zfar = far_value;
 }
 
 

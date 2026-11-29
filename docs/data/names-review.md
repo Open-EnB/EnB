@@ -6055,7 +6055,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_50CC10` | `app/client/mainview.cpp:416` | untagged neutral name (D10) |
 | 1 | `Unknown28` | `app/client/mainview.cpp:427` | untagged neutral name (D10) |
 | 1 | `Unknown_50CCF0` | `app/client/mainview.cpp:445` | untagged neutral name (D10) |
-| 1 | `Unknown50` | `app/client/mainview.cpp:451` | untagged neutral name (D10) |
+| 1 | `Get_Unknown50` | `app/client/mainview.cpp:451` | untagged neutral name (D10) |
 | 1 | `Unknown54` | `app/client/mainview.cpp:452` | untagged neutral name (D10) |
 | 1 | `Unknown_50CE00` | `app/client/mainview.cpp:455` | untagged neutral name (D10) |
 | 1 | `Unknown_50CF70` | `app/client/mainview.cpp:474` | untagged neutral name (D10) |
@@ -8356,8 +8356,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_801D70` | `app/client/scriptedmovie.cpp:476` | untagged neutral name (D10) |
 | 1 | `Unknown_801AE0` | `app/client/scriptedmovie.cpp:477` | untagged neutral name (D10) |
 | 1 | `Unknown_801C40` | `app/client/scriptedmovie.cpp:478` | untagged neutral name (D10) |
-| 1 | `Unknown50` | `app/client/scriptedmovie.cpp:706` | untagged neutral name (D10) |
-| 1 | `Get_Unknown54` | `app/client/scriptedmovie.cpp:707` | untagged neutral name (D10) |
+| 1 | `Get_Unknown50` | `app/client/scriptedmovie.cpp:706` | untagged neutral name (D10) |
+| 1 | `Unknown54` | `app/client/scriptedmovie.cpp:707` | untagged neutral name (D10) |
 | 1 | `Unknown_7FF3D0` | `app/client/scriptedmovie.cpp:715` | untagged neutral name (D10) |
 | 1 | `Unknown_802B20` | `app/client/scriptedmovie.cpp:744` | untagged neutral name (D10) |
 | 1 | `Unknown_5B9410` | `app/client/scriptedmovie.cpp:756` | untagged neutral name (D10) |
@@ -23155,8 +23155,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `ini` | `app/shared/orbitalmanager.h:34` | neutral |
 | 1 | `Unknown_4F38E0` | `app/shared/orbitalmanager.h:34` | untagged neutral name (D10) |
 | 1 | `Unknown_4F3EF0` | `app/shared/orbitalmanager.h:35` | untagged neutral name (D10) |
-| 1 | `Get_Unknown54` | `app/shared/orbitalmanager.h:36` | neutral (D10): the member it returns |
-| 1 | `Unknown54` | `app/shared/orbitalmanager.h:36` | untagged neutral name (D10) |
+| 1 | `Get_Unknown50` | `app/shared/orbitalmanager.h:36` | neutral (D10): the member it returns |
+| 1 | `Unknown50` | `app/shared/orbitalmanager.h:36` | untagged neutral name (D10) |
 | 1 | `camera, time, planet` | `app/shared/orbitalmanager.h:38` | what Update passes |
 | 1 | `obj` | `app/shared/orbitalmanager.h:39` | neutral |
 | 1 | `Unknown_4F5090` | `app/shared/orbitalmanager.h:39` | untagged neutral name (D10) |
@@ -23180,7 +23180,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown34` | `app/shared/orbitalmanager.h:53` | untagged neutral name (D10) |
 | 1 | `Unknown40` | `app/shared/orbitalmanager.h:54` | untagged neutral name (D10) |
 | 1 | `Unknown4C` | `app/shared/orbitalmanager.h:55` | untagged neutral name (D10) |
-| 1 | `Unknown50` | `app/shared/orbitalmanager.h:56` | untagged neutral name (D10) |
+| 1 | `Unknown54` | `app/shared/orbitalmanager.h:57` | untagged neutral name (D10) |
 | 1 | `Unknown58` | `app/shared/orbitalmanager.h:58` | untagged neutral name (D10) |
 | 1 | `Unknown88` | `app/shared/orbitalmanager.h:62` | untagged neutral name (D10) |
 | 1 | `UnknownD8` | `app/shared/orbitalmanager.h:63` | untagged neutral name (D10) |
