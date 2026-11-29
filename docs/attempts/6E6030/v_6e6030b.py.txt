@@ -1,0 +1,56 @@
+HYPOTHESIS = "0x6E6030 (raw 4): the client packs operator-'s result temporary into p's slot; p's / ax's / ay's / k's declaration places and a struct of p's halves change VC6's packing (night 2026-11-28 C1: frame packing follows named locals)"
+FILE = 'app/client/eff_line.cpp'
+SYMBOL = 'LineEffectClass::Unknown_6E6030'
+ADDRESS = 0x6E6030
+
+PDECL = """			float depth = view_start.Z - view_end.Z;
+			Vector2 p;
+"""
+AXAY = """			float ax = (float)fabs(p.X);
+			float ay = (float)fabs(p.Y);
+			if (ax < 1.0f && ay < 1.0f) {
+"""
+K = """				float k = (1.0f / depth) * view_start.Z;
+"""
+FORMS = {
+    'p_top_block': [(PDECL, """			float depth = view_start.Z - view_end.Z;
+"""), ("""			Vector2 vmin;
+			Vector2 vmax;
+""", """			Vector2 vmin;
+			Vector2 vmax;
+			Vector2 p;
+""")],
+    'p_before_depth': [(PDECL, """			Vector2 p;
+			float depth = view_start.Z - view_end.Z;
+""")],
+    'axay_block': [(AXAY, """			float ax, ay;
+			ax = (float)fabs(p.X);
+			ay = (float)fabs(p.Y);
+			if (ax < 1.0f && ay < 1.0f) {
+""")],
+    'k_outer': [(PDECL, """			float depth = view_start.Z - view_end.Z;
+			float k;
+			Vector2 p;
+"""), (K, """				k = (1.0f / depth) * view_start.Z;
+""")],
+    'q_in_branch_named': [("""				if (ax < ay) {
+					p = p / ay - p;
+				} else {
+					p = p / ax - p;
+				}
+""", """				if (ax < ay) {
+					Vector2 q = p / ay;
+					p = q - p;
+				} else {
+					Vector2 q = p / ax;
+					p = q - p;
+				}
+""")],
+    'p_fn_scope': [(PDECL, """			float depth = view_start.Z - view_end.Z;
+"""), ("""	if (Get_Flag(16) || Get_Flag(17)) {
+		Vector3 view_start;
+""", """	Vector2 p;
+	if (Get_Flag(16) || Get_Flag(17)) {
+		Vector3 view_start;
+""")],
+}
