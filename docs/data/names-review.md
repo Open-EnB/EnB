@@ -2640,9 +2640,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown10BC` | `app/client/ctrngadg.cpp:131` | untagged neutral name (D10) |
 | 1 | `Unknown_68` | `app/client/ctrngadg.cpp:145` | untagged neutral name (D10) |
 | 1 | `Unknown28` | `app/client/ctrngadg.cpp:169` | untagged neutral name (D10) |
-| 1 | `Unknown_5153B0` | `app/client/ctrngadg.cpp:206` | untagged neutral name (D10) |
-| 1 | `Unknown_515400` | `app/client/ctrngadg.cpp:210` | untagged neutral name (D10) |
-| 1 | `Unknown_6C` | `app/client/ctrngadg.cpp:213` | untagged neutral name (D10) |
+| 1 | `Unknown_5153B0` | `app/client/ctrngadg.cpp:187` | untagged neutral name (D10) |
+| 1 | `Unknown_515400` | `app/client/ctrngadg.cpp:214` | untagged neutral name (D10) |
+| 1 | `Unknown_6C` | `app/client/ctrngadg.cpp:217` | untagged neutral name (D10) |
 | 1 | `Unknown_54` | `app/client/ctrngadg.h:7` | untagged neutral name (D10) |
 | 1 | `x, y, width, height, client` | `app/client/ctrngadg.h:28` | what the cockpit passes (0, 0, 640, 480) |
 | 1 | `event, x, y, mask` | `app/client/ctrngadg.h:29` | GadgetClass's |
