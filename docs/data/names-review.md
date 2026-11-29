@@ -10,7 +10,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4974 |
+| 2 | describes what the code does | 4976 |
 | 1 | neutral placeholder | 24396 |
 
 ## For review (score 3 and below)
@@ -4958,7 +4958,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_685680` | `app/client/gd_text_editor.cpp:143` | untagged neutral name (D10) |
 | 1 | `Unknown_B08CC4` | `app/client/gd_text_editor.cpp:144` | untagged neutral name (D10) |
 | 1 | `Unknown_6D5B10` | `app/client/gd_text_editor.cpp:184` | untagged neutral name (D10) |
-| 1 | `Unknown47C` | `app/client/gd_text_editor.cpp:194` | untagged neutral name (D10) |
 | 1 | `Unknown_BE5F24` | `app/client/gd_text_editor.cpp:224` | untagged neutral name (D10) |
 | 1 | `Unknown_6735A0` | `app/client/gd_text_editor.cpp:268` | untagged neutral name (D10) |
 | 1 | `Unknown_6732F0` | `app/client/gd_text_editor.cpp:271` | untagged neutral name (D10) |
@@ -6423,7 +6422,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `NAV_LINE_Z` | `app/client/nav_list_line_draw.cpp:32` | what it is |
 | 1 | `NavLineClass` | `app/client/nav_list_line_draw.cpp:36` | neutral (D10): what it draws |
 | 1 | `Unknown_466920Class` | `app/client/nav_list_line_draw.cpp:36` | untagged neutral name (D10) |
-| 1 | `width, color, opacity, sort` | `app/client/nav_list_line_draw.cpp:39` | the base's |
+| 1 | `sort, width, color, opacity` | `app/client/nav_list_line_draw.cpp:39` | the base's (sort first: 0x7B99C0 loads Sort after Color.X) |
 | 1 | `Unknown_7B9CD0` | `app/client/nav_list_line_draw.cpp:49` | untagged neutral name (D10) |
 | 1 | `Unknown_In_Scene` | `app/client/nav_list_line_draw.cpp:53` | untagged neutral name (D10) |
 | 1 | `Unknown_7B99C0` | `app/client/nav_list_line_draw.cpp:63` | untagged neutral name (D10) |
@@ -16657,6 +16656,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Scan_Find` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
 | 1 | `Unknown_Scan_Changed_Field` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
 | 1 | `Unknown_Scan_Changed` | `app/client/ui_scan.cpp:542` | untagged neutral name (D10) |
+| 1 | `Scan_Clock` | `app/client/ui_scan.cpp:544` | neutral (D10) |
+| 1 | `Unknown10BC` | `app/client/ui_scan.cpp:544` | untagged neutral name (D10) |
 | 1 | `Unknown_Find_Changed_Field` | `app/client/ui_scan.cpp:545` | neutral (D10) |
 | 1 | `Unknown_496AE0` | `app/client/ui_scan.cpp:548` | untagged neutral name (D10) |
 | 1 | `robj, sort_level, dec_if_match` | `app/client/ui_scan.cpp:549` | ui_cpit.cpp's |
@@ -16670,7 +16671,6 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_Set_Sort_Level` | `app/client/ui_scan.cpp:581` | untagged neutral name (D10) |
 | 1 | `Unknown_59E600` | `app/client/ui_scan.cpp:587` | untagged neutral name (D10) |
 | 1 | `Unknown_60EC70` | `app/client/ui_scan.cpp:588` | untagged neutral name (D10) |
-| 1 | `Unknown10BC` | `app/client/ui_scan.cpp:588` | untagged neutral name (D10) |
 | 1 | `Unknown_60ECA0` | `app/client/ui_scan.cpp:591` | untagged neutral name (D10) |
 | 1 | `Unknown` | `app/client/ui_scan.cpp:617` | untagged neutral name (D10) |
 | 1 | `Unknown14` | `app/client/ui_scan.cpp:619` | untagged neutral name (D10) |
@@ -24645,6 +24645,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Make_Folder` | `app/client/avatar_file.h:55` | what it does |
 | 2 | `sclient, vp` | `app/client/avatar_pip.h:42` | the FAIL_IFs'; NAME 1 [arg]: neutral |
 | 2 | `BackInterfaceClass` | `app/client/backint.h:17` | the member's name 'BackInterface' (the scripted movie's asserts, 0x804800) and the file's |
+| 2 | `Rotate_Bar` | `app/client/bar2d.cpp:10` | describes what it does (not in the client: an inline layer, notes at the end) |
 | 2 | `Bar2DClass` | `app/client/bar2d.h:25` | bar2d.cpp's class (the file name, Westwood's Class suffix, Rectangle3DClass's precedent) |
 | 2 | `color0..3, height, width, x, y, percent, rate, orientation` | `app/client/bar2d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/bar2d.h:35` | E&B's class id |
@@ -26412,7 +26413,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Current_Camera_Mode` | `app/client/soptions.h:45` | what it returns |
 | 2 | `Load_Camera_Mode` | `app/client/soptions.h:49` | what it does  // NAME 1 [ini, section]: the arguments' order is unchecked |
 | 2 | `LastCameraMode` | `app/client/soptions.h:65` | what it holds |
-| 2 | `SoundManager` | `app/client/sound_manager.cpp:128` | what it holds |
+| 2 | `SoundManager` | `app/client/sound_manager.cpp:132` | what it holds |
 | 2 | `Name` | `app/client/sound_manager.h:30` | what 0x75AE30 stores (nstrdup of its name) |
 | 2 | `std:` | `app/client/sound_manager.h:44` | what they hold |
 | 2 | `Sounds` | `app/client/sound_manager.h:45` | what they hold |
@@ -28444,6 +28445,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Create_Constant` | `app/shared/boolpars.h:182` | describes what it does |
 | 2 | `Create_Function` | `app/shared/boolpars.h:183` | describes what it does |
 | 2 | `Get_Callback` | `app/shared/boolpars.h:184` | describes what it does |
+| 2 | `Parse_Or_Unrolled` | `app/shared/boolpars.h:185` | describes what it does |
 | 2 | `Iterator` | `app/shared/callback_manager.h:77` | the assert's variable 'iter' (its member is 'Iter') |
 | 2 | `Type` | `app/shared/chat_edit_stream.h:17` | 0x4C45B0's 'type' assert |
 | 2 | `Chat_Filter_Strip_Spaces` | `app/shared/chat_filter.cpp:6` | erases the spaces |
