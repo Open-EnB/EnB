@@ -10,7 +10,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4973 |
+| 2 | describes what the code does | 4974 |
 | 1 | neutral placeholder | 24394 |
 
 ## For review (score 3 and below)
@@ -25139,6 +25139,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Client` | `app/client/extrap.h:293` | what the state passes |
 | 2 | `LeaderID` | `app/client/extrap.h:294` | the packet's LeaderID |
 | 2 | `Offset` | `app/client/extrap.h:295` | the packet's Offset |
+| 2 | `Empty_Cell` | `app/client/font32bit.cpp:104` | inline only: Make_Proportional's cell for a character with no pixels (the layer gives the client's registers in 0x6BC120's fallback) |
 | 2 | `Get_Line_Spacing` | `app/client/font32bit.h:28` | the height plus YSpacing |
 | 2 | `Get_Text_Width` | `app/client/font32bit.h:29` | String_Pixel_Width scaled to the screen width |
 | 2 | `Get_Char_Width` | `app/client/font32bit.h:30` | Char_Pixel_Width, scaled |
