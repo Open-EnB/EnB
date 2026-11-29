@@ -1,0 +1,64 @@
+Claim 361: rebuild ScriptedMovieViewClass::Unknown_8020B0
+
+Base: 94f75ea2a4486718c947729216755cbf4e70775a.
+Source: app/client/scriptedmovie.cpp. Final source SHA-256:
+cdc643cd99acf18066f923aec9feba4f65266e0856eb715222e3f76dc2e61020
+
+One new source form solved the target: use genuine primary/secondary halves
+and std::pair value construction at each of the four push_back sites. The
+November 21 exact Avatar sibling established copy construction at 0x780AC0;
+the October 30 movie attempts had incorrectly called it assignment. Assignment
+remains distinct at 0x62A5D0 despite the identical 31-byte body. No header,
+custom helper, pragma, synthetic operation or compiler flag change was needed.
+
+Target: 410 executable bytes, 117 instructions, 13 references and one EH
+cleanup state, all independently audited against retail. The first three
+half-copy constructors are out of line, the last inlines; the temporary frame
+is 0x40 as in the client. Four ordered pair values retain metal/a and metal/b,
+then the same ship helper receives the vector. The 31-byte constructor has
+no references or EH. All 161 original exact functions in this source retain
+their complete fixed bytes, reference targets/addends/literal payloads and
+EH handler, FuncInfo, predecessor and cleanup graphs.
+
+The first single-TU diagnostic was 160 -> 163, but 0x603EC0 was already credited
+to this source in master through full-app context. It is not a new gain. The
+canonical comparison is 43,037 -> 43,039 file/address pairs, +2, zero lost:
+  app/scriptedmovie: 0x8020B0, newly matched global function;
+  app/scriptedmovie: 0x780AC0, additional holder of an existing Avatar function.
+Canonical metadata adds the two source pairs and the Avatar shared-holder flag.
+No unrelated gains or moves are counted.
+
+Root independently compiled all 760 baseline app sources; all 43,037 recorded
+pairs reproduced, with no changed metadata. Pre-commit metadata staging then
+used one freshly compiled final-source movie object and 759 byte-preserved
+baseline objects from unchanged TUs with identical flags/defines/include order,
+source hashes and source-alias spelling. Actual upstream verify.verify,
+verify.save_called and ledger.save_state performed the complete app-context
+matching and metadata serialization. This staging step is explicitly not
+represented as a fresh full-library compile. The final committed preflight
+rebuilds all 760 app sources separately; its result is reported in the handoff.
+
+The initial candidate and final marker-only cleanup have separate source-only
+JSON patch records. One worker candidate was compiled. Root's final-source
+formatting compile and canonical baseline/candidate builds are verification
+controls, not new source hypotheses. No compiler-invalid, semantic-invalid,
+guard-failed or generated-but-untested candidate forms exist. The final marker
+removal preserves every assertion/log physical line and expression.
+
+The fresh Terra xhigh group review corroborated semantics and exact external
+bindings using source-identical independent owner/caller objects. The old
+explain.py symbol spelling is stale after the already adopted std::pair type:
+root bound the new mangled 0x80EFF0 reference to its freshly compiled exact
+29-byte shiputils owner and exact packet caller. It was not an assumed alias.
+The full target audit passes using actual current full-app match bindings.
+No unmatched claimed functions remain, so Sol/Astra escalation was unnecessary.
+
+Replay JSON source inputs against base_revision, verify base_sha256, apply edits
+in reverse offset order and verify input_sha256. Both replay roundtrips passed.
+Proof receipts and scripts accept explicit objects/paths; no binaries, retail
+listings, captures or install-folder data are included. Baseline and candidate
+source/object hashes bind each receipt. Current detailed scratch and final
+post-commit receipts are under .work/claim-361.
+
+Models: gpt-6.1-terra high (individual) and xhigh (fresh group review), with
+Codex coordinator integration/proof. Accountable: @vessellaj.
