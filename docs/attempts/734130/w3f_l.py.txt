@@ -1,0 +1,17 @@
+import os, runpy
+_j = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v734j.py'))
+HYPOTHESIS = '0x734130 l: the null-object early return (k) spends budget: sweep the identity layer count k 0..3 with it, and dead sums'
+FILE = _j['FILE']; SYMBOL = ''; ADDRESS = _j['ADDRESS']
+OLD = _j['OLD']; NEW = _j['NEW']; first_k = _j['first_k']
+rep = _j['g']['rep']
+A = 'if (object) { unsigned id = sclient->AvatarID;'
+E = 'if (!object) return(true); { unsigned id = sclient->AvatarID;'
+END = '\treturn(true);\n}\n'
+def sums(s, k):
+    t = ' '.join('(void)(sclient->Unknown10D0 + %d);' % (i + 1) for i in range(k))
+    return s[:-len(END)] + '\t' + t + ' return(true);\n}\n' if k else s
+FORMS = {}
+for k in range(0, 4):
+    FORMS['e%d' % k] = [(OLD, rep(first_k(NEW, k)[0], A, E))]
+for s in (1, 2, 3):
+    FORMS['e3s%d' % s] = [(OLD, sums(rep(first_k(NEW, 3)[0], A, E), s))]
