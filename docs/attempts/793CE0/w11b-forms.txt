@@ -1,0 +1,90 @@
+HYPOTHESIS = ('0x793CE0 W11b batch 1: register-only (23): tonight\'s int-local lever (0x797770: the find\'s id in an '
+              'int local first shifts the temp rotation) at the Find_Object site, the spline state\'s start time as an int '
+              'local (r15 / r17 load Client->Unknown10BC into esi), and the drift sign as a float local (r12)')
+FILE = 'app/client/camctrl_land.cpp'
+SYMBOL = ''
+ADDRESS = 0x793CE0
+
+FIND_OLD = '\tClientObjectClass *target = Client->Find_Object(Client->Unknown13B8);\n'
+FIND_NEW = '\tint id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);\n'
+NEW_OLD = '\tUnknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+NEW_ST = '\tint start = Client->Unknown10BC; Unknown718510Class *state = new Unknown718510Class(start, start + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+NEW_SE = '\tint start = Client->Unknown10BC; int end = start + 4000; Unknown718510Class *state = new Unknown718510Class(start, end, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+NEW_PS = '\tPositionalStateClass *old = ship->PositionalState; Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, old);\n'
+DR_OLD = '\tUnknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;\n'
+DR_NEW = '\tfloat drift = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30; Unknown0C->Unknown38 = drift;\n'
+
+FIND = [(FIND_OLD, FIND_NEW)]
+FORMS = {
+    'id': FIND,
+    'st': [(NEW_OLD, NEW_ST)],
+    'se': [(NEW_OLD, NEW_SE)],
+    'ps': [(NEW_OLD, NEW_PS)],
+    'dr': [(DR_OLD, DR_NEW)],
+    'idst': FIND + [(NEW_OLD, NEW_ST)],
+    'idse': FIND + [(NEW_OLD, NEW_SE)],
+    'iddr': FIND + [(DR_OLD, DR_NEW)],
+    'idstdr': FIND + [(NEW_OLD, NEW_ST), (DR_OLD, DR_NEW)],
+}
+HYPOTHESIS = ('0x793CE0 W11b batch 2: on id (19, int-local lever 0x797770): the rest is one temp-register rotation '
+              '(r12 eax/ecx, r13 ecx/eax, r15, r17): more rotation shifters: the random flip as an int local, the '
+              'module block local dropped or widened, a self = this block local (night lever 2), unsigned id')
+FILE = 'app/client/camctrl_land.cpp'
+SYMBOL = ''
+ADDRESS = 0x793CE0
+
+FIND_OLD = '\tClientObjectClass *target = Client->Find_Object(Client->Unknown13B8);\n'
+FIND_NEW = '\tint id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);\n'
+FIND_U = '\tunsigned id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);\n'
+DR_OLD = '\tUnknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;\n'
+DR_SG = '\tint flip = Unknown_BDB1C0(0, 1); Unknown0C->Unknown38 = flip ? Unknown_B04D30 : -Unknown_B04D30;\n'
+DR_SELF = '\t{ LandCameraControllerClass *self = this; self->Unknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30; }\n'
+M3C_OLD = '\tUnknown0C->Unknown3C = 2;\n'
+M3C_SELF = '\t{ LandCameraControllerClass *self = this; self->Unknown0C->Unknown3C = 2; }\n'
+M3C_INT = '\tint axis = 2; Unknown0C->Unknown3C = axis;\n'
+BLK_OLD = '\t{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }\n'
+BLK_NO = '\tUnknown0C->Unknown08[0] = tm[0]; Unknown0C->Unknown08[1] = tm[1]; Unknown0C->Unknown08[2] = tm[2];\n'
+BLK_FN = '\tCameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2];\n'
+CALL_OLD = '\tUnknown0C->Unknown_04();\n'
+CALL_SELF = '\t{ LandCameraControllerClass *self = this; self->Unknown0C->Unknown_04(); }\n'
+
+ID = [(FIND_OLD, FIND_NEW)]
+FORMS = {
+    'u': [(FIND_OLD, FIND_U)],
+    'sg': ID + [(DR_OLD, DR_SG)],
+    'dself': ID + [(DR_OLD, DR_SELF)],
+    'mself': ID + [(M3C_OLD, M3C_SELF)],
+    'cself': ID + [(CALL_OLD, CALL_SELF)],
+    'axis': ID + [(M3C_OLD, M3C_INT)],
+    'nob': ID + [(BLK_OLD, BLK_NO)],
+    'fn': ID + [(BLK_OLD, BLK_FN)],
+    'sgaxis': ID + [(DR_OLD, DR_SG), (M3C_OLD, M3C_INT)],
+}
+HYPOTHESIS = ('0x793CE0 W11b batch 3: on id (19): int locals at other first sites to shift the temp rotation further '
+              '(0x797770 lever): the first random flip as an int, the tangent indices as int locals, the clock as unsigned')
+FILE = 'app/client/camctrl_land.cpp'
+SYMBOL = ''
+ADDRESS = 0x793CE0
+
+FIND_OLD = '\tClientObjectClass *target = Client->Find_Object(Client->Unknown13B8);\n'
+FIND_NEW = '\tint id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);\n'
+F1_OLD = '\tif (Unknown_BDB1C0(0, 1)) {\n\t\tside = -side;\n'
+F1_NEW = '\tint flip = Unknown_BDB1C0(0, 1); if (flip) {\n\t\tside = -side;\n'
+NEW_OLD = '\tUnknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+NEW_U = '\tunsigned now = Client->Unknown10BC; Unknown718510Class *state = new Unknown718510Class(now, now + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+NEW_SC = '\tSpaceClientClass *client = Client; Unknown718510Class *state = new Unknown718510Class(client->Unknown10BC, client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);\n'
+T0_OLD = '\tspline->Set_Tangents(0, -dir, -dir);\n'
+T0_NEW = '\tint key = 0; spline->Set_Tangents(key, -dir, -dir);\n'
+T1_OLD = '\tspline->Set_Tangents(1, tangent1, tangent1);\n'
+T1_NEW = '\tint key1i = 1; spline->Set_Tangents(key1i, tangent1, tangent1);\n'
+
+ID = [(FIND_OLD, FIND_NEW)]
+FORMS = {
+    'f1': ID + [(F1_OLD, F1_NEW)],
+    'now': ID + [(NEW_OLD, NEW_U)],
+    'sc': ID + [(NEW_OLD, NEW_SC)],
+    't0': ID + [(T0_OLD, T0_NEW)],
+    't1': ID + [(T1_OLD, T1_NEW)],
+    'f1sc': ID + [(F1_OLD, F1_NEW), (NEW_OLD, NEW_SC)],
+    'f1t0': ID + [(F1_OLD, F1_NEW), (T0_OLD, T0_NEW)],
+}

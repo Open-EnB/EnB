@@ -109,10 +109,10 @@ void LandCameraControllerClass::Stop()
 }
 
 // @0x793CE0
-// NOT EXACT: registers only (432/432 rows, the client's stack slots; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
+// NOT EXACT: registers only (432/432 rows, the client's stack slots, residue 19; the target's id in an int local as 0x797770 fixes both early exits' vtable registers; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void LandCameraControllerClass::Unknown_793CE0()
 {
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13B8);
+	int id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);
 	FAIL_IF(!target) {
 		return;
 	}
