@@ -10,7 +10,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4972 |
+| 2 | describes what the code does | 4973 |
 | 1 | neutral placeholder | 24394 |
 
 ## For review (score 3 and below)
@@ -5120,7 +5120,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_6D8A80` | `app/client/gutter_data.cpp:100` | untagged neutral name (D10) |
 | 1 | `Unknown_6FFC80` | `app/client/gutter_data.cpp:101` | untagged neutral name (D10) |
 | 1 | `Unknown_6D87D0` | `app/client/gutter_data.cpp:105` | untagged neutral name (D10) |
-| 1 | `Unknown_6FFFF0` | `app/client/gutter_data.cpp:129` | untagged neutral name (D10) |
+| 1 | `Unknown_6FFFF0` | `app/client/gutter_data.cpp:128` | untagged neutral name (D10) |
 | 1 | `Unknown_700670` | `app/client/gutter_data.cpp:131` | untagged neutral name (D10) |
 | 1 | `Unknown_700400` | `app/client/gutter_data.cpp:135` | untagged neutral name (D10) |
 | 1 | `Unknown_7283F0` | `app/client/gutter_data.cpp:135` | untagged neutral name (D10) |
@@ -22524,8 +22524,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `unknown_changes.cpp` | `app/shared/auxdata/unknown_changes.cpp:3` | provisional file name: the object 0x4AB580-0x4AC250 has no assert and no __FILE__ |
 | 1 | `Unknown7C` | `app/shared/auxdata/unknown_changes.cpp:78` | untagged neutral name (D10) |
 | 1 | `Unknown70` | `app/shared/auxdata/unknown_changes.cpp:85` | untagged neutral name (D10) |
-| 1 | `Unknown98` | `app/shared/auxdata/unknown_changes.cpp:127` | untagged neutral name (D10) |
-| 1 | `Unknown_34` | `app/shared/auxdata/unknown_changes.cpp:262` | untagged neutral name (D10) |
+| 1 | `Unknown98` | `app/shared/auxdata/unknown_changes.cpp:135` | untagged neutral name (D10) |
+| 1 | `Unknown_34` | `app/shared/auxdata/unknown_changes.cpp:270` | untagged neutral name (D10) |
 | 1 | `unknown_changes.h` | `app/shared/auxdata/unknown_changes.h:4` | provisional file name, the object has no __FILE__ |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/unknown_changes.h:8` | untagged neutral name (D10) |
 | 1 | `Unknown_48` | `app/shared/auxdata/unknown_changes.h:9` | untagged neutral name (D10) |
@@ -28743,24 +28743,24 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Create` | `app/shared/lookup_table.h:40` | what it does |
 | 2 | `Create` | `app/shared/lookup_table.h:50` | what it does |
 | 2 | `std:` | `app/shared/lookup_table.h:52` | the ini key |
-| 2 | `LookupSampleStruct` | `app/shared/lookup_table.h:56` | what it holds (8 bytes) |
-| 2 | `Index` | `app/shared/lookup_table.h:58` | what it holds |
-| 2 | `Value` | `app/shared/lookup_table.h:59` | what it holds |
-| 2 | `SampledLookupTableClass` | `app/shared/lookup_table.h:64` | what it holds |
-| 2 | `Find_Samples` | `app/shared/lookup_table.h:71` | what it does |
-| 2 | `std:` | `app/shared/lookup_table.h:73` | what it holds |
-| 2 | `Create` | `app/shared/lookup_table.h:103` | what it does |
-| 2 | `InterpolatedLookupTableClass` | `app/shared/lookup_table.h:107` | the ini's type name |
-| 2 | `Create` | `app/shared/lookup_table.h:113` | what it does |
-| 2 | `LookupTableSetClass` | `app/shared/lookup_table.h:117` | what it holds |
-| 2 | `x4ED0B0` | `app/shared/lookup_table.h:123` | what it does |
-| 2 | `Get` | `app/shared/lookup_table.h:124` | what it does |
-| 2 | `Load` | `app/shared/lookup_table.h:126` | what it does |
-| 2 | `LookupTableManagerClass` | `app/shared/lookup_table.h:132` | what it does |
-| 2 | `Init` | `app/shared/lookup_table.h:135` | what it does |
-| 2 | `Shutdown` | `app/shared/lookup_table.h:136` | what it does |
-| 2 | `Lookup` | `app/shared/lookup_table.h:137` | what it does |
-| 2 | `Get_Table` | `app/shared/lookup_table.h:138` | what it does |
+| 2 | `LookupSampleStruct` | `app/shared/lookup_table.h:57` | what it holds (8 bytes) |
+| 2 | `Index` | `app/shared/lookup_table.h:60` | what it holds |
+| 2 | `Value` | `app/shared/lookup_table.h:61` | what it holds |
+| 2 | `SampledLookupTableClass` | `app/shared/lookup_table.h:66` | what it holds |
+| 2 | `Find_Samples` | `app/shared/lookup_table.h:73` | what it does |
+| 2 | `std:` | `app/shared/lookup_table.h:75` | what it holds |
+| 2 | `Create` | `app/shared/lookup_table.h:105` | what it does |
+| 2 | `InterpolatedLookupTableClass` | `app/shared/lookup_table.h:109` | the ini's type name |
+| 2 | `Create` | `app/shared/lookup_table.h:115` | what it does |
+| 2 | `LookupTableSetClass` | `app/shared/lookup_table.h:119` | what it holds |
+| 2 | `x4ED0B0` | `app/shared/lookup_table.h:125` | what it does |
+| 2 | `Get` | `app/shared/lookup_table.h:126` | what it does |
+| 2 | `Load` | `app/shared/lookup_table.h:128` | what it does |
+| 2 | `LookupTableManagerClass` | `app/shared/lookup_table.h:134` | what it does |
+| 2 | `Init` | `app/shared/lookup_table.h:137` | what it does |
+| 2 | `Shutdown` | `app/shared/lookup_table.h:138` | what it does |
+| 2 | `Lookup` | `app/shared/lookup_table.h:139` | what it does |
+| 2 | `Get_Table` | `app/shared/lookup_table.h:140` | what it does |
 | 2 | `message.h` | `app/shared/message.h:17` | chosen file name (D198): the object has no __FILE__ |
 | 2 | `MessageRecordClass` | `app/shared/message.h:34` | what it holds, one reported message (D198) |
 | 2 | `To_String` | `app/shared/message.h:40` | what it does |
@@ -29378,6 +29378,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `Releases_` | `app/wwudp/cordmgr.h:154` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `KeyPair` | `app/wwudp/cordmgr.h:161` | what it holds |
 | 2 | `Reset_Channel` | `app/wwudp/unknown_84df30.cpp:17` | Reset's body |
+| 2 | `Message_Count` | `app/wwudp/unknown_84df30.cpp:57` | what it returns |
 | 2 | `AckRound` | `app/wwudp/unknown_85bf30.cpp:80` | 0xBB1DB4 |
 | 2 | `AckGrowth` | `app/wwudp/unknown_85bf30.cpp:81` | 0xBF411C the window growth this round, all connections |
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:110` | 0xBB1DB8 |
@@ -29879,7 +29880,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 3 | `ACTIONTYPE_MAX` | `app/client/sclient.cpp:4752` | the assert's (Unknown120C's two queues) |
 | 3 | `confirmedlist` | `app/client/sclient.cpp:5035` | the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue |
 | 3 | `confirmedlist, chat_panel` | `app/client/sclient.cpp:5070` | the FAIL_IFs'  // NAME 1 [timedlist]: 0x74EB00's queue |
-| 3 | `confirmedlist` | `app/client/sclient.cpp:5182` | the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue |
+| 3 | `confirmedlist` | `app/client/sclient.cpp:5183` | the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue |
 | 3 | `sclient.h` | `app/client/sclient.h:21` | header name assumed from the class |
 | 3 | `CameraManagerClass` | `app/client/sclient.h:88` | class-from-file (D24) for camera_manager.cpp (constructor 0x798D20, 0x4C bytes) |
 | 3 | `GroupInterface` | `app/client/sclient.h:90` | class-from-file (D24) for ui_group.cpp (the main view's +0x1D8; cpacket.cpp: CLIENT_CHAT_EVENT 165) |
