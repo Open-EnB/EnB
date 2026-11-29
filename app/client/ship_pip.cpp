@@ -291,7 +291,7 @@ void ShipPIPClass::Unknown_80()
 	}
 }
 
-// NOT EXACT: ShipPIPClass, frame (residue 18, sub esp 0xA0 against 0xAC: +0x6C is a Matrix3D temporary (the client's 48 bytes at esp+0x80) of a product the compiler folds (X, Y = one fld of 0.0); ours also keeps the product Vector3 in memory and sends Row1.W, not Row0.W, through it)
+// +0x6C is an identity Matrix3D local post-translated in Z (the client's 48 bytes at esp+0x80; Translate_Z folds the identity's 0 * z into one fld of 0.0 for X and Y)
 // @0x80C640
 void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 {
@@ -303,15 +303,17 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 	Unknown058 = sphere.Center;
 	Matrix3D identity(true);
 	Unknown054->Set_Transform(identity);
-	Unknown0AC = sphere.Radius * Unknown0F0;
-
+	float distance = sphere.Radius * Unknown0F0;
+	Unknown0AC = distance;
 	if (Type == 0) {
 		Unknown0B0 = sphere.Radius * Unknown0EC;
 	} else {
 		Unknown0B0 = sphere.Radius * Unknown0EC;
 	}
-	Unknown0B4 = Unknown0AC;
-	Unknown06C = Matrix3D(Vector3(0.0f, 0.0f, 1.0f) * Unknown0B4);
+	Unknown0B4 = distance;
+	Matrix3D translation(true);
+	translation.Translate_Z(distance);
+	Unknown06C = translation;
 	Unknown04C->Add(Scene.Peek());
 	Unknown050->Add(Scene.Peek());
 	FloatParent->Add(Scene.Peek());
