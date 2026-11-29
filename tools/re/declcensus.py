@@ -8,11 +8,13 @@ Counts every *declaration* in a file (not every use): types, enumerators, functi
 and prototypes), members, globals, parameters and locals. Each one is scored on D56's scale from
 the `// NAME n: evidence` tag on its declaring statement (the same tags tools/re/names.py reads):
 
-  5  the client names it (D56: an untagged name that is not a placeholder counts as 5)
+  5  the client names it: a NAME 5 tag (RTTI, assert, `__FILE__`, a string, the thunk order)
   4  EA source, or a structure-confirmed Net-7 / C# name
   3  built by convention from a client-named file or sibling
   2  describes what the code does
   1  neutral placeholder (a tag of 1, or an untagged `Unknown...` name, D10)
+  0  untagged: no tag and not a placeholder. Counted apart, not as 5: the tag is where the
+     evidence is recorded, so a name without one has none on record (mostly parameters and locals).
 
 This is a lexical census, not a compiler: it tracks braces and parentheses, tells scopes apart
 (namespace / class / enum / function body) and recognises the usual shapes of declarations. It
@@ -632,7 +634,7 @@ def score_all(censuses):
             if UNKNOWN.search(d.name):
                 d.score = 1
             else:
-                d.score = 5
+                d.score = 0
     return censuses
 
 
@@ -653,21 +655,18 @@ def census_files(read, paths):
 
 
 def summarize(read, ref=None):
-    """{'eb': {1..5: count}, 'untagged5': n, 'ea': n, 'kinds': {...}, 'files': n} for the tree."""
+    """{'eb': {0..5: count}, 'ea': n, 'kinds': {...}, 'files': n} for the tree (0 = untagged)."""
     eb_paths = file_list(EB_DIRS, ref)
     ea_paths = file_list(EA_DIRS, ref)
     eb = score_all(census_files(read, eb_paths))
     ea = census_files(read, ea_paths)
-    counts = {s: 0 for s in (1, 2, 3, 4, 5)}
+    counts = {s: 0 for s in (0, 1, 2, 3, 4, 5)}
     kinds = {}
-    untagged5 = 0
     for c in eb:
         for d in c.decls:
             counts[d.score] += 1
             kinds[d.kind] = kinds.get(d.kind, 0) + 1
-            if d.score == 5 and not d.tagged:
-                untagged5 += 1
-    return {'eb': counts, 'untagged5': untagged5, 'ea': sum(len(c.decls) for c in ea), 'kinds': kinds,
+    return {'eb': counts, 'ea': sum(len(c.decls) for c in ea), 'kinds': kinds,
             'files': len(eb_paths), 'ea_files': len(ea_paths)}
 
 
@@ -691,9 +690,9 @@ def main():
     s = summarize(read_worktree)
     tot = sum(s['eb'].values())
     print('E&B code: %d files, %d declarations' % (s['files'], tot))
-    for k in (5, 4, 3, 2, 1):
-        print('  score %d: %6d  %5.1f%%' % (k, s['eb'][k], 100.0 * s['eb'][k] / tot if tot else 0))
-    print('  untagged, counted as 5: %d' % s['untagged5'])
+    for k in (5, 4, 3, 2, 1, 0):
+        print('  score %d: %6d  %5.1f%%%s' % (k, s['eb'][k], 100.0 * s['eb'][k] / tot if tot else 0,
+                                            '  (untagged)' if k == 0 else ''))
     print('  by kind:', ', '.join('%s %d' % kv for kv in sorted(s['kinds'].items())))
     print('EA source (%d files): %d declarations' % (s['ea_files'], s['ea']))
 
