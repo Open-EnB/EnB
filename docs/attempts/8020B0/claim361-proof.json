@@ -1,0 +1,47 @@
+{
+  "base_revision": "94f75ea2a4486718c947729216755cbf4e70775a",
+  "before_pairs": 43037,
+  "after_pairs": 43039,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "scriptedmovie",
+        "0x780AC0"
+      ],
+      [
+        "app",
+        "scriptedmovie",
+        "0x8020B0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/71752aa89b3049cae68db64530beb6d03f9c8265132a6b93e7ceb3d239f9821d/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-361/metadata-result/result.json",
+  "source_sha256": "cdc643cd99acf18066f923aec9feba4f65266e0856eb715222e3f76dc2e61020",
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-361/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/avatar.json",
+        "sha256": "ddfe9459a98476c6fa9ac5dff9d242373f2f87dd6ab012c8d580c16cf34bbb3c"
+      },
+      {
+        "path": "docs/data/imports/app/scriptedmovie.json",
+        "sha256": "b0aaacc81131384f337fb084baa2eedd1e5093695b7e3dcb975935fe10b93fd4"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "One freshly compiled changed TU plus759 unchanged baseline objects; final committed preflight separately rebuilds all760app sources."
+}

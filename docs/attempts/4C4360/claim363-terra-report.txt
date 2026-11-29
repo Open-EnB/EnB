@@ -1,0 +1,37 @@
+Claim 363 first pass, 0x4C4360; one hypothesis, one compiled source form,
+one output; no compiler/guard/semantic failures and no unchanged controls.
+Baseline revision 94f75ea2a4486718c947729216755cbf4e70775a.
+Baseline source SHA256 a91d7d05a3f80ce9b47524186bfabb4dff9cbe659b0347f02aa2465c0cd5b389.
+Candidate /home/dev/Projects/EnB/.work/claim-363/terra1/overlay/app/shared/chat_edit_stream.cpp
+SHA256 9b605dc2eb817a102e8d2626807e1a72aa025a1424441c29d596465d083ad4da.
+Receipt and replayable edits: /home/dev/Projects/EnB/.work/claim-363/runs/terra1_body_init/input.json.
+Object /home/dev/Projects/EnB/.work/claim-363/runs/terra1_body_init/chat_edit_stream/chat_edit_stream.obj
+SHA256 32bc2caf9bd457063215df4855b1a88b0b5c37225a6c3b8a14bce579cd18f151.
+Pair result: 15 -> 16, gain app/shared/chat_edit_stream.cpp 0x4C4360,
+zero lost; symbol pairs also +1/-0, native single-TU context only. See
+../runs/terra1_body_init/deltas.json and app-matches.json.
+
+Hypothesis: the exact sibling default constructor uses body assignments; doing
+likewise in the data constructor moves the implicit derived vptr store before
+the primitive zero stores. The unchanged helper executes after both writes.
+The base has no data members or user-defined constructor, and no operation
+observes these primitive members between base initialization and body writes.
+The zeroed pointer is present before virtual Clear, so Clear's free path,
+allocation/copy order, size store, failure behavior and lifetime are preserved.
+
+audit.py accepts explicit final object and retail executable paths. It verifies
+all 76 executable bytes outside exactly three checked relocations, the two
+vtable relocations and their 0/16 addends against client 0xAEBAA8/0xAEBAB8,
+and _malloc REL32 against 0xA28218 (docs/data/rtlib-tiling.json identifies
+LIBCMT malloc). All 11 object vtable symbol relocations and zero addends match
+retail's actual 11 entries after resolving each retail jump thunk; slot +0x10
+leads to 0x4C44A0. The previous exact default constructor also stores 0xAEBAA8.
+There are no conditional branches, EH prologue/cleanup or data constants in
+the 76-byte body; inline memcpy is the rep movsd/movsb sequence. The object
+contains four padding nops beyond its ret, excluded from executable body.
+The ordinary objdiff displays two apparent differences due to textual handling
+of relocation operands; raw checked bytes and references resolve both.
+
+Full-app context, source after marker edits, all prior pair and graph audits,
+and canonical proof remain for coordinator. No production, index, commits,
+GitHub, or toolchain edits made. Staging restored by runner; gate released.
