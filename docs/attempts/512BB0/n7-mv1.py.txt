@@ -1,0 +1,28 @@
+HYPOTHESIS = 'N7 mv1: levers dated after NM: a second Vector3 declared then assigned (dir) packing onto the address-taken ray, and x87 definition order (ray declared earlier / later)'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Unknown_60'
+ADDRESS = 0x512BB0
+
+OCC = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_o'
+GEN = '\t\t\t\tVector3 dir = object->Unknown_24() - eye;\n\t\t\t\tfloat dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;\n\t\t\t\toolen_g'
+DIRL = 'Vector3 dir = object->Unknown_24() - eye;'
+DA = 'Vector3 dir; dir = object->Unknown_24() - eye;'
+DAO = [(OCC, OCC.replace(DIRL, DA))]
+DAG = [(GEN, GEN.replace(DIRL, DA))]
+TM = '\tMatrix3D tm = Camera->Get_Transform();\n'
+VDECL = '\tVector3 v; v.X = '
+RAY = '\tVector3 ray;\n\tMatrix3D::Rotate_Vector'
+RAYN = '\t\n\tMatrix3D::Rotate_Vector'
+RAY_TOP = [(RAY, RAYN), (TM, '\tVector3 ray; Matrix3D tm = Camera->Get_Transform();\n')]
+RAY_BV = [(RAY, RAYN), (VDECL, '\tVector3 ray; Vector3 v; v.X = ')]
+V_TOP = [(VDECL, '\tv.X = '), (TM, '\tVector3 v; Matrix3D tm = Camera->Get_Transform();\n')]
+RAYA = [(RAY, '\tVector3 rv;\n\tMatrix3D::Rotate_Vector'), ('Matrix3D::Rotate_Vector(tm, v, &ray);\n\tray.Normalize();', 'Matrix3D::Rotate_Vector(tm, v, &rv);\n\tVector3 ray; ray = rv; ray.Normalize();')]
+
+FORMS = {
+    'dA_o': DAO, 'dA_g': DAG, 'dA_og': DAO + DAG,
+    'ray_top': RAY_TOP, 'ray_bv': RAY_BV, 'v_top': V_TOP,
+    'ray_assign': RAYA,
+    'ray_top_dA': RAY_TOP + DAO + DAG,
+    'ray_bv_dA': RAY_BV + DAO + DAG,
+    'v_top_dA': V_TOP + DAO + DAG,
+}

@@ -336,7 +336,7 @@ void LandClass::Load_Prototype_Names(std::vector<std::string> &names, INIClass &
 		char name[1024];
 		sprintf(entry, "PROTO%d", i);
 		ini.Get_String(section, entry, "TDTREE01A", name, sizeof(name));
-		names.push_back(std::string(name));
+		names.push_back(name);
 	}
 }
 
@@ -486,9 +486,9 @@ struct LandDecorationVertexStruct
 	float						UV[2];
 };
 
-// NOT EXACT: frame and inline-budget (the client's calls and frame size 0x109C; the slots differ (the decorations at
-// esp+0x2C, the client's at +0x34) and the decorations' destructor calls _Destroy where the client's is inline).
-// Read from the client: Load_Prototype_Names 0x478970 inlined, the prototype count in a local, a counted loop, the
+// 0x479D00. The names pushed as names.push_back(name) (the string built by the implicit conversion: the client re-leas
+// the temporary for insert) and the decoration added as insert(end(), 1, x), the insert 0x47D930 the client calls (one
+// layer less: the decorations' destructor inlines its _Destroy as the client's). Read from the client: Load_Prototype_Names 0x478970 inlined, the prototype count in a local, a counted loop, the
 // transform as an identity Matrix3D turned by Rotate_Z (c + 0, 0 - s, s + 0, c - 0 sign for sign) and copied, the sea
 // test through the accessors (docs/attempts/479D00/l20_decode.txt, attempts.csv 0x479D00)
 void LandClass::Create_Decorations(int set)
@@ -525,7 +525,7 @@ void LandClass::Create_Decorations(int set)
 		tm.Rotate_Z(angle);
 		tm.Set_Translation(pos);
 		decoration.Transform = tm;
-		decorations.push_back(decoration);
+		decorations.insert(decorations.end(), 1, decoration);
 	}
 	Build_Decorations(names, decorations);
 }
