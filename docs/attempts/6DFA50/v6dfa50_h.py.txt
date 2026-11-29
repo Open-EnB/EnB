@@ -1,0 +1,27 @@
+HYPOTHESIS = 'levers_tonight 2026-11-27 (float temporaries in parameter slots = by-value struct copies per expression) on the make_identity form (tree, masked res 0, frame 0x5c): end is a Vector2 temporary (end.Y a temp in from slot), dx / dy adjacent at 0x18 / 0x1C = a Vector2 delta'
+FILE = 'app/client/line2d.cpp'
+SYMBOL = ''
+ADDRESS = 0x6DFA50
+
+E = '\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n'
+DXDY = '''	float dx = end.X - start.X;
+	float adx = (float)fabs(dx);
+	float dy = end.Y - start.Y;
+	float ady = (float)fabs(dy);
+'''
+ROT = '\ttm.Rotate_Z((float)-atan2(dx, dy));\n'
+REST = '''	float adx = (float)fabs(delta.X);
+	float ady = (float)fabs(delta.Y);
+'''
+VT = 'Vector2(to.X * 2 - 1, 1 - to.Y * 2)'
+def dl(init, rot='\ttm.Rotate_Z((float)-atan2(delta.X, delta.Y));\n'):
+    return [(E, ''), (DXDY, init + REST), (ROT, rot)]
+
+FORMS = {
+    'delta_sub': dl('\tVector2 delta = ' + VT + ' - start;\n'),
+    'delta_copy_sub': dl('\tVector2 delta = ' + VT + ';\n\tdelta -= start;\n'),
+    'delta_ctor': dl('\tVector2 delta(' + VT + '.X - start.X, ' + VT + '.Y - start.Y);\n'),
+    'block_end': [(E, ''), (DXDY, '\tfloat dx, dy;\n\t{\n\t\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n\t\tdx = end.X - start.X;\n\t\tdy = end.Y - start.Y;\n\t}\n\tfloat adx = (float)fabs(dx);\n\tfloat ady = (float)fabs(dy);\n')],
+    'block_end_inter': [(E, ''), (DXDY, '\tfloat dx, adx, dy, ady;\n\t{\n\t\tVector2 end(to.X * 2 - 1, 1 - to.Y * 2);\n\t\tdx = end.X - start.X;\n\t\tadx = (float)fabs(dx);\n\t\tdy = end.Y - start.Y;\n\t\tady = (float)fabs(dy);\n\t}\n')],
+    'temp_members': [(E, ''), (DXDY, '\tfloat dx = ' + VT + '.X - start.X;\n\tfloat adx = (float)fabs(dx);\n\tfloat dy = ' + VT + '.Y - start.Y;\n\tfloat ady = (float)fabs(dy);\n')],
+}
