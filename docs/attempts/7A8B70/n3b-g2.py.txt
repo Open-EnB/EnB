@@ -1,0 +1,26 @@
+HYPOTHESIS = ('named_4 has the clients calls but VC6 then keeps &Sectors (this+0x44) in edi through Remove_Item and spills the '
+              'loop-invariant &Scene (frame 0x64, one slot more); named_2 has the clients loop registers but the converting ctor out '
+              'of line: forms of the insert whose ctor inlines at named_2/3s budget (a named item, an explicit temporary, Peek, '
+              'push_back), with the end-sum sweep')
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+HEAD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+        '\t\t} bool needs = render->Needs_Update(); if (needs) {\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+INS = {
+    'item': '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render); Updates.insert(Updates.end(), item);\n\t\t}\n',
+    'tmp': '\t\t\tUpdates.insert(Updates.end(), RefCountPtr<GalaxyMapRenderItemClass>(render));\n\t\t}\n',
+    'peek': '\t\t\tUpdates.insert(Updates.end(), render.Peek());\n\t\t}\n',
+    'pushb': '\t\t\tUpdates.push_back(render);\n\t\t}\n',
+}
+
+FORMS = {}
+for k, ins in INS.items():
+    for n in (2, 3, 4, 5, 6):
+        FORMS['%s_%d' % (k, n)] = [(OLD, HEAD + ins), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')]
