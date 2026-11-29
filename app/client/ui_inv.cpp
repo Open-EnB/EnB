@@ -736,7 +736,7 @@ void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 
 
 
-// NOT EXACT: register-only, the client's 1154 bytes and blocks since 0x5A02E0 is out of line (37 rows, W4c 2026-11-29): the client loads the ship's ID, the views, the vtables of the 1C / 18 tests and the drag's mode through other scratch registers (eax / edx / ecx turned round) and sets the result through cl where this has dl; a ShipID local assigned in the packet's argument cuts to 22 rows (claim267; attempts.py show 0x5A0740)
+// the drop: a shortcut gadget uses the item, a cargo / vault view transfers it, a vendor buys / sells it, the drag onto a gadget makes a shortcut or moves it (0x5A0D00 / 0x5A0EB0); the inventory-gadget branch returns !Is_Busy() itself (VC6 merges the two tails as the client's registers show) and the use packet takes the ship's ID through a game_id local as the slot event Unknown_98 0x59FE30 above does (l.488); R10d, attempts.py show 0x5A0740
 // 0x5A0740
 bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 {
@@ -756,7 +756,7 @@ bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
-			sclient->Send_Packet(&UseInventoryPacketClass(sclient->ShipID, InvType, from_slot));
+			unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));
 			return(true);
 		} else if (SlotDrag->Unknown1C == 1 || SlotDrag->Unknown1C == 3) {
 			if (SlotDrag->Unknown20) {
@@ -841,10 +841,10 @@ bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
 			if (inv_gadget && inv_gadget->Unknown_670950() && ((SlotDataClass *)inv_gadget->Unknown_670950())->Unknown_10()) {
 				if (!((UIInvSlotGadgetStruct *)inv_gadget)->Unknown68) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);
-			} else {
-				if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);
-				Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);
+				return(!Is_Busy());
 			}
+			if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);
+			Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);
 			return(!Is_Busy());
 		}
 	}
