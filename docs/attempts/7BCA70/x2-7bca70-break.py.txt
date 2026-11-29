@@ -1,0 +1,118 @@
+HYPOTHESIS = 'night lever: test Next_Valid() and break before reading it into node (0x4A17B0 / 0x7EC7C0) at the loop advances'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+L1_OLD = '\t\t\tnode = node->Next_Valid();\n\t\t}\n\t\tnode = Client->ObjectList.First_Valid();'
+L1_NEW = '\t\t\tif (!node->Next_Valid()) break; node = node->Next_Valid();\n\t\t}\n\t\tnode = Client->ObjectList.First_Valid();'
+END_OLD = '\t\tnode = node->Next_Valid();\n\t} while (node);'
+END_NEW = '\t\tif (!node->Next_Valid()) break; node = node->Next_Valid();\n\t} while (node);'
+END_NEW2 = '\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_NEW = '\t\t\t\t\tif (!node->Next_Valid()) break; node = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+
+FORMS = {
+    'l1': [(L1_OLD, L1_NEW)],
+    'end': [(END_OLD, END_NEW)],
+    'end_true': [(END_OLD, END_NEW2)],
+    'rd': [(RD_OLD, RD_NEW)],
+    'rd_end': [(RD_OLD, RD_NEW), (END_OLD, END_NEW)],
+    'all': [(L1_OLD, L1_NEW), (RD_OLD, RD_NEW), (END_OLD, END_NEW)],
+    'l1_end': [(L1_OLD, L1_NEW), (END_OLD, END_NEW)],
+}
+HYPOTHESIS = 'night lever (test-Next-and-break, 0x4A17B0 / 0x7EC7C0), round 2 from end_true (27 -> 21, register rows 0): the third advance, the rd advance, the loop forms'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+L1_OLD = '\t\t\tnode = node->Next_Valid();\n\t\t}\n\t\tnode = Client->ObjectList.First_Valid();'
+L1_EQ = '\t\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t\t}\n\t\tnode = Client->ObjectList.First_Valid();'
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+ET = '\t\t}\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);'
+ET_NOT = '\t\t}\n\t\tif (!node->Next_Valid()) break; node = node->Next_Valid();\n\t} while (true);'
+ET_NODE = '\t\t}\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (node);'
+ET_ELSE = '\t\t} else { if (node->Next_Valid() == NULL) break; node = node->Next_Valid(); continue; }\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);'
+ET_ELSE_PLAIN = '\t\t} else { node = node->Next_Valid(); if (node == NULL) break; continue; }\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_EQ = '\t\t\t\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+DO_OLD = '\tif (node) do {'
+FOR_NEW = '\tif (node) for (;;) {'
+WH_NEW = '\tif (node) while (true) {'
+ET_FOR = '\t\t}\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t}'
+
+FORMS = {
+    'et': [(END_OLD, ET)],
+    'et_not': [(END_OLD, ET_NOT)],
+    'et_node': [(END_OLD, ET_NODE)],
+    'et_else': [(END_OLD, ET_ELSE)],
+    'et_else_plain': [(END_OLD, ET_ELSE_PLAIN)],
+    'et_rd': [(END_OLD, ET), (RD_OLD, RD_EQ)],
+    'et_rd_else': [(END_OLD, ET_ELSE), (RD_OLD, RD_EQ)],
+    'et_l1': [(END_OLD, ET), (L1_OLD, L1_EQ)],
+    'et_for': [(END_OLD, ET_FOR), (DO_OLD, FOR_NEW)],
+    'et_while': [(END_OLD, ET_FOR), (DO_OLD, WH_NEW)],
+}
+HYPOTHESIS = 'night lever (test-Next-and-break, 0x4A17B0 / 0x7EC7C0), round 3 around et (21): which part cuts (while(true) vs the double read), rd advance forms'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+ET = '\t\t}\n\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+
+FORMS = {
+    'true_only': [(END_OLD, '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);')],
+    'next_local': [(END_OLD, '\t\t}\n\t\tHashNodeClass<ClientObjectClass *> *next = node->Next_Valid(); if (next == NULL) break; node = next;\n\t} while (true);')],
+    'et_rd_plain': [(END_OLD, ET), (RD_OLD, '\t\t\t\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t\t\t\t\tcontinue;')],
+    'et_rd_true': [(END_OLD, ET), (RD_OLD, '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tif (node) continue; break;')],
+    'et_next_twice': [(END_OLD, '\t\t}\n\t\tif (node->Next() == NULL || node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t} while (true);')],
+    'et_neg': [(END_OLD, '\t\t}\n\t\tif (node->Next_Valid() != NULL) node = node->Next_Valid(); else break;\n\t} while (true);')],
+}
+HYPOTHESIS = 'night lever family (test and break, 0x4A17B0 / 0x7EC7C0), round 4: true_only (19, but its rd continue skips the NULL test: not behaviour-identical) with every continue path testing node'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+TR = '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+TR_NODE = '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (node);'
+TR_INV = '\t\t} else { node = node->Next_Valid(); if (node == NULL) break; continue; }\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+TR_LABEL = '\t\t}\n\t\tadvance: node = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_P = '\t\t\t\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t\t\t\t\tcontinue;'
+RD_TB = '\t\t\t\t\tif (node->Next_Valid() == NULL) break; node = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_GOTO = '\t\t\t\t\tgoto advance;\n\t\t\t\t\tcontinue;'
+
+FORMS = {
+    'tr_rdp': [(END_OLD, TR), (RD_OLD, RD_P)],
+    'tr_rdtb': [(END_OLD, TR), (RD_OLD, RD_TB)],
+    'tr_inv_rdp': [(END_OLD, TR_INV), (RD_OLD, RD_P)],
+    'tr_goto': [(END_OLD, TR_LABEL), (RD_OLD, RD_GOTO)],
+    'trnode_rdp': [(END_OLD, TR_NODE), (RD_OLD, RD_P)],
+    'trnode': [(END_OLD, TR_NODE)],
+}
+HYPOTHESIS = 'night lever family (test and break, 0x4A17B0 / 0x7EC7C0), round 5: the invalid-position advance as an early continue laid out before the body (the client: test al / je, test bl / jne body, then the advance)'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+TR = '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_P = '\t\t\t\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t\t\t\t\tcontinue;'
+IF_OLD = '\t\tif (co->Unknown_24().Is_Valid() && valid) {'
+EC1 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); if (node == NULL) break; continue; } {'
+EC2 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { if (node->Next_Valid() == NULL) break; node = node->Next_Valid(); continue; } {'
+EC3 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { HashNodeClass<ClientObjectClass *> *next = node->Next_Valid(); if (!next) break; node = next; continue; } {'
+EC_BASE = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); continue; } {'
+EC_OR = '\t\tif (!co->Unknown_24().Is_Valid() || !valid) { node = node->Next_Valid(); if (node == NULL) break; continue; } {'
+
+FORMS = {
+    'ec1': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC1)],
+    'ec2': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC2)],
+    'ec3': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC3)],
+    'ec_or': [(END_OLD, TR), (RD_OLD, RD_P), (IF_OLD, EC_OR)],
+    'ec_base': [(IF_OLD, EC_BASE)],
+    'ec1_basetail': [(IF_OLD, EC1)],
+}
