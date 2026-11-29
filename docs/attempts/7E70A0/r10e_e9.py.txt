@@ -1,0 +1,80 @@
+HYPOTHESIS = ('0x7E70A0 R10e batch 9: on x0 (x initialised at its declaration: case 1 now compiles as case 2, residue 3; night '
+              '2026-11-28 lever 3): the Z product of x.Normalize (ours loads x.Z first and pops 1/len later; client consumes it) and '
+              'the frame (0x64 vs 0x68): the first definitions of xs / s / c / radius moved before case 1 too, x.Set spellings, xs first in case 2')
+FILE = 'app/client/emote_data.cpp'
+SYMBOL = 'EmoteDataClass::Unknown_7E70A0'
+ADDRESS = 0x7E70A0
+T = '\t\t\t'
+D = '\tVector3 pos, x, y, z;\n'
+X0 = '\tVector3 pos, x(0.0f, 0.0f, 0.0f), y, z;\n'
+BASE = [(D, X0)]
+
+
+def scal(names, init=True):
+    """function-scope scalars (initialised at the declaration when init), the case declarations dropped"""
+    decl = '\tfloat ' + ', '.join(('%s = 0.0f' % n) if init else n for n in names) + ';\n'
+    h = [(D, X0 + decl)]
+    return h, names
+
+
+def strip_decls(names):
+    out = []
+    for n in names:
+        for case in ('+', '-'):
+            pass
+    return out
+
+
+SRC = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', FILE)).read()
+a = SRC.index('\t\tcase 1:\n\t\t{\n')
+c = SRC.index('\t\tcase 3:\n', a)
+CASES = SRC[a:c]
+
+
+def F(names=(), init=True, case_fn=None):
+    h = list(BASE)
+    if names:
+        decl = '\tfloat ' + ', '.join(('%s = 0.0f' % n) if init else n for n in names) + ';\n'
+        h = [(D, X0 + decl)]
+    body = CASES
+    for n in names:
+        body = body.replace('float %s = ' % n, '%s = ' % n)
+    if case_fn:
+        body = case_fn(body)
+    if body != CASES:
+        h.append((CASES, body))
+    return h
+
+
+def xs_first2(body):
+    i = body.index('\t\tcase 2:')
+    c2 = body[i:]
+    xs = T + 'float xs = WWMath::Sin(t * -6.2831855f);\n'
+    c2 = c2.replace(xs, '')
+    r = 'LoopRadiusScale;\n'
+    c2 = c2.replace(r, r + xs, 1)
+    return body[:i] + c2
+
+
+def x_set2(body):
+    return (body.replace(T + 'float xs = WWMath::Sin(t * 6.2831855f);\n', '').replace(T + 'float xs = WWMath::Sin(t * -6.2831855f);\n', '')
+            .replace('x.Set(WWMath::Cos(t * 6.2831855f), 0.0f, xs);', 'x.Set(WWMath::Cos(t * 6.2831855f), 0.0f, WWMath::Sin(t * 6.2831855f));')
+            .replace('x.Set(WWMath::Cos(t * -6.2831855f), 0.0f, xs);', 'x.Set(WWMath::Cos(t * -6.2831855f), 0.0f, WWMath::Sin(t * -6.2831855f));'))
+
+
+def y_first(body):
+    ys = T + 'y.Set(0.0f, 1.0f, 0.0f);\n'
+    return body.replace(ys, '').replace('\t\t{\n', '\t\t{\n' + ys)
+
+
+FORMS = {
+    'x0': F(),
+    'xs0': F(('xs',)),
+    'xs_noinit': F(('xs',), False),
+    'sc0': F(('s', 'c')),
+    'all0s': F(('radius', 's', 'c', 'xs')),
+    'xs_first2': F(case_fn=xs_first2),
+    'x_set2': F(case_fn=x_set2),
+    'y_first': F(case_fn=y_first),
+    'xs0_y_first': F(('xs',), case_fn=y_first),
+}

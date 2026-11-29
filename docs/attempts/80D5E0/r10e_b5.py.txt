@@ -1,0 +1,48 @@
+HYPOTHESIS = ('0x80D5E0 R10e batch 5: night 2026-11-28 lever 3 (initialise at the declaration to move a first definition earlier; '
+              'on 0x7E70A0 tonight a dead x(0,0,0) init flipped an inlined Normalize order, its stores eliminated): center / back '
+              'initialised at an earlier declaration for the two inlined Translate (r17 / r19)')
+FILE = 'app/client/ship_pip.cpp'
+SYMBOL = 'ShipPIPClass::Unknown_2C'
+ADDRESS = 0x80D5E0
+Q = '\t\t\tUnknown0E8 = false;\n\t\t\tQuaternion q;\n'
+INV = '\t\t\tMatrix3D inverse;\n\t\t\tUnknown06C.Get_Orthogonal_Inverse(inverse);\n\t\t\tVector3 center = inverse.Get_Translation();\n\t\t\tUnknown06C.Translate(center);\n\t\t\tMatrix3D::Multiply(Unknown06C, Build_Matrix3D(q), &Unknown06C);\n\t\t\tVector3 back(-center.X'
+BACK = '\t\t\tVector3 back(-center.X, -center.Y, -center.Z);\n\t\t\tUnknown06C.Translate(back);\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'
+Z = '0.0f, 0.0f, 0.0f'
+
+
+def F(c_where=None, b_where=None, bc=False):
+    h = []
+    top = ''
+    pre_inv = ''
+    if c_where == 'top':
+        top += '\t\t\tVector3 center(%s);\n' % Z
+    if b_where == 'top':
+        top += '\t\t\tVector3 back(%s);\n' % Z
+    if c_where == 'inv':
+        pre_inv += '\t\t\tVector3 center(%s);\n' % Z
+    if b_where == 'inv':
+        pre_inv += '\t\t\tVector3 back(%s);\n' % Z
+    if top:
+        h.append((Q, '\t\t\tUnknown0E8 = false;\n' + top + '\t\t\tQuaternion q;\n'))
+    new_inv = INV
+    if c_where:
+        new_inv = new_inv.replace('Vector3 center = ', 'center = ')
+    new_inv = pre_inv + new_inv
+    if new_inv != INV:
+        h.append((INV, new_inv))
+    if b_where or bc:
+        if bc:
+            nb = ('\t\t\t%sback = center;\n\t\t\tback = -back;\n' % ('' if b_where else 'Vector3 ')) if b_where else '\t\t\tVector3 back(center);\n\t\t\tback = -back;\n'
+        else:
+            nb = '\t\t\tback.Set(-center.X, -center.Y, -center.Z);\n'
+        h.append((BACK, nb + '\t\t\tUnknown06C.Translate(back);\n\t\t\tUnknown_90();\n\t\t\tUnknown09C'))
+    return h
+
+
+FORMS = {
+    'c_top': F('top'), 'c_inv': F('inv'),
+    'b_top': F(None, 'top'), 'b_inv': F(None, 'inv'),
+    'cb_top': F('top', 'top'), 'cb_inv': F('inv', 'inv'),
+    'c_top_bc': F('top', None, True), 'c_inv_bc': F('inv', None, True),
+    'cb_top_bc': F('top', 'top', True),
+}
