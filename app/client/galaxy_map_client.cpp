@@ -173,15 +173,15 @@ void GalaxyMapClient::Remove_Data(LinearBuffer &buffer)
 	Version++;
 }
 
-// 0x7A52F0  NOT EXACT: the client keeps 0 in ebp and loads buffer.Buffer after new (register / order; attempts.py show 0x7A52F0)
+// 0x7A52F0 (the NULL-initialised data local is the client's zero in ebp; Buffer is read after new's null test)
 void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 {
+	char *data = NULL;
 	if (Unknown80 != NULL) {
 		delete Unknown80;
 		Unknown80 = NULL;
 	}
-	char *data = buffer.Buffer;
-	Unknown80 = new BitSet(data, buffer.Get_Size());
+	Unknown80 = new BitSet(data = buffer.Buffer, buffer.Get_Size());
 	buffer.Skip(buffer.Get_Size());
 
 
