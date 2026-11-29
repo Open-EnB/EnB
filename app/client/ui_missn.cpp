@@ -700,6 +700,32 @@ void MissionInterface::Unknown_5C66D0()
 	Unknown_5C5DB0(-1);
 }
 
+// 0x5C68C0
+void MissionInterface::Unknown_5C68C0(bool arg)
+{
+	if (UnknownD8[4]->Is_Enabled() != arg) {
+		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		if (arg) {
+			UnknownD8[4]->Enable(true);
+			if (font) font->Set_Hidden(false);
+		} else {
+			UnknownD8[4]->Enable(false);
+			if (font) font->Set_Hidden(true);
+		}
+	}
+}
+
+// 0x5C6960
+bool MissionInterface::Unknown_5C6960()
+{
+	DeltaMission *mission = CurrentMissions[CurrentMission];
+	if (!mission) return false;
+	if (mission->IsComplete.Value) return true;
+	if (mission->IsFailed.Value) return true;
+	if (mission->IsExpired.Value) return true;
+	return mission->IsForfeitable.Value ? true : false;
+}
+
 		// (0x5C5500 calls it out of line)
 // 0x5C69D0
 void Unknown_Strip_Tags(std::string &text)

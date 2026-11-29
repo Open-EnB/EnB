@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4974 |
-| 1 | neutral placeholder | 24395 |
+| 1 | neutral placeholder | 24399 |
 
 ## For review (score 3 and below)
 
@@ -14312,6 +14312,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_744560` | `app/client/ui_missn.cpp:542` | untagged neutral name (D10) |
 | 1 | `Unknown_5890B0` | `app/client/ui_missn.cpp:669` | untagged neutral name (D10) |
 | 1 | `Unknown1138` | `app/client/ui_missn.cpp:693` | untagged neutral name (D10) |
+| 1 | `Unknown_5C68C0` | `app/client/ui_missn.cpp:704` | untagged neutral name (D10) |
+| 1 | `Unknown_5C6960` | `app/client/ui_missn.cpp:719` | untagged neutral name (D10) |
 | 1 | `ui_missn.h` | `app/client/ui_missn.h:4` | provisional header name for ui_missn.cpp |
 | 1 | `ViewUnknown34Class` | `app/client/ui_missn.h:17` | untagged neutral name (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_missn.h:21` | untagged neutral name (D10) |
@@ -14332,6 +14334,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_5C5DB0` | `app/client/ui_missn.h:39` | untagged neutral name (D10) |
 | 1 | `Unknown_5C6610` | `app/client/ui_missn.h:41` | untagged neutral name (D10) |
 | 1 | `Unknown_5C66D0` | `app/client/ui_missn.h:42` | untagged neutral name (D10) |
+| 1 | `Unknown_5C68C0` | `app/client/ui_missn.h:43` | neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960 |
+| 1 | `Unknown_5C6960` | `app/client/ui_missn.h:43` | untagged neutral name (D10) |
 | 1 | `UnknownB8` | `app/client/ui_missn.h:47` | untagged neutral name (D10) |
 | 1 | `UnknownBC` | `app/client/ui_missn.h:48` | untagged neutral name (D10) |
 | 1 | `UnknownC0` | `app/client/ui_missn.h:49` | untagged neutral name (D10) |

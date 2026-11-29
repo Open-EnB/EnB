@@ -40,7 +40,7 @@ public:
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x5C5DB0's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 3: the FAIL_IF's
 	void Unknown_5C6610();								// 0x5C6610 (G_ASSERTs l.688-690)
 	void Unknown_5C66D0();								// 0x5C66D0
-
+	void Unknown_5C68C0(bool arg); bool Unknown_5C6960(); // NAME 1: neutral helpers (D10); arg neutral. 0x5C68C0 / 0x5C6960
 	RenderObjClass *DescriptionPanel;					// +0xAC (the 'tsi23a' model: its fonts added to the font manager; 'FORFEIT', 'Forfeit_TSI22A')  // NAME 3: the FAIL_IF's (l.123)
 	TextureClass *StandardBttnTexture;					// +0xB0  // NAME 3: the G_ASSERT's (l.147)
 	TextureClass *SelectedBttnTexture;					// +0xB4  // NAME 3: the G_ASSERT's (l.151)
