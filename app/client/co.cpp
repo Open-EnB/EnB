@@ -1739,7 +1739,7 @@ void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegi
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
 int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);
-inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; for (int i = 0; i < 4; i++) levels[i] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
+inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
 // NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
@@ -2205,7 +2205,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 	if (hull_level) Unknown104[4] = hull_level;
 }
 
-// NOT EXACT: register (the client holds the 1 in ebx: levels, hull level, +0x104 stores and the Type <= 1 compare; 10 register-masked rows; attempts.py show 0x6FEAC0)
+// The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (unreferenced in the client) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Unknown_6FEAC0()
 {	Unknown_Find_Field<DeltaTemplateClass<int> >(NULL, *(AuxDataName *)this); 	// a dead find (root NULL: no code, P-IB1-1): the bool Cast 0x584FF0 then stays out of line, as the client's

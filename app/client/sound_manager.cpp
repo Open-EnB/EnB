@@ -20,7 +20,7 @@ SoundManagerQueueEntryStruct::~SoundManagerQueueEntryStruct()
 		Name = NULL;
 	}
 }
-
+#pragma inline_depth(0)
 // 0x75AB10
 SoundManagerClass::SoundManagerClass()
 {
@@ -28,7 +28,7 @@ SoundManagerClass::SoundManagerClass()
 		Sounds[i] = NULL;
 	}
 }
-
+#pragma inline_depth()
 // 0x75AC50
 SoundManagerClass::~SoundManagerClass()
 {
@@ -122,6 +122,10 @@ void SoundManagerClass::Unknown_75B320()
 **	(main_client.cpp, sclient.cpp, cpacket.cpp, ui_cpit.cpp: char Unknown00[0x340]) are left as they are.
 **	The object starts with the queued entry's constructor 0x75AAB0 and destructor 0x75AAE0: out of line and
 **	uncalled (soptions.cpp ends at 0x75AAB0), inlined in 0x75AE30 and 0x75AC50 / 0x75AB70.
+**	Queues' default-constructor closure 0x75AB50 calls deque(const allocator &) 0x75B4B0 out of line: the
+**	closure is compiled with the constructor that needs it and takes its pragma state, so 0x75AB10 sits
+**	inside #pragma inline_depth(0) (its own code has no inline call; the closure inlines the deque
+**	constructor without it, as the deque<int> closure 0x740AE0 does).
 */
 
 // The sound manager WinMain makes (.bss 0xBE82A4, before enbdazzle.cpp's 0xBE82A8)
