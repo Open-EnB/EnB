@@ -1,0 +1,45 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x680C30",
+  "source_provenance": {
+    "run": "a8-terra-direct",
+    "base_revision": "aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e",
+    "inputs": [
+      {
+        "unit": "app/client/chat_window.cpp",
+        "base_sha256": "260a3e2efc7fb2fa0163ecd1232deabd55eb68f9b08eef803f942f6925540805",
+        "input_sha256": "4f1e50e141a716a35411921e5553bdb757e1d04adf1453c5fb2a0c80773b0071",
+        "edits": [
+          {
+            "start": 10359,
+            "end": 10359,
+            "text": "void ChatWindowClass::Unknown_680C30(int arg)\n{\n\tUnknownA8 = arg;\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/chat_window.h",
+        "base_sha256": "7b4f824569f9ebe96460b9ac3629332189f38d32f62626b48a79724d40740bef",
+        "input_sha256": "67f51e2b2c2f7fcbc24a2f5af0cc65b2488781a4071ebd903741d4553edd7704",
+        "edits": [
+          {
+            "start": 3513,
+            "end": 3514,
+            "text": "\tvoid Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "one valid compiled source form; matched",
+  "exploratory_delta": {
+    "gained": [
+      [
+        "app/client/chat_window.cpp",
+        "0x680C30"
+      ]
+    ],
+    "lost": []
+  }
+}

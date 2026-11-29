@@ -1,0 +1,54 @@
+Claim 372: three omitted ChatWindowClass setters
+
+Base: aa2fe4a30f6d72281b9b1e6a65d3603bfe4ff47e
+Final source hashes: {"app/client/chat_window.cpp": "ea55562a8dadebe3081580ec88c265ac8e52fd2b2e74a67f16c9f2dde8c31f73", "app/client/chat_window.h": "67f51e2b2c2f7fcbc24a2f5af0cc65b2488781a4071ebd903741d4553edd7704"}
+
+680BD0 stores its int argument to existing UnknownA0 (+A0), ret4 (13 bytes).
+680C30 stores its int argument to existing UnknownA8 (+A8), ret4 (13 bytes).
+680BF0 compares existing UnknownA4 (+A4) with its int argument and returns
+unchanged if equal. Otherwise it loads +54, stores the new A4, loads the
+vtable, pushes the previous +54 then +48, and calls slot +4 with the original
+ECX receiver, ignoring the return (36 bytes). Existing Unknown_04(unsigned
+max_lines, unsigned width) has those arguments in the observed order.
+Actual vtable AFBEF0 slot +4 holds thunk 41249A resolving to 67E620. All six
+compiled vtable slots match actual retail pointer/thunk targets. All 62 body
+bytes match without relocation masks; no relocations or EH in any new body.
+
+Three fresh Terra high workers independently matched one target each, each
+on its first compiled source form. Three compiled forms total; no compiler-
+invalid or semantic-invalid forms, repeats or launch failures. One read-only
+system-Python disassembly failed for missing capstone and was rerun with the
+designated native venv; it is not a compiled form. Both direct and related
+failed histories were empty. The fresh Terra xhigh group report separately
+reviews individual and combined evidence. No unmatched claimed target remains,
+so no Sol or authorized Astra escalation was required.
+
+Only the three omitted bodies and three nonvirtual declarations were added.
+The declarations replace an old blank header line; field layout, virtual order,
+old assert/log expressions and physical lines, existing methods and callers
+are unchanged. No artificial operations, helper types, flags or padding.
+Case-insensitive include search identifies two direct consumers and no header
+consumer: chat_window.cpp and ui_chat_window.cpp. Fresh baseline controls
+reproduced 220 pairs across those consumers. Preservation audits check all
+145 original chat_window and 76 ui_chat_window exact symbol graphs (221 total,
+including symbol aliases), with no body/relocation/literal/EH changes.
+
+Canonical full baseline cache from the earlier fresh 1049-source build of
+this identical master reproduces all 43084 pairs. Claim-specific native
+baseline freshly recompiles both affected consumers before edits. Precommit
+metadata staging freshly recompiles both final consumers plus 758 unchanged,
+source-hashed baseline app objects under upstream verify/reducers/serializer.
+This is not represented as a fresh full-library build. It proves 43084 ->
+43087, exactly the three claimed pairs gained, none lost; canonical metadata
+changes only chat_window's shard. The final committed preflight separately
+rebuilds all 1049 registered sources; actual final receipt stays in scratch.
+
+All actual compiled worker inputs and the integrated verification control have
+source-only JSON lossless patch records, base/result hashes and replay checks.
+Apply edits in reverse offset order and verify hashes against the named Git
+base. Each evidence file is below 64KB. No binary, raw capture, retail listing
+or install-folder data is committed. Scripts accept explicit final object and
+source paths. Root independently reruns the final source-bound audits.
+
+Models: gpt-6.1-terra high individual passes, fresh gpt-6.1-terra xhigh group;
+Codex coordination and independent integrated proof. Accountable: @vessellaj.

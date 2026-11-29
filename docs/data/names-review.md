@@ -11,7 +11,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
 | 2 | describes what the code does | 4980 |
-| 1 | neutral placeholder | 24401 |
+| 1 | neutral placeholder | 24407 |
 
 ## For review (score 3 and below)
 
@@ -1538,6 +1538,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `UnknownC8` | `app/client/chat_window.cpp:565` | untagged neutral name (D10) |
 | 1 | `Unknown_66FA90` | `app/client/chat_window.cpp:568` | untagged neutral name (D10) |
 | 1 | `Unknown_8C` | `app/client/chat_window.cpp:576` | untagged neutral name (D10) |
+| 1 | `Unknown_680BD0` | `app/client/chat_window.cpp:631` | untagged neutral name (D10) |
+| 1 | `Unknown_680BF0` | `app/client/chat_window.cpp:636` | untagged neutral name (D10) |
+| 1 | `Unknown_680C30` | `app/client/chat_window.cpp:644` | untagged neutral name (D10) |
 | 1 | `Unknown_680320` | `app/client/chat_window.h:49` | untagged neutral name (D10) |
 | 1 | `owner, unknown, index` | `app/client/chat_window.h:57` | neutral (D10) |
 | 1 | `Unknown_04` | `app/client/chat_window.h:60` | untagged neutral name (D10) |
@@ -1558,6 +1561,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_680700` | `app/client/chat_window.h:75` | untagged neutral name (D10) |
 | 1 | `Unknown_680790` | `app/client/chat_window.h:76` | neutral (D10) |
 | 1 | `Unknown_6809B0` | `app/client/chat_window.h:77` | neutral (D10) |
+| 1 | `Unknown_680BD0` | `app/client/chat_window.h:80` | neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30 |
+| 1 | `Unknown_680BF0` | `app/client/chat_window.h:80` | untagged neutral name (D10) |
+| 1 | `Unknown_680C30` | `app/client/chat_window.h:80` | untagged neutral name (D10) |
 | 1 | `Unknown74` | `app/client/chat_window.h:83` | neutral (D10) |
 | 1 | `Unknown90` | `app/client/chat_window.h:87` | neutral (D10) |
 | 1 | `Unknown94` | `app/client/chat_window.h:88` | neutral (D10) |

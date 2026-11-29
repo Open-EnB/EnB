@@ -1,0 +1,18 @@
+{
+  "object_sha256": "9f57afb8c184a9e487614bf333fe4a837fe031f968991caf0bc2a51b67da9eed",
+  "source_sha256": "ea55562a8dadebe3081580ec88c265ac8e52fd2b2e74a67f16c9f2dde8c31f73",
+  "functions": [
+    {
+      "symbol": "?Unknown_680BF0@ChatWindowClass@@QAEXH@Z",
+      "va": "0x680bf0",
+      "length": 36,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

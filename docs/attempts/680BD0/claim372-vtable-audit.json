@@ -1,0 +1,60 @@
+{
+  "source_sha256": "ea55562a8dadebe3081580ec88c265ac8e52fd2b2e74a67f16c9f2dde8c31f73",
+  "object_sha256": "9f57afb8c184a9e487614bf333fe4a837fe031f968991caf0bc2a51b67da9eed",
+  "vtable": "0xAFBEF0",
+  "slots": [
+    {
+      "slot": "0x0",
+      "symbol": "??_EChatWindowClass@@UAEPAXI@Z",
+      "weak_external": {
+        "fallback_index": 21,
+        "characteristic": 2,
+        "fallback_symbol": "??_GChatWindowClass@@UAEPAXI@Z"
+      },
+      "matched_symbol": "??_GChatWindowClass@@UAEPAXI@Z",
+      "pointer": "0x40d50d",
+      "resolved": "0x67df20"
+    },
+    {
+      "slot": "0x4",
+      "symbol": "?Unknown_04@ChatWindowClass@@UAE_NII@Z",
+      "weak_external": null,
+      "matched_symbol": "?Unknown_04@ChatWindowClass@@UAE_NII@Z",
+      "pointer": "0x41249a",
+      "resolved": "0x67e620"
+    },
+    {
+      "slot": "0x8",
+      "symbol": "?Unknown_08@ChatWindowClass@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "weak_external": null,
+      "matched_symbol": "?Unknown_08@ChatWindowClass@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "pointer": "0x40d80f",
+      "resolved": "0x67e250"
+    },
+    {
+      "slot": "0xc",
+      "symbol": "?Unknown_0C@ChatWindowClass@@UAEXABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "weak_external": null,
+      "matched_symbol": "?Unknown_0C@ChatWindowClass@@UAEXABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "pointer": "0x40d283",
+      "resolved": "0x67e220"
+    },
+    {
+      "slot": "0x10",
+      "symbol": "?Unknown_10@ChatWindowClass@@UAEHH@Z",
+      "weak_external": null,
+      "matched_symbol": "?Unknown_10@ChatWindowClass@@UAEHH@Z",
+      "pointer": "0x407e5f",
+      "resolved": "0x67e480"
+    },
+    {
+      "slot": "0x14",
+      "symbol": "?Handle_Chat_Command@ChatWindowClass@@UAE_NPBD@Z",
+      "weak_external": null,
+      "matched_symbol": "?Handle_Chat_Command@ChatWindowClass@@UAE_NPBD@Z",
+      "pointer": "0x409f6b",
+      "resolved": "0x67e4c0"
+    }
+  ],
+  "conditional_setter": "Full raw body audit separately proves unadjusted ECX receiver, reads +54/+48, stores +A4, dispatch slot +4, unchanged-value return and ret4."
+}
