@@ -1002,17 +1002,17 @@ void UIManuClass::Unknown_5B3580(bool force)
 	}
 }
 
-// NOT EXACT: inline budget (the client calls rtti.h's Cast out of line, 0x5B7260, in both finds: ours calls the first find 0x5B70C0 and inlines the second Cast) (0x5B3640)
+// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); two dead finds at the end (root NULL: no code, D272) send both Casts out of line as the client's 0x5B7260
 void UIManuClass::Unknown_5B3640(bool all)
 {
 	if (!Unknown0BAD) {
 		Unknown0BB0 = -1;
 	}
 	Unknown0BAD = true;
-	UIManuListClass *list = Unknown_Get_List();	// Unknown0BAD was just set: the 'KnownFormula' branch folds away (the client has no such code here)
-	if (list) {
-		Unknown_5B3260(list);
-	}
+	Unknown_5B3580(true);
+
+
+
 	Unknown_5B6CA0();
 	if (all) {
 		for (int i = 0; i < 4; i++) {
@@ -1023,7 +1023,7 @@ void UIManuClass::Unknown_5B3640(bool all)
 	}
 	Unknown_5B3580(true);
 	Unknown_5B2480();
-	Unknown_5B4850();
+	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);
 }
 
 // 0x5B3850
@@ -1858,8 +1858,8 @@ void UIManuClass::Unknown_5B6D30()
 **	while the constructor's are a memset. The tree checks 0x5B3B90 / 0x5B3CA0 call the next level's check (inlined: the
 **	level pointer hoisted, the vector indexed again on every pass). 0x5B1AF0 reads the name into a local before the
 **	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
-**	names, as co.cpp's Unknown_Find_Aux); 0x5B3640's first find is such a helper over a local Unknown_Find_Valid (the
-**	client's out-of-line copy of that template is 0x5B6DB0). The player id the packets carry is the space client's
+**	names, as co.cpp's Unknown_Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
+**	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
 **	+0x1138 (ClientClass::Unknown1138).
 **
 **	The target's texts 0x5B4B10 (lines 1473-1495) and 0x5B5320 (1625-1646) read the money and float fields through
@@ -1867,7 +1867,7 @@ void UIManuClass::Unknown_5B6D30()
 **	FAIL_IFs 1517-1529, its static 'Unknown Item' string destroyed by 0x5B5FF0) and 0x5B6060 (the Validity's message)
 **	are defined before it, and the client emits them after it.
 **	The constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0, 0x5B2FE0,
-**	0x5B3640, 0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
+**	0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
 */
