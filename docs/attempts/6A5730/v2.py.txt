@@ -1,0 +1,20 @@
+HYPOTHESIS = ('0x6A5730: a dead std::string::max_size() read (the 0x81AEB0 lever, c810d1ecd) near the inlined '
+	'std::string(Get()) flips the _Eos store [ecx+ebx] -> [ebx+ecx]; on the function static empty (a real string) or '
+	'through a null std::string pointer; positions x counts')
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = ''
+ADDRESS = 0x6A5730
+
+GF = '\tDeltaClass *d = Get_Field(skill, 4);\n'
+RT = '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n'
+ST = '\tStatus = 2;\n\tstatic std::string empty("");\n\treturn(empty);\n'
+DN = '((const std::string *)0)->max_size(); '
+DE = 'empty.max_size(); '
+
+FORMS = {}
+for n in (1, 2, 3):
+	FORMS['inN%d' % n] = [(GF + '\tif (d) {\n' + RT, GF + '\tif (d) {\n\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) { ' + DN * n + 'return(std::string(((DeltaString *)d)->Get())); }\n')]
+	FORMS['preN%d' % n] = [(GF + '\tif (d) {\n' + RT, GF + '\tif (d) { ' + DN * n + '\n' + RT)]
+	FORMS['gfN%d' % n] = [(GF, GF[:-1] + ' ' + DN * n + '\n')]
+	FORMS['endE%d' % n] = [(ST, '\tStatus = 2;\n\tstatic std::string empty("");\n\t' + DE * n + 'return(empty);\n')]
+	FORMS['stN%d' % n] = [(ST, '\tStatus = 2; ' + DN * n + '\n\tstatic std::string empty("");\n\treturn(empty);\n')]

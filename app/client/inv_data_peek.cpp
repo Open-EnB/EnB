@@ -152,28 +152,28 @@ float InvDataPeekClass::Get_Quality(int slot) { return(Peek_Value(slot, 8, 0.0f)
 
 
 
-// NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730)
+// D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A090
 std::string InvDataPeekClass::Get_Instance_Info(int slot)
 {
 	DeltaString *encoded_info_delta_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 9));
-	FAIL_IF(!encoded_info_delta_string) return(NULL);
+	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }
 	return(encoded_info_delta_string->Get());
 }
-// NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730)
+// D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A270
 std::string InvDataPeekClass::Get_Instance_Activated_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 10));
-	FAIL_IF(!encoded_effect_values_string) return(NULL);
+	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }
 	return(encoded_effect_values_string->Get());
 }
-// NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730)
+// D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A450
 std::string InvDataPeekClass::Get_Instance_Equip_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 11));
-	FAIL_IF(!encoded_effect_values_string) return(NULL);
+	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }
 	return(encoded_effect_values_string->Get());
 }
 
@@ -258,12 +258,12 @@ ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Peek_Value(slo
 
 
 
-// NOT EXACT: the failure path's inlined string constructor has mov byte ptr [ecx + ebx], 0 where the client has [ebx + ecx] (register-only, as skill_data_peek's 0x6A5730)
+// D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A8C0
 std::string InvDataPeekClass::Get_Builder_Name(int slot)
 {
 	DeltaString *encoded_info_delta_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 12));
-	FAIL_IF(!encoded_info_delta_string) return(NULL);
+	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }
 	return(encoded_info_delta_string->Get());
 }
 
