@@ -10,8 +10,8 @@ are listed here until better evidence raises their tag. Regenerate with
 | 5 | the client names it | 947 |
 | 4 | EA source, or a structure-confirmed Net-7 / C# name | 33 |
 | 3 | by convention from a client-named file or sibling | 2036 |
-| 2 | describes what the code does | 4978 |
-| 1 | neutral placeholder | 24400 |
+| 2 | describes what the code does | 4980 |
+| 1 | neutral placeholder | 24401 |
 
 ## For review (score 3 and below)
 
@@ -3220,6 +3220,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `client .. robj` | `app/client/eff_warp.h:25` | the base's |
 | 1 | `Unknown_1C` | `app/client/eff_warp.h:26` | untagged neutral name (D10) |
 | 1 | `UnknownDC` | `app/client/eff_warp.h:28` | untagged neutral name (D10) |
+| 1 | `WaveAngle` | `app/client/emote_data.cpp:19` | neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd) |
 | 1 | `Unknown40` | `app/client/emote_data.cpp:34` | untagged neutral name (D10) |
 | 1 | `Unknown_7E79D0` | `app/client/emote_data.cpp:40` | untagged neutral name (D10) |
 | 1 | `Unknown_7E6650` | `app/client/emote_data.cpp:44` | untagged neutral name (D10) |
@@ -3307,7 +3308,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown710110Class` | `app/client/extrap.cpp:754` | untagged neutral name (D10) |
 | 1 | `Unknown710530Class` | `app/client/extrap.cpp:756` | untagged neutral name (D10) |
 | 1 | `Unknown_710260` | `app/client/extrap.cpp:766` | untagged neutral name (D10) |
-| 1 | `Unknown3C` | `app/client/extrap.cpp:781` | untagged neutral name (D10) |
+| 1 | `Unknown3C` | `app/client/extrap.cpp:773` | untagged neutral name (D10) |
 | 1 | `Unknown40` | `app/client/extrap.cpp:783` | untagged neutral name (D10) |
 | 1 | `Unknown44` | `app/client/extrap.cpp:785` | untagged neutral name (D10) |
 | 1 | `Unknown50` | `app/client/extrap.cpp:794` | untagged neutral name (D10) |
@@ -21377,7 +21378,7 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_BDAAD8` | `app/input/winmsg.cpp:14` | neutral (D10) |
 | 1 | `Unknown_42F940` | `app/input/winmsg.cpp:16` | untagged neutral name (D10) |
 | 1 | `Unknown_42FAC0` | `app/input/winmsg.cpp:22` | untagged neutral name (D10) |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:34` | untagged neutral name (D10) |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:35` | untagged neutral name (D10) |
 | 1 | `winmsg.h` | `app/input/winmsg.h:17` | provisional file name (D10) |
 | 1 | `Unknown_42F940, message, handler` | `app/input/winmsg.h:20` | as main_client.cpp |
 | 1 | `Unknown_42F940` | `app/input/winmsg.h:20` | untagged neutral name (D10) |
@@ -25073,7 +25074,9 @@ are listed here until better evidence raises their tag. Regenerate with
 | 2 | `std:` | `app/client/env_map_manager.h:35` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:43` | what it does |
 | 2 | `INI` | `app/client/env_map_manager.h:48` | what it is |
+| 2 | `Set_Target_Speed` | `app/client/extrap.cpp:773` | what it stores |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
+| 2 | `Negate_Float` | `app/client/extrap.cpp:1859` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `time` | `app/client/extrap.h:39` | what Unknown_1C takes |
 | 2 | `time` | `app/client/extrap.h:40` | as Unknown_04's |
 | 2 | `time` | `app/client/extrap.h:41` | as Unknown_04's  // NAME 5: thunk order probable, binary.md 5.11 |
