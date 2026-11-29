@@ -4147,13 +4147,13 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's, ui_mfd.cpp's)  // NAME 1: neutral (D10)
-// NOT EXACT: registers (masked residue 48, was 81): the type, the avatar's description and the levels through file-static layers and two dead size() reads after the find (D272) give the client's 26 calls (conversions 0x755BD0, the first Find_Field 0x514B60, the Casts 0x531590 out of line); left: the client keeps type in ebp and race in ebx, ours spills type; attempts.py show 0x74BFB0
+// NOT EXACT: inline budget (masked residue 7, was 47): each AuxDataName a named block local (the client takes its address by lea), the type through an int & layer, the avatar id a named local in the desc layer and two dead size() reads after the find (D272) give the client's registers, slots and calls; left: the client calls the MusicID find's Cast 0x531590 out of line (ours inlines it; one dead spender after it cuts the TradeLevel find instead, a deeper music layer does nothing); attempts.py show 0x74BFB0
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 static inline int Unknown_Field_Value(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Valid<DeltaTemplateClass<int> >(root, name)->Value); }	// NAME 1: neutral (D10)
 // 0x74BFB0's layers (the client calls the conversions 0x755BD0, the first Find_Field and the Casts out of line)
-static inline int Unknown_Music_Type(SpaceClientClass *client, int &theme_race)	// NAME 1: neutral (D10)
+static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &theme_race)	// NAME 1: neutral (D10)
 {
-	int type = 0;
+	type = 0;
 	if (client->ViewMode == 6) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
@@ -4161,18 +4161,18 @@ static inline int Unknown_Music_Type(SpaceClientClass *client, int &theme_race)	
 		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->Unknown135C;
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
-	return(type);
+
 }
 static inline AvatarDescriptionClass *Unknown_Avatar_Desc(SpaceClientClass *client)	// NAME 1: neutral (D10)
 {
-	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(client->Get_Avatar_ID());
+	unsigned id = client->Get_Avatar_ID(); std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
 	if (it == client->Unknown1394.end() || !(*it).second) return(NULL);
 	return(&(*it).second->Desc);
 }
 void SpaceClientClass::Unknown_74BFB0()
 {
 	int theme_race = 8;
-	int type = Unknown_Music_Type(this, theme_race);
+	int type; Unknown_Music_Type(this, type, theme_race);
 	if (Unknown_74D730()) type = 1;
 	AvatarDescriptionClass *desc = Unknown_Avatar_Desc(this);
 	Unknown1394.size();
@@ -4181,11 +4181,11 @@ void SpaceClientClass::Unknown_74BFB0()
 	int race = desc->Race;
 
 	G_ASSERT(AuxData);
-	int level = Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.CombatLevel"));
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.TradeLevel"));
-	level += Unknown_Field_Value((DeltaContainer *)AuxData, AuxDataName("RPGInfo.ExploreLevel"));
+	int level; { AuxDataName name("RPGInfo.CombatLevel"); level = Unknown_Field_Value((DeltaContainer *)AuxData, name); }
+	{ AuxDataName name("RPGInfo.TradeLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
+	{ AuxDataName name("RPGInfo.ExploreLevel"); level += Unknown_Field_Value((DeltaContainer *)AuxData, name); }
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplateClass<int> *music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, AuxDataName("MusicID"));
+	DeltaTemplateClass<int> *music; { AuxDataName name("MusicID"); music = Unknown_Find_Field<DeltaTemplateClass<int> >((DeltaContainer *)AuxData, name); }
 	if (music && music->Unknown70 > 1) {
 		MusicManager->Play_Music(music->Value);
 	}
