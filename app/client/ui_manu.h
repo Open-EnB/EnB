@@ -28,11 +28,11 @@ struct UIManuRowStruct	// NAME 1: neutral (D10)
 };
 
 // The levels of the category tree that 0x5B3B90 / 0x5B3CA0 / 0x5B3D70 walk, as far as they read them
-class UIManuItemClass	// NAME 1: neutral (D10): the bottom level
+class DeltaClass; class UIManuItemClass	// NAME 1: neutral (D10): the bottom level
 {
 public:
 	char Unknown000[0x84];								// +0x000
-	std::vector<void *> Unknown084;						// +0x084 (its size bounds the flag test)
+	std::vector<DeltaClass *> Unknown084;				// +0x084 (its size bounds the flag test; DeltaClass *: the client's size call 0x4A58C0 in 0x5B3E00)
 	char Unknown094[0x1A8 - 0x094];						// +0x094
 	int Unknown1A8;										// +0x1A8: the item id (0x5B2FE0 sends it)
 	char Unknown1AC[0x230 - 0x1AC];						// +0x1AC

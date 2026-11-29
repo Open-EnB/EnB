@@ -1202,8 +1202,8 @@ bool ClientObjectClass::Unknown_6F5F60()
 {
 	AuxDataName name("IsInPVP");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
-	if (t && t->Unknown70 <= 1) t = NULL;
-	return(t != NULL);
+	// the valid test as one ternary inside the compare: the client's ja over the NULL store and the duplicated setne tail
+	return((t && t->Unknown70 > 1 ? t : NULL) != NULL);
 }
 
 
