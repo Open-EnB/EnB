@@ -17244,12 +17244,12 @@ are listed here until better evidence raises their tag. Regenerate with
 | 1 | `Unknown_B89C80` | `app/client/ui_shipcust.cpp:126` | neutral (D10) |
 | 1 | `Unknown_B89C8C` | `app/client/ui_shipcust.cpp:127` | neutral (D10) |
 | 1 | `Unknown620D20Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:131` | untagged neutral name (D10) |
-| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:133` | untagged neutral name (D10) |
-| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:134` | untagged neutral name (D10) |
-| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:135` | untagged neutral name (D10) |
-| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:136` | untagged neutral name (D10) |
-| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:138` | untagged neutral name (D10) |
+| 1 | `Unknown174` | `app/client/ui_shipcust.cpp:132` | untagged neutral name (D10) |
+| 1 | `Unknown178` | `app/client/ui_shipcust.cpp:133` | untagged neutral name (D10) |
+| 1 | `Unknown17C` | `app/client/ui_shipcust.cpp:134` | untagged neutral name (D10) |
+| 1 | `Unknown180` | `app/client/ui_shipcust.cpp:135` | untagged neutral name (D10) |
+| 1 | `SClientUnknown1334Class` | `app/client/ui_shipcust.cpp:139` | untagged neutral name (D10) |
+| 1 | `Unknown_621790` | `app/client/ui_shipcust.cpp:146` | untagged neutral name (D10) |
 | 1 | `Unknown_621E20` | `app/client/ui_shipcust.cpp:154` | untagged neutral name (D10) |
 | 1 | `Unknown_6211D0` | `app/client/ui_shipcust.cpp:171` | untagged neutral name (D10) |
 | 1 | `Unknown00` | `app/client/ui_shipcust.cpp:180` | untagged neutral name (D10) |
