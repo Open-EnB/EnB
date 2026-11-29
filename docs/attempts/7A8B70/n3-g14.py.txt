@@ -1,0 +1,15 @@
+HYPOTHESIS = 'B7: 8-10 end sums give the clients calls and frame 0x60 but this in edi and no zero register (305); the dead sums read this->SectorNum, so they may weight this for register allocation: mix this-sums with sums on the local map (no this use), N = 7..10 spenders'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+M = ' (void)(map + 1);'
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+
+FORMS = {}
+for n in (7, 8, 9, 10):
+    for k in range(0, n + 1, 2 if n > 8 else 1):
+        if n == 7 and k == 7:
+            continue
+        FORMS['n%d_this%d' % (n, k)] = [(END_OLD, '\tUnknown_7A9500();' + S * k + M * (n - k) + '\n}')]

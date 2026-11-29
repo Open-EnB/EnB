@@ -1,0 +1,25 @@
+HYPOTHESIS = 'on m6 (res 4): the client keeps acceleration memory-resident with no known value at the not-found joins (reload, no threading) = its address taken: a reference parameter of an inline setter, or a reference / pointer local'
+FILE = 'app/client/postate.cpp'
+SYMBOL = 'Unknown717010Class::Unknown_717430'
+ADDRESS = 0x717430
+
+R = ' aux_data->Children.size();'
+MAXS_OLD = '\t\t\t\tAuxDataName name("MaxSpeed");\n\t\t\t\tDeltaTemplateClass<float> *t = Unknown_Find_Set_Field<DeltaTemplateClass<float> >(aux_data, name);'
+M6 = (MAXS_OLD, MAXS_OLD + R * 6)
+BLANK = '\n\n\n// NOT EXACT: inline-budget (the client calls the float field'
+HELPER = 'static inline void Set_Rate(float *&rate, float &value, float v) { value = v; rate = &value; }'
+HELPER2 = 'static inline void Set_Rate(float *&rate, float *value) { rate = value; }'
+ACC_OLD = '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration = &acceleration_value;\n'
+DECL_OLD = '\tfloat *acceleration = 0;\n'
+
+FORMS = {
+    'helper_acc': [M6, (BLANK, '\n' + HELPER + '\n' + BLANK[2:]),
+                   (ACC_OLD, '\t\t\t\tSet_Rate(acceleration, acceleration_value, t->Value * 0.000001f);\n\t\t\t\t\n')],
+    'helper2_acc': [M6, (BLANK, '\n' + HELPER2 + '\n' + BLANK[2:]),
+                    (ACC_OLD, '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tSet_Rate(acceleration, &acceleration_value);\n')],
+    'ref_local': [M6, (DECL_OLD, '\tfloat *acceleration = 0; float *&acceleration_ref = acceleration;\n'),
+                  (ACC_OLD, '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\tacceleration_ref = &acceleration_value;\n')],
+    'ptr_local': [M6, (DECL_OLD, '\tfloat *acceleration = 0; float **acceleration_ptr = &acceleration;\n'),
+                  (ACC_OLD, '\t\t\t\tacceleration_value = t->Value * 0.000001f;\n\t\t\t\t*acceleration_ptr = &acceleration_value;\n')],
+    'dead_addr': [M6, (DECL_OLD, '\tfloat *acceleration = 0; (void)&acceleration;\n')],
+}

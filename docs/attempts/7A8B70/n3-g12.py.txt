@@ -1,0 +1,25 @@
+HYPOTHESIS = 'need_5 (a second, dead Needs_Update() call before the insert; 24, the rest register-only) has the clients budget state: forms of the Needs_Update test itself (named bool, == true, != false, early continue, Peek()) with an end-sum sweep'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+S = ' (void)(SectorNum + 1);'
+OLD = ('\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+       '\t\t} if (render->Needs_Update()) {\n\t\t\tUpdates.insert(Updates.end(), render);\n\t\t}\n')
+END_OLD = '\tUnknown_7A9500();' + S * 7 + '\n}'
+RM = '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+INS = '\t\t\tUpdates.insert(Updates.end(), render);\n'
+
+TESTS = {
+    'named': RM + '\t\t} bool needs = render->Needs_Update(); if (needs) {\n' + INS + '\t\t}\n',
+    'eqtrue': RM + '\t\t} if (render->Needs_Update() == true) {\n' + INS + '\t\t}\n',
+    'nefalse': RM + '\t\t} if (render->Needs_Update() != false) {\n' + INS + '\t\t}\n',
+    'early': RM + '\t\t} if (!render->Needs_Update()) { continue; }\n' + INS + '\t\t\n',
+    'peek': RM + '\t\t} if (render.Peek()->Needs_Update()) {\n' + INS + '\t\t}\n',
+    'elseif': RM.replace(' continue;', '') + '\t\t} else if (render->Needs_Update()) {\n' + INS + '\t\t}\n',
+}
+FORMS = {}
+for k, t in TESTS.items():
+    assert t.count('\n') == OLD.count('\n'), k
+    for n in (3, 4, 5, 6, 7, 8, 9):
+        FORMS['%s_%d' % (k, n)] = [(OLD, t), (END_OLD, '\tUnknown_7A9500();' + S * n + '\n}')]
