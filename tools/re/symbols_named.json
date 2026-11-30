@@ -20670,5 +20670,12 @@
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UnknownAFFE6CClass@@6B@",
   "replaces": "??_7UnknownAFFE6CClass@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0xB0B6B4",
+  "symbol": "??_7ClientRedirectPacketClass@@6B@",
+  "evidence": "opcode 54's factory 0x869790 does push 0x18 and calls 0x8A1590, which calls ServerReadyPacketClass's constructor and stores this vtable; pkserverredirect.h's ClientRedirectPacketClass (the thunk order's name) is the one class (run 2026-11-29, I6)",
+  "kind": "vtable",
+  "replaces": "??_7ServerRedirectPacketClass@@6B@"
  }
 ]

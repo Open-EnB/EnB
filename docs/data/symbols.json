@@ -36184,7 +36184,7 @@
 {"address":"0xB0B624","symbol":"??_7RecustomizeAvatarStartPacketClass@@6B@","name":"??_7RecustomizeAvatarStartPacketClass@@6B@","kind":"vtable","source":"vtable"},
 {"address":"0xB0B654","symbol":"??_7RecustomizeAvatarDonePacketClass@@6B@","name":"??_7RecustomizeAvatarDonePacketClass@@6B@","kind":"vtable","source":"vtable"},
 {"address":"0xB0B684","symbol":"??_7RecustomizeAvatarUpdatePacketClass@@6B@","name":"??_7RecustomizeAvatarUpdatePacketClass@@6B@","kind":"vtable","source":"vtable"},
-{"address":"0xB0B6B4","symbol":"??_7ServerRedirectPacketClass@@6B@","name":"??_7ServerRedirectPacketClass@@6B@","kind":"vtable","source":"vtable"},
+{"address":"0xB0B6B4","symbol":"??_7ClientRedirectPacketClass@@6B@","name":"??_7ClientRedirectPacketClass@@6B@","kind":"vtable","source":"named"},
 {"address":"0xB0B6E8","symbol":"??_7RemovePacketClass@@6B@","name":"??_7RemovePacketClass@@6B@","kind":"vtable","source":"vtable"},
 {"address":"0xB0B718","symbol":"??_7InitRenderStatePacketClass@@6B@","name":"??_7InitRenderStatePacketClass@@6B@","kind":"vtable","source":"vtable"},
 {"address":"0xB0B748","symbol":"??_7ActivateRenderStatePacketClass@@6B@","name":"??_7ActivateRenderStatePacketClass@@6B@","kind":"vtable","source":"vtable"},

@@ -36189,7 +36189,7 @@ SYMBOLS = [
     (0x00B0B624, '___7RecustomizeAvatarStartPacketClass__6B_', 'vtable'),
     (0x00B0B654, '___7RecustomizeAvatarDonePacketClass__6B_', 'vtable'),
     (0x00B0B684, '___7RecustomizeAvatarUpdatePacketClass__6B_', 'vtable'),
-    (0x00B0B6B4, '___7ServerRedirectPacketClass__6B_', 'vtable'),
+    (0x00B0B6B4, '___7ClientRedirectPacketClass__6B_', 'vtable'),
     (0x00B0B6E8, '___7RemovePacketClass__6B_', 'vtable'),
     (0x00B0B718, '___7InitRenderStatePacketClass__6B_', 'vtable'),
     (0x00B0B748, '___7ActivateRenderStatePacketClass__6B_', 'vtable'),
