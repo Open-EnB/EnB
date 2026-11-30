@@ -4,6 +4,8 @@
     python tools/re/declcensus.py                 # E&B code and EA library code, summary
     python tools/re/declcensus.py --file PATH     # one file's declarations (debugging)
     python tools/re/declcensus.py --untagged PATH [PATH ...]   # the declarations of these files without a tag
+    python tools/re/declcensus.py --changed REV   # untagged declarations on the app/ lines changed since REV
+                                                  # (the pre-landing check of the naming skill; exit 1 if any)
 
 Counts every *declaration* in a file (not every use): types, enumerators, functions (definitions
 and prototypes), members, globals, parameters and locals. Each one is scored from the `// NAME` tag on its
@@ -708,6 +710,27 @@ def summarize(read, ref=None):
             'files': len(eb_paths), 'ea_files': len(ea_paths)}
 
 
+def changed_lines(rev):
+    """{app/ source path: set of line numbers added or changed since rev, or None for a new file}."""
+    def git(*args):
+        return subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = {}
+    path = None
+    for line in git('diff', '-U0', '--no-color', rev, '--', *EB_DIRS).splitlines():
+        if line.startswith('+++ '):
+            path = line[6:] if line.startswith('+++ b/') else None
+            if path and not path.lower().endswith(EXTS):
+                path = None
+        elif line.startswith('@@') and path:
+            m = re.match(r'@@ -\S+ \+(\d+)(?:,(\d+))?', line)
+            start, n = int(m.group(1)), int(m.group(2) or 1)
+            out.setdefault(path, set()).update(range(start, start + n))
+    for path in git('ls-files', '-o', '--exclude-standard', '--', *EB_DIRS).splitlines():
+        if path.lower().endswith(EXTS):
+            out[path] = None
+    return out
+
+
 def read_worktree(path):
     try:
         with open(os.path.join(ROOT, path), 'rb') as f:
@@ -719,8 +742,23 @@ def read_worktree(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--file', help='print one file\'s declarations')
+    ap.add_argument('--changed', metavar='REV', help='list untagged declarations on app/ lines changed since REV')
     ap.add_argument('--untagged', nargs='+', metavar='PATH', help='list these files\' declarations without a tag')
     a = ap.parse_args()
+    if a.changed:
+        lines = {p: ls for p, ls in changed_lines(a.changed).items() if os.path.exists(os.path.join(ROOT, p))}
+        # every app/ file is read, so a definition can take its header's tag
+        cs = score_all(census_files(read_worktree, file_list(EB_DIRS) + [p for p, ls in lines.items() if ls is None]))
+        n = 0
+        for c in cs:
+            if c.path not in lines:
+                continue
+            for d in c.decls:
+                if not d.tagged and (lines[c.path] is None or d.line in lines[c.path]):
+                    n += 1
+                    print('%s:%d %-8s %s%s' % (c.path, d.line, d.kind, (d.cls + '::') if d.cls else '', d.name))
+        print('%d untagged declarations on changed lines of %d files (since %s)' % (n, len(lines), a.changed))
+        return 1 if n else 0
     if a.untagged:
         n = 0
         for c in score_all([Census(p, open(p, encoding='utf-8', errors='replace').read()) for p in a.untagged]):
