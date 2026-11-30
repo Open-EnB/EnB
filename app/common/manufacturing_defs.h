@@ -73,9 +73,9 @@ UnknownB013ECEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag);				// 0x845A1
 bool String_To_Value(const char *text, ManufacturingModeBitFlag *value);		// 0x845AA0
 char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value);		// 0x845D40
 bool Is_Validity_Failure(UnknownB01394Enum validity);							// 0x8461E0 (0..12)  // NAME 2: what it does
-bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; ui_manu.cpp and ui_refinery.cpp declare it locally)  // NAME 2: what it does
+
 bool Is_Validity_Success(UnknownB01394Enum validity);							// 0x846240 (16..17)  // NAME 2: what it does
 
 #endif
-
+bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2: what it does
 #endif
