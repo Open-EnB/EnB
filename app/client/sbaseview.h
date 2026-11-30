@@ -459,7 +459,7 @@ public:
 	bool Unknown170;	// +0x170 (0x69C8F0: set, 0x69D030(-1) and cleared)
 	RefCountPtr<StarbaseInterface> Unknown174;	// +0x174
 	RefCountPtr<StarbaseInterface> Unknown178, Unknown17C, Unknown180;	// +0x178 (0x69C8F0 picks +0x174..+0x180 by +0x50)
-	RefCountPtr<UIRefineryClass> Unknown184; RefCountPtr<UIAnalyzeClass> Unknown188; RefCountPtr<UIManuClass> Unknown18C;	// +0x184 (0x69CDE0 releases them; 0x69F8F0 makes them)
+	RefCountPtr<UIRefineryClass> Unknown184; RefCountPtr<UIAnalyzeClass> Unknown188; RefCountPtr<UIManuClass> Unknown18C;	// +0x184 (0x69CDE0 releases them; 0x69F8F0 makes them)  // NAME 1 neutral [Unknown184 1 neutral, Unknown188 1 neutral, Unknown18C 1 neutral]: the refinery, analyze and manufacturing windows (a rename in this shared header is the coordinator's)
 	RefCountPtr<TalkTreeInterface> Unknown190;	// +0x190 (0x69F8F0, case 11: 0x64B6E0 with the client and 1)
 	RefCountPtr<UIJobsClass> Jobs; RefCountPtr<Unknown65A020Class> Unknown198; RefCountPtr<StarbaseAvatarCreationInterface> AvatarUI; RefCountPtr<StarbaseShipCustomizeInterface> ShipUI;	// +0x194  // NAME 2 [Jobs]: what it holds; +0x19C / +0x1A0  // NAME 2 builder [AvatarUI, ShipUI]: the recustomize handlers' '!avatar_ui' / '!ship_ui' tests
 	RefCountPtr<PlayerTradeInterface> PTrade;	// +0x1A4 (TRADE 31 in a starbase)  // NAME 2 builder: its class's file (ui_ptrade.cpp)
