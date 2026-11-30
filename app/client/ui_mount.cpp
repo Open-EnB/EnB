@@ -15,8 +15,8 @@
 #include "..\shared\message.h"
 #include "..\shared\enbassetmgr.h"
 #include "..\shared\auxdata\delta_numbering.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (avatar.cpp's declaration)
-#include "..\common\itemtype.h"	// Unknown_843440 (0x843440): a mount's type as text
+#include "..\shared\ro_funcs.h"
+#include "..\common\itemtype.h"	// Get_Mount_Type_Name (0x843440): a mount's type as text
 #include "..\shared\auth_product.h"
 #include "line2d.h"	// Line2DClass (0x6DF890): the line from a button to its mount point
 
@@ -34,7 +34,7 @@ UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int ki
 	UIInvClass(client, kind),
 	Camera(camera),
 	Model(0),
-	Distance(-1.0f),
+	CameraDistance(-1.0f),
 	Built(false),
 	Unknown401(true),
 	Unknown402(false),
@@ -49,7 +49,7 @@ UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int ki
 void UIMountClass::Unknown_54()
 {
 	UIInvClass::Unknown_54();
-	Build();
+	Build_Mount_Points();
 }
 
 // 0x5C74D0
@@ -64,7 +64,7 @@ UIMountClass::~UIMountClass()
 void UIMountClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	Build();
+	Build_Mount_Points();
 	if (Built) {
 		Shown = false;
 		UIInvClass::Activate();
@@ -72,10 +72,10 @@ void UIMountClass::Activate()
 }
 
 // 0x5C7600
-void UIMountClass::Unknown_5C()
+void UIMountClass::Deactivate()
 {
 	Hide();
-	UIInvClass::Unknown_5C();
+	UIInvClass::Deactivate();
 }
 
 
@@ -261,7 +261,7 @@ void UIMountClass::Toggle()
 
 
 // 0x5C77A0
-void UIMountClass::Build()
+void UIMountClass::Build_Mount_Points()
 {
 	if (Built) return;
 	Clear();
@@ -422,7 +422,7 @@ void UIMountClass::Build()
 		p.Unknown0C = p.Button->Get_Sub_Object_Bone_Index(p.Bttn);
 		p.MntPoint = WW3DAssetManager::Get_Instance()->Create_Render_Obj("MntPoint");
 		p.MntPoint->Set_Position(point);
-		p.Name = new FontSys("MOUNT_NAME", 0, Unknown_843440(mount->I00));
+		p.Name = new FontSys("MOUNT_NAME", 0, Get_Mount_Type_Name(mount->I00));
 		p.Button->Add_Sub_Object_To_Bone(p.Name, "frame");
 		if (button_w == -1.0f) {
 			AABoxClass box;
@@ -467,7 +467,7 @@ void UIMountClass::Build()
 		}
 	}
 	Camera->Set_Transform(saved);
-	Distance = tm.Get_Translation().Length();
+	CameraDistance = tm.Get_Translation().Length();
 	Model->Release_Ref();
 	Model = 0;
 	Unknown_BC();
@@ -508,7 +508,7 @@ void UIMountClass::Clear()
 	if (Model) Model->Release_Ref();
 	Unknown_BC();
 	Built = false;
-	Distance = -1.0f;
+	CameraDistance = -1.0f;
 }
 
 

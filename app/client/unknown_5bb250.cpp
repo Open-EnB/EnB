@@ -15,7 +15,7 @@ Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, con
 
 // 0x5BB320
 Unknown5BB320Class::Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	InterfaceMesh(mesh)
 {
 }
@@ -42,13 +42,13 @@ void Unknown5BB320Class::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5BB4F0
 void Unknown5BB320Class::Unknown_5BB4F0(GadgetClass *gadget)
 {
-	InterfaceMesh->Unknown_5B99C0(gadget);
+	InterfaceMesh->Add_Gadget(gadget);
 }
 
 // 0x5BB520
 void Unknown5BB320Class::Unknown_5BB520(GadgetClass *gadget)
 {
-	InterfaceMesh->Unknown_5B99F0(gadget);
+	InterfaceMesh->Remove_Gadget(gadget);
 }
 
 // 0x5BB550
@@ -61,18 +61,18 @@ void Unknown5BB320Class::Activate()
 }
 
 // 0x5BB5E0
-void Unknown5BB320Class::Unknown_5C()
+void Unknown5BB320Class::Deactivate()
 {
 	InterfaceSortScopeClass sort(this);
 
 	InterfaceMesh->Unknown_5B92B0();
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // 0x5BB660
 void Unknown5BB320Class::Unknown_60()
 {
-	InterfaceMesh->Unknown_5B9410();
+	InterfaceMesh->Process();
 }
 
 /*

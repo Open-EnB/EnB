@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 
-static char *ChatTypeNames[] = {	// 0xBB363C (Print's Type)  // NAME 2: what it holds
+static char *ChatTypeNames[] = {	// 0xBB363C (Print's Type)  // NAME 3 agree qwen+sonnet: what it holds
 	"To_Target",
 	"To_Group",
 	"To_Guild",
@@ -129,9 +129,9 @@ ClientChatRequestPacketClass::~ClientChatRequestPacketClass()
 	}
 }
 
-void ClientChatRequestPacketClass::Unknown_878D90(Unknown_ChatStreamClass *stream)
+void ClientChatRequestPacketClass::Unknown_878D90(ChatStreamClass *stream)
 {
-	Unknown48 = stream->Unknown_04();
+	Unknown48 = stream->Get_Size();
 	Unknown44 = (char *)stream->Unknown04;
 }
 

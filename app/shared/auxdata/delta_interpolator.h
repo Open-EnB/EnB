@@ -33,10 +33,10 @@ public:
 	float Update(const DurationClass &time);											// 0x4A6380  // NAME 2: describes what it does
 	void Set(float value, float change, const DurationClass &time);			// 0x4A6590  // NAME 2: describes what it does
 	void Set(float value, const DurationClass &time);								// 0x4A67A0
-	void Set_Change(float change, const DurationClass &time);					// 0x4A67D0  // NAME 2: describes what it does
+	void Set_Change(float change, const DurationClass &time);					// 0x4A67D0  // NAME 3 agree qwen+sonnet: describes what it does
 
 	// the value at time (inlined in 0x4A67D0 and 0x4A6B30)
-	float Get_Value(const DurationClass &time)  // NAME 2: describes what it does
+	float Get_Value(const DurationClass &time)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 
 
@@ -53,7 +53,7 @@ public:
 
 		G_ASSERT(time >= LastTime);
 		if (Unknown24C || time == LastTime) {
-			return LastValue;
+			return CurrentValue;
 		}
 		return Update(time);
 	}
@@ -62,7 +62,7 @@ public:
 	DeltaTemplateClass<float> ChangePerTick;		// +0x130
 	DeltaTemplateClass<float> StartValue;			// +0x1B8 (the value at LastTime when Set)
 	DurationClass LastTime;								// +0x240
-	float LastValue;										// +0x248  // NAME 2: after the assert's LastTime
+	float CurrentValue;										// +0x248  // NAME 3 agree qwen+sonnet; was LastValue: after the assert's LastTime
 	bool Unknown24C;									// +0x24C set when the value can't change (no change, or EndTime reached)
 };
 

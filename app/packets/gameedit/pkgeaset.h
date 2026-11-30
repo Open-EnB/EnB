@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGEASET_H  // NAME 3 [pkgeaset.h]: the header of the client's gameedit\pkgeaset.cpp
+#ifndef PKGEASET_H  // NAME 2 d24 [pkgeaset.h]: the header of the client's gameedit\pkgeaset.cpp
 #define PKGEASET_H
 
 #include "..\pk.h"
@@ -29,7 +29,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x85DD90
 	virtual int Print(char *buffer, int len);	// +0x10 0x85DDB0
 
-	char *Data;	// +0x0C (the mappings' text)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x0C (the mappings' text)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are; the text's with its 0)  // NAME 2: what it holds
 };
 

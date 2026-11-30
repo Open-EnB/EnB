@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_BACKGROUND_H  // NAME 3 [dynamic_window_background.h]: header name assumed from the client's dynamic_window_background.cpp
+#ifndef DYNAMIC_WINDOW_BACKGROUND_H  // NAME 2 d24 [dynamic_window_background.h]: header name assumed from the client's dynamic_window_background.cpp
 #define DYNAMIC_WINDOW_BACKGROUND_H
 
 #include "dynamic_window_render_object.h"
@@ -45,16 +45,16 @@ public:
 
 	Vector2i AnimMin;																			// +0x08 (MinX / MinY)
 	Vector2i AnimMax;																			// +0x10 (MaxX / MaxY)
-	Vector2 Border;																				// +0x18 (BorderX / BorderY)  // NAME 1 [Border]: the keys'
+	Vector2 Border;																				// +0x18 (BorderX / BorderY)  // NAME 3 agree qwen+sonnet: the keys'
 	std::string MeshName;																		// +0x20 (MeshFile)
-	std::string AnimXName;																		// +0x30 (AnimX)  // NAME 1 [AnimXName]: the key's
-	std::string AnimYName;																		// +0x40 (AnimY)  // NAME 1 [AnimYName]: the key's
+	std::string AnimXName;																		// +0x30 (AnimX)  // NAME 3 agree qwen+sonnet: the key's
+	std::string AnimYName;																		// +0x40 (AnimY)  // NAME 3 agree qwen+sonnet: the key's
 };
 
-class DynamicWindowBackgroundClass : public DynamicWindowRenderObjectClass, public DynamicWindowContainerClass  // NAME 2 [DynamicWindowBackgroundClass]: class from file (D24)
+class DynamicWindowBackgroundClass : public DynamicWindowRenderObjectClass, public DynamicWindowContainerClass  // NAME 3 agree qwen+sonnet: class from file (D24)
 {
 public:
-	DynamicWindowBackgroundClass(const std::string &name, unsigned int flags);					// 0x516250  // NAME 1 [name, flags]: the dynawin.ini section, the base's flags
+	DynamicWindowBackgroundClass(const std::string &name, unsigned int flags);					// 0x516250  // NAME 3 agree qwen+sonnet [name 1 neutral, flags 1 neutral]: the dynawin.ini section, the base's flags
 	virtual ~DynamicWindowBackgroundClass();													// +0x04 0x516680 (deleting 0x516650)
 
 	void Set_Contents(const RefCountPtr<DynamicWindowElement> &contents);					// 0x516810  // NAME 1 [Set_Contents, contents]: 'Contents'
@@ -76,8 +76,8 @@ public:
 protected:
 	RefCountPtr<DynamicWindowElement> Contents;											// +0x50 (G_ASSERT 'Contents.Peek() == &child')
 	HAnimComboClass *AnimCombo;																	// +0x54  // NAME 1 [AnimCombo]
-	HAnimComboDataClass *AnimX;																	// +0x58  // NAME 1 [AnimX]: dynawin.ini's key
-	HAnimComboDataClass *AnimY;																	// +0x5C  // NAME 1 [AnimY]: dynawin.ini's key
+	HAnimComboDataClass *AnimX;																	// +0x58  // NAME 3 agree qwen+sonnet: dynawin.ini's key
+	HAnimComboDataClass *AnimY;																	// +0x5C  // NAME 3 agree qwen+sonnet: dynawin.ini's key
 	RefCountPtr<DynamicWindowAnimationDataClass> AnimationData;									// +0x60 (G_ASSERT 'AnimationData && ...')
 };
 

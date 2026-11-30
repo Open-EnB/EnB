@@ -27,32 +27,32 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5: thunk order
 
 		virtual int Get_Line_Spacing(void) const { return(CharHeight + YSpacing); }	// 0x6BBC60  // NAME 2 [Get_Line_Spacing]: the height plus YSpacing
 		virtual float Get_Text_Width(const char * text, float screen_width);		// 0x6BCCE0  // NAME 2: String_Pixel_Width scaled to the screen width
-		virtual float Get_Char_Width(char c, float screen_width);					// 0x6BCD20  // NAME 2: Char_Pixel_Width, scaled
+		virtual float Get_Char_Width(char c, float screen_width);					// 0x6BCD20  // NAME 3 agree qwen+sonnet: Char_Pixel_Width, scaled
 		virtual float Get_Char_Height(float screen_height);							// 0x6BCD60  // NAME 2 [Get_Char_Height]: Get_Height scaled to the screen height (not Get_Height: VC6 groups the overload next to it)
 		virtual float Get_Line_Height(float screen_height);						// 0x6BCDA0  // NAME 2: Get_Line_Spacing, scaled
 
-		SurfaceClass * Peek_Surface(void) { return(Surface.Peek()); }						// 0x6BC930  // NAME 2 [Peek_Surface]: Westwood's Peek_ style
-		void Print_To_Surface(char const * str, SurfaceClass * dest);				// 0x6BC950 (FontSys 0x6D8DC0)  // NAME 2 [Print_To_Surface]: copies each character's cells to dest
-		protected: void Update_Resolution(void);												// 0x6BCDE0, inlined into Load_Font_Image  // NAME 2 [Update_Resolution]: ScreenWidth / ScreenHeight from WW3D
+		SurfaceClass * Peek_Surface(void) { return(FontSurface.Peek()); }						// 0x6BC930  // NAME 2 [Peek_Surface]: Westwood's Peek_ style
+		void Print_To_Surface(char const * str, SurfaceClass * dest);				// 0x6BC950 (FontSys 0x6D8DC0)  // NAME 3 agree qwen+sonnet: copies each character's cells to dest
+		protected: void Update_Screen_Resolution(void);												// 0x6BCDE0, inlined into Load_Font_Image  // NAME 3 agree qwen+sonnet; was Update_Resolution: ScreenWidth / ScreenHeight from WW3D
 
 	friend class FontSys; protected:	// (FontSys stores XSpacing itself: Change_Text 0x6CDBC0's written-out print sites)
 		private: void Minimize_Font_Image(SurfaceClass * surface); protected:								// 0x6BBE20, no caller (font3d.cpp's name, NAME 4)  // NAME 5: thunk order confirmed, binary.md 5.11
 		void Make_Proportional(SurfaceClass * surface);							// 0x6BC120 (font3d.cpp's name, NAME 4)
 		private: bool Load_Font_Image(const char * filename); protected:								// 0x6BC3A0 (font3d.cpp's name, NAME 4)  // NAME 5: thunk order confirmed, binary.md 5.11
 
-		RefCountPtr<SurfaceClass> Surface;											// +0x0C  // NAME 2: the font image
+		RefCountPtr<SurfaceClass> FontSurface;											// +0x0C  // NAME 3 agree qwen+sonnet; was Surface: the font image
 		float UOffsetTable[256];													// +0x10 (font3d.cpp's names)
 		float VOffsetTable[256];													// +0x410
 		float UWidthTable[256];														// +0x810
 		float VHeight;																// +0xC10
-		float Scale;																// +0xC14  // NAME 2: Scale%d
-		float ScreenWidth;															// +0xC18  // NAME 2: 640 until Update_Resolution
-		float ScreenHeight;															// +0xC1C  // NAME 2: 480 until Update_Resolution
+		float Scale;																// +0xC14  // NAME 3 agree qwen+sonnet: Scale%d
+		float ScreenWidth;															// +0xC18  // NAME 3 agree qwen+sonnet: 640 until Update_Screen_Resolution
+		float ScreenHeight;															// +0xC1C  // NAME 3 agree qwen+sonnet: 480 until Update_Screen_Resolution
 		unsigned char CharWidthTable[256];											// +0xC20
 		unsigned char CharHeight;													// +0xD20
-		int YSpacing;																// +0xD24  // NAME 2: Set_YSpacing's
-		int XSpacing;																// +0xD28  // NAME 2: Set_XSpacing's
-		int MinSpacing;																// +0xD2C  // NAME 2: Spacing%d, Set_XSpacing's lower bound
+		int YSpacing;																// +0xD24  // NAME 3 agree qwen+sonnet: Set_YSpacing's
+		int XSpacing;																// +0xD28  // NAME 3 agree qwen+sonnet: Set_XSpacing's
+		int MinXSpacing;																// +0xD2C  // NAME 3 agree qwen+sonnet; was MinSpacing: Spacing%d, Set_XSpacing's lower bound
 };
 
 #endif

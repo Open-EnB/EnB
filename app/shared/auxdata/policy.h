@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __POLICY_H  // NAME 3 [policy.h]: header name assumed from the client's policy.cpp
+#ifndef __POLICY_H  // NAME 2 d24 [policy.h]: header name assumed from the client's policy.cpp
 #define __POLICY_H
 
 #include <vector>
@@ -56,10 +56,10 @@ public:
 	virtual bool Evaluate(int, int) { return Value; }						// 0x4AF580
 	virtual void Attach(PolicyStateClass *state, int index);				// 0x4AF690
 	void Set(bool value);															// 0x4AF650  // NAME 2: describes what it does
-	void Update();																		// 0x4AF6E0  // NAME 2: describes what it does
+	void Update_State();																		// 0x4AF6E0  // NAME 3 agree qwen+sonnet; was Update: describes what it does
 
 	PolicyStateClass *Parent;			// +0x08 (the assert's name)
-	int Index;								// +0x0C  // NAME 2: describes what it does
+	int Index;								// +0x0C  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Value;								// +0x10  // NAME 2: describes what it does
 };
 
@@ -77,8 +77,8 @@ public:
 	{
 	}
 
-	AuxDataName Pattern;					// +0x00  // NAME 2: describes what it does
-	int Action;								// +0x34 (DESCEND: the rule belongs to its node)  // NAME 3: after the assert's parameter action (policy.cpp)
+	AuxDataName Pattern;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
+	int Action;								// +0x34 (DESCEND: the rule belongs to its node)  // NAME 3 agree qwen+sonnet: after the assert's parameter action (policy.cpp)
 	unsigned int Value;					// +0x38 the value Get_Action hands back  // NAME 2: describes what it does
 	bool *Enabled;							// +0x3C the rule applies while its set is enabled  // NAME 2: describes what it does
 	PolicyRuleSetClass *RuleSet;		// +0x40 (the assert's name)
@@ -94,16 +94,16 @@ public:
 };
 
 // A set of rules (vtable 0xAEACB4, 0x18 bytes): enabled as its condition says (Get_Condition)
-class PolicyRuleSetClass  // NAME 3: after the assert's RuleSet (policy.cpp)
+class PolicyRuleSetClass  // NAME 2 builder: after the assert's RuleSet (policy.cpp)
 {
 public:
 	PolicyRuleSetClass() : Enabled(true) {}
 	virtual ~PolicyRuleSetClass();																	// 0x4AE400
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int a, int b) = 0;		// +0x04  // NAME 2: describes what it does
-	void Add_Rule(const AuxDataName &pattern, int action, int value);						// 0x4AE490 (lines 32, 45)  // NAME 2: describes what it does
+	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int a, int b) = 0;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	void Add_Rule(const AuxDataName &pattern, int action, int value);						// 0x4AE490 (lines 32, 45)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	bool Enabled;									// +0x04  // NAME 2: describes what it does
-	std::vector<PolicyRuleClass *> Rules;	// +0x08  // NAME 2: describes what it does
+	std::vector<PolicyRuleClass *> Rules;	// +0x08  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // The rules per field id of one root (the asserts' Compiled, Size); made by 0x4AE760
@@ -113,9 +113,9 @@ public:
 	CompiledPolicyClass(PolicyClass *policy, DeltaContainer *c, CompiledPolicyClass *next);	// 0x4AE760 (line 110)
 	~CompiledPolicyClass();											// 0x4AE850
 	// the compile (members that use nothing of the object): per field id the rule of one set
-	PolicyRuleClass **Compile_Rules(const std::vector<PolicyRuleClass *> &rules, DeltaContainer *c);	// 0x4AE8D0  // NAME 2: describes what it does
-	PolicyRuleClass *Find_Rule(const std::vector<PolicyRuleClass *> &rules, const AuxDataName &name);	// 0x4AEA00 (inlined in Compile_Rules)  // NAME 2: describes what it does
-	PolicyRuleClass *Merge_Rules(PolicyRuleClass *current, PolicyRuleClass *mod);	// 0x4AEA50 (line 256)  // NAME 2: describes what it does
+	PolicyRuleClass **Compile_Rules(const std::vector<PolicyRuleClass *> &rules, DeltaContainer *c);	// 0x4AE8D0  // NAME 3 agree qwen+sonnet: describes what it does
+	PolicyRuleClass *Find_Rule(const std::vector<PolicyRuleClass *> &rules, const AuxDataName &name);	// 0x4AEA00 (inlined in Compile_Rules)  // NAME 3 agree qwen+sonnet: describes what it does
+	PolicyRuleClass *Merge_Rules(PolicyRuleClass *current, PolicyRuleClass *mod);	// 0x4AEA50 (line 256)  // NAME 3 agree qwen+sonnet: describes what it does
 	void Insert(PolicyRuleClass **rules);							// 0x4AEC70 (each field's rule into its list, in order)  // NAME 2: describes what it does
 	int Get_Action(int id, int *value) const;					// 0x4AED50 (the first rule that applies; 1 if none)  // NAME 2: describes what it does
 
@@ -125,29 +125,29 @@ public:
 	PolicyNodeClass **Table;		// +0x0C  // NAME 2: describes what it does
 };
 
-// What Make_State 0x4AF190 makes of a policy's rule sets (0x14 bytes; UnknownSendRootClass +0xA4):
+// What Create_State 0x4AF190 makes of a policy's rule sets (0x14 bytes; UnknownSendRootClass +0xA4):
 // each set's condition and its value; Bind copies the values into the sets
 class PolicyStateClass  // NAME 2: describes what it does
 {
 public:
-	PolicyStateClass(int count);																			// 0x4AF720 (inlined in Make_State)
+	PolicyStateClass(int count);																			// 0x4AF720 (inlined in Create_State)
 	~PolicyStateClass();																					// 0x4AF890
 	void Evaluate(int a, int b);																		// 0x4AF960 every condition's value  // NAME 2: describes what it does
 	void Set(int index, bool value);																	// 0x4AF9B0 one condition's value  // NAME 2: describes what it does
 	void Add(const RefCountPtr<PolicyConditionClass> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2: describes what it does
 
-	std::vector<std::pair<RefCountPtr<PolicyConditionClass>, bool> > Entries;	// +0x00  // NAME 2: describes what it does
+	std::vector<std::pair<RefCountPtr<PolicyConditionClass>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
 	bool Dirty;																							// +0x10  // NAME 2: describes what it does
 };
 
 // size 0x18 (UnknownSendRootClass's +0xA0)
-class PolicyClass  // NAME 3: by convention (D24) from the client's file policy.cpp
+class PolicyClass  // NAME 2 d24: by convention (D24) from the client's file policy.cpp
 {
 public:
 	PolicyClass() : PolicyHead(0), Compiled(0) {}
 	~PolicyClass();														// 0x4AEDD0
 	void Add(PolicyRuleSetClass *rule_set);							// 0x4AEF40 (line 378)  // NAME 2: describes what it does
-	PolicyStateClass *Make_State(int a, int b);					// 0x4AF190  // NAME 2: describes what it does
+	PolicyStateClass *Create_State(int a, int b);					// 0x4AF190  // NAME 3 agree qwen+sonnet; was Make_State: describes what it does
 	void Bind(PolicyStateClass *state, DeltaContainer *root);	// 0x4AF3A0 (the sets' state, the root's compiled rules)  // NAME 2: describes what it does
 	int Get_Action(int id, int *value) const;					// 0x4AF490  // NAME 2: describes what it does
 

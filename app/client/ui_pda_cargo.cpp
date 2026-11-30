@@ -25,20 +25,20 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-};
+
+
+
+
+
+
+
+
+
 
 // 0xB83820: the buttons, gadgets 13..17 (tooltips from section 'UI_PDA_CARGO'; 'BUTTON03' twice: sort and reverse)
-static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"BUTTON01",
 	"BUTTON02",
 	"BUTTON03",
@@ -47,7 +47,7 @@ static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 1:
 };
 
 // 0xB83834: the filter's items
-static const char *CargoFilterNames[] = {	// NAME 1: neutral (D10)
+static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"All",
 	"Beams",
 	"Missile Launchers",
@@ -87,7 +87,7 @@ UIPdaCargoClass::UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda) :
 // 0x5CFCE0
 UIPdaCargoClass::~UIPdaCargoClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_pdainv.ini");
 	Slider = NULL;
 }
@@ -116,9 +116,9 @@ void UIPdaCargoClass::Unknown_54()
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
-	bool made = Unknown_C4(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
+	TheFontManager->Add(InterfaceMesh.Peek());
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
+	bool made = Create_Slots(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 
 
@@ -143,21 +143,21 @@ void UIPdaCargoClass::Unknown_54()
 			Buttons5[i] = new ButtonGadgetClass(robj, 0x55, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons5[i], "UI_PDA_CARGO", CargoButtonNames[i]);
-		Buttons5[i]->Unknown_65FFA0(first);
+		Buttons5[i]->Set_Sort_Order(first);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons5[i], i + 13, View, 1, 0);
 	}
 
 	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
-	Filter->Unknown_5417D0(this);
+	Filter->Set_Parent(this);
 	Filter->Unknown_54();
 	Filter->Add_Items(CargoFilterNames);
-	Filter->Select_Text(FilterName.c_str());
+	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
 	Unknown_62F620(FilterName.c_str());
 
-	FontSys *font = Unknown_BE67C4->Get_Style("Vault_inv", InterfaceMesh.Peek());
+	FontSys *font = TheFontManager->Get_Style("Vault_inv", InterfaceMesh.Peek());
 
 
 
@@ -165,11 +165,11 @@ void UIPdaCargoClass::Unknown_54()
 
 
 	G_ASSERT(font);
-	Buttons5[0]->Unknown_98(font);
+	Buttons5[0]->Set_Font_Style(font);
 
 	Slider = new GadgetInvSlider(this, NULL);
-	Slider->Unknown_65FFA0(first);
-	Slider->Unknown_66E460(InterfaceMesh, true, 0);
+	Slider->Set_Sort_Order(first);
+	Slider->Attach(InterfaceMesh, true, 0);
 	Slider->Unknown_66A300(4, 3);
 	Unknown64.Unknown_6870E0(Slider, 0x13, View, 1, 0);
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
@@ -190,26 +190,26 @@ void UIPdaCargoClass::Activate()
 		float value = Slider->Get_Value();
 		SlotDataInterface::Activate();
 		Slider->Set_Value(value, false);
-		bool here = View == sc->Unknown135C;
+		bool here = View == sc->StarbaseView;
 		Buttons5[0]->Enable(here);
 		Buttons5[0]->Unknown_8C(!here);
 		Buttons5[4]->Enable(true);
-		Unknown_5D0A50(true);
+		Update_Credits(true);
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
+		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 	}
 }
 
 
 // 0x5D05E0
-void UIPdaCargoClass::Unknown_5C()
+void UIPdaCargoClass::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
 			OptionManagerClass::Instance->Save();
 		}
-		Filter->Unknown_5C();
-		UIInvClass::Unknown_5C();
+		Filter->Deactivate();
+		UIInvClass::Deactivate();
 	}
 }
 
@@ -229,12 +229,12 @@ bool UIPdaCargoClass::Process_Input(int key)
 		case 15:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D0D20(false);
-			Buttons5[2]->Unknown_6607D0();
+			Buttons5[2]->Stop_Flashing();
 			return(true);
 		case 16:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D0D20(true);
-			Buttons5[3]->Unknown_6607D0();
+			Buttons5[3]->Stop_Flashing();
 			return(true);
 		case 17:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -266,7 +266,7 @@ bool UIPdaCargoClass::Process_Input(int key)
 // 0x5D09B0
 void UIPdaCargoClass::Unknown_60()
 {
-	Unknown_5D0A50(false);
+	Update_Credits(false);
 	Filter->Unknown_60();
 	UIInvClass::Unknown_60();
 }
@@ -287,12 +287,12 @@ void UIPdaCargoClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5D0A20
 void UIPdaCargoClass::Unknown_5D0A20(bool on)
 {
-	UnknownB8_0 = on;
+	ClickSelects = on;
 }
 
 template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70 > 1) ? t : NULL; } // NAME 1: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
 // 0x5D0A50
-void UIPdaCargoClass::Unknown_5D0A50(bool all)
+void UIPdaCargoClass::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	MoneyClass money;
@@ -304,7 +304,7 @@ void UIPdaCargoClass::Unknown_5D0A50(bool all)
 	}
 	if (!all && !field) return;
 	if (field) money = field->Value;
-	FontSys *font = Unknown_BE67C4->Get_Style("Credits", InterfaceMesh.Peek());
+	FontSys *font = TheFontManager->Get_Style("Credits", InterfaceMesh.Peek());
 	if (font) {
 		std::string text = "Credits: ";
 		text += money.Amount_As_Text(true);

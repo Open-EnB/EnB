@@ -55,34 +55,34 @@ class AABoxClass;
 
 
 
-// A gadget with its pull model (0x10 bytes, constructor 0x585920; the window's +0x160 / +0x16C / +0x180)
-class UIAvatrPullClass	// NAME 1: neutral (D10)
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950 (the window's destructor)
-	void Unknown_5859A0();								// 0x5859A0 (0x556290, once the gadget is in)
-	void Show(bool on)		// NAME 1: neutral (D10): inline (0x556630)
-	{
-		Gadget->Enable(on);
-		Gadget->Unknown_8C(!on);
-		Pull->Set_Hidden(!on);
-	}
+#include "ui_avatr.h"	// AvatarCreationInterface; through unknown_585920.h UIAvatrPullClass (0x585920), UIAvatrUnknown2ECStruct and 0x5860B0
 
-	Unknown_671300Class *Gadget;						// +0x00  // NAME 1: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('BODY_PULL' / 'HEAD_PULL', 0x556290)  // NAME 2: what 0x556290 puts there
-	bool Unknown08;										// +0x08
-	float Unknown0C;									// +0x0C (0.5)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5860B0 (unknown_585920.cpp): five blend weights from a point in 0 .. 1, written through its first argument
 // (the client's 0x5860B0 reads the pointer from its first slot and returns nothing in eax)
 
 
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
 
-
-void Unknown_5860B0(float *weights, Vector2 uv);		// 0x5860B0 (cdecl)  // NAME 1 [Unknown_5860B0, weights, uv]: neutral (D10)
-extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [x, y, robj, u, v, color]: as gadget.cpp's / ro_funcs.cpp's
+#include "..\shared\ro_funcs.h"	// 0x495FD0, 0x496AE0, 0x496C00, 0x497300
+#include "..\main\unknown_4441e0.h"	// TheRandom (0xBDBB84)
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -118,78 +118,78 @@ extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern Ga
 
 
 
-// The +0x8C object's +0x34, as far as 0x554D60 reads it
-struct UIAvatrUnknown08CUnknown034Struct	// NAME 1: neutral (D10)
-{
-	char Unknown00[0x7C];								// +0x00
-	bool Unknown7C;										// +0x7C (0x554D60)
-};
 
-// tsk_login.h's LoginTaskClass (the window's +0x90), as far as this file calls it (tsk_login.h includes charview.h,
-// which this file declares as far as it uses it)
-class UIAvatrLoginTaskClass	// NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50();
-	virtual void Go_Next_Step();						// +0x54 (tsk_login.h's)
-	virtual void Go_Back_Step();						// +0x58 (tsk_login.h's)
-	char Unknown04[0x28 - 0x04];						// +0x04
-	int Previous_Step;									// +0x28 (tsk_login.h's: 6 when the ship screen sent us back)
-};
 
-// charview.h's CharacterViewClass (the window's +0x8C), as far as this file uses it: the same class, declared here
-// because charview.h changes this file's code (0x556630, 0x55AFD0, 0x55B110 lost their match with it)
-class CharacterViewClass	// NAME 1 [CharacterViewClass]: charview.h's
-{
-public:
-	void Unknown_67A9B0(int type);						// 0x67A9B0 (the window's destructor: 0)
-	bool Unknown_67B2B0();								// 0x67B2B0 (0x554D60: true clears the window's +0x1C5)
-	void Unknown_67A250();								// 0x67A250
-	void Unknown_67ACE0(int type);						// 0x67ACE0
-	void Unknown_67AB20(int type, const char *name);	// 0x67AB20
-	void Unknown_67A290(const Vector3 &position, const Vector3 &rotation, float fov);	// 0x67A290
-	void Unknown_67A3F0();								// 0x67A3F0 (+0x194 released)
-	void Unknown_67A440(AvatarDescriptionClass *desc, bool copy);	// 0x67A440
-	void Unknown_67A670();								// 0x67A670 (+0x198 released)
-	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
-	void Unknown_67B4F0(bool on);						// 0x67B4F0
-	void Unknown_67C200(Vector2 *offsets, int size, int which);	// 0x67C200
-	void Unknown_67C2E0(Vector2 *out, int index);		// 0x67C2E0
-	void Unknown_67C340(Vector3 *out, int index);		// 0x67C340
-	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (charview.h's: the offsets in)
-	void Unknown_67C310(const Vector2 *in, int index);	// 0x67C310
-	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380
-	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_67C7B0();								// 0x67C7B0
-	void Unknown_67C920(std::string name);				// 0x67C920
-	char Unknown00[0x14];								// +0x00
-	ClientTaskClass *Unknown14;							// +0x14 (UIViewClass's: the task)
-	char Unknown18[0x34 - 0x18];						// +0x18
-	UIAvatrUnknown08CUnknown034Struct *Unknown034;		// +0x34
-	char Unknown38[0x68 - 0x38];						// +0x38
-	CameraClass *Unknown068;							// +0x68
-	char Unknown6C[0x88 - 0x6C];						// +0x6C
-	AvatarDescriptionClass Unknown088;							// +0x88
-	AvatarClass *Peek_Unknown194() { return(Unknown194); }	// NAME 1: neutral (D10)
-	AvatarClass *Unknown194;					// +0x194 (AvatarRObj)
-	char Unknown198[0x1B8 - 0x198];						// +0x198
-	RenderObjClass *Peek_Model() { return(Unknown1B8); }	// NAME 1: neutral (D10)
-	RenderObjClass *Unknown1B8;							// +0x1B8 (ViewRObjs[0], the model: its texts by name)
-	RenderObjClass *Unknown1BC;							// +0x1BC (ViewRObjs[1])
-	char Unknown1C0[0x1CD - 0x1C0];						// +0x1C0
-	bool Unknown1CD;	void Set_Unknown1CD(bool on) { Unknown1CD = on; }	// +0x1CD (Unknown1CC[1]; 0x554E80 sets it through the inline setter: the client's eax)  // NAME 1 [Set_Unknown1CD]: neutral (D10)
-	char Unknown1CE[0x3A4 - 0x1CE];						// +0x1CE
-	EnvironmentMapManagerClass *Unknown3A4;	EnvironmentMapManagerClass *Peek_Unknown3A4() { return(Unknown3A4); }	// +0x3A4 'envmaps.ini' (0x559010 / 0x5591E0 read it through the inline getter)  // NAME 1 [Peek_Unknown3A4]: neutral (D10)
-};
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+
+
+
+
+#define __CHARVIEW_AVSEL_MEMBERS	// charview.h's accessors for ui_avsel.cpp and this file (Peek_Unknown194, Set_Unknown1CD, Get_Unknown3A4, Set_Avatar_Description)
+#include "tasks\tsk_login.h"	// LoginTaskClass (the window's +0x90); it includes charview.h
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "charview.h"	// CharacterViewClass (the window's +0x8C)
+#include "env_map_manager.h"	// EnvMapManagerClass (the view's +0x3A4: 0x760770)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -264,7 +264,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	/
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC (sclient.h declares the pointer), as ui_cpit.cpp does
 
 
@@ -341,100 +341,100 @@ static UIAvatrPartStruct UIAvatrParts[50] = {	// NAME 1: neutral (D10)
 	{ "metal02", NULL },
 };
 
-// The window's +0x2DC .. +0x2F4 (seven of them, destructor 0x585BF0: 0x559F30), as far as 0x558170 reads +0x2EC
-class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10)
-{
-public:
-	~UIAvatrUnknown2ECStruct();							// 0x585BF0
-	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: what 0x559900 passes
-	void Unknown_585C90();								// 0x585C90 (the next choice: the odd ids)
-	void Unknown_585CC0();								// 0x585CC0 (the previous choice: the even ids)
-	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 1 [choice]: neutral
-	void Unknown_585D10();								// 0x585D10 (+0x20: how many choices exist)
-	char Unknown00[0x18];								// +0x00
-	int Unknown18;	int Get_Unknown18() { return(Unknown18); }	// +0x18 (the choice; 0x559010 / 0x5591E0 read it through the inline getter)  // NAME 1 [Get_Unknown18]: neutral (D10)
-	char Unknown1C[0x20 - 0x1C];						// +0x1C
-	int Unknown20;	int Get_Unknown20() { return(Unknown20); }	// +0x20 (how many head types 0x558170 picks from; 0x557290 reads it through the inline getter)  // NAME 1 [Get_Unknown20]: neutral (D10)
-};
-
-// The avatar creation window (ui_avatr.cpp's __FILE__), as far as this file's functions so far use it
-class AvatarCreationInterface : public InterfaceClass	// NAME 3: the client's RTTI (0xB7B848: SignalBaseClass::MemberCallback<GadgetClass,AvatarCreationInterface,...>)
-{
-public:
-	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 1 [view, layer, keep]: neutral
-	virtual ~AvatarCreationInterface();					// 0x554B50 (0x554B20 the deleting one)
-	virtual void Unknown_60();							// +0x60 0x554D60 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
-	void Unknown_557290();								// 0x557290 (id 4)
-	void Unknown_557950(int a, bool b, bool c);			// 0x557950 (the constructor: 2, 1, 0 then 0 .. 6, 1, 0)  // NAME 1 [a, b, c]: neutral
-	void Unknown_5582A0();								// 0x5582A0 (id 1)
-	void Unknown_558D30(int dir);						// 0x558D30 (ids 0x26 / 0x27: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_558EA0(int dir);						// 0x558EA0 (ids 0x28 / 0x29: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_559010(int dir);						// 0x559010 (ids 0x12 / 0x13: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_5591E0(int dir);						// 0x5591E0 (ids 0x14 / 0x15: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_559350();								// 0x559350 (id 0xF, before the next step)
-	void Unknown_559900();								// 0x559900 (the constructor)
-	void Unknown_55B9A0(int arg);						// 0x55B9A0 (ids 0x32 .. 0x34: 0, 1, 2)  // NAME 1 [arg]: neutral
-	void Unknown_555F60(int text);						// 0x555F60 (the palette's texture: 'text1' .. 'text7')  // NAME 1 [text]: neutral
-	void Unknown_5560E0();								// 0x5560E0 (the colour pull made)
-	void Unknown_556290();								// 0x556290 (the body and head pulls made)
-	void Unknown_556630(int tab, bool on);				// 0x556630 (a tab's gadgets and texts shown or hidden: 0 none, 1 head, 2 body)  // NAME 1 [tab, on]: neutral
-	void Unknown_556B20(int tab);						// 0x556B20 (the tab: 0 gender, 1 head, 2 body)  // NAME 1 [tab]: neutral
-	void Unknown_55A550(int a, bool random, float c, float d);	// 0x55A550 (ids 0x2E .. 0x31: +-0.05 in c or d) (0x556B20: 1, 0, 0, 0 on the head tab, 0, 0, 0, 0 on the body tab)  // NAME 1 [a, b, c, d]: neutral
-	void Unknown_55B110(int arg);						// 0x55B110 (0x556B20: 0x20, 0x2A on the body tab)  // NAME 1 [arg]: neutral
-	void Unknown_55B650();								// 0x55B650 (0x55B110, last)
-	void Unknown_55B2D0();								// 0x55B2D0 (0x556B20, the head tab)
-	void Unknown_556F80();								// 0x556F80
-	void Unknown_558170();								// 0x558170 (a random head type and scale)
-	void Unknown_558060();								// 0x558060 (a random point for the blend weights, kept at +0x164)
-	void Unknown_5571D0();								// 0x5571D0 (0x554D60's first half: the +0x1C5 flag)
-	void Unknown_5598A0();								// 0x5598A0 (the shared gadgets shown)
-	void Unknown_5598D0();								// 0x5598D0 (the shared gadgets hidden)
-	void Unknown_55A060(Vector2 uv); void Unknown_55A1F0(int arg);	// 0x55A060 (the blend weights from a point, kept at +0x164); 0x55A1F0 (0x554D60: 0 on the body tab, 1 on the head tab)  // NAME 1 [arg]: neutral
-	void Unknown_55A960();								// 0x55A960
-	void Unknown_55AE50();								// 0x55AE50 (0x5560E0, last)
-	void Unknown_55AFD0();								// 0x55AFD0 (the gender text)
-	void Unknown_55B540(int zoom);						// 0x55B540 (the head's scale: 1 smaller, 2 larger)  // NAME 1 [zoom]: neutral
-	void Unknown_55BAC0();								// 0x55BAC0
-	void Unknown_559F30();								// 0x559F30 (the destructor)
-	void Unknown_55BFB0();								// 0x55BFB0 (the height and weight texts)
-	void Unknown_55C280(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55C280 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 1 [sender]: as ui_avsel.h's
-	void Unknown_Set_Palette(const char *name);		// 0x55C350 (the texture of that name onto the model's COLOR_PALETTE: ui_avatar_cust.cpp's 0x5513E0)  // NAME 1: neutral (D10); NAME 1 [name]: neutral
-
-	UIMeshClass *Unknown084;							// +0x84 (the window's mesh)
-	int Unknown088;										// +0x88 (the tab, 0x556B20)
-	CharacterViewClass *Unknown08C;					// +0x8C
-	UIAvatrLoginTaskClass *Unknown090;					// +0x90 (the view's task)
-	ShipPIPClass *Unknown094;					// +0x94
-	ButtonGadgetClass *Unknown098[16]; ButtonGadgetClass *Unknown0D8[19]; ButtonGadgetClass *Unknown124[15];	// +0x98 / +0xD8 / +0x124 (UIAvatrParts' gadgets, by tab)
-	UIAvatrPullClass *Unknown160;						// +0x160 (the body's pull)
-	Vector2 Unknown164;									// +0x164 (0x558060's point)
-	UIAvatrPullClass *Unknown16C;						// +0x16C (the head's pull)
-	Vector3 Unknown170;									// +0x170 (0x558170: the head's point X / Y and its scale Z, 0.5 .. +0x17C: 0x55B540; 0x67C340 / 0x67C380 take it as a Vector3, the constructor and 0x5582A0 set 0.5, 0.5, 1.0)
 
 
-	float Unknown17C;									// +0x17C
-	UIAvatrPullClass *Unknown180;						// +0x180 (the colour pull, 0x5560E0)
-	Vector2 Unknown184[7];								// +0x184 (0.5, 0.5 each; 0x67C200 fills them when the ship screen sent us back)
-	struct UIAvatrPartSel { int Part; int Metal; UIAvatrPartSel(int part, int metal) : Part(part), Metal(metal) {} };	// NAME 1: neutral (D10); the constructor's +0x1BC / +0x1C0 stores end in a scheduling barrier as an inline constructor's (0x553B94)
-	UIAvatrPartSel Unknown1BC;							// +0x1BC (0x55B110: Part 0 .. 6 from the button, Metal at +0x1C0 the +0x194 object's value for it)  // NAME 1: Part / Metal by 0x55B110
-	char Unknown1C4;									// +0x1C4
-	bool Unknown1C5;									// +0x1C5 (0x554D60)
-	bool Unknown1C6;									// +0x1C6
-	bool Unknown1C7;									// +0x1C7
-	bool Unknown1C8;									// +0x1C8
-	bool Unknown1C9;									// +0x1C9
-	char Unknown1CA[2];									// +0x1CA
-	AvatarDescriptionClass Unknown1CC;							// +0x1CC
-	bool Unknown2D8;									// +0x2D8
-	UIAvatrUnknown2ECStruct *Unknown2DC;				// +0x2DC (0x559F30 deletes the seven)
-	UIAvatrUnknown2ECStruct *Unknown2E0;				// +0x2E0
-	UIAvatrUnknown2ECStruct *Unknown2E4;				// +0x2E4
-	UIAvatrUnknown2ECStruct *Unknown2E8;				// +0x2E8
-	UIAvatrUnknown2ECStruct *Unknown2EC;				// +0x2EC (0x558170)
-	UIAvatrUnknown2ECStruct *Unknown2F0;				// +0x2F0
-	UIAvatrUnknown2ECStruct *Unknown2F4;				// +0x2F4
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEF988 over 0xAEDB58; its
 // members out of line after the window's: the destructor 0x55C4C0, 0x55C4E0, 0x55C500, 0x55C520, 0x55C5A0 and the
@@ -449,8 +449,8 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-// env_map_manager.h's EnvironmentMapManagerClass (the view's +0x3A4), as ui_class.cpp declares it
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 1: as ui_class.cpp's
+
+
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
@@ -515,14 +515,14 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 
 	}
 	Unknown08C = (CharacterViewClass *)View->Unknown_28();
-	Unknown090 = (UIAvatrLoginTaskClass *)Unknown08C->Unknown14->Unknown_08();
+	Unknown090 = (LoginTaskClass *)Unknown08C->Unknown14->Unknown_08();
 	InterfaceSortScopeClass sort(this);
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);
 	Unknown08C->Unknown_67AB20(0, "fe_avatar00");
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
 	Unknown08C->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
-	if (Unknown08C->Unknown1BC == NULL) {
+	if (Unknown08C->ViewRObjs[1] == NULL) {
 		Unknown08C->Unknown_67AB20(1, "FE01C");
 		Unknown08C->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
 		Unknown08C->Unknown_67A440(&Unknown08C->Unknown088, false);
@@ -530,7 +530,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	}
 	Unknown08C->Unknown_67B4F0(false);
 	Unknown_BE67BC->Load("fa_fe_avatar00.ini");
-	Unknown_BE67C4->Add(model.Peek());
+	TheFontManager->Add(model.Peek());
 
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
@@ -596,20 +596,20 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	}
 
 
-		Unknown08C->Peek_Unknown3A4()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
-		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+		Unknown08C->Get_Unknown3A4()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
+		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Get_Unknown3A4());
 		Unknown08C->Peek_Unknown194()->Unknown232 = true;
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
 	Unknown_556630(0, true);
 	if (Unknown094) {
 		Unknown094->Enable(true);
 	}
-	Unknown_55AFD0();
+	Update_Gender_Text();
 	Unknown_556B20(0);
-	Unknown08C->Unknown_67C7B0();
-	if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationIntro")) {
-		Unknown08C->Unknown_67C920("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
-		TutorialManagerClass::Instance->Set_Completed("AvatarCreationIntro");
+	Unknown08C->Stop_Speech();
+	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationIntro")) {
+		Unknown08C->Queue_Speech("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
+		TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationIntro");
 	}
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -619,7 +619,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 // 0x554B50
 AvatarCreationInterface::~AvatarCreationInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Unknown180) {
 		delete Unknown180;
 		Unknown180 = NULL;
@@ -634,9 +634,9 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	}
 	Unknown094->Unknown_80();
 	Unknown094->Unknown_80C180();
-	Unknown64.Unknown_687150((GadgetClass *)Unknown094);
+	Unknown64.Remove_Gadget((GadgetClass *)Unknown094);
 	Unknown_559F30();
-	Unknown_BE67C4->Remove(Unknown08C->Peek_Model());
+	TheFontManager->Remove(Unknown08C->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
 	Unknown08C->Unknown_67A9B0(0);
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
@@ -652,11 +652,11 @@ void AvatarCreationInterface::Unknown_60()
 	if (Unknown08C->Unknown_67B2B0()) {
 		Unknown1C5 = false;
 	}
-	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
+	if (Unknown08C->Unknown34->Active && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
 		if (Unknown094) Unknown094->Enable(false);
-	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
+	} else if (!Unknown08C->Unknown34->Active && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
 		if (Unknown094) Unknown094->Enable(true);
@@ -702,24 +702,24 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_556B20(1);
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
-			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationHead")) {
-				Unknown08C->Unknown_67C920("1492_00_351se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_352se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_353se.mp3");
-				TutorialManagerClass::Instance->Set_Completed("AvatarCreationHead");
+			Unknown08C->Stop_Speech();
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationHead")) {
+				Unknown08C->Queue_Speech("1492_00_351se.mp3");
+				Unknown08C->Queue_Speech("1492_00_352se.mp3");
+				Unknown08C->Queue_Speech("1492_00_353se.mp3");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationHead");
 			}
 			return(true);
 		case 3:
 			Unknown_556B20(2);
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
-			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationBody")) {
-				Unknown08C->Unknown_67C920("1492_00_355se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_356se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_357se.mp3");
-				TutorialManagerClass::Instance->Set_Completed("AvatarCreationBody");
+			Unknown08C->Stop_Speech();
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationBody")) {
+				Unknown08C->Queue_Speech("1492_00_355se.mp3");
+				Unknown08C->Queue_Speech("1492_00_356se.mp3");
+				Unknown08C->Queue_Speech("1492_00_357se.mp3");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationBody");
 			}
 			return(true);
 		case 0xF:
@@ -729,22 +729,22 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown08C->Set_Unknown1CD(true);
 			Unknown090->Go_Next_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			return(true);
 		case 0x10:
 			Unknown08C->Unknown_67A3F0();
 			Unknown08C->Unknown_67ACE0(1);
 			Unknown08C->Unknown_67ACE0(4);
-			Unknown08C->Unknown_67A670();
+			Unknown08C->Remove_Narrator();
 			Unknown08C->Set_Unknown1CD(true);
 			Unknown090->Go_Back_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			return(true);
 		case 0x3A:
 			Unknown08C->Unknown_67B270();
 			Unknown1C5 = true;
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case 5:
@@ -766,35 +766,35 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_5591E0(2);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x16:
-			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Unknown18()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x17:
-			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Unknown18()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x18:
-			Unknown2E8->Unknown_585CC0(); desc->Unknown_7857D0(Unknown2E8->Get_Unknown18());
+			Unknown2E8->Unknown_585CC0(); desc->Unknown_7857D0(Unknown2E8->Get_Value());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x19:
-			Unknown2E8->Unknown_585C90(); desc->Unknown_7857D0(Unknown2E8->Get_Unknown18());
+			Unknown2E8->Unknown_585C90(); desc->Unknown_7857D0(Unknown2E8->Get_Value());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1A:
-			Unknown2EC->Unknown_585CC0(); desc->Unknown_7859F0(Unknown2EC->Get_Unknown18()); Unknown_55B2D0();
+			Unknown2EC->Unknown_585CC0(); desc->Unknown_7859F0(Unknown2EC->Get_Value()); Unknown_55B2D0();
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1B:
-			Unknown2EC->Unknown_585C90(); desc->Unknown_7859F0(Unknown2EC->Get_Unknown18()); Unknown_55B2D0();
+			Unknown2EC->Unknown_585C90(); desc->Unknown_7859F0(Unknown2EC->Get_Value()); Unknown_55B2D0();
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1C:
-			Unknown2F0->Unknown_585CC0(); desc->Unknown_77FCE0(Unknown2F0->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			Unknown2F0->Unknown_585CC0(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
+			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1D:
-			Unknown2F0->Unknown_585C90(); desc->Unknown_77FCE0(Unknown2F0->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			Unknown2F0->Unknown_585C90(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
+			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1E:
-			Unknown2F4->Unknown_585CC0(); desc->Unknown_77FC90(Unknown2F4->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			Unknown2F4->Unknown_585CC0(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
+			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1F:
-			Unknown2F4->Unknown_585C90(); desc->Unknown_77FC90(Unknown2F4->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
-			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
+			Unknown2F4->Unknown_585C90(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
+			desc->Unknown_780810(Unknown08C->Get_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x20:
 		case 0x21:
 			Unknown_Set_Palette("fa_avatar_color.tga");
@@ -932,7 +932,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					Unknown0D8[i - 16]->Enable(on);
 					Unknown0D8[i - 16]->Unknown_8C(!on);
 					if (UIAvatrParts[i].Text) {
-						FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
+						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 						if (text) text->Set_Hidden(!on);
 					}
 				}
@@ -952,7 +952,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					Unknown0D8[2]->Unknown_8C(true);
 					Unknown0D8[3]->Enable(false);
 					Unknown0D8[3]->Unknown_8C(true);
-					FontSys *text = Unknown_BE67C4->Get_Style("beard_fe_avatar00", model.Peek());
+					FontSys *text = TheFontManager->Get_Style("beard_fe_avatar00", model.Peek());
 					if (text) text->Set_Hidden(true);
 				}
 			}
@@ -962,7 +962,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 				Unknown124[i - 35]->Enable(on);
 				Unknown124[i - 35]->Unknown_8C(!on);
 				if (UIAvatrParts[i].Text) {
-					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -1002,10 +1002,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown_556630(0, true);
 			if (frame) frame->Set_Hidden(true);
 			Unknown_55B110(0x20);
-			Unknown094->Set_Unknown0DC(false);
+			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
 			avatar->Unknown214 = true; }
 			break;
 		case 1:
@@ -1017,10 +1017,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_55B110(0x20);
 			Unknown_Set_Palette("fa_avatar_color.tga");
-			Unknown094->Set_Unknown0DC(true);
+			Unknown094->Set_Near_View(true);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = true;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = true;
 			avatar->Unknown214 = true; }
 			break;
 		case 2:
@@ -1031,10 +1031,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_55B110(0x2A);
 			Unknown_Set_Palette("fa_avatar_color.tga");
-			Unknown094->Set_Unknown0DC(false);
+			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
 			avatar->Unknown214 = true; } frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (5 too few)
 			break;
 	}
@@ -1047,11 +1047,11 @@ void AvatarCreationInterface::Unknown_5571D0()
 	if (Unknown08C->Unknown_67B2B0()) {
 		Unknown1C5 = false;
 	}
-	if (Unknown08C->Unknown034->Unknown7C && !Unknown1C5) {
+	if (Unknown08C->Unknown34->Active && !Unknown1C5) {
 		Unknown1C5 = true;
 		Unknown_556630(0, false);
 		if (Unknown094) Unknown094->Enable(false);
-	} else if (!Unknown08C->Unknown034->Unknown7C && Unknown1C5) {
+	} else if (!Unknown08C->Unknown34->Active && Unknown1C5) {
 		Unknown1C5 = false;
 		Unknown_556630(0, true);
 		if (Unknown094) Unknown094->Enable(true);
@@ -1062,8 +1062,8 @@ void AvatarCreationInterface::Unknown_5571D0()
 void AvatarCreationInterface::Unknown_558060()
 {
 	Vector2 uv;
-	uv.X = Unknown_BDBB84(0, 100) * 0.01f;
-	uv.Y = Unknown_BDBB84(0, 100) * 0.01f;
+	uv.X = TheRandom(0, 100) * 0.01f;
+	uv.Y = TheRandom(0, 100) * 0.01f;
 	float body[5]; Unknown_5860B0(body, uv);
 	float face[5]; Unknown_5860B0(face, uv);
 	Unknown08C->Peek_Unknown194()->Unknown_77E900(body);
@@ -1074,8 +1074,8 @@ void AvatarCreationInterface::Unknown_558060()
 // 0x558170
 void AvatarCreationInterface::Unknown_558170()
 {
-	int count = Unknown2EC->Unknown20;
-	int type = Unknown_BDBB84(0, count);
+	int count = Unknown2EC->MaxChoice;
+	int type = TheRandom(0, count);
 	Unknown08C->Peek_Unknown194()->Unknown_7859F0(type);
 	Unknown_55B2D0();
 	if (type == 3) {
@@ -1085,9 +1085,9 @@ void AvatarCreationInterface::Unknown_558170()
 		Unknown_55B540(0);
 		return;
 	}
-	Unknown170.X = Unknown_BDBB84(0, 100) * 0.01f;
-	Unknown170.Y = Unknown_BDBB84(0, 100) * 0.01f;
-	Unknown170.Z = Unknown_BDBB84(5, (int)(Unknown17C * 10.0f)) * 0.1f;
+	Unknown170.X = TheRandom(0, 100) * 0.01f;
+	Unknown170.Y = TheRandom(0, 100) * 0.01f;
+	Unknown170.Z = TheRandom(5, (int)(Unknown17C * 10.0f)) * 0.1f;
 	Unknown_55B540(0);
 }
 
@@ -1172,40 +1172,40 @@ void AvatarCreationInterface::Unknown_559900()
 
 	_snprintf(name, sizeof(name), "%s%shead", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2DC = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HEAD", false);
-	Unknown2DC->Unknown_585CF0(desc->Desc.Head_Type);
+	Unknown2DC->Set_Choice(desc->Desc.Head_Type);
 	Unknown2DC->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%shair", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
-	Unknown2E0->Unknown_585CF0(desc->Desc.Hair_Num);
+	Unknown2E0->Set_Choice(desc->Desc.Hair_Num);
 	Unknown2E0->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
-	Unknown2E4->Unknown_585CF0(desc->Desc.Beard_Num);
+	Unknown2E4->Set_Choice(desc->Desc.Beard_Num);
 	Unknown2E4->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%shead%02d", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race], desc->Desc.Head_Type);
 	_snprintf(texture, sizeof(texture), "%s%sFACETEX", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E8 = new UIAvatrUnknown2ECStruct(model.Peek(), name, texture, "FACE", false);
-	Unknown2E8->Unknown_585CF0(desc->Desc.Head_Texture_Num);
+	Unknown2E8->Set_Choice(desc->Desc.Head_Texture_Num);
 	Unknown2E8->Unknown_585D10();
 	Unknown2EC = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
-	Unknown2EC->Unknown_585CF0(desc->Desc.Tattoo_Texture_Num);
+	Unknown2EC->Set_Choice(desc->Desc.Tattoo_Texture_Num);
 	Unknown2EC->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2F0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
-	Unknown2F0->Unknown_585CF0(desc->Desc.Goggle_Num);
+	Unknown2F0->Set_Choice(desc->Desc.Goggle_Num);
 	Unknown2F0->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2F4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
-	Unknown2F4->Unknown_585CF0(desc->Desc.Ear_Num);
+	Unknown2F4->Set_Choice(desc->Desc.Ear_Num);
 	Unknown2F4->Unknown_585D10();
 }
 
 // 0x55AFD0
-void AvatarCreationInterface::Unknown_55AFD0()
+void AvatarCreationInterface::Update_Gender_Text()
 {
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	FontSys *text = Unknown_BE67C4->Get_Style("male_fe_avatar00", model.Peek());
+	FontSys *text = TheFontManager->Get_Style("male_fe_avatar00", model.Peek());
 	if (Unknown08C->Peek_Unknown194()->Desc.Gender == 1) {
 		text->Change_Text("Gender: Female", 0);
 	} else {
@@ -1321,7 +1321,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[12]->Unknown_6608F0();
+		Unknown124[12]->Update_Flash_Transform();
 	}
 	model = Unknown_55BAC0_Model(Unknown124[13]->Peek_Render_Obj());
 	if (model) {
@@ -1332,7 +1332,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[13]->Unknown_6608F0();
+		Unknown124[13]->Update_Flash_Transform();
 	}
 	model = Unknown_55BAC0_Model(Unknown124[14]->Peek_Render_Obj());
 	if (model) {
@@ -1343,7 +1343,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[14]->Unknown_6608F0();
+		Unknown124[14]->Update_Flash_Transform();
 	}
 }
 static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1: neutral (D10). Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
@@ -1401,7 +1401,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 NOT EXACT (the POC's last avatar-screen gens).
 */
 
-// Both types read up front, the step as --x < 0; the envmaps through the inline Peek_Unknown3A4() (the client's eax / edx)
+// Both types read up front, the step as --x < 0; the envmaps through the inline Get_Unknown3A4() (the client's eax / edx)
 // 0x558D30
 void AvatarCreationInterface::Unknown_558D30(int dir)
 {
@@ -1416,7 +1416,7 @@ void AvatarCreationInterface::Unknown_558D30(int dir)
 		}
 	}
 	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1435,7 +1435,7 @@ void AvatarCreationInterface::Unknown_558EA0(int dir)
 		}
 	}
 	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1453,8 +1453,8 @@ void AvatarCreationInterface::Unknown_559010(int dir)
 		Unknown_559010(dir);
 		return;
 	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Unknown18(), true);
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Value(), true);
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1467,9 +1467,9 @@ void AvatarCreationInterface::Unknown_5591E0(int dir)
 	} else {
 		Unknown2E4->Unknown_585C90();
 	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Unknown18(), true);
+	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Value(), true);
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	Unknown094->Unknown_84(desc);
 }
 
@@ -1494,7 +1494,7 @@ void AvatarCreationInterface::Unknown_55A960()
 		x = WWMath::Max(x, box.Center.X - box.Extent.X);
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		RenderObjClass *model = Unknown08C->Unknown1B8;
+		RenderObjClass *model = Unknown08C->ViewRObjs[0];	// NAME 2 builder
 		int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = Unknown180->Pull->Get_Transform();
@@ -1511,22 +1511,22 @@ void AvatarCreationInterface::Unknown_55A960()
 
 		AvatarClass *avatar = Unknown08C->Peek_Unknown194();
 		switch (Unknown1BC.Part) {
-			case 0: avatar->Unknown_77FFA0(color, true); break;
-			case 1: avatar->Unknown_7804A0(color); break;
+			case 0: avatar->Set_Hair_Color(color, true); break;
+			case 1: avatar->Set_Eye_Color(color); break;
 			case 2: avatar->Unknown_780680(0, color); break;
 			case 3: avatar->Unknown_780680(1, color); Unknown_55B9A0(-1); break;
 			case 4: avatar->Unknown_780680(2, color); Unknown_55B9A0(-1); break;
 			case 5: avatar->Unknown_780680(3, color); Unknown_55B9A0(-1); break;
 			case 6: avatar->Unknown_780680(4, color); Unknown_55B9A0(-1); break;
 		}
-		avatar->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+		avatar->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	} else {
 		Unknown180->Unknown08 = false;
 	}
-	((Unknown_671300Class *)Unknown180->Gadget)->Unknown_671630();
+	((Unknown_671300Class *)Unknown180->Gadget)->Clear_Button_Flags();
 }
 
-// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Unknown3A4()
+// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Get_Unknown3A4()
 // 0x55B9A0
 void AvatarCreationInterface::Unknown_55B9A0(int arg)
 {
@@ -1541,7 +1541,7 @@ void AvatarCreationInterface::Unknown_55B9A0(int arg)
 		case 5: desc->Unknown_780790(3, arg); break;
 		case 6: desc->Unknown_780790(4, arg); break;
 	}
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 }
 // 0x5582A0 (the gender button: the offsets saved for the old
 // gender; the other gender's avatar kept at +0x1CC comes back (+0x2D8), or the first time a copy of this one
@@ -1558,7 +1558,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 	Vector3 *v170 = &Unknown170;
 	Unknown08C->Unknown_67C380(v170, old.Gender);
 	desc->Desc.Gender = (desc->Desc.Gender == 0);
-	Unknown_55AFD0();
+	Update_Gender_Text();
 	if (Unknown2D8) {
 		Unknown08C->Unknown_67A3F0();
 		Unknown08C->Unknown_67A440(&Unknown1CC, false);
@@ -1590,14 +1590,14 @@ void AvatarCreationInterface::Unknown_5582A0()
 	Unknown2D8 = true;
 	Unknown_559350();
 	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
-	avatar->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	avatar->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	avatar->Unknown232 = true;
 	Unknown094->Unknown_84(avatar);
-	Unknown08C->Unknown_67C7B0();
+	Unknown08C->Stop_Speech();
 	if (avatar->Desc.Gender == 1) {
-		Unknown08C->Unknown_67C920("1492_00_350se.mp3");
+		Unknown08C->Queue_Speech("1492_00_350se.mp3");
 	} else {
-		Unknown08C->Unknown_67C920("1492_00_349se.mp3");
+		Unknown08C->Queue_Speech("1492_00_349se.mp3");
 	}
 }
 
@@ -1623,8 +1623,8 @@ void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 			case 6: if (stored) uv = Unknown184[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
 		}
 	} else {
-		uv.X = Unknown_BDBB84(0, 100) * 0.01f;
-		uv.Y = Unknown_BDBB84(0, 100) * 0.01f;
+		uv.X = TheRandom(0, 100) * 0.01f;
+		uv.Y = TheRandom(0, 100) * 0.01f;
 	}
 
 
@@ -1632,13 +1632,13 @@ void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 	Vector3 color;
 	if (stored) Unknown_496C00(palette.Peek(), uv.X, 1.0f - uv.Y, &color); else Unknown_496C00(palette.Peek(), uv.X, uv.Y, &color);
 	switch (which) {
-		case 1: avatar->Unknown_7804A0(color); break;
-		case 0: avatar->Unknown_77FFA0(color, true); break;
+		case 1: avatar->Set_Eye_Color(color); break;
+		case 0: avatar->Set_Hair_Color(color, true); break;
 		case 2: avatar->Unknown_780680(0, color); break;
-		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, Unknown_BDBB84(-1, 2)); break;
-		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, Unknown_BDBB84(-1, 2)); break;
-		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, Unknown_BDBB84(-1, 2)); break;
-		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, Unknown_BDBB84(-1, 2)); break;
+		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, TheRandom(-1, 2)); break;
+		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, TheRandom(-1, 2)); break;
+		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, TheRandom(-1, 2)); break;
+		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, TheRandom(-1, 2)); break;
 	}
 	Unknown184[which].X = uv.X;
 	Unknown184[which].Y = stored ? uv.Y : 1.0f - uv.Y;
@@ -1653,28 +1653,28 @@ void AvatarCreationInterface::Unknown_557290()
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	int gender = desc->Desc.Gender;
 	if (Unknown088 == 0 || Unknown088 == 1) {
-		desc->Unknown_77F000(Unknown_BDBB84(0, Unknown2DC->Get_Unknown20()));
+		desc->Unknown_77F000(TheRandom(0, Unknown2DC->Get_Unknown20()));
 		if (gender == 1) {
-			desc->Unknown_77FC20(Unknown_BDBB84(1, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FC20(TheRandom(1, Unknown2E0->Get_Unknown20()), true);
 			desc->Unknown_77FD30(0, true);
 		} else {
-			desc->Unknown_77FC20(Unknown_BDBB84(0, Unknown2E0->Get_Unknown20()), true);
-			desc->Unknown_77FD30(Unknown_BDBB84(0, Unknown2E4->Get_Unknown20()), true);
+			desc->Unknown_77FC20(TheRandom(0, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FD30(TheRandom(0, Unknown2E4->Get_Unknown20()), true);
 		}
-		desc->Unknown_77FCE0(Unknown_BDBB84(0, Unknown2F0->Get_Unknown20()), true);
-		desc->Unknown_77FC90(Unknown_BDBB84(0, Unknown2F4->Get_Unknown20()), true);
+		desc->Unknown_77FCE0(TheRandom(0, Unknown2F0->Get_Unknown20()), true);
+		desc->Unknown_77FC90(TheRandom(0, Unknown2F4->Get_Unknown20()), true);
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 0, 0);
 		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(0, 0, 0);
 		Unknown_557950(1, 0, 0);
-		desc->Unknown_7857D0(Unknown_BDBB84(0, Unknown2E8->Get_Unknown20()));
+		desc->Unknown_7857D0(TheRandom(0, Unknown2E8->Get_Unknown20()));
 		Unknown_558170();
 		Unknown_55A550(1, false, 0.0f, 0.0f);
 	}
 	if (Unknown088 == 0 || Unknown088 == 2) {
-		int body = Unknown_BDBB84(0, 2);
-		int pants = Unknown_BDBB84(0, 2);
+		int body = TheRandom(0, 2);
+		int pants = TheRandom(0, 2);
 		desc->Unknown_77E9D0(body, pants, true);
 		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(3, 0, 0);
@@ -1685,7 +1685,7 @@ void AvatarCreationInterface::Unknown_557290()
 		Unknown_55A550(0, false, 0.0f, 0.0f);
 	}
 	Unknown_559350();
-	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+	desc->Unknown_780810(Unknown08C->Get_Unknown3A4());
 	if (Unknown1BC.Part == 2) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 	} else {
@@ -1699,31 +1699,31 @@ static inline void Set_Rate(float &rate, float value) { rate = value; }	// the c
 void AvatarCreationInterface::Unknown_556F80()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
 	if (Unknown_BE5F24 == Unknown098[5] ? true : Unknown_BE5F28 == Unknown098[5]) {
-		Set_Rate(Unknown094->Unknown0B8, -turn);
+		Set_Rate(Unknown094->TurnSpeedX, -turn);
 	} else if (Unknown_BE5F24 == Unknown098[6] ? true : Unknown_BE5F28 == Unknown098[6]) {
-		Set_Rate(Unknown094->Unknown0B8, turn);
+		Set_Rate(Unknown094->TurnSpeedX, turn);
 	} else {
-		Unknown094->Unknown0B8 = 0.0f;
-		Unknown094->Unknown0BC = 0.0f;
+		Unknown094->TurnSpeedX = 0.0f;
+		Unknown094->TurnSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[13] ? true : Unknown_BE5F28 == Unknown098[13]) {
-		Set_Rate(Unknown094->Unknown0C0, -pan);
+		Set_Rate(Unknown094->PanSpeedX, -pan);
 	} else if (Unknown_BE5F24 == Unknown098[12] ? true : Unknown_BE5F28 == Unknown098[12]) {
-		Set_Rate(Unknown094->Unknown0C0, pan);
+		Set_Rate(Unknown094->PanSpeedX, pan);
 	} else if (Unknown_BE5F24 == Unknown098[10] ? true : Unknown_BE5F28 == Unknown098[10]) {
-		Set_Rate(Unknown094->Unknown0C4, -pan);
+		Set_Rate(Unknown094->PanSpeedY, -pan);
 	} else if (Unknown_BE5F24 == Unknown098[11] ? true : Unknown_BE5F28 == Unknown098[11]) {
-		Set_Rate(Unknown094->Unknown0C4, pan);
+		Set_Rate(Unknown094->PanSpeedY, pan);
 	} else {
-		Unknown094->Unknown0C0 = 0.0f;
-		Unknown094->Unknown0C4 = 0.0f;
+		Unknown094->PanSpeedX = 0.0f;
+		Unknown094->PanSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[7] ? true : Unknown_BE5F28 == Unknown098[7]) {
-		Set_Rate(Unknown094->Unknown0C8, -zoom);
+		Set_Rate(Unknown094->ZoomSpeed, -zoom);
 	} else if (Unknown_BE5F24 == Unknown098[8] ? true : Unknown_BE5F28 == Unknown098[8]) {
-		Set_Rate(Unknown094->Unknown0C8, zoom);
+		Set_Rate(Unknown094->ZoomSpeed, zoom);
 	} else {
-		Unknown094->Unknown0C8 = 0.0f;
+		Unknown094->ZoomSpeed = 0.0f;
 	}
 	if (Unknown088 == 1) {
 		if (Unknown_BE5F24 == Unknown098[33] ? true : Unknown_BE5F28 == Unknown098[33]) {
@@ -1799,7 +1799,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 	} else {
 		pull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)pull->Gadget)->Unknown_671630();
+	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
 }
 
 // The colour pull's marker onto the chosen part's point (+0x184), in ui_avatar_cust.cpp's 0x54FFC0 form
@@ -1810,7 +1810,7 @@ void AvatarCreationInterface::Unknown_55AE50()
 	Unknown180->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y; float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
-	RenderObjClass *model = Unknown08C->Unknown1B8; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
+	RenderObjClass *model = Unknown08C->ViewRObjs[0]; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);	// NAME 2 builder [model, bone]
 	model->Capture_Bone(bone); Matrix3D tm = Unknown180->Pull->Get_Transform();
 	tm.Set_X_Translation((width * Unknown184[Unknown1BC.Part].X) + left - box.Center.X);
 	tm.Set_Y_Translation((height * Unknown184[Unknown1BC.Part].Y) + top - box.Center.Y);
@@ -1848,8 +1848,8 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = Unknown_BDBB84(0, 100) * 0.01f;
-		point.Y = Unknown_BDBB84(0, 100) * 0.01f;
+		point.X = TheRandom(0, 100) * 0.01f;
+		point.Y = TheRandom(0, 100) * 0.01f;
 	}
 	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
@@ -1874,13 +1874,13 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 //  {
 //      if (on) {
 //          if (stop_first) {
-//              gadget->Unknown_6607D0();
+//              gadget->Stop_Flashing();
 //          }
-//          gadget->Unknown2C_0B = 1;
-//          gadget->Unknown_6603A0(false, NULL);
+//          gadget->IsSelected = 1;
+//          gadget->Start_Flashing(false, NULL);
 //      } else {
-//          gadget->Unknown2C_0B = 0;
-//          gadget->Unknown_6607D0();
+//          gadget->IsSelected = 0;
+//          gadget->Stop_Flashing();
 //      }
 //  }
 
@@ -1889,16 +1889,16 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 // 0x55B650
 void AvatarCreationInterface::Unknown_55B650()
 {
-	if (Unknown088 == 0) { Unknown098[0]->Unknown2C_0B = 1; Unknown098[0]->Unknown_6603A0(false, NULL); } else { Unknown098[0]->Unknown2C_0B = 0; Unknown098[0]->Unknown_6607D0(); }
-	if (Unknown088 == 1) { Unknown098[1]->Unknown2C_0B = 1; Unknown098[1]->Unknown_6603A0(false, NULL); } else { Unknown098[1]->Unknown2C_0B = 0; Unknown098[1]->Unknown_6607D0(); }
-	if (Unknown088 == 2) { Unknown098[2]->Unknown2C_0B = 1; Unknown098[2]->Unknown_6603A0(false, NULL); } else { Unknown098[2]->Unknown2C_0B = 0; Unknown098[2]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 0) { Unknown098[30]->Unknown_6607D0(); Unknown098[30]->Unknown2C_0B = 1; Unknown098[30]->Unknown_6603A0(false, NULL); } else { Unknown098[30]->Unknown2C_0B = 0; Unknown098[30]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 1) { Unknown098[31]->Unknown2C_0B = 1; Unknown098[31]->Unknown_6603A0(false, NULL); } else { Unknown098[31]->Unknown2C_0B = 0; Unknown098[31]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 2) { Unknown098[32]->Unknown2C_0B = 1; Unknown098[32]->Unknown_6603A0(false, NULL); } else { Unknown098[32]->Unknown2C_0B = 0; Unknown098[32]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 3) { Unknown098[39]->Unknown_6607D0(); Unknown098[39]->Unknown2C_0B = 1; Unknown098[39]->Unknown_6603A0(false, NULL); } else { Unknown098[39]->Unknown2C_0B = 0; Unknown098[39]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 4) { Unknown098[40]->Unknown2C_0B = 1; Unknown098[40]->Unknown_6603A0(false, NULL); } else { Unknown098[40]->Unknown2C_0B = 0; Unknown098[40]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 5) { Unknown098[41]->Unknown2C_0B = 1; Unknown098[41]->Unknown_6603A0(false, NULL); } else { Unknown098[41]->Unknown2C_0B = 0; Unknown098[41]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 6) { Unknown098[42]->Unknown2C_0B = 1; Unknown098[42]->Unknown_6603A0(false, NULL); } else { Unknown098[42]->Unknown2C_0B = 0; Unknown098[42]->Unknown_6607D0(); }
+	if (Unknown088 == 0) { Unknown098[0]->IsSelected = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->IsSelected = 0; Unknown098[0]->Stop_Flashing(); }
+	if (Unknown088 == 1) { Unknown098[1]->IsSelected = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->IsSelected = 0; Unknown098[1]->Stop_Flashing(); }
+	if (Unknown088 == 2) { Unknown098[2]->IsSelected = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->IsSelected = 0; Unknown098[2]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->IsSelected = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->IsSelected = 0; Unknown098[30]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 1) { Unknown098[31]->IsSelected = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->IsSelected = 0; Unknown098[31]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 2) { Unknown098[32]->IsSelected = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->IsSelected = 0; Unknown098[32]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->IsSelected = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->IsSelected = 0; Unknown098[39]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 4) { Unknown098[40]->IsSelected = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->IsSelected = 0; Unknown098[40]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 5) { Unknown098[41]->IsSelected = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->IsSelected = 0; Unknown098[41]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 6) { Unknown098[42]->IsSelected = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->IsSelected = 0; Unknown098[42]->Stop_Flashing(); }
 }
 
 // The body tab's weight and height ranges by race * 2 + gender (0xB7B134 / 0xB7B14C: lbs, 0xB7B164 / 0xB7B17C: inches)
@@ -1922,12 +1922,12 @@ void AvatarCreationInterface::Unknown_55BFB0()
 	int hbase = UIAvatrHeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int hrange = UIAvatrHeightRange[desc->Desc.Race * 2 + desc->Desc.Gender]; int inches = (int)((hrange * Unknown164.Y) + hbase);
 	char text[64];
 	_snprintf(text, 0x40, "%d lbs", lbs);
-	FontSys *weight = Unknown_BE67C4->Get_Style("weight_var_fe_avatar00", model.Peek());
+	FontSys *weight = TheFontManager->Get_Style("weight_var_fe_avatar00", model.Peek());
 	if (strcmp(text, *(const char **)((char *)weight + 0xFC)) != 0) {
 		weight->Change_Text(text, 0);
 	}
 	_snprintf(text, 0x40, "%d ft, %d inch", inches / 12, inches % 12);
-	FontSys *height = Unknown_BE67C4->Get_Style("height_var_fe_avatar00", model.Peek());
+	FontSys *height = TheFontManager->Get_Style("height_var_fe_avatar00", model.Peek());
 	if (strcmp(text, *(const char **)((char *)height + 0xFC)) != 0) {
 		height->Change_Text(text, 0);
 	}
@@ -2210,7 +2210,7 @@ void AvatarCreationInterface::Unknown_55C280(FlashingGadgetEvent *event, GadgetC
 	GadgetClass *gadget = event->Gadget;
 	FAIL_IF(!gadget)
 		return;
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		if (gadget == Unknown098[0] || gadget == Unknown098[1] || gadget == Unknown098[2] || gadget == Unknown098[3] || gadget == Unknown098[14] || gadget == Unknown098[15]) {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 		}

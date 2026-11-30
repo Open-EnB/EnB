@@ -143,7 +143,7 @@ UVControllerClass::~UVControllerClass()
 
 
 
-void UVControllerClass::Unknown_4A13A0(const Vector2 &offset)
+void UVControllerClass::Set_UV_Offset(const Vector2 &offset)
 {
 	FAIL_IF(!Mapper) return;
 	((LinearOffsetTextureMapperClass *)Mapper)->Set_Current_UV_Offset(offset);
@@ -169,7 +169,7 @@ void Unknown4A13F0Class::Unknown_4A1550(unsigned int frame)
 // Not uvcontrl.cpp's own: the next object's only function, placed here until a file name appears (D137, P-M1-5).
 #include "unknown_4a1590.h"
 // 0x4A1590: a strncpy that always ends the buffer: at most size - 1 characters, then a 0 (size 0 writes nothing)
-char *Bounded_Strcpy(char *buffer, int size, const char *string)
+char *Safe_Strncpy(char *buffer, int size, const char *string)
 {
 	if (size == 0) {
 		return buffer;
@@ -190,12 +190,12 @@ char *Bounded_Strcpy(char *buffer, int size, const char *string)
 **	constructor 0x4A0FB0 (inlined into both derived constructors), its destructor 0x4A1080 and scalar deleting destructor
 **	0x4A1000 (table 0xAEAA18), Unknown_4A10D0 (the render object's material info -> vertex material index -> its mapper
 **	of stage stage, kept when its Mapper_ID is the one asked for), UVControllerClass's constructor 0x4A1240
-**	(MAPPER_ID_LINEAR_OFFSET, the offset rate zeroed), destructor 0x4A1350 / 0x4A1320 (table 0xAEAA20), Unknown_4A13A0
+**	(MAPPER_ID_LINEAR_OFFSET, the offset rate zeroed), destructor 0x4A1350 / 0x4A1320 (table 0xAEAA20), Set_UV_Offset
 **	(Set_Current_UV_Offset), Unknown4A13F0Class's constructor 0x4A13F0 (MAPPER_ID_GRID, Set_Frame_Per_Second(0)),
 **	destructor 0x4A1500 / 0x4A14D0 (table 0xAEAA24) and Unknown_4A1550 (Set_Frame). Caller: Unknown_671300Class
 **	(gd_text_editor.cpp 0x671300 / 0x671410: the gadget's second render object, vertex material 0, stage 0).
 **
-**	Bounded_Strcpy 0x4A1590-0x4A15CA (byte-exact; 40 callers) is not this file's: it is alone between this object and
+**	Safe_Strncpy 0x4A1590-0x4A15CA (byte-exact; 40 callers) is not this file's: it is alone between this object and
 **	the static initialiser 0x4A15E0 (a List<DataNode<UnknownGadgetBase00Class *> > at 0xBE39F8, gclass.cpp's side).
 **	No string names its file; it is placed here as an interim (D137, P-M1-5). The pointer it advances is the buffer
 **	parameter itself and the returned value a copy made first (mov edx, buffer; mov eax, edx).

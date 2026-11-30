@@ -5,6 +5,7 @@
  "expected": {},
  "in_tree": [
   "0x42B320",
+  "0x42F250",
   "0x457FA0",
   "0x45CA00",
   "0x73FA60",
@@ -18,6 +19,7 @@
  "name": "client/unknown_73fa60.cpp",
  "shared": [
   "0x42B320",
+  "0x42F250",
   "0x457FA0",
   "0x45CA00",
   "0x73FCE0"

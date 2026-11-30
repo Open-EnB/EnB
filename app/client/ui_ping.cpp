@@ -20,20 +20,20 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\message.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: neutral
-RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj);	// 0x589CA0 (unknown_msgbox.cpp: the text of an element)
+#include "..\shared\ro_funcs.h"
+
+#include "unknown_msgbox.h"
 
 inline RenderObjClass *UIPing_Peek_Model(ButtonGadgetClass *button) { return(button->RObj); }	// (an inline accessor: 0x5D85B0 loads the model in each branch)  // NAME 1: neutral
 // 0xB84410: the rows' labels
-static const char *UIPingLabels[3] = {	// NAME 1: neutral (D10)
+static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"Latency : ",
 	"Data Vol : ",
 	"Efficiency : "
 };
 
 // 0x5D7630
-PingInterface::PingInterface(LineDisplayClientClass *client) :
+PingInterface::PingInterface(ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
 	InterfaceClass(client),
 	Button(NULL),
 	Unknown0AC(0),
@@ -57,7 +57,7 @@ PingInterface::PingInterface(LineDisplayClientClass *client) :
 // 0x5D7A00
 PingInterface::~PingInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Efficiency) {
 		Efficiency->Remove();
 		Efficiency = NULL;
@@ -93,7 +93,7 @@ PingInterface::~PingInterface()
 void PingInterface::Unknown_54()
 {
 	Mesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI05C"));
-	Unknown58.Unknown_686CC0(Mesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(Mesh.Peek(), NULL);
 
 	RefCountPtr<RenderObjClass> color = Create_Get(Mesh->Get_Sub_Object_By_Name("color"));
 	if (color) {
@@ -137,14 +137,14 @@ void PingInterface::Activate()
 }
 
 // 0x5D8460
-void PingInterface::Unknown_5C()
+void PingInterface::Deactivate()
 {
 	if (Active) {
 		if (Shown) {
 			Window->Remove_From_Scene();
 			Shown = false;
 		}
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -252,7 +252,7 @@ bool PingInterface::Process_Input(int key)
 void PingInterface::Unknown_5D85B0()
 {
 	Timer = 0;
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 
 	float send, recv, rtt, win_size, win_used, pct_loss;
@@ -288,9 +288,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%d", efficiency);
 		Efficiency->Change_Text(buffer, 0);
 		if (efficiency < 75) {
-			Efficiency->Unknown_6CE910(true);
+			Efficiency->Set_Has_Focus(true);
 		} else {
-			Efficiency->Unknown_6CE910(false);
+			Efficiency->Set_Has_Focus(false);
 		}
 	}
 
@@ -299,9 +299,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[0], (int)rtt);
 		text->Change_Text(buffer, 0);
 		if (rtt > 500.0f) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[0]->Invalidate();
 
@@ -310,9 +310,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[1], volume);
 		text->Change_Text(buffer, 0);
 		if (volume > 1000) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[1]->Invalidate();
 
@@ -321,9 +321,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[2], efficiency);
 		text->Change_Text(buffer, 0);
 		if (efficiency < 75) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[2]->Invalidate();
 	}

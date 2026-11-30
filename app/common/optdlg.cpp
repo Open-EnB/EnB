@@ -39,28 +39,28 @@ struct OptionPageStruct	// NAME 1: neutral (D10)
 	HWND Window;										// +0x0C  // NAME 1: neutral
 };
 
-static BOOL CALLBACK Unknown_847630(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);	// NAME 1 [Unknown_847630]: the Account page's procedure
+static BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);	// NAME 3 agree qwen+sonnet; was Unknown_847630: the Account page's procedure
 
-static OptionPageStruct Unknown_BAF730[] = {	// NAME 1 [Unknown_BAF730]: neutral (D10), the page table
-	{ "Account", 111, Unknown_847630, NULL },
+static OptionPageStruct Option_Pages[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAF730: neutral (D10), the page table
+	{ "Account", 111, Account_Page_Proc, NULL },
 };
 
 static const char *Unknown_BAF740 = "startup.arg";	// NAME 1 [Unknown_BAF740]: neutral (D10)
 
-static OptionControlStruct Unknown_BAF748[] = {	// NAME 1 [Unknown_BAF748]: neutral (D10), the Account page's controls
+static OptionControlStruct Account_Page_Controls[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAF748: neutral (D10), the Account page's controls
 	{ 1000, "-LOGIN", 1, NULL },
 	{ 1001, "-PASSWORD", 1, NULL },
 	{ -1, "", 3, NULL },
 };
 
-static OptionChoiceStruct Unknown_BF35AC[256];	// NAME 1 [Unknown_BF35AC]: neutral (D10), the servers from servers.ini (0x8476C0)
+static OptionChoiceStruct Server_Choices[256];	// NAME 3 agree qwen+sonnet; was Unknown_BF35AC: neutral (D10), the servers from servers.ini (0x8476C0)
 
-static OptionControlStruct Unknown_BAF838[] = {	// NAME 1 [Unknown_BAF838]: neutral (D10), the server page's controls (0x8476C0)
+static OptionControlStruct Server_Page_Controls[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAF838: neutral (D10), the server page's controls (0x8476C0)
 	{ 1020, "-s", 0, NULL },
 	{ 1021, "-c", 0, NULL },
 	{ 1041, "-g", 0, NULL },
 	{ 1027, "-TASK", 0, NULL },
-	{ 1022, "-SERVER_ADDR", 2, Unknown_BF35AC },
+	{ 1022, "-SERVER_ADDR", 2, Server_Choices },
 	{ 1044, "-GLOBAL_ADDR", 1, NULL },
 	{ 1029, "-TEST_PATH", 1, NULL },
 	{ 1036, "-ENABLE_MESSAGES", 0, NULL },
@@ -78,7 +78,7 @@ static OptionControlStruct Unknown_BAFB58[] = {	// NAME 1 [Unknown_BAFB58]: neut
 	{ -1, "", 3, NULL },
 };
 
-static OptionChoiceStruct Unknown_BAFD88[] = {	// NAME 1 [Unknown_BAFD88]: neutral (D10), -PROTOCOL's choices
+static OptionChoiceStruct Protocol_Choices[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BAFD88: neutral (D10), -PROTOCOL's choices
 	{ "", "" },
 	{ "Memory", "MEMORY" },
 	{ "TCP", "TCP" },
@@ -96,11 +96,11 @@ static OptionControlStruct Unknown_BAFDB0[] = {	// NAME 1 [Unknown_BAFDB0]: neut
 	{ 1024, "-NOCLASSRESTRICTIONS", 0, NULL },
 	{ 1027, "-SUPERCLIENT", 0, NULL },
 	{ 1005, "-SECT", 1, NULL },
-	{ 1013, "-PROTOCOL", 2, Unknown_BAFD88 },
+	{ 1013, "-PROTOCOL", 2, Protocol_Choices },
 	{ -1, "", 3, NULL },
 };
 
-static void Unknown_846D10(OptionControlStruct *control, HWND dialog);	// NAME 1 [Unknown_846D10]: neutral (D10), one control set from startup.arg's options  // NAME 1 [control, dialog]: neutral
+static void Load_Control(OptionControlStruct *control, HWND dialog);	// NAME 3 agree qwen+sonnet [control 1 neutral, dialog 1 neutral]; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral
 
 // @0x846B80
 int CALLBACK Unknown_846B80(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)	// NAME 1 [Unknown_846B80]: neutral (D10), the folder browser's callback (BFFM_INITIALIZED selects the folder lpData names)
@@ -119,16 +119,16 @@ int CALLBACK Unknown_846B80(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)	
 }
 
 // @0x846CD0
-void Unknown_846CD0(OptionControlStruct *controls, HWND dialog)	// NAME 1 [Unknown_846CD0]: neutral (D10), a page's controls set (the page procedures inline it)  // NAME 1 [controls, dialog]: neutral
+void Load_Page_Controls(OptionControlStruct *controls, HWND dialog)	// NAME 3 agree qwen+sonnet [controls 1 neutral, dialog 1 neutral]; was Unknown_846CD0: neutral (D10), a page's controls set (the page procedures inline it) / neutral
 {
 	for (int index = 0; ; index++) { OptionControlStruct *control = &controls[index];	// NAME 1 [index, control]: neutral
-		if (control->Type == 3) return; Unknown_846D10(control, dialog);
+		if (control->Type == 3) return; Load_Control(control, dialog);
 	}
 }
 
 #pragma auto_inline(off)
 // @0x846D10
-static void Unknown_846D10(OptionControlStruct *control, HWND dialog)
+static void Load_Control(OptionControlStruct *control, HWND dialog)
 {
 	ArgvClass argv(false, true);
 	if (control->Type == 3) {
@@ -177,7 +177,7 @@ static void Unknown_846D10(OptionControlStruct *control, HWND dialog)
 // @0x846FC0
 // An index loop with a pointer to the entry: a pointer loop (control++) keeps case 2's Choices in edi, where the
 // client keeps the dialog, copies the name (lea edi, [esi]) and reloads Choices; the 260-byte buffers in its order
-static void Unknown_846FC0(OptionControlStruct *controls, FILE *file, HWND dialog)	// NAME 1 [Unknown_846FC0]: neutral (D10), a page's controls into the options and the file  // NAME 1 [controls, file, dialog]: neutral
+static void Save_Page_Controls(OptionControlStruct *controls, FILE *file, HWND dialog)	// NAME 3 agree qwen+sonnet [controls 1 neutral, file 1 neutral, dialog 1 neutral]; was Unknown_846FC0: neutral (D10), a page's controls into the options and the file / neutral
 {
 	ArgvClass argv(false, true);
 	for (int index = 0; ; index++) { OptionControlStruct *control = &controls[index];	// NAME 1 [index, control]: neutral
@@ -240,21 +240,21 @@ static void Unknown_846FC0(OptionControlStruct *controls, FILE *file, HWND dialo
 }
 
 // @0x8472E0
-BOOL CALLBACK Unknown_8472E0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)	// NAME 1 [Unknown_8472E0]: neutral (D10), the options dialog's procedure (0x846C90's DialogBoxParam)
+BOOL CALLBACK Options_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)	// NAME 3 agree qwen+sonnet; was Unknown_8472E0: neutral (D10), the options dialog's procedure (0x846C90's DialogBoxParam)
 {
 	ArgvClass argv(false, true);
 	switch (uMsg) {
 		case WM_INITDIALOG:
 		{
 			argv.Load_File(Unknown_BAF740);
-			for (unsigned i = 0; i < sizeof(Unknown_BAF730) / sizeof(Unknown_BAF730[0]); i++) {
+			for (unsigned i = 0; i < sizeof(Option_Pages) / sizeof(Option_Pages[0]); i++) {
 				TCITEM item;							// NAME 1 [item]: neutral
-				item.pszText = (char *)Unknown_BAF730[i].Name;
-				item.cchTextMax = strlen(Unknown_BAF730[i].Name);
+				item.pszText = (char *)Option_Pages[i].Name;
+				item.cchTextMax = strlen(Option_Pages[i].Name);
 				item.mask = TCIF_TEXT;
 				SendDlgItemMessage(hDlg, 0x3FB, TCM_INSERTITEM, i, (LPARAM)&item);
-				HWND page = CreateDialogParam(ProgramInstance, MAKEINTRESOURCE(Unknown_BAF730[i].Id), hDlg, Unknown_BAF730[i].Proc, 0);	// NAME 1 [page]: neutral
-				Unknown_BAF730[i].Window = page;
+				HWND page = CreateDialogParam(ProgramInstance, MAKEINTRESOURCE(Option_Pages[i].Id), hDlg, Option_Pages[i].Proc, 0);	// NAME 1 [page]: neutral
+				Option_Pages[i].Window = page;
 				RECT dialog_rect;						// NAME 1 [dialog_rect]: neutral
 				RECT tab_rect;							// NAME 1 [tab_rect]: neutral
 				GetWindowRect(hDlg, &dialog_rect);
@@ -277,11 +277,11 @@ BOOL CALLBACK Unknown_8472E0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			NMHDR header = *(NMHDR *)lParam;			// NAME 1 [header]: neutral
 			if (header.code == TCN_SELCHANGE) {
 				int selection = TabCtrl_GetCurSel(GetDlgItem(hDlg, 0x3FB));	// NAME 1 [selection]: neutral
-				for (unsigned i = 0; i < sizeof(Unknown_BAF730) / sizeof(Unknown_BAF730[0]); i++) {
+				for (unsigned i = 0; i < sizeof(Option_Pages) / sizeof(Option_Pages[0]); i++) {
 					if (selection != (int)i) {
-						ShowWindow(Unknown_BAF730[i].Window, SW_HIDE);
+						ShowWindow(Option_Pages[i].Window, SW_HIDE);
 					} else {
-						ShowWindow(Unknown_BAF730[i].Window, SW_SHOWNORMAL);
+						ShowWindow(Option_Pages[i].Window, SW_SHOWNORMAL);
 					}
 				}
 			}
@@ -296,7 +296,7 @@ BOOL CALLBACK Unknown_8472E0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				FILE *fp = fopen(file->File_Name(), "w");	// NAME 1 [fp]: neutral
 				if (fp != NULL) {
 					fprintf(fp, "# This file is auto-generated by the options dialog\n");
-					SendMessage(Unknown_BAF730[0].Window, 0x7E8, 0, (LPARAM)fp);
+					SendMessage(Option_Pages[0].Window, 0x7E8, 0, (LPARAM)fp);
 					fclose(fp);
 				}
 				EndDialog(hDlg, IDOK);
@@ -309,18 +309,18 @@ BOOL CALLBACK Unknown_8472E0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 // @0x847630
 // The inlined 0x846CD0 loads the first Type into ecx and the table into eax before its first test only with the entry
 // pointer taken before the test (0x846CD0's loop); an index test 'controls[i].Type != 3' compares memory there
-static BOOL CALLBACK Unknown_847630(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
+static BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
 		case WM_INITDIALOG:
 			{
-			OptionControlStruct *controls = Unknown_BAF748;	// NAME 1 [controls]: neutral
-			Unknown_846CD0(controls, hDlg);
+			OptionControlStruct *controls = Account_Page_Controls;	// NAME 1 [controls]: neutral
+			Load_Page_Controls(controls, hDlg);
 			}
 			return TRUE;
 
 		case 0x7E8:
-			Unknown_846FC0(Unknown_BAF748, (FILE *)lParam, hDlg);
+			Save_Page_Controls(Account_Page_Controls, (FILE *)lParam, hDlg);
 			break;
 	}
 	return FALSE;
@@ -488,7 +488,7 @@ static BOOL CALLBACK Unknown_847630(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 // @0x8476C0
 // Ends with the inlined 0x846CD0 over its own table (0x847630's form); 0x846D10 stays out of line only inside the
 // '#pragma auto_inline(off)' around it (without it this inlines 0x846D10: len 1510 against the client's 1002)
-BOOL CALLBACK Unknown_8476C0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)	// NAME 1 [Unknown_8476C0]: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR)
+BOOL CALLBACK Server_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)	// NAME 3 agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR)
 {
 	switch (uMsg) {
 		case WM_INITDIALOG:
@@ -512,7 +512,7 @@ BOOL CALLBACK Unknown_8476C0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 
 			G_ASSERT(server_count < 256);
-			memset(Unknown_BF35AC, 0, (server_count + 1) * sizeof(OptionChoiceStruct));
+			memset(Server_Choices, 0, (server_count + 1) * sizeof(OptionChoiceStruct));
 			for (i = 0; i < server_count; i++) {
 				sprintf(entry, "Server%d", i);
 				if (ini.Get_String("Servers", entry, "", value, 256)) {
@@ -520,21 +520,21 @@ BOOL CALLBACK Unknown_8476C0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					char *address = strtok(NULL, ",");			// NAME 1 [address]: neutral
 					if (name != NULL && address != NULL) {
 						sprintf(entry, "%s   %s", name, address);
-						Unknown_BF35AC[i].Display = nstrdup(entry);
-						Unknown_BF35AC[i].Value = nstrdup(address);
+						Server_Choices[i].Display = nstrdup(entry);
+						Server_Choices[i].Value = nstrdup(address);
 					}
 				}
 			}
 			}
 			{
-			OptionControlStruct *controls = Unknown_BAF838;	// NAME 1 [controls]: neutral
-			Unknown_846CD0(controls, hDlg);
+			OptionControlStruct *controls = Server_Page_Controls;	// NAME 1 [controls]: neutral
+			Load_Page_Controls(controls, hDlg);
 			}
 			return TRUE;
 
 		case WM_DESTROY:
 		{
-			char **list = (char **)Unknown_BF35AC;			// NAME 1 [list]: neutral
+			char **list = (char **)Server_Choices;			// NAME 1 [list]: neutral
 			for (int i = 0; list[i] != NULL; i++) {
 				delete list[i];
 				list[i] = NULL;
@@ -547,15 +547,15 @@ BOOL CALLBACK Unknown_8476C0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				char path[256];									// NAME 1 [path]: neutral
 				memset(path, 0, sizeof(path));
 				SendDlgItemMessage(hDlg, 0x405, WM_GETTEXT, 255, (LPARAM)path);
-				BROWSEINFO info;								// NAME 1 [info]: neutral
-				memset(&info, 0, sizeof(info));
-				info.hwndOwner = hDlg;
-				info.pszDisplayName = path;
-				info.lpszTitle = "Select the directory with your test files:";
-				info.ulFlags = BIF_EDITBOX;
-				info.lpfn = Unknown_846B80;
-				info.lParam = (LPARAM)path;
-				LPITEMIDLIST pidl = SHBrowseForFolder(&info);	// NAME 1 [pidl]: neutral
+				BROWSEINFO browse_info;								// NAME 3 agree qwen+sonnet; was info: neutral
+				memset(&browse_info, 0, sizeof(browse_info));
+				browse_info.hwndOwner = hDlg;
+				browse_info.pszDisplayName = path;
+				browse_info.lpszTitle = "Select the directory with your test files:";
+				browse_info.ulFlags = BIF_EDITBOX;
+				browse_info.lpfn = Unknown_846B80;
+				browse_info.lParam = (LPARAM)path;
+				LPITEMIDLIST pidl = SHBrowseForFolder(&browse_info);	// NAME 1 [pidl]: neutral
 				if (pidl != NULL) {
 					SHGetPathFromIDList(pidl, path);
 					LPMALLOC shell_malloc = NULL;				// NAME 1 [shell_malloc]: neutral
@@ -574,7 +574,7 @@ BOOL CALLBACK Unknown_8476C0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			break;
 
 		case 0x7E8:
-			Unknown_846FC0(Unknown_BAF838, (FILE *)lParam, hDlg);
+			Save_Page_Controls(Server_Page_Controls, (FILE *)lParam, hDlg);
 			break;
 	}
 	return FALSE;
@@ -588,12 +588,12 @@ BOOL CALLBACK Unknown_847BB0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_INITDIALOG:
 			{
 			OptionControlStruct *controls = Unknown_BAFB58;	// NAME 1 [controls]: neutral
-			Unknown_846CD0(controls, hDlg);
+			Load_Page_Controls(controls, hDlg);
 			}
 			return TRUE;
 
 		case 0x7E8:
-			Unknown_846FC0(Unknown_BAFB58, (FILE *)lParam, hDlg);
+			Save_Page_Controls(Unknown_BAFB58, (FILE *)lParam, hDlg);
 			break;
 	}
 	return FALSE;
@@ -607,12 +607,12 @@ BOOL CALLBACK Unknown_847C40(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_INITDIALOG:
 			{
 			OptionControlStruct *controls = Unknown_BAFDB0;	// NAME 1 [controls]: neutral
-			Unknown_846CD0(controls, hDlg);
+			Load_Page_Controls(controls, hDlg);
 			}
 			return TRUE;
 
 		case 0x7E8:
-			Unknown_846FC0(Unknown_BAFDB0, (FILE *)lParam, hDlg);
+			Save_Page_Controls(Unknown_BAFDB0, (FILE *)lParam, hDlg);
 			break;
 	}
 	return FALSE;
@@ -661,7 +661,7 @@ OptionControlStruct *Unknown_847CD0(int id, OptionControlStruct *controls)	// NA
 bool Unknown_846C90()	// NAME 1 [Unknown_846C90]: the -MENU dialog; false ends the program
 {
 	InitCommonControls();
-	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x6A), NULL, Unknown_8472E0, 0) == 2) {
+	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x6A), NULL, Options_Dialog_Proc, 0) == 2) {
 		return(false);
 	}
 	return(true);

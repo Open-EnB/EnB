@@ -6,77 +6,77 @@
 
 // 0x4C4360
 
-Unknown_ChatStreamClass::Unknown_ChatStreamClass(const void *data, int size)
+ChatStreamClass::ChatStreamClass(const void *data, int size)
 {
 	Unknown04 = NULL;
-	Unknown08 = 0;
+	Size = 0;
 	Unknown_4C44E0(data, size);
 }
 
 // 0x4C43D0
-char *Unknown_ChatStreamClass::Unknown_00()
+char *ChatStreamClass::Unknown_00()
 {
 	return((char *)Unknown04);
 }
 
 // 0x4C43F0
-int Unknown_ChatStreamClass::Unknown_04()
+int ChatStreamClass::Get_Size()
 {
-	return(Unknown08);
+	return(Size);
 }
 
 // 0x4C4410
-void *Unknown_ChatStreamClass::Unknown_4C4410()
+void *ChatStreamClass::Unknown_4C4410()
 {
-	return(Unknown_4C45B0(8, 0, NULL, 0));
+	return(Add_Block(8, 0, NULL, 0));
 }
 
 // 0x4C4430
-Unknown_ChatStreamClass::Unknown_ChatStreamClass()
+ChatStreamClass::ChatStreamClass()
 {
 	Unknown04 = NULL;
-	Unknown08 = 0;
+	Size = 0;
 }
 
 // 0x4C4460
-Unknown_ChatStreamClass::~Unknown_ChatStreamClass()
+ChatStreamClass::~ChatStreamClass()
 {
 	if (Unknown04) {
 		free(Unknown04);
 		Unknown04 = NULL;
-		Unknown08 = 0;
+		Size = 0;
 	}
 }
 
 // 0x4C44A0
-void Unknown_ChatStreamClass::Unknown_4C44A0()
+void ChatStreamClass::Unknown_4C44A0()
 {
 	if (Unknown04) {
 		free(Unknown04);
 		Unknown04 = NULL;
-		Unknown08 = 0;
+		Size = 0;
 	}
 }
 
 // 0x4C44E0
-void Unknown_ChatStreamClass::Unknown_4C44E0(const void *data, int size)
+void ChatStreamClass::Unknown_4C44E0(const void *data, int size)
 {
 	Unknown_4C44A0();
 	Unknown04 = malloc(size);
 	memcpy(Unknown04, data, size);
-	Unknown08 = size;
+	Size = size;
 }
 
 // 0x4C4530
-void *Unknown_ChatStreamClass::Unknown_4C4530(int size)
+void *ChatStreamClass::Unknown_4C4530(int size)
 {
-	int old = Unknown_04();
+	int old = Get_Size();
 	if (Unknown04 == NULL) {
 		Unknown04 = malloc(size);
-		Unknown08 = size;
+		Size = size;
 	} else {
 		Unknown04 = realloc(Unknown04, old + size);
-		Unknown08 = old + size;
+		Size = old + size;
 	}
 	memset((char *)Unknown04 + old, 0, size);
 	return(Unknown04);
@@ -89,12 +89,12 @@ void *Unknown_ChatStreamClass::Unknown_4C4530(int size)
 
 
 // 0x4C45B0
-void *Unknown_ChatStreamClass::Unknown_4C45B0(char type, unsigned char value, const char *text, short len)
+void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *text, short len)
 {
 	G_ASSERT(type <= HIGHWATER);
-	int offset = Unknown_04();
+	int offset = Get_Size();
 	int length = len;
-	int size = length;
+	int size = length;	// NAME 3 agree qwen+sonnet
 	if (size) {
 		size++;
 	}
@@ -112,20 +112,20 @@ void *Unknown_ChatStreamClass::Unknown_4C45B0(char type, unsigned char value, co
 }
 
 // 0x4C46E0
-void *Unknown_ChatStreamClass::Unknown_4C46E0(const void *block)
+void *ChatStreamClass::Unknown_4C46E0(const void *block)
 {
 	if (block == NULL) {
 		return(Unknown04);
 	}
-	int size = ((const Unknown_ChatBlockStruct *)block)->Length + sizeof(Unknown_ChatBlockStruct);
-	int offset = Unknown_04();
+	int size = ((const Unknown_ChatBlockStruct *)block)->Length + sizeof(Unknown_ChatBlockStruct);	// NAME 3 agree qwen+sonnet
+	int offset = Get_Size();
 	Unknown_4C4530(size);
 	memcpy((char *)Unknown04 + offset, block, size);
 	return(Unknown04);
 }
 
 // 0x4C47B0
-void *Unknown_ChatStreamClass::Unknown_4C47B0(Unknown_ChatStreamClass *stream, bool skip_end)
+void *ChatStreamClass::Unknown_4C47B0(ChatStreamClass *stream, bool skip_end)
 {
 	if (stream == NULL) {
 		return(Unknown04);
@@ -149,12 +149,12 @@ void *Unknown_ChatStreamClass::Unknown_4C47B0(Unknown_ChatStreamClass *stream, b
 }
 
 // 0x4C4830
-void Unknown_ChatStreamClass::Unknown_4C4830()
+void ChatStreamClass::Unknown_4C4830()
 {
 }
 
 // 0x4C4850
-void *Unknown_ChatStreamClass::Unknown_4C4850(const void *blocks, bool skip_end)
+void *ChatStreamClass::Unknown_4C4850(const void *blocks, bool skip_end)
 {
 	if (blocks == NULL) {
 		return(Unknown04);
@@ -176,7 +176,7 @@ void *Unknown_ChatStreamClass::Unknown_4C4850(const void *blocks, bool skip_end)
 }
 
 // 0x4C48C0
-void Unknown_ChatStreamClass::Unknown_4C48C0(char *text)
+void ChatStreamClass::Get_Text(char *text)
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Unknown_00();
 	if (block == NULL) {
@@ -195,7 +195,7 @@ void Unknown_ChatStreamClass::Unknown_4C48C0(char *text)
 }
 
 // 0x4C4940
-bool Unknown_ChatStreamClass::Unknown_4C4940()
+bool ChatStreamClass::Has_Text()
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Unknown_00();
 	if (block == NULL) {

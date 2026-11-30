@@ -4,7 +4,7 @@
 
 LRESULT CALLBACK Unknown_431DE0(HWND window, UINT message, WPARAM wparam, LPARAM lparam);	// NAME 1 [Unknown_431DE0, window, message, wparam, lparam]: neutral (D10)
 
-HWND Unknown_431CA0(HINSTANCE instance, int width, int height, bool topmost)	// NAME 1 [Unknown_431CA0, instance, width, height, topmost]: as main_client.cpp
+HWND Create_Main_Window(HINSTANCE instance, int width, int height, bool topmost)	// NAME 1 [Create_Main_Window, instance, width, height, topmost]: as main_client.cpp
 {
 	WNDCLASS wc;
 	wc.style = CS_HREDRAW | CS_VREDRAW;

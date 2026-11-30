@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef SPLASH_H  // NAME 3 [splash.h]: after the class name 'Splash' (0x6A9E40's profile string)
+#ifndef SPLASH_H  // NAME 2 builder [splash.h]: after the class name 'Splash' (0x6A9E40's profile string)
 #define SPLASH_H
 
 class CameraClass;
@@ -22,14 +22,14 @@ class RenderObjClass;
 class Splash
 {
 public:
-	Splash(int type);			// NAME 1 [type]: 0 / 2 an 'install%02da' model (2 adds 'demo-esrb01'), 1 'starmap%02da'
+	Splash(int type);			// NAME 3 agree qwen+sonnet [type]: 0 / 2 an 'install%02da' model (2 adds 'demo-esrb01'), 1 'starmap%02da'
 	~Splash();
 	void Render();
 
-	CameraClass *Camera;		// +0x00  // NAME 1 [Camera]: a CameraClass (0x384 bytes)
-	SimpleSceneClass *Scene;	// +0x04  // NAME 1 [Scene]: a SimpleSceneClass (0x98 bytes)
-	RenderObjClass *Model;		// +0x08  // NAME 1 [Model]: the asset manager's 'install%02da' / 'starmap%02da'
-	RenderObjClass *Rating;		// +0x0C  // NAME 1 [Rating]: 'demo-esrb01', a sub-object of Model (type 2)
+	CameraClass *Camera;		// +0x00  // NAME 3 agree qwen+sonnet: a CameraClass (0x384 bytes)
+	SimpleSceneClass *Scene;	// +0x04  // NAME 3 agree qwen+sonnet: a SimpleSceneClass (0x98 bytes)
+	RenderObjClass *Model;		// +0x08  // NAME 3 agree qwen+sonnet: the asset manager's 'install%02da' / 'starmap%02da'
+	RenderObjClass *Rating;		// +0x0C  // NAME 3 agree qwen+sonnet: 'demo-esrb01', a sub-object of Model (type 2)
 };
 
 #endif

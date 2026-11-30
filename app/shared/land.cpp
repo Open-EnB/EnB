@@ -42,14 +42,14 @@
 #include <stdio.h>
 #include <string.h>
 
-extern DisplacementMapLandClass *Unknown_BDC0D8;	// NAME 1: unknown
+
 // NAME 2: the distance (in field cells) of level 1 per lod setting, doubled per level (0xB7188C: eight entries, VIDTEST's
 // Land LOD 0..7 indexes it directly)
 int LandLodDistances[8] = { 8, 16, 24, 32, 48, 64, 96, 128 };
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 LandClass::LandClass(void) :
-	LightmapSerial(0),
+	LightmapSwapCount(0),
 	Reciprocals(NULL),
 	HasSea(false),
 	CameraCellX(-999999),
@@ -65,21 +65,21 @@ LandClass::LandClass(void) :
 	FrontLightmap(0),
 	BackLightmap(1),
 	SeaCount(0),
-	Unknown17C(ShaderClass::_PresetOpaqueShader),
-	Unknown184(ShaderClass::_PresetOpaqueShader),
+	TreeShader(ShaderClass::_PresetOpaqueShader),
+	ShadowShader(ShaderClass::_PresetOpaqueShader),
 	PatchRecords(NULL),
-	Unknown190(false),
-	Unknown191(false),
-	Unknown192(true),
+	HasTrees(false),
+	HasShadows(false),
+	DecorationsEnabled(true),
 	Thread(NULL),
 	UpdateMin(0, 0),
 	UpdateMax(0, 0),
 	CursorX(0),
 	CursorY(0),
 	ThreadDone(false),
-	Unknown1E4(NULL),
-	Unknown1E8(NULL),
-	Unknown1EC(NULL),
+	NormalIndices(NULL),
+	HorizonWest(NULL),
+	HorizonEast(NULL),
 	Unknown1F0(NULL),
 	Unknown1F4(NULL),
 	Unknown1F8(NULL),
@@ -88,17 +88,17 @@ LandClass::LandClass(void) :
 	SkyColorDX8(0),
 	SunFromWest(true),
 	ShadowStep(0),
-	Unknown120C(NULL),
+	LightmapPixels(NULL),
 	Colors(NULL),
-	Unknown1214(NULL)
+	ColorAlpha(NULL)
 {
 	LightmapTextures[0] = LightmapTextures[1] = NULL;
 	int i;
-	for (i = 0; i < MAX_LEVELS; i++) {
-		StripBuffers[i] = NULL;
-		EdgeBuffers[i] = NULL;
+	for (i = 0; i < MAX_LOD_LEVELS; i++) {
+		IndexBuffers[i] = NULL;
+		EdgeIndexBuffers[i] = NULL;
 	}
-	for (i = 0; i < MAX_SEAS; i++) {
+	for (i = 0; i < MAX_SEA_PASSES; i++) {
 		SeaMaterials[i] = NULL;
 		SeaTextures[i][0] = NULL;
 		SeaTextures[i][1] = NULL;
@@ -136,13 +136,13 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	PatchSize = 1 << PatchLog2;
 	PatchVerts = PatchSize + 1;
 	Reciprocals = new float[Field->Get_Size() * 2 - 1];
-	Unknown1E4 = new unsigned char[Field->Get_Count()];
-	Unknown1E8 = new unsigned short[Field->Get_Count()];
-	Unknown1EC = new unsigned short[Field->Get_Count()];
+	NormalIndices = new unsigned char[Field->Get_Count()];
+	HorizonWest = new unsigned short[Field->Get_Count()];
+	HorizonEast = new unsigned short[Field->Get_Count()];
 	Unknown1F0 = new unsigned char[Field->Get_Count()];
 	Unknown1F4 = new unsigned char[Field->Get_Count()];
 	Unknown1F8 = new unsigned char[Field->Get_Count()];
-	Unknown120C = new unsigned int[Field->Get_Count()];
+	LightmapPixels = new unsigned int[Field->Get_Count()];
 	PatchRecords = new LandPatchRecordClass[PatchCount];
 	Patches = new LandPatchClass *[PatchCount];
 	int i;
@@ -181,14 +181,14 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 			memcpy(Colors, image, pixels * 3);
 			break;
 		case 32:
-			Unknown1214 = new unsigned char[pixels];
+			ColorAlpha = new unsigned char[pixels];
 			for (int y = 0; y < targa.Header.Height; y++) {
 				for (int x = 0; x < targa.Header.Width; x++) {
 					int n = y * targa.Header.Width + x;
 					Colors[n * 3] = image[n * 4];
 					Colors[n * 3 + 1] = image[n * 4 + 1];
 					Colors[n * 3 + 2] = image[n * 4 + 2];
-					Unknown1214[n] = image[n * 4 + 3];
+					ColorAlpha[n] = image[n * 4 + 3];
 				}
 			}
 			break;
@@ -198,7 +198,7 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	if (max_size < (unsigned int)targa.Header.Width) {
 		unsigned char *colors = new unsigned char[max_size * max_size * 3];
 		unsigned char *extra = NULL;
-		if (Unknown1214 != NULL) {
+		if (ColorAlpha != NULL) {
 			extra = new unsigned char[max_size * max_size];
 		}
 		unsigned int step = (unsigned int)targa.Header.Width / max_size;
@@ -213,8 +213,8 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 						c[0] += Colors[n * 3];
 						c[1] += Colors[n * 3 + 1];
 						c[2] += Colors[n * 3 + 2];
-						if (Unknown1214 != NULL) {
-							c[3] += Unknown1214[n];
+						if (ColorAlpha != NULL) {
+							c[3] += ColorAlpha[n];
 						}
 					}
 				}
@@ -226,16 +226,16 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 				colors[k * 3] = (unsigned char)c[0];
 				colors[k * 3 + 1] = (unsigned char)c[1];
 				colors[k * 3 + 2] = (unsigned char)c[2];
-				if (Unknown1214 != NULL) {
+				if (ColorAlpha != NULL) {
 					extra[k] = (unsigned char)c[3];
 				}
 			}
 		}
 		delete [] Colors;
 		Colors = colors;
-		if (Unknown1214 != NULL) {
-			delete [] Unknown1214;
-			Unknown1214 = extra;
+		if (ColorAlpha != NULL) {
+			delete [] ColorAlpha;
+			ColorAlpha = extra;
 		}
 	}
 
@@ -313,8 +313,8 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 			if (sea->Class_ID() == RenderObjClass::CLASSID_MESH) {
 				MeshModelClass *model = ((MeshClass *)sea)->Get_Model();
 				SeaCount = model->Get_Pass_Count();
-				if (SeaCount > MAX_SEAS) {
-					SeaCount = MAX_SEAS;
+				if (SeaCount > MAX_SEA_PASSES) {
+					SeaCount = MAX_SEA_PASSES;
 				}
 				for (int pass = 0; pass < SeaCount; pass++) {
 					SeaTextures[pass][0] = model->Get_Single_Texture(pass, 0);
@@ -344,12 +344,12 @@ LandClass::~LandClass(void)
 	REF_PTR_RELEASE(Unknown120);
 	REF_PTR_RELEASE(DetailTexture);
 	REF_PTR_RELEASE(Material);
-	Unknown178 = 0;
-	Unknown180 = 0;
-	Unknown188 = 0;
+	TreeTexture = 0;
+	TreeMaterial = 0;
+	ShadowMaterial = 0;
 	int i;
 	if (HasSea) {
-		for (i = 0; i < MAX_SEAS; i++) {
+		for (i = 0; i < MAX_SEA_PASSES; i++) {
 			REF_PTR_RELEASE(SeaMaterials[i]);
 			REF_PTR_RELEASE(SeaTextures[i][0]);
 			REF_PTR_RELEASE(SeaTextures[i][1]);
@@ -368,22 +368,22 @@ LandClass::~LandClass(void)
 		delete [] PatchRecords;
 		PatchRecords = NULL;
 	}
-	for (i = MAX_LEVELS; i--; ) {
-		REF_PTR_RELEASE(StripBuffers[i]);
+	for (i = MAX_LOD_LEVELS; i--; ) {
+		REF_PTR_RELEASE(IndexBuffers[i]);
 		if (i != 0) {
-			REF_PTR_RELEASE(EdgeBuffers[i]);
+			REF_PTR_RELEASE(EdgeIndexBuffers[i]);
 		}
 	}
 	if (Reciprocals != NULL) delete [] Reciprocals;
-	if (Unknown1E4 != NULL) delete [] Unknown1E4;
-	if (Unknown1E8 != NULL) delete [] Unknown1E8;
-	if (Unknown1EC != NULL) delete [] Unknown1EC;
+	if (NormalIndices != NULL) delete [] NormalIndices;
+	if (HorizonWest != NULL) delete [] HorizonWest;
+	if (HorizonEast != NULL) delete [] HorizonEast;
 	if (Unknown1F0 != NULL) delete [] Unknown1F0;
 	if (Unknown1F4 != NULL) delete [] Unknown1F4;
 	if (Unknown1F8 != NULL) delete [] Unknown1F8;
-	if (Unknown120C != NULL) delete [] Unknown120C;
+	if (LightmapPixels != NULL) delete [] LightmapPixels;
 	if (Colors != NULL) delete [] Colors;
-	if (Unknown1214 != NULL) delete [] Unknown1214;
+	if (ColorAlpha != NULL) delete [] ColorAlpha;
 	if (Patches != NULL) delete [] Patches;
 	if (Field != NULL) delete Field;
 	Unknown_466F10();
@@ -480,7 +480,7 @@ void LandClass::Limit_Levels(int x, int y)
 	}
 }
 
-LandClass *LandClass::Create(const char *ini_name, bool flag)
+LandClass *LandClass::Create_Land(const char *ini_name, bool flag)
 {
 	LandClass *land = new LandClass;
 	if (!land->Load_Assets(ini_name, flag)) {
@@ -519,10 +519,10 @@ bool LandClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 void LandClass::Update_Patches(CameraClass &camera, int lod)
 {
 	Vector3 campos = camera.Get_Position(); Vector3 pos = campos;
-	float extent = Field->Get_Scale().X * (float)(unsigned int)PatchSize;
+	float extent = Field->Get_Spacing_Vector().X * (float)(unsigned int)PatchSize;
 	float half = extent * 0.5f;
 	float inv_extent = 1.0f / extent;
-	float inv_spacing = 1.0f / Field->Get_Scale().X;
+	float inv_spacing = 1.0f / Field->Get_Spacing_Vector().X;
 	int cell_x = (int)(inv_extent * campos.X);
 	int cell_y = (int)(inv_extent * campos.Y);
 	int cell_z = (int)(inv_extent * campos.Z);
@@ -590,7 +590,7 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 			LandPatchClass *patch = Patches[index];
 			LandPatchRecordClass *record = &PatchRecords[index];
 			Vector3 size((float)(unsigned int)PatchSize, (float)(unsigned int)PatchSize,
-				(float)Field->Get_Max_Value()); size.Scale(Field->Get_Scale());
+				(float)Field->Get_Max_Value()); size.Scale(Field->Get_Spacing_Vector());
 			Vector3 min = *(const Vector3 *)&patch->X;
 			Vector3 max = size; max += *(const Vector3 *)&patch->X;
 			AABoxClass box(MinMaxAABoxClass(min, max));
@@ -600,10 +600,10 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 			record->Level = patch->Level;
 		}
 	}
-	if (Unknown_BDC0D8->Unknown11) {
+	if (TheDisplacementMapLand->Unknown11) {
 		Matrix4 scale(Field->Get_Spacing(), 0.0f, 0.0f, 0.0f, 0.0f, Field->Get_YSpacing(), 0.0f, 0.0f,
 			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-		Unknown_BDC0D8->Unknown_466F40(camera, lod, scale);
+		TheDisplacementMapLand->Unknown_466F40(camera, lod, scale);
 	}
 }
 
@@ -637,7 +637,7 @@ void LandClass::Set_Color(const Vector2 &pos, const Vector3 &color)
 **	than the .pgm, the colour map and the ini (Load_PLD 0x46EB60 / Save_PLD 0x46ECF0), the sea swatch).
 **	Compute_Horizons 0x46E670, Update_Patches, the tessellation and Render 0x474B30 are written too
 **	(some NOT EXACT, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its
-**	trees: Create_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0x47A2F0 (= VIDTEST 0x416170)
+**	trees: Generate_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0x47A2F0 (= VIDTEST 0x416170)
 **	fill the patch records that Render draws (both functional; drawcheck frame 900 the original's draws).
 **	The zone loader (mainview 0x5137F0) reads land_%04d.dcb with Load_Decorations 0x4795D0 and builds
 **	from it, or makes the decorations from decoration.ini without one; Save_Decorations 0x479A50 writes

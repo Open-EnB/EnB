@@ -30,9 +30,9 @@ class ChatFilterSymbolsClass	// NAME 2: what it holds
 public:
 	ChatFilterSymbolsClass();	// 0x4E0930
 	char operator () ();	// 0x4E0B30
-	void Shuffle();	// 0x4E0CF0  // NAME 2: random_shuffle
+	void Shuffle();	// 0x4E0CF0  // NAME 3 agree qwen+sonnet: random_shuffle
 protected:
-	std::string Symbols;	// +0x00  // NAME 2: '~@#$%^&*+='
+	std::string Symbols;	// +0x00  // NAME 3 agree qwen+sonnet: '~@#$%^&*+='
 	std::string::iterator Next;	// +0x10  // NAME 2: the next symbol handed out
 };
 
@@ -44,7 +44,7 @@ public:
 	bool Add_Word(const std::string &word);	// 0x4E0EB0  // NAME 2: inserts in order
 	bool Remove_Word(const std::string &word);	// 0x4E10B0  // NAME 2: erases
 protected:
-	std::vector<std::string> Words;	// +0x04 (longest first, then by text)  // NAME 2: what it holds
+	std::vector<std::string> Words;	// +0x04 (longest first, then by text)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // a node of the character tree: 0x14 bytes
@@ -59,15 +59,15 @@ public:
 
 	bool Bad;	// +0x00 (a word to filter ends here)  // NAME 2: Add_Word(word, true) sets it
 	bool Good;	// +0x01 (a word to let through ends here)  // NAME 2: Add_Word(word, false) sets it
-	std::map<char, ChatFilterNodeClass *> Children;	// +0x04  // NAME 2: what it holds
+	std::map<char, ChatFilterNodeClass *> Children;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // the character tree (vtable 0xAEC49C)
-class ChatTreeFilterClass : public ChatFilterClass	// NAME 2: a tree of characters
+class ChatFilterTreeClass : public ChatFilterClass	// NAME 3 agree qwen+sonnet; was ChatTreeFilterClass: a tree of characters
 {
 public:
-	ChatTreeFilterClass();	// 0x4E2040
-	virtual ~ChatTreeFilterClass();	// 0x4E22D0, 0x4E22A0
+	ChatFilterTreeClass();	// 0x4E2040
+	virtual ~ChatFilterTreeClass();	// 0x4E22D0, 0x4E22A0
 	virtual bool Filter(const std::string &text, std::string &filtered);	// 0x4E2490
 	bool Add_Word(const std::string &word, bool bad);	// 0x4E2870  // NAME 2: as ChatWordFilterClass's
 	bool Remove_Word(const std::string &word, bool bad);	// 0x4E2910  // NAME 2: as ChatWordFilterClass's

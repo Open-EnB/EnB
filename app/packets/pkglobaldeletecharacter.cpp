@@ -14,6 +14,10 @@ GlobalDeleteCharacterPacketClass::GlobalDeleteCharacterPacketClass(PacketClass *
 	raw->Get(Unknown0C);
 }
 
+GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass()	// NAME 2 builder: the class's destructor
+{
+}
+
 PacketClass *GlobalDeleteCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(113, Get_Data_Size());
@@ -40,5 +44,7 @@ int GlobalDeleteCharacterPacketClass::Print(char *buffer, int)
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The sending constructor 0x8647B0 written by hand (builder P9, 2026-10-27; tsk_login.cpp's delete step).
+**	* The destructor 0x8648B0 is out of line (the client calls it from tsk_login.cpp's 0x7683F0 through
+**	  thunk 0x7684AA), so the header declares it.
 **	* The file name is provisional (provisional, pk + its first named class's name).
 */

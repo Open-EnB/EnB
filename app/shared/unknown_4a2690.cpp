@@ -10,8 +10,8 @@ public:
 	GClassRelationEntryClass(int id) { Id = id; }	// (in the body: 0x4A2890 stores it after the table)  // NAME 1 [id]: neutral
 
 	int Id;											// +0x0C  // NAME 1: neutral (D10)
-	DataNode<GClassRelationNode *> Sources;			// +0x10 (the relations' Primary nodes)  // NAME 1: neutral (D10)
-	DataNode<GClassRelationNode *> Targets;			// +0x20 (the relations' Secondary nodes)  // NAME 1: neutral (D10)
+	DataNode<GClassRelationNode *> Sources;			// +0x10 (the relations' Primary nodes)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	DataNode<GClassRelationNode *> Targets;			// +0x20 (the relations' Secondary nodes)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 class GClassRelationTableClass	// NAME 1: neutral (D10): table 0xAEAB78
@@ -20,14 +20,14 @@ public:
 	GClassRelationTableClass() { NextId = 1; }		// 0x4A26E0 (in the body: the client stores it after the table)
 	virtual ~GClassRelationTableClass() {}			// 0x4A27B0
 
-	int Add();										// 0x4A2890 (a new entry; its number)  // NAME 1: neutral (D10)
+	int Add();										// 0x4A2890 (a new entry; its number)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	void Remove(int id);							// 0x4A2A40 (the entry's relations deleted)  // NAME 1 [id]: neutral; NAME 1: neutral (D10)
-	GClassRelationEntryClass *Find(int id);			// 0x4A2B90  // NAME 1: neutral (D10)
+	GClassRelationEntryClass *Find(int id);			// 0x4A2B90  // NAME 3 agree qwen+sonnet: neutral (D10)
 	void Set(int from, int to, int value);			// 0x4A2BD0 (0: the relation deleted)  // NAME 1 [from, to, value]: neutral; NAME 1: neutral (D10)
 	int Get(int from, int to);						// 0x4A2EF0  // NAME 1 [from, to]: neutral; NAME 1: neutral (D10)
 
-	List<GClassRelationEntryClass *> Entries;		// +0x04  // NAME 1: neutral (D10)
-	int NextId;										// +0x20  // NAME 1: neutral (D10)
+	List<GClassRelationEntryClass *> Entries;		// +0x04  // NAME 3 agree qwen+sonnet: neutral (D10)
+	int NextId;										// +0x20  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 static GClassRelationTableClass _Relations;			// 0xBE3A40  // NAME 1: neutral (D10)

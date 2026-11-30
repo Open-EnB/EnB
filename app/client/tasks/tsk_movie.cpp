@@ -10,21 +10,21 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-// Renegade's BINKMovie (Code\BinkMovie\BINKMovie.h, client 0xA161B0-0xA162D0), E&B's version: Play
-// takes a volume (BinkSetVolume) where Renegade's takes a subtitle font. Declared here only.
-class BINKMovie
-{
-public:
-	static void Play(const char *filename, const char *subtitlename, int volume);	// 0xA161B0  // NAME 2 [volume]: BinkSetVolume's argument
-	static void Stop();					// 0xA16220
-	static void Update();				// 0xA16250
-	static void Render();				// 0xA16280
-	static void Init();					// 0xA16290
-	static void Shutdown();				// 0xA162A0
-	static bool Is_Complete();			// 0xA162D0
-};
-bool Unknown_42EA80(KernelEventClass *event);	// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
-void Unknown_42E8A0(KernelEventClass *event);	// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
+#include "..\..\..\binkmovie\BINKMovie.h"
+
+
+
+
+
+
+
+
+
+
+
+
+#include "..\..\input\input.h"
+
 
 // 0x76BF40
 MovieTaskClass::MovieTaskClass() :
@@ -58,7 +58,7 @@ bool MovieTaskClass::Yield_Focus()
 }
 
 // 0x76C200
-int MovieTaskClass::Get_Interval()
+int MovieTaskClass::Get_Run_Interval()
 {
 	if (Kernel != NULL && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -69,7 +69,7 @@ int MovieTaskClass::Get_Interval()
 // 0x76C230
 void MovieTaskClass::Render()
 {
-	if (!BINKMovie::Is_Complete() && Is_Focused()) {
+	if (!BINKMovie::Is_Complete() && Has_Focus()) {
 		if (Starting) {
 			Start_Time = timeGetTime();
 			Starting = false;

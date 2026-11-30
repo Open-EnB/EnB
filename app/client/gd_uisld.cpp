@@ -14,15 +14,15 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),
-	Unknown0A9(false),
+	IsPressed(false),
 	Unknown0AC(0),
 	Unknown0B0(0),
 	Unknown0B4(0),
-	Length(0),
+	TrackLength(0),
 	Unknown0BC(false),
 	Unknown0C0(0, 0)
 {
-	Unknown_6755E0(pull, bar, horizontal, extra);
+	Initialize(pull, bar, horizontal, extra);
 }
 
 
@@ -52,15 +52,15 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),
-	Unknown0A9(false),
+	IsPressed(false),
 	Unknown0AC(0),
 	Unknown0B0(0),
 	Unknown0B4(0),
-	Length(0),
+	TrackLength(0),
 	Unknown0BC(false),
 	Unknown0C0(0, 0)
 {
-	Unknown_6755E0(pull, bar, horizontal, extra);
+	Initialize(pull, bar, horizontal, extra);
 }
 
 
@@ -85,30 +85,30 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 
 
 
-void UISliderGadget::Unknown_6755E0(const char *pull, const char *bar, bool horizontal, float extra)
+void UISliderGadget::Initialize(const char *pull, const char *bar, bool horizontal, float extra)
 {
 	RObj->Release_Ref();
 	Screen->Add_Ref();
 	Pull = Screen->Get_Sub_Object_By_Name(pull);
 	RenderObjClass *screen = Screen;
-	PullBone = screen->Get_Bone_Index(pull);
-	PullTransform = screen->Get_Bone_Transform(PullBone);
-	screen->Capture_Bone(PullBone);
+	PullBoneIndex = screen->Get_Bone_Index(pull);
+	PullTransform = screen->Get_Bone_Transform(PullBoneIndex);
+	screen->Capture_Bone(PullBoneIndex);
 	Vector3 bar_pos = RObj->Get_Position();
 	AABoxClass bar_box = RObj->Get_Bounding_Box();
 	Vector3 pull_pos = Pull->Get_Position();
 	AABoxClass pull_box = Pull->Get_Bounding_Box();
-	Unknown068.Set(0, 0, 0);
+	PullOffset.Set(0, 0, 0);
 	if (horizontal) {
 		float size = (pull_box.Extent.X + pull_box.Extent.X) * extra;
-		Length = size + (bar_box.Extent.X - pull_box.Extent.X) * 2.0f;
-		Unknown068.X = (bar_pos.X - pull_pos.X) - Length * 0.5f;
+		TrackLength = size + (bar_box.Extent.X - pull_box.Extent.X) * 2.0f;
+		PullOffset.X = (bar_pos.X - pull_pos.X) - TrackLength * 0.5f;
 	} else {
 		float size = (pull_box.Extent.Y + pull_box.Extent.Y) * extra;
-		Length = size + (bar_box.Extent.Y - pull_box.Extent.Y) * 2.0f;
-		Unknown068.Y = (bar_pos.Y - pull_pos.Y) - Length * 0.5f;
+		TrackLength = size + (bar_box.Extent.Y - pull_box.Extent.Y) * 2.0f;
+		PullOffset.Y = (bar_pos.Y - pull_pos.Y) - TrackLength * 0.5f;
 	}
-	Unknown0B0 = (int)Length;
+	Unknown0B0 = (int)TrackLength;
 	Unknown_A4(Unknown0AC);
 }
 
@@ -136,8 +136,8 @@ void UISliderGadget::Unknown_6755E0(const char *pull, const char *bar, bool hori
 
 UISliderGadget::~UISliderGadget()
 {
-	Screen->Control_Bone(PullBone, PullTransform, false);
-	Screen->Release_Bone(PullBone);
+	Screen->Control_Bone(PullBoneIndex, PullTransform, false);
+	Screen->Release_Bone(PullBoneIndex);
 	Pull->Release_Ref();
 	Screen->Release_Ref();
 }
@@ -241,7 +241,7 @@ bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 	Unknown0C8.X = x * 640.0f - 320.0f;
 	Unknown0C8.Y = (-480.0f * y) + 240.0f;
 	if (mask & 0x11) {
-		Unknown0A9 = true;
+		IsPressed = true;
 		if (!Unknown0BC) {
 			Unknown_675F00(Unknown0C8);
 		}
@@ -258,7 +258,7 @@ bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		if (mask & 0x44) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			Unknown_6C();
-			Unknown0A9 = false;
+			IsPressed = false;
 			return(true);
 		}
 	}
@@ -304,7 +304,7 @@ void UISliderGadget::Unknown_8C(bool on)
 	Unknown_A4(Unknown0B4);
 }
 
-void UISliderGadget::Unknown_675CF0(int count, int a, int b)
+void UISliderGadget::Set_Range(int count, int a, int b)
 {
 	Unknown0AC = count;
 	Unknown0B0 = a;
@@ -326,36 +326,36 @@ void UISliderGadget::Unknown_A4(int top)
 			} else if (top > Unknown0B0) {
 				Unknown0B4 = Unknown0B0;
 			}
-			offset = (float)(Unknown0B4 - Unknown0AC) / range * Length;
+			offset = (float)(Unknown0B4 - Unknown0AC) / range * TrackLength;
 		} else {
 			if (top > Unknown0AC) {
 				Unknown0B4 = Unknown0AC;
 			} else if (top < Unknown0B0) {
 				Unknown0B4 = Unknown0B0;
 			}
-			offset = (float)(Unknown0B0 - Unknown0B4 + range) / range * Length;
+			offset = (float)(Unknown0B0 - Unknown0B4 + range) / range * TrackLength;
 		}
-		Pull->Set_Hidden(Unknown5C_02);
+		Pull->Set_Hidden(Hidden);
 	} else {
 		Unknown0B4 = Unknown0AC;
 		offset = 0;
 		Pull->Set_Hidden(true);
 	}
 	if (!Pull->Is_Hidden()) {
-		Matrix3D tm(Unknown068);
+		Matrix3D tm(PullOffset);
 		if (IsHorizontal) {
 			tm[0][3] += offset;
 		} else {
 			tm[1][3] += offset;
 		}
-		Screen->Control_Bone(PullBone, tm, false);
+		Screen->Control_Bone(PullBoneIndex, tm, false);
 	}
 }
 // NOT EXACT: 0x675F00 order: the client loads Length * 0.5f before IsHorizontal
 void UISliderGadget::Unknown_675F00(Vector2 point)
 {
 	Vector3 pos = RObj->Get_Position();
-	float half = Length * 0.5f;
+	float half = TrackLength * 0.5f;
 	float start;
 	float value;
 	if (IsHorizontal) {
@@ -366,7 +366,7 @@ void UISliderGadget::Unknown_675F00(Vector2 point)
 		value = point.Y;
 	}
 	int range = abs(Unknown0B0 - Unknown0AC);
-	int rows = (int)((value - start) / Length * range + 0.5);
+	int rows = (int)((value - start) / TrackLength * range + 0.5);
 	if (Unknown0AC < Unknown0B0) {
 		Unknown_A4(Unknown0AC + rows);
 	} else {

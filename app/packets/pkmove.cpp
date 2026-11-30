@@ -2,7 +2,7 @@
 #include "pkmove.h"
 #include <stdio.h>
 
-static char *MoveTypeNames[] = {	// 0xBB56F4 (Print's MoveType; the client's own missing comma joins two names)  // NAME 2: what it holds
+static char *MoveTypeNames[] = {	// 0xBB56F4 (Print's MoveType; the client's own missing comma joins two names)  // NAME 3 agree qwen+sonnet: what it holds
 	"Move_Forward",
 	"Move_Backward",
 	"Move_Run",
@@ -55,7 +55,7 @@ int MovementPacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkmove.cpp)
 **
 **	* Client 0x89D040-0x89D2E0 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand (builder P3, 2026-10-26), 5 of 5 exact in appfile.py
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand (builder P3, 2026-10-26), 5 of 5 exact in appfile.py
 **	  match. MoveTypeNames is the client's table 0xBB56F4: its 'Debug_StopJump_Forward' is two names
 **	  joined by a missing comma (kept). Print reads the name into a local before the sprintf. The
 **	  destructor the scalar deleting one calls (0x581610) is a copy from an earlier object (COMDAT).

@@ -32,7 +32,7 @@ public:
 							SplineFloatArrayClass(int size);	// 0x4837B0 (spline.cpp: Size = size, Last = size - 1, new float[size])
 	virtual					~SplineFloatArrayClass(void);	// +0x00 0x4837F0 (spline.cpp; scalar deleting 0x4815E0)
 // NAME 2: after what it does (0x483820: deletes the values, news size of them set to value)
-	void						Resize(unsigned int size, float value);
+	void						Resize(unsigned int size, float value);	// NAME 3 agree qwen+sonnet
 	void						Load(INIClass &ini, const char *section, const char *prefix);	// 0x4838B0 (spline.cpp: assert 'Size >= 2')
 	void						Save(INIClass &ini, const char *section, const char *prefix);	// 0x483AF0 (spline.cpp)
 // NAME 1 [Evaluate, Get_Value, Find_Index]: what they do (spline.inl, assert line 33)
@@ -51,14 +51,14 @@ public:
 
 // NAME 1: members after their offsets (Resize 0x483820, Get_Value 0x481960); +0x00 the vtable 0xAE9FAC
 
-	float *					Data;
+	float *					Data;	// NAME 3 agree qwen+sonnet
 	int						Size;
 	int						Last;
 };
 
 
 // NAME 1: a float array read at t plus a phase (0x483CF0 adds the float at +0x10 to t; the class is ours, no caller, no vtable)
-class SplineFloatArrayOffsetClass : public SplineFloatArrayClass
+class SplineFloatArrayOffsetClass : public SplineFloatArrayClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	float						Get_Value(float t);	// 0x483CF0 (spline.cpp)
@@ -168,7 +168,7 @@ public:
 
 
 // NAME 1: three float arrays (red, green, blue) and a count (0x3C bytes: +0x04, +0x14, +0x24, +0x34, +0x38)
-class SplineColorArrayClass
+class SplineColorArrayClass	// NAME 3 agree qwen+sonnet
 {
 public:
 // NAME 2: after what it does (inlined in 0x485790)
@@ -189,7 +189,7 @@ public:
 	Vector3						Get_Value(float t);	// inlined in 0x4811A0 (spline.inl)
 	static SplineColorArrayClass *	Create(INIClass &ini, const char *section);	// 0x4842E0 (spline.cpp: 'XC', then X, Y, Z)
 // NAME 1: members after their offsets (0x485790, 0x480B10); +0x00 the vtable 0xAE9FB8
-	SplineFloatArrayClass	Red;
+	SplineFloatArrayClass	Red;	// NAME 3 agree qwen+sonnet
 	SplineFloatArrayClass	Green;
 	SplineFloatArrayClass	Blue;
 	int						Size;

@@ -18,8 +18,8 @@
 #include "nstrdup.h"
 #include "..\shared\message.h"
 #include "..\shared\auth_product.h"
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
-bool Unknown_42EC60(int a, int b);					// 0x42EC60 (cdecl): *0xBDAA70's slot +0x0C  // NAME 1 [a, b]: as ui_chat_panel.cpp's
+#include "..\input\input.h"
+
 
 // 0xB8BAE0: the symbols' sections of symbolchatdef.ini ('%s_INFO_%d'), NULL-ended
 static const char *UISymbolChatSections[4] = { "GENERIC", "TEAM", "CONTEXT", NULL };	// NAME 1: neutral (D10)
@@ -97,8 +97,8 @@ UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
 }
 
 // 0x64A480
-UISymbolChatClass::UISymbolChatClass(SpaceClientClass *sclient) :
-	InterfaceClass((LineDisplayClientClass *)sclient),
+UISymbolChatClass::UISymbolChatClass(SpaceClientClass *client) :
+	InterfaceClass((ClientClass *)client),
 	Unknown84(0),
 	Window(NULL),
 	Gadget(NULL),
@@ -113,20 +113,20 @@ UISymbolChatClass::UISymbolChatClass(SpaceClientClass *sclient) :
 	}
 	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
-	Gadget->Unknown_65FFA0(-1);
+	Gadget->Set_Sort_Order(-1);
 }
 
 // 0x64A7D0
 UISymbolChatClass::~UISymbolChatClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
 	Unknown_64AF80();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -173,7 +173,7 @@ void UISymbolChatClass::Unknown_64A9B0()
 				option->Window->Add_Object(option->Text.Peek(), 0);
 				option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 5, 3, false);
 				Unknown64.Unknown_6870E0(option->Gadget, count + 1, View, true, true);
-				option->Gadget->Unknown_65FFA0(-1);
+				option->Gadget->Set_Sort_Order(-1);
 				option->Unknown0C = nstrdup(symbol_asset);
 				option->Unknown10 = category == 2 ? true : false;
 				Options.push_back(option);
@@ -189,7 +189,7 @@ void UISymbolChatClass::Unknown_64AF80()
 {
 	for (std::vector<UISymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UISymbolChatOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();
@@ -219,10 +219,10 @@ void UISymbolChatClass::Activate()
 }
 
 // 0x64B180
-void UISymbolChatClass::Unknown_5C()
+void UISymbolChatClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
@@ -256,7 +256,7 @@ void UISymbolChatClass::Unknown_60()
 		Unknown_42ECF0(&x, &y);
 		if (!Gadget->Is_Over(x, y)) {
 			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
-				Unknown_5C();
+				Deactivate();
 			}
 		}
 	}
@@ -272,7 +272,7 @@ void UISymbolChatClass::Unknown_64B2C0()
 }
 
 // 0x64B2F0
-int UISymbolChatClass::Unknown_64B2F0(char *text, bool *leader)
+int UISymbolChatClass::Get_Selected_Symbol(char *text, bool *leader)
 {
 	int option = Unknown84;
 	if (option && Options[option - 1]) {

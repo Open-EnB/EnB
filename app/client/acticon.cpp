@@ -22,8 +22,7 @@ ActionClass::~ActionClass()
 #include "vector.h"
 static VectorClass<ActionClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2: what 0x6766E0 fills
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h's
+#include "..\shared\ro_funcs.h"
 
 
 
@@ -31,7 +30,8 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 
 
-ActIconClass::ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
+
+WarpButtonClass::WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
 	Unknown_671300Class(robj, (int)bar, layer, 0, 0, 3),
 	Bar(Unknown_497300(bar)),
 	State(0),
@@ -50,12 +50,12 @@ ActIconClass::ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const Laye
 
 
 
-void ActIconClass::Set_State(int state, unsigned int end_time)
+void WarpButtonClass::Set_State(int state, unsigned int end_time)
 {
 	State = state;
 	unsigned int now = WW3D::Get_Sync_Time();
 	EndTime = end_time;
-	Unknown6C = 0.0f;
+	ScrollTime = 0.0f;
 	if (state == 1 || state == 4) {
 		Unknown70 = 0.0f;
 		if (end_time < 0x80000000 && end_time > now) {
@@ -66,17 +66,17 @@ void ActIconClass::Set_State(int state, unsigned int end_time)
 	} else if (state == 2 || state == 3) {
 		Flash = 1.0f;
 	}
-	if (Unknown68) {
+	if (UVController) {
 		if (State == 5) {
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, 0.46f));
 		} else if (State == 0) {
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, 0.0f));
+			UVController->Set_UV_Offset(Vector2(0.0f, 0.0f));
 		}
 	}
 }
 
 // 0x6762B0: the two colour calls in if / else (one shared return temporary, the call merged), not a ?: (D252)
-void ActIconClass::Unknown_AC()
+void WarpButtonClass::On_Frame_Update()
 {
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	if (Flash > 0.0f) {
@@ -95,32 +95,32 @@ void ActIconClass::Unknown_AC()
 			}
 		}
 	}
-	if (Unknown68 && Unknown74) {
+	if (UVController && IsScrolling) {
 		if (State == 1) {
-			Unknown6C += time;
-			float f = Unknown6C / Duration;
+			ScrollTime += time;
+			float f = ScrollTime / Duration;
 			if (1.0f < f) {
 				f = 1.0f;
 			}
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, f * 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, f * 0.46f));
 			return;
 		}
 		if (State == 4) {
-			Unknown6C += time;
-			float f = Unknown6C / Duration;
+			ScrollTime += time;
+			float f = ScrollTime / Duration;
 			if (1.0f < f) {
 				f = 1.0f;
 			}
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, (1.0f - f) * 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, (1.0f - f) * 0.46f));
 			Unknown_496110(Bar.Peek(), 1.0f, 0.0f, 0.0f);
 			return;
 		}
-		Unknown6C += time * Unknown70 * 8.0f;
-		Unknown_496110(Bar.Peek(), (float)((cos(Unknown6C) + 1.0) * 0.5), 0.0f, 0.0f);
+		ScrollTime += time * Unknown70 * 8.0f;
+		Unknown_496110(Bar.Peek(), (float)((cos(ScrollTime) + 1.0) * 0.5), 0.0f, 0.0f);
 	}
 }
 
-void Unknown_6766E0(const char *filename)
+void Load_Actions(const char *filename)	// NAME 3 agree qwen+sonnet; was Unknown_6766E0
 {
 	INIClass ini;
 	ini.Load(filename);
@@ -144,7 +144,7 @@ void Unknown_6766E0(const char *filename)
 	Actions.Resize(count);
 }
 
-void Unknown_676A00()
+void Unload_Actions()	// NAME 3 agree qwen+sonnet; was Unknown_676A00
 {
 	for (int i = 0; i < Actions.Length(); i++) {
 		if (Actions[i]) {
@@ -154,7 +154,7 @@ void Unknown_676A00()
 }
 
 // 0x676A50 (no caller in the client)
-int Unknown_676A50()	// NAME 1: neutral (D10); it returns the entries' count
+int Get_Action_Count()	// NAME 3 agree qwen+sonnet; was Unknown_676A50: neutral (D10); it returns the entries' count
 {
 	return(Actions.Length());
 }

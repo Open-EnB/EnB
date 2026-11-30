@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 // 0x8B44C0
-__int64 Unknown_8B44C0(const char *text)	// NAME 1: neutral placeholder (D10)
+__int64 String_To_Int64(const char *text)	// NAME 3 agree qwen+sonnet; was Unknown_8B44C0: neutral placeholder (D10)
 {
 	return(_atoi64(text));
 }
@@ -17,8 +17,8 @@ char *Unknown_8B44E0(__int64 value, char *buffer)	// NAME 1: neutral placeholder
 	return(_i64toa(value, buffer, 10));
 }
 
-extern "C" unsigned long __stdcall htonl(unsigned long);
-extern "C" unsigned long __stdcall ntohl(unsigned long);
+#include <winsock.h>	// htonl, ntohl (wsock32's, by ordinal)
+
 
 union U64 {
 	unsigned __int64 val;

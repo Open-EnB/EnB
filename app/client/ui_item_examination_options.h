@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef UI_ITEM_EXAMINATION_OPTIONS_H  // NAME 3 [ui_item_examination_options.h]: header name assumed from the client's ui_item_examination_options.cpp
+#ifndef UI_ITEM_EXAMINATION_OPTIONS_H  // NAME 2 d24 [ui_item_examination_options.h]: header name assumed from the client's ui_item_examination_options.cpp
 #define UI_ITEM_EXAMINATION_OPTIONS_H
 
 #include "dynamic_window_vertical.h"
@@ -34,23 +34,23 @@ public:
 	virtual ~ItemOptionObject();												// +0x04 0x5362F0 (deleting 0x5362C0)
 
 protected:
-	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 3 [event]: the FAIL_IF's
+	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 2 builder [event]: the FAIL_IF's
 
-	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 [Option]: the FAIL_IF's '!Option'
+	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!Option'
 	GadgetCollectionInterface *Listener;													// +0x68 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 1 [Gadget]: what it holds
-	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 1 [Toggle]: what it holds
+	DynamicElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationOptionsClass : public VerticalDynamicWindow  // NAME 2 [UIItemExaminationOptionsClass]: class from file (D24), ui_item_examination_options.cpp
+class UIItemExaminationOptionsClass : public VerticalDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24), ui_item_examination_options.cpp
 {
 public:
-	UIItemExaminationOptionsClass(GadgetCollectionInterface *listener);			// 0x5352D0  // NAME 1 [listener]
+	UIItemExaminationOptionsClass(GadgetCollectionInterface *listener);			// 0x5352D0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
 	virtual ~UIItemExaminationOptionsClass();											// +0x04 0x5357E0
 
 	void Add_Option(ClientItemPropertyOptionClass *option);								// 0x535970  // NAME 1 [Add_Option, option]: appends to Options
-	void Rebuild();																			// 0x535A10  // NAME 1 [Rebuild]: empties the panel, adds the frame and one row per option
-	void Clear();																			// 0x535BF0  // NAME 1 [Clear]: removes the rows and drops the options
+	void Rebuild();																			// 0x535A10  // NAME 3 agree qwen+sonnet: empties the panel, adds the frame and one row per option
+	void Clear();																			// 0x535BF0  // NAME 3 agree qwen+sonnet: removes the rows and drops the options
 
 protected:
 	GadgetCollectionInterface *Listener;											// +0x64  // NAME 1 [Listener]: passed to each row

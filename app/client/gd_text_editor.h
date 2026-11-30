@@ -29,7 +29,7 @@ class FontSysCursor;
 class TextEditorGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	TextEditorGadget(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 [iface, model, font, maxlen, text]: what the windows pass; NAME 3 [slider]: the FAIL_IF's
+	TextEditorGadget(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 [iface, model, font, maxlen, text]: what the windows pass; NAME 2 builder [slider]: the FAIL_IF's
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)  // NAME 1 [event, x, y, mask]: the base's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -39,13 +39,13 @@ public:
 	virtual void Unknown_78();							// +0x78 0x6727E0 (the cursor out of it)
 	virtual void Set_Render_Obj(RenderObjClass *robj);	// +0x94 0x671CB0 (the lines made to fill the model)  // NAME 2: the base's
 
-	std::string Get_Text();								// 0x672870  // NAME 2: what it answers
+	std::string Get_Text();								// 0x672870  // NAME 3 agree qwen+sonnet: what it answers
 	void Set_Text(std::string &text);				// 0x6729B0 (the slider back to the top)  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Insert_Text(std::string &text);			// 0x6729F0  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Unknown_672A60();								// 0x672A60 (FAIL_IF '!Slider': the top line from the slider)
-	void Unknown_672AD0();								// 0x672AD0 (the slider's 0x66FD80)
+	void Update();								// 0x672AD0 (the slider's 0x66FD80)	// NAME 5 thunk probable; was Unknown_672AD0
 	void Update_Lines(bool split);						// 0x672B00 (split: the text cut into lines again, the slider set; the lines and the cursor drawn)  // NAME 2: what it does; NAME 1 [split]: neutral
-	bool Cursor_Up(bool update);						// 0x672DC0  // NAME 2: what it does; NAME 1 [update]: neutral
+	bool Cursor_Up(bool update);						// 0x672DC0  // NAME 3 agree qwen+sonnet [update 1 neutral]: what it does / neutral
 	bool Cursor_Down(bool update);						// 0x672E40  // NAME 2: what it does; NAME 1 [update]: neutral
 	bool Page_Up();										// 0x672F00  // NAME 2: what it does
 	void Page_Down();									// 0x672FF0  // NAME 2: what it does
@@ -57,24 +57,24 @@ public:
 	bool Unknown_6732A0();								// 0x6732A0 (the other held gadgets released, then held)
 	void Unknown_6732F0(float x, float y);				// 0x6732F0 (the cursor to a point)  // NAME 1 [x, y]: the base's
 	bool Unknown_6735A0(float x, float y);				// 0x6735A0 (the point on the current view's interface)  // NAME 1 [x, y]: the base's
-	void Set_Unknown60(bool on) { Unknown60 = on; }		// (ui_log.cpp's 0x5ABCC0: the inline's cost keeps its first string's assign out of line)  // NAME 1: neutral (D10)
+	void Set_First_Text(bool on) { Unknown60 = on; }		// (ui_log.cpp's 0x5ABCC0: the inline's cost keeps its first string's assign out of line)  // NAME 3 agree qwen+sonnet; was Set_Unknown60: neutral (D10)
 
 	bool Unknown60;										// +0x60 (true: a first text, cleared at the first focus)
 	StringEditClass *Edit;									// +0x64  // NAME 2: what it holds
 	std::string Font;									// +0x68 (the lines' string template)  // NAME 2: what it holds
-	std::vector<RefCountPtr<FontSys> > Lines;			// +0x78  // NAME 2: what it holds
+	std::vector<RefCountPtr<FontSys> > Lines;			// +0x78  // NAME 3 agree qwen+sonnet: what it holds
 	FontSplitStringClass *Split;						// +0x88  // NAME 2: what it holds
-	RefCountPtr<FontSysCursor> Cursor;				// +0x8C (fontsys_cursor.cpp's, 0x685680)  // NAME 2: what it is
-	int TopLine;										// +0x90  // NAME 2: what it holds
+	RefCountPtr<FontSysCursor> Cursor;				// +0x8C (fontsys_cursor.cpp's, 0x685680)  // NAME 3 agree qwen+sonnet: what it is
+	int TopLine;										// +0x90  // NAME 3 agree qwen+sonnet: what it holds
 	int LineCount;										// +0x94  // NAME 2: what it holds
-	int CursorLine;										// +0x98  // NAME 2: what it holds
-	int CursorColumn;									// +0x9C  // NAME 2: what it holds
-	int Width;											// +0xA0 (the model's width in screen units)  // NAME 2: what it holds
-	GadgetSlider *Slider;								// +0xA4  // NAME 3: the FAIL_IF's
+	int CursorLine;										// +0x98  // NAME 3 agree qwen+sonnet: what it holds
+	int CursorColumn;									// +0x9C  // NAME 3 agree qwen+sonnet: what it holds
+	int Width;											// +0xA0 (the model's width in screen units)  // NAME 3 agree qwen+sonnet: what it holds
+	GadgetSlider *Slider;								// +0xA4  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	bool Unknown_A8;									// +0xA8 (the key repeat before the focus)
-	bool Unknown_A9;									// +0xA9 (the slider is held: the next event only clears it)
-	float LineHeight;									// +0xAC (in screen units)  // NAME 2: what it holds
-	float Unknown_B0;									// +0xB0 (the first line's width)
+	bool SliderHeld;									// +0xA9 (the slider is held: the next event only clears it)	// NAME 3 agree qwen+sonnet; was Unknown_A9
+	float LineHeight;									// +0xAC (in screen units)  // NAME 3 agree qwen+sonnet: what it holds
+	float FirstLineWidth;									// +0xB0 (the first line's width)	// NAME 3 agree qwen+sonnet; was Unknown_B0
 	int Unknown_B4;										// +0xB4 (the constructor leaves it)
 	SpaceClientClass *Client;									// +0xB8 (0x6735A0: the current view; set by nothing in this file)  // NAME 2: its type
 };

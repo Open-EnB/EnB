@@ -20,20 +20,20 @@
 
 
 
-bool Unknown_4967F0(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0 (gadget.cpp declares it the same)  // NAME 1 [robj, arg, model]: neutral
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (gadget.cpp declares it the same)  // NAME 1 [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"
+
 
 MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
 	PIPSceneClass(client),
 	Client(client),
 	ViewportGadget(NULL),
 	Unknown40(false),
-	Unknown44(0)
+	SortLevel(0)
 {
 	Scene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
 	if (arg) {
-		Unknown48 = Create_NEW(new StarmapPipSupportClass);
-		Unknown4C = Create_NEW(new StarmapPipSupportClass);
+		Unknown48 = Create_NEW(new StarmapPIPLineClass);
+		Unknown4C = Create_NEW(new StarmapPIPLineClass);
 	}
 }
 
@@ -120,15 +120,15 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 	ViewportGadget = (GadgetPipSceneClass *)Unknown_18();
 	FAIL_IF(!ViewportGadget) return(false);
 	Unknown_14();
-	Unknown44 = vp->Get_Sort_Level() - 1;
-	if (!Unknown_10(vp)) {
+	SortLevel = vp->Get_Sort_Level() - 1;
+	if (!Update_Viewport(vp)) {
 		return(false);
 	}
 	iface_ptr->Unknown64.Unknown_6870E0(ViewportGadget, arg, iface_ptr->View, true, true);
 	ViewportGadget->Enable(false);
 	Interface = iface;
 	if (Unknown48) {
-		Unknown_4967F0(Unknown48.Peek(), -1, vp->Get_Container());
+		Adjust_Sort_Level(Unknown48.Peek(), -1, vp->Get_Container());
 		Unknown4C->Set_Sort_Level(Unknown48->Get_Sort_Level());
 	}
 	return(true);
@@ -171,7 +171,7 @@ bool MapPIPClass::Unknown_08()
 	}
 	Unknown_0C(false);
 	if (ViewportGadget) {
-		Interface->Unknown64.Unknown_687150(ViewportGadget);
+		Interface->Unknown64.Remove_Gadget(ViewportGadget);
 		GadgetClass::Destroy(ViewportGadget);
 		ViewportGadget = NULL;
 	}
@@ -207,7 +207,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 	}
 	if (Unknown40 != on) {
 		if (on) {
-			if (!Unknown_7BB080(Interface->Get_View(), 100, Unknown44)) {
+			if (!Add_To_View(Interface->Get_View(), 100, SortLevel)) {
 				return(false);
 			}
 			if (Unknown48) {
@@ -232,7 +232,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 	return(false);
 }
 
-bool MapPIPClass::Unknown_10(const RefCountPtr<RenderObjClass> &vp)
+bool MapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
 {
 	if (!Unknown_7BACD0(Unknown_497300(vp->Get_Container()), true)) {
 		return(false);
@@ -250,7 +250,7 @@ void MapPIPClass::Unknown_14()
 {
 }
 
-bool MapPIPClass::Unknown_693020()
+bool MapPIPClass::Is_Visible()
 {
 	return(ViewportGadget->PointerInside);
 }
@@ -264,6 +264,6 @@ bool MapPIPClass::Unknown_693040()
 **	Reconstruction notes.
 **
 **	Placed by the client's __FILE__ 0xB909E0 (the FAIL_IFs of 0x692B30, 0x692D40, 0x692E00). The object runs 0x6927C0-0x693060+:
-**	the object before it ends before 0x6927C0 (the triage's lead is loadingview, unchecked) and RefCountPtr<StarmapPipSupportClass>'s Create_NEW (0x693060) closes it.
+**	the object before it ends before 0x6927C0 (the triage's lead is loadingview, unchecked) and RefCountPtr<StarmapPIPLineClass>'s Create_NEW (0x693060) closes it.
 **	0x692E00's off branch tests +0x48 and removes +0x4C, then tests +0x4C and removes +0x48: the client's, kept.
 */

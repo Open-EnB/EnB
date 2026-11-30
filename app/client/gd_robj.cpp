@@ -7,11 +7,11 @@
 #include "..\shared\g_assert.h"
 
 // ro_funcs.cpp (app\shared, cdecl), as far as this file calls it
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110: a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h
-bool Unknown_496240(RenderObjClass *robj, float opacity);	// 0x496240 (over the sub-objects)  // NAME 1 [robj, opacity]: as ro_funcs.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, class TextureClass *tex, int index);	// 0x495FD0 (into the material's table at index)  // NAME 1 [robj, tex, index]: ro_funcs.cpp's
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int index);	// 0x4960C0 (out of the material's table at index)  // NAME 1 [robj, index]: neutral
-bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &layer);	// 0x496960 (FAIL_IFs on the layer's scene and camera: a pick)  // NAME 1 [robj, x, y, layer]: neutral
+#include "..\shared\ro_funcs.h"
+
+
+
+
 
 // NOT EXACT: scheduling (similarity 0.93): the client stores the table after the flags byte; 0x66BEC0, the same source, is exact
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
@@ -20,9 +20,9 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, const LayerClas
 	Unknown34(NULL),
 	Layer(layer)
 {
-	Unknown5C_00 = false;
-	Unknown5C_01 = false;
-	Unknown5C_02 = false;
+	Highlighted = false;
+	InScene = false;
+	Hidden = false;
 	Unknown5C_03 = true;
 	Set_Render_Obj(robj);
 }
@@ -32,9 +32,9 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int ma
 	RObj(NULL),
 	Unknown34(NULL)
 {
-	Unknown5C_00 = false;
-	Unknown5C_01 = false;
-	Unknown5C_02 = false;
+	Highlighted = false;
+	InScene = false;
+	Hidden = false;
 	Unknown5C_03 = true;
 	Set_Render_Obj(robj);
 }
@@ -53,9 +53,9 @@ void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 	if (robj == RObj) {
 		return;
 	}
-	bool highlighted = Unknown5C_00;
-	bool inscene = Unknown5C_01;
-	bool visible = Unknown5C_02;
+	bool highlighted = Highlighted;
+	bool inscene = InScene;
+	bool visible = Hidden;
 	if (RObj) {
 		if (highlighted) {
 			Unknown_66C360();
@@ -86,7 +86,7 @@ void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_98(FontSys *style)
+void RenderObjGadgetClass::Set_Font_Style(FontSys *style)
 {
 	if (style) {
 		style->Add_Ref();
@@ -111,45 +111,45 @@ void RenderObjGadgetClass::Unknown_66C260(const Vector3 &color)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_66C2A0(float opacity)
+void RenderObjGadgetClass::Set_Opacity(float opacity)
 {
 	Unknown_496240(RObj, opacity);
 }
 
 void RenderObjGadgetClass::Unknown_66C2D0()
 {
-	if (!(bool)Unknown2C_0A && !Unknown5C_00) {
-		Vector3 color = Unknown_9C();
+	if (!(bool)Unknown2C_0A && !Highlighted) {
+		Vector3 color = Unknown_9C();	// NAME 3 agree qwen+sonnet
 		Unknown_66C220(color.X, color.Y, color.Z);
 		if (Unknown34) {
-			Unknown34->Unknown_6CE910(true);
+			Unknown34->Set_Has_Focus(true);
 		}
-		Unknown5C_00 = true;
+		Highlighted = true;
 	}
 }
 
 void RenderObjGadgetClass::Unknown_66C360()
 {
-	if (!(bool)Unknown2C_0A && Unknown5C_00) {
-		Vector3 color = Unknown_A0();
+	if (!(bool)Unknown2C_0A && Highlighted) {
+		Vector3 color = Unknown_A0();	// NAME 3 agree qwen+sonnet
 		Unknown_66C220(color.X, color.Y, color.Z);
 		if (Unknown34) {
-			Unknown34->Unknown_6CE910(false);
+			Unknown34->Set_Has_Focus(false);
 		}
-		Unknown5C_00 = false;
+		Highlighted = false;
 	}
 }
 
-void RenderObjGadgetClass::Unknown_8C(bool on)
+void RenderObjGadgetClass::Unknown_8C(bool hidden)
 {
-	if (Unknown5C_02 != on) {
+	if (Hidden != hidden) {
 		if (RObj) {
-			RObj->Set_Hidden(on);
+			RObj->Set_Hidden(hidden);
 		}
 		if (Unknown34) {
-			Unknown34->Set_Hidden(on);
+			Unknown34->Set_Hidden(hidden);
 		}
-		Unknown5C_02 = on;
+		Hidden = hidden;
 	}
 }
 
@@ -186,7 +186,7 @@ RenderObjClass *RenderObjGadgetClass::Unknown_24(Vector3 *position, float *frame
 
 void RenderObjGadgetClass::Unknown_28(LayerClass *layer)
 {
-	bool inscene = Unknown5C_01;
+	bool inscene = InScene;
 	if (inscene) {
 		Unknown_78();
 	}
@@ -199,16 +199,16 @@ void RenderObjGadgetClass::Unknown_28(LayerClass *layer)
 void RenderObjGadgetClass::Unknown_74()
 {
 	if (RObj) {
-		Unknown5C_01 = true;
+		InScene = true;
 		RObj->Add(Layer.Peek_Scene());
 	}
 }
 
 void RenderObjGadgetClass::Unknown_78()
 {
-	Unknown_6607D0();
+	Stop_Flashing();
 	if (RObj) {
-		Unknown5C_01 = false;
+		InScene = false;
 		RObj->Remove();
 	}
 }

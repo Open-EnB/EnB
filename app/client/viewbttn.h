@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef VIEWBTTN_H  // NAME 3 [viewbttn.h]: header name assumed from the client's viewbttn.cpp
+#ifndef VIEWBTTN_H  // NAME 2 d24 [viewbttn.h]: header name assumed from the client's viewbttn.cpp
 #define VIEWBTTN_H
 
 #include "gadget.h"
@@ -27,20 +27,20 @@ class MainViewClass;
 class UnknownAFE0B8Class	// NAME 1: neutral (D10)
 {
 public:
-	UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), Unknown0C(0.03125f), Unknown10(0.03125f) {}
+	UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) {}
 	virtual bool Unknown_00(unsigned time, float x, float y);	// +0x00 0x6B5ED0 (G_ASSERTs 'x >= 0.0f && x <= 1.0f' l.389, 'y >= ...' l.390: the cell of x / +0x0C, y / +0x10)  // NAME 1 [time, x, y]: what the gadget passes (the client's +0x10BC)
 	virtual void Unknown_04();							// +0x04 0x6B5FB0 (no cell)
 
 	int Unknown04;										// +0x04 (the cell's column, -1 none)
 	int Unknown08;										// +0x08 (the cell's row, -1 none)
-	float Unknown0C;									// +0x0C (1/32: a cell's width)
-	float Unknown10;									// +0x10 (1/32: a cell's height)
+	float CellWidth;									// +0x0C (1/32: a cell's width)	// NAME 3 agree qwen+sonnet; was Unknown0C
+	float CellHeight;									// +0x10 (1/32: a cell's height)	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
-class ViewButtonClass : public RectangleGadgetClass	// NAME 3: class-from-file (D24) for viewbttn.cpp
+class ViewButtonClass : public RectangleGadgetClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for viewbttn.cpp
 {
 public:
-	ViewButtonClass(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 1 [x, y, width, height, view]: what the cockpit passes (0, 0, 640, 480)
+	ViewButtonClass(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral, width 1 neutral, height 1 neutral, view 1 neutral]: what the cockpit passes (0, 0, 640, 480)
 	virtual ~ViewButtonClass();							// +0x00 0x6B5800 (the option saved; 0x6B57D0)
 	virtual GadgetClass *Unknown_18() { return(this); }	// +0x18 0x6B57B0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B58A0 (FAIL_IF '!targeting' l.237)  // NAME 1 [event, x, y, mask]: GadgetClass's
@@ -50,9 +50,9 @@ public:
 
 	int Unknown40;										// +0x40 (the constructor leaves it)
 	MainViewClass *View;								// +0x44 (its client +0x4C, radar +0x80, cockpit +0x1D0)  // NAME 2: what it holds
-	bool ThrottleRightMouse;							// +0x48  // NAME 3: the option 'Cpit_ThrottleRightMouse' it holds
-	bool Unknown49;										// +0x49 (moving forward; the cockpit's 0x584A60 reads it)
-	bool Unknown4A;										// +0x4A (turning)
+	bool ThrottleRightMouse;							// +0x48  // NAME 3 agree qwen+sonnet: the option 'Cpit_ThrottleRightMouse' it holds
+	bool IsMovingForward;										// +0x49 (moving forward; the cockpit's 0x584A60 reads it)	// NAME 3 agree qwen+sonnet; was Unknown49
+	bool IsTurning;										// +0x4A (turning)	// NAME 3 agree qwen+sonnet; was Unknown4A
 	UnknownAFE0B8Class *Unknown4C;						// +0x4C
 	int Unknown50;										// +0x50
 	int Unknown54;										// +0x54

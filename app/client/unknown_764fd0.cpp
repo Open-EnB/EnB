@@ -12,7 +12,7 @@ Unknown764FD0Class::Unknown764FD0Class()
 }
 
 // @0x765010
-void Unknown764FD0Class::Unknown_765010()
+void Unknown764FD0Class::Load_From_Options()
 {
 	Unknown00[0] = OptionManagerClass::Instance->Get_Vector3("Color_Context");
 	Unknown00[1] = OptionManagerClass::Instance->Get_Vector3("Color_OOC");
@@ -182,7 +182,7 @@ Vector3 Unknown764FD0Class::Unknown_765DF0(int index)
 }
 
 // @0x765E40
-void Unknown764FD0Class::Unknown_765E40(int index, const Vector3 &color)
+void Unknown764FD0Class::Set_Color(int index, const Vector3 &color)
 {
 	if (index < 24 && index >= 0) {
 		float red = WWMath::Clamp(color.X);

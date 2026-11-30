@@ -12,14 +12,14 @@
 #pragma once
 #endif
 
-#ifndef GROUP_COMMON_H  // NAME 3 [group_common.h]: the header of group_common.cpp
+#ifndef GROUP_COMMON_H  // NAME 2 d24 [group_common.h]: the header of group_common.cpp
 #define GROUP_COMMON_H
 
 enum GroupAccessType  // NAME 2 [GroupAccessType]: what its names describe
 {
-	GROUP_ACCESS_GROUP = 0,			// 'group'  // NAME 2: its string
-	GROUP_ACCESS_RESTRICTED = 1,	// 'restricted'  // NAME 2: its string
-	GROUP_ACCESS_PUBLIC = 2			// 'public'  // NAME 2: its string
+	GROUP_ACCESS_GROUP = 0,			// 'group'  // NAME 3 agree qwen+sonnet: its string
+	GROUP_ACCESS_RESTRICTED = 1,	// 'restricted'  // NAME 3 agree qwen+sonnet: its string
+	GROUP_ACCESS_PUBLIC = 2			// 'public'  // NAME 3 agree qwen+sonnet: its string
 };
 
 char *Value_To_String(char *buf, int size, GroupAccessType value);	// 0x83D6A0 (G_ASSERT '0' l.18)  // NAME 2: as strconv_lib's

@@ -12,7 +12,7 @@
 // 0x75A280
 SpaceClientOptionsClass::SpaceClientOptionsClass() :
 	Unknown04(false), Unknown05(false), Unknown06(true), PolyBudget(0), StarBudget(0), LandPolyBudget(0), LandLOD(0),
-	TextureReduction(0), GlobalZ(0), Unknown20(false), Unknown24(2.0f), Unknown28(true), CameraMode(1),
+	TextureReduction(0), GlobalZ(0), Unknown20(false), Unknown24(2.0f), Unknown28(true), CurrentCameraMode(1),
 	CameraModeCount(0), LastCameraMode(1)
 {
 	RegistryClass registry("Software\\Westwood Studios\\Earth and Beyond\\Render");
@@ -53,7 +53,7 @@ unsigned SpaceClientOptionsClass::Set_Camera_Mode(unsigned cameramode)
 		G_ASSERT(cameramode >=0 && cameramode < CameraModeCount);
 		cameramode = 0;
 	}
-	CameraMode = cameramode;
+	CurrentCameraMode = cameramode;
 	if (cameramode != 0) {
 		LastCameraMode = cameramode;
 	} return(cameramode);
@@ -62,7 +62,7 @@ unsigned SpaceClientOptionsClass::Set_Camera_Mode(unsigned cameramode)
 // 0x75A570
 void SpaceClientOptionsClass::Unknown_75A570()
 {
-	unsigned mode = CameraMode + 1;
+	unsigned mode = CurrentCameraMode + 1;
 	if (mode >= CameraModeCount) {
 		mode = 1;
 	}
@@ -72,10 +72,10 @@ void SpaceClientOptionsClass::Unknown_75A570()
 // 0x75A5A0
 void SpaceClientOptionsClass::Unknown_75A5A0()
 {
-	if (CameraMode <= 1) {
+	if (CurrentCameraMode <= 1) {
 		Set_Camera_Mode(CameraModeCount - 1);
 	} else {
-		Set_Camera_Mode(CameraMode - 1);
+		Set_Camera_Mode(CurrentCameraMode - 1);
 	}
 }
 

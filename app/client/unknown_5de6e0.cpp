@@ -5,7 +5,7 @@
 #include "unknown_5de6e0.h"
 
 // 0x5DE6E0
-Unknown5DE6E0Class::Unknown5DE6E0Class(const char *name, SceneClass *scene) :
+MeshAnimationClass::MeshAnimationClass(const char *name, SceneClass *scene) :
 	Mesh(new UIMeshClass(name, 1)),
 	Scene(scene)
 {
@@ -14,34 +14,34 @@ Unknown5DE6E0Class::Unknown5DE6E0Class(const char *name, SceneClass *scene) :
 }
 
 // 0x5DE7B0
-Unknown5DE6E0Class::~Unknown5DE6E0Class()
+MeshAnimationClass::~MeshAnimationClass()
 {
 	delete Mesh;
 	delete [] AnimName;
 }
 
 // 0x5DE7F0
-void Unknown5DE6E0Class::Unknown_5DE7F0()
+void MeshAnimationClass::Start()
 {
 	Mesh->Unknown_5B9290((SimpleSceneClass *)Scene);
 	Mesh->Unknown_5B8EE0(0, 0, AnimName, false, false, false, 0, -1);
 }
 
 // 0x5DE830
-void Unknown5DE6E0Class::Unknown_5DE830()
+void MeshAnimationClass::Stop()
 {
 	Mesh->Unknown_5B95E0(0, 0);
 	Mesh->Unknown_5B92B0();
 }
 
 // 0x5DE860
-void Unknown5DE6E0Class::Unknown_5DE860()
+void MeshAnimationClass::Update()
 {
-	Mesh->Unknown_5B9410();
+	Mesh->Process();
 }
 
 // 0x5DE880
-bool Unknown5DE6E0Class::Unknown_5DE880()
+bool MeshAnimationClass::Unknown_5DE880()
 {
 	return(Mesh->Unknown_5BA2A0(0));
 }

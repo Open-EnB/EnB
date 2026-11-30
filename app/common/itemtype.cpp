@@ -28,7 +28,7 @@ static const char *_ItemTypeNames[] = {	// 0xBAE800  // NAME 1: what it holds
 	"Equipable", "Activatable", "Base", "Beam", "Missile", "Projectile", "Counter", "Override", "All", NULL,
 };
 
-const char *Unknown_BAE854[] = {	// 0xBAE854 (ui_trade.cpp)
+const char *Trade_Category_Names[] = {	// 0xBAE854 (ui_trade.cpp)
 	"Devices", "Weapon", "Shields", "Sensors", "Ejection", "Turrets", "Engines", "Reactors", "Controller", "Robots", "Ammo",
 	"Equipable", "Activatable", "Goods", "Beam", "Missile", "Projectile", "Counter", "Override", "All", NULL,
 };
@@ -195,7 +195,7 @@ char *Value_To_String(char *buf, int size, ItemTypeEnum item_type)
 
 
 // 0x8431F0
-std::string Item_Type_Name(ItemTypeEnum item_type)
+std::string Get_Item_Type_Display_Name(ItemTypeEnum item_type)
 {
 	FAIL_IF(item_type <= ITEMTYPE_NONE) return(std::string("UnknownItemType"));
 	FAIL_IF(item_type >= NUM_ITEMTYPE) return(std::string("UnknownItemType"));
@@ -215,7 +215,7 @@ int Unknown_8433C0(const char *buf)
 }
 
 // 0x843440
-const char *Unknown_843440(int mount_type)
+const char *Get_Mount_Type_Name(int mount_type)
 {
 	const char *name;
 	for (int i = 0; (name = _ItemTypeMasks[i].Name) != NULL; i++) {
@@ -341,7 +341,7 @@ char *Value_To_String(char *buf, int size, ItemSortEnum a)
 **	<string> initialiser 0x8436A0; lego_identifier.cpp opens at 0x8436D0 (its EmptyName's initialiser; the
 **	initialiser list 0xB6CFA0.. holds 0x8430E0, 0x8436A0, 0x8436D0 with no separator, so the list does not
 **	split these objects). Its data, in definition order: the mask table 0xBAE7B0, the item type names
-**	0xBAE800, the trade window's category names 0xBAE854 (Unknown_BAE854, ui_trade.cpp), the basic type
+**	0xBAE800, the trade window's category names 0xBAE854 (Trade_Category_Names, ui_trade.cpp), the basic type
 **	names 0xBAE8A8, the display names 0xBAE8CC, the sort names 0xBAE920, then the texts and the __FILE__
 **	string 0xBAEB90. The asserts pin lines 159, 200/201, 280, 286/287, 324 and 331/332. The client's own
 **	slips are kept: the sort order's Value_To_String copies the basic type's name and refuses 'name

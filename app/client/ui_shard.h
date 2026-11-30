@@ -24,39 +24,39 @@ public:
 	ShardInterface(UIViewClass *view, LayerClass *layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~ShardInterface();			// 0x616090 (0x616060 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x616220 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 
 	void Unknown_616A10();							// 0x616A10 (the frame: the narrator, the task's answer)
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
-	void Unknown_617190();							// 0x617190 (the up / down arrows on or off)
-	void Unknown_617270();							// 0x617270 (one row up; inlined in slot +0x68)
-	void Unknown_6172A0();							// 0x6172A0 (one row down; inlined in slot +0x68)
-	void Unknown_617310();							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)
-	void Unknown_617540();							// 0x617540 (the buttons off, their texts dimmed)
-	void Unknown_617660(bool named);				// 0x617660 (the name button's texture: green once named)  // NAME 1 [named]: what it selects
+	void Update_Arrows();							// 0x617190 (the up / down arrows on or off)	// NAME 5 thunk probable; was Unknown_617190
+	void Scroll_Up();							// 0x617270 (one row up; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_617270
+	void Scroll_Down();							// 0x6172A0 (one row down; inlined in slot +0x68)	// NAME 3 agree qwen+sonnet; was Unknown_6172A0
+	void Enable_Buttons();							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)	// NAME 5 thunk probable; was Unknown_617310
+	void Disable_Buttons();							// 0x617540 (the buttons off, their texts dimmed)	// NAME 5 thunk probable; was Unknown_617540
+	void Unknown_617660(bool named);				// 0x617660 (the name button's texture: green once named)  // NAME 3 agree qwen+sonnet [named]: what it selects
 	void Unknown_6176F0();							// 0x6176F0 (SortedGalaxies from the task's list, by +0x54)
-	void Unknown_6179D0(int row);					// 0x6179D0 (a row picked; inlined in slot +0x68)  // NAME 1 [row]: neutral
+	void Unknown_6179D0(int row);					// 0x6179D0 (a row picked; inlined in slot +0x68)  // NAME 3 agree qwen+sonnet [row]: neutral
 	int Unknown_617A10();							// 0x617A10 (the picked galaxy's ID; the FAIL_IF)
 	void Unknown_617AA0();							// 0x617AA0 (the tutorial skip toggled; inlined in slot +0x68)
 
-	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)  // NAME 1: as ui_class.h's
-	LoginTaskClass *LoginTask;						// +0x88 (the view's +0x14's slot +0x08)  // NAME 1: as ui_class.h's
-	int Unknown8C;									// +0x8C (the first row shown)
-	int ShardSelection;								// +0x90 (-1: none)  // NAME 3: the FAIL_IF's
-	int Unknown94;									// +0x94 (how it leaves: 9 next, 10 back)
-	UnknownTextGadgetClass *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 1: as ui_login.cpp's
-	bool Unknown9C;									// +0x9C (a name is set)
-	bool Unknown9D;									// +0x9D (skip the beginner tutorial: the creation's last argument)
+	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)  // NAME 3 agree qwen+sonnet: as ui_class.h's
+	LoginTaskClass *LoginTask;						// +0x88 (the view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: as ui_class.h's
+	int FirstRow;									// +0x8C (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown8C
+	int ShardSelection;								// +0x90 (-1: none)  // NAME 2 builder: the FAIL_IF's
+	int ExitMode;									// +0x94 (how it leaves: 9 next, 10 back)	// NAME 3 agree qwen+sonnet; was Unknown94
+	UnknownTextGadgetClass *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
+	bool NameSet;									// +0x9C (a name is set)	// NAME 3 agree qwen+sonnet; was Unknown9C
+	bool SkipTutorial;									// +0x9D (skip the beginner tutorial: the creation's last argument)	// NAME 3 agree qwen+sonnet; was Unknown9D
 	bool Unknown9E;									// +0x9E (tutorial.dat read)
-	GadgetClass *Buttons[10];						// +0xA0 ('button_shard00' .. 'exit', ids 1-10)  // NAME 1: as ui_class.h's
-	GadgetClass *Arrows[2];							// +0xC8 ('button_up', 'button_down', ids 13, 14)  // NAME 1: neutral (D10)
+	GadgetClass *Buttons[10];						// +0xA0 ('button_shard00' .. 'exit', ids 1-10)  // NAME 3 agree qwen+sonnet: as ui_class.h's
+	GadgetClass *Arrows[2];							// +0xC8 ('button_up', 'button_down', ids 13, 14)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	bool UnknownD0;									// +0xD0
-	bool UnknownD1;									// +0xD1 (the quit box is up)
-	bool UnknownD2;									// +0xD2 (the narrator's first animation runs)
-	bool UnknownD3;									// +0xD3 (the narrator's last animation runs)
+	bool QuitBoxUp;									// +0xD1 (the quit box is up)	// NAME 3 agree qwen+sonnet; was UnknownD1
+	bool NarratorIntroRunning;									// +0xD2 (the narrator's first animation runs)	// NAME 3 agree qwen+sonnet; was UnknownD2
+	bool NarratorOutroRunning;									// +0xD3 (the narrator's last animation runs)	// NAME 3 agree qwen+sonnet; was UnknownD3
 	bool UnknownD4;									// +0xD4
 	bool UnknownD5;									// +0xD5
-	std::vector<LoginGalaxyClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 3: the FAIL_IF's
+	std::vector<LoginGalaxyClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 2 builder: the FAIL_IF's
 	bool UnknownE8;									// +0xE8 (the creation sent: waiting for the answer)
 };
 

@@ -9,23 +9,23 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "ui_skills.h"
 class GadgetSlider;			// gd_slider.h's sliders (+0xD4, +0xD8)
-class RenderObjClass; class Unknown546A80Class;	// ui_attrb.h's (+0xC0)
+class RenderObjClass; class AttributesPanelClass;	// ui_attrb.h's (+0xC0)
 class AttributeSkillsGadget;	// gd_attrb_skills.cpp's gadget (UnknownC4's elements; ui_attrb_skills.cpp declares it as far as it calls it)
 
 // The attributes tab (0x124 bytes, tables 0xAEF4FC / 0xAEF4F0 / 0xAEF4E4; 0x5738B0 makes it, the first of the character
 // info window's tabs): the strings of 'fa_att.ini', two sliders, two panels and a layer
-class AttributeSkillsInterface : public UISkillsClass  // NAME 5: thunk order A, binary.md 5.11
+class AttributeSkillsInterface : public SkillsInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	AttributeSkillsInterface(SpaceClientClass *client);				// 0x549640 (0x124 bytes; deleting 0x549800)  // NAME 1 [client]: as BioInterface's
+	AttributeSkillsInterface(SpaceClientClass *client);				// 0x549640 (0x124 bytes; deleting 0x549800)  // NAME 3 agree qwen+sonnet [client]: as BioInterface's
 	virtual ~AttributeSkillsInterface();						// 0x549830 ('fa_att.ini' unloaded)
 	virtual void Unknown_54();							// 0x549AA0 (FAIL_IF '!InterfaceMesh' l.121, G_ASSERT 'robj' l.147 / 155)
-	virtual void Activate();							// 0x54A200  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x54A3C0 (deactivated: the two panels' +0x5C, then the base's)
+	virtual void Activate();							// 0x54A200	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x54A3C0 (deactivated: the two panels' +0x5C, then the base's)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x54A400
-	virtual bool Process_Input(int key);					// 0x54A480  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x54A480  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x54A5B0 (the layer onto the view's scene and camera, the panels', the base's)  // NAME 1 [view, arg]: InterfaceClass's
-	void Unknown_54A640(bool arg);						// 0x54A640  // NAME 1 [arg]: neutral
+	void Update_Skill_Points(bool arg);						// 0x54A640  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_54A640: neutral
 	void Unknown_54A860(int skill);						// 0x54A860 (no caller: +0xEC set, 0x54B400, 0x54A900)  // NAME 1 [skill]: neutral
 	void Unknown_54A900();								// 0x54A900 (FAIL_IF '!gadget' l.358: the shown gadgets laid out, the slider's range)
 	void Unknown_54AB20();								// 0x54AB20 (FAIL_IF '!gadget' l.402: the shown gadgets' +0xA4(false))
@@ -40,20 +40,20 @@ public:
 	void Unknown_54B400();								// 0x54B400 (no caller out of line: the avatar's class index and the selected skill to the panel +0xFC; inlined by 0x54A480 / 0x54A640 / 0x54A860)
 	void Unknown_54B370();								// 0x54B370 (FAIL_IF '!gadget' l.577: the gadgets from the last, +0xF0 of them, +0xF8 counting the set ones; inlined by 0x54A200 / 0x54B140)
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xBC (the mesh, Init's 'TSI12B': its fonts and its interface list entry)  // NAME 3: Init's FAIL_IF '!InterfaceMesh' (l.121)
-	RefCountPtr<Unknown546A80Class> UnknownC0;			// +0xC0 (ui_attrb.h's: the constructor news one; ui_starbase.cpp 0x638390 calls its 0x5473B0)
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xBC (the mesh, Init's 'TSI12B': its fonts and its interface list entry)  // NAME 2 builder: Init's FAIL_IF '!InterfaceMesh' (l.121)
+	RefCountPtr<AttributesPanelClass> UnknownC0;			// +0xC0 (ui_attrb.h's: the constructor news one; ui_starbase.cpp 0x638390 calls its 0x5473B0)
 	std::vector<AttributeSkillsGadget *> UnknownC4;		// +0xC4 (its allocator byte, then +0xC8 first / +0xCC last / +0xD0 end)
 	GadgetSlider *UnknownD4;							// +0xD4
 	GadgetSlider *UnknownD8;							// +0xD8
-	GadgetClass *UnknownDC;								// +0xDC
-	GadgetClass *UnknownE0;								// +0xE0
+	GadgetClass *MaximizeButton;								// +0xDC	// NAME 3 agree qwen+sonnet; was UnknownDC
+	GadgetClass *MinimizeButton;								// +0xE0	// NAME 3 agree qwen+sonnet; was UnknownE0
 	bool UnknownE4;										// +0xE4
 	int UnknownE8;										// +0xE8 (a slider's value, as an int: 0x54A400)
-	int UnknownEC;										// +0xEC (-1)
+	int SelectedSkill;										// +0xEC (-1)	// NAME 3 agree qwen+sonnet; was UnknownEC
 	int UnknownF0;										// +0xF0
-	int UnknownF4;										// +0xF4
+	int SkillPoints;										// +0xF4	// NAME 3 agree qwen+sonnet; was UnknownF4
 	int UnknownF8;										// +0xF8
 	RefCountPtr<InterfaceClass> UnknownFC;				// +0xFC
-	LayerClass Layer;									// +0x100 (0x54A5B0 sets its scene and camera)  // NAME 2: what it is
+	LayerClass Layer;									// +0x100 (0x54A5B0 sets its scene and camera)  // NAME 3 agree qwen+sonnet: what it is
 };
 #endif // UI_ATTRB_SKILLS_H

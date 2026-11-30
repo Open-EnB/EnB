@@ -29,8 +29,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x894C10
 	virtual int Print(char *buffer, int len);	// +0x10 0x894C30
 
-	int ShipID;	// +0x0C  // NAME 3: the client's Print text 'ShipID='
-	int HullUpgradeLevel;	// +0x10  // NAME 3: the client's Print text 'HullUpgradeLevel='
+	int ShipID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ShipID='
+	int HullUpgradeLevel;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'HullUpgradeLevel='
 };
 
 #endif

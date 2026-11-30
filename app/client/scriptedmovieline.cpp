@@ -7,7 +7,7 @@ ScriptedMovieLineClass::ScriptedMovieLineClass()
 {
 	Frame = 0;
 	Text = NULL;
-	Unknown08 = NULL;
+	Cursor = NULL;
 }
 
 // 0x7FFC70
@@ -17,29 +17,29 @@ ScriptedMovieLineClass::~ScriptedMovieLineClass()
 		delete [] Text;
 		Text = NULL;
 	}
-	Unknown08 = NULL;
+	Cursor = NULL;
 }
 
 // 0x7FFCB0
-void ScriptedMovieLineClass::Unknown_7FFCB0(const char *text)
+void ScriptedMovieLineClass::Set_Text(const char *text)
 {
 	Text = new char[strlen(text) + 1];
 	strcpy(Text, text);
 	strupr(Text);
-	Unknown08 = Text;
+	Cursor = Text;
 }
 
 // 0x7FFD30: the line starts with name (any case): the cursor past it and its comma
 bool ScriptedMovieLineClass::Unknown_7FFD30(const char *name)
 {
 	int len = strlen(name);
-	if (strnicmp(Unknown08, name, len) == 0) {
-		Unknown08 += len;
-		while (*Unknown08 != 0 && *Unknown08 != ',') {
-			Unknown08++;
+	if (strnicmp(Cursor, name, len) == 0) {
+		Cursor += len;
+		while (*Cursor != 0 && *Cursor != ',') {
+			Cursor++;
 		}
-		if (*Unknown08 == ',') {
-			Unknown08++;
+		if (*Cursor == ',') {
+			Cursor++;
 		}
 		return(true);
 	}
@@ -49,26 +49,26 @@ bool ScriptedMovieLineClass::Unknown_7FFD30(const char *name)
 // 0x7FFDC0: the next parameter (up to a comma; leading blanks skipped, a quoted one unquoted, trailing blanks cut)
 char *ScriptedMovieLineClass::Unknown_7FFDC0()
 {
-	if (Unknown08 == NULL || *Unknown08 == 0) {
+	if (Cursor == NULL || *Cursor == 0) {
 		return(NULL);
 	}
-	char *param = Unknown08;
+	char *param = Cursor;
 	while (*param != 0 && *param <= ' ') {
 		param++;
 	}
 	if (*param == '"') {
 		param++;
-		Unknown08 = param;
-		while (*Unknown08 != 0 && *Unknown08 != '"') {
-			Unknown08++;
+		Cursor = param;
+		while (*Cursor != 0 && *Cursor != '"') {
+			Cursor++;
 		}
 	}
-	while (*Unknown08 != 0 && *Unknown08 != ',') {
-		Unknown08++;
+	while (*Cursor != 0 && *Cursor != ',') {
+		Cursor++;
 	}
-	if (*Unknown08 != 0) {
-		*Unknown08 = 0;
-		Unknown08++;
+	if (*Cursor != 0) {
+		*Cursor = 0;
+		Cursor++;
 	}
 	unsigned int len = strlen(param);
 	while (len != 0 && param[len - 1] <= ' ') {

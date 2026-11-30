@@ -15,13 +15,13 @@
 #include <ctype.h>
 #include "..\shared\auth_product.h"
 #include "..\shared\unknown_4a1590.h"
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 
-static float Unknown_B04AF0 = 0.4f;				// NAME 1: neutral (D10): dock.ini's Speed default
-static float Unknown_B04AF4 = 1000.0f;			// NAME 1: neutral (D10): EnterLead / ExitLead default
-static float Unknown_B04AF8 = 90.0f;			// NAME 1: neutral (D10): Angle default (degrees)
-static float Unknown_B04AFC = 1.5f;				// NAME 1: neutral (D10): Radius default
-static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->Unknown18 = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
+static float Default_Speed = 0.4f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AF0: neutral (D10): dock.ini's Speed default
+static float Default_Lead = 1000.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF4: neutral (D10): EnterLead / ExitLead default
+static float Default_Angle = 90.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF8: neutral (D10): Angle default (degrees)
+static float Default_Radius = 1.5f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AFC: neutral (D10): Radius default
+static inline void Unknown_Dock_Set14(WarpCameraModuleClass *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(WarpCameraModuleClass *m, int id) { m->TargetID = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
 // The 3x3 part of tm applied to v (0x792750's form: inline, rows built right to left, no translation)
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v)	// NAME 1: neutral (D10)
 {
@@ -34,9 +34,9 @@ DockCameraControllerClass::DockCameraControllerClass(SpaceClientClass *client) :
 	Unknown0C(NULL),
 	Unknown10(0),
 	Unknown14(false),
-	Unknown18(0)
+	Duration(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7924E0
@@ -52,7 +52,7 @@ DockCameraControllerClass::~DockCameraControllerClass()
 void DockCameraControllerClass::Start()
 {
 	Unknown_792750();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 }
 
 // @0x792590
@@ -61,8 +61,8 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 	ClientObjectClass *ship = Client->Get_Avatar();
 	bool done = true;
 	if (Unknown14) {
-		Unknown0C->Unknown_08(pos, rot);
-		done = (float)(Client->Unknown10BC - Unknown10) > Unknown18;
+		Unknown0C->Update_Camera(pos, rot);
+		done = (float)(Client->CurrentTime - Unknown10) > Duration;
 	}
 	if (done) {
 		if (Get_Flag(0)) {
@@ -87,7 +87,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 // @0x7926B0
 void DockCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 
 
@@ -122,7 +122,7 @@ void DockCameraControllerClass::Stop()
 // NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void DockCameraControllerClass::Unknown_792750()
 {
-	int id = Client->Unknown13AC;
+	int id = Client->DockTargetID;
 	ClientObjectClass *target = Client->Find_Object(id);
 	bool failed = false;
 
@@ -157,18 +157,18 @@ void DockCameraControllerClass::Unknown_792750()
 
 	Vector3 end = target->Unknown_24();
 	Vector3 start = ship->Unknown_24();
-	float speed = Unknown_B04AF0;
+	float speed = Default_Speed;
 	float scale = CameraManagerClass::Unknown_79B6B0();
 	float lead = scale * 3.0f;
 	RenderObjClass *robj = target->RenderObject;
-	float angle = Unknown_B04AF8;
-	float radius = Unknown_B04AFC;
+	float angle = Default_Angle;
+	float radius = Default_Radius;
 	Unknown14 = false;
 	if (robj) {
 		const char *name = robj->Get_Name();
 		static INIClass ini("dock.ini");
 		char section[100];
-		Bounded_Strcpy(section, 100, name);
+		Safe_Strncpy(section, 100, name);
 		for (int i = 0; i < (int)strlen(section); i++) {
 			section[i] = toupper(section[i]);
 		}
@@ -180,8 +180,8 @@ void DockCameraControllerClass::Unknown_792750()
 		end_offset.X = ini.Get_Float(section, "EX", 0.0f);
 		end_offset.Y = ini.Get_Float(section, "EY", 0.0f);
 		end_offset.Z = ini.Get_Float(section, "EZ", 0.0f);
-		angle = DEG_TO_RADF(ini.Get_Float(section, "Angle", Unknown_B04AF8));
-		radius = ini.Get_Float(section, "Radius", Unknown_B04AFC);
+		angle = DEG_TO_RADF(ini.Get_Float(section, "Angle", Default_Angle));
+		radius = ini.Get_Float(section, "Radius", Default_Radius);
 		char bone[100];
 		if (ini.Get_String(section, "Bone", "", bone, 100)) {
 			Matrix3D tm = robj->Get_Bone_Transform(bone);
@@ -200,15 +200,15 @@ void DockCameraControllerClass::Unknown_792750()
 			Unknown14 = false;
 		}
 		start = end + start_offset;
-		speed = ini.Get_Float(section, "Speed", Unknown_B04AF0);
-		Unknown18 = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;
+		speed = ini.Get_Float(section, "Speed", Default_Speed);
+		Duration = ini.Get_Float(section, "Duration", 4.0f) * 1000.0f;
 		if (Flags & 1) {
-			lead = ini.Get_Float(section, "EnterLead", Unknown_B04AF4);
+			lead = ini.Get_Float(section, "EnterLead", Default_Lead);
 		} else if (Get_Flag(1)) {
 			Vector3 temp = start;
 			start = end;
 			end = temp;
-			lead = ini.Get_Float(section, "ExitLead", Unknown_B04AF4);
+			lead = ini.Get_Float(section, "ExitLead", Default_Lead);
 		} else {
 
 
@@ -259,8 +259,8 @@ void DockCameraControllerClass::Unknown_792750()
 		}
 	}
 
-	angle = Unknown_BDB1C0.Get_Float() * angle;
-	switch (Unknown_BDB1C0(0, 1)) { default: break;
+	angle = The_Camera_Random.Get_Float() * angle;
+	switch (The_Camera_Random(0, 1)) { default: break;
 		case 1: angle = WWMATH_PI - angle; break;
 	}
 	float s = WWMath::Sin(angle);
@@ -268,11 +268,11 @@ void DockCameraControllerClass::Unknown_792750()
 	Vector3 offset(lead, c * radius * scale, s * radius * scale);
 	Matrix3D tm;
 	tm.Obj_Look_At(start, end, 0.0f);
-	Vector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
+	Vector3 position = tm * offset; { WarpCameraModuleClass *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
 	Unknown_Dock_Set14(Unknown0C);
 	Unknown_Dock_Set18(Unknown0C, Client->AvatarID);
-	Unknown0C->Unknown_04();
-	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->Unknown10BC, ship->PositionalState);
+	Unknown0C->Start();
+	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->CurrentTime, ship->PositionalState);
 }
 
 /*

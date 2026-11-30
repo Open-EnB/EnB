@@ -12,7 +12,7 @@
 #include "assetmgr.h"
 #include "ui_ptnew.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -84,27 +84,27 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 UIPTNewClass::UIPTNewClass(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	Layer(*layer),
-	Unknown0B0(NULL),
-	Unknown0C8(-1),
-	Unknown0CC(-1),
-	Unknown0D0(false)
+	ScrollBar(NULL),
+	SelectedItem(-1),
+	SelectedRow(-1),
+	ButtonsMade(false)
 {
 	ListScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI11A"); G_ASSERT(ListScreen);
 	DescScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI07A"); G_ASSERT(DescScreen);
-	Unknown0B0 = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
-	Unknown64.Unknown_6870E0(Unknown0B0, 1, View, 1, 1);
-	Unknown0B4 = new Unknown696810Class;
+	ScrollBar = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
+	Unknown64.Unknown_6870E0(ScrollBar, 1, View, 1, 1);
+	NewsList = new NewsListClass;
 }
 
 // 0x5DFBB0
 UIPTNewClass::~UIPTNewClass()
 {
-	Unknown_5C();
+	Deactivate();
 	ListScreen->Release_Ref();
 	DescScreen->Release_Ref();
-	GadgetClass::Destroy(Unknown0B0);
-	Unknown0B0 = NULL;
-	delete Unknown0B4;
+	GadgetClass::Destroy(ScrollBar);
+	ScrollBar = NULL;
+	delete NewsList;
 }
 
 // 0x5DFDC0
@@ -113,31 +113,31 @@ void UIPTNewClass::Unknown_54()
 	Initialize();
 }
 
-inline void UIPTNewClass::Unknown_Make_Rows()
+inline void UIPTNewClass::Make_Rows()
 {
 	char name[32];
 	int i = 0;
 	while (true) {
 		sprintf(name, "Date%02d_PT_NEWS", i);
-		FontSys *date = Unknown_BE67C4->Get_Style(name, ListScreen);
+		FontSys *date = TheFontManager->Get_Style(name, ListScreen);
 		if (!date) break;
 		UIPTNewRowStruct *row = new UIPTNewRowStruct;
-		Unknown0B8.push_back(row);
+		Rows.push_back(row);
 		row->Date = date;
 		sprintf(name, "Location%02d_PT_NEWS", i);
-		row->Location = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Location = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Title%02d_PT_NEWS", i);
-		row->Title = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Title = TheFontManager->Get_Style(name, ListScreen);
 		i++;
 	}
 }
 
-inline void UIPTNewClass::Unknown_Make_Buttons()
+inline void UIPTNewClass::Make_Buttons()
 {
 	char name[32];
-	if (!Unknown0D0) {
+	if (!ButtonsMade) {
 		unsigned int j;
-		for (j = 0; j < Unknown0B8.size(); j++) {
+		for (j = 0; j < Rows.size(); j++) {
 			sprintf(name, "B%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
 			GadgetClass *button = new ButtonGadgetClass(robj, Layer, 0x55, 0);
@@ -151,7 +151,7 @@ inline void UIPTNewClass::Unknown_Make_Buttons()
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
 		}
-		Unknown0D0 = true;
+		ButtonsMade = true;
 	}
 }
 
@@ -162,28 +162,28 @@ void UIPTNewClass::Activate()
 		InterfaceSortScopeClass sort(this);
 		ListScreen->Add(Layer.Peek_Scene());
 		DescScreen->Add(Layer.Peek_Scene());
-		Unknown_BE67C4->Add(ListScreen);
-		Unknown_BE67C4->Add(DescScreen);
-		Unknown_Make_Rows();
-		Unknown_Make_Buttons();
+		TheFontManager->Add(ListScreen);
+		TheFontManager->Add(DescScreen);
+		Make_Rows();
+		Make_Buttons();
 		InterfaceClass::Activate();
 		Unknown_5E0470();
 	}
 }
 
 // 0x5E0180
-void UIPTNewClass::Unknown_5C()
+void UIPTNewClass::Deactivate()
 {
 	if (Active) {
-		Unknown_BE67C4->Remove(ListScreen);
-		Unknown_BE67C4->Remove(DescScreen);
+		TheFontManager->Remove(ListScreen);
+		TheFontManager->Remove(DescScreen);
 		ListScreen->Remove();
 		DescScreen->Remove();
-		for (std::vector<UIPTNewRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
+		for (std::vector<UIPTNewRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 			delete *it;
 		}
-		Unknown0B8.clear();
-		InterfaceClass::Unknown_5C();
+		Rows.clear();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -206,23 +206,23 @@ bool UIPTNewClass::Process_Input(int key)
 		case 4:
 			return(true);
 	}
-	Unknown_5E03A0(Unknown0B0->Unknown_A8() + key - 5);
+	Select_Item(ScrollBar->Get_Value() + key - 5);
 	return(true);
 }
 
 // 0x5E03A0
-void UIPTNewClass::Unknown_5E03A0(int index)
+void UIPTNewClass::Select_Item(int index)
 {
-	if (index < Unknown0B4->Count()) {
-		if (Unknown0C8 != index || index == -1) {
-			Unknown0C8 = index;
+	if (index < NewsList->Count()) {
+		if (SelectedItem != index || index == -1) {
+			SelectedItem = index;
 			Unknown_5E0470();
 		}
-		ManagedFontClass *font = Unknown_BE67C4->Find(DescScreen);
-		if (Unknown0C8 <= -1) {
+		ManagedFontClass *font = TheFontManager->Find(DescScreen);
+		if (SelectedItem <= -1) {
 			font->Unknown_6D0A70("WRAP_NEWS00_PT_NEWS", "Select News");
 		} else {
-			font->Unknown_6D0A70("WRAP_NEWS00_PT_NEWS", Unknown0B4->Unknown_696C60(Unknown0C8)->Story);
+			font->Unknown_6D0A70("WRAP_NEWS00_PT_NEWS", NewsList->Get_Record(SelectedItem)->Story);
 		}
 	}
 }
@@ -230,31 +230,31 @@ void UIPTNewClass::Unknown_5E03A0(int index)
 // 0x5E0470
 void UIPTNewClass::Unknown_5E0470()
 {
-	if (Unknown0B0->Unknown0B0) {
-		Unknown0B0->Unknown_675CF0(Unknown0B0->Unknown0AC, 0, Unknown0B0->Unknown0B4);
+	if (ScrollBar->Unknown0B0) {
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
-	int count = Unknown0B4->Count() < 0 ? 0 : Unknown0B4->Count();
+	int count = NewsList->Count() < 0 ? 0 : NewsList->Count();
 
-	if (count != Unknown0B0->Unknown0AC) {
-		Unknown0B0->Unknown_675CF0(count, Unknown0B0->Unknown0B0, Unknown0B0->Unknown0B4);
+	if (count != ScrollBar->Unknown0AC) {
+		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
-	int index = Unknown0B0->Unknown_A8();
-	int old = Unknown0CC;
+	int index = ScrollBar->Get_Value();	// NAME 3 agree qwen+sonnet
+	int old = SelectedRow;
 	int row = 0;
-	Unknown0CC = Unknown0C8 - index;
-	for (std::vector<UIPTNewRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
+	SelectedRow = SelectedItem - index;
+	for (std::vector<UIPTNewRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 		if (old == row) {
-			(*it)->Date->Unknown_6CE910(false);
-			(*it)->Location->Unknown_6CE910(false);
-			(*it)->Title->Unknown_6CE910(false);
+			(*it)->Date->Set_Has_Focus(false);
+			(*it)->Location->Set_Has_Focus(false);
+			(*it)->Title->Set_Has_Focus(false);
 		}
-		if (Unknown0CC == row) {
-			(*it)->Date->Unknown_6CE910(true);
-			(*it)->Location->Unknown_6CE910(true);
-			(*it)->Title->Unknown_6CE910(true);
+		if (SelectedRow == row) {
+			(*it)->Date->Set_Has_Focus(true);
+			(*it)->Location->Set_Has_Focus(true);
+			(*it)->Title->Set_Has_Focus(true);
 		}
 		row++;
-		Unknown696810RecordStruct *record = Unknown0B4->Unknown_696C60(index++);
+		NewsRecordStruct *record = NewsList->Get_Record(index++);
 		if (record) {
 			(*it)->Date->Change_Text(record->Date, 0);
 			(*it)->Location->Change_Text(record->Location, 0);

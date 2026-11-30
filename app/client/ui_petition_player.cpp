@@ -7,7 +7,7 @@
 #include "unknown_66b770.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h's
+#include "..\shared\ro_funcs.h"	// Unknown_496110 (ro_funcs.cpp): a model's highlight
 
 // The buttons Unknown_54 makes (ids 1-6): their models' names, font styles and tooltips
 static const char *Unknown_B840FC[7] = { "exit2", "button_01", "button_02", "button_03", "button_04", "button_05", NULL };	// NAME 1: neutral (D10)
@@ -31,18 +31,18 @@ UIPetitionPlayerClass::~UIPetitionPlayerClass()
 // 0x5D5880
 void UIPetitionPlayerClass::Unknown_54()
 {
-	if (Unknown_98("hsi04a", "fa_hsi04a.ini")) {
+	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 1: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER", Unknown_B84134[i - 1]);
 			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;
 			((Unknown_66B770Class *)button)->Unknown5C_03 = false;
-			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 1: neutral (D10)
+			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Unknown_496110(robj, 0.33f, 0.33f, 0.99f);
 		}
 		Vector3 offset(0.0f, 0.0f, 0.0f);	// NAME 1: neutral (D10)
-		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 1: neutral (D10)
+		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (frame) {
 			offset = frame->Get_Transform().Get_Translation();
 		}
@@ -58,9 +58,9 @@ void UIPetitionPlayerClass::Activate()
 }
 
 // 0x5D5A70
-void UIPetitionPlayerClass::Unknown_5C()
+void UIPetitionPlayerClass::Deactivate()
 {
-	UIPetitionAvatarPipClass::Unknown_5C();
+	UIPetitionAvatarPipClass::Deactivate();
 }
 
 // 0x5D5A90
@@ -69,7 +69,7 @@ void UIPetitionPlayerClass::Unknown_60()
 	if (Page && Page->Closed) {
 		Page->Unknown_7C(NULL, 0);
 		if (Page->Closed == 2) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 2;
 		}
 		Page = NULL;
@@ -93,7 +93,7 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 			if (Page) {
 				Page->Unknown_94();
 			} else {
-				Unknown_5C();
+				Deactivate();
 				Closed = 2;
 			}
 			return(true);
@@ -131,7 +131,7 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 			return(false);
 	}
 	Page = Create_Get(new UIPetitionPlayerEntryClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), type));
-	Page->Unknown_5417D0(this);
+	Page->Set_Parent(this);
 	Page->Unknown_54();
 	Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
 	Page->Unknown_7C(View, 1);

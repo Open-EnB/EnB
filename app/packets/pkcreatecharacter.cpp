@@ -54,7 +54,7 @@ PacketClass *CreateCharacterPacketClass::Encode()
 
 int CreateCharacterPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ship).Get_Size() + 0x161);
+	return(((Unknown_PacketDataClass &)Ship).Get_Encoded_Size() + 0x161);
 }
 
 int CreateCharacterPacketClass::Print(char *buffer, int)

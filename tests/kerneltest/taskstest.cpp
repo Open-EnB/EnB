@@ -18,11 +18,7 @@
 #include <string>
 #include <windows.h>
 #include "kernel.h"
-// KernelClass::Run_One_Cycle and Process_Input are protected (retail's MAE / IAE names): a derived class reaches them for the test
-struct KernelHarness : public KernelClass {
-	static bool Cycle(KernelClass *k) { return (k->*(&KernelHarness::Run_One_Cycle))(); }
-	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }
-};
+#include "kernel_harness.h"	// KernelHarness: Run_One_Cycle and Process_Input are protected
 #include "..\..\..\app\client\tasks\tsk_movie.h"
 #include "..\..\..\app\client\tasks\tsk_smovie.h"
 #include "..\..\..\app\client\tasks\tsk_menu.h"
@@ -35,19 +31,9 @@ extern bool Has_Pending;
 static FILE *Out;
 
 // ------------------------------------------------------------------------- BINKMovie
-// The client's library is Renegade's BinkMovie (not rebuilt); this one decodes without drawing.
-// Its declaration as tsk_movie.cpp's (E&B's Play takes a volume).
-class BINKMovie
-{
-public:
-	static void Play(const char *filename, const char *subtitlename, int volume);
-	static void Stop();
-	static void Update();
-	static void Render();
-	static void Init();
-	static void Shutdown();
-	static bool Is_Complete();
-};
+// The client's library is Renegade's BinkMovie (not rebuilt); this one decodes without drawing. Its declaration is
+// binkmovie\BINKMovie.h's (E&B's Play takes a volume).
+#include "..\..\..\binkmovie\BINKMovie.h"
 
 typedef void *(__stdcall *BinkOpenProc)(const char *, unsigned int);
 typedef int (__stdcall *BinkFrameProc)(void *);
@@ -161,7 +147,7 @@ void Unknown_509E70() {}
 void Unknown_509EB0() {}
 void Unknown_Debug_Print(const char *text) { fprintf(Out, "log: %s\n", text); }
 void Unknown_Debug_Begin_Step(const char *text) { fprintf(Out, "step: %s\n", text); }
-void Unknown_Debug_End_Step(const char *text) { fprintf(Out, "step end: %s\n", text); }
+void Debug_End_Step(const char *text) { fprintf(Out, "step end: %s\n", text); }
 bool Unknown_5FAE70() { return false; }
 bool Unknown_5FAD50() { return false; }
 void Fail_If_Report(const char *expr, const char *, int line) { fprintf(Out, "fail_if %s (line %d)\n", expr, line); }
@@ -180,18 +166,18 @@ void ShipCustSettingsClass::Unknown_00(KVEncoderClass *) {}
 void ShipCustPartClass::Unknown_00(KVEncoderClass *) {}
 bool LoginCharacterClass::Write(LinearBuffer *) { return true; }
 bool LoginCharacterClass::Read(LinearBuffer *) { return true; }
-int LoginCharacterClass::Get_Size() { return 0; }
+int LoginCharacterClass::Get_Encoded_Size() { return 0; }
 void LoginCharacterClass::Unknown_00(KVEncoderClass *) {}
 bool AvatarDescriptionClass::Write(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Write_Short(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Read_Short(LinearBuffer *) { return true; }
 int AvatarDescriptionClass::Get_Short_Size() { return 0; }
 bool AvatarDescriptionClass::Read(LinearBuffer *) { return true; }
-int AvatarDescriptionClass::Get_Size() { return 0; }
+int AvatarDescriptionClass::Get_Encoded_Size() { return 0; }
 void AvatarDescriptionClass::Unknown_00(KVEncoderClass *) {}
 bool ShipCustDescClass::Write(LinearBuffer *) { return true; }
 bool ShipCustDescClass::Read(LinearBuffer *) { return true; }
-int ShipCustDescClass::Get_Size() { return 0; }
+int ShipCustDescClass::Get_Encoded_Size() { return 0; }
 bool ShipCustDescClass::Write_Short(LinearBuffer *) { return true; }
 bool ShipCustDescClass::Read_Short(LinearBuffer *) { return true; }
 int ShipCustDescClass::Get_Short_Size() { return 0; }
@@ -201,17 +187,17 @@ void ShipCustDescClass::Reset_Parts() {}
 void ShipCustDescClass::Set_Profession(int) {}
 bool LoginGalaxyClass::Write(LinearBuffer *) { return true; }
 bool LoginGalaxyClass::Read(LinearBuffer *) { return true; }
-int LoginGalaxyClass::Get_Size() { return 0; }
+int LoginGalaxyClass::Get_Encoded_Size() { return 0; }
 TicketClass::~TicketClass() {}
 bool TicketClass::Write(LinearBuffer *) { return true; }
 bool TicketClass::Read(LinearBuffer *) { return true; }
-int TicketClass::Get_Size() { return 0; }
+int TicketClass::Get_Encoded_Size() { return 0; }
 LoginTaskClass::LoginTaskClass(int mode) : Ticket(0)
 {
 	Login = this;
 	fprintf(Out, "login task mode %d\n", mode);
 }
-int LoginTaskClass::Get_Interval() { return 0; }
+int LoginTaskClass::Get_Run_Interval() { return 0; }
 // the rest of tsk_login.h's virtuals (not reached here)
 LoginTaskClass::~LoginTaskClass() {}
 bool LoginTaskClass::Yield_Focus() { return true; }
@@ -227,10 +213,11 @@ void LoginTaskClass::Unknown_5C() {}
 void LoginTaskClass::Set_Step(int, bool) {}
 bool LoginTaskClass::Unknown_64() { return false; }
 void LoginTaskClass::Process_Packets() {}
-void LoginTaskClass::Unknown_6C() {}
+void LoginTaskClass::Quit() {}
 void LoginTaskClass::Create_Character_View() {}
 
-// mclient.cpp's client: each script plays for 2 runs.
+// mclient.cpp's client: each script plays for 2 runs. A link-level stand-in, not mclient.h's class: it replaces mclient.obj
+// (whose ClientClass base pulls the client) with its own members, so the real header cannot declare it.
 static int Clients_Made;
 class MovieClientClass
 {
@@ -243,7 +230,7 @@ public:
 	virtual void Unknown_0C();
 	virtual void Process_Messages();
 	virtual void Unknown_14(bool focused);
-	void Load_Script(const char *filename);
+	void Load_Movie(const char *filename);
 	void Handle_Input(KernelEventClass event);
 	void Render();
 	bool Is_Done();
@@ -278,7 +265,7 @@ void MovieClientClass::Unknown_14(bool focused)
 	}
 	fprintf(Out, "client %d run %d (focused)\n", Number, Runs);
 }
-void MovieClientClass::Load_Script(const char *filename)
+void MovieClientClass::Load_Movie(const char *filename)
 {
 	Loaded = true;
 	fprintf(Out, "client %d loads %s (%s background runs before)\n", Number, filename, Unfocused > 0 ? "some" : "no");
@@ -354,7 +341,7 @@ int Tasks_Test(FILE *out, const char *bik)
 	MainMenuTaskClass *menu = new MainMenuTaskClass;
 	kernel->Add_Task(menu);
 	fprintf(Out, "focus %s\n", Focus_Name(kernel, movie, smovie, menu));
-	fprintf(Out, "movie interval %d\n", movie->Get_Interval());
+	fprintf(Out, "movie interval %d\n", movie->Get_Run_Interval());
 
 	// the movie plays: the focused task's Render advances it (the smovie's clients run unfocused)
 	int cycles = 0;

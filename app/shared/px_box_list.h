@@ -21,10 +21,10 @@ class DynamicObjectClass;
 ** A box keeping the boxes that overlap it (0x30 bytes, vtable 0xAE7A4C; the base of the loose box 0x452780 and of
 ** px_callback_accurate.cpp's boxes 0x452E10 / 0x453030).
 */
-class PxBoxList : public PxBox  // NAME 2: px_box_list.cpp's class with the 'Boxes' asserts
+class PxBoxList : public PxBox  // NAME 3 agree qwen+sonnet: px_box_list.cpp's class with the 'Boxes' asserts
 {
 public:
-	PxBoxList(void *owner);								// 0x44D740  // NAME 2 [owner]: the PxBox owner
+	PxBoxList(void *owner);								// 0x44D740  // NAME 3 agree qwen+sonnet [owner 2 builder]: the PxBox owner
 	PxBoxList(void *owner, const PxBoxList &src);		// 0x44D7B0 (the vector starts empty)  // NAME 2 [owner, src]: as PxBox's
 	virtual ~PxBoxList();								// 0x44D800 (deleting 0x44D780)
 

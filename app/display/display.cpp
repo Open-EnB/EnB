@@ -22,9 +22,9 @@
 #include "ringobj.h"
 #include "sphereobj.h"
 #include "..\input\winmsg.h"
-
+#include "display.h"
 // dbgmgr.cpp's log
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
+#include "..\dbgmgr\dbgmgr.h"
 
 // E&B's asset manager (main_client.cpp makes it)
 #include "..\shared\enbassetmgr.h"
@@ -35,24 +35,24 @@ void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38
 
 
 // a render device's settings: the default and the registry's (two 0x114-byte locals of 0x442AC0)
-struct UnknownDisplayStruct							// NAME 1 [UnknownDisplayStruct]: neutral (D10)
+struct RenderDeviceSettingsStruct							// NAME 3 agree qwen+sonnet; was UnknownDisplayStruct: neutral (D10)
 {
 	char Name[256];									// NAME 2 [Name]: the device name Set_Render_Device takes
-	int Width;										// NAME 2 [Width]: Registry_Load_Render_Device's argument
-	int Height;										// NAME 2 [Height]: Registry_Load_Render_Device's argument
+	int Width;										// NAME 3 agree qwen+sonnet: Registry_Load_Render_Device's argument
+	int Height;										// NAME 3 agree qwen+sonnet: Registry_Load_Render_Device's argument
 	int Bits;										// NAME 2 [Bits]: Registry_Load_Render_Device's depth
-	int Windowed;									// NAME 2 [Windowed]: Registry_Load_Render_Device's argument
-	int TextureDepth;								// NAME 2 [TextureDepth]: the assert text 'texture depth'
+	int Windowed;									// NAME 3 agree qwen+sonnet: Registry_Load_Render_Device's argument
+	int TextureDepth;								// NAME 3 agree qwen+sonnet: the assert text 'texture depth'
 
-	UnknownDisplayStruct();							// 0x442A00
-	UnknownDisplayStruct(const char *name, int width, int height, int bits, int windowed, int texturedepth);	// 0x442A40  // NAME 1 [name, width, height, bits, windowed, texturedepth]: the members they set
+	RenderDeviceSettingsStruct();							// 0x442A00
+	RenderDeviceSettingsStruct(const char *name, int width, int height, int bits, int windowed, int texturedepth);	// 0x442A40  // NAME 1 [name, width, height, bits, windowed, texturedepth]: the members they set
 };
 
-int Unknown_BDADB8;									// 0xBDADB8: the display's window (0: no display)  // NAME 1 [Unknown_BDADB8]: as main_client.cpp
+int Display_Window;									// 0xBDADB8: the display's window (0: no display)  // NAME 3 agree qwen+sonnet; was Unknown_BDADB8: as main_client.cpp
 
-static int Unknown_442FA0(int message, int wparam);	// NAME 1 [Unknown_442FA0, message, wparam]: neutral (D10)
+static int On_Paint(int message, int wparam);	// NAME 3 agree qwen+sonnet [message 1 neutral, wparam 1 neutral]; was Unknown_442FA0: neutral (D10)
 // @0x442A00
-UnknownDisplayStruct::UnknownDisplayStruct()
+RenderDeviceSettingsStruct::RenderDeviceSettingsStruct()
 {
 	Width = -1;
 	Height = -1;
@@ -63,7 +63,7 @@ UnknownDisplayStruct::UnknownDisplayStruct()
 }
 
 // @0x442A40
-UnknownDisplayStruct::UnknownDisplayStruct(const char *name, int width, int height, int bits, int windowed, int texturedepth)
+RenderDeviceSettingsStruct::RenderDeviceSettingsStruct(const char *name, int width, int height, int bits, int windowed, int texturedepth)
 {
 	Width = width;
 	Height = height;
@@ -200,9 +200,9 @@ UnknownDisplayStruct::UnknownDisplayStruct(const char *name, int width, int heig
 // 0x442AC0: the display's start-up
 void Unknown_442AC0(HWND window)						// NAME 1 [Unknown_442AC0]: as main_client.cpp  // NAME 1 [window]: what WinMain passes
 {
-	Unknown_BDADB8 = (int)window;
+	Display_Window = (int)window;
 
-	UnknownDisplayStruct current("DirectX7(0)", 800, 600, 32, 0, 32);	// NAME 1 [current]: neutral (D10)
+	RenderDeviceSettingsStruct current("DirectX7(0)", 800, 600, 32, 0, 32);	// NAME 1 [current]: neutral (D10)
 
 
 
@@ -212,7 +212,7 @@ void Unknown_442AC0(HWND window)						// NAME 1 [Unknown_442AC0]: as main_client
 
 	WW3D::Set_Default_Native_Screen_Size(0.25f);
 
-	UnknownDisplayStruct reg;						// NAME 1 [reg]: neutral (D10)
+	RenderDeviceSettingsStruct reg;						// NAME 1 [reg]: neutral (D10)
 
 
 
@@ -270,17 +270,17 @@ void Unknown_442AC0(HWND window)						// NAME 1 [Unknown_442AC0]: as main_client
 	WW3D::Get_Device_Resolution(set_width, set_height, set_bits, set_windowed);
 	if (set_windowed) {
 		RECT rect;
-		GetWindowRect((HWND)Unknown_BDADB8, &rect);
-		SetWindowPos((HWND)Unknown_BDADB8, HWND_NOTOPMOST, 0, 0, rect.right - rect.left, rect.bottom - rect.top, 0);
+		GetWindowRect((HWND)Display_Window, &rect);
+		SetWindowPos((HWND)Display_Window, HWND_NOTOPMOST, 0, 0, rect.right - rect.left, rect.bottom - rect.top, 0);
 	} else {
 		int cx = GetSystemMetrics(SM_CXSCREEN);
 		int cy = GetSystemMetrics(SM_CYSCREEN);
-		SetWindowPos((HWND)Unknown_BDADB8, HWND_TOP, 0, 0, cx, cy, 0);
+		SetWindowPos((HWND)Display_Window, HWND_TOP, 0, 0, cx, cy, 0);
 	}
-	ShowWindow((HWND)Unknown_BDADB8, SW_SHOW);
-	SetFocus((HWND)Unknown_BDADB8);
-	Unknown_42F940(WM_PAINT, Unknown_442FA0);
-	UpdateWindow((HWND)Unknown_BDADB8);
+	ShowWindow((HWND)Display_Window, SW_SHOW);
+	SetFocus((HWND)Display_Window);
+	Unknown_42F940(WM_PAINT, On_Paint);
+	UpdateWindow((HWND)Display_Window);
 
 	AssetManager->Register_Prototype_Loader(&_ParticleEmitterLoader);
 	AssetManager->Register_Prototype_Loader(&_RingLoader);
@@ -288,19 +288,19 @@ void Unknown_442AC0(HWND window)						// NAME 1 [Unknown_442AC0]: as main_client
 }
 
 // 0x442FA0: WM_PAINT
-static int Unknown_442FA0(int message, int wparam)
+static int On_Paint(int message, int wparam)
 {
 	PAINTSTRUCT paint;
-	HDC dc = BeginPaint((HWND)Unknown_BDADB8, &paint);
+	HDC dc = BeginPaint((HWND)Display_Window, &paint);
 	FillRect(dc, &paint.rcPaint, (HBRUSH)COLOR_ACTIVECAPTION);
-	EndPaint((HWND)Unknown_BDADB8, &paint);
+	EndPaint((HWND)Display_Window, &paint);
 	return(-1);
 }
 
 // 0x442FF0: the display's shut-down
 void Unknown_442FF0()								// NAME 1 [Unknown_442FF0]: as main_client.cpp
 {
-	Unknown_42FAC0(WM_PAINT, Unknown_442FA0);
+	Remove_Message_Handler(WM_PAINT, On_Paint);
 	WW3D::Shutdown();
 }
 /*

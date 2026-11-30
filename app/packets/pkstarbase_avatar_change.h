@@ -20,23 +20,23 @@
 class Vector3;
 
 // opcode 157 (0x009D, STARBASE_AVATAR_CHANGE): vtable 0xB0B8F8, constructor 0x8A36B0, 0x28 bytes
-class Starbase_Avatar_ChangePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Starbase_Avatar_Change {' and the UnknownPacketBaseClass convention
+class Starbase_Avatar_ChangePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Starbase_Avatar_Change {' and the UnknownPacketBaseClass convention
 {
 public:
 	Starbase_Avatar_ChangePacketClass(int avatar_id, int room_type, float orient, Vector3 *position, int action_flag);	// 0x8A3600 (ui_starbase.cpp 0x63E2B0 sends it)  // NAME 1 [avatar_id, room_type, orient, position, action_flag]: the fields'
 	Starbase_Avatar_ChangePacketClass(PacketClass *raw);	// 0x8A36B0
-	virtual PacketClass *Encode();	// +0x04 0x8A37A0  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x8A37A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868B50 (clientstub.cpp l.281)
 	virtual int Get_Data_Size();	// +0x0C 0x8A38C0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A38E0
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int RoomType;	// +0x10  // NAME 3: the client's Print text 'RoomType='
-	float Orient;	// +0x14  // NAME 3: the client's Print text 'Orient='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	int RoomType;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType='
+	float Orient;	// +0x14  // NAME 2 gen: the client's Print text 'Orient='
 	float Unknown18;	// +0x18
 	float Unknown1C;	// +0x1C
 	float Unknown20;	// +0x20
-	int ActionFlag;	// +0x24  // NAME 3: the client's Print text 'ActionFlag='
+	int ActionFlag;	// +0x24  // NAME 2 gen: the client's Print text 'ActionFlag='
 };
 
 // opcode 158 (0x009E, STARBASE_AVATAR_CHANGE): vtable 0xB0B928, constructor 0x8A3A40, 0x28 bytes
@@ -51,13 +51,13 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A3C70
 	virtual int Get_Channel() { return(AvatarID); }	// +0x18 0x8A39D0
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	float Orient;	// +0x10  // NAME 3: the client's Print text 'Orient='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	float Orient;	// +0x10  // NAME 2 gen: the client's Print text 'Orient='
 	float Unknown14;	// +0x14
 	float Unknown18;	// +0x18
 	float Unknown1C;	// +0x1C
-	int ActionFlag;	// +0x20  // NAME 3: the client's Print text 'ActionFlag='
-	int Room;	// +0x24  // NAME 3: the client's Print text 'Room='
+	int ActionFlag;	// +0x20  // NAME 2 gen: the client's Print text 'ActionFlag='
+	int Room;	// +0x24  // NAME 2 gen: the client's Print text 'Room='
 };
 
 // opcode 159 (0x009F, STARBASE_ROOM_CHANGE): vtable 0xB0B958, constructor 0x8A3D60, 0x18 bytes
@@ -71,9 +71,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A3F00
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A3F20
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int NewRoom;	// +0x10  // NAME 3: the client's Print text 'NewRoom='
-	int OldRoom;	// +0x14  // NAME 3: the client's Print text 'OldRoom='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	int NewRoom;	// +0x10  // NAME 2 gen: the client's Print text 'NewRoom='
+	int OldRoom;	// +0x14  // NAME 2 gen: the client's Print text 'OldRoom='
 };
 
 // opcode 160 (0x00A0, STARBASE_ROOM_CHANGE): vtable 0xB0B988, constructor 0x8A4020, 0x18 bytes
@@ -88,9 +88,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A41E0
 	virtual int Get_Channel() { return(AvatarID); }	// +0x18 0x8A3FB0
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int NewRoom;	// +0x10  // NAME 3: the client's Print text 'NewRoom='
-	int OldRoom;	// +0x14  // NAME 3: the client's Print text 'OldRoom='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	int NewRoom;	// +0x10  // NAME 2 gen: the client's Print text 'NewRoom='
+	int OldRoom;	// +0x14  // NAME 2 gen: the client's Print text 'OldRoom='
 };
 
 #endif

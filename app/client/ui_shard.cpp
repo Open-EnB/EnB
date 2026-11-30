@@ -26,8 +26,8 @@
 #include "local_interface_sort.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-extern FontManagerClass *Unknown_BE67C4;
-extern const int Unknown_B08C9C;					// 0xB08C9C (8: or'ed with textgadg.h's Unknown_B08CAC for the name's gadget)  // NAME 1: neutral (D10)			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+#include "..\shared\ro_funcs.h"
+
 #include "..\shared\auth_product.h"
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_class.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -41,15 +41,15 @@ extern const int Unknown_B08C9C;					// 0xB08C9C (8: or'ed with textgadg.h's Unk
 
 
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+
+
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 
 static const char *Unknown_B8901C[] = { "button_shard00", "button_shard01", "button_shard02", "button_shard03", "button_shard04", "button_shard05", "skip", "name", "button_cancel", "exit" };	// NAME 1: neutral (D10)
 static const char *Unknown_B89048[] = { "Galaxy00_fe02a", "Galaxy01_fe02a", "Galaxy02_fe02a", "Galaxy03_fe02a", "Galaxy04_fe02a", "Galaxy05_fe02a", "Skip_fe02a", "Name_fe02a", "Accept_fe02a", "Back_fe02a" };	// NAME 1: neutral (D10)
 static const char *Unknown_B89074[] = { "Pop00_fe02a", "Pop01_fe02a", "Pop02_fe02a", "Pop03_fe02a", "Pop04_fe02a", "Pop05_fe02a" };	// NAME 1: neutral (D10)
-static const char *Unknown_B89090[] = { "button_up", "button_down" };	// NAME 1: neutral (D10)
-static const char *Unknown_B8909C = "Click to set Name";	// NAME 1: neutral (D10)
+static const char *Arrow_Names[] = { "button_up", "button_down" };	// NAME 3 agree qwen+sonnet; was Unknown_B89090: neutral (D10)
+static const char *Default_Name_Text = "Click to set Name";	// NAME 3 agree qwen+sonnet; was Unknown_B8909C: neutral (D10)
 static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // NAME 1: neutral (D10)
 
 
@@ -62,17 +62,17 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
-	Unknown8C(0),
+	FirstRow(0),
 	ShardSelection(-1),
-	Unknown94(0),
+	ExitMode(0),
 	NameGadget(NULL),
-	Unknown9C(false),
-	Unknown9D(false),
+	NameSet(false),
+	SkipTutorial(false),
 	Unknown9E(false),
 	UnknownD0(false),
-	UnknownD1(false),
-	UnknownD2(false),
-	UnknownD3(false),
+	QuitBoxUp(false),
+	NarratorIntroRunning(false),
+	NarratorOutroRunning(false),
 	UnknownD4(false),
 	UnknownD5(false),
 	UnknownE8(false)
@@ -102,7 +102,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67A8D0(0);
 	}
 	Unknown_BE67BC->Load("fa_fe02a.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
@@ -111,14 +111,14 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
-		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B89090[i]);
+		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
 		Arrows[i] = new ButtonGadgetClass(sub, *layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe02a", model, Unknown_B08C9C | Unknown_B08CAC, 0);
-	NameGadget->Set_Text(Unknown_B8909C, 0);
+	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
+	NameGadget->Set_Text(Default_Name_Text, 0);
 	NameGadget->Unknown_28(layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)12);
@@ -128,19 +128,19 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67AE20(0);
 	}
 	SoundLibrary::Play_2D_Sound("fontshoosh.wav", 2);
-	UnknownD2 = true;
-	Unknown_617540();
+	NarratorIntroRunning = true;
+	Disable_Buttons();
 	LoginTaskClass *task = LoginTask;
 	task->Unknown0020 = 0;
 	task->Error = 0;
-	Unknown9E = TutorialManagerClass::Instance->Read_Completed_File(true);
+	Unknown9E = TutorialManagerClass::TheTutorialManager->Read_Completed_File(true);
 }
 
 
 // @0x616090
 ShardInterface::~ShardInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	int i;
 	for (i = 0; i < 10; i++) {
 		if (Buttons[i]) {
@@ -158,7 +158,7 @@ ShardInterface::~ShardInterface()
 		GadgetClass::Destroy(NameGadget);
 		NameGadget = NULL;
 	}
-	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe02a.ini");
 	CharacterView->Unknown_67A9B0(0);
 }
@@ -168,19 +168,19 @@ ShardInterface::~ShardInterface()
 // @0x616220
 void ShardInterface::Unknown_60()
 {
-	if (!UnknownD0 && !UnknownD1 && !UnknownD2 && !UnknownD3 && !UnknownD4 && !UnknownD5 && !UnknownE8) {
+	if (!UnknownD0 && !QuitBoxUp && !NarratorIntroRunning && !NarratorOutroRunning && !UnknownD4 && !UnknownD5 && !UnknownE8) {
 		if (Buttons[8]->Is_Enabled()) {
 			if (NameGadget->Get_Text_Length() == 0) {
-				Unknown9C = false;
+				NameSet = false;
 				Unknown_617660(false);
-				Unknown_617310();
+				Enable_Buttons();
 			}
 		}
 		if (!Buttons[8]->Is_Enabled()) {
-			if (NameGadget->Get_Text_Length() != 0 && strcmp(NameGadget->Get_Text(), Unknown_B8909C) != 0) {
-				Unknown9C = true;
+			if (NameGadget->Get_Text_Length() != 0 && strcmp(NameGadget->Get_Text(), Default_Name_Text) != 0) {
+				NameSet = true;
 				Unknown_617660(true);
-				Unknown_617310();
+				Enable_Buttons();
 			}
 		}
 	}
@@ -189,7 +189,7 @@ void ShardInterface::Unknown_60()
 		if (NameGadget->Active) {
 			NameGadget->Set_Text(Unknown_4BE9D0(NameGadget->Get_Text()).c_str(), 0);
 		}
-		NameGadget->Unknown_6AAD10();
+		NameGadget->Update();
 	}
 }
 
@@ -197,7 +197,7 @@ void ShardInterface::Unknown_60()
 // @0x6164E0
 bool ShardInterface::Process_Input(int key)
 {
-	if (UnknownD0 || UnknownD1 || UnknownD2 || UnknownD3 || UnknownD4 || UnknownD5 || UnknownE8) {
+	if (UnknownD0 || QuitBoxUp || NarratorIntroRunning || NarratorOutroRunning || UnknownD4 || UnknownD5 || UnknownE8) {
 		return false;
 	}
 	SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -205,9 +205,9 @@ bool ShardInterface::Process_Input(int key)
 		case 8:
 			NameGadget->Unknown_74(true);
 			NameGadget->Set_Text(NULL, 0);
-			Unknown9C = false;
+			NameSet = false;
 			Unknown_617660(false);
-			Unknown_617310();
+			Enable_Buttons();
 			return true;
 
 		case 1:
@@ -220,41 +220,41 @@ bool ShardInterface::Process_Input(int key)
 			return true;
 
 		case 13:
-			Unknown_617270();
+			Scroll_Up();
 			return true;
 
 		case 14:
-			Unknown_6172A0();
+			Scroll_Down();
 			return true;
 
 		case 9:
-			if (Unknown9C && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size() && !UnknownE8) {
-				Unknown94 = 9;
+			if (NameSet && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size() && !UnknownE8) {
+				ExitMode = 9;
 				NameGadget->Unknown_74(false);
-				Unknown_617540();
+				Disable_Buttons();
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
-				CharacterView->Unknown088.Unknown_4C1460(name, true);
-				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->Unknown244, Unknown_617A10(), Unknown9D);
+				CharacterView->Unknown088.Set_First_Name(name, true);
+				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->ShipDesc, Unknown_617A10(), SkipTutorial);
 				UnknownE8 = true;
 			}
 			return true;
 
 		case 10:
-			Unknown94 = 10;
+			ExitMode = 10;
 			if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
 				CharacterView->Unknown_67AE60(0);
 			}
 			NameGadget->Unknown_74(false);
-			UnknownD3 = true;
+			NarratorOutroRunning = true;
 			CharacterView->NarratorRObj->Unknown_784E00();
 			CharacterView->Unknown_67A8D0(1);
-			Unknown_617540();
+			Disable_Buttons();
 			return true;
 
 		case 12:
 			CharacterView->Unknown_67B270();
-			UnknownD1 = true;
+			QuitBoxUp = true;
 			return true;
 
 		case 7:
@@ -265,14 +265,14 @@ bool ShardInterface::Process_Input(int key)
 }
 
 
-static inline void Clear_Result(LoginTaskClass *task) { task->Unknown0020 = 0; task->Error = 0; }	// NAME 1: neutral (D10): the client loads the task once for both stores
+static inline void Clear_Result(LoginTaskClass *task) { task->Unknown0020 = 0; task->Error = 0; }	// NAME 3 agree qwen+sonnet: neutral (D10): the client loads the task once for both stores
 
 // @0x616A10
 void ShardInterface::Unknown_616A10()
 {
-	if (UnknownD2 && CharacterView->Unknown_67AEA0(0)) {
-		UnknownD2 = false;
-		Unknown_617310();
+	if (NarratorIntroRunning && CharacterView->Unknown_67AEA0(0)) {
+		NarratorIntroRunning = false;
+		Enable_Buttons();
 		CharacterView->NarratorRObj->Unknown_784C90("ChooseShard", false);
 	}
 	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
@@ -280,29 +280,29 @@ void ShardInterface::Unknown_616A10()
 			CharacterView->Unknown_67AE20(0);
 		}
 		SoundLibrary::Play_2D_Sound("fontshoosh.wav", 2);
-		UnknownD3 = true;
+		NarratorOutroRunning = true;
 		CharacterView->Unknown_67A8D0(1);
 	}
-	if (UnknownD3 && CharacterView->Unknown_67AEA0(0)) {
-		UnknownD3 = false;
-		if (Unknown94 == 10) {
+	if (NarratorOutroRunning && CharacterView->Unknown_67AEA0(0)) {
+		NarratorOutroRunning = false;
+		if (ExitMode == 10) {
 			if (LoginTask->Previous_Step == 2) {
 				LoginTask->Set_Step(2, false);
-				CharacterView->Unknown_67A670();
+				CharacterView->Remove_Narrator();
 			} else {
 				LoginTask->Go_Back_Step();
-				CharacterView->Unknown_67A670();
+				CharacterView->Remove_Narrator();
 			}
-		} else if (Unknown94 == 9) {
+		} else if (ExitMode == 9) {
 			LoginTask->Go_Next_Step();
-			TutorialManagerClass::Instance->Write_Completed_File();
+			TutorialManagerClass::TheTutorialManager->Write_Completed_File();
 		}
 	}
 	if (LoginTask->Unknown0020 != 0) {
 		if (LoginTask->Unknown0020 != 1) {
-			NameGadget->Set_Text(Unknown_B8909C, 0);
+			NameGadget->Set_Text(Default_Name_Text, 0);
 			Unknown_617660(false);
-			Unknown9C = false;
+			NameSet = false;
 			switch (LoginTask->Error) {
 				case 8: CharacterView->NarratorRObj->Unknown_784C90("NameTaken", true); break;
 				case 9: CharacterView->NarratorRObj->Unknown_784C90("NameWithNumbers", true); break;
@@ -322,12 +322,12 @@ void ShardInterface::Unknown_616A10()
 	if (CharacterView->Unknown_67B2B0()) {
 		UnknownE8 = false;
 	}
-	if (CharacterView->Unknown34->Active && !UnknownD1) {
-		UnknownD1 = true;
-		Unknown_617540();
-	} else if (!CharacterView->Unknown34->Active && UnknownD1) {
-		UnknownD1 = false;
-		Unknown_617310();
+	if (CharacterView->Unknown34->Active && !QuitBoxUp) {
+		QuitBoxUp = true;
+		Disable_Buttons();
+	} else if (!CharacterView->Unknown34->Active && QuitBoxUp) {
+		QuitBoxUp = false;
+		Enable_Buttons();
 		UnknownE8 = false;
 	}
 }
@@ -339,23 +339,23 @@ void ShardInterface::Unknown_616DA0()
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	char name[32];
 	char text[32];
-	int row;
-	if ((int)SortedGalaxies.size() <= Unknown8C) {
+	int row;	// NAME 3 agree qwen+sonnet
+	if ((int)SortedGalaxies.size() <= FirstRow) {
 		for (row = 0; row < 6; row++) {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
-			Buttons[row]->Unknown_6607D0();
-			Buttons[row]->Unknown2C_0B = 0;
+			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			Buttons[row]->Stop_Flashing();
+			Buttons[row]->IsSelected = 0;
 		}
-		Unknown_617190();
+		Update_Arrows();
 		return;
 	}
 	row = 0;
-	for (int index = Unknown8C; index < (int)SortedGalaxies.size() && row < 6; row++, index++) {
+	for (int index = FirstRow; index < (int)SortedGalaxies.size() && row < 6; row++, index++) {
 		sprintf(name, "Galaxy%02d_fe02a", row);
-		Unknown_BE67C4->Unknown_6D2500(name, SortedGalaxies[index].Name, model, 0);
+		TheFontManager->Set_Text(name, SortedGalaxies[index].Name, model, 0);
 		sprintf(name, "Pop%02d_fe02a", row);
 		float capacity = (float)(unsigned int)SortedGalaxies[index].Unknown58 * 0.9f;
 		if (capacity == 0.0f) {
@@ -367,42 +367,42 @@ void ShardInterface::Unknown_616DA0()
 		} else {
 			_snprintf(text, sizeof(text), "%.0f%% full", (double)full);
 		}
-		Unknown_BE67C4->Unknown_6D2500(name, text, model, 0);
-		if (ShardSelection == row + Unknown8C) {
-			Buttons[row]->Unknown_6603A0(false, NULL);
-			Buttons[row]->Unknown2C_0B = 1;
+		TheFontManager->Set_Text(name, text, model, 0);
+		if (ShardSelection == row + FirstRow) {
+			Buttons[row]->Start_Flashing(false, NULL);
+			Buttons[row]->IsSelected = 1;
 		} else {
-			Buttons[row]->Unknown_6607D0();
-			Buttons[row]->Unknown2C_0B = 0;
+			Buttons[row]->Stop_Flashing();
+			Buttons[row]->IsSelected = 0;
 		}
 	}
 	if (row < 6) {
 		int count = 6 - row;
 		do {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
-			Buttons[row]->Unknown_6607D0();
-			Buttons[row]->Unknown2C_0B = 0;
+			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			Buttons[row]->Stop_Flashing();
+			Buttons[row]->IsSelected = 0;
 			row++;
 		} while (--count != 0);
 	}
-	Unknown_617190();
+	Update_Arrows();
 }
 
 
 // @0x617190
-void ShardInterface::Unknown_617190()
+void ShardInterface::Update_Arrows()
 {
-	if (Unknown8C == 0) {
+	if (FirstRow == 0) {
 		Arrows[0]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(true);
 	} else {
 		Arrows[0]->Enable(true);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(false);
 	}
-	if (Unknown8C >= (int)SortedGalaxies.size() - 6) {
+	if (FirstRow >= (int)SortedGalaxies.size() - 6) {
 		Arrows[1]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[1])->Unknown_8C(true);
 	} else {
@@ -413,72 +413,72 @@ void ShardInterface::Unknown_617190()
 
 
 // @0x617270
-void ShardInterface::Unknown_617270()
+void ShardInterface::Scroll_Up()
 {
-	if (Unknown8C != 0) {
-		Unknown8C--;
+	if (FirstRow != 0) {
+		FirstRow--;
 		Unknown_616DA0();
 	}
 }
 
 
 // @0x6172A0
-void ShardInterface::Unknown_6172A0()
+void ShardInterface::Scroll_Down()
 {
-	if (Unknown8C < (int)SortedGalaxies.size() - 6) {
-		Unknown8C++;
+	if (FirstRow < (int)SortedGalaxies.size() - 6) {
+		FirstRow++;
 		Unknown_616DA0();
 	}
 }
 
 
 // @0x617310
-void ShardInterface::Unknown_617310()
+void ShardInterface::Enable_Buttons()
 {
 	int i;
 	for (i = 0; i < 10; i++) {
 		if ((i != 6 || Unknown9E) && Buttons[i] != NULL) {
 			Buttons[i]->Enable(true);
-			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(1.0f);
+			TheFontManager->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Set_Alpha(1.0f);
 		}
 	}
 	for (i = 0; i < 6; i++) {
-		FontSys *pop = Unknown_BE67C4->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
-		if (Unknown8C + i >= (int)SortedGalaxies.size()) {
+		FontSys *pop = TheFontManager->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
+		if (FirstRow + i >= (int)SortedGalaxies.size()) {
 			Buttons[i]->Enable(false);
 			pop->Set_Hidden(1);
 		} else {
 			pop->Set_Hidden(0);
 		}
 	}
-	NameGadget->Text->Unknown_Set_2FC(1.0f);
+	NameGadget->Text->Set_Alpha(1.0f);
 	for (i = 0; i < 2; i++) {
 		if (Arrows[i]) {
 			Arrows[i]->Enable(true);
 		}
 	}
-	if (Unknown9C && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size()) {
+	if (NameSet && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size()) {
 		return;
 	}
 	Buttons[8]->Enable(false);
-	Unknown_BE67C4->Get_Style("Accept_fe02a", CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+	TheFontManager->Get_Style("Accept_fe02a", CharacterView->Peek_Model())->Set_Alpha(0.33f);
 }
 
 
 // @0x617540
-void ShardInterface::Unknown_617540()
+void ShardInterface::Disable_Buttons()
 {
 	int i;
 	for (i = 0; i < 10; i++) {
 		if (Buttons[i] != NULL) {
 			Buttons[i]->Enable(false);
-			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+			TheFontManager->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Set_Alpha(0.33f);
 		}
 	}
 	for (i = 0; i < 6; i++) {
-		Unknown_BE67C4->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+		TheFontManager->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model())->Set_Alpha(0.33f);
 	}
-	NameGadget->Text->Unknown_Set_2FC(0.33f);
+	NameGadget->Text->Set_Alpha(0.33f);
 	for (i = 0; i < 2; i++) {
 		if (Arrows[i]) {
 			Arrows[i]->Enable(false);
@@ -532,9 +532,9 @@ void ShardInterface::Unknown_6176F0()
 // @0x6179D0
 void ShardInterface::Unknown_6179D0(int row)
 {
-	ShardSelection = Unknown8C + row;
+	ShardSelection = FirstRow + row;
 	Unknown_616DA0();
-	Unknown_617310();
+	Enable_Buttons();
 }
 
 
@@ -712,10 +712,10 @@ int ShardInterface::Unknown_617A10()
 // @0x617AA0
 void ShardInterface::Unknown_617AA0()
 {
-	Unknown9D = !Unknown9D;
-	FontSys *skip = Unknown_BE67C4->Get_Style("Skip_fe02a", CharacterView->Peek_Model());
+	SkipTutorial = !SkipTutorial;
+	FontSys *skip = TheFontManager->Get_Style("Skip_fe02a", CharacterView->Peek_Model());
 	if (skip) {
-		if (Unknown9D) {
+		if (SkipTutorial) {
 			skip->Change_Text("Skipping Beginner Tutorial", 0);
 			return;
 		}
@@ -734,7 +734,7 @@ void ShardInterface::Unknown_617AA0()
 **	disassembly; the FAIL_IF sits on the client's line 707 through the blank lines above 0x617A10 (D25).
 **
 **	The Accept (event 9; its button is the model's 'button_cancel') names the character view's avatar (+0x88,
-**	AvatarDescriptionClass::Unknown_4C1460 with the text gadget's 0x14 characters) and calls LoginTaskClass slot +0x48
+**	AvatarDescriptionClass::Set_First_Name with the text gadget's 0x14 characters) and calls LoginTaskClass slot +0x48
 **	(0x7689E0) with the view's avatar, its ship (+0x244), the picked galaxy's ID and the tutorial skip: the
 **	GlobalCreateCharacterPacketClass (opcode 114) on the global connection. The answer comes back through the
 **	task's +0x20 (1: approved, then +0x1D) or its error +0x1090 (8-13: the narrator's 'NameTaken' ...).

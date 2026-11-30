@@ -6,7 +6,7 @@ InputUnknownAE71D0Class::InputUnknownAE71D0Class(unsigned short button, float th
 	Button(button),
 	State(0),
 	Active(false),
-	Threshold(threshold * threshold),
+	DragThresholdSquared(threshold * threshold),
 	ClickTime(click_time)
 {
 }
@@ -31,9 +31,9 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 			if (State == 0) {
 				State = 1;
 				PressTime = event->Unknown0C;
-				Start = pos;
-				Unknown_Track_Mouse(1);
-				Press(pos);
+				PressPosition = pos;
+				Track_Mouse(1);
+				On_Press(pos);
 				Active = true;
 				return mine;
 			}
@@ -44,19 +44,19 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 		case 1:
 			switch (State) {
 				case 2:
-					Unknown_Track_Mouse(-1);
+					Track_Mouse(-1);
 					State = 0;
 					break;
 				case 3:
 					State = 0;
 					if (event->Unknown0C - PressTime < ClickTime) {
-						Click(Start);
+						On_Click(PressPosition);
 					}
-					Unknown_Track_Mouse(-1);
+					Track_Mouse(-1);
 					break;
 				case 4:
 				{
-					Vector2 min = Start;
+					Vector2 min = PressPosition;
 					if (min.X > pos.X) {
 						float t = min.X;
 						min.X = pos.X;
@@ -68,8 +68,8 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 						pos.Y = t;
 					}
 					State = 0;
-					Unknown_Track_Mouse(-1);
-					Drag_End(min, pos);
+					Track_Mouse(-1);
+					On_Drag_End(min, pos);
 					break;
 				}
 			}
@@ -92,20 +92,20 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 			}
 			if (!Active) {
 				if (State == 2) {
-					Unknown_Track_Mouse(-1);
+					Track_Mouse(-1);
 					State = 0;
 				}
 				return mine;
 			}
 			{
-				float dx = pos.X - Start.X;
-				float dy = pos.Y - Start.Y;
-				if (dx * dx + dy * dy > Threshold) {
+				float dx = pos.X - PressPosition.X;
+				float dy = pos.Y - PressPosition.Y;
+				if (dx * dx + dy * dy > DragThresholdSquared) {
 					if (State != 4) {
-						Drag_Begin(Start);
+						On_Drag_Start(PressPosition);
 						State = 4;
 					}
-					Vector2 min = Start;
+					Vector2 min = PressPosition;
 					if (min.X > pos.X) {
 						float t = min.X;
 						min.X = pos.X;
@@ -133,7 +133,7 @@ bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 **	calls it (no caller of 0x42F360, no other reference to 0xAE71D0): its own file, kept by the linker for its
 **	non-inline functions. No string names the file or the class (D10, D137).
 **	Handle_Event's TrackMouseCounter asserts carry input.h's __FILE__ on line 174: input.h's
-**	Unknown_Track_Mouse, inlined five times.
+**	Track_Mouse, inlined five times.
 **	The event: Key against Button, Flags non-zero for the release, Unknown04 / Unknown08 the position and
 **	Unknown0C the time (unsigned arithmetic against ClickTime: jbe / jae).
 */

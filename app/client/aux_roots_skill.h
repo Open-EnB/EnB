@@ -47,7 +47,7 @@ public:
 };
 
 // vtable 0xB03474 (e.g. Player.RPGInfo)
-// NAME 4: Net-7 AuxRPGInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 16 children = ours); C# PilotRpgInfo
+// NAME 2 net7: Net-7 AuxRPGInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 16 children = ours); C# PilotRpgInfo
 class DeltaRPGInfoClass : public DeltaContainer
 {
 public:

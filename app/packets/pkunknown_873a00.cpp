@@ -16,7 +16,7 @@ bool MoneyPacketDataClass::Read(LinearBuffer *buffer)
 	return(true);
 }
 
-int MoneyPacketDataClass::Get_Size()
+int MoneyPacketDataClass::Get_Encoded_Size()
 {
 	return(sizeof(__int64));
 }

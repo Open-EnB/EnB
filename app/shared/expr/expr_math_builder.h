@@ -132,7 +132,7 @@ public:
 		if (tree == NULL) {
 			return NULL;
 		}
-		if (m_lexer->Has_Error() || m_lexer->Has_Token()) {
+		if (m_lexer->Is_Error() || m_lexer->Has_Token()) {
 			delete tree;
 			return NULL;
 		}

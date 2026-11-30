@@ -27,7 +27,7 @@ public:
 	RenderObjClass *Create_Render_Obj(const char *name, float scale, float *hsv) { return Create_Render_Obj(name, scale, *(Vector3 *)hsv); }
 	RenderObjClass *Unknown_78(const char *name, float scale, float *hsv) { return Create_Render_Obj(name, scale, *(Vector3 *)hsv); }	// NAME 1 [Unknown_78]: compatibility alias for Create_Render_Obj
 
-	private: void Post_Process(RenderObjClass *robj);										// NAME 3 [Post_Process]: its profile string
+	private: void Post_Process(RenderObjClass *robj);										// NAME 3 agree qwen+sonnet: its profile string
 	void Make_Mesh_Unique(RenderObjClass *robj, bool geometry, bool colors);	// NAME 5: EA hueshift enbassetmgr.h
 	void Make_HLOD_Unique(RenderObjClass *robj, bool geometry, bool colors);	// NAME 5: EA hueshift enbassetmgr.h
 	void Make_Unique(RenderObjClass *robj, bool geometry, bool colors);			// NAME 5: EA hueshift enbassetmgr.h
@@ -40,11 +40,11 @@ public:
 	void Recolor_Mesh(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
 	void Recolor_HLOD(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
 	void Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv);					// NAME 5: EA hueshift enbassetmgr.h
-	void Recolor_Sphere(RenderObjClass *robj, float *hsv);							// NAME 3 [Recolor_Sphere]: EA hueshift style for CLASSID_SPHERE
-	void Recolor_Ring(RenderObjClass *robj, float *hsv);							// NAME 3 [Recolor_Ring]: EA hueshift style for CLASSID_RING
+	void Recolor_Sphere(RenderObjClass *robj, float *hsv);							// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE
+	void Recolor_Ring(RenderObjClass *robj, float *hsv);							// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_RING
 	void Recolor_Asset(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
 	void Unknown_48ECA0(TextureClass **textures, unsigned count);					// NAME 1 [Unknown_48ECA0, textures, count]: neutral (D10)
 };
-extern ENBAssetManager *AssetManager;	// NAME 3 [AssetManager]: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
+extern ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 
 #endif

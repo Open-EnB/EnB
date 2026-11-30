@@ -15,27 +15,27 @@
 #include "..\shared\g_assert.h"
 
 // @0x45D9E0
-Unknown45D9E0Class::Unknown45D9E0Class(RsTrackClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager) :
-	ProjectionSourceClass((owner->Unknown8C & 0x80) != 0, def, manager),
+ProjectionCasterClass::ProjectionCasterClass(RsTrackClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager) :
+	ProjectionSourceClass((owner->Flags & 0x80) != 0, def, manager),
 	Owner(owner)
 {
 	Create_Projection();
 }
 
 // @0x45DBB0
-RenderObjClass *Unknown45D9E0Class::Peek_Render_Obj(void)
+RenderObjClass *ProjectionCasterClass::Peek_Render_Obj(void)
 {
 	return(Owner->Peek_Render_Object());
 }
 
 // @0x45DBE0
-Matrix3D Unknown45D9E0Class::Get_Transform(void)
+Matrix3D ProjectionCasterClass::Get_Transform(void)
 {
 	return(Owner->Get_Transform());
 }
 
 // @0x45DC60
-uint32 Unknown45D9E0Class::Get_Type_ID(void)
+uint32 ProjectionCasterClass::Get_Type_ID(void)
 {
 	return((uint32)Owner);
 }
@@ -56,7 +56,7 @@ Unknown45DC80Class::~Unknown45DC80Class()
 void Unknown45DC80Class::Add_Projector(TexProjectClass *texProject)
 {
 	G_ASSERT(texProject != NULL);
-	ProjectorList.Add(texProject);
+	Projectors.Add(texProject);
 }
 
 // @0x45DF90
@@ -68,8 +68,8 @@ bool Unknown45DC80Class::Intersects(const OBBoxClass &box)
 // @0x45DFC0
 void Unknown45DC80Class::Unknown_45DFC0(RenderInfoClass &rinfo)
 {
-	if (!ProjectorList.Is_Empty()) {
-		TexProjListIterator it(&ProjectorList);
+	if (!Projectors.Is_Empty()) {
+		TexProjListIterator it(&Projectors);
 		for (it.First(); !it.Is_Done(); it.Next()) {
 			rinfo.Push_Material_Pass(it.Peek_Obj()->Peek_Material_Pass());
 		}
@@ -79,8 +79,8 @@ void Unknown45DC80Class::Unknown_45DFC0(RenderInfoClass &rinfo)
 // @0x45E030
 void Unknown45DC80Class::Unknown_45E030(RenderInfoClass &rinfo)
 {
-	while (!ProjectorList.Is_Empty()) {
-		ProjectorList.Release_Head();
+	while (!Projectors.Is_Empty()) {
+		Projectors.Release_Head();
 		rinfo.Pop_Material_Pass();
 	}
 }
@@ -102,5 +102,5 @@ void *Unknown45DC80Class::Get_Projection_Object_ID(void)
 **	push 0xCF). The caster's base constructor releases ProjectionDef before taking def: the client's
 **	optimizer drops that release (the member is NULL) but keeps the unwind states it adds (state 2 before
 **	Create_Projection). The receiver's destructor is declared (the client stores its vtables first).
-**	UseBlob is bit 7 of RsTrackClass::Unknown8C ((x & 0x80) != 0 gives the client's shr al, 7).
+**	UseBlob is bit 7 of RsTrackClass::Flags ((x & 0x80) != 0 gives the client's shr al, 7).
 */

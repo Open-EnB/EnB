@@ -4,15 +4,15 @@
 #include "..\..\wwmath\wwmath.h"
 
 // One faded value: Value moves to Target at Rate per second (Set: over a time; Update: one frame on)
-class ScreenFadeValueClass	// NAME 1: neutral (D10)
+class ScreenFadeValueClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	ScreenFadeValueClass() : Value(0.0f), Target(0.0f), Rate(0.0f) {}
+	ScreenFadeValueClass() : Current(0.0f), Target(0.0f), Rate(0.0f) {}
 	void Set(float target, float time);	// 0x7FF010  // NAME 2: what it does
-	void Update(float seconds);			// 0x7FF060  // NAME 2: what it does
+	void Update(float seconds);			// 0x7FF060  // NAME 3 agree qwen+sonnet: what it does
 
-	float Value;	// +0x00  // NAME 2: what it holds
-	float Target;	// +0x04  // NAME 2: what it holds
+	float Current;	// +0x00  // NAME 3 agree qwen+sonnet; was Value: what it holds
+	float Target;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 	float Rate;		// +0x08  // NAME 2: what it holds
 	int Unknown0C;	// +0x0C (the objects are 0x10 apart)
 };
@@ -21,32 +21,32 @@ void ScreenFadeValueClass::Set(float target, float time)
 {
 	Target = target;
 	if (time < 0.0001f) {
-		Value = target;
+		Current = target;
 		Rate = 0.0f;
 	} else {
-		Rate = (target - Value) / time;
+		Rate = (target - Current) / time;
 	}
 }
 
 void ScreenFadeValueClass::Update(float seconds)
 {
 	float step = seconds * Rate;
-	if (WWMath::Fabs(step) > WWMath::Fabs(Target - Value)) {
-		Value = Target;
+	if (WWMath::Fabs(step) > WWMath::Fabs(Target - Current)) {
+		Current = Target;
 	} else {
-		Value += step;
+		Current += step;
 	}
 }
 
 // the client's initialisers, in this order: 0xBE8B90, 0xBE8B60, 0xBE8B80, 0xBE8B50, 0xBE8B70, 0xBE8BA0, 0xBE8B40
-static ScreenFadeValueClass Letterbox;	// 0xBE8B90  // NAME 2: Enable_Letterbox's (0x7FF830)
-static ScreenFadeValueClass Opacity;	// 0xBE8B60  // NAME 2: Set_Screen_Fade_Opacity's (0x7FFBE0)
+static ScreenFadeValueClass Letterbox;	// 0xBE8B90  // NAME 3 agree qwen+sonnet: Enable_Letterbox's (0x7FF830)
+static ScreenFadeValueClass Opacity;	// 0xBE8B60  // NAME 3 agree qwen+sonnet: Set_Screen_Fade_Opacity's (0x7FFBE0)
 static ScreenFadeValueClass Red;		// 0xBE8B80  // NAME 2: Set_Screen_Fade_Color's first (0x7FFA30)
-static ScreenFadeValueClass Green;		// 0xBE8B50  // NAME 2: Set_Screen_Fade_Color's second
+static ScreenFadeValueClass Green;		// 0xBE8B50  // NAME 3 agree qwen+sonnet: Set_Screen_Fade_Color's second
 static ScreenFadeValueClass Blue;		// 0xBE8B70  // NAME 2: Set_Screen_Fade_Color's third
 static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)
 static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)
-static Render2DClass *Renderer;		// 0xBE8BAC  // NAME 2: what it holds
+static Render2DClass *Renderer;		// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
@@ -82,16 +82,16 @@ void Unknown_7FF3D0()
 	Green.Update(seconds);
 	Blue.Update(seconds);
 	Renderer->Reset();
-	if (Opacity.Value > 0.0f) {
+	if (Opacity.Current > 0.0f) {
 		RectClass screen(-1.0f, -1.0f, 1.0f, 1.0f);
-		unsigned long color = (int)(Opacity.Value * 255.0f);
-		color = (color << 8) | (int)(Red.Value * 255.0f);
-		color = (color << 8) | (int)(Green.Value * 255.0f);
-		color = (color << 8) | (int)(Blue.Value * 255.0f);
+		unsigned long color = (int)(Opacity.Current * 255.0f);
+		color = (color << 8) | (int)(Red.Current * 255.0f);
+		color = (color << 8) | (int)(Green.Current * 255.0f);
+		color = (color << 8) | (int)(Blue.Current * 255.0f);
 		Renderer->Add_Quad(screen, color);
 	}
-	if (Letterbox.Value > 0.0f) {
-		float height = Letterbox.Value * 0.125f;
+	if (Letterbox.Current > 0.0f) {
+		float height = Letterbox.Current * 0.125f;
 		bar.Set(0.0f, 0.0f, 1.0f, height);
 		Renderer->Add_Quad(bar, 0xFF000000);
 		bar.Set(0.0f, 1.0f - height, 1.0f, 1.0f);

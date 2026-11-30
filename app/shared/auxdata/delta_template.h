@@ -24,7 +24,7 @@
 #include "linearbu.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaTemplateClass : public DeltaClass  // NAME 3: by convention (D24) from the client's file delta_template.h
+template<class T> class DeltaTemplateClass : public DeltaClass  // NAME 2 d24: by convention (D24) from the client's file delta_template.h
 {
 public:
 	// in class, as the client's objects show: an object numbers the types whose constructors it compiles (the
@@ -36,7 +36,7 @@ public:
 	virtual bool Write(LinearBuffer &buf);				// +0x30 (float: 0x4A6E60)
 
 	// stores the value and reports the change through Unknown_34 (inlined in 0x4A6590)
-	void Set_Value(const T &value)  // NAME 2: describes what it does
+	void Set_Value(const T &value)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 		if (Value != value) {
 			Value = value;
@@ -44,7 +44,7 @@ public:
 		}
 	}
 
-	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyClass)  // NAME 2: describes what it does
+	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyClass)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)
 };
@@ -62,7 +62,7 @@ public:
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A81D0
 	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A8270
 
-	void Set_Value(const DurationClass &value)  // NAME 2: describes what it does
+	void Set_Value(const DurationClass &value)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 		if (Value != value) {
 			Value = value;
@@ -70,8 +70,8 @@ public:
 		}
 	}
 
-	const DurationClass &Get_Value() const;	// out of line in ui_scan.cpp 0x60E6A0 (0x60ECD0)  // NAME 2: describes what it does
-	DurationClass Value;	// +0x88 (8-aligned)  // NAME 2: describes what it does
+	const DurationClass &Get_Value() const;	// out of line in ui_scan.cpp 0x60E6A0 (0x60ECD0)  // NAME 3 agree qwen+sonnet: describes what it does
+	DurationClass Value;	// +0x88 (8-aligned)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	static int UnknownGlobal;	// 0xBE3AA4
 };
@@ -115,20 +115,20 @@ template<class T> bool DeltaTemplateClass<T>::Read(LinearBuffer &buf, const Dura
 }
 
 // The field's value for the encoder (float: vtable 0xAEAF1C)
-template<class T> class DeltaTemplateAccessorClass : public KVAccessorClass<T>  // NAME 2: describes what it does
+template<class T> class DeltaValueAccessorClass : public KVAccessorClass<T>  // NAME 3 agree qwen+sonnet; was DeltaTemplateAccessorClass: describes what it does
 {
 public:
-	DeltaTemplateAccessorClass(DeltaTemplateClass<T> *owner) : Owner(owner) {}
+	DeltaValueAccessorClass(DeltaTemplateClass<T> *owner) : Owner(owner) {}
 	virtual const T &Get() { return Owner->Value; }								// float: 0x4A6EE0
 	virtual void Set(const T &value) { Owner->Set_Value(value); }			// float: 0x4A6F00
-	virtual KVAccessorClass<T> *Clone() const { return new DeltaTemplateAccessorClass<T>(Owner); }	// float: 0x4A6F40
+	virtual KVAccessorClass<T> *Clone() const { return new DeltaValueAccessorClass<T>(Owner); }	// float: 0x4A6F40
 
-	DeltaTemplateClass<T> *Owner;		// +0x04  // NAME 2: describes what it does
+	DeltaTemplateClass<T> *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 template<class T> void DeltaTemplateClass<T>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Value(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<T>(this));
+	visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaValueAccessorClass<T>(this));
 }
 
 #endif //__DELTA_TEMPLATE_H

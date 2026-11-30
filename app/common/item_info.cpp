@@ -13,9 +13,9 @@
 enum FieldTypeEnum  // NAME 2: the client's FT_NONE
 {
 	FT_NONE = 0,	// the client's G_ASSERT 'FieldTypes[lp] != FT_NONE'
-	FT_INT = 1,		// NAME 2: '_ItemField.Is_Int'
-	FT_FLOAT = 2,	// NAME 2: '_ItemField.Is_Float'
-	FT_STRING = 4	// NAME 2: '_ItemField.Is_String'
+	FT_INT = 1,		// NAME 3 agree qwen+sonnet: '_ItemField.Is_Int'
+	FT_FLOAT = 2,	// NAME 3 agree qwen+sonnet: '_ItemField.Is_Float'
+	FT_STRING = 4	// NAME 3 agree qwen+sonnet: '_ItemField.Is_String'
 };
 
 // Each field's type, by its ItemInfoEnum value (0xBF34E0; the static initialiser 0x83F320 fills it)
@@ -106,7 +106,7 @@ inline ItemFieldClass::ItemFieldClass()
 
 static ItemFieldClass _ItemField;	// 0xBF34E0
 
-static const char *DeltaSeparator = "^";	// 0xBAE1FC (between the fields of a delta string)  // NAME 1: what it is
+static const char *DeltaSeparator = "^";	// 0xBAE1FC (between the fields of a delta string)  // NAME 3 agree qwen+sonnet: what it is
 
 // 0x83F490 (the fill a loop: a memset sets edi after ecx / eax)
 ItemInfoClass::ItemInfoClass()
@@ -493,7 +493,7 @@ std::string ItemInfoClass::Get_Delta()
 			char id[64];
 			_snprintf(id, sizeof(id), "%d:", field->ItemInfo);
 			std::string text = id;
-			char value[64];
+			char value[64];	// NAME 3 agree qwen+sonnet
 			if (_ItemField.Is_String(field->ItemInfo)) {
 				text += field->String;
 			} else if (_ItemField.Is_Float(field->ItemInfo)) {
@@ -533,7 +533,7 @@ void ItemInfoClass::Apply_Delta(const std::string &delta)
 {
 	Reset_Fields();
 	std::vector<std::string> fields;
-	String_Split(fields, delta, std::string(DeltaSeparator));
+	Split_String(fields, delta, std::string(DeltaSeparator));
 	for (std::vector<std::string>::iterator it = fields.begin(); it != fields.end(); ++it) {
 		int field_separator = it->find(':');
 
@@ -560,7 +560,7 @@ void ItemInfoClass::Apply_Delta(const std::string &delta)
 			continue;
 		}
 		int value_start = field_separator + 1;
-		std::string value = it->substr(value_start);
+		std::string value = it->substr(value_start);	// NAME 3 agree qwen+sonnet
 		if (_ItemField.Is_String(item_info)) {
 			Set_String((ItemInfoEnum)item_info, value.c_str());
 			continue;

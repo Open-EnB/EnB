@@ -37,26 +37,26 @@ public:
 	virtual void Set_Position(const Vector3 &v);						// +0x54 0x7B31F0
 
 	void Unknown_7B3440(std::vector<Vector3> &points);	// 0x7B3440  // NAME 1 [points]: what it walks
-	void Unknown_7B3690(bool on);						// 0x7B3690  // NAME 1 [on]: neutral
+	void Set_Highlight(bool on);						// 0x7B3690	// NAME 5 thunk probable [on 1]; was Unknown_7B3690
 	void Unknown_7B3700(bool on);						// 0x7B3700  // NAME 1 [on]: neutral
 	void Unknown_7B3770(const Vector2 &min, const Vector2 &max, bool resize);	// 0x7B3770: the quad from min to max  // NAME 1 [min, max, resize]: what it does with them
 	void Unknown_7B3C60();								// 0x7B3C60 (no caller; inlined in 0x7B31F0 and 0x7B3770): the name placed at the position plus NameOffset
 	void Unknown_7B3CD0();								// 0x7B3CD0 (no caller): the blinking colour
 
-	struct UVFlagsStruct  // NAME 1: what it holds (initialised first, before Name: a member with its own constructor)
+	struct UVFlagsStruct  // NAME 3 agree qwen+sonnet: what it holds (initialised first, before Name: a member with its own constructor)
 	{
 		UVFlagsStruct(int swap) { SwapUV = swap; FlipU = true; FlipV = true; }
-		unsigned char SwapUV : 1;						// bit 0: the system's HashID & 1  // NAME 1: what 0x7B3770 does with it
-		unsigned char FlipU : 1;						// bit 1: 0x7B3440, the farthest point's X > 0  // NAME 1: what 0x7B3770 does with it
-		unsigned char FlipV : 1;						// bit 2: 0x7B3440, its Y < 0  // NAME 1: what 0x7B3770 does with it
+		unsigned char SwapUV : 1;						// bit 0: the system's HashID & 1  // NAME 3 agree qwen+sonnet: what 0x7B3770 does with it
+		unsigned char FlipU : 1;						// bit 1: 0x7B3440, the farthest point's X > 0  // NAME 3 agree qwen+sonnet: what 0x7B3770 does with it
+		unsigned char FlipV : 1;						// bit 2: 0x7B3440, its Y < 0  // NAME 3 agree qwen+sonnet: what 0x7B3770 does with it
 	} UVFlags;											// +0xF4  // NAME 1: what it holds
-	RefCountPtr<FontSys> Name;							// +0xF8: 'GALAXY_MAP_SYSTEM_NAME' with the system's name  // NAME 1: what it shows
-	RefCountPtr<TextureClass> Texture;					// +0xFC: sm_system00.tga  // NAME 1: what it holds
-	RefCountPtr<VertexMaterialClass> Material;			// +0x100  // NAME 1: what it holds
+	RefCountPtr<FontSys> Name;							// +0xF8: 'GALAXY_MAP_SYSTEM_NAME' with the system's name  // NAME 3 agree qwen+sonnet: what it shows
+	RefCountPtr<TextureClass> Texture;					// +0xFC: sm_system00.tga  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<VertexMaterialClass> Material;			// +0x100  // NAME 3 agree qwen+sonnet: what it holds
 	Vector3 Color;										// +0x104: the system's +0x20, the material's emissive  // NAME 1: what it holds
-	Vector2 NameOffset;									// +0x110: from the quad and Placement (0x7B3770)  // NAME 1: what it holds
-	unsigned int Blink;									// +0x118: non-zero while blinking, the time  // NAME 1: what it does
-	int Placement;										// +0x11C: the system's +0x3C, 0..3: where the name goes  // NAME 1: what it decides
+	Vector2 NameOffset;									// +0x110: from the quad and Placement (0x7B3770)  // NAME 3 agree qwen+sonnet: what it holds
+	unsigned int Blink;									// +0x118: non-zero while blinking, the time  // NAME 3 agree qwen+sonnet: what it does
+	int Placement;										// +0x11C: the system's +0x3C, 0..3: where the name goes  // NAME 3 agree qwen+sonnet: what it decides
 };
 
 // The line between two sectors. 0xFC bytes, table 0xB05CAC
@@ -71,8 +71,8 @@ public:
 	bool Unknown_7B3F00(INIClass &ini, const char *name, const Vector3 &color, RefCountPtr<RenderObjClass> from, RefCountPtr<RenderObjClass> to);	// 0x7B3F00  // NAME 1 [ini, name, color, from, to]: what 0x7ACEF0 passes, the FAIL_IFs' 'from' / 'to'
 
 	Vector3 Color;											// +0xE8  // NAME 1: what it holds
-	bool Hidden;											// +0xF4: fades out while set (0x7AD090, 0x7AD850)  // NAME 1: what it does
-	float Fade;												// +0xF8: 0..1  // NAME 1: what it holds
+	bool Hidden;											// +0xF4: fades out while set (0x7AD090, 0x7AD850)  // NAME 3 agree qwen+sonnet: what it does
+	float Fade;												// +0xF8: 0..1  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

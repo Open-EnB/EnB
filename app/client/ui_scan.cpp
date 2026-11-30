@@ -19,16 +19,16 @@
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
 #include "ui_scan.h"
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 3: the FAIL_IF's
-};
+
+
+
+
+
+
+
 #include "..\shared\auth_product.h"
-extern unsigned int Unknown_BE5F34;		// (gadget.cpp's: the event mask)
-extern KernelEventClass Unknown_BE5EB0;	// (gadget.cpp's: the last event)
+
+
 static DurationClass UIScanInterruptDelay(2000);	// 0xBE5E10 (its initialiser 0x60D7D0): how long the threat's interrupt message stays  // NAME 1: neutral (D10)
 // 0xB8892C (the two target buttons, ids 6 and 7)
 static const char *UIScanButtonNames[] = {	// NAME 2: what it holds
@@ -52,7 +52,7 @@ ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
 ScannerInterface::~ScannerInterface()
 {
 	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 	}
 	REF_PTR_RELEASE(Verb);
 	delete InterruptInfo;
@@ -292,13 +292,13 @@ void ScannerInterface::Activate()
 }
 
 // @0x60E2C0
-void ScannerInterface::Unknown_5C()
+void ScannerInterface::Deactivate()
 {
 	if (Active) {
 		if (RObj->Peek_Scene() != NULL) {
 			RObj->Remove();
 		}
-		MFDInterface::Unknown_5C();
+		MFDInterface::Deactivate();
 	}
 }
 
@@ -477,16 +477,16 @@ void ScannerInterface::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (sclient != NULL) {
 		RadarSystemClass *radar = sclient->MainView->Radar;
-		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount; sclient.h declares the class as far as cpacket.cpp calls it)
+		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
 			if (Buttons[2]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[1], *(int *)&radar->Unknown00[0x48]);
+				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
 			} else if (Buttons[1]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[0], *(int *)&radar->Unknown00[0x48]);
+				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[0], radar->GutterCount);
 			}
 		}
 	}
 	Unknown_60F1A0(false);
-	UIMesh->Unknown_5B9410();
+	UIMesh->Process();
 	MFDInterface::Unknown_60();
 }
 
@@ -503,14 +503,14 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 {
 	ClientObjectClass *old = Object;
 	if (object != old) {
-		Unknown_80();
+		Partial_Deactivate();
 		if (old != NULL) {
-			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 			InterruptInfo->Unknown_60FEE0();
 		}
 		MFDInterface::Unknown_88(object);
 		if (object != NULL) {
-			Unknown_4F7EF0().Add(object, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+			Unknown_4F7EF0().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 		}
 		Unknown_60EFE0(object);
 		Verb->Set_Client_Object(Object);
@@ -524,7 +524,7 @@ UIScanThreatClass::~UIScanThreatClass()
 {
 	bool active = Owner->Is_Active();
 	if (active) {
-		Owner->Unknown_5C();
+		Owner->Deactivate();
 	}
 	Unknown_60FEE0();
 	if (active) {
@@ -541,12 +541,12 @@ UIScanThreatClass::~UIScanThreatClass()
 #include "co_player_relationship.h"
 template<class C> inline C *Unknown_Scan_Find_Field(char *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); } template<class C> inline C *Unknown_Scan_Find(char *const &root, const char *name) { return(Unknown_Scan_Find_Field<C>(root, name)); } template<class C> inline C *Unknown_Scan_Find_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Find(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Find_Field<C>(root, name); if (!t || !t->Unknown70) return(NULL); return(t); } template<class C> inline C *Unknown_Scan_Changed_Field(DeltaContainer *const &root, const AuxDataName &n) { DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return(t); } template<class C> inline C *Unknown_Scan_Changed(DeltaContainer *const &root, const AuxDataName &name) { C *t = Unknown_Scan_Changed_Field<C>(root, name); if (!t || t->Unknown70 <= 1) return(NULL); return(t); }	// NAME 1: neutral (D10): two inline layers (ui_analyze.cpp's form) send the finds out of line as the client (0x60E6A0, the char * root: 0x610290 / 0x514BD0; 0x60F1A0: 0x610370); auxdata.h's Unknown_Find_Set_Field, and one changed since (+0x70 above 1): ui_faction.cpp's
 
-static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass((unsigned int)client->Unknown10BC)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  // NAME 1: neutral (D10)
+static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass((unsigned int)client->CurrentTime)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  // NAME 1: neutral (D10)
 template<class C> inline C *Unknown_Find_Changed_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
 { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Unknown70 > 1) ? t : NULL); }
 #include "..\..\ww3d2\assetmgr.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: avatar.cpp's)
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);	// 0x496730 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, sort_level, dec_if_match]: ui_cpit.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496730 (ro_funcs.cpp)
+
 
 template DeltaTemplateClass<DurationClass> *Unknown_Find_Field<DeltaTemplateClass<DurationClass> >(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x610290)
 template DeltaString *Unknown_Find_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
@@ -569,26 +569,26 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 
 
 	G_ASSERT(InterruptInfo);
-	Unknown_80();
+	Partial_Deactivate();
 	InterruptInfo->Unknown18 = false;
 	if (!InterruptInfo->Unknown30) {
 		InterruptInfo->Unknown30 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi08c"));
 		if (InterruptInfo->Unknown30) {
 			Unknown_496AE0(InterruptInfo->Unknown30.Peek(), 0);
 			UIMesh->Peek_Mesh_Object()->Add_Sub_Object_To_Bone(InterruptInfo->Unknown30.Peek(), "BONE_INTER");
-			InterruptInfo->Unknown_Clear();
-			InterruptInfo->Unknown2C = new Unknown59E2C0Class(InterruptInfo->Unknown30.Peek(), &Layer, this, object, -1);
-			InterruptInfo->Unknown_Set_Sort_Level(8);
+			InterruptInfo->Clear();
+			InterruptInfo->ProgressDisplay = new Unknown59E2C0Class(InterruptInfo->Unknown30.Peek(), &Layer, this, object, -1);
+			InterruptInfo->Set_Sort_Level(8);
 		}
 	}
 	if (InterruptInfo->Unknown30) {
 		ClientObjectClass *target = Object;
 		if (!target || !target->AuxData) return;
-		InterruptInfo->Unknown2C->Unknown_59E600();
-		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client)); }
+		InterruptInfo->ProgressDisplay->Unknown_59E600();
+		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }
 		DeltaTemplateClass<DurationClass> *time = Unknown_Scan_Find<DeltaTemplateClass<DurationClass> >(target->AuxData, "InterruptibleActivationTime");
 		if (time) {
-			InterruptInfo->Unknown2C->Unknown_60ECA0(time->Get_Value());
+			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
 		}
 		RenderObjClass *robj = RObj;
 
@@ -616,25 +616,25 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		} else {
 			{ std::string &text = InterruptInfo->AbilityName; text.assign("Unknown Skill", strlen("Unknown Skill")); }
 		}
-		if (!InterruptInfo->Unknown14) {
-			InterruptInfo->Unknown14 = Create_Get(new FontSys("MFD_INTERRUPT", robj, NULL));
-			InterruptInfo->Unknown14->Set_Sort_Level(8);
+		if (!InterruptInfo->InterruptFont) {
+			InterruptInfo->InterruptFont = Create_Get(new FontSys("MFD_INTERRUPT", robj, NULL));
+			InterruptInfo->InterruptFont->Set_Sort_Level(8);
 		}
-		InterruptInfo->Unknown14->Change_Text(InterruptInfo->AbilityName.c_str(), 0);
-		InterruptInfo->Unknown14->Set_Hidden(0);
+		InterruptInfo->InterruptFont->Change_Text(InterruptInfo->AbilityName.c_str(), 0);
+		InterruptInfo->InterruptFont->Set_Hidden(0);
 		FactionFont->Set_Hidden(1);
 	}
 	Unknown_84();
 }
 
 // @0x60EC70
-void Unknown59E2C0Class::Unknown_60EC70(DurationClass time)
+void Unknown59E2C0Class::Set_Start_Time(DurationClass time)
 {
 	StartTime = time;
 }
 
 // @0x60ECA0
-void Unknown59E2C0Class::Unknown_60ECA0(DurationClass time)
+void Unknown59E2C0Class::Set_Activation_Time(DurationClass time)
 {
 	ActivationTime = time;
 }
@@ -656,7 +656,7 @@ SpaceClientClass *ScannerInterface::Get_Space_Client()
 
 
 // @0x60ED10
-void ScannerInterface::Unknown_60ED10(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
+void ScannerInterface::On_Relationship_Change(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Object()) return;
 	Unknown_60EFE0(object);
@@ -714,14 +714,14 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 		return;
 	}
 
-	LineDisplayClientClass *client = Client;
+	ClientClass *client = Client;	// NAME 2 builder
 
 
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
-	GutterColorSetStruct colors = Unknown_70B0A0(sclient, object);
+	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
 	ConFont->Set_Color(color.Color1);
 }
@@ -759,41 +759,41 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			case 0:
 				break;
 			case 1:
-				if (InterruptInfo->Unknown28 != 1) {
-					InterruptInfo->Unknown28 = 1;
+				if (InterruptInfo->InterruptState != 1) {
+					InterruptInfo->InterruptState = 1;
 					Unknown_60E6A0(object);
 				}
 				break;
 			case 2:
-				if (InterruptInfo->Unknown28 == 1) {
-					InterruptInfo->Unknown28 = 2;
-					InterruptInfo->Unknown14->Change_Text("Interrupted!", 0);
+				if (InterruptInfo->InterruptState == 1) {
+					InterruptInfo->InterruptState = 2;
+					InterruptInfo->InterruptFont->Change_Text("Interrupted!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->Unknown10BC);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
 				}
 				break;
 			case 3:
-				if (InterruptInfo->Unknown28 == 1) {
-					InterruptInfo->Unknown28 = 3;
-					InterruptInfo->Unknown14->Change_Text("Interruption Failed!", 0);
+				if (InterruptInfo->InterruptState == 1) {
+					InterruptInfo->InterruptState = 3;
+					InterruptInfo->InterruptFont->Change_Text("Interruption Failed!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->Unknown10BC);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
 				}
 				break;
 			case 4:
-				if (InterruptInfo->Unknown28 == 1) {
-					InterruptInfo->Unknown28 = 4;
-					InterruptInfo->Unknown14->Change_Text("Skill Activated!", 0);
+				if (InterruptInfo->InterruptState == 1) {
+					InterruptInfo->InterruptState = 4;
+					InterruptInfo->InterruptFont->Change_Text("Skill Activated!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->Unknown10BC);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
 				}
 				break;
 			case 5:
-				if (InterruptInfo->Unknown28 == 1) {
-					InterruptInfo->Unknown28 = 5;
-					InterruptInfo->Unknown14->Change_Text("Skill Deactivated", 0);
+				if (InterruptInfo->InterruptState == 1) {
+					InterruptInfo->InterruptState = 5;
+					InterruptInfo->InterruptFont->Change_Text("Skill Deactivated", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->Unknown10BC);
+					InterruptInfo->Unknown20 = DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime);
 				}
 				break;
 			default:
@@ -808,16 +808,16 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		}
 	}
 
-	if (InterruptInfo->Unknown2C) {
-		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)((ClientClass *)Get_Client())->Unknown10BC) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
+	if (InterruptInfo->ProgressDisplay) {
+		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)((ClientClass *)Get_Client())->CurrentTime) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
 			InterruptInfo->Unknown18 = false;
 			InterruptInfo->Unknown_Refresh();
 			expired = true;
 		}
-		if (InterruptInfo->Unknown2C) {
+		if (InterruptInfo->ProgressDisplay) {
 			DeltaTemplateClass<float> *progress = Unknown_Find_Set_Field<DeltaTemplateClass<float> >((DeltaContainer *)object->AuxData, "InterruptProgress");
-			InterruptInfo->Unknown2C->Unknown40 = progress ? progress->Value : 0.0f;
-			InterruptInfo->Unknown_Update();
+			InterruptInfo->ProgressDisplay->Unknown40 = progress ? progress->Value : 0.0f;
+			InterruptInfo->Update();
 
 
 
@@ -846,11 +846,11 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			FactionFont->Set_Hidden(0);
 			FactionFont->Change_Text("", 0);
 			int count = reputation->Faction.Children.size();
-			const std::string &name = CFactionDatabaseClass::Get_Name(std::string(faction->String));
+			const std::string &name = FactionDatabaseClass::Get_Name(std::string(faction->String));
 			FactionFont->Set_Color(Vector3(0.7f, 0.7f, 0.7f));
 			for (int i = 0; i < count; i++) {
-				const char *entry_name = ((DeltaFaction *)reputation->Faction.Children[i])->Name.Get(); // NAME 2: the faction entry string used by the null check and comparison
-				if (entry_name && strcmp(entry_name, faction->String) == 0) {
+				const char *faction_name = ((DeltaFaction *)reputation->Faction.Children[i])->Name.Get(); // NAME 3 agree qwen+sonnet; was entry_name: the faction entry string used by the null check and comparison
+				if (faction_name && strcmp(faction_name, faction->String) == 0) {
 					int reaction = (int)((DeltaFaction *)reputation->Faction.Children[i])->Reaction.Value;
 					if (reaction >= 2000) {
 						FactionFont->Set_Color(Vector3(0.1f, 1.0f, 0.1f));
@@ -999,7 +999,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 
 
 // @0x60FBA0
-UIScanThreatClass::UIScanThreatClass(ScannerInterface *owner) : Owner(owner), AbilityName(""), Unknown18(false), Unknown20(0), Unknown28(0), Unknown2C(NULL)
+UIScanThreatClass::UIScanThreatClass(ScannerInterface *owner) : Owner(owner), AbilityName(""), Unknown18(false), Unknown20(0), InterruptState(0), ProgressDisplay(NULL)
 {
 }
 
@@ -1008,7 +1008,7 @@ void UIScanThreatClass::Unknown_Refresh()
 {
 	bool active = Owner->Is_Active();
 	if (active) {
-		Owner->Unknown_5C();
+		Owner->Deactivate();
 	}
 	Unknown_60FEE0();
 	if (active) {
@@ -1017,23 +1017,23 @@ void UIScanThreatClass::Unknown_Refresh()
 }
 
 // @0x60FD90
-void UIScanThreatClass::Unknown_Update()
+void UIScanThreatClass::Update()
 {
-	Unknown2C->Unknown38 = (InterruptStateType)Unknown28;
-	if (Unknown2C) {
-		Unknown2C->Unknown_10();
+	ProgressDisplay->Unknown38 = (InterruptStateType)InterruptState;
+	if (ProgressDisplay) {
+		ProgressDisplay->Unknown_10();
 	}
 }
 
 // @0x60FDC0
-void UIScanThreatClass::Unknown_Clear()
+void UIScanThreatClass::Clear()
 {
-	if (Unknown2C) {
-		Unknown2C->Unknown_59E970();
-		delete Unknown2C;
-		Unknown2C = NULL;
+	if (ProgressDisplay) {
+		ProgressDisplay->Unknown_59E970();
+		delete ProgressDisplay;
+		ProgressDisplay = NULL;
 	}
-	Unknown28 = 0;
+	InterruptState = 0;
 	AbilityName = "";
 	Unknown18 = false;
 }
@@ -1053,10 +1053,10 @@ void UIScanThreatClass::Unknown_Clear()
 void UIScanThreatClass::Unknown_60FEE0()
 {
 	G_ASSERT(Get_Interface()->Is_Partially_Deactivated() || !Get_Interface()->Is_Active());
-	Unknown_Clear();
-	if (Unknown14) {
-		Unknown14->Change_Text("", 0);
-		Unknown14->Set_Hidden(1);
+	Clear();
+	if (InterruptFont) {
+		InterruptFont->Change_Text("", 0);
+		InterruptFont->Set_Hidden(1);
 	}
 	if (Unknown30) {
 		Unknown30->Remove();
@@ -1066,7 +1066,7 @@ void UIScanThreatClass::Unknown_60FEE0()
 
 
 // @0x610010
-void UIScanThreatClass::Unknown_Set_Sort_Level(int sort_level)
+void UIScanThreatClass::Set_Sort_Level(int sort_level)
 {
 	Unknown_496730(Unknown30.Peek(), sort_level, 1);
 }

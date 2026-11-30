@@ -38,46 +38,46 @@
 #include "..\client\ui_registration.h"
 
 // dbgmgr.cpp's log (the step texts, D38)
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
-void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Unknown_Debug_End_Step(const char *text);		// NAME 1 [Unknown_Debug_End_Step]: 0x50A1E0 (dbgmgr.cpp)
-void Unknown_509E70();								// NAME 1 [Unknown_509E70]: dbgmgr.cpp, opens the log ('Earth and Beyond')
-void Unknown_509EB0();								// NAME 1 [Unknown_509EB0]: dbgmgr.cpp, closes it (the allocation count assert, WWMemoryLog's Release_Log)
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+#include "..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Printf, Unknown_Debug_Begin_Step, Debug_End_Step, Unknown_509E70 (opens the log), Unknown_509EB0 (closes it)
+
+
+
+
+#include "..\shared\message.h"	// Message_Info (D198)
 
 // ui_registration.h: Unknown_5FAD50, Unknown_5FADE0
 // dialogs (optdlg.cpp's neighbours)
 #include "..\common\unknown_847d20.h"					// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
-bool Unknown_846C90();								// NAME 1 [Unknown_846C90]: the -MENU dialog; false ends the program
+#include "..\common\optdlg.h"	// Unknown_846C90: the -MENU dialog; false ends the program
 
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
-int Unknown_445330(EXCEPTION_POINTERS *info);		// NAME 1 [Unknown_445330]: Exception_Handler(code, info) (cdecl)  // NAME 1 [info]: its type
-void Unknown_445350();								// NAME 1 [Unknown_445350]: the application's exception callback
-char *Unknown_445560();								// NAME 1 [Unknown_445560]: string resource 1
-char *Unknown_445590();								// NAME 1 [Unknown_445590]: string resource 2
-char *Unknown_445610();								// NAME 1 [Unknown_445610]: 'Release'
-int Unknown_445420(int unknown, int active);			// NAME 1 [Unknown_445420]: WM_ACTIVATEAPP: the kernel's rendering on / off  // NAME 1 [unknown, active]: its reads
-int Unknown_4454A0(int unknown, int unknown2);			// NAME 1 [Unknown_4454A0]: WM_DESTROY  // NAME 1 [unknown, unknown2]: neutral
-int Unknown_4454C0(int unknown, int unknown2);			// NAME 1 [Unknown_4454C0]: WM_CLOSE  // NAME 1 [unknown, unknown2]: neutral
-extern unsigned long Unknown_BDBE4C;				// NAME 1 [Unknown_BDBE4C]: GetTickCount at start-up (main.cpp)
+#include "main.h"	// main.cpp's: Unknown_445330 (Exception_Handler), Application_Exception_Callback, the WM_ACTIVATEAPP / WM_DESTROY / WM_CLOSE handlers
+#include "unknown_445560.h"	// Unknown_445560 / Get_Build_Date / Unknown_445610 (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
+
+
+
+
+
+
+
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
-HWND Unknown_431CA0(HINSTANCE instance, int width, int height, bool topmost);	// NAME 1 [Unknown_431CA0]: registers the class, makes the 'Earth & Beyond' window (w32window.cpp)  // NAME 1 [instance, width, height, topmost]: what WinMain passes
-void Unknown_42E4A0(HWND window);					// NAME 1 [Unknown_42E4A0]: input.cpp's start-up (input.ini, the DirectInput devices)  // NAME 1 [window]: what WinMain passes
-bool Unknown_42EE00(bool enable);				// NAME 1 [Unknown_42EE00, enable]: input.cpp's key repeat (the 'KeyRepeatCount' assert)
-void Unknown_42E7B0();								// NAME 1 [Unknown_42E7B0]: input.cpp's shut-down
-void Unknown_42F940(int message, int (*handler)(int, int));	// NAME 1 [Unknown_42F940]: adds a window-message handler  // NAME 1 [message, handler]: what WinMain passes
-void Unknown_42FAC0(int message, int (*handler)(int, int));	// NAME 1 [Unknown_42FAC0]: removes it
-bool Unknown_4581E0();								// NAME 1 [Unknown_4581E0]: the render state class's start-up (a critical section, an event; rs.cpp)
-void Unknown_458250();								// NAME 1 [Unknown_458250]: its shut-down
-void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's start-up  // NAME 1 [window]: what WinMain passes
-void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
-extern int Unknown_BDADB8;							// NAME 1 [Unknown_BDADB8]: display.cpp's (0: no display; WinMain skips to the assets)
-void Unknown_684E00();								// NAME 1 [Unknown_684E00]: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
-extern char Unknown_B8F870[];						// NAME 1 [Unknown_B8F870]: the 768-byte palette, WW3D::Init's default palette
-void Unknown_6832C0();								// NAME 1 [Unknown_6832C0]: deffont.cpp's start-up ('!FontData[style]')
-void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-down
+#include "..\input\w32window.h"	// Create_Main_Window: the 'Earth & Beyond' window
+#include "..\input\input.h"	// Unknown_42E4A0 (start-up), Unknown_42EE00 (key repeat), Unknown_42E7B0 (shut-down)
+
+
+#include "..\input\winmsg.h"	// Unknown_42F940 / Remove_Message_Handler: the window-message handlers
+
+#include "..\shared\rs.h"	// Unknown_4581E0 / Unknown_458250: the render state class's start-up and shut-down
+
+#include "..\display\display.h"	// Unknown_442AC0 / Unknown_442FF0 (display.cpp's start-up / shut-down), Display_Window
+
+
+#include "..\client\deffont.h"	// Load_Default_Palette, Default_Palette (WW3D::Init's), Unknown_6832C0 / Unknown_683940
+
+
+
 #include "..\..\ww3d2\dx8wrapper.h"				// DX8Wrapper::Get_Current_Caps (0xC006A0 is DX8Wrapper::CurrentCaps; +0xDD
 													// DX8Caps::SupportDXTC): WinMain's texture reduction
 
@@ -106,30 +106,30 @@ void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-dow
 
 
 
-// sound_manager.cpp's sound manager (0x340 bytes)
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
-{
-public:
-	SoundManagerClass();							// 0x75AB10
-	~SoundManagerClass();							// 0x75AC50
-	char Unknown00[0x340];
-};
-extern SoundManagerClass *SoundManager;				// 0xBE82A4  // NAME 2: what it holds
+#include "..\client\sound_manager.h"	// SoundManagerClass (0x340 bytes)
 
-// The font system's four objects (fontdatabase.h's declarations clash with tsk_game.h's 0xBE67B8: see the notes)
-class FontDatabaseClass { public: FontDatabaseClass(); ~FontDatabaseClass(); char Unknown00[0xC8]; };	// 0x6BE5C0, 0x6BEBF0 (fontdatabase.h)
-class FontManagerClass { public: FontManagerClass(); ~FontManagerClass(); char Unknown00[0x1C]; };		// 0x6D16E0, 0x6D1920 (fontmanager.h)
-class FontStringFilesClass { public: FontStringFilesClass(); ~FontStringFilesClass(); char Unknown00[0x18]; };	// 0x6C4C80, 0x6C4F50 (fontdatabase.h)
-class Unknown_6BCFB0Class { public: Unknown_6BCFB0Class(); ~Unknown_6BCFB0Class(); char Unknown00[0x18]; };	// NAME 1 [Unknown_6BCFB0Class]: 0x6BCFB0, 0x6BD060
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1: neutral (D10)
-extern Unknown_6BCFB0Class *Unknown_BE67B4;			// NAME 1 [Unknown_BE67B4]: neutral (D10)
+
+
+
+
+
+
+
+
+// The font system's four objects: fontdatabase.h's FontDatabaseClass (0xBE67B8) and FontStringFilesClass (0xBE67BC),
+#include "..\client\fontmanager.h"	// FontManagerClass (0xBE67C4) over fontdatabase.h
+#include "..\client\unknown_fontsound.h"	// Unknown_6BCFB0Class (0xBE67B4)
+
+
+
+
 
 // The other managers WinMain makes
-class Unknown_790560Class { public: Unknown_790560Class(); ~Unknown_790560Class(); char Unknown00[0x14]; };	// NAME 1 [Unknown_790560Class]: the personality manager (personalities\%sPersonality%02d.ini); 0x790560, 0x790870
-void Unknown_790940(Unknown_790560Class *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
-extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutral (D10)
+#include "..\client\personality.h"	// PersonalityManagerClass (0x790560, 0x790870), Unknown_790940, ThePersonalityManager
+
+
 #include "..\client\starbase_lights.h"	// the starbase lights manager (starbase_lights.ini); 0x764480, 0x7644F0, 0x764510
-// (starbase_lights.h: Unknown_764480Class, Unknown_764510 and Unknown_BE82D0;
+// (starbase_lights.h: StarbaseLightsManagerClass, Unknown_764510 and TheStarbaseLightsManager;
 // one line each before, kept for the line numbers below)
 #include "..\client\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
 // 0xBE67BC: sclient.h declares it (FontStringFilesClass *, P-H12-3)
@@ -151,7 +151,7 @@ extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutra
 **	* No EH frame although the ComboFileFactoryClass local and the file_auto_ptr have destructors: the
 **	  file compiles to the client's bytes with the app flags (/GX) all the same.
 **	* 0x7CA2D0 (the function-static settings store) is called once before DX8WebBrowser::Initialize, its
-**	  value unused, and twice at the end around 0x7CB3D0 (tsk_game.h's Unknown_7CA2D0Class).
+**	  value unused, and twice at the end around 0x7CB3D0 (tsk_game.h's SettingsStoreClass).
 **	* The kernel's slot +0x00 (KernelClass::Cycle_Focus) right after `new KernelClass`; the WM_ACTIVATEAPP
 **	  (0x1C), WM_DESTROY (2) and WM_CLOSE (0x10) handlers 0x445420, 0x4454A0, 0x4454C0 go to 0x42F940 and
 **	  come off with 0x42FAC0.
@@ -161,10 +161,10 @@ extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutra
 **	  _TheSimpleFileFactory and _TheWritingFileFactory (the last used as a SimpleFileFactoryClass);
 **	  0xC1E1B4 / 0xC1E1B8 are win.cpp's MainWindow and ProgramInstance; 0xBFAEE0 is
 **	  WW3DAssetManager::TheInstance (Delete_This, twice).
-**	* The font globals: tsk_game.h's fontDatabase and sclient.h's Unknown_BE67BC have fontdatabase.h's
-**	  types, FontDatabaseClass * and FontStringFilesClass * (P-H12-3, 2026-11-03); this file still declares
-**	  the four font classes as far as it uses them (their constructors and destructors) instead of
-**	  including fontdatabase.h.
+**	* The font globals: fontdatabase.h's fontDatabase and sclient.h's Unknown_BE67BC have fontdatabase.h's
+**	  types, FontDatabaseClass * and FontStringFilesClass * (P-H12-3, 2026-11-03). Since run 2026-11-29
+**	  this file includes the font headers (fontmanager.h, unknown_fontsound.h): tsk_game.h no longer
+**	  declares fontDatabase a second time.
 **
 */
 
@@ -383,7 +383,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 {
 	ArgvClass::Init(lpCmdLine, "@");
 	ArgvClass argv(false, true);
-	bool purchase = argv.Find("-PURCHASE") != NULL;	// NAME 1 [purchase]: its text
+	bool purchase = argv.Find("-PURCHASE") != NULL;	// NAME 3 agree qwen+sonnet: its text
 	WWMemoryLogClass::Init();
 
 	SetLastError(0);
@@ -402,7 +402,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	Register_Thread_ID(GetCurrentThreadId(), "Main Thread", true);
 
-	bool enable_exceptions = true;					// NAME 1 [enable_exceptions]: the value's name, inverted
+	bool enable_exceptions = true;					// NAME 3 agree qwen+sonnet: the value's name, inverted
 	HKEY key;
 	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Westwood Studios\\Earth and Beyond", 0, KEY_READ, &key) == ERROR_SUCCESS) {
 		DWORD type = REG_DWORD;
@@ -415,7 +415,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		}
 	}
 	if (enable_exceptions) {
-		Register_Application_Exception_Callback(Unknown_445350);
+		Register_Application_Exception_Callback(Application_Exception_Callback);
 		Set_Exit_On_Exception(true);
 		SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)Unknown_445330);
 	}
@@ -423,14 +423,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	CoInitialize(NULL);
 
 	_TheSimpleFileFactory->Set_Sub_Directory(".\\;..\\data\\client\\art\\;..\\data\\client\\avatar\\;..\\data\\client\\Font\\;..\\data\\client\\htmldocs\\;..\\data\\client\\ini\\;..\\data\\client\\movie\\;..\\data\\client\\sound\\;..\\data\\client\\sound\\talktree\\eng\\;..\\data\\common\\;..\\data\\common\\heightfields\\;..\\data\\client\\;..\\data\\client\\output\\;");
-	ComboFileFactoryClass file_factory("..\\data\\client\\mixfiles\\");	// NAME 1 [file_factory]: what it is
+	ComboFileFactoryClass file_factory("..\\data\\client\\mixfiles\\");	// NAME 3 agree qwen+sonnet: what it is
 	_TheFileFactory = &file_factory;
 	((SimpleFileFactoryClass *)_TheWritingFileFactory)->Set_Sub_Directory("..\\data\\client\\output\\;");
 
 	WWMath::Init();
 	Unknown_BDBE4C = GetTickCount();
 	Unknown_509E70();
-	Unknown_Debug_Printf("Build: %s %s %s\n", Unknown_445610(), Unknown_445590(), Unknown_445560());
+	Unknown_Debug_Printf("Build: %s %s %s\n", Unknown_445610(), Get_Build_Date(), Unknown_445560());
 
 	Unknown_Debug_Begin_Step("initializing the asset manager");
 	AssetManager = new ENBAssetManager;
@@ -438,9 +438,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		MessageBox(MainWindow, "Unable to initialize the asset manager", "WW3D Error", MB_OK);
 		exit(0);
 	}
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
-	Unknown_684E00();
+	Load_Default_Palette();
 	if (argv.Find("-MENU") && !Unknown_846C90()) {
 		WW3DAssetManager::Delete_This();
 		Unknown_509EB0();
@@ -450,62 +450,62 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		return -1;
 	}
 
-	MainWindow = Unknown_431CA0(hInstance, 640, 480, 0);
+	MainWindow = Create_Main_Window(hInstance, 640, 480, 0);
 	Unknown_Debug_Begin_Step("initializing WW3D");
-	if (WW3D::Init(MainWindow, Unknown_B8F870, false) != WW3D_ERROR_OK) {
+	if (WW3D::Init(MainWindow, Default_Palette, false) != WW3D_ERROR_OK) {
 		MessageBox(MainWindow, "Unable to initialize WW3D", "WW3D Error", MB_OK);
 		exit(0);
 	}
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 	WW3D::Enable_Static_Sort_Lists(true);
 	WW3D::Enable_Sorting(false);
 	WW3D::Enable_Munge_Sort_On_Load(true);
 	WW3D::Enable_Overbright_Modify_On_Load(false);
-	const char *test_path = argv.Find_Value("-TEST_PATH");	// NAME 1 [test_path]: its text
+	const char *test_path = argv.Find_Value("-TEST_PATH");	// NAME 3 agree qwen+sonnet: its text
 	if (test_path != NULL) {
 		_TheSimpleFileFactory->Prepend_Sub_Directory(test_path);
 	}
 	WW3D::Set_Screen_UV_Bias(true);
 	ProgramInstance = hInstance;
 
-	MessageServerClass *message_server = NULL;				// NAME 1 [message_server]: its step text
+	MessageServerClass *message_server = NULL;				// NAME 3 agree qwen+sonnet: its step text
 	if (argv.Find("-ENABLE_MESSAGES")) {
 		Unknown_Debug_Begin_Step("starting message server");
 		message_server = new MessageServerClass;
 		message_server->Initialize();
 		message_server->Run();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("initializing input handler");
 	Unknown_42E4A0(MainWindow);
 	Unknown_42EE00(0);
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("starting winsock services");
-	WSADATA wsa_data;								// NAME 1 [wsa_data]: its type
+	WSADATA wsa_data;								// NAME 3 agree qwen+sonnet: its type
 	if (WSAStartup(0x101, &wsa_data) != 0) {
-		Unknown_Debug_End_Step("failed");
+		Debug_End_Step("failed");
 	} else {
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("initializing render state class");
 	Unknown_4581E0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("initializing display handler");
 	Unknown_442AC0(MainWindow);
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
-	bool reduction = false;							// NAME 1 [reduction]: what it gives
+	bool reduction = false;							// NAME 3 agree qwen+sonnet: what it gives
 	if (DX8Wrapper::Get_Current_Caps() != NULL) {
 		reduction = DX8Wrapper::Get_Current_Caps()->Support_DXTC();
 	}
 	WW3D::Enable_Large_Texture_Extra_Reduction(!reduction);
 
-	if (Unknown_BDADB8 != 0) {
-		Splash *splash;				// NAME 1 [splash]: 0x6A9E40's 'Splash::Render'
+	if (Display_Window != 0) {
+		Splash *splash;				// NAME 3 agree qwen+sonnet: 0x6A9E40's 'Splash::Render'
 		if (Unknown_5FADE0() || !Unknown_5FAD50()) {
 			splash = new Splash(2);
 		} else {
@@ -517,26 +517,26 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		Unknown_Debug_Begin_Step("initializing options manager");
 		OptionManagerClass::Set_Instance(new OptionManagerClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 		Unknown_6832C0();
 
 		Unknown_Debug_Begin_Step("initializing sound library");
 		SoundLibrary::Init();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing sound manager");
-		SoundManager = new SoundManagerClass;
-		Unknown_Debug_End_Step("ok");
+		TheSoundManager = new SoundManagerClass;
+		Debug_End_Step("ok");
 
-		KernelClass *kernel = new KernelClass;		// NAME 1 [kernel]: its class
+		KernelClass *kernel = new KernelClass;		// NAME 3 agree qwen+sonnet: its class
 		kernel->Cycle_Focus();
 		kernel->Render_Enabled = true;
 		Unknown_42F940(WM_ACTIVATEAPP, Unknown_445420);
 		Unknown_42F940(WM_DESTROY, Unknown_4454A0);
-		Unknown_42F940(WM_CLOSE, Unknown_4454C0);
+		Unknown_42F940(WM_CLOSE, On_Close);
 
 		if (!purchase) {
-			MovieTaskClass *movie = new MovieTaskClass;	// NAME 1 [movie]: its class
+			MovieTaskClass *movie = new MovieTaskClass;	// NAME 3 agree qwen+sonnet: its class
 			movie->Add_Movie("..//data//client//mixfiles//eb_sizzle.bik", 0x8000);
 			kernel->Add_Task(movie);
 			kernel->Set_Focus(movie);
@@ -544,40 +544,40 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				Unknown_Debug_Begin_Step("adding message server to kernel");
 				kernel->Add_Task(message_server);
 				message_server->Run();
-				Unknown_Debug_End_Step("ok");
+				Debug_End_Step("ok");
 			}
 		}
 
 		Unknown_Debug_Begin_Step("starting up font system");
 		fontDatabase = new FontDatabaseClass;
-		Unknown_BE67C4 = new FontManagerClass;
-		Unknown_BE67B4 = new Unknown_6BCFB0Class;
+		TheFontManager = new FontManagerClass;
+		TheFontSoundManager = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {
-			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 1 [script]: its text
+			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 3 agree qwen+sonnet: its text
 			if (script->Is_Available()) {
-				ScriptedMovieTaskClass *scripted = new ScriptedMovieTaskClass("moviescript", 1);	// NAME 1 [scripted]: its class
+				ScriptedMovieTaskClass *scripted = new ScriptedMovieTaskClass("moviescript", 1);	// NAME 3 agree qwen+sonnet: its class
 				scripted->Init(kernel);
 				kernel->Add_Task(scripted);
 			}
 		}
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Personality manager system");
-		Unknown_790940(new Unknown_790560Class);
-		Unknown_Debug_End_Step("ok");
+		Unknown_790940(new PersonalityManagerClass);
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Buff Database system");
 		BuffDatabaseClass::Set_Instance(new BuffDatabaseClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Tutorial Manager system");
 		TutorialManagerClass::Set_Instance(new TutorialManagerClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing starbase lights manager");
-		Unknown_764510(new Unknown_764480Class);
-		Unknown_Debug_End_Step("ok");
+		Unknown_764510(new StarbaseLightsManagerClass);
+		Debug_End_Step("ok");
 
 		Unknown_7CA2D0();
 		DX8WebBrowser::Initialize();
@@ -585,9 +585,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		if (!purchase) {
 			Unknown_Debug_Begin_Step("starting menu task");
 			kernel->Add_Task(new MainMenuTaskClass);
-			Unknown_Debug_End_Step("ok");
+			Debug_End_Step("ok");
 		} else {
-			LoginTaskClass *login = new LoginTaskClass(7);	// NAME 1 [login]: its class
+			LoginTaskClass *login = new LoginTaskClass(7);	// NAME 3 agree qwen+sonnet: its class
 			login->Set_Step(0, false);
 			kernel->Add_Task(login);
 			kernel->Set_Focus(login);
@@ -599,55 +599,55 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_Begin_Step("shutting down kernel");
 		kernel->Shutdown();
 		delete kernel;
-		Unknown_42FAC0(WM_ACTIVATEAPP, Unknown_445420);
-		Unknown_42FAC0(WM_DESTROY, Unknown_4454A0);
-		Unknown_42FAC0(WM_CLOSE, Unknown_4454C0);
-		Unknown_Debug_End_Step("ok");
+		Remove_Message_Handler(WM_ACTIVATEAPP, Unknown_445420);
+		Remove_Message_Handler(WM_DESTROY, Unknown_4454A0);
+		Remove_Message_Handler(WM_CLOSE, On_Close);
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down starbase lights manager");
-		delete Unknown_BE82D0;
-		Unknown_Debug_End_Step("ok");
+		delete TheStarbaseLightsManager;
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down tutorial manager system");
-		delete TutorialManagerClass::Instance;
-		Unknown_Debug_End_Step("ok");
+		delete TutorialManagerClass::TheTutorialManager;
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down buff database system");
 		delete BuffDatabaseClass::Instance;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down Personality manager system");
-		delete Unknown_BE856C;
-		Unknown_Debug_End_Step("ok");
+		delete ThePersonalityManager;
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down font system");
-		delete Unknown_BE67B4;
+		delete TheFontSoundManager;
 		delete Unknown_BE67BC;
-		delete Unknown_BE67C4;
+		delete TheFontManager;
 		delete fontDatabase;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound manager");
-		delete SoundManager;
-		Unknown_Debug_End_Step("ok");
+		delete TheSoundManager;
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound library");
 		SoundLibrary::Shutdown();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 		Unknown_683940();
 
 		Unknown_Debug_Begin_Step("shutting down options manager");
 		delete OptionManagerClass::Instance;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("freeing assets");
 	AssetManager->Free_Assets();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down the asset manager");
 	WW3DAssetManager::Delete_This();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_7CA2D0()->Unknown_7CB3D0();
 	Unknown_7CA2D0();
@@ -655,19 +655,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	Unknown_Debug_Begin_Step("shutting down display handler");
 	Unknown_442FF0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down render state class");
 	Unknown_458250();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("uninitializing input handler");
 	Unknown_42E7B0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down winsock services");
 	WSACleanup();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	WWMath::Shutdown();
 	Unknown_509EB0();

@@ -9,22 +9,22 @@
 #include "matrix3d.h"
 #include <math.h>
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;	// NAME 1: neutral (D10): the client's 0xBDB1C0 (seed 0x1105, initialiser 0x444240; its home file is unknown)
-Matrix3D Unknown_82ECB0(const Vector3 &dir, const Vector3 &pos);	// 0x82ECB0 (a frame along dir at pos; its file is unknown)  // NAME 1 [dir, pos]: what the placements pass
+#include "..\main\unknown_4441e0.h"	// The_Camera_Random
+#include "unknown_82ecb0.h"	// Unknown_82ECB0
 
 // 0x7979A0
-CameraController02Class::CameraController02Class(SpaceClientClass *client) :
+WarpCameraControllerClass::WarpCameraControllerClass(SpaceClientClass *client) :
 	CameraControllerClass(client),
 	Unknown0C(NULL),
 	Unknown10(0),
 	Unknown14(-1),
 	Unknown18(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // 0x797A90
-CameraController02Class::~CameraController02Class()
+WarpCameraControllerClass::~WarpCameraControllerClass()
 {
 	if (Unknown0C) {
 		delete Unknown0C;
@@ -33,15 +33,15 @@ CameraController02Class::~CameraController02Class()
 }
 
 // 0x797B10
-void CameraController02Class::Start()
+void WarpCameraControllerClass::Start()
 {
 	Unknown10 = 0;
 	Unknown_7981B0();
-	Unknown14 = Client->Unknown10BC + 2000;
+	Unknown14 = Client->CurrentTime + 2000;
 }
 
 // 0x797B50
-void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
+void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	float range = CameraManagerClass::Unknown_79B6B0();
 	switch (Unknown10) {
@@ -49,9 +49,9 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((Flags & 1) || (unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((Flags & 1) || (unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 1;
-				Unknown14 = Client->Unknown10BC + 6000;
+				Unknown14 = Client->CurrentTime + 6000;
 				Clear_Flag(0);
 			}
 			break;
@@ -62,21 +62,21 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
-				Unknown14 = Client->Unknown10BC + 5000;
-				Unknown18 = Client->Unknown10BC;
-				Unknown0C->Unknown_0C();
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
+				Unknown14 = Client->CurrentTime + 5000;
+				Unknown18 = Client->CurrentTime;
+				Unknown0C->Stop();
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
 			}
 			break;
 		case 2:
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
-				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Unknown_7BD960();
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Get_Target_Path();
 				if (path.Is_Last()) {
 					ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 					if (dest) {
@@ -87,10 +87,10 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 						if (speed <= 0.001f) {
 							speed = 0.001f;
 						}
-						if ((dist - 1000.0f) / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
+						if ((dist - 1000.0f) / speed < 2000.0f && (unsigned)(Client->CurrentTime - Unknown18) > 3000) {
 							Unknown10 = 4;
 							Unknown14 = -1;
-							Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 							Unknown_7987F0();
 						}
 					}
@@ -103,10 +103,10 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 						if (speed <= 0.001f) {
 							speed = 0.001f;
 						}
-						if (dist / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
+						if (dist / speed < 2000.0f && (unsigned)(Client->CurrentTime - Unknown18) > 3000) {
 							Unknown10 = 3;
-							Unknown14 = Client->Unknown10BC + 4000;
-							Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+							Unknown14 = Client->CurrentTime + 4000;
+							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 							Unknown_798570();
 						}
 					}
@@ -117,70 +117,70 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
-				Unknown14 = Client->Unknown10BC + 5000;
-				Unknown18 = Client->Unknown10BC;
-				Unknown0C->Unknown_0C();
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
+				Unknown14 = Client->CurrentTime + 5000;
+				Unknown18 = Client->CurrentTime;
+				Unknown0C->Stop();
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
 			}
 			break;
 		case 4:
 			if (Get_Flag(1)) {
-				Unknown14 = Client->Unknown10BC + 2000;
+				Unknown14 = Client->CurrentTime + 2000;
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Client->CameraManager->Unknown_79B2B0(5);
 			}
 			break;
 	}
 	switch (Unknown10) {
 		case 0:
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			*mode = 1;
 			break;
 		case 2:
-			Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_08(pos, rot);
+			Client->CameraManager->Get_Player_Chase_Camera_Module()->Update_Camera(pos, rot);
 			*mode = 2;
 			break;
 		case 1:
 		case 3:
 		case 4:
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			*mode = 2;
 			break;
 	}
 }
 
 // 0x798130
-void CameraController02Class::Stop()
+void WarpCameraControllerClass::Stop()
 {
 	switch (Unknown10) {
 		case 0:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 1:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 2:
-			Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+			Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 			break;
 		case 3:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 4:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 	}
 }
 
 // NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only)
 // 0x7981B0
-void CameraController02Class::Unknown_7981B0()
+void WarpCameraControllerClass::Unknown_7981B0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
 		Vector3 target = dest->Unknown_24();
@@ -188,7 +188,7 @@ void CameraController02Class::Unknown_7981B0()
 	} else {
 		dir = tm.Get_X_Vector();
 	}
-	float angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
+	float angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
 	float back = angle + 3.1415927f;
 	float range = CameraManagerClass::Unknown_79B6B0();
 	float s = WWMath::Sin(angle);
@@ -206,30 +206,30 @@ void CameraController02Class::Unknown_7981B0()
 	Vector3 second = frame * two;
 	Vector3 camera = Client->CameraManager->Position;
 	if ((first - camera).Length2() < (second - camera).Length2()) {
-		((CameraModule79C8E0Class *)Unknown0C)->Position = first;
+		((WarpCameraModuleClass *)Unknown0C)->Position = first;
 	} else {
-		((CameraModule79C8E0Class *)Unknown0C)->Position = second;
+		((WarpCameraModuleClass *)Unknown0C)->Position = second;
 	}
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
+	Unknown0C->Start();
 }
 
 
 // 0x798570
-void CameraController02Class::Unknown_798570()
+void WarpCameraControllerClass::Unknown_798570()
 {
 	float range = CameraManagerClass::Unknown_79B6B0();
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	float dist = 1000.0f;
 	float angle;
 	if (dest) {
 		Vector3 pos = tm.Get_Translation();
 		dist = (dest->Unknown_24() - pos).Length();
 	}
-	angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
-	if (Unknown_BDB1C0(0, 1)) {
+	angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
+	if (The_Camera_Random(0, 1)) {
 		angle += 3.1415927f;
 	}
 	float s = WWMath::Sin(angle);
@@ -238,18 +238,18 @@ void CameraController02Class::Unknown_798570()
 	offset.Scale(Vector3(1.0f, 2.0f, 2.0f));
 
 	Matrix3D frame = Unknown_82ECB0(tm.Get_X_Vector(), tm.Get_Translation());
-	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
+	Unknown0C->Start();
 }
 
 
 // 0x7987F0
-void CameraController02Class::Unknown_7987F0()
+void WarpCameraControllerClass::Unknown_7987F0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
 		Vector3 target = dest->Unknown_24();
@@ -257,8 +257,8 @@ void CameraController02Class::Unknown_7987F0()
 	} else {
 		dir = tm.Get_X_Vector();
 	}
-	float angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
-	if (Unknown_BDB1C0(0, 1)) {
+	float angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
+	if (The_Camera_Random(0, 1)) {
 		angle += 3.1415927f;
 	}
 	float speed = Client->Get_Avatar()->Unknown_2C().Length();
@@ -269,10 +269,10 @@ void CameraController02Class::Unknown_7987F0()
 	offset.Scale(Vector3(1.0f, 1.25f, 1.25f));
 
 	Matrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());
-	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
+	Unknown0C->Start();
 
 }
 

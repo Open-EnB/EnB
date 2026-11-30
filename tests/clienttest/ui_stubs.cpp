@@ -33,15 +33,7 @@ void Unknown_496110(RenderObjClass *, float, float, float) { Trace("stub Unknown
 
 // The message reporters' common path 0x4BC5A0 and the server (app.lib's message*.obj, linked for the real
 // reporters) use these; gen_stubs.py --link writes no operators. Never reached here: no message server.
-class Wstring
-{
-public:
-	Wstring &operator+=(const char *other);
-	Wstring &operator+=(const Wstring &other);
-	Wstring &operator=(const Wstring &other);
-	char operator==(const Wstring &other) const;
-	char operator!=(const Wstring &other) const;
-};
+#include "..\..\..\libs\wwonline\wlib\wstring.h"	// Wstring (wlib.lib is not linked: its members stand in below)
 Wstring &Wstring::operator+=(const char *) { Trace("stub Wstring::operator+=(const char *) (0x8B6640)"); return *this; }
 Wstring &Wstring::operator+=(const Wstring &) { Trace("stub Wstring::operator+=(const Wstring &) (0x8B6750)"); return *this; }
 Wstring &Wstring::operator=(const Wstring &) { Trace("stub Wstring::operator=(const Wstring &) (0x8B61D0)"); return *this; }
@@ -50,9 +42,5 @@ char Wstring::operator==(const Wstring &) const { Trace("stub Wstring::operator=
 char Wstring::operator!=(const Wstring &) const { Trace("stub Wstring::operator!=(const Wstring &) (0x8B6070)"); return 1; }
 
 // the message server's 0x4BD470 (message_server.obj) stamps its record with this; never reached here
-class Wtime
-{
-public:
-	Wtime &operator=(const unsigned long other);
-};
+#include "..\..\..\libs\wwonline\wlib\wtime.h"	// Wtime
 Wtime &Wtime::operator=(const unsigned long) { Trace("stub Wtime::operator=(uint32) (0x8BA250)"); return *this; }

@@ -49,5 +49,5 @@ bool ClientItemPropertyTypeClass::Has_Damage_Type() const
 **	0x530330 and <string>'s guarded static 0x530360. The visitor's default slots 0x530390-0x5304A0 and their
 **	<string> static 0x5304B0 that follow are another object. No assert: the file's name is provisional (D137,
 **	NAME 2), after its siblings, which the client names; the item examination title shows the class
-**	(UIItemExaminationTitleClass::Set_Subtitles).
+**	(ItemExaminationTitleClass::Set_Subtitles).
 */

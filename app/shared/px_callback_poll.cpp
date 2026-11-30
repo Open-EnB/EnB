@@ -55,13 +55,13 @@ PxCallback *PxPollCallback::Clone(PxObject *object) const
 }
 
 // 0x452D10
-void PxPollCallback::Attach(PxList *list)
+void PxPollCallback::Add_To_List(PxList *list)
 {
 	list->Insert(this);
 }
 
 // 0x452D30
-void PxPollCallback::Detach(PxList *list)
+void PxPollCallback::Remove_From_List(PxList *list)
 {
 	list->Remove(this);
 }
@@ -118,7 +118,7 @@ PxCallback *PxPollAccurateCallback::Clone(PxObject *object) const
 inline void PxPollAccurateCallback::Process_Volume()
 {
 	Vector3 low; Vector3 high;
-	Get_Corners(&low, &high);
+	Get_Bounds(&low, &high);
 	for (std::vector<PxBox *>::iterator it = Boxes.begin(); it != Boxes.end(); it++) {
 		PxObject *other = (PxObject *)(*it)->Owner;
 		float r = other->Radius;

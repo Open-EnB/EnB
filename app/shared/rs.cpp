@@ -19,8 +19,8 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\g_assert.h"
 
-static CRITICAL_SECTION *Unknown_BDC094;			// 0xBDC094: the render states' lock  // NAME 1 [Unknown_BDC094]: neutral (D10)
-static HANDLE Unknown_BDC098;						// 0xBDC098: the loader thread's event  // NAME 1 [Unknown_BDC098]: neutral (D10)
+static CRITICAL_SECTION *Loader_Lock;			// 0xBDC094: the render states' lock  // NAME 3 agree qwen+sonnet; was Unknown_BDC094: neutral (D10)
+static HANDLE Loader_Event;						// 0xBDC098: the loader thread's event  // NAME 3 agree qwen+sonnet; was Unknown_BDC098: neutral (D10)
 
 static void Unknown_458150(void *arg);				// NAME 1 [Unknown_458150, arg]: neutral (D10)
 
@@ -28,11 +28,11 @@ static void Unknown_458150(void *arg);				// NAME 1 [Unknown_458150, arg]: neutr
 RenderStateClass::RenderStateClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags) :	// the list a const pointer: retail's ??0RenderStateClass@@QAE@PBVRenderStateListClass@@HHI@Z (thunk order, IM3 / N1)
 	Next(NULL),
 	List((RenderStateListClass *)list),
-	Unknown14(NULL),
+	SourceFilename(NULL),
 	ID(id),
 	LinkID(link_id),
 	Link(NULL),
-	Unknown24(NULL),
+	UserData(NULL),
 	Flags(flags)
 {
 }
@@ -41,14 +41,14 @@ RenderStateClass::RenderStateClass(const RenderStateListClass *list, int id, int
 RenderStateClass::RenderStateClass(const RenderStateListClass *list, const RenderStateClass &source) :
 	Next(NULL),
 	List((RenderStateListClass *)list),
-	Unknown14(NULL),
+	SourceFilename(NULL),
 	ID(source.ID),
 	LinkID(source.LinkID),
 	Link(NULL),
-	Unknown24(NULL),
+	UserData(NULL),
 	Flags(source.Flags & 0x6051F)
 {
-	Unknown24 = nstrdup(source.Unknown24);
+	UserData = nstrdup(source.UserData);
 }
 
 // 0x457D20
@@ -58,11 +58,11 @@ RenderStateClass::~RenderStateClass()
 	if (Next != NULL) {
 		delete Next;
 	}
-	if (Unknown14 != NULL) {
-		delete Unknown14;
+	if (SourceFilename != NULL) {
+		delete SourceFilename;
 	}
-	if (Unknown24 != NULL) {
-		delete Unknown24;
+	if (UserData != NULL) {
+		delete UserData;
 	}
 }
 
@@ -70,7 +70,7 @@ RenderStateClass::~RenderStateClass()
 void RenderStateClass::Unknown_457E10()
 {
 	Flags |= 0x10;
-	List->Unknown08.Add_Tail(this);
+	List->ActiveStates.Add_Tail(this);
 }
 
 // 0x457E90: flag 4 off, unlinked
@@ -81,20 +81,20 @@ void RenderStateClass::Unknown_457E90()
 }
 
 // 0x457EE0
-void RenderStateClass::Unknown_457EE0(const char *text)
+void RenderStateClass::Set_Source_Filename(const char *text)
 {
-	if (Unknown14 != NULL) {
-		delete Unknown14;
+	if (SourceFilename != NULL) {
+		delete SourceFilename;
 	}
-	Unknown14 = new char[strlen(text) + 1];
-	strcpy(Unknown14, text);
+	SourceFilename = new char[strlen(text) + 1];
+	strcpy(SourceFilename, text);
 }
 
 // 0x457F60: the chain onto the list's head
-void RenderStateClass::Unknown_457F60(RenderStateListClass *list)
+void RenderStateClass::Add_To_List(RenderStateListClass *list)
 {
 	if (Next != NULL) {
-		Next->Unknown_457F60(list);
+		Next->Add_To_List(list);
 	}
 	Next = list->Head;
 	list->Head = this;
@@ -111,76 +111,76 @@ void RenderStateClass::Unknown_458010()
 // 0x458040: waits while the loader thread runs
 void RenderStateClass::Unknown_458040()
 {
-	if (Unknown_Flag12()) {
-		EnterCriticalSection(Unknown_BDC094);
-		if (!Unknown_Flag12()) {
-			LeaveCriticalSection(Unknown_BDC094);
+	if (Is_Loading()) {
+		EnterCriticalSection(Loader_Lock);
+		if (!Is_Loading()) {
+			LeaveCriticalSection(Loader_Lock);
 			return;
 		}
 		Flags |= 0x2000;
-		ResetEvent(Unknown_BDC098);
-		LeaveCriticalSection(Unknown_BDC094);
-		WaitForSingleObject(Unknown_BDC098, INFINITE);
+		ResetEvent(Loader_Event);
+		LeaveCriticalSection(Loader_Lock);
+		WaitForSingleObject(Loader_Event, INFINITE);
 	}
 }
 
 // 0x4580D0: starts the loader thread
 void RenderStateClass::Unknown_4580D0()
 {
-	if ((Flags & 0x1200) == 0 && Unknown_BDC094 != NULL) {
-		EnterCriticalSection(Unknown_BDC094);
-		ResetEvent(Unknown_BDC098);
+	if ((Flags & 0x1200) == 0 && Loader_Lock != NULL) {
+		EnterCriticalSection(Loader_Lock);
+		ResetEvent(Loader_Event);
 		_beginthread(Unknown_458150, 0, this);
-		LeaveCriticalSection(Unknown_BDC094);
-		WaitForSingleObject(Unknown_BDC098, INFINITE);
+		LeaveCriticalSection(Loader_Lock);
+		WaitForSingleObject(Loader_Event, INFINITE);
 	}
 }
 
 // 0x458150: the loader thread (it ends holding the lock, as the client's does)
 static void Unknown_458150(void *arg)
 {
-	EnterCriticalSection(Unknown_BDC094);
-	RenderStateClass *state = (RenderStateClass *)arg;	// NAME 1 [state]: its type
+	EnterCriticalSection(Loader_Lock);
+	RenderStateClass *state = (RenderStateClass *)arg;	// NAME 3 agree qwen+sonnet: its type
 	state->Flags |= 0x1000;
-	LeaveCriticalSection(Unknown_BDC094);
-	SetEvent(Unknown_BDC098);
+	LeaveCriticalSection(Loader_Lock);
+	SetEvent(Loader_Event);
 	state->Unknown_10();
-	EnterCriticalSection(Unknown_BDC094);
+	EnterCriticalSection(Loader_Lock);
 	if (state->Unknown_Flag13()) {
 		state->Flags &= ~0x2000;
-		SetEvent(Unknown_BDC098);
+		SetEvent(Loader_Event);
 	}
 }
 
 // 0x4581E0: the start-up (WinMain's 'initializing render state class')
 bool Unknown_4581E0()								// NAME 1 [Unknown_4581E0]: as main_client.cpp
 {
-	if (Unknown_BDC094 == NULL) {
-		Unknown_BDC094 = new CRITICAL_SECTION;
-		InitializeCriticalSection(Unknown_BDC094);
+	if (Loader_Lock == NULL) {
+		Loader_Lock = new CRITICAL_SECTION;
+		InitializeCriticalSection(Loader_Lock);
 	}
-	if (Unknown_BDC098 == NULL) {
-		Unknown_BDC098 = CreateEvent(NULL, FALSE, FALSE, NULL);
+	if (Loader_Event == NULL) {
+		Loader_Event = CreateEvent(NULL, FALSE, FALSE, NULL);
 	}
-	return(Unknown_BDC098 != NULL);
+	return(Loader_Event != NULL);
 }
 
 // 0x458250: the shut-down
 void Unknown_458250()								// NAME 1 [Unknown_458250]: as main_client.cpp
 {
-	if (Unknown_BDC094 != NULL) {
-		DeleteCriticalSection(Unknown_BDC094);
-		delete Unknown_BDC094;
-		Unknown_BDC094 = NULL;
+	if (Loader_Lock != NULL) {
+		DeleteCriticalSection(Loader_Lock);
+		delete Loader_Lock;
+		Loader_Lock = NULL;
 	}
-	if (Unknown_BDC098 != NULL) {
-		CloseHandle(Unknown_BDC098);
-		Unknown_BDC098 = NULL;
+	if (Loader_Event != NULL) {
+		CloseHandle(Loader_Event);
+		Loader_Event = NULL;
 	}
 }
 
 // 0x4582C0
-void RenderStateClass::Unknown_24(void *value, bool recursive)
+void RenderStateClass::Set_User_Data(void *value, bool recursive)
 {
 }
 
@@ -292,13 +292,13 @@ void RenderStateClass::Unknown_4584B0(RsTrackClass *owner, float seconds, Render
 		owner->Unknown_460710(this, 50);
 	}
 	if (Flags & 0x01) {
-		owner->Unknown8C |= 1;
+		owner->Flags |= 1;
 	}
 	if (Flags & 0x28) {
 		Flags &= ~0x20;
 		if (next != NULL) {
 			next->Unknown_34(seconds);
-			owner->Unknown_460440(next, 50);
+			owner->Activate_State_Chain(next, 50);
 		}
 	}
 }
@@ -306,13 +306,13 @@ void RenderStateClass::Unknown_4584B0(RsTrackClass *owner, float seconds, Render
 // 0x458540: Unknown24 from text
 void RenderStateClass::Unknown_458540(const char *text)
 {
-	if (Unknown24 != NULL) {
-		delete Unknown24;
+	if (UserData != NULL) {
+		delete UserData;
 	}
 	if (text != NULL) {
-		Unknown24 = nstrdup(text);
+		UserData = nstrdup(text);
 	} else {
-		Unknown24 = NULL;
+		UserData = NULL;
 	}
 }
 /*

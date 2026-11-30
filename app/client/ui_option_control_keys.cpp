@@ -15,7 +15,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+
 
 #include "gd_key_press.h"
 
@@ -33,7 +33,7 @@ extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 // The buttons Unknown_54 makes, ids 1-11 (0xB82F58)
 static const char *Unknown_B82F58[CONTROL_KEYS_ROWS] = { "exit", "BUTTON03", "BUTTON00", "BUTTON01", "BUTTON02", "TOP_BUTTON00", "TOP_BUTTON01", "TOP_BUTTON02", "TOP_BUTTON03", "TOP_BUTTON04", "TOP_BUTTON05" };	// NAME 1: neutral (D10)
 
-// kernel.h's input event (KernelEventClass), as ui_option_main.cpp's (Unknown_54's Escape)
+// kernel.h's input event (KernelEventClass), as ui_option_main.cpp's (Unknown_54's Escape_Text)
 
 
 
@@ -44,7 +44,7 @@ static const char *Unknown_B82F58[CONTROL_KEYS_ROWS] = { "exit", "BUTTON03", "BU
 
 
 
-static int Unknown_BE5D1C;								// 0xBE5D1C (Set_Key_Text: the buttons' width, measured once)  // NAME 1: neutral (D10)
+static int Button_Width;								// 0xBE5D1C (Set_Key_Text: the buttons' width, measured once)  // NAME 3 agree qwen+sonnet; was Unknown_BE5D1C: neutral (D10)
 
 // 0x5CA010
 UIOptionControlKeysClass::UIOptionControlKeysClass(SpaceClientClass *client, bool mode) :
@@ -79,11 +79,11 @@ UIOptionControlKeysClass::~UIOptionControlKeysClass()
 // 0x5CA330
 void UIOptionControlKeysClass::Unknown_54()
 {
-	if (Unknown_98("tsi31a", "tsi31a.ini")) {
+	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
 		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 		std::string text;
 		for (int i = 0; i < CONTROL_KEYS_ROWS; i++) {
-			int id = i + 1;								// NAME 1: neutral (D10)
+			int id = i + 1;								// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (id == 1) {
 				Buttons[i] = Add_Button(id, Unknown_B82F58[i], NULL);
 			} else {
@@ -97,19 +97,19 @@ void UIOptionControlKeysClass::Unknown_54()
 			char name[64];
 			char bttn_name[64];
 			sprintf(name, "LABEL_TEXT%02d_tsi31a", lp);
-			KeyName[lp] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
+			KeyName[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 			sprintf(bttn_name, "Prime_Key%02d", lp);
 			sprintf(name, "PRIME_KEY%02d_tsi31a", lp);
 			Primary[lp] = Add_Button(lp + 15, bttn_name, name);
 			((Unknown_66B770Class *)Primary[lp])->Unknown60 |= 5;
-			HardCodedKey[lp] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
+			HardCodedKey[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 			sprintf(bttn_name, "Alt_Key%02d", lp);
 			sprintf(name, "ALT_KEY%02d_tsi31a", lp);
 			Secondary[lp] = Add_Button(lp + 26, bttn_name, name);
 			((Unknown_66B770Class *)Secondary[lp])->Unknown60 |= 5;
 		}
 		Slider = Add_Slider(13, false);
-		Slider->Unknown_66E460(InterfaceMesh, false, 0);
+		Slider->Attach(InterfaceMesh, false, 0);
 		KeyPress = new KeyPressGadget;
 		Unknown64.Unknown_6870E0(KeyPress, 14, View, true, false);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -171,15 +171,15 @@ void UIOptionControlKeysClass::Activate()
 }
 
 // 0x5CA980
-void UIOptionControlKeysClass::Unknown_5C()
+void UIOptionControlKeysClass::Deactivate()
 {
 	if (Active) {
 		if (DialogBoxUI) {
-			DialogBoxUI->Unknown_5C();
+			DialogBoxUI->Deactivate();
 			DialogBoxUI = NULL;
 			DialogBoxID = NULL;
 		}
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 // The row first and the button by it, and the font in a local: the client's lea eax for the row and its Create_Peek temp in eax
@@ -189,7 +189,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 	if (DialogBoxUI) return(true);
 
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	ChatPanelInterface *chat_panel = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	if (key == 14) return(true);
 
 	if (EditKey) {
@@ -216,23 +216,23 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			key_manager->Restore_Keys();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			key_manager->Restore_Keys();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
-				chat->Unknown_565F30(1);
+				chat_panel->Unknown_565F30(1);
 			}
 			return(true);
 		case 3:
 			key_manager->Save();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
-				chat->Unknown_565F30(1);
+				chat_panel->Unknown_565F30(1);
 			}
 			return(true);
 		case 4:
@@ -322,9 +322,9 @@ void UIOptionControlKeysClass::Unknown_60()
 	if (EditKey && !DialogBoxUI && !KeyPress->Is_Enabled()) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 		FAIL_IF(!key_manager) return;
-		KernelEventClass &event = KeyPress->Event;		// NAME 1: neutral (D10)
-		bool allowed = true;							// NAME 1: neutral (D10)
-		switch (event.Key) {
+		KernelEventClass &key_event = KeyPress->Event;		// NAME 3 agree qwen+sonnet; was event: neutral (D10)
+		bool allowed = true;							// NAME 3 agree qwen+sonnet: neutral (D10)
+		switch (key_event.Key) {
 			case 0:
 			case 0x2C:
 			case 0x5B:
@@ -332,8 +332,8 @@ void UIOptionControlKeysClass::Unknown_60()
 				allowed = false;
 				break;
 			default:
-				if (event.Flags == 0x400) {
-					const char *name = Unknown_42B6A0(event.Key).c_str();	// NAME 1: neutral (D10)
+				if (key_event.Flags == 0x400) {
+					const char *name = Unknown_42B6A0(key_event.Key).c_str();	// NAME 1: neutral (D10)
 					if (name != NULL && name[0] != '\0' && name[1] == '\0') {
 						if (name[0] >= 'A' && name[0] <= 'Z') allowed = false;
 						if (name[0] >= '0' && name[0] <= '9') allowed = false;
@@ -341,19 +341,19 @@ void UIOptionControlKeysClass::Unknown_60()
 				}
 				break;
 		}
-		bool refresh = true;							// NAME 1: neutral (D10)
+		bool refresh = true;							// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (allowed) {
-			int set = EditPrimary ? 0 : 1;				// NAME 3: control_keys_manager.cpp's 'set'
-			if (event.Key == 0x1B && (event.Flags & 0x700) == 0) {
+			int set = EditPrimary ? 0 : 1;				// NAME 2 builder: control_keys_manager.cpp's 'set'
+			if (key_event.Key == 0x1B && (key_event.Flags & 0x700) == 0) {
 				KernelEventClass combo = *(ControlKeyValueStruct *)&EditKey->Keys[set];	// NAME 1: neutral (D10)
 				if (combo.Key != 0) {
-					std::string key_name;				// NAME 1: neutral (D10)
+					std::string key_name;				// NAME 3 agree qwen+sonnet: neutral (D10)
 					Unknown_42B7E0(*(KernelEventClass *)&combo, key_name);
 					std::string text("Do you wish to clear ");	// NAME 1: neutral (D10)
 
 					text += key_name;
 					text += " from ";
-					text += EditKey->Get_Unknown10();
+					text += EditKey->Get_Text();
 					text += "?";
 					Show_Dialog_Box("YES_NO", text.c_str());
 					KeyPress->Clear_Event();
@@ -362,13 +362,13 @@ void UIOptionControlKeysClass::Unknown_60()
 					allowed = false;
 				}
 			} else {
-				ControlKeyValueStruct value(*(ControlKeyValueStruct *)&event);	// NAME 1: neutral (D10)
-				KeyMappingStruct *tied = key_manager->Set_Key(EditKey, set, *(ControlKeyStruct *)&value, false);	// NAME 1: neutral (D10)
+				ControlKeyValueStruct key_value(*(ControlKeyValueStruct *)&key_event);	// NAME 3 agree qwen+sonnet; was value: neutral (D10)
+				KeyMappingStruct *tied = key_manager->Set_Key(EditKey, set, *(ControlKeyStruct *)&key_value, false);	// NAME 1: neutral (D10)
 				if (tied != NULL) {
 					std::string text;					// NAME 1: neutral (D10)
 					Unknown_42B7E0(KeyPress->Event, text);
 					text += " is already tied to:\n";
-					text += tied->Get_Unknown10() + "\nDo you want to change it to:\n" + EditKey->Get_Unknown10() + "?";
+					text += tied->Get_Text() + "\nDo you want to change it to:\n" + EditKey->Get_Text() + "?";
 					if (Show_Dialog_Box("YES_NO", text.c_str())) refresh = false;
 				} else {
 					EditKey = NULL;
@@ -377,7 +377,7 @@ void UIOptionControlKeysClass::Unknown_60()
 		}
 		if (!allowed) {
 			std::string text;							// NAME 1: neutral (D10)
-			if (event.Key != 0) {
+			if (key_event.Key != 0) {
 				Unknown_42B7E0(KeyPress->Event, text);
 				text += "\nis not allowed as a hot key!\n";
 			} else {
@@ -427,7 +427,7 @@ void UIOptionControlKeysClass::Unknown_60()
 
 	if (DialogBoxUI) {
 		FAIL_IF(!DialogBoxID) return;
-		DialogBoxUI->Unknown_588870();
+		DialogBoxUI->Update_Browser();
 		int button = DialogBoxUI->Unknown_5890B0(DialogBoxID);	// NAME 1: tsk_login.h's
 		if (button) {
 			if (button == 1 && EditKey) {
@@ -441,10 +441,10 @@ void UIOptionControlKeysClass::Unknown_60()
 
 
 				FAIL_IF(!key_manager) return;
-				ControlKeyValueStruct value(*(ControlKeyValueStruct *)&KeyPress->Event);	// NAME 1: neutral (D10)
-				key_manager->Set_Key(EditKey, !EditPrimary, *(ControlKeyStruct *)&value, true);
+				ControlKeyValueStruct key_value(*(ControlKeyValueStruct *)&KeyPress->Event);	// NAME 3 agree qwen+sonnet; was value: neutral (D10)
+				key_manager->Set_Key(EditKey, !EditPrimary, *(ControlKeyStruct *)&key_value, true);
 			}
-			DialogBoxUI->Unknown_5C();
+			DialogBoxUI->Deactivate();
 			DialogBoxUI = NULL;
 			DialogBoxID = NULL;
 			EditKey = NULL;
@@ -469,7 +469,7 @@ void UIOptionControlKeysClass::Set_Context(int context)
 	FAIL_IF(!key_manager) return;
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);
-	Slider->Unknown_66FA90((float)CurrentKeys.size(), 11.0f, false);
+	Slider->Set_Range((float)CurrentKeys.size(), 11.0f, false);
 	Slider->Set_Value(0.0f, false);
 	Refresh();
 }
@@ -520,21 +520,21 @@ void UIOptionControlKeysClass::Refresh()
 			KeyName[lp]->Change_Text("", 0);
 			continue;
 		}
-		const std::string &hard_coded = (*keys_it)->Get_Unknown20();	// NAME 1: neutral (D10)
+		const std::string &hard_coded = (*keys_it)->Get_Unknown20();	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (hard_coded.length() == 0) {
 			Primary[lp]->Enable(true);
 			Secondary[lp]->Enable(true);
 			std::string key_text;						// NAME 1: neutral (D10)
-			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_String(0, key_text));
-			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_String(1, key_text));
+			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_Text(0, key_text));
+			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_Text(1, key_text));
 		} else {
 			Primary[lp]->Enable(false);
 			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Change_Text(hard_coded.c_str(), 0);
 			HardCodedKey[lp]->Set_Hidden(false);
-			HardCodedKey[lp]->Unknown_6CE910(false);
+			HardCodedKey[lp]->Set_Has_Focus(false);
 		}
-		KeyName[lp]->Change_Text((*keys_it)->Get_Unknown10().c_str(), 0);
+		KeyName[lp]->Change_Text((*keys_it)->Get_Text().c_str(), 0);
 		keys_it++;
 	}
 }
@@ -611,8 +611,8 @@ void UIOptionControlKeysClass::Set_Key_Text(GadgetClass *bttn, const std::string
 
 
 
-	if (Unknown_BE5D1C < 1.0f) {
-		Unknown_BE5D1C = 320;
+	if (Button_Width < 1.0f) {
+		Button_Width = 320;
 		StringInfo *sinfo = &font->Info;
 		if (!sinfo) {
 			G_ASSERT(sinfo);
@@ -621,7 +621,7 @@ void UIOptionControlKeysClass::Set_Key_Text(GadgetClass *bttn, const std::string
 			if (!sub_object) {
 				G_ASSERT(sub_object);
 			} else {
-				Unknown_BE5D1C = (int)(sub_object->Get_Bounding_Box().Extent.X * 2.0f);
+				Button_Width = (int)(sub_object->Get_Bounding_Box().Extent.X * 2.0f);
 			}
 		}
 	}

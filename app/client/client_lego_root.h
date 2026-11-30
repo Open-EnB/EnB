@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __CLIENT_LEGO_ROOT_H  // NAME 3 [client_lego_root.h]: header name assumed from the client's client_lego_root.cpp
+#ifndef __CLIENT_LEGO_ROOT_H  // NAME 2 d24 [client_lego_root.h]: header name assumed from the client's client_lego_root.cpp
 #define __CLIENT_LEGO_ROOT_H
 
 #include "client_lego_impl.h"
@@ -21,22 +21,22 @@
 class ClientObjectClass;
 class DeltaLegoClass;
 
-class ClientLegoRootClass : public ClientLegoImplClass  // NAME 3 [ClientLegoRootClass]: by convention (D24) from the client's client_lego_root.cpp
+class ClientLegoRootClass : public ClientLegoImplClass  // NAME 3 agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp
 {
 public:
-	ClientLegoRootClass(ClientObjectClass &client_object);			// 0x732030: the client's assert 'client_object.AuxData'
+	ClientLegoRootClass(ClientObjectClass &client_object);			// 0x732030: the client's assert 'client_object.AuxData'	// NAME 3 agree qwen+sonnet
 	virtual ~ClientLegoRootClass(void);								// 0x7324F0 (scalar deleting 0x7324C0)
 
 	virtual void Unknown_1C(void);									// +0x1C 0x732650: the aux data's changes first
-	virtual void Notify_Parent(void);								// +0x48 0x732750: the object gets the radius (its slot +0x34)
+	virtual void On_Radius_Changed(void);								// +0x48 0x732750: the object gets the radius (its slot +0x34)	// NAME 5 thunk confirmed; was Notify_Parent
 
 	void Unknown_732690(void);									// 0x732690 (co.cpp's destructor): every lego off the root  // NAME 1: neutral (D10)
-	void Update(void);												// 0x732790: the client's asserts '!AuxData', '!AuxData->Is_Valid()'  // NAME 2: what it does
-	void Update_Attachment(unsigned int aux_data_index);			// 0x732880: the client's assert 'aux_data_index >= ...'  // NAME 2: what it does
+	void On_Aux_Data_Changed(void);												// 0x732790: the client's asserts '!AuxData', '!AuxData->Is_Valid()'  // NAME 3 agree qwen+sonnet; was Update: what it does
+	void Update_Attachment(unsigned int aux_data_index);			// 0x732880: the client's assert 'aux_data_index >= ...'  // NAME 3 agree qwen+sonnet: what it does
 
 	ClientObjectClass *Object;										// +0xA0: the constructor's client_object  // NAME 2: what it holds
 	DeltaLegoClass *AuxData;										// +0xA4: the object's 'Legos' (the client's asserts)
-	std::vector<LegoIdentifierClass> Identifiers;					// +0xA8: one per attachment  // NAME 2: what it holds
+	std::vector<LegoIdentifierClass> AttachmentIDs;					// +0xA8: one per attachment  // NAME 3 agree qwen+sonnet; was Identifiers: what it holds
 };
 
 #endif

@@ -18,7 +18,7 @@
 
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+#include "..\shared\ro_funcs.h"
 
 // gd_uimesh.cpp's button gadget (the screen's seven buttons)
 #include "gd_uimesh.h"
@@ -29,8 +29,8 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 // The character view: charview.h's CharacterViewClass
 #include "charview.h"
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.cpp's
+
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -58,7 +58,7 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 #include "ww3d.h"										// WW3D::Get_Frame_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, read inline)
 
-#define NUM_SITES 6										// NAME 3: the G_ASSERT's
+#define NUM_SITES 6										// NAME 2 builder: the G_ASSERT's
 
 #include "ui_popupmsg.h"	// the end screen (Unknown5DB670InterfaceClass)
 
@@ -81,7 +81,7 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 
 static const char *Unknown_B846BC[] = { "logo00", "logo01", "logo02", "logo03", "logo04", "ebweb", "exit" };	// NAME 1: neutral (D10)
-static const char *Unknown_B846DC[NUM_SITES] = {	// NAME 1: neutral (D10)
+static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unknown_B846DC: neutral (D10)
 	"http://www.ebgames.com/ebx/categories/products/product.asp?pf_id=224120",
 	"http://www.gamestop.com/product.asp?product%5Fid=644886",
 	"http://www.amazon.com/exec/obidos/ASIN/B000067O0P/qid=1027574831/sr=8-154/ref=sr_8_154/103-3882812-1780658",
@@ -106,7 +106,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 	Model = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("end_screen00"));
 	Model->Add(Layer.Peek_Scene());
 	Unknown_BE67BC->Load("end_screen00.ini");
-	Unknown_BE67C4->Add(Model);
+	TheFontManager->Add(Model);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown_B846BC[i]) {
 			RefCountPtr<RenderObjClass> robj = Create_Get(Model->Get_Sub_Object_By_Name(Unknown_B846BC[i]));
@@ -122,8 +122,8 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 // 0x5DB9F0
 Unknown5DB670InterfaceClass::~Unknown5DB670InterfaceClass()
 {
-	Unknown_5C();
-	Unknown_BE67C4->Unknown_6D2310(Model);
+	Deactivate();
+	TheFontManager->Remove_Fonts(Model);
 	Unknown_BE67BC->Unload("end_screen00.ini");
 	Model = NULL;
 }
@@ -157,7 +157,7 @@ void Unknown5DB670InterfaceClass::Unknown_60()
 	}
 	char text[64];
 	_snprintf(text, 64, "Exit in %d sec", (int)(30.0f - Unknown0B4 + 0.5));
-	RefCountPtr<FontSys> style = Create_Peek(Unknown_BE67C4->Get_Style("EXIT_end_screen00", Model.Peek()));
+	RefCountPtr<FontSys> style = Create_Peek(TheFontManager->Get_Style("EXIT_end_screen00", Model.Peek()));
 	style->Change_Text(text, 0);
 }
 
@@ -171,7 +171,7 @@ bool Unknown5DB670InterfaceClass::Process_Input(int key)
 		case 4:
 		case 5:
 		case 6:
-			Unknown_5DBD50(key - 1);
+			Open_Site(key - 1);
 		case 7:
 			Task->Unknown_7693E0();
 			return(true);
@@ -180,7 +180,7 @@ bool Unknown5DB670InterfaceClass::Process_Input(int key)
 }
 
 // 0x5DBD50
-void Unknown5DB670InterfaceClass::Unknown_5DBD50(int site)
+void Unknown5DB670InterfaceClass::Open_Site(int site)
 {
 	StringClass url = Get_Site_URL(site);
 	if (!url.Is_Empty()) {
@@ -195,7 +195,7 @@ const char *Unknown5DB670InterfaceClass::Get_Site_URL(int site)
 {
 	G_ASSERT(site >= 0 && site < NUM_SITES);
 	if (site >= 0 && site < NUM_SITES) {
-		return(Unknown_B846DC[site]);
+		return(Site_URLs[site]);
 	}
 	return("");
 }

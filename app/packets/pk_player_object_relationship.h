@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef PK_PLAYER_OBJECT_RELATIONSHIP_H  // NAME 3 [pk_player_object_relationship.h]: after the client's .cpp (D57)
+#ifndef PK_PLAYER_OBJECT_RELATIONSHIP_H  // NAME 2 builder [pk_player_object_relationship.h]: after the client's .cpp (D57)
 #define PK_PLAYER_OBJECT_RELATIONSHIP_H
 
 #include "pk.h"
@@ -35,10 +35,10 @@ public:
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873BA0
 
-	int ObjectID;	// +0x0C (-1 by default)  // NAME 3: the client's Print text 'ObjectID='
-	RelationshipClass Relationship;	// +0x10  // NAME 2: what it holds
+	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
+	RelationshipClass Relationship;	// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	int Priority;	// +0x18 (-63 by default; not read from the message)  // NAME 2: Get_Priority returns it
-	int Channel;	// +0x1C (UnknownPacketBaseClass::Unknown_14 of ObjectID; -1 by default)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x1C (UnknownPacketBaseClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // One reaction of opcode 138: 8 bytes (the id in network order, the reaction as its 4 bytes)
@@ -48,14 +48,14 @@ struct ReactionUpdateStruct  // NAME 1: neutral (D10): what it holds
 	ReactionUpdateStruct(int object_id, MobReactionType reaction) : ObjectID(object_id), Reaction(reaction) {}
 
 	int ObjectID;	// +0x00  // NAME 2: as RELATIONSHIP 137's ObjectID (Print's ' %d=%s')
-	MobReactionType Reaction;	// +0x04  // NAME 2: Print shows it through the reaction's Value_To_String
+	MobReactionType Reaction;	// +0x04  // NAME 3 agree qwen+sonnet: Print shows it through the reaction's Value_To_String
 };
 
 // The iterators Get_Iterator hands out (new'd; three virtuals, no destructor: vtables 0xB09B84, 0xB09BD4)
 class ReactionUpdateIteratorClass  // NAME 1: neutral (D10): what it does
 {
 public:
-	virtual bool Is_Done() = 0;	// NAME 3: the client's FAIL_IF text 'Is_Done()'
+	virtual bool Is_Done() = 0;	// NAME 2 builder: the client's FAIL_IF text 'Is_Done()'
 	virtual ReactionUpdateStruct Get() = 0;	// NAME 2: what it does
 	virtual void Next() = 0;	// NAME 2: what it does
 };
@@ -63,7 +63,7 @@ public:
 class AttackerUpdateIteratorClass  // NAME 1: neutral (D10): what it does
 {
 public:
-	virtual bool Is_Done() = 0;	// NAME 3: the client's FAIL_IF text 'Is_Done()'
+	virtual bool Is_Done() = 0;	// NAME 2 builder: the client's FAIL_IF text 'Is_Done()'
 	virtual int Get() = 0;	// NAME 2: what it does
 	virtual void Next() = 0;	// NAME 2: what it does
 };
@@ -83,7 +83,7 @@ public:
 	void Add_Reaction(int object_id, MobReactionType reaction);	// 0x874790 (push_back)  // NAME 2: what it does
 	ReactionUpdateIteratorClass *Get_Iterator();	// 0x8749E0 (new'd)  // NAME 2: what it returns
 
-	std::vector<ReactionUpdateStruct> Reactions;	// +0x0C (a count and the reactions in the message)  // NAME 2: what it holds
+	std::vector<ReactionUpdateStruct> Reactions;	// +0x0C (a count and the reactions in the message)  // NAME 3 agree qwen+sonnet: what it holds
 	int Priority;	// +0x1C (not read from the message)  // NAME 2: Get_Priority returns it
 };
 
@@ -99,10 +99,10 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x875020
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x874B50
 
-	void Add_Attacker(unsigned long id);	// 0x875060 (push_back)  // NAME 2: what it does
+	void Add_Attacker(unsigned long id);	// 0x875060 (push_back)  // NAME 3 agree qwen+sonnet: what it does
 	AttackerUpdateIteratorClass *Get_Iterator();	// 0x875280 (new'd)  // NAME 2: what it returns
 
-	bool Attacking;	// +0x0C  // NAME 3: the client's Print text 'Attacking='
+	bool Attacking;	// +0x0C  // NAME 2 gen: the client's Print text 'Attacking='
 	std::vector<unsigned long> Attackers;	// +0x10 (a count and the ids in the message: Print says '[data not displayed]')  // NAME 2: what it holds
 	int Priority;	// +0x20 (not read from the message)  // NAME 2: Get_Priority returns it
 };

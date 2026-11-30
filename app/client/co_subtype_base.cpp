@@ -2,7 +2,7 @@
 #include "co_subtypes.h"
 #include "client.h"
 
-extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+#include "..\shared\observer.h"
 
 // 0x70DBC0
 ClientProximityObjectClass::ClientProximityObjectClass(ClientClass *client, int type, unsigned id) :
@@ -29,10 +29,10 @@ float ClientProximityObjectClass::Get_Radius()
 }
 
 // 0x70DCF0
-void ClientProximityObjectClass::Unknown_34(float value)
+void ClientProximityObjectClass::Set_Radius(float radius)
 {
-	DynamicObjectClass::Unknown04 = value;
-	ClientObjectClass::Unknown_34(value);
+	DynamicObjectClass::Unknown04 = radius;
+	ClientObjectClass::Set_Radius(radius);
 }
 
 // 0x70DD20
@@ -72,33 +72,33 @@ float ClientProximityObjectClass::Unknown_Dyn44()
 }
 
 // 0x70DE80
-Vector3 ClientProximityObjectClass::Unknown_Dyn48()
+Vector3 ClientProximityObjectClass::Get_Position()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_Translation());
+	return(Transforms[Frame_Toggle ^ 1].Get_Translation());
 }
 
 // 0x70DEC0
 Vector3 ClientProximityObjectClass::Unknown_Dyn4C()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector());
 }
 
 // 0x70DF00
 Matrix3D ClientProximityObjectClass::Unknown_Dyn50()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1]);
+	return(Transforms[Frame_Toggle ^ 1]);
 }
 
 // 0x70DF90
 Vector3 ClientProximityObjectClass::Unknown_Dyn54()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector());
 }
 
 // 0x70DFD0
 float ClientProximityObjectClass::Unknown_Dyn58()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector().Length());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector().Length());
 }
 
 // 0x70E040
@@ -120,7 +120,7 @@ ClientProximityObjectClass::~ClientProximityObjectClass()
 // 0x70E150
 void ClientProximityObjectClass::Unknown_20()
 {
-	Matrix3D &tm = Unknown1AC[Unknown_BE350C];
+	Matrix3D &tm = Transforms[Frame_Toggle];
 	tm = Unknown_4C();
 	ClientObjectClass::Unknown_20();
 }
@@ -128,11 +128,11 @@ void ClientProximityObjectClass::Unknown_20()
 // 0x70E1F0
 unsigned ClientProximityObjectClass::Unknown_Dyn1C()
 {
-	return((unsigned)Client->Unknown10BC / 100);
+	return((unsigned)Client->CurrentTime / 100);
 }
 
 // 0x70E220
-int ClientProximityObjectClass::Unknown_Dyn20()
+int ClientProximityObjectClass::Get_Type()
 {
 	return(Type);
 }
@@ -140,7 +140,7 @@ int ClientProximityObjectClass::Unknown_Dyn20()
 // 0x70E240
 void ClientProximityObjectClass::Unknown_Dyn64()
 {
-	Unknown_Dyn68(Unknown_Dyn48());
+	Unknown_Dyn68(Get_Position());
 }
 
 /*

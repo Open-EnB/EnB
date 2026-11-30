@@ -19,55 +19,55 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-// The text gadgets' flags 0x40 and 4 (textgadg.h's run 0xB08C90-0xB08CC4)
-extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
+
+
+
+
+
+
+
+
+
+
+
 
 // OptionManagerClass's +0x78 (the character's id, private there): read here so option.h stays as sclient.cpp's pad window needs it
-static inline int Unknown_Character_ID()	// NAME 1: neutral (D10)
+static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Character_ID: neutral (D10)
 {
 	return(*(int *)((char *)OptionManagerClass::Instance + 0x78));
 }
 
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)
-std::string Unknown_8192C0(const char *format, ...);	// NAME 1: neutral (D10)
+#include "ui_guild.h"
 
-// The log book: a page of free text per character and page number, saved as player%d_log-%d.ini (0xCC bytes;
-// constructor 0x5AAE40 over ui_chat_panel_base.cpp's 0x56D280, destructor 0x5AAF60, tables 0xAF2A74 / 0xAF2A68 / 0xAF2A5C)
-class UILogClass : public ChatPanelUIBase	// NAME 1: neutral, after its tooltip section 'UI_LOG'
-{
-public:
-	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 1 [client]: ChatPanelUIBase's
-	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)
-	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)
-	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
-	void Previous_Page();								// 0x5AB9E0  // NAME 2: what it does
-	void Next_Page();									// 0x5AB8B0  // NAME 2: what it does
-	void Insert_Date();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 2: what it does
-	void Load_Page();									// 0x5ABCC0 (player%d_log-%d.ini's LINE-%04d)  // NAME 2: what it does
-	void Save_Page();									// 0x5AC0D0 (the same, unless the text is '<blank>')  // NAME 2: what it does
-	std::string Escape(const std::string &text);		// 0x5AC580 (';' to '/:,': the ini's comment character)  // NAME 2: what it does; NAME 1 [text]: neutral
-	std::string Unescape(const std::string &text);		// 0x5AC750 ('/:,' back to ';')  // NAME 2: what it does; NAME 1 [text]: neutral
+#include "ui_log.h"
 
-	GadgetClass *Buttons[6];							// +0xA0 by id ('exit2', 'previous', 'next', 'date_stamp', 'Entry_Field00', ids 1-5; [0] unused)  // NAME 1: neutral
-	GadgetSlider *Slider;								// +0xB8 (id 9)  // NAME 1: neutral
-	TextEditorGadget *Editor;						// +0xBC ('message', id 7)  // NAME 1: neutral
-	UnknownTextGadgetClass *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 1: neutral
-	int Page;											// +0xC4 (1-999; the option 'Current_Log_Page')  // NAME 2: what it holds
-	bool Unknown0C8;									// +0xC8 (a date inserted: the editor redrawn next frame)
-	bool Unknown0C9;									// +0xC9 (the page entry open)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The buttons' models and their texts (0xB80F58, 0xB80F74)
 static const char *Unknown_B80F58[] = { "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// NAME 1: neutral (D10)
@@ -79,7 +79,7 @@ UILogClass::UILogClass(SpaceClientClass *client) :
 	Slider(NULL),
 	Editor(NULL),
 	Page(1),
-	Unknown0C8(false),
+	DateInserted(false),
 	Unknown0C9(false)
 {
 	for (int i = 0; i < 6; i++) {
@@ -105,7 +105,7 @@ UILogClass::~UILogClass()
 // 0x5AB030
 void UILogClass::Unknown_54()
 {
-	if (Unknown_98("log00a", "fa_log00a.ini")) {
+	if (Load_Interface_Mesh("log00a", "fa_log00a.ini")) {
 		InterfaceSortScopeClass sort(this);
 		for (int id = 1; id < 6; id++) {
 			Buttons[id] = Add_Button(id, Unknown_B80F58[id - 1], Unknown_B80F74[id - 1]);
@@ -113,8 +113,8 @@ void UILogClass::Unknown_54()
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Slider = new GadgetSlider(false);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
-		Slider->Unknown_66FA90(0, 0, true);
+		Slider->Attach(InterfaceMesh, 0, 0);
+		Slider->Set_Range(0, 0, true);
 		RefCountPtr<RenderObjClass> message = Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("message"));
 		Editor = new TextEditorGadget(this, message, "UI_LOG_FONT", Slider, 0x400, "");
 		GadgetClass::Set_Tooltip(Editor, "UI_LOG", "DETAILS");
@@ -137,7 +137,7 @@ void UILogClass::Activate()
 {
 	Page = OptionManagerClass::Instance->Get_Int("Current_Log_Page");
 	Page = (Page >= 999) ? 999 : ((Page < 1) ? 1 : Page);
-	PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+	PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	Load_Page();
 	ChatPanelUIBase::Activate();
 }
@@ -145,13 +145,13 @@ void UILogClass::Activate()
 // 0x5AB510
 void UILogClass::Unknown_60()
 {
-	Editor->Unknown_672AD0();
-	PageEntry->Unknown_6AAD10();
-	if (Unknown0C8 && Editor->Unknown_6732A0()) {
+	Editor->Update();
+	PageEntry->Update();
+	if (DateInserted && Editor->Unknown_6732A0()) {
 		((RenderObjGadgetClass *)Buttons[4])->Unknown_66C360();
 		Editor->Update_Lines(true);
 		Editor->Unknown_672A60();
-		Unknown0C8 = false;
+		DateInserted = false;
 	}
 	if (Page <= 1) {
 		Buttons[2]->Enable(false);
@@ -167,7 +167,7 @@ void UILogClass::Unknown_60()
 		Save_Page();
 		int page = atoi(PageEntry->Get_Text());
 		Page = (page >= 999) ? 999 : ((page < 1) ? 1 : page);
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 		Load_Page();
 		Unknown0C9 = false;
 	}
@@ -181,7 +181,7 @@ bool UILogClass::Process_Input(int key)
 		{
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Save_Page();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Current_Log_Page");
 			if (option) {
@@ -200,7 +200,7 @@ bool UILogClass::Process_Input(int key)
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Insert_Date();
+			Insert_Date_Stamp();
 			return(true);
 		case 5:
 			PageEntry->Set_Text("", 0);
@@ -230,7 +230,7 @@ void UILogClass::Next_Page()
 		Save_Page();
 		Page++;
 		Load_Page();
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	}
 }
 
@@ -245,13 +245,13 @@ void UILogClass::Previous_Page()
 		Save_Page();
 		Page--;
 		Load_Page();
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	}
 }
 
 
 // 0x5ABB10
-void UILogClass::Insert_Date() {
+void UILogClass::Insert_Date_Stamp() {
 	bool active = PageEntry->Active;
 	if (active) {
 		PageEntry->Unknown_74(false);
@@ -263,16 +263,16 @@ void UILogClass::Insert_Date() {
 	std::string text(date);
 	Editor->Insert_Text(text);
 	Editor->Unknown_6732A0();
-	Unknown0C8 = true;
+	DateInserted = true;
 }
 
 // 0x5ABCC0
 void UILogClass::Load_Page()
 {
 	std::string text("<blank>");
-	Editor->Set_Unknown60(true);
+	Editor->Set_First_Text(true);
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Unknown_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = ini.Get_Int("NUM_LINES", "LINES", 0);
 	int i = 0;
@@ -281,7 +281,7 @@ void UILogClass::Load_Page()
 		_snprintf(key, sizeof(key), "LINE-%04d", i);
 		StringClass line;
 		ini.Get_String(line, key, "TEXT", "");
-		Editor->Set_Unknown60(false);
+		Editor->Set_First_Text(false);
 		if (i == 0) {
 			text = line;
 		} else {
@@ -292,7 +292,7 @@ void UILogClass::Load_Page()
 		}
 		i++;
 	}
-	Editor->Set_Text(Unescape(text));
+	Editor->Set_Text(Unescape_Text(text));
 	Editor->Unknown_672A60();
 }
 
@@ -327,20 +327,20 @@ void UILogClass::Save_Page()
 		return;
 	}
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Unknown_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = lines.size();
 	ini.Put_Int("NUM_LINES", "LINES", count, 0);
 	for (int i = 0; i < count; i++) {
 		char key[0x40];
 		_snprintf(key, sizeof(key), "LINE-%04d", i);
-		ini.Put_String(key, "TEXT", Escape(lines[i]).c_str());
+		ini.Put_String(key, "TEXT", Escape_Text(lines[i]).c_str());
 	}
 	ini.Save(name);
 }
 
 // 0x5AC580
-std::string UILogClass::Escape(const std::string &text)
+std::string UILogClass::Escape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;
@@ -351,7 +351,7 @@ std::string UILogClass::Escape(const std::string &text)
 }
 
 // 0x5AC750
-std::string UILogClass::Unescape(const std::string &text)
+std::string UILogClass::Unescape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;

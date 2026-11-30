@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __NAME_H  // NAME 3 [name.h]: header name assumed from the client's name.cpp
+#ifndef __NAME_H  // NAME 2 d24 [name.h]: header name assumed from the client's name.cpp
 #define __NAME_H
 
 #include "permstr.h"
@@ -52,7 +52,7 @@ public:
 	}
 
 	PermString Name;										// +0x00  // NAME 2: describes what it does
-	mutable PermString Parts[MAX_NAME_LENGTH];	// +0x04 the parts between the dots (Split)  // NAME 2: describes what it does
+	mutable PermString Parts[MAX_NAME_LENGTH];	// +0x04 the parts between the dots (Split)  // NAME 3 agree qwen+sonnet: describes what it does
 	mutable int Count;									// +0x2C the number of Parts, -1 until Split
 	bool HasWildcard;										// +0x30 Name has a '*'  // NAME 2: after the asserts' Is_Wildcard
 };

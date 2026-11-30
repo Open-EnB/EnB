@@ -19,7 +19,7 @@
 #include "..\..\ww3d2\camera.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // 0xB78CD4: the mesh's camera bone for each view (a fifth, empty entry follows the four)
 static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1: what it holds
@@ -34,7 +34,7 @@ static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1
 // (the model's name goes before it: 't_i_bridge.t_i_bridge-ml'), and whether it plays backwards
 struct BridgeTransitionStruct	// NAME 1: what it is
 {
-	const char *AnimName;		// NAME 3: the FAIL_IF's '!anim.AnimName'
+	const char *AnimName;		// NAME 2 builder: the FAIL_IF's '!anim.AnimName'
 	bool Reverse;				// NAME 1: what 0x5B8EE0 does with it
 };
 static BridgeTransitionStruct Transitions[BridgeInterface::NUM_VIEWS * BridgeInterface::NUM_VIEWS] = {	// NAME 1: what it holds
@@ -104,7 +104,7 @@ void BridgeInterface::Unknown_00(ObserverSubjectClass *subject, void *event)
 }
 
 // 0x53B670
-void BridgeInterface::Get_Hit(const Vector3 &hit)
+void BridgeInterface::On_Hit(const Vector3 &hit)
 {
 	if (Scene) {
 		HitOffset = hit * HitScale;
@@ -116,13 +116,13 @@ void BridgeInterface::Get_Hit(const Vector3 &hit)
 }
 
 // 0x53B710
-void BridgeInterface::Start_Warp()
+void BridgeInterface::On_Warp_Done()
 {
 	Play_Animation(ANIM_START_WARP, 1.0f, 0, -1);
 }
 
 // 0x53B740
-void BridgeInterface::Stop_Hard()
+void BridgeInterface::On_Warp_Wait()
 {
 	Play_Animation(ANIM_STOP_HARD, 1.0f, 0, -1);
 }
@@ -223,13 +223,13 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 			BridgeName = "t_i_bridge";
 			break;
 	}
-	Mesh->Unknown_5B8850(BridgeName, 1);
+	Mesh->Load_Model(BridgeName, 1);
 	if (Mesh->InterfaceMesh) {
 		AvatarDescriptionClass pilot(*desc);
 		pilot.Personality = pilot.Gender ? 9 : 8;
 		Avatar = Create_NEW(new AvatarClass(&pilot, false, false, NULL));
 		Avatar->Unknown_77E610();
-		EnvironmentMapManagerClass *env_maps = ((SpaceClientClass *)Peek_Client()->As_Space_Client())->EnvironmentMapManager;
+		EnvMapManagerClass *env_maps = ((SpaceClientClass *)Peek_Client()->As_Space_Client())->EnvironmentMapManager;
 		Avatar->Unknown_780810(env_maps);
 		Avatar->Unknown_77E3D0(1);
 		Avatar->Unknown215 = true;
@@ -288,7 +288,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<RefCountClass> &scene)
 	InTransition = false;
 	if (Scene) {
 		if (Avatar && Peek_Client()) {
-			Sounds.Play_Sounds(Avatar->Desc.Race, Peek_Client()->Unknown10BC);
+			Sounds.Play_Sounds(Avatar->Desc.Race, Peek_Client()->CurrentTime);
 		}
 	} else {
 		Sounds.Unknown_437070();
@@ -318,7 +318,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	FAIL_IF(!bridge) return;
 	bridge->Set_Transform(BridgeTransform);
 	bridge->Set_Sub_Object_Transforms_Dirty(true);
-	Mesh->Unknown_5B9410();
+	Mesh->Process();
 	Update_Avatar();
 
 
@@ -350,7 +350,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	camera->Set_Transform(view);
 
 	// the bridge leans with the ship's turn (not while the PDA is open)
-	Vector3 turn = pship->PositionalState->Unknown_14(Client->Unknown10BC);
+	Vector3 turn = pship->PositionalState->Unknown_14(Client->CurrentTime);
 	if (View == VIEW_MAIN) {
 		turn *= 50.0f;
 	} else {
@@ -402,7 +402,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 
 
 	FAIL_IF(Client == NULL) return;
-	Sounds.Update(Client->Unknown10BC);
+	Sounds.Update(Client->CurrentTime);
 }
 
 
@@ -523,7 +523,7 @@ void BridgeInterface::On_Gadget_Flash(FlashingGadgetEvent *event, GadgetClass *s
 		GadgetClass *gadget = event->Gadget;
 
 		FAIL_IF(!gadget) return;
-		if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+		if (gadget->Flash && gadget->Is_Mouse_Over()) {
 			Play_Animation(ANIM_USE_CONTROLS, 1.0f, 0, -1);
 		}
 	}
@@ -555,7 +555,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 		case ANIM_GET_HIT:
 			base = "get_hit";
 		numbered:
-			if (variant < 1 || variant > 4) variant = Unknown_BDBB84(1, 4);
+			if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
 			sprintf(buffer, "%s%d", base, variant);
 			name = buffer;
 			break;

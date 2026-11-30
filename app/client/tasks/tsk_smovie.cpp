@@ -40,8 +40,8 @@
 
 #include "..\client_lego_impl.h"					// the bone maps of cbasset.ini: Init_Bone_Maps 0x729BF0, Shutdown_Bone_Maps 0x729D60
 
-bool Unknown_42EA80(KernelEventClass *event);		// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
-void Unknown_42E8A0(KernelEventClass *event);		// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
+#include "..\..\input\input.h"
+
 
 
 
@@ -179,7 +179,7 @@ bool ScriptedMovieTaskClass::Accept_Focus()
 		char filename[128];
 		sprintf(filename, "%s%d.txt", Movie_Name, Script_Number);
 		Script_Number++;
-		Clients[0]->Load_Script(filename);
+		Clients[0]->Load_Movie(filename);
 		return true;
 	}
 	return false;
@@ -195,7 +195,7 @@ bool ScriptedMovieTaskClass::Yield_Focus()
 }
 
 // 0x76CC50
-int ScriptedMovieTaskClass::Get_Interval()
+int ScriptedMovieTaskClass::Get_Run_Interval()
 {
 	if (Kernel != NULL && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -257,7 +257,7 @@ void ScriptedMovieTaskClass::Render()
 	FAIL_IF(Clients.size() == 0) {
 		return;
 	}
-	if (!Clients[0]->Is_Done() && Is_Focused()) {
+	if (!Clients[0]->Is_Done() && Has_Focus()) {
 		Clients[0]->Render();
 	}
 }
@@ -305,7 +305,7 @@ void ScriptedMovieTaskClass::Run()
 	FAIL_IF(Clients.size() == 0) {
 		return;
 	}
-	Clients[0]->Do_Frame(Is_Focused());
+	Clients[0]->Do_Frame(Has_Focus());
 	if (Clients[0]->Is_Done()) {
 		delete Clients[0];
 		Clients[0] = NULL;

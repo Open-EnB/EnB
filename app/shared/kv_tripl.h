@@ -21,7 +21,7 @@
 #pragma once
 #endif
 
-#ifndef __KV_TRIPL_H  // NAME 3 [kv_tripl.h]: by convention from the client's kv_tripl.cpp and this header's assert
+#ifndef __KV_TRIPL_H  // NAME 2 d24 [kv_tripl.h]: by convention from the client's kv_tripl.cpp and this header's assert
 #define __KV_TRIPL_H
 
 #include <string.h>
@@ -34,7 +34,7 @@
 **	One triple: three strings copied into fixed buffers (0x340 bytes, from operator new). Each copy
 **	asserts that the string fits ('strlen(value) < member_size', kv_tripl.cpp line 34).
 */
-class KVTripleClass  // NAME 3: by convention (D24) from the client's file kv_tripl.cpp
+class KVTripleClass  // NAME 2 d24: by convention (D24) from the client's file kv_tripl.cpp
 {
 public:
 	KVTripleClass(const char *key, const char *value, const char *type);	// 0x4B84C0
@@ -43,34 +43,34 @@ public:
 	void Copy_Member(char *member, unsigned int member_size, const char *value);	// 0x4B8730 (line 34; this unused, ret 0xC)  // NAME 2: describes what it does
 
 	char Key[0x100];				// +0x000 (the index's key)  // NAME 2: describes what it does
-	char Value[0x200];			// +0x100  // NAME 2: describes what it does (KVPairClass's analogue)
-	char Type[0x40];				// +0x300  // NAME 1: neutral guess, a short string beside the value
+	char Value[0x200];			// +0x100  // NAME 3 agree qwen+sonnet: describes what it does (KVPairClass's analogue)
+	char Type[0x40];				// +0x300  // NAME 3 agree qwen+sonnet: neutral guess, a short string beside the value
 };
 
 /*
 **	The list: the triples in the order added (V, the client's name) and an index by key.
 */
-class KVTripleListClass  // NAME 3: by convention (D24) from kv_tripl.cpp, KVListClass's sibling
+class KVTripleListClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from kv_tripl.cpp, KVListClass's sibling
 {
 public:
-	KVTripleListClass();																				// 0x4B87B0
+	KVTripleListClass();																				// 0x4B87B0	// NAME 3 agree qwen+sonnet
 	KVTripleListClass(const KVTripleListClass &src);											// 0x4B8A20
 	KVTripleListClass(const KVTripleListClass &src, const char *prefix);				// 0x4B8DC0 (line 70)  // NAME 2: describes what it does
 	~KVTripleListClass();																			// 0x4B9180
 	KVTripleListClass &operator=(const KVTripleListClass &src);							// 0x4B9340 (line 95)
 
 	void Add(KVTripleClass *item);																// 0x4B9690 (line 106)  // NAME 2: describes what it does
-	void Clear();																						// 0x4B9850  // NAME 2: describes what it does
+	void Clear();																						// 0x4B9850  // NAME 3 agree qwen+sonnet: describes what it does
 	KVTripleClass *Find(const char *key) const;														// 0x4B9930 (line 126)  // NAME 2: describes what it does
 	bool Set(const char *key, const char *value, const char *type);					// 0x4B9A70  // NAME 2: describes what it does
-	const char *Get_Type(const char *key) const;														// 0x4B9B60 (line 153)  // NAME 1: neutral guess
-	const char *Get_Value(const char *key) const;													// 0x4B9BB0 (line 164)  // NAME 2: describes what it does
+	const char *Get_Type(const char *key) const;														// 0x4B9B60 (line 153)  // NAME 3 agree qwen+sonnet: neutral guess
+	const char *Get_Value(const char *key) const;													// 0x4B9BB0 (line 164)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	int Get_Count() const { return V.size(); }  // NAME 2: describes what it does
 	KVTripleClass *Get(int index) const;  // NAME 2: describes what it does
 
 	std::vector<KVTripleClass *> V;														// +0x00
-	std::hash_map<std::string, KVTripleClass *> Index;									// +0x10  // NAME 2 [Index]: describes what it does
+	std::hash_map<std::string, KVTripleClass *> Index;									// +0x10  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 /*

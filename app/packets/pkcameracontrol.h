@@ -19,21 +19,21 @@
 #include "pk.h"
 
 // opcode 146 (0x0092, CAMERA_CONTROL): vtable 0xB09DDC, constructor 0x878390, 0x18 bytes
-class CameraControlPacketClass : public UnknownPacketBaseClass
+class CameraControlPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	CameraControlPacketClass(int message, int game_id);	// 0x878280  // NAME 2: the stores (no caller left)
+	CameraControlPacketClass(int message, int game_id);	// 0x878280  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	CameraControlPacketClass(PacketClass *raw);	// 0x878390
 	virtual PacketClass *Encode();	// +0x04 0x878450  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x739FF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x878540
 	virtual int Print(char *buffer, int len);	// +0x10 0x878560
-	virtual int Get_Channel() { return(Unknown14); }	// +0x18 0x878320
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x878320
 	virtual int Get_Type();	// +0x28 0x878520  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int Message;	// +0x0C  // NAME 3: the client's Print text 'Message='
-	int GameID;	// +0x10  // NAME 3: the client's Print text 'GameID='
-	int Unknown14;	// +0x14
+	int Message;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Message='
+	int GameID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	int Channel;	// +0x14	// NAME 3 agree qwen+sonnet; was Unknown14
 };
 
 #endif

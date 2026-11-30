@@ -510,8 +510,8 @@ AttributeInfo::AttributeInfo(const char *name) : Name(name), Updates(100), Value
 // Exact with Invalidate's loop written as a while (attrib_dir.h; HL1, 2026-10-29)
 AttributeInfo::~AttributeInfo()
 {
-	ModIterators.Invalidate();
-	CallbackIterators.Invalidate();
+	ActiveModIterators.Invalidate();
+	ActiveCallbackIterators.Invalidate();
 }
 
 // Exact with one dead size() read (D130, marked): it sends push_front's nested _Construct 0x4D9FB0 out of line as the client has it; attempts.py show 0x4D6820
@@ -529,7 +529,7 @@ bool AttributeInfo::Detach_Mod(AttribModClass *mod)
 	if (it == Mods.end()) {
 		return false;
 	}
-	ModIterators.Advance(it);
+	ActiveModIterators.Advance(it);
 	Mods.erase(it);
 	Recalculate();
 	return true;
@@ -547,7 +547,7 @@ bool AttributeInfo::Detach_Callback(AttribCallbackClass *cb)
 	if (it == Callbacks.end()) {
 		return false;
 	}
-	CallbackIterators.Advance(it);
+	ActiveCallbackIterators.Advance(it);
 	Callbacks.erase(it);
 	return true;
 }
@@ -582,22 +582,22 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 {
 	switch (mod->Get_Type()) {
 		case 0:
-			Values.BaseMin = std::_cpp_max(Values.BaseMin, mod->Get_Value());
+			Sums.BaseMin = std::_cpp_max(Sums.BaseMin, mod->Get_Value());
 			break;
 		case 1:
-			Values.BaseMax = std::_cpp_min(Values.BaseMax, mod->Get_Value());
+			Sums.BaseMax = std::_cpp_min(Sums.BaseMax, mod->Get_Value());
 			break;
 		case 2:
-			Values.Add += mod->Get_Value();
+			Sums.Add += mod->Get_Value();
 			break;
 		case 3:
-			Values.Percent += mod->Get_Value();
+			Sums.Percent += mod->Get_Value();
 			break;
 		case 4:
-			Values.Min = std::_cpp_max(Values.Min, mod->Get_Value());
+			Sums.Min = std::_cpp_max(Sums.Min, mod->Get_Value());
 			break;
 		case 5:
-			Values.Max = std::_cpp_min(Values.Max, mod->Get_Value());
+			Sums.Max = std::_cpp_min(Sums.Max, mod->Get_Value());
 			break;
 		default:
 			G_ASSERT(!"AttributeInfo::Apply_Mod - Bad mod type!");
@@ -646,8 +646,8 @@ void AttributeInfo::Apply_Mod(AttribModClass *mod)
 
 float AttributeInfo::Get_Base()
 {
-	float base = std::_cpp_max(Values.BaseMin, 0.0f);
-	base = std::_cpp_min(Values.BaseMax, base);
+	float base = std::_cpp_max(Sums.BaseMin, 0.0f);
+	base = std::_cpp_min(Sums.BaseMax, base);
 	return base;
 }
 
@@ -658,17 +658,17 @@ float AttributeInfo::Get_Base()
 
 float AttributeInfo::Calculate()
 {
-	float value = std::_cpp_max(Values.BaseMin, 0.0f);
-	value = std::_cpp_min(Values.BaseMax, value);
-	value = value + (value * Values.Percent * 0.01f + Values.Add);
-	value = std::_cpp_max(Values.Min, value);
-	value = std::_cpp_min(Values.Max, value);
+	float value = std::_cpp_max(Sums.BaseMin, 0.0f);
+	value = std::_cpp_min(Sums.BaseMax, value);
+	value = value + (value * Sums.Percent * 0.01f + Sums.Add);
+	value = std::_cpp_max(Sums.Min, value);
+	value = std::_cpp_min(Sums.Max, value);
 	return value;
 }
 
 int AttributeInfo::Recalculate()
 {
-	Values = AttribModValuesStruct();
+	Sums = AttribModValuesStruct();
 	for (ModList::iterator it = Mods.begin(); it != Mods.end(); ++it) {
 		Apply_Mod(*it);
 	}
@@ -694,9 +694,9 @@ void AttributeInfo::Notify()
 	for (CallbackList::iterator it = Callbacks.begin(); it != Callbacks.end(); ) {
 		AttribCallbackClass *cb = *it;
 		++it;
-		CallbackIterators.push_back(&it);
+		ActiveCallbackIterators.push_back(&it);
 		cb->Value_Changed(Name.c_str(), value);
-		bool ok = CallbackIterators.Pop();
+		bool ok = ActiveCallbackIterators.Pop();
 		G_ASSERT(ok);
 	}
 	std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator end = Updates.end();
@@ -738,7 +738,7 @@ void AttributeInfo::Notify()
 
 
 
-AttribModValuesStruct::AttribModValuesStruct() : BaseMin(ATTRIB_MIN_VALUE), BaseMax(ATTRIB_MAX_VALUE), Add(0), Percent(0), Min(ATTRIB_MIN_VALUE), Max(ATTRIB_MAX_VALUE)
+AttribModValuesStruct::AttribModValuesStruct() : BaseMin(MIN_FLOAT), BaseMax(MAX_FLOAT), Add(0), Percent(0), Min(MIN_FLOAT), Max(MAX_FLOAT)
 {
 }
 
@@ -981,12 +981,12 @@ AttribInfoModIteratorClass::AttribInfoModIteratorClass(AttributeInfo *info) : Cu
 void AttribInfoModIteratorClass::Lock_Next()
 {
 	++Cur;
-	Info->ModIterators.push_back(&Cur);
+	Info->ActiveModIterators.push_back(&Cur);
 }
 
 void AttribInfoModIteratorClass::Unlock()
 {
-	bool ok = Info->ModIterators.Pop_Back();
+	bool ok = Info->ActiveModIterators.Pop_Back();
 	G_ASSERT(ok);
 }
 
@@ -1043,7 +1043,7 @@ void AttribDirModIteratorClass::Lock_Next()
 {
 	FAIL_IF(MapCur == MapEnd) return;
 	++ModCur;
-	(*MapCur).second->ModIterators.push_back(&ModCur);
+	(*MapCur).second->ActiveModIterators.push_back(&ModCur);
 }
 
 
@@ -1061,7 +1061,7 @@ void AttribDirModIteratorClass::Unlock()
 	FAIL_IF(MapCur == MapEnd) return;
 
 
-	bool ok = (*MapCur).second->ModIterators.Pop();
+	bool ok = (*MapCur).second->ActiveModIterators.Pop();
 
 	G_ASSERT(ok);
 	if (ModCur == ModEnd) {

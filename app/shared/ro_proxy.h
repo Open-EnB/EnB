@@ -12,7 +12,7 @@
 class ProxyRenderObjClass : public RenderObjClass  // NAME 5: thunk order A, binary.md 5.11; the client's profile name 'ProxyRenderObjClass::Render' (0xB71B34)
 {
 public:
-	ProxyRenderObjClass(bool arg);									// 0x47FA70  // NAME 1 [arg]: neutral
+	ProxyRenderObjClass(bool render_particles);									// 0x47FA70  // NAME 3 agree qwen+sonnet [render_particles]; was arg: neutral
 	ProxyRenderObjClass(const ProxyRenderObjClass &src);						// 0x47FB60
 	const ProxyRenderObjClass &operator=(const ProxyRenderObjClass &src);		// 0x47FC90
 	virtual ~ProxyRenderObjClass(void);								// 0x47FCD0
@@ -69,12 +69,12 @@ public:
 
 	virtual void Unknown_480810(float scale);				// 0x480810 (slot +0x1C4, new here: the proxied object's Scale)  // NAME 1: neutral
 
-	bool Unknown_47FF70(RenderObjClass *obj);				// 0x47FF70 (the proxied object, referenced; false when it is already there)  // NAME 1 [obj]: neutral
+	bool Set_Proxied_Object(RenderObjClass *obj);				// 0x47FF70 (the proxied object, referenced; false when it is already there)	// NAME 5 thunk probable [obj 1]; was Unknown_47FF70
 
 	RenderObjClass *Proxied;								// +0x8C (ro_offset.h's assert 'Proxied', 0xB71A94)
-	Matrix3D Unknown090;									// +0x90 identity; the proxied object's transform as it was before Render set this object's
-	char SortLevel;											// +0xC0 (Get_Sort_Level / Set_Sort_Level; Render's static sort list)  // NAME 3: what it holds
-	bool Unknown0C1;										// +0xC1 (Render: the proxied object's particle buffers drawn as well)
+	Matrix3D SavedTransform;									// +0x90 identity; the proxied object's transform as it was before Render set this object's	// NAME 3 agree qwen+sonnet; was Unknown090
+	char SortLevel;											// +0xC0 (Get_Sort_Level / Set_Sort_Level; Render's static sort list)  // NAME 3 agree qwen+sonnet: what it holds
+	bool RenderParticles;										// +0xC1 (Render: the proxied object's particle buffers drawn as well)	// NAME 3 agree qwen+sonnet; was Unknown0C1
 };
 
 #endif //__RO_PROXY_H

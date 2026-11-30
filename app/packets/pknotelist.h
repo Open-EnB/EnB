@@ -43,14 +43,14 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x87EE60 ('NoteList:')
 	bool Add_Note(int unknown00, long unknown04, const char *unknown08);	// 0x87EE90: up to 16 notes  // NAME 2: what it does
 
-	std::list<NoteListEntryStruct> Notes;	// +0x0C (the allocator byte; +0x10 the head node, +0x14 the size)  // NAME 2: what it holds
+	std::list<NoteListEntryStruct> Notes;	// +0x0C (the allocator byte; +0x10 the head node, +0x14 the size)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // opcode 184 (0x00B8, ?): vtable 0xB0A0E0, constructor 0x87F020, 0x58 bytes
 class NoteContentPacketClass : public UnknownPacketBaseClass
 {
 public:
-	NoteContentPacketClass(long unknown0c, const char *unknown10, const char *unknown54);	// 0x87EF50
+	NoteContentPacketClass(long note_id, const char *unknown10, const char *unknown54);	// 0x87EF50	// NAME 3 agree qwen+sonnet [note_id]; was unknown0c
 	NoteContentPacketClass(PacketClass *raw);	// 0x87F020
 	virtual ~NoteContentPacketClass();	// +0x00 0x87EFF0 / 0x87F0E0
 	virtual PacketClass *Encode();	// +0x04 0x87F110  // NAME 5: thunk order confirmed, binary.md 5.11

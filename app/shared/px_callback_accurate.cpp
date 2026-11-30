@@ -54,13 +54,13 @@ void PxCallbackAccurate::Tight_Enter(PxObject *object)
 {
 	PxAccurateOverlapStruct &overlap = Overlaps[object];
 	if (overlap.State == 1) {
-		Deactivate(object, overlap.Flag);
+		Deactivate(object, overlap.Inside);
 	}
-	if (!overlap.Flag) {
-		Enter(object);
+	if (!overlap.Inside) {
+		On_Enter(object);
 	}
 	overlap.State = 2;
-	overlap.Flag = true;
+	overlap.Inside = true;
 }
 
 // 0x44E960
@@ -69,7 +69,7 @@ void PxCallbackAccurate::Loose_Enter(PxObject *object)
 	PxAccurateOverlapStruct &overlap = Overlaps[object];
 	if (overlap.State != 2) {
 		overlap.State = 1;
-		Activate(object, overlap.Flag);
+		Activate(object, overlap.Inside);
 	}
 }
 
@@ -80,7 +80,7 @@ void PxCallbackAccurate::Tight_Exit(PxObject *object)
 	if (it != Overlaps.end()) {
 		PxAccurateOverlapStruct &overlap = (*it).second;
 		overlap.State = 1;
-		Activate(object, overlap.Flag);
+		Activate(object, overlap.Inside);
 	}
 }
 
@@ -133,9 +133,9 @@ void PxCallbackAccurate::Loose_Exit(PxObject *object)
 	FAIL_IF(it == Overlaps.end()) return;
 	PxAccurateOverlapStruct &overlap = (*it).second;
 	if (overlap.State == 1) {
-		Deactivate(object, overlap.Flag);
+		Deactivate(object, overlap.Inside);
 	}
-	if (overlap.Flag) {
+	if (overlap.Inside) {
 		Exit(object);
 	}
 	Overlaps.erase(it);
@@ -183,7 +183,7 @@ void PxCallbackAccurate::Process()
 		bool inside = Test(object);
 		if (inside != it->Inside) {
 			if (inside) {
-				Enter(object);
+				On_Enter(object);
 			} else {
 				Exit(object);
 			}
@@ -193,7 +193,7 @@ void PxCallbackAccurate::Process()
 }
 
 // 0x44F370
-void PxCallbackAccurate::Enter(PxObject *object)
+void PxCallbackAccurate::On_Enter(PxObject *object)
 {
 	Callback(Object->Owner, object->Owner, PX_EVENT_ENTER);
 }
@@ -257,13 +257,13 @@ PxAccurateBoxCallback::~PxAccurateBoxCallback()
 }
 
 // 0x44FE50
-void PxAccurateBoxCallback::Attach(PxList *list)
+void PxAccurateBoxCallback::Add_To_List(PxList *list)
 {
 	list->Insert(Box);
 }
 
 // 0x44FE70
-void PxAccurateBoxCallback::Detach(PxList *list)
+void PxAccurateBoxCallback::Remove_From_List(PxList *list)
 {
 	list->Remove(Box);
 }
@@ -290,7 +290,7 @@ bool PxAccurateBoxCallback::Test(PxObject *object)
 	float r = object->Radius;
 	Vector3 low;
 	Vector3 high;
-	Box->Get_Corners(&low, &high);
+	Box->Get_Bounds(&low, &high);
 	return(x < high.X + r && low.X - r < x && y < high.Y + r && low.Y - r < y && z < high.Z + r && low.Z - r < z);
 }
 
@@ -341,14 +341,14 @@ PxAccurateSphereCallback::~PxAccurateSphereCallback()
 }
 
 // 0x450820
-void PxAccurateSphereCallback::Attach(PxList *list)
+void PxAccurateSphereCallback::Add_To_List(PxList *list)
 {
 	list->Insert(OuterBox);
 	list->Insert(InnerBox);
 }
 
 // 0x450860
-void PxAccurateSphereCallback::Detach(PxList *list)
+void PxAccurateSphereCallback::Remove_From_List(PxList *list)
 {
 	list->Remove(InnerBox);
 	list->Remove(OuterBox);

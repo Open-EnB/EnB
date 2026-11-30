@@ -15,7 +15,7 @@
 #include "aux_roots_item.h"
 
 // vtable 0xB00C7C (e.g. Ship.Inventory)
-// NAME 4: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory
+// NAME 2 net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory
 class DeltaShipInvClass : public DeltaContainer
 {
 public:

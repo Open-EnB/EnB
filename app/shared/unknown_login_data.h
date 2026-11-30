@@ -40,7 +40,7 @@ public:
 	TicketClass(const TicketClass &that);				// 0x8C1690
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x8C1780
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x8C1960
-	virtual int Get_Size();								// +0x08 0x8C1B30
+	virtual int Get_Encoded_Size();								// +0x08 0x8C1B30	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 	virtual ~TicketClass();								// +0x0C 0x8C16D0 (deleting 0x8C1660)
 	TicketClass &operator=(const TicketClass &that);	// 0x8C16F0
 
@@ -69,12 +69,12 @@ public:
 	~LoginCharacterClass();								// 0x8C0750 (stores the vtables: explicit)
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x8C0770 (vtable 0xB0C560)
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x8C0940
-	virtual int Get_Size();								// +0x08 0x8C0AC0
+	virtual int Get_Encoded_Size();								// +0x08 0x8C0AC0	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 	virtual void Unknown_00(KVEncoderClass *visitor);			// second table +0x00 0x8C0AE0 (0xB0C55C)
 
 	int Slot;											// +0x08 NAME 2: its key 'slot'
 	int Sector;											// +0x0C NAME 2: its key 'sector'
-	int Galaxy_ID;										// +0x10 NAME 1: key 'shard_id'; compared with the galaxies' (0x769400)
+	int Galaxy_ID;										// +0x10 NAME 1: key 'shard_id'; compared with the galaxies' (0x769400)	// NAME 3 agree qwen+sonnet
 	int Save_Count;										// +0x14 NAME 2: its key 'save_count'
 	__int64 ID;											// +0x18 NAME 1: key 'avatar_id'; 0 for a new character (Go_Next_Step)
 	__int64 Account_ID;									// +0x20 NAME 2: its key 'account_id'

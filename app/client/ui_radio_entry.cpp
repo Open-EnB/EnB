@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+#include "fontmanager.h"
 
 // The buttons Unknown_54 makes: their models' names (0xB853D0)
 static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -33,24 +33,24 @@ UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
 UIRadioEntryClass::~UIRadioEntryClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5E63C0
 void UIRadioEntryClass::Unknown_54()
 {
-	if (Unknown_98("cht04", "cht04.ini")) {
+	if (Load_Interface_Mesh("cht04", "cht04.ini")) {
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B853D0[i], NULL);
 		}
-		PasswordGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), Unknown_B08CC4, 0);
+		PasswordGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 		PasswordGadget->Set_Text("", 0);
-		UnknownTextGadgetClass *gadget = PasswordGadget;	// NAME 1: neutral (D10); a local as the client's registers (0x5E63C0 exact)
+		UnknownTextGadgetClass *gadget = PasswordGadget;	// NAME 3 agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact)
 		gadget->Unknown5C = true;
 		Unknown64.Unknown_6870E0(PasswordGadget, 7, View, 1, 0);
 		if (State == 2) {
-			ConfirmGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), Unknown_B08CC4, 0);
+			ConfirmGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 			ConfirmGadget->Set_Text("", 0);
 			ConfirmGadget->Unknown5C = true;
 			Unknown64.Unknown_6870E0(ConfirmGadget, 8, View, 1, 0);
@@ -67,7 +67,7 @@ void UIRadioEntryClass::Unknown_54()
 void UIRadioEntryClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ChatPanelUIBase::Activate();
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
@@ -81,10 +81,10 @@ void UIRadioEntryClass::Activate()
 }
 
 // 0x5E66E0
-void UIRadioEntryClass::Unknown_5C()
+void UIRadioEntryClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -92,9 +92,9 @@ void UIRadioEntryClass::Unknown_5C()
 void UIRadioEntryClass::Unknown_60()
 {
 	if (PasswordGadget) {
-		PasswordGadget->Unknown_6AAD10();
-		if (State == 2 && PasswordGadget->Unknown39) {
-			PasswordGadget->Unknown39 = false;
+		PasswordGadget->Update();
+		if (State == 2 && PasswordGadget->EnterPressed) {
+			PasswordGadget->EnterPressed = false;
 			PasswordGadget->Unknown_74(false);
 			ConfirmGadget->Unknown_74(true);
 			ConfirmGadget->Set_Text(NULL, 0);
@@ -102,9 +102,9 @@ void UIRadioEntryClass::Unknown_60()
 		}
 	}
 	if (ConfirmGadget) {
-		ConfirmGadget->Unknown_6AAD10();
-		if (ConfirmGadget->Unknown39) {
-			ConfirmGadget->Unknown39 = false;
+		ConfirmGadget->Update();
+		if (ConfirmGadget->EnterPressed) {
+			ConfirmGadget->EnterPressed = false;
 			ConfirmGadget->Unknown_74(false);
 		}
 	}
@@ -134,7 +134,7 @@ bool UIRadioEntryClass::Process_Input(int key)
 			if (ConfirmGadget) {
 				ConfirmGadget->Unknown_74(false);
 			}
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -181,29 +181,29 @@ bool UIRadioEntryClass::Process_Input(int key)
 // 0x5E6A20
 void UIRadioEntryClass::Unknown_5E6A20(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (State) {
 		case 0:
 		case 1:
 			if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
-					chat->Unknown_565F60(3);
+					chat->Set_Window(3);
 				}
 			} else if (key == 5) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				Unknown_5E6EC0();
 			}
 			break;
 		case 2:
 			if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
-					chat->Unknown_565F60(8);
+					chat->Set_Window(8);
 				}
 			} else if (key == 5) {
 				Unknown_5E70A0();
@@ -223,10 +223,10 @@ void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *te
 // 0x5E6BA0
 void UIRadioEntryClass::Unknown_5E6BA0()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> password = Create_Peek(Unknown_BE67C4->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> verify = Create_Peek(Unknown_BE67C4->Get_Style("VARIFY_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> password = Create_Peek(TheFontManager->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> verify = Create_Peek(TheFontManager->Get_Style("VARIFY_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (State) {
 		case 0:
 			Unknown_5E6B10(title, "Enter Password");
@@ -252,9 +252,9 @@ void UIRadioEntryClass::Unknown_5E6BA0()
 // 0x5E6EC0
 void UIRadioEntryClass::Unknown_5E6EC0()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = chat->Unknown_5682C0();
 	packet.Unknown34 = std::string(PasswordGadget->Get_Text());
@@ -299,20 +299,20 @@ void UIRadioEntryClass::Unknown_5E70A0()
 
 
 	FAIL_IF(!PasswordGadget || !ConfirmGadget) return;
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (strcmp(PasswordGadget->Get_Text(), ConfirmGadget->Get_Text()) == 0 && PasswordGadget->Get_Text_Length() != 0) {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+		int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ClientChatRequestPacketClass packet(0x16, id);
 		packet.Unknown34 = std::string(PasswordGadget->Get_Text());
 		packet.Unknown24 = chat->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);
-		Unknown_5C();
+		Deactivate();
 		Closed = 1;
 		return;
 	}
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (PasswordGadget->Get_Text_Length() != 0) {
 		Unknown_5E6B10(title, "Passwords do not match");
 		font->Unknown_6D0A70("WRAP_MAIN_Cht04", "The passwords did not match. Please try re-entering them again.");

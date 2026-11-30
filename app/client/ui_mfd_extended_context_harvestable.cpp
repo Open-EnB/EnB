@@ -12,7 +12,7 @@
 #include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t == NULL || t->Unknown70 == 0) return(NULL); return(t); }	// (cameraeffects.cpp's)  // NAME 1: neutral (D10)
-class SkillNamesDatabase { public: static int Unknown_818520(const char *name); };	// 0x818520 (skillnam.cpp's: a skill's index by its name)  // NAME 1: neutral (D10)
+#include "skillnam.h"
 
 static const char *HarvestableName = "HarvestableResources";	// 0xB82294  // NAME 2: what it holds
 
@@ -46,7 +46,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 		return(NULL);
 	if (!(char)co->Unknown_6F5E20())
 		return(NULL);
-	static int prospect_skill_index = SkillNamesDatabase::Unknown_818520("Prospect");
+	static int prospect_skill_index = SkillNamesDatabase::Find_Skill("Prospect");
 
 
 	FAIL_IF(-1 == prospect_skill_index)
@@ -95,7 +95,7 @@ UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(Clien
 	Peek.Attach((DeltaContainer *)co->AuxData);
 	Create_Fonts();
 	Unknown_Clear(Slots);
-	unsigned int count = Peek.Count;
+	unsigned int count = Peek.SlotCount;
 	for (unsigned int slot = 0; slot < count; slot++) {
 		if (Has_Contents(slot)) {
 			Slots.push_back(slot);
@@ -129,7 +129,7 @@ void UIMFDExtendedContextHarvestableClass::Unknown_10()
 	if (!Peek.Changed()) {
 		return;
 	}
-	unsigned int count = Peek.Count;
+	unsigned int count = Peek.SlotCount;
 	for (unsigned int slot = 0; slot < count; slot++) {
 		if (Peek.Slot_Changed(slot)) {
 			std::list<int>::iterator it = std::find(Slots.begin(), Slots.end(), (int)slot);
@@ -148,7 +148,7 @@ void UIMFDExtendedContextHarvestableClass::Unknown_10()
 }
 
 // 0x5C0110
-std::string UIMFDExtendedContextHarvestableClass::Get_Font_Name(int index)
+std::string UIMFDExtendedContextHarvestableClass::Get_String_Name(int index)
 {
 	char name[32];
 	sprintf(name, "TEXT%02d_HARV", index);
@@ -203,7 +203,7 @@ std::string UIMFDExtendedContextHarvestableClass::Get_Line_Text(unsigned int lin
 	if (id == -1) {
 		return("");
 	}
-	InvDataPeekItemStruct *item = Peek.Get_Item(slot, true);
+	ItemTemplateClass *item = Peek.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 
 
 	FAIL_IF(0 == item)
@@ -229,7 +229,7 @@ bool UIMFDExtendedContextHarvestableClass::Has_Contents(unsigned int slot)
 	if (id == -1) {
 		return(false);
 	}
-	InvDataPeekItemStruct *item = Peek.Get_Item(slot, true);
+	ItemTemplateClass *item = Peek.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 
 
 	FAIL_IF(0 == item)

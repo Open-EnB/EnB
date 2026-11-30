@@ -15,7 +15,7 @@
 #include "aux_roots_types.h"
 
 // vtable 0xB01680 (e.g. Ship.Legos.Attachments.N)
-// NAME 4: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment
+// NAME 2 net7: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment
 class DeltaAttachmentClass : public DeltaContainer
 {
 public:
@@ -43,7 +43,7 @@ public:
 };
 
 // vtable 0xB00B68 (e.g. Ship.Legos)
-// NAME 4: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos
+// NAME 2 net7: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos
 class DeltaLegoClass : public DeltaContainer
 {
 public:

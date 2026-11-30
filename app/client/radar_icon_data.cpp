@@ -8,8 +8,8 @@
 #include "matinfo.h"
 #include "vertmaterial.h"
 #include "..\shared\g_assert.h"
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)
 
 // @0x7BC040
 RadarIconDataClass::RadarIconDataClass(ClientObjectClass *co, const char *icon_name) :
@@ -87,7 +87,7 @@ RefCountPtr<RenderObjClass> RadarIconDataClass::Get_Render_Obj()
 }
 
 // @0x7BC2E0
-SceneClass *RadarIconDataClass::Peek_Scene()
+SceneClass *RadarIconDataClass::Get_Scene()
 {
 	FAIL_IF(!IconRObj) return(NULL);
 	return(IconRObj->Peek_Scene());

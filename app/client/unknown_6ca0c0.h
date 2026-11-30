@@ -2,9 +2,9 @@
 #ifndef UNKNOWN_6CA0C0_H
 #define UNKNOWN_6CA0C0_H
 
-struct FontEffectStruct;
+struct EffectInfoStruct;
 
-// FontEffectStruct::EffectType: the ini words FontDatabaseClass::Get_Effect_Type 0x6C25A0 maps  // NAME 2: the client's ini words
+// EffectInfoStruct::EffectType: the ini words FontDatabaseClass::Get_Effect_Type 0x6C25A0 maps  // NAME 2: the client's ini words
 enum FontEffectType
 {
 	FONT_EFFECT_NONE = 0,
@@ -30,7 +30,7 @@ enum FontEffectType
 	FONT_EFFECT_STRETCH = 20
 };
 
-// FontEffectStruct::Direction: FontDatabaseClass::Get_Direction 0x6C2460 (TOP / BOTTOM are UP / DOWN)  // NAME 2: the client's ini words
+// EffectInfoStruct::Direction: FontDatabaseClass::Get_Direction 0x6C2460 (TOP / BOTTOM are UP / DOWN)  // NAME 2: the client's ini words
 enum FontEffectDirection
 {
 	FONT_DIRECTION_NONE = 0,

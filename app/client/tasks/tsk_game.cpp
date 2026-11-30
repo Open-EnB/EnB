@@ -18,7 +18,7 @@
 #include "..\fontdatabase.h"	// FontDatabaseClass at 0xBE67B8 (P-H12-3)
 #include "..\..\packets\pkmasterjoin.h"	// opcode 53: 0x8974C0, 0x897650
 #include "..\..\packets\pklogin.h"	// opcode 2: 0x89A740, 0x89A940
-class ClientRedirectPacketClass : public UnknownPacketBaseClass { public: ClientRedirectPacketClass(PacketClass *raw); virtual bool Process_Packet(void *client); int Unknown0C; unsigned long Address; unsigned short Port; };  // NAME 5: thunk order A, binary.md 5.11; opcode 54: 0x8A1590, 0x18 bytes (pk_classes.h declares no fields)  // NAME 1 [Address, Port]: handed to Redirect
+#include "..\..\packets\pkserverredirect.h"	// ClientRedirectPacketClass (opcode 54: factory 0x869790 news 0x18 bytes; vtable 0xB0B6B4)
 // 0x765F80
 ClientTaskClass::ClientTaskClass(const std::string &username, const std::string &password) :
 	Ticket(0),
@@ -63,7 +63,7 @@ bool ClientTaskClass::Init(KernelClass *kernel, TicketClass *ticket, const std::
 	Client = new SpaceClientClass(this);
 	Ticket = Client->Ticket = *ticket;
 	OptionManagerClass::Instance->Load(ticket->Character_ID, Client);
-	fontDatabase->Unknown_6C47B0();
+	fontDatabase->Load_Saved_Fonts();
 	SoundLibrary::Apply_Volumes();
 	Client->Kernel = kernel;
 	Client->Init();
@@ -206,7 +206,7 @@ void ClientTaskClass::Wait_For_Redirect()
 {
 	G_ASSERT(Mode == MODE_WAIT_FOR_REDIRECT);
 	if (Client) {
-		Client->Unknown_64();
+		Client->Render();
 	}
 
 	if (Master_Connection && !Master_Connection->Is_Dead()) {
@@ -236,7 +236,7 @@ void ClientTaskClass::Wait_For_Redirect()
 void ClientTaskClass::Redirect(unsigned long ip, unsigned short port)
 {
 	G_ASSERT(Mode == MODE_WAIT_FOR_REDIRECT);
-	Client->Open_Connection(ip, port);
+	Client->Connect(ip, port);
 	LoginPacketClass packet(Ticket, ArgvClass().Find("-GM_NAME"), 0);
 	Client->Send_Packet(&packet);
 	Set_Mode(MODE_SECTOR);
@@ -262,7 +262,7 @@ void ClientTaskClass::Sector()
 {
 	G_ASSERT(Mode == MODE_SECTOR);
 	G_ASSERT(Client);
-	switch (Client->Do_Frame(Is_Focused())) {
+	switch (Client->Do_Frame(Has_Focus())) {
 		case 0:
 			Unknown_7CA2D0()->Unknown_7CB6F0(0);
 			break;
@@ -326,8 +326,8 @@ void ClientTaskClass::Sector()
 void ClientTaskClass::Render()
 {
 	G_ASSERT(Client);
-	if (Mode == MODE_SECTOR || Client->LoadingView->Unknown68) {
-		Client->Unknown_64();
+	if (Mode == MODE_SECTOR || Client->LoadingView->IsLoading) {
+		Client->Render();
 	}
 }
 
@@ -349,7 +349,7 @@ bool ClientRedirectPacketClass::Process_Packet(void *client)
 	ClientTaskClass *task = (ClientTaskClass *)client;
 	Unknown_Log("HANDOFF:INF", "Redirect packet received.");
 	G_ASSERT(task);
-	task->Redirect(Address, Port);
+	task->Redirect(IP, Port);
 	return true;
 }
 
@@ -404,7 +404,7 @@ void ClientTaskClass::Set_Mode(int mode)
 }
 
 // 0x7671E0
-int ClientTaskClass::Get_Interval()
+int ClientTaskClass::Get_Run_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -416,6 +416,6 @@ int ClientTaskClass::Get_Interval()
 **	Reconstruction notes (client.exe 0x765F80-0x767230; vtable 0xB03FF4, slots in tsk_game.h).
 **	LoginTaskClass's step 5 (0x769E70) makes the task with the login's name and password and calls
 **	Init with the kernel, the ticket, the 'lkey' string and the master server's address. Sector
-**	inlines Leave_Sector (line 363 appears in both). After Get_Interval: a guarded static (atexit
+**	inlines Leave_Sector (line 363 appears in both). After Get_Run_Interval: a guarded static (atexit
 **	0x42B320, <string>'s std::ctype id, every tasks object has it).
 */

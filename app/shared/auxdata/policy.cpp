@@ -3,7 +3,7 @@
 #include "policy.h"
 #include "delta.h"
 #include "lookup.h"
-int DeltaUnknownCounter;
+int DeltaTypeCounter;
 
 
 
@@ -399,7 +399,7 @@ void PolicyClass::Add(PolicyRuleSetClass *rule_set)
 	Sets.push_back(rule_set);
 }
 
-PolicyStateClass *PolicyClass::Make_State(int a, int b)
+PolicyStateClass *PolicyClass::Create_State(int a, int b)
 {
 	PolicyStateClass *state = new PolicyStateClass(Sets.size());
 	for (PolicyRuleSetClass **rule_set = Sets.begin(); rule_set != Sets.end(); rule_set++) {
@@ -422,7 +422,7 @@ void PolicyClass::Bind(PolicyStateClass *state, DeltaContainer *root)
 {
 	unsigned int count = Sets.size();
 	for (unsigned int i = 0; i < count; i++) {
-		bool enabled = state->Entries[i].second; Sets[i]->Enabled = enabled;
+		bool enabled = state->Conditions[i].second; Sets[i]->Enabled = enabled;
 	}
 	const char *name = root->Name.Get_String(); if (Compiled != 0 && Compiled->Root == name) {
 		return;
@@ -469,17 +469,17 @@ PolicySwitchClass::~PolicySwitchClass()
 void PolicySwitchClass::Set(bool value)
 {
 	Value = value;
-	Update();
+	Update_State();
 }
 
 void PolicySwitchClass::Attach(PolicyStateClass *state, int index)
 {
 	Parent = state;
 	Index = index;
-	Update();
+	Update_State();
 }
 
-void PolicySwitchClass::Update()
+void PolicySwitchClass::Update_State()
 {
 	PolicyStateClass *state = Parent;
 	if (state != 0) {
@@ -489,19 +489,19 @@ void PolicySwitchClass::Update()
 
 PolicyStateClass::PolicyStateClass(int count) : Dirty(true)
 {
-	Entries.reserve(count);
+	Conditions.reserve(count);
 }
 
 PolicyStateClass::~PolicyStateClass()
 {
-	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Entries.begin(); entry != Entries.end(); entry++) {
+	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {
 		entry->first->Attach(0, 0);
 	}
 }
 
 void PolicyStateClass::Evaluate(int a, int b)
 {
-	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Entries.begin(); entry != Entries.end(); entry++) {
+	for (std::pair<RefCountPtr<PolicyConditionClass>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {
 		bool value = entry->first->Evaluate(a, b);
 		if (value != entry->second) {
 			entry->second = value;
@@ -512,7 +512,7 @@ void PolicyStateClass::Evaluate(int a, int b)
 
 void PolicyStateClass::Set(int index, bool value)
 {
-	std::pair<RefCountPtr<PolicyConditionClass>, bool> &entry = Entries[index];
+	std::pair<RefCountPtr<PolicyConditionClass>, bool> &entry = Conditions[index];
 	if (entry.second != value) {
 		entry.second = value;
 		Dirty = true;
@@ -521,8 +521,8 @@ void PolicyStateClass::Set(int index, bool value)
 
 void PolicyStateClass::Add(const RefCountPtr<PolicyConditionClass> &condition)
 {
-	int index = Entries.size();
-	Entries.push_back(std::pair<RefCountPtr<PolicyConditionClass>, bool>(condition, false));
+	int index = Conditions.size();
+	Conditions.push_back(std::pair<RefCountPtr<PolicyConditionClass>, bool>(condition, false));
 	condition->Attach(this, index);
 }
 
@@ -533,21 +533,21 @@ void PolicyStateClass::Add(const RefCountPtr<PolicyConditionClass> &condition)
 **	field path), in the client's order: the rule set's destructor 0x4AE400 and Add_Rule 0x4AE490
 **	(lines 32, 45), CompiledPolicyClass (constructor 0x4AE760 line 110, destructor 0x4AE850, Insert
 **	0x4AEC70, Get_Action 0x4AED50 line 334) with the compile's statics 0x4AE8D0 / 0x4AEA00 /
-**	0x4AEA50 (line 256), PolicyClass (destructor 0x4AEDD0, Add 0x4AEF40 line 378, Make_State
+**	0x4AEA50 (line 256), PolicyClass (destructor 0x4AEDD0, Add 0x4AEF40 line 378, Create_State
 **	0x4AF190, Bind 0x4AF3A0, Get_Action 0x4AF490 line 444), PolicySwitchClass (vtable 0xAEB324:
 **	0x4AF550-0x4AF6E0, line 466) and PolicyStateClass (constructor 0x4AF720, destructor 0x4AF890,
-**	Evaluate 0x4AF960, Set 0x4AF9B0, Add 0x4AF9F0: out of line, unreferenced, inlined by Make_State and
-**	PolicySwitchClass::Update). Left: RefCountPtr<PolicyConditionClass>'s destructor 0x4AFAD0 (identical
+**	Evaluate 0x4AF960, Set 0x4AF9B0, Add 0x4AF9F0: out of line, unreferenced, inlined by Create_State and
+**	PolicySwitchClass::Update_State). Left: RefCountPtr<PolicyConditionClass>'s destructor 0x4AFAD0 (identical
 **	copies; EH funclets call it, P-TK3-1).
 **	How a policy works: each rule set holds rules (a field path pattern, an action, a value) and is
-**	enabled while its condition evaluates true; Make_State records each set's condition and value,
+**	enabled while its condition evaluates true; Create_State records each set's condition and value,
 **	Bind copies the values into the sets and compiles the policy for the root on first use: per field
 **	id the first rule of each set whose pattern is the field's path or a parent of it, merged with
 **	what the fields below gave (a parent whose children's rules differ gets a rule of its own,
 **	DESCEND, with the smallest value), the sets' rules in one list per field ordered by action.
 **	Get_Action gives the first enabled rule's action and value (EXCLUDE when none).
 **
-**	DeltaUnknownCounter (0xBE3B44, delta.h), the counter the Delta classes' per-class globals are numbered from:
+**	DeltaTypeCounter (0xBE3B44, delta.h), the counter the Delta classes' per-class globals are numbered from:
 **	placed here by .bss order (PROVISIONAL, D137): after this object's _PermStringInit 0xBE3B40, before
 **	delta_visitor.cpp's 0xBE3B48; no string names it.
 */

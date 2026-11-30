@@ -51,16 +51,16 @@ bool NoteListPacketClass::Add_Note(int unknown00, long unknown04, const char *un
 	NoteListEntryStruct note;
 	note.Unknown00 = unknown00;
 	note.Unknown04 = unknown04;
-	Bounded_Strcpy(note.Unknown08, sizeof(note.Unknown08), unknown08);
+	Safe_Strncpy(note.Unknown08, sizeof(note.Unknown08), unknown08);
 	Notes.push_back(note);
 	return(true);
 }
 
-NoteContentPacketClass::NoteContentPacketClass(long unknown0c, const char *unknown10, const char *unknown54) :
-	Unknown0C(unknown0c),
+NoteContentPacketClass::NoteContentPacketClass(long note_id, const char *unknown10, const char *unknown54) :
+	Unknown0C(note_id),
 	Unknown54(0)
 {
-	Bounded_Strcpy(Unknown10, sizeof(Unknown10), unknown10);
+	Safe_Strncpy(Unknown10, sizeof(Unknown10), unknown10);
 	Unknown54 = nstrdup(unknown54);
 }
 

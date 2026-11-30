@@ -33,7 +33,7 @@ std::string String_Trim(const char *text, const char *characters)
 }
 
 // 0x4FAEE0: a ',' between every three digits from the right; false (number untouched) unless it is all digits
-bool String_Insert_Commas(std::string &number)
+bool Add_Commas(std::string &number)
 {
 	if (number.size() == 0) {
 		return false;
@@ -120,7 +120,7 @@ std::string String_Join(const std::vector<std::string> &list, const std::string 
 **	and no string names the file: a neutral name (D10), the placement provisional (D137).
 **
 **	Eight free functions, every one byte-exact. What the bytes say about the source: both trims build the result
-**	with string(first, last + 1) and compare "last > first"; String_Insert_Commas counts with a signed remainder
+**	with string(first, last + 1) and compare "last > first"; Add_Commas counts with a signed remainder
 **	(idiv) and walks iterators, inserting through insert(iterator, char); the two copies (String_To_Lower / _Upper)
 **	call the in-place functions inline (their _Freeze calls stay out of line, one inline layer down), which are
 **	std::transform with tolower / toupper; String_Join tests size() == 0 first, appends with += (the separator's

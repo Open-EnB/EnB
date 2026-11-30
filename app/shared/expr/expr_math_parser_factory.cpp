@@ -31,7 +31,7 @@ void ExprMathParserFactoryClass::Add_Operators(unsigned int flags, ExprMathParse
 {
 	FAIL_IF(!parser) return;
 
-	char prefix[32];	// NAME 3 [prefix]: the prefix operators, one group at level 0
+	char prefix[32];	// NAME 2 builder [prefix]: the prefix operators, one group at level 0
 	prefix[0] = '\0';
 	if (flags & 8) {
 		parser->Add_Group(1, "||");

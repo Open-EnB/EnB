@@ -28,13 +28,13 @@ PxCallback *PxBoxCallback::Clone(PxObject *object) const
 }
 
 // 0x451FE0
-void PxBoxCallback::Attach(PxList *list)
+void PxBoxCallback::Add_To_List(PxList *list)
 {
 	list->Insert(this);
 }
 
 // 0x452000
-void PxBoxCallback::Detach(PxList *list)
+void PxBoxCallback::Remove_From_List(PxList *list)
 {
 	list->Remove(this);
 }

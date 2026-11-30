@@ -12,7 +12,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB835F0 / 0xB83608)
 static const char *Unknown_B835F0[5] = { "exit", "bttn03", "bttn00", "bttn01", "bttn02" };	// NAME 1: neutral (D10)
@@ -41,14 +41,14 @@ UIOptionQuitClass::UIOptionQuitClass(SpaceClientClass *client, bool mode) :
 UIOptionQuitClass::~UIOptionQuitClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CE830
 void UIOptionQuitClass::Unknown_54()
 {
-	if (Unknown_98("opt02a", "fa_opt02a.ini")) {
+	if (Load_Interface_Mesh("opt02a", "fa_opt02a.ini")) {
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B835F0[i], Unknown_B83608[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_QUIT", Unknown_B835F0[i]);
@@ -65,57 +65,57 @@ void UIOptionQuitClass::Unknown_54()
 void UIOptionQuitClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort_scope(this);	// NAME 3 agree qwen+sonnet; was sort: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Unknown_5CECB0();
+		Update_Note_Visibility();
 	}
 }
 
 // 0x5CEAE0
-void UIOptionQuitClass::Unknown_5C()
+void UIOptionQuitClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CEB00
 bool UIOptionQuitClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
-				chat->Unknown_565F30(1);
+				chat_panel->Unknown_565F30(1);
 			}
 			return(true);
 		case 3:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(1);
-			Unknown_5C();
-			Unknown_5C();
+			space_client->Unknown_74BB50(1);
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(3);
-			Unknown_5C();
-			Unknown_5C();
+			space_client->Unknown_74BB50(3);
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 5:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(2);
-			Unknown_5C();
-			Unknown_5C();
+			space_client->Unknown_74BB50(2);
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 	}
@@ -127,7 +127,7 @@ void UIOptionQuitClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceClass::Unknown_7C(view, arg);
-		Unknown_5CECB0();
+		Update_Note_Visibility();
 	}
 }
 
@@ -142,11 +142,11 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 }
 
 // 0x5CECB0
-void UIOptionQuitClass::Unknown_5CECB0()
+void UIOptionQuitClass::Update_Note_Visibility()
 {
-	RefCountPtr<FontSys> note = Unknown_BE67C4->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	if (sclient->Unknown_744B60()) {
+	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	if (space_client->Is_In_Space()) {
 		note->Set_Hidden(true);
 	} else {
 		note->Set_Hidden(false);

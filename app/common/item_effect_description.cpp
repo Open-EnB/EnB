@@ -132,7 +132,7 @@ void ItemEffectDescriptionClass::Read(PacketClass *raw)
 	raw->Get(Radius);
 }
 
-static std::string SummarySeparator("#");	// 0xBF34C8 (its initialiser 0x83E270, its destructor 0x83E330)  // NAME 1: what it is
+static std::string SummarySeparator("#");	// 0xBF34C8 (its initialiser 0x83E270, its destructor 0x83E330)  // NAME 3 agree qwen+sonnet: what it is
 
 // 0x83E3A0: each effect's summary followed by the separator
 std::string ItemEffectDescriptionClass::Get_Summary() const
@@ -200,7 +200,7 @@ std::string ItemEffectDescriptionClass::Get_Summary() const
 void ItemEffectDescriptionClass::Set_Summary(const std::string &summary)
 {
 	std::vector<std::string> summary_strings;
-	String_Split(summary_strings, summary, SummarySeparator);
+	Split_String(summary_strings, summary, SummarySeparator);
 	G_ASSERT(summary_strings.size() == Effects.size());
 	std::vector<std::string>::iterator s = summary_strings.begin();	// NAME 1 [s, it]: neutral
 	for (std::vector<ItemEffectClass>::iterator it = Effects.begin(); it != Effects.end() && s != summary_strings.end(); ++it, ++s) {

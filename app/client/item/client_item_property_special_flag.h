@@ -20,17 +20,17 @@
 #include <string>
 #include <vector>
 
-class ClientItemPropertySpecialFlagClass : public ClientItemPropertySpecialClass  // NAME 2: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
+class ClientItemPropertySpecialFlagClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialFlagClass> Create(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52F9E0  // NAME 1 [Create]: as the effect's; NAME 1 [sort_order, text, tooltip, unknown_1c, unknown_20]: the members they fill
+	static RefCountPtr<ClientItemPropertySpecialFlagClass> Create(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52F9E0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: as the effect's / the members they fill
 
-	ClientItemPropertySpecialFlagClass(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52FAC0  // NAME 1 [sort_order, text, tooltip, unknown_1c, unknown_20]: the members they fill
+	ClientItemPropertySpecialFlagClass(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52FAC0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: the members they fill
 	virtual ~ClientItemPropertySpecialFlagClass();											// 0x52FCC0 (deleting 0x52FC90)
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52FD30 (Text, not bold)
 	virtual bool Is_Usable();																// +0x18 0x52FF30 (always)
 
-	std::string Text;																		// +0x24 ('Not Tradable' ...)  // NAME 1 [Text]: what Get_Lines does with it
+	std::string Text;																		// +0x24 ('Not Tradable' ...)  // NAME 3 agree qwen+sonnet: what Get_Lines does with it
 };
 
 #endif

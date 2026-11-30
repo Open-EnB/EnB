@@ -29,9 +29,9 @@ UIPetitionAvatarPipClass::~UIPetitionAvatarPipClass()
 }
 
 // 0x5D42E0
-void UIPetitionAvatarPipClass::Unknown_5C()
+void UIPetitionAvatarPipClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	if (Pip) {
 		Pip->Unknown_7E4350();
 	}
@@ -74,7 +74,7 @@ void UIPetitionAvatarPipClass::Unknown_54()
 		AvatarDescriptionClass desc(2, "Megan");
 		Avatar = Create_NEW(new AvatarClass(&desc, 1, 0, NULL));
 		Pip = new AvatarPipClass;
-		Pip->Unknown_7E36B0((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), avatar_vp, false);
+		Pip->Initialize((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), avatar_vp, false);
 	} else {
 
 
@@ -88,7 +88,7 @@ void UIPetitionAvatarPipClass::Activate()
 	InterfaceSortScopeClass scope(this);
 	ChatPanelUIBase::Activate();
 	if (Pip) {
-		Pip->Unknown_7E3A20(NULL, 0, Avatar.Peek());
+		Pip->Update_Avatar(NULL, 0, Avatar.Peek());
 	}
 }
 
@@ -96,7 +96,7 @@ void UIPetitionAvatarPipClass::Activate()
 void UIPetitionAvatarPipClass::Unknown_60()
 {
 	if (Pip) {
-		Pip->Unknown_7E3A20(NULL, 0, Avatar.Peek());
+		Pip->Update_Avatar(NULL, 0, Avatar.Peek());
 	}
 }
 

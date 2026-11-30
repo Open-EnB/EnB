@@ -30,10 +30,10 @@ struct TalkTreeResponseStruct  // NAME 2: Print's 'NumResponses' counts them
 };
 
 // opcode 84 (0x0054, TALK_TREE): vtable 0xB0BC60, constructor 0x8A6CA0, 0x3C bytes
-class TalkTreePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'TalkTreePacket'
+class TalkTreePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TalkTreePacket'
 {
 public:
-	TalkTreePacketClass(const std::string &npc_say, const std::string &npc_sound_file_name);	// 0x8A6A80
+	TalkTreePacketClass(const std::string &npc_say, const std::string &npc_sound_file_name);	// 0x8A6A80	// NAME 3 agree qwen+sonnet
 	TalkTreePacketClass(PacketClass *raw);	// 0x8A6CA0
 	virtual ~TalkTreePacketClass();	// +0x00 0x8A6B90 / 0x8A7040
 	virtual PacketClass *Encode();	// +0x04 0x8A7180  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -42,12 +42,12 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A7340
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x8A6B70
 
-	void Add_Response(int unknown00, const std::string &text);	// 0x8A6BC0 (push_back)  // NAME 2: what it does
+	void Add_Response(int unknown00, const std::string &text);	// 0x8A6BC0 (push_back)  // NAME 3 agree qwen+sonnet: what it does
 	void Swap_Responses(std::vector<TalkTreeResponseStruct> &responses);	// 0x8A7160 (the UI's 0x64CC90)  // NAME 2: what it does
 
-	std::string NPCSay;	// +0x0C  // NAME 3: the client's Print text 'NPCSay='
-	std::string NPCSoundFileName;	// +0x1C  // NAME 3: the client's Print text 'NPCSoundFileName'
-	std::vector<TalkTreeResponseStruct> Responses;	// +0x2C (a 1-byte count, then each response)  // NAME 3: the client's Print text 'NumResponses='
+	std::string NPCSay;	// +0x0C  // NAME 2 gen: the client's Print text 'NPCSay='
+	std::string NPCSoundFileName;	// +0x1C  // NAME 2 gen: the client's Print text 'NPCSoundFileName'
+	std::vector<TalkTreeResponseStruct> Responses;	// +0x2C (a 1-byte count, then each response)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumResponses='
 };
 
 // opcode 86 (0x0056, TALK_TREE_ACTION): vtable 0xB0BC90, constructor 0x8A7430, 0x10 bytes
@@ -61,7 +61,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A75A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A75C0
 
-	int Action;	// +0x0C  // NAME 3: the client's Print text 'Action='
+	int Action;	// +0x0C  // NAME 2 gen: the client's Print text 'Action='
 };
 
 // opcode 85 (0x0055, SELECT_TALK_TREE): vtable 0xB0BCC0, constructor 0x8A7670, 0x14 bytes
@@ -75,8 +75,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A77E0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A7800
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID='
-	char Selection;	// +0x10  // NAME 3: the client's Print text 'Selection='
+	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
+	char Selection;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Selection='
 	char Unknown11[0x3];	// +0x11
 };
 

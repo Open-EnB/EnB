@@ -35,7 +35,7 @@ PacketClass *ServerHandoffPacketClass::Encode()
 
 int ServerHandoffPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ticket).Get_Size() + PacketClass::Get_Size(Source_Sector) +
+	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size() + PacketClass::Get_Size(Source_Sector) +
 		PacketClass::Get_Size(Source_System) + PacketClass::Get_Size(Name) + PacketClass::Get_Size(System));
 }
 

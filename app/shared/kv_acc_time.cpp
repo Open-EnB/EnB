@@ -2,7 +2,7 @@
 #include <time.h>
 #include "kv_acc_time.h"
 
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40: the time since the first call (delta_time.cpp)
+#include "auxdata\unknown_root.h"
 
 inline unsigned int Round_Tenths(unsigned int value)	// NAME 2: what it does
 {
@@ -10,18 +10,18 @@ inline unsigned int Round_Tenths(unsigned int value)	// NAME 2: what it does
 }
 
 // @0x4B1160
-KVTickSecondsAccessorClass::KVTickSecondsAccessorClass(unsigned int *value) : Value(value), Seconds(0)
+KVTickSecondsClass::KVTickSecondsClass(unsigned int *value) : Value(value), Seconds(0)
 {
 }
 
 // @0x4B11E0
-const unsigned int &KVTickSecondsAccessorClass::Get()
+const unsigned int &KVTickSecondsClass::Get()
 {
 	if (*Value == 0) {
 		Seconds = 0;
 		return Seconds;
 	}
-	unsigned int ticks = Unknown_Get_Ticks();
+	unsigned int ticks = Get_Milliseconds();
 	unsigned int value = *Value;
 	bool later;
 	unsigned int span;
@@ -43,7 +43,7 @@ const unsigned int &KVTickSecondsAccessorClass::Get()
 }
 
 // @0x4B1270
-void KVTickSecondsAccessorClass::Set(const unsigned int &value)
+void KVTickSecondsClass::Set(const unsigned int &value)
 {
 	if (value == 0) {
 		*Value = 0;
@@ -61,7 +61,7 @@ void KVTickSecondsAccessorClass::Set(const unsigned int &value)
 		span = now - seconds;
 	}
 	span *= 1000;
-	unsigned int ticks = Unknown_Get_Ticks();
+	unsigned int ticks = Get_Milliseconds();
 	if (later) {
 		*Value = ticks + span;
 	} else {
@@ -70,18 +70,18 @@ void KVTickSecondsAccessorClass::Set(const unsigned int &value)
 }
 
 // @0x4B1340
-KVTenthsSecondsAccessorClass::KVTenthsSecondsAccessorClass(unsigned int *value) : Value(value), Seconds(0)
+KVTenthsSecondsClass::KVTenthsSecondsClass(unsigned int *value) : Value(value), Seconds(0)
 {
 }
 
 // @0x4B13C0
-const unsigned int &KVTenthsSecondsAccessorClass::Get()
+const unsigned int &KVTenthsSecondsClass::Get()
 {
 	if (*Value == 0) {
 		Seconds = 0;
 		return Seconds;
 	}
-	unsigned int tenths = Round_Tenths(Unknown_Get_Ticks() / 1000 * 10);
+	unsigned int tenths = Round_Tenths(Get_Milliseconds() / 1000 * 10);
 	unsigned int value = *Value;
 	bool later;
 	unsigned int span;
@@ -103,7 +103,7 @@ const unsigned int &KVTenthsSecondsAccessorClass::Get()
 }
 
 // @0x4B14B0
-void KVTenthsSecondsAccessorClass::Set(const unsigned int &value)
+void KVTenthsSecondsClass::Set(const unsigned int &value)
 {
 	if (value == 0) {
 		*Value = 0;
@@ -121,7 +121,7 @@ void KVTenthsSecondsAccessorClass::Set(const unsigned int &value)
 		span = now - seconds;
 	}
 	span = Round_Tenths(span * 10);
-	unsigned int tenths = Round_Tenths(Unknown_Get_Ticks() / 1000 * 10);
+	unsigned int tenths = Round_Tenths(Get_Milliseconds() / 1000 * 10);
 	if (later) {
 		*Value = tenths + span;
 	} else {
@@ -130,19 +130,19 @@ void KVTenthsSecondsAccessorClass::Set(const unsigned int &value)
 }
 
 // @0x4B15E0
-KVTenthsSpanAccessorClass::KVTenthsSpanAccessorClass(unsigned int *value) : Value(value)
+KVTenthsSpanClass::KVTenthsSpanClass(unsigned int *value) : Value(value)
 {
 }
 
 // @0x4B1660
-const unsigned int &KVTenthsSpanAccessorClass::Get()
+const unsigned int &KVTenthsSpanClass::Get()
 {
 	Seconds = Round_Tenths(*Value / 10);
 	return Seconds;
 }
 
 // @0x4B16B0
-void KVTenthsSpanAccessorClass::Set(const unsigned int &value)
+void KVTenthsSpanClass::Set(const unsigned int &value)
 {
 	*Value = Round_Tenths(value * 10);
 }

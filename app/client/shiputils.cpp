@@ -29,14 +29,14 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 	const Vector3 *skin);
 
 // The decals by slot (0x18 bytes each, 16 slots: DecalStruct's layout, the slot in +0x00, 0x7FFFFFF in +0x04 for none)
-#define MAX_NUM_DECAL_SLOTS 16	// NAME 3: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
+#define MAX_NUM_DECAL_SLOTS 16	// NAME 2 builder: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
 
 static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) { d = s; }	// (inline: 0x80EAF0 calls operator= 0x75DA20 out of line one layer down)  // NAME 1: neutral (D10)
 // A mesh named '[prefix.]decalNN' gets slot NN's material (an empty slot's from the library, else the slot's decal
 // tinted by its colour): the mesh made unique, its passes, two texture stages, shader and vertex material replaced and
 // its material info rebuilt; anything else recurses over its sub-objects
 // @0x80EAF0
-static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, SClientUnknown1334Class *decal_ini)	// NAME 1 [all]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
+static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, DecalLibraryClass *decal_ini)	// NAME 1 [all]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
 {
 	FAIL_IF(!robj) return;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -60,9 +60,9 @@ static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, SClientUn
 				slot_id = MAX_NUM_DECAL_SLOTS - 1;
 			}
 			Unknown619280Class mat_desc;
-			Unknown_Assign(mat_desc, decal_ini->Unknown74);
+			Unknown_Assign(mat_desc, decal_ini->DefaultMaterial);
 			if (slots[slot_id].Unknown04 != 0x7FFFFFF) {
-				decal_ini->Unknown_75CB10(slots[slot_id].Unknown04, slots[slot_id].Unknown08, &mat_desc);
+				decal_ini->Get_Decal_Material(slots[slot_id].Unknown04, slots[slot_id].Unknown08, &mat_desc);
 			}
 			MeshClass *mesh = (MeshClass *)robj;
 			bool force_meshmdl_clone = mesh->Peek_Model()->Has_Polygon_Renderers(); mesh->Make_Unique(force_meshmdl_clone);
@@ -141,7 +141,7 @@ static void Unknown_80F020(RenderObjClass *robj, std::vector<ColorizationRegionS
 
 // 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
 // @0x80EFF0
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown)
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)
 {
 	Unknown_80F020(model, regions, 0, unknown->Unknown10);
 }
@@ -152,7 +152,7 @@ void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct>
 
 static INIClass _MetalDatabase;	// 0xBE8D30  // NAME 2: metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase
 // @0x80F470
-static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region)	// NAME 3 [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
+static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region)	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
 		return;
@@ -160,7 +160,7 @@ static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionS
 	if (!_MetalDatabase.Is_Loaded()) {
 		_MetalDatabase.Load("metal_equivalent_rgbs.ini");
 	}
-	int metal = reg_mat_defs[current_region].first.Unknown00;	// NAME 2: metal_equivalent_rgbs.ini's 'Metal-%02d'
+	int metal = reg_mat_defs[current_region].first.Unknown00;	// NAME 3 agree qwen+sonnet: metal_equivalent_rgbs.ini's 'Metal-%02d'
 	Vector3 color = reg_mat_defs[current_region].first.Unknown04;
 	if (metal >= 0) {
 		char section[256];
@@ -334,12 +334,12 @@ void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
 // @0x80FCE0
 void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
-	EnvironmentMapManagerClass *env_maps, const Vector3 *skin)
+	EnvMapManagerClass *env_maps, const Vector3 *skin)
 {
 	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
 }
 
-static float Unknown_Clamp01(float value)	// NAME 1: neutral (D10): inline in 0x80E8C0
+static float Clamp_01(float value)	// NAME 3 agree qwen+sonnet; was Unknown_Clamp01: neutral (D10): inline in 0x80E8C0
 {
 	if (value < 0.0f) return 0.0f;
 	if (value > 1.0f) return 1.0f;
@@ -420,7 +420,7 @@ static void Unknown_810130(RenderObjClass *robj, TextureClass *texture, const Ve
 
 
 // @0x80E8C0
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SClientUnknown1334Class *decal_ini)
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini)
 {
 	DecalStruct slots[MAX_NUM_DECAL_SLOTS];
 	int i;
@@ -435,10 +435,10 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SCl
 		}
 		slots[slot] = decals[i];
 		slots[slot].Unknown00 = slot;
-		slots[slot].Unknown08.X = Unknown_Clamp01(slots[slot].Unknown08.X);
-		slots[slot].Unknown08.Y = Unknown_Clamp01(slots[slot].Unknown08.Y);
-		slots[slot].Unknown08.Z = Unknown_Clamp01(slots[slot].Unknown08.Z);
-		slots[slot].Unknown08.W = Unknown_Clamp01(slots[slot].Unknown08.W);
+		slots[slot].Unknown08.X = Clamp_01(slots[slot].Unknown08.X);
+		slots[slot].Unknown08.Y = Clamp_01(slots[slot].Unknown08.Y);
+		slots[slot].Unknown08.Z = Clamp_01(slots[slot].Unknown08.Z);
+		slots[slot].Unknown08.W = Clamp_01(slots[slot].Unknown08.W);
 	}
 	Unknown_80EAF0(model, slots, decal_ini);
 }
@@ -531,7 +531,7 @@ void Play_State_Animation(RenderObjClass *robj, int state, float fraction)	// NA
 	for (int i = 0; i < subs; i++) { RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(i)); Play_State_Animation(sub.Peek(), state, fraction); }
 }
 // @0x810750
-void Set_Engine_Glow(RenderObjClass *robj, bool on)	// NAME 2 [Set_Engine_Glow]: what it does
+void Set_Engine_Glow(RenderObjClass *robj, bool on)	// NAME 3 agree qwen+sonnet: what it does
 {
 
 	FAIL_IF(!robj) return;
@@ -574,7 +574,7 @@ void Set_Engine_Glow(RenderObjClass *robj, bool on)	// NAME 2 [Set_Engine_Glow]:
 #include "eff_o.h"
 #include "sclient.h"
 #include "client.h"
-extern Random2Class Unknown_BDADC8;	// NAME 1 [Unknown_BDADC8]: 0xBDADC8, a global generator outside this file (soundlib.cpp's)
+#include "..\main\unknown_4441e0.h"	// Unknown_BDADC8
 enum { DAMAGE_NO_CHANGE = 0 };	// NAME 2: a level of 0 leaves the bone as it is (scriptedmovie.cpp's DAMAGE_PARTICLES_NO_CHANGE); 1 only clears it
 int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned object_id);	// 0x812210, defined after 0x8117D0 (the client's order)
 static inline void Remove_Damage_Objects(RenderObjClass *robj, int bone)	// NAME 2 [all]: what it does: a bone's 'd4m' / 'mobdam' objects taken off (inline in 0x810CF0 and 0x8117D0, twice each)
@@ -780,7 +780,7 @@ static void Clear_Particle_Acceleration(RenderObjClass *robj)	// NAME 2: what it
 		}
 	}
 }
-static INIClass _BloodDatabase;	// 0xBE8D40  // NAME 3: the FAIL_IF '!_BloodDatabase.Find_Section(section)'
+static INIClass _BloodDatabase;	// 0xBE8D40  // NAME 2 builder: the FAIL_IF '!_BloodDatabase.Find_Section(section)'
 // The blood of a damaged organic object: blood.ini's section by the object's number (its BloodType, else Blood1 / Blood0)
 // @0x8117D0
 int Update_Blood_Particles(RenderObjClass *robj, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int effect_id)	// NAME 2 [all]: what it does with them (co.cpp's 0x6FE1E0 passes them)
@@ -914,7 +914,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 		return(0);
 	}
 	int effect_id = client->Next_Local_ID();
-	UnknownB000F0EffectClass *effect = new UnknownB000F0EffectClass(client, effect_id, client->Unknown10BC, (unsigned)-1, 0);
+	TrackingUnaryEffectClass *effect = new TrackingUnaryEffectClass(client, effect_id, client->CurrentTime, (unsigned)-1, 0);
 	effect->Set_Source_Object_ID(object_id);
 	effect->Flags |= 0x100;	// the unary end's GoAwayWhenSourceDoes
 	effect->Unknown_6E73F0(sound, false, -1.0f, 0, 0);
@@ -932,7 +932,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 // '~S1' / '~S2' vertex materials (colour, stage 1 mapper, the shaders' post-detail colour function) and the skin colour
 // onto '~SK'. The work after the first loop is nested in the 'present' test, as 0x80F470 nests its own in 'if (differs)'
 // @0x812390
-void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region,	// NAME 3 [reg_mat_defs, current_region]: the FAIL_IF
+void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region,	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF
 	int axis, const Vector3 *skin)
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
@@ -1004,9 +1004,9 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 
 	FAIL_IF(!minfo) return;
 	int vmat_count = minfo->Vertex_Material_Count();
-	bool primary_material_present = false;	// NAME 3: the FAIL_IF
-	bool secondary_material_present = false;	// NAME 3: the FAIL_IF
-	bool skin_material_present = false;	// NAME 2: as primary_material_present, '~SK'
+	bool primary_material_present = false;	// NAME 2 builder: the FAIL_IF
+	bool secondary_material_present = false;	// NAME 2 builder: the FAIL_IF
+	bool has_skin_material = false;	// NAME 3 agree qwen+sonnet; was skin_material_present: as primary_material_present, '~SK'
 	for (int i = 0; i < vmat_count; i++) {
 		RefCountPtr<VertexMaterialClass> vmat = Create_Get(minfo->Get_Vertex_Material(i));
 
@@ -1020,11 +1020,11 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 			} else if (name[2] == '2') {
 				secondary_material_present = true;
 			} else {
-				skin_material_present = true;
+				has_skin_material = true;
 			}
 		}
 	}
-	if (primary_material_present || secondary_material_present || skin_material_present) {
+	if (primary_material_present || secondary_material_present || has_skin_material) {
 
 
 		bool force_meshmdl_clone = mesh->Peek_Model()->Has_Polygon_Renderers(); mesh->Make_Unique(force_meshmdl_clone);
@@ -1047,7 +1047,7 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 			FAIL_IF(!vmat) {
 				return;
 			}
-			if (skin_material_present) {
+			if (has_skin_material) {
 				vmat->Set_Ambient(*skin);
 				vmat->Set_Diffuse(*skin);
 			} else {

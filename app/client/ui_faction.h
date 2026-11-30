@@ -15,26 +15,26 @@ class Unknown58E210Class;	// the faction buttons (0x7C bytes; 0x58E210 makes the
 class FactionInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	enum { MAX_BUTTONS = 7 };							// NAME 1: the constructor clears 7, 0x58D400 makes 6 (keys 1..6)
-	FactionInterface(SpaceClientClass *client);					// 0x58D080 (0xE4 bytes; deleting 0x58D1B0)  // NAME 1 [client]: as BioInterface's
+	enum { MAX_BUTTONS = 7 };							// NAME 3 agree qwen+sonnet: the constructor clears 7, 0x58D400 makes 6 (keys 1..6)
+	FactionInterface(SpaceClientClass *client);					// 0x58D080 (0xE4 bytes; deleting 0x58D1B0)  // NAME 3 agree qwen+sonnet [client]: as BioInterface's
 	virtual ~FactionInterface();							// 0x58D1E0 ('fa_tsi30a.ini' unloaded)
 	virtual void Unknown_54();							// 0x58D400 (the panel, the buttons, the slider; FAIL_IFs '!InterfaceMesh' / '!mesh')
 	virtual void Activate();							// 0x58D9F0 (activated: 0x58DC20(true) under a sort scope)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_5C();							// 0x58DA80 (deactivated: the panel's +0x5C)
+	virtual void Deactivate();							// 0x58DA80 (deactivated: the panel's +0x5C)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x58DAB0 (FAIL_IFs '!sclient' / '!ad_player': 0x58DC20(false))
-	virtual bool Process_Input(int key);					// 0x58DB30 (keys 1..6 a faction, 8 the slider, 9 taken)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x58DB30 (keys 1..6 a faction, 8 the slider, 9 taken)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x58D3C0 (the panel's with false, then the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_58DC20(bool arg);						// 0x58DC20 (FAIL_IFs '!Get_Client()' / '!sclient' / '!aux_data': the reputations)  // NAME 1 [arg]: neutral
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x58DC20's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 3: the FAIL_IF's
+	ClientClass *Get_Client() { return(Client); }	// (inline: 0x58DC20's FAIL_IF '!Get_Client()', as CharacterInfoInterface's)  // NAME 2 builder: the FAIL_IF's
 	void Unknown_Select(int index);						// (inline, defined in ui_faction.cpp: 0x58DB30's two forms)  // NAME 1: neutral (D10)  // NAME 1 [index]: neutral
 
-	RefCountPtr<UIFactionPanelClass> UnknownAC;			// +0xAC (the panel, 0x58D400 makes it)
-	RefCountPtr<TextureClass> StandardBttnTexture;		// +0xB0 (0x58D400: 0x66C4A0's)  // NAME 3: the G_ASSERT's (l.139)
-	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0xB4 ('I_blank_SEL.tga')  // NAME 3: the G_ASSERT's (l.143)
-	RefCountPtr<FontSys> UnknownB8;						// +0xB8 ('AFFILIATED_TSI30A')
-	GadgetSlider *UnknownBC;							// +0xBC (gadget 8; the destructor takes its model off)
+	RefCountPtr<UIFactionPanelClass> FactionPanel;			// +0xAC (the panel, 0x58D400 makes it)	// NAME 3 agree qwen+sonnet; was UnknownAC
+	RefCountPtr<TextureClass> StandardBttnTexture;		// +0xB0 (0x58D400: 0x66C4A0's)  // NAME 2 builder: the G_ASSERT's (l.139)
+	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0xB4 ('I_blank_SEL.tga')  // NAME 2 builder: the G_ASSERT's (l.143)
+	RefCountPtr<FontSys> AffiliationFont;						// +0xB8 ('AFFILIATED_TSI30A')	// NAME 3 agree qwen+sonnet; was UnknownB8
+	GadgetSlider *Slider;							// +0xBC (gadget 8; the destructor takes its model off)	// NAME 3 agree qwen+sonnet; was UnknownBC
 	int UnknownC0;										// +0xC0 (the slider's value, as an int)
-	int UnknownC4;										// +0xC4 (the selected faction, 0..5; -1 none)
-	Unknown58E210Class *UnknownC8[MAX_BUTTONS];			// +0xC8 (the faction buttons, gadgets 1..6)
+	int SelectedFaction;										// +0xC4 (the selected faction, 0..5; -1 none)	// NAME 3 agree qwen+sonnet; was UnknownC4
+	Unknown58E210Class *FactionButtons[MAX_BUTTONS];			// +0xC8 (the faction buttons, gadgets 1..6)	// NAME 3 agree qwen+sonnet; was UnknownC8
 };
 #endif // UI_FACTION_H

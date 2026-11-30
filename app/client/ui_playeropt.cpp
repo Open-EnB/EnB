@@ -19,16 +19,16 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
+
+
+
+
+
+
+
+
 
 // The buttons' models and tooltips (0xB84594)
 static const char *Unknown_B84594[] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
@@ -39,10 +39,10 @@ PlayerOptionsInterface::PlayerOptionsInterface(SpaceClientClass *client) :
 	Slider(NULL),
 	Top(0),
 	Selection(-1),
-	Unknown0B0(0),
+	SortedNames(0),
 	Unknown0C0(0)
 {
-	memset(Unknown0CC, 0, sizeof(Unknown0CC));
+	memset(ButtonGadgets, 0, sizeof(ButtonGadgets));
 	memset(Unknown0DC, 0, sizeof(Unknown0DC));
 	for (int i = 0; i < 7; i++) {
 		Unknown0F8[i] = NULL;
@@ -52,37 +52,37 @@ PlayerOptionsInterface::PlayerOptionsInterface(SpaceClientClass *client) :
 // 0x5D8E90
 PlayerOptionsInterface::~PlayerOptionsInterface()
 {
-	Unknown0AC->Unknown_5C();
-	Unknown0AC = NULL;
-	Unknown_5C();
+	IgnoreEntry->Deactivate();
+	IgnoreEntry = NULL;
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x5D9100
 void PlayerOptionsInterface::Unknown_54()
 {
-	if (Unknown_98("tsi27a", "fa_tsi27a.ini")) {
+	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		int i;
 		for (i = 0; i < 4; i++) {
-			Unknown0CC[i] = Add_Button(i + 1, Unknown_B84594[i], NULL);
-			GadgetClass::Set_Tooltip(Unknown0CC[i], "UI_PLAYEROPT", Unknown_B84594[i]);
+			ButtonGadgets[i] = Add_Button(i + 1, Unknown_B84594[i], NULL);
+			GadgetClass::Set_Tooltip(ButtonGadgets[i], "UI_PLAYEROPT", Unknown_B84594[i]);
 		}
-		char name[0x20];
+		char name[0x20];	// NAME 3 agree qwen+sonnet
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0DC[i] = Add_Button(i + 6, name, NULL);
 			Unknown0DC[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi27a", i);
-			Unknown0F8[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Unknown0F8[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0xE, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
-		Unknown0AC = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
-		Unknown0AC->Unknown_54();
-		Unknown0AC->Unknown0CD = true;
-		Unknown0AC->Unknown_64A270("Ignore Player");
+		Slider->Attach(InterfaceMesh, 0, 0);
+		IgnoreEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
+		IgnoreEntry->Unknown_54();
+		IgnoreEntry->ConvertText = true;
+		IgnoreEntry->Unknown_64A270("Ignore Player");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -98,21 +98,21 @@ void PlayerOptionsInterface::Activate()
 		Top = -1;
 		Unknown_5D9A40(0);
 		Unknown_5DA570();
-		Unknown_5DA2B0(true);
-		if (Unknown0CC[0]) {
-			((RenderObjGadgetClass *)Unknown0CC[0])->Unknown_66C360();
+		Enable_Buttons(true);
+		if (ButtonGadgets[0]) {
+			((RenderObjGadgetClass *)ButtonGadgets[0])->Unknown_66C360();
 		}
 	}
 }
 
 // 0x5D9610
-void PlayerOptionsInterface::Unknown_5C()
+void PlayerOptionsInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_5DA2B0(false);
+		Enable_Buttons(false);
 		Unknown_5D9BB0();
 		Unknown_5D9C70();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -120,8 +120,8 @@ void PlayerOptionsInterface::Unknown_5C()
 void PlayerOptionsInterface::Unknown_60()
 {
 	Unknown_5D9AC0();
-	Unknown_5D9FD0();
-	Unknown_5DAAD0();
+	Update_Highlights();
+	Update_Target_Button();
 	Unknown_5DA0D0();
 }
 
@@ -131,13 +131,13 @@ bool PlayerOptionsInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0AC->Activate();
-			Unknown0AC->Unknown_64A2B0("");
+			IgnoreEntry->Activate();
+			IgnoreEntry->Unknown_64A2B0("");
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -165,8 +165,8 @@ bool PlayerOptionsInterface::Process_Input(int key)
 void PlayerOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		if (Unknown0AC) {
-			Unknown0AC->Unknown_7C(view, false);
+		if (IgnoreEntry) {
+			IgnoreEntry->Unknown_7C(view, false);
 		}
 		InterfaceClass::Unknown_7C(view, arg);
 	}
@@ -175,7 +175,7 @@ void PlayerOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5D9A40
 void PlayerOptionsInterface::Unknown_5D9A40(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_5D9AC0();
 }
 
@@ -194,9 +194,9 @@ void PlayerOptionsInterface::Unknown_5D9AC0()
 void PlayerOptionsInterface::Unknown_5D9B10()
 {
 	for (int i = 0; i < 7; i++) {
-		unsigned int index = Top + i;
-		if (index < Unknown0B0.size()) {
-			Unknown0F8[i]->Change_Text(Unknown0B0[index].c_str(), 0);
+		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet
+		if (index < SortedNames.size()) {
+			Unknown0F8[i]->Change_Text(SortedNames[index].c_str(), 0);
 			Unknown0DC[i]->Enable(true);
 		} else {
 			Unknown0F8[i]->Change_Text("", 0);
@@ -208,7 +208,7 @@ void PlayerOptionsInterface::Unknown_5D9B10()
 // 0x5D9BB0
 void PlayerOptionsInterface::Unknown_5D9BB0()
 {
-	Unknown0B0.clear();
+	SortedNames.clear();
 }
 
 // 0x5D9C70
@@ -223,34 +223,34 @@ void PlayerOptionsInterface::Unknown_5D9D10()
 {
 	Unknown_5D9BB0();
 	for (std::list<std::string>::iterator node = Unknown0C0.begin(); node != Unknown0C0.end(); ++node) {
-		std::string name = *node;
+		std::string name = *node;	// NAME 3 agree qwen+sonnet
 		std::vector<std::string>::iterator pos;
-		for (pos = Unknown0B0.begin(); pos != Unknown0B0.end(); pos++) {
+		for (pos = SortedNames.begin(); pos != SortedNames.end(); pos++) {
 			std::string other = *pos;
 			int result = wcscoll((const wchar_t *)name.c_str(), (const wchar_t *)other.c_str());
 			if (result < 0) {
 				break;
 			}
 		}
-		Unknown0B0.insert(pos, name);
+		SortedNames.insert(pos, name);
 	}
 	Top = -1;
-	Unknown_5D9A40(Unknown0B0.size());
+	Unknown_5D9A40(SortedNames.size());
 	Selection = -1;
-	Unknown0CC[2]->Enable(false);
+	ButtonGadgets[2]->Enable(false);
 }
 
 // 0x5D9FD0
-void PlayerOptionsInterface::Unknown_5D9FD0()
+void PlayerOptionsInterface::Update_Highlights()
 {
 	float x;
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown0DC[i]->Is_Over(x, y) || Top + i == Selection) {
-			Unknown0F8[i]->Unknown_6CE910(true);
+			Unknown0F8[i]->Set_Has_Focus(true);
 		} else {
-			Unknown0F8[i]->Unknown_6CE910(false);
+			Unknown0F8[i]->Set_Has_Focus(false);
 		}
 	}
 }
@@ -258,39 +258,39 @@ void PlayerOptionsInterface::Unknown_5D9FD0()
 // 0x5DA060
 void PlayerOptionsInterface::Unknown_5DA060(int index)
 {
-	int size = Unknown0B0.size();
+	int size = SortedNames.size();
 	int selection = Top + index;
 	if (selection < size) {
 		Selection = selection;
-		Unknown0CC[2]->Enable(true);
+		ButtonGadgets[2]->Enable(true);
 	}
 }
 
 // 0x5DA0D0
 void PlayerOptionsInterface::Unknown_5DA0D0()
 {
-	if (Unknown0AC.Peek() != NULL && Unknown0AC->Is_Active()) {
-		int state = Unknown0AC->Unknown_64A220();
+	if (IgnoreEntry.Peek() != NULL && IgnoreEntry->Is_Active()) {
+		int state = IgnoreEntry->Unknown_64A220();
 		if (state) {
 			int length;
-			if (state == 2 && (length = strlen(Unknown0AC->Unknown_64A240())) != 0) {
-				int id = ((ClientClass *)Client)->Unknown1138;
+			if (state == 2 && (length = strlen(IgnoreEntry->Unknown_64A240())) != 0) {
+				int id = ((ClientClass *)Client)->PlayerID;
 				ClientChatRequestPacketClass packet(10, id);
-				packet.Unknown14 = std::string(Unknown0AC->Unknown_64A240());
+				packet.Unknown14 = std::string(IgnoreEntry->Unknown_64A240());
 				((ClientClass *)Client)->Send_Packet(&packet);
 			}
-			Unknown0AC->Unknown_5C();
+			IgnoreEntry->Deactivate();
 		}
 	}
 }
 
 // 0x5DA2B0
-void PlayerOptionsInterface::Unknown_5DA2B0(bool on)
+void PlayerOptionsInterface::Enable_Buttons(bool on)
 {
 	int i;
 	for (i = 0; i < 4; i++) {
-		if (Unknown0CC[i]) {
-			Unknown0CC[i]->Enable(on);
+		if (ButtonGadgets[i]) {
+			ButtonGadgets[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
@@ -302,7 +302,7 @@ void PlayerOptionsInterface::Unknown_5DA2B0(bool on)
 		return;
 	}
 	if (Selection < 0) {
-		Unknown0CC[2]->Enable(false);
+		ButtonGadgets[2]->Enable(false);
 	}
 }
 
@@ -391,10 +391,10 @@ void PlayerOptionsInterface::Unknown_5DA2B0(bool on)
 // 0x5DA340
 void PlayerOptionsInterface::Unknown_5DA340()
 {
-	int list_size = Unknown0B0.size();
+	int list_size = SortedNames.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
-	std::string name = Unknown0B0[Selection];
-	int id = ((ClientClass *)Client)->Unknown1138;
+	std::string name = SortedNames[Selection];	// NAME 3 agree qwen+sonnet
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(0xB, id);
 	packet.Unknown14 = std::string(name.c_str());
 	((ClientClass *)Client)->Send_Packet(&packet);
@@ -403,7 +403,7 @@ void PlayerOptionsInterface::Unknown_5DA340()
 // 0x5DA570
 void PlayerOptionsInterface::Unknown_5DA570()
 {
-	int id = ((ClientClass *)Client)->Unknown1138;
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(0x17, id);
 	((ClientClass *)Client)->Send_Packet(&packet);
 }
@@ -417,7 +417,7 @@ void PlayerOptionsInterface::Unknown_5DA600(std::vector<std::string> names)
 	}
 	Unknown_5D9D10();
 	Unknown_5D9B10();
-	Unknown_5DA2B0(true);
+	Enable_Buttons(true);
 }
 
 // 0x5DA780
@@ -429,7 +429,7 @@ void PlayerOptionsInterface::Unknown_5DA780(std::string name)
 }
 
 // 0x5DA8C0
-void PlayerOptionsInterface::Unknown_5DA8C0(std::string name)
+void PlayerOptionsInterface::Remove_Player(std::string name)
 {
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); it++) {
 		std::string other = *it;
@@ -443,14 +443,14 @@ void PlayerOptionsInterface::Unknown_5DA8C0(std::string name)
 }
 
 // 0x5DAAD0
-void PlayerOptionsInterface::Unknown_5DAAD0()
+void PlayerOptionsInterface::Update_Target_Button()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0CC[3]->Enable(true);
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+		ButtonGadgets[3]->Enable(true);
 	} else {
-		Unknown0CC[3]->Enable(false);
+		ButtonGadgets[3]->Enable(false);
 	}
 }
 
@@ -459,9 +459,9 @@ void PlayerOptionsInterface::Unknown_5DAB50()
 {
 	ClientObjectClass *target = Unknown_5DAD50();
 	if (target) {
-		std::string name;
+		std::string name;	// NAME 3 agree qwen+sonnet
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->Unknown1138;
+		int id = ((ClientClass *)Client)->PlayerID;
 		ClientChatRequestPacketClass packet(10, id);
 		packet.Unknown14 = std::string(name.c_str());
 		((ClientClass *)Client)->Send_Packet(&packet);
@@ -472,12 +472,12 @@ void PlayerOptionsInterface::Unknown_5DAB50()
 ClientObjectClass *PlayerOptionsInterface::Unknown_5DAD50()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (sclient->Unknown_744B60()) {
+	if (sclient->Is_In_Space()) {
 		return(NULL);
 	}
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
-		target = sclient->MainView->Unknown_5C();
+		target = sclient->MainView->Get_Target_Object();
 		if (target == NULL || !target->Unknown_6F5A40()) {
 			return(NULL);
 		}

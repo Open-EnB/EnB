@@ -12,76 +12,76 @@
 #include "..\packets\pkaction.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-};
 
-inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+
+
+
+
+
+
+
+
+inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
-UIHotKeysClass::UIHotKeysClass(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client)
+HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
+	InterfaceClass((ClientClass *)client)
 {
 }
 
 // @0x59C760
-UIHotKeysClass::~UIHotKeysClass()
+HotKeysInterfaceClass::~HotKeysInterfaceClass()
 {
 }
 
 // @0x59C790
-void UIHotKeysClass::Unknown_70(ControlKeysManager *manager)
+void HotKeysInterfaceClass::Add_Keys(ControlKeysManager *manager)
 {
-	manager->Add_Keys(&Unknown4C, "Autofollow", (void *)0, 0);
-	manager->Add_Keys(&Unknown4C, "Fire All Weapons", (void *)1, 0);
-	manager->Add_Keys(&Unknown4C, "Next Context Target", (void *)2, 0);
-	manager->Add_Keys(&Unknown4C, "Prev Context Target", (void *)3, 0);
-	manager->Add_Keys(&Unknown4C, "Next Target", (void *)4, 0);
-	manager->Add_Keys(&Unknown4C, "Prev Target", (void *)5, 0);
-	manager->Add_Keys(&Unknown4C, "Target Group 1", (void *)6, 0);
-	manager->Add_Keys(&Unknown4C, "Target Group 2", (void *)7, 0);
-	manager->Add_Keys(&Unknown4C, "Target Group 3", (void *)8, 0);
-	manager->Add_Keys(&Unknown4C, "Target Group 4", (void *)9, 0);
-	manager->Add_Keys(&Unknown4C, "Target Group 5", (void *)10, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Player", (void *)11, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Attacker", (void *)12, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Enemy", (void *)13, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Friendly", (void *)14, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Navigation", (void *)15, 0);
-	manager->Add_Keys(&Unknown4C, "Target Near Object", (void *)16, 0);
-	manager->Add_Keys(&Unknown4C, "Target Self", (void *)17, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Autofollow", (void *)0, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Fire All Weapons", (void *)1, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Next Context Target", (void *)2, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Prev Context Target", (void *)3, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Next Target", (void *)4, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Prev Target", (void *)5, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Group 1", (void *)6, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Group 2", (void *)7, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Group 3", (void *)8, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Group 4", (void *)9, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Group 5", (void *)10, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Player", (void *)11, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Attacker", (void *)12, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Enemy", (void *)13, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Friendly", (void *)14, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Navigation", (void *)15, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Near Object", (void *)16, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Target Self", (void *)17, 0);
 }
 
 // @0x59D180
-void UIHotKeysClass::Set_Control_Keys(ControlKeysManager *manager)
+void HotKeysInterfaceClass::Remove_Control_Keys(ControlKeysManager *manager)
 {
-	manager->Remove_Keys(&Unknown4C, "Autofollow", 0);
-	manager->Remove_Keys(&Unknown4C, "Fire All Weapons", 0);
-	manager->Remove_Keys(&Unknown4C, "Next Context Target", 0);
-	manager->Remove_Keys(&Unknown4C, "Prev Context Target", 0);
-	manager->Remove_Keys(&Unknown4C, "Next Target", 0);
-	manager->Remove_Keys(&Unknown4C, "Prev Target", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Group 1", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Group 2", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Group 3", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Group 4", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Group 5", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Player", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Attacker", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Enemy", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Friendly", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Navigation", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Near Object", 0);
-	manager->Remove_Keys(&Unknown4C, "Target Self", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Autofollow", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Fire All Weapons", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Next Context Target", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Prev Context Target", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Next Target", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Prev Target", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Group 1", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Group 2", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Group 3", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Group 4", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Group 5", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Player", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Attacker", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Enemy", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Friendly", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Navigation", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Near Object", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Target Self", 0);
 }
 
 // @0x59DB10
-bool UIHotKeysClass::Process_Input(int key)
+bool HotKeysInterfaceClass::Process_Input(int key)
 {
 
 

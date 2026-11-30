@@ -19,13 +19,13 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_interpolator.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 
 // (two inline layers, AuxDataName and the root copy in the inner one (ui_analyze.cpp's form): Update calls the find out of line, 0x5BF2B0, and inlines Get_Value, as the client)
 static inline DeltaInterpolator *Find_L2(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; DeltaInterpolator *t = Unknown_Find_Field<DeltaInterpolator>(r, n); return(t); } static inline DeltaInterpolator *Find_L1(DeltaContainer *const &root, const char *name) { return(Find_L2(root, name)); }	// NAME 1: neutral (D10)
 // The four corners' bones and sub-objects in hud01a, the client's 0xB9F818
-static const char *Corner_Names[TargetReticleClass::CORNER_COUNT] = { "UL", "UR", "BR", "BL" };	// NAME 2: what it holds
+static const char *Corner_Names[TargetReticleClass::CORNER_COUNT] = { "UL", "UR", "BR", "BL" };	// NAME 3 agree qwen+sonnet: what it holds
 
 // @0x7C5100
 TargetReticleClass::TargetReticleClass(SpaceClientClass *client, const RefCountPtr<SceneClass> &scene, int sort_level, bool show_text) :
@@ -87,8 +87,8 @@ TargetReticleClass::TargetReticleClass(SpaceClientClass *client, const RefCountP
 		RenderObjClass *corner = TargetRObj->Get_Sub_Object_By_Name(Corner_Names[i]);
 		Unknown_496AE0(corner, false);
 		corner->Set_Sort_Level(sort_level);
-		Corners[i].Material = Create_NEW(corner->Get_Material_Info());
-		Corners[i].VertexMaterial = Create_NEW(Corners[i].Material->Get_Vertex_Material(0));
+		Corners[i].MaterialInfo = Create_NEW(corner->Get_Material_Info());
+		Corners[i].VertexMaterial = Create_NEW(Corners[i].MaterialInfo->Get_Vertex_Material(0));
 		corner->Release_Ref();
 	}
 
@@ -271,7 +271,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 			DeltaInterpolator *percent = Find_L1(aux, "ShieldPercent");
 			if (percent != NULL && percent->Unknown70 != 0) {
-				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass((unsigned)c->Unknown10BC));
+				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass((unsigned)c->CurrentTime));
 			}
 		}
 
@@ -299,7 +299,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 			RefCountPtr<FontSys> label = gdata->NameLabel;
 			RefCountPtr<FontSys> alt_label = gdata->GuildLabel;
-			RefCountPtr<FontSys> shown = !alt_label->Unknown300 ? label : alt_label;
+			RefCountPtr<FontSys> shown = !alt_label->SoundEnabled ? label : alt_label;
 
 			int *to_justify = Text->Info.Justify; int j0 = shown->Info.Justify[0]; int j1 = shown->Info.Justify[1]; to_justify[0] = j0; to_justify[1] = j1;
 

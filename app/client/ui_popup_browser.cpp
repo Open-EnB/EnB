@@ -12,14 +12,14 @@
 #include "gd_uiback.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 
 
 
@@ -42,25 +42,25 @@ PopupBrowserInterface::PopupBrowserInterface(SpaceClientClass *client, int brows
 	} else {
 		Title = "";
 	}
-	UnknownC8 = browser_id;
+	BrowserID = browser_id;
 }
 
 // @0x5DB170
 PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
-		InterfaceClass::Unknown_5C();
-		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
+		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
+		InterfaceClass::Deactivate();
+		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
 
 // The font manager (0xBE67C4), as ui_login.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: neutral (D10)
+
 
 // Unknown_54's button: its model's name (0xB8463C) and its text (0xBE5D70: zero, nothing writes it)
-static const char *Unknown_B8463C[1] = { "exit_button" };	// NAME 1: neutral (D10)
-const char *Unknown_BE5D70[1];	// NAME 1: neutral (D10)
+static const char *ExitButtonName[1] = { "exit_button" };	// NAME 3 agree qwen+sonnet; was Unknown_B8463C: neutral (D10)
+const char *ExitButtonText[1];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: neutral (D10)
 
 
 
@@ -78,10 +78,10 @@ const char *Unknown_BE5D70[1];	// NAME 1: neutral (D10)
 // @0x5DB2D0
 void PopupBrowserInterface::Unknown_54()
 {
-	if (Unknown_98("JWEB01", "fc_jweb01.ini")) {
-		ExitButton = Add_Button(1, Unknown_B8463C[0], Unknown_BE5D70[0]);
+	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
+		ExitButton = Add_Button(1, ExitButtonName[0], ExitButtonText[0]);
 		ExitButton->Set_First_Sort_Group(true);
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
 		FAIL_IF(!font) return;
 		font->Change_Text(Title.c_str(), 0);
 		UIBackGadget *back = Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
@@ -97,28 +97,28 @@ void PopupBrowserInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
-		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_5153B0();
+		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_5153B0();
 	}
 }
 
 // @0x5DB4E0
-void PopupBrowserInterface::Unknown_5C()
+void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
-		InterfaceClass::Unknown_5C();
-		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
+		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
+		InterfaceClass::Deactivate();
+		((ClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
 
 // @0x5DB530
 bool PopupBrowserInterface::Process_Input(int id)
 {
-	((LineDisplayClientClass *)Client)->As_Space_Client();
+	((ClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (id) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 	}
@@ -131,9 +131,9 @@ void PopupBrowserInterface::Unknown_60()
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");
 		if (Url.length()) {
-			Unknown_7CA2D0()->Unknown_7CA5C0(UnknownC8, browser, Url.c_str());
+			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, Url.c_str());
 		} else {
-			Unknown_7CA2D0()->Unknown_7CA5C0(UnknownC8, browser, NULL);
+			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, NULL);
 		}
 		browser->Release_Ref();
 	}

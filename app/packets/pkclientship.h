@@ -29,7 +29,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A4970
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A4990
 
-	int ShipID;	// +0x0C  // NAME 3: the client's Print text 'ShipID='
+	int ShipID;	// +0x0C  // NAME 2 gen: the client's Print text 'ShipID='
 };
 
 #endif

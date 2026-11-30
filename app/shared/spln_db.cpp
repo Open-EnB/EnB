@@ -14,7 +14,7 @@
 #include "g_assert.h"
 #include "spline.h"
 // NAME 2: chunk 0x800 (version 0x100, entry count, 0, 0), read by Load_Header (0xBE34A8)
-struct SplineFileHeaderStruct
+struct SplineFileHeaderStruct	// NAME 3 agree qwen+sonnet
 {
 	unsigned int	Version;
 	unsigned int	Count;
@@ -23,14 +23,14 @@ struct SplineFileHeaderStruct
 
 static SplineFileHeaderStruct _Header;
 // NAME 2: an inline copy for the entry's strings (its inlining leaves VectorClass's constructor out of line, as the client's 0x489050)
-static inline void Copy_String(char *&copy, const char *string)
+static inline void Copy_String(char *&copy, const char *string)	// NAME 3 agree qwen+sonnet
 {
 	copy = new char[strlen(string) + 1];
 	strcpy(copy, string);
 }
 
 // NAME 2: the 0x24 bytes before an entry's name (chunks 0x810 / 0x811)
-struct SplineEntryHeaderStruct
+struct SplineEntryHeaderStruct	// NAME 3 agree qwen+sonnet
 {
 	int						Type;
 	unsigned int			NameLength;
@@ -41,9 +41,9 @@ struct SplineEntryHeaderStruct
 
 SplineDatabaseClass::SplineDatabaseClass(const char *database_filename) :
 	ShowHidden(false),
-	Iterator(NULL),
+	CurrentNode(NULL),
 	HasSplines(false),
-	Mailslot(INVALID_HANDLE_VALUE)
+	MailslotHandle(INVALID_HANDLE_VALUE)
 {
 	if (database_filename != NULL) {
 		Filename = new char[strlen(database_filename) + 1];
@@ -57,13 +57,13 @@ SplineDatabaseClass::SplineDatabaseClass(const char *database_filename) :
 
 SplineDatabaseClass::~SplineDatabaseClass(void)
 {
-	if (Mailslot != INVALID_HANDLE_VALUE) {
-		CloseHandle(Mailslot);
+	if (MailslotHandle != INVALID_HANDLE_VALUE) {
+		CloseHandle(MailslotHandle);
 	}
 	if (Filename != NULL) {
 		delete [] Filename;
 	}
-	Free_Splines();
+	Clear_Entries();
 	Free_Key_Names();
 }
 
@@ -79,7 +79,7 @@ bool SplineDatabaseClass::Load(const char *database_filename)
 	if (!file->Open(FileClass::READ)) {
 		return false;
 	}
-	Free_Splines();
+	Clear_Entries();
 	Free_Key_Names();
 	ChunkLoadClass cload(file);
 	if (!Load_Chunks(cload)) {
@@ -673,7 +673,7 @@ bool SplineDatabaseClass::Create_Linear(const char *spline_name, const char *des
 	if (entry->Curve == NULL) {
 		return false;
 	}
-	if (Splines.Add(entry, Get_Key(entry->Name)) == NULL) {
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
 		delete entry;
 		return false;
 	}
@@ -724,7 +724,7 @@ bool SplineDatabaseClass::Create_Hermite(const char *spline_name, const char *de
 	if (entry->Curve == NULL) {
 		return false;
 	}
-	if (Splines.Add(entry, Get_Key(entry->Name)) == NULL) {
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
 		delete entry;
 		return false;
 	}
@@ -909,7 +909,7 @@ bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *desc
 	}
 	entry->Alpha = Find(alpha_clr);
 	entry->Beta = Find(beta_clr);
-	if (Splines.Add(entry, Get_Key(entry->Name)) == NULL) {
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
 		delete entry;
 		return false;
 	}
@@ -963,7 +963,7 @@ bool SplineDatabaseClass::Create_Blend(const char *spline_name, const char *desc
 bool SplineDatabaseClass::Delete(const char *spline_name)
 {
 	G_ASSERT(spline_name);
-	HashNodeClass<SplineEntryClass *> *node = Splines.Find(Get_Key(spline_name));
+	HashNodeClass<SplineEntryClass *> *node = Entries.Find(Get_Key(spline_name));
 	if (node == NULL) {
 		return false;
 	}
@@ -982,8 +982,8 @@ bool SplineDatabaseClass::Delete(const char *spline_name)
 	if (entry != NULL) {
 		delete entry;
 	}
-	Splines.Remove(node);
-	if (Splines.Num_Records() <= 0) {
+	Entries.Remove(node);
+	if (Entries.Num_Records() <= 0) {
 		HasSplines = false;
 	}
 	return true;
@@ -1036,8 +1036,8 @@ bool SplineDatabaseClass::Remove_Key_Name(unsigned int index)
 
 const char *SplineDatabaseClass::Get_First_Name(void)
 {
-	for (Iterator = Splines.First_Valid(); Iterator != NULL; Iterator = Iterator->Next_Valid()) {
-		SplineEntryClass *entry = Iterator->Get();
+	for (CurrentNode = Entries.First_Valid(); CurrentNode != NULL; CurrentNode = CurrentNode->Next_Valid()) {
+		SplineEntryClass *entry = CurrentNode->Get();
 		if (entry != NULL && (!entry->Hidden || ShowHidden == true)) {
 			return entry->Name;
 		}
@@ -1047,9 +1047,9 @@ const char *SplineDatabaseClass::Get_First_Name(void)
 
 const char *SplineDatabaseClass::Get_Next_Name(void)
 {
-	if (Iterator != NULL) {
-		for (Iterator = Iterator->Next_Valid(); Iterator != NULL; Iterator = Iterator->Next_Valid()) {
-			SplineEntryClass *entry = Iterator->Get();
+	if (CurrentNode != NULL) {
+		for (CurrentNode = CurrentNode->Next_Valid(); CurrentNode != NULL; CurrentNode = CurrentNode->Next_Valid()) {
+			SplineEntryClass *entry = CurrentNode->Get();
 			if (entry != NULL && (!entry->Hidden || ShowHidden == true)) {
 				return entry->Name;
 			}
@@ -1058,22 +1058,22 @@ const char *SplineDatabaseClass::Get_Next_Name(void)
 	return NULL;
 }
 
-bool SplineDatabaseClass::Update(void)
+bool SplineDatabaseClass::Check_Mailslot(void)
 {
 	if (HasSplines) {
-		if (Mailslot == INVALID_HANDLE_VALUE) {
-			Mailslot = CreateMailslotA("\\\\.\\mailslot\\G\\SplineDatabaseUpdate", 4, 0, NULL);
-			if (Mailslot == INVALID_HANDLE_VALUE) {
+		if (MailslotHandle == INVALID_HANDLE_VALUE) {
+			MailslotHandle = CreateMailslotA("\\\\.\\mailslot\\G\\SplineDatabaseUpdate", 4, 0, NULL);
+			if (MailslotHandle == INVALID_HANDLE_VALUE) {
 				return false;
 			}
 		}
 		DWORD count;
-		if (GetMailslotInfo(Mailslot, NULL, NULL, &count, NULL)) {
+		if (GetMailslotInfo(MailslotHandle, NULL, NULL, &count, NULL)) {
 			bool reload = count > 0;
 			while (count > 0) {
 				char buffer[4];
 				DWORD read;
-				ReadFile(Mailslot, buffer, 4, &read, NULL);
+				ReadFile(MailslotHandle, buffer, 4, &read, NULL);
 				count--;
 			}
 			if (reload) {
@@ -1230,7 +1230,7 @@ SplineEntryClass *SplineDatabaseClass::Find(const char *spline_name, int unused)
 
 SplineEntryClass *SplineDatabaseClass::Find(unsigned int key, int unused)
 {
-	HashNodeClass<SplineEntryClass *> *node = Splines.Find(key);
+	HashNodeClass<SplineEntryClass *> *node = Entries.Find(key);
 	if (node == NULL) {
 		return NULL;
 	}
@@ -1240,7 +1240,7 @@ SplineEntryClass *SplineDatabaseClass::Find(unsigned int key, int unused)
 SplineEntryClass *SplineDatabaseClass::Find(Curve1DClass *curve, int unused)
 {
 	if (curve != NULL) {
-		for (HashNodeClass<SplineEntryClass *> *node = Splines.First_Valid(); node != NULL; node = node->Next_Valid()) {
+		for (HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid(); node != NULL; node = node->Next_Valid()) {
 			SplineEntryClass *entry = node->Get();
 			if (entry != NULL && entry->Curve == curve) {
 				return entry;
@@ -1403,7 +1403,7 @@ void SplineDatabaseClass::Unpack(char *buffer)
 				buffer = cursor; existing->Unpack(&buffer); cursor = buffer;
 			} else {
 				buffer = cursor; SplineEntryClass *entry = new SplineEntryClass(buffer); cursor = buffer;
-				HashNodeClass<SplineEntryClass *> *node = Splines.Add(entry, key);
+				HashNodeClass<SplineEntryClass *> *node = Entries.Add(entry, key);
 
 				if (node != NULL) { HasSplines = true; } else {
 					G_ASSERT(false);
@@ -1419,9 +1419,9 @@ void SplineDatabaseClass::Unpack(char *buffer)
 }
 
 
-void SplineDatabaseClass::Free_Splines(void)
+void SplineDatabaseClass::Clear_Entries(void)
 {
-	HashNodeClass<SplineEntryClass *> *next = Splines.First_Valid();
+	HashNodeClass<SplineEntryClass *> *next = Entries.First_Valid();
 	while (next != NULL) {
 		HashNodeClass<SplineEntryClass *> *node = next;
 		next = node->Next_Valid();
@@ -1432,7 +1432,7 @@ void SplineDatabaseClass::Free_Splines(void)
 		if (entry != NULL) {
 			delete entry;
 		}
-		Splines.Remove(node);
+		Entries.Remove(node);
 	}
 	HasSplines = false;
 }
@@ -1528,7 +1528,7 @@ bool SplineDatabaseClass::Create_Color(const char *name, const char *description
 	entry->RedKey = red_key;
 	entry->GreenKey = green_key;
 	entry->BlueKey = blue_key;
-	if (Splines.Add(entry, Get_Key(entry->Name)) == NULL) {
+	if (Entries.Add(entry, Get_Key(entry->Name)) == NULL) {
 		delete entry;
 		return false;
 	}
@@ -1539,7 +1539,7 @@ bool SplineDatabaseClass::Create_Color(const char *name, const char *description
 // NOT EXACT: inline-budget (HashListClass::Find out of line at some lookups)
 bool SplineDatabaseClass::Resolve(void)
 {
-	HashNodeClass<SplineEntryClass *> *node = Splines.First_Valid();
+	HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();
 	bool ok = true; while (node != NULL) {
 		SplineEntryClass *entry = node->Get();
 		if (entry->Type == TYPE_COLOR) {
@@ -1568,11 +1568,11 @@ bool SplineDatabaseClass::Resolve(void)
 				ok = false;
 			}
 		} else if (entry->Type == TYPE_BLEND) {
-			HashNodeClass<SplineEntryClass *> *found = Splines.Find(entry->AlphaKey);
+			HashNodeClass<SplineEntryClass *> *found = Entries.Find(entry->AlphaKey);
 			if (found == NULL || found->Get() == NULL) {
 				ok = false;
 			}
-			found = Splines.Find(entry->BetaKey);
+			found = Entries.Find(entry->BetaKey);
 			if (found == NULL || found->Get() == NULL) {
 				ok = false;
 			}
@@ -1687,7 +1687,7 @@ bool SplineDatabaseClass::Save_Chunks(ChunkSaveClass &csave)
 	if (!Save_Key_Names(csave)) {
 		return false;
 	}
-	for (HashNodeClass<SplineEntryClass *> *node = Splines.First_Valid(); node != NULL; node = node->Next_Valid()) {
+	for (HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid(); node != NULL; node = node->Next_Valid()) {
 		SplineEntryClass *entry = node->Get();
 		if (entry == NULL || !Save_Entry(csave, entry)) {
 			return false;
@@ -1715,7 +1715,7 @@ bool SplineDatabaseClass::Save_Header(ChunkSaveClass &csave)
 {
 	SplineFileHeaderStruct header;
 	header.Version = 0x100;
-	header.Count = Splines.Num_Records();
+	header.Count = Entries.Num_Records();
 	header.Reserved[0] = header.Reserved[1] = 0;
 	if (!csave.Begin_Chunk(0x800)) {
 		return false;
@@ -1875,7 +1875,7 @@ bool SplineDatabaseClass::Load_Chunks(ChunkLoadClass &cload)
 			return false;
 		}
 		unsigned int key = Get_Key(entry->Name);
-		HashNodeClass<SplineEntryClass *> *node = Splines.Find(key);
+		HashNodeClass<SplineEntryClass *> *node = Entries.Find(key);
 		SplineEntryClass *existing;
 		if (node != NULL && (existing = node->Get()) != NULL) {
 			if (existing->Curve != NULL && entry->Curve != NULL) {
@@ -1885,12 +1885,12 @@ bool SplineDatabaseClass::Load_Chunks(ChunkLoadClass &cload)
 				}
 			}
 			delete entry;
-		} else if (Splines.Add(entry, key) == NULL) {
+		} else if (Entries.Add(entry, key) == NULL) {
 			delete entry;
 			return false;
 		}
 	}
-	if (Splines.Num_Records() > 0) {
+	if (Entries.Num_Records() > 0) {
 		HasSplines = true;
 	}
 	return true;
@@ -3252,7 +3252,7 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **	  0x484AB0 Load                            0x486AD0 Update (the mailslot)
 **	  0x485110 Get_Type (400)                  0x486BB0 Find (1223), 0x486C40 / 0x486C90 Find
 **	  0x485380 Get_Curve (478)                 0x486CE0 Get_Curve, 0x486D30 Get_Keys, 0x486D80 Get_Entries
-**	  0x485440 Get_Color_Curves (NE)           0x487190 Free_Splines, 0x487360 Free_Key_Names
+**	  0x485440 Get_Color_Curves (NE)           0x487190 Clear_Entries, 0x487360 Free_Key_Names
 **	  0x487660 Resolve (NE)                    0x4873E0 Get_Key, 0x487900 Reload (1662)
 **	  0x488500 Load_Chunks                     0x4887F0 Load_Header, 0x488870 Load_Entry (NE)
 **	  0x488DC0 Load_Hermite                    0x488F20 Read_String

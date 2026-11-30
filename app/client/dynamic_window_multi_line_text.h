@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_MULTI_LINE_TEXT_H  // NAME 3 [dynamic_window_multi_line_text.h]: header name assumed from the client's dynamic_window_multi_line_text.cpp
+#ifndef DYNAMIC_WINDOW_MULTI_LINE_TEXT_H  // NAME 2 d24 [dynamic_window_multi_line_text.h]: header name assumed from the client's dynamic_window_multi_line_text.cpp
 #define DYNAMIC_WINDOW_MULTI_LINE_TEXT_H
 
 #include "dynamic_window_render_object.h"
@@ -23,10 +23,10 @@
 
 class FontSys;
 
-class DynamicWindowMultiLineTextClass : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 2 [DynamicWindowMultiLineTextClass]: class from file (D24)
+class DynamicWindowMultiLineTextClass : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 3 agree qwen+sonnet: class from file (D24)
 {
 public:
-	DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 1 [font_name, sample_font, min_size, flags]: the FAIL_IFs'; Set_Min_Size's; the base's
+	DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 3 agree qwen+sonnet [font_name 1 neutral, sample_font 1 neutral, min_size 1 neutral, flags 1 neutral]: the FAIL_IFs'; Set_Min_Size's; the base's
 	virtual ~DynamicWindowMultiLineTextClass();													// +0x04 0x51B3A0 (deleting 0x51B340)
 
 	static RefCountPtr<DynamicWindowMultiLineTextClass> Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags);	// 0x51AFA0 (FAIL_IF 'font_name.empty()', '!sample_font')  // NAME 1 [Create]

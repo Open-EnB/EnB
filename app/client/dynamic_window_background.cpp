@@ -8,9 +8,9 @@
 #include "wwstring.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: what the helpers pass
+#include "..\shared\ro_funcs.h"
 
-static INIClass DynaWinIni;	// 0xBE59F8  // NAME 1 [DynaWinIni]: neutral, the file it loads
+static INIClass DynaWinIni;	// 0xBE59F8  // NAME 3 agree qwen+sonnet: neutral, the file it loads
 // 0x515AB0
 RefCountPtr<DynamicWindowAnimationDataClass> DynamicWindowAnimationDataClass::Get(const std::string &name)
 {

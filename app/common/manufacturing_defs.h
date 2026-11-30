@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef MANUFACTURING_DEFS_H  // NAME 3 [manufacturing_defs.h]: header name assumed from the client's manufacturing_defs.cpp
+#ifndef MANUFACTURING_DEFS_H  // NAME 2 d24 [manufacturing_defs.h]: header name assumed from the client's manufacturing_defs.cpp
 #define MANUFACTURING_DEFS_H
 
 // NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
@@ -44,10 +44,10 @@ char *Value_To_String(char *buf, int size, UnknownB013ECEnum value);			// 0x8459
 enum
 {
 	MODE_NONE = 0,
-	MODE_MANUFACTURE,		// NAME 2: the name table
-	MODE_ANALYZE,			// NAME 2: the name table
+	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
+	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
 	MODE_DISMANTLE,
-	MODE_REFINE,			// NAME 2: the name table
+	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
 	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
 };
 
@@ -58,9 +58,9 @@ enum { MANUFACTURING_VALIDITY_START = 0, MANUFACTURING_VALIDITY_COUNT = 18 };
 enum { MANUFACTURING_DIFFICULTY_INVALID = 0, NUM_MANUFACTURING_DIFFICULTY = 7 };
 
 // An item's manufacturing type (the client's _TypeDef 0xBAED48: None -1, Items 0, Components 1).
-enum MfgTypeEnum { MFG_TYPE_NONE = -1 };	// NAME 3: the client's MfgTypeStruct / _TypeDef
+enum MfgTypeEnum { MFG_TYPE_NONE = -1 };	// NAME 2 builder: the client's MfgTypeStruct / _TypeDef
 // An item's manufacturing category (_CategoryDef 0xBAED68: None -1, Weapons 10 ... Trade Goods 90).
-enum MfgCategoryEnum { MFG_CATEGORY_NONE = -1 };	// NAME 3: the client's MfgCategoryStruct / _CategoryDef
+enum MfgCategoryEnum { MFG_CATEGORY_NONE = -1 };	// NAME 2 builder: the client's MfgCategoryStruct / _CategoryDef
 // The lab's modes as bit flags (Mode_To_Bit_Flag 0x845990, Bit_Flag_To_Mode 0x845A10).
 enum ManufacturingModeBitFlag { MODE_FLAG_NONE = 0 };	// NAME 2: by analogy with the client's GameActionValidityBitFlag
 
@@ -73,9 +73,9 @@ UnknownB013ECEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag);				// 0x845A1
 bool String_To_Value(const char *text, ManufacturingModeBitFlag *value);		// 0x845AA0
 char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value);		// 0x845D40
 bool Is_Validity_Failure(UnknownB01394Enum validity);							// 0x8461E0 (0..12)  // NAME 2: what it does
-bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; ui_manu.cpp and ui_refinery.cpp declare it locally)  // NAME 2: what it does
+
 bool Is_Validity_Success(UnknownB01394Enum validity);							// 0x846240 (16..17)  // NAME 2: what it does
 
 #endif
-
+bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2 builder [validity 2]: what it does
 #endif

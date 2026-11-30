@@ -21,15 +21,17 @@ public:
 class ObserverSubjectClass  // NAME 5: thunk order C, binary.md 5.11
 {
 public:
-	ObserverSubjectClass(int size);								// 0x49E890 (UIMeshClass passes 2)  // NAME 1 [size]: what the vector's constructor does with it
+	ObserverSubjectClass(int initial_size);								// 0x49E890 (UIMeshClass passes 2)  // NAME 3 agree qwen+sonnet [initial_size]; was size: what the vector's constructor does with it
 	~ObserverSubjectClass();									// 0x49E950
-	void Attach(ObserverClass *observer) { Observers.Add(observer); } void Detach(ObserverClass *observer) { Observers.Delete(observer); }	// (inline: the 3-D movie view's 0x7EFD00 calls the vector's Add out of line with a copy of the pointer; the shortcut bar's destructor 0x611220 inlines the Delete on its mesh with no null test, a member call)  // NAME 1: what they do; NAME 1 [observer]: what it is
+	void Attach(ObserverClass *observer) { Observers.Add(observer); } void Detach(ObserverClass *observer) { Observers.Delete(observer); }	// (inline: the 3-D movie view's 0x7EFD00 calls the vector's Add out of line with a copy of the pointer; the shortcut bar's destructor 0x611220 inlines the Delete on its mesh with no null test, a member call)  // NAME 3 agree qwen+sonnet [observer 1 neutral]: what they do / what it is
 	void Unknown_49EA60();								// 0x49EA60: every observer told to detach, last first (inlined in the destructor)
 	void Unknown_49EAB0(void *event);					// 0x49EAB0: event to each observer, last first (ui_proc.cpp's 0x5DCCE0 passes { process, event, arg })  // NAME 1 [event]: neutral
 
-	DynamicVectorClass<ObserverClass *> Observers;		// +0x00  // NAME 3: the assert's 'Observers.Count()' (l.102)
+	DynamicVectorClass<ObserverClass *> Observers;		// +0x00  // NAME 3 agree qwen+sonnet: the assert's 'Observers.Count()' (l.102)
 };
 
 inline void ObserverClass::Unknown_04(ObserverSubjectClass *subject) { subject->Detach(this); }
+
+extern int Frame_Toggle;	// 0xBE350C (observer.cpp): SpaceClientClass::Do_Frame sets it to the base's toggled +0x1128 for the frame  // NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10)
 
 #endif

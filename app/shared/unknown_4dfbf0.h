@@ -33,11 +33,11 @@ public:
 	virtual void *Get_Owner();																		// 0x4E0030
 	virtual void Value_Changed(const char *name, float value);							// 0x4E0070
 
-	AttribShadowClass Shadow;																		// +0x08: Src's attribute  // NAME 2: what it holds
+	AttribShadowClass SrcShadow;																		// +0x08: Src's attribute  // NAME 3 agree qwen+sonnet; was Shadow: what it holds
 	AttributeDirectory *Src;																					// +0x0C  // NAME 2: what it holds
-	std::string SrcName;																				// +0x10  // NAME 2: what it holds
+	std::string SrcName;																				// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	AttributeDirectory *Dst;																					// +0x20  // NAME 2: what it holds
-	std::string DstName;																				// +0x24  // NAME 2: what it holds
+	std::string DstName;																				// +0x24  // NAME 3 agree qwen+sonnet: what it holds
 	int Type;																							// +0x34  // NAME 2: as AttribModValueClass
 	void *Owner;																						// +0x38  // NAME 2: as AttribModValueClass
 };
@@ -62,10 +62,10 @@ public:
 };
 
 // A + B (vtable 0xAEC400, 0x48 bytes)
-class AttribSumModClass : public AttribBinaryModClass  // NAME 2: what it computes
+class AttribSumModClass : public AttribBinaryModClass  // NAME 3 agree qwen+sonnet: what it computes
 {
 public:
-	AttribSumModClass(int type, void *owner, AttributeDirectory *dir, const std::string &name, const std::string &a, const std::string &b);	// 0x4E04C0
+	AttribSumModClass(int type, void *owner, AttributeDirectory *dir, const std::string &name, const std::string &a, const std::string &b);	// 0x4E04C0	// NAME 3 agree qwen+sonnet
 	virtual ~AttribSumModClass();																	// 0x4E0540
 	virtual float Get_Value();																		// 0x4E06A0
 };

@@ -129,4 +129,4 @@ void SoundManagerClass::Unknown_75B320()
 */
 
 // The sound manager WinMain makes (.bss 0xBE82A4, before enbdazzle.cpp's 0xBE82A8)
-SoundManagerClass *SoundManager;  // NAME 2: what it holds
+SoundManagerClass *TheSoundManager;  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds

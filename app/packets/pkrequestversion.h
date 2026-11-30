@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKREQUESTVERSION_H  // NAME 3 [pkrequestversion.h]: by convention from its class RequestVersionPacketClass (thunk order) and its place in retail's object order (after pkrequesttransformchange)
+#ifndef PKREQUESTVERSION_H  // NAME 2 d24 [pkrequestversion.h]: by convention from its class RequestVersionPacketClass (thunk order) and its place in retail's object order (after pkrequesttransformchange)
 #define PKREQUESTVERSION_H
 
 #include "pk.h"

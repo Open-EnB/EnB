@@ -132,7 +132,7 @@ bool DynamicObjectClass::Unknown_44B010()
 // 0x44B030
 void DynamicObjectClass::Unknown_44B030(bool value)
 {
-	ProximityObject->Unknown_456890(value);
+	ProximityObject->Set_Avoidance(value);
 }
 
 // 0x44B050
@@ -159,7 +159,7 @@ void DynamicObjectClass::Update_Proximity()
 void DynamicObjectClass::Update_Avoidance(const Vector3 &low, const Vector3 &high)
 {
 	WWPROFILE("DynObj::Update_Avoidance");
-	ProximityObject->Unknown_456900(low, high);
+	ProximityObject->Update_Avoidance(low, high);
 }
 
 /*

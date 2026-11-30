@@ -14,7 +14,7 @@
 #include "..\..\ww3d2\rendobj.h"
 
 // 0x7ED150: a line of the sound's debug text on the mono screen at (x, y), when on
-static void Mono_Printf(bool on, int x, int y, const char *format, ...)	// NAME 1: what it does
+static void Mono_Printf(bool on, int x, int y, const char *format, ...)	// NAME 3 agree qwen+sonnet: what it does
 {
 	if (on) {
 		char buffer[256];
@@ -118,7 +118,7 @@ MeshSoundClass::~MeshSoundClass()
 }
 
 // 0x7ED410
-void MeshSoundClass::Unknown_7ED410(RenderObjClass *mesh)
+void MeshSoundClass::Start(RenderObjClass *mesh)
 {
 	G_ASSERT(mesh);
 	if (Model != mesh) {
@@ -174,7 +174,7 @@ void MeshSoundClass::Unknown_7ED630(bool release)
 }
 
 // 0x7ED6C0: a frame past EndFrame goes straight to the Playing test (the client's je at +0x68), hence the goto
-void MeshSoundClass::Unknown_7ED6C0(int frame, unsigned int ms)
+void MeshSoundClass::Update(int frame, unsigned int ms)
 {
 	if (Sound != NULL) {
 		Mono_Printf(Mono, 45, 17, " %s:%s ", Name, BoneName ? BoneName : "nobone");
@@ -241,7 +241,7 @@ bool MeshSoundClass::Unknown_7EDA60(const char *name)
 void MeshSoundListClass::Unknown_7EDAD0(int frame, RenderObjClass *mesh)
 {
 	for (DataNode<MeshSoundClass *> *node = Sounds.First_Valid(); node != NULL; node = node->Next_Valid()) {
-		node->Get()->Unknown_7ED410(mesh);
+		node->Get()->Start(mesh);
 	}
 	Started = true;
 	Frame = frame;
@@ -263,11 +263,11 @@ void MeshSoundListClass::Unknown_7EDB60()
 }
 
 // 0x7EDBE0
-void MeshSoundListClass::Unknown_7EDBE0(unsigned int ms)
+void MeshSoundListClass::Update(unsigned int ms)
 {
 	if (Started) {
 		for (DataNode<MeshSoundClass *> *node = Sounds.First_Valid(); node != NULL; node = node->Next_Valid()) {
-			node->Get()->Unknown_7ED6C0(Frame, ms);
+			node->Get()->Update(Frame, ms);
 		}
 	}
 }

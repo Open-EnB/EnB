@@ -153,7 +153,7 @@ class GalaxyMapStarbaseClass;
 class GalaxyMapDataClass : public RefCountClass	// NAME 2: the map's 'AllData' (galaxy_map.h's asserts) holds them
 {
 public:
-	enum { NOT_IN_GALAXY_MAP = -1 };	// NAME 3: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP'
+	enum { NOT_IN_GALAXY_MAP = -1 };	// NAME 2 builder: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP'
 
 	GalaxyMapDataClass() : GalaxyMapID(NOT_IN_GALAXY_MAP) {}	// (inline: 0x837C70)
 	virtual ~GalaxyMapDataClass()
@@ -167,11 +167,11 @@ public:
 	virtual GalaxyMapSectorClass *As_Sector() { return(NULL); }				// +0x18 0x837E10  // NAME 2: Remove_Data 0x836B70 calls the sector's Get_Hash_ID through it (Sectors)
 	virtual GalaxyMapGateClass *As_Gate() { return(NULL); }					// +0x1C 0x837E30  // NAME 2: Remove_Data's Gates branch
 	virtual GalaxyMapStarbaseClass *As_Starbase() { return(NULL); }			// +0x20 0x837E50  // NAME 2: Remove_Data's Starbases branch
-	virtual int Get_Hash_ID() = 0;												// +0x24 _purecall  // NAME 3: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'
+	virtual int Get_Hash_ID() = 0;												// +0x24 _purecall  // NAME 2 builder: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'
 
-	bool Is_In_Galaxy_Map() { return(GalaxyMapID != NOT_IN_GALAXY_MAP); }	// NAME 3: the destructor's G_ASSERT
+	bool Is_In_Galaxy_Map() { return(GalaxyMapID != NOT_IN_GALAXY_MAP); }	// NAME 2 builder: the destructor's G_ASSERT
 
-	int GalaxyMapID;															// +0x08  // NAME 3: the asserts'
+	int GalaxyMapID;															// +0x08  // NAME 2 builder: the asserts'
 
 
 
@@ -182,7 +182,7 @@ public:
 
 
 
-	void Remove_From_Galaxy_Map() { G_ASSERT(GalaxyMapID != NOT_IN_GALAXY_MAP); GalaxyMapID = NOT_IN_GALAXY_MAP; }	// NAME 3: the assert's (line 185; Remove_Data, the map's destructor)
+	void Remove_From_Galaxy_Map() { G_ASSERT(GalaxyMapID != NOT_IN_GALAXY_MAP); GalaxyMapID = NOT_IN_GALAXY_MAP; }	// NAME 2 builder: the assert's (line 185; Remove_Data, the map's destructor)
 };
 
 // A system (vtable 0xB08B44, 0x40 bytes; destructor 0x837F80, deleting 0x837F50)
@@ -202,9 +202,9 @@ public:
 
 	int HashID;																	// +0x0C  // NAME 2: Get_Hash_ID's
 	std::string Name;															// +0x10  // NAME 1 [Name]: a string on the wire (Read_String)
-	Vector3 Unknown20;															// +0x20
-	Vector3 Unknown2C;															// +0x2C
-	float Unknown38;															// +0x38 (1.0f)
+	Vector3 Color;															// +0x20	// NAME 3 agree qwen+sonnet; was Unknown20
+	Vector3 Position;															// +0x2C	// NAME 3 agree qwen+sonnet; was Unknown2C
+	float Scale;															// +0x38 (1.0f)	// NAME 3 agree qwen+sonnet; was Unknown38
 	int Unknown3C;																// +0x3C (3)
 };
 
@@ -226,7 +226,7 @@ public:
 	int Unknown10;																// +0x10 (-1)
 	std::string Name;															// +0x14  // NAME 1 [Name]: a string on the wire, as the system's
 	int Unknown24;																// +0x24 (-1; Get_Type returns it)
-	Vector3 Unknown28;															// +0x28
+	Vector3 NextUpdateTime;															// +0x28	// NAME 3 agree qwen+sonnet; was Unknown28
 };
 
 // A gate (vtable 0xB08BD4, 0x18 bytes; destructor 0x838AD0 (implicit), deleting 0x838AA0)
@@ -279,31 +279,31 @@ public:
 	void Write(LinearBuffer *buffer);											// 0x836590  // NAME 2: LinearBuffer::Write of MaxDataObjects, as the data's Write
 	void Read(LinearBuffer *buffer);											// 0x8365C0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 2: as the data's Read; grows AllData to MaxDataObjects
 
-	void Add_System(const RefCountPtr<GalaxyMapSystemClass> &system);				// 0x836F30 (galaxy_map_client.cpp's 0x7A4FC0)  // NAME 2: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()'
-	void Add_Sector(const RefCountPtr<GalaxyMapSectorClass> &sector);				// 0x837190  // NAME 2: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()'
-	void Add_Gate(const RefCountPtr<GalaxyMapGateClass> &gate);						// 0x8373F0  // NAME 2: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()'
-	void Add_Starbase(const RefCountPtr<GalaxyMapStarbaseClass> &starbase);			// 0x837650  // NAME 2: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()'
+	void Add_System(const RefCountPtr<GalaxyMapSystemClass> &system);				// 0x836F30 (galaxy_map_client.cpp's 0x7A4FC0)  // NAME 3 agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()'
+	void Add_Sector(const RefCountPtr<GalaxyMapSectorClass> &sector);				// 0x837190  // NAME 3 agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()'
+	void Add_Gate(const RefCountPtr<GalaxyMapGateClass> &gate);						// 0x8373F0  // NAME 3 agree qwen+sonnet: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()'
+	void Add_Starbase(const RefCountPtr<GalaxyMapStarbaseClass> &starbase);			// 0x837650  // NAME 3 agree qwen+sonnet: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()'
 	void Remove_Data(unsigned int id);											// 0x836B70 (galaxy_map_client.cpp's 0x7A5260)  // NAME 2: FAIL_IF 'id >= AllData.size()', then the four maps' erase
 	void Add_Data(const RefCountPtr<GalaxyMapDataClass> &data);						// 0x836960  // NAME 2: Add_System's first call, before Systems[]
 
 	const RefCountPtr<GalaxyMapDataClass> &Get_Data(unsigned int id);				// 0x8378B0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 2: returns AllData[id]
 	const RefCountPtr<GalaxyMapSystemClass> &Get_System(int hash_id);				// 0x837970  // NAME 2: Systems.find
-	const RefCountPtr<GalaxyMapSectorClass> &Get_Sector(int hash_id);				// 0x837A50  // NAME 2: Sectors.find
-	const RefCountPtr<GalaxyMapStarbaseClass> &Get_Starbase(int hash_id);			// 0x837B30  // NAME 2: Starbases.find
+	const RefCountPtr<GalaxyMapSectorClass> &Get_Sector(int hash_id);				// 0x837A50  // NAME 3 agree qwen+sonnet: Sectors.find
+	const RefCountPtr<GalaxyMapStarbaseClass> &Get_Starbase(int hash_id);			// 0x837B30  // NAME 3 agree qwen+sonnet: Starbases.find
 
-	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> > Systems;					// +0x14  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > Sectors;					// +0x2C  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > Gates;						// +0x44  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > Starbases;				// +0x5C  // NAME 3: the asserts'
-	int MaxDataObjects;																// +0x74  // NAME 3: Add_Data's FAIL_IF '(int)id >= MaxDataObjects'
+	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> > Systems;					// +0x14  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > Sectors;					// +0x2C  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > Gates;						// +0x44  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > Starbases;				// +0x5C  // NAME 2 builder: the asserts'
+	int MaxDataObjects;																// +0x74  // NAME 2 builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects'
 };
 
 // The map's Systems in turn (galaxy_map.cpp 0x839140-0x839310; 0x10 bytes)
-class GalaxyMapSystemIteratorClass	// NAME 1: an iterator over GalaxyMapClass's Systems
+class GalaxyMapSystemIteratorClass	// NAME 3 agree qwen+sonnet: an iterator over GalaxyMapClass's Systems
 {
 public:
-	GalaxyMapSystemIteratorClass(GalaxyMapClass *map);											// 0x839140  // NAME 1 [map]: what it walks
+	GalaxyMapSystemIteratorClass(GalaxyMapClass *map);											// 0x839140  // NAME 3 agree qwen+sonnet [map 1 neutral]: what it walks
 	bool Next();																		// 0x839220 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x839310 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Systems.begin(); if (It == Map->Systems.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
@@ -314,10 +314,10 @@ public:
 };
 
 // The map's Sectors in turn (galaxy_map.cpp 0x8393D0-0x8395A0; 0x10 bytes)
-class GalaxyMapSectorIteratorClass	// NAME 1: an iterator over GalaxyMapClass's Sectors
+class GalaxyMapSectorIteratorClass	// NAME 3 agree qwen+sonnet: an iterator over GalaxyMapClass's Sectors
 {
 public:
-	GalaxyMapSectorIteratorClass(GalaxyMapClass *map);											// 0x8393D0  // NAME 1 [map]: what it walks
+	GalaxyMapSectorIteratorClass(GalaxyMapClass *map);											// 0x8393D0  // NAME 3 agree qwen+sonnet [map 1 neutral]: what it walks
 	bool Next();																		// 0x8394B0 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x8395A0 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Sectors.begin(); if (It == Map->Sectors.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
@@ -328,10 +328,10 @@ public:
 };
 
 // The map's Gates in turn (galaxy_map.cpp 0x839660-0x839830; 0x10 bytes)
-class GalaxyMapGateIteratorClass	// NAME 1: an iterator over GalaxyMapClass's Gates
+class GalaxyMapGateIteratorClass	// NAME 3 agree qwen+sonnet: an iterator over GalaxyMapClass's Gates
 {
 public:
-	GalaxyMapGateIteratorClass(GalaxyMapClass *map);											// 0x839660  // NAME 1 [map]: what it walks
+	GalaxyMapGateIteratorClass(GalaxyMapClass *map);											// 0x839660  // NAME 3 agree qwen+sonnet [map 1 neutral]: what it walks
 	bool Next();																		// 0x839740 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x839830 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Gates.begin(); if (It == Map->Gates.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
@@ -342,10 +342,10 @@ public:
 };
 
 // The map's Starbases in turn (galaxy_map.cpp 0x8398F0-0x839AC0; 0x10 bytes)
-class GalaxyMapStarbaseIteratorClass	// NAME 1: an iterator over GalaxyMapClass's Starbases
+class GalaxyMapStarbaseIteratorClass	// NAME 3 agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases
 {
 public:
-	GalaxyMapStarbaseIteratorClass(GalaxyMapClass *map);											// 0x8398F0  // NAME 1 [map]: what it walks
+	GalaxyMapStarbaseIteratorClass(GalaxyMapClass *map);											// 0x8398F0  // NAME 3 agree qwen+sonnet [map 1 neutral]: what it walks
 	bool Next();																		// 0x8399D0 (false at the end)  // NAME 2: what it does
 	void First();																		// 0x839AC0 (no caller)  // NAME 2: what it does
 	void Reset() { It = Map->Starbases.begin(); if (It == Map->Starbases.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does

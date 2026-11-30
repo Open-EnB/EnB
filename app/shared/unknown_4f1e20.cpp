@@ -17,7 +17,7 @@ static const char *Tens[8] = {	// NAME 2: what it holds
 };
 
 // @0x4F1E20
-std::string Number_To_Words(int number)	// NAME 2: what it does
+std::string Number_To_Words(int number)	// NAME 3 agree qwen+sonnet: what it does
 {
 	std::string text("");
 	if (number < 0) {

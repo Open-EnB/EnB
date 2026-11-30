@@ -4,11 +4,11 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
-namespace std { template<> inline hashtable<pair<std::string const, CFactionDatabaseClass::FactionStruct >, std::string, hash<std::string >, _Select1st<pair<std::string const, CFactionDatabaseClass::FactionStruct > >, equal_to<std::string >, allocator<CFactionDatabaseClass::FactionStruct > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, CFactionDatabaseClass::FactionStruct > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x7E5170 (reserve's size() inlined: the B form)
-std::hash_map<std::string, CFactionDatabaseClass::FactionStruct> CFactionDatabaseClass::_Factions;
-int CFactionDatabaseClass::UseCount;
+namespace std { template<> inline hashtable<pair<std::string const, FactionDatabaseClass::FactionStruct >, std::string, hash<std::string >, _Select1st<pair<std::string const, FactionDatabaseClass::FactionStruct > >, equal_to<std::string >, allocator<FactionDatabaseClass::FactionStruct > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, FactionDatabaseClass::FactionStruct > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x7E5170 (reserve's size() inlined: the B form)
+std::hash_map<std::string, FactionDatabaseClass::FactionStruct> FactionDatabaseClass::_Factions;
+int FactionDatabaseClass::UseCount;
 // 0x7E4BE0
-void CFactionDatabaseClass::Init()
+void FactionDatabaseClass::Init()
 {
 	if (UseCount == 0) {
 		INIClass ini("cfaction_t.ini");
@@ -31,7 +31,7 @@ void CFactionDatabaseClass::Init()
 	UseCount++;
 }
 
-void CFactionDatabaseClass::Shutdown()
+void FactionDatabaseClass::Shutdown()
 {
 	UseCount--;
 	if (UseCount == 0) {
@@ -41,7 +41,7 @@ void CFactionDatabaseClass::Shutdown()
 
 static std::string Empty;  // NAME 2: what Get_Name and Get_Description return for an unknown faction
 
-const std::string &CFactionDatabaseClass::Get_Name(const std::string &faction)
+const std::string &FactionDatabaseClass::Get_Name(const std::string &faction)
 {
 	std::hash_map<std::string, FactionStruct>::iterator it = _Factions.find(faction);
 	if (it == _Factions.end()) return Empty;
@@ -92,7 +92,7 @@ const std::string &CFactionDatabaseClass::Get_Name(const std::string &faction)
 
 
 
-const std::string &CFactionDatabaseClass::Get_Description(const std::string &faction)
+const std::string &FactionDatabaseClass::Get_Description(const std::string &faction)
 {
 	std::hash_map<std::string, FactionStruct>::iterator it = _Factions.find(faction);
 	FAIL_IF(it == _Factions.end()) return Empty;

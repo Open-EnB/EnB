@@ -19,7 +19,7 @@ public:
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B6110 (a mask bit of its own, no event)
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B6130 (bits 0x44 the base left: slot +0x2C, not handled)
 
-	StarbaseViewClass *Unknown40;							// +0x40
+	StarbaseViewClass *View;							// +0x40	// NAME 3 agree qwen+sonnet; was Unknown40
 };
 
 #endif

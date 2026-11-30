@@ -17,7 +17,7 @@ class GadgetClass;
 class UIMFDItemClass	// NAME 1: neutral (D10)
 {
 public:
-	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 2 [owner]: what it holds
+	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner]: what it holds
 	virtual ~UIMFDItemClass() {}						// 0x5BBC90
 	virtual void Unknown_04(ClientObjectClass *object) {}	// +0x04 0x5BBB50 (0x5BC9E0: the display's new object)  // NAME 2 [object]: what 0x5BC9E0 passes
 	virtual void Unknown_08() {}						// +0x08 0x5BBB70 (0x5BC940, 0x5BCB30: shown)
@@ -41,11 +41,11 @@ public:
 struct UIMFDValueStruct	// NAME 1: neutral (D10)
 {
 	ClientObjectClass *Self;							// +0x00 (the client's slot +0x28)  // NAME 2: what it holds
-	ClientObjectClass *Target;							// +0x04 (the display's object)  // NAME 2: what it holds
+	ClientObjectClass *Target;							// +0x04 (the display's object)  // NAME 3 agree qwen+sonnet: what it holds
 	union {
 		int Int;										// NAME 2: flag 4, 0x10, 0x20, 0x40
-		float Float;									// NAME 2: flag 8
-		const char *String;								// NAME 2: flags 1, 2
+		float Float;									// NAME 3 agree qwen+sonnet: flag 8
+		const char *String;								// NAME 3 agree qwen+sonnet: flags 1, 2
 	};													// +0x08
 	union {
 		unsigned int Flags;								// +0x0C (1 string to free, 2 string, 0x10 kilo, 0x20 time, 0x40 left or right)  // NAME 2: what it holds
@@ -59,11 +59,11 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
 // 0x5BC2E0; 'fc_mfd.ini'): watches the target object through its second base; slot +0x90 is pure (0xAF35D4 _purecall)
-class MFDInterface : public InterfaceClass, public UnknownObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class MFDInterface : public InterfaceClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	// One of the two value lines (0x48 bytes, the constructor's loop)
-	struct InfoLineStruct	// NAME 1: neutral (D10)
+	struct InfoLineStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 	{
 		InfoLineStruct() : Font(NULL), Type(0) { memset(Text, 0, sizeof(Text)); }
 		char Text[0x40];								// +0x00 (what was shown last; its first dword the last int or float, -1 when the type changes)  // NAME 2: what it holds
@@ -74,10 +74,10 @@ public:
 	MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag);	// 0x5BB720  // NAME 1 [view, robj, layer, flag]: what it does with them
 	virtual ~MFDInterface();								// 0x5BC2E0 (deleting 0x5BBCC0)
 	virtual void Unknown_54();							// 0x5BBF70
-	virtual void Activate();							// 0x5BC510  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5BC5A0
+	virtual void Activate();							// 0x5BC510	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x5BC5A0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x5BC940
-	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x5BC9E0 ('0 == monitor'; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)
@@ -96,29 +96,29 @@ public:
 	ClientObjectClass *Unknown_5BD520();				// 0x5BD520
 	void Get_Value(int type, UIMFDValueStruct &value);	// 0x5BD540  // NAME 2: what it does
 	void Set_Name(UIMFDValueStruct &value);				// 0x5BD9A0 (line label: none)  // NAME 2: what it does
-	void Set_Turn_To(UIMFDValueStruct &value);			// 0x5BDAB0 ('Turn To: ')  // NAME 3: the client's label
-	void Set_Dist(UIMFDValueStruct &value);				// 0x5BDBE0 ('Dist: ')  // NAME 3: the client's label
-	void Set_ETA(UIMFDValueStruct &value);				// 0x5BDC20 ('ETA: ')  // NAME 3: the client's label
-	void Set_Dir(UIMFDValueStruct &value);				// 0x5BDD80 ('Dir: ')  // NAME 3: the client's label
-	void Set_Same_Dir(UIMFDValueStruct &value);			// 0x5BDDF0 ('Same Dir: ')  // NAME 3: the client's label
-	void Set_SP_Cur(UIMFDValueStruct &value);			// 0x5BDED0 ('SP Cur: ')  // NAME 3: the client's label
-	void Set_SP_Percent(UIMFDValueStruct &value, bool as_float);	// 0x5BE120 ('SP %: ')  // NAME 3: the client's label; NAME 2 [as_float]: what it does
-	void Set_SP_Max(UIMFDValueStruct &value);			// 0x5BE330 ('SP Max: ')  // NAME 3: the client's label
-	void Set_Level(UIMFDValueStruct &value);			// 0x5BE3F0 ('Lev: ', empty)  // NAME 3: the client's label
-	void Set_Prof(UIMFDValueStruct &value);				// 0x5BE410 ('Prof: ', empty)  // NAME 3: the client's label
-	void Set_Race(UIMFDValueStruct &value);				// 0x5BE430 ('Race: ', empty)  // NAME 3: the client's label
-	void Set_Vel(UIMFDValueStruct &value);				// 0x5BE450 ('Vel: ')  // NAME 3: the client's label
-	void Set_Rel_Vel(UIMFDValueStruct &value);			// 0x5BE4D0 ('RelVel: ', empty)  // NAME 3: the client's label
+	void Set_Turn_To(UIMFDValueStruct &value);			// 0x5BDAB0 ('Turn To: ')  // NAME 2 builder: the client's label
+	void Set_Dist(UIMFDValueStruct &value);				// 0x5BDBE0 ('Dist: ')  // NAME 2 builder: the client's label
+	void Set_ETA(UIMFDValueStruct &value);				// 0x5BDC20 ('ETA: ')  // NAME 2 builder: the client's label
+	void Set_Dir(UIMFDValueStruct &value);				// 0x5BDD80 ('Dir: ')  // NAME 2 builder: the client's label
+	void Set_Same_Dir(UIMFDValueStruct &value);			// 0x5BDDF0 ('Same Dir: ')  // NAME 2 builder: the client's label
+	void Set_SP_Cur(UIMFDValueStruct &value);			// 0x5BDED0 ('SP Cur: ')  // NAME 2 builder: the client's label
+	void Set_SP_Percent(UIMFDValueStruct &value, bool as_float);	// 0x5BE120 ('SP %: ')  // NAME 2 builder: the client's label; NAME 2 [as_float]: what it does
+	void Set_SP_Max(UIMFDValueStruct &value);			// 0x5BE330 ('SP Max: ')  // NAME 2 builder: the client's label
+	void Set_Level(UIMFDValueStruct &value);			// 0x5BE3F0 ('Lev: ', empty)  // NAME 2 builder: the client's label
+	void Set_Prof(UIMFDValueStruct &value);				// 0x5BE410 ('Prof: ', empty)  // NAME 2 builder: the client's label
+	void Set_Race(UIMFDValueStruct &value);				// 0x5BE430 ('Race: ', empty)  // NAME 2 builder: the client's label
+	void Set_Vel(UIMFDValueStruct &value);				// 0x5BE450 ('Vel: ')  // NAME 2 builder: the client's label
+	void Set_Rel_Vel(UIMFDValueStruct &value);			// 0x5BE4D0 ('RelVel: ', empty)  // NAME 2 builder: the client's label
 
 	int Unknown9C;										// +0x9C (the constructor's last argument: 1 lets 0x5BC5E0's shifted key reach the starmap)
 	RenderObjClass *RObj;								// +0xA0  // NAME 5: the client's assert
 	LayerClass Layer;									// +0xA4
 	UIPowerClass *UnknownC8;					// +0xC8 (0x28 bytes: 0x5DBFC0 in 0x5BBF70; the destructor deletes it)
-	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 2: what it holds
+	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 3 agree qwen+sonnet: what it holds
 	bool UnknownDC;										// +0xDC (0x5BC940: the current item shown once again)
-	int Current;										// +0xE0 (the index into Items)  // NAME 2: what it holds
+	int CurrentItemIndex;										// +0xE0 (the index into Items)  // NAME 3 agree qwen+sonnet; was Current: what it holds
 	int UnknownE4;										// +0xE4
-	InfoLineStruct Lines[2];							// +0xE8, +0x130  // NAME 2: 'MFD_INFO_VALUE_%02d'
+	InfoLineStruct InfoLines[2];							// +0xE8, +0x130  // NAME 3 agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d'
 	GadgetClass *Gadgets[4];							// +0x178 (of 0x5BBF70's table 0xB8207C, 1..3; [1] with the mask 0x1055)  // NAME 2: what it holds
 };
 

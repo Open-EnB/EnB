@@ -32,13 +32,13 @@ public:
 	virtual void On_Enter(PxBox *box);					// 0x452AF0 (the first overlap adds it to the current PxProcessList)
 	virtual void On_Exit(PxBox *box);					// 0x452B40 (the last one removes it)
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x452BB0
-	virtual void Attach(PxList *list);					// 0x452D10
-	virtual void Detach(PxList *list);					// 0x452D30
+	virtual void Add_To_List(PxList *list);					// 0x452D10	// NAME 3 agree qwen+sonnet; was Attach
+	virtual void Remove_From_List(PxList *list);					// 0x452D30	// NAME 3 agree qwen+sonnet; was Detach
 	virtual void Update();								// 0x452D50 (the box to the extent around the position)
 	virtual void Add_Filter(int mask, int test);		// 0x452DE0
 
-	PxCallbackFunction Callback;						// +0x40  // NAME 2: what it holds
-	Vector3 Extent;										// +0x44  // NAME 2: the half size of the box
+	PxCallbackFunction Callback;						// +0x40  // NAME 3 agree qwen+sonnet: what it holds
+	Vector3 Extent;										// +0x44  // NAME 3 agree qwen+sonnet: the half size of the box
 };
 
 /*
@@ -61,7 +61,7 @@ public:
 	void Unknown_453300();								// 0x453300 (Set_Test_Mask(5, 5); no caller)
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x453320
 	virtual void Process();								// 0x4534A0
-	void Process_Volume();								// VOLUME's test (inlined into 0x4534A0: the client's this is the object, not the node)  // NAME 1: a helper for the form
+	void Process_Volume();								// VOLUME's test (inlined into 0x4534A0: the client's this is the object, not the node)  // NAME 3 agree qwen+sonnet: a helper for the form
 	void Set_Radius(float radius);						// 0x453660 (FAIL_IF l.216)  // NAME 2 [radius]: what it sets
 	void Set_Extent(const Vector3 &extent);				// 0x4536B0 (FAIL_IF l.223)  // NAME 2 [extent]: as above
 

@@ -20,7 +20,7 @@
 #include "ui_mfd.h"
 #include "ui_mfd_extended_context.h"
 #include "..\shared\auth_product.h"
-int Unknown_496E90(SphereClass *sphere, RenderObjClass *robj);	// 0x496E90 (ro_funcs.cpp: the bounding sphere grown by each particle emitter's)  // NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"
 
 #include "..\shared\robj2texture.h"
 
@@ -33,7 +33,7 @@ int Unknown_496E90(SphereClass *sphere, RenderObjClass *robj);	// 0x496E90 (ro_f
 
 
 
-static const char *UIMFDDirectionNames[] = {	// 0xB82554  // NAME 2: what it holds
+static const char *MFD_Font_Names[] = {	// 0xB82554  // NAME 3 agree qwen+sonnet; was UIMFDDirectionNames: what it holds
 	"MFD_X_DIRECTION", "MFD_X_VALUE", "MFD_Y_DIRECTION", "MFD_Y_VALUE", "MFD_Z_DIRECTION", "MFD_Z_VALUE", "MFD_HEADING", "MFD_PITCH"
 };
 
@@ -46,7 +46,7 @@ bool UIMFDItemClass::Unknown_14()
 // 0x5C2000
 UIMFDPIPItemClass::UIMFDPIPItemClass(MFDInterface *owner) :
 	UIMFDItemClass(owner),
-	Transform(true),
+	CameraTransform(true),
 	UnknownBool(false),
 	PIPVP(NULL),
 	Size(-1.0f, -1.0f),
@@ -181,7 +181,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	} else {
 		poly = (int)((float)(int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f)) * 0.1f);
 	}
-	((UIViewClass *)Owner->View)->Unknown_65B7A0(Scene, Camera, poly, level);
+	((UIViewClass *)Owner->View)->Add_PIP_Scene(Scene, Camera, poly, level);
 	Vector3 pos = PIPVP->Get_Position();
 	Vector2 p(pos.X - Size.X * 0.5f, pos.Y + Size.Y * 0.5f);
 	p.X = p.X + 320.0f;
@@ -192,7 +192,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	MainViewClass *view = *(MainViewClass * volatile *)&((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->MainView;	// provisional (workflow.md 3.1.2): pins pop ebx after test ecx, ecx as the client's 0x5C27C8
 	OrbitalManager *orbitals = view->Orbitals;
 	if (orbitals != NULL) {
-		Vector4 color = orbitals->Unknown_4F50D0(0);
+		Vector4 color = orbitals->Get_Light_Color(0);
 		Light->Set_Diffuse(Vector3(color.X, color.Y, color.Z));
 		Light->Set_Intensity(color.W);
 	}
@@ -207,7 +207,7 @@ void UIMFDPIPItemClass::Unknown_0C()
 			robj->Remove();
 		}
 	}
-	((UIViewClass *)Owner->View)->Unknown_65B7E0(Scene);
+	((UIViewClass *)Owner->View)->Remove_PIP_Scene(Scene);
 }
 
 // 0x5C2920
@@ -226,9 +226,9 @@ void UIMFDPIPItemClass::Unknown_10()
 	}
 	Matrix3D camera(true);
 	if (UnknownBool) {
-		camera = Transform;
+		camera = CameraTransform;
 	} else {
-		camera.Look_At(Transform.Get_Translation(), sphere.Center, 0.0f);
+		camera.Look_At(CameraTransform.Get_Translation(), sphere.Center, 0.0f);
 		Vector3 z = camera.Get_Z_Vector();
 		float d = sphere.Radius * 1.8;
 		camera.Set_Translation(sphere.Center + z * d);
@@ -248,22 +248,22 @@ void UIMFDPIPItemClass::Unknown_10()
 // 0x5C2CD0
 Unknown5C2CD0Class::Unknown5C2CD0Class(MFDInterface *owner) :
 	UIMFDPIPItemClass(owner),
-	Carrier(NULL)
+	Proxy(NULL)
 {
 	UnknownBool = false;
-	Carrier = new ProxyRenderObjClass(true);
+	Proxy = new ProxyRenderObjClass(true);
 }
 
 // 0x5C2DC0
 Unknown5C2CD0Class::~Unknown5C2CD0Class()
 {
-	Carrier->Release_Ref();
+	Proxy->Release_Ref();
 }
 
 // 0x5C2E40
 RenderObjClass *Unknown5C2CD0Class::Get_RObj()
 {
-	return((Carrier->Proxied != NULL) ? Carrier : NULL);
+	return((Proxy->Proxied != NULL) ? Proxy : NULL);
 }
 
 // 0x5C2E60
@@ -317,9 +317,9 @@ void Unknown5C2CD0Class::Unknown_04(ClientObjectClass *object)
 
 
 		G_ASSERT(targ_robj);
-		Carrier->Unknown_47FF70(targ_robj);
+		Proxy->Set_Proxied_Object(targ_robj);
 	} else {
-		Carrier->Unknown_47FF70(NULL);
+		Proxy->Set_Proxied_Object(NULL);
 	}
 }
 
@@ -336,17 +336,17 @@ void Unknown5C2CD0Class::Unknown_10()
 {
 	ClientObjectClass *object = Owner->Unknown_5BD520();
 	if (object != NULL) {
-		if (Carrier->Proxied != object->RenderObject) {
+		if (Proxy->Proxied != object->RenderObject) {
 			Unknown_0C();
 			Unknown_08();
 		}
-		Carrier->Set_Transform(object->Unknown_28(true));
+		Proxy->Set_Transform(object->Unknown_28(true));
 		ClientObjectClass *source = Owner->Unknown_5BD500();
 		if (source == NULL) {
 			source = object;
 		}
-		Transform = source->Unknown_28(true);
-	} else if (Carrier->Proxied != NULL) {
+		CameraTransform = source->Unknown_28(true);
+	} else if (Proxy->Proxied != NULL) {
 		Unknown_0C();
 		Unknown_08();
 	}
@@ -356,17 +356,17 @@ void Unknown5C2CD0Class::Unknown_10()
 // 0x5C3030
 Unknown5C3030Class::Unknown5C3030Class(MFDInterface *owner) :
 	UIMFDItemClass(owner),
-	Texture(NULL)
+	OriginalTexture(NULL)
 {
 }
 
 // 0x5C30B0
 Unknown5C3030Class::~Unknown5C3030Class()
 {
-	if (Texture != NULL) {
-		Texture->Release_Ref();
+	if (OriginalTexture != NULL) {
+		OriginalTexture->Release_Ref();
 	}
-	Texture = NULL;
+	OriginalTexture = NULL;
 }
 
 // 0x5C3130
@@ -387,7 +387,7 @@ void Unknown5C3030Class::Unknown_08()
 	Matrix3D tm(true);
 	tm.Rotate_Z(1.5707964f);
 	robj->Set_Transform(tm);
-	bool hidden = object->UnknownB0;
+	bool hidden = object->IsHidden;
 	object->Unknown_6FCB20(false);
 	RObj2Texture render(Vector2i(0x80, 0x80), Vector2i(0, 0), Vector2i(0, 0));
 	TextureClass *texture = render.Render_TextureMap(robj);
@@ -523,9 +523,9 @@ void Unknown5C3030Class::Unknown_08()
 	TextureClass *tex = minfo->Peek_Texture(0);
 
 	G_ASSERT(tex);
-	if (Texture == NULL) {
-		Texture = tex;
-		Texture->Add_Ref();
+	if (OriginalTexture == NULL) {
+		OriginalTexture = tex;
+		OriginalTexture->Add_Ref();
 	}
 	mesh->Replace_Texture(tex, texture);
 	minfo->Replace_Texture(0, texture);
@@ -549,12 +549,12 @@ void Unknown5C3030Class::Unknown_0C()
 	G_ASSERT(minfo);
 	TextureClass *tex = minfo->Peek_Texture(0);
 	G_ASSERT(tex);
-	if (Texture == NULL) {
-		Texture = tex;
-		Texture->Add_Ref();
+	if (OriginalTexture == NULL) {
+		OriginalTexture = tex;
+		OriginalTexture->Add_Ref();
 	}
-	mesh->Replace_Texture(tex, Texture);
-	minfo->Replace_Texture(0, Texture);
+	mesh->Replace_Texture(tex, OriginalTexture);
+	minfo->Replace_Texture(0, OriginalTexture);
 	minfo->Release_Ref();
 	mesh->Release_Ref();
 }
@@ -565,7 +565,7 @@ void Unknown5C3030Class::Unknown_10()
 	ClientObjectClass *object = Owner->Unknown_5BD520();
 	if (object != NULL) {
 		AuxDataName name("Inventory.Hull");
-		if (((DeltaContainer *)object->AuxData)->Get_Lookup()->Unknown_Test_70_Above_1(name)) {
+		if (((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed(name)) {
 			Unknown_0C();
 			Unknown_08();
 		}
@@ -573,13 +573,13 @@ void Unknown5C3030Class::Unknown_10()
 }
 
 // 0x5C3650
-Unknown5C3650Class::Unknown5C3650Class(MFDInterface *owner) :
+UIMFDExtendedContextItemClass::UIMFDExtendedContextItemClass(MFDInterface *owner) :
 	UIMFDItemClass(owner)
 {
 }
 
 // 0x5C36D0
-Unknown5C3650Class::~Unknown5C3650Class()
+UIMFDExtendedContextItemClass::~UIMFDExtendedContextItemClass()
 {
 	if (Context != NULL) {
 		Context = NULL;
@@ -587,7 +587,7 @@ Unknown5C3650Class::~Unknown5C3650Class()
 }
 
 // 0x5C3790
-void Unknown5C3650Class::Unknown_04(ClientObjectClass *object)
+void UIMFDExtendedContextItemClass::Unknown_04(ClientObjectClass *object)
 {
 	ClientObjectClass *self = Owner->Unknown_5BD500();
 	if (self == NULL) {
@@ -598,7 +598,7 @@ void Unknown5C3650Class::Unknown_04(ClientObjectClass *object)
 }
 
 // 0x5C38A0
-void Unknown5C3650Class::Unknown_08()
+void UIMFDExtendedContextItemClass::Unknown_08()
 {
 	if (Context != NULL) {
 		Context->Unknown_08();
@@ -606,7 +606,7 @@ void Unknown5C3650Class::Unknown_08()
 }
 
 // 0x5C38C0
-void Unknown5C3650Class::Unknown_0C()
+void UIMFDExtendedContextItemClass::Unknown_0C()
 {
 	if (Context != NULL) {
 		Context->Unknown_0C();
@@ -614,7 +614,7 @@ void Unknown5C3650Class::Unknown_0C()
 }
 
 // 0x5C38E0
-void Unknown5C3650Class::Unknown_10()
+void UIMFDExtendedContextItemClass::Unknown_10()
 {
 	if (Context != NULL) {
 		Context->Unknown_10();
@@ -622,13 +622,13 @@ void Unknown5C3650Class::Unknown_10()
 }
 
 // 0x5C3900
-bool Unknown5C3650Class::Unknown_14()
+bool UIMFDExtendedContextItemClass::Unknown_14()
 {
 	return(Context != NULL);
 }
 
 // 0x5C3920
-Unknown5C3920Class::Unknown5C3920Class(MFDInterface *owner) :
+UIMFDPositionItemClass::UIMFDPositionItemClass(MFDInterface *owner) :
 	UIMFDItemClass(owner),
 	Pitch(-1),
 	Heading(-1),
@@ -639,24 +639,24 @@ Unknown5C3920Class::Unknown5C3920Class(MFDInterface *owner) :
 	Axis(-1),
 	Position(0.0f, 0.0f, 0.0f)
 {
-	FontSys *fontbase = Owner->Lines[0].Font;
+	FontSys *fontbase = Owner->InfoLines[0].Font;
 	for (int i = 0; i < 8; i++) {
-		FontSys *font = new FontSys(UIMFDDirectionNames[i], 0, 0);
-		Lines[i] = font;
+		FontSys *font = new FontSys(MFD_Font_Names[i], 0, 0);
+		Fonts[i] = font;
 		font->Set_Sort_Level(fontbase->Get_Sort_Level());
 	}
 }
 
 // 0x5C3AB0
-Unknown5C3920Class::~Unknown5C3920Class()
+UIMFDPositionItemClass::~UIMFDPositionItemClass()
 {
 	for (int i = 0; i < 8; i++) {
-		Lines[i]->Release_Ref();
+		Fonts[i]->Release_Ref();
 	}
 }
 
 // 0x5C3B40
-bool Unknown5C3920Class::Unknown_14()
+bool UIMFDPositionItemClass::Unknown_14()
 {
 	if (Owner->Unknown_5BD520() == NULL && Owner->Unknown_5BD500() == NULL) {
 		return(false);
@@ -665,29 +665,29 @@ bool Unknown5C3920Class::Unknown_14()
 }
 
 // 0x5C3B80
-void Unknown5C3920Class::Unknown_08()
+void UIMFDPositionItemClass::Unknown_08()
 {
-	Vector3 position = Owner->Lines[0].Font->Get_Position();
+	Vector3 position = Owner->InfoLines[0].Font->Get_Position();
 	for (int i = 0; i < 8; i++) {
-		if (Lines[i]->Peek_Scene() == NULL) {
-			Lines[i]->Add(Owner->Layer.Scene);
+		if (Fonts[i]->Peek_Scene() == NULL) {
+			Fonts[i]->Add(Owner->Layer.Scene);
 		}
-		Lines[i]->Set_Position(position);
+		Fonts[i]->Set_Position(position);
 	}
 }
 
 // 0x5C3C00
-void Unknown5C3920Class::Unknown_0C()
+void UIMFDPositionItemClass::Unknown_0C()
 {
 	for (int i = 0; i < 8; i++) {
-		if (Lines[i]->Peek_Scene() != NULL) {
-			Lines[i]->Remove();
+		if (Fonts[i]->Peek_Scene() != NULL) {
+			Fonts[i]->Remove();
 		}
 	}
 }
 
 // 0x5C3C40
-void Unknown5C3920Class::Unknown_10()
+void UIMFDPositionItemClass::Unknown_10()
 {
 	ClientObjectClass *object = Owner->Unknown_5BD520();
 	if (object == NULL) {
@@ -698,13 +698,13 @@ void Unknown5C3920Class::Unknown_10()
 	}
 	Vector3 position = object->Unknown_24();
 	if (Position.X != position.X) {
-		Lines[1]->Unknown_6CE420(0, "%d", (int)position.X);
+		Fonts[1]->Set_Text(0, "%d", (int)position.X);
 	}
 	if (Position.Y != position.Y) {
-		Lines[3]->Unknown_6CE420(0, "%d", (int)position.Y);
+		Fonts[3]->Set_Text(0, "%d", (int)position.Y);
 	}
 	if (Position.Z != position.Z) {
-		Lines[5]->Unknown_6CE420(0, "%d", (int)position.Z);
+		Fonts[5]->Set_Text(0, "%d", (int)position.Z);
 	}
 	Position = position;
 	Matrix3D tm = object->Unknown_28(true);
@@ -712,7 +712,7 @@ void Unknown5C3920Class::Unknown_10()
 	Vector3 y(tm[0][2], tm[1][2], tm[2][2]);
 	int heading = (int)(atan2(x.X, x.Y) * 57.29577791868204 + 360.0) % 360;
 	if (Heading != heading) {
-		Lines[6]->Unknown_6CE420(0, "Heading:%d", heading);
+		Fonts[6]->Set_Text(0, "Heading:%d", heading);
 		Heading = heading;
 	}
 	int pitch = (int)(180.0 - y.Z * 180.0) % 360;
@@ -720,7 +720,7 @@ void Unknown5C3920Class::Unknown_10()
 		pitch = -pitch;
 	}
 	if (Pitch != pitch) {
-		Lines[7]->Unknown_6CE420(0, "Pitch:%d", pitch);
+		Fonts[7]->Set_Text(0, "Pitch:%d", pitch);
 		Pitch = pitch;
 	}
 	bool changed = false;
@@ -780,8 +780,8 @@ void Unknown5C3920Class::Unknown_10()
 	} else if (!changed) {
 		return;
 	}
-	Lines[0]->Unknown_6CE420(0, "%cX:%c", (char)((axis == 'x') ? '>' : ' '), DirectionX);
-	Lines[2]->Unknown_6CE420(0, "%cY:%c", (char)((axis == 'y') ? '>' : ' '), DirectionY);
-	Lines[4]->Unknown_6CE420(0, "%cZ:%c", (char)((axis == 'z') ? '>' : ' '), DirectionZ);
+	Fonts[0]->Set_Text(0, "%cX:%c", (char)((axis == 'x') ? '>' : ' '), DirectionX);
+	Fonts[2]->Set_Text(0, "%cY:%c", (char)((axis == 'y') ? '>' : ' '), DirectionY);
+	Fonts[4]->Set_Text(0, "%cZ:%c", (char)((axis == 'z') ? '>' : ' '), DirectionZ);
 	DirectionZ = z_direction;
 }

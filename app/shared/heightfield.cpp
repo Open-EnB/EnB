@@ -199,7 +199,7 @@ void HeightMapClass::Get_Vertex(unsigned int i, unsigned int j, Vector3 *out)
 }
 
 // NOT EXACT: order-only (0x463F00, 12 masked rows: the client loads the last height after h00's store and pops edi first; case 2 stores Y first; attempts.csv)
-void HeightMapClass::Get_Downhill(Vector3 *direction, const Vector2 &pos)
+void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &pos)
 {
 	float fx = pos.X / XSpacing + HalfSize;
 	float fy = pos.Y / YSpacing + HalfSize;
@@ -681,7 +681,7 @@ void HeightMapClass::Sample(Vector3 *out, float u, float v) const
 **	heightfield.cpp is a proposal), and VIDTEST's 2002 copy 0x4023D0-0x404B30, in the client's order:
 **	the constructor 0x4634A0, Load 0x4634F0, the destructor 0x463790, the PGM reader 0x4637C0, Sample
 **	0x463BF0, Get_Height 0x463C80 / 0x463CD0, Set_Height 0x463D20 / 0x463D90, World_To_Grid 0x463E00,
-**	Get_Vertex 0x463E70, Get_Downhill 0x463F00, Get_Normal 0x464290, Get_Height(position) 0x464600,
+**	Get_Vertex 0x463E70, Get_Downhill_Direction 0x463F00, Get_Normal 0x464290, Get_Height(position) 0x464600,
 **	Cast_AABox 0x465030 (exact), Cast_OBBox 0x4654E0 and Cast_Ray 0x4647C0 (NOT EXACT: frame): two triangles
 **	per cell over the sweep's bounds (LandClass's Cast_* forward to them through 0x46C680-0x46C6E0). Get_Triangles 0x465D30 (for
 **	the land's render) with vector<Vector3>::insert 0x4663E0. Cast_Ray clips the ray to the grid unless it wraps, then

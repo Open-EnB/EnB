@@ -142,7 +142,7 @@ PacketClass *IncapacitanceDetailsPacket::Encode()
 
 int IncapacitanceDetailsPacket::Get_Data_Size()
 {
-	return(PacketClass::Get_Size(Unknown0C.c_str()) + ((Unknown_PacketDataClass &)Desc).Get_Size() + PacketClass::Get_Size(Unknown128.c_str()) + PacketClass::Get_Size(Unknown138.c_str()) + PacketClass::Get_Size(Unknown148.c_str()) + PacketClass::Get_Size(Unknown158.c_str()) + PacketClass::Get_Size(Unknown168.c_str()) + PacketClass::Get_Size(Unknown178.c_str()) + PacketClass::Get_Size(Unknown188.c_str()));
+	return(PacketClass::Get_Size(Unknown0C.c_str()) + ((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + PacketClass::Get_Size(Unknown128.c_str()) + PacketClass::Get_Size(Unknown138.c_str()) + PacketClass::Get_Size(Unknown148.c_str()) + PacketClass::Get_Size(Unknown158.c_str()) + PacketClass::Get_Size(Unknown168.c_str()) + PacketClass::Get_Size(Unknown178.c_str()) + PacketClass::Get_Size(Unknown188.c_str()));
 }
 
 int IncapacitanceDetailsPacket::Print(char *buffer, int len)

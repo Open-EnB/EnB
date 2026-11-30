@@ -11,11 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "kernel.h"
-// KernelClass::Run_One_Cycle and Process_Input are protected (retail's MAE / IAE names): a derived class reaches them for the test
-struct KernelHarness : public KernelClass {
-	static bool Cycle(KernelClass *k) { return (k->*(&KernelHarness::Run_One_Cycle))(); }
-	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }
-};
+#include "kernel_harness.h"	// KernelHarness: Run_One_Cycle and Process_Input are protected
 #include "assetmgr.h"
 #undef Yield	// winbase.h's (through assetmgr.h); TestTask has a member of that name
 
@@ -26,7 +22,7 @@ static int Asserts = 0;
 
 // ------------------------------------------------------------------------- what kernel.cpp calls
 
-unsigned int Unknown_Get_Ticks() { return Clock; }
+unsigned int Get_Milliseconds() { return Clock; }	// the scripted clock: overrides app.lib(unknown_root.obj)'s 0x4A3B40 (link: /FORCE:MULTIPLE, tools/harness/kerneltest.py)
 int Unknown_9179D0() { return 0; }
 KernelEventClass Pending;
 bool Has_Pending = false;
@@ -43,6 +39,8 @@ void Unknown_42E8A0(KernelEventClass *)
 	Has_Pending = false;
 	fprintf(Out, "event passed on\n");
 }
+// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
+// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
 class ENBAssetManager
 {
 public:
@@ -50,19 +48,13 @@ public:
 	bool Unknown4074;
 };
 static ENBAssetManager BDADC0;
-ENBAssetManager *AssetManager = &BDADC0;
+extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
+static struct Kerneltest_Asset_Manager { Kerneltest_Asset_Manager() { AssetManager = &BDADC0; } } Kerneltest_Asset_Manager_Set;
 // WW3DAssetManager::TheInstance (0xBFAEE0): Shutdown calls its slot +0x10, Release_Unused_Assets. This
 // object stands in for it, so ww3d2.lib(assetmgr.obj), and through it ww3d.obj (taskstest.cpp's
 // WW3D::Begin_Render / End_Render), stays out of the link
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() { fprintf(Out, "BFAEE0 slot 0x10\n"); }
-};
+#define UNKNOWN_BFAEE0_PRINT_SLOT_10	// its slot +0x10 prints to Out
+#include "unknown_bfaee0.h"
 static UnknownBFAEE0Class BFAEE0;
 WW3DAssetManager *WW3DAssetManager::TheInstance = (WW3DAssetManager *)&BFAEE0;
 void G_Assert_Report(const char *expr, const char *, int line)
@@ -88,7 +80,7 @@ public:
 	virtual void Run()
 	{
 		Runs++;
-		fprintf(Out, "%s run %d at %u%s\n", Name, Runs, Clock, Is_Focused() ? " (focused)" : "");
+		fprintf(Out, "%s run %d at %u%s\n", Name, Runs, Clock, Has_Focus() ? " (focused)" : "");
 		if (Runs == Remove_At) {
 			Kernel->Remove_Task(this);
 		}
@@ -96,11 +88,11 @@ public:
 			Kernel->Remove_Task(Remove_Other);
 		}
 	}
-	virtual int Get_Interval() { return Interval; }
+	virtual int Get_Run_Interval() { return Interval; }
 	virtual void Pre_Run() { fprintf(Out, "%s pre-run\n", Name); }
 	virtual void Render() { fprintf(Out, "%s render\n", Name); }
 	virtual bool Shutdown() { fprintf(Out, "%s shutdown\n", Name); return true; }
-	virtual bool Delete_On_Remove() { return Owned; }
+	virtual bool Should_Delete() { return Owned; }
 
 	const char *Name;
 	int Interval;

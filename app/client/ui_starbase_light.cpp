@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"
@@ -37,51 +37,51 @@
 #include "ui_attrb_skills.h"
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40();
-	virtual void Unknown_44(int arg);					// +0x44 (the starbase interface's destructor passes its +0x190's +0x90)  // NAME 1 [arg]: neutral
-	char Unknown04[0x112C - 0x04];
-	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 3: client.h's
-	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
-};
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ui_avatar_cust.cpp's
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_avatar_cust.cpp's
-bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "..\shared\ro_funcs.h"	// 0x496AE0, 0x496C00, 0x497300
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
+
+
+
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
-// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Environment_Ambient 0x762940) from the room's lights.
+// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
 
 #include "unknown_761c80.h"
 
 
 
-// The starbase avatar (unknown_78a910.cpp's Unknown78A910AvatarClass)
-class Unknown78A910AvatarClass : public AvatarClass	// NAME 1: neutral (D10)
-{
-public:
-	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
+#include "unknown_78a910.h"	// StarbaseAvatarClass (0x78A910): the starbase avatar
 
-	Unknown78A910AvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
-	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
-	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
-	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
-	char Unknown384[0x3B9 - 0x384];					// +0x384
-	bool Unknown3B9;									// +0x3B9 (0x642740: the INI's 'Sequential')
-	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
-};
+
+
+
+
+
+
+
+
+
+
+
+
 #include "sbase_info.h"
 // The four rooms (the constructor's index): the key 0x698730 looks up (0xB8A870), the room's model part (0xB8A880),
 // and the race letters by the starbase's column +0x18 (0xB8A950)
@@ -92,7 +92,7 @@ public:
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-extern RandomClass Unknown_BDBB84; extern Random4Class Unknown_BDB1C0;	// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, as camctrl_dock.cpp's
+#include "..\main\unknown_4441e0.h"	// TheRandom (0xBDBB84), The_Camera_Random (0xBDB1C0)
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)
@@ -108,14 +108,14 @@ extern RandomClass Unknown_BDBB84; extern Random4Class Unknown_BDB1C0;	// NAME 1
 // What 0x634140 news for the starbase interface's +0x1F8 (0xA4 bytes, constructor 0x644F80 with the space client, table
 // 0xAF84CC, its other sides 0xAF84C0 / 0xAF84B4): the symbol chat menu ('fc_symbolchat.ini'; SYMBOL_CHAT_WINDOW with one
 // SYMBOL_CHAT_SECTION, an option a row: Cancel, Chat, Trade, Group Invite); interim placement in this file, D137
-struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the menu (0x0C bytes: 0x645510 news it)
-{
-	UIStarbaseSymbolChatOptionStruct();								// 0x644E50 (uncalled out of line: 0x645510 inlines it)
-	~UIStarbaseSymbolChatOptionStruct();				// 0x644E70
-	RefCountPtr<DynamicWindowClass> Window;				// +0x00 (SYMBOL_CHAT_OPTION)
-	RefCountPtr<Unknown51C800Class> Text;				// +0x04 (the option's name)
-	GadgetClass *Gadget;								// +0x08 (a DynamicWindowGadgetClass over Window; its id the option)
-};
+#include "unknown_644e50.h"	// UIStarbaseSymbolChatOptionStruct: a row of the menu (0x0C bytes: 0x645510 news it)
+
+
+
+
+
+
+
 // (UIStarbaseUnknown1F8Class: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
 
 
@@ -138,29 +138,29 @@ struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the m
 
 
 // The starbase lights panel (0x646170-0x648238): moved after the file's other functions, as the client's order (SU1)
-// The colour pad's gadget (0x80 bytes, constructor 0x671300), as ui_avatar_cust.cpp's UIAvatarCustGadget671300Class
-class Unknown_671300Class : public GadgetClass	// NAME 1: neutral (D10)
-{
-public:
-	Unknown_671300Class(RenderObjClass *area, int a, int b, int c, int d);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 1 [area, a, b, c, d]: neutral
-	virtual bool Is_Over(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
-	void Unknown_671630();								// 0x671630 (the buttons' flags off)
-	char Unknown30[0x64 - 0x30];						// +0x30
-	bool Unknown64;										// +0x64 (the left button held)
-	bool Unknown65;										// +0x65 (the right button held)
-	char Unknown66[0x80 - 0x66];						// +0x66
-};
+#include "unknown_671300.h"	// the colour pad's gadget (0x80 bytes, constructor 0x671300 / 0x671410)
 
-// The pad and its pull (the panel's +0xD8), as ui_avatar_cust.cpp's UIAvatarCustGadgetHolderStruct
-struct UIAvatrPullClass	// NAME 1: neutral (D10)
-{
-	UIAvatrPullClass();				// 0x585920 (0x10 bytes)
-	void Unknown_5859A0();								// 0x5859A0 (once the gadget is in)
-	GadgetClass *Unknown00;								// +0x00 (the pad: slots +0x08 / +0x64)
-	RenderObjClass *Unknown04;							// +0x04 (the pull, a bone of the panel's model)
-	bool Unknown08;										// +0x08 (dragged: 0x647B30)
-	char Unknown09[0x10 - 0x09];						// +0x09
-};
+
+
+
+
+
+
+
+
+
+
+
+#include "unknown_585920.h"	// UIAvatrPullClass (0x585920): the pad and its pull, the panel's +0xD8
+
+
+
+
+
+
+
+
+
 
 // The starbase lights panel (0x444 bytes; constructor 0x646170 over ui_chat_panel_base.cpp's 0x56D280, table
 // 0xAF8610; no caller of the constructor in the client: a debug panel). Its texts are 'near_light02a',
@@ -169,61 +169,61 @@ struct UIAvatrPullClass	// NAME 1: neutral (D10)
 class StarbaseLightInterface : public ChatPanelUIBase  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 1 [client]: the base's
+	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 3 agree qwen+sonnet [client]: the base's
 	virtual ~StarbaseLightInterface();					// 0x646290 (deleting 0x646260)
 	virtual void Unknown_54();							// +0x54 0x646360
-	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x6467B0
+	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x6467B0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
-	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
-	void Unknown_646A00();								// 0x646A00 (the lights read)
+	void Read_Lights();								// 0x646A00 (the lights read)	// NAME 3 agree qwen+sonnet; was Unknown_646A00
 	void Unknown_646E00();								// 0x646E00 (key 2)
 	void Unknown_648190();								// 0x648190 (no caller: the pad points from the lights manager)
 	void Unknown_648270();								// 0x648270 (no caller: the pad points into the lights manager)
-	void Unknown_646F70(bool force);					// 0x646F70 (the sliders into the current light; its texts)  // NAME 1 [force]: neutral
-	void Unknown_6474C0(int index);						// 0x6474C0 (a light chosen; mode 1: the ambient light)  // NAME 1 [index]: neutral
+	void Unknown_646F70(bool force);					// 0x646F70 (the sliders into the current light; its texts)  // NAME 3 agree qwen+sonnet [force]: neutral
+	void Unknown_6474C0(int index);						// 0x6474C0 (a light chosen; mode 1: the ambient light)  // NAME 3 agree qwen+sonnet [index]: neutral
 	void Unknown_647B30();								// 0x647B30 (the colour pad dragged)
-	void Unknown_647F30(Vector3 point);					// 0x647F30 (the pull placed at a pad point, the colour read)  // NAME 1 [point]: neutral
+	void Unknown_647F30(Vector3 point);					// 0x647F30 (the pull placed at a pad point, the colour read)  // NAME 3 agree qwen+sonnet [point]: neutral
 
 
 
 
-	GadgetClass *UnknownA0[6];							// +0xA0 (the buttons exit, save, light00-03: 0x646360; the constructor clears them with one memset)
-	GadgetSlider *Slider[4];							// +0xB8 (near, far, intensity, fill: 0x646F70's texts)  // NAME 1: neutral
-	float SliderValue[4];								// +0xC8 (the values last seen: 0x646F70 compares them)  // NAME 1: neutral
-	UIAvatrPullClass *UnknownD8;		// +0xD8
-	StarbaseInterface *Starbase;							// +0xDC (0x640E90 / 0x640EC0 / 0x640EF0 / 0x640F30, ui_starbase.cpp's)  // NAME 1: neutral
+	GadgetClass *Buttons[6];							// +0xA0 (the buttons exit, save, light00-03: 0x646360; the constructor clears them with one memset)	// NAME 3 agree qwen+sonnet; was UnknownA0
+	GadgetSlider *Slider[4];							// +0xB8 (near, far, intensity, fill: 0x646F70's texts)  // NAME 3 agree qwen+sonnet: neutral
+	float SliderValue[4];								// +0xC8 (the values last seen: 0x646F70 compares them)  // NAME 3 agree qwen+sonnet: neutral
+	UIAvatrPullClass *ColorPad;		// +0xD8	// NAME 3 agree qwen+sonnet; was UnknownD8
+	StarbaseInterface *Starbase;							// +0xDC (0x640E90 / 0x640EC0 / 0x640EF0 / 0x640F30, ui_starbase.cpp's)  // NAME 3 agree qwen+sonnet: neutral
 	int UnknownE0;										// +0xE0 (0: a light; else the ambient light)
 	int UnknownE4;										// +0xE4
 	int UnknownE8;										// +0xE8
-	int UnknownEC;										// +0xEC (1 from the constructor)
-	int Current;										// +0xF0 (the light chosen; -1 from the constructor: 'Light %02d')  // NAME 1: neutral
-	int UnknownF4;										// +0xF4
-	float Intensity[20];								// +0xF8 ('Int %0.2f'; LightClass::Set_Intensity)  // NAME 1: the LightClass setter's
-	float Fill;											// +0x148 (0.5 from the constructor; 'Fill %0.2f')  // NAME 1: its text's
-	Vector3 Color[20];									// +0x14C (from the pad: Set_Diffuse)  // NAME 1: neutral
-	Vector3 Position[20];								// +0x23C (the pad points)  // NAME 1: neutral
+	int RoomIndex;										// +0xEC (1 from the constructor)	// NAME 3 agree qwen+sonnet; was UnknownEC
+	int Current;										// +0xF0 (the light chosen; -1 from the constructor: 'Light %02d')  // NAME 3 agree qwen+sonnet: neutral
+	int LightCount;										// +0xF4	// NAME 3 agree qwen+sonnet; was UnknownF4
+	float Intensity[20];								// +0xF8 ('Int %0.2f'; LightClass::Set_Intensity)  // NAME 3 agree qwen+sonnet: the LightClass setter's
+	float Fill;											// +0x148 (0.5 from the constructor; 'Fill %0.2f')  // NAME 3 agree qwen+sonnet: its text's
+	Vector3 Color[20];									// +0x14C (from the pad: Set_Diffuse)  // NAME 3 agree qwen+sonnet: neutral
+	Vector3 Position[20];								// +0x23C (the pad points)  // NAME 3 agree qwen+sonnet: neutral
 	Vector3 Atten[20];									// +0x32C (X near, Y far: Set_Far_Attenuation_Range)  // NAME 1: neutral
-	Vector3 AmbientColor;								// +0x41C (to 0x640E90)  // NAME 1: neutral
-	Vector3 AmbientPosition;							// +0x428  // NAME 1: neutral
-	std::vector<LightClass *> Lights;					// +0x434 (the allocator byte from the constructor's argument slot)  // NAME 1: neutral
+	Vector3 AmbientColor;								// +0x41C (to 0x640E90)  // NAME 3 agree qwen+sonnet: neutral
+	Vector3 AmbientPosition;							// +0x428  // NAME 3 agree qwen+sonnet: neutral
+	std::vector<LightClass *> Lights;					// +0x434 (the allocator byte from the constructor's argument slot)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // 0x646170
 StarbaseLightInterface::StarbaseLightInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
-	UnknownD8(NULL),
+	ColorPad(NULL),
 	Starbase(NULL),
 	UnknownE0(0),
 	UnknownE4(0),
 	UnknownE8(0),
-	UnknownEC(1),
+	RoomIndex(1),
 	Current(-1),
-	UnknownF4(0),
+	LightCount(0),
 	Fill(0.5f)
 {
-	memset(UnknownA0, 0, sizeof(UnknownA0));
+	memset(Buttons, 0, sizeof(Buttons));
 	memset(Slider, 0, sizeof(Slider));
 	memset(SliderValue, 0, sizeof(SliderValue));
 }
@@ -232,7 +232,7 @@ StarbaseLightInterface::StarbaseLightInterface(SpaceClientClass *client) :
 StarbaseLightInterface::~StarbaseLightInterface()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -255,36 +255,36 @@ static const char *Unknown_B8B880[6] = { NULL, "save_light02a", "previous_light0
 // 0x646360
 void StarbaseLightInterface::Unknown_54()
 {
-	if (Unknown_98("light02a", "fa_light02a.ini")) {
+	if (Load_Interface_Mesh("light02a", "fa_light02a.ini")) {
 		Unknown_646940();
 		int i;
 		for (i = 0; i < 6; i++) {
-			UnknownA0[i] = Add_Button(i + 1, Unknown_B8B864[i], Unknown_B8B880[i]);
+			Buttons[i] = Add_Button(i + 1, Unknown_B8B864[i], Unknown_B8B880[i]);
 		}
 		for (i = 0; i < 4; i++) {
 			Slider[i] = Add_Slider(i + 8, 0);
-			Slider[i]->Unknown_66E460(InterfaceMesh, true, i);
+			Slider[i]->Attach(InterfaceMesh, true, i);
 			if (i == 2) {
-				Slider[2]->Unknown_66FA90(3.0f, 0.01f, true);
+				Slider[2]->Set_Range(3.0f, 0.01f, true);
 				Slider[2]->Set_Value(0.5f, false);
 			} else if (i == 3) {
-				Slider[3]->Unknown_66FA90(3.0f, 0.01f, true);
+				Slider[3]->Set_Range(3.0f, 0.01f, true);
 				Slider[3]->Set_Value(0.75f, false);
 			} else {
-				Slider[i]->Unknown_66FA90(1000.0f, 0.1f, true);
+				Slider[i]->Set_Range(1000.0f, 0.1f, true);
 				Slider[i]->Set_Value(500.0f, false);
 			}
 		}
-		UnknownD8 = new UIAvatrPullClass;
+		ColorPad = new UIAvatrPullClass;
 		RefCountPtr<RenderObjClass> palette = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 		Unknown_496AE0(palette.Peek(), false);
-		UnknownD8->Unknown00 = new Unknown_671300Class(palette.Peek(), 0, 0, 0, 0);
-		UnknownD8->Unknown00->Unknown2C_0A = true;
-		UnknownD8->Unknown04 = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
-		Unknown_496AE0(UnknownD8->Unknown04, true);
-		UnknownD8->Unknown_5859A0();
-		UnknownD8->Unknown00->Unknown_65FFA0(-1);
-		Unknown64.Unknown_6870E0(UnknownD8->Unknown00, 0xD, View, true, false);
+		ColorPad->Gadget = new Unknown_671300Class(palette.Peek(), 0, 0, 0, 0);
+		ColorPad->Gadget->Unknown2C_0A = true;
+		ColorPad->Pull = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
+		Unknown_496AE0(ColorPad->Pull, true);
+		ColorPad->Unknown_5859A0();
+		ColorPad->Gadget->Set_Sort_Order(-1);
+		Unknown64.Unknown_6870E0(ColorPad->Gadget, 0xD, View, true, false);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown4C.Add(KernelEventClass(0x1B), (void *)1);
 	}
@@ -296,18 +296,18 @@ void StarbaseLightInterface::Activate()
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
-		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown135C)->Get_Starbase().Peek();
-		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &UnknownEC);
-		Unknown_646A00();
+		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((ClientClass *)Client)->As_Space_Client()->StarbaseView)->Get_Starbase().Peek();
+		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &RoomIndex);
+		Read_Lights();
 		Unknown_6474C0(0);
 	}
 }
 
 // 0x6467B0
-void StarbaseLightInterface::Unknown_5C()
+void StarbaseLightInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -322,24 +322,24 @@ void StarbaseLightInterface::Unknown_60()
 // 0x646810
 bool StarbaseLightInterface::Process_Input(int key)
 {
-	((LineDisplayClientClass *)Client)->As_Space_Client();
+	((ClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			Unknown_646E00();
 			return(true);
 		case 4:
-			Unknown_6474C0((Current + 1) % UnknownF4);
+			Unknown_6474C0((Current + 1) % LightCount);
 			return(true);
 		case 3:
 			{
-				int index = Current - 1;
+				int index = Current - 1;	// NAME 3 agree qwen+sonnet
 				if (index < 0) {
-					index = UnknownF4 - 1;
+					index = LightCount - 1;
 				}
 				Unknown_6474C0(index);
 			}
@@ -377,26 +377,26 @@ void StarbaseLightInterface::Unknown_646940()
 }
 
 // 0x646A00
-void StarbaseLightInterface::Unknown_646A00()
+void StarbaseLightInterface::Read_Lights()
 {
-	Unknown_BE82D0->Unknown_764530();
+	TheStarbaseLightsManager->Unknown_764530();
 	Lights.size();		// dead read: spends the inline budget so the temporary's _Destroy is called out of line (0x644410) as the client's
 	Lights = Starbase->Unknown_640DF0();
-	UnknownF4 = Lights.size();
+	LightCount = Lights.size();
 	int i;
-	for (i = 0; i < UnknownF4; i++) {
+	for (i = 0; i < LightCount; i++) {
 		LightClass *light = Lights[i];
 		light->Get_Ambient(&AmbientColor);
 		light->Get_Diffuse(&Color[i]);
 		Intensity[i] = light->Get_Intensity();
 		light->Get_Far_Attenuation_Range(Atten[i].X, Atten[i].Y);
 	}
-	Fill = Unknown_BE82D0->Unknown_764EA0(UnknownE4, UnknownE8, UnknownEC);
-	AmbientColor = Unknown_BE82D0->Unknown_764CF0(UnknownE4, UnknownE8, UnknownEC);
-	for (i = 0; i < UnknownF4; i++) {
-		Position[i] = Unknown_BE82D0->Unknown_764AB0(UnknownE4, UnknownE8, UnknownEC, i);
+	Fill = TheStarbaseLightsManager->Unknown_764EA0(UnknownE4, UnknownE8, RoomIndex);
+	AmbientColor = TheStarbaseLightsManager->Get_Ambient_Color(UnknownE4, UnknownE8, RoomIndex);
+	for (i = 0; i < LightCount; i++) {
+		Position[i] = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
 	}
-	AmbientPosition = Unknown_BE82D0->Unknown_764AB0(UnknownE4, UnknownE8, UnknownEC, 1000);
+	AmbientPosition = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
 }
 
 // 0x646E00
@@ -404,15 +404,15 @@ void StarbaseLightInterface::Unknown_646E00()
 {
 	int i = 0;
 	for (std::vector<LightClass *>::iterator it = Lights.begin(); it != Lights.end(); it++, i++) {
-		Unknown_BE82D0->Unknown_764880(UnknownE4, UnknownE8, UnknownEC, i, *it);
+		TheStarbaseLightsManager->Unknown_764880(UnknownE4, UnknownE8, RoomIndex, i, *it);
 	}
-	Unknown_BE82D0->Unknown_764F60(UnknownE4, UnknownE8, UnknownEC, Fill);
-	Unknown_BE82D0->Unknown_764E20(UnknownE4, UnknownE8, UnknownEC, AmbientColor);
-	for (i = 0; i < UnknownF4; i++) {
-		Unknown_BE82D0->Unknown_764C30(UnknownE4, UnknownE8, UnknownEC, i, Position[i]);
+	TheStarbaseLightsManager->Unknown_764F60(UnknownE4, UnknownE8, RoomIndex, Fill);
+	TheStarbaseLightsManager->Set_Ambient_Color(UnknownE4, UnknownE8, RoomIndex, AmbientColor);
+	for (i = 0; i < LightCount; i++) {
+		TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
 	}
-	Unknown_BE82D0->Unknown_764C30(UnknownE4, UnknownE8, UnknownEC, 1000, AmbientPosition);
-	Unknown_BE82D0->Unknown_764550();
+	TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
+	TheStarbaseLightsManager->Save_Lights();
 }
 
 // 0x646F70
@@ -448,16 +448,16 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 			}
 		}
 		char buffer[64];
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("near_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("near_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Near %d", (int)Slider[0]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("far_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("far_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Far %d", (int)Slider[1]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Int_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Int_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Int %0.2f", Slider[2]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Fill_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Fill_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Fill %0.2f", Slider[3]->Get_Value());
 		text->Change_Text(buffer, 0);
 	}
@@ -484,7 +484,7 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 			SliderValue[i] = Slider[i]->Get_Value();
 		}
 		Unknown_647F30(Position[Current]);
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("GO_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("GO_light02a", InterfaceMesh);
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Light %02d", Current);
 		text->Change_Text(buffer, 0);
@@ -497,17 +497,17 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[1]->Enable(false);
 		Slider[2]->Enable(false);
 		Unknown_647F30(AmbientPosition);
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("GO_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("GO_light02a", InterfaceMesh);
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Ambient Light", Current);
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("near_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("near_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("far_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("far_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Int_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Int_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Fill_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Fill_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
 	}
 }
@@ -515,12 +515,12 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 // 0x647B30
 void StarbaseLightInterface::Unknown_647B30()
 {
-	if (((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown64) {
-		UnknownD8->Unknown08 = true;
+	if (ColorPad->Gadget->Unknown64) {
+		ColorPad->Unknown08 = true;
 	}
-	if ((((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown64 || ((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown65) && UnknownD8->Unknown08) {
+	if ((ColorPad->Gadget->Unknown64 || ColorPad->Gadget->Unknown65) && ColorPad->Unknown08) {
 		AABoxClass box;
-		UnknownD8->Unknown00->Get_Bounding_Box(box);
+		ColorPad->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -530,55 +530,55 @@ void StarbaseLightInterface::Unknown_647B30()
 		x = WWMath::Max(x, box.Center.X - box.Extent.X);
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(UnknownD8->Unknown04);
+		int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(ColorPad->Pull);	// NAME 2 builder
 		InterfaceMesh->Capture_Bone(bone);
-		Matrix3D tm = UnknownD8->Unknown04->Get_Transform();
+		Matrix3D tm = ColorPad->Pull->Get_Transform();	// NAME 2 builder
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		tm[2][3] = 0.0f;
 		InterfaceMesh->Control_Bone(bone, tm, false);
-		Vector2 point;
+		Vector2 point;	// NAME 3 agree qwen+sonnet
 		point.X = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
 		point.Y = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
 		if (UnknownE0 == 0) {
-			RenderObjGadgetClass *area = UnknownD8->Unknown00->As_RObjGadget();
+			RenderObjGadgetClass *area = ColorPad->Gadget->As_RObjGadget();	// NAME 2 builder
 			Unknown_496C00(area->RObj, point.X, 1.0f - point.Y, &Color[Current]);
 			Position[Current].Set(point.X, point.Y, 0.0f);
 			Lights[Current]->Set_Diffuse(Color[Current]);
 		} else {
-			RenderObjGadgetClass *area = UnknownD8->Unknown00->As_RObjGadget();
+			RenderObjGadgetClass *area = ColorPad->Gadget->As_RObjGadget();	// NAME 2 builder
 			Unknown_496C00(area->RObj, point.X, 1.0f - point.Y, &AmbientColor);
 			AmbientPosition.Set(point.X, point.Y, 0.0f);
 			Starbase->Unknown_640E90(AmbientColor);
 		}
 	} else {
-		UnknownD8->Unknown08 = false;
+		ColorPad->Unknown08 = false;
 	}
-	((Unknown_671300Class *)UnknownD8->Unknown00)->Unknown_671630();
+	ColorPad->Gadget->Clear_Button_Flags();
 }
 
 // 0x647F30
 void StarbaseLightInterface::Unknown_647F30(Vector3 point)
 {
 	AABoxClass box;
-	UnknownD8->Unknown00->Get_Bounding_Box(box);
+	ColorPad->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;
 	float height = box.Extent.Y * 2.0f;
-	int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(UnknownD8->Unknown04);
+	int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(ColorPad->Pull);	// NAME 2 builder
 	InterfaceMesh->Capture_Bone(bone);
-	Matrix3D tm = UnknownD8->Unknown04->Get_Transform();
+	Matrix3D tm = ColorPad->Pull->Get_Transform();	// NAME 2 builder
 	tm.Set_X_Translation((point.X * width) + left - box.Center.X);
 	tm.Set_Y_Translation((point.Y * height) + top - box.Center.Y);
 	tm[2][3] = 0.0f;
 	InterfaceMesh->Control_Bone(bone, tm, false);
 	if (UnknownE0 == 0) {
-		RenderObjGadgetClass *area = UnknownD8->Unknown00->As_RObjGadget();
+		RenderObjGadgetClass *area = ColorPad->Gadget->As_RObjGadget();	// NAME 2 builder
 		Unknown_496C00(area->RObj, point.X, 1.0f - point.Y, &Color[Current]);
 		Position[Current].Set(point.X, point.Y, 0.0f);
 	} else {
-		RenderObjGadgetClass *area = UnknownD8->Unknown00->As_RObjGadget();
+		RenderObjGadgetClass *area = ColorPad->Gadget->As_RObjGadget();	// NAME 2 builder
 		Unknown_496C00(area->RObj, point.X, 1.0f - point.Y, &AmbientColor);
 		AmbientPosition.Set(point.X, point.Y, 0.0f);
 	}
@@ -587,19 +587,19 @@ void StarbaseLightInterface::Unknown_647F30(Vector3 point)
 // 0x648190
 void StarbaseLightInterface::Unknown_648190()
 {
-	for (int i = 0; i < UnknownF4; i++) {
-		Position[i] = Unknown_BE82D0->Unknown_764AB0(UnknownE4, UnknownE8, UnknownEC, i);
+	for (int i = 0; i < LightCount; i++) {
+		Position[i] = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
 	}
-	AmbientPosition = Unknown_BE82D0->Unknown_764AB0(UnknownE4, UnknownE8, UnknownEC, 1000);
+	AmbientPosition = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
 }
 
 // 0x648270
 void StarbaseLightInterface::Unknown_648270()
 {
-	for (int i = 0; i < UnknownF4; i++) {
-		Unknown_BE82D0->Unknown_764C30(UnknownE4, UnknownE8, UnknownEC, i, Position[i]);
+	for (int i = 0; i < LightCount; i++) {
+		TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
 	}
-	Unknown_BE82D0->Unknown_764C30(UnknownE4, UnknownE8, UnknownEC, 1000, AmbientPosition);
+	TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
 }
 
 

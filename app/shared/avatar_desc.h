@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef AVATAR_DESC_H  // NAME 3 [avatar_desc.h]: header name assumed from the client's avatar_desc.cpp
+#ifndef AVATAR_DESC_H  // NAME 2 d24 [avatar_desc.h]: header name assumed from the client's avatar_desc.cpp
 #define AVATAR_DESC_H
 
 #include "unknown_packetdata.h"
@@ -31,35 +31,35 @@ class AvatarDescriptionClass : public Unknown_PacketDataClass, public DeltaInter
 public:
 	static INIClass AvatarDefinitions;					// 0xBE55D8: avatardef.ini (Load_Defaults loads it)  // NAME 2: what it holds
 	AvatarDescriptionClass();									// 0x4BEB50
-	AvatarDescriptionClass(int type, int unknown, int unknown2);	// 0x4BEBF0 (Race, Profession, Gender)  // NAME 1 [unknown, unknown2]: neutral (D10)
+	AvatarDescriptionClass(int type, int profession, int gender);	// 0x4BEBF0 (Race, Profession, Gender)  // NAME 3 agree qwen+sonnet [profession, gender]; was unknown, unknown2: neutral (D10)
 	AvatarDescriptionClass(int type, const char *name);		// 0x4BECC0  // NAME 2 [name]: Load_Defaults'
 	AvatarDescriptionClass(const AvatarDescriptionClass &that);		// 0x4BED80 (16 callers in the UI)
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x4BF260
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x4BF550
-	virtual int Get_Size();								// +0x08 0x4BF910
+	virtual int Get_Encoded_Size();								// +0x08 0x4BF910	// NAME 5 thunk probable; was Get_Size
 	virtual bool Write_Short(LinearBuffer *buffer);	// +0x0C 0x4BF930: without +0x0C and the string  // NAME 2: what it does
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4BFBF0  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4BFEB0  // NAME 2: what it does
 	virtual void Unknown_00(KVEncoderClass *visitor);				// second table +0x00 0x4BFED0 (a LoginKVVisitorClass)
 
 	void Clear(int type);								// 0x4C0310  // NAME 2: what it does
-	bool Is_Valid();									// 0x4C0580: a type is set  // NAME 2: what it does
-	void Reset();										// 0x4C05A0  // NAME 2: what it does
+	bool Is_Valid();									// 0x4C0580: a type is set  // NAME 3 agree qwen+sonnet: what it does
+	void Reset();										// 0x4C05A0  // NAME 3 agree qwen+sonnet: what it does
 	void Load_Defaults(int type, const char *name);		// 0x4C05D0: avatardef.ini's section for the type (0 the gender, race and profession, 1 the narrator, 2 the name)  // NAME 2: what it does
 	std::string Get_Full_Name() const;						// 0x4C1020: the first and last names, a space between  // NAME 5: thunk order confirmed, binary.md 5.11
 	std::string &Get_Full_Name(std::string &name) const;		// 0x4C1200: the same into name  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Unknown_4C1460(const char *name, bool convert);	// 0x4C1460: First_Name (the fast start's 'Fast' + the user name, 1; convert: through 0x4BE9D0)  // NAME 1 [convert]: what it selects
-	void Unknown_4C15F0(const char *name, bool convert);	// 0x4C15F0: Last_Name, the same way
+	void Set_First_Name(const char *name, bool convert);	// 0x4C1460: First_Name (the fast start's 'Fast' + the user name, 1; convert: through 0x4BE9D0)	// NAME 5 thunk probable [convert 1]; was Unknown_4C1460
+	void Set_Last_Name(const char *name, bool convert);	// 0x4C15F0: Last_Name, the same way	// NAME 5 thunk probable; was Unknown_4C15F0
 	Vector3 Get_Body_Morph(int morph);					// 0x4C1780: avatardef.ini's '<gender><race>morph' section, 1-4 short_skinny .. tall_skinny  // NAME 2: what it does
 	Vector3 Get_Head_Morph(int morph);					// 0x4C1930: the same, short_narrow .. long_narrow (Y and Z)  // NAME 2: what it does
 	void Get_Facial_Feature(bool &movable, int &scale);	// 0x4C1AC0: 'FacialFeature-%02d' of the tattoo texture  // NAME 2: what it does
-	Vector2 Get_Hair_Offset();				// 0x4C1B80: avatardef.ini's HairOffset (0.5, 0.5 by default)  // NAME 2: its key
-	Vector2 Get_Skin_Offset();				// 0x4C1CA0: avatardef.ini's SkinOffset (0.5, 0.5 by default)  // NAME 2: its key
+	Vector2 Get_Hair_Offset();				// 0x4C1B80: avatardef.ini's HairOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
+	Vector2 Get_Skin_Offset();				// 0x4C1CA0: avatardef.ini's SkinOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
 	Vector2 Get_Eye_Offset();				// 0x4C1DC0: avatardef.ini's EyeOffset (0.5, 0.5 by default)  // NAME 2: its key
-	Vector2 Get_Shirt_Primary_Offset();				// 0x4C1EE0: avatardef.ini's ShirtPrimaryOffset (0.5, 0.5 by default)  // NAME 2: its key
-	Vector2 Get_Shirt_Secondary_Offset();				// 0x4C2000: avatardef.ini's ShirtSecondaryOffset (0.5, 0.5 by default)  // NAME 2: its key
-	Vector2 Get_Pants_Primary_Offset();				// 0x4C2120: avatardef.ini's PantsPrimaryOffset (0.5, 0.5 by default)  // NAME 2: its key
-	Vector2 Get_Pants_Secondary_Offset();				// 0x4C2240: avatardef.ini's PantsSecondaryOffset (0.5, 0.5 by default)  // NAME 2: its key
+	Vector2 Get_Shirt_Primary_Offset();				// 0x4C1EE0: avatardef.ini's ShirtPrimaryOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
+	Vector2 Get_Shirt_Secondary_Offset();				// 0x4C2000: avatardef.ini's ShirtSecondaryOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
+	Vector2 Get_Pants_Primary_Offset();				// 0x4C2120: avatardef.ini's PantsPrimaryOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
+	Vector2 Get_Pants_Secondary_Offset();				// 0x4C2240: avatardef.ini's PantsSecondaryOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
 	void Save_Defaults(const Vector2 *offsets);			// 0x4C2360: the description into avatardef.ini (offsets: the seven texture offsets, Y flipped)  // NAME 2: what it does
 	void Upgrade();										// 0x4C2BB0: an older player description (version not 2) clamped to version 2's looks  // NAME 2: what it does
 	void Convert_Names();								// 0x4C2DC0: both names through 0x4BE9D0  // NAME 2: what it does

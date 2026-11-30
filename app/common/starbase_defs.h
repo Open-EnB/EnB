@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef STARBASE_DEFS_H  // NAME 3 [starbase_defs.h]: header name assumed from the client's starbase_defs.cpp
+#ifndef STARBASE_DEFS_H  // NAME 2 d24 [starbase_defs.h]: header name assumed from the client's starbase_defs.cpp
 #define STARBASE_DEFS_H
 
 // The bounds are the client's FAIL_IF texts ('r <= STARBASE_ROOM_INVALID', 'r >= STARBASE_ROOM_NUM' ...).

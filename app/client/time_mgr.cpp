@@ -3,19 +3,19 @@
 #include "..\shared\g_assert.h"
 
 // 0x8190D0
-TimeMgrClass *TimeMgrClass::Get_Instance()
+TimeManagerClass *TimeManagerClass::Get_Instance()
 {
-	static TimeMgrClass _instance;	// 0xBE8E68  // NAME 2: describes what it does
+	static TimeManagerClass _instance;	// 0xBE8E68  // NAME 2: describes what it does
 	return(&_instance);
 }
 
 // 0x819190
-TimeMgrClass::~TimeMgrClass()
+TimeManagerClass::~TimeManagerClass()
 {
 }
 
 // 0x8191B0
-void TimeMgrClass::Set_Time(time_t time)
+void TimeManagerClass::Set_Time(time_t time)
 {
 	Time = time;
 	if (time < 0) {
@@ -25,7 +25,7 @@ void TimeMgrClass::Set_Time(time_t time)
 }
 
 // 0x8191E0
-bool TimeMgrClass::In_Date_Range(int month1, int day1, int hour1, int month2, int day2, int hour2)
+bool TimeManagerClass::In_Date_Range(int month1, int day1, int hour1, int month2, int day2, int hour2)
 {
 	struct tm *now = gmtime(&Time);
 
@@ -57,13 +57,13 @@ bool TimeMgrClass::In_Date_Range(int month1, int day1, int hour1, int month2, in
 }
 
 // 0x819280
-bool TimeMgrClass::Is_Unknown_819280()
+bool TimeManagerClass::Is_Halloween()
 {
 	if (Dirty) {
-		Result = In_Date_Range(10, 30, 17, 11, 3, 17);
+		IsHalloween = In_Date_Range(10, 30, 17, 11, 3, 17);
 		Dirty = false;
 	}
-	return(Result);
+	return(IsHalloween);
 }
 
 /*

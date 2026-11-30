@@ -17,7 +17,7 @@ static const char *Unknown_BA8A08[NUM_CHAR_TEMPLATES] = {	// NAME 1: neutral (D1
 };
 
 // 0xBF3070 (0x82F210 constructs it, 0x82F250 destroys it)
-std::vector<CharTemplateClass *> CharTemplateClass::Templates;
+std::vector<CharTemplateClass *> CharTemplateClass::Templates;	// NAME 3 agree qwen+sonnet
 int CharTemplateClass::_References = 0;	// 0xBF3084
 
 // @0x82F2A0

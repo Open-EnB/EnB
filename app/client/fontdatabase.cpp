@@ -9,11 +9,11 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
 
-class WW3D  // NAME 5: WW3D2's class (ww3d.h), declared here for the one call
-{
-public:
-	static void Get_Device_Resolution(int &set_w, int &set_h, int &get_bits, bool &get_windowed);	// 0x9178F0
-};
+#include "..\..\ww3d2\ww3d.h"
+
+
+
+
 
 #include "option.h"														// OptionClass, option.cpp's object at 0xBE8B38 (D107)
 
@@ -187,7 +187,7 @@ void FontDatabaseClass::Load_Init(INIClass &ini, char *section, FontInitStruct *
 		info->DefaultFont[i] = info->Font[i];
 		info->DefaultScale[i] = info->Scale[i];
 		info->DefaultSpacing[i] = info->Spacing[i];
-		info->DefaultUnknown98[i] = info->Unknown98[i];
+		info->DefaultYSpacing[i] = info->Unknown98[i];
 	}
 }
 
@@ -241,47 +241,47 @@ void FontDatabaseClass::Clear_Strings()
 	Strings.clear();
 }
 
-struct FontColorStruct  // NAME 2: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
-{
-	FontColorStruct() { Name = ""; RGB.X = RGB.Y = RGB.Z = 0; }
+// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; these blank lines keep the asserts' __LINE__ values)
 
-	StringClass Name;														// +0x00, ColorID (the table's key; the destructor 0x6BF1B0 is its)  // NAME 2: the ini key
-	TPoint3D<int> RGB;														// +0x04, RGB  // NAME 2: the ini key
-};
 
-struct FontEffectStruct  // NAME 2: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes)
-{
-	FontEffectStruct()
-	{
-		Name = "";
-		EffectType = 0;
-		Initial = 0;
-		Intensity = 1.0f;
-		Speed = 1.0f;
-		Time = 0;
-		Direction = 0;
-		Offset.X = 0;
-		Offset.Y = 0;
-	}
 
-	StringClass Name;														// +0x00, EffectID (the table's key; the destructor 0x6BF1D0 is its)  // NAME 2: the ini key
-	int EffectType;														// +0x04, EffectType through 0x6C25A0  // NAME 2: the ini key
-	float Initial;															// +0x08, Initial  // NAME 2: the ini key
-	float Intensity;														// +0x0C, Intensity  // NAME 2: the ini key
-	float Speed;															// +0x10, Speed  // NAME 2: the ini key
-	float Time;															// +0x14, Time  // NAME 2: the ini key
-	int Direction;															// +0x18, Direction through 0x6C2460  // NAME 2: the ini key
-	TPoint2D<float> Offset;													// +0x1C, Offset  // NAME 2: the ini key
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void FontDatabaseClass::Clear_Tables()
 {
-	for (std::hash_map<std::string, FontColorStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {
+	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {
 		delete (*color).second;
 	}
 	Colors.clear();
-	for (std::hash_map<std::string, FontEffectStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {
+	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {
 		delete (*effect).second;
 	}
 	Effects.clear();
@@ -301,7 +301,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "COLOR-%d", index);
 		TPoint3D<int> black(0, 0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			FontColorStruct *color = new FontColorStruct;
+			ColorInfoStruct *color = new ColorInfoStruct;
 			ini.Get_String(color->Name, section, "ColorID", "");
 			color->RGB = ini.Get_Point(section, "RGB", black);
 			Add_Color(color);
@@ -317,7 +317,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 		sprintf(section, "EFFECT-%d", index);
 		TPoint2D<float> origin(0, 0);
 		if (ini.Find_Section(section)->Is_Valid()) {
-			FontEffectStruct *effect = new FontEffectStruct;
+			EffectInfoStruct *effect = new EffectInfoStruct;
 			ini.Get_String(effect->Name, section, "EffectID", "");
 			effect->Intensity = ini.Get_Float(section, "Intensity", 0);
 			effect->Speed = ini.Get_Float(section, "Speed", 0);
@@ -338,7 +338,7 @@ void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
 
 
 // 0x6C0430 (D185's variant: Text through a reference in the append branch, kept on the same lines for the asserts' __LINE__)
-void FontDatabaseClass::Load_String(INIClass &ini, char *section, StringInfo *str)
+void FontDatabaseClass::Load_String_Template(INIClass &ini, char *section, StringInfo *str)
 {
 	int misses = 10;
 	StringClass text;
@@ -351,7 +351,7 @@ void FontDatabaseClass::Load_String(INIClass &ini, char *section, StringInfo *st
 		if (ini.Find_Entry(section, entry)->Is_Valid()) {
 			StringClass name;
 			ini.Get_String(name, section, entry, "");
-			Load_String(ini, name.Get_Buffer(name.Get_Length()), str);
+			Load_String_Template(ini, name.Get_Buffer(name.Get_Length()), str);
 			misses = 10;
 		} else {
 			misses--;
@@ -380,7 +380,7 @@ void FontDatabaseClass::Load_String(INIClass &ini, char *section, StringInfo *st
 	}
 	if (ini.Find_Entry(section, "Justify")->Is_Valid()) {
 		ini.Get_String(text, section, "Justify", "");
-		Parse_Directions(text.Get_Buffer(text.Get_Length()), str->Justify);
+		Parse_Justify(text.Get_Buffer(text.Get_Length()), str->Justify);
 	}
 	if (ini.Find_Entry(section, "Wait")->Is_Valid()) {
 		str->Wait = ini.Get_Float(section, "Wait", 0);
@@ -506,7 +506,7 @@ void FontDatabaseClass::Load_String(INIClass &ini, char *section, StringInfo *st
 
 
 
-void FontDatabaseClass::Unknown_6C1500(const char *file_name)
+void FontDatabaseClass::Load_String_File(const char *file_name)
 {
 	INIClass ini;
 	ini.Load(file_name);
@@ -518,7 +518,7 @@ void FontDatabaseClass::Unknown_6C1500(const char *file_name)
 		sprintf(section, "STR-%d", index);
 		if (ini.Find_Section(section)->Is_Valid()) {
 			StringInfo *str = new StringInfo;
-			Load_String(ini, section, str);
+			Load_String_Template(ini, section, str);
 			Add_String(str);
 			misses = 10;
 		} else {
@@ -533,7 +533,7 @@ void FontDatabaseClass::Unknown_6C1500(const char *file_name)
 		sprintf(section, "WRAP-%d", index);
 		if (ini.Find_Section(section)->Is_Valid()) {
 			str = new StringInfo;
-			Load_String(ini, section, str);
+			Load_String_Template(ini, section, str);
 			Add_String(str);
 			misses = 10;
 		} else {
@@ -543,7 +543,7 @@ void FontDatabaseClass::Unknown_6C1500(const char *file_name)
 }
 
 
-void FontDatabaseClass::Unknown_6C1AA0(const char *file_name)
+void FontDatabaseClass::Unload_String_File(const char *file_name)
 {
 	INIClass ini;
 	ini.Load(file_name);
@@ -600,7 +600,7 @@ void FontDatabaseClass::Unknown_6C2080()
 	for (int i = 0; i < MAXFONTS; i++) {
 		Font[i].font32Ptr = NULL;
 	}
-	FontInitStruct *info = Get_Info(width, height);
+	FontInitStruct *info = Get_Current_Info(width, height);
 	for (i = 0; i < MAXFONTS; i++) {
 		Font[i].Name = info->FontID[i];
 		Font[i].Scale = info->Scale[i];
@@ -612,7 +612,7 @@ void FontDatabaseClass::Unknown_6C2080()
 	}
 }
 
-#pragma auto_inline(off)	// the client calls the word parsers out of line everywhere (Load_String 0x6C0430, 0x6BFD00): 0x6C2340-0x6C2A10
+#pragma auto_inline(off)	// the client calls the word parsers out of line everywhere (Load_String_Template 0x6C0430, 0x6BFD00): 0x6C2340-0x6C2A10
 int FontDatabaseClass::Get_Blend_Type(StringClass &name)
 {
 	char *text = name.Get_Buffer(name.Get_Length());
@@ -667,7 +667,7 @@ int FontDatabaseClass::Get_Effect_Type(StringClass &name)
 }
 
 
-void FontDatabaseClass::Parse_Directions(const char *text, int *values)
+void FontDatabaseClass::Parse_Justify(const char *text, int *values)
 {
 	char ch = *text;
 	StringClass parts[2];
@@ -716,7 +716,7 @@ FontStruct *FontDatabaseClass::Find_Font(const StringClass &name, float &scale)
 }
 
 
-FontInitStruct *FontDatabaseClass::Get_Info(int width, int height)
+FontInitStruct *FontDatabaseClass::Get_Current_Info(int width, int height)
 {
 	FontInitStruct *info = NULL;
 	for (std::vector<FontInitStruct *>::iterator it = Infos.begin(); it != Infos.end(); it++) {
@@ -727,16 +727,16 @@ FontInitStruct *FontDatabaseClass::Get_Info(int width, int height)
 }
 
 
-FontColorStruct *FontDatabaseClass::Find_Color(const char *name)
+ColorInfoStruct *FontDatabaseClass::Find_Color(const char *name)
 {
-	std::hash_map<std::string, FontColorStruct *>::const_iterator it = Colors.find(std::string(name));
+	std::hash_map<std::string, ColorInfoStruct *>::const_iterator it = Colors.find(std::string(name));
 	return it == Colors.end() ? NULL : (*it).second;
 }
 
 
-FontEffectStruct *FontDatabaseClass::Find_Effect(const char *name)
+EffectInfoStruct *FontDatabaseClass::Find_Effect(const char *name)
 {
-	std::hash_map<std::string, FontEffectStruct *>::const_iterator it = Effects.find(std::string(name));
+	std::hash_map<std::string, EffectInfoStruct *>::const_iterator it = Effects.find(std::string(name));
 	return it == Effects.end() ? NULL : (*it).second;
 }
 
@@ -887,7 +887,7 @@ void FontDatabaseClass::Add_String(StringInfo *str)
 
 
 
-void FontDatabaseClass::Add_Effect(FontEffectStruct *effect)
+void FontDatabaseClass::Add_Effect(EffectInfoStruct *effect)
 {
 	if (effect && effect->Name) {
 		std::string name(effect->Name);
@@ -901,7 +901,7 @@ void FontDatabaseClass::Add_Effect(FontEffectStruct *effect)
 
 
 
-void FontDatabaseClass::Add_Color(FontColorStruct *color)
+void FontDatabaseClass::Add_Color(ColorInfoStruct *color)
 {
 	if (color && color->Name) {
 		std::string name(color->Name);
@@ -919,7 +919,7 @@ void FontDatabaseClass::Set_Font(const char *chat_name, unsigned int font_index,
 {
 
 
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (info->FontID[chat_index] == chat_name) break;
@@ -982,7 +982,7 @@ void FontDatabaseClass::Set_Font(const char *chat_name, unsigned int font_index,
 
 void FontDatabaseClass::Restore_Font(const char *chat_name)
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (strcmp(info->FontID[chat_index], chat_name) == 0) break;
@@ -993,7 +993,7 @@ void FontDatabaseClass::Restore_Font(const char *chat_name)
 	Font[chat_index].Scale = info->DefaultScale[chat_index];
 	info->Scale[chat_index] = info->DefaultScale[chat_index];
 	info->Spacing[chat_index] = info->DefaultSpacing[chat_index];
-	info->Unknown98[chat_index] = info->DefaultUnknown98[chat_index];
+	info->Unknown98[chat_index] = info->DefaultYSpacing[chat_index];
 	Set_Font(chat_name, 0xFFFFFF, 16777215.0f, 0xFFFFFF, 0xFFFFFF, true);
 }
 
@@ -1019,7 +1019,7 @@ int FontDatabaseClass::Find_Font_File_Index(const char *name)
 
 int FontDatabaseClass::Get_Font_File_Index(const char *chat_name)
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return -1;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (strcmp(info->FontID[chat_index], chat_name) == 0) break;
@@ -1040,7 +1040,7 @@ const char *FontDatabaseClass::Get_Font_File_Name(unsigned int index)
 
 float FontDatabaseClass::Get_Scale(const char *chat_name)
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return -1.0f;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (strcmp(info->FontID[chat_index], chat_name) == 0) break;
@@ -1054,7 +1054,7 @@ float FontDatabaseClass::Get_Scale(const char *chat_name)
 
 int FontDatabaseClass::Get_Spacing(const char *chat_name)
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return -1;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (strcmp(info->FontID[chat_index], chat_name) == 0) break;
@@ -1067,7 +1067,7 @@ int FontDatabaseClass::Get_Spacing(const char *chat_name)
 
 int FontDatabaseClass::Get_Unknown98(const char *chat_name)
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return -1;
 	unsigned int chat_index;
 	for (chat_index = 0; (int)chat_index < MAXFONTS; chat_index++) if (strcmp(info->FontID[chat_index], chat_name) == 0) break;
@@ -1076,11 +1076,11 @@ int FontDatabaseClass::Get_Unknown98(const char *chat_name)
 }
 
 
-FontInitStruct *FontDatabaseClass::Get_Info()
+FontInitStruct *FontDatabaseClass::Get_Current_Info()
 {
 	int width = 0; int height = 0; int bits = 0; bool windowed = false;
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
-	return Get_Info(width, height);
+	return Get_Current_Info(width, height);
 }
 
 
@@ -1090,12 +1090,12 @@ FontInitStruct *FontDatabaseClass::Get_Info()
 
 
 
-void FontDatabaseClass::Unknown_6C47B0()
+void FontDatabaseClass::Load_Saved_Fonts()
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return;
 	for (int i = 0; i < MAXFONTS; i++) {
-		if (info->Load_Font(i, this)) {
+		if (info->Load_Saved_Font(i, this)) {
 			Font[i].Scale = info->Scale[i];
 			int index = Find_Font_File_Index(info->Font[i]);
 			Set_Font(info->FontID[i], index, info->Scale[i], info->Spacing[i], info->Unknown98[i], true);
@@ -1117,7 +1117,7 @@ void FontDatabaseClass::Unknown_6C47B0()
 
 void FontDatabaseClass::Unknown_6C49C0()
 {
-	FontInitStruct *info = Get_Info();
+	FontInitStruct *info = Get_Current_Info();
 	FAIL_IF(!info) return;
 	info->Save_Fonts(this);
 }
@@ -1137,9 +1137,9 @@ FontStringFilesClass::FontStringFilesClass()
 }
 
 
-FontStringFileStruct *FontStringFilesClass::Find(const char *name)
+StringFileEntryStruct *FontStringFilesClass::Find(const char *name)
 {
-	std::hash_map<std::string, FontStringFileStruct *>::const_iterator it = Files.find(std::string(name));
+	std::hash_map<std::string, StringFileEntryStruct *>::const_iterator it = Files.find(std::string(name));
 	if (it == Files.end()) return NULL; return (*it).second;
 }
 
@@ -1148,15 +1148,15 @@ void FontStringFilesClass::Load(const char *name)
 {
 	if (name == NULL || *name == 0) return;
 	std::string key = Lower(name);
-	FontStringFileStruct *file = Find(key.c_str());
+	StringFileEntryStruct *file = Find(key.c_str());
 	if (file != NULL) {
 		file->Count++;
 	} else {
-		file = new FontStringFileStruct;
+		file = new StringFileEntryStruct;
 		file->Name = key;
 		file->Count = 1;
 		Files[file->Name.c_str()] = file;
-		fontDatabase->Unknown_6C1500(file->Name.c_str());
+		fontDatabase->Load_String_File(file->Name.c_str());
 	}
 }
 
@@ -1165,13 +1165,13 @@ void FontStringFilesClass::Unload(const char *name)
 {
 	if (name == NULL) return;
 	std::string key = Lower(name);
-	std::hash_map<std::string, FontStringFileStruct *>::iterator it = Files.find(key);
+	std::hash_map<std::string, StringFileEntryStruct *>::iterator it = Files.find(key);
 	if (it == Files.end()) return;
-	FontStringFileStruct *file = (*it).second;
+	StringFileEntryStruct *file = (*it).second;
 	if (--file->Count == 0) {
 		delete file;
 		Files.erase(key);
-		fontDatabase->Unknown_6C1AA0(key.c_str());
+		fontDatabase->Unload_String_File(key.c_str());
 	}
 }
 
@@ -1273,7 +1273,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 }
 
 // The three sscanf targets as one local aggregate inline the !data exit's _Tidy as the client does (three scalars do not); zeroed before font_name = str + length, the zero takes ebp (the dead loop counter's) as the client's, not edi (length's)
-bool FontInitStruct::Load_Font(unsigned int idx, FontDatabaseClass *fdb)
+bool FontInitStruct::Load_Saved_Font(unsigned int idx, FontDatabaseClass *fdb)
 {
 	FAIL_IF(idx >= MAXFONTS) return false;
 	FAIL_IF(!fdb) return false;
@@ -1319,10 +1319,10 @@ bool FontInitStruct::Load_Font(unsigned int idx, FontDatabaseClass *fdb)
 FontStringFilesClass::~FontStringFilesClass()
 {
 	Unload("fc_default.ini");
-	std::hash_map<std::string, FontStringFileStruct *>::iterator it;
+	std::hash_map<std::string, StringFileEntryStruct *>::iterator it;
 	for (it = Files.begin(); it != Files.end(); ++it) {
-		FontStringFileStruct *file = (*it).second;
-		fontDatabase->Unknown_6C1AA0(file->Name.c_str());
+		StringFileEntryStruct *file = (*it).second;
+		fontDatabase->Unload_String_File(file->Name.c_str());
 		delete file;
 	}
 	Files.clear();
@@ -1338,17 +1338,17 @@ FontStringFilesClass::~FontStringFilesClass()
 **	hash_map instances (libs/sgistl, D87; the bucket functions over the string hash 0x42DB00 at 0x6C7D80 /
 **	0x6C7F00 / 0x6C8080 / 0x6C8200).
 **
-**	Written so far: StringInfo's constructors 0x6BDA40 / 0x6BDD30 and Reset 0x6BE0E0 (the
+**	MessageCount so far: StringInfo's constructors 0x6BDA40 / 0x6BDD30 and Reset 0x6BE0E0 (the
 **	struct's implicit destructor is the client's folded copy 0x67F490 in chat_window.cpp), 0x6BE520 (walks Strings, its body compiled out), the constructor 0x6BE5C0 (through an inline Load: Clear_Infos, Clear_Tables, the three ini
 **	loaders, Clear_Strings, 0x6C2080), FontStruct's inline constructor 0x6BE7C0 and implicit destructor
 **	0x6BEB60, the destructor 0x6BEBF0, Load_Init 0x6BF330 (an INIT section, its Template%d sections first,
 **	recursively), 0x6BF910 (fontsys.ini: ALL_FONTS into AllFonts, the INIT-n sections into Infos, with
-**	FontInitStruct's inline constructor), Load_String 0x6C0430 (a string template, its Template%d templates first, the String%d lines joined),
+**	FontInitStruct's inline constructor), Load_String_Template 0x6C0430 (a string template, its Template%d templates first, the String%d lines joined),
 **	the string files' loader 0x6C1500 and unloader 0x6C1AA0 (STR-n / WRAP-n sections), Remove_String
 **	0x6C3030 (NOT EXACT), Reload 0x6C1EC0 (the ini files again; the
 **	constructor's inline Load is the same plus 0x6C2080: written as one member the constructor inlines, it moved
 **	Load_Init's registers), 0x6C2080 (the eight fonts for the resolution: Font32Bit through RefCountPtr's Create_NEW), Get_Blend_Type / Get_Direction / Get_Effect_Type 0x6C2340 / 0x6C2460 / 0x6C25A0 (the ini words to
-**	their values), Parse_Directions 0x6C2890 and Split_Four 0x6C2A10 (Split_Four NOT EXACT: register), 0x6BFD00 (fontcode.ini / fontart.ini: the COLOR-n and EFFECT-n
+**	their values), Parse_Justify 0x6C2890 and Split_Four 0x6C2A10 (Split_Four NOT EXACT: register), 0x6BFD00 (fontcode.ini / fontart.ini: the COLOR-n and EFFECT-n
 **	sections through Add_Color / Add_Effect, inlined with the asserts on lines 909 / 895), Clear_Infos 0x6BEE60 (with FontInitStruct's implicit destructor 0x6BEEF0), Clear_Tables
 **	0x6BEFD0 (Colors and Effects), Clear_Strings 0x6BF1F0, Find_Font 0x6C2BF0, Get_Info(width, height) 0x6C2CB0, the tables' Find_Color /
 **	Find_Effect / Find_String 0x6C2D00-0x6C2F20 and Add_String / Add_Effect / Add_Color 0x6C3380-0x6C3720
@@ -1358,10 +1358,10 @@ FontStringFilesClass::~FontStringFilesClass()
 **	+0x98 value 0x6C42E0 / 0x6C4450 / 0x6C45B0, Get_Info 0x6C4720 (the INIT section for the current
 **	resolution: the last whose ResWidth / ResHeight fit), 0x6C47B0 (line 1096), 0x6C49C0, and FontInitStruct::Find_Chat_Index
 **	0x6C5730, Save_Fonts 0x6C57B0 (lines 1235 / 1261: the chat fonts' lines into their options' text, then
-**	option.cpp's 0x7F8EF0; two dead text.size() place the budget as the client's) and Load_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
+**	option.cpp's 0x7F8EF0; two dead text.size() place the budget as the client's) and Load_Saved_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
 **	0x7F95E0 and split_string.h's SplitStringClass 0x4F9BF0 (the text split into lines)); FontStringFilesClass (0xBE67BC: the string files in use, counted): Lower 0x6C4A80, the constructor
 **	0x6C4C80, Find 0x6C51A0, Load 0x6C52B0 (HL2: Find inlined, its find 0x6C62A0 and conversion 0x6C6370 called a level
-**	deeper), Unload 0x6C55B0 and the destructor 0x6C4F50 (written after Load_Font, past the
+**	deeper), Unload 0x6C55B0 and the destructor 0x6C4F50 (written after Load_Saved_Font, past the
 **	asserts; its iterator declared before the for and assigned: initialised in the for header it is begin()'s
 **	return slot and its node stays in memory, a const_iterator copy holds the table in a register). Every other function of the
 **	file is not written yet.
@@ -1373,10 +1373,10 @@ FontStringFilesClass::~FontStringFilesClass()
 **	Forms that mattered: chat_index unsigned with the search loop's bound signed (`jl` in the loop, `jb` in
 **	the FAIL_IF); the ALL_FONTS loop as while (true) (a for loop is rotated), the section tests with the
 **	found branch first and the ini loader's buffers at function scope (else they share slots); the table loops step with ++it (it++ spends the budget that inlines the vector's size()
-**	in operator++); FontColorStruct and FontEffectStruct (TPoint3D<int> / TPoint2D<float> members, assigned
-**	from INIClass::Get_Point) are defined in this file after the INIT loaders, with Clear_Tables after them:
-**	instantiating the TPoints in the header moves Load_Init's registers (the section pointer reloaded in its
-**	font loop); Find_Font_File_Index's counter stepped in the body after the test, not in the for header
+**	in operator++); ColorInfoStruct and EffectInfoStruct (TPoint3D<int> / TPoint2D<float> members, assigned
+**	from INIClass::Get_Point) were defined in this file after the INIT loaders: instantiating the TPoints in the
+**	header moves Load_Init's registers (the section pointer reloaded in its font loop); since the audit 2026-11-29
+**	(item #2, D293) they are defined once, in fontdatabase.h; Find_Font_File_Index's counter stepped in the body after the test, not in the for header
 **	(the latter keeps it in another register); the table finds as `const_iterator it = Table.find(std::string(name));
 **	return it == Table.end() ? NULL : (*it).second;` (the conversion copies the node into a register before the key's
 **	destructor, and the client then calls find out of line and inlines the key: an iterator and two returns inline

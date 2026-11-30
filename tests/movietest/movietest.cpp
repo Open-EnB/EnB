@@ -55,10 +55,12 @@ static void Debug_Assert(const char *message) { Movie_Log("[wwassert] %s\n", mes
 // ------------------------------------------------------------------ what kernel.cpp calls
 
 static DWORD Ticks_Start;
-unsigned int Unknown_Get_Ticks() { return timeGetTime() - Ticks_Start; }	// the client's 0x4A3B40
+unsigned int Get_Milliseconds() { return timeGetTime() - Ticks_Start; }	// the client's 0x4A3B40
 int Unknown_9179D0() { return 0; }											// WW3D's device check: fine
 bool Unknown_42EA80(KernelEventClass *) { return false; }					// no input events
 void Unknown_42E8A0(KernelEventClass *) {}
+// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
+// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
 class ENBAssetManager
 {
 public:
@@ -66,16 +68,9 @@ public:
 	bool Unknown4074;
 };
 static ENBAssetManager BDADC0;
-ENBAssetManager *AssetManager = &BDADC0;
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() {}
-};
+extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
+static struct Movietest_Asset_Manager { Movietest_Asset_Manager() { AssetManager = &BDADC0; } } Movietest_Asset_Manager_Set;
+#include "unknown_bfaee0.h"	// UnknownBFAEE0Class: kerneltest's stand-in for 0xBFAEE0 (the build stage copies it)
 static UnknownBFAEE0Class BFAEE0;
 UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;
 void G_Assert_Report(const char *expr, const char *file, int line) { Movie_Log("G_ASSERT %s (%s %d)\n", expr, file, line); }

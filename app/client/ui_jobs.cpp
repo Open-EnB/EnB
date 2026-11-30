@@ -17,19 +17,19 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 
-// The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_manu.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
+
+
+
+
+
+
+
+
+
+#include "..\shared\ro_funcs.h"
+
 
 // The control keys event slot +0x54 registers (0x10 bytes; as ui_avatr.cpp's)
 
@@ -44,36 +44,36 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 enum
 {
-	UI_CLOSED = 0,										// (the destructor's G_ASSERT 'State == UI_CLOSED'; slot +0x5C sets it)  // NAME 3: the assert's
+	UI_CLOSED = 0,										// (the destructor's G_ASSERT 'State == UI_CLOSED'; slot +0x5C sets it)  // NAME 2 builder: the assert's
 	UI_OPEN = 1											// (slot +0x58 sets it)  // NAME 1: neutral (D10)
 };
 
 // The window's buttons (0xB8077C: slot +0x54's ids 1..10) and the names of its texts (0xB807A8)
 static const char *Unknown_B8077C[] = { "not used", "exit", "exit_button", "button00", "button01", "button02", "name", "Level", "Sponsor", "Reward", "accept" };	// NAME 1: neutral (D10)
-static const char *Unknown_B807A8[] = { "ITEM_NAME_JNEWS00", "" };	// NAME 1: neutral (D10)
+static const char *Text_Names[] = { "ITEM_NAME_JNEWS00", "" };	// NAME 3 agree qwen+sonnet; was Unknown_B807A8: neutral (D10)
 
 // @0x5A1170
 UIJobsClass::UIJobsClass(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("JNEWS00", true), client),
-	Unknown0AC(NULL),
-	Unknown0B4(0),
+	ListSlider(NULL),
+	FirstRow(0),
 	Unknown0B8(0),
 	State(UI_CLOSED),
 	Unknown0C0(0),
 	Unknown0C4(0),
 	Unknown0C8(0),
-	Unknown0CC(-1),
-	Unknown0D0(0),
-	Unknown0D4(-1),
-	Unknown0D8(false)
+	SelectedIndex(-1),
+	SelectedJobId(0),
+	CurrentCategory(-1),
+	SortReversed(false)
 {
 	memset(Unknown0F8, 0, sizeof(Unknown0F8));
-	memset(Unknown124, 0, sizeof(Unknown124));
-	Unknown1EC[0] = 0;
-	Unknown1EC[1] = 1;
-	Unknown1EC[2] = 2;
+	memset(RowButtons, 0, sizeof(RowButtons));
+	SortColumns[0] = 0;
+	SortColumns[1] = 1;
+	SortColumns[2] = 2;
 	Unknown_BE67BC->Load("FA_JNEWS00.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_5A3930(NULL, NULL, NULL);
 }
 
@@ -96,11 +96,11 @@ UIJobsClass::UIJobsClass(SpaceClientClass *client) :
 UIJobsClass::~UIJobsClass()
 {
 	G_ASSERT(State == UI_CLOSED);
-	if (Unknown0AC) {
-		Unknown0AC->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+	if (ListSlider) {
+		ListSlider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	Unknown0B0 = NULL;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_JNEWS00.INI");
 }
 
@@ -116,31 +116,31 @@ void UIJobsClass::Unknown_54()
 			Unknown_5BB4F0(Unknown0F8[id]);
 		}
 		if (id == 10) {
-			RefCountPtr<FontSys> text = Create_Peek(Unknown_BE67C4->Get_Style("Accept_JNEWS00", InterfaceMesh->Peek_Object()));
-			Unknown0F8[10]->Unknown_98(text.Peek());
+			RefCountPtr<FontSys> text = Create_Peek(TheFontManager->Get_Style("Accept_JNEWS00", InterfaceMesh->Peek_Object()));
+			Unknown0F8[10]->Set_Font_Style(text.Peek());
 		}
 	}
 	char name[64];
 	for (int i = 0; i < 10; i++) {
 		_snprintf(name, sizeof(name), "name%02d", i + 1);
-		Unknown124[i] = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown124[i], i + 12, View, 1, 0);
-		Unknown_5BB4F0(Unknown124[i]);
+		RowButtons[i] = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 3);
+		Unknown64.Unknown_6870E0(RowButtons[i], i + 12, View, 1, 0);
+		Unknown_5BB4F0(RowButtons[i]);
 		_snprintf(name, sizeof(name), "Type%02d_JNEWS00", i + 1);
-		Unknown14C[i].Type = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		RowTexts[i].Type = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Level%02d_JNEWS00", i + 1);
-		Unknown14C[i].Level = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		RowTexts[i].Level = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Sponsor%02d_JNEWS00", i + 1);
-		Unknown14C[i].Sponsor = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		RowTexts[i].Sponsor = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Reward%02d_JNEWS00", i + 1);
-		Unknown14C[i].Reward = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		RowTexts[i].Reward = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
 	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
-	Unknown0AC = new GadgetSlider(false);
-	Unknown0AC->Unknown_66E460(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
-	Unknown64.Unknown_6870E0(Unknown0AC, 0x16, View, 1, 0);
-	Unknown_5BB4F0(Unknown0AC);
+	ListSlider = new GadgetSlider(false);
+	ListSlider->Attach(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
+	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
+	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
 	Unknown0B0->Unknown_54();
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)2);
@@ -160,7 +160,7 @@ void UIJobsClass::Unknown_7C(UIViewClass *view, bool arg)
 	}
 }
 
-static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x5A2050
 void UIJobsClass::Activate()
@@ -169,17 +169,17 @@ void UIJobsClass::Activate()
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
-		Unknown0CC = -1;
-		Unknown0D0 = 0;
-		Unknown0D4 = -1;
-		Unknown0D8 = false;
+		SelectedIndex = -1;
+		SelectedJobId = 0;
+		CurrentCategory = -1;
+		SortReversed = false;
 		Unknown_5A32B0();
 		Unknown0B0->Unknown_7C(View, true);
-		if (sclient->Unknown135C) {
-			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC40();
+		if (sclient->StarbaseView) {
+			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC40();
 		}
 		Unknown5BB320Class::Activate();
-		Unknown_5A3090();
+		Refresh_Rows();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
 		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 6, 0));
@@ -188,17 +188,17 @@ void UIJobsClass::Activate()
 }
 
 // @0x5A2480
-void UIJobsClass::Unknown_5C()
+void UIJobsClass::Deactivate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		if (sclient->Unknown135C) {
-			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC60();
+		if (sclient->StarbaseView) {
+			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC60();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 9, 0));
-		Unknown0B0->Unknown_5C();
-		Unknown5BB320Class::Unknown_5C();
+		Unknown0B0->Deactivate();
+		Unknown5BB320Class::Deactivate();
 		sclient->Unknown_744560(0x1C);
 	}
 }
@@ -206,7 +206,7 @@ void UIJobsClass::Unknown_5C()
 // @0x5A2560
 void UIJobsClass::Unknown_60()
 {
-	Unknown_5A3400();
+	Update_Scroll_Position();
 	Unknown5BB320Class::Unknown_60();
 }
 
@@ -232,7 +232,7 @@ bool UIJobsClass::Process_Input(int key)
 			case 7:
 			case 8:
 			case 9:
-				Unknown_5A2A30(key - 6);
+				Set_Sort_Column(key - 6);
 				Unknown_5A2C50();
 				return(true);
 			case 12:
@@ -245,10 +245,10 @@ bool UIJobsClass::Process_Input(int key)
 			case 19:
 			case 20:
 			case 21:
-				Unknown_5A2730(key - 12);
+				Select_Row(key - 12);
 				return(true);
 			case 10:
-				Unknown_5A36F0();
+				Accept_Job();
 				return(true);
 		}
 	}
@@ -352,17 +352,17 @@ bool UIJobsClass::Process_Input(int key)
 
 
 // @0x5A2730
-void UIJobsClass::Unknown_5A2730(int row)
+void UIJobsClass::Select_Row(int row)
 {
-	int index = Unknown0B4 + row;
+	int index = FirstRow + row;
 	FAIL_IF(index >= (int)JobInfo.size()) return;
 	FAIL_IF(index < 0) return;
-	int job_id = JobInfo[index]->Unknown44;
-	Unknown0CC = index;
-	Unknown0D0 = job_id;
-	Unknown_5A3090();
+	int job_id = JobInfo[index]->Unknown44;	// NAME 3 agree qwen+sonnet
+	SelectedIndex = index;
+	SelectedJobId = job_id;
+	Refresh_Rows();
 	Unknown_5A3240();
-	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 7, JobInfo[Unknown0CC]->Unknown44));
+	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 7, JobInfo[SelectedIndex]->Unknown44));
 	Unknown0C4 = 2;
 }
 
@@ -374,29 +374,29 @@ void UIJobsClass::Unknown_5A2730(int row)
 
 
 // @0x5A2900
-void UIJobsClass::Unknown_5A2900(int index, bool show, const char *text)
+void UIJobsClass::Set_Description_Text(int index, bool show, const char *text)
 {
-	const char *name = Unknown_B807A8[index]; RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	const char *name = Text_Names[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
 }
 
 // @0x5A2A30
-void UIJobsClass::Unknown_5A2A30(int column)
+void UIJobsClass::Set_Sort_Column(int column)
 {
-	if (Unknown1EC[0] == column) {
-		Unknown0D8 = !Unknown0D8;
+	if (SortColumns[0] == column) {
+		SortReversed = !SortReversed;
 		return;
 	}
 	for (int i = 2; i > 0; i--) {
-		Unknown1EC[i] = Unknown1EC[i - 1];
+		SortColumns[i] = SortColumns[i - 1];
 	}
-	Unknown1EC[0] = column;
+	SortColumns[0] = column;
 }
 
 // @0x5A2AA0
-int UIJobsClass::Unknown_5A2AA0(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column)
+int UIJobsClass::Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column)
 {
 	int result = 0;
 	switch (column) {
@@ -431,7 +431,7 @@ int UIJobsClass::Unknown_5A2AA0(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int co
 			}
 			break;
 	}
-	if (Unknown0D8) {
+	if (SortReversed) {
 		result = -result;
 	}
 	return(result);
@@ -440,18 +440,18 @@ int UIJobsClass::Unknown_5A2AA0(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int co
 // @0x5A2C50
 void UIJobsClass::Unknown_5A2C50()
 {
-	Unknown_5A37D0();
+	Clear_Job_Info();
 	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); it++) {
 		UIJobsInfoStruct *job = *it;
-		if (Unknown0D4 == job->Unknown00) {
+		if (CurrentCategory == job->Category) {
 			std::vector<UIJobsInfoStruct *>::iterator pos;
 			for (pos = JobInfo.begin(); pos != JobInfo.end(); pos++) {
 				UIJobsInfoStruct *other = *pos;
-				int result = Unknown_5A2AA0(job, other, Unknown1EC[0]);
+				int result = Compare_Jobs(job, other, SortColumns[0]);
 				if (result == 0) {
-					result = Unknown_5A2AA0(job, other, Unknown1EC[1]);
+					result = Compare_Jobs(job, other, SortColumns[1]);
 					if (result == 0) {
-						result = Unknown_5A2AA0(job, other, Unknown1EC[2]);
+						result = Compare_Jobs(job, other, SortColumns[2]);
 					}
 				}
 				if (result < 0) {
@@ -467,63 +467,63 @@ void UIJobsClass::Unknown_5A2C50()
 			JobInfo.insert(pos, copy);
 		}
 	}
-	if (Unknown0D0 > 0) {
-		Unknown0CC = -1;
+	if (SelectedJobId > 0) {
+		SelectedIndex = -1;
 		int index = 0;
 		for (std::vector<UIJobsInfoStruct *>::iterator v = JobInfo.begin(); v != JobInfo.end(); v++, index++) {
-			if (Unknown0D0 == (*v)->Unknown44) {
-				Unknown0CC = index;
+			if (SelectedJobId == (*v)->Unknown44) {
+				SelectedIndex = index;
 			}
 		}
-		if (Unknown0CC < 0) {
-			Unknown0D0 = 0;
+		if (SelectedIndex < 0) {
+			SelectedJobId = 0;
 		}
 	}
-	Unknown_5A3090();
+	Refresh_Rows();
 }
 
 // @0x5A2FB0
-void UIJobsClass::Unknown_5A2FB0(int row)
+void UIJobsClass::Highlight_Row(int row)
 {
-	if (Unknown0CC == Unknown0B4 + row) {
-		Unknown14C[row].Type->Unknown_6CE910(true);
-		Unknown14C[row].Level->Unknown_6CE910(true);
-		Unknown14C[row].Sponsor->Unknown_6CE910(true);
-		Unknown14C[row].Reward->Unknown_6CE910(true);
+	if (SelectedIndex == FirstRow + row) {
+		RowTexts[row].Type->Set_Has_Focus(true);
+		RowTexts[row].Level->Set_Has_Focus(true);
+		RowTexts[row].Sponsor->Set_Has_Focus(true);
+		RowTexts[row].Reward->Set_Has_Focus(true);
 	} else {
-		Unknown14C[row].Type->Unknown_6CE910(false);
-		Unknown14C[row].Level->Unknown_6CE910(false);
-		Unknown14C[row].Sponsor->Unknown_6CE910(false);
-		Unknown14C[row].Reward->Unknown_6CE910(false);
+		RowTexts[row].Type->Set_Has_Focus(false);
+		RowTexts[row].Level->Set_Has_Focus(false);
+		RowTexts[row].Sponsor->Set_Has_Focus(false);
+		RowTexts[row].Reward->Set_Has_Focus(false);
 	}
 }
 
 // @0x5A3090
-void UIJobsClass::Unknown_5A3090()
+void UIJobsClass::Refresh_Rows()
 {
 	for (int i = 0; i < 10; i++) {
-		unsigned int index = Unknown0B4 + i;
+		unsigned int index = FirstRow + i;
 		if (index < JobInfo.size()) {
-			Unknown14C[i].Type->Change_Text(JobInfo[index]->Unknown04.c_str(), 0);
-			Unknown14C[i].Level->Change_Text(JobInfo[index]->Unknown14.c_str(), 0);
-			Unknown14C[i].Sponsor->Change_Text(JobInfo[index]->Unknown24.c_str(), 0);
-			Unknown14C[i].Reward->Change_Text(JobInfo[index]->Unknown34.c_str(), 0);
-			Unknown124[i]->Enable(true);
+			RowTexts[i].Type->Change_Text(JobInfo[index]->Unknown04.c_str(), 0);
+			RowTexts[i].Level->Change_Text(JobInfo[index]->Unknown14.c_str(), 0);
+			RowTexts[i].Sponsor->Change_Text(JobInfo[index]->Unknown24.c_str(), 0);
+			RowTexts[i].Reward->Change_Text(JobInfo[index]->Unknown34.c_str(), 0);
+			RowButtons[i]->Enable(true);
 		} else {
-			Unknown14C[i].Type->Change_Text("", 0);
-			Unknown14C[i].Level->Change_Text("", 0);
-			Unknown14C[i].Sponsor->Change_Text("", 0);
-			Unknown14C[i].Reward->Change_Text("", 0);
-			Unknown124[i]->Enable(false);
+			RowTexts[i].Type->Change_Text("", 0);
+			RowTexts[i].Level->Change_Text("", 0);
+			RowTexts[i].Sponsor->Change_Text("", 0);
+			RowTexts[i].Reward->Change_Text("", 0);
+			RowButtons[i]->Enable(false);
 		}
-		Unknown_5A2FB0(i);
+		Highlight_Row(i);
 	}
 }
 
 // @0x5A3240
 void UIJobsClass::Unknown_5A3240()
 {
-	if (Unknown0CC >= 0) {
+	if (SelectedIndex >= 0) {
 		Unknown0F8[10]->Enable(true);
 	} else {
 		Unknown0F8[10]->Enable(false);
@@ -536,50 +536,50 @@ void UIJobsClass::Unknown_5A3240()
 // @0x5A32B0
 void UIJobsClass::Unknown_5A32B0()
 {
-	Unknown_5A3390(0);
+	Set_Slider_Range(0);
 	Unknown_5A3930(NULL, NULL, NULL);
 	Unknown0F8[10]->Enable(false);
-	Unknown_5A3090();
+	Refresh_Rows();
 	Unknown_5A3240();
 }
 
 // @0x5A3390
-void UIJobsClass::Unknown_5A3390(int count)
+void UIJobsClass::Set_Slider_Range(int count)
 {
-	Unknown0AC->Unknown_66FA90((float)count, 10.0f, true);
-	Unknown_5A3400();
+	ListSlider->Set_Range((float)count, 10.0f, true);
+	Update_Scroll_Position();
 }
 
 // @0x5A3400
-void UIJobsClass::Unknown_5A3400()
+void UIJobsClass::Update_Scroll_Position()
 {
-	int top = (int)Unknown0AC->Get_Value();
-	if (Unknown0B4 != top) {
-		Unknown0B4 = top;
-		Unknown_5A3090();
+	int top = (int)ListSlider->Get_Value();
+	if (FirstRow != top) {
+		FirstRow = top;
+		Refresh_Rows();
 	}
 }
 
 // @0x5A3440
 void UIJobsClass::Unknown_5A3440(int category)
 {
-	if (Unknown0D4 == category) {
+	if (CurrentCategory == category) {
 		return;
 	}
 	Unknown_5A32B0();
-	Unknown0D4 = category;
+	CurrentCategory = category;
 	for (int i = 0; i < 3; i++) {
-		int id = Unknown_5A45A0(i);
-		if (Unknown0D4 == i) {
-			Unknown0F8[id]->Unknown2C_0B = true;
-			Unknown0F8[id]->Unknown_6603A0(false, NULL);
+		int id = Get_Category_Button_ID(i);
+		if (CurrentCategory == i) {
+			Unknown0F8[id]->IsSelected = true;
+			Unknown0F8[id]->Start_Flashing(false, NULL);
 		} else {
-			Unknown0F8[id]->Unknown2C_0B = false;
-			Unknown0F8[id]->Unknown_6607D0();
+			Unknown0F8[id]->IsSelected = false;
+			Unknown0F8[id]->Stop_Flashing();
 		}
 	}
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JNEWS00", InterfaceMesh->Peek_Mesh_Object()));
-	switch (Unknown0D4) {
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_JNEWS00", InterfaceMesh->Peek_Mesh_Object()));
+	switch (CurrentCategory) {
 		case 0:
 			title->Change_Text("COMBAT JOBS", 0);
 			break;
@@ -594,16 +594,16 @@ void UIJobsClass::Unknown_5A3440(int category)
 }
 
 // @0x5A36F0
-void UIJobsClass::Unknown_5A36F0()
+void UIJobsClass::Accept_Job()
 {
-	if (Unknown0CC >= 0 && Unknown0CC < (int)JobInfo.size()) {
-		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 8, JobInfo[Unknown0CC]->Unknown44));
+	if (SelectedIndex >= 0 && SelectedIndex < (int)JobInfo.size()) {
+		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(Client->As_Space_Client()), 8, JobInfo[SelectedIndex]->Unknown44));
 		Unknown0C4 = 3;
 	}
 }
 
 // @0x5A37D0
-void UIJobsClass::Unknown_5A37D0()
+void UIJobsClass::Clear_Job_Info()
 {
 	for (std::vector<UIJobsInfoStruct *>::iterator it = JobInfo.begin(); it != JobInfo.end(); it++) {
 		delete *it;
@@ -623,19 +623,19 @@ void UIJobsClass::Unknown_5A3890()
 // @0x5A3930
 void UIJobsClass::Unknown_5A3930(const char *title, const char *detail, const char *item)
 {
-	RefCountPtr<FontSys> title_text = Create_Peek(Unknown_BE67C4->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> title_text = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	if (title && *title) {
 		title_text->Change_Text(title, 0);
 	} else {
 		title_text->Change_Text(" ", 0);
 	}
-	ManagedFontClass *font = Unknown_BE67C4->Find(InterfaceMesh->Peek_Object());
+	ManagedFontClass *font = TheFontManager->Find(InterfaceMesh->Peek_Object());
 	if (detail && *detail) {
 		font->Unknown_6D0A70("WRAP_DETAIL_JNEWS00", detail);
 	} else {
 		font->Unknown_6D0A70("WRAP_DETAIL_JNEWS00", " ");
 	}
-	RefCountPtr<FontSys> item_text = Create_Peek(Unknown_BE67C4->Get_Style("ITEM_NAME_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> item_text = Create_Peek(TheFontManager->Get_Style("ITEM_NAME_JNEWS00", InterfaceMesh->Peek_Object()));
 	if (item && *item) {
 		item_text->Change_Text(item, 0);
 	} else {
@@ -646,11 +646,11 @@ void UIJobsClass::Unknown_5A3930(const char *title, const char *detail, const ch
 // @0x5A3AF0
 void UIJobsClass::Unknown_5A3AF0()
 {
-	if (Unknown0D4 >= 0) {
+	if (CurrentCategory >= 0) {
 		Unknown_5A2C50();
-		Unknown_5A3090();
-		Unknown_5A3390(JobInfo.size());
-		Unknown0B4 = (int)Unknown0AC->Get_Value();
+		Refresh_Rows();
+		Set_Slider_Range(JobInfo.size());
+		FirstRow = (int)ListSlider->Get_Value();
 	}
 }
 
@@ -660,8 +660,8 @@ void UIJobsClass::Unknown_5A3BC0(JobListPacketClass *packet)
 	for (std::vector<JobStruct *>::iterator it = packet->JobList.begin(); it != packet->JobList.end(); it++) {
 		JobStruct *job = *it;
 		UIJobsInfoStruct *info = new UIJobsInfoStruct;
-		info->Unknown00 = job->Unknown04;
-		info->Unknown04 = job->Unknown10;
+		info->Category = job->Unknown04;
+		info->Unknown04 = job->Title;
 		char buffer[16];
 		info->Unknown14 = itoa(job->Unknown0C, buffer, 10);
 		info->Unknown24 = job->Unknown20;
@@ -673,10 +673,10 @@ void UIJobsClass::Unknown_5A3BC0(JobListPacketClass *packet)
 }
 
 // @0x5A3F10
-void UIJobsClass::Unknown_5A3F10(JobDescriptionPacketClass *packet)
+void UIJobsClass::On_Job_Description(JobDescriptionPacketClass *packet)
 {
 	if (packet->StillAvail) {
-		Unknown_5A3930(packet->Title, packet->Description, JobInfo[Unknown0CC]->Unknown34.c_str());
+		Unknown_5A3930(packet->Title, packet->Description, JobInfo[SelectedIndex]->Unknown34.c_str());
 		Unknown0F8[10]->Enable(true);
 		Unknown0C4 = 0;
 	} else {
@@ -802,14 +802,14 @@ void UIJobsClass::Unknown_5A3F10(JobDescriptionPacketClass *packet)
 
 
 // (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)
-inline void UIJobsClass::Unknown_Remove_Job(int job_id)
+inline void UIJobsClass::Remove_Job(int job_id)
 {
 	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {
 		UIJobsInfoStruct *job = *it;
 		if (job->Unknown44 == job_id) {
-			if (Unknown0D0 == job_id) {
-				Unknown0CC = -1;
-				Unknown0D0 = 0;
+			if (SelectedJobId == job_id) {
+				SelectedIndex = -1;
+				SelectedJobId = 0;
 			}
 			delete job;
 			Unknown0EC.erase(it++);
@@ -818,17 +818,17 @@ inline void UIJobsClass::Unknown_Remove_Job(int job_id)
 	}
 }
 
-// NOT EXACT: inline budget (0x5A4430 inlined with Unknown_Remove_Job inside it: the client expands its delete to 0x5A2250 + operator delete and inlines the list's erase, ours calls the scalar deleting destructor and erase; attempts.csv) (0x5A3FB0)
+// NOT EXACT: inline budget (0x5A4430 inlined with Remove_Job inside it: the client expands its delete to 0x5A2250 + operator delete and inlines the list's erase, ours calls the scalar deleting destructor and erase; attempts.csv) (0x5A3FB0)
 // @0x5A3FB0
-void UIJobsClass::Unknown_5A3FB0(JobAcceptReplyPacketClass *packet)
+void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 {
-	RefCountPtr<FontSys> jobtitle = Create_Peek(Unknown_BE67C4->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> jobtitle = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	FAIL_IF(!jobtitle) return;
 	Unknown0C4 = 0;
 	char buffer[128];
 	switch (packet->AcceptStatus) {
 		case 0:
-			if (Unknown0D4 == 1) {
+			if (CurrentCategory == 1) {
 				_snprintf(buffer, sizeof(buffer), "%s mission will be added to your journal if you satisfy the cargo requirements of this mission.", jobtitle->Unknown_6D87D0());
 				Unknown_5A3930("Acquiring Trade Job", buffer, "");
 			} else {
@@ -857,7 +857,7 @@ void UIJobsClass::Unknown_5A3FB0(JobAcceptReplyPacketClass *packet)
 			break;
 	}
 	if (packet->AcceptStatus == 0 || packet->AcceptStatus == 1) {
-		Unknown_5A4430(Unknown0D0);
+		On_Job_Delete(SelectedJobId);
 
 
 
@@ -867,17 +867,17 @@ void UIJobsClass::Unknown_5A3FB0(JobAcceptReplyPacketClass *packet)
 
 
 
-		Unknown0CC = -1;
-		Unknown0D0 = 0;
+		SelectedIndex = -1;
+		SelectedJobId = 0;
 	}
 	Unknown0F8[10]->Enable(false);
 	Unknown_5A3AF0();
 }
 
 // @0x5A4430
-void UIJobsClass::Unknown_5A4430(int job_id)
+void UIJobsClass::On_Job_Delete(int job_id)
 {
-	Unknown_Remove_Job(job_id);
+	Remove_Job(job_id);
 	Unknown_5A3AF0();
 }
 
@@ -908,7 +908,7 @@ void UIJobsClass::Unknown_5A4430(int job_id)
 
 
 // @0x5A45A0
-int UIJobsClass::Unknown_5A45A0(int category)
+int UIJobsClass::Get_Category_Button_ID(int category)
 {
 	switch (category) {
 		case 0:

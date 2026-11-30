@@ -11,23 +11,16 @@
 
 class ClientClass;
 
-// What inv_data_peek.h's Get_Item gives for one slot (only its name is read here)
-struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
-{
-	char Unknown00[0x14];
-	std::string Name;									// +0x14  // NAME 2: '%s (%d)'
-};
-
 // The panel of a harvestable object's contents (0xE4 bytes, vtable 0xAF3934; 'TEXT%02d_HARV' from 'fa_harvesting.ini')
-class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsClass	// NAME 3: D24 class-from-file for ui_mfd_extended_context_harvestable.cpp
+class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsClass	// NAME 3 agree qwen+sonnet: (2 d24) / D24 class-from-file for ui_mfd_extended_context_harvestable.cpp
 {
 public:
-	UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner);	// 0x5BFB00
+	UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner);	// 0x5BFB00	// NAME 3 agree qwen+sonnet
 	virtual ~UIMFDExtendedContextHarvestableClass();	// 0x5BFDD0 (deleting 0x5BFDA0)
 	virtual void Unknown_08();							// 0x5BFF10
 	virtual void Unknown_0C();							// 0x5BFF30
 	virtual void Unknown_10();							// 0x5BFF50
-	virtual std::string Get_Font_Name(int index);		// 0x5C0110
+	virtual std::string Get_String_Name(int index);		// 0x5C0110	// NAME 3 agree qwen+sonnet; was Get_Font_Name
 	virtual bool Line_Changed(unsigned int line_index);	// 0x5C0240
 	virtual std::string Get_Line_Text(unsigned int line_index);	// 0x5C0350
 
@@ -40,5 +33,8 @@ public:
 	std::vector<unsigned long> CurrentIndexMap;					// +0xC4  // NAME 5: the client's assert
 	std::vector<unsigned long> PreviousIndexMap;					// +0xD4  // NAME 5: the client's assert
 };
+
+void Unknown_5BF730();	// 0x5BF730: 'fa_harvesting.ini' loaded (ui_mfd_extended_context.cpp's 0x5BF4B0 calls it)  // NAME 1: neutral (D10)
+void Unknown_5BF760();	// 0x5BF760: the same file unloaded  // NAME 1: neutral (D10)
 
 #endif

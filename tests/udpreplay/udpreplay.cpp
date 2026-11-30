@@ -482,7 +482,7 @@ static void Loop_Tick(FILE *out, Session *s, const char *name, int n, int step_m
 
 static bool Loop_Busy(CordCon *c)
 {
-	if (c->Queued_ != 0 || c->AcksPending_ != 0 || c->ResendsPending_ != 0) {
+	if (c->QueuedMessageCount != 0 || c->PendingAcks != 0 || c->ResendsPending_ != 0) {
 		return true;
 	}
 	for (size_t i = 0; i < c->Active_.size(); i++) {
@@ -661,13 +661,13 @@ int main(int argc, char **argv)
 				CordCon *c = d == 0 ? s->Client.Con : s->Server.Con;
 				fprintf(out, "L %s %s sent %d dropped %d resends %d resend-requests %d dup-acks %d close-state %d "
 					"queued %d unacked %d\n", it->first.c_str(), d == 0 ? "C" : "S", s->LoopSent[d],
-					s->LoopDropped[d], c->Resends_, Cord_Harness_Counters(c)->ResendRequests, c->DupAcks_, c->CloseState_, c->Queued_,
+					s->LoopDropped[d], c->Resends_, Cord_Harness_Counters(c)->ResendRequests, c->DupAcks_, c->State, c->QueuedMessageCount,
 					Loop_Unacked(c));
 			}
 		}
 		for (std::map<std::string, Session *>::iterator jt = Sessions.begin(); jt != Sessions.end(); ++jt) {
 			Session *s = jt->second;
-			if (!s->Client.Con || s->Client.Con->CloseState_ != 0) {
+			if (!s->Client.Con || s->Client.Con->State != 0) {
 				continue;
 			}
 			std::vector<unsigned char> g(10, 0);
@@ -683,7 +683,7 @@ int main(int argc, char **argv)
 				Loop_Send(out, s, s->Client, s->Server, 0, jt->first.c_str(), -2);
 			}
 			fprintf(out, "A %s sent-after %d close-state %d\n", jt->first.c_str(), s->LoopSent[0] - before,
-				s->Client.Con->CloseState_);
+				s->Client.Con->State);
 		}
 		fprintf(out, "# ticks %d\n", total);
 		if (Conn_Mode) {

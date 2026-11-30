@@ -4,7 +4,7 @@
 #include "..\..\wwaudio\Sound3D.h"
 
 RenderStateSoundClass::RenderStateSoundClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *sound, int message) :
-	Unknown45D840Class(list, id, link_id, flags, message),
+	RenderStateMessageClass(list, id, link_id, flags, message),
 	SoundName(NULL),
 	Sound(NULL),
 	Unknown38(false)
@@ -17,12 +17,12 @@ RenderStateSoundClass::RenderStateSoundClass(const RenderStateListClass *list, i
 }
 
 RenderStateSoundClass::RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source) :
-	Unknown45D840Class(list, source),
+	RenderStateMessageClass(list, source),
 	SoundName(NULL),
 	Sound(NULL),
 	Unknown38(false)
 {
-	const char *sound = source.SoundName;
+	const char *sound = source.SoundName;	// NAME 3 agree qwen+sonnet
 	if (sound != NULL) {
 		SoundName = new char[strlen(sound) + 1];
 		strcpy(SoundName, sound);
@@ -37,7 +37,7 @@ RenderStateClass *RenderStateSoundClass::Unknown_04(RenderStateListClass *list)
 RenderStateSoundClass::~RenderStateSoundClass()
 {
 	Unknown_45FA30();
-	Unknown_0C();
+	Release_Data();
 	if (SoundName != NULL) {
 		delete [] SoundName;
 		SoundName = NULL;
@@ -59,7 +59,7 @@ void RenderStateSoundClass::Unknown_18(RsTrackClass *owner)
 	}
 }
 
-void RenderStateSoundClass::Unknown_45F890(const char *sound)
+void RenderStateSoundClass::Set_Sound(const char *sound)
 {
 	Unknown_45FA30();
 	if (SoundName != NULL) {
@@ -73,7 +73,7 @@ void RenderStateSoundClass::Unknown_45F890(const char *sound)
 	}
 }
 
-void RenderStateSoundClass::Unknown_45F960(const char *sound)
+void RenderStateSoundClass::Set_Sound_Name(const char *sound)
 {
 	Unknown_45FA30();
 	if (SoundName != NULL) {
@@ -98,7 +98,7 @@ void RenderStateSoundClass::Unknown_45FA30()
 	}
 }
 
-void RenderStateSoundClass::Unknown_0C()
+void RenderStateSoundClass::Release_Data()
 {
 	Unknown_45FA30();
 }

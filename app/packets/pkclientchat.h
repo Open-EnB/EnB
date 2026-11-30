@@ -20,10 +20,10 @@
 #include <vector>
 
 // opcode 51 (0x0033, CLIENT_CHAT): vtable 0xB09E10, constructor 0x8786E0, 0x20 bytes
-class ClientChatPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
+class ClientChatPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
 {
 public:
-	ClientChatPacketClass(int game_id, char *string, char type, char *target);	// 0x8785D0 (the strings not copied)
+	ClientChatPacketClass(int game_id, char *string, char type, char *target);	// 0x8785D0 (the strings not copied)	// NAME 3 agree qwen+sonnet
 	ClientChatPacketClass(PacketClass *raw);	// 0x8786E0
 	virtual ~ClientChatPacketClass();	// +0x00 0x8786B0 / 0x878800
 	virtual PacketClass *Encode();	// +0x04 0x878870  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -33,20 +33,20 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x878690
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x878670
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char *String;	// +0x10 (Size bytes, the text and its 0)  // NAME 3: the client's Print text 'String='
-	short Size;	// +0x14  // NAME 3: the client's Print text 'Size='
-	char Type;	// +0x16 (ChatTypeNames' index)  // NAME 3: the client's Print text 'Type='
-	char *Target;	// +0x18 (TargetSize bytes, or none)  // NAME 3: the client's Print text 'Target='
-	short TargetSize;	// +0x1C  // NAME 2: Target's Size
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	char *String;	// +0x10 (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
+	short Size;	// +0x14  // NAME 2 gen: the client's Print text 'Size='
+	char Type;	// +0x16 (ChatTypeNames' index)  // NAME 2 gen: the client's Print text 'Type='
+	char *Target;	// +0x18 (TargetSize bytes, or none)  // NAME 2 gen: the client's Print text 'Target='
+	short TargetSize;	// +0x1C  // NAME 3 agree qwen+sonnet: Target's Size
 	bool Owned;	// +0x1E (the raw constructor new[]'d the strings: the destructor deletes them)  // NAME 2: what it means
 };
 
 // opcode 163 (0x00A3, CLIENT_CHAT_REQUEST): vtable 0xB09E40, constructor 0x878B10, 0x50 bytes
-class ClientChatRequestPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
+class ClientChatRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
 {
 public:
-	ClientChatRequestPacketClass(int unknown10, int unknown0c);	// 0x878A50
+	ClientChatRequestPacketClass(int unknown10, int unknown0c);	// 0x878A50	// NAME 3 agree qwen+sonnet
 	ClientChatRequestPacketClass(PacketClass *raw);	// 0x878B10
 	virtual ~ClientChatRequestPacketClass();	// +0x00 0x878AE0 / 0x878C80
 	virtual PacketClass *Encode();	// +0x04 0x878DC0  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -54,7 +54,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x878EE0
 	virtual int Print(char *buffer, int len);	// +0x10 0x878F30 (the class name: 'ClientChatRequestPacketClass')
 #ifdef __CHATGADG_MEMBERS	// chatgadg.cpp, sclient.cpp and pkclientchat.cpp only: a declaration sclient.cpp sees moves its pad window (0x74D990, as sclient.h's __UI_TRADE_MEMBERS)
-	void Unknown_878D90(class Unknown_ChatStreamClass *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 [stream]: what 0x65CCD0 passes
+	void Unknown_878D90(class ChatStreamClass *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 [stream]: what 0x65CCD0 passes
 #endif
 
 	int Unknown0C;	// +0x0C

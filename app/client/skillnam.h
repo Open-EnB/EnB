@@ -26,20 +26,20 @@ class SkillNameClass;
 class SkillNamesDatabase	// NAME 5: 0x6A4F40's assert
 {
 public:
-	static void Unknown_816E60();																// NAME 1: neutral (D10)
+	static void Unload();																// NAME 3 agree qwen+sonnet; was Unknown_816E60: neutral (D10)
 	static void Unknown_817070(const char *ini_name, const char *ex_ini_name);	// NAME 1: neutral (D10)
-	static int Unknown_818170(const std::string &name);									// a skill's index by its name  // NAME 1: neutral (D10)
+	static int Get_Skill_Index(const std::string &name);									// a skill's index by its name  // NAME 3 agree qwen+sonnet; was Unknown_818170: neutral (D10)
 	static const char *Unknown_818200(int index);											// its name  // NAME 1: neutral (D10)
-	static const char *Unknown_818250(int index);											// its description  // NAME 1: neutral (D10)
+	static const char *Get_Skill_Description(int index);											// its description  // NAME 3 agree qwen+sonnet; was Unknown_818250: neutral (D10)
 	static const char *Unknown_8182A0(int index, int level);								// a level's description  // NAME 1: neutral (D10)
-	static int Unknown_818340(int index, unsigned int idx);								// a range  // NAME 1: neutral (D10)
+	static int Get_Skill_Range(int index, unsigned int idx);								// a range  // NAME 3 agree qwen+sonnet; was Unknown_818340: neutral (D10)
 	static const char *Unknown_8183E0(int index);											// its icon's name  // NAME 1: neutral (D10)
-	static TextureClass *Unknown_818430(int index);										// its icon  // NAME 1: neutral (D10)
-	static const char *Unknown_8184D0(int index);											// its category  // NAME 1: neutral (D10)
-	static int Unknown_818520(const char *name);											// a skill's index by its name  // NAME 1: neutral (D10)
+	static TextureClass *Get_Skill_Icon(int index);										// its icon  // NAME 3 agree qwen+sonnet; was Unknown_818430: neutral (D10)
+	static const char *Get_Category(int index);											// its category  // NAME 3 agree qwen+sonnet [skill 3 agree]; was Unknown_8184D0: neutral (D10)
+	static int Find_Skill(const char *name);											// a skill's index by its name  // NAME 3 agree qwen+sonnet; was Unknown_818520: neutral (D10)
 	static int Max_Skill();																		// 0x818590  // NAME 5: 0x6A4F40's assert
 	static unsigned int Unknown_8185C0(int index, int char_tmpl);						// a template's maximum  // NAME 1: neutral (D10)
-	static const char *Unknown_818640(int index, int char_tmpl);						// a template's trainer  // NAME 1: neutral (D10)
+	static const char *Unknown_818640(int index, int char_tmpl);						// a template's trainer  // NAME 1 neutral [skill 3 agree]: neutral (D10)
 
 private:
 	static std::vector<SkillNameClass *> _AllSkills;										// 0xBE8E28  // NAME 5: the assert 'index >= _AllSkills.size()'

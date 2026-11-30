@@ -17,18 +17,18 @@ public:
 
 // The camera control gadget (0x68 bytes, table 0xAF98C4): a rectangle whose band between the outer and the inner rectangle
 // pushes the camera; nothing in the client constructs it
-class CamCtlGadgetClass : public RectangleGadgetClass	// NAME 3: class-from-file (D24) for app\Client\camctl.cpp
+class CamCtlGadgetClass : public RectangleGadgetClass	// NAME 2 d24: class-from-file (D24) for app\Client\camctl.cpp
 {
 public:
-	CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner);	// 0x65B930 (the asserts' outer / inner)  // NAME 3 [outer, inner]: the asserts'; NAME 1 [control]: what it holds
+	CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner);	// 0x65B930 (the asserts' outer / inner)  // NAME 2 builder [outer, inner]: the asserts'; NAME 1 [control]: what it holds
 	// (no destructor of its own: the implicit one 0x65BBE0, deleting 0x65BB90)
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65BC20 (the pointer in the band: the control's slot +0x00)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual void Unknown_50() { Control->Unknown_04(); }	// +0x50 0x65BC00
 
-	CamCtlControlClass *Control;						// +0x40 the constructor's  // NAME 1: what it holds
+	CamCtlControlClass *Control;						// +0x40 the constructor's  // NAME 3 agree qwen+sonnet: what it holds
 	bool Inside;										// +0x44 the pointer in the band (slot +0x68 on entry, +0x50 / +0x6C on leaving)  // NAME 2: what it holds
-	RectClass Outer;									// +0x48 outer / 640 and 480: Left, Top, then (Width + 1), (Height + 1) in Right / Bottom  // NAME 3: the asserts' outer
-	RectClass Inner;									// +0x58 inner, the same way  // NAME 3: the asserts' inner
+	RectClass OuterRect;									// +0x48 outer / 640 and 480: Left, Top, then (Width + 1), (Height + 1) in Right / Bottom  // NAME 3 agree qwen+sonnet; was Outer: the asserts' outer
+	RectClass InnerRect;									// +0x58 inner, the same way  // NAME 3 agree qwen+sonnet; was Inner: the asserts' inner
 };
 
 #endif // CAMCTL_H

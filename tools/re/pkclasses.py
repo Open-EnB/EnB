@@ -15,7 +15,7 @@ From docs/data/packet-factory.txt (tools/re/pkfactory.py) and the client image:
   capture harness, each handing its raw message to Conn_Record (conn_replay.cpp).
 
 Names (D56): the client's when a profile label names the class ('XPacketClass::Process_Packet()',
-untagged), else the class's Print text ('X {', NAME 3), else Net-7's opcode name
+untagged), else the class's Print text ('X {', NAME 2 gen), else Net-7's opcode name
 (the Net-7 opcode table, NAME 2: no structure check), else Packet_XXXXClass (NAME 1).
 --check: write nothing, exit 1 if a generated file would change.
 """
@@ -251,7 +251,7 @@ def main():
         elif prt:
             base = re.match(r'^([A-Za-z_]\w*)', prt[0]).group(1)
             r['name'] = base + ('UnknownPacketBaseClass' if not base.endswith('Packet') else 'Class')
-            r['tag'] = "NAME 3: the client's Print text '%s {' and the UnknownPacketBaseClass convention" % base
+            r['tag'] = "NAME 2 gen: the client's Print text '%s {' and the UnknownPacketBaseClass convention" % base
         elif r['opname'] != '?':
             r['name'] = camel(r['opname']) + 'UnknownPacketBaseClass'
             r['tag'] = "NAME 2: Net-7's opcode name %s (the Net-7 opcode table; no structure check)" % r['opname']
@@ -328,7 +328,7 @@ def main():
             suffix = suffix[m.start():] if m else ''
         if suffix:
             e['name'] = suffix + 'UnknownPacketBaseClass'
-            e['tag'] = 'NAME 3: by convention from its derived classes %s' % ', '.join(d['name'] for d in e['derived'])
+            e['tag'] = 'NAME 2 d24: by convention from its derived classes %s' % ', '.join(d['name'] for d in e['derived'])
         else:
             e['name'] = 'Unknown_%XPacketClass' % e['ctor']
             e['tag'] = 'NAME 1: neutral (D10)'
@@ -525,8 +525,8 @@ def main():
                 open(path, 'wb').write(new.encode('utf-8'))
     named = sum(1 for r in rows if r['tag'] is None)
     print('%d classes (%d named by the client, %d by Print, %d by opcode name, %d neutral), %d bases; %s' % (
-        len(rows), named, sum(1 for r in rows if r['tag'] and r['tag'].startswith('NAME 3')),
-        sum(1 for r in rows if r['tag'] and r['tag'].startswith('NAME 2')),
+        len(rows), named, sum(1 for r in rows if r['tag'] and r['tag'].startswith('NAME 2 gen')),
+        sum(1 for r in rows if r['tag'] and r['tag'].startswith('NAME 2:')),
         sum(1 for r in rows if r['tag'] and r['tag'].startswith('NAME 1')), len(extra),
         ('changed: ' + ', '.join(os.path.relpath(c, ROOT) for c in changed)) if changed else 'unchanged'))
     return 1 if (a.check and changed) else 0

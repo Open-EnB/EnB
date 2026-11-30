@@ -47,7 +47,7 @@ char *Value_To_String(char *buf, int size, WeaponType a)
 {
 	FAIL_IF(a < WEAPON_TYPE_FIRST) return(buf);
 	FAIL_IF(a >= MAX_TYPE_WEAPON) return(buf);
-	Bounded_Strcpy(buf, size, WeaponTypeNames[a]);
+	Safe_Strncpy(buf, size, WeaponTypeNames[a]);
 	return(buf);
 }
 

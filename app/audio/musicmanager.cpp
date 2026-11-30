@@ -8,8 +8,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)
+#include "..\main\unknown_4441e0.h"
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
 #include <string>	// the client object ends with <string>'s guard 0x43BFA0 (CRT entry 8)
@@ -62,14 +62,14 @@ unsigned int Unknown_Get_Ticks();	// 0x4A3B40, the aux-data clock (soundlib.cpp'
 // @0x439E40
 MusicManagerClass::MusicManagerClass()
 {
-	PreviousMusicType = MUSIC_THEME_NONE;
+	PreviousMusicType = MUSIC_TYPE_NONE;
 	SectorThemeSector = -1;
 	Sector = -1;
-	CurrentMusicType = MUSIC_THEME_WANDER;
+	CurrentMusicType = MUSIC_TYPE_WANDER;
 	Level = 0;
 	SilenceMin = 10000;
 	SilenceMax = 30000;
-	SilenceEnd = 0;
+	SilenceEndTime = 0;
 	IsLoaded = false;
 	SectorMusic = NULL;
 	MusicINI = NULL;
@@ -77,7 +77,7 @@ MusicManagerClass::MusicManagerClass()
 	for (int type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
 		Themes[type].clear();
 		FadeIn[type] = 0;
-		FadeOut[type] = 0;
+		FadeOutTime[type] = 0;
 	}
 	MusicINI = new INIClass;
 	G_ASSERT(MusicINI);
@@ -104,7 +104,7 @@ MusicManagerClass::~MusicManagerClass()
 			delete *itor;
 		}
 		Themes[type].clear();
-		Lists[type].Reset();
+		MusicLists[type].Reset();
 	}
 	if (SectorMusic != NULL) {
 		SectorMusic->Stop(true);
@@ -136,24 +136,24 @@ MusicManagerClass::~MusicManagerClass()
 
 // @0x43A1F0
 // Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) Is_Loaded calls before the push_back and the dead size() after it send push_back's _Ucopy / _Ufill / _Destroy (0x43BF20, 0x43BF60, 0x43BC60) and its last size() (0x43BC30) out of line as the client (residue 188 -> 6). The registers of this and the section name at the theme block's top (edi / ebp, 0x43A464) follow the spelling of Type_From_Name below, which is inlined here: its last test as an if with a default return (measured 2026-11-25: a conditional expression in that return exchanged the two, 6 rows)
-void MusicManagerClass::Load_INI(int race)
+void MusicManagerClass::Load_Themes(int race)
 {
 	G_ASSERT(MusicINI);
 	G_ASSERT(MusicINI->Is_Loaded());
 	for (int type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
 		Themes[type].clear();
 		FadeIn[type] = 6000;
-		FadeOut[type] = 2000;
+		FadeOutTime[type] = 2000;
 	}
 	char section[32];
 	_snprintf(section, sizeof(section), "Global", 6);
 	if (MusicINI->Section_Present(section)) {
-		FadeIn[MUSIC_THEME_COMBAT] = (int)(MusicINI->Get_Float(section, "CombatFadeIn", 6.0f) * 1000.0f);
-		FadeOut[MUSIC_THEME_COMBAT] = (int)(MusicINI->Get_Float(section, "CombatFadeOut", 2.0f) * 1000.0f);
-		FadeIn[MUSIC_THEME_WANDER] = (int)(MusicINI->Get_Float(section, "WanderFadeIn", 6.0f) * 1000.0f);
-		FadeOut[MUSIC_THEME_WANDER] = (int)(MusicINI->Get_Float(section, "WanderFadeOut", 2.0f) * 1000.0f);
-		FadeIn[MUSIC_THEME_PLANET] = (int)(MusicINI->Get_Float(section, "PlanetFadeIn", 6.0f) * 1000.0f);
-		FadeOut[MUSIC_THEME_PLANET] = (int)(MusicINI->Get_Float(section, "PlanetFadeOut", 2.0f) * 1000.0f);
+		FadeIn[MUSIC_TYPE_COMBAT] = (int)(MusicINI->Get_Float(section, "CombatFadeIn", 6.0f) * 1000.0f);
+		FadeOutTime[MUSIC_TYPE_COMBAT] = (int)(MusicINI->Get_Float(section, "CombatFadeOut", 2.0f) * 1000.0f);
+		FadeIn[MUSIC_TYPE_WANDER] = (int)(MusicINI->Get_Float(section, "WanderFadeIn", 6.0f) * 1000.0f);
+		FadeOutTime[MUSIC_TYPE_WANDER] = (int)(MusicINI->Get_Float(section, "WanderFadeOut", 2.0f) * 1000.0f);
+		FadeIn[MUSIC_TYPE_PLANET] = (int)(MusicINI->Get_Float(section, "PlanetFadeIn", 6.0f) * 1000.0f);
+		FadeOutTime[MUSIC_TYPE_PLANET] = (int)(MusicINI->Get_Float(section, "PlanetFadeOut", 2.0f) * 1000.0f);
 		SilenceMin = (int)(MusicINI->Get_Float(section, "SilenceMin", 0.0f) * 1000.0f);
 		SilenceMax = (int)(MusicINI->Get_Float(section, "SilenceMax", 0.0f) * 1000.0f);
 	}
@@ -167,7 +167,7 @@ void MusicManagerClass::Load_INI(int race)
 			MusicINI->Get_String(name, "Type", "Wander", temp, sizeof(temp));
 			strupr(temp);
 			int theme_type = Type_From_Name(temp);
-			if (theme_race == race || theme_race == 8 || theme_type == MUSIC_THEME_STARBASE) {
+			if (theme_race == race || theme_race == 8 || theme_type == MUSIC_TYPE_STARBASE) {
 				MusicThemeClass *theme = new MusicThemeClass;
 
 
@@ -216,7 +216,7 @@ void MusicManagerClass::Load_INI(int race)
 	for (type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
 		Queue_Themes(type, 8);
 	}
-	SilenceEnd = Unknown_Get_Ticks() + 5000;
+	SilenceEndTime = Get_Milliseconds() + 5000;
 }
 
 // @0x43ACE0
@@ -226,11 +226,11 @@ void MusicManagerClass::Set_Music_Type(int type)
 		Enabled = true;
 		PreviousMusicType = CurrentMusicType;
 		CurrentMusicType = type;
-		if (PreviousMusicType != MUSIC_THEME_NONE) {
-			Lists[PreviousMusicType].Fade_Out(FadeOut[PreviousMusicType]);
+		if (PreviousMusicType != MUSIC_TYPE_NONE) {
+			MusicLists[PreviousMusicType].Fade_Out(FadeOutTime[PreviousMusicType]);
 		}
-		if (CurrentMusicType != MUSIC_THEME_NONE) {
-			Lists[CurrentMusicType].Fade_In(FadeIn[CurrentMusicType]);
+		if (CurrentMusicType != MUSIC_TYPE_NONE) {
+			MusicLists[CurrentMusicType].Fade_In(FadeIn[CurrentMusicType]);
 		}
 	}
 }
@@ -239,7 +239,7 @@ void MusicManagerClass::Set_Music_Type(int type)
 void MusicManagerClass::Stop()
 {
 	for (int type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
-		Lists[type].Reset();
+		MusicLists[type].Reset();
 	}
 	if (SectorMusic != NULL) {
 		SectorMusic->Stop(true);
@@ -251,18 +251,18 @@ void MusicManagerClass::Stop()
 // @0x43ADF0
 void MusicManagerClass::Fade_Out()
 {
-	if (CurrentMusicType != MUSIC_THEME_NONE) {
-		Lists[CurrentMusicType].Fade_Out(2000);
+	if (CurrentMusicType != MUSIC_TYPE_NONE) {
+		MusicLists[CurrentMusicType].Fade_Out(2000);
 	}
 }
 
 // @0x43B190
 const char *MusicManagerClass::Get_Current_Name()
 {
-	if (CurrentMusicType == MUSIC_THEME_NONE) {
+	if (CurrentMusicType == MUSIC_TYPE_NONE) {
 		return NULL;
 	}
-	return Lists[CurrentMusicType].Get_Current_Name();
+	return MusicLists[CurrentMusicType].Get_Current_Name();
 }
 
 // @0x43B1C0
@@ -275,27 +275,27 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 		MusicThemeClass *theme = NULL;
 		for (int index = 0; index < count; index++) {
 			theme = Themes[type][index];
-			if (theme->LevelAvailable <= Level && theme->Sector == -1 && (type != MUSIC_THEME_STARBASE || theme->Race == race)) {
+			if (theme->LevelAvailable <= Level && theme->Sector == -1 && (type != MUSIC_TYPE_STARBASE || theme->Race == race)) {
 				themes.push_back(theme);
 			}
 		}
 		if (themes.size() > 1) {
 			for (std::vector<MusicThemeClass *>::iterator itor = themes.begin(); itor != themes.end(); itor++) {
-				if (Lists[type].LastTheme == *itor) {
+				if (MusicLists[type].LastTheme == *itor) {
 					themes.erase(itor); themes.size();
 					break;
 				}
 			}
 		}
 		while (themes.size() != 0) {
-			int pick = Unknown_BDBB84(0, themes.size() - 1);
+			int pick = TheRandom(0, themes.size() - 1);
 			theme = themes[pick];
-			Lists[type].Add_Theme(theme);
+			MusicLists[type].Queue_Random_Component(theme);
 			themes.erase(&themes[pick]);
 		}
-		Lists[type].LastTheme = theme;
-		if (type == MUSIC_THEME_COMBAT) {
-			Lists[type].Looping = true;
+		MusicLists[type].LastTheme = theme;
+		if (type == MUSIC_TYPE_COMBAT) {
+			MusicLists[type].Looping = true;
 		}
 	}
 }
@@ -319,18 +319,18 @@ int MusicManagerClass::Race_From_Name(const char *name)
 int MusicManagerClass::Type_From_Name(const char *name)
 {
 	if (strcmp(name, "WANDER") == 0) {
-		return(MUSIC_THEME_WANDER);
+		return(MUSIC_TYPE_WANDER);
 	}
 	if (strcmp(name, "COMBAT") == 0) {
-		return(MUSIC_THEME_COMBAT);
+		return(MUSIC_TYPE_COMBAT);
 	}
 	if (strcmp(name, "PLANET") == 0) {
-		return(MUSIC_THEME_PLANET);
+		return(MUSIC_TYPE_PLANET);
 	}
 	if (strcmp(name, "STARGATE") == 0) {
-		return(MUSIC_THEME_STARGATE);
+		return(MUSIC_TYPE_STARGATE);
 	}
-	if (strcmp(name, "STARBASE") == 0) { return(MUSIC_THEME_STARBASE); } return(MUSIC_THEME_WANDER);	// one line: the asserts below keep their lines. An if, not a conditional expression: Load_INI's inlined copy decides (0x43A1F0)
+	if (strcmp(name, "STARBASE") == 0) { return(MUSIC_TYPE_STARBASE); } return(MUSIC_TYPE_WANDER);	// one line: the asserts below keep their lines. An if, not a conditional expression: Load_INI's inlined copy decides (0x43A1F0)
 }
 
 // @0x43B760
@@ -585,8 +585,8 @@ bool MusicManagerClass::Queue_Sector_Theme(int sector)
 
 		G_ASSERT(theme);
 		if (theme->Sector == sector) {
-			Lists[CurrentMusicType].Reset();
-			Lists[CurrentMusicType].Add_Theme(theme);
+			MusicLists[CurrentMusicType].Reset();
+			MusicLists[CurrentMusicType].Queue_Random_Component(theme);
 			return(true);
 		}
 	}
@@ -614,7 +614,7 @@ void MusicManagerClass::Play_Music(int music_id)
 					SectorMusic->Set_Type(AudibleSoundClass::TYPE_MUSIC);
 					SectorMusic->Set_Loop_Count(loop_count);
 					SectorMusic->Play(true);
-					Set_Music_Type(MUSIC_THEME_NONE);
+					Set_Music_Type(MUSIC_TYPE_NONE);
 				}
 			}
 		}
@@ -622,7 +622,7 @@ void MusicManagerClass::Play_Music(int music_id)
 }
 
 // @0x43BBA0
-void MusicManagerClass::Stop_Sector_Music()
+void MusicManagerClass::Stop_Music_Sound()
 {
 	if (SectorMusic != NULL) {
 		SectorMusic->Stop(true);
@@ -632,7 +632,7 @@ void MusicManagerClass::Stop_Sector_Music()
 }
 
 // @0x43AE30
-// (found set after the Sector store in Queue_Sector_Themes, which is inline here: -1 in ebx then found in bl, 0 in ebp as the client; the silence test as if (SilenceEnd == 0) { switch } else, its code after the switch; cases 1, 2, 3 in order, so case 3 cross-jumps into case 2's tail)
+// (found set after the Sector store in Queue_Sector_Themes, which is inline here: -1 in ebx then found in bl, 0 in ebp as the client; the silence test as if (SilenceEndTime == 0) { switch } else, its code after the switch; cases 1, 2, 3 in order, so case 3 cross-jumps into case 2's tail)
 void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 {
 	if (SectorMusic != NULL) {
@@ -646,7 +646,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 		}
 	}
 	if (!IsLoaded) {
-		Load_INI(race);
+		Load_Themes(race);
 	}
 	Level = level;
 	Set_Music_Type(type);
@@ -654,7 +654,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 	if (argv.Find("-NOMUSIC") != NULL) {
 		return;
 	}
-	if (CurrentMusicType == MUSIC_THEME_NONE) {
+	if (CurrentMusicType == MUSIC_TYPE_NONE) {
 		return;
 	}
 	if (!Enabled) {
@@ -663,8 +663,8 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 	if (Sector != -1) {
 		Queue_Sector_Themes();
 	}
-	if (SilenceEnd == 0) {
-	switch (Lists[CurrentMusicType].Update(FadeIn[CurrentMusicType])) {
+	if (SilenceEndTime == 0) {
+	switch (MusicLists[CurrentMusicType].Update(FadeIn[CurrentMusicType])) {
 		case 1:
 			if (SectorThemeSector != -1) {
 				if (!Queue_Sector_Theme(SectorThemeSector)) {
@@ -675,8 +675,8 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			}
 			break;
 		case 2:
-			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Unknown_Get_Ticks();
-			if (CurrentMusicType == MUSIC_THEME_STARGATE) {
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
 			break;
@@ -688,14 +688,14 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			} else {
 				Queue_Themes(CurrentMusicType, theme_race);
 			}
-			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Unknown_Get_Ticks();
-			if (CurrentMusicType == MUSIC_THEME_STARGATE) {
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
 			break;
 	}
-	} else if (timeGetTime() > SilenceEnd) {
-		SilenceEnd = 0;
+	} else if (timeGetTime() > SilenceEndTime) {
+		SilenceEndTime = 0;
 	}
 }
 
@@ -708,6 +708,6 @@ the file, after the functions it calls (Queue_Sector_Themes 0x43B7D0 is inline i
 above it moves. Load_INI 0x43A1F0 is NOT EXACT (inline budget:
 the client keeps push_back's helpers out of line: two dead if (0) Is_Loaded calls before the push_back and one dead
 size() after it reach the client's 720 rows; this and the section name stay in edi / ebp swapped). Get_Current_Name 0x43B190 is a plain tail call of MusicListClass's 0x438800
-(no assert of its own: the musiclist.cpp lines 364 / 365 are 0x438800's). Stop_Sector_Music 0x43BBA0 has no caller:
+(no assert of its own: the musiclist.cpp lines 364 / 365 are 0x438800's). Stop_Music_Sound 0x43BBA0 has no caller:
 the out-of-line copy of a member whose code the destructor, Stop and Play_Music hold inline.
 */

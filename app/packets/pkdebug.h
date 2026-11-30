@@ -13,25 +13,25 @@
 #pragma once
 #endif
 
-#ifndef PKDEBUG_H  // NAME 3 [pkdebug.h]: by convention from the client's pkdebug.cpp (D24)
+#ifndef PKDEBUG_H  // NAME 2 d24 [pkdebug.h]: by convention from the client's pkdebug.cpp (D24)
 #define PKDEBUG_H
 
 #include "pk.h"
 
 // opcode 26 (0x001A, DEBUG): vtable 0xB0A1D0, constructor 0x880340, 0x18 bytes
-class DebugPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name DEBUG (the Net-7 opcode table; no structure check)
+class DebugPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name DEBUG (the Net-7 opcode table; no structure check)
 {
 public:
-	DebugPacketClass(int game_id, int debug_idx, int user_data);	// 0x8802C0
+	DebugPacketClass(int game_id, int debug_idx, int user_data);	// 0x8802C0	// NAME 3 agree qwen+sonnet
 	DebugPacketClass(PacketClass *raw);	// 0x880340
 	virtual PacketClass *Encode();	// +0x04 0x880400  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867CB0 (clientstub.cpp l.47)
 	virtual int Get_Data_Size();	// +0x0C 0x8804E0
 	virtual int Print(char *buffer, int len);	// +0x10 0x880500
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int DebugIdx;	// +0x10 (DebugLabels' index: the Print text's 'Command')  // NAME 5: the client's assert 'DebugIdx >= 0 && DebugIdx < label_count'
-	int UserData;	// +0x14  // NAME 3: the client's Print text 'UserData='
+	int UserData;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UserData='
 };
 
 #endif

@@ -14,10 +14,10 @@ class ResizeGadget;		// gd_resize.h's
 // One of the window's two resize handles (0x14 bytes, at +0xF0 and +0x104; destructor 0x573430, inline in 0x572040)
 struct ChatWinSplitResizeStruct	// NAME 1: neutral (D10)
 {
-	ChatWinSplitResizeStruct() : Unknown00(NULL), Unknown04(NULL), Unknown08(-1), Unknown0C(0), Unknown10(0) {}
+	ChatWinSplitResizeStruct() : AnimData(NULL), Gadget(NULL), Unknown08(-1), Unknown0C(0), Unknown10(0) {}
 	inline ~ChatWinSplitResizeStruct();					// 0x573430 (ui_chat_window_split.cpp)
-	HAnimComboDataClass *Unknown00;						// +0x00 (the handle's animation data)
-	ResizeGadget *Unknown04;						// +0x04 (the handle's resize gadget)
+	HAnimComboDataClass *AnimData;						// +0x00 (the handle's animation data)	// NAME 3 agree qwen+sonnet; was Unknown00
+	ResizeGadget *Gadget;						// +0x04 (the handle's resize gadget)	// NAME 3 agree qwen+sonnet; was Unknown04
 	unsigned int Unknown08;								// +0x08 (-1: the saved value; 0x5732A0 sets the animation's frame to it)
 	int Unknown0C;										// +0x0C
 	unsigned int Unknown10;								// +0x10 (0x5732A0's upper bound for +0x08)
@@ -28,23 +28,23 @@ struct ChatWinSplitResizeStruct	// NAME 1: neutral (D10)
 class ChatWindowSplitInterface : public ChatWindowInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ChatWindowSplitInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit, int kind);	// 0x571F00 (0x56C180: the panel's +0x13C, +0x140 and the kind 0..2)  // NAME 1 [client, history, edit, kind]: what 0x56C180 passes
+	ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit, int kind);	// 0x571F00 (0x56C180: the panel's +0x13C, +0x140 and the kind 0..2)  // NAME 1 [client, history, edit, kind]: what 0x56C180 passes
 	virtual ~ChatWindowSplitInterface();					// 0x572040 (deleting 0x572010)
 	virtual void Unknown_54();							// +0x54 0x5723B0 (the set-up: 'ChatWinSplit_*')
-	virtual void Activate();							// +0x58 0x572DE0  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x572E00
+	virtual void Activate();							// +0x58 0x572DE0	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x572E00	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x572E20
-	virtual bool Process_Input(int key);					// +0x68 0x572EE0  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x572EE0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_A8();							// +0xA8 0x573220 (the base's, then the resize gadgets shown or hidden with the frame)
 
 	void Unknown_5732A0(unsigned int size, unsigned int split);	// 0x5732A0 (FAIL_IF '!AnimCombo' l.331: the two values clamped, the animations' frames set)  // NAME 1 [size, split]: the options they are saved as
 
-	int UnknownE8;										// +0xE8 (the kind: 0 'ChatWinSplit_None', 1 'ChatWinSplit_Vert', 2 'ChatWinSplit_Horz')
+	int Kind;										// +0xE8 (the kind: 0 'ChatWinSplit_None', 1 'ChatWinSplit_Vert', 2 'ChatWinSplit_Horz')	// NAME 3 agree qwen+sonnet; was UnknownE8
 	HAnimComboClass *UnknownEC;							// +0xEC (the frame's animation combo: the two resize animations)
-	ChatWinSplitResizeStruct UnknownF0;					// +0xF0 (the size: saved as the option '<prefix>Size')
-	ChatWinSplitResizeStruct Unknown104;				// +0x104 (the split: saved as the option '<prefix>Split')
-	bool Unknown118;									// +0x118 (the kind is 2)
-	const char *Unknown11C;								// +0x11C (the options' name prefix: 'ChatWinSplit_None' / '_Vert' / '_Horz' by the kind)
+	ChatWinSplitResizeStruct SizeHandle;					// +0xF0 (the size: saved as the option '<prefix>Size')	// NAME 3 agree qwen+sonnet; was UnknownF0
+	ChatWinSplitResizeStruct SplitHandle;				// +0x104 (the split: saved as the option '<prefix>Split')	// NAME 3 agree qwen+sonnet; was Unknown104
+	bool IsHorizontal;									// +0x118 (the kind is 2)	// NAME 3 agree qwen+sonnet; was Unknown118
+	const char *OptionPrefix;								// +0x11C (the options' name prefix: 'ChatWinSplit_None' / '_Vert' / '_Horz' by the kind)	// NAME 3 agree qwen+sonnet; was Unknown11C
 };
 
 #endif

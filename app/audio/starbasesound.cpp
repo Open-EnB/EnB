@@ -8,10 +8,10 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\client\ui_mesh.h"
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // the rooms' section names in starbasesounds<n>.ini, by channel (0xB6F73C)
-static const char *_RoomSectionNames[StarbaseSoundClass::NUM_ROOMS] = {	// NAME 2: what it holds
+static const char *_RoomSectionNames[StarbaseSoundManagerClass::NUM_ROOMS] = {	// NAME 3 agree qwen+sonnet: what it holds
 	"Hangar",
 	"MainHall",
 	"Bazaar",
@@ -20,9 +20,9 @@ static const char *_RoomSectionNames[StarbaseSoundClass::NUM_ROOMS] = {	// NAME 
 };
 
 // @0x441910
-StarbaseSoundClass::StarbaseSoundClass(int starbase) :
+StarbaseSoundManagerClass::StarbaseSoundManagerClass(int starbase) :
 	AmbientSoundManagerClass(NUM_ROOMS),
-	Starbase(starbase),
+	StarbaseID(starbase),
 	DefaultMinPan(0.5f),
 	DefaultMaxPan(0.5f)
 {
@@ -35,7 +35,7 @@ StarbaseSoundClass::StarbaseSoundClass(int starbase) :
 }
 
 // @0x4419B0
-StarbaseSoundClass::~StarbaseSoundClass()
+StarbaseSoundManagerClass::~StarbaseSoundManagerClass()
 {
 	AmbientSoundManagerClass::Reset();
 	if (INI != NULL) {
@@ -45,13 +45,13 @@ StarbaseSoundClass::~StarbaseSoundClass()
 }
 
 // @0x441A30
-void StarbaseSoundClass::Set_Room(int room)
+void StarbaseSoundManagerClass::Set_Room(int room)
 {
 	Set_Pending_Channel(room);
 }
 
 // @0x441A50
-void StarbaseSoundClass::Reset(int room)
+void StarbaseSoundManagerClass::Reset(int room)
 {
 	AmbientSoundManagerClass::Reset();
 	AmbientSoundManagerClass::Initialize(NUM_ROOMS);
@@ -150,22 +150,22 @@ void StarbaseSoundClass::Reset(int room)
 
 
 // @0x441A90
-void StarbaseSoundClass::Update(int time, UIMeshClass *mesh)
+void StarbaseSoundManagerClass::Update(int time, UIMeshClass *mesh)
 {
 	FAIL_IF(mesh == NULL) return;
 	RenderObjClass *obj = mesh->Peek_Object();
 	FAIL_IF(obj == NULL) return;
 	Matrix3D tm(1);
-	int bone = Unknown_BDBB84(0, obj->Get_Num_Bones() - 1);
+	int bone = TheRandom(0, obj->Get_Num_Bones() - 1);
 	tm = obj->Get_Bone_Transform(bone);
 	AmbientSoundManagerClass::Update(time, tm);
 }
 
 // @0x441C40
-void StarbaseSoundClass::Load_INI()
+void StarbaseSoundManagerClass::Load_INI()
 {
 	char filename[128];
-	sprintf(filename, "starbasesounds%d.ini", Starbase);
+	sprintf(filename, "starbasesounds%d.ini", StarbaseID);
 	INI = new INIClass(filename);
 	if (INI != NULL && INI->Is_Loaded() && INI->Section_Present("General")) {
 		FadeOut = (int)(INI->Get_Float("General", "FadeOut", 0.5f) * 1000.0f);
@@ -225,7 +225,7 @@ void StarbaseSoundClass::Load_INI()
 
 
 // @0x441DD0
-void StarbaseSoundClass::Load_Section(int room, const char *section_name)
+void StarbaseSoundManagerClass::Load_Room_Sounds(int room, const char *section_name)
 {
 	const char *section = _RoomSectionNames[room];
 	if (section_name != NULL && INI->Is_Present(section_name)) {
@@ -262,7 +262,7 @@ void StarbaseSoundClass::Load_Section(int room, const char *section_name)
 }
 
 // @0x4420E0
-void StarbaseSoundClass::Load_Section(int room, RenderObjClass *rendobj, const char *section_name)
+void StarbaseSoundManagerClass::Load_Room_Sounds(int room, RenderObjClass *rendobj, const char *section_name)
 {
 	if (room < 0 || room >= NUM_ROOMS || rendobj == NULL || INI == NULL) return;
 	const char *section = _RoomSectionNames[room];
@@ -319,7 +319,7 @@ void StarbaseSoundClass::Load_Section(int room, RenderObjClass *rendobj, const c
 
 /*
 Reconstruction notes:
-starbasesound.cpp holds StarbaseSoundClass (derived from AmbientSoundManagerClass): a starbase's ambient sounds, read
+starbasesound.cpp holds StarbaseSoundManagerClass (derived from AmbientSoundManagerClass): a starbase's ambient sounds, read
 from starbasesounds<n>.ini, one channel per room. The object is 0x441910-0x4428E0 (after soundlib.cpp's
 instances, before surfacetypes.cpp). The second Load_Section 0x4420E0 reads the sounds tracked on a model's
 bones (TrackedMesh<n> must name the model); OnlyAdd...IfBoneUsed is vtable +0x74 on the bone's index (+0xB0),

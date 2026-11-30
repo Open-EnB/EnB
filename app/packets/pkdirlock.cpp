@@ -151,7 +151,7 @@ int DirLockReleasePacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkdirlock.cpp)
 **
 **	* Client 0x8816D0-0x882680 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand from the client (builder P, 2026-10-26): four packet
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): four packet
 **	  classes over one base the factory never makes (vtable 0xB0A290: Build, Process_Packet and Print
 **	  pure; +0x28 adds the base's members). The derived constructors inline the base's; their Build
 **	  calls the +0x28 function qualified (inlined); their destructors are implicit (the base's inlined:

@@ -50,7 +50,7 @@ NavigationDataClass::~NavigationDataClass()
 
 
 
-void NavigationDataClass::Unknown_7BA940(NavigationPacketClass *packet)
+void NavigationDataClass::Set_From_Packet(NavigationPacketClass *packet)
 {
 	FAIL_IF(!packet) return;
 	Unknown08 = packet->Signature;

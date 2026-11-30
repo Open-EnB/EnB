@@ -19,10 +19,10 @@
 
 // vtable 0xB005F0 (12 slots), 0xE0 bytes, constructor 0x6F25A0; its destructor is the implicit one, 0x6F2670
 // (a jump to RObjEffectClass's 0x6EF040; scalar deleting 0x6F2640). Every other slot is RObjEffectClass's.
-class WarpEffectClass : public RObjEffectClass	// NAME 3: effect.ini's EffectClass 'WarpEffect' (0xB92F5C), which the helper 0x6EAA40 makes
+class WarpEffectClass : public RObjEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'WarpEffect' (0xB92F5C), which the helper 0x6EAA40 makes
 {
 public:
-	WarpEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6F25A0 (the model's mappers made unique, 0x496AE0)  // NAME 1 [client .. robj]: the base's
+	WarpEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6F25A0 (the model's mappers made unique, 0x496AE0)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F2690 (the highlight 0.05 a frame up to 1, or down below 0.1: the effect ends)
 
 	float UnknownDC;									// +0xDC (the model's highlight, 0x496110, from 0)

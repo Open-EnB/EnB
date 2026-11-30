@@ -24,10 +24,10 @@
 // (enbassetmgr.h declares the global as the asserts name it: AssetManager, 0x802D30)
 
 // the screen fade and the letterbox (unknown_screenfade.cpp, 0x7FF010-0x7FFC4F, before scriptedmovieline.cpp's object)
-void Unknown_7FF830(bool on, float time);							// 0x7FF830: the letterbox  // NAME 1 [on, time]: what Enable_Letterbox passes
-void Unknown_7FFA30(float red, float green, float blue, float time);	// 0x7FFA30: the fade's colour  // NAME 1 [red, green, blue, time]: what Set_Screen_Fade_Color passes
-void Set_Engine_Glow(RenderObjClass *model, bool on);					// 0x810750 (shiputils.cpp; co.h declares it so): a ship model's engine trails  // NAME 1 [model, on]: what co.cpp passes
-void Unknown_7FFBE0(float opacity, float time);						// 0x7FFBE0: the fade's opacity  // NAME 1 [opacity, time]: what Set_Screen_Fade_Opacity passes
+#include "unknown_screenfade.h"	// the screen fade and the letterbox: 0x7FF230 .. 0x7FFBE0
+
+
+
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first
 bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b)	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
@@ -130,11 +130,11 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "font3d.h"
 #include "..\audio\soundlib.h"
 #include "ini.h"
-// the members' classes as far as the constructor builds them (sclient.cpp defines them so)
-class Unknown67D360Class { public: ~Unknown67D360Class(); char Unknown00[0x14]; };	// 0x67D360  // NAME 1: neutral (D10)
-class Unknown619280Class { public: Unknown619280Class(); ~Unknown619280Class(); char Unknown00[0x44]; };	// 0x619280  // NAME 1: neutral (D10)
-// env_map_manager.cpp's object at the view's +0x140 (sclient.cpp's EnvironmentMapManagerClass), as far as Create_Skybox calls it
-class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknown10(2) {} ~EnvironmentMapManagerClass(); void Load(const char *ini); void Unknown_760770(int base_asset, bool a); std::vector<Unknown67D360Class> Unknown00; int Unknown10; INIClass INI; };	// destructor 0x679820, Load 0x760360, 0x760770  // NAME 1 [base_asset, a]: sclient.cpp's
+#include "env_map_manager.h"	// EnvMapManagerClass (the view's +0x140, its destructor 0x679820) and Unknown67D360Class (0x67D360)
+#include "decal.h"	// DecalLibraryClass (the view's +0x144) and Unknown619280Class (0x619280)
+#include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
+
 // the skybox's interface: backint.cpp's BackInterfaceClass (backint.h, through sclient.h)
 
 
@@ -143,12 +143,12 @@ class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknow
 
 
 
-// decal.cpp's decal INIs at the view's +0x144 (sclient.h's SClientUnknown1334Class), as far as the shutdown deletes it
-class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class Unknown74; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 [textures, swatches, secret_textures]: the INI names (sclient.cpp's)
+
+
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 
-void Unknown_7FF230();	// 0x7FF230 (the file before this one: the screen fade and the letterbox), the constructor calls it
+
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 #include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
 #include "render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
@@ -232,9 +232,9 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 		Unknown140 = sclient->EnvironmentMapManager;
 		DecalMaterialManager = sclient->Unknown1334;
 	} else {
-		Unknown140 = new EnvironmentMapManagerClass;
+		Unknown140 = new EnvMapManagerClass;
 		Unknown140->Load("envmaps.ini");
-		DecalMaterialManager = new SClientUnknown1334Class;
+		DecalMaterialManager = new DecalLibraryClass;
 		DecalMaterialManager->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
@@ -252,7 +252,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	SoundLibrary::_PlayUndefined = true;
 }
 
-void Unknown_7FF3A0();	// 0x7FF3A0 (the file before this one: the screen fade and the letterbox), the destructor calls it
+
 
 
 
@@ -453,7 +453,7 @@ void ScriptedMovieViewClass::Shutdown()
 #include "..\..\ww3d2\render2d.h"
 #include "..\..\ww3d2\statistics.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
-void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fade and the letterbox), their render
+
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
@@ -473,7 +473,7 @@ int ScriptedMovieViewClass::Render(bool on)
 	if (OrbitalScene) {
 		DazzleRenderObjClass::Set_Current_Dazzle_Layer(BackgroundDazzleLayer);
 		float znear, zfar;
-		Unknown_801D70(&znear, &zfar);
+		Get_Orbital_Clip_Planes(&znear, &zfar);
 		Unknown_801AE0(znear, zfar);
 		Unknown_801C40(znear, zfar);
 	}
@@ -697,7 +697,7 @@ void ScriptedMovieViewClass::Unknown_801C40(float znear, float zfar)
 
 
 // 0x801D70: the orbitals' near plane scaled for the camera's FOV, and their far plane (the main view's 0x50CCF0)
-void ScriptedMovieViewClass::Unknown_801D70(float *znear, float *zfar)
+void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	G_ASSERT(ScriptedCamera);
 	G_ASSERT(OrbitalManager);
@@ -712,7 +712,7 @@ void ScriptedMovieViewClass::Unknown_801D70(float *znear, float *zfar)
 #include "..\audio\soundlib.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 //	(ww3d.h is included above)
-void Unknown_7FF3D0();					// 0x7FF3D0 (the file before this one: the screen fade and the letterbox), their frame
+
 
 
 
@@ -753,7 +753,7 @@ void ScriptedMovieViewClass::Process()
 	}
 	for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
 		FAIL_IF((*itor).Mesh == NULL) {return;}
-		(*itor).Mesh->Unknown_5B9410();
+		(*itor).Mesh->Process();
 	}
 	UIViewClass::Process();
 	Unknown_802420();
@@ -794,7 +794,7 @@ void ScriptedMovieViewClass::Process()
 
 
 #include "..\packets\pkcolorization.h"
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
+
 // Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
@@ -900,7 +900,7 @@ void ScriptedMovieViewClass::Unknown_18(bool on)
 
 
 
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (cdecl: slot +0x10 of the object at 0xBDAA74): the pointer's position, 0..1  // NAME 1 [x, y]: neutral
+
 
 // 0x802420: the camera's transform: turned to look down its bone's axis unless +0x7C, then (with +0x6F) by the pointer
 void ScriptedMovieViewClass::Unknown_802420()
@@ -1111,7 +1111,7 @@ void ScriptedMovieViewClass::Unknown_802960(KernelEventClass event)
 void ScriptedMovieViewClass::Unknown_802AD0(int arg)
 {
 	for (std::vector<MeshSoundClass *>::iterator i = UnknownF0.begin(); i != UnknownF0.end(); i++) {
-		(*i)->Unknown_7ED6C0(arg, arg);
+		(*i)->Update(arg, arg);
 	}
 }
 
@@ -1248,17 +1248,17 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 	G_ASSERT(client);
-	unsigned id = --client->Unknown113C;
+	unsigned id = --client->LocalIDCounter;
 
 	G_ASSERT(robj);
 	ClientObjectClass *object = new ClientObjectClass(client, 0x29, id);
-	object->PositionalState = new Unknown7192A0Class(robj, object->PositionalState, bone_name);
+	object->PositionalState = new BonePositionalStateClass(robj, object->PositionalState, bone_name);
 	object->Set_Render_Object(robj, -1, 1.0f);
 	if (bone_name) {
-		object->Unknown_34(100.0f);
+		object->Set_Radius(100.0f);
 	} else {
 		SphereClass sphere = robj->Get_Bounding_Sphere();
-		object->Unknown_34(sphere.Radius);
+		object->Set_Radius(sphere.Radius);
 	}
 	client->ClientClass::Add_Object(object);
 	return(id);
@@ -1379,7 +1379,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	if (params->Unknown_7FFD30("DISABLE_LETTERBOX")) return(Enable_Letterbox(params, false));
 	if (params->Unknown_7FFD30("SET_CLIP_PLANE")) return(Set_Clip_Plane(params));
 	if (params->Unknown_7FFD30("TURN_ON_FOG")) return(Set_Fog(params));
-	if (params->Unknown_7FFD30("TURN_OFF_FOG")) return(Unknown_808840());
+	if (params->Unknown_7FFD30("TURN_OFF_FOG")) return(Turn_Off_Fog());
 	if (params->Unknown_7FFD30("STOP_AUDIO")) return(Stop_Audio(params));
 	if (params->Unknown_7FFD30("TURN_ON_MOUSE_MOVEMENT_OF_CAMERA")) return(Unknown_809750(true, params));
 	if (params->Unknown_7FFD30("TURN_OFF_MOUSE_MOVEMENT_OF_CAMERA")) return(Unknown_809750(false, NULL));
@@ -1392,7 +1392,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	if (params->Unknown_7FFD30("MAKE_SHIP_CHROME")) return(Unknown_809600(params, 0));
 	if (params->Unknown_7FFD30("ADD_NAME_DECAL")) return(Add_Name_Decal(params));
 	if (params->Unknown_7FFD30("ADD_DECAL")) return(Add_Decal_To_Ship(params));
-	if (params->Unknown_7FFD30("END_MOVIE")) return(Unknown_806AD0());
+	if (params->Unknown_7FFD30("END_MOVIE")) return(End_Movie());
 	if (params->Unknown_7FFD30("SHOW_CURRENT_FRAME")) {Unknown158 = true; return(true);}
 	if (params->Unknown_7FFD30("DONT_SHOW_CURRENT_FRAME")) {Unknown158 = false; return(true);}
 	if (params->Unknown_7FFD30("SKIP_FRAMES")) return(Skip_Frames(params));
@@ -1610,7 +1610,7 @@ bool ScriptedMovieViewClass::Unknown_804A70(ScriptedMovieLineClass *params)
 
 
 
-// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), laid out as mainview.cpp's MainViewOrbitalCallbackClass
+// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), laid out as mainview_orbital_callback.h's MainViewOrbitalCallbackClass
 // (OrbitalManager takes that type: Create_Orbital casts to it)
 class ScriptedMovieOrbitalCallbackClass	// NAME 1: neutral (D10)
 {
@@ -1644,7 +1644,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 
 
 	FAIL_IF(!ini.Is_Loaded() && "User error: Create_Orbital: Can't load ini file.") {return(false);}
-	OrbitalManager->Unknown_4F34C0(ini);
+	OrbitalManager->Load_Orbitals(ini);
 
 	G_ASSERT(BackgroundDazzleLayer == NULL);
 	BackgroundDazzleLayer = new DazzleLayerClass;
@@ -1792,7 +1792,7 @@ bool ScriptedMovieViewClass::Attach_Camera(ScriptedMovieLineClass *params)
 			if (ScriptedCamera->Get_Container()) {
 				ScriptedCamera->Remove();
 			}
-			(*itor).Mesh->Unknown_5B9100(param, ScriptedCamera);
+			(*itor).Mesh->Attach_Object(param, ScriptedCamera);
 			return(true);
 		}
 	}
@@ -1952,7 +1952,7 @@ bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params
 
 
 	FAIL_IF((param == NULL) && "User error: Attach_Light_To_Bone: Need bone name") {return(false);}
-	parent->Unknown_5B9100(param, Lights[objectslot]);
+	parent->Attach_Object(param, Lights[objectslot]);
 	return(true);
 }
 
@@ -2065,7 +2065,7 @@ bool ScriptedMovieViewClass::Create_Light(ScriptedMovieLineClass *params, int ty
 			G_ASSERT((*itor).Mesh);
 			param = params->Unknown_7FFDC0();
 			FAIL_IF((param == NULL) && "User error: Create_Point_Light: Need bone name") {return(false);}
-			(*itor).Mesh->Unknown_5B9100(param, Lights[lightslot]);
+			(*itor).Mesh->Attach_Object(param, Lights[lightslot]);
 			return(true);
 		}
 	}
@@ -2288,7 +2288,7 @@ bool ScriptedMovieViewClass::Set_Light_Diffuse_Color(ScriptedMovieLineClass *par
 
 
 // 0x806AD0
-bool ScriptedMovieViewClass::Unknown_806AD0()
+bool ScriptedMovieViewClass::End_Movie()
 {
 	Unknown6E = true;
 	return(true);
@@ -2399,7 +2399,7 @@ bool ScriptedMovieViewClass::Play_Audio(ScriptedMovieLineClass *params)
 
 				G_ASSERT((*itor).Mesh);
 				if ((*itor).Mesh) {
-					sound->Unknown_7ED410((*itor).Mesh->Peek_Object());
+					sound->Start((*itor).Mesh->Peek_Object());
 				}
 				break;
 			}
@@ -2496,10 +2496,10 @@ EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, Scripte
 	unsigned id;
 	int time;
 	{
-		id = --client->Unknown113C;
+		id = --client->LocalIDCounter;
 		Vector3 hsv(hue, saturation, value);
 		time = duration;
-		effect = Unknown_6E9490(desc_id, id, time, client->Unknown10BC, client, scale, hsv, 1.0f, -1, true);
+		effect = Unknown_6E9490(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
 	}
 
 
@@ -2590,7 +2590,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovie
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
 		for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
@@ -2674,7 +2674,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLi
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
@@ -2744,7 +2744,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(Scrip
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
@@ -2809,7 +2809,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClas
 	if (effect == NULL) {
 		return(false);
 	}
-	UnaryEffectClass *unary_effect = effect->Unknown_10();
+	UnaryEffectClass *unary_effect = effect->As_Unary_Effect();
 
 
 	FAIL_IF(unary_effect == NULL) {return(false);}
@@ -2859,7 +2859,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineCl
 	if (effect == NULL) {
 		return(false);
 	}
-	UnaryEffectClass *unary_effect = effect->Unknown_10();
+	UnaryEffectClass *unary_effect = effect->As_Unary_Effect();
 
 
 	FAIL_IF(unary_effect == NULL) {return(false);}
@@ -2910,7 +2910,7 @@ bool ScriptedMovieViewClass::Shake_Camera(ScriptedMovieLineClass *params)
 	float time = atof(param);
 
 	G_ASSERT(CameraEffects);
-	CameraEffects->Unknown_6E32E0(3, amount, time);
+	CameraEffects->Add_Effect(3, amount, time);
 	return(true);
 }
 
@@ -3040,7 +3040,7 @@ bool ScriptedMovieViewClass::Set_Fog(ScriptedMovieLineClass *params)
 
 
 // 0x808840: the scene's fog off
-bool ScriptedMovieViewClass::Unknown_808840()
+bool ScriptedMovieViewClass::Turn_Off_Fog()
 {
 	FAIL_IF(ScriptedScene == NULL) {return(false);}
 	ScriptedScene->Set_Fog_Enable(false);
@@ -3274,9 +3274,9 @@ bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptedMovieLineClass *params
 
 
 
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);	// 0x810CF0 (shiputils.cpp; co.cpp declares it so)
+
 // the damage levels Turn_On_Damage_Particles takes (its FAIL_IF names the ends; shiputils.cpp's 0x810CF0 gets them)
-enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 3 [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
+enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 2 builder [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
 // 0x808FD0: the slot's damage particles, every hull section or one
 bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *params)
 {
@@ -3341,7 +3341,7 @@ bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *pa
 
 
 
-void Unknown_80FF20(RenderObjClass *model, const char *name, float *rgb);	// 0x80FF20 (shiputils.cpp; cpacket.cpp declares it so)
+
 
 // 0x8091B0: a name decal on the slot's ship, in a colour
 bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
@@ -3383,7 +3383,7 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 
 
 #include "..\packets\pknamedecal.h"
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SClientUnknown1334Class *decal_ini);	// 0x80E8C0 (shiputils.cpp; cpacket.cpp declares it so)
+
 
 
 
@@ -3622,7 +3622,7 @@ bool ScriptedMovieViewClass::Hide_Object(ScriptedMovieLineClass *params, bool hi
 #include "wwfile.h"
 #include "nstrdup.h"
 #include <algorithm>
-#define DEFAULT_STRING_SIZE 512	// NAME 3 [DEFAULT_STRING_SIZE]: the assert's 'count < DEFAULT_STRING_SIZE' (0x200)
+#define DEFAULT_STRING_SIZE 512	// NAME 2 builder [DEFAULT_STRING_SIZE]: the assert's 'count < DEFAULT_STRING_SIZE' (0x200)
 // (two for loops over q: the tabs, then the leading blanks, where q follows p; a blank skip on p alone puts p = line after the tab loop)
 // 0x8099B0: the script loaded: one command a line ('<frame> <command>,<parameters>', ';' a comment; FRAME_PAD
 // and SOUNDTRACK set the view, CREATE_SFX lines also run at once), the lines sorted by frame (0x7FFEA0)
@@ -3683,7 +3683,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		}
 		if (strnicmp(p, "SOUNDTRACK", 10) == 0) {
 			ScriptedMovieLineClass *soundtrack = new ScriptedMovieLineClass;
-			soundtrack->Unknown_7FFCB0(p);
+			soundtrack->Set_Text(p);
 			soundtrack->Unknown_7FFDC0();
 			Unknown174 = nstrdup(soundtrack->Unknown_7FFDC0());
 			delete soundtrack;
@@ -3696,7 +3696,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		if (strnicmp(p, "CREATE_SFX", 10) == 0) {
 			temp = new ScriptedMovieLineClass;
 			temp->Frame = 0;
-			temp->Unknown_7FFCB0(p);
+			temp->Set_Text(p);
 			if (temp->Unknown_7FFD30("CREATE_SFX_ON_OBJECT")) {
 				Create_Special_Effect_On_Object(temp);
 			} else if (temp->Unknown_7FFD30("CREATE_SFX_BETWEEN_OBJECTS")) {
@@ -3735,7 +3735,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 			}
 		}
 		temp->Frame = frame;
-		temp->Unknown_7FFCB0(p);
+		temp->Set_Text(p);
 		Lines.push_back(temp);
 	}
 	delete [] buffer;
@@ -3803,7 +3803,7 @@ void ScriptedMovieFadeClass::Unknown_80A730(float time, Vector3 from, Vector3 to
 **
 **	scriptedmovie.cpp is the scripted movie view (ScriptedMovieViewClass, sclient.h: 0x178 bytes over uiview.cpp's
 **	UIViewClass; SpaceClientClass 0x74BD90 makes it), client 0x7FFD30-0x80A730 (appfile.py show app\client\scriptedmovie.cpp;
-**	__FILE__ e:\build\beta\G\app\Client\scriptedmovie.cpp, 254 asserts on lines 206-3533). Written so far: a few
+**	__FILE__ e:\build\beta\G\app\Client\scriptedmovie.cpp, 254 asserts on lines 206-3533). MessageCount so far: a few
 **	short members, the asserting ones on the client's lines (D25: 832, 855, 877, 1178); the script commands
 **	(0x806AD0 near line 2318's 0x806AF0, 0x809710 / 0x809730 before line 3533's 0x809750) placed by their
 **	neighbours. Not rebuilt: the constructor 0x8000C0, the destructor 0x8008B0 (it inlines 0x802D30) and the rest.

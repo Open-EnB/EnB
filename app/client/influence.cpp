@@ -71,9 +71,9 @@ bool UnknownObjectInfluenceClass::Unknown_08(const Vector3 &)
 }
 
 
-void UnknownObjectInfluenceClass::Unknown_04(int arg)
+void UnknownObjectInfluenceClass::Unknown_04(int node)
 {
-	if ((DataNode<UnknownAF0DD0Class *> *)arg == &ObjectNode) {
+	if ((DataNode<UnknownAF0DD0Class *> *)node == &ObjectNode) {
 		Object = NULL;
 	}
 }
@@ -123,7 +123,7 @@ void UnknownObjectInfluenceClass::Update_Sphere()
 
 
 // NOT EXACT (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61): VC6 schedules the last block in 80-instruction chunks and the client chunk starts 4 units earlier (4 unreferenced labels before sky_color make it exact: a diagnostic, not the source)
-NebulaClass::NebulaClass(ClientClass *client, unsigned id, RenderObjClass *model) :
+NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, RenderObjClass *model) :
 	UnknownObjectInfluenceClass(client, id),
 	CurrentRoom(NULL),
 	DefaultRoom(NULL),
@@ -288,8 +288,8 @@ NebulaClass::NebulaClass(ClientClass *client, unsigned id, RenderObjClass *model
 	int green = ini.Get_Int("Room", "FogColorG", 0);
 	int blue = ini.Get_Int("Room", "FogColorB", 0);
 	RoomFogColor.X = red * (1.0f / 255.0f); RoomFogColor.Y = green * (1.0f / 255.0f); RoomFogColor.Z = blue * (1.0f / 255.0f);
-	RoomFogNear = ini.Get_Float("Room", "FogNearRange", 0.0f);
-	RoomFogFar = ini.Get_Float("Room", "FogFarRange", 1.0f);
+	RoomFogNearRange = ini.Get_Float("Room", "FogNearRange", 0.0f);
+	RoomFogFarRange = ini.Get_Float("Room", "FogFarRange", 1.0f);
 	red = ini.Get_Int("Between", "SkyBoxColorR", 0);
 	green = ini.Get_Int("Between", "SkyBoxColorG", 0);
 	blue = ini.Get_Int("Between", "SkyBoxColorB", 0);
@@ -298,8 +298,8 @@ NebulaClass::NebulaClass(ClientClass *client, unsigned id, RenderObjClass *model
 	green = ini.Get_Int("Between", "FogColorG", 0);
 	blue = ini.Get_Int("Between", "FogColorB", 0);
 	BetweenFogColor.X = red * (1.0f / 255.0f); BetweenFogColor.Y = green * (1.0f / 255.0f); BetweenFogColor.Z = blue * (1.0f / 255.0f);
-	BetweenFogNear = ini.Get_Float("Between", "FogNearRange", 0.0f);
-	BetweenFogFar = ini.Get_Float("Between", "FogFarRange", 1.0f);
+	BetweenFogNearRange = ini.Get_Float("Between", "FogNearRange", 0.0f);
+	BetweenFogFarRange = ini.Get_Float("Between", "FogFarRange", 1.0f);
 	MeshClass *mesh = (MeshClass *)SkyBox->Get_Sub_Object(0);
 	mesh->Get_Material_Info()->Get_Vertex_Material(0)->Set_Emissive(sky_color);
 	if (mesh->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -313,7 +313,7 @@ NebulaClass::NebulaClass(ClientClass *client, unsigned id, RenderObjClass *model
 }
 
 
-NebulaClass::~NebulaClass()
+NebulaInfluenceClass::~NebulaInfluenceClass()
 {
 	if (CurrentRoom) {
 		CurrentRoom->Model->Remove();
@@ -333,7 +333,7 @@ NebulaClass::~NebulaClass()
 
 
 
-bool NebulaClass::Unknown_08(const Vector3 &position)
+bool NebulaInfluenceClass::Unknown_08(const Vector3 &position)
 {
 	if (Object == NULL) {
 		if (CurrentRoom) {
@@ -394,15 +394,15 @@ bool NebulaClass::Unknown_08(const Vector3 &position)
 	if (CurrentRoom != DefaultRoom) {
 		MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
 		view->Unknown_513600((int)SkyBox);
-		view->Unknown130 = false;
+		view->RenderStars = false;
 		SimpleSceneClass *scene = view->Unknown_64();
 		scene->Set_Fog_Enable(true);
 		if (CurrentRoom) {
-			scene->Set_Fog_Range(RoomFogNear, RoomFogFar);
+			scene->Set_Fog_Range(RoomFogNearRange, RoomFogFarRange);
 			scene->Set_Fog_Color(RoomFogColor);
 			view->Unknown_513CD0(1);
 		} else {
-			scene->Set_Fog_Range(BetweenFogNear, BetweenFogFar);
+			scene->Set_Fog_Range(BetweenFogNearRange, BetweenFogFarRange);
 			scene->Set_Fog_Color(BetweenFogColor);
 			view->Unknown_513CD0(2);
 		}

@@ -102,7 +102,7 @@ int ProxyGadgetClass::Get_Proxy_Id()
 
 
 
-void ProxyGadgetClass::Save_Sticky(bool on)
+void ProxyGadgetClass::Set_Sticky(bool on)
 {
 	G_ASSERT(!StickySave);
 	GadgetClass *gadget = on ? (Target ? (GadgetClass *)Target : this) : NULL;

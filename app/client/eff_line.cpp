@@ -40,12 +40,12 @@ LineEffectClass::LineEffectClass(ClientClass *client, unsigned id, unsigned star
 	ShrinkTime((shrink_time == 0) ? -1 : shrink_time),
 	GrowA(0.0f),
 	ShrinkA(0.0f),
-	GrowB(0.0f),
-	ShrinkB(0.0f),
+	GrowLinearFactor(0.0f),
+	ShrinkLinearFactor(0.0f),
 	TilingMinLength(WWMath::Max(tiling_min_length, 0.0f)),
 	InvTilingMinLength((tiling_min_length > 0.0f) ? 1.0f / tiling_min_length : 0.0f),
 	TextureTileFactor(0.0f),
-	SubdivisionLevels(0)
+	OriginalSubdivisionLevels(0)
 {
 	SegLineRObj = line;
 	FAIL_IF(!SegLineRObj) return;
@@ -57,16 +57,16 @@ LineEffectClass::LineEffectClass(ClientClass *client, unsigned id, unsigned star
 		grow_accel = WWMath::Clamp(grow_accel, 0.0f, 1.0f);
 		float inv = 1.0f / GrowTime;
 		GrowA = inv * inv * grow_accel;
-		GrowB = (1.0f - grow_accel) * inv;
+		GrowLinearFactor = (1.0f - grow_accel) * inv;
 	}
 	if (ShrinkTime != -1) {
 		shrink_accel = WWMath::Clamp(shrink_accel, 0.0f, 1.0f);
 		float inv = 1.0f / ShrinkTime;
 		ShrinkA = inv * inv * shrink_accel;
-		ShrinkB = (1.0f - shrink_accel) * inv;
+		ShrinkLinearFactor = (1.0f - shrink_accel) * inv;
 	}
 	TextureTileFactor = SegLineRObj->Get_Texture_Tile_Factor();
-	SubdivisionLevels = SegLineRObj->Get_Subdivision_Levels();
+	OriginalSubdivisionLevels = SegLineRObj->Get_Subdivision_Levels();
 	Flags |= 0x180;
 }
 
@@ -147,7 +147,7 @@ void LineEffectClass::Unknown_1C()
 	BinaryEffectClass::Unknown_1C();
 	Vector3 start = SourcePosition;
 	Vector3 end = TargetPosition;
-	Unknown_6E5BB0(&start, &end);
+	Apply_Offsets(&start, &end);
 	Unknown_6E5E00(&start, &end);
 	float length = (end - start).Length();
 	Unknown_6E6030(&start, &end);
@@ -156,7 +156,7 @@ void LineEffectClass::Unknown_1C()
 	if (length < TilingMinLength) {
 		float scale = length * InvTilingMinLength;
 		SegLineRObj->Set_Texture_Tile_Factor(scale * TextureTileFactor);
-		int levels = SubdivisionLevels;
+		int levels = OriginalSubdivisionLevels;
 		while (levels > 0 && scale < 0.5f) {
 			levels--;
 			scale += scale;
@@ -183,7 +183,7 @@ void LineEffectClass::Unknown_20()
 
 
 
-void LineEffectClass::Unknown_6E5BB0(Vector3 *start, Vector3 *end)
+void LineEffectClass::Apply_Offsets(Vector3 *start, Vector3 *end)
 {
 	FAIL_IF(!start || !end) return;
 	if (StartOffset != 0.0f || EndOffset != 0.0f) {
@@ -213,13 +213,13 @@ void LineEffectClass::Unknown_6E5BB0(Vector3 *start, Vector3 *end)
 void LineEffectClass::Unknown_6E5E00(Vector3 *start, Vector3 *end)
 {
 	FAIL_IF(!start || !end) return;
-	unsigned now = Client->Unknown10BC;
+	unsigned now = Client->CurrentTime;
 	if (now < StartTime) {
 		return; }
 	unsigned elapsed = now - StartTime;
 	if (GrowTime != -1 && elapsed < GrowTime) {
-		float f = (elapsed * GrowA + GrowB) * elapsed;
-		if (Get_Flag(14)) {
+		float f = (elapsed * GrowA + GrowLinearFactor) * elapsed;
+		if (Is_Flag_Set(14)) {
 			Vector3::Lerp(*end, *start, f, start);
 		} else {
 			Vector3::Lerp(*start, *end, f, end);
@@ -230,8 +230,8 @@ void LineEffectClass::Unknown_6E5E00(Vector3 *start, Vector3 *end)
 	unsigned shrink_start = Duration - ShrinkTime;
 	if (Duration != -1 && ShrinkTime != -1 && elapsed > shrink_start) {
 		unsigned t = elapsed - shrink_start;
-		float f = (t * ShrinkA + ShrinkB) * t;
-		if (Get_Flag(15)) {
+		float f = (t * ShrinkA + ShrinkLinearFactor) * t;
+		if (Is_Flag_Set(15)) {
 			Vector3::Lerp(*end, *start, f, end);
 		} else {
 			Vector3::Lerp(*start, *end, f, start);
@@ -260,7 +260,7 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 {
 	FAIL_IF(!start || !end) return;
 	FAIL_IF(!Camera) return;
-	if (Get_Flag(16) || Get_Flag(17)) {
+	if (Is_Flag_Set(16) || Is_Flag_Set(17)) {
 		Vector3 view_start;
 		Vector3 view_end;
 		Matrix3D::Transform_Vector(Camera->Get_View_Matrix(), *start, &view_start);
@@ -307,7 +307,7 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 				} else {
 					p = p / ax - p;
 				}
-				if (Get_Flag(16)) {
+				if (Is_Flag_Set(16)) {
 					float s = (float)fabs(depth / view_end.Z);
 					p *= s;
 					Vector3 o(p.X * half.X, p.Y * half.Y, 0.0f);
@@ -336,8 +336,8 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 **	180, '!start || !end' on 188, 215 and 261, '!Camera' on 262. effect.ini's EffectClass 'LineEffect'
 **	(0xB92F4C) is this class: eff_o.cpp's helper 0x6EAC50 makes it for a segmented line model.
 **
-**	Emitted here as well: the base's inline virtuals EffectClass::Unknown_10 0x6E5420,
-**	BinaryEffectClass::Unknown_14 0x6E5440, Unknown_30 0x6E5460 and Unknown_38 0x6E54A0, the
+**	Emitted here as well: the base's inline virtuals EffectClass::As_Unary_Effect 0x6E5420,
+**	BinaryEffectClass::As_Binary_Effect 0x6E5440, Unknown_30 0x6E5460 and Unknown_38 0x6E54A0, the
 **	scalar deleting destructor 0x6E54E0 and the binary end's implicit destructor 0x6E5510 (inlined by
 **	0x6E5600).
 **

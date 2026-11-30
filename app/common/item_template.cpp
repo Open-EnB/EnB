@@ -14,8 +14,9 @@
 #include "matrix3d.h"
 #include "vector4.h"
 #include "..\packets\pkitemba.h"
+#include "item_template.h"
 // 0x831340
-Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
+ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
 	const std::string &name, const std::string &m, const std::string &n) :
 	ItemTemplateID(a),
 	Category(b),
@@ -23,7 +24,7 @@ Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<It
 	ItemType(g),
 	Icon(0),
 	Name(name),
-	Unknown24(m),
+	Description(m),
 	Unknown34(n),
 	GameBasset(e),
 	TechLevel(h),
@@ -42,8 +43,8 @@ Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<It
 		sprintf(section, "BASE-%d", f);
 		char *file = ini.Get_Alloc_String(section, "Icon", 0);
 		if (file) {
-			int width = ini.Get_Int(section, "Width", -1);	// NAME 2: the INI key
-			int height = ini.Get_Int(section, "Height", -1);	// NAME 2: the INI key
+			int width = ini.Get_Int(section, "Width", -1);	// NAME 3 agree qwen+sonnet: the INI key
+			int height = ini.Get_Int(section, "Height", -1);	// NAME 3 agree qwen+sonnet: the INI key
 			Icon = new Bitmap2DObjClass(file, 0, 0, false, false, false, width, height, false);
 			free(file);
 		}
@@ -51,7 +52,7 @@ Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<It
 }
 
 // 0x8316D0
-Unknown831340Class::~Unknown831340Class()
+ItemTemplateClass::~ItemTemplateClass()
 {
 	if (Icon) {
 		Icon->Remove();
@@ -62,24 +63,24 @@ Unknown831340Class::~Unknown831340Class()
 }
 
 // 0x831840
-TextureClass *Unknown831340Class::Unknown_831840()
+TextureClass *ItemTemplateClass::Get_Icon_Texture()
 {
 	if (!Icon) {
 		return(0);
 	}
-	MaterialInfoClass *material = Icon->Get_Material_Info();	// NAME 2: what it holds
-	TextureClass *texture = material->Get_Texture(0);	// NAME 2: what it holds
+	MaterialInfoClass *material_info = Icon->Get_Material_Info();	// NAME 3 agree qwen+sonnet; was material: what it holds
+	TextureClass *texture = material_info->Get_Texture(0);	// NAME 3 agree qwen+sonnet: what it holds
 	if (!texture) {
 		texture = WW3DAssetManager::Get_Instance()->Get_Texture("BLANK.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 	}
-	material->Release_Ref();
+	material_info->Release_Ref();
 	return(texture);
 }
 
 // 0x8318B0: ClientClass's item template list's Find, inlined
-Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client)	// NAME 1: neutral (D10)  // NAME 3 [item_template_id]: ui_manu.cpp's FAIL_IF
+ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
 {
-	HashNodeClass<Unknown831340Class *> *node = client->Unknown831340List.Find(item_template_id);
+	HashNodeClass<ItemTemplateClass *> *node = client->ItemTemplateList.Find(item_template_id);
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -87,7 +88,7 @@ Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client)	//
 }
 
 // 0x831950: three rows of four comma-separated floats
-void Unknown_831950(Matrix3D &transform, const char *text)	// NAME 1: neutral (D10)  // NAME 1 [transform, text]: what 0x7251C0 passes
+void Parse_Matrix(Matrix3D &transform, const char *text)	// NAME 3 agree qwen+sonnet [transform 1 neutral, text 1 neutral]; was Unknown_831950: neutral (D10) / what 0x7251C0 passes
 {
 	char *lasts = 0;
 	char buffer[128];
@@ -109,7 +110,7 @@ void Unknown_831950(Matrix3D &transform, const char *text)	// NAME 1: neutral (D
 ** Notes (reconstruction)
 **
 ** The object after circbuff.cpp (0x830B60-0x830FA0 area), client 0x831340-0x831A6F: ClientClass's item templates
-** (client.h's Unknown831340Class, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
+** (client.h's ItemTemplateClass, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
 ** adds), their lookup 0x8318B0 and 0x831950 (cbasset.ini's Mount transform). No __FILE__ or RTTI in the window: the
 ** file name is PROVISIONAL (D137). 0x8316B0 is the compiler's atexit destructor of the constructor's static
 ** INIClass (0xBF3278, guard 0xBF3270).

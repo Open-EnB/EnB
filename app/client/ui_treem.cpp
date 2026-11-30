@@ -17,7 +17,7 @@
 #include "ui_treem.h"
 #include "..\audio\soundlib.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -85,7 +85,7 @@ UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *lay
 		Unknown64.Unknown_6870E0(line->PlusMinus, id++, view, 1, 0);
 
 		sprintf(name, format, i);
-		line->String = Unknown_BE67C4->Get_Style(name, mesh.Peek_Object());
+		line->String = TheFontManager->Get_Style(name, mesh.Peek_Object());
 
 
 		G_ASSERT(line->String);
@@ -173,10 +173,10 @@ void UITreeMClass::Activate()
 }
 
 
-void UITreeMClass::Unknown_5C()
+void UITreeMClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -192,7 +192,7 @@ bool UITreeMClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			TopIndex = ScrollBar->Unknown_A8();
+			TopIndex = ScrollBar->Get_Value();
 			Dirty = true;
 			return(true);
 		default:
@@ -498,11 +498,11 @@ int UITreeMClass::Find(int id)
 void UITreeMClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
-		ScrollBar->Unknown_675CF0(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	int count = TopCount - 1;
 	if (count != ScrollBar->Unknown0AC) {
-		ScrollBar->Unknown_675CF0(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
 }
 

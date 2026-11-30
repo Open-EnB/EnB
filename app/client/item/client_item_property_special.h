@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_SPECIAL_H  // NAME 3 [client_item_property_special.h]: the client's __FILE__ 0xB78B68
+#ifndef CLIENT_ITEM_PROPERTY_SPECIAL_H  // NAME 2 builder [client_item_property_special.h]: the client's __FILE__ 0xB78B68
 #define CLIENT_ITEM_PROPERTY_SPECIAL_H
 
 #include "..\..\wwlib\refcount.h"
@@ -24,12 +24,12 @@
 #include <vector>
 
 // One line of a special's text (the row 0x538350 makes one text per line; 0x14 bytes)
-struct ClientItemPropertySpecialLineStruct  // NAME 1: what it holds
+struct ClientItemPropertySpecialLineStruct  // NAME 3 agree qwen+sonnet: what it holds
 {
 	ClientItemPropertySpecialLineStruct(const std::string &text, bool bold) : Text(text), Bold(bold) {}	// (inline in the subclasses' Get_Lines)  // NAME 1 [text, bold]: the members'
 
-	std::string Text;																		// +0x00  // NAME 1: what it holds
-	bool Bold;																				// +0x10 (the font gets '_BOLD')  // NAME 1: what it selects
+	std::string Text;																		// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	bool Bold;																				// +0x10 (the font gets '_BOLD')  // NAME 3 agree qwen+sonnet: what it selects
 };
 
 
@@ -70,11 +70,11 @@ public:
 	virtual int Unknown_08();																// +0x08 0x52B650 (Unknown1C)
 	virtual std::string Get_Tooltip();														// +0x0C 0x52B670 (Tooltip)  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52B7F0 (the visitor's slot +0x04)
-	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines() = 0;				// +0x14 (pure; the row's lines, a bold label and its text)  // NAME 1 [Get_Lines]: what the row 0x538350 does with them
-	virtual bool Is_Usable() = 0;															// +0x18 (pure; false: the font gets '_UNUSABLE', a requirement the player does not meet)  // NAME 1 [Is_Usable]: the font's suffix
+	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines() = 0;				// +0x14 (pure; the row's lines, a bold label and its text)  // NAME 3 agree qwen+sonnet: what the row 0x538350 does with them
+	virtual bool Is_Usable() = 0;															// +0x18 (pure; false: the font gets '_UNUSABLE', a requirement the player does not meet)  // NAME 3 agree qwen+sonnet: the font's suffix
 
-	int SortOrder;																			// +0x08 (operator< compares it; 100 for an effect)  // NAME 1 [SortOrder]: what operator< does with it
-	std::string Tooltip;																	// +0x0C (the slot +0x0C answers it, as the attributes' Tooltip)  // NAME 1 [Tooltip]: as ClientItemPropertyAttributeClass's, the same slot
+	int SortOrder;																			// +0x08 (operator< compares it; 100 for an effect)  // NAME 3 agree qwen+sonnet: what operator< does with it
+	std::string Tooltip;																	// +0x0C (the slot +0x0C answers it, as the attributes' Tooltip)  // NAME 3 agree qwen+sonnet: as ClientItemPropertyAttributeClass's, the same slot
 	int Unknown1C;																			// +0x1C (the slot +0x08 answers it; every special passes 0; no reader of it or caller of the slot found in 0x530000-0x570000, the routers or the builder, P-L14-2)  // NAME 1: neutral (D10)
 	int Unknown20;																			// +0x20 (every special passes 1 / true; no reader found, P-L14-2)  // NAME 1: neutral (D10)
 };

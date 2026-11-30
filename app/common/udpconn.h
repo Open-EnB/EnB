@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef UDPCONN_H  // NAME 3 [udpconn.h]: header name assumed from the client's udpconn.cpp
+#ifndef UDPCONN_H  // NAME 2 d24 [udpconn.h]: header name assumed from the client's udpconn.cpp
 #define UDPCONN_H
 
 #include "connect.h"
@@ -35,7 +35,7 @@ class CordConnectingClass;
 struct UDPChannelKeyClass	// NAME 1: describes what it is
 {
 	int Channel;			// NAME 2: what it holds
-	bool Reliable;			// NAME 2: 3 reliable, 4 sequenced
+	bool Reliable;			// NAME 3 agree qwen+sonnet: 3 reliable, 4 sequenced
 
 	bool operator == (const UDPChannelKeyClass &other) const;	// 0x82D880
 };
@@ -70,13 +70,13 @@ public:
 	bool Try_Connect();													// 0x82D240: one step of the handshake  // NAME 2: what it does
 	// The send core: Buffer's message (len bytes) on the channel channel names (0x82D420).
 	bool Send_Data(int len, int channel, int priority, bool reliable, bool close);	// NAME 2: what it does
-	void Open_Fixed_Channel(int channel);								// 0x82D8C0 (channel -2 .. -15)  // NAME 2: what it does
-	bool Is_Fixed_Channel(unsigned int channel);						// 0x82D940: the default or one of the 16  // NAME 2: what it does
+	void Open_Fixed_Channel(int channel);								// 0x82D8C0 (channel -2 .. -15)  // NAME 3 agree qwen+sonnet: what it does
+	bool Is_Fixed_Channel(unsigned int channel);						// 0x82D940: the default or one of the 16  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_82DCB0();											// 0x82DCB0: no caller (Name = "unknown")  // NAME 1 [Unknown_82DCB0]: no caller, no string
 
 	Dictionary<UDPChannelKeyClass, UDPChannelClass> Channels;	// +0x08 NAME 2: the hashed channels
-	Unknown_RateClass InRate;		// +0x40 NAME 2: the bytes in (Receive's samples)
-	Unknown_RateClass OutRate;		// +0x54 NAME 2: the bytes out
+	RateClass InRate;		// +0x40 NAME 2: the bytes in (Receive's samples)
+	RateClass OutRate;		// +0x54 NAME 2: the bytes out
 
 	int LastOut;					// +0x68 NAME 2: the CordCon's BytesSent_ at the last sample
 	int LastIn;						// +0x6C NAME 2: the CordCon's BytesRead_ at the last sample
@@ -93,20 +93,20 @@ public:
 
 // The manager of a UDP server's connections (vtable 0xB08934, constructor 0x82E040): the CordMgr's
 // task made on first use
-class UDPConnectionManagerClass : public ConnectionManagerClass	// NAME 1: after the file udpconn.cpp
+class UDPConnectionManagerClass : public ConnectionManagerClass	// NAME 3 agree qwen+sonnet: after the file udpconn.cpp
 {
 public:
-	UDPConnectionManagerClass();									// 0x82E040
+	UDPConnectionManagerClass();									// 0x82E040	// NAME 3 agree qwen+sonnet
 	virtual ~UDPConnectionManagerClass();							// +0x00 0x82E180 / 0x82E1B0
 };
 
 int Unknown_82E1D0();	// NAME 1 [Unknown_82E1D0]: the CordMgr's pending messages (ClientTask::Run; tsk_game.h)
 
 // The UDP listener (vtable 0xB08958, constructor 0x82E200, 0x0C bytes): handshakes on a port
-class UDPListenerClass : public ConnectionSourceClass	// NAME 1: after the file udpconn.cpp
+class UDPListenerClass : public ConnectionSourceClass	// NAME 3 agree qwen+sonnet: after the file udpconn.cpp
 {
 public:
-	UDPListenerClass();												// 0x82E200
+	UDPListenerClass();												// 0x82E200	// NAME 3 agree qwen+sonnet
 	virtual ~UDPListenerClass();									// +0x00 0x82E360 / 0x82E390
 	virtual bool Is_Listening();									// +0x04 0x82E320
 	virtual unsigned short Get_Port();								// +0x08 0x82E340
@@ -125,11 +125,11 @@ public:
 	private: CordMgrTask();					// 0x82DCE0: makes the CordMgr  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~CordMgrTask(); public:		// +0x04 0x82DD70 / 0x82DDA0: deletes it  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Run();					// +0x30 0x82DF90 ('CordMgr::Run')
-	virtual int Get_Interval();			// +0x34 0x82E020 (100 ms)
-	virtual bool Delete_On_Remove();	// +0x44 0x82DE30 (false)
+	virtual int Get_Run_Interval();			// +0x34 0x82E020 (100 ms)	// NAME 3 agree qwen+sonnet; was Get_Interval
+	virtual bool Should_Delete();	// +0x44 0x82DE30 (false)	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	static CordMgrTask *Init();	// 0x82DE50: the task (added to the kernel) and the CordMgr, once  // NAME 2: what it does
-	static CordMgr *Get_Mgr();			// 0x82DF40  // NAME 2: what it returns
+	static CordMgr *Get_Mgr();			// 0x82DF40  // NAME 3 agree qwen+sonnet: what it returns
 	static void Shutdown_Task();		// 0x82DF60: deletes the task  // NAME 2: what it does
 
 	static CordMgrTask *Task;		// 0xBF16C4  // NAME 2: what it holds

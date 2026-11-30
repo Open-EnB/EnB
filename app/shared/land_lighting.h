@@ -22,7 +22,7 @@
 #include "vector3.h"
 
 // NAME 2: VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74)
-struct LandLightingStruct
+struct LandLightingStruct	// NAME 3 agree qwen+sonnet
 {
 	Vector3		LightColor;		// clamped LightColor x LightIntensity
 	Vector3		SunDirection;	// towards the sun

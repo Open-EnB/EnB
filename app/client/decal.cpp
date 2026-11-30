@@ -15,7 +15,7 @@
 #include "..\..\ww3d2\vertmaterial.h"
 // From the pseudocode; the client's frame 0x39C (section[256]), top-tested section loops (for (;true;)), the pass loop's bound read from swatch.Unknown00
 // @0x75BE00
-void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename)
+void DecalLibraryClass::Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename)
 {
 	Unknown30.Unknown00 = 1;
 	Unknown30.Unknown04[0][0] = NULL;
@@ -24,14 +24,14 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 	Unknown30.Unknown24[0].Set_Fog_Func(ShaderClass::FOG_ENABLE);
 	Unknown30.Unknown34[0] = Create_NEW(new VertexMaterialClass);
 	Unknown30.Unknown34[0]->Set_Lighting(true);
-	Unknown74.Unknown00 = 1;
-	Unknown74.Unknown04[0][0] = NULL;
-	Unknown74.Unknown04[0][1] = NULL;
-	Unknown74.Unknown24[0] = ShaderClass::_PresetOpaqueShader;
-	Unknown74.Unknown24[0].Set_Color_Mask(ShaderClass::COLOR_WRITE_DISABLE);
-	Unknown74.Unknown24[0].Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
-	Unknown74.Unknown24[0].Set_Texturing(ShaderClass::TEXTURING_DISABLE);
-	Unknown74.Unknown34[0] = Create_NEW(new VertexMaterialClass);
+	DefaultMaterial.Unknown00 = 1;
+	DefaultMaterial.Unknown04[0][0] = NULL;
+	DefaultMaterial.Unknown04[0][1] = NULL;
+	DefaultMaterial.Unknown24[0] = ShaderClass::_PresetOpaqueShader;
+	DefaultMaterial.Unknown24[0].Set_Color_Mask(ShaderClass::COLOR_WRITE_DISABLE);
+	DefaultMaterial.Unknown24[0].Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
+	DefaultMaterial.Unknown24[0].Set_Texturing(ShaderClass::TEXTURING_DISABLE);
+	DefaultMaterial.Unknown34[0] = Create_NEW(new VertexMaterialClass);
 
 	FAIL_IF(!decal_texture_ini_filename) return;
 	FAIL_IF(!decal_swatch_ini_filename) return;
@@ -148,10 +148,10 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 	}
 }
 
-#define SECRET_DECALS 1000	// NAME 3: the FAIL_IF's 'i - SECRET_DECALS'
+#define SECRET_DECALS 1000	// NAME 2 builder: the FAIL_IF's 'i - SECRET_DECALS'
 // The decal index's material, tinted (the tint's copy through VertexMaterialClass::Clone, as the client's slots show)
 // @0x75CB10
-void SClientUnknown1334Class::Unknown_75CB10(int i, const Vector4 &color, Unknown619280Class *mat_desc)
+void DecalLibraryClass::Get_Decal_Material(int i, const Vector4 &color, Unknown619280Class *mat_desc)
 {
 	if (i < SECRET_DECALS) {
 		FAIL_IF(i >= (int)TextureArray.size() || i < -(int)SwatchArray.size()) return;
@@ -166,7 +166,7 @@ void SClientUnknown1334Class::Unknown_75CB10(int i, const Vector4 &color, Unknow
 		} else {
 			mat_desc->Unknown04[0][0] = TextureArray[i];
 		}
-		static const float epsilon = 0.00390625f;	// NAME 1 [epsilon]: neutral; a float variable, not a literal: the client compares with fld / fcompp
+		static const float epsilon = 0.00390625f;	// NAME 3 agree qwen+sonnet: neutral; a float variable, not a literal: the client compares with fld / fcompp
 		Vector4 diff = Vector4(1.0f, 1.0f, 1.0f, 1.0f) - color;
 		if (fabs(diff.X) > epsilon || fabs(diff.Y) > epsilon || fabs(diff.Z) > epsilon || fabs(diff.W) > epsilon) {
 			VertexMaterialClass *source = mat_desc->Unknown34[0].Peek();

@@ -7,7 +7,7 @@
 #include "vector3.h"
 #include "..\shared\g_assert.h"
 #include <math.h>
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp): the pointer's position, 0..1  // NAME 1 [x, y]: as scriptedmovie.cpp's
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0): the pointer's position, 0..1
 #include "..\shared\auth_product.h"
 // mousetbl.cpp's table (0xBE7C70, filled by 0x7228C0: 'arrow_blank.tga', 'arrow.tga', 'cursor_w.tga' ...)
 #include "mousetbl.h"
@@ -18,17 +18,17 @@ void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp): the pointer's 
 
 
 
-// What the mouse drags (+0x2C), as far as this file calls it
-class SMouseDragClass  // NAME 1: neutral (D10)
-{
-public:
-	void Unknown_685190();										// 0x685190: let go (slot +0x0C when its +0x10 is set)
-	virtual void Unknown_00();
-	virtual void Unknown_04();
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10(float x, float y);					// +0x10: the pointer moved  // NAME 1 [x, y]: what 0x515440 passes
-};
+#include "drag_mouse.h"	// SMouseDragClass, what the mouse drags (+0x2C)
+
+
+
+
+
+
+
+
+
+
 
 static inline void Release_Model(RenderObjClass *&model)
 {
@@ -40,13 +40,13 @@ static inline void Release_Model(RenderObjClass *&model)
 LoginUnknown18Class::LoginUnknown18Class(int unknown)
 {
 	Unknown00 = unknown;
-	Unknown04 = NULL;
-	Unknown08 = NULL;
-	Unknown0C = -1;
+	CursorModel = NULL;
+	Scene = NULL;
+	CursorIndex = -1;
 	Unknown10 = -1;
 	Unknown14 = -1.0f;
-	Unknown18 = -1.0f;
-	Unknown1C = 0.0f;
+	Y = -1.0f;
+	HotSpotX = 0.0f;
 	Unknown20 = 0.0f;
 	Unknown24 = false;
 	Unknown28 = 0;
@@ -55,40 +55,40 @@ LoginUnknown18Class::LoginUnknown18Class(int unknown)
 
 LoginUnknown18Class::~LoginUnknown18Class()
 {
-	if (Unknown04 != NULL) {
-		Unknown04->Remove();
-		Unknown04->Release_Ref();
-		Unknown04 = NULL;
+	if (CursorModel != NULL) {
+		CursorModel->Remove();
+		CursorModel->Release_Ref();
+		CursorModel = NULL;
 	}
 	if (DragObject != NULL) {
-		DragObject->Unknown_685190();
+		DragObject->Release();
 		DragObject = NULL;
 	}
 }
 
-RenderObjClass *LoginUnknown18Class::Unknown_515080(int cursor)
+RenderObjClass *LoginUnknown18Class::Create_Cursor_Model(int cursor)
 {
-	return(new Bitmap2DObjClass(Unknown_BE7C70[Unknown0C]->Texture, 0.0f, 0.0f, false, false, false, false));
+	return(new Bitmap2DObjClass(Unknown_BE7C70[CursorIndex]->Texture, 0.0f, 0.0f, false, false, false, false));
 }
 
-int LoginUnknown18Class::Unknown_515120(int cursor)
+int LoginUnknown18Class::Set_Cursor(int cursor)
 {
-	int old = Unknown0C;
+	int old = CursorIndex;
 	if (cursor != old) {
 		Matrix3D tm(true);
-		if (Unknown04 != NULL) {
-			tm = Unknown04->Get_Transform();
-			Release_Model(Unknown04);
+		if (CursorModel != NULL) {
+			tm = CursorModel->Get_Transform();
+			Release_Model(CursorModel);
 		}
-		Unknown0C = cursor;
-		Unknown1C = (float)Unknown_BE7C70[cursor]->HotX * -0.0015625f;
+		CursorIndex = cursor;
+		HotSpotX = (float)Unknown_BE7C70[cursor]->HotX * -0.0015625f;
 		Unknown20 = (float)Unknown_BE7C70[cursor]->HotY * -0.0020833334f;
-		Unknown04 = Unknown_515080(cursor);
-		if (Unknown04 != NULL) {
-			Unknown04->Set_Transform(tm);
-			Unknown04->Set_Position(Vector3(Unknown14 + Unknown1C, Unknown18 + Unknown20, 0.0f));
-			if (Unknown08 != NULL) {
-				Unknown04->Add((SceneClass *)Unknown08);
+		CursorModel = Create_Cursor_Model(cursor);
+		if (CursorModel != NULL) {
+			CursorModel->Set_Transform(tm);
+			CursorModel->Set_Position(Vector3(Unknown14 + HotSpotX, Y + Unknown20, 0.0f));
+			if (Scene != NULL) {
+				CursorModel->Add((SceneClass *)Scene);
 			}
 		}
 	}
@@ -96,62 +96,62 @@ int LoginUnknown18Class::Unknown_515120(int cursor)
 }
 
 
-int LoginUnknown18Class::Unknown_515320()
+int LoginUnknown18Class::Get_Cursor()
 {
-	return(Unknown0C);
+	return(CursorIndex);
 }
 
-void *LoginUnknown18Class::Unknown_515340(void *scene)
+void *LoginUnknown18Class::Set_Scene(void *scene)
 {
 	if (DragObject != NULL) {
-		DragObject->Unknown_685190();
+		DragObject->Release();
 		DragObject = NULL;
 	}
-	void *old = Unknown08;
-	if (Unknown04 != NULL) {
-		Unknown04->Remove();
+	void *old = Scene;
+	if (CursorModel != NULL) {
+		CursorModel->Remove();
 	}
-	Unknown08 = scene;
-	if (Unknown04 != NULL && scene != NULL) {
-		Unknown04->Add((SceneClass *)scene);
+	Scene = scene;
+	if (CursorModel != NULL && scene != NULL) {
+		CursorModel->Add((SceneClass *)scene);
 	}
 	return(old);
 }
 
 void LoginUnknown18Class::Unknown_5153B0()
 {
-	if (!Unknown24 && Unknown04 != NULL) {
-		Unknown04->Remove();
-		Unknown04->Release_Ref();
-		Unknown04 = NULL;
+	if (!Unknown24 && CursorModel != NULL) {
+		CursorModel->Remove();
+		CursorModel->Release_Ref();
+		CursorModel = NULL;
 		Unknown24 = true;
 	}
 }
 
 void LoginUnknown18Class::Unknown_515400()
 {
-	if (Unknown24 && Unknown08 != NULL) {
-		int cursor = Unknown0C;
-		Unknown0C = -1;
-		Unknown_515120(cursor);
+	if (Unknown24 && Scene != NULL) {
+		int cursor = CursorIndex;	// NAME 3 agree qwen+sonnet
+		CursorIndex = -1;
+		Set_Cursor(cursor);
 		Unknown24 = false;
 	}
 }
 
-void LoginUnknown18Class::Unknown_515440()
+void LoginUnknown18Class::Update()
 {
 	float x;
 	float y;
 	Unknown_42ECF0(&x, &y);
-	if (fabs(Unknown14 - x) > 0.0001f || fabs(Unknown18 - y) > 0.0001f) {
+	if (fabs(Unknown14 - x) > 0.0001f || fabs(Y - y) > 0.0001f) {
 		Unknown14 = x;
-		Unknown18 = y;
+		Y = y;
 	}
-	if (Unknown04 != NULL) {
-		Unknown04->Set_Position(Vector3(Unknown1C + Unknown14, Unknown20 + Unknown18, 0.0f));
+	if (CursorModel != NULL) {
+		CursorModel->Set_Position(Vector3(HotSpotX + Unknown14, Unknown20 + Y, 0.0f));
 	}
 	if (DragObject != NULL) {
-		DragObject->Unknown_10(Unknown14, Unknown18);
+		DragObject->Update(Unknown14, Y);
 	}
 }
 
@@ -266,17 +266,17 @@ bool LoginUnknown18Class::Unknown_515510(SMouseDragClass *drag)
 {
 	FAIL_IF(!drag) return false;
 
-	FAIL_IF(DragObject) { if (DragObject != NULL) { DragObject->Unknown_685190(); DragObject = NULL; } }
+	FAIL_IF(DragObject) { if (DragObject != NULL) { DragObject->Release(); DragObject = NULL; } }
 	DragObject = drag;
 	return true;
 }
 
 
-bool LoginUnknown18Class::Unknown_5155A0(SMouseDragClass *drag)
+bool LoginUnknown18Class::End_Drag(SMouseDragClass *drag)
 {
 	if (drag == NULL) return false;
 	FAIL_IF(DragObject != drag) return false;
-	DragObject->Unknown_685190();
+	DragObject->Release();
 	DragObject = NULL;
 	return true;
 }

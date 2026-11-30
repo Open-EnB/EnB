@@ -5,7 +5,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
 
-char *SectorTypeNames[SECTOR_COUNT] = {	// 0xBB0AC0  // NAME 1: what it holds
+char *SectorTypeNames[SECTOR_COUNT] = {	// 0xBB0AC0  // NAME 3 agree qwen+sonnet: what it holds
 	"SectorSpace",
 	"SectorPlanet",
 	"SectorGasGiant",
@@ -49,13 +49,13 @@ bool String_To_Value(const char *buf, SectorType *s)
 char *Value_To_String(char *buf, int size, SectorType s)
 {
 	FAIL_IF(!buf) return(NULL);
-	return(Bounded_Strcpy(buf, size, Sector_Type_Name(s)));
+	return(Safe_Strncpy(buf, size, Sector_Type_To_String(s)));
 }
 
 
 
 // 0x84A3B0
-char *Sector_Type_Name(int s)
+char *Sector_Type_To_String(int s)
 {
 	FAIL_IF(s < SECTOR_SPACE || s >= SECTOR_COUNT) return("InvalidSectorType");
 	return(SectorTypeNames[s]);

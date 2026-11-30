@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKREGISTRATIONRESULT_H  // NAME 3 [pkregistrationresult.h]: by convention from its class RegistrationResultPacketClass (thunk order) and its place in retail's object order (after pkdeletecharacter, before gameedit)
+#ifndef PKREGISTRATIONRESULT_H  // NAME 2 d24 [pkregistrationresult.h]: by convention from its class RegistrationResultPacketClass (thunk order) and its place in retail's object order (after pkdeletecharacter, before gameedit)
 #define PKREGISTRATIONRESULT_H
 
 #include "pk.h"

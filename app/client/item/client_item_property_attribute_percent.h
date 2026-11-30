@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_PERCENT_H  // NAME 3 [client_item_property_attribute_percent.h]: assumed from the client's client_item_property_attribute_percent.cpp
+#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_PERCENT_H  // NAME 2 d24 [client_item_property_attribute_percent.h]: assumed from the client's client_item_property_attribute_percent.cpp
 #define CLIENT_ITEM_PROPERTY_ATTRIBUTE_PERCENT_H
 
 #include "..\..\wwlib\refcount.h"
@@ -19,17 +19,17 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributePercentClass : public ClientItemPropertyAttributeClass  // NAME 3: class-from-file (D24) for client_item_property_attribute_percent.cpp
+class ClientItemPropertyAttributePercentClass : public ClientItemPropertyAttributeClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_attribute_percent.cpp
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributePercentClass> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520B20 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 1 [Create]: as the icon's; NAME 3 [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, unknown, base, actual, level]: the builder's
+	static RefCountPtr<ClientItemPropertyAttributePercentClass> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520B20 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's
 
-	ClientItemPropertyAttributePercentClass(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520D00
+	ClientItemPropertyAttributePercentClass(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520D00	// NAME 3 agree qwen+sonnet
 	virtual ~ClientItemPropertyAttributePercentClass();	// 0x520E70 (deleting 0x520E40)
 	virtual std::string Unknown_14();	// +0x14 0x520E90 ('%0.0f%%' of Actual * 100)  // NAME 1: neutral (D10)
 
-	float Base;	// +0x44  // NAME 1: the builder's base
-	float Actual;	// +0x48 (the one shown)  // NAME 1: the builder's actual
+	float Base;	// +0x44  // NAME 3 agree qwen+sonnet: the builder's base
+	float Actual;	// +0x48 (the one shown)  // NAME 3 agree qwen+sonnet: the builder's actual
 };
 
 #endif

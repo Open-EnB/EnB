@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern const int Unknown_B08C9C;			// 0xB08C9C (8: textgadg.h's flags, as ui_registration.cpp declares it)  // NAME 1: neutral (D10)
+
 
 // 0x5D6080
 UIPetitionPlayerEntryClass::UIPetitionPlayerEntryClass(SpaceClientClass *client, int unknown0B8) :
@@ -34,7 +34,7 @@ void UIPetitionPlayerEntryClass::Unknown_54()
 {
 	UIPetitionEntryClass::Unknown_54();
 	PlayerName = Create_NEW(new UIPetitionPlayerNameClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
-	PlayerName->Unknown_5417D0(this);
+	PlayerName->Set_Parent(this);
 	PlayerName->Unknown_54();
 	PlayerName->NameEditor->Next = SubjectEditor;
 	if (View) {
@@ -75,12 +75,12 @@ void UIPetitionPlayerEntryClass::Activate()
 }
 
 // 0x5D6480
-void UIPetitionPlayerEntryClass::Unknown_5C()
+void UIPetitionPlayerEntryClass::Deactivate()
 {
 	if (Active) {
-		UIPetitionEntryClass::Unknown_5C();
+		UIPetitionEntryClass::Deactivate();
 		if (!Active) {
-			PlayerName->Unknown_5C();
+			PlayerName->Deactivate();
 		}
 	}
 }
@@ -176,7 +176,7 @@ void UIPetitionPlayerEntryClass::Unknown_5C()
 void UIPetitionPlayerEntryClass::Unknown_60()
 {
 	if (Confirm) {
-		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 3: the assert's
+		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
 		if (choice) {
 			G_ASSERT(choice == USER_SELECT_OK);
 			Close_Dialog();
@@ -198,7 +198,7 @@ void UIPetitionPlayerEntryClass::Unknown_64()
 bool UIPetitionPlayerEntryClass::Unknown_A0()
 {
 	FAIL_IF(!Get_Client()) return(false);
-	std::string names;	// NAME 1: neutral (D10)
+	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (!PlayerName->Get_Names(names)) {
 		Show_Dialog("PETITION_PLAYER_ENTRY_NO_DATA");
 		return(false);
@@ -206,7 +206,7 @@ bool UIPetitionPlayerEntryClass::Unknown_A0()
 	std::string subject;
 	std::string details;
 	Get_Text(subject, details);
-	int ship_id; ((ClientClass *)Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = ((ClientClass *)Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 1 [ship_id]: neutral (D10)
+	int ship_id; ((ClientClass *)Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = ((ClientClass *)Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }
 
@@ -225,7 +225,7 @@ bool UIPetitionPlayerEntryClass::Close_Dialog()
 // 0x5D6890
 bool UIPetitionPlayerEntryClass::Has_Text(bool warn)
 {
-	std::string names;	// NAME 1: neutral (D10)
+	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (!PlayerName->Get_Names(names)) {
 		if (warn) Show_Dialog("PETITION_PLAYER_ENTRY_NO_DATA");
 		return(false);
@@ -276,16 +276,16 @@ UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
 // 0x5D6BC0
 void UIPetitionPlayerNameClass::Unknown_54()
 {
-	if (Unknown_98("hsi03a", "fa_hsi03a.ini")) {
-		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 1: neutral (D10)
+	if (Load_Interface_Mesh("hsi03a", "fa_hsi03a.ini")) {
+		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER_ENTRY", "IMPORT");
 		button = Add_Button(2, "Entry_Field01", NULL);
 		GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER_ENTRY", "EDIT");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field01"));
-		NameEditor = new UnknownTextGadgetClass(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), Unknown_B08C9C | Unknown_B08CB0, 0);
+		NameEditor = new UnknownTextGadgetClass(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
 		NameEditor->Set_Text("Enter name or click Import Name", 0);
-		NameEditor->Set_Unknown3B(false);
+		NameEditor->Set_Has_Text(false);
 		NameEditor->Set_Unknown58(0.9f);
 
 		Unknown64.Unknown_6870E0(NameEditor, 8, View, 1, 1);
@@ -297,7 +297,7 @@ void UIPetitionPlayerNameClass::Unknown_60()
 {
 	FAIL_IF(!NameEditor) return;
 	if (NameEditor->Active) NameEditor->Set_Text(Unknown_4BE9D0(NameEditor->Get_Text()).c_str(), 0);
-	NameEditor->Unknown_6AAD10();
+	NameEditor->Update();
 }
 
 template<> inline DeltaString *Unknown_Find_Set_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Unknown70) { return(t); } } return(NULL); }	// auxdata.h's Find_Set_Field instance spelled out: its six dead reads (D272, provisional) send rtti.h's Cast 0x5469C0 out of line at both lookups of 0x5D6EE0 (five or seven: not exact)
@@ -312,9 +312,9 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 		case 1:
 			{
 
-				SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3: the FAIL_IF's
+				SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder: the FAIL_IF's
 				FAIL_IF(!sclient) return(true);
-				ClientObjectClass *target = sclient->Get_Target();	// NAME 1: neutral (D10)
+				ClientObjectClass *target = sclient->Get_Target();	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (target && target->Type == 1) {
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 					AuxDataName owner("Owner");
@@ -323,13 +323,13 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 						AuxDataName field("Name");
 						t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
 					}
-					const char *name = t ? t->String : "Unknown";	// NAME 1: neutral (D10)
-					bool append = NameEditor->Unknown3B;	// NAME 1: neutral (D10)
+					const char *name = t ? t->String : "Unknown";	// NAME 3 agree qwen+sonnet: neutral (D10)
+					bool append = NameEditor->TextChanged;	// NAME 3 agree qwen+sonnet: neutral (D10)
 					if (append) {
 						NameEditor->Set_Text("; ", true);
 					}
 					NameEditor->Set_Text(name, append);
-					NameEditor->Unknown3B = true;
+					NameEditor->TextChanged = true;
 					return(true);
 				}
 				sclient->Unknown_74D990(0x13, "Player target must be selected!", 0);
@@ -343,7 +343,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 // 0x5D7150
 bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 {
-	if (!NameEditor->Unknown3B) return(false);
+	if (!NameEditor->TextChanged) return(false);
 	names = NameEditor->Get_Text();
 	if (!UIPetitionEntryClass::Has_Printable(names.c_str(), 2)) {
 		names.erase();

@@ -54,7 +54,7 @@ int DialogPacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkdialog.cpp)
 **
 **	* Client 0x8812D0-0x8816A0 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand (builder P3, 2026-10-26), 6 of 6 exact in appfile.py
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand (builder P3, 2026-10-26), 6 of 6 exact in appfile.py
 **	  match: a length-counted string (Size counts its 0), nstrdup'd by the value constructor, new[]'d by
 **	  the raw one, deleted by the destructor either way; the same shape as opcode 99's.
 **	* The file name is provisional (no assert names it).

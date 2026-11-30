@@ -20,7 +20,7 @@
 #include "..\shared\unknown_4a1590.h"
 
 // opcode 181 (0x00B5, ?): vtable 0xB0A5BC, constructor 0x886D40, 0x54 bytes
-class FindPlayerRequestPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print label 'FindPlayerRequest'
+class FindPlayerRequestPacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's Print label 'FindPlayerRequest'
 {
 public:
 	FindPlayerRequestPacketClass(int unknown0c, const char *name, bool unknown51);	// 0x886C70
@@ -36,7 +36,7 @@ public:
 };
 
 // opcode 182 (0x00B6, ?): vtable 0xB0A5EC, constructor 0x887030, 0x58 bytes
-class FindPlayerResponsePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print label 'FindPlayerResponse'
+class FindPlayerResponsePacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's Print label 'FindPlayerResponse'
 {
 public:
 	FindPlayerResponsePacketClass(int unknown0c, const char *name, bool unknown51, int unknown54);	// 0x886F60

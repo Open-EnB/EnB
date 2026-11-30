@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __GRAPHICS_SETTINGS_H  // NAME 3 [graphics_settings.h]: the client's header path
+#ifndef __GRAPHICS_SETTINGS_H  // NAME 2 builder [graphics_settings.h]: the client's header path
 #define __GRAPHICS_SETTINGS_H
 
 #include "g_assert.h"

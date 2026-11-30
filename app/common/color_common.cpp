@@ -11,7 +11,7 @@
 
 
 
-void Unknown_831A70(int type, Vector3 &color)
+void Get_Chat_Color(int type, Vector3 &color)
 {
 	switch (type) {
 		case 0:
@@ -51,7 +51,7 @@ void Unknown_831A70(int type, Vector3 &color)
 }
 
 // The chat types' names (0xBA928C), in type order
-static const char *Unknown_BA928C[] = {	// NAME 1: neutral (D10)
+static const char *Chat_Type_Names[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BA928C: neutral (D10)
 	"Context",
 	"OOC",
 	"Broadcast",
@@ -80,8 +80,8 @@ static const char *Unknown_BA928C[] = {	// NAME 1: neutral (D10)
 
 bool Unknown_831C80(const char *name, int &type)
 {
-	for (int i = 0; i < (int)(sizeof(Unknown_BA928C) / sizeof(Unknown_BA928C[0])); i++) {
-		if (stricmp(name, Unknown_BA928C[i]) == 0) {
+	for (int i = 0; i < (int)(sizeof(Chat_Type_Names) / sizeof(Chat_Type_Names[0])); i++) {
+		if (stricmp(name, Chat_Type_Names[i]) == 0) {
 			type = i;
 			return(true);
 		}
@@ -93,16 +93,16 @@ bool Unknown_831C80(const char *name, int &type)
 	return(false);
 }
 
-int Unknown_831CF0(int index, bool special)
+int Validate_Decal_Index(int index, bool special)
 {
-	static bool first = true;		// 0xBA9410  // NAME 1: neutral (D10)
+	static bool first = true;		// 0xBA9410  // NAME 3 agree qwen+sonnet: neutral (D10)
 	static int textures;			// 0xBF328C: decal_textures.ini's sections  // NAME 1: neutral (D10)
 	static int swatches;			// 0xBF3294: decal_swatches.ini's sections  // NAME 1: neutral (D10)
 	static int secret;				// 0xBF3290: secret_decal_textures.ini's sections  // NAME 1: neutral (D10)
 	if (first) {
-		INIClass textures_ini("decal_textures.ini");		// NAME 1: neutral (D10)
-		INIClass swatches_ini("decal_swatches.ini");		// NAME 1: neutral (D10)
-		INIClass secret_ini("secret_decal_textures.ini");	// NAME 1: neutral (D10)
+		INIClass textures_ini("decal_textures.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)
+		INIClass swatches_ini("decal_swatches.ini");		// NAME 3 agree qwen+sonnet: neutral (D10)
+		INIClass secret_ini("secret_decal_textures.ini");	// NAME 3 agree qwen+sonnet: neutral (D10)
 		textures = textures_ini.Section_Count();
 		swatches = swatches_ini.Section_Count();
 		secret = secret_ini.Section_Count();

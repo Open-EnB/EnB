@@ -45,7 +45,7 @@ PxWrapper::PxWrapper(DynamicObjectClass *owner, const PxWrapper &src) :
 		}
 	}
 	Unknown_456840(src.Unknown0C);
-	Unknown_456890(src.Unknown0D);
+	Set_Avoidance(src.Unknown0D);
 	Unknown_4567D0(src.Unknown0E);
 }
 
@@ -136,7 +136,7 @@ void PxWrapper::Add_To_List(PxList *list)
 		list->Insert(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Attach(list);
+		(*it)->Add_To_List(list);
 	}
 }
 
@@ -158,7 +158,7 @@ void PxWrapper::Remove()
 		List->Remove(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Detach(List);
+		(*it)->Remove_From_List(List);
 	}
 	List = NULL;
 }
@@ -185,7 +185,7 @@ void PxWrapper::Unknown_456840(bool value)
 }
 
 // 0x456890
-void PxWrapper::Unknown_456890(bool value)
+void PxWrapper::Set_Avoidance(bool value)
 {
 	if (Unknown0D != value) {
 		if (List) {
@@ -205,12 +205,12 @@ std::vector<DynamicObjectClass *> &PxWrapper::Unknown_4568E0()
 	return(CallbackBox->Owners);
 }
 
-static bool Is_Close(const Vector3 &a, const Vector3 &b)  // NAME 2: what it tests
+static bool Is_Close(const Vector3 &a, const Vector3 &b)  // NAME 3 agree qwen+sonnet: what it tests
 {
 	return(WWMath::Fabs(a.X - b.X) < 0.1f && WWMath::Fabs(a.Y - b.Y) < 0.1f && WWMath::Fabs(a.Z - b.Z) < 0.1f);
 }
 
-static bool Is_Close(float a, float b)  // NAME 2: as above
+static bool Is_Close(float a, float b)  // NAME 3 agree qwen+sonnet: as above
 {
 	return(WWMath::Fabs(a - b) < 0.1f);
 }
@@ -242,7 +242,7 @@ static bool Is_Close(float a, float b)  // NAME 2: as above
 
 
 // 0x456900
-void PxWrapper::Unknown_456900(const Vector3 &low, const Vector3 &high)
+void PxWrapper::Update_Avoidance(const Vector3 &low, const Vector3 &high)
 {
 	FAIL_IF(!low.Is_Valid()) return;
 	FAIL_IF(!high.Is_Valid()) return;
@@ -318,7 +318,7 @@ void PxWrapper::Add_Callback(PxCallback *callback)
 {
 	Callbacks.push_back(callback);
 	if (List) {
-		callback->Attach(List);
+		callback->Add_To_List(List);
 	}
 }
 
@@ -330,7 +330,7 @@ bool PxWrapper::Unknown_4575E0(void *callback)
 		return(false);
 	}
 	if (List) {
-		((PxCallback *)callback)->Detach(List);
+		((PxCallback *)callback)->Remove_From_List(List);
 	}
 	Callbacks.erase(it);
 	return(true);
@@ -357,7 +357,7 @@ static void _Collision_Callback(DynamicObjectClass *a, DynamicObjectClass *b, in
 ** reporting to _Collision_Callback, the callback box Test 5 / Mask 5); the copy clones the source's callbacks and
 ** copies its three flags through their setters (which flip bits 8 and 0x10 of the boxes' filters). Update sets the
 ** loose box to the radius around pos and the tight box to radius / sqrt(3) (0.57735026), skipping changes under 0.1,
-** then updates every callback; Unknown_456900 sets the callback box's corners. _Collision_Callback hands each pair
+** then updates every callback; Update_Avoidance sets the callback box's corners. _Collision_Callback hands each pair
 ** of loose boxes (once, the lower address first) to px_collision.cpp's PxCollision::Process.
 **
 ** The vector<PxCallback *> members 0x457780-0x457B30 are this file's instances; 0x456080 (the vector's construct

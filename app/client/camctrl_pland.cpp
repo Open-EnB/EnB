@@ -20,7 +20,7 @@ struct LandClassAccessor : public LandClass {
 	HeightMapClass *Get_Field() const { return Field; }
 };
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v) { return Vector3(tm[0][0]*v.X + tm[0][1]*v.Y + tm[0][2]*v.Z, tm[1][0]*v.X + tm[1][1]*v.Y + tm[1][2]*v.Z, tm[2][0]*v.X + tm[2][1]*v.Y + tm[2][2]*v.Z); } // NAME 1: 794D5E..E8A inline rotation, matching dock helper
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 static int Unknown_B9E3B0 = 0;					// NAME 1: neutral (D10): 0x794A90's section id
 
 // @0x7946D0
@@ -30,7 +30,7 @@ PLandCameraControllerClass::PLandCameraControllerClass(SpaceClientClass *client)
 	Unknown10(0),
 	Unknown14(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7947C0
@@ -46,7 +46,7 @@ PLandCameraControllerClass::~PLandCameraControllerClass()
 void PLandCameraControllerClass::Start()
 {
 	Unknown_794A90();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
 	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 
@@ -70,7 +70,7 @@ void PLandCameraControllerClass::Start()
 
 	FAIL_IF(!effect) return;
 
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Client->AvatarID);
 	} else {
@@ -83,8 +83,8 @@ void PLandCameraControllerClass::Start()
 // @0x794970
 void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
-	if (Client->Unknown10BC - Unknown10 > 4000) {
+	Unknown0C->Update_Camera(pos, rot);
+	if (Client->CurrentTime - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(0x0E);
 		*mode = 2;
 		return;
@@ -95,7 +95,7 @@ void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *
 // @0x7949F0
 void PLandCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 	FAIL_IF(!ship) {
 		return;
@@ -132,8 +132,8 @@ void PLandCameraControllerClass::Unknown_794A90()
 		sprintf(section, "Default");
 	}
 	Vector3 start_pos(0.0f, 0.0f, 0.0f); Vector3 tangent0(0.0f, 0.0f, 0.0f);
-	Vector3 configured_up(0.0f, 0.0f, 0.0f); // NAME 1: 794CB9..D00 stores; 7950EE/FC copy into constructor start_up
-	Vector3 end_pos(0.0f, 0.0f, 0.0f); // NAME 1: 794D5A..94 saved endpoint translation
+	Vector3 configured_up(0.0f, 0.0f, 0.0f); // NAME 3 agree qwen+sonnet: 794CB9..D00 stores; 7950EE/FC copy into constructor start_up
+	Vector3 end_pos(0.0f, 0.0f, 0.0f); // NAME 3 agree qwen+sonnet: 794D5A..94 saved endpoint translation
 	Vector3 tangent1(0.0f, 0.0f, 0.0f);
 	Vector3 up_dir(0.0f, 0.0f, 1.0f);
 	start_pos.X = ini.Get_Float(section, "SX", -1000.0f); start_pos.Y = ini.Get_Float(section, "SY", -1000.0f);
@@ -145,25 +145,25 @@ void PLandCameraControllerClass::Unknown_794A90()
 	ship_tm.Set_Translation(Vector3(0.0f, 0.0f, 0.0f));
 	start_pos = end_pos + Unknown_Rotate(ship_tm, start_pos);
 	tangent1.X = speed_fwd;
-	Vector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; // NAME 1: 794E3A..E92 rotation-return object copied to raw tangent
-	Vector3 normalized = rotated; normalized.Normalize(); // NAME 1: 794E96..EF7 result before down product
+	Vector3 rotated = Unknown_Rotate(ship_tm, tangent1); tangent1 = rotated; // NAME 3 agree qwen+sonnet: 794E3A..E92 rotation-return object copied to raw tangent
+	Vector3 normalized = rotated; normalized.Normalize(); // NAME 3 agree qwen+sonnet: 794E96..EF7 result before down product
 	tangent0 = normalized * speed_fwd + Vector3(0.0f, 0.0f, -1.0f) * speed_down;
 	up_dir = ship_tm * up_dir;
 	Vector3 cam_pos = end_pos;
-	cam_pos.X += (Unknown_BDB1C0.Get_Float() - 0.5f) * 500.0f; cam_pos.Y += (Unknown_BDB1C0.Get_Float() - 0.5f) * 500.0f;
-	cam_pos.Z += (Unknown_BDB1C0.Get_Float() - 0.5f) * 500.0f;
+	cam_pos.X += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f; cam_pos.Y += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f;
+	cam_pos.Z += (The_Camera_Random.Get_Float() - 0.5f) * 500.0f;
 
 	float h = hm->Get_Height(cam_pos);
 	if (cam_pos.Z < h + 100.0f) {
 		cam_pos.Z = h + 100.0f;
 	}
 
-	{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
+	{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
 	Unknown0C->Unknown14 = true;
-	Unknown0C->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->TargetID = Client->AvatarID;
+	Unknown0C->Start();
 
-	Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, configured_up, up_dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	spline->Add_Key(start_pos, 0.0f); spline->Set_Tangents(0, tangent0, tangent0);
 	spline->Add_Key(end_pos, 1.0f);

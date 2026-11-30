@@ -200,7 +200,10 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   `pad-held`, never lost; no landing retunes (`wt.py bring-over --sendpad` is off), no builder sweeps, no
   accepted-corrections entry during the run. When draining, with no builder running: `auxpad.py sweep --lockfree`,
   `auxpad.py set N`, `sendpad.py --lockfree`, one verify, commit (`--lockfree` refuses outside a git worktree: from
-  the main tree use `--hold --pool 1`). The pad bullets below predate D279 and apply only
+  the main tree use `--hold --pool 1`). Before the sweep, re-measure the list (D294): `tools/vc6/residue.py run
+  --pool 7 --match-jobs 10`, `report`, `write` (35-45 min; the pool must be quiet: no builder, no verify service
+  run; it aborts if HEAD moves, so commit nothing meanwhile), then drop each accepted-corrections entry the list
+  now holds. The pad bullets below predate D279 and apply only
   to that one sweep or to a landing run with `--sendpad`.
 - **A branch that commits its own SEND_SYMBOL_PAD cannot land once that value does not hold on the run head:** the
   landing's retune leaves tools/re/auxroots.py dirty and wt.py's regen_and_commit refuses ("regenerating changed other
@@ -264,7 +267,15 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   needs it (a conflict, a landed parent); bring-over cherry-picks unrebased branches itself. Read the whole rebase
   log, not its last line: `grep WARNING` shows "the branch loses N address(es) outright", which names a real
   interaction with landed code and would refuse the whole batch that branch is in. bring-over has no accept flag: a
-  user-accepted address must be an entry in `docs/data/accepted-corrections.json` on the target first.
+  user-accepted address must be an entry in `docs/data/accepted-corrections.json` on the target first. An entry
+  the builder committed in its own branch does not count: cherry-pick that commit onto the target, `wt.py rebase`
+  (the duplicate drops), then land.
+- **The naming check refuses retyped lines:** a retype across many files touches lines carrying old untagged
+  declarations, and bring-over refuses them all. Brief such builders to run `declcensus.py --changed <run head>`
+  before reporting.
+- **Parallel items on one tree need fence lists** (each item's files, written once; a re-derive script that
+  rewrites the item lists shifts the sets). Two items sharing a file conflict at landing: the later one rebases and
+  takes the landed side.
 - **After `wt.py rebase`, HEAD's ledger is the record commit that already recorded sclient.cpp's loss,** so sendpad.py's
   watch set misses the lost addresses and its printed window is wrong: read the per-value table in
   `.work/log/sendpad.log` for the values where 0x758210, 0x702240 and 0x74D990 are all exact, and set the middle of that window.

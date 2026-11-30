@@ -14,11 +14,11 @@
 #pragma once
 #endif
 
-#ifndef PROF_H  // NAME 3 [prof.h]: header name assumed from the client's prof.cpp
+#ifndef PROF_H  // NAME 2 d24 [prof.h]: header name assumed from the client's prof.cpp
 #define PROF_H
 
-enum ProfessionType {};			// NAME 3: the client's Type_Name 'ProfessionType'
-enum ProfessionBitFieldType {};	// NAME 3: the client's Type_Name 'ProfessionBitFieldType'
+enum ProfessionType {};			// NAME 3 agree qwen+sonnet: the client's Type_Name 'ProfessionType'
+enum ProfessionBitFieldType {};	// NAME 2 builder: the client's Type_Name 'ProfessionBitFieldType'
 
 const char *Type_Name(ProfessionType value);								// 0x848CA0
 bool String_To_Value(const char *text, ProfessionType *value);			// 0x848CC0 ('Merchant' is 1 too)

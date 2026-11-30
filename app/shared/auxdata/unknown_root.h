@@ -25,7 +25,7 @@
 class LinearBuffer;
 class PolicyClass;
 class PolicyStateClass;
-class ChangeTableClass;
+class DeltaChangeTableClass;
 
 // vtable 0xAEAB88 (DeltaContainer's 0xAEABE4 with its own destructor), size 0xA0
 // NAME 1: neutral; the root of every aux-data tree (vtable 0xAEAB88). Hints: C# AuxRoot (the reference game model; a schema object, not this class), Net-7 has none (its roots derive from AuxBase directly)
@@ -35,9 +35,9 @@ public:
 	UnknownRootClass(int unknown, const char *name);		// 0x4A3BD0
 	virtual ~UnknownRootClass() {}							// +0x04 0x4A3D30 (deleting 0x4A3D00): inline, as every root's destructor has it (0x6FBA30 ...); only the deleting destructor and unwind funclets call the copy
 
-	// 0x4A3D50: an update of what changed since the last (DeltaCollectorClass, encode.cpp), in the
+	// 0x4A3D50: an update of what changed since the last (UpdateCollectorClass, encode.cpp), in the
 	// record form or the tree form, whichever is smaller; 0 when there is nothing to send
-	LinearBuffer *Encode(PolicyClass *policy, ChangeTableClass *changes);  // NAME 2: describes what it does
+	LinearBuffer *Encode(PolicyClass *policy, DeltaChangeTableClass *changes);  // NAME 2: describes what it does
 
 	int Unknown9C;					// +0x9C the constructor's int (the factory's second argument)
 };
@@ -51,17 +51,17 @@ class UnknownSendRootClass : public UnknownRootClass
 public:
 	UnknownSendRootClass(int unknown, const char *name);	// 0x4A3FF0 (name isn't used: the client's root is named "Hull")
 	virtual ~UnknownSendRootClass();							// +0x04 0x4A4590 (deleting 0x4A4080)
-	virtual void Initialize();										// +0x48 0x4A40B0  // NAME 3: override of the NAME 5 virtual
+	virtual void Initialize();										// +0x48 0x4A40B0  // NAME 2 d24: override of the NAME 5 virtual
 	// 0x4A4660 (no caller in the client): sets the change table's time, rescans it when a field
 	// moved, and encodes when something changed
 	LinearBuffer *Encode_Changes(unsigned int time);  // NAME 2: describes what it does
 
-	PolicyClass *Policy;					// +0xA0  // NAME 2: describes what it does
-	PolicyStateClass *UnknownA4;	// +0xA4 the policy's state (0x4AF190's, 0x14 bytes)
-	ChangeTableClass *Changes;			// +0xA8  // NAME 2: describes what it does
+	PolicyClass *Policy;					// +0xA0  // NAME 3 agree qwen+sonnet: describes what it does
+	PolicyStateClass *PolicyState;	// +0xA4 the policy's state (0x4AF190's, 0x14 bytes)	// NAME 3 agree qwen+sonnet; was UnknownA4
+	DeltaChangeTableClass *Changes;			// +0xA8  // NAME 2: describes what it does
 };
 
-// The aux-data clock 0x4A3B40: milliseconds since its first call (timeGetTime).
-unsigned int Unknown_Get_Ticks();
+#include "unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+
 
 #endif //__UNKNOWN_ROOT_H

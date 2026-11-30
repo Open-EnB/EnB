@@ -45,15 +45,15 @@ UIPetitionEntryClass::~UIPetitionEntryClass()
 // 0x5D4890
 void UIPetitionEntryClass::Unknown_54()
 {
-	if (Unknown_98("hsi02a", "fa_hsi02a.ini")) {
+	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B83EC8[i - 1], Unknown_B83EDC[i - 1]);	// NAME 1: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B83EC8[i - 1], Unknown_B83EDC[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_ENTRY", Unknown_B83EC8[i - 1]);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Slider = new GadgetSlider(false);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
-		Slider->Unknown_66FA90(0, 0, true);
+		Slider->Attach(InterfaceMesh, 0, 0);
+		Slider->Set_Range(0, 0, true);
 		RefCountPtr<RenderObjClass> message = Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("message"));
 		DetailsEditor = new TextEditorGadget(this, message, "UI_PETITION_STUCK_EDIT_FONT", Slider, 0x400, "Click here and enter description of problem, then press Submit to send...");
 		GadgetClass::Set_Tooltip(DetailsEditor, "UI_PETITION_ENTRY", "DETAILS");
@@ -61,7 +61,7 @@ void UIPetitionEntryClass::Unknown_54()
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
 		SubjectEditor = new UnknownTextGadgetClass(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
 		SubjectEditor->Set_Text("Enter Subject Here", 0);
-		SubjectEditor->Set_Unknown3B(false);
+		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
 
 		Unknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);
@@ -79,9 +79,9 @@ void UIPetitionEntryClass::Activate()
 }
 
 // 0x5D4C40
-void UIPetitionEntryClass::Unknown_5C()
+void UIPetitionEntryClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 
@@ -154,10 +154,10 @@ void UIPetitionEntryClass::Unknown_5C()
 void UIPetitionEntryClass::Unknown_60()
 {
 	FAIL_IF(!SubjectEditor) return;
-	DetailsEditor->Unknown_672AD0();
-	SubjectEditor->Unknown_6AAD10();
-	if (SubjectEditor->Unknown39) {
-		SubjectEditor->Unknown39 = false;
+	DetailsEditor->Update();
+	SubjectEditor->Update();
+	if (SubjectEditor->EnterPressed) {
+		SubjectEditor->EnterPressed = false;
 		DetailsEditor->Take_Focus();
 	}
 	if (Confirm) {
@@ -171,7 +171,7 @@ void UIPetitionEntryClass::Unknown_60()
 				{
 					((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Petition canceled.", 0);
 					int closed = Pending;
-					Unknown_5C();
+					Deactivate();
 					Closed = closed;
 					close = true;
 				}
@@ -209,7 +209,7 @@ bool UIPetitionEntryClass::Process_Input(int key)
 				Pending = 1;
 				return(true);
 			}
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 1:
@@ -219,7 +219,7 @@ bool UIPetitionEntryClass::Process_Input(int key)
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (Has_Text(true) && Unknown_A0()) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 2;
 				return(true);
 			}
@@ -246,7 +246,7 @@ void UIPetitionEntryClass::Unknown_94()
 			Pending = 2;
 		}
 	} else if (!Confirm) {
-		Unknown_5C();
+		Deactivate();
 		Closed = 2;
 	}
 }
@@ -254,8 +254,8 @@ void UIPetitionEntryClass::Unknown_94()
 // 0x5D4FD0
 bool UIPetitionEntryClass::Has_Text(bool warn)
 {
-	if (!DetailsEditor->Unknown60 && SubjectEditor->Unknown3B) {
-		std::string text = DetailsEditor->Get_Text();	// NAME 1: neutral (D10)
+	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
+		std::string text = DetailsEditor->Get_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (Has_Printable(text.c_str(), 3)) {
 			text = SubjectEditor->Get_Text();
 			if (Has_Printable(text.c_str(), 3)) {
@@ -340,7 +340,7 @@ bool UIPetitionEntryClass::Close_Dialog()
 bool UIPetitionEntryClass::Has_Printable(const char *text, unsigned int count)
 {
 	if (!text && !*text) return(false);
-	unsigned int found = 0;	// NAME 1: neutral (D10)
+	unsigned int found = 0;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (; *text; text++) {
 		if (*text > ' ' && ++found > count) return(true);
 	}

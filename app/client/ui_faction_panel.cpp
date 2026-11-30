@@ -12,7 +12,7 @@
 #include "ui_faction_panel.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -23,12 +23,12 @@ UIFactionPanelClass::UIFactionPanelClass(SpaceClientClass *client) :
 	WrapGroup(NULL)
 {
 	Unknown_BE67BC->Load("fa_tsi30a.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 UIFactionPanelClass::~UIFactionPanelClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi30a.ini");
 }
 
@@ -77,7 +77,7 @@ void UIFactionPanelClass::Unknown_54()
 {
 	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT01", 0x55, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
-	WrapGroup = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
+	WrapGroup = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 	G_ASSERT(WrapGroup);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 2, View, 1, 0);
@@ -89,7 +89,7 @@ bool UIFactionPanelClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 	}
 	return(false);
@@ -98,8 +98,8 @@ bool UIFactionPanelClass::Process_Input(int key)
 void UIFactionPanelClass::Set_Faction(const std::string &faction)
 {
 	if (WrapGroup) {
-		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", CFactionDatabaseClass::Get_Name(faction).c_str());
-		WrapGroup->Unknown_6D0A70("WRAP_DESC_TSI30B", CFactionDatabaseClass::Get_Description(faction).c_str());
+		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", FactionDatabaseClass::Get_Name(faction).c_str());
+		WrapGroup->Unknown_6D0A70("WRAP_DESC_TSI30B", FactionDatabaseClass::Get_Description(faction).c_str());
 	}
 	Activate();
 }

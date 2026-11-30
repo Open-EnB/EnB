@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_RENDER_OBJECT_H  // NAME 3 [dynamic_window_render_object.h]: header name assumed from the client's dynamic_window_render_object.cpp
+#ifndef DYNAMIC_WINDOW_RENDER_OBJECT_H  // NAME 2 d24 [dynamic_window_render_object.h]: header name assumed from the client's dynamic_window_render_object.cpp
 #define DYNAMIC_WINDOW_RENDER_OBJECT_H
 
 #include "..\..\wwlib\refcount.h"
@@ -39,7 +39,7 @@ class DynamicWindowContainerClass  // NAME 1: from the asserts' 'child' / 'paren
 public:
 	virtual void Child_Changed(DynamicWindowElement &child) = 0;							// +0x00 (0x516CA0: 'Contents.Peek() == &child')  // NAME 1 [Child_Changed, child]: the assert's 'child'
 	virtual void Remove_All_Children(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 1 [Remove_All_Children, recursive]: what 0x516CF0 does
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 1 [Remove_Child]: the FAIL_IF's 'child'
+	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'child'
 };
 
 // A piece of a window (abstract: 22 slots; the render-object elements add +0x58 / +0x5C)
@@ -70,10 +70,10 @@ public:
 };
 
 // An element shown by a render object (0x4C bytes)
-class DynamicWindowRenderObjectClass : public DynamicWindowElement  // NAME 2 [DynamicWindowRenderObjectClass]: class from file (D24), dynamic_window_render_object.cpp
+class DynamicWindowRenderObjectClass : public DynamicWindowElement  // NAME 3 agree qwen+sonnet: class from file (D24), dynamic_window_render_object.cpp
 {
 public:
-	DynamicWindowRenderObjectClass(unsigned int flags);											// 0x51C930  // NAME 1 [flags]: +0x3C
+	DynamicWindowRenderObjectClass(unsigned int flags);											// 0x51C930  // NAME 3 agree qwen+sonnet [flags 1 neutral]: +0x3C
 	virtual ~DynamicWindowRenderObjectClass();													// 0x51C9D0
 
 	virtual void Set_Min_Size(const Vector2 &min_size);										// +0x08 0x51CA50
@@ -105,11 +105,11 @@ public:
 
 protected:
 	RefCountPtr<RenderObjClass> RenderObject;													// +0x08 (FAIL_IF '!RenderObject')
-	Vector2 MinSize;																			// +0x0C  // NAME 1 [MinSize]: Set_Min_Size's
-	Vector2 NaturalSize;																		// +0x14  // NAME 1 [NaturalSize]: twice the model's box extent (0x51D0D0)
-	Vector2 Size;																				// +0x1C  // NAME 1 [Size]: Get_Size's
-	Vector3 Offset;																				// +0x24  // NAME 1 [Offset]: Set_Position adds it (the model's top-left corner, 0x51D0D0)
-	Vector3 LayoutOffset;																		// +0x30  // NAME 1 [LayoutOffset]: Layout's Fit_Size result
+	Vector2 MinSize;																			// +0x0C  // NAME 3 agree qwen+sonnet: Set_Min_Size's
+	Vector2 NaturalSize;																		// +0x14  // NAME 3 agree qwen+sonnet: twice the model's box extent (0x51D0D0)
+	Vector2 Size;																				// +0x1C  // NAME 3 agree qwen+sonnet: Get_Size's
+	Vector3 Offset;																				// +0x24  // NAME 3 agree qwen+sonnet: Set_Position adds it (the model's top-left corner, 0x51D0D0)
+	Vector3 LayoutOffset;																		// +0x30  // NAME 3 agree qwen+sonnet: Layout's Fit_Size result
 	unsigned int Flags;																			// +0x3C  // NAME 1 [Flags]
 	bool Dirty;																					// +0x40  // NAME 1 [Dirty]
 	int Level;																					// +0x44  // NAME 1 [Level]

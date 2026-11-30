@@ -19,19 +19,19 @@
 #include "pk.h"
 
 // opcode 55 (0x0037, CLIENT_AVATAR): vtable 0xB09D1C, constructor 0x877470, 0x14 bytes
-class ClientAvatarPacketClass : public UnknownPacketBaseClass
+class ClientAvatarPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	ClientAvatarPacketClass(int avatar_id);	// 0x877370  // NAME 2: the stores (no caller left)
+	ClientAvatarPacketClass(int avatar_id);	// 0x877370  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	ClientAvatarPacketClass(PacketClass *raw);	// 0x877470
 	virtual PacketClass *Encode();	// +0x04 0x877500  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733590 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8775C0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8775E0
-	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x877400
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x877400
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int Unknown10;	// +0x10
+	int AvatarID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID='
+	int Channel;	// +0x10	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
 #endif

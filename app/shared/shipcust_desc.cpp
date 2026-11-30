@@ -93,7 +93,7 @@ bool ShipCustDescClass::Read(LinearBuffer *buffer)
 }
 
 // 0x4F6510
-int ShipCustDescClass::Get_Size()
+int ShipCustDescClass::Get_Encoded_Size()
 {
 	return(0xC2);
 }
@@ -190,13 +190,13 @@ void ShipCustSettingsClass::Unknown_00(KVEncoderClass *object)
 #include "unknown_4a1590.h"
 
 // The metals by name (0xB75D70)
-struct ShipCustMetalNameStruct	// NAME 1: what it holds
+struct ShipCustMetalNameStruct	// NAME 3 agree qwen+sonnet: what it holds
 {
 	const char *Name;
 	ShipCustomizationMetal Metal;
 };
 
-static ShipCustMetalNameStruct ShipCustMetalNames[] = {	// NAME 1: what it holds
+static ShipCustMetalNameStruct ShipCustMetalNames[] = {	// NAME 3 agree qwen+sonnet: what it holds
 	{ "none", METAL_NONE },
 	{ "chrome", METAL_CHROME },
 	{ "bronze", METAL_BRONZE },
@@ -378,11 +378,11 @@ char *Value_To_String(char *buf, int size, const ShipCustomizationMetal &value)
 {
 	for (ShipCustMetalNameStruct *entry = ShipCustMetalNames; entry->Name != NULL; entry++) {
 		if (entry->Metal == value) {
-			return(Bounded_Strcpy(buf, size, entry->Name));
+			return(Safe_Strncpy(buf, size, entry->Name));
 		}
 	}
 	G_ASSERT(0);
-	return(Bounded_Strcpy(buf, size, "none"));
+	return(Safe_Strncpy(buf, size, "none"));
 }
 
 

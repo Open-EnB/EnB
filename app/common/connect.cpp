@@ -30,20 +30,20 @@ static PacketHeaderClass Header;
 #include <winsock.h>
 #include <stdio.h>
 
-void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Unknown_Debug_End_Step(const char *text);		// NAME 1 [Unknown_Debug_End_Step]: 0x50A1E0 (dbgmgr.cpp)
+#include "..\dbgmgr\dbgmgr.h"
+
 
 #include "network_ini.h"
 INIClass NetworkINIClass::Network_INI;	// 0xBE8EA8: network.ini (S: the assert l.395)
-static char Host_Name[256];				// 0xBE8EBC: gethostname's  // NAME 2: what it holds
-static char Local_Address[16];			// 0xBE8FBC: the local address as text  // NAME 2: what it holds
+static char Host_Name_Buffer[256];				// 0xBE8EBC: gethostname's  // NAME 3 agree qwen+sonnet; was Host_Name: what it holds
+static char Local_Address_Text[16];			// 0xBE8FBC: the local address as text  // NAME 3 agree qwen+sonnet; was Local_Address: what it holds
 static unsigned long Local_IP = 0xFFFFFFFF;	// 0xBA82A8 (host order; 0 when the host name doesn't resolve)  // NAME 2: what it holds
 
 bool Is_Local(const char *name);										// 0x821930  // NAME 2: what it does
 
-static unsigned short Next_Port = 3500;	// 0xBA82AC: the next port the manager factory probes  // NAME 2: what it holds
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+static unsigned short Next_Probe_Port = 3500;	// 0xBA82AC: the next port the manager factory probes  // NAME 3 agree qwen+sonnet; was Next_Port: what it holds
+
+
 
 
 
@@ -75,7 +75,7 @@ void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0
 
 // The connection to a server named in network.ini (MasterServer, ChatServer, SectorServer ...):
 // its section's Name and Port, or -SERVER_ADDR / -GLOBAL_ADDR's address
-ConnectionClass *Create_Connection(const char *server_type, bool connect)	// NAME 2: what it does
+ConnectionClass *Create_Connection(const char *server_type, bool connect)	// NAME 3 agree qwen+sonnet: what it does
 {
 	G_ASSERT(server_type);
 	INIClass &ini = NetworkINIClass::Get_Network_INI();
@@ -111,7 +111,7 @@ ConnectionClass *Create_Connection(const char *server_type, bool connect)	// NAM
 }
 
 // The same by address (0x821400), unlogged
-ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool encrypt, bool connect)	// NAME 2: what it does
+ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool encrypt, bool connect)	// NAME 3 agree qwen+sonnet: what it does
 {
 	in_addr address;
 	address.s_addr = htonl(ip);
@@ -160,7 +160,7 @@ ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool e
 
 // The connection itself: -PROTOCOL picks the transport (MEMORY when the server runs in this process,
 // UDP, else TCP; ChatServer and GlobalServer_Client always TCP), then the optional wrappers
-ConnectionClass *Create_Connection(const char *name, unsigned short port, bool encrypt, bool log, const char *server_type, bool connect)	// NAME 2: what it does
+ConnectionClass *Create_Connection(const char *name, unsigned short port, bool encrypt, bool log, const char *server_type, bool connect)	// NAME 3 agree qwen+sonnet: what it does
 {
 	G_ASSERT(name);
 	char buffer[256];
@@ -229,7 +229,7 @@ ConnectionClass *Create_Connection(const char *name, unsigned short port, bool e
 		new_connection = new PacketStatsConnection(new_connection);
 		G_ASSERT(new_connection);
 	}
-	Unknown_Debug_End_Step("done");
+	Debug_End_Step("done");
 	return(new_connection);
 }
 
@@ -238,12 +238,12 @@ ConnectionClass *Create_Connection(const char *name, unsigned short port, bool e
 
 
 // This host's name (0x821900) and address (0x821890), asked once
-const char *Get_Host_Name()	// NAME 2: what it does
+const char *Get_Host_Name()	// NAME 3 agree qwen+sonnet: what it does
 {
-	if (Host_Name[0] == 0) {
-		gethostname(Host_Name, sizeof(Host_Name));
+	if (Host_Name_Buffer[0] == 0) {
+		gethostname(Host_Name_Buffer, sizeof(Host_Name_Buffer));
 	}
-	return(Host_Name);
+	return(Host_Name_Buffer);
 }
 
 unsigned long Get_Local_IP()	// NAME 2: what it does
@@ -355,17 +355,17 @@ unsigned long Get_Local_IP()	// NAME 2: what it does
 bool Is_Local(const char *name)
 {
 	G_ASSERT(name);
-	if (Local_Address[0] == 0) {
+	if (Local_Address_Text[0] == 0) {
 		in_addr address;
 		address.s_addr = htonl(Get_Local_IP());
 		const char *text = inet_ntoa(address);
 		if (text != 0) {
-			strcpy(Local_Address, text);
+			strcpy(Local_Address_Text, text);
 		} else {
-			strcpy(Local_Address, "127.0.0.1");
+			strcpy(Local_Address_Text, "127.0.0.1");
 		}
 	}
-	if (strcmp(name, Local_Address) == 0) return(true);
+	if (strcmp(name, Local_Address_Text) == 0) return(true);
 	if (stricmp(name, Get_Host_Name()) == 0) return(true);
 	if (stricmp(name, "localhost") == 0) return(true);
 	if (strcmp(name, "127.0.0.1") == 0) return(true);
@@ -485,8 +485,8 @@ bool BufferedConnectionClass::Is_Dead()
 
 // ConnectionManagerClass (vtable 0xB085D0, 0x28 bytes): connections polled round robin
 ConnectionManagerClass::ConnectionManagerClass() :
-	RoundRobin(0),
-	Current(0),
+	LastIndex(0),
+	CurrentConnection(0),
 	Unknown1C(false),
 	Name(0),
 	Listener(0)
@@ -543,7 +543,7 @@ void ConnectionManagerClass::Set_Listener(ConnectionSourceClass *listener)
 }
 
 
-void ConnectionManagerClass::Accept_New(std::list<ConnectionClass *> *accepted)
+void ConnectionManagerClass::Accept_Connections(std::list<ConnectionClass *> *accepted)
 {
 	while (Listener != 0) {
 		ConnectionClass *connection = Listener->Accept();
@@ -611,14 +611,14 @@ UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
 	int count = Connections.size();
 	for (int i = 0; i < count; i++) {
 		int index;
-		if (next) index = (RoundRobin + 1 + i) % count;
-		else index = (RoundRobin + i) % count;
+		if (next) index = (LastIndex + 1 + i) % count;
+		else index = (LastIndex + i) % count;
 		ConnectionEntryClass &entry = Connections[index];
 		if (!entry.Marked && !entry.Connection->Is_Dead()) {
 			UnknownPacketBaseClass *packet = entry.Connection->Peek();
 			if (packet != 0) {
-				RoundRobin = index;
-				Current = entry.Connection;
+				LastIndex = index;
+				CurrentConnection = entry.Connection;
 				return(packet);
 			}
 		}
@@ -634,16 +634,16 @@ UnknownPacketBaseClass *ConnectionManagerClass::Get_Packet(bool next)
 	if (retval == 0) {
 		return(0);
 	}
-	UnknownPacketBaseClass *testpacket = Connections[RoundRobin].Connection->Receive();
+	UnknownPacketBaseClass *testpacket = Connections[LastIndex].Connection->Receive();
 	G_ASSERT(retval == testpacket);
 	return(retval);
 }
 
 UnknownPacketBaseClass *ConnectionManagerClass::Receive()
 {
-	if (RoundRobin < (int)Connections.size()) {
-		ConnectionEntryClass &entry = Connections[RoundRobin];
-		if (entry.Connection == Current) return(entry.Connection->Receive());
+	if (LastIndex < (int)Connections.size()) {
+		ConnectionEntryClass &entry = Connections[LastIndex];
+		if (entry.Connection == CurrentConnection) return(entry.Connection->Receive());
 	}
 	return(0);
 }
@@ -726,8 +726,8 @@ bool ConnectionManagerClass::Remove_Connection(ConnectionClass *connection)
 	FAIL_IF(!connection) return(false);
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
 		if (it->Connection == connection) {
-			if (it - Connections.begin() < RoundRobin) {
-				RoundRobin--;
+			if (it - Connections.begin() < LastIndex) {
+				LastIndex--;
 			}
 			Connections.erase(it);
 			return(true);
@@ -761,8 +761,8 @@ bool ConnectionManagerClass::Destroy_Connection(ConnectionClass *connection)
 	FAIL_IF(!connection) return(false);
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
 		if (it->Connection == connection) {
-			if (it - Connections.begin() < RoundRobin) {
-				RoundRobin--;
+			if (it - Connections.begin() < LastIndex) {
+				LastIndex--;
 			}
 			Connections.erase(it);
 			connection->Disconnect();
@@ -798,15 +798,15 @@ bool ConnectionManagerClass::Is_Managed(ConnectionClass *connection)
 }
 
 // The round robin's index through std::distance: its budget keeps the list's _Construct 0x823DB0 out of line
-bool ConnectionManagerClass::Remove_Dead(std::list<ConnectionClass *> *removed)
+bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *> *removed)
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end();) {
 		if (!it->Unknown05 && it->Connection->Is_Dead()) {
 			if (removed != 0) {
 				removed->push_back(it->Connection);
 			}
-			if (std::distance(Connections.begin(), it) < RoundRobin) {
-				RoundRobin--;
+			if (std::distance(Connections.begin(), it) < LastIndex) {
+				LastIndex--;
 			}
 			delete it->Connection;
 			it = Connections.erase(it);
@@ -862,7 +862,7 @@ bool ConnectionManagerClass::Add_Connection(ConnectionClass *connection)
 
 
 // A manager listening for server_type: on its network.ini port, else on the first free one from
-// Next_Port (3500-3754)
+// Next_Probe_Port (3500-3754)
 ConnectionManagerClass *Create_Connection_Manager(const char *server_type)
 {
 	INIClass &ini = NetworkINIClass::Get_Network_INI();
@@ -881,16 +881,16 @@ ConnectionManagerClass *Create_Connection_Manager(const char *server_type)
 
 		while (tries--) {
 			if (success) break;
-			Unknown_Debug_Printf("ConnectionManager: probing port %hd for server %s ", Next_Port, server_type);
-			success = listener->Listen(Next_Port);
+			Unknown_Debug_Printf("ConnectionManager: probing port %hd for server %s ", Next_Probe_Port, server_type);
+			success = listener->Listen(Next_Probe_Port);
 			if (success) {
-				Unknown_Debug_Printf("ConnectionManager: port %hd is available!", Next_Port);
+				Unknown_Debug_Printf("ConnectionManager: port %hd is available!", Next_Probe_Port);
 			} else {
-				Unknown_Debug_Printf("ConnectionManager: port %hd is not available.", Next_Port);
+				Unknown_Debug_Printf("ConnectionManager: port %hd is not available.", Next_Probe_Port);
 			}
-			Next_Port++;
-			if (Next_Port > 3754) {
-				Next_Port = 3500;
+			Next_Probe_Port++;
+			if (Next_Probe_Port > 3754) {
+				Next_Probe_Port = 3500;
 			}
 		}
 		FAIL_IF(!success) {

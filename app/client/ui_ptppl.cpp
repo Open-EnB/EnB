@@ -13,7 +13,7 @@
 #include "assetmgr.h"
 #include "ui_ptppl.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -63,33 +63,33 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 UIPTPplClass::UIPTPplClass(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	Layer(*layer),
-	Unknown0C4(NULL),
+	ScrollBar(NULL),
 	Unknown0C8(NULL),
 	Unknown0CC(0),
-	Unknown0D0(NULL),
-	Unknown0D4(NULL),
-	Unknown0D8(-1),
-	Unknown0DC(-1),
+	TerrainTexture(NULL),
+	CircleTexture(NULL),
+	SelectedPerson(-1),
+	SelectedRow(-1),
 	Unknown0E0(false)
 {
 	ListScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI08A"); G_ASSERT(ListScreen);
 	DescScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI09A"); G_ASSERT(DescScreen);
-	Unknown0C4 = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
-	Unknown64.Unknown_6870E0(Unknown0C4, 1, View, 1, 1);
-	Unknown0D0 = WW3DAssetManager::Get_Instance()->Get_Texture("IF_TERR.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
-	Unknown0D4 = WW3DAssetManager::Get_Instance()->Get_Texture("IF_CIR20.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
-	Unknown0B0 = new Unknown696CD0Class;
+	ScrollBar = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
+	Unknown64.Unknown_6870E0(ScrollBar, 1, View, 1, 1);
+	TerrainTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_TERR.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
+	CircleTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_CIR20.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
+	PeopleList = new PeopleListClass;
 }
 
 // 0x5E0C60
 UIPTPplClass::~UIPTPplClass()
 {
-	Unknown_5C();
-	GadgetClass::Destroy(Unknown0C4);
-	Unknown0C4 = NULL;
-	delete Unknown0B0;
-	REF_PTR_RELEASE(Unknown0D0);
-	REF_PTR_RELEASE(Unknown0D4);
+	Deactivate();
+	GadgetClass::Destroy(ScrollBar);
+	ScrollBar = NULL;
+	delete PeopleList;
+	REF_PTR_RELEASE(TerrainTexture);
+	REF_PTR_RELEASE(CircleTexture);
 	ListScreen->Release_Ref();
 	DescScreen->Release_Ref();
 }
@@ -100,33 +100,33 @@ void UIPTPplClass::Unknown_54()
 	Initialize();
 }
 
-inline void UIPTPplClass::Unknown_Make_Rows()
+inline void UIPTPplClass::Create_Rows()
 {
 	char name[32];
 	int i = 0;
 	while (true) {
 		sprintf(name, "Name%02d_PT_PEOPLE", i);
-		FontSys *person = Unknown_BE67C4->Get_Style(name, ListScreen);
+		FontSys *person = TheFontManager->Get_Style(name, ListScreen);
 		if (!person) break;
 		UIPTPplRowStruct *row = new UIPTPplRowStruct;
-		Unknown0B4.push_back(row);
+		Rows.push_back(row);
 		row->Name = person;
 		sprintf(name, "Prof%02d_PT_PEOPLE", i);
-		row->Prof = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Prof = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Loc%02d_PT_PEOPLE", i);
-		row->Loc = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Loc = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Level%02d_PT_PEOPLE", i);
-		row->Level = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Level = TheFontManager->Get_Style(name, ListScreen);
 		i++;
 	}
 }
 
-inline void UIPTPplClass::Unknown_Make_Buttons()
+inline void UIPTPplClass::Create_Buttons()
 {
 	char name[32];
 	if (!Unknown0E0) {
 		unsigned int j;
-		for (j = 0; j < Unknown0B4.size(); j++) {
+		for (j = 0; j < Rows.size(); j++) {
 			sprintf(name, "B%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
 			GadgetClass *button = new ButtonGadgetClass(robj, Layer, 0x55, 0);
@@ -151,29 +151,29 @@ void UIPTPplClass::Activate()
 		InterfaceSortScopeClass sort(this);
 		ListScreen->Add(Layer.Peek_Scene());
 		DescScreen->Add(Layer.Peek_Scene());
-		Unknown_BE67C4->Add(ListScreen);
-		Unknown_BE67C4->Add(DescScreen);
-		Unknown_Make_Rows();
-		Unknown_Make_Buttons();
+		TheFontManager->Add(ListScreen);
+		TheFontManager->Add(DescScreen);
+		Create_Rows();
+		Create_Buttons();
 		InterfaceClass::Activate();
-		Unknown_5E1390(-1);
+		Select_Person(-1);
 	}
 }
 
 // 0x5E11E0
-void UIPTPplClass::Unknown_5C()
+void UIPTPplClass::Deactivate()
 {
 	if (Active) {
-		Unknown_BE67C4->Remove(ListScreen);
-		Unknown_BE67C4->Remove(DescScreen);
+		TheFontManager->Remove(ListScreen);
+		TheFontManager->Remove(DescScreen);
 		ListScreen->Remove();
 		DescScreen->Remove();
-		for (std::vector<UIPTPplRowStruct *>::iterator it = Unknown0B4.begin(); it != Unknown0B4.end(); it++) {
+		for (std::vector<UIPTPplRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 			delete *it;
 		}
-		Unknown0B4.clear();
+		Rows.clear();
 		if (Unknown0C8) Unknown0C8->Release_Ref();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -198,25 +198,25 @@ bool UIPTPplClass::Process_Input(int key)
 		case 5:
 			return(true);
 	}
-	Unknown_5E1390(Unknown0C4->Unknown_A8() + key - 6);
+	Select_Person(ScrollBar->Get_Value() + key - 6);
 	return(true);
 }
 
 // 0x5E1390
-void UIPTPplClass::Unknown_5E1390(int index)
+void UIPTPplClass::Select_Person(int index)
 {
-	if (index < Unknown0B0->Count()) {
-		if (Unknown0D8 != index || index == -1) {
-			Unknown0D8 = index;
+	if (index < PeopleList->Count()) {
+		if (SelectedPerson != index || index == -1) {
+			SelectedPerson = index;
 			Unknown_5E15F0();
 		}
-		ManagedFontClass *font = Unknown_BE67C4->Find(DescScreen);
-		FontSys *combat = Unknown_BE67C4->Get_Style("Combat_PT_PEOPLE", DescScreen);
-		FontSys *trade = Unknown_BE67C4->Get_Style("Trade_PT_PEOPLE", DescScreen);
-		FontSys *explore = Unknown_BE67C4->Get_Style("Explore_PT_PEOPLE", DescScreen);
-		FontSys *profession = Unknown_BE67C4->Get_Style("Profession_PT_PEOPLE", DescScreen);
-		FontSys *person = Unknown_BE67C4->Get_Style("Person_Name_PT_PEOPLE", DescScreen);
-		if (Unknown0D8 <= -1) {
+		ManagedFontClass *font = TheFontManager->Find(DescScreen);
+		FontSys *combat = TheFontManager->Get_Style("Combat_PT_PEOPLE", DescScreen);
+		FontSys *trade = TheFontManager->Get_Style("Trade_PT_PEOPLE", DescScreen);
+		FontSys *explore = TheFontManager->Get_Style("Explore_PT_PEOPLE", DescScreen);
+		FontSys *profession = TheFontManager->Get_Style("Profession_PT_PEOPLE", DescScreen);
+		FontSys *person = TheFontManager->Get_Style("Person_Name_PT_PEOPLE", DescScreen);
+		if (SelectedPerson <= -1) {
 			font->Unknown_6D0A70("WRAP_Profile00_PT_PEOPLE", "Select Person");
 			combat->Change_Text(" ", 0);
 			trade->Change_Text(" ", 0);
@@ -224,11 +224,11 @@ void UIPTPplClass::Unknown_5E1390(int index)
 			profession->Change_Text(" ", 0);
 			person->Change_Text(" ", 0);
 		} else {
-			Unknown696CD0RecordStruct *record = Unknown0B0->Unknown_6971B0(Unknown0D8);
+			PersonRecordStruct *record = PeopleList->Get_Record(SelectedPerson);
 			font->Unknown_6D0A70("WRAP_Profile00_PT_PEOPLE", record->Background);
-			combat->Unknown_6CE420(0, "Combat: %d", record->Combat);
-			trade->Unknown_6CE420(0, "Trade: %d", record->Trade);
-			explore->Unknown_6CE420(0, "Explore: %d", record->Explore);
+			combat->Set_Text(0, "Combat: %d", record->Combat);
+			trade->Set_Text(0, "Trade: %d", record->Trade);
+			explore->Set_Text(0, "Explore: %d", record->Explore);
 			profession->Change_Text(record->Profession, 0);
 			person->Change_Text(record->Name, 0);
 		}
@@ -238,38 +238,38 @@ void UIPTPplClass::Unknown_5E1390(int index)
 // 0x5E15F0
 void UIPTPplClass::Unknown_5E15F0()
 {
-	if (Unknown0C4->Unknown0B0) {
-		Unknown0C4->Unknown_675CF0(Unknown0C4->Unknown0AC, 0, Unknown0C4->Unknown0B4);
+	if (ScrollBar->Unknown0B0) {
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
-	int count = Unknown0B0->Count() < 0 ? 0 : Unknown0B0->Count();
+	int count = PeopleList->Count() < 0 ? 0 : PeopleList->Count();
 
-	if (count != Unknown0C4->Unknown0AC) {
-		Unknown0C4->Unknown_675CF0(count, Unknown0C4->Unknown0B0, Unknown0C4->Unknown0B4);
+	if (count != ScrollBar->Unknown0AC) {
+		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
-	int index = Unknown0C4->Unknown_A8();
-	int old = Unknown0DC;
+	int index = ScrollBar->Get_Value();	// NAME 3 agree qwen+sonnet
+	int old = SelectedRow;
 	int row = 0;
-	Unknown0DC = Unknown0D8 - index;
-	for (std::vector<UIPTPplRowStruct *>::iterator it = Unknown0B4.begin(); it != Unknown0B4.end(); it++) {
+	SelectedRow = SelectedPerson - index;
+	for (std::vector<UIPTPplRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 		if (old == row) {
-			(*it)->Name->Unknown_6CE910(false);
-			(*it)->Prof->Unknown_6CE910(false);
-			(*it)->Loc->Unknown_6CE910(false);
-			(*it)->Level->Unknown_6CE910(false);
+			(*it)->Name->Set_Has_Focus(false);
+			(*it)->Prof->Set_Has_Focus(false);
+			(*it)->Loc->Set_Has_Focus(false);
+			(*it)->Level->Set_Has_Focus(false);
 		}
-		if (Unknown0DC == row) {
-			(*it)->Name->Unknown_6CE910(true);
-			(*it)->Prof->Unknown_6CE910(true);
-			(*it)->Loc->Unknown_6CE910(true);
-			(*it)->Level->Unknown_6CE910(true);
+		if (SelectedRow == row) {
+			(*it)->Name->Set_Has_Focus(true);
+			(*it)->Prof->Set_Has_Focus(true);
+			(*it)->Loc->Set_Has_Focus(true);
+			(*it)->Level->Set_Has_Focus(true);
 		}
 		row++;
-		Unknown696CD0RecordStruct *record = Unknown0B0->Unknown_6971B0(index++);
+		PersonRecordStruct *record = PeopleList->Get_Record(index++);
 		if (record) {
 			(*it)->Name->Change_Text(record->Name, 0);
 			(*it)->Prof->Change_Text(record->Profession, 0);
 			(*it)->Loc->Change_Text(record->Location, 0);
-			(*it)->Level->Unknown_6CE420(0, "%d", record->Level);
+			(*it)->Level->Set_Text(0, "%d", record->Level);
 		} else {
 			(*it)->Name->Change_Text(" ", 0);
 			(*it)->Prof->Change_Text(" ", 0);

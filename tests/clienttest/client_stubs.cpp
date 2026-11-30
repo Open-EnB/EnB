@@ -99,31 +99,32 @@ void ClientLegoRootClass::Unknown_732690() {}
 
 // ------------------------------------------------------------------------- ClientClass's members (client.h)
 
-// Unknown831340Class (the item templates) is rebuilt in app\common\item_template.cpp (IT1): no stand-ins here
+// ItemTemplateClass (the item templates) is rebuilt in app\common\item_template.cpp (IT1): no stand-ins here
 
 // ------------------------------------------------------------------------- cpacket.cpp's callees in other files
 
 // sound_manager.cpp's real SoundManagerClass and its global 0xBE82A4 (app.lib); the object WinMain makes is a static here
 #include "..\..\app\client\sound_manager.h"
 static SoundManagerClass The_Sound_Manager;
-extern SoundManagerClass *SoundManager;
-static struct Clienttest_Sound_Manager { Clienttest_Sound_Manager() { SoundManager = &The_Sound_Manager; } } Clienttest_Sound_Manager_Set;
+extern SoundManagerClass *TheSoundManager;
+static struct Clienttest_Sound_Manager { Clienttest_Sound_Manager() { TheSoundManager = &The_Sound_Manager; } } Clienttest_Sound_Manager_Set;
 
 // ui_line_display.cpp (the handlers 32-36 through SpaceClientClass +0x1280): the members cpacket.cpp calls, as
 // ui_line_display.h declares them (non-virtual: same mangling); clienttest.cpp points LineDisplay at a fake. The
 // constructor Init calls stands in here too: from app.lib it would pull ui_line_display.obj (LNK2005 on these)
-class LineDisplayClientClass;
+class ClientClass;
+// Stays a stand-in: ui_line_display.h's class has virtuals, so the constructor here would emit its vtable (and pull ui_line_display.obj).
 class LineDisplayInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LineDisplayInterface(LineDisplayClientClass *client);
+	LineDisplayInterface(ClientClass *client);
 	void Add_Line(const char *text, int display_time, const char *font, int priority);
 	void Add_Line_7(const char *text, int display_time, const char *font);
 	void Add_Line_3(const char *text, int display_time, const char *font);
 	void Show_Ephemeral(const char *type);
 	void Flush_Lines();
 };
-LineDisplayInterface::LineDisplayInterface(LineDisplayClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
+LineDisplayInterface::LineDisplayInterface(ClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
 void LineDisplayInterface::Add_Line(const char *text, int display_time, const char *font, int priority) { Trace("stub UILineDisplayClass::Add_Line '%s' %d '%s' %d", text ? text : "(null)", display_time, font ? font : "(null)", priority); }
 void LineDisplayInterface::Add_Line_7(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_7 '%s' %d '%s'", text ? text : "(null)", display_time, font ? font : "(null)"); }
 void LineDisplayInterface::Add_Line_3(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_3 '%s' %d '%s'", Chat_Trace_Text(text).c_str(), display_time, font ? font : "(null)"); }
@@ -145,7 +146,7 @@ void TalkTreeInterface::Unknown_64EED0() { Trace("gen UITalkTreeClass::Unknown_6
 void G_Assert_Report(const char *expr, const char *, int line) { Trace("assert %s (line %d)", expr, line); }
 void Fail_If_Report(const char *expr, const char *, int line) { Trace("fail_if %s (line %d)", expr, line); }
 void Unknown_Debug_Begin_Step(const char *text) { Trace("step: %s", text); }
-void Unknown_Debug_End_Step(const char *text) { Trace("step end: %s", text); }
+void Debug_End_Step(const char *text) { Trace("step end: %s", text); }
 void Unknown_Debug_Print(const char *text) { Trace("log: %s", text); }
 void Unknown_Debug_Printf(const char *, ...) {}	// 0x509DC0 (app\dbgmgr\dbgmgr.cpp is real; this keeps dbgmgr.obj, and its step log, out)
 
@@ -167,7 +168,7 @@ template<> int DeltaTemplateClass<bool>::UnknownGlobal = 0;
 
 // postate.cpp and extrap.cpp are in app.lib and define every state node: nothing stands in here
 #include "..\..\..\app\client\postate.h"
-// UnknownB02C90Class::BufferStruct::Insert (0x725E70) and Unknown_725AD0 (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
+// UnknownB02C90Class::BufferStruct::Insert (0x725E70) and Get_World_Transform (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
 
 // ------------------------------------------------------------------------- the aux-data roots' decode (AUX_DATA 27 / 28)
 

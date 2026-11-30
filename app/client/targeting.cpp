@@ -33,13 +33,13 @@ ClientObjectClass *TargetSelectClass::Get_Target()
 // @0x7C61F0
 ClientObjectClass *TargetSelectClass::Select_Next_Target()
 {
-	return(Select_Next(Get_Target()));
+	return(Select_Next_Unfiltered(Get_Target()));
 }
 
 // @0x7C6220
 ClientObjectClass *TargetSelectClass::Select_Prev_Target()
 {
-	return(Select_Prev(Get_Target()));
+	return(Select_Prev_Unfiltered(Get_Target()));
 }
 
 // @0x7C6250

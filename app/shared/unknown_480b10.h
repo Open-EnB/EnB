@@ -24,14 +24,14 @@ class SplineFloatArrayClass;
 class SplineColorArrayClass;
 
 // NAME 1: a LightClass driven by splines (descriptive, D10; no RTTI names it)
-class SplineLightClass : public LightClass
+class SplineLightClass : public LightClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	SplineLightClass(LightType type, INIClass &ini, const char *name);	// 0x480B10  // NAME 2 [type, ini, name]: what they are
+	SplineLightClass(LightType type, INIClass &ini, const char *name);	// 0x480B10  // NAME 3 agree qwen+sonnet [type 2 builder, ini 2 builder, name 2 builder]: what they are
 	virtual ~SplineLightClass(void);	// +0x04 0x480F40 (scalar deleting 0x480F10)
 
 	void					Save(INIClass &ini, const char *name);	// 0x481020  // NAME 2: what it does
-	void					Update(float t, LightClass *light);	// 0x4811A0 (the constructor calls it with 0, this)  // NAME 2: what it does
+	void					Update_Light(float t, LightClass *light);	// 0x4811A0 (the constructor calls it with 0, this)  // NAME 3 agree qwen+sonnet; was Update: what it does
 
 protected:
 	SplineColorArrayClass *	ColorSpline;		// +0xE8 '%s\COLOR'

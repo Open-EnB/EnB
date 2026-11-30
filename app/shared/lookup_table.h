@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __LOOKUP_TABLE_H  // NAME 3 [lookup_table.h]: header name assumed from the client's lookup_table.cpp
+#ifndef __LOOKUP_TABLE_H  // NAME 2 d24 [lookup_table.h]: header name assumed from the client's lookup_table.cpp
 #define __LOOKUP_TABLE_H
 
 #include <string>
@@ -32,7 +32,7 @@
 struct INISection;
 
 // One table: maps an index to a value (vtable 0xAEC798, its Lookup a pure virtual)
-class LookupTableClass : public RefCountClass  // NAME 3: by convention (D24) from the client's file lookup_table.cpp
+class LookupTableClass : public RefCountClass  // NAME 2 d24: by convention (D24) from the client's file lookup_table.cpp
 {
 public:
 	protected: virtual ~LookupTableClass() {} public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2: what it does (the self-test's floor->Lookup(index))
@@ -49,7 +49,7 @@ public:
 
 	static RefCountPtr<LookupTableClass> Create(const std::string &values);			// 0x4ED660  // NAME 2: what it does
 
-	std::vector<float> Values;																	// +0x08  // NAME 2: the ini key
+	std::vector<float> Values;																	// +0x08  // NAME 3 agree qwen+sonnet: the ini key
 };
 
 // One index=value entry of a sampled table. The empty default constructor makes it a non-POD: std::sort's
@@ -57,8 +57,8 @@ public:
 struct LookupSampleStruct  // NAME 2: what it holds (8 bytes)
 {
 	LookupSampleStruct() {}
-	float Index;																						// +0x00  // NAME 2: what it holds
-	float Value;																						// +0x04  // NAME 2: what it holds
+	float Index;																						// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	float Value;																						// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The sampled tables' base: the section's index=value entries sorted by index, duplicates removed
@@ -72,7 +72,7 @@ public:
 protected:
 	void Find_Samples(float index, LookupSampleStruct &lower, LookupSampleStruct &upper) const;	// inline  // NAME 2: what it does
 
-	std::vector<LookupSampleStruct> Samples;													// +0x08  // NAME 2: what it holds
+	std::vector<LookupSampleStruct> Samples;													// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // Type=floor: the sample at or below the index (vtable 0xAEC7A8)
@@ -106,7 +106,7 @@ public:
 };
 
 // Type=interpolated: linear between the samples around the index (vtable 0xAEC7E8)
-class InterpolatedLookupTableClass : public SampledLookupTableClass  // NAME 2: the ini's type name
+class InterpolatedLookupTableClass : public SampledLookupTableClass  // NAME 3 agree qwen+sonnet: the ini's type name
 {
 public:
 	InterpolatedLookupTableClass(INISection *section) : SampledLookupTableClass(section) {}
@@ -116,10 +116,10 @@ public:
 };
 
 // The tables of one ini file by section name (vtable 0xAEC77C, 0x20 bytes)
-class LookupTableSetClass : public RefCountClass  // NAME 2: what it holds
+class LookupTableSetClass : public RefCountClass  // NAME 3 agree qwen+sonnet: what it holds
 {
 public:
-	LookupTableSetClass();																			// 0x4ECC10
+	LookupTableSetClass();																			// 0x4ECC10	// NAME 3 agree qwen+sonnet
 	protected: virtual ~LookupTableSetClass();																// 0x4ECE50
 
 	public: float Lookup(const std::string &name, float index);									// 0x4ED0B0  // NAME 2: what it does
@@ -131,13 +131,13 @@ public:
 };
 
 // The loaded tables (lookup_table.cpp's _LookupTables, 0xBE566C) and their access
-class LookupTableManagerClass  // NAME 2: what it does
+class LookupTableManagerClass  // NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	static void Init(const std::string &filename);											// 0x4EC260: loads, then runs the self-test  // NAME 2: what it does
-	static void Shutdown();																			// 0x4EC6B0  // NAME 2: what it does
+	static void Shutdown();																			// 0x4EC6B0  // NAME 3 agree qwen+sonnet: what it does
 	static float Lookup(const std::string &name, float index);							// 0x4EC710  // NAME 2: what it does
-	static RefCountPtr<LookupTableClass> Get_Table(const std::string &name);			// 0x4EC760  // NAME 2: what it does
+	static RefCountPtr<LookupTableClass> Get_Table(const std::string &name);			// 0x4EC760  // NAME 3 agree qwen+sonnet: what it does
 };
 
 #endif //__LOOKUP_TABLE_H

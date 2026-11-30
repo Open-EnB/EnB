@@ -16,7 +16,7 @@
 #include "..\shared\auxdata\delta_numbering.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: what the helpers pass
+#include "..\shared\ro_funcs.h"
 
 
 
@@ -47,7 +47,7 @@ public:
 	~UIExperienceGaugeClass() { G_ASSERT(!Gauge); }		// 0x58C220
 
 	UVControllerClass *Gauge;							// +0x00 (0x4A1240's, 0x0C bytes)  // NAME 5: the assert's
-	float Value;										// +0x04 (-1 until set)  // NAME 1: neutral
+	float Value;										// +0x04 (-1 until set)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // One bar (0x6C bytes, table 0xAF15EC): the mesh's sub-object of that name, its texture scrolled to the value
@@ -57,7 +57,7 @@ public:
 	UIExperienceBarClass(RenderObjClass *mesh, const char *name);	// 0x58BFE0  // NAME 1 [mesh, name]: what 0x58C450 passes
 	virtual ~UIExperienceBarClass();					// +0x00 0x58C280 (deleting 0x58C250)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { if (!indicator) return(NULL); return(RenderObjGadgetClass::Unknown_24(position, frame, indicator)); }	// +0x24 0x58C1F0  // NAME 1 [position, frame, indicator]: the base's
-	void Set_Value(float value);						// 0x58C300 (the offset 0.46 * value, when it differs)  // NAME 2: what it does
+	void Set_Value(float value);						// 0x58C300 (the offset 0.46 * value, when it differs)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Value_Clamped(float value);				// 0x58C390 (clamped to 0..1)  // NAME 2: what it does
 
 	bool Exists;										// +0x60 (the sub-object found)  // NAME 5: the asserts'
@@ -77,7 +77,7 @@ UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *nam
 {
 
 	FAIL_IF(!name) return;
-	Unknown_65FFA0(-1);
+	Set_Sort_Order(-1);
 
 	RefCountPtr<RenderObjClass> robj = Create_Get(mesh->Get_Sub_Object_By_Name(name));
 
@@ -105,7 +105,7 @@ void UIExperienceBarClass::Set_Value(float value)
 
 	FAIL_IF(!Exists) return;
 	if (Controller.Value != value) {
-		Controller.Gauge->Unknown_4A13A0(Vector2(0.0f, value * 0.46));
+		Controller.Gauge->Set_UV_Offset(Vector2(0.0f, value * 0.46));
 		Controller.Value = value;
 	}
 }
@@ -121,7 +121,7 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 	} else if (value > 1.0f) {
 		value = 1.0f;
 	}
-	Controller.Gauge->Unknown_4A13A0(Vector2(0.0f, value * 0.46));
+	Controller.Gauge->Set_UV_Offset(Vector2(0.0f, value * 0.46));
 	Controller.Value = value;
 }
 
@@ -134,7 +134,7 @@ template<class C> inline C *Unknown_Experience_Find(DeltaContainer *root, const 
 
 
 // @0x58C450  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)
-UIExperienceClass::UIExperienceClass(RenderObjClass *mesh, InterfaceClass *parent) :
+ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceClass *parent) :
 	UnknownExperienceParentClass(parent),
 	CombatBar(NULL),
 	TradeBar(NULL),
@@ -158,7 +158,7 @@ UIExperienceClass::UIExperienceClass(RenderObjClass *mesh, InterfaceClass *paren
 }
 
 // @0x58C6E0
-UIExperienceClass::~UIExperienceClass()
+ExperienceBarsClass::~ExperienceBarsClass()
 {
 	GadgetClass::Destroy(CombatBar);
 	GadgetClass::Destroy(TradeBar);
@@ -166,7 +166,7 @@ UIExperienceClass::~UIExperienceClass()
 }
 
 // @0x58C7B0
-void UIExperienceClass::Unknown_58C7B0()
+void ExperienceBarsClass::Unknown_58C7B0()
 {
 	if (CombatBar->Exists) CombatBar->Set_Value_Clamped(0.0f);
 	if (TradeBar->Exists) TradeBar->Set_Value_Clamped(0.0f);
@@ -174,20 +174,20 @@ void UIExperienceClass::Unknown_58C7B0()
 }
 
 // @0x58C8E0
-void UIExperienceClass::Unknown_Watch_0C()
+void ExperienceBarsClass::Unknown_Watch_0C()
 {
 	Unknown_58C7B0();
 }
 
 // @0x58CA10
-void UIExperienceClass::Unknown_08(ClientObjectClass *object)
+void ExperienceBarsClass::Unknown_08(ClientObjectClass *object)
 {
 	Unknown_58C7B0();
-	UnknownObjectWatchClass::Unknown_08(object);
+	ObjectWatchClass::Unknown_08(object);
 }
 
 // @0x58CB50  (CombatExp through Unknown_Experience_Find: Unknown_Find_Field out of line there under the file end's inline_depth; named names at the other two)
-void UIExperienceClass::Unknown_10()
+void ExperienceBarsClass::Unknown_10()
 {
 	if (!Object) return;
 
@@ -221,11 +221,11 @@ void UIExperienceClass::Unknown_10()
 }
 
 // @0x58CF60
-void UIExperienceClass::Unknown_58CF60()
+void ExperienceBarsClass::Remove_Bars()
 {
-	if (CombatBar->Exists) Parent->Unknown64.Unknown_687150(CombatBar);
-	if (TradeBar->Exists) Parent->Unknown64.Unknown_687150(TradeBar);
-	if (ExploreBar->Exists) Parent->Unknown64.Unknown_687150(ExploreBar);
+	if (CombatBar->Exists) Parent->Unknown64.Remove_Gadget(CombatBar);
+	if (TradeBar->Exists) Parent->Unknown64.Remove_Gadget(TradeBar);
+	if (ExploreBar->Exists) Parent->Unknown64.Remove_Gadget(ExploreBar);
 }
 
 /*

@@ -3,8 +3,8 @@
 #include "..\packets\pk.h"
 #include <string.h>
 
-// aux_roots.h's, for these three (that header is the generated roots', far too much for this object)
-enum EffectGeneratorUsageBF { UNKNOWN_B01844_0 };	// NAME 5: the client's Get_Type_Name string 'EffectGeneratorUsageBF'
+// The flags type and its converters: one declaration, in this file's header (aux_roots_types.h held a copy)
+#include "unknown_835040.h"
 
 #include "..\shared\unknown_4fac20.h"
 #include "..\shared\unknown_4a1590.h"
@@ -16,8 +16,8 @@ struct EffectGeneratorUsageNameStruct  // NAME 1: what it is
 {
 	EffectGeneratorUsageNameStruct(int value, const char *name) : Value(value), Name(name) {}	// 0x8351E0
 
-	int Value;	// NAME 1: what it holds
-	std::string Name;	// NAME 1: what it holds
+	int Value;	// NAME 3 agree qwen+sonnet: what it holds
+	std::string Name;	// NAME 3 agree qwen+sonnet: what it holds
 };
 
 static EffectGeneratorUsageNameStruct EffectGeneratorUsageNames[4] = {	// 0xBF3308 (the converters' table)  // NAME 1: what it is
@@ -45,7 +45,7 @@ bool String_To_Value(const char *text, EffectGeneratorUsageBF *value)
 {
 	*value = (EffectGeneratorUsageBF)0;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
-	String_Split(list, std::string(text), UsageSeparator);
+	Split_String(list, std::string(text), UsageSeparator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (int i = 0; i < sizeof(EffectGeneratorUsageNames) / sizeof(EffectGeneratorUsageNames[0]); i++) {
@@ -72,7 +72,7 @@ char *Value_To_String(char *buf, int size, EffectGeneratorUsageBF value)
 	if (text.size() == 0) {
 		return(NULL);
 	}
-	return(Bounded_Strcpy(buf, size, text.c_str()));
+	return(Safe_Strncpy(buf, size, text.c_str()));
 }
 
 // A word's bits or'ed (the client's |= loads each word pair before it stores, as through this reference)

@@ -29,7 +29,7 @@ class ShipRecustomizationCostClass;
 class RecustomizationCostClass;
 class LayerClass;
 class AvatarClass;
-class Unknown78A910AvatarClass;	// NAME 1: neutral (D10)
+class StarbaseAvatarClass;	// NAME 1: neutral (D10)
 
 class StarbaseViewClass;
 class LightClass;
@@ -52,13 +52,13 @@ class UIStarbaseUnknown1F8Class : public InterfaceClass	// NAME 1: neutral (D10)
 public:
 	UIStarbaseUnknown1F8Class(SpaceClientClass *sclient);		// 0x644F80  // NAME 1 [sclient]: what 0x634140 passes
 	virtual ~UIStarbaseUnknown1F8Class();				// +0x00 0x6452C0 (deleting 0x645290)
-	virtual void Activate();							// +0x58 0x645B20 (opened at the pointer, 'fontclick.wav')  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x645C50
-	virtual bool Process_Input(int key);					// +0x68 0x645C80 (an option chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
-	void Unknown_645510();								// 0x645510 (the four options made, those the player cannot use greyed)
-	void Unknown_645A60();								// 0x645A60 (the options removed)
+	virtual void Activate();							// +0x58 0x645B20 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x645C50	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
+	virtual bool Process_Input(int key);					// +0x68 0x645C80 (an option chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	void Create_Options();								// 0x645510 (the four options made, those the player cannot use greyed)	// NAME 3 agree qwen+sonnet; was Unknown_645510
+	void Remove_Options();								// 0x645A60 (the options removed)	// NAME 3 agree qwen+sonnet; was Unknown_645A60
 	void Unknown_645CC0();								// 0x645CC0 (empty; no caller)
-	void Unknown_645CE0();								// 0x645CE0 (the options rebuilt unless open; the starbase interface's 0x63B630)
+	void Rebuild_Options();								// 0x645CE0 (the options rebuilt unless open; the starbase interface's 0x63B630)	// NAME 3 agree qwen+sonnet; was Unknown_645CE0
 	int Unknown_645DC0();								// 0x645DC0 (the chosen option, cleared; the starbase interface's 0x63DFE0)
 	int Unknown84;										// +0x84 (the chosen option: 0x645C80)
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)
@@ -198,8 +198,8 @@ public:
 	void Unknown_633040();			// 0x633040 (no caller: +0x20 counted down by the frame time; at 0 the name tag's text back)
 	void Unknown_6330E0(const Vector3 &color);	// 0x6330E0 (no caller: the name tag '.....' in the colour for 2 seconds)  // NAME 1 [color]: what it sets
 	void Unknown_633180();			// 0x633180 (the name tag's and +0x10's texts: 0x6366A0, 0x63CA50)
-	RefCountPtr<Unknown78A910AvatarClass> AmbientAvatar;	// +0x08 (0x63D2F0)  // NAME 3: 0x633180's FAIL_IF '!Avatar && !AmbientAvatar'
-	RefCountPtr<FontSys> NameTag;	// +0x0C (the destructor removes it; 0x634140: the view's 0x6A1880 makes it a NameText_SBASE)  // NAME 3: 0x633180's FAIL_IF '!NameTag'
+	RefCountPtr<StarbaseAvatarClass> AmbientAvatar;	// +0x08 (0x63D2F0)  // NAME 2 builder: 0x633180's FAIL_IF '!Avatar && !AmbientAvatar'
+	RefCountPtr<FontSys> NameTag;	// +0x0C (the destructor removes it; 0x634140: the view's 0x6A1880 makes it a NameText_SBASE)  // NAME 2 builder: 0x633180's FAIL_IF '!NameTag'
 	RefCountPtr<FontSys> Unknown10;	// +0x10 (the destructor removes it; 0x634140: a GuildText_SBASE)
 	GadgetClass *Unknown14;			// +0x14 (the destructor's GadgetClass::Destroy)
 	int Unknown18;					// +0x18 (0x6437A0 hands it to 0x63CA50 again)
@@ -237,8 +237,8 @@ public:
 	void Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action);	// 0x63E5C0 (STARBASE_AVATAR_UPDATE 158)  // NAME 1 [avatar_id, orient, position, action]: the packet's fields
 	void Unknown_6435E0();	// 0x6435E0 (ui_avatar_cust.cpp 0x54EC30, once the new look is sent)
 	virtual ~StarbaseInterface();	// +0x00 0x633B50 (deleting 0x633A90)
-	virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C(); virtual void Unknown_60();	// +0x54 0x634140, +0x58 0x6366A0, +0x5C 0x636D50, +0x60 0x638390 (the client's overrides, table 0xAF836C: declared so the constructor's table doesn't emit the base's inline defaults; not rebuilt)
-	virtual bool Process_Input(int key); virtual void Unknown_70(ControlKeysManager *manager); virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x68 0x638500, +0x70 0x637130, +0x74 0x637A90 (the keys added and removed; FAIL_IF '!manager')  // NAME 1 [key]: InterfaceClass's; NAME 3 [manager]: the FAIL_IFs'  // NAME 3: override of the NAME 5 virtual
+	virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate(); virtual void Unknown_60();	// +0x54 0x634140, +0x58 0x6366A0, +0x5C 0x636D50, +0x60 0x638390 (the client's overrides, table 0xAF836C: declared so the constructor's table doesn't emit the base's inline defaults; not rebuilt)	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C
+	virtual bool Process_Input(int key); virtual void Add_Keys(ControlKeysManager *manager); virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x68 0x638500, +0x70 0x637130, +0x74 0x637A90 (the keys added and removed; FAIL_IF '!manager')	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed, key 1 neutral, manager 2 builder]; was Unknown_70: was Set_Control_Keys
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x638FF0 (not rebuilt)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Unknown_88();	// +0x88
 	virtual void Unknown_8C();	// +0x8C (0x69CDE0 calls it when the view's interfaces go)
@@ -249,7 +249,7 @@ public:
 	StarbaseViewClass *UnknownB0;	// +0xB0 (the starbase view: 0x640D80 reads its +0x1B4's +0x18, 0x640E90 / 0x640EC0 call its +0x70 scene)
 	StarbaseRoomClass *RoomInfo;	// +0xB4 (0x640D80: its bytes +0x0A / +0x0B; the constructor's 0x698730 of the room's key)  // NAME 2: what it holds
 	GadgetClass *UnknownB8;	// +0xB8 (0x63A100 tests its +0x2C bits 2 and 4)
-	RefCountPtr<RenderObjClass> ExtraBones;	// +0xBC (the constructor's '%sextra_%s' model, added to the mesh's model; 0x634140's wall terminals and ship_extents00)  // NAME 3: 0x634140's G_ASSERT 'ExtraBones' (l.862)
+	RefCountPtr<RenderObjClass> ExtraBones;	// +0xBC (the constructor's '%sextra_%s' model, added to the mesh's model; 0x634140's wall terminals and ship_extents00)  // NAME 2 builder: 0x634140's G_ASSERT 'ExtraBones' (l.862)
 	struct UnknownC0Struct { UnknownC0Struct() : A(-1), B(-1), C(-1), D(0), E(0) {} int A, B, C; UIStarbaseUnknownCCClass *D; int E; } UnknownC0;	// +0xC0 (-1, -1, -1, 0, 0: as a struct with its own constructor its stores follow the table's arguments, as the client's; five ints in the list come before them)  // NAME 1: neutral (D10)
 	UIStarbaseUnknownD4Class UnknownD4;	// +0xD4 (100 buckets)
 	std::list<UIStarbaseUnknownECStruct *> UnknownEC;	// +0xEC (destructor 0x6439E0: plain elements; 0x63CF30 adds { id, 0 }, 0x63E770 ages them, 0x63E8F0 finds an id)  // NAME 1: neutral (D10)
@@ -301,7 +301,7 @@ public:
 	void Unknown_63FF80();	// 0x63FF80 (0x638390's frame: the distances every 0.5 s, the position resent every 0.5 s while moving)
 	void Unknown_63BB10(GadgetClass *gadget);	// 0x63BB10 (no caller: a gadget's distance from the avatar, 1..999, as 0x641FA0 has it inline)
 	void Unknown_641FA0();	// 0x641FA0 (the gadgets' distances from the avatar, 1..999; 0x63E2B0, 0x63FF80)
-	Unknown78A910AvatarClass *Unknown_642740(StarbaseNPCClass *npc);	// 0x642740 (0x634140: an NPC slot's starbase avatar)  // NAME 1 [npc]: neutral
+	StarbaseAvatarClass *Unknown_642740(StarbaseNPCClass *npc);	// 0x642740 (0x634140: an NPC slot's starbase avatar)  // NAME 1 [npc]: neutral
 	void Unknown_640360(); void Unknown_6415B0(); void Unknown_6417D0(); void Unknown_6418F0(); void Unknown_641C00();	// 0x640360 (the hangar's ship model and its gadget, rebuilt when +0x18C is set), 0x6415B0 (the arrival: the ship on 'ship', the room's '-in' or '-tele' animation), 0x6417D0 (the teleport effect 0x30E on +0x190), 0x6418F0 (+0x190 made for the ship), 0x641C00 (the avatar kept 5 units from the NPC avatars)
 	void Unknown_6390A0(); void Unknown_639630(); void Unknown_63AC60(); void Unknown_63DFE0(); void Unknown_63FCB0(); void Unknown_63B630(int type, int index); void Unknown_63F490(UIStarbaseUnknownCCClass *savatar); bool Unknown_63F0D0(const Vector3 &from, const Vector3 &to);	// 0x638390's frame (not rebuilt); 0x63B630 (0x638500: the keys 2..0xF, 0x11..0x14 and 100.. by their first key)  // NAME 1 [type, index]: neutral
 	bool Unknown_641EB0(UIStarbaseUnknownCCClass *savatar);	// 0x641EB0 (the avatar's id among the five GroupInfo members)  // NAME 1 [savatar]: as the FAIL_IFs'
@@ -312,7 +312,7 @@ public:
 	void Unknown_63C4B0(RenderObjClass *obj, const char *bone);	// 0x63C4B0 (no caller: obj added to the scene on the mesh's bone)  // NAME 1 [obj, bone]: neutral
 	void Unknown_63C590();	// 0x63C590 (0x638390's frame: the four doors +0x118 opened or closed by an avatar within 3 units, '%sbar06.%sbar06-1' and the door sounds)
 	void Unknown_63C890();	// 0x63C890 ('(%s) Clearing avatar %s from room %d': every entry of +0xD4 deleted, the table cleared)
-	void Unknown_63DCD0(int facility);	// 0x63DCD0 (the own avatar turned to face facility's model +0x108)  // NAME 3 [facility]: its FAIL_IF's
+	void Unknown_63DCD0(int facility);	// 0x63DCD0 (the own avatar turned to face facility's model +0x108)  // NAME 2 builder [facility]: its FAIL_IF's
 	UIStarbaseUnknownCCClass *Unknown_63D280(unsigned int id);	// 0x63D280 (no caller: the entry of +0xD4 with this id)  // NAME 1 [id]: neutral
 	Matrix3D Unknown_63E930(const Matrix3D &tm);	// 0x63E930 (0x63B310: the camera transform pulled in against the model)  // NAME 1 [tm]: neutral
 	void Unknown_641B00(); void Unknown_641B70();	// 0x641B00 (+0x214..+0x21A, +0x1B3 cleared), 0x641B70 (refilled by the view's 0x6A2430): as 0x63BDB0 / 0x63C080 have them
@@ -322,8 +322,8 @@ public:
 
 class StarbaseShipCustomizeInterface;	// ui_ship_cust.h: the starbase view's +0x1A0 (RECUSTOMIZE_SHIP_START 129: 0x61F250; the client's RTTI 0xB89BB0)
 class StarbaseAvatarCreationInterface;	// ui_avatar_cust.h: the starbase view's +0x19C (RECUSTOMIZE_AVATAR_START 131: 0x551C40; 0x69F8F0 case 14: 0x54B7B0, 0x3D0 bytes; the client's RTTI 0xB7AC88)
-class SBaseViewUnknown184Class : public Unknown5BB320Class { public: SBaseViewUnknown184Class(UIViewClass *view, LayerClass *layer); char Unknown[0xB08 - sizeof(Unknown5BB320Class)]; };	// NAME 1: neutral (D10): the starbase view's +0x184 (0x69F8F0 case 5: 0x5EB810, 0xB08 bytes; 'TSM03A')  // NAME 1 [view, layer]: what 0x69F8F0 passes
-class SBaseViewUnknown188Class : public Unknown5BB320Class { public: SBaseViewUnknown188Class(UIViewClass *view, LayerClass *layer); char Unknown[0x11C - sizeof(Unknown5BB320Class)]; };	// NAME 1: neutral (D10): the starbase view's +0x188 (0x69F8F0 case 6: 0x5435D0, 0x11C bytes; 'FA_TSM02A.INI')  // NAME 1 [view, layer]: what 0x69F8F0 passes
+class UIRefineryClass;	// ui_refinery.h: the starbase view's +0x184 (0x69F8F0 case 5: 0x5EB810, 0xB08 bytes; 'TSM03A')
+class UIAnalyzeClass;	// ui_analyze.h: the starbase view's +0x188 (0x69F8F0 case 6: 0x5435D0, 0x11C bytes; 'FA_TSM02A.INI')
 #include "unknown_65a020.h"	// Unknown65A020Class: the starbase view's +0x198, the web window (0x69F8F0 case 9: 0x65A020, 0xB8 bytes; 'JWEB00')
 class UIManuClass;	// ui_manu.h: the starbase view's +0x18C (0x69F8F0 case 7: 0x5AFA00)
 
@@ -362,7 +362,7 @@ struct SBaseViewChannelStruct	// NAME 1: neutral (D10)
 	float Frame;	// +0x0C  // NAME 2: what it holds
 	bool Backward;	// +0x10: played from the last frame down  // NAME 2: what it does
 };
-#include "..\audio\starbasesound.h"	// StarbaseSoundClass: the starbase view's +0x1F4 (0x4C bytes: the view is 0x240, SClient 0x74B680)
+#include "..\audio\starbasesound.h"	// StarbaseSoundManagerClass: the starbase view's +0x1F4 (0x4C bytes: the view is 0x240, SClient 0x74B680)
 
 
 
@@ -454,30 +454,30 @@ public:
 	Matrix3D UnknownB4;	// +0xB4 (identity from the constructor)
 	float UnknownE4;	// +0xE4: the +0x84 -> +0xB4 move's length in seconds (0x69ED80; 0 when none)
 	float UnknownE8;	// +0xE8: its time so far (0x69ED80)
-	RefCountPtr<RenderObjClass> ViewRObjs[3];	// +0xEC: by type, in the scenes +0x1C / +0x70 / +0x78 (0x69D930)  // NAME 3: the assert's 'ViewRObjs[type]'
+	RefCountPtr<RenderObjClass> ViewRObjs[3];	// +0xEC: by type, in the scenes +0x1C / +0x70 / +0x78 (0x69D930)  // NAME 2 builder: the assert's 'ViewRObjs[type]'
 	SBaseViewChannelStruct Channels[6];	// +0xF8  // NAME 2: what it holds
 	bool Unknown170;	// +0x170 (0x69C8F0: set, 0x69D030(-1) and cleared)
 	RefCountPtr<StarbaseInterface> Unknown174;	// +0x174
 	RefCountPtr<StarbaseInterface> Unknown178, Unknown17C, Unknown180;	// +0x178 (0x69C8F0 picks +0x174..+0x180 by +0x50)
-	RefCountPtr<SBaseViewUnknown184Class> Unknown184; RefCountPtr<SBaseViewUnknown188Class> Unknown188; RefCountPtr<UIManuClass> Unknown18C;	// +0x184 (0x69CDE0 releases them; 0x69F8F0 makes them)
+	RefCountPtr<UIRefineryClass> Refinery; RefCountPtr<UIAnalyzeClass> Analyze; RefCountPtr<UIManuClass> Manufacturing;	// +0x184 (0x69CDE0 releases them; 0x69F8F0 makes them)  // NAME 2 builder [Refinery, Analyze, Manufacturing]: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C
 	RefCountPtr<TalkTreeInterface> Unknown190;	// +0x190 (0x69F8F0, case 11: 0x64B6E0 with the client and 1)
-	RefCountPtr<UIJobsClass> Jobs; RefCountPtr<Unknown65A020Class> Unknown198; RefCountPtr<StarbaseAvatarCreationInterface> AvatarUI; RefCountPtr<StarbaseShipCustomizeInterface> ShipUI;	// +0x194  // NAME 2 [Jobs]: what it holds; +0x19C / +0x1A0  // NAME 3 [AvatarUI, ShipUI]: the recustomize handlers' '!avatar_ui' / '!ship_ui' tests
-	RefCountPtr<PlayerTradeInterface> PTrade;	// +0x1A4 (TRADE 31 in a starbase)  // NAME 3: its class's file (ui_ptrade.cpp)
+	RefCountPtr<UIJobsClass> Jobs; RefCountPtr<Unknown65A020Class> Unknown198; RefCountPtr<StarbaseAvatarCreationInterface> AvatarUI; RefCountPtr<StarbaseShipCustomizeInterface> ShipUI;	// +0x194  // NAME 2 [Jobs]: what it holds; +0x19C / +0x1A0  // NAME 2 builder [AvatarUI, ShipUI]: the recustomize handlers' '!avatar_ui' / '!ship_ui' tests
+	RefCountPtr<PlayerTradeInterface> PTrade;	// +0x1A4 (TRADE 31 in a starbase)  // NAME 2 builder: its class's file (ui_ptrade.cpp)
 	RefCountPtr<GroupInterface> Unknown1A8;	// +0x1A8 ui_group.cpp's interface (0x69C8F0: its slots +0x58 / +0x5C and 0x596770)
 	RefCountPtr<BuffInterface> Unknown1AC;	// +0x1AC (0x69B5E0: the main view's +0x1D4 class, 0x5608D0)
 	bool Unknown1B0;	// +0x1B0 (0x69F440 sets it, 0x69CDE0 clears it)
-	StarbaseInfoClass *Info;	// +0x1B4 (LOUNGE_NPC 82: StarbaseInfoClass::Create of the packet; the destructor deletes it)  // NAME 2: what it holds
+	StarbaseInfoClass *Info;	// +0x1B4 (LOUNGE_NPC 82: StarbaseInfoClass::Create_From_Packet of the packet; the destructor deletes it)  // NAME 2: what it holds
 	RefCountPtr<FontSys> Unknown1B8;	// +0x1B8: a text object (0x6A0E80 changes its text)
 	float Unknown1BC;	// +0x1BC: the +0x6C camera's pitch about x (0x69EF00: -0.25 .. 0.25)
 	RefCountPtr<AudibleSoundClass> Unknown1C0;	// +0x1C0: a 2-D sound (0x6A1000 plays it looped, 0x6A1130 stops it)
 	int Unknown1C4;	// +0x1C4 (0x69C5E0 counts it down)
 	float FrameRate;	// +0x1C8 (nine tenths the last, one tenth this frame's: 0x6A1180)  // NAME 2: 'Frame Rate = %4.0f' (as frameint.cpp's)
-	RefCountPtr<LightClass> RKey;	// +0x1CC a light (0x69B5E0; 0x6A0540 removes it)  // NAME 3: the lights loader's G_ASSERT '!RKey.Peek()' (0x6A0590)
-	RefCountPtr<LightClass> RCamera;	// +0x1D0 a light (0x69B5E0; 0x6A0540 removes it)  // NAME 3: the lights loader's G_ASSERT '!RCamera.Peek()' (0x6A0590)
-	Vector3 Unknown1D4;	// +0x1D4 (six zero dwords: as two Vector3s the constructor stores them before the +0x1F4 call, as the client)  // NAME 1 [Unknown1D4]: neutral; the type from the store order only
+	RefCountPtr<LightClass> RKey;	// +0x1CC a light (0x69B5E0; 0x6A0540 removes it)  // NAME 2 builder: the lights loader's G_ASSERT '!RKey.Peek()' (0x6A0590)
+	RefCountPtr<LightClass> RCamera;	// +0x1D0 a light (0x69B5E0; 0x6A0540 removes it)  // NAME 2 builder: the lights loader's G_ASSERT '!RCamera.Peek()' (0x6A0590)
+	Vector3 Unknown1D4;	// +0x1D4 (six zero dwords: as two Vectors the constructor stores them before the +0x1F4 call, as the client)  // NAME 1 [Unknown1D4]: neutral; the type from the store order only
 	Vector3 Unknown1E0;	// +0x1E0  // NAME 1 [Unknown1E0]: neutral; as Unknown1D4
 	bool Unknown1EC; bool Unknown1ED; bool Unknown1EE; bool Unknown1EF; bool Unknown1F0;	// +0x1EC..+0x1F0 (0x6A23E0 / 0x6A2430)
-	StarbaseSoundClass StarbaseSound;	// +0x1F4: the rooms' ambient sounds (0x6A2480 resets it)  // NAME 2: what it holds
+	StarbaseSoundManagerClass StarbaseSound;	// +0x1F4: the rooms' ambient sounds (0x6A2480 resets it)  // NAME 2: what it holds
 };
 
 /*

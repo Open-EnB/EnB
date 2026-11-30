@@ -14,7 +14,7 @@
 static const char *Unknown_B834B0[8] = { "exit", "bttn00", "bttn01", "bttn02", "bttn03", "bttn04", "bttn05", "bttn06" };	// NAME 1: neutral (D10)
 static const char *Unknown_B834D4[8] = { NULL, "Camera_opt01a", "Control_opt01a", "Interface_opt01a", "Graphics_opt01a", "Sound_opt01a", "Credits_opt01a", "Fonts_opt01a" };	// NAME 1: neutral (D10)
 
-// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape)
+// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape_Text)
 
 
 
@@ -36,14 +36,14 @@ UIOptionMainClass::UIOptionMainClass(SpaceClientClass *client) :
 UIOptionMainClass::~UIOptionMainClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CE350
 void UIOptionMainClass::Unknown_54()
 {
-	if (Unknown_98("opt01a", "fa_opt01a.ini")) {
+	if (Load_Interface_Mesh("opt01a", "fa_opt01a.ini")) {
 		for (int i = 0; i < 8; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B834B0[i], Unknown_B834D4[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_MAIN", Unknown_B834B0[i]);
@@ -62,59 +62,59 @@ void UIOptionMainClass::Activate()
 }
 
 // 0x5CE480
-void UIOptionMainClass::Unknown_5C()
+void UIOptionMainClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CE4A0
-bool UIOptionMainClass::Process_Input(int key)
+bool UIOptionMainClass::Process_Input(int button_id)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-	switch (key) {
+	switch (button_id) {
 		case 1:
 			OptionManagerClass::Instance->Save();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(4);
+			chat_panel->Unknown_565F30(4);
 			return(true);
 		case 3:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(8);
+			chat_panel->Unknown_565F30(8);
 			return(true);
 		case 4:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(7);
+			chat_panel->Unknown_565F30(7);
 			return(true);
 		case 5:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(5);
+			chat_panel->Unknown_565F30(5);
 			return(true);
 		case 6:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(6);
+			chat_panel->Unknown_565F30(6);
 			return(true);
 		case 7:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(11);
+			chat_panel->Unknown_565F30(11);
 			return(true);
 		case 8:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
-			chat->Unknown_565F30(12);
+			chat_panel->Unknown_565F30(12);
 			return(true);
 	}
 	return(false);

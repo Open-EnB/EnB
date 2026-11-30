@@ -19,7 +19,7 @@
 #include "sphere.h"
 #include "wwmath.h"
 // The file's float constants, in the client's .rdata order (loaded from memory, not as immediates)  // NAME 1: neutral (D10), by address
-static const float Unknown_B07D78 = 50000.0f;							// the PIP scene's poly budget (PIPView's 0x65B7A0)
+static const float PIP_Poly_Budget = 50000.0f;							// the PIP scene's poly budget (PIPView's 0x65B7A0)	// NAME 3 agree qwen+sonnet; was Unknown_B07D78
 static const float Unknown_B07D7C = -70.0f;								// type 0: the pan's x limits
 static const float Unknown_B07D80 = 70.0f;
 static const float Unknown_B07D84 = -50.0f;								// type 0: the pan's y limits
@@ -112,17 +112,17 @@ ShipPIPClass::ShipPIPClass(int type) :
 	GadgetClass(0x77),
 	Type(type),
 	PIPView(NULL),
-	Unknown048(0),
-	Unknown058(0.0f, 0.0f, 0.0f),
-	Unknown064(0.0f, 0.0f),
+	SortLevel(0),
+	ModelCenter(0.0f, 0.0f, 0.0f),
+	TopLeft(0.0f, 0.0f),
 	Unknown06C(true),
-	Unknown09C(0), Unknown0A0(0), Unknown0A4(0), Unknown0A8(0),
-	Unknown0AC(0.0f), Unknown0B0(0.0f), Unknown0B4(0.0f),
-	Unknown0B8(0.0f), Unknown0BC(0.0f), Unknown0C0(0.0f), Unknown0C4(0.0f), Unknown0C8(0.0f),
-	Unknown0CC(0.0f), Unknown0D0(0.0f),
+	Unknown09C(0), Unknown0A0(0), PointerX(0), PointerY(0),
+	MaxDistance(0.0f), MinDistance(0.0f), Distance(0.0f),
+	TurnSpeedX(0.0f), TurnSpeedY(0.0f), PanSpeedX(0.0f), PanSpeedY(0.0f), ZoomSpeed(0.0f),
+	PanX(0.0f), PanY(0.0f),
 	Unknown0DC(false),
-	Unknown0E0(0.0f),
-	Unknown0E4(0.0f),
+	MomentumX(0.0f),
+	MomentumY(0.0f),
 	Unknown0E8(true)
 {
 	switch (type) {
@@ -241,8 +241,8 @@ void ShipPIPClass::Unknown_80C180()
 	FloatParent = NULL;
 	Scene = NULL;
 	Camera = NULL;
-	Unknown040 = 0.0f;
-	Unknown044 = 0.0f;
+	Width = 0.0f;
+	Height = 0.0f;
 }
 
 // @0x80C220
@@ -271,12 +271,12 @@ bool ShipPIPClass::Unknown_80C220(ViewClass *view)
 // @0x80C540
 void ShipPIPClass::Unknown_80C540(const Vector2 &size, const Vector3 &position, unsigned int sort_level)
 {
-	Unknown048 = sort_level;
-	Unknown040 = size.X;
-	Unknown044 = size.Y;
-	Unknown064.Set(position.X - size.X * 0.5f, size.Y * 0.5f + position.Y);
-	Unknown064.X += 320.0f;
-	Unknown064.Y = 240.0f - Unknown064.Y;
+	SortLevel = sort_level;
+	Width = size.X;
+	Height = size.Y;
+	TopLeft.Set(position.X - size.X * 0.5f, size.Y * 0.5f + position.Y);
+	TopLeft.X += 320.0f;
+	TopLeft.Y = 240.0f - TopLeft.Y;
 }
 
 // @0x80C5C0
@@ -286,7 +286,7 @@ void ShipPIPClass::Unknown_80()
 		Unknown04C->Remove();
 		Unknown050->Remove();
 		FloatParent->Remove_Sub_Objects_From_Bone("NewShipScale");
-		PIPView->Unknown_65B7E0(Scene);
+		PIPView->Remove_PIP_Scene(Scene);
 		Unknown054 = NULL;
 	}
 }
@@ -300,17 +300,17 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 	}
 	Unknown054 = model;
 	SphereClass sphere = Unknown054->Get_Bounding_Sphere();
-	Unknown058 = sphere.Center;
+	ModelCenter = sphere.Center;
 	Matrix3D identity(true);
 	Unknown054->Set_Transform(identity);
-	float distance = sphere.Radius * Unknown0F0;
-	Unknown0AC = distance;
+	float distance = sphere.Radius * Unknown0F0;	// NAME 3 agree qwen+sonnet
+	MaxDistance = distance;
 	if (Type == 0) {
-		Unknown0B0 = sphere.Radius * Unknown0EC;
+		MinDistance = sphere.Radius * Unknown0EC;
 	} else {
-		Unknown0B0 = sphere.Radius * Unknown0EC;
+		MinDistance = sphere.Radius * Unknown0EC;
 	}
-	Unknown0B4 = distance;
+	Distance = distance;
 	Matrix3D translation(true);
 	translation.Translate_Z(distance);
 	Unknown06C = translation;
@@ -325,24 +325,24 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 	tm.Translate_Z(-sphere.Center.Z);
 	FloatParent->Control_Bone(bone, tm, false);
 	FloatParent->Add_Sub_Object_To_Bone(Unknown054.Peek(), "NewShipScale");
-	PIPView->Unknown_65B7A0(Scene, Camera, Unknown_B07D78, Unknown048);
+	PIPView->Add_PIP_Scene(Scene, Camera, PIP_Poly_Budget, SortLevel);
 	Unknown_88();
 	Unknown_8C();
 	Unknown_90();
 }
 
 // The zoom by distance within +0xB0..+0xAC as 0x80CA30 (twice) and 0x80CE10 inline it: a nested inline, which is why
-// their Matrix3D::Translate(0, 0, z) stays out of line (0x80CD90) where 0x80E190's Translate_Z does not  // NAME 1 [Unknown_Min, Unknown_Zoom, pip, distance]: neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess)
-static inline float Unknown_Min(ShipPIPClass *pip) { return(pip->Unknown0B0); } static inline void Unknown_Zoom(ShipPIPClass *pip, float distance)
+// their Matrix3D::Translate(0, 0, z) stays out of line (0x80CD90) where 0x80E190's Translate_Z does not  // NAME 1 [Get_Min_Distance, Unknown_Zoom, pip, distance]: neutral, PROVISIONAL (the form is the client's, the helpers' names and signatures a guess)
+static inline float Get_Min_Distance(ShipPIPClass *pip) { return(pip->MinDistance); } static inline void Unknown_Zoom(ShipPIPClass *pip, float distance)	// NAME 3 agree qwen+sonnet [distance 3 agree]; was Unknown_Min
 {
 	if (distance != 0.0f) {
-		float clamped = WWMath::Clamp(distance + pip->Unknown0B4, Unknown_Min(pip), pip->Unknown0AC);
-		pip->Unknown06C.Translate(0.0f, 0.0f, clamped - pip->Unknown0B4);
-		pip->Unknown0B4 = clamped;
+		float clamped = WWMath::Clamp(distance + pip->Distance, Get_Min_Distance(pip), pip->MaxDistance);
+		pip->Unknown06C.Translate(0.0f, 0.0f, clamped - pip->Distance);
+		pip->Distance = clamped;
 	}
 }
 
-// 0x80CA30 (exact: reading +0xB0 through Unknown_Min keeps min on x87 and spills max to [esp+4], frame 0x48)
+// 0x80CA30 (exact: reading +0xB0 through Get_Min_Distance keeps min on x87 and spills max to [esp+4], frame 0x48)
 // @0x80CA30
 void ShipPIPClass::Unknown_84(const RefCountPtr<RenderObjClass> &model)
 {
@@ -352,21 +352,21 @@ void ShipPIPClass::Unknown_84(const RefCountPtr<RenderObjClass> &model)
 	}
 	Unknown054 = model;
 	SphereClass sphere = Unknown054->Get_Bounding_Sphere();
-	Unknown058 = sphere.Center;
+	ModelCenter = sphere.Center;
 	float radius = sphere.Radius;
-	Unknown0AC = radius * Unknown0F0;
+	MaxDistance = radius * Unknown0F0;
 	float nearest = radius * Unknown0EC;
 	if (Type == 0) {
-		Unknown0B0 = nearest;
+		MinDistance = nearest;
 	} else {
-		Unknown0B0 = nearest;
+		MinDistance = nearest;
 	}
-	if (Unknown0B4 < Unknown0B0) {
-		float distance = Unknown0B0 - Unknown0B4;
+	if (Distance < MinDistance) {
+		float distance = MinDistance - Distance;	// NAME 3 agree qwen+sonnet
 		Unknown_Zoom(this, distance);
 	}
-	if (Unknown0B4 > Unknown0AC) {
-		float distance = Unknown0AC - Unknown0B4;
+	if (Distance > MaxDistance) {
+		float distance = MaxDistance - Distance;	// NAME 3 agree qwen+sonnet
 		Unknown_Zoom(this, distance);
 	}
 	Matrix3D identity(true);
@@ -391,30 +391,30 @@ void ShipPIPClass::Unknown_78()
 		tm.Rotate_Z(angle);
 		FloatParent->Set_Transform(tm);
 	}
-	if (Unknown0B8 == 0.0f && Unknown0BC == 0.0f && Unknown0C0 == 0.0f && Unknown0C4 == 0.0f && Unknown0C8 == 0.0f) {
-		Unknown0E0 *= 0.99f;
-		Unknown0E4 *= 0.99f;
+	if (TurnSpeedX == 0.0f && TurnSpeedY == 0.0f && PanSpeedX == 0.0f && PanSpeedY == 0.0f && ZoomSpeed == 0.0f) {
+		MomentumX *= 0.99f;
+		MomentumY *= 0.99f;
 	} else {
-		if (Unknown0B8 != 0.0f) {
-			Unknown0E0 = 0.0f;
+		if (TurnSpeedX != 0.0f) {
+			MomentumX = 0.0f;
 		}
-		if (Unknown0BC != 0.0f) {
-			Unknown0E4 = 0.0f;
+		if (TurnSpeedY != 0.0f) {
+			MomentumY = 0.0f;
 		}
 	}
-	if (Unknown0B8 != 0.0f) {
-		x = time * Unknown0B8;
-	} else if (Unknown0E0 != 0.0f) {
-		x = time * Unknown0E0;
+	if (TurnSpeedX != 0.0f) {
+		x = time * TurnSpeedX;
+	} else if (MomentumX != 0.0f) {
+		x = time * MomentumX;
 	}
-	if (Unknown0BC != 0.0f) {
-		y = time * Unknown0BC;
-	} else if (Unknown0E4 != 0.0f) {
-		y = time * Unknown0E4;
+	if (TurnSpeedY != 0.0f) {
+		y = time * TurnSpeedY;
+	} else if (MomentumY != 0.0f) {
+		y = time * MomentumY;
 	}
-	if (Unknown0C0 == 0.0f && Unknown0C4 == 0.0f) {
-		if (Unknown0C8 != 0.0f) {
-			float distance = Unknown_80E7A0() * time; distance *= Unknown0C8;
+	if (PanSpeedX == 0.0f && PanSpeedY == 0.0f) {
+		if (ZoomSpeed != 0.0f) {
+			float distance = Unknown_80E7A0() * time; distance *= ZoomSpeed;	// NAME 3 agree qwen+sonnet
 			Unknown_Zoom(this, distance);
 			Unknown_90();
 			return;
@@ -436,7 +436,7 @@ void ShipPIPClass::Unknown_78()
 			return;
 		}
 	} else {
-		Unknown_80E020((Unknown_80E7A0() * time) * Unknown0C0, Unknown_80E7A0() * Unknown0C4 * time);
+		Unknown_80E020((Unknown_80E7A0() * time) * PanSpeedX, Unknown_80E7A0() * PanSpeedY * time);
 		Unknown_90();
 	}
 }
@@ -445,11 +445,11 @@ void ShipPIPClass::Unknown_78()
 bool ShipPIPClass::Is_Over(float x, float y)
 {
 	if (Is_Enabled()) {
-		int px = (int)(x * 640.0f - Unknown064.X);
-		Unknown0A4 = px;
-		int py = (int)(y * 480.0f - Unknown064.Y);
-		Unknown0A8 = py;
-		if (px >= 0 && px <= Unknown040 && py >= 0 && py <= Unknown044) {
+		int px = (int)(x * 640.0f - TopLeft.X);
+		PointerX = px;
+		int py = (int)(y * 480.0f - TopLeft.Y);
+		PointerY = py;
+		if (px >= 0 && px <= Width && py >= 0 && py <= Height) {
 			return(true);
 		}
 	}
@@ -469,46 +469,46 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			if (Unknown_BE5F28 == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
-					mouse->Unknown_515120(2);
+					mouse->Set_Cursor(2);
 				}
 			}
 			if (Unknown_BE5F24 == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
-					mouse->Unknown_515120(2);
+					mouse->Set_Cursor(2);
 				}
 				Unknown0E8 = true;
 			}
 			Unknown_6C();
 			return(true);
 		}
-		if ((mask & 2) && Unknown_BE5F24 == this && !(mask & 0x20) && Unknown_BE5F28 != this && Unknown0B8 == 0.0f && Unknown0BC == 0.0f) {
+		if ((mask & 2) && Unknown_BE5F24 == this && !(mask & 0x20) && Unknown_BE5F28 != this && TurnSpeedX == 0.0f && TurnSpeedY == 0.0f) {
 
 			// the left drag: the camera turns round the model, with momentum
-			Unknown0A4 = (int)(x * 640.0f - Unknown064.X);
-			Unknown0A8 = (int)(y * 480.0f - Unknown064.Y);
-			float half_w = Unknown040 * 0.5f;
-			float half_h = Unknown044 * 0.5f;
+			PointerX = (int)(x * 640.0f - TopLeft.X);
+			PointerY = (int)(y * 480.0f - TopLeft.Y);
+			float half_w = Width * 0.5f;
+			float half_h = Height * 0.5f;
 			unsigned int dt = WW3D::Get_Frame_Time();
 			float x0 = (Unknown09C - half_w) / half_w;
 			float y0 = (half_h - Unknown0A0) / half_h;
-			float x1 = (Unknown0A4 - half_w) / half_w;
-			float y1 = (half_h - Unknown0A8) / half_h; float time = dt * 0.001f;
+			float x1 = (PointerX - half_w) / half_w;
+			float y1 = (half_h - PointerY) / half_h; float time = dt * 0.001f;
 			if (time > 0.0f) {
 				float dx = x1 - x0; float dy = y1 - y0;
 				if (dx != 0.0f) {
-					Unknown0E0 = dx / time;
+					MomentumX = dx / time;
 				} else {
-					Unknown0E0 = Unknown0E0 * 0.66f;
+					MomentumX = MomentumX * 0.66f;
 				}
 				if (dy != 0.0f) {
-					Unknown0E4 = dy / time;
+					MomentumY = dy / time;
 				} else {
-					Unknown0E4 = Unknown0E4 * 0.66f;
+					MomentumY = MomentumY * 0.66f;
 				}
-				if (fabs(Unknown0E4) + fabs(Unknown0E0) < 1.0f) {
-					Unknown0E0 = 0.0f;
-					Unknown0E4 = 0.0f;
+				if (fabs(MomentumY) + fabs(MomentumX) < 1.0f) {
+					MomentumX = 0.0f;
+					MomentumY = 0.0f;
 				}
 			}
 			Unknown0E8 = false;
@@ -527,80 +527,80 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Vector3 back(-center.X, -center.Y, -center.Z);
 			Unknown06C.Translate(back);
 			Unknown_90();
-			Unknown09C = Unknown0A4;
-			Unknown0A0 = Unknown0A8;
+			Unknown09C = PointerX;
+			Unknown0A0 = PointerY;
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
-				mouse->Unknown_515120(0x18);
+				mouse->Set_Cursor(0x18);
 			}
 			return(true);
 		}
 		if ((mask & 0x20) && Unknown_BE5F28 == this && (mask & 2) && Unknown_BE5F24 == this) {
 
 			// both buttons: the pan
-			Unknown0A4 = (int)(x * 640.0f - Unknown064.X);
-			Unknown0A8 = (int)(y * 480.0f - Unknown064.Y);
-			float dy = ((Unknown0A0 - Unknown0A8) / Unknown044) * -1.0f;
-			float dx = (Unknown09C - Unknown0A4) / Unknown040;
+			PointerX = (int)(x * 640.0f - TopLeft.X);
+			PointerY = (int)(y * 480.0f - TopLeft.Y);
+			float dy = ((Unknown0A0 - PointerY) / Height) * -1.0f;
+			float dx = (Unknown09C - PointerX) / Width;
 			Unknown_80E020(Unknown_80E7A0() * dx, Unknown_80E7A0() * dy);
 			Unknown_90();
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
-				mouse->Unknown_515120(0x18);
+				mouse->Set_Cursor(0x18);
 			}
 			Unknown_42ED80();
 			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
-			Unknown09C = Unknown0A4;
-			Unknown0A0 = Unknown0A8;
+			Unknown09C = PointerX;
+			Unknown0A0 = PointerY;
 			return(true);
 		}
 		if ((mask & 0x20) && Unknown_BE5F28 == this) {
 
 			// the right drag: the zoom
-			Unknown0A4 = (int)(x * 640.0f - Unknown064.X);
-			Unknown0A8 = (int)(y * 480.0f - Unknown064.Y);
-			float distance = ((Unknown0A0 - Unknown0A8) / Unknown044) * Unknown0B4 * 3.0f;
+			PointerX = (int)(x * 640.0f - TopLeft.X);
+			PointerY = (int)(y * 480.0f - TopLeft.Y);
+			float distance = ((Unknown0A0 - PointerY) / Height) * Distance * 3.0f;	// NAME 3 agree qwen+sonnet
 			Unknown_80E190(distance);
 			Unknown_90();
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
 				if (distance > 0.0f) {
-					mouse->Unknown_515120(0x17);
+					mouse->Set_Cursor(0x17);
 				}
 				else if (distance < 0.0f) {
-					mouse->Unknown_515120(0x16);
+					mouse->Set_Cursor(0x16);
 				}
 			}
 			Unknown_42ED80();
 			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
-			Unknown0A0 = Unknown0A8;
+			Unknown0A0 = PointerY;
 			return(true);
 		}
 		return(false);
 	}
 	Unknown_68();
-	Unknown0A4 = (int)(x * 640.0f - Unknown064.X);
-	Unknown0A8 = (int)(y * 480.0f - Unknown064.Y);
-	Unknown09C = Unknown0A4;
-	Unknown0A0 = Unknown0A8;
+	PointerX = (int)(x * 640.0f - TopLeft.X);
+	PointerY = (int)(y * 480.0f - TopLeft.Y);
+	Unknown09C = PointerX;
+	Unknown0A0 = PointerY;
 	return(true);
 }
 
 // @0x80E020
 void ShipPIPClass::Unknown_80E020(float x, float y)
 {
-	Unknown0CC += x;
-	Unknown0D0 += y;
+	PanX += x;
+	PanY += y;
 	if (Type == 0) {
-		if (Unknown0CC < Unknown_B07D7C) Unknown0CC = Unknown_B07D7C;
-		if (Unknown0D0 < Unknown_B07D84) Unknown0D0 = Unknown_B07D84;
-		if (Unknown0CC > Unknown_B07D80) Unknown0CC = Unknown_B07D80;
-		if (Unknown0D0 > Unknown_B07D88) Unknown0D0 = Unknown_B07D88;
+		if (PanX < Unknown_B07D7C) PanX = Unknown_B07D7C;
+		if (PanY < Unknown_B07D84) PanY = Unknown_B07D84;
+		if (PanX > Unknown_B07D80) PanX = Unknown_B07D80;
+		if (PanY > Unknown_B07D88) PanY = Unknown_B07D88;
 	} else {
-		if (Unknown0CC < Unknown_B07D8C) Unknown0CC = Unknown_B07D8C;
-		if (Unknown0D0 < Unknown_B07D94) Unknown0D0 = Unknown_B07D94;
-		if (Unknown0CC > Unknown_B07D90) Unknown0CC = Unknown_B07D90;
-		if (Unknown0D0 > Unknown_B07D98) Unknown0D0 = Unknown_B07D98;
+		if (PanX < Unknown_B07D8C) PanX = Unknown_B07D8C;
+		if (PanY < Unknown_B07D94) PanY = Unknown_B07D94;
+		if (PanX > Unknown_B07D90) PanX = Unknown_B07D90;
+		if (PanY > Unknown_B07D98) PanY = Unknown_B07D98;
 	}
 }
 
@@ -608,9 +608,9 @@ void ShipPIPClass::Unknown_80E020(float x, float y)
 void ShipPIPClass::Unknown_80E190(float distance)
 {
 	if (distance != 0.0f) {
-		float clamped = WWMath::Clamp(distance + Unknown0B4, Unknown0B0, Unknown0AC);
-		Unknown06C.Translate_Z(clamped - Unknown0B4);
-		Unknown0B4 = clamped;
+		float clamped = WWMath::Clamp(distance + Distance, MinDistance, MaxDistance);
+		Unknown06C.Translate_Z(clamped - Distance);
+		Distance = clamped;
 	}
 }
 
@@ -618,20 +618,20 @@ void ShipPIPClass::Unknown_80E190(float distance)
 void ShipPIPClass::Unknown_88()
 {
 	if (Type == 0) {
-		Unknown0CC = Unknown_B07D9C;
-		Unknown0D0 = Unknown_B07DA0;
+		PanX = Unknown_B07D9C;
+		PanY = Unknown_B07DA0;
 	} else if (Type == 1) {
 		if (Unknown0DC) {
-			Unknown0CC = Unknown_B07DAC;
+			PanX = Unknown_B07DAC;
 			if (Unknown054) {
 				float h = ((AvatarClass *)Unknown054.Peek())->Unknown_77D9F0(false) - 7.3f;
-				Unknown0D0 = Unknown_B07DB0 + h;
+				PanY = Unknown_B07DB0 + h;
 			} else {
-				Unknown0D0 = Unknown_B07DB0;
+				PanY = Unknown_B07DB0;
 			}
 		} else {
-			Unknown0CC = Unknown_B07DA4;
-			Unknown0D0 = Unknown_B07DA8;
+			PanX = Unknown_B07DA4;
+			PanY = Unknown_B07DA8;
 		}
 	}
 	Unknown_90();
@@ -642,14 +642,14 @@ void ShipPIPClass::Unknown_8C()
 {
 	Matrix3D tm(true);
 	if (Type == 0) {
-		tm.Look_At(Vector3(128.0f, -100.0f, Unknown0AC), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
-		Unknown0B4 = Unknown0AC;
+		tm.Look_At(Vector3(128.0f, -100.0f, MaxDistance), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
+		Distance = MaxDistance;
 	} else if (Unknown0DC) {
-		tm.Look_At(Vector3(Unknown0B0, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
-		Unknown0B4 = Unknown0B0;
+		tm.Look_At(Vector3(MinDistance, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
+		Distance = MinDistance;
 	} else {
-		tm.Look_At(Vector3(Unknown0AC, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
-		Unknown0B4 = Unknown0AC;
+		tm.Look_At(Vector3(MaxDistance, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0.0f);
+		Distance = MaxDistance;
 	}
 	Unknown06C = tm;
 	Unknown_90();
@@ -658,8 +658,8 @@ void ShipPIPClass::Unknown_8C()
 // @0x80E530
 void ShipPIPClass::Unknown_90()
 {
-	Vector3 xv = Unknown06C.Get_X_Vector() * Unknown0CC;
-	Vector3 yv = Unknown06C.Get_Y_Vector() * Unknown0D0;
+	Vector3 xv = Unknown06C.Get_X_Vector() * PanX;
+	Vector3 yv = Unknown06C.Get_Y_Vector() * PanY;
 	Matrix3D tm(Unknown06C);
 	tm.Set_Translation(Unknown06C.Get_Translation() + xv + yv);
 	Camera->Set_Transform(tm);
@@ -678,14 +678,14 @@ float ShipPIPClass::Unknown_80E7A0()
 	if (Type == 0) {
 		return(Unknown_B07DC4);
 	}
-	return(Unknown0B4 * 0.6f);
+	return(Distance * 0.6f);
 }
 
 // @0x80E7D0
 LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 {
 	if (PIPView->Unknown14->Unknown_08()) {
-		return(((LoginTaskClass *)PIPView->Unknown14->Unknown_08())->Unknown0018);
+		return(((LoginTaskClass *)PIPView->Unknown14->Unknown_08())->Mouse);
 	}
 	if (PIPView->Unknown_30()) {
 		return(*(LoginUnknown18Class **)(*(char **)(PIPView->Unknown_30() + 0x4C) + 0x1274));	// the view's +0x4C (its client) +0x1274

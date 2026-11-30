@@ -26,19 +26,19 @@
 #include "..\shared\unknown_4fac20.h"
 
 // The name of an empty identifier (its initialiser 0x8436D0 opens the object, its destructor 0x843790)
-std::string LegoIdentifierClass::EmptyName("");	// 0xBF3598  // NAME 2: what it holds
+std::string LegoIdentifierClass::EmptyName("");	// 0xBF3598  // NAME 3 agree qwen+sonnet: what it holds
 
 // Between the bone names
 static char *Separator = "/";		// 0xBAECD4  // NAME 2: what it holds
 
-struct LegoTypeStruct	// NAME 2: what it holds
+struct LegoTypeEntryStruct	// NAME 3 agree qwen+sonnet; was LegoTypeStruct: what it holds
 {
 	const char *Name;
 	int Type;
 };
 
 // The lego types and their names (Lego_Type_Name, Lego_Type_From_Name)
-static const LegoTypeStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it holds
+static const LegoTypeEntryStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it holds
 	{ "tractor", 0 },
 	{ "emitter", 1 },
 	{ NULL, 1 }
@@ -49,14 +49,14 @@ static const LegoTypeStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it hold
 // table's first entry (kept: it is the client's code).
 void Lego_Type_Name(char *buffer, int len, int *type)
 {
-	for (const LegoTypeStruct *entry = LegoTypes; entry->Name != NULL; ) {
+	for (const LegoTypeEntryStruct *entry = LegoTypes; entry->Name != NULL; ) {
 		if (entry->Type == *type) {
-			Bounded_Strcpy(buffer, len, entry->Name);
+			Safe_Strncpy(buffer, len, entry->Name);
 			return;
 		}
 	}
 	G_ASSERT(0);
-	Bounded_Strcpy(buffer, len, "root");
+	Safe_Strncpy(buffer, len, "root");
 }
 
 
@@ -66,7 +66,7 @@ void Lego_Type_Name(char *buffer, int len, int *type)
 //
 bool Lego_Type_From_Name(const char *name, int *type)
 {
-	for (const LegoTypeStruct *entry = LegoTypes; entry->Name != NULL; entry++) {
+	for (const LegoTypeEntryStruct *entry = LegoTypes; entry->Name != NULL; entry++) {
 		if (stricmp(entry->Name, name) == 0) {
 			*type = entry->Type;
 			return(true);
@@ -175,7 +175,7 @@ void LegoIdentifierClass::Set_Name(const std::string &name)
 		!BoneNameChain.empty()) {
 		BoneNameChain.clear(); }
 	if (name != EmptyName) {
-		String_Split(BoneNameChain, name, std::string(Separator));
+		Split_String(BoneNameChain, name, std::string(Separator));
 	}
 }
 
@@ -227,6 +227,6 @@ bool LegoSplitStruct::Is_Invalid(void) const
 **	  136 and 175 (the constructor 0x843970 inlines Set_Name: its FAIL_IF is line 175 too).
 **	* 0x844ED0 is LegoSplitStruct's constructor (WE6, NOT EXACT 0.79); its Is_Invalid 0x8451A0 (exact) is
 **	  placed here provisionally (D137): the 20-byte function at this object's end, before manufacturing_defs.cpp.
-**	* Written by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
+**	* MessageCount by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
 **	  11-14), which send an identifier's name and set one from the received string.
 */

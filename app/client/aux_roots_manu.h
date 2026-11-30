@@ -15,7 +15,7 @@
 #include "aux_roots_item.h"
 
 // vtable 0xB01BE8 (e.g. ManufacturingLab.PrimaryCategories.N.Categories.N.Subcategories.N)
-// NAME 4: Net-7 AuxSubCategory confirmed by structure (Net-7 Construct 3 = ours; AuxSubCategories holds SubCategory[5]; C# fields = ours (same names, same order)); C# ItemSubcategoryEntry
+// NAME 2 net7: Net-7 AuxSubCategory confirmed by structure (Net-7 Construct 3 = ours; AuxSubCategories holds SubCategory[5]; C# fields = ours (same names, same order)); C# ItemSubcategoryEntry
 class DeltaSubCategoryClass : public DeltaContainer
 {
 public:
@@ -40,7 +40,7 @@ public:
 };
 
 // vtable 0xB014A0 (e.g. ManufacturingLab.PrimaryCategories.N.Categories.N)
-// NAME 4: Net-7 AuxCategory confirmed by structure (Net-7 Construct 3 = ours; AuxCategories holds Category[5]; C# fields = ours (same names, same order)); C# ItemCategoryEntry
+// NAME 2 net7: Net-7 AuxCategory confirmed by structure (Net-7 Construct 3 = ours; AuxCategories holds Category[5]; C# fields = ours (same names, same order)); C# ItemCategoryEntry
 class DeltaCategoryClass : public DeltaContainer
 {
 public:
@@ -65,7 +65,7 @@ public:
 };
 
 // vtable 0xB01444 (e.g. ManufacturingLab.PrimaryCategories.N)
-// NAME 4: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup
+// NAME 2 net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup
 class DeltaPrimaryCategoryClass : public DeltaContainer
 {
 public:
@@ -76,7 +76,7 @@ public:
 };
 
 // vtable 0xB015B4 (e.g. ManufacturingLab.KnownFormula.N)
-// NAME 4: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
+// NAME 2 net7: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
 class DeltaKnownFormulaClass : public DeltaContainer
 {
 public:
@@ -88,7 +88,7 @@ public:
 };
 
 // vtable 0xB01178, constructor 0x6FA6F0
-// NAME 3: the client's root string "ManufacturingLab", Westwood XxxClass (D24); structure = Net-7 AuxManufacturingIndex / C# ManufacturingLabObject (C# fields = ours (same names, same order); Net-7 Construct 21 children = ours)
+// NAME 2 d24: the client's root string "ManufacturingLab", Westwood XxxClass (D24); structure = Net-7 AuxManufacturingIndex / C# ManufacturingLabObject (C# fields = ours (same names, same order); Net-7 Construct 21 children = ours)
 class DeltaManufacturingLabClass : public UnknownRootClass
 {
 public:

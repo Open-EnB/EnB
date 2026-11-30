@@ -59,7 +59,7 @@
 #include "..\..\..\app\input\input.h"
 #include "..\..\..\app\client\sclient.h"
 #include "..\..\..\app\client\bridge_int.h"	// SClient's +0x128C (main() makes a real one)
-#include "..\..\..\app\input\inpdsp.h"	// LoginUnknown0CClass, InputActionClass (Frame's dispatcher)
+#include "..\..\..\app\input\inpdsp.h"	// InputDispatcherClass, InputActionClass (Frame's dispatcher)
 #include "..\..\..\app\client\camera_manager.h"
 #include "..\..\..\app\client\option.h"
 #include <new>
@@ -100,7 +100,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 static FILE *Out;
 static int Lines = 0;
 static int Failures = 0;
-// SpaceClientClass::Unknown_744B60 (sclient.cpp, rebuilt): true when the current view is +0x135C; the tests set the view
+// SpaceClientClass::Is_In_Space (sclient.cpp, rebuilt): true when the current view is +0x135C; the tests set the view
 static UIViewClass *View_Before_744B60 = NULL;
 static bool Set_744B60 = false;
 static void Set_View_744B60(SpaceClientClass *client, bool on)
@@ -108,22 +108,22 @@ static void Set_View_744B60(SpaceClientClass *client, bool on)
 	if (on) {
 		if (!Set_744B60) View_Before_744B60 = client->CurrentView;
 		Set_744B60 = true;
-		client->CurrentView = client->Unknown135C;
+		client->CurrentView = client->StarbaseView;
 	} else if (Set_744B60) {
 		client->CurrentView = View_Before_744B60;
 		Set_744B60 = false;
 	}
 }
 bool Stub_Focused = false;
-// KernelTaskClass::Is_Focused is the real one (kernel.cpp): a fake task on a real KernelClass whose Current_Task is the fake
+// KernelTaskClass::Has_Focus is the real one (kernel.cpp): a fake task on a real KernelClass whose Current_Task is the fake
 // while Stub_Focused is set
 class FakeTaskClass : public KernelTaskClass
 {
 public:
-	virtual int Get_Interval() { return 0; }
-	virtual bool Delete_On_Remove() { return false; }
+	virtual int Get_Run_Interval() { return 0; }
+	virtual bool Should_Delete() { return false; }
 };
-extern HWND Unknown_BDAA7C;
+extern HWND Main_Window;
 extern InputQueueClass *Unknown_BDA968;
 static FakeTaskClass Fake_Task;
 static KernelClass *Fake_Kernel = 0;
@@ -162,9 +162,9 @@ static void Check(bool ok, const char *what)
 
 // ------------------------------------------------------------------------- what the app files call, functional
 
-extern unsigned int Unknown_BE71D4;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
+extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
-unsigned int Unknown_Get_Ticks();	// unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real since DeltaContainer::Decode is
+#include "..\..\..\app\shared\auxdata\unknown_root.h"	// Get_Milliseconds: unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
 // main() jumps the real clock to Test_Get_Ticks (a second definition would be a LNK2005 with unknown_root.obj)
 void Hook_Audio_Functions();	// audio_stubs.cpp: WWAudioClass::Flush_Cache to a trace line
@@ -187,7 +187,7 @@ static LONG WINAPI Crash_Filter(EXCEPTION_POINTERS *info)
 }
 static void Hook_Get_Ticks()
 {
-	unsigned char *at = (unsigned char *)Unknown_Get_Ticks;
+	unsigned char *at = (unsigned char *)Get_Milliseconds;
 	DWORD old;
 	VirtualProtect(at, 5, PAGE_EXECUTE_READWRITE, &old);
 	at[0] = 0xE9;
@@ -360,6 +360,7 @@ UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 // state handlers call RsTrackClass; the client's rs_track models come from an RSLID section, whose RsTrackClass
 // constructor 0x45FFB0 isn't rebuilt).
 #include "assetmgr.h"
+// Stays a stand-in: enbassetmgr.h's class would need its constructor and slots linked (enbassetmgr.obj); the fake derives from this view.
 class ENBAssetManager : public WW3DAssetManager	// as co.cpp declares it
 {
 public:
@@ -575,6 +576,7 @@ static std::vector<unsigned char> Message_Bytes(int opcode, const std::vector<un
 
 // The redirect's connection (memconn.cpp's factory below hands it out): what is sent is kept as
 // messages; what is received comes from Incoming, one message per Receive.
+// Stays a stand-in: the test's own connection, not memconn.h's class of the same name (memconn.h cannot be included beside it).
 class MemoryConnectionClass : public ConnectionClass
 {
 public:
@@ -642,6 +644,7 @@ public:
 
 static MemoryConnectionClass *Memory = 0;
 
+// Stays a stand-in: memconn.h also declares the real MemoryConnectionClass, which the test's own class above replaces.
 // memconn.cpp's factory (not rebuilt): one server listening, on the redirect's port
 class MemoryConnectionFactoryClass
 {
@@ -708,10 +711,10 @@ static void Test_Lists(SpaceClientClass *client)
 	client->Add_Effect(e3, (int)&Fake_View64, (int)Fake_Camera);
 	Check(client->Get_Effect(40 + 257) == e3, "Get_Effect 297");
 	Check(client->Find_Effect(40) == e1 || client->Find_Effect(40) == e2, "Find_Effect 40 finds one of the two");
-	EffectClass *last = client->Remove_Effects(40);
+	EffectClass *last = client->Remove_Effect(40);
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
-	Check(client->Remove_Effects(41) == 0, "Remove_Effects 41: NULL");
+	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
 	delete e1;
 	delete e2;
 }
@@ -742,7 +745,7 @@ static void Test_Debug(SpaceClientClass *client)
 	Trace("== (2) DEBUG and the redirect");
 	client->Set_Debug_Mode(true);
 	Check(client->DebugMode, "Set_Debug_Mode true before the redirect (the do-nothing connection)");
-	client->Open_Connection(0x7F000001, 7000);
+	client->Connect(0x7F000001, 7000);
 	Check(Memory != 0, "the redirect opened the memory connection");
 	if (Memory == 0) {
 		return;
@@ -848,7 +851,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 	}
 	Set_Stub_Focused(false);
 	unsigned ship = client->ShipID;
-	float zmin = client->Unknown10D4.X, zmax = client->Unknown10D4.Y;
+	float zmin = client->ZBand.X, zmax = client->ZBand.Y;
 	int creates = 0, created = 0, removes = 0, removed = 0;
 	int starts = 0, started = 0, set_times = 0, set_timed = 0;
 	while (!Memory->Incoming.empty()) {
@@ -866,18 +869,18 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			// START (pkstart.cpp: PlayerID): +0x1138 = PlayerID, then REQUEST_TIME 68 and START_ACK 6 (PlayerID) sent
 			int player_id = *(int *)&next[4];
 			starts++;
-			if (client->Unknown1138 == player_id && Memory->Sent.size() == sent + 2 && *(unsigned short *)&Memory->Sent[sent][2] == 68
+			if (client->PlayerID == player_id && Memory->Sent.size() == sent + 2 && *(unsigned short *)&Memory->Sent[sent][2] == 68
 				&& *(unsigned short *)&Memory->Sent[sent + 1][2] == 6 && Memory->Sent[sent + 1].size() >= 8 && *(int *)&Memory->Sent[sent + 1][4] == player_id) {
 				started++;
 			}
 		} else if (opcode == 52 && next.size() >= 4 + 12) {
 			// CLIENT_SET_TIME (pkrequesttime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
 			// +0x10C0 = ((SR + SS) - (CS + CR)) / 2, +0x10C8 / +0x10D0 cleared, 0xBE71D4 = (CR - CS) - (SS - SR)
-			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Unknown_Get_Ticks();
+			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Get_Milliseconds();
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
-			if (client->Unknown10C0.Time == correction && client->Unknown10C8 == 0 && client->Unknown10D0 == 0 && Unknown_BE71D4 == DurationClass(rtt).Get()) {
+			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
 				set_timed++;
 			}
 		}
@@ -899,9 +902,9 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			ship = client->ShipID;
 			Trace("state ship id %u", ship);
 		}
-		if (client->Unknown10D4.X != zmin || client->Unknown10D4.Y != zmax) {
-			zmin = client->Unknown10D4.X;
-			zmax = client->Unknown10D4.Y;
+		if (client->ZBand.X != zmin || client->ZBand.Y != zmax) {
+			zmin = client->ZBand.X;
+			zmax = client->ZBand.Y;
 			Trace("state z band %g %g", zmin, zmax);
 		}
 	}
@@ -966,7 +969,7 @@ static void Trace_Matrix(const char *what, const Matrix3D &tm)
 // 0x6F5140 and the fake asset manager, Set_Model 0x6F33F0 with cbasset.ini's radius and, for a type 0 ship,
 // the six part models on its bones (0x6FCB70), the mount points 0x7251C0, Add_Object), then
 // SIMPLE_POSITIONAL_UPDATE 8; each frame is SpaceClientClass::Do_Frame 0x742B60: the age step (the player's and every
-// object's aux data, slot +0x20), the clock +0x10BC from Unknown_Get_Ticks (Test_Ticks), input when focused,
+// object's aux data, slot +0x20), the clock +0x10BC from Get_Milliseconds (Test_Ticks), input when focused,
 // Process_Packets (the real handler, cpacket.cpp 0x733DC0: the simple state, postate.cpp 0x715AB0, over
 // extrap.cpp's linear node 0x70F250), then Process_AI 0x744260: every object's per-frame update (co.cpp
 // 0x6F3C60: slot +0x28 0x6F4610 asks the state for its matrix at the clock, re-orthogonalises it and hands it
@@ -982,11 +985,11 @@ class FrameInputActionClass : public InputActionClass
 public:
 	virtual bool Unknown_08(int data) { Trace("the input dispatcher takes the frame's event"); return(true); }
 };
-static LoginUnknown0CClass *Frame_Dispatcher()
+static InputDispatcherClass *Frame_Dispatcher()
 {
-	static LoginUnknown0CClass *dispatcher = NULL;
+	static InputDispatcherClass *dispatcher = NULL;
 	if (!dispatcher) {
-		dispatcher = new LoginUnknown0CClass;
+		dispatcher = new InputDispatcherClass;
 		KernelEventClass event;
 		dispatcher->Unknown_429AF0(&event, new FrameInputActionClass, 0, dispatcher);
 	}
@@ -996,7 +999,7 @@ static int Frame(SpaceClientClass *client, unsigned ticks, bool focused)
 {
 	Test_Ticks = ticks;
 	Trace("frame at %u%s", ticks, focused ? ", focused" : "");
-	LoginUnknown0CClass *dispatcher = client->Unknown1270;
+	InputDispatcherClass *dispatcher = client->Unknown1270;
 	client->Unknown1270 = Frame_Dispatcher();
 	int result = client->Do_Frame(focused);
 	client->Unknown1270 = dispatcher;
@@ -1078,11 +1081,11 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 		Check(false, "the memory connection");
 		return;
 	}
-	int clock = client->Unknown10BC;		// what the lag average reads: put back for (3)
-	float lag = client->Unknown10C8;
+	int clock = client->CurrentTime;		// what the lag average reads: put back for (3)
+	float lag = client->LagAccumulator;
 	int lags = client->Unknown10D0;
 	int toggle = client->Unknown1128;
-	client->Unknown1198 = false;		// client->Bridge is main()'s real one: its Scene NULL, so Do_Frame doesn't call it
+	client->IsInitializing = false;		// client->Bridge is main()'s real one: its Scene NULL, so Do_Frame doesn't call it
 	client->CurrentView = (UIViewClass *)main_view;
 	Path_Views = true;
 	// 0x512A00 (Do_Frame, the main view current): a radar (its 0x7BCA70 is client_stubs.cpp's) and a PDA whose +0xA8
@@ -1121,7 +1124,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Memory->Incoming.push_back(Built_Message(&first));
 	int transforms = model->Transforms;
 	int result = Frame(client, 1500, true);
-	Check(result == 0 && client->Unknown10BC == 1500, "Do_Frame returns 0 and sets the clock from Unknown_Get_Ticks");
+	Check(result == 0 && client->CurrentTime == 1500, "Do_Frame returns 0 and sets the clock from Get_Milliseconds");
 	Check(object->PositionalState != 0 && object->PositionalState->Get_Type() == 3, "SIMPLE_POSITIONAL_UPDATE 8 (time 1000) replaced it with the simple state (type 3)");
 	Matrix3D want(orient, pos + vel * 500.0f);
 	Trace_Matrix("model", model->LastTransform);
@@ -1164,11 +1167,11 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Path_Views = false;
 	*(void **)&main_view->Unknown04[0x80 - 0x04] = 0;	// the radar back to NULL (WARP_INDEX 156's FAIL_IF in (3))
 	Test_Ticks = 0;
-	client->Unknown1198 = true;
+	client->IsInitializing = true;
 	client->CurrentView = 0;
 	client->Unknown1128 = toggle;
-	client->Unknown10BC = clock;
-	client->Unknown10C8 = lag;
+	client->CurrentTime = clock;
+	client->LagAccumulator = lag;
 	client->Unknown10D0 = lags;
 	Memory->Received = 0;
 }
@@ -1210,7 +1213,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 			"DynObj's constructor (0x44AC70) gave it a PxWrapper (a stand-in) that records its owner");
 		Check(proximity->Unknown04 == 12.5f && type24->Unknown220 == false,
 			"type 24's slot +0x34 (0x70DCF0) put the radius into the proximity object's +0x04 as well; +0x220 is false");
-		Check(proximity->Unknown_Dyn20() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
+		Check(proximity->Get_Type() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
 			"through the proximity object: slot +0x20 (0x70E220) gives the type 24, slot +0x30 (0x70DD20) the name 'Unnamed ClientProximityObject'");
 		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == (int)object24,
 			"type 24's slots +0x40 (0x70DCB0) and +0x44 (0x70E330) return the object");
@@ -1416,7 +1419,7 @@ static void Test_Verbs(SpaceClientClass *client)
 	static char fake_window[0x400];
 	Verb_Game_ID = 4400;
 	VerbManagerClass real_manager(client);
-	real_manager.Unknown_81F890(Verb_Game_ID, (VerbInterface *)fake_window);
+	real_manager.Add_Window(Verb_Game_ID, (VerbInterface *)fake_window);
 	client->VerbManager = &real_manager;
 	Memory->Incoming.push_back(Built_Message(&VerbListPacketClass(4400, verbs)));
 	client->Process_Packets();
@@ -1431,6 +1434,7 @@ static void Test_Verbs(SpaceClientClass *client)
 // starbase view (+0x135C) hands out its +0x60 interface (0x54EDA0, a RefCountPtr: the count at +0x3C goes up and back
 // down); 158 moves an avatar (0x63E5C0: AvatarID, Orient, the position, ActionFlag) only when the interface's room
 // (+0xAC) is the packet's Room and its +0x7C is set; 160 tells it an avatar's new room (0x63CF30) when +0x7C is set.
+// Stays a stand-in: its methods are the test's own recorders (Clienttest_*), which sbaseview.h's class (virtuals, a Unknown5BB320Class base) lacks.
 class StarbaseInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
@@ -1480,7 +1484,7 @@ static void Test_Starbase(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	char *view = (char *)fake_view;
@@ -1489,12 +1493,12 @@ static void Test_Starbase(SpaceClientClass *client)
 	*(int *)(starbase + 0xAC) = 3;		// its room
 	*(bool *)(starbase + 0x7C) = true;
 	*(char **)(view + 0x60) = starbase;
-	client->Unknown135C = 0;
+	client->StarbaseView = 0;
 	Starbase_Log = "";
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	client->Process_Packets();
 	Check(Starbase_Log == "", "STARBASE_AVATAR_UPDATE 158 without a starbase view: nothing called");
-	client->Unknown135C = (UIViewClass *)view;
+	client->StarbaseView = (UIViewClass *)view;
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	Memory->Incoming.push_back(Starbase_Avatar_Message(78, 0.5f, 1.0f, 2.0f, 3.0f, 1, 4));
 	client->Process_Packets();
@@ -1512,7 +1516,7 @@ static void Test_Starbase(SpaceClientClass *client)
 	client->Process_Packets();
 	Trace("starbase calls: %s", Starbase_Log.c_str());
 	Check(Starbase_Log == "63CF30(77, 4) ", "STARBASE_AVATAR_ROOM_UPDATE 160: avatar 77's new room 4 (0x63CF30); with +0x7C clear neither handler calls");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1537,14 +1541,14 @@ static void Test_Recustomize(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	static double fake_avatar_ui[0x3D0 / 8];
 	char *view = (char *)fake_view;
 	*(int *)((char *)fake_starbase + 0x3C) = 5;
 	*(double **)(view + 0x60) = fake_starbase;
-	client->Unknown135C = (UIViewClass *)view;
+	client->StarbaseView = (UIViewClass *)view;
 	// 129 and 131 are called directly: their cost classes (shipcust / recustomization costs) are stand-ins here, so
 	// the packets can't go through Build and the factory; 133 goes through the connection
 	ShipCustDescClass desc;
@@ -1568,7 +1572,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 	Trace("recustomize calls: %s", Recustomize_Log.c_str());
 	Check(Recustomize_Log == "551C40(cost) 6437A0(7, desc) ",
 		"129: +0x1A0's 0x61F250 gets the description, the costs and +0x1A4..+0x1B0; 131: +0x19C's 0x551C40 the costs; 133: the interface's 0x6437A0 its int 7 and the description");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1576,26 +1580,27 @@ static void Test_Recustomize(SpaceClientClass *client)
 // makes its GM interface (new, constructors 0x6AF220 / 0x6B2460: stand-ins here that give the object a table whose
 // slots +0x54 and +0x7C record), loads it (+0x54), opens it over the starbase view when SpaceClientClass 0x744B60 says so, else
 // the main view (+0x7C(view, 1)), then hands it the packet's int and strings (0x6B09D0 / 0x6B3340).
-class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Unknown_6B3340(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
-class Unknown6AF220Class : public InterfaceClass { public: Unknown6AF220Class(SpaceClientClass *client); void Unknown_6B09D0(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
+// Stay stand-ins: unknown_6b2460.h / unknown_6af220.h's classes have virtuals, so their constructors here would emit the real vtables.
+class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
+class GMInventoryWindowClass : public InterfaceClass { public: GMInventoryWindowClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
 static std::string GM_Log;
 static void *GM_Table[64];
 static void __stdcall GM_54_Slot() { GM_Log += "+54 "; }
 static void __stdcall GM_7C_Slot(int view, int arg)
 {
 	char t[48];
-	sprintf(t, "+7C(%s, %d) ", view == (int)The_Client->MainView ? "main view" : view == (int)The_Client->Unknown135C ? "starbase view" : "?", arg);
+	sprintf(t, "+7C(%s, %d) ", view == (int)The_Client->MainView ? "main view" : view == (int)The_Client->StarbaseView ? "starbase view" : "?", arg);
 	GM_Log += t;
 }
 Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6B2460 "; *(void ***)this = GM_Table; }
-Unknown6AF220Class::Unknown6AF220Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
-void Unknown6B2460Class::Unknown_6B3340(int unknown, std::vector<std::string> *strings)
+GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
+void Unknown6B2460Class::Set_Mission_List(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B3340(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());
 	GM_Log += t;
 }
-void Unknown6AF220Class::Unknown_6B09D0(int unknown, std::vector<std::string> *strings)
+void GMInventoryWindowClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B09D0(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());
@@ -1613,9 +1618,9 @@ static void Test_GM(SpaceClientClass *client)
 	}
 	GM_Table[0x54 / 4] = (void *)GM_54_Slot;
 	GM_Table[0x7C / 4] = (void *)GM_7C_Slot;
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
-	client->Unknown135C = (UIViewClass *)fake_view;
+	client->StarbaseView = (UIViewClass *)fake_view;
 	std::vector<std::string> strings;
 	strings.push_back("mission one");
 	strings.push_back("mission two");
@@ -1630,7 +1635,7 @@ static void Test_GM(SpaceClientClass *client)
 	Trace("GM calls: %s", GM_Log.c_str());
 	Check(GM_Log == "new 6B2460 +54 +7C(main view, 1) 6B3340(5, 2 strings, 'mission one') new 6AF220 +54 +7C(starbase view, 1) 6B09D0(6, 2 strings, 'mission one') ",
 		"GM_VIEW_MISSION_LOG 235 makes 0x6B2460's interface, loads it and opens it over the main view (0x744B60 false), then 0x6B3340(5, the strings); GM_EDIT_PLAYER_INVENTORY 234 the same with 0x6AF220 over the starbase view (0x744B60 true) and 0x6B09D0");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1730,7 +1735,7 @@ sint32 Wstring::getToken(int pos, char *delimiters, Wstring &token) const
 char *Wstring::get(void) const { static char empty[1]; return(str ? str : empty); }
 
 class FindMemberPacketClass;
-// (UIGroupFindClass::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through UIGroupOptClass::FindUI: the
+// (UIGroupFindClass::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through UIGroupOptClass::GroupFindWindow: the
 // test stops before a call would reach it with a fake window)
 static void *Find_Iface_Table[64];
 static double Find_90[0x100 / 8];
@@ -1774,28 +1779,28 @@ static void Test_Chat(SpaceClientClass *client)
 	*(char **)((char *)fake_sbview + 0x1A4) = (char *)fake_trade;
 	char *main = (char *)client->MainView;
 	void *saved_trade = *(void **)(main + 0x1E4);
-	UIViewClass *saved_view = client->Unknown135C;
+	UIViewClass *saved_view = client->StarbaseView;
 	*(void **)(main + 0x1E4) = 0;
 	Trade_Log = "";
 	Memory->Incoming.push_back(Trade_Message(44, 0));
 	client->Process_Packets();
-	Check(Trade_Log == "" && client->Unknown1134 != 44, "TRADE 31 without a trade interface: nothing called");
+	Check(Trade_Log == "" && client->TradePartnerID != 44, "TRADE 31 without a trade interface: nothing called");
 	*(void **)(main + 0x1E4) = fake_trade;
 	for (int type = 0; type <= 7; type++) {
 		Memory->Incoming.push_back(Trade_Message(44, (unsigned char)type));
 		client->Process_Packets();
 		if (type == 0) {
-			Check(client->Unknown1134 == 44, "TRADE 31 type 0: +0x1134 = PartnerID 44");
+			Check(client->TradePartnerID == 44, "TRADE 31 type 0: +0x1134 = PartnerID 44");
 		}
 		if (type >= 2 && type <= 6) {
 			Trade_State((char *)fake_trade);
 		}
 	}
 	Trace("trade calls (main view): %s", Trade_Log.c_str());
-	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->Unknown1134 == 0,
+	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->TradePartnerID == 0,
 		"TRADE 31 in space: types 0-6 to the main view's trade interface (slots +0x58 / +0x5C; 0x5E3130: +0xD8 = 2, the buttons off; 0x5E2F70 / 0x5E3050: +0xDD / +0xDE), 7 ignored, +0x1134 cleared");
 	Trade_Log = "";
-	client->Unknown135C = (UIViewClass *)fake_sbview;
+	client->StarbaseView = (UIViewClass *)fake_sbview;
 	Set_View_744B60(client, true);
 	Memory->Incoming.push_back(Trade_Message(45, 0));
 	Memory->Incoming.push_back(Trade_Message(45, 2));
@@ -1805,7 +1810,7 @@ static void Test_Chat(SpaceClientClass *client)
 	Check(Trade_Log == "+58 640110(8) 40(0) 40(0) 40(0) 40(0) 640110(0) " && *(int *)((char *)fake_starbase + 0x3C) == 5,
 		"TRADE 31 docked: the starbase view's +0x1A4 and the starbase interface's 0x640110(8) / (0); its count back to 5");
 	Set_View_744B60(client, false);
-	client->Unknown135C = saved_view;
+	client->StarbaseView = saved_view;
 	*(void **)(main + 0x1E4) = saved_trade;
 
 	// NOTE_CONTENT 184 (its handler prints through SpaceClientClass::Print and the real 0x74D990: the stubs trace the line display and the chat panel)
@@ -1857,9 +1862,9 @@ static void Test_Chat(SpaceClientClass *client)
 // (symbol_substitution.cpp, rebuilt) and prints it (SpaceClientClass 0x74DFF0, rebuilt: with the chat panel's guild window
 // +0xE0 not set type 3 is dropped and type 4's lines go one by one to the chat, the stub 0x563760 traces them), then
 // plays the type's sound when it has one (0x83D970).
-const char *Unknown_83D900(int message_type) { return(message_type == 3 ? "$OtherName$ has joined $GuildName$." : "$OtherName$ left\n$GuildName$"); }
+const char *Get_Guild_Message_Text(int message_type) { return(message_type == 3 ? "$OtherName$ has joined $GuildName$." : "$OtherName$ left\n$GuildName$"); }
 static int Guild_Sound_Calls = 0;
-const char *Unknown_83D970(int message_type) { Guild_Sound_Calls++; return(message_type == 3 ? "guild_join" : 0); }
+const char *Get_Guild_Message_Sound(int message_type) { Guild_Sound_Calls++; return(message_type == 3 ? "guild_join" : 0); }
 static std::vector<unsigned char> Raw_Bytes(PacketClass *raw)
 {
 	std::vector<unsigned char> m(raw->Header.Size);
@@ -1926,18 +1931,18 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 // (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, written here) and a line per request type (Unknown10), the success
 // case (code 0) a line for types 3 / 5 / 20 / 21 / 22, both in colour 0x13. 204: a question per Type to 0x74E580.
 static FakeMainViewClass *Test_Main_View = 0;
-class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Unknown_5DA8C0(std::string name); };
-class Clienttest_UIRadioListClass { public: void Unknown_5E8E30(int state, std::vector<std::string> names); void Unknown_5E8FF0(int state, std::string name); void Unknown_5E9160(int state, std::string name); };
-class Clienttest_UIRadioAdminClass { public: void Unknown_5E5D70(std::vector<std::string> names); void Unknown_5E5EF0(std::string name); void Unknown_5E6030(std::string name); };
+class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Remove_Player(std::string name); };
+class Clienttest_UIRadioListClass { public: void Set_Channel_List(int state, std::vector<std::string> names); void Unknown_5E8FF0(int state, std::string name); void Unknown_5E9160(int state, std::string name); };
+class Clienttest_UIRadioAdminClass { public: void Set_Member_List(std::vector<std::string> names); void Unknown_5E5EF0(std::string name); void Unknown_5E6030(std::string name); };
 static std::string List_Log;
 static void List_Add(const char *who, const std::vector<std::string> &names) { char b[64]; sprintf(b, "%s(%d) ", who, (int)names.size()); List_Log += b; }
 void Clienttest_UIPlayerOptClass::Unknown_5DA600(std::vector<std::string> names) { List_Add("5DA600", names); }
-void Clienttest_UIRadioListClass::Unknown_5E8E30(int state, std::vector<std::string> names) { List_Add(state ? "5E8E30-1" : "5E8E30-0", names); }
-void Clienttest_UIRadioAdminClass::Unknown_5E5D70(std::vector<std::string> names) { List_Add("5E5D70", names); }
+void Clienttest_UIRadioListClass::Set_Channel_List(int state, std::vector<std::string> names) { List_Add(state ? "5E8E30-1" : "5E8E30-0", names); }
+void Clienttest_UIRadioAdminClass::Set_Member_List(std::vector<std::string> names) { List_Add("5E5D70", names); }
 // CLIENT_CHAT_EVENT 165's calls of the same two windows (clienttest.py renames cpacket.cpp's UIRadioListClass /
 // UIRadioAdminClass / PlayerOptionsInterface to these: ui_chat_panel.obj pulls the real ones in)
 void Clienttest_UIPlayerOptClass::Unknown_5DA780(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA780 '%s'", name.c_str()); }
-void Clienttest_UIPlayerOptClass::Unknown_5DA8C0(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA8C0 '%s'", name.c_str()); }
+void Clienttest_UIPlayerOptClass::Remove_Player(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Remove_Player '%s'", name.c_str()); }
 void Clienttest_UIRadioListClass::Unknown_5E8FF0(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E8FF0 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioListClass::Unknown_5E9160(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E9160 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E5EF0(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E5EF0 '%s'", name.c_str()); }
@@ -2042,8 +2047,8 @@ int main(int argc, char **argv)
 	Hook_Get_Ticks();
 	Hook_Audio_Functions();
 	// Unknown_42EDB0 (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
-	// Unknown_BDAA7C; a window that is never the foreground one keeps it from the mouse object (not created here)
-	Unknown_BDAA7C = (HWND)1;
+	// Main_Window; a window that is never the foreground one keeps it from the mouse object (not created here)
+	Main_Window = (HWND)1;
 	// Unknown_42EA80 (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
 	Unknown_BDA968 = new KeyQueueClass;
 	SetUnhandledExceptionFilter(Crash_Filter);
@@ -2161,14 +2166,14 @@ int main(int argc, char **argv)
 	}
 	Fake_Dialog_Storage[0] = (int)Dialog_Table;
 	client->PDAWindow = (PDAInterface *)Switch_Pda;
-	client->HotKeys = (UIHotKeysClass *)Switch_Hot_Keys;
+	client->HotKeys = (HotKeysInterfaceClass *)Switch_Hot_Keys;
 	// Unknown_742530 calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;
 	*(void **)&main_view.Unknown04[0x34 - 0x04] = Switch_Main_34;
 	client->AuxData = (DeltaPlayerClass *)Fake_Player_Root;	// Init's roots (sclient.cpp 0x7518A0, not run)
 	client->PlayerVarAuxData[0] = (SClientUnknown12C4Class *)Fake_Player_Var_Root;
-	Check(client->As_Space_Client() == (int)client, "SClient's slot +0x18 returns the client");
+	Check(client->As_Space_Client() == client, "SClient's slot +0x18 returns the client");
 	// the asset manager (after the SpaceClientClass, whose constructor runs as before without one)
 	Fake_Assets = new FakeAssetManagerClass;
 	AssetManager = Fake_Assets;

@@ -151,9 +151,9 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 void GadgetStarmapClass::Unknown_7B4BD0()
 {
 	FAIL_IF(!StarmapPIP) return;
-	Vector2 pos = StarmapPIP->Unknown_7C1200(Position);
+	Vector2 pos = StarmapPIP->Screen_To_Map(Position);
 	StarmapPIP->Unknown_7C0EA0(false);
-	StarmapPIP->Unknown_7C1770(pos.X, pos.Y);
+	StarmapPIP->Set_Center(pos.X, pos.Y);
 }
 
 

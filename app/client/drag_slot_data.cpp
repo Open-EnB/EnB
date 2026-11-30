@@ -53,7 +53,7 @@
 
 
 // 0x6851B0
-DragSlotDataClass::DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render) :
+SlotDragClass::SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render) :
 	SMouseDragClass(client->Mouse),
 	Client(client),
 	SlotRender(NULL),
@@ -62,12 +62,12 @@ DragSlotDataClass::DragSlotDataClass(SpaceClientClass *client, SlotDataRenderCla
 {
 	REF_PTR_SET(SlotRender, render);
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_30(6);
+	SlotRender->Set_Sort_Level(6);
 	SlotRender->Unknown_6A8EC0();
 }
 
 // 0x6852F0
-DragSlotDataClass::~DragSlotDataClass()
+SlotDragClass::~SlotDragClass()
 {
 	REF_PTR_RELEASE(SlotRender);
 }
@@ -93,7 +93,7 @@ DragSlotDataClass::~DragSlotDataClass()
 
 // 0x685380
 // functional (D64), from the pseudocode; the view Y is scaled first and the 240 added after (the client's fmul -480 / fadd 240, not 240 - y * 480)
-bool DragSlotDataClass::Update(float x, float y)
+bool SlotDragClass::Update(float x, float y)
 {
 	bool moved = Update_Drag(x, y);
 	FAIL_IF(!SlotRender) return(moved);
@@ -147,7 +147,7 @@ bool DragSlotDataClass::Update(float x, float y)
 
 // 0x685500
 
-void DragSlotDataClass::Unknown_685500(int slot, int mode, bool arg)
+void SlotDragClass::Unknown_685500(int slot, int mode, bool arg)
 {
 	SMouseDragClass::Begin();
 	Unknown1C = mode;
@@ -157,7 +157,7 @@ void DragSlotDataClass::Unknown_685500(int slot, int mode, bool arg)
 }
 
 // 0x685570
-bool DragSlotDataClass::Drop()
+bool SlotDragClass::Drop()
 {
 	if (SMouseDragClass::Drop()) {
 		SoundLibrary::Play_2D_Sound("TextClick02.wav", 2);
@@ -190,11 +190,11 @@ bool DragSlotDataClass::Drop()
 
 
 // 0x6855A0
-bool DragSlotDataClass::Cancel()
+bool SlotDragClass::Cancel()
 {
 	if (SMouseDragClass::Cancel()) {
 		FAIL_IF(!SlotRender) return(true);
-		SlotRender->Unknown_6A8C40();
+		SlotRender->Remove_From_Scene();
 		SlotRender->Set_Slot(-1);
 		return(true);
 	}
@@ -205,7 +205,7 @@ bool DragSlotDataClass::Cancel()
 
 
 // 0x685610
-int DragSlotDataClass::Get_Slot()
+int SlotDragClass::Get_Slot()
 {
 	FAIL_IF(!SlotRender) return(-1);
 	return(SlotRender->Get_Slot());
@@ -215,6 +215,6 @@ int DragSlotDataClass::Get_Slot()
 /*
 **	Notes (SK1, 2026-11-09).
 **	The object runs from 0x6851B0 to 0x685680 (0x685290, the table's +0x04, is drag_slot_data.h's inline Begin: its
-**	G_ASSERT 'false' names the header, line 44). Written from the pseudocode, the asserts on the client's lines; the
+**	G_ASSERT 'false' names the header, line 44). MessageCount from the pseudocode, the asserts on the client's lines; the
 **	functions so marked (D64) are functional only.
 */

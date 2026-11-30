@@ -20,10 +20,10 @@ class OptionFontInterfaceEvent {};	// NAME 5: the client's RTTI (.?AVOptionFontI
 // One font's settings as the page found them (0x10 bytes; Unknown_5C sets them back unless ok was pressed)
 struct OptionFontSettingStruct	// NAME 1: neutral (D10)
 {
-	OptionFontSettingStruct(int index, float scale, int spacing, int unknown98) : Index(index), Scale(scale), Spacing(spacing), Unknown98(unknown98) {}	// NAME 1 [index, scale, spacing, unknown98]: FontDatabaseClass's getters
+	OptionFontSettingStruct(int index, float scale, int spacing, int line_spacing) : Index(index), Scale(scale), Spacing(spacing), Unknown98(line_spacing) {}	// NAME 3 agree qwen+sonnet [scale, spacing, line_spacing, index 1 neutral]; was unknown98: FontDatabaseClass's getters
 	int Index;											// +0x00 (Get_Font_File_Index)  // NAME 2: what it holds
-	float Scale;										// +0x04 (Get_Scale)  // NAME 2: what it holds
-	int Spacing;										// +0x08 (Get_Spacing)  // NAME 2: what it holds
+	float Scale;										// +0x04 (Get_Scale)  // NAME 3 agree qwen+sonnet: what it holds
+	int Spacing;										// +0x08 (Get_Spacing)  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown98;										// +0x0C (Get_Unknown98)
 };
 
@@ -33,29 +33,29 @@ struct OptionFontSettingStruct	// NAME 1: neutral (D10)
 class OptionFontInterface : public ChatPanelUIBase	// NAME 5: the client's RTTI (.?AVOptionFontInterface@@, the sender of MemberCallback<OptionFontInterface, ChatPanelInterface, ...> 0xB7D308)
 {
 public:
-	OptionFontInterface(SpaceClientClass *client, const char **font_names, const char **labels, const std::string &title);	// 0x5CC350 (deleting 0x5CC750; NULL-ended lists)  // NAME 1 [client, font_names, labels, title]: what it does with them
+	OptionFontInterface(SpaceClientClass *client, const char **font_names, const char **labels, const std::string &title);	// 0x5CC350 (deleting 0x5CC750; NULL-ended lists)  // NAME 3 agree qwen+sonnet [title, client 1 neutral, font_names 1 neutral, labels 1 neutral]: what it does with them
 	virtual ~OptionFontInterface();						// 0x5CC780
-	virtual void Unknown_54();							// +0x54 0x5CC9D0 ('opt04a': FAIL_IF 'FontNames.empty()'; the title, the buttons, the check box, the sliders, Escape)
-	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)
+	virtual void Unknown_54();							// +0x54 0x5CC9D0 ('opt04a': FAIL_IF 'FontNames.empty()'; the title, the buttons, the check box, the sliders, Escape_Text)
+	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5CD720 (empty)
-	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_9C();							// +0x9C 0x5CD740 (the window moved: the sliders laid out again)
 
 	void Update_Slider(int index, bool init);			// 0x5CD780 (FAIL_IF '!::fontDatabase', '!slider': one slider and its text from the font shown)  // NAME 1 [Update_Slider, index, init]: what it does
-	void Apply_To_All();								// 0x5CDCC0 (the font shown's settings onto the others)  // NAME 1: what it does
+	void Apply_To_All();								// 0x5CDCC0 (the font shown's settings onto the others)  // NAME 3 agree qwen+sonnet: what it does
 
 	CheckBoxGadgetClass *SameCheck;					// +0xA0 'check00' (id 12: every font the same)  // NAME 2: what it does
-	GadgetClass *Buttons[4];							// +0xA4 'exit', 'ok', 'cancel', 'resolution' (ids 1-4)  // NAME 2: what they are
-	GadgetSlider *Sliders[OPTION_FONT_SLIDERS];			// +0xB4 (ids 6-10)  // NAME 2: what they are
-	RefCountPtr<RenderObjClass> Tracks[OPTION_FONT_SLIDERS];	// +0xC8 'track%02d'  // NAME 2: the sub-objects' names
-	RefCountPtr<FontSys> SliderText[OPTION_FONT_SLIDERS];	// +0xDC 'slider_text_opt_font_%02d'  // NAME 2: the styles' names
-	std::vector<std::string> FontNames;					// +0xF0 (the chat fonts)  // NAME 3: the FAIL_IF 'FontNames.empty()'
-	std::vector<std::string> Labels;					// +0x100 (slider 0's text per font)  // NAME 2: what they are
-	std::string Title;									// +0x110 ('title_opt_font')  // NAME 2: what it is
+	GadgetClass *Buttons[4];							// +0xA4 'exit', 'ok', 'cancel', 'resolution' (ids 1-4)  // NAME 3 agree qwen+sonnet: what they are
+	GadgetSlider *Sliders[OPTION_FONT_SLIDERS];			// +0xB4 (ids 6-10)  // NAME 3 agree qwen+sonnet: what they are
+	RefCountPtr<RenderObjClass> SliderTracks[OPTION_FONT_SLIDERS];	// +0xC8 'track%02d'  // NAME 3 agree qwen+sonnet; was Tracks: the sub-objects' names
+	RefCountPtr<FontSys> SliderTexts[OPTION_FONT_SLIDERS];	// +0xDC 'slider_text_opt_font_%02d'  // NAME 3 agree qwen+sonnet; was SliderText: the styles' names
+	std::vector<std::string> FontNames;					// +0xF0 (the chat fonts)  // NAME 3 agree qwen+sonnet: the FAIL_IF 'FontNames.empty()'
+	std::vector<std::string> FontLabels;					// +0x100 (slider 0's text per font)  // NAME 3 agree qwen+sonnet; was Labels: what they are
+	std::string Title;									// +0x110 ('title_opt_font')  // NAME 3 agree qwen+sonnet: what it is
 	std::vector<OptionFontSettingStruct> Settings;		// +0x120 (per font, as found)  // NAME 2: what they are
 	unsigned int Selected;								// +0x130 (the font shown: slider 0)  // NAME 2: what it holds
-	bool Accepted;										// +0x134 (ok pressed: Unknown_5C keeps the fonts)  // NAME 2: what it holds
+	bool OkPressed;										// +0x134 (ok pressed: Unknown_5C keeps the fonts)  // NAME 3 agree qwen+sonnet; was Accepted: what it holds
 };
 
 #endif // UI_OPTION_FONT_H

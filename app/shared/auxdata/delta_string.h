@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __DELTA_STRING_H  // NAME 3 [delta_string.h]: header name assumed from the client's delta_string.cpp
+#ifndef __DELTA_STRING_H  // NAME 2 d24 [delta_string.h]: header name assumed from the client's delta_string.cpp
 #define __DELTA_STRING_H
 
 #include "delta.h"

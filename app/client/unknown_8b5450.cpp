@@ -7,7 +7,7 @@
 #include <windows.h>
 
 // what a new thread gets (12 bytes, deleted by the launcher)
-struct ThreadInformation	// NAME 4: EA matchbot wlib/threadfac.cpp
+struct ThreadInformation	// NAME 2 net7: EA matchbot wlib/threadfac.cpp
 {
 	void *startPoint;	// the function, or the Runnable
 	void *data;

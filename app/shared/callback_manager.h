@@ -13,21 +13,21 @@ class CallbackClass	// NAME 1: neutral (D10)
 {
 public:
 	virtual ~CallbackClass() {}
-	virtual bool Delete_When_Removed() { return(true); }	// +0x04: true deletes the callback once it is off the list  // NAME 1: what it does
-	virtual bool Execute() { return(false); }			// +0x08: CallbackManager::Process runs it when it is due  // NAME 1: what it does
+	virtual bool Delete_When_Removed() { return(true); }	// +0x04: true deletes the callback once it is off the list  // NAME 3 agree qwen+sonnet: what it does
+	virtual bool Execute() { return(false); }			// +0x08: CallbackManager::Process runs it when it is due  // NAME 3 agree qwen+sonnet: what it does
 };
 
 class CallbackManager	// NAME 5: the client's profile string 'CallbackManager::Process'
 {
 public:
 	// One callback and when it is due (the list's element, 0x0C bytes)
-	struct CallbackEntry	// NAME 1: neutral (D10)
+	struct CallbackEntry	// NAME 3 agree qwen+sonnet: neutral (D10)
 	{
 		CallbackEntry(void *owner, unsigned int time, CallbackClass *callback) : Owner(owner), Time(time), Callback(callback) {}
 
-		void *Owner;				// +0x00: what timer_manager.cpp removes them by  // NAME 1: what it holds
-		unsigned int Time;			// +0x04: timeGetTime's time it is due  // NAME 1: what it holds
-		CallbackClass *Callback;	// +0x08  // NAME 1: what it holds
+		void *Owner;				// +0x00: what timer_manager.cpp removes them by  // NAME 3 agree qwen+sonnet: what it holds
+		unsigned int Time;			// +0x04: timeGetTime's time it is due  // NAME 3 agree qwen+sonnet: what it holds
+		CallbackClass *Callback;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	};
 	typedef std::list<CallbackEntry> CallbackList;	// NAME 1: neutral (D10)
 
@@ -49,7 +49,7 @@ public:
 		}
 
 		// A list is destroyed: every iterator at its end is set NULL, so its walk stops (inline in 0x49BA30)
-		void Invalidate(const CallbackList::iterator &end)	// NAME 1: what it does
+		void Invalidate(const CallbackList::iterator &end)	// NAME 3 agree qwen+sonnet: what it does
 		{
 			for (std::vector<CallbackList::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {
 				if (*active != NULL && **active == end) {
@@ -59,7 +59,7 @@ public:
 		}
 
 		// Takes the innermost walk's iterator off; false when it was invalidated meanwhile (0x49CBE0)
-		bool Pop()	// NAME 1: what it does
+		bool Pop()	// NAME 3 agree qwen+sonnet: what it does
 		{
 			if (Iterators.empty()) {
 				return(false);
@@ -69,7 +69,7 @@ public:
 			return(active != NULL);
 		}
 
-		std::vector<CallbackList::iterator *> Iterators;	// +0x00 (0x10 bytes)  // NAME 1: what it holds
+		std::vector<CallbackList::iterator *> Iterators;	// +0x00 (0x10 bytes)  // NAME 3 agree qwen+sonnet: what it holds
 	};
 	static ActiveIteratorsClass ActiveIterators;	// 0xBE34E0  // NAME 1: what it holds
 

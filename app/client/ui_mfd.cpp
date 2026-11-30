@@ -20,14 +20,14 @@
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5C8C, initialised by 0x5BB6D0)
 #include "ui_mfd.h"
 #include "ui_power.h"		// UIPowerClass (+0xC8)
-extern unsigned int Unknown_BE5F34;
+
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's)  // NAME 1: neutral (D10)
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #define MFD_RAD_TO_DEG 57.29577791868204	// 0xAF3630  // NAME 2: what it holds
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
 // The compass heading of a transform, in degrees
-static inline int Get_Heading(const Matrix3D &m)	// NAME 2: what it does
+static inline int Get_Heading(const Matrix3D &m)	// NAME 3 agree qwen+sonnet: what it does
 {
 	return((int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360);
 }
@@ -50,7 +50,7 @@ MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerC
 	Layer(layer),
 	UnknownC8(NULL),
 	UnknownDC(false),
-	Current(0)
+	CurrentItemIndex(0)
 {
 	Set_RObj(robj);
 	memset(Gadgets, 0, sizeof(Gadgets));
@@ -202,7 +202,7 @@ void MFDInterface::Unknown_54()
 		const int _ssize = sizeof(fontname);
 		fontname[_ssize - 1] = 0;
 		sprintf(fontname, "MFD_INFO_VALUE_%02d", i);
-		Lines[i].Font = new FontSys(fontname, RObj, NULL);
+		InfoLines[i].Font = new FontSys(fontname, RObj, NULL);
 
 
 
@@ -220,7 +220,7 @@ void MFDInterface::Unknown_54()
 		GadgetClass *gadget;
 		if (i == 1) {
 			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, 0x1055, 0);
-			gadget->Unknown_65FFA0(1);
+			gadget->Set_Sort_Order(1);
 		} else {
 			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, 0x55, 0);
 		}
@@ -245,7 +245,7 @@ MFDInterface::~MFDInterface()
 		delete UnknownC8;
 	}
 	for (int j = 0; j < 2; j++) {
-		Lines[j].Font->Release_Ref();
+		InfoLines[j].Font->Release_Ref();
 	}
 	REF_PTR_RELEASE(RObj);
 	Unknown_BE67BC->Unload("fc_mfd.ini");
@@ -256,15 +256,15 @@ void MFDInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
 	InterfaceClass::Activate();
-	Current = 0;
+	CurrentItemIndex = 0;
 	Unknown_5BCB30();
 }
 
-void MFDInterface::Unknown_5C()
+void MFDInterface::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
-	Items[Current]->Unknown_0C();
-	Current = 0;
+	InterfaceClass::Deactivate();
+	Items[CurrentItemIndex]->Unknown_0C();
+	CurrentItemIndex = 0;
 }
 
 bool MFDInterface::Process_Input(int key)
@@ -336,9 +336,9 @@ bool MFDInterface::Process_Input(int key)
 			if (object) {
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 				if (shift) {
-					Previous_Type(Lines[0]);
+					Previous_Type(InfoLines[0]);
 				} else {
-					Next_Type(Lines[0]);
+					Next_Type(InfoLines[0]);
 				}
 			}
 			return(true);
@@ -346,9 +346,9 @@ bool MFDInterface::Process_Input(int key)
 			if (object) {
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 				if (shift) {
-					Previous_Type(Lines[1]);
+					Previous_Type(InfoLines[1]);
 				} else {
-					Next_Type(Lines[1]);
+					Next_Type(InfoLines[1]);
 				}
 			}
 			return(true);
@@ -359,14 +359,14 @@ bool MFDInterface::Process_Input(int key)
 void MFDInterface::Unknown_60()
 {
 	if (UnknownDC) {
-		Items[Current]->Unknown_0C();
-		Items[Current]->Unknown_08();
+		Items[CurrentItemIndex]->Unknown_0C();
+		Items[CurrentItemIndex]->Unknown_08();
 		UnknownDC = false;
 	}
 	UnknownC8->Unknown_10();
-	Items[Current]->Unknown_10();
+	Items[CurrentItemIndex]->Unknown_10();
 	for (int i = 0; i < 2; i++) {
-		Update_Line(Lines[i], false);
+		Update_Line(InfoLines[i], false);
 	}
 }
 
@@ -379,9 +379,9 @@ void MFDInterface::Unknown_88(ClientObjectClass *object)
 			SoundLibrary::Play_2D_Sound("targety1.wav", 2);
 		}
 		if (Is_Active()) {
-			Items[Current]->Unknown_0C();
+			Items[CurrentItemIndex]->Unknown_0C();
 		}
-		UnknownObjectWatchClass::operator =(object);
+		ObjectWatchClass::operator =(object);
 		UnknownC8->Unknown_08(object);
 		Unknown_90();
 		for (std::vector<UIMFDItemClass *>::iterator it = Items.begin(); it != Items.end(); it++) {
@@ -400,7 +400,7 @@ void MFDInterface::Unknown_88(ClientObjectClass *object)
 			}
 			monitor->Unknown_04(object);
 		}
-		Current = 0;
+		CurrentItemIndex = 0;
 		if (Is_Active()) {
 			Unknown_5BCB30();
 		}
@@ -409,31 +409,31 @@ void MFDInterface::Unknown_88(ClientObjectClass *object)
 
 bool MFDInterface::Unknown_5BCB00()
 {
-	return(Items[Current]->Unknown_18() != 0);
+	return(Items[CurrentItemIndex]->Unknown_18() != 0);
 }
 
 void MFDInterface::Unknown_5BCB30()
 {
 	int count = Items.size();
-	Items[Current]->Unknown_0C();
-	int start = Current;
+	Items[CurrentItemIndex]->Unknown_0C();
+	int start = CurrentItemIndex;
 	for (;;) {
-		Current++;
-		if (Current >= count) {
-			Current = 0;
+		CurrentItemIndex++;
+		if (CurrentItemIndex >= count) {
+			CurrentItemIndex = 0;
 		}
-		if (Current == start) {
-			if (!Items[Current]->Unknown_14()) {
-				Current = 0;
+		if (CurrentItemIndex == start) {
+			if (!Items[CurrentItemIndex]->Unknown_14()) {
+				CurrentItemIndex = 0;
 			}
 			break;
 		}
-		if (Items[Current]->Unknown_14()) {
+		if (Items[CurrentItemIndex]->Unknown_14()) {
 			break;
 		}
 	}
 	InterfaceSortScopeClass sort(this);
-	Items[Current]->Unknown_08();
+	Items[CurrentItemIndex]->Unknown_08();
 }
 
 void MFDInterface::Next_Type(InfoLineStruct &line)
@@ -643,7 +643,7 @@ void MFDInterface::Set_Name(UIMFDValueStruct &value)
 	ClientObjectClass *co = value.Target;
 	if (co != NULL && co->AuxData != NULL) {
 		std::string name;
-		co->Unknown_6FF7A0(name);
+		co->Get_Display_Name(name);
 		if (name.size() != 0) {
 			value.String = nstrdup(name.c_str());
 			value.Flags |= 1;
@@ -891,7 +891,7 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
 		if (percent != NULL) {
 			DurationClass time;
-			time = DurationClass((unsigned)value.Target->Client->Unknown10BC);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
+			time = DurationClass((unsigned)value.Target->Client->CurrentTime);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
 			if (as_float) {
 				value.Float = percent->Get_Value(time);
 				value.Flags |= 8;
@@ -948,7 +948,7 @@ void Unknown5BE4F0Class::Unknown_54()
 {
 	MFDInterface::Unknown_54();
 	Items.push_back(new Unknown5C3030Class(this));
-	Items.push_back(new Unknown5C3920Class(this));
+	Items.push_back(new UIMFDPositionItemClass(this));
 }
 
 Unknown5BE4F0Class::~Unknown5BE4F0Class()
@@ -958,11 +958,11 @@ Unknown5BE4F0Class::~Unknown5BE4F0Class()
 void Unknown5BE4F0Class::Unknown_90()
 {
 	if (Object != NULL) {
-		Set_Type(Lines[0], 13);
-		Set_Type(Lines[1], 5);
+		Set_Type(InfoLines[0], 13);
+		Set_Type(InfoLines[1], 5);
 	} else {
-		Set_Type(Lines[0], 0);
-		Set_Type(Lines[1], 0);
+		Set_Type(InfoLines[0], 0);
+		Set_Type(InfoLines[1], 0);
 	}
 }
 
@@ -975,7 +975,7 @@ void Unknown5BE980Class::Unknown_54()
 {
 	MFDInterface::Unknown_54();
 	Items.push_back(new Unknown5C2CD0Class(this));
-	Items.push_back(new Unknown5C3650Class(this));
+	Items.push_back(new UIMFDExtendedContextItemClass(this));
 }
 
 Unknown5BE980Class::~Unknown5BE980Class()
@@ -1000,17 +1000,17 @@ void Unknown5BE980Class::Unknown_90()
 			case 0x19:
 			case 0x25:
 			case 0x26:
-				Set_Type(Lines[0], 1);
-				Set_Type(Lines[1], 3);
+				Set_Type(InfoLines[0], 1);
+				Set_Type(InfoLines[1], 3);
 				break;
 			default:
-				Set_Type(Lines[0], 0);
-				Set_Type(Lines[1], 0);
+				Set_Type(InfoLines[0], 0);
+				Set_Type(InfoLines[1], 0);
 				break;
 		}
 	} else {
-		Set_Type(Lines[0], 0);
-		Set_Type(Lines[1], 0);
+		Set_Type(InfoLines[0], 0);
+		Set_Type(InfoLines[1], 0);
 	}
 }
 

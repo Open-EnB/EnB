@@ -7,7 +7,7 @@
 struct TargetSummaryStrings  // NAME 5: thunk order C, binary.md 5.11
 {
 	std::string Scope;		// +0x00 ("to group", "to targets", ...)  // NAME 2: what it holds
-	std::string Radius;		// +0x10 ("Effect Radius : %d")  // NAME 2: what it holds
+	std::string Radius;		// +0x10 ("Effect Radius : %d")  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown20;			// +0x20 (only ever copied here, never initialised)
 	int Unknown24;			// +0x24 (likewise)
 };
@@ -53,33 +53,33 @@ TargetSummaryStrings Target_Summary_Text(unsigned char flags, int radius)	// NAM
 	return(text);
 }
 
-// aux_roots.h's, for these three (that header is the generated roots', far too much for this object)
-enum TargetGeneratorSummaryBF { UNKNOWN_B0189C_0 };	// NAME 5: the client's Get_Type_Name string 'TargetGeneratorSummaryBF'
+// The flags type and its converters: one declaration, in this file's header (aux_roots_types.h held a copy)
+#include "target_generator_summary.h"
 
 #include "..\shared\unknown_4fac20.h"
 #include "..\shared\unknown_4a1590.h"
 
-static std::string Unknown_BF3F80("|");	// 0xBF3F80 (the separator of the bits' names)  // NAME 1: neutral (D10)
+static std::string The_Flag_Separator("|");	// 0xBF3F80 (the separator of the bits' names)  // NAME 3 agree qwen+sonnet; was Unknown_BF3F80: neutral (D10)
 
 // One bit's name (0x14 bytes)
-struct TargetGeneratorFlagStruct	// NAME 1: neutral (D10)
+struct TargetGeneratorFlagEntryStruct	// NAME 3 agree qwen+sonnet; was TargetGeneratorFlagStruct: neutral (D10)
 {
 	// 0x84BCB0 (the implicit destructor is 0x84BDF0, the array's atexit 0x84BDC0)
-	TargetGeneratorFlagStruct(unsigned int flag, const char *name) : Flag(flag), Name(name) {}	// NAME 2 [flag, name]: what they hold
+	TargetGeneratorFlagEntryStruct(unsigned int flag, const char *name) : Flag(flag), Name(name) {}	// NAME 2 [flag, name]: what they hold
 
 	unsigned int Flag;		// +0x00  // NAME 2: what it holds
 	std::string Name;		// +0x04  // NAME 2: what it holds
 };
 
 // 0xBF3F90 (the client gives 'enemy' 8, as 'pointblank', where 0x84B360 reads 0x20)
-static TargetGeneratorFlagStruct Unknown_BF3F90[7] = {	// NAME 1: neutral (D10)
-	TargetGeneratorFlagStruct(0, "none"),
-	TargetGeneratorFlagStruct(1, "self"),
-	TargetGeneratorFlagStruct(2, "group"),
-	TargetGeneratorFlagStruct(4, "aoe"),
-	TargetGeneratorFlagStruct(8, "pointblank"),
-	TargetGeneratorFlagStruct(0x10, "friend"),
-	TargetGeneratorFlagStruct(8, "enemy"),
+static TargetGeneratorFlagEntryStruct Unknown_BF3F90[7] = {	// NAME 1: neutral (D10)
+	TargetGeneratorFlagEntryStruct(0, "none"),
+	TargetGeneratorFlagEntryStruct(1, "self"),
+	TargetGeneratorFlagEntryStruct(2, "group"),
+	TargetGeneratorFlagEntryStruct(4, "aoe"),
+	TargetGeneratorFlagEntryStruct(8, "pointblank"),
+	TargetGeneratorFlagEntryStruct(0x10, "friend"),
+	TargetGeneratorFlagEntryStruct(8, "enemy"),
 };
 
 // @0x84BE40
@@ -94,11 +94,11 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 {
 	*value = (TargetGeneratorSummaryBF)0;
 	std::vector<std::string> list;
-	String_Split(list, Unknown_Pass(std::string(text)), Unknown_BF3F80);
+	Split_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {
-			const TargetGeneratorFlagStruct &entry = Unknown_BF3F90[i];
+			const TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];
 			if (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {
 				*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);
 				found = true;
@@ -113,15 +113,15 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 char *Value_To_String(char *buf, int size, TargetGeneratorSummaryBF value)
 {
 	std::string text;
-	for (const TargetGeneratorFlagStruct *entry = Unknown_BF3F90; entry < Unknown_BF3F90 + 7; entry++) {
+	for (const TargetGeneratorFlagEntryStruct *entry = Unknown_BF3F90; entry < Unknown_BF3F90 + 7; entry++) {
 		if (entry->Flag != 0 && (value & entry->Flag) == entry->Flag) {
-			text += entry->Name + Unknown_BF3F80;
+			text += entry->Name + The_Flag_Separator;
 		}
 	}
 	if (text.size() == 0) {
 		return(NULL);
 	}
-	return(Bounded_Strcpy(buf, size, text.c_str()));
+	return(Safe_Strncpy(buf, size, text.c_str()));
 }
 
 /*

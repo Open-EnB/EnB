@@ -14,21 +14,21 @@
 #pragma once
 #endif
 
-#ifndef __W32KBD_H	// NAME 3 [w32kbd.h]: header name assumed from the client's w32kbd.cpp
+#ifndef __W32KBD_H	// NAME 2 d24 [w32kbd.h]: header name assumed from the client's w32kbd.cpp
 #define __W32KBD_H
 
 #include "input.h"
 #include "winmsg.h"
 
-class Win32KeyboardHandlerClass : public KeyboardHandlerClass	// NAME 1 [Win32KeyboardHandlerClass]: after w32mouse.cpp's Win32MouseHandlerClass
+class Win32KeyboardHandlerClass : public KeyboardHandlerClass	// NAME 3 agree qwen+sonnet: after w32mouse.cpp's Win32MouseHandlerClass
 {
 public:
-	Win32KeyboardHandlerClass(KeyQueueClass *queue);								// 0x430490
+	Win32KeyboardHandlerClass(KeyQueueClass *queue);								// 0x430490	// NAME 3 agree qwen+sonnet
 	virtual ~Win32KeyboardHandlerClass();											// 0x430600 (scalar deleting)
 	virtual void Unknown_04();														// 0x430700
 	virtual void Unknown_08();														// 0x430750
 	virtual bool Unknown_0C(int unknown1, int unknown2);							// 0x430CA0  // NAME 1 [unknown1, unknown2]: neutral (D10)
-	virtual bool Set_Repeat(bool enable);											// 0x4306D0  // NAME 1 [enable]: as KeyboardHandlerClass's
+	virtual bool Set_Key_Repeat(bool enable);											// 0x4306D0	// NAME 5 thunk probable [enable 3 agree]; was Set_Repeat
 };
 
 

@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __CO_H  // NAME 3 [co.h]: header name assumed from the client's co.cpp
+#ifndef __CO_H  // NAME 2 d24 [co.h]: header name assumed from the client's co.cpp
 #define __CO_H
 
 #include "hashlist.h"
@@ -67,15 +67,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 
 
 
-// co.cpp's +0x8C object (the destructor deletes it through its slot +0x00)
-class Unknown8CClass								// NAME 1: neutral (D10)
-{
-public:
-	Unknown8CClass();								// 0x73FA60 (not rebuilt; 0x6F5090 news the object, 0x1C bytes)
-	virtual ~Unknown8CClass();
-
-	char Unknown04[0x1C - 0x04];					// +0x04
-};
+#include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 // co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
 // 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with
@@ -128,8 +120,8 @@ public:
 	virtual bool Unknown_10(UnknownB02C90Class *child, int slot, int child_slot);	// +0x10 0x7257F0 detaches child (a slot of -1: the one that holds it)  // NAME 1 [child, slot, child_slot]: what it does with them
 	virtual void Unknown_14(UnknownB02C90Class *parent, int slot, int child_slot) {}	// +0x14 0x6F2C50 (empty; 0x725610 calls the child's)  // NAME 1 [parent, slot, child_slot]: what 0x725610 passes
 	float Unknown_725C60(const Vector3 &center, float radius);	// 0x725C60 the radius around center that holds the attached objects of type 29, recursively  // NAME 1 [center, radius]: what it computes
-	Matrix3D Unknown_725AD0();							// 0x725AD0 the owner's slot +0x28 transform (thrust) times Unknown1C (eff_o.cpp's 0x6E7AA0 / 0x6E82A0 call it on their objects)
-	int Unknown_725A90(int slot);						// 0x725A90 the bone of element slot of Buffer (-1 when there is none; co_subtypes.cpp's type 28 captures it)  // NAME 1 [slot]: what type 28 passes
+	Matrix3D Get_World_Transform();							// 0x725AD0 the owner's slot +0x28 transform (thrust) times Unknown1C (eff_o.cpp's 0x6E7AA0 / 0x6E82A0 call it on their objects)	// NAME 3 agree qwen+sonnet; was Unknown_725AD0
+	int Get_Bone(int slot);						// 0x725A90 the bone of element slot of Buffer (-1 when there is none; co_subtypes.cpp's type 28 captures it)  // NAME 3 agree qwen+sonnet [slot 1 neutral]; was Unknown_725A90: what type 28 passes
 	void Unknown_725BF0();								// 0x725BF0 the owner's radius (slot +0x34) from 0x725C60 unless it is of type 29, as 0x7257F0 does inline (no callers)
 	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot) {}	// +0x18 0x6F2C70 (empty; 0x7257F0 calls the child's)  // NAME 1 [parent, slot, child_slot]: what 0x7257F0 passes
 
@@ -164,7 +156,7 @@ public:
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
 // the delete, CREATE 4 calls +0x04 with the BaseAsset, CREATE_ATTACHMENT 74 calls +0x0C), the decal system's
 // 0xB006F4 at +0x4C (its slot +0x00 the thunk 0x709E90, +0x10 the inline Generate_Decal_Id 0x6F2C90)
-class ClientObjectClass : public UnknownB02C90Class, public MultiFixedPoolDecalSystemClass		// NAME 3: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable
+class ClientObjectClass : public UnknownB02C90Class, public MultiFixedPoolDecalSystemClass		// NAME 2 builder: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable
 {
 public:
 	ClientObjectClass(ClientClass *client, int type, int id);	// 0x6F2820 (CREATE 4 passes its SpaceClientClass, the packet's Type and GameID)  // NAME 2 [client, type, id]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
@@ -174,8 +166,8 @@ public:
 	virtual Vector3 Unknown_24();						// +0x24 0x6F4C20: +0x98's slot +0x0C clamped to the client's bounds (G_ASSERT 'pos.Is_Valid()', l.762)
 	virtual Matrix3D Unknown_28(bool thrust);			// +0x28 0x6F4610 the state's transform at the client clock (0x6FEC40 transforms the sphere by it; the per-frame update passes true: the engine-thrust tilt 0x6F3FA0 and the thrust models)  // NAME 2 [thrust]: what true adds
 	virtual Vector3 Unknown_2C();						// +0x2C 0x6F5050
-	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_34(float value);				// +0x34 0x6F3BA0  // NAME 1 [value]: neutral
+	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0	// NAME 5 thunk confirmed: thunk order probable, binary.md 5.11
+	virtual void Set_Radius(float value);				// +0x34 0x6F3BA0	// NAME 5 thunk confirmed [value 1]; was Unknown_34
 	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
@@ -191,7 +183,7 @@ public:
 	int Unknown_6FFF50();								// 0x6FFF50 (co.cpp)
 	bool Unknown_700400();								// 0x700400 (co.cpp)
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
-	void Unknown_6FF7A0(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 1 [text]: neutral
+	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral
 	RenderObjClass *Get_Render_Object();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6F5DC0();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)
 	void Set_Decal_Name(std::string name) { DecalName = name; }	// 0x736140 (out of line in cpacket.cpp's object, after NAME_DECAL 178, its only caller)  // NAME 2: what it does
@@ -209,23 +201,23 @@ public:
 	float Unknown_6F4590();								// 0x6F4590
 	bool Unknown_6F58B0();								// 0x6F58B0 an organic type (0, 1, 25) that isn't IsOrganic
 	bool Is_Organic();								// 0x6F5E40 the aux data's IsOrganic  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6F5ED0();
+	bool Is_In_PVP();	// NAME 5 thunk probable; was Unknown_6F5ED0
 	bool Unknown_6F5F60();								// 0x6F5F60 the aux data's IsInPVP field with +0x70 above 1
 	bool Unknown_7008B0();								// 0x7008B0 0x810750 on the model of an organic object that isn't IsOrganic								// 0x6F5ED0 the aux data's IsInPVP
 	bool Unknown_6F5850();								// 0x6F5850 the type tests on Type, 0x6F5850-0x6F5E20
 	bool Unknown_6F5880();								// 0x6F5880 0x6F5850's twin (0x6FCB70 calls it)
-	bool Unknown_6F5980();
-	bool Unknown_6F5A10();
+	bool Is_Targetable();	// NAME 5 thunk probable; was Unknown_6F5980
+	bool Is_Ship();	// NAME 5 thunk probable; was Unknown_6F5A10
 	bool Unknown_6F5A40();
 	bool Unknown_6F5A60();
-	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 4: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
+	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 2 builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
 	bool Unknown_6F5AB0();
 	bool Unknown_6F5AD0();
 	bool Unknown_6F5AF0();
 	bool Unknown_6F5B10();
 	bool Unknown_6F5B30();
 	bool Unknown_6F5B50();
-	bool Unknown_6F5B70();
+	bool Is_Stargate();	// NAME 3 agree qwen+sonnet; was Unknown_6F5B70
 	bool Unknown_6F5B90();
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();
@@ -253,7 +245,7 @@ public:
 	int Unknown_700800();								// 0x700800 returns 0 (unreferenced in the client)  // NAME 1: return type from xor eax, eax
 	void Unknown_700820(const Vector3 &position);		// 0x700820  // NAME 1 [position]: a Vector3
 	bool Unknown_700860();								// 0x700860
-	void Unknown_6FC880();								// 0x6FC880 stops the two sounds, removes the effect, sets the model's state 2 for a type-1 object
+	void Stop_Warp_Effects();								// 0x6FC880 stops the two sounds, removes the effect, sets the model's state 2 for a type-1 object	// NAME 5 thunk probable; was Unknown_6FC880
 	void Unknown_6FC9A0();								// 0x6FC9A0 the aux data's changed values into the model
 	void Unknown_6FCB20(bool visible);					// 0x6FCB20  // NAME 2 [visible]: what it toggles
 	void Unknown_6FD2C0();								// 0x6FD2C0 (FAIL_IF '!RenderObject', l.1779)
@@ -265,7 +257,7 @@ public:
 	void Unknown_Damage_Reset();
 	void Unknown_6FEAC0();								// 0x6FEAC0 the damage state back to level 1 (unreferenced)
 	void Unknown_7009A0(bool on, bool force);			// 0x7009A0  // NAME 2 [on, force]: what it tests
-	void Unknown_6FEC40(SphereClass *sphere);			// 0x6FEC40 (FAIL_IF '!sphere', l.2232): the bounding sphere in slot +0x28's frame
+	void Get_Bounding_Sphere(SphereClass *sphere);			// 0x6FEC40 (FAIL_IF '!sphere', l.2232): the bounding sphere in slot +0x28's frame	// NAME 3 agree qwen+sonnet; was Unknown_6FEC40
 	void Unknown_6FEEE0(const RelationshipClass &relationship);	// 0x6FEEE0: sets +0x12C and emits PlayerObjectRelationshipChangeEvent
 	void Set_Render_Object(RenderObjClass *model, int base_asset, float scale);	// 0x6F33F0 (CREATE 4: the new model, the packet's BaseAsset and Scale; a NULL Null3DObjClass, -1 and 1.0f for type 10)  // NAME 2 [model, base_asset, scale]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_6FCB70();								// 0x6FCB70 (Set_Model calls it last)
@@ -276,25 +268,25 @@ public:
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80
-	char *AuxData;										// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461)  // NAME 3: the FAIL_IF's name
+	char *AuxData;										// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461)  // NAME 2 builder: the FAIL_IF's name
 	Unknown8CClass *Unknown8C;							// +0x8C (the destructor deletes it)
-	unsigned GameID;									// +0x90  // NAME 3: Get_Game_ID's
+	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds
 	char Unknown95[0x98 - 0x95];						// +0x95
 	PositionalStateClass *PositionalState;							// +0x98 (the constructor's new)  // NAME 5: emote_data.cpp's FAIL_IF text 0xBA147C '!Peek_Client_Object()->PositionalState'
 	float Radius;										// +0x9C 1.0f (slot +0x34 0x6F3BA0 sets it from 0x6F39F0's radius; 0x6FED30's sphere radius without a model)  // NAME 2: what it holds
-	float RadiusAdjust;									// +0xA0 (0x6F39F0: cbasset.ini's RadiusAdjust)  // NAME 3: the INI key
+	float RadiusAdjust;									// +0xA0 (0x6F39F0: cbasset.ini's RadiusAdjust)  // NAME 2 builder: the INI key
 	float Scale;										// +0xA4 1.0f (co.cpp's FAIL_IF 'Scale <= 0.0f', l.331)
 	int BaseAsset;										// +0xA8 -1 (CREATE 4 and CHANGE_BASE_ASSET 38 store the packet's BaseAsset; 0x6F39F0's 'BASE-%d' number; D121)
 	RenderObjClass *RenderObject;						// +0xAC (cpacket.cpp's render-state handlers: Class_ID, then rs_track.cpp's methods): co.cpp's G_ASSERT 'RenderObject != 0', l.361
-	bool UnknownB0;										// +0xB0 (0x6FCB20 toggles it)
+	bool IsHidden;										// +0xB0 (0x6FCB20 toggles it)	// NAME 3 agree qwen+sonnet; was UnknownB0
 	char UnknownB1[0xB4 - 0xB1];						// +0xB1
 	RefCountPtr<ClientLegoRootClass> UnknownB4;				// +0xB4 (the constructor assigns 0x731FA0's result)
 	std::vector<LegoIdentifierClass> UnknownB8;			// +0xB8 (constructed with a count of 0)
 	std::vector<ColorizationRegionStruct> Colorization;	// +0xC8 the model's colorization regions (cpacket.cpp's COLORIZATION 17 assigns them, 0x73F770 their operator=)  // NAME 2: what it holds
 	std::string DecalName;								// +0xD8 (cpacket.cpp's NAME_DECAL 178 sets it through 0x736140)  // NAME 2: what NAME_DECAL stores in it
 	SphereClass Sphere;									// +0xE8 (center, radius): 0x6FED30 fills it from the model  // NAME 2: what it holds
-	int UnknownF8;										// +0xF8
+	int WarpState;										// +0xF8	// NAME 3 agree qwen+sonnet; was UnknownF8
 	bool UnknownFC;										// +0xFC (0x7008B0 clears it after 0x810750 on the model)
 	int Unknown100;										// +0x100 -1
 	int Unknown104[5];									// +0x104 1 each (the constructor's body)
@@ -313,8 +305,8 @@ public:
 	int Unknown154;										// +0x154
 	RefCountPtr<RenderObjClass> Unknown158[6];			// +0x158 the models 0x6F3810 hangs on the ~FL ~FR ~BL ~BR ~FL ~FR bones (the constructor's vector constructor 0x5464F0 / 0x4740B0)
 	bool Unknown170;									// +0x170
-	float Unknown174;									// +0x174 (0x700820 sets 2.0f)
-	Vector3 Unknown178;									// +0x178 (0x700820)
+	float MaskTimer;									// +0x174 (0x700820 sets 2.0f)	// NAME 3 agree qwen+sonnet; was Unknown174
+	Vector3 MaskedColor;									// +0x178 (0x700820)	// NAME 3 agree qwen+sonnet; was Unknown178
 	bool Unknown184;									// +0x184 (the constructor's 1; 0x7009A0's state)
 	char Unknown185[0x188 - 0x185];						// +0x185 (CREATE allocates 0x188 bytes)
 };

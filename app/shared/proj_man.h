@@ -50,18 +50,18 @@ class ProjectionDefClass : public RefCountClass	// NAME 2: the asserts' Projecti
 {
 public:
 	ProjectionDefClass(void) : Unknown08(true), Unknown09(false), Additive(false), Intensity(0.75f), NearZ(0.0f), FarZ(3000.0f), TextureSize(64) {}	// inline (projscen.cpp's 0x495280)
-	bool							Is_Additive(void) const			{ return Additive; }		// NAME 2: Renegade's Shadow_Is_Additive
-	float							Get_Intensity(void) const		{ return Intensity; }	// NAME 2: Renegade's Shadow_Intensity
+	bool							Is_Additive(void) const			{ return Additive; }		// NAME 3 agree qwen+sonnet: Renegade's Shadow_Is_Additive
+	float							Get_Intensity(void) const		{ return Intensity; }	// NAME 3 agree qwen+sonnet: Renegade's Shadow_Intensity
 	float							Get_NearZ(void) const			{ return NearZ; }		// NAME 2: Renegade's Shadow_NearZ
-	float							Get_FarZ(void) const				{ return FarZ; }			// NAME 2: Renegade's Shadow_FarZ
+	float							Get_FarZ(void) const				{ return FarZ; }			// NAME 3 agree qwen+sonnet: Renegade's Shadow_FarZ
 
 	bool							Unknown08;			// +0x08 static: Generate_Static_Shadow_Projectors takes these  // NAME 1: neutral (D10)
 	bool							Unknown09;			// +0x09 the shadow ignores the caster's rotation  // NAME 1: neutral (D10)
 	bool							Additive;			// +0x0A Init_Additive, else Init_Multiplicative  // NAME 2: Renegade's Shadow_Is_Additive
-	float							Intensity;			// +0x0C  // NAME 2: Renegade's Shadow_Intensity
+	float							Intensity;			// +0x0C  // NAME 3 agree qwen+sonnet: Renegade's Shadow_Intensity
 	float							NearZ;				// +0x10  // NAME 2: Renegade's Shadow_NearZ
 	float							FarZ;					// +0x14  // NAME 2: Renegade's Shadow_FarZ
-	int							TextureSize;		// +0x18 the dynamic projector's  // NAME 2: Set_Texture_Size's argument
+	int							TextureSize;		// +0x18 the dynamic projector's  // NAME 3 agree qwen+sonnet: Set_Texture_Size's argument
 };
 
 /*
@@ -77,12 +77,12 @@ public:
 	virtual ~ProjectionSourceClass(void)							{ if (Projection != NULL) Projection->Release_Ref(); if (ProjectionDef != NULL) ProjectionDef->Release_Ref(); }
 
 	virtual RenderObjClass *	Peek_Render_Obj(void) = 0;		// slot 2: the model projected / rendered  // NAME 2: its use
-	virtual Matrix3D				Get_Transform(void) = 0;		// slot 3  // NAME 2: Build_Quaternion's argument
+	virtual Matrix3D				Get_Transform(void) = 0;		// slot 3  // NAME 3 agree qwen+sonnet: Build_Quaternion's argument
 	virtual uint32					Get_Type_ID(void) = 0;			// slot 4: the shadow texture key  // NAME 2: Renegade's def->Get_ID()
 
-	void							Set_Projection(TexProjectClass * projection);	// 0x493D30  // NAME 2: Projection's setter
+	void							Set_Projection(TexProjectClass * projection);	// 0x493D30  // NAME 3 agree qwen+sonnet: Projection's setter
 	void							Create_Projection(void);								// 0x493D80  // NAME 2: what it does
-	void							Update_Projection(void);								// 0x493FE0  // NAME 2: recomputes the ortho projection
+	void							Update_Projection(void);								// 0x493FE0  // NAME 3 agree qwen+sonnet: recomputes the ortho projection
 
 	bool							Unknown10;					// +0x10  // NAME 1: neutral (D10)
 	bool							UseBlob;						// +0x11 the blob texture instead of a rendered shadow  // NAME 2: its use
@@ -101,7 +101,7 @@ public:
 	ProjectionTargetClass(CullableClass * cull_obj,int unknown14);		// inline, below (the client's assert: proj_man.h line 207)  // NAME 2 [cull_obj]: CullObject's; NAME 1 [unknown14]: neutral
 	virtual ~ProjectionTargetClass(void)							{ if (CullObject != NULL) CullObject->Release_Ref(); }	// out-of-line copy 0x45E300
 
-	virtual void					Add_Projector(TexProjectClass * projector) = 0;		// slot 2  // NAME 2: its use
+	virtual void					Add_Projector(TexProjectClass * projector) = 0;		// slot 2  // NAME 3 agree qwen+sonnet: its use
 	virtual bool					Intersects(const OBBoxClass & box) = 0;				// slot 3: the projector's bounding volume  // NAME 2: its use
 	virtual void *					Get_Projection_Object_ID(void) = 0;					// slot 4: compared with the projector's  // NAME 2: TexProjectClass's
 
@@ -131,33 +131,33 @@ public:
 	virtual ~ProjectionManagerClass(void);
 
 	void							Release_Projector_Resources(void);				// 0x492200  // NAME 2: Renegade's PhysicsSceneClass method
-	CameraClass *				Get_Shadow_Camera(void);							// 0x492290  // NAME 2: Renegade's (shadow_cam)
-	VertexMaterialClass *	Get_Shadow_Material(void);							// 0x492380  // NAME 2: Renegade's Get_Shadow_Material_Pass, without the pass
-	ShaderClass					Get_Shadow_Shader(void);							// 0x492470  // NAME 2: Renegade's Get_Shadow_Material_Pass's shader
+	CameraClass *				Get_Shadow_Camera(void);							// 0x492290  // NAME 3 agree qwen+sonnet: Renegade's (shadow_cam)
+	VertexMaterialClass *	Get_Shadow_Material(void);							// 0x492380  // NAME 3 agree qwen+sonnet: Renegade's Get_Shadow_Material_Pass, without the pass
+	ShaderClass					Get_Shadow_Shader(void);							// 0x492470  // NAME 3 agree qwen+sonnet: Renegade's Get_Shadow_Material_Pass's shader
 
 	void							Enable_Static_Projectors(bool onoff);			// 0x4924A0  // NAME 2: Renegade's
 	bool							Are_Static_Projectors_Enabled(void);			// 0x4924C0  // NAME 2: Renegade's
 	void							Enable_Dynamic_Projectors(bool onoff);			// 0x4924E0  // NAME 2: Renegade's
 	bool							Are_Dynamic_Projectors_Enabled(void);			// 0x492500  // NAME 2: Renegade's
-	void							Set_Shadow_Normal_Intensity(float normal_intensity);	// 0x492520  // NAME 2: Renegade's
-	float							Get_Shadow_Normal_Intensity(void);				// 0x492570  // NAME 2: Renegade's
-	bool							Set_Shadow_Blob_Texture(const char * name);	// 0x492590  // NAME 2: what it sets
-	TextureClass *				Get_Shadow_Blob_Texture(void);					// 0x492630  // NAME 2: ShadowBlobTexture's getter
+	void							Set_Shadow_Normal_Intensity(float normal_intensity);	// 0x492520  // NAME 3 agree qwen+sonnet: Renegade's
+	float							Get_Shadow_Normal_Intensity(void);				// 0x492570  // NAME 3 agree qwen+sonnet: Renegade's
+	bool							Set_Shadow_Blob_Texture(const char * name);	// 0x492590  // NAME 3 agree qwen+sonnet: what it sets
+	TextureClass *				Get_Shadow_Blob_Texture(void);					// 0x492630  // NAME 3 agree qwen+sonnet: ShadowBlobTexture's getter
 
-	void							Add_Static_Texture_Projector(TexProjectClass * newprojector);	// 0x4926C0  // NAME 2: Renegade's
-	void							Remove_Static_Texture_Projector(TexProjectClass * projector);	// 0x492780  // NAME 2: Renegade's
-	void							Add_Dynamic_Texture_Projector(TexProjectClass * newprojector);	// 0x492840  // NAME 2: Renegade's
-	void							Remove_Dynamic_Texture_Projector(TexProjectClass * projector);	// 0x492900  // NAME 2: Renegade's
-	void							Remove_Texture_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 2: Renegade's
+	void							Add_Static_Texture_Projector(TexProjectClass * newprojector);	// 0x4926C0  // NAME 3 agree qwen+sonnet: Renegade's
+	void							Remove_Static_Texture_Projector(TexProjectClass * projector);	// 0x492780  // NAME 3 agree qwen+sonnet: Renegade's
+	void							Add_Dynamic_Texture_Projector(TexProjectClass * newprojector);	// 0x492840  // NAME 3 agree qwen+sonnet: Renegade's
+	void							Remove_Dynamic_Texture_Projector(TexProjectClass * projector);	// 0x492900  // NAME 3 agree qwen+sonnet: Renegade's
+	void							Remove_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 3 agree qwen+sonnet; was Remove_Texture_Projector: Renegade's
 	void							Remove_All_Texture_Projectors(void);			// 0x492AD0  // NAME 2: what it does
 	bool							Contains(TexProjectClass * projector);			// 0x492C00  // NAME 2: Renegade's
 
 	void							Apply_Projectors(CameraClass & camera,ProjectorReceiverListClass & dynamic_receivers,ProjectorReceiverListClass & static_receivers,
 									ReceiverAABTreeCullSystemClass * static_objs,ReceiverGridCullSystemClass * dynamic_objs);	// 0x492C70 (profile label pscene::Apply_Projectors)
 
-	StaticShadowTexMgrClass *	Get_Static_Shadow_Tex_Mgr(void);				// 0x493260  // NAME 2: StaticShadowTexMgr's getter
+	StaticShadowTexMgrClass *	Get_Static_Shadow_Tex_Mgr(void);				// 0x493260  // NAME 3 agree qwen+sonnet: StaticShadowTexMgr's getter
 	void							Generate_Static_Shadow_Projectors(RefMultiListClass<ProjectionSourceClass> & list);	// 0x493340  // NAME 2: Renegade's
-	void							Setup_Static_Directional_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir);	// 0x493620  // NAME 2: Renegade's
+	void							Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir);	// 0x493620  // NAME 3 agree qwen+sonnet; was Setup_Static_Directional_Shadow: Renegade's
 	void							Get_Shadow_Light_Direction(Vector3 * set_vector);	// 0x493CB0  // NAME 2: set_vector; the sun (mainview passes minus its direction)
 	void							Set_Shadow_Light_Direction(const Vector3 & dir);	// 0x493D00  // NAME 2: as the getter
 
@@ -166,16 +166,16 @@ public:
 	int							Unknown08;												// +0x08  // NAME 1: neutral (D10)
 	float							Unknown0C;												// +0x0C  // NAME 1: neutral (D10)
 	float							Unknown10;												// +0x10  // NAME 1: neutral (D10)
-	float							ShadowNormalIntensity;								// +0x14  // NAME 2: Renegade's (0x492520 clamps it)
+	float							ShadowNormalIntensity;								// +0x14  // NAME 3 agree qwen+sonnet: Renegade's (0x492520 clamps it)
 	TextureClass *				ShadowBlobTexture;									// +0x18
 	StaticShadowTexMgrClass *	StaticShadowTexMgr;								// +0x1C
-	CameraClass *				ShadowCamera;											// +0x20  // NAME 2: Renegade's
-	VertexMaterialClass *	ShadowMaterial;										// +0x24  // NAME 2: Renegade's ShadowMaterialPass
-	SpecialRenderInfoClass *ShadowRenderContext;									// +0x28  // NAME 2: Renegade's
+	CameraClass *				ShadowCamera;											// +0x20  // NAME 3 agree qwen+sonnet: Renegade's
+	VertexMaterialClass *	ShadowMaterial;										// +0x24  // NAME 3 agree qwen+sonnet: Renegade's ShadowMaterialPass
+	SpecialRenderInfoClass *ShadowRenderContext;									// +0x28  // NAME 3 agree qwen+sonnet: Renegade's
 	bool							Unknown2C;												// +0x2C  // NAME 1: neutral (D10)
 	TypedAABTreeCullSystemClass<TexProjectClass> *	StaticProjectorCullingSystem;	// +0x30
 	TypedGridCullSystemClass<TexProjectClass> *		DynamicProjectorCullingSystem;	// +0x34
-	Vector3						ShadowLightDirection;								// +0x38  // NAME 2: as its getter
+	Vector3						LightDirection;								// +0x38  // NAME 3 agree qwen+sonnet; was ShadowLightDirection: as its getter
 	TexProjListClass			StaticProjectorList;									// +0x44
 	TexProjListClass			DynamicProjectorList;								// +0x5C
 };
@@ -221,7 +221,7 @@ public:
 	private: virtual void			Pre_Render_Update(const Matrix3D & camera); public:	// 0x4941A0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void *			Get_Projection_Object_ID(void) const;			// 0x494410
 
-	ProjectionSourceClass *	Owner;							// +0x13C  // NAME 2: what it points at
+	ProjectionSourceClass *	Owner;							// +0x13C  // NAME 3 agree qwen+sonnet: what it points at
 	bool							Unknown140;						// +0x140  // NAME 1: neutral (D10)
 };
 

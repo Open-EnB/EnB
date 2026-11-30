@@ -25,7 +25,7 @@ public:
 	~LoginGalaxyClass() {}								// 0x76BBF0 (stores the vtable: explicit)
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x83C730
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x83C7C0
-	virtual int Get_Size();								// +0x08 0x83C850
+	virtual int Get_Encoded_Size();								// +0x08 0x83C850	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 
 	char Name[0x41];									// +0x04 NAME 1: 0x40 bytes on the wire
 	int ID;												// +0x48 NAME 1: compared with the characters' Galaxy_ID

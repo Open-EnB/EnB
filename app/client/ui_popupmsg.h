@@ -32,17 +32,17 @@ public:
 	Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer);	// 0x5DB670  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~Unknown5DB670InterfaceClass();				// 0x5DB9F0 (slot 0x5DB9C0)
 	virtual void Unknown_60();							// 0x5DBB70 (every frame: the 30 second count down)
-	virtual bool Process_Input(int key);					// 0x5DBD00 (the buttons: 1-6 a site, 7 exit)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5DBD00 (the buttons: 1-6 a site, 7 exit)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DBB00 (the model off the old view's scene, onto the new)
-	void Unknown_5DBD50(int site);						// 0x5DBD50: the site's page opened  // NAME 1 [site]: the G_ASSERT's
-	const char *Get_Site_URL(int site);					// 0x5DBEB0 (G_ASSERT 'site >= 0 && site < NUM_SITES')  // NAME 1: what it returns; NAME 3 [site]: the G_ASSERT's
+	void Open_Site(int site);						// 0x5DBD50: the site's page opened  // NAME 3 agree qwen+sonnet [site 3 agree]; was Unknown_5DBD50: the G_ASSERT's
+	const char *Get_Site_URL(int site);					// 0x5DBEB0 (G_ASSERT 'site >= 0 && site < NUM_SITES')  // NAME 3 agree qwen+sonnet [site 3 agree]: what it returns / the G_ASSERT's
 
-	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 1: what it holds
-	LoginTaskClass *Task;								// +0xA8 (the character view's +0x14's slot +0x08)  // NAME 1: as LoginInterface's
-	CharacterViewClass *CharacterView;					// +0xAC (the view's slot +0x28)  // NAME 1: as LoginInterface's
-	RefCountPtr<RenderObjClass> Model;					// +0xB0 ('end_screen00')  // NAME 1: what it holds
+	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
+	LoginTaskClass *Task;								// +0xA8 (the character view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: as LoginInterface's
+	CharacterViewClass *CharacterView;					// +0xAC (the view's slot +0x28)  // NAME 3 agree qwen+sonnet: as LoginInterface's
+	RefCountPtr<RenderObjClass> Model;					// +0xB0 ('end_screen00')  // NAME 3 agree qwen+sonnet: what it holds
 	float Unknown0B4;									// +0xB4 (seconds shown; -1 before the first frame)
-	GadgetClass *Buttons[7];							// +0xB8 ('logo00' .. 'exit')  // NAME 1: neutral (D10)
+	GadgetClass *Buttons[7];							// +0xB8 ('logo00' .. 'exit')  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif

@@ -14,47 +14,47 @@
 #include "..\shared\auth_product.h"
 // (duration.h's, not rebuilt there yet: interim placement, D137)
 inline bool operator > (const DurationClass &a, const DurationClass &b) { return(a.Time > b.Time); }
-inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 3: the assert's
+inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 2 builder: the assert's
 
 // (the view through InterfaceClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
 // @0x59E2C0
 Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown) :
 	Unknown59E2C0OwnerClass(owner),
-	Unknown1C(NULL),
-	Unknown20(NULL),
+	InterruptBar(NULL),
+	SkillBar(NULL),
 	StartTime(0),
 	ActivationTime(0),
 	Unknown38((InterruptStateType)0),
-	Unknown3C(0),
+	SkillProgress(0),
 	Unknown40(0)
 {
-	Unknown1C = new TrailGaugeGadgetClass(robj, "inter_bar%d");
-	Unknown1C->Unknown_28(layer);
-	GadgetClass::Set_Tooltip(Unknown1C, "UI_INTERRUPT", "INT_PROGRESS", 0);
-	Unknown1C->Unknown_65FFA0(unknown);
-	Owner->Unknown64.Unknown_6870E0(Unknown1C, 0, Owner->Get_View(), true, true);
-	Unknown20 = new TrailGaugeGadgetClass(robj, "inter2_bar%d");
-	Unknown20->Unknown_28(layer);
-	GadgetClass::Set_Tooltip(Unknown20, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
-	Unknown20->Unknown_65FFA0(unknown);
-	Owner->Unknown64.Unknown_6870E0(Unknown20, 0, Owner->Get_View(), true, true);
+	InterruptBar = new TrailGaugeGadgetClass(robj, "inter_bar%d");
+	InterruptBar->Unknown_28(layer);
+	GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", 0);
+	InterruptBar->Set_Sort_Order(unknown);
+	Owner->Unknown64.Unknown_6870E0(InterruptBar, 0, Owner->Get_View(), true, true);
+	SkillBar = new TrailGaugeGadgetClass(robj, "inter2_bar%d");
+	SkillBar->Unknown_28(layer);
+	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
+	SkillBar->Set_Sort_Order(unknown);
+	Owner->Unknown64.Unknown_6870E0(SkillBar, 0, Owner->Get_View(), true, true);
 	Unknown_08(object);
 }
 
 // @0x59E540
 Unknown59E2C0Class::~Unknown59E2C0Class()
 {
-	GadgetClass::Destroy(Unknown20);
-	GadgetClass::Destroy(Unknown1C);
+	GadgetClass::Destroy(SkillBar);
+	GadgetClass::Destroy(InterruptBar);
 }
 
 // @0x59E600
 void Unknown59E2C0Class::Unknown_59E600()
 {
-	Unknown20->Force_Value(0);
-	GadgetClass::Set_Tooltip(Unknown20, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
-	Unknown1C->Force_Value(0);
-	GadgetClass::Set_Tooltip(Unknown1C, "UI_INTERRUPT", "INT_PROGRESS", 0);
+	SkillBar->Force_Value(0);
+	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
+	InterruptBar->Force_Value(0);
+	GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", 0);
 }
 
 // @0x59E680
@@ -67,7 +67,7 @@ void Unknown59E2C0Class::Unknown_Watch_0C()
 void Unknown59E2C0Class::Unknown_08(ClientObjectClass *object)
 {
 	Unknown_59E600();
-	UnknownObjectWatchClass::Unknown_08(object);
+	ObjectWatchClass::Unknown_08(object);
 }
 
 
@@ -116,18 +116,18 @@ void Unknown59E2C0Class::Unknown_08(ClientObjectClass *object)
 void Unknown59E2C0Class::Unknown_10()
 {
 	if (Object) {
-		DurationClass now((unsigned int)Object->Client->Unknown10BC);
-		Unknown1C->Set_Value(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
-		if (Unknown1C->Is_Unknown2C_08()) {
-			GadgetClass::Set_Tooltip(Unknown1C, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
+		DurationClass now((unsigned int)Object->Client->CurrentTime);
+		InterruptBar->Set_Value(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
+		if (InterruptBar->Is_Unknown2C_08()) {
+			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
 		}
 		if (Unknown38 == 1 || Unknown38 == 3) {
 			G_ASSERT((ActivationTime - StartTime) > Millisecond(0));
-			Unknown3C = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
+			SkillProgress = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
 		}
-		Unknown20->Set_Value(Unknown3C);
-		if (Unknown20->Is_Unknown2C_08()) {
-			GadgetClass::Set_Tooltip(Unknown20, "UI_INTERRUPT", "SKILL_PROGRESS", (int)(Unknown3C * 100.0f));
+		SkillBar->Set_Value(SkillProgress);
+		if (SkillBar->Is_Unknown2C_08()) {
+			GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", (int)(SkillProgress * 100.0f));
 		}
 	}
 }
@@ -135,8 +135,8 @@ void Unknown59E2C0Class::Unknown_10()
 // @0x59E970
 void Unknown59E2C0Class::Unknown_59E970()
 {
-	Owner->Unknown64.Unknown_687150(Unknown1C);
-	Owner->Unknown64.Unknown_687150(Unknown20);
+	Owner->Unknown64.Remove_Gadget(InterruptBar);
+	Owner->Unknown64.Remove_Gadget(SkillBar);
 }
 
 /*

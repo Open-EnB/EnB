@@ -18,7 +18,7 @@
 #include "..\shared\auth_product.h"
 #include "..\shared\unknown_8b4560.h"
 
-static const char *ShortcutIni = "shortcut.ini";	// 0xB88EA0  // NAME 2: what it holds
+static const char *Shortcut_Ini_File = "shortcut.ini";	// 0xB88EA0  // NAME 3 agree qwen+sonnet; was ShortcutIni: what it holds
 // @0x6136D0
 ShortcutGadgetsInterface::ShortcutGadgetsInterface(const std::string &name, SpaceClientClass *sclient) : ShortcutBeenCreated(false)
 {
@@ -67,7 +67,7 @@ ShortcutGadgetsInterface::ShortcutGadgetsInterface(const std::string &name, Spac
 	Unknown_8B44E0(sclient->Ticket.Character_ID, id);
 	Section = std::string(id) + "_" + name;
 	Init_Name(sclient);
-	Load(Saved);
+	Load(SavedShortcuts);
 }
 
 // @0x613A20
@@ -101,7 +101,7 @@ void ShortcutGadgetsInterface::Clear_UI()
 int ShortcutGadgetsInterface::Get_State()
 {
 	if (ShortcutUI && ShortcutUI->Is_Active()) {
-		return (Saved.size() != 0) ? STATE_NOT_RESTORED : STATE_RESTORED;
+		return (SavedShortcuts.size() != 0) ? STATE_NOT_RESTORED : STATE_RESTORED;
 	}
 	return STATE_NO_UI;
 }
@@ -133,8 +133,8 @@ bool ShortcutGadgetsInterface::Restore()
 
 
 	FAIL_IF(Get_State() != STATE_NOT_RESTORED) return(true);
-	bool restored = Restore(Saved);
-	Saved.clear();
+	bool restored = Restore(SavedShortcuts);
+	SavedShortcuts.clear();
 	return(restored);
 }
 
@@ -185,7 +185,7 @@ RenderObjGadgetClass *ShortcutGadgetsInterface::Create_Shortcut(int slot, UIScut
 
 
 	FAIL_IF(!ShortcutUI) return(NULL);
-	RenderObjGadgetClass *gadget = Unknown_0C(slot);
+	RenderObjGadgetClass *gadget = Create_Shortcut_Gadget(slot);
 	if (!gadget) return(NULL);
 	if (button) {
 		button->Set_Shortcut(gadget);
@@ -252,8 +252,8 @@ inline void ShortcutGadgetsInterface::Delete_Gadgets()
 // @0x614730
 void ShortcutGadgetsInterface::Delete_All()
 {
-	Build(Saved);
-	Save(Saved);
+	Build(SavedShortcuts);
+	Save(SavedShortcuts);
 	Delete_Gadgets();
 }
 
@@ -302,7 +302,7 @@ void ShortcutGadgetsInterface::Clean()
 
 
 		FAIL_IF(!scut_gadg) continue;
-		if (!scut_gadg->Unknown_88() && Unknown_BE5F24 != scut_gadg && Unknown_BE5F28 != scut_gadg) {
+		if (!scut_gadg->Is_On_Shortcut_Bar() && Unknown_BE5F24 != scut_gadg && Unknown_BE5F28 != scut_gadg) {
 			if (Delete_Shortcut(lp)) {
 				lp--;
 				size--;
@@ -314,7 +314,7 @@ void ShortcutGadgetsInterface::Clean()
 // @0x614980
 void ShortcutGadgetsInterface::Load(std::list<ShortcutDataStruct> &list)
 {
-	INIClass ini(ShortcutIni);
+	INIClass ini(Shortcut_Ini_File);
 	const char *section = Section.c_str();
 	ShortcutBeenCreated = ini.Get_Bool(section, "ShortcutBeenCreated", false);
 	int num = ini.Get_Int(section, "Num", 0);
@@ -350,7 +350,7 @@ void ShortcutGadgetsInterface::Load(std::list<ShortcutDataStruct> &list)
 // @0x614D90
 void ShortcutGadgetsInterface::Save(const std::list<ShortcutDataStruct> &list)
 {
-	INIClass ini(ShortcutIni);
+	INIClass ini(Shortcut_Ini_File);
 	const char *section = Section.c_str();
 	ini.Clear(section);
 	if (Name.length()) {
@@ -371,7 +371,7 @@ void ShortcutGadgetsInterface::Save(const std::list<ShortcutDataStruct> &list)
 	}
 	ini.Put_Int(section, "Num", count);
 	ini.Put_Bool(section, "ShortcutBeenCreated", ShortcutBeenCreated);
-	ini.Save(ShortcutIni);
+	ini.Save(Shortcut_Ini_File);
 }
 
 // @0x614FB0
@@ -406,7 +406,7 @@ void ShortcutGadgetsInterface::Build(std::list<ShortcutDataStruct> &list)
 
 
 		FAIL_IF(!gadget) continue;
-		bool found = ShortcutUI->Unknown_610E10(gadget, &bar, &group, &button);
+		bool found = ShortcutUI->Find_Shortcut(gadget, &bar, &group, &button);
 
 		FAIL_IF(!found) continue;
 		std::string key;
@@ -434,7 +434,7 @@ void ShortcutGadgetsInterface::Init_Name(ClientClass *client)
 		FAIL_IF(!client) return;
 		ClientObjectClass *avatar = client->Get_Avatar();
 		if (avatar) {
-			avatar->Unknown_6FF7A0(Name);
+			avatar->Get_Display_Name(Name);
 		} else {
 			Name = "";
 		}

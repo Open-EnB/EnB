@@ -24,7 +24,7 @@
 #pragma once
 #endif
 
-#ifndef CORDMGR_H  // NAME 3 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
+#ifndef CORDMGR_H  // NAME 2 d24 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
 #define CORDMGR_H
 
 #include "cordcon.h"
@@ -35,7 +35,7 @@
 
 // 0x8B4A90 (WWOnline's library, cdecl; libs\wwonline\wlib\unknown_8b45b0.cpp): SHA-1 of len bytes into
 // digest[5]; returns true. A program that links CordMgr without wlib defines it (tests/udpreplay does).
-bool Cord_SHA(const void *data, int len, unsigned int *digest);	// NAME 1: placeholder
+bool Cord_SHA(const void *data, int len, unsigned int *digest);	// NAME 3 agree qwen+sonnet: placeholder
 
 struct CordDataSocketClass		// NAME 2: a data socket's record (the +0x40 list, 16 bytes)
 {
@@ -114,12 +114,12 @@ public:
 	bool Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);
 	// Sends a go-away (type 6) to ip:port on udp, answering a datagram of that type and session. 0x858640
 	// (no caller; Pump has it inlined)
-	void Send_Go_Away(UDP *udp, unsigned int ip, unsigned short port, unsigned char type, unsigned short session);	// NAME 2: what it sends
+	void Send_Go_Away(UDP *udp, unsigned int ip, unsigned short port, unsigned char type, unsigned short session);	// NAME 3 agree qwen+sonnet: what it sends
 	// A 0-byte read (the peer's port unreachable): every connection to that address goes away.
 	// 0x858980
 	void Process_Zero_Read(sockaddr_in *from);	// NAME 2: what it does
 	// Closes a connection and frees it 30 s later (Pump_Releases). 0x8596F0
-	bool Release(CordCon *con);	// NAME 1: after Pump_Releases
+	bool Release(CordCon *con);	// NAME 3 agree qwen+sonnet: after Pump_Releases
 	// CordCon::Pending_Messages summed over Connections_ (ClientTask::Run waits for 0). 0x8598F0
 	int Pending_Messages();	// NAME 2: what it counts
 	// Waits up to sec / usec for a datagram on any of the sockets (wnet's UDP::Wait on their set). 0x857DE0
@@ -158,7 +158,7 @@ public:
 	ArrayList<CordListenSocketClass> ListenSockets_;	// +0x4C NAME 2: the sockets handshakes arrive on
 
 	int MaxPerSocket_;									// +0x58 NAME 2: the connections one data socket takes (Connect: 8 at first, one less while the socket buffers of MaxPerSocket_ << 14 bytes can't be had)
-	RSAKeyClass KeyPair;								// +0x5C the server's key pair (0x856D80 loads it: 0x85AFB0); 0x95C bytes in all  // NAME 2: what it holds
+	RSAKeyClass ServerKey;								// +0x5C the server's key pair (0x856D80 loads it: 0x85AFB0); 0x95C bytes in all  // NAME 3 agree qwen+sonnet; was KeyPair: what it holds
 };
 
 #endif

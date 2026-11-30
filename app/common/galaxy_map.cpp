@@ -256,7 +256,7 @@ RefCountPtr<GalaxyMapSystemClass> GalaxyMapSystemClass::Create()
 // 0x837F00
 GalaxyMapSystemClass::GalaxyMapSystemClass() :
 	HashID(-1),
-	Unknown38(1.0f),
+	Scale(1.0f),
 	Unknown3C(3)
 {
 }
@@ -266,9 +266,9 @@ void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vecto
 {
 	HashID = hash_id;
 	Name = name;
-	Unknown20 = unknown20;
-	Unknown2C = unknown2c;
-	Unknown38 = unknown38;
+	Color = unknown20;
+	Position = unknown2c;
+	Scale = unknown38;
 	Unknown3C = unknown3c;
 }
 
@@ -280,9 +280,9 @@ void GalaxyMapSystemClass::Read(LinearBuffer *buffer)
 	char *name = buffer->Read_String();
 	Name = name;
 	delete name;
-	buffer->Read(&Unknown20, 12);
-	buffer->Read(&Unknown2C, 12);
-	buffer->Read(&Unknown38, 4);
+	buffer->Read(&Color, 12);
+	buffer->Read(&Position, 12);
+	buffer->Read(&Scale, 4);
 	buffer->Read(&Unknown3C, 4);
 }
 
@@ -292,9 +292,9 @@ void GalaxyMapSystemClass::Write(LinearBuffer *buffer)
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
 	buffer->Write_String(Name.c_str());
-	buffer->Write(&Unknown20, 12);
-	buffer->Write(&Unknown2C, 12);
-	buffer->Write(&Unknown38, 4);
+	buffer->Write(&Color, 12);
+	buffer->Write(&Position, 12);
+	buffer->Write(&Scale, 4);
 	buffer->Write(&Unknown3C, 4);
 }
 
@@ -319,7 +319,7 @@ void GalaxyMapSectorClass::Set(int hash_id, int unknown10, const std::string &na
 	Unknown10 = unknown10;
 	Name = name;
 	Unknown24 = unknown24;
-	Unknown28 = unknown28;
+	NextUpdateTime = unknown28;
 }
 
 // 0x838780
@@ -332,7 +332,7 @@ void GalaxyMapSectorClass::Read(LinearBuffer *buffer)
 	Name = name;
 	delete name;
 	buffer->Read(&Unknown24, 4);
-	buffer->Read(&Unknown28, 12);
+	buffer->Read(&NextUpdateTime, 12);
 }
 
 // 0x8388E0
@@ -343,7 +343,7 @@ void GalaxyMapSectorClass::Write(LinearBuffer *buffer)
 	buffer->Write(&Unknown10, 4);
 	buffer->Write_String(Name.c_str());
 	buffer->Write(&Unknown24, 4);
-	buffer->Write(&Unknown28, 12);
+	buffer->Write(&NextUpdateTime, 12);
 }
 
 // 0x838970

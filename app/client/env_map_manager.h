@@ -3,16 +3,18 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (PROVISIONAL: app\Client\env_map_manager.h beside env_map_manager.cpp, D137)
 **
-**	EnvironmentMapManagerClass: the environment maps (0x24 bytes): SpaceClientClass +0x1338 and CharacterViewClass
+**	EnvMapManagerClass: the environment maps (0x24 bytes): SpaceClientClass +0x1338 and CharacterViewClass
 **	+0x3A4 make one and Load 'envmaps.ini' into it; 0x760770 builds the reflection textures from it.
-**	sclient.cpp, charview.cpp and scriptedmovie.cpp still declare their own views of it (same layout).
+**	charview.cpp, scriptedmovie.cpp, ui_avatr.cpp, ui_class.cpp and ui_login.cpp include this header; sclient.cpp still
+**	declares its own view (same layout). The destructors are implicit: 0x67D360 (Unknown67D360Class) and 0x679820
+**	(EnvMapManagerClass, emitted in charview.cpp) are their out-of-line copies.
 */
 
 #if defined(_MSC_VER)
 #pragma once
 #endif
 
-#ifndef ENV_MAP_MANAGER_H  // NAME 3 [env_map_manager.h]: beside the client's env_map_manager.cpp
+#ifndef ENV_MAP_MANAGER_H  // NAME 2 builder [env_map_manager.h]: beside the client's env_map_manager.cpp
 #define ENV_MAP_MANAGER_H
 
 #include <string>
@@ -36,10 +38,10 @@ public:
 	RefCountPtr<SurfaceClass> Surface;					// +0x10 (the assert's 'BaseGridTextures.back().Surface')
 };
 
-class EnvironmentMapManagerClass	// NAME 3: by convention (D24) from the client's env_map_manager.cpp
+class EnvMapManagerClass	// NAME 3 agree qwen+sonnet; was EnvironmentMapManagerClass: (2 d24) / by convention (D24) from the client's env_map_manager.cpp
 {
 public:
-	EnvironmentMapManagerClass() : Unknown10(2) {}
+	EnvMapManagerClass() : Unknown10(2) {}
 	void Load(const char *env_map_ini_filename);		// 0x760360: 'envmaps.ini'  // NAME 2: what it does
 	void Unknown_760770(int base_asset, bool a);		// 0x760770: the reflection textures from BACK-%i  // NAME 1 [base_asset, a]: sclient.cpp's
 

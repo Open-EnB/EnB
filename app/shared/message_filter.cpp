@@ -22,7 +22,7 @@ MessageFilterClass::~MessageFilterClass()
 }
 
 // 0x4BE0F0
-bit8 MessageFilterClass::Unknown_4BE0F0(FILE *out, char *section)
+bit8 MessageFilterClass::Write(FILE *out, char *section)
 {
 	fprintf(out, "[%s]%s", section, "\r\n");
 	fprintf(out, "Name = %s%s", Name.get(), "\r\n");
@@ -35,7 +35,7 @@ bit8 MessageFilterClass::Unknown_4BE0F0(FILE *out, char *section)
 }
 
 // 0x4BE1E0
-bit8 MessageFilterClass::Unknown_4BE1E0(ConfigFile &config, char *section)
+bit8 MessageFilterClass::Read(ConfigFile &config, char *section)
 {
 	if (!config.getString("Name", Name, section)) {
 		return FALSE;
@@ -60,7 +60,7 @@ bit8 MessageFilterClass::Unknown_4BE1E0(ConfigFile &config, char *section)
 
 
 
-bit8 MessageFilterClass::Unknown_4BE2C0(MessageRecordClass *message)
+bit8 MessageFilterClass::Passes(MessageRecordClass *message)
 {
 	bit8 pass = TRUE;
 
@@ -132,7 +132,7 @@ void MessageFilterClass::Format_Text(Wstring &text)
 }
 
 // 0x4BE7A0
-bit8 MessageFilterClass::Unknown_4BE7A0(Wstring &text)
+bit8 MessageFilterClass::Parse(Wstring &text)
 {
 	Wstring type;
 

@@ -13,7 +13,7 @@
 #include "..\shared\g_assert.h"
 #include "unknown_75b7b0.h"
 
-static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color);	// NAME 1 [obj, color]: neutral (D10)
+static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color);	// NAME 3 agree qwen+sonnet [obj 1 neutral, color 3 agree]; was Unknown_75F750: neutral (D10)
 
 // @0x75ECF0
 ENBSceneClass::ENBSceneClass(void)
@@ -123,7 +123,7 @@ void ENBSceneClass::Unknown_75F690(const Vector3 &sun, const Vector3 &camera)
 {
 	RefMultiListIterator<RenderObjClass> it(&UnknownA8);
 	for (it.First(); !it.Is_Done(); it.Next()) {
-		Unknown_75B8F0(it.Peek_Obj(), sun, camera);
+		Update_Planet_Phase_From_Sun(it.Peek_Obj(), sun, camera);
 	}
 }
 
@@ -132,12 +132,12 @@ void ENBSceneClass::Unknown_75F700(const Vector3 &color)
 {
 	RefMultiListIterator<RenderObjClass> it(&UnknownC0);
 	for (it.First(); !it.Is_Done(); it.Next()) {
-		Unknown_75F750(it.Peek_Obj(), color);
+		Set_Emitter_Color(it.Peek_Obj(), color);
 	}
 }
 
 // @0x75F750
-static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color)
+static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color)
 {
 	if (obj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
 		ParticleEmitterClass *emitter = (ParticleEmitterClass *)obj;
@@ -158,7 +158,7 @@ static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color)
 		int count = obj->Get_Num_Sub_Objects();
 		for (int i = 0; i < count; i++) {
 			RenderObjClass *sub = obj->Get_Sub_Object(i);
-			Unknown_75F750(sub, color);
+			Set_Emitter_Color(sub, color);
 			if (sub) {
 				sub->Release_Ref();
 			}
@@ -170,24 +170,24 @@ static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color)
 // NOT EXACT: field-offset (explain.py; 0.78): the client addresses the projector lists' heads from the manager (+0x60 / +0x64, +0x48 / +0x4C), ours from the list (add 0x5C, +4 / +8), and copies the camera's transform in another order
 void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 {
-	if (ProjectorManager != NULL) {
+	if (ProjectionManager != NULL) {
 		ProjectionSceneClass::Apply_Projectors(camera);
 		if (Land != NULL) {
-			Land->Clear_Unknown1218();
+			Land->Clear_Projectors();
 			Matrix3D tm = camera->Get_Transform();
-			TexProjListIterator dynamic_it(&ProjectorManager->DynamicProjectorList);
+			TexProjListIterator dynamic_it(&ProjectionManager->DynamicProjectorList);
 			for (; !dynamic_it.Is_Done(); dynamic_it.Next()) {
 				TexProjectClass *projector = dynamic_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
-				Land->Add_Unknown1218(ptr);
+				Land->Add_Projector(ptr);
 			}
-			TexProjListIterator static_it(&ProjectorManager->StaticProjectorList);
+			TexProjListIterator static_it(&ProjectionManager->StaticProjectorList);
 			for (; !static_it.Is_Done(); static_it.Next()) {
 				TexProjectClass *projector = static_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
-				Land->Add_Unknown1218(ptr);
+				Land->Add_Projector(ptr);
 			}
 		}
 	}
@@ -199,7 +199,7 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 
 // @0x75FB00
 // NOT EXACT: field-offset (explain.py; 0.84): FP operand order only: the client evaluates the inlined Matrix3::Rotate_Vector rows (Compute_Point) and Matrix3D::Inverse_Transform_Vector in another order than the tree's wwmath forms
-void ENBSceneClass::Unknown_75FB00(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
+void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
 {
 	Vector3 points[16];
 	int count = 0;

@@ -8,7 +8,7 @@
 #include "co_data.h"
 #include "navigation_data.h"
 #include "..\shared\g_assert.h"
-extern "C" bool Unknown_831F90(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius, float range);	// 0x831F90 (distance_calc.h, C linkage): the two spheres within range; the client reads al, the definition returns an int  // NAME 1: neutral (D10)
+#include "..\common\distance_calc.h"
 // @0x7BDFC0
 RadarSystemDataCacheClass::RadarSystemDataCacheClass(ClientObjectClass *player, float extra_range) :
 	Player(player),
@@ -22,9 +22,9 @@ RadarSystemDataCacheClass::RadarSystemDataCacheClass(ClientObjectClass *player, 
 	StarmapData(NULL),
 	NavigationData(NULL),
 	IsTargetable(false),
-	IsTargetableValid(false),
-	IsInRange(false),
-	IsInRangeValid(false)
+	TargetableCached(false),
+	InRange(false),
+	InRangeCached(false)
 {
 	if (Player) {
 		PlayerPosition = Player->Unknown_24();
@@ -47,9 +47,9 @@ void RadarSystemDataCacheClass::Set_Object(ClientObjectClass *object)
 	StarmapData = NULL;
 	NavigationData = NULL;
 	IsTargetable = false;
-	IsTargetableValid = false;
-	IsInRange = false;
-	IsInRangeValid = false;
+	TargetableCached = false;
+	InRange = false;
+	InRangeCached = false;
 }
 
 // @0x7BE0D0
@@ -147,18 +147,18 @@ void RadarSystemDataCacheClass::Remove_Navigation_Data()
 // @0x7BE350
 bool RadarSystemDataCacheClass::Get_Is_Targetable()
 {
-	if (IsTargetableValid) return(IsTargetable);
+	if (TargetableCached) return(IsTargetable);
 
 	FAIL_IF(!ClientObject) return(false);
-	IsTargetable = ClientObject->Unknown_6F5980();
-	IsTargetableValid = true;
+	IsTargetable = ClientObject->Is_Targetable();
+	TargetableCached = true;
 	return(IsTargetable);
 }
 
 // @0x7BE3A0
-bool RadarSystemDataCacheClass::Get_Is_In_Range()
+bool RadarSystemDataCacheClass::Is_In_Range()
 {
-	if (IsInRangeValid) return(IsInRange);
+	if (InRangeCached) return(InRange);
 
 
 
@@ -177,14 +177,14 @@ bool RadarSystemDataCacheClass::Get_Is_In_Range()
 		}
 	}
 	if (range == FLT_MAX) {
-		IsInRange = true;
+		InRange = true;
 	} else {
 		Vector3 pos = ClientObject->Unknown_24();
 		float radius = ClientObject->Get_Radius();
-		IsInRange = Unknown_831F90(PlayerPosition, PlayerRadius, pos, radius, range);
+		InRange = Unknown_831F90(PlayerPosition, PlayerRadius, pos, radius, range);
 	}
-	IsInRangeValid = true;
-	return(IsInRange);
+	InRangeCached = true;
+	return(InRange);
 }
 
 

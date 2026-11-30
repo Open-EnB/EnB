@@ -61,7 +61,7 @@ int RecustomizationCostClass::Unknown_8493F0(AvatarDescriptionClass *oldavatar, 
 	FAIL_IF(!newavatar) return(0);
 	int cost = 0;
 	for (int slot = 0; slot < 14; slot++) {
-		if (Unknown_8494C0(slot, oldavatar, newavatar)) {
+		if (Is_Slot_Changed(slot, oldavatar, newavatar)) {
 			cost += Unknown_849360(slot, oldavatar, newavatar);
 		}
 	}
@@ -84,7 +84,7 @@ static inline bool Metal_Changed(const Vector3 &newcolor, int newmetal, const Ve
 }
 
 // 0x8494C0
-bool RecustomizationCostClass::Unknown_8494C0(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar)
+bool RecustomizationCostClass::Is_Slot_Changed(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar)
 {
 	switch (slot) {
 		case 0:
@@ -146,7 +146,7 @@ bool RecustomizationCostClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8499A0
-int RecustomizationCostClass::Get_Size()
+int RecustomizationCostClass::Get_Encoded_Size()
 {
 	return(sizeof(Costs));
 }
@@ -260,7 +260,7 @@ int ShipRecustomizationCostClass::Unknown_849AC0(ShipCustDescClass *oldship, Shi
 	FAIL_IF(!newship) return(0);
 	int cost = 0;
 	for (int slot = 0; slot < 12; slot++) {
-		if (Unknown_849B90(slot, oldship, newship)) {
+		if (Is_Slot_Changed(slot, oldship, newship)) {
 			cost += Unknown_849A30(slot, oldship, newship);
 		}
 	}
@@ -268,7 +268,7 @@ int ShipRecustomizationCostClass::Unknown_849AC0(ShipCustDescClass *oldship, Shi
 }
 
 // 0x849B90
-bool ShipRecustomizationCostClass::Unknown_849B90(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship)
+bool ShipRecustomizationCostClass::Is_Slot_Changed(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship)
 {
 	switch (slot) {
 		case 0:
@@ -276,21 +276,21 @@ bool ShipRecustomizationCostClass::Unknown_849B90(int slot, ShipCustDescClass *o
 		case 1:
 			return((oldship->Wing_Style != newship->Wing_Style) ? true : false);
 		case 2:
-			return(Unknown_84A150(oldship->Parts[0].Settings[0], newship->Parts[0].Settings[0]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[0].Settings[0], newship->Parts[0].Settings[0]) ? true : false);
 		case 3:
-			return(Unknown_84A150(oldship->Parts[0].Settings[1], newship->Parts[0].Settings[1]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[0].Settings[1], newship->Parts[0].Settings[1]) ? true : false);
 		case 4:
-			return(Unknown_84A150(oldship->Parts[2].Settings[0], newship->Parts[2].Settings[0]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[2].Settings[0], newship->Parts[2].Settings[0]) ? true : false);
 		case 5:
-			return(Unknown_84A150(oldship->Parts[2].Settings[1], newship->Parts[2].Settings[1]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[2].Settings[1], newship->Parts[2].Settings[1]) ? true : false);
 		case 6:
-			return(Unknown_84A150(oldship->Parts[1].Settings[0], newship->Parts[1].Settings[0]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[1].Settings[0], newship->Parts[1].Settings[0]) ? true : false);
 		case 7:
-			return(Unknown_84A150(oldship->Parts[1].Settings[1], newship->Parts[1].Settings[1]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[1].Settings[1], newship->Parts[1].Settings[1]) ? true : false);
 		case 8:
-			return(Unknown_84A150(oldship->Parts[3].Settings[0], newship->Parts[3].Settings[0]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[3].Settings[0], newship->Parts[3].Settings[0]) ? true : false);
 		case 9:
-			return(Unknown_84A150(oldship->Parts[3].Settings[1], newship->Parts[3].Settings[1]) ? true : false);
+			return(Is_Setting_Changed(oldship->Parts[3].Settings[1], newship->Parts[3].Settings[1]) ? true : false);
 		case 10:
 			if (strncmp(oldship->Ship_Name, newship->Ship_Name, 0x19) != 0 || oldship->Ship_Name_Color != newship->Ship_Name_Color) return(true);
 			break;
@@ -301,7 +301,7 @@ bool ShipRecustomizationCostClass::Unknown_849B90(int slot, ShipCustDescClass *o
 }
 
 // 0x84A150
-bool ShipRecustomizationCostClass::Unknown_84A150(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings)
+bool ShipRecustomizationCostClass::Is_Setting_Changed(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings)
 {
 	if (oldsettings.Metal == newsettings.Metal && oldsettings.Metal != METAL_NONE) return(false);
 	if (oldsettings.Color != newsettings.Color || oldsettings.Is_Matte != newsettings.Is_Matte || oldsettings.Metal != newsettings.Metal) return(true);
@@ -327,7 +327,7 @@ bool ShipRecustomizationCostClass::Read(LinearBuffer *buffer)
 }
 
 // 0x84A250
-int ShipRecustomizationCostClass::Get_Size()
+int ShipRecustomizationCostClass::Get_Encoded_Size()
 {
 	return(sizeof(Costs));
 }

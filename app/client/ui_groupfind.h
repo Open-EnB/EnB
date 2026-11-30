@@ -40,33 +40,33 @@ struct UIGroupFindRowStruct	// NAME 1: neutral (D10)
 // ui_groupfind.cpp's window (0x154 bytes; constructor 0x598DF0 over ui_chat_panel_base.cpp's 0x56D280, destructor
 // 0x599080, tables 0xAF1D80 / 0xAF1D74 / 0xAF1D68): the players looking for a group ('tsi25a'), sorted by name, by race
 // and profession or by level. ui_groupopt.cpp's window holds it at +0xA8; FIND_MEMBER 83 fills it (0x59A400).
-class UIGroupFindClass : public ChatPanelUIBase	// NAME 3: class-from-file (D24) for ui_groupfind.cpp (its tooltips' 'UI_GROUPFIND')
+class UIGroupFindClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_groupfind.cpp (its tooltips' 'UI_GROUPFIND')
 {
 public:
-	UIGroupFindClass(SpaceClientClass *client);					// 0x598DF0 (ui_groupopt.cpp's 0x59AD10)  // NAME 1 [client]: ChatPanelUIBase's
+	UIGroupFindClass(SpaceClientClass *client);					// 0x598DF0 (ui_groupopt.cpp's 0x59AD10)  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's
 	virtual ~UIGroupFindClass();						// 0x599080 (deleting 0x599050)
 	virtual void Unknown_54();							// +0x54 0x599260 ('tsi25a', 'fa_tsi25a.ini': the buttons, the rows, the slider)
-	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x599880 (deactivated: both lists emptied)
+	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x599880 (deactivated: both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5999F0 (every frame: the rows lit, the slider)
-	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
-	void Unknown_599B10(int count);						// 0x599B10 (the slider over count rows, 8 shown)  // NAME 1 [count]: neutral
+	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	void Set_Slider_Range(int count);						// 0x599B10 (the slider over count rows, 8 shown)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_599B10: neutral
 	void Unknown_599B80();								// 0x599B80 (Top from the slider's value; the rows refreshed when it moved)
-	void Unknown_599BC0();								// 0x599BC0 (the rows from Top)
-	void Unknown_599D00();								// 0x599D00: PlayersInfo's players deleted, the vector emptied
+	void Refresh_Rows();								// 0x599BC0 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_599BC0
+	void Clear_Players_Info();								// 0x599D00: PlayersInfo's players deleted, the vector emptied	// NAME 3 agree qwen+sonnet; was Unknown_599D00
 	void Unknown_599E60();								// 0x599E60: +0x148's players deleted, the list emptied
-	void Unknown_599F30(int sort);						// 0x599F30: PlayersInfo rebuilt from +0x148 without the player, sorted (0 name, 1 race / profession, 2 level)  // NAME 1 [sort]: neutral
+	void Sort_Players(int sort);						// 0x599F30: PlayersInfo rebuilt from +0x148 without the player, sorted (0 name, 1 race / profession, 2 level)  // NAME 3 agree qwen+sonnet [sort 1 neutral]; was Unknown_599F30: neutral
 	void Unknown_59A1D0();								// 0x59A1D0: the rows under the pointer lit
-	void Unknown_59A290(int row);						// 0x59A290: a row clicked: its player targeted (FAIL_IFs 'index >= (int)PlayersInfo.size()', 'index < 0', '!targeting', '!co': index is Top + row)  // NAME 1 [row]: neutral
+	void Unknown_59A290(int row);						// 0x59A290: a row clicked: its player targeted (FAIL_IFs 'index >= (int)PlayersInfo.size()', 'index < 0', '!targeting', '!co': index is Top + row)  // NAME 3 agree qwen+sonnet [row]: neutral
 	int Unknown_59A3D0(int a, int b);					// 0x59A3D0: -1, 0 or 1 as a is below, equal to or above b (this unused: ret 8; no caller: 0x599F30 compares the levels itself)  // NAME 1 [a, b]: neutral
-	void Unknown_59A400(FindMemberPacketClass *packet);	// 0x59A400 (cpacket.cpp: FIND_MEMBER 83; FAIL_IFs 'race >= NUMBER_PLAYER_RACES', 'prof >= MAX_PLAYER_PROFESSIONS')  // NAME 1 [packet]: the handler's
+	void Unknown_59A400(FindMemberPacketClass *packet);	// 0x59A400 (cpacket.cpp: FIND_MEMBER 83; FAIL_IFs 'race >= NUMBER_PLAYER_RACES', 'prof >= MAX_PLAYER_PROFESSIONS')  // NAME 3 agree qwen+sonnet [packet]: the handler's
 
-	GadgetSlider *Slider;								// +0xA0 (the destructor's 0x66E460; 8 rows)  // NAME 1: neutral
-	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 1: neutral
-	GadgetClass *Unknown0A8[4];							// +0xA8 the buttons 'exit', 'name', 'rc', 'level' (ids 1-4)
-	GadgetClass *Unknown0B8[8];							// +0xB8 the rows 'name%02d' (ids 6-13; slot +0x30: the pointer over one)
-	UIGroupFindRowStruct Unknown0D8[8];					// +0xD8 the rows' texts
-	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 3: the assert's
+	GadgetSlider *Slider;								// +0xA0 (the destructor's 0x66E460; 8 rows)  // NAME 3 agree qwen+sonnet: neutral
+	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: neutral
+	GadgetClass *Buttons[4];							// +0xA8 the buttons 'exit', 'name', 'rc', 'level' (ids 1-4)	// NAME 3 agree qwen+sonnet; was Unknown0A8
+	GadgetClass *RowButtons[8];							// +0xB8 the rows 'name%02d' (ids 6-13; slot +0x30: the pointer over one)	// NAME 3 agree qwen+sonnet; was Unknown0B8
+	UIGroupFindRowStruct RowTexts[8];					// +0xD8 the rows' texts	// NAME 3 agree qwen+sonnet; was Unknown0D8
+	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 2 builder: the assert's
 	std::list<UIGroupFindPlayerInfoClass *> Unknown148;	// +0x148 (FIND_MEMBER 83's players)
 };
 

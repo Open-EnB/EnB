@@ -26,9 +26,10 @@
 
 // InterfaceClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+#include "..\shared\ro_funcs.h"	// Unknown_497240
+#include "unknown_msgbox.h"	// its own: Unknown_589CA0
 
 
-void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (ro_funcs.cpp: MeshGeometryClass::ALLOW_NPATCHES on every mesh's model, through the sub-objects)  // NAME 1 [Unknown_497240, robj, on]: neutral (D10)
 
 // 0x587570
 ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
@@ -84,10 +85,10 @@ ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &laye
 ViewUnknown34Class::~ViewUnknown34Class()
 {
 	Flush_Queue();
-	Unknown_5C();
+	Deactivate();
 	Unknown_588340();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -113,7 +114,7 @@ void ViewUnknown34Class::Unknown_587D50()
 	if (ini.Is_Loaded()) {
 		StringClass str;
 		if (ini.Find_Section(Type)) {
-			const char *font = Unknown_589740(ini);
+			const char *font = Get_Font_Name(ini);
 			int i;
 			for (i = 0; i < MaxLines; i++) {
 				sprintf(name, "Header%d", i);
@@ -149,7 +150,7 @@ void ViewUnknown34Class::Unknown_587D50()
 					Keys[OptionCount].Flags = 0x400;
 				}
 				OptionGadgets[OptionCount] = new DynamicWindowGadgetClass(Options[OptionCount], 0x55, 3, true);
-				OptionGadgets[OptionCount]->Unknown_65FFA0(-1002);
+				OptionGadgets[OptionCount]->Set_Sort_Order(-1002);
 				OptionGadgets[OptionCount]->Set_First_Sort_Group(true);
 				Unknown64.Unknown_6870E0(OptionGadgets[OptionCount], OptionCount + 1, View, 1, 1);
 				OptionCount++;
@@ -177,7 +178,7 @@ void ViewUnknown34Class::Unknown_588340()
 			OptionTexts[i] = NULL;
 		}
 		if (OptionGadgets[i]) {
-			Unknown64.Unknown_687150(OptionGadgets[i]);
+			Unknown64.Remove_Gadget(OptionGadgets[i]);
 			GadgetClass::Destroy(OptionGadgets[i]);
 			OptionGadgets[i] = NULL;
 		}
@@ -225,10 +226,10 @@ void ViewUnknown34Class::Activate()
 }
 
 // 0x588640
-void ViewUnknown34Class::Unknown_5C()
+void ViewUnknown34Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		if (HTML) {
 			Unknown_7CA2D0()->Unknown_7CB240(7);
 		}
@@ -253,7 +254,7 @@ void ViewUnknown34Class::Unknown_5C()
 }
 
 // 0x588870
-void ViewUnknown34Class::Unknown_588870()
+void ViewUnknown34Class::Update_Browser()
 {
 	if (Active && HTML) {
 		if (BrowserDelay) {
@@ -278,7 +279,7 @@ bool ViewUnknown34Class::Process_Input(int key)
 {
 	if (key) {
 		if (HideOnKey) {
-			Unknown_5C();
+			Deactivate();
 		} else {
 			Button = key;
 		}
@@ -303,17 +304,17 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 	}
 	if (flush) {
 		Flush_Queue();
-		Unknown_5C();
+		Deactivate();
 	}
 	if (Active) {
-		Unknown_589140(type, follow_mouse, text, width, hide_on_key);
+		Queue_Message(type, follow_mouse, text, width, hide_on_key);
 		return;
 	}
 	Unknown_588340();
 	strcpy(Type, type);
 	Unknown_587D50();
 	if (text && width) {
-		Unknown_588DC0(text, width);
+		Set_Message_Text(text, width);
 	}
 	// (three dead reads of the queue's front: they spend the inline budget the client's source spent, so the appends' _Eos
 	// and the flush's ~message / _Freefront stay out of line as in the client; they emit no code)
@@ -335,7 +336,7 @@ RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj)	// 
 }
 
 // 0x588DC0
-void ViewUnknown34Class::Unknown_588DC0(const char *text, int width)
+void ViewUnknown34Class::Set_Message_Text(const char *text, int width)
 {
 	RefCountPtr<FontSys> first = Unknown_589CA0(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());
 	RefCountPtr<Font32Bit> *font = &first->Font;	// (FontSys::Font held as a RefCountPtr: the client loads the font before the text through a local)
@@ -349,7 +350,7 @@ void ViewUnknown34Class::Unknown_588DC0(const char *text, int width)
 			line->Change_Text(split.Get(i), 0);
 			Headers[i]->Invalidate();
 		} else {
-			FontSys *line = new FontSys(Unknown_589740(ini), 0, split.Get(i));
+			FontSys *line = new FontSys(Get_Font_Name(ini), 0, split.Get(i));
 			Headers[i] = new Unknown51C800Class(line, 6);
 			Info->Add_Object(Headers[i], i);
 			line->Release_Ref();
@@ -376,7 +377,7 @@ int ViewUnknown34Class::Unknown_5890B0(const char *button)
 }
 
 // 0x589140
-void ViewUnknown34Class::Unknown_589140(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key)
+void ViewUnknown34Class::Queue_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key)
 {
 	ViewUnknown34MessageStruct *message = new ViewUnknown34MessageStruct;
 	message->Type = nstrdup(type);
@@ -390,7 +391,7 @@ void ViewUnknown34Class::Unknown_589140(const char *type, bool follow_mouse, con
 }
 
 // 0x5893F0
-ViewUnknown34MessageStruct *ViewUnknown34Class::Unknown_5893F0()
+ViewUnknown34MessageStruct *ViewUnknown34Class::Pop_Message()
 {
 	ViewUnknown34MessageStruct *message = NULL;
 	if (!Queue.empty()) {
@@ -413,12 +414,12 @@ void ViewUnknown34Class::Flush_Queue()
 void ViewUnknown34Class::Unknown_5896C0(const char *type)
 {
 	if (type && strcmp(Type, type) == 0) {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 
 // 0x589740
-const char *ViewUnknown34Class::Unknown_589740(INIClass &ini)
+const char *ViewUnknown34Class::Get_Font_Name(INIClass &ini)
 {
 	const char *font = "DIALOG_INFO";
 	StringClass str;

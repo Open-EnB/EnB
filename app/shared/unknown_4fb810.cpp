@@ -12,13 +12,13 @@ bool String_Get_Token(const char *first, const char *last, std::string *token, c
 	if (first == last) {
 		return false;
 	}
-	first = String_Skip_Whitespace(first, last);
+	first = Skip_White_Space(first, last);
 	if (*first == '"') {
-		if (!String_Get_Quoted(first, last, token, &first)) {
+		if (!Get_Quoted_String(first, last, token, &first)) {
 			return false;
 		}
 	} else {
-		const char *end = String_Find_Whitespace(first, last);
+		const char *end = Find_White_Space(first, last);
 		if (first == end) {
 			return false;
 		}
@@ -28,13 +28,13 @@ bool String_Get_Token(const char *first, const char *last, std::string *token, c
 		first = end;
 	}
 	if (next != NULL) {
-		*next = String_Skip_Whitespace(first, last);
+		*next = Skip_White_Space(first, last);
 	}
 	return true;
 }
 
 // 0x4FBA70: how many tokens String_Get_Token finds in [first, last)
-int String_Count_Tokens(const char *first, const char *last)
+int Count_Tokens(const char *first, const char *last)
 {
 	int count = 0;
 	const char *cursor = first;
@@ -46,7 +46,7 @@ int String_Count_Tokens(const char *first, const char *last)
 
 // 0x4FBAE0: the next "quoted string" of [first, last), without its quotes; next receives the character after the
 // closing '"'. False when there is no pair of quotes
-bool String_Get_Quoted(const char *first, const char *last, std::string *token, const char **next)
+bool Get_Quoted_String(const char *first, const char *last, std::string *token, const char **next)
 {
 	const char *open = std::find(first, last, '"');
 	if (open == last) {
@@ -103,7 +103,7 @@ void String_Tokenize(const char *text, const char *delimiters, unsigned int coun
 }
 
 // 0x4FC270: the first character of [first, last) that is not white space
-const char *String_Skip_Whitespace(const char *first, const char *last)
+const char *Skip_White_Space(const char *first, const char *last)
 {
 	while (first != last && isspace(*first)) {
 		first++;
@@ -112,7 +112,7 @@ const char *String_Skip_Whitespace(const char *first, const char *last)
 }
 
 // 0x4FC2B0: the first character of [first, last) that is white space
-const char *String_Find_Whitespace(const char *first, const char *last)
+const char *Find_White_Space(const char *first, const char *last)
 {
 	while (first != last && !isspace(*first)) {
 		first++;
@@ -122,7 +122,7 @@ const char *String_Find_Whitespace(const char *first, const char *last)
 
 // 0x4FC2F0: string cut at every separator into list (cleared first); two separators in a row give an empty
 // string, an empty string gives an empty list
-void String_Split(std::vector<std::string> &list, const std::string &string, const std::string &separator)
+void Split_String(std::vector<std::string> &list, const std::string &string, const std::string &separator)
 {
 	list.clear();
 	if (string.size() == 0) {
@@ -148,7 +148,7 @@ void String_Split(std::vector<std::string> &list, const std::string &string, con
 **	Reconstruction notes
 **
 **	client.exe 0x4FB810-0x4FCBC0: the object after unknown_4fac20.cpp's (closed by its guarded <string> static
-**	initialiser 0x4FB7E0) and before symbol_substitution.cpp (0x4FCBD0). Its own functions end with String_Split
+**	initialiser 0x4FB7E0) and before symbol_substitution.cpp (0x4FCBD0). Its own functions end with Split_String
 **	(0x4FC2F0-0x4FC4BA); behind them sit the template copies it emits, string::replace(iterator, iterator, const char *,
 **	const char *) 0x4FC540, vector<string>::erase(iterator, iterator) 0x4FC7C0 and string::replace(size_type, size_type,
 **	size_type, char) 0x4FC990, then its guarded <string> initialiser 0x4FCBA0. No __FILE__ and no string names the
@@ -157,15 +157,15 @@ void String_Split(std::vector<std::string> &list, const std::string &string, con
 **	Eight free functions, every one byte-exact.
 **
 **	What the bytes say about the source: the functions are defined in this order, the small ones after their
-**	callers, and still inline into them (String_Get_Token holds both skips and String_Get_Quoted; neither skip has a
-**	caller of its own). String_Get_Quoted is std::find twice and assign(open + 1, end), which is replace(begin(),
-**	end(), open + 1, end): wholly inline in String_Get_Quoted, one layer out of line (0x4FC990) in String_Get_Token's
+**	callers, and still inline into them (String_Get_Token holds both skips and Get_Quoted_String; neither skip has a
+**	caller of its own). Get_Quoted_String is std::find twice and assign(open + 1, end), which is replace(begin(),
+**	end(), open + 1, end): wholly inline in Get_Quoted_String, one layer out of line (0x4FC990) in String_Get_Token's
 **	word branch and two layers (0x4FC540) in its quoted branch. The position after the opening quote is written
 **	"open + 1" both times and never kept in a variable: with ++first (or any local holding it) the compiler keeps it
 **	in ebx, where the client holds the 0xFF of the inlined _Freeze code, and the client's copy of it for replace() is
-**	a load from and a store to the same stack slot (17 forms tried before this one). String_Count_Tokens walks with a local cursor (the client
+**	a load from and a store to the same stack slot (17 forms tried before this one). Count_Tokens walks with a local cursor (the client
 **	stores first into it before the first call). The counted String_Tokenize is one loop "token && count > 2", then
-**	the rest of the text through strtok(NULL, ""). String_Split pushes std::string("") for an empty piece and
+**	the rest of the text through strtok(NULL, ""). Split_String pushes std::string("") for an empty piece and
 **	substr() for the others, and stops when the position reaches the string's size (so a trailing separator adds no
 **	empty piece).
 */

@@ -14,15 +14,15 @@ class GadgetSlider;	// gd_slider.cpp's slider (+0xAC)
 class BioInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	BioInterface(SpaceClientClass *client);						// 0x5603E0 (0xB0 bytes; slot 0x560630)  // NAME 1 [client]: what the base's 0x5BB320 takes
+	BioInterface(SpaceClientClass *client);						// 0x5603E0 (0xB0 bytes; slot 0x560630)  // NAME 3 agree qwen+sonnet [client]: what the base's 0x5BB320 takes
 	virtual ~BioInterface();								// 0x560660
 	virtual void Unknown_54();							// 0x560740 (InterfaceClass's: slot +0x10)
-	virtual void Activate();							// 0x560760 (the font for the mesh, when not active)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5607A0 (the font taken off, when active)
+	virtual void Activate();							// 0x560760 (the font for the mesh, when not active)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x5607A0 (the font taken off, when active)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x5607E0 (the base's)
-	virtual bool Process_Input(int key);					// 0x560800 (keys 1 and 2)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x560800 (keys 1 and 2)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 
-	GadgetSlider *UnknownAC;							// +0xAC (the destructor takes its model off)
+	GadgetSlider *Slider;							// +0xAC (the destructor takes its model off)	// NAME 3 agree qwen+sonnet; was UnknownAC
 };
 
 #endif // UI_BIO_H

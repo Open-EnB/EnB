@@ -8,19 +8,19 @@ class UIMeshClass;
 class SceneClass;
 
 // The animation 'name.name-1' of a mesh of its own (0x0C bytes; ui_pterm.cpp's 0x5DE230 makes one with 'icl01a')
-class Unknown5DE6E0Class  // NAME 1: neutral (D10)
+class MeshAnimationClass  // NAME 3 agree qwen+sonnet; was Unknown5DE6E0Class: neutral (D10)
 {
 public:
-	Unknown5DE6E0Class(const char *name, SceneClass *scene);	// 0x5DE6E0  // NAME 1 [name, scene]: what 0x5DE230 passes
-	~Unknown5DE6E0Class();								// 0x5DE7B0
-	void Unknown_5DE7F0();								// 0x5DE7F0: into the scene, the animation started on channel 0
-	void Unknown_5DE830();								// 0x5DE830: stopped, out of the scene
-	void Unknown_5DE860();								// 0x5DE860: one frame of the mesh's processes
+	MeshAnimationClass(const char *name, SceneClass *scene);	// 0x5DE6E0  // NAME 1 [name, scene]: what 0x5DE230 passes
+	~MeshAnimationClass();								// 0x5DE7B0
+	void Start();								// 0x5DE7F0: into the scene, the animation started on channel 0	// NAME 3 agree qwen+sonnet; was Unknown_5DE7F0
+	void Stop();								// 0x5DE830: stopped, out of the scene	// NAME 3 agree qwen+sonnet; was Unknown_5DE830
+	void Update();								// 0x5DE860: one frame of the mesh's processes	// NAME 3 agree qwen+sonnet; was Unknown_5DE860
 	bool Unknown_5DE880();								// 0x5DE880: the mesh's channel 0 idle (the animation done)
 
-	UIMeshClass *Mesh;									// +0x00  // NAME 1: what it holds
-	SceneClass *Scene;									// +0x04  // NAME 1: what it holds
-	char *AnimName;										// +0x08 ('%s.%s-1')  // NAME 1: what it holds
+	UIMeshClass *Mesh;									// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	SceneClass *Scene;									// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	char *AnimName;										// +0x08 ('%s.%s-1')  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif // UNKNOWN_5DE6E0_H

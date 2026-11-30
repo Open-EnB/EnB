@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKSPENDREFERRALPOINT_H  // NAME 3 [pkspendreferralpoint.h]: by convention from its class SpendReferralPointPacketClass (thunk order) and its place in retail's object order (between pksoundcommand and pkspline)
+#ifndef PKSPENDREFERRALPOINT_H  // NAME 2 d24 [pkspendreferralpoint.h]: by convention from its class SpendReferralPointPacketClass (thunk order) and its place in retail's object order (between pksoundcommand and pkspline)
 #define PKSPENDREFERRALPOINT_H
 
 #include "pk.h"

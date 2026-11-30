@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (name PROVISIONAL, D137, from kv_encoder_base.cpp): see kv_encoder.cpp's notes.
 */
-#ifndef __KV_ENCODER_H	// NAME 3 [kv_encoder.h]: PROVISIONAL
+#ifndef __KV_ENCODER_H	// NAME 2 builder [kv_encoder.h]: PROVISIONAL
 #define __KV_ENCODER_H
 
 #include "auxdata\delta.h"
@@ -29,8 +29,8 @@ public:
 	virtual void Add_Vector3_Frame(int mask, const char *name, Vector3 *value) = 0;	// +0x18  // NAME 2: what it does
 
 	// the typed adds of kv_encoder.cpp that hold no slot (no caller found): one float pair per element
-	void Add_Vector3_Elements(int mask, const char *name, Vector3 *value);			// 0x4B1CC0  // NAME 2: what it does
-	void Add_Matrix3D_Elements(int mask, const char *name, Matrix3D *value);		// 0x4B1D40  // NAME 2: what it does
+	void Add_Vector3_Elements(int mask, const char *name, Vector3 *value);			// 0x4B1CC0  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Matrix3D_Elements(int mask, const char *name, Matrix3D *value);		// 0x4B1D40  // NAME 3 agree qwen+sonnet: what it does
 	void Add_Accel_Elements(int mask, const char *name, AccelClass *value);			// 0x4B1DC0  // NAME 2: what it does
 	void Add_Vector3_Elements_Frame(int mask, const char *name, Vector3 *value);	// 0x4B1E60  // NAME 2: what it does
 	void Add_Matrix3D_Elements_Frame(int mask, const char *name, Matrix3D *value);	// 0x4B2210  // NAME 2: what it does
@@ -49,8 +49,8 @@ public:
 	virtual void Add_Vector3(int mask, const char *name, Vector3 *value);				// +0x10 0x4B18C0
 	virtual void Add_Matrix3D_Frame(int mask, const char *name, Matrix3D *value);		// +0x14 0x4B1AE0
 	virtual void Add_Vector3_Frame(int mask, const char *name, Vector3 *value);		// +0x18 0x4B1950
-	void Add_Exclude(const char *prefix);														// 0x4B5C60  // NAME 2: what it does
-	void Clear_Excludes();																			// 0x4B5D70  // NAME 2: what it does
+	void Add_Filter_Prefix(const char *prefix);														// 0x4B5C60  // NAME 3 agree qwen+sonnet; was Add_Exclude: what it does
+	void Clear_Filter_Prefixes();																			// 0x4B5D70  // NAME 3 agree qwen+sonnet; was Clear_Excludes: what it does
 
 	std::vector<std::string> Excludes;				// +0x0C (its allocator's byte, then +0x10-0x18)  // NAME 2: what it holds
 };

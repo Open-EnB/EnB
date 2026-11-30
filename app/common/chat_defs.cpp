@@ -4,14 +4,14 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
 
-struct ChatEventString {	// NAME 2: the client's FAIL_IF text 'str.Event != event' (its members); the type's name is assumed
+struct ChatEventString {	// NAME 3 agree qwen+sonnet: the client's FAIL_IF text 'str.Event != event' (its members); the type's name is assumed
 	ChatEventString(ChatEventType event, const char *name) : Event(event), Name(name) {}
 	ChatEventType Event;
 	const char *Name;
 };
 #define CHAT_EVENT_STRING(e)	ChatEventString(e, #e)
 
-static ChatEventString _ChatEventStrings[] = {	// 0xBF3090, built by the dynamic initialiser 0x830460  // NAME 1: what it holds
+static ChatEventString _ChatEventStrings[] = {	// 0xBF3090, built by the dynamic initialiser 0x830460  // NAME 3 agree qwen+sonnet: what it holds
 	CHAT_EVENT_STRING(CHAT_EVENT_INVALID),
 	CHAT_EVENT_STRING(CHAT_EVENT_LOGIN),
 	CHAT_EVENT_STRING(CHAT_EVENT_LOGOUT),
@@ -77,11 +77,11 @@ static ChatEventString _ChatEventStrings[] = {	// 0xBF3090, built by the dynamic
 char *Value_To_String(char *buf, int size, ChatEventType event)
 {
 	const size_t n = sizeof(_ChatEventStrings) / sizeof(_ChatEventStrings[0]);
-	FAIL_IF((size_t)event >= n) { Bounded_Strcpy(buf, size, "CHAT_EVENT_ERROR1"); return(buf); }
+	FAIL_IF((size_t)event >= n) { Safe_Strncpy(buf, size, "CHAT_EVENT_ERROR1"); return(buf); }
 	const ChatEventString &str = _ChatEventStrings[event];
 
-	FAIL_IF(str.Event != event) { Bounded_Strcpy(buf, size, "CHAT_EVENT_ERROR2"); return(buf); }
-	Bounded_Strcpy(buf, size, str.Name);
+	FAIL_IF(str.Event != event) { Safe_Strncpy(buf, size, "CHAT_EVENT_ERROR2"); return(buf); }
+	Safe_Strncpy(buf, size, str.Name);
 	return(buf);
 }
 
@@ -99,13 +99,13 @@ bool String_To_Value(const char *buf, ChatEventType *event)
 	return(false);
 }
 
-struct ChatErrorString {	// NAME 2: the client's FAIL_IF text 'str.Error != error' (its members); the type's name is assumed
+struct ChatErrorString {	// NAME 3 agree qwen+sonnet: the client's FAIL_IF text 'str.Error != error' (its members); the type's name is assumed
 	ChatErrorString(ChatErrorType error, const char *name) : Error(error), Name(name) {}
 	ChatErrorType Error;
 	const char *Name;
 };
 
-static ChatErrorString _ChatErrorStrings[] = {	// 0xBF3188, built by the dynamic initialiser 0x8308C0  // NAME 1: what it holds
+static ChatErrorString _ChatErrorStrings[] = {	// 0xBF3188, built by the dynamic initialiser 0x8308C0  // NAME 3 agree qwen+sonnet: what it holds
 	ChatErrorString((ChatErrorType)0, "ok"),
 	ChatErrorString((ChatErrorType)1, "unknown_error"),
 	ChatErrorString((ChatErrorType)2, "invalid channel"),
@@ -141,11 +141,11 @@ static ChatErrorString _ChatErrorStrings[] = {	// 0xBF3188, built by the dynamic
 char *Value_To_String(char *buf, int size, ChatErrorType error)
 {
 	const size_t n = sizeof(_ChatErrorStrings) / sizeof(_ChatErrorStrings[0]);
-	FAIL_IF((size_t)error >= n) { Bounded_Strcpy(buf, size, "bad chat error"); return(buf); }
+	FAIL_IF((size_t)error >= n) { Safe_Strncpy(buf, size, "bad chat error"); return(buf); }
 	const ChatErrorString &str = _ChatErrorStrings[error];
 
-	FAIL_IF(str.Error != error) { Bounded_Strcpy(buf, size, "bad error table"); return(buf); }
-	Bounded_Strcpy(buf, size, str.Name);
+	FAIL_IF(str.Error != error) { Safe_Strncpy(buf, size, "bad error table"); return(buf); }
+	Safe_Strncpy(buf, size, str.Name);
 	return(buf);
 }
 

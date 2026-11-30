@@ -7,6 +7,7 @@
 #include <string.h>
 #include "clienttest.h"
 
+// Stays a mirror: WWAudio.h's _theInstance is private, and the hook needs the friend declared below.
 class WWAudioClass
 {
 public:

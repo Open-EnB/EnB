@@ -2,13 +2,13 @@
 #include "expr_math_lexer.h"
 
 
-const char *ExprLexerToken::Invalid_Text = "";
+const char *ExprLexerToken::EmptyString = "";
 
 
 // @0x4C7620
 ExprLexerToken::ExprLexerToken() :
 	Type(-1),
-	Text(Invalid_Text)
+	Text(EmptyString)
 {
 }
 
@@ -32,7 +32,7 @@ ExprLexerToken::ExprLexerToken(int type, const std::string &text) :
 // @0x4C79E0
 bool ExprLexerToken::Is_Valid() const
 {
-	return Type != -1 && Text != Invalid_Text;
+	return Type != -1 && Text != EmptyString;
 }
 
 

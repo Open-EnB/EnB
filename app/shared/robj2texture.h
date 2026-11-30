@@ -19,10 +19,10 @@ public:
 
 	TextureClass *Render_TextureMap(RenderObjClass *robj, const SphereClass *sphere = NULL);	// 0x497700 (the client's profile name)
 
-	bool Orthographic;			// +0x04: true from the constructor; the camera's projection  // NAME 2: what Render_TextureMap uses it for
-	WW3DFormat Format;			// +0x08: WW3D_FORMAT_A8R8G8B8 from the constructor; the texture's format  // NAME 2: what Render_TextureMap uses it for
-	Vector2i XBorder;			// +0x0C  // NAME 2: the viewport's left (X) and right (Y) margin in pixels
-	Vector2i YBorder;			// +0x14  // NAME 2: the viewport's top (X) and bottom (Y) margin in pixels
+	bool IsOrtho;			// +0x04: true from the constructor; the camera's projection  // NAME 3 agree qwen+sonnet; was Orthographic: what Render_TextureMap uses it for
+	WW3DFormat Format;			// +0x08: WW3D_FORMAT_A8R8G8B8 from the constructor; the texture's format  // NAME 3 agree qwen+sonnet: what Render_TextureMap uses it for
+	Vector2i XBorder;			// +0x0C  // NAME 3 agree qwen+sonnet: the viewport's left (X) and right (Y) margin in pixels
+	Vector2i YBorder;			// +0x14  // NAME 3 agree qwen+sonnet: the viewport's top (X) and bottom (Y) margin in pixels
 	Vector2i Size;				// +0x1C: the texture's size in pixels  // NAME 2: what Render_TextureMap uses it for
 	CameraClass *Camera;		// +0x24
 	LightClass *Light;			// +0x28

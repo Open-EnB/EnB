@@ -6,11 +6,11 @@
 
 ResizeGadget::ResizeGadget(const RefCountPtr<RenderObjClass> &robj) :
 	UIMeshGadgetClass(robj.Peek(), 0x77),
-	Unknown60(0.0f, 0.0f),
+	Origin(0.0f, 0.0f),
 	Unknown68(0.0f, 0.0f),
 	Unknown70(0.0f, 0.0f),
 	Unknown78(0.0f, 0.0f),
-	Unknown80(0.0f, 0.0f),
+	GrabOffset(0.0f, 0.0f),
 	Unknown88(false)
 {
 }
@@ -78,8 +78,8 @@ bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 	}
 	if (mask & 1) {
 		Vector3 robjpos = RObj->Get_Position();
-		Unknown80.Set(robjpos.X, robjpos.Y);
-		Unknown80 -= pos;
+		GrabOffset.Set(robjpos.X, robjpos.Y);
+		GrabOffset -= pos;
 		Unknown88 = true;
 		Unknown_68();
 	} else if ((mask & 4) && Unknown_BE5F24 == this) {
@@ -88,8 +88,8 @@ bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 	} else if (!(mask & 2) || Unknown_BE5F24 != this) {
 		return(false);
 	}
-	float ox = Unknown60.X;
-	Vector2 delta(pos.X - ox, Unknown60.Y - pos.Y);
+	float ox = Origin.X;
+	Vector2 delta(pos.X - ox, Origin.Y - pos.Y);
 	Unknown68.X = WWMath::Clamp(delta.X, Unknown70.X, Unknown78.X);
 	Unknown68.Y = WWMath::Clamp(delta.Y, Unknown70.Y, Unknown78.Y);
 	return(true);
@@ -105,7 +105,7 @@ void ResizeGadget::Unknown_66BDA0()
 {
 	if (RObj) {
 		Vector3 robjpos = RObj->Get_Position();
-		Unknown60 = Vector2(robjpos.X, robjpos.Y);
+		Origin = Vector2(robjpos.X, robjpos.Y);
 	}
 }
 

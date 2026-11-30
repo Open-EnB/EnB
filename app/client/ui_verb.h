@@ -4,7 +4,7 @@
 #pragma once
 #endif
 
-#ifndef UI_VERB_H  // NAME 3: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C)
+#ifndef UI_VERB_H  // NAME 2 d24: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C)
 #define UI_VERB_H
 
 #include <set>
@@ -25,43 +25,43 @@ class UIVerbButtonClass : public ButtonGadgetClass	// NAME 1: neutral (D10)
 public:
 	UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer);	// 0x659980  // NAME 1 [verb, robj, layer]: what it does with them
 	virtual ~UIVerbButtonClass();						// +0x00 0x659AA0 (deleting 0x659A70)
-	void Set_Verb(VerbEnum verb);						// 0x659AC0  // NAME 2: what it does
-	VerbEnum Get_Verb();								// 0x659B30 (no callers)  // NAME 2: what it does
+	void Set_Verb(VerbEnum verb);						// 0x659AC0  // NAME 3 agree qwen+sonnet: what it does
+	VerbEnum Get_Verb();								// 0x659B30 (no callers)  // NAME 3 agree qwen+sonnet: what it does
 	void Start_Flash();									// 0x659B50 (Loot only, once)  // NAME 2: what it does
 	void Stop_Flash();									// 0x659B90 (no callers)  // NAME 2: what it does
 
 	VerbEnum Verb;										// +0x64  // NAME 5: the client's assert 'Verb_Type(verb)'
-	bool Flashed;										// +0x68 (0x659B50)  // NAME 2: what it holds
+	bool HasFlashed;										// +0x68 (0x659B50)  // NAME 3 agree qwen+sonnet; was Flashed: what it holds
 };
 
 // The verb window (0xE0 bytes, tables 0xAF94A4 / 0xAF9498 / 0xAF948C / 0xAF9478; constructor 0x6580B0, destructor 0x658280;
 // 0x60D8D0 makes it): the buttons of the watched target's verbs, as the verb manager reports them
-class VerbInterface : public InterfaceClass, public UnknownObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class VerbInterface : public InterfaceClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
 	virtual ~VerbInterface();								// 0x658280 (deleting 0x658250)
 	virtual void Unknown_54();							// 0x6583B0
-	virtual void Activate();							// 0x6583D0 (only when not active)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x6583F0 (only when active)
+	virtual void Activate();							// 0x6583D0 (only when not active)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x6583F0 (only when active)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x658410
-	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 3: override of the NAME 5 virtual
-	virtual void Set_Client_Object(ClientObjectClass *object);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds  // NAME 5: thunk order probable, binary.md 5.11
+	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Set_Client_Object(ClientObjectClass *set_target);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 5 thunk [set_target 3 agree]: what it holds / thunk order probable, binary.md 5.11
 	virtual void Unknown_Watch_0C() { Set_Client_Object(NULL); }	// second base's +0x0C 0x658220
 
-	void Unknown_658F40(const std::set<VerbEnum> *verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 1 [verbs]: VERB_LIST's field
+	void Unknown_658F40(const std::set<VerbEnum> *verbs);	// 0x658F40 (for each verb Add_Verb)  // NAME 3 agree qwen+sonnet [verbs]: VERB_LIST's field
 	void Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 1 [adds, drops]: VERB_UPDATE's fields
-	ClientObjectClass *Get_Target() { return(Object); }	// NAME 2: what it does
-	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 2: what it does
-	void Add_Verb(VerbEnum verb);						// 0x659240 (makes the button if there is none)  // NAME 2: what it does
+	ClientObjectClass *Get_Target() { return(Object); }	// NAME 3 agree qwen+sonnet: what it does
+	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Verb_Button(VerbEnum verb);						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable; was Add_Verb
 	void Update_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 2: what it does
-	void Clear_Buttons();								// 0x659870  // NAME 2: what it does
+	void Clear_Buttons();								// 0x659870  // NAME 3 agree qwen+sonnet: what it does
 
-	UIMeshClass *InterfaceMesh;							// +0x9C (the 0x60D8D0's +0x188)  // NAME 2: ui_group.cpp's
+	UIMeshClass *Mesh;							// +0x9C (the 0x60D8D0's +0x188)  // NAME 3 agree qwen+sonnet; was InterfaceMesh: ui_group.cpp's
 	int UnknownA0;										// +0xA0 (0x60D8D0 passes 0)
 	LayerClass Layer;									// +0xA4
 	VerbManagerClass *VerbMangerPtr;					// +0xC8  // NAME 5: the client's assert (its spelling)
-	int Count;											// +0xCC (buttons made)  // NAME 2: what it holds
+	int ButtonCount;											// +0xCC (buttons made)  // NAME 3 agree qwen+sonnet; was Count: what it holds
 	std::vector<UIVerbButtonClass *> Buttons;			// +0xD0 (its allocator; +0xD4 / +0xD8 / +0xDC the pointers)  // NAME 5: the client's assert 'Buttons.empty()'
 };
 

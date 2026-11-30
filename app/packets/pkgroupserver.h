@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKGROUPSERVER_H  // NAME 3 [pkgroupserver.h]: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets)
+#ifndef PKGROUPSERVER_H  // NAME 2 d24 [pkgroupserver.h]: by convention from its class GroupServer... (4) (thunk order) and its place in retail's object order (between pkgroup and the guild packets)
 #define PKGROUPSERVER_H
 
 #include "pk.h"
@@ -42,10 +42,10 @@ class Unknown_B0A794PacketClass : public UnknownPacketBaseClass  // NAME 1: neut
 {
 public:
 	int Get_Size(const GroupServerEntryStruct &entry);	// 0x888E10  // NAME 2: what it returns
-	bool Write(const GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E40  // NAME 2: what it does
+	bool Write(const GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E40  // NAME 3 agree qwen+sonnet: what it does
 	bool Read(GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E80  // NAME 2: what it does
 	int Get_Size(const std::vector<GroupServerEntryStruct> &list);	// 0x888EC0 (a 1-byte count, then the entries)
-	bool Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888F10
+	bool Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888F10	// NAME 3 agree qwen+sonnet
 	bool Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888FB0
 };
 
@@ -55,7 +55,7 @@ class Packet_00ADClass : public Unknown_B0A794PacketClass  // NAME 1: neutral (D
 public:
 	Packet_00ADClass(int unknown0c, const std::string &unknown10, __int64 unknown20, __int64 unknown28);	// 0x889280
 	Packet_00ADClass(PacketClass *raw);	// 0x8895E0
-	virtual PacketClass *Encode();	// +0x04 0x889740  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x889740  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E50 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x889820
 	virtual int Print(char *buffer, int len);	// +0x10 0x889840

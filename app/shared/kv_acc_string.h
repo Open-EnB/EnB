@@ -7,7 +7,7 @@
 **	the std::string one's Get, before its Set) are kv_acc_string.cpp's out-of-line members (0x4B0C90-0x4B1110: each
 **	Clone's new brings its vtable's inline Get, deleting destructor and destructor right after it, in that order).
 */
-#ifndef __KV_ACC_STRING_H	// NAME 3 [kv_acc_string.h]: PROVISIONAL, as kv_acc_array.h
+#ifndef __KV_ACC_STRING_H	// NAME 2 builder [kv_acc_string.h]: PROVISIONAL, as kv_acc_array.h
 #define __KV_ACC_STRING_H
 
 #include <string>
@@ -68,7 +68,7 @@ public:
 };
 
 // a caller's std::string (vtable 0xAEB388, 8 bytes)
-class KVStdStringAccessorClass : public StringValueClass	// NAME 2: what it does
+class KVStdStringAccessorClass : public StringValueClass	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	KVStdStringAccessorClass(std::string *value) : Value(value) {}

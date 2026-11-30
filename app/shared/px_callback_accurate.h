@@ -30,16 +30,16 @@ __STL_END_NAMESPACE
 
 struct PxAccurateOverlapStruct  // NAME 1: Overlaps' value (the overlap handling 0x44E470-0x44F200)
 {
-	PxAccurateOverlapStruct() : State(0), Flag(false) {}	// the hash_map's operator[] stores 0 / false
+	PxAccurateOverlapStruct() : State(0), Inside(false) {}	// the hash_map's operator[] stores 0 / false
 
 	int State;							// +0x00 1: only a loose box overlaps (in Active), 2: a tight box overlaps  // NAME 1: what it holds
-	bool Flag;							// +0x04 reported as inside (Enter sent)  // NAME 1: as above
+	bool Inside;							// +0x04 reported as inside (Enter sent)  // NAME 3 agree qwen+sonnet; was Flag: as above
 };
 
 struct PxAccurateActiveStruct  // NAME 2: Active's element (8 bytes; the FAIL_IF 'it->Object != object')
 {
 	PxObject *Object;					// +0x00 (the client's name, the FAIL_IF)
-	bool Inside;						// +0x04 (Process's last test result)  // NAME 2: what it holds
+	bool Inside;						// +0x04 (Process's last test result)  // NAME 3 agree qwen+sonnet: what it holds
 
 	PxAccurateActiveStruct() : Object(NULL), Inside(false) {}		// the client stores {NULL, false} as Active(0)'s fill value (0x44F3D0)
 	PxAccurateActiveStruct(PxObject *object, bool inside) : Object(object), Inside(inside) {}
@@ -59,7 +59,7 @@ public:
 
 	virtual void Process();								// 0x44F2F0 (node slot +0x04)
 	virtual bool Test(PxObject *object) = 0;			// node slot +0x08  // NAME 2: what Process asks
-	virtual void Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)  // NAME 2: what it reports
+	virtual void On_Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)	// NAME 5 thunk probable; was Enter: what it reports
 	virtual void Exit(PxObject *object);				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 2: as above
 
 	void Overlap(PxBox *box, bool enter);				// 0x44E470 (no caller; PxAccurateBox's On_Enter / On_Exit inline it)  // NAME 1 [box, enter]: what it does
@@ -97,22 +97,22 @@ public:
 ** The accurate box callback (0x50 bytes; vtables 0xAE7B70 (node), 0xAE7B54 (callback, +0x0C)): its own box (Test 1,
 ** Mask 1) is the extent around its object; Test asks whether an object's sphere touches that box.
 */
-class PxAccurateBoxCallback : public PxCallbackAccurate  // NAME 2: the accurate callback with a box
+class PxAccurateBoxCallback : public PxCallbackAccurate  // NAME 3 agree qwen+sonnet: the accurate callback with a box
 {
 public:
-	PxAccurateBoxCallback(PxObject *object, PxCallbackFunction callback, const Vector3 &extent);	// 0x44F3D0  // NAME 2 [object, callback, extent]: what it stores
+	PxAccurateBoxCallback(PxObject *object, PxCallbackFunction callback, const Vector3 &extent);	// 0x44F3D0  // NAME 3 agree qwen+sonnet [object 2 builder, callback 2 builder, extent 2 builder]: what it stores
 	PxAccurateBoxCallback(PxObject *object, const PxAccurateBoxCallback &src);					// 0x44F8F0  // NAME 2 [object, src]: as the boxes'
 	virtual ~PxAccurateBoxCallback();									// 0x44FCF0 (deleting 0x44F8C0)
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x44FAD0
-	virtual void Attach(PxList *list);					// 0x44FE50
-	virtual void Detach(PxList *list);					// 0x44FE70
+	virtual void Add_To_List(PxList *list);					// 0x44FE50	// NAME 3 agree qwen+sonnet; was Attach
+	virtual void Remove_From_List(PxList *list);					// 0x44FE70	// NAME 3 agree qwen+sonnet; was Detach
 	virtual void Update();								// 0x44FE90
 	virtual void Add_Filter(int mask, int test);		// 0x44FF10
 	virtual bool Test(PxObject *object);				// 0x44FF40 (the object's sphere against the box)
 
 	PxAccurateBox *Box;									// +0x40  // NAME 2: what it holds
-	Vector3 Extent;										// +0x44  // NAME 2: as PxPollCallback's
+	Vector3 Extent;										// +0x44  // NAME 3 agree qwen+sonnet: as PxPollCallback's
 };
 
 /*
@@ -120,25 +120,25 @@ public:
 ** makes it for Accurate without Polling. Its inner box (Test / Mask 3, as PxWrapper's tight box) is the radius / sqrt(3)
 ** cube, its outer box (Test / Mask 5, as the loose box) the radius cube; Test asks whether an object's sphere touches its sphere.
 */
-class PxAccurateSphereCallback : public PxCallbackAccurate  // NAME 2: the accurate callback with a sphere
+class PxAccurateSphereCallback : public PxCallbackAccurate  // NAME 3 agree qwen+sonnet: the accurate callback with a sphere
 {
 public:
-	PxAccurateSphereCallback(PxObject *object, PxCallbackFunction callback, float radius);		// 0x450030  // NAME 2 [object, callback, radius]: what it stores
+	PxAccurateSphereCallback(PxObject *object, PxCallbackFunction callback, float radius);		// 0x450030  // NAME 3 agree qwen+sonnet [object 2 builder, callback 2 builder, radius 2 builder]: what it stores
 	PxAccurateSphereCallback(PxObject *object, const PxAccurateSphereCallback &src);			// 0x450350  // NAME 2 [object, src]: as the boxes'
 	virtual ~PxAccurateSphereCallback();								// 0x4506B0 (deleting 0x450320)
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x450620
-	virtual void Attach(PxList *list);					// 0x450820
-	virtual void Detach(PxList *list);					// 0x450860
+	virtual void Add_To_List(PxList *list);					// 0x450820	// NAME 3 agree qwen+sonnet; was Attach
+	virtual void Remove_From_List(PxList *list);					// 0x450860	// NAME 3 agree qwen+sonnet; was Detach
 	virtual void Update();								// 0x4508A0
 	virtual void Add_Filter(int mask, int test);		// 0x4509E0
 	void Set_Filter(int mask, int test);				// 0x450A30 (bit 2 into the inner box's, bit 4 into the outer's; no caller)  // NAME 2 [mask, test]: what it does
 	void Set_Self(int self);							// 0x450A80 (as above for Self; no caller)  // NAME 2 [self]: as PxBox's
 	virtual bool Test(PxObject *object);				// 0x450AC0 (the spheres touch)
 
-	PxAccurateBox *InnerBox;							// +0x40 (Test / Mask 3)  // NAME 2: the radius / sqrt(3) cube
-	PxAccurateBox *OuterBox;							// +0x44 (Test / Mask 5)  // NAME 2: the radius cube
-	float Radius;										// +0x48  // NAME 2: what it holds
+	PxAccurateBox *InnerBox;							// +0x40 (Test / Mask 3)  // NAME 3 agree qwen+sonnet: the radius / sqrt(3) cube
+	PxAccurateBox *OuterBox;							// +0x44 (Test / Mask 5)  // NAME 3 agree qwen+sonnet: the radius cube
+	float Radius;										// +0x48  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

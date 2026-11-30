@@ -15,19 +15,19 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 // The chat channels' names (.data 0xBA8C20-0xBA8C50, also read by ui_chat_panel.cpp's initialiser 0x568700)
-extern char *Unknown_BA8C20;	// NAME 1: neutral (D10): 'General'
-extern char *Unknown_BA8C24;	// NAME 1: neutral (D10): 'Out of Context'
-extern char *Unknown_BA8C28;	// NAME 1: neutral (D10): 'Market'
-extern char *Unknown_BA8C2C;	// NAME 1: neutral (D10): 'New Players'
-extern char *Unknown_BA8C30;	// NAME 1: neutral (D10): 'Terran'
-extern char *Unknown_BA8C34;	// NAME 1: neutral (D10): 'Jenquai'
-extern char *Unknown_BA8C38;	// NAME 1: neutral (D10): 'Progen'
-extern char *Unknown_BA8C3C;	// NAME 1: neutral (D10): 'Explorers'
-extern char *Unknown_BA8C40;	// NAME 1: neutral (D10): 'Warriors'
-extern char *Unknown_BA8C44;	// NAME 1: neutral (D10): 'Tradesmen'
-extern char *Unknown_BA8C48;	// NAME 1: neutral (D10): 'Sentinels'
-extern char *Unknown_BA8C4C;	// NAME 1: neutral (D10): 'Defenders'
-extern char *Unknown_BA8C50;	// NAME 1: neutral (D10): 'Enforcers'
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The channel each check joins or leaves (0xBE5CB8, filled by the initialiser 0x5C8CC0), NULL for none
 static const char *Unknown_BE5CB8[21] = {	// NAME 1: neutral (D10)
@@ -58,7 +58,7 @@ static const char *Unknown_B82CAC[21] = {	// NAME 1: neutral (D10)
 
 
 
-// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape)
+// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape_Text)
 
 
 
@@ -75,21 +75,21 @@ UIOptionChannelClass::UIOptionChannelClass(SpaceClientClass *client, bool mode) 
 	Mode(mode)
 {
 	memset(Buttons, 0, sizeof(Buttons));
-	memset(Checks, 0, sizeof(Checks));
+	memset(CheckButtons, 0, sizeof(CheckButtons));
 }
 
 // 0x5C8E60
 UIOptionChannelClass::~UIOptionChannelClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5C8EF0
 void UIOptionChannelClass::Unknown_54()
 {
-	if (Unknown_98("opt06a", "fa_opt06a.ini")) {
+	if (Load_Interface_Mesh("opt06a", "fa_opt06a.ini")) {
 		int i;
 		for (i = 0; i < 3; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B82C94[i], Unknown_B82CA0[i]);
@@ -98,10 +98,10 @@ void UIOptionChannelClass::Unknown_54()
 		for (i = 0; i < 21; i++) {
 			char name[32];
 			_snprintf(name, sizeof(name), "check%02d", i);
-			Checks[i] = Add_Check_Button(i + 5, name, NULL);
+			CheckButtons[i] = Add_Check_Button(i + 5, name, NULL);
 			if (!Unknown_B82CAC[i]) {
-				Checks[i]->Enable(false);
-				((RenderObjGadgetClass *)Checks[i])->Unknown_8C(true);
+				CheckButtons[i]->Enable(false);
+				((RenderObjGadgetClass *)CheckButtons[i])->Unknown_8C(true);
 			}
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -113,29 +113,29 @@ void UIOptionChannelClass::Unknown_54()
 void UIOptionChannelClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		Unknown_5C9340();
 		ChatPanelUIBase::Activate();
 	}
 }
 
 // 0x5C9150
-void UIOptionChannelClass::Unknown_5C()
+void UIOptionChannelClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5C9170
 bool UIOptionChannelClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -144,7 +144,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Unknown_5C93B0();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 3:
@@ -160,7 +160,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Unknown_5C();
+	Deactivate();
 	Closed = 1;
 	return(true);
 }
@@ -175,8 +175,8 @@ void UIOptionChannelClass::Unknown_5C92D0(bool on)
 		}
 	}
 	for (i = 0; i < 21; i++) {
-		if (Checks[i]) {
-			Checks[i]->Enable(on);
+		if (CheckButtons[i]) {
+			CheckButtons[i]->Enable(on);
 		}
 	}
 }
@@ -184,12 +184,12 @@ void UIOptionChannelClass::Unknown_5C92D0(bool on)
 // 0x5C9340
 void UIOptionChannelClass::Unknown_5C9340()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 21; i++) {
 		if (Unknown_B82CAC[i]) {
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 1: neutral (D10)
+			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
-				Checks[i]->Unknown_7E8030(option->Get_Value());
+				CheckButtons[i]->Set_Checked(option->Get_Value());
 			}
 		}
 	}
@@ -198,35 +198,35 @@ void UIOptionChannelClass::Unknown_5C9340()
 // 0x5C93B0
 void UIOptionChannelClass::Unknown_5C93B0()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 21; i++) {
 		if (Unknown_B82CAC[i]) {
-			bool on = Checks[i]->Checked;	// NAME 1: neutral (D10)
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 1: neutral (D10)
+			bool on = CheckButtons[i]->Checked;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option && option->Value != on) {
 				option->Value = on;
-				const char *channel = Unknown_BE5CB8[i];	// NAME 1: neutral (D10)
+				const char *channel = Unknown_BE5CB8[i];	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (channel) {
 					if (on) {
-						Unknown_5C9580(std::string(channel));
+						Join_Channel(std::string(channel));
 					} else {
-						Unknown_5C9740(std::string(channel));
+						Leave_Channel(std::string(channel));
 					}
 				}
 			}
 		}
 	}
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (chat) {
 		chat->Unknown_5689D0(0);
 	}
 }
 
 // 0x5C9580
-void UIOptionChannelClass::Unknown_5C9580(std::string channel)
+void UIOptionChannelClass::Join_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = channel;
 	packet.Unknown34 = std::string(" ");
@@ -234,9 +234,9 @@ void UIOptionChannelClass::Unknown_5C9580(std::string channel)
 }
 
 // 0x5C9740
-void UIOptionChannelClass::Unknown_5C9740(std::string channel)
+void UIOptionChannelClass::Leave_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(7, id);
 	packet.Unknown24 = channel;
 	((ClientClass *)Client)->Send_Packet(&packet);

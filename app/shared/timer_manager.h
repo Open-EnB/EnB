@@ -42,16 +42,16 @@ CallbackClass *New_Member_Callback(const T &object, const F &function, const A &
 	return(new MemberCallbackClass<T, F, A>(object, function, argument));
 }
 
-class TimerManager	// NAME 2: the file's name (timer_manager.cpp)
+class TimerManager	// NAME 3 agree qwen+sonnet: the file's name (timer_manager.cpp)
 {
 public:
-	TimerManager();							// 0x4A0C40
+	TimerManager();							// 0x4A0C40	// NAME 3 agree qwen+sonnet
 	~TimerManager();						// 0x4A0CE0
 
-	static unsigned int Get_Time();					// 0x4A0D30: timeGetTime()  // NAME 1: what it does
-	bool Add(unsigned int delay, TimerClientClass *t);		// 0x4A0D50  // NAME 1: what it does; [t]: the FAIL_IF's '!t'
-	bool Remove(TimerClientClass *t);				// 0x4A0DE0  // NAME 1: what it does; [t]: the FAIL_IF's '!t'
-	void Process();							// 0x4A0E20: runs every callback that is due  // NAME 1: what it does
+	static unsigned int Get_Time();					// 0x4A0D30: timeGetTime()  // NAME 3 agree qwen+sonnet: what it does
+	bool Add(unsigned int delay, TimerClientClass *t);		// 0x4A0D50  // NAME 3 agree qwen+sonnet: what it does; [t]: the FAIL_IF's '!t'
+	bool Remove(TimerClientClass *t);				// 0x4A0DE0  // NAME 3 agree qwen+sonnet: what it does; [t]: the FAIL_IF's '!t'
+	void Process();							// 0x4A0E20: runs every callback that is due  // NAME 3 agree qwen+sonnet: what it does
 
 protected:
 	CallbackManager *Callbacks;	// +0x00  // NAME 5: the client's assert text 'Callbacks'

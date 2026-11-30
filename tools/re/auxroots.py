@@ -8,9 +8,9 @@
 The trees come from tools/re/auxextract.py (symbolic execution of the 12 roots' constructors: the
 CREATE factory 0x6F6000's ten, the Player root 0x752510 and the Hull root SpaceClientClass 0x7518A0 builds inline). Each compound the client builds has
 its own vtable, so each becomes one C++ class: the roots `Delta<Name>Class` (derived from
-UnknownRootClass, unknown_root.h; `<Name>` is the client's string; D56 score 3), the nested
+UnknownRootClass, unknown_root.h; `<Name>` is the client's string; NAME 2 d24, D292), the nested
 compounds `Delta<X>Class` where tools/re/auxnames.py matched Net-7's `Aux<X>` (or a C# class) by
-structure (tools/re/auxroots_names.json; score 4, the evidence in the `// NAME` tag), else
+structure (tools/re/auxroots_names.json; NAME 2 net7, D292, the evidence in the `// NAME` tag), else
 `Unknown<VTABLE>Class` (score 1). Arrays are the client's templates where it has one
 (DeltaArrayClass<T>, DeltaItemArrayClass<T>). A compound's fields that sit inside
 its object are members (declared in offset order, constructed in the init list); the ones the
@@ -259,13 +259,41 @@ HAND_TYPES = {
     0xB00A00: (None, r'''// leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
 #include "vector3.h"
 inline const char *Type_Name(Vector3 *) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0
-char *Value_To_String(char *buf, int size, const Vector3 &value);	// 0x4A3750 (strconv_lib.cpp)
-bool String_To_Value(const char *text, Vector3 *value);	// 0x4A3810 (strconv_lib.cpp)
+// its writer and reader are strconv_lib.h's (strconv_lib.cpp 0x4A3750 Value_To_String,
+// 0x4A3810 String_To_Value)
 '''),
     0xB00A58: (None, r'''#include "..\common\guild_defs.h"	// GuildRankType (KVPair vtable 0xB01AF4, leaf vtable 0xB00A58), its Type_Name 0x83D8B0 and converters 0x83D7D0 / 0x83D860
 
 
 template<> inline const char *KVPairTemplateClass<GuildRankType>::Get_Type_Name() const { return Type_Name(Value); }	// 0x708240
+
+'''),
+    # I8 (run 2026-11-29): the three flag types' own headers declare each enum, its Type_Name and converters once (I3's
+    # unknown_835040.h, target_generator_summary.h; game_action_validity.h); the KVPair's Get_Type_Name stays here (six
+    # generated lines, their count kept)
+    0xB01844: (None, r'''#include "..\common\unknown_835040.h"	// EffectGeneratorUsageBF (KVPair vtable 0xB0194C, leaf vtable 0xB01844), its Type_Name 0x835370 and converters 0x835390 / 0x835590
+
+
+template<> inline const char *KVPairTemplateClass<EffectGeneratorUsageBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707BA0
+
+'''),
+    0xB0189C: (None, r'''#include "..\common\target_generator_summary.h"	// TargetGeneratorSummaryBF (KVPair vtable 0xB01984, leaf vtable 0xB0189C), its Type_Name 0x84BE40 and converters 0x84BE60 / 0x84C060
+
+
+template<> inline const char *KVPairTemplateClass<TargetGeneratorSummaryBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707D10
+
+'''),
+    0xB018F4: (None, r'''#include "..\common\game_action_validity.h"	// GameActionValidityBitFlag (KVPair vtable 0xB019BC, leaf vtable 0xB018F4), its Type_Name 0x83D270 and converters 0x83D290 / 0x83D490
+
+
+template<> inline const char *KVPairTemplateClass<GameActionValidityBitFlag>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707E80
+
+'''),
+    # I8 (run 2026-11-29): app/common/item_state.h declares the enum and its two converters once (audit item #2); the
+    # five generated lines keep their count
+    0xB017EC: (None, r'''#include "..\common\item_state.h"	// ItemStateEnum (KVPair vtable 0xB019F4, leaf vtable 0xB017EC) and its converters 0x842930 / 0x842970
+inline const char *Type_Name(ItemStateEnum *) { return "ItemStateEnum"; }	// the client's Get_Type_Name string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
+
 
 '''),
     0xB011D4: ('unsigned int', r'''// leaf vtable 0xB011D4's value type is unsigned int: its KVAccessorClass table 0xAEB258 (slot 0 KVAccessorClass<unsigned int>'s ??_G) is stored by 0x706D80
@@ -423,8 +451,9 @@ NESTED_SPLITS = {
 # objects otherwise; sclient.cpp (aux_ship_player.h parses the ship inventory first) is unchanged.
 SPLIT_SWAP = ('aux_roots_shipinv.h', 'aux_roots_lego.h')
 # Splits whose classes also stay in aux_roots.h, behind the split header's guard: replaced by an include there, the
-# decoration's class costs client_lego_impl's canary 0x72D5F0 (the bone map's constructor; DE, 2026-11-18).
-SPLITS_KEPT = {'aux_roots_decoration.h'}
+# decoration's class costs client_lego_impl's canary 0x72D5F0 (the bone map's constructor; DE, 2026-11-18). Empty since
+# run 2026-11-29 (I8, audit item #2: one definition of DeltaDecorationClass, aux_roots.h includes the split's header).
+SPLITS_KEPT = set()
 GROUP_VTS = (0xB039C8, 0xB038B8)       # GroupMember, GroupInfo (adjacent in the class order)
 GROUP_CTORS = {0x7548D0, 0x754DB0}     # GroupInfo, GroupMember (in Player's tree, SEND_HEADER_ROOTS)
 FORMATION_VT = 0xB03970
@@ -441,17 +470,43 @@ def retail_names(text):
     if _RETAIL is None:
         # only the generator's own classes: its comments also name classes the rename left for later (SpaceClientClass)
         _RETAIL = {r['ours']: r['retail'] for r in classrename.load_rows()
-                   if r['ours'].startswith('Delta') and r['split_suspect'] in ('0', '')}
+                   if r['ours'].startswith('Delta') and r['split_suspect'] in ('0', '')
+                   and r['ours'] not in RENAME_NOT_APPLIED}
         _CONFIDENCE = {r['retail']: r['confidence'] for r in classrename.load_rows()}
     counts = collections.Counter()
     out = classrename.rename_text(text, _RETAIL, counts)
     if counts:
         out = classrename.tag_definitions(out, {_RETAIL[k]: _CONFIDENCE[_RETAIL[k]] for k in counts},
                                           collections.Counter())
+        out = _TAG_NEW.sub(_committed_tag, out)
     return out
 
 
 _RETAIL = _CONFIDENCE = None
+# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/):
+# DeltaKnownFormulaClass -> KnownFormulaData came with tier1d.py (7bee6bb90) after the renames ran, and
+# formula_entry.h, aux_roots_manu.h and co.cpp still spell DeltaKnownFormulaClass. Drop a row here once
+# classrename.py has renamed it in the source.
+RENAME_NOT_APPLIED = {'DeltaKnownFormulaClass'}
+# The renamed definitions' tag as the source holds it: classrename.py writes nametag.py's new form
+# `// NAME 5 thunk A: binary.md 5.11` (aa49bc30a), the source keeps the D56 form of the renames
+# (`// NAME 5: thunk order A, binary.md 5.11`, 75989fd71), and the tag moved behind `before the rename`
+# keeps the D56 score it had at the rename (d3c955339 re-scored the generator's own tags to D292's NAME 2,
+# not that history).
+_TAG_NEW = re.compile(r'// NAME 5 thunk ([ABC]): binary\.md 5\.11(?:; before the rename (NAME 2 (?:net7|d24): .*))?')
+_PRE_D292 = ((re.compile(r'NAME 2 net7: (Net-7 \S+ confirmed by structure|C# )'), r'NAME 4: \1'),
+             (re.compile(r'NAME 2 net7: (Net-7 \S+ at the same place)'), r'NAME 3: \1'),
+             (re.compile(r'NAME 2 d24: '), 'NAME 3: '))
+
+
+def _committed_tag(m):
+    tag = f'// NAME 5: thunk order {m.group(1)}, binary.md 5.11'
+    if m.group(2) is None:
+        return tag
+    old = m.group(2)
+    for pat, rep in _PRE_D292:
+        old = pat.sub(rep, old, count=1)
+    return tag + '; before the rename ' + old
 
 class Gen:
     def __init__(self, doc):
@@ -544,16 +599,16 @@ class Gen:
         n7, cs, ev = h.get('net7'), h.get('cs'), h.get('evidence', '')
         both = ' / '.join(x for x in (f'Net-7 {n7}' if n7 else '', f'C# {cs}' if cs else '') if x)
         if root:
-            return (f'Delta{root}Class', f'// NAME 3: the client\'s root string "{root}", Westwood XxxClass (D24); '
+            return (f'Delta{root}Class', f'// NAME 2 d24: the client\'s root string "{root}", Westwood XxxClass (D24); '
                     f'structure = {both or "-"} ({ev or "no match"})')
         if n7 and '/' not in n7 and '!=' not in ev:
-            return (f'Delta{n7[3:]}Class', f'// NAME 4: Net-7 {n7} confirmed by structure ({ev})'
+            return (f'Delta{n7[3:]}Class', f'// NAME 2 net7: Net-7 {n7} confirmed by structure ({ev})'
                     + (f'; C# {cs}' if cs else ''))
         if n7 and '/' not in n7:
-            return (f'Delta{n7[3:]}Class', f'// NAME 3: Net-7 {n7} at the same place in the tree, its child count '
+            return (f'Delta{n7[3:]}Class', f'// NAME 2 net7: Net-7 {n7} at the same place in the tree, its child count '
                     f'differs ({ev})' + (f'; C# {cs}' if cs else ''))
         if cs:
-            return (f'Delta{cs}Class', f'// NAME 4: C# {cs} confirmed by structure ({ev})')
+            return (f'Delta{cs}Class', f'// NAME 2 net7: C# {cs} confirmed by structure ({ev})')
         return (f'Unknown{hexu(vt)}Class', f'// NAME 1: neutral (no Net-7 or C# match), vtable 0x{hexu(vt)}')
 
     @staticmethod
@@ -1117,7 +1172,7 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 # defined last, not the client's order); in co.cpp, the client's object (its constructors 0x6F6000-0x6FBEF0, the
 # template instances 0x7014B0..0x7045F0 and the numbering initialisers 0x7057D0 / 0x707A20 / 0x709B80 in its tail),
 # the client's address order holds them over a window several values wide (.work/pad/measure.tsv; COM's sweep).
-SYMBOL_PAD = 2
+SYMBOL_PAD = 58
 PAD = '''
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)

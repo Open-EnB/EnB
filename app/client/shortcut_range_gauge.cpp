@@ -9,11 +9,11 @@
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\shared\g_assert.h"
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
 
 // 0x6A4500 (no callers: the functions below inline it; the client emits it last)
-void ShortcutRangeGaugeClass::Unknown_6A4500()
+void ShortcutRangeGaugeClass::Stop_Sound()
 {
 	if (Sound) {
 		Sound->Stop(1);
@@ -52,7 +52,7 @@ ShortcutRangeGaugeClass::ShortcutRangeGaugeClass(RenderObjClass *robj) :
 	int bone = container->Get_Sub_Object_Bone_Index(robj);
 	container->Add_Sub_Object_To_Bone(RenderObject.Peek(), bone);
 	Unknown04 = new Unknown4A13F0Class(RenderObject.Peek(), 0, 0);
-	Unknown_6A4020(1.0f, 0.0f, 0, false);
+	Update(1.0f, 0.0f, 0, false);
 }
 
 // 0x6A3F10
@@ -61,19 +61,19 @@ ShortcutRangeGaugeClass::~ShortcutRangeGaugeClass()
 	delete Unknown04;
 	Unknown04 = NULL;
 	RenderObject = NULL;
-	Unknown_6A4500();
+	Stop_Sound();
 }
 
 // NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows)
 // 0x6A4020
-void ShortcutRangeGaugeClass::Unknown_6A4020(float distance, float range, int state, bool arg)
+void ShortcutRangeGaugeClass::Update(float distance, float range, int state, bool arg)
 {
 	if (!Unknown04) return;
 	float double_range = range * 2;
 	bool show = state != 0 && distance >= 0.0f && range > 0.0f;	// a local: the client's tests fall into the hidden case (an || test puts it after the rest)
 	if (!show) {
 		if (!RenderObject->Is_Hidden()) RenderObject->Set_Hidden(1);
-		Unknown_6A4500();
+		Stop_Sound();
 		return;
 	}
 	if (RenderObject->Is_Hidden()) RenderObject->Set_Hidden(0);
@@ -81,7 +81,7 @@ void ShortcutRangeGaugeClass::Unknown_6A4020(float distance, float range, int st
 	int old_frame = Frame;
 	if (distance > double_range) {
 		Frame = 0;
-		Unknown_6A4500();
+		Stop_Sound();
 	} else if (distance > range) {
 		Frame = (int)((1.0f - (distance - range) / range) * 15.0f);
 		if (Angle > 0.0001f) {
@@ -114,7 +114,7 @@ void ShortcutRangeGaugeClass::Unknown_6A4020(float distance, float range, int st
 void ShortcutRangeGaugeClass::Unknown_6A43D0(int mode)
 {
 	if (SoundMode != mode) {
-		Unknown_6A4500();
+		Stop_Sound();
 		if (mode != 1) {
 			Sound = Create_Get(SoundLibrary::Play_2D_Sound("weapon_range_green_1.wav", 1));
 		}
@@ -127,9 +127,9 @@ void ShortcutRangeGaugeClass::Unknown_6A43D0(int mode)
 **	Reconstruction notes (O18, 2026-11-13)
 **
 **	The object: ship_stats_display.cpp's <string> statics end at 0x6A3D46; this one runs from the constructor 0x6A3D60
-**	to Unknown_6A4500 0x6A4500 (no callers: its three callers inline it) and its guarded <string> static 0x6A4550; the
+**	to Stop_Sound 0x6A4500 (no callers: its three callers inline it) and its guarded <string> static 0x6A4550; the
 **	next object opens with permstr.h's PermStringInit static 0x6A4580.
-**	Not exact: Unknown_6A4020 takes 1 - distance / range before the frame time (the client: the frame time first; no
+**	Not exact: Update takes 1 - distance / range before the frame time (the client: the frame time first; no
 **	order, association, helper or double-typed factor moved it, B28 2026-11-27). The hidden case right after the tests
 **	comes from the bool local (an || test, if / else, gotos and nesting all put it after the rest).
 */

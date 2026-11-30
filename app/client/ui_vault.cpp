@@ -21,27 +21,27 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-};
+
+
+
+
+
+
+
+
+
 
 // 0xB8C2EC: the buttons, gadgets 37..39 (tooltips from section 'UI_VAULT'; 'BUTTON01' twice: sort and reverse)
-static const char *VaultButtonNames[UIVaultClass::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *VaultButtonNames[UIVaultClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"EXIT",
 	"BUTTON01",
 	"BUTTON01"
 };
 
 // 0xB8C2F8: the filter's items (the cargo window's list)
-static const char *VaultFilterNames[] = {	// NAME 1: neutral (D10)
+static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"All",
 	"Beams",
 	"Missile Launchers",
@@ -79,7 +79,7 @@ UIVaultClass::UIVaultClass(SpaceClientClass *client) :
 // 0x6572F0
 UIVaultClass::~UIVaultClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_vault00a.ini");
 }
 
@@ -113,9 +113,9 @@ void UIVaultClass::Unknown_54()
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("VAULT00"));
 	FAIL_IF(!InterfaceMesh) return;
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
-	bool made = Unknown_C4(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);
+	TheFontManager->Add(InterfaceMesh.Peek());
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
+	bool made = Create_Slots(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 
 
@@ -140,21 +140,21 @@ void UIVaultClass::Unknown_54()
 			Buttons3[i] = new ButtonGadgetClass(robj, 0x55, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons3[i], "UI_VAULT", VaultButtonNames[i]);
-		Buttons3[i]->Unknown_65FFA0(first);
+		Buttons3[i]->Set_Sort_Order(first);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons3[i], i + 37, View, 1, 0);
 	}
 	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
-	Filter->Unknown_5417D0(this);
+	Filter->Set_Parent(this);
 	Filter->Unknown_54();
 	Filter->Add_Items(VaultFilterNames);
-	Filter->Select_Text(FilterName.c_str());
+	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
 	Unknown_62F620(FilterName.c_str());
 	GadgetInvSlider *slider = new GadgetInvSlider(this, NULL);
-	slider->Unknown_65FFA0(first);
-	slider->Unknown_66E460(InterfaceMesh, false, 0);
+	slider->Set_Sort_Order(first);
+	slider->Attach(InterfaceMesh, false, 0);
 	slider->Unknown_66A300(6, 6);
 	Unknown64.Unknown_6870E0(slider, 0x29, View, 1, 0);
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
@@ -177,19 +177,19 @@ void UIVaultClass::Activate()
 	if (!Active) {
 		UIInvClass::Activate();
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
+		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 	}
 }
 
 // 0x6579F0
-void UIVaultClass::Unknown_5C()
+void UIVaultClass::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
 			OptionManagerClass::Instance->Save();
 		}
-		Filter->Unknown_5C();
-		UIInvClass::Unknown_5C();
+		Filter->Deactivate();
+		UIInvClass::Deactivate();
 	}
 }
 
@@ -217,17 +217,17 @@ bool UIVaultClass::Process_Input(int key)
 {
 	switch (key) {
 		case 37:
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 38:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_657DA0(false);
-			Buttons3[1]->Unknown_6607D0();
+			Change_Sort(false);
+			Buttons3[1]->Stop_Flashing();
 			return(true);
 		case 39:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_657DA0(true);
-			Buttons3[2]->Unknown_6607D0();
+			Change_Sort(true);
+			Buttons3[2]->Stop_Flashing();
 			return(true);
 		case 42:
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
@@ -253,7 +253,7 @@ bool UIVaultClass::Process_Input(int key)
 
 // the client's format strings 'Inv_Sort%d_Name' / _primary / _secondary / _tertiary (0xB83A7C, 0xB83A64, 0xB83A48, 0xB83A30)
 // 0x657DA0
-void UIVaultClass::Unknown_657DA0(bool reverse)
+void UIVaultClass::Change_Sort(bool reverse)
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {

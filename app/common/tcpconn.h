@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef TCPCONN_H  // NAME 3 [tcpconn.h]: header name assumed from the client's tcpconn.cpp
+#ifndef TCPCONN_H  // NAME 2 d24 [tcpconn.h]: header name assumed from the client's tcpconn.cpp
 #define TCPCONN_H
 
 #include "connect.h"
@@ -46,15 +46,15 @@ public:
 
 	bool Try_Connect();												// 0x8290A0: Connect without waiting  // NAME 2: what it does
 	bool Key_Exchange(bool wait, int *error);						// 0x829180: the RSA exchange, 'CONNECT RSA EXCH FAILED: %d : %d'  // NAME 2: what it does
-	void Close();													// 0x829A10: Disconnect through the vtable  // NAME 1: describes what it does
+	void Close();													// 0x829A10: Disconnect through the vtable  // NAME 3 agree qwen+sonnet: describes what it does
 	void Set_Name_Unknown();										// 0x829E00 (no caller): Name = "unknown"  // NAME 1: what it does
 	static TCPMgr TCPManager;										// 0xBE9180 (initialiser 0x828A40; its atexit 0x828A70 is guarded: a static member)  // NAME 2: what it is
 	static std::set<class TCPListenerClass *> Listeners;			// 0xBE91A8 (initialiser 0x828AA0; atexit 0x828AE0 shares TCPManager's guard 0xBE95B8: the same class)  // NAME 2: what it holds
-	static TCPMgr *Get_Manager();									// 0x829E30 (no caller): the TCP manager 0xBE9180  // NAME 1: what it returns
+	static TCPMgr *Get_Manager();									// 0x829E30 (no caller): the TCP manager 0xBE9180  // NAME 3 agree qwen+sonnet: what it returns
 
 	TCPCon *Con;					// +0x24 NAME 4: as Renegade's TCPMgr calls a TCPCon (getOutgoingConnection's conn)
 	uint32 Handle;					// +0x28 NAME 4: TCPMgr::connect's handle, while the connect is pending
-	bool Encrypt;					// +0x2C (the constructors' third argument)  // NAME 2: what it holds
+	bool Encrypt;					// +0x2C (the constructors' third argument)  // NAME 3 agree qwen+sonnet: what it holds
 	__int64 Key;					// +0x30 the session key; 0 sends in the clear  // NAME 2: what it holds
 	RC4Class SendRC4;				// +0x38  // NAME 2: what it does
 	RC4Class ReceiveRC4;			// +0x13A  // NAME 2: what it does
@@ -76,13 +76,13 @@ public:
 	virtual bool Stop();											// +0x10 0x82A650
 	virtual ConnectionClass *Accept();								// +0x14 0x82A6A0: Accept(true)
 	ConnectionClass *Accept(bool pump);								// 0x82A6C0  // NAME 2: what it does
-	ConnectionClass *Pump_Pending();								// 0x82AA10: a connection whose exchange finished  // NAME 2: what it does
-	void Send_Key(TCPConnectionClass *connection);						// 0x82A830: the server's public key  // NAME 2: what it does
+	ConnectionClass *Get_Completed_Connection();								// 0x82AA10: a connection whose exchange finished  // NAME 3 agree qwen+sonnet; was Pump_Pending: what it does
+	void Send_Public_Key(TCPConnectionClass *connection);						// 0x82A830: the server's public key  // NAME 3 agree qwen+sonnet; was Send_Key: what it does
 	static void Pump_All();										// 0x82A990 (no caller; inlined in 0x829180): Accept(false) on every listener  // NAME 2: what it does
 
 	SOCKET Socket;							// +0x04 (S: the asserts)
 	unsigned short PortNumber;				// +0x08 (S: the asserts)
-	std::list<TCPConnectionClass *> Pending;		// +0x0C  // NAME 2: what it holds
+	std::list<TCPConnectionClass *> PendingConnections;		// +0x0C  // NAME 3 agree qwen+sonnet; was Pending: what it holds
 	RSAKeyClass KeyPair;					// +0x18 the server's key pair (constructor 0x829E50)  // NAME 2: what it holds
 };
 

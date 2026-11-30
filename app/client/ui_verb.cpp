@@ -18,7 +18,7 @@
 #include "verbmanager.h"
 #include "ui_verb.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool arg);	// 0x496AE0  // NAME 1 [robj, arg]: what ui_group.cpp passes
+#include "..\shared\ro_funcs.h"
 
 #include "camera_manager.h"
 
@@ -31,7 +31,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool arg);	// 0x496AE0  // NAME 1 [rob
 inline VerbEnum Verb_Type(VerbEnum verb) { return((VerbEnum)(verb & 0xFFFF0000)); }		// NAME 5: the client's assert
 
 // The test std::find_if takes (0x659F80)
-struct UIVerbButtonMatchStruct	// NAME 1: neutral (D10)
+struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	UIVerbButtonMatchStruct(VerbEnum type) : Type(type) {}		// NAME 2 [type]: Verb_Type's
 	bool operator () (UIVerbButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }
@@ -90,11 +90,11 @@ struct UIVerbButtonMatchStruct	// NAME 1: neutral (D10)
 
 VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg) :
 	InterfaceClass(view, (int)layer.Scene),
-	InterfaceMesh(mesh),
+	Mesh(mesh),
 	UnknownA0(arg),
 	Layer(layer),
 	VerbMangerPtr(NULL),
-	Count(0)
+	ButtonCount(0)
 {
 	VerbMangerPtr = ((SpaceClientClass *)((Unknown65B810ViewClass *)view)->Client->As_Space_Client())->VerbManager;
 
@@ -122,10 +122,10 @@ void VerbInterface::Activate()
 }
 
 
-void VerbInterface::Unknown_5C()
+void VerbInterface::Deactivate()
 {
 	if (Is_Active()) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -163,10 +163,10 @@ bool VerbInterface::Process_Input(int event)
 			case VERB_LAND:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Target()->Get_Game_ID(), 0));
 				client->CameraManager->Unknown_79B2B0(8);
-				client->Unknown13B8 = Get_Target()->Get_Game_ID();
+				client->LandTargetID = Get_Target()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_LOOT:
 				main_view->Cpit->Unknown_581E60();
@@ -184,7 +184,7 @@ bool VerbInterface::Process_Input(int event)
 				if (client->Get_Avatar_ID() == Get_Target()->Get_Game_ID()) {
 					client->Unknown_74D990(0x11, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
-				} else if (!client->Unknown_744B60() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
+				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Target()->Get_Game_ID(), 0));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}
@@ -195,7 +195,7 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_DOCK:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Target()->Get_Game_ID(), 0));
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_PROSPECT:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Target()->Get_Game_ID(), 0));
@@ -203,11 +203,11 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_GATE:
 				{
-					bool on = !client->CameraManager->Unknown_79B4F0(3);
+					bool on = !client->CameraManager->Is_State_Allowed(3);
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Target()->Get_Game_ID(), on));
 				}
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_REGISTER:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Target()->Get_Game_ID(), 0));
@@ -250,7 +250,7 @@ bool VerbInterface::Process_Input(int event)
 				G_ASSERT(false);
 				return(false);
 		}
-		vb->Unknown_6607D0();
+		vb->Stop_Flashing();
 		return(true);
 	}
 	char text[129];
@@ -260,17 +260,17 @@ bool VerbInterface::Process_Input(int event)
 }
 
 // NOT EXACT: inline budget (the first Clear_Buttons copy calls size() as the client does, but its erase calls copy() out of line where the client inlines it); the second copy matches
-void VerbInterface::Set_Client_Object(ClientObjectClass *object)
+void VerbInterface::Set_Client_Object(ClientObjectClass *set_target)
 {
 	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
-	if (object != old) {
+	if (set_target != old) {
 		if (old != NULL) {
-			Unknown_5C();
+			Deactivate();
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F6A0(old->Get_Game_ID(), this);
 		}
-		UnknownObjectWatchClass::operator = (object);
-		if (object != NULL) {
+		ObjectWatchClass::operator = (set_target);
+		if (set_target != NULL) {
 
 
 
@@ -291,7 +291,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 
 			G_ASSERT(Buttons.empty());
 			Clear_Buttons();
-			VerbMangerPtr->Unknown_81F610(object->Get_Game_ID(), this);
+			VerbMangerPtr->Unknown_81F610(set_target->Get_Game_ID(), this);
 			Activate();
 		}
 	}
@@ -309,10 +309,10 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 
 	G_ASSERT(is_active);
 	if (is_active) {
-		Unknown_5C();
+		Deactivate();
 	}
 	for (std::set<VerbEnum>::const_iterator it = verbs->begin(); it != verbs->end(); it++) {
-		Add_Verb(*it);
+		Add_Verb_Button(*it);
 	}
 	if (is_active) {
 		Activate();
@@ -324,7 +324,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 {
 	bool is_active = Is_Active();
 	if (is_active) {
-		Unknown_5C();
+		Deactivate();
 	}
 	for (std::set<VerbEnum>::const_iterator it = drops->begin(); it != drops->end(); it++) {
 		int arg = (*it) & 0xFFFF;
@@ -334,7 +334,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 		Update_Verb((VerbEnum)(Verb_Type(*it) + arg));
 	}
 	for (std::set<VerbEnum>::const_iterator it2 = adds->begin(); it2 != adds->end(); it2++) {
-		Add_Verb(*it2);
+		Add_Verb_Button(*it2);
 	}
 	if (is_active) {
 		Activate();
@@ -352,7 +352,7 @@ UIVerbButtonClass *VerbInterface::Find_Button(VerbEnum verb)
 }
 
 
-void VerbInterface::Add_Verb(VerbEnum verb)
+void VerbInterface::Add_Verb_Button(VerbEnum verb)
 {
 
 
@@ -390,9 +390,9 @@ void VerbInterface::Add_Verb(VerbEnum verb)
 
 
 		G_ASSERT(robj);
-		if (robj != NULL && Count < 5) {
-			sprintf(text, "button%02d", Count);
-			RenderObjClass *scan_obj = InterfaceMesh->Peek_Object();
+		if (robj != NULL && ButtonCount < 5) {
+			sprintf(text, "button%02d", ButtonCount);
+			RenderObjClass *scan_obj = Mesh->Peek_Object();
 
 			FAIL_IF(!scan_obj) {
 				REF_PTR_RELEASE(robj);
@@ -405,9 +405,9 @@ void VerbInterface::Add_Verb(VerbEnum verb)
 			Unknown64.Unknown_6870E0(vb, Verb_Type(verb), View, 1, 1);
 			vb->Unknown2C_06 = 0;
 			robj->Release_Ref();
-			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), Count);
-			InterfaceMesh->Unknown_5B8EE0(Count, Count, text, 0, 0, 0, 0, -1);
-			Count++;
+			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);
+			Mesh->Unknown_5B8EE0(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
+			ButtonCount++;
 		}
 	}
 	Update_Verb(verb);
@@ -442,21 +442,21 @@ void VerbInterface::Clear_Buttons()
 {
 	if (Verb_Count(Buttons) != 0) {
 		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
-			InterfaceMesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
-			Unknown64.Unknown_687150(*it);
+			Mesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
+			Unknown64.Remove_Gadget(*it);
 			GadgetClass::Destroy(*it);
 		}
 		Buttons.clear();
-		Count = 0;
-		InterfaceMesh->Unknown_5B9930(-1);
-		InterfaceMesh->Unknown_5B9830();
+		ButtonCount = 0;
+		Mesh->Unknown_5B9930(-1);
+		Mesh->Unknown_5B9830();
 	}
 }
 
 
 UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
 	ButtonGadgetClass(robj, layer, 0x55, 3),
-	Flashed(false)
+	HasFlashed(false)
 {
 	Set_Verb(verb);
 }
@@ -488,16 +488,16 @@ VerbEnum UIVerbButtonClass::Get_Verb()
 
 void UIVerbButtonClass::Start_Flash()
 {
-	if (Verb == VERB_LOOT && !Flashed) {
-		Unknown_6603A0(false, NULL);
-		Flashed = true;
+	if (Verb == VERB_LOOT && !HasFlashed) {
+		Start_Flashing(false, NULL);
+		HasFlashed = true;
 	}
 }
 
 
 void UIVerbButtonClass::Stop_Flash()
 {
-	Unknown_6607D0();
+	Stop_Flashing();
 }
 
 /*

@@ -11,20 +11,20 @@
 #include "local_interface_sort.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-};
+
+
+
+
+
+
+
+
 
 // @0x5850E0
 UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient, int kind) :
 	UIInvClass(sclient, kind),
 	Cpit(cpit),
-	UIMesh(NULL),
+	Mesh(NULL),
 	Unknown0D8(NULL),
 	Slider(NULL),
 	Unknown0E0(false),
@@ -35,8 +35,8 @@ UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient
 // @0x585210
 UICpitInvClass::~UICpitInvClass()
 {
-	delete UIMesh;
-	UIMesh = NULL;
+	delete Mesh;
+	Mesh = NULL;
 	Cpit = NULL;
 	Unknown0D8 = NULL;
 	Slider = NULL;
@@ -74,38 +74,38 @@ void UICpitInvClass::Activate()
 
 
 	FAIL_IF(!View) return;
-	UIMesh->Unknown_5B9290((SimpleSceneClass *)View->Unknown_50());
+	Mesh->Unknown_5B9290((SimpleSceneClass *)View->Unknown_50());
 	if (!Unknown0E0) {
 		Unknown_585840();
 	}
 	Unknown0D8->Enable(true);
-	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
+	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 }
 
 // @0x585440
-void UICpitInvClass::Unknown_5C()
+void UICpitInvClass::Deactivate()
 {
 	Unknown0D8->Enable(false);
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
-	UIMesh->Unknown_5B92B0();
-	UIInvClass::Unknown_5C();
+	Mesh->Unknown_5B92B0();
+	UIInvClass::Deactivate();
 }
 
 // @0x585500
 void UICpitInvClass::Unknown_54()
 {
 	UIInvClass::Unknown_54();
-	UIMesh = new UIMeshClass("PSI09A", 1);
-	RefCountPtr<RenderObjClass> robj = Create_Peek(UIMesh->Peek_Object());
+	Mesh = new UIMeshClass("PSI09A", 1);
+	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
-	Unknown_C4(robj.Peek(), "PSI09A.s%02d", 8);
-	Unknown0D8 = new ButtonGadgetClass(UIMesh, "X_SPECIALS", 0x55, 3);
+	Create_Slots(robj.Peek(), "PSI09A.s%02d", 8);
+	Unknown0D8 = new ButtonGadgetClass(Mesh, "X_SPECIALS", 0x55, 3);
 	GadgetClass::Set_Tooltip(Unknown0D8, "UI_CPIT", "X_SPECIALS");
 	Unknown64.Unknown_6870E0(Unknown0D8, 9, View, 1, 0);
 	Slider = new GadgetInvSlider(this, NULL);
-	Slider->Unknown_66E460(robj, true, 0);
+	Slider->Attach(robj, true, 0);
 	Slider->Unknown_66A300(4, 2);
 	Unknown64.Unknown_6870E0(Slider, 10, View, 1, 0);
 	Unknown_62F4D0(robj, 0xFFF);
@@ -129,9 +129,9 @@ bool UICpitInvClass::Process_Input(int key)
 // @0x5857C0
 void UICpitInvClass::Unknown_60()
 {
-	UIMesh->Unknown_5B9410();
+	Mesh->Process();
 	if (Unknown0E1) {
-		if (UIMesh->Unknown_5BA320(0, !Unknown0E0)) {
+		if (Mesh->Unknown_5BA320(0, !Unknown0E0)) {
 			Slider->Unknown_66FD80(false);
 			Unknown0E1 = false;
 		}
@@ -142,13 +142,13 @@ void UICpitInvClass::Unknown_60()
 // @0x585840
 void UICpitInvClass::Unknown_585840()
 {
-	UIMesh->Unknown_5B9930(-1);
-	UIMesh->Unknown_5B9830();
+	Mesh->Unknown_5B9930(-1);
+	Mesh->Unknown_5B9830();
 	Unknown0E0 = !Unknown0E0;
 	if (Unknown0E0) {
-		UIMesh->Unknown_5B8EE0(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
+		Mesh->Unknown_5B8EE0(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
 	} else {
-		UIMesh->Unknown_5B8EE0(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
+		Mesh->Unknown_5B8EE0(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
 	}
 	Unknown0E1 = true;
 }

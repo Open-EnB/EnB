@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __TEXTGADG_H  // NAME 3 [textgadg.h]: header name assumed from the client's textgadg.cpp
+#ifndef __TEXTGADG_H  // NAME 2 d24 [textgadg.h]: header name assumed from the client's textgadg.cpp
 #define __TEXTGADG_H
 
 #include "gadget.h"
@@ -30,13 +30,20 @@ class FontSysCursor;
 class Font32Bit;
 
 // The text gadgets' flags (the constructors' flags argument, UnknownTextGadgetClass +0x7C): constants in .rdata
-// 0xB08C90-0xB08CC4 (1, 2, 4 ... 0x1000, then 0x2C0), defined in a file not rebuilt yet (textgadg.cpp loads them)
+// 0xB08C90-0xB08CC4 (1, 2, 4 ... 0x1000, then 0x2C0), defined in gadget.cpp (interim, D137; textgadg.cpp loads them)
+extern const int Unknown_B08C90;			// 0xB08C90 (0x1)  // NAME 1: neutral (D10)
+extern const int Unknown_B08C94;			// 0xB08C94 (0x2)  // NAME 1: neutral (D10)
+extern const int Unknown_B08C98;			// 0xB08C98 (0x4: StringEditClass's digits)  // NAME 1: neutral (D10)
+extern const int TextGadgetFlags;			// 0xB08C9C (0x8)  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: neutral (D10)
+extern const int Unknown_B08CA0;			// 0xB08CA0 (0x10)  // NAME 1: neutral (D10)
+extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40: StringEditClass's enter flag)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CAC;			// 0xB08CAC (0x80: the cursor's last argument)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CB0;			// 0xB08CB0 (0x100: the text's x offset from the box)  // NAME 1: neutral (D10)
+extern const int Unknown_B08CB4;			// 0xB08CB4 (0x200)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CB8;			// 0xB08CB8 (0x400: the text scrolled to fit the box)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CBC;			// 0xB08CBC (0x800: the model as given, not its top container)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CC0;			// 0xB08CC0 (0x1000: the cursor blinks)  // NAME 1: neutral (D10)
-extern const int Unknown_B08CC4;			// 0xB08CC4 (0x2C0: the login boxes' flags)  // NAME 1: neutral (D10)
+extern const int TEXT_GADGET_FLAGS;			// 0xB08CC4 (0x2C0: the login boxes' flags)  // NAME 3 agree qwen+sonnet; was Unknown_B08CC4: neutral (D10)
 
 class TextGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
@@ -45,22 +52,22 @@ public:
 	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)
 	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_74(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 1 [on]: neutral
+	virtual void Unknown_74(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 3 agree qwen+sonnet [on]: neutral
 
-	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 3 [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
-	void Set_Text(const char *text, bool append);						// 0x6AA570  // NAME 2: what it does; NAME 1 [text, append]: neutral
+	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 2 builder [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
+	void Set_Text(const char *text, bool append);						// 0x6AA570  // NAME 3 agree qwen+sonnet [text 1 neutral, append 1 neutral]: what it does / neutral
 	void Unknown_6AA5F0();												// 0x6AA5F0 (Hidden gets a star per character; no caller: inlined in 0x6AA340)
 	int Get_Text_Length();												// 0x6AA690  // NAME 2: what it does
-	char *Get_Text();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 2: what it does
+	char *Get_Text();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 3 agree qwen+sonnet: what it does
 	char *Get_Hidden_Text();											// 0x6AA6F0 (a copy of the stars)  // NAME 2: what it does
-	void Set_Unknown3B(bool on) { Unknown3B = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 1: neutral (D10)
+	void Set_Has_Text(bool on) { TextChanged = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 3 agree qwen+sonnet [on 3 agree]; was Set_Unknown3B: neutral (D10)
 
 	StringEditClass *Edit;													// +0x30 (the text)  // NAME 2: what it holds
-	StringEditClass *Hidden;												// +0x34 (the password's stars, 0x6AA5F0)  // NAME 2: what it holds
-	bool Changed;														// +0x38 (0x6AAD10 redraws and clears it)  // NAME 2: what 0x6AAD10 does with it
-	bool Unknown39;														// +0x39 (tab with no next box: ui_login.cpp clears it)
-	bool Unknown3A;														// +0x3A (escape)
-	bool Unknown3B;														// +0x3B (a key changed the text: the focus keeps it)
+	StringEditClass *PasswordEdit;												// +0x34 (the password's stars, 0x6AA5F0)  // NAME 3 agree qwen+sonnet; was Hidden: what it holds
+	bool Dirty;														// +0x38 (0x6AAD10 redraws and clears it)  // NAME 3 agree qwen+sonnet; was Changed: what 0x6AAD10 does with it
+	bool EnterPressed;														// +0x39 (tab with no next box: ui_login.cpp clears it)	// NAME 3 agree qwen+sonnet; was Unknown39
+	bool EscapePressed;														// +0x3A (escape)	// NAME 3 agree qwen+sonnet; was Unknown3A
+	bool TextChanged;														// +0x3B (a key changed the text: the focus keeps it)	// NAME 3 agree qwen+sonnet; was Unknown3B
 	bool Active;														// +0x3C (slot +0x74's)  // NAME 2: what slot +0x74 sets
 	TextGadgetClass *Next;											// +0x40 (tab moves the focus to it)  // NAME 2: what slot +0x2C does with it
 
@@ -72,17 +79,17 @@ class UnknownTextGadgetClass : public TextGadgetClass  // NAME 1: neutral (D10):
 public:
 	UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 5 [string_name]: the assert's; NAME 1 [iface, length, model, flags, chars]: what ui_login.cpp passes (chars: StringEditClass's)
 	virtual ~UnknownTextGadgetClass();											// +0x00 0x6AAB60 (deleting 0x6AAB30)
-	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 1 [layer]: what the windows pass
-	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 1 [on]: neutral
+	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 3 agree qwen+sonnet [on]: neutral
 
-	void Unknown_6AAD10();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)
-	void Set_Unknown58(float scale) { Unknown58 = scale; Changed = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)
-	static char *Unknown_6AB190(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)  // NAME 3 [pwidth, cp]: the asserts'; NAME 1 [string, font]: neutral
+	void Update();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)	// NAME 3 agree qwen+sonnet; was Unknown_6AAD10
+	void Set_Unknown58(float scale) { Unknown58 = scale; Dirty = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)
+	static char *Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)	// NAME 5 thunk probable [pwidth 2, cp 2, string 1, font 1]; was Unknown_6AB190
 
 	RefCountPtr<FontSys> Text;									// +0x44 (0x4E8 bytes, 0x6D47C0: string_name's style on the model)  // NAME 2: what it draws
-	RefCountPtr<RenderObjClass> Model;									// +0x48  // NAME 2: the constructor's model
-	RefCountPtr<FontSysCursor> Cursor;								// +0x4C (fontsys_cursor.cpp's, 0x685680)  // NAME 2: what it is
+	RefCountPtr<RenderObjClass> Model;									// +0x48  // NAME 3 agree qwen+sonnet: the constructor's model
+	RefCountPtr<FontSysCursor> Cursor;								// +0x4C (fontsys_cursor.cpp's, 0x685680)  // NAME 3 agree qwen+sonnet: what it is
 	char Unknown50;														// +0x50 (' ')
 	char Unknown51;														// +0x51 (' ')
 	unsigned int Unknown54;												// +0x54 (GetTickCount at the cursor's last blink)
@@ -90,7 +97,7 @@ public:
 	bool Unknown5C;														// +0x5C (the password's: stars)
 	AABoxClass Box;														// +0x60 (the model's named sub-object's bounding box)  // NAME 2: what it holds
 	float Unknown78;													// +0x78 (the text's x inside the box)
-	unsigned int Flags;													// +0x7C (the constructor's)  // NAME 1: neutral (D10)
+	unsigned int Flags;													// +0x7C (the constructor's)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif // __TEXTGADG_H

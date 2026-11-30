@@ -3,13 +3,13 @@
 #include "quat.h"
 #include <stdio.h>
 
-Packet_7532Class::Packet_7532Class(int game_id, const Matrix3D &transform) :
+GameEditorPositionalUpdatePacketClass::GameEditorPositionalUpdatePacketClass(int game_id, const Matrix3D &transform) :
 	GameID(game_id),
 	Transform(transform)
 {
 }
 
-Packet_7532Class::Packet_7532Class(PacketClass *raw)
+GameEditorPositionalUpdatePacketClass::GameEditorPositionalUpdatePacketClass(PacketClass *raw)
 {
 	raw->Get(&GameID, sizeof(GameID));
 	Quaternion rotation;
@@ -19,7 +19,7 @@ Packet_7532Class::Packet_7532Class(PacketClass *raw)
 	Transform = Matrix3D(rotation, position);
 }
 
-PacketClass *Packet_7532Class::Encode()
+PacketClass *GameEditorPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30002, Get_Data_Size());
 	Quaternion rotation = Build_Quaternion(Transform);
@@ -30,17 +30,17 @@ PacketClass *Packet_7532Class::Encode()
 	return(raw);
 }
 
-int Packet_7532Class::Get_Data_Size()
+int GameEditorPositionalUpdatePacketClass::Get_Data_Size()
 {
 	return(sizeof(GameID) + sizeof(Quaternion) + sizeof(Vector3));
 }
 
-int Packet_7532Class::Print(char *buffer, int)
+int GameEditorPositionalUpdatePacketClass::Print(char *buffer, int)
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorPositionalUpdate", GameID));
 }
 
-bool Packet_7532Class::Process_Packet(void *)
+bool GameEditorPositionalUpdatePacketClass::Process_Packet(void *)
 {
 	return(true);
 }

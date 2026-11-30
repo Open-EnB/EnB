@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 21 (0x0015, ?): vtable 0xB0A61C, constructor 0x887370, 0x14 bytes
-class FirePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Get_Name 'Fire'
+class FirePacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's Get_Name 'Fire'
 {
 public:
 	FirePacketClass(int game_id, char slot);	// 0x887290
@@ -33,12 +33,12 @@ public:
 	virtual bool Unknown_2C() { return(true); }	// +0x2C 0x887300  // NAME 1: neutral (D10)
 	virtual const char *Get_Name() { return("Fire"); }	// +0x30 0x887320  // NAME 2: what the derived classes' return (a name)
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char Slot;	// +0x10  // NAME 3: the client's Print text 'Slot='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	char Slot;	// +0x10  // NAME 2 gen: the client's Print text 'Slot='
 };
 
 // opcode 22 (0x0016, ?): vtable 0xB0979C, constructor 0x887370, 0x1C bytes
-class FireEquippedPacketClass : public FirePacketClass  // NAME 3: the client's Get_Name 'FireEquipped'
+class FireEquippedPacketClass : public FirePacketClass  // NAME 3 agree qwen+sonnet: the client's Get_Name 'FireEquipped'
 {
 public:
 	FireEquippedPacketClass(PacketClass *raw) : FirePacketClass(raw) {}	// inline (the case stores the vtable)

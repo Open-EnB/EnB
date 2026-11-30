@@ -29,7 +29,7 @@ INIManager::INIManager()
 {
 }
 
-INIClass *INIManager::Create(const std::string &name)
+INIClass *INIManager::Create_Definition(const std::string &name)
 {
 	return new INIClass(name.c_str());
 }

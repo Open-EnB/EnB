@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_missn.cpp, the character info window's missions tab (the client's
 // file per its asserts, 'e:\build\beta\G\app\Client\ui_missn.cpp'). Notes at the end of the file.
+#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
 #include "sclient.h"
 #include "rendobj.h"
 #include "texture.h"
@@ -19,28 +20,27 @@
 #include "ui_missn.h"
 #include "..\shared\auxdata\auxdata.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
-#include "aux_roots.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-};
-#include "..\shared\auth_product.h"
-// intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
-class InterfaceUnknown58Class  // NAME 1: neutral (D10)
-{
-public:
-	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);	// 0x686CC0
-};
 
-// ui_talkt_space.cpp's talk tree window (SpaceClientClass +0x1298), as far as this file reads it
-class SpaceTalkTreeInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
-{
-};
+#include "aux_roots.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
+
+
+
+
+
+
+
+
+#include "..\shared\auth_product.h"
+
+
+
+
+
+
+#include "ui_talkt_space.h"	// SpaceTalkTreeInterface (SpaceClientClass +0x1298)
+
+
+
 
 // (the current missions are aux_roots.h's DeltaMission: ID +0x120, IsForfeitable +0x5F4, IsComplete +0x67C, IsFailed +0x704, IsExpired +0x78C)
 
@@ -56,7 +56,7 @@ MissionInterface::MissionInterface(SpaceClientClass *client) :
 	DescriptionPanel(NULL),
 	StandardBttnTexture(NULL),
 	SelectedBttnTexture(NULL),
-	UnknownB8(NULL),
+	Slider(NULL),
 	UnknownBC(0),
 	UnknownC0(false),
 	UnknownC4(NULL),
@@ -72,13 +72,13 @@ MissionInterface::~MissionInterface()
 {
 	REF_PTR_RELEASE(StandardBttnTexture);
 	REF_PTR_RELEASE(SelectedBttnTexture);
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown_BE67C4->Remove(DescriptionPanel);
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(DescriptionPanel);
 	Unknown_BE67BC->Unload("fa_TSI22A.ini");
 	REF_PTR_RELEASE(DescriptionPanel);
 	REF_PTR_RELEASE(UnknownC4);
-	if (UnknownB8) {
-		UnknownB8->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+	if (Slider) {
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
@@ -123,9 +123,9 @@ void MissionInterface::Unknown_54()
 	FAIL_IF(!DescriptionPanel) return;
 
 	DescriptionPanel->Set_Hidden(true);
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
-	Unknown_BE67C4->Add(DescriptionPanel);
+	Unknown58.Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(DescriptionPanel);
 
 	for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
 		char name[32];
@@ -159,7 +159,7 @@ void MissionInterface::Unknown_54()
 	Unknown_5BB4F0(button);
 	forfeit->Release_Ref();
 	if (UnknownD8[4]->Is_Enabled()) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
@@ -171,15 +171,15 @@ void MissionInterface::Unknown_54()
 	gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(gadget, 7, View, 1, 0);
 
-	UnknownB8 = new GadgetSlider(false);
-	UnknownB8->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
-	Unknown64.Unknown_6870E0(UnknownB8, 6, View, 1, 0);
+	Slider = new GadgetSlider(false);
+	Slider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	Unknown64.Unknown_6870E0(Slider, 6, View, 1, 0);
 
 	Initialize();
 }
 
 // auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline C *Unknown_Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 1: neutral (D10)
+template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)
 
 
 
@@ -196,14 +196,14 @@ void MissionInterface::Activate()
 }
 
 // 0x5C4C40
-void MissionInterface::Unknown_5C()
+void MissionInterface::Deactivate()
 {
 	if (Active) {
 		if (UnknownC4 && UnknownC4->Active) {
-			UnknownC4->Unknown_5C();
+			UnknownC4->Deactivate();
 		}
-		Unknown_5C5DB0(-1);
-		Unknown5BB320Class::Unknown_5C();
+		Select_Mission(-1);
+		Unknown5BB320Class::Deactivate();
 	}
 }
 
@@ -217,7 +217,7 @@ void MissionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
-	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
+	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
 	if (missions && missions->Unknown70 > 1) {
 		Unknown_5C5330(false);
 	} else {
@@ -237,7 +237,7 @@ void MissionInterface::Unknown_60()
 	}
 	if (!on) {
 		if (UnknownD8[4]->Is_Enabled() != false) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
@@ -245,7 +245,7 @@ void MissionInterface::Unknown_60()
 		}
 	} else {
 		if (UnknownD8[4]->Is_Enabled() != true) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(true);
 			if (font) {
 				font->Set_Hidden(false);
@@ -262,10 +262,10 @@ bool MissionInterface::Process_Input(int key)
 	if (key >= 1 && key <= MISSIONS_PER_PAGE) {
 		int index = key - 1;
 		if (index == CurrentMission) {
-			Unknown_5C5DB0(-1);
+			Select_Mission(-1);
 		} else {
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-			Unknown_5C5DB0(index);
+			Select_Mission(index);
 		}
 		return(true);
 	}
@@ -280,7 +280,7 @@ bool MissionInterface::Process_Input(int key)
 			return(true);
 		case 6:
 			{
-				int value = UnknownB8->Value;
+				int value = Slider->Value;
 				if (UnknownBC != value) {
 					UnknownBC = value;
 					Unknown_5C5330(true);
@@ -335,7 +335,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 // 0x5C5330
 void MissionInterface::Unknown_5C5330(bool arg)
 {
-	std::vector<DeltaMission *> missions;
+	std::vector<DeltaMission *> missions;	// NAME 3 agree qwen+sonnet
 	Unknown_5C4FC0(missions);
 	int count = missions.size();
 	while (UnknownBC && UnknownBC + MISSIONS_PER_PAGE > count) {
@@ -356,14 +356,14 @@ void MissionInterface::Unknown_5C5330(bool arg)
 		if (update) {
 			Unknown_5C5500(i);
 			if (i == CurrentMission) {
-				Unknown_5C5DB0(CurrentMission);
+				Select_Mission(CurrentMission);
 			}
 		} else {
 			Render_Time(i, true);
 		}
 	}
-	UnknownB8->Unknown_66FA90((float)count, 3.0f, true);
-	GadgetSlider *slider = UnknownB8;
+	Slider->Set_Range((float)count, 3.0f, true);
+	GadgetSlider *slider = Slider;
 	int page = UnknownBC;
 	if ((int)slider->Value != page) {
 		slider->Set_Value((float)page, false);
@@ -397,17 +397,17 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	FAIL_IF(cur_mission_idx >= MISSIONS_PER_PAGE) return;
 	char num_name[64];
 	sprintf(num_name, "%d_TSI22A", cur_mission_idx + 1);
-	FontSys *mission_num_font = Unknown_BE67C4->Get_Style(num_name, InterfaceMesh->Peek_Mesh_Object());
+	FontSys *mission_num_font = TheFontManager->Get_Style(num_name, InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!mission_num_font) return;
 	char title_name[64];
 	sprintf(title_name, "WRAP_Title%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *title_grp = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
+	ManagedFontClass *title_grp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!title_grp) return;
 	char desc_name[64];
 	sprintf(desc_name, "WRAP_DESC%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *textgrp = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
+	ManagedFontClass *textgrp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!textgrp) return;
 
@@ -426,7 +426,7 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	int stage = mission->Stage.Value;
 	int stage_idx = stage - 1;
 
-	mission_num_font->Unknown_6CE420(0, "%d", UnknownBC + 1 + cur_mission_idx);
+	mission_num_font->Set_Text(0, "%d", UnknownBC + 1 + cur_mission_idx);
 	title_grp->Unknown_6D0A70(title_name, name);
 
 	std::string text;
@@ -476,7 +476,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 	char name[64];
 	sprintf(name, "Time%02d_TSI22A", cur_mission_idx);
-	FontSys *time_font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
+	FontSys *time_font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 
 
 
@@ -493,17 +493,17 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 			time = mission->ExpirationTime.Value.Get();
 		}
 	}
-	time -= ((ClientClass *)Client)->Unknown10BC;
+	time -= ((ClientClass *)Client)->CurrentTime;
 	if (time > 0) {
 		int secs = time / 1000;
 		int minutes = secs / 60;
 		if (minutes) {
-			time_font->Unknown_6CE420(0, "%d:%02d", minutes / 60, minutes % 60);
+			time_font->Set_Text(0, "%d:%02d", minutes / 60, minutes % 60);
 		} else {
-			time_font->Unknown_6CE420(0, "%d secs", secs);
+			time_font->Set_Text(0, "%d secs", secs);
 		}
 	} else {
-		time_font->Unknown_6CE420(0, " ");
+		time_font->Set_Text(0, " ");
 	}
 }
 
@@ -512,13 +512,13 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 // 0x5C5DB0
 // Two devices without bytes, neither known to be the client's text (measured 2026-11-25, attempts.py show 0x5C5DB0): (1) the summary load is written at the end of both branches of the failure test: VC6 counts both as uses of the mission, then merges the equal tails into the one load the client has; with the reward local the client's code shows (Reward held in esi across the 'Reward: ' append) that one use keeps the mission in ebx and this in ebp (without it this takes ebx for the whole function); (2) the dead reads at the end bring the appends' inline / out-of-line mix to the client's: 9 append calls, the loop's inline
-void MissionInterface::Unknown_5C5DB0(int new_mission)
+void MissionInterface::Select_Mission(int new_mission)
 {
 	if (UnknownC4 && UnknownC4->Active) {
-		UnknownC4->Unknown_5C();
+		UnknownC4->Deactivate();
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
@@ -544,7 +544,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	DeltaMission *mission = CurrentMissions[CurrentMission];
 	if (!mission) {
-		Unknown_5C5DB0(NO_CURRENT_MISSION);
+		Select_Mission(NO_CURRENT_MISSION);
 		return;
 	}
 	if (!DescriptionPanel->Is_Hidden()) {
@@ -583,7 +583,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		text += step;
 		text += "\n";
 	}
-	ManagedFontClass *grp = Unknown_BE67C4->Find(DescriptionPanel);
+	ManagedFontClass *grp = TheFontManager->Find(DescriptionPanel);
 	if (grp) {
 		Unknown_Strip_Tags(text);
 		grp->Unknown_6D0A70("WRAP_DESC_DETAIL_TSI22A", text.c_str());
@@ -602,14 +602,14 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		UnknownC0 = true;
 		label = "Forfeit";
 	}
-	FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+	FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 	if (label) {
 		if (font) {
 			font->Change_Text(label, 0);
 		}
 		if (!sclient->Unknown1298 || !sclient->Unknown1298->Active) {
 			if (UnknownD8[4]->Is_Enabled() != true) {
-				FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+				FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 				UnknownD8[4]->Enable(true);
 				if (font) {
 					font->Set_Hidden(false);
@@ -618,7 +618,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		}
 	} else {
 		if (UnknownD8[4]->Is_Enabled()) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
@@ -663,18 +663,18 @@ void MissionInterface::Unknown_5C6610()
 		FAIL_IF(!sclient) return;
 
 		if (sclient->Unknown1298 && sclient->Unknown1298->Active) {
-			UnknownC4->Unknown_5C();
+			UnknownC4->Deactivate();
 			return;
 		}
 		switch (UnknownC4->Unknown_5890B0("UI_MISSN")) {
 			case 0:
 				break;
 			case 1:
-				UnknownC4->Unknown_5C();
+				UnknownC4->Deactivate();
 				Unknown_5C66D0();
 				break;
 			default:
-				UnknownC4->Unknown_5C();
+				UnknownC4->Deactivate();
 				break;
 		}
 	}
@@ -690,21 +690,21 @@ void MissionInterface::Unknown_5C66D0()
 	FAIL_IF(!Client) return;
 
 	DeltaMission *const &m = CurrentMissions[CurrentMission];
-	int playerid = ((ClientClass *)Client)->Unknown1138;
+	int playerid = ((ClientClass *)Client)->PlayerID;
 	if (UnknownC0) {
 		((ClientClass *)Client)->Send_Packet(&MissionForfeitPacketClass(playerid, m->ID.Value));
 		SoundLibrary::Play_2D_Sound("Mission_Forfeited", 2);
 	} else {
 		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
-	Unknown_5C5DB0(-1);
+	Select_Mission(-1);
 }
 
 // 0x5C68C0
 void MissionInterface::Unknown_5C68C0(bool arg)
 {
 	if (UnknownD8[4]->Is_Enabled() != arg) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		if (arg) {
 			UnknownD8[4]->Enable(true);
 			if (font) font->Set_Hidden(false);

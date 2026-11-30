@@ -61,10 +61,10 @@
 
 
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight (0, 0, 0 off: 0x55E070)  // NAME 1 [robj, a, b, c]: as ui_group.cpp's
-bool Unknown_496490(RenderObjClass *robj, bool unknown);	// 0x496490 (ro_funcs.cpp, cdecl: 0x55E070 highlights the avatar under the pointer)  // NAME 1 [robj, unknown]: neutral
-void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (cdecl): the pointer's position, 0..1  // NAME 1 [x, y]: as scriptedmovie.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+#include "ui_group.h"
+#include "..\shared\ro_funcs.h"
+#include "..\input\input.h"
+
 // (FlashingGadgetEvent, the client's RTTI name 0xB7C068: gadget.h)
 
 
@@ -77,7 +77,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE
 
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -113,7 +113,7 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 
 
 // charview.h's CharacterViewClass (the view's slot +0x28), avatar.h's AvatarClass (the five avatars)
-// and env_map_manager.h's EnvironmentMapManagerClass (the view's +0x3A4)
+// and env_map_manager.h's EnvMapManagerClass (the view's +0x3A4)
 #include "charview.h"
 #include "env_map_manager.h"
 
@@ -277,7 +277,7 @@ class LoginTaskClass;
 
 
 
-extern const int Unknown_B08CAC; extern const int Unknown_B08CBC; extern const int Unknown_B08CC0;	// NAME 1: neutral (D10): what 0x55F760's edit box gets (or'ed)
+
 
 
 
@@ -293,37 +293,37 @@ extern const int Unknown_B08CAC; extern const int Unknown_B08CBC; extern const i
 // 0x55C650
 AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
 	InterfaceClass(view, (int)layer.Peek_Scene()),
-	Unknown084(NULL), Unknown088(NULL), Unknown08C(0), Unknown090(-1),
+	CharacterView(NULL), LoginTask(NULL), Unknown08C(0), SelectedSlot(-1),
 	Unknown094(false), Unknown095(false), Unknown096(false), Unknown097(false), Unknown098(false),
-	Unknown0EC(0), Unknown0F0(0), Unknown0F4(-1),
+	DeleteCountdown(0), Unknown0F0(0), Unknown0F4(-1),
 	Unknown0F8(false), Unknown0F9(false), Unknown0FA(false), Unknown0FB(false), Unknown0FC(false), Unknown0FD(false),
-	Unknown100(-1), Layer(&layer), Unknown118(NULL), Unknown120(false)
+	HighlightedSlot(-1), Layer(&layer), ReferralButton(NULL), ReferralPending(false)
 {
 	InterfaceSortScopeClass sort(this);
 	memset(Unknown09C, 0, sizeof(Unknown09C));
 	int i;
 	for (i = 0; i < 2; i++) {
-		Unknown10C[i] = NULL;
+		ReferralButtons[i] = NULL;
 	}
-	Unknown114 = NULL;
+	ReferralEditBox = NULL;
 	for (i = 0; i < 5; i++) {
-		Unknown0BC[i] = NULL;
-		Unknown0D0[i] = NULL;
-		Unknown0E4[i] = false;
+		Avatars[i] = NULL;
+		AvatarGadgets[i] = NULL;
+		SlotUsed[i] = false;
 	}
-	Unknown084 = (CharacterViewClass *)View->Unknown_28();
-	Unknown088 = (LoginTaskClass *)Unknown084->Unknown14->Unknown_08();
-	Unknown084->Unknown_67A250();
-	Unknown084->Unknown_67ACE0(0);
-	Unknown084->Unknown_67AB20(0, "FE12A");
-	RenderObjClass *model = Unknown084->ViewRObjs[0];
-	Unknown084->Unknown_67AB20(1, "FE01C");
-	Unknown084->Unknown_67AB20(2, "FE_ROOM");
-	Unknown084->Unknown_67B7A0(1);
-	Unknown084->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
-	Unknown084->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
+	CharacterView = (CharacterViewClass *)View->Unknown_28();
+	LoginTask = (LoginTaskClass *)CharacterView->Unknown14->Unknown_08();
+	CharacterView->Unknown_67A250();
+	CharacterView->Unknown_67ACE0(0);
+	CharacterView->Unknown_67AB20(0, "FE12A");
+	RenderObjClass *model = CharacterView->ViewRObjs[0];
+	CharacterView->Unknown_67AB20(1, "FE01C");
+	CharacterView->Unknown_67AB20(2, "FE_ROOM");
+	CharacterView->Unknown_67B7A0(1);
+	CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
+	CharacterView->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
 	Unknown_BE67BC->Load("FA_FE12A.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	for (i = 0; i < 8; i++) {
 		char name[64];
 		strcpy(name, Unknown_B7B8E0[i]);
@@ -336,23 +336,23 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	}
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)10);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)7);
-	if (Unknown088->Unknown1138) {
+	if (LoginTask->ReferralAvailable) {
 		RenderObjClass *robj = model->Get_Sub_Object_By_Name("click_me");
 		Unknown_496AE0(robj, 0);
-		Unknown118 = new ButtonGadgetClass(robj, layer, 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown118, 0x11, View, 1, 1);
+		ReferralButton = new ButtonGadgetClass(robj, layer, 0x55, 3);
+		Unknown64.Unknown_6870E0(ReferralButton, 0x11, View, 1, 1);
 		robj->Release_Ref();
 	} else {
-		Unknown118 = NULL;
+		ReferralButton = NULL;
 		Unknown_55FE50(false);
 	}
 	Unknown_55E370(1);
-	if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-		Unknown084->Unknown_67AE20(1);
+	if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+		CharacterView->Unknown_67AE20(1);
 	}
 	Unknown0FC = true;
-	Unknown_55EF90();
-	Unknown084->Unknown3A4->Unknown_760770(100001, true);
+	Disable_Buttons();
+	CharacterView->EnvironmentMapManager->Unknown_760770(100001, true);
 	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::Unknown_55F6D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->connect(0, new UIAvselCallbackClass(this, function));
@@ -361,7 +361,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 // 0x55CCC0
 AvatarSelectionInterface::~AvatarSelectionInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	int i;
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i]) {
@@ -369,24 +369,24 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 			Unknown09C[i] = NULL;
 		}
 	}
-	if (Unknown118) {
-		GadgetClass::Destroy(Unknown118);
-		Unknown118 = NULL;
+	if (ReferralButton) {
+		GadgetClass::Destroy(ReferralButton);
+		ReferralButton = NULL;
 	}
 	for (i = 0; i < 5; i++) {
-		if (Unknown0D0[i]) {
-			GadgetClass::Destroy(Unknown0D0[i]);
-			Unknown0D0[i] = NULL;
+		if (AvatarGadgets[i]) {
+			GadgetClass::Destroy(AvatarGadgets[i]);
+			AvatarGadgets[i] = NULL;
 		}
-		if (Unknown0BC[i]) {
-			Unknown0BC[i]->Remove();
-			Unknown0BC[i]->Release_Ref();
-			Unknown0BC[i] = NULL;
+		if (Avatars[i]) {
+			Avatars[i]->Remove();
+			Avatars[i]->Release_Ref();
+			Avatars[i] = NULL;
 		}
 	}
-	Unknown_BE67C4->Remove(Unknown084->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("FA_FE12A.ini");
-	Unknown084->Unknown_67A9B0(0);
+	CharacterView->Unknown_67A9B0(0);
 	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::Unknown_55F6D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	UIAvselCallbackClass callback(this, function);
@@ -396,36 +396,36 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 // 0x55CEA0
 void AvatarSelectionInterface::Unknown_60()
 {
-	Unknown_55E070();
+	Update_Highlight();
 	Unknown_55D9C0();
-	if (Unknown114) {
-		Unknown114->Unknown_6AAD10();
+	if (ReferralEditBox) {
+		ReferralEditBox->Update();
 	}
 	float elapsed = (WW3D::Get_Frame_Time()) * 0.001f;
 	if (Unknown0F0 > 0.0f && (Unknown0F0 -= elapsed) < 0.0f) {
 		Unknown0F0 = 0.0f;
 		if (!Unknown0F9) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 	}
-	if (Unknown0EC > 0.0f) {
-		Unknown0EC -= elapsed;
-		if (Unknown0EC < 0.0f) {
-			Unknown0EC = 0.0f;
+	if (DeleteCountdown > 0.0f) {
+		DeleteCountdown -= elapsed;
+		if (DeleteCountdown < 0.0f) {
+			DeleteCountdown = 0.0f;
 			if (Unknown0F4 > -1) {
-				Unknown088->Selected = Unknown0F4;
-				Unknown088->Unknown_50();
+				LoginTask->Selected = Unknown0F4;
+				LoginTask->Unknown_50();
 				Unknown0F4 = -1;
 				Unknown0F0 = 30.0f;
-				Unknown_55EF90();
+				Disable_Buttons();
 				return;
 			}
-		} else if (Unknown0EC < 0.7f && Unknown0F4 > -1) {
-			if (!Unknown0BC[Unknown0F4]->Unknown_7863E0()) {
-				Unknown0BC[Unknown0F4]->Unknown_786370(true);
+		} else if (DeleteCountdown < 0.7f && Unknown0F4 > -1) {
+			if (!Avatars[Unknown0F4]->Unknown_7863E0()) {
+				Avatars[Unknown0F4]->Unknown_786370(true);
 			}
 		}
-		Unknown_55EF90();
+		Disable_Buttons();
 	}
 }
 
@@ -434,7 +434,7 @@ void AvatarSelectionInterface::Unknown_60()
 bool AvatarSelectionInterface::Process_Input(int key)
 {
 	if (Unknown0F4 > -1 || Unknown0F0 != 0.0f) {
-		Unknown_55EF90();
+		Disable_Buttons();
 		return true;
 	}
 	if (Unknown0F8 || Unknown0F9 || Unknown0FA || Unknown0FB || Unknown0FC || Unknown0FD || Unknown095 || Unknown094) {
@@ -444,87 +444,87 @@ bool AvatarSelectionInterface::Process_Input(int key)
 		int previous;
 		switch (key) {
 			case 17:
-				Unknown_55EF90();
+				Disable_Buttons();
 				Unknown_55F760();
 				return false;
 			case 1: case 2: case 3: case 4: case 5:
 				SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 				if (Unknown096) {
-					Unknown0BC[Unknown090]->Unknown_784A50("/normal", 0, 0);
+					Avatars[SelectedSlot]->Unknown_784A50("/normal", 0, 0);
 				}
-				previous = Unknown090;
-				Unknown090 = key - 1;
-				Unknown_55ED20();
-				if (Unknown090 != previous) Unknown_55E8E0(); return true;
+				previous = SelectedSlot;
+				SelectedSlot = key - 1;
+				Enable_Buttons();
+				if (SelectedSlot != previous) Update_Selection(); return true;
 			case 11: case 12: case 13: case 14: case 15:
 				SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 				if (Unknown096) {
-					Unknown0BC[Unknown090]->Unknown_784A50("/normal", 0, 0);
+					Avatars[SelectedSlot]->Unknown_784A50("/normal", 0, 0);
 				}
-				previous = Unknown090;
-				Unknown090 = key - 11;
-				Unknown_55ED20();
-				if (Unknown090 != previous) Unknown_55E8E0(); return true;
+				previous = SelectedSlot;
+				SelectedSlot = key - 11;
+				Enable_Buttons();
+				if (SelectedSlot != previous) Update_Selection(); return true;
 			case 6:
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
-				if (Unknown090 >= 0) {
-					Unknown0BC[Unknown090]->Unknown_784A50("/angry please no", 1, 0);
-					Unknown084->Get_Unknown034()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
+				if (SelectedSlot >= 0) {
+					Avatars[SelectedSlot]->Unknown_784A50("/angry please no", 1, 0);
+					CharacterView->Get_Message_Box()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
 					Unknown097 = true;
 					Unknown0F9 = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 				return true;
 			case 7:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-				if (Unknown090 >= 0) {
+				if (SelectedSlot >= 0) {
 					Unknown08C = 7;
-					Unknown088->Selected = Unknown090;
-					if (Unknown0E4[Unknown090]) {
+					LoginTask->Selected = SelectedSlot;
+					if (SlotUsed[SelectedSlot]) {
 
-						if (Unknown088->Is_Registered_Character()) {
-							TutorialManagerClass::Instance->Write_Completed_File();
-							Unknown088->Unknown_5C();
+						if (LoginTask->Is_Registered_Character()) {
+							TutorialManagerClass::TheTutorialManager->Write_Completed_File();
+							LoginTask->Unknown_5C();
 						} else {
-							Unknown084->Set_Avatar_Description(Unknown088->Get_Avatar_Descs()[Unknown088->Get_Selected()]);
-							Unknown084->Set_Unknown244(Unknown088->Unknown088C[Unknown088->Selected]); Unknown084->Get_Unknown1B0(); Unknown084->Get_Unknown1B0(); Unknown084->Get_Unknown1B0();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
-							Unknown084->Unknown_67ACE0(1);
-							Unknown084->Unknown1CC[1] = true;
-							Unknown084->Unknown1CC[2] = true;
-							Unknown088->Go_Next_Step();
+							CharacterView->Set_Avatar_Description(LoginTask->Get_Avatar_Descs()[LoginTask->Get_Selected()]);
+							CharacterView->Set_Ship_Desc(LoginTask->ShipDescs[LoginTask->Selected]); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
+							CharacterView->Unknown_67ACE0(1);
+							CharacterView->Unknown1CC[1] = true;
+							CharacterView->Unknown1CC[2] = true;
+							LoginTask->Go_Next_Step();
 						}
 					} else {
-						if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-							Unknown084->Unknown_67AE60(1);
+						if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+							CharacterView->Unknown_67AE60(1);
 						}
 						Unknown0FD = true;
-						Unknown_55EF90();
+						Disable_Buttons();
 					}
 				}
 				return true;
 			case 8:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				if (Unknown096) {
-					if (Unknown0BC[Unknown090]) {
-						Unknown0BC[Unknown090]->Unknown_784A50("/normal", 0, 0);
+					if (Avatars[SelectedSlot]) {
+						Avatars[SelectedSlot]->Unknown_784A50("/normal", 0, 0);
 					}
-					Unknown090 = -1;
+					SelectedSlot = -1;
 					Unknown_8C();
 				} else {
 					Unknown08C = 8;
-					if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-						Unknown084->Unknown_67AE60(1);
+					if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+						CharacterView->Unknown_67AE60(1);
 					}
 					Unknown0FD = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 				return true;
 
 			case 10:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-				Unknown084->Unknown_67B270();
+				CharacterView->Unknown_67B270();
 				Unknown0F9 = true;
-				Unknown_55EF90();
+				Disable_Buttons();
 				return true;
 
 
@@ -536,31 +536,31 @@ bool AvatarSelectionInterface::Process_Input(int key)
 		SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 		switch (key) {
 			case 1: case 8:
-				Unknown11C = "";
+				ReferralName = "";
 				Unknown_55FBB0();
-				Unknown_55ED20();
+				Enable_Buttons();
 				return false;
 			case 4:
-				Unknown114->Unknown_74(true);
+				ReferralEditBox->Unknown_74(true);
 				return false;
 			case 2:
 				{
-					char *text = Unknown114->Get_Text();
-					Unknown11C = text;
-					Unknown11C.Trim();
+					char *text = ReferralEditBox->Get_Text();
+					ReferralName = text;
+					ReferralName.Trim();
 					delete text;
 				}
-				if (strcmp(Unknown11C, "") == 0) {
-					Unknown084->Get_Unknown034()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
+				if (strcmp(ReferralName, "") == 0) {
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
 					return false;
 				}
-				if (stricmp(Unknown11C, Unknown088->Ticket_Info.EA_Customer.c_str()) == 0) {
-					Unknown084->Get_Unknown034()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+				if (stricmp(ReferralName, LoginTask->Ticket_Info.EA_Customer.c_str()) == 0) {
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 					return false;
 				}
 				Unknown_55FBB0();
-				Unknown088->Send_Referrer(Unknown11C);
-				Unknown120 = true;
+				LoginTask->Send_Referrer(ReferralName);
+				ReferralPending = true;
 				return false;
 		}
 
@@ -570,147 +570,147 @@ bool AvatarSelectionInterface::Process_Input(int key)
 // 0x55D9C0
 void AvatarSelectionInterface::Unknown_55D9C0()
 {
-	if (Unknown120 && Unknown088->Referrer_Result) {
-		switch (Unknown088->Referrer_Result) {
+	if (ReferralPending && LoginTask->Referrer_Result) {
+		switch (LoginTask->Referrer_Result) {
 			case 2:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
 				break;
 			case 3:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
 				break;
 			case 4:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
 				break;
 			case 5:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
 				break;
 			case 6:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 				break;
 			case 1:
-				Unknown084->Unknown34->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
+				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
-		if (!Unknown088->Unknown1138) {
-			Unknown118 = NULL;
+		if (!LoginTask->ReferralAvailable) {
+			ReferralButton = NULL;
 			Unknown_55FE50(false);
 		}
-		Unknown_55ED20();
-		Unknown120 = false;
+		Enable_Buttons();
+		ReferralPending = false;
 	}
 	if (Unknown095 || Unknown094) {
-		Unknown_55EF90();
+		Disable_Buttons();
 	}
 	for (int i = 0; i < 5; i++) {
-		if (Unknown0BC[i]) {
-			Unknown0BC[i]->Unknown_1C4();
+		if (Avatars[i]) {
+			Avatars[i]->Unknown_1C4();
 		}
 	}
-	if (Unknown095 && Unknown084->Unknown_67AEA0(1)) {
+	if (Unknown095 && CharacterView->Unknown_67AEA0(1)) {
 		Unknown095 = false;
 		Unknown096 = true;
-		Unknown0BC[Unknown090]->Unknown_784A50("/happy at your service", 1, 0);
-		Unknown_55ED20();
+		Avatars[SelectedSlot]->Unknown_784A50("/happy at your service", 1, 0);
+		Enable_Buttons();
 	}
-	if (Unknown094 && Unknown084->Unknown_67AEA0(1)) {
+	if (Unknown094 && CharacterView->Unknown_67AEA0(1)) {
 		Unknown094 = false;
 		Unknown_55FE50(true);
-		if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-10")) {
-			Unknown084->Unknown_67ADD0(1);
+		if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-10")) {
+			CharacterView->Unknown_67ADD0(1);
 		}
-		if (Unknown090 < 0) {
-			Unknown_55ED20();
-			Unknown_55E8E0();
+		if (SelectedSlot < 0) {
+			Enable_Buttons();
+			Update_Selection();
 		} else if (Unknown08C != 7 && Unknown08C != 8) {
-			if (Unknown0E4[Unknown090]) {
+			if (SlotUsed[SelectedSlot]) {
 				Unknown_88();
-				Unknown_55EF90();
-			} else if (Unknown090 < 5 && Unknown098) {
+				Disable_Buttons();
+			} else if (SelectedSlot < 5 && Unknown098) {
 				Unknown08C = 7;
-				if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-					Unknown084->Unknown_67AE60(1);
+				if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+					CharacterView->Unknown_67AE60(1);
 				}
 				Unknown0FD = true;
-				Unknown_55EF90();
+				Disable_Buttons();
 			} else {
-				Unknown090 = -1;
+				SelectedSlot = -1;
 				Unknown08C = 0;
-				Unknown_55ED20();
+				Enable_Buttons();
 			}
 		} else {
-			if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-				Unknown084->Unknown_67AE60(1);
+			if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+				CharacterView->Unknown_67AE60(1);
 			}
 			Unknown0FD = true;
-			Unknown_55EF90();
+			Disable_Buttons();
 		}
 	}
-	if (Unknown088->Unknown001D) {
+	if (LoginTask->Unknown001D) {
 		Unknown_55E370(false);
-		Unknown088->Unknown001D = false;
-		Unknown_55EF90();
+		LoginTask->Unknown001D = false;
+		Disable_Buttons();
 		Unknown0F0 = 3.0f;
 	}
-	if (Unknown0FA && Unknown084->Unknown_67AEA0(0)) {
+	if (Unknown0FA && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0FA = false;
 	}
-	if (Unknown0FB && Unknown084->Unknown_67AEA0(0)) {
+	if (Unknown0FB && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0FB = false;
 	}
-	if (!Unknown0FA && Unknown0FC && Unknown084->Unknown_67AEA0(1)) {
+	if (!Unknown0FA && Unknown0FC && CharacterView->Unknown_67AEA0(1)) {
 		Unknown0FC = false;
-		Unknown_55ED20();
-		if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-10")) {
-			Unknown084->Unknown_67ADD0(1);
+		Enable_Buttons();
+		if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-10")) {
+			CharacterView->Unknown_67ADD0(1);
 		}
 	}
-	if (!Unknown0FB && Unknown0FD && Unknown084->Unknown_67AEA0(1)) {
-		Unknown084->Unknown_67ACE0(1);
-		Unknown084->Unknown1CC[1] = true;
-		Unknown084->Unknown1CC[2] = true;
+	if (!Unknown0FB && Unknown0FD && CharacterView->Unknown_67AEA0(1)) {
+		CharacterView->Unknown_67ACE0(1);
+		CharacterView->Unknown1CC[1] = true;
+		CharacterView->Unknown1CC[2] = true;
 		if (Unknown0F4 > -1) {
-			Unknown088->Selected = Unknown0F4;
-			Unknown088->Unknown_50();
+			LoginTask->Selected = Unknown0F4;
+			LoginTask->Unknown_50();
 			Unknown0F4 = -1;
 		}
 		if (Unknown08C == 7) {
-			Unknown088->Go_Next_Step();
+			LoginTask->Go_Next_Step();
 		} else {
-			Unknown088->Go_Back_Step();
+			LoginTask->Go_Back_Step();
 		}
 	}
-	if (Unknown084->Unknown_67B2B0()) {
+	if (CharacterView->Unknown_67B2B0()) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 	}
 	if (Unknown097) {
-		int answer = Unknown084->Unknown34->Unknown_5890B0("YES_NO");
+		int answer = CharacterView->Unknown34->Unknown_5890B0("YES_NO");
 		if (answer) {
-			Unknown084->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			Unknown0F9 = false;
 			Unknown097 = false;
 			if (answer == 1) {
-				Unknown0E4[Unknown090] = false;
-				Unknown0BC[Unknown090]->Unknown_784A50("you'll pay for this", 1, 0);
-				Unknown0BC[Unknown090]->Unknown_7896B0(1);
-				Unknown0EC = 3.2f;
-				Unknown0F4 = Unknown090;
+				SlotUsed[SelectedSlot] = false;
+				Avatars[SelectedSlot]->Unknown_784A50("you'll pay for this", 1, 0);
+				Avatars[SelectedSlot]->Unknown_7896B0(1);
+				DeleteCountdown = 3.2f;
+				Unknown0F4 = SelectedSlot;
 				Unknown_8C();
 			} else {
-				Unknown0BC[Unknown090]->Unknown_784A50("/happy yeah", 1, 0);
-				Unknown_55ED20();
+				Avatars[SelectedSlot]->Unknown_784A50("/happy yeah", 1, 0);
+				Enable_Buttons();
 			}
 		}
 	}
-	if (Unknown084->Unknown34->Active && !Unknown0F9) {
+	if (CharacterView->Unknown34->Active && !Unknown0F9) {
 		Unknown0F9 = true;
-		Unknown_55EF90();
-	} else if (!Unknown084->Unknown34->Active && Unknown0F9) {
+		Disable_Buttons();
+	} else if (!CharacterView->Unknown34->Active && Unknown0F9) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 		if (Unknown08C == 7) {
 			Unknown08C = 0;
@@ -720,7 +720,7 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 
 // NOT EXACT: register (0.78; the else branch's vtable load in eax, the client's in edx)
 // 0x55E070
-void AvatarSelectionInterface::Unknown_55E070()
+void AvatarSelectionInterface::Update_Highlight()
 {
 	bool highlighted = false;
 	int highlight = -1;
@@ -730,10 +730,10 @@ void AvatarSelectionInterface::Unknown_55E070()
 		float x, y;
 		Unknown_42ECF0(&x, &y);
 		for (int i = 0; i < 5; i++) {
-			if (Unknown0D0[i] && Unknown0D0[i]->Is_Over(x, y) && Unknown090 != i && y < 0.85f) {
+			if (AvatarGadgets[i] && AvatarGadgets[i]->Is_Over(x, y) && SelectedSlot != i && y < 0.85f) {
 				highlighted = true;
 				for (int j = 0; j < 5; j++) {
-					GadgetClass *gadget = Unknown0D0[j];
+					GadgetClass *gadget = AvatarGadgets[j];
 					if (j == i) {
 						if (gadget) {
 							robj = gadget->As_RObjGadget()->RObj;
@@ -749,15 +749,15 @@ void AvatarSelectionInterface::Unknown_55E070()
 		}
 	}
 	if (!highlighted) {
-		Unknown100 = -1;
+		HighlightedSlot = -1;
 		for (int i = 0; i < 5; i++) {
-			if (Unknown0D0[i]) {
-				robj = Unknown0D0[i]->As_RObjGadget()->RObj;
+			if (AvatarGadgets[i]) {
+				robj = AvatarGadgets[i]->As_RObjGadget()->RObj;
 				Unknown_496110(robj, 0.0f, 0.0f, 0.0f);
 			}
 		}
-	} else if (Unknown100 != highlight) {
-		Unknown100 = highlight;
+	} else if (HighlightedSlot != highlight) {
+		HighlightedSlot = highlight;
 		SoundLibrary::Play_2D_Sound("Avatar_Highlight", 2);
 	}
 }
@@ -765,10 +765,10 @@ void AvatarSelectionInterface::Unknown_55E070()
 // 0x55E2E0
 void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool selected)
 {
-	FontSys *textptr = Unknown_BE67C4->Get_Style(Unknown_B7B904[text], Unknown084->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style(Unknown_B7B904[text], CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text(string, 0);
-	textptr->Unknown_6CE910(selected);
+	textptr->Set_Has_Focus(selected);
 }
 
 
@@ -777,44 +777,44 @@ void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool
 // 0x55E370
 void AvatarSelectionInterface::Unknown_55E370(bool active)
 {
-	LoginCharacterClass *chars = Unknown088->Characters;
-	AvatarDescriptionClass *descs = Unknown088->Unknown0350;
+	LoginCharacterClass *chars = LoginTask->Characters;
+	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
-		if (!Unknown0E4[i]) {
-			if (Unknown0BC[i]) {
-				Unknown0BC[i]->Remove();
-				Unknown0BC[i]->Release_Ref();
-				Unknown0BC[i] = NULL;
+		if (!SlotUsed[i]) {
+			if (Avatars[i]) {
+				Avatars[i]->Remove();
+				Avatars[i]->Release_Ref();
+				Avatars[i] = NULL;
 			}
-			if (Unknown0D0[i]) {
-				Unknown64.Unknown_687150(Unknown0D0[i]);
-				GadgetClass::Destroy(Unknown0D0[i]);
-				Unknown0D0[i] = NULL;
+			if (AvatarGadgets[i]) {
+				Unknown64.Remove_Gadget(AvatarGadgets[i]);
+				GadgetClass::Destroy(AvatarGadgets[i]);
+				AvatarGadgets[i] = NULL;
 			}
 			if (chars[i].ID != 0) {
-				Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == Unknown090);
-				Unknown0E4[i] = true;
+				Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == SelectedSlot);
+				SlotUsed[i] = true;
 				AvatarDescriptionClass *desc = new AvatarDescriptionClass(descs[i]);
-				Unknown0BC[i] = new AvatarClass(desc, true, false, Unknown084->Get_Unknown3A4());
-				if (Unknown0BC[i]) {
+				Avatars[i] = new AvatarClass(desc, true, false, CharacterView->Get_Unknown3A4());
+				if (Avatars[i]) {
 					char name[64];
 					sprintf(name, "DUDE%02d", i);
-					Unknown084->ViewRObjs[1]->Add_Sub_Object_To_Bone(Unknown0BC[i], name);
-					Unknown0BC[i]->Unknown_77E3D0(1);
-					Unknown0D0[i] = new ButtonGadgetClass(Unknown0BC[i]->Peek_Body_Obj(), *Unknown084->Get_Unknown070(), 0x55, 0);
-					Unknown0D0[i]->Unknown2C_0A = true;
-					Unknown0D0[i]->Set_Last_Sort_Group(true);
-					Unknown64.Unknown_6870E0(Unknown0D0[i], i + 11, View, 1, 1);
+					CharacterView->ViewRObjs[1]->Add_Sub_Object_To_Bone(Avatars[i], name);
+					Avatars[i]->Unknown_77E3D0(1);
+					AvatarGadgets[i] = new ButtonGadgetClass(Avatars[i]->Peek_Body_Obj(), *CharacterView->Get_Layer(), 0x55, 0);
+					AvatarGadgets[i]->Unknown2C_0A = true;
+					AvatarGadgets[i]->Set_Last_Sort_Group(true);
+					Unknown64.Unknown_6870E0(AvatarGadgets[i], i + 11, View, 1, 1);
 				}
 				delete desc;
 			} else {
-				Unknown_55E2E0(i, "New Character", i == Unknown090);
-				Unknown0E4[i] = false;
+				Unknown_55E2E0(i, "New Character", i == SelectedSlot);
+				SlotUsed[i] = false;
 			}
 		}
 	}
@@ -824,36 +824,36 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 }
 
 // 0x55E8E0
-void AvatarSelectionInterface::Unknown_55E8E0()
+void AvatarSelectionInterface::Update_Selection()
 {
-	AvatarDescriptionClass *descs = Unknown088->Unknown0350;
-	Unknown_55ED20();
+	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
+	Enable_Buttons();
 	for (int i = 0; i < 5; i++) {
-		if (Unknown0E4[i]) {
-			if (i == Unknown090) {
+		if (SlotUsed[i]) {
+			if (i == SelectedSlot) {
 				if (Unknown096) {
 					Unknown_8C();
 				} else {
 					Unknown_88();
 				}
 			}
-			Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == Unknown090);
+			Unknown_55E2E0(i, descs[i].Get_Full_Name().c_str(), i == SelectedSlot);
 		} else {
-			if (i == Unknown090) {
+			if (i == SelectedSlot) {
 				Unknown08C = 7;
-				Unknown088->Selected = Unknown090;
+				LoginTask->Selected = SelectedSlot;
 				if (Unknown096) {
 					Unknown098 = true;
 					Unknown_8C();
 				} else {
-					if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-						Unknown084->Unknown_67AE60(1);
+					if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+						CharacterView->Unknown_67AE60(1);
 					}
 					Unknown0FD = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 			}
-			Unknown_55E2E0(i, "New Character", i == Unknown090);
+			Unknown_55E2E0(i, "New Character", i == SelectedSlot);
 		}
 	}
 }
@@ -861,17 +861,17 @@ void AvatarSelectionInterface::Unknown_55E8E0()
 // 0x55EBD0
 void AvatarSelectionInterface::Unknown_88()
 {
-	if (Unknown090 >= 0 && Unknown0E4[Unknown090]) {
+	if (SelectedSlot >= 0 && SlotUsed[SelectedSlot]) {
 		Unknown_55FE50(false);
 		char name[32];
-		sprintf(name, "FE01C.FE01C-%d", Unknown090 + 5);
-		if (Unknown084->Unknown_67AD30(1, name)) {
-			Unknown084->Unknown_67AE20(1);
+		sprintf(name, "FE01C.FE01C-%d", SelectedSlot + 5);
+		if (CharacterView->Unknown_67AD30(1, name)) {
+			CharacterView->Unknown_67AE20(1);
 			Unknown095 = true;
-			Unknown_55EF90();
+			Disable_Buttons();
 			Unknown0F9 = true;
-			Unknown084->Unknown_67AD30(0, "FE12A.FE12A-1");
-			Unknown084->Unknown_67AE20(0);
+			CharacterView->Unknown_67AD30(0, "FE12A.FE12A-1");
+			CharacterView->Unknown_67AE20(0);
 		}
 		Unknown_55F140();
 	}
@@ -880,28 +880,28 @@ void AvatarSelectionInterface::Unknown_88()
 // 0x55ECB0
 void AvatarSelectionInterface::Unknown_8C()
 {
-	if (Unknown084->Unknown1D4[1].Anim) {
-		Unknown084->Unknown_67AE60(1);
+	if (CharacterView->Animations[1].Anim) {
+		CharacterView->Unknown_67AE60(1);
 		Unknown094 = true;
 		Unknown096 = false;
-		Unknown_55EF90();
+		Disable_Buttons();
 		Unknown0F9 = true;
-		Unknown084->Unknown_67AE60(0);
+		CharacterView->Unknown_67AE60(0);
 	}
 }
 
 // 0x55ED20
-void AvatarSelectionInterface::Unknown_55ED20()
+void AvatarSelectionInterface::Enable_Buttons()
 {
 	int i;
 	FontSys *text;
 	if (BuddyReferralUI) {
 		for (i = 0; i < 2; i++) {
-			if (Unknown10C[i]) {
-				Unknown10C[i]->Enable(true);
-				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+			if (ReferralButtons[i]) {
+				ReferralButtons[i]->Enable(true);
+				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
-					text->Unknown_Set_2FC(1.0f);
+					text->Set_Alpha(1.0f);
 				}
 			}
 		}
@@ -910,52 +910,52 @@ void AvatarSelectionInterface::Unknown_55ED20()
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && !Unknown09C[i]->Is_Enabled()) {
 			Unknown09C[i]->Enable(true);
-			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], Unknown084->Peek_Model());
+			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(1.0f);
+				text->Set_Alpha(1.0f);
 			}
 		}
 	}
-	if (Unknown118 && !Unknown118->Is_Enabled()) {
-		Unknown118->Enable(true);
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", Unknown084->Peek_Model());
+	if (ReferralButton && !ReferralButton->Is_Enabled()) {
+		ReferralButton->Enable(true);
+		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(1.0f);
+			text->Set_Alpha(1.0f);
 		}
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralText", Unknown084->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(1.0f);
+			text->Set_Alpha(1.0f);
 		}
 	}
-	if (Unknown090 < 0 || !Unknown0E4[Unknown090]) {
+	if (SelectedSlot < 0 || !SlotUsed[SelectedSlot]) {
 		Unknown09C[5]->Enable(false);
-		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[5], Unknown084->Peek_Model());
+		text = TheFontManager->Get_Style(Unknown_B7B904[5], CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
-	if (Unknown090 < 0) {
+	if (SelectedSlot < 0) {
 		Unknown09C[6]->Enable(false);
-		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[6], Unknown084->Peek_Model());
+		text = TheFontManager->Get_Style(Unknown_B7B904[6], CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 	Unknown0F9 = false;
 }
 
 // 0x55EF90
-void AvatarSelectionInterface::Unknown_55EF90()
+void AvatarSelectionInterface::Disable_Buttons()
 {
 	int i;
 	FontSys *text;
 	if (BuddyReferralUI) {
 		for (i = 0; i < 2; i++) {
-			if (Unknown10C[i]) {
-				Unknown10C[i]->Enable(false);
-				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+			if (ReferralButtons[i]) {
+				ReferralButtons[i]->Enable(false);
+				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
-					text->Unknown_Set_2FC(0.33f);
+					text->Set_Alpha(0.33f);
 				}
 			}
 		}
@@ -964,21 +964,21 @@ void AvatarSelectionInterface::Unknown_55EF90()
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && Unknown09C[i]->Is_Enabled()) {
 			Unknown09C[i]->Enable(false);
-			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], Unknown084->Peek_Model());
+			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(0.33f);
+				text->Set_Alpha(0.33f);
 			}
 		}
 	}
-	if (Unknown118 && Unknown118->Is_Enabled()) {
-		Unknown118->Enable(false);
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", Unknown084->Peek_Model());
+	if (ReferralButton && ReferralButton->Is_Enabled()) {
+		ReferralButton->Enable(false);
+		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralText", Unknown084->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 }
@@ -1039,31 +1039,31 @@ void AvatarSelectionInterface::Unknown_55EF90()
 // 0x55F140
 void AvatarSelectionInterface::Unknown_55F140()
 {
-	LoginCharacterClass *chars = Unknown088->Characters;
-	if (Unknown090 == -1 || !Unknown0E4[Unknown090]) {
+	LoginCharacterClass *chars = LoginTask->Characters;
+	if (SelectedSlot == -1 || !SlotUsed[SelectedSlot]) {
 		return;
 	}
-	FontSys *textptr = Unknown_BE67C4->Get_Style("fe12_Race_Title", Unknown084->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style("fe12_Race_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	int race = Unknown0BC[Unknown090]->Desc.Race;
+	int race = Avatars[SelectedSlot]->Desc.Race;
 	textptr->Change_Text(Unknown_B7B928[race], 0);
 
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_Prof_Title", Unknown084->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	textptr->Change_Text(Unknown_B7B934[Unknown0BC[Unknown090]->Desc.Profession + race * 3], 0);
+	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Desc.Profession + race * 3], 0);
 
 
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_Level_Title", Unknown084->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Level_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	char level[64];
-	sprintf(level, "Level: %d", chars[Unknown090].Level_Combat + chars[Unknown090].Level_Explore + chars[Unknown090].Level_Trade);
+	sprintf(level, "Level: %d", chars[SelectedSlot].Level_Combat + chars[SelectedSlot].Level_Explore + chars[SelectedSlot].Level_Trade);
 	textptr->Change_Text(level, 0);
 
-	ManagedFontClass *font = Unknown_BE67C4->Find(Unknown084->Peek_Model());
+	ManagedFontClass *font = TheFontManager->Find(CharacterView->Peek_Model());
 	if (font) {
-		const char *sector = chars[Unknown090].Sector_Name;
+		const char *sector = chars[SelectedSlot].Sector_Name;
 		if (strlen(sector)) {
 			char location[0x78];
 			_snprintf(location, sizeof(location), "Location: %s", sector);
@@ -1081,14 +1081,14 @@ void AvatarSelectionInterface::Unknown_55F140()
 
 
 
-	std::list<LoginGalaxyClass> galaxies = Unknown088->Galaxies;
+	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
 	galaxies.size();	// dead reads: they spend the inline budget the client spends here, so the FAIL_IF's ~list
 	galaxies.size();	// inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line
-	textptr = Unknown_BE67C4->Get_Style("fe12_Server_Title", Unknown084->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text("", 0);
 	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
-		if ((*it).ID == chars[Unknown090].Galaxy_ID && strlen((*it).Name)) {
+		if ((*it).ID == chars[SelectedSlot].Galaxy_ID && strlen((*it).Name)) {
 			float capacity = (unsigned int)(*it).Unknown58 * 0.9f;
 			if (capacity == 0.0f) {
 				capacity = 1.0f;
@@ -1118,11 +1118,11 @@ void AvatarSelectionInterface::Unknown_55F140()
 // 0x55F680
 void AvatarSelectionInterface::Unknown_55F680()
 {
-	if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-		Unknown084->Unknown_67AE60(1);
+	if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
+		CharacterView->Unknown_67AE60(1);
 	}
 	Unknown0FD = true;
-	Unknown_55EF90();
+	Disable_Buttons();
 }
 
 // 0x55F6D0
@@ -1134,7 +1134,7 @@ void AvatarSelectionInterface::Unknown_55F6D0(FlashingGadgetEvent *event, Gadget
 	GadgetClass *gadget = event->Gadget;
 	FAIL_IF(!gadget)
 		return;
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 	}
 }
@@ -1153,28 +1153,28 @@ void AvatarSelectionInterface::Unknown_55F6D0(FlashingGadgetEvent *event, Gadget
 // 0x55F760
 void AvatarSelectionInterface::Unknown_55F760()
 {
-	Unknown_5C();
-	Unknown11C = "";
-	RenderObjClass *model = Unknown084->Peek_Model();
+	Deactivate();
+	ReferralName = "";
+	RenderObjClass *model = CharacterView->Peek_Model();
 	BuddyReferralUI = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("BUDDYREF1"));
 	G_ASSERT(BuddyReferralUI);
 	model->Add_Sub_Object(BuddyReferralUI.Peek());
 	Unknown_BE67BC->Load("fc_buddyref1.ini");
-	Unknown_BE67C4->Add(BuddyReferralUI);
+	TheFontManager->Add(BuddyReferralUI);
 	for (int i = 0; i < 2; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(BuddyReferralUI->Get_Sub_Object_By_Name(Unknown_B7B958[i]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Unknown10C[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown10C[i], i + 1, View, 1, 0);
+		ReferralButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
+		Unknown64.Unknown_6870E0(ReferralButtons[i], i + 1, View, 1, 0);
 	}
-	Unknown114 = new UnknownTextGadgetClass(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
-	Unknown114->Unknown_28(Layer);
-	Unknown114->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
-	Unknown114->Set_Text("", false);
-	Unknown114->Unknown5C = false;
-	Unknown114->Unknown3B = true;
-	Unknown114->Unknown_74(true);
-	Unknown64.Unknown_6870E0(Unknown114, 4, View, 1, 0);
+	ReferralEditBox = new UnknownTextGadgetClass(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
+	ReferralEditBox->Unknown_28(Layer);
+	ReferralEditBox->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+	ReferralEditBox->Set_Text("", false);
+	ReferralEditBox->Unknown5C = false;
+	ReferralEditBox->TextChanged = true;
+	ReferralEditBox->Unknown_74(true);
+	Unknown64.Unknown_6870E0(ReferralEditBox, 4, View, 1, 0);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)2);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 	InterfaceClass::Activate();
@@ -1202,16 +1202,16 @@ void AvatarSelectionInterface::Unknown_55F760()
 // 0x55FBB0
 void AvatarSelectionInterface::Unknown_55FBB0()
 {
-	Unknown_5C();
-	Unknown64.Unknown_687150(Unknown114);
-	Unknown114 = NULL;
+	Deactivate();
+	Unknown64.Remove_Gadget(ReferralEditBox);
+	ReferralEditBox = NULL;
 	for (int i = 0; i < 2; i++) {
-		Unknown64.Unknown_687150(Unknown10C[i]);
-		Unknown10C[i] = NULL;
+		Unknown64.Remove_Gadget(ReferralButtons[i]);
+		ReferralButtons[i] = NULL;
 	}
-	Unknown_BE67C4->Remove(BuddyReferralUI.Peek());
+	TheFontManager->Remove(BuddyReferralUI.Peek());
 	Unknown_BE67BC->Unload("fc_buddyref1.ini");
-	RenderObjClass *model = Unknown084->Peek_Model();
+	RenderObjClass *model = CharacterView->Peek_Model();
 	G_ASSERT(BuddyReferralUI);
 	model->Remove_Sub_Object(BuddyReferralUI.Peek());
 	BuddyReferralUI = NULL;
@@ -1232,33 +1232,33 @@ void AvatarSelectionInterface::Unknown_55FBB0()
 
 
 // 0x55FDC0
-void AvatarSelectionInterface::Unknown_55FDC0(bool on)
+void AvatarSelectionInterface::Unknown_55FDC0(bool enabled)
 {
 	for (int i = 0; i < 2; i++) {
-		if (Unknown10C[i]) {
-			Unknown10C[i]->Enable(on);
-			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+		if (ReferralButtons[i]) {
+			ReferralButtons[i]->Enable(enabled);
+			FontSys *text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 			if (text) {
-				text->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+				text->Set_Alpha(enabled ? 1.0f : 0.33f);
 			}
 		}
 	}
 }
 
 // 0x55FE50
-void AvatarSelectionInterface::Unknown_55FE50(bool on)
+void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 {
-	int hidden = !on;
-	if (!Unknown088->Unknown1138) hidden = true;
-	RefCountPtr<RenderObjClass> robj = Create_Get(Unknown084->Peek_Model()->Get_Sub_Object_By_Name("click_me"));
+	int hidden = !enabled;
+	if (!LoginTask->ReferralAvailable) hidden = true;
+	RefCountPtr<RenderObjClass> robj = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("click_me"));
 	G_ASSERT(robj);
 	robj->Set_Hidden(hidden);
 
-	FontSys *textptr = Unknown_BE67C4->Get_Style("fe12_ReferralText", Unknown084->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 	G_ASSERT(textptr);
 	textptr->Set_Hidden(hidden);
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_ReferralButton", Unknown084->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 	G_ASSERT(textptr);
 	textptr->Set_Hidden(hidden);
 }

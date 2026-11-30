@@ -55,7 +55,7 @@ GadgetListManagerClass::~GadgetListManagerClass()
 	G_ASSERT(GroupLists.empty());
 }
 
-bool GadgetListManagerClass::Unknown_661610(InterfaceClass *iface)
+bool GadgetListManagerClass::Has_Gadgets(InterfaceClass *iface)
 {
 	GadgetListType *list = &Unknown0C[iface];
 	if (list->size() == 0) {
@@ -66,7 +66,7 @@ bool GadgetListManagerClass::Unknown_661610(InterfaceClass *iface)
 		return(false);
 	}
 	GroupLists.remove(list);
-	Unknown_661B40(list);
+	Add_Group_List(list);
 	return(true);
 }
 
@@ -78,9 +78,9 @@ bool GadgetListManagerClass::Unknown_661610(InterfaceClass *iface)
 
 
 
-void GadgetListManagerClass::Unknown_661700(GadgetClass *gadget)
+void GadgetListManagerClass::Add_Gadget(GadgetClass *gadget)
 {
-	GadgetListType *list = Unknown_661BB0(gadget, true);
+	GadgetListType *list = Get_Gadget_List(gadget, true);
 	FAIL_IF(!list) return;
 	GadgetListType::iterator it;
 	for (it = list->begin(); it != list->end(); ++it) {
@@ -93,11 +93,11 @@ void GadgetListManagerClass::Unknown_661700(GadgetClass *gadget)
 }
 
 
-void GadgetListManagerClass::Unknown_6617E0(GadgetClass *gadget)
+void GadgetListManagerClass::Remove_Gadget(GadgetClass *gadget)
 {
-	GadgetListType *list = Unknown_661BB0(gadget, false);
+	GadgetListType *list = Get_Gadget_List(gadget, false);
 	FAIL_IF(!list) return;
-	Unknown3C.clear();
+	GadgetsUnderPointer.clear();
 	int size = list->size();
 	list->remove(gadget);
 
@@ -113,11 +113,11 @@ void GadgetListManagerClass::Unknown_6617E0(GadgetClass *gadget)
 
 
 
-GadgetClass *GadgetListManagerClass::Unknown_661940(const char *name)
+GadgetClass *GadgetListManagerClass::Find_Gadget_By_Name(const char *name)
 {
 	FAIL_IF(!name) return(NULL);
 	GadgetListIteratorClass it(this);
-	GadgetClass *gadget;
+	GadgetClass *gadget;	// NAME 3 agree qwen+sonnet
 	while ((gadget = it.Get()) != NULL) {
 		if (gadget->Unknown24 && strcmp(gadget->Unknown24, name) == 0) {
 			return(gadget);
@@ -133,17 +133,17 @@ GadgetClass *GadgetListManagerClass::Unknown_661940(const char *name)
 
 GadgetClass *GadgetListManagerClass::Unknown_661AA0(bool shown, bool flag)
 {
-	for (std::vector<GadgetClass *>::iterator it = Unknown3C.begin(); it != Unknown3C.end(); ++it) {
-		GadgetClass *gadget = *it;
+	for (std::vector<GadgetClass *>::iterator it = GadgetsUnderPointer.begin(); it != GadgetsUnderPointer.end(); ++it) {
+		GadgetClass *gadget = *it;	// NAME 3 agree qwen+sonnet
 		FAIL_IF(!gadget) continue;
-		if ((!shown || gadget->Is_Enabled()) && gadget->Is_Unknown2C_02() && gadget->Is_Unknown2C_04() == flag) {
+		if ((!shown || gadget->Is_Enabled()) && gadget->Is_Mouse_Over() && gadget->Is_Unknown2C_04() == flag) {
 			return(gadget);
 		}
 	}
 	return(NULL);
 }
 
-void GadgetListManagerClass::Unknown_661B40(GadgetListType *list)
+void GadgetListManagerClass::Add_Group_List(GadgetListType *list)
 {
 	GroupLists.insert(++GroupLists.begin(), list);
 }
@@ -164,7 +164,7 @@ void GadgetListManagerClass::Unknown_661B40(GadgetListType *list)
 
 
 
-GadgetListType *GadgetListManagerClass::Unknown_661BB0(GadgetClass *gadget, bool add)
+GadgetListType *GadgetListManagerClass::Get_Gadget_List(GadgetClass *gadget, bool add)
 {
 	FAIL_IF(!gadget) return(NULL);
 	GadgetListType *list;
@@ -176,7 +176,7 @@ GadgetListType *GadgetListManagerClass::Unknown_661BB0(GadgetClass *gadget, bool
 		list = &Unknown0C[gadget->Get_Interface()];
 		if (list->size() == 0) {
 			if (add) {
-				Unknown_661B40(list);
+				Add_Group_List(list);
 			} else {
 
 
@@ -215,18 +215,18 @@ GadgetListIteratorClass::GadgetListIteratorClass(GadgetListManagerClass *manager
 	Manager(manager)
 {
 	FAIL_IF(!Manager) return;
-	Unknown_661DA0(true);
+	Next_List(true);
 }
 
 // 0x661D70
-GadgetListIteratorClass::GadgetListIteratorClass(const GadgetListIteratorClass &other) :	// NAME 1 [other]: neutral
+GadgetListIteratorClass::GadgetListIteratorClass(const GadgetListIteratorClass &other) :	// NAME 3 agree qwen+sonnet [other]: neutral
 	Manager(other.Manager),
 	ListIt(other.ListIt),
 	GadgetIt(other.GadgetIt)
 {
 }
 
-bool GadgetListIteratorClass::Unknown_661DA0(bool first)
+bool GadgetListIteratorClass::Next_List(bool first)
 {
 	if (first) {
 		ListIt = Manager->GroupLists.begin();
@@ -256,7 +256,7 @@ GadgetListIteratorClass &GadgetListIteratorClass::operator ++()
 	if (ListIt != Manager->GroupLists.end()) {
 		++GadgetIt;
 		if (GadgetIt == (*ListIt)->end()) {
-			Unknown_661DA0(false);
+			Next_List(false);
 		}
 	}
 	return(*this);

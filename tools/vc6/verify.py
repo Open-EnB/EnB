@@ -70,14 +70,22 @@ def compile_and_match(paths, tag, ambiguous=None, tiebreak=None, shared=None, ex
     'short_known', the short functions credited at an address the run knows (D188: pairs like any exact
     result; a COMDAT one is also in the file's `shared` list)."""
     hold_lock()
-    out = os.path.join(vc6lock.WORK, tag)
+    objs, text = compile_objects(paths, os.path.join(vc6lock.WORK, tag))
+    found = credit(objs, paths, ambiguous, tiebreak, shared, extern_called, called_out)
+    return found, text
+
+
+def compile_objects(paths, out, extra_flags=''):
+    """compile_and_match's compile: (object paths, compiler output), the objects in the folder `out` (emptied
+    first). extra_flags: appended to every cl line (residue.py's /FI of a key-shift header)."""
     if os.path.isdir(out):
         shutil.rmtree(out)
     app = APP_LIBS.get(lib_of(paths[0])) if paths else None
     if app:
         root = dest(lib_of(paths[0]))
         rc, text = vc6.compile_sources(paths, tree_includes(), defines=app['defines'], out=out,
-                                       flags=flags_for(paths), extra_sync=[d for d, _, _ in os.walk(root)] + late_sync(),
+                                       flags=flags_for(paths) + extra_flags,
+                                       extra_sync=[d for d, _, _ in os.walk(root)] + late_sync(),
                                        source_alias=(REPO, app['file_root']))
     else:
         groups = collections.defaultdict(list)
@@ -85,9 +93,16 @@ def compile_and_match(paths, tag, ambiguous=None, tiebreak=None, shared=None, ex
             groups[flags_of(p)].append(p)
         rc, text = 0, ''
         for fl, ps in groups.items():
-            r, t = vc6.compile_sources(ps, tree_includes(), out=out, flags=fl, extra_sync=late_sync())
+            r, t = vc6.compile_sources(ps, tree_includes(), out=out, flags=fl + extra_flags, extra_sync=late_sync())
             rc, text = rc or r, text + t
     objs = [os.path.join(out, f) for f in os.listdir(out)] if os.path.isdir(out) else []
+    return objs, text
+
+
+def credit(objs, paths, ambiguous=None, tiebreak=None, shared=None, extern_called=None, called_out=None):
+    """compile_and_match's match: {file key: set(addresses)} of the objects OBJS compiled from PATHS (the other
+    arguments as compile_and_match's)."""
+    app = APP_LIBS.get(lib_of(paths[0])) if paths else None
     found = collections.defaultdict(set)
     own = {}
     res = match_objects(image(), objs, app and app['region'], callers=True, extern_called=extern_called,
@@ -110,7 +125,7 @@ def compile_and_match(paths, tag, ambiguous=None, tiebreak=None, shared=None, ex
             ambiguous.setdefault(key_of(r['object']), set()).add(r['addresses'][0])
     for p in paths:
         found.setdefault(key_of(p), set())
-    return found, text
+    return found
 
 
 def verify(state, libs=None):

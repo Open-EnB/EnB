@@ -7,8 +7,8 @@
 
 #include "..\shared\unknown_4a1590.h"
 
-static char *VendorTypeNames[] = { "Weapon", "System", "Core", "Consumable", "Junk", "Component", "Resource", "BlackMarket" };	// 0xBB10D8  // NAME 1: what it holds
-static char *AmbientTypeNames[] = { "None", "Npc", "Vendor", "Bartender" };	// 0xBB10F8  // NAME 1: what it holds
+static char *VendorTypeNames[] = { "Weapon", "System", "Core", "Consumable", "Junk", "Component", "Resource", "BlackMarket" };	// 0xBB10D8  // NAME 3 agree qwen+sonnet: what it holds
+static char *AmbientTypeNames[] = { "None", "Npc", "Vendor", "Bartender" };	// 0xBB10F8  // NAME 3 agree qwen+sonnet: what it holds
 
 
 
@@ -46,7 +46,7 @@ char *Value_To_String(char *buf, int size, VendorTypeEnum r)
 {
 	FAIL_IF(r <= VENDOR_TYPE_INVALID) return("invalid");
 	FAIL_IF(r >= VENDOR_TYPE_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, VendorTypeNames[r]));
+	return(Safe_Strncpy(buf, size, VendorTypeNames[r]));
 }
 
 
@@ -84,7 +84,7 @@ char *Value_To_String(char *buf, int size, AmbientTypeEnum r)
 {
 	FAIL_IF(r <= AMBIENT_TYPE_INVALID) return("invalid");
 	FAIL_IF(r >= AMBIENT_TYPE_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, AmbientTypeNames[r]));
+	return(Safe_Strncpy(buf, size, AmbientTypeNames[r]));
 }
 
 /*

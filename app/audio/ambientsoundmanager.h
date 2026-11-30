@@ -20,7 +20,7 @@ class Matrix3D;
 // (2-D) or attached to a bone of a model (3-D). 0x2C bytes (BridgeSoundManagerClass's first own member is at +0x2C).
 // The class and its member names LoopingSounds, RandomSounds, NumChannels, CurrentChannel, and the sounds'
 // RenderObj and Sound, are the client's (ambientsoundmanager.cpp's FAIL_IF / G_ASSERT texts, l.84-577).
-class AmbientSoundManagerClass  // NAME 3: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2)
+class AmbientSoundManagerClass  // NAME 2 d24: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2)
 {
 public:
 	// a sound started at random intervals (0x28 bytes, made at 0x434C60; the destructor 0x4346C0 is the compiler's)
@@ -32,8 +32,8 @@ public:
 		int MinDelay;		// +0x10: milliseconds  // NAME 2: the ini's MinDelay%d
 		int MaxDelay;		// +0x14  // NAME 2: the ini's MaxDelay%d
 		int NextTime;		// +0x18: when it plays next (the time passed in + a random delay)  // NAME 2: what it holds
-		float MinPan;		// +0x1C: 0.5 until set  // NAME 2: the ini's MinPan%d
-		float MaxPan;		// +0x20  // NAME 2: the ini's MaxPan%d
+		float MinPan;		// +0x1C: 0.5 until set  // NAME 3 agree qwen+sonnet: the ini's MinPan%d
+		float MaxPan;		// +0x20  // NAME 3 agree qwen+sonnet: the ini's MaxPan%d
 		bool Positional;	// +0x24: played with Play_3D_Sound at the transform 0x435610 is given  // NAME 2: what it selects
 	};
 
@@ -78,7 +78,7 @@ public:
 	void Set_Pending_Channel(int channel);	// 0x435F80: channel started by the next update, after the playing sounds end  // NAME 2: what it does
 	void Stop_Sounds(int fade_out);			// 0x435FA0 (l.577): Stop, or Fade_Out when fade_out is not 0  // NAME 2: what it does
 
-	std::vector<AudibleSoundClass *> PlayingSounds;				// +0x00: a reference held to each  // NAME 2: what it holds
+	std::vector<AudibleSoundClass *> PlayingSounds;				// +0x00: a reference held to each  // NAME 3 agree qwen+sonnet: what it holds
 	std::vector<std::string> *LoopingSounds;					// +0x10: new[NumChannels]; names of 2-D looping sounds
 	std::vector<RandomSoundStruct *> *RandomSounds;				// +0x14: new[NumChannels]
 	std::vector<LoopingSound3DStruct *> *LoopingSounds3D;		// +0x18: new[NumChannels]  // NAME 2: as LoopingSounds, attached to a model

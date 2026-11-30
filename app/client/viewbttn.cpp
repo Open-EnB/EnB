@@ -13,15 +13,15 @@
 #include "..\packets\pkmove.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
-inline bool Unknown_Cpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 1: neutral (D10)
+#include "..\input\input.h"	// Unknown_42EC60
+inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
 // NOT EXACT: the client keeps an EH state around the new UnknownAFE0B8Class (a byte state store before Get_Bool, attempts.csv); ours has none
 ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewClass *view) :
 	RectangleGadgetClass(x, y, width, height, 0xFF),
 	View(view),
 	ThrottleRightMouse(true),
-	Unknown49(false),
-	Unknown4A(false),
+	IsMovingForward(false),
+	IsTurning(false),
 	Unknown4C(NULL),
 	Unknown50(0),
 	Unknown54(0),
@@ -172,16 +172,16 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	} else if (mask & 0x44) {
 		Unknown_6C();
 	}
-	RadarSystemClass *radar = View->Radar; ClientObjectClass *hover = radar->Hover;	// NAME 1 [radar]: the view's Radar
+	RadarSystemClass *radar = View->Radar; ClientObjectClass *hover = radar->Hover;	// NAME 3 agree qwen+sonnet [radar]: the view's Radar
 	bool turn = (!shift && ((mask & 0x20) || ((mask & 0x10) && hover == NULL)));
 	bool lock_speed = false;
 	bool lock_orient = false;
-	Unknown_57D6C0(sclient, &lock_speed, &lock_orient);
+	Get_Lock_States(sclient, &lock_speed, &lock_orient);
 	if (!turn || (lock_orient && lock_speed)) {
-		mouse->Unknown_515120(2);
+		mouse->Set_Cursor(2);
 	} else {
-		Unknown4A = true;
-		if (!lock_orient && Unknown4C->Unknown_00(sclient->Unknown10BC, x, y)) {
+		IsTurning = true;
+		if (!lock_orient && Unknown4C->Unknown_00(sclient->CurrentTime, x, y)) {
 			float turn_intensity = (x - 0.5f) + (x - 0.5f);
 			float tilt_intensity = (y - 0.5f) * -2.0f;
 			sclient->Send_Packet(&TurnPacketClass(avatar, turn_intensity));
@@ -189,18 +189,18 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 			sclient->Unknown_745D50(turn_intensity, tilt_intensity);
 		}
 		if (!lock_speed) {
-			if (!ThrottleRightMouse || Unknown_Cpit_Moving(View)) {
-				Unknown49 = false;
+			if (!ThrottleRightMouse || Is_Cockpit_Moving(View)) {
+				IsMovingForward = false;
 			} else if (x > 0.25f && x < 0.75 && y > 0.2f && y < 0.8) {
-				if (!Unknown49) {
+				if (!IsMovingForward) {
 					sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 0));
 					sclient->Unknown_745E40(1, false);
-					Unknown49 = true;
+					IsMovingForward = true;
 				}
-			} else if (Unknown49) {
+			} else if (IsMovingForward) {
 				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 4));
 				sclient->Unknown_745E40(0, false);
-				Unknown49 = false;
+				IsMovingForward = false;
 			}
 		}
 		int cursor = (int)(x * 7.0f);
@@ -209,39 +209,39 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 		} else if (cursor > 6) {
 			cursor = 6;
 		}
-		if (Unknown49) {
-			mouse->Unknown_515120(cursor + 15);
+		if (IsMovingForward) {
+			mouse->Set_Cursor(cursor + 15);
 		} else {
-			mouse->Unknown_515120(cursor + 8);
+			mouse->Set_Cursor(cursor + 8);
 		}
 	}
-	if (!turn && Unknown4A) {
+	if (!turn && IsTurning) {
 		Unknown4C->Unknown_04();
 		sclient->Send_Packet(&TurnPacketClass(avatar, 0.0f));
 		sclient->Send_Packet(&TiltPacketClass(avatar, 0.0f));
 		sclient->Unknown_745DD0();
-		Unknown4A = false;
-		if (Unknown49) {
-			if (ThrottleRightMouse && !Unknown_Cpit_Moving(View) && !lock_speed) {
+		IsTurning = false;
+		if (IsMovingForward) {
+			if (ThrottleRightMouse && !Is_Cockpit_Moving(View) && !lock_speed) {
 				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 4));
 				sclient->Unknown_745E40(0, false);
 			}
-			Unknown49 = false;
+			IsMovingForward = false;
 		}
 	}
 	if (hover != NULL) {
 		if (hover->GameID != sclient->AvatarID) {
-			mouse->Unknown_515120(2);
+			mouse->Set_Cursor(2);
 			if (mask & 1) {
 				TargetSelectClass *targeting = sclient->Targeting;
 				FAIL_IF(!targeting) return(true);
-				targeting->Select_And_Set_Filter(hover);
+				targeting->Select_Object(hover);
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 			}
 		} else {
-			mouse->Unknown_515120(2);
+			mouse->Set_Cursor(2);
 			if (mask & 1) {
-				sclient->Unknown_744D80();
+				sclient->Select_Self();
 			}
 		}
 	}
@@ -388,8 +388,8 @@ bool UnknownAFE0B8Class::Unknown_00(unsigned time, float x, float y)
 {
 	G_ASSERT(x >= 0.0f && x <= 1.0f);
 	G_ASSERT(y >= 0.0f && y <= 1.0f);
-	int column = (int)(x / Unknown0C);
-	int row = (int)(y / Unknown10);
+	int column = (int)(x / CellWidth);
+	int row = (int)(y / CellHeight);
 	if (column == Unknown04 && row == Unknown08) return(false);
 	Unknown04 = column;
 	Unknown08 = row;

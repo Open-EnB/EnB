@@ -10,7 +10,7 @@
 #include "control_keys_manager.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB82B7C / 0xB82B88)
 static const char *Unknown_B82B7C[2] = { "exit", "ok" };	// NAME 1: neutral (D10)
@@ -39,14 +39,14 @@ UIOptionAccountClass::UIOptionAccountClass(SpaceClientClass *client, int mode) :
 UIOptionAccountClass::~UIOptionAccountClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5C8980
 void UIOptionAccountClass::Unknown_54()
 {
-	if (Unknown_98("opt05a", "fa_opt05a.ini")) {
+	if (Load_Interface_Mesh("opt05a", "fa_opt05a.ini")) {
 		for (int i = 0; i < 2; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B82B7C[i], Unknown_B82B88[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_ACCOUNT", Unknown_B82B7C[i]);
@@ -66,10 +66,10 @@ void UIOptionAccountClass::Activate()
 }
 
 // 0x5C8AB0
-void UIOptionAccountClass::Unknown_5C()
+void UIOptionAccountClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -81,11 +81,11 @@ bool UIOptionAccountClass::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (Mode == 1) {
 				chat->Unknown_565F30(5);
@@ -101,9 +101,9 @@ bool UIOptionAccountClass::Process_Input(int key)
 void UIOptionAccountClass::Unknown_5C8B90()
 {
 	if (Mode == 1) {
-		RefCountPtr<FontSys> title = Unknown_BE67C4->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		title->Change_Text("Screen Resolution Info", 0);
-		ManagedFontClass *font = Unknown_BE67C4->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
+		ManagedFontClass *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 3 agree qwen+sonnet: neutral (D10)
 		font->Unknown_6D0A70("WRAP_message_opt05a", "Please exit the game and run EBConfig.exe to reconfigure the resolution settings for the game.");
 	}
 }

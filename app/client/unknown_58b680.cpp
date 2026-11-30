@@ -17,7 +17,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\lookup.h"
 #include "..\shared\auth_product.h"
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model  // NAME 1 [all]: as ui_shipcust.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_495FD0
 
 #include "..\shared\robj2texture.h"
 
@@ -75,9 +75,9 @@ void UIMountHullClass::Unknown_60()
 	if (ship) {
 		DeltaContainer *auxdata = (DeltaContainer *)ship->AuxData;
 		AuxDataName hull("Inventory.Hull");
-		if (auxdata->Get_Lookup()->Unknown_Test_70_Above_1(hull)) {
+		if (auxdata->Get_Lookup()->Is_Changed(hull)) {
 			bool shown = Shown;
-			Unknown_5C();
+			Deactivate();
 			Clear();
 			Activate();
 			if (shown) {
@@ -96,14 +96,14 @@ void UIMountHullClass::Activate()
 	ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
 	if (ship) {
 		RenderObjClass *robj = ship->RenderObject;
-		Proxy->Unknown_47FF70(robj);
+		Proxy->Set_Proxied_Object(robj);
 	}
 }
 
 // 0x58BBB0
-void UIMountHullClass::Unknown_5C()
+void UIMountHullClass::Deactivate()
 {
-	UIMountClass::Unknown_5C();
+	UIMountClass::Deactivate();
 	if (Proxy->Peek_Scene()) {
 		Proxy->Remove();
 	}
@@ -127,7 +127,7 @@ void UIMountHullClass::Toggle()
 				bool visible = false;
 				ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
 				if (ship) {
-					visible = ship->UnknownB0;
+					visible = ship->IsHidden;
 					ship->Unknown_6FCB20(false);
 				}
 				RObj2Texture r2t(Vector2i(0x100, 0x100), Vector2i(9, 9), Vector2i(0, 0));

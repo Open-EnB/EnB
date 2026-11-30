@@ -14,7 +14,7 @@
 // '.PBV?$MemberCallback@...@SignalBaseClass@@': typeid(this) in a const member, 0xB7C068, 0xB817B0, about 20 more)
 // As the base that holds the Emits' iterators (0x10 bytes, no virtuals; SignalList's and SignalMap's constructors
 // call its constructor 0x4F7930) the name is a guess: the RTTI only names it as MemberCallback's scope.
-class SignalBaseClass	// NAME 3: the client's RTTI (the scope of MemberCallback)
+class SignalBaseClass	// NAME 2 builder: the client's RTTI (the scope of MemberCallback)
 {
 public:
 	// The callbacks' base (vtable 0xAEDB58: the deleting destructor 0x51E220, five pure slots)

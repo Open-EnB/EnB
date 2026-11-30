@@ -44,9 +44,9 @@ void FrameInterfaceClass::Activate()
 }
 
 // 0x53EAE0
-void FrameInterfaceClass::Unknown_5C()
+void FrameInterfaceClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 

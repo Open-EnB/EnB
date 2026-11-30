@@ -32,24 +32,24 @@ class EffectDescriptionClass  // NAME 2: the client's file effect_description.cp
 public:
 	EffectDescriptionClass();																			// 0x8320D0
 	EffectDescriptionClass(const std::string &unknown, const std::string &name, const std::string &description);	// 0x832200  // NAME 1 [unknown]: neutral
-	void Add_Name_Value(float value);																	// 0x832310  // NAME 2: what it does
-	void Add_Description_Value(float value);															// 0x832530  // NAME 2: what it does
+	void Add_Name_Value(float value);																	// 0x832310  // NAME 3 agree qwen+sonnet: what it does
+	void Add_Description_Value(float value);															// 0x832530  // NAME 3 agree qwen+sonnet: what it does
 	void Get_Name_Values(std::vector<float> &values) const;												// 0x832750  // NAME 2: what it does
-	void Get_Description_Values(std::vector<float> &values) const;										// 0x832930  // NAME 2: what it does
+	void Get_Description_Values(std::vector<float> &values) const;										// 0x832930  // NAME 3 agree qwen+sonnet: what it does
 	int Get_Size();																						// 0x832B10 (its bytes in a message)  // NAME 2: as the packets'
 	void Write(PacketClass *raw);																	// 0x832B90  // NAME 2: as the packets'
 	void Read(PacketClass *raw);																		// 0x832CA0  // NAME 2: as the packets'
-	void Set_Name(const std::string &name);																// 0x832F20  // NAME 2: what it does
+	void Set_Name(const std::string &name);																// 0x832F20  // NAME 3 agree qwen+sonnet: what it does
 	std::string Get_Name_Text() const;																	// 0x833D00 (the name with its values filled in)  // NAME 2: what it returns
-	std::string Get_Description_Text() const;															// 0x833D40 (the description with its values filled in)  // NAME 2: what it returns
+	std::string Get_Description() const;															// 0x833D40 (the description with its values filled in)  // NAME 3 agree qwen+sonnet; was Get_Description_Text: what it returns
 	std::string Get_Summary() const;																	// 0x833FE0 (the values as text)  // NAME 2: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x8342A0 (the values from that text)  // NAME 2: the client's 'summary_strings'
 
 	std::string Unknown00;																				// +0x00  // NAME 1: neutral
 	std::string Name;																					// +0x10 (filled with NameValues)  // NAME 2: the client's 'NameValues', 'name_and_description'
-	std::string Description;																			// +0x20 (filled with DescriptionValues)  // NAME 2: the client's 'DescriptionValues', 'name_and_description'
-	std::vector<float> NameValues;																		// +0x30  // NAME 2: the client's G_ASSERT
-	std::vector<float> DescriptionValues;																// +0x40  // NAME 2: the client's G_ASSERT
+	std::string Description;																			// +0x20 (filled with DescriptionValues)  // NAME 3 agree qwen+sonnet: the client's 'DescriptionValues', 'name_and_description'
+	std::vector<float> NameValues;																		// +0x30  // NAME 3 agree qwen+sonnet: the client's G_ASSERT
+	std::vector<float> DescriptionValues;																// +0x40  // NAME 3 agree qwen+sonnet: the client's G_ASSERT
 };
 
 // An effect's flags (0x83DB40 tests them as bit fields; sent as their 4 bytes)
@@ -63,7 +63,7 @@ struct ItemEffectFlagsStruct  // NAME 1: what it is
 };
 
 // One effect of an item (0x58 bytes; its copy 0x5293B0 and destructors 0x5295C0 / 0x5296D0 are the implicit ones)
-class ItemEffectClass : public EffectDescriptionClass  // NAME 1: neutral (D10)
+class ItemEffectClass : public EffectDescriptionClass  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	ItemEffectClass();																					// 0x834D30
@@ -78,8 +78,8 @@ public:
 	bool Is_Unknown3() const { return(Flags.Unknown3); }			// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
 	bool Is_Unknown4() const { return(Flags.Unknown4 != 0); }		// NAME 1: neutral; an inline layer the client spends budget on (0x83DB40)
 
-	int Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 2: the client's enum
-	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 1: what it is
+	int Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
+	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 3 agree qwen+sonnet: what it is
 };
 
 #endif

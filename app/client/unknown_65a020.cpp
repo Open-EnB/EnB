@@ -12,18 +12,18 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 
-// The client at InterfaceClass +0x40, as this file calls it (as ui_jobs.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_manu.cpp's
+
+
+
+
+
+
+
+
+
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
 // The window's buttons (0xB8C58C: slot +0x54's ids 1, 2)
 static const char *Unknown_B8C58C[] = { "exit", "exit_button" };	// NAME 1: neutral (D10)
@@ -35,14 +35,14 @@ Unknown65A020Class::Unknown65A020Class(SpaceClientClass *client) :
 {
 	memset(Unknown0AC, 0, sizeof(Unknown0AC));
 	Unknown_BE67BC->Load("FA_JWEB00.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 // @0x65A160
 Unknown65A020Class::~Unknown65A020Class()
 {
-	Unknown_5C();
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	Deactivate();
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_JWEB00.INI");
 }
 
@@ -73,12 +73,12 @@ void Unknown65A020Class::Activate()
 }
 
 // @0x65A4E0
-void Unknown65A020Class::Unknown_5C()
+void Unknown65A020Class::Deactivate()
 {
 	if (Unknown_7CA2D0()->Unknown_7CA570(BROWSER_PIT)) {
 		Unknown_7CA2D0()->Unknown_7CB240(BROWSER_PIT);
 	}
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	Client->As_Space_Client()->Mouse->Unknown_515400();
 }
 
@@ -87,7 +87,7 @@ void Unknown65A020Class::Unknown_60()
 {
 	if (Unknown0B4 && --Unknown0B4 == 0) {
 		RefCountPtr<RenderObjClass> browser = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("BROWSER"));
-		Unknown_7CA2D0()->Unknown_7CA5C0(BROWSER_PIT, browser.Peek(), NULL);
+		Unknown_7CA2D0()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
 	}
 	Unknown5BB320Class::Unknown_60();
 }

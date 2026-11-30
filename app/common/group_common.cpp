@@ -9,14 +9,14 @@ char *Value_To_String(char *buf, int size, GroupAccessType value)
 {
 	switch (value) {
 		case GROUP_ACCESS_GROUP:
-			return(Bounded_Strcpy(buf, size, "group"));
+			return(Safe_Strncpy(buf, size, "group"));
 		case GROUP_ACCESS_RESTRICTED:
-			return(Bounded_Strcpy(buf, size, "restricted"));
+			return(Safe_Strncpy(buf, size, "restricted"));
 		case GROUP_ACCESS_PUBLIC:
-			return(Bounded_Strcpy(buf, size, "public"));
+			return(Safe_Strncpy(buf, size, "public"));
 		default:
 			G_ASSERT(0);
-			return(Bounded_Strcpy(buf, size, "private"));
+			return(Safe_Strncpy(buf, size, "private"));
 	}
 }
 

@@ -5,14 +5,14 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\ww3d2\render2d.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40, the aux-data clock (unknown_root.h's, not included: the client's object opens with no _PermStringInit)
+#include "..\shared\auxdata\unknown_root.h"
 #include "mss.h"
 #include <string.h>
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC (P-H12-3)
 
 
@@ -46,8 +46,8 @@ LoadingViewClass::LoadingViewClass(ClientTaskClass *ctask) :
 	Unknown65B810ViewClass(ctask, 0),
 	Unknown50(0),
 	Unknown54(0),
-	Unknown68(false),
-	Unknown69(false)
+	IsLoading(false),
+	IsBlank(false)
 {
 	G_ASSERT(ctask);
 }
@@ -75,20 +75,20 @@ void LoadingViewClass::Shutdown()
 }
 
 // START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0)
-static inline void Release_Screen(LoadingViewClass *view)	// NAME 1: what it does
+static inline void Release_Screen(LoadingViewClass *view)	// NAME 3 agree qwen+sonnet: what it does
 {
-	if (view->Unknown68) {
+	if (view->IsLoading) {
 		if (view->Unknown64) {
 			view->Unknown64->Remove();
 		}
 		view->Unknown58->Remove();
-		Unknown_BE67C4->Unknown_6D2310(view->Unknown58);
+		TheFontManager->Remove_Fonts(view->Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		view->Unknown58 = NULL;
 		view->Unknown5C = NULL;
 		view->Unknown60 = NULL;
 		view->Unknown64 = NULL;
-		view->Unknown68 = false;
+		view->IsLoading = false;
 	}
 }
 
@@ -107,9 +107,9 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 
 	LocalInterfaceSort sort((InterfaceSceneClass *)Unknown_50(), false);
 	if (source_sector.length() == 0 && source_system.length() == 0 && name.length() == 0 && system.length() == 0) {
-		Unknown69 = true;
+		IsBlank = true;
 	} else {
-		Unknown69 = false;
+		IsBlank = false;
 	}
 	Unknown58 = NULL;
 	Unknown5C = NULL;
@@ -120,9 +120,9 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 	WW3D::Enable_Overbright_Modify_On_Load(false);
 	Unknown58 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_load00"));
 	Unknown_BE67BC->Load("fc_map_load00.INI");
-	Unknown_BE67C4->Add(Unknown58);
+	TheFontManager->Add(Unknown58);
 
-	if (Unknown69) {
+	if (IsBlank) {
 		RenderObjClass *text = Unknown58->Get_Sub_Object_By_Name("text00");
 		text->Set_Hidden(true);
 		text->Release_Ref();
@@ -162,7 +162,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 
 		char buffer[1024];
-		FontSys *text = Unknown_BE67C4->Get_Style("Source_Text_map_load00", Unknown58.Peek());
+		FontSys *text = TheFontManager->Get_Style("Source_Text_map_load00", Unknown58.Peek());
 		if (source_sector.empty() && source_system.empty()) {
 			buffer[0] = '\0';
 		} else {
@@ -170,7 +170,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		text = Unknown_BE67C4->Get_Style("Dest_Text_map_load00", Unknown58.Peek());
+		text = TheFontManager->Get_Style("Dest_Text_map_load00", Unknown58.Peek());
 		if (name.empty() && system.empty()) {
 			buffer[0] = '\0';
 		} else if (system.empty()) {
@@ -180,7 +180,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek())->Set_Sort_Level(1);
+		TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek())->Set_Sort_Level(1);
 
 		if (from != to && from != 0 && to != 0) {
 			Unknown64 = Create_NEW(new GalaxyMapLineRObj);
@@ -190,7 +190,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 	}
 	Unknown58->Add(Unknown1C);
-	Unknown68 = true;
+	IsLoading = true;
 }
 
 // 0x692160: SERVER_HANDOFF's screen with no names (SpaceClientClass 0x74BA30, 0x7992F0)
@@ -203,18 +203,18 @@ void LoadingViewClass::Unknown_692160()
 // 0x692330: START 5: the loading screen's objects and fonts away, then Miles' mixing back
 void LoadingViewClass::Stop_Loading()
 {
-	if (Unknown68) {
+	if (IsLoading) {
 		if (Unknown64) {
 			Unknown64->Remove();
 		}
 		Unknown58->Remove();
-		Unknown_BE67C4->Unknown_6D2310(Unknown58);
+		TheFontManager->Remove_Fonts(Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		Unknown58 = NULL;
 		Unknown5C = NULL;
 		Unknown60 = NULL;
 		Unknown64 = NULL;
-		Unknown68 = false;
+		IsLoading = false;
 	}
 	AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
 	AIL_serve();
@@ -225,17 +225,17 @@ void LoadingViewClass::Stop_Loading()
 int LoadingViewClass::Render(bool on)
 {
 	static unsigned int last;	// 0xBE65D0  // NAME 1: what it holds
-	static int dots = 5;		// 0xB90830  // NAME 1: what it holds
-	unsigned int now = Unknown_Get_Ticks();
+	static int dot_count = 5;		// 0xB90830  // NAME 3 agree qwen+sonnet; was dots: what it holds
+	unsigned int now = Get_Milliseconds();
 	WW3D::Sync(now);
 	if (now - last > 1000) {
-		FontSys *text = Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
-		if (++dots > 5) {
-			dots = 1;
+		FontSys *text = TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
+		if (++dot_count > 5) {
+			dot_count = 1;
 		}
 		char buffer[52];
 		strcpy(buffer, "Loading");
-		for (int i = 0; i < dots; i++) {
+		for (int i = 0; i < dot_count; i++) {
 			strcat(buffer, ".");
 		}
 		text->Change_Text(buffer, 0);
@@ -244,18 +244,18 @@ int LoadingViewClass::Render(bool on)
 	int result = UIViewClass::Render(on);
 	((SpaceClientClass *)Client->As_Space_Client())->Text->Reset();
 	if (((SpaceClientClass *)Client->As_Space_Client())->Unknown_750B60()) {
-		if (Unknown68) {
+		if (IsLoading) {
 			if (Unknown64) {
 				Unknown64->Remove();
 			}
 			Unknown58->Remove();
-			Unknown_BE67C4->Unknown_6D2310(Unknown58);
+			TheFontManager->Remove_Fonts(Unknown58);
 			Unknown_BE67BC->Unload("fc_map_load00.ini");
 			Unknown58 = NULL;
 			Unknown5C = NULL;
 			Unknown60 = NULL;
 			Unknown64 = NULL;
-			Unknown68 = false;
+			IsLoading = false;
 		}
 		AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
 		AIL_serve();

@@ -26,7 +26,7 @@ LoungeNPCPacketClass::LoungeNPCPacketClass(PacketClass *raw)
 	for (i = 0; i < count; i++) {
 		LoungeNPCFacilityStruct &entry = Facilities[i];
 		raw->Get(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Get(&entry.Terminal, sizeof(entry.Terminal));
+		raw->Get(&entry.Index, sizeof(entry.Index));
 		raw->Get(&entry.FacilityType, sizeof(entry.FacilityType));
 		raw->Get(&entry.Unknown0C, sizeof(entry.Unknown0C));
 	}
@@ -74,7 +74,7 @@ PacketClass *LoungeNPCPacketClass::Encode()
 	for (i = 0; i < count; i++) {
 		LoungeNPCFacilityStruct &entry = Facilities[i];
 		raw->Add(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Add(&entry.Terminal, sizeof(entry.Terminal));
+		raw->Add(&entry.Index, sizeof(entry.Index));
 		raw->Add(&entry.FacilityType, sizeof(entry.FacilityType));
 		raw->Add(&entry.Unknown0C, sizeof(entry.Unknown0C));
 	}
@@ -117,7 +117,7 @@ int LoungeNPCPacketClass::Get_Data_Size()
 		if (entry.Length != 0) {
 			size += entry.Length;
 		}
-		size += ((Unknown_PacketDataClass &)entry.Desc).Get_Size();
+		size += ((Unknown_PacketDataClass &)entry.Desc).Get_Encoded_Size();
 	}
 	return(size);
 }

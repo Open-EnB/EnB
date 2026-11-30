@@ -5,12 +5,12 @@
 ChatWindowHistory::ChatWindowHistory(int unknown) :
 	Splitter(RefCountPtr<Font32Bit>(), NULL, 0.0f, 0),
 	Unknown44(unknown),
-	Unknown48(0),
-	Unknown4C(0),
-	Unknown50(0),
+	MaxLines(0),
+	ScrollOffset(0),
+	VisibleLines(0),
 	Unknown54(0x7FFFFF),
 	Unknown58(0),
-	Unknown5C(false)
+	PageMode(false)
 {
 	History.size(); History.size();
 	NullLine = Create_NEW(new ChatLineData(-1, "", Vector3(0.0f, 0.0f, 0.0f), true, true));
@@ -22,8 +22,8 @@ ChatWindowHistory::ChatWindowHistory(int unknown) :
 ChatWindowHistory::~ChatWindowHistory()
 {
 	History.clear();
-	Unknown4C = 0;
-	Unknown50 = 0;
+	ScrollOffset = 0;
+	VisibleLines = 0;
 }
 
 void ChatWindowHistory::Set_Font(const RefCountPtr<Font32Bit> &font)
@@ -36,25 +36,25 @@ void ChatWindowHistory::Set_Font(const RefCountPtr<Font32Bit> &font)
 bool ChatWindowHistory::Unknown_04(unsigned int max_lines, unsigned int width)
 {
 	bool changed = false;
-	if (Unknown48 != max_lines) {
-		unsigned int count = Unknown50;
+	if (MaxLines != max_lines) {
+		unsigned int count = VisibleLines;
 		changed = true;
-		if (Unknown48 == count) {
-			Unknown50 = max_lines;
-			Unknown48 = max_lines;
+		if (MaxLines == count) {
+			VisibleLines = max_lines;
+			MaxLines = max_lines;
 		} else {
-			Unknown48 = max_lines;
+			MaxLines = max_lines;
 			if (count > max_lines) {
-				Unknown50 = max_lines;
+				VisibleLines = max_lines;
 			}
 		}
-		if (Unknown50 > History.size()) {
-			Unknown50 = History.size();
+		if (VisibleLines > History.size()) {
+			VisibleLines = History.size();
 		}
-		if (Unknown4C != 0) {
-			Unknown4C = Unknown4C - Unknown50 + count;
-			if (Unknown4C < 0) {
-				Unknown4C = 0;
+		if (ScrollOffset != 0) {
+			ScrollOffset = ScrollOffset - VisibleLines + count;
+			if (ScrollOffset < 0) {
+				ScrollOffset = 0;
 			}
 		}
 	}
@@ -93,8 +93,8 @@ void ChatWindowHistory::Unknown_6818C0()
 			line->Set_Bit_3();
 		}
 	}
-	if (History.size() < Unknown50) {
-		Unknown50 = History.size();
+	if (History.size() < VisibleLines) {
+		VisibleLines = History.size();
 	}
 }
 
@@ -115,19 +115,19 @@ void ChatWindowHistory::Unknown_681DB0()
 	}
 }
 
-int ChatWindowHistory::Unknown_10(int unknown)
+int ChatWindowHistory::Scroll(int unknown)
 {
-	unsigned int page = Unknown48;
+	unsigned int page = MaxLines;
 	int result = 0;
 	if (page > 0 && unknown != 0) {
-		int before = History.size() - Unknown50 - Unknown4C;
+		int before = History.size() - VisibleLines - ScrollOffset;
 		if (unknown > 0) {
-			if (Unknown5C && unknown >= (int)page) {
+			if (PageMode && unknown >= (int)page) {
 				unknown = page;
 			}
-			Unknown4C += unknown;
+			ScrollOffset += unknown;
 		} else {
-			if (Unknown5C) {
+			if (PageMode) {
 				unknown = -unknown;
 				if (unknown >= (int)page) {
 					unknown = page;
@@ -135,34 +135,34 @@ int ChatWindowHistory::Unknown_10(int unknown)
 			} else {
 				unknown = -unknown;
 			}
-			Unknown4C -= unknown;
+			ScrollOffset -= unknown;
 		}
-		while (Unknown4C > 0 && Unknown50 < page) {
-			Unknown4C--;
-			Unknown50++;
+		while (ScrollOffset > 0 && VisibleLines < page) {
+			ScrollOffset--;
+			VisibleLines++;
 		}
-		int limit = History.size() - Unknown50;
-		if (Unknown4C > limit) {
-			Unknown4C = limit;
+		int limit = History.size() - VisibleLines;
+		if (ScrollOffset > limit) {
+			ScrollOffset = limit;
 		}
-		while (Unknown4C < 0) {
-			Unknown4C++;
-			if (Unknown50 != 0) {
-				Unknown50--;
+		while (ScrollOffset < 0) {
+			ScrollOffset++;
+			if (VisibleLines != 0) {
+				VisibleLines--;
 			}
 		}
-		result = History.size() - Unknown4C - Unknown50 - before;
+		result = History.size() - ScrollOffset - VisibleLines - before;
 	}
 	return result;
 }
 
 void ChatWindowHistory::Unknown_0C(const Vector3 &color, const std::string &text)
 {
-	Unknown4C = 0;
-	ChatWindowHistory::Unknown_08(color, text);
+	ScrollOffset = 0;
+	ChatWindowHistory::Add_Text(color, text);
 }
 
-int ChatWindowHistory::Unknown_08(const Vector3 &color, const std::string &text)
+int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 {
 	if (text.empty()) {
 		return 0;
@@ -174,26 +174,26 @@ int ChatWindowHistory::Unknown_08(const Vector3 &color, const std::string &text)
 	if (count == 1) {
 		RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, text, color, true, true));
 		History.push_back(line);
-		Unknown_682730(History.size() - Unknown48 - 1)->Set_Bit_3();
+		Unknown_682730(History.size() - MaxLines - 1)->Set_Bit_3();
 	} else {
 		History.size(); History.size();
 		for (int i = 0; i < count; i++) {
 			RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, Splitter.Get(i), color, i == 0, i + 1 == count));
 			History.push_back(line);
-			Unknown_682730(History.size() - Unknown48 - 1)->Set_Bit_3();
+			Unknown_682730(History.size() - MaxLines - 1)->Set_Bit_3();
 		}
 	}
 	for (int i = 0; i < count; i++) {
-		if (Unknown4C != 0) {
-			Unknown4C++;
+		if (ScrollOffset != 0) {
+			ScrollOffset++;
 		} else {
-			if (Unknown50 >= Unknown48) {
+			if (VisibleLines >= MaxLines) {
 				break;
 			}
-			Unknown50++;
+			VisibleLines++;
 		}
 	}
-	unsigned int keep = Unknown44 > Unknown48 ? Unknown44 : Unknown48;
+	unsigned int keep = Unknown44 > MaxLines ? Unknown44 : MaxLines;
 	History.size(); History.size();
 	while (History.size() > keep) {
 		std::vector< RefCountPtr<ChatLineData> >::iterator it = History.begin();
@@ -428,19 +428,19 @@ const RefCountPtr<ChatLineData> &ChatWindowHistory::Unknown_682770(unsigned int 
 
 int ChatWindowHistory::Unknown_682840()
 {
-	return History.size() - Unknown50 - Unknown4C;
+	return History.size() - VisibleLines - ScrollOffset;
 }
 
 int ChatWindowHistory::Unknown_682880()
 {
-	int count = History.size() - Unknown48;
+	int count = History.size() - MaxLines;
 	return (count > 0) ? count : 0;
 }
 
 bool ChatWindowHistory::Handle_Chat_Command(const char *command)
 {
 	if (strncmp(command, "/chat page", strlen("/chat page")) == 0) {
-		Unknown5C = !Unknown5C;
+		PageMode = !PageMode;
 		return true;
 	}
 	return false;

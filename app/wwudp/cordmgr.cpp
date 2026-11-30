@@ -25,8 +25,8 @@
 // (tests/udpreplay does). The asserts and these calls sit on the client's lines (D25), so
 // this block keeps the eight lines the stand-in class took.
 //
-void Message_Warn(const char *sender, const char *category, const char *file, int line,
-	const char *format, ...);	// NAME 5 [Message_Warn]: the client's WWPROFILE("Message_Warn") label (D198)
+#include "..\shared\message.h"	// Message_Warn / Message_Info: the client's WWPROFILE labels (D198)
+
 #include <string>	// the client object ends with <string>'s guard 0x85BC50 (CRT entry 792)
 // 0x8B3EC0 (Cord_CRC) moved to its client object app\client\unknown_8b3e70.cpp (D25: blank lines keep log lines).
 
@@ -247,7 +247,7 @@ bool CordMgr::Pump_Connections()
 
 #include <stdio.h>
 #include <ctype.h>
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+
 
 // NOT EXACT: 0x857F20 (frame 0x6E4 vs 0x6EC, registers: the client keeps this in ebp). Every data socket, then every
 // listening one, until Read says nothing more (< 0); SYN1 / SYN2 only on a listening socket, the data only on a data
@@ -1556,7 +1556,7 @@ void CordMgr::Init()
 	SecureRandomClass random;
 	Unknown04 = random.Randval();
 	NextSession_ = (unsigned short)random.Randval() ^ (unsigned short)time(NULL) ^ 0x2121;
-	KeyPair.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
+	ServerKey.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
 }
 
 // 0x8578C0 (no caller; in the client after the destructor): Connect's buffer loop on its own: MaxPerSocket_

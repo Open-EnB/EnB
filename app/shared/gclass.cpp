@@ -7,7 +7,7 @@
 // The list +0x10 puts the first base's nodes in (0x4A17B0 walks it) and the dirty list +0x18 fills (0x4A20A0
 // empties it). The client destroys them through guarded atexit functions (0x4A1610, 0x4A1740): GClass's static members
 List<DataNode<UnknownGadgetBase00Class *> *> GClass::_Nodes;	// 0xBE39F8 (table 0xAEAB58)
-DynamicVectorClass<GClass *> GClass::_DirtyList;				// 0xBE3A18 (table 0xAEAB5C)
+DynamicVectorClass<GClass *> GClass::_DirtyList;				// 0xBE3A18 (table 0xAEAB5C)	// NAME 3 agree qwen+sonnet
 
 // 0x4A17B0 calls each listed object's Unknown_08 (the list's end node, whose Next() is NULL, holds none)
 void GClass::Unknown_4A17B0()

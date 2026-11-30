@@ -21,13 +21,13 @@ void KVFilterEncoderClass::Add_Child(int mask, const char *name, DeltaInterfaceC
 }
 
 // @0x4B5C60
-void KVFilterEncoderClass::Add_Exclude(const char *prefix)
+void KVFilterEncoderClass::Add_Filter_Prefix(const char *prefix)
 {
 	Excludes.push_back(std::string(prefix));
 }
 
 // @0x4B5D70
-void KVFilterEncoderClass::Clear_Excludes()
+void KVFilterEncoderClass::Clear_Filter_Prefixes()
 {
 	Excludes.clear();
 }
@@ -41,7 +41,7 @@ void KVFilterEncoderClass::Clear_Excludes()
 **	(permstr.h's static 0x4B3800, <string>'s initialiser 0x4B5A50) are kv_encoder_base.cpp's; entries 85-86 open and
 **	close this one: permstr.h's PermStringInit static 0x4B5A80 (atexit 0x4B5AB0, the static 0xBE3B54) and
 **	<string>'s guarded initialiser 0x4B5E80. Between them KVFilterEncoderClass's constructor 0x4B5AD0, its deleting
-**	destructor 0x4B5B20 and destructor 0x4B5B50 (compiler-generated, vtable 0xAEB6B8), Add_Child 0x4B5BE0, Add_Exclude
-**	0x4B5C60 and Clear_Excludes 0x4B5D70, then the string helpers this object calls out of line (_Refcnt 0x4B5E40,
+**	destructor 0x4B5B20 and destructor 0x4B5B50 (compiler-generated, vtable 0xAEB6B8), Add_Child 0x4B5BE0, Add_Filter_Prefix
+**	0x4B5C60 and Clear_Filter_Prefixes 0x4B5D70, then the string helpers this object calls out of line (_Refcnt 0x4B5E40,
 **	deallocate 0x4B5E60). The class's five typed adds (its vtable's slots) stay in kv_encoder.cpp's object.
 */

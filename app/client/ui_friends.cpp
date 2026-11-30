@@ -22,14 +22,14 @@
 #include "option.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 #include "..\shared\auth_product.h"
 // 0x58F0F0
 FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
@@ -39,7 +39,7 @@ FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
 }
 
 // One player deleted (inline)
-static inline void Unknown_Delete_Player(FriendsInfoClass *info)	// NAME 1 [Unknown_Delete_Player, info]: neutral
+static inline void Delete_Player(FriendsInfoClass *info)	// NAME 3 agree qwen+sonnet [info 1 neutral]; was Unknown_Delete_Player: neutral
 {
 	delete info;
 }
@@ -54,7 +54,7 @@ static inline void Unknown_Delete_Player(FriendsInfoClass *info)	// NAME 1 [Unkn
 
 
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 // The buttons' models and tooltips (0xB7F268)
 static const char *Unknown_B7F268[] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// NAME 1: neutral (D10)
@@ -65,21 +65,21 @@ UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
 	Slider(NULL),
 	Top(0),
 	Selection(-1),
-	Unknown0AC(true),
-	Unknown0AD(false),
+	SortByLocation(true),
+	RestrictedStatus(false),
 	Unknown0AE(false),
 	PlayersInfo(0),
 	Unknown0C4(0)
 {
-	memset(Unknown0D0, 0, sizeof(Unknown0D0));
+	memset(Buttons, 0, sizeof(Buttons));
 	memset(Unknown0F0, 0, sizeof(Unknown0F0));
-	memset(Unknown10C, 0, sizeof(Unknown10C));
+	memset(CheckButtons, 0, sizeof(CheckButtons));
 	for (int i = 0; i < 7; i++) {
 		Unknown114[i] = NULL;
 		Unknown130[i] = NULL;
 	}
 	if (OptionManagerClass::Instance) {
-		Unknown0AD = OptionManagerClass::Instance->Get_Bool("RestrictedStatus");
+		RestrictedStatus = OptionManagerClass::Instance->Get_Bool("RestrictedStatus");
 	}
 }
 
@@ -87,17 +87,17 @@ UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
 // 0x58F450
 UIFriendsClass::~UIFriendsClass()
 {
-	Unknown0B0->Unknown_5C();
+	Unknown0B0->Deactivate();
 	Unknown0B0 = NULL;
-	Unknown_5C(); Unknown0B0.Peek(); Unknown0B0.Peek();
+	Deactivate(); Unknown0B0.Peek(); Unknown0B0.Peek();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {
 		BoolOptionStruct *option = options->Find_Bool("RestrictedStatus");
-		if (option && option->Get_Value() != Unknown0AD) {
-			option->Set_Value(Unknown0AD);
+		if (option && option->Get_Value() != RestrictedStatus) {
+			option->Set_Value(RestrictedStatus);
 			options->Save();
 		}
 	}
@@ -106,11 +106,11 @@ UIFriendsClass::~UIFriendsClass()
 // 0x58F6B0
 void UIFriendsClass::Unknown_54()
 {
-	if (Unknown_98("tsi28a", "fa_tsi28a.ini")) {
+	if (Load_Interface_Mesh("tsi28a", "fa_tsi28a.ini")) {
 		int i;
 		for (i = 0; i < 8; i++) {
-			Unknown0D0[i] = Add_Button(i + 1, Unknown_B7F268[i], NULL);
-			GadgetClass::Set_Tooltip(Unknown0D0[i], "UI_FRIENDS", Unknown_B7F268[i]);
+			Buttons[i] = Add_Button(i + 1, Unknown_B7F268[i], NULL);
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_FRIENDS", Unknown_B7F268[i]);
 		}
 		char name[0x20];
 		for (i = 0; i < 7; i++) {
@@ -118,27 +118,27 @@ void UIFriendsClass::Unknown_54()
 			Unknown0F0[i] = Add_Button(i + 0xD, name, NULL);
 			Unknown0F0[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_TSI28A", i);
-			Unknown114[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Unknown114[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "LOCATION%02d_TSI28A", i);
-			Unknown130[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Unknown130[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		for (i = 0; i < 2; i++) {
 			_snprintf(name, sizeof(name), "check%02d", i);
-			Unknown10C[i] = Add_Check_Button(i + 10, name, NULL);
+			CheckButtons[i] = Add_Check_Button(i + 10, name, NULL);
 		}
-		Unknown10C[0]->Unknown_7E8030(!Unknown0AD);
-		Unknown10C[1]->Unknown_7E8030(Unknown0AD);
+		CheckButtons[0]->Set_Checked(!RestrictedStatus);
+		CheckButtons[1]->Set_Checked(RestrictedStatus);
 		Slider = Add_Slider(0x15, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
-		Unknown0B0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
+		Slider->Attach(InterfaceMesh, 0, 0);
+		Unknown0B0 = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->Unknown_54();
-		Unknown0B0->Unknown0CD = true;
+		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
-		GadgetClass::Set_Tooltip(Unknown0D0[1], "UI_FRIEND", "ADD_PLAYER");
-		GadgetClass::Set_Tooltip(Unknown0D0[2], "UI_FRIEND", "REMOVE_PLAYER");
-		GadgetClass::Set_Tooltip(Unknown0D0[3], "UI_FRIEND", "ADD_TARGET");
-		GadgetClass::Set_Tooltip(Unknown0D0[4], "UI_FRIEND", "CHAT_WITH");
-		GadgetClass::Set_Tooltip(Unknown0D0[7], "UI_FRIEND", "ADD_GROUP");
+		GadgetClass::Set_Tooltip(Buttons[1], "UI_FRIEND", "ADD_PLAYER");
+		GadgetClass::Set_Tooltip(Buttons[2], "UI_FRIEND", "REMOVE_PLAYER");
+		GadgetClass::Set_Tooltip(Buttons[3], "UI_FRIEND", "ADD_TARGET");
+		GadgetClass::Set_Tooltip(Buttons[4], "UI_FRIEND", "CHAT_WITH");
+		GadgetClass::Set_Tooltip(Buttons[7], "UI_FRIEND", "ADD_GROUP");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -157,25 +157,25 @@ void UIFriendsClass::Activate()
 		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();
 		Unknown_590810();
 		Top = -1;
-		Unknown_590480(0);
-		Unknown_591350();
+		Set_Slider_Range(0);
+		Request_Friend_List();
 
 
-		Unknown_591030(true);
-		if (Unknown0D0[0]) {
-			((RenderObjGadgetClass *)Unknown0D0[0])->Unknown_66C360();
+		Set_Buttons_Enabled(true);
+		if (Buttons[0]) {
+			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
 	}
 }
 
 // 0x58FDD0
-void UIFriendsClass::Unknown_5C()
+void UIFriendsClass::Deactivate()
 {
 	if (Active) {
-		Unknown_591030(false);
-		Unknown_5906C0();
+		Set_Buttons_Enabled(false);
+		Clear_Players_Info();
 		Unknown_590810();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -184,7 +184,7 @@ void UIFriendsClass::Unknown_60()
 {
 	if (Unknown0AE) {
 		Unknown0AE = false;
-		Unknown_591350();
+		Request_Friend_List();
 	}
 	Unknown_590500();
 	Unknown_590C70();
@@ -192,15 +192,15 @@ void UIFriendsClass::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0D0[3]->Enable(true);
+	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+		Buttons[3]->Enable(true);
 	} else {
-		Unknown0D0[3]->Enable(false);
+		Buttons[3]->Enable(false);
 	}
-	if (sclient->Unknown_74D570()) {
-		Unknown0D0[7]->Enable(true);
+	if (sclient->Is_In_Group()) {
+		Buttons[7]->Enable(true);
 	} else {
-		Unknown0D0[7]->Enable(false);
+		Buttons[7]->Enable(false);
 	}
 }
 
@@ -210,7 +210,7 @@ bool UIFriendsClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -220,45 +220,45 @@ bool UIFriendsClass::Process_Input(int key)
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5910D0();
+			Remove_Selected_Friend();
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_591A30();
+			Add_Target_As_Friend();
 			return(true);
 		case 5:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_591EE0();
+			Chat_With_Selected();
 			return(true);
 		case 10:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown10C[0]->Unknown_7E8030(true);
-			Unknown10C[1]->Unknown_7E8030(false);
-			if (Unknown0AD) {
-				Unknown0AD = false;
-				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
+			CheckButtons[0]->Set_Checked(true);
+			CheckButtons[1]->Set_Checked(false);
+			if (RestrictedStatus) {
+				RestrictedStatus = false;
+				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
 			}
 			return(true);
 		case 11:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown10C[0]->Unknown_7E8030(false);
-			Unknown10C[1]->Unknown_7E8030(true);
-			if (!Unknown0AD) {
-				Unknown0AD = true;
-				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
+			CheckButtons[0]->Set_Checked(false);
+			CheckButtons[1]->Set_Checked(true);
+			if (!RestrictedStatus) {
+				RestrictedStatus = true;
+				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
 			}
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown0AC = false;
+			SortByLocation = false;
 			Unknown_5908B0();
-			Unknown_590550();
+			Refresh_Rows();
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown0AC = true;
+			SortByLocation = true;
 			Unknown_5908B0();
-			Unknown_590550();
+			Refresh_Rows();
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -291,9 +291,9 @@ void UIFriendsClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x590480
-void UIFriendsClass::Unknown_590480(int count)
+void UIFriendsClass::Set_Slider_Range(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_590500();
 }
 
@@ -303,13 +303,13 @@ void UIFriendsClass::Unknown_590500()
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_590550();
+		Refresh_Rows();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x590550
-void UIFriendsClass::Unknown_590550()
+void UIFriendsClass::Refresh_Rows()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -319,13 +319,13 @@ void UIFriendsClass::Unknown_590550()
 			Unknown130[i]->Change_Text(info->Location.c_str(), 0);
 			Unknown0F0[i]->Enable(true);
 			if (stricmp(info->Location.c_str(), "offline") == 0) {
-				Unknown114[i]->Unknown_6D8970(false);
-				Unknown114[i]->Unknown_Set_2FC(0.5f);
-				Unknown130[i]->Unknown_Set_2FC(0.5f);
+				Unknown114[i]->Set_Underline(false);
+				Unknown114[i]->Set_Alpha(0.5f);
+				Unknown130[i]->Set_Alpha(0.5f);
 			} else {
-				Unknown114[i]->Unknown_6D8970(true);
-				Unknown114[i]->Unknown_Set_2FC(1.0f);
-				Unknown130[i]->Unknown_Set_2FC(1.0f);
+				Unknown114[i]->Set_Underline(true);
+				Unknown114[i]->Set_Alpha(1.0f);
+				Unknown130[i]->Set_Alpha(1.0f);
 			}
 		} else {
 			Unknown114[i]->Change_Text(" ", 0);
@@ -336,11 +336,11 @@ void UIFriendsClass::Unknown_590550()
 }
 
 // 0x5906C0
-void UIFriendsClass::Unknown_5906C0()
+void UIFriendsClass::Clear_Players_Info()
 {
 	std::vector<FriendsInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
-		Unknown_Delete_Player(*it);
+		Delete_Player(*it);
 	}
 	PlayersInfo.erase(PlayersInfo.begin(), PlayersInfo.end());
 }
@@ -350,7 +350,7 @@ void UIFriendsClass::Unknown_590810()
 {
 	std::list<FriendsInfoClass *>::iterator it;
 	for (it = Unknown0C4.begin(); it != Unknown0C4.end(); ++it) {
-		Unknown_Delete_Player(*it);
+		Delete_Player(*it);
 	}
 	Unknown0C4.clear();
 }
@@ -358,7 +358,7 @@ void UIFriendsClass::Unknown_590810()
 // 0x5908B0
 void UIFriendsClass::Unknown_5908B0()
 {
-	Unknown_5906C0();
+	Clear_Players_Info();
 
 	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); node++) {
 		FriendsInfoClass *info = *node;
@@ -366,7 +366,7 @@ void UIFriendsClass::Unknown_5908B0()
 		for (pos = PlayersInfo.begin(); pos != PlayersInfo.end(); pos++) {
 			FriendsInfoClass *other = *pos;
 			int result;
-			if (Unknown0AC) {
+			if (SortByLocation) {
 				if (stricmp(info->Location.c_str(), "offline") == 0 && stricmp(other->Location.c_str(), "offline") != 0) {
 					continue;
 				}
@@ -387,10 +387,10 @@ void UIFriendsClass::Unknown_5908B0()
 	}
 
 	Top = -1;
-	Unknown_590480(PlayersInfo.size());
+	Set_Slider_Range(PlayersInfo.size());
 	Selection = -1;
-	Unknown0D0[2]->Enable(false);
-	Unknown0D0[4]->Enable(false);
+	Buttons[2]->Enable(false);
+	Buttons[4]->Enable(false);
 }
 
 // 0x590C70
@@ -402,18 +402,18 @@ void UIFriendsClass::Unknown_590C70()
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
-			Unknown114[i]->Unknown_6CE910(true);
-			Unknown114[i]->Unknown_Set_2FC(1.0f);
+			Unknown114[i]->Set_Has_Focus(true);
+			Unknown114[i]->Set_Alpha(1.0f);
 			if (selected) {
-				Unknown130[i]->Unknown_6CE910(true);
-				Unknown130[i]->Unknown_Set_2FC(1.0f);
+				Unknown130[i]->Set_Has_Focus(true);
+				Unknown130[i]->Set_Alpha(1.0f);
 			}
 		} else {
-			Unknown114[i]->Unknown_6CE910(false);
-			Unknown130[i]->Unknown_6CE910(false);
+			Unknown114[i]->Set_Has_Focus(false);
+			Unknown130[i]->Set_Has_Focus(false);
 			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
-				Unknown114[i]->Unknown_Set_2FC(0.5f);
-				Unknown130[i]->Unknown_Set_2FC(0.5f);
+				Unknown114[i]->Set_Alpha(0.5f);
+				Unknown130[i]->Set_Alpha(0.5f);
 			}
 		}
 	}
@@ -427,12 +427,12 @@ void UIFriendsClass::Unknown_590DB0(int index)
 		int size = PlayersInfo.size();
 		if (Top + index < size) {
 			int selection = Top + index;
-			if (Selection == selection && Unknown0F0[index]->Is_Unknown2C_00())
-				Unknown_591EE0();
+			if (Selection == selection && Unknown0F0[index]->Is_Double_Clicked())
+				Chat_With_Selected();
 			else {
 				Selection = selection;
-				Unknown0D0[2]->Enable(true);
-				Unknown0D0[4]->Enable(true);
+				Buttons[2]->Enable(true);
+				Buttons[4]->Enable(true);
 			}
 		}
 	}
@@ -447,23 +447,23 @@ void UIFriendsClass::Unknown_590E50()
 		if (state) {
 			int length;
 			if (state == 2 && (length = strlen(Unknown0B0->Unknown_64A240())) != 0) {
-				int id = ((ClientClass *)Client)->Unknown1138;
+				int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(Unknown0B0->Unknown_64A240());
 				((ClientClass *)Client)->Send_Packet(&packet);
 			}
-			Unknown0B0->Unknown_5C();
+			Unknown0B0->Deactivate();
 		}
 	}
 }
 
 // 0x591030
-void UIFriendsClass::Unknown_591030(bool on)
+void UIFriendsClass::Set_Buttons_Enabled(bool on)
 {
 	int i;
 	for (i = 0; i < 8; i++) {
-		if (Unknown0D0[i]) {
-			Unknown0D0[i]->Enable(on);
+		if (Buttons[i]) {
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 7; i++) {
@@ -472,8 +472,8 @@ void UIFriendsClass::Unknown_591030(bool on)
 		}
 	}
 	if (on && Selection < 0) {
-		Unknown0D0[2]->Enable(false);
-		Unknown0D0[4]->Enable(false);
+		Buttons[2]->Enable(false);
+		Buttons[4]->Enable(false);
 	}
 }
 
@@ -580,21 +580,21 @@ void UIFriendsClass::Unknown_591030(bool on)
 
 
 // 0x5910D0
-void UIFriendsClass::Unknown_5910D0()
+void UIFriendsClass::Remove_Selected_Friend()
 {
 	int list_size = PlayersInfo.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
 	FriendsInfoClass *info = PlayersInfo[Selection];
-	int id = ((ClientClass *)Client)->Unknown1138;
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(9, id);
 	packet.Unknown14 = std::string(info->Name.c_str());
 	((ClientClass *)Client)->Send_Packet(&packet);
 }
 
 // 0x591350
-void UIFriendsClass::Unknown_591350()
+void UIFriendsClass::Request_Friend_List()
 {
-	int id = ((ClientClass *)Client)->Unknown1138;
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(0x18, id);
 	((ClientClass *)Client)->Send_Packet(&packet);
 }
@@ -613,20 +613,20 @@ void UIFriendsClass::Unknown_5913E0(std::vector<std::string> names, std::vector<
 		Unknown0C4.push_back(new FriendsInfoClass(*it, *loc));
 	}
 	Unknown_5908B0();
-	Unknown_590550();
-	Unknown_591030(true);
+	Refresh_Rows();
+	Set_Buttons_Enabled(true);
 }
 
 // 0x5916B0
-void UIFriendsClass::Unknown_5916B0(std::string name, std::string location)
+void UIFriendsClass::Add_Friend(std::string name, std::string location)
 {
 	Unknown0C4.push_back(new FriendsInfoClass(name, location));
 	Unknown_5908B0();
-	Unknown_590550();
+	Refresh_Rows();
 }
 
 // 0x591880
-void UIFriendsClass::Unknown_591880(std::string name)
+void UIFriendsClass::Remove_Friend(std::string name)
 {
 	for (std::list<FriendsInfoClass *>::iterator it = Unknown0C4.begin(); it != Unknown0C4.end(); it++) {
 		FriendsInfoClass *info = *it;
@@ -637,19 +637,19 @@ void UIFriendsClass::Unknown_591880(std::string name)
 		}
 	}
 	Unknown_5908B0();
-	Unknown_590550();
+	Refresh_Rows();
 }
 
 // 0x591A30
-void UIFriendsClass::Unknown_591A30()
+void UIFriendsClass::Add_Target_As_Friend()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->Unknown1138;
+		int id = ((ClientClass *)Client)->PlayerID;
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
 		((ClientClass *)Client)->Send_Packet(&packet);
@@ -674,7 +674,7 @@ void UIFriendsClass::Unknown_591C30()
 			std::string name(member->Name.String);
 			PlayersInfo.size();
 			if (name.length()) {
-				int id = ((ClientClass *)Client)->Unknown1138;
+				int id = ((ClientClass *)Client)->PlayerID;
 				ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(name.c_str());
 				((ClientClass *)Client)->Send_Packet(&packet);
@@ -707,7 +707,7 @@ void UIFriendsClass::Unknown_591C30()
 
 
 // 0x591EE0
-void UIFriendsClass::Unknown_591EE0()
+void UIFriendsClass::Chat_With_Selected()
 {
 	FAIL_IF(Selection < 0 || Selection >= (int)PlayersInfo.size()) return;
 
@@ -726,7 +726,7 @@ void UIFriendsClass::Unknown_591EE0()
 	}
 	cpanel->Unknown_5658B0(friend_info->Name.c_str());
 	sclient->Unknown_744E70(true);
-	cpanel->Unknown_541930();
+	cpanel->Bring_To_Front();
 }
 
 // 0x592090
@@ -735,28 +735,28 @@ void UIFriendsClass::Unknown_592090()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
-		Unknown0D0[3]->Enable(true);
+	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+		Buttons[3]->Enable(true);
 	} else {
-		Unknown0D0[3]->Enable(false);
+		Buttons[3]->Enable(false);
 	}
-	if (sclient->Unknown_74D570()) {
-		Unknown0D0[7]->Enable(true);
+	if (sclient->Is_In_Group()) {
+		Buttons[7]->Enable(true);
 	} else {
-		Unknown0D0[7]->Enable(false);
+		Buttons[7]->Enable(false);
 	}
 }
 
 // 0x592150
-ClientObjectClass *UIFriendsClass::Unknown_592150()
+ClientObjectClass *UIFriendsClass::Get_Target_Player()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (sclient->Unknown_744B60()) {
+	if (sclient->Is_In_Space()) {
 		return(NULL);
 	}
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
-		target = sclient->MainView->Unknown_5C();
+		target = sclient->MainView->Get_Target_Object();
 		if (target == NULL || !target->Unknown_6F5A40()) {
 			return(NULL);
 		}

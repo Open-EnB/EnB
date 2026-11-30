@@ -3,32 +3,32 @@
 #include "rs_track.h"
 
 // 0x45D840
-Unknown45D840Class::Unknown45D840Class(const RenderStateListClass *list, int id, int link_id, unsigned int flags, int message) :
+RenderStateMessageClass::RenderStateMessageClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, int message) :
 	RenderStateClass(list, id, link_id, flags),
 	Message(message)
 {
 }
 
 // 0x45D8C0
-Unknown45D840Class::Unknown45D840Class(const RenderStateListClass *list, const Unknown45D840Class &source) :
+RenderStateMessageClass::RenderStateMessageClass(const RenderStateListClass *list, const RenderStateMessageClass &source) :
 	RenderStateClass(list, source),
 	Message(source.Message)
 {
 }
 
 // 0x45D900
-RenderStateClass *Unknown45D840Class::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateMessageClass::Unknown_04(RenderStateListClass *list)
 {
-	return(new Unknown45D840Class(list, *this));
+	return(new RenderStateMessageClass(list, *this));
 }
 
 // 0x45D990
-Unknown45D840Class::~Unknown45D840Class()
+RenderStateMessageClass::~RenderStateMessageClass()
 {
 }
 
 // 0x45D9B0: activated, the state hands itself and its message to the owner
-void Unknown45D840Class::Unknown_14(RsTrackClass *owner)
+void RenderStateMessageClass::Unknown_14(RsTrackClass *owner)
 {
 	owner->Unknown_1D8((int)this, Message);
 }

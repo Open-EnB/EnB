@@ -22,7 +22,7 @@
 
 // 0x18 bytes
 template <class T>
-class DefinitionAutoPtr  // NAME 3: from the client's file definition_auto_ptr.h
+class DefinitionAutoPtr  // NAME 3 agree qwen+sonnet: from the client's file definition_auto_ptr.h
 {
 public:
 	DefinitionAutoPtr() : Pointer(0) {}
@@ -108,7 +108,7 @@ public:
 
 
 	// 0x4EB1B0 (INIClass's instance, ini_manager.cpp's object; exact)
-	void Release()																									// NAME 2: what it does
+	void Release()																									// NAME 3 agree qwen+sonnet: what it does
 	{
 		if (Manager) {
 			Manager->Release(DefinitionName);
@@ -124,7 +124,7 @@ public:
 private:
 	std::string DefinitionName;															// +0x00
 	T *Pointer;																					// +0x10
-	RefCountPtr<DefinitionManagerClass<T> > Manager;								// +0x14  // NAME 2: what it holds
+	RefCountPtr<DefinitionManagerClass<T> > Manager;								// +0x14  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__DEFINITION_AUTO_PTR_H

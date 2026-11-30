@@ -4,7 +4,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
 
-static const char *_InterruptStateNames[] = {	// 0xBAE0B8  // NAME 1: what it holds
+static const char *_InterruptStateNames[] = {	// 0xBAE0B8  // NAME 3 agree qwen+sonnet: what it holds
 	"None",
 	"Powering Up",
 	"Interrupted",
@@ -33,7 +33,7 @@ char *Value_To_String(char *buf, int size, InterruptStateType value)
 		buf[0] = 0;
 		return(buf);
 	}
-	return(Bounded_Strcpy(buf, size, _InterruptStateNames[idx]));
+	return(Safe_Strncpy(buf, size, _InterruptStateNames[idx]));
 }
 // 0x83DA80
 bool String_To_Value(const char *buf, InterruptStateType *value)

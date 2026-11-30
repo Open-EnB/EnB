@@ -11,7 +11,7 @@
 #include "ui_mesh.h"
 #include "ui_string_list.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -54,7 +54,7 @@ UIStringListClass::UIStringListClass(UIMeshClass *mesh, UIViewClass *view, Layer
 	for (i = 0; i < count; i++) {
 		sprintf(name, "DESC%02d", i);
 		sprintf(name, format, i);
-		FontSys *string = Unknown_BE67C4->Get_Style(name, mesh->Peek_Object());
+		FontSys *string = TheFontManager->Get_Style(name, mesh->Peek_Object());
 
 		G_ASSERT(string);
 		if (string) {
@@ -146,10 +146,10 @@ void UIStringListClass::Activate()
 }
 
 
-void UIStringListClass::Unknown_5C()
+void UIStringListClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -164,7 +164,7 @@ bool UIStringListClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			TopIndex = ScrollBar->Unknown_A8();
+			TopIndex = ScrollBar->Get_Value();
 			if (TopIndex < 0) {
 				TopIndex = 0;
 			}
@@ -248,18 +248,18 @@ int UIStringListClass::Find(int id)
 inline void UIStringListClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
-		ScrollBar->Unknown_675CF0(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	unsigned int lines = Lines.size();
 	unsigned int items = Items.size();
 	if (lines >= items) {
 		if (ScrollBar->Unknown0AC != 0) {
-			ScrollBar->Unknown_675CF0(0, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+			ScrollBar->Set_Range(0, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 		}
 	} else {
 		int count = items - lines;
 		if (count != ScrollBar->Unknown0AC) {
-			ScrollBar->Unknown_675CF0(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+			ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 		}
 	}
 }

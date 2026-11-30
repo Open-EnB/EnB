@@ -20,10 +20,10 @@
 #include "vector3.h"
 
 // opcode 4 (0x0004, CREATE): vtable 0xB0A140, constructor 0x87FA70, 0x28 bytes
-class CreatePacketClass : public UnknownPacketBaseClass
+class CreatePacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	CreatePacketClass(int game_id, short base_asset, char type, float scale, int unknown, const Vector3 &hsv, int channel);	// 0x87F920  // NAME 2: the stores (no caller left)
+	CreatePacketClass(int game_id, short base_asset, char type, float scale, int unknown, const Vector3 &hsv, int channel);	// 0x87F920  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	CreatePacketClass(PacketClass *raw);	// 0x87FA70
 	virtual PacketClass *Encode();	// +0x04 0x87FB40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733700 (cpacket.cpp)
@@ -31,12 +31,12 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x87FC50
 	virtual int Get_Channel() { return(Unknown24); }	// +0x18 0x87FA00
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Scale;	// +0x10  // NAME 3: the client's Print text 'Scale='
-	short BaseAsset;	// +0x14  // NAME 3: the client's Print text 'BaseAsset='
-	char Type;	// +0x16  // NAME 3: the client's Print text 'Type='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	float Scale;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Scale='
+	short BaseAsset;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'BaseAsset='
+	char Type;	// +0x16  // NAME 2 gen: the client's Print text 'Type='
 	char Unknown17[0x1];	// +0x17
-	Vector3 HSV;	// +0x18  // NAME 3: the client's Print text 'HSV='
+	Vector3 HSV;	// +0x18  // NAME 2 gen: the client's Print text 'HSV='
 	int Unknown24;	// +0x24
 };
 

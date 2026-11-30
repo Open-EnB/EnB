@@ -3,19 +3,19 @@
 #include "..\shared\g_assert.h"
 #include <ctype.h>
 
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+#include "..\shared\message.h"
 
-static bool Unknown_B6EA58 = true;					// Set_Repeat's flag: auto-repeated presses are kept  // NAME 1 [Unknown_B6EA58]: neutral (D10)
+static bool Key_Repeat_Enabled = true;					// Set_Repeat's flag: auto-repeated presses are kept  // NAME 3 agree qwen+sonnet; was Unknown_B6EA58: neutral (D10)
 static unsigned char Unknown_BDAAE8[INPUT_KEY_COUNT];	// 1: a letter, 2: a key of the numeric pad's second meaning  // NAME 1 [Unknown_BDAAE8]: neutral (D10)
-static int Unknown_BDABF0;							// the table is filled  // NAME 1 [Unknown_BDABF0]: neutral (D10)
+static int Key_Table_Initialized;							// the table is filled  // NAME 3 agree qwen+sonnet; was Unknown_BDABF0: neutral (D10)
 
 int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam);	// NAME 1 [Unknown_4307A0, message, wparam, lparam]: neutral (D10)
 
 Win32KeyboardHandlerClass::Win32KeyboardHandlerClass(KeyQueueClass *queue) : KeyboardHandlerClass(queue)
 {
-	if (Unknown_BDABF0 == 0) {
+	if (Key_Table_Initialized == 0) {
 		memset(Unknown_BDAAE8, 0, sizeof(Unknown_BDAAE8));
-		Unknown_BDABF0 = 1;
+		Key_Table_Initialized = 1;
 		for (int key = 0; key < 0xFF; key++) {
 			switch (key) {
 				case VK_PRIOR:
@@ -46,16 +46,16 @@ Win32KeyboardHandlerClass::Win32KeyboardHandlerClass(KeyQueueClass *queue) : Key
 
 Win32KeyboardHandlerClass::~Win32KeyboardHandlerClass()
 {
-	Unknown_42FAC0(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_SYSKEYDOWN, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_SYSKEYDOWN, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
 }
 
-bool Win32KeyboardHandlerClass::Set_Repeat(bool enable)
+bool Win32KeyboardHandlerClass::Set_Key_Repeat(bool enable)
 {
-	bool old = Unknown_B6EA58;
-	Unknown_B6EA58 = enable;
+	bool old = Key_Repeat_Enabled;
+	Key_Repeat_Enabled = enable;
 	return old;
 }
 
@@ -69,10 +69,10 @@ void Win32KeyboardHandlerClass::Unknown_04()
 
 void Win32KeyboardHandlerClass::Unknown_08()
 {
-	Unknown_42FAC0(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_SYSKEYDOWN, (int (*)(int, int))Unknown_4307A0);
-	Unknown_42FAC0(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_SYSKEYDOWN, (int (*)(int, int))Unknown_4307A0);
+	Remove_Message_Handler(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
 }
 
 
@@ -117,7 +117,7 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 	if (!Unknown_42EE90()) {
 		return 0;
 	}
-	if (!Unknown_B6EA58 && (lparam & 0x40000000) && !(lparam & 0x80000000)) {
+	if (!Key_Repeat_Enabled && (lparam & 0x40000000) && !(lparam & 0x80000000)) {
 		return 0;
 	}
 	if (wparam >= VK_LWIN && wparam <= VK_RWIN) {
@@ -131,9 +131,9 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 	POINT point;
 	point.x = (short)LOWORD(pos);
 	point.y = (short)HIWORD(pos);
-	ScreenToClient(Unknown_BDAA7C, &point);
+	ScreenToClient(Main_Window, &point);
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	float x = (float)point.x / (float)(rect.right - rect.left - 1);
 	float y = (float)point.y / (float)(rect.bottom - rect.top - 1);
 	if (x < 0.0f) {
@@ -146,7 +146,7 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 	} else if (y > 1.0f) {
 		y = 1.0f;
 	}
-	bool translate = !Unknown_B6EA58;
+	bool translate = !Key_Repeat_Enabled;
 	int shift = ((unsigned)GetKeyState(VK_SHIFT) >> 15) & 1;
 	int control = ((unsigned)GetKeyState(VK_CONTROL) >> 15) & 1;
 	int alt = ((unsigned)GetKeyState(VK_MENU) >> 15) & 1;
@@ -306,7 +306,7 @@ bool Win32KeyboardHandlerClass::Unknown_0C(int unknown1, int unknown2)
 **	the cast is the client's call through it).
 **	Forms that matched: GetKeyState's down bit as `((unsigned)GetKeyState(k) >> 15) & 1` (the
 **	client's shr / and 1; a short or unsigned short shift gives sar or and 0xFFFF).
-**	Unknown_B6EA58 starts true (initialized data 0xB6EA58 = 1): presses repeated by the keyboard
+**	Key_Repeat_Enabled starts true (initialized data 0xB6EA58 = 1): presses repeated by the keyboard
 **	are kept; when it is false they are dropped and the numeric pad's keys are translated.
 **	Unknown_4307A0's key trace format ends in a space, no newline (0x4307A0+0x381 pushes 0xB6EA5C) (relocaudit.py,
 **	run 2026-11-21 PRESET).

@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGLOBALSETREFERRER_H  // NAME 3 [pkglobalsetreferrer.h]: by convention from its class GlobalSetReferrer / Response (thunk order) and its place in retail's object order (before pkglobalticket)
+#ifndef PKGLOBALSETREFERRER_H  // NAME 2 d24 [pkglobalsetreferrer.h]: by convention from its class GlobalSetReferrer / Response (thunk order) and its place in retail's object order (before pkglobalticket)
 #define PKGLOBALSETREFERRER_H
 
 #include "pk.h"
@@ -44,7 +44,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x866F90
 	virtual int Print(char *buffer, int len);	// +0x10 0x866FB0
 
-	short Result;	// +0x0C  // NAME 3: the client's Print text 'Result='
+	short Result;	// +0x0C  // NAME 2 gen: the client's Print text 'Result='
 	char Unknown0E[0x2];	// +0x0E
 };
 

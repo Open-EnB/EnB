@@ -14,7 +14,7 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+
 // fontDatabase (0xBE67B8) is declared by fontdatabase.h / tsk_game.h under the client's FAIL_IF name
 
 
@@ -24,7 +24,7 @@ extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 static const char *Unknown_B832D8[4] = { "exit", "ok", "cancel", "resolution" };	// NAME 1: neutral (D10)
 static const char *Unknown_B832E8[4] = { NULL, "ok_opt_font", "cancel_opt_font", "next_opt_font" };	// NAME 1: neutral (D10)
 
-// kernel.h's input event (KernelEventClass), as ui_option_main.cpp's (Unknown_54's Escape)
+// kernel.h's input event (KernelEventClass), as ui_option_main.cpp's (Unknown_54's Escape_Text)
 
 
 
@@ -41,14 +41,14 @@ OptionFontInterface::OptionFontInterface(SpaceClientClass *client, const char **
 	SameCheck(NULL),
 	Title(title),
 	Selected(0),
-	Accepted(false)
+	OkPressed(false)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(Sliders, 0, sizeof(Sliders));
 	for (int i = 0; font_names[i] ? (*font_names[i] ? (labels[i] ? *labels[i] != 0 : false) : false) : false; i++) {
-		const char *name = font_names[i];				// NAME 1: neutral (D10)
-		{ std::string font(name); FontNames.push_back(font); }		// NAME 1 [font]: temporary font name
-		{ std::string label(labels[i]); Labels.push_back(label); }	// NAME 1 [label]: temporary label
+		const char *name = font_names[i];				// NAME 3 agree qwen+sonnet: neutral (D10)
+		{ std::string font(name); FontNames.push_back(font); }		// NAME 3 agree qwen+sonnet: temporary font name
+		{ std::string label(labels[i]); FontLabels.push_back(label); }	// NAME 3 agree qwen+sonnet: temporary label
 		Settings.push_back(OptionFontSettingStruct(fontDatabase->Get_Font_File_Index(name), fontDatabase->Get_Scale(name), fontDatabase->Get_Spacing(name), fontDatabase->Get_Unknown98(name)));
 	}
 }
@@ -58,7 +58,7 @@ OptionFontInterface::~OptionFontInterface()
 {
 	for (int i = 0; i < OPTION_FONT_SLIDERS; i++) {
 		if (Sliders[i]) {
-			Sliders[i]->Unknown_66E460(RefCountPtr<RenderObjClass>(), false, 0);
+			Sliders[i]->Attach(RefCountPtr<RenderObjClass>(), false, 0);
 			Sliders[i] = NULL;
 		}
 	}
@@ -121,15 +121,15 @@ OptionFontInterface::~OptionFontInterface()
 
 
 
-// The Escape event is a named local: the client keeps its slot apart from the loops' buffers (frame 0xD4)
+// The Escape_Text event is a named local: the client keeps its slot apart from the loops' buffers (frame 0xD4)
 // 0x5CC9D0
 void OptionFontInterface::Unknown_54()
 {
-	if (Unknown_98("opt04a", "fc_option_font.ini")) {
-		KernelEventClass escape(0x1B);	((ControlKeyListClass *)&Unknown4C)->Add(escape, (void *)1);	// NAME 1: neutral (D10)
+	if (Load_Interface_Mesh("opt04a", "fc_option_font.ini")) {
+		KernelEventClass escape(0x1B);	((ControlKeyListClass *)&Unknown4C)->Add(escape, (void *)1);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		FAIL_IF(FontNames.empty()) return;
 
-		RefCountPtr<FontSys> title = Unknown_BE67C4->Unknown_6D2700("title_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt_font", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (title) {
 			title->Change_Text(Title.c_str(), 0);
 		} else {
@@ -141,9 +141,9 @@ void OptionFontInterface::Unknown_54()
 		}
 		SameCheck = Add_Check_Button(12, "check00", NULL);
 
-		const char *name = FontNames[0].c_str();		// NAME 1: neutral (D10)
-		OptionFontSettingStruct first(fontDatabase->Get_Font_File_Index(name), fontDatabase->Get_Scale(name), fontDatabase->Get_Spacing(name), fontDatabase->Get_Unknown98(name));	// NAME 1: neutral (D10)
-		bool same = true;								// NAME 1: neutral (D10)
+		const char *name = FontNames[0].c_str();		// NAME 3 agree qwen+sonnet: neutral (D10)
+		OptionFontSettingStruct first(fontDatabase->Get_Font_File_Index(name), fontDatabase->Get_Scale(name), fontDatabase->Get_Spacing(name), fontDatabase->Get_Unknown98(name));	// NAME 3 agree qwen+sonnet: neutral (D10)
+		bool same = true;								// NAME 3 agree qwen+sonnet: neutral (D10)
 		for (int j = 1; j < (int)FontNames.size(); j++) {
 			name = FontNames[j].c_str();
 			same = false;
@@ -153,24 +153,24 @@ void OptionFontInterface::Unknown_54()
 			if (first.Unknown98 != fontDatabase->Get_Unknown98(name)) break;
 			same = true;
 		}
-		SameCheck->Unknown_7E8030(same);
+		SameCheck->Set_Checked(same);
 		if (FontNames.size() <= 1) {
 			SameCheck->Enable(false);
 			SameCheck->Unknown_8C(true);
-			RefCountPtr<FontSys> same_text = Unknown_BE67C4->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
+			RefCountPtr<FontSys> same_text = TheFontManager->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (same_text) {
 				same_text->Set_Hidden(true);
 			}
 		}
 		for (int k = 0; k < OPTION_FONT_SLIDERS; k++) {
-			char text_name[128];							// NAME 1: neutral (D10)
+			char text_name[128];							// NAME 3 agree qwen+sonnet: neutral (D10)
 			sprintf(text_name, "slider_text_opt_font_%02d", k);
-			SliderText[k] = Unknown_BE67C4->Unknown_6D2700(text_name, InterfaceMesh);
+			SliderTexts[k] = TheFontManager->Unknown_6D2700(text_name, InterfaceMesh);
 			Sliders[k] = Add_Slider(k + 6, false);
-			Sliders[k]->Unknown_66E460(InterfaceMesh, true, k);
-			char track_name[32];						// NAME 1: neutral (D10)
+			Sliders[k]->Attach(InterfaceMesh, true, k);
+			char track_name[32];						// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(track_name, sizeof(track_name), "track%02d", k);
-			Tracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name));
+			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name));
 			Update_Slider(k, true);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
@@ -185,10 +185,10 @@ void OptionFontInterface::Activate()
 }
 
 // 0x5CCFE0
-void OptionFontInterface::Unknown_5C()
+void OptionFontInterface::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
-	if (Accepted) {
+	InterfaceClass::Deactivate();
+	if (OkPressed) {
 		fontDatabase->Unknown_6C49C0();
 		return;
 	}
@@ -204,13 +204,13 @@ bool OptionFontInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 		case 3:
-			Accepted = false;
-			Unknown_5C();
+			OkPressed = false;
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Accepted = true;
-			Unknown_5C();
+			OkPressed = true;
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4: {
@@ -253,7 +253,7 @@ bool OptionFontInterface::Process_Input(int key)
 			return(false);
 		}
 		case 8: {
-			float scale = Sliders[2]->Get_Value() * 0.1f + 0.5f;	// NAME 1: neutral (D10)
+			float scale = Sliders[2]->Get_Value() * 0.1f + 0.5f;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (SameCheck->Checked) {
 				for (unsigned int i = 0; i < FontNames.size(); i++) {
 					fontDatabase->Set_Font(FontNames[i].c_str(), 0xFFFFFF, scale, 0xFFFFFF, 0xFFFFFF, false);
@@ -266,7 +266,7 @@ bool OptionFontInterface::Process_Input(int key)
 			return(false);
 		}
 		case 9: {
-			int spacing = (int)Sliders[3]->Get_Value();	// NAME 1: neutral (D10)
+			int spacing = (int)Sliders[3]->Get_Value();	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (SameCheck->Checked) {
 				for (unsigned int i = 0; i < FontNames.size(); i++) {
 					fontDatabase->Set_Font(FontNames[i].c_str(), 0xFFFFFF, 16777215.0f, spacing - 3, 0xFFFFFF, false);
@@ -279,7 +279,7 @@ bool OptionFontInterface::Process_Input(int key)
 			return(false);
 		}
 		case 10: {
-			int value = (int)Sliders[4]->Get_Value();	// NAME 1: neutral (D10)
+			int value = (int)Sliders[4]->Get_Value();	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (SameCheck->Checked) {
 				for (unsigned int i = 0; i < FontNames.size(); i++) {
 					fontDatabase->Set_Font(FontNames[i].c_str(), 0xFFFFFF, 16777215.0f, 0xFFFFFF, value - 12, false);
@@ -372,11 +372,11 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 
 	GadgetSlider *slider = Sliders[index];
 	FAIL_IF(!slider) return;
-	RefCountPtr<FontSys> text = SliderText[index];
+	RefCountPtr<FontSys> text = SliderTexts[index];
 	switch (index) {
 		case 0:
 			if (init) {
-				slider->Unknown_66FA90((float)Labels.size(), 1.0f, true);
+				slider->Set_Range((float)FontLabels.size(), 1.0f, true);
 			}
 			slider->Set_Value((float)Selected, false);
 			if (SameCheck->Checked) {
@@ -384,19 +384,19 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 					text->Set_Hidden(true);
 				}
 				slider->Unknown_8C(true);
-				Tracks[0]->Set_Hidden(true);
+				SliderTracks[0]->Set_Hidden(true);
 			} else {
 				if (text) {
-					text->Change_Text(Labels[Selected].c_str(), 0);
+					text->Change_Text(FontLabels[Selected].c_str(), 0);
 					text->Set_Hidden(false);
 				}
 				slider->Unknown_8C(false);
-				Tracks[0]->Set_Hidden(false);
+				SliderTracks[0]->Set_Hidden(false);
 			}
 			break;
 		case 1: {
 			if (init) {
-				slider->Unknown_66FA90((float)fontDatabase->AllFonts.size(), 1.0f, true);
+				slider->Set_Range((float)fontDatabase->AllFonts.size(), 1.0f, true);
 			}
 			int file_index = fontDatabase->Get_Font_File_Index(FontNames[Selected].c_str());
 			slider->Set_Value((float)file_index, false);
@@ -408,7 +408,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 				if (dot) {
 					*dot = '\0';
 				}
-				text->Unknown_6CE420(0, "Select Font (%s)", file_name);
+				text->Set_Text(0, "Select Font (%s)", file_name);
 				if (dot) {
 					*dot = '.';
 				}
@@ -418,11 +418,11 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 		case 2: {
 			static const float step = 0.1f;
 			if (init) {
-				slider->Unknown_66FA90(16.0f, 1.0f, true);
+				slider->Set_Range(16.0f, 1.0f, true);
 			}
-			float scale = fontDatabase->Get_Scale(FontNames[Selected].c_str());
+			float scale = fontDatabase->Get_Scale(FontNames[Selected].c_str());	// NAME 3 agree qwen+sonnet
 			if (text) {
-				text->Unknown_6CE420(0, "Scale Font (%1.1f)", scale);
+				text->Set_Text(0, "Scale Font (%1.1f)", scale);
 			}
 			float position = (scale - 0.5f) / step;
 			slider->Set_Value(position, false);
@@ -430,22 +430,22 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 		}
 		case 3: {
 			if (init) {
-				slider->Unknown_66FA90(8.0f, 1.0f, true);
+				slider->Set_Range(8.0f, 1.0f, true);
 			}
-			int spacing = fontDatabase->Get_Spacing(FontNames[Selected].c_str());
+			int spacing = fontDatabase->Get_Spacing(FontNames[Selected].c_str());	// NAME 3 agree qwen+sonnet
 			if (text) {
-				text->Unknown_6CE420(0, "Letter Spacing (%1d)", spacing);
+				text->Set_Text(0, "Letter Spacing (%1d)", spacing);
 			}
 			slider->Set_Value((float)(spacing + 3), false);
 			break;
 		}
 		case 4: {
 			if (init) {
-				slider->Unknown_66FA90(18.0f, 1.0f, true);
+				slider->Set_Range(18.0f, 1.0f, true);
 			}
-			int value = fontDatabase->Get_Unknown98(FontNames[Selected].c_str());
+			int value = fontDatabase->Get_Unknown98(FontNames[Selected].c_str());	// NAME 3 agree qwen+sonnet
 			if (text) {
-				text->Unknown_6CE420(0, "Line Spacing (%1d)", value);
+				text->Set_Text(0, "Line Spacing (%1d)", value);
 			}
 			slider->Set_Value((float)(value + 12), false);
 			break;
@@ -455,8 +455,8 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 // 0x5CDCC0
 void OptionFontInterface::Apply_To_All()
 {
-	const char *name = FontNames[Selected].c_str();		// NAME 1: neutral (D10)
-	OptionFontSettingStruct shown(fontDatabase->Get_Font_File_Index(name), fontDatabase->Get_Scale(name), fontDatabase->Get_Spacing(name), fontDatabase->Get_Unknown98(name));	// NAME 1: neutral (D10)
+	const char *name = FontNames[Selected].c_str();		// NAME 3 agree qwen+sonnet: neutral (D10)
+	OptionFontSettingStruct shown(fontDatabase->Get_Font_File_Index(name), fontDatabase->Get_Scale(name), fontDatabase->Get_Spacing(name), fontDatabase->Get_Unknown98(name));	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (unsigned int i = 0; i < FontNames.size(); i++) {
 		if (i != Selected) {
 			fontDatabase->Set_Font(FontNames[i].c_str(), shown.Index, shown.Scale, shown.Spacing, shown.Unknown98, false);

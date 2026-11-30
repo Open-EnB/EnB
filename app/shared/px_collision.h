@@ -29,9 +29,9 @@ public:
 	PxObject(DynamicObjectClass *owner, const PxObject &src);	// 0x455820 (no caller)  // NAME 2 [owner, src]: as PxBox's
 	~PxObject();						// 0x455860 (empty, not inline)
 
-	DynamicObjectClass *Owner;						// +0x00  // NAME 2: the constructor's argument
+	DynamicObjectClass *Owner;						// +0x00  // NAME 3 agree qwen+sonnet: the constructor's argument
 	Vector3 Pos;						// +0x04  // NAME 2: Update's pos
-	float Radius;						// +0x10  // NAME 2: Update's radius
+	float Radius;						// +0x10  // NAME 3 agree qwen+sonnet: Update's radius
 };
 
 class PxCollision
@@ -42,8 +42,8 @@ public:
 	bool Process();											// 0x453A40 'PxCollision::Process'
 	bool Unknown_453B10();									// 0x453B10 (the spheres' test, then 0x454730 on the collision representations)
 	void Unknown_453C20();									// 0x453C20 (the response: an impulse along Unknown08 to each object with slot +0x88 set, through slot +0xA0)
-	bool Unknown_453F10(const Vector3 &apos, const Vector3 &bpos);	// 0x453F10 (no caller: the two boxes' separating-axis test; sets Unknown08 / Unknown14 / Unknown24 from the axis of least overlap)  // NAME 3 [apos, bpos]: the box centres the test uses
-	bool Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryClass *bobj_coll_rep);	// 0x454730 (FAIL_IF '!(aobj_coll_rep || bobj_coll_rep)' l.234; the meshes' OBBox tests; the client calls MeshGeometryClass::Cast_OBBox / Intersect_OBBox on them)  // NAME 3 [aobj_coll_rep, bobj_coll_rep]: the FAIL_IF's
+	bool Unknown_453F10(const Vector3 &apos, const Vector3 &bpos);	// 0x453F10 (no caller: the two boxes' separating-axis test; sets Unknown08 / Unknown14 / Unknown24 from the axis of least overlap)  // NAME 2 builder [apos, bpos]: the box centres the test uses
+	bool Unknown_454730(MeshGeometryClass *aobj_coll_rep, MeshGeometryClass *bobj_coll_rep);	// 0x454730 (FAIL_IF '!(aobj_coll_rep || bobj_coll_rep)' l.234; the meshes' OBBox tests; the client calls MeshGeometryClass::Cast_OBBox / Intersect_OBBox on them)  // NAME 2 builder [aobj_coll_rep, bobj_coll_rep]: the FAIL_IF's
 
 	DynamicObjectClass *A;												// +0x00  // NAME 2: the constructor's argument
 	DynamicObjectClass *B;												// +0x04  // NAME 2: as above

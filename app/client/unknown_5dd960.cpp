@@ -35,9 +35,9 @@ void Unknown5DD960Class::Activate()
 }
 
 // @0x5DDB40
-void Unknown5DD960Class::Unknown_5C()
+void Unknown5DD960Class::Deactivate()
 {
-	MFDInterface::Unknown_5C();
+	MFDInterface::Deactivate();
 }
 
 // @0x5DDB60

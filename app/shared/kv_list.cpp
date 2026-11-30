@@ -62,7 +62,7 @@ KVPairClass *KVListClass::Find(const char *key) const
 
 
 
-const char *KVListClass::Get_Type_Name(const char *key)
+const char *KVListClass::Get_Type(const char *key)
 {
 	if (key == 0) {
 		G_ASSERT(key);
@@ -115,7 +115,7 @@ bool KVListClass::Set_Value_String(const char *key, const char *value)
 		return false;
 	}
 	KVPairClass *pair = Find(key);
-	if (pair != 0) return pair->Set_Value_String(value);
+	if (pair != 0) return pair->Set_Value(value);
 	return false;
 }
 

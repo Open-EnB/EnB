@@ -21,10 +21,10 @@
 enum EffectGeneratorUsageBF;
 enum GameActionValidityBitFlag;
 enum TargetGeneratorSummaryBF;
-class SkillAbilityDataPeekClass  // NAME 3: by convention (D24) from the client's file skill_ability_data_peek.cpp
+class SkillAbilityDataPeekClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file skill_ability_data_peek.cpp
 {
 public:
-	SkillAbilityDataPeekClass(void *owner);							// 0x8139F0
+	SkillAbilityDataPeekClass(void *owner);							// 0x8139F0	// NAME 3 agree qwen+sonnet
 
 	~SkillAbilityDataPeekClass();							// 0x813A40 (0x6A4710's unwind states; it clears, the name stays)
 	void Attach(DeltaContainer *root);					// 0x813A60  // NAME 2: describes what it does
@@ -32,21 +32,21 @@ public:
 	bool Unknown_813B00();										// the list's Unknown70 > 1  // NAME 1: neutral (D10)
 	bool Unknown_813B30(int ability);						// ability's Unknown70 > 1  // NAME 1: neutral (D10)
 
-	bool Get_Has_Ability(int ability);						// 0x813B70  // NAME 2: the client's field name (0xBA7910)
-	EffectGeneratorUsageBF Get_Usage(int ability);		// 0x813BE0  // NAME 2: the client's field name (0xBA7910)
+	bool Has_Ability(int ability);						// 0x813B70  // NAME 3 agree qwen+sonnet; was Get_Has_Ability: the client's field name (0xBA7910)
+	EffectGeneratorUsageBF Get_Usage(int ability);		// 0x813BE0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
 	TargetGeneratorSummaryBF Get_Targets(int ability);	// 0x813C50  // NAME 2: the client's field name (0xBA7910)
-	int Get_Range(int ability);								// 0x813CC0  // NAME 2: the client's field name (0xBA7910)
-	int Get_Radius(int ability);								// 0x813D30  // NAME 2: the client's field name (0xBA7910)
-	GameActionValidityBitFlag Get_Validity(int ability);	// 0x813DA0  // NAME 2: the client's field name (0xBA7910)
+	int Get_Range(int ability);								// 0x813CC0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
+	int Get_Radius(int ability);								// 0x813D30  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
+	GameActionValidityBitFlag Get_Validity(int ability);	// 0x813DA0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
 	bool Get_Can_Be_Used_While_Incapacitated(int ability);	// 0x813E10  // NAME 2: the client's field name (0xBA7910)
 
 protected:
-	DeltaContainer *Get_Ability(int ability);			// 0x813E80  // NAME 2: describes what it does
-	DeltaClass *Get_Field(int ability, int field);		// 0x813F40  // NAME 2: describes what it does
+	DeltaContainer *Get_Ability(int ability);			// 0x813E80  // NAME 3 agree qwen+sonnet: describes what it does
+	DeltaClass *Get_Field(int ability, int field);		// 0x813F40  // NAME 3 agree qwen+sonnet: describes what it does
 	void Update_Fields();										// 0x814000  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
-	template<class T> T Peek_Value(int ability, int field, T *)  // NAME 2: describes what it does
+	template<class T> T Get_Value(int ability, int field, T *)  // NAME 3 agree qwen+sonnet; was Peek_Value: describes what it does
 	{
 		DeltaClass *d = Get_Field(ability, field);
 		if (d) {
@@ -137,12 +137,12 @@ protected:
 		return(T());
 	}
 
-	void *Owner;					// +0x00 the constructor's argument  // NAME 2: describes what it does
+	void *Owner;					// +0x00 the constructor's argument  // NAME 3 agree qwen+sonnet: describes what it does
 	AuxDataName Name;				// +0x04 'RPGInfo.SkillAbilities'  // NAME 2: describes what it does
 	DeltaContainer *List;	// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does
 	int Fields[7];					// +0x40 each field's position in an ability, -1 if it has none  // NAME 2: describes what it does
-	int Status;						// +0x5C 2 after a failed read, else the field's Unknown70 < 2  // NAME 2: describes what it does
+	int Status;						// +0x5C 2 after a failed read, else the field's Unknown70 < 2  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 #endif //__SKILL_ABILITY_DATA_PEEK_H

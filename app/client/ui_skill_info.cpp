@@ -13,17 +13,17 @@
 #include "dynamic_window_class.h"
 #include "local_interface_sort.h"
 #include "..\shared\g_assert.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10), as inv_trade_render.cpp declares it
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);				// 0x496AE0 (ro_funcs.cpp)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);			// 0x495FD0 (ro_funcs.cpp)
-bool Unknown_496110(RenderObjClass *robj, float r, float g, float b);				// 0x496110 (ro_funcs.cpp)
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);		// 0x496730 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"
+
+
+
+
 
 // A row of the window: an ability's name ('tsi01a_right') and its icon ('tsi01a_circle') (0x14 bytes; destructor 0x62CCC0)
 class UISkillInfoAbilityClass	// NAME 1: neutral (D10)
 {
 public:
-	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, ManagedFontClass *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability]: neutral; NAME 3 [font_group]: the FAIL_IF's
+	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, ManagedFontClass *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability]: neutral; NAME 2 builder [font_group]: the FAIL_IF's
 		Robj(robj),
 		Circle(circle),
 		Icon(icon),
@@ -32,16 +32,16 @@ public:
 	{
 	}
 
-	RefCountPtr<RenderObjClass> Robj;			// +0x00 ('tsi01a_right': the name, the font group's id)  // NAME 1: neutral (D10)
-	RefCountPtr<RenderObjClass> Circle;		// +0x04 ('tsi01a_circle', onto Robj's 'SKILL' bone)  // NAME 1: neutral (D10)
-	RefCountPtr<RenderObjClass> Icon;			// +0x08 (Circle's 'ICON')  // NAME 1: neutral (D10)
-	ManagedFontClass *FontGroup;				// +0x0C  // NAME 3: the FAIL_IF's 'font_group'
-	int Ability;								// +0x10 (the ability's index)  // NAME 1: neutral (D10)
+	RefCountPtr<RenderObjClass> Robj;			// +0x00 ('tsi01a_right': the name, the font group's id)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<RenderObjClass> Circle;		// +0x04 ('tsi01a_circle', onto Robj's 'SKILL' bone)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<RenderObjClass> Icon;			// +0x08 (Circle's 'ICON')  // NAME 3 agree qwen+sonnet: neutral (D10)
+	ManagedFontClass *FontGroup;				// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'font_group'
+	int Ability;								// +0x10 (the ability's index)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 // 0x62B930
-UISkillInfoClass::UISkillInfoClass(LineDisplayClientClass *client, SkillDataClass *skill) :
-	UISlotInfoClass(client, "SKILL_INFO_MAIN"),
+SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill) :	// NAME 2 builder: the class's constructor (the header's tag)
+	SlotInfoInterfaceClass(client, "SKILL_INFO_MAIN"),
 	UnknownB0(NULL),
 	SkillData(skill)
 {
@@ -50,9 +50,9 @@ UISkillInfoClass::UISkillInfoClass(LineDisplayClientClass *client, SkillDataClas
 }
 
 // 0x62BA70
-UISkillInfoClass::~UISkillInfoClass()
+SkillInfoInterfaceClass::~SkillInfoInterfaceClass()
 {
-	Unknown_62CBB0();
+	Clear_Abilities();
 
 
 
@@ -65,9 +65,9 @@ UISkillInfoClass::~UISkillInfoClass()
 }
 
 // 0x62BC40
-bool UISkillInfoClass::Unknown_94()
+bool SkillInfoInterfaceClass::Unknown_94()
 {
-	Unknown_62CBB0();
+	Clear_Abilities();
 
 
 
@@ -82,7 +82,7 @@ bool UISkillInfoClass::Unknown_94()
 	FAIL_IF(!SkillData) return false;
 	int skill = SkillRender->Get_Slot();
 	unsigned int level = SkillData->Skills.Get_Level(skill);
-	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Unknown_8155B0(skill);
+	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
 	int row = 0;
 	RefCountPtr<Unknown51C800Class> label;			// NAME 1 [label, robj, skill_sub, circle, icon, texture, color, id]: neutral
 	RefCountPtr<RenderObjClass> robj;
@@ -97,7 +97,7 @@ bool UISkillInfoClass::Unknown_94()
 		if (ability->Unknown18 <= level) {
 			robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_right"));
 			Unknown_496AE0(robj.Peek(), false);
-			ManagedFontClass *font_group = Unknown_BE67C4->Add(robj);
+			ManagedFontClass *font_group = TheFontManager->Add(robj);
 
 
 
@@ -117,11 +117,11 @@ bool UISkillInfoClass::Unknown_94()
 			skill_sub = Create_Get(robj->Get_Sub_Object_By_Name("SKILL"));
 			ButtonGadgetClass *button = new ButtonGadgetClass(skill_sub.Peek(), 5, 3);
 			GadgetClass::Set_Tooltip(button, "UI_SKILL_INFO", "ABILITY", ability->Description.c_str());
-			Unknown84_08(button, id++, -1);
+			Add_Gadget(button, id++, -1);
 			circle = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_circle"));
 			Unknown_496AE0(circle.Peek(), false);
 			icon = Create_Get(circle->Get_Sub_Object_By_Name("ICON"));
-			texture = Create_Get(SkillAbilityNamesDatabase::Unknown_815690(ability->Unknown10, &color));
+			texture = Create_Get(SkillAbilityNamesDatabase::Get_Ability_Icon(ability->Unknown10, &color));
 			Unknown_495FD0(icon.Peek(), texture.Peek(), 0);
 			Unknown_496110(icon.Peek(), color.X, color.Y, color.Z);
 			UnknownBC.push_back(new UISkillInfoAbilityClass(robj, circle, icon, font_group, ability->Unknown10));
@@ -131,7 +131,7 @@ bool UISkillInfoClass::Unknown_94()
 }
 
 // 0x62C500
-SlotDataClass *UISkillInfoClass::Peek_Slot_Data()
+SlotDataClass *SkillInfoInterfaceClass::Peek_Slot_Data()
 {
 	return((SlotDataClass *)SkillData);
 }
@@ -150,7 +150,7 @@ SlotDataClass *UISkillInfoClass::Peek_Slot_Data()
 
 
 // 0x62C520
-void UISkillInfoClass::Activate()
+void SkillInfoInterfaceClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	int bone = 0;	// NAME 1 [bone, size, box]: neutral
@@ -159,13 +159,13 @@ void UISkillInfoClass::Activate()
 	FAIL_IF(!SkillRender) return;
 	Vector2 size = window->Get_Size();
 
-	RenderObjClass *mesh = SkillRender->Mesh;	// NAME 1 [mesh]: SlotDataRenderClass's
+	RenderObjClass *mesh = SkillRender->Mesh;	// NAME 3 agree qwen+sonnet: SlotDataRenderClass's
 	RefCountPtr<RenderObjClass> scut_robj = Create_Peek(mesh);
 	FAIL_IF(!scut_robj) return;
 	const AABoxClass &box = scut_robj->Get_Bounding_Box();
-	Unknown_58A580(Vector2(box.Center.X - box.Extent.X + size.X * 0.5f, size.Y * 0.5f + box.Extent.Y + box.Center.Y));
+	Set_Position(Vector2(box.Center.X - box.Extent.X + size.X * 0.5f, size.Y * 0.5f + box.Extent.Y + box.Center.Y));
 	UnknownA8 = false;
-	UISlotInfoClass::Activate();
+	SlotInfoInterfaceClass::Activate();
 	for (std::vector<UISkillInfoAbilityClass *>::iterator it = UnknownBC.begin(); it != UnknownBC.end(); ++it) {
 		UISkillInfoAbilityClass *ability = *it;
 		if (bone == 0) {
@@ -196,60 +196,60 @@ void UISkillInfoClass::Activate()
 
 
 // 0x62C8E0
-void UISkillInfoClass::Unknown_5C()
+void SkillInfoInterfaceClass::Deactivate()
 {
-	Unknown_62CA20(NULL);
+	Set_Gadget(NULL);
 	if (Active) {
-		UISlotInfoClass::Unknown_5C();
+		SlotInfoInterfaceClass::Deactivate();
 	}
 }
 // 0x62C910
-bool UISkillInfoClass::Process_Input(int key)
+bool SkillInfoInterfaceClass::Process_Input(int key)
 {
 	FAIL_IF(!SkillRender) return false;
-	unsigned int index = key - 1;	// NAME 1 [index]: neutral
+	unsigned int index = key - 1;	// NAME 3 agree qwen+sonnet: neutral
 	if (index < UnknownBC.size()) {
 		SkillRender->Unknown_6A72E0(UnknownBC[index]->Ability, true);
-		Unknown_5C();
+		Deactivate();
 		return true;
 	}
-	return UISlotInfoClass::Process_Input(key);
+	return SlotInfoInterfaceClass::Process_Input(key);
 }
 
 // 0x62C9B0
-void UISkillInfoClass::Unknown_60()
+void SkillInfoInterfaceClass::Unknown_60()
 {
 	if (UnknownB0) {
 		UnknownA8 = !UnknownB0->Unknown2C_02;
 	}
-	UISlotInfoClass::Unknown_60();
+	SlotInfoInterfaceClass::Unknown_60();
 }
 
 
 
 
 // 0x62C9E0
-SkillDataClass *UISkillInfoClass::Unknown_62C9E0()
+SkillDataClass *SkillInfoInterfaceClass::Get_Skill_Data()
 {
 	FAIL_IF(!SkillData) return NULL;
 	return(SkillData->Unknown_14());
 }
 
 // 0x62CA20
-bool UISkillInfoClass::Unknown_62CA20(SlotDataGadget *gadget)
+bool SkillInfoInterfaceClass::Set_Gadget(SlotDataGadget *gadget)
 {
 	if (gadget) {
 		SkillRender = Create_Peek(Unknown_6A7380(gadget));
 		FAIL_IF(!SkillRender) return false;
-		if (SkillRender->Unknown38) {
+		if (SkillRender->SlotType) {
 			SkillRender = NULL;
 			return false;
 		}
 		UnknownB0 = gadget;
-		SkillRender->Unknown38 = 1;
+		SkillRender->SlotType = 1;
 		return true;
 	} else if (SkillRender) {
-		SkillRender->Unknown38 = 0;
+		SkillRender->SlotType = 0;
 		SkillRender = NULL;
 		UnknownB0 = NULL;
 	}
@@ -257,13 +257,13 @@ bool UISkillInfoClass::Unknown_62CA20(SlotDataGadget *gadget)
 }
 
 // 0x62CBB0
-void UISkillInfoClass::Unknown_62CBB0()
+void SkillInfoInterfaceClass::Clear_Abilities()
 {
 	Unknown_58ADA0();
 	Remove_All(true);
 	for (std::vector<UISkillInfoAbilityClass *>::iterator it = UnknownBC.begin(); it != UnknownBC.end(); ++it) {
 		UISkillInfoAbilityClass *ability = *it;
-		Unknown_BE67C4->Remove(ability->Robj.Peek());
+		TheFontManager->Remove(ability->Robj.Peek());
 		ability->Circle->Remove();
 		delete ability;
 	}

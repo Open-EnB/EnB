@@ -52,7 +52,7 @@ int DecalPacketClass::Print(char *buffer, int)
 NameDecalPacketClass::NameDecalPacketClass(int game_id, const char *name, const Vector3 &rgb) :
 	GameID(game_id), ColorRGB(rgb)
 {
-	Bounded_Strcpy(Name, sizeof(Name), name);
+	Safe_Strncpy(Name, sizeof(Name), name);
 	Unknown3C = Unknown_14(GameID, -1);
 }
 

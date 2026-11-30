@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef SHIPCUST_DESC_H  // NAME 3 [shipcust_desc.h]: header name assumed from the client's shipcust_desc.cpp
+#ifndef SHIPCUST_DESC_H  // NAME 2 d24 [shipcust_desc.h]: header name assumed from the client's shipcust_desc.cpp
 #define SHIPCUST_DESC_H
 
 #include "unknown_packetdata.h"
@@ -72,7 +72,7 @@ public:
 
 // vtables 0xAF78A0 (wire: six slots) / 0xAF789C (key/value). Its constructor is inline: in both
 // LoginTaskClass constructors, in 0x76A370, and out of line at 0x7688F0 after its first caller 0x7683F0.
-class ShipCustDescClass : public Unknown_PacketDataClass, public DeltaInterfaceClass	// NAME 3: by convention (D24) from the client's shipcust_desc.cpp
+class ShipCustDescClass : public Unknown_PacketDataClass, public DeltaInterfaceClass	// NAME 2 d24: by convention (D24) from the client's shipcust_desc.cpp
 {
 public:
 	ShipCustDescClass() :
@@ -86,7 +86,7 @@ public:
 	}
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x4F6330 (thunk 0x40C7F2)
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x4F6420
-	virtual int Get_Size();								// +0x08 0x4F6510
+	virtual int Get_Encoded_Size();								// +0x08 0x4F6510	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 	virtual bool Write_Short(LinearBuffer *buffer);	// +0x0C 0x4F6530: the name one byte shorter  // NAME 2: what it does
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4F6620  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4F6730  // NAME 2: what it does
@@ -113,12 +113,12 @@ public:
 	}
 	void Set_Race(int race);							// 0x4F6210  // NAME 2: what it does
 	void Reset_Parts();									// 0x4F6230: the race's default settings  // NAME 2: what it does
-	void Set_Profession(int profession);				// 0x4F62F0: with the race's hull and wing  // NAME 2: what it does
+	void Set_Profession(int profession);				// 0x4F62F0: with the race's hull and wing  // NAME 3 agree qwen+sonnet: what it does
 
 	int Tech_Level;										// +0x08 NAME 2: its key 'TechLevel'
 	int Hull_Style;										// +0x0C NAME 2: its key 'HullStyle'
 	int Wing_Style;										// +0x10 NAME 2: its key 'WingStyle'
-	char Ship_Name[0x1A];							// +0x14 (0x620E40 copies the full array once)  // NAME 2: its key 'ShipName'
+	char Ship_Name[0x1A];							// +0x14 (0x620E40 copies the full array once)  // NAME 3 agree qwen+sonnet: its key 'ShipName'
 
 	Vector3 Ship_Name_Color;							// +0x30 NAME 2: its key 'ShipNameColor'
 	Vector2 Unknown3C;									// +0x3C (neither written nor a key)

@@ -15,15 +15,15 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as dynamic_window_background.cpp
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
-extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"
+
+
 
 
 
 // 0x56D280
 ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	InterfaceMesh(NULL),
 	Closed(0),
 	MovableBackGadget(0)
@@ -36,9 +36,9 @@ ChatPanelUIBase::~ChatPanelUIBase()
 	if (MovableBackGadget != NULL) {
 		GadgetClass::Get_Signal_Map().disconnect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved, MovableUIBackGadgetMoved());
 	}
-	const char *name = IniName.c_str();
+	const char *name = FontIniName.c_str();
 	if (name != NULL) {
-		Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+		TheFontManager->Remove(InterfaceMesh.Peek());
 		Unknown_BE67BC->Unload(name);
 	}
 	if (InterfaceMesh->Get_Container() != NULL) {
@@ -99,8 +99,8 @@ ButtonGadgetClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, co
 	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (text != NULL) {
-		FontSys *style = Unknown_BE67C4->Get_Style(text, InterfaceMesh.Peek());
-		gadget->Unknown_98(style);
+		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());
+		gadget->Set_Font_Style(style);
 	}
 	return(gadget);
 }
@@ -117,10 +117,10 @@ CheckBoxGadgetClass *ChatPanelUIBase::Add_Check_Button(int id, const char *bttn_
 	Unknown_496AE0(robj.Peek(), false);
 	CheckBoxGadgetClass *gadget = new CheckBoxGadgetClass(robj.Peek(), 0x55);
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
-	gadget->Unknown_65FFA0(-1);
+	gadget->Set_Sort_Order(-1);
 	if (text != NULL) {
-		FontSys *style = Unknown_BE67C4->Get_Style(text, InterfaceMesh.Peek());
-		gadget->Unknown_98(style);
+		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());
+		gadget->Set_Font_Style(style);
 	}
 	return(gadget);
 }
@@ -149,24 +149,24 @@ UIBackGadget *ChatPanelUIBase::Add_Back_Gadget(bool movable, const Vector3 &offs
 		gadget = new UIBackGadget(InterfaceMesh);
 	}
 	Unknown64.Unknown_6870E0(gadget, 0, View, true, false);
-	gadget->Unknown_65FFA0(1000);
+	gadget->Set_Sort_Order(1000);
 	return(gadget);
 }
 
 
 
 // 0x56DB20
-bool ChatPanelUIBase::Unknown_98(const char *name, const char *ini)
+bool ChatPanelUIBase::Load_Interface_Mesh(const char *name, const char *ini)
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
 	FAIL_IF(!InterfaceMesh) return(false);
 	if (InterfaceMesh->Get_Container() == NULL && InterfaceMesh->Peek_Scene() == NULL) {
-		Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+		Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	}
 	if (ini != NULL) {
-		IniName = ini;
+		FontIniName = ini;
 		Unknown_BE67BC->Load(ini);
-		Unknown_BE67C4->Add(InterfaceMesh.Peek());
+		TheFontManager->Add(InterfaceMesh.Peek());
 	}
 	return(true);
 }
@@ -194,7 +194,7 @@ void ChatPanelUIBase::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
 {
 	FAIL_IF(robj.Peek() != InterfaceMesh->Get_Container()) return;
 	InterfaceMesh->Remove();
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 }
 
 // 0x56DEE0

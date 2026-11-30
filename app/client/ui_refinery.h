@@ -17,54 +17,54 @@ class UIManuListClass;			// ui_manu.cpp's formula list ('KnownFormula')
 
 // ui_refinery.cpp's refinery window (0xB08 bytes, tables 0xAF6DBC / 0xAF6DB0 / 0xAF6DA4; made by 0x69F8F0, sbaseview.cpp,
 // case 5: the starbase view's +0x184)
-class UIRefineryClass : public Unknown5BB320Class	// NAME 3: class-from-file (D24) for app\client\ui_refinery.cpp
+class UIRefineryClass : public Unknown5BB320Class	// NAME 2 d24: class-from-file (D24) for app\client\ui_refinery.cpp
 {
 public:
 	UIRefineryClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 1 [view, layer]: what 0x69F8F0 passes (as ui_manu.h's)
 	virtual ~UIRefineryClass();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)
 	virtual void Unknown_54();							// 0x5EBC30
-	virtual void Activate();							// 0x5EC270  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5EC570
+	virtual void Activate();							// 0x5EC270  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x5EC570	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5EC6D0
-	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceClass's, then the two sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
-	void Unknown_5ECBB0(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 1 [index, show, text]: as ui_manu.h's 0x5B1AF0
-	void Unknown_5ECCE0(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 1 [row]: neutral
-	void Unknown_5ECDD0(int row);						// 0x5ECDD0: the row's text highlighted when it is the pick  // NAME 1 [row]: neutral
+	void Set_Text(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5ECBB0: as ui_manu.h's 0x5B1AF0
+	void Select_Row(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5ECCE0: neutral
+	void Unknown_5ECDD0(int row);						// 0x5ECDD0: the row's text highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row]: neutral
 	void Unknown_5ECE20();								// 0x5ECE20: the rows refilled
-	void Unknown_5ECEF0();								// 0x5ECEF0: the go and stack buttons by the item's 'Validity' and 'AdditionalIterations'
-	void Unknown_5ED230();								// 0x5ED230: no pick, the slider to the top
-	void Unknown_5ED2A0(int top);						// 0x5ED2A0: the slider to row top  // NAME 1 [top]: neutral
+	void Update_Buttons();								// 0x5ECEF0: the go and stack buttons by the item's 'Validity' and 'AdditionalIterations'	// NAME 3 agree qwen+sonnet; was Unknown_5ECEF0
+	void Reset_Selection();								// 0x5ED230: no pick, the slider to the top	// NAME 3 agree qwen+sonnet; was Unknown_5ED230
+	void Set_Slider_Top(int top);						// 0x5ED2A0: the slider to row top  // NAME 3 agree qwen+sonnet [top 3 agree]; was Unknown_5ED2A0: neutral
 	void Unknown_5ED310();								// 0x5ED310: the first row from the slider (the rows refilled when it moved)
-	void Unknown_5ED350();								// 0x5ED350: the slider moved to show the pick
-	void Unknown_5ED440();								// 0x5ED440: a refresh asked for (+0xAF0 2)
+	void Scroll_To_Pick();								// 0x5ED350: the slider moved to show the pick	// NAME 3 agree qwen+sonnet; was Unknown_5ED350
+	void Request_Refresh();								// 0x5ED440: a refresh asked for (+0xAF0 2)	// NAME 3 agree qwen+sonnet; was Unknown_5ED440
 	void Unknown_5ED470();								// 0x5ED470: the pick's item id asked for
-	void Unknown_5ED530(int item_id);					// 0x5ED530: REFINERY_ITEM_ID sent  // NAME 2 [item_id]: the packet's ItemID
+	void Send_Item_ID(int item_id);					// 0x5ED530: REFINERY_ITEM_ID sent  // NAME 3 agree qwen+sonnet [item_id 3 agree]; was Unknown_5ED530: the packet's ItemID
 	void Unknown_5ED5F0();								// 0x5ED5F0: MANUFACTURE_ACTION 126 of 2 sent (refine)
-	void Unknown_5ED800();								// 0x5ED800: MANUFACTURE_ACTION 126 of 3 sent (refine the stack)
+	void Refine_Stack();								// 0x5ED800: MANUFACTURE_ACTION 126 of 3 sent (refine the stack)	// NAME 3 agree qwen+sonnet; was Unknown_5ED800
 	void Unknown_5EDA10(UIManuListClass *list);			// 0x5EDA10: the list filled from a formula list  // NAME 1 [list]: neutral
 	void Unknown_5EDCC0();								// 0x5EDCC0: the credits and cost texts (0x5ECBB0 inlined twice)
 	void Unknown_5EDFD0();								// 0x5EDFD0: the target's texts and the failure message
 
-	StarbaseViewClass *Unknown0AC;							// +0x0AC (the constructor's view)
+	StarbaseViewClass *StarbaseView;							// +0x0AC (the constructor's view)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetSlider *Unknown0B0;							// +0x0B0 (the list's slider: its +0xD4 the first row)
 	RefCountPtr<UIInvRobjStripClass> Unknown0B4;			// +0x0B4 'TSM03A.E%02d'
-	RefCountPtr<UIInvRobjStripClass> Unknown0B8;			// +0x0B8 'TSM03A.RESULT'
+	RefCountPtr<UIInvRobjStripClass> ResultStrip;			// +0x0B8 'TSM03A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	ButtonGadgetClass *Unknown0BC[4];					// +0x0BC (+0xC0..+0xC8: slot +0x54's buttons 'exit', 'go', 'r_stack')
-	ButtonGadgetClass *Unknown0CC[10];					// +0x0CC the rows' buttons ('desc%02d')
+	ButtonGadgetClass *RowButtons[10];					// +0x0CC the rows' buttons ('desc%02d')	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	RefCountPtr<FontSys> Unknown0F4[10];				// +0x0F4 the rows' texts
 	const char *Unknown11C[500];						// +0x11C the list's names
 	bool Unknown8EC[500];								// +0x8EC
-	int Unknown0AE0;									// +0xAE0 the first row shown
-	int Unknown0AE4;									// +0xAE4 the entries in the list
-	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 3: the assert's
-	DeltaContainer *Unknown0AEC;					// +0xAEC: the target item's aux data
+	int FirstRow;									// +0xAE0 the first row shown	// NAME 3 agree qwen+sonnet; was Unknown0AE0
+	int EntryCount;									// +0xAE4 the entries in the list	// NAME 3 agree qwen+sonnet; was Unknown0AE4
+	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 2 builder: the assert's
+	DeltaContainer *TargetAuxData;					// +0xAEC: the target item's aux data	// NAME 3 agree qwen+sonnet; was Unknown0AEC
 	int Unknown0AF0;									// +0xAF0: what is pending (1 an item id, 2 a refresh, 3 an attempt)
 	float Unknown0AF4;									// +0xAF4 (counted down by slot +0x60)
-	int Unknown0AF8;									// +0xAF8 the pick (-1 for none)
+	int SelectedRow;									// +0xAF8 the pick (-1 for none)	// NAME 3 agree qwen+sonnet; was Unknown0AF8
 	bool Unknown0AFC;									// +0xAFC (the PDA's 0x695780)
-	bool Unknown0AFD;									// +0xAFD (the tutorial animation played)
-	int Unknown0B00;									// +0xB00 the item id asked for (-1 for none)
+	bool TutorialPlayed;									// +0xAFD (the tutorial animation played)	// NAME 3 agree qwen+sonnet; was Unknown0AFD
+	int RequestedItemID;									// +0xB00 the item id asked for (-1 for none)	// NAME 3 agree qwen+sonnet; was Unknown0B00
 	bool Unknown0B04;									// +0xB04 (a list shown)
 	bool Unknown0B05;									// +0xB05 (an attempt made by the buttons)
 };

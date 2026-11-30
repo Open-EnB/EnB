@@ -60,7 +60,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 	value->Set_Min_Size(value_size);
 	RefCountPtr<DynamicWindowTextClass> amount = DynamicWindowTextClass::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);
 	value->Add_Element(amount);
-	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Unknown1C, 0x10);
+	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
 	value->Add_Element(units);
 	Add_Element(value);
 	std::string tooltip = attribute->Get_Tooltip();
@@ -68,7 +68,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 		Gadget = new DynamicElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		Gadget->Unknown2C_06 = false;
-		Listener->Unknown84_08(Gadget, Listener->Unknown84_10(), -2);
+		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
 	}
 }
 

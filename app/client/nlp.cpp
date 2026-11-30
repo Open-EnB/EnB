@@ -10,11 +10,11 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <ctype.h>
+#include "..\main\unknown_4441e0.h"	// TheRandom
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
-static const char Unknown_B9D668[5] = { 7, 15, 30, 45, 60 };	// NAME 1 [Unknown_B9D668]: neutral (D10)
+static const char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)
 #pragma auto_inline(off)
 // 0x78E190: the path of fname in dir, unless fname already holds dir
 void Unknown_78E190(char *path, const char *dir, const char *fname, const char *ext)	// NAME 1: neutral (D10)
@@ -112,7 +112,7 @@ NLPLexiconClass::NLPLexiconClass(const char *filename)
 			phrase++;
 		}
 	}
-	qsort(Phrases, PhraseCount, sizeof(Unknown_NLPPhraseStruct), Unknown_78E870); memset(Index, 0, sizeof(Index)); Unknown_NLPPhraseStruct *ph = Phrases; for (int i = 0; i < PhraseCount; i++, ph++) { int c = tolower(ph->Phrase[0]); IndexStruct *index = &Index[c]; int n = index->Count; if (n == 0) { Index[c].First = i; } index->Count = n + 1; }
+	qsort(Phrases, PhraseCount, sizeof(Unknown_NLPPhraseStruct), Unknown_78E870); memset(LetterIndex, 0, sizeof(LetterIndex)); Unknown_NLPPhraseStruct *ph = Phrases; for (int i = 0; i < PhraseCount; i++, ph++) { int c = tolower(ph->Phrase[0]); IndexStruct *index = &LetterIndex[c]; int n = index->Count; if (n == 0) { LetterIndex[c].First = i; } index->Count = n + 1; }
 	Initialized = true;
 	Unknown_78E2F0("------------------------------------------------------\n");
 	Unknown_78E2F0("INITNLP: lexicon loaded:\n");
@@ -127,7 +127,7 @@ NLPLexiconClass::~NLPLexiconClass()
 			Phrases = NULL;
 		}
 		PhraseCount = 0;
-		memset(Index, 0, sizeof(Index));
+		memset(LetterIndex, 0, sizeof(LetterIndex));
 		Initialized = false;
 	}
 }
@@ -136,10 +136,10 @@ NLPLexiconClass::~NLPLexiconClass()
 void NLPLexiconClass::Unknown_78E8F0()
 {
 	qsort(Phrases, PhraseCount, sizeof(Unknown_NLPPhraseStruct), Unknown_78E870);
-	memset(Index, 0, sizeof(Index));
+	memset(LetterIndex, 0, sizeof(LetterIndex));
 	Unknown_NLPPhraseStruct *phrase = Phrases;
 	for (int i = 0; i < PhraseCount; i++, phrase++) {
-		IndexStruct *index = &Index[tolower(phrase->Phrase[0])];
+		IndexStruct *index = &LetterIndex[tolower(phrase->Phrase[0])];
 		if (index->Count == 0) {
 			index->First = i;
 		}
@@ -148,7 +148,7 @@ void NLPLexiconClass::Unknown_78E8F0()
 }
 
 // 0x78E980
-Unknown_NLPPhraseStruct *NLPLexiconClass::Unknown_78E980(const char *text)
+Unknown_NLPPhraseStruct *NLPLexiconClass::Find_Phrase(const char *text)
 {
 	if (!Initialized) {
 		Unknown_78E2F0("NLPLexicon not initialized!\n");
@@ -164,7 +164,7 @@ Unknown_NLPPhraseStruct *NLPLexiconClass::Unknown_78E980(const char *text)
 	}
 	int letter = (char)tolower(*text);
 	if (letter >= 0 && letter < 256) {
-		IndexStruct *index = &Index[letter];
+		IndexStruct *index = &LetterIndex[letter];
 		if (index->Count == 0) {
 			return(NULL);
 		}
@@ -186,7 +186,7 @@ Unknown_NLPPhraseStruct *NLPLexiconClass::Unknown_78E980(const char *text)
 }
 
 // 0x78EB50
-PlayerNLPClass::PlayerNLPClass()
+NLPClass::NLPClass()
 {
 	Initialized = false;
 	Unknown08 = -1;
@@ -195,16 +195,16 @@ PlayerNLPClass::PlayerNLPClass()
 }
 
 // 0x78EB80
-PlayerNLPClass::~PlayerNLPClass()
+NLPClass::~NLPClass()
 {
-	Unknown_78ECC0();
+	Shutdown();
 }
 
 // 0x78EC00
-bool PlayerNLPClass::Unknown_78EC00(int personality, int nlp)
+bool NLPClass::Initialize(int personality, int nlp)
 {
-	Unknown_78ECC0();
-	Personality = Unknown_BE856C->Unknown_790D40(personality);
+	Shutdown();
+	Personality = ThePersonalityManager->Get_Personality(personality);
 	char name[64];
 	sprintf(name, "lexicon%02d.ini", nlp);
 	Lexicon = new NLPLexiconClass(name);
@@ -213,7 +213,7 @@ bool PlayerNLPClass::Unknown_78EC00(int personality, int nlp)
 }
 
 // 0x78ECC0
-void PlayerNLPClass::Unknown_78ECC0()
+void NLPClass::Shutdown()
 {
 	if (Lexicon) {
 		delete Lexicon;
@@ -223,7 +223,7 @@ void PlayerNLPClass::Unknown_78ECC0()
 }
 
 // 0x78ED30
-const char *PlayerNLPClass::Unknown_78ED30(const char *text, const char *end)
+const char *NLPClass::Unknown_78ED30(const char *text, const char *end)
 {
 	if (!Initialized) {
 		Unknown_78E2F0("NLP not intialized!\n");
@@ -389,14 +389,14 @@ const char *PlayerNLPClass::Unknown_78ED30(const char *text, const char *end)
 
 
 // 0x78EE00
-int PlayerNLPClass::Unknown_78EE00(int value, bool sitting)
+int NLPClass::Unknown_78EE00(int value, bool sitting)
 {
 	if (Personality == NULL) {
 		return(0);
 	}
 	int level = 5;
 	for (int i = 0; i < 5; i++) {
-		if (value < Unknown_B9D668[i]) {
+		if (value < Talk_Anim_Levels[i]) {
 			level = i + 1;
 			break;
 		}
@@ -404,7 +404,7 @@ int PlayerNLPClass::Unknown_78EE00(int value, bool sitting)
 	char name[64];
 	if (sitting) {
 		sprintf(name, "sit_talk%d", level);
-	} else if (Unknown_BDBB84(0, 10) < 3) {
+	} else if (TheRandom(0, 10) < 3) {
 		sprintf(name, "talk%d", level);
 	} else {
 		sprintf(name, "idle_talk%d", level);
@@ -425,7 +425,7 @@ int PlayerNLPClass::Unknown_78EE00(int value, bool sitting)
 
 
 // 0x78EEF0
-int PlayerNLPClass::Unknown_78EEF0(const char *text, int len)
+int NLPClass::Unknown_78EEF0(const char *text, int len)
 {
 	if (Personality == NULL) {
 		return(0);
@@ -435,17 +435,17 @@ int PlayerNLPClass::Unknown_78EEF0(const char *text, int len)
 	copy[len] = '\0';
 	int delay = Personality->Get_Speech_Delay();
 	int phonemes[256];
-	int value = (Unknown_BE856C->Phonemes.Unknown_791400(copy, phonemes, 0xFF) + 3) * delay;
+	int value = (ThePersonalityManager->PhonemeConverter.Get_Phonemes(copy, phonemes, 0xFF) + 3) * delay;
 	delete [] copy;
 	int level = 5;
 	for (int i = 0; i < 5; i++) {
-		if (value < Unknown_B9D668[i]) {
+		if (value < Talk_Anim_Levels[i]) {
 			level = i + 1;
 			break;
 		}
 	}
 	char name[64];
-	if (Unknown_BDBB84(0, 10) < 3) {
+	if (TheRandom(0, 10) < 3) {
 		_snprintf(name, sizeof(name), "talk%d", level);
 	} else {
 		_snprintf(name, sizeof(name), "idle_talk%d", level);
@@ -458,7 +458,7 @@ int PlayerNLPClass::Unknown_78EEF0(const char *text, int len)
 // 0x78F050: the text into the stream's blocks: punctuation ends a phrase (1, its talk animation),
 // '/name' is a body animation (2) or a mood (0, *mood set), a lexicon phrase gets its context's gesture
 // NOT EXACT: functional for POC (D64), shape (a merged or split tail)
-void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, Unknown_ChatStreamClass *stream)
+void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatStreamClass *stream)
 {
 	if (text == NULL) {
 		Unknown_78E2F0("NLP error: null input!\n");
@@ -468,7 +468,7 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 		len = strlen(text);
 	}
 	if (!Initialized || Lexicon == NULL) {
-		stream->Unknown_4C45B0(1, 0, text, len);
+		stream->Add_Block(1, 0, text, len);
 		if (!Initialized) {
 			Unknown_78E2F0("NLP error: not initialized!\n");
 		}
@@ -492,9 +492,9 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 			phrase[count] = '\0';
 			strncat(phrase, p, 1);
 			if (count == 0) {
-				stream->Unknown_4C45B0(1, 0, phrase, 1);
+				stream->Add_Block(1, 0, phrase, 1);
 			} else {
-				stream->Unknown_4C45B0(1, (unsigned char)Unknown_78EEF0(start, count), phrase, count + 1);
+				stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), phrase, count + 1);
 			}
 			delete [] phrase;
 			p++;
@@ -523,30 +523,30 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 				}
 				for (int i = 0; i < count; i++) {
 					if (start[i] != '\0' && start[i] != ' ') {
-						stream->Unknown_4C45B0(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
+						stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
 						break;
 					}
 				}
 				*mood = number;
 				Unknown_78E2F0("NLP: Changing Mood to ( %d ) \n", number);
 				Unknown_78E2F0("------------------------------------------------------\n");
-				stream->Unknown_4C45B0(0, (unsigned char)*mood, NULL, 0);
+				stream->Add_Block(0, (unsigned char)*mood, NULL, 0);
 			} else {
 				for (int i = 0; i < count; i++) {
 					if (start[i] != '\0' && start[i] != ' ') {
-						stream->Unknown_4C45B0(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
+						stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
 						break;
 					}
 				}
 				Unknown_78E2F0("NLP: Manual Gesture for action %s is ( %s ) \n", name, gesture->Tag);
 				Unknown_78E2F0("------------------------------------------------------\n");
-				stream->Unknown_4C45B0(2, (unsigned char)gesture->AnimNumber, NULL, 0);
+				stream->Add_Block(2, (unsigned char)gesture->AnimNumber, NULL, 0);
 			}
 			p += cmdlen;
 			count = 0;
 			start = p;
 		} else {
-			Unknown_NLPPhraseStruct *phrase = lexicon->Unknown_78E980(p);
+			Unknown_NLPPhraseStruct *phrase = lexicon->Find_Phrase(p);
 			if (phrase == NULL) {
 				const char *next = Unknown_78ED30(p, end);
 				int n = next ? next - p : strlen(p);
@@ -574,7 +574,7 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 				} else {
 					PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(tag);
 					if (count + n != 0) {
-						stream->Unknown_4C45B0(1, (unsigned char)gesture->AnimNumber, start, count + n);
+						stream->Add_Block(1, (unsigned char)gesture->AnimNumber, start, count + n);
 					}
 					count = 0;
 					p += n;
@@ -585,7 +585,7 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 		}
 	} while (p - text < len);
 	if (count != 0) {
-		stream->Unknown_4C45B0(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
+		stream->Add_Block(1, (unsigned char)Unknown_78EEF0(start, count), start, count);
 	}
 }
 
@@ -702,7 +702,7 @@ void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *
 
 
 // 0x78F640
-int PlayerNLPClass::Unknown_78F640(const char *tag)
+int NLPClass::Unknown_78F640(const char *tag)
 {
 	PersonalityClass::BAnimStruct *body_anim = Personality->Find_BAnim(tag);
 	FAIL_IF(!body_anim) {
@@ -712,7 +712,7 @@ int PlayerNLPClass::Unknown_78F640(const char *tag)
 }
 
 // 0x78F690
-void PlayerNLPClass::Unknown_78F690(const char *text, int len, int *mood, Unknown_ChatStreamClass *stream)
+void NLPClass::Parse_Text(const char *text, int len, int *mood, ChatStreamClass *stream)
 {
 	Unknown_78E2F0("Parsing Text '%s'\n", text);
 	Unknown_78E2F0("------------------------------------------------------\n");

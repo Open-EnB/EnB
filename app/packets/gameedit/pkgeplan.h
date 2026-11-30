@@ -13,16 +13,16 @@
 #pragma once
 #endif
 
-#ifndef PKGEPLAN_H  // NAME 3 [pkgeplan.h]: the header of the client's gameedit\pkgeplan.cpp
+#ifndef PKGEPLAN_H  // NAME 2 d24 [pkgeplan.h]: the header of the client's gameedit\pkgeplan.cpp
 #define PKGEPLAN_H
 
 #include "..\pk.h"
 
 // opcode 30023 (0x7547, ?): vtable 0xB09188, constructor 0x860DA0, 0xC bytes
-class GameEditorRequestPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention
+class GameEditorRequestPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention
 {
 public:
-	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30
+	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30	// NAME 3 agree qwen+sonnet
 	GameEditorRequestPlanetUnitTypesPacketClass(PacketClass *raw);	// 0x860DA0
 	virtual PacketClass *Encode();	// +0x04 0x860E00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8682E0 (clientstub.cpp)
@@ -42,7 +42,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x861180
 	virtual int Print(char *buffer, int len);	// +0x10 0x8611A0
 
-	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data' and Print text 'Types='
+	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data' and Print text 'Types='
 	int Size;	// +0x10  // NAME 2: what it holds
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
@@ -58,7 +58,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8613D0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8613F0
 
-	int UnitType;	// +0x0C  // NAME 3: the client's Print text 'UnitType='
+	int UnitType;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UnitType='
 };
 
 // 0x754A (30026, not in the packet switch: sent only): vtable 0xB09218, constructor 0x8614A0, 0x18 bytes
@@ -73,7 +73,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8616C0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8616E0
 
-	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data' and Print text 'Details='
+	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data' and Print text 'Details='
 	int Size;	// +0x10  // NAME 2: what it holds
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };

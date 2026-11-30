@@ -16,7 +16,7 @@ class ClientObjectClass;
 
 // The panel (vtable 0xAF3894, slots +0x08..+0x10 pure; constructor 0x5BF600, destructor 0x5BF660, deleting 0x5BF630, all in
 // the object before ui_mfd_extended_context_harvestable.cpp's)
-class UIMFDExtendedContextClass : public RefCountClass	// NAME 3: D24 class-from-file for ui_mfd_extended_context.h
+class UIMFDExtendedContextClass : public RefCountClass	// NAME 2 d24: D24 class-from-file for ui_mfd_extended_context.h
 {
 public:
 	UIMFDExtendedContextClass(MFDInterface *owner);		// 0x5BF600  // NAME 2 [owner]: what it holds
@@ -25,7 +25,7 @@ public:
 	virtual void Unknown_0C() = 0;						// +0x0C hidden (0x5C38C0)
 	virtual void Unknown_10() = 0;						// +0x10 every frame (0x5C38E0)
 
-	static RefCountPtr<UIMFDExtendedContextClass> Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF4F0  // NAME 2: what it does; NAME 1 [self]: neutral (D10)
+	static RefCountPtr<UIMFDExtendedContextClass> Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF4F0  // NAME 3 agree qwen+sonnet [self 1 neutral]: what it does / neutral (D10)
 
 	MFDInterface *Owner;									// +0x08  // NAME 2: what it holds
 };

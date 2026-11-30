@@ -2,7 +2,7 @@
 #include "..\kv_encoder.h"	// delta.h and KVEncoderClass
 #include "lookup.h"
 #include "..\g_assert.h"
-int DeltaUnknownGlobal = DeltaUnknownCounter++; int DeltaContainer::UnknownGlobal = DeltaUnknownCounter++;
+int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal = DeltaTypeCounter++;
 DeltaClass::DeltaClass(const char *name) :
 	Name(name),
 	FullName(name),
@@ -41,12 +41,12 @@ void DeltaClass::Unknown_00(KVEncoderClass *)
 {
 }
 
-DeltaContainer *DeltaClass::As_Compound()
+DeltaContainer *DeltaClass::As_Container()
 {
 	return 0;
 }
 
-bool DeltaClass::Unknown_10(LinearBuffer &buf, const DurationClass &base)
+bool DeltaClass::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 {
 	if (!Read(buf, base)) {
 		return false;
@@ -169,14 +169,14 @@ bool DeltaContainer::Unknown_0C(LinearBuffer &buf)
 }
 
 
-bool DeltaContainer::Unknown_10(LinearBuffer &buf, const DurationClass &base)
+bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 {
-	if (!DeltaClass::Unknown_10(buf, base)) {
+	if (!DeltaClass::Peek_Inv_Data(buf, base)) {
 		return false;
 	}
 	int count = Children.size();
 	for (int i = 0; i < count; i++) {
-		if (!Children[i]->Unknown_10(buf, base)) {
+		if (!Children[i]->Peek_Inv_Data(buf, base)) {
 			return false;
 		}
 	}
@@ -269,7 +269,7 @@ void DeltaContainer::Add(DeltaClass *child)
 **	insert is called out of line (0x4A58C0) as in the client; without it VC6 inlines that one too
 **	(D40; `Children.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
 **
-**	The per-class globals are numbered at start-up from the counter DeltaUnknownCounter (0xBE3B44): the
+**	The per-class globals are numbered at start-up from the counter DeltaTypeCounter (0xBE3B44): the
 **	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaUnknownGlobal 0xBE3A78) and 0x4A4D10
 **	(DeltaContainer::UnknownGlobal 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
 **	after the header's _PermStringInit pair and before the constructor 0x4A4D40. delta_money.cpp (0x4A7050),

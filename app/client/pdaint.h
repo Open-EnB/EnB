@@ -2,8 +2,8 @@
 // 'e:\build\beta\G\app\Client\pdaint.cpp'; this header's name is provisional, NAME 1). Laid out from the constructor
 // 0x693140, the destructor 0x693950 and the set-up 0x693230 (PD1, 2026-11-08).
 //
-// sclient.h holds a stand-in view of this class for the files that only call it (SpaceClientClass, the main view, the
-// windows): it is skipped where this header comes first (#ifndef PDAINT_H), so pdaint.cpp includes this one first.
+// The one declaration of the class (run 2026-11-29, I8): sclient.h includes this header at its end, in place of the
+// stand-in view it held for the files that only call the PDA.
 #ifndef PDAINT_H  // NAME 1 [pdaint.h]: provisional header name for pdaint.cpp
 #define PDAINT_H
 
@@ -22,7 +22,7 @@ class CharacterInfoInterface;			// ui_cinfo.h's character window (0x5734D0)
 class StarmapInterface;		// ui_starmap.h's star map window (0x7C63D0)
 class PingInterface;			// ui_ping.h's ping window (0x5D7630)
 
-class UIExperienceClass;	// ui_experience.h's experience bars (0x58C450)
+class ExperienceBarsClass;	// ui_experience.h's experience bars (0x58C450)
 
 
 
@@ -46,42 +46,42 @@ class UIExperienceClass;	// ui_experience.h's experience bars (0x58C450)
 class PDAInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	enum { NUM_BUTTONS = 4 };							// NAME 1: the set-up's loop over 0xB90A38
-	PDAInterface(SpaceClientClass *client);					// 0x693140  // NAME 1 [client]: neutral
+	enum { NUM_BUTTONS = 4 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB90A38
+	PDAInterface(SpaceClientClass *client);					// 0x693140  // NAME 3 agree qwen+sonnet [client]: neutral
 	virtual ~PDAInterface();						// 0x693950 (deleting 0x693200)
 	virtual void Unknown_54();							// +0x54 0x693230 (the mesh, the windows, the buttons)
-	virtual void Activate();							// +0x58 0x694AD0 (the base's)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x694AF0 (the base's when Active)
+	virtual void Activate();							// +0x58 0x694AD0 (the base's)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x694AF0 (the base's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)
-	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 1 [key]: InterfaceClass's  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's  // NAME 5: thunk order probable, binary.md 5.11
+	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 5 thunk [key 3 agree]: InterfaceClass's / thunk order probable, binary.md 5.11
+	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); thunk order probable, binary.md 5.11
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 1 [view, arg]: InterfaceClass's
 	RefCountPtr<UIInvClass> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<UIInvClass>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)
 	RefCountPtr<UIInvClass> Unknown_695680();	// 0x695680 (the cargo window)
 	RefCountPtr<InterfaceClass> Unknown_6956C0(int index);	// 0x6956C0 (G_ASSERT 'false' past 4)  // NAME 1 [index]: neutral
-	bool Unknown_695780(int index);						// 0x695780 (asks for window 'index', the others closed)  // NAME 1 [index]: neutral
+	bool Open_Window(int index);						// 0x695780 (asks for window 'index', the others closed)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_695780: neutral
 	bool Unknown_695A00(int index, bool arg);			// 0x695A00 (closes window 'index')  // NAME 1 [index, arg]: neutral
 	bool Unknown_695C50(int index);						// 0x695C50 (window 'index' is Active)  // NAME 1 [index]: neutral
 	bool Unknown_695CE0();								// 0x695CE0 (any window Active or asked for)
 	bool Unknown_695D70(int index);						// 0x695D70 (toggles window 'index')  // NAME 1 [index]: neutral
-	void Unknown_695DC0(bool on);						// 0x695DC0 (the cargo window's 0x5D0A20, then open or close it)  // NAME 1 [on]: neutral
-	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 3 [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
+	void Unknown_695DC0(bool on);						// 0x695DC0 (the cargo window's 0x5D0A20, then open or close it)  // NAME 3 agree qwen+sonnet [on]: neutral
+	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
 	void Unknown_695F40();								// 0x695F40 (SpaceClientClass 0x742530, ui_chat_panel.cpp, on every change of view: all closed)
-	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 1 [on]: neutral
-	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Unknown_60)  // NAME 1: its member's
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IFs '!Get_Client()')  // NAME 3: the FAIL_IFs'
+	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 3 agree qwen+sonnet [on]: neutral
+	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Unknown_60)  // NAME 3 agree qwen+sonnet: its member's
+	ClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IFs '!Get_Client()')  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
 
-	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 1: neutral
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x94 ('TSI14A')  // NAME 1: as ui_starmap.h's
-	RefCountPtr<UIPdaEquipClass> Equipment;			// +0x98 (window 1)  // NAME 2: its key's
-	RefCountPtr<UIPdaCargoClass> Cargo;				// +0x9C (window 0)  // NAME 2: its key's
-	RefCountPtr<UIVaultClass> Vault;				// +0xA0 (window 3)  // NAME 2: its key's
-	RefCountPtr<CharacterInfoInterface> Character;				// +0xA4 (window 2)  // NAME 2: its key's
-	RefCountPtr<StarmapInterface> Starmap;				// +0xA8 (window 4; the main view's 0x512A00 calls its 0x7C8DB0)  // NAME 1: its class's
-	RefCountPtr<InterfaceClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 3: the assert's
-	RefCountPtr<InterfaceClass> UnknownB0;				// +0xB0 (the window asked for: Active on the next frame without a bridge request)
-	UIExperienceClass *Experience;						// +0xB4 (0x58C450)  // NAME 1: its file's
+	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 3 agree qwen+sonnet: neutral
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x94 ('TSI14A')  // NAME 3 agree qwen+sonnet: as ui_starmap.h's
+	RefCountPtr<UIPdaEquipClass> Equipment;			// +0x98 (window 1)  // NAME 3 agree qwen+sonnet: its key's
+	RefCountPtr<UIPdaCargoClass> Cargo;				// +0x9C (window 0)  // NAME 3 agree qwen+sonnet: its key's
+	RefCountPtr<UIVaultClass> Vault;				// +0xA0 (window 3)  // NAME 3 agree qwen+sonnet: its key's
+	RefCountPtr<CharacterInfoInterface> Character;				// +0xA4 (window 2)  // NAME 3 agree qwen+sonnet: its key's
+	RefCountPtr<StarmapInterface> Starmap;				// +0xA8 (window 4; the main view's 0x512A00 calls its 0x7C8DB0)  // NAME 3 agree qwen+sonnet: its class's
+	RefCountPtr<InterfaceClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 2 builder: the assert's
+	RefCountPtr<InterfaceClass> PendingWindow;				// +0xB0 (the window asked for: Active on the next frame without a bridge request)	// NAME 3 agree qwen+sonnet; was UnknownB0
+	ExperienceBarsClass *Experience;						// +0xB4 (0x58C450)  // NAME 3 agree qwen+sonnet: its file's
 	RefCountPtr<PingInterface> Ping;						// +0xB8 (the key 'Toggle Ping')  // NAME 2: its key's
 	bool UnknownBC;										// +0xBC (the keys taken; the constructor: true)
 };

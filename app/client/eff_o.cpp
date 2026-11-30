@@ -25,9 +25,9 @@
 #include "nstrdup.h"
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\Sound3D.h"
-bool String_To_Value(const char *text, Vector3 *value);	// 0x4A3810 (strconv_lib.cpp, not in strconv_lib.h: sscanf "%f,%f,%f")  // NAME 2: as strconv_lib.h's pairs
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (g_assert.h's reporter)
-static char *Unknown_B92E30[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffect", "LineEffect", "StraightSeekEffect", "SpiralSeekEffect", "SplineRandomSeekEffect", "LinearRandomSeekEffect", "SoundEffect", "PassEffect", "AttachEffect", "RenderStateEffect", "ParticleJetEffect", NULL};	// 0xB92E30: effect.ini's EffectClass values, the factory's switch  // NAME 1: neutral (D10)
+#include "..\shared\strconv_lib.h"
+#include "..\shared\message.h"
+static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffect", "LineEffect", "StraightSeekEffect", "SpiralSeekEffect", "SplineRandomSeekEffect", "LinearRandomSeekEffect", "SoundEffect", "PassEffect", "AttachEffect", "RenderStateEffect", "ParticleJetEffect", NULL};	// 0xB92E30: effect.ini's EffectClass values, the factory's switch  // NAME 3 agree qwen+sonnet; was Unknown_B92E30: neutral (D10)
 #include "unknown_82ecb0.h"
 // The render-state effect the factory's helper 0x6EC7D0 makes (0xE4 bytes; its file, between eff_robj.cpp and
 // eff_seek.cpp, is eff_rs.cpp by a provisional name, D137):
@@ -46,9 +46,9 @@ static char *Unknown_B92E30[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffect",
 #include "eff_attach.h"	// AttachEffectClass, 0x6E4750, eff_attach.cpp's effect of 0x6EC570
 #include "eff_particlejet.h"	// ParticleJetEffectClass, 0x6ECC50, eff_particlejet.cpp's effect of 0x6EC950
 #include "eff_line.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: what the helpers pass
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as ui_line_display.cpp's
-static inline int Unknown_Time(const ClientClass *client) { return(client->Unknown10BC); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
+#include "..\shared\ro_funcs.h"
+#include "..\main\unknown_4441e0.h"
+static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
 EffectClass::EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
@@ -57,7 +57,7 @@ EffectClass::EffectClass(ClientClass *client, unsigned id, unsigned start_time, 
 	CycleTime(cycle_time),
 	ID(id),
 	Unknown34(NULL),
-	Unknown38(NULL),
+	Sound(NULL),
 	Unknown3C(0),
 	Unknown40(0),
 	Unknown44(0),
@@ -155,18 +155,18 @@ bool EffectClass::Unknown_6E6AD0()
 	bool done = false;
 	switch (Flag.State) {
 		case 0:
-			if (Client->Unknown10BC - StartTime >= 0x80000000) {
+			if (Client->CurrentTime - StartTime >= 0x80000000) {
 				break;
 			}
-			StartTime = Client->Unknown10BC;
+			StartTime = Client->CurrentTime;
 			Flag.State = 1;
 			if (!(bool)Flag.Unknown3) {
-				Unknown_6E70F0();
+				Play_SFX();
 			}
 			Unknown_18();
 			Unknown_6E6FE0();
 		case 1:
-			if (Duration != (unsigned)-1 && (done = (Client->Unknown10BC - StartTime - Duration < 0x80000000)) != false) {
+			if (Duration != (unsigned)-1 && (done = (Client->CurrentTime - StartTime - Duration < 0x80000000)) != false) {
 				Flag.State = 2;
 				Unknown_20();
 				if (NextLinkID >= 0) {
@@ -178,14 +178,14 @@ bool EffectClass::Unknown_6E6AD0()
 				Unknown_1C();
 				if ((bool)Flag.Unknown3) {
 					Vector3 camera = Camera->Get_Position();
-					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
-						Unknown_6E70F0();
-						int delay = Unknown_BDBB84(Unknown40, Unknown44);
-						Unknown48 = Client->Unknown10BC + delay;
+					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
+						Play_SFX();
+						int delay = TheRandom(Unknown40, Unknown44);
+						Unknown48 = Client->CurrentTime + delay;
 					}
 				}
-				if (Unknown38) {
-					Sound3DClass *sound = Unknown38->As_Sound3DClass();
+				if (Sound) {
+					Sound3DClass *sound = Sound->As_Sound3DClass();
 					if (sound) {
 						sound->Set_Position(Unknown_08(Camera->Get_Position()));
 					}
@@ -210,7 +210,7 @@ bool EffectClass::Unknown_6E6AD0()
 // 0x6E6E30
 void EffectClass::Unknown_6E6E30()
 {
-	unsigned elapsed = Client->Unknown10BC - StartTime;
+	unsigned elapsed = Client->CurrentTime - StartTime;
 	if (elapsed < 0x80000000) {
 		Unknown_6E6F90(elapsed);
 	} else {
@@ -272,7 +272,7 @@ void EffectClass::Unknown_6E7080()
 }
 
 // 0x6E70F0
-void EffectClass::Unknown_6E70F0()
+void EffectClass::Play_SFX()
 {
 	if (Client->Unknown_1C()) {
 		return;
@@ -280,18 +280,18 @@ void EffectClass::Unknown_6E70F0()
 	Unknown_6E7330();
 	if (Unknown34 && *Unknown34) {
 		if (!(bool)Flag.Unknown4) {
-			Unknown38 = SoundLibrary::Play_3D_Sound(Unknown34, Matrix3D(true), 0, 1.0f);
+			Sound = SoundLibrary::Play_3D_Sound(Unknown34, Matrix3D(true), 0, 1.0f);
 		} else {
-			Unknown38 = SoundLibrary::Play_2D_Sound(Unknown34, 0);
+			Sound = SoundLibrary::Play_2D_Sound(Unknown34, 0);
 		}
 	}
-	if (Unknown38) {
-		Sound3DClass *sound = Unknown38->As_Sound3DClass();
+	if (Sound) {
+		Sound3DClass *sound = Sound->As_Sound3DClass();
 		if (sound) {
 			sound->Set_Position(Unknown_08(Camera->Get_Position()));
 			sound->Add_To_Scene(true);
 		} else {
-			Unknown38->Play(true);
+			Sound->Play(true);
 		}
 	}
 }
@@ -300,30 +300,30 @@ void EffectClass::Unknown_6E70F0()
 void EffectClass::Unknown_6E7260()
 {
 	Vector3 camera = Camera->Get_Position();
-	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
-		Unknown_6E70F0();
-		int delay = Unknown_BDBB84(Unknown40, Unknown44);
-		Unknown48 = Client->Unknown10BC + delay;
+	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
+		Play_SFX();
+		int delay = TheRandom(Unknown40, Unknown44);
+		Unknown48 = Client->CurrentTime + delay;
 	}
 }
 
 // 0x6E7330
 void EffectClass::Unknown_6E7330()
 {
-	if (Unknown38) {
-		if (Unknown38->Get_Loop_Count() == 0) {
-			Sound3DClass *sound = Unknown38->As_Sound3DClass();
+	if (Sound) {
+		if (Sound->Get_Loop_Count() == 0) {
+			Sound3DClass *sound = Sound->As_Sound3DClass();
 			if (sound) {
 				if (Camera) {
 					sound->Set_Position(Unknown_08(Camera->Get_Position()));
 				}
 				sound->Remove_From_Scene();
 			} else {
-				Unknown38->Stop(true);
+				Sound->Stop(true);
 			}
 		}
-		Unknown38->Release_Ref();
-		Unknown38 = NULL;
+		Sound->Release_Ref();
+		Sound = NULL;
 	}
 }
 
@@ -340,7 +340,7 @@ void EffectClass::Unknown_6E73F0(const char *name, bool sfx_2d, float radius, in
 		Unknown3C = radius * radius;
 		Unknown40 = min_time;
 		Unknown44 = max_time;
-		Unknown48 = Client->Unknown10BC;
+		Unknown48 = Client->CurrentTime;
 	} else {
 		Set_Flag(8, false);
 	}
@@ -367,7 +367,7 @@ UnaryEffectClass::UnaryEffectClass(ClientClass *client, unsigned id, unsigned st
 	EffectClass(client, id, start_time, duration, cycle_time),
 	SourceObject(NULL),
 	SourceNode(NULL),
-	Transform(true)
+	SourceTransform(true)
 {
 }
 
@@ -537,7 +537,7 @@ void UnaryEffectClass::Unknown_24(int next)
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
-		UnaryEffectClass *unary = link->Unknown_10();
+		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
@@ -546,7 +546,7 @@ void UnaryEffectClass::Unknown_24(int next)
 					unary->Set_Source_Object_ID(SourceObject->Get_Game_ID());
 				}
 			} else {
-				unary->Set_Transform(Transform);
+				unary->Set_Transform(SourceTransform);
 			}
 			return;
 		}
@@ -563,11 +563,11 @@ void UnaryEffectClass::Unknown_6E7AA0()
 
 	FAIL_IF(!SourceObject) return;
 	if (SourceLego.Is_Empty()) {
-		Transform = SourceObject->Unknown_725AD0();
+		SourceTransform = SourceObject->Get_World_Transform();
 	} else {
 		LegoIdentifierClass lego(SourceLego);
 		lego.Add(std::string("EMITTER"));
-		Transform = SourceObject->Unknown_6FED80(lego);
+		SourceTransform = SourceObject->Unknown_6FED80(lego);
 	}
 }
 
@@ -589,12 +589,12 @@ void BinaryEffectClass::Unknown_04(int arg)
 {
 	if ((DataNode<UnknownAF0DD0Class *> *)arg == &SourceNode) {
 		SourceObject = NULL;
-		if (Get_Flag(9)) {
+		if (Is_Flag_Set(9)) {
 			Unknown_6E6E30();
 		}
 	} else if ((DataNode<UnknownAF0DD0Class *> *)arg == &TargetNode) {
 		TargetObject = NULL;
-		if (Get_Flag(10)) {
+		if (Is_Flag_Set(10)) {
 			Unknown_6E6E30();
 		}
 	}
@@ -672,7 +672,7 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 	if (TargetObject) {
 		if (unknown34 == 0) {
 			Matrix3D inverse;
-			TargetObject->Unknown_725AD0().Get_Inverse(inverse);
+			TargetObject->Get_World_Transform().Get_Inverse(inverse);
 			TargetOffset.X = Vector3::Dot_Product(inverse.Get_X_Vector(), target_offset);
 			TargetOffset.Y = Vector3::Dot_Product(inverse.Get_Y_Vector(), target_offset);
 			TargetOffset.Z = Vector3::Dot_Product(inverse.Get_Z_Vector(), target_offset);
@@ -788,7 +788,7 @@ void BinaryEffectClass::Unknown_24(int next)
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
-		BinaryEffectClass *binary = link->Unknown_14();
+		BinaryEffectClass *binary = link->As_Binary_Effect();
 		if (binary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
@@ -807,7 +807,7 @@ void BinaryEffectClass::Unknown_24(int next)
 			binary->TargetOffset = TargetOffset;
 			return;
 		}
-		UnaryEffectClass *unary = link->Unknown_10();
+		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
 			Unknown_3C(unary, next);
 			return;
@@ -875,16 +875,16 @@ void BinaryEffectClass::Unknown_6E9190()
 }
 
 // 0x6E9230
-UnknownB000F0EffectClass::UnknownB000F0EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+TrackingUnaryEffectClass::TrackingUnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	UnaryEffectClass(client, id, start_time, duration, cycle_time)
 {
 	Set_Flag(0x80, true);
 }
 
 // 0x6E9360
-Vector3 UnknownB000F0EffectClass::Unknown_08(const Vector3 &)
+Vector3 TrackingUnaryEffectClass::Unknown_08(const Vector3 &)
 {
-	return(Transform.Get_Translation());
+	return(SourceTransform.Get_Translation());
 }
 
 
@@ -974,7 +974,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 		start_delay = 0.0f;
 	}
 	start_time += (int)(start_delay * 1000.0f);
-	int effect_class = ini->Get_List_Index(section, "EffectClass", -1, Unknown_B92E30);
+	int effect_class = ini->Get_List_Index(section, "EffectClass", -1, Effect_Class_Names);
 	char string[256];
 	if ((duration == 0 || unknown) && (ini->Get_String(section, "Duration", "", string, 254), strcmp(string, "INFINITE") == 0)) {
 		duration = (unsigned)-1;
@@ -1020,7 +1020,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 			int linked_class;
 			for (;;) {
 				sprintf(string, "EFFECT-%d", linked_desc_id);
-				linked_class = ini->Get_List_Index(string, "EffectClass", -1, Unknown_B92E30);
+				linked_class = ini->Get_List_Index(string, "EffectClass", -1, Effect_Class_Names);
 				delay += ini->Get_Float(string, "StartDelay", 0.0f);
 				bool use_start_link = ini->Get_Bool(string, "DurationLinkedEffectUseStartLink", false);
 				bool use_next_link = ini->Get_Bool(string, "DurationLinkedEffectUseNextLink", false);
@@ -1131,12 +1131,12 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 			bool sfx_2d = ini->Get_Bool(section, "SFX2D", false);
 			effect->Unknown_6E73F0(string, sfx_2d, radius, min_ms, max_ms);
 		}
-		if (effect->Unknown_10()) {
+		if (effect->As_Unary_Effect()) {
 			if (ini->Is_Present(section, "TrackSource")) {
 				effect->Set_Flag(0x80, ini->Get_Bool(section, "TrackSource", false));
 			}
 			effect->Set_Flag(0x100, duration == (unsigned)-1 || ini->Get_Bool(section, "GoAwayWhenSourceDoes", false));
-		} else if (effect->Unknown_14()) {
+		} else if (effect->As_Binary_Effect()) {
 			if (ini->Is_Present(section, "TrackSource")) {
 				effect->Set_Flag(0x80, ini->Get_Bool(section, "TrackSource", false));
 			}
@@ -1469,7 +1469,7 @@ EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, uns
 // 0x6EB850
 EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
 {
-	return(new UnknownB000F0EffectClass(client, id, start_time, duration, cycle_time));
+	return(new TrackingUnaryEffectClass(client, id, start_time, duration, cycle_time));
 }
 
 // 0x6EB9B0 (the pass effect's helper; its declarations first)
@@ -1490,7 +1490,7 @@ EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, uns
 
 #include "eff_pass.h"
 
-static char *Unknown_B92E68[] = {"X", "Y", "Z", NULL};	// 0xB92E68: effect.ini's Projection0Axis / Projection1Axis values  // NAME 1: neutral (D10)
+static char *ProjectionAxisNames[] = {"X", "Y", "Z", NULL};	// 0xB92E68: effect.ini's Projection0Axis / Projection1Axis values  // NAME 3 agree qwen+sonnet; was Unknown_B92E68: neutral (D10)
 EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, float *hsv)
 {
 	RefCountPtr<MaterialPassClass> pass;
@@ -1572,7 +1572,7 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 	effect->Set_Flag(0x200, hide_base_mesh);
 	effect->Set_Flag(0x400, reset_mappers);
 	if (projection0) {
-		int axis = ini->Get_List_Index(section, "Projection0Axis", 0, Unknown_B92E68);
+		int axis = ini->Get_List_Index(section, "Projection0Axis", 0, ProjectionAxisNames);
 		effect->Set_Flag(0x800, axis == 1);
 		effect->Set_Flag(0x1000, axis == 2);
 		Vector2 projection_scale(0.0f, 0.0f);
@@ -1588,10 +1588,10 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 			float cylinder = ini->Get_Float(section, "Projection0CylinderScale", 1.0f);
 			projection_scale.X = (cylinder != 0.0f) ? 1.0f / cylinder : 0.0f;
 		}
-		effect->Unknown_6EDBB0(projection_scale, 0);
+		effect->Set_Projection_Scale(projection_scale, 0);
 	}
 	if (projection1) {
-		int axis = ini->Get_List_Index(section, "Projection1Axis", 0, Unknown_B92E68);
+		int axis = ini->Get_List_Index(section, "Projection1Axis", 0, ProjectionAxisNames);
 		effect->Set_Flag(0x8000, axis == 1);
 		effect->Set_Flag(0x10000, axis == 2);
 		Vector2 projection_scale(0.0f, 0.0f);
@@ -1607,7 +1607,7 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 			float cylinder = ini->Get_Float(section, "Projection1CylinderScale", 1.0f);
 			projection_scale.X = (cylinder != 0.0f) ? 1.0f / cylinder : 0.0f;
 		}
-		effect->Unknown_6EDBB0(projection_scale, 1);
+		effect->Set_Projection_Scale(projection_scale, 1);
 	}
 	return(effect);
 }

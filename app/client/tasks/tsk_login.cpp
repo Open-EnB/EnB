@@ -12,7 +12,7 @@
 #include "..\..\packets\pkversionrequest.h"
 #include "..\..\packets\pkglobalsetreferrer.h"
 #include "..\..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "ww3d.h"
 #include "wwprofile.h"
 #include "nstrdup.h"
@@ -23,18 +23,18 @@ unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's,
 #include <string.h>
 #include <ctype.h>
 #include "..\..\shared\auth_product.h"
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
-class GlobalCreateCharacterPacketClass : public UnknownPacketBaseClass { public: GlobalCreateCharacterPacketClass(int galaxy, int slot, const char *name, const AvatarDescriptionClass *desc, const ShipCustDescClass *ship, unsigned char unknown); virtual ~GlobalCreateCharacterPacketClass(); char Unknown0C[0x2BC]; };	// opcode 114: a view of pkglobalcreatecharacter.h's class (including that header moves 0x76B520's scheduling: order-only)
-class GlobalConnectPacketClass : public UnknownPacketBaseClass { public: GlobalConnectPacketClass(const char *ticket, const char *password); ~GlobalConnectPacketClass(); char Unknown0C[0x08]; };	// opcode 109: 0x863400, 0x863570  // NAME 1 [password]: '123456'
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+#include "..\..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Print 0x509E30: the log line
+#include "..\..\packets\pkglobalcreatecharacter.h"	// opcode 114 (GlobalCreateCharacterPacketClass; this file's view before)
+#include "..\..\packets\pkglobalconnect.h"	// opcode 109 (GlobalConnectPacketClass, 0x863400 / 0x863570)
+#include "..\..\shared\message.h"	// Message_Info, Message_Warn (D198)
 static char *AUTH_INI = "auth.ini";				// 0xB9B9D0 (0xB9B9CC before it: auth_product.h's AUTH_PRODUCT)  // NAME 1 [AUTH_PRODUCT, AUTH_INI]: their texts
-static char *LOGIN_INI = "login.ini";				// 0xB9B9D4  // NAME 1: its text
-static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 1: its text
-static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 1: its text
-static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 1: its text
-static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 1: Load_Login's second default
-struct Unknown_VersionStruct { int Major; int Minor; };	// NAME 1 [Unknown_VersionStruct]: the version 0x4456C0 returns (0xBDBE78)
-Unknown_VersionStruct *Unknown_4456C0();				// NAME 1 [Unknown_4456C0]: neutral (D10)
+static char *LOGIN_INI = "login.ini";				// 0xB9B9D4  // NAME 3 agree qwen+sonnet: its text
+static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonnet: its text
+static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
+static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
+static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
+#include "..\..\main\unknown_445560.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
+
 #include "..\time_mgr.h"
 
 #include "..\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
@@ -44,27 +44,27 @@ Unknown_VersionStruct *Unknown_4456C0();				// NAME 1 [Unknown_4456C0]: neutral 
 #include "..\..\packets\pkglobalticket.h"	// opcode 111 (GLOBAL_TICKET)
 // opcode 118 (GlobalLoginPacketClass): pkgloballogin.h, included by tsk_login.h
 // opcode 119 (GlobalSetReferrerPacketClass): pkglobalsetreferrer.h, included above
-class GlobalAvatarListPacketClass : public UnknownPacketBaseClass { public: GlobalAvatarListPacketClass(PacketClass *raw); virtual ~GlobalAvatarListPacketClass(); virtual bool Process_Packet(void *client); LoginCharacterClass *Characters; AvatarDescriptionClass *Avatars; std::list<LoginGalaxyClass> Galaxies; };	// opcode 112: 0x862D90, 0x20 bytes  // NAME 1 [Galaxies]: copied to the task's
-void Unknown_7E5F70();								// NAME 1 [Unknown_7E5F70]: neutral (D10); once, by the first LoginTaskClass(mode)
+#include "..\..\packets\pkglobalavatarlist.h"	// opcode 112 (GlobalAvatarListPacketClass; Process_Packet 0x76B520 is this file's)
+#include "..\unknown_log.h"	// Unknown_7E5F70: once, by the first LoginTaskClass(mode)
 // Unknown_7228C0: mousetbl.h, included above
 #include "..\..\audio\soundlib.h"
 static bool Unknown_BE82D4 = false;				// NAME 1 [Unknown_BE82D4]: neutral (D10): set once Unknown_7E5F70 ran
 
 // 0x767240
 LoginTaskClass::LoginTaskClass() :
-	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Unknown0018(NULL), Done(false), Unknown001D(false),
-	Unknown0020(0), Step(14), Previous_Step(14), GlobalConnection(NULL), Unknown0030(false), Ticket(0),
+	InputDispatcher(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),
+	Unknown0020(0), Step(14), Previous_Step(14), GlobalConnection(NULL), Connected(false), Ticket(0),
 	Galaxy_Address(0), Selected(0), Username(NULL), Password(NULL), Unknown108C(0), Error(0),
-	Unknown1138(false), Unknown113C(0), Referrer_Result(0)
+	ReferralAvailable(false), ReferralPoints(0), Referrer_Result(0)
 {
 }
 
 // 0x7675D0
 LoginTaskClass::LoginTaskClass(int mode) :
-	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Unknown0018(NULL), Done(false), Unknown001D(false),
-	Unknown0020(0), Step(mode), Previous_Step(mode), GlobalConnection(NULL), Unknown0030(false), Ticket(0),
+	InputDispatcher(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),
+	Unknown0020(0), Step(mode), Previous_Step(mode), GlobalConnection(NULL), Connected(false), Ticket(0),
 	Galaxy_Address(0), Selected(0), Username(NULL), Password(NULL), Unknown108C(0), Error(0),
-	Unknown1138(false), Unknown113C(0), Referrer_Result(0)
+	ReferralAvailable(false), ReferralPoints(0), Referrer_Result(0)
 {
 	if (!Unknown_BE82D4) {
 		Unknown_7E5F70();
@@ -74,19 +74,19 @@ LoginTaskClass::LoginTaskClass(int mode) :
 	EATicket[0] = 0;
 	Unknown_7228C0();
 	SoundLibrary::Flush_Playlist();
-	Unknown0018 = new LoginUnknown18Class(0);
-	Unknown0018->Unknown_515120(1);
+	Mouse = new LoginUnknown18Class(0);
+	Mouse->Set_Cursor(1);
 	Create_Character_View();
-	Unknown000C = new LoginUnknown0CClass;
+	InputDispatcher = new InputDispatcherClass;
 }
 
 
-void Unknown_42EDB0();								// NAME 1 [Unknown_42EDB0]: neutral (D10) (input.cpp's neighbourhood)
-bool Unknown_42EA80(KernelEventClass *event);		// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
-void Unknown_42E8A0(KernelEventClass *event);		// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
+#include "..\..\input\input.h"	// Unknown_42EDB0, Unknown_42EA80 (the input queue's next event), Unknown_42E8A0
+
+
 #include "..\gadget.h"	// 0x65F780: GadgetClass::Process_Input over the view's gadgets
-class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass { public: GlobalDeleteCharacterPacketClass(int slot); ~GlobalDeleteCharacterPacketClass(); int Unknown0C; char Unknown10[4]; };	// opcode 113: 0x8647B0, 0x8648B0 (pkglobaldeletecharacter.h: the receiving side only)
-void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Warn]: the client's WWPROFILE("Message_Warn") label (D198)
+#include "..\..\packets\pkglobaldeletecharacter.h"	// opcode 113 (GlobalDeleteCharacterPacketClass: 0x8647B0, its destructor 0x8648B0)
+
 #include "..\..\shared\unknown_4a1590.h"
 
 
@@ -140,8 +140,8 @@ LoginTaskClass::~LoginTaskClass()
 {
 	Delete_Character_View();
 	Unknown_723150();
-	delete Unknown0018;
-	delete Unknown000C;
+	delete Mouse;
+	delete InputDispatcher;
 	delete GlobalConnection;
 	delete Username;
 	delete Password;
@@ -152,7 +152,7 @@ bool LoginTaskClass::Accept_Focus()
 {
 	Unknown_Debug_Print("LoginTask: accepting focus.");
 	if (CharacterView) {
-		Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	Done = false;
@@ -171,7 +171,7 @@ bool LoginTaskClass::Yield_Focus()
 }
 
 // 0x767D70
-int LoginTaskClass::Get_Interval()
+int LoginTaskClass::Get_Run_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -184,7 +184,7 @@ struct LoginFlagsStruct		// NAME 1 [LoginFlagsStruct]: neutral (D10)
 {
 	unsigned short Unknown00 : 12;
 	unsigned short Unknown0C : 1;	// 0x1000: the screen shot key's modifier
-	bool Is_0C() const { return Unknown0C; }	// NAME 1 [Is_0C]: neutral (D10)
+	bool Is_Screenshot_Modifier() const { return Unknown0C; }	// NAME 3 agree qwen+sonnet; was Is_0C: neutral (D10)
 };
 
 
@@ -229,11 +229,11 @@ void LoginTaskClass::Pre_Run()
 		} else if (Unknown_42EA80(&event)) {
 			Unknown_42E8A0(&event);
 		}
-		if (event.Key == 0x91 && ((const LoginFlagsStruct &)event.Flags).Is_0C()) {
+		if (event.Key == 0x91 && ((const LoginFlagsStruct &)event.Flags).Is_Screenshot_Modifier()) {
 			WW3D::Make_Screen_Shot("ScreenShot", 1.3f, 1);
 		}
-		if (!Unknown000C->Unknown_429A20(&event)) {
-			CharacterView->Unknown04->Unknown_429A20(&event);
+		if (!InputDispatcher->Process_Event(&event)) {
+			CharacterView->Unknown04->Process_Event(&event);
 		}
 	}
 }
@@ -258,7 +258,7 @@ void LoginTaskClass::Pre_Run()
 // 0x767EE0
 void LoginTaskClass::Render()
 {
-	WW3D::Sync(Unknown_Get_Ticks());
+	WW3D::Sync(Get_Milliseconds());
 	if (Step < 16) {
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Render(true);
@@ -282,37 +282,37 @@ void LoginTaskClass::Run()
 		CharacterView->Unknown_67A300();
 		if (Step < 16) {
 			CharacterView->Unknown_67A370(Step);
-			Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+			Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 		}
 		Unknown0014 = false;
 	}
 
-	if (Unknown0030 && (GlobalConnection == NULL || !GlobalConnection->Is_Connected()) &&
+	if (Connected && (GlobalConnection == NULL || !GlobalConnection->Is_Connected()) &&
 		Step != 16 && Step != 15 && Step != 17 && Step != 9 && Step != 10 && Step != 11) {
 		Show_Message("Lost connection to the global server.");
 	}
 
 	if (CharacterView && CharacterView->Unknown34 && CharacterView->Unknown34->Active) {
 		CharacterView->Process();
-		if (CharacterView->Unknown34->Is_HTML() && !Unknown0018->Unknown24) {
-			Unknown0018->Unknown_5153B0();
+		if (CharacterView->Unknown34->Is_HTML() && !Mouse->Unknown24) {
+			Mouse->Unknown_5153B0();
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("OK") || CharacterView->Unknown34->Unknown_5890B0("OK_SMALL")) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			if (Step == 15) {
 				Step = 17;
 			}
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("CANCEL")) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			if (Step == 1) {
 				Step = 17;
 			}
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("HTML")) {
-			CharacterView->Unknown34->Unknown_5C();
-			if (Unknown0018->Unknown24) {
-				Unknown0018->Unknown_515400();
+			CharacterView->Unknown34->Deactivate();
+			if (Mouse->Unknown24) {
+				Mouse->Unknown_515400();
 			}
 			if (Step == 15) {
 				Step = 17;
@@ -367,7 +367,7 @@ void LoginTaskClass::Run()
 			break;
 
 		case 7:
-			if (!Unknown0030) {
+			if (!Connected) {
 				if (CharacterView) {
 					CharacterView->Process();
 				}
@@ -409,8 +409,8 @@ void LoginTaskClass::Run()
 			break;
 	}
 
-	if (Unknown0018) {
-		Unknown0018->Unknown_515440();
+	if (Mouse) {
+		Mouse->Update();
 	}
 	Unknown_7CA2D0()->Unknown_7CB6F0(0);
 	Process_Packets();
@@ -463,14 +463,14 @@ void LoginTaskClass::Unknown_50()
 	}
 	if (Is_Registered_Character()) {
 		GlobalConnection->Send_Packet(&GlobalDeleteCharacterPacketClass(Selected));
-		unknown.Unknown_78DAF0(Selected);
+		unknown.Delete_Avatar(Selected);
 	} else {
-		unknown.Unknown_78DAF0(Selected);
+		unknown.Delete_Avatar(Selected);
 		Unknown001D = true;
 	}
 	Characters[Selected] = LoginCharacterClass();
-	Unknown0350[Selected] = AvatarDescriptionClass();
-	Unknown088C[Get_Selected()] = ShipCustDescClass();
+	AvatarDescs[Selected] = AvatarDescriptionClass();
+	ShipDescs[Get_Selected()] = ShipCustDescClass();
 }
 
 
@@ -524,11 +524,11 @@ void LoginTaskClass::Unknown_768CB0(LoginCharacterClass *characters, AvatarDescr
 	for (int i = 0; i < 5; i++) {
 		if (characters[i].ID != 0) {
 			Characters[i] = characters[i];
-			Unknown0350[i] = unknown[i];
+			AvatarDescs[i] = unknown[i];
 		} else {
 			AvatarFileClass creator;
 			LoginNameDataClass name;
-			creator.Unknown_78D480(i, &Characters[i], &Unknown0350[i], &Unknown088C[i], &name);
+			creator.Load_Avatar(i, &Characters[i], &AvatarDescs[i], &ShipDescs[i], &name);
 		}
 	}
 	Unknown001D = true;
@@ -590,7 +590,7 @@ void LoginTaskClass::Unknown_7692A0()
 
 
 // 0x769360
-void LoginTaskClass::Unknown_6C()
+void LoginTaskClass::Quit()
 {
 	if (CharacterView && Unknown_7CA2D0()->Unknown24.length() == 0 && Unknown_5FADE0()) {
 		CharacterView->Unknown1CC[1] = true;
@@ -809,7 +809,7 @@ void LoginTaskClass::Set_Password(const char *password)
 void LoginTaskClass::Show_Message(const char *text)
 {
 	if (CharacterView) {
-		CharacterView->Unknown34->Unknown_5C();
+		CharacterView->Unknown34->Deactivate();
 		CharacterView->Unknown34->Unknown_588A70("OK", 0, text, 320, 0, 0);
 	}
 	Step = 15;
@@ -819,9 +819,9 @@ void LoginTaskClass::Show_Message(const char *text)
 void LoginTaskClass::Show_Message(const char *text, const char *button)
 {
 	if (CharacterView) {
-		CharacterView->Unknown34->Unknown_5C();
+		CharacterView->Unknown34->Deactivate();
 		if (text && strlen(text) > 0) {
-			CharacterView->Get_Unknown034()->Unknown_588A70(button, 0, text, 320, 0, 0);
+			CharacterView->Get_Message_Box()->Unknown_588A70(button, 0, text, 320, 0, 0);
 		}
 	}
 }
@@ -830,7 +830,7 @@ void LoginTaskClass::Show_Message(const char *text, const char *button)
 // 0x7698E0
 bool LoginTaskClass::Unknown_64()
 {
-	if (Unknown0030 || Step == 16 || Step == 15 || Step == 17 || Step == 0) {
+	if (Connected || Step == 16 || Step == 15 || Step == 17 || Step == 0) {
 		return false;
 	}
 
@@ -850,15 +850,15 @@ bool LoginTaskClass::Unknown_64()
 					return false;
 				}
 				if (CharacterView) {
-					CharacterView->Unknown34->Unknown_5C();
+					CharacterView->Unknown34->Deactivate();
 				}
-				Unknown0030 = true;
-				Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+				Connected = true;
+				VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
 				GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 			}
 			return true;
 		}
-		if (Unknown0030) {
+		if (Connected) {
 			return false;
 		}
 
@@ -872,9 +872,9 @@ bool LoginTaskClass::Unknown_64()
 
 		G_ASSERT(0);
 		if (CharacterView) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 		}
-		Unknown0030 = true;
+		Connected = true;
 		return false;
 	}
 
@@ -893,8 +893,8 @@ bool LoginTaskClass::Unknown_64()
 
 		G_ASSERT(GlobalConnection);
 		if (GlobalConnection && GlobalConnection->Is_Connected()) {
-			Unknown0030 = true;
-			Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+			Connected = true;
+			VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
 			GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 		} else {
 			Show_Message("Couldn't connect to the server, try again later.");
@@ -924,7 +924,7 @@ void LoginTaskClass::Close_Global_Connection()
 		GlobalConnection->Disconnect();
 		delete GlobalConnection;
 		GlobalConnection = NULL;
-		Unknown0030 = false;
+		Connected = false;
 	}
 }
 
@@ -946,7 +946,7 @@ void LoginTaskClass::Create_Character_View()
 		CharacterView = new CharacterViewClass(this, Step);
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Unknown_67A370(Step);
-		Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 	}
 }
 
@@ -966,13 +966,13 @@ void LoginTaskClass::Start_Game()
 {
 	if (Ticket.Character_ID != 0) {
 		LoginTicketInfoClass info = Ticket_Info;
-		TimeMgrClass::Get_Instance()->Set_Time(info.Create_Time);
+		TimeManagerClass::Get_Instance()->Set_Time(info.Create_Time);
 		Unknown_Debug_Print("LoginTask: removing self.");
 		KernelClass *kernel = Kernel;
 		Done = true;
 		WW3D::Set_Thumbnail_Enabled(true);
 		std::string name(Username ? Username : "LoginName");
-		std::string password(Password ? Password : "Password");
+		std::string password(Password ? Password : "Password");	// NAME 3 agree qwen+sonnet
 		ClientTaskClass *task = new ClientTaskClass(name, password);
 		task->Init(kernel, &Ticket, info.Login_Key, Galaxy_Address);
 		kernel->Add_Task(task);
@@ -1036,7 +1036,7 @@ void LoginTaskClass::Unknown_76A370()
 							*it = 'X';
 						}
 					}
-					info.Unknown_4C1460(name.c_str(), 1);
+					info.Set_First_Name(name.c_str(), 1);
 					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch
 				} else {
 					Unknown_5C();
@@ -1114,7 +1114,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 	ini.Get_String(base, "General", "AAIBase", "AuthLogin");
 	ini.Get_String(url, "General", "AAIUrl", "play.net-7.org");
 	ini.Get_String(lkey_url, "General", "LKeyUrl", "");
-	Unknown_7CA2D0()->Unknown_7CB610(lkey_url);
+	Unknown_7CA2D0()->Set_LKey_URL(lkey_url);
 	AuthLoginResponseClass response(iauth->Login(Username, Password, AUTH_PRODUCT, base, url, 5));
 	bool ok = true;
 	if (!response.Success) {
@@ -1147,7 +1147,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 
 
 
-		Bounded_Strcpy(EATicket, sizeof(EATicket), response.Get_Ticket());
+		Safe_Strncpy(EATicket, sizeof(EATicket), response.Get_Ticket());
 		G_ASSERT(sizeof(EATicket) > strlen(response.Get_Ticket()) + 1);
 	}
 	authFactory->Release();
@@ -1212,7 +1212,7 @@ void LoginTaskClass::Load_Login()
 	if (login) {
 		Set_Username(login);
 	}
-	const char *password = ArgvClass().Find_Value("-PASSWORD");
+	const char *password = ArgvClass().Find_Value("-PASSWORD");	// NAME 3 agree qwen+sonnet
 	if (password) {
 		Set_Password(password);
 	}
@@ -1222,7 +1222,7 @@ void LoginTaskClass::Load_Login()
 // 0x76B000
 void LoginTaskClass::Handle_Global_Error(GlobalErrorPacketClass *packet)
 {
-	if (CharacterView && (CharacterView->Unknown1B4 ? CharacterView->Unknown1B4->Unknown_78(packet) : false)) {
+	if (CharacterView && (CharacterView->CurrentInterface ? CharacterView->CurrentInterface->Unknown_78(packet) : false)) {
 		return;
 	}
 	int error = packet->Error; Unknown0020 = 2;
@@ -1242,10 +1242,10 @@ void LoginTaskClass::Handle_Global_Error(GlobalErrorPacketClass *packet)
 void LoginTaskClass::Handle_Global_Login(GlobalLoginPacketClass *packet)
 {
 	Ticket_Info = packet->Ticket_Info;
-	Unknown1138 = packet->Is_Referral_Available();
-	Unknown113C = packet->Get_Referral_Points();
+	ReferralAvailable = packet->Is_Referral_Available();
+	ReferralPoints = packet->Get_Referral_Points();
 	if (Unknown_5FADE0()) {
-		Unknown1138 = false;
+		ReferralAvailable = false;
 	}
 }
 
@@ -1254,7 +1254,7 @@ void LoginTaskClass::Handle_Referrer_Response(GlobalSetReferrerResponsePacketCla
 {
 	Referrer_Result = packet->Result;
 	if (Referrer_Result == 1 || Referrer_Result == 2) {
-		Unknown1138 = false;
+		ReferralAvailable = false;
 	}
 }
 

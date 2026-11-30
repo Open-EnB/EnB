@@ -114,10 +114,10 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 		if (mask & 0x1000) {
 			switch (event->Key) {
 				case 0x101:
-					ShipPIP->Unknown_542EE0(0.05f);
+					ShipPIP->Zoom_Camera(0.05f);
 					break;
 				case 0x102:
-					ShipPIP->Unknown_542EE0(-0.05f);
+					ShipPIP->Zoom_Camera(-0.05f);
 					break;
 				default:
 					G_ASSERT(false);
@@ -143,10 +143,10 @@ void GadgetShipEquipPipClass::Unknown_66DE10()
 	Vector2 delta = WrapPosition - Position;
 	if (delta.X != 0.0f || delta.Y != 0.0f) {
 		if (WrapPointer) {
-			ShipPIP->Unknown_542A10(Point, false);
+			ShipPIP->Rotate_Ship(Point, false);
 			WrapPosition = Position;
 		} else {
-			ShipPIP->Unknown_542A10(Point, true);
+			ShipPIP->Rotate_Ship(Point, true);
 			WrapPointer = true;
 		}
 	}
@@ -163,7 +163,7 @@ void GadgetShipEquipPipClass::Unknown_66DED0()
 	if (delta.X != 0.0f || delta.Y != 0.0f) {
 		if (WrapPointer) {
 			WrapPosition = Position;
-			ShipPIP->Unknown_542EE0(-delta.Y);
+			ShipPIP->Zoom_Camera(-delta.Y);
 			if (delta.Y > 0.0f) {
 				Set_Cursor(0x16);
 			} else {

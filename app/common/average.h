@@ -19,11 +19,11 @@
 #endif
 
 #ifndef AVERAGE_H
-#define AVERAGE_H	// NAME 3: after the client's average.h (D24)
+#define AVERAGE_H	// NAME 2 d24: after the client's average.h (D24)
 
 #include "..\shared\g_assert.h"
 
-class AverageClass	// NAME 3: after the client's average.h (D24)
+class AverageClass	// NAME 3 agree qwen+sonnet: (2 d24) / after the client's average.h (D24)
 {
 public:
 
@@ -120,8 +120,8 @@ public:
 	}
 
 	int *Sample;		// +0x00 (S: the assert)
-	int Count;			// +0x04  // NAME 2: what it holds
-	int Index;			// +0x08 the next sample  // NAME 2: what it holds
+	int Count;			// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	int Index;			// +0x08 the next sample  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

@@ -3,8 +3,8 @@
 #include "skill_data.h"
 #include "aux_skill.h"
 #include "..\shared\auth_product.h"
-// (0x818590's assert names it; skillnam.cpp is not rebuilt yet)
-class SkillNamesDatabase { public: static int Max_Skill(); };	// NAME 5: 0x6A4F40's assert
+#include "skillnam.h"	// SkillNamesDatabase
+// (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)
 // as co.cpp's
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
 // (+0x10BC of the client: the time; sclient.h does not hold it, skill_render.cpp's stand-in does)
@@ -14,16 +14,16 @@ struct UnknownClientTime { char Unknown00[0x10BC]; unsigned int Time; };	// NAME
 SkillDataClass::SkillDataClass(SpaceClientClass *client) :
 	SlotDataClass(client),
 	Skills(client),
-	Abilities(client)
+	SkillAbilities(client)
 {
 	Skills.Attach((DeltaContainer *)Client->AuxData);
-	Abilities.Attach((DeltaContainer *)Client->AuxData);
+	SkillAbilities.Attach((DeltaContainer *)Client->AuxData);
 }
 
 // 0x6A4710
 SkillDataClass::~SkillDataClass()
 {
-	Unknown_24();
+	Clear_Data();
 }
 
 
@@ -107,11 +107,11 @@ float SkillDataClass::Unknown_6A4C20()
 }
 
 // 0x6A4EA0
-void SkillDataClass::Unknown_24()
+void SkillDataClass::Clear_Data()
 {
 	Skills.Attach(Unknown_1C());
-	Abilities.Attach(Unknown_1C());
-	SlotDataClass::Unknown_24();
+	SkillAbilities.Attach(Unknown_1C());
+	SlotDataClass::Clear_Data();
 }
 
 
@@ -125,7 +125,7 @@ DeltaContainer *SkillDataClass::Unknown_1C()
 // 0x6A4F00
 bool SkillDataClass::Unknown_18()
 {
-	if (!Skills.Unknown_6A5440() && !Abilities.Unknown_813B00()) {
+	if (!Skills.Unknown_6A5440() && !SkillAbilities.Unknown_813B00()) {
 		return(false);
 	}
 	return(true);
@@ -148,7 +148,7 @@ bool SkillDataClass::Unknown_20()
 	if (!Unknown40.empty()) {
 		return(false);
 	}
-	SlotDataClass::Unknown_24();
+	SlotDataClass::Clear_Data();
 	int num_skills;
 
 

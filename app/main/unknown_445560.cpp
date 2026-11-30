@@ -19,14 +19,14 @@
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
 
-struct Unknown_VersionStruct							// NAME 1 [Unknown_VersionStruct]: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's)
-{
-	Unknown_VersionStruct(int major = 0, int minor = 0) : Major(major), Minor(minor) {}	// NAME 1 [major, minor]: its members
-	int Major;											// NAME 1: tsk_login.cpp's
-	int Minor;											// NAME 1: tsk_login.cpp's
-};
+#include "unknown_445560.h"
+
+
+
+
+
 
 unsigned long Unknown_BDBE4C;							// 0xBDBE4C: WinMain's GetTickCount at start-up  // NAME 1 [Unknown_BDBE4C]: neutral (D10)
 
@@ -42,7 +42,7 @@ char *Unknown_445560()
 }
 
 // 0x445590
-char *Unknown_445590()
+char *Get_Build_Date()
 {
 	LoadString(ProgramInstance, 2, Unknown_BDBF10, sizeof(Unknown_BDBF10));
 	return Unknown_BDBF10;
@@ -56,44 +56,44 @@ char *Unknown_4455C0()
 }
 
 // 0x4455F0
-char *Unknown_4455F0()
+char *Get_Platform_String()	// NAME 3 agree qwen+sonnet; was Unknown_4455F0
 {
 	return "Windows";
 }
 
-char *Unknown_B704A0 = "Release";						// 0xB704A0  // NAME 1 [Unknown_B704A0]: neutral (D10)
+char *Build_Type = "Release";						// 0xB704A0  // NAME 3 agree qwen+sonnet; was Unknown_B704A0: neutral (D10)
 
 // 0x445610
 char *Unknown_445610()
 {
-	return Unknown_B704A0;
+	return Build_Type;
 }
 
-static Unknown_VersionStruct Unknown_BDBE78(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 1 [Unknown_BDBE78]: neutral (D10)
-static Unknown_VersionStruct Unknown_BDBE80;			// 0xBDBE80 (0x445660)  // NAME 1 [Unknown_BDBE80]: neutral (D10)
-static Unknown_VersionStruct Unknown_BDBE88;			// 0xBDBE88 (0x445680)  // NAME 1 [Unknown_BDBE88]: neutral (D10)
-static Unknown_VersionStruct Unknown_BDBE70;			// 0xBDBE70 (0x4456A0)  // NAME 1 [Unknown_BDBE70]: neutral (D10)
+static VersionStruct Client_Version(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 3 agree qwen+sonnet; was Unknown_BDBE78: neutral (D10)
+static VersionStruct Unknown_BDBE80;			// 0xBDBE80 (0x445660)  // NAME 1 [Unknown_BDBE80]: neutral (D10)
+static VersionStruct Unknown_BDBE88;			// 0xBDBE88 (0x445680)  // NAME 1 [Unknown_BDBE88]: neutral (D10)
+static VersionStruct Unknown_BDBE70;			// 0xBDBE70 (0x4456A0)  // NAME 1 [Unknown_BDBE70]: neutral (D10)
 
 // 0x4456C0
-Unknown_VersionStruct *Unknown_4456C0()
+VersionStruct *Unknown_4456C0()
 {
-	return &Unknown_BDBE78;
+	return &Client_Version;
 }
 
 // 0x4456E0
-Unknown_VersionStruct *Unknown_4456E0()
+VersionStruct *Unknown_4456E0()
 {
 	return &Unknown_BDBE80;
 }
 
 // 0x445700
-Unknown_VersionStruct *Unknown_445700()
+VersionStruct *Unknown_445700()
 {
 	return &Unknown_BDBE88;
 }
 
 // 0x445720
-Unknown_VersionStruct *Unknown_445720()
+VersionStruct *Unknown_445720()
 {
 	return &Unknown_BDBE70;
 }

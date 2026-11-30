@@ -10,13 +10,13 @@ SignalMap &CameraModuleClass::Get_Signal_Map()
 }
 
 // 0x79BA50
-void CameraModuleClass::Unknown_04()
+void CameraModuleClass::Start()
 {
 	Get_Signal_Map().emit(this, CameraModuleSignal(true));
 }
 
 // 0x79BAD0
-void CameraModuleClass::Unknown_0C()
+void CameraModuleClass::Stop()
 {
 	Get_Signal_Map().emit(this, CameraModuleSignal(false));
 }

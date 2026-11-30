@@ -7,7 +7,7 @@
 #include "intersec.h"
 #include "layer.h"
 #include "g_assert.h"
-
+#include "ro_funcs.h"
 #include "part_emt.h"
 
 
@@ -43,7 +43,7 @@
 
 
 // 0x495FD0
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index)	// NAME 1 [Unknown_495FD0, robj, tex, index]: neutral (D10)
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage)	// NAME 3 agree qwen+sonnet [robj, Unknown_495FD0 1 neutral, tex 1 neutral, index 1 neutral]: neutral (D10)
 {
 	if (robj == NULL || tex == NULL) {
 		return false;
@@ -53,18 +53,18 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index)	// NAME 
 		return false;
 	}
 	G_ASSERT(robj->Class_ID()==RenderObjClass::CLASSID_MESH);
-	TextureClass *old_tex = matinfo->Peek_Texture(index);
+	TextureClass *old_tex = matinfo->Peek_Texture(stage);
 	if (old_tex == tex) {
 		matinfo->Release_Ref();
 		return true;
 	}
 	((MeshClass *)robj)->Replace_Texture(old_tex, tex);
-	matinfo->Replace_Texture(index, tex);
+	matinfo->Replace_Texture(stage, tex);
 	matinfo->Release_Ref();
 	return false;
 }
 // 0x4960C0
-TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 1 [Unknown_4960C0, robj, index]: neutral (D10)
+TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 3 agree qwen+sonnet [robj, Unknown_4960C0 1 neutral, index 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return NULL;
@@ -79,7 +79,7 @@ TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 1 [Unknown
 }
 
 // 0x496110
-bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 1 [Unknown_496110, robj, r, g, b]: neutral (D10)
+bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 3 agree qwen+sonnet [robj, Unknown_496110 1 neutral, r 1 neutral, g 1 neutral, b 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;
@@ -112,7 +112,7 @@ bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 1 [
 
 
 // 0x496240
-bool Unknown_496240(RenderObjClass *robj, float opacity)	// NAME 1 [Unknown_496240, robj, opacity]: neutral (D10)
+bool Unknown_496240(RenderObjClass *robj, float opacity)	// NAME 3 agree qwen+sonnet [opacity, Unknown_496240 1 neutral, robj 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;
@@ -221,7 +221,7 @@ bool Unknown_496490(RenderObjClass *robj, bool half)	// NAME 1 [Unknown_496490, 
 
 
 // 0x496620
-bool Unknown_496620(RenderObjClass *robj)	// NAME 1 [Unknown_496620, robj]: neutral (D10)
+bool Unknown_496620(RenderObjClass *robj)	// NAME 3 agree qwen+sonnet [robj, Unknown_496620 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;
@@ -254,7 +254,7 @@ bool Unknown_496620(RenderObjClass *robj)	// NAME 1 [Unknown_496620, robj]: neut
 }
 
 // 0x496730
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// NAME 1 [Unknown_496730, robj, sort_level, dec_if_match]: neutral (D10)
+void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// NAME 3 agree qwen+sonnet [robj, Unknown_496730 1 neutral, sort_level 1 neutral, dec_if_match 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return;
@@ -277,7 +277,7 @@ void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// 
 
 // 0x4967F0
 
-bool Unknown_4967F0(RenderObjClass *robj, int delta, RenderObjClass *base_robj)
+bool Adjust_Sort_Level(RenderObjClass *robj, int delta, RenderObjClass *base_robj)
 {
 	if (robj == NULL) {
 		return false;
@@ -324,7 +324,7 @@ bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &la
 }
 
 // 0x496AE0
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 1 [Unknown_496AE0, robj, make_geometry_unique]: neutral (D10)
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 3 agree qwen+sonnet [robj, Unknown_496AE0 1 neutral, make_geometry_unique 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return;
@@ -359,7 +359,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 1 [
 #include "textureloader.h"
 #include "surfaceclass.h"
 // @0x496C00: the colour of the model's first texture at (u, v), u and v 0..1; black when it can't
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color)	// NAME 1 [Unknown_496C00, robj, u, v, color]: neutral (D10)
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color)	// NAME 3 agree qwen+sonnet [robj, color, Unknown_496C00 1 neutral, u 1 neutral, v 1 neutral]: neutral (D10)
 {
 	MaterialInfoClass *material = robj->Get_Material_Info();
 	FAIL_IF(!material) { color->Set(0.0f, 0.0f, 0.0f); return; }
@@ -464,7 +464,7 @@ void Unknown_497240(RenderObjClass *robj, bool on)	// NAME 1 [Unknown_497240, ro
 // NOT EXACT: a wrapper over Create_Peek (the template instance is exact at 0x497300); the callers' declaration
 // Unknown_497300 should become the template call itself
 #include "ref_ptr.h"
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj)  // NAME 1 [Unknown_497300, robj]: neutral
+RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj)  // NAME 3 agree qwen+sonnet [robj, Unknown_497300 1 neutral]: neutral
 {
 	return(Create_Peek(robj));
 }

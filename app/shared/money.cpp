@@ -6,7 +6,7 @@
 #include "g_assert.h"
 #define __MONEY_MEMBERS
 #include "money.h"
-
+#include "money_operators.h"
 #include "unknown_4a1590.h"
 #include "unknown_4fac20.h"
 #include "unknown_8b4560.h"
@@ -16,7 +16,7 @@
 // @0x4F0080
 MoneyClass Unknown_4F0080(const std::string &str)	// NAME 1: neutral
 {
-	return MoneyClass(Unknown_8B44C0(str.c_str()));
+	return MoneyClass(String_To_Int64(str.c_str()));
 }
 
 // 0x4F00C0: the amount in decimal; with commas, grouped in threes ("29,597,354": the PDA's "Credits:" line)
@@ -28,13 +28,13 @@ std::string MoneyClass::Amount_As_Text(bool commas) const
 	if (!commas) {
 		return std::string(buffer);
 	}
-	String_Insert_Commas(text);
+	Add_Commas(text);
 	return text;
 }
 
 // 0x4F0220
 // @0x4F0220
-unsigned int MoneyClass::Divide(float price_per_unit) const	// NAME 2: describes what it does
+unsigned int MoneyClass::Units_Affordable(float price_per_unit) const	// NAME 3 agree qwen+sonnet; was Divide: describes what it does
 {
 #line 29
 	FAIL_IF(price_per_unit <= 0.0f) return 0;
@@ -46,7 +46,7 @@ unsigned int MoneyClass::Divide(float price_per_unit) const	// NAME 2: describes
 
 // 0x4F02A0
 // @0x4F02A0
-unsigned int MoneyClass::Divide(const MoneyClass &price_per_unit) const	// NAME 2: describes what it does
+unsigned int MoneyClass::Units_Affordable(const MoneyClass &price_per_unit) const	// NAME 3 agree qwen+sonnet; was Divide: describes what it does
 {
 #line 38
 	FAIL_IF(price_per_unit.Amount <= 0) return 0;
@@ -84,7 +84,7 @@ float MoneyClass::operator/(const MoneyClass &money) const	// NAME 2: describes 
 
 // 0x4F0440
 // @0x4F0440
-int MoneyClass::As_Int() const	// NAME 2: describes what it does
+int MoneyClass::Get_Int() const	// NAME 3 agree qwen+sonnet; was As_Int: describes what it does
 {
 	if (Amount > 0x7FFFFFFF) {
 		return 0x7FFFFFFF;
@@ -237,7 +237,7 @@ bool String_To_Value(const char *text, MoneyClass *value)	// NAME 2: describes w
 // @0x4F0BE0
 char *Value_To_String(char *buf, int size, MoneyClass value)	// NAME 2: describes what it does
 {
-	return Bounded_Strcpy(buf, size, value.Amount_As_Text(false).c_str());
+	return Safe_Strncpy(buf, size, value.Amount_As_Text(false).c_str());
 }
 
 /*

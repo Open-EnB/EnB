@@ -19,10 +19,10 @@
 #include "..\shared\unknown_login_data.h"
 
 // opcode 111 (0x006F, GLOBAL_TICKET): vtable 0xB09688, constructor 0x867650, 0x58 bytes
-class GlobalTicketPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name GLOBAL_TICKET (the Net-7 opcode table), the client's Print text 'Global Ticket'
+class GlobalTicketPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_TICKET (the Net-7 opcode table), the client's Print text 'Global Ticket'
 {
 public:
-	GlobalTicketPacketClass(int status, const TicketClass &ticket);	// 0x867520
+	GlobalTicketPacketClass(int status, const TicketClass &ticket);	// 0x867520	// NAME 3 agree qwen+sonnet
 	GlobalTicketPacketClass(PacketClass *raw);	// 0x867650
 	virtual PacketClass *Encode();	// +0x04 0x867710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B730 (tsk_login.cpp)

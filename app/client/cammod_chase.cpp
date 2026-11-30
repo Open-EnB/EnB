@@ -23,21 +23,21 @@ ChaseCameraModuleClass::ChaseCameraModuleClass(SpaceClientClass *client) :
 
 
 // 0x79BCE0
-void ChaseCameraModuleClass::Unknown_04()
+void ChaseCameraModuleClass::Start()
 {
 	Unknown34 = true;
 	ClientObjectClass *obj = Client->Find_Object(ObjectID);
 	FAIL_IF(!obj) {return;}
-	if (Unknown1C) {
+	if (HideObject) {
 		obj->Unknown_6F3BF0(true);
 	}
-	CameraModuleClass::Unknown_04();
+	CameraModuleClass::Start();
 }
 
 
 
 // 0x79BD50
-void ChaseCameraModuleClass::Unknown_08(Vector3 *des_pos, Quaternion *des_quat)
+void ChaseCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
 	ClientObjectClass *obj = Client->Find_Object(ObjectID);
 	FAIL_IF(!obj) {return;}
@@ -45,16 +45,16 @@ void ChaseCameraModuleClass::Unknown_08(Vector3 *des_pos, Quaternion *des_quat)
 }
 
 // 0x79BDC0
-void ChaseCameraModuleClass::Unknown_0C()
+void ChaseCameraModuleClass::Stop()
 {
 	Unknown34 = false;
-	if (Unknown1C) {
+	if (HideObject) {
 		ClientObjectClass *obj = Client->Find_Object(ObjectID);
 		if (obj) {
 			obj->Unknown_6F3BF0(false);
 		}
 	}
-	CameraModuleClass::Unknown_0C();
+	CameraModuleClass::Stop();
 }
 
 // 0x79BE00
@@ -100,29 +100,29 @@ void ChaseCameraModuleClass::Set_Elevation_Offset(float offset)
 // 0x79BEF0
 void ChaseCameraModuleClass::Unknown_79BEF0(bool hidden)
 {
-	if (Unknown1C != hidden) {
-		Unknown1C = hidden;
+	if (HideObject != hidden) {
+		HideObject = hidden;
 		if (Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
-				obj->Unknown_6F3BF0(Unknown1C);
+				obj->Unknown_6F3BF0(HideObject);
 			}
 		}
 	}
 }
 
 // 0x79BF40
-void ChaseCameraModuleClass::Unknown_79BF40(int id)
+void ChaseCameraModuleClass::Set_Target_ID(int id)
 {
 	if (ObjectID != id) {
-		if (Unknown1C && Unknown34) {
+		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
 				obj->Unknown_6F3BF0(false);
 			}
 		}
 		ObjectID = id;
-		if (Unknown1C && Unknown34) {
+		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(id);
 			if (obj) {
 				obj->Unknown_6F3BF0(true);

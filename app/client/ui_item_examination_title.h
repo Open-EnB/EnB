@@ -3,7 +3,7 @@
 // destructor 0x539E80, deleting 0x539E50; made by the examination window 0x531660 at its +0xC4). The client's
 // ui_item_examination_title.cpp (its __FILE__ in 0x53A2F0's FAIL_IFs '!text') follows the panel's code; this header's
 // name is assumed from it (NAME 3).
-#ifndef UI_ITEM_EXAMINATION_TITLE_H  // NAME 3 [ui_item_examination_title.h]: header name assumed from the client's ui_item_examination_title.cpp
+#ifndef UI_ITEM_EXAMINATION_TITLE_H  // NAME 2 d24 [ui_item_examination_title.h]: header name assumed from the client's ui_item_examination_title.cpp
 #define UI_ITEM_EXAMINATION_TITLE_H
 
 #include "dynamic_window_horizontal.h"
@@ -17,24 +17,24 @@
 #include "item\client_item_property_icon.h"
 #include "item\client_item_property_type.h"	// ClientItemPropertyTypeClass: the subtitles (slot +0x10 of the filler passes it)
 
-class UIItemExaminationTitleClass : public HorizontalDynamicWindow  // NAME 2: its text 'TITLE_IEI00' and ui_item_examination_title.cpp
+class ItemExaminationTitleClass : public HorizontalDynamicWindow  // NAME 3 agree qwen+sonnet; was UIItemExaminationTitleClass: its text 'TITLE_IEI00' and ui_item_examination_title.cpp
 {
 public:
-	UIItemExaminationTitleClass();															// 0x539980
-	virtual ~UIItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)
+	ItemExaminationTitleClass();															// 0x539980
+	virtual ~ItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)
 
-	void Clear();																			// 0x539F70 (the name emptied, the subtitles removed)  // NAME 1 [Clear]: as the options panel's
+	void Clear();																			// 0x539F70 (the name emptied, the subtitles removed)  // NAME 3 agree qwen+sonnet: as the options panel's
 	void Set_Name(const ClientItemPropertyNameClass &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does
 	void Set_Icon(const ClientItemPropertyIconClass &icon);							// 0x53A2C0  // NAME 1 [Set_Icon, icon]: what it does
 	void Set_Subtitles(const ClientItemPropertyTypeClass &info);					// 0x53A2F0 (FAIL_IFs '!text')  // NAME 1 [Set_Subtitles, info]: what it does
 
 protected:
-	RefCountPtr<DynamicWindowIconClass> Icon;												// +0x64 (the item's icon, 32 x 32)  // NAME 1 [Icon]: what it holds
+	RefCountPtr<DynamicWindowIconClass> Icon;												// +0x64 (the item's icon, 32 x 32)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<DynamicWindowTextClass> Text;												// +0x68 ('TITLE_IEI00')  // NAME 1 [Text]: what it holds
 	RefCountPtr<HorizontalDynamicWindow> Subtitles;									// +0x6C (0x53A2F0's 'SUBTITLE_..._IEI00' texts)  // NAME 1 [Subtitles]: what it holds
 };
 
-#include "manufacturing_category_ui_util.h"	// Unknown_7EA190 0x7EA190 (an icon's texture name by id; the title asks for 100), Unknown_7EB4D0 0x7EB4D0 (an item type's name)
+#include "manufacturing_category_ui_util.h"	// Unknown_7EA190 0x7EA190 (an icon's texture name by id; the title asks for 100), Get_Item_Type_Name 0x7EB4D0 (an item type's name)
 #include "..\shared\damtype.h"	// Unknown_49E210 0x49E210 (a damage type's name)
 
 #endif

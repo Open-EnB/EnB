@@ -18,13 +18,13 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern HWND Unknown_BDAA7C;							// 0xBDAA7C (input.cpp's: the window Init was given): what Unknown_10 redraws
-extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
-unsigned int Unknown_Get_Ticks();						// 0x4A3B40, the aux-data clock (unknown_root.h)
+#include "..\input\input.h"
 
-// The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Script makes it), as SpaceClientClass's
+#include "..\shared\auxdata\unknown_root.h"
+
+// The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Movie makes it), as SpaceClientClass's
 // SClientMovieCallbackClass (sclient.h) is for SpaceClientClass
-class MovieClientCallbackClass : public ScriptedMovieInterfaceClass	// NAME 1: after SClientMovieCallbackClass
+class MovieClientCallbackClass : public ScriptedMovieInterfaceClass	// NAME 3 agree qwen+sonnet: after SClientMovieCallbackClass
 {
 public:
 	MovieClientCallbackClass(MovieClientClass *client) { Client = client; }
@@ -70,7 +70,7 @@ MovieClientClass::MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *ke
 	View(NULL),
 	Task(task),
 	Unknown1158(0),
-	Camera(NULL),
+	ListenerCamera(NULL),
 	Synced(false),
 	Paused(false),
 	PauseStart(0),
@@ -167,7 +167,7 @@ void MovieClientClass::Process_Messages()
 		if (GetMessage(&msg, NULL, 0, 0)) {
 			TranslateMessage(&msg);
 			if (msg.message == WM_PAINT) {
-				RedrawWindow(Unknown_BDAA7C, NULL, NULL, RDW_INVALIDATE | RDW_ERASE);
+				RedrawWindow(Main_Window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE);
 			}
 			DispatchMessage(&msg);
 		}
@@ -191,14 +191,14 @@ int MovieClientClass::Do_Frame(bool focused)
 	if (!focused) {
 		return(0);
 	}
-	SoundManager->Unknown_75B320();
+	TheSoundManager->Unknown_75B320();
 	if (!View->Unknown172) {
 		View->Process();
 		return(0);
 	}
-	unsigned int time = Unknown_Get_Ticks();
+	unsigned int time = Get_Milliseconds();
 	if (!Synced) {
-		Unknown10BC = time;
+		CurrentTime = time;
 		WW3D::Sync(time);
 		Synced = true;
 	}
@@ -211,19 +211,19 @@ int MovieClientClass::Do_Frame(bool focused)
 		PausedTime += time - PauseStart;
 	}
 	if (Paused) {
-		WW3D::Sync(Unknown10BC);
+		WW3D::Sync(CurrentTime);
 	} else if (CreateMovie) {
 		if (++MovieFrame == 3) {
-			Unknown10BC += 34;
+			CurrentTime += 34;
 			MovieFrame = 0;
 		} else {
-			Unknown10BC += 33;
+			CurrentTime += 33;
 		}
-		WW3D::Sync(Unknown10BC);
+		WW3D::Sync(CurrentTime);
 		WW3D::Make_Screen_Shot(MovieName, 1.3f, 0);
 	} else {
-		Unknown10BC = View->Unknown164 - PausedTime + time;
-		WW3D::Sync(Unknown10BC);
+		CurrentTime = View->Unknown164 - PausedTime + time;
+		WW3D::Sync(CurrentTime);
 	}
 	View->Process();
 	Unknown_08();
@@ -231,7 +231,7 @@ int MovieClientClass::Do_Frame(bool focused)
 }
 
 // 0x7ECC80
-void MovieClientClass::Load_Script(const char *filename)
+void MovieClientClass::Load_Movie(const char *filename)
 {
 	View = new ScriptedMovieViewClass((ClientTaskClass *)Task, (int)filename, (SClientMovieCallbackClass *)new MovieClientCallbackClass(this));
 	View->Unknown_18(true);
@@ -260,7 +260,7 @@ void MovieClientClass::Render()
 			SortingRendererClass::_Enable_Triangle_Draw(sorted_triangles);
 			TextureLoader::Flush_Pending_Load_Tasks();
 		}
-		RenderObjClass *camera = Camera;
+		RenderObjClass *camera = ListenerCamera;
 		if (camera == NULL) {
 			camera = (RenderObjClass *)View->Unknown_54();
 		}
@@ -288,20 +288,20 @@ bool MovieClientClass::Is_Done()
 // 0x7ED0C0
 void MovieClientClass::Set_Camera(CameraClass *camera)
 {
-	if (Camera) {
-		Camera->Release_Ref();
+	if (ListenerCamera) {
+		ListenerCamera->Release_Ref();
 	}
-	Camera = camera;
-	if (Camera) {
-		Camera->Add_Ref();
+	ListenerCamera = camera;
+	if (ListenerCamera) {
+		ListenerCamera->Add_Ref();
 	}
 }
 
 // 0x7ED100
-void MovieClientClass::Unknown_7ED100()
+void MovieClientClass::End_Movie()
 {
 	if (View) {
-		View->Unknown_806AD0();
+		View->End_Movie();
 	}
 }
 
@@ -309,7 +309,7 @@ void MovieClientClass::Unknown_7ED100()
 **	Notes (M1, run 2026-11-11b)
 **
 **	The object runs 0x7EC3E0-0x7ED140 (meshsnd.cpp's starts at 0x7ED150). MovieClientCallbackClass's two slots are its
-**	inline members' copies (0x7ECD60 / 0x7ECD80, after Load_Script, which makes the vtable); 0x7EC550 is the inline
+**	inline members' copies (0x7ECD60 / 0x7ECD80, after Load_Movie, which makes the vtable); 0x7EC550 is the inline
 **	+0x1C's copy after the constructor. Render saves and clears DX8Wrapper's and SortingRendererClass's
-**	_EnableTriangleDraw (0xBB9C40 / 0xBBB5D0) for the frames Unknown1158 counts, as SpaceClientClass::Unknown_64 does.
+**	_EnableTriangleDraw (0xBB9C40 / 0xBBB5D0) for the frames Unknown1158 counts, as SpaceClientClass::Render does.
 */

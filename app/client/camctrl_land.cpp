@@ -10,7 +10,7 @@
 #include "hermitespline.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 
 static float Unknown_B04D30 = 0.00002f;			// NAME 1: neutral (D10): the module's +0x38, signed at random
 
@@ -37,7 +37,7 @@ LandCameraControllerClass::~LandCameraControllerClass()
 void LandCameraControllerClass::Start()
 {
 	Unknown_793CE0();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
 	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 
@@ -67,7 +67,7 @@ void LandCameraControllerClass::Start()
 
 	FAIL_IF(!effect) return;
 
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Client->AvatarID);
 	} else {
@@ -80,8 +80,8 @@ void LandCameraControllerClass::Start()
 // @0x793BC0
 void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
-	if (Client->Unknown10BC - Unknown10 > 4000) {
+	Unknown0C->Update_Camera(pos, rot);
+	if (Client->CurrentTime - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(9);
 		*mode = 2;
 		return;
@@ -92,7 +92,7 @@ void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 // @0x793C40
 void LandCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 	FAIL_IF(!ship) {
 		return;
@@ -112,7 +112,7 @@ void LandCameraControllerClass::Stop()
 // NOT EXACT: registers only (432/432 rows, the client's stack slots, residue 19; the target's id in an int local as 0x797770 fixes both early exits' vtable registers; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void LandCameraControllerClass::Unknown_793CE0()
 {
-	int id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);
+	int id = Client->LandTargetID; ClientObjectClass *target = Client->Find_Object(id);
 	FAIL_IF(!target) {
 		return;
 	}
@@ -128,7 +128,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	dir.Normalize();
 	Vector3 side; Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);
 	Vector3 up; Vector3::Cross_Product(dir, side, &up);
-	if (Unknown_BDB1C0(0, 1)) {
+	if (The_Camera_Random(0, 1)) {
 		side = -side;
 	}
 	Vector3 offset = (side + up) * radius * 0.5f;
@@ -136,14 +136,14 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 to = target_pos + offset;
 	tm.Look_At(from, to, 0.0f);
 	{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }
-	Unknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
-	Unknown0C->Unknown3C = 2;
-	Unknown0C->Unknown_04();
+	Unknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
+	Unknown0C->Axis = 2;
+	Unknown0C->Start();
 
 	Vector3 key0 = from + dir * 100.0f;
 	offset.Normalize();
 	Vector3 key1 = key0 + (offset - dir) * 1000.0f;
-	Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	dir *= 100.0f;
 	offset *= 1000.0f;
@@ -162,8 +162,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 ** The object 0x793910-0x7944FF: after camctrl_entersector.cpp's <string> initialiser 0x7938F0, ending with its own
 ** at 0x7944E0 (before the state-1 controller's 0x794510). Its own __FILE__ 0xB9E374
 ** (e:\build\beta\G\app\Client\camctrl_land.cpp, FAIL_IFs l.68 / 97 / 116 / 120, G_ASSERT l.74). The start takes
-** its effect id through an inline that returns --Unknown113C (client.h's Next_Local_ID: the value stays in a
-** register; '--Client->Unknown113C' reads it back). 0x793CE0 is functional: the camera half a radius off the
+** its effect id through an inline that returns --LocalIDCounter (client.h's Next_Local_ID: the value stays in a
+** register; '--Client->LocalIDCounter' reads it back). 0x793CE0 is functional: the camera half a radius off the
 ** target towards the ship, looking along (side + up); the ship's spline from there, out 100 then 1000 along the
-** bent direction, over four seconds (Unknown718510Class).
+** bent direction, over four seconds (SplinePositionalStateClass).
 */

@@ -4,13 +4,13 @@
 #include "..\input\inpkeys.h"
 #include "..\shared\g_assert.h"
 
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [Unknown_42EC60, button, arg]: neutral (D10), as ctrngadg.cpp's
+#include "..\input\input.h"
 
 KeyPressGadget::KeyPressGadget() :
 	GadgetClass(0xFFFF),
 	Unknown44(0)
 {
-	Unknown_65FFA0(-1000);
+	Set_Sort_Order(-1000);
 	GadgetClass::Enable(false);
 }
 
@@ -31,7 +31,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 			Event.Flags ^= 0x1000;
 			Enable(false);
 		} else {
-			Unknown_66AB50();
+			Update_Text();
 		}
 		event->Key = 0;
 		event->Flags = 0;
@@ -47,7 +47,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		Enable(false);
 		return(false);
 	}
-	Unknown_66AB50();
+	Update_Text();
 	Unknown44 = Event.Flags;
 	return(false);
 }
@@ -117,10 +117,10 @@ void KeyPressGadget::Enable(bool on)
 		FAIL_IF(!Text && "KeyPressGadget::Set_Text() must be called first!") return;
 		Event = KernelEventClass();
 		Unknown44 = 0;
-		Unknown_66AB50();
+		Update_Text();
 	} else if (Text) {
-		Unknown_66AB50();
-		Text->Unknown_6CE910(false);
+		Update_Text();
+		Text->Set_Has_Focus(false);
 		Text = NULL;
 	}
 	GadgetClass::Enable(on);
@@ -141,10 +141,10 @@ void KeyPressGadget::Set_Text(const RefCountPtr<FontSys> &text)
 
 
 
-void KeyPressGadget::Unknown_66AB50()
+void KeyPressGadget::Update_Text()
 {
 	FAIL_IF(!Text) return;
-	Text->Unknown_6CE910(true);
+	Text->Set_Has_Focus(true);
 	if (Event.Key == 0 && Event.Flags == 0) {
 		Text->Change_Text("????", 0);
 		return;

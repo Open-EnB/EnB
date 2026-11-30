@@ -2,7 +2,7 @@
 #include "symbol_substitution.h"
 #include "g_assert.h"
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
+#include "message.h"
 
 SymbolTableClass::SymbolTableClass()
 {
@@ -88,7 +88,7 @@ void SymbolTableClass::Clear()
 
 
 
-static size_t Find_Mark(const std::string &str, size_t pos)	// NAME 2: describes what it does (not in the client: inlined into both searches)
+static size_t Find_Unescaped_Dollar(const std::string &str, size_t pos)	// NAME 3 agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches)
 {
 	size_t index = str.find('$', pos);
 	while (index != std::string::npos && index != 0 && str.at(index - 1) == '\\') {
@@ -104,10 +104,10 @@ bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 	size_t end;
 
 	while (true) {
-		start = Find_Mark(str, 0);
+		start = Find_Unescaped_Dollar(str, 0);
 		if (start == std::string::npos) break;
 
-		end = Find_Mark(str, start + 1);
+		end = Find_Unescaped_Dollar(str, start + 1);
 		if (end == std::string::npos) {
 			Message_Error("", "SymbolSubstitution", __FILE__, __LINE__, "Unmatched '%c' pair! Cannot perform string substitution on string \"%s\"", '$', original.c_str());
 			str = original;
@@ -152,7 +152,7 @@ void Escape_Symbols(std::string &str)
 **	Substitute_Symbols 0x4FD3B0 (the report on the client's line 112, D25) and Escape_Symbols
 **	0x4FD7A0 (no caller). The only user is GuildMessageSectorPacket::Process_Packet 0x73E9E0
 **	(cpacket.cpp): a local table, two Add_Symbol calls, then Substitute_Symbols on the message.
-**	Find_Mark is not in the client: it is how the two searches compile (const string::at 0x4FD950
+**	Find_Unescaped_Dollar is not in the client: it is how the two searches compile (const string::at 0x4FD950
 **	out of line, the same temporaries for the '$' in both). Substitute_Symbols calls string::erase(iterator)
 **	0x4E2A00 out of line as the client through the one-line layer Erase_Char (W5e, 2026-11-29).
 */

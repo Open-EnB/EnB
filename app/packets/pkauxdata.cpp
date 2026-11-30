@@ -60,7 +60,7 @@ AuxDataPlayerVarPacketClass::AuxDataPlayerVarPacketClass(PacketClass *raw) : Aux
 **	Reconstruction notes (pkauxdata.cpp)
 **
 **	* Client 0x876D30-0x877340 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand from the client (builder P, 2026-10-26): the aux data
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): the aux data
 **	  packet (opcode 27) and the player-variable one derived from it (28: its own Get_Type, Get_Name
 **	  and Process_Packet, cpacket.cpp's). Get_Channel, Get_Type and Get_Name are inline (emitted
 **	  before each class's scalar deleting destructor, where the vtable is first used).

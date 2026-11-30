@@ -12,10 +12,10 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+#include "fontmanager.h"
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
-static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->Unknown225); }	// NAME 1: neutral (D10)
+static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 1: neutral (D10)
 
 // The buttons Unknown_54 makes: their models' names (0xB85774)
 static const char *Unknown_B85774[4] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -32,21 +32,21 @@ UIRadioMainClass::UIRadioMainClass(SpaceClientClass *client, int state, std::str
 UIRadioMainClass::~UIRadioMainClass()
 {
 	if (Active) {
-		Unknown_5EA260(false);
-		InterfaceClass::Unknown_5C();
+		Set_Buttons_Enabled(false);
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5E96F0
 void UIRadioMainClass::Unknown_54()
 {
-	if (Unknown_98("cht01", "cht01.ini")) {
+	if (Load_Interface_Mesh("cht01", "cht01.ini")) {
 		for (int i = 0; i < 4; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B85774[i], NULL);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_RADIO_MAIN", Unknown_B85774[i]);
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		Unknown_5E9BB0();
+		Update_Texts();
 	}
 }
 
@@ -56,7 +56,7 @@ void UIRadioMainClass::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Unknown_5EA260(true);
+		Set_Buttons_Enabled(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -64,11 +64,11 @@ void UIRadioMainClass::Activate()
 }
 
 // 0x5E9860
-void UIRadioMainClass::Unknown_5C()
+void UIRadioMainClass::Deactivate()
 {
 	if (Active) {
-		Unknown_5EA260(false);
-		InterfaceClass::Unknown_5C();
+		Set_Buttons_Enabled(false);
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -78,7 +78,7 @@ bool UIRadioMainClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -98,51 +98,51 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (key == 2) {
-				Unknown_5EA7F0();
+				Leave_Channel();
 			} else if (key == 3) {
 				if (chat) {
-					chat->Unknown_565F60(10);
+					chat->Set_Window(10);
 				}
 			} else if (key == 4) {
 				if (chat) {
-					chat->Unknown_565F60(2);
+					chat->Set_Window(2);
 				}
 			}
 			break;
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (key == 2) {
 				if (chat) {
-					chat->Unknown_565F60(3);
+					chat->Set_Window(3);
 				}
 			} else if (key == 4) {
-				Unknown_5EA7F0();
+				Leave_Channel();
 				Unknown_5EA370();
 			}
 			break;
 		case 2:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
-					chat->Unknown_565F60(2);
+					chat->Set_Window(2);
 				}
 			}
 			break;
 		case 3:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				Unknown_5EA550();
 			} else if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
-					chat->Unknown_565F60(9);
+					chat->Set_Window(9);
 				}
 			}
 			break;
@@ -150,7 +150,7 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 }
 
 // 0x5E9AD0
-void UIRadioMainClass::Unknown_5E9AD0(RefCountPtr<FontSys> font, const char *text, int id)
+void UIRadioMainClass::Set_Button_Text(RefCountPtr<FontSys> font, const char *text, int id)
 {
 	if (font) {
 		font->Change_Text(text, 0);
@@ -165,60 +165,60 @@ void UIRadioMainClass::Unknown_5E9AD0(RefCountPtr<FontSys> font, const char *tex
 }
 
 // 0x5E9BB0
-void UIRadioMainClass::Unknown_5E9BB0()
+void UIRadioMainClass::Update_Texts()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("title_Cht01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button1 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button2 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON02_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button3 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON03_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("title_Cht01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button1 = Create_Peek(TheFontManager->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button2 = Create_Peek(TheFontManager->Get_Style("BUTTON02_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button3 = Create_Peek(TheFontManager->Get_Style("BUTTON03_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	char buffer[256];	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
 			if (Channel != "") {
 				_snprintf(buffer, sizeof(buffer), "Channel %s", Channel.c_str());
-				Unknown_5E9AD0(title, buffer, 0);
+				Set_Button_Text(title, buffer, 0);
 				_snprintf(buffer, sizeof(buffer), "You are currently monitoring Channel %s.", Channel.c_str());
 				font->Unknown_6D0A70("WRAP_MESSAGE_Cht01", buffer);
-				Unknown_5E9AD0(button1, "Leave", 2);
-				Unknown_5E9AD0(button2, "Members", 3);
-				Unknown_5E9AD0(button3, "Change", 4);
+				Set_Button_Text(button1, "Leave", 2);
+				Set_Button_Text(button2, "Members", 3);
+				Set_Button_Text(button3, "Change", 4);
 				break;
 			}
-			Unknown_5E9AD0(title, "No Channel", 0);
+			Set_Button_Text(title, "No Channel", 0);
 			font->Unknown_6D0A70("WRAP_MESSAGE_Cht01", "You are not monitoring a Channel. Click 'join' to join or create a Channel.");
-			Unknown_5E9AD0(button1, "Cancel", 2);
-			Unknown_5E9AD0(button2, " ", 3);
-			Unknown_5E9AD0(button3, "Join", 4);
+			Set_Button_Text(button1, "Cancel", 2);
+			Set_Button_Text(button2, " ", 3);
+			Set_Button_Text(button3, "Join", 4);
 			break;
 		case 1:
-			Unknown_5E9AD0(title, "Private Channels", 0);
+			Set_Button_Text(title, "Private Channels", 0);
 			font->Unknown_6D0A70("WRAP_MESSAGE_Cht01", "Which Channel do you wish to join?");
-			Unknown_5E9AD0(button1, "Existing", 2);
-			Unknown_5E9AD0(button2, " ", 3);
-			Unknown_5E9AD0(button3, "New", 4);
+			Set_Button_Text(button1, "Existing", 2);
+			Set_Button_Text(button2, " ", 3);
+			Set_Button_Text(button3, "New", 4);
 			break;
 		case 2:
-			Unknown_5E9AD0(title, "No Channels Available", 0);
+			Set_Button_Text(title, "No Channels Available", 0);
 			font->Unknown_6D0A70("WRAP_MESSAGE_Cht01", "Sorry, there are no private channels available. Please try again later.");
-			Unknown_5E9AD0(button1, "OK", 2);
-			Unknown_5E9AD0(button2, " ", 3);
-			Unknown_5E9AD0(button3, " ", 4);
+			Set_Button_Text(button1, "OK", 2);
+			Set_Button_Text(button2, " ", 3);
+			Set_Button_Text(button3, " ", 4);
 			break;
 		case 3:
 			_snprintf(buffer, sizeof(buffer), "Channel %s Created!", Channel.c_str());
-			Unknown_5E9AD0(title, buffer, 0);
+			Set_Button_Text(title, buffer, 0);
 			_snprintf(buffer, sizeof(buffer), "You are the first person in channel %s. Do you wish to create a password?", Channel.c_str());
 			font->Unknown_6D0A70("WRAP_MESSAGE_Cht01", buffer);
-			Unknown_5E9AD0(button1, "No", 2);
-			Unknown_5E9AD0(button2, " ", 3);
-			Unknown_5E9AD0(button3, "Yes", 4);
+			Set_Button_Text(button1, "No", 2);
+			Set_Button_Text(button2, " ", 3);
+			Set_Button_Text(button3, "Yes", 4);
 			break;
 	}
 }
 
 // 0x5EA260
-void UIRadioMainClass::Unknown_5EA260(bool on)
+void UIRadioMainClass::Set_Buttons_Enabled(bool on)
 {
 	for (int i = 0; i < 4; i++) {
 		if (Buttons[i]) {
@@ -244,12 +244,12 @@ void UIRadioMainClass::Unknown_5EA370()
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
 	packet.Unknown24 == "";	// a dead comparison (D130; not the client's): it spends VC6's inline budget, so the assignment's assign and the temporary's _Eos stay out of line as the client's
 	packet.Unknown24 = std::string("");
 	((ClientClass *)Client)->Send_Packet(&packet);
-	chat->Unknown225 = true;
+	chat->RequestPending = true;
 }
 
 // 0x5EA550
@@ -257,7 +257,7 @@ void UIRadioMainClass::Unknown_5EA550()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(0x15, id);
 	packet.Unknown34 = std::string("none");
 	packet.Unknown24 = chat->Unknown_5682C0();
@@ -265,7 +265,7 @@ void UIRadioMainClass::Unknown_5EA550()
 }
 
 // 0x5EA7F0
-void UIRadioMainClass::Unknown_5EA7F0()
+void UIRadioMainClass::Leave_Channel()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -274,7 +274,7 @@ void UIRadioMainClass::Unknown_5EA7F0()
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+		int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);

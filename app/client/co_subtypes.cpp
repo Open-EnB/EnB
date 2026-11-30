@@ -9,9 +9,9 @@ Unknown70E5A0Class::Unknown70E5A0Class(ClientClass *client, unsigned id) :
 	ClientObjectClass(client, 28, id),
 	TargetID(-1),
 	ParentID(-1),
-	Unknown190(true),
+	LastAimRotation(true),
 	Bone(-1),
-	Unknown1C4(1.0f, 0.0f, 0.0f),
+	TargetPosition(1.0f, 0.0f, 0.0f),
 	Unknown1D0(1.0f)
 {
 }
@@ -28,7 +28,7 @@ Unknown70E5A0Class::~Unknown70E5A0Class()
 }
 
 // 0x70E750
-void Unknown70E5A0Class::Unknown_70E750(int id)
+void Unknown70E5A0Class::Set_Target(int id)
 {
 	Unknown1D0 = 0.0f;
 	TargetID = id;
@@ -39,7 +39,7 @@ void Unknown70E5A0Class::Unknown_14(UnknownB02C90Class *parent, int slot, int ch
 {
 	ClientObjectClass *owner = (ClientObjectClass *)parent->Unknown04;
 	ParentID = owner->GameID;
-	Bone = owner->Unknown_725A90(slot);
+	Bone = owner->Get_Bone(slot);
 	owner->RenderObject->Capture_Bone(Bone);
 }
 
@@ -73,7 +73,7 @@ void Unknown70E5A0Class::Unknown_20()
 	Matrix3D bone(true);
 	bone = model->Get_Bone_Transform(Bone);
 	Matrix3D inverse(true);
-	Unknown190.Get_Orthogonal_Inverse(inverse);
+	LastAimRotation.Get_Orthogonal_Inverse(inverse);
 	Matrix3D base(true);
 	Matrix3D::Multiply(bone, inverse, &base);
 	bone = base;
@@ -89,9 +89,9 @@ void Unknown70E5A0Class::Unknown_20()
 	float z_rotation = (float)fabs(aim.Get_Z_Rotation());
 	if (x_rotation < WWMATH_PI / 2 && y_rotation < WWMATH_PI / 2 && z_rotation < WWMATH_PI / 2) {
 		model->Control_Bone(Bone, aim, false);
-		Unknown190 = aim;
+		LastAimRotation = aim;
 		if (Unknown1D0 == 1.0) {
-			Unknown1C4 = target_pos;
+			TargetPosition = target_pos;
 		}
 	}
 }

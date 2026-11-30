@@ -17,14 +17,14 @@ class PxObject;
 
 typedef void (*PxCallbackFunction)(DynamicObjectClass *a, DynamicObjectClass *b, int event);  // NAME 2: the callbacks' Process passes the two boxes' objects and a PxCallbackEvent
 
-class PxCallback  // NAME 2: PxWrapper's 'Update(Callbacks)' calls them
+class PxCallback  // NAME 3 agree qwen+sonnet: PxWrapper's 'Update(Callbacks)' calls them
 {
 public:
 	virtual ~PxCallback() {}								// +0x00 (0x44E150; deleting 0x44E170)
-	virtual PxCallback *Clone(PxObject *object) const = 0;		// +0x04 (PxWrapper's copy)  // NAME 2: what the copy uses it for
-	virtual void Attach(PxList *list) = 0;					// +0x08 (PxWrapper::Add_To_List)  // NAME 2: inserts its box in the list
-	virtual void Detach(PxList *list) = 0;					// +0x0C (PxWrapper::Remove)  // NAME 2: removes it
-	virtual void Update() = 0;								// +0x10 ('PxWrapper::Update(Callbacks)')  // NAME 3: the profile string
+	virtual PxCallback *Clone(PxObject *object) const = 0;		// +0x04 (PxWrapper's copy)  // NAME 3 agree qwen+sonnet: what the copy uses it for
+	virtual void Add_To_List(PxList *list) = 0;					// +0x08 (PxWrapper::Add_To_List)  // NAME 3 agree qwen+sonnet; was Attach: inserts its box in the list
+	virtual void Remove_From_List(PxList *list) = 0;					// +0x0C (PxWrapper::Remove)  // NAME 3 agree qwen+sonnet; was Detach: removes it
+	virtual void Update() = 0;								// +0x10 ('PxWrapper::Update(Callbacks)')  // NAME 2 builder: the profile string
 	virtual void Add_Filter(int mask, int test) = 0;		// +0x14 (ORs the bits into its box's Mask / Test)  // NAME 2 [mask, test]: what it does
 };
 

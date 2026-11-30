@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef LINE2D_H  // NAME 3 [line2d.h]: the client's __FILE__
+#ifndef LINE2D_H  // NAME 2 builder [line2d.h]: the client's __FILE__
 #define LINE2D_H
 
 #include "unknown_6e1ab0.h"
@@ -25,7 +25,7 @@ public:
 	Line2DClass(const Vector4 &color, const Vector2 &from, const Vector2 &to, float width);	// 0x6DF890  // NAME 1 [color, from, to, width]: what it does with them
 	// ~Line2DClass(): implicit																// 0x6DFA30
 
-	void Set(const Vector2 &from, const Vector2 &to, float width);							// 0x6DFA50  // NAME 1: what it does
+	void Set(const Vector2 &from, const Vector2 &to, float width);							// 0x6DFA50  // NAME 3 agree qwen+sonnet: what it does
 
 
 

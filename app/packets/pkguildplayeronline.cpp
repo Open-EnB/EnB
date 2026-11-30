@@ -615,7 +615,7 @@ GuildDeletePlayerPacket::GuildDeletePlayerPacket(__int64 player_id, int slot, co
 	Slot(slot),
 	AccountID(account_id)
 {
-	Bounded_Strcpy(AccountName, sizeof(AccountName), account_name);
+	Safe_Strncpy(AccountName, sizeof(AccountName), account_name);
 }
 
 GuildDeletePlayerPacket::GuildDeletePlayerPacket(PacketClass *raw)
@@ -655,7 +655,7 @@ GuildPlayerInfoDeletedPacket::GuildPlayerInfoDeletedPacket(__int64 player_id, in
 	Unknown68(0),
 	Unknown6C(0)
 {
-	Bounded_Strcpy(AccountName, sizeof(AccountName), account_name);
+	Safe_Strncpy(AccountName, sizeof(AccountName), account_name);
 }
 
 GuildPlayerInfoDeletedPacket::GuildPlayerInfoDeletedPacket(PacketClass *raw) :
@@ -724,7 +724,7 @@ PacketClass *GuildDeductFeePacket::Encode()
 
 int GuildDeductFeePacket::Get_Data_Size()
 {
-	return(PacketClass::Get_Size(Description) + sizeof(PlayerID) + MoneyPacketDataClass(&NumCredits).Get_Size());
+	return(PacketClass::Get_Size(Description) + sizeof(PlayerID) + MoneyPacketDataClass(&NumCredits).Get_Encoded_Size());
 }
 
 int GuildDeductFeePacket::Print(char *buffer, int len)
@@ -738,7 +738,7 @@ int GuildDeductFeePacket::Print(char *buffer, int len)
 **	Reconstruction notes (pkguildplayeronline.cpp)
 **
 **	* Client 0x88EC70-0x894390 (0x88EC40 is the previous object's guarded static, 0xC416FC; this one's
-**	  is 0x894390): the guild packets 193-220 not in pkguildranknamesrequestclient.cpp. Written by hand
+**	  is 0x894390): the guild packets 193-220 not in pkguildranknamesrequestclient.cpp. MessageCount by hand
 **	  (builder P4, 2026-10-27); each class's value constructor comes first, then the raw one.
 **	* The file name is provisional (no assert names it).
 **	* Opcode 220 written by hand (builder P5, 2026-10-27): NumCredits goes through the packet-data wrapper

@@ -15,10 +15,10 @@ public:
 	UnknownBufferClass(int size);
 	UnknownBufferClass(void *buffer, int size, bool copy);
 
-	char *Buffer;	// +0x00  // NAME 1: what it holds
-	bool Owned;		// +0x04  // NAME 1: what it says
-	int Size;		// +0x08  // NAME 1: what it holds
-	char *Cursor;	// +0x0C  // NAME 1: what it holds
+	char *Buffer;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	bool Owned;		// +0x04  // NAME 3 agree qwen+sonnet: what it says
+	int Size;		// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	char *Cursor;	// +0x0C  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // 0x845200
@@ -381,7 +381,7 @@ ManufacturingModeBitFlag Mode_To_Bit_Flag(UnknownB013ECEnum mode)
 		case MODE_MANUFACTURE:	return((ManufacturingModeBitFlag)1);
 		case MODE_ANALYZE:		return((ManufacturingModeBitFlag)2);
 		case MODE_DISMANTLE:	return((ManufacturingModeBitFlag)4);
-		case MODE_REFINE:		return((ManufacturingModeBitFlag)8);
+		case MODE_REFINING:		return((ManufacturingModeBitFlag)8);
 		default:
 
 
@@ -398,7 +398,7 @@ UnknownB013ECEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)
 		case 1:	return((UnknownB013ECEnum)MODE_MANUFACTURE);
 		case 2:	return((UnknownB013ECEnum)MODE_ANALYZE);
 		case 4:	return((UnknownB013ECEnum)MODE_DISMANTLE);
-		case 8:	return((UnknownB013ECEnum)MODE_REFINE);
+		case 8:	return((UnknownB013ECEnum)MODE_REFINING);
 		default:
 			G_ASSERT(0);
 	}
@@ -448,7 +448,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 	if (text.length() == 0) {
 		result = Value_To_String(buf, size, (UnknownB013ECEnum)MODE_NONE);
 	} else {
-		Bounded_Strcpy(buf, size, text.c_str());
+		Safe_Strncpy(buf, size, text.c_str());
 		result = buf;
 	}
 	return(result);

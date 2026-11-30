@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_pland.h, the planet-landing camera (the client's
 // camctrl_pland.cpp per its __FILE__ 0xB9E3B8; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_PLAND_H  // NAME 3 [camctrl_pland.h]: header name from camctrl_pland.cpp (D24)
+#ifndef CAMCTRL_PLAND_H  // NAME 2 d24 [camctrl_pland.h]: header name from camctrl_pland.cpp (D24)
 #define CAMCTRL_PLAND_H
 
 #include "camctrl.h"
@@ -19,7 +19,7 @@ public:
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x794770
 	void Unknown_794A90();								// 0x794A90 (landingpattern.ini: places the module, moves the ship along a spline; not rebuilt)
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	unsigned Unknown14;									// +0x14 (the effect's id: the client's +0x113C counted down)
 };

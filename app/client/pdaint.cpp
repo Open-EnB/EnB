@@ -18,19 +18,19 @@
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\shared\g_assert.h"
-#include "ui_experience.h"	// UIExperienceClass (+0xB4)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+#include "ui_experience.h"	// ExperienceBarsClass (+0xB4)
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 #include "..\shared\auth_product.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24();
-	virtual int Unknown_28();							// +0x28 (what the experience display shows)
-};
+
+
+
+
+
+
+
+
+
+
 
 
 #include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
@@ -45,7 +45,7 @@ public:
 
 
 // 0xB90A38: the mesh's buttons, gadgets 1..4 (tooltips from section 'UI_CPIT')
-static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"MAP_BUT",
 	"CHARACTER_BUT",
 	"SHIP_BUT",
@@ -54,7 +54,7 @@ static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 1: neut
 
 // 0x693140
 PDAInterface::PDAInterface(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	Experience(NULL),
 	UnknownBC(true)
 {
@@ -67,9 +67,9 @@ PDAInterface::PDAInterface(SpaceClientClass *client) :
 void PDAInterface::Unknown_54()
 {
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI14A"));
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 
-	SpaceClientClass *client = Get_Client()->As_Space_Client();
+	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	Equipment = Create_NEW(new UIPdaEquipClass(client));
 	Equipment->Unknown_54();
 	Cargo = Create_NEW(new UIPdaCargoClass(client, this));
@@ -78,7 +78,7 @@ void PDAInterface::Unknown_54()
 	Vault->Unknown_54();
 	Character = Create_NEW(new CharacterInfoInterface(client));
 	Character->Unknown_54();
-	Ping = Create_NEW(new PingInterface((LineDisplayClientClass *)Get_Client()->As_Space_Client()));
+	Ping = Create_NEW(new PingInterface((ClientClass *)Get_Client()->As_Space_Client()));
 	Ping->Unknown_54();
 	Starmap = Create_NEW(new StarmapInterface(client));
 	Starmap->Unknown_54();
@@ -93,7 +93,7 @@ void PDAInterface::Unknown_54()
 	}
 
 	Unknown64.Unknown_6870E0(new UIBackGadget(InterfaceMesh), 0xE, View, 1, 0);
-	Experience = new UIExperienceClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceBarsClass(InterfaceMesh.Peek(), this);
 	Initialize();
 }
 
@@ -107,7 +107,7 @@ PDAInterface::~PDAInterface()
 		Unknown58.Unknown_686DD0(InterfaceMesh.Peek());
 	}
 	if (Experience) {
-		Experience->Unknown_58CF60();
+		Experience->Remove_Bars();
 		delete Experience;
 		Experience = NULL;
 	}
@@ -144,23 +144,23 @@ void PDAInterface::Unknown_60()
 {
 	if (Active) {
 		FAIL_IF(!Get_Client()) return;
-		SpaceClientClass *client = Get_Client()->As_Space_Client();
+		SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 		if (Experience) {
-			if ((int)Experience->Get_Object() != Get_Client()->Unknown_28()) {
-				Experience->Unknown_08((ClientObjectClass *)Get_Client()->Unknown_28());
+			if (Experience->Get_Object() != Get_Client()->Get_Avatar()) {
+				Experience->Unknown_08(Get_Client()->Get_Avatar());
 			}
 			Experience->Unknown_10();
 		}
-		if (UnknownB0 && !client->Bridge->Is_Busy()) {
-			UnknownB0->Activate();
-			if (UnknownB0.Peek() == Cargo.Peek()) {
-				UnknownB0 = NULL;
+		if (PendingWindow && !client->Bridge->Is_Busy()) {
+			PendingWindow->Activate();
+			if (PendingWindow.Peek() == Cargo.Peek()) {
+				PendingWindow = NULL;
 				if (OpenedCargoInterface.Peek() == Equipment.Peek()) {
-					Unknown_695780(1);
+					Open_Window(1);
 					return;
 				}
 				if (OpenedCargoInterface.Peek() == Vault.Peek()) {
-					Unknown_695780(3);
+					Open_Window(3);
 					return;
 				}
 
@@ -190,7 +190,7 @@ void PDAInterface::Unknown_60()
 				OpenedCargoInterface = NULL;
 				return;
 			}
-			UnknownB0 = NULL;
+			PendingWindow = NULL;
 		}
 	}
 }
@@ -198,7 +198,7 @@ void PDAInterface::Unknown_60()
 static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // NAME 1: neutral (D10)
 // the window's own close, called with the raw pointer of a temporary: the client keeps it in esi and the temporary
 // alive until the call returns (EH state set around Unknown_5C), each expansion in its own stack slots
-inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Unknown_5C(); window->Closed = 1; }	// NAME 1: neutral (D10)
+inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Deactivate(); window->Closed = 1; }	// NAME 1: neutral (D10)
 // a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
 #define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { PDA_Close_Window(chat->Unknown_694AA0().Peek()); } }	// NAME 1: neutral (D10)
@@ -212,7 +212,7 @@ bool PDAInterface::Process_Input(int key)
 		return(true);
 	}
 	SpaceClientClass *sc = Get_Client()->As_Space_Client(); ChatPanelInterface *chat = sc->ChatPanel.Peek();	// through a local: the Peek straight off the call left an add eax, 0x127C the client lacks
-	SpaceClientClass *client = Get_Client()->As_Space_Client();
+	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	const char *sound;
 	switch (key) {
 	case 1:
@@ -220,7 +220,7 @@ bool PDAInterface::Process_Input(int key)
 			Unknown_695A00(4, true);
 			break;
 		}
-		Unknown_695780(4);
+		Open_Window(4);
 		PDA_Close_Chat_Window(chat);
 play40:
 		sound = "SR_scifielectronic40.wav";
@@ -230,7 +230,7 @@ play40:
 			Unknown_695A00(2, true);
 			break;
 		}
-		Unknown_695780(2);
+		Open_Window(2);
 		PDA_Close_Chat_Window(chat);
 		goto play40;
 	case 10:
@@ -249,7 +249,7 @@ play40:
 			}
 		} else {
 			Character->Unknown_5742B0(0);
-			Unknown_695780(2);
+			Open_Window(2);
 			PDA_Close_Chat_Window(chat);
 		}
 		break;
@@ -259,7 +259,7 @@ play40:
 			else Character->Unknown_5742B0(1);
 		} else {
 			Character->Unknown_5742B0(1);
-			Unknown_695780(2);
+			Open_Window(2);
 			PDA_Close_Chat_Window(chat);
 		}
 
@@ -272,7 +272,7 @@ play40:
 			}
 			Starmap->Unknown_7C8C20(0);
 		} else {
-			Starmap->Unknown_7C8C20(0); Unknown_695780(4);
+			Starmap->Unknown_7C8C20(0); Open_Window(4);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -284,7 +284,7 @@ play40:
 			}
 			Starmap->Unknown_7C8C20(1);
 		} else {
-			Starmap->Unknown_7C8C20(1); Unknown_695780(4);
+			Starmap->Unknown_7C8C20(1); Open_Window(4);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -294,15 +294,15 @@ play40:
 				Unknown_695A00(1, true);
 				break;
 			}
-		if (Unknown_695780(0)) {
+		if (Open_Window(0)) {
 			OpenedCargoInterface = Equipment;
 		} else {
-			Unknown_695780(1);
+			Open_Window(1);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
 	case 9:
-		if (!client->Unknown_744B60()) {
+		if (!client->Is_In_Space()) {
 			return(true);
 		}
 			if (PDA_Window_Active(this, 3)) {
@@ -310,10 +310,10 @@ play40:
 				Unknown_695A00(3, true);
 				break;
 			}
-		if (Unknown_695780(0)) {
+		if (Open_Window(0)) {
 			OpenedCargoInterface = Vault;
 		} else {
-			Unknown_695780(3);
+			Open_Window(3);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -325,7 +325,7 @@ play40:
 			Unknown_695A00(3, true);
 			break;
 		}
-		Unknown_695780(0);
+		Open_Window(0);
 		PDA_Close_Chat_Window(chat);
 		goto play40;
 	case 4:
@@ -341,7 +341,7 @@ play40:
 		break;
 	case 6:
 		if (Ping->Is_Active()) {
-			Ping->Unknown_5C();
+			Ping->Deactivate();
 		} else {
 			Ping->Activate();
 		}
@@ -367,10 +367,10 @@ void PDAInterface::Activate()
 }
 
 // 0x694AF0
-void PDAInterface::Unknown_5C()
+void PDAInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -453,32 +453,32 @@ void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x694BE0
-void PDAInterface::Unknown_70(ControlKeysManager *manager)
+void PDAInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Equipment"), (void *)7, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Cargo"), (void *)8, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Vault"), (void *)9, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Character"), (void *)10, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Missions"), (void *)11, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Nav Map"), (void *)12, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Galaxy Map"), (void *)13, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Equipment"), (void *)7, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Cargo"), (void *)8, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Vault"), (void *)9, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Character"), (void *)10, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Missions"), (void *)11, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Nav Map"), (void *)12, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Galaxy Map"), (void *)13, 0);
 }
 
 // 0x695110
-void PDAInterface::Set_Control_Keys(ControlKeysManager *manager)
+void PDAInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys(&Unknown4C, std::string("Toggle Ping"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Equipment"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Cargo"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Vault"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Character"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Missions"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Nav Map"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Galaxy Map"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Toggle Ping"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Equipment"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Cargo"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Vault"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Character"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Missions"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Nav Map"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Galaxy Map"), 0);
 }
 
 // 0x695630
@@ -528,16 +528,16 @@ RefCountPtr<InterfaceClass> PDAInterface::Unknown_6956C0(int index)
 
 
 // 0x695780
-bool PDAInterface::Unknown_695780(int index)
+bool PDAInterface::Open_Window(int index)
 {
 	FAIL_IF(!Get_Client()) return(false);
 	SpaceClientClass *sc = Get_Client()->As_Space_Client();
 	FAIL_IF(!sc) return(false);
 	if (sc->Bridge == NULL || !sc->Bridge->Is_Busy()) {
-		UnknownB0 = Unknown_6956C0(index);
-		if (UnknownB0) {
-			if (UnknownB0->Is_Active()) {
-				UnknownB0 = NULL;
+		PendingWindow = Unknown_6956C0(index);
+		if (PendingWindow) {
+			if (PendingWindow->Is_Active()) {
+				PendingWindow = NULL;
 			} else {
 				for (int i = 0; i < 5; i++) {
 					if (i != index && (index != 1 || i != 0) && (index != 3 || i != 0)) {
@@ -607,7 +607,7 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 	if (!window || !window->Is_Active()) {
 		return(false);
 	}
-	window->Unknown_5C();
+	window->Deactivate();
 	switch (index) {
 	case 0:
 		OpenedCargoInterface = NULL;
@@ -665,7 +665,7 @@ bool PDAInterface::Unknown_695CE0()
 	if (Starmap && Starmap->Is_Active()) {
 		return(true);
 	}
-	return(UnknownB0.Peek() ? true : false);
+	return(PendingWindow.Peek() ? true : false);
 }
 
 // 0x695D70
@@ -675,7 +675,7 @@ bool PDAInterface::Unknown_695D70(int index)
 		Unknown_695A00(index, true);
 		return(false);
 	}
-	Unknown_695780(index);
+	Open_Window(index);
 	return(true);
 }
 
@@ -684,7 +684,7 @@ void PDAInterface::Unknown_695DC0(bool on)
 {
 	Cargo->Unknown_5D0A20(on);
 	if (on) {
-		Unknown_695780(0);
+		Open_Window(0);
 	} else {
 		Unknown_695A00(0, true);
 	}
@@ -751,7 +751,7 @@ void PDAInterface::Unknown_695FE0(bool on)
 		UnknownBC = on;
 		if (!on) {
 			Unknown_695F40();
-			Unknown_5C();
+			Deactivate();
 			return;
 		}
 		Activate();

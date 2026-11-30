@@ -15,7 +15,7 @@
 
 
 
-int DeltaString::UnknownGlobal = DeltaUnknownCounter++;
+int DeltaString::UnknownGlobal = DeltaTypeCounter++;
 DeltaString::DeltaString(const char *name, const char *string) :
 	DeltaClass(name),
 	String(0)
@@ -154,7 +154,7 @@ public:
 	virtual void Set(const char *value);
 	virtual StringValueClass *Clone() const;
 
-	DeltaString *Owner;		// +0x04  // NAME 2: describes what it does
+	DeltaString *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 void DeltaString::Unknown_00(KVEncoderClass *visitor)

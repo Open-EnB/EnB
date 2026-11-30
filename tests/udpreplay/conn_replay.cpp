@@ -36,9 +36,9 @@ int Conn_Short = 0;		// messages under 4 bytes (the replay's 1-byte fillers): th
 
 // ------------------------------------------------------------------------- the rate (0x820830), functional
 
-Unknown_RateClass::Unknown_RateClass(int type) : Type(type), Bytes(0), Rate(0), Start(0), Period(5) {}
-Unknown_RateClass::~Unknown_RateClass() {}
-int Unknown_RateClass::Add(int bytes)
+RateClass::RateClass(int type) : Type(type), Bytes(0), Rate(0), Start(0), Period(5) {}
+RateClass::~RateClass() {}
+int RateClass::Add(int bytes)
 {
 	if (bytes < 1) {
 		return 1;
@@ -46,7 +46,7 @@ int Unknown_RateClass::Add(int bytes)
 	Bytes += bytes;
 	return 0;
 }
-int Unknown_RateClass::Get()
+int RateClass::Get()
 {
 	int now = (int)time(0);
 	if (Start != 0 && now > Start) {
@@ -59,10 +59,12 @@ int Unknown_RateClass::Get()
 
 // ------------------------------------------------------------------------- kernel.cpp's externals
 
-unsigned int Unknown_Get_Ticks() { return 0; }
+unsigned int Get_Milliseconds() { return 0; }
 int Unknown_9179D0() { return 0; }
 bool Unknown_42EA80(KernelEventClass *) { return false; }
 void Unknown_42E8A0(KernelEventClass *) {}
+// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
+// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
 class ENBAssetManager
 {
 public:
@@ -72,15 +74,7 @@ public:
 static ENBAssetManager BDADC0;
 extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
 static struct Replay_Asset_Manager { Replay_Asset_Manager() { AssetManager = &BDADC0; } } Replay_Asset_Manager_Set;
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() {}
-};
+#include "unknown_bfaee0.h"	// UnknownBFAEE0Class: kerneltest's stand-in for 0xBFAEE0 (the build stage copies it)
 static UnknownBFAEE0Class BFAEE0;
 UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;
 

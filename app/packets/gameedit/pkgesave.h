@@ -12,16 +12,16 @@
 #pragma once
 #endif
 
-#ifndef PKGESAVE_H  // NAME 3 [pkgesave.h]: the header of the client's gameedit\pkgesave.cpp
+#ifndef PKGESAVE_H  // NAME 2 d24 [pkgesave.h]: the header of the client's gameedit\pkgesave.cpp
 #define PKGESAVE_H
 
 #include "..\pk.h"
 
 // opcode 30027 (0x754B, ?): vtable 0xB092A8, constructor 0x861E20, 0xC bytes
-class GameEditorSaveSectorPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention
+class GameEditorSaveSectorPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention
 {
 public:
-	GameEditorSaveSectorPacketClass();	// 0x861DB0
+	GameEditorSaveSectorPacketClass();	// 0x861DB0	// NAME 3 agree qwen+sonnet
 	GameEditorSaveSectorPacketClass(PacketClass *raw);	// 0x861E20
 	virtual PacketClass *Encode();	// +0x04 0x861E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868340 (clientstub.cpp)
@@ -31,10 +31,10 @@ public:
 
 // opcode 30028 (0x754C, ?), sent by the server only (not in the packet switch: Process_Packet returns
 // true here): vtable 0xB092D8, 0x18 bytes
-class GameEditorSectorSavedPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention
+class GameEditorSectorSavedPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention
 {
 public:
-	GameEditorSectorSavedPacketClass(bool success, const char *message);	// 0x861F80
+	GameEditorSectorSavedPacketClass(bool success, const char *message);	// 0x861F80	// NAME 3 agree qwen+sonnet
 	GameEditorSectorSavedPacketClass(PacketClass *raw);	// 0x862070
 	virtual ~GameEditorSectorSavedPacketClass();	// +0x00 0x862180 / 0x862040
 	virtual PacketClass *Encode();	// +0x04 0x8621B0  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -42,7 +42,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8622A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8622C0
 
-	bool Success;	// +0x0C  // NAME 3: the client's Print text 'Success='
+	bool Success;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Success='
 	int Length;	// +0x10 (Message's bytes with its 0)  // NAME 2: what it holds
 	char *Message;	// +0x14  // NAME 5: the client's assert 'Message' and Print text 'Message='
 };

@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_CLASS_H  // NAME 3 [dynamic_window_class.h]: header name assumed from the client's dynamic_window_class.cpp
+#ifndef DYNAMIC_WINDOW_CLASS_H  // NAME 2 d24 [dynamic_window_class.h]: header name assumed from the client's dynamic_window_class.cpp
 #define DYNAMIC_WINDOW_CLASS_H
 
 #include "dynamic_window_background.h"
@@ -23,10 +23,10 @@
 #include "dynamic_window_vertical.h"
 #include <vector>
 
-class DynamicWindowClass : public DynamicWindowBackgroundClass  // NAME 1 [DynamicWindowClass]: from the file name dynamic_window_class.cpp
+class DynamicWindowClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from the file name dynamic_window_class.cpp
 {
 public:
-	DynamicWindowClass(const char *name, int unknown);												// 0x517240 (not read; the callers pass 3 (DIALOG_BOX_WINDOW 0x587747), 20 (TOOLTIPS 0x6AB394))  // NAME 1 [name, unknown]: the dynawin.ini section; neutral
+	DynamicWindowClass(const char *name, int unknown);												// 0x517240 (not read; the callers pass 3 (DIALOG_BOX_WINDOW 0x587747), 20 (TOOLTIPS 0x6AB394))  // NAME 3 agree qwen+sonnet [name 1 neutral, unknown 1 neutral]: the dynawin.ini section; neutral
 	virtual ~DynamicWindowClass();																// +0x04 0x517490 (deleting 0x517460)
 
 	void Remove_All(bool recursive);															// 0x517580  // NAME 1 [Remove_All, recursive]
@@ -49,7 +49,7 @@ public:
 protected:
 	RefCountPtr<VerticalDynamicWindow> Rows;												// +0x64  // NAME 1 [Rows]
 	std::vector< RefCountPtr<HorizontalDynamicWindow> > RowElements;						// +0x68 (FAIL_IF '... >= RowElements.size()')
-	Vector2 Position;																			// +0x78  // NAME 1 [Position]: Set_Position's
+	Vector2 Position;																			// +0x78  // NAME 3 agree qwen+sonnet: Set_Position's
 };
 
 #endif

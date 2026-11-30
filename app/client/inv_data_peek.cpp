@@ -9,16 +9,16 @@ static const char *ItemFieldNames[14] = {	// 0xB8FEB4  // NAME 2: describes what
 	"Quality", "InstanceInfo", "InstanceActivatedEffectInfo", "InstanceEquipEffectInfo", "BuilderName", "Effects"
 };
 
-class Unknown831340Class; Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10); NAME 3 [item_template_id]: ui_manu.cpp's
+#include "..\common\item_template.h"	// Find_Item_Template (0x8318B0): client.h's item template
 
 // 0x689A80
 InvDataPeekClass::InvDataPeekClass(ClientClass *client, const char *name, bool mounts) :
-	Owner(client),
+	Client(client),
 	Name(name),
 	List(0),
 	HasMounts(mounts),
 	Mounts(0),
-	Count(0),
+	SlotCount(0),
 	Status(2)
 {
 	Update_Fields();
@@ -27,9 +27,9 @@ InvDataPeekClass::InvDataPeekClass(ClientClass *client, const char *name, bool m
 // 0x689AD0
 InvDataPeekClass::~InvDataPeekClass()
 {
-	Owner = 0;
+	Client = 0;
 	List = 0;
-	Count = 0;
+	SlotCount = 0;
 	Update_Fields();
 }
 
@@ -85,20 +85,20 @@ InvDataPeekClass::~InvDataPeekClass()
 void InvDataPeekClass::Attach(DeltaContainer *root)
 {
 	List = 0;
-	Count = 0;
+	SlotCount = 0;
 	Mounts = 0;
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
 		LookupClass *lookup = root->Get_Lookup();
 		DeltaClass *d = lookup->Find(name);
 		if (d) {
-			List = d->As_Compound();
+			List = d->As_Container();
 			if (List) {
-				Count = List->Children.size();
+				SlotCount = List->Children.size();
 			}
 		}
 		if (HasMounts) {
-			AuxDataName mounts_name("Inventory.Mounts");  // NAME 1: neutral (D10)
+			AuxDataName mounts_name("Inventory.Mounts");  // NAME 3 agree qwen+sonnet: neutral (D10)
 			Mounts = Unknown_Find_Set_Field<DeltaArrayClass<InvSlotStruct> >(root,
 				mounts_name);
 			G_ASSERT(Mounts);
@@ -119,7 +119,7 @@ bool InvDataPeekClass::Changed()
 // 0x689C60
 bool InvDataPeekClass::Slot_Changed(int slot)
 {
-	DeltaContainer *d = Get_Slot(slot);
+	DeltaContainer *d = Get_Slot_Container(slot);
 	if (!d) {
 		return(false);
 	}
@@ -127,22 +127,22 @@ bool InvDataPeekClass::Slot_Changed(int slot)
 }
 
 // 0x689CA0
-int InvDataPeekClass::Get_Item_Template_ID(int slot) { return(Peek_Value(slot, 0, -2)); }
+int InvDataPeekClass::Get_Item_Template_ID(int slot) { return(Get_Field_Value(slot, 0, -2)); }
 
 // 0x689D20
-int InvDataPeekClass::Get_Stack_Count(int slot) { return(Peek_Value(slot, 1, 0)); }
+int InvDataPeekClass::Get_Stack_Count(int slot) { return(Get_Field_Value(slot, 1, 0)); }
 
 // 0x689DA0 (Peek_Object out of line at 0x689E20)
 MoneyClass InvDataPeekClass::Get_Price(int slot) { return(Peek_Object(slot, 2, MoneyClass())); }
 
 // 0x689F10
-float InvDataPeekClass::Get_Ave_Cost(int slot) { return(Peek_Value(slot, 3, 0.0f)); }
+float InvDataPeekClass::Get_Average_Cost(int slot) { return(Get_Field_Value(slot, 3, 0.0f)); }
 
 // 0x689F90
-float InvDataPeekClass::Get_Structure(int slot) { return(Peek_Value(slot, 4, 0.0f)); }
+float InvDataPeekClass::Get_Structure(int slot) { return(Get_Field_Value(slot, 4, 0.0f)); }
 
 // 0x68A010
-float InvDataPeekClass::Get_Quality(int slot) { return(Peek_Value(slot, 8, 0.0f)); }
+float InvDataPeekClass::Get_Quality(int slot) { return(Get_Field_Value(slot, 8, 0.0f)); }
 
 
 
@@ -162,7 +162,7 @@ std::string InvDataPeekClass::Get_Instance_Info(int slot)
 }
 // D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A270
-std::string InvDataPeekClass::Get_Instance_Activated_Effect_Info(int slot)
+std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 10));
 	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }
@@ -170,7 +170,7 @@ std::string InvDataPeekClass::Get_Instance_Activated_Effect_Info(int slot)
 }
 // D272: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
 // 0x68A450
-std::string InvDataPeekClass::Get_Instance_Equip_Effect_Info(int slot)
+std::string InvDataPeekClass::Get_Equip_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 11));
 	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }
@@ -251,10 +251,10 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 }
 
 // 0x68A7C0
-float InvDataPeekClass::Get_Target_Range(int slot) { return(Peek_Value(slot, 6, 0.0f)); }
+float InvDataPeekClass::Get_Target_Range(int slot) { return(Get_Field_Value(slot, 6, 0.0f)); }
 
 // 0x68A840
-ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Peek_Value(slot, 7, (ItemStateEnum)0)); }
+ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, (ItemStateEnum)0)); }
 
 
 
@@ -279,23 +279,23 @@ std::string InvDataPeekClass::Get_Builder_Name(int slot)
 
 
 // 0x68AAA0
-InvDataPeekItemStruct *InvDataPeekClass::Get_Item(int slot, bool flag)
+ItemTemplateClass *InvDataPeekClass::Get_Item(int slot, bool flag)	// NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
 {
-	int id = Peek_Value(slot, 0, -2);
+	int id = Get_Field_Value(slot, 0, -2);
 	if (Status == 2) return(0);
 	if (id == -2) return(0);
 	if (id == -1 && !flag) return(0);
-	InvDataPeekItemStruct *item = (InvDataPeekItemStruct *)Unknown_8318B0(id, Owner);
+	ItemTemplateClass *item = Find_Item_Template(id, Client);	// NAME 2 builder
 	if (item) return(item);
 	G_ASSERT(false);
-	return((InvDataPeekItemStruct *)Unknown_8318B0(-1, Owner));
+	return(Find_Item_Template(-1, Client));
 }
 
 // 0x68AB80
 InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 {
 	Status = 2;
-	if ((unsigned int)slot < Count) {
+	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			InvSlotStruct *m = &Mounts->Get_Value(slot);
 			Status = 1 >= Mounts->Children[slot]->Unknown70;
@@ -307,11 +307,11 @@ InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 }
 
 // 0x68AC50
-int InvDataPeekClass::Get_Mount_I00(int slot)
+int InvDataPeekClass::Get_Mount_Type(int slot)
 {
 	InvSlotStruct *m = Get_Mount(slot);
 	if (m) return(m->I00);
-	if (Peek_Value(slot, 0, -2) == -2) return(0);
+	if (Get_Field_Value(slot, 0, -2) == -2) return(0);
 	return(-1);
 }
 
@@ -338,14 +338,14 @@ int InvDataPeekClass::Get_Mount_I04(int slot)
 
 
 // 0x68AF20
-DeltaContainer *InvDataPeekClass::Get_Slot(int slot)
+DeltaContainer *InvDataPeekClass::Get_Slot_Container(int slot)
 {
 	Status = 2;
 	if (!List) return(0);
-	if ((unsigned int)slot >= Count) return(0);
+	if ((unsigned int)slot >= SlotCount) return(0);
 	DeltaClass *ditem = List->Children[slot];
 	FAIL_IF(!ditem) return(0);
-	DeltaContainer *dcont = ditem->As_Compound();
+	DeltaContainer *dcont = ditem->As_Container();
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
@@ -360,11 +360,11 @@ DeltaContainer *InvDataPeekClass::Get_Slot(int slot)
 DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
 {
 	Status = 2;
-	int index = Fields[field];
+	int index = FieldIndex[field];
 	if (index == -1) {
 		return(0);
 	}
-	DeltaContainer *dcont = Get_Slot(slot);
+	DeltaContainer *dcont = Get_Slot_Container(slot);
 	if (!dcont) {
 		return(0);
 	}
@@ -391,11 +391,11 @@ DeltaClass *InvDataPeekClass::Get_Field(int slot, int field)
 // 0x68B0C0
 void InvDataPeekClass::Update_Fields()
 {
-	for (int f = 0; f < 14; f++) Fields[f] = -1;
+	for (int f = 0; f < 14; f++) FieldIndex[f] = -1;
 	if (List) {
 		DeltaClass *ditem = List->Children[0];
 		FAIL_IF(!ditem) return;
-		DeltaContainer *dcont = ditem->As_Compound();
+		DeltaContainer *dcont = ditem->As_Container();
 
 		FAIL_IF(!dcont) return;
 		int count = dcont->Children.size();
@@ -411,7 +411,7 @@ void InvDataPeekClass::Update_Fields()
 			FAIL_IF(!field_name) continue;
 			for (int j = 0; j < 14; j++) {
 				if (strcmp(field_name, ItemFieldNames[j]) == 0) {
-					Fields[j] = i;
+					FieldIndex[j] = i;
 					break;
 				}
 			}

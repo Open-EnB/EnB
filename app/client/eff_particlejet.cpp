@@ -11,16 +11,16 @@
 
 ParticleJetEffectClass::ParticleJetEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *emitter, float min_lifetime) :
 	BinaryEffectClass(client, id, start_time, duration, cycle_time),
-	Lifetime(0.0f), MinLifetime(min_lifetime), ForwardVelocity(1.0f)
+	MaxLifetime(0.0f), MinLifetime(min_lifetime), ForwardVelocity(1.0f)
 {
 	Emitter = (ParticleEmitterClass *)emitter;
 
 	FAIL_IF(!Emitter) return;
 	Emitter->Add_Ref();
 	Emitter->Set_Transform(Matrix3D(true));
-	Lifetime = Emitter->Get_Lifetime();
+	MaxLifetime = Emitter->Get_Lifetime();
 	if (MinLifetime < 0.0f) {
-		MinLifetime = Lifetime * 0.3333333f;
+		MinLifetime = MaxLifetime * 0.3333333f;
 	}
 	ForwardVelocity = Emitter->Get_Start_Velocity().X;
 
@@ -74,7 +74,7 @@ void ParticleJetEffectClass::Unknown_18()
 	velocity.X = ForwardVelocity;
 	Emitter->Set_Base_Velocity(velocity);
 	float lifetime = (TargetPosition - SourcePosition).Length() / ForwardVelocity;
-	lifetime = WWMath::Clamp(lifetime, MinLifetime, Lifetime);
+	lifetime = WWMath::Clamp(lifetime, MinLifetime, MaxLifetime);
 
 
 
@@ -139,7 +139,7 @@ void ParticleJetEffectClass::Unknown_1C()
 
 	FAIL_IF(!Emitter) return;
 	Matrix3D transform;
-	if (Get_Flag(14)) {
+	if (Is_Flag_Set(14)) {
 		transform.Obj_Look_At(TargetPosition, SourcePosition, 0.0f);
 	} else {
 		transform.Obj_Look_At(SourcePosition, TargetPosition, 0.0f);

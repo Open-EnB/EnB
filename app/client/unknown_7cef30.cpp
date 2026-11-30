@@ -10,7 +10,7 @@ std::string Unknown_BE8AA0;
 int Unknown_BE8AD4;
 Sub14CClass *Unknown_BE8AD8;
 
-void RegistrationUnknown1ACClass::Unknown_7CEF30(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
+void SubsInterfaceClass::Initialize(Sub14CClass *a, const char *url, const char *page, const char *version, RegistrationCallbackClass *callback)
 {
 	Unknown_BE8AC0 = url;
 	Unknown_BE8AB0 = page;
@@ -19,7 +19,7 @@ void RegistrationUnknown1ACClass::Unknown_7CEF30(Sub14CClass *a, const char *url
 	Unknown_BE8AD4 = (int)callback;
 }
 
-void RegistrationUnknown1ACClass::Unknown_7CF190()
+void SubsInterfaceClass::Unknown_7CF190()
 {
 	Unknown_BE8AD4 = 0;
 	Unknown_BE8AC0 = "";
@@ -27,116 +27,116 @@ void RegistrationUnknown1ACClass::Unknown_7CF190()
 	Unknown_BE8AA0 = "";
 }
 
-void RegistrationUnknown1ACClass::Unknown_7CF3E0(RegistrationUnknown3C4Struct *info, const char *path, int index)
+void SubsInterfaceClass::Read_Account_Info(RegistrationUnknown3C4Struct *info, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	info->Unknown50 = Unknown_BE8AD8->Slot3(path, index, "user-status").c_str()[0];
-	info->Unknown54 = Unknown_BE8AD8->Slot4(path, index, "status-reason-code");
+	info->UserStatus = Unknown_BE8AD8->Slot3(path, index, "user-status").c_str()[0];
+	info->Unknown54 = Unknown_BE8AD8->Get_Int(path, index, "status-reason-code");
 	int length = Unknown_BE8AD8->Slot3(path, index, "gender").length();
 	if (length != 0) {
-		info->Unknown58 = Unknown_BE8AD8->Slot4(path, index, "gender");
+		info->Gender = Unknown_BE8AD8->Get_Int(path, index, "gender");
 	} else {
-		info->Unknown58 = 2;
+		info->Gender = 2;
 	}
-	info->Unknown5C = Unknown_BE8AD8->Slot3(path, index, "email");
-	info->Unknown6C = Unknown_BE8AD8->Slot3(path, index, "parental-email");
-	info->Unknown7C = (char)Unknown_BE8AD8->Slot4(path, index, "bdateday");
-	info->Unknown7D = (char)Unknown_BE8AD8->Slot4(path, index, "bdatemonth");
-	info->Unknown7E = (short)Unknown_BE8AD8->Slot4(path, index, "bdateyear");
-	info->Unknown80 = Unknown_BE8AD8->Slot3(path, index, "country");
-	info->Unknown90 = Unknown_BE8AD8->Slot4(path, index, "ea-email-flag") > 0;
-	info->Unknown91 = Unknown_BE8AD8->Slot4(path, index, "third-party-share-flag") > 0;
+	info->Email = Unknown_BE8AD8->Slot3(path, index, "email");
+	info->ParentalEmail = Unknown_BE8AD8->Slot3(path, index, "parental-email");
+	info->BirthDay = (char)Unknown_BE8AD8->Get_Int(path, index, "bdateday");
+	info->BirthMonth = (char)Unknown_BE8AD8->Get_Int(path, index, "bdatemonth");
+	info->BirthYear = (short)Unknown_BE8AD8->Get_Int(path, index, "bdateyear");
+	info->Country = Unknown_BE8AD8->Slot3(path, index, "country");
+	info->EaEmailFlag = Unknown_BE8AD8->Get_Int(path, index, "ea-email-flag") > 0;
+	info->ThirdPartyShareFlag = Unknown_BE8AD8->Get_Int(path, index, "third-party-share-flag") > 0;
 	info->Unknown94 = Unknown_BE8AD8->Slot3(path, index, "profile-id");
-	info->UnknownA4 = Unknown_BE8AD8->Slot3(path, index, "long-screenname");
+	info->LongScreenname = Unknown_BE8AD8->Slot3(path, index, "long-screenname");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7CF880(RegistrationUnknown478Struct *info, const char *path, int index)
+void SubsInterfaceClass::Read_Billing_Info(RegistrationUnknown478Struct *info, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	info->Unknown00 = Unknown_BE8AD8->Slot4(path, index, "billing-id");
+	info->Unknown00 = Unknown_BE8AD8->Get_Int(path, index, "billing-id");
 	info->Unknown04 = Unknown_BE8AD8->Slot3(path, index, "first-name");
 	info->Unknown14 = Unknown_BE8AD8->Slot3(path, index, "last-name");
 	info->Unknown24 = Unknown_BE8AD8->Slot3(path, index, "address");
 	info->Unknown34 = Unknown_BE8AD8->Slot3(path, index, "address2");
 	info->Unknown44 = Unknown_BE8AD8->Slot3(path, index, "city");
 	info->Unknown54 = Unknown_BE8AD8->Slot3(path, index, "state-province");
-	info->Unknown64 = Unknown_BE8AD8->Slot3(path, index, "country");
-	info->Unknown74 = Unknown_BE8AD8->Slot3(path, index, "postal-code");
-	info->Unknown84 = Unknown_BE8AD8->Slot3(path, index, "phone");
-	info->Unknown94.Unknown00 = Unknown_BE8AD8->Slot4(path, index, "cc-type");
+	info->Country = Unknown_BE8AD8->Slot3(path, index, "country");
+	info->PostalCode = Unknown_BE8AD8->Slot3(path, index, "postal-code");
+	info->Phone = Unknown_BE8AD8->Slot3(path, index, "phone");
+	info->Unknown94.Unknown00 = Unknown_BE8AD8->Get_Int(path, index, "cc-type");
 	info->UnknownA8 = Unknown_BE8AD8->Slot3(path, index, "cc-number");
-	info->UnknownE8 = Unknown_BE8AD8->Slot4(path, index, "expire-month");
-	info->UnknownEC = Unknown_BE8AD8->Slot4(path, index, "expire-year");
-	info->UnknownC8 = (char)Unknown_BE8AD8->Slot4(path, index, "start-month");
-	info->UnknownD8 = (char)Unknown_BE8AD8->Slot4(path, index, "start-year");
-	info->UnknownB8 = (char)Unknown_BE8AD8->Slot4(path, index, "issuer");
+	info->ExpireMonth = Unknown_BE8AD8->Get_Int(path, index, "expire-month");
+	info->ExpireYear = Unknown_BE8AD8->Get_Int(path, index, "expire-year");
+	info->StartMonth = (char)Unknown_BE8AD8->Get_Int(path, index, "start-month");
+	info->StartYear = (char)Unknown_BE8AD8->Get_Int(path, index, "start-year");
+	info->Issuer = (char)Unknown_BE8AD8->Get_Int(path, index, "issuer");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7CFEA0(RegistrationUnknown578Struct *entry, const char *path, int index)
+void SubsInterfaceClass::Read_Pricing_Selection(RegistrationUnknown578Struct *entry, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
 	entry->Unknown00 = Unknown_BE8AD8->Slot3(path, index, "pricing-selection-id");
 	entry->Unknown10 = Unknown_BE8AD8->Slot3(path, index, "pricing-selection-primary-bundle-id");
-	entry->Unknown20 = Unknown_BE8AD8->Slot4(path, index, "pricing-selection-type");
+	entry->Unknown20 = Unknown_BE8AD8->Get_Int(path, index, "pricing-selection-type");
 	entry->Unknown24 = Unknown_BE8AD8->Slot3(path, index, "pricing-selection-name");
 	entry->Unknown34 = Unknown_BE8AD8->Slot3(path, index, "pricing-selection-desc");
-	entry->Unknown44 = Unknown_BE8AD8->Slot4(path, index, "pricing-selection-access-level");
-	entry->Unknown48 = Unknown_BE8AD8->Slot4(path, index, "pricing-selection-display-order");
+	entry->Unknown44 = Unknown_BE8AD8->Get_Int(path, index, "pricing-selection-access-level");
+	entry->Unknown48 = Unknown_BE8AD8->Get_Int(path, index, "pricing-selection-display-order");
 	char list[1024];
 	_snprintf(list, sizeof(list), "%s[%d]/payment-type-list", path, index);
-	int count = Unknown_BE8AD8->Slot6(list);
+	int count = Unknown_BE8AD8->Get_Node_Count(list);
 	for (int i = 0; i < count; i++) {
-		int type = Unknown_BE8AD8->Slot4(list, i, "payment-type");
-		entry->Unknown4C.push_back(type);
+		int type = Unknown_BE8AD8->Get_Int(list, i, "payment-type");
+		entry->PaymentTypes.push_back(type);
 	}
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D0350(SubsBundleStruct *bundle, const char *path, int index)
+void SubsInterfaceClass::Read_Bundle(SubsBundleStruct *bundle, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
 	bundle->BundleId = Unknown_BE8AD8->Slot3(path, index, "bundle-id");
-	bundle->BundleType = Unknown_BE8AD8->Slot4(path, index, "bundle-type");
-	bundle->BundleStatus = Unknown_BE8AD8->Slot4(path, index, "bundle-status");
+	bundle->BundleType = Unknown_BE8AD8->Get_Int(path, index, "bundle-type");
+	bundle->BundleStatus = Unknown_BE8AD8->Get_Int(path, index, "bundle-status");
 	bundle->BundleName = Unknown_BE8AD8->Slot3(path, index, "bundle-name");
 	bundle->BundleDescription = Unknown_BE8AD8->Slot3(path, index, "bundle-description");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D0610(SubsGameFeatureStruct *feature, const char *path, int index)
+void SubsInterfaceClass::Read_Game_Feature(SubsGameFeatureStruct *feature, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	feature->GameFeatureId = Unknown_BE8AD8->Slot4(path, index, "game-feature-id");
+	feature->GameFeatureId = Unknown_BE8AD8->Get_Int(path, index, "game-feature-id");
 	feature->GameId = Unknown_BE8AD8->Slot3(path, index, "game-id");
 	feature->Name = Unknown_BE8AD8->Slot3(path, index, "game-feature-name");
 	feature->Description = Unknown_BE8AD8->Slot3(path, index, "game-feature-description");
-	feature->Type = Unknown_BE8AD8->Slot4(path, index, "game-feature-type");
-	feature->Requirements = Unknown_BE8AD8->Slot4(path, index, "game-feature-requirements");
+	feature->Type = Unknown_BE8AD8->Get_Int(path, index, "game-feature-type");
+	feature->Requirements = Unknown_BE8AD8->Get_Int(path, index, "game-feature-requirements");
 	feature->Url = Unknown_BE8AD8->Slot3(path, index, "game-feature-url");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D0930(SubsCouponStruct *coupon, const char *path, int index)
+void SubsInterfaceClass::Read_Coupon(SubsCouponStruct *coupon, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	coupon->CouponId = Unknown_BE8AD8->Slot4(path, index, "coupon-id");
+	coupon->CouponId = Unknown_BE8AD8->Get_Int(path, index, "coupon-id");
 	coupon->NextBillDate = Unknown_BE8AD8->Slot3(path, index, "coupon-next-bill-date");
 	coupon->RolloverDate = Unknown_BE8AD8->Slot3(path, index, "coupon-rollover-date");
-	coupon->Source = Unknown_BE8AD8->Slot4(path, index, "coupon-source");
-	coupon->Status = Unknown_BE8AD8->Slot4(path, index, "coupon-status");
-	coupon->StatusReasonCode = Unknown_BE8AD8->Slot4(path, index, "coupon-status-reason-code");
+	coupon->Source = Unknown_BE8AD8->Get_Int(path, index, "coupon-source");
+	coupon->Status = Unknown_BE8AD8->Get_Int(path, index, "coupon-status");
+	coupon->StatusReasonCode = Unknown_BE8AD8->Get_Int(path, index, "coupon-status-reason-code");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D0BE0(SubsPricingOptionStruct *option, const char *path, int index)
+void SubsInterfaceClass::Read_Pricing_Option(SubsPricingOptionStruct *option, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
@@ -144,45 +144,45 @@ void RegistrationUnknown1ACClass::Unknown_7D0BE0(SubsPricingOptionStruct *option
 	option->BundleId = Unknown_BE8AD8->Slot3(path, index, "bundle-id");
 	option->PricingOptionId = Unknown_BE8AD8->Slot3(path, index, "pricing-option-id");
 	option->LinkedId = Unknown_BE8AD8->Slot3(path, index, "pricing-option-linked-id");
-	option->Type = Unknown_BE8AD8->Slot4(path, index, "pricing-option-type");
+	option->Type = Unknown_BE8AD8->Get_Int(path, index, "pricing-option-type");
 	option->Name = Unknown_BE8AD8->Slot3(path, index, "pricing-option-name");
 	option->Description = Unknown_BE8AD8->Slot3(path, index, "pricing-option-description");
 	option->ChainDesc = Unknown_BE8AD8->Slot3(path, index, "pricing-option-chain-desc");
-	option->Value = Unknown_BE8AD8->Slot4(path, index, "pricing-option-value");
-	option->Price = Unknown_BE8AD8->Slot5(path, index, "pricing-option-price");
-	option->Units = Unknown_BE8AD8->Slot4(path, index, "pricing-option-units");
+	option->Value = Unknown_BE8AD8->Get_Int(path, index, "pricing-option-value");
+	option->Price = Unknown_BE8AD8->Get_Float(path, index, "pricing-option-price");
+	option->Units = Unknown_BE8AD8->Get_Int(path, index, "pricing-option-units");
 	option->ExpirationDate = Unknown_BE8AD8->Slot3(path, index, "pricing-option-expiration-date");
-	option->RecurringCycles = Unknown_BE8AD8->Slot4(path, index, "pricing-option-recurring-cycles");
+	option->RecurringCycles = Unknown_BE8AD8->Get_Int(path, index, "pricing-option-recurring-cycles");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D1060(RegistrationUnknown568Struct *info, const char *path, int index)
+void SubsInterfaceClass::Read_Subscription_Info(RegistrationUnknown568Struct *info, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	info->EntitlementStatus = Unknown_BE8AD8->Slot4(path, index, "entitlement-status");
-	info->EntitlementStatusReason = Unknown_BE8AD8->Slot4(path, index, "entitlement-status-reason");
+	info->EntitlementStatus = Unknown_BE8AD8->Get_Int(path, index, "entitlement-status");
+	info->EntitlementStatusReason = Unknown_BE8AD8->Get_Int(path, index, "entitlement-status-reason");
 	info->EntitlementSuspendDate = Unknown_BE8AD8->Slot3(path, index, "entitlement-suspend-date");
-	Unknown_7D0350(&info->Bundle, (std::string(path) + "/bundle").c_str(), index);
-	Unknown_7D0BE0(&info->PricingOption, (std::string(path) + "/pricing-option").c_str(), index);
+	Read_Bundle(&info->Bundle, (std::string(path) + "/bundle").c_str(), index);
+	Read_Pricing_Option(&info->PricingOption, (std::string(path) + "/pricing-option").c_str(), index);
 	char list[1024];
 	_snprintf(list, sizeof(list), "%s[%d]/game-feature-list/game-feature", path, index);
-	int count = Unknown_BE8AD8->Slot6(list);
+	int count = Unknown_BE8AD8->Get_Node_Count(list);
 	for (int i = 0; i < count; i++) {
 		SubsGameFeatureStruct feature;
-		Unknown_7D0610(&feature, list, i);
+		Read_Game_Feature(&feature, list, i);
 		info->GameFeatures.push_back(feature);
 	}
 	_snprintf(list, sizeof(list), "%s[%d]/coupon-list/coupon", path, index);
-	count = Unknown_BE8AD8->Slot6(list);
+	count = Unknown_BE8AD8->Get_Node_Count(list);
 	for (int j = 0; j < count; j++) {
 		SubsCouponStruct coupon;
-		Unknown_7D0930(&coupon, list, j);
+		Read_Coupon(&coupon, list, j);
 		info->Coupons.push_back(coupon);
 	}
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D1620(SubsLoginStruct *login, const char *path, int index)
+void SubsInterfaceClass::Read_Login_Reply(SubsLoginStruct *login, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
@@ -192,24 +192,24 @@ void RegistrationUnknown1ACClass::Unknown_7D1620(SubsLoginStruct *login, const c
 	login->ExpirationDate = Unknown_BE8AD8->Slot3(path, index, "entitlement-expiration-date");
 }
 
-void RegistrationUnknown1ACClass::Unknown_7D18A0(RegistrationUnknown5A8Struct *entry, const char *path, int index)
+void SubsInterfaceClass::Read_Credit_Card_Type(RegistrationUnknown5A8Struct *entry, const char *path, int index)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return;
 	}
-	entry->Unknown00 = Unknown_BE8AD8->Slot8(path, "type", index, 0);
+	entry->Unknown00 = Unknown_BE8AD8->Get_Attribute_Int(path, "type", index, 0);
 	entry->Unknown04 = Unknown_BE8AD8->Slot3(path, index, NULL);
 }
 
-RegistrationErrorStruct RegistrationUnknown1ACClass::Unknown_7D1AC0()
+RegistrationErrorStruct SubsInterfaceClass::Unknown_7D1AC0()
 {
 	RegistrationErrorStruct error;
-	if (Unknown_BE8AD8 != NULL && Unknown_BE8AD8->Slot16() != "") {
+	if (Unknown_BE8AD8 != NULL && Unknown_BE8AD8->Get_Root_Element() != "") {
 		std::string name = Unknown_BE8AD8->Slot15();
-		std::string root = Unknown_BE8AD8->Slot16();
+		std::string root = Unknown_BE8AD8->Get_Root_Element();
 		std::string path;
 		path = "/" + root + "/status";
-		error.Unknown10 = Unknown_BE8AD8->Slot4(path.c_str(), 0, NULL);
+		error.Unknown10 = Unknown_BE8AD8->Get_Int(path.c_str(), 0, NULL);
 		path = "/" + root + "/message";
 		error.Unknown14 = Unknown_BE8AD8->Slot3(path.c_str(), 0, NULL);
 		path = "/" + root + "/url";
@@ -225,34 +225,34 @@ RegistrationErrorStruct RegistrationUnknown1ACClass::Unknown_7D1AC0()
 	return error;
 }
 
-RegistrationUnknown3C4Struct RegistrationUnknown1ACClass::Unknown_7D21C0()
+RegistrationUnknown3C4Struct SubsInterfaceClass::Unknown_7D21C0()
 {
 	RegistrationUnknown3C4Struct info;
 	if (Unknown_BE8AD8 == NULL) {
 		return info;
 	}
-	Unknown_7CF3E0(&info, "/subs-interface-reply/get-acctinfo-reply/account-info", 0);
+	Read_Account_Info(&info, "/subs-interface-reply/get-acctinfo-reply/account-info", 0);
 	for (int i = 0; i < 5; i++) {
 		info.Unknown00[i] = Unknown_BE8AD8->Slot3("/subs-interface-reply/add-acctinfo-reply/alt-name-list/alt-name", i, NULL);
 	}
 	return info;
 }
 
-RegistrationUnknown478Struct RegistrationUnknown1ACClass::Unknown_7D28B0()
+RegistrationUnknown478Struct SubsInterfaceClass::Unknown_7D28B0()
 {
 	RegistrationUnknown478Struct info;
-	Unknown_7CF880(&info, "/subs-interface-reply/get-billing-info-reply/billing-info", 0);
+	Read_Billing_Info(&info, "/subs-interface-reply/get-billing-info-reply/billing-info", 0);
 	return info;
 }
 
-SubsLoginStruct RegistrationUnknown1ACClass::Unknown_7D3000()
+SubsLoginStruct SubsInterfaceClass::Get_Login_Reply()
 {
 	SubsLoginStruct login;
-	Unknown_7D1620(&login, "/subs-interface-reply/login-reply", 0);
+	Read_Login_Reply(&login, "/subs-interface-reply/login-reply", 0);
 	return login;
 }
 
-SubsPayingStruct RegistrationUnknown1ACClass::Unknown_7D33D0()
+SubsPayingStruct SubsInterfaceClass::Unknown_7D33D0()
 {
 	SubsPayingStruct paying;
 	std::string text = Unknown_BE8AD8->Slot3("/subs-interface-reply/is-paying-subscriber-reply", 0, "paying-subscriber");
@@ -260,20 +260,20 @@ SubsPayingStruct RegistrationUnknown1ACClass::Unknown_7D33D0()
 	return paying;
 }
 
-std::vector<RegistrationUnknown578Struct> RegistrationUnknown1ACClass::Unknown_7D3570()
+std::vector<RegistrationUnknown578Struct> SubsInterfaceClass::Unknown_7D3570()
 {
 	std::vector<RegistrationUnknown578Struct> list;
 	if (Unknown_BE8AD8 == NULL) {
 		return list;
 	}
 	const char *path = "/subs-interface-reply/get-pricing-selection-reply/pricing-selection";
-	int count = Unknown_BE8AD8->Slot6(path);
+	int count = Unknown_BE8AD8->Get_Node_Count(path);
 	if (count == 0) {
 		path = "/subs-interface-reply/get-pricing-selections-by-bundle-reply/pricing-selection-list/pricing-selection";
-		count = Unknown_BE8AD8->Slot6(path);
+		count = Unknown_BE8AD8->Get_Node_Count(path);
 		if (count == 0) {
 			path = "/subs-interface-reply/get-pricing-selections-by-code-reply/pricing-selection-list/pricing-selection";
-			count = Unknown_BE8AD8->Slot6(path);
+			count = Unknown_BE8AD8->Get_Node_Count(path);
 			if (count == 0) {
 				return list;
 			}
@@ -281,30 +281,30 @@ std::vector<RegistrationUnknown578Struct> RegistrationUnknown1ACClass::Unknown_7
 	}
 	for (int i = 0; i < count; i++) {
 		RegistrationUnknown578Struct entry;
-		Unknown_7CFEA0(&entry, path, i);
+		Read_Pricing_Selection(&entry, path, i);
 		list.push_back(entry);
 	}
 	return list;
 }
 
-std::vector<SubsBundleStruct> RegistrationUnknown1ACClass::Unknown_7D3960()
+std::vector<SubsBundleStruct> SubsInterfaceClass::Unknown_7D3960()
 {
 	std::vector<SubsBundleStruct> list;
 	if (Unknown_BE8AD8 == NULL) {
 		return list;
 	}
 	const char *path = "/subs-interface-reply/get-active-bundles-reply/bundle-list/bundle";
-	int count = Unknown_BE8AD8->Slot6(path);
+	int count = Unknown_BE8AD8->Get_Node_Count(path);
 	if (count == 0) {
 		path = "/subs-interface-reply/get-all-bundles-by-game-reply/bundle-list/bundle";
-		count = Unknown_BE8AD8->Slot6(path);
+		count = Unknown_BE8AD8->Get_Node_Count(path);
 		if (count == 0) {
 			return list;
 		}
 	}
 	for (int i = 0; i < count; i++) {
 		SubsBundleStruct bundle;
-		Unknown_7D0350(&bundle, path, i);
+		Read_Bundle(&bundle, path, i);
 		list.push_back(bundle);
 	}
 	return list;
@@ -319,40 +319,40 @@ inline SubsBundleStruct::~SubsBundleStruct()
 {
 }
 
-std::vector<RegistrationUnknown568Struct> RegistrationUnknown1ACClass::Unknown_7D3CC0()
+std::vector<RegistrationUnknown568Struct> SubsInterfaceClass::Unknown_7D3CC0()
 {
 	std::vector<RegistrationUnknown568Struct> list;
 	if (Unknown_BE8AD8 == NULL) {
 		return list;
 	}
 	const char *path = "/subs-interface-reply/get-subscription-info-reply/subscription-info-list/subscription-info";
-	int count = Unknown_BE8AD8->Slot6(path);
+	int count = Unknown_BE8AD8->Get_Node_Count(path);
 	for (int i = 0; i < count; i++) {
 		RegistrationUnknown568Struct info;
-		Unknown_7D1060(&info, path, i);
+		Read_Subscription_Info(&info, path, i);
 		list.push_back(info);
 	}
 	return list;
 }
 
-std::vector<RegistrationUnknown5A8Struct> RegistrationUnknown1ACClass::Unknown_7D4530()
+std::vector<RegistrationUnknown5A8Struct> SubsInterfaceClass::Unknown_7D4530()
 {
 	std::vector<RegistrationUnknown5A8Struct> list;
 	if (Unknown_BE8AD8 == NULL) {
 		return list;
 	}
 	const char *path = "/subs-interface-reply/get-credit-card-type-list-reply/credit-card-type-list/credit-card";
-	int count = Unknown_BE8AD8->Slot6(path);
+	int count = Unknown_BE8AD8->Get_Node_Count(path);
 	for (int i = 0; i < count; i++) {
 		RegistrationUnknown5A8Struct entry;
-		Unknown_7D18A0(&entry, path, i);
+		Read_Credit_Card_Type(&entry, path, i);
 		list.push_back(entry);
 	}
 	return list;
 }
 
 
-bool RegistrationUnknown1ACClass::Unknown_7D47F0(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Unknown_7D47F0(const char *a, const char *b, const char *c, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -369,7 +369,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D47F0(const char *a, const char *b, c
 }
 
 // 0x7D4E30
-bool RegistrationUnknown1ACClass::Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, int f)
+bool SubsInterfaceClass::Unknown_7D4E30(const char *a, const char *b, RegistrationUnknown3C4Struct *info, const char *c, bool d, int e, int f)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -382,22 +382,22 @@ bool RegistrationUnknown1ACClass::Unknown_7D4E30(const char *a, const char *b, R
 	if (c != NULL) {
 		request.Add_Param("aolpassword", c);
 	}
-	request.Add_Param("gender", info->Unknown58);
-	request.Add_Param("email", info->Unknown5C);
-	request.Add_Param("parental-email", info->Unknown6C);
-	request.Add_Param("bdatemonth", (int)info->Unknown7D);
-	request.Add_Param("bdateday", (int)info->Unknown7C);
-	request.Add_Param("bdateyear", (int)info->Unknown7E);
-	request.Add_Param("country", info->Unknown80.substr(0, 2));
-	request.Add_Param("ea-email-flag", info->Unknown90);
-	request.Add_Param("third-party-share-flag", info->Unknown91);
+	request.Add_Param("gender", info->Gender);
+	request.Add_Param("email", info->Email);
+	request.Add_Param("parental-email", info->ParentalEmail);
+	request.Add_Param("bdatemonth", (int)info->BirthMonth);
+	request.Add_Param("bdateday", (int)info->BirthDay);
+	request.Add_Param("bdateyear", (int)info->BirthYear);
+	request.Add_Param("country", info->Country.substr(0, 2));
+	request.Add_Param("ea-email-flag", info->EaEmailFlag);
+	request.Add_Param("third-party-share-flag", info->ThirdPartyShareFlag);
 	request.Add_Param("member-source", e);
 	request.Add_Param("suggest-names", 1);
 	request.Add_Param("skin", "eb");
 	return Unknown_BE8AD8->Slot13(&request, f);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, int e)
+bool SubsInterfaceClass::Unknown_7D5600(const char *a, const char *b, RegistrationUnknown3C4Struct *info, bool d, int e)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -407,20 +407,20 @@ bool RegistrationUnknown1ACClass::Unknown_7D5600(const char *a, const char *b, R
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
 	request.Add_Param("send-email", d);
-	request.Add_Param("gender", info->Unknown58);
-	request.Add_Param("email", info->Unknown5C);
-	request.Add_Param("parental-email", info->Unknown6C);
-	request.Add_Param("bdatemonth", (int)info->Unknown7D);
-	request.Add_Param("bdateday", (int)info->Unknown7C);
-	request.Add_Param("bdateyear", (int)info->Unknown7E);
-	request.Add_Param("country", info->Unknown80.substr(0, 2));
-	request.Add_Param("ea-email-flag", info->Unknown90);
-	request.Add_Param("third-party-share-flag", info->Unknown91);
+	request.Add_Param("gender", info->Gender);
+	request.Add_Param("email", info->Email);
+	request.Add_Param("parental-email", info->ParentalEmail);
+	request.Add_Param("bdatemonth", (int)info->BirthMonth);
+	request.Add_Param("bdateday", (int)info->BirthDay);
+	request.Add_Param("bdateyear", (int)info->BirthYear);
+	request.Add_Param("country", info->Country.substr(0, 2));
+	request.Add_Param("ea-email-flag", info->EaEmailFlag);
+	request.Add_Param("third-party-share-flag", info->ThirdPartyShareFlag);
 	request.Add_Param("skin", "eb");
 	return Unknown_BE8AD8->Slot13(&request, e);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D5CE0(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Unknown_7D5CE0(const char *a, const char *b, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -432,7 +432,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D5CE0(const char *a, const char *b, i
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D6180(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, int callback)
+bool SubsInterfaceClass::Update_Billing_Info(const char *a, const char *b, RegistrationUnknown478Struct *info, bool d, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -448,25 +448,25 @@ bool RegistrationUnknown1ACClass::Unknown_7D6180(const char *a, const char *b, R
 	request.Add_Param("address2", info->Unknown34);
 	request.Add_Param("city", info->Unknown44);
 	request.Add_Param("state-province", info->Unknown54);
-	request.Add_Param("country", info->Unknown64.substr(0, 2));
-	request.Add_Param("phone", info->Unknown84);
-	request.Add_Param("postal-code", info->Unknown74);
+	request.Add_Param("country", info->Country.substr(0, 2));
+	request.Add_Param("phone", info->Phone);
+	request.Add_Param("postal-code", info->PostalCode);
 	request.Add_Param("cc-type", info->Unknown94.Unknown00);
 	request.Add_Param("cc-number", info->UnknownA8);
-	request.Add_Param("expire-month", info->UnknownE8);
-	request.Add_Param("expire-year", info->UnknownEC);
-	if (info->UnknownB8 != "") {
-		request.Add_Param("issuer", info->UnknownB8);
+	request.Add_Param("expire-month", info->ExpireMonth);
+	request.Add_Param("expire-year", info->ExpireYear);
+	if (info->Issuer != "") {
+		request.Add_Param("issuer", info->Issuer);
 	}
-	if (info->UnknownD8 != "" && info->UnknownC8 != "") {
-		request.Add_Param("start-year", info->UnknownD8);
-		request.Add_Param("start-month", info->UnknownC8);
+	if (info->StartYear != "" && info->StartMonth != "") {
+		request.Add_Param("start-year", info->StartYear);
+		request.Add_Param("start-month", info->StartMonth);
 	}
 	request.Add_Param("skin", "eb");
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D6A60(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Change_Password(const char *a, const char *b, const char *c, bool d, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -481,7 +481,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D6A60(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D6FE0(const char *a, int callback)
+bool SubsInterfaceClass::Send_Password(const char *a, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -493,7 +493,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D6FE0(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D7480(const char *a, int callback)
+bool SubsInterfaceClass::Send_Screenname(const char *a, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -505,7 +505,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D7480(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D7920(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Auth_AOL_Screen_Name(const char *a, const char *b, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -518,7 +518,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D7920(const char *a, const char *b, i
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D7E10(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Login(const char *a, const char *b, const char *c, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -534,7 +534,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D7E10(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D8380(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Is_Paying_Subscriber(const char *a, const char *b, const char *c, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -548,7 +548,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D8380(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D88C0(const char *a, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selection(const char *a, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -560,7 +560,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D88C0(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D8D60(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selections_By_Bundle(const char *a, const char *b, const char *c, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -574,7 +574,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D8D60(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D92A0(const char *a, const char *b, int callback)
+bool SubsInterfaceClass::Get_Pricing_Selections_By_Code(const char *a, const char *b, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -587,7 +587,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D92A0(const char *a, const char *b, i
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D9790(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, int f)
+bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, const char *c, int payment_type, const char *code, const char *gt_pricing, const char *gt_code, bool send_email, int f)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -612,7 +612,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D9790(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, f);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7D9E20(const char *a, int callback)
+bool SubsInterfaceClass::Unknown_7D9E20(const char *a, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -624,7 +624,7 @@ bool RegistrationUnknown1ACClass::Unknown_7D9E20(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7DA2C0(const char *a, int callback)
+bool SubsInterfaceClass::Unknown_7DA2C0(const char *a, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -636,7 +636,7 @@ bool RegistrationUnknown1ACClass::Unknown_7DA2C0(const char *a, int callback)
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, int callback)
+bool SubsInterfaceClass::Unknown_7DA760(const char *a, const char *b, const char *c, const char *d, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -655,7 +655,7 @@ bool RegistrationUnknown1ACClass::Unknown_7DA760(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7DAD50(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Suspend_Entitlement(const char *a, const char *b, const char *c, bool d, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -670,7 +670,7 @@ bool RegistrationUnknown1ACClass::Unknown_7DAD50(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, int callback)
+bool SubsInterfaceClass::Unknown_7DB2D0(const char *a, const char *b, const char *c, bool d, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;
@@ -685,7 +685,7 @@ bool RegistrationUnknown1ACClass::Unknown_7DB2D0(const char *a, const char *b, c
 	return Unknown_BE8AD8->Slot13(&request, callback);
 }
 
-bool RegistrationUnknown1ACClass::Unknown_7DB850(const char *a, const char *b, const char *c, int callback)
+bool SubsInterfaceClass::Unknown_7DB850(const char *a, const char *b, const char *c, int callback)
 {
 	if (Unknown_BE8AD8 == NULL) {
 		return false;

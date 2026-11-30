@@ -55,7 +55,7 @@ SplineLightClass::SplineLightClass(LightType type, INIClass &ini, const char *na
 
 	FarAttenStart = 1000000.0f;
 	FarAttenEnd = 1000000.0f;
-	Update(0.0f, this);
+	Update_Light(0.0f, this);
 }
 
 SplineLightClass::~SplineLightClass(void)
@@ -93,7 +93,7 @@ void SplineLightClass::Save(INIClass &ini, const char *name)
 	}
 }
 
-void SplineLightClass::Update(float t, LightClass *light)
+void SplineLightClass::Update_Light(float t, LightClass *light)
 {
 	Vector3 color;
 	if (ColorSpline != NULL) {

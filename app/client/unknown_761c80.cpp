@@ -13,7 +13,7 @@ Unknown761C80Class::Unknown761C80Class() :
 	Light(NULL),
 	DefaultLightEnvironment(NULL),
 	FillIntensity(0.5f),
-	LightEnvironments(100)
+	LightEnvironmentMap(100)
 {
 	Light = new LightClass(LightClass::POINT);
 	Light->Set_Far_Attenuation_Range(1000000.0, 1000000.0);
@@ -25,7 +25,7 @@ Unknown761C80Class::Unknown761C80Class() :
 	DefaultLightEnvironment->Reset(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 1.0f, 1.0f));
 	DefaultLightEnvironment->Add_Light(*Light);
 
-	EnvironmentAmbient.Set(0.0f, 0.0f, 0.0f);
+	AmbientColor.Set(0.0f, 0.0f, 0.0f);
 }
 
 // @0x761F70
@@ -40,10 +40,10 @@ Unknown761C80Class::~Unknown761C80Class()
 		DefaultLightEnvironment = NULL;
 	}
 	std::hash_map<RenderObjClass *, LightEnvironmentClass *>::iterator it;
-	for (it = LightEnvironments.begin(); it != LightEnvironments.end(); ++it) {
+	for (it = LightEnvironmentMap.begin(); it != LightEnvironmentMap.end(); ++it) {
 		delete (*it).second;
 	}
-	LightEnvironments.clear();
+	LightEnvironmentMap.clear();
 }
 
 // @0x7621A0
@@ -51,7 +51,7 @@ void Unknown761C80Class::Add_Light_Environment(RenderObjClass *obj)
 {
 	LightEnvironmentClass *env = new LightEnvironmentClass;
 	env->Set_Fill_Intensity(0.66f);
-	LightEnvironments[obj] = env;
+	LightEnvironmentMap[obj] = env;
 }
 
 // @0x7623D0
@@ -66,8 +66,8 @@ void Unknown761C80Class::Add_Render_Object(RenderObjClass *obj)
 
 void Unknown761C80Class::Remove_Render_Object(RenderObjClass *obj) {
 	SimpleSceneClass::Remove_Render_Object(obj);
-	LightEnvironmentClass *env = Peek_Light_Environment(obj); if (env != NULL) { delete env;
-		LightEnvironments.erase(obj); LightEnvironments.size(); }
+	LightEnvironmentClass *env = Get_Light_Environment(obj); if (env != NULL) { delete env;
+		LightEnvironmentMap.erase(obj); LightEnvironmentMap.size(); }
 }
 
 // @0x762520
@@ -86,9 +86,9 @@ void Unknown761C80Class::Customized_Render(RenderInfoClass &rinfo)
 	for (it.First(&RenderList); !it.Is_Done(); it.Next()) {
 		RenderObjClass *robj = it.Peek_Obj();
 		if (robj->Is_Really_Visible()) {
-			LightEnvironmentClass *lenv = Peek_Light_Environment(robj);
+			LightEnvironmentClass *lenv = Get_Light_Environment(robj);
 			if (lenv != NULL) {
-				lenv->Reset(robj->Get_Transform().Get_Translation(), EnvironmentAmbient);
+				lenv->Reset(robj->Get_Transform().Get_Translation(), AmbientColor);
 				lenv->Set_Fill_Intensity(FillIntensity);
 				RefRenderObjListIterator light(&LightList);
 				for (light.First(); !light.Is_Done(); light.Next()) {
@@ -114,10 +114,10 @@ void Unknown761C80Class::Customized_Render(RenderInfoClass &rinfo)
 }
 
 // @0x762790
-LightEnvironmentClass *Unknown761C80Class::Peek_Light_Environment(RenderObjClass *obj)
+LightEnvironmentClass *Unknown761C80Class::Get_Light_Environment(RenderObjClass *obj)
 {
-	std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator it = LightEnvironments.find(obj);
-	if (it == LightEnvironments.end()) {
+	std::hash_map<RenderObjClass *, LightEnvironmentClass *>::const_iterator it = LightEnvironmentMap.find(obj);
+	if (it == LightEnvironmentMap.end()) {
 		return(NULL);
 	}
 	return((*it).second);
@@ -126,10 +126,10 @@ LightEnvironmentClass *Unknown761C80Class::Peek_Light_Environment(RenderObjClass
 // @0x762800
 void Unknown761C80Class::Remove_Light_Environment(RenderObjClass *obj)
 {
-	LightEnvironmentClass *env = Peek_Light_Environment(obj);
+	LightEnvironmentClass *env = Get_Light_Environment(obj);
 	if (env != NULL) {
 		delete env;
-		LightEnvironments.erase(obj);
+		LightEnvironmentMap.erase(obj);
 	}
 }
 
@@ -140,9 +140,9 @@ void Unknown761C80Class::Set_Fill_Intensity(float intensity)
 }
 
 // @0x762940
-void Unknown761C80Class::Set_Environment_Ambient(const Vector3 &color)
+void Unknown761C80Class::Set_Ambient_Color(const Vector3 &color)
 {
-	EnvironmentAmbient = color;
+	AmbientColor = color;
 }
 
 // Notes (reconstruction)
@@ -155,9 +155,9 @@ void Unknown761C80Class::Set_Environment_Ambient(const Vector3 &color)
 // * The vtable 0xB03E4C is SimpleSceneClass's with slots +0x04 (deleting destructor), +0x08 (Get_Scene_ID const:
 //   0x10001), +0x0C / +0x10 (Add / Remove_Render_Object) and +0x50 (Customized_Render) replaced.
 // * Customized_Render is SimpleSceneClass's without the four global lights: a render object with a light environment
-//   (Peek_Light_Environment, inlined, its const_iterator conversions out of line as in the client) gets it reset to
-//   its position and EnvironmentAmbient, FillIntensity, every light of LightList; the others get
+//   (Get_Light_Environment, inlined, its const_iterator conversions out of line as in the client) gets it reset to
+//   its position and AmbientColor, FillIntensity, every light of LightList; the others get
 //   DefaultLightEnvironment. The destructor's loop iterator is declared before the loop (the client's form).
 // * ui_starbase.cpp calls Add_Light_Environment for its avatars and ships, Set_Fill_Intensity and
-//   Set_Environment_Ambient from the starbase's lights (0x640E90 / 0x640EC0); Peek_ and Remove_Light_Environment
+//   Set_Ambient_Color from the starbase's lights (0x640E90 / 0x640EC0); Peek_ and Remove_Light_Environment
 //   have no caller in the client (Remove_Render_Object inlines the latter).

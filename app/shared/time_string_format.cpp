@@ -131,7 +131,7 @@ std::string Time_String(const MillisecondsClass &time)
 **	Reconstruction notes
 **
 **	The client's FAIL_IF text names RemainingTime and its accessor 'Get()': duration.h's Get (line 190),
-**	renamed from As_Int for it. Nothing in client.exe calls these
+**	renamed from Get_Int for it. Nothing in client.exe calls these
 **	functions (only their incremental-link thunks reach them), so the parameter types are by the
 **	unit each formatter's limits use. The limits are milliseconds (86400000 a day).
 */

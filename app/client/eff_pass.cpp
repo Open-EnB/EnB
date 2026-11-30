@@ -59,12 +59,12 @@ PassEffectClass::PassEffectClass(ClientClass *client, unsigned id, unsigned star
 // 0x6EDB70
 Vector3 PassEffectClass::Unknown_08(const Vector3 &)
 {
-	return(Transform.Get_Translation());
+	return(SourceTransform.Get_Translation());
 }
 
 
 // 0x6EDBB0
-void PassEffectClass::Unknown_6EDBB0(const Vector2 &scale, unsigned stage)
+void PassEffectClass::Set_Projection_Scale(const Vector2 &scale, unsigned stage)
 {
 	FAIL_IF(stage > 1) return;
 	Scale[stage] = scale;
@@ -74,7 +74,7 @@ void PassEffectClass::Unknown_6EDBB0(const Vector2 &scale, unsigned stage)
 void PassEffectClass::Unknown_18()
 {
 	UnaryEffectClass::Unknown_18();
-	if (Get_Flag(10)) {
+	if (Is_Flag_Set(10)) {
 		Pass->Peek_Material()->Reset_Mappers();
 	}
 	if (SourceObject) {
@@ -87,18 +87,18 @@ void PassEffectClass::Unknown_18()
 
 
 			UnknownB007A4Class *rend_hook = (UnknownB007A4Class *)robj->Get_Render_Hook(); FAIL_IF(!rend_hook) return;
-			rend_hook->Unknown_6BB8E0(Pass, Get_Flag(9));
+			rend_hook->Add_Pass(Pass, Is_Flag_Set(9));
 			if (Mapper[0]) {
 				float x;
 				float y;
-				if (Get_Flag(13)) {
+				if (Is_Flag_Set(13)) {
 					x = y = Scale[0].X * 0.5f;
-				} else if (Get_Flag(14)) {
+				} else if (Is_Flag_Set(14)) {
 					const Vector3 &extent = robj->Get_Bounding_Box().Extent;
-					if (Get_Flag(12)) {
+					if (Is_Flag_Set(12)) {
 						x = Scale[0].X * extent.Y;
 						y = Scale[0].Y * extent.X;
-					} else if (Get_Flag(11)) {
+					} else if (Is_Flag_Set(11)) {
 						x = Scale[0].X * extent.X;
 						y = Scale[0].Y * extent.Z;
 					} else {
@@ -108,9 +108,9 @@ void PassEffectClass::Unknown_18()
 				} else {
 					const Vector3 &extent = robj->Get_Bounding_Box().Extent;
 					float radius;
-					if (Get_Flag(12)) {
+					if (Is_Flag_Set(12)) {
 						radius = WWMath::Sqrt(extent.Y * extent.Y + extent.X * extent.X);
-					} else if (Get_Flag(11)) {
+					} else if (Is_Flag_Set(11)) {
 						radius = WWMath::Sqrt(extent.X * extent.X + extent.Z * extent.Z);
 					} else {
 						radius = WWMath::Sqrt(extent.Y * extent.Y + extent.Z * extent.Z);
@@ -122,14 +122,14 @@ void PassEffectClass::Unknown_18()
 			if (Mapper[1]) {
 				float x;
 				float y;
-				if (Get_Flag(17)) {
+				if (Is_Flag_Set(17)) {
 					x = y = Scale[1].X * 0.5f;
-				} else if (Get_Flag(18)) {
+				} else if (Is_Flag_Set(18)) {
 					const Vector3 &extent = robj->Get_Bounding_Box().Extent;
-					if (Get_Flag(16)) {
+					if (Is_Flag_Set(16)) {
 						x = Scale[1].X * extent.Y;
 						y = Scale[1].Y * extent.X;
-					} else if (Get_Flag(15)) {
+					} else if (Is_Flag_Set(15)) {
 						x = Scale[1].X * extent.X;
 						y = Scale[1].Y * extent.Z;
 					} else {
@@ -139,9 +139,9 @@ void PassEffectClass::Unknown_18()
 				} else {
 					const Vector3 &extent = robj->Get_Bounding_Box().Extent;
 					float radius;
-					if (Get_Flag(16)) {
+					if (Is_Flag_Set(16)) {
 						radius = WWMath::Sqrt(extent.Y * extent.Y + extent.X * extent.X);
-					} else if (Get_Flag(15)) {
+					} else if (Is_Flag_Set(15)) {
 						radius = WWMath::Sqrt(extent.X * extent.X + extent.Z * extent.Z);
 					} else {
 						radius = WWMath::Sqrt(extent.Y * extent.Y + extent.Z * extent.Z);
@@ -194,10 +194,10 @@ void PassEffectClass::Unknown_1C()
 {
 	UnaryEffectClass::Unknown_1C();
 	FAIL_IF(!Camera) return;
-	if (Get_Flag(9) && SourceObject) {
+	if (Is_Flag_Set(9) && SourceObject) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
 		if (robj) {
-			Unknown_6EECD0(robj, true);
+			Set_Emitters_Invisible(robj, true);
 		}
 	}
 	if (Mapper[0]) {
@@ -212,10 +212,10 @@ void PassEffectClass::Unknown_1C()
 		Matrix3D inverse;
 		Matrix3D view;
 		Matrix4 texture_tm;
-		Matrix3D tm = Transform;
-		if (Get_Flag(12)) {
+		Matrix3D tm = SourceTransform;
+		if (Is_Flag_Set(12)) {
 			tm.Rotate_Z(-1.0f, 0.0f);
-		} else if (Get_Flag(11)) {
+		} else if (Is_Flag_Set(11)) {
 			tm.Rotate_X(1.0f, 0.0f);
 		} else {
 			tm.Rotate_X(1.0f, 0.0f);
@@ -240,10 +240,10 @@ void PassEffectClass::Unknown_1C()
 		Matrix3D inverse;
 		Matrix3D view;
 		Matrix4 texture_tm;
-		Matrix3D tm = Transform;
-		if (Get_Flag(16)) {
+		Matrix3D tm = SourceTransform;
+		if (Is_Flag_Set(16)) {
 			tm.Rotate_Z(-1.0f, 0.0f);
-		} else if (Get_Flag(15)) {
+		} else if (Is_Flag_Set(15)) {
 			tm.Rotate_X(1.0f, 0.0f);
 		} else {
 			tm.Rotate_X(1.0f, 0.0f);
@@ -273,9 +273,9 @@ void PassEffectClass::Unknown_20()
 	if (SourceObject) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
 		if (robj) {
-			Unknown_6EECD0(robj, false);
+			Set_Emitters_Invisible(robj, false);
 			UnknownB007A4Class *rend_hook = (UnknownB007A4Class *)robj->Get_Render_Hook(); FAIL_IF(!rend_hook) return;
-			rend_hook->Unknown_6BBA20(Pass);
+			rend_hook->Remove_Pass(Pass);
 		}
 	}
 }
@@ -283,7 +283,7 @@ void PassEffectClass::Unknown_20()
 
 
 // 0x6EECD0: the particle emitters in a model and its sub-objects shown or hidden
-void PassEffectClass::Unknown_6EECD0(const RefCountPtr<RenderObjClass> &robj, bool invisible)
+void PassEffectClass::Set_Emitters_Invisible(const RefCountPtr<RenderObjClass> &robj, bool invisible)
 {
 	FAIL_IF(!robj) return;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
@@ -292,7 +292,7 @@ void PassEffectClass::Unknown_6EECD0(const RefCountPtr<RenderObjClass> &robj, bo
 		int count = robj->Get_Num_Sub_Objects();
 		for (int i = 0; i < count; i++) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(i));
-			Unknown_6EECD0(sub, invisible);
+			Set_Emitters_Invisible(sub, invisible);
 		}
 	}
 }

@@ -12,7 +12,7 @@
 #include "vector2.h"
 #include "sclient.h"
 #include "..\shared\auth_product.h"
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
+#include "..\input\input.h"	// Unknown_42ECF0
 
 // 0x56E170
 UIChatReplyListOptionStruct::UIChatReplyListOptionStruct() :
@@ -40,7 +40,7 @@ UIChatReplyListOptionStruct::~UIChatReplyListOptionStruct()
 
 // 0x56E2A0
 UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -60,12 +60,12 @@ UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
 UIChatReplyListClass::~UIChatReplyListClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
-	Unknown_56EC50();
+	Clear_Options();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -81,7 +81,7 @@ UIChatReplyListClass::~UIChatReplyListClass()
 }
 
 // 0x56E7F0
-void UIChatReplyListClass::Unknown_56E7F0(std::list<std::string> &names, int arg)
+void UIChatReplyListClass::Build_Options(std::list<std::string> &names, int arg)
 {
 	int i = 1;
 	for (std::list<std::string>::iterator it = names.begin(); it != names.end(); it++) {
@@ -96,18 +96,18 @@ void UIChatReplyListClass::Unknown_56E7F0(std::list<std::string> &names, int arg
 		option->Window->Add_Object(option->Text.Peek(), 0);
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
-		option->Gadget->Unknown_65FFA0(-1001);
+		option->Gadget->Set_Sort_Order(-1001);
 		Options.push_back(option);
 		i++;
 	}
 }
 
 // 0x56EC50
-void UIChatReplyListClass::Unknown_56EC50()
+void UIChatReplyListClass::Clear_Options()
 {
 	for (std::vector<UIChatReplyListOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIChatReplyListOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();
@@ -134,10 +134,10 @@ void UIChatReplyListClass::Activate()
 }
 
 // 0x56EE40
-void UIChatReplyListClass::Unknown_5C()
+void UIChatReplyListClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }
@@ -162,13 +162,13 @@ void UIChatReplyListClass::Unknown_56EEB0()
 void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg)
 {
 	if (!Active) {
-		Unknown_56EC50();
-		Unknown_56E7F0(names, arg);
+		Clear_Options();
+		Build_Options(names, arg);
 	}
 }
 
 // 0x56EFB0
-int UIChatReplyListClass::Unknown_56EFB0()
+int UIChatReplyListClass::Get_Selected_Index()
 {
 	int option = Unknown84;
 	Unknown84 = 0;
@@ -190,6 +190,6 @@ int UIChatReplyListClass::Unknown_56EFB0()
 **	34-slot table, layout and resources ('fc_symbolchat.ini', SYMBOL_CHAT_WINDOW / _SECTION / _OPTION), its rows
 **	made from a list of names instead of four fixed options. Forms the client's bytes settle: the gadgets are
 **	made over the window's raw pointer (Window.Peek(): the RefCountPtr overload costs a temporary and a frame
-**	slot); the destructor calls Unknown_56EC50 (inlined, its vector clear left out of line, as 0x56E63F calls
+**	slot); the destructor calls Clear_Options (inlined, its vector clear left out of line, as 0x56E63F calls
 **	0x56F0E0).
 */

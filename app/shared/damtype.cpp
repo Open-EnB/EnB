@@ -9,7 +9,7 @@
 #include <string.h>
 #include <vector>
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // A damage type's section (0x24 bytes: 0x49D460 news it)
 struct DamageTypeInfoStruct	// NAME 1: neutral (D10)
@@ -186,8 +186,8 @@ float Get_Volatility_Multiplier(int dam_type)
 	float volatility = Get_Damage_Volatility(dam_type);
 	FAIL_IF(volatility < 0.0f) return 1.0f;
 	FAIL_IF(volatility > 1.0f) return 1.0f;
-	int range = Unknown_BDBB84(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
-	if (Unknown_BDBB84() % 2) {
+	int range = TheRandom(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
+	if (TheRandom() % 2) {
 		range = -range;
 	}
 	float volatility_multiplier = 1.0f + range * 0.01f;
@@ -288,9 +288,9 @@ bool Damage_Type_From_Name(const char *name, int *dam_type)
 // 0x49E150
 char *Damage_Type_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageType");
-	FAIL_IF(a >= DAMTYPE_COUNT) return Bounded_Strcpy(buffer, size, "BadDamageType");
-	Bounded_Strcpy(buffer, size, DamageTypeNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageType");
+	FAIL_IF(a >= DAMTYPE_COUNT) return Safe_Strncpy(buffer, size, "BadDamageType");
+	Safe_Strncpy(buffer, size, DamageTypeNames[a]);
 	return buffer;
 }
 
@@ -345,9 +345,9 @@ bool Damage_Mark_Type_From_Name(const char *name, int *type)
 // 0x49E3C0
 char *Damage_Mark_Type_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageMarkType");
-	FAIL_IF(a > DAMAGE_MARK_TYPE_BLOTCH) return Bounded_Strcpy(buffer, size, "BadDamageMarkType");
-	Bounded_Strcpy(buffer, size, DamageMarkTypeNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageMarkType");
+	FAIL_IF(a > DAMAGE_MARK_TYPE_BLOTCH) return Safe_Strncpy(buffer, size, "BadDamageMarkType");
+	Safe_Strncpy(buffer, size, DamageMarkTypeNames[a]);
 	return buffer;
 }
 
@@ -380,9 +380,9 @@ bool Damage_Spread_From_Name(const char *name, int *spread)
 // 0x49E500
 char *Damage_Spread_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageSpreadType");
-	FAIL_IF(a > DAMAGE_SPREAD_ONE_QUADRANT) return Bounded_Strcpy(buffer, size, "BadDamageSpreadType");
-	Bounded_Strcpy(buffer, size, DamageSpreadNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageSpreadType");
+	FAIL_IF(a > DAMAGE_SPREAD_ONE_QUADRANT) return Safe_Strncpy(buffer, size, "BadDamageSpreadType");
+	Safe_Strncpy(buffer, size, DamageSpreadNames[a]);
 	return buffer;
 }
 
@@ -397,6 +397,6 @@ char *Damage_Spread_Name(char *buffer, int size, int a)
 //   caller (workflow.md 3.1.2); Damage_Spread_From_Name (line 376) is inlined in it. 0x49D760 is placed by position
 //   (no assert): it frees the vector the file owns.
 // - Nothing in the client calls Load_Damage_Types or the accessors; only Unknown_49E210 has a caller
-//   (UIItemExaminationTitleClass::Set_Subtitles 0x53A2F0). The tables: 0xB727E8 (the names, NULL-ended), 0xB72810 (the
+//   (ItemExaminationTitleClass::Set_Subtitles 0x53A2F0). The tables: 0xB727E8 (the names, NULL-ended), 0xB72810 (the
 //   display names, "" for the last three), 0xB72834 (the marks, NULL-ended), 0xB72848 (the spreads, NULL-ended).
 // - Has_Application_Interval returns an int (mov eax, 1), not a bool.

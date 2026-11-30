@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef GD_ROBJ_H  // NAME 3 [gd_robj.h]: header name assumed from the client's gd_robj.cpp
+#ifndef GD_ROBJ_H  // NAME 2 d24 [gd_robj.h]: header name assumed from the client's gd_robj.cpp
 #define GD_ROBJ_H
 
 #include "always.h"
@@ -26,7 +26,7 @@
 class RenderObjClass;
 class FontSys;
 
-class RenderObjGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [RenderObjGadgetClass]: class-from-file (D24) for app\Client\gd_robj.cpp
+class RenderObjGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [RenderObjGadgetClass]: class-from-file (D24) for app\Client\gd_robj.cpp
 {
 public:
 	RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66BDF0  // NAME 1 [robj, layer, mask]: what it does with them
@@ -44,29 +44,29 @@ public:
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
 	virtual void Unknown_80(int arg) {}									// +0x80 0x51AD60 (0x611BD0: the bar it comes off)  // NAME 1 [arg]: neutral
 	virtual void Unknown_84(int arg) {}									// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 [arg]: neutral
-	virtual bool Unknown_88() { return(false); }						// +0x88 0x51ADA0
-	virtual void Unknown_8C(bool on);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 1 [on]: neutral
-	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 1 [texture]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_On_Shortcut_Bar() { return(false); }						// +0x88 0x51ADA0	// NAME 5 thunk confirmed; was Unknown_88
+	virtual void Unknown_8C(bool hidden);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 3 agree qwen+sonnet [hidden]; was on: neutral
+	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 5 thunk [texture 3 agree]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture) / thunk order confirmed, binary.md 5.11
 	virtual void Set_Render_Obj(RenderObjClass *robj);					// +0x94 0x66C000 (the flags carried over to the new model)  // NAME 2: as Peek_Render_Obj; NAME 1 [robj]: neutral
-	virtual void Unknown_98(FontSys *style);						// +0x98 0x66C1E0 (+0x34, referenced)  // NAME 1 [style]: its type
+	virtual void Set_Font_Style(FontSys *style);						// +0x98 0x66C1E0 (+0x34, referenced)  // NAME 3 agree qwen+sonnet [style 1 neutral]; was Unknown_98: its type
 	virtual Vector3 Unknown_9C();										// +0x9C 0x66C860 (0.35 grey: the highlight's colour)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x66C890 (white: the colour without it)
 
-	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 3: the FAIL_IF's
+	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 2 builder: the FAIL_IF's
 	void Unknown_66C220(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10)  // NAME 1 [r, g, b]: neutral
-	void Unknown_66C260(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 1 [color]: neutral
-	void Unknown_66C2A0(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)  // NAME 1 [opacity]: as ro_funcs.cpp's
+	void Unknown_66C260(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 3 agree qwen+sonnet [color]: neutral
+	void Set_Opacity(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)	// NAME 5 thunk probable [opacity 3 agree]; was Unknown_66C2A0
 	void Unknown_66C2D0();												// 0x66C2D0 (the highlight on: slot +0x9C, the style's 0x6CE910)
 	void Unknown_66C360();												// 0x66C360 (the highlight off: slot +0xA0)
 	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5: thunk order probable, binary.md 5.11
 	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5: thunk order probable, binary.md 5.11
 
-	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 3: the assert's
+	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 2 builder: the assert's
 	FontSys *Unknown34;											// +0x34 (slot +0x98; hidden and highlighted with the model)
 	LayerClass Layer;													// +0x38 (0x24 bytes; slot +0x28 sets it)  // NAME 1: its type
-	unsigned char Unknown5C_00 : 1;										// +0x5C bit 0: highlighted (0x66C2D0 / 0x66C360)
-	unsigned char Unknown5C_01 : 1;										// +0x5C bit 1: in the layer's scene (slots +0x74 / +0x78)
-	unsigned char Unknown5C_02 : 1;										// +0x5C bit 2: hidden (slot +0x8C)
+	unsigned char Highlighted : 1;										// +0x5C bit 0: highlighted (0x66C2D0 / 0x66C360)	// NAME 3 agree qwen+sonnet; was Unknown5C_00
+	unsigned char InScene : 1;										// +0x5C bit 1: in the layer's scene (slots +0x74 / +0x78)	// NAME 3 agree qwen+sonnet; was Unknown5C_01
+	unsigned char Hidden : 1;										// +0x5C bit 2: hidden (slot +0x8C)	// NAME 3 agree qwen+sonnet; was Unknown5C_02
 	unsigned char Unknown5C_03 : 1;										// +0x5C bit 3 (the constructors set it; slot +0x24 answers only with it)
 };
 

@@ -54,26 +54,26 @@ int GadgetPacketClass::Print(char *buffer, int)
 
 Packet_0068Class::Packet_0068Class(int unknown18, int function, char *name) :
 	GadgetPacketClass(function, name),
-	Unknown18(unknown18)
+	AvatarID(unknown18)
 {
 }
 
 Packet_0068Class::Packet_0068Class(PacketClass *raw) :
 	GadgetPacketClass(raw),
-	Unknown18(0)
+	AvatarID(0)
 {
-	raw->Get(&Unknown18, sizeof(Unknown18));
+	raw->Get(&AvatarID, sizeof(AvatarID));
 }
 
 int Packet_0068Class::Get_Data_Size()
 {
-	return(GadgetPacketClass::Get_Data_Size() + sizeof(Unknown18));
+	return(GadgetPacketClass::Get_Data_Size() + sizeof(AvatarID));
 }
 
 PacketClass *Packet_0068Class::Encode()
 {
 	PacketClass *raw = GadgetPacketClass::Encode();
-	raw->Add(&Unknown18, sizeof(Unknown18));
+	raw->Add(&AvatarID, sizeof(AvatarID));
 	return(raw);
 }
 

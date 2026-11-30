@@ -3,12 +3,12 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\shared\auth_product.h"
-DeleteCharacterPacketClass::DeleteCharacterPacketClass(__int64 unknown10, int unknown18, const char *unknown1c, __int64 unknown60) :
+DeleteCharacterPacketClass::DeleteCharacterPacketClass(__int64 unknown10, int unknown18, const char *name, __int64 unknown60) :
 	Unknown10(unknown10),
 	Unknown18(unknown18),
 	Unknown60(unknown60)
 {
-	strcpy(Unknown1C, unknown1c);
+	strcpy(Unknown1C, name);
 }
 
 DeleteCharacterPacketClass::DeleteCharacterPacketClass(PacketClass *raw)

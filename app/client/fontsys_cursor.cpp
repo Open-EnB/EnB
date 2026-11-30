@@ -4,15 +4,15 @@
 #include "font32bit.h"
 #include "..\shared\g_assert.h"
 
-// local_interface_sort.cpp's sort object (8 bytes; constructor 0x6E0E80 over an interface, destructor 0x6E18B0), as intrface.cpp's
-class LocalInterfaceSort  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	LocalInterfaceSort(InterfaceClass *iface);		// 0x6E0E80  // NAME 1 [iface]: neutral
-	~LocalInterfaceSort();							// 0x6E18B0
+#include "local_interface_sort.h"
 
-	char Unknown00[8];
-};
+
+
+
+
+
+
+
 
 #include "..\shared\unknown_4a1590.h"
 
@@ -24,7 +24,7 @@ RefCountPtr<FontSysCursor> Unknown_685680(InterfaceClass *iface, const RefCountP
 FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown) :
 	Rectangle3DClass(Vector4(0, 0.7f, 0.1f, 0.5f), Vector4(0, 0, 1, 1)),
 	Scene(NULL),
-	Iface(iface)
+	Interface(iface)
 {
 	SortLevel = 1;
 	Disable_Sort();
@@ -33,13 +33,13 @@ FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjC
 FontSysCursor::~FontSysCursor()
 {
 	Hide();
-	Iface = NULL;
+	Interface = NULL;
 }
 
 
 
 
-void FontSysCursor::Unknown_685A30(const RefCountPtr<SceneClass> &scene)
+void FontSysCursor::Set_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	if (Peek_Scene()) {
 		Remove();
@@ -77,7 +77,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 
 	FAIL_IF(!line) return;
 	if (!Peek_Scene()) {
-		LocalInterfaceSort sort(Iface);
+		LocalInterfaceSort sort(Interface);
 		Add(Scene.Peek());
 	}
 
@@ -91,7 +91,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 	Set_Sort_Level(level);
 
 	char *buffer = new char[cursorpos + 2];
-	Bounded_Strcpy(buffer, cursorpos + 2, text);
+	Safe_Strncpy(buffer, cursorpos + 2, text);
 	char c = buffer[cursorpos];
 	int width = (int)(c ? style->Font->Get_Char_Width(c, 640.0f) : style->Font->Get_Char_Width('n', 640.0f)) + 1;
 	if (width < 2) {

@@ -19,16 +19,16 @@ CameraController01Class::~CameraController01Class()
 // @0x794590
 void CameraController01Class::Start()
 {
-	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
-	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
+	Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
+	Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
 	Unknown0C = true;
 }
 
 // @0x7945E0
 void CameraController01Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_08(pos, rot);
-	if (!Unknown0C && Client->CameraMode) {
+	Client->CameraManager->Get_Player_Chase_Camera_Module()->Update_Camera(pos, rot);
+	if (!Unknown0C && Client->CurrentCameraMode) {
 		*mode = 1;
 	} else {
 		*mode = 2;
@@ -40,7 +40,7 @@ void CameraController01Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 // @0x794670
 void CameraController01Class::Stop()
 {
-	Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+	Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 }
 
 /*

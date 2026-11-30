@@ -38,7 +38,7 @@
 #pragma once
 #endif
 
-#ifndef CORDCON_H  // NAME 3 [cordcon.h]: header name assumed from the client's cordcon.cpp
+#ifndef CORDCON_H  // NAME 2 d24 [cordcon.h]: header name assumed from the client's cordcon.cpp
 #define CORDCON_H
 
 #include <vector>
@@ -343,8 +343,8 @@ public:
 	~CordMessage();			// 0x85BEA0
 	void Free();					// 0x85BEC0: deletes Data and Fragments
 
-	Xtime SentTime;					// NAME 2: +0x00 the last send (day 0 = never, or a resend asked for)
-	int SendCount;					// NAME 2: +0x08 0 = never sent
+	Xtime SendTime;					// NAME 3 agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for)
+	int SendCount;					// NAME 3 agree qwen+sonnet: +0x08 0 = never sent
 	unsigned int Length;			// NAME 2: +0x0C this record's bytes (a fragment's)
 	unsigned int TotalLength;		// NAME 2: +0x10 the whole message's
 	int Priority;					// NAME 2: +0x14
@@ -352,8 +352,8 @@ public:
 	unsigned char *Data;			// NAME 2: +0x1C
 	unsigned char *Fragments;		// NAME 2: +0x20 received: one flag per fragment
 	unsigned int Time;				// NAME 2: +0x24 received: when complete (0 = not yet)
-	int FragIndex;					// NAME 2: +0x28 sent
-	int Flags;						// NAME 2: +0x2C bit 0 fragmented, bit 1 first on the channel (block flag 0x20)
+	int FragmentIndex;					// NAME 3 agree qwen+sonnet; was FragIndex: +0x28 sent
+	int Flags;						// NAME 3 agree qwen+sonnet: +0x2C bit 0 fragmented, bit 1 first on the channel (block flag 0x20)
 };
 
 // One channel of a connection (0x78 bytes; constructor 0x84DFC0, made 8 or 2 at a time when a
@@ -374,14 +374,14 @@ public:
 	int Priority;								// NAME 2: +0x0C
 	std::vector<CordMessage> Queue;		// NAME 2: +0x10 written, not sent
 	std::vector<CordMessage> Sent;			// NAME 2: +0x20 sent, waiting for an ack
-	int Written;								// NAME 2: +0x30
+	int MessageCount;								// NAME 3 agree qwen+sonnet; was Written: +0x30
 	unsigned int Delivered;						// NAME 2: +0x34 mode 3: the next sequence number read() delivers
 	unsigned int Expected;						// NAME 2: +0x38 mode 3: the first sequence number not received in order
 	unsigned int NextSequenced;					// NAME 2: +0x3C mode 4: older ones are dropped
-	unsigned int LastSeq;						// NAME 2: +0x40
-	CordListClass<CordMessage> Incoming;	// NAME 2: +0x44 received, not read
+	unsigned int LastReceivedSeq;						// NAME 3 agree qwen+sonnet; was LastSeq: +0x40
+	CordListClass<CordMessage> ReceiveList;	// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
 	ArrayList<unsigned int> ToAck;			// NAME 2: +0x58
-	ArrayList<unsigned int> Missing;		// NAME 2: +0x64 resend requests to send
+	ArrayList<unsigned int> ResendRequests;		// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send
 	int Index;									// NAME 2: +0x70
 	bool IsClosed;								// +0x74 NAME 2: write() refuses while set; the constructor sets it, openc clears it
 };
@@ -411,15 +411,15 @@ public:
 	int PeerWindow;						// NAME 2: +0x04 0xFFFFFFF
 	int Threshold;						// NAME 2: +0x08 0x7FFFFFFF: slow start below it
 	int MaxWindow;						// NAME 2: +0x0C the constructor's argument
-	int InFlight;						// NAME 2: +0x10 bytes sent, not acked
+	int BytesInFlight;						// NAME 3 agree qwen+sonnet; was InFlight: +0x10 bytes sent, not acked
 	int RateLimit;						// NAME 2: +0x14 bytes per second (0xFFFFFFF)
 	Xtime RoundStart;					// NAME 2: +0x18
 	int Round;							// NAME 2: +0x20
 	int RoundTrip;						// NAME 2: +0x24 ms, 300 at first
 	ArrayList<int> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only)
-	int LastPeak;						// NAME 2: +0x34 the last round's InFlight peak
+	int LastPeak;						// NAME 2: +0x34 the last round's BytesInFlight peak
 	int Peak;							// NAME 2: +0x38
-	Xtime SecondStart;					// NAME 2: +0x3C
+	Xtime RateWindowStart;					// NAME 3 agree qwen+sonnet; was SecondStart: +0x3C
 	int LastSecondBytes;				// NAME 2: +0x44
 	int SecondBytes;					// NAME 2: +0x48 bytes sent this second
 };
@@ -461,26 +461,26 @@ public:
 	void Decrypt_Data(unsigned char *data, int len, unsigned short counter);			// 0x854ED0 NAME 2: Encrypt_Data's other half (RC4: the same call; no caller in the client)
 	void Set_Header_CRC(unsigned char *data, int len);								// 0x854F00 (its profile string; inlined in pumpInternal, no caller)
 	public: void Queue_Empty_Message();														// 0x855100 NAME 2: what it does (inlined in pump, no caller)
-	int Unknown_84FA80();															// 0x84FA80 (D10: returns 500, CORD_MAX_PACKET; no caller)
+	int Get_Max_Packet_Size();															// 0x84FA80 (D10: returns 500, CORD_MAX_PACKET; no caller)	// NAME 3 agree qwen+sonnet; was Unknown_84FA80
 	bool examinePacket(unsigned char *data, int datalen);								// 0x8514D0
 	bool buildHeader(unsigned char *out, int *len, unsigned short *counter);			// 0x8551F0
 	bool buildMsgHeader(unsigned char *out, int *len, int size, int channel, unsigned int seq,
-		int frag, int flags);												// 0x854FC0 (frag, flags: ints, pumpInternal 0x853A30 pushes FragIndex / Flags as dwords)
+		int frag, int flags);												// 0x854FC0 (frag, flags: ints, pumpInternal 0x853A30 pushes FragmentIndex / Flags as dwords)
 
-	CordChannel *Get_Channel(int channel);	// NAME 2: grows Channels_ as the client does
+	CordChannel *Get_Channel(int channel);	// NAME 3 agree qwen+sonnet: grows Channels_ as the client does
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0
 	int Pending_Messages();	// NAME 2: what it counts
 	// The counts the game's connection reads (UDPConnectionClass::Receive / Get_Stats). 0x84FDE0
 	void getStats(int *messages_sent, int *packets_in, int *bytes_sent, int *bytes_read, int *resends,
-		int *dup_acks, unsigned int *window, unsigned int *in_flight, unsigned int *round_trip, unsigned int *quality, int *idle);	// NAME 1: after openc / read
+		int *dup_acks, unsigned int *window, unsigned int *in_flight, unsigned int *round_trip, unsigned int *quality, int *idle);	// NAME 1 neutral [idle 3 agree]: after openc / read
 	// Marks a channel closed (pump drops it); returns false. 0x8501A0
 	bool closec(int channel);	// NAME 1: after openc
 	// No socket, or state 4. 0x8501D0
-	bool Is_Closed();	// NAME 2: what it returns
+	bool Is_Closed();	// NAME 3 agree qwen+sonnet: what it returns
 	bool Unknown_850200();	// 0x850200 (D10: always false, no caller)
 
 	unsigned int Ip_;							// NAME 2: +0x00 (host order)
-	unsigned short Port_;						// NAME 2: +0x04
+	unsigned short Port_;						// NAME 3 agree qwen+sonnet: +0x04
 	int Session_;								// NAME 2: +0x08
 	unsigned short Unknown0C;					// +0x0C (the constructor's 4th argument)
 	UDP *Udp_;									// +0x10
@@ -488,34 +488,34 @@ public:
 	int Unknown18;								// +0x18
 	int Unknown1C;								// +0x1C
 	__int64 Key_;								// NAME 2: +0x20 the RC4 session key (Encrypt_Data tests it as one 64-bit value)
-	int OpenChannels_;							// NAME 2: +0x28
+	int OpenChannelCount;							// NAME 3 agree qwen+sonnet; was OpenChannels_: +0x28
 	std::vector<CordChannel *> Channels_;	// NAME 2: +0x2C
 	std::vector<CordChannel *> Active_;	// NAME 2: +0x3C channels in use, in first-use order
 	std::vector<CordChannel *> Ready_;		// NAME 2: +0x4C channels with received messages, in arrival order
-	int Queued_;								// NAME 2: +0x5C
-	int AcksPending_;							// NAME 2: +0x60
+	int QueuedMessageCount;								// NAME 3 agree qwen+sonnet; was Queued_: +0x5C
+	int PendingAcks;							// NAME 3 agree qwen+sonnet; was AcksPending_: +0x60
 	int ResendsPending_;						// NAME 2: +0x64
-	CordStatsClass *Stats_;						// NAME 2: +0x68 (constructor 0x85BF30)
-	int BytesSent_;								// NAME 2: +0x6C
-	int BytesResent_;							// NAME 2: +0x70
-	int BytesRead_;								// NAME 2: +0x74
-	int BytesAcked_;							// NAME 2: +0x78
-	int Resends_;								// NAME 2: +0x7C
-	int DupAcks_;								// NAME 2: +0x80
-	int MessagesSent_;							// NAME 2: +0x84
-	int PacketsIn_;								// NAME 2: +0x88
-	int PacketsOut_;							// NAME 2: +0x8C the datagram counter (the wire's bytes 3-4)
+	CordStatsClass *Stats_;						// NAME 3 agree qwen+sonnet: +0x68 (constructor 0x85BF30)
+	int BytesSent_;								// NAME 3 agree qwen+sonnet: +0x6C
+	int BytesResent_;							// NAME 3 agree qwen+sonnet: +0x70
+	int BytesRead_;								// NAME 3 agree qwen+sonnet: +0x74
+	int BytesAcked_;							// NAME 3 agree qwen+sonnet: +0x78
+	int Resends_;								// NAME 3 agree qwen+sonnet: +0x7C
+	int DupAcks_;								// NAME 3 agree qwen+sonnet: +0x80
+	int MessagesSent_;							// NAME 3 agree qwen+sonnet: +0x84
+	int PacketsIn_;								// NAME 3 agree qwen+sonnet: +0x88
+	int DatagramCounter;							// NAME 3 agree qwen+sonnet; was PacketsOut_: +0x8C the datagram counter (the wire's bytes 3-4)
 	int Quality_;								// NAME 2: +0x90 sent as the header byte: the running percentage of reliable sends that were resends (pumpInternal)
 	int HeaderIn_;								// NAME 2: +0x94 the peer's header byte
 	int Unknown98;								// +0x98
 	int ExpireCountdown_;						// NAME 2: +0x9C pumpInternal drops expired unreliable records every 8 calls
-	unsigned int LastSend_;						// NAME 2: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s)
+	unsigned int LastSendTime;						// NAME 3 agree qwen+sonnet; was LastSend_: +0xA0 time_t of the last datagram (pump: the keep-alive after 5 s)
 	unsigned int LastReceive_;					// NAME 2: +0xA4 time_t (pump: the idle close after 90 s)
-	unsigned int LastPump_;						// NAME 2: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_)
+	unsigned int LastPumpTime;						// NAME 3 agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_)
 	bool GoneAway_;								// NAME 2: +0xAC set by Go_Away: pump sends nothing
-	int CloseState_;							// NAME 2: +0xB0 0 open, 1 close asked, 2 CLOSE sent, 3 peer closing, 4 closed
-	unsigned int CloseSeq_;						// NAME 2: +0xB4
-	bool IsServer_;								// NAME 2: +0xB8
+	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 0 open, 1 close asked, 2 CLOSE sent, 3 peer closing, 4 closed
+	unsigned int CloseSeq_;						// NAME 3 agree qwen+sonnet: +0xB4
+	bool IsServer_;								// NAME 3 agree qwen+sonnet: +0xB8
 
 private:
 	void Add_Channels(int count);

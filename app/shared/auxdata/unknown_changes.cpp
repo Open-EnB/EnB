@@ -6,37 +6,37 @@
 
 // ------------------------------------------------------------------------- the visitors
 
-// Set_Sent(DeltaClass *)'s (vtable 0xAEB2F4): every field below as sent now
-class ChangeSentVisitorClass : public DeltaVisitorClass  // NAME 2: describes what it does
+// Mark_Sent(DeltaClass *)'s (vtable 0xAEB2F4): every field below as sent now
+class MarkSentVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; was ChangeSentVisitorClass: describes what it does
 {
 public:
-	ChangeSentVisitorClass(ChangeTableClass *table) : Table(table) {}
+	MarkSentVisitorClass(DeltaChangeTableClass *table) : Table(table) {}
 	virtual void Visit(DeltaContainer *delta);			// 0x4AB7D0
 	virtual void Visit(DeltaClass *delta);						// 0x4AB780
 
-	ChangeTableClass *Table;			// +0x04  // NAME 2: describes what it does
+	DeltaChangeTableClass *Table;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // the constructor's (vtable 0xAEB300): links the entries as the tree is and counts the leaves
 class ChangeBuildVisitorClass : public DeltaVisitorClass  // NAME 2: describes what it does
 {
 public:
-	ChangeBuildVisitorClass(ChangeTableClass *table) : Parent(0), Link(&Head), Count(0), Head(0), Table(table) {}
+	ChangeBuildVisitorClass(DeltaChangeTableClass *table) : Parent(0), Link(&Head), LeafCount(0), Head(0), Table(table) {}
 	virtual void Visit(DeltaContainer *delta);			// 0x4ABA70
 	virtual void Visit(DeltaClass *delta);						// 0x4ABA30
 
-	ChangeEntryClass *Parent;			// +0x04  // NAME 2: describes what it does
+	ChangeEntryClass *Parent;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 	ChangeEntryClass **Link;			// +0x08 where the next entry is linked  // NAME 2: describes what it does
-	unsigned int Count;					// +0x0C the leaves so far  // NAME 2: describes what it does
+	unsigned int LeafCount;					// +0x0C the leaves so far  // NAME 3 agree qwen+sonnet; was Count: describes what it does
 	ChangeEntryClass *Head;				// +0x10 the root's entry  // NAME 2: describes what it does
-	ChangeTableClass *Table;			// +0x14  // NAME 2: describes what it does
+	DeltaChangeTableClass *Table;			// +0x14  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // Scan's (vtable 0xAEB30C): walks the entries along with the tree
-class ChangeScanVisitorClass : public DeltaVisitorClass  // NAME 2: describes what it does
+class ScanVisitorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; was ChangeScanVisitorClass: describes what it does
 {
 public:
-	ChangeScanVisitorClass(ChangeEntryClass *entry) : Entry(entry) {}
+	ScanVisitorClass(ChangeEntryClass *entry) : Entry(entry) {}
 	virtual void Visit(DeltaContainer *delta);			// 0x4ABB80
 	virtual void Visit(DeltaClass *delta);						// 0x4ABCA0
 
@@ -45,7 +45,7 @@ public:
 
 // ------------------------------------------------------------------------- the table
 
-void ChangeTableClass::Unsent_Parents(ChangeEntryClass *entry)
+void DeltaChangeTableClass::Unsent_Parents(ChangeEntryClass *entry)
 {
 	for (ChangeEntryClass *parent = entry->Parent; parent != 0; parent = parent->Parent) {
 		if (entry->Changed) {
@@ -62,7 +62,7 @@ void ChangeTableClass::Unsent_Parents(ChangeEntryClass *entry)
 	}
 }
 
-void ChangeTableClass::Set_Sent(int id, unsigned int stamp)
+void DeltaChangeTableClass::Mark_Sent(int id, unsigned int stamp)
 {
 	ChangeEntryClass *entry = &Entries[id];
 	Unsent_Parents(entry);
@@ -73,21 +73,21 @@ void ChangeTableClass::Set_Sent(int id, unsigned int stamp)
 	entry->Stamp = stamp;
 }
 
-void ChangeTableClass::Set_Sent(DeltaClass *delta)
+void DeltaChangeTableClass::Mark_Sent(DeltaClass *delta)
 {
 	Unsent_Parents(&Entries[delta->Unknown7C]);
-	ChangeSentVisitorClass visitor(this);
+	MarkSentVisitorClass visitor(this);
 	delta->Accept(visitor);
 }
 
-void ChangeSentVisitorClass::Visit(DeltaClass *delta)
+void MarkSentVisitorClass::Visit(DeltaClass *delta)
 {
 	Table->Set_Entry_Sent(delta->Unknown7C, delta->Unknown70);
 }
 
-void ChangeSentVisitorClass::Visit(DeltaContainer *delta)
+void MarkSentVisitorClass::Visit(DeltaContainer *delta)
 {
-	ChangeTableClass *table = Table;
+	DeltaChangeTableClass *table = Table;
 	ChangeEntryClass *entry = &table->Entries[delta->Unknown7C];
 	unsigned int stamp = delta->Unknown70;
 	entry->Changed = 0;
@@ -99,7 +99,7 @@ void ChangeSentVisitorClass::Visit(DeltaContainer *delta)
 	Visit_Children(delta);
 }
 
-inline ChangeEntryClass *ChangeTableClass::Set_Entry_Sent(int id, unsigned int stamp)
+inline ChangeEntryClass *DeltaChangeTableClass::Set_Entry_Sent(int id, unsigned int stamp)
 {
 	ChangeEntryClass *entry = &Entries[id];
 	entry->Changed = 0;
@@ -110,27 +110,27 @@ inline ChangeEntryClass *ChangeTableClass::Set_Entry_Sent(int id, unsigned int s
 	return entry;
 }
 
-void ChangeTableClass::Set_Unsent(int id)
+void DeltaChangeTableClass::Clear_Sent(int id)
 {
 	ChangeEntryClass *entry = &Entries[id];
 	unsigned int sent = entry->Sent;
-	Set_Unsent(entry);
+	Clear_Sent(entry);
 	for (ChangeEntryClass *parent = entry->Parent; parent != 0; parent = parent->Parent) {
 		parent->Sent -= sent;
 	}
 }
 
-void ChangeTableClass::Set_Unsent(ChangeEntryClass *entry)
+void DeltaChangeTableClass::Clear_Sent(ChangeEntryClass *entry)
 {
-	for (ChangeEntryClass *child = entry->Child; child != 0; child = child->Next) {
+	for (ChangeEntryClass *child = entry->FirstChild; child != 0; child = child->Next) {
 		if (child->Sent) {
-			Set_Unsent(child);
+			Clear_Sent(child);
 		}
 	}
 	entry->Sent = 0;
 }
 
-ChangeTableClass::ChangeTableClass(DeltaContainer *root) : Root(0), Time(0), Delta(root)
+DeltaChangeTableClass::DeltaChangeTableClass(DeltaContainer *root) : Root(0), Time(0), Delta(root)
 {
 	Entries.resize(root->Unknown98, ChangeEntryClass());
 	ChangeBuildVisitorClass visitor(this);
@@ -144,7 +144,7 @@ void ChangeBuildVisitorClass::Visit(DeltaClass *delta)
 	entry->Parent = Parent;
 	*Link = entry;
 	Link = &entry->Next;
-	Count++;
+	LeafCount++;
 }
 
 void ChangeBuildVisitorClass::Visit(DeltaContainer *delta)
@@ -156,30 +156,30 @@ void ChangeBuildVisitorClass::Visit(DeltaContainer *delta)
 	entry->Is_Leaf = false;
 	ChangeEntryClass *parent = Parent;
 	ChangeEntryClass **link = Link;
-	unsigned int count = Count;
+	unsigned int count = LeafCount;
 	Parent = entry;
-	Link = &entry->Child;
+	Link = &entry->FirstChild;
 	Visit_Children(delta);
-	entry->Size = Count - count;
+	entry->Size = LeafCount - count;
 	Parent = parent;
 	Link = link;
 }
 
-ChangeTableClass::~ChangeTableClass()
+DeltaChangeTableClass::~DeltaChangeTableClass()
 {
 }
 
-void ChangeTableClass::Scan()
+void DeltaChangeTableClass::Scan()
 {
-	ChangeScanVisitorClass visitor(Root);
+	ScanVisitorClass visitor(Root);
 	Delta->Accept(visitor);
 }
 
-void ChangeScanVisitorClass::Visit(DeltaContainer *delta)
+void ScanVisitorClass::Visit(DeltaContainer *delta)
 {
 	ChangeEntryClass *entry = Entry;
 	if (entry->Stamp != delta->Unknown70) {
-		Entry = entry->Child;
+		Entry = entry->FirstChild;
 		int count = delta->Children.size();
 		for (int i = 0; i < count; i++) {
 			if (Entry->Included) {
@@ -196,7 +196,7 @@ void ChangeScanVisitorClass::Visit(DeltaContainer *delta)
 		unsigned int changed = 0;
 		unsigned int first = 0xFFFFFFFF;
 		unsigned int last = 0;
-		for (ChangeEntryClass *child = current->Child; child != 0; child = child->Next) {
+		for (ChangeEntryClass *child = current->FirstChild; child != 0; child = child->Next) {
 			if (child->Included && child->Changed) {
 				changed += child->Changed;
 				if (child->First < first) {
@@ -214,14 +214,14 @@ void ChangeScanVisitorClass::Visit(DeltaContainer *delta)
 	}
 }
 
-void ChangeScanVisitorClass::Visit(DeltaClass *delta)
+void ScanVisitorClass::Visit(DeltaClass *delta)
 {
 	if (Entry->Stamp != delta->Unknown70) {
 		Entry->Changed = 1;
 	}
 }
 
-void ChangeTableClass::Exclude(int id)
+void DeltaChangeTableClass::Exclude(int id)
 {
 	ChangeEntryClass *entry = &Entries[id];
 	if (entry->Included) {
@@ -237,12 +237,12 @@ void ChangeTableClass::Exclude(int id)
 	}
 }
 
-void ChangeTableClass::Include_All()
+void DeltaChangeTableClass::Include_All()
 {
 	Include(Root);
 }
 
-void ChangeTableClass::Include(ChangeEntryClass *entry)
+void DeltaChangeTableClass::Include(ChangeEntryClass *entry)
 {
 	if (entry == 0) {
 		return;
@@ -254,7 +254,7 @@ void ChangeTableClass::Include(ChangeEntryClass *entry)
 			parent->Dirty = true;
 		}
 	} else {
-		Include(entry->Child);
+		Include(entry->FirstChild);
 	}
 	Include(entry->Next);
 }

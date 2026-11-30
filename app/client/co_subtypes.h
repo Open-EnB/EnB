@@ -25,17 +25,17 @@ public:
 	virtual Vector3 Unknown_24();						// +0x24 0x70DD40 (the base's; also the proximity object's +0x34, thunk 0x70E2C0)
 	virtual Vector3 Unknown_2C();						// +0x2C 0x70DDE0 (the base's; also the proximity object's +0x40, thunk 0x70E2D0)
 	virtual float Get_Radius();							// +0x30 0x70DCD0 (Radius)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_34(float value);				// +0x34 0x70DCF0 (the base's, and the proximity object's +0x04 member)  // NAME 1 [value]: as the base's
+	virtual void Set_Radius(float radius);				// +0x34 0x70DCF0 (the base's, and the proximity object's +0x04 member)	// NAME 5 thunk confirmed [radius 3 agree]; was Unknown_34
 	virtual int Unknown_40();							// +0x40 0x70DCB0 (this)
 	virtual Vector3 Unknown_48();						// +0x48 0x70DD70 (slot +0x4C's x axis)
 	virtual Matrix3D Unknown_4C();						// +0x4C 0x70DDB0 (the base's slot +0x28 with thrust)
 
 	virtual DynamicObjectClass *Unknown_Dyn04();		// +0x04 0x70DC90 (this)
 	virtual unsigned Unknown_Dyn1C();					// +0x1C 0x70E1F0 (the client's +0x10BC / 100)
-	virtual int Unknown_Dyn20();						// +0x20 0x70E220 (Type)
+	virtual int Get_Type();						// +0x20 0x70E220 (Type)	// NAME 5 thunk probable; was Unknown_Dyn20
 	virtual const char *Get_Name();				// +0x30 0x70DD20 ('Unnamed ClientProximityObject')  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual float Unknown_Dyn44();						// +0x44 0x70DE10 (slot +0x2C's length)
-	virtual Vector3 Unknown_Dyn48();					// +0x48 0x70DE80 (the other frame's translation)
+	virtual Vector3 Get_Position();					// +0x48 0x70DE80 (the other frame's translation)	// NAME 3 agree qwen+sonnet; was Unknown_Dyn48
 	virtual Vector3 Unknown_Dyn4C();					// +0x4C 0x70DEC0 (the other frame's x axis)
 	virtual Matrix3D Unknown_Dyn50();					// +0x50 0x70DF00 (the other frame's transform)
 	virtual Vector3 Unknown_Dyn54();					// +0x54 0x70DF90 (the other frame's x axis, as +0x4C)
@@ -44,7 +44,7 @@ public:
 	virtual Vector3 Unknown_Dyn70();					// +0x70 0x70E040 (slot +0x4C)
 	virtual void Unknown_Dyn74(int a, int b, int c, int d);	// +0x74 0x70E070 (empty, ret 0x10)  // NAME 1 [a, b, c, d]: as the base's
 
-	Matrix3D Unknown1AC[2];								// +0x1AC by 0xBE350C (slot +0x20 writes this frame's, the proximity slots read the other)
+	Matrix3D Transforms[2];								// +0x1AC by 0xBE350C (slot +0x20 writes this frame's, the proximity slots read the other)	// NAME 3 agree qwen+sonnet; was Unknown1AC
 };
 
 // type 24 (constructor 0x70E2E0, vtables 0xB02294 / 0xB0227C / 0xB021B0, 0x224 bytes)
@@ -56,11 +56,11 @@ public:
 	virtual void Unknown_20();							// +0x20 0x70E4E0 (the base's, then the height above the ground)
 	virtual void Unknown_3C();							// +0x3C 0x70E530 (empty)
 	virtual int Unknown_44();							// +0x44 0x70E330 (this)
-	virtual void Unknown_Dyn68(Vector3 pos);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 1 [pos]: as the base's
+	virtual void Unknown_Dyn68(Vector3 position);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 3 agree qwen+sonnet [position]; was pos: as the base's
 	virtual void Unknown_Dyn6C(const Matrix3D &tm);		// +0x6C 0x70E460 (the base's, then the height above the ground)  // NAME 1 [tm]: as the base's
-	void Unknown_70E3B0(const Vector3 &pos);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 1 [pos]: what it reads
+	void Update_Height_Above_Ground(const Vector3 &position);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 3 agree qwen+sonnet [position 3 agree qwen+sonnet]; was Unknown_70E3B0: what it reads / was pos
 
-	float Unknown20C;									// +0x20C the height above the land's height field
+	float HeightAboveGround;									// +0x20C the height above the land's height field	// NAME 3 agree qwen+sonnet; was Unknown20C
 	char Unknown210[0x220 - 0x210];						// +0x210 (no function of the run touches it)
 	bool Unknown220;									// +0x220 false
 	char Unknown221[0x224 - 0x221];						// +0x221 (CREATE allocates 0x224 bytes)
@@ -76,13 +76,13 @@ public:
 	virtual void Unknown_14(UnknownB02C90Class *parent, int slot, int child_slot);	// +0x14 0x70E780 (attached: the parent's id, its slot's bone, captured)  // NAME 1 [parent, slot, child_slot]: as the base's
 	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot);	// +0x18 0x70E7D0 (detached: the bone released)  // NAME 1 [parent, slot, child_slot]: as the base's
 	virtual void Unknown_20();							// +0x20 0x70E850 (turns the parent's bone towards the target)
-	void Unknown_70E750(int id);						// 0x70E750 (cpacket.cpp's SET_TARGET 25 passes its TargetID)  // NAME 1 [id]: the packet's TargetID
+	void Set_Target(int id);						// 0x70E750 (cpacket.cpp's SET_TARGET 25 passes its TargetID)  // NAME 3 agree qwen+sonnet [id 1 neutral]; was Unknown_70E750: the packet's TargetID
 
-	int TargetID;										// +0x188 -1 (0x70E750: SET_TARGET's TargetID)  // NAME 2: what it holds
-	int ParentID;										// +0x18C -1 (0x70E780: the parent's GameID)  // NAME 2: what it holds
-	Matrix3D Unknown190;								// +0x190 identity (0x70E850: the aim's last rotation)
+	int TargetID;										// +0x188 -1 (0x70E750: SET_TARGET's TargetID)  // NAME 3 agree qwen+sonnet: what it holds
+	int ParentID;										// +0x18C -1 (0x70E780: the parent's GameID)  // NAME 3 agree qwen+sonnet: what it holds
+	Matrix3D LastAimRotation;								// +0x190 identity (0x70E850: the aim's last rotation)	// NAME 3 agree qwen+sonnet; was Unknown190
 	int Bone;											// +0x1C0 -1 (0x70E780: the parent's bone for the attachment slot)  // NAME 2: what it holds
-	Vector3 Unknown1C4;									// +0x1C4 (1, 0, 0) (0x70E850: the target's position while +0x1D0 is 1)
+	Vector3 TargetPosition;									// +0x1C4 (1, 0, 0) (0x70E850: the target's position while +0x1D0 is 1)	// NAME 3 agree qwen+sonnet; was Unknown1C4
 	float Unknown1D0;									// +0x1D0 1.0f (0x70E750 clears it)
 };
 

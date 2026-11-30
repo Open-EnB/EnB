@@ -14,13 +14,13 @@
 
 // A typed value reached through the pair (the float field's interface: vtable 0xAE78D0, the destructor
 // and three pure slots). The header the client has these in is not known.
-template<class T> class KVAccessorClass  // NAME 2: after the assert's parameter accessor (kv_pair.cpp); the class name describes it
+template<class T> class KVAccessorClass  // NAME 3 agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp); the class name describes it
 {
 public:
 	virtual ~KVAccessorClass() {}
 	virtual const T &Get() = 0;  // NAME 2: describes what it does
 	virtual void Set(const T &value) = 0;  // NAME 2: describes what it does
-	virtual KVAccessorClass<T> *Clone() const = 0;  // NAME 2: describes what it does
+	virtual KVAccessorClass<T> *Clone() const = 0;  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 #endif

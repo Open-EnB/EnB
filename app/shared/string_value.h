@@ -19,7 +19,7 @@ public:
 	virtual ~StringValueClass() {}									// +0x00 0x4A7F00
 	virtual const char *Get() const = 0;							// +0x04  // NAME 2: describes what it does
 	virtual void Set(const char *value) = 0;						// +0x08  // NAME 2: describes what it does
-	virtual StringValueClass *Clone() const = 0;					// +0x0C  // NAME 2: describes what it does
+	virtual StringValueClass *Clone() const = 0;					// +0x0C  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 #endif

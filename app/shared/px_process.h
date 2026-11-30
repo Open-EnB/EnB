@@ -44,11 +44,11 @@ public:
 
 	void Add(PxProcessNode *node);			// 0x455B70 (FAIL_IFs l.49 / 50: at the end)  // NAME 2: what it does
 	void Remove(PxProcessNode *node);		// 0x455BF0 (FAIL_IFs l.61 / 62)  // NAME 2: what it does
-	void Remove_All();						// 0x455C80 (no caller)  // NAME 2: what it does
+	void Clear();						// 0x455C80 (no caller)  // NAME 3 agree qwen+sonnet; was Remove_All: what it does
 	void Process();							// 0x455CC0 (every node's Process; no caller)  // NAME 2: what it does
 
 	static PxProcessList *Get_Current();				// 0x455CF0 (the stack's top)  // NAME 2: what it returns
-	static void Push(PxProcessList *process);			// 0x455D10 (SpaceClientClass::Init / Shutdown / Do_Frame)  // NAME 2 [process]: what it does
+	static void Push(PxProcessList *list);			// 0x455D10 (SpaceClientClass::Init / Shutdown / Do_Frame)  // NAME 3 agree qwen+sonnet [list]; was process: what it does
 	static void Pop();									// 0x455F60 (as above, at their ends)  // NAME 2: what it does
 
 	PxProcessNode Root;						// +0x00 (the client's name, the FAIL_IF 'Root.Next != &Root')

@@ -15,7 +15,7 @@ class RenderInfoClass;
 // releases it (both out of line in unknown_6bb7e0.cpp; co.cpp's list erase 0x701240 calls the destructor)
 struct UnknownB007A4PassStruct	// NAME 1: neutral (D10)
 {
-	UnknownB007A4PassStruct(const RefCountPtr<MaterialPassClass> &pass, bool flag) : Pass(pass), Unknown04(flag) {}	// (inline in 0x6BB8E0)  // NAME 1 [pass, flag]: what Unknown_6BB8E0 gets
+	UnknownB007A4PassStruct(const RefCountPtr<MaterialPassClass> &pass, bool flag) : Pass(pass), Unknown04(flag) {}	// (inline in 0x6BB8E0)  // NAME 1 [pass, flag]: what Add_Pass gets
 
 	RefCountPtr<MaterialPassClass> Pass;	// +0x00 (0x6BB7E0 pushes it)  // NAME 2: what it holds
 	bool Unknown04;							// +0x04 (0x6BB7E0: an override flag 4 when set; with a blending shader, the static sort)
@@ -27,10 +27,10 @@ public:
 	virtual ~UnknownB007A4Class() {}										// 0x6F3770 (scalar deleting 0x6F3740; co.cpp)
 	virtual bool Pre_Render(RenderObjClass *robj, RenderInfoClass &rinfo);	// 0x6BB7E0
 	virtual void Post_Render(RenderObjClass *robj, RenderInfoClass &rinfo);	// 0x6BB8B0
-	void Unknown_6BB8E0(const RefCountPtr<MaterialPassClass> &pass, bool flag);	// 0x6BB8E0 (the pass and its flag onto the list's front; eff_pass.cpp's Unknown_18)  // NAME 1 [pass, flag]: what Unknown_18 passes
-	void Unknown_6BBA20(const RefCountPtr<MaterialPassClass> &pass);			// 0x6BBA20 (the pass's first entry off the list; eff_pass.cpp's Unknown_20)  // NAME 1 [pass]: what Unknown_20 passes
+	void Add_Pass(const RefCountPtr<MaterialPassClass> &pass, bool flag);	// 0x6BB8E0 (the pass and its flag onto the list's front; eff_pass.cpp's Unknown_18)  // NAME 3 agree qwen+sonnet [pass 1 neutral, flag 1 neutral]; was Unknown_6BB8E0: what Unknown_18 passes
+	void Remove_Pass(const RefCountPtr<MaterialPassClass> &pass);			// 0x6BBA20 (the pass's first entry off the list; eff_pass.cpp's Unknown_20)  // NAME 3 agree qwen+sonnet [pass 1 neutral]; was Unknown_6BBA20: what Unknown_20 passes
 
-	std::list<UnknownB007A4PassStruct> Passes;	// +0x04  // NAME 2: what it holds
+	std::list<UnknownB007A4PassStruct> PassList;	// +0x04  // NAME 3 agree qwen+sonnet; was Passes: what it holds
 };
 
 #endif

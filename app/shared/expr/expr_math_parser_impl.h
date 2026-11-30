@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_MATH_PARSER_IMPL_H	// NAME 3 [expr_math_parser_impl.h]: header name assumed from the client's expr_math_parser_impl.cpp
+#ifndef __EXPR_MATH_PARSER_IMPL_H	// NAME 2 d24 [expr_math_parser_impl.h]: header name assumed from the client's expr_math_parser_impl.cpp
 #define __EXPR_MATH_PARSER_IMPL_H
 
 #include <string>
@@ -22,13 +22,13 @@
 #include "expr_math_parser.h"
 #include "expr_math_lexer.h"
 
-class ExprMathParserImplClass : public ExprMathParser	// NAME 3 [ExprMathParserImplClass]: from the file name
+class ExprMathParserImplClass : public ExprMathParser	// NAME 3 agree qwen+sonnet: from the file name
 {
 public:
-	struct GroupStruct	// NAME 3 [GroupStruct]: 0x14 bytes, one precedence level
+	struct OperatorGroupStruct	// NAME 3 agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level
 	{
-		int Type;							// NAME 3 [Type]: 0 prefix (Parse_Unary), else binary (Parse_Binary)
-		std::vector<std::string> Ops;		// NAME 3 [Ops]: from the argument 'ops'
+		int Type;							// NAME 2 builder [Type]: 0 prefix (Parse_Unary), else binary (Parse_Binary)
+		std::vector<std::string> Ops;		// NAME 2 builder [Ops]: from the argument 'ops'
 	};
 
 	void Add_Group(int type, const char *ops);							// 0x4D0AC0  // NAME 3 [Add_Group]
@@ -42,9 +42,9 @@ protected:
 	ExprMathTreeNode *Parse_Unary(ExprLexer *lex, int level);	// 0x4D13E0  // NAME 3 [Parse_Unary]
 	ExprMathTreeNode *Parse_Binary(ExprLexer *lex, int level);	// 0x4D1600  // NAME 3 [Parse_Binary]
 	bool Is_Operator(const ExprLexerToken &token, int level);		// 0x4D19E0  // NAME 3 [Is_Operator]
-	ExprLexerToken Peek(ExprLexer *lex);					// 0x4D1AC0  // NAME 3 [Peek]: skips type-0 tokens
+	ExprLexerToken Peek(ExprLexer *lex);					// 0x4D1AC0  // NAME 2 builder [Peek]: skips type-0 tokens
 
-	std::vector<GroupStruct> m_groups;
+	std::vector<OperatorGroupStruct> m_groups;
 };
 
 #endif

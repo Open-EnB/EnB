@@ -17,9 +17,9 @@
 #include "..\packets\pkgadget.h"
 #include "..\shared\g_assert.h"
 #include "aabox.h"
+#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds
+#include "..\input\input.h"	// Unknown_42EC60
 
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock
-bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
 
 // 0x51C800's element: unknown_51c800.h (the line count kept for the FAIL_IFs below)
 #include "unknown_51c800.h"
@@ -63,11 +63,11 @@ bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or k
 ToolTipClass::ToolTipClass(UIViewClass *view) :
 	View(view),
 	CurGadget(NULL),
-	Unknown08(0),
+	ShowTime(0),
 	Unknown0C(false),
 	Unknown0D(false),
 	Unknown0E(false),
-	Unknown0F(false),
+	NoDelayScale(false),
 	Hides(0),
 	Window(),
 	Unknown18(0.0f, 0.0f)
@@ -83,7 +83,7 @@ ToolTipClass::ToolTipClass(UIViewClass *view) :
 
 ToolTipClass::~ToolTipClass()
 {
-	Unknown_6AB930(NULL);
+	Set_Current_Gadget(NULL);
 	for (int i = 0; i < MAX_LINES; i++) {
 		REF_PTR_RELEASE(Lines[i]);
 	}
@@ -92,39 +92,39 @@ ToolTipClass::~ToolTipClass()
 
 
 
-void ToolTipClass::Unknown_6AB5B0() {
+void ToolTipClass::Update() {
 	if (Hides != 0 || View == NULL || View->Unknown2C == NULL) {
 		return; }
-	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(View->Unknown2C, false, true);
+	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(View->Unknown2C, false, true);	// NAME 3 agree qwen+sonnet
 	if (gadget == NULL) {
 		UIViewClass *view = View;
 		gadget = GadgetClass::Unknown_65F5F0(view->Unknown2C, false, false);
 	}
 	if (gadget != NULL) {
-		const char *text = Unknown0E ? gadget->Unknown24 : gadget->Get_Unknown14();
+		const char *text = Unknown0E ? gadget->Unknown24 : gadget->Get_Tooltip_Text();
 		if (text == NULL) {
 			gadget = NULL;
 		} }
 	if (gadget != CurGadget) {
-		Unknown_6AB930(gadget);
+		Set_Current_Gadget(gadget);
 		return; }
 	if (CurGadget == NULL) {
 		return;
 	}
 	if (!Unknown0D && (Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget)) {
-		Unknown_6ABC10();
-		Unknown08 = Unknown_Get_Ticks();
+		Hide_Window();
+		ShowTime = Get_Milliseconds();
 		int delay = (gadget->Is_Unknown2C_06() ? 30 : 1200) * 2;
-		if (!Unknown0F) {
+		if (!NoDelayScale) {
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
 		}
-		Unknown08 += delay;
+		ShowTime += delay;
 	}
 	if (Unknown0C) {
 		CurGadget->Unknown_20(0);
-		if (CurGadget->Is_Unknown2C_07()) {
-			Unknown_6ABC10();
-			Unknown_6ABC60();
+		if (CurGadget->Is_Tooltip_Changed()) {
+			Hide_Window();
+			Show_Window();
 		} else {
 			Unknown_6ABE90();
 		}
@@ -132,10 +132,10 @@ void ToolTipClass::Unknown_6AB5B0() {
 		if (Window->Peek_Scene() == NULL) {
 			Window->Add_To_Scene((SceneClass *)View->Unknown_50());
 		}
-	} else if (Unknown08 <= Unknown_Get_Ticks()) {
-		Unknown_6ABC60();
+	} else if (ShowTime <= Get_Milliseconds()) {
+		Show_Window();
 	}
-	CurGadget->Unknown2C_07 = false;
+	CurGadget->TooltipChanged = false;
 }
 
 
@@ -188,15 +188,15 @@ bool ToolTipClass::Unknown_6AB850()
 bool ToolTipClass::Unknown_6AB890()
 {
 	Hides++;
-	Unknown_6AB930(NULL);
+	Set_Current_Gadget(NULL);
 	return(Hides == 1);
 }
 
 
-void ToolTipClass::Unknown_6AB8C0()
+void ToolTipClass::Play_Hover_Sound()
 {
 	if (CurGadget) {
-		Unknown08 = Unknown_Get_Ticks();
+		ShowTime = Get_Milliseconds();
 		Unknown0D = true;
 	}
 }
@@ -205,29 +205,29 @@ void ToolTipClass::Unknown_6AB8C0()
 
 
 
-void ToolTipClass::Unknown_6AB8F0(DestroyGadgetEvent *event, GadgetClass *gadget)
+void ToolTipClass::On_Gadget_Destroyed(DestroyGadgetEvent *event, GadgetClass *gadget)
 {
 	FAIL_IF(CurGadget != gadget) {
 		return;
 	}
-	Unknown_6AB930(NULL);
+	Set_Current_Gadget(NULL);
 }
-static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view) { SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent> callback(view, &ToolTipClass::Unknown_6AB8F0); map.Remove(gadget, callback); } static inline void Unknown_Remove_Destroy(GadgetClass *gadget, ToolTipClass *view) { Unknown_Remove_Callback(GadgetClass::Get_Signal_Map(), gadget, view); }	// NAME 1: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
+static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view) { SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent> callback(view, &ToolTipClass::On_Gadget_Destroyed); map.Remove(gadget, callback); } static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view) { Unknown_Remove_Callback(GadgetClass::Get_Signal_Map(), gadget, view); }	// NAME 3 agree qwen+sonnet [Unknown_Remove_Callback 1 neutral, callback 1 neutral, gadget 3 agree]; was Unknown_Remove_Destroy: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
 
 
-void ToolTipClass::Unknown_6AB930(GadgetClass *gadget)
+void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 {
 	if (CurGadget) {
 		if (Unknown0E) {
 			UIViewClass *view = View->Unknown_20();
 			if (view && ((Unknown65B810ViewClass *)view)->Client) {
 				SpaceClientClass *client = ((Unknown65B810ViewClass *)view)->Client;
-				char *name = CurGadget->Unknown24; client->Send_Packet(&Packet_0068Class(client->Get_Avatar_ID(), 0x10, name)); // NAME 1 [name]: the gadget's packet name
+				char *name = CurGadget->Unknown24; client->Send_Packet(&Packet_0068Class(client->Get_Avatar_ID(), 0x10, name)); // NAME 3 agree qwen+sonnet: the gadget's packet name
 
 			}
 		}
-		Unknown_6ABC10();
-		Unknown_Remove_Destroy(CurGadget, this);
+		Hide_Window();
+		Remove_Destroy_Callback(CurGadget, this);
 	}
 	Unknown0D = false;
 	Unknown0E = false;
@@ -236,21 +236,21 @@ void ToolTipClass::Unknown_6AB930(GadgetClass *gadget)
 		gadget->Unknown_20(1);
 		LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
 		if (mouse) {
-			Vector2 pos(mouse->Unknown14, mouse->Unknown18);
+			Vector2 pos(mouse->Unknown14, mouse->Y);
 			if (Unknown18 != pos) {
 				Unknown18 = pos;
 				CurGadget = NULL;
-				Unknown08 = 0;
+				ShowTime = 0;
 				return;
 			}
 		}
-		Unknown08 = Unknown_Get_Ticks();
+		ShowTime = Get_Milliseconds();
 		int delay = gadget->Is_Unknown2C_06() ? 30 : 1200;
-		if (!Unknown0F) {
+		if (!NoDelayScale) {
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
 		}
-		Unknown08 += delay;
-		GadgetClass::Get_Signal_Map().Add(CurGadget, this, &ToolTipClass::Unknown_6AB8F0);
+		ShowTime += delay;
+		GadgetClass::Get_Signal_Map().Add(CurGadget, this, &ToolTipClass::On_Gadget_Destroyed);
 		if (Unknown_42EC60(0x12, 0)) {
 			if (CurGadget->Unknown24) {
 				UIViewClass *view = View->Unknown_20();
@@ -258,16 +258,16 @@ void ToolTipClass::Unknown_6AB930(GadgetClass *gadget)
 					Unknown0E = ((Unknown65B810ViewClass *)view)->Client->DebugMode;
 				}
 			}
-			Unknown_6AB8C0();
+			Play_Hover_Sound();
 		}
 	} else {
-		Unknown08 = 0;
+		ShowTime = 0;
 	}
 }
 
 
 
-void ToolTipClass::Unknown_6ABC10()
+void ToolTipClass::Hide_Window()
 {
 	if (Unknown0C) {
 		Window->Remove_All(false);
@@ -304,22 +304,22 @@ void ToolTipClass::Unknown_6ABC10()
 
 
 
-void ToolTipClass::Unknown_6ABC60()
+void ToolTipClass::Show_Window()
 {
 	if (Unknown0C || CurGadget == NULL || View == NULL) {
 		return;
 	}
-	const RefCountPtr<Font32Bit> &font = Lines[0]->Font; // NAME 1: alias of the first line's font for the splitter
+	const RefCountPtr<Font32Bit> &font = Lines[0]->Font; // NAME 3 agree qwen+sonnet: alias of the first line's font for the splitter
 	FontSplitStringClass split(font);
 	int width = 100;
-	GadgetClass *gadget; // NAME 1: selected current gadget, read in the chosen branch
+	GadgetClass *gadget; // NAME 3 agree qwen+sonnet: selected current gadget, read in the chosen branch
 	const char *text;
 	if (Unknown0E) {
 		gadget = CurGadget;
 		text = gadget->Unknown24;
 	} else {
 		gadget = CurGadget;
-		text = gadget->Get_Unknown14();
+		text = gadget->Get_Tooltip_Text();
 	}
 	int lines = MAX_LINES;
 	int tries;
@@ -341,7 +341,7 @@ void ToolTipClass::Unknown_6ABC60()
 fits:
 	for (int i = 0; i < lines; i++) {
 		Lines[i]->Change_Text(split.Get(i), 2);
-		Lines[i]->Unknown_6CE910(!CurGadget->Is_Enabled());
+		Lines[i]->Set_Has_Focus(!CurGadget->Is_Enabled());
 		DynamicWindowElement *element = new Unknown51C800Class(Lines[i], 6);
 		Window->Add_Object(element, i);
 		element->Release_Ref();
@@ -359,7 +359,7 @@ void ToolTipClass::Unknown_6ABE90()
 	LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
 	if (mouse) {
 		Vector2 coords;
-		View->Unknown_65B650(Vector2(mouse->Unknown14, mouse->Unknown18), &coords);
+		View->Unknown_65B650(Vector2(mouse->Unknown14, mouse->Y), &coords);
 		Vector2 size = Window->Get_Min_Size();
 		Window->Layout_Size(size);
 		coords.X = size.X * 0.5f + coords.X;

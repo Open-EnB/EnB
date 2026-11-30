@@ -11,11 +11,11 @@
 #pragma once
 #endif
 
-#ifndef OPPOSED_ROLL_ODDS_H  // NAME 3 [opposed_roll_odds.h]: the header of opposed_roll_odds.cpp
+#ifndef OPPOSED_ROLL_ODDS_H  // NAME 2 d24 [opposed_roll_odds.h]: the header of opposed_roll_odds.cpp
 #define OPPOSED_ROLL_ODDS_H
 
-float Opposed_Roll_Odds(int M, int N);					// 0x4F25D0 (FAIL_IF l.8, 9)  // NAME 3 [Opposed_Roll_Odds]: the file's name; [M, N]: the FAIL_IFs'
-float Opposed_Roll_Odds(int M, int N, int C);			// 0x4F2670 (FAIL_IF l.21, 22, 23)  // NAME 3 [Opposed_Roll_Odds]: the file's name; [M, N, C]: the FAIL_IFs'
-float Opposed_Roll_Odds(int M, int N, float scale);		// 0x4F27B0 (FAIL_IF l.50, 51)  // NAME 3 [Opposed_Roll_Odds]: the file's name; [M, N]: the FAIL_IFs'; NAME 1 [scale]: what it does
+float Opposed_Roll_Odds(int M, int N);					// 0x4F25D0 (FAIL_IF l.8, 9)  // NAME 2 d24 [Opposed_Roll_Odds]: the file's name; [M, N]: the FAIL_IFs'
+float Opposed_Roll_Odds(int M, int N, int C);			// 0x4F2670 (FAIL_IF l.21, 22, 23)  // NAME 2 d24 [Opposed_Roll_Odds]: the file's name; [M, N, C]: the FAIL_IFs'
+float Opposed_Roll_Odds(int M, int N, float scale);		// 0x4F27B0 (FAIL_IF l.50, 51)  // NAME 2 d24 [Opposed_Roll_Odds]: the file's name; [M, N]: the FAIL_IFs'; NAME 1 [scale]: what it does
 
 #endif

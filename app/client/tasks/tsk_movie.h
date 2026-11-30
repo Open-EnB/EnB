@@ -15,27 +15,27 @@
 #pragma once
 #endif
 
-#ifndef TSK_MOVIE_H  // NAME 3 [tsk_movie.h]: header name assumed from the client's tsk_movie.cpp
+#ifndef TSK_MOVIE_H  // NAME 2 d24 [tsk_movie.h]: header name assumed from the client's tsk_movie.cpp
 #define TSK_MOVIE_H
 
 #include <string>
 #include <vector>
 #include "..\..\kernel\kernel.h"
 
-class MovieTaskClass : public KernelTaskClass		// NAME 3: after tsk_movie.cpp and LoginTaskClass (D24)
+class MovieTaskClass : public KernelTaskClass		// NAME 3 agree qwen+sonnet: (2 d24) / after tsk_movie.cpp and LoginTaskClass (D24)
 {
 public:
-	MovieTaskClass();									// 0x76BF40
+	MovieTaskClass();									// 0x76BF40	// NAME 3 agree qwen+sonnet
 	virtual ~MovieTaskClass();							// 0x76C030 (scalar deleting 0x76C000)
 	virtual bool Accept_Focus();						// +0x28 0x76C140: starts the current movie
 	virtual bool Yield_Focus();							// +0x2C 0x76C1C0: only after the last movie
 	virtual void Run();									// +0x30 0x76C430: the next movie, or removes itself
-	virtual int Get_Interval();							// +0x34 0x76C200
+	virtual int Get_Run_Interval();							// +0x34 0x76C200	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual void Pre_Run();								// +0x38 0x76C4D0: the input (skip)
 	virtual void Render();								// +0x3C 0x76C230
-	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x76BFE0
+	virtual bool Should_Delete() { return true; }	// +0x44 0x76BFE0	// NAME 5 thunk confirmed; was Delete_On_Remove
 
-	void Add_Movie(const char *movie_name, unsigned long volume);	// 0x76C2C0 (the assert '!movie_name')  // NAME 2: what it does
+	void Add_Movie(const char *movie_name, unsigned long volume);	// 0x76C2C0 (the assert '!movie_name')  // NAME 3 agree qwen+sonnet: what it does
 	void Handle_Input(KernelEventClass *event);			// 0x76C5A0 (inlined in Pre_Run)  // NAME 2: what it does
 
 	std::vector<std::string> Movies;					// +0x0C NAME 2: the Bink files, in order

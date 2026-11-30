@@ -14,35 +14,35 @@
 #include "ui_item_examination_property_router.h"
 #include "aux_item.h"	// the item family's constructors (0x68FAA0 numbers them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830 / 688850)
-class Unknown688830Item { public: int Get_Type() { return(Unknown0C); } const std::string &Get_Name() { return(Unknown14); } char Unknown00[4]; int Unknown04; int Unknown08; int Unknown0C; char Unknown10[4]; std::string Unknown14; char Unknown24[0x48 - 0x24]; int Unknown48; char Unknown4C[4]; int Unknown50; char Unknown54[4]; int Unknown58; };	// NAME 1: neutral (D10)
-typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
+#include "item\client_item_property_builder.h"	// ClientItemPropertyBuilderClass (0x521B80)
+
 #include "sclient.h"	// SClient (Get_Target 0x744FE0, the slot +0x28 Get_Avatar, the clock +0x10BC) and co.h's ClientObjectClass
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #include "..\shared\auth_product.h"
-class LineDisplayClientClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual SpaceClientClass *As_Space_Client(); };	// NAME 1: neutral (D10), as ui_cinfo.cpp declares it
+
 #include "slot_data.h"	// SlotDataClass (InvDataClass's base: Unknown_6A7990 / 6A7A00, Unknown_10)
 #include "inv_data.h"	// InvDataClass (Peek_Inv_Data)
 // (InvDataClass's client is SpaceClientClass: its slot +0x18 Unknown_18 answers itself, 0x740AC0)
-extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
+
 #include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
-class Unknown68E360Class : public DurationClass { public: Unknown68E360Class(__int64 time = 0) : DurationClass(time) {} ~Unknown68E360Class() {} };	// NAME 1: neutral (D10)
-// ro_funcs.cpp's
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1: neutral (D10); NAME 1 [robj, a, b]: neutral
-bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cpp's inequality
-// 0x521B80: what walks an item's properties (client_item_property_builder.h's class, declared here as far as 0x68C3E0 uses it: that header's Unknown688830Item differs from this file's)
-class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(SpaceClientClass *space_client, Unknown688830Item *item, const RefCountPtr<InvDataClass> &data, int slot); ~ClientItemPropertyBuilderClass(); void Build(UIItemExaminationPropertyRouterBaseClass &router); int Unknown00[4]; };	// 0x521B80 / 0x521BB0 / 0x521BD0
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
+
+#include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
+#include "..\shared\money_operators.h"	// operator!= (0x4F0640, money.cpp's inequality)
+
+
 #include "item\client_item_property_special.h"	// ClientItemPropertySpecialClass (0x68C680 asks Is_Usable)
 
-const char *Get_Roman_Numeral(int value);
 
-static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3: the assert at line 1107
+
+static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3 agree qwen+sonnet: the assert at line 1107
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
 };
 
 static DurationClass _Unknown_BE6588(3);	// 0xBE6588 ($E 0x68C130)  // NAME 1: neutral (D10)
 
-class Unknown68C5D0Class	// NAME 1: neutral (D10): table 0xAFCC74, the visitor with empty slots
+class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D0Class: neutral (D10): table 0xAFCC74, the visitor with empty slots
 {
 public:
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property) {}						// +0x00 0x68C580
@@ -50,13 +50,13 @@ public:
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property) {}					// +0x08 0x68C560
 	virtual void Unknown_0C(ClientItemPropertyDescriptionClass *property) {}			// +0x0C 0x68C540
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property) {}				// +0x10 0x68C520
-	virtual void Unknown_14(ClientItemPropertyUnknown529810Class *property) {}				// +0x14 0x68C500
+	virtual void Unknown_14(ClientItemPropertyCategoryClass *property) {}				// +0x14 0x68C500
 	virtual void Unknown_18(ClientItemPropertyIconClass *property) {}					// +0x18 0x68C4E0
 	virtual void Unknown_1C(ClientItemPropertyNameClass *property) {}						// +0x1C 0x68C4C0
 	virtual void Unknown_20(void *property) {}												// +0x20 0x68C4A0
 };
 
-class Unknown68C5A0Class : public UIItemExaminationPropertyRouterBaseClass, public Unknown68C5D0Class	// NAME 1: neutral (D10): tables 0xAFCC68, 0xAFCC3C
+class Unknown68C5A0Class : public UIItemExaminationPropertyRouterBaseClass, public ItemPropertyVisitorBaseClass	// NAME 1: neutral (D10): tables 0xAFCC68, 0xAFCC3C
 {
 public:
 	Unknown68C5A0Class();																	// 0x68C5A0
@@ -69,25 +69,25 @@ public:
 
 // 0x68BF10
 InventoryRenderClass::InventoryRenderClass(bool arg) :
-	LevelText(0),
-	CountText(0),
-	Unknown38(0),
+	LevelFont(0),
+	CountFont(0),
+	NextRefreshTime(0),
 	Unknown44("All", *(std::allocator<char> *)&arg)
 {
-	if (arg) LevelText = new FontSys("INVENTORY_LEVEL", 0, 0);
-	CountText = new FontSys("INVENTORY_COUNT", 0, 0);
+	if (arg) LevelFont = new FontSys("INVENTORY_LEVEL", 0, 0);
+	CountFont = new FontSys("INVENTORY_COUNT", 0, 0);
 }
 
 // 0x68C190
 InventoryRenderClass::~InventoryRenderClass()
 {
-	if (CountText) {
-		CountText->Remove();
-		REF_PTR_RELEASE(CountText);
+	if (CountFont) {
+		CountFont->Remove();
+		REF_PTR_RELEASE(CountFont);
 	}
-	if (LevelText) {
-		LevelText->Remove();
-		REF_PTR_RELEASE(LevelText);
+	if (LevelFont) {
+		LevelFont->Remove();
+		REF_PTR_RELEASE(LevelFont);
 	}
 	if (CannotUseIndicator) {
 		CannotUseIndicator->Remove();
@@ -121,7 +121,7 @@ bool InventoryRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 }
 
 // 0x68C3E0
-bool Unknown_68C3E0(SpaceClientClass *space_client, Unknown688830Item *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1: neutral (D10); NAME 1 [space_client, item, data, slot]: neutral
+bool Unknown_68C3E0(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1 neutral [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: neutral (D10) / neutral
 {
 	Unknown68C5A0Class visitor;	// NAME 1 [visitor]: neutral
 	ClientItemPropertyBuilderClass info(space_client, item, data, slot);	// NAME 1 [info]: neutral
@@ -139,8 +139,8 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Unknown_Cannot_Use(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 1: neutral (D10)
-static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, Unknown688830Item *item) { render->Unknown_68D700(level); render->Unknown_50(count); Unknown_Cannot_Use(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1: neutral (D10)
+static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet; was Unknown_Cannot_Use: neutral (D10)
+static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
 
@@ -165,7 +165,7 @@ static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int 
 void Unknown68C5A0Class::Route(const RefCountPtr<const ClientItemPropertyClass> &property)
 {
 	FAIL_IF(!property) return;
-	const_cast<ClientItemPropertyClass *>(property.Peek())->Accept((ClientItemPropertyVisitorClass *)(Unknown68C5D0Class *)this);
+	const_cast<ClientItemPropertyClass *>(property.Peek())->Accept((ClientItemPropertyVisitorClass *)(ItemPropertyVisitorBaseClass *)this);
 }
 
 // 0x68C680
@@ -180,15 +180,15 @@ void Unknown68C5A0Class::Unknown_04(ClientItemPropertySpecialClass *property)
 void InventoryRenderClass::Update_Render(bool force)
 {
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
-	SpaceClientClass *space_client = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 2 [space_client]: its slot
+	SpaceClientClass *space_client = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
 	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
 	bool usable = true;
-	Unknown688830Item *item = 0;
+	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
-		item = (Unknown688830Item *)data->Get_Item(slot, false);
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
+		item = data->Get_Item(slot, false);
 		if (!data->Status) {
 			force = true;
 		}
@@ -198,7 +198,7 @@ void InventoryRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			Unknown688830Item *other = (Unknown688830Item *)data->Get_Item(slot, false);
+			ItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 2 builder: the other list's item template
 			if (!data->Status) {
 				force = true;
 			}
@@ -208,14 +208,14 @@ void InventoryRenderClass::Update_Render(bool force)
 					force = true;
 				}
 			}
-			int item_level = item->Unknown48;
-			DurationClass now((unsigned)space_client->Unknown10BC);
-			if (!force && Unknown38.Time <= now.Time) {
+			int item_level = item->TechLevel;	// NAME 2 builder
+			DurationClass now((unsigned)space_client->CurrentTime);
+			if (!force && NextRefreshTime.Time <= now.Time) {
 				goto done;
 			}
 			RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());
 			usable = Unknown_68C3E0(space_client, item, inv_data, slot);
-			Unknown38 = now.Time + _Unknown_BE6588.Time * 1000;
+			NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
 			level = item_level;
 		}
 	}
@@ -234,15 +234,15 @@ TextureClass *InventoryRenderClass::Unknown_34()
 {
 	int slot = Unknown20;
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688850();
-		Unknown688830Item *item = (Unknown688830Item *)data->Get_Item(slot, false);
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();  // NAME 2 builder: what it holds
+		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
-			return(((Unknown831340Class *)item)->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 		data = Peek_Inv_Data()->Unknown_688830();
-		item = (Unknown688830Item *)data->Get_Item(slot, false);
+		item = data->Get_Item(slot, false);
 		if (item) {
-			return(((Unknown831340Class *)item)->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 	}
 	return(0);
@@ -261,9 +261,9 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 {
 	FAIL_IF(!string) return(0);
 	SlotDataRenderClass::Unknown_28(string);
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	int slot = Get_Slot();
-	Unknown688830Item *item = (Unknown688830Item *)data->Get_Item(slot, false);
+	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		*string += item->Get_Name();
 		*string += "\n";
@@ -283,15 +283,15 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 			_snprintf(buffer, sizeof(buffer), "Price %s\n", price.Amount_As_Text(true).c_str());
 			*string += buffer;
 		}
-		if (item->Get_Type() == 13) {
-			float cost = data->Get_Ave_Cost(slot);
+		if (item->Get_Item_Type() == 13) {
+			float cost = data->Get_Average_Cost(slot);
 			if (cost != 0.0f) {
 				_snprintf(buffer, sizeof(buffer), "Avg. Cost %1.1f\n", cost);
 				*string += buffer;
 			}
 		}
 	} else {
-		int type = data->Get_Mount_I00(slot);
+		int type = data->Get_Mount_Type(slot);
 		switch (type) {
 			case 0:
 				*string += "Unused Slot\n";
@@ -353,49 +353,49 @@ InvDataClass *InventoryRenderClass::Peek_Inv_Data()
 }
 
 // 0x68D690
-int InventoryRenderClass::Unknown_30(int level)
+int InventoryRenderClass::Set_Sort_Level(int level)
 {
-	int result = SlotDataRenderClass::Unknown_30(level);
+	int result = SlotDataRenderClass::Set_Sort_Level(level);
 	if (result) {
 		result--;
 	}
-	Unknown_496730(LevelText, result, 0);
-	Unknown_496730(CountText, result, 0);
+	Unknown_496730(LevelFont, result, 0);
+	Unknown_496730(CountFont, result, 0);
 	Unknown_496730(CannotUseIndicator.Peek(), result, 0);
 	return(result);
 }
 
 // 0x68D700
-void InventoryRenderClass::Unknown_68D700(int value)
+void InventoryRenderClass::Set_Level(int value)
 {
-	if (LevelText) {
+	if (LevelFont) {
 		if (value > 0) {
-			LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
-			Unknown_6A8F00(LevelText);
+			LevelFont->Set_Text(0, "%s", Get_Roman_Numeral(value));
+			Add_Sub_Object(LevelFont);
 		} else {
-			Unknown_6A8FE0(LevelText);
+			Remove_Sub_Object(LevelFont);
 		}
 	}
 }
 
 // 0x68D790
-void InventoryRenderClass::Unknown_50(int count)
+void InventoryRenderClass::Set_Count(int count)
 {
 	if (count > 1) {
-		CountText->Unknown_6CE420(0, "%d", count);
-		Unknown_6A8F00(CountText);
+		CountFont->Set_Text(0, "%d", count);
+		Add_Sub_Object(CountFont);
 	} else {
-		Unknown_6A8FE0(CountText);
+		Remove_Sub_Object(CountFont);
 	}
 }
 
 // 0x68D7E0
 int InventoryRenderClass::Unknown_68D7E0(int slot)
 {
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
-	Unknown688830Item *item = (Unknown688830Item *)data->Get_Item(slot, false);
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
+	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
-		return(item->Unknown50);
+		return(item->MaxStack);
 	}
 	return(1);
 }
@@ -404,7 +404,7 @@ int InventoryRenderClass::Unknown_68D7E0(int slot)
 InvItemRenderClass::InvItemRenderClass() :
 	InventoryRenderClass(true),
 	Unknown58(0),
-	Unknown5C(-1)
+	TemplateID(-1)
 {
 }
 
@@ -414,27 +414,27 @@ InvItemRenderClass::~InvItemRenderClass()
 }
 
 // 0x68D900
-void InvItemRenderClass::Unknown_50(int count)
+void InvItemRenderClass::Set_Count(int count)
 {
 	if (Unknown58 > 1) {
-		CountText->Unknown_6CE420(0, "%d", Unknown58);
-		Unknown_6A8F00(CountText);
+		CountFont->Set_Text(0, "%d", Unknown58);
+		Add_Sub_Object(CountFont);
 	} else {
-		Unknown_6A8FE0(CountText);
+		Remove_Sub_Object(CountFont);
 	}
 }
 
 // 0x68D950
 void InvItemRenderClass::Set_Slot(int slot)
 {
-	Unknown5C = Peek_Inv_Data()->Unknown_688830()->Get_Item_Template_ID(slot);
+	TemplateID = Peek_Inv_Data()->Unknown_688830()->Get_Item_Template_ID(slot);
 	SlotDataRenderClass::Set_Slot(slot);
 }
 
 // 0x68D9E0
 void InvItemRenderClass::Update_Render(bool force)
 {
-	if (Unknown5C != -1) {
+	if (TemplateID != -1) {
 		if (Unknown_68DA20(force)) {
 			force = true;
 		}
@@ -445,7 +445,7 @@ void InvItemRenderClass::Update_Render(bool force)
 // 0x68DA20
 bool InvItemRenderClass::Unknown_68DA20(bool force)
 {
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	if (force || data->Changed()) {
 		int old_count = Unknown58;
 		int old_slot = Unknown20;
@@ -454,7 +454,7 @@ bool InvItemRenderClass::Unknown_68DA20(bool force)
 		int count = Peek_Inv_Data()->Unknown_6A7990();
 		for (int i = 0; i < count; i++) {
 			int id = Peek_Inv_Data()->Unknown_6A7A00(i);
-			if (data->Get_Item_Template_ID(id) == Unknown5C) {
+			if (data->Get_Item_Template_ID(id) == TemplateID) {
 				Unknown58 = data->Get_Stack_Count(id) + Unknown58;
 				new_slot = id;
 			}
@@ -470,11 +470,11 @@ bool InvItemRenderClass::Unknown_68DA20(bool force)
 // 0x68DC20
 Unknown68DC20Class::Unknown68DC20Class() :
 	InventoryRenderClass(false),
-	Unknown6C(0),
+	RangeGauge(0),
 	Unknown70(0),
-	Unknown74(-1.0f), Unknown78(0), Unknown80(0),
+	Distance(-1.0f), ReadyTime(0), Unknown80(0),
 	Unknown84(0x100),
-	Unknown88(true)
+	FirstUpdate(true)
 {
 }
 
@@ -545,7 +545,7 @@ bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 	G_ASSERT(RechargeIndicator);
 	RenderObjClass *mesh = Mesh;
 	if (mesh) {
-		Unknown6C = new ShortcutRangeGaugeClass(mesh);
+		RangeGauge = new ShortcutRangeGaugeClass(mesh);
 	}
 	return(true);
 }
@@ -553,8 +553,8 @@ bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 // 0x68E120
 Unknown68DC20Class::~Unknown68DC20Class()
 {
-	delete Unknown6C;
-	Unknown6C = 0;
+	delete RangeGauge;
+	RangeGauge = 0;
 	if (OnIndicator) {
 		OnIndicator->Remove();
 		OnIndicator = NULL;
@@ -632,10 +632,10 @@ Unknown68DC20Class::~Unknown68DC20Class()
 // 0x68E360
 void Unknown68DC20Class::Update_Render(bool force)
 {
-	static Unknown68E360Class _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
-	DurationClass previous = Unknown78;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, on, wrong, sound]: neutral
-	Unknown78 = _Zero;
-	Unknown74 = -1.0f;
+	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
+	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, on, wrong, sound]: neutral
+	ReadyTime = _Zero;
+	Distance = -1.0f;
 	bool flag = false;
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)Peek_Inv_Data()->Get_Client()->As_Space_Client();
@@ -656,18 +656,18 @@ void Unknown68DC20Class::Update_Render(bool force)
 	if (target) {
 		ClientObjectClass *self = sclient->Get_Avatar();
 		if (self) {
-			Unknown74 = Unknown_7E6060(target, self);
+			Distance = Unknown_7E6060(target, self);
 		}
-		if (target->Unknown_6F5A10() && !target->Unknown_6F5A40()) {
+		if (target->Is_Ship() && !target->Unknown_6F5A40()) {
 			flag = true;
 		}
 	}
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
-	Unknown688830Item *item = (Unknown688830Item *)data->Get_Item(slot, true);
-	int type = item ? item->Unknown0C : -1;
+	ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
+	int type = item ? item->ItemType : -1;	// NAME 2 builder: the item type
 	bool weapon = false;
 	bool device = false;
 	int mode;
@@ -735,19 +735,19 @@ void Unknown68DC20Class::Update_Render(bool force)
 	}
 	mode = 0;
 have:
-	Unknown6C->Unknown_6A4020(Unknown74, Unknown70, mode, flag);
-	DurationClass now((unsigned)sclient->Unknown10BC);
-	Unknown78 = data->Get_Ready_Time(slot);
+	RangeGauge->Update(Distance, Unknown70, mode, flag);
+	DurationClass now((unsigned)sclient->CurrentTime);
+	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update, on]: neutral
 	bool done;
-	if (Unknown78.Time <= now.Time || (Unknown78 == _Zero)) {
-		Unknown78 = _Zero;
+	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
+		ReadyTime = _Zero;
 		if (previous != _Zero) {
 			update = true;
 		}
 		done = true;
 	} else {
-		DurationClass *ready = &Unknown78; ready->Time -= now.Time;
+		DurationClass *ready = &ReadyTime; ready->Time -= now.Time;	// NAME 3 agree qwen+sonnet
 		if (previous == _Zero) {
 			update = true;
 		}
@@ -760,8 +760,8 @@ have:
 		return;
 	}
 	bool on = (state & 1) != 0;
-	if (Unknown88 && ((unsigned char)Unknown80 & 1) != on) {
-		Unknown88 = false;
+	if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {
+		FirstUpdate = false;
 		switch (type) {
 			case 1:
 			case 5:
@@ -782,14 +782,14 @@ have:
 	Unknown_68EAE0(on != 0, OnIndicator);
 	Unknown_68EAE0((Unknown80 & 8) == 8, OutOfAmmoIndicator);
 	Unknown_68EAE0(!done, RechargeIndicator);
-	bool ready = false;	// NAME 1 [ready]: neutral
+	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {
 		ready = (Unknown80 & 0x680) == 0;
 		wrong = ((Unknown80 >> 1) & 1) != 0;
 	} else if (device) {
 		unsigned flags = data->Get_Effect_Validity(slot);	// NAME 1 [flags]: neutral
-		ready = (flags == 0 && Unknown78 == _Zero);
+		ready = (flags == 0 && ReadyTime == _Zero);
 		wrong = (flags & 0x70) != 0;
 	}
 	Unknown_68EAE0(!ready, ValidityIndicator);
@@ -800,96 +800,96 @@ have:
 void InventoryRenderClass::Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj)
 {
 	if (on) {
-		Unknown_6A8F00(robj.Peek());
+		Add_Sub_Object(robj.Peek());
 	} else {
-		Unknown_6A8FE0(robj.Peek());
+		Remove_Sub_Object(robj.Peek());
 	}
 }
 
 // 0x68EB10
-void InventoryRenderClass::Unknown_68EB10(Unknown688830Item *item)
+void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 {
 	int type = -1;	// NAME 1 [type, texture, group, kind, sub_kind, name]: neutral
 	if (item) {
-		type = item->Get_Type();
+		type = item->Get_Item_Type();
 	}
-	Unknown_6A8AB0(false);
+	Set_Mask(false);
 	RefCountPtr<TextureClass> texture;
 	switch (type) {
 		case 10:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Ammo") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 14:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Beams") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 15:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Missile Launchers") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 16:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Projectile Launchers") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 6:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Engines") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 7:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Reactors") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 2:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Shields") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 11:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Devices") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 18:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_blue.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Overrides") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 13:
 		{
-			int group = item->Unknown04;
-			int kind = item->Unknown08;
-			int sub_kind = item->Unknown58;
-			std::string name(item->Unknown14);
-			if (sub_kind == 0x88) {
+			int category = item->Category;	// NAME 2 builder: the field it reads; was group
+			int subcategory = item->Subcategory;	// NAME 2 builder: the field it reads; was kind
+			int flags = item->Flags;	// NAME 2 builder: the field it reads; was sub_kind
+			std::string name(item->Name);  // NAME 2 builder: what it holds
+			if (flags == 0x88) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_green.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Trade Goods") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
-			} else if (sub_kind == 0x80 && (group == 0x50 || (group == -1 && kind == -1))) {
+			} else if (flags == 0x80 && (category == 0x50 || (category == -1 && subcategory == -1))) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_yellow.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Resources") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
 			} else {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_brown.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Components") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
 			}
 			break;
@@ -1015,22 +1015,22 @@ void InventoryRenderClass::Unknown_68EB10(Unknown688830Item *item)
 // 0x68F510
 const char *Unknown68DC20Class::Unknown_28(std::string *string)
 {
-	static Unknown68E360Class _Zero;	// 0xBE65B8  // NAME 1: neutral (D10)
+	static ZeroDurationClass _Zero;	// 0xBE65B8  // NAME 1: neutral (D10)
 	FAIL_IF(!string) return(0);
 	InventoryRenderClass::Unknown_28(string);
 	char buffer[256];	// NAME 1 [buffer, seconds, whole, ms, hours, rest, minutes, s, m, h]: neutral
-	if (Unknown74 > 0.0f) {
-		sprintf(buffer, "Range: %.2fk / %.2fk\n", Unknown74 * 0.001f, Unknown70 * 0.001f);
+	if (Distance > 0.0f) {
+		sprintf(buffer, "Range: %.2fk / %.2fk\n", Distance * 0.001f, Unknown70 * 0.001f);
 		*string += buffer;
 	}
-	if (Unknown78 != _Zero) {
-		static Unknown68E360Class _One(1);	// 0xBE6598  // NAME 1: neutral (D10)
+	if (ReadyTime != _Zero) {
+		static ZeroDurationClass one_second(1);	// 0xBE6598  // NAME 3 agree qwen+sonnet; was _One: neutral (D10)
 		__int64 whole;
 		const __int64 *seconds;
-		if (Unknown78.Time < _One.Time * 1000) {
-			seconds = &_One.Time;
+		if (ReadyTime.Time < one_second.Time * 1000) {
+			seconds = &one_second.Time;
 		} else {
-			whole = Unknown78.Time / 1000;
+			whole = ReadyTime.Time / 1000;
 			seconds = &whole;
 		}
 		__int64 ms = *seconds * 1000;
@@ -1116,11 +1116,11 @@ const char *Get_Roman_Numeral(int value)
 **	in Unknown44's initialiser, and no stack slot of the temporary. Get_Roman_Numeral (0x68FA30) sits on the asserts' lines and inlines
 **	into the earlier 0x68D700, where `value > 0` folds the first FAIL_IF away (line 1106 has no string reference there).
 **	Unknown38 and Unknown78 are DurationClass: as a __int64 member 0x68BF10's store hoists; Unknown78 at +0x78 keeps +0x74's store in order at 0x68DC20.
-**	0x68C3E0 has no caller: 0x68C6B0 inlines it. Unknown68C5D0Class: the visitor's table 0xAFCC74 has empty slots, 0xAEE6DC's forward; its
+**	0x68C3E0 has no caller: 0x68C6B0 inlines it. ItemPropertyVisitorBaseClass: the visitor's table 0xAFCC74 has empty slots, 0xAEE6DC's forward; its
 **	declared base (D137) is not ClientItemPropertyVisitorClass, whose table 0x68C5A0 does not store: hence the cast in Route.
 **	Accessors matter here: VC6's inline budget in the long functions moved to the client's only with Get_Slot, Get_Type, Get_Name (0x68CCC0)
 **	and Get_Filter (0x68EB10, exact): without them the early compares and appends inline where the client calls them.
-**	The statics with the empty destructors 0x68EAC0, 0x68FA10: Unknown68E360Class. 0x68FAA0 and 0x68FAE0 are another header's initialisers, not rebuilt
+**	The statics with the empty destructors 0x68EAC0, 0x68FA10: ZeroDurationClass. 0x68FAA0 and 0x68FAE0 are another header's initialisers, not rebuilt
 **	(0x68FAE0 was credited by the range while 0x68FB60 / 0x68FC80 sat here; its loss is the user's (D209, P-IR3-1 (b)). Lead: the
 **	header of the enum statics 0xBE3B44 / 0xC416A8 / 0xC41658).
 */

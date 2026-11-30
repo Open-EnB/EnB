@@ -6,14 +6,14 @@
 #include "..\shared\avatar_desc.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 
 // 0x64F310
 SpaceTalkTreeInterface::SpaceTalkTreeInterface(SpaceClientClass *client) :
@@ -104,9 +104,9 @@ void SpaceTalkTreeInterface::Unknown_54()
 }
 
 // 0x64F4F0
-void SpaceTalkTreeInterface::Unknown_5C()
+void SpaceTalkTreeInterface::Deactivate()
 {
-	TalkTreeInterface::Unknown_5C();
+	TalkTreeInterface::Deactivate();
 	AvatarPIP->Unknown_7E4350();
 }
 
@@ -114,7 +114,7 @@ void SpaceTalkTreeInterface::Unknown_5C()
 void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
-		AvatarPIP->Unknown_7E36B0(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
+		AvatarPIP->Initialize(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
 	}
 	TalkTreeInterface::Process_Packet(packet);
 }
@@ -124,17 +124,17 @@ void SpaceTalkTreeInterface::Unknown_60()
 {
 	TalkTreeInterface::Unknown_60();
 	if (Active) {
-		Unknown_64F630();
+		Update_Avatar();
 	}
 }
 
 // 0x64F630: the NPC's picture and full name (0x64CF90 returns the name, or NULL)
-void SpaceTalkTreeInterface::Unknown_64F630()
+void SpaceTalkTreeInterface::Update_Avatar()
 {
-	const char *name = Unknown_64CF90();	// NAME 1: what 0x7E3A20 takes
-	if (AvatarPIP->Unknown_7E3A20(name, 0, NULL)) {
-		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Unknown02C;	// NAME 2: the PIP's +0x2C avatar
-		std::string full_name;	// NAME 2: what Get_Full_Name fills
+	const char *name = Unknown_64CF90();	// NAME 3 agree qwen+sonnet: what 0x7E3A20 takes
+	if (AvatarPIP->Update_Avatar(name, 0, NULL)) {
+		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Avatar;	// NAME 3 agree qwen+sonnet: the PIP's +0x2C avatar
+		std::string full_name;	// NAME 3 agree qwen+sonnet: what Get_Full_Name fills
 		avatar->Desc.Get_Full_Name(full_name);
 		Set_NPC_Name(full_name);
 	}

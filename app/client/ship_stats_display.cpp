@@ -14,9 +14,9 @@
 #include "fontmanager.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 1 [robj, arg]: as gadget.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 1 [robj, tex, index]: as avatar.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"	// Unknown_495FD0
+
+
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its Unknown70 set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)
@@ -88,10 +88,10 @@ public:
 		return(HigherIsBetter[i]);
 	}
 	const char *String[NUM_SHIP_DISPLAY_FIELDS];		// NAME 5: the G_ASSERT 'String[lp]'
-	bool HigherIsBetter[NUM_SHIP_DISPLAY_FIELDS];		// NAME 2: what it holds (false for 'Visibility' only)
+	bool HigherIsBetter[NUM_SHIP_DISPLAY_FIELDS];		// NAME 3 agree qwen+sonnet: what it holds (false for 'Visibility' only)
 };
 
-static SSDC ShipDisplayFields;	// NAME 1: neutral (D10)
+static SSDC ShipDisplayFields;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 
@@ -115,7 +115,7 @@ ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, RefCountP
 	for (int lp = 0; lp < SSDC::NUM_SHIP_DISPLAY_FIELDS; lp++) {
 		const char *name = ShipDisplayFields.Get_String(lp);
 		if (*name) {
-			Fonts[lp] = Unknown_BE67C4->Unknown_6D2700(name, Display);
+			Fonts[lp] = TheFontManager->Unknown_6D2700(name, Display);
 		}
 		char buf[128];
 		_snprintf(buf, sizeof(buf), "ud%02d", lp);
@@ -126,8 +126,8 @@ ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, RefCountP
 
 
 		FAIL_IF(!ChangeArrows[lp]) continue;
-		if (!Unknown80) {
-			Unknown80 = Create_Peek(Unknown_4960C0(ChangeArrows[lp].Peek(), 0));
+		if (!UnchangedTexture) {
+			UnchangedTexture = Create_Peek(Unknown_4960C0(ChangeArrows[lp].Peek(), 0));
 		}
 	}
 	Up = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("if_check_up.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
@@ -161,7 +161,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		if (hull && max_hull && (hull->Unknown70 > 1 || max_hull->Unknown70 > 1 || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
-			Fonts[0]->Unknown_6CE420(0, "%d/%d", hp, max_hp);
+			Fonts[0]->Set_Text(0, "%d/%d", hp, max_hp);
 			if (hp >= max_hp / 2) {
 				Fonts[0]->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
 			} else {
@@ -170,7 +170,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			if (UnknownC8) Values[0] = max_hp;
 			if (ChangeArrows[0]) {
 				TextureClass *tex;
-				if (Values[0] == max_hp) tex = Unknown80.Peek();
+				if (Values[0] == max_hp) tex = UnchangedTexture.Peek();
 				else if (Values[0] < max_hp) tex = Up.Peek();
 				else tex = Down.Peek();
 				Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);
@@ -226,14 +226,14 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			}
 		}
 		if (lp == 6 || lp == 7) {
-			font->Unknown_6CE420(0, "%.1fk", value * 0.001f);
+			font->Set_Text(0, "%.1fk", value * 0.001f);
 		} else {
-			font->Unknown_6CE420(0, "%d", value);
+			font->Set_Text(0, "%d", value);
 		}
 		if (UnknownC8) Values[lp] = value;
 		if (ChangeArrows[lp]) {
 			TextureClass *tex;
-			if (Values[lp] == value) tex = Unknown80.Peek();
+			if (Values[lp] == value) tex = UnchangedTexture.Peek();
 			else if (Values[lp] < value) tex = Up.Peek();
 			else tex = Down.Peek();
 			Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);

@@ -15,31 +15,31 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\delta_numbering.h"
 // 0x59BF30
-UIHullDamageClass::UIHullDamageClass(RenderObjClass *model) :
+HullDamageDisplayClass::HullDamageDisplayClass(RenderObjClass *model) :
 	Object(NULL)
 {
-	Quadrant[0].Init(model, "rt", "rb");
-	Quadrant[1].Init(model, "br", "bl");
-	Quadrant[2].Init(model, "lb", "lt");
-	Quadrant[3].Init(model, "tl", "tr");
+	Quadrants[0].Init(model, "rt", "rb");
+	Quadrants[1].Init(model, "br", "bl");
+	Quadrants[2].Init(model, "lb", "lt");
+	Quadrants[3].Init(model, "tl", "tr");
 	for (int i = 0; i < 4; i++) {
-		Quadrant[i].Set(0.0f, true);
+		Quadrants[i].Set(0.0f, true);
 	}
 }
 
 // 0x59C0B0
-UIHullDamageClass::~UIHullDamageClass()
+HullDamageDisplayClass::~HullDamageDisplayClass()
 {
 	Set_Object(NULL);
 }
 
 // 0x59C150
-void UIHullDamageClass::Set_Object(ClientObjectClass *object)
+void HullDamageDisplayClass::Set_Object(ClientObjectClass *object)
 {
 	if (object != Object) {
 		Object = object;
 		for (int i = 0; i < 4; i++) {
-			Quadrant[i].Set(0.0f, true);
+			Quadrants[i].Set(0.0f, true);
 		}
 	}
 }
@@ -95,9 +95,9 @@ void UIHullDamageClass::Set_Object(ClientObjectClass *object)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as co.cpp's
 
 // 0x59C190
-void UIHullDamageClass::Update()
+void HullDamageDisplayClass::Update()
 {
-	static int frame = 0;	// 0xBE5C00  // NAME 1: neutral (D10)
+	static int frame = 0;	// 0xBE5C00  // NAME 3 agree qwen+sonnet: neutral (D10)
 
 	frame++;
 	if (Object) {
@@ -107,7 +107,7 @@ void UIHullDamageClass::Update()
 		if (damage) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
-				Quadrant[i].Set(value, false);
+				Quadrants[i].Set(value, false);
 				Message_Stat("", "HullDamage", __FILE__, __LINE__, (frame & 1) ? 0 : 30, i, "%2.2f -- %2.2f", value, damage->Get_Value(i));
 			}
 		}

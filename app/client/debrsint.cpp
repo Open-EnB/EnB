@@ -88,9 +88,9 @@ void DebrisInterfaceClass::Activate()
 }
 
 // 0x53D9A0
-void DebrisInterfaceClass::Unknown_5C()
+void DebrisInterfaceClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	Fields[Mode]->Remove();
 }
 
@@ -155,7 +155,7 @@ bool DebrisInterfaceClass::Process_Input(int key)
 	switch (key) {
 		case 0:
 			if (Active) {
-				Unknown_5C();
+				Deactivate();
 			} else {
 				Activate();
 			}
@@ -226,7 +226,7 @@ bool DebrisInterfaceClass::Process_Input(int key)
 			break;
 		case 11:
 		{
-			int mode = field->UnknownBC;
+			int mode = field->BlendMode;
 			switch (mode) {
 				case 0:
 					mode = 1;
@@ -238,8 +238,8 @@ bool DebrisInterfaceClass::Process_Input(int key)
 					mode = 0;
 					break;
 			}
-			field->UnknownBC = mode;
-			field->Unknown_6BB470();
+			field->BlendMode = mode;
+			field->Update_Shader();
 			return(true);
 		}
 		default:
@@ -285,7 +285,7 @@ void DebrisInterfaceClass::Set_Mode(unsigned mode)
 }
 
 // 0x53E030
-void DebrisInterfaceClass::Unknown_53E030(float value)
+void DebrisInterfaceClass::Set_Density(float value)
 {
 	DebrisFieldClass *field = Fields[Mode];
 	if (value < 0.0f) {
@@ -405,9 +405,9 @@ void DebrisInterfaceClass::Set_Max_Dist(float max_dist)
 }
 
 // 0x53E470
-void DebrisInterfaceClass::Unknown_53E470(const Vector3 &offset)
+void DebrisInterfaceClass::Update_Wind(const Vector3 &offset)
 {
-	Fields[Mode]->Unknown_6BB640(offset);
+	Fields[Mode]->Set_Wind_Offset(offset);
 }
 
 // 0x53E4A0

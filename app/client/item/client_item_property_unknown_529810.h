@@ -20,15 +20,15 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyUnknown529810Class : public ClientItemPropertyClass  // NAME 1: neutral (D10)
+class ClientItemPropertyCategoryClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet; was ClientItemPropertyUnknown529810Class: neutral (D10)
 {
 public:
-	static RefCountPtr<ClientItemPropertyUnknown529810Class> Create(int id);				// 0x529810  // NAME 1 [Create, id]: as the icon's; neutral
+	static RefCountPtr<ClientItemPropertyCategoryClass> Create(int id);				// 0x529810  // NAME 1 [Create, id]: as the icon's; neutral
 
-	ClientItemPropertyUnknown529810Class(int id);											// 0x5298B0
-	virtual ~ClientItemPropertyUnknown529810Class();										// 0x529910 (deleting 0x5298E0)
+	ClientItemPropertyCategoryClass(int id);											// 0x5298B0
+	virtual ~ClientItemPropertyCategoryClass();										// 0x529910 (deleting 0x5298E0)
 	virtual int Unknown_08();																// +0x08 0x529930  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x529950 ('category tooltip')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip();														// +0x0C 0x529950 ('category tooltip')  // NAME 3 agree qwen+sonnet: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x529A60 (the visitor's +0x14)
 
 	int Unknown08;																			// +0x08 (the item's +0x08)  // NAME 1: neutral

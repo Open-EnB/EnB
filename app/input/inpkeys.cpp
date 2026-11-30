@@ -2,8 +2,8 @@
 #include "inpkeys.h"
 #include <hash_map.h>
 namespace std { template<> inline hashtable<pair<std::string const, unsigned int >, std::string, hash<std::string >, _Select1st<pair<std::string const, unsigned int > >, equal_to<std::string >, allocator<unsigned int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, unsigned int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } template<> inline hashtable<pair<int const, std::string >, int, hash<int >, _Select1st<pair<int const, std::string > >, equal_to<int >, allocator<std::string > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<int const, std::string > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x42C650 / 0x42C830 (reserve's size() inlined: the B form)
-static std::hash_map<std::string, unsigned int> NameToKey;		// 0xBDA940  // NAME 2: what it holds
-static std::hash_map<int, std::string> KeyToName;		// 0xBDA928  // NAME 2: what it holds
+static std::hash_map<std::string, unsigned int> KeyNameToCodeMap;		// 0xBDA940  // NAME 3 agree qwen+sonnet; was NameToKey: what it holds
+static std::hash_map<int, std::string> KeyCodeToNameMap;		// 0xBDA928  // NAME 3 agree qwen+sonnet; was KeyToName: what it holds
 static bool KeyNamesReady;											// 0xBDA958  // NAME 2: what it holds
 
 unsigned int Unknown_42B610(const std::string &name)
@@ -11,8 +11,8 @@ unsigned int Unknown_42B610(const std::string &name)
 	if (!KeyNamesReady) {
 		Unknown_42BC90();
 	}
-	std::hash_map<std::string, unsigned int>::iterator it = NameToKey.find(name);
-	if (it != NameToKey.end()) {
+	std::hash_map<std::string, unsigned int>::iterator it = KeyNameToCodeMap.find(name);
+	if (it != KeyNameToCodeMap.end()) {
 		return (*it).second;
 	}
 	return 0;
@@ -23,8 +23,8 @@ const std::string &Unknown_42B6A0(unsigned int key)
 	if (!KeyNamesReady) {
 		Unknown_42BC90();
 	}
-	std::hash_map<int, std::string>::iterator it = KeyToName.find(key);
-	if (it != KeyToName.end()) {
+	std::hash_map<int, std::string>::iterator it = KeyCodeToNameMap.find(key);
+	if (it != KeyCodeToNameMap.end()) {
 		return (*it).second;
 	}
 	static std::string empty;
@@ -50,14 +50,14 @@ std::string &Unknown_42B7E0(const KernelEventClass &event, std::string &name)
 void Unknown_42BAE0(unsigned int key, const char *name)
 {
 	std::string text(name);
-	NameToKey[text] = key;
-	KeyToName[key] = text;
+	KeyNameToCodeMap[text] = key;
+	KeyCodeToNameMap[key] = text;
 }
 
 void Unknown_42BC90()
 {
-	NameToKey.clear();
-	KeyToName.clear();
+	KeyNameToCodeMap.clear();
+	KeyCodeToNameMap.clear();
 	Unknown_42BAE0(0x00, " ");
 	Unknown_42BAE0(0x30, "0");
 	Unknown_42BAE0(0x31, "1");

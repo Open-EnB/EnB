@@ -7,22 +7,22 @@
 
 
 JobListPacketClass::JobListPacketClass() :
-	Count(0)
+	JobCount(0)
 {
 }
 
 JobListPacketClass::JobListPacketClass(PacketClass *raw)
 {
-	raw->Get(&Count, sizeof(Count));
-	JobList.resize(Count);
-	for (int i = 0; i < Count; i++) {
+	raw->Get(&JobCount, sizeof(JobCount));
+	JobList.resize(JobCount);
+	for (int i = 0; i < JobCount; i++) {
 		JobStruct *job = new JobStruct;
 		raw->Get(&job->Unknown00, sizeof(job->Unknown00));
 		raw->Get(&job->Unknown04, sizeof(job->Unknown04));
 		raw->Get(&job->Unknown08, sizeof(job->Unknown08));
 		raw->Get(&job->Unknown0C, sizeof(job->Unknown0C));
 		char *string = raw->Get_String();
-		job->Unknown10 = string;
+		job->Title = string;
 		delete [] string;
 		string = raw->Get_String();
 		job->Unknown20 = string;
@@ -45,8 +45,8 @@ JobListPacketClass::~JobListPacketClass()
 PacketClass *JobListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(147, Get_Data_Size());
-	raw->Add(&Count, sizeof(Count));
-	for (int i = 0; i < Count; i++) {
+	raw->Add(&JobCount, sizeof(JobCount));
+	for (int i = 0; i < JobCount; i++) {
 		JobStruct *job = JobList[i];
 
 
@@ -74,7 +74,7 @@ PacketClass *JobListPacketClass::Encode()
 		raw->Add(&job->Unknown04, sizeof(job->Unknown04));
 		raw->Add(&job->Unknown08, sizeof(job->Unknown08));
 		raw->Add(&job->Unknown0C, sizeof(job->Unknown0C));
-		raw->Add_String(job->Unknown10.c_str());
+		raw->Add_String(job->Title.c_str());
 		raw->Add_String(job->Unknown20.c_str());
 		raw->Add_String(job->Unknown30.c_str());
 	}
@@ -83,13 +83,13 @@ PacketClass *JobListPacketClass::Encode()
 
 int JobListPacketClass::Get_Data_Size()
 {
-	int size = sizeof(Count);
-	for (int i = 0; i < Count; i++) {
+	int size = sizeof(JobCount);
+	for (int i = 0; i < JobCount; i++) {
 		JobStruct *job = JobList[i];
 		FAIL_IF(!job) {
 			return(0);
 		}
-		size += sizeof(job->Unknown00) + sizeof(job->Unknown04) + sizeof(job->Unknown08) + sizeof(job->Unknown0C) + job->Unknown10.length() + 1 + job->Unknown20.length() + 1 + job->Unknown30.length() + 1;
+		size += sizeof(job->Unknown00) + sizeof(job->Unknown04) + sizeof(job->Unknown08) + sizeof(job->Unknown0C) + job->Title.length() + 1 + job->Unknown20.length() + 1 + job->Unknown30.length() + 1;
 	}
 	return(size);
 }
@@ -99,18 +99,18 @@ int JobListPacketClass::Print(char *buffer, int len)
 	return(_snprintf(buffer, len, "%s", "JobList"));
 }
 
-void JobListPacketClass::Add(int unknown00, int unknown04, const char *unknown10, int unknown0c, const char *unknown20, int unknown08, const char *unknown30)
+void JobListPacketClass::Add(int job_id, int category, const char *title, int level, const char *sponsor, int unknown08, const char *reward)
 {
 	JobStruct *job = new JobStruct;
-	job->Unknown00 = unknown00;
-	job->Unknown04 = unknown04;
+	job->Unknown00 = job_id;
+	job->Unknown04 = category;
 	job->Unknown08 = unknown08;
-	job->Unknown0C = unknown0c;
-	job->Unknown10 = unknown10;
-	job->Unknown20 = unknown20;
-	job->Unknown30 = unknown30;
+	job->Unknown0C = level;
+	job->Title = title;
+	job->Unknown20 = sponsor;
+	job->Unknown30 = reward;
 	JobList.push_back(job);
-	Count++;
+	JobCount++;
 }
 
 

@@ -29,7 +29,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x873980
 	virtual int Print(char *buffer, int len);	// +0x10 0x8739A0
 
-	int HulkGameID;	// +0x0C  // NAME 3: the client's Print text 'HulkGameID='
+	int HulkGameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'HulkGameID='
 };
 
 #endif

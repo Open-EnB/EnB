@@ -7,27 +7,27 @@
 #include "client.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_interpolator.h"
-#include "..\shared\auxdata\unknown_root.h"	// Unknown_Get_Ticks (0x6E32E0, 0x6E3F00)
+#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
 #include "..\shared\g_assert.h"
 #include "camera.h"
-#include "bridge_int.h"	// the bridge's Get_Hit (0x6E2CC0)
+#include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)
 #include "..\shared\auth_product.h"
 // The file's own generator (0x6E2BA0 constructs it at 0xBE67E8, seeded with rand(); only this file's effects call it)
 static Random2Class CameraEffectsRandom(rand());	// NAME 1: neutral (D10)
 #include "aux_shake.h"	// the shake's fields: T<float> numbered after CameraEffectsRandom (CRT entry 533)
 // The effects' base (table 0xAFFE6C, one slot: the shared return-false copy 0x9CCD10); each effect
 // registers itself with the camera effects object it gets (that object's slot +0x10)
-class UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neutral (D10)
 {
 public:
-	UnknownAFFE6CClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
-	~UnknownAFFE6CClass() { Owner->Remove(this); }	// (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)
+	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
+	~CameraEffectClass() { Owner->Remove(this); }	// (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)
 	virtual bool Unknown_00() { return(false); }	// +0x00 (true while the effect still moves the camera)
 	CameraEffectsClass *Owner;						// +0x04
 };
 
 // The shake 0x6E2CC0 makes (0x24 bytes, table 0xAFFE64): the shake's force, ramped up and down
-class UnknownAFFE64Class : public UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class UnknownAFFE64Class : public CameraEffectClass	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force);	// 0x6E3590 (inline in 0x6E2CC0)  // NAME 1 [owner, force]: neutral
@@ -37,7 +37,7 @@ public:
 };
 
 // The shield hit's jitter (0x1C bytes, table 0xAFFE84): its strength from the ship's shield
-class UnknownAFFE84Class : public UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class UnknownAFFE84Class : public CameraEffectClass	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE84Class(CameraEffectsClass *owner, float damage);	// 0x6E37F0  // NAME 1 [owner, damage]: neutral
@@ -47,7 +47,7 @@ public:
 };
 
 // The kick 0x6E32E0 makes for type 2 (0x1C bytes, table 0xAFFE70): the amount, ramped up over a second
-class UnknownAFFE70Class : public UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class UnknownAFFE70Class : public CameraEffectClass	// NAME 1: neutral (D10)
 {
 public:
 	UnknownAFFE70Class(CameraEffectsClass *owner, float amount);	// 0x6E3C70 (inline in 0x6E32E0)  // NAME 1 [owner, amount]: neutral
@@ -57,16 +57,16 @@ public:
 };
 
 // The timed shake 0x6E32E0 makes for type 3 (0x10 bytes, table 0xAFFE74): the amount until the end time
-class UnknownAFFE74Class : public UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class TimedShakeEffectClass : public CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10)
 {
 public:
-	UnknownAFFE74Class(CameraEffectsClass *owner, float amount, float time);	// 0x6E3E40 (inline in 0x6E32E0; +0x15 cleared)  // NAME 1 [owner, amount, time]: neutral
+	TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time);	// 0x6E3E40 (inline in 0x6E32E0; +0x15 cleared)  // NAME 1 [owner, amount, time]: neutral
 	virtual bool Unknown_00();						// +0x00 0x6E3F00
 	float Unknown08;								// +0x08 (0x6E32E0's amount)
 	unsigned Unknown0C;								// +0x0C (the tick count it ends at: time seconds from now)
 };
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	static inline float Unknown_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 1: neutral (D10): as co.cpp's; Unknown_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	static inline float Get_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 3 agree qwen+sonnet; was Unknown_Accel_Value: neutral (D10): as co.cpp's; Get_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
 
 // 0x6E2BD0
 CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *client) :
@@ -79,7 +79,7 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 }
 
 // a shake field of the ship's aux data (0x6E2CC0's four finds, one AuxDataName slot)
-static inline DeltaTemplateClass<float> *Unknown_Shake_Field(DeltaContainer *aux, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<DeltaTemplateClass<float> >(aux, name)); }	// NAME 1: neutral (D10)
+static inline DeltaTemplateClass<float> *Get_Shake_Field(DeltaContainer *aux, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<DeltaTemplateClass<float> >(aux, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Shake_Field: neutral (D10)
 static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; } void Unknown_491550(float *x, float *y);	// 0x491550 (unknown_490900.cpp: the point snapped to whole device pixels)  // NAME 1: neutral (D10); Unknown_Wrap NAME 1 [v]: neutral (D10), 0x6E2CC0's two loops per axis (inline there)
 
 // (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is an inline layer, the budget that keeps the four finds out of line)
@@ -96,35 +96,35 @@ void CameraEffectsClass::Unknown_34()
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
-			DeltaTemplateClass<float> *field = Unknown_Shake_Field(aux, "Shake.ForceX");
+			DeltaTemplateClass<float> *field = Get_Shake_Field(aux, "Shake.ForceX");
 			if (field && field->Unknown70 > 1) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Unknown_Shake_Field(aux, "Shake.ForceY");
+				field = Get_Shake_Field(aux, "Shake.ForceY");
 				if (field && field->Unknown70) force.Y = field->Value;
-				field = Unknown_Shake_Field(aux, "Shake.ForceZ");
+				field = Get_Shake_Field(aux, "Shake.ForceZ");
 				if (field && field->Unknown70) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Unknown_Shake_Field(aux, "Shake.Damage");
+			field = Get_Shake_Field(aux, "Shake.Damage");
 			if (field && field->Unknown70 > 1) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
 			}
 		}
 	}
-	SLNode<UnknownAFFE6CClass> *node = Head();
+	SLNode<CameraEffectClass> *node = Head();
 	if (node) {
 		float *move = &Unknown18.X;
 		Unknown18.Set(0.0f, 0.0f, 0.0f);
 		Unknown24 = false;
 		do {
 			if (!node->Data()->Unknown_00()) {
-				SLNode<UnknownAFFE6CClass> *done = node;
+				SLNode<CameraEffectClass> *done = node;
 				node = node->Next();
 				delete done->Data();
 			} else {
@@ -151,7 +151,7 @@ void CameraEffectsClass::Unknown_34()
 			if (z > 0.0001f) {
 				hit /= z;
 			}
-			bridge->Get_Hit(hit);
+			bridge->On_Hit(hit);
 		}
 	}
 	// (budget-device audit 2026-11-19: two dead finds here changed nothing, the residue the same without them)
@@ -234,7 +234,7 @@ void CameraEffectsClass::Unknown_34()
 
 // 0x6E32E0: a camera effect of type (1 the shield hit's jitter, 2 a kick, 3 a timed shake; any other asserts)
 // at amount (the shake's time in seconds); each registers itself with this object
-void CameraEffectsClass::Unknown_6E32E0(int type, float amount, float time)
+void CameraEffectsClass::Add_Effect(int type, float amount, float time)
 {
 	switch (type) {
 		case 2:
@@ -244,7 +244,7 @@ void CameraEffectsClass::Unknown_6E32E0(int type, float amount, float time)
 			new UnknownAFFE84Class(this, amount);
 			break;
 		case 3:
-			new UnknownAFFE74Class(this, amount, time);
+			new TimedShakeEffectClass(this, amount, time);
 			break;
 		default:
 			G_ASSERT(false);
@@ -253,7 +253,7 @@ void CameraEffectsClass::Unknown_6E32E0(int type, float amount, float time)
 }
 
 // 0x6E34F0: the camera effects of the client's current view (no caller in the client)
-CameraEffectsClass *Unknown_6E34F0(SpaceClientClass *client)	// NAME 1: neutral (D10)
+CameraEffectsClass *Get_Camera_Effects(SpaceClientClass *client)	// NAME 3 agree qwen+sonnet; was Unknown_6E34F0: neutral (D10)
 {
 	SpaceClientClass *self = (SpaceClientClass *)client->As_Space_Client();
 	if (self && self->CurrentView) {
@@ -266,13 +266,13 @@ CameraEffectsClass *Unknown_6E34F0(SpaceClientClass *client)	// NAME 1: neutral 
 }
 
 // 0x6E3530
-UnknownAFFE6CClass::UnknownAFFE6CClass(CameraEffectsClass *owner) : Owner(owner)
+CameraEffectClass::CameraEffectClass(CameraEffectsClass *owner) : Owner(owner)
 {
 	Owner->Add_Tail(this);
 }
 
 // 0x6E3590
-UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : UnknownAFFE6CClass(owner), Unknown08(force)
+UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : CameraEffectClass(owner), Unknown08(force)
 {
 	if (Unknown08.X > 12.0f || Unknown08.Y > 12.0f) {
 		Unknown08.Normalize();
@@ -283,7 +283,7 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 }
 
 // 0x6E37F0
-UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : UnknownAFFE6CClass(owner)
+UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) : CameraEffectClass(owner)
 {
 	Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplateClass<float> >(NULL, *(AuxDataName *)this);	// dead finds (D130; not the client's): they spend VC6's inline budget, so the two finds' casts stay out of line as the client's (with one, 0x6E37F0 is not exact)
 	if (damage <= 0.0f) {
@@ -307,7 +307,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (max_power) power = max_power->Value;
 	else power = damage * 4.0f;
 	float shield;
-	if (percent) shield = percent->Get_Value(DurationClass((unsigned)client->Unknown10BC));
+	if (percent) shield = percent->Get_Value(DurationClass((unsigned)client->CurrentTime));
 	else shield = 1.0f;
 	float low = shield * power * 0.15f;
 	float high = shield * power * 0.8f;
@@ -329,7 +329,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 // 0x6E3710
 bool UnknownAFFE64Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -349,7 +349,7 @@ bool UnknownAFFE64Class::Unknown_00()
 // 0x6E3B60
 bool UnknownAFFE84Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
 	if (value <= 0.0f) {
 		return(false);
 	}
@@ -362,7 +362,7 @@ bool UnknownAFFE84Class::Unknown_00()
 }
 
 // 0x6E3C70
-UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) : UnknownAFFE6CClass(owner), Unknown08(amount)
+UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) : CameraEffectClass(owner), Unknown08(amount)
 {
 	Unknown0C.Set_Value(0.0f, true);
 	Unknown0C.Set_Target(1.0f, 0.001f);
@@ -371,7 +371,7 @@ UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) 
 // 0x6E3D30
 bool UnknownAFFE70Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -388,16 +388,16 @@ bool UnknownAFFE70Class::Unknown_00()
 }
 
 // 0x6E3E40
-UnknownAFFE74Class::UnknownAFFE74Class(CameraEffectsClass *owner, float amount, float time) : UnknownAFFE6CClass(owner), Unknown08(amount)
+TimedShakeEffectClass::TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time) : CameraEffectClass(owner), Unknown08(amount)
 {
 	owner->Unknown15 = false;
-	Unknown0C = Unknown_Get_Ticks() + time * 1000.0f;
+	Unknown0C = Get_Milliseconds() + time * 1000.0f;
 }
 
 // 0x6E3F00
-bool UnknownAFFE74Class::Unknown_00()
+bool TimedShakeEffectClass::Unknown_00()
 {
-	if (Unknown_Get_Ticks() >= Unknown0C) {
+	if (Get_Milliseconds() >= Unknown0C) {
 		return(false);
 	}
 	Owner->Unknown18.X += CameraEffectsRandom(-100, 100) * Unknown08;
@@ -421,10 +421,10 @@ bool UnknownAFFE74Class::Unknown_00()
 **	0x6E3F00), their constructors inline in it. U3 (2026-11-17): the effects' constructors are .cpp definitions
 **	after 0x6E32E0 (VC6 inlines them into 0x6E2CC0 / 0x6E32E0 and keeps the uncalled out-of-line copies the client
 **	has, with thunks: the base's 0x6E3530, the shake's 0x6E3590, the kick's 0x6E3C70, the timed shake's 0x6E3E40),
-**	and 0x6E34F0, a free function no client code calls: the client's current view's CameraEffects. Then: CameraEffectsClass is an SList<UnknownAFFE6CClass> (its table
+**	and 0x6E34F0, a free function no client code calls: the client's current view's CameraEffects. Then: CameraEffectsClass is an SList<CameraEffectClass> (its table
 **	0xAFFDDC: SList's slots 0x6E4000-0x6E46C0 in this object, slot +0x34 0x6E2CC0); the effects' base adds itself
 **	with Add_Tail and its inline destructor (out of line 0x6E3560) takes itself off with Remove. The constructor
 **	0x6E2BD0, SList's destructor 0x6E2C40 and the implicit deleting copy 0x6E2C10 exact; 0x6E2CC0 (the shake fields,
-**	the effects run, the camera moved, the bridge's Get_Hit) not exact: two dead finds keep its four finds out of
+**	the effects run, the camera moved, the bridge's On_Hit) not exact: two dead finds keep its four finds out of
 **	line (D130, as 0x6E37F0).
 */

@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef __NAVIGATION_DATA_H  // NAME 3 [navigation_data.h]: header name assumed from the client's navigation_data.cpp
+#ifndef __NAVIGATION_DATA_H  // NAME 2 d24 [navigation_data.h]: header name assumed from the client's navigation_data.cpp
 #define __NAVIGATION_DATA_H
 
 #include "co_data.h"
@@ -24,7 +24,7 @@ public:
 	NavigationDataClass(ClientObjectClass *co);			// 0x7BA8B0 (navigation_data.cpp)
 	virtual ~NavigationDataClass();						// +0x04 0x7BA920 (0x7BA8F0)
 
-	void Unknown_7BA940(NavigationPacketClass *packet);	// 0x7BA940 (NAVIGATION 153: copies the packet's four fields)  // NAME 1 [packet]: the client's FAIL_IF '!packet'
+	void Set_From_Packet(NavigationPacketClass *packet);	// 0x7BA940 (NAVIGATION 153: copies the packet's four fields)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_7BA940: the client's FAIL_IF '!packet'
 
 	float Unknown08;					// +0x08: a range (radar_system_data_cache.cpp's 0x7BE3A0; the packet's Signature)  // NAME 1: neutral (D10)
 	bool Unknown0C;						// +0x0C (starmap_data.cpp's 0x7BE970: false shows 'm_unknown'; the packet's PlayerHasVisited)  // NAME 1: neutral (D10)

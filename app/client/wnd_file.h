@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef WND_FILE_H  // NAME 3 [wnd_file.h]: EA's Wnd_File.h beside the client's wnd_file.cpp
+#ifndef WND_FILE_H  // NAME 2 net7 [wnd_file.h]: EA's Wnd_File.h beside the client's wnd_file.cpp
 #define WND_FILE_H
 
 #include <stdio.h>

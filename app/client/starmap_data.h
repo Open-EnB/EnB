@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __STARMAP_DATA_H  // NAME 3 [starmap_data.h]: header name assumed from the client's starmap_data.cpp
+#ifndef __STARMAP_DATA_H  // NAME 2 d24 [starmap_data.h]: header name assumed from the client's starmap_data.cpp
 #define __STARMAP_DATA_H
 
 #include "radar_icon_data.h"
@@ -35,17 +35,19 @@ public:
 
 	bool Update(RadarSystemDataCacheClass *cache, const Vector3 &pos, const RefCountPtr<SceneClass> &scene);	// 0x7BE970 (0x7C0620)  // NAME 2 [Update, cache, pos, scene]: what it does, what 0x7C06D9 passes
 	void Update_Transform(const Vector3 &pos, const Vector2 &position, float angle, float size, bool rotate_icon);	// 0x7BEAD0 (0x7C0620)  // NAME 2 [Update_Transform, pos, position, angle, size, rotate_icon]: what it does
-	Vector3 Get_Position();								// 0x7BEF20 (0x7B9DC0, 0x7C3830)  // NAME 2: the icon's position
+	Vector3 Get_Position();								// 0x7BEF20 (0x7B9DC0, 0x7C3830)  // NAME 3 agree qwen+sonnet: the icon's position
 
-	Vector3 WorldPosition;								// +0x1C  // NAME 2: what it holds
+	Vector3 LastPosition;								// +0x1C  // NAME 3 agree qwen+sonnet; was WorldPosition: what it holds
 	RefCountPtr<DynamicMeshClass> Mesh;					// +0x28  // NAME 2: what it holds
-	RefCountPtr<TextureClass> Texture;					// +0x2C  // NAME 2: what it holds
+	RefCountPtr<TextureClass> Texture;					// +0x2C  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;										// +0x30  // NAME 2: the object's slot +0x30
-	float MeshSize;										// +0x34  // NAME 2: what it holds
-	bool Unknown38;										// +0x38 the icon is 'm_unknown'
+	float LastSize;										// +0x34  // NAME 3 agree qwen+sonnet; was MeshSize: what it holds
+	bool IsUnknownIcon;										// +0x38 the icon is 'm_unknown'	// NAME 3 agree qwen+sonnet; was Unknown38
 
 private:
-	void Create_Mesh();									// 0x7BEF50  // NAME 2: what it does
+	void Create_Mesh();									// 0x7BEF50  // NAME 3 agree qwen+sonnet: what it does
 };
+
+float Unknown_7BF630();	// 0x7BF630: the PC icon size  // NAME 1 [Unknown_7BF630]: neutral (D10)
 
 #endif //__STARMAP_DATA_H

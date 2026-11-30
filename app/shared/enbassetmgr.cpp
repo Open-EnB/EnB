@@ -27,7 +27,7 @@
 #include "ringobj.h"
 
 void Unknown_48E9D0(RenderObjClass *robj);	// 0x48E9D0: Post_Process' walk of a model (recursive)  // NAME 1 [Unknown_48E9D0, robj]: neutral (D10)
-bool Unknown_48E620(RenderObjClass *robj);	// 0x48E620: Post_Process' step for the 'plt' models (recursive)  // NAME 1 [Unknown_48E620, robj]: neutral (D10)
+bool Remove_Plt_Meshes(RenderObjClass *robj);	// 0x48E620: Post_Process' step for the 'plt' models (recursive)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_48E620: neutral (D10)
 
 const float ident_scale(1.0f);
 const Vector3 ident_HSV(0,0,0);
@@ -474,7 +474,7 @@ void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv)	
 }
 
 // @0x48DD00
-void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3 [Recolor_Sphere]: EA hueshift style for CLASSID_SPHERE
+void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE
 {
 	SphereRenderObjClass *sphere = (SphereRenderObjClass *)robj;
 	SphereColorChannelClass &channel = sphere->Get_Color_Channel();
@@ -502,7 +502,7 @@ void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3
 }
 
 // @0x48E0F0
-void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 [Recolor_Ring]: EA hueshift style for CLASSID_RING
+void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_RING
 {
 	RingRenderObjClass *ring = (RingRenderObjClass *)robj;
 	RingColorChannelClass &channel = ring->Get_Color_Channel();
@@ -561,7 +561,7 @@ void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, float *hsv)	// NAME 5:
 }
 
 // @0x48E620
-bool Unknown_48E620(RenderObjClass *robj)
+bool Remove_Plt_Meshes(RenderObjClass *robj)
 {
 	bool found = false;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -587,7 +587,7 @@ bool Unknown_48E620(RenderObjClass *robj)
 		std::vector<RenderObjClass *> remove_list;
 		for (int i = 0; i < count; ++i) {
 			RenderObjClass *sub = robj->Get_Sub_Object(i);
-			if (Unknown_48E620(sub)) {
+			if (Remove_Plt_Meshes(sub)) {
 				remove_list.push_back(sub);
 			}
 			REF_PTR_RELEASE(sub);
@@ -636,7 +636,7 @@ void ENBAssetManager::Post_Process(RenderObjClass *robj)
 	Unknown_48E9D0(robj);
 	const char *name = robj->Get_Name();
 	if (!DX8Wrapper::Get_Current_Caps()->Support_TnL() && strnicmp(name, "plt", 3) == 0) {
-		Unknown_48E620(robj);
+		Remove_Plt_Meshes(robj);
 	}
 }
 

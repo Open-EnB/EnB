@@ -2798,11 +2798,17 @@
 "data:?AssetManager@@3PAVENBAssetManager@@A": [
 "0xBDADC0"
 ],
+"data:?AudioInstance@SoundLibrary@@2PAVWWAudioClass@@A": [
+"0xBDAC68"
+],
 "data:?AvatarDefinitions@AvatarDescriptionClass@@2VINIClass@@A": [
 "0xBE55D8"
 ],
 "data:?Borrow@?$Int@$0EA@@@2_NA": [
 "0xC1F255"
+],
+"data:?Build_Type@@3PADA": [
+"0xB704A0"
 ],
 "data:?BwIn@BandwidthAccountingClass@@2IA": [
 "0xBF4074"
@@ -2849,23 +2855,44 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
-"data:?DeltaUnknownCounter@@3HA": [
+"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"0xBE7BF8"
+],
+"data:?Default_Palette@@3PADA": [
+"0xB8F870"
+],
+"data:?DeltaTypeCounter@@3HA": [
 "0xBE3B44"
 ],
 "data:?DeltaUnknownGlobal@@3HA": [
 "0xBE3A78"
 ],
+"data:?Display_Window@@3HA": [
+"0xBDADB8"
+],
+"data:?DopplerEnabled@@3_NA": [
+"0xC404F8"
+],
+"data:?EffectPassTypeNames@@3PAPADA": [
+"0xB70E40"
+],
 "data:?EmptyName@LegoIdentifierClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBF3598"
+],
+"data:?EmptyString@ExprLexerToken@@2PBDB": [
+"0xB7459C"
 ],
 "data:?Enabled@BandwidthAccountingClass@@2_NA": [
 "0xBF40A8"
 ],
-"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthEntryClass@@@@A": [
+"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UAddressStatsClass@@@@A": [
 "0xBF4048"
 ],
 "data:?Error@?$Int@$0EA@@@2HA": [
 "0xC1F250"
+],
+"data:?ExitButtonText@@3PAPBDA": [
+"0xBE5D70"
 ],
 "data:?FontData@@3PAPAXA": [
 "0xBE63B8"
@@ -2873,22 +2900,19 @@
 "data:?FontNames@@3PAPBDA": [
 "0xB8F2EC"
 ],
-"data:?ForgetIn@BandwidthAccountingClass@@2_NA": [
-"0xBB13E8"
-],
-"data:?ForgetOut@BandwidthAccountingClass@@2_NA": [
-"0xBB13E9"
-],
 "data:?FrameCount@WW3D@@0HA": [
 "0xBFAE58"
 ],
 "data:?FrameCounter@WWProfileManager@@0HA": [
 "0xC4048C"
 ],
+"data:?Frame_Toggle@@3HA": [
+"0xBE350C"
+],
 "data:?GlobalErrorStrings@@3PAPADA": [
 "0xBB25F0"
 ],
-"data:?GutterColors@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@A": [
+"data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
@@ -2903,6 +2927,9 @@
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
 ],
+"data:?InCacheInvalid@BandwidthAccountingClass@@2_NA": [
+"0xBB13E8"
+],
 "data:?Info@@3PAUPickInfoStruct@@A": [
 "0xBE71E0"
 ],
@@ -2914,12 +2941,6 @@
 ],
 "data:?Instance@OptionManagerClass@@2PAV1@A": [
 "0xBE8B38"
-],
-"data:?Instance@TutorialManagerClass@@2PAV1@A": [
-"0xBE66C8"
-],
-"data:?Invalid_Text@ExprLexerToken@@2PBDB": [
-"0xB7459C"
 ],
 "data:?IsProfileEnabled@WWProfileManager@@0_NA": [
 "0xC40488"
@@ -2935,6 +2956,9 @@
 ],
 "data:?LandHorizonTable@@3PAY0BAA@VVector3@@A": [
 "0xBDC0E8"
+],
+"data:?LastEventGadget@@3PAVGadgetClass@@A": [
+"0xBE5F2C"
 ],
 "data:?LastInIndex@BandwidthAccountingClass@@2HA": [
 "0xBB13F0"
@@ -2954,7 +2978,7 @@
 "data:?LastOutPort@BandwidthAccountingClass@@2GA": [
 "0xBF40B8"
 ],
-"data:?LastTime@BandwidthAccountingClass@@2IA": [
+"data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
 ],
 "data:?Legacy_Meshes_Fogged@MeshClass@@2_NA": [
@@ -2968,6 +2992,9 @@
 ],
 "data:?MainWindow@@3PAUHWND__@@A": [
 "0xC1E1B4"
+],
+"data:?Main_Window@@3PAUHWND__@@A": [
+"0xBDAA7C"
 ],
 "data:?Mgr@CordMgrTask@@2PAVCordMgr@@A": [
 "0xBF16C0"
@@ -2984,6 +3011,9 @@
 "data:?Next_Serial@UnknownPacketBaseClass@@2HA": [
 "0xBF4128"
 ],
+"data:?OutCacheInvalid@BandwidthAccountingClass@@2_NA": [
+"0xBB13E9"
+],
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
 ],
@@ -2996,14 +3026,14 @@
 "data:?Palette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
-"data:?PeakIn@BandwidthAccountingClass@@2HA": [
+"data:?PeakBwIn@BandwidthAccountingClass@@2HA": [
 "0xBF408C"
+],
+"data:?PeakBwOut@BandwidthAccountingClass@@2HA": [
+"0xBF4084"
 ],
 "data:?PeakInPerAddr@BandwidthAccountingClass@@2IA": [
 "0xBF4090"
-],
-"data:?PeakOut@BandwidthAccountingClass@@2HA": [
-"0xBF4084"
 ],
 "data:?PeakOutPerAddr@BandwidthAccountingClass@@2IA": [
 "0xBF4088"
@@ -3020,7 +3050,7 @@
 "data:?ProgramInstance@@3PAUHINSTANCE__@@A": [
 "0xC1E1B8"
 ],
-"data:?Public_Palettes@@3V?$vector@PAUUnknown848450Struct@@V?$allocator@PAUUnknown848450Struct@@@std@@@std@@A": [
+"data:?Public_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F58"
 ],
 "data:?Queue@KeyboardHandlerClass@@2PAVKeyQueueClass@@A": [
@@ -3031,9 +3061,6 @@
 ],
 "data:?RaceNames@@3PAPADA": [
 "0xBB06E0"
-],
-"data:?RecordCodec@@3VRecordCodecClass@@A": [
-"0xBE3AB4"
 ],
 "data:?RemapSizes@@3PAHA": [
 "0xBE6438"
@@ -3050,7 +3077,7 @@
 "data:?ScreenResolution@Render2DClass@@1VRectClass@@A": [
 "0xC07550"
 ],
-"data:?Secret_Palettes@@3V?$vector@PAUUnknown848450Struct@@V?$allocator@PAUUnknown848450Struct@@@std@@@std@@A": [
+"data:?Secret_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F68"
 ],
 "data:?SectionBuffer@?1??Make_Section@@YAPBDPBD0PAD@Z@4PADA": [
@@ -3074,8 +3101,8 @@
 "data:?SortCountdown@BandwidthAccountingClass@@2HA": [
 "0xBB13EC"
 ],
-"data:?SoundManager@@3PAVSoundManagerClass@@A": [
-"0xBE82A4"
+"data:?State_Blend_Time@@3IA": [
+"0xBE71D4"
 ],
 "data:?Steps@DbgStepDeque@@2U1@A": [
 "0xBE5990"
@@ -3086,26 +3113,74 @@
 "data:?TCPManager@TCPConnectionClass@@2VTCPMgr@@A": [
 "0xBE9180"
 ],
+"data:?TEXT_GADGET_FLAGS@@3HB": [
+"0xB08CC4"
+],
 "data:?Task@CordMgrTask@@2PAV1@A": [
 "0xBF16C4"
 ],
 "data:?Templates@CharTemplateClass@@2V?$vector@PAVCharTemplateClass@@V?$allocator@PAVCharTemplateClass@@@std@@@std@@A": [
 "0xBF3070"
 ],
+"data:?TextGadgetFlags@@3HB": [
+"0xB08C9C"
+],
 "data:?TheDX8MeshRenderer@@3VDX8MeshRendererClass@@A": [
 "0xC07630"
+],
+"data:?TheDisplacementMapLand@@3PAVDisplacementMapLandClass@@A": [
+"0xBDC0D8"
+],
+"data:?TheFontManager@@3PAVFontManagerClass@@A": [
+"0xBE67C4"
+],
+"data:?TheFontSoundManager@@3PAVUnknown_6BCFB0Class@@A": [
+"0xBE67B4"
 ],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
+"data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
+"0xBE5BC4"
+],
+"data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
+"0xBE856C"
+],
+"data:?TheRandom@@3VRandomClass@@A": [
+"0xBDBB84"
+],
+"data:?TheRecordCodec@@3VRecordCodecClass@@A": [
+"0xBE3AB4"
+],
+"data:?TheRenderStateFactory@@3VUnknown45C430Class@@A": [
+"0xBDC0A0"
+],
+"data:?TheSoundManager@@3PAVSoundManagerClass@@A": [
+"0xBE82A4"
+],
+"data:?TheStarbaseLightsManager@@3PAVStarbaseLightsManagerClass@@A": [
+"0xBE82D0"
+],
+"data:?TheTutorialManager@TutorialManagerClass@@2PAV1@A": [
+"0xBE66C8"
+],
+"data:?The_Camera_Random@@3VRandom4Class@@A": [
+"0xBDB1C0"
+],
 "data:?ThumbnailEnabled@WW3D@@0_NA": [
 "0xBB9654"
+],
+"data:?TooltipWidth@@3HB": [
+"0xB0804C"
 ],
 "data:?TotalCost@PredictiveLODOptimizerClass@@0MA": [
 "0xC0754C"
 ],
 "data:?TrackMouseCounter@@3HA": [
 "0xBDAA80"
+],
+"data:?Trade_Category_Names@@3PAPBDA": [
+"0xBAE854"
 ],
 "data:?TreeCodec@@3PAVTreeCodecClass@@A": [
 "0xBE3B00"
@@ -3257,9 +3332,6 @@
 "data:?UnknownGlobal@DeltaString@@2HA": [
 "0xBE3A9C"
 ],
-"data:?Unknown_B0804C@@3HB": [
-"0xB0804C"
-],
 "data:?Unknown_B08C90@@3HB": [
 "0xB08C90"
 ],
@@ -3268,9 +3340,6 @@
 ],
 "data:?Unknown_B08C98@@3HB": [
 "0xB08C98"
-],
-"data:?Unknown_B08C9C@@3HB": [
-"0xB08C9C"
 ],
 "data:?Unknown_B08CA0@@3HB": [
 "0xB08CA0"
@@ -3295,15 +3364,6 @@
 ],
 "data:?Unknown_B08CC0@@3HB": [
 "0xB08CC0"
-],
-"data:?Unknown_B08CC4@@3HB": [
-"0xB08CC4"
-],
-"data:?Unknown_B704A0@@3PADA": [
-"0xB704A0"
-],
-"data:?Unknown_B70E40@@3PAPADA": [
-"0xB70E40"
 ],
 "data:?Unknown_B721A0@@3MA": [
 "0xB721A0"
@@ -3331,9 +3391,6 @@
 ],
 "data:?Unknown_B8D448@@3HB": [
 "0xB8D448"
-],
-"data:?Unknown_B8F870@@3PADA": [
-"0xB8F870"
 ],
 "data:?Unknown_B93ACC@@3PAHA": [
 "0xB93ACC"
@@ -3416,9 +3473,6 @@
 "data:?Unknown_BA8C50@@3PADA": [
 "0xBA8C50"
 ],
-"data:?Unknown_BAE854@@3PAPBDA": [
-"0xBAE854"
-],
 "data:?Unknown_BDA968@@3PAVInputQueueClass@@A": [
 "0xBDA968"
 ],
@@ -3434,47 +3488,20 @@
 "data:?Unknown_BDAA78@@3PAVInputUnknownBDAA78Class@@A": [
 "0xBDAA78"
 ],
-"data:?Unknown_BDAA7C@@3PAUHWND__@@A": [
-"0xBDAA7C"
-],
-"data:?Unknown_BDADB8@@3HA": [
-"0xBDADB8"
-],
 "data:?Unknown_BDADC8@@3VRandom2Class@@A": [
 "0xBDADC8"
 ],
 "data:?Unknown_BDB1B8@@3VRandom3Class@@A": [
 "0xBDB1B8"
 ],
-"data:?Unknown_BDB1C0@@3VRandom4Class@@A": [
-"0xBDB1C0"
-],
-"data:?Unknown_BDBB84@@3VRandomClass@@A": [
-"0xBDBB84"
-],
 "data:?Unknown_BDBE4C@@3KA": [
 "0xBDBE4C"
-],
-"data:?Unknown_BDC0A0@@3VUnknown45C430Class@@A": [
-"0xBDC0A0"
-],
-"data:?Unknown_BDC0D8@@3PAVDisplacementMapLandClass@@A": [
-"0xBDC0D8"
 ],
 "data:?Unknown_BE34D0@@3_NA": [
 "0xBE34D0"
 ],
-"data:?Unknown_BE350C@@3HA": [
-"0xBE350C"
-],
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"
-],
-"data:?Unknown_BE5BC4@@3PAVUIComboBoxClass@@A": [
-"0xBE5BC4"
-],
-"data:?Unknown_BE5D70@@3PAPBDA": [
-"0xBE5D70"
 ],
 "data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
 "0xBE5EB0"
@@ -3485,20 +3512,11 @@
 "data:?Unknown_BE5F28@@3PAVGadgetClass@@A": [
 "0xBE5F28"
 ],
-"data:?Unknown_BE5F2C@@3PAVGadgetClass@@A": [
-"0xBE5F2C"
-],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
 ],
-"data:?Unknown_BE67B4@@3PAVUnknown_6BCFB0Class@@A": [
-"0xBE67B4"
-],
 "data:?Unknown_BE67BC@@3PAVFontStringFilesClass@@A": [
 "0xBE67BC"
-],
-"data:?Unknown_BE67C4@@3PAVFontManagerClass@@A": [
-"0xBE67C4"
 ],
 "data:?Unknown_BE67D0@@3HA": [
 "0xBE67D0"
@@ -3509,17 +3527,8 @@
 "data:?Unknown_BE67D8@Unknown_6D8B90Class@@2HA": [
 "0xBE67D8"
 ],
-"data:?Unknown_BE71D4@@3IA": [
-"0xBE71D4"
-],
 "data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
-],
-"data:?Unknown_BE82D0@@3PAVUnknown_764480Class@@A": [
-"0xBE82D0"
-],
-"data:?Unknown_BE856C@@3PAVUnknown_790560Class@@A": [
-"0xBE856C"
 ],
 "data:?Unknown_BE8AA0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBE8AA0"
@@ -3536,10 +3545,7 @@
 "data:?Unknown_BE8AD8@@3PAVSub14CClass@@A": [
 "0xBE8AD8"
 ],
-"data:?Unknown_C404F8@@3_NA": [
-"0xC404F8"
-],
-"data:?UseCount@CFactionDatabaseClass@@0HA": [
+"data:?UseCount@FactionDatabaseClass@@0HA": [
 "0xBE8B24"
 ],
 "data:?ZFar@DX8Wrapper@@1MA": [
@@ -3551,7 +3557,7 @@
 "data:?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A": [
 "0xBE8DC8"
 ],
-"data:?_ActiveInterface@UISlotInfoClass@@2PAV1@A": [
+"data:?_ActiveInterface@SlotInfoInterfaceClass@@2PAV1@A": [
 "0xBE5E5C"
 ],
 "data:?_ActiveUI@TextGadgetClass@@2PAV1@A": [
@@ -3562,9 +3568,6 @@
 ],
 "data:?_AllSkills@SkillNamesDatabase@@0V?$vector@PAVSkillNameClass@@V?$allocator@PAVSkillNameClass@@@std@@@std@@A": [
 "0xBE8E28"
-],
-"data:?_Audio@SoundLibrary@@2PAVWWAudioClass@@A": [
-"0xBDAC68"
 ],
 "data:?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB": [
 "0xAE70A4"
@@ -3596,9 +3599,6 @@
 "data:?_DefaultSIM@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
 "0xBE7C30"
 ],
-"data:?_DefaultUser@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
-"0xBE7BF8"
-],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [
 "0xB6F408"
 ],
@@ -3617,7 +3617,7 @@
 "data:?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A": [
 "0xBE5980"
 ],
-"data:?_Factions@CFactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@A": [
+"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@A": [
 "0xBE8B08"
 ],
 "data:?_Fpz@std@@3_JB": [
@@ -3665,6 +3665,9 @@
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@std@@U_Kfn@?$map@HPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@std@@1PAU_Node@12@A": [
 "0xBE8E7C"
 ],
+"data:?_Nil@?$_Tree@HU?$pair@$$CBHUBrowserInfoStruct@@@std@@U_Kfn@?$map@HUBrowserInfoStruct@@U?$less@H@std@@V?$allocator@UBrowserInfoStruct@@@3@@2@U?$less@H@2@V?$allocator@UBrowserInfoStruct@@@2@@std@@1PAU_Node@12@A": [
+"0xBE888C"
+],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHURegistrationButtonStruct@@@std@@U_Kfn@?$map@HURegistrationButtonStruct@@U?$less@H@std@@V?$allocator@URegistrationButtonStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationButtonStruct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5DFC"
 ],
@@ -3679,9 +3682,6 @@
 ],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5E28"
-],
-"data:?_Nil@?$_Tree@HU?$pair@$$CBHUUnknown_7C9F00Struct@@@std@@U_Kfn@?$map@HUUnknown_7C9F00Struct@@U?$less@H@std@@V?$allocator@UUnknown_7C9F00Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_7C9F00Struct@@@2@@std@@1PAU_Node@12@A": [
-"0xBE888C"
 ],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHUUnknown_BE5648Struct@@@std@@U_Kfn@?$map@HUUnknown_BE5648Struct@@U?$less@H@std@@V?$allocator@UUnknown_BE5648Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_BE5648Struct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5668"
@@ -3710,6 +3710,9 @@
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@std@@U_Kfn@?$map@HPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@std@@1IA": [
 "0xBE8E78"
 ],
+"data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUBrowserInfoStruct@@@std@@U_Kfn@?$map@HUBrowserInfoStruct@@U?$less@H@std@@V?$allocator@UBrowserInfoStruct@@@3@@2@U?$less@H@2@V?$allocator@UBrowserInfoStruct@@@2@@std@@1IA": [
+"0xBE8888"
+],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHURegistrationButtonStruct@@@std@@U_Kfn@?$map@HURegistrationButtonStruct@@U?$less@H@std@@V?$allocator@URegistrationButtonStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationButtonStruct@@@2@@std@@1IA": [
 "0xBE5DF8"
 ],
@@ -3724,9 +3727,6 @@
 ],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@1IA": [
 "0xBE5E24"
-],
-"data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUUnknown_7C9F00Struct@@@std@@U_Kfn@?$map@HUUnknown_7C9F00Struct@@U?$less@H@std@@V?$allocator@UUnknown_7C9F00Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_7C9F00Struct@@@2@@std@@1IA": [
-"0xBE8888"
 ],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUUnknown_BE5648Struct@@@std@@U_Kfn@?$map@HUUnknown_BE5648Struct@@U?$less@H@std@@V?$allocator@UUnknown_BE5648Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_BE5648Struct@@@2@@std@@1IA": [
 "0xBE5664"
@@ -3821,7 +3821,7 @@
 "data:?_RingLoader@@3VRingLoaderClass@@A": [
 "0xBFA960"
 ],
-"data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@UUnknown8155B0Struct@@V?$allocator@UUnknown8155B0Struct@@@std@@@std@@A": [
+"data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A": [
 "0xBE8DB8"
 ],
 "data:?_SkillIndex@SkillNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@A": [

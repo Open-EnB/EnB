@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_land.h, the landing camera (the client's camctrl_land.cpp per
 // its __FILE__ 0xB9E374; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_LAND_H  // NAME 3 [camctrl_land.h]: header name from camctrl_land.cpp (D24)
+#ifndef CAMCTRL_LAND_H  // NAME 2 d24 [camctrl_land.h]: header name from camctrl_land.cpp (D24)
 #define CAMCTRL_LAND_H
 
 #include "camctrl.h"
@@ -14,13 +14,13 @@ class CameraModule79C4A0Class : public CameraModuleClass	// NAME 1: neutral (D10
 public:
 	CameraModule79C4A0Class(SpaceClientClass *client);			// 0x79C4A0
 	virtual ~CameraModule79C4A0Class() {}				// 0x79C540, deleting 0x79C510
-	virtual void Unknown_04();							// +0x04 0x79C560 (the start time, then the base's)
-	virtual void Unknown_08(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C590 (+0x08 turned about axis +0x3C by the time since the start times +0x38)
+	virtual void Start();							// +0x04 0x79C560 (the start time, then the base's)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40C180, 0x40E31D)
+	virtual void Update_Camera(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C590 (+0x08 turned about axis +0x3C by the time since the start times +0x38)	// NAME 5 thunk probable; was Unknown_08: override of the slot the rows name (0x409264)
 
 	Matrix3D Unknown08;									// +0x08 (0x793CE0: the camera's transform)
 	float Unknown38;									// +0x38 (0x793CE0: +-0.00002 at random)
-	int Unknown3C;										// +0x3C (0x793CE0: 2)
-	int Unknown40;										// +0x40 (0x79C560: the client clock Unknown10BC at the start)
+	int Axis;										// +0x3C (0x793CE0: 2)	// NAME 3 agree qwen+sonnet; was Unknown3C
+	int StartTime;										// +0x40 (0x79C560: the client clock CurrentTime at the start)	// NAME 3 agree qwen+sonnet; was Unknown40
 };
 
 // The camera manager's sixth controller (state 5; vtable 0xB04D4C, 0x18 bytes): the landing at the target SpaceClientClass

@@ -5,11 +5,11 @@
 #include <mmsystem.h>
 
 #pragma comment(lib, "winmm.lib")
-
+#include "unknown_root_time.h"
 static bool TicksFirst = true;			// 0xB72FF8
 static DWORD TicksStart;				// 0xBE3A6C
 
-unsigned int Unknown_Get_Ticks()
+unsigned int Get_Milliseconds()
 {
 	if (TicksFirst) {
 		TicksStart = timeGetTime();
@@ -33,9 +33,9 @@ UnknownRootClass::UnknownRootClass(int unknown, const char *name) : DeltaContain
 
 
 
-LinearBuffer *UnknownRootClass::Encode(PolicyClass *policy, ChangeTableClass *changes)
+LinearBuffer *UnknownRootClass::Encode(PolicyClass *policy, DeltaChangeTableClass *changes)
 {
-	DeltaCollectorClass collector(policy, changes);
+	UpdateCollectorClass collector(policy, changes);
 	Accept(collector);
 	if (collector.Updated.Count == 0 && collector.Defaulted.Count == 0 && collector.Cleared.Count == 0) {
 		return 0;
@@ -47,7 +47,7 @@ LinearBuffer *UnknownRootClass::Encode(PolicyClass *policy, ChangeTableClass *ch
 	int updated = set.Lists[0]->Count;
 	int defaulted = set.Lists[1]->Count;
 	int cleared = set.Lists[2]->Count;
-	if (4 * (updated + defaulted + cleared) + 12 <= records.Unknown_Sum()) {
+	if (4 * (updated + defaulted + cleared) + 12 <= records.Get_Total_Size()) {
 		char encoding = 0;
 		if (buf->Write(&encoding, 1) != 1 || !set.Write(buf)) {
 			delete buf;
@@ -55,7 +55,7 @@ LinearBuffer *UnknownRootClass::Encode(PolicyClass *policy, ChangeTableClass *ch
 		}
 	} else {
 		char encoding = 1;
-		if (buf->Write(&encoding, 1) != 1 || !records.Unknown_All(buf)) {
+		if (buf->Write(&encoding, 1) != 1 || !records.Write_All(buf)) {
 			delete buf;
 			return 0;
 		}
@@ -69,7 +69,7 @@ bool DeltaContainer::Decode(LinearBuffer &buf, const DurationClass &base)
 	buf.Read(&encoding, 1);
 	DeltaCodecClass *codec;
 	if (encoding == 0) {
-		codec = &RecordCodec;
+		codec = &TheRecordCodec;
 	} else {
 		codec = Get_Tree_Codec();
 	}
@@ -82,7 +82,7 @@ UnknownSendRootClass::UnknownSendRootClass(int unknown, const char *) : UnknownR
 
 // The send root's policy (Unknown_48): a rule set enabled always, with one rule, "*" INCLUDE.
 // vtable 0xAEACC0: a condition that is always true
-class PolicyAlwaysClass : public PolicyConditionClass  // NAME 2: describes what it does
+class AlwaysTrueConditionClass : public PolicyConditionClass  // NAME 3 agree qwen+sonnet; was PolicyAlwaysClass: describes what it does
 {
 public:
 	virtual bool Evaluate(int, int) { return true; }					// 0x4A4400
@@ -91,7 +91,7 @@ public:
 
 // The always-true condition, made through one inline layer: Unknown_48 calls PolicyConditionClass's
 // constructor 0x4A4520 out of line (the budget drops that deepest expansion), as the client does
-inline PolicyConditionClass *New_Always() { return new PolicyAlwaysClass; }  // NAME 2: describes what it does
+inline PolicyConditionClass *Create_Always_True_Condition() { return new AlwaysTrueConditionClass; }  // NAME 3 agree qwen+sonnet; was New_Always: describes what it does
 
 // vtable 0xAEACA8: a rule set with a condition of its own
 class PolicyConditionalSetClass : public PolicyRuleSetClass  // NAME 2: describes what it does
@@ -100,14 +100,14 @@ public:
 	PolicyConditionalSetClass(const RefCountPtr<PolicyConditionClass> &condition) : Condition(condition) {}
 	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }	// 0x4A4320
 
-	RefCountPtr<PolicyConditionClass> Condition;		// +0x18  // NAME 2: describes what it does
+	RefCountPtr<PolicyConditionClass> Condition;		// +0x18  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // vtable 0xAEAC9C: every field INCLUDE, always
-class PolicyIncludeAllClass : public PolicyConditionalSetClass  // NAME 2: describes what it does
+class IncludeAllRuleSetClass : public PolicyConditionalSetClass  // NAME 3 agree qwen+sonnet; was PolicyIncludeAllClass: describes what it does
 {
 public:
-	PolicyIncludeAllClass() : PolicyConditionalSetClass(Create_NEW(New_Always()))
+	IncludeAllRuleSetClass() : PolicyConditionalSetClass(Create_NEW(Create_Always_True_Condition()))
 	{
 		AuxDataName name("*");
 		Add_Rule(name, INCLUDE, -1);
@@ -117,18 +117,18 @@ public:
 void UnknownSendRootClass::Initialize()
 {
 	DeltaContainer::Initialize();
-	PolicyIncludeAllClass *rule_set = new PolicyIncludeAllClass;
+	IncludeAllRuleSetClass *rule_set = new IncludeAllRuleSetClass;
 	Policy = new PolicyClass;
 	Policy->Add(rule_set);
-	UnknownA4 = Policy->Make_State(0, 0);
-	Policy->Bind(UnknownA4, this);
-	Changes = new ChangeTableClass(this);
+	PolicyState = Policy->Create_State(0, 0);
+	Policy->Bind(PolicyState, this);
+	Changes = new DeltaChangeTableClass(this);
 }
 
 UnknownSendRootClass::~UnknownSendRootClass()
 {
 	delete Policy;
-	delete UnknownA4;
+	delete PolicyState;
 	delete Changes;
 }
 
@@ -158,7 +158,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **
 **	client.exe 0x4A3B40-0x4A4780 (no assert, no __FILE__: the file name is provisional, as
 **	unknown_root.cpp; the user decides the name). Rebuilt here:
-**	* Unknown_Get_Ticks 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
+**	* Get_Milliseconds 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
 **	* UnknownRootClass (vtable 0xAEAB88, size 0xA0): constructor 0x4A3BD0 (int, name: the int at
 **	  +0x9C), destructor 0x4A3D30 (deleting 0x4A3D00). The 10 roots of the CREATE factory 0x6F6000
 **	  and the Player root 0x752510 derive from it (app/client/aux_roots.cpp, generated).
@@ -168,7 +168,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	The same object also has DeltaClass's inline virtuals 0x4A3C50-0x4A3CB0 and DeltaContainer's
 **	vtable 0xAEABE4 and deleting destructor 0x4A3CD0 (emitted here first: compiler-generated).
 **	* UnknownSendRootClass::Initialize 0x4A40B0: the always-true condition comes through one inline
-**	  layer (New_Always), so its PolicyConditionClass constructor 0x4A4520 stays out of line as in the
+**	  layer (Create_Always_True_Condition), so its PolicyConditionClass constructor 0x4A4520 stays out of line as in the
 **	  client (and with it the class's deleting destructor 0x4A4540); the rule's name is a named local
 **	  (the client builds it before pushing Add_Rule's other arguments).
 **
@@ -176,7 +176,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	* (0x4A3990-0x4A3B10, the Matrix3D and __int64 conversions, are strconv_lib.cpp's, which
 **	  ends there: this object starts at the clock 0x4A3B40.)
 **	* 0x4A3D50, the root's encode (the update collector 0x4A8AF0 / 0x4A8B40, RecordTableClass or
-**	  DeltaListSetClass, whichever is smaller: Unknown_Sum < 4 * (ids) + 12 gives the tree form),
+**	  DeltaListSetClass, whichever is smaller: Get_Total_Size < 4 * (ids) + 12 gives the tree form),
 **	  needs the collector (encode.cpp's 0x4A8990-0x4A8FC0, not rebuilt).
 **	* A second root class, vtable 0xAEAC40, size 0xAC: constructor 0x4A3FF0 (name at 0xB72FFC),
 **	  its Unknown_48 0x4A40B0 (makes the collector +0xA0, a policy object +0xA4 and the change

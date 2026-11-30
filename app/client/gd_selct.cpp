@@ -15,9 +15,9 @@
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
 
-extern const int Unknown_B08C98;			// 0xB08C98 (4: StringEditClass's digits; textgadg.h's flag constants)  // NAME 1: neutral (D10), as ui_log.cpp
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40: enter)  // NAME 1: neutral (D10), as ui_log.cpp
-extern const int Unknown_B08CAC;			// 0xB08CAC (0x80)  // NAME 1: neutral (D10), as textgadg.h
+#include "textgadg.h"
+
+
 
 
 SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
@@ -35,7 +35,7 @@ SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
 	TextBack(NULL),
 	View(view)
 {
-	Unknown_65FFA0(-1000);
+	Set_Sort_Order(-1000);
 	Edit = new StringEditClass(10, NULL, Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, NULL);
 	Bar = new Rectangle3DClass(Vector4(0.0f, 0.8f, 0.3f, 1.0f), Vector4(0.1f, 0.1f, 0.1f, 0.1f));
 	Frame = new Rectangle3DClass(Vector4(0.1f, 1.0f, 0.1f, 1.0f), Vector4(0.1f, 0.1f, 0.1f, 0.1f));
@@ -73,13 +73,13 @@ SelectGadgetClass::~SelectGadgetClass()
 
 bool SelectGadgetClass::Is_Over(float x, float y)
 {
-	return(Unknown2C_05 && !Finished);
+	return(Enabled && !Finished);
 }
 
 // 0x66D1E0
 bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (!Unknown2C_05 || Finished) {
+	if (!Enabled || Finished) {
 		return(false);
 	}
 	if (mask & 1) {
@@ -157,7 +157,7 @@ bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 		}
 		delete [] text;
 		Bar->Set_Rect(Vector4(X, Y, width, Height));
-		Text->Unknown_6CE420(0, "%d", Value);
+		Text->Set_Text(0, "%d", Value);
 		Text->Set_Position(Vector3(TextX, Y, 0.0f));
 	}
 	return(true);
@@ -347,10 +347,10 @@ void SelectGadgetClass::Enable(bool on)
 		Y = 0.0f;
 		LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
 		if (mouse) {
-			X = mouse->Unknown1C;
+			X = mouse->HotSpotX;
 			Y = mouse->Unknown20;
 			X += mouse->Unknown14;
-			Y += mouse->Unknown18;
+			Y += mouse->Y;
 		} else {
 			X = Unknown_42EC90();
 			Y = Unknown_42ECC0();
@@ -399,7 +399,7 @@ void SelectGadgetClass::Enable(bool on)
 		TextX = Width + X + 1.0f;
 		TextBack->Set_Rect(Vector4(TextX, Y, char_width, Height));
 		TextX += 1.0f;
-		Text->Unknown_6CE420(2, "%d", Max);
+		Text->Set_Text(2, "%d", Max);
 		Value = Max;
 		if (!Text->Peek_Scene()) {
 			Text->Add((SceneClass *)View->Unknown_50());

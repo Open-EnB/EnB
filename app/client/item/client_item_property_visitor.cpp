@@ -14,7 +14,7 @@ void ClientItemPropertyVisitorClass::Unknown_18(ClientItemPropertyIconClass *pro
 	Unknown_20(property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_14(ClientItemPropertyUnknown529810Class *property)
+void ClientItemPropertyVisitorClass::Unknown_14(ClientItemPropertyCategoryClass *property)
 {
 	Unknown_20(property);
 }
@@ -24,7 +24,7 @@ void ClientItemPropertyVisitorClass::Unknown_10(ClientItemPropertyTypeClass *pro
 	Unknown_20(property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_0C(ClientItemPropertyDescriptionClass *property)
+void ClientItemPropertyVisitorClass::Visit_Description(ClientItemPropertyDescriptionClass *property)
 {
 	Unknown_20(property);
 }

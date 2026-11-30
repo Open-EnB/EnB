@@ -4,9 +4,9 @@
 #include "g_assert.h"
 
 // @0x49E890
-ObserverSubjectClass::ObserverSubjectClass(int size) : Observers(size)
+ObserverSubjectClass::ObserverSubjectClass(int initial_size) : Observers(initial_size)
 {
-	int step = size / 4;
+	int step = initial_size / 4;
 	if (step < 2) {
 		step = 2;
 	} else if (step > 16) {
@@ -123,4 +123,4 @@ void ObserverSubjectClass::Unknown_49EAB0(void *event)
 
 // Interim placement (D137): the frame toggle SpaceClientClass::Do_Frame sets (.bss 0xBE350C, between damtype.cpp's vector
 // 0xBE34F8 and referral.cpp's guard 0xBE3510; its object is not known)
-int Unknown_BE350C;  // NAME 1 [Unknown_BE350C]: neutral (D10)
+int Frame_Toggle;  // NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10)

@@ -9,13 +9,10 @@
 #include "..\..\ww3d2\intersec.h"
 #include "..\shared\enbassetmgr.h"
 
-// NAME 5: the client's Get_Type_Name string 'WW3DLightAttenuationType' (aux_roots.h, 0x708520)
-enum WW3DLightAttenuationType { UNKNOWN_B0100C_0 };	// NAME 1 [UNKNOWN_B0100C_0]: neutral (D10)
-bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180
-char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0
+#include "aux_roots_types.h"	// WW3DLightAttenuationType, its String_To_Value (0x82F180) / Value_To_String (0x82F1D0)
 
 // 0xBA89C8: attenuation type names for String_To_Value / Value_To_String
-static const char *Unknown_BA89C8[] = {	// NAME 1: neutral (D10)
+static const char *LightAttenuationTypeNames[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BA89C8: neutral (D10)
 	"None", "3DSMAX", "OpenGLSimple", "OpenGLFull"
 };
 
@@ -52,7 +49,7 @@ TextureClass *Unknown_82EF70(INIClass &ini, const char *section)
 }
 
 // 0x82F000
-TextureClass *Unknown_82F000(INIClass &ini, const char *section, float *hsv)
+TextureClass *Load_Recolored_Texture_From_INI(INIClass &ini, const char *section, float *hsv)
 {
 	char name[50];
 	ini.Get_String(section, "File", "default.tga", name, sizeof(name));
@@ -90,7 +87,7 @@ RenderObjClass *Unknown_82F090(IntersectionClass *inter, float screen_x, float s
 bool String_To_Value(const char *text, WW3DLightAttenuationType *value)
 {
 	for (int i = 0; i < 4; i++) {
-		if (stricmp(text, Unknown_BA89C8[i]) == 0) {
+		if (stricmp(text, LightAttenuationTypeNames[i]) == 0) {
 			*value = (WW3DLightAttenuationType)i;
 			return true;
 		}
@@ -101,7 +98,7 @@ bool String_To_Value(const char *text, WW3DLightAttenuationType *value)
 // 0x82F1D0
 char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value)
 {
-	strncpy(buf, Unknown_BA89C8[value], size);
+	strncpy(buf, LightAttenuationTypeNames[value], size);
 	return buf;
 }
 

@@ -7,13 +7,13 @@
 // @0x6BB7E0
 bool UnknownB007A4Class::Pre_Render(RenderObjClass *robj, RenderInfoClass &rinfo)
 {
-	if (Passes.size() != 0) {
-		rinfo.Push_Material_Pass(Passes.front().Pass.Peek());
-		int flags = Passes.front().Unknown04 ? 4 : 0;
+	if (PassList.size() != 0) {
+		rinfo.Push_Material_Pass(PassList.front().Pass.Peek());
+		int flags = PassList.front().Unknown04 ? 4 : 0;
 		rinfo.Push_Override_Flags((RenderInfoClass::RINFO_OVERRIDE_FLAGS)(rinfo.Current_Override_Flags() | flags));
 	}
-	if (Passes.size() != 0 && Passes.front().Unknown04 && Passes.front().Pass->Peek_Shader().Get_Dst_Blend_Func() != ShaderClass::DSTBLEND_ZERO && WW3D::Are_Static_Sort_Lists_Enabled()) {
-		WW3D::Add_To_Static_Sort_List(robj, Passes.front().Pass->Peek_Shader().Guess_Sort_Level());
+	if (PassList.size() != 0 && PassList.front().Unknown04 && PassList.front().Pass->Peek_Shader().Get_Dst_Blend_Func() != ShaderClass::DSTBLEND_ZERO && WW3D::Are_Static_Sort_Lists_Enabled()) {
+		WW3D::Add_To_Static_Sort_List(robj, PassList.front().Pass->Peek_Shader().Guess_Sort_Level());
 		return(false);
 	}
 	return(true);
@@ -22,24 +22,24 @@ bool UnknownB007A4Class::Pre_Render(RenderObjClass *robj, RenderInfoClass &rinfo
 // @0x6BB8B0
 void UnknownB007A4Class::Post_Render(RenderObjClass *robj, RenderInfoClass &rinfo)
 {
-	if (Passes.size() != 0) {
+	if (PassList.size() != 0) {
 		rinfo.Pop_Override_Flags();
 		rinfo.Pop_Material_Pass();
 	}
 }
 
 // 0x6BB8E0: the pass and its flag onto the list's end
-void UnknownB007A4Class::Unknown_6BB8E0(const RefCountPtr<MaterialPassClass> &pass, bool flag)
+void UnknownB007A4Class::Add_Pass(const RefCountPtr<MaterialPassClass> &pass, bool flag)
 {
-	Passes.push_front(UnknownB007A4PassStruct(pass, flag));
+	PassList.push_front(UnknownB007A4PassStruct(pass, flag));
 }
 
 // 0x6BBA20: the pass's first entry off the list
-void UnknownB007A4Class::Unknown_6BBA20(const RefCountPtr<MaterialPassClass> &pass)
+void UnknownB007A4Class::Remove_Pass(const RefCountPtr<MaterialPassClass> &pass)
 {
-	for (std::list<UnknownB007A4PassStruct>::iterator it = Passes.begin(); it != Passes.end(); it++) {
+	for (std::list<UnknownB007A4PassStruct>::iterator it = PassList.begin(); it != PassList.end(); it++) {
 		if ((*it).Pass == pass) {
-			Passes.erase(it);
+			PassList.erase(it);
 			return;
 		}
 	}

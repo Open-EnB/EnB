@@ -5,7 +5,7 @@
 **
 **	The task kernel (docs/kernel-map.md 2, 3): KernelClass (one instance, 0xBDADBC) runs a list
 **	of tasks; the focused one (Current_Task) gets Pre_Run, Run and Render, the others Run, each
-**	every Get_Interval() ms (kernel.cpp). The members are in the client's layout, the virtuals in
+**	every Get_Run_Interval() ms (kernel.cpp). The members are in the client's layout, the virtuals in
 **	its slot order (the task base's vtable 0xAE7614, 18 slots; the kernel's 0xAE766C, 6).
 */
 
@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef KERNEL_H  // NAME 3 [kernel.h]: header name assumed from the client's kernel.cpp
+#ifndef KERNEL_H  // NAME 2 d24 [kernel.h]: header name assumed from the client's kernel.cpp
 #define KERNEL_H
 
 #include <list>
@@ -32,17 +32,17 @@ struct KernelEventClass		// NAME 1: describes what it holds; the input code's na
 		unsigned short Flags;	// NAME 1: +0x02 0x1000: Handle_Key ignores the event
 		struct {			// the same bits as read through bit-fields (textgadg.cpp 0x6AA200, stredit.cpp 0x84AAD0: shr / test 1)
 			unsigned short Unknown02_00 : 8;	// bits 0-7
-			unsigned short Shift : 1;			// bit 8 (0x100: stredit.cpp types with it, not with bits 9 / 10)  // NAME 2: what Process_Key does with it
+			unsigned short Shift : 1;			// bit 8 (0x100: stredit.cpp types with it, not with bits 9 / 10)  // NAME 3 agree qwen+sonnet: what Process_Key does with it
 			unsigned short Ctrl : 1;			// bit 9 (0x200: stredit.cpp moves the cursor by words with it)  // NAME 2: what Process_Key does with it
-			unsigned short Alt : 1;				// bit 10 (0x400)  // NAME 1: the third of stredit.cpp's 0x700 bits
+			unsigned short Alt : 1;				// bit 10 (0x400)  // NAME 3 agree qwen+sonnet: the third of stredit.cpp's 0x700 bits
 			unsigned short Unknown02_0B : 1;	// bit 11
 			unsigned short Up : 1;				// bit 12 (0x1000: the key released; the handlers ignore it)  // NAME 2: what the handlers do with it
 			unsigned short Unknown02_0D : 3;	// bits 13-15
 		};
 	};
 	bool Is_Up() const { return(Up); }		// (inline: textgadg.cpp 0x6AA200, stredit.cpp 0x84AAD0)  // NAME 2: what it returns
-	bool Is_Shift() const { return(Shift); }	// (inline: stredit.cpp 0x84AAD0)  // NAME 2: what it returns
-	bool Is_Ctrl() const { return(Ctrl); }		// (inline: stredit.cpp 0x84AAD0)  // NAME 2: what it returns
+	bool Is_Shift() const { return(Shift); }	// (inline: stredit.cpp 0x84AAD0)  // NAME 3 agree qwen+sonnet: what it returns
+	bool Is_Ctrl() const { return(Ctrl); }		// (inline: stredit.cpp 0x84AAD0)  // NAME 3 agree qwen+sonnet: what it returns
 	float Unknown04;		// +0x04 (floats: the constructor stores 0.0f as immediates)
 	float Unknown08;		// +0x08
 	int Unknown0C;			// +0x0C
@@ -54,7 +54,7 @@ class KernelTaskClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	KernelTaskClass();										// 0x443050
-	virtual void Describe(void *table);					// +0x00 0x4430E0 (the message server writes 'TaskType')  // NAME 1: what the message server's does
+	virtual void Describe(void *table);					// +0x00 0x4430E0 (the message server writes 'TaskType')  // NAME 3 agree qwen+sonnet: what the message server's does
 	virtual ~KernelTaskClass();								// +0x04 0x443070 / 0x4430A0
 	virtual int Unknown_08();							// +0x08 .. +0x24: input handlers, all 0 (0x443FA0 ...)
 	virtual int Unknown_0C();
@@ -64,18 +64,18 @@ public:
 	virtual int Unknown_1C();
 	virtual int Unknown_20();
 	virtual int Unknown_24();
-	virtual bool Accept_Focus();						// +0x28 0x4440A0  // NAME 2: 'LoginTask: accepting focus.'
+	virtual bool Accept_Focus();						// +0x28 0x4440A0  // NAME 3 agree qwen+sonnet: 'LoginTask: accepting focus.'
 	virtual bool Yield_Focus();							// +0x2C 0x4440C0  // NAME 2: 'LoginTask: yielding focus.'
 	virtual void Run();									// +0x30 0x4440E0 ('Current_Task->Run()', 'ClientTask::Run')
-	virtual int Get_Interval() = 0;						// +0x34: ms between runs  // NAME 2: Run_One_Cycle's use
-	virtual void Pre_Run();								// +0x38 0x444100: the focused task, before Run  // NAME 1: Run_One_Cycle's order
+	virtual int Get_Run_Interval() = 0;						// +0x34: ms between runs  // NAME 3 agree qwen+sonnet; was Get_Interval: Run_One_Cycle's use
+	virtual void Pre_Run();								// +0x38 0x444100: the focused task, before Run  // NAME 3 agree qwen+sonnet: Run_One_Cycle's order
 	virtual void Render();								// +0x3C 0x444120 ('Current_Task->Render()')
 	virtual bool Shutdown();							// +0x40 0x444140 ('Pending_Delete->Shutdown()')
-	virtual bool Delete_On_Remove() = 0;				// +0x44: the kernel deletes the task  // NAME 2: Remove_Task's use
+	virtual bool Should_Delete() = 0;				// +0x44: the kernel deletes the task	// NAME 5 thunk confirmed; was Delete_On_Remove: override of the slot the rows name (0x40132F, 0x406BCC, 0x4099E4); Remove_Task's use
 
-	bool Is_Focused();									// 0x443020  // NAME 2: what it does
-	void Set_Kernel(KernelClass *kernel);				// 0x4430C0  // NAME 2: what it does
-	KernelClass *Get_Kernel() { return(Kernel); }		// (inline: LoginTaskClass::Start_Game 0x769E70 re-reads the kernel through it for Remove_Task)  // NAME 1: what it returns
+	bool Has_Focus();									// 0x443020	// NAME 5 thunk probable; was Is_Focused
+	void Set_Kernel(KernelClass *kernel);				// 0x4430C0  // NAME 3 agree qwen+sonnet: what it does
+	KernelClass *Get_Kernel() { return(Kernel); }		// (inline: LoginTaskClass::Start_Game 0x769E70 re-reads the kernel through it for Remove_Task)  // NAME 3 agree qwen+sonnet: what it returns
 
 	KernelClass *Kernel;								// +0x04 NAME 2: Add_Task sets it
 	unsigned int Last_Run;								// +0x08 NAME 2: Run_One_Cycle's ms clock at the last run
@@ -87,7 +87,7 @@ public:
 	KernelClass();										// 0x443100
 	~KernelClass();										// 0x4431C0
 
-	virtual bool Cycle_Focus();							// +0x00 0x443270  // NAME 1: what it does
+	virtual bool Cycle_Focus();							// +0x00 0x443270  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Shutdown();							// +0x04 0x4432A0  // NAME 2: the tasks' Shutdown, all
 	virtual bool Process_Messages();					// +0x08 0x443710  // NAME 2: what it does
 	protected: virtual bool Run_One_Cycle(); public:	// +0x0C 0x443820 ('KernelClass::Run_One_Cycle'; protected: retail's ?Run_One_Cycle@KernelClass@@MAE_NXZ by the thunk order; kerneltest reaches it through a derived class)
@@ -95,16 +95,16 @@ public:
 	virtual bool Handle_Key(KernelEventClass *event);	// +0x14 0x443E20  // NAME 2: what it does
 
 	static KernelClass *Get_Instance();					// 0x443250  // NAME 2: returns the instance (assert 'Instance == NULL')
-	bool Add_Task(KernelTaskClass *task);						// 0x443380  // NAME 2: what it does
+	bool Add_Task(KernelTaskClass *task);						// 0x443380  // NAME 3 agree qwen+sonnet: what it does
 	bool Contains_Task(KernelTaskClass *task);				// 0x443450 (the assert 'Contains_Task(task)')
-	bool Remove_Task(KernelTaskClass *task);					// 0x443490  // NAME 2: what it does
-	KernelTaskClass *Get_Task(int index);						// 0x443640  // NAME 2: what it does
-	void Remove_Running(KernelTaskClass *task);				// 0x443680: erases Iterator's task (task unused)  // NAME 1: what it does
+	bool Remove_Task(KernelTaskClass *task);					// 0x443490  // NAME 3 agree qwen+sonnet: what it does
+	KernelTaskClass *Get_Task(int index);						// 0x443640  // NAME 3 agree qwen+sonnet: what it does
+	void Remove_Running(KernelTaskClass *task);				// 0x443680: erases Iterator's task (task unused)  // NAME 3 agree qwen+sonnet: what it does
 	int Run();											// 0x4436C0: the loop  // NAME 2: what it does
 	int Is_Focus(KernelTaskClass *task);						// 0x443BC0 (an int: Is_Focused converts it)  // NAME 2: what it does
 	KernelTaskClass *Get_Focus();								// 0x443BF0  // NAME 2: what it does
 	void Next_Focus();									// 0x443C10  // NAME 2: what it does
-	bool Set_Focus(KernelTaskClass *task);					// 0x443CD0  // NAME 2: what it does
+	bool Set_Focus(KernelTaskClass *task);					// 0x443CD0  // NAME 3 agree qwen+sonnet: what it does
 	protected: bool Process_Input(); public:			// 0x443D90: Process_Messages' input step alone (protected: retail's ?Process_Input@KernelClass@@IAE_NXZ by the thunk order)  // NAME 2: what it does
 	void Pump_Messages();								// 0x443E90: Process_Messages' message loop alone  // NAME 2: what it does
 

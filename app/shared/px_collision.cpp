@@ -47,8 +47,8 @@ void PxCollision::Unknown_453C20()
 {
 	float aimpulse = 0.0f;
 	float bimpulse = 0.0f;
-	float amass = A->Unknown_Dyn88();
-	float bmass = B->Unknown_Dyn88();
+	float amass = A->Get_Mass();
+	float bmass = B->Get_Mass();
 	switch ((amass != 0.0f) + (bmass != 0.0f) * 2) {
 		case 1:
 			aimpulse = B->Unknown_Dyn8C();
@@ -71,7 +71,7 @@ void PxCollision::Unknown_453C20()
 			if (speed <= 0.0f) {
 				return;
 			}
-			aimpulse = bimpulse = ((B->Unknown_Dyn94() + A->Unknown_Dyn94()) * 0.5f + 1.0f) * (bmass * amass / (bmass + amass)) * speed;
+			aimpulse = bimpulse = ((B->Get_Elasticity() + A->Get_Elasticity()) * 0.5f + 1.0f) * (bmass * amass / (bmass + amass)) * speed;
 			break;
 		}
 		default:

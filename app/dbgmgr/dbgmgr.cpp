@@ -6,23 +6,23 @@
 #include "wwdebug.h"
 #include "wwmemlog.h"
 #include "..\shared\g_assert.h"
+#include "dbgmgr.h"
+#include "..\shared\message.h"	// Message_Info / Message_Warn / Message_Error 0x4BC000 / 0x4BC130 / 0x4BC260
 
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC000 (message.h)
-void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC130 (message.h)
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (message.h)
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock (unknown_root.h)
-void Unknown_509C40(int type, const char *buf);	// NAME 1 [Unknown_509C40]: the log's output (WWDebug's handler 0x509C10 and the print forms)
 
-struct DbgStepStruct {			// NAME 1 [DbgStepStruct]: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+
+
+struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
 	char Name[80];				// +0x00 Begin_Step's text
-	unsigned int Start;			// +0x50 Unknown_Get_Ticks at Begin_Step (0 with Timing off)
-	unsigned int End;			// +0x54 0 at Begin_Step; End_Step puts Unknown_Get_Ticks here (0x50A43B)  // NAME 2 [End]: its use
-	int Depth;					// +0x58 Unknown_BE59C4 at Begin_Step
+	unsigned int Start;			// +0x50 Get_Milliseconds at Begin_Step (0 with Timing off)
+	unsigned int End;			// +0x54 0 at Begin_Step; End_Step puts Get_Milliseconds here (0x50A43B)  // NAME 2 [End]: its use
+	int Depth;					// +0x58 Step_Depth at Begin_Step
 };
 
-struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()) : std::deque<DbgStepStruct>(alloc) {} static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 1 [Steps]: Begin_Step pushes, End_Step pops; NAME 2 [DbgStepDeque]: the wrapper
-static bool Timing = true;					// 0xB761D8  // NAME 1 [Timing]: End_Step prints the milliseconds
-static int Unknown_BE59C4;					// 0xBE59C4, cleared by Unknown_509E70
+struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()) : std::deque<DbgStepStruct>(alloc) {} static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 3 agree qwen+sonnet [Steps, DbgStepDeque 2 builder]: Begin_Step pushes, End_Step pops / the wrapper
+static bool Timing = true;					// 0xB761D8  // NAME 3 agree qwen+sonnet: End_Step prints the milliseconds
+static int Step_Depth;					// 0xBE59C4, cleared by Unknown_509E70	// NAME 3 agree qwen+sonnet; was Unknown_BE59C4
 
 static void Unknown_509C10(DebugType type, const char *message)	// NAME 1 [Unknown_509C10]: WWDebug's message handler
 {
@@ -85,7 +85,7 @@ void Unknown_509E50()
 
 void Unknown_509E70()
 {
-	Unknown_BE59C4 = 0;
+	Step_Depth = 0;
 	WWDebug_Install_Message_Handler(Unknown_509C10);
 	Unknown_509C40(0, "Earth and Beyond");
 }
@@ -145,25 +145,25 @@ void Unknown_Debug_Begin_Step(const char *buf)
 	strncpy(step.Name, buf, sizeof(step.Name));
 	step.Name[sizeof(step.Name) - 1] = 0;
 	if (Timing) {
-		step.Start = Unknown_Get_Ticks();
+		step.Start = Get_Milliseconds();
 	} else {
 		step.Start = 0;
 	}
 	step.End = 0;
-	step.Depth = Unknown_BE59C4;
+	step.Depth = Step_Depth;
 	DbgStepDeque::Steps.push_back(step);
 }
 
 
 
 // NOT EXACT: shape, 0.56 (explain.py): register allocation and a dead store of end()._Last (see attempts.csv)
-void Unknown_Debug_End_Step(const char *buf)
+void Debug_End_Step(const char *buf)
 {
 	G_ASSERT(buf);
 	DbgStepStruct step = DbgStepDeque::Steps.back();
 	DbgStepDeque::Steps.pop_back();
 	if (Timing) {
-		step.End = Unknown_Get_Ticks();
+		step.End = Get_Milliseconds();
 	}
 	if (Timing) {
 		Unknown_Debug_Printf("%s [done %s] (%u ms)", buf, step.Name, step.End - step.Start);

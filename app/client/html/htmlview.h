@@ -12,7 +12,7 @@ struct HtmlLinkStruct  // NAME 1: element of the view's +0x14 list
 {
 	ArrayList<char> Data;  // +0x000  // NAME 2: Add_Data appends to it and keeps it NUL-terminated
 	char Name[257];  // +0x00C  // NAME 2: 0x770860 compares it with its first argument
-	char MimeType[257];  // +0x10D  // NAME 2: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte)
+	char MimeType[257];  // +0x10D  // NAME 3 agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte)
 };
 
 class HTMLViewer  // NAME 5: thunk order A, binary.md 5.11
@@ -24,24 +24,24 @@ public:
 	bool Clear(void);  // 0x7702A0  // NAME 2: Links and Blocks emptied (the blocks deleted)
 	bool Open(char *url);  // 0x770460  // NAME 2: Clear, url kept, handed to the loader
 	bool Set_Loader(HtmlLoaderClass *loader);  // 0x770640
-	bool Update(void);  // 0x770660  // NAME 2: polls the loader; returns and clears Dirty
-	bool Set_Surface(DSurface *surface);  // 0x770690  // NAME 2: Surf = surface, then Layout
+	bool Update(void);  // 0x770660  // NAME 3 agree qwen+sonnet: polls the loader; returns and clears Dirty
+	bool Set_Surface(DSurface *surface);  // 0x770690  // NAME 3 agree qwen+sonnet: Surf = surface, then Layout
 	bool Clear_Links(void);  // 0x7706B0
 	bool Clear_Blocks(void);  // 0x770720
 	bool Add_Data(char *name, char *mimetype, char *data, int length, bool render);  // 0x770860  // NAME 2: appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render
-	void Layout(void);  // 0x770C70  // NAME 2: one block the surface's size for Url's link, then Parse
+	void Layout(void);  // 0x770C70  // NAME 3 agree qwen+sonnet: one block the surface's size for Url's link, then Parse
 	int Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset);  // 0x7710D0  // NAME 2: lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>)
-	bool Add_Text(HtmlBlockClass *block, char *cptr_in, int maxlength, int maxwidth, int unknown);  // 0x7759E0  // NAME 2: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in')
+	bool Add_Text(HtmlBlockClass *block, char *cptr_in, int maxlength, int maxwidth, int unknown);  // 0x7759E0  // NAME 3 agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in')
 	bool Render(int scrollx, int scrolly, int x, int y, int width, int height);  // 0x7761E0  // NAME 2: draws every block clipped to the rectangle
-	bool Draw_Block(HtmlBlockClass *block, int x, int y, int width, int height);  // 0x776390  // NAME 2: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items
-	bool Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph);  // 0x7767A0  // NAME 2: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image
+	bool Draw_Block(HtmlBlockClass *block, int x, int y, int width, int height);  // 0x776390  // NAME 3 agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items
+	bool Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph);  // 0x7767A0  // NAME 3 agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image
 	char *Click(int x, int y, int unknown);  // 0x776FC0  // NAME 2: opens the 'Anchor.HREF' of the item under x, y
-	char *Hit_Test(int x, int y, int *type, int *index);  // 0x7772C0  // NAME 2: the item under x, y: its index, its href (type 2) or none (1)
+	char *Hit_Test(int x, int y, int *type, int *index);  // 0x7772C0  // NAME 3 agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1)
 	bool Find_Link(char *name, HtmlLinkStruct **link);  // 0x777420
 	bool Find_Image(char *name, HtmlImageClass **image);  // 0x7774F0
 	int Get_Unknown13C(void);  // 0x7775B0
 	int Get_Unknown138(void);  // 0x7775D0
-	char *Get_Title(void);  // 0x7775F0  // NAME 2: the first block's 'Title' attribute, else ""
+	char *Get_Title(void);  // 0x7775F0  // NAME 3 agree qwen+sonnet: the first block's 'Title' attribute, else ""
 
 	void Draw_Bevel(int x, int y, int width, int height, int clipx, int clipy, int clipw, int cliph, int thickness, bool raised);  // 0x777630
 	void Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x7777C0
@@ -50,14 +50,14 @@ public:
 	void Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha);  // 0x777EE0
 
 	DSurface *Surf;  // +0x000  // NAME 2: Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass)
-	HtmlLoaderClass *Loader;  // +0x004  // NAME 2: Set_Loader
-	ArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 2: owned (Clear deletes them)
+	HtmlLoaderClass *Loader;  // +0x004  // NAME 3 agree qwen+sonnet: Set_Loader
+	ArrayList<HtmlBlockClass *> Blocks;  // +0x008  // NAME 3 agree qwen+sonnet: owned (Clear deletes them)
 	ArrayList<HtmlLinkStruct> Links;  // +0x014  // NAME 1
-	ArrayList<HtmlImageClass *> Images;  // +0x020  // NAME 2: Find_Image
+	ArrayList<HtmlImageClass *> Images;  // +0x020  // NAME 3 agree qwen+sonnet: Find_Image
 	bit8 Dirty;  // +0x02C  // NAME 2: Update returns and clears it (a byte tested, not a bool)
 	char Url[259];  // +0x02D  // NAME 2: Open's strcpy; 259 bytes up to +0x130
-	int ScrollX;  // +0x130  // NAME 2: Render's first argument (also given to the first block's Set_X); zeroed by Clear
-	int ScrollY;  // +0x134  // NAME 2: Render's second argument; zeroed by Clear
+	int ScrollX;  // +0x130  // NAME 3 agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear
+	int ScrollY;  // +0x134  // NAME 3 agree qwen+sonnet: Render's second argument; zeroed by Clear
 	int Unknown138;  // +0x138  // set to 1000 by 0x776390
 	int Unknown13C;  // +0x13C  // set to 4000 by 0x776390
 };

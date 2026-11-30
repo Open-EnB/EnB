@@ -21,17 +21,17 @@ enum MobReactionType  // NAME 2: what it holds, after the client's MOB_REACTION_
 };
 
 // faction_and_reputation.cpp 0x835890 (not rebuilt): the reaction's name ('BadReaction' out of range)
-char *Value_To_String(char *buf, int size, MobReactionType reaction);  // NAME 2: as strconv_lib.h's pairs
+char *Value_To_String(char *buf, int size, MobReactionType reaction);  // NAME 3 agree qwen+sonnet: as strconv_lib.h's pairs
 
 // The relationship a RELATIONSHIP packet carries: 8 bytes, copied whole (its constructor
 // 0x848C80 is out of line, Reaction 1 and IsAttacking false)
-class RelationshipClass  // NAME 2: what it holds (the packet's Print names both members)
+class RelationshipClass  // NAME 3 agree qwen+sonnet: what it holds (the packet's Print names both members)
 {
 public:
 	RelationshipClass();	// 0x848C80 (pal_mgr.cpp by position, D137)
 
-	MobReactionType Reaction;	// +0x00  // NAME 3: the client's Print text 'Reaction='
-	bool IsAttacking;	// +0x04  // NAME 3: the client's Print text 'IsAttacking='
+	MobReactionType Reaction;	// +0x00  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction='
+	bool IsAttacking;	// +0x04  // NAME 2 gen: the client's Print text 'IsAttacking='
 };
 
 #endif

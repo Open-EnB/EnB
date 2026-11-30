@@ -15,7 +15,7 @@ static char KeyBuffer[0x200];		// 0xBE509C  // NAME 2: describes what it does
 
 
 // (inlined: 0x4BB0E0's '.' -> '\', 0x4BB4C0's '\' -> '.')
-inline static void Replace_Char(char *string, char from, char to)	// NAME 2: describes what it does
+inline static void Replace_Char(char *string, char from, char to)	// NAME 3 agree qwen+sonnet: describes what it does
 {
 
 	G_ASSERT(string);

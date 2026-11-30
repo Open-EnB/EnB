@@ -28,7 +28,7 @@
 
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-SignalMap &Unknown_4F7EF0();
+#include "unknown_signalbase.h"	// Unknown_4F7EF0
 
 // The data next to the object's code (.data 0xB93ACC-0xB93AE7): the pool sizes the constructor hands
 // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply
@@ -41,7 +41,7 @@ float Unknown_B93AE8 = 1.0f;			// 0xB93AE8
 float Unknown_B93AEC = 1.5f;			// 0xB93AEC
 
 // 0x6F3BA0
-void ClientObjectClass::Unknown_34(float value)
+void ClientObjectClass::Set_Radius(float value)
 {
 	Radius = value;
 }
@@ -93,10 +93,10 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Scale(1.0f),
 	BaseAsset(-1),
 	RenderObject(0),
-	UnknownB0(false),
+	IsHidden(false),
 	UnknownB8(0),
 	Sphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
-	UnknownF8(0),
+	WarpState(0),
 	UnknownFC(false),
 	Unknown100(-1),
 	Unknown118(0),
@@ -110,8 +110,8 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Unknown150(0),
 	Unknown154(0),
 	Unknown170(false),
-	Unknown174(0),
-	Unknown178(0.0f, 0.0f, 0.0f),
+	MaskTimer(0),
+	MaskedColor(0.0f, 0.0f, 0.0f),
 	Unknown184(true)
 {
 	AuxData = (char *)Unknown_Create_Aux_Root(type, id);
@@ -308,7 +308,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 			Unknown124->Attach_To_Object(RenderObject, -1);
 		}
 	} else {
-		Unknown_34(0);
+		Set_Radius(0);
 	}
 	if (scene) {
 		scene->Release_Ref();
@@ -336,7 +336,7 @@ void ClientObjectClass::Update_Radius()
 		FAIL_IF(radius < 0.0f) {
 			radius = 0.0f;
 		}
-		Unknown_34(radius);
+		Set_Radius(radius);
 	}
 }
 
@@ -367,7 +367,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 // 0x6F3ED0
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Unknown_14(Client->Unknown10BC);
+	Vector3 v = PositionalState->Unknown_14(Client->CurrentTime);
 	float x = v.Z * -500.0f;
 	float k;
 	if (Unknown_6F5A40()) {
@@ -426,10 +426,10 @@ void ClientObjectClass::Unknown_20()
 {
 	EmoteDataClass *emote = Get_Emote_Data(this, false);
 	if (emote) {
-		if (GameID == Client->AvatarID && emote->Unknown_7E7A40()) {
+		if (GameID == Client->AvatarID && emote->Has_Pending_Emote()) {
 			if (((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B670()) {
 				((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B2B0(0x14);
-				emote->Unknown_7E76E0();
+				emote->Enable();
 			}
 		}
 		emote->Unknown_7E6860();
@@ -460,14 +460,14 @@ void ClientObjectClass::Unknown_20()
 	if (Type == 38) {
 		Unknown_6FF1D0();
 	}
-	if (Unknown174 > 0.0f) {
-		Unknown174 -= (float)WW3D::Get_Frame_Time() * 0.001f;
-		if (Unknown174 < 0.0f) {
-			Unknown174 = 0.0f;
+	if (MaskTimer > 0.0f) {
+		MaskTimer -= (float)WW3D::Get_Frame_Time() * 0.001f;
+		if (MaskTimer < 0.0f) {
+			MaskTimer = 0.0f;
 		}
 	}
 }
-template<class C> inline C *Unknown_Find_Aux(C *, ClientObjectClass *object, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name)); }  // NAME 1: neutral (D10); the field under the aux data, the name built first and the aux data read after it (0x6F4610, 0x6FDBD0: one AuxDataName slot, auxdata.h's find out of line)
+template<class C> inline C *Find_Aux(C *, ClientObjectClass *object, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name)); }  // NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10); the field under the aux data, the name built first and the aux data read after it (0x6F4610, 0x6FDBD0: one AuxDataName slot, auxdata.h's find out of line)
 static inline bool Clamp_Changed(float &value, float min, float max)
 {
 	if (value < min) {
@@ -480,18 +480,18 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 	}
 	return(false);
 }
-// NOT EXACT: register (eax / edx swapped for the vtable loads from the thrust sound on to the first Get_Type triple; the second triple matches, so the Z clamp's temp count is the suspect) and the client's 'test al, al' after 'or al, cl'; the find is out of line as the client's since Unknown_Find_Aux (IB1); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
+// NOT EXACT: register (eax / edx swapped for the vtable loads from the thrust sound on to the first Get_Type triple; the second triple matches, so the Z clamp's temp count is the suspect) and the client's 'test al, al' after 'or al, cl'; the find is out of line as the client's since Find_Aux (IB1); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
-	Matrix3D tm = PositionalState->Unknown_08(Client->Unknown10BC);
+	Matrix3D tm = PositionalState->Unknown_08(Client->CurrentTime);
 	if (thrust) {
 		Unknown_6F3FA0(tm);
 		float turn = Unknown144;
 		if (Unknown170) {
 			bool on = false;
 
-			DeltaTemplateClass<int> *t = Unknown_Find_Aux((DeltaTemplateClass<int> *)NULL, this, "EngineThrustState");
+			DeltaTemplateClass<int> *t = Find_Aux((DeltaTemplateClass<int> *)NULL, this, "EngineThrustState");
 			if (t && t->Unknown70) {
 				bool full = (t->Value == 2);
 				on = (t->Value == 1 || Unknown_6FC970());
@@ -546,13 +546,13 @@ done:
 	if (Type == 1) {
 		Vector3 pos = tm.Get_Translation();
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			if (Clamp_Changed(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y)) {
+			if (Clamp_Changed(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
 				tm.Set_Translation(pos);
 			}
 		}
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-			bool y = Clamp_Changed(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+			bool x = Clamp_Changed(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+			bool y = Clamp_Changed(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 			if (x | y) {
 				tm.Set_Translation(pos);
 			}
@@ -564,7 +564,7 @@ done:
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
-	if (!Unknown_6F5A10()) {
+	if (!Is_Ship()) {
 		return;
 	}
 	if (Is_Organic()) {
@@ -738,14 +738,14 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 // 0x6F4C20
 Vector3 ClientObjectClass::Unknown_24()
 {
-	Vector3 pos = PositionalState->Unknown_0C(Client->Unknown10BC);
+	Vector3 pos = PositionalState->Unknown_0C(Client->CurrentTime);
 	if (Type == 1) {
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y);
+			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
 		}
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-			Clamp_In_Place(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+			Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+			Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 		}
 	}
 
@@ -767,7 +767,7 @@ Vector3 ClientObjectClass::Unknown_24()
 bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		return(Clamp_In_Place(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y));
+		return(Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y));
 	}
 	return(false);
 }
@@ -776,8 +776,8 @@ bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		bool clamped = Clamp_In_Place(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-		clamped |= Clamp_In_Place(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+		bool clamped = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+		clamped |= Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 		return(clamped);
 	}
 	return(false);
@@ -799,7 +799,7 @@ Unknown8CClass *ClientObjectClass::Unknown_6F5090()
 float ClientObjectClass::Unknown_6F4290()
 {
 	if (Unknown_6F5A40()) return(0.0f);
-	int id = Client->Unknown10BC;
+	int id = Client->CurrentTime;
 	Vector3 facing = PositionalState->Unknown_18(id);
 	float heading = facing.Z;
 	if (facing.Z < 0.0f) heading = facing.Z + 6.28318548f;
@@ -864,7 +864,7 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDa
 
 
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (g_assert.h's reporter)
+#include "..\shared\message.h"	// Message_Error 0x4BC260
 static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv);
 
 // 0x6F5140
@@ -911,11 +911,11 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		int link_id = ini.Get_Int(section, "LINKID", -1);
 		int rs_id = ini.Get_Int(section, "RSID", -1);
 		if (link_id == -1) {
-			track->Unknown_4604D0(rs_id);
+			track->Activate_Render_State(rs_id);
 			return((RenderObjClass *)track);
 		}
 		track->Unknown_460880(link_id, rs_id);
-		track->Unknown_4604D0(link_id);
+		track->Activate_Render_State(link_id);
 		return((RenderObjClass *)track);
 	}
 	if (ini.Is_Present(section, "FILE")) {
@@ -941,8 +941,8 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 
 	}
 	if (ini.Is_Present(section, "Width")) {
-		Unknown4981E0Class segline(true);
-		segline.Unknown_4983A0(&ini, section, scale, hsv);
+		SegmentedLineCreatorClass segline(true);
+		segline.Load_From_INI(&ini, section, scale, hsv);
 		RenderObjClass *line = segline.Line.Peek();
 		FAIL_IF(!segline) return(NULL);
 		line->Add_Ref();
@@ -954,7 +954,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 // 0x6F5050
 Vector3 ClientObjectClass::Unknown_2C()
 {
-	return(PositionalState->Unknown_10(Client->Unknown10BC));
+	return(PositionalState->Unknown_10(Client->CurrentTime));
 }
 
 // 0x6F5120
@@ -1007,7 +1007,7 @@ bool ClientObjectClass::Unknown_6F5850()
 }
 bool ClientObjectClass::Unknown_6F5880() { if (Type >= 0 && (Type <= 1 || Type == 25)) return(true); return(false); }	// 0x6F5880 (0x6F5850's twin; 0x6FCB70 calls it out of line)
 // 0x6F5980
-bool ClientObjectClass::Unknown_6F5980()
+bool ClientObjectClass::Is_Targetable()
 {
 	switch (Type) {
 		case 0:
@@ -1033,7 +1033,7 @@ bool ClientObjectClass::Unknown_6F5980()
 }
 
 // 0x6F5A10
-bool ClientObjectClass::Unknown_6F5A10()
+bool ClientObjectClass::Is_Ship()
 {
 	if (Type >= 0 && Type <= 1) {
 		return(true);
@@ -1076,7 +1076,7 @@ bool ClientObjectClass::Unknown_6F5B30() { if (Type == 9) return(true); return(f
 // 0x6F5B50
 bool ClientObjectClass::Unknown_6F5B50() { if (Type == 10) return(true); return(false); }
 // 0x6F5B70
-bool ClientObjectClass::Unknown_6F5B70() { if (Type == 11) return(true); return(false); }
+bool ClientObjectClass::Is_Stargate() { if (Type == 11) return(true); return(false); }
 // 0x6F5B90
 bool ClientObjectClass::Unknown_6F5B90() { if (Type == 12) return(true); return(false); }
 // 0x6F5BB0
@@ -1180,7 +1180,7 @@ bool ClientObjectClass::Is_Organic()
 }
 
 // 0x6F5ED0
-bool ClientObjectClass::Unknown_6F5ED0()
+bool ClientObjectClass::Is_In_PVP()
 {
 	AuxDataName name("IsInPVP");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
@@ -1452,7 +1452,7 @@ static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataNa
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); out = t->Value; return(true);	// dead Get_Game_ID() spends inline budget (D272)
 }
 static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); if (o->Unknown128) return(false); o->UnknownF8 = t->Value; return(true);
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);
 }
 template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->Unknown70) return(NULL); return(t);
@@ -1476,10 +1476,10 @@ void ClientObjectClass::Unknown_6FBEF0()
 	bool player = (Unknown_6F5A40() && GameID == Client->AvatarID);
 	{
 		AuxDataName name("PrivateWarpState");
-		if (Unknown_Read_Changed_2L(this, name, UnknownF8)) {
+		if (Unknown_Read_Changed_2L(this, name, WarpState)) {
 
 
-			switch (UnknownF8) {
+			switch (WarpState) {
 				case 5:
 					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
@@ -1529,7 +1529,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 	char loop[128];
 	char sound[128];
 	EffectClass *effect;
-	switch (UnknownF8) {
+	switch (WarpState) {
 		case 1: {
 			AuxDataName trail_name("EngineTrailType");
 			DeltaTemplateClass<int> *trail = Unknown_Find_Valid_2L<DeltaTemplateClass<int> >(this, trail_name);
@@ -1567,11 +1567,11 @@ void ClientObjectClass::Unknown_6FBEF0()
 				Unknown184 = false;
 			}
 			Unknown14C = Client->Next_Local_ID();
-			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->Unknown10BC, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
-			UnaryEffectClass *target = effect->Unknown_10();
+			UnaryEffectClass *target = effect->As_Unary_Effect();
 			if (target) {
 				target->Set_Source_Object_ID(GameID);
 			} else {
@@ -1609,11 +1609,11 @@ void ClientObjectClass::Unknown_6FBEF0()
 				old->Unknown_6E6E30();
 			}
 			Unknown14C = Client->Next_Local_ID();
-			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->Unknown10BC, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
-			UnaryEffectClass *target = effect->Unknown_10();
+			UnaryEffectClass *target = effect->As_Unary_Effect();
 			if (target) {
 				target->Set_Source_Object_ID(GameID);
 			} else {
@@ -1633,12 +1633,12 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (Unknown_6F5A40() && Unknown184 != true) {
 				Play_State_Animation(RenderObject, 2, 0); Unknown184 = true;
 			}
-			Unknown_6FC880(); break;
+			Stop_Warp_Effects(); break;
 	}
 }
 
 // 0x6FC880
-void ClientObjectClass::Unknown_6FC880()
+void ClientObjectClass::Stop_Warp_Effects()
 {
 	if (Unknown118) {
 		Unknown118->Stop(true);
@@ -1670,7 +1670,7 @@ void ClientObjectClass::Unknown_6FC950(bool value)
 bool ClientObjectClass::Unknown_6FC970()
 {
 	if (Type == 0 || Type == 1) {
-		return(UnknownF8 == 2);
+		return(WarpState == 2);
 	}
 	return(false);
 }
@@ -1717,8 +1717,8 @@ void ClientObjectClass::Unknown_6FC9A0()
 void ClientObjectClass::Unknown_6FCB20(bool visible)
 {
 
-	if (visible != !UnknownB0) {
-		UnknownB0 = !visible;
+	if (visible != !IsHidden) {
+		IsHidden = !visible;
 		if (UnknownB4) {
 			UnknownB4->Unknown_18(visible);
 		}
@@ -1729,16 +1729,16 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 // here: declaring it in the header moves aux_roots.cpp's pairs (the 0x6FB1E0 canary, workflow.md 3.4; P-DF1-2)
 template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaClass *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
-#define NUM_DAMAGE_POOLS 3	// NAME 3: the FAIL_IF's name
-class ProjDecalManagerClass	// NAME 3: the FAIL_IF's 'proj_decal_manager' (sclient.cpp declares its other members)
-{
-public:
-	void Unknown_7633E0(DecalGeneratorClass *generator, const ProjectedDecalClass &decal, RenderObjClass *model);	// 0x7633E0 (the damage decals 0x6FD310: an aux item's value onto the model)  // NAME 1 [generator, decal, model]: what 0x6FD310 passes
-};
-void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions);	// 0x80F220 (cdecl, shiputils.cpp): the colorization regions onto a new model  // NAME 1 [model, regions]: what 0x6FCB70 passes
+#define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
+#include "proj_decal_manager.h"
+
+
+
+
+#include "shiputils.h"	// Apply_Ship_Colorization, Update_Damage_Particles, Update_Blood_Particles
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);
+
 inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
 // NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
@@ -1749,7 +1749,7 @@ void ClientObjectClass::Unknown_6FCB70()
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->AvatarID == GameID) sclient->Unknown_74D950();
-	if (Unknown_6F5A10()) {
+	if (Is_Ship()) {
 		AuxDataName name("IsOrganic");
 		DeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
 		if (!t || !t->Value) {
@@ -2007,7 +2007,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 	bool on = (state == 1 || Unknown_6FC970() || forced);
 	if (UnknownFC != on) {
 		if (Unknown120) {
-			if (on && UnknownF8 != 1) {
+			if (on && WarpState != 1) {
 				if (!Unknown_6FC970()) {
 					Unknown120->Add_To_Scene(true);
 				}
@@ -2106,10 +2106,10 @@ void ClientObjectClass::Unknown_6FDBD0()
 
 
 
-// shiputils.cpp's damage-state calls, as far as the damage state 0x6FE1E0 makes them (cdecl, not rebuilt): the ship's
-// four quadrant levels and its hull level (type 1), or the hull level with the view (the other types); both return +0x150
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);	// 0x810CF0  // NAME 1 [model, levels, hull_level, client, id, unknown]: what 0x6FE1E0 passes
-int Update_Blood_Particles(RenderObjClass *model, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int unknown);	// 0x8117D0  // NAME 1 [model, hull_level, number, id, organic, view, client, unknown]: what 0x6FE1E0 passes
+
+
+
+
 // a damage fraction's level: 4 from one half, 3 from a quarter, 2 above 0, else 1 (inline in 0x6FE1E0)
 static inline int Unknown_Damage_Level(const float &damage) { if (damage >= 0.5f) return(4); if (damage >= 0.25f) return(3); if (damage > 0.0f) return(2); return(1); }	// NAME 1 [damage]: what it is
 
@@ -2121,7 +2121,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		return;
 	}
 	if (Client && Unknown_6F5A40()) {
-		unsigned now = Client->Unknown10BC;
+		unsigned now = Client->CurrentTime;
 		if ((unsigned)Unknown154 < now) {
 			if (Unknown104[0] == 4 || Unknown104[1] == 4 || Unknown104[2] == 4 || Unknown104[3] == 4 || Unknown104[4] == 4) {
 				SoundLibrary::Play_3D_Sound("Level_3_Ship_Damage", Unknown_28(true), 2, 1.0f);
@@ -2140,7 +2140,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		AuxDataName name("ShieldPercent");
 		DeltaInterpolator *t = Unknown_Find_Valid<DeltaInterpolator>((DeltaContainer *)AuxData, name);
 		float shield;
-		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->Unknown10BC));
+		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->CurrentTime));
 		else shield = 1.0f;
 		hull = WWMath::Clamp(1.0f - shield, 0.0f, 1.0f);
 	} else {
@@ -2226,7 +2226,7 @@ void ClientObjectClass::Unknown_6FEAC0()
 
 // The sphere moved by slot +0x28's transform (Matrix3D * Vector3: the client's sum order is VC6's own, the source's is EA's)
 // 0x6FEC40
-void ClientObjectClass::Unknown_6FEC40(SphereClass *sphere)
+void ClientObjectClass::Get_Bounding_Sphere(SphereClass *sphere)
 {
 
 	FAIL_IF(!sphere) {return;}
@@ -2270,7 +2270,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 #include "client_lego_impl.h"	// the sub parts' legos (SUBPARTS 0x6FEF70)
 // 0x6FEF70 (cpacket.cpp's SUBPARTS 180): the +0xB4 object drops the old sub parts' legos (last first), the
 // list takes the packet's names, and each gets its lego from 0x7294D0; then 0x6FCB70
-RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale);	// 0x7294D0 (cdecl, client.cpp's run; not rebuilt)  // NAME 1 [id, kind, value, client, scale]: what 0x6FEF70 passes
+#include "unknown_7294d0.h"
 void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 {	UnknownB8.size();	// a dead read (no code) spends the inline budget: the vector's _Destroy 0x700E60 then stays out of line as the client's (P-IB1-1)
 	if (UnknownB4) {
@@ -2322,7 +2322,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 static __forceinline DeltaString *Unknown_Valid_F(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
 static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Valid_F((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1: neutral (D10)
-inline unsigned Unknown_Changed(DeltaClass *d) { return(d->Unknown70); }	// +0x70: 2 when the field changed since the last update, 1 when set, 0 when not  // NAME 1: neutral (D10)
+inline unsigned Is_Field_Changed(DeltaClass *d) { return(d->Unknown70); }	// +0x70: 2 when the field changed since the last update, 1 when set, 0 when not  // NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
 {
@@ -2350,7 +2350,7 @@ template<class C> inline bool Unknown_Field_Changed(C *, ClientObjectClass *obje
 {
 	AuxDataName name(field);
 	C *t = Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name);
-	return(t && Unknown_Changed(t) > 1);
+	return(t && Is_Field_Changed(t) > 1);
 }
 
 // 0x6FFC80 (the two dead type tests spend the inline budget: rtti.h's cast then stays out of line for Owner only, as the client's)
@@ -2360,7 +2360,7 @@ bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Name")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Rank")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Title")) {
-		Unknown_6FF7A0(text);
+		Get_Display_Name(text);
 		return(true);
 	}
 	return(false);
@@ -2406,7 +2406,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 			else state = 0;
 			if (Unknown148 != state) {
 				Unknown148 = state;
-				((RsTrackClass *)RenderObject)->Unknown_4604D0(state);
+				((RsTrackClass *)RenderObject)->Activate_Render_State(state);
 			}
 		}
 	}
@@ -2427,7 +2427,7 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 // 0x6FFE90
 bool ClientObjectClass::Unknown_6FFE90()
 {
-	if (!Unknown_6F5A10()) return(false);
+	if (!Is_Ship()) return(false);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
 	return(*(int *)(aux_data + 0x393C) != -1);
 }
@@ -2437,7 +2437,7 @@ bool ClientObjectClass::Unknown_6FFE90()
 // 0x6FFF00
 int ClientObjectClass::Unknown_6FFF00()
 {
-	if (!Unknown_6F5A10()) return(0);
+	if (!Is_Ship()) return(0);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
 	return(*(int *)(aux_data + 0x38B4));
 }
@@ -2447,7 +2447,7 @@ int ClientObjectClass::Unknown_6FFF00()
 // 0x6FFF50
 int ClientObjectClass::Unknown_6FFF50()
 {
-	if (!Unknown_6F5A10()) return(-1);
+	if (!Is_Ship()) return(-1);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(-1);
 	return(*(int *)(aux_data + 0x393C));
 }
@@ -2457,7 +2457,7 @@ int ClientObjectClass::Unknown_6FFF50()
 // 0x6FFFA0
 int ClientObjectClass::Unknown_6FFFA0()
 {
-	if (!Unknown_6F5A10()) return(0);
+	if (!Is_Ship()) return(0);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
 	return(*(int *)(aux_data + 0x39C4));
 }
@@ -2570,8 +2570,8 @@ int ClientObjectClass::Unknown_700800() { return(0); }
 // 0x700820
 void ClientObjectClass::Unknown_700820(const Vector3 &position)
 {
-	Unknown174 = 2.0f;
-	Unknown178 = position;
+	MaskTimer = 2.0f;
+	MaskedColor = position;
 }
 
 
@@ -2586,7 +2586,7 @@ void ClientObjectClass::Unknown_700820(const Vector3 &position)
 // 0x700860
 bool ClientObjectClass::Unknown_700860()
 {
-	if (!Unknown_6F5A10()) return(false);
+	if (!Is_Ship()) return(false);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
 	return(*(bool *)(aux_data + 0x11FC));
 }
@@ -2607,7 +2607,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 
 
 // 0x6FF7A0 the name label: the object's name, behind its Title or Rank for a type other than 0. The Name / Owner pick is an inline of its own (Unknown_Name_Sel: an inlined function's AuxDataName locals each keep a slot, as the client's four; inside the function the two arms share theirs), Title / Rank in closed scopes (they take the last slot, the client's esp+0x74); the valid-or-NULL lookup __forceinline inside the pick (a plain inline is called there)  // NOT EXACT: branch (two jump targets: the first lookup's valid exit of each arm passes the join's test eax where the client jumps past it, 0x6FF7FC / 0x6FF868; all else identical, the frame slots included)
-void ClientObjectClass::Unknown_6FF7A0(std::string &text)
+void ClientObjectClass::Get_Display_Name(std::string &text)
 {
 	DeltaString *t = Unknown_Name_Sel(this);
 	const char *name = t ? t->String : "Unknown";
@@ -2674,7 +2674,7 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 **	+0x104-+0x114 = 1 and the six RefCountPtrs cleared. The destructor 0x6F2FE0 has 7 EH states and
 **	releases +0x118-+0x124 (slots +0xA0 / +0x70, a ref count at +0x14), +0x8C, +0xB4 (0x732690), +0xAC.
 **
-**	Forms: the aux-data accessors leave through 'if (!Unknown_6F5A10()) return(x);' (the inline type
+**	Forms: the aux-data accessors leave through 'if (!Is_Ship()) return(x);' (the inline type
 **	test): a plain '(Type >= 0 && Type <= 1)' merges the early return with the FAIL_IF's tail. Tests of
 **	type 1 go through the inline one-case switch 0x6F5A40 (movsx, dec, jne) where the client has that
 **	form, and a plain 'Type == 1' where it compares the byte. Float copies the client makes through the
@@ -2685,4 +2685,4 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (auxroots.py's region above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/re/auxroots.py SYMBOL_PAD)
-enum CoSymbolPadType { CO_PAD_00, CO_PAD_01 };	// NAME 1: a build aid (HX1)
+enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05, CO_PAD_06, CO_PAD_07, CO_PAD_08, CO_PAD_09, CO_PAD_10, CO_PAD_11, CO_PAD_12, CO_PAD_13, CO_PAD_14, CO_PAD_15, CO_PAD_16, CO_PAD_17, CO_PAD_18, CO_PAD_19, CO_PAD_20, CO_PAD_21, CO_PAD_22, CO_PAD_23, CO_PAD_24, CO_PAD_25, CO_PAD_26, CO_PAD_27, CO_PAD_28, CO_PAD_29, CO_PAD_30, CO_PAD_31, CO_PAD_32, CO_PAD_33, CO_PAD_34, CO_PAD_35, CO_PAD_36, CO_PAD_37, CO_PAD_38, CO_PAD_39, CO_PAD_40, CO_PAD_41, CO_PAD_42, CO_PAD_43, CO_PAD_44, CO_PAD_45, CO_PAD_46, CO_PAD_47, CO_PAD_48, CO_PAD_49, CO_PAD_50, CO_PAD_51, CO_PAD_52, CO_PAD_53, CO_PAD_54, CO_PAD_55, CO_PAD_56, CO_PAD_57 };	// NAME 1: a build aid (HX1)

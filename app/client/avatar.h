@@ -14,8 +14,8 @@ class LightClass;
 class HAnimClass;
 class HMorphAnimClass;
 class AudibleSoundClass;
-class EnvironmentMapManagerClass;
-class PlayerNLPClass;
+class EnvMapManagerClass;
+class NLPClass;
 class MeshClass;
 
 // 0x784700's Value reads: inline (no client copy); with 0x784700's case members the inline budget it
@@ -43,7 +43,7 @@ struct Unknown_AvatarQueueStruct	// NAME 1: neutral (D10)
 class AvatarClass : public CompositeRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)
+	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)
 	virtual ~AvatarClass();				// 0x77C080
 	virtual RenderObjClass *Clone() const;				// 0x77C870
 	virtual void Set_Transform(const Matrix3D &m);		// 0x77D1E0 (the body too; +0x330 keeps it unless +0x36C)
@@ -72,11 +72,11 @@ public:
 	void Unknown_784700();								// 0x784700 (+0xE8's blocks into the queue +0x2A0 and the states +0x208 / +0x20C / +0x210)
 	void Unknown_789FE0(const char *part);				// 0x789FE0 (the head prototype's '<part>0'..'<part>4' removed and released; 0x77F000 / 0x77F960 inline it)  // NAME 1 [part]: neutral
 	void Unknown_781760(const char *text);				// 0x781760 (with an NLP: +0xE8 emptied, text parsed into it with Desc.Mood_Type, the end block; the UI's 0x569A00 calls it, 0x784A50 / 0x7860C0 inline it)  // NAME 1 [text]: neutral
-	Unknown_ChatStreamClass *Unknown_7817E0();			// 0x7817E0 (+0xE8; chatgadg.cpp, cpacket.cpp)  // NAME 1: neutral
-	void Unknown_781800(Unknown_ChatStreamClass *stream);	// 0x781800 (+0xE8 emptied, then stream's bytes copied in; unreferenced)  // NAME 1 [stream]: neutral
+	ChatStreamClass *Get_Chat_Stream();			// 0x7817E0 (+0xE8; chatgadg.cpp, cpacket.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_7817E0: neutral
+	void Unknown_781800(ChatStreamClass *stream);	// 0x781800 (+0xE8 emptied, then stream's bytes copied in; unreferenced)  // NAME 1 [stream]: neutral
 	void Unknown_781840(const void *data, int size);	// 0x781840 (+0xE8 emptied, then the bytes copied in; 0x784B80 inlines it)  // NAME 1 [data, size]: neutral
 	void Unknown_77E370(const char *name);				// 0x77E370 (Desc's First_Name through 0x4C1460, converted; unreferenced)  // NAME 1 [name]: neutral
-	void Unknown_77E3A0(const char *name);				// 0x77E3A0 (Desc's Last_Name through 0x4C15F0, converted; unreferenced)  // NAME 1 [name]: neutral
+	void Set_Last_Name(const char *name);				// 0x77E3A0 (Desc's Last_Name through 0x4C15F0, converted; unreferenced)	// NAME 5 thunk probable [name 1]; was Unknown_77E3A0
 	void Unknown_785080(int kind);						// 0x785080 (+0xE8 emptied, one block by kind, the end block; unreferenced)  // NAME 1 [kind]: neutral
 	void Unknown_77E350(int a);							// 0x77E350 (empty; unreferenced)  // NAME 1 [a]: neutral
 	void Unknown_7860A0();								// 0x7860A0 (empty; unreferenced)  // NAME 1: neutral
@@ -90,7 +90,7 @@ public:
 	void Unknown_785450(float yaw, float pitch);		// 0x785450 (+0x250 / +0x258, the head's look-at angles; unreferenced)  // NAME 1 [yaw, pitch]: 0x7854B0's use of them
 	void Unknown_785480();								// 0x785480 (+0x250 / +0x258 / +0x264 / +0x268 cleared; 0x781EA0 inlines it)  // NAME 1: neutral
 	void Unknown_7862D0();								// 0x7862D0 (SpeechSound stopped and released; 0x7861B0 inlines it; 0x784E00 writes it out: through it the dtor loses its out-of-line operator= 0x6A2610)  // NAME 1: neutral
-	void Unknown_786320();								// 0x786320 (a running (+0x2F4) or walking footstep sound at +0x330 on surface +0x23C; unreferenced)  // NAME 1: neutral
+	void Play_Footstep_Sound();								// 0x786320 (a running (+0x2F4) or walking footstep sound at +0x330 on surface +0x23C; unreferenced)	// NAME 5 thunk probable; was Unknown_786320
 	void Unknown_784ED0();								// 0x784ED0 (chat block 6: +0x20C 2 -> 0 while +0x210 is 0, +0x208 2; 0x784700 / 0x784F60 inline it)  // NAME 1: neutral
 	void Unknown_784F20();								// 0x784F20 (chat block 7: +0x20C back to 2, +0x208 0; 0x788900 calls it)  // NAME 1: neutral
 	void Unknown_784F60(bool on);						// 0x784F60 (+0x2F4 set; on a change while +0x2F8 & 1, 0x784F20 then 0x784ED0)  // NAME 1 [on]: neutral
@@ -122,8 +122,8 @@ public:
 	void Unknown_786BF0(bool keep);						// 0x786BF0 (flag 2)  // NAME 1 [keep]: neutral
 	void Unknown_786C70();								// 0x786C70 (flags 1 / 2 off)
 	void Unknown_Inline_786C70() { if (Unknown20C != 2) { Unknown208 = 0; Unknown20C = 2; Unknown214 = true; } Unknown2F8 &= 0xFFFC; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 1: neutral (D10)
-	void Unknown_786CC0(float rate);					// 0x786CC0 (flag 8)  // NAME 1 [rate]: neutral
-	void Unknown_786CF0(float rate);					// 0x786CF0 (flag 4)  // NAME 1 [rate]: neutral
+	void Turn_Right(float rate);					// 0x786CC0 (flag 8)	// NAME 5 thunk probable [rate 1]; was Unknown_786CC0
+	void Turn_Left(float rate);					// 0x786CF0 (flag 4)	// NAME 5 thunk probable [rate 1]; was Unknown_786CF0
 	void Unknown_786D20();								// 0x786D20 (flags 4 / 8 off)
 	void Unknown_786D40(float rate);					// 0x786D40 (flag 0x10)  // NAME 1 [rate]: neutral
 	void Unknown_786D70(float rate);					// 0x786D70 (flag 0x20)  // NAME 1 [rate]: neutral
@@ -146,10 +146,10 @@ public:
 	void Unknown_782CA0();								// 0x782CA0 (the face animation's brow and blink keys over the gesture animation)
 	void Unknown_782FF0(const char *text);				// 0x782FF0 (the face animation's lip-sync keys for text)  // NAME 1 [text]: neutral
 	void Unknown_783470();								// 0x783470 (the face animation onto the head)
-	PlayerNLPClass *Get_NLP() { return(PlayerNLP); }	// (inline: 0x7899F0's assert '!Get_NLP()')
+	NLPClass *Get_NLP() { return(PlayerNLP); }	// (inline: 0x7899F0's assert '!Get_NLP()')
 	void Unknown_7899F0(const char *anim, float frame, int flags);	// 0x7899F0 (the personality's body animation by tag as the gesture, then 0x789C10; bridge_int.cpp's Play_Animation 0x53CD60)  // NAME 1 [anim]: its assert's; [frame, flags]: 0x789C10's
 	void Unknown_789C10(float frame, int flags);		// 0x789C10 (the gesture's frame to stop at and flags; 0x7899F0 inlines it)  // NAME 1 [frame, flags]: neutral
-	void Unknown_7831C0(const char *name);				// 0x7831C0 (the gesture animation into +0xC0, or +0xC4 to blend; 'Cannot Find Gesture Animation')  // NAME 1 [name]: neutral
+	void Play_Body_Animation(const char *name);				// 0x7831C0 (the gesture animation into +0xC0, or +0xC4 to blend; 'Cannot Find Gesture Animation')	// NAME 5 thunk probable [name 1]; was Unknown_7831C0
 	void Unknown_783620(float time);					// 0x783620 (the frames on, the body's Set_Animation)  // NAME 1 [time]: neutral
 void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT meshes scaled, the HTree altered)
 	void Unknown_780F30();								// 0x780F30 (the head morph: every head mesh scaled, the HTree altered)
@@ -160,8 +160,8 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	void Unknown_77FDA0(int num);						// 0x77FDA0 (Weapon_Unique_Num set and its weapon made onto the leg / arm bone, with a body; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
 	void Unknown_77FE20(int num);						// 0x77FE20 (Weapon_Hip_Num's, WEAPHIP; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
 	void Unknown_77FE70(int num);						// 0x77FE70 (Weapon_Back_Num's, WEAPBAK; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
-	void Unknown_780810(EnvironmentMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 1 [env_maps]: neutral
-	void Unknown_7804A0(const Vector3 &color);			// 0x7804A0 (Eye_Color onto LEYE010..4 / REYE010..4)  // NAME 1 [color]: neutral
+	void Unknown_780810(EnvMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 1 [env_maps]: neutral
+	void Set_Eye_Color(const Vector3 &color);			// 0x7804A0 (Eye_Color onto LEYE010..4 / REYE010..4)	// NAME 5 thunk probable [color 1]; was Unknown_7804A0
 	void Unknown_77E830(const float *weights);			// 0x77E830 (the body morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 1 [weights]: its assert's
 	void Unknown_77E900(const float *weights);			// 0x77E900 (the head morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 1 [weights]: its assert's
 	void Unknown_77F000(int num);						// 0x77F000 (Head_Type's head loaded again; 0x77DA20, ui_avatr.cpp)  // NAME 1 [num]: neutral
@@ -178,21 +178,21 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	void Unknown_785C00(const Vector3 &offset);			// 0x785C00 (Tattoo_Offset: a linear offset mapper on HEAD0..4's stage 1)  // NAME 1 [offset]: neutral
 	void Unknown_77F960(const char *part, int num, RefCountPtr<RenderObjClass> *slot);	// 0x77F960 ('%s%s%s%02d': gender, race, part, num; 'HAIR' +0x2C8, 'EAR' +0x2CC, 'GOGGLE' +0x2D0, 'BEARD' +0x2D4)  // NAME 1 [part, num, slot]: neutral
 	void Unknown_77FEC0(RefCountPtr<RenderObjClass> *robj, const Vector3 &color, int index);	// 0x77FEC0 (the colour onto vertex material index)  // NAME 1 [robj, color, index]: neutral
-	void Unknown_77FFA0(const Vector3 &color, bool rebuild);	// 0x77FFA0 (Hair_Color onto HAIR0..4 and BEARD0..4)  // NAME 1 [color, rebuild]: neutral
-	void Unknown_7802F0(const Vector3 &color, bool rebuild);	// 0x7802F0 (Beard_Color onto BEARD0..4)  // NAME 1 [color, rebuild]: neutral
+	void Set_Hair_Color(const Vector3 &color, bool rebuild);	// 0x77FFA0 (Hair_Color onto HAIR0..4 and BEARD0..4)	// NAME 5 thunk probable [color 1, rebuild 1]; was Unknown_77FFA0
+	void Set_Beard_Color(const Vector3 &color, bool rebuild);	// 0x7802F0 (Beard_Color onto BEARD0..4)	// NAME 5 thunk probable [color 1, rebuild 1]; was Unknown_7802F0
 	void Unknown_789D80(RefCountPtr<RenderObjClass> *slot, const char *part);	// 0x789D80 (the accessory's '<part>0..4' meshes into the head prototype's LODs)  // NAME 1 [slot, part]: neutral
 		void Unknown_7854B0(float time);					// 0x7854B0 (the head's random look about, K_Head)  // NAME 1 [time]: neutral
 
 	// +0xBC: sizeof(CompositeRenderObjClass)
-	RefCountPtr<HMorphAnimClass> Unknown0BC;			// +0xBC (0x77DA20: the face animation, channels 0 mouth, 1 brows, 2 eyelids; a RefCountPtr: 0x77B870 constructs, 0x77C080 destroys it as a member)
+	RefCountPtr<HMorphAnimClass> HeadMorph;			// +0xBC (0x77DA20: the face animation, channels 0 mouth, 1 brows, 2 eyelids; a RefCountPtr: 0x77B870 constructs, 0x77C080 destroys it as a member)	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	RefCountPtr<HAnimClass> Unknown0C0[2];				// +0xC0 (0x7831C0: the gesture animation, [1] the one blended to; RefCountPtrs: 0x77B870 constructs them through 0x78A440, 0x77C080 destroys them through 0x57B6E0)
 	bool Unknown0C8[2];									// +0xC8 (0x783620: the frame reached)
 	float Unknown0CC[2];								// +0xCC (0x783620: the frame)
 	float Unknown0D4[2];								// +0xD4 (0x783620: the frame to stop at)
 	int Unknown0DC[2];									// +0xDC (0x783620: flags, -1 none)
 	int Unknown0E4;										// +0xE4 (0x783B50: the WW3D frame count of the last update)
-	Unknown_ChatStreamClass Unknown0E8;					// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)
-	PlayerNLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
+	ChatStreamClass Unknown0E8;					// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)
+	NLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
 	AvatarDescriptionClass *Get_Desc() { return(&Desc); }	// (inline: ui_avatr.cpp's 0x559350 calls an out-of-line copy, 0x559490)  // NAME 1: neutral (D10), as ui_avatar_cust.cpp's view
 	AvatarDescriptionClass Desc;								// +0xF8 (0x10C bytes)
 	int Unknown204;										// +0x204 (0x77E3D0 sets it)
@@ -210,9 +210,9 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	float Unknown228;									// +0x228
 	float Unknown22C;									// +0x22C (0x783B50: the time idle)
 	bool Unknown230;									// +0x230 (0x77B870 sets it)
-	bool Unknown231;									// +0x231 (0x67A440 clears it)
+	bool IsHeadMode;									// +0x231 (0x67A440 clears it)	// NAME 3 agree qwen+sonnet; was Unknown231
 	bool Unknown232;									// +0x232 (0x67A440 sets it)
-	void Unknown_Inline_231() { Unknown231 = false; Unknown214 = true; }	// NAME 1: neutral (D10)
+	void Unknown_Inline_231() { IsHeadMode = false; Unknown214 = true; }	// NAME 1: neutral (D10)
 	bool Unknown233;									// +0x233 (0x77B870 sets it)
 	float Unknown234;									// +0x234 (0x781410: K_HEAD's height above skel_reference)
 	int Unknown238;										// +0x238 (0x783620: footsteps played)
@@ -276,5 +276,7 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	float Unknown37C;									// +0x37C (0x7897D0: the time left)
 	int Unknown380;										// +0x380 (0x7897D0: the teleport effect, 0 none, 2 / 4 show the body)
 };
+
+float Unknown_77B7D0(float t);	// 0x77B7D0 (cdecl): 0..1 eased with sin / cos (0x69ED80; 0x576AC0 passes the turn time left)  // NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 neutral]: neutral (D10)
 
 #endif

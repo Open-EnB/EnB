@@ -27,7 +27,7 @@ PIPSceneClass::PIPSceneClass(SpaceClientClass *client) :
 PIPSceneClass::~PIPSceneClass()
 {
 	if (View) {
-		View->Unknown_65B7E0(Scene);
+		View->Remove_PIP_Scene(Scene);
 		View = NULL;
 	}
 }
@@ -176,10 +176,10 @@ bool PIPSceneClass::Unknown_7BACD0(const RefCountPtr<RenderObjClass> &vp, bool a
 }
 
 
-bool PIPSceneClass::Unknown_7BB080(UIViewClass *view, int arg1, int arg2)
+bool PIPSceneClass::Add_To_View(UIViewClass *view, int arg1, int arg2)
 {
 	if (View) {
-		View->Unknown_65B7E0(Scene);
+		View->Remove_PIP_Scene(Scene);
 		View = NULL;
 	}
 
@@ -194,7 +194,7 @@ bool PIPSceneClass::Unknown_7BB080(UIViewClass *view, int arg1, int arg2)
 
 	FAIL_IF(!view) return(false);
 	View = view;
-	View->Unknown_65B7A0(Scene, Camera, (float)arg1, arg2);
+	View->Add_PIP_Scene(Scene, Camera, (float)arg1, arg2);
 	return(true);
 }
 
@@ -202,7 +202,7 @@ bool PIPSceneClass::Unknown_7BB080(UIViewClass *view, int arg1, int arg2)
 bool PIPSceneClass::Hide()
 {
 	if (View) {
-		View->Unknown_65B7E0(Scene);
+		View->Remove_PIP_Scene(Scene);
 		View = NULL;
 		return(true);
 	}

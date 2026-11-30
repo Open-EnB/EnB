@@ -73,7 +73,7 @@ DeltaClass *LookupClass::Get_Delta(int index) const
 
 
 
-bool LookupClass::Unknown_Test_70(int index) const
+bool LookupClass::Is_Set(int index) const
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -85,7 +85,7 @@ bool LookupClass::Unknown_Test_70(int index) const
 
 
 
-bool LookupClass::Unknown_Test_70_Above_1(int index) const
+bool LookupClass::Is_Changed(int index) const
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -106,7 +106,7 @@ DeltaClass *LookupClass::Find(const AuxDataName &name)
 	if (i == Unknown10.end()) return 0;
 	return (*i).second;
 }
-bool LookupClass::Unknown_Test_70(const AuxDataName &name) const
+bool LookupClass::Is_Set(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
 	std::map<const char *, DeltaClass *>::const_iterator i = Unknown10.find(name.Get_String());
@@ -115,7 +115,7 @@ bool LookupClass::Unknown_Test_70(const AuxDataName &name) const
 	}
 	return (*i).second->Unknown70 != 0;	// NOT EXACT: the client calls the map's find out of line (0x4ACBD0); VC6 here inlines it
 }
-bool LookupClass::Unknown_Test_70_Above_1(const AuxDataName &name) const
+bool LookupClass::Is_Changed(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
 	std::map<const char *, DeltaClass *>::const_iterator i = Unknown10.find(name.Get_String());

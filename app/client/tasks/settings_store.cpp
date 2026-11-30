@@ -17,14 +17,14 @@
 #include "wwstring.h"
 
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
-static char Unknown_BE8900[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 1: neutral (D10)
+static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 3 agree qwen+sonnet; was Unknown_BE8900: neutral (D10)
 static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)
 
 // 0xB072A0 (and 0xBA01B8, the copy the interface map points at): the client's own dispatch interface, in its type library
 static const GUID Unknown_B072A0 = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };	// NAME 1: neutral (D10)
 
 // @0x7CAB30
-inline Unknown_7C9F00Struct::Unknown_7C9F00Struct() :
+inline BrowserInfoStruct::BrowserInfoStruct() :
 	Id(BROWSER_COUNT),
 	Name(""),
 	UpdateTicks(0),
@@ -34,7 +34,7 @@ inline Unknown_7C9F00Struct::Unknown_7C9F00Struct() :
 }
 
 // @0x7C9F00
-inline Unknown_7C9F00Struct::Unknown_7C9F00Struct(int id, const char *name, const char *url, int options, int update_ticks) :
+inline BrowserInfoStruct::BrowserInfoStruct(int id, const char *name, const char *url, int options, int update_ticks) :
 	Id(id),
 	Name(name),
 	UpdateTicks(update_ticks),
@@ -43,7 +43,7 @@ inline Unknown_7C9F00Struct::Unknown_7C9F00Struct(int id, const char *name, cons
 {
 }
 
-inline Unknown_7C9CD0RootStruct::Unknown_7C9CD0RootStruct()
+inline ComObjectRootStruct::ComObjectRootStruct()
 {
 	RefCount = 0;
 }
@@ -78,26 +78,26 @@ inline Unknown_7C9CD0Class::~Unknown_7C9CD0Class()
 	}
 }
 
-inline Unknown_7CD500Class::Unknown_7CD500Class()
+inline GameDispatchClass::GameDispatchClass()
 {
 	_Module.Lock();
 }
 
 // @0x7CD500
-inline Unknown_7CD500Class::~Unknown_7CD500Class()
+inline GameDispatchClass::~GameDispatchClass()
 {
 	RefCount = 1;
 	_Module.Unlock();
 }
 
 // @0x7CD550
-inline unsigned long __stdcall Unknown_7CD500Class::AddRef()
+inline unsigned long __stdcall GameDispatchClass::AddRef()
 {
 	return(++RefCount);
 }
 
 // @0x7CD570
-inline unsigned long __stdcall Unknown_7CD500Class::Release()
+inline unsigned long __stdcall GameDispatchClass::Release()
 {
 	unsigned long count = --RefCount;
 	if (count == 0) {
@@ -107,7 +107,7 @@ inline unsigned long __stdcall Unknown_7CD500Class::Release()
 }
 
 // @0x7CD6F0 (ATL's CComObjectRootBase::_Delegate)
-static HRESULT WINAPI Unknown_7CD6F0(void *object, REFIID iid, void **out, DWORD offset)	// NAME 1: neutral (D10)
+static HRESULT WINAPI Delegate_Query_Interface(void *object, REFIID iid, void **out, DWORD offset)	// NAME 3 agree qwen+sonnet; was Unknown_7CD6F0: neutral (D10)
 {
 	long result = E_NOINTERFACE;
 	IUnknown *unknown = *(IUnknown **)((char *)object + offset);
@@ -118,56 +118,56 @@ static HRESULT WINAPI Unknown_7CD6F0(void *object, REFIID iid, void **out, DWORD
 }
 
 // 0xB07380: the interface map (ATL's BEGIN_COM_MAP: the interface itself, IDispatch from the +0x08 object)
-static const _ATL_INTMAP_ENTRY Unknown_B07380[] = {		// NAME 1: neutral (D10)
+static const _ATL_INTMAP_ENTRY Interface_Map[] = {		// NAME 3 agree qwen+sonnet; was Unknown_B07380: neutral (D10)
 	{ &Unknown_B072A0, 0, _ATL_SIMPLEMAPENTRY },
-	{ &IID_IDispatch, 8, Unknown_7CD6F0 },
+	{ &IID_IDispatch, 8, Delegate_Query_Interface },
 	{ NULL, 0, NULL }
 };
 
 // @0x7CD5B0
-inline long __stdcall Unknown_7CD500Class::QueryInterface(const _GUID &iid, void **object)
+inline long __stdcall GameDispatchClass::QueryInterface(const _GUID &iid, void **object)
 {
-	return(AtlInternalQueryInterface(this, Unknown_B07380, iid, object));
+	return(AtlInternalQueryInterface(this, Interface_Map, iid, object));
 }
 
 // @0x7C97B0
-Unknown_7CA2D0Class::Unknown_7CA2D0Class() :
+SettingsStoreClass::SettingsStoreClass() :
 	Unknown24(""),
 	Unknown34(false),
-	Unknown38(0),
+	NextLKeyCheckTime(0),
 	Unknown3C(0),
 	Unknown40(0),
 	Unknown44(0),
 	Unknown48(NULL),
 	Unknown4C(0)
 {
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_RNW, "RNW", "http://support.net-7.org/", 1, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_SUPPORT, "SUPPORT", "http://support.net-7.org", 1, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_BUG, "BUG", "http://support.net-7.org/", 5, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_PIT, "PIT", "http://www.net-7.org/browser", 5, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_PRIVACY, "PRIVACY", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_CREDITS, "CREDITS", "http://www.enb-emulator.com", 5, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_HELP, "HELP", "http://gf1.enb-emulator.com/", 5, 0));
-	Unknown_7CBC60(Unknown_7C9F00Struct(BROWSER_HTMLDIALOG, "HTMLDIALOG", NULL, 0, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_RNW, "RNW", "http://support.net-7.org/", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_SUPPORT, "SUPPORT", "http://support.net-7.org", 1, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_BUG, "BUG", "http://support.net-7.org/", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PIT, "PIT", "http://www.net-7.org/browser", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_PRIVACY, "PRIVACY", "http://www.enb-emulator.com", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_CREDITS, "CREDITS", "http://www.enb-emulator.com", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HELP, "HELP", "http://gf1.enb-emulator.com/", 5, 0));
+	Unknown_7CBC60(BrowserInfoStruct(BROWSER_HTMLDIALOG, "HTMLDIALOG", NULL, 0, 0));
 	unsigned int now = GetTickCount();
-	Unknown38 = now + 5400000;	// 90 minutes
+	NextLKeyCheckTime = now + 5400000;	// 90 minutes
 	Unknown40 = now + 6900000;	// 115 minutes
 }
 
 // @0x7CA2D0
-Unknown_7CA2D0Class *Unknown_7CA2D0()
+SettingsStoreClass *Unknown_7CA2D0()
 {
-	static Unknown_7CA2D0Class store;
+	static SettingsStoreClass store;
 	return &store;
 }
 
 // @0x7CA340
-Unknown_7CA2D0Class::~Unknown_7CA2D0Class()
+SettingsStoreClass::~SettingsStoreClass()
 {
 }
 
 // @0x7CA570
-bool Unknown_7CA2D0Class::Unknown_7CA570(int id)
+bool SettingsStoreClass::Unknown_7CA570(int id)
 {
 	if (id < BROWSER_COUNT) {
 		return DX8WebBrowser::Is_Browser_Open(Unknown04[id].Name.c_str());
@@ -176,7 +176,7 @@ bool Unknown_7CA2D0Class::Unknown_7CA570(int id)
 }
 
 // @0x7CA5C0
-bool Unknown_7CA2D0Class::Unknown_7CA5C0(int id, RenderObjClass *object, const char *url)
+bool SettingsStoreClass::Open_Browser(int id, RenderObjClass *object, const char *url)
 {
 	if (id < BROWSER_COUNT) {
 		int width;
@@ -191,7 +191,7 @@ bool Unknown_7CA2D0Class::Unknown_7CA5C0(int id, RenderObjClass *object, const c
 		int h = (int)((box.Extent.Y + box.Extent.Y) * scale_y);
 		int x = (int)((box.Center.X + 320.0f - box.Extent.X) * scale_x);
 		int y = (int)((240.0f - box.Center.Y - box.Extent.Y) * scale_y);
-		std::string query = Unknown_7CC890();
+		std::string query = Get_Settings_Query();
 		IDispatch *dispatch = NULL;
 		Unknown14.QueryInterface(IID_IDispatch, (void **)&dispatch);
 		if (dispatch != NULL) {
@@ -209,7 +209,7 @@ bool Unknown_7CA2D0Class::Unknown_7CA5C0(int id, RenderObjClass *object, const c
 }
 
 // @0x7CAD00
-bool Unknown_7CA2D0Class::Unknown_7CAD00(int id, const AABoxClass &box, const char *url)
+bool SettingsStoreClass::Unknown_7CAD00(int id, const AABoxClass &box, const char *url)
 {
 	if (id < BROWSER_COUNT) {
 		int width;
@@ -223,7 +223,7 @@ bool Unknown_7CA2D0Class::Unknown_7CAD00(int id, const AABoxClass &box, const ch
 		int h = (int)((box.Extent.Y + box.Extent.Y) * scale_y);
 		int x = (int)((box.Center.X + 320.0f - box.Extent.X) * scale_x);
 		int y = (int)((240.0f - box.Center.Y - box.Extent.Y) * scale_y);
-		std::string query = Unknown_7CC890();
+		std::string query = Get_Settings_Query();
 		IDispatch *dispatch = NULL;
 		Unknown14.QueryInterface(IID_IDispatch, (void **)&dispatch);
 		if (dispatch != NULL) {
@@ -241,7 +241,7 @@ bool Unknown_7CA2D0Class::Unknown_7CAD00(int id, const AABoxClass &box, const ch
 }
 
 // @0x7CB240
-void Unknown_7CA2D0Class::Unknown_7CB240(int id)
+void SettingsStoreClass::Unknown_7CB240(int id)
 {
 	if (id < BROWSER_COUNT) {
 		DX8WebBrowser::DestroyBrowser(Unknown04[id].Name.c_str());
@@ -250,7 +250,7 @@ void Unknown_7CA2D0Class::Unknown_7CB240(int id)
 }
 
 // @0x7CB290
-void Unknown_7CA2D0Class::Unknown_7CB290(int id, const char *url)
+void SettingsStoreClass::Navigate_Browser(int id, const char *url)
 {
 	if (id < BROWSER_COUNT && url != NULL) {
 		DX8WebBrowser::Navigate(Unknown04[id].Name.c_str(), url);
@@ -258,7 +258,7 @@ void Unknown_7CA2D0Class::Unknown_7CB290(int id, const char *url)
 }
 
 // @0x7CB2E0
-void Unknown_7CA2D0Class::Unknown_7CB2E0(const char *url, bool force)
+void SettingsStoreClass::Unknown_7CB2E0(const char *url, bool force)
 {
 	if (Unknown24.length() != 0 && !force) {
 		return;
@@ -267,15 +267,15 @@ void Unknown_7CA2D0Class::Unknown_7CB2E0(const char *url, bool force)
 }
 
 // @0x7CB3D0
-void Unknown_7CA2D0Class::Unknown_7CB3D0()
+void SettingsStoreClass::Unknown_7CB3D0()
 {
 	if (Unknown24.length() != 0) {
-		strcpy(Unknown_BE8900, Unknown24.c_str());
+		strcpy(Exit_Url_Buffer, Unknown24.c_str());
 		memset(&Unknown_BE8A08, 0, sizeof(Unknown_BE8A08));
 		Unknown_BE8A08.cbSize = sizeof(Unknown_BE8A08);
 		Unknown_BE8A08.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_FLAG_DDEWAIT;
 		Unknown_BE8A08.hwnd = GetDesktopWindow();
-		Unknown_BE8A08.lpFile = Unknown_BE8900;
+		Unknown_BE8A08.lpFile = Exit_Url_Buffer;
 		Unknown_BE8A08.nShow = SW_SHOWMAXIMIZED;
 		if (!ShellExecuteExA(&Unknown_BE8A08)) {
 			char text[1024];
@@ -286,7 +286,7 @@ void Unknown_7CA2D0Class::Unknown_7CB3D0()
 }
 
 // @0x7CB4E0
-const char *Unknown_7CA2D0Class::Unknown_7CB4E0()
+const char *SettingsStoreClass::Get_Dispatch_Text()
 {
 	static StringClass name;
 	name = WWAudioClass::Get_Instance()->Get_3D_Driver_Name();
@@ -294,13 +294,13 @@ const char *Unknown_7CA2D0Class::Unknown_7CB4E0()
 }
 
 // @0x7CB610
-void Unknown_7CA2D0Class::Unknown_7CB610(const char *url)
+void SettingsStoreClass::Set_LKey_URL(const char *url)
 {
 	Unknown50 = url;
 }
 
 // @0x7CB6F0
-void Unknown_7CA2D0Class::Unknown_7CB6F0(int force)
+void SettingsStoreClass::Unknown_7CB6F0(int force)
 {
 	if (Unknown50.length() == 0) {
 		return;
@@ -318,18 +318,18 @@ void Unknown_7CA2D0Class::Unknown_7CB6F0(int force)
 				case 1:
 				case 3:
 					Unknown3C = now + 900000;
-					Unknown38 = now + 900000;
+					NextLKeyCheckTime = now + 900000;
 					break;
 				case 2:
 				case 4:
 					Unknown3C = 0;
 					Unknown44 = now + 900000;
 					Unknown40 = now + 900000;
-					Unknown38 = now + 900000;
+					NextLKeyCheckTime = now + 900000;
 					break;
 			}
 		} else {
-			Unknown38 = now + 5400000;
+			NextLKeyCheckTime = now + 5400000;
 			Unknown3C = 0;
 			Unknown40 = now + 6900000;
 			Unknown44 = 0;
@@ -341,43 +341,43 @@ void Unknown_7CA2D0Class::Unknown_7CB6F0(int force)
 		if (Unknown44 != 0 && Unknown44 - now > 0x80000000) {
 			DWORD id;
 			Unknown4C = 4;
-			Unknown48 = CreateThread(NULL, 0, Unknown_7CB8F0, this, 0, &id);
+			Unknown48 = CreateThread(NULL, 0, Check_Thread_Proc, this, 0, &id);
 		} else if (Unknown40 - now > 0x80000000) {
 			DWORD id;
 			Unknown4C = 2;
-			Unknown48 = CreateThread(NULL, 0, Unknown_7CB8F0, this, 0, &id);
+			Unknown48 = CreateThread(NULL, 0, Check_Thread_Proc, this, 0, &id);
 		} else if ((char)force) {
 			if (Unknown3C != 0 && Unknown3C - now > 0x80000000) {
 				DWORD id;
 				Unknown4C = 3;
-				Unknown48 = CreateThread(NULL, 0, Unknown_7CB8F0, this, 0, &id);
-			} else if (Unknown38 - now > 0x80000000) {
+				Unknown48 = CreateThread(NULL, 0, Check_Thread_Proc, this, 0, &id);
+			} else if (NextLKeyCheckTime - now > 0x80000000) {
 				DWORD id;
 				Unknown4C = 1;
-				Unknown48 = CreateThread(NULL, 0, Unknown_7CB8F0, this, 0, &id);
+				Unknown48 = CreateThread(NULL, 0, Check_Thread_Proc, this, 0, &id);
 			}
 		}
 	}
 }
 
 // @0x7CB8A0
-bool Unknown_7CA2D0Class::Unknown_7CB8A0(int which)
+bool SettingsStoreClass::Start_Check_Thread(int which)
 {
 	if (Unknown48 != NULL) {
 		return false;
 	}
 	Unknown4C = which;
 	DWORD id;
-	Unknown48 = CreateThread(NULL, 0, Unknown_7CB8F0, this, 0, &id);
+	Unknown48 = CreateThread(NULL, 0, Check_Thread_Proc, this, 0, &id);
 	return true;
 }
 
 // @0x7CB8F0
 #include "..\..\shared\auth_product.h"
 
-unsigned long __stdcall Unknown_7CA2D0Class::Unknown_7CB8F0(void *store)
+unsigned long __stdcall SettingsStoreClass::Check_Thread_Proc(void *store)
 {
-	Unknown_7CA2D0Class *self = (Unknown_7CA2D0Class *)store;
+	SettingsStoreClass *self = (SettingsStoreClass *)store;
 	Unknown_7CA2D0();
 	unsigned long result = 0;
 	std::string lkey = self->Get_String("lkey");
@@ -412,7 +412,7 @@ unsigned long __stdcall Unknown_7CA2D0Class::Unknown_7CB8F0(void *store)
 }
 
 // @0x7CBC60
-void Unknown_7CA2D0Class::Unknown_7CBC60(const Unknown_7C9F00Struct &browser)
+void SettingsStoreClass::Unknown_7CBC60(const BrowserInfoStruct &browser)
 {
 	if (browser.Id < BROWSER_COUNT) {
 		Unknown04[browser.Id] = browser;
@@ -420,9 +420,9 @@ void Unknown_7CA2D0Class::Unknown_7CBC60(const Unknown_7C9F00Struct &browser)
 }
 
 // @0x7CC1B0
-Unknown_7C9F00Struct Unknown_7CA2D0Class::Unknown_7CC1B0(int id)
+BrowserInfoStruct SettingsStoreClass::Get_Browser(int id)
 {
-	Unknown_7C9F00Struct none(BROWSER_COUNT, "", "", 1, 0);
+	BrowserInfoStruct none(BROWSER_COUNT, "", "", 1, 0);
 	if (id < BROWSER_COUNT) {
 		return Unknown04[id];
 	}
@@ -431,21 +431,21 @@ Unknown_7C9F00Struct Unknown_7CA2D0Class::Unknown_7CC1B0(int id)
 }
 
 // @0x7CC630
-void Unknown_7CA2D0Class::Unknown_7CC630(int id, const char *url)
+void SettingsStoreClass::Set_Browser_URL(int id, const char *url)
 {
 	if (id < BROWSER_COUNT) {
-		Unknown_7C9F00Struct browser = Unknown_7CC1B0(id);
+		BrowserInfoStruct browser = Get_Browser(id);
 		browser.Url = url;
 		Unknown_7CBC60(browser);
 	}
 }
 
 // @0x7CC890
-std::string Unknown_7CA2D0Class::Unknown_7CC890()
+std::string SettingsStoreClass::Get_Settings_Query()
 {
 	std::string result = "";
-	for (std::map<std::string, std::string>::iterator it = Unknown60.begin(); it != Unknown60.end(); ++it) {
-		if (it != Unknown60.begin()) {
+	for (std::map<std::string, std::string>::iterator it = Settings.begin(); it != Settings.end(); ++it) {
+		if (it != Settings.begin()) {
 			result += "&";
 		}
 		result += it->first;
@@ -456,7 +456,7 @@ std::string Unknown_7CA2D0Class::Unknown_7CC890()
 }
 
 // @0x7CCB30
-void Unknown_7CA2D0Class::Set_String(const char *key, const char *value)
+void SettingsStoreClass::Set_String(const char *key, const char *value)
 {
 	char canon_key[2084];
 	char canon_value[2084];
@@ -473,17 +473,17 @@ void Unknown_7CA2D0Class::Set_String(const char *key, const char *value)
 		}
 	}
 	if (value == NULL || strlen(value) == 0) {
-		std::map<std::string, std::string>::iterator it = Unknown60.find(std::string(canon_key));
-		if (it != Unknown60.end()) {
-			Unknown60.erase(it);
+		std::map<std::string, std::string>::iterator it = Settings.find(std::string(canon_key));
+		if (it != Settings.end()) {
+			Settings.erase(it);
 		}
 	} else {
-		Unknown60[std::string(canon_key)] = canon_value;
+		Settings[std::string(canon_key)] = canon_value;
 	}
 }
 
 // @0x7CCE80
-void Unknown_7CA2D0Class::Set_Int(const char *key, int value)
+void SettingsStoreClass::Set_Int(const char *key, int value)
 {
 	char buffer[100];
 	_snprintf(buffer, 100, "%d", value);
@@ -491,7 +491,7 @@ void Unknown_7CA2D0Class::Set_Int(const char *key, int value)
 }
 
 // @0x7CCED0
-void Unknown_7CA2D0Class::Set_Int64(const char *key, __int64 value)
+void SettingsStoreClass::Set_Int64(const char *key, __int64 value)
 {
 	char buffer[100];
 	_snprintf(buffer, 100, "%I64d", value);
@@ -499,7 +499,7 @@ void Unknown_7CA2D0Class::Set_Int64(const char *key, __int64 value)
 }
 
 // @0x7CCF20
-std::string Unknown_7CA2D0Class::Get_String(const char *key)
+std::string SettingsStoreClass::Get_String(const char *key)
 {
 	char canon_value[2084];
 	char canon_key[2084];
@@ -507,7 +507,7 @@ std::string Unknown_7CA2D0Class::Get_String(const char *key)
 	if (!InternetCanonicalizeUrlA(key, canon_key, &canon_key_size, 0)) {
 		return "";
 	}
-	std::string entry = Unknown60[canon_key];
+	std::string entry = Settings[canon_key];
 	DWORD canon_value_size = sizeof(canon_value);
 	canon_value[0] = '\0';
 	if (!InternetCanonicalizeUrlA(entry.c_str(), canon_value, &canon_value_size, ICU_NO_ENCODE | ICU_DECODE)) {
@@ -519,9 +519,9 @@ std::string Unknown_7CA2D0Class::Get_String(const char *key)
 /*
 **	Reconstruction notes
 **
-**	client.exe: one object, 0x7C97B0-0x7CEF30 (0x7C96F0 is an object of its own: unknown_7c96f0.cpp). Unknown_7CA2D0Class (tsk_game.h) is a function-static object (0x70
+**	client.exe: one object, 0x7C97B0-0x7CEF30 (0x7C96F0 is an object of its own: unknown_7c96f0.cpp). SettingsStoreClass (tsk_game.h) is a function-static object (0x70
 **	bytes at 0xBE8890, constructor 0x7C97B0, accessor 0x7CA2D0, table 0xB0734C) with three jobs:
-**	* the browsers: a std::map<int, Unknown_7C9F00Struct> at +0x04 of eight descriptors (id, DX8WebBrowser name,
+**	* the browsers: a std::map<int, BrowserInfoStruct> at +0x04 of eight descriptors (id, DX8WebBrowser name,
 **	  update ticks, options, URL: 'RNW', 'SUPPORT', 'BUG', 'PIT', 'PRIVACY', 'CREDITS', 'HELP', 'HTMLDIALOG'), opened
 **	  over a render object's box (0x7CA5C0) or a box (0x7CAD00) scaled from 640x480, closed (0x7CB240), navigated
 **	  (0x7CB290), asked (0x7CA570). Each gets the COM object at +0x14 as its game dispatch (window.external): ATL

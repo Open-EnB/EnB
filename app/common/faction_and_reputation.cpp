@@ -49,9 +49,9 @@ FactionReputationStruct::FactionReputationStruct(int reputation, bool can_be_low
 // @0x835890
 char *Value_To_String(char *buf, int size, MobReactionType reaction)
 {
-	FAIL_IF(reaction < 0) return(Bounded_Strcpy(buf, size, "BadReaction"));
-	FAIL_IF(reaction >= MOB_REACTION_COUNT) return(Bounded_Strcpy(buf, size, "BadReaction"));
-	return(Bounded_Strcpy(buf, size, MobReactionNames[reaction]));
+	FAIL_IF(reaction < 0) return(Safe_Strncpy(buf, size, "BadReaction"));
+	FAIL_IF(reaction >= MOB_REACTION_COUNT) return(Safe_Strncpy(buf, size, "BadReaction"));
+	return(Safe_Strncpy(buf, size, MobReactionNames[reaction]));
 }
 
 // @0x835930
@@ -69,9 +69,9 @@ bool String_To_Value(const char *text, MobReactionType *reaction)
 // @0x835980
 char *Value_To_String(char *buf, int size, NPCReactionType reaction)
 {
-	FAIL_IF(reaction < 0) return(Bounded_Strcpy(buf, size, "BadReaction"));
-	FAIL_IF(reaction >= NPC_REACTION_COUNT) return(Bounded_Strcpy(buf, size, "BadReaction"));
-	return(Bounded_Strcpy(buf, size, NPCReactionNames[reaction]));
+	FAIL_IF(reaction < 0) return(Safe_Strncpy(buf, size, "BadReaction"));
+	FAIL_IF(reaction >= NPC_REACTION_COUNT) return(Safe_Strncpy(buf, size, "BadReaction"));
+	return(Safe_Strncpy(buf, size, NPCReactionNames[reaction]));
 }
 
 // @0x835A20
@@ -227,8 +227,8 @@ char *Value_To_String(char *buf, int size, FormationState value)
 {
 	for (int i = 0; i < (int)(sizeof(FormationStateNames) / sizeof(FormationStateNames[0])); i++) {
 		if (FormationStateNames[i].State == value) {
-			return(Bounded_Strcpy(buf, size, FormationStateNames[i].Name));
+			return(Safe_Strncpy(buf, size, FormationStateNames[i].Name));
 		}
 	}
-	return(Bounded_Strcpy(buf, size, FormationStateNames[0].Name));
+	return(Safe_Strncpy(buf, size, FormationStateNames[0].Name));
 }

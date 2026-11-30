@@ -28,7 +28,7 @@ PacketClass *MasterJoinPacketClass::Encode()
 
 int MasterJoinPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ticket).Get_Size());
+	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size());
 }
 
 int MasterJoinPacketClass::Print(char *buffer, int)

@@ -79,11 +79,11 @@ void VerticalDynamicWindow::Set_Min_Size(const Vector2 &min_size)
 	MinSize = min_size;
 	Invalidate();
 }
-static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// NAME 2: what it does (D185 variant: the returned copy keeps the client's second register)
+static inline unsigned int Set_Bits(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// NAME 3 agree qwen+sonnet; was Or_Flags: what it does (D185 variant: the returned copy keeps the client's second register)
 void VerticalDynamicWindow::Set_Flags(unsigned int flags)
 {
 	unsigned int old_flags = Flags;
-	unsigned int new_flags = Or_Flags(Flags, flags);
+	unsigned int new_flags = Set_Bits(Flags, flags);
 	if (new_flags != old_flags) {
 		Invalidate();
 	}
@@ -103,7 +103,7 @@ void VerticalDynamicWindow::Set_Alignment(unsigned int flags)
 {
 	unsigned int old_flags = Flags;
 	Flags &= ~0xF0;
-	unsigned int new_flags = Or_Flags(Flags, flags & 0xF0);
+	unsigned int new_flags = Set_Bits(Flags, flags & 0xF0);
 	if (new_flags != old_flags) {
 		Invalidate();
 	}

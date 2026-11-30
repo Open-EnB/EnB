@@ -3,8 +3,8 @@
 #include "ui_scut.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern GadgetClass *Unknown_BE5F24;										// gadget.cpp's held gadgets
-extern GadgetClass *Unknown_BE5F28;
+#include "gadget.h"
+
 
 
 
@@ -64,7 +64,7 @@ extern GadgetClass *Unknown_BE5F28;
 
 
 SlotDataGadget::SlotDataGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render) :
-	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), Unknown68(true)
+	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
 {
 	G_ASSERT(SlotIFace);
 	FAIL_IF(!SlotRender) return;
@@ -105,7 +105,7 @@ void SlotDataGadget::Set_Slot(int slot)
 }
 
 
-int SlotDataGadget::Unknown_670910()
+int SlotDataGadget::Get_Slot()
 {
 	FAIL_IF(!SlotRender) return(-1);
 	return(SlotRender->Unknown20);
@@ -211,7 +211,7 @@ bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			handled = true;
 		}
-		if (handled && Unknown68) {
+		if (handled && ReportEvents) {
 
 
 
@@ -231,7 +231,7 @@ bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 
 void SlotDataGadget::Unknown_670C90(bool on)
 {
-	Unknown68 = on;
+	ReportEvents = on;
 }
 
 void SlotDataGadget::Unknown_A8(bool arg)
@@ -305,10 +305,10 @@ SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, S
 
 
 
-void SlotDataShortcutGadget::Unknown_04()
+void SlotDataShortcutGadget::On_Destroy()
 {
 	if (ShortcutOwner) {
-		ShortcutOwner->Unknown_611E20(this);
+		ShortcutOwner->Clear_Shortcut(this);
 		G_ASSERT(!ShortcutOwner);
 	}
 }

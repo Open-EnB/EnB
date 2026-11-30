@@ -25,11 +25,13 @@ struct ScriptedMovieViewerSettingsStruct	// NAME 1: neutral (D10), scriptedmovie
 {
 	ScriptedMovieViewerSettingsStruct();	// 0x490900
 	~ScriptedMovieViewerSettingsStruct();	// 0x4909A0
-	bool Unknown_4909D0(const char *name, const Vector3 &position);	// 0x4909D0: the INI name's settings; false without them (0x7F0460 tests it and passes its light mesh's position)  // NAME 1 [name, position]: neutral / what 0x7F0460 passes
+	bool Load_Settings(const char *name, const Vector3 &position);	// 0x4909D0: the INI name's settings; false without them (0x7F0460 tests it and passes its light mesh's position)  // NAME 3 agree qwen+sonnet [name 1 neutral, position 1 neutral]; was Unknown_4909D0: neutral / what 0x7F0460 passes
 
 	LightClass *Unknown00;	// +0x00 the scene light (0x6A0540 / the scripted movie's shutdown remove it)
 	Vector3 BackgroundColor;	// +0x04  // NAME 2 [BackgroundColor]: what Begin_Render gets (scriptedmovie.cpp)
 	Vector3 Unknown10;	// +0x10 (the lights loader 0x6A0590 hands it to Set_Ambient_Light)
 };
+
+void Unknown_491550(float *x, float *y);	// 0x491550  // NAME 1 [Unknown_491550, x, y]: neutral (D10)
 
 #endif

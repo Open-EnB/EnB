@@ -7,7 +7,7 @@
 #include "ui_item_examination.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (input.h: the pointer's position, 0..1)  // NAME 1 [x, y]: as input.h's
+#include "..\input\input.h"
 
 #include "ui_skill_info.h"	// ui_skill_info.cpp's window (0x630280 makes it)
 #include "inv_data.h"	// InvDataClass (0x630280's window holds it)
@@ -19,14 +19,14 @@ void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (input.h: the pointer's 
 
 
 
-UISlotInfoClass *UISlotInfoClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 3: the asserts' '_ActiveInterface'
+SlotInfoInterfaceClass *SlotInfoInterfaceClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
-UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *name) :
-	UIDynamicWindowClass(client, name, 8),
+SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *name) :	// NAME 2 builder: the class's constructor (the header's tag)
+	DynamicWindowInterfaceClass(client, name, 8),
 	UnknownAC(0)
 {
-	Unknown84_04()->Unknown_65FFA0(-1);
+	Get_Main_Gadget()->Set_Sort_Order(-1);
 }
 
 
@@ -78,10 +78,10 @@ UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *nam
 
 
 // 0x62FEC0
-UISlotInfoClass::~UISlotInfoClass()
+SlotInfoInterfaceClass::~SlotInfoInterfaceClass()
 {
 	FAIL_IF(Is_Active()) {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 
@@ -106,15 +106,15 @@ UISlotInfoClass::~UISlotInfoClass()
 
 
 // 0x62FFB0
-void UISlotInfoClass::Activate()
+void SlotInfoInterfaceClass::Activate()
 {
 	if (!Active) {
 		if (_ActiveInterface) {
 			G_ASSERT(_ActiveInterface != this);
-			_ActiveInterface->Unknown_5C();
+			_ActiveInterface->Deactivate();
 		}
 		_ActiveInterface = this;
-		UIDynamicWindowClass::Activate();
+		DynamicWindowInterfaceClass::Activate();
 	}
 }
 
@@ -122,18 +122,18 @@ void UISlotInfoClass::Activate()
 
 
 // 0x630020
-void UISlotInfoClass::Unknown_5C()
+void SlotInfoInterfaceClass::Deactivate()
 {
 	if (Active) {
 		G_ASSERT(this == _ActiveInterface);
 		_ActiveInterface = NULL;
-		UIDynamicWindowClass::Unknown_5C();
+		DynamicWindowInterfaceClass::Deactivate();
 	}
 }
 
 // 0x630070
 
-bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b)
+bool SlotInfoInterfaceClass::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b)
 {
 	if (Active) {
 		if (UnknownAC == slot) {
@@ -147,7 +147,7 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 	if (slot == -1) return(false);
 	if (!Unknown_94()) return(false);
 	Vector2 position(0.0f, 0.0f);
-	Unknown_58A580(position);
+	Set_Position(position);
 	Vector2 half(0.0f, 0.0f);
 	if (MainWindow) {
 		half = MainWindow->Get_Size();
@@ -169,7 +169,7 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 	} else {
 		Get_Center(position);
 	}
-	Unknown_58A580(position);
+	Set_Position(position);
 	Unknown_7C(view, a);
 	return(true);
 }
@@ -239,15 +239,15 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 
 
 // 0x630280
-UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_data)
+SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data)
 {
 	InvDataClass *inv = slot_data->Unknown_10();
 	if (inv) {
-		return(new ItemExaminationInterface((LineDisplayClientClass *)client, Create_Peek(inv)));
+		return(new ItemExaminationInterface((ClientClass *)client, Create_Peek(inv)));
 	}
 	SkillDataClass *skill = slot_data->Unknown_14();
 	if (skill) {
-		return(new UISkillInfoClass((LineDisplayClientClass *)client, skill));
+		return(new SkillInfoInterfaceClass((ClientClass *)client, skill));
 	}
 	G_ASSERT(false);
 	return(NULL);
@@ -256,6 +256,6 @@ UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_da
 
 /*
 **	Notes (SK1, 2026-11-09).
-**	The object runs from 0x62FDF0 to the adjustor thunks 0x630460-0x630480. Written from the pseudocode, the
+**	The object runs from 0x62FDF0 to the adjustor thunks 0x630460-0x630480. MessageCount from the pseudocode, the
 **	asserts on the client's lines (the ones so marked, D64, are functional only); 0x62FEC0 inlines 0x630020 (G_ASSERT l.128 inside the FAIL_IF l.83).
 */

@@ -18,14 +18,14 @@
 #include "..\shared\g_assert.h"
 GadgetClass *Unknown_BE5F24 = NULL;
 GadgetClass *Unknown_BE5F28 = NULL;
-GadgetClass *Unknown_BE5F2C = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 1: neutral (D10)
+GadgetClass *LastEventGadget = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 3 agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10)
 GadgetClass *Unknown_BE5F30 = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 1: neutral (D10)
 unsigned int Unknown_BE5F34 = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 1: neutral (D10)
-static char Unknown_BE5EC4[32];			// 0xBE5EC4 (0x65F340: the last tooltip name)  // NAME 1: neutral (D10)
+static char LastTooltipName[32];			// 0xBE5EC4 (0x65F340: the last tooltip name)  // NAME 3 agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10)
 static int Unknown_BE5F38;				// 0xBE5F38 (0x65F340: its count)  // NAME 1: neutral (D10)
 #include "..\shared\auth_product.h"
 static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 as the client's .data: above every key code the key lists match)  // NAME 1: neutral (D10)
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
 
 #include "user_click_indicator.h"	// UserClickIndicatorClass (0x6B3A90-0x6B4470)
 
@@ -40,20 +40,20 @@ void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0
 
 
 // the input (input.cpp's neighbourhood, cdecl)
-bool Unknown_42EA80(KernelEventClass *event);						// 0x42EA80 (the queue's next event, kept)  // NAME 1 [event]: neutral
-void Unknown_42E8A0(KernelEventClass *event);						// 0x42E8A0 (taken)  // NAME 1 [event]: neutral
-void Unknown_42ECF0(float *x, float *y);							// 0x42ECF0 (the pointer's position, 0..1)  // NAME 1 [x, y]: as scriptedmovie.cpp's
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a button down)  // NAME 1 [button, arg]: neutral
-unsigned int Unknown_Get_Ticks();										// (unknown_root.h's)
+#include "..\input\input.h"
+
+
+
+#include "..\shared\auxdata\unknown_root.h"
 KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
 
 // ro_funcs.cpp's (cdecl)
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);					// 0x4960C0  // NAME 1 [robj, arg]: neutral
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (a model's highlight)  // NAME 1 [robj, a, b, c]: as ui_avsel.cpp's
-bool Unknown_496620(RenderObjClass *robj);							// 0x496620  // NAME 1 [robj]: neutral
-bool Unknown_4967F0(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 1 [robj, arg, model]: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 1 [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"
+
+
+
+
+
 
 // local_interface_sort.cpp's sort object over a model (constructor 0x6E1730, destructor 0x6E18B0)
 #include "local_interface_sort.h"	// InterfaceSortClass (0x6E0E80-0x6E18B0) and the windows' scope 0x541980
@@ -89,13 +89,13 @@ GadgetClass::GadgetClass(unsigned int mask) :
 	Unknown2C_02 = false;
 	Unknown2C_03 = false;
 	Unknown2C_04 = false;
-	Unknown2C_05 = true;
+	Enabled = true;
 	Unknown2C_06 = false;
-	Unknown2C_07 = false;
+	TooltipChanged = false;
 	Unknown2C_08 = false;
 	Destroyed = false;
 	Unknown2C_0A = false;
-	Unknown2C_0B = false;
+	IsSelected = false;
 	FirstSortGroup = false;
 	LastSortGroup = false;
 }
@@ -163,11 +163,11 @@ void GadgetClass::Destroy(GadgetClass *del_me)
 	Get_Signal_Map().emit(del_me, DestroyGadgetEvent());
 	del_me->Enable(false);
 	del_me->Destroyed = true;
-	del_me->Unknown_04();
+	del_me->On_Destroy();
 	delete del_me;
 }
 
-void GadgetClass::Unknown_04()
+void GadgetClass::On_Destroy()
 {
 }
 
@@ -207,7 +207,7 @@ void GadgetClass::Set_Tooltip(GadgetClass *gadget, const char *section, const ch
 		if (gadget->Unknown14) {
 			delete gadget->Unknown14;
 			gadget->Unknown14 = NULL;
-			gadget->Unknown2C_07 = true;
+			gadget->TooltipChanged = true;
 		}
 		return;
 	}
@@ -255,7 +255,7 @@ void GadgetClass::Set_Tooltip(GadgetClass *gadget, const char *section, const ch
 	}
 	delete gadget->Unknown14;
 	gadget->Unknown14 = text;
-	gadget->Unknown2C_07 = true;
+	gadget->TooltipChanged = true;
 }
 
 void GadgetClass::Set_Unknown14(const char *text)
@@ -267,10 +267,10 @@ void GadgetClass::Set_Unknown14(const char *text)
 	if (text && *text) {
 		Unknown14 = nstrdup(text);
 	}
-	Unknown2C_07 = true;
+	TooltipChanged = true;
 }
 
-const char *GadgetClass::Get_Unknown14()
+const char *GadgetClass::Get_Tooltip_Text()
 {
 	return(Unknown14);
 }
@@ -286,9 +286,9 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 		va_start(args, format);
 		_vsnprintf(name, 31, format, args);
 		name[31] = '\0';
-		if (strcmp(Unknown_BE5EC4, name) != 0) {
+		if (strcmp(LastTooltipName, name) != 0) {
 			Unknown_BE5F38 = 0;
-			strcpy(Unknown_BE5EC4, name);
+			strcpy(LastTooltipName, name);
 		}
 		char suffix[8];
 		sprintf(suffix, "_%d", Unknown_BE5F38++);
@@ -304,7 +304,7 @@ bool GadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned
 	}
 	event->Key = (unsigned short)Id;
 	Unknown_BE5F34 = mask;
-	Unknown_BE5F2C = this;
+	LastEventGadget = this;
 	return(true);
 }
 
@@ -423,7 +423,7 @@ GadgetClass *GadgetClass::Unknown_65F5F0(GadgetListManagerClass *manager, bool a
 
 void GadgetClass::Enable(bool on)
 {
-	Unknown2C_05 = on;
+	Enabled = on;
 	if (!on) {
 		if (Unknown_BE5F24 == this) {
 			Unknown_BE5F24 = NULL;
@@ -431,7 +431,7 @@ void GadgetClass::Enable(bool on)
 		if (Unknown_BE5F28 == this) {
 			Unknown_BE5F28 = NULL;
 		}
-		Unknown_6607D0();
+		Stop_Flashing();
 	}
 }
 
@@ -439,8 +439,8 @@ void GadgetClass::Enable(bool on)
 // manager's gadgets: the held gadget first, then every gadget under the pointer)
 KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 {
-	KernelEventClass event;
-	Unknown_BE5F2C = NULL;
+	KernelEventClass event;	// NAME 3 agree qwen+sonnet
+	LastEventGadget = NULL;
 	Unknown_BE5F34 = 0;
 	bool got = Unknown_42EA80(&event);
 	while (got) {
@@ -460,7 +460,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	float x = (event.Unknown04 < 0.0f) ? 0.0f : ((event.Unknown04 > 1.0f) ? 1.0f : event.Unknown04);
 	float y = (event.Unknown08 < 0.0f) ? 0.0f : ((event.Unknown08 > 1.0f) ? 1.0f : event.Unknown08);
 
-	unsigned int mask = 0;
+	unsigned int mask = 0;	// NAME 3 agree qwen+sonnet
 	if (event.Key != 0) {
 		if (event.Key == 1) {
 			if (!(event.Flags & 0x1000)) { mask |= 1; }
@@ -527,7 +527,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	for (gadget = it.Get(); gadget != NULL; gadget = it.Get()) {
 		++it;
 		if (gadget->Flash) {
-			gadget->Unknown_6609A0();
+			gadget->Update_Flash();
 		}
 		if (gadget == held) {
 			continue;
@@ -543,34 +543,34 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 				gadget->Unknown2C_04 = false;
 			}
 			gadget->Unknown2C_03 = false;
-			if (!handled && gadget->Unknown2C_05) {
+			if (!handled && gadget->Enabled) {
 				if (!front) {
 					gadget->Unknown2C_03 = true;
 					front = true;
 					if (last_over == gadget && !gadget->Flash) {
-						gadget->Unknown_6603A0(false, NULL);
+						gadget->Start_Flashing(false, NULL);
 					}
 				}
 				if (gadget->Unknown_34(&event, x, y, mask)) {
 					handled = gadget;
 					if (handled) {
 						if (gadget->Flash) {
-							gadget->Unknown_6607D0();
+							gadget->Stop_Flashing();
 						} else {
-							gadget->Unknown_6603A0(false, NULL);
+							gadget->Start_Flashing(false, NULL);
 						}
 					}
 				}
 			}
 		} else {
 			gadget->Unknown2C_02 = false;
-			if (!handled && (gadget->Mask & mask & 0x100) && gadget->Unknown2C_05 && gadget->Unknown_34(&event, x, y, mask)) {
+			if (!handled && (gadget->Mask & mask & 0x100) && gadget->Enabled && gadget->Unknown_34(&event, x, y, mask)) {
 				handled = gadget;
 			}
 		}
 	}
-	manager->Unknown3C.swap(_under);
-	if (handled && (mask & 0x1111) && manager->Unknown_661610(handled->Unknown08)) {
+	manager->GadgetsUnderPointer.swap(_under);
+	if (handled && (mask & 0x1111) && manager->Has_Gadgets(handled->Unknown08)) {
 		Get_Signal_Map().emit((void *)handled->Unknown08, GadgetGroupToFrontEvent(handled->Unknown08));
 	}
 	return(event);
@@ -579,7 +579,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 
 
 
-void GadgetClass::Unknown_65FFA0(int arg)
+void GadgetClass::Set_Sort_Order(int arg)
 {
 	Unknown0C = arg;
 }
@@ -739,14 +739,14 @@ void GadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceClass *if
 {
 	FAIL_IF(!manager) return;
 	Unknown08 = iface;
-	manager->Unknown_661700(this);
+	manager->Add_Gadget(this);
 	InList = true;
 }
 
 void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Unknown_6617E0(this);
+	manager->Remove_Gadget(this);
 	Unknown08 = NULL;
 	InList = false;
 	if (Unknown_BE5F24 == this) {
@@ -755,8 +755,8 @@ void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	if (Unknown_BE5F28 == this) {
 		Unknown_BE5F28 = NULL;
 	}
-	if (Unknown_BE5F2C == this) {
-		Unknown_BE5F2C = NULL;
+	if (LastEventGadget == this) {
+		LastEventGadget = NULL;
 		Unknown_BE5F34 = 0;
 	}
 }
@@ -848,7 +848,7 @@ GadgetFlashStruct::~GadgetFlashStruct()
 
 
 // 0x6603A0
-void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
+void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 {
 	float frame = 0.0f;
 	Vector3 position;
@@ -860,7 +860,7 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 		//
 		// Stop the old flash first.
 		//
-		Unknown_6607D0();
+		Stop_Flashing();
 		G_ASSERT(!Flash);
 	}
 	if (model) {
@@ -874,9 +874,9 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 		}
 		Flash->Model = model;
 		if (!Unknown_496620(Flash->Clone) && !indicator) {
-			Unknown_6607D0();
+			Stop_Flashing();
 		} else {
-			Unknown_4967F0(Flash->Clone, -1, Flash->Model);
+			Adjust_Sort_Level(Flash->Clone, -1, Flash->Model);
 			Unknown_496AE0(Flash->Clone, 0);
 			HAnimClass *anim = model->Peek_Animation();
 			if (anim) {
@@ -885,18 +885,18 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 			Flash->Clone->Add(scene);
 			if (indicator) {
 				Flash->Indicator = new UserClickIndicatorClass;
-				if (!Flash->Indicator->Unknown_6B3D00(view)) {
+				if (!Flash->Indicator->Initialize(view)) {
 					delete Flash->Indicator;
 					Flash->Indicator = NULL;
 				}
 			}
 			Get_Signal_Map().emit((GadgetClass *)NULL, FlashingGadgetEvent(this));
-			Unknown_6609A0();
+			Update_Flash();
 		}
 	}
 }
 
-void GadgetClass::Unknown_6607D0()
+void GadgetClass::Stop_Flashing()
 {
 	if (Flash) {
 		Flash->Clone->Remove();
@@ -906,7 +906,7 @@ void GadgetClass::Unknown_6607D0()
 	}
 }
 
-void GadgetClass::Unknown_6608F0()
+void GadgetClass::Update_Flash_Transform()
 {
 	if (Flash && Flash->Clone) {
 		RenderObjClass *model = Flash->Model;
@@ -916,7 +916,7 @@ void GadgetClass::Unknown_6608F0()
 	}
 }
 
-bool GadgetClass::Is_Unknown2C_00()
+bool GadgetClass::Is_Double_Clicked()
 {
 	return(Unknown2C_00);
 }
@@ -1029,14 +1029,14 @@ void GadgetClass::Toggle_Unknown2C_00()
 
 
 
-static inline bool Is_Unknown2C_02_03(GadgetClass *gadget) { return((bool)(gadget->Is_Unknown2C_02() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 1: neutral (D10)
+static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 // 0x6609A0 (the flash's frame: a one-second pulse unless the gadget is held under the pointer)
-void GadgetClass::Unknown_6609A0()
+void GadgetClass::Update_Flash()
 {
 	FAIL_IF(!Flash) return;
 	float alpha = 1.0f;
 	bool pulse = true;
-	if (Is_Unknown2C_02_03(this)) {
+	if (Is_Hovered_Front(this)) {
 		if (Flash->Unknown0C) {
 			pulse = false;
 		} else {
@@ -1044,23 +1044,23 @@ void GadgetClass::Unknown_6609A0()
 		}
 	} else {
 		if (Flash->Unknown0C) {
-			if (Unknown2C_0B) {
+			if (IsSelected) {
 				Flash->Unknown0C = false; return;
 			}
-			Unknown_6607D0(); return;
+			Stop_Flashing(); return;
 		}
-		float t = (float)(Unknown_Get_Ticks() % 1000) * 0.001f - 0.5f;
+		float t = (float)(Get_Milliseconds() % 1000) * 0.001f - 0.5f;
 		alpha = (t < 0.0f) ? (t * -2.0f) : (t + t);
 	}
 	float frame = 0.0f;
 	Vector3 position;
 	RenderObjClass *model = Unknown_24(&position, &frame, Flash->Indicator != NULL);
 	if (model != Flash->Model || Unknown_4960C0(model, 0) != Unknown_4960C0(Flash->Clone, 0)) {
-		Unknown_6607D0();
+		Stop_Flashing();
 		if (!model) {
 			return;
 		}
-		Unknown_6603A0(false, NULL);
+		Start_Flashing(false, NULL);
 		if (!Flash) {
 			return;
 		}
@@ -1127,7 +1127,7 @@ void RectangleGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 extern const int Unknown_B08C90 = 0x1;
 extern const int Unknown_B08C94 = 0x2;
 extern const int Unknown_B08C98 = 0x4;
-extern const int Unknown_B08C9C = 0x8;
+extern const int TextGadgetFlags = 0x8;	// NAME 3 agree qwen+sonnet; was Unknown_B08C9C
 extern const int Unknown_B08CA0 = 0x10;
 extern const int Unknown_B08CA8 = 0x40;
 extern const int Unknown_B08CAC = 0x80;
@@ -1136,4 +1136,4 @@ extern const int Unknown_B08CB4 = 0x200;
 extern const int Unknown_B08CB8 = 0x400;
 extern const int Unknown_B08CBC = 0x800;
 extern const int Unknown_B08CC0 = 0x1000;
-extern const int Unknown_B08CC4 = 0x2C0;
+extern const int TEXT_GADGET_FLAGS = 0x2C0;

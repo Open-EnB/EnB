@@ -32,10 +32,10 @@ public:
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x870F60
 	virtual int Get_Type() { return(151); }	// +0x28 0x870F80  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int Type;	// +0x0C  // NAME 3: the client's Print text 'Type='
-	char *Data;	// +0x10 (new[] Size bytes)  // NAME 3: the client's Print text 'Data='
-	int Size;	// +0x14  // NAME 3: the client's Print text 'Size='
-	int Channel;	// +0x18 (the player id; read and sent by GalaxyMapRequestPacketClass only)  // NAME 3: the client's Print text 'Channel(PlayerID)='
+	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
+	char *Data;	// +0x10 (new[] Size bytes)  // NAME 2 gen: the client's Print text 'Data='
+	int Size;	// +0x14  // NAME 2 gen: the client's Print text 'Size='
+	int Channel;	// +0x18 (the player id; read and sent by GalaxyMapRequestPacketClass only)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Channel(PlayerID)='
 };
 
 // opcode 152 (0x0098, GALAXY_MAP_REQUEST): vtable 0xB09960, constructor 0x871350, 0x20 bytes
@@ -44,7 +44,7 @@ class GalaxyMapRequestPacketClass : public GalaxyMapPacketClass  // NAME 2: Net-
 public:
 	GalaxyMapRequestPacketClass(int type, LinearBuffer &buffer, int channel, bool b);	// 0x871220
 	GalaxyMapRequestPacketClass(PacketClass *raw);	// 0x871350
-	virtual PacketClass *Encode();	// +0x04 0x871460  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x871460  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868C70 (clientstub.cpp l.299)
 	virtual int Get_Data_Size();	// +0x0C 0x8714A0
 	virtual int Get_Type() { return(152); }	// +0x28 0x871300

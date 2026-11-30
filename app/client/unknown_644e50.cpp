@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"
@@ -37,51 +37,51 @@
 #include "ui_attrb_skills.h"
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40();
-	virtual void Unknown_44(int arg);					// +0x44 (the starbase interface's destructor passes its +0x190's +0x90)  // NAME 1 [arg]: neutral
-	char Unknown04[0x112C - 0x04];
-	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 3: client.h's
-	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
-};
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ui_avatar_cust.cpp's
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_avatar_cust.cpp's
-bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
+#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+
+
+
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
-// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Environment_Ambient 0x762940) from the room's lights.
+// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
 
 #include "unknown_761c80.h"
 
 
 
-// The starbase avatar (unknown_78a910.cpp's Unknown78A910AvatarClass)
-class Unknown78A910AvatarClass : public AvatarClass	// NAME 1: neutral (D10)
-{
-public:
-	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
+#include "unknown_78a910.h"	// StarbaseAvatarClass (0x78A910, 0x3E4 bytes)
 
-	Unknown78A910AvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
-	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
-	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
-	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
-	char Unknown384[0x3B9 - 0x384];					// +0x384
-	bool Unknown3B9;									// +0x3B9 (0x642740: the INI's 'Sequential')
-	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
-};
+
+
+
+
+
+
+
+
+
+
+
+
 #include "sbase_info.h"
 // The four rooms (the constructor's index): the key 0x698730 looks up (0xB8A870), the room's model part (0xB8A880),
 // and the race letters by the starbase's column +0x18 (0xB8A950)
@@ -92,7 +92,7 @@ public:
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-extern RandomClass Unknown_BDBB84; extern Random4Class Unknown_BDB1C0;	// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, as camctrl_dock.cpp's
+#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)
@@ -108,14 +108,14 @@ extern RandomClass Unknown_BDBB84; extern Random4Class Unknown_BDB1C0;	// NAME 1
 // What 0x634140 news for the starbase interface's +0x1F8 (0xA4 bytes, constructor 0x644F80 with the space client, table
 // 0xAF84CC, its other sides 0xAF84C0 / 0xAF84B4): the symbol chat menu ('fc_symbolchat.ini'; SYMBOL_CHAT_WINDOW with one
 // SYMBOL_CHAT_SECTION, an option a row: Cancel, Chat, Trade, Group Invite); interim placement in this file, D137
-struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the menu (0x0C bytes: 0x645510 news it)
-{
-	UIStarbaseSymbolChatOptionStruct();								// 0x644E50 (uncalled out of line: 0x645510 inlines it)
-	~UIStarbaseSymbolChatOptionStruct();				// 0x644E70
-	RefCountPtr<DynamicWindowClass> Window;				// +0x00 (SYMBOL_CHAT_OPTION)
-	RefCountPtr<Unknown51C800Class> Text;				// +0x04 (the option's name)
-	GadgetClass *Gadget;								// +0x08 (a DynamicWindowGadgetClass over Window; its id the option)
-};
+#include "unknown_644e50.h"	// UIStarbaseSymbolChatOptionStruct (0x644E50 / 0x644E70)
+
+
+
+
+
+
+
 // (UIStarbaseUnknown1F8Class: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
 
 
@@ -165,7 +165,7 @@ UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 // The gadget made over the window's raw pointer (Window.Peek()), as the chat reply list 0x56E2A0
 // 0x644F80
 UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) :
-	InterfaceClass((LineDisplayClientClass *)sclient),
+	InterfaceClass((ClientClass *)sclient),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -180,18 +180,18 @@ UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) 
 	Window->Add_Object(Section.Peek(), 0);
 	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
-	Gadget->Unknown_65FFA0(-1);
+	Gadget->Set_Sort_Order(-1);
 }
 
-// The options removed through Unknown_645A60, as the chat reply list's destructor 0x56E5A0
+// The options removed through Remove_Options, as the chat reply list's destructor 0x56E5A0
 // 0x6452C0
 UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
-	Unknown_645A60();
+	Remove_Options();
 
 
 
@@ -201,7 +201,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 
 
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -218,10 +218,10 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 
 // 0x645510 (the four options made, those the player cannot use greyed; the loop's bound is i < 5: cmp esi, 5 / jl)
 // 0x645510
-void UIStarbaseUnknown1F8Class::Unknown_645510()
+void UIStarbaseUnknown1F8Class::Create_Options()
 {
 	InterfaceSortScopeClass scope(this);
-	SpaceClientClass *client = ((LineDisplayClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	for (int i = 1; i < 5; i++) {
 		char name[32];
 		bool usable = false;
@@ -240,7 +240,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 				break;
 			case 4:
 				_snprintf(name, sizeof(name), "Group Invite");
-				if (client->Unknown_74D690() || !client->Unknown_74D570()) {
+				if (client->Is_Group_Leader() || !client->Is_In_Group()) {
 					usable = true;
 				}
 				break;
@@ -259,18 +259,18 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 		option->Window->Add_Object(option->Text.Peek(), 0);
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
-		option->Gadget->Unknown_65FFA0(-1);
+		option->Gadget->Set_Sort_Order(-1);
 		option->Gadget->Enable(usable);
 		Options.push_back(option);
 	}
 }
 
 // 0x645A60
-void UIStarbaseUnknown1F8Class::Unknown_645A60()
+void UIStarbaseUnknown1F8Class::Remove_Options()
 {
 	for (std::vector<UIStarbaseSymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIStarbaseSymbolChatOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();
@@ -297,10 +297,10 @@ void UIStarbaseUnknown1F8Class::Activate()
 }
 
 // 0x645C50
-void UIStarbaseUnknown1F8Class::Unknown_5C()
+void UIStarbaseUnknown1F8Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }
@@ -323,11 +323,11 @@ void UIStarbaseUnknown1F8Class::Unknown_645CC0()
 
 
 // 0x645CE0
-void UIStarbaseUnknown1F8Class::Unknown_645CE0()
+void UIStarbaseUnknown1F8Class::Rebuild_Options()
 {
 	if (!Active) {
-		Unknown_645A60();
-		Unknown_645510();
+		Remove_Options();
+		Create_Options();
 	}
 }
 

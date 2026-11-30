@@ -25,8 +25,8 @@ void SlotDataClass::Unknown_Watch_0C()
 {
 	AuxData = 0;
 	Unknown_08(NULL);
-	Unknown_24();
-	Unknown_6A7AB0().emit(this, SlotDataEventDataChange(2));
+	Clear_Data();
+	Get_Signal_Map().emit(this, SlotDataEventDataChange(2));
 }
 
 
@@ -43,10 +43,10 @@ bool SlotDataClass::Unknown_6A7730() {
 	}
 	if (result) {
 		if (Unknown_20()) {
-			Unknown_6A7AB0().emit(this, SlotDataEventDataChange(2));
+			Get_Signal_Map().emit(this, SlotDataEventDataChange(2));
 			return(true);
 		}
-		Unknown_6A7AB0().emit(this, SlotDataEventDataChange(1));
+		Get_Signal_Map().emit(this, SlotDataEventDataChange(1));
 		return(true);
 	}
 	return(false);
@@ -59,7 +59,7 @@ void SlotDataClass::Unknown_6A7860()
 {
 	AuxData = 0;
 	Unknown_08(NULL);
-	Unknown_24();
+	Clear_Data();
 	Unknown_6A7730();
 }
 
@@ -88,14 +88,14 @@ int SlotDataClass::Unknown_6A7A00(unsigned int index)
 }
 
 // 0x6A7A40
-void SlotDataClass::Unknown_24()
+void SlotDataClass::Clear_Data()
 {
 	Unknown30.clear();
 	Unknown40.clear();
 }
 
 // 0x6A7AB0
-SignalMap &SlotDataClass::Unknown_6A7AB0()
+SignalMap &SlotDataClass::Get_Signal_Map()
 {
 	static SignalMap signal;
 	return(signal);

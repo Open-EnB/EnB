@@ -160,7 +160,7 @@ std::string Unknown_7EAFE0(int category)
 
 
 // 0x7EB4D0: as 0x7EA190 (the named char_traits::length before the switch, D272)
-std::string Unknown_7EB4D0(int type)
+std::string Get_Item_Type_Name(int type)
 {
 	std::char_traits<char>::length; switch (type) {
 		case -1: return "";

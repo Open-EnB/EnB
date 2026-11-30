@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __LINEARBU_H  // NAME 3 [linearbu.h]: header name assumed from the client's linearbu.cpp
+#ifndef __LINEARBU_H  // NAME 2 d24 [linearbu.h]: header name assumed from the client's linearbu.cpp
 #define __LINEARBU_H
 
 class LinearBuffer  // NAME 5: thunk order A, binary.md 5.11
@@ -27,29 +27,29 @@ public:
 
 	int Read(void *buf, int len);						// 0x4AACE0, returns the bytes read  // NAME 2: describes what it does
 	int Read(int pos, void *buf, int len);			// 0x4AADA0
-	char *Read_String();									// 0x4AAE90 (new[]'d, 0-terminated)  // NAME 2: describes what it does
-	int Write(const void *buf, int len);			// 0x4AAFC0, returns the bytes written  // NAME 2: describes what it does
-	int Write(int pos, const void *buf, int len);	// 0x4AB0D0
-	int Write_String(const char *string);			// 0x4AB140 (with its 0)  // NAME 2: describes what it does
-	int Append(const void *buf, int len);			// 0x4AB180 (at Size)  // NAME 2: describes what it does
+	char *Read_String();									// 0x4AAE90 (new[]'d, 0-terminated)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Write(const void *buf, int len);			// 0x4AAFC0, returns the bytes written  // NAME 3 agree qwen+sonnet: describes what it does
+	int Write(int pos, const void *buf, int len);	// 0x4AB0D0	// NAME 3 agree qwen+sonnet
+	int Write_String(const char *string);			// 0x4AB140 (with its 0)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Append(const void *buf, int len);			// 0x4AB180 (at Size)  // NAME 3 agree qwen+sonnet: describes what it does
 	int Seek_Relative(int offset);					// 0x4AB1F0 (-1 below 0)  // NAME 2: describes what it does
-	int Truncate(int len);								// 0x4AB230 (drops len bytes from the end)  // NAME 2: describes what it does
-	int Get_Pos() const;									// 0x4AB280  // NAME 2: describes what it does
+	int Truncate(int len);								// 0x4AB230 (drops len bytes from the end)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Get_Pos() const;									// 0x4AB280  // NAME 3 agree qwen+sonnet: describes what it does
 	int Seek(int pos);									// 0x4AB2A0  // NAME 2: describes what it does
 	int Skip(int offset);								// 0x4AB2E0 (Pos unchanged below 0)  // NAME 2: describes what it does
 	int Grow(int len);									// 0x4AB330 (by GrowBy steps to at least len)  // NAME 2: describes what it does
-	int Get_Size() const;								// 0x4AB3A0  // NAME 2: describes what it does
-	int Set_Size(int size);								// 0x4AB3C0  // NAME 2: describes what it does
-	int Get_Capacity() const;							// 0x4AB410  // NAME 2: describes what it does
+	int Get_Size() const;								// 0x4AB3A0  // NAME 3 agree qwen+sonnet: describes what it does
+	int Set_Size(int size);								// 0x4AB3C0  // NAME 3 agree qwen+sonnet: describes what it does
+	int Get_Capacity() const;							// 0x4AB410  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown_Set_Size(int size);					// 0x4AB430 (Capacity and Size; Pos below them)
-	int Set_Capacity(int capacity);					// 0x4AB460 (reallocates)  // NAME 2: describes what it does
+	int Reallocate(int capacity);					// 0x4AB460 (reallocates)  // NAME 3 agree qwen+sonnet; was Set_Capacity: describes what it does
 
-	char *Buffer;					// +0x00  // NAME 2: describes what it does
+	char *Buffer;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown04;				// +0x04 not set by the constructors
-	int Size;						// +0x08 the bytes of data  // NAME 3: after the assert's parameter size (linearbu.cpp)
-	int Capacity;					// +0x0C the bytes allocated  // NAME 3: after the assert's parameter capacity (linearbu.cpp)
-	int GrowBy;						// +0x10  // NAME 2: describes what it does
-	int Pos;							// +0x14  // NAME 3: after the assert's parameter pos (linearbu.cpp)
+	int Size;						// +0x08 the bytes of data  // NAME 2 builder: after the assert's parameter size (linearbu.cpp)
+	int Capacity;					// +0x0C the bytes allocated  // NAME 3 agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp)
+	int GrowBy;						// +0x10  // NAME 3 agree qwen+sonnet: describes what it does
+	int Pos;							// +0x14  // NAME 2 builder: after the assert's parameter pos (linearbu.cpp)
 	bool OwnsBuffer;				// +0x18 Buffer is deleted with the buffer  // NAME 2: describes what it does
 };
 

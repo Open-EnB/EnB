@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGESPWN_H  // NAME 3 [pkgespwn.h]: the header of the client's gameedit\pkgespwn.cpp
+#ifndef PKGESPWN_H  // NAME 2 d24 [pkgespwn.h]: the header of the client's gameedit\pkgespwn.cpp
 #define PKGESPWN_H
 
 #include "..\pk.h"
@@ -24,13 +24,13 @@ public:
 	GameEditorRequestSpawnDefaultsPacketClass(char *s);	// 0x862350 (Data is the caller's text, not copied)
 	GameEditorRequestSpawnDefaultsPacketClass(PacketClass *raw);	// 0x862440
 	virtual ~GameEditorRequestSpawnDefaultsPacketClass();	// +0x00 0x862520 / 0x862410
-	virtual PacketClass *Encode();	// +0x04 0x862560  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x862560  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868370 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x862630
 	virtual int Print(char *buffer, int len);	// +0x10 0x862650
 
 	int Size;	// +0x0C (4 bytes as they are; the text's with its 0)  // NAME 2: what it holds
-	char *Data;	// +0x10  // NAME 3: the client's assert 'Data' and Print text 'SpawnLocationTemplateName='
+	char *Data;	// +0x10  // NAME 2 builder: the client's assert 'Data' and Print text 'SpawnLocationTemplateName='
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
 
@@ -46,7 +46,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x862900
 	virtual int Print(char *buffer, int len);	// +0x10 0x862920
 
-	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data' and Print text 'DefaultValues='
+	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data' and Print text 'DefaultValues='
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };

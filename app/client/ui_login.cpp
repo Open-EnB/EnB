@@ -46,7 +46,7 @@
 
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 
 
@@ -84,7 +84,7 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 
 
 
-extern const int Unknown_B08CC4;						// NAME 1: neutral (D10): what the text gadgets get
+#include "textgadg.h"	// TEXT_GADGET_FLAGS (0xB08CC4)
 
 #include "gd_uimesh.h"
 
@@ -94,8 +94,8 @@ extern const int Unknown_B08CC4;						// NAME 1: neutral (D10): what the text ga
 
 
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl)  // NAME 1 [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"	// 0x496AE0, 0x497300
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -129,7 +129,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 // The character view: charview.h's CharacterViewClass (its +0x198 the narrator, avatar.cpp's model)
 #include "charview.h"
-typedef CharacterViewClass LoginViewClass;	// NAME 1 [LoginViewClass]: neutral (D10)
+typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 
@@ -208,8 +208,8 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 3: by convention (D24) from the client's env_map_manager.cpp
-bool Unknown_5FAE70();									// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
+#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
 
 
 
@@ -221,52 +221,52 @@ bool Unknown_5FAE70();									// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
 
 
 
-// The login screen (0xDC bytes, table 0xAF2BF0; charview.cpp's 0x679160 makes it for step 1)
-class LoginInterface : public InterfaceClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
-{
-public:
-	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer]: what 0x679160 passes
-	virtual ~LoginInterface();							// 0x5AD380 (slot 0x5AD350)
-	virtual void Unknown_60();							// 0x5AD540 (every frame)
-	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 3: override of the NAME 5 virtual
-	void Unknown_5ADA50();								// 0x5ADA50 (slot +0x60's first call)
-	void Unknown_5AEA60();								// 0x5AEA60 (once the task's +0x1D is set: the account expiry)
-	bool Unknown_5AE120();								// 0x5AE120: no character in any of the five slots
-	void Unknown_5AE160();								// 0x5AE160: the buttons on
-	void Unknown_5AE240();								// 0x5AE240: the buttons off
-	void Unknown_5AE320();								// 0x5AE320 (FAIL_IF '!textptr')
-	void Unknown_5AE390();								// 0x5AE390: the focus to the next text gadget
-	void Unknown_5AE450();								// 0x5AE450: the name and password handed to the task
-	void Unknown_5AE590();								// 0x5AE590: the account menu shown (G_ASSERT 'AccountMenu')
-	void Unknown_5AE7F0();								// 0x5AE7F0: the account menu hidden (G_ASSERT 'AccountMenu')
-	void Unknown_5AE8E0(bool on);						// 0x5AE8E0: the account menu's buttons  // NAME 1 [on]: neutral
-	void Unknown_5AE9D0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x5AE9D0 (FAIL_IFs '!event', '!gadget': the event's gadget)  // NAME 3 [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
+#include "ui_login.h"	// LoginInterface: the login screen (0xDC bytes, table 0xAF2BF0)
 
-	GadgetClass *AccountButtons[4];						// +0x84 (the account menu's 'BUTTON01' ..)  // NAME 1: neutral (D10)
-	RefCountPtr<RenderObjClass> AccountMenu;			// +0x94 ('FE13A')  // NAME 3: the G_ASSERT's
-	LoginViewClass *Get_Character_View() { return(CharacterView); }	// NAME 1: neutral (D10)
-	LoginViewClass *CharacterView;						// +0x98 (the view's slot +0x28)  // NAME 1: tsk_login.h's
-	LoginTaskClass *Get_Task() { return(Task); }		// NAME 1: neutral (D10)
-	LoginTaskClass *Task;								// +0x9C (the character view's +0x14's slot +0x08)  // NAME 1: neutral (D10)
-	int Unknown0A0;										// +0x0A0 (the account menu's step: 11, 12)
-	UnknownTextGadgetClass *NameGadget;						// +0xA4 ('Name_fe01a')  // NAME 1: its model's name
-	UnknownTextGadgetClass *PasswordGadget;					// +0xA8 ('Password_fe01a')  // NAME 1: its model's name
-	bool Unknown0AC;									// +0xAC
-	int Unknown0B0;										// +0xB0 (the rejections: 'RejectedOnce', 'RejectedTwice')
-	GadgetClass *Buttons[5];							// +0xB4 ('BUTTON_NAME' ..)  // NAME 1: neutral (D10)
-	bool Unknown0C8;									// +0xC8
-	bool Unknown0C9;									// +0xC9
-	bool Unknown0CA;									// +0xCA
-	bool Unknown0CB;									// +0xCB
-	bool Unknown0CC;									// +0xCC
-	bool Unknown0CD;									// +0xCD
-	bool Unknown0CE;									// +0xCE
-	int Focus;											// +0xD0 (0 the name, 1 the password, -1 none)  // NAME 1: what it holds
-	LayerClass *Layer;									// +0xD4  // NAME 2: what it holds
-	bool Unknown0D8;									// +0xD8
-	bool Unknown0D9;									// +0xD9
-	bool Unknown0DA;									// +0xDA
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAF2BBC over 0xAEDB58; its
 // members out of line after the settings map's: the destructor 0x5AF7F0, 0x5AF810, 0x5AF830, 0x5AF850, 0x5AF8D0 and
@@ -281,7 +281,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, LoginInterface, void (Login
 
 static const char *Unknown_B810DC[] = { "BUTTON_NAME", "BUTTON_PASSWORD", "BUTTON_NEW", "BUTTON_REGISTRA", "EXIT" };	// NAME 1: neutral (D10)
 static const char *Unknown_B810F4[] = { "Name_fe01a", "Password_fe01a", "New_fe01a", "Register_fe01a", "Quit_fe01a" };	// NAME 1: neutral (D10)
-static const char *Unknown_B8110C[] = { "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04" };	// NAME 1: neutral (D10)
+static const char *AccountButtonNames[] = { "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04" };	// NAME 3 agree qwen+sonnet; was Unknown_B8110C: neutral (D10)
 static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUTTON03_FE13A", "BUTTON04_FE13A" };	// NAME 1: neutral (D10)
 
 
@@ -291,7 +291,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
-	Unknown0A0(0),
+	AccountMenuStep(0),
 	NameGadget(NULL),
 	PasswordGadget(NULL),
 	Unknown0AC(false),
@@ -302,12 +302,12 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	Unknown0CB(false),
 	Unknown0CC(false),
 	Unknown0CD(false),
-	Unknown0CE(false),
+	NarratorSpeaking(false),
 	Focus(-1),
 	Layer(layer),
 	Unknown0D8(false),
 	Unknown0D9(false),
-	Unknown0DA(false)
+	AccountExpiryShown(false)
 {
 	for (int i = 0; i < 5; i++) {
 		Buttons[i] = NULL;
@@ -315,7 +315,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	for (int j = 0; j < 4; j++) {
 		AccountButtons[j] = NULL;
 	}
-	Unknown_7CA2D0Class *store = Unknown_7CA2D0(); store->Unknown60.clear();	// NAME 1 [store]: neutral (D10)
+	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = (LoginViewClass *)View->Unknown_28();
 	Task = (LoginTaskClass *)Get_Character_View()->Unknown14->Unknown_08();
 	Get_Task()->Close_Global_Connection();
@@ -331,18 +331,18 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	CharacterView->Create_Narrator();
 	CharacterView->Unknown_67B4F0(0);
 	Unknown_BE67BC->Load("fa_fe01a.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	for (int n = 0; n < 5; n++) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B810DC[n]));
+		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B810DC[n]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
 		Buttons[n] = new ButtonGadgetClass(robj.Peek(), *layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe01a", model.Peek(), Unknown_B08CC4, 0);
+	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	NameGadget->Set_Text(Get_Task()->Username, 0);
 	NameGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(NameGadget, 7, View, 1, 1);
-	PasswordGadget = new UnknownTextGadgetClass(this, 0x14, "Password_fe01a", model.Peek(), Unknown_B08CC4, 0);
+	PasswordGadget = new UnknownTextGadgetClass(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	PasswordGadget->Unknown5C = true;
 	PasswordGadget->Set_Text("", 0);
 	PasswordGadget->Unknown_28(Layer);
@@ -350,8 +350,8 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)5);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)3);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x09), (void *)9);
-	RefCountPtr<FontSys> banner = Unknown_BE67C4->Unknown_6D2700("Banner_fe01a", model);
-	RefCountPtr<FontSys> demo = Unknown_BE67C4->Unknown_6D2700("DemoBanner_fe01a", model);
+	RefCountPtr<FontSys> banner = TheFontManager->Unknown_6D2700("Banner_fe01a", model);
+	RefCountPtr<FontSys> demo = TheFontManager->Unknown_6D2700("DemoBanner_fe01a", model);
 	if (Unknown_5FADE0()) {
 		if (banner) banner->Set_Hidden(true);
 		if (demo) demo->Set_Hidden(false);
@@ -363,8 +363,8 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67AE20(0);
 	}
 	Unknown0CA = true;
-	Unknown_5AE240();
-	CharacterView->Unknown3A4->Unknown_760770(100000, true);
+	Disable_Buttons();
+	CharacterView->EnvironmentMapManager->Unknown_760770(100000, true);
 	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->Add(0, new LoginCallbackClass(this, function));
@@ -380,7 +380,7 @@ LoginInterface::~LoginInterface()
 	if (CharacterView->NarratorRObj) {
 		CharacterView->NarratorRObj->Unknown_784E00();
 	}
-	Unknown_5C();
+	Deactivate();
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			GadgetClass::Destroy(Buttons[i]);
@@ -391,7 +391,7 @@ LoginInterface::~LoginInterface()
 	GadgetClass::Destroy(PasswordGadget);
 	NameGadget = NULL;
 	PasswordGadget = NULL;
-	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe01a.ini");
 	CharacterView->Unknown_67A9B0(0);
 	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
@@ -407,22 +407,22 @@ void LoginInterface::Unknown_60()
 	bool tab = false;
 	Unknown_5ADA50();
 	if (NameGadget) {
-		NameGadget->Unknown_6AAD10();
-		if (NameGadget->Unknown39) {
-			NameGadget->Unknown39 = false;
+		NameGadget->Update();
+		if (NameGadget->EnterPressed) {
+			NameGadget->EnterPressed = false;
 			Unknown_5AE390();
 		}
 	}
 	if (PasswordGadget) {
-		PasswordGadget->Unknown_6AAD10();
-		if (PasswordGadget->Unknown39) {
-			PasswordGadget->Unknown39 = false;
+		PasswordGadget->Update();
+		if (PasswordGadget->EnterPressed) {
+			PasswordGadget->EnterPressed = false;
 			Focus = -1;
 			tab = true;
 		}
 	}
-	if (PasswordGadget->Unknown3A) {
-		PasswordGadget->Unknown3A = false;
+	if (PasswordGadget->EscapePressed) {
+		PasswordGadget->EscapePressed = false;
 		Unknown0AC = false;
 	} else if (tab || AccountMenu) {
 		Unknown0AC = false;
@@ -461,13 +461,13 @@ bool LoginInterface::Process_Input(int key)
 				Unknown_5AE450();
 				break;
 			case 5:
-				Unknown_5AE240();
+				Disable_Buttons();
 				CharacterView->Unknown_67B270();
 				break;
 			case 4:
 				NameGadget->Unknown_74(false);
 				PasswordGadget->Unknown_74(false);
-				Unknown_5AE240();
+				Disable_Buttons();
 				Unknown_5AE590();
 				break;
 			case 9:
@@ -484,7 +484,7 @@ bool LoginInterface::Process_Input(int key)
 		case 4:
 		case 5:
 			Unknown_5AE7F0();
-			Unknown_5AE160();
+			Enable_Buttons();
 			return(false);
 		case 1:
 			Unknown0D8 = true;
@@ -494,9 +494,9 @@ bool LoginInterface::Process_Input(int key)
 			if (Unknown_5FAE70()) {
 				CharacterView->NarratorRObj->Unknown_784E00();
 				Unknown_5AE7F0();
-				Unknown0A0 = 12;
+				AccountMenuStep = 12;
 				CharacterView->Unknown_67A8D0(1);
-				Unknown0CE = true;
+				NarratorSpeaking = true;
 				if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
 					CharacterView->Unknown_67AE20(0);
 				} else {
@@ -512,9 +512,9 @@ bool LoginInterface::Process_Input(int key)
 			if (Unknown_5FAE70()) {
 				CharacterView->NarratorRObj->Unknown_784E00();
 				Unknown_5AE7F0();
-				Unknown0A0 = 11;
+				AccountMenuStep = 11;
 				CharacterView->Unknown_67A8D0(1);
-				Unknown0CE = true;
+				NarratorSpeaking = true;
 				if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
 					CharacterView->Unknown_67AE20(0);
 				} else {
@@ -537,24 +537,24 @@ void LoginInterface::Unknown_5ADA50()
 	if (CharacterView->Get_Unknown198()->Is_Unknown220() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0CA = false;
 		Unknown0C9 = false;
-		Unknown_5AE160();
+		Enable_Buttons();
 		std::string speech;
-		if (CharacterView->Get_Unknown1B0() == 9) {
+		if (CharacterView->Get_Previous_Mode() == 9) {
 			speech = "WelcomeReg";
 		} else {
 			speech = "Welcome";
 		}
-		if (!TutorialManagerClass::Instance->Is_Completed(speech.c_str())) {
+		if (!TutorialManagerClass::TheTutorialManager->Is_Completed(speech.c_str())) {
 			CharacterView->Get_Unknown198()->Unknown_784C90(speech.c_str(), 0);
-			TutorialManagerClass::Instance->Set_Completed("Welcome");
-			TutorialManagerClass::Instance->Set_Completed("WelcomeReg");
+			TutorialManagerClass::TheTutorialManager->Set_Completed("Welcome");
+			TutorialManagerClass::TheTutorialManager->Set_Completed("WelcomeReg");
 		} else {
 			char name[64];
 			_snprintf(name, 64, "ReturningUser%d", time(NULL) % 3);
-			if (!TutorialManagerClass::Instance->Is_Completed(name)) {
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed(name)) {
 				CharacterView->Get_Unknown198()->Unknown_784C90(name, 1);
-				TutorialManagerClass::Instance->Set_Completed("ReturningUser0");
-				TutorialManagerClass::Instance->Set_Completed("ReturningUser1");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser0");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
 			Focus = 1;
 			PasswordGadget->Unknown_74(true);
@@ -562,43 +562,43 @@ void LoginInterface::Unknown_5ADA50()
 			Unknown0AC = true;
 		}
 	}
-	if (Unknown0CE) {
+	if (NarratorSpeaking) {
 		if (CharacterView->Get_Unknown198()->Unknown_7863E0()) {
-			Unknown0CE = false;
+			NarratorSpeaking = false;
 		}
 	}
-	if (!Unknown0CE && Unknown0CB && CharacterView->Unknown_67AEA0(0)) {
+	if (!NarratorSpeaking && Unknown0CB && CharacterView->Unknown_67AEA0(0)) {
 		CharacterView->Get_Unknown198()->Unknown_784E00();
-		if (Unknown0A0 == 10) {
+		if (AccountMenuStep == 10) {
 			Get_Task()->Set_Step(3, false);
-		} else if (Unknown0A0 == 11) {
+		} else if (AccountMenuStep == 11) {
 			Get_Task()->Set_Step(10, false);
-		} else if (Unknown0A0 == 12) {
+		} else if (AccountMenuStep == 12) {
 			Get_Task()->Set_Step(11, false);
 		} else {
 			CharacterView->Unknown1CC[3] = true;
 			CharacterView->Unknown1CC[4] = true;
 			Get_Task()->Go_Next_Step();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 		}
 		CharacterView->Unknown_67ACE0(4);
-		CharacterView->Unknown_67A670();
+		CharacterView->Remove_Narrator();
 	}
 	if (Get_Task()->Unknown001D) {
-		if (!Unknown0DA) {
-			Unknown0DA = true;
+		if (!AccountExpiryShown) {
+			AccountExpiryShown = true;
 			Unknown_5AEA60();
 		}
-		if (!CharacterView->Get_Unknown034()->Active) {
+		if (!CharacterView->Get_Message_Box()->Active) {
 			Get_Task()->Unknown001D = false;
 			Unknown_7CA2D0()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
 			if (Unknown_5AE120()) {
-				Unknown0A0 = 10;
+				AccountMenuStep = 10;
 			} else {
-				Unknown0A0 = 13;
+				AccountMenuStep = 13;
 			}
 			CharacterView->Unknown_67A8D0(1);
-			Unknown0CE = true;
+			NarratorSpeaking = true;
 			if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
 				CharacterView->Unknown_67AE20(0);
 			} else {
@@ -609,29 +609,29 @@ void LoginInterface::Unknown_5ADA50()
 		}
 	}
 	if (CharacterView->Unknown_67B2B0()) {
-		Unknown_5AE160();
+		Enable_Buttons();
 	}
-	if (CharacterView->Get_Unknown034()->Active && !Unknown0DA) {
+	if (CharacterView->Get_Message_Box()->Active && !AccountExpiryShown) {
 		if (!Unknown0C9) {
 			Unknown0C9 = true;
-			Unknown_5AE240();
+			Disable_Buttons();
 		}
 		Unknown0D9 = false;
 	} else if (Unknown0C9 && !Unknown0D9 && !Unknown0CA) {
 		Unknown0C9 = false;
-		Unknown_5AE160();
+		Enable_Buttons();
 	}
 	if (Unknown0D8) {
-		int button = CharacterView->Get_Unknown034()->Unknown_5890B0("YES_NO");
+		int button = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");
 		if (button) {
 			if (button == 1) {
-				CharacterView->Get_Unknown034()->Unknown_5C();
+				CharacterView->Get_Message_Box()->Deactivate();
 				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown0D8 = false;
-				Get_Task()->Unknown_6C();
+				Get_Task()->Quit();
 				return;
 			}
-			CharacterView->Get_Unknown034()->Unknown_5C();
+			CharacterView->Get_Message_Box()->Deactivate();
 			Unknown0D8 = false;
 		}
 	}
@@ -653,7 +653,7 @@ bool LoginInterface::Unknown_5AE120()
 
 
 // 0x5AE160
-void LoginInterface::Unknown_5AE160()
+void LoginInterface::Enable_Buttons()
 {
 	if (AccountMenu) {
 		Unknown_5AE8E0(true);
@@ -662,19 +662,19 @@ void LoginInterface::Unknown_5AE160()
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			Buttons[i]->Enable(true);
-			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
+			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(1.0f);
+				text->Set_Alpha(1.0f);
 			}
 		}
 	}
-	NameGadget->Text->Unknown_Set_2FC(1.0f);
-	PasswordGadget->Text->Unknown_Set_2FC(1.0f);
+	NameGadget->Text->Set_Alpha(1.0f);
+	PasswordGadget->Text->Set_Alpha(1.0f);
 }
 
 
 // 0x5AE240
-void LoginInterface::Unknown_5AE240()
+void LoginInterface::Disable_Buttons()
 {
 	if (AccountMenu) {
 		Unknown_5AE8E0(false);
@@ -683,14 +683,14 @@ void LoginInterface::Unknown_5AE240()
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			Buttons[i]->Enable(false);
-			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
+			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(0.33f);
+				text->Set_Alpha(0.33f);
 			}
 		}
 	}
-	NameGadget->Text->Unknown_Set_2FC(0.33f);
-	PasswordGadget->Text->Unknown_Set_2FC(0.33f);
+	NameGadget->Text->Set_Alpha(0.33f);
+	PasswordGadget->Text->Set_Alpha(0.33f);
 }
 
 
@@ -709,7 +709,7 @@ void LoginInterface::Unknown_5AE240()
 // 0x5AE320
 void LoginInterface::Unknown_5AE320()
 {
-	FontSys *textptr = Unknown_BE67C4->Get_Style("Banner_fe01a", CharacterView->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style("Banner_fe01a", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Unknown_6CE7D0(2);
 }
@@ -743,7 +743,7 @@ void LoginInterface::Unknown_5AE450()
 	Unknown0AC = false;
 	NameGadget->Unknown_74(false);
 	PasswordGadget->Unknown_74(false);
-	Unknown_5AE240();
+	Disable_Buttons();
 	char *name = NameGadget->Get_Text();
 	char *password = PasswordGadget->Get_Text();
 	Task->Set_Username(name);
@@ -758,7 +758,7 @@ void LoginInterface::Unknown_5AE450()
 			CharacterView->NarratorRObj->Unknown_784C90("RejectedTwice", 1);
 		}
 		Unknown0B0++;
-		Unknown_5AE160();
+		Enable_Buttons();
 		Unknown0C9 = false;
 		Unknown0D9 = false;
 	}
@@ -781,15 +781,15 @@ void LoginInterface::Unknown_5AE450()
 // 0x5AE590
 void LoginInterface::Unknown_5AE590()
 {
-	Unknown_5C();
+	Deactivate();
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	AccountMenu = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("FE13A"));
 	G_ASSERT(AccountMenu);
 	model->Add_Sub_Object(AccountMenu.Peek());
 	Unknown_BE67BC->Load("fa_fe13a.ini");
-	Unknown_BE67C4->Add(AccountMenu);
+	TheFontManager->Add(AccountMenu);
 	for (int i = 0; i < 4; i++) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(AccountMenu->Get_Sub_Object_By_Name(Unknown_B8110C[i]));
+		RefCountPtr<RenderObjClass> robj = Create_Get(AccountMenu->Get_Sub_Object_By_Name(AccountButtonNames[i]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
 		AccountButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(AccountButtons[i], i + 1, View, 1, 0);
@@ -815,12 +815,12 @@ void LoginInterface::Unknown_5AE590()
 // 0x5AE7F0
 void LoginInterface::Unknown_5AE7F0()
 {
-	Unknown_5C();
+	Deactivate();
 	for (int i = 0; i < 4; i++) {
-		Unknown64.Unknown_687150(AccountButtons[i]);
+		Unknown64.Remove_Gadget(AccountButtons[i]);
 		AccountButtons[i] = NULL;
 	}
-	Unknown_BE67C4->Remove(AccountMenu.Peek());
+	TheFontManager->Remove(AccountMenu.Peek());
 	Unknown_BE67BC->Unload("fa_fe13a.ini");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	G_ASSERT(AccountMenu);
@@ -837,17 +837,17 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 	for (int i = 0; i < 4; i++) {
 		if (AccountButtons[i]) {
 			AccountButtons[i]->Enable(on);
-			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B8111C[i], AccountMenu.Peek());
+			FontSys *text = TheFontManager->Get_Style(Unknown_B8111C[i], AccountMenu.Peek());
 			if (text) {
-				text->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+				text->Set_Alpha(on ? 1.0f : 0.33f);
 			}
 		}
 	}
 	if (Unknown_5FADE0()) {
 		AccountButtons[2]->Enable(false);
-		FontSys *text = Unknown_BE67C4->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
+		FontSys *text = TheFontManager->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 }
@@ -864,7 +864,7 @@ void LoginInterface::Unknown_5AE9D0(FlashingGadgetEvent *event, GadgetClass *sen
 
 
 	FAIL_IF(!gadget) return;
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 	}
 }

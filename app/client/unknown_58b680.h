@@ -21,8 +21,8 @@ public:
 	UIMountHullClass(SpaceClientClass *client, const LayerClass &layer, RenderObjClass *model, int kind);	// 0x58B680 (deleting 0x58B7F0; the base gets the layer's camera and 0 last)  // NAME 1 [client, layer, model, kind]: what it does with them
 	virtual ~UIMountHullClass();						// 0x58B9B0
 	virtual void Unknown_54();							// +0x54 0x58B820 (the viewport, then the base's)
-	virtual void Activate();							// +0x58 0x58BB10 (the base's under a sort scope; the ship's model into Proxy)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x58BBB0 (the base's; Proxy out of its scene)
+	virtual void Activate();							// +0x58 0x58BB10 (the base's under a sort scope; the ship's model into Proxy)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x58BBB0 (the base's; Proxy out of its scene)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x58BA70 (Inventory.Hull changed: hidden, cleared, built again; then the base's)
 	virtual void Toggle();								// +0xE0 0x58BBF0 (the base's; shown: the ship rendered onto Model's 'ship')
 	void Unknown_58B850();								// 0x58B850 (the camera's viewport and view plane from Model's 'vp_tl' / 'vp_br')

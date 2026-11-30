@@ -2,7 +2,7 @@
 #include "memconn.h"
 #include "..\packets\pk.h"
 #include "..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 
 MemoryConnectionClass::MemoryConnectionClass() :
 	SendPipe(0), RecvPipe(0)
@@ -12,7 +12,7 @@ MemoryConnectionClass::MemoryConnectionClass() :
 
 MemoryConnectionClass::~MemoryConnectionClass()
 {
-	Release();
+	Release_Pipes();
 }
 
 bool MemoryConnectionClass::Send_Message(PacketClass *packet)
@@ -38,7 +38,7 @@ bool MemoryConnectionClass::Send_Packet(UnknownPacketBaseClass *vp)
 	if (!Is_Connected()) {
 		return(false);
 	}
-	MemoryMessageClass message; message.Packet = vp->Encode(); message.Time = Unknown_Get_Ticks() + SendPipe->Delay;
+	MemoryMessageClass message; message.Packet = vp->Encode(); message.Time = Get_Milliseconds() + SendPipe->Delay;
 	SendPipe->Messages.push_back(message);
 	return(true);
 }
@@ -48,7 +48,7 @@ UnknownPacketBaseClass *MemoryConnectionClass::Receive()
 {
 	if (RecvPipe != 0 && RecvPipe->Messages.size() != 0) {
 		MemoryMessageClass &message = RecvPipe->Messages.front();
-		if (message.Time <= Unknown_Get_Ticks()) {
+		if (message.Time <= Get_Milliseconds()) {
 			message.Packet->Data.Seek(0);
 			UnknownPacketBaseClass *packet = Unknown_869790(message.Packet);
 			packet->Connection = this;
@@ -72,7 +72,7 @@ bool MemoryConnectionClass::Is_Dead()
 
 bool MemoryConnectionClass::Disconnect()
 {
-	Release();
+	Release_Pipes();
 	return(true);
 }
 
@@ -86,7 +86,7 @@ void MemoryConnectionClass::Clear_Pipe(MemoryPipeClass *pipe)
 
 // Each pipe is freed with its last connection
 // (Clear_Pipe's loop takes `++it`: `it++` spends the inline budget, so the two copies here inline less.)
-void MemoryConnectionClass::Release()
+void MemoryConnectionClass::Release_Pipes()
 {
 	if (SendPipe != 0) {
 		SendPipe->RefCount--;
@@ -254,10 +254,10 @@ MemoryListenerClass::~MemoryListenerClass()
 
 void MemoryListenerClass::Clear_Pending()
 {
-	for (std::list<ConnectionClass *>::iterator it = Pending.begin(); it != Pending.end(); ++it) {
+	for (std::list<ConnectionClass *>::iterator it = PendingConnections.begin(); it != PendingConnections.end(); ++it) {
 		delete *it;
 	}
-	Pending.clear();
+	PendingConnections.clear();
 }
 
 // A new pair: the server's end waits for Accept, the client gets the other
@@ -266,17 +266,17 @@ ConnectionClass *MemoryListenerClass::Connect()
 	MemoryConnectionClass *c1 = 0;
 	MemoryConnectionClass *c2 = 0;
 	MemoryConnectionClass::Create_Pair(c1, c2);
-	Pending.push_back(c2);
+	PendingConnections.push_back(c2);
 	return(c1);
 }
 
 ConnectionClass *MemoryListenerClass::Accept()
 {
-	if (Pending.size() == 0) {
+	if (PendingConnections.size() == 0) {
 		return(0);
 	}
-	ConnectionClass *connection = Pending.front();
-	Pending.pop_front();
+	ConnectionClass *connection = PendingConnections.front();
+	PendingConnections.pop_front();
 	return(connection);
 }
 

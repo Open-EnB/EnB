@@ -34,35 +34,35 @@ PxCallback *Unknown_452460(int type, PxObject *object, PxCallbackFunction callba
 class PxWrapper
 {
 public:
-	PxWrapper(DynamicObjectClass *owner);											// 0x4560B0  // NAME 1 [owner]: it stores it at +0x00
-	PxWrapper(DynamicObjectClass *owner, const PxWrapper &src);					// 0x456190 (DynamicObjectClass's copy)  // NAME 1 [owner, src]: as above
+	PxWrapper(DynamicObjectClass *owner);											// 0x4560B0  // NAME 3 agree qwen+sonnet [owner]: it stores it at +0x00
+	PxWrapper(DynamicObjectClass *owner, const PxWrapper &src);					// 0x456190 (DynamicObjectClass's copy)  // NAME 3 agree qwen+sonnet [owner, src 1 neutral]: as above
 	~PxWrapper();														// 0x456500 (FAIL_IF 'List' l.108)
 
 	bool Is_In_List() const { return(List != NULL); }					// dynamic_obj.cpp's FAIL_IF 'ProximityObject->Is_In_List()'
 	void Create_Boxes();												// 0x456350 (both constructors)  // NAME 2: what it does
 	void Add_To_List(PxList *list);										// 0x456660 (FAIL_IFs '!list' l.128, 'List' l.131)  // NAME 2: what it does
 	void Remove();												// 0x456730 (FAIL_IF '!List' l.154: leaves the list)  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_4567D0(bool value);									// 0x4567D0 (sets +0x0E)  // NAME 1 [value]: what it stores
-	void Unknown_456840(bool value);									// 0x456840 (sets +0x0C)  // NAME 1 [value]: what it stores
-	void Unknown_456890(bool value); bool Get_Avoidance() const { return(Unknown0D); }	// 0x456890 (sets +0x0D); Get_Avoidance reads it (the client's name: fp_tt.cpp's G_ASSERT 'proxim.Get_Avoidance()' 0xB705E4)  // NAME 1 [value]: what it stores
+	void Unknown_4567D0(bool value);									// 0x4567D0 (sets +0x0E)  // NAME 3 agree qwen+sonnet [value]: what it stores
+	void Unknown_456840(bool value);									// 0x456840 (sets +0x0C)  // NAME 3 agree qwen+sonnet [value]: what it stores
+	void Set_Avoidance(bool value); bool Get_Avoidance() const { return(Unknown0D); }	// 0x456890 (sets +0x0D); Get_Avoidance reads it (the client's name: fp_tt.cpp's G_ASSERT 'proxim.Get_Avoidance()' 0xB705E4)	// NAME 3 agree qwen+sonnet [value, Set_Avoidance 5 thunk probable]: was Unknown_456890
 	std::vector<DynamicObjectClass *> &Unknown_4568E0();								// 0x4568E0 (the callback box's Owners)
-	void Unknown_456900(const Vector3 &low, const Vector3 &high);		// 0x456900 (FAIL_IF '!low.Is_Valid()' l.247, '!high.Is_Valid()' l.248)
+	void Update_Avoidance(const Vector3 &low, const Vector3 &high);		// 0x456900 (FAIL_IF '!low.Is_Valid()' l.247, '!high.Is_Valid()' l.248)	// NAME 5 thunk probable; was Unknown_456900
 	void Update(const Vector3 &pos, float radius);						// 0x456B60 'PxWrapper::Update' (FAIL_IF '!pos.Is_Valid()' l.272, '!WWMath::Is_Valid_Float(radius)')
 	PxCallback *Unknown_456F60(int type, PxCallbackFunction callback, float radius);			// 0x456F60 (adds 0x452140's callback)  // NAME 1 [type, callback, radius]: the factory's
 	PxCallback *Unknown_457190(int type, PxCallbackFunction callback, const Vector3 &extent);	// 0x457190 (adds 0x452460's callback)  // NAME 1 [type, callback, extent]: the factory's
 	void Add_Callback(PxCallback *callback);							// 0x4573C0  // NAME 2: what it does
 	bool Unknown_4575E0(void *callback);								// 0x4575E0 (removes it from Callbacks)  // NAME 1 [callback]: what it searches for
 
-	DynamicObjectClass *Owner;														// +0x00  // NAME 1: the constructor's argument
-	PxObject *Object;													// +0x04  // NAME 2: the boxes' owner
+	DynamicObjectClass *Owner;														// +0x00  // NAME 3 agree qwen+sonnet: the constructor's argument
+	PxObject *Object;													// +0x04  // NAME 3 agree qwen+sonnet: the boxes' owner
 	PxList *List;														// +0x08 (the client's name, the FAIL_IFs 'List' / '!List')
 	bool Unknown0C;														// +0x0C false (0x456840: bit 8 of the loose box's Self and Mask)
 	bool Unknown0D;														// +0x0D false (0x456890: the callback box is in the list)
 	bool Unknown0E;														// +0x0E (the constructor sets it: bit 0x10 of the loose and tight boxes)
-	PxBox *TightBox;													// +0x10  // NAME 3: 'PxWrapper::Update(TightBox)'
-	PxPollCallback *LooseBox;											// +0x14  // NAME 3: 'PxWrapper::Update(LooseBox)'
-	PxBoxOwnerList *CallbackBox;												// +0x18  // NAME 2: in the list with Unknown0D
-	std::vector<PxCallback *> Callbacks;								// +0x1C  // NAME 3: 'PxWrapper::Update(Callbacks)'
+	PxBox *TightBox;													// +0x10  // NAME 3 agree qwen+sonnet: 'PxWrapper::Update(TightBox)'
+	PxPollCallback *LooseBox;											// +0x14  // NAME 3 agree qwen+sonnet: 'PxWrapper::Update(LooseBox)'
+	PxBoxOwnerList *CallbackBox;												// +0x18  // NAME 3 agree qwen+sonnet: in the list with Unknown0D
+	std::vector<PxCallback *> Callbacks;								// +0x1C  // NAME 3 agree qwen+sonnet: 'PxWrapper::Update(Callbacks)'
 };
 
 #endif

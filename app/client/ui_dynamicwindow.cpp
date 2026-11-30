@@ -17,10 +17,10 @@
 #include <stdarg.h>
 
 // 0x589D30
-UIDynamicWindowClass::UIDynamicWindowClass(LineDisplayClientClass *client, const char *name, int level) :
+DynamicWindowInterfaceClass::DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level) :	// NAME 2 builder: the class's constructor (the header's tag)
 	InterfaceClass(client),
-	Unknown8C(NULL),
-	Unknown90(0x457),
+	MainGadget(NULL),
+	NextGadgetId(0x457),
 	UnknownA4(0),
 	UnknownA8(true),
 	UnknownA9(true)
@@ -30,27 +30,27 @@ UIDynamicWindowClass::UIDynamicWindowClass(LineDisplayClientClass *client, const
 	}
 	MainWindow = Create_Get(new DynamicWindowClass(name, 4));
 	MainWindow->Set_Level(level);
-	Unknown8C = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
-	Unknown8C->Unknown_65FFA0(1000);
-	Unknown8C->Set_Dynamic_Object(MainWindow);
-	Unknown64.Unknown_6870E0(Unknown8C, 0xFFFFFF, View, 1, 1);
+	MainGadget = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
+	MainGadget->Set_Sort_Order(1000);
+	MainGadget->Set_Dynamic_Object(MainWindow);
+	Unknown64.Unknown_6870E0(MainGadget, 0xFFFFFF, View, 1, 1);
 }
 
 // 0x58A0B0
-UIDynamicWindowClass::~UIDynamicWindowClass()
+DynamicWindowInterfaceClass::~DynamicWindowInterfaceClass()
 {
 	Unknown_58ADA0();
 	MainWindow->Remove_All(false);
-	if (Unknown8C) {
-		Unknown64.Unknown_687150(Unknown8C);
-		GadgetClass::Destroy(Unknown8C);
-		Unknown8C = NULL;
+	if (MainGadget) {
+		Unknown64.Remove_Gadget(MainGadget);
+		GadgetClass::Destroy(MainGadget);
+		MainGadget = NULL;
 	}
 	MainWindow = NULL;
 }
 
 // 0x58A2C0
-void UIDynamicWindowClass::Activate()
+void DynamicWindowInterfaceClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
@@ -63,14 +63,14 @@ void UIDynamicWindowClass::Activate()
 }
 
 // 0x58A390
-void UIDynamicWindowClass::Unknown_5C()
+void DynamicWindowInterfaceClass::Deactivate()
 {
 	MainWindow->Remove_From_Scene();
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // 0x58A3C0
-bool UIDynamicWindowClass::Process_Input(int key)
+bool DynamicWindowInterfaceClass::Process_Input(int key)
 {
 	if (key != 0xFFFFFF) {
 		InterfaceSortScopeClass sort(this);
@@ -80,28 +80,28 @@ bool UIDynamicWindowClass::Process_Input(int key)
 		return(false);
 	}
 	if (UnknownA9) {
-		Unknown_5C();
+		Deactivate();
 	}
 	return(true);
 }
 
 // 0x58A4B0
-void UIDynamicWindowClass::Unknown_60()
+void DynamicWindowInterfaceClass::Unknown_60()
 {
 	if (UnknownA8) {
-		if ((bool)Unknown84_04()->Unknown2C_02) {
+		if ((bool)Get_Main_Gadget()->Unknown2C_02) {
 			UnknownA4 = 0;
 			return;
 		}
 		UnknownA4 += WW3D::Get_Frame_Time();
 		if (UnknownA4 > 1000) {
-			Unknown_5C();
+			Deactivate();
 		}
 	}
 }
 
 // 0x58A530
-RefCountPtr<RenderObjClass> UIDynamicWindowClass::Get_Render_Object()
+RefCountPtr<RenderObjClass> DynamicWindowInterfaceClass::Get_Render_Object()
 {
 	if (!MainWindow) {
 		return(NULL);
@@ -110,7 +110,7 @@ RefCountPtr<RenderObjClass> UIDynamicWindowClass::Get_Render_Object()
 }
 
 // 0x58A580
-void UIDynamicWindowClass::Unknown_58A580(Vector2 position)
+void DynamicWindowInterfaceClass::Set_Position(Vector2 position)
 {
 	if (View) {
 		InterfaceSortScopeClass sort(this);
@@ -121,7 +121,7 @@ void UIDynamicWindowClass::Unknown_58A580(Vector2 position)
 }
 
 // 0x58A640
-void UIDynamicWindowClass::Get_Center(Vector2 &center)
+void DynamicWindowInterfaceClass::Get_Center(Vector2 &center)
 {
 	MainWindow->Get_Center(center);
 }
@@ -247,45 +247,45 @@ void UIDynamicWindowClass::Get_Center(Vector2 &center)
 
 
 // 0x58A670
-void UIDynamicWindowClass::Add_Object(DynamicWindowElement *object, int row_index)
+void DynamicWindowInterfaceClass::Add_Object(DynamicWindowElement *object, int row_index)
 {
 	FAIL_IF(!object) return;
 	MainWindow->Add_Object(object, row_index);
 }
 // 0x58A6C0
-void UIDynamicWindowClass::Remove_Object(DynamicWindowElement *object)
+void DynamicWindowInterfaceClass::Remove_Object(DynamicWindowElement *object)
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = RefCountPtr<DynamicWindowElement>(Create_Peek(object));
 	MainWindow->Remove_Child(element);
 }
 // 0x58A7E0
-void UIDynamicWindowClass::Add_Object(DynamicWindowRenderObjectClass *object, int row_index)
+void DynamicWindowInterfaceClass::Add_Object(DynamicWindowRenderObjectClass *object, int row_index)
 {
 	FAIL_IF(!object) return;
 	MainWindow->Add_Object(object, row_index);
 }
 // 0x58A830
-void UIDynamicWindowClass::Remove_Object(DynamicWindowRenderObjectClass *object)
+void DynamicWindowInterfaceClass::Remove_Object(DynamicWindowRenderObjectClass *object)
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = Create_Peek(object);
 	MainWindow->Remove_Child(element);
 }
 // 0x58A950
-void UIDynamicWindowClass::Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index)
+void DynamicWindowInterfaceClass::Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index)
 {
 	FAIL_IF(!MainWindow) return;
 	MainWindow->Add_Element(element, row_index);
 }
 // 0x58A9A0
-void UIDynamicWindowClass::Remove_All(bool recursive)
+void DynamicWindowInterfaceClass::Remove_All(bool recursive)
 {
 	FAIL_IF(!MainWindow) return;
 	MainWindow->Remove_All(recursive);
 }
 // 0x58A9F0
-void UIDynamicWindowClass::Remove_Element(const RefCountPtr<DynamicWindowElement> &element)
+void DynamicWindowInterfaceClass::Remove_Element(const RefCountPtr<DynamicWindowElement> &element)
 {
 	FAIL_IF(!MainWindow) return;
 	MainWindow->Remove_Element(element, -1);
@@ -293,36 +293,36 @@ void UIDynamicWindowClass::Remove_Element(const RefCountPtr<DynamicWindowElement
 
 
 // 0x58AA40
-GadgetClass *UIDynamicWindowClass::Unknown84_04()
+GadgetClass *DynamicWindowInterfaceClass::Get_Main_Gadget()
 {
-	return(Unknown8C);
+	return(MainGadget);
 }
 
 // 0x58AA60
-void UIDynamicWindowClass::Unknown84_08(GadgetClass *gadget, int arg1, int arg2)
+void DynamicWindowInterfaceClass::Add_Gadget(GadgetClass *gadget, int arg1, int arg2)
 {
 	FAIL_IF(Is_Active()) return;
 
 	FAIL_IF(!gadget) return;
-	gadget->Unknown_65FFC0(arg2, Unknown8C);
+	gadget->Unknown_65FFC0(arg2, MainGadget);
 	Unknown64.Unknown_6870E0(gadget, arg1, View, 1, 1);
-	Unknown94.push_back(gadget);
+	Gadgets.push_back(gadget);
 }
 
 // 0x58AD00
-void UIDynamicWindowClass::Unknown84_0C(GadgetClass *gadget)
+void DynamicWindowInterfaceClass::Unknown84_0C(GadgetClass *gadget)
 {
-	std::vector<GadgetClass *>::iterator i = std::find(Unknown94.begin(), Unknown94.end(), gadget);
-	if (i != Unknown94.end()) {
-		Unknown94.erase(i);
+	std::vector<GadgetClass *>::iterator i = std::find(Gadgets.begin(), Gadgets.end(), gadget);
+	if (i != Gadgets.end()) {
+		Gadgets.erase(i);
 	}
-	Unknown64.Unknown_687150(gadget);
+	Unknown64.Remove_Gadget(gadget);
 }
 
 // 0x58AD80
-int UIDynamicWindowClass::Unknown84_10()
+int DynamicWindowInterfaceClass::Get_Next_Gadget_Id()
 {
-	return(Unknown90++);
+	return(NextGadgetId++);
 }
 
 
@@ -334,26 +334,26 @@ int UIDynamicWindowClass::Unknown84_10()
 
 
 // 0x58ADA0
-void UIDynamicWindowClass::Unknown_58ADA0()
+void DynamicWindowInterfaceClass::Unknown_58ADA0()
 {
 	FAIL_IF(Is_Active()) return;
-	for (std::vector<GadgetClass *>::iterator i = Unknown94.begin(); i != Unknown94.end(); ++i) {
-		Unknown64.Unknown_687150(*i);
+	for (std::vector<GadgetClass *>::iterator i = Gadgets.begin(); i != Gadgets.end(); ++i) {
+		Unknown64.Remove_Gadget(*i);
 		GadgetClass::Destroy(*i);
 	}
-	Unknown94.clear();
+	Gadgets.clear();
 }
 
 // 0x58AE70
-void UIDynamicWindowClass::Update_Layout()
+void DynamicWindowInterfaceClass::Update_Layout()
 {
 	MainWindow->Update_Layout();
 }
-static inline const std::string &Unknown_58AE90_Pass(const std::string &text) { return(text); } // NAME 1 [text]: neutral (D10); evaluated right after font_name's temporary to push only its _Eos out of line (0x58AE90)
-void UIDynamicWindowClass::Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...)
+static inline const std::string &Unknown_58AE90_Pass(const std::string &text) { return(text); } // NAME 3 agree qwen+sonnet [text]: neutral (D10); evaluated right after font_name's temporary to push only its _Eos out of line (0x58AE90)
+void DynamicWindowInterfaceClass::Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...)
 {
 	FAIL_IF(!window) return;
-	char text[512];
+	char text[512];	// NAME 3 agree qwen+sonnet
 	text[0] = '\0';
 	if (format) {
 		va_list args;
@@ -368,10 +368,10 @@ void UIDynamicWindowClass::Add_Text(DynamicWindowClass *window, const char *font
 
 // (the dead element.Peek() after the Create spends the inline budget: both strings' _Eos called out of line, as the client's; D272)
 // 0x58B160
-void UIDynamicWindowClass::Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...)
+void DynamicWindowInterfaceClass::Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...)
 {
 	FAIL_IF(!MainWindow) return;
-	char text[512];
+	char text[512];	// NAME 3 agree qwen+sonnet
 	text[0] = '\0';
 	if (format) {
 		va_list args;

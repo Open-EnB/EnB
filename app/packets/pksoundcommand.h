@@ -30,10 +30,10 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A5220
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A5240
 
-	char *SoundName;	// +0x0C (nstrdup / new[] Length bytes)  // NAME 3: the client's Print text 'SoundName='
+	char *SoundName;	// +0x0C (nstrdup / new[] Length bytes)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SoundName='
 	int Length;	// +0x10 (the name's bytes with its 0)  // NAME 2: what it holds
-	int Channel;	// +0x14  // NAME 3: the client's Print text 'Channel='
-	bool Queue;	// +0x18  // NAME 3: the client's Print text 'Queue='
+	int Channel;	// +0x14  // NAME 2 gen: the client's Print text 'Channel='
+	bool Queue;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Queue='
 };
 
 // opcode 107 (0x006B, ?): vtable 0xB0BAD8, constructor 0x8A5320, 0x14 bytes
@@ -47,8 +47,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A5490
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A54B0
 
-	int Command;	// +0x0C  // NAME 3: the client's Print text 'Command='
-	int Channel;	// +0x10  // NAME 3: the client's Print text 'Channel='
+	int Command;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Command='
+	int Channel;	// +0x10  // NAME 2 gen: the client's Print text 'Channel='
 };
 
 #endif

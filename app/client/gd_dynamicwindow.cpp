@@ -5,7 +5,7 @@
 #include "aabox.h"
 #include "..\shared\g_assert.h"
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h
+#include "..\shared\ro_funcs.h"
 
 DynamicWindowGadgetClass::DynamicWindowGadgetClass(const RefCountPtr<DynamicWindowRenderObjectClass> &object, unsigned int mask, unsigned int flags, bool highlight) :
 	ButtonGadgetClass(NULL, mask, flags),

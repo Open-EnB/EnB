@@ -51,50 +51,50 @@ public:
 	RefCountPtr<ChatLineData> Line;  // +0x4E8  // NAME 2: what it holds
 };
 
-class ChatWindowClass : public ChatWindowHistory  // NAME 3: the file's name, the assert 'window->ChatWindow'
+class ChatWindowClass : public ChatWindowHistory  // NAME 3 agree qwen+sonnet: (2 d24) / the file's name, the assert 'window->ChatWindow'
 {
 public:
-	ChatWindowClass(GadgetSlider *owner, int unknown, int index);  // 0x67DC80 (ui_chat_window.cpp's 0x56FD30)  // NAME 1 [owner, unknown, index]: neutral (D10)
+	ChatWindowClass(GadgetSlider *owner, int unknown, int index);  // 0x67DC80 (ui_chat_window.cpp's 0x56FD30)  // NAME 3 agree qwen+sonnet [owner 1 neutral, unknown 1 neutral, index 1 neutral]: neutral (D10)
 	virtual ~ChatWindowClass();  // 0x67DF50 (deleting 0x67DF20)
 
-	virtual bool Unknown_04(unsigned int max_lines, unsigned int width);  // +0x04 0x67E620
-	virtual int Unknown_08(const Vector3 &color, const std::string &text);  // +0x08 0x67E250
+	virtual bool Unknown_04(unsigned int max_lines, unsigned int width);  // +0x04 0x67E620	// NAME 3 agree qwen+sonnet [max_lines]
+	virtual int Add_Text(const Vector3 &color, const std::string &text);  // +0x08 0x67E250	// NAME 5 thunk confirmed; was Unknown_08
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x67E220
-	virtual int Unknown_10(int unknown);  // +0x10 0x67E480  // NAME 1 [unknown]: neutral (D10)
-	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings  // NAME 5: thunk order probable, binary.md 5.11
+	virtual int Scroll(int unknown);  // +0x10 0x67E480	// NAME 5 thunk confirmed [unknown 1]; was Unknown_10
+	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 5 thunk [command 3 agree]: its strings / thunk order probable, binary.md 5.11
 
-	void Unknown_67E670();  // 0x67E670  // NAME 1: neutral (D10)
+	void Init_Font();  // 0x67E670  // NAME 3 agree qwen+sonnet; was Unknown_67E670: neutral (D10)
 	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_67F7F0(unsigned int max_lines);  // 0x67F7F0  // NAME 1 [max_lines]: neutral (D10)
+	bool Resize_Fonts(unsigned int max_lines);  // 0x67F7F0  // NAME 3 agree qwen+sonnet [max_lines 3 agree]; was Unknown_67F7F0: neutral (D10)
 	void Unknown_67FC60();  // 0x67FC60 (FAIL_IF l.413, l.421)  // NAME 1: neutral (D10)
-	void Unknown_67FFD0();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 1: neutral (D10)
-	void Unknown_6804E0(const RectClass &rect);  // 0x6804E0: called with Rect  // NAME 2 [rect]: copied to Rect
-	int Get_Slider_Value() const { return Unknown74->UnknownD8; }  // NAME 2: reads the slider's floor of Value
+	void Update();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 3 agree qwen+sonnet; was Unknown_67FFD0: neutral (D10)
+	void Set_Rect(const RectClass &rect);  // 0x6804E0: called with Rect  // NAME 3 agree qwen+sonnet [rect 2 builder]; was Unknown_6804E0: copied to Rect
+	int Get_Slider_Value() const { return Slider->UnknownD8; }  // NAME 2: reads the slider's floor of Value
 	void Unknown_680670();  // 0x680670  // NAME 1: neutral (D10)
 	void Unknown_6806C0();  // 0x6806C0  // NAME 1: neutral (D10)
 	void Unknown_680700(bool unknown);  // 0x680700 (FAIL_IF l.547)  // NAME 1 [unknown]: neutral (D10)
-	void Unknown_680790();  // 0x680790  // NAME 1: neutral (D10)
+	void Update_Slider();  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatFontSys> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
 	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)
 	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
-	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 2: what it holds
+	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 3 agree qwen+sonnet: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds
-	GadgetSlider *Unknown74;  // +0x74: the constructor's owner  // NAME 1: neutral (D10)
-	float LineHeight;  // +0x78: Font->Get_Char_Height(480)  // NAME 2: what it holds
-	std::vector< RefCountPtr<ChatFontSys> > Fonts;  // +0x7C  // NAME 3: the asserts' font_ptr
+	GadgetSlider *Slider;  // +0x74: the constructor's owner  // NAME 3 agree qwen+sonnet; was Unknown74: neutral (D10)
+	float LineHeight;  // +0x78: Font->Get_Char_Height(480)  // NAME 3 agree qwen+sonnet: what it holds
+	std::vector< RefCountPtr<ChatFontSys> > Fonts;  // +0x7C  // NAME 2 builder: the asserts' font_ptr
 	RefCountPtr<Font32Bit> Font;  // +0x8C  // NAME 2: its class
 	unsigned int Unknown90;  // +0x90  // NAME 1: neutral (D10)
 	int Unknown94;  // +0x94  // NAME 1: neutral (D10)
 	int Unknown98;  // +0x98  // NAME 1: neutral (D10)
-	bool Unknown9C;  // +0x9C  // NAME 1: neutral (D10)
+	bool NeedsUpdate;  // +0x9C  // NAME 3 agree qwen+sonnet; was Unknown9C: neutral (D10)
 	bool Unknown9D;  // +0x9D  // NAME 1: neutral (D10)
-	bool Unknown9E;  // +0x9E  // NAME 1: neutral (D10)
-	int UnknownA0;  // +0xA0  // NAME 1: neutral (D10)
-	int UnknownA4;  // +0xA4  // NAME 1: neutral (D10)
+	bool Hidden;  // +0x9E  // NAME 3 agree qwen+sonnet; was Unknown9E: neutral (D10)
+	int RenderLimit;  // +0xA0  // NAME 3 agree qwen+sonnet; was UnknownA0: neutral (D10)
+	int ExtraLines;  // +0xA4  // NAME 3 agree qwen+sonnet; was UnknownA4: neutral (D10)
 	int UnknownA8;  // +0xA8  // NAME 1: neutral (D10)
 	std::string Name;  // +0xAC: 'Chat_Line_NN'  // NAME 2: what it holds
-	char UnknownBC[4];  // +0xBC: 0x67E670 fills it with spaces (size unknown)  // NAME 1: neutral (D10)
+	char Indent[4];  // +0xBC: 0x67E670 fills it with spaces (size unknown)  // NAME 3 agree qwen+sonnet; was UnknownBC: neutral (D10)
 };
 
 #endif

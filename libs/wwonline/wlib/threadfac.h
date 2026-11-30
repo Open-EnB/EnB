@@ -97,7 +97,7 @@ class Runnable
 
    // So do the threadClassLaunchers
    #ifdef _WIN32
-      friend static unsigned __stdcall threadClassLauncher(void *temp);
+      friend void __cdecl threadClassLauncher(void *temp);
    #else  // UNIX
      friend void *threadClassLauncher(void *temp);
    #endif
@@ -110,15 +110,22 @@ class Runnable
            };
 
            // Is there a thread running in this class?
-           static bit8 isRunning(void);
+           bit8 isRunning(void);
 
            // Get the count of threads running inside this class
-           static int    getThreadCount();
+           int    getThreadCount();
 
 
   private:
-   static int       ThreadCount_;
-   static CritSec   CritSec_;           // to protect ThreadCount_
+   int       ThreadCount_;
+   CritSec   CritSec_;           // to protect ThreadCount_
 };
 
 #endif
+
+// EnB: Lines 100-121 at the freeze (class Runnable): E&B's revision of Runnable (the client's threadfac.cpp object 0x8B52D0-0x8B5500, in
+//       app\client\unknown_8b5450.cpp): ThreadCount_ and CritSec_ are per-instance members at +0x04 / +0x08
+//       (ThreadFactory::startThread 0x8B52D0 locks the Runnable's own +0x08 and counts at +0x04; the constructor
+//       0x8B5450 builds the CritSec in the object), so isRunning and getThreadCount are plain members; the class
+//       launcher a thread runs is _beginthread's void __cdecl entry (0x8B53D0), not _beginthreadex's
+//       unsigned __stdcall. One definition of the classes (audit 2026-11-29, item #2): unknown_8b5450.h includes this.

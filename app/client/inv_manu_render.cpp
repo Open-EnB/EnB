@@ -9,13 +9,13 @@
 #include "fontmanager.h"
 #include "aux_shipinv.h"	// the ship inventory's and item constructors (0x68BE10 / 0x68BE50 number them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830)
-class Unknown831340Class { public: class TextureClass *Unknown_831840(); char Unknown00[0x14]; std::string Name; char Unknown24[0x48 - 0x24]; int TechLevel; };	// client.h's item template (item_template.cpp), as far as this file reads it
-typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
-class InvDataClass { public: Unknown688830Class *Unknown_688830(); Unknown688830Class *Unknown_688850(); };	// NAME 3: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
-class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual InvDataClass *Unknown_10(); };	// NAME 3: slot_data_render.h's
-// ro_funcs.cpp's
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	void Unknown_496AE0(RenderObjClass *robj, bool a);	bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// NAME 1: neutral (D10); NAME 1 [robj, a, b, c]: neutral
-const char *Get_Roman_Numeral(int value);	// inv_render.cpp's
+#include "client.h"	// ItemTemplateClass (Get_Icon_Texture 0x831840, Name, TechLevel)
+
+#include "inv_data.h"	// InvDataClass (Unknown_688830 / 688850) and slot_data.h's SlotDataClass (Unknown_10)
+
+#include "..\shared\ro_funcs.h"	// Unknown_496730, Unknown_496AE0, Unknown_496110
+
+#include "inv_render.h"	// Get_Roman_Numeral (0x68FA30)
 #include "..\shared\auth_product.h"
 // 0x68B370
 InventoryManuRenderClass::InventoryManuRenderClass() :
@@ -38,8 +38,8 @@ void InventoryManuRenderClass::Update_Render(bool force)
 {
 	int slot = Unknown20;	// NAME 1 [slot, data, item, count]: neutral
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
-		Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 		if (!data->Status) {
 			force = true;
 		}
@@ -49,7 +49,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			Unknown831340Class *other = (Unknown831340Class *)data->Get_Item(slot, false);	// NAME 1 [other]: neutral
+			ItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
 			if (!data->Status) {
 				force = true;
 			}
@@ -69,10 +69,10 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				Unknown_496110(Mesh, 0.5f, 0.5f, 0.5f);
 			}
 		} else if (force) {
-			Unknown_6A8FE0(LevelText);
+			Remove_Sub_Object(LevelText);
 		}
 	} else if (force) {
-		Unknown_6A8FE0(LevelText);
+		Remove_Sub_Object(LevelText);
 	}
 	SlotDataRenderClass::Update_Render(force);
 }
@@ -82,15 +82,15 @@ TextureClass *InventoryManuRenderClass::Unknown_34()
 {
 	int slot = Unknown20;
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688850();
-		Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();	// NAME 2 builder
+		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 		if (item) {
-			return(item->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 		data = Peek_Inv_Data()->Unknown_688830();
-		item = (Unknown831340Class *)data->Get_Item(slot, false);
+		item = data->Get_Item(slot, false);
 		if (item) {
-			return(item->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 	}
 	return(0);
@@ -120,13 +120,13 @@ const char *InventoryManuRenderClass::Unknown_28(std::string *string)
 	char buffer[32];	// NAME 1 [buffer, data, item, quality]: neutral
 	FAIL_IF(!string) return(0);
 	SlotDataRenderClass::Unknown_28(string);
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();	// NAME 2 builder
 	int slot = Unknown20;
-	Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 	if (item) {
 		*string += item->Name;
 		*string += "\n";
-		float structure = data->Get_Structure(slot);	// NAME 1 [structure]: neutral
+		float structure = data->Get_Structure(slot);	// NAME 3 agree qwen+sonnet: neutral
 		float quality = data->Get_Quality(slot);
 		if (structure != -1.0f) {
 			sprintf(buffer, "Quality %0.0f%%\n", quality * 100.0f);
@@ -162,9 +162,9 @@ InvDataClass *InventoryManuRenderClass::Peek_Inv_Data()
 }
 
 // 0x68BD60
-int InventoryManuRenderClass::Unknown_30(int level)
+int InventoryManuRenderClass::Set_Sort_Level(int level)
 {
-	int result = SlotDataRenderClass::Unknown_30(level);
+	int result = SlotDataRenderClass::Set_Sort_Level(level);
 	if (result) {
 		result--;
 	}
@@ -176,10 +176,10 @@ int InventoryManuRenderClass::Unknown_30(int level)
 void InventoryManuRenderClass::Unknown_68BDA0(int value)
 {
 	if (value > 0) {
-		LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
-		Unknown_6A8F00(LevelText);
+		LevelText->Set_Text(0, "%s", Get_Roman_Numeral(value));
+		Add_Sub_Object(LevelText);
 	} else {
-		Unknown_6A8FE0(LevelText);
+		Remove_Sub_Object(LevelText);
 	}
 }
 

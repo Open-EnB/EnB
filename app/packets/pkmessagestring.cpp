@@ -65,7 +65,7 @@ int MessageStringPacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkmessagestring.cpp)
 **
 **	* Client 0x89E110-0x89E5B0 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand (builder P3, 2026-10-26), 7 of 7 exact in appfile.py
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand (builder P3, 2026-10-26), 7 of 7 exact in appfile.py
 **	  match: a length-counted string (Size counts its 0) the packet owns unless the char * constructor
 **	  made it; the same shape as opcode 30's.
 **	* The file name is provisional (no assert names it).

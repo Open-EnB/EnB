@@ -80,6 +80,7 @@ static s32 __stdcall Dyn_BinkSetSoundSystem(BINKSNDSYSOPEN, u32) { return 0; }
 
 // ------------------------------------------------------------------ E&B's interface (tsk_movie.cpp)
 
+// Stays a copy of binkmovie/BINKMovie.h's: the Renegade source above already took that header (as RenegadeBINKMovie), its guard blocks a second include.
 class BINKMovie
 {
 public:

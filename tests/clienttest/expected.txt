@@ -126,7 +126,7 @@ mainview 64's +0x24 0
 mainview 7C
 mainview 64
 stub RadarSystemClass::Unknown_7BCA70 NULL, scene set
-check Do_Frame returns 0 and sets the clock from Unknown_Get_Ticks: ok
+check Do_Frame returns 0 and sets the clock from Get_Milliseconds: ok
 check SIMPLE_POSITIONAL_UPDATE 8 (time 1000) replaced it with the simple state (type 3): ok
   model row 0: 0.0000 -1.0000 0.0000 105.0000
   model row 1: 1.0000 0.0000 0.0000 210.0000

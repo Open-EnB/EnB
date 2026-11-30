@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKFINDMEMBER_H  // NAME 3 [pkfindmember.h]: the header of the client's pkfindmember.cpp
+#ifndef PKFINDMEMBER_H  // NAME 2 d24 [pkfindmember.h]: the header of the client's pkfindmember.cpp
 #define PKFINDMEMBER_H
 
 #include "pk.h"
@@ -21,17 +21,17 @@
 // One player of FIND_MEMBER 83: 0x10 bytes, four ints sent in order (Add_Player takes the last two as chars)
 struct FindMemberStruct  // NAME 1: neutral (D10): what it holds
 {
-	int Unknown00;	// +0x00  // NAME 1: neutral (D10)
+	int ObjectID;	// +0x00  // NAME 3 agree qwen+sonnet; was Unknown00: neutral (D10)
 	int Unknown04;	// +0x04  // NAME 1: neutral (D10)
 	int Unknown08;	// +0x08 (a char widened)  // NAME 1: neutral (D10)
 	int Unknown0C;	// +0x0C (a char widened)  // NAME 1: neutral (D10)
 };
 
 // opcode 83 (0x0053, FIND_MEMBER): vtable 0xB0A58C, constructor 0x886710, 0x1C bytes
-class FindMemberPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
+class FindMemberPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 net7) / the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
 {
 public:
-	FindMemberPacketClass();	// 0x886580
+	FindMemberPacketClass();	// 0x886580	// NAME 3 agree qwen+sonnet
 	FindMemberPacketClass(PacketClass *raw);	// 0x886710
 	virtual ~FindMemberPacketClass();	// +0x00 0x886890 / 0x886640
 	virtual PacketClass *Encode();	// +0x04 0x8869F0  // NAME 5: thunk order confirmed, binary.md 5.11

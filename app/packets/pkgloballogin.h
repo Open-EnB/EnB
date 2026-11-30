@@ -34,14 +34,14 @@ struct LoginTicketInfoClass	// NAME 1: what it holds
 	std::string Entitlement_Expiry;						// +0x68 NAME 3: the client's Print text 'EntitlementExpiry='
 	std::string Approval_Code;							// +0x78 NAME 3: the client's Print text 'ApprovalCode='
 	std::string Approval_Message;						// +0x88 NAME 3: the client's Print text 'ApprovalMessage='
-	int Create_Time;									// +0x98: handed to 0x8190D0 (step 16)  // NAME 3: the client's Print text 'CreateTime='
+	int Create_Time;									// +0x98: handed to 0x8190D0 (step 16)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'CreateTime='
 };
 
 // opcode 118 (0x0076, ?): vtable 0xB095C4, constructor 0x866050, 0xC0 bytes
-class GlobalLoginPacketClass : public UnknownPacketBaseClass  // NAME 2: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
+class GlobalLoginPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
 {
 public:
-	GlobalLoginPacketClass(const LoginTicketInfoClass &info, bool referral_available, int total_referral_points, int spent_referral_points);	// 0x865D60
+	GlobalLoginPacketClass(const LoginTicketInfoClass &info, bool referral_available, int total_referral_points, int spent_referral_points);	// 0x865D60	// NAME 3 agree qwen+sonnet
 	GlobalLoginPacketClass(PacketClass *raw);	// 0x866050
 	virtual ~GlobalLoginPacketClass();	// +0x00 0x8662B0 / 0x866020
 	virtual PacketClass *Encode();	// +0x04 0x866420  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -49,15 +49,15 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8665A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x866640
 
-	bool Is_Referral_Available() const { return Referral_Available != 0; }	// (inline in Handle_Global_Login)  // NAME 2: what it returns
+	bool Is_Referral_Available() const { return Referral_Available != 0; }	// (inline in Handle_Global_Login)  // NAME 3 agree qwen+sonnet: what it returns
 	int Get_Referral_Points() const { return Total_Referral_Points - Spent_Referral_Points; }	// (inline in Handle_Global_Login)  // NAME 2: what it returns
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
-	LoginTicketInfoClass Ticket_Info;	// +0x10  // NAME 1: copied to the login task's
+	LoginTicketInfoClass Ticket_Info;	// +0x10  // NAME 3 agree qwen+sonnet: copied to the login task's
 	// +0xAC: Ticket_Info's tail padding (never set; Ticket_Info is 0xA0 bytes)
-	short Referral_Available;	// +0xB0  // NAME 3: the client's Print text 'ReferralAvailable=' (YES / NO)
-	int Total_Referral_Points;	// +0xB4  // NAME 3: the client's Print text 'TotalReferralPoints='
-	int Spent_Referral_Points;	// +0xB8  // NAME 3: the client's Print text 'SpentReferralPoints='
+	short Referral_Available;	// +0xB0  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ReferralAvailable=' (YES / NO)
+	int Total_Referral_Points;	// +0xB4  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TotalReferralPoints='
+	int Spent_Referral_Points;	// +0xB8  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SpentReferralPoints='
 	int Unknown0BC;	// +0xBC (never set: the class is 0xC0 bytes)  // NAME 1: neutral (D10)
 };
 

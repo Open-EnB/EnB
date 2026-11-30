@@ -42,8 +42,8 @@ PacketClass *RecustomizeShipStartPacketClass::Encode()
 int RecustomizeShipStartPacketClass::Get_Data_Size()
 {
 	int size = 0x14;
-	size += ((Unknown_PacketDataClass &)Desc).Get_Size();
-	size += ((Unknown_PacketDataClass &)Cost).Get_Size();
+	size += ((Unknown_PacketDataClass &)Desc).Get_Encoded_Size();
+	size += ((Unknown_PacketDataClass &)Cost).Get_Encoded_Size();
 	return(size);
 }
 
@@ -77,7 +77,7 @@ PacketClass *RecustomizeShipDonePacketClass::Encode()
 
 int RecustomizeShipDonePacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Desc).Get_Size() + 4);
+	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
 int RecustomizeShipDonePacketClass::Print(char *buffer, int)
@@ -112,7 +112,7 @@ PacketClass *RecustomizeAvatarStartPacketClass::Encode()
 
 int RecustomizeAvatarStartPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Cost).Get_Size() + 4);
+	return(((Unknown_PacketDataClass &)Cost).Get_Encoded_Size() + 4);
 }
 
 int RecustomizeAvatarStartPacketClass::Print(char *buffer, int)
@@ -143,7 +143,7 @@ PacketClass *RecustomizeAvatarDonePacketClass::Encode()
 
 int RecustomizeAvatarDonePacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Desc).Get_Size() + 4);
+	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
 int RecustomizeAvatarDonePacketClass::Print(char *buffer, int)
@@ -174,7 +174,7 @@ PacketClass *RecustomizeAvatarUpdatePacketClass::Encode()
 
 int RecustomizeAvatarUpdatePacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Desc).Get_Size() + 4);
+	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
 int RecustomizeAvatarUpdatePacketClass::Print(char *buffer, int)

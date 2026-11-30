@@ -3,8 +3,8 @@
 #include <string.h>
 #include <vector>
 #include "..\shared\auth_product.h"
-// aux_roots.h's, for these three (that header is the generated roots', far too much for this object)
-enum GameActionValidityBitFlag { UNKNOWN_B018F4_0 };	// NAME 5: the client's Get_Type_Name string 'GameActionValidityBitFlag'
+// The flags type and its converters: one declaration, in this file's header (aux_roots_types.h held a copy)
+
 
 #include "..\shared\unknown_4fac20.h"
 #include "..\shared\unknown_4a1590.h"
@@ -98,7 +98,7 @@ bool String_To_Value(const char *text, GameActionValidityBitFlag *value)
 {
 	*value = (GameActionValidityBitFlag)0;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
-	String_Split(list, std::string(text), GameActionValiditySeparator);
+	Split_String(list, std::string(text), GameActionValiditySeparator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (int i = 0; i < sizeof(GameActionValidityNames) / sizeof(GameActionValidityNames[0]); i++) {
@@ -125,7 +125,7 @@ char *Value_To_String(char *buf, int size, GameActionValidityBitFlag value)
 	if (text.size() == 0) {
 		return(NULL);
 	}
-	return(Bounded_Strcpy(buf, size, text.c_str()));
+	return(Safe_Strncpy(buf, size, text.c_str()));
 }
 
 /*

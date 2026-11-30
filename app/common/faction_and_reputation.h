@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef FACTION_AND_REPUTATION_H  // NAME 3 [faction_and_reputation.h]: header name assumed from the client's faction_and_reputation.cpp (D57)
+#ifndef FACTION_AND_REPUTATION_H  // NAME 2 d24 [faction_and_reputation.h]: header name assumed from the client's faction_and_reputation.cpp (D57)
 #define FACTION_AND_REPUTATION_H
 
 // MobReactionType and its Value_To_String: relationship.h (interim; pk_player_object_relationship.h includes it
@@ -23,7 +23,7 @@
 #include "..\packets\relationship.h"
 
 // An NPC's reaction to the player (the FAIL_IF 'reaction >= NPC_REACTION_COUNT'; the names are the table's, 0xBA9624)
-enum NPCReactionType  // NAME 2: after the client's NPC_REACTION_COUNT, as MobReactionType
+enum NPCReactionType  // NAME 3 agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType
 {
 	NPC_REACTION_RUDE,			// 'Rude'  // NAME 2: the client's text
 	NPC_REACTION_SHUN,			// 'Shun'  // NAME 2: the client's text

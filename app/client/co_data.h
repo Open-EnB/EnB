@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __CO_DATA_H  // NAME 3 [co_data.h]: header name assumed from the client's co_data.cpp
+#ifndef __CO_DATA_H  // NAME 2 d24 [co_data.h]: header name assumed from the client's co_data.cpp
 #define __CO_DATA_H
 
 #include "..\shared/data_binder.h"
@@ -31,14 +31,14 @@ __STL_TEMPLATE_NULL struct hash<ClientObjectClass *> {
 };
 __STL_END_NAMESPACE
 
-class ClientObjectDataClass  // NAME 3: by convention (D24) from the client's co_data.cpp
+class ClientObjectDataClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's co_data.cpp
 {
 public:
-	ClientObjectDataClass(ClientObjectClass *co);			// 0x79D0F0 (the assert names 'co')
+	ClientObjectDataClass(ClientObjectClass *co);			// 0x79D0F0 (the assert names 'co')	// NAME 3 agree qwen+sonnet
 	virtual ClientObjectClass *Peek_Client_Object() const { return(ClientObject); }	// +0x00 0x79D130 (the client's FAIL_IF 'object != Peek_Client_Object()', radar_data.cpp)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~ClientObjectDataClass();						// +0x04 0x79D150 (0x79D180): called, not inlined, by radar_icon_data.cpp's 0x7BC100
 
-	ClientClass *Get_Client();								// 0x79D1A0: the object's client (+0x7C)  // NAME 2: what it does
+	ClientClass *Peek_Client();								// 0x79D1A0: the object's client (+0x7C)	// NAME 5 thunk probable; was Get_Client
 	int Unknown_18();										// 0x79D1E0: the client's slot +0x18, else 0  // NAME 1: the client's slot
 
 	static void Remove_All(ClientObjectClass *co);			// 0x79D390: deletes the five types' data of co  // NAME 2: what it does
@@ -49,7 +49,7 @@ protected:
 
 // The data of type T bound to a client object, made on request (T's constructor takes the object)
 template<class T>
-class ClientObjectDataAccessClass  // NAME 1: neutral (D10), the per-type access
+class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), the per-type access
 {
 public:
 	// NOT EXACT: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and
@@ -73,7 +73,7 @@ public:
 
 	// Unbinds and deletes co's data; false when there's none. Inline in 0x79D700 (radar) ...; the binder's Has, Get
 	// and Remove get fresh type objects (the client's one-byte temporaries, Has's in the dead argument's slot)
-	static bool Remove(ClientObjectClass *co)  // NAME 2: what it does
+	static bool Remove(ClientObjectClass *co)  // NAME 3 agree qwen+sonnet: what it does
 	{
 		DataBinderClass<ClientObjectClass *> &binder = DataBinderClass<ClientObjectClass *>::Instance();
 		if (binder.Has(co, DataBinderType<T>())) {
@@ -92,15 +92,15 @@ class StarmapDataClass;
 class NavigationDataClass;
 class EmoteDataClass;
 
-RadarDataClass *Get_Radar_Data(ClientObjectClass *co, bool create);				// 0x79D6D0  // NAME 2: what it does
+RadarDataClass *Get_Radar_Data(ClientObjectClass *co, bool create);				// 0x79D6D0  // NAME 3 agree qwen+sonnet: what it does
 bool Remove_Radar_Data(ClientObjectClass *co);										// 0x79D700  // NAME 2: what it does
-GutterDataClass *Get_Gutter_Data(ClientObjectClass *co, bool create);				// 0x79D840  // NAME 2: what it does
+GutterDataClass *Get_Gutter_Data(ClientObjectClass *co, bool create);				// 0x79D840  // NAME 3 agree qwen+sonnet: what it does
 bool Remove_Gutter_Data(ClientObjectClass *co);									// 0x79D870  // NAME 2: what it does
-StarmapDataClass *Get_Starmap_Data(ClientObjectClass *co, bool create);			// 0x79D9B0  // NAME 2: what it does
+StarmapDataClass *Get_Starmap_Data(ClientObjectClass *co, bool create);			// 0x79D9B0  // NAME 3 agree qwen+sonnet: what it does
 bool Remove_Starmap_Data(ClientObjectClass *co);									// 0x79D9E0  // NAME 2: what it does
-NavigationDataClass *Get_Navigation_Data(ClientObjectClass *co, bool create);		// 0x79DB20  // NAME 2: what it does
+NavigationDataClass *Get_Navigation_Data(ClientObjectClass *co, bool create);		// 0x79DB20  // NAME 3 agree qwen+sonnet: what it does
 bool Remove_Navigation_Data(ClientObjectClass *co);								// 0x79DB50  // NAME 2: what it does
-EmoteDataClass *Get_Emote_Data(ClientObjectClass *co, bool create);				// 0x79DC90  // NAME 2: what it does
+EmoteDataClass *Get_Emote_Data(ClientObjectClass *co, bool create);				// 0x79DC90  // NAME 3 agree qwen+sonnet: what it does
 bool Remove_Emote_Data(ClientObjectClass *co);										// 0x79DCC0  // NAME 2: what it does
 
 #endif //__CO_DATA_H

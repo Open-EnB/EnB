@@ -9,9 +9,9 @@
 #include "ui_slot_scut.h"
 
 // @0x630490
-SlotDataShortcutInterface::SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient) :
+SlotDataShortcutInterface::SlotDataShortcutInterface(SlotDataInterface *slot_interface, const std::string &name, SpaceClientClass *sclient) :
 	ShortcutGadgetsInterface(name, sclient),
-	SlotIFace(slot_iface),
+	SlotIFace(slot_interface),
 	Updated(false)
 {
 
@@ -70,7 +70,7 @@ SlotDataShortcutInterface::~SlotDataShortcutInterface()
 {
 	SlotDataClass *slotdata = SlotIFace->Get_Slot_Data();
 	FAIL_IF(!slotdata) return;
-	SlotDataClass::Signal().disconnect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange());
+	SlotDataClass::Signal().disconnect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
 }
 
 // @0x630980
@@ -95,7 +95,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 	FAIL_IF(!SlotIFace) return;
 	FAIL_IF(!slotdata) return;
 	int state = Get_State();
-	if (state == STATE_NO_UI || !slotdata->Unknown24) return;
+	if (state == STATE_NO_UI || !slotdata->AuxData) return;
 	int num = slotdata->Unknown_6A7990();
 	if (!num) return;
 	bool add = Updated || !ShortcutBeenCreated;
@@ -177,11 +177,11 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 
 				FAIL_IF(!sdata_gadg) continue;
-				SlotDataGadget *scut_gadg = sdata_gadg->Unknown_A4();
+				SlotDataGadget *scut_gadg = sdata_gadg->As_SlotDataShortcutGadget();
 
 				FAIL_IF(!scut_gadg) continue;
-				if (scut_gadg->Unknown_88()) {
-					std::set<int>::iterator found = added.find(scut_gadg->Unknown_670910());
+				if (scut_gadg->Is_On_Shortcut_Bar()) {
+					std::set<int>::iterator found = added.find(scut_gadg->Get_Slot());
 					if (found != added.end()) {
 						added.erase(found);
 						if (!added.size()) break;
@@ -229,7 +229,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 }
 
 // @0x631000
-RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_0C(int slot)
+RenderObjGadgetClass *SlotDataShortcutInterface::Create_Shortcut_Gadget(int slot)
 {
 
 
@@ -250,7 +250,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_0C(int slot)
 
 
 	FAIL_IF(!view) return(NULL);
-	RefCountPtr<SlotDataRenderClass> slot_render = Create_NEW(Unknown_6A90A0(1, (Unknown6A90A0Interface *)SlotIFace, NULL));
+	RefCountPtr<SlotDataRenderClass> slot_render = Create_NEW(Unknown_6A90A0(1, SlotIFace, NULL));	// NAME 2 builder
 
 
 	FAIL_IF(!slot_render) return(NULL);
@@ -271,7 +271,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_14(const char *key)
 	UIViewClass *view = SlotIFace->Get_View();
 
 	FAIL_IF(!view) return(NULL);
-	RefCountPtr<SlotDataRenderClass> slot_render = Create_NEW(Unknown_6A90A0(1, (Unknown6A90A0Interface *)SlotIFace, NULL));
+	RefCountPtr<SlotDataRenderClass> slot_render = Create_NEW(Unknown_6A90A0(1, SlotIFace, NULL));	// NAME 2 builder
 
 	FAIL_IF(!slot_render) return(NULL);
 	if (!slot_render->Unknown_10(key)) return(NULL);

@@ -42,7 +42,7 @@ namespace kcom	// NAME 5: the client's assert 'iauth && kcom::ResultSucceeded(kr
 		virtual void Unknown_10();
 		virtual void Unknown_14();
 		virtual void Unknown_18();
-		virtual IUnknownClass *Create(int id, Result *result);	// +0x1C (id 0x67: the auth interface)  // NAME 1: what it does
+		virtual IUnknownClass *Create(int id, Result *result);	// +0x1C (id 0x67: the auth interface)  // NAME 3 agree qwen+sonnet: what it does
 	};
 }
 
@@ -61,7 +61,7 @@ public:
 	virtual const char *Get_Ticket();					// +0x2C NAME 1: the response's Ticket
 };
 
-class IAuthLoginClass : public kcom::IUnknownClass	// NAME 1: iauth (the assert)
+class IAuthLoginClass : public kcom::IUnknownClass	// NAME 3 agree qwen+sonnet: iauth (the assert)
 {
 public:
 	virtual void Unknown_0C();
@@ -71,17 +71,17 @@ public:
 	virtual void Unknown_1C();
 	virtual void Unknown_20();
 	virtual void Unknown_24();
-	virtual IAuthLoginResultClass *Login(const char *name, const char *password, const char *product, const char *base, const char *url, int unknown);	// +0x28  // NAME 1: what it does
+	virtual IAuthLoginResultClass *Login(const char *name, const char *password, const char *product, const char *base, const char *url, int unknown);	// +0x28  // NAME 3 agree qwen+sonnet: what it does
 };
 
 extern "C" __declspec(dllimport) kcom::IComponentFactoryClass *AuthLoginLib_GetComponentFactory();	// authlogin.dll (docs/binary.md)
 
 // The login's answer (0x38 bytes; constructor 0x792040 from Login's result, destructor implicit: 0x76AC60)
-class AuthLoginResponseClass	// NAME 1: the assert's 'response'
+class AuthLoginResponseClass	// NAME 3 agree qwen+sonnet: the assert's 'response'
 {
 public:
-	AuthLoginResponseClass(IAuthLoginResultClass *result);	// 0x792040
-	const char *Get_Error_Text();						// 0x7922B0: the code as text  // NAME 1: what it does
+	AuthLoginResponseClass(IAuthLoginResultClass *result);	// 0x792040	// NAME 3 agree qwen+sonnet
+	const char *Get_Error_Text();						// 0x7922B0: the code as text  // NAME 3 agree qwen+sonnet: what it does
 	const char *Get_Ticket() { return Ticket.c_str(); }	// NAME 5: the assert 'strlen(response.Get_Ticket())'
 	const char *Get_Message() { return Message.c_str(); }	// NAME 1: what it returns
 

@@ -21,16 +21,16 @@ class UIGroupMemberClass	// NAME 2: what GroupInterface's Members holds
 public:
 	UIGroupMemberClass(GroupInterface *owner);			// 0x593200 (Add_Member 0x596130)  // NAME 1 [owner]: what it holds
 	~UIGroupMemberClass();								// 0x5932E0
-	GroupInterface *Get_Interface() { return(Owner); }	// (the asserts' 'Get_Interface()')  // NAME 3: the asserts'
+	GroupInterface *Get_Interface() { return(Owner); }	// (the asserts' 'Get_Interface()')  // NAME 2 builder: the asserts'
 	void Unknown_5934A0();								// 0x5934A0: the four buttons and +0x34 released (G_ASSERT line 403)
 	void Unknown_5935C0();								// 0x5935C0: the timers +0x24 / +0x20 run down (G_ASSERT line 456)
 	bool Unknown_593750();								// 0x593750: the object's presence differs from +0x1C
 	void Unknown_593790();								// 0x593790: +0x3C, +0x38, +0x2C and +0x30 released
-	void Unknown_5938A0(const char *text, float time, int index);	// 0x5938A0 (G_ASSERT line 563; 0x597080 passes the symbol text, 5.0f and the member's index)  // NAME 1 [text, time, index]: what 0x597080 passes
-	void Unknown_593830(const RefCountPtr<RenderObjClass> &object);	// 0x593830: +0x30 set  // NAME 1 [object]: neutral
-	void Unknown_593B50();								// 0x593B50: +0x3C and +0x38 released
+	void Show_Symbol(const char *text, float time, int index);	// 0x5938A0 (G_ASSERT line 563; 0x597080 passes the symbol text, 5.0f and the member's index)  // NAME 3 agree qwen+sonnet [text 1 neutral, time 1 neutral, index 1 neutral]; was Unknown_5938A0: what 0x597080 passes
+	void Unknown_593830(const RefCountPtr<RenderObjClass> &object);	// 0x593830: +0x30 set  // NAME 3 agree qwen+sonnet [object]: neutral
+	void Clear_Symbol();								// 0x593B50: +0x3C and +0x38 released	// NAME 3 agree qwen+sonnet; was Unknown_593B50
 
-	GroupInterface *Owner;								// +0x00 (the asserts' 'Get_Interface()->Is_Active()': the group window's +0x7C)  // NAME 2: what it holds
+	GroupInterface *Owner;								// +0x00 (the asserts' 'Get_Interface()->Is_Active()': the group window's +0x7C)  // NAME 3 agree qwen+sonnet: what it holds
 	std::string Name;									// +0x04 (0x596090 compares it; the assert's 'Get_Member(name)')  // NAME 2 [Name]: the assert's name
 	int ID;												// +0x14 (0x596040 / 0x5982A0 look members up by it; ClientClass::Find_Object)  // NAME 2: what it holds
 	int Unknown18;										// +0x18 (the constructor's -1; Add_Member's third argument)
@@ -42,33 +42,33 @@ public:
 	UIPowerClass *Unknown2C;					// +0x2C (0x595530 news one, 0x5935C0 calls its slot +0x10 every frame)
 	RefCountPtr<RenderObjClass> Unknown30;				// +0x30 (0x593830 sets it)
 	RefCountPtr<RenderObjClass> Unknown34;				// +0x34 (0x5934A0: slot +0x38, released)
-	RefCountPtr<RenderObjClass> Unknown38;				// +0x38 (slot +0x38, released)
-	ButtonGadgetClass *Unknown3C;								// +0x3C
-	ButtonGadgetClass *Unknown40;								// +0x40 (0x597000: the four buttons' slot +0x40)
-	ButtonGadgetClass *Unknown44;								// +0x44
+	RefCountPtr<RenderObjClass> SymbolModel;				// +0x38 (slot +0x38, released)	// NAME 3 agree qwen+sonnet; was Unknown38
+	ButtonGadgetClass *SymbolButton;								// +0x3C	// NAME 3 agree qwen+sonnet; was Unknown3C
+	ButtonGadgetClass *InfoButton;								// +0x40 (0x597000: the four buttons' slot +0x40)	// NAME 3 agree qwen+sonnet; was Unknown40
+	ButtonGadgetClass *TargetButton;								// +0x44	// NAME 3 agree qwen+sonnet; was Unknown44
 	ButtonGadgetClass *Unknown48;								// +0x48 (0x5982A0: flag 0x800, 0x6603A0)
-	ButtonGadgetClass *Unknown4C;								// +0x4C
-	ButtonGadgetClass *Unknown50;								// +0x50 (0x595530: the BOOT button)
+	ButtonGadgetClass *HelpButton;								// +0x4C	// NAME 3 agree qwen+sonnet; was Unknown4C
+	ButtonGadgetClass *BootButton;								// +0x50 (0x595530: the BOOT button)	// NAME 3 agree qwen+sonnet; was Unknown50
 };
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight (1, 0.6, 0; 1, 1, 1 to reset)  // NAME 1 [robj, a, b, c]: neutral
+#include "..\shared\ro_funcs.h"
 
 // What +0xE8 points to (0x34 bytes; constructor 0x592910 over the window; its inline destructor calls 0x592BB0)
 class UIGroupUnknownE8Class	// NAME 1: neutral (D10)
 {
 public:
 	~UIGroupUnknownE8Class();							// 0x5929E0 (the group window's destructor expands it)
-	void Unknown_592A80();								// 0x592A80: the highlight fades (the window's slot +0x60)
-	void Unknown_593180(int index);						// 0x593180: model index highlighted for 2 seconds  // NAME 1 [index]: neutral
+	void Update_Highlight();								// 0x592A80: the highlight fades (the window's slot +0x60)	// NAME 3 agree qwen+sonnet; was Unknown_592A80
+	void Highlight_Ship(int index);						// 0x593180: model index highlighted for 2 seconds  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_593180: neutral
 	void Unknown_592BB0();								// 0x592BB0
-	RefCountPtr<RenderObjClass> Unknown_5944A0();		// 0x5944A0 (0x594040, 0x598370): Unknown04
-	void Unknown_592C50();								// 0x592C50 (0x598370)
+	RefCountPtr<RenderObjClass> Get_Formation_Model();		// 0x5944A0 (0x594040, 0x598370): Unknown04	// NAME 3 agree qwen+sonnet; was Unknown_5944A0
+	void Build_Formation_Model();								// 0x592C50 (0x598370)	// NAME 3 agree qwen+sonnet; was Unknown_592C50
 
 	UIGroupUnknownE8Class(GroupInterface *owner);			// 0x592910 (0x594040)  // NAME 1 [owner]: what 0x594040 passes
 
-	GroupInterface *Unknown00;							// +0x00 (the constructor's argument)
-	RefCountPtr<RenderObjClass> Unknown04;				// +0x04 (0x5944A0 returns it)
-	RefCountPtr<RenderObjClass> Unknown08[6];			// +0x08 (the eh vector destructor iterator with 0x4740B0)
+	GroupInterface *Owner;							// +0x00 (the constructor's argument)	// NAME 3 agree qwen+sonnet; was Unknown00
+	RefCountPtr<RenderObjClass> FormationModel;				// +0x04 (0x5944A0 returns it)	// NAME 3 agree qwen+sonnet; was Unknown04
+	RefCountPtr<RenderObjClass> ShipModels[6];			// +0x08 (the eh vector destructor iterator with 0x4740B0)	// NAME 3 agree qwen+sonnet; was Unknown08
 	int Unknown20;										// +0x20 (0x592BB0 clears +0x20..+0x28)
 	int Unknown24;										// +0x24
 	int Unknown28;										// +0x28
@@ -84,49 +84,49 @@ public:
 class GroupInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	GroupInterface(SpaceClientClass *client);						// 0x593BD0 (0xF4 bytes; the main view's 0x50C690)  // NAME 1 [client]: what 0x50C690 passes
+	GroupInterface(SpaceClientClass *client);						// 0x593BD0 (0xF4 bytes; the main view's 0x50C690)  // NAME 3 agree qwen+sonnet [client]: what 0x50C690 passes
 	virtual ~GroupInterface();							// 0x593D70 (slot 0x593D40)
 	virtual void Unknown_54();							// 0x594040 (0x50C690 calls it after construction)
 	virtual void Unknown_60();							// 0x5944D0
-	virtual bool Process_Input(int key);					// 0x5946D0  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 1 [view, arg]: what 0x50C690 passes
+	virtual bool Process_Input(int key);					// 0x5946D0  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Add_Keys(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
+	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 3 agree qwen+sonnet [arg, view 1 neutral]: what 0x50C690 passes
 	void Unknown_5954C0();								// 0x5954C0 (the destructor expands it: the NAMEnn_TSI03A styles hidden)
-	std::vector<UIGroupMemberClass *>::iterator Get_Member(const std::string &name);	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 3: the asserts'
+	std::vector<UIGroupMemberClass *>::iterator Get_Member(const std::string &name);	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 2 builder: the asserts'
 	void Unknown_5966A0();								// 0x5966A0: 0x595530 when a member's presence changed, then every member's timers
-	void Unknown_596DB0();								// 0x596DB0: a picked symbol sent as a group chat line
+	void Process_Symbol_Chat();								// 0x596DB0: a picked symbol sent as a group chat line	// NAME 5 thunk probable; was Unknown_596DB0
 	void Unknown_595530();								// 0x595530
-	void Unknown_596770(bool arg);						// 0x596770 (slot +0x60 passes false)  // NAME 1 [arg]: neutral
+	void Unknown_596770(bool arg);						// 0x596770 (slot +0x60 passes false)  // NAME 3 agree qwen+sonnet [arg]: neutral
 	void Unknown_597650();								// 0x597650 (slot +0x60, every frame)
 	void Unknown_596E20(const char *text, bool leader);	// 0x596E20: a group chat line '<S>n owner`text' (FAIL_IFs '!avatar' 1388, '!d_name' 1391)  // NAME 1 [text, leader]: what the format takes
 	void Unknown_597BF0();								// 0x597BF0: the formation buttons shown, GRP_DISBAND / GRP_LEAVE
-	void Add_Member(const std::string &name, int id, int unknown);	// 0x596130 (FAIL_IFs 'Get_Member(name) != Members.end()' 1165, 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' 1168)  // NAME 2: what it does; NAME 1 [unknown]: neutral
-	void Remove_Member(const std::string &name);			// 0x596390 (Get_Member, then 0x596560)  // NAME 2: what it does
-	std::vector<UIGroupMemberClass *>::iterator Remove_Member(const std::vector<UIGroupMemberClass *>::iterator &it);	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 2: what it does; NAME 3 [it]: the FAIL_IF's
-	int Unknown_596040(int id);					// 0x596040: the index of the member with that ID, else -1  // NAME 1 [id]: what it compares
-	void Unknown_597000(bool on);						// 0x597000: each member's four gadgets' slot +0x40  // NAME 1 [on]: neutral
-	int Unknown_597200(RefCountPtr<RenderObjClass> model);	// 0x597200: the sort level of the model's 'main' sub-object, else 0  // NAME 1 [model]: neutral
-	void Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise);	// 0x597310: the hull / shield bars sorted 2 / 1 above or below the model's 'main'  // NAME 1 [model, raise]: neutral
+	void Add_Member(const std::string &name, int id, int position);	// 0x596130 (FAIL_IFs 'Get_Member(name) != Members.end()' 1165, 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' 1168)  // NAME 3 agree qwen+sonnet [position 3 agree, id 3 agree]: what it does / neutral
+	void Remove_Member(const std::string &name);			// 0x596390 (Get_Member, then 0x596560)  // NAME 3 agree qwen+sonnet: what it does
+	std::vector<UIGroupMemberClass *>::iterator Remove_Member(const std::vector<UIGroupMemberClass *>::iterator &it);	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 3 agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's
+	int Unknown_596040(int id);					// 0x596040: the index of the member with that ID, else -1  // NAME 3 agree qwen+sonnet [id]: what it compares
+	void Unknown_597000(bool on);						// 0x597000: each member's four gadgets' slot +0x40  // NAME 3 agree qwen+sonnet [on]: neutral
+	int Get_Main_Sort_Level(RefCountPtr<RenderObjClass> model);	// 0x597200: the sort level of the model's 'main' sub-object, else 0	// NAME 5 thunk probable [model 3 agree]; was Unknown_597200
+	void Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise);	// 0x597310: the hull / shield bars sorted 2 / 1 above or below the model's 'main'  // NAME 3 agree qwen+sonnet [model, raise 1 neutral]: neutral
 	void Unknown_5975D0();								// 0x5975D0: the leave / disband question ('GROUP_LEAVE')
 	bool Unknown_5979A0();								// 0x5979A0: GroupInfo.FormationName is set
 	bool Unknown_597A60();								// 0x597A60: GroupInfo.Formation is not 0
 	void Unknown_597080(const char *text, const char *name, int index);	// 0x597080 (CLIENT_CHAT_EVENT 165: a 'group' message '<S>n name`text')  // NAME 1 [text, name, index]: the message's parts
-	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 1 [id]: what Find_Object gets
-	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 1 [id]: what Find_Object gets
-	void Unknown_597920(unsigned id, bool value);		// 0x597920: a ClientGroupEvent for the object (FAIL_IF '!client', line 1594)  // NAME 1 [id, value]: neutral
-	bool Unknown_597B00();								// 0x597B00: GroupInfo's +0x120 (FAIL_IFs '!client', '!sclient')
-	void Unknown_597B70(bool value);					// 0x597B70: SpaceClientClass +0x13C0  // NAME 1 [value]: neutral
+	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
+	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
+	void Emit_Group_Event(unsigned id, bool value);		// 0x597920: a ClientGroupEvent for the object (FAIL_IF '!client', line 1594)	// NAME 5 thunk probable [id 3 agree, value 3 agree]; was Unknown_597920
+	bool Is_Group_Leader();								// 0x597B00: GroupInfo's +0x120 (FAIL_IFs '!client', '!sclient')	// NAME 5 thunk probable; was Unknown_597B00
+	void Unknown_597B70(bool value);					// 0x597B70: SpaceClientClass +0x13C0  // NAME 3 agree qwen+sonnet [value]: neutral
 	void Unknown_597D10();								// 0x597D10 (FAIL_IF '!SymbolChatUI' on +0xAC)
-	void Unknown_597E40(bool value);						// 0x597E40  // NAME 1 [value]: stored in +0xF0 (false while +0xF1)
-	void Unknown_598370();								// 0x598370
+	void Set_Formation_Buttons_Visible(bool value);						// 0x597E40  // NAME 3 agree qwen+sonnet [value 3 agree]; was Unknown_597E40: stored in +0xF0 (false while +0xF1)
+	void Update_Formation_Display();								// 0x598370	// NAME 5 thunk probable; was Unknown_598370
 	void Unknown_5981B0();								// 0x5981B0 (cpacket.cpp: CTA_RESPONSE 189's request type 14, when the player doesn't lead the group)
-	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 1 [on]: what the handler passes
-	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 1 [avatar_id]: the packet's AvatarID
+	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 3 agree qwen+sonnet [on]: what the handler passes
+	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 3 agree qwen+sonnet [avatar_id]: the packet's AvatarID
 
-	RefCountPtr<UISymbolChatClass> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 3: the FAIL_IF's
-	std::vector<UIGroupMemberClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 3 [Members]: the asserts'
-	ButtonGadgetClass *Unknown0C0[9];							// +0xC0 the formation buttons (0x594040)
+	RefCountPtr<UISymbolChatClass> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 2 builder: the FAIL_IF's
+	std::vector<UIGroupMemberClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 2 builder [Members]: the asserts'
+	ButtonGadgetClass *FormationButtons[9];							// +0xC0 the formation buttons (0x594040)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 	RefCountPtr<RenderObjClass> Unknown0E4;				// +0xE4 (0x597D10 hides it: slot +0x184)
 	UIGroupUnknownE8Class *Unknown0E8;					// +0xE8 (0x594040 news it; the destructor deletes it)
 	float Unknown0EC;									// +0xEC (0x598200: 15.0f or 0)

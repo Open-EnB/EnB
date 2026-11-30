@@ -38,7 +38,7 @@ RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, i
 	NextRenderState(NULL),
 	HTree(NULL),
 	Unknown58(-1.0f),
-	Unknown5C(0.0f)
+	FadeRate(0.0f)
 {
 	G_ASSERT(hAnimName);
 	HAnimName = nstrdup(hAnimName);
@@ -53,7 +53,7 @@ RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, c
 	NextRenderState(NULL),
 	HTree(NULL),
 	Unknown58(-1.0f),
-	Unknown5C(0.0f)
+	FadeRate(0.0f)
 {
 	HAnimName = nstrdup(source.Get_HAnim_Name());
 	HAnimSuffix = nstrdup(source.Get_HAnim_Suffix());
@@ -81,7 +81,7 @@ RenderStateClass *RenderStateHAnimClass::Get_Next_Render_State()
 		return(NULL);
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Unknown_45A7E0(NextID);
+		NextRenderState = List->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return(NextRenderState);
@@ -92,9 +92,9 @@ void RenderStateHAnimClass::Unknown_44(float seconds)
 	if (Unknown58 < 0.0f || Unknown58 > 1.0f) {
 		Unknown58 = 1.0f;
 	}
-	Unknown5C = -1.0f;
+	FadeRate = -1.0f;
 	if (seconds >= 0.0001f) {
-		Unknown5C = -1.0f / seconds;
+		FadeRate = -1.0f / seconds;
 	}
 }
 
@@ -103,9 +103,9 @@ void RenderStateHAnimClass::Unknown_48(float seconds)
 	if (Unknown58 < 0.0f || Unknown58 > 1.0f) {
 		Unknown58 = 0.0f;
 	}
-	Unknown5C = 1.0f;
+	FadeRate = 1.0f;
 	if (seconds >= 0.0001f) {
-		Unknown5C = 1.0f / seconds;
+		FadeRate = 1.0f / seconds;
 	}
 }
 
@@ -121,7 +121,7 @@ void RenderStateHAnimClass::Unknown_30(RsTrackClass *owner, float seconds)
 		Combo.Set_Weight(1.0f);
 	} else {
 		Combo.Set_Weight(Unknown58);
-		Unknown58 += WW3D::Get_Frame_Time() * Unknown5C;
+		Unknown58 += WW3D::Get_Frame_Time() * FadeRate;
 		if (Unknown58 < 0.0f) {
 			owner->Unknown_460710(this, 50);
 		}
@@ -228,7 +228,7 @@ void RenderStateHAnimClass::Unknown_14(RsTrackClass *owner)
 		}
 	}
 	Flags &= ~0x80;
-	owner->Unknown8C &= ~2;
+	owner->Flags &= ~2;
 }
 
 void RenderStateHAnimClass::Unknown_18(RsTrackClass *owner)
@@ -236,13 +236,13 @@ void RenderStateHAnimClass::Unknown_18(RsTrackClass *owner)
 	Unknown_457E90();
 	Unknown58 = -1.0f;
 	Combo.Set_Frame(0.0f);
-	owner->Unknown8C &= ~2;
+	owner->Flags &= ~2;
 }
 
 void RenderStateHAnimClass::Unknown_38(RsTrackClass *owner)
 {
 	if (Combo.Peek_HAnim() != NULL) {
-		owner->Unknown_462180(&Combo);
+		owner->Add_Anim_Combo_Data(&Combo);
 	}
 }
 

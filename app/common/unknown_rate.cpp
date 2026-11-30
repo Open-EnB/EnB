@@ -14,7 +14,7 @@ static int Start0;				// 0xBE8E94  // NAME 2: what it holds
 static int Period1 = 1;			// 0xBA829C (also every other object's first period)  // NAME 2: what it holds
 static int Period0 = 1;			// 0xBA82A0  // NAME 2: what it holds
 
-Unknown_RateClass::Unknown_RateClass(int type) :
+RateClass::RateClass(int type) :
 	Bytes(0),
 	Rate(0),
 	Start(0),
@@ -23,12 +23,12 @@ Unknown_RateClass::Unknown_RateClass(int type) :
 	Type = type;
 }
 
-Unknown_RateClass::~Unknown_RateClass()
+RateClass::~RateClass()
 {
 }
 
 // Counts bytes; a total near overflow is folded into the average first (1 when bytes < 1)
-int Unknown_RateClass::Add(int bytes)
+int RateClass::Add(int bytes)
 {
 	int *count, *rate, *start, *period;
 	Get_Fields(&count, &rate, &start, &period);
@@ -50,7 +50,7 @@ int Unknown_RateClass::Add(int bytes)
 }
 
 // The average, folding in the bytes since the last sample once a period has passed
-int Unknown_RateClass::Get()
+int RateClass::Get()
 {
 	int *count, *rate, *start, *period;
 	Get_Fields(&count, &rate, &start, &period);
@@ -70,7 +70,7 @@ int Unknown_RateClass::Get()
 }
 
 // The seconds between samples (1 when seconds < 1: unchanged)
-int Unknown_RateClass::Set_Period(int seconds)
+int RateClass::Set_Period(int seconds)
 {
 	int *count, *rate, *start, *period;
 	Get_Fields(&count, &rate, &start, &period);
@@ -82,7 +82,7 @@ int Unknown_RateClass::Set_Period(int seconds)
 }
 
 // This type's fields: the shared ones for types 0 and 1, else the object's
-void Unknown_RateClass::Get_Fields(int **count, int **rate, int **start, int **period)
+void RateClass::Get_Fields(int **count, int **rate, int **start, int **period)
 {
 	switch (Type) {
 		case 0:

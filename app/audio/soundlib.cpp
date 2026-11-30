@@ -15,10 +15,10 @@
 #include "..\..\ww3d2\soundlibrarybridge.h"
 #include "..\..\ww3d2\animatedsoundmgr.h"
 
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock
-void Unknown_442650();							// NAME 1 [Unknown_442650]: 0x442650, surfacetypes.cpp's loader
-void Unknown_442870();							// NAME 1 [Unknown_442870]: 0x442870, surfacetypes.cpp's release
-extern Random2Class Unknown_BDADC8;			// NAME 1 [Unknown_BDADC8]: 0xBDADC8, a global generator outside this file
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+#include "surfacetypes.h"
+#include "..\main\unknown_4441e0.h"
+
 
 #include "..\client\option.h"				// OptionClass, option.cpp's object at 0xBE8B38 (D107)
 static RawFileFactoryClass _RawFileFactory;	// 0xBDAC60, never referenced: its initialiser 0x43D320 (ctor 0x43D390, atexit 0x43D350 -> 0x43D370) is the first of the file's .CRT$XCU entries  // NAME 1: neutral
@@ -302,7 +302,7 @@ const char *SoundDefClass::Pick_Filename()
 AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
 {
 	if (SecsBetweenCalls != 0) {
-		unsigned int now = Unknown_Get_Ticks();
+		unsigned int now = Get_Milliseconds();
 		if (now - NextCallTime < 0x80000000) {
 			NextCallTime = now + SecsBetweenCalls;
 		} else {
@@ -345,7 +345,7 @@ AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
 Sound3DClass *SoundDefClass::Create_3D_Sound(const Matrix3D &tm, int mode, float scale)
 {
 	if (SecsBetweenCalls != 0) {
-		unsigned int now = Unknown_Get_Ticks();
+		unsigned int now = Get_Milliseconds();
 		if (now - NextCallTime < 0x80000000) {
 			NextCallTime = now + SecsBetweenCalls;
 		} else {
@@ -402,9 +402,9 @@ public:
 	virtual void Play_2D_Audio(const char *name) { SoundLibrary::Play_2D_Sound(name, 2); }	// 0x4402B0
 	virtual void Stop_Playing_Audio(const char *name) {}	// not in the client's vtable (two slots)
 };
-static SoundLibBridgeClass _Bridge;		// 0xBDAC40  // NAME 2: what it holds
+static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree qwen+sonnet; was _Bridge: what it holds
 
-WWAudioClass *SoundLibrary::_Audio;
+WWAudioClass *SoundLibrary::AudioInstance;
 AudibleSoundClass *SoundLibrary::_CurrentDialog;
 SoundDefClass *SoundLibrary::_NextDialogDef;
 char *SoundLibrary::_NextDialogName;
@@ -413,10 +413,10 @@ bool SoundLibrary::_PlayUndefined;
 
 void SoundLibrary::Init()
 {
-	_Audio = new WWAudioClass;
-	_Audio->Initialize("Software\\Westwood Studios\\Earth and Beyond\\Sound");
-	_Audio->Set_File_Factory(NULL);
-	AnimatedSoundMgrClass::Set_Sound_Library(&_Bridge);
+	AudioInstance = new WWAudioClass;
+	AudioInstance->Initialize("Software\\Westwood Studios\\Earth and Beyond\\Sound");
+	AudioInstance->Set_File_Factory(NULL);
+	AnimatedSoundMgrClass::Set_Sound_Library(&TheSoundLibraryBridge);
 	Init_Definitions();
 }
 
@@ -433,8 +433,8 @@ void SoundLibrary::Init_Definitions()
 
 void SoundLibrary::Shutdown()
 {
-	delete _Audio;
-	_Audio = NULL;
+	delete AudioInstance;
+	AudioInstance = NULL;
 	Free_Definitions();
 }
 
@@ -744,7 +744,7 @@ void SoundLibrary::Flush_Playlist()
 }
 
 
-void SoundLibrary::Update()
+void SoundLibrary::On_Frame_Update()
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
 	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01F;
@@ -797,11 +797,11 @@ void SoundLibrary::Apply_Volumes()
 	WWAudioClass::Get_Instance()->Set_Dialog_Volume(volume);
 }
 
-class SoundINIClass : public INIClass		// NAME 1 [SoundINIClass]: an INIClass with its own vtable 0xAE7500 (destructor only)
-{
-public:
-	SoundINIClass(FileClass &file) : INIClass(file) {}
-};
+#include "sound_ini.h"
+
+
+
+
 
 
 
@@ -846,12 +846,12 @@ void SoundLibrary::Load(const char *filename)
 	delete ini;
 }
 
-float SoundLibrary::_DefaultDropOffRadius = 1200.0F;
-float SoundLibrary::_DefaultMaxVolRadius = 400.0F;
-float SoundLibrary::_DefaultPriority = 0.9F;
-float SoundLibrary::_DefaultVolume = 0.8F;
-float SoundLibrary::_DefaultDialogVolume = 0.8F;
-int SoundLibrary::_DefaultMaxInstances = 4;
+float SoundLibrary::_DefaultDropOffRadius = 1200.0F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultMaxVolRadius = 400.0F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultPriority = 0.9F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultVolume = 0.8F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultDialogVolume = 0.8F;	// NAME 3 agree qwen+sonnet
+int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 
 /*
 **	Reconstruction notes

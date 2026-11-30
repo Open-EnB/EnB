@@ -27,11 +27,11 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x8683D0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A63A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A63C0
-	virtual int Get_Type() { return(59); }	// +0x28 0x8A6380  // NAME 2: what it returns (the opcode Build sends), as SuperLinePacketClass's
+	virtual int Get_Type() { return(59); }	// +0x28 0x8A6380  // NAME 3 agree qwen+sonnet: what it returns (the opcode Build sends), as SuperLinePacketClass's
 
-	int Sector;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'Sector='
-	int IP;	// +0x10 (4 bytes as they are)  // NAME 3: the client's Print text 'IP='
-	unsigned short Port;	// +0x14 (2 bytes as they are)  // NAME 3: the client's Print text 'Port='
+	int Sector;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Sector='
+	int IP;	// +0x10 (4 bytes as they are)  // NAME 2 gen: the client's Print text 'IP='
+	unsigned short Port;	// +0x14 (2 bytes as they are)  // NAME 2 gen: the client's Print text 'Port='
 };
 
 #endif

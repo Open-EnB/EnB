@@ -31,10 +31,10 @@ struct UITreeMItemStruct  // NAME 1: neutral (D10)
 	bool operator == (const UITreeMItemStruct &that) const { return(&that == this); }
 	bool operator != (const UITreeMItemStruct &that) const { return(&that != this); }
 
-	int Id;												// +0x00 (what Find looks up)  // NAME 1: neutral
+	int Id;												// +0x00 (what Find looks up)  // NAME 3 agree qwen+sonnet: neutral
 	char *String;										// +0x04 (copied when the tree owns its strings)  // NAME 1: neutral
 	int Level;											// +0x08  // NAME 5: the asserts' 'item->Level'
-	unsigned int Flags;									// +0x0C (1 has children, 2 open, 0x10 shown)  // NAME 1: neutral
+	unsigned int Flags;									// +0x0C (1 has children, 2 open, 0x10 shown)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // One shown line (12 bytes)
@@ -43,54 +43,54 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 	bool operator == (const UITreeMLineStruct &that) const { return(&that == this); }
 	bool operator != (const UITreeMLineStruct &that) const { return(&that != this); }
 
-	ButtonGadgetClass *Desc;							// +0x00 ('DESC%02d')  // NAME 1: the bone's
-	ButtonGadgetClass *PlusMinus;						// +0x04 ('PM%02d')  // NAME 1: the bone's
+	ButtonGadgetClass *Desc;							// +0x00 ('DESC%02d')  // NAME 3 agree qwen+sonnet: the bone's
+	ButtonGadgetClass *PlusMinus;						// +0x04 ('PM%02d')  // NAME 3 agree qwen+sonnet: the bone's
 	FontSys *String;									// +0x08  // NAME 5: the assert's 'line->String'
 };
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
-class UITreeMClass : public InterfaceClass	// NAME 3: class-from-file (D24) for app\Client\ui_treem.cpp
+class UITreeMClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
 {
 public:
 	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's
 	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
 	virtual void Unknown_54();							// 0x654E30 (empty)
-	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x655420 (closes when active)
+	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x655420 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x655440 (the lines shown)
-	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 3: override of the NAME 5 virtual
-	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 1: what it does
-	virtual void Add_Child(int id, const char *string, int parent);	// +0x8C 0x6551B0 (an item under the item 'parent')  // NAME 1: what it does
-	virtual bool Refresh();								// +0x90 0x655700 (the lines' texts and buttons from the items; false when unchanged)  // NAME 1: what it does
-	UITreeMItemStruct *Prev(UITreeMItemStruct *item);			// 0x655AA0  // NAME 1: what it does
-	UITreeMItemStruct *Next(UITreeMItemStruct *item);			// 0x655AD0  // NAME 1: what it does
-	UITreeMItemStruct *Next_Shown(UITreeMItemStruct *item);		// 0x655B10  // NAME 1: what it does
-	UITreeMItemStruct *Parent(UITreeMItemStruct *item);			// 0x655D40  // NAME 1: what it does
-	UITreeMItemStruct *Next_Sibling(UITreeMItemStruct *item);	// 0x655DE0  // NAME 1: what it does
-	void Open(UITreeMItemStruct *item);					// 0x655E50  // NAME 1: what it does
-	void Close(UITreeMItemStruct *item);				// 0x655F70  // NAME 1: what it does
-	void Toggle(UITreeMItemStruct *item);				// 0x6560A0  // NAME 1: what it does
-	int Find(int id);									// 0x656300 (the item's index; G_ASSERT 'false')  // NAME 1: what it does
-	void Update_Scroll_Bar();							// 0x656350  // NAME 1: what it does
+	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 3 agree qwen+sonnet: what it does
+	virtual void Add_Child(int id, const char *string, int parent);	// +0x8C 0x6551B0 (an item under the item 'parent')  // NAME 3 agree qwen+sonnet: what it does
+	virtual bool Refresh();								// +0x90 0x655700 (the lines' texts and buttons from the items; false when unchanged)  // NAME 3 agree qwen+sonnet: what it does
+	UITreeMItemStruct *Prev(UITreeMItemStruct *item);			// 0x655AA0  // NAME 3 agree qwen+sonnet: what it does
+	UITreeMItemStruct *Next(UITreeMItemStruct *item);			// 0x655AD0  // NAME 3 agree qwen+sonnet: what it does
+	UITreeMItemStruct *Next_Shown(UITreeMItemStruct *item);		// 0x655B10  // NAME 3 agree qwen+sonnet: what it does
+	UITreeMItemStruct *Parent(UITreeMItemStruct *item);			// 0x655D40  // NAME 3 agree qwen+sonnet: what it does
+	UITreeMItemStruct *Next_Sibling(UITreeMItemStruct *item);	// 0x655DE0  // NAME 3 agree qwen+sonnet: what it does
+	void Open(UITreeMItemStruct *item);					// 0x655E50  // NAME 3 agree qwen+sonnet: what it does
+	void Close(UITreeMItemStruct *item);				// 0x655F70  // NAME 3 agree qwen+sonnet: what it does
+	void Toggle(UITreeMItemStruct *item);				// 0x6560A0  // NAME 3 agree qwen+sonnet: what it does
+	int Find(int id);									// 0x656300 (the item's index; G_ASSERT 'false')  // NAME 3 agree qwen+sonnet: what it does
+	void Update_Scroll_Bar();							// 0x656350  // NAME 3 agree qwen+sonnet: what it does
 
-	DynamicVectorClass<UITreeMItemStruct> Items;		// +0x84  // NAME 1: neutral
-	DynamicVectorClass<UITreeMLineStruct> Lines;		// +0x9C (one per 'DESC%02d' bone)  // NAME 1: neutral
-	VectorClass<UITreeMItemStruct *> Shown;				// +0xB4 (the items on the lines)  // NAME 1: neutral
-	UITreeMItemStruct *Opened;							// +0xC4 (the item last opened: its children drawn in style 2)  // NAME 1: neutral
-	int TopIndex;										// +0xC8 (the scroll bar's first top-level item)  // NAME 1: neutral
-	int ShownCount;										// +0xCC (items shown)  // NAME 1: neutral
-	int TopCount;										// +0xD0 (top-level items)  // NAME 1: neutral
-	bool OwnsStrings;									// +0xD4  // NAME 1: neutral
+	DynamicVectorClass<UITreeMItemStruct> Items;		// +0x84  // NAME 3 agree qwen+sonnet: neutral
+	DynamicVectorClass<UITreeMLineStruct> Lines;		// +0x9C (one per 'DESC%02d' bone)  // NAME 3 agree qwen+sonnet: neutral
+	VectorClass<UITreeMItemStruct *> Shown;				// +0xB4 (the items on the lines)  // NAME 3 agree qwen+sonnet: neutral
+	UITreeMItemStruct *Opened;							// +0xC4 (the item last opened: its children drawn in style 2)  // NAME 3 agree qwen+sonnet: neutral
+	int TopIndex;										// +0xC8 (the scroll bar's first top-level item)  // NAME 3 agree qwen+sonnet: neutral
+	int ShownCount;										// +0xCC (items shown)  // NAME 3 agree qwen+sonnet: neutral
+	int TopCount;										// +0xD0 (top-level items)  // NAME 3 agree qwen+sonnet: neutral
+	bool OwnsStrings;									// +0xD4  // NAME 3 agree qwen+sonnet: neutral
 	bool Unknown0D5;									// +0xD5 (set by the constructor, cleared by Refresh)
-	bool Dirty;											// +0xD6  // NAME 1: neutral
+	bool Dirty;											// +0xD6  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0D8;										// +0xD8
-	UISliderGadget *ScrollBar;				// +0xDC ('pull_cargo01', 'bar_cargo01')  // NAME 1: neutral
-	unsigned int ClickTime;								// +0xE0 (a text's first click, for the double click)  // NAME 1: neutral
-	int ClickIndex;										// +0xE4  // NAME 1: neutral
-	UITreeMItemStruct *Selected;						// +0xE8  // NAME 1: neutral
-	TextureClass *MinusTexture;							// +0xEC ('IF_MINUS.TGA')  // NAME 1: neutral
-	TextureClass *PlusTexture;							// +0xF0 ('IF_PLUS.TGA')  // NAME 1: neutral
-	TextureClass *NoneTexture;							// +0xF4 ('IF_NONE.TGA')  // NAME 1: neutral
+	UISliderGadget *ScrollBar;				// +0xDC ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
+	unsigned int ClickTime;								// +0xE0 (a text's first click, for the double click)  // NAME 3 agree qwen+sonnet: neutral
+	int ClickIndex;										// +0xE4  // NAME 3 agree qwen+sonnet: neutral
+	UITreeMItemStruct *Selected;						// +0xE8  // NAME 3 agree qwen+sonnet: neutral
+	TextureClass *MinusTexture;							// +0xEC ('IF_MINUS.TGA')  // NAME 3 agree qwen+sonnet: neutral
+	TextureClass *PlusTexture;							// +0xF0 ('IF_PLUS.TGA')  // NAME 3 agree qwen+sonnet: neutral
+	TextureClass *NoneTexture;							// +0xF4 ('IF_NONE.TGA')  // NAME 3 agree qwen+sonnet: neutral
 };
 
 #endif

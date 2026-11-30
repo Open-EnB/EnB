@@ -36,7 +36,7 @@
 #include "unknown_761c80.h"	// Unknown761C80Class
 #include "ui_refinery.h"	// UIRefineryClass (+0x184, 0x69F8F0)
 #include "ui_analyze.h"	// UIAnalyzeClass (+0x188, 0x69F8F0: the dismantling window)
-float Unknown_77B7D0(float t);	// 0x77B7D0: an easing of 0..1 (0x69ED80)  // NAME 1 [Unknown_77B7D0, t]: neutral (D10)
+
 #include "sbase_info.h"	// StarbaseInfoClass (+0x1B4; LOUNGE_NPC 0x6A0FD0, 0x6A2120)
 #include "ui_avatar_cust.h"	// AvatarUI (+0x19C, 0x69F8F0)
 #include "render2d.h"	// SClient's Text (0x6A1180)
@@ -47,12 +47,12 @@ float Unknown_77B7D0(float t);	// 0x77B7D0: an easing of 0..1 (0x69ED80)  // NAM
 #include "wwmemlog.h"	// the categories (0x6A1180)
 #include "texture.h"	// the texture totals (0x6A1180)
 // 0x94B910 (the textures' 'Frame: %d') is texture.h's TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame
-// ui_talkt_space.cpp's talk tree (sclient.cpp declares it so); 0x69CDE0 resets SpaceClientClass's to it
-class SpaceTalkTreeInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	char Unknown84[0x184 - 0x84];
-};
+#include "ui_talkt_space.h"	// SpaceTalkTreeInterface (ui_talkt_space.cpp's, 0x184 bytes): 0x69CDE0 resets SpaceClientClass's to it
+
+
+
+
+
 // 0x69AC20
 SBaseViewChannelStruct::SBaseViewChannelStruct() :
 	Mode(0),
@@ -184,9 +184,9 @@ void StarbaseViewClass::Shutdown()
 	Unknown178 = NULL;
 	Unknown17C = NULL;
 	Unknown180 = NULL;
-	Unknown184 = NULL;
-	Unknown188 = NULL;
-	Unknown18C = NULL;
+	Refinery = NULL;
+	Analyze = NULL;
+	Manufacturing = NULL;
 	Unknown190 = NULL;
 	Jobs = NULL;
 	Unknown198 = NULL;
@@ -214,15 +214,15 @@ void StarbaseViewClass::Shutdown()
 		Unknown_69F480(i);
 	}
 	if (PTrade) {
-		PTrade->Unknown_5C();
+		PTrade->Deactivate();
 		PTrade = NULL;
 	}
 	if (Unknown1A8) {
-		Unknown1A8->Unknown_5C();
+		Unknown1A8->Deactivate();
 		Unknown1A8 = NULL;
 	}
 	if (Unknown1AC) {
-		Unknown1AC->Unknown_5C();
+		Unknown1AC->Deactivate();
 		Unknown1AC = NULL;
 	}
 	Unknown_6A0E00();
@@ -288,7 +288,7 @@ int StarbaseViewClass::Render(bool on)
 
 // the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
 inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)((ClientClass *)client)->As_Space_Client())->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
-inline int Unknown_1134(SpaceClientClass *client) { return(client->Unknown1134); }	// NAME 1: neutral (D10)
+inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
 inline int Unknown_84(Unknown5BB320Class *starbase) { return((int)starbase->InterfaceMesh); }	// NAME 1: neutral (D10)
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
@@ -331,15 +331,15 @@ void StarbaseViewClass::Process()
 	}
 	Unknown_6A1B80();
 	if (Client && Starbase) {
-		StarbaseSound.Update(Client->Unknown10BC, (UIMeshClass *)Unknown_84(Starbase.Peek()));
+		StarbaseSound.Update(Client->CurrentTime, (UIMeshClass *)Unknown_84(Starbase.Peek()));
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
 		((ClientClass *)((ClientClass *)Client)->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
-		PTrade->Unknown_5C();
+		PTrade->Deactivate();
 	}
 	if ((Unknown64 && Unknown64->Is_Active()) || (Unknown190 && (Unknown190->Is_Active() || Unknown190->Unknown_64EEA0())) || (PTrade && PTrade->Is_Active())) {
 		if (Unknown1A8 && Unknown1A8->Is_Active()) {
-			Unknown1A8->Unknown_5C();
+			Unknown1A8->Deactivate();
 		}
 	} else {
 		if (Unknown1A8 && !Unknown1A8->Is_Active()) {
@@ -360,9 +360,9 @@ bool StarbaseViewClass::Unknown_69CBE0()
 // 0x69CC10: as 0x69CCD0 without PTrade and +0x190
 bool StarbaseViewClass::Unknown_69CC10()
 {
-	if (Unknown184 && Unknown184->Is_Active()) return(true);
-	if (Unknown188 && Unknown188->Is_Active()) return(true);
-	if (Unknown18C && Unknown18C->Is_Active()) return(true);
+	if (Refinery && Refinery->Is_Active()) return(true);
+	if (Analyze && Analyze->Is_Active()) return(true);
+	if (Manufacturing && Manufacturing->Is_Active()) return(true);
 	if (Jobs && Jobs->Is_Active()) return(true);
 	if (Unknown198 && Unknown198->Is_Active()) return(true);
 	if (AvatarUI != NULL && AvatarUI->Is_Active()) return(true);
@@ -374,9 +374,9 @@ bool StarbaseViewClass::Unknown_69CC10()
 bool StarbaseViewClass::Unknown_69CCD0()
 {
 	if (PTrade != NULL && PTrade->Is_Active()) return(true);
-	if (Unknown184 && Unknown184->Is_Active()) return(true);
-	if (Unknown188 && Unknown188->Is_Active()) return(true);
-	if (Unknown18C && Unknown18C->Is_Active()) return(true);
+	if (Refinery && Refinery->Is_Active()) return(true);
+	if (Analyze && Analyze->Is_Active()) return(true);
+	if (Manufacturing && Manufacturing->Is_Active()) return(true);
 	if (Unknown190 && (Unknown190->Is_Active() || Unknown190->ActiveUI != 0)) return(true);
 	if (Jobs && Jobs->Is_Active()) return(true);
 	if (Unknown198 && Unknown198->Is_Active()) return(true);
@@ -393,9 +393,9 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Unknown64->Unknown_7C(NULL, 0);
 		Unknown64 = NULL;
 		Unknown5C = -1;
-		Unknown184 = NULL;
-		Unknown188 = NULL;
-		Unknown18C = NULL;
+		Refinery = NULL;
+		Analyze = NULL;
+		Manufacturing = NULL;
 		Unknown190 = NULL;
 		Jobs = NULL;
 		Unknown198 = NULL;
@@ -418,7 +418,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 	if (!Info && index != -1) return;
 	if (index == Unknown50) return;
 	if (Starbase) {
-		Starbase->Unknown_5C();
+		Starbase->Deactivate();
 	}
 	Unknown50 = index;
 	switch (index) {
@@ -1032,42 +1032,42 @@ bool StarbaseViewClass::Unknown_69F850(int index)
 // 0x69F8F0: interface type made once (5 +0x184, 6 +0x188, 7 the manufacturing window +0x18C, 11 the talk tree
 // +0x190, 8 Jobs, 9 +0x198, 14 AvatarUI, 13 ShipUI; the cases in the client's order) and shown as +0x64; 11 also
 // hands the talk tree to the client and sends STARBASE_REQUEST action 4 with arg
-// (exact: case 11 reads Unknown1138 into a local before the packet's construction, which also settles case 8's registers)
+// (exact: case 11 reads PlayerID into a local before the packet's construction, which also settles case 8's registers)
 void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 {
 	Unknown_69CDE0();
 	switch (type) {
 		case 5:
-			if (!Unknown184) {
-				Unknown184 = Create_Get((SBaseViewUnknown184Class *)(InterfaceClass *)new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h; sbaseview.h keeps its stand-in type: sclient.cpp's pad, RF1)
-				Unknown184->Unknown_54();
-				Unknown_6B4940(Unknown184.Peek());
-				Unknown184->Activate();
+			if (!Refinery) {
+				Refinery = Create_Get(new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h)
+				Refinery->Unknown_54();
+				Unknown_6B4940(Refinery.Peek());
+				Refinery->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown184;
+			Unknown64 = Refinery;
 			Unknown5C = type;
 			break;
 		case 6:
-			if (!Unknown188) {
-				Unknown188 = Create_Get((SBaseViewUnknown188Class *)(InterfaceClass *)new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h; sbaseview.h keeps its stand-in type, as case 5)
-				Unknown188->Unknown_54();
-				Unknown_6B4940(Unknown188.Peek());
-				Unknown188->Activate();
+			if (!Analyze) {
+				Analyze = Create_Get(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
+				Analyze->Unknown_54();
+				Unknown_6B4940(Analyze.Peek());
+				Analyze->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown188;
+			Unknown64 = Analyze;
 			Unknown5C = type;
 			break;
 		case 7:
-			if (!Unknown18C) {
-				Unknown18C = Create_Get(new UIManuClass(this, *Unknown7C));
-				Unknown18C->Unknown_54();
-				Unknown_6B4940(Unknown18C.Peek());
-				Unknown18C->Activate();
+			if (!Manufacturing) {
+				Manufacturing = Create_Get(new UIManuClass(this, *Unknown7C));
+				Manufacturing->Unknown_54();
+				Unknown_6B4940(Manufacturing.Peek());
+				Manufacturing->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown18C;
+			Unknown64 = Manufacturing;
 			Unknown5C = type;
 			break;
 		case 11:
@@ -1082,7 +1082,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
 			Unknown5C = type;
-			int id = client->Unknown1138;
+			int id = client->PlayerID;
 			client->Send_Packet(&StarbaseReqPacketClass(id, 4, arg));
 			break;
 		}
@@ -1252,7 +1252,7 @@ void StarbaseViewClass::Unknown_6A0590(const char *name)
 		RCamera->Remove();
 	}
 	{Vector3 color(0.0f, 0.0f, 0.0f);
-	Unknown68->Unknown_4909D0(name, color);
+	Unknown68->Load_Settings(name, color);
 	color.X = Unknown68->Unknown10.X; color.Y = Unknown68->Unknown10.Y; color.Z = Unknown68->Unknown10.Z;
 	Unknown70->Set_Ambient_Light(color);}
 	Unknown68->Unknown00->Set_Force_Visible(true);
@@ -1343,7 +1343,7 @@ void StarbaseViewClass::Unknown_6A0EC0()
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
-		if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515320() == 5) {
+		if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Get_Cursor() == 5) {
 			y = WWMath::Min(1.0f, y + 0.02f);
 		} else {
 			y = WWMath::Max(0.0f, y - 0.01f);
@@ -1355,7 +1355,7 @@ void StarbaseViewClass::Unknown_6A0EC0()
 // 0x6A0FD0: LOUNGE_NPC 82
 void StarbaseViewClass::Unknown_6A0FD0(LoungeNPCPacketClass *packet)
 {
-	Info = StarbaseInfoClass::Create(packet);
+	Info = StarbaseInfoClass::Create_From_Packet(packet);
 }
 
 // 0x6A1000: the 2-D sound name as +0x1C0, looped
@@ -1490,7 +1490,7 @@ void StarbaseViewClass::Unknown_6A1B80()
 		} else if (button == 2) {
 			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 12, ((ClientClass *)Client)->AvatarID, 0));
 		}
-		Unknown34->Unknown_5C();
+		Unknown34->Deactivate();
 	}
 }
 
@@ -1671,14 +1671,14 @@ void StarbaseViewClass::Unknown_6A2480()
 // 0x6A24C0: the room's 2-D sounds of section name, then its sounds at model's bones
 void StarbaseViewClass::Unknown_6A24C0(int room, RenderObjClass *model, const char *name)
 {
-	StarbaseSound.Load_Section(room, name);
-	StarbaseSound.Load_Section(room, model, name);
+	StarbaseSound.Load_Room_Sounds(room, name);
+	StarbaseSound.Load_Room_Sounds(room, model, name);
 }
 
 // 0x6A2500: the room's sounds at robj's bones
 void StarbaseViewClass::Unknown_6A2500(int room, RenderObjClass *robj, const char *name)
 {
-	StarbaseSound.Load_Section(room, robj, name);
+	StarbaseSound.Load_Room_Sounds(room, robj, name);
 }
 
 /*

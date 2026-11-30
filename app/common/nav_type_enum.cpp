@@ -70,9 +70,9 @@ bool String_To_Value(const char *text, NavType *v)
 // @0x846AE0
 char *Value_To_String(char *buf, int size, NavType v)
 {
-	FAIL_IF(v <= NAV_TYPE_INVALID) return(Bounded_Strcpy(buf, size, "invalid"));
-	FAIL_IF(v >= NAV_TYPE_COUNT) return(Bounded_Strcpy(buf, size, "invalid"));
-	Bounded_Strcpy(buf, size, NavTypeNames[v]);
+	FAIL_IF(v <= NAV_TYPE_INVALID) return(Safe_Strncpy(buf, size, "invalid"));
+	FAIL_IF(v >= NAV_TYPE_COUNT) return(Safe_Strncpy(buf, size, "invalid"));
+	Safe_Strncpy(buf, size, NavTypeNames[v]);
 	return(buf);
 }
 

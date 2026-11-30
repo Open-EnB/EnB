@@ -30,12 +30,12 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x89EBF0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x89E980
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Signature;	// +0x10  // NAME 3: the client's Print text 'Signature='
-	bool PlayerHasVisited;	// +0x14  // NAME 3: the client's Print text 'PlayerHasVisited='
-	int NavType;	// +0x18 (-1 by default)  // NAME 3: the client's Print text 'NavType='
-	bool IsHuge;	// +0x1C  // NAME 3: the client's Print text 'IsHuge='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	float Signature;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Signature='
+	bool PlayerHasVisited;	// +0x14  // NAME 2 gen: the client's Print text 'PlayerHasVisited='
+	int NavType;	// +0x18 (-1 by default)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NavType='
+	bool IsHuge;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'IsHuge='
+	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 154 (0x009A, ?): vtable 0xB0B4D4, constructor 0x89ED50, 0x14 bytes
@@ -48,10 +48,10 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A710 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89EEA0
 	virtual int Print(char *buffer, int len);	// +0x10 0x89EEC0
-	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x89ECE0
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x89ECE0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int Unknown10;	// +0x10
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int Channel;	// +0x10	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
 #endif

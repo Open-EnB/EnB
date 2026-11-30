@@ -22,41 +22,41 @@ class UIViewClass;
 class RenderObjClass;
 class FontSys;
 class UISliderGadget;
-class Unknown696810Class;
+class NewsListClass;
 
 // One row of the news list (0x0C bytes): its three text styles
 struct UIPTNewRowStruct  // NAME 1: neutral (D10)
 {
-	FontSys *Date;										// +0x00 ('Date_%02d_PT_NEWS')  // NAME 1: the style's name
-	FontSys *Location;									// +0x04 ('Location_%02d_PT_NEWS')  // NAME 1: the style's name
-	FontSys *Title;										// +0x08 ('Title_%02d_PT_NEWS')  // NAME 1: the style's name
+	FontSys *Date;										// +0x00 ('Date_%02d_PT_NEWS')  // NAME 3 agree qwen+sonnet: the style's name
+	FontSys *Location;									// +0x04 ('Location_%02d_PT_NEWS')  // NAME 3 agree qwen+sonnet: the style's name
+	FontSys *Title;										// +0x08 ('Title_%02d_PT_NEWS')  // NAME 3 agree qwen+sonnet: the style's name
 };
 
 // The news page (0xD4 bytes, tables 0xAF6244 / 0xAF6238 / 0xAF622C)
-class UIPTNewClass : public InterfaceClass	// NAME 3: class-from-file (D24) for app\Client\ui_ptnew.cpp
+class UIPTNewClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_ptnew.cpp
 {
 public:
 	UIPTNewClass(UIViewClass *view, LayerClass *layer);	// 0x5DF970  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~UIPTNewClass();							// 0x5DFBB0 (deleting 0x5DFB80)
 	virtual void Unknown_54();							// 0x5DFDC0 (the slot +0x10, as the base's)
-	virtual void Activate();							// 0x5DFDE0 (opens: the rows' styles and the buttons)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5E0180 (closes)
+	virtual void Activate();							// 0x5DFDE0 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x5E0180 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5E0260 (empty)
-	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 3: override of the NAME 5 virtual
-	void Unknown_5E03A0(int index);						// 0x5E03A0: an item selected  // NAME 1 [index]: neutral
+	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
+	void Select_Item(int index);						// 0x5E03A0: an item selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5E03A0: neutral
 	void Unknown_5E0470();								// 0x5E0470: the rows filled from the list
-	void Unknown_Make_Rows();							// (inline in 0x5DFDE0: a row per 'Date_%02d_PT_NEWS' style)  // NAME 1: neutral (D10)
-	void Unknown_Make_Buttons();						// (inline in 0x5DFDE0: the rows' and the page's buttons, once)  // NAME 1: neutral (D10)
+	void Make_Rows();							// (inline in 0x5DFDE0: a row per 'Date_%02d_PT_NEWS' style)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Rows: neutral (D10)
+	void Make_Buttons();						// (inline in 0x5DFDE0: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
-	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 1: what it holds
-	RenderObjClass *ListScreen;							// +0xA8 ('TLI11A')  // NAME 3: the G_ASSERT's
-	RenderObjClass *DescScreen;							// +0xAC ('TLI07A')  // NAME 3: the G_ASSERT's
-	UISliderGadget *Unknown0B0;				// +0xB0 (the list's scroll bar)
-	Unknown696810Class *Unknown0B4;						// +0xB4 (pt_data.cpp's news list)
-	std::vector<UIPTNewRowStruct *> Unknown0B8;			// +0xB8 (the rows)
-	int Unknown0C8;										// +0xC8 (the selected item, -1 none)
-	int Unknown0CC;										// +0xCC (the selected row)
-	bool Unknown0D0;									// +0xD0 (the buttons made)
+	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
+	RenderObjClass *ListScreen;							// +0xA8 ('TLI11A')  // NAME 2 builder: the G_ASSERT's
+	RenderObjClass *DescScreen;							// +0xAC ('TLI07A')  // NAME 2 builder: the G_ASSERT's
+	UISliderGadget *ScrollBar;				// +0xB0 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0B0
+	NewsListClass *NewsList;						// +0xB4 (pt_data.cpp's news list)	// NAME 3 agree qwen+sonnet; was Unknown0B4
+	std::vector<UIPTNewRowStruct *> Rows;			// +0xB8 (the rows)	// NAME 3 agree qwen+sonnet; was Unknown0B8
+	int SelectedItem;										// +0xC8 (the selected item, -1 none)	// NAME 3 agree qwen+sonnet; was Unknown0C8
+	int SelectedRow;										// +0xCC (the selected row)	// NAME 3 agree qwen+sonnet; was Unknown0CC
+	bool ButtonsMade;									// +0xD0 (the buttons made)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 };
 
 #endif

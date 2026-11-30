@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction): app\packets\pkdebug.cpp (the client's __FILE__).
-// DEBUG 26: a game id, a debug command (an index into DebugLabels) and its argument.
+// DEBUG 26: a game id, a debug command (an index into DebugCommandNames) and its argument.
 // Notes at the end of the file.
 #include "pkdebug.h"
 #include "..\shared\g_assert.h"
 #include <stdio.h>
 
 // The debug commands' names (Print's Command)
-static char *DebugLabels[] = {	// 0xBB3A74  // NAME 2: what it holds
+static char *DebugCommandNames[] = {	// 0xBB3A74  // NAME 3 agree qwen+sonnet; was DebugLabels: what it holds
 	"Create_Ship",
 	"Create_Planet",
 	"Create_Nebula",
@@ -44,7 +44,7 @@ static char *DebugLabels[] = {	// 0xBB3A74  // NAME 2: what it holds
 	"Set_super_client"
 };
 
-static const int label_count = sizeof(DebugLabels) / sizeof(DebugLabels[0]);	// NAME 5: the client's assert 'DebugIdx < label_count'
+static const int label_count = sizeof(DebugCommandNames) / sizeof(DebugCommandNames[0]);	// NAME 5: the client's assert 'DebugIdx < label_count'
 
 DebugPacketClass::DebugPacketClass(int game_id, int debug_idx, int user_data) :
 	GameID(game_id),
@@ -83,7 +83,7 @@ int DebugPacketClass::Print(char *buffer, int)
 	char *command = "unknown";
 	G_ASSERT(DebugIdx >= 0 && DebugIdx < label_count);
 	if (DebugIdx >= 0 && DebugIdx < label_count) {
-		command = DebugLabels[DebugIdx];
+		command = DebugCommandNames[DebugIdx];
 	}
 	return(sprintf(buffer, "%s {GameID=%d Command=%s UserData=%d}", "Debug", GameID, command, UserData));
 }

@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 19 (0x0013, TILT): vtable 0xB0BF88, constructor 0x8AAB50, 0x14 bytes
-class TiltPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name TILT (the Net-7 opcode table; no structure check)
+class TiltPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TILT (the Net-7 opcode table; no structure check)
 {
 public:
-	TiltPacketClass(int game_id, float intensity);	// 0x8AAAB0
+	TiltPacketClass(int game_id, float intensity);	// 0x8AAAB0	// NAME 3 agree qwen+sonnet
 	TiltPacketClass(PacketClass *raw);	// 0x8AAB50
 	virtual PacketClass *Encode();	// +0x04 0x8AABF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867BF0 (clientstub.cpp l.35)
@@ -30,8 +30,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AACE0
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AAB00
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Intensity;	// +0x10  // NAME 3: the client's Print text 'Intensity='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	float Intensity;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Intensity='
 };
 
 #endif

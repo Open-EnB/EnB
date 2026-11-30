@@ -22,10 +22,10 @@ class CullableClass;
 
 // rs_proj_sup.cpp's projector caster (0x45D9E0, vtable 0xAE80B0) and receiver (0x45DC80, vtable 0xAE80EC) RsTrackClass
 // makes (0x462470, 0x462530)
-class Unknown45D9E0Class : public ProjectionSourceClass	// NAME 1: neutral (D10)
+class ProjectionCasterClass : public ProjectionSourceClass	// NAME 3 agree qwen+sonnet; was Unknown45D9E0Class: neutral (D10)
 {
 public:
-	Unknown45D9E0Class(RsTrackClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager);	// 0x45D9E0 (0x24 bytes)  // NAME 1 [owner]: neutral; NAME 2 [def, manager]: the base's
+	ProjectionCasterClass(RsTrackClass *owner, ProjectionDefClass *def, ProjectionManagerClass *manager);	// 0x45D9E0 (0x24 bytes)  // NAME 1 [owner]: neutral; NAME 2 [def, manager]: the base's
 
 	virtual RenderObjClass *Peek_Render_Obj(void);					// 0x45DBB0
 	virtual Matrix3D Get_Transform(void);							// 0x45DBE0
@@ -46,7 +46,7 @@ public:
 	void Unknown_45DFC0(RenderInfoClass &rinfo);					// 0x45DFC0: pushes the projectors' material passes  // NAME 1 [rinfo]: the Render argument
 	void Unknown_45E030(RenderInfoClass &rinfo);					// 0x45E030: releases them, popping the passes  // NAME 1 [rinfo]: the Render argument
 
-	TexProjListClass ProjectorList;									// +0x18  // NAME 2: what it holds
+	TexProjListClass Projectors;									// +0x18  // NAME 3 agree qwen+sonnet; was ProjectorList: what it holds
 	RsTrackClass *Owner;											// +0x30  // NAME 2: what it points at
 };
 

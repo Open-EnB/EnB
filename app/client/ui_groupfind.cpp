@@ -21,19 +21,19 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 
-#define NUMBER_PLAYER_RACES		3	// NAME 3: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
-#define MAX_PLAYER_PROFESSIONS	3	// NAME 3: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
+
+
+
+
+
+
+
+
+
+#define NUMBER_PLAYER_RACES		3	// NAME 2 builder: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
+#define MAX_PLAYER_PROFESSIONS	3	// NAME 2 builder: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
 
 // The buttons' models and tooltips (0xB7FB40)
 static const char *Unknown_B7FB40[] = { "exit", "name", "rc", "level", NULL };	// NAME 1: neutral (D10)
@@ -53,47 +53,47 @@ UIGroupFindClass::UIGroupFindClass(SpaceClientClass *client) :
 	PlayersInfo(0),
 	Unknown148(0)
 {
-	memset(Unknown0A8, 0, sizeof(Unknown0A8));
-	memset(Unknown0B8, 0, sizeof(Unknown0B8));
+	memset(Buttons, 0, sizeof(Buttons));
+	memset(RowButtons, 0, sizeof(RowButtons));
 }
 
 
 // 0x599080
 UIGroupFindClass::~UIGroupFindClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x599260
 void UIGroupFindClass::Unknown_54()
 {
-	if (Unknown_98("tsi25a", "fa_tsi25a.ini")) {
+	if (Load_Interface_Mesh("tsi25a", "fa_tsi25a.ini")) {
 		int i;
 		for (i = 0; i < 4; i++) {
-			Unknown0A8[i] = Add_Button(i + 1, Unknown_B7FB40[i], NULL);
-			GadgetClass::Set_Tooltip(Unknown0A8[i], "UI_GROUPFIND", Unknown_B7FB40[i]);
+			Buttons[i] = Add_Button(i + 1, Unknown_B7FB40[i], NULL);
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_GROUPFIND", Unknown_B7FB40[i]);
 			if (i > 0) {
-				Unknown0A8[i]->Unknown2C_0A = true;
+				Buttons[i]->Unknown2C_0A = true;
 			}
 		}
 		char name[0x20];
 		for (i = 0; i < 8; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i + 1);
-			Unknown0B8[i] = Add_Button(i + 6, name, NULL);
-			GadgetClass::Set_Tooltip(Unknown0B8[i], "UI_FIND_LEAVE", "CLICK_TARGET");
-			Unknown0B8[i]->Unknown2C_0A = true;
+			RowButtons[i] = Add_Button(i + 6, name, NULL);
+			GadgetClass::Set_Tooltip(RowButtons[i], "UI_FIND_LEAVE", "CLICK_TARGET");
+			RowButtons[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_opt01", i + 1);
-			Unknown0D8[i].Name = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			RowTexts[i].Name = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "rc%02d_opt01", i + 1);
-			Unknown0D8[i].Class = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			RowTexts[i].Class = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "level%02d_opt01", i + 1);
-			Unknown0D8[i].Level = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			RowTexts[i].Level = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0xF, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -105,12 +105,12 @@ void UIGroupFindClass::Activate()
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
-		Unknown_599D00();
+		Clear_Players_Info();
 		Unknown_599E60();
 		Top = -1;
-		Unknown_599B10(0);
-		if (Unknown0A8[0]) {
-			((RenderObjGadgetClass *)Unknown0A8[0])->Unknown_66C360();
+		Set_Slider_Range(0);
+		if (Buttons[0]) {
+			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
 	}
 }
@@ -132,12 +132,12 @@ UIGroupFindPlayerInfoClass::~UIGroupFindPlayerInfoClass()
 
 
 // 0x599880
-void UIGroupFindClass::Unknown_5C()
+void UIGroupFindClass::Deactivate()
 {
 	if (Active) {
-		Unknown_599D00();
+		Clear_Players_Info();
 		Unknown_599E60();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 
 
 
@@ -161,13 +161,13 @@ bool UIGroupFindClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 2:
 		case 3:
 		case 4:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_599F30(key - 2);
+			Sort_Players(key - 2);
 			return(true);
 		case 6:
 		case 7:
@@ -185,9 +185,9 @@ bool UIGroupFindClass::Process_Input(int key)
 }
 
 // 0x599B10
-void UIGroupFindClass::Unknown_599B10(int count)
+void UIGroupFindClass::Set_Slider_Range(int count)
 {
-	Slider->Unknown_66FA90((float)count, 8.0f, true);
+	Slider->Set_Range((float)count, 8.0f, true);
 	Unknown_599B80();
 }
 
@@ -197,33 +197,33 @@ void UIGroupFindClass::Unknown_599B80()
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_599BC0();
+		Refresh_Rows();
 	}
 }
 
 // 0x599BC0
-void UIGroupFindClass::Unknown_599BC0()
+void UIGroupFindClass::Refresh_Rows()
 {
 	for (int i = 0; i < 8; i++) {
 		unsigned int index = Top + i;
 		if (index < PlayersInfo.size()) {
-			Unknown0D8[i].Name->Change_Text(PlayersInfo[index]->Name, 0);
-			Unknown0D8[i].Class->Change_Text(PlayersInfo[index]->Class, 0);
+			RowTexts[i].Name->Change_Text(PlayersInfo[index]->Name, 0);
+			RowTexts[i].Class->Change_Text(PlayersInfo[index]->Class, 0);
 			char level[0x10];
 			_snprintf(level, sizeof(level), "%d", PlayersInfo[index]->Level);
-			Unknown0D8[i].Level->Change_Text(level, 0);
-			Unknown0B8[i]->Enable(true);
+			RowTexts[i].Level->Change_Text(level, 0);
+			RowButtons[i]->Enable(true);
 		} else {
-			Unknown0D8[i].Name->Change_Text("", 0);
-			Unknown0D8[i].Class->Change_Text("", 0);
-			Unknown0D8[i].Level->Change_Text("", 0);
-			Unknown0B8[i]->Enable(false);
+			RowTexts[i].Name->Change_Text("", 0);
+			RowTexts[i].Class->Change_Text("", 0);
+			RowTexts[i].Level->Change_Text("", 0);
+			RowButtons[i]->Enable(false);
 		}
 	}
 }
 
 // 0x599D00
-void UIGroupFindClass::Unknown_599D00()
+void UIGroupFindClass::Clear_Players_Info()
 {
 	std::vector<UIGroupFindPlayerInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
@@ -246,9 +246,9 @@ void UIGroupFindClass::Unknown_599E60()
 
 
 // 0x599F30
-void UIGroupFindClass::Unknown_599F30(int sort)
+void UIGroupFindClass::Sort_Players(int sort)
 {
-	Unknown_599D00();
+	Clear_Players_Info();
 
 	for (std::list<UIGroupFindPlayerInfoClass *>::iterator node = Unknown148.begin(); node != Unknown148.end(); node++) {
 		UIGroupFindPlayerInfoClass *info = *node;
@@ -279,7 +279,7 @@ void UIGroupFindClass::Unknown_599F30(int sort)
 	}
 
 	Top = -1;
-	Unknown_599B10(PlayersInfo.size());
+	Set_Slider_Range(PlayersInfo.size());
 }
 
 // 0x59A1D0
@@ -289,14 +289,14 @@ void UIGroupFindClass::Unknown_59A1D0()
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
-		if (Unknown0B8[i]->Is_Over(x, y)) {
-			Unknown0D8[i].Name->Unknown_6CE910(true);
-			Unknown0D8[i].Class->Unknown_6CE910(true);
-			Unknown0D8[i].Level->Unknown_6CE910(true);
+		if (RowButtons[i]->Is_Over(x, y)) {
+			RowTexts[i].Name->Set_Has_Focus(true);
+			RowTexts[i].Class->Set_Has_Focus(true);
+			RowTexts[i].Level->Set_Has_Focus(true);
 		} else {
-			Unknown0D8[i].Name->Unknown_6CE910(false);
-			Unknown0D8[i].Class->Unknown_6CE910(false);
-			Unknown0D8[i].Level->Unknown_6CE910(false);
+			RowTexts[i].Name->Set_Has_Focus(false);
+			RowTexts[i].Class->Set_Has_Focus(false);
+			RowTexts[i].Level->Set_Has_Focus(false);
 		}
 	}
 }
@@ -359,7 +359,7 @@ void UIGroupFindClass::Unknown_59A290(int row)
 		ClientObjectClass *co = sclient->Find_Object(id);
 
 		FAIL_IF(!co) return;
-		targeting->Select_And_Set_Filter(co);
+		targeting->Select_Object(co);
 	}
 }
 
@@ -399,12 +399,12 @@ void UIGroupFindClass::Unknown_59A400(FindMemberPacketClass *packet)
 		for (std::list<FindMemberStruct *>::iterator it = packet->PlayerList.begin(); it != packet->PlayerList.end(); it++) {
 			FindMemberStruct *player = *it;
 			std::string name("Anonymous");
-			ClientObjectClass *co = sclient->Find_Object(player->Unknown00);
+			ClientObjectClass *co = sclient->Find_Object(player->ObjectID);
 			if (co) {
 				co->Get_Name(name);
 			}
 			UIGroupFindPlayerInfoClass *info = new UIGroupFindPlayerInfoClass;
-			info->ID = player->Unknown00;
+			info->ID = player->ObjectID;
 			info->Name = nstrdup(name.c_str());
 			int race = player->Unknown08;
 			FAIL_IF(race >= NUMBER_PLAYER_RACES) race = 0;
@@ -415,7 +415,7 @@ void UIGroupFindClass::Unknown_59A400(FindMemberPacketClass *packet)
 			info->Level = player->Unknown04;
 			Unknown148.push_back(info);
 		}
-		Unknown_599F30(2);
+		Sort_Players(2);
 	}
 }
 

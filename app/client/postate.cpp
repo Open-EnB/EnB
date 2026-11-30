@@ -16,7 +16,7 @@ bool Unknown_B9489E = true;		// (the type 4 and 8 updates test it)  // NAME 1: n
 bool Unknown_B9489F = true;		// (the update period's lag: 0x716F70)  // NAME 1: neutral (D10)
 bool Unknown_B948A0 = true;		// (0x7179A0: continue from Unknown24)  // NAME 1: neutral (D10)
 bool Unknown_B948A1 = true;		// (0x7179A0: 0x712DB0 rather than 0x7125F0)  // NAME 1: neutral (D10)
-unsigned int Unknown_BE71D4;	// (0x7179A0's blend time; .bss, set elsewhere?)  // NAME 1: neutral (D10)
+unsigned int State_Blend_Time;	// (0x7179A0's blend time; .bss, set elsewhere?)  // NAME 3 agree qwen+sonnet; was Unknown_BE71D4: neutral (D10)
 const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutral (D10)
 
 
@@ -47,13 +47,13 @@ const float Unknown_B026D0 = 150.0f;	// (0x716400 squares it)  // NAME 1: neutra
 
 
 
-UnknownB026ECClass::UnknownB026ECClass(PositionalStateClass *state) :
+ForwardingPositionalStateClass::ForwardingPositionalStateClass(PositionalStateClass *state) :
 	PositionState(state)
 {
 	G_ASSERT(PositionState);
 }
 
-UnknownB026ECClass::~UnknownB026ECClass()
+ForwardingPositionalStateClass::~ForwardingPositionalStateClass()
 {
 
 	G_ASSERT(PositionState);
@@ -61,31 +61,31 @@ UnknownB026ECClass::~UnknownB026ECClass()
 
 }
 
-int UnknownB026ECClass::Get_Type()
+int ForwardingPositionalStateClass::Get_Type()
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Get_Type());
 }
 
-Matrix3D UnknownB026ECClass::Unknown_08(int unknown)
+Matrix3D ForwardingPositionalStateClass::Unknown_08(int unknown)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Unknown_08(unknown));
 }
 
-Vector3 UnknownB026ECClass::Unknown_0C(int unknown)
+Vector3 ForwardingPositionalStateClass::Unknown_0C(int unknown)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Unknown_0C(unknown));
 }
 
-Vector3 UnknownB026ECClass::Unknown_10(int unknown)
+Vector3 ForwardingPositionalStateClass::Unknown_10(int unknown)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Unknown_10(unknown));
 }
 
-Vector3 UnknownB026ECClass::Unknown_14(int unknown)
+Vector3 ForwardingPositionalStateClass::Unknown_14(int unknown)
 {
 	G_ASSERT(PositionState);
 	return(PositionState->Unknown_14(unknown));
@@ -97,13 +97,13 @@ ConstantPositionalStateClass::ConstantPositionalStateClass(ConstantPositionalUpd
 {
 }
 
-void ConstantPositionalStateClass::Unknown_714D50(ConstantPositionalUpdatePacketClass *packet)
+void ConstantPositionalStateClass::Update(ConstantPositionalUpdatePacketClass *packet)
 {
 	Position = packet->Position;
 	Transform = Matrix3D(packet->Orientation, packet->Position);
 }
 
-Matrix3D Unknown714E10Struct::Unknown_714E10(int time)
+Matrix3D Unknown714E10Struct::Get_Transform(int time)
 {
 	Vector3 position = Unknown_714F40(time);
 	Matrix3D transform = Build_Matrix3D(Orientation);
@@ -120,30 +120,30 @@ Vector3 Unknown714E10Struct::Unknown_714F40(int time)
 	return(Position + Velocity * elapsed);
 }
 
-Vector3 Unknown714E10Struct::Unknown_714FE0(int time)
+Vector3 Unknown714E10Struct::Get_Velocity(int time)
 {
 	return(Velocity);
 }
 
-void Unknown714E10Struct::Unknown_715010(int time, const Matrix3D &transform)
+void Unknown714E10Struct::Set_Transform(int time, const Matrix3D &transform)
 {
 	Position = transform.Get_Translation();
 	Orientation = Build_Quaternion(transform);
 	Time = time;
 }
 
-void Unknown714E10Struct::Unknown_715090(int time, const Vector3 &position)
+void Unknown714E10Struct::Set_Position(int time, const Vector3 &position)
 {
 	Position = position;
 	Time = time;
 }
 
-void Unknown714E10Struct::Unknown_7150C0(int time, const Quaternion &orientation)
+void Unknown714E10Struct::Set_Orientation(int time, const Quaternion &orientation)
 {
 	Orientation = orientation;
 }
 
-void Unknown714E10Struct::Unknown_7150F0(int time, const Vector3 &velocity)
+void Unknown714E10Struct::Set_Velocity(int time, const Vector3 &velocity)
 {
 	Position = Unknown_714F40(time);
 	Velocity = velocity;
@@ -159,7 +159,7 @@ Vector3 Unknown714E10Struct::Unknown_7151D0(int time)
 	return(Position + Velocity * elapsed);
 }
 
-Unknown715270Class::Unknown715270Class(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation) :
+RelativePositionalStateClass::RelativePositionalStateClass(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation) :
 	Client(client),
 	GameID(game_id),
 	Offset(offset),
@@ -168,7 +168,7 @@ Unknown715270Class::Unknown715270Class(ClientClass *client, int game_id, const V
 {
 }
 
-PositionalStateClass *Unknown715270Class::Unknown_715360()
+PositionalStateClass *RelativePositionalStateClass::Unknown_715360()
 {
 	ClientObjectClass *object = Client->Find_Object(GameID);
 	if (!object) {
@@ -177,7 +177,7 @@ PositionalStateClass *Unknown715270Class::Unknown_715360()
 	return(object->PositionalState);
 }
 
-Vector3 Unknown715270Class::Unknown_0C(int time)
+Vector3 RelativePositionalStateClass::Unknown_0C(int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
@@ -187,14 +187,14 @@ Vector3 Unknown715270Class::Unknown_0C(int time)
 	return(Position + Offset);
 }
 
-Matrix3D Unknown715270Class::Unknown_08(int time)
+Matrix3D RelativePositionalStateClass::Unknown_08(int time)
 {
 	Matrix3D transform = Build_Matrix3D(Orientation);
 	transform.Set_Translation(Unknown_0C(time));
 	return(transform);
 }
 
-Vector3 Unknown715270Class::Unknown_10(int time)
+Vector3 RelativePositionalStateClass::Unknown_10(int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
@@ -203,7 +203,7 @@ Vector3 Unknown715270Class::Unknown_10(int time)
 	return(state->Unknown_10(time));
 }
 
-Vector3 Unknown715270Class::Unknown_1C(int time)
+Vector3 RelativePositionalStateClass::Unknown_1C(int time)
 {
 	PositionalStateClass *state = Unknown_715360();
 	if (!state) {
@@ -293,40 +293,40 @@ Matrix3D UnknownB027A0Class::Unknown_20(int time)
 	return(Matrix3D(orientation, position));
 }
 
-Unknown715AB0Class::Unknown715AB0Class(SimplePositionalUpdatePacketClass *packet)
+SimplePositionalStateClass::SimplePositionalStateClass(SimplePositionalUpdatePacketClass *packet)
 {
-	Extrap = new Unknown70F250Class(packet);
+	Extrap = new SimpleNodeClass(packet);
 }
 
-void Unknown715AB0Class::Unknown_715C20(SimplePositionalUpdatePacketClass *packet)
+void SimplePositionalStateClass::Unknown_715C20(SimplePositionalUpdatePacketClass *packet)
 {
 	unsigned int start = packet->TimeStamp;
 	unsigned int end = start + 2000;
-	Extrap = new Unknown7125F0Class(Extrap, new Unknown70F250Class(packet), start, end);
+	Extrap = new Unknown7125F0Class(Extrap, new SimpleNodeClass(packet), start, end);
 }
 
 PlanetPositionalStateClass::PlanetPositionalStateClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client) :
 	Client(client)
 {
-	Extrap = new Unknown713520Class(packet, Client);
+	Extrap = new PlanetOrbitNodeClass(packet, Client);
 }
 
-void PlanetPositionalStateClass::Unknown_715E60(PlanetPositionalUpdatePacketClass *packet)
+void PlanetPositionalStateClass::Update(PlanetPositionalUpdatePacketClass *packet)
 {
 	delete Extrap;
-	Extrap = new Unknown713520Class(packet, Client);
+	Extrap = new PlanetOrbitNodeClass(packet, Client);
 }
 
 ShipPositionalStateClass::ShipPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet) :
-	Period(time, 0, time + packet->UpdatePeriod * 2, packet->UpdatePeriod),
-	Unknown18(false)
+	UpdatePeriodLerp(time, 0, time + packet->UpdatePeriod * 2, packet->UpdatePeriod),
+	IsPlayer(false)
 {
-	Extrap = new Unknown710110Class(packet);
+	Extrap = new AdvancedNodeClass(packet);
 }
 
 ShipPositionalStateClass::ShipPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
-	Period(0, 0, 0, 0),
-	Unknown18(false)
+	UpdatePeriodLerp(0, 0, 0, 0),
+	IsPlayer(false)
 {
 	Extrap = new FormationNode(client, packet);
 }
@@ -336,9 +336,9 @@ void ShipPositionalStateClass::Unknown_716140(int time, AdvancedPositionalUpdate
 	if (Unknown_B9489E) {
 		Unknown_30(time, packet);
 		unsigned int period = packet->UpdatePeriod;
-		if (period != Period.EndValue) {
-			unsigned int value = Period.Get(time);
-			Period = UnknownLerpStruct(time, value, time + abs((int)(period - value)) * 2, period);
+		if (period != UpdatePeriodLerp.EndValue) {
+			unsigned int value = UpdatePeriodLerp.Get(time);
+			UpdatePeriodLerp = UnknownLerpStruct(time, value, time + abs((int)(period - value)) * 2, period);
 		}
 	}
 }
@@ -346,12 +346,12 @@ void ShipPositionalStateClass::Unknown_716140(int time, AdvancedPositionalUpdate
 void ShipPositionalStateClass::Unknown_716220(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet)
 {
 	if (Unknown_B9489E) {
-		unsigned int time = client->Unknown10BC;
+		unsigned int time = client->CurrentTime;
 		StateNode *next = new FormationNode(client, packet);
 		unsigned int end = time + 5000;
 		Extrap = new Unknown7125F0Class(Extrap, next, time, end);
-		unsigned int value = Period.Get(time);
-		Period = UnknownLerpStruct(time, value, time + value, 0);
+		unsigned int value = UpdatePeriodLerp.Get(time);
+		UpdatePeriodLerp = UnknownLerpStruct(time, value, time + value, 0);
 	}
 }
 
@@ -386,7 +386,7 @@ bool ShipPositionalStateClass::Unknown_716400(StateNode *extrap, int time, int o
 	if (moving != other_moving) {
 		return(false);
 	}
-	if (!Unknown18 && distance2 < 1000000.0f) {
+	if (!IsPlayer && distance2 < 1000000.0f) {
 		return(false);
 	}
 	return(true);
@@ -438,20 +438,20 @@ void ShipPositionalStateClass::Unknown_34(int time, AdvancedPositionalUpdatePack
 {
 	if (duration == 0) {
 		delete Extrap;
-		Extrap = new Unknown710110Class(packet);
+		Extrap = new AdvancedNodeClass(packet);
 		return;
 	}
-	StateNode *next = new Unknown710110Class(packet);
+	StateNode *next = new AdvancedNodeClass(packet);
 	unsigned int lag = Unknown_B9489F ? Unknown_38(time) : 0;
 	unsigned int start = ((unsigned int)time > packet->TimeStamp) ? time : packet->TimeStamp;
 	start -= lag;
 	unsigned int end = start + duration;
 	if (Unknown_716390(packet, next, start, end)) {
-		Extrap = new Unknown7119B0Class(Extrap, next, start, end);
+		Extrap = new HermiteBlendNodeClass(Extrap, next, start, end);
 	} else if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new Unknown7125F0Class(Extrap, next, start, end);
 	} else {
-		Extrap = new Unknown712DB0Class(Extrap, next, start, end);
+		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
 	}
 }
 
@@ -524,30 +524,30 @@ Matrix3D ShipPositionalStateClass::Unknown_20(int time)
 unsigned int ShipPositionalStateClass::Unknown_38(int time)
 {
 	if (Unknown_B9489F) {
-		return(Period.Get(time));
+		return(UpdatePeriodLerp.Get(time));
 	}
 	return(0);
 }
 
-Unknown717010Class::Unknown717010Class(int time, AdvancedPositionalUpdatePacketClass *packet) :
+PlayerPositionalStateClass::PlayerPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet) :
 	ShipPositionalStateClass(time, packet),
 	MovementID(packet->MovementID),
 	Unknown20(false),
 	Unknown24(Extrap)
 {
-	Unknown18 = true;
+	IsPlayer = true;
 }
 
-Unknown717010Class::Unknown717010Class(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
+PlayerPositionalStateClass::PlayerPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
 	ShipPositionalStateClass(client, packet),
 	MovementID(0),
 	Unknown20(false),
 	Unknown24(0)
 {
-	Unknown18 = true;
+	IsPlayer = true;
 }
 
-void Unknown717010Class::Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time)
+void PlayerPositionalStateClass::Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, int time)
 {
 	if (Unknown_B9489E) {
 		bool moving = packet->Is_Moving();
@@ -576,7 +576,7 @@ void Unknown717010Class::Unknown_717290(AdvancedPositionalUpdatePacketClass *pac
 	}
 }
 
-void Unknown717010Class::Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client)
+void PlayerPositionalStateClass::Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client)
 {
 	Unknown_716220(client, packet);
 	Unknown24 = 0;
@@ -918,7 +918,7 @@ void Unknown717010Class::Unknown_717400(FormationPositionalUpdatePacketClass *pa
 
 
 // 0x717430 (the six dead aux_data->Children.size() after the MaxSpeed find spend the inline budget: the Cast 0x546970 called out of line at the first three lookups, as the client's, 0x7179A0's device; D272)
-void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
+void PlayerPositionalStateClass::Unknown_717430(int unknown, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
 {
 	int count = 0;
 	float turn_rate_value = 0.0f;
@@ -994,12 +994,12 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 		return;
 	}
 	if (Unknown_B948A0 && Unknown24) {
-		StateNode *next = ((Unknown710110Class *)Unknown24)->Unknown_710260();
-		next->Set_Motion(time + (Unknown_BE71D4 >> 1), speed, acceleration, turn_rate, tilt_rate);
+		StateNode *next = ((AdvancedNodeClass *)Unknown24)->Unknown_710260();
+		next->Set_Motion(time + (State_Blend_Time >> 1), speed, acceleration, turn_rate, tilt_rate);
 		if (Unknown_B948A1) {
-			Extrap = new Unknown712DB0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + State_Blend_Time);
 		} else {
-			Extrap = new Unknown7125F0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new Unknown7125F0Class(Extrap, next, time, time + State_Blend_Time);
 		}
 		Unknown24 = next;
 	} else {
@@ -1010,7 +1010,7 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 }
 
 // 0x7179A0 (the five dead aux_data->Children.size() after the AutoLevel find spend the inline budget: its Cast 0x584FF0 called out of line, as the client's; D272)
-void Unknown717010Class::Unknown_7179A0(int unknown, DeltaContainer *aux_data, int time, bool level, bool auto_level)
+void PlayerPositionalStateClass::Unknown_7179A0(int unknown, DeltaContainer *aux_data, int time, bool level, bool auto_level)
 {
 	float zero = 0.0f;
 	float tilt_rate = 0.0f;
@@ -1026,17 +1026,17 @@ void Unknown717010Class::Unknown_7179A0(int unknown, DeltaContainer *aux_data, i
 		}
 	}
 	if (Unknown_B948A0 && Unknown24) {
-		StateNode *next = ((Unknown710110Class *)Unknown24)->Unknown_710260();
+		StateNode *next = ((AdvancedNodeClass *)Unknown24)->Unknown_710260();
 		if (level) {
-			next->Set_Motion(time + (Unknown_BE71D4 >> 1), 0, 0, &zero, 0);
+			next->Set_Motion(time + (State_Blend_Time >> 1), 0, 0, &zero, 0);
 		}
 		if (auto_level) {
-			next->End_Tilt(time + (Unknown_BE71D4 >> 1), tilt_rate);
+			next->End_Tilt(time + (State_Blend_Time >> 1), tilt_rate);
 		}
 		if (Unknown_B948A1) {
-			Extrap = new Unknown712DB0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + State_Blend_Time);
 		} else {
-			Extrap = new Unknown7125F0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new Unknown7125F0Class(Extrap, next, time, time + State_Blend_Time);
 		}
 		Unknown24 = next;
 	} else {
@@ -1056,39 +1056,39 @@ void Unknown717010Class::Unknown_7179A0(int unknown, DeltaContainer *aux_data, i
 	Unknown20 = true;
 }
 
-void Unknown717010Class::Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration)
+void PlayerPositionalStateClass::Unknown_34(int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration)
 {
 	if (duration == 0) {
 		delete Extrap;
-		Unknown24 = new Unknown710110Class(packet);
+		Unknown24 = new AdvancedNodeClass(packet);
 		Extrap = Unknown24;
 		return;
 	}
 	unsigned int start = ((unsigned int)time > packet->TimeStamp) ? time : packet->TimeStamp;
 	unsigned int end = start + duration;
-	StateNode *next = new Unknown710110Class(packet);
+	StateNode *next = new AdvancedNodeClass(packet);
 	Unknown24 = next;
 	if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new Unknown7125F0Class(Extrap, next, start, end);
 	} else {
-		Extrap = new Unknown712DB0Class(Extrap, next, start, end);
+		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
 	}
 }
 
-unsigned int Unknown717010Class::Unknown_38(int time)
+unsigned int PlayerPositionalStateClass::Unknown_38(int time)
 {
 	return(0);
 }
 
 
-Unknown717EF0Class::Unknown717EF0Class(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
+ComponentPositionalStateClass::ComponentPositionalStateClass(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
 {
 	Extrap = new ComponentNode(packet, client);
 	TractorID = packet->TractorID;
 	TractorEffectID = packet->TractorEffectID;
 }
 
-void Unknown717EF0Class::Unknown_718080(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
+void ComponentPositionalStateClass::Unknown_718080(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
 {
 	unsigned int start = packet->TimeStamp;
 	unsigned int end = start + 250;
@@ -1135,7 +1135,7 @@ Vector3 Unknown718160Class::Unknown_14(int time)
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-Unknown718510Class::Unknown718510Class(int start_time, int end_time, Vector3 start_up, Vector3 end_up, PositionalStateClass *state) :
+SplinePositionalStateClass::SplinePositionalStateClass(int start_time, int end_time, Vector3 start_up, Vector3 end_up, PositionalStateClass *state) :
 	StartTime(start_time),
 	EndTime(end_time),
 	StartUp(start_up),
@@ -1150,18 +1150,18 @@ Unknown718510Class::Unknown718510Class(int start_time, int end_time, Vector3 sta
 	Rate = 1.0f / (float)duration;
 }
 
-Unknown718510Class::~Unknown718510Class()
+SplinePositionalStateClass::~SplinePositionalStateClass()
 {
 	delete Spline;
 }
 
-int Unknown718510Class::Get_Type()
+int SplinePositionalStateClass::Get_Type()
 {
 	return(13);
 }
 
 // 0x718830 (the dead up.Y / up.Z re-assignments after Slerp and z built per component make VC6 load x.X before up in y's cross product and oolen before z.X / z.Y in z's Normalize, the client's operand orders; y by the out-parameter Cross_Product keeps the client's slots; attempts.py show 0x718830)
-Matrix3D Unknown718510Class::Unknown_08(int time)
+Matrix3D SplinePositionalStateClass::Unknown_08(int time)
 {
 	Vector3 position = Unknown_0C(time);
 	Vector3 x = Unknown_10(time);
@@ -1182,21 +1182,21 @@ Matrix3D Unknown718510Class::Unknown_08(int time)
 	return(transform);
 }
 
-Vector3 Unknown718510Class::Unknown_0C(int time)
+Vector3 SplinePositionalStateClass::Unknown_0C(int time)
 {
 	Vector3 position;
 	Spline->Evaluate((float)(unsigned int)(time - StartTime) * Rate, &position);
 	return(position);
 }
 
-Vector3 Unknown718510Class::Unknown_10(int time)
+Vector3 SplinePositionalStateClass::Unknown_10(int time)
 {
 	Vector3 velocity;
 	Spline->Evaluate_Derivative((float)(unsigned int)(time - StartTime) * Rate, &velocity);
 	return(velocity);
 }
 
-Vector3 Unknown718510Class::Unknown_14(int time)
+Vector3 SplinePositionalStateClass::Unknown_14(int time)
 {
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
@@ -1413,7 +1413,7 @@ void Unknown718D70Class::Unknown_30(int time, const Matrix3D &transform)
 
 
 
-Unknown7192A0Class::Unknown7192A0Class(RenderObjClass *render_object, PositionalStateClass *state, const char *bone_name) :
+BonePositionalStateClass::BonePositionalStateClass(RenderObjClass *render_object, PositionalStateClass *state, const char *bone_name) :
 	RenderObject(render_object),
 	BoneIndex(-1)
 {
@@ -1427,7 +1427,7 @@ Unknown7192A0Class::Unknown7192A0Class(RenderObjClass *render_object, Positional
 	}
 }
 
-int Unknown7192A0Class::Get_Type()
+int BonePositionalStateClass::Get_Type()
 {
 	return(15);
 }
@@ -1435,7 +1435,7 @@ int Unknown7192A0Class::Get_Type()
 
 
 
-Matrix3D Unknown7192A0Class::Unknown_08(int time)
+Matrix3D BonePositionalStateClass::Unknown_08(int time)
 {
 
 	G_ASSERT(RenderObject);
@@ -1451,7 +1451,7 @@ Matrix3D Unknown7192A0Class::Unknown_08(int time)
 
 
 
-Vector3 Unknown7192A0Class::Unknown_0C(int time)
+Vector3 BonePositionalStateClass::Unknown_0C(int time)
 {
 
 	G_ASSERT(RenderObject);
@@ -1461,12 +1461,12 @@ Vector3 Unknown7192A0Class::Unknown_0C(int time)
 	return(RenderObject->Get_Transform().Get_Translation());
 }
 
-Vector3 Unknown7192A0Class::Unknown_10(int time)
+Vector3 BonePositionalStateClass::Unknown_10(int time)
 {
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-Vector3 Unknown7192A0Class::Unknown_14(int time)
+Vector3 BonePositionalStateClass::Unknown_14(int time)
 {
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }

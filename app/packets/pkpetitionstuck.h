@@ -29,11 +29,11 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x89FA90
 	virtual int Print(char *buffer, int len);	// +0x10 0x89FAE0
 
-	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'GameID='
-	int GameID2;	// +0x10 (4 bytes as they are)  // NAME 2: Print's second 'GameID='
-	char *Subject;	// +0x14 (nstrdup'd)  // NAME 3: the client's Print text 'Subject ='
-	char *Complaint;	// +0x18 (nstrdup'd)  // NAME 3: the client's Print text 'Complaint ='
-	char *PlayerList;	// +0x1C (nstrdup'd)  // NAME 3: the client's Print text 'PlayerList ='
+	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	int GameID2;	// +0x10 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: Print's second 'GameID='
+	char *Subject;	// +0x14 (nstrdup'd)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Subject ='
+	char *Complaint;	// +0x18 (nstrdup'd)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Complaint ='
+	char *PlayerList;	// +0x1C (nstrdup'd)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerList ='
 };
 
 #endif

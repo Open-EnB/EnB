@@ -15,7 +15,7 @@ UIViewClass::UIViewClass(ClientTaskClass *task, int arg) :
 	Unknown24(NULL),
 	Unknown28(NULL),
 	Unknown2C(NULL),
-	Unknown30(NULL),
+	ToolTip(NULL),
 	Unknown34(NULL),
 	CameraEffects(NULL)
 {
@@ -39,7 +39,7 @@ void UIViewClass::Init()
 	Unknown28 = new CameraClass;
 	Unknown20 = Create_NEW(new CameraClass);
 	Unknown_40();
-	Unknown30 = new ToolTipClass(this);
+	ToolTip = new ToolTipClass(this);
 	Unknown34 = new ViewUnknown34Class(this, LayerClass(Unknown1C, Unknown20.Peek()));
 	Unknown34->Unknown_54();
 	Unknown_6B4940(Unknown34);
@@ -120,8 +120,8 @@ int UIViewClass::Render(bool on)
 // 0x65B470: slot +0x14: the interface object, the +0x30 object, then the base
 void UIViewClass::Process()
 {
-	Unknown34->Unknown_588870();
-	Unknown30->Unknown_6AB5B0();
+	Unknown34->Update_Browser();
+	ToolTip->Update();
 	ViewClass::Process();
 }
 
@@ -129,10 +129,10 @@ void UIViewClass::Process()
 void UIViewClass::Shutdown()
 {
 	ViewClass::Shutdown();
-	Unknown34->Unknown_5C();
+	Unknown34->Deactivate();
 	REF_PTR_RELEASE(Unknown34);
-	delete Unknown30;
-	Unknown30 = NULL;
+	delete ToolTip;
+	ToolTip = NULL;
 	if (Unknown24) {
 		Unknown24->Release_Ref();
 		Unknown24 = NULL;
@@ -232,22 +232,22 @@ bool UIViewClass::Unknown_65B570()
 {
 	CameraClass *camera = (CameraClass *)Unknown_54();
 	FAIL_IF(!camera) {
-		Unknown38.Set(-1.0f, -1.0f);
-		Unknown40.Set(1.0f, 1.0f);
+		ViewPlaneMin.Set(-1.0f, -1.0f);
+		ViewPlaneMax.Set(1.0f, 1.0f);
 		return(false);
 	}
-	camera->Get_View_Plane(Unknown38, Unknown40);
+	camera->Get_View_Plane(ViewPlaneMin, ViewPlaneMax);
 	float z = camera->Get_Frustum().CameraTransform.Get_Z_Translation();
-	Unknown38 *= z;
-	Unknown40 *= z;
+	ViewPlaneMin *= z;
+	ViewPlaneMax *= z;
 	return(true);
 }
 
 // 0x65B610: the view plane
 void UIViewClass::Unknown_65B610(Vector2 &min, Vector2 &max)
 {
-	min = Unknown38;
-	max = Unknown40;
+	min = ViewPlaneMin;
+	max = ViewPlaneMax;
 }
 
 
@@ -255,10 +255,10 @@ void UIViewClass::Unknown_65B610(Vector2 &min, Vector2 &max)
 void UIViewClass::Unknown_65B650(const Vector2 &norm, Vector2 *coords)
 {
 	FAIL_IF(!coords) {return;}
-	coords->X = (Unknown40.X - Unknown38.X) * norm.X;
-	coords->X += Unknown38.X;
-	coords->Y = (Unknown38.Y - Unknown40.Y) * norm.Y;
-	coords->Y += Unknown40.Y;
+	coords->X = (ViewPlaneMax.X - ViewPlaneMin.X) * norm.X;
+	coords->X += ViewPlaneMin.X;
+	coords->Y = (ViewPlaneMin.Y - ViewPlaneMax.Y) * norm.Y;
+	coords->Y += ViewPlaneMax.Y;
 }
 
 
@@ -267,17 +267,17 @@ void UIViewClass::Unknown_65B6C0(const Vector2 &coords, Vector2 *norm)
 {
 	FAIL_IF(!norm) {return;}
 
-	float width = Unknown40.X - Unknown38.X;
+	float width = ViewPlaneMax.X - ViewPlaneMin.X;
 	FAIL_IF(width == 0.0f) {return;}
 
-	float height = Unknown40.Y - Unknown38.Y;
+	float height = ViewPlaneMax.Y - ViewPlaneMin.Y;
 	FAIL_IF(height == 0.0f) {return;}
-	norm->X = (coords.X - Unknown38.X) / width;
-	norm->Y = (coords.Y - Unknown40.Y) / height;
+	norm->X = (coords.X - ViewPlaneMin.X) / width;
+	norm->Y = (coords.Y - ViewPlaneMax.Y) / height;
 }
 
 // 0x65B7A0
-bool UIViewClass::Unknown_65B7A0(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
+bool UIViewClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
 {
 	if (Unknown1C) {
 		return(((InterfaceSceneClass *)Unknown1C)->Add_PIP_Scene(scene, camera, poly_budget, sort_level));
@@ -286,7 +286,7 @@ bool UIViewClass::Unknown_65B7A0(const RefCountPtr<SimpleSceneClass> &scene, con
 }
 
 // 0x65B7E0
-bool UIViewClass::Unknown_65B7E0(const RefCountPtr<SimpleSceneClass> &scene)
+bool UIViewClass::Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 {
 	if (Unknown1C) {
 		return(((InterfaceSceneClass *)Unknown1C)->Remove_PIP_Scene(scene));

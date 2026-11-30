@@ -25,13 +25,13 @@
 #include "..\shared\unknown_4fac20.h"	// String_Get_Token 0x4FB810 (0x81D290)
 #include "..\shared\auth_product.h"
 // One member of the list (0x20 bytes; the window's +0xCC and +0xDC hold them)
-class UIGuildMemberClass	// NAME 1: neutral, after ui_friends.h's FriendsInfoClass
+class UIGuildMemberClass	// NAME 3 agree qwen+sonnet: neutral, after ui_friends.h's FriendsInfoClass
 {
 public:
 	UIGuildMemberClass() : Name(""), Location("") {}	// (inline: 0x81AEB0, 0x81C380)
 	~UIGuildMemberClass() {}							// 0x81AD80 (inline, called out of line; deleting 0x81AD50)
 	std::string Name;									// +0x00 (the rows' 'name%02d_TSI35a')  // NAME 2: its style's
-	std::string Location;								// +0x10 ('LOCATION%02d_TSI35a'; '(offline)')  // NAME 2: its style's
+	std::string Location;								// +0x10 ('LOCATION%02d_TSI35a'; '(offline)')  // NAME 3 agree qwen+sonnet: its style's
 };
 
 #include "ui_guild.h"	// UIGuildClass, the guild window (its declaration, moved out of this file for cpacket.cpp and sclient.cpp)
@@ -87,20 +87,20 @@ public:
 
 
 
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 
 // The buttons' tooltips (0xBA7F10)
-static const char *Unknown_BA7F10[13] = { "EXIT", "RECRUIT", "REMOVE", "PROMOTE", "DEMOTE", "DISBAND", "TAG", "MESSAGE", "MAKE_PUBLIC", "MAKE_PRIVATE", "LEAVE", "CONTRIBUTION", "STATS" };	// NAME 1: neutral (D10)
+static const char *ButtonTooltips[13] = { "EXIT", "RECRUIT", "REMOVE", "PROMOTE", "DEMOTE", "DISBAND", "TAG", "MESSAGE", "MAKE_PUBLIC", "MAKE_PRIVATE", "LEAVE", "CONTRIBUTION", "STATS" };	// NAME 3 agree qwen+sonnet; was Unknown_BA7F10: neutral (D10)
 
 // 0x8192C0
-std::string Unknown_8192C0(const char *format, ...)	// NAME 1: neutral (D10): ui_log.cpp and the guild windows' printf into a std::string
+std::string Format_String(const char *format, ...)	// NAME 3 agree qwen+sonnet; was Unknown_8192C0: neutral (D10): ui_log.cpp and the guild windows' printf into a std::string
 {
 	char buffer[256];
 	va_list va;
@@ -111,15 +111,15 @@ std::string Unknown_8192C0(const char *format, ...)	// NAME 1: neutral (D10): ui
 }
 
 // One member deleted (inline)
-static inline void Unknown_Delete_Member(UIGuildMemberClass *member)	// NAME 1 [Unknown_Delete_Member, member]: neutral
+static inline void Delete_Member(UIGuildMemberClass *member)	// NAME 3 agree qwen+sonnet [member 1 neutral]; was Unknown_Delete_Member: neutral
 {
 	delete member;
 }
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+
 
 // The buttons' models (0xBA7ED8)
-static const char *Unknown_BA7ED8[13] = { "EXIT", "Recruit", "Remove", "Promote", "Demote", "Disband", "Tag", "Message", "Public", "Private", "Leave", "Contributions", "ShowStats" };	// NAME 1: neutral (D10)
+static const char *ButtonModels[13] = { "EXIT", "Recruit", "Remove", "Promote", "Demote", "Disband", "Tag", "Message", "Public", "Private", "Leave", "Contributions", "ShowStats" };	// NAME 3 agree qwen+sonnet; was Unknown_BA7ED8: neutral (D10)
 
 // 0x819420
 UIGuildClass::UIGuildClass(SpaceClientClass *client) :
@@ -127,63 +127,63 @@ UIGuildClass::UIGuildClass(SpaceClientClass *client) :
 	Slider(NULL),
 	Top(0),
 	Selection(-1),
-	Unknown0AC(""),
+	SelectedName(""),
 	Unknown0C8(0),
-	Unknown0CC(),
+	SortedMembers(),
 	Unknown0DC(),
-	Unknown170(0),
-	Unknown174(-1),
-	Unknown178(-1),
-	Unknown17C(-1),
-	Unknown180()
+	RankRights(0),
+	PromoteLimit(-1),
+	RemoveLimit(-1),
+	DemoteLimit(-1),
+	RankNames()
 {
-	memset(Unknown0E8, 0, sizeof(Unknown0E8));
+	memset(Buttons, 0, sizeof(Buttons));
 	memset(Unknown11C, 0, sizeof(Unknown11C));
 	for (int i = 0; i < 7; i++) {
-		Unknown138[i] = NULL;
-		Unknown154[i] = NULL;
+		NameFonts[i] = NULL;
+		LocationFonts[i] = NULL;
 	}
 }
 
 // 0x8196D0
 UIGuildClass::~UIGuildClass()
 {
-	Unknown0BC = NULL;
-	Unknown0C0 = NULL;
-	Unknown0C4 = NULL;
-	Unknown_5C();
+	GuildListWindow = NULL;
+	LongEntry = NULL;
+	ShortEntry = NULL;
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x8199F0
 void UIGuildClass::Unknown_54()
 {
-	if (Unknown_98("tsi35a", "fa_tsi35a.ini")) {
+	if (Load_Interface_Mesh("tsi35a", "fa_tsi35a.ini")) {
 		int i;
 		for (i = 0; i < 13; i++) {
-			Unknown0E8[i] = Add_Button(i + 1, Unknown_BA7ED8[i], NULL);
-			GadgetClass::Set_Tooltip(Unknown0E8[i], "UI_GUILD", Unknown_BA7F10[i]);
+			Buttons[i] = Add_Button(i + 1, ButtonModels[i], NULL);
+			GadgetClass::Set_Tooltip(Buttons[i], "UI_GUILD", ButtonTooltips[i]);
 		}
 		for (i = 0; i < 7; i++) {
 			char name[0x20];
 			_snprintf(name, sizeof(name), "NAME%02d", i);
 			Unknown11C[i] = Add_Button(i + 15, name, NULL);
 			Unknown11C[i]->Unknown2C_0A = true;
-			Unknown138[i] = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_8192C0("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
-			Unknown154[i] = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_8192C0("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
+			NameFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
+			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}
-		Unknown0BC = Create_Get(new UIGuildListClass(Client->As_Space_Client()));
-		Unknown0BC->Unknown_54();
-		Unknown0C0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 2, 0xFE));
-		Unknown0C0->Unknown_54();
-		Unknown0C0->Unknown0CD = false;
-		Unknown0C4 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
-		Unknown0C4->Unknown_54();
-		Unknown0C4->Unknown0CD = true;
+		GuildListWindow = Create_Get(new UIGuildListClass(Client->As_Space_Client()));
+		GuildListWindow->Unknown_54();
+		LongEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 2, 0xFE));
+		LongEntry->Unknown_54();
+		LongEntry->ConvertText = false;
+		ShortEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
+		ShortEntry->Unknown_54();
+		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -195,41 +195,41 @@ void UIGuildClass::Activate()
 	if (!Is_Active()) {
 		ChatPanelUIBase::Activate();
 		std::vector<UIGuildMemberClass *>::iterator it;
-		for (it = Unknown0CC.begin(); it != Unknown0CC.end(); it++) {
-			Unknown_Delete_Member(*it);
+		for (it = SortedMembers.begin(); it != SortedMembers.end(); it++) {
+			Delete_Member(*it);
 		}
-		Unknown0CC.clear();
-		Unknown_81AE10(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size(); Unknown0CC.size();	// dead reads (D272)
+		SortedMembers.clear();
+		Unknown_81AE10(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size(); SortedMembers.size();	// dead reads (D272)
 		Selection = -1;
 		Top = -1;
 		Unknown_81AAD0(0);
-		Unknown0AC = "";
-		if (Unknown0E8[0]) {
-			((RenderObjGadgetClass *)Unknown0E8[0])->Unknown_66C360();
+		SelectedName = "";
+		if (Buttons[0]) {
+			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
 		if (!Client->As_Space_Client()->Unknown_728300()) {
-			Unknown0C0->Unknown_64A270("Create a new Guild");
-			Unknown0C0->Activate();
-			Unknown0C0->Unknown_64A2B0("");
+			LongEntry->Unknown_64A270("Create a new Guild");
+			LongEntry->Activate();
+			LongEntry->Unknown_64A2B0("");
 			Unknown0C8 = 24;
-			Unknown_81BA60(false);
+			Update_Buttons(false);
 			InterfaceMesh->Set_Hidden(true);
 			return;
 		}
-		Unknown_81BFD0();
-		Unknown_81BF40();
-		Unknown_81BA60(true);
+		Request_Rank_Names();
+		Request_Member_List();
+		Update_Buttons(true);
 	}
 }
 
 // 0x81A200
-void UIGuildClass::Unknown_5C()
+void UIGuildClass::Deactivate()
 {
 	if (Active) {
-		Unknown_81BA60(false);
-		Unknown_81AC90();
+		Update_Buttons(false);
+		Clear_Members();
 		Unknown_81AE10();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -239,15 +239,15 @@ void UIGuildClass::Unknown_60()
 	Unknown_81AB50();
 	Unknown_81B350();
 	Unknown_81CB90();
-	if (Client->As_Space_Client()->Unknown_728300() && Unknown0BC && Unknown0BC->Active) {
-		if (Unknown0BC->Unknown0A8 == 1) {
-			Unknown0BC->Unknown_5C();
-		} else if (Unknown0BC->Unknown0A8 == 2) {
-			Unknown0BC->Unknown_5C();
+	if (Client->As_Space_Client()->Unknown_728300() && GuildListWindow && GuildListWindow->Active) {
+		if (GuildListWindow->State == 1) {
+			GuildListWindow->Deactivate();
+		} else if (GuildListWindow->State == 2) {
+			GuildListWindow->Deactivate();
 		}
 	}
 	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Unknown_728300()) {
-		Unknown_5C();
+		Deactivate();
 		Closed = 1;
 	}
 }
@@ -259,40 +259,40 @@ bool UIGuildClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			Unknown0C8 = 2;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0C4->Unknown_64A270("Recruit Member");
-			Unknown0C4->Activate();
-			Unknown0C4->Unknown_64A2B0("");
-			Unknown_81BA60(false);
+			ShortEntry->Unknown_64A270("Recruit Member");
+			ShortEntry->Activate();
+			ShortEntry->Unknown_64A2B0("");
+			Update_Buttons(false);
 			return(true);
 		case 8:
 			Unknown0C8 = 8;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0C0->Unknown_64A270("Enter Guild Message");
-			Unknown0C0->Activate();
-			Unknown0C0->Unknown_64A2B0("");
-			Unknown_81BA60(false);
+			LongEntry->Unknown_64A270("Enter Guild Message");
+			LongEntry->Activate();
+			LongEntry->Unknown_64A2B0("");
+			Update_Buttons(false);
 			return(true);
 		case 13:
 			Unknown0C8 = 13;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0C0->Unknown_64A270("Enter Guild Name");
-			Unknown0C0->Activate();
-			Unknown0C0->Unknown_64A2B0("");
-			Unknown_81BA60(false);
+			LongEntry->Unknown_64A270("Enter Guild Name");
+			LongEntry->Activate();
+			LongEntry->Unknown_64A2B0("");
+			Update_Buttons(false);
 			return(true);
 		case 7:
 			Unknown0C8 = 7;
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0C4->Unknown_64A270("Set Member Tag");
-			Unknown0C4->Activate();
-			Unknown0C4->Unknown_64A2B0("");
-			Unknown_81BA60(false);
+			ShortEntry->Unknown_64A270("Set Member Tag");
+			ShortEntry->Activate();
+			ShortEntry->Unknown_64A2B0("");
+			Update_Buttons(false);
 			return(true);
 		case 3:
 		case 4:
@@ -325,7 +325,7 @@ bool UIGuildClass::Process_Input(int key)
 		case 20:
 		case 21:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_81B3F0(key - 15); Unknown0CC.size();	// dead read (D130)
+			Select_Row(key - 15); SortedMembers.size();	// dead read (D130)
 			return(true);
 	}
 	return(false);
@@ -335,14 +335,14 @@ bool UIGuildClass::Process_Input(int key)
 void UIGuildClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		if (Unknown0BC) {
-			Unknown0BC->Unknown_7C(view, false);
+		if (GuildListWindow) {
+			GuildListWindow->Unknown_7C(view, false);
 		}
-		if (Unknown0C0) {
-			Unknown0C0->Unknown_7C(view, false);
+		if (LongEntry) {
+			LongEntry->Unknown_7C(view, false);
 		}
-		if (Unknown0C4) {
-			Unknown0C4->Unknown_7C(view, false);
+		if (ShortEntry) {
+			ShortEntry->Unknown_7C(view, false);
 		}
 		InterfaceClass::Unknown_7C(view, arg);
 	}
@@ -351,7 +351,7 @@ void UIGuildClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x81AAD0
 void UIGuildClass::Unknown_81AAD0(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_81AB50();
 }
 
@@ -361,36 +361,36 @@ void UIGuildClass::Unknown_81AB50()
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_81ABA0();
+		Refresh_Rows();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x81ABA0
-void UIGuildClass::Unknown_81ABA0()
+void UIGuildClass::Refresh_Rows()
 {
 	for (int i = 0; i < 7; i++) {
-		unsigned int index = Top + i;
-		if (index < Unknown0CC.size()) {
-			Unknown138[i]->Change_Text(Unknown0CC[index]->Name.c_str(), 0);
-			Unknown154[i]->Change_Text(Unknown0CC[index]->Location.c_str(), 0);
+		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet
+		if (index < SortedMembers.size()) {
+			NameFonts[i]->Change_Text(SortedMembers[index]->Name.c_str(), 0);
+			LocationFonts[i]->Change_Text(SortedMembers[index]->Location.c_str(), 0);
 			Unknown11C[i]->Enable(true);
 		} else {
-			Unknown138[i]->Change_Text(" ", 0);
-			Unknown154[i]->Change_Text(" ", 0);
+			NameFonts[i]->Change_Text(" ", 0);
+			LocationFonts[i]->Change_Text(" ", 0);
 			Unknown11C[i]->Enable(false);
 		}
 	}
 }
 
 // 0x81AC90
-void UIGuildClass::Unknown_81AC90()
+void UIGuildClass::Clear_Members()
 {
 	std::vector<UIGuildMemberClass *>::iterator it;
-	for (it = Unknown0CC.begin(); it != Unknown0CC.end(); it++) {
-		Unknown_Delete_Member(*it);
+	for (it = SortedMembers.begin(); it != SortedMembers.end(); it++) {
+		Delete_Member(*it);
 	}
-	std::vector<UIGuildMemberClass *> &v = Unknown0CC; v.erase(v.begin(), v.end());
+	std::vector<UIGuildMemberClass *> &v = SortedMembers; v.erase(v.begin(), v.end());
 }
 
 // 0x81AE10
@@ -406,11 +406,11 @@ void UIGuildClass::Unknown_81AE10()
 // 0x81AEB0
 void UIGuildClass::Unknown_81AEB0()
 {
-	Unknown_81AC90();
+	Clear_Members();
 	for (std::list<UIGuildMemberClass *>::iterator node = Unknown0DC.begin(); node != Unknown0DC.end(); node++) {
 		UIGuildMemberClass *info = *node;
 		std::vector<UIGuildMemberClass *>::iterator pos;
-		for (pos = Unknown0CC.begin(); pos != Unknown0CC.end(); pos++) {
+		for (pos = SortedMembers.begin(); pos != SortedMembers.end(); pos++) {
 			UIGuildMemberClass *other = *pos;
 			bool offline = strstr(info->Location.c_str(), "(offline)") != NULL;
 			bool other_offline = strstr(other->Location.c_str(), "(offline)") != NULL;
@@ -427,20 +427,20 @@ void UIGuildClass::Unknown_81AEB0()
 		UIGuildMemberClass *member = new UIGuildMemberClass();
 		member->Name = info->Name;
 		member->Location = info->Location;
-		Unknown0CC.insert(pos, member);
+		SortedMembers.insert(pos, member);
 	}
-	if (Unknown0AC.size() != 0) {
+	if (SelectedName.size() != 0) {
 		int i = 0;
 		for (;;) {
-			if (i < (int)Unknown0CC.size()) {
-				if (Unknown0AC == Unknown0CC[i]->Name) {
+			if (i < (int)SortedMembers.size()) {
+				if (SelectedName == SortedMembers[i]->Name) {
 					Selection = i;
 					break;
 				}
 				i++;
 			} else {
-				Unknown0AC.max_size();	// dead read (D272): the clear's terminator store [ecx+eax] as the client
-				Unknown0AC = "";
+				SelectedName.max_size();	// dead read (D272): the clear's terminator store [ecx+eax] as the client
+				SelectedName = "";
 				Selection = -1;
 				break;
 			}
@@ -448,14 +448,14 @@ void UIGuildClass::Unknown_81AEB0()
 	} else {
 		Selection = -1;
 	}
-	int last = Unknown0CC.size() - 1;
+	int last = SortedMembers.size() - 1;
 	Top = (Top < last) ? Top : last;
-	Unknown_81AAD0(Unknown0CC.size());
-	Unknown0E8[3]->Enable(false);
-	Unknown0E8[4]->Enable(false);
-	Unknown0E8[2]->Enable(false);
-	Unknown0E8[6]->Enable(false);
-	Unknown0E8[11]->Enable(false);
+	Unknown_81AAD0(SortedMembers.size());
+	Buttons[3]->Enable(false);
+	Buttons[4]->Enable(false);
+	Buttons[2]->Enable(false);
+	Buttons[6]->Enable(false);
+	Buttons[11]->Enable(false);
 }
 
 // 0x81B350
@@ -466,44 +466,44 @@ void UIGuildClass::Unknown_81B350()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
-			Unknown138[i]->Unknown_6CE910(true);
-			Unknown154[i]->Unknown_6CE910(true);
+			NameFonts[i]->Set_Has_Focus(true);
+			LocationFonts[i]->Set_Has_Focus(true);
 		} else {
-			Unknown138[i]->Unknown_6CE910(false);
-			Unknown154[i]->Unknown_6CE910(false);
+			NameFonts[i]->Set_Has_Focus(false);
+			LocationFonts[i]->Set_Has_Focus(false);
 		}
 	}
 }
 
 // 0x81B3F0
-void UIGuildClass::Unknown_81B3F0(int index)
+void UIGuildClass::Select_Row(int index)
 {
 	Selection = Top + index;
-	if (Selection >= 0 && Selection < (int)Unknown0CC.size()) {
-		Unknown0AC = Unknown0CC[Selection]->Name;
-		Unknown_81BA60(true);
+	if (Selection >= 0 && Selection < (int)SortedMembers.size()) {
+		SelectedName = SortedMembers[Selection]->Name;
+		Update_Buttons(true);
 	}
 }
 
 // 0x81B610
 void UIGuildClass::Unknown_81B610(int key)
 {
-	if (Selection >= 0 && Selection < (int)Unknown0CC.size()) {
-		std::string name = Unknown0CC[Selection]->Name;
+	if (Selection >= 0 && Selection < (int)SortedMembers.size()) {
+		std::string name = SortedMembers[Selection]->Name;
 		switch (key) {
 			case 3:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc remove %s", name.c_str()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc remove %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 4:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc promote %s", name.c_str()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc promote %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 5:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc demote %s", name.c_str()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc demote %s", name.c_str()).c_str(), 3, NULL));
 				break;
 			case 12:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
-				if (Unknown0BC->Is_Active()) {
-					Unknown0BC->Unknown_5C();
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
+				if (GuildListWindow->Is_Active()) {
+					GuildListWindow->Deactivate();
 				}
 				break;
 		}
@@ -511,16 +511,16 @@ void UIGuildClass::Unknown_81B610(int key)
 }
 
 // 0x81BA60
-void UIGuildClass::Unknown_81BA60(bool on)
+void UIGuildClass::Update_Buttons(bool on)
 {
 	int i;
 	for (i = 0; i < 13; i++) {
-		if (Unknown0E8[i]) {
-			Unknown0E8[i]->Enable(on);
+		if (Buttons[i]) {
+			Buttons[i]->Enable(on);
 			if (on) {
-				GadgetClass::Set_Tooltip(Unknown0E8[i], "UI_GUILD", Unknown_BA7F10[i]);
+				GadgetClass::Set_Tooltip(Buttons[i], "UI_GUILD", ButtonTooltips[i]);
 			} else {
-				Unknown0E8[i]->Set_Unknown14(NULL);
+				Buttons[i]->Set_Unknown14(NULL);
 			}
 		}
 	}
@@ -530,61 +530,61 @@ void UIGuildClass::Unknown_81BA60(bool on)
 		}
 	}
 	if (on && Client->As_Space_Client()->Unknown_728300()) {
-		Unknown0E8[12]->Enable(Unknown170 & 1);
-		Unknown0E8[10]->Enable((Unknown170 >> 2) & 1);
-		Unknown0E8[1]->Enable((Unknown170 >> 3) & 1);
-		Unknown0E8[2]->Enable((Unknown170 >> 4) & 1);
-		Unknown0E8[7]->Enable((Unknown170 >> 5) & 1);
-		Unknown0E8[5]->Enable((Unknown170 >> 8) & 1);
-		Unknown0E8[8]->Enable((Unknown170 >> 10) & 1);
-		Unknown0E8[9]->Enable((Unknown170 >> 11) & 1);
+		Buttons[12]->Enable(RankRights & 1);
+		Buttons[10]->Enable((RankRights >> 2) & 1);
+		Buttons[1]->Enable((RankRights >> 3) & 1);
+		Buttons[2]->Enable((RankRights >> 4) & 1);
+		Buttons[7]->Enable((RankRights >> 5) & 1);
+		Buttons[5]->Enable((RankRights >> 8) & 1);
+		Buttons[8]->Enable((RankRights >> 10) & 1);
+		Buttons[9]->Enable((RankRights >> 11) & 1);
 	}
 	if (Selection < 0) {
-		Unknown0E8[2]->Enable(false);
-		Unknown0E8[3]->Enable(false);
-		Unknown0E8[4]->Enable(false);
-		Unknown0E8[6]->Enable(false);
-		Unknown0E8[11]->Enable(false);
-		Unknown_81ABA0();
+		Buttons[2]->Enable(false);
+		Buttons[3]->Enable(false);
+		Buttons[4]->Enable(false);
+		Buttons[6]->Enable(false);
+		Buttons[11]->Enable(false);
+		Refresh_Rows();
 		return;
 	}
-	int rank = Unknown_81C930(Unknown0CC[Selection]->Location);
+	int rank = Get_Rank_Number(SortedMembers[Selection]->Location);
 	int own = Client->As_Space_Client()->Unknown_728370();
-	Unknown0E8[3]->Enable(rank < Unknown174 && rank < own);
-	Unknown0E8[2]->Enable(rank <= Unknown178 && rank <= own);
-	Unknown0E8[4]->Enable(rank > Unknown17C && rank < own);
-	Unknown0E8[6]->Enable((Unknown170 >> 9) & 1);
-	Unknown0E8[11]->Enable((Unknown170 >> 1) & 1);
-	Unknown_81ABA0();
+	Buttons[3]->Enable(rank < PromoteLimit && rank < own);
+	Buttons[2]->Enable(rank <= RemoveLimit && rank <= own);
+	Buttons[4]->Enable(rank > DemoteLimit && rank < own);
+	Buttons[6]->Enable((RankRights >> 9) & 1);
+	Buttons[11]->Enable((RankRights >> 1) & 1);
+	Refresh_Rows();
 }
 
 // 0x81BF40
-void UIGuildClass::Unknown_81BF40()
+void UIGuildClass::Request_Member_List()
 {
 	((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/gc list all", 3, NULL));
 }
 
 // 0x81BFD0
-void UIGuildClass::Unknown_81BFD0()
+void UIGuildClass::Request_Rank_Names()
 {
 	((ClientClass *)Client)->Send_Packet(&GuildRankNamesRequestClientPacket(((ClientClass *)Client)->Get_Avatar_ID()));
 }
 
 // 0x81C060
-void UIGuildClass::Unknown_81C060(std::vector<std::string> lines)
+void UIGuildClass::Add_List_Lines(std::vector<std::string> lines)
 {
-	if (Unknown0BC->Is_Active()) {
-		Unknown0BC->Unknown_81EC90(lines);
+	if (GuildListWindow->Is_Active()) {
+		GuildListWindow->Add_Lines(lines);
 	}
 }
 
 // 0x81C1F0
-void UIGuildClass::Unknown_81C1F0(std::vector<std::string> lines)
+void UIGuildClass::Set_List_Lines(std::vector<std::string> lines)
 {
-	if (!Unknown0BC->Is_Active()) {
-		Unknown0BC->Activate();
+	if (!GuildListWindow->Is_Active()) {
+		GuildListWindow->Activate();
 	}
-	Unknown0BC->Unknown_81EEA0(lines);
+	GuildListWindow->Set_Lines(lines);
 }
 
 // 0x81AE10's ++it and plain delete (no helper layer) leave the inlined copy here the nested budget for the member's
@@ -596,41 +596,41 @@ void UIGuildClass::Unknown_81C380(std::vector<std::string> lines)
 	Unknown_81AE10();
 	for (std::vector<std::string>::iterator it = lines.begin(); it != lines.end(); it++) {
 		UIGuildMemberClass *member = new UIGuildMemberClass;
-		Unknown_81D290(*it, member->Name, member->Location);
+		Parse_Member_Line(*it, member->Name, member->Location);
 		Unknown0DC.push_back(member);
 	}
 	Unknown_81AEB0();
-	Unknown_81BA60(true);
-	Unknown_81ABA0();
+	Update_Buttons(true);
+	Refresh_Rows();
 }
 
 // 0x81C5E0
-void UIGuildClass::Unknown_81C5E0(int rights, int unknown1, int unknown2, int unknown3)
+void UIGuildClass::Set_Rank_Rights(int rights, int unknown1, int unknown2, int unknown3)
 {
-	Unknown170 = rights;
-	Unknown174 = unknown1;
-	Unknown178 = unknown2;
-	Unknown17C = unknown3;
-	Unknown_81BA60(true);
+	RankRights = rights;
+	PromoteLimit = unknown1;
+	RemoveLimit = unknown2;
+	DemoteLimit = unknown3;
+	Update_Buttons(true);
 }
 
 // 0x81C630 (sclient.cpp 0x751850: GUILD_RANK_NAMES_SECTOR 211's rank names; vector::operator= inline)
-void UIGuildClass::Unknown_81C630(std::vector<GuildRankNameStruct> &ranks)
+void UIGuildClass::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
 {
-	Unknown180 = ranks;
-	Unknown_81BA60(true);
+	RankNames = ranks;
+	Update_Buttons(true);
 }
 
 // 0x81C930
-int UIGuildClass::Unknown_81C930(std::string rank)
+int UIGuildClass::Get_Rank_Number(std::string rank)
 {
-	if (Unknown180.size() == 0) {
+	if (RankNames.size() == 0) {
 		return(0);
 	}
 	std::string name = rank.substr(1, rank.find_first_of("\"", 1) - 1);
-	for (int i = 0; i < (int)Unknown180.size(); i++) {
-		if (name == Unknown180[i].Name) {
-			return(Unknown180[i].Rank);
+	for (int i = 0; i < (int)RankNames.size(); i++) {
+		if (name == RankNames[i].Name) {
+			return(RankNames[i].Rank);
 		}
 	}
 	return(-1);
@@ -639,56 +639,56 @@ int UIGuildClass::Unknown_81C930(std::string rank)
 // 0x81CB90
 void UIGuildClass::Unknown_81CB90()
 {
-	RefCountPtr<UIPTradeCreditsClass> entry;
-	if (Unknown0C4 && Unknown0C4->Active) {
-		entry = Unknown0C4;
-	} else if (Unknown0C0 && Unknown0C0->Active) {
-		entry = Unknown0C0;
+	RefCountPtr<UIStringEntryClass> entry;
+	if (ShortEntry && ShortEntry->Active) {
+		entry = ShortEntry;
+	} else if (LongEntry && LongEntry->Active) {
+		entry = LongEntry;
 	}
 	int state;
 	if (entry && (state = entry->Unknown_64A220()) != 0) {
 		if (state == 2) {
 			switch (Unknown0C8) {
 				case 2:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc recruit %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc recruit %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 13:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
-					if (Unknown0BC->Is_Active()) {
-						Unknown0BC->Unknown_5C();
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+					if (GuildListWindow->Is_Active()) {
+						GuildListWindow->Deactivate();
 					}
 					break;
 				case 8:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc message %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc message %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 7:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc tag %s \"%s\"", Unknown0CC[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc tag %s \"%s\"", SortedMembers[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 				case 24:
-				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc create %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc create %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					break;
 			}
 		}
-		entry->Unknown_5C();
+		entry->Deactivate();
 		if (Unknown0C8 == 24) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 		} else {
-			Unknown_81BA60(true);
+			Update_Buttons(true);
 		}
 	}
 }
 
 // 0x81D130
-void UIGuildClass::Unknown_81D130()
+void UIGuildClass::Request_All_Contributions()
 {
-	for (int i = 0; i < (int)Unknown0CC.size(); i++) {
-		((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc contributions %s", Unknown0CC[i]->Name.c_str()).c_str(), 3, NULL));
+	for (int i = 0; i < (int)SortedMembers.size(); i++) {
+		((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), 3, NULL));
 	}
 }
 
 // 0x81D290 (0x81C380): a member line's first token (a word or a "quoted string") is the name, the rest the location
-void UIGuildClass::Unknown_81D290(std::string line, std::string &name, std::string &location)
+void UIGuildClass::Parse_Member_Line(std::string line, std::string &name, std::string &location)
 {
 	const char *next = line.begin();
 	if (!String_Get_Token(next, line.end(), &name, &next)) {
@@ -700,11 +700,11 @@ void UIGuildClass::Unknown_81D290(std::string line, std::string &name, std::stri
 // 0x81D500 (no caller): the guild list window's slot +0x5C while it is active in state 1 or 2, as slot +0x60's
 void UIGuildClass::Unknown_81D500()
 {
-	if (Client->As_Space_Client()->Unknown_728300() && Unknown0BC && Unknown0BC->Active) {
-		if (Unknown0BC->Unknown0A8 == 1) {
-			Unknown0BC->Unknown_5C();
-		} else if (Unknown0BC->Unknown0A8 == 2) {
-			Unknown0BC->Unknown_5C();
+	if (Client->As_Space_Client()->Unknown_728300() && GuildListWindow && GuildListWindow->Active) {
+		if (GuildListWindow->State == 1) {
+			GuildListWindow->Deactivate();
+		} else if (GuildListWindow->State == 2) {
+			GuildListWindow->Deactivate();
 		}
 	}
 }

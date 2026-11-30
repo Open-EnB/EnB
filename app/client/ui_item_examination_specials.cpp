@@ -35,7 +35,7 @@ void UIItemExaminationSpecialsClass::Rebuild()
 {
 	std::sort(Specials.begin(), Specials.end());
 	for (std::vector< RefCountPtr<ClientItemPropertySpecialClass> >::iterator it = Specials.begin(); it != Specials.end(); ++it) {
-		RefCountPtr<UIItemExaminationSpecialClass> row = Create_NEW(new UIItemExaminationSpecialClass(*it, Listener));
+		RefCountPtr<UIItemExaminationSpecialRowClass> row = Create_NEW(new UIItemExaminationSpecialRowClass(*it, Listener));
 		List->Add_Element(row);
 	}
 }
@@ -46,7 +46,7 @@ void UIItemExaminationSpecialsClass::Clear()
 	Specials.clear();
 }
 
-UIItemExaminationSpecialClass::UIItemExaminationSpecialClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener) :
+UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener) :
 	HorizontalDynamicWindow(0x10),
 	Listener(listener),
 	Gadget(NULL)
@@ -69,11 +69,11 @@ UIItemExaminationSpecialClass::UIItemExaminationSpecialClass(const RefCountPtr<C
 		Gadget = new DynamicElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		Gadget->Unknown2C_06 = false;
-		Listener->Unknown84_08(Gadget, Listener->Unknown84_10(), -2);
+		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
 	}
 }
 
-UIItemExaminationSpecialClass::~UIItemExaminationSpecialClass()
+UIItemExaminationSpecialRowClass::~UIItemExaminationSpecialRowClass()
 {
 	if (Gadget != NULL) {
 		Listener->Unknown84_0C(Gadget);

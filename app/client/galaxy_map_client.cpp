@@ -10,8 +10,8 @@
 // 0x7A4830
 GalaxyMapClient::GalaxyMapClient() :
 	Version(0),
-	Unknown7C(0),
-	Unknown80(NULL),
+	RequestCount(0),
+	ExploredBits(NULL),
 	Size(100),
 	SystemPosScale(1.0f),
 	SectorPosScale(1.0f),
@@ -111,7 +111,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 	request.Write(bits.Buffer, size);
 	sclient->Send_Packet(&GalaxyMapRequestPacketClass(0, request, channel, ShowAll));
 	Version = 1;
-	Unknown7C++;
+	RequestCount++;
 }
 
 
@@ -142,7 +142,7 @@ void GalaxyMapClient::Add_System(LinearBuffer &buffer)
 // 0x7A50A0
 void GalaxyMapClient::Add_Sector(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapSectorClass> sector = GalaxyMapSectorClass::Create();
+	RefCountPtr<GalaxyMapSectorClass> sector = GalaxyMapSectorClass::Create();	// NAME 3 agree qwen+sonnet
 	sector->Read(&buffer);
 	GalaxyMapClass::Add_Sector(sector);
 
@@ -177,11 +177,11 @@ void GalaxyMapClient::Remove_Data(LinearBuffer &buffer)
 void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 {
 	char *data = NULL;
-	if (Unknown80 != NULL) {
-		delete Unknown80;
-		Unknown80 = NULL;
+	if (ExploredBits != NULL) {
+		delete ExploredBits;
+		ExploredBits = NULL;
 	}
-	Unknown80 = new BitSet(data = buffer.Buffer, buffer.Get_Size());
+	ExploredBits = new BitSet(data = buffer.Buffer, buffer.Get_Size());
 	buffer.Skip(buffer.Get_Size());
 
 
@@ -196,8 +196,8 @@ bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &se
 
 
 	FAIL_IF(!sector) return(false);
-	if (Unknown80 == NULL) return(false);
-	int id = sector.Peek()->GalaxyMapID;	return(Unknown80->Is_Set(id));
+	if (ExploredBits == NULL) return(false);
+	int id = sector.Peek()->GalaxyMapID;	return(ExploredBits->Is_Set(id));
 }
 
 // 0x7A5470
@@ -219,12 +219,12 @@ Vector3 GalaxyMapClient::Unknown_7A54F0(const Vector3 &position)
 }
 
 // 0x7A5540
-bool GalaxyMapClient::Unknown_7A5540(SpaceClientClass *client)
+bool GalaxyMapClient::Toggle_Show_All(SpaceClientClass *client)
 {
 	FAIL_IF(!client) return(ShowAll);
 	ShowAll = !ShowAll;
 	LinearBuffer request(0x400, 0x400);
-	int channel = client->Unknown1138;
+	int channel = client->PlayerID;
 	client->Send_Packet(&GalaxyMapRequestPacketClass(1, request, channel, ShowAll));
 	return(ShowAll);
 }

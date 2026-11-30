@@ -824,7 +824,9 @@ def land(target, old, new, wait=900, refuse_dirty=False):
                 f.write(data)
         for wt in holder if paths else ():
             for _ in range(5):
-                r = git('reset', '-q', new, '--', *paths, cwd=wt, check=False)
+                # paths on stdin: a large landing's list passes Windows' command-line limit (WinError 206)
+                r = git('reset', '-q', new, '--pathspec-from-file=-', '--pathspec-file-nul', cwd=wt, check=False,
+                        inp='\0'.join(paths).encode('utf-8', 'surrogateescape'))
                 if r.returncode in (0, 1):
                     break
                 time.sleep(2)

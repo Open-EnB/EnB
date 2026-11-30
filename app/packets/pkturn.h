@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 18 (0x0012, TURN): vtable 0xB0C048, constructor 0x8AB600, 0x14 bytes
-class TurnPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name TURN (the Net-7 opcode table; no structure check)
+class TurnPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TURN (the Net-7 opcode table; no structure check)
 {
 public:
-	TurnPacketClass(int game_id, float intensity);	// 0x8AB560
+	TurnPacketClass(int game_id, float intensity);	// 0x8AB560	// NAME 3 agree qwen+sonnet
 	TurnPacketClass(PacketClass *raw);	// 0x8AB600
 	virtual PacketClass *Encode();	// +0x04 0x8AB6A0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867BC0 (clientstub.cpp l.32)
@@ -30,8 +30,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AB790
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AB5B0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Intensity;	// +0x10  // NAME 3: the client's Print text 'Intensity='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	float Intensity;	// +0x10  // NAME 2 gen: the client's Print text 'Intensity='
 };
 
 #endif

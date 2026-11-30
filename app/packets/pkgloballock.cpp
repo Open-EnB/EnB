@@ -107,7 +107,7 @@ int GlobalLockReleasePacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkgloballock.cpp)
 **
 **	* Client 0x8653F0-0x865D30 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand from the client (builder P, 2026-10-26): three packet
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): three packet
 **	  classes over one base the factory never makes (vtable 0xB094F4: Build, Process_Packet and Print
 **	  pure; +0x28 adds the base's members), as pkdirlock.cpp's. Every destructor is implicit (only
 **	  UnknownPacketBaseClass's vtable stored).

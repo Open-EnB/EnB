@@ -24,12 +24,12 @@ AvatarDescriptionClass::AvatarDescriptionClass()
 }
 
 // 0x4BEBF0
-AvatarDescriptionClass::AvatarDescriptionClass(int type, int unknown, int unknown2)
+AvatarDescriptionClass::AvatarDescriptionClass(int type, int profession, int gender)
 {
 	Clear(0);
 	Race = type;
-	Profession = unknown;
-	Gender = unknown2;
+	Profession = profession;
+	Gender = gender;
 	Avatar_Version = 2;
 	Load_Defaults(0, 0);
 }
@@ -190,7 +190,7 @@ bool AvatarDescriptionClass::Read(LinearBuffer *buffer) {
 }
 
 // 0x4BF910
-int AvatarDescriptionClass::Get_Size()
+int AvatarDescriptionClass::Get_Encoded_Size()
 {
 	return(Skeleton.length() + 0xF1);
 }
@@ -407,13 +407,13 @@ void AvatarDescriptionClass::Reset()
 	Load_Defaults(0, 0);
 }
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
+#include "message.h"
 
 // (AvatarDefinitions 0xBE55D8: defined at the top, AvatarDescriptionClass's static member)
-static const char *AvatarGenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 2: what it holds
+static const char *GenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 3 agree qwen+sonnet; was AvatarGenderNames: what it holds
 static const char *AvatarRaceNames[] = { "terran_", "jenquai_", "progen_" };	// 0xB73CD0  // NAME 2: what it holds
 static const char *AvatarProfessionNames[] = { "warrior", "tradesman", "explorer", "default" };	// 0xB73CDC  // NAME 2: what it holds
-static const char *AvatarOtherNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 1: what it holds
+static const char *AvatarSpecialNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 3 agree qwen+sonnet; was AvatarOtherNames: what it holds
 
 
 
@@ -623,9 +623,9 @@ void AvatarDescriptionClass::Load_Defaults(int type, const char *name)
 		}
 	}
 	if (type == 0) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 	} else if (type == 1) {
-		_snprintf(section, sizeof(section), "%s", AvatarOtherNames[0]);
+		_snprintf(section, sizeof(section), "%s", AvatarSpecialNames[0]);
 	} else if (type == 2 && name != NULL) {
 		_snprintf(section, sizeof(section), "%s", name);
 	} else {
@@ -769,7 +769,7 @@ std::string &AvatarDescriptionClass::Get_Full_Name(std::string &name) const
 }
 
 // 0x4C1460
-void AvatarDescriptionClass::Unknown_4C1460(const char *name, bool convert)
+void AvatarDescriptionClass::Set_First_Name(const char *name, bool convert)
 {
 	std::string text;
 	if (convert) {
@@ -777,11 +777,11 @@ void AvatarDescriptionClass::Unknown_4C1460(const char *name, bool convert)
 	} else {
 		text = name;
 	}
-	Bounded_Strcpy(First_Name, sizeof(First_Name), text.c_str());
+	Safe_Strncpy(First_Name, sizeof(First_Name), text.c_str());
 }
 
 // 0x4C15F0
-void AvatarDescriptionClass::Unknown_4C15F0(const char *name, bool convert)
+void AvatarDescriptionClass::Set_Last_Name(const char *name, bool convert)
 {
 	std::string text;
 	if (convert) {
@@ -789,7 +789,7 @@ void AvatarDescriptionClass::Unknown_4C15F0(const char *name, bool convert)
 	} else {
 		text = name;
 	}
-	Bounded_Strcpy(Last_Name, sizeof(Last_Name), text.c_str());
+	Safe_Strncpy(Last_Name, sizeof(Last_Name), text.c_str());
 }
 
 // 0x4C1780
@@ -802,7 +802,7 @@ Vector3 AvatarDescriptionClass::Get_Body_Morph(int morph)
 	if (!AvatarDefinitions.Is_Loaded() || morph < 1 || morph > 4) {
 		return Vector3(1.0F, 1.0F, 1.0F);
 	}
-	_snprintf(section, sizeof(section), "%s%smorph", AvatarGenderNames[Gender], AvatarRaceNames[Race]);
+	_snprintf(section, sizeof(section), "%s%smorph", GenderNames[Gender], AvatarRaceNames[Race]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		const char *entry = names[morph];
 		TPoint3D<float> one(1.0F, 1.0F, 1.0F);
@@ -826,7 +826,7 @@ Vector3 AvatarDescriptionClass::Get_Head_Morph(int morph)
 	if (!AvatarDefinitions.Is_Loaded() || morph < 1 || morph > 4) {
 		return Vector3(1.0F, 1.0F, 1.0F);
 	}
-	_snprintf(section, sizeof(section), "%s%smorph", AvatarGenderNames[Gender], AvatarRaceNames[Race]);
+	_snprintf(section, sizeof(section), "%s%smorph", GenderNames[Gender], AvatarRaceNames[Race]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		const char *entry = names[morph];
 		TPoint3D<float> one(1.0F, 1.0F, 1.0F);
@@ -862,7 +862,7 @@ Vector2 AvatarDescriptionClass::Get_Hair_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "HairOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "HairOffset", half);
@@ -880,7 +880,7 @@ Vector2 AvatarDescriptionClass::Get_Skin_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "SkinOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "SkinOffset", half);
@@ -898,7 +898,7 @@ Vector2 AvatarDescriptionClass::Get_Eye_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "EyeOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "EyeOffset", half);
@@ -916,7 +916,7 @@ Vector2 AvatarDescriptionClass::Get_Shirt_Primary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "ShirtPrimaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "ShirtPrimaryOffset", half);
@@ -934,7 +934,7 @@ Vector2 AvatarDescriptionClass::Get_Shirt_Secondary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "ShirtSecondaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "ShirtSecondaryOffset", half);
@@ -952,7 +952,7 @@ Vector2 AvatarDescriptionClass::Get_Pants_Primary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "PantsPrimaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "PantsPrimaryOffset", half);
@@ -970,7 +970,7 @@ Vector2 AvatarDescriptionClass::Get_Pants_Secondary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "PantsSecondaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "PantsSecondaryOffset", half);
@@ -988,7 +988,7 @@ void AvatarDescriptionClass::Save_Defaults(const Vector2 *offsets)
 	TPoint3D<float> color;
 	TPoint2D<float> uv;
 
-	_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+	_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		AvatarDefinitions.Put_Int(section, "Gender", Gender);
 		AvatarDefinitions.Put_Int(section, "BodyType", Body_Type);
@@ -1105,12 +1105,12 @@ void AvatarDescriptionClass::Convert_Names()
 	_snprintf(Last_Name, sizeof(Last_Name), "%s", Unknown_4BE9D0(Last_Name).c_str());
 }
 
-// unknown_strconv.cpp's char conversions (declared here, not in strconv_lib.h, which aux_roots.cpp
-// includes: a declaration there moves its symbol pad window, workflow.md 3.3); the int ones and
-// Type_Name(int *) (the pair's 0x4C3D10) are strconv_lib.h's
+// unknown_strconv.cpp's char conversions are strconv_lib.h's (0x4A32E0 / 0x4A3310); the pair's type name is this
+// object's (0x4C3F00), as Type_Name(int *) (the pair's 0x4C3D10) is strconv_lib.h's
+
 inline const char *Type_Name(char *) { return "char"; }	// (the pair's 0x4C3F00)
-char *Value_To_String(char *buf, int size, char value);		// 0x4A32E0 ("%d")
-bool String_To_Value(const char *text, char *value);			// 0x4A3310 (sscanf "%d", -128..127)
+
+
 
 // 0x4C2EB0 (the encoder's typed adds, compiled here; the pairs' and accessors' bodies follow as
 // this object's template instances: int 0x4C3C50-0x4C3E00 and 0x4C4030 / 0x4C40E0 / 0x4C4290)

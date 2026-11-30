@@ -6,30 +6,30 @@
 #include "wwprofile.h"
 #include "..\..\wwlib\wwstring.h"
 #include <string.h>
+#include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
 
-// fontdatabase.cpp defines it in its own file; its layout restated here (data members only, as unknown_6ca0c0.cpp does).
-struct FontColorStruct  // fontdatabase.cpp's (0x10 bytes)
-{
-	StringClass Name;														// +0x00
-	TPoint3D<int> RGB;														// +0x04
-};
+// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; blank lines keep the assert's __LINE__)
 
-struct FontEffectStruct  // fontdatabase.cpp's (0x24 bytes)
-{
-	StringClass Name;														// +0x00
-	int EffectType;															// +0x04: unknown_6ca0c0.h's FontEffectType
-	float Initial;															// +0x08
-	float Intensity;														// +0x0C
-	float Speed;															// +0x10
-	float Time;																// +0x14
-	int Direction;															// +0x18
-	TPoint2D<float> Offset;													// +0x1C
-};
 
-extern Unknown_6BCFB0Class *Unknown_BE67B4;	// NAME 1 [Unknown_BE67B4]: neutral (D10): FontSys's sounds (main_client.cpp declares it so)
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (cdecl): the pointer's position, 0..1 (gadget.cpp, scriptedmovie.cpp declare it so)  // NAME 1 [x, y]: neutral
-bool Unknown_42EC60(int button, int arg);	// 0x42EC60 (cdecl): a button down (gadget.cpp declares it so)  // NAME 1 [button, arg]: neutral
-static inline void Add_Dots(StringClass &text) { text += "..."; }	// NAME 1 [Add_Dots]: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// (two lines in place of the removed local declarations: the assert below keeps the client's __LINE__)
+
+static inline void Add_Dots(StringClass &text) { text += "..."; }	// NAME 3 agree qwen+sonnet: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009)
 // 0x6CCE60: Update_Text's countdowns after the effects (+0x254 .. +0x268, one per frame): at zero each puts back what
 // its effect changed (+0x488 the offset, +0x27C, +0x4A4 the colour from Colors[+0x44C], +0x284, +0x288, and +0x29C
 // with the text rebuilt from Info.Text, "..." added while +0x406 says the line is clipped).
@@ -45,8 +45,8 @@ void FontSys::Unknown_6CCE60()
 		Unknown274[2] = 0;
 	}
 	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
-		FontColorStruct *&color = Colors[Unknown44C];
-		float *rgb = (float *)&Unknown4A4;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
+		ColorInfoStruct *&color = Colors[ColorIndex];
+		float *rgb = (float *)&TargetColor;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
 		rgb[0] = (float)color->RGB.X * 0.00392156f;
 		rgb[1] = (float)color->RGB.Y * 0.00392156f;
 		rgb[2] = (float)color->RGB.Z * 0.00392156f;
@@ -64,10 +64,10 @@ void FontSys::Unknown_6CCE60()
 			Add_Dots(text);
 		}
 		const char *buf = text.Get_Buffer(text.Get_Length());
-		Font32Bit *font = Font.Peek(); *(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);	// Font->XSpacing = Font->MinSpacing (protected in font32bit.h)
-		Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, buf, 0);
-		Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(buf);
-		Unknown420[3] = Unknown2C8 = Font->Get_Height();
+		Font32Bit *font = Font.Peek(); *(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);	// Font->XSpacing = Font->MinXSpacing (protected in font32bit.h)
+		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
+		TextRect[1] = TextWidth = Font->String_Pixel_Width(buf);
+		TextRect[3] = TextHeight = Font->Get_Height();
 	}
 }
 
@@ -75,7 +75,7 @@ void FontSys::Unknown_6CCE60()
 // box, its half size plus Info.BoxOffset, placed by Info.Justify); counts the frames in +0x290 and plays Info.SoundOver
 // on the first.
 // Exact: each branch has its own success tail (the client inlines the last Play copy further), a Vector3 sum for the box centre.
-bool FontSys::Unknown_6CD180()
+bool FontSys::Is_Mouse_Over()
 {
 	if (Unknown440 != 1 || Unknown250 == 0 || !Unknown4E4) {
 		return false;
@@ -91,26 +91,26 @@ bool FontSys::Unknown_6CD180()
 		if ((float)Unknown430[3] * sy < y && (float)Unknown430[2] * sy > y &&
 			(float)Unknown430[0] * sx < x && (float)Unknown430[1] * sx > x) {
 			if (++Unknown274[7] == 1) {
-				if (Unknown300) {
-					Unknown_BE67B4->Play(Info.SoundOver);
+				if (SoundEnabled) {
+					TheFontSoundManager->Play(Info.SoundOver);
 				}
 				Unknown274[1] = 0;
 			}
 			return true;
 		}
 	} else {
-		int a = (int)((float)(Unknown2C4 / 2) + Info.BoxOffset.X);
-		int b = (int)((float)(Unknown2C8 / 2) + Info.BoxOffset.Y);
+		int a = (int)((float)(TextWidth / 2) + Info.BoxOffset.X);
+		int b = (int)((float)(TextHeight / 2) + Info.BoxOffset.Y);
 		if (Info.Rotate90) {
 			int t = b;
 			b = a;
 			a = t;
 		}
 		Vector3 pos;
-		if (Unknown302) {
-			pos = Unknown464 + Unknown47C;
+		if (UseAbsolutePosition) {
+			pos = Unknown464 + Position;
 		} else {
-			pos = Get_Position() + Unknown47C;
+			pos = Get_Position() + Position;
 		}
 		pos.X *= sx;
 		pos.Y *= sy;
@@ -126,8 +126,8 @@ bool FontSys::Unknown_6CD180()
 		}
 		if (pos.Y - (float)b < y && y < pos.Y + (float)b && pos.X - (float)a < x && pos.X + (float)a > x) {
 			if (++Unknown274[7] == 1) {
-				if (Unknown300) {
-					Unknown_BE67B4->Play(Info.SoundOver);
+				if (SoundEnabled) {
+					TheFontSoundManager->Play(Info.SoundOver);
 				}
 				Unknown274[1] = 0;
 			}
@@ -165,13 +165,13 @@ bool FontSys::Unknown_6CD6F0()
 		Unknown274[9] = 0;
 		Unknown274[10] = 0;
 		Unknown274[1] = 0;
-		Unknown414 = 0;
-		Unknown404 = false;
+		RevealedCount = 0;
+		IsComplete = false;
 		for (int i = 0; i < 0xFF; i++) {
-			Unknown303[i] = 0;
+			LetterRevealed[i] = 0;
 		}
-		if (Unknown300) {
-			Unknown_BE67B4->Play(Info.SoundClick);
+		if (SoundEnabled) {
+			TheFontSoundManager->Play(Info.SoundClick);
 		}
 		return true;
 	}
@@ -182,11 +182,11 @@ bool FontSys::Unknown_6CD6F0()
 // only, as the client does) and the state its effect type keeps is reset.
 // NOT EXACT: registers (D64; attempts.csv): the cases in the client's body order, the clamp in its shape (the copy in
 // the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950)
-void FontSys::Unknown_6CD950(int index, float time)
+void FontSys::Trigger_Effect(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }
 	Unknown274[12 + slot] = (int)(time * 1000.0f);
-	FontEffectStruct *effect = Effects[5][index];
+	EffectInfoStruct *effect = Effects[5][index];
 	if (effect == NULL) {
 		return;
 	}
@@ -211,10 +211,10 @@ void FontSys::Unknown_6CD950(int index, float time)
 		case 5:		// RANDLETTER
 			Unknown270 = 0;
 			Unknown274[0] = 0;
-			Unknown414 = 0;
-			Unknown404 = false;
+			RevealedCount = 0;
+			IsComplete = false;
 			for (slot = 0; slot < 0xFF; slot++) {
-				Unknown303[slot] = 0;
+				LetterRevealed[slot] = 0;
 			}
 			break;
 	}
@@ -222,7 +222,7 @@ void FontSys::Unknown_6CD950(int index, float time)
 
 // 0x6CDAB0: an EffectOn effect's starting state, for Change_Text (ROTATE turns the y scale over, FADE starts at its
 // Initial alpha, RANDLETTER clears the shown letters, SCROLL puts the text back at Info.Offset, SCALE starts at Initial).
-void FontSys::Unknown_6CDAB0(FontEffectStruct *effect)
+void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 {
 	if (effect == NULL) {
 		return;
@@ -232,11 +232,11 @@ void FontSys::Unknown_6CDAB0(FontEffectStruct *effect)
 			Unknown2F4[1] = -1.0f;
 			break;
 		case 7:		// SCROLL
-			Unknown47C.X = Info.Offset.X * 640.0f;
-			Unknown47C.Y = Info.Offset.Y * 480.0f;
+			Position.X = Info.Offset.X * 640.0f;
+			Position.Y = Info.Offset.Y * 480.0f;
 			break;
 		case 4:		// FADE
-			((float *)&Unknown494)[3] = effect->Initial;
+			((float *)&CurrentColor)[3] = effect->Initial;
 			Unknown274[4] = 0;
 			break;
 		case 9:		// SCALE
@@ -245,15 +245,15 @@ void FontSys::Unknown_6CDAB0(FontEffectStruct *effect)
 			break;
 		case 5:		// RANDLETTER
 			Unknown270 = 0;
-			Unknown414 = 0;
+			RevealedCount = 0;
 			{
-				for (int i = 0; i < 0xFF; i++) Unknown303[i] = 0;
+				for (int i = 0; i < 0xFF; i++) LetterRevealed[i] = 0;
 			}
 			break;
 	}
 }
 
-// Font32Bit::XSpacing (+0xD28) back to MinSpacing (+0xD2C): the client stores it directly (both protected in
+// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly (both protected in
 // font32bit.h; an inline of Font32Bit's or a friend in the original).
 static inline void Reset_XSpacing(Font32Bit *font)
 {
@@ -262,15 +262,15 @@ static inline void Reset_XSpacing(Font32Bit *font)
 
 // The text printed into +0x2D0's texture again: the layer of Change_Text's effects site (the client reads Font through
 // &Font there: lea eax, [ebp+0x24C] / mov ecx, [eax]; the two unknown == 0 sites are written out, no layer)
-static inline void Print_Text(FontSys *f)	// NAME 1 [Print_Text]: what it does
+static inline void Print_Text(FontSys *f)	// NAME 3 agree qwen+sonnet: what it does
 {
 	Reset_XSpacing(f->Font.Peek());
-	f->Unknown4C4 = f->Unknown2D0.Unknown_6D8DC0(&f->Font, f->Unknown2F0, 0);
+	f->Unknown4C4 = f->TextTexture.Unknown_6D8DC0(&f->Font, f->SavedText, 0);
 	f->Unknown4C5 = false;
 }
 
 struct UnknownFontSys254Struct { int Unknown00[6]; int Unknown18; int Unknown1C; int Unknown20[16]; void Reset() { Unknown18 = 0; Unknown1C = 0; Unknown20[0] = 0; Unknown20[1] = 0; Unknown20[2] = 0; Unknown20[3] = 0; Unknown20[4] = 0; Unknown20[5] = 0; Unknown20[6] = 0; Unknown20[7] = 0; Unknown20[8] = 0; Unknown20[9] = 0; Unknown20[10] = 0; Unknown20[11] = 0; for (int k = 0; k < 4; k++) Unknown20[12 + k] = 0; Unknown00[0] = 0; Unknown00[1] = 0; Unknown00[2] = 0; Unknown00[3] = 0; Unknown00[4] = 0; Unknown00[5] = 0; } };	// NAME 1 [UnknownFontSys254Struct, Reset]: neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it
-static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Unknown0C = 1.0f; }	// NAME 1 [Set_Opaque_Color]: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
+static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Unknown0C = 1.0f; }	// NAME 3 agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
 // 0x6CDBC0: the client's profile label 'FontSys::Change_Text'. The new text (NULL or empty is " ") into +0x2F0 and Info.Text,
 // rendered into +0x2D0's texture when it changed, the text rectangle from the font. With unknown set the effects
 // start over (1: every effect state reset first; else, with EffectOff effects, the style only goes to state 2: the
@@ -281,34 +281,34 @@ void FontSys::Change_Text(const char *text, int unknown)
 	if (unknown == 0) {
 		Invalidate_Cached_Bounding_Volumes();
 		if (text == NULL) {
-			Unknown2F0 = " ";
-			Font->XSpacing = Font->MinSpacing;
-			Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, Unknown2F0, 0);
+			SavedText = " ";
+			Font->XSpacing = Font->MinXSpacing;
+			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText, 0);
 			Unknown4C5 = false;
-		} else if (Unknown2F0 != text) {
-			Unknown2F0 = text;
-			if (Unknown2F0.Is_Empty()) {
-				Unknown2F0 = " ";
+		} else if (SavedText != text) {
+			SavedText = text;
+			if (SavedText.Is_Empty()) {
+				SavedText = " ";
 			}
-			Font->XSpacing = Font->MinSpacing;
-			Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, Unknown2F0, 0);
+			Font->XSpacing = Font->MinXSpacing;
+			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText, 0);
 			Unknown4C5 = false;
 		}
-		Info.Text = Unknown2F0;
-		Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(Unknown2F0);
-		Unknown420[3] = Unknown2C8 = Font->Get_Height();
-		Unknown47C.X = Unknown470.X;
-		Unknown458 = 0;
+		Info.Text = SavedText;
+		TextRect[1] = TextWidth = Font->String_Pixel_Width(SavedText);
+		TextRect[3] = TextHeight = Font->Get_Height();
+		Position.X = Unknown470.X;
+		ScrollDistance = 0;
 	} else {
 		Invalidate_Cached_Bounding_Volumes();
-		Unknown404 = false;
+		IsComplete = false;
 		if (text == NULL) {
-			Unknown2F0 = " ";
+			SavedText = " ";
 		} else {
-			Unknown2F0 = text;
+			SavedText = text;
 		}
-		if (Unknown2F0.Is_Empty()) {
-			Unknown2F0 = " ";
+		if (SavedText.Is_Empty()) {
+			SavedText = " ";
 		}
 		if ((Effects[2][0] == NULL && Effects[2][1] == NULL && Effects[2][2] == NULL) || unknown == 1) {
 			if (unknown == 1) {
@@ -319,27 +319,27 @@ void FontSys::Change_Text(const char *text, int unknown)
 				Unknown488[1] = 0;
 				Unknown488[2] = 0;
 				if (Colors[0] != NULL) {
-					Set_Opaque_Color(&Unknown494, (float)Colors[0]->RGB.X * 0.00392156f, (float)Colors[0]->RGB.Y * 0.00392156f, (float)Colors[0]->RGB.Z * 0.00392156f);
-					Set_Opaque_Color(&Unknown4B4, (float)Colors[1]->RGB.X * 0.00392156f, (float)Colors[1]->RGB.Y * 0.00392156f, (float)Colors[1]->RGB.Z * 0.00392156f);
-					Unknown4A4 = Unknown494;
+					Set_Opaque_Color(&CurrentColor, (float)Colors[0]->RGB.X * 0.00392156f, (float)Colors[0]->RGB.Y * 0.00392156f, (float)Colors[0]->RGB.Z * 0.00392156f);
+					Set_Opaque_Color(&SecondColor, (float)Colors[1]->RGB.X * 0.00392156f, (float)Colors[1]->RGB.Y * 0.00392156f, (float)Colors[1]->RGB.Z * 0.00392156f);
+					TargetColor = CurrentColor;
 				}
 				for (int j = 0; j < 0xFF; j++) {
-					Unknown303[j] = 0;
+					LetterRevealed[j] = 0;
 				}
 				((UnknownFontSys254Struct *)Unknown254)->Reset();
 			}
 			Unknown440 = 0;
-			if (Info.Text != (const char *)Unknown2F0) {
-				Info.Text = Unknown2F0;
+			if (Info.Text != (const char *)SavedText) {
+				Info.Text = SavedText;
 				Print_Text(this);
 			}
-			Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(Unknown2F0);
-			Unknown420[3] = Unknown2C8 = Font->Get_Height();
+			TextRect[1] = TextWidth = Font->String_Pixel_Width(SavedText);
+			TextRect[3] = TextHeight = Font->Get_Height();
 			for (int i = 0; i < 4; i++) {
 				Unknown_6CDAB0(Effects[0][i]);
 			}
 		} else {
-			Unknown405 = true;
+			RestoreText = true;
 			Unknown440 = 2;
 		}
 		Unknown274[1] = 0;
@@ -347,10 +347,10 @@ void FontSys::Change_Text(const char *text, int unknown)
 		Unknown270 = 0;
 		Unknown274[0] = 0;
 	}
-	if (strcmp(Unknown2F0, " ") == 0) {
-		Unknown408 = true;
+	if (strcmp(SavedText, " ") == 0) {
+		IsBlank = true;
 	} else {
-		Unknown408 = false;
+		IsBlank = false;
 	}
 }
 
@@ -376,7 +376,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 // "..." while +0x406 says the line is clipped); the effects SWITCH / REVERT (0x6CA0C0) call it.
 // The "..." through an inline layer with the +0x406 test inside: one level deeper, VC6's budget calls operator+=
 // out of line as the client does (dead spenders at the top level never do: they drop the copy's operator= instead)
-static inline void Clip_Text(FontSys *f, StringClass &text)	// NAME 1 [Clip_Text]: what it does
+static inline void Clip_Text(FontSys *f, StringClass &text)	// NAME 3 agree qwen+sonnet: what it does
 {
 	if (f->Unknown406) {
 		text += "...";
@@ -386,7 +386,7 @@ static inline void Clip_Text(FontSys *f, StringClass &text)	// NAME 1 [Clip_Text
 #include <stdio.h>
 #include <stdarg.h>
 // @0x6CE420
-void __cdecl FontSys::Unknown_6CE420(int unknown, const char *format, ...)
+void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 {
 	char buffer[0x400];
 	if (format) {
@@ -412,13 +412,13 @@ void FontSys::Unknown_6CE4E0(int font_index)
 	}
 	StringClass text(Info.Text);
 	Clip_Text(this, text);
-	char *buffer = text.Get_Buffer(Unknown2F0.Get_Length());
+	char *buffer = text.Get_Buffer(SavedText.Get_Length());
 	FontStruct *font = fontDatabase->Find_Font(Info.FontType[FontIndex], Scale);
 	Font = font->font32Ptr;
 	Reset_XSpacing(Font.Peek());
-	Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, buffer, 0);
-	Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(buffer);
-	Unknown420[3] = Unknown2C8 = Font->Get_Height();
+	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
+	TextRect[1] = TextWidth = Font->String_Pixel_Width(buffer);
+	TextRect[3] = TextHeight = Font->Get_Height();
 	Unknown4C5 = false;
 }
 
@@ -428,7 +428,7 @@ void FontSys::Unknown_6CE7D0(int unknown)
 {
 	int i;
 	Unknown440 = unknown;
-	Unknown26C = 0;
+	ShowDelay = 0;
 	Unknown270 = 0;
 	Unknown274[0] = 0;
 	Unknown274[1] = 0;
@@ -443,14 +443,14 @@ void FontSys::Unknown_6CE7D0(int unknown)
 	Unknown274[10] = 0;
 	Unknown274[11] = 0;
 	for (i = 0; i < 4; i++) Unknown274[12 + i] = 0;
-	Unknown_6D5D40();
-	Unknown420[0] = 0;
-	Unknown420[1] = Unknown2C4;
-	Unknown420[2] = 0;
-	Unknown420[3] = Unknown2C8;
-	Unknown404 = false;
-	Unknown414 = 0;
-	for (i = 0; i < 0xFF; i++) Unknown303[i] = 0;
+	Reset_Effects();
+	TextRect[0] = 0;
+	TextRect[1] = TextWidth;
+	TextRect[2] = 0;
+	TextRect[3] = TextHeight;
+	IsComplete = false;
+	RevealedCount = 0;
+	for (i = 0; i < 0xFF; i++) LetterRevealed[i] = 0;
 	Unknown254[0] = 0;
 	Unknown254[1] = 0;
 	Unknown254[2] = 0;
@@ -459,12 +459,12 @@ void FontSys::Unknown_6CE7D0(int unknown)
 	Unknown254[5] = 0;
 }
 
-// 0x6CE910: on while the box has the focus (Unknown44C: which of Colors the text uses); a change redraws the text.
-void FontSys::Unknown_6CE910(bool on)
+// 0x6CE910: on while the box has the focus (ColorIndex: which of Colors the text uses); a change redraws the text.
+void FontSys::Set_Has_Focus(bool on)
 {
-	int old = Unknown44C;
-	Unknown44C = (on != false);
-	if (Unknown44C != old) {
+	int old = ColorIndex;
+	ColorIndex = (on != false);
+	if (ColorIndex != old) {
 		Unknown4C5 = false;
 	}
 	if (Unknown254[1] == 0) {

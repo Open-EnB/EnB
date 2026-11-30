@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef UI_REGISTRATION_H  // NAME 3 [ui_registration.h]: header name assumed from ui_registration.cpp
+#ifndef UI_REGISTRATION_H  // NAME 2 d24 [ui_registration.h]: header name assumed from ui_registration.cpp
 #define UI_REGISTRATION_H
 
 // 0x5FAD50: reads the "Registered" bool from the registry key (ui_registration.cpp)
@@ -30,7 +30,7 @@ bool Unknown_5FAE70();
 #ifdef __UI_REGISTRATION_MEMBERS
 // ui_registration.cpp's classes (provisional place, D137: only that file sees them)
 #include "unknown_7cef30.h"
-
+#include "ui_combobox.h"	// UIComboBoxClass (RegistrationComboStruct::Combo)
 #include "unknown_7dfed0.h"
 
 class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D137)
@@ -81,10 +81,10 @@ public:
 	RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode);	// 0x5EF0B0 (charview.cpp's modes 9-12 pass 3, 20, 3, 0)  // NAME 1 [mode]: neutral
 	virtual ~RegistrationInterface();	// 0x5F0F10 (deleting 0x5F06C0)
 	virtual void Unknown_60();			// 0x5F1730
-	virtual bool Process_Input(int key);	// 0x5F1A10  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_5F00C0();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)
+	virtual bool Process_Input(int key);	// 0x5F1A10  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void On_Complete();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)	// NAME 3 agree qwen+sonnet; was Unknown_5F00C0
 	virtual void Unknown_5F00E0();	// 0x5FB950 (RegistrationCallbackClass's slot +0x08)
-	virtual void Unknown_5F0100();	// 0x5FB9F0 (RegistrationCallbackClass's slot +0x0C)
+	virtual void On_Error();	// 0x5FB9F0 (RegistrationCallbackClass's slot +0x0C)	// NAME 3 agree qwen+sonnet; was Unknown_5F0100
 
 	std::vector<RegistrationCardPrefixStruct> Unknown88;	// +0x88: RG_REGDATA.INI's [CardPrefixes] (0x5F8FD0)
 	StringClass Unknown98;		// +0x98: [Connection] regserverurl (0x5F8FD0)
@@ -125,7 +125,7 @@ public:
 	struct tm Unknown124;		// +0x124: today (the constructor's gmtime)
 	int Unknown148;				// +0x148: the text field with the focus (0x5F8CD0)
 	Sub14CImplClass Sub14C;   // NAME 1 [Sub14C]: +0x14C
-	RegistrationUnknown1ACClass *Unknown1AC;	// +0x1AC (0x5FB9F0's 0x7D1AC0)
+	SubsInterfaceClass *Unknown1AC;	// +0x1AC (0x5FB9F0's 0x7D1AC0)
 	int StatusIndex;      // NAME 1 [StatusIndex]: +0x1B0
 	RefCountPtr<TextureClass> Unknown1B4;	// +0x1B4: 'RG_Radio_on.tga'
 	RefCountPtr<TextureClass> Unknown1B8;	// +0x1B8: 'RG_Radio_off.tga'
@@ -201,8 +201,8 @@ public:
 	bool Unknown_5F8EA0(int month, int day, int year);  // 0x5F8EA0 (a date check: false before 1900)  // NAME 1 [month, day, year]: 0x5F9460 passes 2, 29, the year box's year
 	bool Unknown_5F8F60(const char *text);  // NAME 1 [text]: neutral
 	void Unknown_5F9460();
-	void Unknown_5F9700();
-	void Unknown_5F98C0(int from, int to);  // NAME 1 [from, to]: the loop's bounds
+	void Fill_Country_Combo();	// NAME 5 thunk probable; was Unknown_5F9700
+	void Fill_Year_Combo(int from, int to);	// NAME 5 thunk probable [from 1, to 1]; was Unknown_5F98C0
 	void Unknown_5F9A90();
 	void Unknown_5F9C90();
 	void Unknown_5F9EB0();
@@ -215,7 +215,7 @@ public:
 	void Unknown_5FB030();
 	void Unknown_5FB0C0();
 	std::string Unknown_5FB330(std::string str);  // 0x5FB330 (0x5FA900 calls it with ecx = this)
-	std::string Unknown_5FB540(std::string str);
+	std::string Strip_Spaces(std::string str);	// NAME 5 thunk probable; was Unknown_5FB540
 	bool Unknown_5FB750(const char *test);
 	void Unknown_5FB890();
 	void Unknown_5FBD30();

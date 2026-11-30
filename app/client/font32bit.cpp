@@ -5,16 +5,16 @@
 #include "..\..\wwmath\vector2i.h"
 #include <string.h>
 
-class WW3D  // NAME 5: WW3D2's class (ww3d.h), declared here for the one call (as fontdatabase.cpp does)
-{
-public:
-	static void Get_Device_Resolution(int &set_w, int &set_h, int &get_bits, bool &get_windowed);	// 0x9178F0
-};
+#include "..\..\ww3d2\ww3d.h"
+
+
+
+
 
 
 Font32Bit::Font32Bit(const char * font_name, int spacing, float scale) :
 	XSpacing(spacing),
-	MinSpacing(spacing),
+	MinXSpacing(spacing),
 	YSpacing(0),
 	CharHeight(1),
 	VHeight(1.0f),
@@ -27,7 +27,7 @@ Font32Bit::Font32Bit(const char * font_name, int spacing, float scale) :
 	memset(UWidthTable, 0, sizeof(UWidthTable));
 	memset(CharWidthTable, 1, sizeof(CharWidthTable));
 	Load_Font_Image(font_name);
-	Set_XSpacing(MinSpacing);
+	Set_XSpacing(MinXSpacing);
 }
 
 
@@ -43,13 +43,13 @@ Font32Bit::Font32Bit(void) :
 	ScreenHeight(480.0f),
 	CharHeight(1),
 	YSpacing(0),
-	MinSpacing(0)
+	MinXSpacing(0)
 {
 	memset(UOffsetTable, 0, sizeof(UOffsetTable));
 	memset(VOffsetTable, 0, sizeof(VOffsetTable));
 	memset(UWidthTable, 0, sizeof(UWidthTable));
 	memset(CharWidthTable, 0, sizeof(CharWidthTable));
-	XSpacing = MinSpacing;
+	XSpacing = MinXSpacing;
 }
 
 /*
@@ -94,7 +94,7 @@ void Font32Bit::Minimize_Font_Image(SurfaceClass * surface)
 	}
 	VHeight = (current_height / scale) * VHeight;
 	REF_PTR_RELEASE(surface);
-	Surface = new_surface;
+	FontSurface = new_surface;
 }
 
 /*
@@ -116,7 +116,7 @@ static inline void Empty_Cell(int x0, int fixed, int spacing, int &left, int &ri
 	}
 }
 
-// NOT EXACT: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinSpacing in esi
+// NOT EXACT: (D64) register allocation: masked 75 -> 34 with the fallback behind Empty_Cell; left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinXSpacing in esi
 void Font32Bit::Make_Proportional(SurfaceClass * surface)
 {
 	SurfaceClass::SurfaceDescription sd;
@@ -138,11 +138,11 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 		int right = maxb.I + 1;
 		if (fixed == 0 && right > left) {
 			fixed = right - left;
-			if (MinSpacing + fixed <= 0) {
-				fixed = 1 - MinSpacing;
+			if (MinXSpacing + fixed <= 0) {
+				fixed = 1 - MinXSpacing;
 			}
 		}
-		Empty_Cell(x0, fixed, MinSpacing, left, right);
+		Empty_Cell(x0, fixed, MinXSpacing, left, right);
 		if (minb.J - y0 < top) {
 			top = minb.J - y0;
 		}
@@ -329,7 +329,7 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 
 bool Font32Bit::Load_Font_Image(const char * filename)
 {
-	Update_Resolution();
+	Update_Screen_Resolution();
 
 	RefCountPtr<SurfaceClass> surface = Create_NEW(new SurfaceClass(filename));
 	G_ASSERT(surface);
@@ -364,7 +364,7 @@ bool Font32Bit::Load_Font_Image(const char * filename)
 				CharWidthTable[char_index] = end - start;
 			}
 		}
-		Surface = surface;
+		FontSurface = surface;
 		surface = NULL;
 	} else {
 		float font_width = sd.Width;
@@ -382,9 +382,9 @@ bool Font32Bit::Load_Font_Image(const char * filename)
 		}
 		VHeight = mono_pixel_height / font_height;
 		CharHeight = (unsigned char)mono_pixel_height;
-		Surface = surface;
+		FontSurface = surface;
 		surface = NULL;
-		Make_Proportional(Surface.Peek());
+		Make_Proportional(FontSurface.Peek());
 	}
 	return(true);
 }
@@ -440,7 +440,7 @@ void Font32Bit::Print_To_Surface(char const * str, SurfaceClass * dest)
 
 	int index = 0;
 	SurfaceClass::SurfaceDescription sd;
-	Surface->Get_Description(sd);
+	FontSurface->Get_Description(sd);
 	int width = sd.Width;
 	int height = sd.Height;
 	int space_x = (int)(width * UOffsetTable[' '] + 0.5f);
@@ -453,9 +453,9 @@ void Font32Bit::Print_To_Surface(char const * str, SurfaceClass * dest)
 		int src_y = (int)(height * VOffsetTable[c] + 0.5f);
 		int char_width = (int)(width * UWidthTable[c] + 0.5f);
 		if (c == ' ' && index > 0 && XSpacing < 0) {
-			dest->Copy(x - XSpacing, 0, src_x, src_y, char_width + XSpacing, char_height, Surface.Peek());
+			dest->Copy(x - XSpacing, 0, src_x, src_y, char_width + XSpacing, char_height, FontSurface.Peek());
 		} else {
-			dest->Copy(x, 0, src_x, src_y, char_width, char_height, Surface.Peek());
+			dest->Copy(x, 0, src_x, src_y, char_width, char_height, FontSurface.Peek());
 		}
 		x += char_width;
 		int left = XSpacing;
@@ -463,7 +463,7 @@ void Font32Bit::Print_To_Surface(char const * str, SurfaceClass * dest)
 			int done = 0;
 			do {
 				int count = (left > 4) ? 4 : left;
-				dest->Copy(x + done, 0, space_x, space_y, count, char_height, Surface.Peek());
+				dest->Copy(x + done, 0, space_x, space_y, count, char_height, FontSurface.Peek());
 				done += count;
 				left -= count;
 			} while (left > 0);
@@ -553,7 +553,7 @@ float Font32Bit::Get_Line_Height(float screen_height)
 
 
 
-void Font32Bit::Update_Resolution(void)
+void Font32Bit::Update_Screen_Resolution(void)
 {
 	int resw = 0;
 	int resh = 0;
@@ -569,7 +569,7 @@ void Font32Bit::Update_Resolution(void)
 
 int Font32Bit::Set_XSpacing(int x)
 {
-	if (x < MinSpacing) {
+	if (x < MinXSpacing) {
 		return(XSpacing);
 	}
 	XSpacing = x;

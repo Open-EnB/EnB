@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_MATH_TREE_H	// NAME 3 [expr_math_tree.h]: header name assumed from the client's expr_math_tree.cpp
+#ifndef __EXPR_MATH_TREE_H	// NAME 2 d24 [expr_math_tree.h]: header name assumed from the client's expr_math_tree.cpp
 #define __EXPR_MATH_TREE_H
 
 #include <vector>
@@ -23,7 +23,7 @@
 class ExprMathTreeVisitorClass;
 
 // A node and its token; alone, a leaf (a number or a name: token types 1, 2 and 5). 0x18 bytes, vtable 0xAEC0FC.
-class ExprMathTreeNode  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprMathTreeNode]: class-from-file (D24)
+class ExprMathTreeNode  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [ExprMathTreeNode]: class-from-file (D24)
 {
 public:
 	ExprMathTreeNode(const ExprLexerToken &token);				// 0x4D2580
@@ -33,7 +33,7 @@ public:
 	virtual void Accept(ExprMathTreeVisitorClass *visitor);			// 0x4D2980: the visitor's slot 2  // NAME 3 [Accept]
 
 protected:
-	ExprLexerToken m_token;		// NAME 3 [m_token]: m_ as the asserts' m_left / m_child
+	ExprLexerToken m_token;		// NAME 3 agree qwen+sonnet: m_ as the asserts' m_left / m_child
 };
 
 // A binary operator and its operands; 0x20 bytes, vtable 0xAEC108.

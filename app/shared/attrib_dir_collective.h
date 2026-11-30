@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __ATTRIB_DIR_COLLECTIVE_H  // NAME 3 [attrib_dir_collective.h]: header name assumed from the client's attrib_dir_collective.cpp
+#ifndef __ATTRIB_DIR_COLLECTIVE_H  // NAME 2 d24 [attrib_dir_collective.h]: header name assumed from the client's attrib_dir_collective.cpp
 #define __ATTRIB_DIR_COLLECTIVE_H
 
 #include <vector>
@@ -35,11 +35,11 @@ public:
 };
 
 // The average (vtable 0xAEC2DC, 0x20 bytes)
-class AttribAverageFunctionClass : public AttribValueFunctionClass  // NAME 2: what it computes
+class AverageValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree qwen+sonnet; was AttribAverageFunctionClass: what it computes
 {
 public:
-	AttribAverageFunctionClass();																	// 0x4DA880
-	virtual ~AttribAverageFunctionClass() {}													// 0x4DA8F0
+	AverageValueFunctionClass();																	// 0x4DA880
+	virtual ~AverageValueFunctionClass() {}													// 0x4DA8F0
 	virtual void Add(float value);																// 0x4DA930
 	virtual void Remove(float value);															// 0x4DAB40
 	virtual void Replace(float old_value, float new_value);								// 0x4DABD0
@@ -48,16 +48,16 @@ public:
 	static RefCountPtr<AttribValueFunctionClass> Create();									// 0x4DA7F0  // NAME 2: what it does
 
 	std::vector<float> Values;																		// +0x08
-	bool Changed;																						// +0x18  // NAME 2: set by every change
+	bool Dirty;																						// +0x18  // NAME 3 agree qwen+sonnet; was Changed: set by every change
 	float Unknown1C;																					// +0x1C  // NAME 1: neutral placeholder (D10)
 };
 
 // The smallest (vtable 0xAEC2F8, 0x1C bytes)
-class AttribMinFunctionClass : public AttribValueFunctionClass  // NAME 2: what it computes
+class MinValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree qwen+sonnet; was AttribMinFunctionClass: what it computes
 {
 public:
-	AttribMinFunctionClass();																		// 0x4DAD50
-	virtual ~AttribMinFunctionClass() {}														// 0x4DADC0
+	MinValueFunctionClass();																		// 0x4DAD50
+	virtual ~MinValueFunctionClass() {}														// 0x4DADC0
 	virtual void Add(float value);																// 0x4DAE00
 	virtual void Remove(float value);															// 0x4DB010
 	virtual void Replace(float old_value, float new_value);								// 0x4DB0A0
@@ -70,11 +70,11 @@ public:
 };
 
 // The largest (vtable 0xAEC314, 0x1C bytes)
-class AttribMaxFunctionClass : public AttribValueFunctionClass  // NAME 2: what it computes
+class MaxValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree qwen+sonnet; was AttribMaxFunctionClass: what it computes
 {
 public:
-	AttribMaxFunctionClass();																		// 0x4DB3B0
-	virtual ~AttribMaxFunctionClass() {}														// 0x4DB420
+	MaxValueFunctionClass();																		// 0x4DB3B0
+	virtual ~MaxValueFunctionClass() {}														// 0x4DB420
 	virtual void Add(float value);																// 0x4DB460
 	virtual void Remove(float value);															// 0x4DB670
 	virtual void Replace(float old_value, float new_value);								// 0x4DB700
@@ -98,12 +98,12 @@ public:
 
 	RefCountPtr<AttribValueFunctionClass> ValueFunction;									// +0x04
 	int Type;																							// +0x08  // NAME 2: as AttribModValueClass
-	void *Owner;																						// +0x0C  // NAME 2: as AttribModValueClass
+	void *Owner;																						// +0x0C  // NAME 3 agree qwen+sonnet: as AttribModValueClass
 };
 
 
 // Several directories' attributes combined into one directory's (0x48 bytes)
-class AttribDirCollective  // NAME 3: by convention (D24) from the client's attrib_dir_collective.cpp
+class AttribDirCollective  // NAME 2 d24: by convention (D24) from the client's attrib_dir_collective.cpp
 {
 public:
 	// A member attribute's destination: its name in Dir and the value function (0x14 bytes)
@@ -112,7 +112,7 @@ public:
 		DestinationStruct(const std::string &name, const RefCountPtr<AttribValueFunctionClass> &function);	// 0x4DCFF0
 		~DestinationStruct();	// 0x4DD110
 		std::string Name;																			// +0x00  // NAME 2: what it holds
-		RefCountPtr<AttribValueFunctionClass> Function;									// +0x10  // NAME 2: what it holds
+		RefCountPtr<AttribValueFunctionClass> Function;									// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	};
 
 	// Told when a member's attribute changes (vtable 0xAEC344, 0x0C bytes)
@@ -122,7 +122,7 @@ public:
 		MemberCallbackClass(AttribDirCollective &parent, AttributeDirectory *member);		// 0x4DCD10
 		virtual void Value_Changed(const char *name, float value);					// 0x4DCD40
 		AttribDirCollective &Parent;															// +0x04 (the FAIL_IFs' Parent)
-		AttributeDirectory *Member;																		// +0x08  // NAME 2: what it holds
+		AttributeDirectory *Member;																		// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	};
 
 	// One member: its last values by attribute and its callback (0x1C bytes)
@@ -130,7 +130,7 @@ public:
 	{
 		MemberStruct();																			// 0x4DD240
 		std::hash_map<std::string, float> Values;											// +0x00  // NAME 2: what it holds
-		MemberCallbackClass *Callback;														// +0x18  // NAME 2: what it holds
+		MemberCallbackClass *Callback;														// +0x18  // NAME 3 agree qwen+sonnet: what it holds
 	};
 
 	typedef std::hash_map<unsigned int, MemberStruct *> MemberMap;	// keyed by the member AttributeDirectory's address

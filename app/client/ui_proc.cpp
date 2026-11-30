@@ -2,7 +2,7 @@
 // process, 0x5DCCE0-0x5DD960; the asserts sit on the client's lines). Notes at the end of the file (UP1, 2026-11-07).
 #include <stdio.h>
 #include <math.h>
-#include "ui_proc_impl.h"
+#include "ui_proc.h"
 #include "ui_mesh.h"
 #include "argv.h"
 #include "wwmath.h"
@@ -10,8 +10,8 @@
 #include "..\..\ww3d2\hanim.h"
 #include "..\..\ww3d2\assetmgr.h"
 
-bool Unknown_42EC60(int button, int arg);				// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
-static bool FastAnim;									// 0xBE5D80: '-FASTANIM' on the command line  // NAME 1: after the switch
+#include "..\input\input.h"
+static bool FastAnim;									// 0xBE5D80: '-FASTANIM' on the command line  // NAME 3 agree qwen+sonnet: after the switch
 
 // @0x5DCCE0
 void UIProcessClass::Unknown_5DCCE0(int event, int arg)
@@ -20,7 +20,7 @@ void UIProcessClass::Unknown_5DCCE0(int event, int arg)
 	info.Proc = this;
 	info.Event = event;
 	info.Arg = arg;
-	UIMesh->Unknown_49EAB0(&info);
+	Mesh->Unknown_49EAB0(&info);
 }
 
 // @0x5DCD20
@@ -28,7 +28,7 @@ UIAnimProcessClass::UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_nam
 	UIProcessClass(uimesh),
 	Cycle(cycle),
 	DeleteSelf(delete_self),
-	Unknown26(reverse),
+	Reverse(reverse),
 	AnimComboData(NULL),
 	StartFrame(start_frame),
 	EndFrame(end_frame)
@@ -50,7 +50,7 @@ UIAnimProcessClass::UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_nam
 
 
 	FAIL_IF(!anim) return;
-	Unknown_5DD030(anim);
+	Init_Anim(anim);
 }
 
 // @0x5DCF00
@@ -58,21 +58,21 @@ UIAnimProcessClass::UIAnimProcessClass(UIMeshClass *uimesh, HAnimClass *morph_an
 	UIProcessClass(uimesh),
 	Cycle(cycle),
 	DeleteSelf(delete_self),
-	Unknown26(reverse),
+	Reverse(reverse),
 	AnimComboData(NULL),
 	StartFrame(start_frame),
 	EndFrame(end_frame)
 {
 	FAIL_IF(!uimesh) return;
 	FAIL_IF(!morph_anim) return;
-	Unknown_5DD030(morph_anim);
+	Init_Anim(morph_anim);
 }
 
 
 
 
 // @0x5DD030
-void UIAnimProcessClass::Unknown_5DD030(HAnimClass *anim)
+void UIAnimProcessClass::Init_Anim(HAnimClass *anim)
 {
 	static bool first = true;
 	if (first) {
@@ -107,7 +107,7 @@ void UIAnimProcessClass::Unknown_5DD030(HAnimClass *anim)
 		StartFrame = EndFrame;
 		EndFrame = frame;
 	}
-	if (Unknown26) {
+	if (Reverse) {
 		AnimComboData->Set_Frame(EndFrame);
 	} else {
 		AnimComboData->Set_Frame(StartFrame);
@@ -139,16 +139,16 @@ bool UIAnimProcessClass::Unknown_08(float time)
 		rate *= 4.0;
 	}
 	float step;
-	if ((UIMesh->Unknown70 & 2) == 2) {
+	if ((Mesh->Unknown70 & 2) == 2) {
 		step = 0.0f;
-	} else if ((UIMesh->Unknown70 & 1) != 1) {
+	} else if ((Mesh->Unknown70 & 1) != 1) {
 		step = rate * time;
 	} else {
 		step = 1.0f;
 	}
 	float next;
 	bool done;
-	if (Unknown26) {
+	if (Reverse) {
 		next = frame - step;
 		done = next < StartFrame;
 	} else {
@@ -158,7 +158,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 	bool freed = false;
 	if (done) {
 		if (Slot != -1) {
-			UIMesh->Unknown5C[Slot] = false;
+			Mesh->Unknown5C[Slot] = false;
 			Slot = -1;
 			freed = true;
 		}
@@ -170,7 +170,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 
 
 
-		} else if (Unknown26) {
+		} else if (Reverse) {
 			if (next < StartFrame) {
 				next = StartFrame;
 			}
@@ -185,7 +185,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 		AnimComboData->Set_Frame(next);
 		moved = true;
 	}
-	UIMesh->Unknown2C->Append_Anim_Combo_Data(AnimComboData);
+	Mesh->AnimCombo->Append_Anim_Combo_Data(AnimComboData);
 	if (freed) {
 		Unknown_5DCCE0(3, -1);
 	}
@@ -199,14 +199,14 @@ bool UIAnimProcessClass::Unknown_08(float time)
 // @0x5DD720
 void UIAnimProcessClass::Unknown_0C()
 {
-	UIMesh->Unknown2C->Remove_Anim_Combo_Data(AnimComboData);
+	Mesh->AnimCombo->Remove_Anim_Combo_Data(AnimComboData);
 	Unknown_5DCCE0(2, -1);
 }
 
 // @0x5DD770
 bool UIProc5DD770Class::Unknown_04()
 {
-	UIMesh->Unknown_5B9A20(Unknown20, Unknown24);
+	Mesh->Unknown_5B9A20(Unknown20, Unknown24);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }
@@ -214,7 +214,7 @@ bool UIProc5DD770Class::Unknown_04()
 // @0x5DD7E0
 bool UIProc5DD7E0Class::Unknown_04()
 {
-	UIMesh->Unknown_5B9550(Unknown20);
+	Mesh->Unknown_5B9550(Unknown20);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }
@@ -222,7 +222,7 @@ bool UIProc5DD7E0Class::Unknown_04()
 // @0x5DD830
 bool UIProc5DD830Class::Unknown_04()
 {
-	UIMesh->Unknown_5B9D80(Name, (TextureClass *)Unknown24);
+	Mesh->Set_Texture(Name, (TextureClass *)Unknown24);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }
@@ -230,7 +230,7 @@ bool UIProc5DD830Class::Unknown_04()
 // @0x5DD8A0
 bool UIProc5DD8A0Class::Unknown_04()
 {
-	UIMesh->Unknown_5B9FB0(Name, Unknown24);
+	Mesh->Unknown_5B9FB0(Name, Unknown24);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }
@@ -238,7 +238,7 @@ bool UIProc5DD8A0Class::Unknown_04()
 // @0x5DD910
 bool UIProc5DD910Class::Unknown_04()
 {
-	UIMesh->Play_Sound(Name);
+	Mesh->Play_Sound(Name);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }

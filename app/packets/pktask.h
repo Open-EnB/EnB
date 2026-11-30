@@ -89,8 +89,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A9280
 	virtual int Get_Type();	// +0x28 0x8A9240  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int Type;	// +0x0C  // NAME 3: the client's Print text 'Type='
-	int Num;	// +0x10  // NAME 3: the client's Print text 'Num='
+	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
+	int Num;	// +0x10  // NAME 2 gen: the client's Print text 'Num='
 };
 
 // opcode 5003 (0x138B, ?): vtable 0xB0BE1C, constructor 0x8A9360, 0x14 bytes
@@ -105,8 +105,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A9510
 	virtual int Get_Type();	// +0x28 0x8A94D0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int Type;	// +0x0C  // NAME 3: the client's Print text 'Type='
-	int Num;	// +0x10  // NAME 3: the client's Print text 'Num='
+	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
+	int Num;	// +0x10  // NAME 2 gen: the client's Print text 'Num='
 };
 
 // opcode 5004 (0x138C, ?): vtable 0xB0BE50, constructor 0x8A95F0, 0x18 bytes
@@ -135,9 +135,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A9A40
 	virtual int Get_Type();	// +0x28 0x8A9A00  // NAME 2: as TaskStartPacketClass's
 
-	int Ip;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'Ip='
-	unsigned short Port;	// +0x10 (2 bytes as they are)  // NAME 3: the client's Print text 'Port='
-	char *String;	// +0x14 (Size bytes: nstrdup'd or new[]'d)  // NAME 2: what it holds
+	int Ip;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Ip='
+	unsigned short Port;	// +0x10 (2 bytes as they are)  // NAME 2 gen: the client's Print text 'Port='
+	char *String;	// +0x14 (Size bytes: nstrdup'd or new[]'d)  // NAME 3 agree qwen+sonnet: what it holds
 	short Size;	// +0x18 (2 bytes as they are: the string's length with its 0)  // NAME 2: what it holds
 };
 
@@ -165,14 +165,14 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AA1F0
 	virtual int Get_Type();	// +0x28 0x8AA190  // NAME 2: as TaskStartPacketClass's
 
-	char *Name;	// +0x0C (nstrdup'd; sent as a string)  // NAME 3: the client's Print text 'Name=' and assert 'name && account'
-	__int64 CharacterObjectID;	// +0x10 (8 bytes as they are)  // NAME 3: the client's Print text 'CharacterObjectID='
-	char *Account;	// +0x18 (nstrdup'd; sent as a string)  // NAME 3: the client's Print text 'Account='
-	__int64 AccountID;	// +0x20  // NAME 3: the client's Print text 'AccountID='
-	int Ip;	// +0x28 (4 bytes as they are)  // NAME 3: the client's Print text 'Ip='
-	unsigned short Port;	// +0x2C (2 bytes as they are)  // NAME 3: the client's Print text 'Port='
-	int Sector;	// +0x30 (network order)  // NAME 3: the client's Print text 'Sector='
-	int Status;	// +0x34 (4 bytes as they are)  // NAME 3: the client's Print text 'Status='
+	char *Name;	// +0x0C (nstrdup'd; sent as a string)  // NAME 2 gen: the client's Print text 'Name=' and assert 'name && account'
+	__int64 CharacterObjectID;	// +0x10 (8 bytes as they are)  // NAME 2 gen: the client's Print text 'CharacterObjectID='
+	char *Account;	// +0x18 (nstrdup'd; sent as a string)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Account='
+	__int64 AccountID;	// +0x20  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AccountID='
+	int Ip;	// +0x28 (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Ip='
+	unsigned short Port;	// +0x2C (2 bytes as they are)  // NAME 2 gen: the client's Print text 'Port='
+	int Sector;	// +0x30 (network order)  // NAME 2 gen: the client's Print text 'Sector='
+	int Status;	// +0x34 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Status='
 	__int64 Unknown38;	// +0x38 (8 bytes as they are; not printed)
 };
 

@@ -7,7 +7,7 @@
 #include "item\client_item_property_description.h"
 
 
-UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
+UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(ItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
 	Title(title),
 	Attributes(attributes),
 	Specials(specials),
@@ -69,7 +69,7 @@ void UIItemExaminationPropertyRouterClass::Unknown_1C(ClientItemPropertyNameClas
 	Title.Set_Name(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_14(ClientItemPropertyUnknown529810Class *property)
+void UIItemExaminationPropertyRouterClass::Unknown_14(ClientItemPropertyCategoryClass *property)
 {
 }
 
@@ -83,7 +83,7 @@ void UIItemExaminationPropertyRouterClass::Unknown_10(ClientItemPropertyTypeClas
 	Title.Set_Subtitles(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_0C(ClientItemPropertyDescriptionClass *property)
+void UIItemExaminationPropertyRouterClass::Visit_Description(ClientItemPropertyDescriptionClass *property)
 {
 	Description.Set_Description(property->Description);
 }

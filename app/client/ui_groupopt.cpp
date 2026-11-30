@@ -18,66 +18,66 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
-};
 
-static inline bool Unknown_Group_Checked(const CheckBoxGadgetClass *button) { return(button->Checked); }	// NAME 1 [Unknown_Group_Checked]: neutral (D10)
+
+
+
+
+
+
+
+
+static inline bool Is_Checked(const CheckBoxGadgetClass *button) { return(button->Checked); }	// NAME 3 agree qwen+sonnet; was Unknown_Group_Checked: neutral (D10)
 static const char *Unknown_B7FD34[] = { "exit", "looking", "find", "leave", "disband", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7FD4C[] = { NULL, "LOOKING_opt00", "FIND_opt00", "LEAVE_opt00", "DISBAND_opt00", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7FD64[] = { "EXIT", "LOOK_FOR_GROUP", "AVAILABLE_RECRUITS", "LEAVE_GROUP", "DISBAND_GROUP", NULL };	// NAME 1: neutral (D10)
 // The check buttons' models and texts (0xB7FD7C, 0xB7FD94)
 static const char *Unknown_B7FD7C[] = { "invites_check", "non combat_chec", "question mark_c", "auto split_chec", "looting_check", NULL };	// NAME 1: neutral (D10)
-static const char *Unknown_B7FD94[] = { "INVITES_opt00", "AUTO_SPLIT_opt00", "LOOTING_opt00", "AUTO_RELEASE_LOOTING_opt00", NULL, NULL };	// NAME 1: neutral (D10)
+static const char *Check_Button_Texts[] = { "INVITES_opt00", "AUTO_SPLIT_opt00", "LOOTING_opt00", "AUTO_RELEASE_LOOTING_opt00", NULL, NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7FD94: neutral (D10)
 // The 'looking' button's text by LookingForGroup (0xB7FDAC), the 'find' button's by the list's state (0xB7FDB8)
-static const char *Unknown_B7FDAC[] = { "Look for new Group", "Stop Looking", NULL };	// NAME 1: neutral (D10)
-static const char *Unknown_B7FDB8[] = { "Available Recruits", "Close List", NULL };	// NAME 1: neutral (D10)
+static const char *Looking_Button_Texts[] = { "Look for new Group", "Stop Looking", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7FDAC: neutral (D10)
+static const char *Find_Button_Texts[] = { "Available Recruits", "Close List", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7FDB8: neutral (D10)
 
 // 0x59AD10
 UIGroupOptClass::UIGroupOptClass(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Unknown0A0(false),
-	Unknown0A4(0)
+	LastAvatarID(0)
 {
-	memset(Unknown0AC, 0, sizeof(Unknown0AC));
-	memset(Unknown0C0, 0, sizeof(Unknown0C0));
-	FindUI = Create_NEW(new UIGroupFindClass(client));
+	memset(Buttons, 0, sizeof(Buttons));
+	memset(CheckButtons, 0, sizeof(CheckButtons));
+	GroupFindWindow = Create_NEW(new UIGroupFindClass(client));
 }
 
 // 0x59AEE0
 UIGroupOptClass::~UIGroupOptClass()
 {
-	if (FindUI) {
-		FindUI = NULL;
+	if (GroupFindWindow) {
+		GroupFindWindow = NULL;
 	}
-	Unknown_5C();
+	Deactivate();
 }
 
 // 0x59AFF0
 void UIGroupOptClass::Unknown_54()
 {
-	if (Unknown_98("tsi24a", "fa_tsi24a.ini")) {
-		FindUI->Unknown_54();
-		FindUI->Unknown_7C(View, true);
+	if (Load_Interface_Mesh("tsi24a", "fa_tsi24a.ini")) {
+		GroupFindWindow->Unknown_54();
+		GroupFindWindow->Unknown_7C(View, true);
 		int i;
 		for (i = 0; i < 5; i++) {
-			Unknown0AC[i] = Add_Button(i + 1, Unknown_B7FD34[i], Unknown_B7FD4C[i]);
-			if (Unknown_B7FD64[i] && Unknown0AC[i]) {
-				GadgetClass::Set_Tooltip(Unknown0AC[i], "UI_FIND_LEAVE", Unknown_B7FD64[i]);
+			Buttons[i] = Add_Button(i + 1, Unknown_B7FD34[i], Unknown_B7FD4C[i]);
+			if (Unknown_B7FD64[i] && Buttons[i]) {
+				GadgetClass::Set_Tooltip(Buttons[i], "UI_FIND_LEAVE", Unknown_B7FD64[i]);
 			}
 			if (i >= 3) {
-				Unknown0AC[i]->Enable(false);
+				Buttons[i]->Enable(false);
 			}
 		}
 		for (i = 0; i < 5; i++) {
-			Unknown0C0[i] = Add_Check_Button(i + 7, Unknown_B7FD7C[i], Unknown_B7FD94[i]);
+			CheckButtons[i] = Add_Check_Button(i + 7, Unknown_B7FD7C[i], Check_Button_Texts[i]);
 			if (i >= 1) {
-				Unknown0C0[i]->Enable(false);
+				CheckButtons[i]->Enable(false);
 			}
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -89,19 +89,19 @@ void UIGroupOptClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
-		Unknown_59B990();
+		Update_Button_States();
 		ChatPanelUIBase::Activate();
-		Unknown0A4 = 0;
-		Unknown_59BC40();
+		LastAvatarID = 0;
+		Update_From_Group_Info();
 	}
 }
 
 // 0x59B1F0
-void UIGroupOptClass::Unknown_5C()
+void UIGroupOptClass::Deactivate()
 {
 	if (Active) {
-		FindUI->Unknown_5C();
-		InterfaceClass::Unknown_5C();
+		GroupFindWindow->Deactivate();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -187,17 +187,17 @@ void UIGroupOptClass::Unknown_60()
 	FAIL_IF(!sclient) return;
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
 	if (group && group->Unknown70 > 1) {
-		Unknown_59B990();
-		Unknown_59BC40();
+		Update_Button_States();
+		Update_From_Group_Info();
 	}
 	ClientObjectClass *avatar = sclient->Get_Avatar();
-	if (avatar && avatar->GameID != Unknown0A4) {
-		FindUI->Unknown_5C();
-		Unknown0A4 = avatar->GameID;
+	if (avatar && avatar->GameID != LastAvatarID) {
+		GroupFindWindow->Deactivate();
+		LastAvatarID = avatar->GameID;
 	}
-	if (!FindUI->Is_Active()) {
-		((RenderObjGadgetClass *)Unknown0AC[2])->Unknown34->Change_Text(Unknown_B7FDB8[0], 0);
-		GadgetClass::Set_Tooltip(Unknown0AC[2], "UI_FIND_LEAVE", "AVAILABLE_RECRUITS");
+	if (!GroupFindWindow->Is_Active()) {
+		((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[0], 0);
+		GadgetClass::Set_Tooltip(Buttons[2], "UI_FIND_LEAVE", "AVAILABLE_RECRUITS");
 	}
 }
 
@@ -208,29 +208,29 @@ bool UIGroupOptClass::Process_Input(int key)
 	int game_id; switch (key) {	// NAME 1 [game_id]: neutral (D10)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0A0 = !Unknown0A0;
 			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 0, Unknown0A0));
-			((RenderObjGadgetClass *)Unknown0AC[1])->Unknown34->Change_Text(Unknown_B7FDAC[Unknown0A0], 0);
+			((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 			if (Unknown0A0) {
-				GadgetClass::Set_Tooltip(Unknown0AC[1], "UI_FIND_LEAVE", "STOP_LOOKING");
+				GadgetClass::Set_Tooltip(Buttons[1], "UI_FIND_LEAVE", "STOP_LOOKING");
 			} else {
-				GadgetClass::Set_Tooltip(Unknown0AC[1], "UI_FIND_LEAVE", "LOOK_FOR_GROUP");
+				GadgetClass::Set_Tooltip(Buttons[1], "UI_FIND_LEAVE", "LOOK_FOR_GROUP");
 			}
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			if (FindUI->Is_Active()) {
-				FindUI->Unknown_5C();
+			if (GroupFindWindow->Is_Active()) {
+				GroupFindWindow->Deactivate();
 			} else {
 				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 16, ((ClientClass *)Client)->AvatarID, 0));
-				FindUI->Activate();
-				((RenderObjGadgetClass *)Unknown0AC[2])->Unknown34->Change_Text(Unknown_B7FDB8[1], 0);
-				GadgetClass::Set_Tooltip(Unknown0AC[2], "UI_FIND_LEAVE", "CLOSE_LIST");
+				GroupFindWindow->Activate();
+				((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[1], 0);
+				GadgetClass::Set_Tooltip(Buttons[2], "UI_FIND_LEAVE", "CLOSE_LIST");
 			}
 			return(true);
 		case 4:
@@ -243,27 +243,27 @@ bool UIGroupOptClass::Process_Input(int key)
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 1, Unknown_Group_Checked(Unknown0C0[0])));
+			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 1, Is_Checked(CheckButtons[0])));
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 3, Unknown_Group_Checked(Unknown0C0[1])));
+			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 3, Is_Checked(CheckButtons[1])));
 			return(true);
 		case 9: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			bool checked = Unknown_Group_Checked(Unknown0C0[2]);
+			bool checked = Is_Checked(CheckButtons[2]);
 			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 4, checked));
 			if (checked) {
-				Unknown0C0[3]->Unknown_7E8030(false);
+				CheckButtons[3]->Set_Checked(false);
 			}
 			return(true);
 		}
 		case 10: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			bool checked = Unknown_Group_Checked(Unknown0C0[3]);
+			bool checked = Is_Checked(CheckButtons[3]);
 			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 5, checked));
 			if (checked) {
-				Unknown0C0[2]->Unknown_7E8030(false);
+				CheckButtons[2]->Set_Checked(false);
 			}
 			return(true);
 		}
@@ -276,7 +276,7 @@ void UIGroupOptClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceClass::Unknown_7C(view, arg);
-		FindUI->Unknown_7C(view, false);
+		GroupFindWindow->Unknown_7C(view, false);
 	}
 }
 
@@ -285,52 +285,52 @@ void UIGroupOptClass::Unknown_59B910(bool on)
 {
 	int i;
 	for (i = 0; i < 5; i++) {
-		if (Unknown0AC[i]) {
-			Unknown0AC[i]->Enable(on);
+		if (Buttons[i]) {
+			Buttons[i]->Enable(on);
 		}
 	}
 	for (i = 0; i < 5; i++) {
-		if (Unknown0C0[i]) {
-			Unknown0C0[i]->Enable(on);
+		if (CheckButtons[i]) {
+			CheckButtons[i]->Enable(on);
 		}
 	}
 	if (on) {
-		Unknown_59B990();
+		Update_Button_States();
 	}
 }
 
 // 0x59B990
-void UIGroupOptClass::Unknown_59B990()
+void UIGroupOptClass::Update_Button_States()
 {
 	if (Unknown_59BBC0()) {
-		Unknown0AC[1]->Enable(false);
+		Buttons[1]->Enable(false);
 		if (Unknown_59BC00()) {
-			Unknown0AC[4]->Enable(true);
-			Unknown0C0[1]->Enable(true);
-			Unknown0C0[2]->Enable(true);
-			Unknown0C0[3]->Enable(true);
+			Buttons[4]->Enable(true);
+			CheckButtons[1]->Enable(true);
+			CheckButtons[2]->Enable(true);
+			CheckButtons[3]->Enable(true);
 		} else {
-			Unknown0AC[3]->Enable(true);
-			Unknown0C0[1]->Enable(false);
-			Unknown0C0[2]->Enable(false);
-			Unknown0C0[3]->Enable(false);
+			Buttons[3]->Enable(true);
+			CheckButtons[1]->Enable(false);
+			CheckButtons[2]->Enable(false);
+			CheckButtons[3]->Enable(false);
 		}
-		Unknown0C0[1]->Unknown_8C(false);
-		Unknown0C0[2]->Unknown_8C(false);
-		Unknown0C0[3]->Unknown_8C(false);
+		CheckButtons[1]->Unknown_8C(false);
+		CheckButtons[2]->Unknown_8C(false);
+		CheckButtons[3]->Unknown_8C(false);
 	} else {
-		Unknown0AC[1]->Enable(true);
-		Unknown0AC[3]->Enable(false);
-		Unknown0AC[4]->Enable(false);
-		Unknown0C0[1]->Enable(false);
-		Unknown0C0[2]->Enable(false);
-		Unknown0C0[1]->Unknown_8C(true);
-		Unknown0C0[2]->Unknown_8C(true);
-		Unknown0C0[3]->Enable(true);
-		Unknown0C0[3]->Unknown_8C(false);
+		Buttons[1]->Enable(true);
+		Buttons[3]->Enable(false);
+		Buttons[4]->Enable(false);
+		CheckButtons[1]->Enable(false);
+		CheckButtons[2]->Enable(false);
+		CheckButtons[1]->Unknown_8C(true);
+		CheckButtons[2]->Unknown_8C(true);
+		CheckButtons[3]->Enable(true);
+		CheckButtons[3]->Unknown_8C(false);
 	}
-	Unknown0C0[4]->Enable(false);
-	Unknown0C0[4]->Unknown_8C(true);
+	CheckButtons[4]->Enable(false);
+	CheckButtons[4]->Unknown_8C(true);
 }
 
 
@@ -392,7 +392,7 @@ bool UIGroupOptClass::Unknown_59BBC0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return(false);
-	return(sclient->Unknown_74D570());
+	return(sclient->Is_In_Group());
 }
 
 // 0x59BC00
@@ -401,13 +401,13 @@ bool UIGroupOptClass::Unknown_59BC00()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 
 	FAIL_IF(!sclient) return(false);
-	return(sclient->Unknown_74D690());
+	return(sclient->Is_Group_Leader());
 }
 
 
 // NOT EXACT: inline budget (explain.py as 0x59B220: the client calls rtti.h's cast 0x598D80 out of line; a file-end inline_depth(1) matched it but broke the constructor and destructor; attempts.py show 0x59BC40)
 // 0x59BC40
-void UIGroupOptClass::Unknown_59BC40()
+void UIGroupOptClass::Update_From_Group_Info()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -415,11 +415,11 @@ void UIGroupOptClass::Unknown_59BC40()
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(sclient->AuxData, name);
 	if (group && group->Unknown70) {
 		Unknown0A0 = group->LookingForGroup.Value;
-		((RenderObjGadgetClass *)Unknown0AC[1])->Unknown34->Change_Text(Unknown_B7FDAC[Unknown0A0], 0);
-		Unknown0C0[0]->Unknown_7E8030(group->AllowGroupInvite.Value);
-		Unknown0C0[1]->Unknown_7E8030(group->ForceAutoSplit.Value);
-		Unknown0C0[2]->Unknown_7E8030(group->RestrictedLootingRights.Value);
-		Unknown0C0[3]->Unknown_7E8030(group->AutoReleaseLootingRestrictions.Value);
+		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
+		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);
+		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Value);
+		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Value);
+		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Value);
 	}
 }
 

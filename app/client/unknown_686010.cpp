@@ -6,7 +6,7 @@
 #include "sclient.h"
 
 // @0x686010
-Unknown686010Class::Unknown686010Class(UIViewClass *view, const Vector4 &color, const Vector2 &pos, const Vector2 &size, int type, float width) :
+GaugeClass::GaugeClass(UIViewClass *view, const Vector4 &color, const Vector2 &pos, const Vector2 &size, int type, float width) :
 	View(view),
 	Level(0)
 {
@@ -15,7 +15,7 @@ Unknown686010Class::Unknown686010Class(UIViewClass *view, const Vector4 &color, 
 	Frame[2] = new Line2DClass(color, Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f), width);
 	Bar = new Line2DClass(Vector4(color.Y, color.Z, color.X, color.W), Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f), width);
 	Unknown_6863E0(pos, size, type, width);
-	Unknown_6865E0(-1.0f, 0.0f);
+	Set_Level(-1.0f, 0.0f);
 	Frame[0]->Set_Hidden(false);
 	Frame[1]->Set_Hidden(false);
 	Frame[2]->Set_Hidden(false);
@@ -27,7 +27,7 @@ Unknown686010Class::Unknown686010Class(UIViewClass *view, const Vector4 &color, 
 }
 
 // @0x686350
-Unknown686010Class::~Unknown686010Class()
+GaugeClass::~GaugeClass()
 {
 	Frame[0]->Remove();
 	Frame[1]->Remove();
@@ -40,7 +40,7 @@ Unknown686010Class::~Unknown686010Class()
 }
 
 // @0x6863E0
-void Unknown686010Class::Unknown_6863E0(const Vector2 &pos, const Vector2 &size, int type, float width)
+void GaugeClass::Unknown_6863E0(const Vector2 &pos, const Vector2 &size, int type, float width)
 {
 	Position = pos;
 	Size = size;
@@ -94,11 +94,11 @@ void Unknown686010Class::Unknown_6863E0(const Vector2 &pos, const Vector2 &size,
 	Frame[0]->Set(p0, p1, width);
 	Frame[1]->Set(p1, p2, width);
 	Frame[2]->Set(p2, p3, width);
-	Unknown_6865E0(-1.0f, 0.0f);
+	Set_Level(-1.0f, 0.0f);
 }
 
 // @0x6865E0
-bool Unknown686010Class::Unknown_6865E0(float level, float width)
+bool GaugeClass::Set_Level(float level, float width)
 {
 	if (level != Level) {
 		if (level != -1.0) {
@@ -128,7 +128,7 @@ bool Unknown686010Class::Unknown_6865E0(float level, float width)
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **
-**	Unknown686010Class (unknown_686010.h): 0x686010-0x68672F, after the action entries' object 0x685E80 / 0x685F90
+**	GaugeClass (unknown_686010.h): 0x686010-0x68672F, after the action entries' object 0x685E80 / 0x685F90
 **	and before intrlist.cpp (0x686740). No table: +0x00 holds the view. The constructor news four 0xF4-byte
 **	Line2DClass (0x6DF890, each from (0, 0) to (1, 1); one EH state a new), the fourth with the color's first three
 **	components rotated (y, z, x, w: the client's copy), places the frame (0x6863E0) and the level (0x6865E0 with -1),

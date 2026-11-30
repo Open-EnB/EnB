@@ -26,8 +26,8 @@ public:
 
 	void Clear_Target();											// 0x7C61B0 (ui_mfd.cpp's 0x5BC5E0)  // NAME 2: what it does
 	ClientObjectClass *Get_Target();								// 0x7C61D0  // NAME 2: what it does
-	ClientObjectClass *Select_Next_Target();						// 0x7C61F0  // NAME 2: what it does
-	ClientObjectClass *Select_Prev_Target();						// 0x7C6220  // NAME 2: what it does
+	ClientObjectClass *Select_Next_Target();						// 0x7C61F0  // NAME 3 agree qwen+sonnet: what it does
+	ClientObjectClass *Select_Prev_Target();						// 0x7C6220  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Next_Target_Filtered();				// 0x7C6250  // NAME 2: what it does
 	ClientObjectClass *Select_Prev_Target_Filtered();				// 0x7C6280  // NAME 2: what it does
 

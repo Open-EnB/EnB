@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef EFF_PASS_H  // NAME 3 [eff_pass.h]: header name assumed from the client's eff_pass.cpp
+#ifndef EFF_PASS_H  // NAME 2 d24 [eff_pass.h]: header name assumed from the client's eff_pass.cpp
 #define EFF_PASS_H
 
 #include "eff_o.h"
@@ -29,17 +29,17 @@ class CompositeMatrixMapperClass;
 // mappers reset at the start (ResetMappers); the projections, stage 0 then stage 1: 0x800 / 0x8000 along Y,
 // 0x1000 / 0x10000 along Z (clear: X), 0x2000 / 0x20000 a world scale, 0x4000 / 0x40000 the model's box (clear: a
 // cylinder round the axis).
-class PassEffectClass : public UnaryEffectClass	// NAME 3: effect.ini's EffectClass 'PassEffect' (0xB92E30's list), and the helper 0x6EB9B0's "for PassEffect %d"
+class PassEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'PassEffect' (0xB92E30's list), and the helper 0x6EB9B0's "for PassEffect %d"
 {
 public:
-	PassEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1);	// 0x6ED6C0 (flag 0x80 set)  // NAME 1 [client .. cycle_time]: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present
-	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EDB70 (Transform's translation)  // NAME 1 [position]: the base's
+	PassEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1);	// 0x6ED6C0 (flag 0x80 set)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet]: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present
+	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EDB70 (Transform's translation)  // NAME 3 agree qwen+sonnet [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6EDC00 (the pass onto the model's render hook, the projections sized; FAIL_IF '!rend_hook' l.89)
 	virtual void Unknown_1C();							// +0x1C 0x6EE260 (the texture transforms from the camera; FAIL_IF '!Camera' l.196, '!texture' l.210 / l.238)
 	virtual void Unknown_20();							// +0x20 0x6EEB90 (the pass off the render hook; FAIL_IF '!rend_hook' l.277)
 
-	void Unknown_6EDBB0(const Vector2 &scale, unsigned stage);	// 0x6EDBB0 (FAIL_IF 'stage > 1' l.69)  // NAME 1 [scale]: what it sets; stage: the FAIL_IF's
-	void Unknown_6EECD0(const RefCountPtr<RenderObjClass> &robj, bool invisible);	// 0x6EECD0 (the particle emitters in the model and its sub-objects hidden or shown; FAIL_IF '!robj' l.288)  // NAME 1 [invisible]: ParticleEmitterClass::Set_Invisible's; robj: the FAIL_IF's
+	void Set_Projection_Scale(const Vector2 &scale, unsigned stage);	// 0x6EDBB0 (FAIL_IF 'stage > 1' l.69)  // NAME 3 agree qwen+sonnet [scale 3 agree]; was Unknown_6EDBB0: what it sets; stage: the FAIL_IF's
+	void Set_Emitters_Invisible(const RefCountPtr<RenderObjClass> &robj, bool invisible);	// 0x6EECD0 (the particle emitters in the model and its sub-objects hidden or shown; FAIL_IF '!robj' l.288)  // NAME 3 agree qwen+sonnet [invisible 3 agree]; was Unknown_6EECD0: ParticleEmitterClass::Set_Invisible's; robj: the FAIL_IF's
 
 	RefCountPtr<MaterialPassClass> Pass;				// +0xD8  // NAME 2: what it holds
 	Vector2 Scale[2];									// +0xDC (per stage: effect.ini's Projection<n>WorldScale, or the inverse box or cylinder scale)  // NAME 2: what it holds
