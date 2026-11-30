@@ -55,9 +55,9 @@ extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, a
 
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_avatar_cust.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_avatar_cust.cpp's
 bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
+RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
@@ -1868,7 +1868,7 @@ void StarbaseInterface::Unknown_6390A0()
 
 
 
-static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Begin(UIStarbaseUnknownD4TableClass &t) { for (unsigned int n = 0; n < t.Buckets.size(); ++n) { if (t.Buckets[n]) { return(UIStarbaseUnknownD4TableClass::iterator(t.Buckets[n], &t)); } } return(t.end()); } static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Unknown2C_02() ? gadget->Unknown2C_04 : false); }	// (Unknown_Begin: 0x643DF0 (begin()) written inline for 0x639630's lit loop, which inlines it where the unlit loop calls it; Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1: neutral (D10)
+static inline UIStarbaseUnknownD4TableClass::iterator Unknown_Begin(UIStarbaseUnknownD4TableClass &t) { for (unsigned int n = 0; n < t.Buckets.size(); ++n) { if (t.Buckets[n]) { return(UIStarbaseUnknownD4TableClass::iterator(t.Buckets[n], &t)); } } return(t.end()); } static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// (Unknown_Begin: 0x643DF0 (begin()) written inline for 0x639630's lit loop, which inlines it where the unlit loop calls it; Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1: neutral (D10)
 // NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
 // cursors while the own avatar stands within reach of them; all unlit while it cannot act)

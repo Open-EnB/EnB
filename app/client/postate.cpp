@@ -295,33 +295,33 @@ Matrix3D UnknownB027A0Class::Unknown_20(int time)
 
 Unknown715AB0Class::Unknown715AB0Class(SimplePositionalUpdatePacketClass *packet)
 {
-	Extrap = new Unknown70F250Class(packet);
+	Extrap = new SimpleNodeClass(packet);
 }
 
 void Unknown715AB0Class::Unknown_715C20(SimplePositionalUpdatePacketClass *packet)
 {
 	unsigned int start = packet->TimeStamp;
 	unsigned int end = start + 2000;
-	Extrap = new Unknown7125F0Class(Extrap, new Unknown70F250Class(packet), start, end);
+	Extrap = new Unknown7125F0Class(Extrap, new SimpleNodeClass(packet), start, end);
 }
 
 PlanetPositionalStateClass::PlanetPositionalStateClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client) :
 	Client(client)
 {
-	Extrap = new Unknown713520Class(packet, Client);
+	Extrap = new PlanetOrbitNodeClass(packet, Client);
 }
 
 void PlanetPositionalStateClass::Update(PlanetPositionalUpdatePacketClass *packet)
 {
 	delete Extrap;
-	Extrap = new Unknown713520Class(packet, Client);
+	Extrap = new PlanetOrbitNodeClass(packet, Client);
 }
 
 ShipPositionalStateClass::ShipPositionalStateClass(int time, AdvancedPositionalUpdatePacketClass *packet) :
 	Period(time, 0, time + packet->UpdatePeriod * 2, packet->UpdatePeriod),
 	Unknown18(false)
 {
-	Extrap = new Unknown710110Class(packet);
+	Extrap = new AdvancedNodeClass(packet);
 }
 
 ShipPositionalStateClass::ShipPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
@@ -438,20 +438,20 @@ void ShipPositionalStateClass::Unknown_34(int time, AdvancedPositionalUpdatePack
 {
 	if (duration == 0) {
 		delete Extrap;
-		Extrap = new Unknown710110Class(packet);
+		Extrap = new AdvancedNodeClass(packet);
 		return;
 	}
-	StateNode *next = new Unknown710110Class(packet);
+	StateNode *next = new AdvancedNodeClass(packet);
 	unsigned int lag = Unknown_B9489F ? Unknown_38(time) : 0;
 	unsigned int start = ((unsigned int)time > packet->TimeStamp) ? time : packet->TimeStamp;
 	start -= lag;
 	unsigned int end = start + duration;
 	if (Unknown_716390(packet, next, start, end)) {
-		Extrap = new Unknown7119B0Class(Extrap, next, start, end);
+		Extrap = new HermiteBlendNodeClass(Extrap, next, start, end);
 	} else if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new Unknown7125F0Class(Extrap, next, start, end);
 	} else {
-		Extrap = new Unknown712DB0Class(Extrap, next, start, end);
+		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
 	}
 }
 
@@ -994,10 +994,10 @@ void Unknown717010Class::Unknown_717430(int unknown, DeltaContainer *aux_data, i
 		return;
 	}
 	if (Unknown_B948A0 && Unknown24) {
-		StateNode *next = ((Unknown710110Class *)Unknown24)->Unknown_710260();
+		StateNode *next = ((AdvancedNodeClass *)Unknown24)->Unknown_710260();
 		next->Set_Motion(time + (Unknown_BE71D4 >> 1), speed, acceleration, turn_rate, tilt_rate);
 		if (Unknown_B948A1) {
-			Extrap = new Unknown712DB0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + Unknown_BE71D4);
 		} else {
 			Extrap = new Unknown7125F0Class(Extrap, next, time, time + Unknown_BE71D4);
 		}
@@ -1026,7 +1026,7 @@ void Unknown717010Class::Unknown_7179A0(int unknown, DeltaContainer *aux_data, i
 		}
 	}
 	if (Unknown_B948A0 && Unknown24) {
-		StateNode *next = ((Unknown710110Class *)Unknown24)->Unknown_710260();
+		StateNode *next = ((AdvancedNodeClass *)Unknown24)->Unknown_710260();
 		if (level) {
 			next->Set_Motion(time + (Unknown_BE71D4 >> 1), 0, 0, &zero, 0);
 		}
@@ -1034,7 +1034,7 @@ void Unknown717010Class::Unknown_7179A0(int unknown, DeltaContainer *aux_data, i
 			next->End_Tilt(time + (Unknown_BE71D4 >> 1), tilt_rate);
 		}
 		if (Unknown_B948A1) {
-			Extrap = new Unknown712DB0Class(Extrap, next, time, time + Unknown_BE71D4);
+			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + Unknown_BE71D4);
 		} else {
 			Extrap = new Unknown7125F0Class(Extrap, next, time, time + Unknown_BE71D4);
 		}
@@ -1060,18 +1060,18 @@ void Unknown717010Class::Unknown_34(int time, AdvancedPositionalUpdatePacketClas
 {
 	if (duration == 0) {
 		delete Extrap;
-		Unknown24 = new Unknown710110Class(packet);
+		Unknown24 = new AdvancedNodeClass(packet);
 		Extrap = Unknown24;
 		return;
 	}
 	unsigned int start = ((unsigned int)time > packet->TimeStamp) ? time : packet->TimeStamp;
 	unsigned int end = start + duration;
-	StateNode *next = new Unknown710110Class(packet);
+	StateNode *next = new AdvancedNodeClass(packet);
 	Unknown24 = next;
 	if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new Unknown7125F0Class(Extrap, next, start, end);
 	} else {
-		Extrap = new Unknown712DB0Class(Extrap, next, start, end);
+		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
 	}
 }
 

@@ -8,13 +8,13 @@
 #include <string.h>
 
 // fontdatabase.cpp defines it in its own file; its layout restated here (data members only, as unknown_6ca0c0.cpp does).
-struct FontColorStruct  // fontdatabase.cpp's (0x10 bytes)
+struct ColorInfoStruct  // fontdatabase.cpp's (0x10 bytes)
 {
 	StringClass Name;														// +0x00
 	TPoint3D<int> RGB;														// +0x04
 };
 
-struct FontEffectStruct  // fontdatabase.cpp's (0x24 bytes)
+struct EffectInfoStruct  // fontdatabase.cpp's (0x24 bytes)
 {
 	StringClass Name;														// +0x00
 	int EffectType;															// +0x04: unknown_6ca0c0.h's FontEffectType
@@ -45,7 +45,7 @@ void FontSys::Unknown_6CCE60()
 		Unknown274[2] = 0;
 	}
 	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
-		FontColorStruct *&color = Colors[Unknown44C];
+		ColorInfoStruct *&color = Colors[Unknown44C];
 		float *rgb = (float *)&Unknown4A4;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
 		rgb[0] = (float)color->RGB.X * 0.00392156f;
 		rgb[1] = (float)color->RGB.Y * 0.00392156f;
@@ -64,8 +64,8 @@ void FontSys::Unknown_6CCE60()
 			Add_Dots(text);
 		}
 		const char *buf = text.Get_Buffer(text.Get_Length());
-		Font32Bit *font = Font.Peek(); *(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);	// Font->XSpacing = Font->MinSpacing (protected in font32bit.h)
-		Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, buf, 0);
+		Font32Bit *font = Font.Peek(); *(int *)((char *)font + 0xD28) = *(int *)((char *)font + 0xD2C);	// Font->XSpacing = Font->MinXSpacing (protected in font32bit.h)
+		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
 		Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(buf);
 		Unknown420[3] = Unknown2C8 = Font->Get_Height();
 	}
@@ -166,7 +166,7 @@ bool FontSys::Unknown_6CD6F0()
 		Unknown274[10] = 0;
 		Unknown274[1] = 0;
 		Unknown414 = 0;
-		Unknown404 = false;
+		IsComplete = false;
 		for (int i = 0; i < 0xFF; i++) {
 			Unknown303[i] = 0;
 		}
@@ -186,7 +186,7 @@ void FontSys::Unknown_6CD950(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }
 	Unknown274[12 + slot] = (int)(time * 1000.0f);
-	FontEffectStruct *effect = Effects[5][index];
+	EffectInfoStruct *effect = Effects[5][index];
 	if (effect == NULL) {
 		return;
 	}
@@ -212,7 +212,7 @@ void FontSys::Unknown_6CD950(int index, float time)
 			Unknown270 = 0;
 			Unknown274[0] = 0;
 			Unknown414 = 0;
-			Unknown404 = false;
+			IsComplete = false;
 			for (slot = 0; slot < 0xFF; slot++) {
 				Unknown303[slot] = 0;
 			}
@@ -222,7 +222,7 @@ void FontSys::Unknown_6CD950(int index, float time)
 
 // 0x6CDAB0: an EffectOn effect's starting state, for Change_Text (ROTATE turns the y scale over, FADE starts at its
 // Initial alpha, RANDLETTER clears the shown letters, SCROLL puts the text back at Info.Offset, SCALE starts at Initial).
-void FontSys::Unknown_6CDAB0(FontEffectStruct *effect)
+void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 {
 	if (effect == NULL) {
 		return;
@@ -253,7 +253,7 @@ void FontSys::Unknown_6CDAB0(FontEffectStruct *effect)
 	}
 }
 
-// Font32Bit::XSpacing (+0xD28) back to MinSpacing (+0xD2C): the client stores it directly (both protected in
+// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly (both protected in
 // font32bit.h; an inline of Font32Bit's or a friend in the original).
 static inline void Reset_XSpacing(Font32Bit *font)
 {
@@ -265,7 +265,7 @@ static inline void Reset_XSpacing(Font32Bit *font)
 static inline void Print_Text(FontSys *f)	// NAME 1 [Print_Text]: what it does
 {
 	Reset_XSpacing(f->Font.Peek());
-	f->Unknown4C4 = f->Unknown2D0.Unknown_6D8DC0(&f->Font, f->Unknown2F0, 0);
+	f->Unknown4C4 = f->TextTexture.Unknown_6D8DC0(&f->Font, f->Unknown2F0, 0);
 	f->Unknown4C5 = false;
 }
 
@@ -282,16 +282,16 @@ void FontSys::Change_Text(const char *text, int unknown)
 		Invalidate_Cached_Bounding_Volumes();
 		if (text == NULL) {
 			Unknown2F0 = " ";
-			Font->XSpacing = Font->MinSpacing;
-			Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, Unknown2F0, 0);
+			Font->XSpacing = Font->MinXSpacing;
+			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, Unknown2F0, 0);
 			Unknown4C5 = false;
 		} else if (Unknown2F0 != text) {
 			Unknown2F0 = text;
 			if (Unknown2F0.Is_Empty()) {
 				Unknown2F0 = " ";
 			}
-			Font->XSpacing = Font->MinSpacing;
-			Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, Unknown2F0, 0);
+			Font->XSpacing = Font->MinXSpacing;
+			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, Unknown2F0, 0);
 			Unknown4C5 = false;
 		}
 		Info.Text = Unknown2F0;
@@ -301,7 +301,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 		Unknown458 = 0;
 	} else {
 		Invalidate_Cached_Bounding_Volumes();
-		Unknown404 = false;
+		IsComplete = false;
 		if (text == NULL) {
 			Unknown2F0 = " ";
 		} else {
@@ -416,7 +416,7 @@ void FontSys::Unknown_6CE4E0(int font_index)
 	FontStruct *font = fontDatabase->Find_Font(Info.FontType[FontIndex], Scale);
 	Font = font->font32Ptr;
 	Reset_XSpacing(Font.Peek());
-	Unknown4C4 = Unknown2D0.Unknown_6D8DC0(&Font, buffer, 0);
+	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
 	Unknown420[1] = Unknown2C4 = Font->String_Pixel_Width(buffer);
 	Unknown420[3] = Unknown2C8 = Font->Get_Height();
 	Unknown4C5 = false;
@@ -428,7 +428,7 @@ void FontSys::Unknown_6CE7D0(int unknown)
 {
 	int i;
 	Unknown440 = unknown;
-	Unknown26C = 0;
+	ShowDelay = 0;
 	Unknown270 = 0;
 	Unknown274[0] = 0;
 	Unknown274[1] = 0;
@@ -448,7 +448,7 @@ void FontSys::Unknown_6CE7D0(int unknown)
 	Unknown420[1] = Unknown2C4;
 	Unknown420[2] = 0;
 	Unknown420[3] = Unknown2C8;
-	Unknown404 = false;
+	IsComplete = false;
 	Unknown414 = 0;
 	for (i = 0; i < 0xFF; i++) Unknown303[i] = 0;
 	Unknown254[0] = 0;

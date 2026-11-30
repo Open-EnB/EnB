@@ -37,9 +37,9 @@ class ToggleButtonDynamicWindow : public DynamicWindowRenderObjectClass  // NAME
 {
 public:
 	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector<std::string> &texture_names, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51D790 (FAIL_IF 'size.X <= 0 || size.Y <= 0', 'texture_name.empty()', '!render_object', 'render_objects.empty()')  // NAME 1 [Create, collection, flags]: as DynamicWindowTextClass's; NAME 2 [texture_names, size]: the FAIL_IFs'
-	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector< RefCountPtr<TextureClass> > &textures, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DB50 (FAIL_IF '!texture')  // NAME 1 [textures]: the FAIL_IF's 'texture'
+	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector< RefCountPtr<TextureClass> > &textures, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DB50 (FAIL_IF '!texture')  // NAME 3 agree qwen+sonnet [textures]: the FAIL_IF's 'texture'
 
-	ToggleButtonDynamicWindow(const std::vector< RefCountPtr<RenderObjClass> > &render_objects, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DEB0 (FAIL_IF 'StateRenderObjects.empty()')  // NAME 2 [render_objects]: Create's FAIL_IF
+	ToggleButtonDynamicWindow(const std::vector< RefCountPtr<RenderObjClass> > &render_objects, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DEB0 (FAIL_IF 'StateRenderObjects.empty()')  // NAME 3 agree qwen+sonnet [render_objects]: Create's FAIL_IF
 	virtual ~ToggleButtonDynamicWindow();														// +0x04 0x51E0F0 (deleting 0x51E0C0)
 
 	void Set_State(int state);																	// 0x51E250 (FAIL_IF 'state >= StateRenderObjects.size()')  // NAME 1 [Set_State]; NAME 2 [state]: the FAIL_IF's
@@ -51,12 +51,12 @@ protected:
 	static RefCountPtr<RenderObjClass> Create_Render_Object(const RefCountPtr<TextureClass> &texture, const Vector2 &size);	// 0x51E3D0 (FAIL_IF '!texture': a two-triangle quad of size)  // NAME 1 [Create_Render_Object]
 	void On_Gadget_Event(GadgetEvent *gadget_event, GadgetCollectionInterface *collection);	// 0x51E730 (FAIL_IF '!gadget_event': the next state, ToggleButtonStateEvent)  // NAME 1 [On_Gadget_Event, collection]; NAME 2 [gadget_event]: the FAIL_IF's
 
-	Vector2 ButtonSize;																			// +0x4C  // NAME 1: what it holds
-	GadgetCollectionInterface *Collection;														// +0x54  // NAME 1: what it holds
+	Vector2 ButtonSize;																			// +0x4C  // NAME 3 agree qwen+sonnet: what it holds
+	GadgetCollectionInterface *Collection;														// +0x54  // NAME 3 agree qwen+sonnet: what it holds
 	int State;																					// +0x58 (Set_State's)  // NAME 2: the FAIL_IF's 'state'
 	std::vector< RefCountPtr<RenderObjClass> > StateRenderObjects;								// +0x5C (FAIL_IF 'StateRenderObjects.empty()')  // NAME 2 builder: the FAIL_IF's
-	GadgetClass *Gadget;																		// +0x6C (gd_dynamicelement.h's, over the toggle)  // NAME 1: what it holds
-	int GadgetId;																				// +0x70 (the collection's slot +0x10; the events' id)  // NAME 1: what it holds
+	GadgetClass *Gadget;																		// +0x6C (gd_dynamicelement.h's, over the toggle)  // NAME 3 agree qwen+sonnet: what it holds
+	int GadgetId;																				// +0x70 (the collection's slot +0x10; the events' id)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

@@ -13,8 +13,8 @@
 #include "co.h"
 #include "wwmath.h"
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as acticon.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
+bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as acticon.cpp's
 
 // 0x6F25A0
 WarpEffectClass::WarpEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
@@ -29,7 +29,7 @@ void WarpEffectClass::Unknown_1C()
 {
 	RObjEffectClass::Unknown_1C();
 	bool fading = false;
-	if (SourceObject == NULL || ((int)SourceObject->Get_Game_ID() >= 0 && SourceObject->UnknownF8 != 2)) {
+	if (SourceObject == NULL || ((int)SourceObject->Get_Game_ID() >= 0 && SourceObject->WarpState != 2)) {
 		UnknownDC = WWMath::Max(0.0f, UnknownDC - 0.05f);
 		fading = true;
 		if (UnknownDC < 0.1f) {

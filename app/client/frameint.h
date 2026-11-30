@@ -23,11 +23,11 @@ public:
 	virtual void Activate();							// +0x58 0x53EAC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53EAE0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x53EB00 (the frame: the rate, the statistics, Message_Stat)
-	virtual bool Process_Input(int key);					// +0x68 0x53F2A0 (key 0: the lowest and highest reset; G_ASSERT line 299 otherwise)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x53F2A0 (key 0: the lowest and highest reset; G_ASSERT line 299 otherwise)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 
 	float FrameRate;									// +0x84 (nine tenths the last, one tenth this frame's)  // NAME 2: 'Frame Rate = %4.0f'
-	float MinFrameRate;									// +0x88 (starts at 99.4)  // NAME 1: what it keeps
-	float MaxFrameRate;									// +0x8C (starts at 0)  // NAME 1: what it keeps
+	float MinFrameRate;									// +0x88 (starts at 99.4)  // NAME 3 agree qwen+sonnet: what it keeps
+	float MaxFrameRate;									// +0x8C (starts at 0)  // NAME 3 agree qwen+sonnet: what it keeps
 };
 
 #endif

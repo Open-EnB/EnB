@@ -12,13 +12,13 @@
 
 // fontdatabase.cpp defines these two in its own file; their layouts restated here (data members only, no
 // constructors, so nothing of theirs is emitted from this object). Proposal: move both to fontdatabase.h.
-struct FontColorStruct  // fontdatabase.cpp's (0x10 bytes)
+struct ColorInfoStruct  // fontdatabase.cpp's (0x10 bytes)
 {
 	StringClass Name;														// +0x00
 	TPoint3D<int> RGB;														// +0x04
 };
 
-struct FontEffectStruct  // fontdatabase.cpp's (0x24 bytes)
+struct EffectInfoStruct  // fontdatabase.cpp's (0x24 bytes)
 {
 	StringClass Name;														// +0x00
 	int EffectType;															// +0x04: FontEffectType
@@ -56,11 +56,11 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 	return c;
 }
 
-// The client writes the font's XSpacing (+0xD28) from MinSpacing (+0xD2C) directly; font32bit.h has both protected
+// The client writes the font's XSpacing (+0xD28) from MinXSpacing (+0xD2C) directly; font32bit.h has both protected
 // (an inline of the client's header, or public members: to settle). Reached through a derived class meanwhile.
 struct Font32SpacingAccess : public Font32Bit
 {
-	static void Reset_XSpacing(Font32Bit *font) { Font32SpacingAccess *f = (Font32SpacingAccess *)font; f->XSpacing = f->MinSpacing; }
+	static void Reset_XSpacing(Font32Bit *font) { Font32SpacingAccess *f = (Font32SpacingAccess *)font; f->XSpacing = f->MinXSpacing; }
 };
 
 // The text as drawn after a change (the effects that rebuild the string: RANDLETTER, STAY, STRETCH share the tail).
@@ -69,13 +69,13 @@ static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
 	if (reset_spacing) {
 		Font32SpacingAccess::Reset_XSpacing(style->Font.Peek());
 	}
-	style->Unknown4C4 = style->Unknown2D0.Unknown_6D8DC0(&style->Font, buffer, 0);
+	style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);
 }
 static inline void Add_Dots(StringClass &text) { text += "..."; } static inline void Append_Dots(StringClass &text, bool on) { if (on) { text += "..."; text.Peek_Buffer(); } }	// NAME 2: Update_Text's "..." layer (fontsys.cpp): the client calls the += copy's Get_Length out of line here too (0x6CAC4E, as 0x6D676E); the dead read is the layer's budget (D272)
 static inline void Copy_Text(StringClass &text, const StringClass &from) { text = from; }  // NAME 2: what it does; an inline layer, the client calls the copy's Get_Length out of line (0x6CC2AC)
-static inline void Set_Complete(FontSys *style, bool done) { style->Unknown404 = done; }  // NAME 2: Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here
+static inline void Set_Complete(FontSys *style, bool done) { style->IsComplete = done; }  // NAME 2: Is_Complete's setter (0x67EEE0 reads +0x404); an inline layer, as the client spends inline budget here
 // NOT EXACT: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, inline layers, budget, Append_Dots (RANDLETTER / STAY), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
-void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
+void FontSys::Update_Effect(EffectInfoStruct *effect)
 {
 	FontSys *style = this;
 	if (effect == NULL) {
@@ -85,7 +85,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
 	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
 	// property changed (0 the shake offset, 1 the color, 2 the rotation, 3 the alpha, 4 the scale, 5 the spacing).
-	// Unknown404 is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
+	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
 	float &alpha = style->Unknown494.Unknown0C;
@@ -266,7 +266,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		float step = (float)delta * effect->Speed * 0.02f;
 		switch (effect->Direction) {
 		case FONT_DIRECTION_UP:
-			if (style->LineNumber > 0) {
+			if (style->CurrentLine > 0) {
 				// a line of a multi-line template stops at its last line's place (Unknown454)
 				float y = step + style->Unknown47C.Y;
 				float high = style->Unknown454;
@@ -496,8 +496,8 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		if (style->Unknown274[7] == 1) {
 			style->Unknown274[3] = 0;
 		}
-		const FontColorStruct *second = style->Colors[1];
-		const FontColorStruct *current = style->Colors[style->Unknown44C];
+		const ColorInfoStruct *second = style->Colors[1];
+		const ColorInfoStruct *current = style->Colors[style->Unknown44C];
 		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
 		TPoint3D<int> mid(second->RGB.X + current->RGB.X, second->RGB.Y + current->RGB.Y, second->RGB.Z + current->RGB.Z); mid = mid / 2;
@@ -511,7 +511,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 	case FONT_EFFECT_TOGGLE: {
 		// toward the second color
 		style->Unknown4C5 = false;
-		const FontColorStruct *second = style->Colors[1];
+		const ColorInfoStruct *second = style->Colors[1];
 		float step = (float)delta * effect->Speed * 0.01f;
 		style->Unknown4A4.Color.X = Approach(style->Unknown4A4.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->Unknown4A4.Color.Y = Approach(style->Unknown4A4.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
@@ -547,7 +547,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			rotation = Approach(rotation, -1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->LineNumber > 0 && style->Unknown274[7] == 0 && style->Unknown47C.Y != style->Unknown470.Y) {
+		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Unknown47C.Y != style->Unknown470.Y) {
 			style->Unknown47C.Y = style->Unknown470.Y;
 			style->Unknown4C5 = false;
 		}
@@ -579,7 +579,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 			rotation = Approach(rotation, -1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->LineNumber > 0 && style->Unknown274[7] == 0 && style->Unknown47C.Y != style->Unknown470.Y) {
+		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Unknown47C.Y != style->Unknown470.Y) {
 			style->Unknown47C.Y = style->Unknown470.Y;
 			style->Unknown4C5 = false;
 		}
@@ -638,11 +638,11 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 		// Time seconds (negative: until the others complete), then the next stage of the text's life (Unknown440)
 		int limit = (int)(effect->Time * 1000.0f);
 		bool timed_out = !(now < limit || limit < 0);
-		bool all_done = limit < 0 && style->Unknown404;
+		bool all_done = limit < 0 && style->IsComplete;
 		if (!timed_out && !all_done) {
 			break;
 		}
-		if (style->Unknown274[11] + delta >= (style->LineCount - style->LineNumber) * (style->Info.TimeSpacing * 1000.0f)
+		if (style->Unknown274[11] + delta >= (style->LineCount - style->CurrentLine) * (style->Info.TimeSpacing * 1000.0f)
 			|| style->Info.Spacing >= 0.0f) {
 			style->Unknown_6D5D40();
 			style->Unknown274[2] = 0;
@@ -718,7 +718,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	Interim file (D137): the function before 0x6CA0C0 is fontdatabase.cpp's, the next one avatar_file's; no known file
 **	fits. Both are FontSys members, as in the client (__thiscall over the style; PF, run 2026-11-02-night; 0x6D5B10
 **	sits just before fontsys.cpp's Get_Obj_Space_Bounding_Sphere 0x6D5B90, so its file is probably fontsys.cpp).
-**	FontColorStruct / FontEffectStruct stay restated above: defining them in fontdatabase.h instantiates their TPoints
+**	ColorInfoStruct / EffectInfoStruct stay restated above: defining them in fontdatabase.h instantiates their TPoints
 **	there, which costs fontdatabase.cpp's Load_Init its match (fontdatabase.cpp's notes).
 **
 **	The switch is the client's: EffectType 1..20 through the jump table 0x6CC4BC; the names are the ini words of
@@ -727,7 +727,7 @@ void FontSys::Unknown_6CA0C0(FontEffectStruct *effect)
 **	(FADE / SCALE rates), 0.02 (SCROLL / MOVE), 0.01 (WIPE, TOGGLE), 0.001 (REVERT), 0.05 (STRETCH), 1/255, 1.9
 **	(SCROLL's box: the attached object's bounding box Extent.X times 1.9), 1000 (STAY's Time in seconds); the
 **	strings " " (0xB6E948) and "..." (0xB750A8, appended while Unknown406 is set). The text texture is rebuilt through
-**	Unknown_6D8DC0 (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinSpacing first (RANDLETTER, STAY).
+**	Unknown_6D8DC0 (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinXSpacing first (RANDLETTER, STAY).
 **
 **	fontmanager.h types as floats what this function reads and writes so: Unknown494.Unknown0C (alpha), Unknown4A4.Color
 **	(0..1), Unknown458 (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.

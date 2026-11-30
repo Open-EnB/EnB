@@ -294,7 +294,7 @@ public:
 	std::vector<ColorizationRegionStruct> Colorization;	// +0xC8 the model's colorization regions (cpacket.cpp's COLORIZATION 17 assigns them, 0x73F770 their operator=)  // NAME 2: what it holds
 	std::string DecalName;								// +0xD8 (cpacket.cpp's NAME_DECAL 178 sets it through 0x736140)  // NAME 2: what NAME_DECAL stores in it
 	SphereClass Sphere;									// +0xE8 (center, radius): 0x6FED30 fills it from the model  // NAME 2: what it holds
-	int UnknownF8;										// +0xF8
+	int WarpState;										// +0xF8	// NAME 3 agree qwen+sonnet; was UnknownF8
 	bool UnknownFC;										// +0xFC (0x7008B0 clears it after 0x810750 on the model)
 	int Unknown100;										// +0x100 -1
 	int Unknown104[5];									// +0x104 1 each (the constructor's body)

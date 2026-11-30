@@ -10,7 +10,7 @@
 #include "..\..\wwmath\matrix3d.h"
 #include "..\shared\g_assert.h"
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp's: effect.ini's ResetMappers)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp's: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
 static const char *_BoneNames[4] = { "T", "R", "B", "L" };	// 0xB91C7C  // NAME 1: what it holds
 

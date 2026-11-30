@@ -1127,10 +1127,14 @@ def render_tag(line, ops, decl_names):
             if new != old and not was_own:
                 was_own = old
         else:
-            cur = entries.pop(old, None)
+            cur = entries.get(old)
             if cur is not None and cur[0] == 5:
                 return None
-            entries[new] = (3, 'agree', '')
+            if cur is not None:         # in place: the bracket list keeps its order
+                entries = collections.OrderedDict(((new, (3, 'agree', '')) if k == old else (k, v))
+                                                  for k, v in entries.items())
+            else:
+                entries[new] = (3, 'agree', '')
             if new != old:
                 renamed.append(old)
     if own is not None:

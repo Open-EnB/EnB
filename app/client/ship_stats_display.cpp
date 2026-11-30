@@ -14,7 +14,7 @@
 #include "fontmanager.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 1 [robj, arg]: as gadget.cpp's
+class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: as gadget.cpp's
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 1 [robj, tex, index]: as avatar.cpp's
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 #include "..\shared\auth_product.h"

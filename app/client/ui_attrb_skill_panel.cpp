@@ -144,7 +144,7 @@ bool Unknown548D60Class::Process_Input(int key)
 	return(false);
 }
 
-// FontSys as 0x548D60 sets a style's colour (+0x494, its copy +0x4A4: ManagedFontClass::Unknown_6D1010's stores), inline
+// FontSys as 0x548D60 sets a style's colour (+0x494, its copy +0x4A4: ManagedFontClass::Set_Style_Color's stores), inline
 class AttrbFontSys : public FontSys	// NAME 1: neutral (D10)
 {
 public:

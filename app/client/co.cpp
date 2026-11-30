@@ -96,7 +96,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	UnknownB0(false),
 	UnknownB8(0),
 	Sphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
-	UnknownF8(0),
+	WarpState(0),
 	UnknownFC(false),
 	Unknown100(-1),
 	Unknown118(0),
@@ -426,10 +426,10 @@ void ClientObjectClass::Unknown_20()
 {
 	EmoteDataClass *emote = Get_Emote_Data(this, false);
 	if (emote) {
-		if (GameID == Client->AvatarID && emote->Unknown_7E7A40()) {
+		if (GameID == Client->AvatarID && emote->Has_Pending_Emote()) {
 			if (((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B670()) {
 				((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B2B0(0x14);
-				emote->Unknown_7E76E0();
+				emote->Enable();
 			}
 		}
 		emote->Unknown_7E6860();
@@ -911,11 +911,11 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		int link_id = ini.Get_Int(section, "LINKID", -1);
 		int rs_id = ini.Get_Int(section, "RSID", -1);
 		if (link_id == -1) {
-			track->Unknown_4604D0(rs_id);
+			track->Activate_Render_State(rs_id);
 			return((RenderObjClass *)track);
 		}
 		track->Unknown_460880(link_id, rs_id);
-		track->Unknown_4604D0(link_id);
+		track->Activate_Render_State(link_id);
 		return((RenderObjClass *)track);
 	}
 	if (ini.Is_Present(section, "FILE")) {
@@ -1452,7 +1452,7 @@ static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataNa
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); out = t->Value; return(true);	// dead Get_Game_ID() spends inline budget (D272)
 }
 static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); if (o->Unknown128) return(false); o->UnknownF8 = t->Value; return(true);
+	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplateClass<int> *t = Unknown_Find_Inner<DeltaTemplateClass<int> >(r, name); o->Get_Game_ID(); if (!t || t->Unknown70 <= 1) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);
 }
 template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// NAME 1: neutral (D10)
 	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); o->Get_Game_ID(); if (!t || !t->Unknown70) return(NULL); return(t);
@@ -1476,10 +1476,10 @@ void ClientObjectClass::Unknown_6FBEF0()
 	bool player = (Unknown_6F5A40() && GameID == Client->AvatarID);
 	{
 		AuxDataName name("PrivateWarpState");
-		if (Unknown_Read_Changed_2L(this, name, UnknownF8)) {
+		if (Unknown_Read_Changed_2L(this, name, WarpState)) {
 
 
-			switch (UnknownF8) {
+			switch (WarpState) {
 				case 5:
 					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
@@ -1529,7 +1529,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 	char loop[128];
 	char sound[128];
 	EffectClass *effect;
-	switch (UnknownF8) {
+	switch (WarpState) {
 		case 1: {
 			AuxDataName trail_name("EngineTrailType");
 			DeltaTemplateClass<int> *trail = Unknown_Find_Valid_2L<DeltaTemplateClass<int> >(this, trail_name);
@@ -1670,7 +1670,7 @@ void ClientObjectClass::Unknown_6FC950(bool value)
 bool ClientObjectClass::Unknown_6FC970()
 {
 	if (Type == 0 || Type == 1) {
-		return(UnknownF8 == 2);
+		return(WarpState == 2);
 	}
 	return(false);
 }
@@ -2007,7 +2007,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 	bool on = (state == 1 || Unknown_6FC970() || forced);
 	if (UnknownFC != on) {
 		if (Unknown120) {
-			if (on && UnknownF8 != 1) {
+			if (on && WarpState != 1) {
 				if (!Unknown_6FC970()) {
 					Unknown120->Add_To_Scene(true);
 				}
@@ -2406,7 +2406,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 			else state = 0;
 			if (Unknown148 != state) {
 				Unknown148 = state;
-				((RsTrackClass *)RenderObject)->Unknown_4604D0(state);
+				((RsTrackClass *)RenderObject)->Activate_Render_State(state);
 			}
 		}
 	}

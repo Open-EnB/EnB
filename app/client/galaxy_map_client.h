@@ -30,25 +30,25 @@ public:
 	virtual ~GalaxyMapClient();													// 0x7A49A0
 
 	void Load_Ini();																	// 0x7A4B10  // NAME 2: reads galaxy_map_c.ini's [GalaxyMap]
-	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);				// 0x7A4C50 (type 4)  // NAME 1 [sclient, buffer]: what the handler passes
-	void Add_System(LinearBuffer &buffer);									// 0x7A4FC0 (type 5: a system)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Add_Sector(LinearBuffer &buffer);									// 0x7A50A0 (types 6, 7, 8, 11: a sector)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Add_Gate(LinearBuffer &buffer);									// 0x7A5180 (type 9: a gate)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Remove_Data(LinearBuffer &buffer);									// 0x7A5260 (type 2: ids to remove)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_7A52F0(LinearBuffer &buffer);									// 0x7A52F0 (type 3: the explored bits)  // NAME 1 [buffer]: the packet's data
-	bool Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &sector);			// 0x7A5400 (0x7A8B70)  // NAME 1 [sector]: the assert's '!sector'
-	Vector3 Unknown_7A5470(const Vector3 &position);								// 0x7A5470 (0x7AAB60: SystemPosScale, GalaxyShift)  // NAME 1 [position]: what it scales
-	Vector3 Unknown_7A54F0(const Vector3 &position);								// 0x7A54F0 (SectorPosScale)  // NAME 1 [position]: what it scales
-	bool Unknown_7A5540(SpaceClientClass *client);												// 0x7A5540 (galaxy_map_pip.cpp's 0x5408B0: toggles ShowAll)  // NAME 1 [client]: the assert's '!client'
+	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);				// 0x7A4C50 (type 4)  // NAME 3 agree qwen+sonnet [buffer, sclient 1 neutral]: what the handler passes
+	void Add_System(LinearBuffer &buffer);									// 0x7A4FC0 (type 5: a system)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Add_Sector(LinearBuffer &buffer);									// 0x7A50A0 (types 6, 7, 8, 11: a sector)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Add_Gate(LinearBuffer &buffer);									// 0x7A5180 (type 9: a gate)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Remove_Data(LinearBuffer &buffer);									// 0x7A5260 (type 2: ids to remove)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Unknown_7A52F0(LinearBuffer &buffer);									// 0x7A52F0 (type 3: the explored bits)  // NAME 3 agree qwen+sonnet [buffer]: the packet's data
+	bool Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &sector);			// 0x7A5400 (0x7A8B70)  // NAME 3 agree qwen+sonnet [sector]: the assert's '!sector'
+	Vector3 Unknown_7A5470(const Vector3 &position);								// 0x7A5470 (0x7AAB60: SystemPosScale, GalaxyShift)  // NAME 3 agree qwen+sonnet [position]: what it scales
+	Vector3 Unknown_7A54F0(const Vector3 &position);								// 0x7A54F0 (SectorPosScale)  // NAME 3 agree qwen+sonnet [position]: what it scales
+	bool Toggle_Show_All(SpaceClientClass *client);												// 0x7A5540 (galaxy_map_pip.cpp's 0x5408B0: toggles ShowAll)  // NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_7A5540: the assert's '!client'
 
 	int Version;																		// +0x78
-	int Unknown7C;																		// +0x7C (0x7A4C50 counts its requests)
-	BitSet *Unknown80;																// +0x80 (0x7A52F0's bits; 0x7A5400 tests a sector's GalaxyMapID)
+	int RequestCount;																		// +0x7C (0x7A4C50 counts its requests)	// NAME 3 agree qwen+sonnet; was Unknown7C
+	BitSet *ExploredBits;																// +0x80 (0x7A52F0's bits; 0x7A5400 tests a sector's GalaxyMapID)	// NAME 3 agree qwen+sonnet; was Unknown80
 	int Size;																			// +0x84 (100)  // NAME 2: the ini's 'Size'
 	float SystemPosScale;																// +0x88 (1.0f)  // NAME 2: the ini's
 	float SectorPosScale;																// +0x8C (1.0f)  // NAME 2: the ini's
 	Vector2 GalaxyShift;																				// +0x90 (the constructor's inline Vector2(0, 0): float members leave its stores out of order)  // NAME 2: the ini's GalaxyShiftX / GalaxyShiftY
-	bool ShowAll;																		// +0x98  // NAME 2: the option 'Galaxymap_Show_All'
+	bool ShowAll;																		// +0x98  // NAME 3 agree qwen+sonnet: the option 'Galaxymap_Show_All'
 	std::string Unknown9C;																// +0x9C (0x7A4C50 reads it)
 	std::string UnknownAC;																// +0xAC (0x7A4C50 reads it)
 	std::string UnknownBC;																// +0xBC (0x7A4C50 reads it)

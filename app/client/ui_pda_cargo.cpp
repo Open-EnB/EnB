@@ -25,7 +25,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
@@ -196,7 +196,7 @@ void UIPdaCargoClass::Activate()
 		Buttons5[4]->Enable(true);
 		Unknown_5D0A50(true);
 		Filter->Activate();
-		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
+		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 	}
 }
 

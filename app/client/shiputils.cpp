@@ -914,7 +914,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 		return(0);
 	}
 	int effect_id = client->Next_Local_ID();
-	UnknownB000F0EffectClass *effect = new UnknownB000F0EffectClass(client, effect_id, client->Unknown10BC, (unsigned)-1, 0);
+	TrackingUnaryEffectClass *effect = new TrackingUnaryEffectClass(client, effect_id, client->Unknown10BC, (unsigned)-1, 0);
 	effect->Set_Source_Object_ID(object_id);
 	effect->Flags |= 0x100;	// the unary end's GoAwayWhenSourceDoes
 	effect->Unknown_6E73F0(sound, false, -1.0f, 0, 0);

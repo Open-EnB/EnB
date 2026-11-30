@@ -27,7 +27,7 @@ RenderStateEffectClass::RenderStateEffectClass(ClientClass *client, unsigned id,
 // 0x6F0380
 Vector3 RenderStateEffectClass::Unknown_08(const Vector3 &)
 {
-	return(Transform.Get_Translation());
+	return(SourceTransform.Get_Translation());
 }
 
 // 0x6F03C0
@@ -41,25 +41,25 @@ void RenderStateEffectClass::Unknown_18()
 				RsTrackClass *track = (RsTrackClass *)robj;
 				switch (ActionType) {
 					case 0:
-						if (track->Unknown_460810(RenderStateID) && Get_Flag(9)) {
-							track->Unknown_460780(RenderStateID);
+						if (track->Unknown_460810(RenderStateID) && Is_Flag_Set(9)) {
+							track->Deactivate_Render_State(RenderStateID);
 						}
-						track->Unknown_4604D0(RenderStateID);
+						track->Activate_Render_State(RenderStateID);
 						break;
 					case 1:
-						track->Unknown_460780(RenderStateID);
+						track->Deactivate_Render_State(RenderStateID);
 						break;
 					case 2:
 						track->Unknown_4605A0(RenderStateID, ActionTime);
 						break;
 					case 3:
-						if (track->Unknown_460810(RenderStateID) && Get_Flag(9)) {
-							track->Unknown_460780(RenderStateID);
+						if (track->Unknown_460810(RenderStateID) && Is_Flag_Set(9)) {
+							track->Deactivate_Render_State(RenderStateID);
 						}
 						track->Unknown_4605E0(RenderStateID, ActionTime);
 						break;
 					case 4:
-						track->Unknown_460850(RenderStateID);
+						track->Activate_Next_Render_State(RenderStateID);
 						break;
 				}
 			}

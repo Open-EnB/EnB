@@ -101,7 +101,7 @@ void ToolTipClass::Unknown_6AB5B0() {
 		gadget = GadgetClass::Unknown_65F5F0(view->Unknown2C, false, false);
 	}
 	if (gadget != NULL) {
-		const char *text = Unknown0E ? gadget->Unknown24 : gadget->Get_Unknown14();
+		const char *text = Unknown0E ? gadget->Unknown24 : gadget->Get_Tooltip_Text();
 		if (text == NULL) {
 			gadget = NULL;
 		} }
@@ -122,7 +122,7 @@ void ToolTipClass::Unknown_6AB5B0() {
 	}
 	if (Unknown0C) {
 		CurGadget->Unknown_20(0);
-		if (CurGadget->Is_Unknown2C_07()) {
+		if (CurGadget->Is_Tooltip_Changed()) {
 			Unknown_6ABC10();
 			Unknown_6ABC60();
 		} else {
@@ -135,7 +135,7 @@ void ToolTipClass::Unknown_6AB5B0() {
 	} else if (Unknown08 <= Get_Milliseconds()) {
 		Unknown_6ABC60();
 	}
-	CurGadget->Unknown2C_07 = false;
+	CurGadget->TooltipChanged = false;
 }
 
 
@@ -319,7 +319,7 @@ void ToolTipClass::Unknown_6ABC60()
 		text = gadget->Unknown24;
 	} else {
 		gadget = CurGadget;
-		text = gadget->Get_Unknown14();
+		text = gadget->Get_Tooltip_Text();
 	}
 	int lines = MAX_LINES;
 	int tries;

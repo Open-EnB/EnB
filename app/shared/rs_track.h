@@ -281,13 +281,13 @@ public:
 	void Unknown_460260(RenderObjClass *robj);						// 0x460260 (the shown model)  // NAME 1 [robj]: neutral
 	RenderObjClass *Unknown_460410();								// 0x460410  // NAME 1: neutral (D10)
 	void Unknown_460440(RenderStateClass *state, int depth);		// 0x460440 (activates a state and its links)  // NAME 1 [state, depth]: neutral
-	void Unknown_4604D0(int render_state_id);						// 0x4604D0 (ACTIVATE_RENDER_STATE 48)
+	void Activate_Render_State(int render_state_id);						// 0x4604D0 (ACTIVATE_RENDER_STATE 48)	// NAME 3 agree qwen+sonnet; was Unknown_4604D0
 	void Unknown_4605A0(int render_state_id, float seconds);		// 0x4605A0 (the state's Unknown_44: rs_hanim.cpp fades out over seconds)  // NAME 1 [seconds]: neutral
 	void Unknown_4605E0(int render_state_id, float seconds);		// 0x4605E0 (activates it, then its Unknown_48: fades in)  // NAME 1 [seconds]: neutral
 	void Unknown_460710(RenderStateClass *state, int depth);		// 0x460710 (deactivates a state chain)  // NAME 1 [state, depth]: neutral
-	void Unknown_460780(int render_state_id);						// 0x460780 (DEACTIVATE_RENDER_STATE 50)
+	void Deactivate_Render_State(int render_state_id);						// 0x460780 (DEACTIVATE_RENDER_STATE 50)	// NAME 3 agree qwen+sonnet; was Unknown_460780
 	bool Unknown_460810(int render_state_id);						// 0x460810  // NAME 1: neutral (D10)
-	void Unknown_460850(int render_state_id);						// 0x460850 (ACTIVATE_NEXT_RENDER_STATE 49)
+	void Activate_Next_Render_State(int render_state_id);						// 0x460850 (ACTIVATE_NEXT_RENDER_STATE 49)	// NAME 3 agree qwen+sonnet; was Unknown_460850
 	void Unknown_460880(int render_state_id, int link_id);			// 0x460880 (INIT_RENDER_STATE 47)
 	void Unknown_460BC0();											// 0x460BC0  // NAME 1: neutral (D10)
 	int Unknown_461D60(RenderObjClass *robj, const char *bone_path);	// 0x461D60 (removes robj from a bone path)  // NAME 1 [robj, bone_path]: neutral

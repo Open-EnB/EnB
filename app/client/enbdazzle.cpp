@@ -19,7 +19,7 @@ static int _Instances = 0;			// 0xBE82C4  // NAME 2 builder: the FAIL_IF's
 
 struct DazzleOccluderStruct			// NAME 1: neutral (D10): what 0x75DEE0 collects from the scene (8 bytes)
 {
-	RenderObjClass *Obj;			// +0x00  // NAME 1: neutral
+	RenderObjClass *Object;			// +0x00  // NAME 3 agree qwen+sonnet; was Obj: neutral
 	float Dist2;					// +0x04 (the squared distance from the camera; 0 for the land)  // NAME 1: neutral
 };
 
@@ -145,7 +145,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 			dist2 = 0.0f;
 		}
 		DazzleOccluderStruct occ;
-		occ.Obj = obj;
+		occ.Object = obj;
 		occ.Dist2 = dist2;
 		occluders.push_back(occ);
 	}
@@ -166,7 +166,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 			LineSegClass ray(campos, p);
 			RayCollisionTestClass test(ray, &result, COLLISION_TYPE_3);
 			for (std::vector<DazzleOccluderStruct>::iterator o = occluders.begin(); o != occluders.end(); o++) {
-				o->Obj->Cast_Ray(test);
+				o->Object->Cast_Ray(test);
 				if (result.Fraction < 1.0f) {
 					hidden++;
 					break;

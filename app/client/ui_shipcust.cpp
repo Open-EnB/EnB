@@ -2532,7 +2532,7 @@ void ShipCustomizeInterface::Unknown_628900(FlashingGadgetEvent *event, GadgetCl
 	GadgetClass *gadget = event->Gadget;
 
 	FAIL_IF(!gadget) return;/*@L2534*/
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		for (std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;

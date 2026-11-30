@@ -20,11 +20,11 @@ struct FontStruct  // NAME 2: one of the fonts in use (0xC bytes)
 
 	RefCountPtr<Font32Bit> font32Ptr;														// +0x00, the client's name (its assert)
 	StringClass Name;														// +0x04  // NAME 2: what Find_Font compares
-	float Scale;															// +0x08  // NAME 2: Scale%d is copied in
+	float Scale;															// +0x08  // NAME 3 agree qwen+sonnet: Scale%d is copied in
 };
 
-struct FontColorStruct;		// fontdatabase.cpp (its TPoint3D<int> member instantiated after the INIT loaders, see the notes)
-struct FontEffectStruct;	// fontdatabase.cpp
+struct ColorInfoStruct;		// fontdatabase.cpp (its TPoint3D<int> member instantiated after the INIT loaders, see the notes)
+struct EffectInfoStruct;	// fontdatabase.cpp
 
 struct FontSoundStruct  // NAME 2 [FontSoundStruct]: a string template's sound: the ini keys Sound*ID / Sound*Vol / Sound*Dur
 {
@@ -66,14 +66,14 @@ struct StringInfo  // NAME 5: thunk order A, binary.md 5.11
 	StringClass Text;														// +0x08: the String%d lines joined by spaces  // NAME 2: what it holds
 	StringClass RenderObj;													// +0x0C, RenderObj  // NAME 2: the ini key
 	StringClass Attach;													// +0x10, Attach  // NAME 2: the ini key
-	int BlendType[2];														// +0x14, BlendType / AltBlendType  // NAME 2: the ini keys
-	StringClass FontType[2];												// +0x1C, FontType / AltFontType  // NAME 2: the ini keys
-	StringClass Color[2];													// +0x24, Color / AltColor  // NAME 2: the ini keys
+	int BlendType[2];														// +0x14, BlendType / AltBlendType  // NAME 3 agree qwen+sonnet: the ini keys
+	StringClass FontType[2];												// +0x1C, FontType / AltFontType  // NAME 3 agree qwen+sonnet: the ini keys
+	StringClass Color[2];													// +0x24, Color / AltColor  // NAME 3 agree qwen+sonnet: the ini keys
 	int Justify[2];															// +0x2C, Justify (two directions)  // NAME 2: the ini key
-	TPoint2D<float> Offset;														// +0x34, Offset  // NAME 2: the ini key
-	TPoint2D<float> Target;														// +0x3C, Target  // NAME 2: the ini key
+	TPoint2D<float> Offset;														// +0x34, Offset  // NAME 3 agree qwen+sonnet: the ini key
+	TPoint2D<float> Target;														// +0x3C, Target  // NAME 3 agree qwen+sonnet: the ini key
 	TPoint2D<float> BoxOffset;													// +0x44, BoxOffset  // NAME 2: the ini key
-	float Width;															// +0x4C, Width  // NAME 2: the ini key
+	float Width;															// +0x4C, Width  // NAME 3 agree qwen+sonnet: the ini key
 	float Wait;															// +0x50, Wait  // NAME 2: the ini key
 	float TimeSpacing;														// +0x54, TimeSpacing  // NAME 2: the ini key
 	float TriggerTime;														// +0x58, TriggerTime  // NAME 2: the ini key
@@ -81,9 +81,9 @@ struct StringInfo  // NAME 5: thunk order A, binary.md 5.11
 	float WrapWidth;														// +0x60, WrapWidth  // NAME 2: the ini key
 	bool Rotate90;															// +0x64, Rotate90  // NAME 2: the ini key
 	bool Underline;															// +0x65, Underline  // NAME 2: the ini key
-	FontSoundStruct SoundOn;													// +0x68, SoundOnID / SoundOnVol / SoundOnDur  // NAME 2: the ini keys
-	FontSoundStruct SoundOver;												// +0x74, SoundOverID / SoundOverVol / SoundOverDur  // NAME 2: the ini keys
-	FontSoundStruct SoundClick;												// +0x80, SoundClickID / SoundClickVol / SoundClickDur  // NAME 2: the ini keys
+	FontSoundStruct SoundOn;													// +0x68, SoundOnID / SoundOnVol / SoundOnDur  // NAME 3 agree qwen+sonnet: the ini keys
+	FontSoundStruct SoundOver;												// +0x74, SoundOverID / SoundOverVol / SoundOverDur  // NAME 3 agree qwen+sonnet: the ini keys
+	FontSoundStruct SoundClick;												// +0x80, SoundClickID / SoundClickVol / SoundClickDur  // NAME 3 agree qwen+sonnet: the ini keys
 	StringClass EffectOn[4];												// +0x8C, EffectOn  // NAME 2: the ini key
 	StringClass EffectConst[4];												// +0x9C, EffectConst  // NAME 2: the ini key
 	StringClass EffectOff[4];												// +0xAC, EffectOff  // NAME 2: the ini key

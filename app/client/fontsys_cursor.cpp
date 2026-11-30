@@ -8,7 +8,7 @@
 class LocalInterfaceSort  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LocalInterfaceSort(InterfaceClass *iface);		// 0x6E0E80  // NAME 1 [iface]: neutral
+	LocalInterfaceSort(InterfaceClass *iface);		// 0x6E0E80  // NAME 3 agree qwen+sonnet [iface]: neutral
 	~LocalInterfaceSort();							// 0x6E18B0
 
 	char Unknown00[8];
@@ -24,7 +24,7 @@ RefCountPtr<FontSysCursor> Unknown_685680(InterfaceClass *iface, const RefCountP
 FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjClass> &unknown) :
 	Rectangle3DClass(Vector4(0, 0.7f, 0.1f, 0.5f), Vector4(0, 0, 1, 1)),
 	Scene(NULL),
-	Iface(iface)
+	Interface(iface)
 {
 	SortLevel = 1;
 	Disable_Sort();
@@ -33,7 +33,7 @@ FontSysCursor::FontSysCursor(InterfaceClass *iface, const RefCountPtr<RenderObjC
 FontSysCursor::~FontSysCursor()
 {
 	Hide();
-	Iface = NULL;
+	Interface = NULL;
 }
 
 
@@ -77,7 +77,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 
 	FAIL_IF(!line) return;
 	if (!Peek_Scene()) {
-		LocalInterfaceSort sort(Iface);
+		LocalInterfaceSort sort(Interface);
 		Add(Scene.Peek());
 	}
 

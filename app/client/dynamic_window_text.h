@@ -20,10 +20,10 @@
 
 class FontSys;
 
-class DynamicWindowTextClass : public DynamicWindowRenderObjectClass  // NAME 2 [DynamicWindowTextClass]: class from file (D24)
+class DynamicWindowTextClass : public DynamicWindowRenderObjectClass  // NAME 3 agree qwen+sonnet: class from file (D24)
 {
 public:
-	DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags);			// 0x51D500  // NAME 1 [font, flags]: 'Font'; the base's
+	DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags);			// 0x51D500  // NAME 3 agree qwen+sonnet [font 1 neutral, flags 1 neutral]: 'Font'; the base's
 	virtual ~DynamicWindowTextClass();																// +0x04 0x51D600 (deleting 0x51D5D0)
 
 	static RefCountPtr<DynamicWindowTextClass> Create(const std::string &font_name, const std::string &text, unsigned int flags);	// 0x51D290 (FAIL_IF 'font_name.empty()', '!font')  // NAME 1 [Create, text]: font_name the FAIL_IF's

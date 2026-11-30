@@ -1009,7 +1009,7 @@ void UIScutBankGadgetClass::Unknown_612820(int num)
 		FAIL_IF(!GroupRObj[num]) return;
 		GroupRObj[Group]->Set_Hidden(true);
 		Group = num;
-		if (Unknown2C_05) {
+		if (Enabled) {
 			GroupRObj[num]->Set_Hidden(false);
 		}
 	}

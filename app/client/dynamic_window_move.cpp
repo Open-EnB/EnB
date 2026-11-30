@@ -6,22 +6,22 @@
 #include "..\shared\g_assert.h"
 
 // 0x51A820
-RefCountPtr<DynamicWindowMoveClass> DynamicWindowMoveClass::Create(UIDynamicWindowClass *window)
+RefCountPtr<DynamicWindowMoveTargetClass> DynamicWindowMoveTargetClass::Create(UIDynamicWindowClass *window)
 {
-	return(Create_NEW(new DynamicWindowMoveClass(window)));
+	return(Create_NEW(new DynamicWindowMoveTargetClass(window)));
 }
-DynamicWindowMoveClass::DynamicWindowMoveClass(UIDynamicWindowClass *window) : Window(window) {}
+DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass(UIDynamicWindowClass *window) : Window(window) {}
 // 0x51A940
-void DynamicWindowMoveClass::Set_Position(const Vector3 &position)
+void DynamicWindowMoveTargetClass::Set_Position(const Vector3 &position)
 {
-	Vector2 center(position.X, position.Y);	// NAME 1 [center]: what Unknown_58A580 sets
+	Vector2 center(position.X, position.Y);	// NAME 3 agree qwen+sonnet: what Unknown_58A580 sets
 	Window->Unknown_58A580(center);
 }
 
 // 0x51A980
-Vector3 DynamicWindowMoveClass::Get_Position()
+Vector3 DynamicWindowMoveTargetClass::Get_Position()
 {
-	Vector2 center;	// NAME 1 [center]: Get_Center's
+	Vector2 center;	// NAME 3 agree qwen+sonnet: Get_Center's
 	Window->Get_Center(center);
 	return(Vector3(center.X, center.Y, 0.0f));
 }
@@ -30,8 +30,8 @@ Vector3 DynamicWindowMoveClass::Get_Position()
 GadgetClass *Unknown_51A9C0(UIDynamicWindowClass *window)
 {
 	RefCountPtr<RenderObjClass> robj = window->Get_Render_Object();
-	RefCountPtr<Unknown_AFB794Class> move = DynamicWindowMoveClass::Create(window);
-	GadgetClass *gadget = window->Unknown84_04();
+	RefCountPtr<Unknown_AFB794Class> move = DynamicWindowMoveTargetClass::Create(window);
+	GadgetClass *gadget = window->Get_Main_Gadget();	// NAME 3 agree qwen+sonnet
 
 
 
@@ -72,7 +72,7 @@ DynamicWindowMoveGadgetClass::DynamicWindowMoveGadgetClass(const RefCountPtr<Ren
 /*
 ** Reconstruction notes (O6, run 2026-11-10b).
 **
-** The object 0x51A820-0x51AF3F: DynamicWindowMoveClass (table 0xAED610: Create 0x51A820, Peek_Object 0x51A8A0, the
+** The object 0x51A820-0x51AF3F: DynamicWindowMoveTargetClass (table 0xAED610: Create 0x51A820, Peek_Object 0x51A8A0, the
 ** constructor 0x51A8C0, the destructor 0x51A920 / deleting 0x51A8F0, Set_Position 0x51A940, Get_Position 0x51A980),
 ** the factory 0x51A9C0 (FAIL_IF lines 58-60; ui_item_examination.cpp's caller), the inline slots 0x51AD20-0x51ADE0,
 ** DynamicWindowMoveGadgetClass (table 0xAED628: the constructor 0x51AE00, deleting destructor 0x51AE90, destructor

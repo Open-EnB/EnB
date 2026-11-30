@@ -61,7 +61,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C, keyed by kernel.h's KernelEventClass
 // intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
 class InterfaceUnknown58Class { public: void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 1: neutral (D10)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_manu.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
 inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
 inline void UITradeClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
 

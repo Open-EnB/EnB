@@ -13,7 +13,7 @@ static FontStringFilesClass *Empty_String_Files()
 	void *memory = operator new(sizeof(FontStringFilesClass));
 	memset(memory, 0, sizeof(FontStringFilesClass));
 	FontStringFilesClass *files = (FontStringFilesClass *)memory;
-	new (&files->Files) std::hash_map<std::string, FontStringFileStruct *>;
+	new (&files->Files) std::hash_map<std::string, StringFileEntryStruct *>;
 	return files;
 }
 extern FontStringFilesClass *Unknown_BE67BC;	// 0xBE67BC (fontdatabase.cpp's, app.lib), set at start-up

@@ -2877,6 +2877,9 @@
 "data:?LandHorizonTable@@3PAY0BAA@VVector3@@A": [
 "0xBDC0E8"
 ],
+"data:?LastEventGadget@@3PAVGadgetClass@@A": [
+"0xBE5F2C"
+],
 "data:?LastInIndex@BandwidthAccountingClass@@2HA": [
 "0xBB13F0"
 ],
@@ -3422,9 +3425,6 @@
 ],
 "data:?Unknown_BE5F28@@3PAVGadgetClass@@A": [
 "0xBE5F28"
-],
-"data:?Unknown_BE5F2C@@3PAVGadgetClass@@A": [
-"0xBE5F2C"
 ],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"

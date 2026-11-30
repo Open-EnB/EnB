@@ -64,7 +64,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index)	// NAME 
 	return false;
 }
 // 0x4960C0
-TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 1 [Unknown_4960C0, robj, index]: neutral (D10)
+TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 3 agree qwen+sonnet [robj, Unknown_4960C0 1 neutral, index 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return NULL;
@@ -79,7 +79,7 @@ TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 1 [Unknown
 }
 
 // 0x496110
-bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 1 [Unknown_496110, robj, r, g, b]: neutral (D10)
+bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 3 agree qwen+sonnet [robj, Unknown_496110 1 neutral, r 1 neutral, g 1 neutral, b 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;
@@ -221,7 +221,7 @@ bool Unknown_496490(RenderObjClass *robj, bool half)	// NAME 1 [Unknown_496490, 
 
 
 // 0x496620
-bool Unknown_496620(RenderObjClass *robj)	// NAME 1 [Unknown_496620, robj]: neutral (D10)
+bool Unknown_496620(RenderObjClass *robj)	// NAME 3 agree qwen+sonnet [robj, Unknown_496620 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;
@@ -324,7 +324,7 @@ bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &la
 }
 
 // 0x496AE0
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 1 [Unknown_496AE0, robj, make_geometry_unique]: neutral (D10)
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 3 agree qwen+sonnet [robj, Unknown_496AE0 1 neutral, make_geometry_unique 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return;
@@ -464,7 +464,7 @@ void Unknown_497240(RenderObjClass *robj, bool on)	// NAME 1 [Unknown_497240, ro
 // NOT EXACT: a wrapper over Create_Peek (the template instance is exact at 0x497300); the callers' declaration
 // Unknown_497300 should become the template call itself
 #include "ref_ptr.h"
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj)  // NAME 1 [Unknown_497300, robj]: neutral
+RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj)  // NAME 3 agree qwen+sonnet [robj, Unknown_497300 1 neutral]: neutral
 {
 	return(Create_Peek(robj));
 }

@@ -34,7 +34,7 @@
 
 // 0x6F0580
 Unknown6F0580EffectClass::Unknown6F0580EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
-	Unknown6EF910EffectClass(client, id, start_time, (duration == INFINITE_DURATION || duration == 0) ? 1 : duration, cycle_time, robj)
+	RenderObjEffectClass(client, id, start_time, (duration == INFINITE_DURATION || duration == 0) ? 1 : duration, cycle_time, robj)
 {
 	G_ASSERT(duration != INFINITE_DURATION);
 	G_ASSERT(duration != 0.0f);
@@ -56,13 +56,13 @@ void Unknown6F0580EffectClass::Unknown_0C(unsigned duration)
 	FAIL_IF(duration == INFINITE_DURATION || duration == 0) {
 		duration = 1;
 	}
-	Unknown6EF910EffectClass::Unknown_0C(duration);
+	RenderObjEffectClass::Unknown_0C(duration);
 }
 
 // 0x6F0760
 void Unknown6F0580EffectClass::Unknown_18()
 {
-	Unknown6EF910EffectClass::Unknown_18();
+	RenderObjEffectClass::Unknown_18();
 	Matrix3D tm = Unknown_82ECB0(TargetPosition - SourcePosition, SourcePosition);
 	RObj->Set_Transform(tm);
 }
@@ -128,7 +128,7 @@ void SpiralSeekEffectClass::Unknown_1C()
 	rate.X = direction.Length();
 	point.X = rate.X * t;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
-	Vector3 position = tm * point;
+	Vector3 position = tm * point;	// NAME 3 agree qwen+sonnet
 	Vector3 facing;
 	Matrix3D::Rotate_Vector(tm, rate, &facing);
 	RObj->Set_Transform(Unknown_82ECB0(facing, position));
@@ -229,7 +229,7 @@ void SplineRandomSeekEffectClass::Unknown_1C()
 	point.X *= length;
 	rate.X *= length;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
-	Vector3 position;
+	Vector3 position;	// NAME 3 agree qwen+sonnet
 	Matrix3D::Transform_Vector(tm, point, &position);
 	Vector3 facing;
 	Matrix3D::Rotate_Vector(tm, rate, &facing);
@@ -248,7 +248,7 @@ void SplineRandomSeekEffectClass::Unknown_6F1590()
 		count = 3;
 		distance = duration / (float)(ChangeTime * 2) * distance;
 	}
-	if (Get_Flag(16)) {
+	if (Is_Flag_Set(16)) {
 		count = 3;
 	}
 	float step = 1.0f / (float)(count - 1);
@@ -338,7 +338,7 @@ void LinearRandomSeekEffectClass::Unknown_1C()
 	float length = direction.Length();
 	point.X *= length;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition);
-	Vector3 position;
+	Vector3 position;	// NAME 3 agree qwen+sonnet
 	Matrix3D::Transform_Vector(tm, point, &position);
 	tm.Set_Translation(position);
 	RObj->Set_Transform(tm);
@@ -356,7 +356,7 @@ void LinearRandomSeekEffectClass::Unknown_6F1C40()
 		count = 3;
 		distance = duration / (float)(ChangeTime * 2) * distance;
 	}
-	if (Get_Flag(16)) {
+	if (Is_Flag_Set(16)) {
 		count = 3;
 	}
 	float change = (float)TimeToChange;

@@ -63,7 +63,7 @@ bool ClientTaskClass::Init(KernelClass *kernel, TicketClass *ticket, const std::
 	Client = new SpaceClientClass(this);
 	Ticket = Client->Ticket = *ticket;
 	OptionManagerClass::Instance->Load(ticket->Character_ID, Client);
-	fontDatabase->Unknown_6C47B0();
+	fontDatabase->Load_Saved_Fonts();
 	SoundLibrary::Apply_Volumes();
 	Client->Kernel = kernel;
 	Client->Init();

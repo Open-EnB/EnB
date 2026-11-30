@@ -26,7 +26,7 @@ UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *nam
 	UIDynamicWindowClass(client, name, 8),
 	UnknownAC(0)
 {
-	Unknown84_04()->Set_Sort_Order(-1);
+	Get_Main_Gadget()->Set_Sort_Order(-1);
 }
 
 

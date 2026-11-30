@@ -523,7 +523,7 @@ void BridgeInterface::On_Gadget_Flash(FlashingGadgetEvent *event, GadgetClass *s
 		GadgetClass *gadget = event->Gadget;
 
 		FAIL_IF(!gadget) return;
-		if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+		if (gadget->Flash && gadget->Is_Mouse_Over()) {
 			Play_Animation(ANIM_USE_CONTROLS, 1.0f, 0, -1);
 		}
 	}

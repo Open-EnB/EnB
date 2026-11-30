@@ -94,8 +94,8 @@ extern const int Unknown_B08CC4;						// NAME 1: neutral (D10): what the text ga
 
 
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl)  // NAME 1 [robj]: as ui_avatr.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
+RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -864,7 +864,7 @@ void LoginInterface::Unknown_5AE9D0(FlashingGadgetEvent *event, GadgetClass *sen
 
 
 	FAIL_IF(!gadget) return;
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 	}
 }

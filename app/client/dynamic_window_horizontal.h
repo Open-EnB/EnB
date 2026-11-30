@@ -21,20 +21,20 @@
 class HorizontalDynamicWindow : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 [HorizontalDynamicWindow]: class from file (D24), dynamic_window_horizontal.cpp
 {
 public:
-	HorizontalDynamicWindow(unsigned int flags);											// 0x5186F0  // NAME 1 [flags]: +0x50
+	HorizontalDynamicWindow(unsigned int flags);											// 0x5186F0  // NAME 3 agree qwen+sonnet [flags]: +0x50
 	virtual ~HorizontalDynamicWindow();													// +0x04 0x5187B0
 
 	void Insert_Element(const RefCountPtr<DynamicWindowElement> &element, int index);	// 0x518900 (FAIL_IF '!element')  // NAME 1 [Insert_Element, element, index]
 	void Add_Element(const RefCountPtr<DynamicWindowElement> &element);				// 0x518B10 (at the end)  // NAME 1 [Add_Element, element]
 
 	virtual void Set_Min_Size(const Vector2 &min_size);
-	virtual void Set_Flags(unsigned int flags);
-	virtual void Clear_Flags(unsigned int flags);
-	virtual void Set_Alignment(unsigned int flags);
+	virtual void Set_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
+	virtual void Clear_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
+	virtual void Set_Alignment(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Invalidate();
 	virtual bool Is_Dirty();
 	virtual Vector2 Get_Min_Size() const;  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Has_Flags(unsigned int flags);
+	virtual bool Has_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size);						// (FAIL_IF 'excess_size.X < 0')
 	virtual Vector2 Get_Size();
 	virtual void Get_Bounds(AABoxClass &box);
@@ -56,17 +56,17 @@ protected:
 	void Update_Content_Size();																// 0x519460  // NAME 1 [Update_Content_Size]
 
 	std::vector< RefCountPtr<DynamicWindowElement> > Elements;						// +0x0C  // NAME 1 [Elements]
-	Vector2 MinSize;																		// +0x1C  // NAME 1 [MinSize]: Set_Min_Size's
-	Vector2 ContentSize;																	// +0x24  // NAME 1 [ContentSize]: the widths summed, the tallest child
+	Vector2 MinSize;																		// +0x1C  // NAME 3 agree qwen+sonnet: Set_Min_Size's
+	Vector2 ContentSize;																	// +0x24  // NAME 3 agree qwen+sonnet: the widths summed, the tallest child
 	bool ContentDirty;																		// +0x2C  // NAME 1 [ContentDirty]
 	int FillXCount;																			// +0x30 (children with flag 2)  // NAME 1 [FillXCount]
 	int FillYCount;																			// +0x34 (children with flag 4)  // NAME 1 [FillYCount]
-	Vector2 Size;																			// +0x38  // NAME 1 [Size]: Layout's
-	Vector2 Position;																		// +0x40  // NAME 1 [Position]: Set_Position's
-	Vector2 LayoutPosition;																	// +0x48  // NAME 1 [LayoutPosition]: Layout's
+	Vector2 Size;																			// +0x38  // NAME 3 agree qwen+sonnet: Layout's
+	Vector2 Position;																		// +0x40  // NAME 3 agree qwen+sonnet: Set_Position's
+	Vector2 LayoutPosition;																	// +0x48  // NAME 3 agree qwen+sonnet: Layout's
 	unsigned int Flags;																		// +0x50  // NAME 1 [Flags]
 	bool Dirty;																				// +0x54  // NAME 1 [Dirty]
-	SceneClass *Scene;																		// +0x58  // NAME 1 [Scene]: Peek_Scene's
+	SceneClass *Scene;																		// +0x58  // NAME 3 agree qwen+sonnet: Peek_Scene's
 	int Level;																				// +0x5C  // NAME 1 [Level]
 	DynamicWindowContainerClass *Parent;													// +0x60 (G_ASSERT '!Parent')
 };

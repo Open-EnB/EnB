@@ -91,7 +91,7 @@ PlayerTradeInterface::~PlayerTradeInterface()
 	Unknown_BE67BC->Unload("fa_trade00a.ini");
 }
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_manu.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
 
 // The four buttons' sub-objects and their styles (0xB850B0 / 0xB850C4)
 static const char *Unknown_B850B0[] = { "exit", "cancel", "confirm", "money", NULL };	// NAME 1: neutral (D10)

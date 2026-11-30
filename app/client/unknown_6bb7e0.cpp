@@ -29,13 +29,13 @@ void UnknownB007A4Class::Post_Render(RenderObjClass *robj, RenderInfoClass &rinf
 }
 
 // 0x6BB8E0: the pass and its flag onto the list's end
-void UnknownB007A4Class::Unknown_6BB8E0(const RefCountPtr<MaterialPassClass> &pass, bool flag)
+void UnknownB007A4Class::Add_Pass(const RefCountPtr<MaterialPassClass> &pass, bool flag)
 {
 	Passes.push_front(UnknownB007A4PassStruct(pass, flag));
 }
 
 // 0x6BBA20: the pass's first entry off the list
-void UnknownB007A4Class::Unknown_6BBA20(const RefCountPtr<MaterialPassClass> &pass)
+void UnknownB007A4Class::Remove_Pass(const RefCountPtr<MaterialPassClass> &pass)
 {
 	for (std::list<UnknownB007A4PassStruct>::iterator it = Passes.begin(); it != Passes.end(); it++) {
 		if ((*it).Pass == pass) {

@@ -79,7 +79,7 @@ void UICpitInvClass::Activate()
 		Unknown_585840();
 	}
 	Unknown0D8->Enable(true);
-	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Unknown_661610(this);
+	((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 }
 
 // @0x585440

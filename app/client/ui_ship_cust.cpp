@@ -2018,7 +2018,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, 
 	GadgetClass *gadget = event->Gadget;
 
 	FAIL_IF(!gadget) return;
-	if (gadget->Flash && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash && gadget->Is_Mouse_Over()) {
 		for (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;

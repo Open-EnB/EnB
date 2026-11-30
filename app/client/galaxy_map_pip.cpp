@@ -39,19 +39,19 @@ template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, cons
 	if (!t) return(NULL); return(t);
 }
 
-static inline GalaxyMapClient *Unknown_Map(SpaceClientClass *client) { return(client->GalaxyMap); }	// NAME 1: neutral (D10)
+static inline GalaxyMapClient *Get_Galaxy_Map(SpaceClientClass *client) { return(client->GalaxyMap); }	// NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_Map: neutral (D10)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Inner<C>(root, name); root->Children.size(); root->Children.size(); if (!t || !t->Unknown70) return(NULL); return(t); }	// NAME 1: neutral (D10): avatar_pip.cpp's
 
 // @0x53F390
 GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 	MapPIPClass(client, false),
 	Debug(false),
-	Render(NULL),
+	Renderer(NULL),
 	Ease(-1.0f),
-	EaseRate(-1.0f)
+	EaseSpeed(-1.0f)
 {
 	Unknown_BE67BC->Load("fc_radar.ini");
-	Render = new GalaxyMapRenderClass(Unknown_Map(client));
+	Renderer = new GalaxyMapRendererClass(Get_Galaxy_Map(client));
 	ArgvClass args(false, false);
 	if (args.Find("-GALAXY_MAP_DEBUG")) {
 		Debug = true;
@@ -75,8 +75,8 @@ GalaxyMapPIPClass::~GalaxyMapPIPClass()
 		GalaxyBackground->Remove();
 		GalaxyBackground = NULL;
 	}
-	delete Render;
-	Render = NULL;
+	delete Renderer;
+	Renderer = NULL;
 	Unknown_BE67BC->Unload("fc_radar.ini");
 }
 
@@ -113,14 +113,14 @@ bool GalaxyMapPIPClass::Unknown_0C(bool on)
 	if (on) {
 		if (Debug) {
 			Unknown_53FE30();
-			Render->Unknown_7A7070(true);
+			Renderer->Unknown_7A7070(true);
 		} else {
-			Render->Unknown_7A7070(false);
+			Renderer->Unknown_7A7070(false);
 		}
-		Render->Unknown_7A6AB0(Scene, Camera);
+		Renderer->Unknown_7A6AB0(Scene, Camera);
 		Unknown_5404E0(true);
 	} else {
-		Render->Unknown_7A6DD0();
+		Renderer->Unknown_7A6DD0();
 	}
 	return(true);
 }
@@ -144,7 +144,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 		int i = (int)WWMath::Clamp(x, 0.0f, 9.0f);
 		float a = Unknown_AEEE48[i];
 		float b = Unknown_AEEE48[i + 1];
-		float t = ((x - (float)i) * (b - a) + a) * WW3D::Get_Frame_Time() * EaseRate + Ease;
+		float t = ((x - (float)i) * (b - a) + a) * WW3D::Get_Frame_Time() * EaseSpeed + Ease;
 		Ease = t;
 		if (t >= 1.0f) {
 			Ease = -1.0f;
@@ -154,12 +154,12 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 		}
 		FocalPoint.Unknown_7A5890(Camera);
 	}
-	Render->Unknown_7A7070(false);
+	Renderer->Unknown_7A7070(false);
 	if (Unknown_693020()) {
 		const Vector2 &p = ViewportGadget->Position;
-		Render->Unknown_7A72C0(p.X, p.Y);
+		Renderer->Unknown_7A72C0(p.X, p.Y);
 	} else {
-		Render->Unknown_7A7450();
+		Renderer->Unknown_7A7450();
 	}
 	DeltaPlayerClass *aux = ((SpaceClientClass *)Client->As_Space_Client())->AuxData;
 	if (aux) {
@@ -174,7 +174,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 void GalaxyMapPIPClass::Unknown_53FCA0(float arg)
 {
 	Ease = -1.0f;
-	FocalPoint.MaxDistance = Render->Bounds.Radius * 3.0f;
+	FocalPoint.MaxDistance = Renderer->Bounds.Radius * 3.0f;
 	FocalPoint.Zoom(arg);
 	FocalPoint.Unknown_7A5890(Camera);
 }
@@ -183,7 +183,7 @@ void GalaxyMapPIPClass::Unknown_53FCA0(float arg)
 void GalaxyMapPIPClass::Unknown_53FD10(const Vector2 &arg)
 {
 	Ease = -1.0f;
-	FocalPoint.Unknown_7A5980(arg, Render->Unknown14, Render->Unknown1C);
+	FocalPoint.Unknown_7A5980(arg, Renderer->Unknown14, Renderer->Unknown1C);
 	FocalPoint.Unknown_7A5890(Camera);
 }
 
@@ -198,14 +198,14 @@ void GalaxyMapPIPClass::Unknown_53FD60(const Vector2 &arg)
 // @0x53FDA0
 void GalaxyMapPIPClass::Unknown_53FDA0(bool arg)
 {
-	SphereClass v; Render->Unknown_7A83D0(v, arg);
+	SphereClass v; Renderer->Unknown_7A83D0(v, arg);
 	Unknown_5406A0(v, arg ? Unknown_B79240 : Unknown_B7923C);
 }
 
 // @0x53FE10
 bool GalaxyMapPIPClass::Unknown_53FE10()
 {
-	return(Render->Unknown_7A6A70());
+	return(Renderer->Has_Pick());
 }
 
 // @0x53FE30
@@ -408,15 +408,15 @@ void GalaxyMapPIPClass::Unknown_53FE30()
 // @0x5404E0
 void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 {
-	Render->Unknown_7A7070(false);
+	Renderer->Unknown_7A7070(false);
 	DeltaPlayerClass *aux = ((SpaceClientClass *)Client->As_Space_Client())->AuxData;
 	if (aux) {
 		DeltaTemplateClass<int> *sector = Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "SectorNum");
 		if (sector) {
-			Render->Unknown_7A8770(sector->Value);
+			Renderer->Set_Home_Sector(sector->Value);
 		}
 	}
-	SphereClass v; Render->Unknown_7A89A0(v);
+	SphereClass v; Renderer->Get_Home_Bounds(v);
 	Unknown_5406A0(v, Unknown_B79240);
 	if (arg) {
 		Ease = -1.0f;
@@ -437,7 +437,7 @@ void GalaxyMapPIPClass::Unknown_5406A0(const SphereClass &sphere, float angle)
 	Target.Unknown_7A57A0(tm, sphere.Radius / (float)tan(fov * 0.5f));
 	Start = FocalPoint;
 	Ease = 0.0f;
-	EaseRate = 0.001f;
+	EaseSpeed = 0.001f;
 }
 
 // @0x5408B0
@@ -472,7 +472,7 @@ void GalaxyMapPIPClass::Unknown_24(int arg)
 	FAIL_IF(!map) {
 		return;
 	}
-	if (map->Unknown_7A5540(Client)) {
+	if (map->Toggle_Show_All(Client)) {
 		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Galaxymap PIP will now show the whole galaxy.", 0);
 	} else {
 		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Galaxymap PIP will now show only areas that you have explored.", 0);

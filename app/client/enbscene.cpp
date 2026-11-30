@@ -13,7 +13,7 @@
 #include "..\shared\g_assert.h"
 #include "unknown_75b7b0.h"
 
-static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color);	// NAME 1 [obj, color]: neutral (D10)
+static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color);	// NAME 3 agree qwen+sonnet [obj 1 neutral, color 3 agree]; was Unknown_75F750: neutral (D10)
 
 // @0x75ECF0
 ENBSceneClass::ENBSceneClass(void)
@@ -132,12 +132,12 @@ void ENBSceneClass::Unknown_75F700(const Vector3 &color)
 {
 	RefMultiListIterator<RenderObjClass> it(&UnknownC0);
 	for (it.First(); !it.Is_Done(); it.Next()) {
-		Unknown_75F750(it.Peek_Obj(), color);
+		Set_Emitter_Color(it.Peek_Obj(), color);
 	}
 }
 
 // @0x75F750
-static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color)
+static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color)
 {
 	if (obj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
 		ParticleEmitterClass *emitter = (ParticleEmitterClass *)obj;
@@ -158,7 +158,7 @@ static void Unknown_75F750(RenderObjClass *obj, const Vector3 &color)
 		int count = obj->Get_Num_Sub_Objects();
 		for (int i = 0; i < count; i++) {
 			RenderObjClass *sub = obj->Get_Sub_Object(i);
-			Unknown_75F750(sub, color);
+			Set_Emitter_Color(sub, color);
 			if (sub) {
 				sub->Release_Ref();
 			}

@@ -280,12 +280,12 @@ class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5: thunk order 
 class GalaxyMapClient  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);	// 0x7A4C50 (type 4)  // NAME 1 [sclient, buffer]: what the handler passes
-	void Add_System(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Add_Sector(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Add_Gate(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Remove_Data(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 1 [buffer]: the packet's data  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_7A52F0(LinearBuffer &buffer);	// 0x7A52F0 (type 3)  // NAME 1 [buffer]: the packet's data
+	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);	// 0x7A4C50 (type 4)  // NAME 3 agree qwen+sonnet [buffer, sclient 1 neutral]: what the handler passes
+	void Add_System(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Add_Sector(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Add_Gate(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Remove_Data(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
+	void Unknown_7A52F0(LinearBuffer &buffer);	// 0x7A52F0 (type 3)  // NAME 3 agree qwen+sonnet [buffer]: the packet's data
 };
 
 // co_player_relationship.cpp's handlers of the relationship packets (cdecl)
@@ -1298,7 +1298,7 @@ bool ActivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Unknown_4604D0(RenderStateID);
+		((RsTrackClass *)object->RenderObject)->Activate_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1310,7 +1310,7 @@ bool ActivateNextRenderStateOncePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Unknown_460850(RenderStateID);
+		((RsTrackClass *)object->RenderObject)->Activate_Next_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1322,7 +1322,7 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Unknown_460780(RenderStateID);
+		((RsTrackClass *)object->RenderObject)->Deactivate_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1847,7 +1847,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("GadgetPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
-	GadgetClass *gadget = ((GadgetListManagerClass *)sclient->Unknown1278)->Unknown_661940(Name);
+	GadgetClass *gadget = ((GadgetListManagerClass *)sclient->Unknown1278)->Find_Gadget_By_Name(Name);
 	FAIL_IF(!gadget) return(true);
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);
@@ -2308,7 +2308,7 @@ bool NotifyEmotePacketClass::Process_Packet(void *instance)
 
 
 	FAIL_IF(!emote) return(true);
-	emote->Unknown_7E6650(Emote);
+	emote->Queue_Emote(Emote);
 	return(true);
 }
 // 0x73A9F0

@@ -9,14 +9,14 @@ ManagedFontClass::ManagedFontClass(RenderObjClass *object)
 	Styles.clear();
 	Name = object->Get_Name();
 	Id = object;
-	Unknown08 = 0;
+	IsWrapped = 0;
 	for (std::hash_map<std::string, StringInfo *>::iterator it = fontDatabase->Strings.begin(); it != fontDatabase->Strings.end(); ++it) {
 		StringInfo *def = it->second;
 		if (stricmp(def->RenderObj, Name) == 0) {
 			if (def->StringID[0] == 'W') {
-				Unknown_6CF930(def, object);
+				Create_Wrapped_Styles(def, object);
 			} else {
-				Unknown_6D1220(new FontSys(*def, Id, 0));
+				Add_Style(new FontSys(*def, Id, 0));
 			}
 		}
 	}
@@ -27,7 +27,7 @@ ManagedFontClass::ManagedFontClass(const char *name, RenderObjClass *object)
 	StringInfo *def = fontDatabase->Find_String(name);
 	Styles.clear();
 	if (def) {
-		Unknown_6CF930(def, object);
+		Create_Wrapped_Styles(def, object);
 	}
 }
 
@@ -41,7 +41,7 @@ ManagedFontClass::~ManagedFontClass()
 }
 
 
-void ManagedFontClass::Unknown_6CF930(StringInfo *def, RenderObjClass *object)
+void ManagedFontClass::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *object)
 {
 
 	float width = 640.0f;
@@ -53,7 +53,7 @@ void ManagedFontClass::Unknown_6CF930(StringInfo *def, RenderObjClass *object)
 	FontStruct *font = fontDatabase->Find_Font(def->FontType[0], scale);
 	Name = object->Get_Name();
 	Id = object;
-	Unknown08 = 1;
+	IsWrapped = 1;
 	float font_height = font->font32Ptr->Get_Char_Height(480.0f);
 	if (def->Width > 0.0f) {
 		width = def->Width;
@@ -81,13 +81,13 @@ void ManagedFontClass::Unknown_6CF930(StringInfo *def, RenderObjClass *object)
 		copy.Unknown04 = id;
 		copy.Text = split.Get(i);
 		FontSys *style = new FontSys(copy, Id, 0);
-		style->Unknown26C = (int)((i * def->TimeSpacing + def->Wait) * 1000.0f);
+		style->ShowDelay = (int)((i * def->TimeSpacing + def->Wait) * 1000.0f);
 		style->Unknown47C.Y += i * def->Spacing * font_height;
 		style->Unknown470 = style->Unknown47C;
 		style->Unknown454 = WWMath::Max(style->Unknown47C.Y, lines_height - box_height + style->Unknown47C.Y);
 		style->LineCount = count;
-		style->LineNumber = i + 1;
-		Unknown_6D1220(style);
+		style->CurrentLine = i + 1;
+		Add_Style(style);
 	}
 }
 
@@ -164,9 +164,9 @@ void ManagedFontClass::Unknown_All_Styles(int index, float time)
 	}
 }
 
-void ManagedFontClass::Unknown_6D0A20(const char *name, const char *text, int unknown)
+void ManagedFontClass::Change_Style_Text(const char *name, const char *text, int unknown)
 {
-	Unknown_6D1600(name)->Change_Text(text, unknown);
+	Get_Style(name)->Change_Text(text, unknown);
 }
 
 // 0x6D0A70 (exact with StringInfo's implicit operator= over its TPoint2D<float> points: the written-out one spent the budget the key's std::string("") needs, F1B)
@@ -187,13 +187,13 @@ void ManagedFontClass::Unknown_6D0A70(const char *name, const char *text)
 		it = next;
 	}
 	def.Text = text;
-	Unknown_6CF930(&def, Id);
+	Create_Wrapped_Styles(&def, Id);
 }
 
 #pragma inline_depth(0)	// 0x6D1010 (exact so: the client calls std::string(const char *, allocator) out of line; the colour stored field by field, its copy read back through a pointer)
-void ManagedFontClass::Unknown_6D1010(const char *name, Vector3 color)
+void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 {
-	FontSys *style = Unknown_6D1600(name);
+	FontSys *style = Get_Style(name);
 	style->Unknown494.Color.X = color.X; style->Unknown494.Color.Y = color.Y; style->Unknown494.Color.Z = color.Z;
 	FontStyleColorStruct *c = &style->Unknown494; style->Unknown4A4.Color.X = c->Color.X; style->Unknown4A4.Color.Y = c->Color.Y; style->Unknown4A4.Color.Z = c->Color.Z; style->Unknown4A4.Unknown0C = c->Unknown0C;
 }
@@ -342,7 +342,7 @@ void ManagedFontClass::Unknown_6D10B0(const char *name, Vector3 color)
 
 
 
-void ManagedFontClass::Unknown_6D1220(FontSys *style)
+void ManagedFontClass::Add_Style(FontSys *style)
 {
 	if (style && style->Info.StringID) {
 		std::string key = "";
@@ -351,7 +351,7 @@ void ManagedFontClass::Unknown_6D1220(FontSys *style)
 		} else {
 			key = style->Info.StringID;
 		}
-		if (Unknown_6D1600(key)) {
+		if (Get_Style(key)) {
 
 
 
@@ -375,7 +375,7 @@ FontSys *ManagedFontClass::Unknown_6D1480(std::string name)
 }
 
 // 0x6D1600 (exact with the iterator declared, then assigned, and two dead size() reads after the find: the client calls hashtable::find out of line, the by-value copy inline)
-FontSys *ManagedFontClass::Unknown_6D1600(std::string name)
+FontSys *ManagedFontClass::Get_Style(std::string name)
 {
 	std::hash_map<std::string, FontSys *>::iterator it;
 	it = Styles.find(name);
@@ -406,10 +406,10 @@ FontManagerClass::FontManagerClass()
 FontManagerClass::~FontManagerClass()
 {
 	DebugFont = NULL;
-	Remove_All();
+	Clear();
 }
 
-void FontManagerClass::Remove_All()
+void FontManagerClass::Clear()
 {
 	for (std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
 		delete it->second;
@@ -465,25 +465,25 @@ void FontManagerClass::Unknown_6D2310(const RefCountPtr<RenderObjClass> &object)
 	}
 }
 
-void FontManagerClass::Unknown_6D2400(RenderObjClass *object)
+void FontManagerClass::Show_Font(RenderObjClass *object)
 {
 	Peek_Font(object)->Unknown_6D0390(NULL);
 }
 
-void FontManagerClass::Unknown_6D2480(RenderObjClass *object)
+void FontManagerClass::Hide_Font(RenderObjClass *object)
 {
 	Peek_Font(object)->Unknown_6D0550(NULL);
 }
 
 void FontManagerClass::Unknown_6D2500(const char *name, const char *text, RenderObjClass *object, int unknown)
 {
-	Peek_Font(object)->Unknown_6D0A20(name, text, unknown);
+	Peek_Font(object)->Change_Style_Text(name, text, unknown);
 }
 
 // Find 0x6D2A70 out of line here and in 0x6D2700 (auto_inline off); Peek_Font is its inlined twin elsewhere (H19)
-void FontManagerClass::Unknown_6D2580(const char *name, Vector3 color, RenderObjClass *object)
+void FontManagerClass::Set_Style_Color(const char *name, Vector3 color, RenderObjClass *object)
 {
-	Find(object)->Unknown_6D1010(name, color);
+	Find(object)->Set_Style_Color(name, color);
 }
 
 inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)
@@ -525,7 +525,7 @@ FontSys *FontManagerClass::Get_Style(const char *name, RenderObjClass *object)
 		return DebugFont.Peek();
 	}
 
-	FontSys *style = font->Unknown_6D1600(name);
+	FontSys *style = font->Get_Style(name);
 	if (!style) {
 
 
@@ -542,7 +542,7 @@ RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const Re
 	RenderObjClass *key = object.Peek();
 	ManagedFontClass *font = Find(key);
 	if (font) {
-		style = Create_Peek(font->Unknown_6D1600(name));
+		style = Create_Peek(font->Get_Style(name));
 	}
 	if (style) {
 		return style;

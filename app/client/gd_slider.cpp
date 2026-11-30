@@ -214,7 +214,7 @@ public:
 	int Value;															// +0x00 (the slider's +0xD8)  // NAME 1: neutral (D10)
 };
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h
+bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h
 unsigned int Get_Milliseconds();										// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
 extern KernelEventClass Unknown_BE5EB0;								// 0xBE5EB0 (gadget.cpp's: the last input event)  // NAME 1: neutral (D10)
 

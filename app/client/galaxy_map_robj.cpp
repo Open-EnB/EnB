@@ -53,7 +53,7 @@ static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // N
 // @0x7B2B30
 GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass> &system) :
 	DynamicMeshClass(_max_polys, _max_verts), UVFlags(system->HashID),
-	Color(system->Unknown20),
+	Color(system->Color),
 	NameOffset(0, 0),
 	Blink(0),
 	Placement(system->Get_Unknown3C())
@@ -67,7 +67,7 @@ GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass>
 	Name = Create_NEW(new FontSys("GALAXY_MAP_SYSTEM_NAME", 0, NULL));
 	Name->Change_Text(system->Name.c_str(), 0);
 	Name->Set_Color(Color);
-	Name->Unknown_6D8940(_name_scale);
+	Name->Set_Height(_name_scale);
 	Name->Unknown450 = 1;
 	switch (Placement) {
 		case 2: Name->Set_Justify(2, 0); break;

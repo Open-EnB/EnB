@@ -40,7 +40,7 @@ static const char *Unknown_B9CD38[5] = { "T", "J", "P", "L", "R" };	// NAME 1 [U
 // 0xB9CD44: the eye sides (0x7804A0)
 static const char *Unknown_B9CD44[2] = { "L", "R" };	// NAME 1 [Unknown_B9CD44]: neutral (D10)
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// NAME 3 agree qwen+sonnet [robj]
 void Unknown_496DB0(RenderObjClass *robj);
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)	// 0x496DB0 (ro_funcs: every LOD to its last, the sub-objects too)

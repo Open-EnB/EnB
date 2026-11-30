@@ -244,7 +244,7 @@ bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)
 	if (State == 10 && *new_state != -1) {
 		EmoteDataClass *emote = Get_Emote_Data(Client->Get_Avatar(), false);
 		if (emote) {
-			emote->Unknown_7E7700();
+			emote->Disable();
 		}
 	}
 	return(result);

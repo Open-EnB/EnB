@@ -9,7 +9,7 @@
 #include "unknown_66b770.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h's
+bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h's
 
 // The buttons' colours (initialisers 0x5D3320 / 0x5D3350 / 0x5D3380)
 static Vector3 Unknown_BE5D58(0.0f, 0.66f, 0.0f);		// NAME 1: neutral (D10)

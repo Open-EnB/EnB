@@ -40,7 +40,7 @@ UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjec
 	G_ASSERT(list);
 	RsTrackClass *track = new RsTrackClass(list, 1.0f, (float *)&Vector3(0.0f, 0.0f, 0.0f));
 
-	track->Unknown_4604D0(0);
+	track->Activate_Render_State(0);
 	InterfaceMesh = track;
 
 

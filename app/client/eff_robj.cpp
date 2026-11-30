@@ -41,7 +41,7 @@ RObjEffectClass::RObjEffectClass(ClientClass *client, unsigned id, unsigned star
 	RObj->Add_Ref();
 	RObj->Set_Transform(Matrix3D(1));
 	Set_Flag(0x80, true);
-	Transform.Get_Translation();	// dead read (D130; not the client's): it spends VC6's inline budget, so 0x6EF4C0 calls this constructor as the client does
+	SourceTransform.Get_Translation();	// dead read (D130; not the client's): it spends VC6's inline budget, so 0x6EF4C0 calls this constructor as the client does
 }
 
 // 0x6EF040
@@ -53,17 +53,17 @@ RObjEffectClass::~RObjEffectClass()
 // 0x6EF120
 Vector3 RObjEffectClass::Unknown_08(const Vector3 &)
 {
-	return(Transform.Get_Translation());
+	return(SourceTransform.Get_Translation());
 }
 
 // 0x6EF160
 void RObjEffectClass::Set_Source_Object_ID(int game_id)
 {
-	if (Get_Flag(9) && SourceObject) {
+	if (Is_Flag_Set(9) && SourceObject) {
 		RObj->Scale(1.0f / SourceObject->Get_Radius());
 	}
 	UnaryEffectClass::Set_Source_Object_ID(game_id);
-	if (Get_Flag(9) && SourceObject) {
+	if (Is_Flag_Set(9) && SourceObject) {
 		RObj->Scale(SourceObject->Get_Radius());
 	}
 }
@@ -72,7 +72,7 @@ void RObjEffectClass::Set_Source_Object_ID(int game_id)
 void RObjEffectClass::Unknown_18()
 {
 	UnaryEffectClass::Unknown_18();
-	if (Get_Flag(12)) {
+	if (Is_Flag_Set(12)) {
 		Reset_All_Texture_Mappers(RObj, false);
 	}
 	RObj->Add(Scene);
@@ -92,27 +92,27 @@ void RObjEffectClass::Unknown_1C()
 {
 	UnaryEffectClass::Unknown_1C();
 	FAIL_IF(!Camera) return;
-	if (Get_Flag(10) && SourceObject) {
+	if (Is_Flag_Set(10) && SourceObject) {
 		Vector3 dir = Camera->Get_Position();
-		Vector3 pos = Transform.Get_Translation();
+		Vector3 pos = SourceTransform.Get_Translation();
 		dir = dir - pos;
 		dir.Normalize();
 		pos += dir * SourceObject->Get_Radius();
-		Transform.Set_Translation(pos);
+		SourceTransform.Set_Translation(pos);
 	}
-	if (Get_Flag(11)) {
+	if (Is_Flag_Set(11)) {
 		const Matrix3D &tm = Camera->Get_Transform();
-		Transform[0][0] = tm[0][2];
-		Transform[1][0] = tm[1][2];
-		Transform[2][0] = tm[2][2];
-		Transform[0][1] = tm[0][0];
-		Transform[1][1] = tm[1][0];
-		Transform[2][1] = tm[2][0];
-		Transform[0][2] = tm[0][1];
-		Transform[1][2] = tm[1][1];
-		Transform[2][2] = tm[2][1];
+		SourceTransform[0][0] = tm[0][2];
+		SourceTransform[1][0] = tm[1][2];
+		SourceTransform[2][0] = tm[2][2];
+		SourceTransform[0][1] = tm[0][0];
+		SourceTransform[1][1] = tm[1][0];
+		SourceTransform[2][1] = tm[2][0];
+		SourceTransform[0][2] = tm[0][1];
+		SourceTransform[1][2] = tm[1][1];
+		SourceTransform[2][2] = tm[2][1];
 	}
-	RObj->Set_Transform(Transform);
+	RObj->Set_Transform(SourceTransform);
 }
 
 // 0x6EF4A0
@@ -124,8 +124,8 @@ void RObjEffectClass::Unknown_20()
 // 0x6EF4C0
 Unknown6EF4C0EffectClass::Unknown6EF4C0EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, const Vector2 &offset, const Vector3 &radius_offset) :
 	RObjEffectClass(client, id, start_time, duration, cycle_time, robj),
-	UnknownDC(offset),
-	UnknownE4(radius_offset)
+	ScreenOffset(offset),
+	RadiusOffset(radius_offset)
 {
 	Set_Flag(0x200, false);
 	Set_Flag(0x400, false);
@@ -137,7 +137,7 @@ void Unknown6EF4C0EffectClass::Unknown_18()
 {
 	RObjEffectClass::Unknown_18();
 	if (SourceObject) {
-		Transform.Adjust_Translation(UnknownE4 * SourceObject->Get_Radius());
+		SourceTransform.Adjust_Translation(RadiusOffset * SourceObject->Get_Radius());
 	}
 	RObj->Add(Scene);
 }
@@ -159,14 +159,14 @@ void Unknown6EF4C0EffectClass::Unknown_1C()
 {
 	RObjEffectClass::Unknown_1C();
 	FAIL_IF(!Camera) return;
-	if (SourceObject && Get_Flag(7)) {
-		Transform.Adjust_Translation(UnknownE4 * SourceObject->Get_Radius());
+	if (SourceObject && Is_Flag_Set(7)) {
+		SourceTransform.Adjust_Translation(RadiusOffset * SourceObject->Get_Radius());
 	}
 	Vector3 screen;
-	if (Camera->Project(screen, Transform.Get_Translation()) == CameraClass::INSIDE_FRUSTUM) {
+	if (Camera->Project(screen, SourceTransform.Get_Translation()) == CameraClass::INSIDE_FRUSTUM) {
 		Vector3 pos;
-		pos.X = screen.X + UnknownDC.X;
-		pos.Y = screen.Y + UnknownDC.Y;
+		pos.X = screen.X + ScreenOffset.X;
+		pos.Y = screen.Y + ScreenOffset.Y;
 		pos.Z = 0;
 		RObj->Set_Transform(Matrix3D(1));
 		RObj->Set_Position(pos);
@@ -177,7 +177,7 @@ void Unknown6EF4C0EffectClass::Unknown_1C()
 }
 
 // 0x6EF910
-Unknown6EF910EffectClass::Unknown6EF910EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
+RenderObjEffectClass::RenderObjEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
 	BinaryEffectClass(client, id, start_time, duration, cycle_time),
 	RObj(robj)
 {
@@ -203,32 +203,32 @@ Unknown6EF910EffectClass::Unknown6EF910EffectClass(ClientClass *client, unsigned
 
 
 // 0x6EFA70
-Unknown6EF910EffectClass::~Unknown6EF910EffectClass()
+RenderObjEffectClass::~RenderObjEffectClass()
 {
 	G_ASSERT(RObj->Get_Scene() == NULL);
 	REF_PTR_RELEASE(RObj);
 }
 
 // 0x6EFBB0
-void Unknown6EF910EffectClass::Unknown_18()
+void RenderObjEffectClass::Unknown_18()
 {
 	BinaryEffectClass::Unknown_18();
-	if (Get_Flag(15)) {
+	if (Is_Flag_Set(15)) {
 		Reset_All_Texture_Mappers(RObj, false);
 	}
 	RObj->Add(Scene);
 }
 
 // 0x6EFC00
-void Unknown6EF910EffectClass::Unknown_20()
+void RenderObjEffectClass::Unknown_20()
 {
 	RObj->Remove();
 }
 
 // 0x6EFC20
-void Unknown6EF910EffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
+void RenderObjEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 {
-	if (next == 1 && Get_Flag(14)) {
+	if (next == 1 && Is_Flag_Set(14)) {
 		unary->Set_Transform(RObj->Get_Transform());
 	} else {
 		BinaryEffectClass::Unknown_3C(unary, next);
@@ -237,7 +237,7 @@ void Unknown6EF910EffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 
 // 0x6EFC70
 RObjLookAtEffectClass::RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
-	Unknown6EF910EffectClass(client, id, start_time, duration, cycle_time, robj)
+	RenderObjEffectClass(client, id, start_time, duration, cycle_time, robj)
 {
 	Set_Flag(0x80, true);
 	Set_Flag(0x100, true);
@@ -246,7 +246,7 @@ RObjLookAtEffectClass::RObjLookAtEffectClass(ClientClass *client, unsigned id, u
 // 0x6EFF20
 Vector3 RObjLookAtEffectClass::Unknown_08(const Vector3 &)
 {
-	if (Get_Flag(17)) {
+	if (Is_Flag_Set(17)) {
 		return(SourcePosition);
 	}
 	return(TargetPosition);
@@ -255,11 +255,11 @@ Vector3 RObjLookAtEffectClass::Unknown_08(const Vector3 &)
 // 0x6EFF90
 void RObjLookAtEffectClass::Set_Source_Object_ID(int game_id)
 {
-	if (Get_Flag(16) && Get_Flag(17) && SourceObject) {
+	if (Is_Flag_Set(16) && Is_Flag_Set(17) && SourceObject) {
 		RObj->Scale(1.0f / SourceObject->Get_Radius());
 	}
 	BinaryEffectClass::Set_Source_Object_ID(game_id);
-	if (Get_Flag(16) && Get_Flag(17) && SourceObject) {
+	if (Is_Flag_Set(16) && Is_Flag_Set(17) && SourceObject) {
 		RObj->Scale(SourceObject->Get_Radius());
 	}
 }
@@ -267,11 +267,11 @@ void RObjLookAtEffectClass::Set_Source_Object_ID(int game_id)
 // 0x6F0060
 void RObjLookAtEffectClass::Set_Target_Object_ID(int game_id)
 {
-	if (Get_Flag(16) && !Get_Flag(17) && TargetObject) {
+	if (Is_Flag_Set(16) && !Is_Flag_Set(17) && TargetObject) {
 		RObj->Scale(1.0f / TargetObject->Get_Radius());
 	}
 	BinaryEffectClass::Set_Target_Object_ID(game_id);
-	if (Get_Flag(16) && !Get_Flag(17) && TargetObject) {
+	if (Is_Flag_Set(16) && !Is_Flag_Set(17) && TargetObject) {
 		RObj->Scale(TargetObject->Get_Radius());
 	}
 }
@@ -281,9 +281,9 @@ void RObjLookAtEffectClass::Unknown_1C()
 {
 	BinaryEffectClass::Unknown_1C();
 	Matrix3D tm;
-	if (Get_Flag(17)) {
+	if (Is_Flag_Set(17)) {
 		tm.Obj_Look_At(SourcePosition, TargetPosition, 0);
-	} else if (Get_Flag(18) && TargetObject) {
+	} else if (Is_Flag_Set(18) && TargetObject) {
 		tm.Obj_Look_At(TargetObject->Unknown_24(), TargetPosition, 0);
 	} else {
 		tm.Obj_Look_At(TargetPosition, SourcePosition, 0);

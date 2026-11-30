@@ -973,7 +973,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 	FAIL_IF(!gadget)
 		return;
 
-	if (gadget->Flash != NULL && gadget->Is_Unknown2C_02()) {
+	if (gadget->Flash != NULL && gadget->Is_Mouse_Over()) {
 		// the client's last test compares the gadget with +0x8C itself (cmp eax, [ecx+0x8C]), not a button
 		if (gadget == Buttons[0] || gadget == Buttons[1] || gadget == Buttons[2] ||
 		    gadget == Buttons[3] || gadget == Buttons[4] || gadget == (GadgetClass *)Unknown8C) {

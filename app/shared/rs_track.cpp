@@ -25,7 +25,7 @@ RsTrackClass::RsTrackClass(RenderStateListClass *list) :
 	RenderStateList.Current = NULL;
 	for (RenderStateClass *state = list->Head; state != NULL; state = state->Next) {
 		if (state->Unknown_Flag16() && state->ID != -1) {
-			Unknown_4604D0(state->ID);
+			Activate_Render_State(state->ID);
 		}
 	}
 }
@@ -49,7 +49,7 @@ RsTrackClass::RsTrackClass(RenderStateListClass *list, float scale, float *hsv) 
 	RenderStateList.Current = NULL;
 	for (RenderStateClass *state = list->Head; state != NULL; state = state->Next) {
 		if (state->Unknown_Flag16() && state->ID != -1) {
-			Unknown_4604D0(state->ID);
+			Activate_Render_State(state->ID);
 		}
 	}
 }
@@ -227,7 +227,7 @@ void RsTrackClass::Unknown_460440(RenderStateClass *state, int depth)
 
 
 // 0x4604D0
-void RsTrackClass::Unknown_4604D0(int render_state_id)
+void RsTrackClass::Activate_Render_State(int render_state_id)
 {
 	if (render_state_id == -1) {
 		return;
@@ -261,7 +261,7 @@ void RsTrackClass::Unknown_4605E0(int render_state_id, float seconds)
 	if (render_state_id != -1) {
 		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
 		if (state != NULL) {
-			Unknown_4604D0(render_state_id);
+			Activate_Render_State(render_state_id);
 			state->Unknown_48(seconds);
 		}
 	}
@@ -295,7 +295,7 @@ void RsTrackClass::Unknown_460710(RenderStateClass *state, int depth)
 }
 
 // 0x460780
-void RsTrackClass::Unknown_460780(int render_state_id)
+void RsTrackClass::Deactivate_Render_State(int render_state_id)
 {
 	if (render_state_id != -1) {
 		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
@@ -319,7 +319,7 @@ bool RsTrackClass::Unknown_460810(int render_state_id)
 }
 
 // 0x460850
-void RsTrackClass::Unknown_460850(int render_state_id)
+void RsTrackClass::Activate_Next_Render_State(int render_state_id)
 {
 	RenderStateClass *state = RenderStateList.Unknown_45A750(render_state_id);
 	if (state != NULL) {

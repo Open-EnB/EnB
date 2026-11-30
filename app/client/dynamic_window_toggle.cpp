@@ -33,7 +33,7 @@ RefCountPtr<ToggleButtonDynamicWindow> ToggleButtonDynamicWindow::Create(const s
 {
 	FAIL_IF(size.X <= 0 || size.Y <= 0) return NULL;
 
-	std::vector< RefCountPtr<RenderObjClass> > render_objects;
+	std::vector< RefCountPtr<RenderObjClass> > render_objects;	// NAME 3 agree qwen+sonnet
 	for (std::vector<std::string>::const_iterator it = texture_names.begin(); it != texture_names.end(); ++it) {
 		const std::string &texture_name = *it;
 
@@ -54,7 +54,7 @@ RefCountPtr<ToggleButtonDynamicWindow> ToggleButtonDynamicWindow::Create(const s
 {
 	FAIL_IF(size.X <= 0 || size.Y <= 0) return NULL;
 
-	std::vector< RefCountPtr<RenderObjClass> > render_objects;
+	std::vector< RefCountPtr<RenderObjClass> > render_objects;	// NAME 3 agree qwen+sonnet
 	for (std::vector< RefCountPtr<TextureClass> >::const_iterator it = textures.begin(); it != textures.end(); ++it) {
 		const RefCountPtr<TextureClass> &texture = *it;
 

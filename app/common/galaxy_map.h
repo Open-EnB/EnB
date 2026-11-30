@@ -202,9 +202,9 @@ public:
 
 	int HashID;																	// +0x0C  // NAME 2: Get_Hash_ID's
 	std::string Name;															// +0x10  // NAME 1 [Name]: a string on the wire (Read_String)
-	Vector3 Unknown20;															// +0x20
+	Vector3 Color;															// +0x20	// NAME 3 agree qwen+sonnet; was Unknown20
 	Vector3 Unknown2C;															// +0x2C
-	float Unknown38;															// +0x38 (1.0f)
+	float Scale;															// +0x38 (1.0f)	// NAME 3 agree qwen+sonnet; was Unknown38
 	int Unknown3C;																// +0x3C (3)
 };
 

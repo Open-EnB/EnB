@@ -73,13 +73,13 @@ SelectGadgetClass::~SelectGadgetClass()
 
 bool SelectGadgetClass::Is_Over(float x, float y)
 {
-	return(Unknown2C_05 && !Finished);
+	return(Enabled && !Finished);
 }
 
 // 0x66D1E0
 bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (!Unknown2C_05 || Finished) {
+	if (!Enabled || Finished) {
 		return(false);
 	}
 	if (mask & 1) {

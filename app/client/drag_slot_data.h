@@ -24,7 +24,7 @@ public:
 	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (FAIL_IF '!SlotRender' l.155: the base's Begin, the slot into the render)  // NAME 1 [slot, mode, arg]: what ui_inv.cpp's 0x5A05B0 passes
 	int Get_Slot();										// 0x685610 (FAIL_IF '!SlotRender' l.210)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
 
-	SpaceClientClass *Client;									// +0x14  // NAME 1: neutral (D10)
+	SpaceClientClass *Client;									// +0x14  // NAME 3 agree qwen+sonnet: neutral (D10)
 	SlotDataRenderClass *SlotRender;					// +0x18 (referenced)  // NAME 2 builder: the FAIL_IFs'
 	int Unknown1C;										// +0x1C (1, 2, 3: how much is moved; ui_inv.cpp's)  // NAME 1: neutral (D10)
 	bool Unknown20;										// +0x20 (ui_inv.cpp's 0x5A0EB0: all)  // NAME 1: neutral (D10)

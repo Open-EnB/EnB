@@ -17,37 +17,37 @@
 AttachEffectClass::AttachEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<RenderObjClass> &robj, const char *bone_prefix) :
 	UnaryEffectClass(client, id, start_time, duration, cycle_time),
 	RObj(robj),
-	BonePrefix(NULL),
-	BonePrefixLength(0)
+	BoneNamePrefix(NULL),
+	BoneNamePrefixLength(0)
 {
-	BonePrefix = nstrdup(bone_prefix);
-	if (BonePrefix) BonePrefixLength = strlen(BonePrefix);
-	else BonePrefixLength = 0;
+	BoneNamePrefix = nstrdup(bone_prefix);
+	if (BoneNamePrefix) BoneNamePrefixLength = strlen(BoneNamePrefix);
+	else BoneNamePrefixLength = 0;
 }
 
 // 0x6E4A30
 AttachEffectClass::~AttachEffectClass()
 {
-	if (BonePrefix) { delete [] BonePrefix; BonePrefix = NULL; }
+	if (BoneNamePrefix) { delete [] BoneNamePrefix; BoneNamePrefix = NULL; }
 }
 
 // 0x6E4BA0
 Vector3 AttachEffectClass::Unknown_08(const Vector3 &)
 {
-	return(Transform.Get_Translation());
+	return(SourceTransform.Get_Translation());
 }
 
 // 0x6E4BE0
 void AttachEffectClass::Unknown_18()
 {
 	UnaryEffectClass::Unknown_18();
-	if (Get_Flag(10)) {
+	if (Is_Flag_Set(10)) {
 		Reset_All_Texture_Mappers(RObj.Peek(), false);
 	}
 	if (SourceObject) {
 		RefCountPtr<RenderObjClass> model = Create_Get(SourceObject->Get_Render_Object());
 		if (model) {
-			Unknown_6E4D00(model);
+			Attach_To_Bones(model);
 		}
 	}
 }
@@ -59,14 +59,14 @@ void AttachEffectClass::Unknown_20()
 }
 
 // 0x6E4D00
-void AttachEffectClass::Unknown_6E4D00(const RefCountPtr<RenderObjClass> &robj)
+void AttachEffectClass::Attach_To_Bones(const RefCountPtr<RenderObjClass> &robj)
 {
 	FAIL_IF(!robj) return;
 	int bones = robj->Get_Num_Bones();
 	for (int i = 0; i < bones; i++) {
-		if (BonePrefix == NULL || strnicmp(BonePrefix, robj->Get_Bone_Name(i), BonePrefixLength) == 0) {
+		if (BoneNamePrefix == NULL || strnicmp(BoneNamePrefix, robj->Get_Bone_Name(i), BoneNamePrefixLength) == 0) {
 			RefCountPtr<RenderObjClass> copy = Create_Get(RObj->Clone());
-			if (Get_Flag(9) && robj->Get_Num_Sub_Objects_On_Bone(i) > 0) {
+			if (Is_Flag_Set(9) && robj->Get_Num_Sub_Objects_On_Bone(i) > 0) {
 				RefCountPtr<RenderObjClass> sub_obj = Create_Get(robj->Get_Sub_Object_On_Bone(0, i));
 
 
@@ -86,7 +86,7 @@ void AttachEffectClass::Unknown_6E4D00(const RefCountPtr<RenderObjClass> &robj)
 	int count = robj->Get_Num_Sub_Objects();
 	for (i = 0; i < count; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(i));
-		Unknown_6E4D00(sub);
+		Attach_To_Bones(sub);
 	}
 }
 

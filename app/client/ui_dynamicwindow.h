@@ -30,7 +30,7 @@ public:
 	virtual void Deactivate();																// 0x58A390 (MainWindow out of the scene)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
 	virtual void Unknown_60();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 1: neutral (D10)
 	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual GadgetClass *Unknown84_04();														// 0x58AA40  // NAME 1: neutral (D10)
+	virtual GadgetClass *Get_Main_Gadget();														// 0x58AA40  // NAME 3 agree qwen+sonnet; was Unknown84_04: neutral (D10)
 	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 1: neutral (D10)
 	virtual void Unknown84_0C(GadgetClass *gadget);											// 0x58AD00  // NAME 1: neutral (D10)
 	virtual int Unknown84_10();																// 0x58AD80  // NAME 1: neutral (D10)

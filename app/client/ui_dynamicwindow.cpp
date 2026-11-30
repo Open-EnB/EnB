@@ -89,7 +89,7 @@ bool UIDynamicWindowClass::Process_Input(int key)
 void UIDynamicWindowClass::Unknown_60()
 {
 	if (UnknownA8) {
-		if ((bool)Unknown84_04()->Unknown2C_02) {
+		if ((bool)Get_Main_Gadget()->Unknown2C_02) {
 			UnknownA4 = 0;
 			return;
 		}
@@ -293,7 +293,7 @@ void UIDynamicWindowClass::Remove_Element(const RefCountPtr<DynamicWindowElement
 
 
 // 0x58AA40
-GadgetClass *UIDynamicWindowClass::Unknown84_04()
+GadgetClass *UIDynamicWindowClass::Get_Main_Gadget()
 {
 	return(Unknown8C);
 }

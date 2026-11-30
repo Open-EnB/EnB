@@ -24,7 +24,7 @@ class Font32Bit;
 
 struct FontStyleColorStruct  // NAME 1 [FontStyleColorStruct]: neutral (D10): 16 bytes, a color r, g, b (0..1) and its alpha (floats: 0x6D5170, Update_Text, 0x6CA0C0)
 {
-	Vector3 Color;														// +0x00  // NAME 2: what 0x6D1010 stores
+	Vector3 Color;														// +0x00  // NAME 3 agree qwen+sonnet: what 0x6D1010 stores
 	float Unknown0C;													// +0x0C: the alpha (FADE's)  // NAME 1: neutral (D10)
 };
 
@@ -39,9 +39,9 @@ public:
 	int Size;															// +0x00: 0x20  // NAME 2: what the constructor gives the texture
 	char *Text;															// +0x04: the text last printed (nstrdup; 0x6D8DC0, 0x6D8C50)  // NAME 2: what it holds
 	RefCountPtr<Font32Bit> Font;										// +0x08: the font it was printed with (released after the destructor's EH state: a member)  // NAME 2: what it holds
-	TextureClass *Texture;												// +0x0C  // NAME 2: what it holds
+	TextureClass *Texture;												// +0x0C  // NAME 3 agree qwen+sonnet: what it holds
 
-	static int Count;													// 0xBE67CC: live objects (0x6D8C50 frees 0xBE67C8 at 0)  // NAME 2: what 0x6D8B90 / 0x6D8C50 do with it
+	static int Count;													// 0xBE67CC: live objects (0x6D8C50 frees 0xBE67C8 at 0)  // NAME 3 agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it
 	static int Unknown_BE67D8;											// 0xBE67D8: 0x6D8B90 counts up  // NAME 1: neutral (D10)
 };
 
@@ -53,9 +53,9 @@ public:
 	// ~FontSys: implicit, 0x67F230 (no vptr stores, Font released as a member: EH state 1), 0x6D4C40 its deleting form
 
 	virtual int Class_ID(void) const { return 0x1000D; }					// 0x67EF00  // NAME 2: RenderObjClass's
-	virtual const char *Get_Name(void) const { return "FontSys"; }		// 0x67EF20  // NAME 2: RenderObjClass's
-	virtual void Set_Hidden(int onoff) { Unknown300 = (onoff == 0); RenderObjClass::Set_Hidden(onoff); }	// 0x67EF40  // NAME 2: RenderObjClass's
-	virtual bool Is_Complete(void) { return Unknown404; }					// 0x67EEE0  // NAME 2: RenderObjClass's
+	virtual const char *Get_Name(void) const { return "FontSys"; }		// 0x67EF20  // NAME 3 agree qwen+sonnet: RenderObjClass's
+	virtual void Set_Hidden(int onoff) { Unknown300 = (onoff == 0); RenderObjClass::Set_Hidden(onoff); }	// 0x67EF40  // NAME 3 agree qwen+sonnet: RenderObjClass's
+	virtual bool Is_Complete(void) { return IsComplete; }					// 0x67EEE0  // NAME 2: RenderObjClass's
 	virtual void Render(RenderInfoClass &rinfo);							// 0x6D8270  // NAME 2: RenderObjClass's
 	virtual void Set_Container(RenderObjClass *con);						// 0x6D5920  // NAME 2: RenderObjClass's
 	virtual void Set_Transform(const Matrix3D &m);						// 0x6D87F0  // NAME 2: RenderObjClass's
@@ -66,7 +66,7 @@ public:
 	void Unknown_6D5170(RenderObjClass *object);										// 0x6D5170: the set-up both constructors end with  // NAME 1 [Unknown_6D5170, object]: neutral (D10)
 	void Unknown_6D6390();													// 0x6D6390  // NAME 1 [Unknown_6D6390]: neutral (D10)
 	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
-	void Set_Color(const Vector3 &color) { Unknown494.Color = color; Unknown4A4 = Unknown494; }	// inlined in 0x6D10B0  // NAME 2: describes what it does
+	void Set_Color(const Vector3 &color) { Unknown494.Color = color; Unknown4A4 = Unknown494; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Unknown_Set_2FC(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 1 [Unknown_Set_2FC]: neutral (D10), as ui_manu.cpp's
 
 	void Unknown_6D5140();	// 0x6D5140: its +0x38 virtual, then Release_Ref  // NAME 1 [Unknown_6D5140]: neutral (D10)
@@ -80,30 +80,30 @@ public:
 	void Unknown_6D88F0(int left, int top, int right, int bottom);			// 0x6D88F0 (textgadg.cpp: the box's rectangle, from the bounding box and the position)  // NAME 1 [left, top, right, bottom]: what textgadg.cpp passes
 	Vector3 Unknown_6D8650();											// 0x6D8650: the text's position (+0x464 with +0x302 set, else the transform's; plus +0x47C and the effects' offset +0x488)  // NAME 1 [Unknown_6D8650]: neutral (D10)
 	void Unknown_6D8780(float x, float y);								// 0x6D8780: Render's x / y scales +0x4DC / +0x4E0, each kept only from 1 up (cpacket.cpp's CLIENT_DAMAGE 100 passes 320, 240)  // NAME 1 [Unknown_6D8780, x, y]: neutral (D10)
-	void Set_Offset(float x, float y) { Unknown47C.X = x; Unknown47C.Y = y; }	// (inline: gutter_data.cpp's 0x7B63C0)  // NAME 2: what it does
+	void Set_Offset(float x, float y) { Unknown47C.X = x; Unknown47C.Y = y; }	// (inline: gutter_data.cpp's 0x7B63C0)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Justify(int vertical, int horizontal) { Info.Justify[0] = vertical; Info.Justify[1] = horizontal; }	// (inline: gutter_data.cpp's 0x7B63C0)  // NAME 2 [vertical, horizontal]: 1 / 2 and 3 / 4
 	void Unknown_6D8A80(bool on);											// 0x6D8A80: +0x4E6 set; off sets +0x4A0 to 1 (gutter_data.cpp)  // NAME 1 [Unknown_6D8A80, on]: neutral (D10)
 	const char *Unknown_6D87D0();											// 0x6D87D0: Info.Text (fontsys_cursor.cpp's FAIL_IF '!text')  // NAME 1 [Unknown_6D87D0]: neutral (D10)
-	void Unknown_6D8940(float height); void Unknown_6D8970(bool on);											// 0x6D8970: Underline (+0x407) set (ui_friends.cpp's 0x590550: off for 'offline')  // NAME 1 [Unknown_6D8970, on]: neutral (D10)
+	void Set_Height(float height); void Unknown_6D8970(bool on);											// 0x6D8970: Underline (+0x407) set (ui_friends.cpp's 0x590550: off for 'offline')  // NAME 3 agree qwen+sonnet [Unknown_6D8970 1 neutral, on 1 neutral]; was Unknown_6D8940: neutral (D10)
 	void Unknown_6D5F40(ShaderClass &shader);								// 0x6D5F40: the shader for Info.BlendType[FontIndex] (Update_Text)  // NAME 1 [Unknown_6D5F40]: neutral (D10)
 	bool Unknown_6D60C0();													// 0x6D60C0: the show delay (+0x26C ms); true while it lasts (Update_Text)  // NAME 1 [Unknown_6D60C0]: neutral (D10)
 	bool Unknown_6CD180();													// 0x6CD180: Update_Text runs the mouse-over effects while true  // NAME 1 [Unknown_6CD180]: neutral (D10)
 	bool Unknown_6CD6F0();													// 0x6CD6F0: Update_Text runs the click effects while true  // NAME 1 [Unknown_6CD6F0]: neutral (D10)
 	void Unknown_6CCE60();													// 0x6CCE60: Update_Text's step after the timers  // NAME 1 [Unknown_6CCE60]: neutral (D10)
-	void Unknown_6CDAB0(FontEffectStruct *effect);						// 0x6CDAB0: an EffectOn effect's starting state (ROTATE, FADE, RANDLETTER, SCROLL, SCALE; Change_Text)  // NAME 1 [Unknown_6CDAB0]: neutral (D10)
-	void Unknown_6CA0C0(FontEffectStruct *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 1 [Unknown_6CA0C0]: neutral (D10)
+	void Unknown_6CDAB0(EffectInfoStruct *effect);						// 0x6CDAB0: an EffectOn effect's starting state (ROTATE, FADE, RANDLETTER, SCROLL, SCALE; Change_Text)  // NAME 1 [Unknown_6CDAB0]: neutral (D10)
+	void Update_Effect(EffectInfoStruct *effect);						// 0x6CA0C0 (unknown_6ca0c0.cpp): one step of one effect (Update_Text's only callee for them)  // NAME 3 agree qwen+sonnet; was Unknown_6CA0C0: neutral (D10)
 	void Unknown_6D5B10(float &width, float &height);					// 0x6D5B10: the text rectangle (+0x420) in 640 x 480 screen units  // NAME 1 [Unknown_6D5B10]: neutral (D10)
 	void Unknown_6CE4E0(int font_index);								// 0x6CE4E0: the font set to Info.FontType[font_index] (clamped to 0..1) and the text rebuilt (SWITCH / REVERT; not yet reconstructed)  // NAME 1 [Unknown_6CE4E0, font_index]: neutral (D10)
 	void __cdecl Set_Text(int unknown, const char *format, ...);	// 0x6CE420: the text from a format (ui_missn.cpp's 0x5C5AC0 passes 0, ui_line_display.cpp's slot +0x60 2)  // NAME 3 agree qwen+sonnet [unknown 1 neutral, format 1 neutral]; was Unknown_6CE420: neutral (D10)
 
 	StringInfo Info;	// +0xF4: its string template (0x6D0A70 copies it; +0xF4 its name, what 0x6D10B0 compares)  // NAME 2 [Info]: what it holds
-	FontColorStruct *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
-	FontEffectStruct *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 2: what 0x6D5170 stores
+	ColorInfoStruct *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
+	EffectInfoStruct *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 stores
 	RenderObjClass *Object;												// +0x248: the constructors' object, the model the text attaches to (Info.Attach: 0x6D5D40, 0x6D6390)  // NAME 2: what the constructors pass
 	RefCountPtr<Font32Bit> Font;										// +0x24C (textgadg.cpp's G_ASSERT 'font'; its widths at 640; a member with a destructor: 0x67F230's EH state 1)  // NAME 2 builder: the assert's
 	int Unknown250;														// +0x250: 0x6D28C0 sets it in every style of a font  // NAME 1: neutral (D10)
 	int Unknown254[6];													// +0x254: zeroed by 0x6D5170  // NAME 1: neutral (D10)
-	int Unknown26C;														// +0x26C: 0x6CF930 sets it per line (ftol)  // NAME 1: neutral (D10)
+	int ShowDelay;														// +0x26C: 0x6CF930 sets it per line (ftol)  // NAME 3 agree qwen+sonnet; was Unknown26C: neutral (D10)
 	int Unknown270;														// +0x270: Render draws while +0x26C <= it  // NAME 1: neutral (D10)
 	int Unknown274[16];													// +0x274: zeroed by 0x6D5170  // NAME 1: neutral (D10)
 	int Width;															// +0x2B4: WW3D::Get_Device_Resolution's (0x6D5170); 640 / it scales the bounding box  // NAME 2: what it holds
@@ -112,9 +112,9 @@ public:
 	bool Windowed;														// +0x2C0: WW3D::Get_Device_Resolution's  // NAME 2: what it holds
 	int Unknown2C4;														// +0x2C4  // NAME 1: neutral (D10)
 	int Unknown2C8;														// +0x2C8  // NAME 1: neutral (D10)
-	float Scale;														// +0x2CC: Find_Font's scale (1 before)  // NAME 2: what Find_Font writes
-	Unknown_6D8B90Class Unknown2D0;										// +0x2D0  // NAME 1: neutral (D10)
-	Unknown_6D8B90Class Unknown2E0;										// +0x2E0  // NAME 1: neutral (D10)
+	float Scale;														// +0x2CC: Find_Font's scale (1 before)  // NAME 3 agree qwen+sonnet: what Find_Font writes
+	Unknown_6D8B90Class TextTexture;										// +0x2D0  // NAME 3 agree qwen+sonnet; was Unknown2D0: neutral (D10)
+	Unknown_6D8B90Class UnderlineTexture;										// +0x2E0  // NAME 3 agree qwen+sonnet; was Unknown2E0: neutral (D10)
 	StringClass Unknown2F0;												// +0x2F0  // NAME 1: neutral (D10)
 	float Unknown2F4[3];												// +0x2F4: 1, -1, 1 (0x6D5170)  // NAME 1: neutral (D10)
 	bool Unknown300;													// +0x300: not hidden (Set_Hidden)  // NAME 1: neutral (D10)
@@ -123,13 +123,13 @@ public:
 	char Unknown303[0xFF];												// +0x303: zeroed by 0x6D5170  // NAME 1: neutral (D10)
 	bool Unknown402;													// +0x402  // NAME 1: neutral (D10)
 	char Unknown403;													// +0x403  // NAME 1: neutral (D10)
-	bool Unknown404;													// +0x404: Is_Complete's  // NAME 1: neutral (D10)
+	bool IsComplete;													// +0x404: Is_Complete's  // NAME 3 agree qwen+sonnet; was Unknown404: neutral (D10)
 	bool Unknown405;													// +0x405  // NAME 1: neutral (D10)
 	bool Unknown406;													// +0x406  // NAME 1: neutral (D10)
-	bool Underline;														// +0x407: Info.Underline (0x6D5170)  // NAME 2: what 0x6D5170 copies
+	bool Underline;														// +0x407: Info.Underline (0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 copies
 	bool Unknown408;													// +0x408  // NAME 1: neutral (D10)
 	char Unknown409[3];													// +0x409  // NAME 1: neutral (D10)
-	int FontIndex;														// +0x40C: which of Info.FontType the font is (0 by 0x6D5170)  // NAME 2: what 0x6D5170 indexes with
+	int FontIndex;														// +0x40C: which of Info.FontType the font is (0 by 0x6D5170)  // NAME 3 agree qwen+sonnet: what 0x6D5170 indexes with
 	int Unknown410;														// +0x410  // NAME 1: neutral (D10)
 	int Unknown414;														// +0x414  // NAME 1: neutral (D10)
 	int Unknown418;														// +0x418  // NAME 1: neutral (D10)
@@ -143,8 +143,8 @@ public:
 	int Unknown450;														// +0x450  // NAME 1: neutral (D10)
 	float Unknown454;													// +0x454: 0x6CF930's per-line value, at least +0x480 (0x6D5170 zeroes it)  // NAME 1: neutral (D10)
 	float Unknown458;														// +0x458: zeroed by 0x6D5170 and Change_Text  // NAME 1: neutral (D10)
-	int LineCount;														// +0x45C: the number of lines 0x6CF930 split the text into  // NAME 2: what 0x6CF930 stores
-	int LineNumber;														// +0x460: this style's line, from 1 (0x6CF930)  // NAME 2: what 0x6CF930 stores
+	int LineCount;														// +0x45C: the number of lines 0x6CF930 split the text into  // NAME 3 agree qwen+sonnet: what 0x6CF930 stores
+	int CurrentLine;														// +0x460: this style's line, from 1 (0x6CF930)  // NAME 3 agree qwen+sonnet; was LineNumber: what 0x6CF930 stores
 	Vector3 Unknown464;													// +0x464: 0x6CD180's x / y with +0x302 set, added to +0x47C (0x6D8650)  // NAME 1: neutral (D10)
 	Vector3 Unknown470;													// +0x470: a copy of +0x47C (0x6D5170, 0x6CF930); Change_Text puts its x back  // NAME 1: neutral (D10)
 	Vector3 Unknown47C;													// +0x47C: Info's +0x34 / +0x38 times 640 / 480 (0x6D5170, 0x6CDAB0), y moved per line by 0x6CF930  // NAME 1: neutral (D10)
@@ -156,11 +156,11 @@ public:
 	bool Unknown4C5;													// +0x4C5: Set_Transform / Set_Position clear it  // NAME 1: neutral (D10)
 	char Unknown4C6[2];													// +0x4C6  // NAME 1: neutral (D10)
 	int Unknown4C8[2];													// +0x4C8: -1, -1 (0x6D5170)  // NAME 1: neutral (D10)
-	Vector3 Unknown4D0;													// +0x4D0: the last translation Set_Transform saw  // NAME 1: neutral (D10)
+	Vector3 LastTranslation;													// +0x4D0: the last translation Set_Transform saw  // NAME 3 agree qwen+sonnet; was Unknown4D0: neutral (D10)
 	float Unknown4DC;													// +0x4DC: an x scale Render undoes above 1  // NAME 1: neutral (D10)
 	float Unknown4E0;													// +0x4E0: a y scale Render undoes above 1  // NAME 1: neutral (D10)
 	bool Unknown4E4;													// +0x4E4: set by 0x6D5170  // NAME 1: neutral (D10)
-	bool Unknown4E5;													// +0x4E5: Set_Transform / Set_Position set it  // NAME 1: neutral (D10)
+	bool TransformDirty;													// +0x4E5: Set_Transform / Set_Position set it  // NAME 3 agree qwen+sonnet; was Unknown4E5: neutral (D10)
 	bool Unknown4E6;													// +0x4E6: cleared by 0x6D5170  // NAME 1: neutral (D10)
 	char Unknown4E7;													// +0x4E7  // NAME 1: neutral (D10)
 };

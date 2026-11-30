@@ -10,7 +10,7 @@
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\shared\g_assert.h"
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as eff_o.cpp's
+void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
 // 0x6A4500 (no callers: the functions below inline it; the client emits it last)
 void ShortcutRangeGaugeClass::Unknown_6A4500()

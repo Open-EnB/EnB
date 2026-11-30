@@ -30,8 +30,8 @@ static const float WaveAngle = 0.25f; static const float LoopRadiusScale = 2.0f;
 EmoteDataClass::EmoteDataClass(ClientObjectClass *co) :
 	ClientObjectDataClass(co),
 	StartTime(0),
-	Emote(7),
-	Unknown40(true)
+	CurrentEmote(7),
+	Enabled(true)
 {
 }
 
@@ -41,9 +41,9 @@ EmoteDataClass::~EmoteDataClass()
 	Sound = NULL;
 }
 
-void EmoteDataClass::Unknown_7E6650(int emote)
+void EmoteDataClass::Queue_Emote(int emote)
 {
-	Queue.push_back((EmoteType)emote);
+	EmoteQueue.push_back((EmoteType)emote);
 }
 
 
@@ -91,26 +91,26 @@ void EmoteDataClass::Unknown_7E6650(int emote)
 
 void EmoteDataClass::Unknown_7E6860()
 {
-	if (!Unknown40) {
+	if (!Enabled) {
 		return;
 	}
-	if (Emote == 7) {
-		if (Queue.empty()) {
+	if (CurrentEmote == 7) {
+		if (EmoteQueue.empty()) {
 			return;
 		}
 		Unknown_7E7780();
-		Emote = Queue.front();
-		Queue.pop_front();
+		CurrentEmote = EmoteQueue.front();
+		EmoteQueue.pop_front();
 		StartTime = Peek_Client()->Unknown10BC;
 		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Unknown_6F5A40()) {
-			SoundLibrary::Play_2D_Sound(EmoteSounds[Emote], 2);
+			SoundLibrary::Play_2D_Sound(EmoteSounds[CurrentEmote], 2);
 		} else {
-			Sound = Create_Get(SoundLibrary::Play_3D_Sound(EmoteSounds[Emote], Matrix3D(true), 1, 1.0f));
+			Sound = Create_Get(SoundLibrary::Play_3D_Sound(EmoteSounds[CurrentEmote], Matrix3D(true), 1, 1.0f));
 		}
 	}
 	unsigned int elapsed = Peek_Client()->Unknown10BC - StartTime;
-	float t;
-	switch (Emote) {
+	float t;	// NAME 3 agree qwen+sonnet
+	switch (CurrentEmote) {
 		case 0:
 			t = elapsed / WaveTime;
 			break;
@@ -130,7 +130,7 @@ void EmoteDataClass::Unknown_7E6860()
 			t = 2.0f;
 	}
 	if (t > 1.0f) { Unknown_7E7620(); } else {
-		Matrix3D tm = Unknown_7E70A0(t);
+		Matrix3D tm = Get_Emote_Transform(t);
 		Matrix3D base(true);
 		FAIL_IF(!Peek_Client_Object()->PositionalState) return;
 		FAIL_IF(Peek_Client_Object()->PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) return;
@@ -154,12 +154,12 @@ void EmoteDataClass::Unknown_7E6860()
 }
 
 // NOT EXACT: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0)
-Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
+Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 {
 	Matrix3D tm(true);
 	Vector3 pos, x(0.0f, 0.0f, 0.0f), y, z;
 
-	switch (Emote) {
+	switch (CurrentEmote) {
 		case 0:
 			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);
 			break;
@@ -213,7 +213,7 @@ Matrix3D EmoteDataClass::Unknown_7E70A0(float t)
 
 void EmoteDataClass::Unknown_7E7620()
 {
-	Emote = 7;
+	CurrentEmote = 7;
 	Unknown_7E79D0();
 	unsigned id = Peek_Client_Object()->GameID;
 	if (id == ((SpaceClientClass *)Unknown_18())->AvatarID) {
@@ -221,15 +221,15 @@ void EmoteDataClass::Unknown_7E7620()
 	}
 }
 
-void EmoteDataClass::Unknown_7E76E0()
+void EmoteDataClass::Enable()
 {
-	Unknown40 = true;
+	Enabled = true;
 }
 
-void EmoteDataClass::Unknown_7E7700()
+void EmoteDataClass::Disable()
 {
-	Unknown40 = false;
-	Emote = 7;
+	Enabled = false;
+	CurrentEmote = 7;
 	Unknown_7E79D0();
 }
 
@@ -304,14 +304,14 @@ void EmoteDataClass::Unknown_7E79D0()
 	}
 }
 
-bool EmoteDataClass::Unknown_7E7A40()
+bool EmoteDataClass::Has_Pending_Emote()
 {
-	return((Emote == 7 && !Queue.empty()) ? true : false);
+	return((CurrentEmote == 7 && !EmoteQueue.empty()) ? true : false);
 }
 
 bool EmoteDataClass::Unknown_7E7A70()
 {
-	return(Emote == 1 || Emote == 2);
+	return(CurrentEmote == 1 || CurrentEmote == 2);
 }
 
 /*

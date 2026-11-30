@@ -9,7 +9,7 @@ class GadgetClass;
 class GadgetEvent  // NAME 5: the client's RTTI .?AVGadgetEvent@@ (MemberCallback<GadgetCollectionInterface, ..., GadgetEvent>)
 {
 public:
-	int Id;																						// +0x00 (the gadget's id: slot +0x10's)  // NAME 1: what it holds
+	int Id;																						// +0x00 (the gadget's id: slot +0x10's)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The windows' gadget side (ui_dynamicwindow.cpp's +0x84, table 0xAF1380: the destructor 0x58A030 / deleting 0x58A050
@@ -19,9 +19,9 @@ class GadgetCollectionInterface  // NAME 5: the client's RTTI .?AVGadgetCollecti
 {
 public:
 	virtual ~GadgetCollectionInterface() {}													// 0x58A030 (deleting 0x58A050)
-	virtual GadgetClass *Unknown84_04() = 0;													// +0x04 (0x58AA40: +0x8C, the main gadget)  // NAME 1: neutral (D10)
-	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2) = 0;					// +0x08 (0x58AA60: FAIL_IF 'Is_Active()', '!gadget')  // NAME 1 [gadget, arg1, arg2]: neutral
-	virtual void Unknown84_0C(GadgetClass *gadget) = 0;										// +0x0C (0x58AD00: out of the gadget list)  // NAME 1 [gadget]: neutral
+	virtual GadgetClass *Get_Main_Gadget() = 0;													// +0x04 (0x58AA40: +0x8C, the main gadget)  // NAME 3 agree qwen+sonnet; was Unknown84_04: neutral (D10)
+	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2) = 0;					// +0x08 (0x58AA60: FAIL_IF 'Is_Active()', '!gadget')  // NAME 3 agree qwen+sonnet [gadget, arg1 1 neutral, arg2 1 neutral]: neutral
+	virtual void Unknown84_0C(GadgetClass *gadget) = 0;										// +0x0C (0x58AD00: out of the gadget list)  // NAME 3 agree qwen+sonnet [gadget]: neutral
 	virtual int Unknown84_10() = 0;															// +0x10 (0x58AD80: +0x90, the next id)  // NAME 1: neutral (D10)
 };
 

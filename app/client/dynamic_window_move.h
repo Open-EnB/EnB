@@ -9,24 +9,24 @@
 class UIDynamicWindowClass;
 
 // What MovableUIBackGadget moves for a dynamic window: the window's center (0xC bytes, table 0xAED610)
-class DynamicWindowMoveClass : public Unknown_AFB794Class  // NAME 2 d24: class-from-file (D24) for app\Client\dynamic_window_move.cpp
+class DynamicWindowMoveTargetClass : public Unknown_AFB794Class  // NAME 3 agree qwen+sonnet; was DynamicWindowMoveClass: (2 d24) / class-from-file (D24) for app\Client\dynamic_window_move.cpp
 {
 public:
-	DynamicWindowMoveClass(UIDynamicWindowClass *window);				// 0x51A8C0  // NAME 1 [window]: neutral
-	virtual ~DynamicWindowMoveClass() {}														// +0x04 0x51A920 (deleting 0x51A8F0)
+	DynamicWindowMoveTargetClass(UIDynamicWindowClass *window);				// 0x51A8C0  // NAME 1 [window]: neutral
+	virtual ~DynamicWindowMoveTargetClass() {}														// +0x04 0x51A920 (deleting 0x51A8F0)
 	virtual void Set_Position(const Vector3 &position);										// +0x08 0x51A940 (the window's Unknown_58A580)
 	virtual Vector3 Get_Position();															// +0x0C 0x51A980 (the window's Get_Center, z 0)
 	virtual RenderObjClass *Peek_Object() { return(0); }										// +0x10 0x51A8A0
-	static RefCountPtr<DynamicWindowMoveClass> Create(UIDynamicWindowClass *window);		// 0x51A820  // NAME 1 [Create]: what it does
+	static RefCountPtr<DynamicWindowMoveTargetClass> Create(UIDynamicWindowClass *window);		// 0x51A820  // NAME 3 agree qwen+sonnet: what it does
 
-	UIDynamicWindowClass *Window;															// +0x08  // NAME 1: neutral (D10)
+	UIDynamicWindowClass *Window;															// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 // The gadget that moves it: answers the pointer as the window's own gadget does (0xA8 bytes, table 0xAED628)
-class DynamicWindowMoveGadgetClass : public MovableUIBackGadget  // NAME 1: neutral (D10)
+class DynamicWindowMoveGadgetClass : public MovableUIBackGadget  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	DynamicWindowMoveGadgetClass(const RefCountPtr<RenderObjClass> &model, const RefCountPtr<Unknown_AFB794Class> &target, GadgetClass *gadget);	// 0x51AE00  // NAME 1 [gadget]: neutral
+	DynamicWindowMoveGadgetClass(const RefCountPtr<RenderObjClass> &model, const RefCountPtr<Unknown_AFB794Class> &target, GadgetClass *gadget);	// 0x51AE00  // NAME 3 agree qwen+sonnet [gadget 3 agree]: neutral
 	virtual ~DynamicWindowMoveGadgetClass() {}								// 0x51AEC0 (deleting 0x51AE90)
 	virtual bool Is_Over(float x, float y) { return(UnknownA4->Is_Over(x, y)); }		// +0x30 0x51AEE0  // NAME 2 d24: override of the NAME 5 virtual
 
