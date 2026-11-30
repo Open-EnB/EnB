@@ -46,17 +46,55 @@ are too (`m_Unknown7C`). It is NAME 1 on
 D56's scale (D65): replaced as soon as the code that uses it, or a structure-matched Net-7 name
 (D59), gives better evidence, the tag recording that evidence.
 
-**Name certainty** (decision D56): a name chosen without the client's own evidence gets a tag
-comment where it is declared: `// NAME n: evidence`. 5 = the client names it (RTTI, assert,
-`__FILE__`, a `Class::Method` string, or the thunk order: retail's decorated name hashes into its slot of
-LINK's thunk table, binary.md §5.11; such a tag reads `// NAME 5: thunk order A, binary.md 5.11`, the letter
-being the confidence A / B / C of `docs/data/class-renames.tsv`, and every thunk-order name is 5 whatever its
-letter: the user, 2026-11-27); 4 = EA's Westwood source names it, or a Net-7 name or one
-from the earlier protocol research (prior-work.md), confirmed by matching structure; 3 = built by convention from a client-named
-file or sibling (D24, a `.h` paired with a known `.cpp`); 2 = describes what the code does;
-1 = neutral placeholder. Names scoring 3 or below (and untagged `Unknown*` names, counted as 1)
-are listed in the generated `docs/data/names-review.md` (`python tools/re/names.py`); raise the tag
-when better evidence turns up. Example: `// NAME 2: encode.cpp is the client's; header name assumed`.
+**Name certainty** (decision D292, 2026-11-29, which replaced D56's scale): every declaration in `app/` has a score, recorded in a tag comment at the
+end of its declaring line. Code outside `app/` (the libraries, `stubs/`, `programs/`, `tests/`) is not scored
+and takes no tags.
+
+| Score | Meaning |
+|---|---|
+| 5 | the client names it: a string, RTTI, an assert, `__FILE__`, or the thunk order (retail's decorated name hashes into its slot of LINK's thunk table, binary.md §5.11; every thunk-order name is 5 whatever its confidence or grade, D288) |
+| 4 | unused |
+| 3 | two different models, each blind to the other and to the current name, agree on the name, and it follows this section's patterns. A readable description two models converged on, not evidence of the client's name |
+| 2 | one namer's description: the name says what the thing is or does, whoever chose it (a builder, the user, a generator, a Net-7 or D24 name without hash proof); no second vote |
+| 1 | anything that does not describe: an `Unknown...` placeholder, a filler name (`a`, `b`, `arg1`), or a declaration without a tag |
+
+The tag (parsed by `tools/re/nametag.py`):
+
+    // NAME <score> <kind> [<qualifier>] [[<name> <score> [<kind>], ...]] [; was <old>] [: free text]
+
+| Score | Kinds |
+|---|---|
+| 5 | `thunk A` / `B` / `C` (a class: the confidence of `docs/data/class-renames.tsv`), `thunk confirmed` / `probable` (a slot's grade), `rtti`, `assert`, `file` (`__FILE__`), `string` |
+| 3 | `agree` and the voters, `agree qwen+sonnet` |
+| 2 | `builder`, `user`, `gen` (a generator), `net7`, `d24` |
+| 1 | `neutral`, with the reason in the free text when a namer looked and declined |
+
+    void Queue_Speech(std::string text);     // NAME 5 thunk probable [text 2]; was Unknown_67C920
+    void Set_Line(int line, float scale);    // NAME 3 agree qwen+sonnet [line 3 agree, scale 2]; was Unknown_498350
+    float ScaleMult;                         // NAME 5 assert: starmap_pip.cpp l.1006
+    int Unknown2C;                           // NAME 1 neutral: cleared before the tooltip, use not shown
+    int x, y;                                // NAME 2 builder [x, y]
+
+* A function's tag scores the function's name; the bracket list scores each parameter on its own. An entry
+  without a kind takes its score's default (1 `neutral`, 2 `builder`, 3 `agree`); a score 5 entry states its
+  kind; an unnamed parameter has no entry. Bracket entries without a score are the tag's subjects in place of
+  the line's declaration (several declarators on a line, or a name the code does not show, as a file's name on
+  its include guard).
+* The tag sits on the declaration (the header, for a member); a definition is tagged only when `app/` holds no
+  other declaration of it. A header's and its .cpp's parameter names always match.
+* A multi-line declaration is tagged on the line with its closing parenthesis. A line carries one tag. Locals
+  are tagged where they are declared. A declaration inside a multi-line macro is tagged on the line above the
+  macro, its name in brackets.
+* `was <old>` is kept whenever a placeholder is replaced: it carries the address or offset.
+* The form before 2026-11-29, `// NAME n: evidence` (`// NAME n [subject]: evidence`), still parses, its kind
+  unstated; convert a line's tag when the line is touched. Its scores 3 (D24's convention) and 4 (EA source,
+  a structure-matched Net-7 name) meant something else: such a name is a 2 on this scale until the hash or a
+  second vote raises it.
+
+Names scoring 3 or below (and untagged `Unknown*` names, counted as 1) are listed in the generated
+`docs/data/names-review.md` (`python tools/re/names.py`); `python tools/re/declcensus.py` counts every
+declaration by score, the untagged ones apart. Names below 5 stay hidden from the voters
+(`tools/re/namevote.py`), so one guess never becomes another's evidence.
 
 **App classes the client doesn't name** (D24, user 2026-10-24): Westwood `XxxClass` style, as
 the client's own named classes are (`BitSetClass` for `app\shared\auxdata\bitset.cpp`, members

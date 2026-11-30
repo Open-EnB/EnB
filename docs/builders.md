@@ -27,7 +27,7 @@ forms by subsystem) and §3.9 (one `####` heading per file or library: grep the 
 2026-11-10 (D223); re-measure when a section grows by a third.
 
 `grep -n '^#' docs/workflow.md` gives the section lines. Decisions cited by a section (D9, D20,
-D23-D25, D54, D56, D62, D66, D69) are one table row each in progress.md §2; read those rows.
+D23-D25, D54, D56, D62, D66, D69, D292) are one table row each in progress.md §2; read those rows.
 
 ## 2. Rules
 
@@ -64,9 +64,18 @@ buffer, never a screen grab. Never run a program with the game's install folder 
 directory or write into it; reading its files in place and copying them out (into build/) are fine (D143). No registry changes (the original E&BConfig runs only supervised, with a backup).
 Running the tree's own programs unattended is allowed (D48).
 
-**Names (D56, conventions.md §1).** Tag every name chosen without the client's own evidence
-`// NAME n: evidence` at the end of its declaring line; run `python tools/re/names.py` and commit
-`docs/data/names-review.md` with the change. Functional code written from pseudocode carries
+**Names (D292, conventions.md §1).** Tag every name you choose or rename at the
+end of its declaring line, in the form `// NAME <score> <kind> ...`: 5 only with the client's own evidence, its
+kind stated (`string`, `assert`, `rtti`, `file`, `thunk ...`); `2 builder` for a name that says what the thing
+is or does; `1 neutral` for an `Unknown...` placeholder or a filler name, with the reason when you looked and
+could not tell. A function's parameters are scored in the tag's bracket list, and a header's and its .cpp's
+parameter names match. Never write 3: it takes a second model's blind vote. Keep `; was <old>` when you
+replace a placeholder. Run `python tools/re/names.py` and commit `docs/data/names-review.md` with the change.
+**Before you report an item finished, run the `naming` skill** (`.claude/skills/naming/SKILL.md`): it names the
+placeholders your item touched from what the code does, tests each function name against the thunk order
+(`thunknames/tryname.py`) and leaves every declaration on your changed lines tagged; the landing refuses a branch
+for which `python tools/re/declcensus.py --changed BASE` lists an untagged declaration. Renames in a header other
+items include are proposals for the coordinator, not yours to make. Functional code written from pseudocode carries
 `// NOT EXACT:` above the function (D64; names.py lists them in `docs/data/not-exact.md`).
 
 **Attempts.** Read `python tools/re/attempts.py show ADDR` before retrying any function (rows and
@@ -135,6 +144,7 @@ before placing (`docs/data/triage.md`).
 5. New traps for workflow.md §3 (the coordinator files them).
 6. What's left and the best next lead. Confirm the tree is clean of your work and VMs released.
 7. Model and approximate tokens used (the coordinator logs them, §4).
+8. The naming pass's lines (the `naming` skill's Report section).
 
 ## 4. Which model runs what (D72, revised by D263)
 

@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Declaration census of the C++ in the tree, by name certainty (decision D56).
+"""Declaration census of the C++ in the tree, by name certainty (docs/conventions.md "Name certainty").
 
     python tools/re/declcensus.py                 # E&B code and EA library code, summary
     python tools/re/declcensus.py --file PATH     # one file's declarations (debugging)
+    python tools/re/declcensus.py --untagged PATH [PATH ...]   # the declarations of these files without a tag
+    python tools/re/declcensus.py --changed REV   # untagged declarations on the app/ lines changed since REV
+                                                  # (the pre-landing check of the naming skill; exit 1 if any)
 
 Counts every *declaration* in a file (not every use): types, enumerators, functions (definitions
-and prototypes), members, globals, parameters and locals. Each one is scored on D56's scale from
-the `// NAME n: evidence` tag on its declaring statement (the same tags tools/re/names.py reads):
+and prototypes), members, globals, parameters and locals. Each one is scored from the `// NAME` tag on its
+declaring statement (tools/re/nametag.py's form, the one tools/re/names.py reads):
 
-  5  the client names it: a NAME 5 tag (RTTI, assert, `__FILE__`, a string, the thunk order)
-  4  EA source, or a structure-confirmed Net-7 / C# name
-  3  built by convention from a client-named file or sibling
-  2  describes what the code does
-  1  neutral placeholder (a tag of 1, or an untagged `Unknown...` name, D10)
-  0  untagged: no tag and not a placeholder. Counted apart, not as 5: the tag is where the
-     evidence is recorded, so a name without one has none on record (mostly parameters and locals).
+  5  the client names it: a string, RTTI, an assert, `__FILE__`, the thunk order
+  4  unused
+  3  two models agree on the name, and it follows the conventions
+  2  one namer's description of what it is or does
+  1  does not describe: a tag of 1, or an untagged `Unknown...` name
+  0  untagged and not a placeholder. On the scale an untagged declaration is 1; it is counted apart so the
+     tagging still to do shows (mostly parameters and locals).
+
+A function's tag scores the function; its bracket list scores each parameter (`[text 2]`). A parameter of a
+definition takes the score its declaration's tag gave that parameter (header and .cpp names match). Only app/
+is scored: stubs/, programs/, tests/ and the libraries are exempt.
 
 This is a lexical census, not a compiler: it tracks braces and parentheses, tells scopes apart
 (namespace / class / enum / function body) and recognises the usual shapes of declarations. It
@@ -35,12 +42,14 @@ import subprocess
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-EB_DIRS = ('app/', 'stubs/', 'programs/', 'tests/')
+EB_DIRS = ('app/',)
 EA_DIRS = ('ww3d2/', 'wwlib/', 'wwmath/', 'wwaudio/', 'wwdebug/', 'wwsaveload/', 'wwshade/', 'binkmovie/', 'libs/')
 EXTS = ('.cpp', '.h', '.inl', '.c', '.hpp')
 
-TAG = re.compile(r'//\s*NAME\s+([1-5])\s*(?:\[([^\]]+)\])?\s*:')
-UNKNOWN = re.compile(r'Unknown')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nametag  # noqa: E402
+
+UNKNOWN = re.compile(r'[Uu]nknown')
 TOKEN = re.compile(r'''
     (?P<id>[A-Za-z_~][A-Za-z_0-9]*)
   | (?P<num>0[xX][0-9A-Fa-f]+[A-Za-z]*|\d[\w.]*(?:[eE][+-]?\d+)?)
@@ -63,13 +72,13 @@ CONTROL = {'if', 'for', 'while', 'switch', 'catch'}
 
 def strip_source(text):
     """Remove comments, strings, character literals and preprocessor lines; keep the line structure.
-    Returns (cleaned text, {line: score of the NAME tag on it})."""
+    Returns (cleaned text, {line: [nametag.Tag, ...] of the NAME tags on it})."""
     tags = {}
     for i, line in enumerate(text.split('\n'), 1):
         if '//' in line:
-            m = TAG.search(line)
-            if m:
-                tags[i] = (int(m.group(1)), m.group(2))
+            found = nametag.parse(line)[1]
+            if found:
+                tags[i] = found
     out = []
     i, n = 0, len(text)
     at_line_start = True
@@ -255,11 +264,12 @@ def func_info(toks):
 
 
 class Decl:
-    __slots__ = ('kind', 'name', 'line', 'cls', 'score', 'path', 'tagged')
+    __slots__ = ('kind', 'name', 'line', 'cls', 'score', 'path', 'tagged', 'func')
 
     def __init__(self, kind, name, line, cls, path):
         self.kind, self.name, self.line, self.cls, self.path = kind, name, line, cls, path
         self.score, self.tagged = None, False
+        self.func = None      # a parameter's function
 
 
 class Census:
@@ -466,7 +476,7 @@ class Census:
         d = self.add('function', nm, qual if qual else None)
         d.cls = qual if qual else self.cls()
         for p in params_of(group):
-            self.add('param', p, None)
+            self.add('param', p, None).func = d
 
     def variables(self, toks, kind):
         words = [t[0] for t in toks]
@@ -600,28 +610,53 @@ class Census:
 def score_all(censuses):
     """Fill in Decl.score / tagged for every declaration, across files."""
     table = {}      # (class, name) -> score
+    ptable = {}     # (class, function, parameter) -> score
     glob = {}
+
+    def give(d, score):
+        d.score, d.tagged = score, True
+        if d.kind == 'param' and d.func is not None:
+            ptable[(d.func.cls, d.func.name, d.name)] = score
+        elif d.kind != 'local':
+            table[(d.cls, d.name)] = score
+            glob.setdefault(d.name, score)
+
     # pass 1: a tag on a declaration (the tag's line is inside the statement that declares it)
     for c in censuses:
         by_line = {}
         for d in c.decls:
             by_line.setdefault(d.line, []).append(d)
-        for ln, (score, subject) in c.tags.items():
-            cands = by_line.get(ln, [])
-            if subject:
-                cands = [d for d in cands if d.name == subject.split('::')[-1]]
-            if not cands:
-                # the tag may sit on the line after the declaration's name (multi-line header) or before
-                for off in (-1, 1, -2, 2):
-                    cands = [d for d in by_line.get(ln + off, []) if d.kind != 'param' and d.kind != 'local']
+
+        def named(ln, name, back=8):
+            """Declarations called `name` on the tag's line, else the nearest above it (a multi-line header)."""
+            name = name.split('::')[-1]
+            for off in [0] + [-k for k in range(1, back + 1)] + [1, 2]:
+                hit = [d for d in by_line.get(ln + off, []) if d.name == name and not d.tagged]
+                if hit:
+                    return hit
+            return []
+
+        for ln, found in c.tags.items():
+            for t in found:
+                for subject in t.subjects:                  # the tag's subjects in place of the declaration
+                    for d in named(ln, subject, back=2):
+                        give(d, t.score)
+                if not t.subjects:
+                    cands = by_line.get(ln, [])
+                    if not cands:
+                        # the tag may sit on the line after the declaration's name (multi-line header) or before
+                        for off in (-1, 1, -2, 2):
+                            cands = [d for d in by_line.get(ln + off, []) if d.kind != 'param' and d.kind != 'local']
+                            if cands:
+                                break
                     if cands:
-                        break
-            if not cands:
-                continue
-            d = next((x for x in cands if x.kind not in ('param', 'local')), cands[0])
-            d.score, d.tagged = score, True
-            table[(d.cls, d.name)] = score
-            glob.setdefault(d.name, score)
+                        d = next((x for x in cands if x.kind not in ('param', 'local')), cands[0])
+                        if d.kind == 'param' and d.func is not None and not t.old:
+                            d = d.func      # a multi-line header is tagged on its closing line: the function's tag
+                        give(d, t.score)
+                for name, score, _, _ in t.extra:           # names scored on their own: parameters
+                    for d in named(ln, name)[:1]:
+                        give(d, score)
     # pass 2
     for c in censuses:
         for d in c.decls:
@@ -631,6 +666,11 @@ def score_all(censuses):
             if sc is not None and d.kind in ('function', 'member', 'global', 'type'):
                 d.score, d.tagged = sc, True
                 continue
+            if d.kind == 'param' and d.func is not None:
+                sc = ptable.get((d.func.cls, d.func.name, d.name))
+                if sc is not None:
+                    d.score, d.tagged = sc, True
+                    continue
             if UNKNOWN.search(d.name):
                 d.score = 1
             else:
@@ -670,6 +710,27 @@ def summarize(read, ref=None):
             'files': len(eb_paths), 'ea_files': len(ea_paths)}
 
 
+def changed_lines(rev):
+    """{app/ source path: set of line numbers added or changed since rev, or None for a new file}."""
+    def git(*args):
+        return subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = {}
+    path = None
+    for line in git('diff', '-U0', '--no-color', rev, '--', *EB_DIRS).splitlines():
+        if line.startswith('+++ '):
+            path = line[6:] if line.startswith('+++ b/') else None
+            if path and not path.lower().endswith(EXTS):
+                path = None
+        elif line.startswith('@@') and path:
+            m = re.match(r'@@ -\S+ \+(\d+)(?:,(\d+))?', line)
+            start, n = int(m.group(1)), int(m.group(2) or 1)
+            out.setdefault(path, set()).update(range(start, start + n))
+    for path in git('ls-files', '-o', '--exclude-standard', '--', *EB_DIRS).splitlines():
+        if path.lower().endswith(EXTS):
+            out[path] = None
+    return out
+
+
 def read_worktree(path):
     try:
         with open(os.path.join(ROOT, path), 'rb') as f:
@@ -681,7 +742,32 @@ def read_worktree(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--file', help='print one file\'s declarations')
+    ap.add_argument('--changed', metavar='REV', help='list untagged declarations on app/ lines changed since REV')
+    ap.add_argument('--untagged', nargs='+', metavar='PATH', help='list these files\' declarations without a tag')
     a = ap.parse_args()
+    if a.changed:
+        lines = {p: ls for p, ls in changed_lines(a.changed).items() if os.path.exists(os.path.join(ROOT, p))}
+        # every app/ file is read, so a definition can take its header's tag
+        cs = score_all(census_files(read_worktree, file_list(EB_DIRS) + [p for p, ls in lines.items() if ls is None]))
+        n = 0
+        for c in cs:
+            if c.path not in lines:
+                continue
+            for d in c.decls:
+                if not d.tagged and (lines[c.path] is None or d.line in lines[c.path]):
+                    n += 1
+                    print('%s:%d %-8s %s%s' % (c.path, d.line, d.kind, (d.cls + '::') if d.cls else '', d.name))
+        print('%d untagged declarations on changed lines of %d files (since %s)' % (n, len(lines), a.changed))
+        return 1 if n else 0
+    if a.untagged:
+        n = 0
+        for c in score_all([Census(p, open(p, encoding='utf-8', errors='replace').read()) for p in a.untagged]):
+            for d in c.decls:
+                if not d.tagged:
+                    n += 1
+                    print('%s:%d %-8s %s%s' % (c.path, d.line, d.kind, (d.cls + '::') if d.cls else '', d.name))
+        print('%d untagged declarations in %d files' % (n, len(a.untagged)))
+        return 1 if n else 0
     if a.file:
         c = score_all([Census(a.file, open(a.file, encoding='utf-8', errors='replace').read())])[0]
         for d in c.decls:
@@ -692,7 +778,7 @@ def main():
     print('E&B code: %d files, %d declarations' % (s['files'], tot))
     for k in (5, 4, 3, 2, 1, 0):
         print('  score %d: %6d  %5.1f%%%s' % (k, s['eb'][k], 100.0 * s['eb'][k] / tot if tot else 0,
-                                            '  (untagged)' if k == 0 else ''))
+                                            '  (untagged: 1 on the scale)' if k == 0 else ''))
     print('  by kind:', ', '.join('%s %d' % kv for kv in sorted(s['kinds'].items())))
     print('EA source (%d files): %d declarations' % (s['ea_files'], s['ea']))
 

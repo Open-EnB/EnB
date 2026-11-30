@@ -77,7 +77,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40123A	0x7E0960	?Slot4@Sub14CImplClass@@UAEHPBDH0@Z		8027	off		
 0x40123F	0x5F00C0	?Unknown_5F00C0@RegistrationCallbackClass@@UAEXXZ		7531	off		
 0x401244	0x4A4E50	??_GDeltaClass@@UAEPAXI@Z		5737	off		
-0x401249	0x89F190	?Print@Packet_006CClass@@UAEHPADH@Z		6694	off		
+0x401249	0x89F190	?Print@NotePacketClass@@UAEHPADH@Z	?Print@Packet_006CClass@@UAEHPADH@Z	2245	off	prop	
 0x401253	0x709650	??_G?$KVAccessorClass@UInvSlotStruct@@@@UAEPAXI@Z		98	on		confirmed
 0x401258	0x898790	?Add_Facility@LoungeNPCPacketClass@@QAEXABULoungeNPCFacilityStruct@@@Z		9152	off		
 0x40125D	0x876AE0	??_ECreateAttachmentPacketClass@@UAEPAXI@Z		101	on		confirmed
@@ -226,7 +226,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401604	0x4A88E0	??_G?$KVPairTemplateClass@I@@UAEPAXI@Z		5563	off		
 0x401609	0x7BDFC0	??0RadarSystemDataCacheClass@@QAE@PAVClientObjectClass@@M@Z		8915	off		
 0x40160E	0x89A820	??_ELoginPacketClass@@UAEPAXI@Z		252	on		confirmed
-0x401613	0x861960	??1Packet_7532Class@@UAE@XZ		4896	off		
+0x401613	0x861960	??1GameEditorPositionalUpdatePacketClass@@UAE@XZ	??1Packet_7532Class@@UAE@XZ	252	on	t2-class Packet_7532Class->GameEditorPositionalUpdatePacketClass chance 1.4e-11 t1d_own	confirmed
 0x401618	0x6C8A80	?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontEffectStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontEffectStruct@@@2@@std@@QAEXXZ		7199	off		
 0x401622	0x8AA7E0	??0RequestSectorListPacket@@QAE@XZ	??0Packet_1393Class@@QAE@XZ	255	on	t1c-suffix ours ??0Packet_1393Class@@QAE@XZ	confirmed
 0x401627	0x8A4CF0	??0SkillAbilityPacketClass@@QAE@PAVPacketClass@@@Z	??0SkillPacket_88Class@@QAE@PAVRawPacketClass@@@Z	256	on	prop; prop	confirmed
@@ -585,7 +585,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401FB4	0x4C57D0	??0ExprLexerMatchName@@QAE@H@Z	??0ExprLexerNameMatchClass@@QAE@H@Z	7674	off	prop	
 0x401FB9	0x67CEF0	?pop_front@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ		631	on		confirmed
 0x401FBE	0x4F34C0	?Unknown_4F34C0@OrbitalManager@@QAEXAAVINIClass@@@Z		9821	off		
-0x401FC8	0x889820	?Get_Data_Size@Packet_00ADClass@@UAEHXZ		9905	off		
+0x401FC8	0x889820	?Get_Data_Size@GroupServerLoginPacketClass@@UAEHXZ	?Get_Data_Size@Packet_00ADClass@@UAEHXZ	636	on	t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x401FCD	0x85FEA0	??1GameEditorCreateCancelPacketClass@@UAE@XZ	??1Packet_753FClass@@UAE@XZ	636	on	t2-class Packet_753FClass->GameEditorCreateCancelPacketClass chance 3.8e-15 S08	confirmed
 0x401FD2	0x7B5AD0	?Get_Render_Obj@GutterDataClass@@UAE?AV?$RefCountPtr@VRenderObjClass@@@@XZ		3947	off		
 0x401FD7	0x715310	??_GUnknown715270Class@@UAEPAXI@Z		324	off		
@@ -658,7 +658,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40218F	0x595410	??1Action2PacketClass@@UAE@XZ		13265	off		
 0x402194	0x7B0490	?_Ufill@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@IABV3@@Z		10757	off		
 0x402199	0x759580	??1?$DeltaTemplateAccessorClass@USkillLevelAvailabilityStruct@@@@UAE@XZ		633	off		
-0x40219E	0x458FA0	?Unknown_04@Unknown458C10Class@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z		8061	off		
+0x40219E	0x458FA0	?Unknown_04@RenderStateEffectPassClass@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z	?Unknown_04@Unknown458C10Class@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z	7150	off	prop	
 0x4021A3	0x84EDB0	?_Ufill@?$vector@VCordMessage@@V?$allocator@VCordMessage@@@std@@@std@@IAEXPAVCordMessage@@IABV3@@Z	?_Ufill@?$vector@VCordMessageClass@@V?$allocator@VCordMessageClass@@@std@@@std@@IAEXPAVCordMessageClass@@IABV3@@Z	723	on	prop	confirmed
 0x4021A8	0x7B0590	?_Ucopy@?$vector@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@std@@IAEPAV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@PBV3@0PAV3@@Z		8158	off		
 0x4021AD	0x7250F0	??1UnknownB02C90Class@@UAE@XZ		12658	off		
@@ -891,7 +891,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40279D	0x678820	??_ECharacterViewClass@@UAEPAXI@Z		982	on		confirmed
 0x4027A2	0x4CF7F0	?Visit_Unary@?$ExprMathBuildVisitorClass@H@@UAEXPAVExprMathTreeUnary@@@Z	?Visit_Unary@?$ExprMathBuildVisitorClass@H@@UAEXPAVExprMathUnaryClass@@@Z	3697	off	prop	
 0x4027AC	0x554B20	??_EAvatarCreationInterface@@UAEPAXI@Z		984	on		confirmed
-0x4027B6	0x458DA0	??_GUnknown458C10Class@@UAEPAXI@Z		4767	off		
+0x4027B6	0x458DA0	??_GRenderStateEffectPassClass@@UAEPAXI@Z	??_GUnknown458C10Class@@UAEPAXI@Z	984	on	t2-class Unknown458C10Class->RenderStateEffectPassClass chance 3.7e-06 t1d_callee	probable: weak class rename (rescore)
 0x4027C0	0x5023D0	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		10249	off		
 0x4027C5	0x6778A0	??0?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBuffInfoClass@@@2@@std@@QAE@IABU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@ABU?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z	??0?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBuffDefStruct@@@2@@std@@QAE@IABU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@ABU?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z	6200	off	prop	
 0x4027CA	0x6BCF40	?Create_NEW@@YA?AV?$RefCountPtr@VSurfaceClass@@@@PAVSurfaceClass@@@Z		987	on		confirmed
@@ -929,7 +929,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4028B0	0x4F12D0	??0?$ctype@D@std@@QAE@PBF_NI@Z		1018	on		confirmed
 0x4028B5	0x8C1260	?Set@?$KVPointerAccessorClass@J@@UAEXABJ@Z		13037	off		
 0x4028BA	0x55FDC0	?Unknown_55FDC0@AvatarSelectionInterface@@QAEX_N@Z		4521	off		
-0x4028BF	0x8894F0	??_GPacket_00ADClass@@UAEPAXI@Z		457	off		
+0x4028BF	0x8894F0	??_EGroupServerLoginPacketClass@@UAEPAXI@Z	??_GPacket_00ADClass@@UAEPAXI@Z	1020	on	t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x4028C4	0x6474C0	?Unknown_6474C0@StarbaseLightInterface@@QAEXH@Z	?Unknown_6474C0@UIStarbaseLightsClass@@QAEXH@Z	6912	off	prop	
 0x4028C9	0x5BBB00	?Unknown_Watch_0C@MFDInterface@@UAEXXZ	?Unknown_Watch_0C@UIMFDClass@@UAEXXZ	4664	off	prop	
 0x4028CE	0x4DB010	?Remove@AttribMinFunctionClass@@UAEXM@Z		7212	off		
@@ -986,7 +986,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x402A22	0x5B2990	?Unknown_5B2990@UIManuClass@@QAEXXZ		10262	off		
 0x402A27	0x4D10A0	?Parse@ExprMathParserImplClass@@UAEPAVExprMathTreeNode@@PAVExprLexer@@@Z	?Parse@ExprMathParserImplClass@@UAEPAVExprMathTreeClass@@PAVExprMathLexerClass@@@Z	12606	off	prop; prop	
 0x402A2C	0x480840	?Get_Num_Sub_Objects@ProxyRenderObjClass@@UBEHXZ	?Get_Num_Sub_Objects@ProxyRObj@@UBEHXZ	1077	on	t2-class ProxyRObj->ProxyRenderObjClass chance 6.2e-109 C	confirmed
-0x402A31	0x705AA0	??_G?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAEPAXI@Z		1773	off		
+0x402A31	0x705AA0	??_G?$DeltaItemArrayClass@VKnownFormulaData@@@@UAEPAXI@Z	??_G?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAEPAXI@Z	8026	off	prop	
 0x402A36	0x44B6C0	?Unknown_Dyn94@DynamicObjectClass@@UAEMXZ	?Unknown_Dyn94@DynObj@@UAEMXZ	2905	off	prop	
 0x402A3B	0x8169D0	?swap@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@@std@@@2@@std@@QAEXAAV12@@Z		661	off		
 0x402A45	0x5C2E60	?Unknown_04@Unknown5C2CD0Class@@UAEXPAVClientObjectClass@@@Z		7043	off		
@@ -1294,7 +1294,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x403305	0x8928E0	?Encode@GuildRankNamesGuildPacket@@UAEPAVPacketClass@@XZ	?Build@GuildRankNamesGuildPacketClass@@UAEPAVRawPacketClass@@XZ	1472	on	prop; prop; sigaudit Build -> Encode	confirmed
 0x40330F	0x659AC0	?Set_Verb@UIVerbButtonClass@@QAEXW4VerbEnum@@@Z		9481	off		
 0x403314	0x828800	?_Min@?$_Tree@GU?$pair@$$CBGPAVMemoryServerClass@@@std@@U_Kfn@?$map@GPAVMemoryServerClass@@U?$less@G@std@@V?$allocator@PAVMemoryServerClass@@@3@@2@U?$less@G@2@V?$allocator@PAVMemoryServerClass@@@2@@std@@KAPAU_Node@12@PAU312@@Z		7595	off		
-0x403319	0x7BD980	?Unknown_7BD980@RadarSystemClass@@QAE_NXZ		7656	off		
+0x403319	0x7BD980	?Unknown_7BD980@RadarSystem@@QAE_NXZ	?Unknown_7BD980@RadarSystemClass@@QAE_NXZ	13976	off	prop	
 0x40331E	0x67A370	?Unknown_67A370@CharacterViewClass@@QAEXH@Z		4016	off		
 0x403323	0x5AA490	?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayStringStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayStringStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAULineDisplayStringStruct@@@2@@std@@QAEXXZ		1497	off		
 0x403328	0x705D50	?Set@?$DeltaTemplateAccessorClass@W4GameActionValidityBitFlag@@@@UAEXABW4GameActionValidityBitFlag@@@Z		1248	off		
@@ -1772,7 +1772,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x403FD5	0x72E960	??1?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@QAE@XZ		7330	off		
 0x403FE4	0x85F350	??1GameEditorLoginPacketClass@@UAE@XZ	??1Packet_7530Class@@UAE@XZ	2052	on	t2-class Packet_7530Class->GameEditorLoginPacketClass chance 4.5e-15 S02	confirmed
 0x403FE9	0x703020	?Write@?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@UAE_NAAVLinearBuffer@@@Z	?Write@?$DeltaTemplateClass@W4GameActionValidityBitFlag@@@@UAE_NAAVLinearBufferClass@@@Z	11141	off	prop	
-0x403FF3	0x89EF20	??0Packet_006CClass@@QAE@_J0@Z		7058	off		
+0x403FF3	0x89EF20	??0NotePacketClass@@QAE@_J0@Z	??0Packet_006CClass@@QAE@_J0@Z	2056	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x403FF8	0x7E5F90	?Unknown_Log@@YAHPBD0ZZ		1082	off		
 0x403FFD	0x629FA0	?_Lrotate@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@IAEXPAU_Node@12@@Z		4439	off		
 0x404002	0x85F7F0	?Print@GameEditorProtocolVersionPacketClass@@UAEHPADH@Z	?Print@Packet_7543Class@@UAEHPADH@Z	13511	off	prop	
@@ -2466,7 +2466,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40535D	0x56DF50	?Type@?$MemberCallback@VGadgetClass@@VChatPanelUIBase@@P82@AEXPAVDestroyGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UBEABVtype_info@@XZ		14820	off		
 0x405362	0x6C7CE0	?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@std@@@2@@std@@QBEIXZ	?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@std@@@2@@std@@QBEIXZ	3676	off	prop	
 0x405367	0x668BE0	?Set_Dynamic_Object@DynamicWindowGadgetClass@@QAEXABV?$RefCountPtr@VDynamicWindowRenderObjectClass@@@@@Z		7750	off		
-0x40536C	0x705AA0	??_G?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAEPAXI@Z		1773	off		
+0x40536C	0x705AA0	??_G?$DeltaItemArrayClass@VKnownFormulaData@@@@UAEPAXI@Z	??_G?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAEPAXI@Z	8026	off	prop	
 0x405371	0x6FBE70	??1DeltaComponentClass@@UAE@XZ		13553	off		
 0x40537B	0x87D9F0	?Get_Data_Size@ChatProxyEventPacketClass@@UAEHXZ	?Get_Data_Size@Packet_00ACClass@@UAEHXZ	2921	on	r1 class Packet_00ACClass->ChatProxyEventPacketClass	confirmed
 0x405380	0x44B530	?Unknown_Dyn5C@DynamicObjectClass@@UAEMXZ	?Unknown_Dyn5C@DynObj@@UAEMXZ	7202	off	prop	
@@ -2586,7 +2586,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40566E	0x4414F0	?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefinition@@@2@@std@@QAEXI@Z	?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefClass@@@2@@std@@QAEXI@Z	6872	off	prop	
 0x405673	0x89A940	??1LoginPacketClass@@UAE@XZ		3042	on		confirmed
 0x405678	0x6C7D10	?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@2@0@Z	?_Destroy@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@2@0@Z	12159	off	prop	
-0x40567D	0x868640	?Process_Packet@Packet_0068Class@@UAE_NPAX@Z		3657	off		
+0x40567D	0x868640	?Process_Packet@RequestGadgetPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_0068Class@@UAE_NPAX@Z	3044	on	t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x405687	0x868D00	?Process_Packet@ChatProxyRequestPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_00A9Class@@UAE_NPAX@Z	3046	on	r1 class Packet_00A9Class->ChatProxyRequestPacketClass	confirmed
 0x40568C	0x801D70	?Unknown_801D70@ScriptedMovieViewClass@@QAEXPAM0@Z		4805	off		
 0x405691	0x731EA0	?_Construct@std@@YAXPAU?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@1@ABU21@@Z		6995	off		
@@ -2724,7 +2724,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405A47	0x7B1600	?fill@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@0ABV2@@Z		4005	off		
 0x405A4C	0x4B7F20	??_EKVPairClass@@UAEPAXI@Z		3196	on		confirmed
 0x405A51	0x4A6FB0	??1?$DeltaTemplateAccessorClass@M@@UAE@XZ		1919	off		
-0x405A56	0x7BD5D0	?Unknown_7BD5D0@RadarSystemClass@@QAEPAVClientObjectClass@@XZ		11372	off		
+0x405A56	0x7BD5D0	?Unknown_7BD5D0@RadarSystem@@QAEPAVClientObjectClass@@XZ	?Unknown_7BD5D0@RadarSystemClass@@QAEPAVClientObjectClass@@XZ	14169	off	prop	
 0x405A5B	0x7B1D80	??1?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@std@@QAE@XZ		10200	off		
 0x405A60	0x8BADC0	?getMDay@Xtime@@QBEHXZ		3199	on		confirmed
 0x405A6A	0x7860C0	?Unknown_7860C0@AvatarClass@@QAE_NXZ	?Unknown_7860C0@CharacterViewAvatarClass@@QAE_NXZ	10968	off	prop	
@@ -2865,7 +2865,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405DFD	0x887410	?Encode@FirePacketClass@@UAEPAVPacketClass@@XZ	?Build@FirePacketClass@@UAEPAVRawPacketClass@@XZ	3336	on	prop; sigaudit Build -> Encode	confirmed
 0x405E02	0x7B17E0	?_Construct@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@ABV2@@Z		10835	off		
 0x405E07	0x6806C0	?Unknown_6806C0@ChatWindowClass@@QAEXXZ		3487	off		
-0x405E0C	0x89EF90	??_GPacket_006CClass@@UAEPAXI@Z		5287	off		
+0x405E0C	0x89EF90	??_ENotePacketClass@@UAEPAXI@Z	??_GPacket_006CClass@@UAEPAXI@Z	3338	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x405E11	0x707BC0	?Get_Value_String@?$KVPairTemplateClass@W4EffectGeneratorUsageBF@@@@UBEPADPADH@Z		10559	off		
 0x405E34	0x793C40	?Stop@LandCameraControllerClass@@UAEXXZ	?Unknown_0C@CameraController05Class@@UAEXXZ	3344	on	prop; t2-lvmethod override group 618:3:UAEXXZ -> Stop; chance 2.2e-17 n2m1	confirmed
 0x405E39	0x4C5BD0	??1ExprLexerMatch@@UAE@XZ	??1ExprLexerMatchClass@@UAE@XZ	3345	on	t1c-suffix ours ??1ExprLexerMatchClass@@UAE@XZ	confirmed
@@ -2985,7 +2985,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x406177	0x4C3E40	?Clone@?$KVPairTemplateClass@D@@UBEPAVKVPairClass@@XZ		7831	off		
 0x40618B	0x6F2050	??8?$VectorClass@VTangentsClass@HermiteSpline3DClass@@@@UBE_NABV0@@Z		3478	on		confirmed
 0x406190	0x4B5740	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z		3478	on		confirmed
-0x406195	0x7BD4C0	?Unknown_7BD4C0@RadarSystemClass@@QAEPAVClientObjectClass@@XZ		626	off		
+0x406195	0x7BD4C0	?Unknown_7BD4C0@RadarSystem@@QAEPAVClientObjectClass@@XZ	?Unknown_7BD4C0@RadarSystemClass@@QAEPAVClientObjectClass@@XZ	8363	off	prop	
 0x40619A	0x51A780	??_G?$ShareBufferClass@VVector2@@@@UAEPAXI@Z		3479	on		confirmed
 0x40619F	0x8685B0	?Process_Packet@RequestSectorListPacket@@UAE_NPAX@Z	?Process_Packet@Packet_1393Class@@UAE_NPAX@Z	3481	on	t2-class Packet_1393Class->RequestSectorListPacket chance 1.7e-06 S00	confirmed
 0x4061AE	0x823A10	?_Destroy@?$vector@UConnectionEntryClass@@V?$allocator@UConnectionEntryClass@@@std@@@std@@IAEXPAUConnectionEntryClass@@0@Z		10090	off		
@@ -3534,7 +3534,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4070E5	0x4D76F0	?Get_Type@AttribModValueClass@@UAEHXZ		8727	off		
 0x4070EA	0x46BBF0	?Set_Color@LandClass@@QAEXABVVector2@@ABVVector3@@@Z		12121	off		
 0x4070EF	0x86EDF0	?Get@PacketClass@@QAEXAAH@Z	?Get@RawPacketClass@@QAEXAAH@Z	7205	off	prop	
-0x4070F4	0x6FB8D0	??_GDeltaKnownFormulaClass@@UAEPAXI@Z		14019	off		
+0x4070F4	0x6FB8D0	??_EKnownFormulaData@@UAEPAXI@Z	??_GDeltaKnownFormulaClass@@UAEPAXI@Z	4129	on	t2-class DeltaKnownFormulaClass->KnownFormulaData chance 4.5e-09 t1d_callee	confirmed
 0x4070F9	0x706850	??_G?$DeltaTemplateAccessorClass@W4UnknownB0122CEnum@@@@UAEPAXI@Z		10208	off		
 0x4070FE	0x8C0EB0	?Clone@?$KVPairTemplateClass@_J@@UBEPAVKVPairClass@@XZ		1013	off		
 0x407103	0x86EE20	?Get@PacketClass@@QAEXAAF@Z	?Get@RawPacketClass@@QAEXAAF@Z	7679	off	prop	
@@ -3645,7 +3645,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4073EC	0x6650E0	??1?$RefCountPtr@VSkillDataClass@@@@QAE@XZ		4264	on		confirmed
 0x4073F6	0x4CE300	??_G?$ExprMathEvalAddClass@H@@UAEPAXI@Z		11345	off		
 0x4073FB	0x49B270	??_GBoolLogicNodeClass@@UAEPAXI@Z		10129	off		
-0x407400	0x458C10	??0Unknown458C10Class@@QAE@PAVRenderStateListClass@@HHI_N1PBD11VShaderClass@@@Z		9054	off		
+0x407400	0x458C10	??0RenderStateEffectPassClass@@QAE@PAVRenderStateListClass@@HHI_N1PBD11VShaderClass@@@Z	??0Unknown458C10Class@@QAE@PAVRenderStateListClass@@HHI_N1PBD11VShaderClass@@@Z	11209	off	prop	
 0x40740A	0x4B84C0	??0KVTripleClass@@QAE@PBD00@Z		4267	on		confirmed
 0x407414	0x868550	?Process_Packet@PlayerStatusPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_1391Class@@UAE_NPAX@Z	4269	on	t2-class Packet_1391Class->PlayerStatusPacketClass chance 1.5e-06 S00	confirmed
 0x407419	0x7363E0	?Process_Packet@SetTargetPacketClass@@UAE_NPAX@Z		4269	on		confirmed
@@ -3782,7 +3782,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407766	0x89DE20	?Get_Priority@SuperLinePacketClass@@UAEHXZ		4407	on		confirmed
 0x40776B	0x797B10	?Unknown_04@CameraController02Class@@UAEXXZ		6967	off		
 0x407770	0x8B0130	?Get_Data_Size@VerbUpdatePacketClass@@UAEHXZ		4409	on		confirmed
-0x407775	0x7BC930	??1RadarSystemClass@@QAE@XZ		11290	off		
+0x407775	0x7BC930	??1RadarSystem@@QAE@XZ	??1RadarSystemClass@@QAE@XZ	4413	on	t2-class RadarSystemClass->RadarSystem chance 4.4e-05 t1s_own	probable: weak class rename (rescore)
 0x40777A	0x495990	?Apply_Projectors@ProjectionSceneClass@@UAEXAAVCameraClass@@@Z	?Apply_Projectors@ProjSceneClass@@UAEXPAVCameraClass@@@Z	4413	on	t1c-suffix+ptrref ours ?Apply_Projectors@ProjSceneClass@@UAEXPAVCameraClass@@@Z	confirmed
 0x40777F	0x625760	?Unknown_625760@ShipCustomizeInterface@@QAEX_N@Z		4438	off		
 0x407793	0x4C9AF0	?Evaluate@?$ExprMathEvalLessEqualClass@M@@UAEMPAV?$ExprMathContextClass@M@@@Z		4606	off		
@@ -3958,7 +3958,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407C3E	0x89C100	?Print@ManufactureActionPacketClass@@UAEHPADH@Z		9510	off		
 0x407C43	0x72F000	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		7107	off		
 0x407C48	0x536A80	??4?$RefCountPtr@VClientItemPropertyOptionClass@@@@QAEABV0@ABV0@@Z		8634	off		
-0x407C4D	0x868970	?Process_Packet@Packet_006CClass@@UAE_NPAX@Z		8198	off		
+0x407C4D	0x868970	?Process_Packet@NotePacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_006CClass@@UAE_NPAX@Z	4588	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x407C61	0x518000	?Remove_All_Children@DynamicWindowClass@@UAEX_N@Z		4734	off		
 0x407C66	0x7A02D0	?Get@?$DataBinderClass@PAVClientObjectClass@@@@QBEABQAVNavigationDataClass@@ABQAVClientObjectClass@@ABU?$DataBinderType@VNavigationDataClass@@@@@Z		1364	off		
 0x407C6B	0x4CE630	??_E?$ExprMathEvalEqualClass@H@@UAEPAXI@Z		5132	off		
@@ -4232,7 +4232,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x408378	0x4A3380	?Value_To_String@@YAPADPADHE@Z		643	off		
 0x408382	0x4B3C00	??1KVEncoderDataClass@@QAE@XZ		8365	off		
 0x408387	0x745B90	?Unknown_745B90@SpaceClientClass@@QAEXM@Z	?Unknown_745B90@SClient@@QAEXM@Z	1882	off	prop	
-0x40838C	0x89F170	?Get_Data_Size@Packet_006CClass@@UAEHXZ		8718	off		
+0x40838C	0x89F170	?Get_Data_Size@NotePacketClass@@UAEHXZ	?Get_Data_Size@Packet_006CClass@@UAEHXZ	4864	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x408391	0x766BD0	?Sector@ClientTaskClass@@QAEXXZ		7864	off		
 0x408396	0x5D83D0	?Unknown_58@PingInterface@@UAEXXZ	?Unknown_58@UIPingClass@@UAEXXZ	7882	off	prop	
 0x40839B	0x584E50	??1?$DataNode@PAVUnknownAF0DD0Class@@@@UAE@XZ		8046	off		
@@ -4443,7 +4443,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40891D	0x4949D0	??0?$DynamicVectorClass@VShadowTexClass@StaticShadowTexMgrClass@@@@QAE@IPBVShadowTexClass@StaticShadowTexMgrClass@@@Z		5095	on		confirmed
 0x408927	0x8A52D0	??_GSoundCommandPacketClass@@UAEPAXI@Z		5099	on		confirmed
 0x40892C	0x480A10	?Remove_Sub_Objects_From_Bone@ProxyRenderObjClass@@UAEHPBD@Z	?Remove_Sub_Objects_From_Bone@ProxyRObj@@UAEHPBD@Z	5100	on	t2-class ProxyRObj->ProxyRenderObjClass chance 6.2e-109 C	confirmed
-0x408931	0x861A90	?Get_Data_Size@Packet_7532Class@@UAEHXZ		12814	off		
+0x408931	0x861A90	?Get_Data_Size@GameEditorPositionalUpdatePacketClass@@UAEHXZ	?Get_Data_Size@Packet_7532Class@@UAEHXZ	5101	on	t2-class Packet_7532Class->GameEditorPositionalUpdatePacketClass chance 1.4e-11 t1d_own	confirmed
 0x408936	0x6DBF40	?Remove_Render_Object@InterfaceStaticSortListClass@@QAEXPAVRenderObjClass@@@Z		11640	off		
 0x408940	0x72F0D0	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QBE?AU?$_Hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		12401	off		
 0x40894A	0x68B490	?Unknown_38@SlotDataRenderClass@@UAE_NAAVVector3@@@Z		6209	off		
@@ -4933,7 +4933,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x409665	0x729220	?Clear_In_List@?$HashNodeFriendClass@PAVClientObjectClass@@VHashDefaultUserClass@@@@IAEXPAV?$HashNodeClass@PAVClientObjectClass@@VHashDefaultUserClass@@@@@Z		5717	on		confirmed
 0x40966A	0x4DB3B0	??0AttribMaxFunctionClass@@QAE@XZ		3963	off		
 0x40966F	0x4A1EC0	?Unknown_40@GClass@@UAEXXZ		5611	off		
-0x409679	0x7BC770	??0RadarSystemClass@@QAE@PAVSpaceClientClass@@@Z	??0RadarSystemClass@@QAE@PAVSClient@@@Z	10810	off	prop	
+0x409679	0x7BC770	??0RadarSystem@@QAE@PAVSpaceClientClass@@@Z	??0RadarSystemClass@@QAE@PAVSClient@@@Z	5720	on	prop; t2-class RadarSystemClass->RadarSystem chance 4.4e-05 t1s_own	probable: weak class rename (rescore)
 0x40967E	0x443640	?Get_Task@KernelClass@@QAEPAVKernelTaskClass@@H@Z	?Get_Task@KernelClass@@QAEPAVTaskClass@@H@Z	5721	on	prop	confirmed
 0x409688	0x613670	??_EShortcutInterface@@WDI@AEPAXI@Z	??_EUIScutClass@@WDI@AEPAXI@Z	5723	on	t2-class UIScutClass->ShortcutInterface chance 1.5e-10 S00	confirmed
 0x40968D	0x839DC0	??1?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSystemClass@@@@@std@@QAE@XZ		11703	off		
@@ -5004,7 +5004,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40984A	0x825A00	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		2977	off		
 0x409854	0x8B3B50	?remove@?$Dictionary@VWstring@@V1@@@QAEDABVWstring@@AAV2@@Z		5798	on		confirmed
 0x40985E	0x6879C0	?Remove_Tail@?$SList@UInterfaceUnknown58EntryStruct@@@@UAEPAUInterfaceUnknown58EntryStruct@@XZ		5009	off		
-0x409863	0x887DB0	??0Packet_0068Class@@QAE@PAVPacketClass@@@Z	??0Packet_0068Class@@QAE@PAVRawPacketClass@@@Z	1721	off	prop	
+0x409863	0x887DB0	??0RequestGadgetPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_0068Class@@QAE@PAVRawPacketClass@@@Z	5799	on	prop; t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x409868	0x89E9A0	??_GNavigationPacketClass@@UAEPAXI@Z		5800	on		confirmed
 0x409872	0x496730	?Unknown_496730@@YAXPAVRenderObjClass@@H_N@Z		8237	off		
 0x40987C	0x74D8B0	?Unknown_74D8B0@SpaceClientClass@@QAE_NPAVClientObjectClass@@@Z	?Unknown_74D8B0@SClient@@QAE_NPAVClientObjectClass@@@Z	6862	off	prop	
@@ -5074,11 +5074,11 @@ slot	target	name	original	bucket	on_order	how	grade
 0x409A25	0x618CA0	?Unknown_54@StarbaseShipCustomizeInterface@@UAEXXZ		14991	off		
 0x409A2A	0x4631F0	?Set_Translucent@RenderObjClass@@UAEXH@Z		5877	on		confirmed
 0x409A2F	0x861980	?Build@Packet_7532Class@@UAEPAVPacketClass@@XZ	?Build@Packet_7532Class@@UAEPAVRawPacketClass@@XZ	6514	off	prop	
-0x409A34	0x887D60	?Get_Name@Packet_0068Class@@UAEPBDXZ		5954	off		
+0x409A34	0x887D60	?Get_Name@RequestGadgetPacketClass@@MAEPBDXZ	?Get_Name@Packet_0068Class@@UAEPBDXZ	5881	on	t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x409A39	0x84FDE0	?getStats@CordCon@@QAEXPAH00000PAI1110@Z		7739	off		
 0x409A43	0x4D6F70	?Get_Base@AttributeInfo@@QAEMXZ		5881	on		confirmed
 0x409A48	0x4740E0	?insert@?$vector@V?$RefCountPtr@VRenderObjClass@@@@V?$allocator@V?$RefCountPtr@VRenderObjClass@@@@@std@@@std@@QAEXPAV?$RefCountPtr@VRenderObjClass@@@@IABV3@@Z		5884	on		confirmed
-0x409A4D	0x887D80	??_EPacket_0068Class@@UAEPAXI@Z		13249	off		
+0x409A4D	0x887D80	??_GRequestGadgetPacketClass@@UAEPAXI@Z	??_EPacket_0068Class@@UAEPAXI@Z	5885	on	t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x409A57	0x700CB0	??_G?$DeltaTemplateClass@VVector3@@@@UAEPAXI@Z		8542	off		
 0x409A5C	0x501600	??1?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ		5886	on		confirmed
 0x409A61	0x4CA010	??_G?$ExprMathEvalFunction2Class@M@@UAEPAXI@Z		6681	off		
@@ -5511,7 +5511,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A64B	0x706880	??_G?$DeltaTemplateAccessorClass@W4UnknownB013ECEnum@@@@UAEPAXI@Z		9029	off		
 0x40A655	0x83C470	?resize@?$hashtable@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapStarbaseClass@@@@@2@@std@@QAEXI@Z		8204	off		
 0x40A65A	0x482FF0	??1?$RefCountPtr@V?$ShareBufferClass@E@@@@QAE@XZ		6403	on		confirmed
-0x40A65F	0x889280	??0Packet_00ADClass@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J1@Z		3106	off		
+0x40A65F	0x889280	??0GroupServerLoginPacketClass@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J1@Z	??0Packet_00ADClass@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J1@Z	6405	on	t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x40A664	0x8607E0	??0GameEditorRequestTemplateListPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_753CClass@@QAE@PAVRawPacketClass@@@Z	6405	on	prop; prop	confirmed
 0x40A66E	0x4F18B0	?_Tidy@?$_Tidyfac@V?$ctype@D@std@@@std@@SAXXZ		6406	on		confirmed
 0x40A67D	0x867BF0	?Process_Packet@TiltPacketClass@@UAE_NPAX@Z		6409	on		confirmed
@@ -5566,7 +5566,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A7E0	0x86ED80	?Get@PacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z	?Get@RawPacketClass@@QAEXAAVUnknown_PacketDataClass@@@Z	10343	off	prop	
 0x40A7F9	0x572EE0	?Unknown_68@ChatWindowSplitInterface@@UAE_NH@Z	?Unknown_68@UIChatWindowSplitClass@@UAE_NH@Z	7569	off	prop	
 0x40A7FE	0x494150	??_GShadowTexProjectClass@@UAEPAXI@Z	??_GCasterTexProjectClass@@UAEPAXI@Z	6474	on	t2-class CasterTexProjectClass->ShadowTexProjectClass chance 1.4e-22 S14	confirmed
-0x40A803	0x459170	?Unknown_459170@Unknown458C10Class@@QAEPAVTextureMapperClass@@XZ		11119	off		
+0x40A803	0x459170	?Unknown_459170@RenderStateEffectPassClass@@QAEPAVTextureMapperClass@@XZ	?Unknown_459170@Unknown458C10Class@@QAEPAVTextureMapperClass@@XZ	1914	off	prop	
 0x40A808	0x881880	??1DirLockPacketClass@@UAE@XZ		6910	off		
 0x40A80D	0x8A74C0	??1TalkTreeActionPacketClass@@UAE@XZ		6476	on		confirmed
 0x40A812	0x6C6490	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringFileStruct@@@std@@QAE@XZ		10681	off		
@@ -5593,7 +5593,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A8A3	0x4B5F00	?Add_Nothing@@YAXPAVKVEncoderBaseClass@@HPBD@Z		4276	off		
 0x40A8A8	0x79C920	??_GCameraModule79C8E0Class@@UAEPAXI@Z		7215	off		
 0x40A8AD	0x487E70	?Save_Header@SplineDatabaseClass@@IAE_NAAVChunkSaveClass@@@Z		1652	off		
-0x40A8B2	0x459060	?Unknown_18@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z		6532	off		
+0x40A8B2	0x459060	?Unknown_18@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@@Z	?Unknown_18@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z	7914	off	prop	
 0x40A8BC	0x45D890	??_GUnknown45D840Class@@UAEPAXI@Z		184	off		
 0x40A8C6	0x4BF260	?Write@AvatarDescriptionClass@@UAE_NPAVLinearBuffer@@@Z	?Write@AvatarDescClass@@UAE_NPAVLinearBufferClass@@@Z	8983	off	prop; prop	
 0x40A8D5	0x6A0E50	?Unknown_6A0E50@StarbaseViewClass@@QAEXXZ	?Unknown_6A0E50@SBaseViewClass@@QAEXXZ	7060	off	prop	
@@ -6016,7 +6016,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40B497	0x432B80	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ		6932	on		confirmed
 0x40B4A6	0x49EC90	?Clear@?$VectorClass@PAVObserverClass@@@@UAEXXZ		6933	on		confirmed
 0x40B4AB	0x495660	??1?$TypedAABTreeCullSystemClass@VProjectorReceiverCullClass@@@@UAE@XZ		13622	off		
-0x40B4BA	0x8895E0	??0Packet_00ADClass@@QAE@PAVPacketClass@@@Z	??0Packet_00ADClass@@QAE@PAVRawPacketClass@@@Z	10482	off	prop	
+0x40B4BA	0x8895E0	??0GroupServerLoginPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_00ADClass@@QAE@PAVRawPacketClass@@@Z	6934	on	prop; t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x40B4BF	0x757D50	?Read@?$DeltaTemplateClass@W4RaceType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z	?Read@?$DeltaTemplateClass@W4RaceType@@@@UAE_NAAVLinearBufferClass@@ABVDurationClass@@@Z	11441	off	prop	
 0x40B4C4	0x54A860	?Unknown_54A860@AttributeSkillsInterface@@QAEXH@Z	?Unknown_54A860@UIAttrbSkillsClass@@QAEXH@Z	14883	off	prop	
 0x40B4C9	0x89F400	?Get_Data_Size@OpenInterfacePacketClass@@UAEHXZ		6936	on		confirmed
@@ -6127,7 +6127,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40B7A3	0x66C360	?Unknown_66C360@RenderObjGadgetClass@@QAEXXZ	?Unknown_66C360@RObjGadgetClass@@QAEXXZ	4655	off	prop	
 0x40B7AD	0x4691A0	??_GLandClass@@UAEPAXI@Z		6999	on		confirmed
 0x40B7B7	0x78F770	?Get_Label@PersonalityClass@@UBEPBDXZ	?Get_Label@Unknown_78F700Class@@UAEPBDXZ	7000	on	t2-class Unknown_78F700Class->PersonalityClass chance 2.5e-09 S11	confirmed
-0x40B7BC	0x705190	??1?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAE@XZ		12507	off		
+0x40B7BC	0x705190	??1?$DeltaItemArrayClass@VKnownFormulaData@@@@UAE@XZ	??1?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@UAE@XZ	2987	off	prop	
 0x40B7C1	0x6F8D30	??1DeltaShipClass@@UAE@XZ		8939	off		
 0x40B7D0	0x696060	??1?$RefCountPtr@VUIPdaEquipClass@@@@QAE@XZ		5314	off		
 0x40B7DA	0x4A6C60	??_G?$DeltaTemplateClass@M@@UAEPAXI@Z		7832	off		
@@ -6991,7 +6991,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40CF36	0x7026C0	??1DeltaEffectClass@@UAE@XZ		3150	off		
 0x40CF3B	0x540D00	??_GInterfaceClass@@UAEPAXI@Z		6583	off		
 0x40CF40	0x7A9F80	?Set_Scale@GalaxyMapRenderMeshClass@@QAEXABVVector3@@@Z		2932	off		
-0x40CF45	0x89F0A0	?Build@Packet_006CClass@@UAEPAVPacketClass@@XZ	?Build@Packet_006CClass@@UAEPAVRawPacketClass@@XZ	7046	off	prop	
+0x40CF45	0x89F0A0	?Build@NotePacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_006CClass@@UAEPAVRawPacketClass@@XZ	8778	off	prop; prop	
 0x40CF4A	0x745050	?Unknown_745050@SpaceClientClass@@QAEXXZ	?Unknown_745050@SClient@@QAEXXZ	8107	off	prop	
 0x40CF4F	0x8B2180	??_EMessageServerClass@@UAEPAXI@Z	??_GMsgServer@@UAEPAXI@Z	7477	on	t1a-vt ??_7MsgServer@@6B@[1] from ??_7ClientTaskClass@@6B@	confirmed
 0x40CF54	0x731F20	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoKnobClass@@@@@std@@QAEPAXI@Z		14070	off		
@@ -7139,7 +7139,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40D341	0x5123C0	?Set_Camera@MainViewClass@@QAEXPAVCameraClass@@@Z		7569	on		confirmed
 0x40D346	0x7BBDD0	?Sender_Type@?$MemberCallback@VClientObjectClass@@VRadarDataClass@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@UBEABVtype_info@@XZ		2542	off		
 0x40D34B	0x685800	?Get_Obj_Space_Bounding_Box@DynamicMeshClass@@UBEXAAVAABoxClass@@@Z		7570	on		confirmed
-0x40D350	0x7BD6E0	?Unknown_7BD6E0@RadarSystemClass@@QAEXPAVClientObjectClass@@@Z		638	off		
+0x40D350	0x7BD6E0	?Unknown_7BD6E0@RadarSystem@@QAEXPAVClientObjectClass@@@Z	?Unknown_7BD6E0@RadarSystemClass@@QAEXPAVClientObjectClass@@@Z	6063	off	prop	
 0x40D355	0x870650	??0ConfirmedActionOfferPacket@@QAE@PAVPacketClass@@@Z	??0ConfirmedActionOfferPacketClass@@QAE@PAVRawPacketClass@@@Z	7571	on	prop; prop	confirmed
 0x40D35A	0x867710	?Encode@GlobalTicketPacketClass@@UAEPAVPacketClass@@XZ	?Build@GlobalTicketPacketClass@@UAEPAVRawPacketClass@@XZ	7571	on	prop; sigaudit Build -> Encode	confirmed
 0x40D369	0x551EB0	??_E?$MemberCallback@VGadgetClass@@VStarbaseAvatarCreationInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z		7572	on		confirmed
@@ -7792,7 +7792,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40E57F	0x6D3BC0	?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@2@IABQAU32@@Z		9624	off		
 0x40E584	0x551D40	??0?$RefCountPtr@VRefCountClass@@@@QAE@ABV?$RefCountPtr@VAvatarClass@@@@@Z	??0?$RefCountPtr@VRefCountClass@@@@QAE@ABV?$RefCountPtr@VCharacterViewAvatarClass@@@@@Z	11820	off	prop	
 0x40E58E	0x42DB80	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z		7961	on		probable: untested name outside its near part
-0x40E598	0x4590F0	?Unknown_2C@Unknown458C10Class@@UAEXHH@Z		3780	off		
+0x40E598	0x4590F0	?Unknown_2C@RenderStateEffectPassClass@@UAEXHH@Z	?Unknown_2C@Unknown458C10Class@@UAEXHH@Z	15047	off	prop	
 0x40E59D	0x866E80	??_EGlobalSetReferrerResponsePacketClass@@UAEPAXI@Z	??_GPacket_0078Class@@UAEPAXI@Z	7964	on	t1a-vt ??_7Packet_0078Class@@6B@[0] from ??_7CreateCharacterPacketClass@@6B@	confirmed
 0x40E5A2	0x89C640	??0MissionForfeitPacketClass@@QAE@HH@Z		7965	on		confirmed
 0x40E5A7	0x824180	??_GLogConnectionClass@@UAEPAXI@Z		1802	off		
@@ -8387,7 +8387,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40F5E2	0x769340	??1GlobalTicketRequestPacketClass@@UAE@XZ		8392	on		confirmed
 0x40F5EC	0x459A30	?Unknown_44@RenderStateHAnimClass@@UAEXM@Z	?Unknown_44@Unknown4596A0Class@@UAEXM@Z	2672	off	prop	
 0x40F5FB	0x89DC30	??_EClearMessageLinePacketClass@@UAEPAXI@Z		8397	on		confirmed
-0x40F600	0x459120	?Unknown_459120@Unknown458C10Class@@QAEXPAVTextureMapperClass@@@Z		147	off		
+0x40F600	0x459120	?Unknown_459120@RenderStateEffectPassClass@@QAEXPAVTextureMapperClass@@@Z	?Unknown_459120@Unknown458C10Class@@QAEXPAVTextureMapperClass@@@Z	1766	off	prop	
 0x40F605	0x707C50	?Clone@?$KVPairTemplateClass@W4TargetGeneratorSummaryBF@@@@UBEPAVKVPairClass@@XZ		6791	off		
 0x40F60A	0x5DA780	?Unknown_5DA780@PlayerOptionsInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Unknown_5DA780@UIPlayerOptClass@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	4755	off	prop	
 0x40F614	0x4677B0	?Unknown_4677B0@DisplacementMapLandClass@@QAEXPAVHeightMapClass@@@Z	?Unknown_4677B0@LandUnknown466BE0Class@@QAEXPAVHeightFieldClass@@@Z	13296	off	prop; prop	
@@ -8625,7 +8625,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40FC5E	0x6DADB0	??_GInterfaceStaticSortListClass@@UAEPAXI@Z		8649	on		confirmed
 0x40FC63	0x7671E0	?Get_Interval@ClientTaskClass@@UAEHXZ		8650	on		confirmed
 0x40FC68	0x4F03D0	??KMoneyClass@@QBEMABV0@@Z		5947	off		
-0x40FC6D	0x861800	??_GPacket_7532Class@@UAEPAXI@Z		7565	off		
+0x40FC6D	0x861800	??_GGameEditorPositionalUpdatePacketClass@@UAEPAXI@Z	??_GPacket_7532Class@@UAEPAXI@Z	8652	on	t2-class Packet_7532Class->GameEditorPositionalUpdatePacketClass chance 1.4e-11 t1d_own	confirmed
 0x40FC77	0x7096D0	?Set_Value_String@?$KVPairTemplateClass@W4TargetGeneratorSummaryBF@@@@UAE_NPBD@Z		439	off		
 0x40FC7C	0x4F0BE0	?Value_To_String@@YAPADPADHVMoneyClass@@@Z		8116	off		
 0x40FC81	0x5B9B40	??_GUIProc5DD770Class@@UAEPAXI@Z		13085	off		
@@ -8873,7 +8873,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4102DF	0x65BBC0	??1RectangleGadgetClass@@UAE@XZ		7356	off		
 0x4102EE	0x7E09F0	?Slot5@Sub14CImplClass@@UAEMPBDH0@Z		6261	off		
 0x4102F8	0x4B3F70	?Set_Flags@KVEncoderBaseClass@@QAEXH@Z		6637	off		
-0x4102FD	0x89F080	??1Packet_006CClass@@UAE@XZ		7894	off		
+0x4102FD	0x89F080	??1NotePacketClass@@UAE@XZ	??1Packet_006CClass@@UAE@XZ	8927	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x410302	0x758E30	??_G?$DeltaItemArrayClass@VDeltaMissionStage@@@@UAEPAXI@Z	??_G?$DeltaItemArrayClass@VDeltaMissionStageClass@@@@UAEPAXI@Z	12987	off	prop	
 0x410307	0x8A7400	??_ETalkTreeActionPacketClass@@UAEPAXI@Z		8929	on		confirmed
 0x41030C	0x820C70	??_EConnectionSourceClass@@UAEPAXI@Z	??_GConnectionListenerClass@@UAEPAXI@Z	8929	on	t2-class ConnectionListenerClass->ConnectionSourceClass chance 2.3e-07 R13	confirmed
@@ -8934,7 +8934,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x410465	0x884F50	??1ObjectToPointEffectPacketClass@@UAE@XZ		8991	on		confirmed
 0x41046A	0x77D380	?Get_LOD_Level@AvatarClass@@UBEHXZ	?Get_LOD_Level@CharacterViewAvatarClass@@UBEHXZ	8991	on	r1 class CharacterViewAvatarClass->AvatarClass	confirmed
 0x41046F	0x51F590	?Get_Level@VerticalDynamicWindow@@UAEHXZ	?Get_Level@DynamicWindowVerticalClass@@UAEHXZ	23	off	prop	
-0x410474	0x458DD0	??0Unknown458C10Class@@QAE@PAVRenderStateListClass@@ABV0@@Z		7363	off		
+0x410474	0x458DD0	??0RenderStateEffectPassClass@@QAE@PAVRenderStateListClass@@ABV0@@Z	??0Unknown458C10Class@@QAE@PAVRenderStateListClass@@ABV0@@Z	12465	off	prop	
 0x41047E	0x6296C0	?_Inc@const_iterator@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@QAEXXZ		9186	off		
 0x410483	0x5A9CC0	?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayStringStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayStringStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAULineDisplayStringStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z		7123	off		
 0x410488	0x880D50	?Print@DecalPacketClass@@UAEHPADH@Z		1153	off		
@@ -9052,7 +9052,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4107DA	0x7C6BF0	?Unknown_54@StarmapInterface@@UAEXXZ	?Unknown_54@UIStarmapClass@@UAEXXZ	7062	off	prop	
 0x4107DF	0x79C510	??_GCameraModule79C4A0Class@@UAEPAXI@Z		11882	off		
 0x4107E4	0x704E80	?Write@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAE_NAAVLinearBuffer@@@Z	?Write@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAE_NAAVLinearBufferClass@@@Z	5123	off	prop	
-0x4107EE	0x7BD960	?Unknown_7BD960@RadarSystemClass@@QAEABVNavigationListClass@@XZ		3074	off		
+0x4107EE	0x7BD960	?Unknown_7BD960@RadarSystem@@QAEABVNavigationListClass@@XZ	?Unknown_7BD960@RadarSystemClass@@QAEABVNavigationListClass@@XZ	12759	off	prop	
 0x4107F3	0x5382B0	?Clear@UIItemExaminationSpecialsClass@@QAEXXZ		6893	off		
 0x4107FD	0x4A25B0	??_G?$VectorClass@PAVGClass@@@@UAEPAXI@Z		9132	on		confirmed
 0x410807	0x661F40	?begin@?$list@PAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@V?$allocator@PAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@2@@std@@QAE?AViterator@12@XZ		9133	on		confirmed
@@ -9116,7 +9116,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41098D	0x42F010	??_GInputUnknownAE7160Class@@UAEPAXI@Z		13991	off		
 0x410992	0x896C80	??0JobDeletePacketClass@@QAE@H@Z		9203	off		
 0x41099C	0x7B1F30	?erase@?$hashtable@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@2@@std@@QAEXABU?$_Hashtable_iterator@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderSystemClass@@@@@2@@2@@Z		9010	off		
-0x4109A1	0x868E50	?Process_Packet@Packet_00ADClass@@UAE_NPAX@Z		7718	off		
+0x4109A1	0x868E50	?Process_Packet@GroupServerLoginPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_00ADClass@@UAE_NPAX@Z	9200	on	t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x4109A6	0x43FA50	?Get_Listener_Transform@SoundLibrary@@SA?AVMatrix3D@@XZ	?Get_Listener_Transform@SoundLibraryClass@@SA?AVMatrix3D@@XZ	9200	on	prop	confirmed
 0x4109AB	0x4A8CA0	?Visit@DeltaCollectorClass@@UAEXPAVDeltaContainer@@@Z	?Visit@DeltaCollectorClass@@UAEXPAVDeltaCompoundClass@@@Z	1682	off	prop	
 0x4109B5	0x5A69B0	?Unknown_60@LineDisplayInterface@@UAEXXZ	?Unknown_60@UILineDisplayClass@@UAEXXZ	10496	off	prop	
@@ -9725,7 +9725,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4119E1	0x76FE40	?Get_Style@HtmlBlockClass@@QAEPADPAD@Z		14115	off		
 0x4119E6	0x82C950	??_EUDPConnectionClass@@UAEPAXI@Z	??_GUDPConnection@@UAEPAXI@Z	9871	on	t1a-vt ??_7UDPConnection@@6B@[0] from ??_7NullConnectionClass@@6B@	confirmed
 0x4119EB	0x51ADA0	?Unknown_88@RenderObjGadgetClass@@UAE_NXZ	?Unknown_88@RObjGadgetClass@@UAE_NXZ	10894	off	prop	
-0x4119F0	0x89EFC0	??0Packet_006CClass@@QAE@PAVPacketClass@@@Z	??0Packet_006CClass@@QAE@PAVRawPacketClass@@@Z	9972	off	prop	
+0x4119F0	0x89EFC0	??0NotePacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_006CClass@@QAE@PAVRawPacketClass@@@Z	9875	on	prop; t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x4119F5	0x675350	??1ButtonGadgetClass@@UAE@XZ		12502	off		
 0x4119FA	0x704CB0	?Unknown_00@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z		289	off		
 0x411A04	0x463010	?Set_Sort_Level@RenderObjClass@@UAEXH@Z		9879	on		confirmed
@@ -10449,7 +10449,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x412DAA	0x87FD80	??0SetClientTypePacketClass@@QAE@PAVPacketClass@@@Z	??0SetClientTypePacketClass@@QAE@PAVRawPacketClass@@@Z	10657	on	prop	confirmed
 0x412DB4	0x705E70	?Get@?$DeltaTemplateAccessorClass@_N@@UAEAB_NXZ		14097	off		
 0x412DC3	0x865510	??1GlobalLockBasePacketClass@@UAE@XZ	??1GlobalLockPacketClass@@UAE@XZ	10661	on	t2-class GlobalLockPacketClass->GlobalLockBasePacketClass chance 4e-15 S08	confirmed
-0x412DC8	0x7BDD50	?Unknown_7BDD50@RadarSystemClass@@QAEXAAVRadarSystemDataCacheClass@@ABV?$RefCountPtr@VRefCountClass@@@@@Z		8006	off		
+0x412DC8	0x7BDD50	?Unknown_7BDD50@RadarSystem@@QAEXAAVRadarSystemDataCacheClass@@ABV?$RefCountPtr@VRefCountClass@@@@@Z	?Unknown_7BDD50@RadarSystemClass@@QAEXAAVRadarSystemDataCacheClass@@ABV?$RefCountPtr@VRefCountClass@@@@@Z	5934	off	prop	
 0x412DCD	0x8749E0	?Get_Iterator@PlayerObjectReactionUpdatePacket@@QAEPAVReactionUpdateIteratorClass@@XZ		8110	off		
 0x412DD2	0x8BD240	?connect@TCPMgr@@QAEDPADGPAK@Z		10667	on		probable: untested name outside its near part
 0x412DD7	0x7B0170	?insert@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@std@@@2@@std@@QAEXPAPAU?$_Hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@2@IABQAU32@@Z		1559	off		
@@ -10989,7 +10989,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x413CCD	0x677AB0	?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@@std@@@2@@std@@QBEIXZ	?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@@std@@@2@@std@@QBEIXZ	10385	off	prop	
 0x413CE1	0x8BA5F0	?addMsec@Xtime@@QAEXJ@Z		6232	off		
 0x413CE6	0x6A7500	??_ESlotDataClass@@UAEPAXI@Z		11268	on		confirmed
-0x413CEB	0x887D80	??_EPacket_0068Class@@UAEPAXI@Z		13249	off		
+0x413CEB	0x887D80	??_ERequestGadgetPacketClass@@UAEPAXI@Z	??_EPacket_0068Class@@UAEPAXI@Z	11269	on	t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x413CF5	0x620CD0	??_E?$MemberCallback@VGadgetClass@@VStarbaseShipCustomizeInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z		11270	on		confirmed
 0x413CFA	0x612430	?Unknown_612430@UIScutBarClass@@QAEXXZ		1473	off		
 0x413CFF	0x7292D0	??1?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@UAE@XZ		2426	off		
@@ -11239,10 +11239,10 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41438A	0x6821F0	?Unknown_08@ChatWindowHistory@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Unknown_08@ChatWindowHistoryClass@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	14946	off	prop	
 0x41438F	0x8B4510	?Unknown_8B4510@@YA_K_K@Z		12997	off		
 0x414399	0x7E36B0	?Unknown_7E36B0@AvatarPipClass@@QAE_NPAVSpaceClientClass@@ABV?$RefCountPtr@VRenderObjClass@@@@_N@Z	?Unknown_7E36B0@AvatarPipClass@@QAE_NPAVSClient@@ABV?$RefCountPtr@VRenderObjClass@@@@_N@Z	12441	off	prop	
-0x41439E	0x459080	?Unknown_28@Unknown458C10Class@@UAEXHH@Z		3724	off		
+0x41439E	0x459080	?Unknown_28@RenderStateEffectPassClass@@UAEXHH@Z	?Unknown_28@Unknown458C10Class@@UAEXHH@Z	15019	off	prop	
 0x4143A3	0x4A8630	?Add_Value@KVEncoderBaseClass@@QAEXHPBDPAV?$KVAccessorClass@I@@@Z		11027	off		
 0x4143A8	0x862900	?Get_Data_Size@GameEditorSpawnDefaultsPacketClass@@UAEHXZ	?Get_Data_Size@Packet_7542Class@@UAEHXZ	11576	on	t2-class Packet_7542Class->GameEditorSpawnDefaultsPacketClass chance 1.1e-15 S02	confirmed
-0x4143AD	0x89EF90	??_GPacket_006CClass@@UAEPAXI@Z		5287	off		
+0x4143AD	0x89EF90	??_GNotePacketClass@@UAEPAXI@Z	??_GPacket_006CClass@@UAEPAXI@Z	11577	on	t2-class Packet_006CClass->NotePacketClass chance 9.2e-18 t1d_own	confirmed
 0x4143B2	0x866DF0	??0GlobalSetReferrerResponsePacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_0078Class@@QAE@PAVRawPacketClass@@@Z	11577	on	prop; prop	confirmed
 0x4143C1	0x4580D0	?Unknown_4580D0@RenderStateClass@@QAEXXZ		8152	off		
 0x4143C6	0x4B1E60	?Add_Vector3_Elements_Frame@KVEncoderClass@@QAEXHPBDPAVVector3@@@Z		9606	off		
@@ -11334,7 +11334,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41461E	0x860CE0	?Process_Packet@GameEditorTemplateListPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_753DClass@@UAE_NPAX@Z	11669	on	t2-class Packet_753DClass->GameEditorTemplateListPacketClass chance 1.5e-15 S06	confirmed
 0x414623	0x4C9950	?Evaluate@?$ExprMathEvalIntDivideClass@M@@UAEMPAV?$ExprMathContextClass@M@@@Z		10247	off		
 0x414628	0x82E390	??1UDPListenerClass@@UAE@XZ		7646	off		
-0x41462D	0x6FB8D0	??_GDeltaKnownFormulaClass@@UAEPAXI@Z		14019	off		
+0x41462D	0x6FB8D0	??_GKnownFormulaData@@UAEPAXI@Z	??_GDeltaKnownFormulaClass@@UAEPAXI@Z	11671	on	t2-class DeltaKnownFormulaClass->KnownFormulaData chance 4.5e-09 t1d_callee	confirmed
 0x414632	0x705390	?Read@?$DeltaTemplateClass@I@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z	?Read@?$DeltaTemplateClass@I@@UAE_NAAVLinearBufferClass@@ABVDurationClass@@@Z	5410	off	prop	
 0x41463C	0x5598A0	?Unknown_5598A0@AvatarCreationInterface@@QAEXXZ		9012	off		
 0x414641	0x517690	?Add_Object@DynamicWindowClass@@QAEXPAVDynamicWindowRenderObjectClass@@H@Z		6386	off		
@@ -11397,7 +11397,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4147C2	0x7B1540	?fill@std@@YAXPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@0ABV2@@Z		13131	off		
 0x4147C7	0x4A8600	??_E?$KVAccessorClass@I@@UAEPAXI@Z		11728	on		confirmed
 0x4147CC	0x899E00	?_Ucopy@?$vector@ULoungeNPCNPCStruct@@V?$allocator@ULoungeNPCNPCStruct@@@std@@@std@@IAEPAULoungeNPCNPCStruct@@PBU3@0PAU3@@Z		9183	off		
-0x4147D1	0x6FB900	??1DeltaKnownFormulaClass@@UAE@XZ		11046	off		
+0x4147D1	0x6FB900	??1KnownFormulaData@@UAE@XZ	??1DeltaKnownFormulaClass@@UAE@XZ	11730	on	t2-class DeltaKnownFormulaClass->KnownFormulaData chance 4.5e-09 t1d_callee	confirmed
 0x4147D6	0x620B60	??1?$MemberCallback@VGadgetClass@@VStarbaseShipCustomizeInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAE@XZ		11733	on		confirmed
 0x4147E0	0x4B35F0	??_G?$KVPairTemplateClass@VAccelClass@@@@UAEPAXI@Z		13924	off		
 0x4147EA	0x785080	?Unknown_785080@AvatarClass@@QAEXH@Z	?Unknown_785080@CharacterViewAvatarClass@@QAEXH@Z	7260	off	prop	
@@ -11427,7 +11427,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x414894	0x82C1A0	?exp_b_mod_c@?$Int@$0EA@@@QBE?AV1@ABV1@0@Z		11768	on		probable: untested name outside its near part
 0x4148AD	0x4A3990	?String_To_Value@@YA_NPBDPAVMatrix3D@@@Z		4108	off		
 0x4148B2	0x8BB890	??GXtime@@QBE?AV0@J@Z	??GXtime@@QAE?AV0@J@Z	11772	on	t1c-const ours ??GXtime@@QAE?AV0@J@Z	probable: single-slot t1c-const
-0x4148B7	0x458DA0	??_GUnknown458C10Class@@UAEPAXI@Z		4767	off		
+0x4148B7	0x458DA0	??_ERenderStateEffectPassClass@@UAEPAXI@Z	??_GUnknown458C10Class@@UAEPAXI@Z	11772	on	t2-class Unknown458C10Class->RenderStateEffectPassClass chance 3.7e-06 t1d_callee	probable: weak class rename (rescore)
 0x4148C1	0x727130	?Find_Object@ClientClass@@QAEPAVClientObjectClass@@PBD@Z		6436	off		
 0x4148D5	0x5DA060	?Unknown_5DA060@PlayerOptionsInterface@@QAEXH@Z	?Unknown_5DA060@UIPlayerOptClass@@QAEXH@Z	1361	off	prop	
 0x4148DA	0x7A8770	?Unknown_7A8770@GalaxyMapRenderClass@@QAE_NH@Z		6898	off		
@@ -11867,7 +11867,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415460	0x4B18C0	?Add_Vector3@KVFilterEncoderClass@@UAEXHPBDPAVVector3@@@Z		6539	off		
 0x415465	0x8A3680	??_GStarbase_Avatar_ChangePacketClass@@UAEPAXI@Z		12094	off		
 0x41546A	0x4B80B0	??_GKVStringPairClass@@UAEPAXI@Z	??_GKVPairStringClass@@UAEPAXI@Z	12863	off	prop	
-0x41546F	0x458F10	??1Unknown458C10Class@@UAE@XZ		10979	off		
+0x41546F	0x458F10	??1RenderStateEffectPassClass@@UAE@XZ	??1Unknown458C10Class@@UAE@XZ	12229	on	t2-class Unknown458C10Class->RenderStateEffectPassClass chance 3.7e-06 t1d_callee	probable: weak class rename (rescore)
 0x415474	0x821900	?Get_Host_Name@@YAPBDXZ		9535	off		
 0x41547E	0x4A5150	??1DeltaClass@@UAE@XZ		5602	off		
 0x415483	0x793A90	?Start@LandCameraControllerClass@@UAEXXZ	?Unknown_04@CameraController05Class@@UAEXXZ	12232	on	prop; t2-lvmethod override group 618:1:UAEXXZ -> Start; chance 4e-11 n2m1	confirmed
@@ -11912,7 +11912,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415578	0x628900	?Unknown_628900@ShipCustomizeInterface@@QAEXPAVFlashingGadgetEvent@@PAVGadgetClass@@@Z		14020	off		
 0x41557D	0x4FE0C0	?size@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@2@@std@@QBEIXZ		13106	off		
 0x415582	0x6BF330	?Load_Init@FontDatabaseClass@@QAEXAAVINIClass@@PADPAUFontInitStruct@@@Z		8151	off		
-0x41558C	0x861830	??0Packet_7532Class@@QAE@PAVPacketClass@@@Z	??0Packet_7532Class@@QAE@PAVRawPacketClass@@@Z	3243	off	prop	
+0x41558C	0x861830	??0GameEditorPositionalUpdatePacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_7532Class@@QAE@PAVRawPacketClass@@@Z	12271	on	prop; t2-class Packet_7532Class->GameEditorPositionalUpdatePacketClass chance 1.4e-11 t1d_own	confirmed
 0x415591	0x4F7730	??1?$KVPointerAccessorClass@W4RaceType@@@@UAE@XZ		6320	off		
 0x41559B	0x4CDD10	?Evaluate@?$ExprMathEvalNegateClass@H@@UAEHPAV?$ExprMathContextClass@H@@@Z		2685	off		
 0x4155A5	0x806100	?Set_Light_Intensity@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z		6323	off		
@@ -11933,7 +11933,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41562C	0x4632B0	?Get_Native_Screen_Size@RenderObjClass@@UBEMXZ		12299	on		confirmed
 0x415631	0x42F130	?Set_Position@InputUnknownAE7134Class@@UAEXMM@Z		1289	off		
 0x415636	0x42F110	?Set_Pixel_Position@InputUnknownAE7134Class@@UAEXHH@Z		8582	off		
-0x415640	0x7BDBF0	?Unknown_7BDBF0@RadarSystemClass@@QAE_NAAVRadarSystemDataCacheClass@@@Z		7405	off		
+0x415640	0x7BDBF0	?Unknown_7BDBF0@RadarSystem@@QAE_NAAVRadarSystemDataCacheClass@@@Z	?Unknown_7BDBF0@RadarSystemClass@@QAE_NAAVRadarSystemDataCacheClass@@@Z	2664	off	prop	
 0x415654	0x47F0E0	?_Construct@std@@YAXPAV?$RefCountPtr@VTexProjectClass@@@@ABV2@@Z		12302	on		confirmed
 0x41565E	0x880FA0	?Encode@NameDecalPacketClass@@UAEPAVPacketClass@@XZ	?Build@NameDecalPacketClass@@UAEPAVRawPacketClass@@XZ	12304	on	prop; sigaudit Build -> Encode	confirmed
 0x415663	0x821BE0	?Get_Stats@ForwardingConnectionClass@@UAE_NPAM00000PAH@Z		7844	off		
@@ -12508,7 +12508,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4165B8	0x70DC90	?Unknown_Dyn04@ClientProximityObjectClass@@UAEPAVDynamicObjectClass@@XZ	?Unknown_Dyn04@Unknown70DBC0Class@@UAEPAVDynObj@@XZ	14507	off	prop; prop	
 0x4165BD	0x7FA330	??A?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringOptionStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringOptionStruct@@@2@@std@@QAEAAPAUStringOptionStruct@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z		10014	off		
 0x4165C2	0x518D20	?Layout@HorizontalDynamicWindow@@UAEXABVVector2@@0@Z	?Layout@DynamicWindowHorizontalClass@@UAEXABVVector2@@0@Z	12964	on	t2-class DynamicWindowHorizontalClass->HorizontalDynamicWindow chance 4.2e-09 S02	confirmed
-0x4165C7	0x459030	?Unknown_14@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z		9793	off		
+0x4165C7	0x459030	?Unknown_14@RenderStateEffectPassClass@@UAEXPAVRsTrackClass@@@Z	?Unknown_14@Unknown458C10Class@@UAEXPAVRsTrackClass@@@Z	7666	off	prop	
 0x4165D1	0x7B0410	?size@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@QBEIXZ		8385	off		
 0x4165D6	0x846090	?Value_To_String@@YAPADPADHW4UnknownB01394Enum@@@Z		161	off		
 0x4165E5	0x6F2DF0	?Unknown_28@PositionalStateClass@@UAEPAV1@XZ		5611	off		
@@ -12621,7 +12621,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4168BF	0x745F30	?Unknown_745F30@SpaceClientClass@@QAEXH@Z	?Unknown_745F30@SClient@@QAEXH@Z	1099	off	prop	
 0x4168C4	0x64C7B0	?Set_NPC_Name@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Unknown_64C7B0@UITalkTreeClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	13089	on	prop; t2-lmethod ?Unknown_64C7B0@TalkTreeInterface@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z -> Set_NPC_Name; chance 0.0092 n2m1	probable: single-slot t2-lmethod
 0x4168C9	0x5141A0	?Unknown_5141A0@MainViewClass@@QAEXXZ		2536	off		
-0x4168CE	0x7BD860	?Unknown_7BD860@RadarSystemClass@@QAEXPAVClientObjectClass@@@Z		12556	off		
+0x4168CE	0x7BD860	?Unknown_7BD860@RadarSystem@@QAEXPAVClientObjectClass@@@Z	?Unknown_7BD860@RadarSystemClass@@QAEXPAVClientObjectClass@@@Z	11426	off	prop	
 0x4168D3	0x8775C0	?Get_Data_Size@ClientAvatarPacketClass@@UAEHXZ		13091	on		confirmed
 0x4168D8	0x868D90	?Process_Packet@ChatProxyEventPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_00ACClass@@UAE_NPAX@Z	13091	on	r1 class Packet_00ACClass->ChatProxyEventPacketClass	confirmed
 0x4168DD	0x867FB0	?Process_Packet@SelectTalkTreePacketClass@@UAE_NPAX@Z		13091	on		confirmed
@@ -13216,7 +13216,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41793B	0x6C8660	?_Ufill@?$vector@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontColorStruct@@@std@@@2@IABQAU32@@Z		5495	off		
 0x417945	0x7AE840	??1?$RefCountPtr@VGalaxyMapSystemRObj@@@@QAE@XZ	??1?$RefCountPtr@VGalaxyMapRObjClass@@@@QAE@XZ	13769	on	prop	confirmed
 0x41794A	0x86FF10	??_GGMViewMissionLogPacketClass@@UAEPAXI@Z		7566	off		
-0x417959	0x7BDC70	?Unknown_7BDC70@RadarSystemClass@@QAE_NAAVRadarSystemDataCacheClass@@@Z		5881	off		
+0x417959	0x7BDC70	?Unknown_7BDC70@RadarSystem@@QAE_NAAVRadarSystemDataCacheClass@@@Z	?Unknown_7BDC70@RadarSystemClass@@QAE_NAAVRadarSystemDataCacheClass@@@Z	10530	off	prop	
 0x41795E	0x541B10	?Sender_Type@?$MemberCallback@XVInterfaceClass@@P81@AEXPAVGadgetGroupToFrontEvent@@PAX@ZV2@@SignalBaseClass@@UBEABVtype_info@@XZ		10023	off		
 0x417963	0x89F4E0	??_GOptionPacketClass@@UAEPAXI@Z		13774	on		confirmed
 0x417968	0x7896B0	?Unknown_7896B0@AvatarClass@@QAEXH@Z	?Unknown_7896B0@CharacterViewAvatarClass@@QAEXH@Z	8091	off	prop	
@@ -13307,7 +13307,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x417B9D	0x863B60	?Get_Type@GlobalContainerRequestPacketClass@@UAEHXZ	?Get_Type@Packet_00E6Class@@UAEHXZ	13852	on	t2-class Packet_00E6Class->GlobalContainerRequestPacketClass chance 4.2e-07 S13	confirmed
 0x417BA2	0x6EA830	?Unknown_6EA830@@YAPAVEffectClass@@PAVINIClass@@PBDIIIIPAVClientClass@@MPAM@Z	?Unknown_6EA830@@YAPAVEffectObjectClass@@PAVINIClass@@PBDIIIIPAVClientClass@@MPAM@Z	9656	off	prop	
 0x417BA7	0x8A3090	??0StarbaseSetPacketClass@@QAE@PAVPacketClass@@@Z	??0StarbaseSetPacketClass@@QAE@PAVRawPacketClass@@@Z	13853	on	prop	confirmed
-0x417BAC	0x887EA0	?Get_Data_Size@Packet_0068Class@@UAEHXZ		7514	off		
+0x417BAC	0x887EA0	?Get_Data_Size@RequestGadgetPacketClass@@UAEHXZ	?Get_Data_Size@Packet_0068Class@@UAEHXZ	13854	on	t2-class Packet_0068Class->RequestGadgetPacketClass chance 1.1e-14 t1d_own	confirmed
 0x417BC0	0x867800	?Print@GlobalTicketPacketClass@@UAEHPADH@Z		2614	off		
 0x417BCF	0x838B80	?Read@GalaxyMapGateClass@@UAEXPAVLinearBuffer@@@Z	?Read@GalaxyMapGateClass@@UAEXPAVLinearBufferClass@@@Z	7269	off	prop	
 0x417BD9	0x612980	?_Construct@std@@YAXPAUShortcutSlotStruct@@ABU2@@Z		5493	off		
@@ -13459,7 +13459,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x417FCB	0x74DF70	?Print@SpaceClientClass@@QAAXHPBDZZ	?Print@SClient@@QAAXHPBDZZ	3946	off	prop	
 0x417FD0	0x8A9310	??_ETaskStopPacketClass@@UAEPAXI@Z	??_GPacket_138BClass@@UAEPAXI@Z	14029	on	prop; t1c-gE ours ??_GTaskStopPacketClass@@UAEPAXI@Z	confirmed
 0x417FD5	0x7C2D60	??1?$vector@PAVUnknown_7C3220Class@@V?$allocator@PAVUnknown_7C3220Class@@@std@@@std@@QAE@XZ		10664	off		
-0x417FDF	0x7BD920	?Unknown_7BD920@RadarSystemClass@@QAEXH@Z		11451	off		
+0x417FDF	0x7BD920	?Unknown_7BD920@RadarSystem@@QAEXH@Z	?Unknown_7BD920@RadarSystemClass@@QAEXH@Z	6944	off	prop	
 0x417FE4	0x56E130	??1?$EventCallbackClass@VDestroyGadgetEvent@@@SignalBaseClass@@UAE@XZ		11712	off		
 0x417FE9	0x77FD30	?Unknown_77FD30@AvatarClass@@QAEXH_N@Z	?Unknown_77FD30@CharacterViewAvatarClass@@QAEXH_N@Z	7565	off	prop	
 0x417FEE	0x8AADB0	??_ERequestTimePacketClass@@UAEPAXI@Z		14034	on		confirmed
@@ -13543,7 +13543,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4181F6	0x4F6F50	?Update_Saved@?$KVPairTemplateClass@W4ProfessionType@@@@UAEXXZ		10671	off		
 0x4181FB	0x4EEA20	??1?$RefCountPtr@VLookupTableClass@@@@QAE@XZ		14124	on		confirmed
 0x418200	0x6624B0	?_M_initialize_buckets@?$hashtable@U?$pair@QAVInterfaceClass@@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@std@@PAVInterfaceClass@@U?$hash@PAVInterfaceClass@@@2@U?$_Select1st@U?$pair@QAVInterfaceClass@@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@std@@@2@U?$equal_to@PAVInterfaceClass@@@2@V?$allocator@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@2@@std@@AAEXI@Z		5	off		
-0x41820A	0x6FB760	??0DeltaKnownFormulaClass@@QAE@PBD@Z		10938	off		
+0x41820A	0x6FB760	??0KnownFormulaData@@QAE@PBD@Z	??0DeltaKnownFormulaClass@@QAE@PBD@Z	14128	on	t2-class DeltaKnownFormulaClass->KnownFormulaData chance 4.5e-09 t1d_callee	confirmed
 0x41820F	0x662920	?_Ucopy@?$vector@PAU?$_Hashtable_node@U?$pair@QAVInterfaceClass@@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@std@@@std@@V?$_Bucket_allocator@PAU?$_Hashtable_node@U?$pair@QAVInterfaceClass@@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@std@@@std@@@2@@std@@IAEPAPAU?$_Hashtable_node@U?$pair@QAVInterfaceClass@@V?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@std@@@2@PBQAU32@0PAPAU32@@Z		7063	off		
 0x418214	0x708FD0	??_G?$KVPairTemplateClass@W4ItemStateEnum@@@@UAEPAXI@Z		1680	off		
 0x418219	0x677F00	?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBuffInfoClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffInfoClass@@@2@ABU32@@Z	?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUBuffDefStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUBuffDefStruct@@@2@ABU32@@Z	9094	off	prop	
@@ -13895,7 +13895,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418BA1	0x8626D0	??_GGameEditorSpawnDefaultsPacketClass@@UAEPAXI@Z	??_GPacket_7542Class@@UAEPAXI@Z	14569	on	t2-class Packet_7542Class->GameEditorSpawnDefaultsPacketClass chance 1.1e-15 S02	confirmed
 0x418BA6	0x72E090	?Create_NEW@@YA?AV?$RefCountPtr@VLegoClass@@@@PAVLegoClass@@@Z		3158	off		
 0x418BAB	0x72ED40	?insert@?$vector@V?$RefCountPtr@VLegoClass@@@@V?$allocator@V?$RefCountPtr@VLegoClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VLegoClass@@@@PAV3@ABV3@@Z		9043	off		
-0x418BBA	0x889540	??1Packet_00ADClass@@UAE@XZ		15040	off		
+0x418BBA	0x889540	??1GroupServerLoginPacketClass@@UAE@XZ	??1Packet_00ADClass@@UAE@XZ	14573	on	t2-class Packet_00ADClass->GroupServerLoginPacketClass chance 2.5e-15 t1d_own	confirmed
 0x418BBF	0x839DF0	??1?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@QAE@XZ		9255	off		
 0x418BC4	0x6838D0	??1BSurface@@UAE@XZ		14573	on		confirmed
 0x418BC9	0x4ABD20	?Include_All@ChangeTableClass@@QAEXXZ		10945	off		
@@ -14065,7 +14065,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x419056	0x8AE220	??1ComponentPositionalUpdatePacketClass@@UAE@XZ		14773	on		confirmed
 0x419065	0x8909D0	??_EGuildRecruitConfirmGuildPacket@@UAEPAXI@Z	??_GGuildRecruitConfirmGuildPacketClass@@UAEPAXI@Z	14778	on	prop; t1c-gE ours ??_GGuildRecruitConfirmGuildPacket@@UAEPAXI@Z	confirmed
 0x419079	0x65B8B0	?Unknown_10@Unknown65B810ViewClass@@UAEXXZ		8090	off		
-0x41907E	0x7BCA40	?Unknown_7BCA40@RadarSystemClass@@QAEX_N@Z		2397	off		
+0x41907E	0x7BCA40	?Unknown_7BCA40@RadarSystem@@QAEX_N@Z	?Unknown_7BCA40@RadarSystemClass@@QAEX_N@Z	12216	off	prop	
 0x419083	0x7288D0	??1?$HashListClass@PAVUnknown86CRecordClass@@VHashDefaultUserClass@@$0BAB@@@QAE@XZ		7184	off		
 0x419088	0x6A6070	??1SkillRenderClass@@UAE@XZ		14783	on		confirmed
 0x41908D	0x4D2D80	?Set_Right@ExprMathTreeBinary@@QAEXPAVExprMathTreeNode@@@Z	?Set_Right@ExprMathBinaryClass@@QAEXPAVExprMathTreeClass@@@Z	14783	on	prop; t2-class ExprMathBinaryClass->ExprMathTreeBinary chance 1.3e-17 S11	confirmed
