@@ -1,0 +1,43 @@
+{
+  "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+  "before_pairs": 43148,
+  "after_pairs": 43149,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "pkupdate",
+        "0x8ABA80"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/cc91af81b285fa5664bd6951ceebeba021d31be4fb491b2782aab618f38be131/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-383/metadata-result/result.json",
+  "source_sha256": {
+    "app/packets/pkupdate.cpp": "b4282ee11ebeb0a4ff4246927c648c89f5dd0eaf4896e892abd35f09c255a211",
+    "app/packets/pkupdate.h": "ba94571802d74ea4dc96532f4b76cf5b7fcbdf06545c3a5517ae5338082b2331",
+    "app/client/postate.cpp": "49f0ee635014515b9da5e8f8c05f7b6e7a85752f7e148e973239ff1c73fc93db",
+    "tests/pklayout/pk_layout.cpp": "94d8a321e96e91971c674f7cc1cd4af997b7327606ec770c1c41a7ed895119dc"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-383/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/pkupdate.json",
+        "sha256": "f14fa84972534fd3fc970b64f42c49c257fdfe6a6b4fba3b215d8841afe377b0"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "Two fresh affected TUs plus 758 unchanged source-hashed app objects. Existing consumers reviewed; final committed preflight independently recompiles all 1049 registered sources."
+}

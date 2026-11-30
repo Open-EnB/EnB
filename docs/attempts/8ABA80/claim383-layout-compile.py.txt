@@ -1,0 +1,25 @@
+"""Run the existing LY-01 compile-time assertions with canonical VC6 inputs."""
+from pathlib import Path
+import fcntl,hashlib,json,os,re,shutil,subprocess,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-383';H=R/'.git/local-vc6-preflight'
+def read(p):return json.loads(Path(p).read_text())
+def win(p):
+ s=str(p);return s if re.match(r'^[A-Za-z]:',s) else 'Z:'+s.replace('/',chr(92))
+after=read(W/'precommit-canonical-result.json');tree=Path(after['artifact_tree']);out=W/'layout-control';out.mkdir(exist_ok=True);assert not list(out.glob('*.obj'))
+inputs=read(Path(after['result_path']).parent/'compiler-inputs.json');pk=next(x for x in inputs if x['unit']=='app/packets/pkupdate.cpp')
+includes=pk['includes']+[d for d,_,_ in os.walk(tree/'app')]+[str(tree/'tests/pklayout')]
+for old in ['compile.rsp','compile.log']:
+ if (out/old).exists():shutil.copy2(out/old,out/('failed-app-config-'+old))
+unit='tests/pklayout/pk_layout.cpp';source=tree/unit;assert source.read_bytes()==(R/unit).read_bytes()
+baseline=read(W/'full-baseline-result.json');plan=read(Path(baseline['result_path']).parent/'plan.json');alias=Path(plan['alias'])
+with (H/'lock').open('w') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX);assert alias.is_symlink();alias.unlink();alias.symlink_to(tree,target_is_directory=True)
+ args=[pk['flags']]+['/D'+d for d in pk['defines']]+['/I"'+win(p)+'"' for p in includes]+['"'+pk['source_alias'][1]+chr(92)+unit.replace('/',chr(92))+'"']
+ rsp=out/'compile.rsp';rsp.write_text('\n'.join(args))
+ with (out/'compile.log').open('w') as log:r=subprocess.run([plan['compiler'],'@'+win(rsp)],cwd=out,stdout=log,stderr=log,timeout=300)
+ text=(out/'compile.log').read_text(errors='replace');assert r.returncode==0 and not re.search(r'\b(?:fatal )?error\s+[A-Z]+\d+',text,re.I),text[-2000:]
+count=len(re.findall(r'^LY_(?:SIZE|OFF)\(',source.read_text(),re.M))
+receipt=dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checks=count,returncode=r.returncode,flags=pk['flags'],defines=pk['defines'],includes=includes,source_alias=pk['source_alias'],
+ include_basis='tools/vc6/build.py link_program: tree_includes + all app directories + program directory; only the layout harness uses program include scope',
+ constant_packet_size='0x34',constant_member_offsets=dict(GameID='0x0C',Position='0x10',Orientation='0x1C',Channel='0x2C',Priority='0x30'))
+(W/'layout-proof.json').write_text(json.dumps(receipt,indent=2)+'\n');print(f'PASS: {count} existing packet layout size/offset assertions compiled with VC6')

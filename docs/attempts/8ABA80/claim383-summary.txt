@@ -1,0 +1,76 @@
+Claim 383: ConstantPositionalUpdatePacketClass value constructor at0x8ABA80
+
+Base: 0250483e8c930384d4e97e630fff7f33e03b3f00
+Final source hashes: {"app/client/postate.cpp": "49f0ee635014515b9da5e8f8c05f7b6e7a85752f7e148e973239ff1c73fc93db", "app/packets/pkupdate.cpp": "b4282ee11ebeb0a4ff4246927c648c89f5dd0eaf4896e892abd35f09c255a211", "app/packets/pkupdate.h": "ba94571802d74ea4dc96532f4b76cf5b7fcbdf06545c3a5517ae5338082b2331", "tests/pklayout/pk_layout.cpp": "94d8a321e96e91971c674f7cc1cd4af997b7327606ec770c1c41a7ed895119dc"}
+
+Four arguments: priority, game_id, const Vector3 position and const Quaternion
+orientation. Real typed member copy initialization reproduces all172executable
+bytes. The base zero Connection, postincremented Serial, base/derived vtable
+stores, GameID/position/orientation/priority copies and channel helper call
+all follow the client. Complete audit covers10references and their addends,
+one EH state, handler/FuncInfo/predecessor(-1)/base cleanup. A separate audit
+checks the actual base destructor's complete7-byte body and reference. Binding
+proof uses real fields in already-exact raw and Simple value constructors;
+all21base/derived vtable payload slots resolve through actual retail pointers
+and thunks, including actual COFF weak deleting-destructor fallback records.
+No alias is inferred merely from a matching source spelling.
+
+Three valid compiled hypotheses from fresh Terra high: terra_memcpy kept
+arrays and copied in the body (167bytes, no match); terra_typed used actual
+members/copy initialization (172bytes exact, two narrow static-context pair
+losses); terra_typed_first put the value ctor before the raw ctor as in client
+address order (172bytes, +1/0). The two intermediate static initializer bodies
+and EH graphs never changed; natural method order restored D115 matching
+context, not forced emitted code. Every original assert/log physical line is
+preserved by removing exactly six existing blank lines before the first
+assert. No dummy work, type, flag, pragma, forced emission or padding added.
+Target output groups:167-byte memcpy vs172-byte typed, with the latter two
+target bodies identical but source-order context different. No compiler- or
+semantic-invalid target hypotheses. Noncompiled diagnostic failures and
+successful corrected retries are detailed in worker reports.
+
+Array fields are replaced by their demonstrated Vector3(12bytes)/Quaternion
+(16bytes) types; class size remains0x34 and offsets remainC/10/1C/2C/30. The
+existing positional-state constructor/update already cast those arrays to
+these exact types; they now use typed references. Existing raw Get/Add and
+Print follow the same fields and wire sizes, with all original machine graphs
+preserved. The only field renames are Position/Orientation/Channel/Priority
+inside this class, reviewed/approved by root under D292. Naming report records
+actual Print-label and confirmed getter thunk evidence versus descriptions.
+Constructor thunk test is not testable; no constructor name HIT is claimed.
+
+Fresh narrow packet baseline88 ->89,+target/0lost. Fresh two-consumer controls
+255 ->256,+target/0lost after typed consumer/naming integration. Canonical
+full-library record43148 ->43149, exactly app/pkupdate8ABA80 gained,
+none lost. Independent precommit checks preserve88original pkupdate graphs,
+167postate graphs and all32269exact app graphs across746TUs. Only
+pkupdate's ledger shard changes. Precommit staging compiles the two affected
+sources and reuses758unchanged source-hashed app objects; it is not a fresh
+full build. Two earlier staging controls differ only in naming comments and
+are archived separately. All actual worker and control inputs have source-only
+lossless JSON patches/hashes. Final metadata uses the completed tags and
+generated fixture. Root repeats complete proof on final committed objects.
+
+The existing LY-01 fixture's four names are regenerated using upstream header
+parser/factory metadata, retaining every unrelated packet check and prior
+client-backed offsets. Linux include-path reads are adapted only in the local
+generator wrapper. 1024existing packet size/offset assertions compile with
+VC6, including this class's size and five fields. The first harness launch
+used app rather than program include scope and failed C1083; corrected scope
+follows build.py link_program (tree includes+app dirs+program dir). Both input
+responses/logs are retained in scratch, not counted as constructor forms.
+A preceding missing-plan lookup was noncompiled. Final1049-source committed
+preflight independently compiles all header consumers under canonical app
+flags/includes, with no layout-harness include expansion applied to app proof.
+
+Fresh Terra xhigh group review checked source forms/semantics/callee/EH and
+vtable evidence and found the stale layout names, corrected before completion.
+No claimed function remains unmatched; Sol/Astra escalation unnecessary.
+Census and name regeneration pass; no shared-base implementation retried.
+Source-only evidence contains no binary, raw retail byte/listing, capture or
+install data; individual files under64KB. Apply replay edits in reverse offset
+order against the named Gitbase and verify hashes. Full object manifests and
+final fresh receipts stay in .work/claim-383.
+
+Models: gpt-6.1-terra high individual, fresh gpt-6.1-terra xhigh review, Codex
+root integration/naming/independent proof. Accountable: @vessellaj.

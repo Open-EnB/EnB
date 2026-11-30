@@ -1,0 +1,24 @@
+"""Keep commit_mine row ownership/CAS, including generator-derived D292 totals."""
+from pathlib import Path
+import difflib,re,subprocess,sys
+R=Path('/home/dev/Projects/EnB');W=R/'.work/claim-383'
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()==(W/'revision.txt').read_text().strip()
+expected=subprocess.check_output([sys.executable,'tools/re/names.py','--print'],cwd=R,text=True).removesuffix('\n')
+assert (R/'docs/data/names-review.md').read_text()==expected
+sys.path.insert(0,str(R/'tools/vc6'));import commit_mine as cm
+original=cm.cr.merge_rows
+def merge(path,base,work,owned):
+ result,added,removed=original(path,base,work,owned)
+ if path!='docs/data/names-review.md':return result,added,removed
+ assert work==expected
+ assert [(raw,key) for raw,key in cm.cr.records(path,result) if key]==[(raw,key) for raw,key in cm.cr.records(path,work) if key]
+ old=result.splitlines(keepends=True);new=work.splitlines(keepends=True);aa=[];rr=[]
+ for tag,a,b,c,d in difflib.SequenceMatcher(None,old,new,autojunk=False).get_opcodes():
+  if tag=='equal':continue
+  rr.extend(old[a:b]);aa.extend(new[c:d])
+ allowed=re.compile(r'^\| (?:[1-5] \| .* \| \d+ \| \d+|[^|]+ \| \d+) \|\n$')
+ assert all(allowed.match(line) for line in aa+rr),(aa,rr)
+ return work,added+aa,removed+rr
+cm.cr.merge_rows=merge
+sys.argv=['commit_mine.py',str(W/'commit-message.txt'),str(W/'commit-spec.json'),*sys.argv[1:]]
+cm.main()

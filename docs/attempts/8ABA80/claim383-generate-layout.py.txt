@@ -1,0 +1,25 @@
+"""Run the upstream generator with only Windows include-path reads adapted."""
+from pathlib import Path
+import builtins,re,subprocess,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'));import pklayout
+def local_open(path,*args,**kwargs):
+ text=str(path)
+ if text.startswith(str(R/'app/packets')):text=text.replace(chr(92),'/')
+ return builtins.open(text,*args,**kwargs)
+pklayout.open=local_open
+name='ConstantPositionalUpdatePacketClass'
+base=(R/'.work/claim-383/revision.txt').read_text().strip()
+original=subprocess.check_output(['git','show',base+':tests/pklayout/pk_layout.cpp'],cwd=R,text=True)
+start=original.index('LY_SIZE('+name+',');end=original.index('LY_SIZE(',start+1)
+old=original[start:end]
+size=pklayout.factory_sizes()[64];assert size==0x34
+rebuilt=pklayout.pkclasses.rebuilt_classes()[64];assert rebuilt==(name,'pkupdate.h')
+members=pklayout.header_classes((R/'app/packets/pkupdate.h').read_text())[name]
+client_offsets={int(x,16) for x in re.findall(r'LY_OFF\([^,]+, [^,]+, (0x[0-9A-F]+)\)\s*// client',old)}
+assert client_offsets=={0xC,0x10,0x1C,0x2C,0x30}
+assert {offset for _,offset in members}==client_offsets and len(members)==5
+lines=[f'LY_SIZE({name}, 0x{size:X})\t// opcode 64 (pkupdate.h)']
+lines += [f'LY_OFF({name}, {member}, 0x{offset:X})\t// client' for member,offset in members]
+generated='\n'.join(lines)+'\n'
+Path(pklayout.OUT).write_text(original[:start]+generated+original[end:])
+print('Scoped upstream pklayout parser/factory metadata: constant packet size and five offsets regenerated; other packet checks preserved byte-for-byte.')
