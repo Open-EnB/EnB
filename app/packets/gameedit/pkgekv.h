@@ -31,7 +31,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x85E9B0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	int Subscribe;	// +0x10 (0 or 1, sent as 4 bytes)  // NAME 2 gen: the client's Print text 'Subscribe='
+	int Subscribe;	// +0x10 (0 or 1, sent as 4 bytes)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Subscribe='
 	int Size;	// +0x14 (Data's bytes with its 0)  // NAME 2: what it holds
 	char *Data;	// +0x18 (the keys' text)  // NAME 2 builder: the client's assert 'Data' and Print text 'Keys='
 	bool Owned;	// +0x1C (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's

@@ -35,10 +35,10 @@ public:
 };
 
 // opcode 43 (0x002B, SET_BBOX): vtable 0xB0B9E8, constructor 0x8A4580, 0x1C bytes
-class SetBBoxPacketClass : public UnknownPacketBaseClass
+class SetBBoxPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	SetBBoxPacketClass(const Vector2 &min, const Vector2 &max);	// 0x8A44C0  // NAME 2: the stores (no caller left)
+	SetBBoxPacketClass(const Vector2 &min, const Vector2 &max);	// 0x8A44C0  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	SetBBoxPacketClass(PacketClass *raw);	// 0x8A4580
 	virtual PacketClass *Encode();	// +0x04 0x8A4620  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x737590 (cpacket.cpp)

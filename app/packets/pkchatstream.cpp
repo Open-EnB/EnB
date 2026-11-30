@@ -12,7 +12,7 @@ ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatStreamClass *strea
 	TargetNameSize(0),
 	Owned(false)
 {
-	ChatSize = stream->Unknown_04();
+	ChatSize = stream->Get_Size();
 	ChatString = (char *)stream->Unknown04;
 	if (target_name != NULL) {
 		TargetNameSize = strlen(target_name) + 1;

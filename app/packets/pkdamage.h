@@ -29,12 +29,12 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x880220
 	virtual int Print(char *buffer, int len);	// +0x10 0x880240
 
-	float Damage;	// +0x0C  // NAME 2 gen: the client's Print text 'Damage='
+	float Damage;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Damage='
 	float Modifer;	// +0x10  // NAME 2 gen: the client's Print text 'Modifer='
 	int Type;	// +0x14  // NAME 2 gen: the client's Print text 'Type='
-	int Inflicted;	// +0x18  // NAME 2 gen: the client's Print text 'Inflicted='
-	int Source;	// +0x1C  // NAME 2 gen: the client's Print text 'Source='
-	int Victim;	// +0x20  // NAME 2 gen: the client's Print text 'Victim='
+	int Inflicted;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Inflicted='
+	int Source;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Source='
+	int Victim;	// +0x20  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Victim='
 };
 
 #endif

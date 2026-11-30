@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 74 (0x004A, CREATE_ATTACHMENT): vtable 0xB09C74, constructor 0x876B30, 0x20 bytes
-class CreateAttachmentPacketClass : public UnknownPacketBaseClass
+class CreateAttachmentPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	CreateAttachmentPacketClass(int unknown0c, int parent_id, int child_id, int unknown18);	// 0x876A20  // NAME 2: the stores (no caller left)
+	CreateAttachmentPacketClass(int unknown0c, int parent_id, int child_id, int unknown18);	// 0x876A20  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	CreateAttachmentPacketClass(PacketClass *raw);	// 0x876B30
 	virtual PacketClass *Encode();	// +0x04 0x876BD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733BB0 (cpacket.cpp)
@@ -31,8 +31,8 @@ public:
 	virtual int Get_Channel() { return(Unknown1C); }	// +0x18 0x876AC0
 
 	int Unknown0C;	// +0x0C (the sending constructor's first argument, Unknown1C's channel)
-	int Parent_ID;	// +0x10  // NAME 2 gen: the client's Print text 'Parent_ID='
-	int Child_ID;	// +0x14  // NAME 2 gen: the client's Print text 'Child_ID='
+	int Parent_ID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Parent_ID='
+	int Child_ID;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Child_ID='
 	int Unknown18;	// +0x18
 	int Unknown1C;	// +0x1C
 };

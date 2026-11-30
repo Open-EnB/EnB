@@ -32,7 +32,7 @@ public:
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89E630
 
 	time_t Time;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Time='
-	unsigned char Color;	// +0x10 (1 byte as it is)  // NAME 2 gen: the client's Print text 'Color='
+	unsigned char Color;	// +0x10 (1 byte as it is)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Color='
 };
 
 #endif

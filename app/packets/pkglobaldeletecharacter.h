@@ -18,10 +18,10 @@
 #include "pk.h"
 
 // opcode 113 (0x0071, GLOBAL_DELETE_CHARACTER): vtable 0xB09460, constructor 0x864820, 0x14 bytes
-class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name GLOBAL_DELETE_CHARACTER (the Net-7 opcode table; no structure check)
+class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_DELETE_CHARACTER (the Net-7 opcode table; no structure check)
 {
 public:
-	GlobalDeleteCharacterPacketClass(int slot);	// 0x8647B0 (LoginTaskClass's delete step)  // NAME 1 [slot]: the login task's selected slot
+	GlobalDeleteCharacterPacketClass(int slot);	// 0x8647B0 (LoginTaskClass's delete step)  // NAME 3 agree qwen+sonnet [slot]: the login task's selected slot
 	GlobalDeleteCharacterPacketClass(PacketClass *raw);	// 0x864820
 	virtual PacketClass *Encode();	// +0x04 0x8648D0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8688B0 (clientstub.cpp l.239)

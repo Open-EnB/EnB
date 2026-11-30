@@ -4,7 +4,7 @@
 
 InitRenderStatePacketClass::InitRenderStatePacketClass(int game_id, int render_state_id, int link_id) : GameID(game_id), RenderStateID(render_state_id), LinkID(link_id)
 {
-	Unknown18 = Unknown_14(game_id, -1);
+	Channel = Unknown_14(game_id, -1);
 }
 
 InitRenderStatePacketClass::InitRenderStatePacketClass(PacketClass *raw)

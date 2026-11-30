@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 41 (0x0029, ITEM_STATE): vtable 0xB0AEC4, constructor 0x895CA0, 0x18 bytes
-class ItemStatePacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
+class ItemStatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
 {
 public:
-	ItemStatePacketClass(int id, int inventory, int slot, int state, bool bool_val);	// 0x895C00 (the auto fire option 0x52B160)  // NAME 1 [id, inventory, slot, state, bool_val]: the members'
+	ItemStatePacketClass(int id, int inventory, int slot, int state, bool bool_val);	// 0x895C00 (the auto fire option 0x52B160)  // NAME 3 agree qwen+sonnet [id 1 neutral, inventory 1 neutral, slot 1 neutral, state 1 neutral, bool_val 1 neutral]: the members'
 	ItemStatePacketClass(PacketClass *raw);	// 0x895CA0
 	virtual PacketClass *Encode();	// +0x04 0x895D70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D70 (clientstub.cpp l.59)
@@ -30,9 +30,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x895E80
 
 	int ID;	// +0x0C  // NAME 2 gen: the client's Print text 'ID='
-	int State;	// +0x10  // NAME 2 gen: the client's Print text 'State='
+	int State;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'State='
 	char BoolVal;	// +0x14  // NAME 2 gen: the client's Print text 'BoolVal='
-	char Inventory;	// +0x15  // NAME 2 gen: the client's Print text 'Inventory='
+	char Inventory;	// +0x15  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Inventory='
 	char Slot;	// +0x16  // NAME 2 gen: the client's Print text 'Slot='
 	char Unknown17[0x1];	// +0x17
 };

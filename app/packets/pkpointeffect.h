@@ -38,7 +38,7 @@ public:
 
 	int EffectID;	// +0x0C (flag 0)  // NAME 2 gen: the client's Print text 'EffectID='
 	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 2 gen: the client's Print text 'TimeStamp='
-	int GameID;	// +0x14  // NAME 2 gen: the client's Print text 'GameID='
+	int GameID;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	short Duration;	// +0x18 (flag 2; -1 for a negative one)  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x1A  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
@@ -59,7 +59,7 @@ public:
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
-	Vector3 Location;	// +0x14  // NAME 2 gen: the client's Print text 'Location='
+	Vector3 Location;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Location='
 	short Duration;	// +0x20  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x22  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x24  // NAME 2 gen: the client's Print text 'Scale='
@@ -143,7 +143,7 @@ public:
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
-	Vector3 TargetPoint;	// +0x2C (printed as '{...}')  // NAME 2 gen: the client's Print text 'TargetPoint='
+	Vector3 TargetPoint;	// +0x2C (printed as '{...}')  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TargetPoint='
 	short Duration;	// +0x38  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x3A  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x3C  // NAME 2 gen: the client's Print text 'Scale='
@@ -169,7 +169,7 @@ public:
 	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
 	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
-	short DurationLinkedEffectDescID;	// +0x30  // NAME 2 gen: the client's Print text 'DurationLinkedEffectDescID='
+	short DurationLinkedEffectDescID;	// +0x30  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DurationLinkedEffectDescID='
 	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
 	short Unknown34;	// +0x34 (not printed)
 	short Unknown36;	// +0x36 (not printed)
@@ -182,19 +182,19 @@ public:
 };
 
 // opcode 15 (0x000F, REMOVE_EFFECT): vtable 0xB0A4FC, constructor 0x885E30, 0x14 bytes
-class RemoveEffectPacketClass : public UnknownPacketBaseClass
+class RemoveEffectPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	RemoveEffectPacketClass(int effect_id, int game_id);	// 0x885D30  // NAME 2: the stores (no caller left)
+	RemoveEffectPacketClass(int effect_id, int game_id);	// 0x885D30  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	RemoveEffectPacketClass(PacketClass *raw);	// 0x885E30
 	virtual PacketClass *Encode();	// +0x04 0x885EC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735D50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885F80
 	virtual int Print(char *buffer, int len);	// +0x10 0x885FA0
-	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x885DC0
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885DC0
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
-	int Unknown10;	// +0x10
+	int Channel;	// +0x10	// NAME 3 agree qwen+sonnet; was Unknown10
 };
 
 #endif

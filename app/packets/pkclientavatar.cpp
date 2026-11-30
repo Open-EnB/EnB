@@ -5,7 +5,7 @@
 
 ClientAvatarPacketClass::ClientAvatarPacketClass(int avatar_id) : AvatarID(avatar_id)
 {
-	Unknown10 = Unknown_14(avatar_id, -1);
+	Channel = Unknown_14(avatar_id, -1);
 }
 
 ClientAvatarPacketClass::ClientAvatarPacketClass(PacketClass *raw)

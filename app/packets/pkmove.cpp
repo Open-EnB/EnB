@@ -2,7 +2,7 @@
 #include "pkmove.h"
 #include <stdio.h>
 
-static char *MoveTypeNames[] = {	// 0xBB56F4 (Print's MoveType; the client's own missing comma joins two names)  // NAME 2: what it holds
+static char *MoveTypeNames[] = {	// 0xBB56F4 (Print's MoveType; the client's own missing comma joins two names)  // NAME 3 agree qwen+sonnet: what it holds
 	"Move_Forward",
 	"Move_Backward",
 	"Move_Run",

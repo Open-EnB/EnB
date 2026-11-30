@@ -56,8 +56,8 @@ bool NoteListPacketClass::Add_Note(int unknown00, long unknown04, const char *un
 	return(true);
 }
 
-NoteContentPacketClass::NoteContentPacketClass(long unknown0c, const char *unknown10, const char *unknown54) :
-	Unknown0C(unknown0c),
+NoteContentPacketClass::NoteContentPacketClass(long note_id, const char *unknown10, const char *unknown54) :
+	Unknown0C(note_id),
 	Unknown54(0)
 {
 	Bounded_Strcpy(Unknown10, sizeof(Unknown10), unknown10);

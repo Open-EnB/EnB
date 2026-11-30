@@ -34,7 +34,7 @@ public:
 
 	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
 	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
-	unsigned char Color;	// +0x12  // NAME 2 gen: the client's Print text 'Color='
+	unsigned char Color;	// +0x12  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Color='
 	bool Owned;	// +0x13 (String new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means
 };
 

@@ -36,10 +36,10 @@ public:
 };
 
 // opcode 227 (0x00E3, ?): vtable 0xB09528, constructor 0x865630, 0x28 bytes
-class GlobalLockRequestPacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockRequest'
+class GlobalLockRequestPacketClass : public GlobalLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GlobalLockRequest'
 {
 public:
-	GlobalLockRequestPacketClass(__int64 a, int b, int x);	// 0x865590
+	GlobalLockRequestPacketClass(__int64 a, int b, int x);	// 0x865590	// NAME 3 agree qwen+sonnet
 	GlobalLockRequestPacketClass(PacketClass *raw);	// 0x865630
 	virtual PacketClass *Encode();	// +0x04 0x865710  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8694E0 (clientstub.cpp l.434)
@@ -50,10 +50,10 @@ public:
 };
 
 // opcode 228 (0x00E4, ?): vtable 0xB0955C, constructor 0x8658D0, 0x28 bytes
-class GlobalLockResponsePacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockResponse'
+class GlobalLockResponsePacketClass : public GlobalLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GlobalLockResponse'
 {
 public:
-	GlobalLockResponsePacketClass(int x, __int64 a, int b);	// 0x865830
+	GlobalLockResponsePacketClass(int x, __int64 a, int b);	// 0x865830	// NAME 3 agree qwen+sonnet
 	GlobalLockResponsePacketClass(PacketClass *raw);	// 0x8658D0
 	virtual PacketClass *Encode();	// +0x04 0x8659B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869510 (clientstub.cpp l.437)
@@ -64,10 +64,10 @@ public:
 };
 
 // opcode 229 (0x00E5, ?): vtable 0xB09590, constructor 0x865B50, 0x20 bytes
-class GlobalLockReleasePacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockRelease'
+class GlobalLockReleasePacketClass : public GlobalLockBasePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GlobalLockRelease'
 {
 public:
-	GlobalLockReleasePacketClass(__int64 a);	// 0x865AD0
+	GlobalLockReleasePacketClass(__int64 a);	// 0x865AD0	// NAME 3 agree qwen+sonnet
 	GlobalLockReleasePacketClass(PacketClass *raw);	// 0x865B50
 	virtual PacketClass *Encode();	// +0x04 0x865C10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869540 (clientstub.cpp l.440)

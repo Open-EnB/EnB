@@ -1543,7 +1543,7 @@ void AvatarClass::Unknown_781800(ChatStreamClass *stream)
 {
 	Unknown0E8.Unknown_4C44A0();
 	void *data = stream->Unknown04;
-	Unknown0E8.Unknown_4C44E0(data, stream->Unknown_04());
+	Unknown0E8.Unknown_4C44E0(data, stream->Get_Size());
 }
 
 // 0x781840

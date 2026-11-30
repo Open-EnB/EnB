@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 134 (0x0086, MISSION_FORFEIT): vtable 0xB0B284, constructor 0x89C6C0, 0x14 bytes
-class MissionForfeitPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name MISSION_FORFEIT (the Net-7 opcode table; no structure check)
+class MissionForfeitPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name MISSION_FORFEIT (the Net-7 opcode table; no structure check)
 {
 public:
-	MissionForfeitPacketClass(int playerid, int id);	// 0x89C640
+	MissionForfeitPacketClass(int playerid, int id);	// 0x89C640	// NAME 3 agree qwen+sonnet
 	MissionForfeitPacketClass(PacketClass *raw);	// 0x89C6C0
 	virtual PacketClass *Encode();	// +0x04 0x89C760  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8687C0 (clientstub.cpp l.224)

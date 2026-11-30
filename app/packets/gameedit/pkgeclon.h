@@ -29,10 +29,10 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x85E170
 	virtual int Print(char *buffer, int len);	// +0x10 0x85E190
 
-	int GameID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'GameID='
-	Matrix3D Transform;	// +0x10 (0x30 bytes as they are)  // NAME 2: what it holds (twelve floats, copied whole)
+	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	Matrix3D Transform;	// +0x10 (0x30 bytes as they are)  // NAME 3 agree qwen+sonnet: what it holds (twelve floats, copied whole)
 	int NewNameSize;	// +0x40 (the name's length without its 0)  // NAME 2: what it holds
-	char *NewName;	// +0x44 (nstrdup'd by the value constructor; not deleted)  // NAME 2 builder: the client's assert 'new_name' and Print text 'NewName='
+	char *NewName;	// +0x44 (nstrdup'd by the value constructor; not deleted)  // NAME 3 agree qwen+sonnet: the client's assert 'new_name' and Print text 'NewName='
 };
 
 // 0x7546 (30022, not in the packet switch: sent only): vtable 0xB08E88, constructor 0x85E2D0, 0x20 bytes
@@ -48,8 +48,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x85E580
 
 	bool CloneSuccess;	// +0x0C  // NAME 2 gen: the client's Print text 'CloneSuccess='
-	int OriginalGameID;	// +0x10  // NAME 2 gen: the client's Print text 'OriginalGameID='
-	int CloneGameID;	// +0x14  // NAME 2 gen: the client's Print text 'CloneGameID='
+	int OriginalGameID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OriginalGameID='
+	int CloneGameID;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'CloneGameID='
 	int Size;	// +0x18 (ErrorMsg's bytes with its 0)  // NAME 2 gen: the client's Print text 'Size='
 	char *ErrorMsg;	// +0x1C  // NAME 2 builder: the client's assert 'ErrorMsg' and Print text 'ErrorMsg='
 };

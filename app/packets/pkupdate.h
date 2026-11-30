@@ -60,16 +60,16 @@ public:
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	Vector3 Position;	// +0x14  // NAME 2 builder: the client's assert 'Position.Is_Valid()'
 	Quaternion Orientation;	// +0x20  // NAME 2 builder: the client's assert 'Orientation.Is_Valid()'
-	Vector3 Velocity;	// +0x30  // NAME 2 builder: the client's assert 'Velocity.Is_Valid()'
+	Vector3 Velocity;	// +0x30  // NAME 3 agree qwen+sonnet: the client's assert 'Velocity.Is_Valid()'
 	int Channel;	// +0x3C (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x40 (not in the message)  // NAME 2: Get_Priority returns it
 };
 
 // opcode 70 (0x0046, COMPONENT_POSITIONAL_UPDATE): vtable 0xB0C1A0, constructor 0x8AE240, 0x54 bytes
-class ComponentPositionalUpdatePacketClass : public SimplePositionalUpdatePacketClass  // NAME 2 gen: the client's Print text 'Component_Positional_Update'
+class ComponentPositionalUpdatePacketClass : public SimplePositionalUpdatePacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Component_Positional_Update'
 {
 public:
-	ComponentPositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel, float imparted_decay, float tractor_speed, int tractor_id, int tractor_effect_id);	// 0x8AE130
+	ComponentPositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel, float imparted_decay, float tractor_speed, int tractor_id, int tractor_effect_id);	// 0x8AE130	// NAME 3 agree qwen+sonnet
 	ComponentPositionalUpdatePacketClass(PacketClass *raw);	// 0x8AE240
 	virtual PacketClass *Encode();	// +0x04 0x8AE2E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734BF0 (cpacket.cpp)
@@ -77,19 +77,19 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AE3D0
 	protected: virtual int Get_Type(); public:	// +0x28 0x8AE350
 
-	int Print_Tractor(char *buffer, int len);	// 0x8AE390 (Print's second half, inlined there)  // NAME 2: what it prints
+	int Print_Extra(char *buffer, int len);	// 0x8AE390 (Print's second half, inlined there)  // NAME 3 agree qwen+sonnet; was Print_Tractor: what it prints
 
-	float ImpartedDecay;	// +0x44  // NAME 2 gen: the client's Print text 'ImpartedDecay='
-	float TractorSpeed;	// +0x48  // NAME 2 gen: the client's Print text 'TractorSpeed='
-	int TractorID;	// +0x4C  // NAME 2 gen: the client's Print text 'TractorID='
-	int TractorEffectID;	// +0x50  // NAME 2 gen: the client's Print text 'TractorEffectID='
+	float ImpartedDecay;	// +0x44  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ImpartedDecay='
+	float TractorSpeed;	// +0x48  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TractorSpeed='
+	int TractorID;	// +0x4C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TractorID='
+	int TractorEffectID;	// +0x50  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TractorEffectID='
 };
 
 // opcode 65 (0x0041, FORMATION_POSITIONAL_UPDATE): vtable 0xB0C1D4, constructor 0x8AE5C0, 0x24 bytes
-class FormationPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'FormationPositionalUpdate'
+class FormationPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'FormationPositionalUpdate'
 {
 public:
-	FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset);	// 0x8AE4B0
+	FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset);	// 0x8AE4B0	// NAME 3 agree qwen+sonnet
 	FormationPositionalUpdatePacketClass(PacketClass *raw);	// 0x8AE5C0
 	virtual PacketClass *Encode();	// +0x04 0x8AE690  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734740 (cpacket.cpp)
@@ -97,8 +97,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AE790
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	int LeaderID;	// +0x10  // NAME 2 gen: the client's Print text 'LeaderID='
-	Vector3 Offset;	// +0x14  // NAME 2 gen: the client's Print text 'Offset='
+	int LeaderID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'LeaderID='
+	Vector3 Offset;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Offset='
 	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
 };
 
@@ -120,18 +120,18 @@ public:
 	virtual int Get_Type();	// +0x2C 0x8AD200  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int Get_Size(unsigned int flags);	// 0x8AD220 (the payload's bytes for these flags)  // NAME 2: what it returns
-	unsigned int Get_Flags();	// 0x8AD300 (the bit of each field that differs from its default)  // NAME 2: what it returns
-	bool Has_Current_Speed() const;	// 0x8AD690 (flag 0; inlined in Get_Flags)  // NAME 2: what it tests
-	bool Has_Set_Speed();	// 0x8AD6C0 (flag 1)  // NAME 2: what it tests
-	bool Has_Acceleration() const;	// 0x8AD6F0 (flag 2)  // NAME 2: what it tests
+	unsigned int Get_Flags();	// 0x8AD300 (the bit of each field that differs from its default)  // NAME 3 agree qwen+sonnet: what it returns
+	bool Has_Current_Speed() const;	// 0x8AD690 (flag 0; inlined in Get_Flags)  // NAME 3 agree qwen+sonnet: what it tests
+	bool Has_Set_Speed();	// 0x8AD6C0 (flag 1)  // NAME 3 agree qwen+sonnet: what it tests
+	bool Has_Acceleration() const;	// 0x8AD6F0 (flag 2)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Has_Rot_Y();	// 0x8AD730 (flag 3)	// NAME 5 thunk probable; was Has_RotY: what it tests
 	bool Has_Desired_Y();	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Has_Rot_Z();	// 0x8AD7E0 (flag 5)	// NAME 5 thunk probable; was Has_RotZ: what it tests
 	bool Has_Desired_Z();	// 0x8AD810 (flag 6: not the default, +-1000 by RotZ's sign)	// NAME 5 thunk probable; was Has_DesiredZ: what it tests
 	bool Has_Imparted_Motion();	// 0x8AD890 (flag 7: ImpartedVelocity, -Spin, -Roll, -Pitch)	// NAME 5 thunk probable; was Has_Imparted: what it tests
-	bool Has_Update_Period() const;	// 0x8AD980 (flag 8: not 500)  // NAME 2: what it tests
+	bool Has_Update_Period() const;	// 0x8AD980 (flag 8: not 500)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Is_Moving();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 5: thunk order probable, binary.md 5.11
-	AdvancedPositionalUpdatePacketClass *Clone();	// 0x8ADBA0 (never called: a new copy)  // NAME 2: what it does
+	AdvancedPositionalUpdatePacketClass *Clone();	// 0x8ADBA0 (never called: a new copy)  // NAME 3 agree qwen+sonnet: what it does
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
@@ -141,15 +141,15 @@ public:
 	float SetSpeed;	// +0x34 (flag 1; CurrentSpeed when absent) (named by the client's assert)
 	float Acceleration;	// +0x38 (flag 2) (named by the client's assert)
 	float RotY;	// +0x3C (flag 3) (named by the client's assert)
-	float DesiredY;	// +0x40 (flag 4)  // NAME 2 gen: the client's Print text 'DesiredY='
+	float DesiredY;	// +0x40 (flag 4)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DesiredY='
 	float RotZ;	// +0x44 (flag 5) (named by the client's assert)
-	float DesiredZ;	// +0x48 (flag 6)  // NAME 2 gen: the client's Print text 'DesiredZ='
+	float DesiredZ;	// +0x48 (flag 6)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'DesiredZ='
 	Vector3 ImpartedVelocity;	// +0x4C (flag 7) (named by the client's assert)
 	float ImpartedSpin;	// +0x58 (flag 7) (named by the client's assert)
 	float ImpartedRoll;	// +0x5C (flag 7) (named by the client's assert)
 	float ImpartedPitch;	// +0x60 (flag 7) (named by the client's assert)
-	unsigned int MovementID;	// +0x64  // NAME 2 gen: the client's Print text 'MovementID='
-	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 2 gen: the client's Print text 'UpdatePeriod='
+	unsigned int MovementID;	// +0x64  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MovementID='
+	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UpdatePeriod='
 	int Channel;	// +0x6C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x70 (not read from the message)  // NAME 2: Get_Priority returns it
 };
@@ -170,13 +170,13 @@ public:
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	Vector3 Position;	// +0x14 (the constructor 0x8ADCC0 copies a const Vector3 &; Print leaves it out)  // NAME 2: AdvancedPositionalUpdatePacketClass's Position at the same offset
-	int OrbitID;	// +0x20  // NAME 2 gen: the client's Print text 'OrbitID='
-	float OrbitDist;	// +0x24  // NAME 2 gen: the client's Print text 'OrbitDist='
-	float OrbitAngle;	// +0x28  // NAME 2 gen: the client's Print text 'OrbitAngle='
-	float OrbitRate;	// +0x2C  // NAME 2 gen: the client's Print text 'OrbitRate='
-	float RotateAngle;	// +0x30  // NAME 2 gen: the client's Print text 'RotateAngle='
-	float RotateRate;	// +0x34  // NAME 2 gen: the client's Print text 'RotateRate='
-	float TiltAngle;	// +0x38  // NAME 2 gen: the client's Print text 'TiltAngle='
+	int OrbitID;	// +0x20  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OrbitID='
+	float OrbitDist;	// +0x24  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OrbitDist='
+	float OrbitAngle;	// +0x28  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OrbitAngle='
+	float OrbitRate;	// +0x2C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OrbitRate='
+	float RotateAngle;	// +0x30  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RotateAngle='
+	float RotateRate;	// +0x34  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RotateRate='
+	float TiltAngle;	// +0x38  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TiltAngle='
 };
 
 #endif

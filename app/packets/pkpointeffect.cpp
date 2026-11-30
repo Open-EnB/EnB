@@ -2,10 +2,10 @@
 #include "pkpointeffect.h"
 #include <stdio.h>
 
-const float DefaultScale = 1.0f;	// 0xB0A394: the effects' default Scale  // NAME 2: what it holds
-static Vector3 DefaultHSVShift(0.0f, 0.0f, 0.0f);	// 0xBF4150 (its initialiser 0x8826B0 opens the object)  // NAME 2: what it holds
-static Vector3 DefaultTargetOffset(0.0f, 0.0f, 0.0f);	// 0xBF4160 (its initialiser 0x8826E0)  // NAME 2: what it holds
-const float DefaultSpeedup = 1.0f;	// 0xB0A398: the effects' default Speedup  // NAME 2: what it holds
+const float DefaultScale = 1.0f;	// 0xB0A394: the effects' default Scale  // NAME 3 agree qwen+sonnet: what it holds
+static Vector3 DefaultHSVShift(0.0f, 0.0f, 0.0f);	// 0xBF4150 (its initialiser 0x8826B0 opens the object)  // NAME 3 agree qwen+sonnet: what it holds
+static Vector3 DefaultTargetOffset(0.0f, 0.0f, 0.0f);	// 0xBF4160 (its initialiser 0x8826E0)  // NAME 3 agree qwen+sonnet: what it holds
+const float DefaultSpeedup = 1.0f;	// 0xB0A398: the effects' default Speedup  // NAME 3 agree qwen+sonnet: what it holds
 
 
 ObjectEffectPacketClass::ObjectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int game_id, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift) :
@@ -499,7 +499,7 @@ int ObjectToObjectDurationLinkedEffectPacketClass::Print(char *buffer, int)
 
 RemoveEffectPacketClass::RemoveEffectPacketClass(int effect_id, int game_id) : EffectID(effect_id)
 {
-	Unknown10 = Unknown_14(game_id, -1);
+	Channel = Unknown_14(game_id, -1);
 }
 
 RemoveEffectPacketClass::RemoveEffectPacketClass(PacketClass *raw)

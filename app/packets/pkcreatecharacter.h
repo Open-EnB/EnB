@@ -20,10 +20,10 @@
 #include "..\shared\shipcust_desc.h"
 
 // opcode 72 (0x0048, ?): vtable 0xB08D64, constructor 0x85C5F0, 0x2E0 bytes
-class CreateCharacterPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Create Character' (opcode 0x0048)
+class CreateCharacterPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Create Character' (opcode 0x0048)
 {
 public:
-	CreateCharacterPacketClass(PacketClass *raw);	// 0x85C5F0
+	CreateCharacterPacketClass(PacketClass *raw);	// 0x85C5F0	// NAME 3 agree qwen+sonnet
 	virtual ~CreateCharacterPacketClass();	// +0x00 0x85C7D0 / 0x85CF80
 	CreateCharacterPacketClass(int unknown0C, int unknown10, const char *name, __int64 unknown60, const AvatarDescriptionClass *desc, const ShipCustDescClass &ship, bool unknown14);	// 0x85C800
 	virtual PacketClass *Encode();	// +0x04 0x85D000  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -35,7 +35,7 @@ public:
 	int Unknown0C;	// +0x0C  // NAME 1: neutral (D10)
 	int Unknown10;	// +0x10  // NAME 1: neutral (D10)
 	int Unknown14;	// +0x14 (the value constructor's bool)  // NAME 1: neutral (D10)
-	char Name[0x41];	// +0x18 (0x41 bytes on the wire)  // NAME 1: what the value constructor copies into it (a string)
+	char Name[0x41];	// +0x18 (0x41 bytes on the wire)  // NAME 3 agree qwen+sonnet: what the value constructor copies into it (a string)
 	__int64 Unknown60;	// +0x60  // NAME 1: neutral (D10)
 	AvatarDescriptionClass Desc;	// +0x68  // NAME 2: what it holds
 	ShipCustDescClass Ship;	// +0x174  // NAME 2: what it holds

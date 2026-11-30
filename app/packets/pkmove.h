@@ -29,8 +29,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x89D2A0
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x89D0C0
 
-	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	char MoveType;	// +0x10 (MoveTypeNames' index)  // NAME 2 gen: the client's Print text 'MoveType='
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	char MoveType;	// +0x10 (MoveTypeNames' index)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MoveType='
 };
 
 #endif

@@ -26,7 +26,7 @@ struct SubPartStruct  // NAME 2: what it holds (the assert's 'SubParts')
 	SubPartStruct() {}
 
 	std::string Name;	// +0x00 (sent as a string)  // NAME 2: what it holds
-	int Value;			// +0x10 (network order)  // NAME 2: what it holds
+	int Value;			// +0x10 (network order)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // opcode 180 (0x00B4, SUBPARTS): vtable 0xB09BE4, constructor 0x8756B0, 0x24 bytes
@@ -45,8 +45,8 @@ public:
 	int Get_Count();	// 0x875A40  // NAME 2: what it returns
 	const SubPartStruct &Get(unsigned int index);	// 0x875A80 (an empty one out of range)  // NAME 2: what it returns
 
-	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
-	int Channel;	// +0x10 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 2: Get_Channel returns it
+	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	int Channel;	// +0x10 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 	std::vector<SubPartStruct> SubParts;	// +0x14  // NAME 5: the client's assert 'index >= SubParts.size()'
 };
 

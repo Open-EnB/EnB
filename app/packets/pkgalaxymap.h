@@ -35,7 +35,7 @@ public:
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
 	char *Data;	// +0x10 (new[] Size bytes)  // NAME 2 gen: the client's Print text 'Data='
 	int Size;	// +0x14  // NAME 2 gen: the client's Print text 'Size='
-	int Channel;	// +0x18 (the player id; read and sent by GalaxyMapRequestPacketClass only)  // NAME 2 gen: the client's Print text 'Channel(PlayerID)='
+	int Channel;	// +0x18 (the player id; read and sent by GalaxyMapRequestPacketClass only)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Channel(PlayerID)='
 };
 
 // opcode 152 (0x0098, GALAXY_MAP_REQUEST): vtable 0xB09960, constructor 0x871350, 0x20 bytes

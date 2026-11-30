@@ -51,7 +51,7 @@ public:
 	virtual int Get_Type() { return(104); }	// +0x28 0x887D40  // NAME 2: as GadgetPacketClass's
 	virtual const char *Get_Name() { return("Request Gadget Control"); }	// +0x2C 0x887D60  // NAME 2: as GadgetPacketClass's
 
-	int Unknown18;	// +0x18 (4 bytes as they are)
+	int AvatarID;	// +0x18 (4 bytes as they are)	// NAME 3 agree qwen+sonnet; was Unknown18
 };
 
 #endif

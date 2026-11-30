@@ -36,13 +36,13 @@ public:
 	virtual const char *Get_Name() = 0;	// +0x2C  // NAME 2: what the derived classes' return (a name)
 	char *Get_String() { return(String); }	// inline (the handlers 32-34 read it)  // NAME 2: what it returns
 	int Get_Time_MS() { return(TimeMS); }	// inline  // NAME 2: what it returns
-	char *Get_Ephemeral_Type() { return(Ephemeral_Type); }	// inline  // NAME 2: what it returns
-	int Get_Display_Priority() { return(Display_Priority); }	// inline  // NAME 2: what it returns
+	char *Get_Ephemeral_Type() { return(Ephemeral_Type); }	// inline  // NAME 3 agree qwen+sonnet: what it returns
+	int Get_Display_Priority() { return(Display_Priority); }	// inline  // NAME 3 agree qwen+sonnet: what it returns
 
 	char *String;	// +0x0C (new[]'d)  // NAME 2 gen: the client's Print text 'String='
-	char *Ephemeral_Type;	// +0x10 (new[]'d)  // NAME 2 gen: the client's Print text 'Ephemeral_Type='
+	char *Ephemeral_Type;	// +0x10 (new[]'d)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Ephemeral_Type='
 	int TimeMS;	// +0x14  // NAME 2 gen: the client's Print text 'TimeMS='
-	int Display_Priority;	// +0x18  // NAME 2 gen: the client's Print text 'Display_Priority='
+	int Display_Priority;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Display_Priority='
 };
 
 // The three message lines: their constructors are inlined over the base's where the packet switch

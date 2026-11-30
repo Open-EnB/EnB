@@ -17995,5 +17995,72 @@
   "symbol": "??1TargetGeneratorFlagEntryStruct@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TargetGeneratorFlagStruct::~TargetGeneratorFlagStruct",
   "replaces": "??1TargetGeneratorFlagStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x4C43F0",
+  "symbol": "?Get_Size@ChatStreamClass@@UAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChatStreamClass::Unknown_04",
+  "replaces": "?Unknown_04@ChatStreamClass@@UAEHXZ"
+ },
+ {
+  "address": "0x861760",
+  "symbol": "??0GameEditorPositionalUpdatePacketClass@@QAE@HABVMatrix3D@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Packet_7532Class",
+  "replaces": "??0Packet_7532Class@@QAE@HABVMatrix3D@@@Z"
+ },
+ {
+  "address": "0x861800",
+  "symbol": "??_GGameEditorPositionalUpdatePacketClass@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::scalar deleting dtor",
+  "replaces": "??_GPacket_7532Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x861830",
+  "symbol": "??0GameEditorPositionalUpdatePacketClass@@QAE@PAVPacketClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Packet_7532Class",
+  "replaces": "??0Packet_7532Class@@QAE@PAVPacketClass@@@Z"
+ },
+ {
+  "address": "0x861960",
+  "symbol": "??1GameEditorPositionalUpdatePacketClass@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::~Packet_7532Class",
+  "replaces": "??1Packet_7532Class@@UAE@XZ"
+ },
+ {
+  "address": "0x861980",
+  "symbol": "?Encode@GameEditorPositionalUpdatePacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Encode",
+  "replaces": "?Encode@Packet_7532Class@@UAEPAVPacketClass@@XZ"
+ },
+ {
+  "address": "0x861A90",
+  "symbol": "?Get_Data_Size@GameEditorPositionalUpdatePacketClass@@UAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Get_Data_Size",
+  "replaces": "?Get_Data_Size@Packet_7532Class@@UAEHXZ"
+ },
+ {
+  "address": "0x861AB0",
+  "symbol": "?Print@GameEditorPositionalUpdatePacketClass@@UAEHPADH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Print",
+  "replaces": "?Print@Packet_7532Class@@UAEHPADH@Z"
+ },
+ {
+  "address": "0x861AE0",
+  "symbol": "?Process_Packet@GameEditorPositionalUpdatePacketClass@@UAE_NPAX@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Packet_7532Class::Process_Packet",
+  "replaces": "?Process_Packet@Packet_7532Class@@UAE_NPAX@Z"
+ },
+ {
+  "address": "0x8AE390",
+  "symbol": "?Print_Extra@ComponentPositionalUpdatePacketClass@@QAEHPADH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ComponentPositionalUpdatePacketClass::Print_Tractor",
+  "replaces": "?Print_Tractor@ComponentPositionalUpdatePacketClass@@QAEHPADH@Z"
+ },
+ {
+  "address": "0xB09248",
+  "symbol": "??_7GameEditorPositionalUpdatePacketClass@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Packet_7532Class@@6B@",
+  "replaces": "??_7Packet_7532Class@@6B@",
+  "kind": "vtable"
  }
 ]

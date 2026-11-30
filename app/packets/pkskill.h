@@ -31,7 +31,7 @@ public:
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
-	int SkillIndex;	// +0x14  // NAME 2 gen: the client's Print text 'SkillIndex='
+	int SkillIndex;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SkillIndex='
 };
 
 // opcode 88 (0x0058, SKILL_ABILITY): vtable 0xB0BA78, constructor 0x8A4CF0, 0x18 bytes
@@ -47,7 +47,7 @@ public:
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
-	int AbilityIndex;	// +0x14  // NAME 2 gen: the client's Print text 'AbilityIndex='
+	int AbilityIndex;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AbilityIndex='
 };
 
 #endif

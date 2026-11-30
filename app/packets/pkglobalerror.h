@@ -19,10 +19,10 @@
 #include <string>
 
 // opcode 117 (0x0075, GLOBAL_ERROR): vtable 0xB09490, constructor 0x864C90, 0x24 bytes
-class GlobalErrorPacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
+class GlobalErrorPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: the client's log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
 {
 public:
-	GlobalErrorPacketClass(int unknown0c, int error, const char *message);	// 0x864A10 (no message: the error's text, GlobalErrorStrings)
+	GlobalErrorPacketClass(int unknown0c, int error, const char *message);	// 0x864A10 (no message: the error's text, GlobalErrorStrings)	// NAME 3 agree qwen+sonnet
 	GlobalErrorPacketClass(PacketClass *raw);	// 0x864C90
 	virtual ~GlobalErrorPacketClass();	// +0x00 0x864C60 / 0x864E40
 	virtual PacketClass *Encode();	// +0x04 0x864EB0  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -31,8 +31,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x864FC0
 
 	int Unknown0C;	// +0x0C (network order)
-	int Error;	// +0x10 (network order; an index of GlobalErrorStrings)  // NAME 1: the log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
-	std::string Message;	// +0x14 (sent as a string)  // NAME 1: the same log
+	int Error;	// +0x10 (network order; an index of GlobalErrorStrings)  // NAME 3 agree qwen+sonnet: the log 'GlobalErrorPacketClass recv: %d : %d : %s' (tsk_login.cpp)
+	std::string Message;	// +0x14 (sent as a string)  // NAME 3 agree qwen+sonnet: the same log
 };
 
 #endif

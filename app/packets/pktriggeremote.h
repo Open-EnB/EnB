@@ -20,7 +20,7 @@
 // The emotes' names and sounds: file statics, so one copy in each object that includes this header (9 in retail:
 // co, cpacket, sclient, camera_manager, unknown_79d250, emote_data, clientstub, pk and pktriggeremote, binary.md
 // 5.10). Print reads its own object's names (0xBB4450), emote_data.cpp its own object's sounds (0xBA13D8).
-static char *EmoteNames[] = {	// NAME 2: what it holds (Print's Emote)
+static char *EmoteNames[] = {	// NAME 3 agree qwen+sonnet: what it holds (Print's Emote)
 	"Wave",
 	"Loop",
 	"Dive",
@@ -30,7 +30,7 @@ static char *EmoteNames[] = {	// NAME 2: what it holds (Print's Emote)
 	"Spin Left"
 };
 
-static char *EmoteSounds[] = {	// NAME 2: what it holds (EmoteDataClass plays them)
+static char *EmoteSounds[] = {	// NAME 3 agree qwen+sonnet: what it holds (EmoteDataClass plays them)
 	"wave.wav",
 	"loop.wav",
 	"loop.wav",
@@ -41,10 +41,10 @@ static char *EmoteSounds[] = {	// NAME 2: what it holds (EmoteDataClass plays th
 };
 
 // opcode 161 (0x00A1, TRIGGER_EMOTE): vtable 0xB0A52C, constructor 0x8860A0, 0x14 bytes
-class TriggerEmotePacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check)
+class TriggerEmotePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name TRIGGER_EMOTE (the Net-7 opcode table; no structure check)
 {
 public:
-	TriggerEmotePacketClass(int game_id, int emote);	// 0x886000
+	TriggerEmotePacketClass(int game_id, int emote);	// 0x886000	// NAME 3 agree qwen+sonnet
 	TriggerEmotePacketClass(PacketClass *raw);	// 0x8860A0
 	virtual PacketClass *Encode();	// +0x04 0x886140  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868C40 (clientstub.cpp l.296)
@@ -52,15 +52,15 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x886230
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x886050
 
-	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
 };
 
 // opcode 162 (0x00A2, NOTIFY_EMOTE): vtable 0xB0A55C, constructor 0x886380, 0x18 bytes
-class NotifyEmotePacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check)
+class NotifyEmotePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name NOTIFY_EMOTE (the Net-7 opcode table; no structure check)
 {
 public:
-	NotifyEmotePacketClass(int game_id, int emote);	// 0x886270
+	NotifyEmotePacketClass(int game_id, int emote);	// 0x886270	// NAME 3 agree qwen+sonnet
 	NotifyEmotePacketClass(PacketClass *raw);	// 0x886380
 	virtual PacketClass *Encode();	// +0x04 0x886420  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A8E0 (cpacket.cpp)
@@ -68,9 +68,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x886510
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x886310
 
-	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
-	int Channel;	// +0x14 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x14 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

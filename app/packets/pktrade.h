@@ -31,7 +31,7 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x8AB300
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x8AB2E0
 
-	int PartnerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PartnerID='
+	int PartnerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PartnerID='
 	bool Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='
 	char Unknown11[0x3];	// +0x11
 };

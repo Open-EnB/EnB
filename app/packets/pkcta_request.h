@@ -30,7 +30,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x86F2E0
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
-	int TargetID;	// +0x10  // NAME 2 gen: the client's Print text 'TargetID='
+	int TargetID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TargetID='
 	int RequestType;	// +0x14  // NAME 2 gen: the client's Print text 'RequestType='
 };
 
@@ -48,7 +48,7 @@ public:
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
 	int RequestType;	// +0x10  // NAME 2 gen: the client's Print text 'RequestType='
-	bool Success;	// +0x14  // NAME 2 gen: the client's Print text 'Success='
+	bool Success;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Success='
 };
 
 #endif

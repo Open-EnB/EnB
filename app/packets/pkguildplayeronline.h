@@ -45,7 +45,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x88F050 (its AccountID= shows PlayerID, as the client's)
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	std::string PlayerName;	// +0x18  // NAME 2 gen: the client's Print text 'PlayerName='
+	std::string PlayerName;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerName='
 	__int64 AccountID;	// +0x28  // NAME 2 gen: the client's Print text 'AccountID='
 };
 
@@ -63,9 +63,9 @@ public:
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	int Unknown18;	// +0x18 (4 bytes as they are; not printed)
-	std::string RankName;	// +0x1C  // NAME 2 gen: the client's Print text 'RankName='
-	Vector3 SameGuildTagColor;	// +0x2C (12 bytes as they are)  // NAME 2 gen: the client's Print text 'SameGuildTagColor='
-	Vector3 OtherGuildTagColor;	// +0x38 (12 bytes as they are)  // NAME 2 gen: the client's Print text 'OtherGuildTagColor='
+	std::string RankName;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RankName='
+	Vector3 SameGuildTagColor;	// +0x2C (12 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SameGuildTagColor='
+	Vector3 OtherGuildTagColor;	// +0x38 (12 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OtherGuildTagColor='
 	std::string NewGuildName;	// +0x44  // NAME 2 gen: the client's Print text 'NewGuildName='
 };
 
@@ -115,8 +115,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x88FBE0
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	int Contrib;	// +0x18 (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Contrib='
-	float Amount;	// +0x1C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Amount='
+	int Contrib;	// +0x18 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Contrib='
+	float Amount;	// +0x1C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Amount='
 };
 
 // opcode 196 (0x00C4, ?): vtable 0xB0AB24, constructor 0x88FE40, 0x38 bytes
@@ -131,8 +131,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8902D0
 	virtual int Print(char *buffer, int len);	// +0x10 0x890320
 
-	__int64 Leader;	// +0x10  // NAME 2 gen: the client's Print text 'Leader='
-	std::vector<__int64> Founders;	// +0x18 (a network-order count, then each)  // NAME 2 gen: the client's Print text 'Founders['
+	__int64 Leader;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Leader='
+	std::vector<__int64> Founders;	// +0x18 (a network-order count, then each)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Founders['
 	std::string GuildName;	// +0x28  // NAME 2 gen: the client's Print text 'GuildName='
 };
 
@@ -201,8 +201,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x891750
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	int MessageType;	// +0x18 (4 bytes as they are)  // NAME 2 gen: the client's Print text 'MessageType='
-	std::string OtherName;	// +0x1C  // NAME 2 gen: the client's Print text 'OtherName='
+	int MessageType;	// +0x18 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType='
+	std::string OtherName;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OtherName='
 	std::string GuildName;	// +0x2C  // NAME 2 gen: the client's Print text 'GuildName='
 };
 
@@ -238,7 +238,7 @@ public:
 	void Add(const std::string &name, int rank);	// 0x892AE0  // NAME 2: what it does (as GuildRankNamesSectorPacket's)
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
-	std::vector<GuildRankNameStruct> Ranks;	// +0x18 (a network-order count, then name and rank each)  // NAME 2: as GuildRankNamesSectorPacket's
+	std::vector<GuildRankNameStruct> Ranks;	// +0x18 (a network-order count, then name and rank each)  // NAME 3 agree qwen+sonnet: as GuildRankNamesSectorPacket's
 };
 
 // opcode 214 (0x00D6, ?): vtable 0xB0AC74, constructor 0x892180, 0x18 bytes
@@ -339,7 +339,7 @@ public:
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
 	MoneyClass NumCredits;	// +0x18 (8 bytes, through MoneyPacketDataClass)  // NAME 2 gen: the client's Print text 'NumCredits='
-	std::string Description;	// +0x20 (a 2-byte length, then the bytes)  // NAME 2 gen: the client's Print text 'Description='
+	std::string Description;	// +0x20 (a 2-byte length, then the bytes)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Description='
 };
 
 #endif

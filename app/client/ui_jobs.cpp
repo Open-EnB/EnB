@@ -661,7 +661,7 @@ void UIJobsClass::Unknown_5A3BC0(JobListPacketClass *packet)
 		JobStruct *job = *it;
 		UIJobsInfoStruct *info = new UIJobsInfoStruct;
 		info->Category = job->Unknown04;
-		info->Unknown04 = job->Unknown10;
+		info->Unknown04 = job->Title;
 		char buffer[16];
 		info->Unknown14 = itoa(job->Unknown0C, buffer, 10);
 		info->Unknown24 = job->Unknown20;

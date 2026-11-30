@@ -84,7 +84,7 @@ public:
 class GameEditorMovePacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	GameEditorMovePacketClass(int game_id, const Matrix3D &transform);	// 0x8601D0  // NAME 2 [transform]: what it is
+	GameEditorMovePacketClass(int game_id, const Matrix3D &transform);	// 0x8601D0  // NAME 3 agree qwen+sonnet [transform]: what it is
 	GameEditorMovePacketClass(PacketClass *raw);	// 0x8602C0
 	virtual PacketClass *Encode();	// +0x04 0x860360  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868280 (clientstub.cpp l.140)
@@ -92,7 +92,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x860450
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	Matrix3D Transform;	// +0x10 (sent as its 48 bytes; the value constructor copies it through Matrix3D's copy constructor)  // NAME 2: GameEditorMove's new transform
+	Matrix3D Transform;	// +0x10 (sent as its 48 bytes; the value constructor copies it through Matrix3D's copy constructor)  // NAME 3 agree qwen+sonnet: GameEditorMove's new transform
 };
 
 // 0x753B (30011, not in the packet switch: sent only): vtable 0xB090F8, constructor 0x860500, 0x18 bytes

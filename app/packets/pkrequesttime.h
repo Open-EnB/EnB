@@ -18,10 +18,10 @@
 #include "pk.h"
 
 // opcode 68 (0x0044, REQUEST_TIME): vtable 0xB0BFB8, constructor 0x8AADE0, 0x14 bytes
-class RequestTimePacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check)
+class RequestTimePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TIME (the Net-7 opcode table; no structure check)
 {
 public:
-	RequestTimePacketClass();	// 0x8AAD50
+	RequestTimePacketClass();	// 0x8AAD50	// NAME 3 agree qwen+sonnet
 	RequestTimePacketClass(PacketClass *raw);	// 0x8AADE0
 	virtual PacketClass *Encode();	// +0x04 0x8AAE70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867AD0 (clientstub.cpp l.17)

@@ -42,10 +42,10 @@ class Unknown_B0A794PacketClass : public UnknownPacketBaseClass  // NAME 1: neut
 {
 public:
 	int Get_Size(const GroupServerEntryStruct &entry);	// 0x888E10  // NAME 2: what it returns
-	bool Write(const GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E40  // NAME 2: what it does
+	bool Write(const GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E40  // NAME 3 agree qwen+sonnet: what it does
 	bool Read(GroupServerEntryStruct &entry, PacketClass *raw);	// 0x888E80  // NAME 2: what it does
 	int Get_Size(const std::vector<GroupServerEntryStruct> &list);	// 0x888EC0 (a 1-byte count, then the entries)
-	bool Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888F10
+	bool Write(const std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888F10	// NAME 3 agree qwen+sonnet
 	bool Read(std::vector<GroupServerEntryStruct> &list, PacketClass *raw);	// 0x888FB0
 };
 

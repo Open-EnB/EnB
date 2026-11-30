@@ -31,9 +31,9 @@ public:
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AE860
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	char Inventory;	// +0x10  // NAME 2 gen: the client's Print text 'Inventory='
+	char Inventory;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Inventory='
 	char Slot;	// +0x11  // NAME 2 gen: the client's Print text 'Slot='
-	char Unknown12[0x2];	// +0x12
+	char Wireframe[0x2];	// +0x12	// NAME 3 agree qwen+sonnet; was Unknown12
 };
 
 #endif

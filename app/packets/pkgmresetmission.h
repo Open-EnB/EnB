@@ -30,7 +30,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x871F00
 
 	int Unknown0C;	// +0x0C (network order)
-	std::string MissionName;	// +0x10 (sent as a string)  // NAME 2 gen: the client's Print text 'Mission Name ='
+	std::string MissionName;	// +0x10 (sent as a string)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Mission Name ='
 	bool Unknown20;	// +0x20 (sent as a network-order int)
 };
 

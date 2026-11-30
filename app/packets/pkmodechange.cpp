@@ -2,7 +2,7 @@
 #include "pkmodechange.h"
 #include <stdio.h>
 
-static char *ModeChangeNames[] = { "Cockpit", "Resource" };	// 0xBB56B0  // NAME 2: what it holds
+static char *ModeNames[] = { "Cockpit", "Resource" };	// 0xBB56B0  // NAME 3 agree qwen+sonnet; was ModeChangeNames: what it holds
 
 ModeChangePacketClass::ModeChangePacketClass(int unknown0c, int mode) :
 	Unknown0C(unknown0c),
@@ -31,7 +31,7 @@ int ModeChangePacketClass::Get_Data_Size()
 
 int ModeChangePacketClass::Print(char *buffer, int)
 {
-	char *mode = ModeChangeNames[Mode];
+	char *mode = ModeNames[Mode];
 	return(sprintf(buffer, "%s {Mode=%s}", "Mode Request", mode));
 }
 

@@ -19,10 +19,10 @@
 #include "..\shared\unknown_login_data.h"
 
 // opcode 2 (0x0002, LOGIN): vtable 0xB0B014, constructor 0x89A850, 0xB8 bytes
-class LoginPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name LOGIN (the Net-7 opcode table), the client's Print text 'Login'
+class LoginPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOGIN (the Net-7 opcode table), the client's Print text 'Login'
 {
 public:
-	LoginPacketClass(const TicketClass &ticket, const char *name, int unknown);	// 0x89A740  // NAME 1 [name, unknown]: neutral (D10)
+	LoginPacketClass(const TicketClass &ticket, const char *name, int unknown);	// 0x89A740  // NAME 3 agree qwen+sonnet [name 1 neutral, unknown 1 neutral]: neutral (D10)
 	LoginPacketClass(PacketClass *raw);	// 0x89A850
 	virtual ~LoginPacketClass();	// +0x00 0x89A940 / 0x89A820
 	virtual PacketClass *Encode();	// +0x04 0x89A9B0  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -31,10 +31,10 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x89AAC0
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
-	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 2: what it holds
+	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 3 agree qwen+sonnet: what it holds
 	unsigned int TimeSent;	// +0x58 (Build stamps it: Get_Milliseconds)  // NAME 2 gen: the client's Print text 'TimeSent='
 	unsigned int TimeReceived;	// +0x5C (the raw constructor stamps it)  // NAME 2 gen: the client's Print text 'TimeReceived='
-	char Name[0x41];	// +0x60 (strncpy'd, 0x40 at most)  // NAME 1: neutral (D10)
+	char Name[0x41];	// +0x60 (strncpy'd, 0x40 at most)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int UnknownA4;	// +0xA4  // NAME 1: neutral (D10)
 	int UnknownA8;	// +0xA8 (0; not in the message)  // NAME 1: neutral (D10)
 	int UnknownAC;	// +0xAC (0; not in the message)  // NAME 1: neutral (D10)

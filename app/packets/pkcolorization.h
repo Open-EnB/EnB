@@ -23,7 +23,7 @@
 // copy and insert are another object's instances, 0x62A560 / 0x62A0A0)
 // Half a region: an int and a Vector3. The client copies a region as two of these (the inline copy in
 // 0x87F320 addresses each region from its last dword, as a nested copy constructor does)
-struct ColorizationHalfStruct  // NAME 1: neutral (D10), half of a region
+struct ColorizationHalfStruct  // NAME 3 agree qwen+sonnet: neutral (D10), half of a region
 {
 	int Unknown00;	// +0x00
 	Vector3 Unknown04;	// +0x04
@@ -47,9 +47,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x87F8A0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x87F480
 
-	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	std::vector<ColorizationRegionStruct> Regions;	// +0x10 (a short count, then the regions)  // NAME 2 gen: the client's Print text 'NumRegions='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
+	std::vector<ColorizationRegionStruct> Regions;	// +0x10 (a short count, then the regions)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumRegions='
+	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

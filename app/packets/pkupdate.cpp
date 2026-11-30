@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <math.h>
 
-const unsigned int DEFAULT_UPDATE_PERIOD = 500;	// 0xB0C0A8: the default UpdatePeriod  // NAME 2: what it holds
+const unsigned int DEFAULT_UPDATE_PERIOD = 500;	// 0xB0C0A8: the default UpdatePeriod  // NAME 3 agree qwen+sonnet: what it holds
 const float FLAG_EPSILON = 0.000001f;	// 0xB0C0AC: the flags' threshold for angles and the imparted motion  // NAME 2: what it is
 
 
@@ -541,7 +541,7 @@ int ComponentPositionalUpdatePacketClass::Get_Data_Size()
 	return(SimplePositionalUpdatePacketClass::Get_Data_Size() + sizeof(ImpartedDecay) + sizeof(TractorSpeed) + sizeof(TractorID) + sizeof(TractorEffectID));
 }
 
-int ComponentPositionalUpdatePacketClass::Print_Tractor(char *buffer, int)
+int ComponentPositionalUpdatePacketClass::Print_Extra(char *buffer, int)
 {
 	return(sprintf(buffer, " ImpartedDecay=%f TractorSpeed=%f TractorID=%d TractorEffectID=%d", ImpartedDecay, TractorSpeed, TractorID, TractorEffectID));
 }
@@ -551,7 +551,7 @@ int ComponentPositionalUpdatePacketClass::Print(char *buffer, int)
 	strcpy(buffer, "Component_Positional_Update");
 	int len = strlen("Component_Positional_Update");
 	len += sprintf(buffer + len, " GameID=%d TimeStamp=%u Position=%f %f %f", GameID, TimeStamp, Position.X, Position.Y, Position.Z);
-	return(Print_Tractor(buffer + len, len) + len);
+	return(Print_Extra(buffer + len, len) + len);
 }
 
 FormationPositionalUpdatePacketClass::FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset) :

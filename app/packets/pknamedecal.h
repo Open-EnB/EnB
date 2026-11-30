@@ -44,15 +44,15 @@ public:
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x880720
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
-	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 2 gen: the client's Print text 'NumDecals='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals='
+	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes
-class NameDecalPacketClass : public UnknownPacketBaseClass
+class NameDecalPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
 {
 public:
-	NameDecalPacketClass(int game_id, const char *name, const Vector3 &rgb);	// 0x880DA0  // NAME 2: the stores (no caller left)
+	NameDecalPacketClass(int game_id, const char *name, const Vector3 &rgb);	// 0x880DA0  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	NameDecalPacketClass(PacketClass *raw);	// 0x880EE0
 	virtual PacketClass *Encode();	// +0x04 0x880FA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735FC0 (cpacket.cpp)

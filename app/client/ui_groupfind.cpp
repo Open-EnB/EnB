@@ -399,12 +399,12 @@ void UIGroupFindClass::Unknown_59A400(FindMemberPacketClass *packet)
 		for (std::list<FindMemberStruct *>::iterator it = packet->PlayerList.begin(); it != packet->PlayerList.end(); it++) {
 			FindMemberStruct *player = *it;
 			std::string name("Anonymous");
-			ClientObjectClass *co = sclient->Find_Object(player->Unknown00);
+			ClientObjectClass *co = sclient->Find_Object(player->ObjectID);
 			if (co) {
 				co->Get_Name(name);
 			}
 			UIGroupFindPlayerInfoClass *info = new UIGroupFindPlayerInfoClass;
-			info->ID = player->Unknown00;
+			info->ID = player->ObjectID;
 			info->Name = nstrdup(name.c_str());
 			int race = player->Unknown08;
 			FAIL_IF(race >= NUMBER_PLAYER_RACES) race = 0;

@@ -31,7 +31,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A38E0
 
 	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
-	int RoomType;	// +0x10  // NAME 2 gen: the client's Print text 'RoomType='
+	int RoomType;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType='
 	float Orient;	// +0x14  // NAME 2 gen: the client's Print text 'Orient='
 	float Unknown18;	// +0x18
 	float Unknown1C;	// +0x1C

@@ -3,12 +3,12 @@
 #include <stdio.h>
 
 
-CameraControlPacketClass::CameraControlPacketClass(int message, int game_id) : Message(message), GameID(game_id), Unknown14(-1)
+CameraControlPacketClass::CameraControlPacketClass(int message, int game_id) : Message(message), GameID(game_id), Channel(-1)
 {
-	Unknown14 = Unknown_14(game_id, -1);
+	Channel = Unknown_14(game_id, -1);
 }
 
-CameraControlPacketClass::CameraControlPacketClass(PacketClass *raw) : Message(-1), GameID(0), Unknown14(-1)
+CameraControlPacketClass::CameraControlPacketClass(PacketClass *raw) : Message(-1), GameID(0), Channel(-1)
 {
 	raw->Get(Message);
 	raw->Get(GameID);

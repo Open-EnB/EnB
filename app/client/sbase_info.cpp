@@ -365,7 +365,7 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 		StarbaseRoomClass *room = rooms[room_type];
 		FAIL_IF(room == 0) continue;
 
-		room->Add_Facility(new StarbaseFacilityClass(facility_entry->Terminal, facility_type, 0));
+		room->Add_Facility(new StarbaseFacilityClass(facility_entry->Index, facility_type, 0));
 	}
 
 

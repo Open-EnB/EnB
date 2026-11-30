@@ -30,7 +30,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8ABA10
 
 	int ID;	// +0x0C  // NAME 2 gen: the client's Print text 'ID='
-	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
+	int Action;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Action='
 };
 
 #endif

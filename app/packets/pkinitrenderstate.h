@@ -28,12 +28,12 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x737610 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A1C00
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A1C20
-	virtual int Get_Channel() { return(Unknown18); }	// +0x18 0x8A19F0
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8A19F0
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int RenderStateID;	// +0x10  // NAME 2 gen: the client's Print text 'RenderStateID='
-	int LinkID;	// +0x14  // NAME 2 gen: the client's Print text 'LinkID='
-	int Unknown18;	// +0x18
+	int LinkID;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'LinkID='
+	int Channel;	// +0x18	// NAME 3 agree qwen+sonnet; was Unknown18
 };
 
 // opcode 48 (0x0030, ACTIVATE_RENDER_STATE): vtable 0xB0B748, constructor 0x8A1D70, 0x18 bytes

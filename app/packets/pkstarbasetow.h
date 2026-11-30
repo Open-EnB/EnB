@@ -31,7 +31,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A2F90
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A2FB0
 
-	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
+	int PlayerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID='
 	int StarbaseID;	// +0x10  // NAME 2 gen: the client's Print text 'StarbaseID='
 	unsigned char Action;	// +0x14  // NAME 2 gen: the client's Print text 'Action=' (callers pass 0..11)
 	char Unknown15[0x3];	// +0x15
@@ -50,7 +50,7 @@ public:
 
 	int StarbaseID;	// +0x0C  // NAME 2 gen: the client's Print text 'StarbaseID='
 	unsigned char Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
-	unsigned char ExitMode;	// +0x11 (a sector type: Sector_Type_To_String)  // NAME 2 gen: the client's Print text 'ExitMode='
+	unsigned char ExitMode;	// +0x11 (a sector type: Sector_Type_To_String)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ExitMode='
 };
 
 // opcode 80 (0x0050, ?): vtable 0xB0B8C8, constructor 0x8A3370, 0x24 bytes
@@ -64,12 +64,12 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A3560
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A3580
 
-	int StarbaseID1;	// +0x0C  // NAME 2 gen: the client's Print text 'StarbaseID1='
-	int StarbaseID2;	// +0x10  // NAME 2 gen: the client's Print text 'StarbaseID2='
-	int StarbaseID3;	// +0x14  // NAME 2 gen: the client's Print text 'StarbaseID3='
-	int TowCost1;	// +0x18  // NAME 2 gen: the client's Print text 'TowCost1='
-	int TowCost2;	// +0x1C  // NAME 2 gen: the client's Print text 'TowCost2='
-	int TowCost3;	// +0x20  // NAME 2 gen: the client's Print text 'TowCost3='
+	int StarbaseID1;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID1='
+	int StarbaseID2;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID2='
+	int StarbaseID3;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID3='
+	int TowCost1;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost1='
+	int TowCost2;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost2='
+	int TowCost3;	// +0x20  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TowCost3='
 };
 
 #endif

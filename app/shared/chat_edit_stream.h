@@ -25,7 +25,7 @@ class Unknown_ChatStreamBaseClass  // NAME 1: neutral (D10)
 {
 public:
 	virtual char *Unknown_00() = 0;
-	virtual int Unknown_04() = 0;
+	virtual int Get_Size() = 0;	// NAME 3 agree qwen+sonnet; was Unknown_04
 	virtual void Get_Text(char *text) = 0;	// NAME 3 agree qwen+sonnet; was Unknown_4C48C0
 	virtual bool Has_Text() = 0;	// NAME 3 agree qwen+sonnet; was Unknown_4C4940
 	virtual void Unknown_4C44A0() = 0;
@@ -45,7 +45,7 @@ public:
 	~ChatStreamClass();	// 0x4C4460 (not virtual: the vtable has no destructor)
 
 	virtual char *Unknown_00();	// +0x00 0x4C43D0: Unknown04  // NAME 1: neutral (D10)
-	virtual int Unknown_04();	// +0x04 0x4C43F0: Unknown08 (AVATAR_EMOTE 94 takes it as its ChatSize)  // NAME 1: neutral (D10)
+	virtual int Get_Size();	// +0x04 0x4C43F0: Unknown08 (AVATAR_EMOTE 94 takes it as its ChatSize)  // NAME 3 agree qwen+sonnet; was Unknown_04: neutral (D10)
 	virtual void Get_Text(char *text);	// +0x08 0x4C48C0: the type 1 blocks' text appended (strcat) to text  // NAME 3 agree qwen+sonnet; was Unknown_4C48C0: neutral (D10)
 	virtual bool Has_Text();	// +0x0C 0x4C4940: a type 1 block before the end  // NAME 3 agree qwen+sonnet; was Unknown_4C4940: neutral (D10)
 	virtual void Unknown_4C44A0();	// +0x10 0x4C44A0: emptied (the avatar clears it before parsing)  // NAME 1: neutral (D10)

@@ -20,7 +20,7 @@ char *ChatStreamClass::Unknown_00()
 }
 
 // 0x4C43F0
-int ChatStreamClass::Unknown_04()
+int ChatStreamClass::Get_Size()
 {
 	return(Unknown08);
 }
@@ -70,7 +70,7 @@ void ChatStreamClass::Unknown_4C44E0(const void *data, int size)
 // 0x4C4530
 void *ChatStreamClass::Unknown_4C4530(int size)
 {
-	int old = Unknown_04();
+	int old = Get_Size();
 	if (Unknown04 == NULL) {
 		Unknown04 = malloc(size);
 		Unknown08 = size;
@@ -92,7 +92,7 @@ void *ChatStreamClass::Unknown_4C4530(int size)
 void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *text, short len)
 {
 	G_ASSERT(type <= HIGHWATER);
-	int offset = Unknown_04();
+	int offset = Get_Size();
 	int length = len;
 	int size = length;
 	if (size) {
@@ -118,7 +118,7 @@ void *ChatStreamClass::Unknown_4C46E0(const void *block)
 		return(Unknown04);
 	}
 	int size = ((const Unknown_ChatBlockStruct *)block)->Length + sizeof(Unknown_ChatBlockStruct);
-	int offset = Unknown_04();
+	int offset = Get_Size();
 	Unknown_4C4530(size);
 	memcpy((char *)Unknown04 + offset, block, size);
 	return(Unknown04);

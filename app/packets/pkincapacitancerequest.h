@@ -63,10 +63,10 @@ public:
 };
 
 // opcode 144 (0x0090, ?): vtable 0xB09A84, constructor 0x872A80, 0x198 bytes
-class IncapacitanceDetailsPacket : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
+class IncapacitanceDetailsPacket : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
 {
 public:
-	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188);	// 0x8725F0
+	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188);	// 0x8725F0	// NAME 3 agree qwen+sonnet
 	// the destructor is the implicit one: +0x00 0x872840 / 0x872870
 	IncapacitanceDetailsPacket(PacketClass *raw);	// 0x872A80
 	virtual PacketClass *Encode();	// +0x04 0x872F70  // NAME 5: thunk order confirmed, binary.md 5.11

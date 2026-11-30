@@ -50,12 +50,12 @@ int NavigationPacketClass::Print(char *buffer, int)
 	return(sprintf(buffer, "%s {GameID=%d Signature=%f PlayerHasVisited=%d NavType=%d IsHuge=%d }", "NavigationPacketClass", GameID, Signature, PlayerHasVisited, NavType, IsHuge));
 }
 
-NavDeletePacketClass::NavDeletePacketClass(int game_id) : GameID(game_id), Unknown10(-1)
+NavDeletePacketClass::NavDeletePacketClass(int game_id) : GameID(game_id), Channel(-1)
 {
-	Unknown10 = Unknown_14(game_id, -1);
+	Channel = Unknown_14(game_id, -1);
 }
 
-NavDeletePacketClass::NavDeletePacketClass(PacketClass *raw) : GameID(0), Unknown10(-1)
+NavDeletePacketClass::NavDeletePacketClass(PacketClass *raw) : GameID(0), Channel(-1)
 {
 	raw->Get(&GameID, sizeof(GameID));
 }

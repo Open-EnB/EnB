@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 110 (0x006E, GLOBAL_TICKET_REQUEST): vtable 0xB096B8, constructor 0x8678D0, 0x10 bytes
-class GlobalTicketRequestPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name GLOBAL_TICKET_REQUEST (the Net-7 opcode table; no structure check)
+class GlobalTicketRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_TICKET_REQUEST (the Net-7 opcode table; no structure check)
 {
 public:
-	GlobalTicketRequestPacketClass(int unknown0_c);	// 0x867860
+	GlobalTicketRequestPacketClass(int unknown0_c);	// 0x867860	// NAME 3 agree qwen+sonnet
 	GlobalTicketRequestPacketClass(PacketClass *raw);	// 0x8678D0
 	virtual PacketClass *Encode();	// +0x04 0x867960  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868940 (clientstub.cpp l.248)

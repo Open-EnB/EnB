@@ -36,9 +36,9 @@ public:
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum FromInv;	// +0x10  // NAME 2 gen: the client's Print text 'FromInv='
-	int FromSlot;	// +0x14  // NAME 2 gen: the client's Print text 'FromSlot='
+	int FromSlot;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'FromSlot='
 	InventoryEnum ToInv;	// +0x18  // NAME 2 gen: the client's Print text 'ToInv='
-	int ToSlot;	// +0x1C  // NAME 2 gen: the client's Print text 'ToSlot='
+	int ToSlot;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ToSlot='
 	int Num;	// +0x20  // NAME 2 gen: the client's Print text 'Num='
 };
 
@@ -55,10 +55,10 @@ public:
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum TargetInv;	// +0x10  // NAME 2 gen: the client's Print text 'TargetInv='
-	int Sort1;	// +0x14  // NAME 2 gen: the client's Print text 'Sort1='
-	int Sort2;	// +0x18  // NAME 2 gen: the client's Print text 'Sort2='
-	int Sort3;	// +0x1C  // NAME 2 gen: the client's Print text 'Sort3='
-	bool Reverse;	// +0x20  // NAME 2 gen: the client's Print text 'Reverse='
+	int Sort1;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Sort1='
+	int Sort2;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Sort2='
+	int Sort3;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Sort3='
+	bool Reverse;	// +0x20  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Reverse='
 };
 
 #endif

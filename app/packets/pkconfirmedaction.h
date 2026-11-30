@@ -65,9 +65,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x870E00
 	virtual int Print(char *buffer, int len);	// +0x10 0x870E20
 
-	int AvatarID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'AvatarID ='
+	int AvatarID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID ='
 	int ID;	// +0x10 (network order)  // NAME 2 gen: the client's Print text 'ID='
-	bool Response;	// +0x14 (sent as a network-order int, > 0 when read)  // NAME 2 gen: the client's Print text 'Response='
+	bool Response;	// +0x14 (sent as a network-order int, > 0 when read)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Response='
 };
 
 #endif

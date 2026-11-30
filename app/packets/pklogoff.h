@@ -18,10 +18,10 @@
 #include "pk.h"
 
 // opcode 3 (0x0003, LOGOFF): vtable 0xB0B044, constructor 0x89ABE0, 0x10 bytes
-class LogoffPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Logoff' and the UnknownPacketBaseClass convention
+class LogoffPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff' and the UnknownPacketBaseClass convention
 {
 public:
-	LogoffPacketClass(int player_id);					// 0x89AB30
+	LogoffPacketClass(int player_id);					// 0x89AB30	// NAME 3 agree qwen+sonnet
 	LogoffPacketClass(PacketClass *raw);				// 0x89ABE0
 	virtual ~LogoffPacketClass() {}						// +0x00 0x89AB90 (0x89ABC0)
 	virtual PacketClass *Encode();					// +0x04 0x89AC70  // NAME 5: thunk order confirmed, binary.md 5.11
@@ -34,10 +34,10 @@ public:
 };
 
 // opcode 185 (0x00B9, LOGOFF_REQUEST): vtable 0xB0B074, constructor 0x89ADF0, 0x10 bytes
-class LogoffRequestPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention
+class LogoffRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention
 {
 public:
-	LogoffRequestPacketClass(int player_id);			// 0x89AD80
+	LogoffRequestPacketClass(int player_id);			// 0x89AD80	// NAME 3 agree qwen+sonnet
 	LogoffRequestPacketClass(PacketClass *raw);		// 0x89ADF0
 	virtual PacketClass *Encode();					// +0x04 0x89AE80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B30 (clientstub.cpp l.23)

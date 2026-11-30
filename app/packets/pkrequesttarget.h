@@ -19,10 +19,10 @@
 #include "pk.h"
 
 // opcode 23 (0x0017, REQUEST_TARGET): vtable 0xB0BCF0, constructor 0x8A7F40, 0x14 bytes
-class RequestTargetPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name REQUEST_TARGET (the Net-7 opcode table; no structure check)
+class RequestTargetPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name REQUEST_TARGET (the Net-7 opcode table; no structure check)
 {
 public:
-	RequestTargetPacketClass(int game_id, int target_id);	// 0x8A7EA0
+	RequestTargetPacketClass(int game_id, int target_id);	// 0x8A7EA0	// NAME 3 agree qwen+sonnet
 	RequestTargetPacketClass(PacketClass *raw);	// 0x8A7F40
 	virtual PacketClass *Encode();	// +0x04 0x8A7FE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867CE0 (clientstub.cpp l.50)

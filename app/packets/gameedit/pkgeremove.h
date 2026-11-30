@@ -28,7 +28,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x861D10
 	virtual int Print(char *buffer, int len);	// +0x10 0x861D30
 
-	int GameID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'GameID='
+	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 };
 
 #endif

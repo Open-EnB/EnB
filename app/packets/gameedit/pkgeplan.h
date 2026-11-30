@@ -19,10 +19,10 @@
 #include "..\pk.h"
 
 // opcode 30023 (0x7547, ?): vtable 0xB09188, constructor 0x860DA0, 0xC bytes
-class GameEditorRequestPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention
+class GameEditorRequestPlanetUnitTypesPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the UnknownPacketBaseClass convention
 {
 public:
-	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30
+	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30	// NAME 3 agree qwen+sonnet
 	GameEditorRequestPlanetUnitTypesPacketClass(PacketClass *raw);	// 0x860DA0
 	virtual PacketClass *Encode();	// +0x04 0x860E00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8682E0 (clientstub.cpp)
@@ -58,7 +58,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8613D0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8613F0
 
-	int UnitType;	// +0x0C  // NAME 2 gen: the client's Print text 'UnitType='
+	int UnitType;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UnitType='
 };
 
 // 0x754A (30026, not in the packet switch: sent only): vtable 0xB09218, constructor 0x8614A0, 0x18 bytes
