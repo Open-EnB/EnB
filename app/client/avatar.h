@@ -277,4 +277,6 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	int Unknown380;										// +0x380 (0x7897D0: the teleport effect, 0 none, 2 / 4 show the body)
 };
 
+float Unknown_77B7D0(float t);	// 0x77B7D0 (cdecl): 0..1 eased with sin / cos (0x69ED80; 0x576AC0 passes the turn time left)  // NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 neutral]: neutral (D10)
+
 #endif
