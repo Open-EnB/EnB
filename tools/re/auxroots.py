@@ -268,6 +268,27 @@ bool String_To_Value(const char *text, Vector3 *value);	// 0x4A3810 (strconv_lib
 template<> inline const char *KVPairTemplateClass<GuildRankType>::Get_Type_Name() const { return Type_Name(Value); }	// 0x708240
 
 '''),
+    # I8 (run 2026-11-29): the three flag types' own headers declare each enum, its Type_Name and converters once (I3's
+    # unknown_835040.h, target_generator_summary.h; game_action_validity.h); the KVPair's Get_Type_Name stays here (six
+    # generated lines, their count kept)
+    0xB01844: (None, r'''#include "..\common\unknown_835040.h"	// EffectGeneratorUsageBF (KVPair vtable 0xB0194C, leaf vtable 0xB01844), its Type_Name 0x835370 and converters 0x835390 / 0x835590
+
+
+template<> inline const char *KVPairTemplateClass<EffectGeneratorUsageBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707BA0
+
+'''),
+    0xB0189C: (None, r'''#include "..\common\target_generator_summary.h"	// TargetGeneratorSummaryBF (KVPair vtable 0xB01984, leaf vtable 0xB0189C), its Type_Name 0x84BE40 and converters 0x84BE60 / 0x84C060
+
+
+template<> inline const char *KVPairTemplateClass<TargetGeneratorSummaryBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707D10
+
+'''),
+    0xB018F4: (None, r'''#include "..\common\game_action_validity.h"	// GameActionValidityBitFlag (KVPair vtable 0xB019BC, leaf vtable 0xB018F4), its Type_Name 0x83D270 and converters 0x83D290 / 0x83D490
+
+
+template<> inline const char *KVPairTemplateClass<GameActionValidityBitFlag>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707E80
+
+'''),
     # I8 (run 2026-11-29): app/common/item_state.h declares the enum and its two converters once (audit item #2); the
     # five generated lines keep their count
     0xB017EC: (None, r'''#include "..\common\item_state.h"	// ItemStateEnum (KVPair vtable 0xB019F4, leaf vtable 0xB017EC) and its converters 0x842930 / 0x842970

@@ -94,24 +94,24 @@ inline const char *Type_Name(ItemStateEnum *) { return "ItemStateEnum"; }	// the
 
 
 
-// NAME 5: the client's Get_Type_Name string 'EffectGeneratorUsageBF' (KVPair vtable 0xB0194C, 0x707BA0, Type_Name 0x835370), leaf vtable 0xB01844
-enum EffectGeneratorUsageBF { UNKNOWN_B01844_0 };	// vtable 0xB01844, 4 bytes
-const char *Type_Name(EffectGeneratorUsageBF value);	// 0x835370 ('EffectGeneratorUsageBF')
+#include "..\common\unknown_835040.h"	// EffectGeneratorUsageBF (KVPair vtable 0xB0194C, leaf vtable 0xB01844), its Type_Name 0x835370 and converters 0x835390 / 0x835590
+
+
 template<> inline const char *KVPairTemplateClass<EffectGeneratorUsageBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707BA0
-bool String_To_Value(const char *text, EffectGeneratorUsageBF *value);	// 0x835390
-char *Value_To_String(char *buf, int size, EffectGeneratorUsageBF value);	// 0x835590
-// NAME 5: the client's Get_Type_Name string 'TargetGeneratorSummaryBF' (KVPair vtable 0xB01984, 0x707D10, Type_Name 0x84BE40), leaf vtable 0xB0189C
-enum TargetGeneratorSummaryBF { UNKNOWN_B0189C_0 };	// vtable 0xB0189C, 4 bytes
-const char *Type_Name(TargetGeneratorSummaryBF value);	// 0x84BE40 ('TargetGeneratorSummaryBF')
+
+
+#include "..\common\target_generator_summary.h"	// TargetGeneratorSummaryBF (KVPair vtable 0xB01984, leaf vtable 0xB0189C), its Type_Name 0x84BE40 and converters 0x84BE60 / 0x84C060
+
+
 template<> inline const char *KVPairTemplateClass<TargetGeneratorSummaryBF>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707D10
-bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value);	// 0x84BE60
-char *Value_To_String(char *buf, int size, TargetGeneratorSummaryBF value);	// 0x84C060
-// NAME 5: the client's Get_Type_Name string 'GameActionValidityBitFlag' (KVPair vtable 0xB019BC, 0x707E80, Type_Name 0x83D270), leaf vtable 0xB018F4
-enum GameActionValidityBitFlag { UNKNOWN_B018F4_0 };	// vtable 0xB018F4, 4 bytes
-const char *Type_Name(GameActionValidityBitFlag value);	// 0x83D270 ('GameActionValidityBitFlag')
+
+
+#include "..\common\game_action_validity.h"	// GameActionValidityBitFlag (KVPair vtable 0xB019BC, leaf vtable 0xB018F4), its Type_Name 0x83D270 and converters 0x83D290 / 0x83D490
+
+
 template<> inline const char *KVPairTemplateClass<GameActionValidityBitFlag>::Get_Type_Name() const { return Type_Name(Value); }	// 0x707E80
-bool String_To_Value(const char *text, GameActionValidityBitFlag *value);	// 0x83D290
-char *Value_To_String(char *buf, int size, GameActionValidityBitFlag value);	// 0x83D490
+
+
 // NAME 5: the client's Get_Type_Name string 'ProjectedDecalClass' (KVPair vtable 0xB01D00, 0x708C60 inline), leaf vtable 0xB01A40; member ProjDecalAssetID from 0x7633E0 FAIL_IF
 struct ProjectedDecalClass { float F00; float F04; float F08; int ProjDecalAssetID; float F10; ProjectedDecalClass() : F00(1.0f), F04(0.0f), F08(0.0f), ProjDecalAssetID(-1), F10(0.0f) {} ProjectedDecalClass(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; } ProjectedDecalClass &operator=(const ProjectedDecalClass &v) { F00 = v.F00; F04 = v.F04; F08 = v.F08; ProjDecalAssetID = v.ProjDecalAssetID; F10 = v.F10; return *this; } };	// vtable 0xB01A40, 20 bytes, constructed {1.0f, 0.0f, 0.0f, -1, 0.0f} (0x705640; Ship 0x6F70BE stores the zeros as immediates among register zeros: floats, workflow.md 3.1)
 inline bool operator!=(const ProjectedDecalClass &a, const ProjectedDecalClass &b) { return !bool(a.F00 == b.F00 && a.F04 == b.F04 && a.F08 == b.F08 && a.ProjDecalAssetID == b.ProjDecalAssetID && a.F10 == b.F10); }	// Is_Changed 0x708CF0 materialises the equality (mov eax, 1) and negates it (test al, al / sete): the bool() conversion; a separate operator== leaves no aux pad window
