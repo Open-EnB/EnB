@@ -32,4 +32,6 @@ struct ScriptedMovieViewerSettingsStruct	// NAME 1: neutral (D10), scriptedmovie
 	Vector3 Unknown10;	// +0x10 (the lights loader 0x6A0590 hands it to Set_Ambient_Light)
 };
 
+void Unknown_491550(float *x, float *y);	// 0x491550  // NAME 1 [Unknown_491550, x, y]: neutral (D10)
+
 #endif

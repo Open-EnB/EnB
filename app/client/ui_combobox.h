@@ -110,4 +110,6 @@ public:
 	bool ArrowHidden;									// +0x114 (Hide_Arrow; slot +0x60 then closes on a click elsewhere)  // NAME 2: what Hide_Arrow sets
 };
 
+extern UIComboBoxClass *TheOpenComboBox;	// 0xBE5BC4 (ui_combobox.cpp: the open combo box; 0x57A330 sets it while the list is down)  // NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10)
+
 #endif

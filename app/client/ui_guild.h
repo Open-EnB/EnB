@@ -72,4 +72,6 @@ public:
 	std::vector<GuildRankNameStruct> RankNames;		// +0x180 the rank names	// NAME 3 agree qwen+sonnet; was Unknown180
 };
 
+std::string Format_String(const char *format, ...);	// 0x8192C0: ui_log.cpp and the guild windows' printf into a std::string  // NAME 3 agree qwen+sonnet [format 2 builder]; was Unknown_8192C0: neutral (D10)
+
 #endif // UI_GUILD_H

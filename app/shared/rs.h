@@ -82,4 +82,7 @@ public:
 	unsigned int Flags;												// +0x28  // NAME 3 agree qwen+sonnet: bit tests
 };
 
+bool Unknown_4581E0();	// 0x4581E0: the render state class's start-up (a critical section, an event; WinMain's 'initializing render state class')  // NAME 1 [Unknown_4581E0]: neutral (D10)
+void Unknown_458250();	// 0x458250: its shut-down  // NAME 1 [Unknown_458250]: neutral (D10)
+
 #endif
