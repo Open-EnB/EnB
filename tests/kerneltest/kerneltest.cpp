@@ -22,7 +22,7 @@ static int Asserts = 0;
 
 // ------------------------------------------------------------------------- what kernel.cpp calls
 
-unsigned int Get_Milliseconds() { return Clock; }
+unsigned int Get_Milliseconds() { return Clock; }	// the scripted clock: overrides app.lib(unknown_root.obj)'s 0x4A3B40 (link: /FORCE:MULTIPLE, tools/harness/kerneltest.py)
 int Unknown_9179D0() { return 0; }
 KernelEventClass Pending;
 bool Has_Pending = false;
