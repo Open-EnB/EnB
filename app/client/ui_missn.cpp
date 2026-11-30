@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_missn.cpp, the character info window's missions tab (the client's
 // file per its asserts, 'e:\build\beta\G\app\Client\ui_missn.cpp'). Notes at the end of the file.
+#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
 #include "sclient.h"
 #include "rendobj.h"
 #include "texture.h"
@@ -30,12 +31,11 @@
 
 
 #include "..\shared\auth_product.h"
-// intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
-class InterfaceUnknown58Class  // NAME 1: neutral (D10)
-{
-public:
-	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);	// 0x686CC0	// NAME 3 agree qwen+sonnet; was Unknown_686CC0
-};
+
+
+
+
+
 
 #include "ui_talkt_space.h"	// SpaceTalkTreeInterface (SpaceClientClass +0x1298)
 
@@ -123,7 +123,7 @@ void MissionInterface::Unknown_54()
 	FAIL_IF(!DescriptionPanel) return;
 
 	DescriptionPanel->Set_Hidden(true);
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	TheFontManager->Add(DescriptionPanel);
 

@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_trade.cpp. Notes at the end of the file.
 #define __UI_TRADE_MEMBERS	// sclient.h's ViewUnknown34Class::Unknown_5896C0
+#define __INTRFACE_MEMBERS	// intrface.h's typed +0x4C / +0x58 (InterfaceUnknown58Class, intrlist.cpp's)
 #include <stdio.h>
 #include <string.h>
 #include "ui_trade.h"
@@ -59,8 +60,7 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char 
 
 static const char *Unknown_B8BE98[13] = { "category00", "category01", "category02", "category03", "category04", "category05", "buy", "buy_stack", "sell", "sellall", "compare", "sort", "exit" };	// (0xB8BE98: the buttons' sub-objects, Init's)  // NAME 1: neutral (D10)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C, keyed by kernel.h's KernelEventClass
-// intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
-class InterfaceUnknown58Class { public: void Add_Render_Object(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 3 agree qwen+sonnet; was Unknown_686CC0: neutral (D10)
+
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
 inline void TradeInterfaceClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
@@ -149,7 +149,7 @@ void TradeInterfaceClass::Unknown_54()
 
 
 	TheFontManager->Add(InterfaceMesh.Peek());
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
 	if (Create_Slots(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
 		int i;
@@ -215,8 +215,8 @@ void TradeInterfaceClass::Unknown_54()
 		Slider->Unknown_66A300(5, 1);
 		Slider->Set_Sort_Order(id);
 		Unknown64.Unknown_6870E0(Slider, 25, View, 1, 1);
-		((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x53, 0x400), (void *)14);
-		((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x42, 0x400), (void *)12);
+		Unknown4C.Add(KernelEventClass(0x53, 0x400), (void *)14);
+		Unknown4C.Add(KernelEventClass(0x42, 0x400), (void *)12);
 		if (Unknown0D4[10]) GadgetClass::Set_Tooltip(Unknown0D4[10], "UI_TRADE", "COMPARE");
 		RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("tutorial"));
 		if (tutorial) {
