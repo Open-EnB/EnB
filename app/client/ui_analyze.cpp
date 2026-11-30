@@ -324,10 +324,10 @@ void UIAnalyzeClass::Unknown_60()
 			Unknown_544C50(7, true, Unknown_B7967C[10]);
 			if (!IsAnalyzing) {
 				if (ResultStrip) {
-					ResultStrip->Unknown_62F5B0(true);
+					ResultStrip->Set_Drag_Enabled(true);
 				}
 				if (OverStrip) {
-					OverStrip->Unknown_62F5B0(true);
+					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
@@ -619,10 +619,10 @@ void UIAnalyzeClass::Start_Analysis()
 	IsAnalyzing = true;
 	Unknown114 = Unknown_AEF0EC;
 	if (ResultStrip) {
-		ResultStrip->Unknown_62F5B0(false);
+		ResultStrip->Set_Drag_Enabled(false);
 	}
 	if (OverStrip) {
-		OverStrip->Unknown_62F5B0(false);
+		OverStrip->Set_Drag_Enabled(false);
 	}
 	DeltaTemplateClass<UnknownB013ECEnum> *mode = Unknown_Find_Valid<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, "Mode");
 	if (mode) {
@@ -707,10 +707,10 @@ void UIAnalyzeClass::Show_Failure_Message()
 			Unknown_544C50(7, true, failure->Get());
 			Unknown114 = Unknown_AEF0EC;
 			if (ResultStrip) {
-				ResultStrip->Unknown_62F5B0(false);
+				ResultStrip->Set_Drag_Enabled(false);
 			}
 			if (OverStrip) {
-				OverStrip->Unknown_62F5B0(false);
+				OverStrip->Set_Drag_Enabled(false);
 			}
 		}
 	}

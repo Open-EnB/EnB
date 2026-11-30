@@ -72,32 +72,32 @@ public:
 	char Unknown00[0x7C];
 	int Unknown7C;										// +0x7C
 	char Unknown80[0x9C - 0x80];
-	std::string Unknown_9C;								// +0x9C (the system's name)  // NAME 1: neutral (D10)
-	std::string Unknown_AC;								// +0xAC (the sector's name)  // NAME 1: neutral (D10)
-	std::string Unknown_BC;								// +0xBC (the starbase's name)  // NAME 1: neutral (D10)
+	std::string SystemName;								// +0x9C (the system's name)  // NAME 3 agree qwen+sonnet; was Unknown_9C: neutral (D10)
+	std::string SectorName;								// +0xAC (the sector's name)  // NAME 3 agree qwen+sonnet; was Unknown_AC: neutral (D10)
+	std::string StarbaseName;								// +0xBC (the starbase's name)  // NAME 3 agree qwen+sonnet; was Unknown_BC: neutral (D10)
 };
 
 // (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterfaceClass::Add_Text, cdecl)
 
-inline void StarmapInterface::Unknown_Show_How_To(const RefCountPtr<DynamicWindowInterfaceClass> &window, const Vector3 &position)
+inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfaceClass> &window, const Vector3 &position)
 {
-	window->Unknown_58A580(Vector2(0.0f, 0.0f));
+	window->Set_Position(Vector2(0.0f, 0.0f));
 	Vector2 size = window->MainWindow->Get_Size();
-	window->Unknown_58A580(Vector2(position.X, size.Y * 0.5f + position.Y + 10.0f));
+	window->Set_Position(Vector2(position.X, size.Y * 0.5f + position.Y + 10.0f));
 	window->Unknown_7C(View, true);
 }
 
 // @0x7C63D0
 StarmapInterface::StarmapInterface(SpaceClientClass *client) :
 	InterfaceClass((LineDisplayClientClass *)client),
-	Frame(0),
+	CurrentFrame(0),
 	MaxFrame(0),
 	MinFrame(0),
 	Maximized(true),
 	StarmapPip(NULL),
 	GalaxyMapPip(NULL),
 	CurrentPip(NULL),
-	Destination(0),
+	DestinationID(0),
 	ZoomDirection(0),
 	Unknown100(0)
 {
@@ -120,7 +120,7 @@ StarmapInterface::StarmapInterface(SpaceClientClass *client) :
 		MinFrame = MaxFrame;
 		MaxFrame = t;
 	}
-	Frame = MaxFrame;
+	CurrentFrame = MaxFrame;
 }
 
 // @0x7C6700
@@ -251,27 +251,27 @@ void StarmapInterface::Unknown_54()
 	}
 	Unknown64.Unknown_6870E0(new BoundedUIBackGadget(InterfaceMesh), 9, View, 1, 0);
 	Unknown_7C8E00(Get_Min_Frame());
-	HowToStarmap = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Starmap Click Controls:");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click an object icon to select warp destination");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click on map to center location");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 3, 0x10, "   -Right click an object icon to lock object to center");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 4, 0x10, "Starmap Drag Controls:");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 5, 0x10, "   -Left drag on map to pan map around");
-	HowToStarmap->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
-	HowToStarmap->UnknownA8 = false;
-	HowToStarmap->Unknown_7C(View, false);
-	HowToGalaxyMap = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click anywhere to zoom out from a location");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 3, 0x10, "   -Right click on empty space to zoom full out");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 4, 0x10, "Galaxy Map Drag Controls:");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 5, 0x10, "   -Left drag on map to pan map around");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
-	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 7, 0x10, "   -Left drag with CTRL button to rotate map");
-	HowToGalaxyMap->UnknownA8 = false;
-	HowToGalaxyMap->Unknown_7C(View, false);
+	StarmapHowToWindow = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Starmap Click Controls:");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click an object icon to select warp destination");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click on map to center location");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 3, 0x10, "   -Right click an object icon to lock object to center");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 4, 0x10, "Starmap Drag Controls:");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 5, 0x10, "   -Left drag on map to pan map around");
+	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
+	StarmapHowToWindow->UnknownA8 = false;
+	StarmapHowToWindow->Unknown_7C(View, false);
+	GalaxyMapHowToWindow = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click anywhere to zoom out from a location");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 3, 0x10, "   -Right click on empty space to zoom full out");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 4, 0x10, "Galaxy Map Drag Controls:");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 5, 0x10, "   -Left drag on map to pan map around");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
+	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 7, 0x10, "   -Left drag with CTRL button to rotate map");
+	GalaxyMapHowToWindow->UnknownA8 = false;
+	GalaxyMapHowToWindow->Unknown_7C(View, false);
 }
 
 // @0x7C7B40
@@ -340,8 +340,8 @@ void StarmapInterface::Activate()
 void StarmapInterface::Deactivate()
 {
 	InterfaceClass::Deactivate();
-	HowToStarmap->Deactivate();
-	HowToGalaxyMap->Deactivate();
+	StarmapHowToWindow->Deactivate();
+	GalaxyMapHowToWindow->Deactivate();
 	Unknown_7C94C0(false);
 	StarmapPip->Unknown_08();
 	((MapPIPClass *)GalaxyMapPip)->Unknown_08();
@@ -367,8 +367,8 @@ bool StarmapInterface::Process_Input(int key)
 		return(true);
 	case 3:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		HowToStarmap->Deactivate();
-		HowToGalaxyMap->Deactivate();
+		StarmapHowToWindow->Deactivate();
+		GalaxyMapHowToWindow->Deactivate();
 		if (Maximized) {
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x16);
 		} else {
@@ -380,21 +380,21 @@ bool StarmapInterface::Process_Input(int key)
 		return(true);
 	case 4:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		if (HowToStarmap->Active) {
-			HowToStarmap->Deactivate();
+		if (StarmapHowToWindow->Active) {
+			StarmapHowToWindow->Deactivate();
 			return(true);
 		}
-		if (HowToGalaxyMap->Active) {
-			HowToGalaxyMap->Deactivate();
+		if (GalaxyMapHowToWindow->Active) {
+			GalaxyMapHowToWindow->Deactivate();
 			return(true);
 		}
 		{
 			Matrix3D tm = Buttons[3]->Get_Transform();
 			Vector3 position = tm.Get_Translation();
 			if (CurrentPip == GalaxyMapPip) {
-				Unknown_Show_How_To(HowToGalaxyMap, position);
+				Show_How_To(GalaxyMapHowToWindow, position);
 			} else {
-				Unknown_Show_How_To(HowToStarmap, position);
+				Show_How_To(StarmapHowToWindow, position);
 			}
 		}
 		return(true);
@@ -443,30 +443,30 @@ void StarmapInterface::Unknown_60()
 	Unknown_7C91A0();
 	float target;
 	if (Maximized) {
-		if (Frame == MaxFrame) {
+		if (CurrentFrame == MaxFrame) {
 			goto done;
 		}
 		target = MaxFrame;
 	} else {
-		if (Frame == MinFrame) {
+		if (CurrentFrame == MinFrame) {
 			goto done;
 		}
 		target = MinFrame;
 	}
 	{
 		float step = WW3D::Get_Frame_Time() * 0.06666667f;
-		if (Frame < target) {
-			Frame += step;
-			if (Frame >= target) {
-				Frame = target;
+		if (CurrentFrame < target) {
+			CurrentFrame += step;
+			if (CurrentFrame >= target) {
+				CurrentFrame = target;
 			}
 		} else {
-			Frame -= step;
-			if (Frame <= target) {
-				Frame = target;
+			CurrentFrame -= step;
+			if (CurrentFrame <= target) {
+				CurrentFrame = target;
 			}
 		}
-		Unknown_7C8E00(Get_Frame());
+		Unknown_7C8E00(Get_Current_Frame());
 	}
 done:
 	if (ZoomDirection) {
@@ -588,8 +588,8 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 	if (Unknown_7C8BA0(mode)) {
 		return;
 	}
-	HowToStarmap->Deactivate();
-	HowToGalaxyMap->Deactivate();
+	StarmapHowToWindow->Deactivate();
+	GalaxyMapHowToWindow->Deactivate();
 	bool active = CurrentPip ? CurrentPip->Unknown_693040() : false;
 	if (active) {
 		Unknown_7C94C0(false);
@@ -613,7 +613,7 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 }
 
 // @0x7C8D90
-bool StarmapInterface::Unknown_7C8D90()
+bool StarmapInterface::Is_Pointer_Inside()
 {
 	return(CurrentPip->Is_Visible());
 }
@@ -630,7 +630,7 @@ StarmapPIPClass *StarmapInterface::Get_Starmap_PIP(bool on)
 // @0x7C8E00
 void StarmapInterface::Unknown_7C8E00(float frame)
 {
-	Frame = frame;
+	CurrentFrame = frame;
 	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, 0);
 	CurrentPip->Update_Viewport(Viewport);
 }
@@ -707,7 +707,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 		} else if (!force) {
 			return(false);
 		}
-		bool on = sclient->Unknown_744B60();
+		bool on = sclient->Unknown_744B60();	// NAME 3 agree qwen+sonnet
 		SectorFont->Set_Hidden(on);
 		DestinationFont->Set_Hidden(on);
 		SystemTitle->Set_Hidden(!on);
@@ -717,12 +717,12 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 		StarbaseTitle->Set_Hidden(!on);
 		StarbaseName->Set_Hidden(!on);
 		if (on) {
-			SystemName->Change_Text(galaxy_map->Unknown_9C.c_str(), 0);
-			SectorName->Change_Text(galaxy_map->Unknown_AC.c_str(), 0);
-			StarbaseName->Change_Text(galaxy_map->Unknown_BC.c_str(), 0);
+			SystemName->Change_Text(galaxy_map->SystemName.c_str(), 0);
+			SectorName->Change_Text(galaxy_map->SectorName.c_str(), 0);
+			StarbaseName->Change_Text(galaxy_map->StarbaseName.c_str(), 0);
 			StarmapPip->Clear_Paths();
 		} else {
-			SectorFont->Change_Text(galaxy_map->Unknown_AC.c_str(), 0);
+			SectorFont->Change_Text(galaxy_map->SectorName.c_str(), 0);
 		}
 		return(true);
 	} else if (force) {
@@ -746,7 +746,7 @@ bool StarmapInterface::Unknown_7C91A0()
 		if (path) {
 			id = path->Get(-1);
 		}
-		if (id != Destination) {
+		if (id != DestinationID) {
 			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(id);
 			if (object) {
 				AuxDataName field_name("Name");
@@ -757,12 +757,12 @@ bool StarmapInterface::Unknown_7C91A0()
 			} else {
 				DestinationFont->Change_Text("", 0);
 			}
-			Destination = id;
+			DestinationID = id;
 			return(true);
 		}
-	} else if (Destination) {
+	} else if (DestinationID) {
 		DestinationFont->Change_Text("", 0);
-		Destination = 0;
+		DestinationID = 0;
 		return(true);
 	}
 	return(false);

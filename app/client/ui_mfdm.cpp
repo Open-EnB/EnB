@@ -192,7 +192,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	MainViewClass *view = *(MainViewClass * volatile *)&((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->MainView;	// provisional (workflow.md 3.1.2): pins pop ebx after test ecx, ecx as the client's 0x5C27C8
 	OrbitalManager *orbitals = view->Orbitals;
 	if (orbitals != NULL) {
-		Vector4 color = orbitals->Unknown_4F50D0(0);
+		Vector4 color = orbitals->Get_Light_Color(0);
 		Light->Set_Diffuse(Vector3(color.X, color.Y, color.Z));
 		Light->Set_Intensity(color.W);
 	}

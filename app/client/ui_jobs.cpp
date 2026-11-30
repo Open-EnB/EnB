@@ -571,10 +571,10 @@ void UIJobsClass::Unknown_5A3440(int category)
 	for (int i = 0; i < 3; i++) {
 		int id = Get_Category_Button_ID(i);
 		if (CurrentCategory == i) {
-			Unknown0F8[id]->Unknown2C_0B = true;
+			Unknown0F8[id]->IsSelected = true;
 			Unknown0F8[id]->Start_Flashing(false, NULL);
 		} else {
-			Unknown0F8[id]->Unknown2C_0B = false;
+			Unknown0F8[id]->IsSelected = false;
 			Unknown0F8[id]->Stop_Flashing();
 		}
 	}

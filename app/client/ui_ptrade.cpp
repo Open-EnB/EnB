@@ -175,8 +175,8 @@ void PlayerTradeInterface::Activate()
 		State = UI_OPEN;
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		Unknown0DC = sclient->PDAWindow->Unknown_695780(false);
-		PlayerPIP->Unknown_7E36B0(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
-		OtherPIP->Unknown_7E36B0(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
+		PlayerPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
+		OtherPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
 		Unknown5BB320Class::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));

@@ -39,7 +39,7 @@ public:
 	virtual const char *Unknown_A8() { return(Name); }	// +0xA8 0x5851C0 (inline)
 	InvDataClass *Unknown_59FE10();						// 0x59FE10 (SlotData's slot +0x10; ui_trade.cpp calls it on the cargo window)
 	void Unknown_5A00C0(int *count, std::string *name);	// 0x5A00C0 (G_ASSERT 'InvType == INV_VENDOR' l.543, FAIL_IF 'slot == InvDataClass::NO_SLOT' l.546; the trade window's 0x652890: the count and the name of the buy)  // NAME 1 [count, name]: what 0x652890 prints
-	bool Unknown_5A02E0(bool arg);						// 0x5A02E0 (G_ASSERT l.570, FAIL_IF l.573: the selected slot bought; the trade window's 0x652FF0 passes true)  // NAME 1 [arg]: neutral
+	bool Buy_Item(bool arg);						// 0x5A02E0 (G_ASSERT l.570, FAIL_IF l.573: the selected slot bought; the trade window's 0x652FF0 passes true)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_5A02E0: neutral
 	bool Unknown_5A03B0(bool arg);						// 0x5A03B0 (FAIL_IF l.603: the selected slot sold; ui_trade.cpp's 0x652FF0 passes false, true)  // NAME 1 [arg]: neutral
 	void Unknown_5A0450(int type, int *num_items, int *num_slots);	// 0x5A0450 (FAIL_IFs l.629 / 630; pdaint.cpp's 0x695E10 adds the three windows')  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs; NAME 1 [type]: neutral
 	void Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg);	// 0x5A05B0 (0x59FE30: a click, 'TextClick03.wav')  // NAME 1 [gadget, event, arg]: neutral

@@ -82,7 +82,7 @@ public:
 
 
 void Unknown_5860B0(float *weights, Vector2 uv);		// 0x5860B0 (cdecl)  // NAME 1 [Unknown_5860B0, weights, uv]: neutral (D10)
-extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, Unknown_BDBB84 1 neutral, x 1 neutral, y 1 neutral, u 1 neutral, v 1 neutral, color 1 neutral]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
+extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, color, Unknown_BDBB84 1 neutral, x 1 neutral, y 1 neutral, u 1 neutral, v 1 neutral]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -349,12 +349,12 @@ public:
 	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: what 0x559900 passes
 	void Unknown_585C90();								// 0x585C90 (the next choice: the odd ids)
 	void Unknown_585CC0();								// 0x585CC0 (the previous choice: the even ids)
-	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice]: neutral
+	void Set_Choice(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: neutral
 	void Unknown_585D10();								// 0x585D10 (+0x20: how many choices exist)
-	char Unknown00[0x18];								// +0x00
+	char Gadgets[0x18];								// +0x00	// NAME 3 agree qwen+sonnet; was Unknown00
 	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the choice; 0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
-	char Unknown1C[0x20 - 0x1C];						// +0x1C
-	int Unknown20;	int Get_Unknown20() { return(Unknown20); }	// +0x20 (how many head types 0x558170 picks from; 0x557290 reads it through the inline getter)  // NAME 1 [Get_Unknown20]: neutral (D10)
+	char TwoDigits[0x20 - 0x1C];						// +0x1C	// NAME 3 agree qwen+sonnet; was Unknown1C
+	int MaxChoice;	int Get_Unknown20() { return(MaxChoice); }	// +0x20 (how many head types 0x558170 picks from; 0x557290 reads it through the inline getter)  // NAME 3 agree qwen+sonnet [MaxChoice, Get_Unknown20 1 neutral]; was Unknown20: neutral (D10)
 };
 
 // The avatar creation window (ui_avatr.cpp's __FILE__), as far as this file's functions so far use it
@@ -1074,7 +1074,7 @@ void AvatarCreationInterface::Unknown_558060()
 // 0x558170
 void AvatarCreationInterface::Unknown_558170()
 {
-	int count = Unknown2EC->Unknown20;
+	int count = Unknown2EC->MaxChoice;
 	int type = Unknown_BDBB84(0, count);
 	Unknown08C->Peek_Unknown194()->Unknown_7859F0(type);
 	Unknown_55B2D0();
@@ -1172,31 +1172,31 @@ void AvatarCreationInterface::Unknown_559900()
 
 	_snprintf(name, sizeof(name), "%s%shead", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2DC = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HEAD", false);
-	Unknown2DC->Unknown_585CF0(desc->Desc.Head_Type);
+	Unknown2DC->Set_Choice(desc->Desc.Head_Type);
 	Unknown2DC->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%shair", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
-	Unknown2E0->Unknown_585CF0(desc->Desc.Hair_Num);
+	Unknown2E0->Set_Choice(desc->Desc.Hair_Num);
 	Unknown2E0->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
-	Unknown2E4->Unknown_585CF0(desc->Desc.Beard_Num);
+	Unknown2E4->Set_Choice(desc->Desc.Beard_Num);
 	Unknown2E4->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%shead%02d", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race], desc->Desc.Head_Type);
 	_snprintf(texture, sizeof(texture), "%s%sFACETEX", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2E8 = new UIAvatrUnknown2ECStruct(model.Peek(), name, texture, "FACE", false);
-	Unknown2E8->Unknown_585CF0(desc->Desc.Head_Texture_Num);
+	Unknown2E8->Set_Choice(desc->Desc.Head_Texture_Num);
 	Unknown2E8->Unknown_585D10();
 	Unknown2EC = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
-	Unknown2EC->Unknown_585CF0(desc->Desc.Tattoo_Texture_Num);
+	Unknown2EC->Set_Choice(desc->Desc.Tattoo_Texture_Num);
 	Unknown2EC->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2F0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
-	Unknown2F0->Unknown_585CF0(desc->Desc.Goggle_Num);
+	Unknown2F0->Set_Choice(desc->Desc.Goggle_Num);
 	Unknown2F0->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
 	Unknown2F4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
-	Unknown2F4->Unknown_585CF0(desc->Desc.Ear_Num);
+	Unknown2F4->Set_Choice(desc->Desc.Ear_Num);
 	Unknown2F4->Unknown_585D10();
 }
 
@@ -1876,10 +1876,10 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 //          if (stop_first) {
 //              gadget->Stop_Flashing();
 //          }
-//          gadget->Unknown2C_0B = 1;
+//          gadget->IsSelected = 1;
 //          gadget->Start_Flashing(false, NULL);
 //      } else {
-//          gadget->Unknown2C_0B = 0;
+//          gadget->IsSelected = 0;
 //          gadget->Stop_Flashing();
 //      }
 //  }
@@ -1889,16 +1889,16 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 // 0x55B650
 void AvatarCreationInterface::Unknown_55B650()
 {
-	if (Unknown088 == 0) { Unknown098[0]->Unknown2C_0B = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->Unknown2C_0B = 0; Unknown098[0]->Stop_Flashing(); }
-	if (Unknown088 == 1) { Unknown098[1]->Unknown2C_0B = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->Unknown2C_0B = 0; Unknown098[1]->Stop_Flashing(); }
-	if (Unknown088 == 2) { Unknown098[2]->Unknown2C_0B = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->Unknown2C_0B = 0; Unknown098[2]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->Unknown2C_0B = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->Unknown2C_0B = 0; Unknown098[30]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 1) { Unknown098[31]->Unknown2C_0B = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->Unknown2C_0B = 0; Unknown098[31]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 2) { Unknown098[32]->Unknown2C_0B = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->Unknown2C_0B = 0; Unknown098[32]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->Unknown2C_0B = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->Unknown2C_0B = 0; Unknown098[39]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 4) { Unknown098[40]->Unknown2C_0B = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->Unknown2C_0B = 0; Unknown098[40]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 5) { Unknown098[41]->Unknown2C_0B = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->Unknown2C_0B = 0; Unknown098[41]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 6) { Unknown098[42]->Unknown2C_0B = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->Unknown2C_0B = 0; Unknown098[42]->Stop_Flashing(); }
+	if (Unknown088 == 0) { Unknown098[0]->IsSelected = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->IsSelected = 0; Unknown098[0]->Stop_Flashing(); }
+	if (Unknown088 == 1) { Unknown098[1]->IsSelected = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->IsSelected = 0; Unknown098[1]->Stop_Flashing(); }
+	if (Unknown088 == 2) { Unknown098[2]->IsSelected = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->IsSelected = 0; Unknown098[2]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->IsSelected = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->IsSelected = 0; Unknown098[30]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 1) { Unknown098[31]->IsSelected = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->IsSelected = 0; Unknown098[31]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 2) { Unknown098[32]->IsSelected = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->IsSelected = 0; Unknown098[32]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->IsSelected = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->IsSelected = 0; Unknown098[39]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 4) { Unknown098[40]->IsSelected = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->IsSelected = 0; Unknown098[40]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 5) { Unknown098[41]->IsSelected = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->IsSelected = 0; Unknown098[41]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 6) { Unknown098[42]->IsSelected = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->IsSelected = 0; Unknown098[42]->Stop_Flashing(); }
 }
 
 // The body tab's weight and height ranges by race * 2 + gender (0xB7B134 / 0xB7B14C: lbs, 0xB7B164 / 0xB7B17C: inches)

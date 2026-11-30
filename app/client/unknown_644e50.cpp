@@ -53,7 +53,7 @@ public:
 };
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ui_avatar_cust.cpp's
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, color, u 1 neutral, v 1 neutral]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_avatar_cust.cpp's
 bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
@@ -68,18 +68,18 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 
 
-// The starbase avatar (unknown_78a910.cpp's Unknown78A910AvatarClass)
-class Unknown78A910AvatarClass : public AvatarClass	// NAME 1: neutral (D10)
+// The starbase avatar (unknown_78a910.cpp's StarbaseAvatarClass)
+class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
 	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
 
-	Unknown78A910AvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
 	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
 	char Unknown384[0x3B9 - 0x384];					// +0x384
-	bool Unknown3B9;									// +0x3B9 (0x642740: the INI's 'Sequential')
+	bool Sequential;									// +0x3B9 (0x642740: the INI's 'Sequential')	// NAME 3 agree qwen+sonnet; was Unknown3B9
 	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
 };
 #include "sbase_info.h"

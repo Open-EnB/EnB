@@ -95,7 +95,7 @@ GadgetClass::GadgetClass(unsigned int mask) :
 	Unknown2C_08 = false;
 	Destroyed = false;
 	Unknown2C_0A = false;
-	Unknown2C_0B = false;
+	IsSelected = false;
 	FirstSortGroup = false;
 	LastSortGroup = false;
 }
@@ -1044,7 +1044,7 @@ void GadgetClass::Update_Flash()
 		}
 	} else {
 		if (Flash->Unknown0C) {
-			if (Unknown2C_0B) {
+			if (IsSelected) {
 				Flash->Unknown0C = false; return;
 			}
 			Stop_Flashing(); return;

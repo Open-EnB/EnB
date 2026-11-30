@@ -287,7 +287,7 @@ void UIPdaCargoClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5D0A20
 void UIPdaCargoClass::Unknown_5D0A20(bool on)
 {
-	UnknownB8_0 = on;
+	ClickSelects = on;
 }
 
 template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70 > 1) ? t : NULL; } // NAME 1: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640

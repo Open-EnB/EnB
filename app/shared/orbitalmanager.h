@@ -37,9 +37,9 @@ public:
 
 	void Update(CameraClass *camera, float time, bool planet);	// 0x4F45A0 (the main view's Update unless its +0x168 is set: the hours, view mode 1)  // NAME 1 [camera, time, planet]: what Update passes
 	float Unknown_4F5090(RenderObjClass *obj);		// 0x4F5090 (an orbital's +0x6C, 1 when obj is none of them)  // NAME 1 [obj]: neutral
-	const Vector4 &Unknown_4F50D0(int index);			// 0x4F50D0 (Update, view mode 0: light index's colour and intensity, 4 the fill)  // NAME 1 [index]: neutral
+	const Vector4 &Get_Light_Color(int index);			// 0x4F50D0 (Update, view mode 0: light index's colour and intensity, 4 the fill)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_4F50D0: neutral
 	void Unknown_4F5100(int index, const Vector4 &value);	// 0x4F5100  // NAME 1 [index, value]: neutral
-	const Vector3 &Unknown_4F5140(int index);			// 0x4F5140 (Update, view mode 0: light index's offset)  // NAME 1 [index]: neutral
+	const Vector3 &Get_Light_Offset(int index);			// 0x4F5140 (Update, view mode 0: light index's offset)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_4F5140: neutral
 	void Unknown_4F5160(int index, const Vector3 &value);	// 0x4F5160  // NAME 1 [index, value]: neutral
 	const Vector3 &Unknown_4F51A0(int index);			// 0x4F51A0 ([PICKER])  // NAME 1 [index]: neutral
 	void Unknown_4F51C0(int index, const Vector3 &value);	// 0x4F51C0  // NAME 1 [index, value]: neutral

@@ -129,7 +129,7 @@ class Unknown_790560Class { public: Unknown_790560Class(); ~Unknown_790560Class(
 void Unknown_790940(Unknown_790560Class *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
 extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutral (D10)
 #include "..\client\starbase_lights.h"	// the starbase lights manager (starbase_lights.ini); 0x764480, 0x7644F0, 0x764510
-// (starbase_lights.h: Unknown_764480Class, Unknown_764510 and Unknown_BE82D0;
+// (starbase_lights.h: Unknown_764480Class, Unknown_764510 and TheStarbaseLightsManager;
 // one line each before, kept for the line numbers below)
 #include "..\client\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
 // 0xBE67BC: sclient.h declares it (FontStringFilesClass *, P-H12-3)
@@ -605,7 +605,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down starbase lights manager");
-		delete Unknown_BE82D0;
+		delete TheStarbaseLightsManager;
 		Unknown_Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down tutorial manager system");

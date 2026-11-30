@@ -235,7 +235,7 @@ bool ShardInterface::Process_Input(int key)
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
 				CharacterView->Unknown088.Set_First_Name(name, true);
-				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->Unknown244, Unknown_617A10(), SkipTutorial);
+				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->ShipDesc, Unknown_617A10(), SkipTutorial);
 				UnknownE8 = true;
 			}
 			return true;
@@ -347,7 +347,7 @@ void ShardInterface::Unknown_616DA0()
 			sprintf(name, "Pop%02d_fe02a", row);
 			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
 			Buttons[row]->Stop_Flashing();
-			Buttons[row]->Unknown2C_0B = 0;
+			Buttons[row]->IsSelected = 0;
 		}
 		Update_Arrows();
 		return;
@@ -370,10 +370,10 @@ void ShardInterface::Unknown_616DA0()
 		TheFontManager->Set_Text(name, text, model, 0);
 		if (ShardSelection == row + FirstRow) {
 			Buttons[row]->Start_Flashing(false, NULL);
-			Buttons[row]->Unknown2C_0B = 1;
+			Buttons[row]->IsSelected = 1;
 		} else {
 			Buttons[row]->Stop_Flashing();
-			Buttons[row]->Unknown2C_0B = 0;
+			Buttons[row]->IsSelected = 0;
 		}
 	}
 	if (row < 6) {
@@ -384,7 +384,7 @@ void ShardInterface::Unknown_616DA0()
 			sprintf(name, "Pop%02d_fe02a", row);
 			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
 			Buttons[row]->Stop_Flashing();
-			Buttons[row]->Unknown2C_0B = 0;
+			Buttons[row]->IsSelected = 0;
 			row++;
 		} while (--count != 0);
 	}

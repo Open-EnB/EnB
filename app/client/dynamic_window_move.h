@@ -14,7 +14,7 @@ class DynamicWindowMoveTargetClass : public Unknown_AFB794Class  // NAME 3 agree
 public:
 	DynamicWindowMoveTargetClass(DynamicWindowInterfaceClass *window);				// 0x51A8C0  // NAME 1 [window]: neutral
 	virtual ~DynamicWindowMoveTargetClass() {}														// +0x04 0x51A920 (deleting 0x51A8F0)
-	virtual void Set_Position(const Vector3 &position);										// +0x08 0x51A940 (the window's Unknown_58A580)
+	virtual void Set_Position(const Vector3 &position);										// +0x08 0x51A940 (the window's Set_Position)
 	virtual Vector3 Get_Position();															// +0x0C 0x51A980 (the window's Get_Center, z 0)
 	virtual RenderObjClass *Get_Render_Object() { return(0); }										// +0x10 0x51A8A0	// NAME 3 agree qwen+sonnet; was Peek_Object
 	static RefCountPtr<DynamicWindowMoveTargetClass> Create(DynamicWindowInterfaceClass *window);		// 0x51A820  // NAME 3 agree qwen+sonnet: what it does

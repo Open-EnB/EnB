@@ -40,11 +40,11 @@ struct Unknown78A910AnimStruct	// NAME 1: neutral (D10)
 };
 
 // The starbase avatar (0x3E4 bytes), declared as far as the rebuilt functions use it; the constructor's stores
-class Unknown78A910AvatarClass : public AvatarClass	// NAME 1: neutral (D10)
+class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	Unknown78A910AvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a]: neutral
-	virtual ~Unknown78A910AvatarClass();				// 0x78AA80
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a]: neutral
+	virtual ~StarbaseAvatarClass();				// 0x78AA80
 	virtual void Unknown_1C4();							// 0x78ACE0 (0x78B660 when +0x384 is 3, then the base's)
 
 	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (an idle animation added; +0x3C0 the largest top)  // NAME 1: neutral  // NAME 1 [anim, min, max, model, motion]: neutral
@@ -64,7 +64,7 @@ public:
 	std::vector<Matrix3D> Unknown398;					// +0x398 (walk points)  // NAME 1: neutral
 	std::vector<Matrix3D> Unknown3A8;					// +0x3A8 (walk points)  // NAME 1: neutral
 	bool Unknown3B8;									// +0x3B8
-	bool Unknown3B9;									// +0x3B9 (set: walk through the points between)
+	bool Sequential;									// +0x3B9 (set: walk through the points between)	// NAME 3 agree qwen+sonnet; was Unknown3B9
 	bool Unknown3BA;									// +0x3BA (0x78B660: 0x78B810, else 0x78BA20)
 	bool Unknown3BB;									// +0x3BB (1 from the constructor: point 1 at most)
 	int Unknown3BC;										// +0x3BC (the point it stands at)
@@ -80,11 +80,11 @@ public:
 };
 
 // 0x78A910
-Unknown78A910AvatarClass::Unknown78A910AvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
+StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
 	: AvatarClass(desc, true, false, env_maps),
 	  Unknown384(a),
 	  Unknown3B8(false),
-	  Unknown3B9(false),
+	  Sequential(false),
 	  Unknown3BA(false),
 	  Unknown3BB(true),
 	  Unknown3BC(0),
@@ -99,7 +99,7 @@ Unknown78A910AvatarClass::Unknown78A910AvatarClass(int a, AvatarDescriptionClass
 }
 
 // 0x78AA80
-Unknown78A910AvatarClass::~Unknown78A910AvatarClass()
+StarbaseAvatarClass::~StarbaseAvatarClass()
 {
 	Unknown_78BEA0();
 	Unknown388.clear();
@@ -107,7 +107,7 @@ Unknown78A910AvatarClass::~Unknown78A910AvatarClass()
 }
 
 // 0x78ACE0
-void Unknown78A910AvatarClass::Unknown_1C4()
+void StarbaseAvatarClass::Unknown_1C4()
 {
 	if (Unknown204) {
 		if (Unknown384 == 3) {
@@ -118,7 +118,7 @@ void Unknown78A910AvatarClass::Unknown_1C4()
 }
 
 // 0x78AD20
-void Unknown78A910AvatarClass::Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion)
+void StarbaseAvatarClass::Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion)
 {
 	Unknown78A910AnimStruct entry(anim, min, max, model, motion);	// NAME 1 [entry]: neutral
 	Unknown388.push_back(entry);
@@ -128,20 +128,20 @@ void Unknown78A910AvatarClass::Unknown_78AD20(int anim, int min, int max, const 
 }
 
 // 0x78B010
-void Unknown78A910AvatarClass::Unknown_78B010(const Matrix3D &tm)
+void StarbaseAvatarClass::Unknown_78B010(const Matrix3D &tm)
 {
 	Unknown398.push_back(tm);
 	Unknown3BA = true;
 }
 
 // 0x78B290
-void Unknown78A910AvatarClass::Unknown_78B290(const Matrix3D &tm)
+void StarbaseAvatarClass::Unknown_78B290(const Matrix3D &tm)
 {
 	Unknown3A8.push_back(tm);
 }
 
 // 0x78B530
-void Unknown78A910AvatarClass::Unknown_78B530(int a, int b, int c, int d)
+void StarbaseAvatarClass::Unknown_78B530(int a, int b, int c, int d)
 {
 	Unknown3C4 = a;
 	Unknown3C8 = b;
@@ -150,21 +150,21 @@ void Unknown78A910AvatarClass::Unknown_78B530(int a, int b, int c, int d)
 }
 
 // 0x78B570
-void Unknown78A910AvatarClass::Unknown_78B570(bool a)
+void StarbaseAvatarClass::Unknown_78B570(bool a)
 {
 	Unknown3B8 = !a;
 	Unknown_78BEA0();
 }
 
 // 0x78B610
-void Unknown78A910AvatarClass::Unknown_78B610()
+void StarbaseAvatarClass::Unknown_78B610()
 {
 	Unknown3D4 = 0.0f;
 	Unknown3D8 = (float)Unknown_BDBB84(Unknown3C4, Unknown3C8);
 }
 
 // 0x78B660
-void Unknown78A910AvatarClass::Unknown_78B660()
+void StarbaseAvatarClass::Unknown_78B660()
 {
 	if (Unknown220 && !Unknown3B8) {
 		Unknown_78BEA0();
@@ -186,7 +186,7 @@ void Unknown78A910AvatarClass::Unknown_78B660()
 }
 
 // 0x78B810
-void Unknown78A910AvatarClass::Unknown_78B810()
+void StarbaseAvatarClass::Unknown_78B810()
 {
 	if (Unknown398.size() != Unknown3A8.size()) {
 		Unknown_78BA20();
@@ -197,7 +197,7 @@ void Unknown78A910AvatarClass::Unknown_78B810()
 		index = (last > 1) ? 1 : last;
 	}
 	if (Unknown3BC != index) {
-		if (Unknown3B9) {
+		if (Sequential) {
 			int i;
 			if (index > Unknown3BC) {
 				for (i = Unknown3BC + 1; i <= index; i++) {
@@ -223,7 +223,7 @@ void Unknown78A910AvatarClass::Unknown_78B810()
 }
 
 // 0x78BA20
-void Unknown78A910AvatarClass::Unknown_78BA20()
+void StarbaseAvatarClass::Unknown_78BA20()
 {
 	int last = Unknown3A8.size() - 1;
 	int index = Unknown_BDBB84(0, last);
@@ -231,7 +231,7 @@ void Unknown78A910AvatarClass::Unknown_78BA20()
 		index = (last > 1) ? 1 : last;
 	}
 	if (Unknown3BC != index) {
-		if (Unknown3B9) {
+		if (Sequential) {
 			int i;
 			if (index > Unknown3BC) {
 				for (i = Unknown3BC + 1; i <= index; i++) {
@@ -250,7 +250,7 @@ void Unknown78A910AvatarClass::Unknown_78BA20()
 }
 
 // 0x78BB60
-void Unknown78A910AvatarClass::Unknown_78BB60()
+void StarbaseAvatarClass::Unknown_78BB60()
 {
 	int count = Unknown388.size();
 	int roll = Unknown_BDBB84(0, Unknown3C0);
@@ -280,7 +280,7 @@ void Unknown78A910AvatarClass::Unknown_78BB60()
 	}
 }
 
-void Unknown78A910AvatarClass::Unknown_78BEA0()
+void StarbaseAvatarClass::Unknown_78BEA0()
 {
 	if (Unknown3DC) {
 		Unknown3DC->Set_Animation();

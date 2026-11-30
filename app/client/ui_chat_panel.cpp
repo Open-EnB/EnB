@@ -503,7 +503,7 @@ void ChatPanelInterface::Unknown_54()
 void ChatPanelInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	AvatarPip->Unknown_7E36B0(Client->As_Space_Client(), Unknown_497300(Buttons[5]->Peek_Render_Obj()), 0);
+	AvatarPip->Initialize(Client->As_Space_Client(), Unknown_497300(Buttons[5]->Peek_Render_Obj()), 0);
 	ChatInt->Activate();
 	ChatPanelUIBase::Activate();
 	UIViewClass *view = View;
@@ -656,7 +656,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
 		}
 		Unknown11C = id;
-		RefCountPtr<AvatarClass> avatar = AvatarPip->Unknown02C;
+		RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 		if (avatar) {
 			avatar->Unknown_77E3D0(1);
 			if (avatar->Get_UnknownF8()) AvatarName = avatar->Get_UnknownF8()->Name;
@@ -668,7 +668,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 			Unknown118 = id;
 			if (Unknown11C) AvatarPip->Unknown_7E4350();
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
-			RefCountPtr<AvatarClass> avatar = AvatarPip->Unknown02C;
+			RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 			if (avatar) {
 				avatar->Unknown_77E3D0(2);
 				if (avatar->Get_UnknownF8()) AvatarName = avatar->Get_UnknownF8()->Name;
@@ -682,7 +682,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 void ChatPanelInterface::Unknown_563C50()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	RefCountPtr<AvatarClass> object = AvatarPip->Unknown02C;
+	RefCountPtr<AvatarClass> object = AvatarPip->Avatar;
 	if (Unknown118) {
 		if (!sclient->Find_Object(Unknown118) || (object && !object->Unknown204)) {
 			AvatarPip->Unknown_7E4350();

@@ -743,7 +743,7 @@ float OrbitalManager::Unknown_4F5090(RenderObjClass *obj)
 }
 
 
-const Vector4 &OrbitalManager::Unknown_4F50D0(int index)
+const Vector4 &OrbitalManager::Get_Light_Color(int index)
 {
 	return(Unknown88[index]);
 }
@@ -755,7 +755,7 @@ void OrbitalManager::Unknown_4F5100(int index, const Vector4 &value)
 }
 
 
-const Vector3 &OrbitalManager::Unknown_4F5140(int index)
+const Vector3 &OrbitalManager::Get_Light_Offset(int index)
 {
 	return(UnknownD8[index]);
 }

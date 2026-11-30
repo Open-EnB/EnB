@@ -160,7 +160,7 @@ void AvatarDialogClass::Activate()
 			reply->Set_Hidden(false);
 		}
 		SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
-		Pip->Unknown_7E36B0(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
+		Pip->Initialize(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
 		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = false;
 		Answer = -1;
@@ -185,7 +185,7 @@ void AvatarDialogClass::Deactivate()
 void AvatarDialogClass::Unknown_60()
 {
 	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
-	if (Unknown0E0 && Pip->Unknown02C->Unknown220) {
+	if (Unknown0E0 && Pip->Avatar->Unknown220) {
 		Deactivate();
 	}
 	Unknown5BB320Class::Unknown_60();

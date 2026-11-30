@@ -61,7 +61,7 @@ extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknow
 
 
 
-bool Unknown_42EC60(int key, int arg);					// 0x42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C; 0x610980 passes 0x12, 0)  // NAME 1 [key, arg]: neutral
+bool Unknown_42EC60(int key, int arg);					// 0x42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C; 0x610980 passes 0x12, 0)  // NAME 3 agree qwen+sonnet [key, arg 1 neutral]: neutral
 
 
 

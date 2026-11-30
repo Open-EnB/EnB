@@ -34,7 +34,7 @@ public:
 	char Unknown04[0x18 - 0x04];
 	SlotDataRenderClass *Unknown18;						// +0x18 (the dragged slot's render)  // NAME 1: neutral (D10)
 	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (drag_slot_data.cpp)  // NAME 1 [slot, mode, arg]: what 0x5A05B0 passes
-	int Get_Slot();										// 0x685610  // NAME 2 builder: the assert 'from_slot != SlotDrag->Get_Slot()'
+	int Get_Slot();										// 0x685610  // NAME 3 agree qwen+sonnet: the assert 'from_slot != SlotDrag->Get_Slot()'
 };
 
 struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
@@ -43,10 +43,10 @@ struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x
 	SlotDragClass *Unknown2C;						// +0x2C (the drag under way)
 };
 
-class UISkillInfoClass;
+class SkillInfoInterfaceClass;
 
 // ui_slot_info.cpp's screen (SlotDataInterface's +0x9C), as far as this file calls it
-class UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISlotInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
@@ -58,20 +58,20 @@ public:
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
 	virtual void Add_Keys(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed]; was Unknown_70: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5) / was Set_Control_Keys
 	virtual void Partial_Deactivate(); virtual void Unknown_84(); virtual void Unknown_88();	// NAME 3 agree qwen+sonnet; was Unknown_80
-	virtual UISkillInfoClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
+	virtual SkillInfoInterfaceClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
 	char Unknown04[0xB0 - 0x04];
 };
 
-// ui_skill_info.cpp's window (0xCC bytes, 0x630280 makes it over UISlotInfoClass), as far as this file calls it
-class UISkillInfoClass : public UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_skill_info.cpp
+// ui_skill_info.cpp's window (0xCC bytes, 0x630280 makes it over SlotInfoInterfaceClass), as far as this file calls it
+class SkillInfoInterfaceClass : public SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISkillInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_skill_info.cpp
 {
 public:
-	bool Unknown_62CA20(SlotDataGadget *gadget);	// 0x62CA20  // NAME 1 [gadget]: what 0x62D540 passes
+	bool Set_Gadget(SlotDataGadget *gadget);	// 0x62CA20  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_62CA20: what 0x62D540 passes
 	SlotDataGadget *UnknownB0;						// +0xB0 (the gadget shown)  // NAME 1: neutral (D10)
 };
 
 // 0x62D1F0
-UISkillsClass::UISkillsClass(SpaceClientClass *client) :
+SkillsInterfaceClass::SkillsInterfaceClass(SpaceClientClass *client) :
 	SlotDataInterface(client)
 {
 	UnknownB8_3 = false;
@@ -79,32 +79,32 @@ UISkillsClass::UISkillsClass(SpaceClientClass *client) :
 }
 
 // 0x62D270
-SlotDataClass *UISkillsClass::Unknown_88()
+SlotDataClass *SkillsInterfaceClass::Unknown_88()
 {
 	return(new SkillDataClass((SpaceClientClass *)Client));
 }
 
 // 0x62D300
-UISkillsClass::~UISkillsClass()
+SkillsInterfaceClass::~SkillsInterfaceClass()
 {
 }
 
 // 0x62D330
-void UISkillsClass::Unknown_54()
+void SkillsInterfaceClass::Unknown_54()
 {
 	SlotDataInterface::Unknown_54();
-	Unknown_62E150();
+	Create_Shortcut_UI();
 }
 
 // 0x62D360
-bool UISkillsClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)
+bool SkillsInterfaceClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)
 {
 	bool up = event->Up;
 	bool right = (mask & 0xF0) != 0;
 	if (!up) {
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	}
-	UISkillInfoClass *info = Unknown9C->Unknown_8C();
+	SkillInfoInterfaceClass *info = SlotInfo->Unknown_8C();
 	if (info && info->UnknownB0) {
 		if (gadget == info->UnknownB0) {
 			if (up) {
@@ -120,12 +120,12 @@ bool UISkillsClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, 
 	if (!SlotDataInterface::Unknown_98(gadget, event, mask) && !right) {
 		if (mask & 0x1000) {
 			if (up) {
-				Unknown_62D730((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
+				Use_Ability((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 				return(true);
 			}
 		} else {
 			if (up) {
-				Unknown_62DA30(gadget);
+				On_Drop(gadget);
 				return(true);
 			}
 			Unknown_62D960(gadget, event);
@@ -142,15 +142,15 @@ bool UISkillsClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, 
 
 
 // 0x62D540
-bool UISkillsClass::Unknown_A0(SlotDataGadget *gadget)
+bool SkillsInterfaceClass::Unknown_A0(SlotDataGadget *gadget)
 {
-	UISkillInfoClass *skill_info = Unknown9C->Unknown_8C();
+	SkillInfoInterfaceClass *skill_info = SlotInfo->Unknown_8C();
 	FAIL_IF(!skill_info) return(false);
-	return(skill_info->Unknown_62CA20(gadget));
+	return(skill_info->Set_Gadget(gadget));
 }
 
 // 0x62D590
-void UISkillsClass::Unknown_A4(std::string &name, int index, int arg)
+void SkillsInterfaceClass::Unknown_A4(std::string &name, int index, int arg)
 {
 	const char *skill = SkillNamesDatabase::Unknown_818200(index);
 	name = skill ? skill : "Unknown Skill";
@@ -161,16 +161,16 @@ void UISkillsClass::Unknown_A4(std::string &name, int index, int arg)
 
 
 // 0x62D6A0
-SlotDataGadget *UISkillsClass::Unknown_AC(RenderObjClass *robj, const int *slot)
+SlotDataGadget *SkillsInterfaceClass::Unknown_AC(RenderObjClass *robj, const int *slot)
 {
-	SlotDataGadget *gadget = SlotDataInterface::Unknown_AC(robj, slot);
+	SlotDataGadget *gadget = SlotDataInterface::Unknown_AC(robj, slot);	// NAME 3 agree qwen+sonnet
 	SkillRenderClass *render = Unknown_6A7380(gadget);
 	if (render) render->SlotType = 2; else G_ASSERT(render);
 	return(gadget);
 }
 
 // 0x62D710
-SkillDataClass *UISkillsClass::Get_Skill_Data()
+SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
 {
 	return(SlotData->Unknown_14());
 }
@@ -185,7 +185,7 @@ SkillDataClass *UISkillsClass::Get_Skill_Data()
 
 // 0x62D730
 // NOT EXACT: functional (D64), from the pseudocode
-void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
+void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 {
 	if (!gadget) return;
 	if (gadget->Get_Slot() == -1) return;
@@ -215,7 +215,7 @@ void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 
 
 // 0x62D960
-void UISkillsClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
+void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
 {
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
 		int slot = gadget->Get_Slot();
@@ -235,13 +235,13 @@ void UISkillsClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *eve
 
 
 // 0x62DA30
-void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
+void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 {
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag) {
 		int from_slot = gadget->Get_Slot();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
 		if (!SlotDrag->Unknown_08()) {
-			Unknown_62D730((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
+			Use_Ability((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 			return;
 		}
 		SlotDrag->Unknown_0C();
@@ -285,9 +285,9 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 }
 
 // 0x62DC00
-bool UISkillsClass::Unknown_9C(int slot, bool arg)
+bool SkillsInterfaceClass::Unknown_9C(int slot, bool arg)
 {
-	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
+	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
 	if (abilities.NumActivatable) {
 		unsigned int level = Get_Skill_Data()->Skills.Get_Level(slot);
 		for (std::vector<Unknown815320Struct *>::const_iterator it = abilities.Abilities.begin(); it != abilities.Abilities.end(); it++) {
@@ -303,7 +303,7 @@ bool UISkillsClass::Unknown_9C(int slot, bool arg)
 /*
 **	Notes (SK1, 2026-11-09).
 **	The object runs from before 0x62D1F0 (its PermStringInit static, 0xBE5E50) to the adjustor thunks 0x62DCB0 /
-**	0x62DCC0. UISkillsClass is the class-from-file name (D24) of the window ui_attrb_skills.h's attributes tab is over
+**	0x62DCC0. SkillsInterfaceClass is the class-from-file name (D24) of the window ui_attrb_skills.h's attributes tab is over
 **	(it was flattened there as Unknown62D1F0Class). Written from the pseudocode, the asserts on the client's lines;
 **	the functions so marked (D64) are functional only. 0x62D360 inlines 0x62D960 (its FAIL_IFs l.224 / 227).
 */

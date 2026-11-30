@@ -9,7 +9,7 @@
 struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	char Unknown00[0x0C];
-	int Unknown0C;										// +0x0C (the item's type: a bit of +0x15C's mask)  // NAME 1: neutral (D10)
+	int ItemKind;										// +0x0C (the item's type: a bit of +0x15C's mask)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
 };
 
 
@@ -20,7 +20,7 @@ InvDataClass::InvDataClass(int inv_type, SpaceClientClass *client) :
 	Items(client, Get_List_Name(inv_type, 0), inv_type == 2),
 	Ammo(client, Get_List_Name(inv_type, 1), false),
 	Unknown15C((unsigned int)-1),
-	Unknown160(0)
+	ItemTypes(0)
 {
 }
 
@@ -168,7 +168,7 @@ bool InvDataClass::Unknown_20()
 		return(false);
 	}
 	SlotDataClass::Clear_Data();
-	unsigned int &seen = Unknown160; seen = 0;
+	unsigned int &seen = ItemTypes; seen = 0;
 	bool filtered = (Unknown164.size() != 0);
 	unsigned long index = 0;
 	int count = Items.SlotCount;
@@ -182,7 +182,7 @@ bool InvDataClass::Unknown_20()
 			if (id != -1) {
 				InvDataPeekItemStruct *item = Items.Get_Item(slot, true);
 				if (Items.Status != 2 && item != NULL) {
-					unsigned int bit = (item->Unknown0C == -1) ? 0 : (1 << item->Unknown0C);
+					unsigned int bit = (item->ItemKind == -1) ? 0 : (1 << item->ItemKind);
 					seen |= bit;
 					if ((Unknown15C & bit) == bit) {
 						if (filtered) {
@@ -209,7 +209,7 @@ bool InvDataClass::Unknown_20()
 // 0x688EF0
 void InvDataClass::Clear_Data()
 {
-	Unknown160 = 0;
+	ItemTypes = 0;
 	SlotUsed.clear();
 	DeltaContainer *root = Peek_Aux_Data();
 	Items.Attach(root);

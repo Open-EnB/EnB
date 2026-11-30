@@ -19,10 +19,10 @@ void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (input.h: the pointer's 
 
 
 
-UISlotInfoClass *UISlotInfoClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
+SlotInfoInterfaceClass *SlotInfoInterfaceClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
-UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *name) :
+SlotInfoInterfaceClass::SlotInfoInterfaceClass(LineDisplayClientClass *client, const char *name) :
 	DynamicWindowInterfaceClass(client, name, 8),
 	UnknownAC(0)
 {
@@ -78,7 +78,7 @@ UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *nam
 
 
 // 0x62FEC0
-UISlotInfoClass::~UISlotInfoClass()
+SlotInfoInterfaceClass::~SlotInfoInterfaceClass()
 {
 	FAIL_IF(Is_Active()) {
 		Deactivate();
@@ -106,7 +106,7 @@ UISlotInfoClass::~UISlotInfoClass()
 
 
 // 0x62FFB0
-void UISlotInfoClass::Activate()
+void SlotInfoInterfaceClass::Activate()
 {
 	if (!Active) {
 		if (_ActiveInterface) {
@@ -122,7 +122,7 @@ void UISlotInfoClass::Activate()
 
 
 // 0x630020
-void UISlotInfoClass::Deactivate()
+void SlotInfoInterfaceClass::Deactivate()
 {
 	if (Active) {
 		G_ASSERT(this == _ActiveInterface);
@@ -133,7 +133,7 @@ void UISlotInfoClass::Deactivate()
 
 // 0x630070
 
-bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b)
+bool SlotInfoInterfaceClass::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b)
 {
 	if (Active) {
 		if (UnknownAC == slot) {
@@ -147,7 +147,7 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 	if (slot == -1) return(false);
 	if (!Unknown_94()) return(false);
 	Vector2 position(0.0f, 0.0f);
-	Unknown_58A580(position);
+	Set_Position(position);
 	Vector2 half(0.0f, 0.0f);
 	if (MainWindow) {
 		half = MainWindow->Get_Size();
@@ -169,7 +169,7 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 	} else {
 		Get_Center(position);
 	}
-	Unknown_58A580(position);
+	Set_Position(position);
 	Unknown_7C(view, a);
 	return(true);
 }
@@ -239,7 +239,7 @@ bool UISlotInfoClass::Unknown_630070(UIViewClass *view, int slot, bool a, bool b
 
 
 // 0x630280
-UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_data)
+SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data)
 {
 	InvDataClass *inv = slot_data->Unknown_10();
 	if (inv) {
@@ -247,7 +247,7 @@ UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_da
 	}
 	SkillDataClass *skill = slot_data->Unknown_14();
 	if (skill) {
-		return(new UISkillInfoClass((LineDisplayClientClass *)client, skill));
+		return(new SkillInfoInterfaceClass((LineDisplayClientClass *)client, skill));
 	}
 	G_ASSERT(false);
 	return(NULL);

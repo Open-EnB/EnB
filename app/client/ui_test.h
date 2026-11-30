@@ -29,8 +29,8 @@ public:
 
 	DynamicVectorClass<Unknown5BB320Class *> Windows;	// +0x84 (tables 0xAF8E98 / 0xAF8EB4: this object's instances)  // NAME 1: what it holds
 	DynamicVectorClass<char *> Files;				// +0x9C (the string files' names, nstrdup'd)  // NAME 1: what it holds
-	INIClass Ini;									// +0xB4  // NAME 1: what it is
-	LayerClass Layer;								// +0xC4 (0x24 bytes, to +0xE8; the windows are made over it)  // NAME 2: what it is
+	INIClass Ini;									// +0xB4  // NAME 3 agree qwen+sonnet: what it is
+	LayerClass Layer;								// +0xC4 (0x24 bytes, to +0xE8; the windows are made over it)  // NAME 3 agree qwen+sonnet: what it is
 };
 
 #endif // UI_TEST_H

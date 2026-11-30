@@ -27,9 +27,9 @@ class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04
 // skill_ability_names.cpp's, skillnam.cpp's, slot_data_render.cpp's, ro_funcs.cpp's, distance_calc_client.cpp's
 struct Unknown815320Struct { std::string Name; int Unknown10; int Skill; unsigned int Unknown18; bool Unknown1C; Vector3 Color; };	// NAME 3 agree qwen+sonnet [Skill, Color, Name 2 builder, Unknown815320Struct 1 neutral, Unknown10 1 neutral, Unknown18 1 neutral, Unknown1C 1 neutral]; was Unknown20, Unknown14: neutral (D10) / 0x6A6A80 writes it as the ability
 
-struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int NumActivatable; };	// NAME 2 builder [Abilities, NumActivatable]: asserts
+struct SkillAbilitiesStruct { std::vector<Unknown815320Struct *> Abilities; int NumActivatable; };	// NAME 3 agree qwen+sonnet [SkillAbilitiesStruct, Abilities 2 builder, NumActivatable 2 builder]; was Unknown8155B0Struct: asserts
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
-class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Get_Ability(int ability); static const Unknown8155B0Struct &Get_Skill_Abilities(int skill); static int Get_Ability_Index(const std::string &name); static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level); };	// NAME 3 agree qwen+sonnet; was Unknown_815260: neutral (D10)
+class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Get_Ability(int ability); static const SkillAbilitiesStruct &Get_Skill_Abilities(int skill); static int Get_Ability_Index(const std::string &name); static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level); };	// NAME 3 agree qwen+sonnet; was Unknown_815260: neutral (D10)
 class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static int Find_Skill(const char *name); static TextureClass *Get_Skill_Icon(int skill); };	// NAME 3 agree qwen+sonnet; was Unknown_818430: neutral (D10)
 void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *state, std::string &string);	// NAME 3 agree qwen+sonnet [string, Unknown_6A93E0 1 neutral, Unknown_6A9660 1 neutral]: neutral (D10)
 void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1: neutral (D10)
@@ -351,7 +351,7 @@ void SkillRenderClass::Set_Slot(int slot)
 	if (slot == -1) {
 		Ability = -1;
 	} else if (Ability == -1) {
-		const Unknown8155B0Struct &s_ability = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
+		const SkillAbilitiesStruct &s_ability = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
 		FAIL_IF(!s_ability.NumActivatable) return;
 
 		SkillDataClass *skill_data = Peek_Skill_Data();

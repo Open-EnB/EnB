@@ -100,7 +100,7 @@ public:
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
 	EnvironmentMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
-	void Set_Ship_Desc(const ShipCustDescClass &desc) { Unknown244 = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet; was Set_Unknown244: what it stores
+	void Set_Ship_Desc(const ShipCustDescClass &desc) { ShipDesc = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet; was Set_Unknown244: what it stores
 #endif
 	void Unknown_67A250();								// 0x67A250 (every +0x1CC set: 0x67A9B0)
 	void Unknown_67A290(const Vector3 &position, const Vector3 &rotation, float fov);	// 0x67A290 (the camera's: +0x4C, +0x58, +0x64)  // NAME 1 [position, rotation, fov]: what it stores
@@ -186,7 +186,7 @@ public:
 	int Unknown238;										// +0x238
 	int Unknown23C;										// +0x23C
 	int Unknown240;										// +0x240
-	ShipCustDescClass Unknown244;						// +0x244
+	ShipCustDescClass ShipDesc;						// +0x244	// NAME 3 agree qwen+sonnet; was Unknown244
 	EnvironmentMapManagerClass *EnvironmentMapManager;				// +0x3A4 'envmaps.ini' (ui_login.cpp's)	// NAME 3 agree qwen+sonnet; was Unknown3A4
 	LightClass *SceneLights[2];							// +0x3A8 the two lights of the 3-D scene +0x6C (0x67B7A0; removed with the model of type 1 or 2)	// NAME 3 agree qwen+sonnet; was Unknown3A8
 	LightClass *PlatformLights[2];							// +0x3B0 the two lights of the model of type 4 (0x67BBE0)	// NAME 3 agree qwen+sonnet; was Unknown3B0

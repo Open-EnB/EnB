@@ -34,14 +34,14 @@ public:
 };
 
 // 0xB8C2EC: the buttons, gadgets 37..39 (tooltips from section 'UI_VAULT'; 'BUTTON01' twice: sort and reverse)
-static const char *VaultButtonNames[UIVaultClass::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *VaultButtonNames[UIVaultClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"EXIT",
 	"BUTTON01",
 	"BUTTON01"
 };
 
 // 0xB8C2F8: the filter's items (the cargo window's list)
-static const char *VaultFilterNames[] = {	// NAME 1: neutral (D10)
+static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"All",
 	"Beams",
 	"Missile Launchers",
@@ -221,12 +221,12 @@ bool UIVaultClass::Process_Input(int key)
 			return(true);
 		case 38:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_657DA0(false);
+			Change_Sort(false);
 			Buttons3[1]->Stop_Flashing();
 			return(true);
 		case 39:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_657DA0(true);
+			Change_Sort(true);
 			Buttons3[2]->Stop_Flashing();
 			return(true);
 		case 42:
@@ -253,7 +253,7 @@ bool UIVaultClass::Process_Input(int key)
 
 // the client's format strings 'Inv_Sort%d_Name' / _primary / _secondary / _tertiary (0xB83A7C, 0xB83A64, 0xB83A48, 0xB83A30)
 // 0x657DA0
-void UIVaultClass::Unknown_657DA0(bool reverse)
+void UIVaultClass::Change_Sort(bool reverse)
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {

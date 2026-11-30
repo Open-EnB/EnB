@@ -110,7 +110,7 @@ RefCountPtr<RenderObjClass> DynamicWindowInterfaceClass::Get_Render_Object()
 }
 
 // 0x58A580
-void DynamicWindowInterfaceClass::Unknown_58A580(Vector2 position)
+void DynamicWindowInterfaceClass::Set_Position(Vector2 position)
 {
 	if (View) {
 		InterfaceSortScopeClass sort(this);

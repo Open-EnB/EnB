@@ -28,11 +28,11 @@ public:
 	~Unknown_764480Class();
 
 	void Unknown_764530();								// 0x764530 (ui_starbase.cpp 0x646A00, before the lights are read)
-	void Unknown_764550();								// 0x764550 (ui_starbase.cpp 0x646E00, after the lights are stored: the INI saved)
+	void Save_Lights();								// 0x764550 (ui_starbase.cpp 0x646E00, after the lights are stored: the INI saved)	// NAME 3 agree qwen+sonnet; was Unknown_764550
 	LightClass *Create_Light(int a, int b, int c, int index);	// 0x764570 (ui_starbase.cpp 0x640810: a new light from the INI)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, c 1 neutral, index 1 neutral]; was Unknown_764570: neutral
 	void Unknown_764880(int a, int b, int c, int index, LightClass *light);	// 0x764880 (0x646E00: each light)  // NAME 1 [a, b, c, index, light]: neutral
 	void Set_Light_Offset(int a, int b, int c, int index, const Vector3 &point);	// 0x764C30 (0x646E00: a pad point; index 1000 the ambient light's)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, c 1 neutral, index 1 neutral, point 1 neutral]; was Unknown_764C30: neutral
-	Vector3 Unknown_764CF0(int a, int b, int c);		// 0x764CF0 (0x646A00: the ambient colour)  // NAME 1 [a, b, c]: neutral
+	Vector3 Get_Ambient_Color(int a, int b, int c);		// 0x764CF0 (0x646A00: the ambient colour)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, c 1 neutral]; was Unknown_764CF0: neutral
 	void Set_Ambient_Color(int a, int b, int c, const Vector3 &color);	// 0x764E20 (0x646E00: the ambient colour)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral, c 1 neutral, color 1 neutral]; was Unknown_764E20: neutral
 	float Unknown_764EA0(int a, int b, int c);			// 0x764EA0 (0x646A00: the fill)  // NAME 1 [a, b, c]: neutral
 	void Unknown_764F60(int a, int b, int c, float fill);	// 0x764F60 (0x646E00: the fill)  // NAME 1 [a, b, c, fill]: neutral
@@ -42,6 +42,6 @@ public:
 };
 
 void Unknown_764510(Unknown_764480Class *manager);	// NAME 1 [Unknown_764510]: sets 0xBE82D0  // NAME 1 [manager]: neutral
-extern Unknown_764480Class *Unknown_BE82D0;			// NAME 1 [Unknown_BE82D0]: neutral (D10)
+extern Unknown_764480Class *TheStarbaseLightsManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE82D0: neutral (D10)
 
 #endif

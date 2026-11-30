@@ -39,7 +39,7 @@ public:
 	InvDataPeekClass Items;							// +0x54 the items (0x689100's list 0)  // NAME 3 agree qwen+sonnet; was Unknown54: neutral
 	InvDataPeekClass Ammo;							// +0xD8 the ammo (0x689100's list 1)  // NAME 3 agree qwen+sonnet; was UnknownD8: neutral
 	unsigned int Unknown15C;							// +0x15C the item types shown (bits; -1 all)  // NAME 1: neutral
-	unsigned int Unknown160;							// +0x160 the item types present (bits)  // NAME 1: neutral
+	unsigned int ItemTypes;							// +0x160 the item types present (bits)  // NAME 3 agree qwen+sonnet; was Unknown160: neutral
 	std::hash_set<int> Unknown164;						// +0x164 the item templates shown (-1 alone: none)  // NAME 1: neutral
 	std::vector<bool> SlotUsed;						// +0x17C each slot used  // NAME 3 agree qwen+sonnet; was Unknown17C: neutral
 };

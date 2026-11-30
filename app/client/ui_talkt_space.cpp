@@ -114,7 +114,7 @@ void SpaceTalkTreeInterface::Deactivate()
 void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 	if (!Active) {
-		AvatarPIP->Unknown_7E36B0(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
+		AvatarPIP->Initialize(Client->As_Space_Client(), Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), 0);
 	}
 	TalkTreeInterface::Process_Packet(packet);
 }
@@ -131,10 +131,10 @@ void SpaceTalkTreeInterface::Unknown_60()
 // 0x64F630: the NPC's picture and full name (0x64CF90 returns the name, or NULL)
 void SpaceTalkTreeInterface::Update_Avatar()
 {
-	const char *name = Unknown_64CF90();	// NAME 1: what 0x7E3A20 takes
+	const char *name = Unknown_64CF90();	// NAME 3 agree qwen+sonnet: what 0x7E3A20 takes
 	if (AvatarPIP->Update_Avatar(name, 0, NULL)) {
-		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Unknown02C;	// NAME 2: the PIP's +0x2C avatar
-		std::string full_name;	// NAME 2: what Get_Full_Name fills
+		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Avatar;	// NAME 3 agree qwen+sonnet: the PIP's +0x2C avatar
+		std::string full_name;	// NAME 3 agree qwen+sonnet: what Get_Full_Name fills
 		avatar->Desc.Get_Full_Name(full_name);
 		Set_NPC_Name(full_name);
 	}

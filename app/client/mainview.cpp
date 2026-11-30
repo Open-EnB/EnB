@@ -21,7 +21,7 @@
 #include <stdio.h>
 bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
-class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 5: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
+class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 3 agree qwen+sonnet [on, StarmapInterface 5 thunk A, Get_Starmap_PIP 5 thunk A]: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
 #include "..\shared\auth_product.h"
 
 
@@ -1045,13 +1045,13 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	sun.Normalize();
 	if (Get_Client()->ViewMode == 0) {
 		Vector3 view = camera->Get_Transform().Get_Z_Vector();	// NAME 3 agree qwen+sonnet
-		Vector4 fill = Orbitals->Unknown_4F50D0(4);
+		Vector4 fill = Orbitals->Get_Light_Color(4);
 		if (fill.Length2() > 0.0001f) {
 			Vector3 ambient_fill(fill.X, fill.Y, fill.Z);	Scene->Set_Ambient_Light(ambient_fill * fill.W);
 		}
 		for (int k = 0; k < 4; k++) {
-			Vector4 color = Orbitals->Unknown_4F50D0(k);
-			Vector3 offset = Orbitals->Unknown_4F5140(k);
+			Vector4 color = Orbitals->Get_Light_Color(k);
+			Vector3 offset = Orbitals->Get_Light_Offset(k);
 			Vector3 dir;
 			switch (k) {
 			case 0: dir = sun; break;

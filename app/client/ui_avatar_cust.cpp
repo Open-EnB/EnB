@@ -123,7 +123,7 @@ extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10)
 
 
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ro_funcs.cpp's
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, color, u 1 neutral, v 1 neutral]: as ro_funcs.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as gadget.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
@@ -270,14 +270,14 @@ class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10), as unknown_585920.cpp / 
 public:
 	~UIAvatrUnknown2ECStruct();						// 0x585BF0
 	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: as ui_avatr.cpp's
-	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice]: as ui_avatr.cpp's
+	void Set_Choice(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: as ui_avatr.cpp's
 	void Unknown_585D10();								// 0x585D10 (how many choices exist)
 	void Unknown_585C90();								// 0x585C90 (0x54EAD0: any direction but 1)
 	void Unknown_585CC0();								// 0x585CC0 (0x54EAD0: direction 1)
 
-	char Unknown00[0x18];								// +0x00
+	char Gadgets[0x18];								// +0x00	// NAME 3 agree qwen+sonnet; was Unknown00
 	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the value: 0x54EAD0 hands it to the avatar's 0x77FD30; 0x54CBC0's 0x14-0x19 and 0x54E950 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
-	char Unknown1C[0x24 - 0x1C];						// +0x1C (0x24 bytes: 0x54EEC0)
+	char TwoDigits[0x24 - 0x1C];						// +0x1C (0x24 bytes: 0x54EEC0)	// NAME 3 agree qwen+sonnet; was Unknown1C
 };
 
 #include "ui_avatar_cust.h"	// StarbaseAvatarCreationInterface and its UIAvatarCustPairStruct (moved there; the blank lines keep the asserts' lines)
@@ -996,22 +996,22 @@ void StarbaseAvatarCreationInterface::Unknown_54EEC0()
 	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
 	_snprintf(name, sizeof(name), "%s%shair", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
 	HairChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
-	HairChooser->Unknown_585CF0(Avatar->Get_Desc()->Hair_Num);
+	HairChooser->Set_Choice(Avatar->Get_Desc()->Hair_Num);
 	HairChooser->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
 	BeardChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
-	BeardChooser->Unknown_585CF0(Avatar->Get_Desc()->Beard_Num);
+	BeardChooser->Set_Choice(Avatar->Get_Desc()->Beard_Num);
 	BeardChooser->Unknown_585D10();
 	TattooChooser = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
-	TattooChooser->Unknown_585CF0(Avatar->Get_Desc()->Tattoo_Texture_Num);
+	TattooChooser->Set_Choice(Avatar->Get_Desc()->Tattoo_Texture_Num);
 	TattooChooser->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
 	GoggleChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
-	GoggleChooser->Unknown_585CF0(Avatar->Get_Desc()->Goggle_Num);
+	GoggleChooser->Set_Choice(Avatar->Get_Desc()->Goggle_Num);
 	GoggleChooser->Unknown_585D10();
 	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
 	EarChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
-	EarChooser->Unknown_585CF0(Avatar->Get_Desc()->Ear_Num);
+	EarChooser->Set_Choice(Avatar->Get_Desc()->Ear_Num);
 	EarChooser->Unknown_585D10();
 }
 
@@ -1323,68 +1323,68 @@ void StarbaseAvatarCreationInterface::Unknown_550550(int dir)
 void StarbaseAvatarCreationInterface::Unknown_550670()
 {
 	if (Unknown0B0 == 1) {
-		Unknown1CC[0]->Unknown2C_0B = true;
+		Unknown1CC[0]->IsSelected = true;
 		Unknown1CC[0]->Start_Flashing(0, NULL);
 	} else {
-		Unknown1CC[0]->Unknown2C_0B = false;
+		Unknown1CC[0]->IsSelected = false;
 		Unknown1CC[0]->Stop_Flashing();
 	}
 	if (Unknown0B0 == 2) {
-		Unknown1CC[1]->Unknown2C_0B = true;
+		Unknown1CC[1]->IsSelected = true;
 		Unknown1CC[1]->Start_Flashing(0, NULL);
 	} else {
-		Unknown1CC[1]->Unknown2C_0B = false;
+		Unknown1CC[1]->IsSelected = false;
 		Unknown1CC[1]->Stop_Flashing();
 	}
 	if (CurrentPart == 0) {
 		Unknown204[10]->Stop_Flashing();
-		Unknown204[10]->Unknown2C_0B = true;
+		Unknown204[10]->IsSelected = true;
 		Unknown204[10]->Start_Flashing(0, NULL);
 	} else {
-		Unknown204[10]->Unknown2C_0B = false;
+		Unknown204[10]->IsSelected = false;
 		Unknown204[10]->Stop_Flashing();
 	}
 	if (CurrentPart == 1) {
-		Unknown204[11]->Unknown2C_0B = true;
+		Unknown204[11]->IsSelected = true;
 		Unknown204[11]->Start_Flashing(0, NULL);
 	} else {
-		Unknown204[11]->Unknown2C_0B = false;
+		Unknown204[11]->IsSelected = false;
 		Unknown204[11]->Stop_Flashing();
 	}
 	if (CurrentPart == 2) {
-		Unknown204[12]->Unknown2C_0B = true;
+		Unknown204[12]->IsSelected = true;
 		Unknown204[12]->Start_Flashing(0, NULL);
 	} else {
-		Unknown204[12]->Unknown2C_0B = false;
+		Unknown204[12]->IsSelected = false;
 		Unknown204[12]->Stop_Flashing();
 	}
 	if (CurrentPart == 3) {
 		Unknown240[4]->Stop_Flashing();
-		Unknown240[4]->Unknown2C_0B = true;
+		Unknown240[4]->IsSelected = true;
 		Unknown240[4]->Start_Flashing(0, NULL);
 	} else {
-		Unknown240[4]->Unknown2C_0B = false;
+		Unknown240[4]->IsSelected = false;
 		Unknown240[4]->Stop_Flashing();
 	}
 	if (CurrentPart == 4) {
-		Unknown240[5]->Unknown2C_0B = true;
+		Unknown240[5]->IsSelected = true;
 		Unknown240[5]->Start_Flashing(0, NULL);
 	} else {
-		Unknown240[5]->Unknown2C_0B = false;
+		Unknown240[5]->IsSelected = false;
 		Unknown240[5]->Stop_Flashing();
 	}
 	if (CurrentPart == 5) {
-		Unknown240[6]->Unknown2C_0B = true;
+		Unknown240[6]->IsSelected = true;
 		Unknown240[6]->Start_Flashing(0, NULL);
 	} else {
-		Unknown240[6]->Unknown2C_0B = false;
+		Unknown240[6]->IsSelected = false;
 		Unknown240[6]->Stop_Flashing();
 	}
 	if (CurrentPart == 6) {
-		Unknown240[7]->Unknown2C_0B = true;
+		Unknown240[7]->IsSelected = true;
 		Unknown240[7]->Start_Flashing(0, NULL);
 	} else {
-		Unknown240[7]->Unknown2C_0B = false;
+		Unknown240[7]->IsSelected = false;
 		Unknown240[7]->Stop_Flashing();
 	}
 }

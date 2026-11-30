@@ -31,7 +31,7 @@ struct UISymbolChatOptionStruct	// NAME 1: neutral (D10)
 class UISymbolChatClass : public InterfaceClass	// NAME 2: the FAIL_IF's '!SymbolChatUI'
 {
 public:
-	UISymbolChatClass(SpaceClientClass *sclient);				// 0x64A480 (0x594040)  // NAME 1 [sclient]: what 0x594040 passes
+	UISymbolChatClass(SpaceClientClass *client);				// 0x64A480 (0x594040)  // NAME 3 agree qwen+sonnet [client]; was sclient: what 0x594040 passes
 	virtual ~UISymbolChatClass();						// +0x00 0x64A7D0 (deleting 0x64A7A0)
 	virtual void Activate();							// +0x58 0x64B050 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x64B180	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
@@ -41,7 +41,7 @@ public:
 	void Unknown_64A9B0();								// 0x64A9B0 (the symbols of 'symbolchatdef.ini' made)
 	void Unknown_64AF80();								// 0x64AF80 (the symbols removed)
 	void Unknown_64B2C0();								// 0x64B2C0 (the symbols rebuilt unless open; 0x594040, after its slot +0x54)
-	int Unknown_64B2F0(char *text, bool *leader);		// 0x64B2F0: the symbol picked, as text, and whether the leader sent it (0x596DB0)  // NAME 1 [text, leader]: what 0x596DB0 hands on
+	int Get_Selected_Symbol(char *text, bool *leader);		// 0x64B2F0: the symbol picked, as text, and whether the leader sent it (0x596DB0)  // NAME 3 agree qwen+sonnet [text 1 neutral, leader 1 neutral]; was Unknown_64B2F0: what 0x596DB0 hands on
 	int Unknown84;										// +0x84 (the symbol chosen: 0x64B1C0)
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)
 	RefCountPtr<DynamicWindowClass> Sections[3];		// +0x8C (SYMBOL_CHAT_SECTION: GENERIC, TEAM, CONTEXT)

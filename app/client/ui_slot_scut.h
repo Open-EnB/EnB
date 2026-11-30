@@ -61,7 +61,7 @@ public:
 	int Get_Slot();								// 0x670910 (its render's slot)	// NAME 3 agree qwen+sonnet; was Unknown_670910
 
 	char Unknown60[0x64 - sizeof(RenderObjGadgetClass)];
-	SlotDataRenderClass *SlotRender;					// +0x64 (0x670910's FAIL_IF '!SlotRender')  // NAME 2 builder: the FAIL_IF's
+	SlotDataRenderClass *SlotRender;					// +0x64 (0x670910's FAIL_IF '!SlotRender')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
 
 // The 0x70-byte gadget of a shortcut (table 0xAFB1A4)
@@ -85,7 +85,7 @@ public:
 
 	SlotDataClass *Get_Slot_Data() { return(SlotData); }
 	char Unknown84[0x98 - 0x84];						// +0x84
-	SlotDataClass *SlotData;							// +0x98 (0x62DE80's class's FAIL_IF '!SlotData')  // NAME 2 builder: the FAIL_IF's
+	SlotDataClass *SlotData;							// +0x98 (0x62DE80's class's FAIL_IF '!SlotData')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
 
 // The shortcut gadgets of a slot interface's slots (0x60 bytes, table 0xAF82A8; 0x62E150 makes it). The name is the client's RTTI:
@@ -93,7 +93,7 @@ public:
 class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
 {
 public:
-	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
+	SlotDataShortcutInterface(SlotDataInterface *slot_interface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 3 agree qwen+sonnet [slot_interface, name 2 builder, sclient 2 builder]; was slot_iface: the FAIL_IF's / the base's
 	virtual ~SlotDataShortcutInterface();				// +0x00 0x6307B0 (deleting 0x630650; FAIL_IF l.72)
 	virtual void Set_UI(const RefCountPtr<ShortcutInterface> &ui);	// +0x04 0x630980 (FAIL_IF l.83)  // NAME 2: the base's
 	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000 (FAIL_IFs l.247-256)	// NAME 5 thunk probable [slot 2]; was Unknown_0C

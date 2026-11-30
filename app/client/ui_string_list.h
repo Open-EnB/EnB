@@ -27,22 +27,22 @@ class UISliderGadget;
 struct UIStringListItemStruct  // NAME 1: neutral (D10)
 {
 	UIStringListItemStruct(int id, char *string) : Id(id), String(string) {}
-	int Id;												// +0x00 (what 0x649010 looks up)  // NAME 1: neutral
-	char *String;										// +0x04 (copied when the list owns its strings)  // NAME 1: what Change_Text gets
+	int Id;												// +0x00 (what 0x649010 looks up)  // NAME 3 agree qwen+sonnet: neutral
+	char *String;										// +0x04 (copied when the list owns its strings)  // NAME 3 agree qwen+sonnet: what Change_Text gets
 };
 
 // One shown line (4 bytes): its text style, referenced
 struct UIStringListLineStruct  // NAME 1: neutral (D10)
 {
 	UIStringListLineStruct(FontSys *text) : Text(text) {}
-	FontSys *Text;										// +0x00  // NAME 1: neutral
+	FontSys *Text;										// +0x00  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // The list (0xD0 bytes, tables 0xAF8770 / 0xAF8764 / 0xAF8758)
-class UIStringListClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_string_list.cpp
+class UIStringListClass : public InterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_string_list.cpp
 {
 public:
-	UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 1 [mesh, view, layer, format, owns_strings, unknown]: what it does with them
+	UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 3 agree qwen+sonnet [mesh 1 neutral, view 1 neutral, layer 1 neutral, format 1 neutral, owns_strings 1 neutral, unknown 1 neutral]: what it does with them
 	virtual ~UIStringListClass();						// 0x648770 (deleting 0x648740)
 	virtual void Unknown_54();							// 0x648A60 (empty)
 	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
@@ -50,24 +50,24 @@ public:
 	virtual void Unknown_60();							// 0x648D80 (the lines shown)
 	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x648AA0  // NAME 1: what it does
-	virtual bool Refresh();								// +0x8C 0x648E40 (the lines' texts from the items; false when unchanged)  // NAME 1: what it does
-	void Clear();										// 0x648990  // NAME 1: what it does
-	void Set_Dirty();									// 0x648A80  // NAME 1: what it does
-	int Find(int id);									// 0x649010 (the item's index; G_ASSERT 'iterator != Items.end()')  // NAME 1: what it does
-	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 1: what it does
+	virtual bool Refresh();								// +0x8C 0x648E40 (the lines' texts from the items; false when unchanged)  // NAME 3 agree qwen+sonnet: what it does
+	void Clear();										// 0x648990  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Dirty();									// 0x648A80  // NAME 3 agree qwen+sonnet: what it does
+	int Find(int id);									// 0x649010 (the item's index; G_ASSERT 'iterator != Items.end()')  // NAME 3 agree qwen+sonnet: what it does
+	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled
 
-	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 2 builder: the assert's
-	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 1: neutral
-	std::vector<UIStringListLineStruct *> Lines;		// +0xA4 (one per 'DESC%02d' bone)  // NAME 1: neutral
-	int TopIndex;										// +0xB4 (the scroll bar's first row)  // NAME 1: neutral
+	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 3 agree qwen+sonnet: the assert's
+	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 3 agree qwen+sonnet: neutral
+	std::vector<UIStringListLineStruct *> Lines;		// +0xA4 (one per 'DESC%02d' bone)  // NAME 3 agree qwen+sonnet: neutral
+	int TopIndex;										// +0xB4 (the scroll bar's first row)  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0B8;										// +0xB8
-	bool OwnsStrings;									// +0xBC  // NAME 1: neutral
-	bool Dirty;											// +0xBD  // NAME 1: neutral
-	UISliderGadget *ScrollBar;				// +0xC0 ('pull_cargo01', 'bar_cargo01')  // NAME 1: neutral
+	bool OwnsStrings;									// +0xBC  // NAME 3 agree qwen+sonnet: neutral
+	bool Dirty;											// +0xBD  // NAME 3 agree qwen+sonnet: neutral
+	UISliderGadget *ScrollBar;				// +0xC0 ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0C4;										// +0xC4
 	int Unknown0C8;										// +0xC8
-	UIStringListItemStruct *Selected;					// +0xCC  // NAME 1: neutral
+	UIStringListItemStruct *Selected;					// +0xCC  // NAME 3 agree qwen+sonnet: neutral
 };
 
 #endif

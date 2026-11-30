@@ -45,7 +45,7 @@ public:
 
 // 0x549640
 AttributeSkillsInterface::AttributeSkillsInterface(SpaceClientClass *client) :
-	UISkillsClass(client),
+	SkillsInterfaceClass(client),
 	UnknownD4(NULL),
 	UnknownD8(NULL),
 	MaximizeButton(NULL),
@@ -159,7 +159,7 @@ void AttributeSkillsInterface::Unknown_54()
 
 	RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("new_frame"));
 	Unknown_62F4D0(frame, 0x138C);
-	UISkillsClass::Unknown_54();
+	SkillsInterfaceClass::Unknown_54();
 }
 
 
@@ -222,7 +222,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 {
 	bool active = Active;
 	if (active) {
-		UISkillsClass::Deactivate();
+		SkillsInterfaceClass::Deactivate();
 	}
 	Unknown_54B050();
 	unsigned id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
@@ -238,7 +238,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 			UnknownC4.push_back(gadget);
 		}
 		if (active) {
-			UISkillsClass::Activate();
+			SkillsInterfaceClass::Activate();
 		}
 	}
 }
@@ -422,7 +422,7 @@ void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		UISkillsClass::Activate();
+		SkillsInterfaceClass::Activate();
 		if (!Get_Skill_Data()->Unknown_6A7990()) {
 			Get_Skill_Data()->Unknown_6A7860();
 		}
@@ -476,7 +476,7 @@ bool AttributeSkillsInterface::Process_Input(int key)
 				return(true);
 			}
 	}
-	return(UISkillsClass::Process_Input(key));
+	return(SkillsInterfaceClass::Process_Input(key));
 }
 
 #pragma auto_inline(off)		// (the destructor calls it out of line: VC6 would inline it)
@@ -601,14 +601,14 @@ void AttributeSkillsInterface::Deactivate()
 	if (Active) {
 		UnknownFC->Deactivate();
 		UnknownC0->Deactivate();
-		UISkillsClass::Deactivate();
+		SkillsInterfaceClass::Deactivate();
 	}
 }
 
 // 0x54A400
 void AttributeSkillsInterface::Unknown_60()
 {
-	UISkillsClass::Unknown_60();
+	SkillsInterfaceClass::Unknown_60();
 	Unknown_54B140();
 	int value = UnknownE4 ? UnknownD4->Value : UnknownD8->Value;
 	if (UnknownE8 != value) {
@@ -631,7 +631,7 @@ void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
 	}
 	UnknownFC->Unknown_7C(view, false);
 	UnknownC0->Unknown_7C(view, false);
-	UISkillsClass::Unknown_7C(view, arg);
+	SkillsInterfaceClass::Unknown_7C(view, arg);
 }
 
 // 0x54ABE0

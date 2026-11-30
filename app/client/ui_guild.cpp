@@ -178,10 +178,10 @@ void UIGuildClass::Unknown_54()
 		GuildListWindow->Unknown_54();
 		LongEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 2, 0xFE));
 		LongEntry->Unknown_54();
-		LongEntry->Unknown0CD = false;
+		LongEntry->ConvertText = false;
 		ShortEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
 		ShortEntry->Unknown_54();
-		ShortEntry->Unknown0CD = true;
+		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));

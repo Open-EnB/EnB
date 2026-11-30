@@ -3063,6 +3063,9 @@
 "data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
 "0xBE5BC4"
 ],
+"data:?TheStarbaseLightsManager@@3PAVUnknown_764480Class@@A": [
+"0xBE82D0"
+],
 "data:?TheTutorialManager@TutorialManagerClass@@2PAV1@A": [
 "0xBE66C8"
 ],
@@ -3080,6 +3083,9 @@
 ],
 "data:?TrackMouseCounter@@3HA": [
 "0xBDAA80"
+],
+"data:?Trade_Category_Names@@3PAPBDA": [
+"0xBAE854"
 ],
 "data:?TreeCodec@@3PAVTreeCodecClass@@A": [
 "0xBE3B00"
@@ -3378,9 +3384,6 @@
 "data:?Unknown_BA8C50@@3PADA": [
 "0xBA8C50"
 ],
-"data:?Unknown_BAE854@@3PAPBDA": [
-"0xBAE854"
-],
 "data:?Unknown_BDA968@@3PAVInputQueueClass@@A": [
 "0xBDA968"
 ],
@@ -3456,9 +3459,6 @@
 "data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
 ],
-"data:?Unknown_BE82D0@@3PAVUnknown_764480Class@@A": [
-"0xBE82D0"
-],
 "data:?Unknown_BE856C@@3PAVUnknown_790560Class@@A": [
 "0xBE856C"
 ],
@@ -3489,7 +3489,7 @@
 "data:?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A": [
 "0xBE8DC8"
 ],
-"data:?_ActiveInterface@UISlotInfoClass@@2PAV1@A": [
+"data:?_ActiveInterface@SlotInfoInterfaceClass@@2PAV1@A": [
 "0xBE5E5C"
 ],
 "data:?_ActiveUI@TextGadgetClass@@2PAV1@A": [
@@ -3753,7 +3753,7 @@
 "data:?_RingLoader@@3VRingLoaderClass@@A": [
 "0xBFA960"
 ],
-"data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@UUnknown8155B0Struct@@V?$allocator@UUnknown8155B0Struct@@@std@@@std@@A": [
+"data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A": [
 "0xBE8DB8"
 ],
 "data:?_SkillIndex@SkillNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@A": [

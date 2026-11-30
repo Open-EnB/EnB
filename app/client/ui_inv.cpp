@@ -17,11 +17,11 @@
 struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	char Unknown00[0x0C];
-	int Unknown0C;										// +0x0C (the item's type: a bit of +0xC8's mask)  // NAME 1: neutral (D10)
+	int ItemKind;										// +0x0C (the item's type: a bit of +0xC8's mask)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
 	char Unknown10[0x14 - 0x10];
 	std::string Name;									// +0x14 (0x5A00C0's name of the buy)  // NAME 2: as ui_trade.cpp's
 	char Unknown24[0x50 - 0x24];
-	int Unknown50;										// +0x50 (the stack bought)  // NAME 1: neutral (D10)
+	int StackCount;										// +0x50 (the stack bought)  // NAME 3 agree qwen+sonnet; was Unknown50: neutral (D10)
 	unsigned char Unknown54;							// +0x54  // NAME 1: neutral (D10)
 };
 
@@ -193,49 +193,49 @@ void UIInvClass::Unknown_54()
 			Name = "HULK_CARGO";
 			InvType = 6;
 			UnknownB0 = -1;
-			UnknownB8_1 = true;
+			DropTractors = true;
 			break;
 		case 3:
 			Name = "HULK_EQUIP";
 			InvType = 5;
 			UnknownB0 = -1;
-			UnknownB8_1 = true;
+			DropTractors = true;
 			break;
 		case 4:
 			Name = "HARVEST_CARGO";
 			InvType = 18;
 			UnknownB0 = -1;
-			UnknownB8_1 = true;
+			DropTractors = true;
 			break;
 		case 5:
 			Name = "COMMOD_EXCHANGE_CARGO";
 			InvType = 1;
-			UnknownB8_0 = true;
+			ClickSelects = true;
 			AllowDrag = true;
 			break;
 		case 6:
 			Name = "COMMOD_EXCHANGE_VENDOR";
 			InvType = 4;
-			UnknownB8_0 = true;
+			ClickSelects = true;
 			AllowDrag = true;
 			break;
 		case 7:
 			Name = "VENDOR_TRADE";
 			UnknownB0 = -1;
 			InvType = 4;
-			UnknownB8_0 = true;
+			ClickSelects = true;
 			AllowDrag = true;
 			break;
 		case 8:
 			Name = "SHIP_EQUIP_CARGO";
 			InvType = 1;
-			UnknownB8_0 = true;
+			ClickSelects = true;
 			AllowDrag = true;
 			break;
 		case 9:
 			Name = "SHIP_EQUIP_EQUIP";
 			InvType = 2;
-			UnknownB8_0 = true;
+			ClickSelects = true;
 			AllowDrag = true;
 			break;
 		case 10:
@@ -257,36 +257,36 @@ void UIInvClass::Unknown_54()
 			Name = "MANUFACTURE_DISPLAY";
 			InvType = 13;
 			UnknownB0 = -1;
-			UnknownB8_0 = false;
-			UnknownB8_1 = false;
+			ClickSelects = false;
+			DropTractors = false;
 			AllowDrag = false;
 			break;
 		case 13:
 			Name = "MANUFACTURE_SLOT";
 			InvType = 12;
 			UnknownB0 = -1;
-			UnknownB8_0 = false;
+			ClickSelects = false;
 			AllowDrag = true;
 			break;
 		case 14:
 			Name = "MANUFACTURING_OVERRIDE";
 			InvType = 14;
 			UnknownB0 = -1;
-			UnknownB8_0 = false;
+			ClickSelects = false;
 			AllowDrag = true;
 			break;
 		case 15:
 			Name = "PLAYER_TRADE_DISPLAY";
 			UnknownB0 = -1;
 			InvType = 16;
-			UnknownB8_0 = false;
+			ClickSelects = false;
 			AllowDrag = true;
 			break;
 		case 16:
 			Name = "TARGET_TRADE_DISPLAY";
 			UnknownB0 = -1;
 			InvType = 17;
-			UnknownB8_0 = false;
+			ClickSelects = false;
 			AllowDrag = false;
 			break;
 		case 17:
@@ -299,14 +299,14 @@ void UIInvClass::Unknown_54()
 			Name = "REWARD_SLOT";
 			UnknownB0 = -1;
 			InvType = 19;
-			UnknownB8_0 = false;
+			ClickSelects = false;
 			AllowDrag = false;
 			break;
 	}
 	G_ASSERT(InvType != INV_NONE);
 	SlotDataInterface::Unknown_54();
 	if (UnknownC8) {
-		Unknown_62E150();
+		Create_Shortcut_UI();
 	}
 	InvTransaction = new InvTransactionClass;
 }
@@ -335,7 +335,7 @@ bool UIInvClass::Unknown_9C(int slot, bool arg)
 	InvDataClass *inv = SlotData->Unknown_10();
 	InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
 	if (!item) return(false);
-	unsigned int bit = (item->Unknown0C == -1) ? 0 : (1 << item->Unknown0C);
+	unsigned int bit = (item->ItemKind == -1) ? 0 : (1 << item->ItemKind);
 	if (arg && !(bit & 0x1C022) && !(item->Unknown54 & 5)) return(false);
 	return((UnknownC8 & bit) == bit);
 }
@@ -489,7 +489,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		}
 		return(true);
 	}
-	if (UnknownB8_1) {
+	if (DropTractors) {
 		if (!down) return(true);
 		if (slot < 0) return(true);
 		if (Is_Busy()) {
@@ -547,7 +547,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 	InvDataClass *inv = SlotData->Unknown_10();
 	InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
 	if (item) {
-		*count = item->Unknown50;
+		*count = item->StackCount;
 		*name = item->Name;
 	}
 }
@@ -565,7 +565,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 #pragma auto_inline(off)
 // 0x5A02E0
-bool UIInvClass::Unknown_5A02E0(bool arg)
+bool UIInvClass::Buy_Item(bool arg)
 {
 	G_ASSERT(InvType == INV_VENDOR);
 	int slot = SelectedSlot;
@@ -575,7 +575,7 @@ bool UIInvClass::Unknown_5A02E0(bool arg)
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
 		InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
-		if (item) num = item->Unknown50;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
+		if (item) num = item->StackCount;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
 }
@@ -652,7 +652,7 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 {
 	if (!Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
 		int slot = gadget->Get_Slot();
-		if (UnknownB8_0) {
+		if (ClickSelects) {
 			InvDataClass *inv = SlotData->Unknown_10();
 			int id = inv->Unknown_688830()->Get_Item_Template_ID(slot);
 			if (id == -1 || id == -2) return;
@@ -797,11 +797,11 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 					case INV_VENDOR:
 						switch (SlotDrag->Unknown1C) {
 							case 3:
-								Unknown_5A02E0(true);
+								Buy_Item(true);
 								sclient->Print(0, "Buying stack of %s.", item->Name.c_str());
 								break;
 							case 1:
-								Unknown_5A02E0(false);
+								Buy_Item(false);
 								sclient->Print(0, "Buying %s.", item->Name.c_str());
 								break;
 						}

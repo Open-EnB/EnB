@@ -19,7 +19,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
-#include "..\common\itemtype.h"	// Unknown_BAE854 (0xBAE854): the categories' names ('Devices', ...)
+#include "..\common\itemtype.h"	// Trade_Category_Names (0xBAE854): the categories' names ('Devices', ...)
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 bool operator<(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??M@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 MoneyClass operator*(const MoneyClass &a, float b);			// money.cpp's (out of line, ??D@YA?AVMoneyClass@@ABV0@M@Z)  // NAME 1 [a, b]: neutral
@@ -28,10 +28,10 @@ MoneyClass operator+(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (
 struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10): as far as this file reads it (ui_mfd_extended_context_harvestable.h's +0x14 Name)
 {
 	char Unknown00[0x0C];
-	int Unknown0C;										// +0x0C (13: a kind the sale warns about)  // NAME 1: neutral (D10)
+	int ItemKind;										// +0x0C (13: a kind the sale warns about)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
 	char Unknown10[0x14 - 0x10];
 	std::string Name;									// +0x14 (0x653450 sorts by it)  // NAME 2: as ui_mfd_extended_context_harvestable.h's
-	char Unknown24[0x50 - 0x24]; int Unknown50;		// +0x50 (the stack count: 0x651510 enables the stack button over 1)  // NAME 1: neutral (D10)
+	char Unknown24[0x50 - 0x24]; int StackCount;		// +0x50 (the stack count: 0x651510 enables the stack button over 1)  // NAME 3 agree qwen+sonnet [StackCount, Unknown24 1 neutral]; was Unknown50: neutral (D10)
 };
 // The money field's lookup through two inline layers (as ui_ptrade.cpp's): the client calls the Cast out of line
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
@@ -63,7 +63,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 class InterfaceUnknown58Class { public: void Add_Render_Object(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 3 agree qwen+sonnet; was Unknown_686CC0: neutral (D10)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
 inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
-inline void UITradeClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
+inline void TradeInterfaceClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
 
 
 
@@ -95,10 +95,10 @@ inline void UITradeClass::Close_Box() { if (View && View->Unknown34) View->Unkno
 
 
 // @0x650560
-UITradeClass::UITradeClass(SpaceClientClass *client) : UIInvClass(client, 7), Unknown11C(0), Unknown138(0), Unknown13C(-2), Unknown140(-1),
-	Slider(NULL), Unknown170(-1), Unknown174(0), Unknown178(0) {
+TradeInterfaceClass::TradeInterfaceClass(SpaceClientClass *client) : UIInvClass(client, 7), LastItemTypes(0), CategoryCount(0), SelectedCategory(-2), LastCargoSlot(-1),
+	Slider(NULL), HighlightedSlot(-1), Unknown174(0), RebuildFrames(0) {
 	memset(Unknown0D4, 0, sizeof(Unknown0D4));
-	memset(Unknown108, 0, sizeof(Unknown108));
+	memset(HighlightProxies, 0, sizeof(HighlightProxies));
 	memset(Unknown120, 0, sizeof(Unknown120));
 	Unknown_BE67BC->Load("fa_ce02a.ini");
 	PDAInterface *pda = client->PDAWindow;
@@ -107,7 +107,7 @@ UITradeClass::UITradeClass(SpaceClientClass *client) : UIInvClass(client, 7), Un
 }
 
 // @0x6507C0
-UITradeClass::~UITradeClass()
+TradeInterfaceClass::~TradeInterfaceClass()
 {
 	SlotDataInterface::Unknown_BC();
 	TheFontManager->Remove(InterfaceMesh.Peek());
@@ -130,7 +130,7 @@ UITradeClass::~UITradeClass()
 
 // Exact with the sort button's set-up written in place (bool and FontSys locals, if / else), not a call of the inline 0x653A80 (F2, 2026-11-22)
 // @0x650A40
-void UITradeClass::Unknown_54()
+void TradeInterfaceClass::Unknown_54()
 {
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("ce02a"));
@@ -170,7 +170,7 @@ void UITradeClass::Unknown_54()
 			RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(name);
 			FAIL_IF(!robj) continue;
 			Unknown_496AE0(robj, false);
-			ProxyGadgetClass *proxy = Unknown108[i] = new ProxyGadgetClass(robj, LayerClass(), 0x55);
+			ProxyGadgetClass *proxy = HighlightProxies[i] = new ProxyGadgetClass(robj, LayerClass(), 0x55);
 
 			robj->Release_Ref();
 			proxy->Set_Target(bttn);
@@ -186,7 +186,7 @@ void UITradeClass::Unknown_54()
 
 
 
-		StandardBttnTexture = Create_Peek(Unknown108[0]->Peek_Texture());
+		StandardBttnTexture = Create_Peek(HighlightProxies[0]->Peek_Texture());
 		G_ASSERT(StandardBttnTexture);
 
 
@@ -241,45 +241,45 @@ void UITradeClass::Unknown_54()
 
 
 // @0x651390
-void UITradeClass::Activate()
+void TradeInterfaceClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	FAIL_IF(!PDA) return;
 	PDA->Unknown_695DC0(true);
 	UIInvClass::Activate();
-	Unknown_652450(true);
-	Unknown_651F60(0);
-	Unknown178 = 3;
-	Unknown140 = -1;
+	Update_Credits(true);
+	Select_Category(0);
+	RebuildFrames = 3;
+	LastCargoSlot = -1;
 }
 
 // @0x651470
-void UITradeClass::Deactivate()
+void TradeInterfaceClass::Deactivate()
 {
-	Unknown13C = -2;
+	SelectedCategory = -2;
 	Close_Box();
 	PDA->Unknown_695DC0(false);
-	Unknown17C.clear();
+	ShownSlots.clear();
 	UIInvClass::Deactivate();
 }
 
 // @0x651510
-void UITradeClass::Unknown_60()
+void TradeInterfaceClass::Unknown_60()
 {
-	Unknown_652450(false);
+	Update_Credits(false);
 	Unknown_652FF0();
 	bool can_sell = false;
 	bool can_sell_stack = false;
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695680();
 	if (cargo) {
 		int selected = cargo->SelectedSlot;
-		if (Unknown140 != selected) {
+		if (LastCargoSlot != selected) {
 			if (Get_View() && Get_View()->Get_Unknown34()) {
 				Get_View()->Get_Unknown34()->Unknown_5896C0("BUY_CONFIRMATION");
 			}
 			Unknown174 = 0;
 			int current = cargo->SelectedSlot;
-			Unknown140 = current;
+			LastCargoSlot = current;
 		}
 		if (cargo && cargo->SelectedSlot != -1) {
 			InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
@@ -295,16 +295,16 @@ void UITradeClass::Unknown_60()
 			if (count > 1) can_sell_stack = true;
 		}
 	}
-	if (Unknown178 > 0 || (cargo && cargo->Unknown_59FE10()->Unknown_18())) {
+	if (RebuildFrames > 0 || (cargo && cargo->Unknown_59FE10()->Unknown_18())) {
 		InvDataClass *inv = Unknown_59FE10();
 		float value = Get_Slider_Value(Slider);
-		if (Unknown13C == -3) {
-			Unknown_652030();
+		if (SelectedCategory == -3) {
+			Show_Buy_Back();
 		} else {
-			inv->Set_Filter((Unknown120[Unknown13C] == -1) ? 0 : (1 << Unknown120[Unknown13C]), 0);
+			inv->Set_Filter((Unknown120[SelectedCategory] == -1) ? 0 : (1 << Unknown120[SelectedCategory]), 0);
 		}
 		Slider->Set_Value(value, 0);
-		Unknown178--;
+		RebuildFrames--;
 	}
 	Unknown0D4[8]->Enable(can_sell);
 	Unknown0D4[9]->Enable(can_sell_stack);
@@ -315,7 +315,7 @@ void UITradeClass::Unknown_60()
 		InvDataPeekItemStruct *item = Unknown_59FE10()->Unknown_688830()->Get_Item(slot, false);
 		if (item) {
 			can_buy = true;
-			if (item->Unknown50 > 1) can_buy_stack = true;
+			if (item->StackCount > 1) can_buy_stack = true;
 		}
 	}
 	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
@@ -402,7 +402,7 @@ void UITradeClass::Unknown_60()
 
 
 // @0x651830
-bool UITradeClass::Process_Input(int key)
+bool TradeInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 5:
@@ -412,7 +412,7 @@ bool UITradeClass::Process_Input(int key)
 			if (Unknown0D4[6]->Is_Enabled()) {
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 				Close_Box();
-				Unknown_5A02E0(false);
+				Buy_Item(false);
 			}
 			return(true);
 		case 13:
@@ -426,25 +426,25 @@ bool UITradeClass::Process_Input(int key)
 			if (Unknown0D4[8]->Is_Enabled()) {
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 				Close_Box();
-				Unknown_6531F0(false);
+				Sell_Item(false);
 			}
 			return(true);
 		case 15:
 			if (Unknown0D4[9]->Is_Enabled()) {
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 				Close_Box();
-				Unknown_652C60();
+				Ask_Sell_Stack_Confirmation();
 			}
 			return(true);
 		case 16:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_652030();
+			Show_Buy_Back();
 			Close_Box();
 			return(true);
 		case 17:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_6539A0();
-			Unknown17C.size();
+			Toggle_Sort();
+			ShownSlots.size();
 			Close_Box();
 			return(true);
 		case 18:
@@ -455,7 +455,7 @@ bool UITradeClass::Process_Input(int key)
 		default:
 			if (key >= 6 && key <= 11) {
 				Close_Box();
-				Unknown_651F60(key - 6);
+				Select_Category(key - 6);
 				SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 				return(true);
 			} else if (key >= 20 && key <= 24) {
@@ -472,58 +472,58 @@ bool UITradeClass::Process_Input(int key)
 }
 
 // @0x651C30
-void UITradeClass::Unknown_CC()
+void TradeInterfaceClass::Unknown_CC()
 {
-	if (Unknown_651EC0() && Unknown138 > 0) {
-		if (Unknown13C == -2) {
-			Unknown_651F60(0);
+	if (Update_Categories() && CategoryCount > 0) {
+		if (SelectedCategory == -2) {
+			Select_Category(0);
 		} else {
-			Unknown_651F60(Unknown13C);
+			Select_Category(SelectedCategory);
 		}
 	}
 	UIInvClass::Unknown_CC();
 }
 
 // @0x651D10
-void UITradeClass::Unknown_D0()
+void TradeInterfaceClass::Unknown_D0()
 {
-	Unknown_651EC0();
+	Update_Categories();
 	UIInvClass::Unknown_CC();
 }
 
 // @0x651DB0
-void UITradeClass::Unknown_C8()
+void TradeInterfaceClass::Unknown_C8()
 {
-	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Set_Texture(StandardBttnTexture.Peek());
+	if ((unsigned int)HighlightedSlot < 5) HighlightProxies[HighlightedSlot]->Set_Texture(StandardBttnTexture.Peek());
 	int slot = SelectedSlot;
-	bool changed = (Unknown170 != slot);
-	Unknown170 = slot;
+	bool changed = (HighlightedSlot != slot);
+	HighlightedSlot = slot;
 	if (slot != -1) {
-		Unknown170 = Find_Shown(slot) - UnknownA8;
+		HighlightedSlot = Find_Shown(slot) - UnknownA8;
 	}
-	if ((unsigned int)Unknown170 < 5) {
-		Unknown108[Unknown170]->Set_Texture(SelectedBttnTexture.Peek());
+	if ((unsigned int)HighlightedSlot < 5) {
+		HighlightProxies[HighlightedSlot]->Set_Texture(SelectedBttnTexture.Peek());
 		if (changed) Close_Box();
 	}
 }
 
 // @0x651EC0
-bool UITradeClass::Unknown_651EC0()
+bool TradeInterfaceClass::Update_Categories()
 {
-	int types = Unknown_59FE10()->Unknown160;
-	if (types != Unknown11C) {
-		Unknown11C = types;
+	int types = Unknown_59FE10()->ItemTypes;
+	if (types != LastItemTypes) {
+		LastItemTypes = types;
 		memset(Unknown120, 0, sizeof(Unknown120));
-		Unknown138 = 0;
+		CategoryCount = 0;
 		for (int i = 0; i < 19; i++) {
 			if (types & 1) {
-				Unknown120[Unknown138] = i;
-				Unknown138++;
+				Unknown120[CategoryCount] = i;
+				CategoryCount++;
 			}
-			if (Unknown138 >= 6) break;
+			if (CategoryCount >= 6) break;
 			types >>= 1;
 		}
-		Unknown_652360();
+		Update_Category_Buttons();
 		return(true);
 	}
 	return(false);
@@ -599,17 +599,17 @@ bool UITradeClass::Unknown_651EC0()
 
 // NOT EXACT: 0x651F60's -1 call pushes a zeroed edx twice, ours shares the other call's push 0 (register residue)
 // @0x651F60
-void UITradeClass::Unknown_651F60(int index)
+void TradeInterfaceClass::Select_Category(int index)
 {
 	InvDataClass *inv = Unknown_59FE10();
-	if (Unknown138 > 0) {
+	if (CategoryCount > 0) {
 		if (index == -2) {
 			inv->Set_Filter(0, 0);
-			Unknown13C = -2;
+			SelectedCategory = -2;
 		} else {
-			if (index >= Unknown138) index = Unknown138 - 1;
+			if (index >= CategoryCount) index = CategoryCount - 1;
 			if (index < 0) index = 0;
-			Unknown13C = index;
+			SelectedCategory = index;
 			if (Unknown120[index] == -1) {
 				inv->Set_Filter(0, 0);
 			} else {
@@ -617,25 +617,25 @@ void UITradeClass::Unknown_651F60(int index)
 			}
 		}
 	} else {
-		Unknown13C = -2;
+		SelectedCategory = -2;
 	}
-	Unknown_652360();
+	Update_Category_Buttons();
 	SelectedSlot = -1;
 	Unknown_C8();
-	Unknown170 = -1;
+	HighlightedSlot = -1;
 	Unknown_653450();
 }
 
 // @0x652030
-void UITradeClass::Unknown_652030()
+void TradeInterfaceClass::Show_Buy_Back()
 {
-	if (Unknown13C != -3) {
+	if (SelectedCategory != -3) {
 		SelectedSlot = -1;
 		Unknown_C8();
-		Unknown170 = -1;
+		HighlightedSlot = -1;
 	}
-	Unknown13C = -3;
-	Unknown_652360();
+	SelectedCategory = -3;
+	Update_Category_Buttons();
 	Unknown_652670();
 	std::hash_set<int> ids(100);
 	for (std::vector<RefCountPtr<InvDataClass> >::iterator it = Unknown150.begin(); it != Unknown150.end(); it++) {
@@ -660,14 +660,14 @@ void UITradeClass::Unknown_652030()
 
 
 // @0x652360
-void UITradeClass::Unknown_652360()
+void TradeInterfaceClass::Update_Category_Buttons()
 {
 	for (int i = 0; i < 6; i++) {
 		bool enable = true;
-		bool selected = (Unknown13C == -2);
-		if (i == Unknown13C) {
+		bool selected = (SelectedCategory == -2);
+		if (i == SelectedCategory) {
 			selected = true;
-		} else if (i >= Unknown138) {
+		} else if (i >= CategoryCount) {
 			enable = false;
 		}
 		ButtonGadgetClass *bttn = Unknown0D4[i];
@@ -678,7 +678,7 @@ void UITradeClass::Unknown_652360()
 
 		FontSys *font = bttn->Unknown34;
 		FAIL_IF(!font) continue;
-		font->Change_Text(Unknown_BAE854[Unknown120[i]], 0);
+		font->Change_Text(Trade_Category_Names[Unknown120[i]], 0);
 		font->Set_Has_Focus(selected);
 	}
 }
@@ -687,7 +687,7 @@ void UITradeClass::Unknown_652360()
 
 
 // @0x652450
-void UITradeClass::Unknown_652450(bool force)
+void TradeInterfaceClass::Update_Credits(bool force)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, "Money");
@@ -695,7 +695,7 @@ void UITradeClass::Unknown_652450(bool force)
 		MoneyClass money = t->Value;
 		if (operator!=(Money, money) || force) {
 			Money = money;
-			FontSys *font = TheFontManager->Get_Style("credits00_ce02a", Get_Unknown0D0());
+			FontSys *font = TheFontManager->Get_Style("credits00_ce02a", Get_Interface_Mesh());
 			FAIL_IF(!font) return;
 			font->Change_Text(Money.Amount_As_Text(true).c_str(), 0);
 		}
@@ -705,7 +705,7 @@ void UITradeClass::Unknown_652450(bool force)
 }
 
 // @0x652670
-void UITradeClass::Unknown_652670()
+void TradeInterfaceClass::Unknown_652670()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
 	if (Unknown150.empty()) {
@@ -722,10 +722,10 @@ void UITradeClass::Unknown_652670()
 
 
 // @0x652890
-void UITradeClass::Unknown_652890()
+void TradeInterfaceClass::Unknown_652890()
 {
-	if ((unsigned int)Unknown170 < 5) {
-		SlotDataGadget *bttn = Buttons[Unknown170];
+	if ((unsigned int)HighlightedSlot < 5) {
+		SlotDataGadget *bttn = Buttons[HighlightedSlot];
 		FAIL_IF(!bttn) return;
 
 		SlotDataRenderClass *sd_render = bttn->SlotRender;
@@ -758,7 +758,7 @@ void UITradeClass::Unknown_652890()
 
 
 // @0x652BA0
-void UITradeClass::Unknown_652BA0(bool arg, bool significant)
+void TradeInterfaceClass::Show_Loss_Warning(bool arg, bool significant)
 {
 	char text[128];
 	if (significant) {
@@ -778,7 +778,7 @@ void UITradeClass::Unknown_652BA0(bool arg, bool significant)
 
 
 // @0x652C60
-void UITradeClass::Unknown_652C60()
+void TradeInterfaceClass::Ask_Sell_Stack_Confirmation()
 {
 	Unknown174 = 4;
 	MoneyClass total;
@@ -810,7 +810,7 @@ void UITradeClass::Unknown_652C60()
 
 
 // @0x652E70
-void UITradeClass::Unknown_652E70()
+void TradeInterfaceClass::Unknown_652E70()
 {
 	if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION");
 	Unknown174 = 0;
@@ -820,7 +820,7 @@ void UITradeClass::Unknown_652E70()
 
 
 // @0x652EB0
-bool UITradeClass::Unknown_652EB0()
+bool TradeInterfaceClass::Unknown_652EB0()
 {
 	if (Unknown174 != 1) {
 		RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
@@ -840,7 +840,7 @@ bool UITradeClass::Unknown_652EB0()
 
 
 // @0x652FF0
-void UITradeClass::Unknown_652FF0()
+void TradeInterfaceClass::Unknown_652FF0()
 {
 	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
 	if (!Unknown_652EB0()) {
@@ -852,7 +852,7 @@ void UITradeClass::Unknown_652FF0()
 	if (button == 1) {
 		switch (Unknown174) {
 			case 1:
-				Unknown_5A02E0(true);
+				Buy_Item(true);
 				break;
 			case 2: {
 				RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
@@ -866,7 +866,7 @@ void UITradeClass::Unknown_652FF0()
 			}
 			case 4:
 				Unknown_652E70();
-				Unknown_6531F0(true);
+				Sell_Item(true);
 				return;
 		}
 	}
@@ -876,7 +876,7 @@ void UITradeClass::Unknown_652FF0()
 
 
 // @0x6531F0
-void UITradeClass::Unknown_6531F0(bool arg)
+void TradeInterfaceClass::Sell_Item(bool arg)
 {
 	if (!Unknown_652EB0()) return;
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
@@ -885,9 +885,9 @@ void UITradeClass::Unknown_6531F0(bool arg)
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
 		MoneyClass price = peek->Get_Price(slot);
 		float value = peek->Get_Average_Cost(slot);
-		if (peek->Get_Item(slot, false)->Unknown0C == 13 && operator<(price, MoneyClass((__int64)value))) {
+		if (peek->Get_Item(slot, false)->ItemKind == 13 && operator<(price, MoneyClass((__int64)value))) {
 			bool significant = operator<(price, MoneyClass((__int64)(value * 0.5f)));
-			Unknown_652BA0(arg, significant);
+			Show_Loss_Warning(arg, significant);
 		} else {
 			cargo->Unknown_5A03B0(arg);
 		}
@@ -905,7 +905,7 @@ void UITradeClass::Unknown_6531F0(bool arg)
 
 
 // @0x653450
-void UITradeClass::Unknown_653450()
+void TradeInterfaceClass::Unknown_653450()
 {
 	SlotDataGadget *button = Buttons[0];
 	FAIL_IF(!button) return;
@@ -916,7 +916,7 @@ void UITradeClass::Unknown_653450()
 	InvTradeRenderClass *trade_render = (InvTradeRenderClass *)sd_render->Unknown_24();
 	FAIL_IF(!trade_render) return;
 	InvDataPeekClass *peek = trade_render->Peek_Inv_Data()->Unknown_688830();
-	Unknown17C.clear();
+	ShownSlots.clear();
 	bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name");
 	for (int i = 0; i < SlotData->Unknown_6A7990(); i++) {
 		int slot = SlotData->Unknown_6A7A00(i);
@@ -925,25 +925,25 @@ void UITradeClass::Unknown_653450()
 		InvDataPeekItemStruct *item = peek->Get_Item(slot, true);
 		if (item) name = item->Name;
 		std::vector<int>::iterator it;
-		for (it = Unknown17C.begin(); it != Unknown17C.end(); it++) {
+		for (it = ShownSlots.begin(); it != ShownSlots.end(); it++) {
 			int other_slot = *it;
 			if (by_name) {
 				std::string other("");
 				InvDataPeekItemStruct *other_item = peek->Get_Item(other_slot, true);
 				if (other_item) other = other_item->Name;
-				if (name.compare(other) < 0) { Unknown17C.insert(it, slot); goto inserted; }
+				if (name.compare(other) < 0) { ShownSlots.insert(it, slot); goto inserted; }
 			} else {
 				MoneyClass other = peek->Get_Price(other_slot);
-				if (operator<(price, other)) { Unknown17C.insert(it, slot); goto inserted; }
+				if (operator<(price, other)) { ShownSlots.insert(it, slot); goto inserted; }
 			}
 		}
-		Unknown17C.push_back(slot);
+		ShownSlots.push_back(slot);
 inserted:;
 	}
 	Unknown_B0();
 }
 // @0x6538E0
-void UITradeClass::Unknown_B0()
+void TradeInterfaceClass::Unknown_B0()
 {
 	if (Is_Active()) {
 		if (UnknownA8 == -1) UnknownA8 = 0;
@@ -956,23 +956,23 @@ void UITradeClass::Unknown_B0()
 }
 
 // @0x6539A0
-void UITradeClass::Unknown_6539A0()
+void TradeInterfaceClass::Toggle_Sort()
 {
 	BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Trade_Sort_By_Name");
 	option->Value = !option->Value;
-	Unknown_653A80();
-	if (Unknown13C == -3) {
+	Update_Sort_Button();
+	if (SelectedCategory == -3) {
 		SelectedSlot = -1;
 		Unknown_C8();
-		Unknown170 = -1;
-		Unknown_652030();
+		HighlightedSlot = -1;
+		Show_Buy_Back();
 	} else {
-		Unknown_651F60(Unknown13C);
+		Select_Category(SelectedCategory);
 	}
 }
 
 // @0x653A80
-void UITradeClass::Unknown_653A80()
+void TradeInterfaceClass::Update_Sort_Button()
 {
 	ButtonGadgetClass *sort = Unknown0D4[11];
 	if (sort) {

@@ -130,7 +130,7 @@ bool Unknown_42EA80(KernelEventClass *event)
 	return TrackMouseCounter > 0;
 }
 
-void Unknown_42EB20()
+void Clear_Input_Queue()
 {
 	InputQueueClass *queue = Unknown_BDA968;
 	queue->Tail = 0;
@@ -175,7 +175,7 @@ char Unknown_42EB80(KernelEventClass *event)
 	return buffer[0];
 }
 
-bool Unknown_42EC60(int key, int unknown2)	// NAME 3 agree qwen+sonnet [key, unknown2 1 neutral]; was unknown1: neutral (D10), as KeyboardHandlerClass::Unknown_0C
+bool Unknown_42EC60(int key, int unknown2)	// NAME 3 agree qwen+sonnet [key, unknown2 1 neutral]: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1
 {
 	return Unknown_BDAA70->Unknown_0C(key, unknown2);
 }

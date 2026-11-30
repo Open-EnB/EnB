@@ -132,7 +132,7 @@ void UIFriendsClass::Unknown_54()
 		Slider->Attach(InterfaceMesh, 0, 0);
 		Unknown0B0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->Unknown_54();
-		Unknown0B0->Unknown0CD = true;
+		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
 		GadgetClass::Set_Tooltip(Buttons[1], "UI_FRIEND", "ADD_PLAYER");
 		GadgetClass::Set_Tooltip(Buttons[2], "UI_FRIEND", "REMOVE_PLAYER");

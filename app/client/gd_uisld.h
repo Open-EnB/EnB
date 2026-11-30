@@ -34,7 +34,7 @@ public:
 	virtual void Enable(bool on);					// +0x40 0x6758E0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_8C(bool on);					// +0x8C 0x675CA0 (the pull hidden with the bar)
 	virtual void Unknown_A4(int top);					// +0xA4 0x675D30 (the first row: clamped, the pull's bone moved; 'SR_rollover14b.wav' when it changes)  // NAME 3 agree qwen+sonnet [top]: what it sets
-	virtual int Unknown_A8() { return(Unknown0B4); }	// +0xA8 0x675460 (the first row shown)
+	virtual int Get_Value() { return(Unknown0B4); }	// +0xA8 0x675460 (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown_A8
 	virtual int Unknown_AC() { return(Unknown0AC); }	// +0xAC 0x675480
 	virtual int Unknown_B0() { return(Unknown0B0); }	// +0xB0 0x6754A0
 	void Set_Range(int count, int a, int b);		// 0x675CF0 (+0xAC, +0xB0, then slot +0xA4)  // NAME 3 agree qwen+sonnet [count 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_675CF0: neutral

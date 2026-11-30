@@ -38,7 +38,7 @@ public:
 };
 
 // ui_slot_info.cpp's screen (+0x9C), as far as this file calls it
-class UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISlotInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
@@ -52,15 +52,15 @@ public:
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C (InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	char Unknown04[0x38 - 0x04];
 	RefCountClass Ref;									// +0x38 (InterfaceClass's RefCountClass)  // NAME 1: neutral (D10)
-	bool Unknown_630070(UIViewClass *view, int slot, bool a, bool b);	// 0x630070 (the slot's information shown)  // NAME 1 [view, slot, a, b]: what 0x62E8B0 passes
+	bool Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b);	// 0x630070 (the slot's information shown)  // NAME 3 agree qwen+sonnet [view 1 neutral, slot 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_630070: what 0x62E8B0 passes
 };
-UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_data);	// 0x630280 (ui_slot_info.cpp: an item's examination or a skill's information)  // NAME 1 [client, slot_data]: what 0x62DF90 passes
+SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data);	// 0x630280 (ui_slot_info.cpp: an item's examination or a skill's information)  // NAME 3 agree qwen+sonnet [client 1 neutral, slot_data 1 neutral]; was Unknown_630280: what 0x62DF90 passes
 
 // ui_slot_scut.cpp's shortcut gadgets of a slot interface (0x60 bytes), as this file calls it (ui_slot_scut.h declares it whole)
 class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
 {
 public:
-	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
+	SlotDataShortcutInterface(SlotDataInterface *slot_interface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 3 agree qwen+sonnet [slot_interface, name 2 builder, sclient 2 builder]; was slot_iface: the FAIL_IF's / the base's
 	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000	// NAME 5 thunk probable [slot 2]; was Unknown_0C
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540  // NAME 2 [gadget, key]: as ui_slot_scut.h's
 	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270  // NAME 2 builder [key]: as ui_slot_scut.h's
@@ -86,7 +86,7 @@ SlotDataInterface::SlotDataInterface(UIViewClass *view, int unknown) :
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
-	Unknown9C(NULL),
+	SlotInfo(NULL),
 	SlotDrag(NULL),
 	SelectedHilight(NULL),
 	UnknownA8(0),
@@ -94,8 +94,8 @@ SlotDataInterface::SlotDataInterface(UIViewClass *view, int unknown) :
 	UnknownB0(-1),
 	SelectedSlot(-1)
 {
-	UnknownB8_0 = false;
-	UnknownB8_1 = false;
+	ClickSelects = false;
+	DropTractors = false;
 	AllowDrag = false;
 	UnknownB8_3 = true;
 }
@@ -113,24 +113,24 @@ SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),
-	Unknown9C(NULL),
+	SlotInfo(NULL),
 	SlotDrag(NULL),
 	SelectedHilight(NULL),
 	UnknownA8(0),
 	VisibleButtons(0),
 	UnknownB0(-1),
 	SelectedSlot(-1),
-	UnknownB8_0(false),
-	UnknownB8_1(false),
+	ClickSelects(false),
+	DropTractors(false),
 	AllowDrag(false),
 	UnknownB8_3(true)
 {
 }
 
-static inline int Unknown_Button_Count(SlotDataInterface *window) { return(window->Buttons.size()); }	// NAME 1: what it returns (the layer that leaves size() 0x62F7E0 out of line in 0x62E320)
+static inline int Get_Button_Count(SlotDataInterface *window) { return(window->Buttons.size()); }	// NAME 3 agree qwen+sonnet; was Unknown_Button_Count: what it returns (the layer that leaves size() 0x62F7E0 out of line in 0x62E320)
 static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// NAME 1: what it does (inline in 0x62E320; copy 0x62FB00 / _Destroy 0x62F840 out of line under it)
 {
-	int count = Unknown_Button_Count(window);
+	int count = Get_Button_Count(window);
 	for (int i = 0; i < count; i++) {
 		window->Unknown64.Remove_Gadget((GadgetClass *)window->Buttons[i]);
 		GadgetClass::Destroy((GadgetClass *)window->Buttons[i]);
@@ -158,8 +158,8 @@ void SlotDataInterface::Unknown_54()
 
 
 	G_ASSERT(SelectedHilight);
-	Unknown9C = Unknown_630280(Client->As_Space_Client(), SlotData);
-	Unknown9C->Unknown_54();
+	SlotInfo = Create_Slot_Info(Client->As_Space_Client(), SlotData);
+	SlotInfo->Unknown_54();
 	SlotDataClass::Get_Signal_Map().connect(SlotData, this, &SlotDataInterface::Slot_Data_Changed);
 }
 
@@ -167,7 +167,7 @@ void SlotDataInterface::Unknown_54()
 
 
 // 0x62E150
-void SlotDataInterface::Unknown_62E150()
+void SlotDataInterface::Create_Shortcut_UI()
 {
 	FAIL_IF(ShortcutUI) return;
 	G_ASSERT(!Is_Active());
@@ -183,10 +183,10 @@ SlotDataInterface::~SlotDataInterface()
 		delete ShortcutUI;
 		ShortcutUI = NULL;
 	}
-	if (Unknown9C) {
-		Unknown9C->Ref.Release_Ref();
+	if (SlotInfo) {
+		SlotInfo->Ref.Release_Ref();
 	}
-	Unknown9C = NULL;
+	SlotInfo = NULL;
 	if (SlotDrag) {
 		delete SlotDrag;
 	}
@@ -213,7 +213,7 @@ void SlotDataInterface::Unknown_CC()
 // 0x62E5B0
 void SlotDataInterface::Unknown_D0()
 {
-	Unknown_B8(false);
+	Set_Buttons_Enabled(false);
 }
 
 
@@ -254,8 +254,8 @@ void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
 			ShortcutUI->Clear_UI();
 		}
 		InterfaceClass::Unknown_7C(view, arg);
-		if (Unknown9C) {
-			Unknown9C->Unknown_7C(NULL, false);
+		if (SlotInfo) {
+			SlotInfo->Unknown_7C(NULL, false);
 		}
 		if (ShortcutUI) {
 			if (!view) return;
@@ -283,7 +283,7 @@ void SlotDataInterface::Activate()
 // 0x62E800
 void SlotDataInterface::Deactivate()
 {
-	Unknown9C->Deactivate();
+	SlotInfo->Deactivate();
 	SlotDrag->Unknown_0C();
 	SelectedSlot = -1;
 	Unknown_C8();
@@ -316,7 +316,7 @@ bool SlotDataInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *eve
 		bool up = event->Up;
 		if (up && Unknown_A0(gadget)) {
 			UIViewClass *view = View;
-			Unknown9C->Unknown_630070(view, gadget->Get_Slot(), true, false);
+			SlotInfo->Show_Slot_Info(view, gadget->Get_Slot(), true, false);
 			Client->As_Space_Client()->Unknown_744560(0xE);
 			return(true);
 		}
@@ -453,7 +453,7 @@ bool SlotDataInterface::Scroll_To_Notch(unsigned int notches, unsigned int notch
 	FAIL_IF((VisibleButtons % notch_size) != 0) return(false);
 	if (notches * notch_size != UnknownA8) {
 		UnknownA8 = -1;
-		return(Unknown_62EAA0(notches, notch_size));
+		return(Scroll_Down(notches, notch_size));
 	}
 	return(false);
 }
@@ -474,7 +474,7 @@ bool SlotDataInterface::Scroll_To_Notch(unsigned int notches, unsigned int notch
 
 
 // 0x62E9E0
-bool SlotDataInterface::Unknown_62E9E0(int notches, unsigned int notch_size)
+bool SlotDataInterface::Scroll_Up(int notches, unsigned int notch_size)
 {
 	FAIL_IF(notch_size == 0) return(false);
 	FAIL_IF((VisibleButtons % notch_size) != 0) return(false);
@@ -506,7 +506,7 @@ bool SlotDataInterface::Unknown_62E9E0(int notches, unsigned int notch_size)
 
 
 // 0x62EAA0
-bool SlotDataInterface::Unknown_62EAA0(unsigned int notches, unsigned int notch_size)
+bool SlotDataInterface::Scroll_Down(unsigned int notches, unsigned int notch_size)
 {
 	FAIL_IF(notch_size == 0) return(false);
 	FAIL_IF((VisibleButtons % notch_size) != 0) return(false);
@@ -591,7 +591,7 @@ void SlotDataInterface::Unknown_B0()
 }
 
 // 0x62EDC0
-void SlotDataInterface::Unknown_62EDC0(int count)
+void SlotDataInterface::Set_Visible_Button_Count(int count)
 {
 	int size = Buttons.size();
 	if (count > size) {
@@ -647,7 +647,7 @@ void SlotDataInterface::Unknown_62EDC0(int count)
 
 
 // 0x62EE10
-void SlotDataInterface::Unknown_B8(bool arg)
+void SlotDataInterface::Set_Buttons_Enabled(bool arg)
 {
 	int count = Buttons.size();
 	for (int i = 0; i < count; i++) {
@@ -775,7 +775,7 @@ bool SlotDataInterface::Unknown_C0(RefCountPtr<RenderObjClass> &robj, const char
 
 
 // 0x62F290
-SlotDataGadget *SlotDataInterface::Unknown_62F290(unsigned int idx)
+SlotDataGadget *SlotDataInterface::Get_Button(unsigned int idx)
 {
 	FAIL_IF(idx >= Buttons.size()) return(NULL);
 	return(Buttons[idx]);
@@ -824,7 +824,7 @@ void SlotDataInterface::Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int i
 }
 
 // 0x62F5B0
-void SlotDataInterface::Unknown_62F5B0(bool on)
+void SlotDataInterface::Set_Drag_Enabled(bool on)
 {
 	AllowDrag = on;
 	for (std::vector<SlotDataGadget *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
@@ -859,7 +859,7 @@ void SlotDataInterface::Unknown_62F620(const char *name)
 **	Written from the pseudocode, the asserts on the client's lines; the functions so marked (D64) are
 **	functional only. 0x62DD20 (a second constructor, over InterfaceClass's (view, unknown)) has no caller found.
 **	2026-11-17 (U1): the destructor 0x62E320 exact: the buttons' loop and clear() in a file-local inline
-**	(Unknown_Destroy_Buttons) with size() through one more layer (Unknown_Button_Count), and the callback taken off
+**	(Unknown_Destroy_Buttons) with size() through one more layer (Get_Button_Count), and the callback taken off
 **	through SignalMap::Remove (as ui_avatar_cust.cpp's 0x54BAB0): the client's out-of-line size 0x62F7E0, copy 0x62FB00,
 **	_Destroy 0x62F840 and EventCallbackClass<SlotDataEventDataChange>'s constructor 0x62FCD0 come with it.
 */

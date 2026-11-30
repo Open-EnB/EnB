@@ -164,7 +164,7 @@ bool UIStringListClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			TopIndex = ScrollBar->Unknown_A8();
+			TopIndex = ScrollBar->Get_Value();
 			if (TopIndex < 0) {
 				TopIndex = 0;
 			}

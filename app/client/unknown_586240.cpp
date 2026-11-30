@@ -30,8 +30,8 @@ public:
 	~UIAvatrPullClass();								// 0x585950
 	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
 
-	Unknown_671300Class *Gadget;						// +0x00  // NAME 1: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('PULL_COLOR')  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
+	Unknown_671300Class *Gadget;						// +0x00  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RenderObjClass *Pull;								// +0x04 ('PULL_COLOR')  // NAME 3 agree qwen+sonnet: what ui_avatr.cpp's 0x556290 puts there
 	bool Unknown08;										// +0x08 (dragging)
 	float Unknown0C;									// +0x0C (0.5)
 };
@@ -65,7 +65,7 @@ static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", 
 void UISpaceLightsClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("light01a", "fa_light01a.ini")) {
-		Unknown_5868D0();
+		Set_Defaults();
 		int i;
 		for (i = 0; i < 7; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B7EB9C[i], Unknown_B7EBBC[i]);
@@ -103,7 +103,7 @@ void UISpaceLightsClass::Activate()
 		InterfaceSortScopeClass scope(this);
 		ChatPanelUIBase::Activate();
 		Unknown_586940();
-		Unknown_586D90(3);
+		Select_Light(3);
 	}
 }
 
@@ -118,8 +118,8 @@ void UISpaceLightsClass::Deactivate()
 // 0x5867D0
 void UISpaceLightsClass::Unknown_60()
 {
-	Unknown_586B90();
-	Unknown_586F60();
+	Update_Sliders();
+	Update_Color_Pad();
 }
 
 // 0x586800
@@ -129,26 +129,26 @@ bool UISpaceLightsClass::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_586AA0();
+			Restore_Lights();
 			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_586A70();
+			Save_Lights();
 			return(true);
 		case 3:
 		case 4:
 		case 5:
 		case 6:
 		case 7:
-			Unknown_586D90(key);
+			Select_Light(key);
 			return(true);
 	}
 	return(false);
 }
 
 // 0x5868D0
-void UISpaceLightsClass::Unknown_5868D0()
+void UISpaceLightsClass::Set_Defaults()
 {
 	for (int i = 0; i < 5; i++) {
 		Intensity[i] = 0.5f;
@@ -170,13 +170,13 @@ void UISpaceLightsClass::Unknown_586940()
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view && main_view->Orbitals->Unknown_4F37C0(NULL)) {
 		for (int i = 0; i < 5; i++) {
-			Vector4 light = main_view->Orbitals->Unknown_4F50D0(i);
+			Vector4 light = main_view->Orbitals->Get_Light_Color(i);
 			Color[i].X = light.X;
 			Color[i].Y = light.Y;
 			Color[i].Z = light.Z;
 			Intensity[i] = light.W;
 			Position[i] = main_view->Orbitals->Unknown_4F51A0(i);
-			Offset[i] = main_view->Orbitals->Unknown_4F5140(i);
+			Offset[i] = main_view->Orbitals->Get_Light_Offset(i);
 			Offset[i].X += 0.95f;
 			Offset[i].Y += 0.95f;
 			Offset[i].Z += 0.95f;
@@ -185,7 +185,7 @@ void UISpaceLightsClass::Unknown_586940()
 }
 
 // 0x586A70
-void UISpaceLightsClass::Unknown_586A70()
+void UISpaceLightsClass::Save_Lights()
 {
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view) {
@@ -194,9 +194,9 @@ void UISpaceLightsClass::Unknown_586A70()
 }
 
 // 0x586AA0
-void UISpaceLightsClass::Unknown_586AA0()
+void UISpaceLightsClass::Restore_Lights()
 {
-	Unknown_5868D0();
+	Set_Defaults();
 	Unknown_586940();
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view) {
@@ -209,7 +209,7 @@ void UISpaceLightsClass::Unknown_586AA0()
 }
 
 // 0x586B90
-void UISpaceLightsClass::Unknown_586B90()
+void UISpaceLightsClass::Update_Sliders()
 {
 	bool changed = false;
 	int i;
@@ -237,7 +237,7 @@ void UISpaceLightsClass::Unknown_586B90()
 }
 
 // 0x586D90
-void UISpaceLightsClass::Unknown_586D90(int key)
+void UISpaceLightsClass::Select_Light(int key)
 {
 	int index = key - 3;
 	if (Current != index) {
@@ -255,19 +255,19 @@ void UISpaceLightsClass::Unknown_586D90(int key)
 		for (i = 0; i < 4; i++) {
 			SliderValue[i] = Slider[i]->Get_Value();
 		}
-		Unknown_587310(Position[Current]);
+		Set_Pull_Position(Position[Current]);
 		for (i = 0; i < 5; i++) {
 			Buttons[i + 2]->Stop_Flashing();
-			Buttons[i + 2]->Unknown2C_0B = false;
+			Buttons[i + 2]->IsSelected = false;
 		}
 		Buttons[Current + 2]->Start_Flashing(false, NULL);
-		Buttons[Current + 2]->Unknown2C_0B = true;
+		Buttons[Current + 2]->IsSelected = true;
 	}
 }
 
 
 // 0x586F60
-void UISpaceLightsClass::Unknown_586F60()
+void UISpaceLightsClass::Update_Color_Pad()
 {
 	if (Pull->Gadget->Unknown64) {
 		Pull->Unknown08 = true;
@@ -291,7 +291,7 @@ void UISpaceLightsClass::Unknown_586F60()
 		tm.Set_Y_Translation(y - box.Center.Y);
 		tm[2][3] = 0.0f;
 		InterfaceMesh->Control_Bone(bone, tm, false);
-		Vector2 point((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),
+		Vector2 point((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),	// NAME 3 agree qwen+sonnet
 			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 
 		RenderObjGadgetClass *area = Pull->Gadget->As_RObjGadget();
@@ -311,7 +311,7 @@ void UISpaceLightsClass::Unknown_586F60()
 }
 
 // 0x587310
-void UISpaceLightsClass::Unknown_587310(Vector3 point)
+void UISpaceLightsClass::Set_Pull_Position(Vector3 point)
 {
 	AABoxClass box;
 	Pull->Gadget->Get_Bounding_Box(box);

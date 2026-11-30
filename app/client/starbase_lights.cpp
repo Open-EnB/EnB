@@ -5,7 +5,7 @@
 #include "point.h"
 #include "..\..\ww3d2\light.h"
 
-Unknown_764480Class *Unknown_BE82D0;	// 0xBE82D0
+Unknown_764480Class *TheStarbaseLightsManager;	// 0xBE82D0
 
 // 0x764480
 Unknown_764480Class::Unknown_764480Class()
@@ -21,7 +21,7 @@ Unknown_764480Class::~Unknown_764480Class()
 // 0x764510
 void Unknown_764510(Unknown_764480Class *manager)
 {
-	Unknown_BE82D0 = manager;
+	TheStarbaseLightsManager = manager;
 }
 
 // 0x764530
@@ -31,7 +31,7 @@ void Unknown_764480Class::Unknown_764530()
 }
 
 // 0x764550
-void Unknown_764480Class::Unknown_764550()
+void Unknown_764480Class::Save_Lights()
 {
 	INI.Save("starbase_lights.ini");
 }
@@ -126,7 +126,7 @@ void Unknown_764480Class::Set_Light_Offset(int a, int b, int c, int index, const
 
 
 // 0x764CF0
-Vector3 Unknown_764480Class::Unknown_764CF0(int a, int b, int c) {
+Vector3 Unknown_764480Class::Get_Ambient_Color(int a, int b, int c) {
 	char section[64];
 	Vector3 color(0.0f, 0.0f, 0.0f);
 	TPoint3D<float> black(0.0f, 0.0f, 0.0f);

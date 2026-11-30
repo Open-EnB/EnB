@@ -206,7 +206,7 @@ bool UIPTNewClass::Process_Input(int key)
 		case 4:
 			return(true);
 	}
-	Select_Item(ScrollBar->Unknown_A8() + key - 5);
+	Select_Item(ScrollBar->Get_Value() + key - 5);
 	return(true);
 }
 
@@ -238,7 +238,7 @@ void UIPTNewClass::Unknown_5E0470()
 	if (count != ScrollBar->Unknown0AC) {
 		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
-	int index = ScrollBar->Unknown_A8();	// NAME 3 agree qwen+sonnet
+	int index = ScrollBar->Get_Value();	// NAME 3 agree qwen+sonnet
 	int old = SelectedRow;
 	int row = 0;
 	SelectedRow = SelectedItem - index;

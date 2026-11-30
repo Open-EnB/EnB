@@ -952,10 +952,10 @@ void ClassSelectInterface::Unknown_577D30()
 	for (int i = 0; i < 9; i++) {
 		if (Buttons[i + 5]) {
 			if (CurrentClassIndex == i) {
-				Buttons[i + 5]->Unknown2C_0B = 1;
+				Buttons[i + 5]->IsSelected = 1;
 				Buttons[i + 5]->Start_Flashing(0, 0);
 			} else {
-				Buttons[i + 5]->Unknown2C_0B = 0;
+				Buttons[i + 5]->IsSelected = 0;
 				Buttons[i + 5]->Stop_Flashing();
 			}
 		}

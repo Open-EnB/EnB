@@ -81,7 +81,7 @@ void PlayerOptionsInterface::Unknown_54()
 		Slider->Attach(InterfaceMesh, 0, 0);
 		IgnoreEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
 		IgnoreEntry->Unknown_54();
-		IgnoreEntry->Unknown0CD = true;
+		IgnoreEntry->ConvertText = true;
 		IgnoreEntry->Unknown_64A270("Ignore Player");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}

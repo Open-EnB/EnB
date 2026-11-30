@@ -502,7 +502,7 @@ void UIManuClass::Unknown_60()
 					Unknown0BAE = true;
 				}
 				if (OverStrip) {
-					OverStrip->Unknown_62F5B0(true);
+					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
 		}
@@ -790,10 +790,10 @@ void UIManuClass::Update_Buttons()
 		Update_Category_Icon(i);
 		if (CurrentLevel == i) {
 			Unknown0CC[i + 2]->Start_Flashing(0, 0);
-			Unknown0CC[i + 2]->Unknown2C_0B = 1;
+			Unknown0CC[i + 2]->IsSelected = 1;
 		} else {
 			Unknown0CC[i + 2]->Stop_Flashing();
-			Unknown0CC[i + 2]->Unknown2C_0B = 0;
+			Unknown0CC[i + 2]->IsSelected = 0;
 		}
 	}
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
@@ -1058,7 +1058,7 @@ void UIManuClass::Start_Manufacture()
 		Unknown0BA4 = 2;
 		Unknown0BA8 = Unknown_AF2D18;
 		if (OverStrip) {
-			OverStrip->Unknown_62F5B0(false);
+			OverStrip->Set_Drag_Enabled(false);
 		}
 		Unknown0CC[6]->Enable(false);
 		FontSys *style = TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());

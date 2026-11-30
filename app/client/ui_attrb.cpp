@@ -203,7 +203,7 @@ void AttributesPanelClass::Unknown_60()
 {
 	if (UnknownAC) {
 		UnknownAC = false;
-		AvatarPip->Unknown_7E36B0(Client->As_Space_Client(), Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), true);
+		AvatarPip->Initialize(Client->As_Space_Client(), Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), true);
 		Unknown_5473B0();
 	} else if (!Client->As_Space_Client()->Unknown_744B60()) {
 		Unknown_5473B0();

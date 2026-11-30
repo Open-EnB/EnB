@@ -97,8 +97,8 @@ UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
 }
 
 // 0x64A480
-UISymbolChatClass::UISymbolChatClass(SpaceClientClass *sclient) :
-	InterfaceClass((LineDisplayClientClass *)sclient),
+UISymbolChatClass::UISymbolChatClass(SpaceClientClass *client) :
+	InterfaceClass((LineDisplayClientClass *)client),
 	Unknown84(0),
 	Window(NULL),
 	Gadget(NULL),
@@ -272,7 +272,7 @@ void UISymbolChatClass::Unknown_64B2C0()
 }
 
 // 0x64B2F0
-int UISymbolChatClass::Unknown_64B2F0(char *text, bool *leader)
+int UISymbolChatClass::Get_Selected_Symbol(char *text, bool *leader)
 {
 	int option = Unknown84;
 	if (option && Options[option - 1]) {

@@ -25,7 +25,7 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDa
 static inline void Unknown_Set_Avatar(AvatarPipClass *pip, const RefCountPtr<AvatarClass> &avatar)	// NAME 1 neutral [avatar 3 agree]: neutral (D10)
 {
 	pip->Unknown_7E4350();
-	pip->Unknown02C = avatar;
+	pip->Avatar = avatar;
 	RefCountPtr<RenderObjClass> model(avatar);	// NAME 3 agree qwen+sonnet
 	pip->Set_Model(model);
 }
@@ -149,7 +149,7 @@ void AvatarPipClass::Unknown_7E35D0()
 
 
 // @0x7E36B0
-bool AvatarPipClass::Unknown_7E36B0(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg)
+bool AvatarPipClass::Initialize(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg)
 {
 	Unknown_7E35D0();
 	FAIL_IF(!vp) return(false);
@@ -201,7 +201,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 {
 	bool changed = false;
 	if (!Viewport) return(false);
-	if (!Unknown02C) {
+	if (!Avatar) {
 		if (avatar) {
 			Unknown_Set_Avatar(this, Create_Peek(avatar));
 		} else {
@@ -233,22 +233,22 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			}
 		}
 	}
-	if (Unknown02C) {
-		if (!Unknown02C->Unknown204) Unknown02C->Unknown_77E3D0(1);
-		if (name) Unknown02C->Unknown_784A50(name, true, false);
-		Unknown02C->Unknown_1C4();
+	if (Avatar) {
+		if (!Avatar->Unknown204) Avatar->Unknown_77E3D0(1);
+		if (name) Avatar->Unknown_784A50(name, true, false);
+		Avatar->Unknown_1C4();
 	}
-	if (Unknown02C || Model) {
+	if (Avatar || Model) {
 		Update_Camera(false);
 		Matrix3D cam(true);
 		Matrix3D tm(true);
 		Vector3 target(0.0f, 0.0f, 0.0f);
-		if (Unknown02C) {
-			tm = Matrix3D(Unknown02C->Unknown330);
+		if (Avatar) {
+			tm = Matrix3D(Avatar->Unknown330);
 			target = tm.Get_Translation();
 			Carrier->Set_Transform(tm);
-			Unknown02C->Set_Transform(tm);
-			Unknown02C->Unknown_786410(&cam, CloseUp);
+			Avatar->Set_Transform(tm);
+			Avatar->Unknown_786410(&cam, CloseUp);
 		} else if (Model) {
 			Carrier->Set_Transform(tm);
 			float radius = Model->Get_Bounding_Sphere().Radius;
@@ -277,7 +277,7 @@ void AvatarPipClass::Unknown_7E4350()
 		Carrier->Remove();
 		Carrier->Set_Proxied_Object(NULL);
 		PIPView->Remove_PIP_Scene(Scene);
-		Unknown02C = NULL;
+		Avatar = NULL;
 		Model = NULL;
 	}
 }
@@ -286,7 +286,7 @@ void AvatarPipClass::Unknown_7E4350()
 void AvatarPipClass::Set_Avatar(const RefCountPtr<AvatarClass> &avatar)
 {
 	Unknown_7E4350();
-	Unknown02C = avatar;
+	Avatar = avatar;
 	Set_Model(RefCountPtr<RenderObjClass>(avatar));
 }
 

@@ -31,7 +31,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool arg);	// 0x496AE0  // NAME 3 agre
 inline VerbEnum Verb_Type(VerbEnum verb) { return((VerbEnum)(verb & 0xFFFF0000)); }		// NAME 5: the client's assert
 
 // The test std::find_if takes (0x659F80)
-struct UIVerbButtonMatchStruct	// NAME 1: neutral (D10)
+struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	UIVerbButtonMatchStruct(VerbEnum type) : Type(type) {}		// NAME 2 [type]: Verb_Type's
 	bool operator () (UIVerbButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }
@@ -90,11 +90,11 @@ struct UIVerbButtonMatchStruct	// NAME 1: neutral (D10)
 
 VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg) :
 	InterfaceClass(view, (int)layer.Scene),
-	InterfaceMesh(mesh),
+	Mesh(mesh),
 	UnknownA0(arg),
 	Layer(layer),
 	VerbMangerPtr(NULL),
-	Count(0)
+	ButtonCount(0)
 {
 	VerbMangerPtr = ((SpaceClientClass *)((Unknown65B810ViewClass *)view)->Client->As_Space_Client())->VerbManager;
 
@@ -260,17 +260,17 @@ bool VerbInterface::Process_Input(int event)
 }
 
 // NOT EXACT: inline budget (the first Clear_Buttons copy calls size() as the client does, but its erase calls copy() out of line where the client inlines it); the second copy matches
-void VerbInterface::Set_Client_Object(ClientObjectClass *object)
+void VerbInterface::Set_Client_Object(ClientObjectClass *set_target)
 {
 	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
-	if (object != old) {
+	if (set_target != old) {
 		if (old != NULL) {
 			Deactivate();
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F6A0(old->Get_Game_ID(), this);
 		}
-		ObjectWatchClass::operator = (object);
-		if (object != NULL) {
+		ObjectWatchClass::operator = (set_target);
+		if (set_target != NULL) {
 
 
 
@@ -291,7 +291,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 
 			G_ASSERT(Buttons.empty());
 			Clear_Buttons();
-			VerbMangerPtr->Unknown_81F610(object->Get_Game_ID(), this);
+			VerbMangerPtr->Unknown_81F610(set_target->Get_Game_ID(), this);
 			Activate();
 		}
 	}
@@ -390,9 +390,9 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 
 		G_ASSERT(robj);
-		if (robj != NULL && Count < 5) {
-			sprintf(text, "button%02d", Count);
-			RenderObjClass *scan_obj = InterfaceMesh->Peek_Object();
+		if (robj != NULL && ButtonCount < 5) {
+			sprintf(text, "button%02d", ButtonCount);
+			RenderObjClass *scan_obj = Mesh->Peek_Object();
 
 			FAIL_IF(!scan_obj) {
 				REF_PTR_RELEASE(robj);
@@ -405,9 +405,9 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			Unknown64.Unknown_6870E0(vb, Verb_Type(verb), View, 1, 1);
 			vb->Unknown2C_06 = 0;
 			robj->Release_Ref();
-			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), Count);
-			InterfaceMesh->Unknown_5B8EE0(Count, Count, text, 0, 0, 0, 0, -1);
-			Count++;
+			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);
+			Mesh->Unknown_5B8EE0(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);
+			ButtonCount++;
 		}
 	}
 	Update_Verb(verb);
@@ -442,21 +442,21 @@ void VerbInterface::Clear_Buttons()
 {
 	if (Verb_Count(Buttons) != 0) {
 		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
-			InterfaceMesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
+			Mesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
 			Unknown64.Remove_Gadget(*it);
 			GadgetClass::Destroy(*it);
 		}
 		Buttons.clear();
-		Count = 0;
-		InterfaceMesh->Unknown_5B9930(-1);
-		InterfaceMesh->Unknown_5B9830();
+		ButtonCount = 0;
+		Mesh->Unknown_5B9930(-1);
+		Mesh->Unknown_5B9830();
 	}
 }
 
 
 UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
 	ButtonGadgetClass(robj, layer, 0x55, 3),
-	Flashed(false)
+	HasFlashed(false)
 {
 	Set_Verb(verb);
 }
@@ -488,9 +488,9 @@ VerbEnum UIVerbButtonClass::Get_Verb()
 
 void UIVerbButtonClass::Start_Flash()
 {
-	if (Verb == VERB_LOOT && !Flashed) {
+	if (Verb == VERB_LOOT && !HasFlashed) {
 		Start_Flashing(false, NULL);
-		Flashed = true;
+		HasFlashed = true;
 	}
 }
 

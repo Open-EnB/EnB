@@ -69,7 +69,7 @@ static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 
 
 
 ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *client, const RefCountPtr<InvDataClass> &item) :
-	UISlotInfoClass(client, "ITEM_EXAMINATION_MAIN"),
+	SlotInfoInterfaceClass(client, "ITEM_EXAMINATION_MAIN"),
 	Item(item),
 	State(UI_CLOSED)
 {
@@ -136,7 +136,7 @@ void ItemExaminationInterface::Activate()
 {
 	if (State == UI_CLOSED) {
 		State = 2;
-		UISlotInfoClass::Activate();
+		SlotInfoInterfaceClass::Activate();
 	}
 }
 
@@ -167,7 +167,7 @@ void ItemExaminationInterface::Deactivate()
 		case 1:
 		case 2:
 			State = UI_CLOSED;
-			UISlotInfoClass::Deactivate();
+			SlotInfoInterfaceClass::Deactivate();
 			Title->Clear();
 			Attributes->Clear();
 			Specials->Clear();
@@ -181,7 +181,7 @@ void ItemExaminationInterface::Deactivate()
 
 void ItemExaminationInterface::Unknown_60()
 {
-	UISlotInfoClass::Unknown_60();
+	SlotInfoInterfaceClass::Unknown_60();
 }
 
 bool ItemExaminationInterface::Process_Input(int key)
@@ -191,7 +191,7 @@ bool ItemExaminationInterface::Process_Input(int key)
 			Deactivate();
 			return(true);
 	}
-	return(UISlotInfoClass::Process_Input(key));
+	return(SlotInfoInterfaceClass::Process_Input(key));
 }
 
 void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)

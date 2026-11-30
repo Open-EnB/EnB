@@ -21,7 +21,7 @@ class SkillNamesDatabase { public: static int Max_Skill();	// NAME 5: 0x6A4F40's
 bool Unknown_4BB3F0(KVTripleListClass &list, INIClass &ini, const char *section);	// NAME 1: neutral (D10)
 
 std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
-std::vector<Unknown8155B0Struct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
+std::vector<SkillAbilitiesStruct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
 std::hash_map<std::string, unsigned int> SkillAbilityNamesDatabase::_AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
 int SkillAbilityNamesDatabase::_NumActivated;															// 0xBE8DF8  // NAME 2: describes what it does
 
@@ -73,13 +73,13 @@ void SkillAbilityNamesDatabase::Unknown_814620(const char *ini_name, const char 
 
 	FAIL_IF(!ini.Is_Loaded()) return;
 	unsigned int count = SkillNamesDatabase::Max_Skill() + 1;
-	Unknown8155B0Struct blank;
+	SkillAbilitiesStruct blank;
 	_SkillAbilities.resize(count, blank);
 	unsigned int index = 0;
 	Unknown_814A30(ini, "Activated Abilities", index, true);
 	_NumActivated = index;
 	Unknown_814A30(ini, "Passive Abilities", index, false);
-	for (std::vector<Unknown8155B0Struct>::iterator it = _SkillAbilities.begin(); it != _SkillAbilities.end(); ++it) {
+	for (std::vector<SkillAbilitiesStruct>::iterator it = _SkillAbilities.begin(); it != _SkillAbilities.end(); ++it) {
 		std::vector<Unknown815320Struct *> &abilities = it->Abilities;
 		std::sort(abilities.begin(), abilities.end(), Compare_Abilities);
 	}
@@ -141,7 +141,7 @@ void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *sectio
 		Unknown815320Struct *ability = new Unknown815320Struct(name, index, skill_index, level, activated, (const Vector3 *)&color, (int)cost, description);
 		_AllAbilities[index] = ability;
 		_AbilityIndex[name] = index;
-		Unknown8155B0Struct &skill = _SkillAbilities[skill_index];
+		SkillAbilitiesStruct &skill = _SkillAbilities[skill_index];
 		skill.Abilities.push_back(ability);
 		if (activated) {
 			skill.NumActivatable++;
@@ -199,9 +199,9 @@ Unknown815320Struct *SkillAbilityNamesDatabase::Get_Ability(int ability_idx)
 }
 
 // 0x8155B0
-const Unknown8155B0Struct &SkillAbilityNamesDatabase::Get_Skill_Abilities(int skill)
+const SkillAbilitiesStruct &SkillAbilityNamesDatabase::Get_Skill_Abilities(int skill)
 {
-	static Unknown8155B0Struct empty;
+	static SkillAbilitiesStruct empty;
 	if ((unsigned int)skill >= _SkillAbilities.size()) {
 		return(empty);
 	}

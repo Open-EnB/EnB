@@ -139,7 +139,7 @@ public:
 	unsigned int Unknown2C_08 : 1;										// +0x2C bit 8
 	unsigned int Destroyed : 1;											// +0x2C bit 9 (G_ASSERT 'Destroyed')  // NAME 2 builder: the assert's
 	unsigned int Unknown2C_0A : 1;										// +0x2C bit 10 (0x6603A0: no model)
-	unsigned int Unknown2C_0B : 1;										// +0x2C bit 11 (0x6609A0: the flash stays)
+	unsigned int IsSelected : 1;										// +0x2C bit 11 (0x6609A0: the flash stays)	// NAME 3 agree qwen+sonnet; was Unknown2C_0B
 	unsigned int FirstSortGroup : 1;									// +0x2C bit 12 (FAIL_IF 'FirstSortGroup')  // NAME 2 builder: the FAIL_IF's
 	unsigned int LastSortGroup : 1;										// +0x2C bit 13 (FAIL_IF 'LastSortGroup')  // NAME 2 builder: the FAIL_IF's
 	unsigned int Unknown2C_0E : 18;										// +0x2C bits 14-31 (the constructor leaves them)

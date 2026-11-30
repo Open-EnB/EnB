@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_talkt.cpp (the client's __FILE__ 0xB8BC9C). Notes at the end.
 #include <stdio.h>
 #include <string>
-#include "ui_trade.h"	// UITradeClass (0x650560; before sclient.h: pdaint.h first)
+#include "ui_trade.h"	// TradeInterfaceClass (0x650560; before sclient.h: pdaint.h first)
 #include "rendobj.h"
 #include "layer.h"
 #include "aabox.h"
@@ -41,7 +41,7 @@ public:
 
 extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\shared\unknown_4a1590.h"
-#include "..\input\input.h"	// Unknown_42EB20 (0x42EB20)
+#include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood: a RefCountPtr over a peek, Add_Ref)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
@@ -54,29 +54,29 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 
 
-enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_SKILL = 8, BTTN_TRADE = 9, TALK_TREE_QUIT = -26 };	// NAME 2 builder [BTTN_MORE]: the FAIL_IF's; NAME 1 [the others]: neutral
+enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_SKILL = 8, BTTN_TRADE = 9, TALK_TREE_QUIT = -26 };	// NAME 3 agree qwen+sonnet [BTTN_MORE, the others 1 neutral]: the FAIL_IF's / neutral
 
-static const char *Unknown_B8BBC4[] = { "TLI00A", "TLI02A", NULL };	// 0xB8BBC4: the meshes by Mode  // NAME 1: neutral (D10)
+static const char *Mesh_Names[] = { "TLI00A", "TLI02A", NULL };	// 0xB8BBC4: the meshes by Mode  // NAME 3 agree qwen+sonnet; was Unknown_B8BBC4: neutral (D10)
 
-inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder: the FAIL_IF's
-inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1: neutral (D10): a codeless layer
+inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder [action 3 agree]: the FAIL_IF's
+inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
 inline void Unknown_Clear1(std::vector<TalkTreeResponseStruct> &responses) { responses.clear(); }	// NAME 1: neutral (D10): a codeless layer
 inline void Unknown_Clear(std::vector<TalkTreeResponseStruct> &responses) { Unknown_Clear1(responses); }	// NAME 1: neutral (D10): a codeless layer
-inline void Unknown_Append(std::string &text, const char *more) { text += more; }	// NAME 1: neutral (D10): a codeless layer
+inline void Unknown_Append(std::string &text, const char *more) { text += more; }	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
 inline bool Is_Unknown2C_02_03(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: 0x64E7A0's bit test, one word load)  // NAME 1: neutral (D10)
 
 // NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
-	Unknown5BB320Class(new UIMeshClass(Unknown_B8BBC4[mode], 1), client),
+	Unknown5BB320Class(new UIMeshClass(Mesh_Names[mode], 1), client),
 	Mode(mode),
-	FontFile(NULL),
+	IniFileName(NULL),
 	NPCLineWidth(0),
-	PlayerLineWidth(0),
+	AnswerLineWidth(0),
 	NextLine(0),
-	NPCSplit(NULL),
+	NPCTextSplit(NULL),
 	Unknown150(false),
-	Unknown154(0),
-	Unknown158(0),
+	SelectedResponse(0),
+	QuitAction(0),
 	Unknown164(false),
 	Unknown174(-1),
 	Unknown178(0),
@@ -91,30 +91,30 @@ TalkTreeInterface::~TalkTreeInterface()
 {
 	TalkTreeInterface::Deactivate();
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown_BE67BC->Unload(FontFile);
-	delete [] FontFile;
-	FontFile = NULL;
+	Unknown_BE67BC->Unload(IniFileName);
+	delete [] IniFileName;
+	IniFileName = NULL;
 	Unknown_Empty(NPCText);
 	if (ActiveUI) {
 		ActiveUI = NULL;
 	}
-	if (TradeUI) {
-		TradeUI = NULL;
+	if (TradeWindow) {
+		TradeWindow = NULL;
 	}
-	delete NPCSplit;
-	NPCSplit = NULL;
+	delete NPCTextSplit;
+	NPCTextSplit = NULL;
 }
 
 // 0x64BCA0
 void TalkTreeInterface::Unknown_54()
 {
 	char name[32];
-	sprintf(name, "fa_%s.ini", Unknown_B8BBC4[Mode]);
-	FontFile = nstrdup(name);
-	Unknown_BE67BC->Load(FontFile);
+	sprintf(name, "fa_%s.ini", Mesh_Names[Mode]);
+	IniFileName = nstrdup(name);
+	Unknown_BE67BC->Load(IniFileName);
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	for (int lp = 0; lp < NPC_LINE_COUNT; lp++) {
-		sprintf(name, "Talk%02d_%s", lp, Unknown_B8BBC4[Mode]);
+		sprintf(name, "Talk%02d_%s", lp, Mesh_Names[Mode]);
 		NPCLines[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 
 
@@ -170,7 +170,7 @@ void TalkTreeInterface::Unknown_54()
 
 		G_ASSERT(NPCLines[lp]);
 	}
-	NPCSplit = new FontSplitStringClass(NPCLines[0]->Font);
+	NPCTextSplit = new FontSplitStringClass(NPCLines[0]->Font);
 	for (int i = 0; i < ANSWER_COUNT; i++) {
 		sprintf(name, "ANSWER%02d", i);
 		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 4);
@@ -178,19 +178,19 @@ void TalkTreeInterface::Unknown_54()
 	}
 	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", 0x55, 4);
 	Buttons[BTTN_MORE] = button;
-	sprintf(name, "More_%s", Unknown_B8BBC4[Mode]);
+	sprintf(name, "More_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_MORE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_MORE], "UI_TALKTREE", "MORE");
 	button = new ButtonGadgetClass(InterfaceMesh, "SKILL", 0x55, 4);
 	Buttons[BTTN_SKILL] = button;
-	sprintf(name, "Skill_%s", Unknown_B8BBC4[Mode]);
+	sprintf(name, "Skill_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_SKILL, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_SKILL], "UI_TALKTREE", "SKILLS");
 	button = new ButtonGadgetClass(InterfaceMesh, "TRADE", 0x55, 4);
 	Buttons[BTTN_TRADE] = button;
-	sprintf(name, "Trade_%s", Unknown_B8BBC4[Mode]);
+	sprintf(name, "Trade_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_TRADE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_TRADE], "UI_TALKTREE", "TRADE");
@@ -229,18 +229,18 @@ void TalkTreeInterface::Unknown_54()
 	RenderObjClass *player_line = InterfaceMesh->Get_Sub_Object_By_Name("ANSWER00");
 	if (player_line) {
 		float width = player_line->Get_Bounding_Box().Extent.X * 2;
-		PlayerLineWidth = (int)(width * 0.95f);
+		AnswerLineWidth = (int)(width * 0.95f);
 		player_line->Release_Ref();
 	} else {
 
 
 
 		G_ASSERT(player_line);
-		PlayerLineWidth = NPCLineWidth;
+		AnswerLineWidth = NPCLineWidth;
 	}
-	sprintf(name, "Reply_%s", Unknown_B8BBC4[Mode]);
-	Reply = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
-	sprintf(name, "NAME_%s", Unknown_B8BBC4[Mode]);
+	sprintf(name, "Reply_%s", Mesh_Names[Mode]);
+	ReplyFont = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	sprintf(name, "NAME_%s", Mesh_Names[Mode]);
 	NPCName = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Set_NPC_Name(std::string(" "));
 	Unknown168 = Create_NEW(new DynamicWindowClass("TALK_TREE_WINDOW", 10));
@@ -279,15 +279,15 @@ void TalkTreeInterface::Activate()
 			SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 			Unknown_64EDC0(true);
 		}
-		Unknown158 = 0;
+		QuitAction = 0;
 		Unknown5BB320Class::Activate();
 	}
 }
 
-// 0x64C8D0; D272: the six dead SpeechFile.max_size() reads are not the client's: a budget device (a pool by count, their place is free), with them the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does (five inline 0x64E640's erase, seven call both)
+// 0x64C8D0; D272: the six dead NpcSoundFileName.max_size() reads are not the client's: a budget device (a pool by count, their place is free), with them the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does (five inline 0x64E640's erase, seven call both)
 void TalkTreeInterface::Deactivate()
 {
-	SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size();	// six dead reads (D272)
+	NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.max_size();	// six dead reads (D272)
 	if (ActiveUI) {
 		if (Active) {
 
@@ -347,15 +347,15 @@ void TalkTreeInterface::Deactivate()
 void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		if (TradeUI) {
-			TradeUI->Unknown_7C(view, false);
+		if (TradeWindow) {
+			TradeWindow->Unknown_7C(view, false);
 		}
 		Unknown5BB320Class::Unknown_7C(view, arg);
 	}
 }
 
-static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// NAME 1: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
-// NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the SpeechFile erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
+static inline void Clear_Responses(std::vector<TalkTreeResponseStruct> &v) { v.erase(v.begin(), v.end()); }	// NAME 3 agree qwen+sonnet: neutral (D10): the layer that gives 0x64CC90 the client's out-of-line operator= 0x64F0B0 and _Destroy 0x64F070
+// NOT EXACT: 0x64CC90 (Unknown_90: inline-budget: the client calls the NpcSoundFileName erase's _Split and _Eos and inlines the assign's _Eos, ours the reverse; frame 8 vs the client's 4)
 void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 {
 
@@ -398,9 +398,9 @@ void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 	}
 	Clear_Responses(Responses);
 	packet->Swap_Responses(Responses);
-	NPCSplit->Split(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
-	if (NPCSpeechHandle) { NPCSpeechHandle->Stop(true); NPCSpeechHandle = NULL; } SpeechFile.erase();	// Unknown_64E640, written inline
-	SpeechFile = packet->NPCSoundFileName;
+	NPCTextSplit->Split(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
+	if (NPCSpeechHandle) { NPCSpeechHandle->Stop(true); NPCSpeechHandle = NULL; } NpcSoundFileName.erase();	// Unknown_64E640, written inline
+	NpcSoundFileName = packet->NPCSoundFileName;
 	Unknown_64DB20(true);
 }
 
@@ -416,8 +416,8 @@ const char *TalkTreeInterface::Unknown_64CF90()
 // 0x64CFC0
 const char *TalkTreeInterface::Unknown_64CFC0()
 {
-	if (!PlayerText.empty()) {
-		return(PlayerText.c_str());
+	if (!PlayerReplyText.empty()) {
+		return(PlayerReplyText.c_str());
 	}
 	return(NULL);
 }
@@ -431,7 +431,7 @@ void TalkTreeInterface::Unknown_64CFF0()
 // 0x64D100
 void TalkTreeInterface::Unknown_64D100()
 {
-	PlayerText.erase();
+	PlayerReplyText.erase();
 	for (int lp = 1; lp <= ANSWER_COUNT; lp++) {
 		Buttons[lp]->Enable(false);
 	}
@@ -498,7 +498,7 @@ void TalkTreeInterface::Unknown_64D230(int action)
 
 
 	FAIL_IF(!Quit_Talk_Tree(action)) action = -30;
-	Unknown158 = action;
+	QuitAction = action;
 }
 
 // 0x64D360
@@ -529,7 +529,7 @@ void TalkTreeInterface::Unknown_64D360(char *text)
 // 0x64D3E0
 bool TalkTreeInterface::Unknown_64D3E0()
 {
-	return(Quit_Talk_Tree(Unknown158));
+	return(Quit_Talk_Tree(QuitAction));
 }
 
 // 0x64D400; D130: the dead Responses.size() read after the second append is not the client's: it sends that append's _Grow out of line as in the client
@@ -539,7 +539,7 @@ bool TalkTreeInterface::Process_Input(int event_id)
 		case 6:
 		case 11:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown154 = TALK_TREE_QUIT;
+			SelectedResponse = TALK_TREE_QUIT;
 			Unknown150 = true;
 			return(true);
 		case 7:
@@ -606,32 +606,32 @@ bool TalkTreeInterface::Process_Input(int event_id)
 
 
 	FAIL_IF(event_id >= (int)Responses.size()) return(true);
-	Unknown154 = Responses[event_id].Unknown00;
+	SelectedResponse = Responses[event_id].Unknown00;
 	Unknown_64D100();
-	PlayerText += Responses[event_id].Text;
-	Unknown_Append(PlayerText, " "); Responses.size();	// dead read (D130)
+	PlayerReplyText += Responses[event_id].Text;
+	Unknown_Append(PlayerReplyText, " "); Responses.size();	// dead read (D130)
 	SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	Unknown150 = true;
 	return(true);
 }
 
-// 0x64D770; D272: the two dead SpeechFile.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
+// 0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
 void TalkTreeInterface::Unknown_60()
 {
 	Unknown5BB320Class::Unknown_60();
 	if (Unknown150) {
-		int response = Unknown154;
+		int response = SelectedResponse;
 		Unknown150 = false;
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, response));
 	}
-	if (Unknown158 < 0) {
+	if (QuitAction < 0) {
 		Deactivate();
 	}
-	if (!SpeechFile.empty() && !NPCSpeechHandle) {
-		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(SpeechFile.c_str(), 1));
+	if (!NpcSoundFileName.empty() && !NPCSpeechHandle) {
+		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(NpcSoundFileName.c_str(), 1));
 		if (!NPCSpeechHandle) {
-			SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.erase();	// two dead reads (D272)
+			NpcSoundFileName.max_size(); NpcSoundFileName.max_size(); NpcSoundFileName.erase();	// two dead reads (D272)
 		}
 	}
 	Unknown_64E7A0();
@@ -641,13 +641,13 @@ void TalkTreeInterface::Unknown_60()
 void TalkTreeInterface::Unknown_64()
 {
 	if (ActiveUI) {
-		if (Unknown158 != 0) {
+		if (QuitAction != 0) {
 			ActiveUI->Deactivate();
 			ActiveUI = NULL;
 			Deactivate();
 		} else if (!ActiveUI->Is_Active()) {
 			if (Unknown164) {
-				Unknown158 = TALK_TREE_QUIT;
+				QuitAction = TALK_TREE_QUIT;
 				ActiveUI = NULL;
 				Deactivate();
 			} else {
@@ -711,16 +711,16 @@ void TalkTreeInterface::Unknown_64DB20(bool restart)
 	}
 	NPCText.erase();
 	bool shown = Unknown_64DD50();
-	bool more = NextLine < (int)NPCSplit->Count();
+	bool more = NextLine < (int)NPCTextSplit->Count();
 	if (!Unknown_64DF80(more)) {
 		more = true;
 		if (!shown) {
-			Unknown154 = 0;
+			SelectedResponse = 0;
 			Unknown150 = true;
 		}
 	}
 	Buttons[BTTN_MORE]->Enable(more);
-	Reply->Set_Hidden(more);
+	ReplyFont->Set_Hidden(more);
 }
 
 // 0x64DD50
@@ -728,7 +728,7 @@ bool TalkTreeInterface::Unknown_64DD50()
 {
 	bool shown = false;
 	for (int lp = 0; lp < NPC_LINE_COUNT; lp++) {
-		const char *line = NPCSplit->Get(NextLine++);
+		const char *line = NPCTextSplit->Get(NextLine++);
 		if (line) {
 			char buffer[1024];
 			Bounded_Strcpy(buffer, sizeof(buffer), line);
@@ -747,10 +747,10 @@ bool TalkTreeInterface::Unknown_64DD50()
 bool TalkTreeInterface::Unknown_64DF80(bool clear)
 {
 	int count = clear ? 0 : Responses.size();
-	Unknown_42EB20();
+	Clear_Input_Queue();
 	for (int lp = 0; lp < ANSWER_COUNT; lp++) {
 		char name[64];
-		sprintf(name, "Answer%02d_%s", lp, Unknown_B8BBC4[Mode]);
+		sprintf(name, "Answer%02d_%s", lp, Mesh_Names[Mode]);
 		FontSys *font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 
 
@@ -777,8 +777,8 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 		FAIL_IF(!font) continue;
 		if (lp < count) {
 			TalkTreeResponseStruct &entry = Responses[lp];
-			FontSplitStringClass split(font->Font, entry.Text.c_str(), (float)PlayerLineWidth, 0);
-			std::string text(split.Get(0));
+			FontSplitStringClass split(font->Font, entry.Text.c_str(), (float)AnswerLineWidth, 0);
+			std::string text(split.Get(0));	// NAME 3 agree qwen+sonnet
 			if (split.Count() > 1) {
 				Unknown16C[lp] = true;
 				text += "...";
@@ -819,11 +819,11 @@ void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bo
 // 0x64E430
 void TalkTreeInterface::Unknown_64E430(bool quit)
 {
-	if (!TradeUI) {
-		TradeUI = Create_NEW(new UITradeClass(Client->As_Space_Client()));
-		TradeUI->Unknown_54();
+	if (!TradeWindow) {
+		TradeWindow = Create_NEW(new TradeInterfaceClass(Client->As_Space_Client()));
+		TradeWindow->Unknown_54();
 	}
-	Unknown_64E370(TradeUI, quit);
+	Unknown_64E370(TradeWindow, quit);
 }
 
 // 0x64E640
@@ -833,7 +833,7 @@ void TalkTreeInterface::Unknown_64E640()
 		NPCSpeechHandle->Stop(true);
 		NPCSpeechHandle = NULL;
 	}
-	SpeechFile.erase();
+	NpcSoundFileName.erase();
 }
 
 // 0x64E7A0
@@ -878,13 +878,13 @@ void TalkTreeInterface::Unknown_64E7A0()
 
 	FAIL_IF(!bttn_obj) return;
 	char name[128];
-	sprintf(name, "FULL_ANSWER__%s", Unknown_B8BBC4[2]);
+	sprintf(name, "FULL_ANSWER__%s", Mesh_Names[2]);
 	RefCountPtr<FontSys> font = Create_NEW(new FontSys(name, 0, 0));
 
 
 
 	FAIL_IF(!font) return;
-	const TalkTreeResponseStruct &response = Responses[Unknown174];	FontSplitStringClass split(font->Font, response.Text.c_str(), (float)PlayerLineWidth, 0);
+	const TalkTreeResponseStruct &response = Responses[Unknown174];	FontSplitStringClass split(font->Font, response.Text.c_str(), (float)AnswerLineWidth, 0);
 	int count = split.Count();
 	for (int i = 0; i < count; i++) {
 		if (!font) {
@@ -931,7 +931,7 @@ void TalkTreeInterface::Unknown_64EDC0(bool more_text)
 bool TalkTreeInterface::Unknown_64EEA0()
 {
 	if (ActiveUI) {
-		return(ActiveUI.Peek() == (InterfaceClass *)TradeUI.Peek());
+		return(ActiveUI.Peek() == (InterfaceClass *)TradeWindow.Peek());
 	}
 	return(false);
 }
@@ -953,5 +953,5 @@ void TalkTreeInterface::Unknown_64EED0()
 ** 0x64B6E0 to the response vector's destructor 0x64EF40 and its COMDATs; ui_talkt_space.cpp follows at 0x64F310.
 ** Line 267's FAIL_IF '!NPCName' and line 812's G_ASSERT '!ActiveUI' occur twice: 0x64C7B0 and 0x64E370 inlined in their callers.
 ** Member names come from the asserts where they have one ('Buttons[BTTN_MORE]', 'NPCLines[lp]', 'NPCSpeechHandle', 'ActiveUI',
-** 'Responses'); UITradeClass is ui_trade.h's (0x650560; the local stand-in retired 2026-11-14, O23).
+** 'Responses'); TradeInterfaceClass is ui_trade.h's (0x650560; the local stand-in retired 2026-11-14, O23).
 */

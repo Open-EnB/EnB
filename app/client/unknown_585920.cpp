@@ -29,8 +29,8 @@ public:
 	~UIAvatrPullClass();								// 0x585950
 	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
 	void Unknown_585A80();								// 0x585A80 (the gadget's model and the pull shown)
-	void Unknown_585AC0();								// 0x585AC0 (the gadget's model and the pull hidden)
-	void Unknown_585B00(float delta);					// 0x585B00 (+0x0C moved, wrapping in 0 .. 1)  // NAME 1 [delta]: neutral
+	void Hide();								// 0x585AC0 (the gadget's model and the pull hidden)	// NAME 3 agree qwen+sonnet; was Unknown_585AC0
+	void Unknown_585B00(float delta);					// 0x585B00 (+0x0C moved, wrapping in 0 .. 1)  // NAME 3 agree qwen+sonnet [delta]: neutral
 
 	Unknown_671300Class *Gadget;								// +0x00  // NAME 1: neutral (D10)
 	RenderObjClass *Pull;								// +0x04  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
@@ -46,20 +46,20 @@ public:
 	~UIAvatrUnknown2ECStruct();							// 0x585BF0 (ui_avatr.cpp's 0x559F30)
 	void Unknown_585C90();								// 0x585C90 (the next choice, wrapping to 0)
 	void Unknown_585CC0();								// 0x585CC0 (the previous choice, wrapping to +0x20)
-	void Unknown_585CF0(int choice);					// 0x585CF0 (+0x18 set)  // NAME 3 agree qwen+sonnet [choice]: neutral
+	void Set_Choice(int choice);					// 0x585CF0 (+0x18 set)  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: neutral
 	void Unknown_585D10();								// 0x585D10 (+0x20: how many '%s%02d' models, or '%s%02d.tga' textures, exist)
-	void Unknown_585F30();								// 0x585F30 (both gadgets' slot +0x40 on)
-	void Unknown_585F60();								// 0x585F60 (both gadgets' slot +0x40 off)
+	void Enable_Gadgets();								// 0x585F30 (both gadgets' slot +0x40 on)	// NAME 3 agree qwen+sonnet; was Unknown_585F30
+	void Disable_Gadgets();								// 0x585F60 (both gadgets' slot +0x40 off)	// NAME 3 agree qwen+sonnet; was Unknown_585F60
 	void Unknown_585F90();								// 0x585F90 (empty)
 	void Unknown_585FB0();								// 0x585FB0 (empty)
-	GadgetClass *Unknown00[2];							// +0x00 (0x585BF0 destroys them)
+	GadgetClass *Gadgets[2];							// +0x00 (0x585BF0 destroys them)	// NAME 3 agree qwen+sonnet; was Unknown00
 	RenderObjClass *Unknown08;							// +0x08 (the window's model, referenced)
 	char *Unknown0C;									// +0x0C (the models' name)
-	char *Unknown10;									// +0x10 (the textures' name)
+	char *TextureName;									// +0x10 (the textures' name)	// NAME 3 agree qwen+sonnet; was Unknown10
 	char *Unknown14;									// +0x14 (the part: 'HEAD', 'HAIR', 'BEARD', 'FACE', 'TATTOO', ...)
 	int Unknown18;										// +0x18 (the choice)
-	bool Unknown1C;										// +0x1C ('%s%02d00' instead of '%s%02d')
-	int Unknown20;										// +0x20 (the last choice)
+	bool TwoDigits;										// +0x1C ('%s%02d00' instead of '%s%02d')	// NAME 3 agree qwen+sonnet; was Unknown1C
+	int MaxChoice;										// +0x20 (the last choice)	// NAME 3 agree qwen+sonnet; was Unknown20
 };
 
 // Interim placement (D137)
@@ -115,7 +115,7 @@ void UIAvatrPullClass::Unknown_585A80()
 
 // Interim placement (D137)
 // @0x585AC0
-void UIAvatrPullClass::Unknown_585AC0()
+void UIAvatrPullClass::Hide()
 {
 	if (Gadget) {
 		Gadget->Peek_Render_Obj()->Set_Hidden(true);
@@ -141,7 +141,7 @@ void UIAvatrPullClass::Unknown_585B00(float delta)
 // @0x585C90
 void UIAvatrUnknown2ECStruct::Unknown_585C90()
 {
-	if (Unknown18 >= Unknown20) {
+	if (Unknown18 >= MaxChoice) {
 		Unknown18 = 0;
 		return;
 	}
@@ -153,7 +153,7 @@ void UIAvatrUnknown2ECStruct::Unknown_585C90()
 void UIAvatrUnknown2ECStruct::Unknown_585CC0()
 {
 	if (Unknown18 <= 0) {
-		Unknown18 = Unknown20;
+		Unknown18 = MaxChoice;
 		return;
 	}
 	Unknown18--;
@@ -165,13 +165,13 @@ void UIAvatrUnknown2ECStruct::Unknown_585CC0()
 UIAvatrUnknown2ECStruct::UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits)
 {
 	Unknown0C = NULL;
-	Unknown10 = NULL;
+	TextureName = NULL;
 	Unknown14 = NULL;
 	Unknown18 = 0;
-	Unknown1C = two_digits;
-	Unknown20 = 0;
+	TwoDigits = two_digits;
+	MaxChoice = 0;
 	for (int i = 0; i < 2; i++) {
-		Unknown00[i] = NULL;
+		Gadgets[i] = NULL;
 	}
 	Unknown08 = model;
 	model->Add_Ref();
@@ -179,7 +179,7 @@ UIAvatrUnknown2ECStruct::UIAvatrUnknown2ECStruct(RenderObjClass *model, const ch
 		Unknown0C = nstrdup(name);
 	}
 	if (texture) {
-		Unknown10 = nstrdup(texture);
+		TextureName = nstrdup(texture);
 	}
 	if (part) {
 		Unknown14 = nstrdup(part);
@@ -188,7 +188,7 @@ UIAvatrUnknown2ECStruct::UIAvatrUnknown2ECStruct(RenderObjClass *model, const ch
 
 // Interim placement (D137)
 // @0x585CF0
-void UIAvatrUnknown2ECStruct::Unknown_585CF0(int choice)
+void UIAvatrUnknown2ECStruct::Set_Choice(int choice)
 {
 	Unknown18 = choice;
 }
@@ -199,22 +199,22 @@ void UIAvatrUnknown2ECStruct::Unknown_585D10()
 {
 	char name[64];
 	int i = 1;
-	if (Unknown10 != NULL) {
+	if (TextureName != NULL) {
 		while (true) {
-			_snprintf(name, sizeof(name), "%s%02d.tga", Unknown10, i);
+			_snprintf(name, sizeof(name), "%s%02d.tga", TextureName, i);
 			RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(name, (MipCountType)0, (WW3DFormat)0, true));
 			if (texture != NULL && !texture->Is_Initialized()) {
 				TextureLoader::Request_Foreground_Loading(texture.Peek());
 			}
 			if (texture == NULL || texture->Is_Missing_Texture()) {
-				Unknown20 = i - 1;
+				MaxChoice = i - 1;
 				break;
 			}
 			i++;
 		}
 	} else {
 		while (true) {
-			if (Unknown1C) {
+			if (TwoDigits) {
 				_snprintf(name, sizeof(name), "%s%02d00", Unknown0C, i);
 			} else {
 				_snprintf(name, sizeof(name), "%s%02d", Unknown0C, i);
@@ -224,7 +224,7 @@ void UIAvatrUnknown2ECStruct::Unknown_585D10()
 			RefCountPtr<RenderObjClass> robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
 			WW3D::Enable_Overbright_Modify_On_Load(overbright);
 			if (robj == NULL) {
-				Unknown20 = i - 1;
+				MaxChoice = i - 1;
 				break;
 			}
 			i++;
@@ -247,9 +247,9 @@ void UIAvatrUnknown2ECStruct::Unknown_585D10()
 UIAvatrUnknown2ECStruct::~UIAvatrUnknown2ECStruct()
 {
 	for (int i = 0; i < 2; i++) {
-		if (Unknown00[i]) {
-			GadgetClass::Destroy(Unknown00[i]);
-			Unknown00[i] = NULL;
+		if (Gadgets[i]) {
+			GadgetClass::Destroy(Gadgets[i]);
+			Gadgets[i] = NULL;
 		}
 	}
 	if (Unknown08) {
@@ -259,8 +259,8 @@ UIAvatrUnknown2ECStruct::~UIAvatrUnknown2ECStruct()
 	if (Unknown0C) {
 		delete [] Unknown0C;
 	}
-	if (Unknown10) {
-		delete [] Unknown10;
+	if (TextureName) {
+		delete [] TextureName;
 	}
 	if (Unknown14) {
 		delete [] Unknown14;
@@ -269,22 +269,22 @@ UIAvatrUnknown2ECStruct::~UIAvatrUnknown2ECStruct()
 
 // Interim placement (D137)
 // @0x585F30
-void UIAvatrUnknown2ECStruct::Unknown_585F30()
+void UIAvatrUnknown2ECStruct::Enable_Gadgets()
 {
 	for (int i = 0; i < 2; i++) {
-		if (Unknown00[i]) {
-			Unknown00[i]->Enable(true);
+		if (Gadgets[i]) {
+			Gadgets[i]->Enable(true);
 		}
 	}
 }
 
 // Interim placement (D137)
 // @0x585F60
-void UIAvatrUnknown2ECStruct::Unknown_585F60()
+void UIAvatrUnknown2ECStruct::Disable_Gadgets()
 {
 	for (int i = 0; i < 2; i++) {
-		if (Unknown00[i]) {
-			Unknown00[i]->Enable(false);
+		if (Gadgets[i]) {
+			Gadgets[i]->Enable(false);
 		}
 	}
 }

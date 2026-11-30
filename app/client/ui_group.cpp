@@ -477,7 +477,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 		Unknown20 -= elapsed;
 		if (Unknown20 < 0.0f) {
 			Unknown20 = 0.0f;
-			Unknown48->Unknown2C_0B = false;
+			Unknown48->IsSelected = false;
 			Unknown48->Stop_Flashing();
 		}
 	}
@@ -699,7 +699,7 @@ void GroupInterface::Unknown_60()
 		if (Unknown0EC < 0.0f) {
 			Unknown0EC = 0;
 			ButtonGadgetClass **buttons = FormationButtons;
-			(*buttons)->Unknown2C_0B = false;
+			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
 			Unknown5BB320Class::Unknown_60();
 			return;
@@ -790,7 +790,7 @@ bool GroupInterface::Process_Input(int key)
 				((ClientClass *)Client)->Send_Packet(&RequestTargetTargetPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), Members[key - 41]->ID));
 
 				if (Members[key - 41] && Members[key - 41]->Unknown48) {
-					Members[key - 41]->Unknown48->Unknown2C_0B = false;
+					Members[key - 41]->Unknown48->IsSelected = false;
 					Members[key - 41]->Unknown48->Stop_Flashing();
 					Members[key - 41]->Unknown20 = 0;
 				}
@@ -826,7 +826,7 @@ bool GroupInterface::Process_Input(int key)
 		case 1:
 			if (modifier) return(true);
 			if (!Unknown0F1 && FormationButtons[0]) {
-				FormationButtons[0]->Unknown2C_0B = false;
+				FormationButtons[0]->IsSelected = false;
 				FormationButtons[0]->Stop_Flashing();
 				Unknown0EC = 0;
 			}
@@ -1363,7 +1363,7 @@ void GroupInterface::Process_Symbol_Chat()
 	if (SymbolChatUI->Active) {
 		char text[32];
 		bool leader = false;
-		if (SymbolChatUI->Unknown_64B2F0(text, &leader)) {
+		if (SymbolChatUI->Get_Selected_Symbol(text, &leader)) {
 			Unknown_596E20(text, leader);
 			SymbolChatUI->Deactivate();
 		}
@@ -1721,7 +1721,7 @@ void GroupInterface::Unknown_597D10()
 		FormationButtons[i]->Unknown_8C(true);
 	}
 	if (FormationButtons[0]) {
-		FormationButtons[0]->Unknown2C_0B = false;
+		FormationButtons[0]->IsSelected = false;
 		FormationButtons[0]->Stop_Flashing();
 	}
 	Unknown0EC = 0;
@@ -1807,7 +1807,7 @@ void GroupInterface::Unknown_5981B0()
 {
 	if (!Unknown0F1) {
 		if (FormationButtons[0]) {
-			FormationButtons[0]->Unknown2C_0B = false;
+			FormationButtons[0]->IsSelected = false;
 			FormationButtons[0]->Stop_Flashing();
 		}
 		Unknown0EC = 0;
@@ -1820,7 +1820,7 @@ void GroupInterface::Unknown_598200(bool on)
 {
 	if (!Unknown0F1) {
 		if (FormationButtons[0]) {
-			FormationButtons[0]->Unknown2C_0B = on;
+			FormationButtons[0]->IsSelected = on;
 			if (on) {
 				FormationButtons[0]->Start_Flashing(0, NULL);
 				Unknown0EC = 15.0f;
@@ -1846,7 +1846,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 			if (index < (int)Members.size()) {
 				UIGroupMemberClass *member = Members[index];
 				if (member && member->Unknown48) {
-					member->Unknown48->Unknown2C_0B = true;
+					member->Unknown48->IsSelected = true;
 					member->Unknown48->Start_Flashing(0, NULL);
 					member->Unknown20 = 15.0f;
 				}

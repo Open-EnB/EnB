@@ -7,7 +7,7 @@
 **	An item's type ('System' .. 'Override'), its basic type ('Loot' .. 'Other') and the item lists' sort
 **	orders ('no sort' .. 'value descending'), with their names and text converters (itemtype.cpp,
 **	0x843110-0x8436BF), and the mount types' masks by name (ui_mount.cpp's Build 0x5C77A0 names a mount).
-**	Only the mount type's name (Get_Mount_Type_Name) and the trade window's category names (Unknown_BAE854) have
+**	Only the mount type's name (Get_Mount_Type_Name) and the trade window's category names (Trade_Category_Names) have
 **	callers in the client; the rest is behind __ITEMTYPE_ALL.
 */
 
@@ -19,7 +19,7 @@
 #define ITEMTYPE_H
 
 const char *Get_Mount_Type_Name(int mount_type);	// 0x843440: a mount's type as text (the mask table's name; NULL when none)  // NAME 3 agree qwen+sonnet [mount_type 1 neutral]; was Unknown_843440: neutral (D10) / what it is given
-extern const char *Unknown_BAE854[];		// 0xBAE854: the trade window's category names ('Devices', ...; ui_trade.cpp)  // NAME 1: neutral (D10)
+extern const char *Trade_Category_Names[];		// 0xBAE854: the trade window's category names ('Devices', ...; ui_trade.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BAE854: neutral (D10)
 
 #ifdef __ITEMTYPE_ALL	// itemtype.cpp only: the client calls nothing else
 

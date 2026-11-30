@@ -14,8 +14,8 @@ DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass(DynamicWindowInterfac
 // 0x51A940
 void DynamicWindowMoveTargetClass::Set_Position(const Vector3 &position)
 {
-	Vector2 center(position.X, position.Y);	// NAME 3 agree qwen+sonnet: what Unknown_58A580 sets
-	Window->Unknown_58A580(center);
+	Vector2 center(position.X, position.Y);	// NAME 3 agree qwen+sonnet: what Set_Position sets
+	Window->Set_Position(center);
 }
 
 // 0x51A980

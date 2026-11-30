@@ -50,11 +50,11 @@ struct Unknown815320Struct	// NAME 1: neutral (D10)
 	std::string Description;	// +0x30 'Desc'  // NAME 3 agree qwen+sonnet: the ini's key
 };
 
-struct Unknown8155B0Struct	// NAME 1: neutral (D10)
+struct SkillAbilitiesStruct	// NAME 3 agree qwen+sonnet; was Unknown8155B0Struct: neutral (D10)
 {
 	std::vector<Unknown815320Struct *> Abilities;	// NAME 2 builder: skill_render.cpp's FAIL_IF
 	int NumActivatable;										// +0x10  // NAME 2 builder: skill_render.cpp's FAIL_IF
-	Unknown8155B0Struct() : NumActivatable(0) {}		// 0x815640
+	SkillAbilitiesStruct() : NumActivatable(0) {}		// 0x815640
 };
 
 class SkillAbilityNamesDatabase	// NAME 2 builder: its sibling SkillNamesDatabase, skill_ability_names.cpp's __FILE__
@@ -66,7 +66,7 @@ public:
 	static int Get_Ability_Index(const std::string &name);						// 0x815260 (an ability by name, or -1)	// NAME 3 agree qwen+sonnet; was Unknown_815260
 	static unsigned int Unknown_815300(const std::string &name);			// 0x815300 (a skill by name)
 	static Unknown815320Struct *Get_Ability(int ability);					// 0x815320	// NAME 3 agree qwen+sonnet; was Unknown_815320
-	static const Unknown8155B0Struct &Get_Skill_Abilities(int skill);			// 0x8155B0	// NAME 3 agree qwen+sonnet; was Unknown_8155B0
+	static const SkillAbilitiesStruct &Get_Skill_Abilities(int skill);			// 0x8155B0	// NAME 3 agree qwen+sonnet; was Unknown_8155B0
 	static TextureClass *Get_Ability_Icon(int ability, Vector3 *color);		// 0x815690	// NAME 3 agree qwen+sonnet; was Unknown_815690
 	static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level);	// 0x815720	// NAME 3 agree qwen+sonnet [string]
 
@@ -74,7 +74,7 @@ private:
 	static void Unknown_814A30(INIClass &ini, const char *section, unsigned int &index, bool activated);	// 0x814A30
 
 	static std::vector<Unknown815320Struct *> _AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
-	static std::vector<Unknown8155B0Struct> _SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
+	static std::vector<SkillAbilitiesStruct> _SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
 	static std::hash_map<std::string, unsigned int> _AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
 	static int _NumActivated;															// 0xBE8DF8  // NAME 2: describes what it does
 };

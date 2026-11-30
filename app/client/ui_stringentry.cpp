@@ -28,15 +28,15 @@ static const char *Unknown_B8BA54[4] = { "CANCEL", "EXIT", "CONFIRM", "VALUE_BUT
 // 0x649890
 UIPTradeCreditsClass::UIPTradeCreditsClass(SpaceClientClass *client, int a, int b) :
 	Unknown5BB320Class(new UIMeshClass("TRADE01A", 1), client),
-	Unknown0AC(NULL),
-	Unknown0C0(0),
+	Entry(NULL),
+	Result(0),
 	Unknown0C4(a),
-	Unknown0C8(b),
+	MaxLength(b),
 	Unknown0CC(false),
-	Unknown0CD(false)
+	ConvertText(false)
 {
 	for (int i = 0; i < 4; i++) {
-		Unknown0B0[i] = NULL;
+		Buttons[i] = NULL;
 	}
 	Unknown_BE67BC->Load("FA_TRADE01A.INI");
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
@@ -53,23 +53,23 @@ UIPTradeCreditsClass::~UIPTradeCreditsClass()
 void UIPTradeCreditsClass::Unknown_54()
 {
 	for (int i = 0; i < 4; i++) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));
+		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Unknown0B0[i] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown0B0[i], i + 1, View, 1, 0);
-		Unknown0B0[i]->Set_Sort_Order(-1001);
-		GadgetClass::Set_Tooltip(Unknown0B0[i], "UI_STRINGENTRY", Unknown_B8BA54[i]);
+		Buttons[i] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
+		Buttons[i]->Set_Sort_Order(-1001);
+		GadgetClass::Set_Tooltip(Buttons[i], "UI_STRINGENTRY", Unknown_B8BA54[i]);
 	}
 	RefCountPtr<RenderObjClass> model = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name("TEXT_BOX"));
 	if (Unknown0C4 == 0) {
-		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
+		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
 	} else if (Unknown0C4 == 1) {
-		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), TextGadgetFlags | Unknown_B08CAC, 0);
+		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), TextGadgetFlags | Unknown_B08CAC, 0);
 	} else {
-		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
+		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
 	}
-	Unknown0AC->Set_Text("", 0);
-	Unknown64.Unknown_6870E0(Unknown0AC, 6, View, 1, 0);
+	Entry->Set_Text("", 0);
+	Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
 	GadgetClass *back = new MovableUIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
 	Unknown64.Unknown_6870E0(back, 7, View, 1, 0);
 	Initialize();
@@ -80,13 +80,13 @@ void UIPTradeCreditsClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
-		Unknown0C0 = 0;
+		Result = 0;
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Enable(true);
+			Buttons[i]->Enable(true);
 		}
 		Unknown5BB320Class::Activate();
-		Unknown0AC->Unknown_74(true);
-		Unknown0AC->Set_Text("", 0);
+		Entry->Unknown_74(true);
+		Entry->Set_Text("", 0);
 		Unknown0CC = true;
 	}
 }
@@ -95,11 +95,11 @@ void UIPTradeCreditsClass::Activate()
 void UIPTradeCreditsClass::Deactivate()
 {
 	if (Active) {
-		if (Unknown0AC) {
-			Unknown0AC->Unknown_74(false);
+		if (Entry) {
+			Entry->Unknown_74(false);
 		}
 		for (int i = 0; i < 4; i++) {
-			Unknown0B0[i]->Enable(false);
+			Buttons[i]->Enable(false);
 		}
 		Unknown5BB320Class::Deactivate();
 	}
@@ -108,15 +108,15 @@ void UIPTradeCreditsClass::Deactivate()
 // 0x649FE0
 void UIPTradeCreditsClass::Unknown_60()
 {
-	if (Unknown0AC) {
-		if (Unknown0CD) {
-			Unknown0AC->Set_Text(Unknown_4BE9D0(Unknown0AC->Get_Text()).c_str(), 0);
+	if (Entry) {
+		if (ConvertText) {
+			Entry->Set_Text(Unknown_4BE9D0(Entry->Get_Text()).c_str(), 0);
 		}
-		Unknown0AC->Dirty = true;
-		Unknown0AC->Update();
+		Entry->Dirty = true;
+		Entry->Update();
 	}
-	if (Unknown0CC && !Unknown0AC->Active && Unknown0C0 == 0) {
-		Unknown0C0 = 2;
+	if (Unknown0CC && !Entry->Active && Result == 0) {
+		Result = 2;
 	}
 	Unknown5BB320Class::Unknown_60();
 }
@@ -128,18 +128,18 @@ bool UIPTradeCreditsClass::Process_Input(int key)
 		case 1:
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0AC->Unknown_74(false);
-			Unknown0C0 = 1;
+			Entry->Unknown_74(false);
+			Result = 1;
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0AC->Unknown_74(false);
-			Unknown0C0 = 2;
+			Entry->Unknown_74(false);
+			Result = 2;
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-			Unknown0AC->Unknown_74(true);
-			Unknown0AC->Set_Text("", 0);
+			Entry->Unknown_74(true);
+			Entry->Set_Text("", 0);
 			Unknown0CC = true;
 			return(true);
 	}
@@ -149,14 +149,14 @@ bool UIPTradeCreditsClass::Process_Input(int key)
 // 0x64A220
 int UIPTradeCreditsClass::Unknown_64A220()
 {
-	return(Unknown0C0);
+	return(Result);
 }
 
 // 0x64A240
 const char *UIPTradeCreditsClass::Unknown_64A240()
 {
-	if (Unknown0AC) {
-		return(Unknown0AC->Get_Text());
+	if (Entry) {
+		return(Entry->Get_Text());
 	}
 	return(NULL);
 }
@@ -173,8 +173,8 @@ void UIPTradeCreditsClass::Unknown_64A270(const char *text)
 // 0x64A2B0
 void UIPTradeCreditsClass::Unknown_64A2B0(const char *text)
 {
-	if (Unknown0AC) {
-		Unknown0AC->Set_Text(text, 0);
+	if (Entry) {
+		Entry->Set_Text(text, 0);
 	}
 }
 

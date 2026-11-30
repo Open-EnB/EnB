@@ -359,7 +359,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique)	// NAME 3 a
 #include "textureloader.h"
 #include "surfaceclass.h"
 // @0x496C00: the colour of the model's first texture at (u, v), u and v 0..1; black when it can't
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color)	// NAME 3 agree qwen+sonnet [robj, Unknown_496C00 1 neutral, u 1 neutral, v 1 neutral, color 1 neutral]: neutral (D10)
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color)	// NAME 3 agree qwen+sonnet [robj, color, Unknown_496C00 1 neutral, u 1 neutral, v 1 neutral]: neutral (D10)
 {
 	MaterialInfoClass *material = robj->Get_Material_Info();
 	FAIL_IF(!material) { color->Set(0.0f, 0.0f, 0.0f); return; }
