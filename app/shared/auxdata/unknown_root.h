@@ -61,7 +61,7 @@ public:
 	DeltaChangeTableClass *Changes;			// +0xA8  // NAME 2: describes what it does
 };
 
-// The aux-data clock 0x4A3B40: milliseconds since its first call (timeGetTime).
-unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
+
 
 #endif //__UNKNOWN_ROOT_H

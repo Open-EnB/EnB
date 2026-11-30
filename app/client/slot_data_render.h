@@ -25,14 +25,14 @@ class SceneClass;
 class TextureClass;
 class Vector3;
 class SlotDataClass;
-class SkillRenderClass; class Unknown6A90A0Interface;
+class SkillRenderClass; class SlotDataInterface;
 
 class SlotDataRenderClass : public RefCountClass	// NAME 2 d24: class-from-file (D24) for app\Client\slot_data_render.cpp
 {
 public:
 	protected: SlotDataRenderClass();													// 0x6A7B60  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~SlotDataRenderClass();											// +0x04 0x6A80D0 (deleting 0x6A7BD0)  // NAME 5: thunk order confirmed, binary.md 5.11
-	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); friend SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, RenderObjClass *robj);		// +0x08 0x6A7C00  // NAME 2 builder [sd]: 0x6A7310's FAIL_IF; NAME 1 [robj]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj);		// +0x08 0x6A7C00  // NAME 2 builder [sd]: 0x6A7310's FAIL_IF; NAME 1 [robj]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	public: virtual void Unknown_0C(std::string &string);							// +0x0C 0x6A82F0 (appends its state)  // NAME 1 [string]: neutral
 	virtual const char *Unknown_10(const char *state);						// +0x10 0x6A8430 (reads it back)  // NAME 2 builder [state]: its FAIL_IF
 	virtual SlotDataRenderClass *Unknown_14() { return(this); }				// +0x14 0x68B410

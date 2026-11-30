@@ -17,9 +17,9 @@ class SceneClass;
 
 
 
-// What 0x6A90A0's callers (0x62DF90, 0x62EF80, 0x631000, 0x631270) pass: slots +0x90 and +0x94, +0x98 the data
-class Unknown6A90A0Item { public: char Unknown00[0xBC]; int Unknown_BC; };	// NAME 1: neutral (D10); NAME 1 [Unknown_BC]: the item's kind (0, 10; 1, 11; 7; 12, 13)
-class Unknown6A90A0Interface { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C(); virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C(); virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C(); virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C(); virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C(); virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C(); virtual Unknown6A90A0Item *Get_Item(); virtual void *Get_Skill(); SlotDataClass *Get_Data() { return(Data); } char Unknown04[0x94]; SlotDataClass *Data; };	// NAME 3 agree qwen+sonnet [iface 2 builder, Unknown6A90A0Interface 1 neutral, Unknown_00 1 neutral, Unknown_04 1 neutral, Unknown_08 1 neutral, Unknown_0C 1 neutral, Unknown_10 1 neutral, Unknown_14 1 neutral, Unknown_18 1 neutral, Unknown_1C 1 neutral, Unknown_20 1 neutral, Unknown_24 1 neutral, Unknown_28 1 neutral, Unknown_2C 1 neutral, Unknown_30 1 neutral, Unknown_34 1 neutral, Unknown_38 1 neutral, Unknown_3C 1 neutral, Unknown_40 1 neutral, Unknown_44 1 neutral, Unknown_48 1 neutral, Unknown_4C 1 neutral, Unknown_50 1 neutral, Unknown_54 1 neutral, Unknown_58 1 neutral, Unknown_5C 1 neutral, Unknown_60 1 neutral, Unknown_64 1 neutral, Unknown_68 1 neutral, Unknown_6C 1 neutral, Unknown_70 1 neutral, Unknown_74 1 neutral, Unknown_78 1 neutral, Unknown_7C 1 neutral, Unknown_80 1 neutral, Unknown_84 1 neutral, Unknown_88 1 neutral, Unknown_8C 1 neutral, Get_Data 1 neutral, Unknown04 1 neutral, Data 3 agree]; was Unknown_94: neutral (D10) / its FAIL_IF
+// 0x6A90A0's callers (0x62DF90, 0x62EF80, 0x631000, 0x631270) pass their SlotDataInterface: slots +0x90 (the inventory
+// window, UIInvClass: +0xBC its Kind) and +0x94 (the skills tab), +0x98 its SlotData
+#include "ui_inv.h"
 #include "inv_trade_render.h"
 
 
@@ -442,19 +442,19 @@ void SlotDataRenderClass::Remove_Sub_Object(RenderObjClass *robj)
 }
 
 // 0x6A90A0
-SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, RenderObjClass *robj)
+SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj)
 {
 
 	FAIL_IF(!iface) return(0);
 
-	Unknown6A90A0Item *item = iface->Get_Item();
-	void *skill = iface->Get_Skill();
+	UIInvClass *item = (UIInvClass *)iface->Unknown_90();
+	InterfaceClass *skill = iface->Unknown_94();
 	SlotDataRenderClass *render = NULL;
 
 	switch (kind) {
 		case 1:
 			if (item) {
-				switch (item->Unknown_BC) {
+				switch (item->Kind) {
 					case 0:
 					case 10:
 						render = new InvItemRenderClass;
@@ -472,7 +472,7 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, Ren
 		case 0:
 		case 2:
 			if (item) {
-				switch (item->Unknown_BC) {
+				switch (item->Kind) {
 					case 12:
 					case 13:
 						render = new InventoryManuRenderClass;
@@ -507,7 +507,7 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, Ren
 
 	FAIL_IF(!render) return(0);
 
-	if (!render->Init(iface->Get_Data(), robj)) {
+	if (!render->Init(iface->Get_Slot_Data(), robj)) {
 		render->Release_Ref();
 		render = NULL;
 	}

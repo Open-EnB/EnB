@@ -56,21 +56,21 @@
 
 
 
-// ui_slot_scut.cpp's shortcut gadgets of a slot interface (0x60 bytes), as this file calls it (ui_slot_scut.h declares it whole)
-class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
-{
-public:
-	SlotDataShortcutInterface(SlotDataInterface *slot_interface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 3 agree qwen+sonnet [slot_interface, name 2 builder, sclient 2 builder]; was slot_iface: the FAIL_IF's / the base's
-	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000	// NAME 5 thunk probable [slot 2]; was Unknown_0C
-	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540  // NAME 2 [gadget, key]: as ui_slot_scut.h's
-	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270  // NAME 2 builder [key]: as ui_slot_scut.h's
-	virtual int Unknown_18();							// +0x18 0x6315C0
-	char Unknown48[0x60 - 0x48];
-};
+#include "ui_slot_scut.h"	// SlotDataShortcutInterface (0x630490; 0x62E150 news it)
 
-// slot_data_render.cpp's factory, as it declares itself
-class Unknown6A90A0Interface;
-SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, RenderObjClass *robj);	// 0x6A90A0  // NAME 1 [kind, iface, robj]: as slot_data_render.cpp's
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
 // What a button's render's slot +0x18 answers, as 0x62F620 writes it
@@ -148,7 +148,7 @@ void SlotDataInterface::Unknown_54()
 	InterfaceClass::Unknown_54();
 	G_ASSERT(!SlotData);
 	SlotData = Unknown_88();
-	SlotDataRenderClass *render = Unknown_6A90A0(2, (Unknown6A90A0Interface *)this, NULL);
+	SlotDataRenderClass *render = Unknown_6A90A0(2, this, NULL);
 	SlotDrag = new SlotDragClass(Client->As_Space_Client(), render);
 	if (render) {
 		render->Release_Ref();
@@ -699,7 +699,7 @@ void SlotDataInterface::Unknown_BC()
 SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *slot)
 {
 	FAIL_IF(!robj) return(NULL);
-	SlotDataRenderClass *slot_render = Unknown_6A90A0(0, (Unknown6A90A0Interface *)this, robj);
+	SlotDataRenderClass *slot_render = Unknown_6A90A0(0, this, robj);
 
 	FAIL_IF(!slot_render) return(NULL);
 	int index = Buttons.size();

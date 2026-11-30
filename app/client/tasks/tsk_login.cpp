@@ -12,7 +12,7 @@
 #include "..\..\packets\pkversionrequest.h"
 #include "..\..\packets\pkglobalsetreferrer.h"
 #include "..\..\shared\g_assert.h"
-unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "ww3d.h"
 #include "wwprofile.h"
 #include "nstrdup.h"
@@ -85,7 +85,7 @@ LoginTaskClass::LoginTaskClass(int mode) :
 
 
 #include "..\gadget.h"	// 0x65F780: GadgetClass::Process_Input over the view's gadgets
-class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass { public: GlobalDeleteCharacterPacketClass(int slot); ~GlobalDeleteCharacterPacketClass(); int Unknown0C; char Unknown10[4]; };	// opcode 113: 0x8647B0, 0x8648B0 (pkglobaldeletecharacter.h lacks the destructor this file calls through its thunk, 0x7684AA)	// NAME 3 agree qwen+sonnet [GlobalDeleteCharacterPacketClass 3 agree, ~GlobalDeleteCharacterPacketClass 3 agree, slot 3 agree, Unknown0C 1 neutral, Unknown10 1 neutral]: the constructor and destructor share the class's name
+#include "..\..\packets\pkglobaldeletecharacter.h"	// opcode 113 (GlobalDeleteCharacterPacketClass: 0x8647B0, its destructor 0x8648B0)
 
 #include "..\..\shared\unknown_4a1590.h"
 

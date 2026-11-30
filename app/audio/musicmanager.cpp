@@ -9,7 +9,7 @@
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
 #include "..\main\unknown_4441e0.h"
-unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
 #include <string>	// the client object ends with <string>'s guard 0x43BFA0 (CRT entry 8)

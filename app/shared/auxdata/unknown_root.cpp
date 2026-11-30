@@ -5,7 +5,7 @@
 #include <mmsystem.h>
 
 #pragma comment(lib, "winmm.lib")
-
+#include "unknown_root_time.h"
 static bool TicksFirst = true;			// 0xB72FF8
 static DWORD TicksStart;				// 0xBE3A6C
 

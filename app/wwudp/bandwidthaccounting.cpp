@@ -28,7 +28,7 @@
 void Message_Stat(const char *window, const char *sender, const char *file, int line, int x, int y,
 	const char *format, ...);	// NAME 5 [Message_Stat]: the client's WWPROFILE("Message_Stat") label (D198)
 
-unsigned int Get_Milliseconds();	// the aux-data clock 0x4A3B40 (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 
 // One address's counts (0x3C bytes).
 struct AddressStatsClass		// NAME 3 agree qwen+sonnet; was BandwidthEntryClass: describes what it holds

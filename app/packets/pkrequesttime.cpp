@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\packets\pkrequesttime.cpp. Notes at the end of the file.
 #include "pkrequesttime.h"
-unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 #include <stdio.h>
 
 RequestTimePacketClass::RequestTimePacketClass()
