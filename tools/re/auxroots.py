@@ -470,17 +470,43 @@ def retail_names(text):
     if _RETAIL is None:
         # only the generator's own classes: its comments also name classes the rename left for later (SpaceClientClass)
         _RETAIL = {r['ours']: r['retail'] for r in classrename.load_rows()
-                   if r['ours'].startswith('Delta') and r['split_suspect'] in ('0', '')}
+                   if r['ours'].startswith('Delta') and r['split_suspect'] in ('0', '')
+                   and r['ours'] not in RENAME_NOT_APPLIED}
         _CONFIDENCE = {r['retail']: r['confidence'] for r in classrename.load_rows()}
     counts = collections.Counter()
     out = classrename.rename_text(text, _RETAIL, counts)
     if counts:
         out = classrename.tag_definitions(out, {_RETAIL[k]: _CONFIDENCE[_RETAIL[k]] for k in counts},
                                           collections.Counter())
+        out = _TAG_NEW.sub(_committed_tag, out)
     return out
 
 
 _RETAIL = _CONFIDENCE = None
+# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/):
+# DeltaKnownFormulaClass -> KnownFormulaData came with tier1d.py (7bee6bb90) after the renames ran, and
+# formula_entry.h, aux_roots_manu.h and co.cpp still spell DeltaKnownFormulaClass. Drop a row here once
+# classrename.py has renamed it in the source.
+RENAME_NOT_APPLIED = {'DeltaKnownFormulaClass'}
+# The renamed definitions' tag as the source holds it: classrename.py writes nametag.py's new form
+# `// NAME 5 thunk A: binary.md 5.11` (aa49bc30a), the source keeps the D56 form of the renames
+# (`// NAME 5: thunk order A, binary.md 5.11`, 75989fd71), and the tag moved behind `before the rename`
+# keeps the D56 score it had at the rename (d3c955339 re-scored the generator's own tags to D292's NAME 2,
+# not that history).
+_TAG_NEW = re.compile(r'// NAME 5 thunk ([ABC]): binary\.md 5\.11(?:; before the rename (NAME 2 (?:net7|d24): .*))?')
+_PRE_D292 = ((re.compile(r'NAME 2 net7: (Net-7 \S+ confirmed by structure|C# )'), r'NAME 4: \1'),
+             (re.compile(r'NAME 2 net7: (Net-7 \S+ at the same place)'), r'NAME 3: \1'),
+             (re.compile(r'NAME 2 d24: '), 'NAME 3: '))
+
+
+def _committed_tag(m):
+    tag = f'// NAME 5: thunk order {m.group(1)}, binary.md 5.11'
+    if m.group(2) is None:
+        return tag
+    old = m.group(2)
+    for pat, rep in _PRE_D292:
+        old = pat.sub(rep, old, count=1)
+    return tag + '; before the rename ' + old
 
 class Gen:
     def __init__(self, doc):
