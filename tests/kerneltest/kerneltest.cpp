@@ -11,11 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "kernel.h"
-// KernelClass::Run_One_Cycle and Process_Input are protected (retail's MAE / IAE names): a derived class reaches them for the test
-struct KernelHarness : public KernelClass {
-	static bool Cycle(KernelClass *k) { return (k->*(&KernelHarness::Run_One_Cycle))(); }
-	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }
-};
+#include "kernel_harness.h"	// KernelHarness: Run_One_Cycle and Process_Input are protected
 #include "assetmgr.h"
 #undef Yield	// winbase.h's (through assetmgr.h); TestTask has a member of that name
 
@@ -43,6 +39,8 @@ void Unknown_42E8A0(KernelEventClass *)
 	Has_Pending = false;
 	fprintf(Out, "event passed on\n");
 }
+// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
+// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
 class ENBAssetManager
 {
 public:
@@ -54,15 +52,8 @@ ENBAssetManager *AssetManager = &BDADC0;
 // WW3DAssetManager::TheInstance (0xBFAEE0): Shutdown calls its slot +0x10, Release_Unused_Assets. This
 // object stands in for it, so ww3d2.lib(assetmgr.obj), and through it ww3d.obj (taskstest.cpp's
 // WW3D::Begin_Render / End_Render), stays out of the link
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() { fprintf(Out, "BFAEE0 slot 0x10\n"); }
-};
+#define UNKNOWN_BFAEE0_PRINT_SLOT_10	// its slot +0x10 prints to Out
+#include "unknown_bfaee0.h"
 static UnknownBFAEE0Class BFAEE0;
 WW3DAssetManager *WW3DAssetManager::TheInstance = (WW3DAssetManager *)&BFAEE0;
 void G_Assert_Report(const char *expr, const char *, int line)

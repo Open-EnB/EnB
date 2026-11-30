@@ -59,6 +59,8 @@ unsigned int Get_Milliseconds() { return timeGetTime() - Ticks_Start; }	// the c
 int Unknown_9179D0() { return 0; }											// WW3D's device check: fine
 bool Unknown_42EA80(KernelEventClass *) { return false; }					// no input events
 void Unknown_42E8A0(KernelEventClass *) {}
+// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
+// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
 class ENBAssetManager
 {
 public:
@@ -67,6 +69,7 @@ public:
 };
 static ENBAssetManager BDADC0;
 ENBAssetManager *AssetManager = &BDADC0;
+// Stays a copy of tests/kerneltest/unknown_bfaee0.h's: this program's build stage does not copy tests/kerneltest (C1083).
 class UnknownBFAEE0Class
 {
 public:

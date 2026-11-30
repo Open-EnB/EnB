@@ -360,6 +360,7 @@ UnknownRootClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 // state handlers call RsTrackClass; the client's rs_track models come from an RSLID section, whose RsTrackClass
 // constructor 0x45FFB0 isn't rebuilt).
 #include "assetmgr.h"
+// Stays a stand-in: enbassetmgr.h's class would need its constructor and slots linked (enbassetmgr.obj); the fake derives from this view.
 class ENBAssetManager : public WW3DAssetManager	// as co.cpp declares it
 {
 public:
@@ -575,6 +576,7 @@ static std::vector<unsigned char> Message_Bytes(int opcode, const std::vector<un
 
 // The redirect's connection (memconn.cpp's factory below hands it out): what is sent is kept as
 // messages; what is received comes from Incoming, one message per Receive.
+// Stays a stand-in: the test's own connection, not memconn.h's class of the same name (memconn.h cannot be included beside it).
 class MemoryConnectionClass : public ConnectionClass
 {
 public:
@@ -642,6 +644,7 @@ public:
 
 static MemoryConnectionClass *Memory = 0;
 
+// Stays a stand-in: memconn.h also declares the real MemoryConnectionClass, which the test's own class above replaces.
 // memconn.cpp's factory (not rebuilt): one server listening, on the redirect's port
 class MemoryConnectionFactoryClass
 {
@@ -1431,6 +1434,7 @@ static void Test_Verbs(SpaceClientClass *client)
 // starbase view (+0x135C) hands out its +0x60 interface (0x54EDA0, a RefCountPtr: the count at +0x3C goes up and back
 // down); 158 moves an avatar (0x63E5C0: AvatarID, Orient, the position, ActionFlag) only when the interface's room
 // (+0xAC) is the packet's Room and its +0x7C is set; 160 tells it an avatar's new room (0x63CF30) when +0x7C is set.
+// Stays a stand-in: its methods are the test's own recorders (Clienttest_*), which sbaseview.h's class (virtuals, a Unknown5BB320Class base) lacks.
 class StarbaseInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
@@ -1576,6 +1580,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 // makes its GM interface (new, constructors 0x6AF220 / 0x6B2460: stand-ins here that give the object a table whose
 // slots +0x54 and +0x7C record), loads it (+0x54), opens it over the starbase view when SpaceClientClass 0x744B60 says so, else
 // the main view (+0x7C(view, 1)), then hands it the packet's int and strings (0x6B09D0 / 0x6B3340).
+// Stay stand-ins: unknown_6b2460.h / unknown_6af220.h's classes have virtuals, so their constructors here would emit the real vtables.
 class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
 class GMInventoryWindowClass : public InterfaceClass { public: GMInventoryWindowClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
 static std::string GM_Log;

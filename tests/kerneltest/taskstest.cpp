@@ -18,11 +18,7 @@
 #include <string>
 #include <windows.h>
 #include "kernel.h"
-// KernelClass::Run_One_Cycle and Process_Input are protected (retail's MAE / IAE names): a derived class reaches them for the test
-struct KernelHarness : public KernelClass {
-	static bool Cycle(KernelClass *k) { return (k->*(&KernelHarness::Run_One_Cycle))(); }
-	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }
-};
+#include "kernel_harness.h"	// KernelHarness: Run_One_Cycle and Process_Input are protected
 #include "..\..\..\app\client\tasks\tsk_movie.h"
 #include "..\..\..\app\client\tasks\tsk_smovie.h"
 #include "..\..\..\app\client\tasks\tsk_menu.h"
@@ -35,19 +31,9 @@ extern bool Has_Pending;
 static FILE *Out;
 
 // ------------------------------------------------------------------------- BINKMovie
-// The client's library is Renegade's BinkMovie (not rebuilt); this one decodes without drawing.
-// Its declaration as tsk_movie.cpp's (E&B's Play takes a volume).
-class BINKMovie
-{
-public:
-	static void Play(const char *filename, const char *subtitlename, int volume);
-	static void Stop();
-	static void Update();
-	static void Render();
-	static void Init();
-	static void Shutdown();
-	static bool Is_Complete();
-};
+// The client's library is Renegade's BinkMovie (not rebuilt); this one decodes without drawing. Its declaration is
+// binkmovie\BINKMovie.h's (E&B's Play takes a volume).
+#include "..\..\..\binkmovie\BINKMovie.h"
 
 typedef void *(__stdcall *BinkOpenProc)(const char *, unsigned int);
 typedef int (__stdcall *BinkFrameProc)(void *);
@@ -230,7 +216,8 @@ void LoginTaskClass::Process_Packets() {}
 void LoginTaskClass::Quit() {}
 void LoginTaskClass::Create_Character_View() {}
 
-// mclient.cpp's client: each script plays for 2 runs.
+// mclient.cpp's client: each script plays for 2 runs. A link-level stand-in, not mclient.h's class: it replaces mclient.obj
+// (whose ClientClass base pulls the client) with its own members, so the real header cannot declare it.
 static int Clients_Made;
 class MovieClientClass
 {
