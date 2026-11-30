@@ -184,7 +184,6 @@ public:
 };
 SettingsStoreClass *Unknown_7CA2D0();					// NAME 1 [Unknown_7CA2D0]: a function-static instance
 #include "..\option.h"								// OptionClass, option.cpp's object at 0xBE8B38 (D107)
-class FontDatabaseClass;								// fontdatabase.h's (P-H12-3)
-extern FontDatabaseClass *fontDatabase;				// NAME 5: the client's FAIL_IF '!::fontDatabase' (ui_option_font.cpp 0x5CD780; P-CP2-1); fontdatabase.h declares it too
+// fontDatabase (0xBE67B8, FontDatabaseClass *): fontdatabase.h declares it (one declaration since run 2026-11-29)
 
 #endif

@@ -4,8 +4,8 @@
 #include <string.h>
 #include "ui_mfd_extended_context.h"
 
-void Unknown_5BF730();	// 0x5BF730 (ui_mfd_extended_context_harvestable.cpp's: 'fa_harvesting.ini' loaded)  // NAME 1: neutral (D10)
-void Unknown_5BF760();	// 0x5BF760 (the same file unloaded)  // NAME 1: neutral (D10)
+#include "ui_mfd_extended_context_harvestable.h"	// Unknown_5BF730 ('fa_harvesting.ini' loaded), Unknown_5BF760 (unloaded)
+
 
 // 0x5BF4B0
 void Unknown_5BF4B0()

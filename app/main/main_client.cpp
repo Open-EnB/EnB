@@ -43,7 +43,7 @@ void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_
 void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
 void Unknown_509E70();								// NAME 1 [Unknown_509E70]: dbgmgr.cpp, opens the log ('Earth and Beyond')
 void Unknown_509EB0();								// NAME 1 [Unknown_509EB0]: dbgmgr.cpp, closes it (the allocation count assert, WWMemoryLog's Release_Log)
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+#include "..\shared\message.h"	// Message_Info (D198)
 
 // ui_registration.h: Unknown_5FAD50, Unknown_5FADE0
 // dialogs (optdlg.cpp's neighbours)
@@ -64,20 +64,20 @@ extern unsigned long Unknown_BDBE4C;				// NAME 1 [Unknown_BDBE4C]: GetTickCount
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
 HWND Create_Main_Window(HINSTANCE instance, int width, int height, bool topmost);	// NAME 5 thunk probable [instance 1, width 1, height 1, topmost 1]; was Unknown_431CA0: registers the class, makes the 'Earth & Beyond' window (w32window.cpp)
-void Unknown_42E4A0(HWND window);					// NAME 1 [Unknown_42E4A0]: input.cpp's start-up (input.ini, the DirectInput devices)  // NAME 1 [window]: what WinMain passes
-bool Unknown_42EE00(bool enable);				// NAME 1 [Unknown_42EE00, enable]: input.cpp's key repeat (the 'KeyRepeatCount' assert)
-void Unknown_42E7B0();								// NAME 1 [Unknown_42E7B0]: input.cpp's shut-down
-void Unknown_42F940(int message, int (*handler)(int, int));	// NAME 1 [Unknown_42F940]: adds a window-message handler  // NAME 1 [message, handler]: what WinMain passes
-void Remove_Message_Handler(int message, int (*handler)(int, int));	// NAME 3 agree qwen+sonnet; was Unknown_42FAC0: removes it
+#include "..\input\input.h"	// Unknown_42E4A0 (start-up), Unknown_42EE00 (key repeat), Unknown_42E7B0 (shut-down)
+
+
+#include "..\input\winmsg.h"	// Unknown_42F940 / Remove_Message_Handler: the window-message handlers
+
 bool Unknown_4581E0();								// NAME 1 [Unknown_4581E0]: the render state class's start-up (a critical section, an event; rs.cpp)
 void Unknown_458250();								// NAME 1 [Unknown_458250]: its shut-down
 void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's start-up  // NAME 1 [window]: what WinMain passes
 void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
 extern int Display_Window;							// NAME 3 agree qwen+sonnet; was Unknown_BDADB8: display.cpp's (0: no display; WinMain skips to the assets)
-void Load_Default_Palette();	// NAME 5 thunk probable; was Unknown_684E00: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
-extern char Default_Palette[];						// NAME 3 agree qwen+sonnet; was Unknown_B8F870: the 768-byte palette, WW3D::Init's default palette
-void Unknown_6832C0();								// NAME 1 [Unknown_6832C0]: deffont.cpp's start-up ('!FontData[style]')
-void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-down
+#include "..\client\deffont.h"	// Load_Default_Palette, Default_Palette (WW3D::Init's), Unknown_6832C0 / Unknown_683940
+
+
+
 #include "..\..\ww3d2\dx8wrapper.h"				// DX8Wrapper::Get_Current_Caps (0xC006A0 is DX8Wrapper::CurrentCaps; +0xDD
 													// DX8Caps::SupportDXTC): WinMain's texture reduction
 
@@ -106,28 +106,28 @@ void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-dow
 
 
 
-// sound_manager.cpp's sound manager (0x340 bytes)
-class SoundManagerClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\sound_manager.cpp
-{
-public:
-	SoundManagerClass();							// 0x75AB10
-	~SoundManagerClass();							// 0x75AC50
-	char Unknown00[0x340];
-};
+#include "..\client\sound_manager.h"	// SoundManagerClass (0x340 bytes)
+
+
+
+
+
+
+
 extern SoundManagerClass *TheSoundManager;				// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
-// The font system's four objects (fontdatabase.h's declarations clash with tsk_game.h's 0xBE67B8: see the notes)
-class FontDatabaseClass { public: FontDatabaseClass(); ~FontDatabaseClass(); char Unknown00[0xC8]; };	// 0x6BE5C0, 0x6BEBF0 (fontdatabase.h)
-class FontManagerClass { public: FontManagerClass(); ~FontManagerClass(); char Unknown00[0x1C]; };		// 0x6D16E0, 0x6D1920 (fontmanager.h)
-class FontStringFilesClass { public: FontStringFilesClass(); ~FontStringFilesClass(); char Unknown00[0x18]; };	// 0x6C4C80, 0x6C4F50 (fontdatabase.h)
-class Unknown_6BCFB0Class { public: Unknown_6BCFB0Class(); ~Unknown_6BCFB0Class(); char Unknown00[0x18]; };	// NAME 1 [Unknown_6BCFB0Class]: 0x6BCFB0, 0x6BD060
+// The font system's four objects: fontdatabase.h's FontDatabaseClass (0xBE67B8) and FontStringFilesClass (0xBE67BC),
+#include "..\client\fontmanager.h"	// FontManagerClass (0xBE67C4) over fontdatabase.h
+#include "..\client\unknown_fontsound.h"	// Unknown_6BCFB0Class (0xBE67B4)
+
+
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 extern Unknown_6BCFB0Class *TheFontSoundManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)
 
 // The other managers WinMain makes
-class PersonalityManagerClass { public: PersonalityManagerClass(); ~PersonalityManagerClass(); char Unknown00[0x14]; };	// NAME 3 agree qwen+sonnet [PersonalityManagerClass]; was Unknown_790560Class: the personality manager (personalities\%sPersonality%02d.ini); 0x790560, 0x790870
-void Unknown_790940(PersonalityManagerClass *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
-extern PersonalityManagerClass *ThePersonalityManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
+#include "..\client\personality.h"	// PersonalityManagerClass (0x790560, 0x790870), Unknown_790940, ThePersonalityManager
+
+
 #include "..\client\starbase_lights.h"	// the starbase lights manager (starbase_lights.ini); 0x764480, 0x7644F0, 0x764510
 // (starbase_lights.h: StarbaseLightsManagerClass, Unknown_764510 and TheStarbaseLightsManager;
 // one line each before, kept for the line numbers below)
@@ -161,10 +161,10 @@ extern PersonalityManagerClass *ThePersonalityManager;			// NAME 3 agree qwen+so
 **	  _TheSimpleFileFactory and _TheWritingFileFactory (the last used as a SimpleFileFactoryClass);
 **	  0xC1E1B4 / 0xC1E1B8 are win.cpp's MainWindow and ProgramInstance; 0xBFAEE0 is
 **	  WW3DAssetManager::TheInstance (Delete_This, twice).
-**	* The font globals: tsk_game.h's fontDatabase and sclient.h's Unknown_BE67BC have fontdatabase.h's
-**	  types, FontDatabaseClass * and FontStringFilesClass * (P-H12-3, 2026-11-03); this file still declares
-**	  the four font classes as far as it uses them (their constructors and destructors) instead of
-**	  including fontdatabase.h.
+**	* The font globals: fontdatabase.h's fontDatabase and sclient.h's Unknown_BE67BC have fontdatabase.h's
+**	  types, FontDatabaseClass * and FontStringFilesClass * (P-H12-3, 2026-11-03). Since run 2026-11-29
+**	  this file includes the font headers (fontmanager.h, unknown_fontsound.h): tsk_game.h no longer
+**	  declares fontDatabase a second time.
 **
 */
 

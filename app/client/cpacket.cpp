@@ -82,15 +82,15 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 
 
-// sound_manager.cpp's sound manager (the global 0xBE82A4), declared as far as the sound packets call it
-class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
-{
-public:
-	void Unknown_75AE30(const char *name, int channel);	// 0x75AE30 (CLIENT_SOUND 106, Queue set)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the packet's fields
-	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0 (CLIENT_SOUND 106, Queue clear)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the packet's fields
-	void Unknown_75B170(int channel);	// 0x75B170 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
-	void Unknown_75B2B0(int channel);	// 0x75B2B0 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
-};
+#include "sound_manager.h"	// SoundManagerClass (the global 0xBE82A4): the sound packets' 0x75AE30 / 0x75B0D0 / 0x75B170 / 0x75B2B0
+
+
+
+
+
+
+
+
 extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
 // the per-object records of navigation_data.cpp, the gutter data and the emote data (co_data.h's
@@ -100,22 +100,22 @@ extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+son
 
 
 
-class GutterDataClass	// NAME 2 d24: class-from-file (D24) for app\client\gutter_data.cpp
-{
-public:
-	bool Set_Click_Indicator(bool turn_on, class UIViewClass *view);	// 0x7B6040 (the click indicator 105): gutter_data.h's
-};
+#include "gutter_data.h"	// GutterDataClass (Set_Click_Indicator 0x7B6040)
+
+
+
+
 #include "emote_data.h"
 
 
 
 
 
-// shiputils.cpp's decal helper (cdecl): the packet's decals on the object's model, with the decal INI
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0  // NAME 1 [model, decals, decal_ini]: what DECAL 16 passes
+#include "shiputils.h"	// shiputils.cpp's helpers (cdecl): Unknown_80E8C0 (DECAL 16), Unknown_80EFF0 (COLORIZATION 17), Unknown_80FF20 (NAME_DECAL 178)
 
-// shiputils.cpp's colorization helper (cdecl): the packet's regions on the object's model
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown);	// 0x80EFF0  // NAME 1 [model, regions, unknown]: what COLORIZATION 17 passes
+
+
+
 
 // co.h's +0xC8 Colorization: the object's colorization regions, which COLORIZATION 17 assigns
 // (0x73F770, their vector's operator=)
@@ -155,7 +155,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 
 
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (g_assert.h's reporter)
+#include "..\shared\message.h"	// Message_Error 0x4BC260 (g_assert.h's reporter)
 // SpaceClientClass +0x12C4's elements: the player-variable aux data roots (an UnknownSendRootClass, 0xADC bytes, made
 // in 0x7518A0), declared as far as PLAYER_VAR_AUX_DATA 28 calls them
 class SClientUnknown12C4Class : public UnknownSendRootClass
@@ -271,22 +271,22 @@ bool CreatePacketClass::Process_Packet(void *instance)
 //
 //
 //
-class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5: thunk order A, binary.md 5.11
-{
-};
+#include "ui_talkt_space.h"	// SpaceTalkTreeInterface (ui_talkt_space.cpp's `: TalkTreeInterface`, 0x64F310)
 
-// galaxy_map_client.cpp's map (SpaceClientClass +0x12A0), declared as far as GALAXY_MAP 151 calls it (each reads
-// the packet's data from the buffer)
-class GalaxyMapClient  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);	// 0x7A4C50 (type 4)  // NAME 3 agree qwen+sonnet [buffer, sclient 1 neutral]: what the handler passes
-	void Add_System(LinearBuffer &buffer);	// 0x7A4FC0 (type 5)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
-	void Add_Sector(LinearBuffer &buffer);	// 0x7A50A0 (types 6, 7, 8, 11)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
-	void Add_Gate(LinearBuffer &buffer);	// 0x7A5180 (type 9)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
-	void Remove_Data(LinearBuffer &buffer);	// 0x7A5260 (type 2)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
-	void Unknown_7A52F0(LinearBuffer &buffer);	// 0x7A52F0 (type 3)  // NAME 3 agree qwen+sonnet [buffer]: the packet's data
-};
+
+
+#include "galaxy_map_client.h"	// GalaxyMapClient (SpaceClientClass +0x12A0): GALAXY_MAP 151's handlers
+
+
+
+
+
+
+
+
+
+
+
 
 // co_player_relationship.cpp's handlers of the relationship packets (cdecl)
 void Unknown_70CC40(SpaceClientClass *sclient, PlayerObjectRelationshipPacket *packet);	// 0x70CC40 (RELATIONSHIP 137)  // NAME 1 [sclient, packet]: what the handler passes
@@ -1052,8 +1052,8 @@ bool DialogPacketClass::Process_Packet(void *instance)
 	return(true);
 }
 
-// shiputils.cpp's name decal helper (cdecl): the packet's name and colour on the object's model
-void Unknown_80FF20(RenderObjClass *model, const char *name, float *rgb);	// 0x80FF20  // NAME 1 [model, name, rgb]: what NAME_DECAL 178 passes
+
+
 
 // 0x735FC0 (placed here, out of address order, so that no assert line moves)
 bool NameDecalPacketClass::Process_Packet(void *instance)

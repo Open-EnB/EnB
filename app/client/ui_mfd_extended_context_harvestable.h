@@ -41,4 +41,7 @@ public:
 	std::vector<unsigned long> PreviousIndexMap;					// +0xD4  // NAME 5: the client's assert
 };
 
+void Unknown_5BF730();	// 0x5BF730: 'fa_harvesting.ini' loaded (ui_mfd_extended_context.cpp's 0x5BF4B0 calls it)  // NAME 1: neutral (D10)
+void Unknown_5BF760();	// 0x5BF760: the same file unloaded  // NAME 1: neutral (D10)
+
 #endif

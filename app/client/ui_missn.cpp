@@ -37,10 +37,10 @@ public:
 	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);	// 0x686CC0	// NAME 3 agree qwen+sonnet; was Unknown_686CC0
 };
 
-// ui_talkt_space.cpp's talk tree window (SpaceClientClass +0x1298), as far as this file reads it
-class SpaceTalkTreeInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
-{
-};
+#include "ui_talkt_space.h"	// SpaceTalkTreeInterface (SpaceClientClass +0x1298)
+
+
+
 
 // (the current missions are aux_roots.h's DeltaMission: ID +0x120, IsForfeitable +0x5F4, IsComplete +0x67C, IsFailed +0x704, IsExpired +0x78C)
 

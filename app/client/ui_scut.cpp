@@ -12,10 +12,10 @@
 #include "gd_scut_proxy.h"
 #include "matrix3d.h"
 #include "..\shared\auth_product.h"
-// fontdatabase.h's FontStringFilesClass at 0xBE67BC and fontmanager.h's FontManagerClass at 0xBE67C4, as far as this
-// file calls them (fontdatabase.h's 0xBE67B8 clashes with tsk_game.h's, so neither header can be included here)
-class FontStringFilesClass { public: void Load(const char *name); void Unload(const char *name); };	// NAME 2: fontdatabase.h's
-class ManagedFontClass; class FontManagerClass { public: ManagedFontClass *Add(RenderObjClass *object); };	// NAME 2 builder: fontmanager.h's (0x6D1D80; a void return linked to no definition: the POC's generated stand-in)
+#include "fontmanager.h"	// FontManagerClass (0xBE67C4; Add 0x6D1D80) over fontdatabase.h's FontStringFilesClass (0xBE67BC)
+
+
+
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // local_interface_sort.cpp's sort object (8 bytes; view.cpp, mainview.cpp and ui_line_display.cpp declare it too)
