@@ -1,0 +1,56 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x8ABA80",
+  "source_provenance": {
+    "run": "terra_typed",
+    "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+    "inputs": [
+      {
+        "unit": "app/packets/pkupdate.cpp",
+        "base_sha256": "264696f2fe0baf455315efad260c8be3248acd4fee49fed3bc7fc87941a83f82",
+        "input_sha256": "5667fbaa1906e12b36b927c1fb0e10cabf3b6795e8f93e59a952f0a51de42b69",
+        "edits": [
+          {
+            "start": 532,
+            "end": 614,
+            "text": "\traw->Get(&Unknown10, sizeof(Unknown10));\n\traw->Get(&Unknown1C, sizeof(Unknown1C));\n"
+          },
+          {
+            "start": 780,
+            "end": 862,
+            "text": "\traw->Add(&Unknown10, sizeof(Unknown10));\n\traw->Add(&Unknown1C, sizeof(Unknown1C));\n"
+          },
+          {
+            "start": 1144,
+            "end": 1288,
+            "text": "\treturn(sprintf(buffer, \"%s {GameID=%d Position={%f %f %f}}\", \"Constant_Positional_Update\", GameID, Unknown10.X, Unknown10.Y, Unknown10.Z));\n"
+          },
+          {
+            "start": 17950,
+            "end": 17950,
+            "text": "ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient) :\n GameID(game_id), Unknown10(pos), Unknown1C(orient), Unknown30(priority)\n{\n Unknown2C = Unknown_14(GameID, -1);\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/packets/pkupdate.h",
+        "base_sha256": "9d6abe1aa06f59ae94c03171abfb56ac87a74e976408d27cbbd811a9b7088c1c",
+        "input_sha256": "ad81b98962437673057408d47485018bddf909dbeeab851ac117c540f7eb48b0",
+        "edits": [
+          {
+            "start": 709,
+            "end": 777,
+            "text": "\tConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); ConstantPositionalUpdatePacketClass(PacketClass *raw);\t// 0x8ABBF0\n"
+          },
+          {
+            "start": 1393,
+            "end": 1453,
+            "text": "\tVector3 Unknown10;\t// +0x10\n\tQuaternion Unknown1C;\t// +0x1C\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "compiled hypothesis: real member copy initialization at EOF; target exact, two static context losses"
+}

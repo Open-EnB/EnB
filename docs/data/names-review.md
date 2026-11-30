@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1026 | 736 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1030 | 736 |
 | 4 | unused | 33 | 33 |
-| 3 | two models agree, and the name follows the conventions | 2270 | 2270 |
-| 2 | one namer's description of what it is or does | 5260 | 5260 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26735 | 9473 |
+| 3 | two models agree, and the name follows the conventions | 2269 | 2269 |
+| 2 | one namer's description of what it is or does | 5270 | 5260 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26727 | 9473 |
 
 ## For review (score 3 and below)
 
@@ -7442,8 +7442,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_0C` | `app/client/postate.cpp:76` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/postate.cpp:82` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/postate.cpp:88` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/postate.cpp:95` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/postate.cpp:95` | untagged neutral name |
 | 1 | `Unknown_714D50` | `app/client/postate.cpp:100` | untagged neutral name |
 | 1 | `Unknown714E10Struct` | `app/client/postate.cpp:106` | untagged neutral name |
 | 1 | `Unknown_714E10` | `app/client/postate.cpp:106` | untagged neutral name |
@@ -24773,14 +24771,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_877640.cpp:17` | untagged neutral name |
 | 1 | `pkunknown_877640` | `app/packets/pkunknown_877640.h:15` | provisional, neutral (D10): the object's first address |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkunknown_877640.h:22` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkupdate.cpp:13` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkupdate.cpp:14` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkupdate.cpp:83` | untagged neutral name |
+| 1 | `Unknown_14` | `app/packets/pkupdate.cpp:13` | untagged neutral name |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkupdate.h:24` | untagged neutral name |
-| 1 | `Unknown2C` | `app/packets/pkupdate.h:32` | untagged neutral name |
-| 1 | `Unknown30` | `app/packets/pkupdate.h:33` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkupdate.h:37` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkupdate.h:38` | untagged neutral name |
 | 1 | `pkverbrequest` | `app/packets/pkverbrequest.h:16` | provisional, pk + its first named class's name |
 | 1 | `UnknownPacketBaseClass` | `app/packets/pkverbrequest.h:25` | untagged neutral name |
 | 1 | `game_id` | `app/packets/pkverbrequest.h:62` | the members' |
@@ -30541,7 +30533,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Channel` | `app/packets/pkunknown_877640.h:35` | Get_Channel returns it |
 | 2 | `DEFAULT_UPDATE_PERIOD` | `app/packets/pkupdate.cpp:6` | what it holds |
 | 2 | `FLAG_EPSILON` | `app/packets/pkupdate.cpp:7` | what it is |
+| 2 | `ConstantPositionalUpdatePacketClass` | `app/packets/pkupdate.h:24` | builder: constant position/orientation update packet |
+| 2 | `ConstantPositionalUpdatePacketClass` | `app/packets/pkupdate.h:27` | builder: constructors |
+| 2 | `priority` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
+| 2 | `game_id` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
+| 2 | `pos` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
+| 2 | `orient` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
+| 2 | `raw` | `app/packets/pkupdate.h:27` | builder: parameter of ConstantPositionalUpdatePacketClass |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:34` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `Orientation` | `app/packets/pkupdate.h:38` | builder; was Unknown1C: quaternion copied into the positional transform |
+| 2 | `Channel` | `app/packets/pkupdate.h:39` | builder; was Unknown2C: Get_Channel result |
+| 2 | `Priority` | `app/packets/pkupdate.h:40` | builder; was Unknown30: Get_Priority result |
 | 2 | `Get_Type` | `app/packets/pkupdate.h:57` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
 | 2 | `Channel` | `app/packets/pkupdate.h:64` | Get_Channel returns it |
 | 2 | `Priority` | `app/packets/pkupdate.h:65` | Get_Priority returns it |
@@ -34032,7 +34034,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Encode` | `app/packets/pkunknown_867010.h:28` | override of the NAME 5 virtual Encode |
 | 3 | `Name` | `app/packets/pkunknown_867010.h:35` | the client's Print text 'Name=' |
 | 3 | `GameID` | `app/packets/pkunknown_877640.h:33` | the client's Print text 'GameID=' |
-| 3 | `GameID` | `app/packets/pkupdate.h:36` | the client's Print text 'GameID=' |
 | 3 | `SimplePositionalUpdatePacketClass` | `app/packets/pkupdate.h:44` | the client's Print text 'Simple_Positional_Update' |
 | 3 | `GameID` | `app/packets/pkupdate.h:59` | the client's Print text 'GameID=' |
 | 3 | `TimeStamp` | `app/packets/pkupdate.h:60` | the client's Print text 'TimeStamp=' |
@@ -34292,9 +34293,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | kind not stated (old form) | 736 |
+| string | 2 |
 | thunk A | 279 |
 | thunk B | 2 |
 | thunk C | 9 |
+| thunk confirmed | 2 |
 
 | Thunk order | Name | Where |
 |---|---|---|

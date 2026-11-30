@@ -1,0 +1,303 @@
+{
+  "source_sha256": "b4282ee11ebeb0a4ff4246927c648c89f5dd0eaf4896e892abd35f09c255a211",
+  "object_sha256": "078246b6076eee2af6a63f41440f43f02448e18bb435b3452491326e40ecf17a",
+  "exact_existing_anchors": [
+    {
+      "object": "pkupdate.obj",
+      "symbol": "??0ConstantPositionalUpdatePacketClass@@QAE@PAVPacketClass@@@Z",
+      "name": "ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass",
+      "length": 131,
+      "fixed": 87,
+      "addresses": [
+        "0x8ABBF0"
+      ],
+      "status": "exact"
+    },
+    {
+      "object": "pkupdate.obj",
+      "symbol": "??0SimplePositionalUpdatePacketClass@@QAE@HHIABVVector3@@ABVQuaternion@@0@Z",
+      "name": "SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass",
+      "length": 487,
+      "fixed": 411,
+      "addresses": [
+        "0x8ABF40"
+      ],
+      "status": "exact"
+    }
+  ],
+  "bindings": [
+    {
+      "anchor": "0x8abbf0",
+      "offset": "0x21",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abbf0",
+      "offset": "0x2a",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abbf0",
+      "offset": "0x35",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abbf0",
+      "offset": "0x4b",
+      "symbol": "??_7ConstantPositionalUpdatePacketClass@@6B@",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xb0c0b4",
+      "resolved": "0xb0c0b4"
+    },
+    {
+      "anchor": "0x8abf40",
+      "offset": "0x26",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abf40",
+      "offset": "0x2f",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abf40",
+      "offset": "0x36",
+      "symbol": "?Next_Serial@UnknownPacketBaseClass@@2HA",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xbf4128",
+      "resolved": "0xbf4128"
+    },
+    {
+      "anchor": "0x8abf40",
+      "offset": "0x3c",
+      "symbol": "??_7UnknownPacketBaseClass@@6B@",
+      "kind": 6,
+      "addend": 0,
+      "linked": "0xaede88",
+      "resolved": "0xaede88"
+    },
+    {
+      "anchor": "0x8abf40",
+      "offset": "0x1ca",
+      "symbol": "?Unknown_14@UnknownPacketBaseClass@@UAEHHH@Z",
+      "kind": 20,
+      "addend": 0,
+      "linked": "0x403be3",
+      "resolved": "0x86f010"
+    }
+  ],
+  "vtable_payloads": [
+    {
+      "symbol": "??_7UnknownPacketBaseClass@@6B@",
+      "address": "0xaede88",
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "??_EUnknownPacketBaseClass@@UAEPAXI@Z",
+          "weak_external": {
+            "fallback_index": 25,
+            "kind": 2,
+            "symbol": "??_GUnknownPacketBaseClass@@UAEPAXI@Z"
+          },
+          "matched_symbol": "??_GUnknownPacketBaseClass@@UAEPAXI@Z",
+          "pointer": "0x416022",
+          "resolved": "0x52b350"
+        },
+        {
+          "slot": "0x4",
+          "symbol": "?Encode@UnknownPacketBaseClass@@UAEPAVPacketClass@@XZ",
+          "weak_external": null,
+          "matched_symbol": "?Encode@UnknownPacketBaseClass@@UAEPAVPacketClass@@XZ",
+          "pointer": "0x40c478",
+          "resolved": "0x52b210"
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Process_Packet@UnknownPacketBaseClass@@UAE_NPAX@Z",
+          "weak_external": null,
+          "matched_symbol": "?Process_Packet@UnknownPacketBaseClass@@UAE_NPAX@Z",
+          "pointer": "0x403dfa",
+          "resolved": "0x52b240"
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Get_Data_Size@UnknownPacketBaseClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Data_Size@UnknownPacketBaseClass@@UAEHXZ",
+          "pointer": "0x405ce0",
+          "resolved": "0x52b270"
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Print@UnknownPacketBaseClass@@UAEHPADH@Z",
+          "weak_external": null,
+          "matched_symbol": "?Print@UnknownPacketBaseClass@@UAEHPADH@Z",
+          "pointer": "0x40864d",
+          "resolved": "0x52b2a0"
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Unknown_14@UnknownPacketBaseClass@@UAEHHH@Z",
+          "weak_external": null,
+          "matched_symbol": "?Unknown_14@UnknownPacketBaseClass@@UAEHHH@Z",
+          "pointer": "0x403be3",
+          "resolved": "0x86f010"
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Get_Channel@UnknownPacketBaseClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Channel@UnknownPacketBaseClass@@UAEHXZ",
+          "pointer": "0x416847",
+          "resolved": "0x52b2d0"
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Get_Priority@UnknownPacketBaseClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Priority@UnknownPacketBaseClass@@UAEHXZ",
+          "pointer": "0x40ca45",
+          "resolved": "0x52b2f0"
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Is_Reliable@UnknownPacketBaseClass@@UAE_NXZ",
+          "weak_external": null,
+          "matched_symbol": "?Is_Reliable@UnknownPacketBaseClass@@UAE_NXZ",
+          "pointer": "0x407a90",
+          "resolved": "0x52b310"
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?Close_Channel@UnknownPacketBaseClass@@UAE_NXZ",
+          "weak_external": null,
+          "matched_symbol": "?Close_Channel@UnknownPacketBaseClass@@UAE_NXZ",
+          "pointer": "0x413fd9",
+          "resolved": "0x52b330"
+        }
+      ]
+    },
+    {
+      "symbol": "??_7ConstantPositionalUpdatePacketClass@@6B@",
+      "address": "0xb0c0b4",
+      "slots": [
+        {
+          "slot": "0x0",
+          "symbol": "??_EConstantPositionalUpdatePacketClass@@UAEPAXI@Z",
+          "weak_external": {
+            "fallback_index": 22,
+            "kind": 2,
+            "symbol": "??_GConstantPositionalUpdatePacketClass@@UAEPAXI@Z"
+          },
+          "matched_symbol": "??_GConstantPositionalUpdatePacketClass@@UAEPAXI@Z",
+          "pointer": "0x401a46",
+          "resolved": "0x8abba0"
+        },
+        {
+          "slot": "0x4",
+          "symbol": "?Encode@ConstantPositionalUpdatePacketClass@@UAEPAVPacketClass@@XZ",
+          "weak_external": null,
+          "matched_symbol": "?Encode@ConstantPositionalUpdatePacketClass@@UAEPAVPacketClass@@XZ",
+          "pointer": "0x408233",
+          "resolved": "0x8abcb0"
+        },
+        {
+          "slot": "0x8",
+          "symbol": "?Process_Packet@ConstantPositionalUpdatePacketClass@@UAE_NPAX@Z",
+          "weak_external": null,
+          "matched_symbol": "?Process_Packet@ConstantPositionalUpdatePacketClass@@UAE_NPAX@Z",
+          "pointer": "0x4041e2",
+          "resolved": "0x733c80"
+        },
+        {
+          "slot": "0xc",
+          "symbol": "?Get_Data_Size@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Data_Size@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "pointer": "0x409197",
+          "resolved": "0x8abdb0"
+        },
+        {
+          "slot": "0x10",
+          "symbol": "?Print@ConstantPositionalUpdatePacketClass@@UAEHPADH@Z",
+          "weak_external": null,
+          "matched_symbol": "?Print@ConstantPositionalUpdatePacketClass@@UAEHPADH@Z",
+          "pointer": "0x4176ac",
+          "resolved": "0x8abdd0"
+        },
+        {
+          "slot": "0x14",
+          "symbol": "?Unknown_14@UnknownPacketBaseClass@@UAEHHH@Z",
+          "weak_external": null,
+          "matched_symbol": "?Unknown_14@UnknownPacketBaseClass@@UAEHHH@Z",
+          "pointer": "0x403be3",
+          "resolved": "0x86f010"
+        },
+        {
+          "slot": "0x18",
+          "symbol": "?Get_Channel@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Channel@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "pointer": "0x403b52",
+          "resolved": "0x8abb60"
+        },
+        {
+          "slot": "0x1c",
+          "symbol": "?Get_Priority@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Priority@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "pointer": "0x4187e1",
+          "resolved": "0x8abb80"
+        },
+        {
+          "slot": "0x20",
+          "symbol": "?Is_Reliable@UnknownPacketBaseClass@@UAE_NXZ",
+          "weak_external": null,
+          "matched_symbol": "?Is_Reliable@UnknownPacketBaseClass@@UAE_NXZ",
+          "pointer": "0x407a90",
+          "resolved": "0x52b310"
+        },
+        {
+          "slot": "0x24",
+          "symbol": "?Close_Channel@UnknownPacketBaseClass@@UAE_NXZ",
+          "weak_external": null,
+          "matched_symbol": "?Close_Channel@UnknownPacketBaseClass@@UAE_NXZ",
+          "pointer": "0x413fd9",
+          "resolved": "0x52b330"
+        },
+        {
+          "slot": "0x28",
+          "symbol": "?Get_Type@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "weak_external": null,
+          "matched_symbol": "?Get_Type@ConstantPositionalUpdatePacketClass@@UAEHXZ",
+          "pointer": "0x40bd84",
+          "resolved": "0x8abd90"
+        }
+      ]
+    }
+  ],
+  "slots_checked": 21,
+  "basis": "Actual reference fields of already-exact raw and Simple value constructors, plus every source vtable slot bound through actual retail pointers/thunks and canonical exact symbol-address context. No assumed alias based on spelling."
+}

@@ -7,19 +7,25 @@ const unsigned int DEFAULT_UPDATE_PERIOD = 500;	// 0xB0C0A8: the default UpdateP
 const float FLAG_EPSILON = 0.000001f;	// 0xB0C0AC: the flags' threshold for angles and the imparted motion  // NAME 2: what it is
 
 
+ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient) :
+	GameID(game_id), Position(pos), Orientation(orient), Priority(priority)
+{
+	Channel = Unknown_14(GameID, -1);
+}
+
 ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(PacketClass *raw)
 {
 	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(Unknown10, sizeof(Unknown10));
-	raw->Get(Unknown1C, sizeof(Unknown1C));
+	raw->Get(&Position, sizeof(Position));
+	raw->Get(&Orientation, sizeof(Orientation));
 }
 
 PacketClass *ConstantPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
 	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown1C, sizeof(Unknown1C));
+	raw->Add(&Position, sizeof(Position));
+	raw->Add(&Orientation, sizeof(Orientation));
 	return(raw);
 }
 
@@ -30,12 +36,12 @@ int ConstantPositionalUpdatePacketClass::Get_Type()
 
 int ConstantPositionalUpdatePacketClass::Get_Data_Size()
 {
-	return(sizeof(GameID) + sizeof(Unknown10) + sizeof(Unknown1C));
+	return(sizeof(GameID) + sizeof(Position) + sizeof(Orientation));
 }
 
 int ConstantPositionalUpdatePacketClass::Print(char *buffer, int)
 {
-	return(sprintf(buffer, "%s {GameID=%d Position={%f %f %f}}", "Constant_Positional_Update", GameID, Unknown10[0], Unknown10[1], Unknown10[2]));
+	return(sprintf(buffer, "%s {GameID=%d Position={%f %f %f}}", "Constant_Positional_Update", GameID, Position.X, Position.Y, Position.Z));
 }
 
 SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass() :
@@ -55,12 +61,6 @@ SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(int priorit
 	Velocity(vel),
 	Priority(priority)
 {
-
-
-
-
-
-
 
 
 

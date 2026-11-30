@@ -1,0 +1,62 @@
+{
+  "source_sha256": "94d8a321e96e91971c674f7cc1cd4af997b7327606ec770c1c41a7ed895119dc",
+  "checks": 1024,
+  "returncode": 0,
+  "flags": "/nologo /c /MT /W3 /O2 /Ob2 /GX",
+  "defines": [
+    "WIN32",
+    "_WINDOWS",
+    "WIN32_LEAN_AND_MEAN",
+    "WINVER=0x400",
+    "NDEBUG",
+    "ENABLE_WWPROFILE"
+  ],
+  "includes": [
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwdebug",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwlib",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwmath",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwsaveload",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwaudio",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/ww3d2",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/wwshade",
+    "C:\\EnBDevelopment\\SDK\\directx8\\include",
+    "C:\\EnBDevelopment\\SDK\\radtools\\include_enb",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/libs/wwonline",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/libs/sgistl",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/audio",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/client",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/client/html",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/client/html/image",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/client/item",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/client/tasks",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/common",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/dbgmgr",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/display",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/input",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/kernel",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/main",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/packets",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/packets/gameedit",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/shared",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/shared/auxdata",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/shared/expr",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/shared/message",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/app/wwudp",
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree/tests/pklayout"
+  ],
+  "source_alias": [
+    "/home/dev/Projects/EnB/.work/claim-383/metadata-tree",
+    "e:\\build\\beta\\G"
+  ],
+  "include_basis": "tools/vc6/build.py link_program: tree_includes + all app directories + program directory; only the layout harness uses program include scope",
+  "constant_packet_size": "0x34",
+  "constant_member_offsets": {
+    "GameID": "0x0C",
+    "Position": "0x10",
+    "Orientation": "0x1C",
+    "Channel": "0x2C",
+    "Priority": "0x30"
+  }
+}

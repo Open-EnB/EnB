@@ -1,0 +1,36 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x8ABA80",
+  "source_provenance": {
+    "run": "terra_memcpy",
+    "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+    "inputs": [
+      {
+        "unit": "app/packets/pkupdate.cpp",
+        "base_sha256": "264696f2fe0baf455315efad260c8be3248acd4fee49fed3bc7fc87941a83f82",
+        "input_sha256": "ac1fb0a55e40404952b5d3194753673bbc58bd28e6ec75272731a421509b3529",
+        "edits": [
+          {
+            "start": 19575,
+            "end": 19575,
+            "text": "\nConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient) : GameID(game_id), Unknown30(priority)\n{\n\tmemcpy(Unknown10, &pos, sizeof(Unknown10));\n\tmemcpy(Unknown1C, &orient, sizeof(Unknown1C));\n\tUnknown2C = Unknown_14(GameID, -1);\n}\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/packets/pkupdate.h",
+        "base_sha256": "9d6abe1aa06f59ae94c03171abfb56ac87a74e976408d27cbbd811a9b7088c1c",
+        "input_sha256": "cc3bec65bad5e4258d4b21171366bb8aa776395ac589c44e317fac8fac4cf6a8",
+        "edits": [
+          {
+            "start": 709,
+            "end": 709,
+            "text": "\tConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); // NAME 2 builder [priority 2, game_id 2, pos 2, orient 2]\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "compiled hypothesis: existing arrays/memcpy; 167 bytes, no match, two static context losses"
+}
