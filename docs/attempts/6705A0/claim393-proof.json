@@ -1,0 +1,45 @@
+{
+  "base_revision": "4f9099d0ab916d0159c74ba83213ebeaf947b402",
+  "before_pairs": 43151,
+  "after_pairs": 43152,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "gd_slider",
+        "0x6705A0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/2df8692b150b28943e87c8a693a93c682ed7d9df33a8527396654e4348e7fba0/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-393/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/gd_slider.cpp": "5e2efcf23b81d88f7b039a0d0d03b774ae0851e8e53b2e204aec8de0e162d5bb",
+    "app/client/gd_slider.h": "6e48157415e92c5d0f509fcf430215f613ec844c228252e52c28d33922609891"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-393/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/called.json",
+        "sha256": "ddb52dadfcbe0cf5a57e5e136fffd043b81e17460eecbd4014002188804985a9"
+      },
+      {
+        "path": "docs/data/imports/app/gd_slider.json",
+        "sha256": "f1f7f054083c439c947be8bd777f8f24162d14d81bb7bf44efa8f3c86ced609d"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "One fresh gd_slider TU plus 759 unchanged source-hashed app objects. Method emission and descriptive renames change no layout; final committed preflight recompiles all 1049 registered sources."
+}

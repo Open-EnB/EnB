@@ -1,0 +1,16 @@
+Claim393 naming pass; coordinator approves the shared-header changes.
+Raised to5: none.
+Descriptive2: Get_Thumb_Frame, ThumbLength, MinimumThumbLength, frame,
+and the two existing least locals on changed lines (six declaration names).
+Placeholders left at1 in rebuilt function: none. Unrelated slider members
+and methods are outside this single-method naming pass.
+Root-owned shared-header renames: Unknown_6705A0 -> Get_Thumb_Frame and
+UnknownCC -> ThumbLength in app/client/gd_slider.h, with all actual uses
+in app/client/gd_slider.cpp followed. Global Unknown_B8D438 ->
+MinimumThumbLength follows its signed-int32 minimum-length role and value16.
+Score2 only; these are descriptions, not proven original spellings.
+thunknames/tryname.py0x6705A0 Get_Thumb_Frame Get_Animation_Frame:
+not testable, no decorated name of ours to vary. NoHIT or signature inference.
+Changed declaration census:0untagged. names.py:0malformed tags.
+No census false positives. No assertion or logging expression/line moves.
+Final fresh canonical build checks all header consumers and global bindings.

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1352 | 677 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5278 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18975 | 5515 |
+| 3 | two models agree, and the name follows the conventions | 6388 | 0 |
+| 2 | one namer's description of what it is or does | 5310 | 3282 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 19112 | 5530 |
 
 ## For review (score 3 and below)
 
@@ -3729,77 +3729,214 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_66DED0` | `app/client/gd_ship_equip_pip.h:32` | untagged neutral name |
 | 1 | `Point` | `app/client/gd_ship_equip_pip.h:35` | what slot +0x30 stores |
 | 1 | `UnknownA4` | `app/client/gd_slider.cpp:29` | untagged neutral name |
+| 1 | `UnknownA4` | `app/client/gd_slider.cpp:29` | untagged neutral name |
+| 1 | `UnknownA4` | `app/client/gd_slider.cpp:29` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/gd_slider.cpp:31` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/gd_slider.cpp:31` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/gd_slider.cpp:31` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/gd_slider.cpp:33` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/gd_slider.cpp:33` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/gd_slider.cpp:33` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/gd_slider.cpp:34` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/gd_slider.cpp:34` | untagged neutral name |
 | 1 | `UnknownB8` | `app/client/gd_slider.cpp:34` | untagged neutral name |
 | 1 | `UnknownC0` | `app/client/gd_slider.cpp:36` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/gd_slider.cpp:36` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/gd_slider.cpp:36` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/gd_slider.cpp:38` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/gd_slider.cpp:38` | untagged neutral name |
 | 1 | `UnknownC8` | `app/client/gd_slider.cpp:38` | untagged neutral name |
 | 1 | `UnknownD8` | `app/client/gd_slider.cpp:42` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/gd_slider.cpp:42` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/gd_slider.cpp:42` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/gd_slider.cpp:46` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/gd_slider.cpp:46` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/gd_slider.cpp:46` | untagged neutral name |
 | 1 | `UnknownEC` | `app/client/gd_slider.cpp:47` | untagged neutral name |
+| 1 | `UnknownEC` | `app/client/gd_slider.cpp:47` | untagged neutral name |
+| 1 | `UnknownEC` | `app/client/gd_slider.cpp:47` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/gd_slider.cpp:48` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/gd_slider.cpp:48` | untagged neutral name |
 | 1 | `UnknownF0` | `app/client/gd_slider.cpp:48` | untagged neutral name |
 | 1 | `UnknownFC` | `app/client/gd_slider.cpp:51` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/gd_slider.cpp:51` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/gd_slider.cpp:51` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/gd_slider.cpp:54` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/gd_slider.cpp:54` | untagged neutral name |
 | 1 | `Unknown108` | `app/client/gd_slider.cpp:54` | untagged neutral name |
 | 1 | `Unknown109` | `app/client/gd_slider.cpp:55` | untagged neutral name |
+| 1 | `Unknown109` | `app/client/gd_slider.cpp:55` | untagged neutral name |
+| 1 | `Unknown109` | `app/client/gd_slider.cpp:55` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/gd_slider.cpp:62` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/gd_slider.cpp:62` | untagged neutral name |
 | 1 | `Unknown124` | `app/client/gd_slider.cpp:62` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/gd_slider.cpp:65` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/gd_slider.cpp:65` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/gd_slider.cpp:65` | untagged neutral name |
+| 1 | `Unknown_66E3A0` | `app/client/gd_slider.cpp:72` | untagged neutral name |
+| 1 | `Unknown_66E3A0` | `app/client/gd_slider.cpp:72` | untagged neutral name |
 | 1 | `Unknown_66E3A0` | `app/client/gd_slider.cpp:72` | untagged neutral name |
 | 1 | `Unknown_B8D440` | `app/client/gd_slider.cpp:91` | neutral |
+| 1 | `Unknown_B8D440` | `app/client/gd_slider.cpp:91` | neutral |
+| 1 | `Unknown_B8D440` | `app/client/gd_slider.cpp:91` | neutral |
+| 1 | `Unknown_497300` | `app/client/gd_slider.cpp:169` | untagged neutral name |
+| 1 | `Unknown_497300` | `app/client/gd_slider.cpp:169` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/gd_slider.cpp:169` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/gd_slider.cpp:182` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/gd_slider.cpp:182` | untagged neutral name |
+| 1 | `Unknown_496AE0` | `app/client/gd_slider.cpp:182` | untagged neutral name |
+| 1 | `Unknown_66FD80` | `app/client/gd_slider.cpp:199` | untagged neutral name |
+| 1 | `Unknown_66FD80` | `app/client/gd_slider.cpp:199` | untagged neutral name |
 | 1 | `Unknown_66FD80` | `app/client/gd_slider.cpp:199` | untagged neutral name |
 | 1 | `Unknown_B8D430` | `app/client/gd_slider.cpp:221` | neutral |
+| 1 | `Unknown_B8D430` | `app/client/gd_slider.cpp:221` | neutral |
+| 1 | `Unknown_B8D430` | `app/client/gd_slider.cpp:221` | neutral |
 | 1 | `Unknown_B8D434` | `app/client/gd_slider.cpp:222` | neutral |
-| 1 | `Unknown_B8D438` | `app/client/gd_slider.cpp:223` | neutral |
+| 1 | `Unknown_B8D434` | `app/client/gd_slider.cpp:222` | neutral |
+| 1 | `Unknown_B8D434` | `app/client/gd_slider.cpp:222` | neutral |
+| 1 | `Unknown_B8D43C` | `app/client/gd_slider.cpp:224` | neutral |
+| 1 | `Unknown_B8D43C` | `app/client/gd_slider.cpp:224` | neutral |
 | 1 | `Unknown_B8D43C` | `app/client/gd_slider.cpp:224` | neutral |
 | 1 | `Unknown_B8D444` | `app/client/gd_slider.cpp:225` | neutral |
+| 1 | `Unknown_B8D444` | `app/client/gd_slider.cpp:225` | neutral |
+| 1 | `Unknown_B8D444` | `app/client/gd_slider.cpp:225` | neutral |
 | 1 | `Unknown_B8D448` | `app/client/gd_slider.cpp:226` | neutral |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.cpp:229` | untagged neutral name |
+| 1 | `Unknown_B8D448` | `app/client/gd_slider.cpp:226` | neutral |
+| 1 | `Unknown_B8D448` | `app/client/gd_slider.cpp:226` | neutral |
+| 1 | `Unknown_8C` | `app/client/gd_slider.cpp:239` | untagged neutral name |
+| 1 | `Unknown_8C` | `app/client/gd_slider.cpp:239` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_slider.cpp:239` | untagged neutral name |
 | 1 | `Unknown_BE5EB0` | `app/client/gd_slider.cpp:277` | untagged neutral name |
+| 1 | `Unknown_BE5EB0` | `app/client/gd_slider.cpp:277` | untagged neutral name |
+| 1 | `Unknown_BE5EB0` | `app/client/gd_slider.cpp:277` | untagged neutral name |
+| 1 | `Unknown_BE5F24` | `app/client/gd_slider.cpp:319` | untagged neutral name |
+| 1 | `Unknown_BE5F24` | `app/client/gd_slider.cpp:319` | untagged neutral name |
 | 1 | `Unknown_BE5F24` | `app/client/gd_slider.cpp:319` | untagged neutral name |
 | 1 | `Unknown_670440` | `app/client/gd_slider.cpp:336` | untagged neutral name |
+| 1 | `Unknown_670440` | `app/client/gd_slider.cpp:336` | untagged neutral name |
+| 1 | `Unknown_670440` | `app/client/gd_slider.cpp:336` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/gd_slider.cpp:417` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/gd_slider.cpp:417` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/gd_slider.cpp:417` | untagged neutral name |
 | 1 | `Unknown_68` | `app/client/gd_slider.cpp:424` | untagged neutral name |
+| 1 | `Unknown_68` | `app/client/gd_slider.cpp:424` | untagged neutral name |
+| 1 | `Unknown_68` | `app/client/gd_slider.cpp:424` | untagged neutral name |
+| 1 | `Unknown_9C` | `app/client/gd_slider.cpp:448` | untagged neutral name |
+| 1 | `Unknown_9C` | `app/client/gd_slider.cpp:448` | untagged neutral name |
 | 1 | `Unknown_9C` | `app/client/gd_slider.cpp:448` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/gd_slider.cpp:449` | untagged neutral name |
+| 1 | `Unknown_496110` | `app/client/gd_slider.cpp:449` | untagged neutral name |
+| 1 | `Unknown_496110` | `app/client/gd_slider.cpp:449` | untagged neutral name |
+| 1 | `Unknown_BE5F28` | `app/client/gd_slider.cpp:451` | untagged neutral name |
+| 1 | `Unknown_BE5F28` | `app/client/gd_slider.cpp:451` | untagged neutral name |
 | 1 | `Unknown_BE5F28` | `app/client/gd_slider.cpp:451` | untagged neutral name |
 | 1 | `Unknown_6C` | `app/client/gd_slider.cpp:454` | untagged neutral name |
+| 1 | `Unknown_6C` | `app/client/gd_slider.cpp:454` | untagged neutral name |
+| 1 | `Unknown_6C` | `app/client/gd_slider.cpp:454` | untagged neutral name |
+| 1 | `Unknown_A0` | `app/client/gd_slider.cpp:456` | untagged neutral name |
+| 1 | `Unknown_A0` | `app/client/gd_slider.cpp:456` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_slider.cpp:456` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/gd_slider.cpp:512` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/gd_slider.cpp:512` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/gd_slider.cpp:512` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/gd_slider.cpp:523` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/gd_slider.cpp:523` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/gd_slider.cpp:523` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/gd_slider.cpp:535` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/gd_slider.cpp:535` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/gd_slider.cpp:535` | untagged neutral name |
+| 1 | `Unknown_670300` | `app/client/gd_slider.cpp:626` | untagged neutral name |
+| 1 | `Unknown_670300` | `app/client/gd_slider.cpp:626` | untagged neutral name |
 | 1 | `Unknown_670300` | `app/client/gd_slider.cpp:626` | untagged neutral name |
 | 1 | `Unknown_670230` | `app/client/gd_slider.cpp:781` | untagged neutral name |
+| 1 | `Unknown_670230` | `app/client/gd_slider.cpp:781` | untagged neutral name |
+| 1 | `Unknown_670230` | `app/client/gd_slider.cpp:781` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/gd_slider.h:28` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/gd_slider.h:28` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/gd_slider.h:28` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/gd_slider.h:29` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/gd_slider.h:29` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/gd_slider.h:29` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/gd_slider.h:32` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/gd_slider.h:32` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/gd_slider.h:32` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/gd_slider.h:33` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/gd_slider.h:33` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/gd_slider.h:33` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_slider.h:34` | untagged neutral name |
+| 1 | `Unknown_8C` | `app/client/gd_slider.h:34` | untagged neutral name |
+| 1 | `Unknown_8C` | `app/client/gd_slider.h:34` | untagged neutral name |
+| 1 | `Unknown_66E3A0` | `app/client/gd_slider.h:37` | untagged neutral name |
+| 1 | `Unknown_66E3A0` | `app/client/gd_slider.h:37` | untagged neutral name |
 | 1 | `Unknown_66E3A0` | `app/client/gd_slider.h:37` | untagged neutral name |
 | 1 | `total` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
 | 1 | `page` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
 | 1 | `a` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `total` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `page` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `a` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `total` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `page` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `a` | `app/client/gd_slider.h:39` | neutral: parameter of Set_Range |
+| 1 | `Unknown_66FD80` | `app/client/gd_slider.h:40` | untagged neutral name |
+| 1 | `Unknown_66FD80` | `app/client/gd_slider.h:40` | untagged neutral name |
 | 1 | `Unknown_66FD80` | `app/client/gd_slider.h:40` | untagged neutral name |
 | 1 | `box` | `app/client/gd_slider.h:41` | neutral |
 | 1 | `force` | `app/client/gd_slider.h:41` | neutral |
 | 1 | `Unknown_670230` | `app/client/gd_slider.h:41` | untagged neutral name |
+| 1 | `box` | `app/client/gd_slider.h:41` | neutral |
+| 1 | `force` | `app/client/gd_slider.h:41` | neutral |
+| 1 | `Unknown_670230` | `app/client/gd_slider.h:41` | untagged neutral name |
+| 1 | `box` | `app/client/gd_slider.h:41` | neutral |
+| 1 | `force` | `app/client/gd_slider.h:41` | neutral |
+| 1 | `Unknown_670230` | `app/client/gd_slider.h:41` | untagged neutral name |
 | 1 | `Unknown_670300` | `app/client/gd_slider.h:44` | untagged neutral name |
-| 1 | `Unknown_6705A0` | `app/client/gd_slider.h:45` | untagged neutral name |
+| 1 | `Unknown_670300` | `app/client/gd_slider.h:44` | untagged neutral name |
+| 1 | `Unknown_670300` | `app/client/gd_slider.h:44` | untagged neutral name |
+| 1 | `Unknown_670440` | `app/client/gd_slider.h:46` | untagged neutral name |
+| 1 | `Unknown_670440` | `app/client/gd_slider.h:46` | untagged neutral name |
 | 1 | `Unknown_670440` | `app/client/gd_slider.h:46` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/gd_slider.h:61` | untagged neutral name |
+| 1 | `UnknownA4` | `app/client/gd_slider.h:61` | untagged neutral name |
+| 1 | `UnknownA4` | `app/client/gd_slider.h:61` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/gd_slider.h:62` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/gd_slider.h:62` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/gd_slider.h:62` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/gd_slider.h:63` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/gd_slider.h:63` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/gd_slider.h:63` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/gd_slider.h:64` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/gd_slider.h:64` | untagged neutral name |
 | 1 | `UnknownB8` | `app/client/gd_slider.h:64` | untagged neutral name |
 | 1 | `UnknownC0` | `app/client/gd_slider.h:66` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/gd_slider.h:66` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/gd_slider.h:66` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/gd_slider.h:68` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/gd_slider.h:68` | untagged neutral name |
 | 1 | `UnknownC8` | `app/client/gd_slider.h:68` | untagged neutral name |
 | 1 | `UnknownD8` | `app/client/gd_slider.h:73` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/gd_slider.h:73` | untagged neutral name |
+| 1 | `UnknownD8` | `app/client/gd_slider.h:73` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/gd_slider.h:77` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/gd_slider.h:77` | untagged neutral name |
 | 1 | `UnknownE8` | `app/client/gd_slider.h:77` | untagged neutral name |
 | 1 | `UnknownEC` | `app/client/gd_slider.h:78` | untagged neutral name |
+| 1 | `UnknownEC` | `app/client/gd_slider.h:78` | untagged neutral name |
+| 1 | `UnknownEC` | `app/client/gd_slider.h:78` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/gd_slider.h:79` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/gd_slider.h:79` | untagged neutral name |
 | 1 | `UnknownF0` | `app/client/gd_slider.h:79` | untagged neutral name |
 | 1 | `UnknownFC` | `app/client/gd_slider.h:82` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/gd_slider.h:82` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/gd_slider.h:82` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/gd_slider.h:85` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/gd_slider.h:85` | untagged neutral name |
 | 1 | `Unknown108` | `app/client/gd_slider.h:85` | untagged neutral name |
 | 1 | `Unknown109` | `app/client/gd_slider.h:86` | untagged neutral name |
+| 1 | `Unknown109` | `app/client/gd_slider.h:86` | untagged neutral name |
+| 1 | `Unknown109` | `app/client/gd_slider.h:86` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/gd_slider.h:88` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/gd_slider.h:88` | untagged neutral name |
 | 1 | `Unknown124` | `app/client/gd_slider.h:88` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/gd_slot_data.cpp:73` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/gd_slot_data.cpp:111` | untagged neutral name |
@@ -19971,12 +20108,44 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `gd_ship_equip_pip.h` | `app/client/gd_ship_equip_pip.h:16` | d24: header name assumed from the client's gd_ship_equip_pip.cpp |
 | 2 | `Is_Over` | `app/client/gd_ship_equip_pip.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `ShipPIP` | `app/client/gd_ship_equip_pip.h:34` | builder: the FAIL_IFs' |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:223` | builder; was Unknown_B8D438: minimum thumb length (16) |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:223` | builder; was Unknown_B8D438: minimum thumb length (16) |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:223` | builder; was Unknown_B8D438: minimum thumb length (16) |
+| 2 | `frame` | `app/client/gd_slider.cpp:231` | builder |
+| 2 | `frame` | `app/client/gd_slider.cpp:231` | builder |
+| 2 | `frame` | `app/client/gd_slider.cpp:231` | builder |
+| 2 | `least` | `app/client/gd_slider.cpp:580` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:580` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:580` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
+| 2 | `least` | `app/client/gd_slider.cpp:598` | builder: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:926` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:926` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `MinimumThumbLength` | `app/client/gd_slider.cpp:926` | builder; was Unknown_B8D438: minimum thumb length |
+| 2 | `Get_Thumb_Frame` | `app/client/gd_slider.h:45` | builder; was Unknown_6705A0: thumb animation frame, clamped at zero |
+| 2 | `Get_Thumb_Frame` | `app/client/gd_slider.h:45` | builder; was Unknown_6705A0: thumb animation frame, clamped at zero |
+| 2 | `Get_Thumb_Frame` | `app/client/gd_slider.h:45` | builder; was Unknown_6705A0: thumb animation frame, clamped at zero |
+| 2 | `SliderObject` | `app/client/gd_slider.h:48` | FAIL_IF '!SliderObject' |
+| 2 | `SliderObject` | `app/client/gd_slider.h:48` | FAIL_IF '!SliderObject' |
 | 2 | `SliderObject` | `app/client/gd_slider.h:48` | FAIL_IF '!SliderObject' |
 | 2 | `MinArrow` | `app/client/gd_slider.h:49` | FAIL_IF '!MinArrow' |
+| 2 | `MinArrow` | `app/client/gd_slider.h:49` | FAIL_IF '!MinArrow' |
+| 2 | `MinArrow` | `app/client/gd_slider.h:49` | FAIL_IF '!MinArrow' |
+| 2 | `MaxArrow` | `app/client/gd_slider.h:50` | FAIL_IF '!MaxArrow' |
+| 2 | `MaxArrow` | `app/client/gd_slider.h:50` | FAIL_IF '!MaxArrow' |
 | 2 | `MaxArrow` | `app/client/gd_slider.h:50` | FAIL_IF '!MaxArrow' |
 | 2 | `ThumbAnim` | `app/client/gd_slider.h:53` | FAIL_IF '!ThumbAnim' |
+| 2 | `ThumbAnim` | `app/client/gd_slider.h:53` | FAIL_IF '!ThumbAnim' |
+| 2 | `ThumbAnim` | `app/client/gd_slider.h:53` | FAIL_IF '!ThumbAnim' |
+| 2 | `MinBoneIdx` | `app/client/gd_slider.h:54` | G_ASSERT 'MinBoneIdx' |
+| 2 | `MinBoneIdx` | `app/client/gd_slider.h:54` | G_ASSERT 'MinBoneIdx' |
 | 2 | `MinBoneIdx` | `app/client/gd_slider.h:54` | G_ASSERT 'MinBoneIdx' |
 | 2 | `MaxBoneIdx` | `app/client/gd_slider.h:55` | G_ASSERT 'MaxBoneIdx' |
+| 2 | `MaxBoneIdx` | `app/client/gd_slider.h:55` | G_ASSERT 'MaxBoneIdx' |
+| 2 | `MaxBoneIdx` | `app/client/gd_slider.h:55` | G_ASSERT 'MaxBoneIdx' |
+| 2 | `PressedObject` | `app/client/gd_slider.h:84` | FAIL_IF 'PressedObject' |
+| 2 | `PressedObject` | `app/client/gd_slider.h:84` | FAIL_IF 'PressedObject' |
 | 2 | `PressedObject` | `app/client/gd_slider.h:84` | FAIL_IF 'PressedObject' |
 | 2 | `gd_slot_data.h` | `app/client/gd_slot_data.h:17` | d24: header name assumed from the client's gd_slot_data.cpp |
 | 2 | `slot_iface` | `app/client/gd_slot_data.h:49` | the asserts' members; ui_slot_data.cpp's '!slot_render' |
@@ -25478,23 +25647,61 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GadgetShipEquipPipClass` | `app/client/gd_ship_equip_pip.h:26` | agree qwen+sonnet: the base's |
 | 3 | `pip` | `app/client/gd_ship_equip_pip.h:26` | agree: parameter of GadgetShipEquipPipClass |
 | 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: neutral |
+| 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: neutral |
+| 3 | `value` | `app/client/gd_slider.cpp:212` | agree qwen+sonnet: neutral |
+| 3 | `Value` | `app/client/gd_slider.cpp:214` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Value` | `app/client/gd_slider.cpp:214` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Value` | `app/client/gd_slider.cpp:214` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Thumb` | `app/client/gd_slider.h:51` | agree qwen+sonnet: FAIL_IF '!Thumb' |
+| 3 | `Thumb` | `app/client/gd_slider.h:51` | agree qwen+sonnet: FAIL_IF '!Thumb' |
+| 3 | `Thumb` | `app/client/gd_slider.h:51` | agree qwen+sonnet: FAIL_IF '!Thumb' |
+| 3 | `WheelRegion` | `app/client/gd_slider.h:52` | agree qwen+sonnet: FAIL_IF '!WheelRegion' |
+| 3 | `WheelRegion` | `app/client/gd_slider.h:52` | agree qwen+sonnet: FAIL_IF '!WheelRegion' |
 | 3 | `WheelRegion` | `app/client/gd_slider.h:52` | agree qwen+sonnet: FAIL_IF '!WheelRegion' |
 | 3 | `ArrowSize` | `app/client/gd_slider.h:56` | agree qwen+sonnet; was Unknown80 |
+| 3 | `ArrowSize` | `app/client/gd_slider.h:56` | agree qwen+sonnet; was Unknown80 |
+| 3 | `ArrowSize` | `app/client/gd_slider.h:56` | agree qwen+sonnet; was Unknown80 |
+| 3 | `BarCenter` | `app/client/gd_slider.h:60` | agree qwen+sonnet; was UnknownA0 |
+| 3 | `BarCenter` | `app/client/gd_slider.h:60` | agree qwen+sonnet; was UnknownA0 |
 | 3 | `BarCenter` | `app/client/gd_slider.h:60` | agree qwen+sonnet; was UnknownA0 |
 | 3 | `TrackLength` | `app/client/gd_slider.h:65` | agree qwen+sonnet; was UnknownBC |
+| 3 | `TrackLength` | `app/client/gd_slider.h:65` | agree qwen+sonnet; was UnknownBC |
+| 3 | `TrackLength` | `app/client/gd_slider.h:65` | agree qwen+sonnet; was UnknownBC |
+| 3 | `MaxValue` | `app/client/gd_slider.h:67` | agree qwen+sonnet; was UnknownC4 |
+| 3 | `MaxValue` | `app/client/gd_slider.h:67` | agree qwen+sonnet; was UnknownC4 |
 | 3 | `MaxValue` | `app/client/gd_slider.h:67` | agree qwen+sonnet; was UnknownC4 |
 | 3 | `ThumbLength` | `app/client/gd_slider.h:69` | agree qwen+sonnet; was UnknownCC |
+| 3 | `ThumbLength` | `app/client/gd_slider.h:69` | agree qwen+sonnet; was UnknownCC |
+| 3 | `ThumbLength` | `app/client/gd_slider.h:69` | agree qwen+sonnet; was UnknownCC |
+| 3 | `ThumbTravel` | `app/client/gd_slider.h:70` | agree qwen+sonnet; was UnknownD0 |
+| 3 | `ThumbTravel` | `app/client/gd_slider.h:70` | agree qwen+sonnet; was UnknownD0 |
 | 3 | `ThumbTravel` | `app/client/gd_slider.h:70` | agree qwen+sonnet; was UnknownD0 |
 | 3 | `Value` | `app/client/gd_slider.h:71` | agree qwen+sonnet |
+| 3 | `Value` | `app/client/gd_slider.h:71` | agree qwen+sonnet |
+| 3 | `Value` | `app/client/gd_slider.h:71` | agree qwen+sonnet |
+| 3 | `Get_Value` | `app/client/gd_slider.h:72` | agree qwen+sonnet: neutral |
+| 3 | `Get_Value` | `app/client/gd_slider.h:72` | agree qwen+sonnet: neutral |
 | 3 | `Get_Value` | `app/client/gd_slider.h:72` | agree qwen+sonnet: neutral |
 | 3 | `ThumbPos` | `app/client/gd_slider.h:74` | agree qwen+sonnet; was UnknownDC |
+| 3 | `ThumbPos` | `app/client/gd_slider.h:74` | agree qwen+sonnet; was UnknownDC |
+| 3 | `ThumbPos` | `app/client/gd_slider.h:74` | agree qwen+sonnet; was UnknownDC |
+| 3 | `HoverPart` | `app/client/gd_slider.h:75` | agree qwen+sonnet; was UnknownE0 |
+| 3 | `HoverPart` | `app/client/gd_slider.h:75` | agree qwen+sonnet; was UnknownE0 |
 | 3 | `HoverPart` | `app/client/gd_slider.h:75` | agree qwen+sonnet; was UnknownE0 |
 | 3 | `PressedPart` | `app/client/gd_slider.h:76` | agree qwen+sonnet; was UnknownE4 |
+| 3 | `PressedPart` | `app/client/gd_slider.h:76` | agree qwen+sonnet; was UnknownE4 |
+| 3 | `PressedPart` | `app/client/gd_slider.h:76` | agree qwen+sonnet; was UnknownE4 |
+| 3 | `DragStartValue` | `app/client/gd_slider.h:80` | agree qwen+sonnet; was UnknownF4 |
+| 3 | `DragStartValue` | `app/client/gd_slider.h:80` | agree qwen+sonnet; was UnknownF4 |
 | 3 | `DragStartValue` | `app/client/gd_slider.h:80` | agree qwen+sonnet; was UnknownF4 |
 | 3 | `DragOffset` | `app/client/gd_slider.h:81` | agree qwen+sonnet; was UnknownF8 |
+| 3 | `DragOffset` | `app/client/gd_slider.h:81` | agree qwen+sonnet; was UnknownF8 |
+| 3 | `DragOffset` | `app/client/gd_slider.h:81` | agree qwen+sonnet; was UnknownF8 |
 | 3 | `LastMoveTicks` | `app/client/gd_slider.h:83` | agree qwen+sonnet; was Unknown100 |
+| 3 | `LastMoveTicks` | `app/client/gd_slider.h:83` | agree qwen+sonnet; was Unknown100 |
+| 3 | `LastMoveTicks` | `app/client/gd_slider.h:83` | agree qwen+sonnet; was Unknown100 |
+| 3 | `WheelBox` | `app/client/gd_slider.h:87` | agree qwen+sonnet; was Unknown10C |
+| 3 | `WheelBox` | `app/client/gd_slider.h:87` | agree qwen+sonnet; was Unknown10C |
 | 3 | `WheelBox` | `app/client/gd_slider.h:87` | agree qwen+sonnet; was Unknown10C |
 | 3 | `slot` | `app/client/gd_slot_data.h:62` | agree: parameter of Set_Slot |
 | 3 | `Get_Slot` | `app/client/gd_slot_data.h:64` | agree qwen+sonnet; was Unknown_670910 |
@@ -30630,7 +30837,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 4 |
-| kind not stated (old form) | 665 |
+| kind not stated (old form) | 677 |
 | rtti | 2 |
 | string | 6 |
 | thunk | 25 |
@@ -30638,7 +30845,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 2 |
 | thunk C | 9 |
 | thunk confirmed | 157 |
-| thunk probable | 199 |
+| thunk probable | 207 |
 
 | Thunk order | Name | Where |
 |---|---|---|
@@ -30708,6 +30915,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `As_Container` | `app/shared/auxdata/delta.h:79` |
 | probable | `As_Container` | `app/shared/auxdata/delta.h:117` |
 | probable | `Attach` | `app/client/gd_slider.h:38` |
+| probable | `Attach` | `app/client/gd_slider.h:38` |
+| probable | `Attach` | `app/client/gd_slider.h:38` |
 | probable | `Attach_Object` | `app/client/ui_mesh.h:43` |
 | probable | `Build_User_Keys_Map` | `app/client/control_keys_manager.h:153` |
 | probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
@@ -30735,6 +30944,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Fill_Country_Combo` | `app/client/ui_registration.h:204` |
 | probable | `Fill_Year_Combo` | `app/client/ui_registration.h:205` |
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
+| probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
+| probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
+| probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
+| probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:46` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
@@ -30835,6 +31048,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Mask` | `app/client/slot_data_render.h:57` |
 | probable | `Set_Opacity` | `app/client/gd_robj.h:58` |
 | probable | `Set_Proxied_Object` | `app/shared/ro_proxy.h:72` |
+| probable | `Set_Range` | `app/client/gd_slider.h:39` |
+| probable | `Set_Range` | `app/client/gd_slider.h:39` |
 | probable | `Set_Range` | `app/client/gd_slider.h:39` |
 | probable | `Set_Sort_Order` | `app/client/gadget.h:102` |
 | probable | `Set_Sound` | `app/shared/rs_sound.h:26` |

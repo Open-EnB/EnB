@@ -220,15 +220,15 @@ public:
 
 extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
 extern const int Unknown_B8D434;	// 0xB8D434 (100: the repeat delay, ms)  // NAME 1: neutral
-extern const int Unknown_B8D438;	// 0xB8D438 (16: the thumb's least length)  // NAME 1: neutral
+extern const int MinimumThumbLength;	// 0xB8D438  // NAME 2 builder; was Unknown_B8D438: minimum thumb length (16)
 extern const int Unknown_B8D43C;	// 0xB8D43C (2)  // NAME 1: neutral
 extern const int Unknown_B8D444;	// 0xB8D444 (1000: the hold before a drag follows another gadget)  // NAME 1: neutral
 extern const int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the bar)  // NAME 1: neutral
 
 // 0x6705A0: the thumb animation's frame (its length past the least), emitted out of line after 0x670440
-inline float GadgetSlider::Unknown_6705A0()
+float GadgetSlider::Get_Thumb_Frame()
 {
-	float frame = ThumbLength - Unknown_B8D438;
+	float frame = ThumbLength - MinimumThumbLength;  // NAME 2 builder
 	return((frame > 0.0f) ? frame : 0.0f);
 }
 
@@ -245,7 +245,7 @@ void GadgetSlider::Unknown_8C(bool on)
 	if (UnknownC0 == UnknownC8) {
 		on = true;
 	}
-	if (TrackLength < (float)(Unknown_B8D438 - Unknown_B8D43C)) {
+	if (TrackLength < (float)(MinimumThumbLength - Unknown_B8D43C)) {
 		RenderObjGadgetClass::Unknown_8C(true);
 	} else {
 		RenderObjGadgetClass::Unknown_8C(on);
@@ -549,7 +549,7 @@ RenderObjClass *GadgetSlider::Unknown_24(Vector3 *position, float *frame, bool i
 			case 3:
 				if (!Thumb->Is_Hidden()) {
 					object = Thumb;
-					*frame = Unknown_6705A0();
+					*frame = Get_Thumb_Frame();
 				}
 				break;
 			case 1:
@@ -577,12 +577,12 @@ void GadgetSlider::Set_Range(float total, float page, bool a)
 		if (total < 0.0001f) {
 			UnknownC0 = 0.0f;
 			UnknownC8 = 0.0f;
-			float least = Unknown_B8D438;
+			float least = MinimumThumbLength;  // NAME 2 builder: minimum thumb length
 			ThumbLength = MAX(TrackLength, least);
 		} else if (page < 0.0001f) {
 			UnknownC8 = 0.0f;
 			UnknownC0 = total;
-			ThumbLength = Unknown_B8D438;
+			ThumbLength = MinimumThumbLength;
 		} else {
 			UnknownC0 = total;
 			UnknownC8 = page;
@@ -595,7 +595,7 @@ void GadgetSlider::Set_Range(float total, float page, bool a)
 				UnknownC0 = page;
 			}
 			float thumb = page / UnknownC0 * TrackLength;
-			float least = Unknown_B8D438;
+			float least = MinimumThumbLength;  // NAME 2 builder: minimum thumb length
 			if (thumb <= least) {
 				thumb = least;
 			}
@@ -853,7 +853,7 @@ void GadgetSlider::Unknown_670300()
 {
 	FAIL_IF(!Thumb) return;
 
-	Thumb->Set_Animation(ThumbAnim.Peek(), Unknown_6705A0(), 0);
+	Thumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), 0);
 	float offset;
 	if (MaxValue > 0.0f) {
 		offset = Value / MaxValue * ThumbTravel;
@@ -912,8 +912,8 @@ void GadgetSlider::Unknown_670440()
 **	G_ASSERT 'false' line 479, FAIL_IF '!SliderObject' line 733, FAIL_IF '!Thumb' line 854. Byte-exact: 0x66EDE0 (+0x40),
 **	0x66F850 (+0x74), 0x66F8A0 (+0x78), 0x66F8E0 (+0x24: a switch with the cases in the client's order 5, 3, 1),
 **	0x66FC70 (+0xA4: GadgetSliderEvent carries the floor of the value), 0x670230, 0x6702A0, 0x6702D0, 0x670300 (the
-**	inline 0x6705A0 as a ?:), 0x670440. 0x6705A0 (inline, emitted out of line by the client with no callers) and
-**	0x6705E0 (`*this = 0`, no callers) are not written. The constants 0xB8D430-0xB8D448 are ints in .data that the
+**	inline 0x6705A0 as a ?:), 0x670440. 0x6705A0 is exact with an ordinary out-of-line definition;
+**	0x6705E0 (`*this = 0`, no callers) is not written. The constants 0xB8D430-0xB8D448 are ints in .data that the
 **	code reads (fild), not folded: defined here, after their uses. gadget.cpp's last input event 0xBE5EB0 is no longer
 **	static (0x66EF00 reads its key: 0x101 / 0x102 are the wheel's).
 **	0x66EE20 (+0x8C): byte-exact with the base call in an if / else (the client cross-jumps the two calls).
@@ -923,7 +923,7 @@ void GadgetSlider::Unknown_670440()
 
 const int Unknown_B8D430 = 500;
 const int Unknown_B8D434 = 100;
-const int Unknown_B8D438 = 16;
+const int MinimumThumbLength = 16;  // NAME 2 builder; was Unknown_B8D438: minimum thumb length
 const int Unknown_B8D43C = 2;
 const int Unknown_B8D440 = 2;
 const int Unknown_B8D444 = 1000;
