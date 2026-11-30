@@ -86,12 +86,12 @@ KernelClass::~KernelClass()
 	Instance = NULL;
 }
 
-class ENBAssetManager		// NAME 5 [ENBAssetManager]: the client's strings; the object at *0xBDADC0 (its flag +0x4074)
-{
-public:
-	char Unknown0000[0x4074];
-	bool Unknown4074;
-};
+#include "..\shared\enbassetmgr.h"	// ENBAssetManager: its +0x4074 is the base's WW3D_Load_On_Demand (WW3DAssetManager's constructor 0x91C2C0 clears it)
+
+
+
+
+
 ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -115,7 +115,7 @@ KernelClass *KernelClass::Get_Instance()
 bool KernelClass::Cycle_Focus()
 {
 	Next_Focus();
-	return AssetManager->Unknown4074 = true;
+	AssetManager->Set_WW3D_Load_On_Demand(true); return true;
 }
 
 // 0x4432A0: unless the focused task keeps the focus, every task shuts down (and is deleted when

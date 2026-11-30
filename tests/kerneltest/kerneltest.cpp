@@ -39,17 +39,13 @@ void Unknown_42E8A0(KernelEventClass *)
 	Has_Pending = false;
 	fprintf(Out, "event passed on\n");
 }
-// A link-level stand-in, kernel.cpp's opaque view (its flag +0x4074): enbassetmgr.h's class lacks the field, and an instance of it
-// would pull ww3d2's WW3DAssetManager (assetmgr.obj, ww3d.obj) into the link
-class ENBAssetManager
-{
-public:
-	char Unknown0000[0x4074];
-	bool Unknown4074;
-};
-static ENBAssetManager BDADC0;
+// 0xBDADC0's object as raw storage (ENBAssetManager is 0x408C bytes): kernel.cpp only sets its +0x4074, the base's
+// WW3D_Load_On_Demand, through an inline accessor; an ENBAssetManager instance would pull ww3d2's WW3DAssetManager
+// (assetmgr.obj, ww3d.obj) into the link
+class ENBAssetManager;
+static int BDADC0[0x408C / 4];
 extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
-static struct Kerneltest_Asset_Manager { Kerneltest_Asset_Manager() { AssetManager = &BDADC0; } } Kerneltest_Asset_Manager_Set;
+static struct Kerneltest_Asset_Manager { Kerneltest_Asset_Manager() { AssetManager = (ENBAssetManager *)BDADC0; } } Kerneltest_Asset_Manager_Set;
 // WW3DAssetManager::TheInstance (0xBFAEE0): Shutdown calls its slot +0x10, Release_Unused_Assets. This
 // object stands in for it, so ww3d2.lib(assetmgr.obj), and through it ww3d.obj (taskstest.cpp's
 // WW3D::Begin_Render / End_Render), stays out of the link
