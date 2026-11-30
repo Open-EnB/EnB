@@ -24,7 +24,7 @@ char *Sector_Type_To_String(int sector_type);	// 0x84A3B0 (app/common/sector_typ
 class StarbaseReqPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	StarbaseReqPacketClass(int player_id, unsigned char action, int starbase_id);	// 0x8A2D70 (ui_avatar_cust.cpp's 0x551C80: the client's Unknown1138, 10, 0)  // NAME 1 [player_id, action, starbase_id]: after the members they set
+	StarbaseReqPacketClass(int player_id, unsigned char action, int starbase_id);	// 0x8A2D70 (ui_avatar_cust.cpp's 0x551C80: the client's PlayerID, 10, 0)  // NAME 1 [player_id, action, starbase_id]: after the members they set
 	StarbaseReqPacketClass(PacketClass *raw);	// 0x8A2DF0
 	virtual PacketClass *Encode();	// +0x04 0x8A2EB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867F80 (clientstub.cpp l.92)

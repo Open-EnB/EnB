@@ -1248,7 +1248,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 	G_ASSERT(client);
-	unsigned id = --client->Unknown113C;
+	unsigned id = --client->LocalIDCounter;
 
 	G_ASSERT(robj);
 	ClientObjectClass *object = new ClientObjectClass(client, 0x29, id);
@@ -2496,7 +2496,7 @@ EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, Scripte
 	unsigned id;
 	int time;
 	{
-		id = --client->Unknown113C;
+		id = --client->LocalIDCounter;
 		Vector3 hsv(hue, saturation, value);
 		time = duration;
 		effect = Unknown_6E9490(desc_id, id, time, client->Unknown10BC, client, scale, hsv, 1.0f, -1, true);

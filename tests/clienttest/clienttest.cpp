@@ -848,7 +848,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 	}
 	Set_Stub_Focused(false);
 	unsigned ship = client->ShipID;
-	float zmin = client->Unknown10D4.X, zmax = client->Unknown10D4.Y;
+	float zmin = client->ZBand.X, zmax = client->ZBand.Y;
 	int creates = 0, created = 0, removes = 0, removed = 0;
 	int starts = 0, started = 0, set_times = 0, set_timed = 0;
 	while (!Memory->Incoming.empty()) {
@@ -866,7 +866,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			// START (pkstart.cpp: PlayerID): +0x1138 = PlayerID, then REQUEST_TIME 68 and START_ACK 6 (PlayerID) sent
 			int player_id = *(int *)&next[4];
 			starts++;
-			if (client->Unknown1138 == player_id && Memory->Sent.size() == sent + 2 && *(unsigned short *)&Memory->Sent[sent][2] == 68
+			if (client->PlayerID == player_id && Memory->Sent.size() == sent + 2 && *(unsigned short *)&Memory->Sent[sent][2] == 68
 				&& *(unsigned short *)&Memory->Sent[sent + 1][2] == 6 && Memory->Sent[sent + 1].size() >= 8 && *(int *)&Memory->Sent[sent + 1][4] == player_id) {
 				started++;
 			}
@@ -877,7 +877,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
-			if (client->Unknown10C0.Time == correction && client->Unknown10C8 == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
+			if (client->ServerTimeOffset.Time == correction && client->LagAccumulator == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
 				set_timed++;
 			}
 		}
@@ -899,9 +899,9 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			ship = client->ShipID;
 			Trace("state ship id %u", ship);
 		}
-		if (client->Unknown10D4.X != zmin || client->Unknown10D4.Y != zmax) {
-			zmin = client->Unknown10D4.X;
-			zmax = client->Unknown10D4.Y;
+		if (client->ZBand.X != zmin || client->ZBand.Y != zmax) {
+			zmin = client->ZBand.X;
+			zmax = client->ZBand.Y;
 			Trace("state z band %g %g", zmin, zmax);
 		}
 	}
@@ -1079,7 +1079,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 		return;
 	}
 	int clock = client->Unknown10BC;		// what the lag average reads: put back for (3)
-	float lag = client->Unknown10C8;
+	float lag = client->LagAccumulator;
 	int lags = client->Unknown10D0;
 	int toggle = client->Unknown1128;
 	client->Unknown1198 = false;		// client->Bridge is main()'s real one: its Scene NULL, so Do_Frame doesn't call it
@@ -1168,7 +1168,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	client->CurrentView = 0;
 	client->Unknown1128 = toggle;
 	client->Unknown10BC = clock;
-	client->Unknown10C8 = lag;
+	client->LagAccumulator = lag;
 	client->Unknown10D0 = lags;
 	Memory->Received = 0;
 }
@@ -1779,20 +1779,20 @@ static void Test_Chat(SpaceClientClass *client)
 	Trade_Log = "";
 	Memory->Incoming.push_back(Trade_Message(44, 0));
 	client->Process_Packets();
-	Check(Trade_Log == "" && client->Unknown1134 != 44, "TRADE 31 without a trade interface: nothing called");
+	Check(Trade_Log == "" && client->TradePartnerID != 44, "TRADE 31 without a trade interface: nothing called");
 	*(void **)(main + 0x1E4) = fake_trade;
 	for (int type = 0; type <= 7; type++) {
 		Memory->Incoming.push_back(Trade_Message(44, (unsigned char)type));
 		client->Process_Packets();
 		if (type == 0) {
-			Check(client->Unknown1134 == 44, "TRADE 31 type 0: +0x1134 = PartnerID 44");
+			Check(client->TradePartnerID == 44, "TRADE 31 type 0: +0x1134 = PartnerID 44");
 		}
 		if (type >= 2 && type <= 6) {
 			Trade_State((char *)fake_trade);
 		}
 	}
 	Trace("trade calls (main view): %s", Trade_Log.c_str());
-	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->Unknown1134 == 0,
+	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->TradePartnerID == 0,
 		"TRADE 31 in space: types 0-6 to the main view's trade interface (slots +0x58 / +0x5C; 0x5E3130: +0xD8 = 2, the buttons off; 0x5E2F70 / 0x5E3050: +0xDD / +0xDE), 7 ignored, +0x1134 cleared");
 	Trade_Log = "";
 	client->Unknown135C = (UIViewClass *)fake_sbview;

@@ -160,7 +160,7 @@ void UIAnalyzeClass::Unknown_54()
 	Initialize();
 }
 
-static inline int Analyze_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+static inline int Analyze_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x544020
 void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
@@ -332,7 +332,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
 			if (validity && validity->Value == 15) {
-				int player = ((SpaceClientClass *)Client)->Unknown1138; ManufactureActionPacketClass packet(player, 1); ((ClientClass *)Client)->Send_Packet(&packet);
+				int player = ((SpaceClientClass *)Client)->PlayerID; ManufactureActionPacketClass packet(player, 1); ((ClientClass *)Client)->Send_Packet(&packet);
 			}
 		}
 	} else if (IsAnalyzing) {
@@ -645,7 +645,7 @@ void UIAnalyzeClass::Start_Analysis()
 // @0x545D30
 void UIAnalyzeClass::Unknown_545D30()
 {
-	int player = Client->As_Space_Client()->Unknown1138;
+	int player = Client->As_Space_Client()->PlayerID;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Buttons[2]->Unknown_8C(true);
 	Buttons[3]->Unknown_8C(true);

@@ -124,7 +124,7 @@ DeltaContainer *InvDataClass::Unknown_1C()
 			object = Get_Client()->Get_Ship();
 			break;
 		case 17:
-			object = Get_Client()->Find_Object(Get_Client()->Unknown1134);
+			object = Get_Client()->Find_Object(Get_Client()->TradePartnerID);
 			break;
 
 

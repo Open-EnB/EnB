@@ -162,8 +162,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 ** The object 0x793910-0x7944FF: after camctrl_entersector.cpp's <string> initialiser 0x7938F0, ending with its own
 ** at 0x7944E0 (before the state-1 controller's 0x794510). Its own __FILE__ 0xB9E374
 ** (e:\build\beta\G\app\Client\camctrl_land.cpp, FAIL_IFs l.68 / 97 / 116 / 120, G_ASSERT l.74). The start takes
-** its effect id through an inline that returns --Unknown113C (client.h's Next_Local_ID: the value stays in a
-** register; '--Client->Unknown113C' reads it back). 0x793CE0 is functional: the camera half a radius off the
+** its effect id through an inline that returns --LocalIDCounter (client.h's Next_Local_ID: the value stays in a
+** register; '--Client->LocalIDCounter' reads it back). 0x793CE0 is functional: the camera half a radius off the
 ** target towards the ship, looking along (side + up); the ship's spline from there, out 100 then 1000 along the
 ** bent direction, over four seconds (SplinePositionalStateClass).
 */

@@ -236,7 +236,7 @@ bool UIFriendsClass::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(false);
 			if (RestrictedStatus) {
 				RestrictedStatus = false;
-				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
+				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
 			}
 			return(true);
 		case 11:
@@ -245,7 +245,7 @@ bool UIFriendsClass::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(true);
 			if (!RestrictedStatus) {
 				RestrictedStatus = true;
-				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
+				int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
 			}
 			return(true);
 		case 6:
@@ -447,7 +447,7 @@ void UIFriendsClass::Unknown_590E50()
 		if (state) {
 			int length;
 			if (state == 2 && (length = strlen(Unknown0B0->Unknown_64A240())) != 0) {
-				int id = ((ClientClass *)Client)->Unknown1138;
+				int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(Unknown0B0->Unknown_64A240());
 				((ClientClass *)Client)->Send_Packet(&packet);
@@ -585,7 +585,7 @@ void UIFriendsClass::Remove_Selected_Friend()
 	int list_size = PlayersInfo.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
 	FriendsInfoClass *info = PlayersInfo[Selection];
-	int id = ((ClientClass *)Client)->Unknown1138;
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(9, id);
 	packet.Unknown14 = std::string(info->Name.c_str());
 	((ClientClass *)Client)->Send_Packet(&packet);
@@ -594,7 +594,7 @@ void UIFriendsClass::Remove_Selected_Friend()
 // 0x591350
 void UIFriendsClass::Request_Friend_List()
 {
-	int id = ((ClientClass *)Client)->Unknown1138;
+	int id = ((ClientClass *)Client)->PlayerID;
 	ClientChatRequestPacketClass packet(0x18, id);
 	((ClientClass *)Client)->Send_Packet(&packet);
 }
@@ -649,7 +649,7 @@ void UIFriendsClass::Add_Target_As_Friend()
 		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
-		int id = ((ClientClass *)Client)->Unknown1138;
+		int id = ((ClientClass *)Client)->PlayerID;
 		ClientChatRequestPacketClass packet(8, id);
 		packet.Unknown14 = std::string(name.c_str());
 		((ClientClass *)Client)->Send_Packet(&packet);
@@ -674,7 +674,7 @@ void UIFriendsClass::Unknown_591C30()
 			std::string name(member->Name.String);
 			PlayersInfo.size();
 			if (name.length()) {
-				int id = ((ClientClass *)Client)->Unknown1138;
+				int id = ((ClientClass *)Client)->PlayerID;
 				ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(name.c_str());
 				((ClientClass *)Client)->Send_Packet(&packet);

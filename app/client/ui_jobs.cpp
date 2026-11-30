@@ -160,7 +160,7 @@ void UIJobsClass::Unknown_7C(UIViewClass *view, bool arg)
 	}
 }
 
-static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+static inline int Jobs_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x5A2050
 void UIJobsClass::Activate()

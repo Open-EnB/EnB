@@ -288,7 +288,7 @@ int StarbaseViewClass::Render(bool on)
 
 // the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
 inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)((ClientClass *)client)->As_Space_Client())->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
-inline int Unknown_1134(SpaceClientClass *client) { return(client->Unknown1134); }	// NAME 1: neutral (D10)
+inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
 inline int Unknown_84(Unknown5BB320Class *starbase) { return((int)starbase->InterfaceMesh); }	// NAME 1: neutral (D10)
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
@@ -1032,7 +1032,7 @@ bool StarbaseViewClass::Unknown_69F850(int index)
 // 0x69F8F0: interface type made once (5 +0x184, 6 +0x188, 7 the manufacturing window +0x18C, 11 the talk tree
 // +0x190, 8 Jobs, 9 +0x198, 14 AvatarUI, 13 ShipUI; the cases in the client's order) and shown as +0x64; 11 also
 // hands the talk tree to the client and sends STARBASE_REQUEST action 4 with arg
-// (exact: case 11 reads Unknown1138 into a local before the packet's construction, which also settles case 8's registers)
+// (exact: case 11 reads PlayerID into a local before the packet's construction, which also settles case 8's registers)
 void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 {
 	Unknown_69CDE0();
@@ -1082,7 +1082,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
 			Unknown5C = type;
-			int id = client->Unknown1138;
+			int id = client->PlayerID;
 			client->Send_Packet(&StarbaseReqPacketClass(id, 4, arg));
 			break;
 		}

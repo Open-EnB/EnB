@@ -25,7 +25,7 @@ Unknown70E2E0Class::~Unknown70E2E0Class()
 // 0x70E3B0 (inlined into the next three)
 void Unknown70E2E0Class::Update_Height_Above_Ground(const Vector3 &position)
 {
-	HeightMapClass *field = Client->Unknown1144;
+	HeightMapClass *field = Client->HeightMap;
 	float height = field->Get_Height(position);
 	HeightAboveGround = position.Z - height;
 }

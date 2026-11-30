@@ -60,11 +60,11 @@ public:
 };
 
 // The nebula (vtable 0xB07778, 0xB8 bytes; constructor 0x7E87C0, destructor 0x7E9380)
-class NebulaClass : public UnknownObjectInfluenceClass	// NAME 2: its strings 'NEBULA_ROOT' and 'nebula.ini'
+class NebulaInfluenceClass : public UnknownObjectInfluenceClass	// NAME 3 agree qwen+sonnet; was NebulaClass: its strings 'NEBULA_ROOT' and 'nebula.ini'
 {
 public:
-	NebulaClass(ClientClass *client, unsigned id, RenderObjClass *model);	// 0x7E87C0 (CREATE 4: its client, the client's +0x113C decremented, the new model)  // NAME 1 [client, id, model]: what CREATE passes
-	virtual ~NebulaClass();								// +0x00 0x7E9380
+	NebulaInfluenceClass(ClientClass *client, unsigned id, RenderObjClass *model);	// 0x7E87C0 (CREATE 4: its client, the client's +0x113C decremented, the new model)  // NAME 1 [client, id, model]: what CREATE passes
+	virtual ~NebulaInfluenceClass();								// +0x00 0x7E9380
 	virtual bool Unknown_08(const Vector3 &position);	// +0x08 0x7E9560 (the room the camera is in: its fog and the sky box)  // NAME 1 [position]: what it gets
 
 	TypedAABTreeCullSystemClass<RoomClass> RoomTree;	// +0x50 (vtable 0xB0779C)  // NAME 3 agree qwen+sonnet: what it holds

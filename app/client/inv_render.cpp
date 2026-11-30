@@ -237,12 +237,12 @@ TextureClass *InventoryRenderClass::Unknown_34()
 		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688850();
 		InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
-			return(((Unknown831340Class *)item)->Unknown_831840());
+			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
 		}
 		data = Peek_Inv_Data()->Unknown_688830();
 		item = (InvDataPeekItem *)data->Get_Item(slot, false);
 		if (item) {
-			return(((Unknown831340Class *)item)->Unknown_831840());
+			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
 		}
 	}
 	return(0);

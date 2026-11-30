@@ -254,7 +254,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 	switch (key) {
 		case 2:
 		{
-			int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			ClientChatRequestPacketClass packet(0x10, id);
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -263,7 +263,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 		}
 		case 3:
 		{
-			int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			ClientChatRequestPacketClass packet(0x11, id);
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -272,7 +272,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 		}
 		case 4:
 		{
-			int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			ClientChatRequestPacketClass packet(0x0E, id);
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -281,7 +281,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 		}
 		case 5:
 		{
-			int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			ClientChatRequestPacketClass packet(0x14, id);
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -290,7 +290,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 		}
 		case 6:
 		{
-			int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			ClientChatRequestPacketClass packet(0x12, id);
 			packet.Unknown24 = chat->Unknown_5682C0(); (void)Names.size();
 			packet.Unknown14 = Names[Selection];
@@ -328,7 +328,7 @@ void UIRadioAdminClass::Unknown_5E5B10()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ClientChatRequestPacketClass packet(0x1B, id);
 	packet.Unknown24 = chat->Unknown_5682C0();
 	((ClientClass *)Client)->Send_Packet(&packet);

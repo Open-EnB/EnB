@@ -116,7 +116,7 @@ OrbitalObject::~OrbitalObject()
 
 OrbitalObject *OrbitalObject::Create(INIClass &ini, const char *section, ClientClass *client)
 {
-	SplineDatabaseClass *splines = client->Splines;
+	SplineDatabaseClass *splines = client->SplineDatabase;
 	if (ini.Find_Section(section) == NULL) {
 		return(NULL);
 	}
@@ -336,7 +336,7 @@ void OrbitalManager::Load_Orbitals(INIClass &ini)
 	G_ASSERT(ViewInterface);
 	SimpleSceneClass *OrbitalScene = ViewInterface->Unknown_00();
 	G_ASSERT(OrbitalScene);
-	SplineDatabaseClass *splines = Client->Splines;
+	SplineDatabaseClass *splines = Client->SplineDatabase;
 	char name[100];
 	ini.Get_String("ORBITALS", "LIGHTCOLOR", "LightColor.Earth", name, sizeof(name));
 	splines->Get_Color_Curves(name, &LightColor[0], &LightColor[1], &LightColor[2]);

@@ -334,7 +334,7 @@ void TalkTreeInterface::Deactivate()
 		Unknown_64D230(4);
 		Set_NPC_Name(std::string(" "));
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, TALK_TREE_QUIT));
+		int id = sclient->PlayerID; sclient->Send_Packet(&SelectTalkTreePacketClass(id, TALK_TREE_QUIT));
 	}
 	Unknown_64E640();
 	Unknown_64D100();
@@ -623,7 +623,7 @@ void TalkTreeInterface::Unknown_60()
 		int response = SelectedResponse;
 		Unknown150 = false;
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, response));
+		int id = sclient->PlayerID; sclient->Send_Packet(&SelectTalkTreePacketClass(id, response));
 	}
 	if (QuitAction < 0) {
 		Deactivate();

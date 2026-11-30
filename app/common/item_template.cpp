@@ -15,7 +15,7 @@
 #include "vector4.h"
 #include "..\packets\pkitemba.h"
 // 0x831340
-Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
+ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
 	const std::string &name, const std::string &m, const std::string &n) :
 	ItemTemplateID(a),
 	Category(b),
@@ -51,7 +51,7 @@ Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<It
 }
 
 // 0x8316D0
-Unknown831340Class::~Unknown831340Class()
+ItemTemplateClass::~ItemTemplateClass()
 {
 	if (Icon) {
 		Icon->Remove();
@@ -62,7 +62,7 @@ Unknown831340Class::~Unknown831340Class()
 }
 
 // 0x831840
-TextureClass *Unknown831340Class::Unknown_831840()
+TextureClass *ItemTemplateClass::Get_Icon_Texture()
 {
 	if (!Icon) {
 		return(0);
@@ -77,9 +77,9 @@ TextureClass *Unknown831340Class::Unknown_831840()
 }
 
 // 0x8318B0: ClientClass's item template list's Find, inlined
-Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
+ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
 {
-	HashNodeClass<Unknown831340Class *> *node = client->Unknown831340List.Find(item_template_id);
+	HashNodeClass<ItemTemplateClass *> *node = client->ItemTemplateList.Find(item_template_id);
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -109,7 +109,7 @@ void Parse_Matrix(Matrix3D &transform, const char *text)	// NAME 3 agree qwen+so
 ** Notes (reconstruction)
 **
 ** The object after circbuff.cpp (0x830B60-0x830FA0 area), client 0x831340-0x831A6F: ClientClass's item templates
-** (client.h's Unknown831340Class, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
+** (client.h's ItemTemplateClass, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
 ** adds), their lookup 0x8318B0 and 0x831950 (cbasset.ini's Mount transform). No __FILE__ or RTTI in the window: the
 ** file name is PROVISIONAL (D137). 0x8316B0 is the compiler's atexit destructor of the constructor's static
 ** INIClass (0xBF3278, guard 0xBF3270).

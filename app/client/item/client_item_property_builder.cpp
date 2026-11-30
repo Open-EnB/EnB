@@ -1,5 +1,5 @@
 #include "..\aux_item.h"	// the item family's constructors (0x529580 numbers them)
-#include "client_item_property_builder.h"	// Unknown831340Class (0x831840): client.h's item template, through inv_data.h
+#include "client_item_property_builder.h"	// ItemTemplateClass (0x831840): client.h's item template, through inv_data.h
 #include "..\ui_item_examination_property_router.h"
 #include "..\..\shared\g_assert.h"
 ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot) :
@@ -31,7 +31,7 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	std::string maker2 = Item->Unknown34;
 	router.Route(ClientItemPropertyNameClass::Create(name));
 	router.Route(ClientItemPropertyCategoryClass::Create(Unknown_Item_Unknown08(Item)));
-	router.Route(ClientItemPropertyIconClass::Create(Create_Get(((Unknown831340Class *)Item)->Unknown_831840())));
+	router.Route(ClientItemPropertyIconClass::Create(Create_Get(((ItemTemplateClass *)Item)->Get_Icon_Texture())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
 	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
 		int id = Item->Unknown08; int type = Item->Level; router.Route(ClientItemPropertyTypeClass::Create(type, value, id));	// NAME 1 [id, type]: neutral; both branches start with the same loads, which VC6 hoists above the branch as the client has them

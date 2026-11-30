@@ -20410,5 +20410,54 @@
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7InputUnknownAE7160Class@@6B@",
   "replaces": "??_7InputUnknownAE7160Class@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x728AE0",
+  "symbol": "??1?$HashListClass@PAVItemTemplateClass@@VHashDefaultUserClass@@$0BAB@@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAE@XZ",
+  "replaces": "??1?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAE@XZ"
+ },
+ {
+  "address": "0x728F60",
+  "symbol": "??1?$List@PAV?$DataNode@PAVItemTemplateClass@@@@@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$List@PAV?$DataNode@PAVUnknown831340Class@@@@@@UAE@XZ",
+  "replaces": "??1?$List@PAV?$DataNode@PAVUnknown831340Class@@@@@@UAE@XZ"
+ },
+ {
+  "address": "0x7290F0",
+  "symbol": "?Remove@?$HashListClass@PAVItemTemplateClass@@VHashDefaultUserClass@@$0BAB@@@QAEXPAV?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Remove@?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAEXPAV?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@@Z",
+  "replaces": "?Remove@?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAEXPAV?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@@Z"
+ },
+ {
+  "address": "0x729260",
+  "symbol": "??0?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@QAE@PAVItemTemplateClass@@I@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??0?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@QAE@PAVUnknown831340Class@@I@Z",
+  "replaces": "??0?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@QAE@PAVUnknown831340Class@@I@Z"
+ },
+ {
+  "address": "0x7292A0",
+  "symbol": "??_G?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@UAEPAXI@Z",
+  "replaces": "??_G?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x7292D0",
+  "symbol": "??1?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@UAE@XZ",
+  "replaces": "??1?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@UAE@XZ"
+ },
+ {
+  "address": "0x729320",
+  "symbol": "?Add@?$HashListClass@PAVItemTemplateClass@@VHashDefaultUserClass@@$0BAB@@@QAEPAV?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@PAV2@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Add@?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAEPAV?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@PAV2@@Z",
+  "replaces": "?Add@?$HashListClass@PAVUnknown831340Class@@VHashDefaultUserClass@@$0BAB@@@QAEPAV?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@PAV2@@Z"
+ },
+ {
+  "address": "0xB02DFC",
+  "symbol": "??_7?$HashNodeClass@PAVItemTemplateClass@@VHashDefaultUserClass@@@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@6B@",
+  "replaces": "??_7?$HashNodeClass@PAVUnknown831340Class@@VHashDefaultUserClass@@@@6B@",
+  "kind": "vtable"
  }
 ]

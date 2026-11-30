@@ -9,7 +9,7 @@
 #include "fontmanager.h"
 #include "aux_shipinv.h"	// the ship inventory's and item constructors (0x68BE10 / 0x68BE50 number them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830)
-class Unknown831340Class { public: class TextureClass *Unknown_831840(); char Unknown00[0x14]; std::string Name; char Unknown24[0x48 - 0x24]; int TechLevel; };	// client.h's item template (item_template.cpp), as far as this file reads it
+class ItemTemplateClass { public: class TextureClass *Get_Icon_Texture(); char Unknown00[0x14]; std::string Name; char Unknown24[0x48 - 0x24]; int TechLevel; };	// client.h's item template (item_template.cpp), as far as this file reads it	// NAME 3 agree qwen+sonnet; was Unknown_831840
 typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
 class InvDataClass { public: Unknown688830Class *Unknown_688830(); Unknown688830Class *Unknown_688850(); };	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
 class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual InvDataClass *Unknown_10(); };	// NAME 2 builder: slot_data_render.h's
@@ -39,7 +39,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 	int slot = Unknown20;	// NAME 1 [slot, data, item, count]: neutral
 	if (slot != -1) {
 		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
-		Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+		ItemTemplateClass *item = (ItemTemplateClass *)data->Get_Item(slot, false);
 		if (!data->Status) {
 			force = true;
 		}
@@ -49,7 +49,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			Unknown831340Class *other = (Unknown831340Class *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
+			ItemTemplateClass *other = (ItemTemplateClass *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
 			if (!data->Status) {
 				force = true;
 			}
@@ -83,14 +83,14 @@ TextureClass *InventoryManuRenderClass::Unknown_34()
 	int slot = Unknown20;
 	if (slot != -1) {
 		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688850();
-		Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+		ItemTemplateClass *item = (ItemTemplateClass *)data->Get_Item(slot, false);
 		if (item) {
-			return(item->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 		data = Peek_Inv_Data()->Unknown_688830();
-		item = (Unknown831340Class *)data->Get_Item(slot, false);
+		item = (ItemTemplateClass *)data->Get_Item(slot, false);
 		if (item) {
-			return(item->Unknown_831840());
+			return(item->Get_Icon_Texture());
 		}
 	}
 	return(0);
@@ -122,7 +122,7 @@ const char *InventoryManuRenderClass::Unknown_28(std::string *string)
 	SlotDataRenderClass::Unknown_28(string);
 	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
 	int slot = Unknown20;
-	Unknown831340Class *item = (Unknown831340Class *)data->Get_Item(slot, false);
+	ItemTemplateClass *item = (ItemTemplateClass *)data->Get_Item(slot, false);
 	if (item) {
 		*string += item->Name;
 		*string += "\n";

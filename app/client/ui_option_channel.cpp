@@ -226,7 +226,7 @@ void UIOptionChannelClass::Unknown_5C93B0()
 // 0x5C9580
 void UIOptionChannelClass::Join_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = channel;
 	packet.Unknown34 = std::string(" ");
@@ -236,7 +236,7 @@ void UIOptionChannelClass::Join_Channel(std::string channel)
 // 0x5C9740
 void UIOptionChannelClass::Leave_Channel(std::string channel)
 {
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(7, id);
 	packet.Unknown24 = channel;
 	((ClientClass *)Client)->Send_Packet(&packet);

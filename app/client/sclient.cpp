@@ -1001,7 +1001,7 @@ void SpaceClientClass::Unknown_743290()
 // 0x744260 (placed in the blank run after Do_Frame, before 0x744C10: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()
 {
-	WWPROFILE("SClient::Process_AI"); Unknown86CList.First_Valid();
+	WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();
 
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
@@ -1029,12 +1029,12 @@ void SpaceClientClass::Process_AI()
 
 	// the third list's records against the main view's camera position: those that refuse go
 	Vector3 position = ((RenderObjClass *)MainView->Unknown_7C())->Get_Position();
-	HashNodeClass<Unknown86CRecordClass *> *rnode = Unknown86CList.First_Valid();
+	HashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();
 	while (rnode && rnode->Next()) {
 		HashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();
 		Unknown86CRecordClass *record = rnode->Get_Record();
 		if (!record->Unknown_08(position)) {
-			Unknown86CList.Remove(rnode);
+			InfluenceList.Remove(rnode);
 			delete record;
 		}
 		rnode = next;
@@ -1326,7 +1326,7 @@ void SpaceClientClass::Unknown_745750()
 		Unknown_6E6A90(effect);
 		enode = next;
 	}
-	Unknown_Delete_Records(Unknown86CList);
+	Unknown_Delete_Records(InfluenceList);
 	Unknown_755600();
 	std::hash_map<unsigned, AvatarClass *>::iterator it;
 	for (it = Unknown1394.begin(); it != Unknown1394.end(); it++) {
@@ -1353,7 +1353,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, turn, tilt, move_direction, fixed_speed);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, turn, tilt, move_direction, fixed_speed);
 	}
 }
 
@@ -1362,7 +1362,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, level, auto_level);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, level, auto_level);
 	}
 }
 
@@ -1391,7 +1391,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -1400,7 +1400,7 @@ void SpaceClientClass::Unknown_745DD0()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, true, true);
 	}
 }
 
@@ -2521,7 +2521,7 @@ bool SpaceClientClass::Unknown_745FF0(const char *text)
 				help = false;
 			}
 			if (ok) {
-				int id = Unknown1138; ClientChatRequestPacketClass packet(type, id);
+				int id = PlayerID; ClientChatRequestPacketClass packet(type, id);
 				if (person != NULL) {
 					packet.Unknown14 = std::string(person);
 				}
@@ -2820,7 +2820,7 @@ bool Unknown_747990(const char *text, std::string &reason, bool *quit)	// NAME 1
 // when the command quits
 bool SpaceClientClass::Unknown_747AF0(const std::string &reason, bool quit)
 {
-	int id = Unknown1138;
+	int id = PlayerID;
 	Unknown138C = 1;
 	LogoffRequestPacketClass packet(id); Send_Packet(&packet);
 	if (quit) {
@@ -3277,7 +3277,7 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 	if (avatar) {
 		avatar->Unknown_781760(message.c_str());
-		int id = Unknown1138; ClientChatRequestPacketClass packet(1, id);
+		int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 		packet.Unknown14 = name;
 		packet.Unknown_878D90(avatar->Get_Chat_Stream());
 		packet.Unknown34 = message;
@@ -3315,7 +3315,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 		if (avatar) {
 			char *message = buffer + skip;
 			avatar->Unknown_781760(message);
-			int id = Unknown1138; ClientChatRequestPacketClass packet(1, id);
+			int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 			packet.Unknown14 = std::string(ChatPanel->Unknown1D8.c_str());
 			packet.Unknown_878D90(avatar->Get_Chat_Stream());
 			packet.Unknown34 = std::string(message);
@@ -4075,7 +4075,7 @@ void SpaceClientClass::Unknown_74BB50(int type)
 	}
 	if (Connection) {
 		;
-		Connection->Send_Packet(&LogoffRequestPacketClass(Unknown1138));
+		Connection->Send_Packet(&LogoffRequestPacketClass(PlayerID));
 	}
 	Unknown138C = type;
 }
@@ -5767,7 +5767,7 @@ void SpaceClientClass::Render()
 		return;
 	}
 	if (Unknown14F0) {
-		Send_Packet(&ClientChatRequestPacketClass(0x1E, Unknown1138));
+		Send_Packet(&ClientChatRequestPacketClass(0x1E, PlayerID));
 		Unknown14F0 = false;
 	}
 	if (Unknown1198 && !Unknown1388) {
@@ -5828,7 +5828,7 @@ void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)
 {
 	if (request) {
 		if (!Unknown1324) {
-			int id = Unknown1138;
+			int id = PlayerID;
 			Send_Packet(&StarbaseReqPacketClass(id, 0, starbase_id));
 		}
 	} else if (!Unknown135C) {
@@ -5853,7 +5853,7 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
 			if (LoadingView) {
 				LoadingView->Unknown_692160();
 			}
-			int id = Unknown1138;
+			int id = PlayerID;
 			Send_Packet(&StarbaseReqPacketClass(id, 1, Unknown1324));
 		}
 	} else if (Unknown135C && starbase_id == Unknown1324) {

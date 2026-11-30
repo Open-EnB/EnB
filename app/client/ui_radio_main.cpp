@@ -244,7 +244,7 @@ void UIRadioMainClass::Unknown_5EA370()
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
 	packet.Unknown24 == "";	// a dead comparison (D130; not the client's): it spends VC6's inline budget, so the assignment's assign and the temporary's _Eos stay out of line as the client's
 	packet.Unknown24 = std::string("");
@@ -257,7 +257,7 @@ void UIRadioMainClass::Unknown_5EA550()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(0x15, id);
 	packet.Unknown34 = std::string("none");
 	packet.Unknown24 = chat->Unknown_5682C0();
@@ -274,7 +274,7 @@ void UIRadioMainClass::Leave_Channel()
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+		int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);

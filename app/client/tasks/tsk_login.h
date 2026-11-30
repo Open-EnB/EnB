@@ -166,9 +166,9 @@ public:
 	char Unknown1094[0x1098 - 0x1094];					// +0x1094
 	LoginTicketInfoClass Ticket_Info;					// +0x1098 NAME 1: what the ticket packet's handler 0x76B170 fills
 	// +0x1134: Ticket_Info's tail padding (LoginTicketInfoClass is 0xA0 bytes)
-	bool ReferralAvailable;									// +0x1138: cleared by referrer results 1 and 2	// NAME 3 agree qwen+sonnet; was Unknown1138
+	bool ReferralAvailable;									// +0x1138: cleared by referrer results 1 and 2	// NAME 3 agree qwen+sonnet; was PlayerID
 	char Unknown1139[0x113C - 0x1139];					// +0x1139
-	int ReferralPoints;									// +0x113C: the login packet's +0xB4 less its +0xB8 (0x76B170)	// NAME 3 agree qwen+sonnet; was Unknown113C
+	int ReferralPoints;									// +0x113C: the login packet's +0xB4 less its +0xB8 (0x76B170)	// NAME 3 agree qwen+sonnet; was LocalIDCounter
 	int Referrer_Result;								// +0x1140 NAME 1: the referrer response's 'Result='
 	char Unknown1144[0x1148 - 0x1144];					// +0x1144
 };

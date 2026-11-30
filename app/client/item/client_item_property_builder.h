@@ -63,7 +63,7 @@ class InvDataPeekItem  // NAME 3 agree qwen+sonnet; was Unknown688830Item: neutr
 {
 public:
 	const RefCountPtr<ItemInfoClass> &Get_Template_Info() const { return(TemplateInfo); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	// (0x831840 is client.h's item template's Unknown_831840: callers cast)																		// 0x831840 (its +0x10, with a reference)  // NAME 1: neutral (D10)
+	// (0x831840 is client.h's item template's Get_Icon_Texture: callers cast)																		// 0x831840 (its +0x10, with a reference)  // NAME 1: neutral (D10)
 	char Unknown00[0x08];
 	int Unknown08;																						// +0x08 (0x529810's)  // NAME 1: neutral
 	char Type[0x14 - 0x0C];	// NAME 3 agree qwen+sonnet; was Unknown0C

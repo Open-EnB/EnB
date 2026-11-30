@@ -222,7 +222,7 @@ void UIManuClass::Unknown_7C(UIViewClass *view, bool arg)
 void UIManuClass::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->Unknown1138, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -266,7 +266,7 @@ void UIManuClass::Activate()
 	}
 }
 
-static inline int Manu_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as the client's inline accessor
+static inline int Manu_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as the client's inline accessor
 void UIManuClass::Deactivate()
 {
 	State = UI_CLOSED;
@@ -947,7 +947,7 @@ void UIManuClass::Unknown_5B2FE0()
 		UIManuCategoriesClass *categories = Unknown_Find_Set_List<UIManuCategoriesClass>((DeltaContainer *)TargetAuxData, name);
 		if (categories) {
 			int id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;
-			int player = Client->As_Space_Client()->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
+			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
 			Clear_List();
 			Unknown0BAD = false;
 			Update_Filter_Buttons();
@@ -1042,7 +1042,7 @@ void UIManuClass::Unknown_5B3850()
 void UIManuClass::Unknown_5B39B0(int item_id)
 {
 	if (item_id != -1) {
-		int player = Client->As_Space_Client()->Unknown1138;
+		int player = Client->As_Space_Client()->PlayerID;
 		((ClientClass *)Client)->Send_Packet(&ManufactureSetItemIDPacketClass(player, item_id));
 		Unknown0BA4 = 1;
 		PendingItemId = item_id;
@@ -1053,7 +1053,7 @@ void UIManuClass::Unknown_5B39B0(int item_id)
 void UIManuClass::Start_Manufacture()
 {
 	if (Unknown0B80[3] >= 0) {
-		int player = Client->As_Space_Client()->Unknown1138;
+		int player = Client->As_Space_Client()->PlayerID;
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 2));
 		Unknown0BA4 = 2;
 		Unknown0BA8 = Unknown_AF2D18;
@@ -1283,7 +1283,7 @@ void UIManuClass::Unknown_5B4680()
 // NOT EXACT: register (as 0x5B2480) (0x5B4850)
 void UIManuClass::Unknown_5B4850()
 {
-	int player = Client->As_Space_Client()->Unknown1138;
+	int player = Client->As_Space_Client()->PlayerID;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Unknown0CC[6]->Enable(false);
 	RefCountPtr<FontSys> go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
@@ -1509,7 +1509,7 @@ void UIManuClass::Unknown_5B4B10()
 	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
-Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
+ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
 // 0x5B5CD0
 static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
 {
@@ -1525,7 +1525,7 @@ static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisp
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	Unknown831340Class *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }
@@ -1757,7 +1757,7 @@ void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 	} if (source == USER_INPUT) {
 		unsigned int bit = 1 << (tech_level - 1);
 		ClientClass *client = (ClientClass *)Client;
-		ManufactureSetTechLevelFilterPacketClass packet(client->Unknown1138, on, bit);
+		ManufactureSetTechLevelFilterPacketClass packet(client->PlayerID, on, bit);
 		((ClientClass *)Client)->Send_Packet(&packet);
 		FilterRequestCount++; if (FilterRequestCount > MaxFilterRequests) {
 			Unknown_5B6D30();
@@ -1793,7 +1793,7 @@ void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 void UIManuClass::Unknown_5B6A80(bool on, int source)
 {
 	if (source == USER_INPUT) {
-		int player = ((ClientClass *)Client)->Unknown1138;
+		int player = ((ClientClass *)Client)->PlayerID;
 		ManufactureSetTechLevelFilterPacketClass packet(player, on, 0x1FF);
 		((ClientClass *)Client)->Send_Packet(&packet);
 		FilterRequestCount++;
@@ -1860,7 +1860,7 @@ void UIManuClass::Unknown_5B6D30()
 **	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
 **	names, as co.cpp's Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
 **	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
-**	+0x1138 (ClientClass::Unknown1138).
+**	+0x1138 (ClientClass::PlayerID).
 **
 **	The target's texts 0x5B4B10 (lines 1473-1495) and 0x5B5320 (1625-1646) read the money and float fields through
 **	aux_roots.h, included on a blank line before them; 0x5B5320's static helpers 0x5B5CD0 (the target's item name,

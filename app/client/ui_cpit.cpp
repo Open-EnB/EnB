@@ -383,7 +383,7 @@ void CockpitInterface::Unknown_54()
 
 // (inline: the client reads these before the other arguments of the packets' constructors)
 inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1 neutral [client 3 agree]: neutral (D10)
-inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->Unknown1138); }	// NAME 1: neutral (D10)
+inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->PlayerID); }	// NAME 1: neutral (D10)
 
 // sound_manager.cpp's sound manager (the global 0xBE82A4), as far as the damage texts call it (cpacket.cpp declares it too)
 class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
@@ -1186,7 +1186,7 @@ void CockpitInterface::Unknown_581E60()
 
 
 	FAIL_IF(!current_target) return;
-	((ClientClass *)Client)->Send_Packet(&SkillStringRqPacketClass(((ClientClass *)Client)->Unknown1138, 0));
+	((ClientClass *)Client)->Send_Packet(&SkillStringRqPacketClass(((ClientClass *)Client)->PlayerID, 0));
 }
 // 0x581F90
 void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)

@@ -484,7 +484,7 @@ void MainViewClass::Unknown_50CF70()
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-static inline bool Unknown_50D060_Helper(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->Unknown10FA); }	// NAME 3 agree qwen+sonnet [client]; was c: neutral (D10)
+static inline bool Unknown_50D060_Helper(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// NAME 3 agree qwen+sonnet [client]; was c: neutral (D10)
 void MainViewClass::Unknown_50D060()
 {
 	float old_near, old_far;
@@ -649,7 +649,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 {
 	WWPROFILE("MainView::Render_Space_Mode");
 	Update(Camera, false);
-	WW3DErrorType error = WW3D::Begin_Render(Get_Client()->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(Get_Client()->SwapBackdrop, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -668,7 +668,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	float budget = (float)PolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Get_Client()->Unknown10FA) {
+	if (Get_Client()->SwapBackdrop) {
 		Render_Stars();
 		Unknown_50CE00(near2, far2);
 		Unknown_50D060();
@@ -694,7 +694,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		under = Land->Has_Sea() && Land->Get_Sea_Level() > position.Z;
 		Update(Camera, under);
 	}
-	WW3DErrorType error = WW3D::Begin_Render(!Get_Client()->Unknown10FA, true);
+	WW3DErrorType error = WW3D::Begin_Render(!Get_Client()->SwapBackdrop, true);
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
@@ -713,7 +713,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	float budget = (float)LandPolyBudget - cost;
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
-	if (Get_Client()->Unknown10FA) {
+	if (Get_Client()->SwapBackdrop) {
 		if (!under) {
 			Unknown_50D060();
 			Render_Stars();
@@ -894,7 +894,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 // The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
-static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->Unknown10BC) + client->Unknown10C0; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
+static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->Unknown10BC) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
 static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
 // NOT EXACT: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
@@ -919,14 +919,14 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			((ENBSceneClass *)Scene)->Unknown_75F690(sundir, camera->Get_Position());
 			Scene->Set_Ambient_Light(Orbitals->Unknown58);
 			Scene->Set_Fog_Enable(false);
-			if (Get_Client()->Unknown10F8) {
+			if (Get_Client()->LightBackdrop) {
 				Unknown110->Set_Ambient_Light(Orbitals->Unknown58);
 			} else {
 				Vector3 ambient(0.5f, 0.5f, 0.5f);	Unknown110->Set_Ambient_Light(ambient);
 			}
 			Unknown110->Set_Fog_Color(sky);
-			float fognear = Get_Client()->Unknown10EC;
-			float fogfar = Get_Client()->Unknown10F0;
+			float fognear = Get_Client()->FogNear;
+			float fogfar = Get_Client()->FogFar;
 			if (fogfar - fognear > 10.0f) {
 				Scene->Set_Fog_Enable(true);
 				Scene->Set_Fog_Range(fognear, fogfar);
@@ -978,21 +978,21 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			if (under) {
 				Scene->Set_Fog_Range(SeaFogNear, SeaFogFar);
 			} else {
-				Scene->Set_Fog_Range(Get_Client()->Unknown10EC, Get_Client()->Unknown10F0);
+				Scene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);
 			}
 		}
 		break;
 	case 5:
 		Unknown110->Set_Fog_Color(sky);
 		Scene->Set_Ambient_Light(Orbitals->Unknown58);
-		if (Get_Client()->Unknown10F8) {
+		if (Get_Client()->LightBackdrop) {
 			Unknown110->Set_Ambient_Light(Orbitals->Unknown58);
 		} else {
 			Vector3 ambient(0.5f, 0.5f, 0.5f);	Unknown110->Set_Ambient_Light(ambient);
 		}
 		Scene->Set_Fog_Color(sky);
 		Scene->Set_Fog_Enable(true);
-		Scene->Set_Fog_Range(Get_Client()->Unknown10EC, Get_Client()->Unknown10F0);
+		Scene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);
 		Unknown138->Update_Wind(hours * Wind);
 		break;
 	default:
@@ -1035,7 +1035,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		break;
 	}
 	Unknown110->Set_Fog_Enable(Get_Client()->Unknown10F9);
-	Unknown110->Set_Fog_Range(Get_Client()->Unknown10FC, Get_Client()->Unknown1100);
+	Unknown110->Set_Fog_Range(Get_Client()->BackdropFogNear, Get_Client()->BackdropFogFar);
 	Unknown144[0]->Set_Diffuse(sun);
 	sun = Orbitals->Unknown20;
 	for (int i = 0; i < 4; i++) {
@@ -1092,7 +1092,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		Scene->Add_Render_Object(Unknown144[0].Peek());
 		Vector3 shadow_dir = -Orbitals->Unknown20;	ProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectionManager;	projectors->Set_Shadow_Light_Direction(shadow_dir);
 		((ENBSceneClass *)Scene)->Apply_Projectors(Camera);
-		if (Get_Client()->Unknown10F8) {
+		if (Get_Client()->LightBackdrop) {
 			Vector3 dir;		// one vector for both (the client: one slot, its X kept in st(0) across Get_Diffuse's null test)
 			Unknown144[0]->Get_Spot_Direction(dir);
 			Unknown164->Set_Spot_Direction(dir);

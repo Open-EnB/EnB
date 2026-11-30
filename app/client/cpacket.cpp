@@ -131,7 +131,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StartPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown1138 = PlayerID;
+	sclient->PlayerID = PlayerID;
 	sclient->Unknown_745160();
 	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());
@@ -230,7 +230,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 	obj->Unknown_04(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
-		NebulaClass *nebula = new NebulaClass(sclient, --sclient->Unknown113C, robj);
+		NebulaInfluenceClass *nebula = new NebulaInfluenceClass(sclient, --sclient->LocalIDCounter, robj);
 		nebula->Unknown_10(GameID);
 		sclient->Add_Unknown86C(nebula);
 		RenderObjClass *null_obj = new Null3DObjClass("NULL");
@@ -377,10 +377,10 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 	WWPROFILE("SimplePositionalUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!(Position.Is_Valid() && Orientation.Is_Valid() && Velocity.Is_Valid())) return(true);
-	TimeStamp = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	TimeStamp = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	float delta = (float)(int)(sclient->Unknown10BC - TimeStamp);
-	Lag_Add(sclient->Unknown10C8, sclient->Unknown10D0, sclient->Unknown10CC, delta);
-	if (fabs(sclient->Unknown10C8 / sclient->Unknown10CC) > 50.0 && sclient->Unknown10D0 > 64) {
+	Lag_Add(sclient->LagAccumulator, sclient->Unknown10D0, sclient->Unknown10CC, delta);
+	if (fabs(sclient->LagAccumulator / sclient->Unknown10CC) > 50.0 && sclient->Unknown10D0 > 64) {
 		sclient->Unknown_728180();
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
@@ -407,10 +407,10 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 	WWPROFILE("AdvancedPositionalUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!(Position.Is_Valid() && Orientation.Is_Valid() && WWMath::Is_Valid_Float(CurrentSpeed) && ImpartedVelocity.Is_Valid())) return(true);
-	TimeStamp = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	TimeStamp = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	float delta = (float)(int)(sclient->Unknown10BC - TimeStamp);
-	Lag_Add(sclient->Unknown10C8, sclient->Unknown10D0, sclient->Unknown10CC, delta);
-	if (fabs(sclient->Unknown10C8 / sclient->Unknown10CC) > 50.0 && sclient->Unknown10D0 > 64) {
+	Lag_Add(sclient->LagAccumulator, sclient->Unknown10D0, sclient->Unknown10CC, delta);
+	if (fabs(sclient->LagAccumulator / sclient->Unknown10CC) > 50.0 && sclient->Unknown10D0 > 64) {
 		sclient->Unknown_728180();
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
@@ -460,7 +460,7 @@ bool PlanetPositionalUpdatePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("PlanetPositionalUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	TimeStamp = (DurationClass((unsigned)TimeStamp) - sclient->Unknown10C0).Get();
+	TimeStamp = (DurationClass((unsigned)TimeStamp) - sclient->ServerTimeOffset).Get();
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		if (!object->PositionalState) {
@@ -581,7 +581,7 @@ bool ComponentPositionalUpdatePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ComponentPositionalUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	TimeStamp = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	TimeStamp = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	ClientObjectClass *obj = sclient->Find_Object(GameID);
 	if (!obj) return(true);
 	G_ASSERT(obj->Is_Component());
@@ -609,7 +609,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ObjectEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return(true);
@@ -637,7 +637,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("PointEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass((unsigned)TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass((unsigned)TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return(true);
@@ -664,7 +664,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ObjectToObjectEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
@@ -702,7 +702,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ObjectToEffectEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
@@ -753,7 +753,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 {
 	WWPROFILE("ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);
 	FAIL_IF(!effect) return(true);
@@ -792,7 +792,7 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ObjectToPointEffectPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	int time = (DurationClass(TimeStamp) - sclient->Unknown10C0).Get();
+	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
@@ -899,13 +899,13 @@ bool AuxDataPacketClass::Process_Packet(void *instance)
 	WWPROFILE("AuxDataPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (GameID == 0) {
-		DurationClass base(sclient->Unknown10C0);
+		DurationClass base(sclient->ServerTimeOffset);
 		sclient->AuxData->Decode(LinearBuffer(Data, Size, 0x400, false), base);
 		return(true);
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		((DeltaContainer *)object->AuxData)->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->Unknown10C0));
+		((DeltaContainer *)object->AuxData)->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
 	}
 	return(true);
 }
@@ -916,7 +916,7 @@ bool AuxDataPlayerVarPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("AuxDataPlayerVarPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->PlayerVarAuxData[GameID]->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->Unknown10C0));
+	sclient->PlayerVarAuxData[GameID]->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
 	return(true);
 }
 
@@ -1229,8 +1229,8 @@ bool ItemBasePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ItemBasePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	HashNodeClass<Unknown831340Class *> *inode = sclient->Unknown831340List.Find(ItemTemplateID);
-	if (!inode) { sclient->Unknown831340List.Add(new Unknown831340Class(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Unknown30, Unknown40), ItemTemplateID); } else {
+	HashNodeClass<ItemTemplateClass *> *inode = sclient->ItemTemplateList.Find(ItemTemplateID);
+	if (!inode) { sclient->ItemTemplateList.Add(new ItemTemplateClass(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Unknown30, Unknown40), ItemTemplateID); } else {
 		G_ASSERT(ItemType == inode->Get()->Get_Item_Type());
 		G_ASSERT(Name == inode->Get()->Get_Name());
 	}
@@ -1261,8 +1261,8 @@ bool SetZBandPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetZBandPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown10D4.X = Min;
-	sclient->Unknown10D4.Y = Max;
+	sclient->ZBand.X = Min;
+	sclient->ZBand.Y = Max;
 	return(true);
 }
 
@@ -1271,10 +1271,10 @@ bool SetBBoxPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetBBoxPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown10DC.X = XMin[0];
-	sclient->Unknown10DC.Y = XMin[1];
-	sclient->Unknown10E4.X = XMax[0];
-	sclient->Unknown10E4.Y = XMax[1];
+	sclient->MinBounds.X = XMin[0];
+	sclient->MinBounds.Y = XMin[1];
+	sclient->MaxBounds.X = XMax[0];
+	sclient->MaxBounds.Y = XMax[1];
 	return(true);
 }
 
@@ -1332,7 +1332,7 @@ bool SplinePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SplinePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	SplineDatabaseClass *splines = sclient->Splines;
+	SplineDatabaseClass *splines = sclient->SplineDatabase;
 	splines->Unpack(Block);
 	return(true);
 }
@@ -1352,12 +1352,12 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
 	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
 	State_Blend_Time = rtt.Get();
-	sclient->Unknown10C0 = correction;
+	sclient->ServerTimeOffset = correction;
 	sclient->Unknown10D0 = 0;
-	sclient->Unknown10C8 = 0;
+	sclient->LagAccumulator = 0;
 	if (sclient->DebugMode) {
 		char buffer[256];
-		sprintf(buffer, "rtt = %u  correction = %d", rtt.Get(), sclient->Unknown10C0.Get());
+		sprintf(buffer, "rtt = %u  correction = %d", rtt.Get(), sclient->ServerTimeOffset.Get());
 		sclient->Unknown_74D990(0x17, buffer, 0);
 	}
 	return(true);
@@ -1399,10 +1399,10 @@ bool ServerHandoffPacketClass::Process_Packet(void *instance)
 	G_ASSERT(client);
 	client->Unknown_745750();
 	client->MainView->Unknown_513FC0();
-	client->Unknown1144 = 0;
-	client->Unknown10C8 = 0;
+	client->HeightMap = 0;
+	client->LagAccumulator = 0;
 	client->Unknown1198 = true;
-	client->Unknown10C0 = 0;
+	client->ServerTimeOffset = 0;
 	client->Unknown10D0 = 0;
 	client->Unknown12D4 = 4;
 	client->Ticket = Ticket;
@@ -1450,32 +1450,32 @@ bool ServerParametersPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ServerParametersPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown10D4.X = ZBandMin;
-	sclient->Unknown10D4.Y = ZBandMax;
-	sclient->Unknown10DC.X = Min.X;
-	sclient->Unknown10DC.Y = Min.Y;
-	sclient->Unknown10E4.X = Max.X;
-	sclient->Unknown10E4.Y = Max.Y;
-	sclient->Unknown10EC = FogNear;
-	sclient->Unknown10F0 = FogFar;
+	sclient->ZBand.X = ZBandMin;
+	sclient->ZBand.Y = ZBandMax;
+	sclient->MinBounds.X = Min.X;
+	sclient->MinBounds.Y = Min.Y;
+	sclient->MaxBounds.X = Max.X;
+	sclient->MaxBounds.Y = Max.Y;
+	sclient->FogNear = FogNear;
+	sclient->FogFar = FogFar;
 	sclient->Unknown10F4 = DebrisMode;
-	sclient->Unknown10F8 = LightBackdrop;
+	sclient->LightBackdrop = LightBackdrop;
 	sclient->Unknown10F9 = FogBackdrop;
-	sclient->Unknown10FA = SwapBackdrop;
-	sclient->Unknown10FC = BackdropFogNear;
-	sclient->Unknown1100 = BackdropFogFar;
-	sclient->Unknown1104 = MaxTilt;
-	sclient->Unknown1108 = AutoLevel;
-	sclient->Unknown110C = ImpulseRate;
-	sclient->Unknown1110.X = DecayVelocity;
-	sclient->Unknown1110.Y = DecaySpin;
+	sclient->SwapBackdrop = SwapBackdrop;
+	sclient->BackdropFogNear = BackdropFogNear;
+	sclient->BackdropFogFar = BackdropFogFar;
+	sclient->MaxTilt = MaxTilt;
+	sclient->AutoLevel = AutoLevel;
+	sclient->ImpulseRate = ImpulseRate;
+	sclient->DecayRates.X = DecayVelocity;
+	sclient->DecayRates.Y = DecaySpin;
 	sclient->Unknown_745000(BackdropBaseAsset);
 	sclient->MainView->Unknown_513700(SectorNum);
 	sclient->Unknown_750A70(SectorNum);
 	switch (sclient->ViewMode) {
 		case 1:
 			sclient->MainView->Unknown_5137F0(SectorNum);
-			sclient->Unknown1144 = sclient->MainView->Get_Unknown13C()->Get_Unknown90();
+			sclient->HeightMap = sclient->MainView->Get_Unknown13C()->Get_Unknown90();
 			break;
 		case 5:
 			sclient->MainView->Unknown_513B90(SectorNum);
@@ -1778,7 +1778,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 	} else if (Source == avatar_id) {
 		if (damage_text) {
 			damage_text->Unknown_6D8780(320.0f, 240.0f);
-			int id = -(--sclient->Unknown113C);
+			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, damage_text, Vector2(0.0f, 0.1f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);
 			damage_text->Release_Ref();
@@ -1786,7 +1786,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 		}
 		if (header_text) {
 			header_text->Unknown_6D8780(320.0f, 240.0f);
-			int id = -(--sclient->Unknown113C);
+			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, header_text, Vector2(0.0f, 0.2f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);
 			header_text->Release_Ref();
@@ -2174,9 +2174,9 @@ bool TradePacketClass::Process_Packet(void *instance)
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
-			case 1: trade->Deactivate(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
-			case 2: trade->Unknown_5E3130(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
+			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
+			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
+			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
 			case 4: trade->Unknown_5E2F70(false); break;
 			case 5: trade->Unknown_5E3050(true); break;

@@ -147,7 +147,7 @@ void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
 	ResultStrip->Unknown_7C(view, arg);
 }
 
-static inline int Refinery_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
+static inline int Refinery_Player_Id(SpaceClientClass *sclient) { return sclient->PlayerID; }  // NAME 2: the player id read as an inline accessor (as ui_manu.cpp's Manu_Player_Id)
 
 // @0x5EC270
 void UIRefineryClass::Activate()
@@ -673,7 +673,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 }
 
-Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template, as ui_manu.cpp declares it)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
+ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template, as ui_manu.cpp declares it)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
 
 
 
@@ -699,7 +699,7 @@ static std::string Get_Target_Item_Name(DeltaContainer *auxdata, LineDisplayClie
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	Unknown831340Class *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }

@@ -2265,9 +2265,9 @@ void ChatPanelInterface::Send_Chat_Requests()
 			}
 		}
 		if (options->Get_Bool("RestrictedStatus")) {
-			int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
+			int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));
 		} else {
-			int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
+			int id = ((ClientClass *)Client)->PlayerID; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
 		}
 	}
 }

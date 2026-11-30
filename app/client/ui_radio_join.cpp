@@ -168,12 +168,12 @@ void UIRadioJoinClass::Unknown_5EB2F0()
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+		int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);
 	}
-	int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
+	int id = ((ClientClass *)Client)->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = std::string(Entry->Get_Text());
 	packet.Unknown34 = std::string("");

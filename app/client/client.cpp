@@ -25,48 +25,48 @@ ClientClass::ClientClass() :
 	Unknown11(false),
 	Kernel(NULL),
 	Unknown10BC(0),
-	Unknown10C0(0),
-	Unknown10C8(0),
+	ServerTimeOffset(0),
+	LagAccumulator(0),
 	Unknown10CC(32),
 	Unknown10D0(0),
-	Unknown10D4(-2500.0f, 2500.0f),
+	ZBand(-2500.0f, 2500.0f),
 
-	Unknown10DC(-1000000.0f, -1000000.0f),
+	MinBounds(-1000000.0f, -1000000.0f),
 
-	Unknown10E4(1000000.0f, 1000000.0f),
+	MaxBounds(1000000.0f, 1000000.0f),
 
-	Unknown10EC(0),
-	Unknown10F0(0),
+	FogNear(0),
+	FogFar(0),
 	Unknown10F4(0),
-	Unknown10F8(false),
+	LightBackdrop(false),
 	Unknown10F9(false),
-	Unknown10FA(false),
-	Unknown10FC(10000.0f),
-	Unknown1100(10000.0f),
-	Unknown1104(1.2217305f),
-	Unknown1108(true),
-	Unknown110C(0),
-	Unknown1110(1.0f, 1.0f),
+	SwapBackdrop(false),
+	BackdropFogNear(10000.0f),
+	BackdropFogFar(10000.0f),
+	MaxTilt(1.2217305f),
+	AutoLevel(true),
+	ImpulseRate(0),
+	DecayRates(1.0f, 1.0f),
 
 	Unknown1128(0),
 	AvatarID(0),
 	ShipID(0),
-	Unknown1134(0),
-	Unknown1138(0),
-	Unknown113C(0),
+	TradePartnerID(0),
+	PlayerID(0),
+	LocalIDCounter(0),
 	ObjectsChanged(false),
-	Unknown1144(0),
-	Splines(NULL)
+	HeightMap(0),
+	SplineDatabase(NULL)
 {
 	srand(timeGetTime());
-	Unknown1138 = rand();
+	PlayerID = rand();
 	Connection = new BufferedConnectionClass(new NullConnectionClass);
 	RSLRegistry = new RSLRegistryClass;
 	Px = new PxList;
 	PxProcess = new PxProcessList;
-	Splines = new SplineDatabaseClass(NULL);
-	Splines->Load("splines.wsd");
-	Unknown831340List.Add(new Unknown831340Class(-1, -1, -1, RefCountPtr<ItemInfoClass>(), -1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), -1), Unknown831340List.Num_Records(), Unknown831340List.Num_Records(), Unknown831340List.Num_Records(), Unknown831340List.Num_Records(), Unknown831340List.Num_Records(); Unknown831340List.Num_Records(); Unknown831340List.Num_Records(); Unknown831340List.Num_Records();
+	SplineDatabase = new SplineDatabaseClass(NULL);
+	SplineDatabase->Load("splines.wsd");
+	ItemTemplateList.Add(new ItemTemplateClass(-1, -1, -1, RefCountPtr<ItemInfoClass>(), -1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), -1), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records();
 }
 
 // 0x726C60
@@ -79,24 +79,24 @@ ClientClass::~ClientClass()
 		object->Unknown_08();
 		delete object;
 	}
-	HashNodeClass<Unknown86CRecordClass *> *record = Unknown86CList.First_Valid();
+	HashNodeClass<Unknown86CRecordClass *> *record = InfluenceList.First_Valid();
 	while (record) {
 		HashNodeClass<Unknown86CRecordClass *> *next = record->Next_Valid();
-		Unknown86CList.Remove(record);
+		InfluenceList.Remove(record);
 		delete record->Get_Record();
 		record = next;
 	}
-	HashNodeClass<Unknown831340Class *> *item = Unknown831340List.First_Valid();
+	HashNodeClass<ItemTemplateClass *> *item = ItemTemplateList.First_Valid();
 	while (item) {
-		HashNodeClass<Unknown831340Class *> *next = item->Next_Valid();
-		Unknown831340Class *value = item->Get_Record();
-		Unknown831340List.Remove(item);
+		HashNodeClass<ItemTemplateClass *> *next = item->Next_Valid();
+		ItemTemplateClass *value = item->Get_Record();
+		ItemTemplateList.Remove(item);
 		delete value;
 		item = next;
 	}
 	delete Connection;
 	delete RSLRegistry;
-	delete Splines;
+	delete SplineDatabase;
 	delete PxProcess;
 	delete Px;
 	WWAudioClass::Get_Instance()->Free_Completed_Sounds();
@@ -201,7 +201,7 @@ EffectClass *ClientClass::Find_Effect(unsigned id)
 // 0x727460
 Unknown86CRecordClass *ClientClass::Find_Unknown86C(unsigned id)
 {
-	HashNodeClass<Unknown86CRecordClass *> *node = Unknown86CList.Find(id);
+	HashNodeClass<Unknown86CRecordClass *> *node = InfluenceList.Find(id);
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -273,17 +273,17 @@ EffectClass *ClientClass::Get_Effect(unsigned id)
 void ClientClass::Add_Unknown86C(Unknown86CRecordClass *record)
 {
 	record->Node.Set_Key(record->ID);
-	Unknown86CList.Add(&record->Node);
+	InfluenceList.Add(&record->Node);
 }
 
 // 0x727CA0
 Unknown86CRecordClass *ClientClass::Remove_Unknown86C(unsigned id)
 {
 	Unknown86CRecordClass *record = NULL;
-	HashNodeClass<Unknown86CRecordClass *> *node = Unknown86CList.Find(id);
+	HashNodeClass<Unknown86CRecordClass *> *node = InfluenceList.Find(id);
 	if (node) {
 		record = node->Get_Record();
-		Unknown86CList.Remove(node);
+		InfluenceList.Remove(node);
 	}
 	return(record);
 }
@@ -347,9 +347,9 @@ bool ClientClass::Send_Packet(UnknownPacketBaseClass *packet)
 // 0x728180
 void ClientClass::Unknown_728180()
 {
-	Unknown10C0.Time -= (__int64)(Unknown10C8 / Unknown10CC);
+	ServerTimeOffset.Time -= (__int64)(LagAccumulator / Unknown10CC);
 	Unknown10D0 = 0;
-	Unknown10C8 = 0;
+	LagAccumulator = 0;
 }
 
 // 0x7281D0

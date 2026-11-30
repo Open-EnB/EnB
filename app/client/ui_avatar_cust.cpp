@@ -967,7 +967,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EC30()
 	if (starbase) {
 		starbase->Unknown_6435E0();
 	}
-	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->Unknown1138, *Avatar->Get_Desc()));
+	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->PlayerID, *Avatar->Get_Desc()));
 }
 
 // 0x54EE40
@@ -2332,7 +2332,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C40(const RecustomizationCostCl
 void StarbaseAvatarCreationInterface::Unknown_551C80()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	int id = client->Unknown1138;
+	int id = client->PlayerID;
 	client->Send_Packet(&StarbaseReqPacketClass(id, 10, 0));
 }
 

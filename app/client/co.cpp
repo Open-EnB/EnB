@@ -546,13 +546,13 @@ done:
 	if (Type == 1) {
 		Vector3 pos = tm.Get_Translation();
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			if (Clamp_Changed(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y)) {
+			if (Clamp_Changed(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
 				tm.Set_Translation(pos);
 			}
 		}
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_Changed(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-			bool y = Clamp_Changed(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+			bool x = Clamp_Changed(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+			bool y = Clamp_Changed(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 			if (x | y) {
 				tm.Set_Translation(pos);
 			}
@@ -741,11 +741,11 @@ Vector3 ClientObjectClass::Unknown_24()
 	Vector3 pos = PositionalState->Unknown_0C(Client->Unknown10BC);
 	if (Type == 1) {
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y);
+			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
 		}
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-			Clamp_In_Place(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+			Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+			Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 		}
 	}
 
@@ -767,7 +767,7 @@ Vector3 ClientObjectClass::Unknown_24()
 bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		return(Clamp_In_Place(pos.Z, Client->Unknown10D4.X, Client->Unknown10D4.Y));
+		return(Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y));
 	}
 	return(false);
 }
@@ -776,8 +776,8 @@ bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		bool clamped = Clamp_In_Place(pos.X, Client->Unknown10DC.X, Client->Unknown10E4.X);
-		clamped |= Clamp_In_Place(pos.Y, Client->Unknown10DC.Y, Client->Unknown10E4.Y);
+		bool clamped = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
+		clamped |= Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
 		return(clamped);
 	}
 	return(false);
