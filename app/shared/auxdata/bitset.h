@@ -31,12 +31,12 @@ public:
 	bool operator[](unsigned int pos) const { return Is_Set(pos); }	// encode.cpp's assert on line 660 (b[1])
 	void Set(unsigned int pos);											// 0x4A4B10  // NAME 2: describes what it does
 	void Set_All() const;															// 0x4A4B80  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Clear(unsigned int pos);											// 0x4A4BB0  // NAME 2: describes what it does
+	void Clear(unsigned int pos);											// 0x4A4BB0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Clear_All();															// 0x4A4C00  // NAME 2: describes what it does
-	bool Is_Any_Set() const;												// 0x4A4C30  // NAME 2: describes what it does
-	bool Is_None_Set() const;												// 0x4A4C60 (no caller in the client)  // NAME 1: Is_Any_Set's inverse
+	bool Is_Any_Set() const;												// 0x4A4C30  // NAME 3 agree qwen+sonnet: describes what it does
+	bool Is_None_Set() const;												// 0x4A4C60 (no caller in the client)  // NAME 3 agree qwen+sonnet: Is_Any_Set's inverse
 	char *Buffer;																// +0x0 (assert name)
-	unsigned int NumBytes;													// +0x4: the name is a guess (no assert names it)  // NAME 2: after the asserts' NumBits
+	unsigned int NumBytes;													// +0x4: the name is a guess (no assert names it)  // NAME 3 agree qwen+sonnet: after the asserts' NumBits
 	unsigned int NumBits;													// +0x8 (assert name)
 };
 

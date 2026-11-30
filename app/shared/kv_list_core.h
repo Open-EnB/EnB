@@ -32,7 +32,7 @@ namespace std { template <class _Value, class _HashFcn, class _EqualKey, class _
 
 class KVPairClass;
 
-class KVListClass  // NAME 2 d24: by convention (D24) from the client's file kv_list.cpp
+class KVListClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_list.cpp
 {
 public:
 	KVListClass();																// 0x4B62B0
@@ -49,7 +49,7 @@ public:
 	int Get_Count() const { return Pairs.size(); }  // NAME 2: describes what it does
 	KVPairClass *Get(int index) const { return Pairs[index]; }  // NAME 2: legacy unchecked helper; retail ownership unverified, writer uses Get_KV_Pair
 
-	struct KeyEqual  // NAME 2: describes what it does (the SGI documentation's eqstr)
+	struct KeyEqual  // NAME 3 agree qwen+sonnet: describes what it does (the SGI documentation's eqstr)
 	{
 		bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; }
 	};

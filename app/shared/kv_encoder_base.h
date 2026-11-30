@@ -30,7 +30,7 @@ class AccelClass;
 
 // (D104: the login objects' accessor; aux_roots.cpp's symbol pad keeps its constructors in place, workflow.md 3.3)
 // A pair's accessor over a member (the character slot's: vtables 0xB0C594 quad, 0xB0C5CC long)
-template<class T> class KVPointerAccessorClass : public KVAccessorClass<T>	// NAME 2: what it does
+template<class T> class KVPointerAccessorClass : public KVAccessorClass<T>	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	KVPointerAccessorClass(T *value) : Value(value) {}
@@ -48,26 +48,26 @@ class KVEncoderDataClass  // NAME 2: after the asserts' Data
 public:
 	std::list<std::string> PrefixList;	// +0x00
 	std::list<int> FlagList;				// +0x0C the saved Flags (Push_Flags)
-	int Flags;									// +0x18  // NAME 2: after the asserts' FlagList
+	int Flags;									// +0x18  // NAME 3 agree qwen+sonnet: after the asserts' FlagList
 	std::string Unknown1C;				// +0x1C the prefixes joined (Pop_Prefix rebuilds it)
 	std::string Unknown2C;				// +0x2C
 };
 
 // vtable 0xAEB62C (the destructor only), size 0x0C
-class KVEncoderBaseClass  // NAME 2 d24: by convention (D24) from the client's file kv_encoder_base.cpp
+class KVEncoderBaseClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_encoder_base.cpp
 {
 public:
-	KVEncoderBaseClass(KVListClass &list, int flags, const char *prefix);	// 0x4B3850
+	KVEncoderBaseClass(KVListClass &list, int flags, const char *prefix);	// 0x4B3850	// NAME 3 agree qwen+sonnet
 	virtual ~KVEncoderBaseClass();												// +0x00 0x4B3B90 (deleting 0x4B3B10)
 
 	protected: const char *Make_Key(const char *name);									// 0x4B3D60 the prefixes, then name  // NAME 2: describes what it does
 	public: void Push_Prefix(const char *name);											// 0x4B40F0  // NAME 2: describes what it does
-	void Pop_Prefix();																// 0x4B4300  // NAME 2: describes what it does
-	void Set_Prefix(const char *prefix);										// 0x4B45B0 (the constructor inlines it)  // NAME 2: describes what it does
-	int Get_Flags() const;															// 0x4B3F30  // NAME 2: describes what it does
-	void Set_Flags(int flags);														// 0x4B3F70  // NAME 2: describes what it does
-	void Push_Flags();																// 0x4B3FC0  // NAME 2: describes what it does
-	void Pop_Flags();																	// 0x4B4050  // NAME 2: describes what it does
+	void Pop_Prefix();																// 0x4B4300  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Prefix(const char *prefix);										// 0x4B45B0 (the constructor inlines it)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Get_Flags() const;															// 0x4B3F30  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Flags(int flags);														// 0x4B3F70  // NAME 3 agree qwen+sonnet: describes what it does
+	void Push_Flags();																// 0x4B3FC0  // NAME 3 agree qwen+sonnet: describes what it does
+	void Pop_Flags();																	// 0x4B4050  // NAME 3 agree qwen+sonnet: describes what it does
 	// the two bit classes of mask that Flags has (even bits 0x155, odd bits 0x2AA)
 	void Unknown_Test(int mask, bool &even, bool &odd);						// 0x4B4820
 	// hands value to a new pair if mask has either bit class (deletes it otherwise)
@@ -98,7 +98,7 @@ public:
 	template<class T> void Add_Typed(int mask, const char *name, T *value);	// the other typed adds (shipcust_desc.cpp's bool one)
 	// The adds over a pointer accessor (the character slot's 0x8C0C40 quad, 0x8C0D80 long; shipcust_desc.cpp's
 	// profession 0x4F6A80, race 0x4F6BB0, metal 0x4F6CE0)
-	template<class T> void Add_Pointer(int mask, const char *name, T *value)	// NAME 2: what it does
+	template<class T> void Add_Pointer(int mask, const char *name, T *value)	// NAME 3 agree qwen+sonnet: what it does
 	{
 		bool even;
 		bool odd;

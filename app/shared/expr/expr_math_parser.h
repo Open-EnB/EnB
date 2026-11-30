@@ -22,7 +22,7 @@ class ExprMathParser  // NAME 5: thunk order A, binary.md 5.11; NAME 2 builder [
 {
 public:
 	virtual ~ExprMathParser() {}											// 0x4D0A20, deleting 0x4D0A40
-	virtual ExprMathTreeNode *Parse(ExprLexer *lex) { return NULL; }	// NAME 2 builder [Parse]: lex from the assert '!lex'
+	virtual ExprMathTreeNode *Parse(ExprLexer *lex) { return NULL; }	// NAME 3 agree qwen+sonnet: lex from the assert '!lex'
 };
 
 #endif

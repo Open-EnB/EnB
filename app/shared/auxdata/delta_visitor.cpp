@@ -3,7 +3,7 @@
 #include <queue>
 
 // PLACEMENT: provisional (D137): no vtable, caller or string names it; a client string or a caller would place it.
-class DeltaQueueVisitorClass : public DeltaVisitorClass	// NAME 1: neutral, what it does (D10)
+class DeltaQueueVisitorClass : public DeltaVisitorClass	// NAME 3 agree qwen+sonnet: neutral, what it does (D10)
 {
 public:
 	void Visit_Breadth_First(DeltaContainer *delta);	// 0x4B0680  // NAME 2: what it does

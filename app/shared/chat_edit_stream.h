@@ -15,8 +15,8 @@
 struct Unknown_ChatBlockStruct	// NAME 1: neutral (D10)
 {
 	char Type;	// +0x00 (<= HIGHWATER; 8 ends the stream)  // NAME 2: 0x4C45B0's 'type' assert
-	unsigned char Value;	// +0x01  // NAME 1: neutral (D10)
-	short Length;	// +0x02 (the bytes after the head; a text's with its 0)  // NAME 1: neutral (D10)
+	unsigned char Value;	// +0x01  // NAME 3 agree qwen+sonnet: neutral (D10)
+	short Length;	// +0x02 (the bytes after the head; a text's with its 0)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 // the stream's interface: a vtable of 11 _purecall slots (0xB046F4, no RTTI), stored only by the
@@ -41,7 +41,7 @@ class ChatStreamClass : public Unknown_ChatStreamBaseClass  // NAME 3 agree qwen
 {
 public:
 	ChatStreamClass();	// 0x4C4430
-	ChatStreamClass(const void *data, int size);	// 0x4C4360 (the bytes copied)
+	ChatStreamClass(const void *data, int size);	// 0x4C4360 (the bytes copied)	// NAME 3 agree qwen+sonnet [size]
 	~ChatStreamClass();	// 0x4C4460 (not virtual: the vtable has no destructor)
 
 	virtual char *Unknown_00();	// +0x00 0x4C43D0: Unknown04  // NAME 1: neutral (D10)
@@ -56,11 +56,11 @@ public:
 	virtual void *Unknown_4C4410();	// +0x24 0x4C4410: the end block (type 8)  // NAME 1: neutral (D10)
 	virtual void Unknown_4C4830();	// +0x28 0x4C4830: empty  // NAME 1: neutral (D10)
 
-	void Unknown_4C44E0(const void *data, int size);	// 0x4C44E0: emptied, then the bytes copied (0x781800, 0x781840, 0x784B80)  // NAME 1 [data, size]: neutral (D10)
-	void *Unknown_4C4530(int size);	// 0x4C4530: size zero bytes added (no caller: 0x4C45B0 / 0x4C46E0 inline it)  // NAME 1 [size]: neutral (D10)
+	void Unknown_4C44E0(const void *data, int size);	// 0x4C44E0: emptied, then the bytes copied (0x781800, 0x781840, 0x784B80)  // NAME 3 agree qwen+sonnet [size, data 1 neutral]: neutral (D10)
+	void *Unknown_4C4530(int size);	// 0x4C4530: size zero bytes added (no caller: 0x4C45B0 / 0x4C46E0 inline it)  // NAME 3 agree qwen+sonnet [size]: neutral (D10)
 
 	void *Unknown04;	// +0x04 (malloc'd)
-	int Unknown08;	// +0x08 (its bytes)
+	int Size;	// +0x08 (its bytes)	// NAME 3 agree qwen+sonnet; was Unknown08
 };
 
 #endif

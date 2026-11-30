@@ -9,7 +9,7 @@
 ChatStreamClass::ChatStreamClass(const void *data, int size)
 {
 	Unknown04 = NULL;
-	Unknown08 = 0;
+	Size = 0;
 	Unknown_4C44E0(data, size);
 }
 
@@ -22,7 +22,7 @@ char *ChatStreamClass::Unknown_00()
 // 0x4C43F0
 int ChatStreamClass::Get_Size()
 {
-	return(Unknown08);
+	return(Size);
 }
 
 // 0x4C4410
@@ -35,7 +35,7 @@ void *ChatStreamClass::Unknown_4C4410()
 ChatStreamClass::ChatStreamClass()
 {
 	Unknown04 = NULL;
-	Unknown08 = 0;
+	Size = 0;
 }
 
 // 0x4C4460
@@ -44,7 +44,7 @@ ChatStreamClass::~ChatStreamClass()
 	if (Unknown04) {
 		free(Unknown04);
 		Unknown04 = NULL;
-		Unknown08 = 0;
+		Size = 0;
 	}
 }
 
@@ -54,7 +54,7 @@ void ChatStreamClass::Unknown_4C44A0()
 	if (Unknown04) {
 		free(Unknown04);
 		Unknown04 = NULL;
-		Unknown08 = 0;
+		Size = 0;
 	}
 }
 
@@ -64,7 +64,7 @@ void ChatStreamClass::Unknown_4C44E0(const void *data, int size)
 	Unknown_4C44A0();
 	Unknown04 = malloc(size);
 	memcpy(Unknown04, data, size);
-	Unknown08 = size;
+	Size = size;
 }
 
 // 0x4C4530
@@ -73,10 +73,10 @@ void *ChatStreamClass::Unknown_4C4530(int size)
 	int old = Get_Size();
 	if (Unknown04 == NULL) {
 		Unknown04 = malloc(size);
-		Unknown08 = size;
+		Size = size;
 	} else {
 		Unknown04 = realloc(Unknown04, old + size);
-		Unknown08 = old + size;
+		Size = old + size;
 	}
 	memset((char *)Unknown04 + old, 0, size);
 	return(Unknown04);
@@ -94,7 +94,7 @@ void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *tex
 	G_ASSERT(type <= HIGHWATER);
 	int offset = Get_Size();
 	int length = len;
-	int size = length;
+	int size = length;	// NAME 3 agree qwen+sonnet
 	if (size) {
 		size++;
 	}
@@ -117,7 +117,7 @@ void *ChatStreamClass::Unknown_4C46E0(const void *block)
 	if (block == NULL) {
 		return(Unknown04);
 	}
-	int size = ((const Unknown_ChatBlockStruct *)block)->Length + sizeof(Unknown_ChatBlockStruct);
+	int size = ((const Unknown_ChatBlockStruct *)block)->Length + sizeof(Unknown_ChatBlockStruct);	// NAME 3 agree qwen+sonnet
 	int offset = Get_Size();
 	Unknown_4C4530(size);
 	memcpy((char *)Unknown04 + offset, block, size);

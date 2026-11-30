@@ -36,7 +36,7 @@ ComboFileFactoryClass::ComboFileFactoryClass(const char *path) : Simple(0), MixM
 	if (handle != -1) {
 		do {
 			MixFileFactoryClass *mix = new MixFileFactoryClass(data.name, Simple);
-			Add_Mix(mix);
+			Add_Mix_File(mix);
 			Mixes.push_front(mix);
 			StringClass thumbnail_name = data.name;
 			thumbnail_name[thumbnail_name.Get_Length() - 3] = 't';
@@ -80,7 +80,7 @@ ComboFileFactoryClass::~ComboFileFactoryClass()
 
 
 
-void ComboFileFactoryClass::Add_Mix(MixFileFactoryClass *mix)
+void ComboFileFactoryClass::Add_Mix_File(MixFileFactoryClass *mix)
 {
 	FAIL_IF(!mix) return;
 
@@ -137,7 +137,7 @@ void ComboFileFactoryClass::Return_File(FileClass *file)
 **	MixMap(100); every *.MIX of the directory added, newest first in Mixes, and its thumbnail file
 **	'name.th6' given to ThumbnailManagerClass), FileFactoryClass's destructor 0x4E5110 and the scalar
 **	deleting destructor 0x4E5130 (generated), the table's destructor 0x4E5160, the destructor 0x4E5230,
-**	Add_Mix 0x4E5440 (the FAIL_IFs on lines 85 / 101), DynamicVectorClass<StringClass>'s destructor
+**	Add_Mix_File 0x4E5440 (the FAIL_IFs on lines 85 / 101), DynamicVectorClass<StringClass>'s destructor
 **	0x4E5730, Get_File 0x4E57A0 and Return_File 0x4E5A00 (vtable 0xAEC5D0). Get_File asks the global
 **	factory (_TheSimpleFileFactory, 0xBC77E0, as WinMain sets it up) first, then the mix file named for the lower-case file name.
 */

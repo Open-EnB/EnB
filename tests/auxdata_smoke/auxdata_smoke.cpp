@@ -51,7 +51,7 @@ static int Encode(Tree &t, int form, unsigned char *out)
 	buf.Write(&f, 1);
 	if (form) {
 		RecordTableClass table(t.Root->Unknown98, &updated, &defaulted, &cleared);
-		if (table.Unknown_All(&buf) == 0) {
+		if (table.Write_All(&buf) == 0) {
 			return -1;
 		}
 	} else {

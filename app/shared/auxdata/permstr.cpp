@@ -8,22 +8,22 @@
 void Unknown_Debug_Printf(const char *format, ...);
 
 // One interned string: the table's slots chain these (size 0xC)
-class PermStringEntryClass  // NAME 2: describes what it does
+class PermStringEntryClass  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
-	PermStringEntryClass(const char *string, unsigned int hash, PermStringEntryClass *next);
+	PermStringEntryClass(const char *string, unsigned int hash, PermStringEntryClass *next);	// NAME 3 agree qwen+sonnet
 	~PermStringEntryClass();
 
-	char *String;						// +0x00 (the assert's name)
+	char *String;						// +0x00 (the assert's name)	// NAME 3 agree qwen+sonnet
 	unsigned int Hash;					// +0x04  // NAME 2: describes what it does
 	PermStringEntryClass *Next;		// +0x08  // NAME 2: describes what it does
 };
 
 static PermStringEntryClass **s_Table;		// 0xBE3B30 (the asserts' name)
-static int s_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 2: after the asserts' s_Table
-static int s_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 2: after the asserts' s_Table
+static int s_Table_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
+static int s_Init_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
 
-static bool Is_Prime(int number)  // NAME 2: describes what it does
+static bool Is_Prime(int number)  // NAME 3 agree qwen+sonnet: describes what it does
 {
 	for (int i = 2; i < number; i++) {
 		if (number % i == 0) {
@@ -59,32 +59,32 @@ static bool Is_Prime(int number)  // NAME 2: describes what it does
 
 PermStringInit::PermStringInit()
 {
-	if (s_Count++ == 0) {
+	if (s_Init_Count++ == 0) {
 		G_ASSERT(s_Table == 0);
 		if (s_Table == 0) {
 			int size = 1500;
 			while (!Is_Prime(size)) {
 				size++;
 			}
-			s_Size = size;
-			s_Table = new PermStringEntryClass *[s_Size];
+			s_Table_Size = size;
+			s_Table = new PermStringEntryClass *[s_Table_Size];
 
 
 
 
 
 			G_ASSERT(s_Table);
-			memset(s_Table, 0, s_Size * sizeof(PermStringEntryClass *));
+			memset(s_Table, 0, s_Table_Size * sizeof(PermStringEntryClass *));
 		}
 	}
 }
 
 PermStringInit::~PermStringInit()
 {
-	if (--s_Count == 0) {
+	if (--s_Init_Count == 0) {
 		G_ASSERT(s_Table != 0);
 		if (s_Table != 0) {
-			for (int i = 0; i < s_Size; i++) {
+			for (int i = 0; i < s_Table_Size; i++) {
 				PermStringEntryClass *entry = s_Table[i];
 				while (entry != 0) {
 					PermStringEntryClass *next = entry->Next;
@@ -94,7 +94,7 @@ PermStringInit::~PermStringInit()
 			}
 			delete [] s_Table;
 			s_Table = 0;
-			s_Size = 0;
+			s_Table_Size = 0;
 		}
 	}
 }
@@ -136,7 +136,7 @@ const char *PermString::Find(const char *string)
 		hash += (hash << 10);
 		hash ^= (hash >> 6);
 	}
-	unsigned int slot = hash % s_Size;
+	unsigned int slot = hash % s_Table_Size;
 	PermStringEntryClass *entry = s_Table[slot];
 	while (entry != 0) {
 		if (entry->Hash == hash && strcmp(string, entry->String) == 0) {
@@ -154,7 +154,7 @@ void PermString::Print_Statistics()
 	int entries = 0;
 	int occupied = 0;
 	int max_chain = 0;
-	for (int i = 0; i < s_Size; i++) {
+	for (int i = 0; i < s_Table_Size; i++) {
 		PermStringEntryClass *entry = s_Table[i];
 		if (entry != 0) {
 			occupied++;
@@ -168,7 +168,7 @@ void PermString::Print_Statistics()
 			max_chain = chain;
 		}
 	}
-	Unknown_Debug_Printf("PermString: %d slots, %d entries, %d occupied, %d max chain.\n", s_Size, entries, occupied, max_chain);
+	Unknown_Debug_Printf("PermString: %d slots, %d entries, %d occupied, %d max chain.\n", s_Table_Size, entries, occupied, max_chain);
 }
 
 PermString &PermString::operator+=(const PermString &that)

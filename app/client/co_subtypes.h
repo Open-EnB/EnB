@@ -35,7 +35,7 @@ public:
 	virtual int Get_Type();						// +0x20 0x70E220 (Type)	// NAME 5 thunk probable; was Unknown_Dyn20
 	virtual const char *Get_Name();				// +0x30 0x70DD20 ('Unnamed ClientProximityObject')  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual float Unknown_Dyn44();						// +0x44 0x70DE10 (slot +0x2C's length)
-	virtual Vector3 Unknown_Dyn48();					// +0x48 0x70DE80 (the other frame's translation)
+	virtual Vector3 Get_Position();					// +0x48 0x70DE80 (the other frame's translation)	// NAME 3 agree qwen+sonnet; was Unknown_Dyn48
 	virtual Vector3 Unknown_Dyn4C();					// +0x4C 0x70DEC0 (the other frame's x axis)
 	virtual Matrix3D Unknown_Dyn50();					// +0x50 0x70DF00 (the other frame's transform)
 	virtual Vector3 Unknown_Dyn54();					// +0x54 0x70DF90 (the other frame's x axis, as +0x4C)

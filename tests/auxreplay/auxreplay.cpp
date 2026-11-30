@@ -242,7 +242,7 @@ struct Object
 	UnknownRootClass *Root;
 	const char *Name;
 	PolicyClass *Policy;			// the factory's roots: made here (Player has its own)
-	ChangeTableClass *Changes;
+	DeltaChangeTableClass *Changes;
 };
 
 // the policy UnknownSendRootClass::Initialize (0x4A40B0) gives Player: one rule set, always
@@ -282,13 +282,13 @@ static void Encoder_State(Object &o)
 	if (o.Root != 0) {
 		o.Policy = new PolicyClass;
 		o.Policy->Add(new HarnessIncludeAllClass(0));
-		o.Policy->Bind(o.Policy->Make_State(0, 0), o.Root);
-		o.Changes = new ChangeTableClass(o.Root);
+		o.Policy->Bind(o.Policy->Create_State(0, 0), o.Root);
+		o.Changes = new DeltaChangeTableClass(o.Root);
 	}
 }
 
 // UnknownSendRootClass::Encode_Changes (0x4A4660) for a root with its policy and change table
-static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy, ChangeTableClass *changes, unsigned int time)
+static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
 {
 	changes->Time = time;
 	if (changes->Root->Dirty || changes->Delta->Unknown70 != changes->Root->Stamp) {
@@ -302,7 +302,7 @@ static LinearBuffer *Encode_Changes(UnknownRootClass *root, PolicyClass *policy,
 
 // what the collector lists (for a message the encoder doesn't give back): run again on a copy of
 // the change table's entries as they were before the encode
-static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, ChangeTableClass *changes,
+static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, DeltaChangeTableClass *changes,
 	unsigned int time, std::vector<ChangeEntryClass> &before)
 {
 	std::vector<ChangeEntryClass> after = changes->Entries;
@@ -311,7 +311,7 @@ static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, Ch
 	if (changes->Root->Dirty || changes->Delta->Unknown70 != changes->Root->Stamp) {
 		changes->Scan();
 	}
-	DeltaCollectorClass collector(policy, changes);
+	UpdateCollectorClass collector(policy, changes);
 	root->Accept(collector);
 	DeltaListClass *lists[3] = {&collector.Updated, &collector.Defaulted, &collector.Cleared};
 	for (int k = 0; k < 3; k++) {
@@ -380,7 +380,7 @@ int main(int argc, char **argv)
 		UnknownRootClass *root = 0;
 		const char *name = 0;
 		PolicyClass *policy = 0;
-		ChangeTableClass *changes = 0;
+		DeltaChangeTableClass *changes = 0;
 		if (id == 0) {
 			UnknownRootClass *&p = players[chan];
 			if (p == 0) {
@@ -435,7 +435,7 @@ int main(int argc, char **argv)
 		LinearBuffer *ok;
 		if (form) {
 			RecordTableClass table(root->Unknown98, &lists[0], &lists[1], &lists[2]);
-			ok = table.Unknown_All(&w);
+			ok = table.Write_All(&w);
 		} else {
 			DeltaListSetClass set(&lists[0], &lists[1], &lists[2]);
 			ok = set.Write(&w);

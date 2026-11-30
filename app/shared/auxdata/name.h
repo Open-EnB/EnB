@@ -52,7 +52,7 @@ public:
 	}
 
 	PermString Name;										// +0x00  // NAME 2: describes what it does
-	mutable PermString Parts[MAX_NAME_LENGTH];	// +0x04 the parts between the dots (Split)  // NAME 2: describes what it does
+	mutable PermString Parts[MAX_NAME_LENGTH];	// +0x04 the parts between the dots (Split)  // NAME 3 agree qwen+sonnet: describes what it does
 	mutable int Count;									// +0x2C the number of Parts, -1 until Split
 	bool HasWildcard;										// +0x30 Name has a '*'  // NAME 2: after the asserts' Is_Wildcard
 };

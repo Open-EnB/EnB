@@ -2790,7 +2790,7 @@
 "data:?Default_Palette@@3PADA": [
 "0xB8F870"
 ],
-"data:?DeltaUnknownCounter@@3HA": [
+"data:?DeltaTypeCounter@@3HA": [
 "0xBE3B44"
 ],
 "data:?DeltaUnknownGlobal@@3HA": [
@@ -2801,6 +2801,9 @@
 ],
 "data:?EmptyName@LegoIdentifierClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBF3598"
+],
+"data:?EmptyString@ExprLexerToken@@2PBDB": [
+"0xB7459C"
 ],
 "data:?Enabled@BandwidthAccountingClass@@2_NA": [
 "0xBF40A8"
@@ -2861,9 +2864,6 @@
 ],
 "data:?Instance@OptionManagerClass@@2PAV1@A": [
 "0xBE8B38"
-],
-"data:?Invalid_Text@ExprLexerToken@@2PBDB": [
-"0xB7459C"
 ],
 "data:?IsProfileEnabled@WWProfileManager@@0_NA": [
 "0xC40488"
@@ -2982,9 +2982,6 @@
 "data:?RaceNames@@3PAPADA": [
 "0xBB06E0"
 ],
-"data:?RecordCodec@@3VRecordCodecClass@@A": [
-"0xBE3AB4"
-],
 "data:?RemapSizes@@3PAHA": [
 "0xBE6438"
 ],
@@ -3071,6 +3068,9 @@
 ],
 "data:?TheRandom@@3VRandomClass@@A": [
 "0xBDBB84"
+],
+"data:?TheRecordCodec@@3VRecordCodecClass@@A": [
+"0xBE3AB4"
 ],
 "data:?TheStarbaseLightsManager@@3PAVUnknown_764480Class@@A": [
 "0xBE82D0"

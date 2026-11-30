@@ -34,13 +34,13 @@ public:
 	virtual void Set_Source(const char *source);				// 0x4C5410
 	virtual void Reset();										// 0x4C5530
 
-	void Add_Matcher(int type, ExprLexerMatch *m);		// 0x4C4CF0  // NAME 2 builder [Add_Matcher]: 'm' from the assert; the lexer deletes it
+	void Add_Matcher(int type, ExprLexerMatch *m);		// 0x4C4CF0  // NAME 3 agree qwen+sonnet: 'm' from the assert; the lexer deletes it
 
 protected:
-	std::vector<std::pair<int, ExprLexerMatch *> > m_matchers;	// +4  // NAME 2 builder [m_matchers]: m_ as the asserts' m
+	std::vector<std::pair<int, ExprLexerMatch *> > m_matchers;	// +4  // NAME 3 agree qwen+sonnet: m_ as the asserts' m
 	std::string m_source;											// +0x14  // NAME 3 [m_source]
 	const char *m_cursor;											// +0x24  // NAME 3 [m_cursor]
-	ExprLexerToken m_token;										// +0x28  // NAME 2 builder [m_token]: as ExprMathTreeNode's
+	ExprLexerToken m_token;										// +0x28  // NAME 3 agree qwen+sonnet: as ExprMathTreeNode's
 };
 
 #endif

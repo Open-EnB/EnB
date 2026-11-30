@@ -108,7 +108,7 @@ void DebugViewAverageStatistic::Reset()
 }
 
 // 0x4E7AE0
-DebugViewMedianStatistic::DebugViewMedianStatistic(const char *name) :
+MedianStatisticClass::MedianStatisticClass(const char *name) :
 	Name(NULL)
 {
 	Name = nstrdup(name);
@@ -116,7 +116,7 @@ DebugViewMedianStatistic::DebugViewMedianStatistic(const char *name) :
 }
 
 // 0x4E7DD0
-DebugViewMedianStatistic::~DebugViewMedianStatistic()
+MedianStatisticClass::~MedianStatisticClass()
 {
 	Unregister(this);
 	delete [] Name;
@@ -135,7 +135,7 @@ DebugViewMedianStatistic::~DebugViewMedianStatistic()
 
 
 // 0x4E7EE0
-void DebugViewMedianStatistic::Display(int x, int y)
+void MedianStatisticClass::Display(int x, int y)
 {
 	float median = 0.0f;
 	if (!Samples.empty()) {
@@ -146,7 +146,7 @@ void DebugViewMedianStatistic::Display(int x, int y)
 }
 
 // 0x4E8020
-void DebugViewMedianStatistic::Reset()
+void MedianStatisticClass::Reset()
 {
 	Samples.resize(0);
 }

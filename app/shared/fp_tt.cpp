@@ -11,13 +11,13 @@ extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame'
 
 // 0x449360
 FpTTClass::FpTTClass(float max_yaw, float max_pitch, float max_slope, bool unknown38) :
-	Unknown28(0),
+	AvoidState(0),
 	Unknown2C(0),
-	Unknown30(1.0f, 0.0f),
+	AvoidHeading(1.0f, 0.0f),
 	Unknown38(unknown38),
 	Unknown39(false),
-	Unknown3C(0.0f, 0.0f),
-	Unknown44(0.0f)
+	LastHeading(0.0f, 0.0f),
+	LastSlope(0.0f)
 {
 	MaxYaw = (max_yaw > 0.0f) ? max_yaw : 0.0f;
 	MaxYaw = (MaxYaw < WWMATH_PI) ? MaxYaw : WWMATH_PI;
@@ -39,7 +39,7 @@ FpTTClass::~FpTTClass()
 
 // 0x449540
 // NOT EXACT: 0.82, frame (sub esp 0x48 against 0x44): the client shares stack slots between the target delta, the climb vector and the new axes; it keeps the pitch cos / sin on the FPU and the climb pair in memory
-int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch)
+int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch)
 {
 	Unknown2C = NULL;
 	float xy_len = 1.0f;
@@ -76,7 +76,7 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 
 	bool aligned = false;
 	bool positive;
-	switch (Unknown28) {
+	switch (AvoidState) {
 		case 0:
 			aligned = heading.Rotate_Towards_Vector(dir, MaxYawSin, MaxYawCos, positive);
 			if (aligned) {
@@ -87,15 +87,15 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 			} else {
 				yaw = -MaxYaw;
 			}
-			Unknown3C = dir;
+			LastHeading = dir;
 			break;
 		case 1:
-			if (Vector2::Dot_Product(heading, Unknown30) < MaxYawCos || Vector2::Perp_Dot_Product(Unknown30, heading) > 0.0f) {
+			if (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) > 0.0f) {
 				heading.Rotate(-MaxYawSin, MaxYawCos);
 				yaw = -MaxYaw;
-				Unknown3C = Unknown30;
+				LastHeading = AvoidHeading;
 			} else {
-				Unknown28 = 0;
+				AvoidState = 0;
 				Unknown2C = NULL;
 				heading.Rotate(-MaxYawSin, MaxYawCos);
 				if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
@@ -103,16 +103,16 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 				} else {
 					yaw = -MaxYaw;
 				}
-				Unknown3C = dir;
+				LastHeading = dir;
 			}
 			break;
 		case 2:
-			if (Vector2::Dot_Product(heading, Unknown30) < MaxYawCos || Vector2::Perp_Dot_Product(Unknown30, heading) < 0.0f) {
+			if (Vector2::Dot_Product(heading, AvoidHeading) < MaxYawCos || Vector2::Perp_Dot_Product(AvoidHeading, heading) < 0.0f) {
 				heading.Rotate(MaxYawSin, MaxYawCos);
 				yaw = MaxYaw;
-				Unknown3C = Unknown30;
+				LastHeading = AvoidHeading;
 			} else {
-				Unknown28 = 0;
+				AvoidState = 0;
 				Unknown2C = NULL;
 				heading.Rotate(MaxYawSin, MaxYawCos);
 				if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
@@ -120,7 +120,7 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 				} else {
 					yaw = -MaxYaw;
 				}
-				Unknown3C = dir;
+				LastHeading = dir;
 			}
 			break;
 	}
@@ -131,7 +131,7 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 		climb_s = 0.0f;
 		climb_c = 1.0f;
 		pitch = 0.0f;
-		Unknown44 = 0.0f;
+		LastSlope = 0.0f;
 	} else {
 		float pitch_cos = MaxPitchCos; float pitch_sin = MaxPitchSin;
 		climb_c = WWMath::Inv_Sqrt(slope * slope + 1.0f);
@@ -147,9 +147,9 @@ int FpTTClass::Unknown_04(const Vector3 &target, Matrix3D *transforms, float dis
 				climb_s = pitch_sin * xy_len + pitch_cos * x_axis.Z;
 				climb_c = pitch_cos * xy_len - pitch_sin * x_axis.Z;
 				pitch = -MaxPitch;
-			} Unknown44 = slope;
+			} LastSlope = slope;
 		} else {
-			pitch = 0.0f; Unknown44 = slope;
+			pitch = 0.0f; LastSlope = slope;
 		}
 	}
 
@@ -336,7 +336,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 			DynamicObjectClass *obj = list[i];
 			float reach = obj->Unknown04 + radius;
 			float reach2 = reach * reach;
-			Vector3 d = obj->Unknown_Dyn48() - pos;
+			Vector3 d = obj->Get_Position() - pos;
 			float d2 = d.Length2();
 			float near_reach = radius + radius + reach;
 			if (d2 < near_reach * near_reach) {
@@ -375,7 +375,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 	int result = 2;
 	if (nearest != NULL) {
 		if (Unknown2C != nearest) {
-			Unknown28 = 0;
+			AvoidState = 0;
 			Unknown2C = NULL;
 		}
 		Vector2 dir;
@@ -398,12 +398,12 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				float speed = nearest->Unknown_Dyn58();
 				if (speed / dist < 2.0f && speed / dist > 0.5f && (!nearest->Unknown_44AFD0() || (int)self < (int)nearest)) {
 					if (Vector2::Perp_Dot_Product(dir, heading) > 0.0f) {
-						Unknown28 = 2;
+						AvoidState = 2;
 					} else {
-						Unknown28 = 1;
+						AvoidState = 1;
 					}
 					Unknown2C = nearest;
-					Unknown30 = heading;
+					AvoidHeading = heading;
 				}
 			}
 		} else {
@@ -430,7 +430,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 		} else {
 			yaw = -MaxYaw;
 		}
-		Unknown3C = dir;
+		LastHeading = dir;
 
 		Vector2 climb(xy_len, x_axis.Z);
 		bool pos_pitch;
@@ -444,9 +444,9 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 				pitch = MaxPitch;
 			} else {
 				pitch = -MaxPitch;
-			} Unknown44 = slope;
+			} LastSlope = slope;
 		} else {
-			climb.Set(1.0f, 0.0f); pitch = 0.0f; Unknown44 = 0.0f;
+			climb.Set(1.0f, 0.0f); pitch = 0.0f; LastSlope = 0.0f;
 		}
 		Vector3 x; x.X = climb.X * heading.X; x.Y = climb.X * heading.Y; x.Z = climb.Y;
 		pos += x * dist;
@@ -462,7 +462,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 
 		transforms[Unknown_BE350C].Set(x, y, z, pos);
 	} else {
-		result = Unknown_04(target, transforms, dist, yaw, pitch);
+		result = Steer(target, transforms, dist, yaw, pitch);
 	}
 
 
@@ -506,10 +506,10 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 }
 
 // 0x44AC40
-void FpTTClass::Unknown_0C(float &yaw, float &pitch)
+void FpTTClass::Get_Angles(float &yaw, float &pitch)
 {
-	yaw = atan2(Unknown3C.Y, Unknown3C.X);
-	pitch = atan(Unknown44);
+	yaw = atan2(LastHeading.Y, LastHeading.X);
+	pitch = atan(LastSlope);
 }
 
 /*

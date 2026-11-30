@@ -15,7 +15,7 @@ void ExprMathParserImplClass::Add_Group(int type, const char *ops)
 	FAIL_IF(!ops) return;
 
 	m_groups.resize(m_groups.size() + 1);
-	GroupStruct &group = m_groups.back();
+	OperatorGroupStruct &group = m_groups.back();
 	group.Type = type;
 
 	char *buf = strdup(ops);
@@ -38,7 +38,7 @@ void ExprMathParserImplClass::Add_Similar(int type, const char *ops, const char 
 	FAIL_IF(!ops) return;
 	FAIL_IF(!similar) return;
 
-	for (std::vector<GroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {
+	for (std::vector<OperatorGroupStruct>::iterator it = m_groups.begin(); it != m_groups.end(); ++it) {
 		if (it->Type == type) {
 			std::vector<std::string> &list = it->Ops;
 			std::vector<std::string>::iterator op = std::find(list.begin(), list.end(), similar);
@@ -194,8 +194,8 @@ ExprLexerToken ExprMathParserImplClass::Peek(ExprLexer *lex)
 **	the calls: Add_Group 0x4D0AC0, Add_Similar 0x4D0DF0, Parse 0x4D10A0 (vtable slot 1), Parse_Level
 **	0x4D10E0, Parse_Unary 0x4D13E0, Parse_Binary 0x4D1600, Parse_Primary 0x4D18A0, Is_Operator
 **	0x4D19E0 (uncalled: inlined into Parse_Unary / Parse_Binary), Peek 0x4D1AC0; then this object's
-**	template instances (vector<GroupStruct>::size 0x4D1B60, insert 0x4D1BA0, erase 0x4D1F90, the
-**	GroupStruct _Construct 0x4D2050 and the vector<string> helpers after it). The parser built by
+**	template instances (vector<OperatorGroupStruct>::size 0x4D1B60, insert 0x4D1BA0, erase 0x4D1F90, the
+**	OperatorGroupStruct _Construct 0x4D2050 and the vector<string> helpers after it). The parser built by
 **	expr_math_parser_factory.cpp (0x4D0790) is a class of its own (vtable 0xAEC0E0: its destructor
 **	0x4D0920, Parse, a Parse_Primary 0x4D07E0 that also takes token type 5), so ExprMathParserImplClass's
 **	own vtable and Parse_Primary are unreferenced. The leaf node's constructor 0x4D2580 is called, not

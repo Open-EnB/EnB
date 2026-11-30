@@ -22,7 +22,7 @@
 #include "delta.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaItemArrayClass : public DeltaContainer	// NAME 2 d24: by convention (D24) from the client's file delta_item_array.h
+template<class T> class DeltaItemArrayClass : public DeltaContainer	// NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file delta_item_array.h
 {
 public:
 	DeltaItemArrayClass(const char *name, unsigned int count);
@@ -46,7 +46,7 @@ template<class T> DeltaItemArrayClass<T>::~DeltaItemArrayClass()
 
 
 
-template<class T> DeltaItemArrayClass<T>::DeltaItemArrayClass(const char *name, unsigned int count) :
+template<class T> DeltaItemArrayClass<T>::DeltaItemArrayClass(const char *name, unsigned int count) :	// NAME 3 agree qwen+sonnet
 	DeltaContainer(name)
 {
 	Unknown04 = UnknownGlobal;

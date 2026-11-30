@@ -24,7 +24,7 @@
 **	0x474990 / 0x4749D0, Render 0x474B30, the decorations 0x478B50-0x47A2F0. VIDTEST's 2002 copy:
 **	docs/vidtest.md 4.2, 4.3.
 **
-**	VIDTEST draws its land with this class (D101), its trees too since 2026-10-28 (Create_Decorations, the patch records).
+**	VIDTEST draws its land with this class (D101), its trees too since 2026-10-28 (Generate_Decorations, the patch records).
 */
 
 
@@ -61,7 +61,7 @@ class OBBoxClass;
 class MaterialPassClass;
 class CameraClass;
 
-// NAME 2: one decoration, 0x38 bytes (Create_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's
+// NAME 2: one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's
 // prototype, its rotation about z and place on the ground, and its scale
 struct LandDecorationStruct
 {
@@ -83,12 +83,12 @@ public:
 	void							Init(int size, int x, int y, float detail_u, float detail_v);
 	void							Build_Vertices(int x, int y, float detail_u, float detail_v);
 // NAME 2: the patch's strip at its level: what Render 0x474B30 inlines (0x474590, its out-of-line copy is unreferenced)
-	void							Draw_Strip(void);
+	void							Draw_Base(void);	// NAME 3 agree qwen+sonnet; was Draw_Strip
 	void							Draw(void);			// NAME 2: the patch's four quarters of its level's indices (0x4745D0, called by Render 0x474B30)
 
 
 // NAME 1: members after their offsets (ctor 0x474530)
-	DX8VertexBufferClass *	VertexBuffer;		// +0x00, FVF 0x202 (xyz, two uv sets), released by the dtor
+	DX8VertexBufferClass *	VertexBuffer;		// +0x00, FVF 0x202 (xyz, two uv sets), released by the dtor	// NAME 3 agree qwen+sonnet
 	LandClass *					Land;					// +0x04
 	int							VertexCount;		// +0x08, Size squared
 	int							Size;					// +0x0C, vertices a side
@@ -136,8 +136,8 @@ class LandClass : public RenderObjClass
 	friend class LandPatchClass;
 public:
 	enum {
-		MAX_LEVELS = 5,		// NAME 2: the per-level arrays at +0x94..+0xE0 (5 each)
-		MAX_SEAS = 2,			// NAME 2: the sea arrays at +0x140..+0x170 (2 each; Load_Assets clamps to 2)
+		MAX_LOD_LEVELS = 5,		// NAME 3 agree qwen+sonnet; was MAX_LEVELS: the per-level arrays at +0x94..+0xE0 (5 each)
+		MAX_SEA_PASSES = 2,			// NAME 3 agree qwen+sonnet; was MAX_SEAS: the sea arrays at +0x140..+0x170 (2 each; Load_Assets clamps to 2)
 	};
 
 	private: LandClass(void); public:
@@ -162,10 +162,10 @@ public:
 	void							Update_Lightmap_Threaded(const LandLightingStruct &lighting);
 
 // NAME 2: the colour map at a position (0x46BB20 / 0x46BBF0: Colors, B G R per vertex)
-	Vector3						Get_Color(const Vector2 &pos);
+	Vector3						Get_Color(const Vector2 &pos);	// NAME 3 agree qwen+sonnet
 	void							Set_Color(const Vector2 &pos, const Vector3 &color);
 // NAME 2: writes an 8-bit grey TGA, 255 where the height field is at or above the sea level (0x46BCC0; nothing calls it)
-	bool							Save_Sea_Mask(const char *filename);
+	bool							Save_Sea_Mask(const char *filename);	// NAME 3 agree qwen+sonnet
 // NAME 2: each patch's position, level of detail (lod: an index into the distance table 0xB7188C), edge quarters and visibility (0x46B3C0, called by 0x50F1B0)
 	void							Update_Patches(CameraClass &camera, int lod);
 // NAME 2: what they set (0x478640 / 0x478670)
@@ -175,7 +175,7 @@ public:
 	void							Add_Projector(const RefCountPtr<TexProjectClass> &object);	// NAME 5 thunk probable; was Add_Unknown1218
 	void							Clear_Projectors(void);	// NAME 5 thunk probable; was Clear_Unknown1218
 // NAME 2: VIDTEST's: it writes +0x136 (0x40AB10); none in the client
-	void							Set_Dirty(void)							{ Dirty = true; }
+	void							Set_Dirty(void)							{ Dirty = true; }	// NAME 3 agree qwen+sonnet
 // NAME 2: the decorations (decoration.ini, the zone's land_%04d.dcb; mainview's loader 0x5137F0 reads the .dcb and builds
 // them, or makes them from decoration.ini when there is none): the prototype names of an ini section (0x478970, nothing
 // calls it), the .dcb's reader 0x4795D0 and writer 0x479A50 (nothing calls it)
@@ -183,29 +183,29 @@ public:
 	void							Load_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
 // NAME 2: the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale):
 // the reader 0x478B50 and the writer 0x4791D0 (nothing calls either)
-	void							Load_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
+	void							Load_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);	// NAME 3 agree qwen+sonnet
 	void							Save_Decorations_Ini(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
 	void							Save_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename);
-// NAME 2: VIDTEST's Land::Create_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the
+// NAME 2: VIDTEST's Land::Generate_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the
 // land; the patch records' tree and shadow buffers from the decorations (0x47A2F0 = VIDTEST 0x416170)
-	void							Create_Decorations(int set);
+	void							Generate_Decorations(int set);	// NAME 3 agree qwen+sonnet; was Create_Decorations
 	void							Build_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations);
 // NAME 2: the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level)
-	bool							Has_Sea(void) const					{ return HasSea; }
+	bool							Has_Sea(void) const					{ return HasSea; }	// NAME 3 agree qwen+sonnet
 	float							Get_Sea_Level(void) const				{ return SeaLevel; }
 
 protected:
 // NAME 2: after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880)
 	void							Prepare_Lighting(void);
 	void							Compute_Lighting(void);
-	void							Build_Index_Buffers(int size);	// NAME 2: the strip and edge index buffers of each level for patches of size vertices a side (0x478240)
+	void							Build_Index_Buffers(int size);	// NAME 3 agree qwen+sonnet: the strip and edge index buffers of each level for patches of size vertices a side (0x478240)
 	void							Apply_Colors(void);		// NAME 2: the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410)
 	void							Upload_Lightmap(Vector2i &min, Vector2i &max);
 	void							Swap_Lightmaps(void);
 // NAME 2: limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0)
 	void							Limit_Levels(int x, int y);
 // NAME 2: the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt)
-	bool							Load_PLD(const char *filename);
+	bool							Load_PLD(const char *filename);	// NAME 3 agree qwen+sonnet
 	void							Save_PLD(const char *filename);
 	void							Compute_Horizons(INIClass &ini);
 // NAME 2: the reciprocal table and the shared horizon table (0x46EF60, called by Compute_Horizons 0x46E670)
@@ -225,23 +225,23 @@ protected:
 // NAME 1: unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3)
 	void							Unknown_4733C0(int row, float ratio, unsigned short *out);
 	void							Unknown_473780(int row, float ratio, unsigned char *out);
-	void							Unknown_473BC0(int row, float ratio, unsigned char *out);
+	void							Compute_Horizon_Row_Down(int row, float ratio, unsigned char *out);	// NAME 3 agree qwen+sonnet; was Unknown_473BC0
 	static void					Lightmap_Thread(void *land);
 // NAME 2: a one-line inline setter: its extra inline depth is what keeps the record's operator= out of line inside the inlined
 // Update_Lightmap_Full (0x46DA70 / 0x46DDD0) while the direct copies in the same functions inline (F5, 2026-10-27)
-	void							Set_Lighting(const LandLightingStruct &lighting)
+	void							Set_Lighting(const LandLightingStruct &lighting)	// NAME 3 agree qwen+sonnet
 	{
 		Lighting = lighting;
 	}
 
 protected:
 // NAME 2: members after what the ctor 0x468E90, the dtor 0x46A480 and Load_Assets 0x4691D0 do with them; UnknownXX: use not known
-	int							LightmapSerial;						// +0x8C, counts the lightmap swaps (0x46D8B0)
+	int							LightmapSwapCount;						// +0x8C, counts the lightmap swaps (0x46D8B0)	// NAME 3 agree qwen+sonnet; was LightmapSerial
 	HeightMapClass *		Field;									// +0x90, HeightMapClass::Load; never set by the ctor
-	IndexBufferClass *		StripBuffers[MAX_LEVELS];			// NAME 2: a level's triangle strip over a patch (Build_Index_Buffers 0x478240)
-	int							StripCounts[MAX_LEVELS];			// NAME 2: its index count less 2
-	IndexBufferClass *		EdgeBuffers[MAX_LEVELS];			// NAME 2: a level's edge fans, four sides (none at level 0)
-	int							EdgeCounts[MAX_LEVELS];			// NAME 2: their index count: LandPatchClass::Draw draws a quarter (one side) per bit
+	IndexBufferClass *		IndexBuffers[MAX_LOD_LEVELS];			// NAME 3 agree qwen+sonnet; was StripBuffers: a level's triangle strip over a patch (Build_Index_Buffers 0x478240)
+	int							StripCounts[MAX_LOD_LEVELS];			// NAME 2: its index count less 2
+	IndexBufferClass *		EdgeIndexBuffers[MAX_LOD_LEVELS];			// NAME 3 agree qwen+sonnet; was EdgeBuffers: a level's edge fans, four sides (none at level 0)
+	int							EdgeCounts[MAX_LOD_LEVELS];			// NAME 2: their index count: LandPatchClass::Draw draws a quarter (one side) per bit
 	float *						Reciprocals;							// NAME 2: +0xE4, 1 / n for n = 1 .. 2 Size - 1 (0x46EF60)
 	bool							HasSea;									// +0xE8, [GENERAL] HASSEA
 	int							PatchLog2;								// +0xEC, Field Log2 - GridLog2
@@ -254,7 +254,7 @@ protected:
 	int							GridMask;								// +0x108, GridWidth - 1
 	int							CameraCellX;							// +0x10C, -999999: none yet
 	int							CameraCellY;							// +0x110
-	int							CameraCellZ;							// NAME 2: +0x114, the camera's cell (patch units) at the last Update_Patches 0x46B3C0
+	int							CameraCellZ;							// NAME 3 agree qwen+sonnet: +0x114, the camera's cell (patch units) at the last Update_Patches 0x46B3C0
 	TextureClass *				LightmapTextures[2];					// +0x118
 	TextureClass *				Unknown120;							// a third texture of the field's size
 	TextureClass *				DetailTexture;							// +0x124, [LAND] DETAIL_MAP
@@ -267,11 +267,11 @@ protected:
 	unsigned char				FrontLightmap;						// +0x137, LightmapTextures index shown (xor 1 per swap)
 	unsigned char				BackLightmap;						// +0x138, the one being computed
 	int							LightmapChunk;							// +0x13C, [LAND] LIGHTMAP_CHUNK (8)
-	TextureClass *				SeaTextures[MAX_SEAS][2];			// NAME 2: +0x140, the sea swatch's textures, pass x stage (Load_Assets 0x4691D0)
-	ShaderClass					SeaShaders[MAX_SEAS];				// +0x150
-	VertexMaterialClass *	SeaMaterials[MAX_SEAS];				// NAME 2: +0x158, the swatch's material per pass
+	TextureClass *				SeaTextures[MAX_SEA_PASSES][2];			// NAME 3 agree qwen+sonnet: +0x140, the sea swatch's textures, pass x stage (Load_Assets 0x4691D0)
+	ShaderClass					SeaShaders[MAX_SEA_PASSES];				// +0x150
+	VertexMaterialClass *	SeaMaterials[MAX_SEA_PASSES];				// NAME 3 agree qwen+sonnet: +0x158, the swatch's material per pass
 	float							SeaLevel;								// +0x160, [SEA] SEA_LEVEL
-	float							SeaDetailScales[MAX_SEAS][2];		// +0x164, [SEA] DETAIL_SCALE..DETAIL_SCALE4
+	float							SeaDetailScales[MAX_SEA_PASSES][2];		// +0x164, [SEA] DETAIL_SCALE..DETAIL_SCALE4
 	int							SeaCount;								// +0x174
 	RefCountPtr<TextureClass>	Unknown178;							// +0x178, the trees' texture (released by 0x46BE90, Render's Set_Texture)
 	ShaderClass					Unknown17C;
@@ -285,9 +285,9 @@ protected:
 	void *						Thread;									// +0x194, a HANDLE the dtor waits for
 // NAME 2: the 0x2D-byte lighting record (VIDTEST's LandLightingStruct, its names), one struct member: its generated operator= 0x4744C0 is what the
 // inlined Update_Lightmap_Full calls in 0x46DA70 / 0x46DDD0; the defaults are its constructor's, inlined into the land's (0x468E90)
-	LandLightingStruct		Lighting;								// +0x198, 0x2D bytes; its operator= 0x4744C0
+	LandLightingStruct		Lighting;								// +0x198, 0x2D bytes; its operator= 0x4744C0	// NAME 3 agree qwen+sonnet
 // NAME 2: the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70)
-	Vector2i						UpdateMin;								// +0x1C8, SurfaceClass::Copy's min (0x46D6B0)
+	Vector2i						UpdateMin;								// +0x1C8, SurfaceClass::Copy's min (0x46D6B0)	// NAME 3 agree qwen+sonnet
 	Vector2i						UpdateMax;								// +0x1D0
 	int							CursorX;									// +0x1D8, steps of LightmapChunk
 	int							CursorY;									// +0x1DC
@@ -299,16 +299,16 @@ protected:
 	unsigned char *			Unknown1F4;							// Field Count bytes
 	unsigned char *			Unknown1F8;							// Field Count bytes
 // NAME 2: what Prepare_Lighting 0x46C730 makes of the lighting record
-	Vector3						Normals[256];						// +0x1FC, a normal table: NormalColors[i] lights Normals[i]
+	Vector3						NormalTable[256];						// +0x1FC, a normal table: NormalColors[i] lights Normals[i]	// NAME 3 agree qwen+sonnet; was Normals
 	unsigned short				HorizonLow;							// +0xDFC, (SunAngle - ShadowBias) in 0..65535 = 0..pi/2
 	unsigned short				HorizonHigh;						// +0xDFE, (SunAngle + ShadowBias)
 	unsigned int				SkyColorDX8;						// +0xE00, DX8Wrapper::Convert_Color(SkyColor, 0)
 	bool							SunFromWest;						// +0xE04, SunDirection.X < 0
 	float							ShadowStep;							// +0xE08, 1 / (2 ceil(ShadowBias in horizon units))
 	unsigned int				NormalColors[256];				// +0xE0C
-	unsigned int *				Unknown120C;							// Field Count dwords
+	unsigned int *				LightmapPixels;							// Field Count dwords	// NAME 3 agree qwen+sonnet; was Unknown120C
 	unsigned char *			Colors;									// +0x1210, [LAND] COLOR_MAP, RGB per vertex
-	unsigned char *			Unknown1214;							// one byte per vertex from the colour map
+	unsigned char *			ColorAlpha;							// one byte per vertex from the colour map	// NAME 3 agree qwen+sonnet; was Unknown1214
 	std::vector< RefCountPtr<TexProjectClass> >	Unknown1218;
 };
 

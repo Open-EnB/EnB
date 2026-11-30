@@ -36,7 +36,7 @@ public:
 	virtual bool Is_Changed() const;												// +0x14 0x4B83D0
 	virtual void Update_Saved();													// +0x18 0x4B8450
 
-	StringValueClass *Accessor;		// +0x0C  // NAME 2 builder: after the assert's parameter accessor (kv_pair_string.cpp)
+	StringValueClass *Accessor;		// +0x0C  // NAME 3 agree qwen+sonnet: after the assert's parameter accessor (kv_pair_string.cpp)
 	char *Unknown10;					// +0x10 the saved value (strdup)
 };
 

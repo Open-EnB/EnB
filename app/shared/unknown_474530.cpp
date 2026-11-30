@@ -94,7 +94,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 					Vector3(0.0f, 0.0f, Field->Get_VScale()), Vector3(p->X, p->Y, p->Z));
 				DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 				Set_Strip_Buffer(p->Level);
-				p->Draw_Strip();
+				p->Draw_Base();
 				if (p->Level != 0 && p->Quarters != 0) {
 					Set_Edge_Buffer(p->Level);
 					p->Draw();
@@ -104,7 +104,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 				{ float x = p->X; float y = p->Y; float z = SeaLevel; Add_Sea_Quad(sea_quads, x, y, extent_x, extent_y, z); }
 			}
 		}
-	} while (level++ != MAX_LEVELS - 1);
+	} while (level++ != MAX_LOD_LEVELS - 1);
 
 	if (HasSea) {
 		// ten rings of sea quads around the field, and the corners
@@ -295,12 +295,12 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 
 void LandClass::Set_Strip_Buffer(int level)
 {
-	DX8Wrapper::Set_Index_Buffer(StripBuffers[level], 0);
+	DX8Wrapper::Set_Index_Buffer(IndexBuffers[level], 0);
 }
 
 void LandClass::Set_Edge_Buffer(int level)
 {
-	DX8Wrapper::Set_Index_Buffer(EdgeBuffers[level], 0);
+	DX8Wrapper::Set_Index_Buffer(EdgeIndexBuffers[level], 0);
 }
 
 void LandClass::Add_Projector(const RefCountPtr<TexProjectClass> &object)
@@ -491,7 +491,7 @@ struct LandDecorationVertexStruct
 // layer less: the decorations' destructor inlines its _Destroy as the client's). Read from the client: Load_Prototype_Names 0x478970 inlined, the prototype count in a local, a counted loop, the
 // transform as an identity Matrix3D turned by Rotate_Z (c + 0, 0 - s, s + 0, c - 0 sign for sign) and copied, the sea
 // test through the accessors (docs/attempts/479D00/l20_decode.txt, attempts.csv 0x479D00)
-void LandClass::Create_Decorations(int set)
+void LandClass::Generate_Decorations(int set)
 {
 	INIClass ini;
 	ini.Load("decoration.ini");
@@ -944,7 +944,7 @@ void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v
 	MidHeight = (highest + lowest) * 0.5f;
 }
 
-void LandPatchClass::Draw_Strip(void)
+void LandPatchClass::Draw_Base(void)
 {
 	DX8Wrapper::Set_Vertex_Buffer(VertexBuffer);
 	DX8Wrapper::Draw_Strip(0, (unsigned short)Land->StripCounts[Level], 0, (unsigned short)VertexCount);
@@ -962,14 +962,14 @@ void LandPatchClass::Draw(void)
 // The strips run forward and back on alternate rows (an int flag); the edge buffers' fans per side
 void LandClass::Build_Index_Buffers(int size)
 {
-	int level = MAX_LEVELS - 1;
+	int level = MAX_LOD_LEVELS - 1;
 	do {
 		int step = 1 << level;
 		int quads = (size - 1) / step;
 		StripCounts[level] = (quads + 2) * quads * 2 - 2;
-		StripBuffers[level] = new DX8IndexBufferClass(StripCounts[level] + 2);
+		IndexBuffers[level] = new DX8IndexBufferClass(StripCounts[level] + 2);
 		{
-			IndexBufferClass::WriteLockClass lock(StripBuffers[level]);
+			IndexBufferClass::WriteLockClass lock(IndexBuffers[level]);
 			unsigned short *index = lock.Get_Index_Array();
 			int forward = 1;
 			for (int row = step; row < size; row += step) {
@@ -999,8 +999,8 @@ void LandClass::Build_Index_Buffers(int size)
 		}
 		if (level != 0) {
 			EdgeCounts[level] = quads * 12;
-			EdgeBuffers[level] = new DX8IndexBufferClass(EdgeCounts[level]);
-			IndexBufferClass::WriteLockClass lock(EdgeBuffers[level]);
+			EdgeIndexBuffers[level] = new DX8IndexBufferClass(EdgeCounts[level]);
+			IndexBufferClass::WriteLockClass lock(EdgeIndexBuffers[level]);
 			unsigned short *index = lock.Get_Index_Array();
 			int i;
 			for (i = step; i <= size; i += step) {

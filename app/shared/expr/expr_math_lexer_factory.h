@@ -17,7 +17,7 @@
 class ExprLexer;
 class ExprLexerImpl;
 
-class ExprMathLexerFactoryClass	// NAME 2 d24 [ExprMathLexerFactoryClass]: class-from-file (D24)
+class ExprMathLexerFactoryClass	// NAME 3 agree qwen+sonnet: class-from-file (D24)
 {
 public:
 	// The flags as ExprMathParserFactoryClass::Create's; number_flags 2 allows a decimal point, name_flags 1

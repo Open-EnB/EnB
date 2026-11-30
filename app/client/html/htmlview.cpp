@@ -457,7 +457,7 @@ static int TableDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F0, counted up by <ta
 static int RowDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F4, the same for <tr>
 static int CellDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F8, the same for <td>
 
-static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0
+static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0	// NAME 3 agree qwen+sonnet
 
 // An HTML colour (#RRGGBB) as a COLORREF (0x00BBGGRR), its digits read three times as the client does.
 #define Get_Colorref(str) (((strtoul((str) + 1, &end, 16) & 0xFF) << 16) | (strtoul((str) + 1, &end, 16) >> 16) | (strtoul((str) + 1, &end, 16) & 0xFF00))

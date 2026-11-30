@@ -47,8 +47,8 @@ void PxCollision::Unknown_453C20()
 {
 	float aimpulse = 0.0f;
 	float bimpulse = 0.0f;
-	float amass = A->Unknown_Dyn88();
-	float bmass = B->Unknown_Dyn88();
+	float amass = A->Get_Mass();
+	float bmass = B->Get_Mass();
 	switch ((amass != 0.0f) + (bmass != 0.0f) * 2) {
 		case 1:
 			aimpulse = B->Unknown_Dyn8C();

@@ -5,7 +5,7 @@
 #include "g_assert.h"
 
 // the prefixes joined, each followed by a dot (0x4B43E0; Push_Prefix and Set_Prefix inline it)
-static void Unknown_Join(std::list<std::string> &list, std::string &out)
+static void Join_Prefixes(std::list<std::string> &list, std::string &out)	// NAME 3 agree qwen+sonnet; was Unknown_Join
 {
 	out = "";
 	std::list<std::string>::iterator i;	// declared before the loop: the constructor 0x4B3850 then keeps this in ebx as the client
@@ -99,7 +99,7 @@ void KVEncoderBaseClass::Push_Prefix(const char *name)
 {
 	G_ASSERT(Data);
 	Data->PrefixList.push_back(std::string(name));
-	Unknown_Join(Data->PrefixList, Data->Unknown1C);
+	Join_Prefixes(Data->PrefixList, Data->Unknown1C);
 }
 
 
@@ -108,7 +108,7 @@ void KVEncoderBaseClass::Pop_Prefix()
 	G_ASSERT(Data);
 	G_ASSERT(Data->PrefixList.size() > 0);
 	Data->PrefixList.pop_back();
-	Unknown_Join(Data->PrefixList, Data->Unknown1C);
+	Join_Prefixes(Data->PrefixList, Data->Unknown1C);
 }
 
 
@@ -120,7 +120,7 @@ void KVEncoderBaseClass::Set_Prefix(const char *prefix)
 		Data->Unknown1C = "";
 	} else {
 		Data->PrefixList.push_back(prefix);
-		Unknown_Join(Data->PrefixList, Data->Unknown1C);
+		Join_Prefixes(Data->PrefixList, Data->Unknown1C);
 	}
 }
 
@@ -203,8 +203,8 @@ void KVStringEncoderClass::Add_Std_String(int mask, const char *name, std::strin
 **	two lists the asserts name, Flags, two strings). Rebuilt: the destructor 0x4B3B90 (line 54; the
 **	deleting one 0x4B3B10 and KVEncoderDataClass's 0x4B3C00 are the compiler's), Make_Key 0x4B3D60
 **	(62), Get_Flags 0x4B3F30 (70), Set_Flags 0x4B3F70 (77), Push_Flags 0x4B3FC0 (84), Pop_Flags
-**	0x4B4050 (91, 92), Push_Prefix 0x4B40F0 (100, Unknown_Join inlined), Pop_Prefix 0x4B4300 (108,
-**	109), Unknown_Join 0x4B43E0 (static: called directly, without a thunk), Set_Prefix 0x4B45B0
+**	0x4B4050 (91, 92), Push_Prefix 0x4B40F0 (100, Join_Prefixes inlined), Pop_Prefix 0x4B4300 (108,
+**	109), Join_Prefixes 0x4B43E0 (static: called directly, without a thunk), Set_Prefix 0x4B45B0
 **	(117), Unknown_Test 0x4B4820 (130), Add_String 0x4B48A0 (Unknown_Test and Make_Key inlined).
 **	The constructor 0x4B3850 (line 45, Set_Prefix inlined: line 117) is not exact: the same code
 **	with `this` in ebx where ours has ebp, and the new's result through eax. The other adds 0x4B4A70-0x4B5370

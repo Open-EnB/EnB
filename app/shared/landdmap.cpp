@@ -157,7 +157,7 @@ void DisplacementMapLandClass::Unknown_466F60(RenderInfoClass &rinfo)
 
 	float size = (float)(unsigned int)Field->Get_Size();
 	D3DXMATRIX scale;
-	D3DXMatrixScaling(&scale, Field->Get_Scale().X * size, Field->Get_Scale().Y * size, Field->Get_Scale().Z * size);
+	D3DXMatrixScaling(&scale, Field->Get_Spacing_Vector().X * size, Field->Get_Spacing_Vector().Y * size, Field->Get_Spacing_Vector().Z * size);
 
 
 

@@ -22,7 +22,7 @@ void DeltaTemplateClass<MoneyClass>::Set_Value(const MoneyClass &value) { if (!(
 // The per-class global (0xBE3A94), the constructor (0x4A7080, delta_template.h's body) and the
 // destructor (0x4A7100): delta_money.h's specialisation declares every member out of line, so the
 // roots call the constructor and destructor as the client does (EH state before the destructor)
-int DeltaTemplateClass<MoneyClass>::UnknownGlobal = DeltaUnknownCounter++;
+int DeltaTemplateClass<MoneyClass>::UnknownGlobal = DeltaTypeCounter++;
 
 DeltaTemplateClass<MoneyClass>::DeltaTemplateClass(const char *name, const MoneyClass &value) :
 	DeltaClass(name),
@@ -34,7 +34,7 @@ DeltaTemplateClass<MoneyClass>::DeltaTemplateClass(const char *name, const Money
 DeltaTemplateClass<MoneyClass>::~DeltaTemplateClass() {}
 void DeltaTemplateClass<MoneyClass>::Assign(const MoneyClass &value) { Value = value; Unknown_34(this); }
 DeltaTemplateClass<MoneyClass> &DeltaTemplateClass<MoneyClass>::operator=(const DeltaTemplateClass &that) { Value = that.Value; Unknown_34(this); return *this; }
-void DeltaTemplateClass<MoneyClass>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<MoneyClass>(this)); }
+void DeltaTemplateClass<MoneyClass>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaValueAccessorClass<MoneyClass>(this)); }
 
 
 

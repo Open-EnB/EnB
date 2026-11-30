@@ -24,12 +24,12 @@ AvatarDescriptionClass::AvatarDescriptionClass()
 }
 
 // 0x4BEBF0
-AvatarDescriptionClass::AvatarDescriptionClass(int type, int unknown, int unknown2)
+AvatarDescriptionClass::AvatarDescriptionClass(int type, int profession, int gender)
 {
 	Clear(0);
 	Race = type;
-	Profession = unknown;
-	Gender = unknown2;
+	Profession = profession;
+	Gender = gender;
 	Avatar_Version = 2;
 	Load_Defaults(0, 0);
 }
@@ -410,10 +410,10 @@ void AvatarDescriptionClass::Reset()
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
 
 // (AvatarDefinitions 0xBE55D8: defined at the top, AvatarDescriptionClass's static member)
-static const char *AvatarGenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 2: what it holds
+static const char *GenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 3 agree qwen+sonnet; was AvatarGenderNames: what it holds
 static const char *AvatarRaceNames[] = { "terran_", "jenquai_", "progen_" };	// 0xB73CD0  // NAME 2: what it holds
 static const char *AvatarProfessionNames[] = { "warrior", "tradesman", "explorer", "default" };	// 0xB73CDC  // NAME 2: what it holds
-static const char *AvatarOtherNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 1: what it holds
+static const char *AvatarSpecialNames[] = { "narrator", "npc" };	// 0xB73CEC  // NAME 3 agree qwen+sonnet; was AvatarOtherNames: what it holds
 
 
 
@@ -623,9 +623,9 @@ void AvatarDescriptionClass::Load_Defaults(int type, const char *name)
 		}
 	}
 	if (type == 0) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 	} else if (type == 1) {
-		_snprintf(section, sizeof(section), "%s", AvatarOtherNames[0]);
+		_snprintf(section, sizeof(section), "%s", AvatarSpecialNames[0]);
 	} else if (type == 2 && name != NULL) {
 		_snprintf(section, sizeof(section), "%s", name);
 	} else {
@@ -802,7 +802,7 @@ Vector3 AvatarDescriptionClass::Get_Body_Morph(int morph)
 	if (!AvatarDefinitions.Is_Loaded() || morph < 1 || morph > 4) {
 		return Vector3(1.0F, 1.0F, 1.0F);
 	}
-	_snprintf(section, sizeof(section), "%s%smorph", AvatarGenderNames[Gender], AvatarRaceNames[Race]);
+	_snprintf(section, sizeof(section), "%s%smorph", GenderNames[Gender], AvatarRaceNames[Race]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		const char *entry = names[morph];
 		TPoint3D<float> one(1.0F, 1.0F, 1.0F);
@@ -826,7 +826,7 @@ Vector3 AvatarDescriptionClass::Get_Head_Morph(int morph)
 	if (!AvatarDefinitions.Is_Loaded() || morph < 1 || morph > 4) {
 		return Vector3(1.0F, 1.0F, 1.0F);
 	}
-	_snprintf(section, sizeof(section), "%s%smorph", AvatarGenderNames[Gender], AvatarRaceNames[Race]);
+	_snprintf(section, sizeof(section), "%s%smorph", GenderNames[Gender], AvatarRaceNames[Race]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		const char *entry = names[morph];
 		TPoint3D<float> one(1.0F, 1.0F, 1.0F);
@@ -862,7 +862,7 @@ Vector2 AvatarDescriptionClass::Get_Hair_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "HairOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "HairOffset", half);
@@ -880,7 +880,7 @@ Vector2 AvatarDescriptionClass::Get_Skin_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "SkinOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "SkinOffset", half);
@@ -898,7 +898,7 @@ Vector2 AvatarDescriptionClass::Get_Eye_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "EyeOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "EyeOffset", half);
@@ -916,7 +916,7 @@ Vector2 AvatarDescriptionClass::Get_Shirt_Primary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "ShirtPrimaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "ShirtPrimaryOffset", half);
@@ -934,7 +934,7 @@ Vector2 AvatarDescriptionClass::Get_Shirt_Secondary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "ShirtSecondaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "ShirtSecondaryOffset", half);
@@ -952,7 +952,7 @@ Vector2 AvatarDescriptionClass::Get_Pants_Primary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "PantsPrimaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "PantsPrimaryOffset", half);
@@ -970,7 +970,7 @@ Vector2 AvatarDescriptionClass::Get_Pants_Secondary_Offset()
 	char section[64];
 
 	if (AvatarDefinitions.Is_Loaded()) {
-		_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+		_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 		TPoint2D<float> half(0.5F, 0.5F);
 		if (AvatarDefinitions.Find_Entry(section, "PantsSecondaryOffset") != NULL) {
 			TPoint2D<float> point = AvatarDefinitions.Get_Point(section, "PantsSecondaryOffset", half);
@@ -988,7 +988,7 @@ void AvatarDescriptionClass::Save_Defaults(const Vector2 *offsets)
 	TPoint3D<float> color;
 	TPoint2D<float> uv;
 
-	_snprintf(section, sizeof(section), "%s%s%s", AvatarGenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
+	_snprintf(section, sizeof(section), "%s%s%s", GenderNames[Gender], AvatarRaceNames[Race], AvatarProfessionNames[Profession]);
 	if (AvatarDefinitions.Find_Section(section) != NULL) {
 		AvatarDefinitions.Put_Int(section, "Gender", Gender);
 		AvatarDefinitions.Put_Int(section, "BodyType", Body_Type);

@@ -11,15 +11,15 @@ void Add_Nothing(KVEncoderBaseClass *encoder, int mask, const char *name)	// NAM
 }
 
 // @0x4B5F30
-void Add_Tick_Seconds(KVEncoderBaseClass *encoder, int mask, const char *name, unsigned int *value)	// NAME 2: what it does
+void Add_Tick_Seconds(KVEncoderBaseClass *encoder, int mask, const char *name, unsigned int *value)	// NAME 3 agree qwen+sonnet: what it does
 {
-	encoder->Add_Accessor(mask, name, new KVTickSecondsAccessorClass(value));
+	encoder->Add_Accessor(mask, name, new KVTickSecondsClass(value));
 }
 
 // @0x4B60B0
-void Add_Tenths_Seconds(KVEncoderBaseClass *encoder, int mask, const char *name, unsigned int *value)	// NAME 2: what it does
+void Add_Tenths_Seconds(KVEncoderBaseClass *encoder, int mask, const char *name, unsigned int *value)	// NAME 3 agree qwen+sonnet: what it does
 {
-	encoder->Add_Accessor(mask, name, new KVTenthsSecondsAccessorClass(value));
+	encoder->Add_Accessor(mask, name, new KVTenthsSecondsClass(value));
 }
 
 /*

@@ -13,7 +13,7 @@ DeltaInterpolator::DeltaInterpolator(const char *name) :
 	ChangePerTick("ChangePerTick"),
 	StartValue("StartValue"),
 	LastTime(UnknownTime),
-	LastValue(0),
+	CurrentValue(0),
 	Unknown24C(false)
 {
 	Add(&EndTime);
@@ -37,32 +37,32 @@ float DeltaInterpolator::Update(const DurationClass &time)
 	if (time >= end) {
 		Unknown24C = true;
 		if (change >= 0.0f) {
-			LastValue = 1.0f;
+			CurrentValue = 1.0f;
 		} else {
-			LastValue = 0.0f;
+			CurrentValue = 0.0f;
 		}
-		return LastValue;
+		return CurrentValue;
 	}
 	float step = (end - time).Get() * change;
 	if (change >= 0.0f) {
-		LastValue = 1.0f - step;
-		if (LastValue < 0.0f) {
-			LastValue = 0.0f;
+		CurrentValue = 1.0f - step;
+		if (CurrentValue < 0.0f) {
+			CurrentValue = 0.0f;
 		}
-		if (LastValue < StartValue.Value) {
-			LastValue = StartValue.Value;
+		if (CurrentValue < StartValue.Value) {
+			CurrentValue = StartValue.Value;
 		}
 	} else {
-		LastValue = -step;
-		if (LastValue > 1.0f) {
-			LastValue = 1.0f;
+		CurrentValue = -step;
+		if (CurrentValue > 1.0f) {
+			CurrentValue = 1.0f;
 		}
-		if (LastValue > StartValue.Value) {
-			LastValue = StartValue.Value;
+		if (CurrentValue > StartValue.Value) {
+			CurrentValue = StartValue.Value;
 		}
 	}
 	LastTime = time;
-	return LastValue;
+	return CurrentValue;
 }
 
 // (the lines down to Set hold code of the client's file not rebuilt yet: its asserts are on lines 111-113)
@@ -123,7 +123,7 @@ void DeltaInterpolator::Set(float value, float change, const DurationClass &time
 	StartValue.Set_Value(value);
 	Unknown24C = (change == 0.0f || end.Time == time.Time);
 	LastTime = time;
-	LastValue = value;
+	CurrentValue = value;
 }
 
 void DeltaInterpolator::Set(float value, const DurationClass &time)
@@ -166,7 +166,7 @@ void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
 {
 	Unknown24C = false;
 	LastTime = UnknownTime;
-	LastValue = 0;
+	CurrentValue = 0;
 	DeltaContainer::Unknown_3C(delta);
 }
 
@@ -174,16 +174,16 @@ void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
 unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // The interpolator's value for the encoder (vtable 0xAEAF08): read-only
-class DeltaInterpolatorValueClass : public KVAccessorClass<float>  // NAME 2: describes what it does
+class CurrentValueAccessorClass : public KVAccessorClass<float>  // NAME 3 agree qwen+sonnet; was DeltaInterpolatorValueClass: describes what it does
 {
 public:
-	DeltaInterpolatorValueClass(DeltaInterpolator *owner) : Owner(owner) {}
+	CurrentValueAccessorClass(DeltaInterpolator *owner) : Owner(owner) {}
 	virtual const float &Get();
 	virtual void Set(const float &) {}
 	virtual KVAccessorClass<float> *Clone() const;
 
-	DeltaInterpolator *Owner;		// +0x04  // NAME 2: describes what it does
-	float Value;								// +0x08 the value Get read last  // NAME 2: describes what it does
+	DeltaInterpolator *Owner;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	float Value;								// +0x08 the value Get read last  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
@@ -193,17 +193,17 @@ void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
 	visitor->Set_Flags(visitor->Get_Flags() & Unknown80);
 	((DeltaClass &)EndTime).Unknown_00(visitor);
 	((DeltaClass &)ChangePerTick).Unknown_00(visitor);
-	visitor->Add_Accessor(4, "CurrentValue", new DeltaInterpolatorValueClass(this));
+	visitor->Add_Accessor(4, "CurrentValue", new CurrentValueAccessorClass(this));
 	visitor->Pop_Flags();
 	visitor->Pop_Prefix();
 }
 
-KVAccessorClass<float> *DeltaInterpolatorValueClass::Clone() const
+KVAccessorClass<float> *CurrentValueAccessorClass::Clone() const
 {
-	return new DeltaInterpolatorValueClass(Owner);
+	return new CurrentValueAccessorClass(Owner);
 }
 
-const float &DeltaInterpolatorValueClass::Get()
+const float &CurrentValueAccessorClass::Get()
 {
 	Value = Owner->Get_Value(DurationClass(Get_Milliseconds()));
 	return Value;
@@ -222,7 +222,7 @@ const float &DeltaInterpolatorValueClass::Get()
 **	the change), `change >= 0.0f` tested first in Update.
 **	Unknown_00 0x4A6930: the encoder's prefix and flags pushed, EndTime and ChangePerTick through
 **	their vtables (the casts give the virtual calls; StartValue isn't encoded), then "CurrentValue"
-**	as a DeltaInterpolatorValueClass (vtable 0xAEAF08; KVEncoderBaseClass::Add_Accessor inlined):
+**	as a CurrentValueAccessorClass (vtable 0xAEAF08; KVEncoderBaseClass::Add_Accessor inlined):
 **	Clone 0x4A6AF0, Get 0x4A6B30 (Get_Value inlined, at the time 0x4A3B40 gives), Set 0x4A6BF0
 **	empty; its destructors 0x4A6C10/0x4A6C40 are the compiler's. Not rebuilt yet: this object's
 **	initialisers 0x4A6070 (a guarded static, atexit 0x42B320), 0x4A60A0 (a permstr.cpp object at

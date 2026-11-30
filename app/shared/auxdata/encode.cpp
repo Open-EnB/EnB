@@ -11,11 +11,11 @@
 // (0x4A9850, 0x4A98E0)
 DEFINE_AUTO_POOL(DeltaListNodeClass, 256)
 
-DeltaCollectorClass::DeltaCollectorClass(PolicyClass *policy, ChangeTableClass *changes) : Policy(policy), Changes(changes)
+UpdateCollectorClass::UpdateCollectorClass(PolicyClass *policy, DeltaChangeTableClass *changes) : Policy(policy), Changes(changes)
 {
 }
 
-DeltaCollectorClass::~DeltaCollectorClass()
+UpdateCollectorClass::~UpdateCollectorClass()
 {
 }
 
@@ -62,7 +62,7 @@ DeltaCollectorClass::~DeltaCollectorClass()
 
 
 // NOT EXACT: frame, the client keeps the bool in the argument slot (frame 0xC, ours 0x10)
-void DeltaCollectorClass::Visit(DeltaContainer *delta)
+void UpdateCollectorClass::Visit(DeltaContainer *delta)
 {
 	unsigned int value = 0;
 	int action = Policy->Get_Action(delta->Unknown7C, (int *)&value);
@@ -71,7 +71,7 @@ void DeltaCollectorClass::Visit(DeltaContainer *delta)
 		case 1:
 			if (Changes->Entries[id].Sent > 0) {
 				Cleared.Add(delta);
-				Changes->Set_Unsent(id);
+				Changes->Clear_Sent(id);
 			}
 			Changes->Exclude(id);
 			return;
@@ -79,18 +79,18 @@ void DeltaCollectorClass::Visit(DeltaContainer *delta)
 		case 3:
 		case 4:
 		{
-			ChangeTableClass *changes = Changes; bool changed = changes->Entries[id].Changed > 0;
+			DeltaChangeTableClass *changes = Changes; bool changed = changes->Entries[id].Changed > 0;
 			if (changes->Entries[id].Sent == changes->Entries[id].Size && !changed) {
 				return;
 			}
 			if (changes->Entries[id].Sent <= 0 && !changed) {
 				Defaulted.Add(delta);
-				Changes->Set_Sent(delta);
+				Changes->Mark_Sent(delta);
 				return;
 			}
 			if (changes->Entries[id].Changed == changes->Entries[id].Size && changes->Time - changes->Entries[id].Last >= value) {
 				Updated.Add(delta);
-				Changes->Set_Sent(delta);
+				Changes->Mark_Sent(delta);
 				return;
 			}
 		}
@@ -126,7 +126,7 @@ void DeltaCollectorClass::Visit(DeltaContainer *delta)
 
 
 // NOT EXACT: shape, the client places the sent test after the return (ours inline)
-void DeltaCollectorClass::Visit(DeltaClass *delta)
+void UpdateCollectorClass::Visit(DeltaClass *delta)
 {
 	unsigned int value = 0;
 	int id = delta->Unknown7C;
@@ -134,7 +134,7 @@ void DeltaCollectorClass::Visit(DeltaClass *delta)
 		case 1:
 			if (Changes->Entries[id].Sent > 0) {
 				Cleared.Add(delta);
-				Changes->Set_Unsent(id);
+				Changes->Clear_Sent(id);
 			}
 			Changes->Exclude(id);
 			return;
@@ -142,7 +142,7 @@ void DeltaCollectorClass::Visit(DeltaClass *delta)
 		case 3:
 		case 4:
 		{
-			ChangeTableClass *changes = Changes;
+			DeltaChangeTableClass *changes = Changes;
 			unsigned int last = delta->Unknown70;
 			bool sent = changes->Entries[id].Sent > 0;
 			bool changed = last != changes->Entries[id].Stamp;
@@ -154,7 +154,7 @@ void DeltaCollectorClass::Visit(DeltaClass *delta)
 				}
 				Updated.Add(delta);
 			}
-			Changes->Set_Sent(id, delta->Unknown70);
+			Changes->Mark_Sent(id, delta->Unknown70);
 			return;
 		}
 
@@ -213,7 +213,7 @@ bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Dur
 	return true;
 }
 
-RecordCodecClass RecordCodec;		// 0xBE3AB4 (constructed by 0x4A9190)
+RecordCodecClass TheRecordCodec;		// 0xBE3AB4 (constructed by 0x4A9190)
 
 
 DeltaListSetClass::DeltaListSetClass(DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared)
@@ -267,16 +267,16 @@ bool TreeCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Durat
 {
 	Buffer = &buf;
 	Base = &base;
-	Error = false;
+	Failed = false;
 	root->Accept(*this);
-	return Error;
+	return Failed;
 }
 
 void TreeCodecClass::Visit(DeltaClass *delta)
 {
 	switch (Mode) {
 		case 0:
-			Error = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
 			break;
 		case 1:
 			delta->Unknown_18();
@@ -387,12 +387,12 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 	bool defaulted;
 	bool cleared;
 	if (!Read_Header(&whole, &updated, &defaulted, &cleared)) {
-		Error = true;
+		Failed = true;
 		return;
 	}
 	if (whole) {
 		if (updated) {
-			Error = !delta->Peek_Inv_Data(*Buffer, *Base);
+			Failed = !delta->Peek_Inv_Data(*Buffer, *Base);
 		} else if (defaulted) {
 			delta->Unknown_18();
 		} else if (cleared) {
@@ -421,7 +421,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 	BitSet bits(bit_count);
 	int size = bits.NumBytes;
 	if (Buffer->Read(bits.Buffer, size) != size) {
-		Error = true;
+		Failed = true;
 		return;
 	}
 	for (int i = 0; i < count; i++) {
@@ -438,7 +438,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 			}
 			delta->Children[i]->Accept(*this);
 		}
-		if (Error) {
+		if (Failed) {
 			return;
 		}
 	}
@@ -466,7 +466,7 @@ DEFINE_AUTO_POOL(LeafRecordClass, 128)
 DEFINE_AUTO_POOL(CompoundRecordClass, 128)
 
 TreeCodecClass *TreeCodec;										// 0xBE3B00  // NAME 2: describes what it does
-TreeCodecHolderClass TreeCodecHolderClass::Holder(TreeCodec);	// 0xBE3AB0 (0x4A9970)
+TreeCodecHolderClass TreeCodecHolderClass::Holder(TreeCodec);	// 0xBE3AB0 (0x4A9970)	// NAME 3 agree qwen+sonnet
 
 TreeCodecHolderClass::TreeCodecHolderClass(TreeCodecClass *&codec)
 {
@@ -532,7 +532,7 @@ DeltaCodecClass *Get_Tree_Codec()
 	return TreeCodec;
 }
 
-int RecordTableClass::Unknown_Sum()
+int RecordTableClass::Get_Total_Size()
 {
 	int total = 0;
 	for (int i = 0; i < Count; i++) {
@@ -543,7 +543,7 @@ int RecordTableClass::Unknown_Sum()
 	return total;
 }
 
-LinearBuffer *RecordTableClass::Unknown_All(LinearBuffer *buf)
+LinearBuffer *RecordTableClass::Write_All(LinearBuffer *buf)
 {
 	for (int i = 0; i < Count; i++) {
 		if (Records[i] != 0 && !Records[i]->Unknown_08(buf)) {
@@ -755,7 +755,7 @@ void DeltaListClass::Add(DeltaClass * const &delta)
 **	* DeltaListSetClass 0x4A91B0 and its record-form writer 0x4A91E0 (the decoder's format).
 **	* RecordTableClass (D24; the asserts name Records), size 8: the constructor 0x4A9A70 (line 512:
 **	  Records allocated and zeroed, then Add for the three lists with ids 0, 1, 2), the destructor
-**	  0x4A9B30, Unknown_Sum 0x4A9BA0 and Unknown_All 0x4A9BE0 (loops over the records' slots 4
+**	  0x4A9B30, Get_Total_Size 0x4A9BA0 and Write_All 0x4A9BE0 (loops over the records' slots 4
 **	  and 8), Add 0x4A9C30 (lines 568, 587, 597): a record per listed field (a compound's whole,
 **	  in the list's state), then up the parents a compound record each with the child's bit set,
 **	  until a bit is already set.

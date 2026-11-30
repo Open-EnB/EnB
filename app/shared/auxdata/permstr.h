@@ -30,13 +30,13 @@ public:
 	bool operator==(const PermString &that) const { return String == that.String; }
 	bool operator!=(const PermString &that) const { return String != that.String; }
 
-	const char *Get_String() const { return String; }  // NAME 2: describes what it does
+	const char *Get_String() const { return String; }  // NAME 3 agree qwen+sonnet: describes what it does
 
 	// the table's copy of string, added if it isn't there (0x4ADE20)
 	static const char *Find(const char *string);  // NAME 2: describes what it does
 	static void Print_Statistics();								// 0x4ADFF0  // NAME 2: describes what it does
 
-	const char *String;		// +0x00  // NAME 2: describes what it does
+	const char *String;		// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // Makes the table on the first construction and frees it on the last destruction (s_Count).

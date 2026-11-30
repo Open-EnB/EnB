@@ -80,17 +80,17 @@ public:
 	virtual void Unknown_40();															// +0x40 0x4A1EC0 (every targeting node off this)
 	virtual void Unknown_44(GClassTargetNode *node);									// +0x44 0x4A1F30 (node onto this, G_ASSERT line 325)  // NAME 1 [node]: what it does with it
 	virtual GClass *Unknown_48();														// +0x48 0x4A1FD0 (the target node's target, G_ASSERT line 344)
-	virtual GClassTargetNode *Get_Target_Node() { return(NULL); }						// +0x4C 0x4A1AD0  // NAME 2 builder: the client's assert 'Get_Target_Node()'
-	virtual GClassTargetingList *Get_Targeting_List() { return(NULL); }				// +0x50 0x4A1AF0  // NAME 2 builder: the client's assert 'Get_Targeting_List() != NULL'
+	virtual GClassTargetNode *Get_Target_Node() { return(NULL); }						// +0x4C 0x4A1AD0  // NAME 3 agree qwen+sonnet: the client's assert 'Get_Target_Node()'
+	virtual GClassTargetingList *Get_Targeting_List() { return(NULL); }				// +0x50 0x4A1AF0  // NAME 3 agree qwen+sonnet: the client's assert 'Get_Targeting_List() != NULL'
 
 	static void Unknown_4A17B0();														// 0x4A17B0 (+0x08 of every node's value in the list +0x10 fills)  // NAME 1: neutral (D10): its address
 	static void Unknown_4A20A0();														// 0x4A20A0 (empties the dirty list)  // NAME 1: neutral (D10): its address
 	static List<DataNode<UnknownGadgetBase00Class *> *> _Nodes;							// 0xBE39F8 (the list Unknown_10 fills; its atexit 0x4A1610 is guarded: a static member)  // NAME 1: neutral (D10)
-	static DynamicVectorClass<GClass *> _DirtyList;										// 0xBE3A18 (the dirty list; atexit 0x4A1740, guarded)  // NAME 1: neutral (D10)
+	static DynamicVectorClass<GClass *> _DirtyList;										// 0xBE3A18 (the dirty list; atexit 0x4A1740, guarded)  // NAME 3 agree qwen+sonnet: neutral (D10)
 
-	unsigned char Flags;																// +0x08 (1: in the dirty list, +0x18)  // NAME 1: neutral (D10)
+	unsigned char Flags;																// +0x08 (1: in the dirty list, +0x18)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int Unknown0C;																		// +0x0C (the copy constructor copies it)
-	SignalMap Signals;																	// +0x10 (0x4F9350 / 0x4F9530: TargetChangeEvent)  // NAME 1: neutral (D10)
+	SignalMap Signals;																	// +0x10 (0x4F9350 / 0x4F9530: TargetChangeEvent)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif // __GCLASS_H

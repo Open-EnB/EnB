@@ -17,7 +17,7 @@
 class ExprMathParser;
 class ExprMathParserImplClass;
 
-class ExprMathParserFactoryClass	// NAME 2 d24 [ExprMathParserFactoryClass]: class-from-file (D24)
+class ExprMathParserFactoryClass	// NAME 3 agree qwen+sonnet: class-from-file (D24)
 {
 public:
 	// The flags: 1 + - * / % div (and the prefix + -), 2 comparisons, 4 | ^ & << >> (and ~),

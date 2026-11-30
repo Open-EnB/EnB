@@ -38,12 +38,12 @@ class KVEncoderClass;
 class DeltaVisitorClass  // NAME 2: describes what it does
 {
 public:
-	virtual void Visit(DeltaContainer *delta) = 0;		// +0x04  // NAME 2: describes what it does
-	virtual void Visit(DeltaClass *delta) = 0;				// +0x00
+	virtual void Visit(DeltaContainer *delta) = 0;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	virtual void Visit(DeltaClass *delta) = 0;				// +0x00	// NAME 3 agree qwen+sonnet
 
 	// 0x4B0860 (in an object not attributed yet; called from encode.cpp, lookup.cpp and
 	// 0x4AB7D0/0x4ABA70): each child's Accept(*this), in order
-	void Visit_Children(DeltaContainer *delta);  // NAME 2: describes what it does
+	void Visit_Children(DeltaContainer *delta);  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // KVEncoderClass, the argument of DeltaClass's slot 0, is kv_encoder.h's: this header does not reach <string>
@@ -59,7 +59,7 @@ public:
 
 // Per-class globals stored at +0x04 (E&B's own type information, rtti.h?): DeltaClass 0xBE3A78,
 // DeltaContainer 0xBE3A74 (its static UnknownGlobal: rtti.h's cast 0x598D80 compares it).
-extern int DeltaUnknownGlobal; extern int DeltaUnknownCounter;  // NAME 1: neutral (D10); the counter (0xBE3B44) numbers them
+extern int DeltaUnknownGlobal; extern int DeltaTypeCounter;  // NAME 3 agree qwen+sonnet [DeltaTypeCounter, DeltaUnknownGlobal 1 neutral]; was DeltaUnknownCounter: neutral (D10); the counter (0xBE3B44) numbers them
 
 // vtable 0xAEAD70, size 0x84
 class DeltaClass : public DeltaInterfaceClass  // NAME 2 d24: by convention (D24) from the client's file delta.cpp (D37; earlier research notes: DeltaBase)
@@ -79,7 +79,7 @@ public:
 	virtual DeltaContainer *As_Container();									// +0x28 0x4A4E30	// NAME 5 thunk probable; was As_Compound: override of the slot the rows name (0x417EE5)
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
 																								// the time field subtracts the 8-byte base from its value, 0x4A81D0)
-	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 2: describes what it does
+	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 3 agree qwen+sonnet: describes what it does
 	virtual void Unknown_34(DeltaClass *delta);									// +0x34 0x4A4EF0
 	virtual void Unknown_38(DeltaClass *delta);									// +0x38 0x4A4FB0
 	virtual void Unknown_3C(DeltaClass *delta);									// +0x3C 0x4A4F20
@@ -88,9 +88,9 @@ public:
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does
-	AuxDataName FullName;				// +0x3C the parent's FullName, then Name (Set_Parent)  // NAME 2: describes what it does
+	AuxDataName FullName;				// +0x3C the parent's FullName, then Name (Set_Parent)  // NAME 3 agree qwen+sonnet: describes what it does
 	unsigned int Unknown70;		// +0x70 0, 1 or 2 (Unknown_18 sets 2, Unknown_1C 0, Unknown_20 caps at 1)
-	DeltaClass *Parent;				// +0x74  // NAME 2: describes what it does
+	DeltaClass *Parent;				// +0x74  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown78;					// +0x78 the position in the parent's Children
 	int Unknown7C;					// +0x7C a running index over the tree (Set_Parent)
 	int Unknown80;					// +0x80 0x3FF
@@ -118,14 +118,14 @@ public:
 	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Add(DeltaClass *child);														// 0x4A5670  // NAME 2: describes what it does
-	LookupClass *Get_Lookup();															// 0x4A5510  // NAME 2: after the asserts' Lookup
+	LookupClass *Get_Lookup();															// 0x4A5510  // NAME 3 agree qwen+sonnet: after the asserts' Lookup
 	// 0x4A3FA0: one byte picks the decoder (0 the record form, else the tree form, encode.cpp).
 	// Defined in the root's object 0x4A3B40-0x4A4780 (unknown_root.cpp, UnknownRootClass's, derived
 	// from this one); which class the client declared it in isn't known
-	bool Decode(LinearBuffer &buf, const DurationClass &base);  // NAME 2: describes what it does
+	bool Decode(LinearBuffer &buf, const DurationClass &base);  // NAME 3 agree qwen+sonnet: describes what it does
 	unsigned int Get_Size() const { return Children.size(); }	// the client's FAIL_IF texts 0xB784AC, 0xB95290 (on item arrays)
 
-	std::vector<DeltaClass *> Children;		// +0x84  // NAME 2 [Children]: describes what it does
+	std::vector<DeltaClass *> Children;		// +0x84  // NAME 3 agree qwen+sonnet: describes what it does
 	LookupClass *Lookup;							// +0x94 (assert name), made on first use
 	int Unknown98;								// +0x98 the number of indices Set_Parent gave the subtree
 };

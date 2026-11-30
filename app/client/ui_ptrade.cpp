@@ -433,7 +433,7 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 }
 
 // Whether the object's field changed (above 1: LookupClass's test, or the money field's own)
-static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Unknown_Test_70_Above_1(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
+static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
 static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyClass> >(aux, name); return(t && t->Unknown70 > 1); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed_Money: neutral (D10)
 
 // 0x5E37F0

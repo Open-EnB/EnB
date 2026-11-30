@@ -2,7 +2,7 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\auxdata\encode.h (name assumed from encode.cpp:
-**	the root's codec select 0x4A3FA0, in another object, uses RecordCodec and Get_Tree_Codec, so
+**	the root's codec select 0x4A3FA0, in another object, uses TheRecordCodec and Get_Tree_Codec, so
 **	the client declared them in a header)
 **
 **	The aux-data encoders and decoders of encode.cpp: the two codecs (record form, tree form), the
@@ -60,34 +60,34 @@ class DeltaListSetClass  // NAME 2: describes what it does
 {
 public:
 	DeltaListSetClass(DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared);	// 0x4A91B0
-	LinearBuffer *Write(LinearBuffer *buf);			// 0x4A91E0 (0 on a short write)  // NAME 2: describes what it does
+	LinearBuffer *Write(LinearBuffer *buf);			// 0x4A91E0 (0 on a short write)  // NAME 3 agree qwen+sonnet: describes what it does
 
-	DeltaListClass *Lists[3];			// +0x00  // NAME 2: describes what it does
+	DeltaListClass *Lists[3];			// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // ------------------------------------------------------------------------- the update collector
 
 class PolicyClass;
-class ChangeTableClass;
+class DeltaChangeTableClass;
 
 // What an update carries (vtable 0xAEB290, 0x30 bytes; UnknownRootClass::Unknown_Encode 0x4A3D50
 // has the root Accept one): per field the policy's action (policy.h) and the change table's
 // counts (unknown_changes.h) give a list or none: INCLUDE sends a changed field as updated, a
 // field never sent as defaulted, a compound whose leaves all changed as a whole; EXCLUDE clears
 // what was sent.
-class DeltaCollectorClass : public DeltaVisitorClass  // NAME 2: describes what it does
+class UpdateCollectorClass : public DeltaVisitorClass  // NAME 3 agree qwen+sonnet; was DeltaCollectorClass: describes what it does
 {
 public:
-	DeltaCollectorClass(PolicyClass *policy, ChangeTableClass *changes);	// 0x4A8AF0
-	~DeltaCollectorClass();														// 0x4A8B40
+	UpdateCollectorClass(PolicyClass *policy, DeltaChangeTableClass *changes);	// 0x4A8AF0
+	~UpdateCollectorClass();														// 0x4A8B40
 	virtual void Visit(DeltaContainer *delta);							// 0x4A8CA0 (line 103)
 	virtual void Visit(DeltaClass *delta);										// 0x4A8E60 (lines 164, 169)
 
 	DeltaListClass Updated;				// +0x04  // NAME 2: describes what it does
 	DeltaListClass Defaulted;			// +0x10  // NAME 2: describes what it does
 	DeltaListClass Cleared;				// +0x1C  // NAME 2: describes what it does
-	PolicyClass *Policy;					// +0x28  // NAME 2: describes what it does
-	ChangeTableClass *Changes;			// +0x2C  // NAME 2: describes what it does
+	PolicyClass *Policy;					// +0x28  // NAME 3 agree qwen+sonnet: describes what it does
+	DeltaChangeTableClass *Changes;			// +0x2C  // NAME 2: describes what it does
 };
 
 // ------------------------------------------------------------------------- the records
@@ -102,7 +102,7 @@ public:
 };
 
 // A leaf's record (vtable 0xAEB2C4, 0xC bytes, pooled: 0xBE3AD0, blocks of 128)
-class LeafRecordClass : public RecordClass, public AutoPoolClass<LeafRecordClass, 128>  // NAME 2: describes what it does
+class LeafRecordClass : public RecordClass, public AutoPoolClass<LeafRecordClass, 128>  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
 	LeafRecordClass(DeltaClass *delta, bool updated) : Delta(delta), Updated(updated) {}
@@ -115,7 +115,7 @@ public:
 
 // A compound's record (vtable 0xAEB2D4, 0x30 bytes, pooled: 0xBE3AB8, blocks of 128): a bit per
 // child for each state, or the whole compound in one state
-class CompoundRecordClass : public RecordClass, public AutoPoolClass<CompoundRecordClass, 128>  // NAME 2: describes what it does
+class CompoundRecordClass : public RecordClass, public AutoPoolClass<CompoundRecordClass, 128>  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
 	CompoundRecordClass(DeltaContainer *compound, bool whole) :
@@ -130,7 +130,7 @@ public:
 	virtual int Unknown_04();															// 0x4AA290
 	virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA320 (line 660)
 
-	BitSet *Get_Bits(int list)  // NAME 2: describes what it does
+	BitSet *Get_Bits(int list)  // NAME 3 agree qwen+sonnet: describes what it does
 	{
 		BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register
 		switch (list) {
@@ -141,21 +141,21 @@ public:
 		return bits;
 	}
 
-	DeltaContainer *Compound;		// +0x04  // NAME 2: describes what it does
+	DeltaContainer *Compound;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
 	BitSet Updated;					// +0x08  // NAME 2: describes what it does
 	BitSet Defaulted;				// +0x14  // NAME 2: describes what it does
 	BitSet Cleared;					// +0x20  // NAME 2: describes what it does
-	bool Whole;								// +0x2C the compound itself is in a list  // NAME 2: describes what it does
+	bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 // The records of a tree's fields, indexed by their ids (DeltaClass::Unknown7C); size 8
-class RecordTableClass  // NAME 2: describes what it does
+class RecordTableClass  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
-	RecordTableClass(int count, DeltaListClass *first, DeltaListClass *second, DeltaListClass *third);	// 0x4A9A70
+	RecordTableClass(int count, DeltaListClass *first, DeltaListClass *second, DeltaListClass *third);	// 0x4A9A70	// NAME 3 agree qwen+sonnet
 	~RecordTableClass();															// 0x4A9B30
-	int Unknown_Sum();															// 0x4A9BA0 (the records' Unknown_04)
-	LinearBuffer *Unknown_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)
+	int Get_Total_Size();															// 0x4A9BA0 (the records' Unknown_04)	// NAME 3 agree qwen+sonnet; was Unknown_Sum
+	LinearBuffer *Write_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)	// NAME 3 agree qwen+sonnet; was Unknown_All
 	void Add(DeltaListClass *list, int id);								// 0x4A9C30 (lines 568-597)  // NAME 2: describes what it does
 
 	RecordClass **Records;		// +0x00 (the asserts' name)
@@ -165,7 +165,7 @@ public:
 // ------------------------------------------------------------------------- the codecs
 
 // The decoders of an aux-data update. The root's decode (DeltaContainer::Decode, 0x4A3FA0)
-// reads one byte and picks one: 0 the record form (RecordCodec), else the tree form
+// reads one byte and picks one: 0 the record form (TheRecordCodec), else the tree form
 // (Get_Tree_Codec()). Neither codec's constructor stores a vtable for the common base, so it is
 // declared novtable.
 class __declspec(novtable) DeltaCodecClass  // NAME 2 [DeltaCodecClass]: describes what it does
@@ -193,24 +193,24 @@ public:
 	virtual void Visit(DeltaContainer *delta);			// 0x4A9400
 	virtual void Visit(DeltaClass *delta);						// 0x4A9390
 
-	LinearBuffer *Buffer;			// +0x08  // NAME 2: describes what it does
+	LinearBuffer *Buffer;			// +0x08  // NAME 3 agree qwen+sonnet: describes what it does
 	const DurationClass *Base;			// +0x0C  // NAME 2: describes what it does
-	bool Error;								// +0x10  // NAME 2: describes what it does
+	bool Failed;								// +0x10  // NAME 3 agree qwen+sonnet; was Error: describes what it does
 	int Mode;								// +0x14 for Visit(DeltaClass *): 0 updated, 1 defaulted, 2 cleared  // NAME 2: describes what it does
 };
 
 // Owns the tree codec (0xBE3AB0; the codec pointer is 0xBE3B00)
-class TreeCodecHolderClass  // NAME 2: describes what it does
+class TreeCodecHolderClass  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
-	TreeCodecHolderClass(TreeCodecClass *&codec);		// 0x4A99E0
+	TreeCodecHolderClass(TreeCodecClass *&codec);		// 0x4A99E0	// NAME 3 agree qwen+sonnet
 	~TreeCodecHolderClass();									// 0x4A9A50
-	static TreeCodecHolderClass Holder;						// 0xBE3AB0 (initialiser 0x4A9970; atexit 0x4A99A0 guarded, bit 4 of 0xBE3AFD after the pools': a static member)  // NAME 1: neutral (D10)
+	static TreeCodecHolderClass Holder;						// 0xBE3AB0 (initialiser 0x4A9970; atexit 0x4A99A0 guarded, bit 4 of 0xBE3AFD after the pools': a static member)  // NAME 3 agree qwen+sonnet: neutral (D10)
 
-	TreeCodecClass *Codec;  // NAME 2: describes what it does
+	TreeCodecClass *Codec;  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-extern RecordCodecClass RecordCodec;		// 0xBE3AB4  // NAME 2: describes what it does
-DeltaCodecClass *Get_Tree_Codec();			// 0x4A9B80  // NAME 2: describes what it does
+extern RecordCodecClass TheRecordCodec;		// 0xBE3AB4  // NAME 3 agree qwen+sonnet; was RecordCodec: describes what it does
+DeltaCodecClass *Get_Tree_Codec();			// 0x4A9B80  // NAME 3 agree qwen+sonnet: describes what it does
 
 #endif //__ENCODE_H

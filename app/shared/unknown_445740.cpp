@@ -106,7 +106,7 @@ Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxW
 		DynamicObjectClass *obj = list[i];
 		if (obj->Unknown_Dyn54().Length2() <= 0.0001f) {
 			Vector3 local;
-			Matrix3D::Inverse_Rotate_Vector(vehicle.Transform, obj->Unknown_Dyn48() - vehicle.Position, &local);
+			Matrix3D::Inverse_Rotate_Vector(vehicle.Transform, obj->Get_Position() - vehicle.Position, &local);
 			if (local.X >= 0.0f && local.X <= lookahead) {
 				Vector2 lateral(local.Y, local.Z);
 				if (lateral.Length() <= (proxim->Owner->Unknown04 + obj->Unknown04) * ObstacleComfort) {
@@ -153,7 +153,7 @@ Vector3 SteeringClass::Avoid_Collisions(const SteeringVehicleStruct &vehicle, Px
 		DynamicObjectClass *obj = list[i];
 		Vector3 velocity = obj->Unknown_Dyn54();
 		if (velocity.Length2() >= 0.0001f) {
-			Vector3 position = obj->Unknown_Dyn48();
+			Vector3 position = obj->Get_Position();
 			Vector3 dp = vehicle.Position - position;
 			Vector3 dv = vehicle.Velocity - velocity;
 			float dv2 = dv.Length2();
@@ -196,7 +196,7 @@ Vector3 SteeringClass::Separation(const SteeringVehicleStruct &vehicle, PxWrappe
 	Vector3 sum(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
-		Vector3 away = vehicle.Position - obj->Unknown_Dyn48();
+		Vector3 away = vehicle.Position - obj->Get_Position();
 		float distance = away.Length();
 		float radius = proxim->Owner->Unknown04;
 		float gap = distance - radius - obj->Unknown04;
@@ -222,7 +222,7 @@ Vector3 SteeringClass::Cohesion(const SteeringVehicleStruct &vehicle, PxWrapper 
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
 		Vector3 local;
-		Matrix3D::Inverse_Transform_Vector(vehicle.Transform, obj->Unknown_Dyn48(), &local);
+		Matrix3D::Inverse_Transform_Vector(vehicle.Transform, obj->Get_Position(), &local);
 		float dist = local.Length();
 		if (dist <= 300.0f) {
 			sum += local;
@@ -250,7 +250,7 @@ Vector3 SteeringClass::Alignment(const SteeringVehicleStruct &vehicle, PxWrapper
 	Vector3 sum(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < count; i++) {
 		DynamicObjectClass *obj = list[i];
-		Vector3 offset = obj->Unknown_Dyn48() - vehicle.Position;
+		Vector3 offset = obj->Get_Position() - vehicle.Position;
 		if (offset.Length() <= 300.0f) {
 			n++;
 			sum += obj->Unknown_Dyn54();

@@ -26,16 +26,16 @@
 
 class MixFileFactoryClass;
 
-class ComboFileFactoryClass : public FileFactoryClass  // NAME 2 d24: by convention (D24) from the client's file combo_ffactory.cpp
+class ComboFileFactoryClass : public FileFactoryClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file combo_ffactory.cpp
 {
 public:
-	ComboFileFactoryClass(const char *path);											// 0x4E4D10: the directory and its *.MIX files
+	ComboFileFactoryClass(const char *path);											// 0x4E4D10: the directory and its *.MIX files	// NAME 3 agree qwen+sonnet
 	virtual ~ComboFileFactoryClass();													// 0x4E5230 (vtable 0xAEC5D0)
 
 	virtual FileClass *Get_File(char const *filename);								// 0x4E57A0
 	virtual void Return_File(FileClass *file);										// 0x4E5A00
 
-	void Add_Mix(MixFileFactoryClass *mix);											// 0x4E5440  // NAME 2: describes what it does
+	void Add_Mix_File(MixFileFactoryClass *mix);											// 0x4E5440  // NAME 3 agree qwen+sonnet; was Add_Mix: describes what it does
 
 private:
 	SimpleFileFactoryClass *Simple;														// +0x04  // NAME 2: describes what it holds

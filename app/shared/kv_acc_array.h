@@ -36,7 +36,7 @@ public:
 	virtual void Set(const char *value);							// +0x08 0x4C34D0 (float)
 	virtual StringValueClass *Clone() const { return new KVArrayAccessorClass<T>(Array, Capacity, Separator); }	// +0x0C 0x4C37E0 (float)
 
-	T *Array;								// +0x04  // NAME 2: what it holds
+	T *Array;								// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 	unsigned int Capacity;				// +0x08  // NAME 5: the FAIL_IF 'index >= Capacity'
 	char Separator;						// +0x0C  // NAME 5: the assert 'strchr(buffer, Separator) == 0'
 	mutable std::string Text;			// +0x10 what Get returns  // NAME 2: what it holds

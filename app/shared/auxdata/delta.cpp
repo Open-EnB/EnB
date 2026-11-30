@@ -2,7 +2,7 @@
 #include "..\kv_encoder.h"	// delta.h and KVEncoderClass
 #include "lookup.h"
 #include "..\g_assert.h"
-int DeltaUnknownGlobal = DeltaUnknownCounter++; int DeltaContainer::UnknownGlobal = DeltaUnknownCounter++;
+int DeltaUnknownGlobal = DeltaTypeCounter++; int DeltaContainer::UnknownGlobal = DeltaTypeCounter++;
 DeltaClass::DeltaClass(const char *name) :
 	Name(name),
 	FullName(name),
@@ -269,7 +269,7 @@ void DeltaContainer::Add(DeltaClass *child)
 **	insert is called out of line (0x4A58C0) as in the client; without it VC6 inlines that one too
 **	(D40; `Children.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
 **
-**	The per-class globals are numbered at start-up from the counter DeltaUnknownCounter (0xBE3B44): the
+**	The per-class globals are numbered at start-up from the counter DeltaTypeCounter (0xBE3B44): the
 **	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaUnknownGlobal 0xBE3A78) and 0x4A4D10
 **	(DeltaContainer::UnknownGlobal 0xBE3A74), `mov eax,[0xBE3B44]; mov [g],eax; inc eax; mov [0xBE3B44],eax`,
 **	after the header's _PermStringInit pair and before the constructor 0x4A4D40. delta_money.cpp (0x4A7050),

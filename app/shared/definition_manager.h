@@ -39,7 +39,7 @@ struct DefinitionRefCount  // NAME 2 builder: from the client's 'drc->RefCount'
 
 // The cache (0x24 bytes; vtable slots: Delete_This, the destructor, Create, Destroy)
 template <class T>
-class DefinitionManagerClass : public RefCountClass  // NAME 2 d24: by convention (D24) from the client's definition_manager.h
+class DefinitionManagerClass : public RefCountClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's definition_manager.h
 {
 public:
 	typedef std::hash_map<std::string, DefinitionRefCount<T> *> DefinitionMap;
@@ -147,7 +147,7 @@ public:
 		DefinitionRefCount<T> *drc = (*ref_it).second;
 		drc->RefCount--;
 		if (drc->RefCount == 0 && (Unknown08 == 1 || drc->Unknown08)) {
-			Remove(ref_it);
+			Remove_Definition(ref_it);
 		}
 	}
 
@@ -156,7 +156,7 @@ public:
 		for (DefinitionMap::iterator it = Definitions.begin(); it != Definitions.end(); ) {
 			DefinitionRefCount<T> *drc = (*it).second; if (drc->RefCount == 0) {
 				DefinitionMap::iterator remove = it++;
-				Remove(remove);
+				Remove_Definition(remove);
 			} else {
 				++it;
 			}
@@ -206,7 +206,7 @@ public:
 
 
 
-	void Remove(DefinitionMap::iterator &it)							// NAME 2: what it does
+	void Remove_Definition(DefinitionMap::iterator &it)							// NAME 3 agree qwen+sonnet; was Remove: what it does
 	{
 		DefinitionRefCount<T> *drc = (*it).second;
 		FAIL_IF(drc->RefCount) return;

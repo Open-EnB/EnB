@@ -68,7 +68,7 @@ public:
 };
 
 // a caller's std::string (vtable 0xAEB388, 8 bytes)
-class KVStdStringAccessorClass : public StringValueClass	// NAME 2: what it does
+class KVStdStringAccessorClass : public StringValueClass	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	KVStdStringAccessorClass(std::string *value) : Value(value) {}

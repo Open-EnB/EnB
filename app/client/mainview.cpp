@@ -1995,7 +1995,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	if (names.size() != 0 && decorations.size() != 0) {
 		Land->Build_Decorations(names, decorations);
 	} else {
-		Land->Create_Decorations(sector);
+		Land->Generate_Decorations(sector);
 	}
 }
 

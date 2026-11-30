@@ -12,7 +12,7 @@
 // The per-class global (0xBE3AA4) and the constructor (0x4A8150): members of delta_template.h's whole-class
 // specialisation DeltaTemplateClass<DurationClass> (out of line here: the interpolator's constructor 0x4A6110
 // calls it)
-int DeltaTemplateClass<DurationClass>::UnknownGlobal = DeltaUnknownCounter++;
+int DeltaTemplateClass<DurationClass>::UnknownGlobal = DeltaTypeCounter++;
 
 DeltaTemplateClass<DurationClass>::DeltaTemplateClass(const char *name, const DurationClass &value) :
 	DeltaClass(name),
@@ -70,13 +70,13 @@ unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
 class DurationAccessorClass : public KVAccessorClass<unsigned int>  // NAME 2: describes what it does
 {
 public:
-	DurationAccessorClass(DurationClass *duration) : Duration(duration), Seconds(0) {}
+	DurationAccessorClass(DurationClass *duration) : Duration(duration), Result(0) {}
 	virtual const unsigned int &Get();													// 0x4A83B0
 	virtual void Set(const unsigned int &value);										// 0x4A84E0
 	virtual KVAccessorClass<unsigned int> *Clone() const;							// 0x4A8550
 
-	DurationClass *Duration;			// +0x04  // NAME 2: describes what it does
-	unsigned int Seconds;				// +0x08 Get's result  // NAME 2: describes what it does
+	DurationClass *Duration;			// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+	unsigned int Result;				// +0x08 Get's result  // NAME 3 agree qwen+sonnet; was Seconds: describes what it does
 };
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  // NAME 2: describes what it does
@@ -98,14 +98,14 @@ const unsigned int &DurationAccessorClass::Get()
 {
 	static DurationClass zero(0);
 	if (*Duration == zero) {
-		Seconds = 0;
-		return Seconds;
+		Result = 0;
+		return Result;
 	}
 	unsigned int ticks = Get_Milliseconds();
 	__int64 now = (__int64)time(NULL) * 1000;
 	DurationClass seconds((now + Duration->Time - ticks) / 1000);
-	Seconds = seconds.Get();
-	return Seconds;
+	Result = seconds.Get();
+	return Result;
 }
 
 

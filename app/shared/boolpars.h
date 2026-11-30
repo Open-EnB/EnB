@@ -43,11 +43,11 @@ struct BoolValueStruct  // NAME 2: describes what it holds
 	BoolValueStruct(BoolFunctionNodeClass *value) { Function = value; Type = TYPE_FUNCTION; }
 	~BoolValueStruct();																	// 0x499750
 
-	bool Get_Bool() const;																// 0x4997A0  // NAME 2: describes what it does
-	bool Get_Int(int &value) const;														// 0x499920  // NAME 2: describes what it does
-	bool Get_Float(float &value) const;													// 0x499A30  // NAME 2: describes what it does
-	bool Get_String(char *&value) const;												// 0x499B40  // NAME 2: describes what it does
-	bool Get_Function(BoolFunctionNodeClass *&value) const;							// 0x499C50  // NAME 2: describes what it does
+	bool Get_Bool() const;																// 0x4997A0  // NAME 3 agree qwen+sonnet: describes what it does
+	bool Get_Int(int &value) const;														// 0x499920  // NAME 3 agree qwen+sonnet: describes what it does
+	bool Get_Float(float &value) const;													// 0x499A30  // NAME 3 agree qwen+sonnet: describes what it does
+	bool Get_String(char *&value) const;												// 0x499B40  // NAME 3 agree qwen+sonnet: describes what it does
+	bool Get_Function(BoolFunctionNodeClass *&value) const;							// 0x499C50  // NAME 3 agree qwen+sonnet: describes what it does
 
 	int Type;																				// +0x00  // NAME 2: describes what it holds
 	union {
@@ -55,7 +55,7 @@ struct BoolValueStruct  // NAME 2: describes what it holds
 		int Int;																			// NAME 2: describes what it holds
 		float Float;																		// NAME 2: describes what it holds
 		char *String;																		// NAME 2: describes what it holds
-		BoolFunctionNodeClass *Function;												// NAME 2: describes what it holds
+		BoolFunctionNodeClass *Function;												// NAME 3 agree qwen+sonnet: describes what it holds
 	};
 };
 
@@ -115,39 +115,39 @@ public:
 
 	BoolOperatorClass Operator;														// +0x04  // NAME 2: describes what it holds
 	BoolNodeClass *Left;																	// +0x0C  // NAME 2: describes what it holds
-	BoolNodeClass *Right;																	// +0x10  // NAME 2: describes what it holds
+	BoolNodeClass *Right;																	// +0x10  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 
 class BoolFunctionNodeClass : public BoolNodeClass  // NAME 2: describes what it is (vtable 0xAEA970, 0x14 bytes)
 {
 public:
-	BoolFunctionNodeClass(bool value) { Constant = value; Callback = NULL; Params = NULL; Count = 0; }
-	BoolFunctionNodeClass(BoolEvaluatorClass *callback, BoolValueStruct **params, int count) : Callback(callback) { Constant = false; Params = params; Count = count; }
+	BoolFunctionNodeClass(bool value) { BoolValue = value; Callback = NULL; Params = NULL; ParamCount = 0; }
+	BoolFunctionNodeClass(BoolEvaluatorClass *callback, BoolValueStruct **params, int count) : Callback(callback) { BoolValue = false; Params = params; ParamCount = count; }
 	virtual ~BoolFunctionNodeClass()														// 0x49B4A0
 	{
 		if (Params != NULL) {
-			for (int index = 0; index < Count; index++) {
+			for (int index = 0; index < ParamCount; index++) {
 				delete Params[index];
 			}
 			delete [] Params;
 			Params = NULL;
 		}
-		Count = 0;
+		ParamCount = 0;
 		Callback = NULL;
 	}
 	virtual BoolValueStruct Evaluate()													// 0x49B420
 	{
 		if (Callback != NULL) {
-			return Callback->Evaluate(Params, Count);
+			return Callback->Evaluate(Params, ParamCount);
 		}
-		return BoolValueStruct(Constant);
+		return BoolValueStruct(BoolValue);
 	}
 	virtual BoolFunctionNodeClass *As_Function() { return this; }						// 0x49B400
 
-	bool Constant;																			// +0x04  // NAME 2: describes what it holds
-	BoolEvaluatorClass *Callback;															// +0x08  // NAME 2: describes what it holds
-	BoolValueStruct **Params;																// +0x0C  // NAME 2: describes what it holds
-	int Count;																				// +0x10  // NAME 2: describes what it holds
+	bool BoolValue;																			// +0x04  // NAME 3 agree qwen+sonnet; was Constant: describes what it holds
+	BoolEvaluatorClass *Callback;															// +0x08  // NAME 3 agree qwen+sonnet: describes what it holds
+	BoolValueStruct **Params;																// +0x0C  // NAME 3 agree qwen+sonnet: describes what it holds
+	int ParamCount;																				// +0x10  // NAME 3 agree qwen+sonnet; was Count: describes what it holds
 };
 
 class BoolExpressionClass  // NAME 2: describes what it is (4 bytes, no vtable)
@@ -161,28 +161,28 @@ public:
 	BoolNodeClass *TreeRoot;																// +0x00, the client's name (its assert)
 };
 
-class BoolParserClass  // NAME 2 d24: by convention (D24) from the client's file boolpars.cpp (vtable 0xAEA938)
+class BoolParserClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file boolpars.cpp (vtable 0xAEA938)
 {
 public:
-	BoolParserClass(BoolEvaluatorMap *callbacks);										// 0x49A390
+	BoolParserClass(BoolEvaluatorMap *callbacks);										// 0x49A390	// NAME 3 agree qwen+sonnet
 	virtual ~BoolParserClass();															// 0x49A3F0
-	void Set_Callbacks(BoolEvaluatorMap *callbacks);									// 0x49A410  // NAME 2: describes what it does
-	virtual BoolExpressionClass *Parse(const char *text);								// 0x49A430  // NAME 2: describes what it does
+	void Set_Callbacks(BoolEvaluatorMap *callbacks);									// 0x49A410  // NAME 3 agree qwen+sonnet: describes what it does
+	virtual BoolExpressionClass *Parse(const char *text);								// 0x49A430  // NAME 3 agree qwen+sonnet: describes what it does
 
 protected:
-	BoolNodeClass *Parse_Or(const char **p);											// 0x49A650  // NAME 2: describes what it does
+	BoolNodeClass *Parse_Expression(const char **p);											// 0x49A650  // NAME 3 agree qwen+sonnet; was Parse_Or: describes what it does
 	BoolNodeClass *Parse_Or_Rest(const char **p, BoolNodeClass *left);				// 0x49A7E0  // NAME 2: describes what it does
 	BoolNodeClass *Parse_And(const char **p);											// 0x49A900  // NAME 2: describes what it does
-	BoolNodeClass *Parse_And_Rest(const char **p, BoolNodeClass *left);				// 0x49A9A0  // NAME 2: describes what it does
+	BoolNodeClass *Parse_And_Rest(const char **p, BoolNodeClass *left);				// 0x49A9A0  // NAME 3 agree qwen+sonnet: describes what it does
 	BoolNodeClass *Parse_Factor(const char **p);										// 0x49AA30  // NAME 2: describes what it does
 	BoolNodeClass *Parse_Function(const char **p);										// 0x49ACF0  // NAME 2: describes what it does
-	int Parse_Params(const char **p, BoolValueStruct **&param_list);				// 0x49AE30  // NAME 2: describes what it does
-	BoolValueStruct *Parse_Param(const char **p);										// 0x49AF10  // NAME 2: describes what it does
-	BoolNodeClass *Create_Logic(int op, BoolNodeClass *left, BoolNodeClass *right);	// 0x49B170  // NAME 2: describes what it does
+	int Parse_Param_List(const char **p, BoolValueStruct **&param_list);				// 0x49AE30  // NAME 3 agree qwen+sonnet; was Parse_Params: describes what it does
+	BoolValueStruct *Parse_Param(const char **p);										// 0x49AF10  // NAME 3 agree qwen+sonnet: describes what it does
+	BoolNodeClass *Create_Logic_Node(int op, BoolNodeClass *left, BoolNodeClass *right);	// 0x49B170  // NAME 3 agree qwen+sonnet; was Create_Logic: describes what it does
 	BoolNodeClass *Create_Constant(bool value);											// 0x49B3C0  // NAME 2: describes what it does
-	BoolNodeClass *Create_Function(BoolEvaluatorClass *callback, BoolValueStruct **params, int count);	// 0x49B590  // NAME 2: describes what it does
-	BoolEvaluatorClass *Get_Callback(char *name);										// 0x49B5E0  // NAME 2: describes what it does
-	BoolNodeClass *Parse_Or_Unrolled(const char **p); BoolNodeClass *Parse_And_Unrolled(const char **p);	// Parse's inline copies of Parse_Or / Parse_And, one level of the rest unrolled  // NAME 2: describes what it does
+	BoolNodeClass *Create_Function_Node(BoolEvaluatorClass *callback, BoolValueStruct **params, int count);	// 0x49B590  // NAME 3 agree qwen+sonnet; was Create_Function: describes what it does
+	BoolEvaluatorClass *Find_Evaluator(char *name);										// 0x49B5E0  // NAME 3 agree qwen+sonnet; was Get_Callback: describes what it does
+	BoolNodeClass *Parse_Or_Unrolled(const char **p); BoolNodeClass *Parse_And_Unrolled(const char **p);	// Parse's inline copies of Parse_Expression / Parse_And, one level of the rest unrolled  // NAME 2: describes what it does
 	BoolEvaluatorMap *EvaluatorCallbacks;												// +0x04, the client's name (its assert)
 };
 

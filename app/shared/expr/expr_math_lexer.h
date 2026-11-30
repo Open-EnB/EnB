@@ -22,11 +22,11 @@ public:
 	ExprLexerToken(int type, const char *text);				// 0x4C7740
 	ExprLexerToken(int type, const std::string &text);		// 0x4C7850
 
-	bool Is_Valid() const;		// 0x4C79E0  // NAME 2 builder [Is_Valid]: type != -1 and the text differs from Invalid_Text
+	bool Is_Valid() const;		// 0x4C79E0  // NAME 3 agree qwen+sonnet: type != -1 and the text differs from EmptyString
 	bool operator==(const ExprLexerToken &other) const;	// 0x4C7A60
 	bool operator!=(const ExprLexerToken &other) const;	// 0x4C7AE0
 
-	static const char *Invalid_Text;	// 0xB7459C ("")  // NAME 2 builder [Invalid_Text]: the default token's text
+	static const char *EmptyString;	// 0xB7459C ("")  // NAME 3 agree qwen+sonnet; was Invalid_Text: the default token's text
 
 	int Type;					// NAME 2 builder [Type]: 0 white space (skipped by the parser), 1 names, 2 numbers, 3 parentheses, 4 operators
 	std::string Text;			// NAME 3 [Text]
@@ -41,7 +41,7 @@ public:
 	virtual bool Has_Token() = 0;					// +8  // NAME 2 builder [Has_Token]: the current token is valid
 	virtual bool Is_Error() = 0;					// +0xC	// NAME 5 thunk probable; was Has_Error: override of the slot the rows name (0x412553); no valid token, text left
 	virtual void Next() = 0;						// +0x10  // NAME 3 [Next]
-	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 2 builder [Set_Source]: 'source' from the assert
+	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 3 agree qwen+sonnet: 'source' from the assert
 	virtual void Reset() = 0;						// +0x18  // NAME 2 builder [Reset]: back to the source's start
 };
 

@@ -17,7 +17,7 @@ public:
 	virtual void Reset() = 0;			// +0x04 forget the samples  // NAME 2: what it does
 
 	void Display_All();				// 0x4E71E0 every statistic, one row each (x 0, y its index)  // NAME 2: what it does
-	void Reset_All();				// 0x4E7270  // NAME 2: what it does
+	void Reset_All();				// 0x4E7270  // NAME 3 agree qwen+sonnet: what it does
 	void Register(DebugViewStatistic *stat);	// 0x4E7300 push_back  // NAME 2: what it does
 	void Unregister(DebugViewStatistic *stat);	// 0x4E7560 find and erase  // NAME 2: what it does
 	std::vector<DebugViewStatistic *> &Get_List();	// 0x4E7620 the list (0xBE55F8)  // NAME 2: what it returns
@@ -39,17 +39,17 @@ public:
 };
 
 // The median of its samples (vtable 0xAEC624; 0x18 bytes)
-class DebugViewMedianStatistic : public DebugViewStatistic	// NAME 2: what it shows
+class MedianStatisticClass : public DebugViewStatistic	// NAME 3 agree qwen+sonnet; was DebugViewMedianStatistic: what it shows
 {
 public:
-	DebugViewMedianStatistic(const char *name);	// 0x4E7AE0
-	~DebugViewMedianStatistic();			// 0x4E7DD0
+	MedianStatisticClass(const char *name);	// 0x4E7AE0
+	~MedianStatisticClass();			// 0x4E7DD0
 
 	virtual void Display(int x, int y);		// 0x4E7EE0 (line 145: sorts, the middle sample)
 	virtual void Reset();				// 0x4E8020
 
 	char *Name;					// +0x04 nstrdup  // NAME 2: what it holds
-	std::vector<float> Samples;			// +0x08 (its allocator byte; +0x0C..+0x14)  // NAME 2: what it holds
+	std::vector<float> Samples;			// +0x08 (its allocator byte; +0x0C..+0x14)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif // DEBUG_VIEW_STATISTIC_H

@@ -72,7 +72,7 @@ float ClientProximityObjectClass::Unknown_Dyn44()
 }
 
 // 0x70DE80
-Vector3 ClientProximityObjectClass::Unknown_Dyn48()
+Vector3 ClientProximityObjectClass::Get_Position()
 {
 	return(Transforms[Unknown_BE350C ^ 1].Get_Translation());
 }
@@ -140,7 +140,7 @@ int ClientProximityObjectClass::Get_Type()
 // 0x70E240
 void ClientProximityObjectClass::Unknown_Dyn64()
 {
-	Unknown_Dyn68(Unknown_Dyn48());
+	Unknown_Dyn68(Get_Position());
 }
 
 /*

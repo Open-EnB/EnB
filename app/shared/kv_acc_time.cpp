@@ -10,12 +10,12 @@ inline unsigned int Round_Tenths(unsigned int value)	// NAME 2: what it does
 }
 
 // @0x4B1160
-KVTickSecondsAccessorClass::KVTickSecondsAccessorClass(unsigned int *value) : Value(value), Seconds(0)
+KVTickSecondsClass::KVTickSecondsClass(unsigned int *value) : Value(value), Seconds(0)
 {
 }
 
 // @0x4B11E0
-const unsigned int &KVTickSecondsAccessorClass::Get()
+const unsigned int &KVTickSecondsClass::Get()
 {
 	if (*Value == 0) {
 		Seconds = 0;
@@ -43,7 +43,7 @@ const unsigned int &KVTickSecondsAccessorClass::Get()
 }
 
 // @0x4B1270
-void KVTickSecondsAccessorClass::Set(const unsigned int &value)
+void KVTickSecondsClass::Set(const unsigned int &value)
 {
 	if (value == 0) {
 		*Value = 0;
@@ -70,12 +70,12 @@ void KVTickSecondsAccessorClass::Set(const unsigned int &value)
 }
 
 // @0x4B1340
-KVTenthsSecondsAccessorClass::KVTenthsSecondsAccessorClass(unsigned int *value) : Value(value), Seconds(0)
+KVTenthsSecondsClass::KVTenthsSecondsClass(unsigned int *value) : Value(value), Seconds(0)
 {
 }
 
 // @0x4B13C0
-const unsigned int &KVTenthsSecondsAccessorClass::Get()
+const unsigned int &KVTenthsSecondsClass::Get()
 {
 	if (*Value == 0) {
 		Seconds = 0;
@@ -103,7 +103,7 @@ const unsigned int &KVTenthsSecondsAccessorClass::Get()
 }
 
 // @0x4B14B0
-void KVTenthsSecondsAccessorClass::Set(const unsigned int &value)
+void KVTenthsSecondsClass::Set(const unsigned int &value)
 {
 	if (value == 0) {
 		*Value = 0;
@@ -130,19 +130,19 @@ void KVTenthsSecondsAccessorClass::Set(const unsigned int &value)
 }
 
 // @0x4B15E0
-KVTenthsSpanAccessorClass::KVTenthsSpanAccessorClass(unsigned int *value) : Value(value)
+KVTenthsSpanClass::KVTenthsSpanClass(unsigned int *value) : Value(value)
 {
 }
 
 // @0x4B1660
-const unsigned int &KVTenthsSpanAccessorClass::Get()
+const unsigned int &KVTenthsSpanClass::Get()
 {
 	Seconds = Round_Tenths(*Value / 10);
 	return Seconds;
 }
 
 // @0x4B16B0
-void KVTenthsSpanAccessorClass::Set(const unsigned int &value)
+void KVTenthsSpanClass::Set(const unsigned int &value)
 {
 	*Value = Round_Tenths(value * 10);
 }

@@ -24,9 +24,9 @@ class FpTTClass : public FpBaseClass  // NAME 2 d24 [FpTTClass]: class-from-file
 public:
 	FpTTClass(float max_yaw, float max_pitch, float max_slope, bool unknown38);	// 0x449360 (the angles clamped to 0..pi)  // NAME 1 [all]: what it does with them
 	virtual ~FpTTClass();																		// 0x449520 (deleting 0x4494F0)
-	virtual int Unknown_04(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch);	// 0x449540: 0 when Unknown39, else 2
+	virtual int Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch);	// 0x449540: 0 when Unknown39, else 2	// NAME 3 agree qwen+sonnet; was Unknown_04
 	virtual int Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims);	// 0x449EA0 (G_ASSERT 'proxim.Get_Avoidance()' l.323): the result of Unknown_04, or 2
-	virtual void Unknown_0C(float &yaw, float &pitch);											// 0x44AC40: atan2 of +0x3C / +0x40 and of +0x44
+	virtual void Get_Angles(float &yaw, float &pitch);											// 0x44AC40: atan2 of +0x3C / +0x40 and of +0x44	// NAME 3 agree qwen+sonnet; was Unknown_0C
 
 	float MaxYaw;							// +0x04 (0..pi)  // NAME 1: the angle the yaw turns by
 	float MaxYawCos;						// +0x08  // NAME 1: its cosine
@@ -37,13 +37,13 @@ public:
 	float MaxPitchSin;						// +0x1C  // NAME 1: its sine
 	float MaxSlope;							// +0x20 (tan of the third angle)  // NAME 1: the clamp of the target's slope
 	float MaxYawHalfCos;					// +0x24 (cos(MaxYaw / 2))  // NAME 1: what it is
-	int Unknown28;							// +0x28 (0, 1, 2: 0x449540's switch)
+	int AvoidState;							// +0x28 (0, 1, 2: 0x449540's switch)	// NAME 3 agree qwen+sonnet; was Unknown28
 	DynamicObjectClass *Unknown2C;						// +0x2C (0x449EA0: the obstacle states 1 / 2 turn around)
-	Vector2 Unknown30;						// +0x30 (the constructor: 1, 0)
+	Vector2 AvoidHeading;						// +0x30 (the constructor: 1, 0)	// NAME 3 agree qwen+sonnet; was Unknown30
 	bool Unknown38;							// +0x38 (the constructor's last argument)
 	bool Unknown39;							// +0x39
-	Vector2 Unknown3C;						// +0x3C (the last heading)
-	float Unknown44;						// +0x44 (the last slope)
+	Vector2 LastHeading;						// +0x3C (the last heading)	// NAME 3 agree qwen+sonnet; was Unknown3C
+	float LastSlope;						// +0x44 (the last slope)	// NAME 3 agree qwen+sonnet; was Unknown44
 };
 
 #endif

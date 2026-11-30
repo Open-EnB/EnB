@@ -22,15 +22,15 @@
 #include "strconv_lib.h"
 
 // vtable 0xAEB7EC (the destructor, then six pure slots), size 0x0C
-class KVPairClass  // NAME 2 d24: by convention (D24) from the client's file kv_pair.cpp
+class KVPairClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_pair.cpp
 {
 public:
-	KVPairClass(const char *key, bool even, bool odd);						// 0x4B7EB0
+	KVPairClass(const char *key, bool even, bool odd);						// 0x4B7EB0	// NAME 3 agree qwen+sonnet
 	virtual ~KVPairClass();															// +0x00 0x4B7F50 (deleting 0x4B7F20)
 	// The slots' purposes from the string and float pairs (kv_pair_string.cpp; the float pair's
 	// 0x4484C0-0x448610); the names are descriptive guesses (D10).
-	virtual KVPairClass *Clone() const = 0;									// +0x04 a copy (accessor cloned)  // NAME 2: descriptive name of the vtable slot (D57)
-	virtual const char *Get_Type_Name() const = 0;							// +0x08 ("char *": 0x4B8090, "float")  // NAME 2: descriptive name of the vtable slot (D57)
+	virtual KVPairClass *Clone() const = 0;									// +0x04 a copy (accessor cloned)  // NAME 3 agree qwen+sonnet: descriptive name of the vtable slot (D57)
+	virtual const char *Get_Type_Name() const = 0;							// +0x08 ("char *": 0x4B8090, "float")  // NAME 3 agree qwen+sonnet: descriptive name of the vtable slot (D57)
 	virtual char *Get_Value_String(char *buf, int size) const = 0;		// +0x0C the value as text, into buf  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual bool Set_Value(const char *text) = 0;					// +0x10 parses text into the value	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0); descriptive name of the vtable slot (D57)
 	virtual bool Is_Changed() const = 0;										// +0x14 the value differs from the saved one  // NAME 2: descriptive name of the vtable slot (D57)
@@ -41,8 +41,8 @@ public:
 	bool Unknown09;					// +0x09 the odd bits
 
 	// what Clone's copy reads them through (inline: the client passes each through a temporary, 0x4F71F0)
-	bool Get_Unknown08() const { return Unknown08; }	// NAME 1: neutral (D10)
-	bool Get_Unknown09() const { return Unknown09; }	// NAME 1: neutral (D10)
+	bool Get_Even() const { return Unknown08; }	// NAME 3 agree qwen+sonnet; was Get_Unknown08: neutral (D10)
+	bool Get_Odd() const { return Unknown09; }	// NAME 3 agree qwen+sonnet; was Get_Unknown09: neutral (D10)
 };
 
 #include "kv_accessor.h"	// KVAccessorClass<T>
@@ -60,20 +60,20 @@ public:
 	}
 	// Clone's copy: the accessor cloned, the saved value kept (the time pair's 0x4A8770)
 	KVPairTemplateClass(const KVPairTemplateClass<T> &that) :
-		KVPairClass(that.Key.Get_String(), that.Get_Unknown08(), that.Get_Unknown09()),
+		KVPairClass(that.Key.Get_String(), that.Get_Even(), that.Get_Odd()),
 		Accessor(that.Accessor->Clone()),
 		Value(that.Value)
 	{
 	}
 	virtual ~KVPairTemplateClass();
-	virtual KVPairClass *Clone() const;
-	virtual const char *Get_Type_Name() const;
+	virtual KVPairClass *Clone() const;	// NAME 3 agree qwen+sonnet
+	virtual const char *Get_Type_Name() const;	// NAME 3 agree qwen+sonnet
 	virtual char *Get_Value_String(char *buf, int size) const;
 	virtual bool Set_Value(const char *text);	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0)
 	virtual bool Is_Changed() const;
 	virtual void Update_Saved();
 
-	KVAccessorClass<T> *Accessor;		// +0x0C  // NAME 2 builder: after the assert's parameter accessor (kv_pair.cpp)
+	KVAccessorClass<T> *Accessor;		// +0x0C  // NAME 3 agree qwen+sonnet: after the assert's parameter accessor (kv_pair.cpp)
 	T Value;									// +0x10 the saved value  // NAME 2: describes what it does
 };
 
@@ -84,12 +84,12 @@ template<class T> KVPairTemplateClass<T>::~KVPairTemplateClass()
 	delete Accessor;
 }
 
-template<class T> KVPairClass *KVPairTemplateClass<T>::Clone() const
+template<class T> KVPairClass *KVPairTemplateClass<T>::Clone() const	// NAME 3 agree qwen+sonnet
 {
 	return new KVPairTemplateClass<T>(*this);
 }
 
-template<class T> const char *KVPairTemplateClass<T>::Get_Type_Name() const
+template<class T> const char *KVPairTemplateClass<T>::Get_Type_Name() const	// NAME 3 agree qwen+sonnet
 {
 	return Type_Name((T *)0);
 }

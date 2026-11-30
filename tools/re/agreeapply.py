@@ -1589,7 +1589,7 @@ def refused(root, a):
         m = re.match(r'.*\\app\\(.+?)\((\d+)\) : (?:fatal )?error (C\d+): (.*)', e)
         names = set(re.findall(r"[A-Za-z_]\w*", e.split(' : ', 1)[-1]))
         efile = ('app/' + m.group(1).replace('\\', '/')).lower() if m else ''
-        cands = [r for r in applied if r['old'] in names or r['norm'] in names]
+        cands = [r for r in applied if r['status'] == 'rename' and (r['old'] in names or r['norm'] in names)]
         local = [r for r in cands if os.path.splitext(r['file'])[0].lower() == os.path.splitext(efile)[0]]
         for r in local or cands:
             if True:

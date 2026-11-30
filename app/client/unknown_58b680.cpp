@@ -75,7 +75,7 @@ void UIMountHullClass::Unknown_60()
 	if (ship) {
 		DeltaContainer *auxdata = (DeltaContainer *)ship->AuxData;
 		AuxDataName hull("Inventory.Hull");
-		if (auxdata->Get_Lookup()->Unknown_Test_70_Above_1(hull)) {
+		if (auxdata->Get_Lookup()->Is_Changed(hull)) {
 			bool shown = Shown;
 			Deactivate();
 			Clear();

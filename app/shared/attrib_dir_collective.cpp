@@ -14,9 +14,9 @@
 
 
 
-RefCountPtr<AttribValueFunctionClass> AttribAverageFunctionClass::Create()
+RefCountPtr<AttribValueFunctionClass> AverageValueFunctionClass::Create()
 {
-	return Create_NEW(new AttribAverageFunctionClass);
+	return Create_NEW(new AverageValueFunctionClass);
 }
 
 
@@ -30,7 +30,7 @@ RefCountPtr<AttribValueFunctionClass> AttribAverageFunctionClass::Create()
 
 
 
-AttribAverageFunctionClass::AttribAverageFunctionClass() : Changed(false), Unknown1C(0)
+AverageValueFunctionClass::AverageValueFunctionClass() : Dirty(false), Unknown1C(0)
 {
 }
 
@@ -42,27 +42,27 @@ AttribAverageFunctionClass::AttribAverageFunctionClass() : Changed(false), Unkno
 
 
 
-void AttribAverageFunctionClass::Add(float value)
+void AverageValueFunctionClass::Add(float value)
 {
 	Values.push_back(value);
-	Changed = true;
+	Dirty = true;
 }
 
-void AttribAverageFunctionClass::Remove(float value)
+void AverageValueFunctionClass::Remove(float value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), value);
 	FAIL_IF(find == Values.end()) return;
 	Values.erase(find);
-	Changed = true;
+	Dirty = true;
 }
 
 
-void AttribAverageFunctionClass::Replace(float old_value, float new_value)
+void AverageValueFunctionClass::Replace(float old_value, float new_value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), old_value);
 	FAIL_IF(find == Values.end()) return;
 	*find = new_value;
-	Changed = true;
+	Dirty = true;
 }
 
 
@@ -75,7 +75,7 @@ void AttribAverageFunctionClass::Replace(float old_value, float new_value)
 
 
 
-float AttribAverageFunctionClass::Calculate()
+float AverageValueFunctionClass::Calculate()
 {
 	if (Values.size() == 0) {
 		return 0;
@@ -87,22 +87,22 @@ float AttribAverageFunctionClass::Calculate()
 	return sum / Values.size();
 }
 
-RefCountPtr<AttribValueFunctionClass> AttribMinFunctionClass::Create()
+RefCountPtr<AttribValueFunctionClass> MinValueFunctionClass::Create()
 {
-	return Create_NEW(new AttribMinFunctionClass);
+	return Create_NEW(new MinValueFunctionClass);
 }
 
-AttribMinFunctionClass::AttribMinFunctionClass() : Sorted(true)
+MinValueFunctionClass::MinValueFunctionClass() : Sorted(true)
 {
 }
 
-void AttribMinFunctionClass::Add(float value)
+void MinValueFunctionClass::Add(float value)
 {
 	Values.push_back(value);
 	Sorted = false;
 }
 
-void AttribMinFunctionClass::Remove(float value)
+void MinValueFunctionClass::Remove(float value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), value);
 	FAIL_IF(find == Values.end()) return;
@@ -110,7 +110,7 @@ void AttribMinFunctionClass::Remove(float value)
 }
 
 
-void AttribMinFunctionClass::Replace(float old_value, float new_value)
+void MinValueFunctionClass::Replace(float old_value, float new_value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), old_value);
 	FAIL_IF(find == Values.end()) return;
@@ -127,7 +127,7 @@ void AttribMinFunctionClass::Replace(float old_value, float new_value)
 
 
 
-float AttribMinFunctionClass::Calculate()
+float MinValueFunctionClass::Calculate()
 {
 	if (Values.size() == 0) {
 		return 0;
@@ -138,22 +138,22 @@ float AttribMinFunctionClass::Calculate()
 	return Values.front();
 }
 
-RefCountPtr<AttribValueFunctionClass> AttribMaxFunctionClass::Create()
+RefCountPtr<AttribValueFunctionClass> MaxValueFunctionClass::Create()
 {
-	return Create_NEW(new AttribMaxFunctionClass);
+	return Create_NEW(new MaxValueFunctionClass);
 }
 
-AttribMaxFunctionClass::AttribMaxFunctionClass() : Sorted(true)
+MaxValueFunctionClass::MaxValueFunctionClass() : Sorted(true)
 {
 }
 
-void AttribMaxFunctionClass::Add(float value)
+void MaxValueFunctionClass::Add(float value)
 {
 	Values.push_back(value);
 	Sorted = false;
 }
 
-void AttribMaxFunctionClass::Remove(float value)
+void MaxValueFunctionClass::Remove(float value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), value);
 	FAIL_IF(find == Values.end()) return;
@@ -161,7 +161,7 @@ void AttribMaxFunctionClass::Remove(float value)
 }
 
 
-void AttribMaxFunctionClass::Replace(float old_value, float new_value)
+void MaxValueFunctionClass::Replace(float old_value, float new_value)
 {
 	std::vector<float>::iterator find = std::find(Values.begin(), Values.end(), old_value);
 	FAIL_IF(find == Values.end()) return;
@@ -175,7 +175,7 @@ void AttribMaxFunctionClass::Replace(float old_value, float new_value)
 
 
 
-float AttribMaxFunctionClass::Calculate()
+float MaxValueFunctionClass::Calculate()
 {
 	if (Values.size() == 0) {
 		return 0;

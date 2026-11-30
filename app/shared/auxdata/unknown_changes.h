@@ -33,7 +33,7 @@ public:
 	ChangeEntryClass() :
 		Parent(0),
 		Next(0),
-		Child(0),
+		FirstChild(0),
 		Stamp(0),
 		First(0),
 		Last(0),
@@ -46,9 +46,9 @@ public:
 	{
 	}
 
-	ChangeEntryClass *Parent;			// +0x00  // NAME 2: describes what it does
+	ChangeEntryClass *Parent;			// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 	ChangeEntryClass *Next;				// +0x04 the next sibling  // NAME 2: describes what it does
-	ChangeEntryClass *Child;			// +0x08 the first child  // NAME 2: describes what it does
+	ChangeEntryClass *FirstChild;			// +0x08 the first child  // NAME 3 agree qwen+sonnet; was Child: describes what it does
 	unsigned int Stamp;					// +0x0C the field's Unknown70 when it was last sent (or scanned)  // NAME 2: describes what it does
 	unsigned int First;					// +0x10 when it was sent (a compound: the earliest of its changed children)  // NAME 2: describes what it does
 	unsigned int Last;					// +0x14 when it was sent (a compound: the latest of its changed children)  // NAME 2: describes what it does
@@ -56,29 +56,29 @@ public:
 	unsigned int Sent;					// +0x1C the leaves sent  // NAME 2: describes what it does
 	unsigned int Changed;				// +0x20 the leaves changed since they were sent  // NAME 2: describes what it does
 	bool Is_Leaf;							// +0x24  // NAME 2: describes what it does
-	bool Included;							// +0x25 counted in its parent's Changed  // NAME 2: describes what it does
+	bool Included;							// +0x25 counted in its parent's Changed  // NAME 3 agree qwen+sonnet: describes what it does
 	bool Dirty;								// +0x26 Changed below it moved: Scan sums it again  // NAME 2: describes what it does
 };
 
 // size 0x1C
-class ChangeTableClass  // NAME 2: describes what it does
+class DeltaChangeTableClass  // NAME 3 agree qwen+sonnet; was ChangeTableClass: describes what it does
 {
 public:
-	ChangeTableClass(DeltaContainer *root);							// 0x4AB910
-	~ChangeTableClass();														// 0x4ABB00
+	DeltaChangeTableClass(DeltaContainer *root);							// 0x4AB910
+	~DeltaChangeTableClass();														// 0x4ABB00
 
 	void Unsent_Parents(ChangeEntryClass *entry);						// 0x4AB5F0 (inlined in its callers)  // NAME 2: describes what it does
-	void Set_Sent(int id, unsigned int stamp);							// 0x4AB660  // NAME 2: describes what it does
-	void Set_Sent(DeltaClass *delta);										// 0x4AB6F0 (the field and the fields below)  // NAME 2: describes what it does
+	void Mark_Sent(int id, unsigned int stamp);							// 0x4AB660  // NAME 3 agree qwen+sonnet; was Set_Sent: describes what it does
+	void Mark_Sent(DeltaClass *delta);										// 0x4AB6F0 (the field and the fields below)  // NAME 3 agree qwen+sonnet; was Set_Sent: describes what it does
 	ChangeEntryClass *Set_Entry_Sent(int id, unsigned int stamp);		// (inline) the field as sent now  // NAME 2: describes what it does
-	void Set_Unsent(int id);													// 0x4AB840  // NAME 2: describes what it does
-	void Set_Unsent(ChangeEntryClass *entry);							// 0x4AB8C0  // NAME 2: describes what it does
+	void Clear_Sent(int id);													// 0x4AB840  // NAME 3 agree qwen+sonnet; was Set_Unsent: describes what it does
+	void Clear_Sent(ChangeEntryClass *entry);							// 0x4AB8C0  // NAME 3 agree qwen+sonnet; was Set_Unsent: describes what it does
 	void Scan();																	// 0x4ABB40 (fields whose Unknown70 moved count as changed)  // NAME 2: describes what it does
 	void Exclude(int id);														// 0x4ABCD0  // NAME 2: describes what it does
 	void Include_All();														// 0x4ABD20 (no caller in the client)  // NAME 2: describes what it does
 	void Include(ChangeEntryClass *entry);								// 0x4ABD90 (the entry and its next siblings)  // NAME 2: describes what it does
 
-	std::vector<ChangeEntryClass> Entries;		// +0x00 by field id (DeltaClass::Unknown7C)  // NAME 2: describes what it does
+	std::vector<ChangeEntryClass> Entries;		// +0x00 by field id (DeltaClass::Unknown7C)  // NAME 3 agree qwen+sonnet: describes what it does
 	ChangeEntryClass *Root;							// +0x10 the root's entry  // NAME 2: describes what it does
 	unsigned int Time;								// +0x14 now (UnknownSendRootClass::Unknown_Encode sets it)  // NAME 2: describes what it does
 	DeltaContainer *Delta;						// +0x18 the root  // NAME 2: describes what it does

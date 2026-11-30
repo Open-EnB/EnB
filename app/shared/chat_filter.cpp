@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <ctype.h>
 
-void Chat_Filter_Strip_Spaces(std::string &text);	// 0x4E17D0  // NAME 2: erases the spaces
+void Strip_Whitespace(std::string &text);	// 0x4E17D0  // NAME 3 agree qwen+sonnet; was Chat_Filter_Strip_Spaces: erases the spaces
 void Chat_Filter_To_Lower(std::string &text);	// 0x4E16E0  // NAME 2: tolower over the text
 bool Chat_Filter_Word_Less(const std::string &a, const std::string &b);	// 0x4E19A0  // NAME 2: the longer first, then by text
 
@@ -70,7 +70,7 @@ bool ChatWordFilterClass::Filter(const std::string &text, std::string &filtered)
 {
 	bool changed = false;
 	std::string stripped(text);
-	Chat_Filter_Strip_Spaces(stripped);
+	Strip_Whitespace(stripped);
 	Chat_Filter_To_Lower(stripped);
 	for (std::vector<std::string>::iterator word = Words.begin(); word != Words.end(); ++word) {
 		int pos = 0;
@@ -108,7 +108,7 @@ void Chat_Filter_To_Lower(std::string &text)
 }
 
 // 0x4E17D0
-void Chat_Filter_Strip_Spaces(std::string &text)
+void Strip_Whitespace(std::string &text)
 {
 	std::string::iterator it = text.begin();
 	while (it != text.end()) {
@@ -187,7 +187,7 @@ ChatFilterNodeClass *ChatFilterNodeClass::Get_Child(char c, bool bad, bool good)
 
 // 0x4E2040
 // Get_Child inlined: the first node's map inline, the second's map constructor 0x4E2B20 and _Tree::insert 0x4E2D60 out of line
-ChatTreeFilterClass::ChatTreeFilterClass() :
+ChatFilterTreeClass::ChatFilterTreeClass() :
 	Root(NULL)
 {
 	Root = new ChatFilterNodeClass;
@@ -195,14 +195,14 @@ ChatTreeFilterClass::ChatTreeFilterClass() :
 }
 
 // 0x4E22D0
-ChatTreeFilterClass::~ChatTreeFilterClass()
+ChatFilterTreeClass::~ChatFilterTreeClass()
 {
 	delete Root;
 	Root = NULL;
 }
 
 // 0x4E2490
-bool ChatTreeFilterClass::Filter(const std::string &text, std::string &filtered)
+bool ChatFilterTreeClass::Filter(const std::string &text, std::string &filtered)
 {
 	bool changed = false;
 	filtered = text;
@@ -219,7 +219,7 @@ bool ChatTreeFilterClass::Filter(const std::string &text, std::string &filtered)
 }
 
 // 0x4E26F0
-std::pair<int, bool> ChatTreeFilterClass::Match(std::string::iterator it) const
+std::pair<int, bool> ChatFilterTreeClass::Match(std::string::iterator it) const
 {
 	std::pair<int, bool> match(1, false);
 	int length = 0;
@@ -243,7 +243,7 @@ std::pair<int, bool> ChatTreeFilterClass::Match(std::string::iterator it) const
 }
 
 // 0x4E2870
-bool ChatTreeFilterClass::Add_Word(const std::string &word, bool bad)
+bool ChatFilterTreeClass::Add_Word(const std::string &word, bool bad)
 {
 	ChatFilterNodeClass *node = Root;
 	for (std::string::const_iterator it = word.begin(); it != word.end(); ++it) {
@@ -265,7 +265,7 @@ bool ChatTreeFilterClass::Add_Word(const std::string &word, bool bad)
 
 // 0x4E2910
 
-bool ChatTreeFilterClass::Remove_Word(const std::string &word, bool bad) {
+bool ChatFilterTreeClass::Remove_Word(const std::string &word, bool bad) {
 	ChatFilterNodeClass *node = Root;
 	std::string::const_iterator it = word.begin();
 	if (node != NULL) {

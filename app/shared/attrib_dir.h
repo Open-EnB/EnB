@@ -51,7 +51,7 @@ public:
 
 	int Type;																			// +0x04  // NAME 2: what it holds
 	float Value;																		// +0x08  // NAME 2: what it holds
-	void *Owner;																		// +0x0C  // NAME 2: what it holds
+	void *Owner;																		// +0x0C  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // Told when an attribute's value changes
@@ -61,16 +61,16 @@ public:
 	virtual void Value_Changed(const char *name, float value) = 0;		// slot 0  // NAME 2: what it is told
 };
 
-const float ATTRIB_MIN_VALUE = -FLT_MAX;										// 0xAEC1A0  // NAME 2: what it holds
-const float ATTRIB_MAX_VALUE = FLT_MAX;										// 0xAEC1A4  // NAME 2: what it holds
+const float MIN_FLOAT = -FLT_MAX;										// 0xAEC1A0  // NAME 3 agree qwen+sonnet; was ATTRIB_MIN_VALUE: what it holds
+const float MAX_FLOAT = FLT_MAX;										// 0xAEC1A4  // NAME 3 agree qwen+sonnet; was ATTRIB_MAX_VALUE: what it holds
 
 // The sums of an attribute's mods (0x18 bytes)
 struct AttribModValuesStruct  // NAME 2: what it holds
 {
 	AttribModValuesStruct();																		// 0x4D74D0
 
-	float BaseMin;																		// +0x00 type 0: the largest  // NAME 2: what it holds
-	float BaseMax;																		// +0x04 type 1: the smallest  // NAME 2: what it holds
+	float BaseMin;																		// +0x00 type 0: the largest  // NAME 3 agree qwen+sonnet: what it holds
+	float BaseMax;																		// +0x04 type 1: the smallest  // NAME 3 agree qwen+sonnet: what it holds
 	float Add;																			// +0x08 type 2: the sum  // NAME 2: what it holds
 	float Percent;																		// +0x0C type 3: the sum  // NAME 2: what it holds
 	float Min;																			// +0x10 type 4: the largest  // NAME 2: what it holds
@@ -104,7 +104,7 @@ public:
 			++i;
 		}
 	}
-	bool Pop_Back()																	// NAME 2: what it does
+	bool Pop_Back()																	// NAME 3 agree qwen+sonnet: what it does
 	{
 		if (empty()) {
 			return false;
@@ -153,11 +153,11 @@ public:
 	int Update_Value();																// inline: Calculate, Notify when it changed  // NAME 2: what it does
 
 	std::string Name;																	// +0x00  // NAME 2: what it holds
-	AttribModValuesStruct Values;													// +0x10  // NAME 2: what it holds
+	AttribModValuesStruct Sums;													// +0x10  // NAME 3 agree qwen+sonnet; was Values: what it holds
 	ModList Mods;																		// +0x28  // NAME 2: what it holds
-	AttribIteratorListClass<ModList::iterator> ModIterators;				// +0x34  // NAME 2: what it holds
-	CallbackList Callbacks;															// +0x44  // NAME 2: what it holds
-	AttribIteratorListClass<CallbackList::iterator> CallbackIterators;	// +0x50  // NAME 2: what it holds
+	AttribIteratorListClass<ModList::iterator> ActiveModIterators;				// +0x34  // NAME 3 agree qwen+sonnet; was ModIterators: what it holds
+	CallbackList Callbacks;															// +0x44  // NAME 3 agree qwen+sonnet: what it holds
+	AttribIteratorListClass<CallbackList::iterator> ActiveCallbackIterators;	// +0x50  // NAME 3 agree qwen+sonnet; was CallbackIterators: what it holds
 	std::hash_map<AttributeInfo *, int, AttributeInfoHash> Updates;		// +0x60: recalculated after this one, with a count  // NAME 2: what it holds
 	float Value;																		// +0x78  // NAME 2: what it holds
 };
@@ -223,8 +223,8 @@ public:
 
 	std::hash_map<std::string, AttributeInfo *>::iterator MapCur;			// +0x04 (the FAIL_IFs' MapCur)
 	std::hash_map<std::string, AttributeInfo *>::iterator MapEnd;			// +0x0C (the FAIL_IFs' MapEnd)
-	AttributeInfo::ModList::iterator ModCur;									// +0x14  // NAME 2: as MapCur
-	AttributeInfo::ModList::iterator ModEnd;									// +0x18  // NAME 2: as MapEnd
+	AttributeInfo::ModList::iterator ModCur;									// +0x14  // NAME 3 agree qwen+sonnet: as MapCur
+	AttributeInfo::ModList::iterator ModEnd;									// +0x18  // NAME 3 agree qwen+sonnet: as MapEnd
 };
 
 // What AttributeDirectory's mod walks return: owns an iterator (4 bytes)
@@ -243,7 +243,7 @@ public:
 	void Next();																			// 0x4D7E00  // NAME 2: as the iterator's
 	void Lock_Next() { Iterator->Lock_Next(); }								// inline only (AttributeDirectory::Detach_Mod by iterator)  // NAME 2: as the iterator's
 
-	AttribModIteratorClass *Iterator;												// +0x00  // NAME 2: what it holds
+	AttribModIteratorClass *Iterator;												// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // Walks the attributes (0x10 bytes; its members out of line with no callers, AttributeDirectory::Get_Attributes 0x4D5BE0)
@@ -284,11 +284,11 @@ public:
 	AttribModIterator Get_Mods(const char *name);								// 0x4D7A20  // NAME 2: what it returns
 
 	private: AttributeInfo *Get_Info(const char *name); public:								// 0x4D5C50: made when missing  // NAME 5: thunk order confirmed, binary.md 5.11
-	AttributeInfo *Find_Info(const char *name);								// 0x4D5F10  // NAME 2: what it does
-	AttributeInfo *Find_Info(const char *name) const;						// 0x4D6070  // NAME 2: what it does
+	AttributeInfo *Find_Info(const char *name);								// 0x4D5F10  // NAME 3 agree qwen+sonnet: what it does
+	AttributeInfo *Find_Info(const char *name) const;						// 0x4D6070  // NAME 3 agree qwen+sonnet: what it does
 	std::string Make_Key(const char *name) const;							// 0x4D61D0: upper case  // NAME 2: what it does
 
-	AttributeMap Attributes;														// +0x00  // NAME 2: what it holds
+	AttributeMap Attributes;														// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__ATTRIB_DIR_H

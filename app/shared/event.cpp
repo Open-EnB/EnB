@@ -4,12 +4,12 @@
 #include <vector>
 #include <algorithm>
 
-struct ListenerData	// NAME 2: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0")
+struct EventListenerData	// NAME 3 agree qwen+sonnet; was ListenerData: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0")
 {
 	std::list<Subject *> Subjects;
 };
 
-struct SubjectData	// NAME 2: the heap block behind Subject::Data (assert "find_result == Data->Listeners.end()")
+struct EventSubjectData	// NAME 3 agree qwen+sonnet; was SubjectData: the heap block behind Subject::Data (assert "find_result == Data->Listeners.end()")
 {
 	std::list<Listener *> Listeners;
 };
@@ -22,7 +22,7 @@ struct SubjectData	// NAME 2: the heap block behind Subject::Data (assert "find_
 Listener::Listener() :
 	Data(0)
 {
-	Data = new ListenerData;
+	Data = new EventListenerData;
 
 	G_ASSERT(Data);
 }
@@ -87,7 +87,7 @@ void Listener::Remove_Subject(Subject *s)
 struct Unknown4E8700Class : public std::vector<std::list<Listener *>::iterator *> {	// NAME 1: neutral (D10), static ActiveIterators wrapper (0x4E86C0/0x4E8700)
 	Unknown4E8700Class(); ~Unknown4E8700Class();
 };
-static Unknown4E8700Class ActiveIterators;	// NAME 1: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
+static Unknown4E8700Class ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
 #pragma auto_inline(off)
 Unknown4E8700Class::~Unknown4E8700Class() {}
 Unknown4E8700Class::Unknown4E8700Class() {}
@@ -102,7 +102,7 @@ Unknown4E8700Class::Unknown4E8700Class() {}
 Subject::Subject() :
 	Data(0)
 {
-	Data = new SubjectData;
+	Data = new EventSubjectData;
 
 	G_ASSERT(Data);
 }
@@ -193,7 +193,7 @@ bool Subject::Is_Listener(Listener *l) const
 }
 
 
-static inline bool Pop_Iterator() { if (ActiveIterators.empty()) return false; std::list<Listener *>::iterator *p = ActiveIterators.back(); ActiveIterators.pop_back(); return p != NULL; }	// NAME 1: pops Send_Event's iterator; false once ~Subject cleared it (inlined into 0x4E8E40)
+static inline bool Pop_Iterator() { if (ActiveIterators.empty()) return false; std::list<Listener *>::iterator *p = ActiveIterators.back(); ActiveIterators.pop_back(); return p != NULL; }	// NAME 3 agree qwen+sonnet: pops Send_Event's iterator; false once ~Subject cleared it (inlined into 0x4E8E40)
 
 
 void Subject::Send_Event(Event *event)

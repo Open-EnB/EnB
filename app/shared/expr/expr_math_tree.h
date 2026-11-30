@@ -33,7 +33,7 @@ public:
 	virtual void Accept(ExprMathTreeVisitorClass *visitor);			// 0x4D2980: the visitor's slot 2  // NAME 3 [Accept]
 
 protected:
-	ExprLexerToken m_token;		// NAME 2 builder [m_token]: m_ as the asserts' m_left / m_child
+	ExprLexerToken m_token;		// NAME 3 agree qwen+sonnet: m_ as the asserts' m_left / m_child
 };
 
 // A binary operator and its operands; 0x20 bytes, vtable 0xAEC108.

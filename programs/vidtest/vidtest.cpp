@@ -1082,7 +1082,7 @@ static bool Build_Scenes(void)
 	Land = LandClass::Create_Land("land.ini", true);				// 0x4068F0
 	Log("LandClass::Create_Land(\"land.ini\") = %p\n", Land);
 	if (Land) {
-		Land->Create_Decorations(0);							// 0x415C40: the trees into the land's patch records, drawn by its Render
+		Land->Generate_Decorations(0);							// 0x415C40: the trees into the land's patch records, drawn by its Render
 		LandScene->Add_Render_Object(Land);
 	}
 	LandScene->Add_Render_Object(Mu02);
