@@ -28,7 +28,7 @@ int ChatStreamClass::Unknown_04()
 // 0x4C4410
 void *ChatStreamClass::Unknown_4C4410()
 {
-	return(Unknown_4C45B0(8, 0, NULL, 0));
+	return(Add_Block(8, 0, NULL, 0));
 }
 
 // 0x4C4430
@@ -89,7 +89,7 @@ void *ChatStreamClass::Unknown_4C4530(int size)
 
 
 // 0x4C45B0
-void *ChatStreamClass::Unknown_4C45B0(char type, unsigned char value, const char *text, short len)
+void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *text, short len)
 {
 	G_ASSERT(type <= HIGHWATER);
 	int offset = Unknown_04();

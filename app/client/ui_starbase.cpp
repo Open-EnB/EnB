@@ -1770,7 +1770,7 @@ void StarbaseInterface::Unknown_6390A0()
 		Unknown1FC = false;
 		if (UnknownC0.B >= 0) {
 			StarbaseNPCClass *npc = RoomInfo->Find_NPC(UnknownC0.B);
-			if (npc->Booth >= StarbaseNPCClass::BOOTH_NONE && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
+			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
 				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
 				if (UnknownB0->Unknown190) {
 					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// D272: a dead read; the client destroys the name string through _Tidy(true) out of line
@@ -3148,7 +3148,7 @@ void StarbaseInterface::Unknown_6418F0()
 		Unknown190 = NULL;
 	}
 	Unknown190 = (UIStarbaseUnknown190Class *)new ClientObjectClass((ClientClass *)Client, 0x29, ((ClientClass *)Client)->Next_Local_ID());
-	((ClientObjectClass *)Unknown190)->PositionalState = new Unknown7192A0Class(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
+	((ClientObjectClass *)Unknown190)->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
 	((ClientObjectClass *)Unknown190)->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
 	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
 	((ClientObjectClass *)Unknown190)->Set_Radius(sphere.Radius);

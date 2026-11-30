@@ -26,7 +26,7 @@ void ProjDecalManagerClass::Load(const char *ini_filename)
 		sprintf(section, "Decal%03d", index);
 		if (!ini.Find_Section(section))
 			break;
-		{ Unknown758F40Class asset;
+		{ ProjectedDecalAssetClass asset;
 		asset.BaseSize = ini.Get_Float(section, "BaseSize", 0.0f);
 		char tex_name[256];
 		ini.Get_String(section, "Texture", "", tex_name, 0xFF);
@@ -54,7 +54,7 @@ void ProjDecalManagerClass::Unknown_7633E0(DecalGeneratorClass *generator, const
 	FAIL_IF(proj_decal.ProjDecalAssetID >= (int)ProjectedDecalAssetTable.size()) return;
 
 	FAIL_IF(!generator) return;
-	Unknown758F40Class &asset = ProjectedDecalAssetTable[proj_decal.ProjDecalAssetID];
+	ProjectedDecalAssetClass &asset = ProjectedDecalAssetTable[proj_decal.ProjDecalAssetID];
 	const Vector3 &dir = *(const Vector3 *)&proj_decal.F00;
 	Vector3 z = dir;
 	Vector3 x(-z.Y, z.X, 0.0f);
@@ -90,6 +90,6 @@ void ProjDecalManagerClass::Unknown_7633E0(DecalGeneratorClass *generator, const
 ** - ProjectedDecalClass is defined locally (rather than including aux_roots.h, which
 **   pulls in <string> and emits a ctype<unsigned short>::id initializer absent here).
 ** - Load (0x763050), Unknown_7633E0 (0x7633E0), Create_Get<MaterialPassClass> (0x763850),
-**   std::vector<Unknown758F40Class> helpers (0x763820..0x7639E0) and std::_Construct (0x763DC0)
+**   std::vector<ProjectedDecalAssetClass> helpers (0x763820..0x7639E0) and std::_Construct (0x763DC0)
 **   all compile byte-exact.
 */

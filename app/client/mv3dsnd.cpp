@@ -176,7 +176,7 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		ini.Get_String(entry_section, "Anim", "1", anims, 255);
 		for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {
 			int id = atoi(token);
-			MeshSoundListClass *list = Unknown_7EE830(id);
+			MeshSoundListClass *list = Get_Sound_List(id);
 
 			if (list == NULL) {
 				list = new MeshSoundListClass;
@@ -240,7 +240,7 @@ void Movie3DSoundClass::Unknown_7EE700(int id)
 }
 
 // 0x7EE770
-void Movie3DSoundClass::Unknown_7EE770(int id, int frame)
+void Movie3DSoundClass::Set_Frame(int id, int frame)
 {
 	HashNodeClass<MeshSoundListClass *> *node = Find(id);
 	if (node != NULL && node->Get_Record() != NULL) {
@@ -252,12 +252,12 @@ void Movie3DSoundClass::Unknown_7EE770(int id, int frame)
 void Movie3DSoundClass::Unknown_7EE7E0(unsigned int ms)
 {
 	for (HashNodeClass<MeshSoundListClass *> *node = First_Valid(); node != NULL; node = node->Next_Valid()) {
-		node->Get_Record()->Unknown_7EDBE0(ms);
+		node->Get_Record()->Update(ms);
 	}
 }
 
 // 0x7EE830
-MeshSoundListClass *Movie3DSoundClass::Unknown_7EE830(int id)
+MeshSoundListClass *Movie3DSoundClass::Get_Sound_List(int id)
 {
 	HashNodeClass<MeshSoundListClass *> *node = Find(id);
 	if (node != NULL) {

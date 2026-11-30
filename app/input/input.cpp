@@ -10,7 +10,7 @@ unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];
 KeyboardHandlerClass *Unknown_BDAA70;
 MouseHandlerClass *Unknown_BDAA74;
 InputUnknownBDAA78Class *Unknown_BDAA78;
-HWND Unknown_BDAA7C;
+HWND Main_Window;
 int TrackMouseCounter;
 int KeyRepeatCount;
 KeyQueueClass *KeyboardHandlerClass::Queue;
@@ -27,16 +27,16 @@ int Unknown_42E3B0(int unknown1, int unknown2)
 	if (unknown2) {
 		WINDOWPLACEMENT placement;
 		placement.length = sizeof(placement);
-		GetWindowPlacement(Unknown_BDAA7C, &placement);
-		SetWindowPos(Unknown_BDAA7C, HWND_TOP, placement.rcNormalPosition.left, placement.rcNormalPosition.top, placement.rcNormalPosition.right, placement.rcNormalPosition.bottom, 0);
-		SetCapture(Unknown_BDAA7C);
+		GetWindowPlacement(Main_Window, &placement);
+		SetWindowPos(Main_Window, HWND_TOP, placement.rcNormalPosition.left, placement.rcNormalPosition.top, placement.rcNormalPosition.right, placement.rcNormalPosition.bottom, 0);
+		SetCapture(Main_Window);
 		return 0;
 	} else {
 		WINDOWPLACEMENT placement;
 		placement.length = sizeof(placement);
-		GetWindowPlacement(Unknown_BDAA7C, &placement);
-		SetWindowPos(Unknown_BDAA7C, HWND_BOTTOM, placement.rcNormalPosition.left, placement.rcNormalPosition.top, placement.rcNormalPosition.right, placement.rcNormalPosition.bottom, 0);
-		SetCapture(Unknown_BDAA7C);
+		GetWindowPlacement(Main_Window, &placement);
+		SetWindowPos(Main_Window, HWND_BOTTOM, placement.rcNormalPosition.left, placement.rcNormalPosition.top, placement.rcNormalPosition.right, placement.rcNormalPosition.bottom, 0);
+		SetCapture(Main_Window);
 		ReleaseCapture();
 		return 0;
 	}
@@ -58,7 +58,7 @@ void Unknown_42E4A0(HWND window)
 	ini.Load("..\\data\\input.ini");
 	char section[MAX_PATH];
 	ini.Get_String("INPUT", "SETTINGS", "", section, sizeof(section));
-	Unknown_BDAA7C = window;
+	Main_Window = window;
 	Unknown_BDA968 = New_Key_Queue();
 	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false)) {
 		Unknown_BDAA70 = new InputUnknownAE7160Class((KeyQueueClass *)Unknown_BDA968);
@@ -213,7 +213,7 @@ void Unknown_42ED80()
 
 void Unknown_42EDB0()
 {
-	if (GetForegroundWindow() == Unknown_BDAA7C) {
+	if (GetForegroundWindow() == Main_Window) {
 		KernelClass *kernel = KernelClass::Get_Instance();
 		if (kernel == NULL || (kernel->Render_Enabled && kernel->Device_Ok)) {
 			Unknown_BDAA74->Update();
@@ -302,7 +302,7 @@ bool Unknown_42EE00(bool enable)
 
 bool Unknown_42EE90()
 {
-	return GetForegroundWindow() == Unknown_BDAA7C;
+	return GetForegroundWindow() == Main_Window;
 }
 
 bool KeyQueueClass::Add(KernelEventClass &event)

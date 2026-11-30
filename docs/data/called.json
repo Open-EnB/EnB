@@ -2796,6 +2796,9 @@
 "data:?DeltaUnknownGlobal@@3HA": [
 "0xBE3A78"
 ],
+"data:?DopplerEnabled@@3_NA": [
+"0xC404F8"
+],
 "data:?EmptyName@LegoIdentifierClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBF3598"
 ],
@@ -2913,6 +2916,9 @@
 "data:?MainWindow@@3PAUHWND__@@A": [
 "0xC1E1B4"
 ],
+"data:?Main_Window@@3PAUHWND__@@A": [
+"0xBDAA7C"
+],
 "data:?Mgr@CordMgrTask@@2PAVCordMgr@@A": [
 "0xBF16C0"
 ],
@@ -3020,6 +3026,9 @@
 ],
 "data:?SoundManager@@3PAVSoundManagerClass@@A": [
 "0xBE82A4"
+],
+"data:?State_Blend_Time@@3IA": [
+"0xBE71D4"
 ],
 "data:?Steps@DbgStepDeque@@2U1@A": [
 "0xBE5990"
@@ -3378,9 +3387,6 @@
 "data:?Unknown_BDAA78@@3PAVInputUnknownBDAA78Class@@A": [
 "0xBDAA78"
 ],
-"data:?Unknown_BDAA7C@@3PAUHWND__@@A": [
-"0xBDAA7C"
-],
 "data:?Unknown_BDADB8@@3HA": [
 "0xBDADB8"
 ],
@@ -3447,9 +3453,6 @@
 "data:?Unknown_BE67D8@Unknown_6D8B90Class@@2HA": [
 "0xBE67D8"
 ],
-"data:?Unknown_BE71D4@@3IA": [
-"0xBE71D4"
-],
 "data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
 ],
@@ -3473,9 +3476,6 @@
 ],
 "data:?Unknown_BE8AD8@@3PAVSub14CClass@@A": [
 "0xBE8AD8"
-],
-"data:?Unknown_C404F8@@3_NA": [
-"0xC404F8"
 ],
 "data:?UseCount@FactionDatabaseClass@@0HA": [
 "0xBE8B24"

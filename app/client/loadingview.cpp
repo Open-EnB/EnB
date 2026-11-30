@@ -75,7 +75,7 @@ void LoadingViewClass::Shutdown()
 }
 
 // START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0)
-static inline void Release_Screen(LoadingViewClass *view)	// NAME 1: what it does
+static inline void Release_Screen(LoadingViewClass *view)	// NAME 3 agree qwen+sonnet: what it does
 {
 	if (view->Unknown68) {
 		if (view->Unknown64) {
@@ -225,17 +225,17 @@ void LoadingViewClass::Stop_Loading()
 int LoadingViewClass::Render(bool on)
 {
 	static unsigned int last;	// 0xBE65D0  // NAME 1: what it holds
-	static int dots = 5;		// 0xB90830  // NAME 1: what it holds
+	static int dot_count = 5;		// 0xB90830  // NAME 3 agree qwen+sonnet; was dots: what it holds
 	unsigned int now = Get_Milliseconds();
 	WW3D::Sync(now);
 	if (now - last > 1000) {
 		FontSys *text = Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
-		if (++dots > 5) {
-			dots = 1;
+		if (++dot_count > 5) {
+			dot_count = 1;
 		}
 		char buffer[52];
 		strcpy(buffer, "Loading");
-		for (int i = 0; i < dots; i++) {
+		for (int i = 0; i < dot_count; i++) {
 			strcat(buffer, ".");
 		}
 		text->Change_Text(buffer, 0);

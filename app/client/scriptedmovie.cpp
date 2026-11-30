@@ -1111,7 +1111,7 @@ void ScriptedMovieViewClass::Unknown_802960(KernelEventClass event)
 void ScriptedMovieViewClass::Unknown_802AD0(int arg)
 {
 	for (std::vector<MeshSoundClass *>::iterator i = UnknownF0.begin(); i != UnknownF0.end(); i++) {
-		(*i)->Unknown_7ED6C0(arg, arg);
+		(*i)->Update(arg, arg);
 	}
 }
 
@@ -1252,7 +1252,7 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 	G_ASSERT(robj);
 	ClientObjectClass *object = new ClientObjectClass(client, 0x29, id);
-	object->PositionalState = new Unknown7192A0Class(robj, object->PositionalState, bone_name);
+	object->PositionalState = new BonePositionalStateClass(robj, object->PositionalState, bone_name);
 	object->Set_Render_Object(robj, -1, 1.0f);
 	if (bone_name) {
 		object->Set_Radius(100.0f);
@@ -1644,7 +1644,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 
 
 	FAIL_IF(!ini.Is_Loaded() && "User error: Create_Orbital: Can't load ini file.") {return(false);}
-	OrbitalManager->Unknown_4F34C0(ini);
+	OrbitalManager->Load_Orbitals(ini);
 
 	G_ASSERT(BackgroundDazzleLayer == NULL);
 	BackgroundDazzleLayer = new DazzleLayerClass;
@@ -2399,7 +2399,7 @@ bool ScriptedMovieViewClass::Play_Audio(ScriptedMovieLineClass *params)
 
 				G_ASSERT((*itor).Mesh);
 				if ((*itor).Mesh) {
-					sound->Unknown_7ED410((*itor).Mesh->Peek_Object());
+					sound->Start((*itor).Mesh->Peek_Object());
 				}
 				break;
 			}
@@ -3683,7 +3683,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		}
 		if (strnicmp(p, "SOUNDTRACK", 10) == 0) {
 			ScriptedMovieLineClass *soundtrack = new ScriptedMovieLineClass;
-			soundtrack->Unknown_7FFCB0(p);
+			soundtrack->Set_Text(p);
 			soundtrack->Unknown_7FFDC0();
 			Unknown174 = nstrdup(soundtrack->Unknown_7FFDC0());
 			delete soundtrack;
@@ -3696,7 +3696,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		if (strnicmp(p, "CREATE_SFX", 10) == 0) {
 			temp = new ScriptedMovieLineClass;
 			temp->Frame = 0;
-			temp->Unknown_7FFCB0(p);
+			temp->Set_Text(p);
 			if (temp->Unknown_7FFD30("CREATE_SFX_ON_OBJECT")) {
 				Create_Special_Effect_On_Object(temp);
 			} else if (temp->Unknown_7FFD30("CREATE_SFX_BETWEEN_OBJECTS")) {
@@ -3735,7 +3735,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 			}
 		}
 		temp->Frame = frame;
-		temp->Unknown_7FFCB0(p);
+		temp->Set_Text(p);
 		Lines.push_back(temp);
 	}
 	delete [] buffer;

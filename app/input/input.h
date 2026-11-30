@@ -141,7 +141,7 @@ extern unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];	// 0x42EB80's key state fo
 extern KeyboardHandlerClass *Unknown_BDAA70;					// NAME 1 [Unknown_BDAA70]: neutral (D10)
 extern MouseHandlerClass *Unknown_BDAA74;						// NAME 1 [Unknown_BDAA74]: neutral (D10)
 extern InputUnknownBDAA78Class *Unknown_BDAA78;		// NAME 1 [Unknown_BDAA78]: neutral (D10)
-extern HWND Unknown_BDAA7C;							// the window Init was given  // NAME 1 [Unknown_BDAA7C]: neutral (D10)
+extern HWND Main_Window;							// the window Init was given  // NAME 3 agree qwen+sonnet; was Unknown_BDAA7C: neutral (D10)
 extern int TrackMouseCounter;							// 0xBDAA80 (the client's assert in input.h, 0x42F3A0): > 0, 0x42E8A0 makes a pointer event when the queue is empty
 extern int KeyRepeatCount;								// 0xBDAA84 (the client's assert 'KeyRepeatCount')
 

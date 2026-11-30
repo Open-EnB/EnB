@@ -631,57 +631,57 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	GadgetClass *gadget;
 
 	if (Is_Pressed_Id(Gadgets, 0x0E)) {
-		Set_Float(Unknown2E0->Unknown0B8, Unknown_AF77B4);
+		Set_Float(Unknown2E0->TurnSpeedX, Unknown_AF77B4);
 	} else {
 
 		if (Is_Pressed_Id(Gadgets, 0x0D)) {
-			Set_Float(Unknown2E0->Unknown0B8, -Unknown_AF77B4);
+			Set_Float(Unknown2E0->TurnSpeedX, -Unknown_AF77B4);
 		} else {
 
 			if (Is_Pressed_Id(Gadgets, 0x0B)) {
-				Set_Float(Unknown2E0->Unknown0BC, Unknown_AF77B4);
+				Set_Float(Unknown2E0->TurnSpeedY, Unknown_AF77B4);
 			} else {
 
 				if (Is_Pressed_Id(Gadgets, 0x0C)) {
-					Set_Float(Unknown2E0->Unknown0BC, -Unknown_AF77B4);
+					Set_Float(Unknown2E0->TurnSpeedY, -Unknown_AF77B4);
 				} else {
-					Unknown2E0->Unknown0B8 = 0.0f;
-					Unknown2E0->Unknown0BC = 0.0f;
+					Unknown2E0->TurnSpeedX = 0.0f;
+					Unknown2E0->TurnSpeedY = 0.0f;
 				}
 			}
 		}
 	}
 	gadget = Gadgets[0x2B].Gadget;
 	if (Is_Pressed(gadget)) {
-		Set_Float(Unknown2E0->Unknown0C0, -Unknown_AF77B8);
+		Set_Float(Unknown2E0->PanSpeedX, -Unknown_AF77B8);
 	} else {
 		gadget = Gadgets[0x2A].Gadget;
 		if (Is_Pressed(gadget)) {
-			Set_Float(Unknown2E0->Unknown0C0, Unknown_AF77B8);
+			Set_Float(Unknown2E0->PanSpeedX, Unknown_AF77B8);
 		} else {
 			gadget = Gadgets[0x2C].Gadget;
 			if (Is_Pressed(gadget)) {
-				Set_Float(Unknown2E0->Unknown0C4, -Unknown_AF77B8);
+				Set_Float(Unknown2E0->PanSpeedY, -Unknown_AF77B8);
 			} else {
 				gadget = Gadgets[0x2D].Gadget;
 				if (Is_Pressed(gadget)) {
-					Set_Float(Unknown2E0->Unknown0C4, Unknown_AF77B8);
+					Set_Float(Unknown2E0->PanSpeedY, Unknown_AF77B8);
 				} else {
-					Unknown2E0->Unknown0C0 = 0.0f;
-					Unknown2E0->Unknown0C4 = 0.0f;
+					Unknown2E0->PanSpeedX = 0.0f;
+					Unknown2E0->PanSpeedY = 0.0f;
 				}
 			}
 		}
 	}
 	gadget = Gadgets[0x2E].Gadget;
 	if (Is_Pressed(gadget)) {
-		Set_Float(Unknown2E0->Unknown0C8, -Unknown_AF77BC);
+		Set_Float(Unknown2E0->ZoomSpeed, -Unknown_AF77BC);
 	} else {
 		gadget = Gadgets[0x2F].Gadget;
 		if (Is_Pressed(gadget)) {
-			Set_Float(Unknown2E0->Unknown0C8, Unknown_AF77BC);
+			Set_Float(Unknown2E0->ZoomSpeed, Unknown_AF77BC);
 		} else {
-			Unknown2E0->Unknown0C8 = 0.0f;
+			Unknown2E0->ZoomSpeed = 0.0f;
 		}
 	}
 	if (Unknown237) {

@@ -387,15 +387,15 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 {
 	if (Unknown94 != warp_path->Unknown1C) {
 		Unknown94 = warp_path->Unknown1C;
-		TargetPath->Unknown_7B99C0(Client->Get_Avatar(), warp_path, Scene, false);
+		TargetPath->Set_Path(Client->Get_Avatar(), warp_path, Scene, false);
 	}
 	int index = warp_path->Index;
-	TargetPath->Unknown_7B9DC0(index);
+	TargetPath->Update(index);
 	if (Unknown98 != target_path->Unknown1C) {
 		Unknown98 = target_path->Unknown1C;
-		WarpPath->Unknown_7B99C0(Client->Get_Avatar(), target_path, Scene, true);
+		WarpPath->Set_Path(Client->Get_Avatar(), target_path, Scene, true);
 	}
-	WarpPath->Unknown_7B9DC0(target_path->Index);
+	WarpPath->Update(target_path->Index);
 	ClientObjectClass *hover = MouseTarget ? MouseTarget->Get_Target() : NULL;
 	UnknownA4->Unknown_7C3830(hover);
 	UnknownA0->Unknown_7C3830(target);
@@ -1135,7 +1135,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 	}
 	Vector3 pos;
 	const Vector3 *color;
-	bool inside = Unknown_693020();
+	bool inside = Is_Visible();
 	bool show = true;
 	if (inside && hover) {
 		pos = hover->Unknown_24();
@@ -1343,8 +1343,8 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 // @0x7C2D30
 void StarmapPIPClass::Clear_Paths()
 {
-	TargetPath->Unknown_7B9CD0();
-	WarpPath->Unknown_7B9CD0();
+	TargetPath->Clear();
+	WarpPath->Clear();
 }
 
 // 0x7C2DA0 (the labels' vector clear) .. 0x7C30E0 are not rebuilt yet.

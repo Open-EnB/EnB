@@ -15,7 +15,7 @@ MouseTargeting::MouseTargeting(ClientObjectClass *self) :
 	Mouse(0.0f, 0.0f),
 	HalfSize(0.0f, 0.0f),
 	TargetPriority(0),
-	TargetDistance(FLT_MAX),
+	BestDistance(FLT_MAX),
 	SelfPriority(0)
 {
 }
@@ -27,7 +27,7 @@ void MouseTargeting::Set(float x, float y, float width, float height, const Laye
 	HalfSize.Set(width * 0.5f, height * 0.5f);
 	Layer.Set(layer);
 	TargetPriority = 0;
-	TargetDistance = FLT_MAX;
+	BestDistance = FLT_MAX;
 }
 
 
@@ -95,10 +95,10 @@ void MouseTargeting::Test(RadarIconDataClass *rdata, const Vector3 &pos, float s
 		SelfPriority = priority;
 	} else if (priority != 0) {
 		bool higher = (priority > TargetPriority);
-		bool closer = ((priority == TargetPriority) && (distance < TargetDistance));
+		bool closer = ((priority == TargetPriority) && (distance < BestDistance));
 		if (higher || closer) {
 			Target = co;
-			TargetDistance = distance;
+			BestDistance = distance;
 			TargetPriority = priority;
 		}
 	}

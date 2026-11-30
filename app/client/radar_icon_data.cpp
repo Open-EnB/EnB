@@ -87,7 +87,7 @@ RefCountPtr<RenderObjClass> RadarIconDataClass::Get_Render_Obj()
 }
 
 // @0x7BC2E0
-SceneClass *RadarIconDataClass::Peek_Scene()
+SceneClass *RadarIconDataClass::Get_Scene()
 {
 	FAIL_IF(!IconRObj) return(NULL);
 	return(IconRObj->Peek_Scene());

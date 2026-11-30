@@ -29,7 +29,7 @@ struct Unknown696320RecordStruct  // NAME 1: neutral (D10)
 	char *Sponsor;										// +0x04 (the row's request)  // NAME 2: its ini key 'Sponsor'
 	char *Short;										// +0x08  // NAME 2: its ini key 'Short'
 	char *Desc;											// +0x0C (the description)  // NAME 2: its ini section '%d\Desc'
-	char *Payout;										// +0x10 (the row's payout)  // NAME 2: its ini key 'Payout'
+	char *Payout;										// +0x10 (the row's payout)  // NAME 3 agree qwen+sonnet: its ini key 'Payout'
 };
 
 // pt_data.cpp's missions list (0x10 bytes: constructor 0x696320, destructor 0x696700)
@@ -75,13 +75,13 @@ struct Unknown696CD0RecordStruct  // NAME 1: neutral (D10)
 	~Unknown696CD0RecordStruct() { free(Name); free(Profession); free(Location); delete [] Background; }
 
 	char *Name;											// +0x00 (the row's name)  // NAME 2: its ini key 'Name'
-	char *Profession;									// +0x04 (the row's profession)  // NAME 2: its ini key 'Profession'
+	char *Profession;									// +0x04 (the row's profession)  // NAME 3 agree qwen+sonnet: its ini key 'Profession'
 	char *Location;										// +0x08 (the row's location)  // NAME 2: its ini key 'Location'
 	char *Background;									// +0x0C (the profile)  // NAME 2: its ini section '%d\Background'
-	int Level;											// +0x10 (the row's level)  // NAME 2: its ini key 'Level'
-	int Combat;											// +0x14 ('Combat: %d')  // NAME 2: its ini key 'Combat'
+	int Level;											// +0x10 (the row's level)  // NAME 3 agree qwen+sonnet: its ini key 'Level'
+	int Combat;											// +0x14 ('Combat: %d')  // NAME 3 agree qwen+sonnet: its ini key 'Combat'
 	int Explore;										// +0x18 ('Explore: %d')  // NAME 2: its ini key 'Explore'
-	int Trade;											// +0x1C ('Trade: %d')  // NAME 2: its ini key 'Trade'
+	int Trade;											// +0x1C ('Trade: %d')  // NAME 3 agree qwen+sonnet: its ini key 'Trade'
 };
 
 // pt_data.cpp's people list (0x10 bytes: constructor 0x696CD0, destructor 0x697110)

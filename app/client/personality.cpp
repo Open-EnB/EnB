@@ -59,7 +59,7 @@ int PersonalityClass::Get_Mood_Number(const char *name)
 // 0x78FC20
 PersonalityClass::BAnimStruct *PersonalityClass::Find_BAnim(const char *tag)
 {
-	IndexStruct *index = &Index[(char)tolower(*tag)];
+	IndexEntryStruct *index = &Index[(char)tolower(*tag)];
 	BAnimStruct *banim = &BAnims[index->First + index->Count - 1];
 	for (int i = 0; i < index->Count; i++, banim--) {
 		if (_stricmp(tag, banim->Tag) == 0) {
@@ -118,7 +118,7 @@ bool PersonalityClass::Load(const char *filename)
 	memset(Index, 0, sizeof(Index));
 	BAnimStruct *banim = BAnims;
 	for (int j = 0; j < Get_BAnim_Count(); j++, banim++) {
-		int c = tolower(*banim->Tag); IndexStruct *index = &Index[c]; int n = index->Count;
+		int c = tolower(*banim->Tag); IndexEntryStruct *index = &Index[c]; int n = index->Count;
 		if (n == 0) {
 			Index[c].First = j;
 		}
@@ -144,7 +144,7 @@ void PersonalityClass::Unknown_7901C0()
 	memset(Index, 0, sizeof(Index));
 	BAnimStruct *banim = BAnims;
 	for (int i = 0; i < Get_BAnim_Count(); i++, banim++) {
-		IndexStruct *index = &Index[tolower(*banim->Tag)];
+		IndexEntryStruct *index = &Index[tolower(*banim->Tag)];
 		if (index->Count == 0) {
 			index->First = i;
 		}
@@ -176,7 +176,7 @@ Unknown_790260Class::~Unknown_790260Class()
 
 // 0x790360
 
-PersonalityClass *Unknown_790260Class::Unknown_790360()
+PersonalityClass *Unknown_790260Class::Get_Data()
 {
 	bool needs_load = Data == NULL; // NAME 1: the null predicate materialized at 0x790384
 	if (needs_load) {

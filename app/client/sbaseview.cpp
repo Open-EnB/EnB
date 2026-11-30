@@ -1252,7 +1252,7 @@ void StarbaseViewClass::Unknown_6A0590(const char *name)
 		RCamera->Remove();
 	}
 	{Vector3 color(0.0f, 0.0f, 0.0f);
-	Unknown68->Unknown_4909D0(name, color);
+	Unknown68->Load_Settings(name, color);
 	color.X = Unknown68->Unknown10.X; color.Y = Unknown68->Unknown10.Y; color.Z = Unknown68->Unknown10.Z;
 	Unknown70->Set_Ambient_Light(color);}
 	Unknown68->Unknown00->Set_Force_Visible(true);
@@ -1355,7 +1355,7 @@ void StarbaseViewClass::Unknown_6A0EC0()
 // 0x6A0FD0: LOUNGE_NPC 82
 void StarbaseViewClass::Unknown_6A0FD0(LoungeNPCPacketClass *packet)
 {
-	Info = StarbaseInfoClass::Create(packet);
+	Info = StarbaseInfoClass::Create_From_Packet(packet);
 }
 
 // 0x6A1000: the 2-D sound name as +0x1C0, looped

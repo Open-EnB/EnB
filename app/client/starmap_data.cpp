@@ -187,7 +187,7 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 				return;
 			}
 			if (Mesh->Peek_Scene() == NULL) {
-				Mesh->Add(Peek_Scene());
+				Mesh->Add(Get_Scene());
 			}
 			if (size != MeshSize) {
 				float half = size * Radius;

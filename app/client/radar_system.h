@@ -51,19 +51,19 @@ public:
 	const NavigationListClass &Unknown_7BD960();		// 0x7BD960
 	void Unknown_7BCA70(GutterRadarClass *object, StarmapPIPClass *arg, const RefCountPtr<RefCountClass> &scene);	// 0x7BCA70 (the main view's 0x512A00, every frame)  // NAME 2 [object, arg, scene]: the gutter, the starmap, the scene
 
-	ClientObjectClass *Unknown_7BD4C0();				// 0x7BD4C0: the next object on the starmap after the target
-	ClientObjectClass *Unknown_7BD5D0();				// 0x7BD5D0: the one before it
-	void Unknown_7BD860(ClientObjectClass *hover);		// 0x7BD860  // NAME 2 [hover]: what it sets
-	bool Unknown_7BDBF0(RadarSystemDataCacheClass &entry);	// 0x7BDBF0: shows in the gutter  // NAME 2 [entry]: as the gutter's Update
-	bool Unknown_7BDC70(RadarSystemDataCacheClass &entry);	// 0x7BDC70: shows on the starmap  // NAME 2 [entry]: as the gutter's Update
-	void Unknown_7BDD50(RadarSystemDataCacheClass &entry, const RefCountPtr<RefCountClass> &scene);	// 0x7BDD50  // NAME 2 [entry, scene]: as 0x7BCA70's
+	ClientObjectClass *Get_Next_Starmap_Object();				// 0x7BD4C0: the next object on the starmap after the target	// NAME 3 agree qwen+sonnet; was Unknown_7BD4C0
+	ClientObjectClass *Get_Previous_Starmap_Object();				// 0x7BD5D0: the one before it	// NAME 3 agree qwen+sonnet; was Unknown_7BD5D0
+	void Set_Hover(ClientObjectClass *hover);		// 0x7BD860  // NAME 3 agree qwen+sonnet [hover 2 builder]; was Unknown_7BD860: what it sets
+	bool Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache);	// 0x7BDBF0: shows in the gutter  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDBF0: as the gutter's Update
+	bool Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache);	// 0x7BDC70: shows on the starmap  // NAME 3 agree qwen+sonnet [data_cache 3 agree]; was Unknown_7BDC70: as the gutter's Update
+	void Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<RefCountClass> &scene);	// 0x7BDD50  // NAME 3 agree qwen+sonnet [data_cache, scene 2 builder]; was entry: as 0x7BCA70's
 
 	SpaceClientClass *Client;									// +0x00 (the G_ASSERT's name)
 	RadarSystemWatchClass Hover;						// +0x04  // NAME 2: 0x7BD860 sets it
 	RadarSystemWatchClass Target;						// +0x20  // NAME 2: 0x7BD6E0 sets it
 	NavigationListBuilder *WarpPath;						// +0x3C  // NAME 2: the starmap's FAIL_IF '!WarpPath'
 	NavigationListBuilder *TargetPath;					// +0x40  // NAME 2: the starmap's FAIL_IF '!TargetPath'
-	float ScanRange;									// +0x44 (the avatar's aux field)  // NAME 2: what it holds
+	float ScanRange;									// +0x44 (the avatar's aux field)  // NAME 3 agree qwen+sonnet: what it holds
 	int GutterCount;									// +0x48  // NAME 2: what it holds
 	bool Unknown4C;										// +0x4C: the mouse is on the starmap
 	bool Unknown4D;										// +0x4D: names of the objects under the mouse ('/art name', 0x74ABC0)

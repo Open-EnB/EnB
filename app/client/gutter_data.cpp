@@ -418,7 +418,7 @@ void GutterDataClass::Update_Labels()
 	const Vector3 &color = Get_Color();
 	Update_Name_Label(rdata_co);
 	Update_Guild_Label(rdata_co);
-	if ((rdata->Unknown08 != 1) && (rdata->Unknown08 != 2) && ((rdata_co->Type != 1) || !OnScreen)) {
+	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != 1) || !OnScreen)) {
 		Remove_Labels();
 		return;
 	}
@@ -447,7 +447,7 @@ void GutterDataClass::Update_Labels()
 	LoginUnknown18Class *mouse = NULL;
 	int old_vertical = NameLabel->Info.Justify[0];
 	int old_horizontal = NameLabel->Info.Justify[1];
-	if (rdata->Unknown08 == 1) {
+	if (rdata->State == 1) {
 		SpaceClientClass *client = (SpaceClientClass *)Unknown_18();
 		if (client) {
 			mouse = client->Mouse;

@@ -131,9 +131,9 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 	POINT point;
 	point.x = (short)LOWORD(pos);
 	point.y = (short)HIWORD(pos);
-	ScreenToClient(Unknown_BDAA7C, &point);
+	ScreenToClient(Main_Window, &point);
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	float x = (float)point.x / (float)(rect.right - rect.left - 1);
 	float y = (float)point.y / (float)(rect.bottom - rect.top - 1);
 	if (x < 0.0f) {

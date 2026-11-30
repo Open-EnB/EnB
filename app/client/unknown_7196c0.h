@@ -20,7 +20,7 @@ struct PickInfoStruct	// NAME 1: neutral (D10)
 extern PickInfoStruct Info[64];		// 0xBE71E0  // NAME 2: InfoCount's
 extern int InfoCount;				// 0xBE79E0  // NAME 2 builder: mainview.cpp's G_ASSERT
 
-int __cdecl Unknown_7196C0(const void *a, const void *b);	// 0x7196C0 (qsort: the indices by distance)  // NAME 1 [a, b]: qsort's
-int __cdecl Unknown_719730(const void *a, const void *b);	// 0x719730 (qsort: the indices by angle)  // NAME 1 [a, b]: qsort's
+int __cdecl Compare_Distance(const void *a, const void *b);	// 0x7196C0 (qsort: the indices by distance)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral]; was Unknown_7196C0: qsort's
+int __cdecl Compare_Angle(const void *a, const void *b);	// 0x719730 (qsort: the indices by angle)  // NAME 3 agree qwen+sonnet [a 1 neutral, b 1 neutral]; was Unknown_719730: qsort's
 
 #endif

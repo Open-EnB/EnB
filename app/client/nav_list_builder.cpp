@@ -11,26 +11,26 @@
 #include "..\common\distance_calc.h"	// Unknown_832010 0x832010: bit 0 within radius1, bit 1 within radius2
 
 // One link of a node of the search
-struct NavLinkStruct	// NAME 1: neutral; the assert's 'link'
+struct NavLinkStruct	// NAME 3 agree qwen+sonnet: neutral; the assert's 'link'
 {
 	NavLinkStruct(NavNodeStruct *node, float distance) : Node(node), Distance(distance) {}
 	NavLinkStruct(const NavLinkStruct &src) : Node(src.Node), Distance(src.Distance) {}
 	NavNodeStruct *Node;			// +0x00 (the FAIL_IF's name 'link.Node')
-	float Distance;					// +0x04  // NAME 2: what it holds
+	float Distance;					// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // A node of the search (0x24 bytes, pooled: 0x7B96A0, 0xBE8738)
-class NavNodeStruct : public AutoPoolClass<NavNodeStruct, 16>	// NAME 1: neutral; the asserts' 'nav_points'
+class NavNodeStruct : public AutoPoolClass<NavNodeStruct, 16>	// NAME 3 agree qwen+sonnet: neutral; the asserts' 'nav_points'
 {
 public:
 	NavNodeStruct(ClientObjectClass *co, float radius) : Object(co), Radius(radius), Distance(0), Previous(NULL) {}
 
-	ClientObjectClass *Object;		// +0x00  // NAME 2: what it holds
-	float Radius;					// +0x04  // NAME 2: what it holds
-	std::vector<NavLinkStruct> Links;	// +0x08  // NAME 2: what it holds
-	float Distance;					// +0x18  // NAME 2: what it holds
+	ClientObjectClass *Object;		// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	float Radius;					// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	std::vector<NavLinkStruct> Links;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	float Distance;					// +0x18  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown1C;					// +0x1C  // NAME 1: neutral
-	NavNodeStruct *Previous;		// +0x20  // NAME 2: what it holds
+	NavNodeStruct *Previous;		// +0x20  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 DEFINE_AUTO_POOL(NavNodeStruct, 16);

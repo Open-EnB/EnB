@@ -331,7 +331,7 @@ void OrbitalManager::Unknown_4F3310()
 
 
 
-void OrbitalManager::Unknown_4F34C0(INIClass &ini)
+void OrbitalManager::Load_Orbitals(INIClass &ini)
 {
 	G_ASSERT(ViewInterface);
 	SimpleSceneClass *OrbitalScene = ViewInterface->Unknown_00();

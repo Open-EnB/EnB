@@ -19,8 +19,8 @@ struct MouseCursorEntry  // NAME 5: thunk order A, binary.md 5.11
 	~MouseCursorEntry();														// 0x722890
 
 	TextureClass *Texture;		// +0x00
-	int HotX;					// +0x04: the hot spot, pixels  // NAME 1: neutral (D10)
-	int HotY;					// +0x08  // NAME 1: neutral (D10)
+	int HotX;					// +0x04: the hot spot, pixels  // NAME 3 agree qwen+sonnet: neutral (D10)
+	int HotY;					// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 extern MouseCursorEntry *Unknown_BE7C70[MCURSOR_MAX];	// 0xBE7C70: the table, by cursor number  // NAME 1 [Unknown_BE7C70]: neutral (D10)

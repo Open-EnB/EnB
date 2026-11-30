@@ -94,7 +94,7 @@ public:
 	OptionManagerClass();											// 0x7F0F60
 	~OptionManagerClass();											// 0x7F1470
 
-	static void Set_Instance(OptionManagerClass *options);			// 0x7F1840 (0xBE8B38)  // NAME 2: what it does
+	static void Set_Instance(OptionManagerClass *options);			// 0x7F1840 (0xBE8B38)  // NAME 3 agree qwen+sonnet: what it does
 
 	void Free_Options();									// 0x7F1860 (inlined into the destructor and Set_Defaults)  // NAME 2: what it does
 	void Set_Defaults(SpaceClientClass *client);						// 0x7F1AD0  // NAME 2: what it does
@@ -102,32 +102,32 @@ public:
 	void Save();											// 0x7F8EF0  // NAME 2: what it does
 
 	BoolOptionStruct *Find_Bool(const char *name);			// 0x7F9520  // NAME 2: what it does
-	IntOptionStruct *Find_Int(const char *name);			// 0x7F9550  // NAME 2: what it does
-	FloatOptionStruct *Find_Float(const char *name);		// 0x7F9580  // NAME 2: what it does
-	Vector3OptionStruct *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 2: what it does
-	StringOptionStruct *Find_String(const char *name);		// 0x7F95E0  // NAME 2: what it does
+	IntOptionStruct *Find_Int(const char *name);			// 0x7F9550  // NAME 3 agree qwen+sonnet: what it does
+	FloatOptionStruct *Find_Float(const char *name);		// 0x7F9580  // NAME 3 agree qwen+sonnet: what it does
+	Vector3OptionStruct *Find_Vector3(const char *name);	// 0x7F95B0  // NAME 3 agree qwen+sonnet: what it does
+	StringOptionStruct *Find_String(const char *name);		// 0x7F95E0  // NAME 3 agree qwen+sonnet: what it does
 
-	bool Get_Bool(const char *name);						// 0x7F9610  // NAME 2: what it does
-	int Get_Int(const char *name);							// 0x7F9640  // NAME 2: what it does
-	float Get_Float(const char *name);						// 0x7F9670  // NAME 2: what it does
-	Vector3 Get_Vector3(const char *name);					// 0x7F96B0  // NAME 2: what it does
-	std::string Get_String(const char *name);				// 0x7F9700  // NAME 2: what it does
+	bool Get_Bool(const char *name);						// 0x7F9610  // NAME 3 agree qwen+sonnet: what it does
+	int Get_Int(const char *name);							// 0x7F9640  // NAME 3 agree qwen+sonnet: what it does
+	float Get_Float(const char *name);						// 0x7F9670  // NAME 3 agree qwen+sonnet: what it does
+	Vector3 Get_Vector3(const char *name);					// 0x7F96B0  // NAME 3 agree qwen+sonnet: what it does
+	std::string Get_String(const char *name);				// 0x7F9700  // NAME 3 agree qwen+sonnet: what it does
 
-	bool Get_Default_Bool(const char *name);				// 0x7F9880  // NAME 2: what it does
-	int Get_Default_Int(const char *name);					// 0x7F98B0  // NAME 2: what it does
-	float Get_Default_Float(const char *name);				// 0x7F98E0  // NAME 2: what it does
-	Vector3 Get_Default_Vector3(const char *name);			// 0x7F9920  // NAME 2: what it does
-	std::string Get_Default_String(const char *name);		// 0x7F9970  // NAME 2: what it does
+	bool Get_Default_Bool(const char *name);				// 0x7F9880  // NAME 3 agree qwen+sonnet: what it does
+	int Get_Default_Int(const char *name);					// 0x7F98B0  // NAME 3 agree qwen+sonnet: what it does
+	float Get_Default_Float(const char *name);				// 0x7F98E0  // NAME 3 agree qwen+sonnet: what it does
+	Vector3 Get_Default_Vector3(const char *name);			// 0x7F9920  // NAME 3 agree qwen+sonnet: what it does
+	std::string Get_Default_String(const char *name);		// 0x7F9970  // NAME 3 agree qwen+sonnet: what it does
 
 	static OptionManagerClass *Instance;							// 0xBE8B38  // NAME 2: what it holds
 
 private:
-	std::hash_map<std::string, BoolOptionStruct *> Bools;			// +0x00  // NAME 2: what it holds
+	std::hash_map<std::string, BoolOptionStruct *> Bools;			// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<std::string, IntOptionStruct *> Ints;				// +0x18  // NAME 2: what it holds
-	std::hash_map<std::string, FloatOptionStruct *> Floats;			// +0x30  // NAME 2: what it holds
-	std::hash_map<std::string, Vector3OptionStruct *> Vector3s;		// +0x48  // NAME 2: what it holds
-	std::hash_map<std::string, StringOptionStruct *> Strings;		// +0x60  // NAME 2: what it holds
-	int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name)  // NAME 2: what it holds
+	std::hash_map<std::string, FloatOptionStruct *> Floats;			// +0x30  // NAME 3 agree qwen+sonnet: what it holds
+	std::hash_map<std::string, Vector3OptionStruct *> Vectors;		// +0x48  // NAME 3 agree qwen+sonnet; was Vector3s: what it holds
+	std::hash_map<std::string, StringOptionStruct *> Strings;		// +0x60  // NAME 3 agree qwen+sonnet: what it holds
+	int CharacterID;										// +0x78: the character's id modulo 1000000000 (the file name)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__OPTION_H

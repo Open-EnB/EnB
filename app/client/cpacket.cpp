@@ -386,12 +386,12 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		if (!object->PositionalState) {
-			object->PositionalState = new Unknown715AB0Class(this);
+			object->PositionalState = new SimplePositionalStateClass(this);
 		} else if (object->PositionalState->Get_Type() != 3) {
 			delete object->PositionalState;
-			object->PositionalState = new Unknown715AB0Class(this);
+			object->PositionalState = new SimplePositionalStateClass(this);
 		} else {
-			Unknown715AB0Class *state = (Unknown715AB0Class *)object->PositionalState;
+			SimplePositionalStateClass *state = (SimplePositionalStateClass *)object->PositionalState;
 			state->Unknown_715C20(this);
 		}
 	}
@@ -422,18 +422,18 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
-				Unknown717010Class *motion = (Unknown717010Class *)object->PositionalState; motion->Unknown_717290(this, sclient->Unknown10BC);
+				PlayerPositionalStateClass *motion = (PlayerPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->Unknown10BC);
 			} else if (object->PositionalState && Positional_State(object->PositionalState)->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
-					((Unknown717010Class *)state)->Unknown_717290(this, sclient->Unknown10BC);
+					((PlayerPositionalStateClass *)state)->Unknown_717290(this, sclient->Unknown10BC);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new Unknown717010Class(sclient->Unknown10BC, this));
+					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient->Unknown10BC, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new Unknown717010Class(sclient->Unknown10BC, this);
+				object->PositionalState = new PlayerPositionalStateClass(sclient->Unknown10BC, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
@@ -587,10 +587,10 @@ bool ComponentPositionalUpdatePacketClass::Process_Packet(void *instance)
 	G_ASSERT(obj->Is_Component());
 	if (!obj->Is_Component()) return(true);
 	if (obj->PositionalState && obj->PositionalState->Get_Type() == 11) {
-		((Unknown717EF0Class *)obj->PositionalState)->Unknown_718080(this, sclient);
+		((ComponentPositionalStateClass *)obj->PositionalState)->Unknown_718080(this, sclient);
 	} else {
 		delete obj->PositionalState;
-		obj->PositionalState = new Unknown717EF0Class(this, sclient);
+		obj->PositionalState = new ComponentPositionalStateClass(this, sclient);
 	}
 
 	return(true);
@@ -1154,18 +1154,18 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
-				((Unknown717010Class *)object->PositionalState)->Unknown_717400(this, sclient);
+				((PlayerPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
 			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
-					((Unknown717010Class *)state)->Unknown_717400(this, sclient);
+					((PlayerPositionalStateClass *)state)->Unknown_717400(this, sclient);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new Unknown717010Class(sclient, this));
+					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new Unknown717010Class(sclient, this);
+				object->PositionalState = new PlayerPositionalStateClass(sclient, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
@@ -1340,7 +1340,7 @@ bool SplinePacketClass::Process_Packet(void *instance)
 
 // NOT EXACT: shape (residue 52 with the copies in the client's load order +0x10, +0x18, +0xC, +0x14; the __int64 sums and differences in other registers and order; frame and size as the client's; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
-extern unsigned int Unknown_BE71D4;	// 0xBE71D4 (postate.cpp: the state blend time; CLIENT_SET_TIME 52 stores the round trip time in it)
+extern unsigned int State_Blend_Time;	// 0xBE71D4 (postate.cpp: the state blend time; CLIENT_SET_TIME 52 stores the round trip time in it)	// NAME 3 agree qwen+sonnet; was Unknown_BE71D4
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");
@@ -1351,7 +1351,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	__int64 server_sent = ServerSent;
 	__int64 client_total = client_received + client_sent; __int64 server_total = server_sent + server_received;
 	__int64 client_time = client_received - client_sent; __int64 server_time = server_sent - server_received; DurationClass rtt(client_time - server_time); __int64 correction = (server_total - client_total) / 2;
-	Unknown_BE71D4 = rtt.Get();
+	State_Blend_Time = rtt.Get();
 	sclient->Unknown10C0 = correction;
 	sclient->Unknown10D0 = 0;
 	sclient->Unknown10C8 = 0;
@@ -2256,7 +2256,7 @@ bool NavigationPacketClass::Process_Packet(void *instance)
 
 
 	FAIL_IF(!nav) return(true);
-	nav->Unknown_7BA940(this);
+	nav->Set_From_Packet(this);
 	return(true);
 }
 

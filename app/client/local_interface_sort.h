@@ -30,22 +30,22 @@ class LocalInterfaceSort  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	LocalInterfaceSort(InterfaceClass *ui);					// 0x6E0E80 (FAIL_IF '!ui')  // NAME 2 [ui]: the FAIL_IF's
-	LocalInterfaceSort(InterfaceStaticSortListClass *sort_list, bool front);	// 0x6E1090 (the front or the back list)  // NAME 1 [sort_list, front]: neutral
-	LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front);		// 0x6E1200 (FAIL_IF '!ui_scene')  // NAME 2 [ui_scene]: the FAIL_IF's  // NAME 1 [front]: neutral
-	LocalInterfaceSort(SceneClass *castable_ui_scene, bool front);		// 0x6E1390 (FAIL_IF '!castable_ui_scene')  // NAME 2 [castable_ui_scene]: the FAIL_IF's  // NAME 1 [front]: neutral
-	LocalInterfaceSort(UIViewClass *uiview, bool front);				// 0x6E1560 (FAIL_IF '!uiview')  // NAME 2 [uiview]: the FAIL_IF's  // NAME 1 [front]: neutral
-	LocalInterfaceSort(const RefCountPtr<RenderObjClass> &robj);		// 0x6E1730 (the interface the object was sorted into)  // NAME 1 [robj]: neutral
+	LocalInterfaceSort(InterfaceStaticSortListClass *sort_list, bool front);	// 0x6E1090 (the front or the back list)  // NAME 3 agree qwen+sonnet [front, sort_list 1 neutral]: neutral
+	LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front);		// 0x6E1200 (FAIL_IF '!ui_scene')  // NAME 3 agree qwen+sonnet [front, ui_scene 2 builder]: the FAIL_IF's / neutral
+	LocalInterfaceSort(SceneClass *castable_ui_scene, bool front);		// 0x6E1390 (FAIL_IF '!castable_ui_scene')  // NAME 3 agree qwen+sonnet [front, castable_ui_scene 2 builder]: the FAIL_IF's / neutral
+	LocalInterfaceSort(UIViewClass *uiview, bool front);				// 0x6E1560 (FAIL_IF '!uiview')  // NAME 3 agree qwen+sonnet [front, uiview 2 builder]: the FAIL_IF's / neutral
+	LocalInterfaceSort(const RefCountPtr<RenderObjClass> &robj);		// 0x6E1730 (the interface the object was sorted into)  // NAME 3 agree qwen+sonnet [robj]: neutral
 	~LocalInterfaceSort();									// 0x6E18B0
 
-	protected: void Change_Current_Position(bool front); public:						// 0x6E1940 (onto the front or the back list; the previous one kept)  // NAME 1 [front]: as the constructors'  // NAME 5: thunk order probable, binary.md 5.11
+	protected: void Change_Current_Position(bool front); public:						// 0x6E1940 (onto the front or the back list; the previous one kept)  // NAME 5 thunk [front 3 agree]: as the constructors' / thunk order probable, binary.md 5.11
 
-	InterfaceStaticSortListClass *SortList;					// +0x00 (the interface's view's scene's static sort list)  // NAME 2: the asserts' '!SortList'
-	RefCountPtr<InterfaceClass> Previous;					// +0x04 (the current interface before this scope)  // NAME 1: neutral
+	InterfaceStaticSortListClass *SortList;					// +0x00 (the interface's view's scene's static sort list)  // NAME 3 agree qwen+sonnet: the asserts' '!SortList'
+	RefCountPtr<InterfaceClass> Previous;					// +0x04 (the current interface before this scope)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // The windows' sort scope over an interface (0x541980) or a RefCountPtr to one (0x5419B0), emitted in intrface.cpp:
 // a constructor that only passes its argument to LocalInterfaceSort's (the client's 90 windows call 0x541980)
-class InterfaceSortScopeClass : public LocalInterfaceSort  // NAME 1: neutral (D10)
+class InterfaceSortScopeClass : public LocalInterfaceSort  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	InterfaceSortScopeClass(InterfaceClass *ui);			// 0x541980  // NAME 2 [ui]: LocalInterfaceSort's

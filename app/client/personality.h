@@ -44,15 +44,15 @@ public:
 	virtual int Get_Speech_Delay() const { return(SpeechDelay); }	// +0x18 0x78F7B0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
 	protected: virtual int Get_Blink_Delay() { return(BlinkDelay); } friend class AvatarClass; public:		// +0x1C 0x78F7D0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Get_Fidget_Delay() const { return(FidgetDelay); }	// +0x20 0x78F7F0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Get_Mood_Count() { return(4); }				// +0x24 0x78F810  // NAME 2: what it returns
+	virtual int Get_Mood_Count() { return(4); }				// +0x24 0x78F810  // NAME 3 agree qwen+sonnet: what it returns
 	virtual int Get_Mood_Number(const char *name);				// +0x28 0x78FBB0 (-1: none)  // NAME 2: what it returns
 	virtual int Get_BAnim_Count() { return(BAnimCount); }		// +0x2C 0x78F830  // NAME 2: what it returns
 	virtual BAnimStruct *Find_BAnim(const char *tag);			// +0x30 0x78FC20  // NAME 2: what it does
 	void Unknown_7901C0();							// 0x7901C0: sort and index the body animations  // NAME 1: neutral (D10)
 
 	char Unknown004[0x800];							// +0x004 (not used by these functions)  // NAME 1: neutral (D10)
-	struct IndexStruct { int First; int Count; };	// NAME 2: what it holds
-	IndexStruct Index[256];	// +0x804 the body animations by tolower(first letter)  // NAME 2: what it holds
+	struct IndexEntryStruct { int First; int Count; };	// NAME 3 agree qwen+sonnet [IndexEntryStruct, First 2 builder, Count 2 builder]; was IndexStruct: what it holds
+	IndexEntryStruct Index[256];	// +0x804 the body animations by tolower(first letter)  // NAME 2: what it holds
 	char *Name;										// +0x1004 the file's name  // NAME 2: what it holds
 	struct TextFields // NAME 1: neutral name for the destructible pair at +0x1008
 	{
@@ -71,7 +71,7 @@ public:
 	int BlinkDelay;									// +0x101C  // NAME 2: the INI key
 	int Unknown1020;								// +0x1020  // NAME 1: neutral (D10)
 	int BAnimCount;									// +0x1024  // NAME 2: what it holds
-	MoodStruct *Moods;								// +0x1028 (4)  // NAME 2: what it holds
+	MoodStruct *Moods;								// +0x1028 (4)  // NAME 3 agree qwen+sonnet: what it holds
 	BAnimStruct *BAnims;							// +0x102C  // NAME 2: what it holds
 };
 
@@ -81,7 +81,7 @@ class Unknown_790260Class	// NAME 1: neutral (D10)
 public:
 	Unknown_790260Class(const char *filename);		// 0x790260
 	~Unknown_790260Class();							// 0x790320
-	PersonalityClass *Unknown_790360();			// 0x790360: the data, loaded (Personality00.ini when the file fails)  // NAME 1: neutral (D10)
+	PersonalityClass *Get_Data();			// 0x790360: the data, loaded (Personality00.ini when the file fails)  // NAME 3 agree qwen+sonnet; was Unknown_790360: neutral (D10)
 
 	char Filename[0x100];							// +0x000 (lower case)  // NAME 2: what it holds
 	char Name[0x40];								// +0x100 the file's name  // NAME 2: what it holds
@@ -95,15 +95,15 @@ class Unknown_791310Class	// NAME 1: neutral (D10)
 {
 public:
 	Unknown_791310Class();							// 0x791310: sorts and indexes the table 0xB9DAB8
-	int Unknown_791400(const char *text, int *phonemes, int max);	// 0x791400: the shapes, at most max (no repeats)  // NAME 1: neutral (D10)
+	int Get_Phonemes(const char *text, int *phonemes, int max);	// 0x791400: the shapes, at most max (no repeats)  // NAME 3 agree qwen+sonnet; was Unknown_791400: neutral (D10)
 	int Unknown_7917B0(const char *text, const char *original, int *shapes);	// 0x7917B0: a table group (its length; 0 none)  // NAME 1: neutral (D10); original is unused, pointer type inferred from client 0x791486
-	int Unknown_791880(const char *text, char prev, int *shapes);	// 0x791880: 'a'  // NAME 1: neutral (D10)
-	int Unknown_791970(const char *text, char prev, int *shapes);	// 0x791970: 'e'  // NAME 1: neutral (D10)
-	int Unknown_791B00(const char *text, char prev, int *shapes);	// 0x791B00: 'i'  // NAME 1: neutral (D10)
-	int Unknown_791BF0(const char *text, char prev, int *shapes);	// 0x791BF0: 'o'  // NAME 1: neutral (D10)
-	int Unknown_791E50(const char *text, char prev, int *shapes);	// 0x791E50: 's'  // NAME 1: neutral (D10)
-	int Unknown_791F10(const char *text, char prev, int *shapes);	// 0x791F10: 't' (0x791400 has its own copy)  // NAME 1: neutral (D10)
-	int Unknown_791F80(const char *text, char prev, int *shapes);	// 0x791F80: 'u'  // NAME 1: neutral (D10)
+	int Convert_A(const char *text, char prev, int *shapes);	// 0x791880: 'a'  // NAME 3 agree qwen+sonnet; was Unknown_791880: neutral (D10)
+	int Convert_E(const char *text, char prev, int *shapes);	// 0x791970: 'e'  // NAME 3 agree qwen+sonnet; was Unknown_791970: neutral (D10)
+	int Convert_I(const char *text, char prev, int *shapes);	// 0x791B00: 'i'  // NAME 3 agree qwen+sonnet; was Unknown_791B00: neutral (D10)
+	int Convert_O(const char *text, char prev, int *shapes);	// 0x791BF0: 'o'  // NAME 3 agree qwen+sonnet; was Unknown_791BF0: neutral (D10)
+	int Convert_S(const char *text, char prev, int *shapes);	// 0x791E50: 's'  // NAME 3 agree qwen+sonnet; was Unknown_791E50: neutral (D10)
+	int Convert_T(const char *text, char prev, int *shapes);	// 0x791F10: 't' (0x791400 has its own copy)  // NAME 3 agree qwen+sonnet; was Unknown_791F10: neutral (D10)
+	int Convert_U(const char *text, char prev, int *shapes);	// 0x791F80: 'u'  // NAME 3 agree qwen+sonnet; was Unknown_791F80: neutral (D10)
 };
 
 // The personality manager (0x14 bytes, 0xBE856C; WinMain makes it): personalities\PersonalityNN.ini from 00
@@ -114,7 +114,7 @@ public:
 	~Unknown_790560Class();							// 0x790870
 	void Unknown_790960();							// 0x790960: loads the files again (appends)  // NAME 1: neutral (D10)
 	void Unknown_790C70();							// 0x790C70: deletes them  // NAME 1: neutral (D10)
-	Unknown_790260Class *Unknown_790D00(int index);	// 0x790D00  // NAME 1: neutral (D10)
+	Unknown_790260Class *Get_Entry(int index);	// 0x790D00  // NAME 3 agree qwen+sonnet; was Unknown_790D00: neutral (D10)
 	PersonalityClass *Unknown_790D40(int index);	// 0x790D40: the data  // NAME 1: neutral (D10)
 	const char *Unknown_790D90(int index);			// 0x790D90: the name  // NAME 1: neutral (D10)
 	Unknown_790260Class *Unknown_790DE0(int index);	// 0x790DE0  // NAME 1: neutral (D10)
@@ -123,7 +123,7 @@ public:
 	bool Unknown_790EE0(const char *filename);		// 0x790EE0: adds one  // NAME 1: neutral (D10)
 
 	std::vector<Unknown_790260Class *> Personalities;	// +0x00 (allocator, +0x04 first, +0x08 last, +0x0C end)  // NAME 2: what it holds
-	Unknown_791310Class Phonemes;					// +0x10  // NAME 2: what it does
+	Unknown_791310Class PhonemeConverter;					// +0x10  // NAME 3 agree qwen+sonnet; was Phonemes: what it does
 };
 
 void Unknown_790940(Unknown_790560Class *manager);	// 0x790940: sets 0xBE856C  // NAME 1: neutral (D10)

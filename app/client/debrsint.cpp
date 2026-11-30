@@ -285,7 +285,7 @@ void DebrisInterfaceClass::Set_Mode(unsigned mode)
 }
 
 // 0x53E030
-void DebrisInterfaceClass::Unknown_53E030(float value)
+void DebrisInterfaceClass::Set_Density(float value)
 {
 	DebrisFieldClass *field = Fields[Mode];
 	if (value < 0.0f) {

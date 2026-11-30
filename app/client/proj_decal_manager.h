@@ -19,10 +19,10 @@ class DecalGeneratorClass;
 class RenderObjClass;
 struct ProjectedDecalClass;
 
-class Unknown758F40Class		// NAME 1: neutral (D10): 0x0C bytes, destructor 0x758F40
+class ProjectedDecalAssetClass		// NAME 3 agree qwen+sonnet; was Unknown758F40Class: neutral (D10): 0x0C bytes, destructor 0x758F40
 {
 public:
-	Unknown758F40Class() : BaseSize(0.0f), Lighting(false) {}
+	ProjectedDecalAssetClass() : BaseSize(0.0f), Lighting(false) {}
 
 	float BaseSize;								// +0x00 (the assert's 'asset.BaseSize > 0.0f')
 	RefCountPtr<TextureClass> Texture;			// +0x04 (the assert's 'asset.Texture')
@@ -35,7 +35,7 @@ public:
 	void Load(const char *ini_filename);		// 0x763050: 'proj_dec.ini'  // NAME 2: what it does
 	void Unknown_7633E0(DecalGeneratorClass *generator, const ProjectedDecalClass &proj_decal, RenderObjClass *model);	// 0x7633E0
 
-	std::vector<Unknown758F40Class> ProjectedDecalAssetTable;	// +0x00 (the FAIL_IF's name)
+	std::vector<ProjectedDecalAssetClass> ProjectedDecalAssetTable;	// +0x00 (the FAIL_IF's name)
 };
 
 #endif //PROJ_DECAL_MANAGER_H

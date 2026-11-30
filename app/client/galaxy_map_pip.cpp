@@ -155,7 +155,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 		FocalPoint.Unknown_7A5890(Camera);
 	}
 	Renderer->Unknown_7A7070(false);
-	if (Unknown_693020()) {
+	if (Is_Visible()) {
 		const Vector2 &p = ViewportGadget->Position;
 		Renderer->Unknown_7A72C0(p.X, p.Y);
 	} else {

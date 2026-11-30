@@ -615,7 +615,7 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 // @0x7C8D90
 bool StarmapInterface::Unknown_7C8D90()
 {
-	return(CurrentPip->Unknown_693020());
+	return(CurrentPip->Is_Visible());
 }
 
 // @0x7C8DB0

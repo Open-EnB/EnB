@@ -45,7 +45,7 @@ public:
 
 
 // 0xB90A38: the mesh's buttons, gadgets 1..4 (tooltips from section 'UI_CPIT')
-static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"MAP_BUT",
 	"CHARACTER_BUT",
 	"SHIP_BUT",
@@ -69,7 +69,7 @@ void PDAInterface::Unknown_54()
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI14A"));
 	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
 
-	SpaceClientClass *client = Get_Client()->As_Space_Client();
+	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	Equipment = Create_NEW(new UIPdaEquipClass(client));
 	Equipment->Unknown_54();
 	Cargo = Create_NEW(new UIPdaCargoClass(client, this));
@@ -144,17 +144,17 @@ void PDAInterface::Unknown_60()
 {
 	if (Active) {
 		FAIL_IF(!Get_Client()) return;
-		SpaceClientClass *client = Get_Client()->As_Space_Client();
+		SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 		if (Experience) {
 			if ((int)Experience->Get_Object() != Get_Client()->Unknown_28()) {
 				Experience->Unknown_08((ClientObjectClass *)Get_Client()->Unknown_28());
 			}
 			Experience->Unknown_10();
 		}
-		if (UnknownB0 && !client->Bridge->Is_Busy()) {
-			UnknownB0->Activate();
-			if (UnknownB0.Peek() == Cargo.Peek()) {
-				UnknownB0 = NULL;
+		if (PendingWindow && !client->Bridge->Is_Busy()) {
+			PendingWindow->Activate();
+			if (PendingWindow.Peek() == Cargo.Peek()) {
+				PendingWindow = NULL;
 				if (OpenedCargoInterface.Peek() == Equipment.Peek()) {
 					Unknown_695780(1);
 					return;
@@ -190,7 +190,7 @@ void PDAInterface::Unknown_60()
 				OpenedCargoInterface = NULL;
 				return;
 			}
-			UnknownB0 = NULL;
+			PendingWindow = NULL;
 		}
 	}
 }
@@ -212,7 +212,7 @@ bool PDAInterface::Process_Input(int key)
 		return(true);
 	}
 	SpaceClientClass *sc = Get_Client()->As_Space_Client(); ChatPanelInterface *chat = sc->ChatPanel.Peek();	// through a local: the Peek straight off the call left an add eax, 0x127C the client lacks
-	SpaceClientClass *client = Get_Client()->As_Space_Client();
+	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	const char *sound;
 	switch (key) {
 	case 1:
@@ -534,10 +534,10 @@ bool PDAInterface::Unknown_695780(int index)
 	SpaceClientClass *sc = Get_Client()->As_Space_Client();
 	FAIL_IF(!sc) return(false);
 	if (sc->Bridge == NULL || !sc->Bridge->Is_Busy()) {
-		UnknownB0 = Unknown_6956C0(index);
-		if (UnknownB0) {
-			if (UnknownB0->Is_Active()) {
-				UnknownB0 = NULL;
+		PendingWindow = Unknown_6956C0(index);
+		if (PendingWindow) {
+			if (PendingWindow->Is_Active()) {
+				PendingWindow = NULL;
 			} else {
 				for (int i = 0; i < 5; i++) {
 					if (i != index && (index != 1 || i != 0) && (index != 3 || i != 0)) {
@@ -665,7 +665,7 @@ bool PDAInterface::Unknown_695CE0()
 	if (Starmap && Starmap->Is_Active()) {
 		return(true);
 	}
-	return(UnknownB0.Peek() ? true : false);
+	return(PendingWindow.Peek() ? true : false);
 }
 
 // 0x695D70

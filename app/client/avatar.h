@@ -15,7 +15,7 @@ class HAnimClass;
 class HMorphAnimClass;
 class AudibleSoundClass;
 class EnvironmentMapManagerClass;
-class PlayerNLPClass;
+class NLPClass;
 class MeshClass;
 
 // 0x784700's Value reads: inline (no client copy); with 0x784700's case members the inline budget it
@@ -146,7 +146,7 @@ public:
 	void Unknown_782CA0();								// 0x782CA0 (the face animation's brow and blink keys over the gesture animation)
 	void Unknown_782FF0(const char *text);				// 0x782FF0 (the face animation's lip-sync keys for text)  // NAME 1 [text]: neutral
 	void Unknown_783470();								// 0x783470 (the face animation onto the head)
-	PlayerNLPClass *Get_NLP() { return(PlayerNLP); }	// (inline: 0x7899F0's assert '!Get_NLP()')
+	NLPClass *Get_NLP() { return(PlayerNLP); }	// (inline: 0x7899F0's assert '!Get_NLP()')
 	void Unknown_7899F0(const char *anim, float frame, int flags);	// 0x7899F0 (the personality's body animation by tag as the gesture, then 0x789C10; bridge_int.cpp's Play_Animation 0x53CD60)  // NAME 1 [anim]: its assert's; [frame, flags]: 0x789C10's
 	void Unknown_789C10(float frame, int flags);		// 0x789C10 (the gesture's frame to stop at and flags; 0x7899F0 inlines it)  // NAME 1 [frame, flags]: neutral
 	void Play_Body_Animation(const char *name);				// 0x7831C0 (the gesture animation into +0xC0, or +0xC4 to blend; 'Cannot Find Gesture Animation')	// NAME 5 thunk probable [name 1]; was Unknown_7831C0
@@ -192,7 +192,7 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	int Unknown0DC[2];									// +0xDC (0x783620: flags, -1 none)
 	int Unknown0E4;										// +0xE4 (0x783B50: the WW3D frame count of the last update)
 	ChatStreamClass Unknown0E8;					// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)
-	PlayerNLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
+	NLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
 	AvatarDescriptionClass *Get_Desc() { return(&Desc); }	// (inline: ui_avatr.cpp's 0x559350 calls an out-of-line copy, 0x559490)  // NAME 1: neutral (D10), as ui_avatar_cust.cpp's view
 	AvatarDescriptionClass Desc;								// +0xF8 (0x10C bytes)
 	int Unknown204;										// +0x204 (0x77E3D0 sets it)

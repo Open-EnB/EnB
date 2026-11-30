@@ -56,14 +56,14 @@ enum { SCENE_ID_INTERFACE = SceneClass::SCENE_ID_LAST + 1 };	// InterfaceSceneCl
 
 // 0x6E0E80
 static void Peek_Back(RefCountPtr<InterfaceClass> &dest, InterfaceStaticSortListClass *list) { dest = Create_Peek(list->Set_Current_Back()); }
-static void Peek_End(RefCountPtr<InterfaceClass> &dest, InterfaceStaticSortListClass *list, bool front) {
+static void Peek_End(RefCountPtr<InterfaceClass> &dest, InterfaceStaticSortListClass *list, bool front) {	// NAME 3 agree qwen+sonnet [front]
 	if (front) { dest = Create_Peek(list->Set_Current_Front()); } else { Peek_Back(dest, list); } } LocalInterfaceSort::LocalInterfaceSort(InterfaceClass *ui) : SortList(NULL) {
 	FAIL_IF(!ui) return;
 	ui = ui->Unknown78;
 	FAIL_IF(!ui) return;
 	SortList = ui->Get_Static_Sort_List();
 	if (!SortList) return;
-	switch (ui->Unknown74) {
+	switch (ui->SortMode) {
 		default:
 
 

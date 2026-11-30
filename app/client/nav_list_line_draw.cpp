@@ -9,7 +9,7 @@
 // @0x7B97F0
 NavListLineDrawClass::NavListLineDrawClass(SpaceClientClass *client, float width, int sort, const Vector3 &color, float opacity) :
 	Client(client),
-	Unknown04(NULL),
+	Avatar(NULL),
 	List(NULL),
 	CurLine(0),
 	Unknown20(0.0f),
@@ -29,11 +29,11 @@ NavListLineDrawClass::~NavListLineDrawClass()
 }
 
 
-static const float NAV_LINE_Z = 0.05f;			// 0xB062E8 (read from memory by 0x7B99C0 and 0x7B9DC0: a const float, not a literal)  // NAME 1: what it is
+static const float NAV_LINE_Z = 0.05f;			// 0xB062E8 (read from memory by 0x7B99C0 and 0x7B9DC0: a const float, not a literal)  // NAME 3 agree qwen+sonnet: what it is
 
 // The path's line: starmap_pip_support.h's line with the path's sort level (table 0xB06320: only its deleting
 // destructor 0x7B9C80 differs from 0xAE8754's; ~Line3DClass 0x7B9CB0 is emitted here for it)
-class NavLineClass : public Unknown_466920Class  // NAME 1: neutral (D10): what it draws
+class NavLineClass : public Unknown_466920Class  // NAME 3 agree qwen+sonnet: neutral (D10): what it draws
 {
 public:
 	NavLineClass(int sort, float width, const Vector3 &color, float opacity) :	// NAME 1 [sort, width, color, opacity]: the base's (sort first: 0x7B99C0 loads Sort after Color.X)
@@ -46,9 +46,9 @@ public:
 
 
 // @0x7B9CD0
-void NavListLineDrawClass::Unknown_7B9CD0()
+void NavListLineDrawClass::Clear()
 {
-	Unknown04 = NULL;
+	Avatar = NULL;
 	for (std::vector<RefCountPtr<Unknown_466920Class> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 		if ((*it)->Unknown_In_Scene()) {
 			(*it)->Remove();
@@ -60,10 +60,10 @@ void NavListLineDrawClass::Unknown_7B9CD0()
 
 // NOT EXACT: (0.99, attempts.py 0x7B99C0): two dead Lines.end() after the inlined 0x7B9CD0 send Scene = NULL (0x7BA340) out of line as the client (D272); the loop nested in the size test threads begin == 0 to the exit; sort first in the line ctor loads Sort as the client; left: the loop test's je (ours jbe)
 // @0x7B99C0
-void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
+void NavListLineDrawClass::Set_Path(ClientObjectClass *avatar, NavigationListBuilder *path, const RefCountPtr<SceneClass> &scene, bool arg)
 {
-	Unknown_7B9CD0(); Lines.end(); Lines.end();
-	Unknown04 = avatar;
+	Clear(); Lines.end(); Lines.end();
+	Avatar = avatar;
 	if (avatar) {
 		Scene = scene;
 		*List = *path;
@@ -129,25 +129,25 @@ void NavListLineDrawClass::Unknown_7B99C0(ClientObjectClass *avatar, NavigationL
 
 // four dead sums after count grow the function's inline budget to the client's: the !data exit's inlined 0x7B9CD0 then expands clear() and shares the !co exit's tail
 // @0x7B9DC0
-void NavListLineDrawClass::Unknown_7B9DC0(int index)
+void NavListLineDrawClass::Update(int index)
 {
-	if (!Unknown04) {
+	if (!Avatar) {
 		return;
 	}
 	FAIL_IF(!Client) return;
 	std::vector<unsigned long> &object_list = List->List;
 	int count = object_list.size(); (void)(count + 0); (void)(count + 1); (void)(count + 2); (void)(count + 3);
 	if (!count || (unsigned)index >= (unsigned)count) {
-		Unknown_7B9CD0();
+		Clear();
 		return;
 	}
-	StarmapDataClass *sdata = Get_Starmap_Data(Unknown04, false);
+	StarmapDataClass *sdata = Get_Starmap_Data(Avatar, false);
 
 
 
 
 	FAIL_IF(!sdata) {
-		Unknown_7B9CD0();
+		Clear();
 		return;
 	}
 	Vector3 start = sdata->Get_Position();
@@ -170,12 +170,12 @@ void NavListLineDrawClass::Unknown_7B9DC0(int index)
 
 
 		FAIL_IF(line == Lines.end()) {
-			Unknown_7B9CD0();
+			Clear();
 			return;
 		}
 		ClientObjectClass *co = Client->Find_Object(*id);
 		if (!co) {
-			Unknown_7B9CD0();
+			Clear();
 			return;
 		}
 		StarmapDataClass *data = Get_Starmap_Data(co, false);
@@ -185,7 +185,7 @@ void NavListLineDrawClass::Unknown_7B9DC0(int index)
 
 
 			G_ASSERT(object_list.size() == 1);
-			Unknown_7B9CD0();
+			Clear();
 			return;
 		}
 		Vector3 end = data->Get_Position();

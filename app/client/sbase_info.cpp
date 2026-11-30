@@ -252,7 +252,7 @@ StarbaseRoomClass *StarbaseInfoClass::Find_Room(unsigned int type)
 }
 
 // LOUNGE_NPC's room types as StarbaseRoomClass's (its 2 and 3 change places)
-static inline int Convert_Room_Type(int type)	// NAME 2: what it does
+static inline int Convert_Room_Type(int type)	// NAME 3 agree qwen+sonnet: what it does
 {
 	switch (type) {
 		case 0:	return(StarbaseRoomClass::HANGAR);
@@ -265,7 +265,7 @@ static inline int Convert_Room_Type(int type)	// NAME 2: what it does
 }
 
 // LOUNGE_NPC's facility types as StarbaseFacilityClass's (the same numbers)
-static inline int Convert_Facility_Type(int type)	// NAME 2: what it does
+static inline int Convert_Facility_Type(int type)	// NAME 3 agree qwen+sonnet: what it does
 {
 	switch (type) {
 		case 0:	return(StarbaseFacilityClass::REFINERY);
@@ -282,7 +282,7 @@ static inline int Convert_Facility_Type(int type)	// NAME 2: what it does
 }
 
 // LOUNGE_NPC's booth types as StarbaseNPCClass's (two higher; anything else is no booth)
-static inline int Convert_Booth(int booth)	// NAME 2: what it does
+static inline int Convert_Booth_Type(int booth)	// NAME 3 agree qwen+sonnet; was Convert_Booth: what it does
 {
 	switch (booth) {
 		case 0:	return(StarbaseNPCClass::BOOTH_WEAPON);
@@ -294,11 +294,11 @@ static inline int Convert_Booth(int booth)	// NAME 2: what it does
 		case 6:	return(StarbaseNPCClass::BOOTH_RESOURCE);
 		case 7:	return(StarbaseNPCClass::BOOTH_BLACKMKT);
 	}
-	return(StarbaseNPCClass::BOOTH_NONE);
+	return(StarbaseNPCClass::NO_BOOTH);
 }
 
 // LOUNGE_NPC's fifth NPC number as StarbaseNPCClass's +0x1C (1..3, anything else 0)
-static inline int Convert_Unknown1C(int value)	// NAME 1: neutral (D10)
+static inline int Convert_NPC_Type(int value)	// NAME 3 agree qwen+sonnet; was Convert_Unknown1C: neutral (D10)
 {
 	switch (value) {
 		case 0:	return(0);
@@ -311,7 +311,7 @@ static inline int Convert_Unknown1C(int value)	// NAME 1: neutral (D10)
 
 // LOUNGE_NPC's room flags, the low byte's eight (0x6987A0 sets the ninth itself: with all nine here, or fewer than
 // eight, VC6's inline budget leaves 0x6987A0's nested calls and its table's destructor differently from the client)
-static inline void Set_Room_Flags(StarbaseRoomClass *room, int flags)	// NAME 2: what it does
+static inline void Set_Room_Flags(StarbaseRoomClass *room, int flags)	// NAME 3 agree qwen+sonnet: what it does
 {
 	if (flags & 0x001) room->Unknown04 = true;
 	if (flags & 0x002) room->Unknown05 = true;
@@ -325,7 +325,7 @@ static inline void Set_Room_Flags(StarbaseRoomClass *room, int flags)	// NAME 2:
 
 // @0x006987A0
 // The rooms by type first (a local table), then each room's facilities and NPCs, then the starbase with the rooms
-StarbaseInfoClass *StarbaseInfoClass::Create(LoungeNPCPacketClass *packet)
+StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *packet)
 {
 	std::hash_map<unsigned int, StarbaseRoomClass *> rooms;
 
@@ -372,8 +372,8 @@ StarbaseInfoClass *StarbaseInfoClass::Create(LoungeNPCPacketClass *packet)
 
 
 	for (std::vector<LoungeNPCNPCStruct>::iterator npc_entry = packet->NPCs.begin(); npc_entry != packet->NPCs.end(); ++npc_entry) {
-		int booth = Convert_Booth(npc_entry->Booth);
-		int unknown1c = Convert_Unknown1C(npc_entry->Unknown10);
+		int booth = Convert_Booth_Type(npc_entry->Booth);
+		int unknown1c = Convert_NPC_Type(npc_entry->Unknown10);
 
 		int room_type = Convert_Room_Type(npc_entry->RoomType);
 		FAIL_IF(room_type == StarbaseRoomClass::NOT_ACTIVE) continue;
@@ -399,4 +399,4 @@ StarbaseInfoClass *StarbaseInfoClass::Create(LoungeNPCPacketClass *packet)
 // - Both destructors declare the iterator before the loop: VC6 then keeps it in registers, as the client does (a
 //   declaration in the for statement builds begin()'s result in place, in memory).
 // - The lookups test 'not found' first (the client's block order).
-// - Convert_Unknown1C lists case 0: the client's switch is a jump table (four cases).
+// - Convert_NPC_Type lists case 0: the client's switch is a jump table (four cases).

@@ -46,7 +46,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x49
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)	// 0x496DB0 (ro_funcs: every LOD to its last, the sub-objects too)
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): the avatar's models
 // (body 0x77E9D0, head 0x77F000, weapon 0x77E0E0, accessory 0x77F960) load overbright (MODULATE2X), as FE_ROOM does
-static inline PlayerNLPClass *NLP_Of(AvatarClass *avatar) { return(avatar->PlayerNLP); } // NAME 1: neutral (D10)
+static inline NLPClass *NLP_Of(AvatarClass *avatar) { return(avatar->PlayerNLP); } // NAME 1: neutral (D10)
 void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *env_maps,
 	const Vector3 *skin);	// 0x80FCE0 (shiputils.cpp)
 
@@ -1524,8 +1524,8 @@ void AvatarClass::Init_NLP()
 	FAIL_IF(PlayerNLP != 0) {
 		return;
 	}
-	PlayerNLP = new PlayerNLPClass();
-	PlayerNLP->Unknown_78EC00(Desc.Personality, Desc.NLP);
+	PlayerNLP = new NLPClass();
+	PlayerNLP->Initialize(Desc.Personality, Desc.NLP);
 }
 
 // 0x781760
@@ -1533,7 +1533,7 @@ void AvatarClass::Unknown_781760(const char *text)
 {
 	if (PlayerNLP) {
 		Unknown0E8.Unknown_4C44A0();
-		PlayerNLP->Unknown_78F690(text, strlen(text), &Desc.Mood_Type, &Unknown0E8);
+		PlayerNLP->Parse_Text(text, strlen(text), &Desc.Mood_Type, &Unknown0E8);
 		Unknown0E8.Unknown_4C4410();
 	}
 }
@@ -1694,7 +1694,7 @@ void AvatarClass::Unknown_782200()
 		if (Unknown210 != 0) {
 			int delay = NLP_Of(this)->Personality->Get_Speech_Delay();
 			int phonemes[256];
-			int count = Unknown_BE856C->Phonemes.Unknown_791400(entry->Text, phonemes, 0xFF);
+			int count = Unknown_BE856C->PhonemeConverter.Get_Phonemes(entry->Text, phonemes, 0xFF);
 			anim = PlayerNLP->Unknown_78EE00(count * delay, true);
 			name = Unknown_781D10(anim); Play_Body_Animation(name.c_str());
 		} else {
@@ -1910,7 +1910,7 @@ void AvatarClass::Unknown_782FF0(const char *text)
 	}
 	Unknown24C = 0;
 	int phonemes[256];
-	int count = Unknown_BE856C->Phonemes.Unknown_791400(text, phonemes, 0xFF);
+	int count = Unknown_BE856C->PhonemeConverter.Get_Phonemes(text, phonemes, 0xFF);
 	Unknown0BC->Insert_Morph_Key(0, Unknown24C, base);
 	Unknown24C += delay;
 	for (int i = 0; i < count; i++) {
@@ -2834,28 +2834,28 @@ void AvatarClass::Unknown_785080(int kind)
 	Unknown0E8.Unknown_4C44A0();
 	switch (kind) {
 		case 0:
-			Unknown0E8.Unknown_4C45B0(6, 0, NULL, 0);
+			Unknown0E8.Add_Block(6, 0, NULL, 0);
 			break;
 		case 1:
-			Unknown0E8.Unknown_4C45B0(7, 0, NULL, 0);
+			Unknown0E8.Add_Block(7, 0, NULL, 0);
 			break;
 		case 2:
-			Unknown0E8.Unknown_4C45B0(4, 0, NULL, 0);
+			Unknown0E8.Add_Block(4, 0, NULL, 0);
 			break;
 		case 3:
-			Unknown0E8.Unknown_4C45B0(5, 0, NULL, 0);
+			Unknown0E8.Add_Block(5, 0, NULL, 0);
 			break;
 		case 4:
-			Unknown0E8.Unknown_4C45B0(3, 0, NULL, 0);
+			Unknown0E8.Add_Block(3, 0, NULL, 0);
 			break;
 		case 5:
-			Unknown0E8.Unknown_4C45B0(3, 1, NULL, 0);
+			Unknown0E8.Add_Block(3, 1, NULL, 0);
 			break;
 		case 6:
-			Unknown0E8.Unknown_4C45B0(3, 2, NULL, 0);
+			Unknown0E8.Add_Block(3, 2, NULL, 0);
 			break;
 		case 7:
-			Unknown0E8.Unknown_4C45B0(3, 3, NULL, 0);
+			Unknown0E8.Add_Block(3, 3, NULL, 0);
 			break;
 	}
 	Unknown0E8.Unknown_4C4410();

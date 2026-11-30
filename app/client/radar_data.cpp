@@ -64,7 +64,7 @@ unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 th
 // @0x7BB1D0
 RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 	ClientObjectDataClass(co),
-	Unknown08(0),
+	State(0),
 	Color(0.0f, 0.5f, 1.0f),
 	Unknown78(false)
 {
@@ -75,7 +75,7 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::Unknown_7BBC00, ClientGroupEvent());
 	Unknown_7BB910();
-	Unknown_7BB570();
+	Update_Color();
 }
 
 // @0x7BB450
@@ -87,16 +87,16 @@ RadarDataClass::~RadarDataClass()
 
 // NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart)
 // @0x7BB570
-void RadarDataClass::Unknown_7BB570()
+void RadarDataClass::Update_Color()
 {
 	ClientObjectClass *co = Peek_Client_Object();
-	SpaceClientClass *client = Peek_SClient();
+	SpaceClientClass *client = Peek_Space_Client();
 	if (client && co && client->Unknown_74D8B0(co)) {
 		Unknown_7BB960();
 	}
 
 	GutterColorStruct color;
-	switch (Unknown08) {
+	switch (State) {
 		case 2:
 		{
 			color = Colors.Target;
@@ -132,19 +132,19 @@ void RadarDataClass::Unknown_7BB570()
 // @0x7BB8C0
 void RadarDataClass::Unknown_7BB8C0(int state)
 {
-	if (Unknown08 != state) {
+	if (State != state) {
 		GutterDataClass *gutter = Get_Gutter_Data(Peek_Client_Object(), false);
 		if (gutter) {
-			gutter->Set_Sort_Group(Unknown08, state);
+			gutter->Set_Sort_Group(State, state);
 		}
-		Unknown08 = state;
+		State = state;
 	}
 }
 
 // @0x7BB910
 void RadarDataClass::Unknown_7BB910()
 {
-	SpaceClientClass *client = Peek_SClient();
+	SpaceClientClass *client = Peek_Space_Client();
 
 
 
@@ -205,7 +205,7 @@ void RadarDataClass::Unknown_7BB910()
 // @0x7BB960
 void RadarDataClass::Unknown_7BB960()
 {
-	SpaceClientClass *client = Peek_SClient();
+	SpaceClientClass *client = Peek_Space_Client();
 	FAIL_IF(!client) return;
 	Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
 	Peek_Client()->ObjectsChanged = true;

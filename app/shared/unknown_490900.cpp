@@ -27,7 +27,7 @@ ScriptedMovieViewerSettingsStruct::~ScriptedMovieViewerSettingsStruct()
 }
 
 // 0x4909D0
-bool ScriptedMovieViewerSettingsStruct::Unknown_4909D0(const char *name, const Vector3 &position)
+bool ScriptedMovieViewerSettingsStruct::Load_Settings(const char *name, const Vector3 &position)
 {
 	INIClass ini;
 	float rgb[3];

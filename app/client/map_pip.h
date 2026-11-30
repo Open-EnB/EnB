@@ -48,7 +48,7 @@ public:
 	virtual ~MapPIPClass();								// +0x00 0x692A60 (deleting 0x692A30)
 	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x692B30 (FAIL_IF 'Interface', '!iface_ptr', '!vp', '!view', '!ViewportGadget'; arg: the gadget's id in the interface)  // NAME 2 [iface, vp]: the FAIL_IFs' iface_ptr is its Peek  // NAME 1 [arg]: neutral
 	virtual bool Unknown_08();							// +0x08 0x692D40 (FAIL_IF 'ViewportGadget')
-	virtual bool Unknown_0C(bool on);					// +0x0C 0x692E00 (FAIL_IF '!Interface')  // NAME 1 [on]: neutral
+	virtual bool Unknown_0C(bool on);					// +0x0C 0x692E00 (FAIL_IF '!Interface')  // NAME 3 agree qwen+sonnet [on]: neutral
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x692EF0 (0x53F770 passes the vp)	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
 	virtual void Unknown_14();							// +0x14 0x693000 (empty)
 	virtual GadgetClass *Unknown_18() = 0;				// +0x18 pure (0x53F6F0)
@@ -56,14 +56,14 @@ public:
 	virtual void Unknown_20(int arg);					// +0x20 0x6929F0 (empty; 0x53F4F0)  // NAME 1 [arg]: neutral
 	virtual void Unknown_24(int arg);					// +0x24 0x692A10 (empty; 0x5408B0)  // NAME 1 [arg]: neutral
 
-	bool Unknown_693020();								// 0x693020 (ViewportGadget's +0x49)
+	bool Is_Visible();								// 0x693020 (ViewportGadget's +0x49)	// NAME 3 agree qwen+sonnet; was Unknown_693020
 	bool Unknown_693040();								// 0x693040 (+0x40; 0x7C8C20, 0x7C8DB0, 0x7C8E50, 0x7C91A0)
 
-	SpaceClientClass *Client;									// +0x34 (0x6927C0's client)  // NAME 1: neutral (D10): what it holds
+	SpaceClientClass *Client;									// +0x34 (0x6927C0's client)  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 	GadgetPipSceneClass *ViewportGadget;				// +0x38  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	bool Unknown40;										// +0x40
-	int Unknown44;										// +0x44
+	int SortLevel;										// +0x44	// NAME 3 agree qwen+sonnet; was Unknown44
 	RefCountPtr<StarmapPipSupportClass> Unknown48;		// +0x48 (arg's: 0x7C3AC0)
 	RefCountPtr<StarmapPipSupportClass> Unknown4C;		// +0x4C (arg's: 0x7C3AC0)
 };

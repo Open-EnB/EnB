@@ -32,7 +32,7 @@ public:
 	virtual void *Unknown_4C4850(const void *blocks, bool skip_end) = 0;
 	virtual void *Unknown_4C47B0(class ChatStreamClass *stream, bool skip_end) = 0;
 	virtual void *Unknown_4C46E0(const void *block) = 0;
-	virtual void *Unknown_4C45B0(char type, unsigned char value, const char *text, short len) = 0;
+	virtual void *Add_Block(char type, unsigned char value, const char *text, short len) = 0;	// NAME 3 agree qwen+sonnet; was Unknown_4C45B0
 	virtual void *Unknown_4C4410() = 0;
 	virtual void Unknown_4C4830() = 0;
 };
@@ -52,7 +52,7 @@ public:
 	virtual void *Unknown_4C4850(const void *blocks, bool skip_end);	// +0x14 0x4C4850: emptied, then blocks' copied up to the end  // NAME 1 [blocks, skip_end]: neutral (D10)
 	virtual void *Unknown_4C47B0(ChatStreamClass *stream, bool skip_end);	// +0x18 0x4C47B0: stream's blocks appended up to the end  // NAME 1 [stream, skip_end]: neutral (D10)
 	virtual void *Unknown_4C46E0(const void *block);	// +0x1C 0x4C46E0: one block appended  // NAME 1 [block]: neutral (D10)
-	virtual void *Unknown_4C45B0(char type, unsigned char value, const char *text, short len);	// +0x20 0x4C45B0: adds a block (nlp.cpp: 0 mood, 1 text with its talk animation, 2 gesture)  // NAME 1 [value, text, len]: neutral (D10)
+	virtual void *Add_Block(char type, unsigned char value, const char *text, short len);	// +0x20 0x4C45B0: adds a block (nlp.cpp: 0 mood, 1 text with its talk animation, 2 gesture)  // NAME 3 agree qwen+sonnet [value 1 neutral, text 1 neutral, len 1 neutral]; was Unknown_4C45B0: neutral (D10)
 	virtual void *Unknown_4C4410();	// +0x24 0x4C4410: the end block (type 8)  // NAME 1: neutral (D10)
 	virtual void Unknown_4C4830();	// +0x28 0x4C4830: empty  // NAME 1: neutral (D10)
 

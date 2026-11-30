@@ -143,7 +143,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 key0 = from + dir * 100.0f;
 	offset.Normalize();
 	Vector3 key1 = key0 + (offset - dir) * 1000.0f;
-	Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	dir *= 100.0f;
 	offset *= 1000.0f;
@@ -165,5 +165,5 @@ void LandCameraControllerClass::Unknown_793CE0()
 ** its effect id through an inline that returns --Unknown113C (client.h's Next_Local_ID: the value stays in a
 ** register; '--Client->Unknown113C' reads it back). 0x793CE0 is functional: the camera half a radius off the
 ** target towards the ship, looking along (side + up); the ship's spline from there, out 100 then 1000 along the
-** bent direction, over four seconds (Unknown718510Class).
+** bent direction, over four seconds (SplinePositionalStateClass).
 */

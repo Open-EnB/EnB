@@ -61,7 +61,7 @@ void Unknown_790560Class::Unknown_790C70()
 }
 
 // 0x790D00
-Unknown_790260Class *Unknown_790560Class::Unknown_790D00(int index)
+Unknown_790260Class *Unknown_790560Class::Get_Entry(int index)
 {
 	if (index < (int)Personalities.size() && index >= 0) {
 		return(Personalities[index]);
@@ -72,17 +72,17 @@ Unknown_790260Class *Unknown_790560Class::Unknown_790D00(int index)
 // 0x790D40
 PersonalityClass *Unknown_790560Class::Unknown_790D40(int index)
 {
-	Unknown_790260Class *personality = Unknown_790D00(index);
+	Unknown_790260Class *personality = Get_Entry(index);
 	if (personality == NULL) {
 		return(NULL);
 	}
-	return(personality->Unknown_790360());
+	return(personality->Get_Data());
 }
 
 // 0x790D90
 const char *Unknown_790560Class::Unknown_790D90(int index)
 {
-	Unknown_790260Class *personality = Unknown_790D00(index);
+	Unknown_790260Class *personality = Get_Entry(index);
 	if (personality == NULL) {
 		return(NULL);
 	}
@@ -101,7 +101,7 @@ Unknown_790260Class *Unknown_790560Class::Unknown_790DE0(int index)
 // 0x790E20
 const char *Unknown_790560Class::Unknown_790E20(int index)
 {
-	Unknown_790260Class *personality = Unknown_790D00(index);
+	Unknown_790260Class *personality = Get_Entry(index);
 	if (personality == NULL) {
 		return(NULL);
 	}

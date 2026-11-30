@@ -62,7 +62,7 @@ public:
 	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 3 agree qwen+sonnet [ini]: InterfaceClass's
 
 	void Set_Mode(unsigned mode);						// 0x53DFB0 (SpaceClientClass's DebrisMode, through the main view's 0x513CD0)  // NAME 3 agree qwen+sonnet [mode 2 builder]: what it sets / DebrisMode
-	void Unknown_53E030(float value);					// 0x53E030 (the shown field's +0xC8, 0..1)  // NAME 3 agree qwen+sonnet [value]: neutral
+	void Set_Density(float value);					// 0x53E030 (the shown field's +0xC8, 0..1)  // NAME 3 agree qwen+sonnet [value 3 agree qwen+sonnet]; was Unknown_53E030: neutral
 	float Unknown_53E0B0();								// 0x53E0B0 (the shown field's +0xC8)
 	float Get_Spacing();								// 0x53E0E0  // NAME 3 agree qwen+sonnet: the field it reads
 	void Set_Spacing(float spacing);					// 0x53E110 (at least 1)  // NAME 2: the field it sets

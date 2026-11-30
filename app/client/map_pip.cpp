@@ -28,7 +28,7 @@ MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
 	Client(client),
 	ViewportGadget(NULL),
 	Unknown40(false),
-	Unknown44(0)
+	SortLevel(0)
 {
 	Scene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
 	if (arg) {
@@ -120,7 +120,7 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 	ViewportGadget = (GadgetPipSceneClass *)Unknown_18();
 	FAIL_IF(!ViewportGadget) return(false);
 	Unknown_14();
-	Unknown44 = vp->Get_Sort_Level() - 1;
+	SortLevel = vp->Get_Sort_Level() - 1;
 	if (!Update_Viewport(vp)) {
 		return(false);
 	}
@@ -207,7 +207,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 	}
 	if (Unknown40 != on) {
 		if (on) {
-			if (!Add_To_View(Interface->Get_View(), 100, Unknown44)) {
+			if (!Add_To_View(Interface->Get_View(), 100, SortLevel)) {
 				return(false);
 			}
 			if (Unknown48) {
@@ -250,7 +250,7 @@ void MapPIPClass::Unknown_14()
 {
 }
 
-bool MapPIPClass::Unknown_693020()
+bool MapPIPClass::Is_Visible()
 {
 	return(ViewportGadget->PointerInside);
 }

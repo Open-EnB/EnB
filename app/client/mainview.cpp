@@ -19,7 +19,7 @@
 #include "ui_group.h"
 #include "ui_buff.h"
 #include <stdio.h>
-bool Unknown_C404F8;			// NAME 1: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
+bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
 class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 5: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
 #include "..\shared\auth_product.h"
@@ -45,10 +45,10 @@ class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  
 
 
 // the orbitals' callback (table 0xAED01C: 0x50C2B0 / 0x50C2D0)
-class MainViewOrbitalCallbackClass	// NAME 1: neutral (D10)
+class MainViewOrbitalCallbackClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	MainViewOrbitalCallbackClass(MainViewClass *view) : View(view) {}	// NAME 1 [view]: neutral
+	MainViewOrbitalCallbackClass(MainViewClass *view) : View(view) {}	// NAME 3 agree qwen+sonnet [view]: neutral
 	virtual SimpleSceneClass *Unknown_00() { return(View->Unknown_74()); }	// 0x50C2B0
 	virtual unsigned Unknown_04() { return(View->Unknown1C8); }			// 0x50C2D0 (the sector)
 	MainViewClass *View;							// +0x04  // NAME 2: what it holds
@@ -76,7 +76,7 @@ public:
 
 // what the base view's +0x1C points to (interface_scene.h's InterfaceSceneClass: 0x50D520 calls its Render_With_PIP_Scenes 0x6DA760 with the base's +0x20 camera)
 #include "uiview.h"
-static const float BridgeNear = 1.0f, BridgeFar = 150.0f;	// NAME 1: neutral (D10): the bridge scene's clip planes (0xAECF48 / 0xAECF44)
+static const float BridgeNear = 1.0f, BridgeFar = 150.0f;	// NAME 3 agree qwen+sonnet [BridgeNear, BridgeFar 1 neutral]: neutral (D10): the bridge scene's clip planes (0xAECF48 / 0xAECF44)
 
 
 
@@ -409,8 +409,8 @@ int MainViewClass::Render(bool on)
 
 static const float Unknown110Near = 20.0f;		// NAME 1: neutral (D10): the +0x110 scene's clip planes (client 0xAECF38 / 0xAECF34)
 static const float Unknown110Far = 100000.0f;	// NAME 1: neutral (D10)
-static const float Unknown114Near = 50.0f;		// NAME 1: neutral (D10): the +0x114 scene's (0xAECF40 / 0xAECF3C)
-static const float Unknown114Far = 150.0f;		// NAME 1: neutral (D10)
+static const float BackdropNear = 50.0f;		// NAME 3 agree qwen+sonnet; was Unknown114Near: neutral (D10): the +0x114 scene's (0xAECF40 / 0xAECF3C)
+static const float BackdropFar = 150.0f;		// NAME 3 agree qwen+sonnet; was Unknown114Far: neutral (D10)
 static const float Unknown_AECEE8 = 1.0f, Unknown_AECEEC = 1.0f, Unknown_AECEF0 = 1.0f, Unknown_AECEF4 = 0.96f, Unknown_AECEF8 = 0.96f, Unknown_AECEFC = 0.96f, Unknown_AECF00 = 0.95f, Unknown_AECF04 = 1.0f, Unknown_AECF08 = 1.0f, Unknown_AECF0C = 1.0f, Unknown_AECF10 = 0.95f, Unknown_AECF14 = 1.0f, Unknown_AECF18 = 0.975f, Unknown_AECF1C = 0.975f, Unknown_AECF20 = 0.95f, Unknown_AECF24 = 0.95f, Unknown_AECF28 = 0.0f, Unknown_AECF2C = 0.95f, Unknown_AECF30 = 0.0f;	// NAME 1: neutral (D10): the depth ranges, by client address
 
 float MainViewClass::Unknown_50CC10()
@@ -420,7 +420,7 @@ float MainViewClass::Unknown_50CC10()
 	Camera->Get_Clip_Planes(znear, zfar);
 	Camera->Set_Clip_Planes(Unknown110Near, Unknown110Far);
 	Unknown110->Visibility_Check(Camera);
-	Camera->Set_Clip_Planes(Unknown114Near, Unknown114Far);
+	Camera->Set_Clip_Planes(BackdropNear, BackdropFar);
 	Unknown114->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(znear, zfar);
 	Unknown1C->Visibility_Check(Unknown20.Peek());
@@ -484,7 +484,7 @@ void MainViewClass::Unknown_50CF70()
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-static inline bool Unknown_50D060_Helper(SpaceClientClass *c) { return c->ViewMode == 0 || (c->ViewMode == 1 && c->Unknown10FA); }	// NAME 1 [c]: neutral (D10)
+static inline bool Unknown_50D060_Helper(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->Unknown10FA); }	// NAME 3 agree qwen+sonnet [client]; was c: neutral (D10)
 void MainViewClass::Unknown_50D060()
 {
 	float old_near, old_far;
@@ -512,7 +512,7 @@ void MainViewClass::Render_Stars()
 		float zmin, zmax;
 		Camera->Get_Depth_Range(&zmin, &zmax);
 		Camera->Set_Depth_Range(Unknown_AECEE8, Unknown_AECEE8);
-		Camera->Set_Clip_Planes(Unknown114Near, Unknown114Far);
+		Camera->Set_Clip_Planes(BackdropNear, BackdropFar);
 		WW3D::Render(Unknown114, Camera);
 		Camera->Set_Clip_Planes(old_near, old_far);
 		Camera->Set_Depth_Range(zmin, zmax);
@@ -894,8 +894,8 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 // The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
-static inline DurationClass Unknown_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->Unknown10BC) + client->Unknown10C0; }	// NAME 1: neutral (D10)
-static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Unknown_Server_Time(client); }	// NAME 1: neutral (D10)
+static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->Unknown10BC) + client->Unknown10C0; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
+static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
 // NOT EXACT: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
@@ -1044,7 +1044,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	Unknown110->Remove_Render_Object(Unknown164.Peek());
 	sun.Normalize();
 	if (Get_Client()->ViewMode == 0) {
-		Vector3 view = camera->Get_Transform().Get_Z_Vector();
+		Vector3 view = camera->Get_Transform().Get_Z_Vector();	// NAME 3 agree qwen+sonnet
 		Vector4 fill = Orbitals->Unknown_4F50D0(4);
 		if (fill.Length2() > 0.0001f) {
 			Vector3 ambient_fill(fill.X, fill.Y, fill.Z);	Scene->Set_Ambient_Light(ambient_fill * fill.W);
@@ -1228,7 +1228,7 @@ void MainViewClass::Unknown_510420()
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
 void MainViewClass::Unknown_510D40(Vector3 &arg)
 {
-	Matrix4 view, proj;
+	Matrix4 view, proj;	// NAME 3 agree qwen+sonnet [view]
 	Matrix4 identity(true);
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, proj);
@@ -1864,8 +1864,8 @@ sort:
 		by_distance[i] = i;
 		by_angle[i] = i;
 	}
-	qsort(by_distance, InfoCount, sizeof(int), Unknown_7196C0);
-	qsort(by_angle, InfoCount, sizeof(int), Unknown_719730);
+	qsort(by_distance, InfoCount, sizeof(int), Compare_Distance);
+	qsort(by_angle, InfoCount, sizeof(int), Compare_Angle);
 	for (int k = 0; k < InfoCount; k++) {
 		int index = by_angle[k];
 		int cam_dist_idx = 0;
@@ -1962,7 +1962,7 @@ void MainViewClass::Unknown_513700(unsigned sector)
 	sprintf(filename, "orbital%04d.ini", sector);
 	INIClass ini(filename);
 	if (ini.Is_Loaded()) {
-		Orbitals->Unknown_4F34C0(ini);
+		Orbitals->Load_Orbitals(ini);
 	}
 }
 
@@ -2012,7 +2012,7 @@ void MainViewClass::Unknown_513B90(unsigned sector)
 }
 void MainViewClass::Unknown_513CD0(int mode) { Unknown138->Set_Mode(mode); }
 int MainViewClass::Unknown_513D00() { return(Unknown138->Mode); }
-void MainViewClass::Unknown_513D20(float value) { Unknown138->Unknown_53E030(value); }
+void MainViewClass::Unknown_513D20(float value) { Unknown138->Set_Density(value); }
 
 float MainViewClass::Unknown_513D50() { return(true ? Unknown138->Unknown_53E0B0() : 0.0f); }	// the float getters tail-jump (jmp) as the client only through a ternary; plain gives call / ret (workflow.md 3.9 ro_proxy.cpp)
 float MainViewClass::Unknown_513D70() { return(true ? Unknown138->Get_Spacing() : 0.0f); }
@@ -2313,7 +2313,7 @@ void MainViewClass::Unknown_514480()
 		GraphicsTextureSize = texture_size;
 		GraphicsChanged = true;
 	}
-	Unknown_C404F8 = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
+	DopplerEnabled = OptionManagerClass::Instance->Get_Bool("Doppler_Enabled");
 }
 
 // 0x5146A0: reloads the Graphics_* options, marks both flags dirty and applies them
@@ -2392,7 +2392,7 @@ void MainViewClass::Unknown_18(bool arg)
 **	0x514F80, closed by the plain guard 0x514F60, entry 151) is an object of its own: unknown_514cc0.cpp.
 **
 **	BG7 (run 2026-11-19), Update 0x50F1B0 (0.37 -> 0.87, frame 0xCC as the client's): DurationClass::operator+
-**	0x514B00 is out of line because the clock sits two inline layers deep (Unknown_Time -> Unknown_Server_Time; one
+**	0x514B00 is out of line because the clock sits two inline layers deep (Unknown_Time -> Get_Server_Time; one
 **	layer, a client.h accessor, an operator+ over operator+=, a member template or auto_inline all inline it);
 **	duration.h declares it only under __DURATION_SUM (money.h's guard, defined on this file's line 2, <stdio.h> moved
 **	below: aux_roots.cpp's pad). The light offset is rotated by a Matrix3D(dir, side, up, 0) (the client's 48-byte

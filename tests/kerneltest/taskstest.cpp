@@ -243,7 +243,7 @@ public:
 	virtual void Unknown_0C();
 	virtual void Process_Messages();
 	virtual void Unknown_14(bool focused);
-	void Load_Script(const char *filename);
+	void Load_Movie(const char *filename);
 	void Handle_Input(KernelEventClass event);
 	void Render();
 	bool Is_Done();
@@ -278,7 +278,7 @@ void MovieClientClass::Unknown_14(bool focused)
 	}
 	fprintf(Out, "client %d run %d (focused)\n", Number, Runs);
 }
-void MovieClientClass::Load_Script(const char *filename)
+void MovieClientClass::Load_Movie(const char *filename)
 {
 	Loaded = true;
 	fprintf(Out, "client %d loads %s (%s background runs before)\n", Number, filename, Unfocused > 0 ? "some" : "no");

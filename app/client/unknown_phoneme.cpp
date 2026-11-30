@@ -81,7 +81,7 @@ Unknown_791310Class::Unknown_791310Class()
 }
 
 // 0x791400
-int Unknown_791310Class::Unknown_791400(const char *text, int *phonemes, int max)
+int Unknown_791310Class::Get_Phonemes(const char *text, int *phonemes, int max)
 {
 	char prev = '\0';
 	char buffer[1024];
@@ -104,16 +104,16 @@ int Unknown_791310Class::Unknown_791400(const char *text, int *phonemes, int max
 			n = 1;
 			switch (*p) {
 				case 'a':
-					n = Unknown_791880(p, prev, shapes);
+					n = Convert_A(p, prev, shapes);
 					break;
 				case 'd':
 					shapes[0] = 11;
 					break;
 				case 'e':
-					n = Unknown_791970(p, prev, shapes);
+					n = Convert_E(p, prev, shapes);
 					break;
 				case 'i':
-					n = Unknown_791B00(p, prev, shapes);
+					n = Convert_I(p, prev, shapes);
 					break;
 				case 'j':
 					shapes[0] = 8;
@@ -125,7 +125,7 @@ int Unknown_791310Class::Unknown_791400(const char *text, int *phonemes, int max
 					shapes[0] = 13;
 					break;
 				case 'o':
-					n = Unknown_791BF0(p, prev, shapes);
+					n = Convert_O(p, prev, shapes);
 					break;
 				case 'b':
 				case 'm':
@@ -148,7 +148,7 @@ int Unknown_791310Class::Unknown_791400(const char *text, int *phonemes, int max
 					shapes[0] = 6;
 					break;
 				case 's':
-					n = Unknown_791E50(p, prev, shapes);
+					n = Convert_S(p, prev, shapes);
 					break;
 				case 't':
 					n = 1;
@@ -164,7 +164,7 @@ int Unknown_791310Class::Unknown_791400(const char *text, int *phonemes, int max
 					}
 					break;
 				case 'u':
-					n = Unknown_791F80(p, prev, shapes);
+					n = Convert_U(p, prev, shapes);
 					break;
 				case 'f':
 				case 'v':
@@ -219,7 +219,7 @@ int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, 
 
 // 0x791880
 // NOT EXACT: functional for POC (D64), shape (the client merges the 'g' case's tail with the second-letter vowel's; switch and if-chain forms tried)
-int Unknown_791310Class::Unknown_791880(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_A(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 11;
@@ -262,7 +262,7 @@ int Unknown_791310Class::Unknown_791880(const char *text, char prev, int *shapes
 }
 
 // 0x791970
-int Unknown_791310Class::Unknown_791970(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_E(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[1] = -1;
@@ -307,7 +307,7 @@ int Unknown_791310Class::Unknown_791970(const char *text, char prev, int *shapes
 }
 
 // 0x791B00
-int Unknown_791310Class::Unknown_791B00(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_I(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 2;
@@ -342,7 +342,7 @@ int Unknown_791310Class::Unknown_791B00(const char *text, char prev, int *shapes
 
 // 0x791BF0
 
-int Unknown_791310Class::Unknown_791BF0(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_O(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 3;
@@ -405,7 +405,7 @@ int Unknown_791310Class::Unknown_791BF0(const char *text, char prev, int *shapes
 }
 
 // 0x791E50
-int Unknown_791310Class::Unknown_791E50(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_S(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 14;
@@ -430,7 +430,7 @@ int Unknown_791310Class::Unknown_791E50(const char *text, char prev, int *shapes
 }
 
 // 0x791F10
-int Unknown_791310Class::Unknown_791F10(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_T(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 11;
@@ -447,7 +447,7 @@ int Unknown_791310Class::Unknown_791F10(const char *text, char prev, int *shapes
 }
 
 // 0x791F80
-int Unknown_791310Class::Unknown_791F80(const char *text, char prev, int *shapes)
+int Unknown_791310Class::Convert_U(const char *text, char prev, int *shapes)
 {
 	int n = 1;
 	shapes[0] = 5;

@@ -29,7 +29,7 @@ public:
 	OrbitalManager(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback);	// 0x4F3250 (0x1D4 bytes; the main view's 0x50BA60)  // NAME 1 [client, callback]: what 0x50BA60 passes
 	~OrbitalManager();									// 0x4F4FD0 (the main view's Shutdown 0x50C2F0)
 	void Unknown_4F3310();								// 0x4F3310 (the orbitals out of the scene, the light back to none)
-	void Unknown_4F34C0(INIClass &ini);				// 0x4F34C0 (0x513700: orbital%04d.ini when it loaded)  // NAME 1 [ini]: what it gets
+	void Load_Orbitals(INIClass &ini);				// 0x4F34C0 (0x513700: orbital%04d.ini when it loaded)  // NAME 3 agree qwen+sonnet [ini 1 neutral]; was Unknown_4F34C0: what it gets
 	bool Unknown_4F37C0(INIClass *ini);				// 0x4F37C0 (light_sector%04d.ini, else ini's [LIGHTS] / [PICKER])  // NAME 1 [ini]: neutral
 	void Unknown_4F38E0(INIClass &ini);				// 0x4F38E0 ([LIGHTS] and [PICKER])  // NAME 1 [ini]: neutral
 	void Unknown_4F3EF0();								// 0x4F3EF0 (writes them to light_sector%04d.ini: the light editor 0x586800)

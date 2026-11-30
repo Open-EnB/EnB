@@ -163,7 +163,7 @@ void PLandCameraControllerClass::Unknown_794A90()
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
-	Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, configured_up, up_dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->Unknown10BC, Client->Unknown10BC + 4000, configured_up, up_dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	spline->Add_Key(start_pos, 0.0f); spline->Set_Tangents(0, tangent0, tangent0);
 	spline->Add_Key(end_pos, 1.0f);

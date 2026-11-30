@@ -106,14 +106,14 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 	} else {
 		ScanRange = 0.0f;
 	}
-	RadarSystemDataCacheClass entry(avatar, 0.0f);
+	RadarSystemDataCacheClass data_cache(avatar, 0.0f);	// NAME 3 agree qwen+sonnet; was entry
 	Vector3 avatar_pos = avatar->Unknown_24();
 	avatar->Get_Radius();
 	MouseTargeting mouse_target(Target);
-	bool on_starmap = (starmap && starmap->Unknown_693020()) ? true : false;
+	bool on_starmap = (starmap && starmap->Is_Visible()) ? true : false;
 	if (Unknown4C != on_starmap) {
 		Unknown4C = on_starmap;
-		Unknown_7BD860(NULL);
+		Set_Hover(NULL);
 	}
 	if (gutter) {
 		gutter->Set_Targets(Target, Hover, Unknown4C ? NULL : &mouse_target);
@@ -142,10 +142,10 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 
 			FAIL_IF(!co) continue;
-			entry.Set_Object(co);
-			bool hidden = !entry.Get_Is_Targetable(); if (hidden) {
-				gutter->Update(&entry);
-				GutterDataClass *gdata = entry.Get_Gutter_Data(false);
+			data_cache.Set_Object(co);
+			bool hidden = !data_cache.Get_Is_Targetable(); if (hidden) {
+				gutter->Update(&data_cache);
+				GutterDataClass *gdata = data_cache.Get_Gutter_Data(false);
 				if (gdata) {
 					gdata->Remove_From_Scene();
 				}
@@ -168,20 +168,20 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 
 		FAIL_IF(!co) continue;
-		entry.Set_Object(co);
-		bool valid = entry.Get_Is_Targetable();
+		data_cache.Set_Object(co);
+		bool valid = data_cache.Get_Is_Targetable();
 		if (co->Unknown_24().Is_Valid() && valid) {
 
 
 
-			Unknown_7BDD50(entry, scene);
-			bool show_gutter = (gutter && Unknown_7BDBF0(entry));
-			GutterDataClass *gdata = entry.Get_Gutter_Data(show_gutter);
-			bool label = Unknown_7BDC70(entry);
+			Unknown_7BDD50(data_cache, scene);
+			bool show_gutter = (gutter && Should_Show_In_Gutter(data_cache));
+			GutterDataClass *gdata = data_cache.Get_Gutter_Data(show_gutter);
+			bool label = Should_Show_On_Starmap(data_cache);
 			bool show_starmap = (starmap && label);
-			StarmapDataClass *sdata = entry.Get_Starmap_Data(label);
+			StarmapDataClass *sdata = data_cache.Get_Starmap_Data(label);
 			if (show_gutter || show_starmap) {
-				RadarDataClass *rdata = entry.Get_Radar_Data(true);
+				RadarDataClass *rdata = data_cache.Get_Radar_Data(true);
 
 
 
@@ -212,16 +212,16 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 					node = node->Next_Valid();
 					continue;
 				}
-				rdata->Unknown_7BB570();
+				rdata->Update_Color();
 			}
 			if (show_gutter) {
-				gutter->Update(&entry);
+				gutter->Update(&data_cache);
 				GutterCount++;
 			} else if (gdata) {
 				gdata->Remove_From_Scene();
 			}
 			if (show_starmap) {
-				starmap->Unknown_7C0620(&entry);
+				starmap->Unknown_7C0620(&data_cache);
 			} else if (sdata) {
 				sdata->Remove_From_Scene();
 			}
@@ -231,9 +231,9 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 
 	if (mouse_target.Get_Target() && (Client->Get_Avatar()->Get_Game_ID() == mouse_target.Get_Target()->Get_Game_ID())) {
-		Unknown_7BD860(NULL);
+		Set_Hover(NULL);
 	} else {
-		Unknown_7BD860(mouse_target.Get_Target());
+		Set_Hover(mouse_target.Get_Target());
 	}
 	if (gutter) {
 		gutter->Clear_Mouse_Target();
@@ -264,7 +264,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 }
 
 // @0x7BD4C0
-ClientObjectClass *RadarSystemClass::Unknown_7BD4C0()
+ClientObjectClass *RadarSystemClass::Get_Next_Starmap_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -309,7 +309,7 @@ ClientObjectClass *RadarSystemClass::Unknown_7BD4C0()
 }
 
 // @0x7BD5D0
-ClientObjectClass *RadarSystemClass::Unknown_7BD5D0()
+ClientObjectClass *RadarSystemClass::Get_Previous_Starmap_Object()
 {
 	HashNodeClass<ClientObjectClass *> *node;
 	if (Target) {
@@ -374,7 +374,7 @@ void RadarSystemClass::Unknown_7BD6E0(ClientObjectClass *target)
 			return;
 		}
 		if ((ClientObjectClass *)Target == (ClientObjectClass *)Hover) {
-			Unknown_7BD860(NULL);
+			Set_Hover(NULL);
 		}
 		rdata->Unknown_7BB8C0(2);
 		GutterDataClass *gdata = Get_Gutter_Data(Target, false);
@@ -395,7 +395,7 @@ void RadarSystemClass::Unknown_7BD6E0(ClientObjectClass *target)
 }
 
 // @0x7BD860
-void RadarSystemClass::Unknown_7BD860(ClientObjectClass *hover)
+void RadarSystemClass::Set_Hover(ClientObjectClass *hover)
 {
 	if (hover == Hover) {
 		return;
@@ -469,24 +469,24 @@ bool RadarSystemClass::Unknown_7BD980()
 }
 
 // @0x7BDBF0
-bool RadarSystemClass::Unknown_7BDBF0(RadarSystemDataCacheClass &entry)
+bool RadarSystemClass::Should_Show_In_Gutter(RadarSystemDataCacheClass &data_cache)
 {
-	if (Unknown4C && ((ClientObjectClass *)Hover == entry.ClientObject)) {
+	if (Unknown4C && ((ClientObjectClass *)Hover == data_cache.ClientObject)) {
 		return(true);
 	}
-	if (entry.ClientObject == (ClientObjectClass *)Target) {
+	if (data_cache.ClientObject == (ClientObjectClass *)Target) {
 		return(true);
 	}
-	if (!OptionManagerClass::Instance->Get_Bool("Show_Self_Name") && entry.IsPlayer) {
+	if (!OptionManagerClass::Instance->Get_Bool("Show_Self_Name") && data_cache.IsPlayer) {
 		return(false);
 	}
-	return(entry.Get_Is_In_Range());
+	return(data_cache.Is_In_Range());
 }
 
 // @0x7BDC70
-bool RadarSystemClass::Unknown_7BDC70(RadarSystemDataCacheClass &entry)
+bool RadarSystemClass::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache)
 {
-	ClientObjectClass *co = entry.ClientObject;
+	ClientObjectClass *co = data_cache.ClientObject;
 
 
 
@@ -504,14 +504,14 @@ bool RadarSystemClass::Unknown_7BDC70(RadarSystemDataCacheClass &entry)
 
 
 	FAIL_IF(!co) return(false);
-	if (entry.IsPlayer) {
+	if (data_cache.IsPlayer) {
 		return(true);
 	}
-	if (entry.Get_Navigation_Data()) {
+	if (data_cache.Get_Navigation_Data()) {
 		return(true);
 	}
 	if (co->Unknown_6F5A40()) {
-		RadarDataClass *rdata = entry.Get_Radar_Data(true);
+		RadarDataClass *rdata = data_cache.Get_Radar_Data(true);
 
 
 
@@ -531,18 +531,18 @@ bool RadarSystemClass::Unknown_7BDC70(RadarSystemDataCacheClass &entry)
 }
 
 // @0x7BDD50
-void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &entry, const RefCountPtr<RefCountClass> &scene)
+void RadarSystemClass::Unknown_7BDD50(RadarSystemDataCacheClass &data_cache, const RefCountPtr<RefCountClass> &scene)
 {
-	if (entry.Get_Navigation_Data()) {
+	if (data_cache.Get_Navigation_Data()) {
 
 
 
 
-		ClientObjectClass *co = entry.ClientObject;
+		ClientObjectClass *co = data_cache.ClientObject;
 		FAIL_IF(!co) return;
 		RenderObjClass *robj = co->RenderObject;
 		if (robj) {
-			if (entry.Get_Is_In_Range()) {
+			if (data_cache.Is_In_Range()) {
 				if (!robj->Peek_Scene()) {
 					robj->Add((SceneClass *)scene.Peek());
 				}
@@ -561,7 +561,7 @@ void RadarSystemWatchClass::Unknown_Watch_0C()
 		Owner->Unknown_7BD6E0(NULL);
 	}
 	if (Owner->Hover == object) {
-		Owner->Unknown_7BD860(NULL);
+		Owner->Set_Hover(NULL);
 	}
 }
 

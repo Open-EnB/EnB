@@ -135,7 +135,7 @@ public:
 	InterfaceUnknown64Class Unknown64;														// +0x64 (constructor 0x686FA0; ui_group.cpp takes its gadgets out of it, 0x687150)
 #ifdef __INTRFACE_MEMBERS
 	InterfaceKeyHandlerClass *Unknown70;													// +0x70 (0x0C bytes, table 0xAEEF70: the keys go to slot +0x68)
-	int Unknown74;																			// +0x74
+	int SortMode;																			// +0x74	// NAME 3 agree qwen+sonnet; was Unknown74
 	InterfaceClass *Unknown78;																// +0x78 (this, or the parent's: 0x5417D0)
 #else
 	char Unknown70[0x7C - 0x70];															// +0x70

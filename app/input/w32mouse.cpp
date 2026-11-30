@@ -102,14 +102,14 @@ void Win32MouseHandlerClass::Unknown_08()
 
 int Unknown_431270(int message, int wparam)	// NAME 1 [Unknown_431270, message, wparam]: neutral (D10)
 {
-	SetFocus(Unknown_BDAA7C);
-	SetCapture(Unknown_BDAA7C);
+	SetFocus(Main_Window);
+	SetCapture(Main_Window);
 	return -1;
 }
 
 int Unknown_4312A0(int message, int wparam)	// NAME 1 [Unknown_4312A0, message, wparam]: neutral (D10)
 {
-	SetFocus(Unknown_BDAA7C);
+	SetFocus(Main_Window);
 	return -1;
 }
 
@@ -117,7 +117,7 @@ int Unknown_4312C0(int message, int wparam)
 {
 	if (wparam) {
 		Unknown_Debug_Print("Win32MouseHandlerClass: capturing mouse input.\n");
-		SetCapture(Unknown_BDAA7C);
+		SetCapture(Main_Window);
 		if (Unknown_BDAC2C) {
 			int count = ShowCursor(FALSE);
 			StringClass text;
@@ -162,9 +162,9 @@ int Unknown_4314C0(unsigned short button, bool up)
 	POINT point;
 	point.x = LOWORD(pos);
 	point.y = HIWORD(pos);
-	ScreenToClient(Unknown_BDAA7C, &point);
+	ScreenToClient(Main_Window, &point);
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	float x = (float)point.x / (float)(rect.right - rect.left - 1);
 	float y = (float)point.y / (float)(rect.bottom - rect.top - 1);
 	if (x < 0.0f) {
@@ -262,7 +262,7 @@ void Win32MouseHandlerClass::Get_Pixel_Position(int *x, int *y)
 {
 	POINT point;
 	GetCursorPos(&point);
-	ScreenToClient(Unknown_BDAA7C, &point);
+	ScreenToClient(Main_Window, &point);
 	*x = point.x;
 	*y = point.y;
 }
@@ -271,11 +271,11 @@ void Win32MouseHandlerClass::Get_Position(float *x, float *y)
 {
 	POINT point;
 	GetCursorPos(&point);
-	ScreenToClient(Unknown_BDAA7C, &point);
+	ScreenToClient(Main_Window, &point);
 	*x = (float)point.x;
 	*y = (float)point.y;
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	*x = (float)point.x / (float)(rect.right - rect.left - 1);
 	*y = (float)point.y / (float)(rect.bottom - rect.top - 1);
 	*x = WWMath::Clamp(*x, 0.0f, 1.0f);
@@ -286,7 +286,7 @@ void Win32MouseHandlerClass::Get_Position(float *x, float *y)
 void Win32MouseHandlerClass::Update()
 {
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	int x, y;
 	Get_Pixel_Position(&x, &y);
 	bool moved = x < rect.left;
@@ -313,11 +313,11 @@ void Win32MouseHandlerClass::Update()
 void Win32MouseHandlerClass::Set_Position(float x, float y)
 {
 	RECT rect;
-	GetClientRect(Unknown_BDAA7C, &rect);
+	GetClientRect(Main_Window, &rect);
 	POINT point;
 	point.x = (int)((rect.right - rect.left) * x + rect.left);
 	point.y = (int)((rect.bottom - rect.top) * y + rect.top);
-	ClientToScreen(Unknown_BDAA7C, &point);
+	ClientToScreen(Main_Window, &point);
 	SetCursorPos(point.x, point.y);
 }
 
@@ -326,7 +326,7 @@ void Win32MouseHandlerClass::Set_Pixel_Position(int x, int y)
 	POINT point;
 	point.x = x;
 	point.y = y;
-	ClientToScreen(Unknown_BDAA7C, &point);
+	ClientToScreen(Main_Window, &point);
 	SetCursorPos(point.x, point.y);
 }
 /*

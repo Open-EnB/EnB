@@ -123,7 +123,7 @@ public:
 	virtual int Get_Interval() { return 0; }
 	virtual bool Should_Delete() { return false; }
 };
-extern HWND Unknown_BDAA7C;
+extern HWND Main_Window;
 extern InputQueueClass *Unknown_BDA968;
 static FakeTaskClass Fake_Task;
 static KernelClass *Fake_Kernel = 0;
@@ -162,7 +162,7 @@ static void Check(bool ok, const char *what)
 
 // ------------------------------------------------------------------------- what the app files call, functional
 
-extern unsigned int Unknown_BE71D4;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
+extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
 unsigned int Get_Milliseconds();	// unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real since DeltaContainer::Decode is
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
@@ -877,7 +877,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
-			if (client->Unknown10C0.Time == correction && client->Unknown10C8 == 0 && client->Unknown10D0 == 0 && Unknown_BE71D4 == DurationClass(rtt).Get()) {
+			if (client->Unknown10C0.Time == correction && client->Unknown10C8 == 0 && client->Unknown10D0 == 0 && State_Blend_Time == DurationClass(rtt).Get()) {
 				set_timed++;
 			}
 		}
@@ -2042,8 +2042,8 @@ int main(int argc, char **argv)
 	Hook_Get_Ticks();
 	Hook_Audio_Functions();
 	// Unknown_42EDB0 (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
-	// Unknown_BDAA7C; a window that is never the foreground one keeps it from the mouse object (not created here)
-	Unknown_BDAA7C = (HWND)1;
+	// Main_Window; a window that is never the foreground one keeps it from the mouse object (not created here)
+	Main_Window = (HWND)1;
 	// Unknown_42EA80 (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
 	Unknown_BDA968 = new KeyQueueClass;
 	SetUnhandledExceptionFilter(Crash_Filter);

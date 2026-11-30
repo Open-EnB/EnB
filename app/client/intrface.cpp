@@ -69,7 +69,7 @@ InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
 	Unknown44(unknown),
 	View(view),
 	Unknown70(NULL),
-	Unknown74(0),
+	SortMode(0),
 	Unknown78(this),
 	Active(false),
 	PartialDeactivatedGadget(NULL)
@@ -103,7 +103,7 @@ InterfaceClass::InterfaceClass(LineDisplayClientClass *client) :
 	Unknown44(0),
 	View(NULL),
 	Unknown70(NULL),
-	Unknown74(0),
+	SortMode(0),
 	Unknown78(this),
 	Active(false),
 	PartialDeactivatedGadget(NULL)

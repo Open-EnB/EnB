@@ -806,7 +806,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_550140(0x1A);
 			Unknown_5513E0("fa_avatar_color.tga");
-			Unknown0B8->Set_Unknown0DC(true);
+			Unknown0B8->Set_Near_View(true);
 			Unknown0B8->Unknown_88();
 			Unknown0B8->Unknown_8C();
 			{ AvatarClass *avatar = Unknown0BC.Peek(); avatar->Unknown231 = true;
@@ -818,7 +818,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_550140(0x24);
 			Unknown_5513E0("fa_avatar_color.tga");
-			Unknown0B8->Set_Unknown0DC(false);
+			Unknown0B8->Set_Near_View(false);
 			Unknown0B8->Unknown_88();
 			Unknown0B8->Unknown_8C();
 			{ AvatarClass *avatar = Unknown0BC.Peek(); avatar->Unknown231 = false;
@@ -831,31 +831,31 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 {
 	if (UIAvatarCust_Held(Unknown1CC[3])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0B8, -UIAvatarCustTurn);
+		UIAvatarCust_Set(Unknown0B8->TurnSpeedX, -UIAvatarCustTurn);
 	} else if (UIAvatarCust_Held(Unknown1CC[4])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0B8, UIAvatarCustTurn);
+		UIAvatarCust_Set(Unknown0B8->TurnSpeedX, UIAvatarCustTurn);
 	} else {
-		Unknown0B8->Unknown0B8 = 0;
-		Unknown0B8->Unknown0BC = 0;
+		Unknown0B8->TurnSpeedX = 0;
+		Unknown0B8->TurnSpeedY = 0;
 	}
 	if (UIAvatarCust_Held(Unknown1CC[11])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C0, -UIAvatarCustTilt);
+		UIAvatarCust_Set(Unknown0B8->PanSpeedX, -UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[10])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C0, UIAvatarCustTilt);
+		UIAvatarCust_Set(Unknown0B8->PanSpeedX, UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[8])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C4, -UIAvatarCustTilt);
+		UIAvatarCust_Set(Unknown0B8->PanSpeedY, -UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[9])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C4, UIAvatarCustTilt);
+		UIAvatarCust_Set(Unknown0B8->PanSpeedY, UIAvatarCustTilt);
 	} else {
-		Unknown0B8->Unknown0C0 = 0;
-		Unknown0B8->Unknown0C4 = 0;
+		Unknown0B8->PanSpeedX = 0;
+		Unknown0B8->PanSpeedY = 0;
 	}
 	if (UIAvatarCust_Held(Unknown1CC[5])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C8, -UIAvatarCustRise);
+		UIAvatarCust_Set(Unknown0B8->ZoomSpeed, -UIAvatarCustRise);
 	} else if (UIAvatarCust_Held(Unknown1CC[6])) {
-		UIAvatarCust_Set(Unknown0B8->Unknown0C8, UIAvatarCustRise);
+		UIAvatarCust_Set(Unknown0B8->ZoomSpeed, UIAvatarCustRise);
 	} else {
-		Unknown0B8->Unknown0C8 = 0;
+		Unknown0B8->ZoomSpeed = 0;
 	}
 	if (Unknown0B0 == 1) {
 		if (UIAvatarCust_Held(Unknown204[13])) {

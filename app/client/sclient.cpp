@@ -40,7 +40,7 @@ void Unknown_70A7E0(const std::string &ini);			// 0x70A7E0: 'gutter_color.ini'
 void Unknown_70AD70();									// 0x70AD70
 #include "client_lego_impl.h"							// the bone maps of cbasset.ini: Init_Bone_Maps 0x729BF0, Shutdown_Bone_Maps 0x729D60
 #include "mv3dview.h"									// Movie3DViewClass: view mode 3
-extern HWND Unknown_BDAA7C;							// 0xBDAA7C (input.cpp's: the window Init was given): what Pump_Messages redraws
+extern HWND Main_Window;							// 0xBDAA7C (input.cpp's: the window Init was given): what Pump_Messages redraws
 #include "..\shared\auth_product.h"
 // The object at 0xC404D8 is WWAudioClass::_theInstance (WWAudioClass's ctor and dtor set it): the constructor
 // sets its +0x19A5, which queues sounds started during the load
@@ -93,7 +93,7 @@ public:
 	INIClass INI;										// +0x14  // NAME 2: what it is
 };
 
-class Unknown758F40Class		// NAME 1: neutral (D10): 0x0C bytes, destructor 0x758F40
+class ProjectedDecalAssetClass		// NAME 3 agree qwen+sonnet; was Unknown758F40Class: neutral (D10): 0x0C bytes, destructor 0x758F40
 {
 public:
 	// (the destructor 0x758F40 is the implicit one: Shutdown inlines it, the vector's 0x755CE0 calls it)
@@ -106,7 +106,7 @@ class ProjDecalManagerClass
 public:
 	void Load(const char *ini);							// 0x763050 (proj_decal_manager.cpp): 'proj_dec.ini'  // NAME 2: what it does
 
-	std::vector<Unknown758F40Class> Unknown00;			// +0x00 (its destructor 0x755CE0)
+	std::vector<ProjectedDecalAssetClass> Unknown00;			// +0x00 (its destructor 0x755CE0)
 };
 
 // The interface objects Init creates (each file's constructor before its first assert; kernel-map-step9.md
@@ -690,7 +690,7 @@ void SpaceClientClass::Process_Messages()
 		if (GetMessage(&msg, NULL, 0, 0)) {
 			TranslateMessage(&msg);
 			if (msg.message == WM_PAINT) {
-				RedrawWindow(Unknown_BDAA7C, NULL, NULL, RDW_INVALIDATE | RDW_ERASE);
+				RedrawWindow(Main_Window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE);
 			}
 			DispatchMessage(&msg);
 		}
@@ -880,7 +880,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	}
 
 	// the movie views that are done (0x74BD10 and 0x74BF00 inline)
-	if (ViewMode == 3 && Movie3DView->Unknown_7EFCC0()) {
+	if (ViewMode == 3 && Movie3DView->Is_Done()) {
 		Unknown_74BD10();
 	}
 	if (ViewMode == 6 && ScriptedMovieView->Unknown_802930()) {
@@ -1353,7 +1353,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		Unknown717010Class *state = (Unknown717010Class *)avatar->PositionalState; state->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, turn, tilt, move_direction, fixed_speed);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, turn, tilt, move_direction, fixed_speed);
 	}
 }
 
@@ -1362,7 +1362,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		Unknown717010Class *state = (Unknown717010Class *)avatar->PositionalState; state->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, level, auto_level);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, level, auto_level);
 	}
 }
 
@@ -1391,7 +1391,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((Unknown717010Class *)avatar->PositionalState)->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -1400,7 +1400,7 @@ void SpaceClientClass::Unknown_745DD0()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((Unknown717010Class *)avatar->PositionalState)->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&Unknown10D4, (DeltaContainer *)avatar->AuxData, Unknown10BC, true, true);
 	}
 }
 
@@ -2680,7 +2680,7 @@ bool SpaceClientClass::Unknown_745FF0(const char *text)
 
 
 
-extern unsigned int Unknown_BE71D4;	// 0xBE71D4 (postate.cpp: the state blend time; 0x7472A0's waggle)
+extern unsigned int State_Blend_Time;	// 0xBE71D4 (postate.cpp: the state blend time; 0x7472A0's waggle)
 // 0x7472A0 (no caller: dead code kept): '/latency get send|recv' and '/latency set send|recv|waggle = N' on the
 // connection's option slot +0x30 (0, 1 read; 2, 3 set), the waggle into the state blend time 0xBE71D4
 bool SpaceClientClass::Unknown_7472A0(const char *text)
@@ -2717,7 +2717,7 @@ bool SpaceClientClass::Unknown_7472A0(const char *text)
 			return(false);
 		}
 		if (sscanf(text, "/latency set waggle = %u", &value) == 1) {
-			Unknown_BE71D4 = value;
+			State_Blend_Time = value;
 			Unknown_74D990(0x17, "ok", 0);
 			return(true);
 		}

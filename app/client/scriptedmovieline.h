@@ -11,12 +11,12 @@ class ScriptedMovieLineClass	// NAME 1: neutral (D10) (a class: clienttest's gen
 public:
 	ScriptedMovieLineClass();							// 0x7FFC50: all zero
 	~ScriptedMovieLineClass();							// 0x7FFC70: the text freed
-	void Unknown_7FFCB0(const char *text);				// 0x7FFCB0: the text copied, upper case; the cursor at its start  // NAME 1 [text]: what the loader 0x8099B0 passes
+	void Set_Text(const char *text);				// 0x7FFCB0: the text copied, upper case; the cursor at its start  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_7FFCB0: what the loader 0x8099B0 passes
 	bool Unknown_7FFD30(const char *name);				// 0x7FFD30: the line starts with the command name (any case): past it and its comma  // NAME 1 [name]: what the dispatcher 0x803310 passes
 	char *Unknown_7FFDC0();								// 0x7FFDC0: the next comma-separated parameter, trimmed and unquoted; NULL at the end
 	unsigned int Frame;									// +0x00 (the movie's time it runs at)  // NAME 2: what the order compares
 	char *Text;											// +0x04: the command line  // NAME 2: what it holds
-	char *Unknown08;									// +0x08: the cursor (0x7FFCB0 sets it to the text; 0x7FFD30 / 0x7FFDC0 move it)
+	char *Cursor;									// +0x08: the cursor (0x7FFCB0 sets it to the text; 0x7FFD30 / 0x7FFDC0 move it)	// NAME 3 agree qwen+sonnet; was Unknown08
 };
 
 #endif // SCRIPTEDMOVIELINE_H

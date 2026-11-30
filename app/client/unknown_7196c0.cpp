@@ -5,7 +5,7 @@ PickInfoStruct Info[64];		// 0xBE71E0 (its initialiser 0x7196A0: Vector3's empty
 int InfoCount;					// 0xBE79E0
 
 // @0x7196C0: qsort's comparator of Info's indices by Dist2, the larger first
-int __cdecl Unknown_7196C0(const void *a, const void *b)
+int __cdecl Compare_Distance(const void *a, const void *b)
 {
 	float diff = Info[*(const int *)b].Dist2 - Info[*(const int *)a].Dist2;	// NAME 1 [diff]: neutral
 	if (diff == 0.0f) {
@@ -15,7 +15,7 @@ int __cdecl Unknown_7196C0(const void *a, const void *b)
 }
 
 // @0x719730: qsort's comparator of Info's indices by Cos, the larger first
-int __cdecl Unknown_719730(const void *a, const void *b)
+int __cdecl Compare_Angle(const void *a, const void *b)
 {
 	float diff = Info[*(const int *)b].Cos - Info[*(const int *)a].Cos;	// NAME 1 [diff]: neutral
 	if (diff == 0.0f) {

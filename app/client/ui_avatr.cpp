@@ -1002,10 +1002,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown_556630(0, true);
 			if (frame) frame->Set_Hidden(true);
 			Unknown_55B110(0x20);
-			Unknown094->Set_Unknown0DC(false);
+			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = false;
 			avatar->Unknown214 = true; }
 			break;
 		case 1:
@@ -1017,10 +1017,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_55B110(0x20);
 			Unknown_Set_Palette("fa_avatar_color.tga");
-			Unknown094->Set_Unknown0DC(true);
+			Unknown094->Set_Near_View(true);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = true;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = true;
 			avatar->Unknown214 = true; }
 			break;
 		case 2:
@@ -1031,10 +1031,10 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_55B110(0x2A);
 			Unknown_Set_Palette("fa_avatar_color.tga");
-			Unknown094->Set_Unknown0DC(false);
+			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Unknown054(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = false;
 			avatar->Unknown214 = true; } frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (5 too few)
 			break;
 	}
@@ -1699,31 +1699,31 @@ static inline void Set_Rate(float &rate, float value) { rate = value; }	// the c
 void AvatarCreationInterface::Unknown_556F80()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
 	if (Unknown_BE5F24 == Unknown098[5] ? true : Unknown_BE5F28 == Unknown098[5]) {
-		Set_Rate(Unknown094->Unknown0B8, -turn);
+		Set_Rate(Unknown094->TurnSpeedX, -turn);
 	} else if (Unknown_BE5F24 == Unknown098[6] ? true : Unknown_BE5F28 == Unknown098[6]) {
-		Set_Rate(Unknown094->Unknown0B8, turn);
+		Set_Rate(Unknown094->TurnSpeedX, turn);
 	} else {
-		Unknown094->Unknown0B8 = 0.0f;
-		Unknown094->Unknown0BC = 0.0f;
+		Unknown094->TurnSpeedX = 0.0f;
+		Unknown094->TurnSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[13] ? true : Unknown_BE5F28 == Unknown098[13]) {
-		Set_Rate(Unknown094->Unknown0C0, -pan);
+		Set_Rate(Unknown094->PanSpeedX, -pan);
 	} else if (Unknown_BE5F24 == Unknown098[12] ? true : Unknown_BE5F28 == Unknown098[12]) {
-		Set_Rate(Unknown094->Unknown0C0, pan);
+		Set_Rate(Unknown094->PanSpeedX, pan);
 	} else if (Unknown_BE5F24 == Unknown098[10] ? true : Unknown_BE5F28 == Unknown098[10]) {
-		Set_Rate(Unknown094->Unknown0C4, -pan);
+		Set_Rate(Unknown094->PanSpeedY, -pan);
 	} else if (Unknown_BE5F24 == Unknown098[11] ? true : Unknown_BE5F28 == Unknown098[11]) {
-		Set_Rate(Unknown094->Unknown0C4, pan);
+		Set_Rate(Unknown094->PanSpeedY, pan);
 	} else {
-		Unknown094->Unknown0C0 = 0.0f;
-		Unknown094->Unknown0C4 = 0.0f;
+		Unknown094->PanSpeedX = 0.0f;
+		Unknown094->PanSpeedY = 0.0f;
 	}
 	if (Unknown_BE5F24 == Unknown098[7] ? true : Unknown_BE5F28 == Unknown098[7]) {
-		Set_Rate(Unknown094->Unknown0C8, -zoom);
+		Set_Rate(Unknown094->ZoomSpeed, -zoom);
 	} else if (Unknown_BE5F24 == Unknown098[8] ? true : Unknown_BE5F28 == Unknown098[8]) {
-		Set_Rate(Unknown094->Unknown0C8, zoom);
+		Set_Rate(Unknown094->ZoomSpeed, zoom);
 	} else {
-		Unknown094->Unknown0C8 = 0.0f;
+		Unknown094->ZoomSpeed = 0.0f;
 	}
 	if (Unknown088 == 1) {
 		if (Unknown_BE5F24 == Unknown098[33] ? true : Unknown_BE5F28 == Unknown098[33]) {

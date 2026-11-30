@@ -179,7 +179,7 @@ bool ScriptedMovieTaskClass::Accept_Focus()
 		char filename[128];
 		sprintf(filename, "%s%d.txt", Movie_Name, Script_Number);
 		Script_Number++;
-		Clients[0]->Load_Script(filename);
+		Clients[0]->Load_Movie(filename);
 		return true;
 	}
 	return false;

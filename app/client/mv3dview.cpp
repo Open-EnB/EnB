@@ -42,7 +42,7 @@ Movie3DViewClass::Movie3DViewClass(ClientTaskClass *task, int movie) :
 	Settings(new ScriptedMovieViewerSettingsStruct),
 	Light(new LightClass(LightClass::POINT)),
 	Ship(NULL),
-	CameraMesh(-1),
+	CameraMeshIndex(-1),
 	Frames(0),
 	Movie(&Movies[movie]),
 	MovieIndex(movie),
@@ -70,7 +70,7 @@ void Movie3DViewClass::Init()
 			Movie = &Movies[MovieIndex];
 		}
 	}
-	if (Unknown_7EFD00()) {
+	if (Load_Movie()) {
 		Unknown_7F0460();
 		int ship = INI.Get_Int(Movie->Section, "Ship", 0);
 		if (ship >= 0) {
@@ -80,7 +80,7 @@ void Movie3DViewClass::Init()
 			model->Release_Ref();
 			Meshes[ship]->Attach_Object("Ship", Ship);
 		}
-		CameraMesh = INI.Get_Int(Movie->Section, "Camera", 0);
+		CameraMeshIndex = INI.Get_Int(Movie->Section, "Camera", 0);
 		char section[256];
 		strcpy(section, Movie->Section);
 		strcat(section, "\\");
@@ -133,10 +133,10 @@ void Movie3DViewClass::Shutdown()
 void Movie3DViewClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 {
 	UIProcEventStruct *info = (UIProcEventStruct *)event;
-	int id = info->Proc->Id;
+	int id = info->Proc->Id;	// NAME 3 agree qwen+sonnet
 	switch (info->Event) {
 		case 0:
-			Sounds->Unknown_7EE770(id, info->Arg);
+			Sounds->Set_Frame(id, info->Arg);
 			break;
 		case 1:
 			Sounds->Unknown_7EE690(id, 0, info->Proc->UIMesh->InterfaceMesh);
@@ -174,7 +174,7 @@ void Movie3DViewClass::Unknown_18(bool arg)
 	Client->As_Space_Client();
 	if (arg) {
 		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74C370(Camera);
-		Unknown_7F0410();
+		Start_Movie();
 	} else {
 		((SpaceClientClass *)Client->As_Space_Client())->Unknown_74C370(NULL);
 	}
@@ -192,7 +192,7 @@ void Movie3DViewClass::Process()
 }
 
 // @0x7EFCC0
-bool Movie3DViewClass::Unknown_7EFCC0()
+bool Movie3DViewClass::Is_Done()
 {
 	if (Loaded && Started) {
 		return(Meshes[0]->Unknown_5BA2A0(0));
@@ -467,20 +467,20 @@ bool Movie3DViewClass::Unknown_7EFCC0()
 
 
 // @0x7EFD00
-bool Movie3DViewClass::Unknown_7EFD00()
+bool Movie3DViewClass::Load_Movie()
 {
 	G_ASSERT(!Started);
 	char movie[256];
-	INI.Get_String(Movie->Section, Unknown_7F09B0("Movie%d", Movie->Movie), "", movie, 255);
+	INI.Get_String(Movie->Section, Format_Entry_Name("Movie%d", Movie->Movie), "", movie, 255);
 	if (!movie[0]) {
 		return(false);
 	}
 	char *movie_next = NULL;
-	char *name = strtok_r(movie, Delimiters, &movie_next);
+	char *name = strtok_r(movie, Delimiters, &movie_next);	// NAME 3 agree qwen+sonnet
 	while (name) {
 		DynamicVectorClass<char *> channels(32);
-		int count;
-		for (count = 0; INI.Is_Present(Unknown_7F0880(1, name), Unknown_7F09B0("Channel%d", count)); count++) {
+		int count;	// NAME 3 agree qwen+sonnet
+		for (count = 0; INI.Is_Present(Build_Section_Name(1, name), Format_Entry_Name("Channel%d", count)); count++) {
 			channels.Add(INI.Get_Alloc_String(SectionName, EntryName, ""));
 		}
 		if (INI.Is_Present(SectionName, "Mesh")) {
@@ -491,7 +491,7 @@ bool Movie3DViewClass::Unknown_7EFD00()
 			for (int channel = 0; channel < channels.Count(); channel++) {
 				char *channel_next = NULL;
 				for (char *anim = strtok_r(channels[channel], Delimiters, &channel_next); anim; anim = strtok_r(NULL, Delimiters, &channel_next)) {
-					Unknown_7F0880(2, "ANIM", anim);
+					Build_Section_Name(2, "ANIM", anim);
 					char ids[256];
 					char copy[256];
 					INI.Get_String(SectionName, "AnimID", "0", ids, 255);
@@ -507,9 +507,9 @@ bool Movie3DViewClass::Unknown_7EFD00()
 					while (pick--) {
 						token = strtok(NULL, Delimiters);
 					}
-					int id = atoi(token);
+					int id = atoi(token);	// NAME 3 agree qwen+sonnet
 					char anim_name[256];
-					if (!INI.Get_String(SectionName, Unknown_7F09B0("Anim%d", id), NULL, anim_name, 255)) {
+					if (!INI.Get_String(SectionName, Format_Entry_Name("Anim%d", id), NULL, anim_name, 255)) {
 						break;
 					}
 					bool cycle = INI.Get_Bool(SectionName, "Cycle", false);
@@ -530,7 +530,7 @@ bool Movie3DViewClass::Unknown_7EFD00()
 }
 
 // @0x7F0410
-void Movie3DViewClass::Unknown_7F0410()
+void Movie3DViewClass::Start_Movie()
 {
 	if (Loaded && !Started) {
 		int i = Meshes.Count();
@@ -546,9 +546,9 @@ void Movie3DViewClass::Unknown_7F0460()
 {
 	strcpy(SectionName, Movie->Section);
 	int lights = INI.Get_Int(SectionName, "Lights", 1);
-	char name[256];
-	if (!INI.Get_String(SectionName, Unknown_7F09B0("Light%d", Random(0, lights - 1)), NULL, name, 255)) {
-		INI.Get_String(SectionName, Unknown_7F09B0("Light%d", 0), NULL, name, 255);
+	char name[256];	// NAME 3 agree qwen+sonnet
+	if (!INI.Get_String(SectionName, Format_Entry_Name("Light%d", Random(0, lights - 1)), NULL, name, 255)) {
+		INI.Get_String(SectionName, Format_Entry_Name("Light%d", 0), NULL, name, 255);
 	}
 	Light->Set_Intensity(1.0f);
 	Light->Set_Force_Visible(true);
@@ -559,7 +559,7 @@ void Movie3DViewClass::Unknown_7F0460()
 	Settings->Unknown00->Set_Force_Visible(true);
 	Settings->Unknown00->Set_Far_Attenuation_Range(1000000.0f, 1000000.0f);
 	UIMeshClass *mesh = Meshes[INI.Get_Int(Movie->Section, "Light", 0)];
-	if (Settings->Unknown_4909D0(name, mesh->Peek_Mesh_Object()->Get_Position())) {
+	if (Settings->Load_Settings(name, mesh->Peek_Mesh_Object()->Get_Position())) {
 		Scene->Set_Ambient_Light(Vector3(Settings->Unknown10));
 	} else {
 		Scene->Set_Ambient_Light(Vector3(0.33f, 0.33f, 0.33f));
@@ -570,8 +570,8 @@ void Movie3DViewClass::Unknown_7F0460()
 // @0x7F06C0
 void Movie3DViewClass::Unknown_7F06C0()
 {
-	if (CameraMesh >= 0) {
-		Matrix3D tm = Meshes[CameraMesh]->Get_Bone_Transform("camera");
+	if (CameraMeshIndex >= 0) {
+		Matrix3D tm = Meshes[CameraMeshIndex]->Get_Bone_Transform("camera");
 		tm.Rotate_Y(DEG_TO_RADF(-90.0f));
 		tm.Rotate_Z(DEG_TO_RADF(-90.0f));
 		Camera->Set_Transform(tm);
@@ -687,7 +687,7 @@ void Movie3DViewClass::Unknown_7F06C0()
 
 
 // @0x7F0880
-char *Movie3DViewClass::Unknown_7F0880(int count, ...)
+char *Movie3DViewClass::Build_Section_Name(int count, ...)
 {
 	va_list args;
 	va_start(args, count);
@@ -703,7 +703,7 @@ char *Movie3DViewClass::Unknown_7F0880(int count, ...)
 }
 
 // @0x7F09B0
-char *Movie3DViewClass::Unknown_7F09B0(const char *format, int number)
+char *Movie3DViewClass::Format_Entry_Name(const char *format, int number)
 {
 	sprintf(EntryName, format, number);
 	return(EntryName);
@@ -714,7 +714,7 @@ char *Movie3DViewClass::Unknown_7F09B0(const char *format, int number)
 //   (0x7EFD00) and 'str && *str' on line 697 (0x7F0880). It starts at 0x7EEF60, the initialiser of Random (the CRT
 //   table's slot 0xB6CE24, right after mv3dsnd.cpp's guarded <string> initialiser 0x7EEF30, slot 0xB6CE20), and ends
 //   with its own guarded <string> initialiser 0x7F0F30; option.cpp's OptionManagerClass follows at 0x7F0F60.
-// - After 0x7F0880 come the inline members and the template instances the object emits: 0x7F09B0 (Unknown_7F09B0),
+// - After 0x7F0880 come the inline members and the template instances the object emits: 0x7F09B0 (Format_Entry_Name),
 //   DynamicVectorClass<UIMeshClass *>'s members (tables 0xB07B24 / 0xB07B08; 0x7EF1E0 is its base's destructor),
 //   0x7F0A50 and 0x7F0E70 (DynamicVectorClass<ObserverClass *>'s Add and Delete(int): ObserverSubjectClass::Attach's and the
 //   destructor's nested calls, out of line here), and 0x7F0EC0 (VectorClass<char *>'s constructor).
