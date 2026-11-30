@@ -92,6 +92,6 @@ public:
 	bool FirstUpdate;															// +0x88	// NAME 3 agree qwen+sonnet; was Unknown88
 };
 
-const char *Get_Roman_Numeral(int value);	// 0x68FA30 (inv_render.cpp)  // NAME 2 builder [value]: what it does
+const char *Get_Roman_Numeral(int value);	// 0x68FA30 (inv_render.cpp)  // NAME 2 builder [value 2 builder]: what it does
 
 #endif
