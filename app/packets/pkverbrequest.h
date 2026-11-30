@@ -22,10 +22,10 @@
 #include <string>
 
 // opcode 90 (0x005A, VERB_REQUEST): vtable 0xB0C234, constructor 0x8AEB60, 0x18 bytes
-class VerbRequestPacketClass : public UnknownPacketBaseClass  // NAME 2: Net-7's opcode name VERB_REQUEST (the Net-7 opcode table; no structure check)
+class VerbRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name VERB_REQUEST (the Net-7 opcode table; no structure check)
 {
 public:
-	VerbRequestPacketClass(int subject_id, int object_id, int action);	// 0x8AEAE0
+	VerbRequestPacketClass(int subject_id, int object_id, int action);	// 0x8AEAE0	// NAME 3 agree qwen+sonnet
 	VerbRequestPacketClass(PacketClass *raw);	// 0x8AEB60
 	virtual PacketClass *Encode();	// +0x04 0x8AEC00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868010 (clientstub.cpp l.101)
@@ -33,17 +33,17 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AED20
 	virtual int Get_Type();	// +0x28 0x8AECE0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int SubjectID;	// +0x0C  // NAME 2 gen: the client's Print text 'SubjectID='
-	int ObjectID;	// +0x10  // NAME 2 gen: the client's Print text 'ObjectID='
-	int Action;	// +0x14  // NAME 2 gen: the client's Print text 'Action='
+	int SubjectID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'SubjectID='
+	int ObjectID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ObjectID='
+	int Action;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Action='
 };
 
 
 // opcode 91 (0x005B, ?): vtable 0xB0C268, constructor 0x8AF150, 0x20 bytes
-class VerbListPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'VerbList'
+class VerbListPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'VerbList'
 {
 public:
-	VerbListPacketClass(int game_id, const std::set<VerbEnum> &verbs);	// 0x8AED60
+	VerbListPacketClass(int game_id, const std::set<VerbEnum> &verbs);	// 0x8AED60	// NAME 3 agree qwen+sonnet
 	VerbListPacketClass(PacketClass *raw);	// 0x8AF150
 	virtual PacketClass *Encode();	// +0x04 0x8AF550  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7387F0 (cpacket.cpp)
@@ -52,7 +52,7 @@ public:
 	virtual int Get_Type() { return(91); }	// +0x28 0x8AF690
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
-	std::set<VerbEnum> Verbs;	// +0x10  // NAME 2 gen: the client's Print text 'Verbs='
+	std::set<VerbEnum> Verbs;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Verbs='
 };
 
 // opcode 92 (0x005C, VERB_UPDATE): vtable 0xB0C29C, constructor 0x8AFD10, 0x30 bytes
@@ -68,7 +68,7 @@ public:
 	virtual int Get_Type() { return(92); }	// +0x28 0x8B0110
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
-	std::set<VerbEnum> Drops;	// +0x10  // NAME 2 gen: the client's Print text 'Drops=' (the first string it prints)
+	std::set<VerbEnum> Drops;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Drops=' (the first string it prints)
 	std::set<VerbEnum> Adds;	// +0x20  // NAME 2 gen: the client's Print text 'Adds='
 };
 
