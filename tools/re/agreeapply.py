@@ -789,8 +789,17 @@ def plan_global(tree, row, decls, new, exclude, keep=False):
             raise Park('a library declares it', d.path)
         if getattr(d, 'score', None) == 5:
             raise Park('old name tagged NAME 5', '%s:%d' % (d.path, d.line))
+    # file-local only when every declaration says `static` (a type declared in a .cpp is still seen through
+    # forward declarations elsewhere); then only the row's own file's entity is renamed
+    def is_static(d):
+        if d.kind == 'function':
+            return getattr(d, 'static', False)
+        line = tree.files[d.path].code.split('\n')[d.line - 1]
+        return d.kind == 'global' and re.search(r'\bstatic\b', line[:max(0, line.find(d.name))]) is not None
+    file_local = all(is_static(d) for d in mine)
+    if file_local:
+        mine = [d for d in mine if d.path == decls[0].path]
     static_files = {d.path for d in mine}
-    file_local = len(static_files) == 1 and next(iter(static_files)).endswith(('.cpp', '.c'))
     if new != old:
         if code_uses(tree, new) or new in tree.ea_tokens:
             raise Park('new name already exists', new)
@@ -1416,6 +1425,23 @@ def write_outputs(out, tree, res):
                 for x in cur:
                     x['batch'] = name
                 part, cur = part + 1, []
+    # a frozen map (the first plan's row file -> batch) keeps the batches fixed while applied rows drop out
+    bmap = os.path.join(out, 'batchmap.tsv')
+    if os.path.exists(bmap):
+        fixed = collections.OrderedDict(((f, o), b) for f, o, b in csv.reader(open(bmap, encoding='utf-8'), delimiter='\t'))
+        order = list(dict.fromkeys(fixed.values()))
+        grouped = collections.OrderedDict((b, []) for b in order)
+        for b, rr in batches.items():
+            for r in rr:
+                r['batch'] = b if b.startswith('shared:') else fixed.get((r['file'], r['old']), b)
+                grouped.setdefault(r['batch'], []).append(r)
+        batches = collections.OrderedDict((b, rr) for b, rr in grouped.items() if rr)
+    else:
+        with open(bmap, 'w', newline='', encoding='utf-8') as fo:
+            w = csv.writer(fo, delimiter='\t', lineterminator='\n')
+            for b, rr in batches.items():
+                for r in rr:
+                    w.writerow([r['file'], r['old'], b])
     with open(os.path.join(out, 'batches.tsv'), 'w', newline='', encoding='utf-8') as fo:
         w = csv.writer(fo, delimiter='\t', lineterminator='\n')
         w.writerow(['order', 'batch', 'rows', 'renames', 'keeps', 'token edits', 'files touched'])
@@ -1533,9 +1559,12 @@ def refused(root, a):
     hit = 0
     for e in errs:
         m = re.match(r'.*\\app\\(.+?)\((\d+)\) : (?:fatal )?error (C\d+): (.*)', e)
-        names = set(re.findall(r"'([A-Za-z_]\w*)'", e))
-        for r in applied:
-            if r['old'] in names or r['norm'] in names:
+        names = set(re.findall(r"[A-Za-z_]\w*", e.split(' : ', 1)[-1]))
+        efile = ('app/' + m.group(1).replace('\\', '/')).lower() if m else ''
+        cands = [r for r in applied if r['old'] in names or r['norm'] in names]
+        local = [r for r in cands if os.path.splitext(r['file'])[0].lower() == os.path.splitext(efile)[0]]
+        for r in local or cands:
+            if True:
                 key = (r['file'], r['old'])
                 if key not in have:
                     have[key] = (m.group(3) + ' ' + m.group(4))[:150] if m else e[:150]

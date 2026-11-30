@@ -11,7 +11,7 @@
 #include "..\shared\g_assert.h"
 
 // The hash bytes of Render's lattice (0xB92080, the object's first data)
-static unsigned char Unknown_B92080[256] = {  // NAME 1: neutral (D10)
+static unsigned char Hash_Table[256] = {  // NAME 3 agree qwen+sonnet; was Unknown_B92080: neutral (D10)
 	0x18, 0xBB, 0x5D, 0xD6, 0x1D, 0x9C, 0xD0, 0xAF, 0xDD, 0x76, 0x0C, 0x17, 0xC7, 0x9F, 0x0E, 0x7C,
 	0xEE, 0x66, 0x08, 0x54, 0xBC, 0xA3, 0x9A, 0xEF, 0x84, 0x06, 0xC1, 0x95, 0x39, 0x4C, 0xB9, 0xB4,
 	0x99, 0xB5, 0xC8, 0xC9, 0x62, 0x93, 0x97, 0x81, 0x25, 0xBD, 0x40, 0xF2, 0x6B, 0xF0, 0x1A, 0x1C,
@@ -42,20 +42,20 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 	FadeOut(fade_out),
 	UnknownB4(10000),
 	Additive(additive),
-	UnknownBC(2),
+	BlendMode(2),
 	PointGroup(NULL),
 	LineGroup(NULL),
 	UnknownC8(1.0f),
 	UnknownCC(NULL),
 	UnknownD0(NULL),
 	UnknownD4(0),
-	UnknownD8(NULL),
-	UnknownDC(NULL),
+	Frames(NULL),
+	LineEnds(NULL),
 	UnknownE0(NULL),
 	UnknownE4(NULL),
 	UnknownE8(0, 0, 0),
 	BlurTime(blur_time),
-	UnknownF8(0, 0, 0),
+	LastOffset(0, 0, 0),
 	Primitive(primitive)
 {
 	switch (primitive) {
@@ -66,7 +66,7 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 			}
 			PointGroup->Set_Frame_Row_Column_Count_Log2(rows_columns_log2);
 			PointGroup->Set_Point_Mode(PointGroupClass::TRIS);
-			UnknownD8 = new ShareBufferClass<unsigned char>(UnknownB4);
+			Frames = new ShareBufferClass<unsigned char>(UnknownB4);
 			break;
 		case 1:
 			PointGroup = new PointGroupClass;
@@ -75,7 +75,7 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 			}
 			PointGroup->Set_Frame_Row_Column_Count_Log2(rows_columns_log2);
 			PointGroup->Set_Point_Mode(PointGroupClass::QUADS);
-			UnknownD8 = new ShareBufferClass<unsigned char>(UnknownB4);
+			Frames = new ShareBufferClass<unsigned char>(UnknownB4);
 			break;
 		case 2:
 			LineGroup = new LineGroupClass;
@@ -83,7 +83,7 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 				LineGroup->Set_Texture(texture);
 			}
 			LineGroup->Set_Line_Mode(LineGroupClass::TETRAHEDRON);
-			UnknownDC = new ShareBufferClass<Vector3>(UnknownB4);
+			LineEnds = new ShareBufferClass<Vector3>(UnknownB4);
 			UnknownE4 = new ShareBufferClass<float>(UnknownB4);
 			break;
 		case 3:
@@ -92,7 +92,7 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 				LineGroup->Set_Texture(texture);
 			}
 			LineGroup->Set_Line_Mode(LineGroupClass::PRISM);
-			UnknownDC = new ShareBufferClass<Vector3>(UnknownB4);
+			LineEnds = new ShareBufferClass<Vector3>(UnknownB4);
 			UnknownE4 = new ShareBufferClass<float>(UnknownB4);
 			break;
 		default:
@@ -115,7 +115,7 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 			G_ASSERT(0);
 			break;
 	}
-	Unknown_6BB470();
+	Update_Shader();
 	UnknownCC = new ShareBufferClass<Vector3>(UnknownB4);
 	UnknownD0 = new ShareBufferClass<Vector4>(UnknownB4);
 	Bits |= IS_FORCE_VISIBLE;
@@ -133,9 +133,9 @@ DebrisFieldClass::DebrisFieldClass(const DebrisFieldClass &src) :
 	FadeOut(src.FadeOut),
 	UnknownB4(src.UnknownB4),
 	Additive(src.Additive),
-	UnknownBC(src.UnknownBC),
+	BlendMode(src.BlendMode),
 	UnknownC8(src.UnknownC8),
-	UnknownF8(src.UnknownF8),
+	LastOffset(src.LastOffset),
 	Primitive(src.Primitive)
 {
 
@@ -176,7 +176,7 @@ DebrisFieldClass &DebrisFieldClass::operator=(const DebrisFieldClass &that)
 		FadeIn = that.FadeIn;
 		FadeOut = that.FadeOut;
 		UnknownC8 = that.UnknownC8;
-		UnknownF8 = that.UnknownF8;
+		LastOffset = that.LastOffset;
 		Primitive = that.Primitive;
 
 
@@ -214,8 +214,8 @@ DebrisFieldClass::~DebrisFieldClass()
 	}
 	REF_PTR_RELEASE(UnknownCC);
 	REF_PTR_RELEASE(UnknownD0);
-	REF_PTR_RELEASE(UnknownD8);
-	REF_PTR_RELEASE(UnknownDC);
+	REF_PTR_RELEASE(Frames);
+	REF_PTR_RELEASE(LineEnds);
 	REF_PTR_RELEASE(UnknownE0);
 	REF_PTR_RELEASE(UnknownE4);
 }
@@ -244,7 +244,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	} else {
 
 	CameraClass *camera = new CameraClass(rinfo.Camera);
-	camera->Set_Position(camera->Get_Position() + UnknownF8);
+	camera->Set_Position(camera->Get_Position() + LastOffset);
 	float znear;
 	float zfar;
 	camera->Get_Clip_Planes(znear, zfar);
@@ -337,8 +337,8 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	Vector3 *locs = UnknownCC->Get_Array();
 	Vector4 *diffuse = UnknownD0->Get_Array();
 	unsigned char *frames = NULL;
-	if (UnknownD8) {
-		frames = UnknownD8->Get_Array();
+	if (Frames) {
+		frames = Frames->Get_Array();
 	}
 	float *ucoords = NULL;
 	if (UnknownE4) {
@@ -361,10 +361,10 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 							float alpha = alpha_ramp[(int)floor(d2 * inv_max2 * 512.0f)];
 							diffuse[UnknownD4].X = Color.X; diffuse[UnknownD4].Y = Color.Y; diffuse[UnknownD4].Z = Color.Z; diffuse[UnknownD4].W = alpha * Alpha;
 							if (frames) {
-								frames[UnknownD4] = Unknown_B92080[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
+								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}
 							if (ucoords) {
-								ucoords[UnknownD4] = Unknown_B92080[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
+								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
 							}
 							if (++UnknownD4 >= (unsigned)UnknownB4) {
 								x = x1;
@@ -392,10 +392,10 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 							float alpha = alpha_ramp[(int)floor(d2 * inv_max2 * 512.0f)];
 							diffuse[UnknownD4].X = alpha * Color.X; diffuse[UnknownD4].Y = alpha * Color.Y; diffuse[UnknownD4].Z = alpha * Color.Z; diffuse[UnknownD4].W = Alpha;
 							if (frames) {
-								frames[UnknownD4] = Unknown_B92080[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
+								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}
 							if (ucoords) {
-								ucoords[UnknownD4] = Unknown_B92080[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
+								ucoords[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)] * (1.0f / 255.0f);
 							}
 							if (++UnknownD4 >= (unsigned)UnknownB4) {
 								x = x1;
@@ -579,7 +579,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 	}
 
 	if (LineGroup) {
-		Vector3 *ends = UnknownDC->Get_Array();
+		Vector3 *ends = LineEnds->Get_Array();
 		Vector4 *tails = NULL;
 		if (UnknownE0 != NULL) {
 			tails = UnknownE0->Get_Array();
@@ -600,10 +600,10 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 
 	static Matrix3D identity(true);
 	if (PointGroup) {
-		PointGroup->Set_Arrays(UnknownCC, UnknownD0, NULL, NULL, UnknownD8, UnknownD8, UnknownD4);
+		PointGroup->Set_Arrays(UnknownCC, UnknownD0, NULL, NULL, Frames, Frames, UnknownD4);
 		PointGroup->Render(rinfo, identity);
 	} else if (LineGroup) {
-		LineGroup->Set_Arrays(UnknownCC, UnknownDC, UnknownD0, UnknownE0, NULL, NULL, UnknownE4, UnknownD4);
+		LineGroup->Set_Arrays(UnknownCC, LineEnds, UnknownD0, UnknownE0, NULL, NULL, UnknownE4, UnknownD4);
 		LineGroup->Render(rinfo, identity);
 	}
 	if (camera) {
@@ -615,11 +615,11 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 // 0x6BB440
 int DebrisFieldClass::Unknown_6BB440()
 {
-	return(Additive || UnknownBC != 0);
+	return(Additive || BlendMode != 0);
 }
 
 // 0x6BB470
-void DebrisFieldClass::Unknown_6BB470()
+void DebrisFieldClass::Update_Shader()
 {
 	ShaderClass shader;
 	if (Additive) {
@@ -632,7 +632,7 @@ void DebrisFieldClass::Unknown_6BB470()
 		if (LineGroup) {
 			UnknownE0 = new ShareBufferClass<Vector4>(UnknownB4);
 		}
-		switch (UnknownBC) {
+		switch (BlendMode) {
 			case 0:
 				shader = ShaderClass::_PresetAlphaSpriteShader;
 				break;
@@ -652,12 +652,12 @@ void DebrisFieldClass::Unknown_6BB470()
 }
 
 // 0x6BB640
-void DebrisFieldClass::Unknown_6BB640(const Vector3 &offset)
+void DebrisFieldClass::Set_Wind_Offset(const Vector3 &offset)
 {
-	if (UnknownF8.Length2() > 0.0f) {
-		UnknownE8 = UnknownF8 - offset;
+	if (LastOffset.Length2() > 0.0f) {
+		UnknownE8 = LastOffset - offset;
 	}
-	UnknownF8 = offset;
+	LastOffset = offset;
 }
 
 
@@ -679,6 +679,6 @@ void DebrisFieldClass::Unknown_6BB640(const Vector3 &offset)
 **	  Vector3 offsets at 0xBE66F8 (guard 0xBE66F0, atexit 0x6BB420), a 512-entry alpha ramp, a hashed lattice walk
 **	  filling the share buffers, then the point or line group's Set_Arrays / Render with a static identity 0xBE6758)
 **	  is written from the client's code, exact (bmax / bmin by fields, each case's own loop variables, its own
-**	  alpha-ramp index, d2 the bare Length2: NX 2026-11-20). Unknown_B92080 is the object's first data (after bar3d.cpp's
+**	  alpha-ramp index, d2 the bare Length2: NX 2026-11-20). Hash_Table is the object's first data (after bar3d.cpp's
 **	  __FILE__ string), 256 hash bytes.
 */

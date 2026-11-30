@@ -469,13 +469,13 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			if (Unknown_BE5F28 == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
-					mouse->Unknown_515120(2);
+					mouse->Set_Cursor(2);
 				}
 			}
 			if (Unknown_BE5F24 == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
-					mouse->Unknown_515120(2);
+					mouse->Set_Cursor(2);
 				}
 				Unknown0E8 = true;
 			}
@@ -531,7 +531,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Unknown0A0 = Unknown0A8;
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
-				mouse->Unknown_515120(0x18);
+				mouse->Set_Cursor(0x18);
 			}
 			return(true);
 		}
@@ -546,7 +546,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Unknown_90();
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
-				mouse->Unknown_515120(0x18);
+				mouse->Set_Cursor(0x18);
 			}
 			Unknown_42ED80();
 			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
@@ -565,10 +565,10 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			LoginUnknown18Class *mouse = Unknown_80E7D0();
 			if (mouse) {
 				if (distance > 0.0f) {
-					mouse->Unknown_515120(0x17);
+					mouse->Set_Cursor(0x17);
 				}
 				else if (distance < 0.0f) {
-					mouse->Unknown_515120(0x16);
+					mouse->Set_Cursor(0x16);
 				}
 			}
 			Unknown_42ED80();
@@ -685,7 +685,7 @@ float ShipPIPClass::Unknown_80E7A0()
 LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 {
 	if (PIPView->Unknown14->Unknown_08()) {
-		return(((LoginTaskClass *)PIPView->Unknown14->Unknown_08())->Unknown0018);
+		return(((LoginTaskClass *)PIPView->Unknown14->Unknown_08())->Mouse);
 	}
 	if (PIPView->Unknown_30()) {
 		return(*(LoginUnknown18Class **)(*(char **)(PIPView->Unknown_30() + 0x4C) + 0x1274));	// the view's +0x4C (its client) +0x1274

@@ -1537,9 +1537,9 @@ void AvatarClass::Unknown_781760(const char *text)
 		Unknown0E8.Unknown_4C4410();
 	}
 }
-Unknown_ChatStreamClass *AvatarClass::Unknown_7817E0() { return(&Unknown0E8); }	// 0x7817E0: the chat stream +0xE8 (chatgadg.cpp's emotes; cpacket.cpp's CLIENT_CHAT_EVENT 165, MESSAGE_CHATSTREAM 95)
+ChatStreamClass *AvatarClass::Get_Chat_Stream() { return(&Unknown0E8); }	// 0x7817E0: the chat stream +0xE8 (chatgadg.cpp's emotes; cpacket.cpp's CLIENT_CHAT_EVENT 165, MESSAGE_CHATSTREAM 95)
 // 0x781800
-void AvatarClass::Unknown_781800(Unknown_ChatStreamClass *stream)
+void AvatarClass::Unknown_781800(ChatStreamClass *stream)
 {
 	Unknown0E8.Unknown_4C44A0();
 	void *data = stream->Unknown04;

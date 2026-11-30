@@ -487,7 +487,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 							Unknown088->Unknown_5C();
 						} else {
 							Unknown084->Set_Avatar_Description(Unknown088->Get_Avatar_Descs()[Unknown088->Get_Selected()]);
-							Unknown084->Set_Unknown244(Unknown088->Unknown088C[Unknown088->Selected]); Unknown084->Get_Unknown1B0(); Unknown084->Get_Unknown1B0(); Unknown084->Get_Unknown1B0();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
+							Unknown084->Set_Unknown244(Unknown088->Unknown088C[Unknown088->Selected]); Unknown084->Get_Previous_Mode(); Unknown084->Get_Previous_Mode(); Unknown084->Get_Previous_Mode();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
 							Unknown084->Unknown_67ACE0(1);
 							Unknown084->Unknown1CC[1] = true;
 							Unknown084->Unknown1CC[2] = true;
@@ -880,7 +880,7 @@ void AvatarSelectionInterface::Unknown_88()
 // 0x55ECB0
 void AvatarSelectionInterface::Unknown_8C()
 {
-	if (Unknown084->Unknown1D4[1].Anim) {
+	if (Unknown084->Animations[1].Anim) {
 		Unknown084->Unknown_67AE60(1);
 		Unknown094 = true;
 		Unknown096 = false;

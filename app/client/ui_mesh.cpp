@@ -20,7 +20,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);
 
 UIMeshClass::UIMeshClass(const char *name, int count) : ObserverSubjectClass(2), InterfaceMesh(NULL), Unknown2C(NULL), Unknown6C(0), Unknown70(0)
 {
-	Unknown_5B8850(name, count);
+	Load_Model(name, count);
 }
 
 
@@ -60,7 +60,7 @@ UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjec
 
 
 // @0x5B8850: exact with the destructor defined after it (the shared FAIL_IF epilogue; claim259 stash)
-void UIMeshClass::Unknown_5B8850(const char *name, int count)
+void UIMeshClass::Load_Model(const char *name, int count)
 {
 	if (InterfaceMesh != NULL) {
 		InterfaceMesh->Remove();
@@ -111,7 +111,7 @@ void UIMeshClass::Unknown_5B8850(const char *name, int count)
 		}
 	}
 }
-UIMeshClass::~UIMeshClass() { Unknown_5B8850(NULL, 0); }
+UIMeshClass::~UIMeshClass() { Load_Model(NULL, 0); }
 RenderObjClass *UIMeshClass::Peek_Object()
 {
 	return(InterfaceMesh);

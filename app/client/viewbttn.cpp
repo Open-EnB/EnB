@@ -13,7 +13,7 @@
 #include "..\packets\pkmove.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
 inline bool Unknown_Cpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 1: neutral (D10)
 // NOT EXACT: the client keeps an EH state around the new UnknownAFE0B8Class (a byte state store before Get_Bool, attempts.csv); ours has none
 ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewClass *view) :
@@ -178,7 +178,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	bool lock_orient = false;
 	Unknown_57D6C0(sclient, &lock_speed, &lock_orient);
 	if (!turn || (lock_orient && lock_speed)) {
-		mouse->Unknown_515120(2);
+		mouse->Set_Cursor(2);
 	} else {
 		Unknown4A = true;
 		if (!lock_orient && Unknown4C->Unknown_00(sclient->Unknown10BC, x, y)) {
@@ -210,9 +210,9 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 			cursor = 6;
 		}
 		if (Unknown49) {
-			mouse->Unknown_515120(cursor + 15);
+			mouse->Set_Cursor(cursor + 15);
 		} else {
-			mouse->Unknown_515120(cursor + 8);
+			mouse->Set_Cursor(cursor + 8);
 		}
 	}
 	if (!turn && Unknown4A) {
@@ -231,7 +231,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	}
 	if (hover != NULL) {
 		if (hover->GameID != sclient->AvatarID) {
-			mouse->Unknown_515120(2);
+			mouse->Set_Cursor(2);
 			if (mask & 1) {
 				TargetSelectClass *targeting = sclient->Targeting;
 				FAIL_IF(!targeting) return(true);
@@ -239,7 +239,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 			}
 		} else {
-			mouse->Unknown_515120(2);
+			mouse->Set_Cursor(2);
 			if (mask & 1) {
 				sclient->Unknown_744D80();
 			}

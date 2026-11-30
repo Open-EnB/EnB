@@ -70,7 +70,7 @@ int __stdcall Unknown_78D450(const unsigned char *data, unsigned int size)
 }
 
 // 0x78D480
-void AvatarFileClass::Unknown_78D480(int slot, LoginCharacterClass *character, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name)
+void AvatarFileClass::Load_Avatar(int slot, LoginCharacterClass *character, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name)
 {
 	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
@@ -105,7 +105,7 @@ void AvatarFileClass::Unknown_78D480(int slot, LoginCharacterClass *character, A
 
 
 // 0x78D8A0
-void AvatarFileClass::Unknown_78D8A0(int slot, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name) {
+void AvatarFileClass::Save_Avatar(int slot, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name) {
 	StringClass path;
 	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
@@ -128,7 +128,7 @@ void AvatarFileClass::Unknown_78D8A0(int slot, AvatarDescriptionClass *avatar, S
 
 
 // 0x78DAF0
-void AvatarFileClass::Unknown_78DAF0(int slot)
+void AvatarFileClass::Delete_Avatar(int slot)
 {
 	StringClass path;
 	RawFileClass file;

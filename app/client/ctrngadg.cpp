@@ -8,7 +8,7 @@
 #include "..\shared\g_assert.h"
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (0xBFAE3C - 0xBFAE40, read inline)
 #include "..\shared\auth_product.h"
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
 bool Unknown_42EE90();												// 0x42EE90 (input.cpp: the window has the focus)
 void Unknown_42ED20(float x, float y);								// 0x42ED20 (input.cpp: the pointer placed, 0..1)  // NAME 1 [x, y]: input.h's
 
@@ -54,17 +54,17 @@ public:
 };
 
 // @0x50A850
-CtrnGadgetClass::CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client) :
+CockpitCameraGadgetClass::CockpitCameraGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client) :
 	RectangleGadgetClass(x, y, width, height, 0x1080),
 	Client(client),
 	Unknown44(true),
-	Unknown48(0),
-	Unknown4C(0)
+	LastX(0),
+	LastY(0)
 {
 }
 
 // @0x50AB30
-bool CtrnGadgetClass::Is_Over(float x, float y)
+bool CockpitCameraGadgetClass::Is_Over(float x, float y)
 {
 	if (RectangleGadgetClass::Is_Over(x, y)) {
 		if (!Unknown44) return(true);
@@ -117,15 +117,15 @@ bool CtrnGadgetClass::Is_Over(float x, float y)
 
 // The Shift arm's own tail copy keeps its +0x28 store apart from the Ctrl arm's (VC6 merges only the identical code after it, as the client's jmp to 0x50B0A8); the release block's camera pointer as a local gives its eax / edx vtable loads
 // @0x50ABC0
-bool CtrnGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Unknown_74B5E0()) return(false);
 	bool alt = Unknown_42EC60(0x12, 0);					// VK_MENU
 	bool shift = !alt && Unknown_42EC60(0x10, 0);		// VK_SHIFT
 	bool ctrl = !alt && Unknown_42EC60(0x11, 0);		// VK_CONTROL
-	if (Unknown48 == x && Unknown4C == y) return(false);
-	Unknown48 = x;
-	Unknown4C = y;
+	if (LastX == x && LastY == y) return(false);
+	LastX = x;
+	LastY = y;
 	if (shift || ctrl) {
 		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 		sclient->Unknown12B0 = sclient->Unknown10BC;

@@ -71,7 +71,7 @@ RenderObjClass *LoginUnknown18Class::Unknown_515080(int cursor)
 	return(new Bitmap2DObjClass(Unknown_BE7C70[Unknown0C]->Texture, 0.0f, 0.0f, false, false, false, false));
 }
 
-int LoginUnknown18Class::Unknown_515120(int cursor)
+int LoginUnknown18Class::Set_Cursor(int cursor)
 {
 	int old = Unknown0C;
 	if (cursor != old) {
@@ -133,7 +133,7 @@ void LoginUnknown18Class::Unknown_515400()
 	if (Unknown24 && Unknown08 != NULL) {
 		int cursor = Unknown0C;
 		Unknown0C = -1;
-		Unknown_515120(cursor);
+		Set_Cursor(cursor);
 		Unknown24 = false;
 	}
 }

@@ -161,7 +161,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		if (hull && max_hull && (hull->Unknown70 > 1 || max_hull->Unknown70 > 1 || on) && Fonts[0]) {
 			int hp = (int)hull->Value;
 			int max_hp = (int)max_hull->Value;
-			Fonts[0]->Unknown_6CE420(0, "%d/%d", hp, max_hp);
+			Fonts[0]->Set_Text(0, "%d/%d", hp, max_hp);
 			if (hp >= max_hp / 2) {
 				Fonts[0]->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
 			} else {
@@ -226,9 +226,9 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			}
 		}
 		if (lp == 6 || lp == 7) {
-			font->Unknown_6CE420(0, "%.1fk", value * 0.001f);
+			font->Set_Text(0, "%.1fk", value * 0.001f);
 		} else {
-			font->Unknown_6CE420(0, "%d", value);
+			font->Set_Text(0, "%d", value);
 		}
 		if (UnknownC8) Values[lp] = value;
 		if (ChangeArrows[lp]) {

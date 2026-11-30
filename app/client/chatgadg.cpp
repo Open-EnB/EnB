@@ -25,7 +25,7 @@
 #define NUM_QUICK_MESSAGES 9	// the FAIL_IFs' constant (the keys 'Save / Send Quick Message 1..9')
 extern const int Unknown_B08CA8;	// 0xB08CA8 (0x40: StringEditClass's enter flag; the text gadgets' constants, textgadg.h)  // NAME 1: neutral (D10), as ui_log.cpp
 // The 'chatgadg' module's control keys (ControlKeysManager): the dynamic initialiser 0x65BEA0, atexit 0x65BF60
-static std::string ModuleName("chatgadg");	// 0xBE5E78  // NAME 1: neutral (D10): what it holds
+static std::string ModuleName("chatgadg");	// 0xBE5E78  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 
 // 0x65BFD0
 ChatGadgetClass::ChatGadgetClass(LineDisplayClientClass *client) :
@@ -61,14 +61,14 @@ ChatGadgetClass::ChatGadgetClass(LineDisplayClientClass *client) :
 		}
 	}
 	memset(History, 0, sizeof(History));
-	QuickMessages = new INIClass;
-	QuickMessages->Load("chat.ini");
+	ChatINI = new INIClass;
+	ChatINI->Load("chat.ini");
 }
 
 // 0x65C970 (deleting 0x65C940)
 ChatGadgetClass::~ChatGadgetClass()
 {
-	delete QuickMessages;
+	delete ChatINI;
 	for (int i = 0; i < 10; i++) {
 		if (History[i] != NULL) {
 			delete History[i];
@@ -330,7 +330,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 								avatar->Unknown_781760(text);
 								ClientChatRequestPacketClass packet(1, Client->Get_Unknown1138());
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
-								packet.Unknown_878D90((Unknown_ChatStreamClass *)avatar->Unknown_7817E0());
+								packet.Unknown_878D90((ChatStreamClass *)avatar->Get_Chat_Stream());
 								packet.Unknown34 = std::string(text);
 								Client->Send_Packet(&packet);
 							} else {
@@ -350,10 +350,10 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (Unknown_ChatStreamClass *)avatar->Unknown_7817E0(), 1, NULL));
-								if (avatar->Unknown_7817E0()->Unknown_4C4940()) {
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
-									avatar->Unknown_7817E0()->Unknown_4C48C0(line);
+									avatar->Get_Chat_Stream()->Get_Text(line);
 									
 									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, 3, NULL));
 								}
@@ -369,10 +369,10 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (Unknown_ChatStreamClass *)avatar->Unknown_7817E0(), 1, NULL));
-								if (avatar->Unknown_7817E0()->Unknown_4C4940()) {
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
-									avatar->Unknown_7817E0()->Unknown_4C48C0(line);
+									avatar->Get_Chat_Stream()->Get_Text(line);
 									
 									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, 4, NULL));
 								}
@@ -486,19 +486,19 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 			break;
 		case 1:
 			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Unknown_5646A0(4)) return(true);
+			if (!chatpanel->Set_Channel(4)) return(true);
 			break;
 		case 2:
 			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Unknown_5646A0(3)) return(true);
+			if (!chatpanel->Set_Channel(3)) return(true);
 			break;
 		case 3:
 			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Unknown_5646A0(2)) return(true);
+			if (!chatpanel->Set_Channel(2)) return(true);
 			break;
 		case 4:
 			if (chatpanel != NULL) {
-				chatpanel->Unknown_5646A0(1);
+				chatpanel->Set_Channel(1);
 			}
 			break;
 		case 6:
@@ -507,26 +507,26 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 			Unknown3B = true;
 			break;
 		case 7:
-			if (Unknown_65E840()) break;
+			if (Reply_To_Target()) break;
 		case 5:
 			if (chatpanel != NULL) {
-				chatpanel->Unknown_5646A0(0);
+				chatpanel->Set_Channel(0);
 			}
 			break;
 		case 8:
 			if (chatpanel == NULL) return(true);
-			if (!chatpanel->Unknown_5646A0(9)) return(true);
+			if (!chatpanel->Set_Channel(9)) return(true);
 			break;
 		case 9:
 			if (chatpanel == NULL) return(true);
 			chatpanel->Unknown_567540(1);
 			return(true);
 		case 10:
-			Unknown_65E5E0();
+			Insert_Target_Position();
 			if (!Active) Unknown_65CCD0();
 			return(true);
 		case 11:
-			Unknown_65E520();
+			Insert_Position();
 			if (!Active) Unknown_65CCD0();
 			return(true);
 		default:
@@ -624,8 +624,8 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	sprintf(key.entry, "MSG_%d", index);
 	Edit->Get_String(0x100, text);
 	Unknown_8B44E0(sclient->Ticket.Character_ID, key.section);
-	QuickMessages->Put_String(key.section, key.entry, text);
-	QuickMessages->Save("chat.ini");
+	ChatINI->Put_String(key.section, key.entry, text);
+	ChatINI->Save("chat.ini");
 	sprintf(message, "Quick message %s has been saved in %s.", key.entry, "chat.ini");
 	sclient->Unknown_74D990(0, message, 0);
 	return(true);
@@ -648,13 +648,13 @@ bool ChatGadgetClass::Unknown_65E3E0(int index)
 	char entry[0x14];
 	sprintf(entry, "MSG_%d", index);
 	Unknown_8B44E0(sclient->Ticket.Character_ID, section);
-	QuickMessages->Get_String(section, entry, "", text, 0x100);
+	ChatINI->Get_String(section, entry, "", text, 0x100);
 	Edit->Insert(text);
 	return(true);
 }
 
 // 0x65E520
-bool ChatGadgetClass::Unknown_65E520()
+bool ChatGadgetClass::Insert_Position()
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();
 	if (avatar != NULL) {
@@ -669,7 +669,7 @@ bool ChatGadgetClass::Unknown_65E520()
 }
 
 // 0x65E5E0
-bool ChatGadgetClass::Unknown_65E5E0()
+bool ChatGadgetClass::Insert_Target_Position()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	ClientObjectClass *target;
@@ -703,7 +703,7 @@ bool ChatGadgetClass::Unknown_65E5E0()
 void ChatGadgetClass::Unknown_65E7C0(bool reply)
 {
 	if (!Active) {
-		if (reply && !Unknown_65E840()) {
+		if (reply && !Reply_To_Target()) {
 			return;
 		}
 		Unknown_74(true);
@@ -723,7 +723,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool reply)
 
 
 // 0x65E840
-bool ChatGadgetClass::Unknown_65E840()
+bool ChatGadgetClass::Reply_To_Target()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	FAIL_IF(!sclient) return(false);
@@ -747,7 +747,7 @@ bool ChatGadgetClass::Unknown_65E840()
 			return(true);
 		}
 	}
-	chatpanel->Unknown_5646A0(1);
+	chatpanel->Set_Channel(1);
 	return(false);
 }
 

@@ -21,19 +21,19 @@
 #include "unknown_685e80.h"
 #include "..\..\wwlib\ref_ptr.h"
 
-class ActIconClass : public Unknown_671300Class  // NAME 2 d24: class-from-file (D24) for app\Client\acticon.cpp
+class WarpButtonClass : public Unknown_671300Class  // NAME 3 agree qwen+sonnet; was ActIconClass: (2 d24) / class-from-file (D24) for app\Client\acticon.cpp
 {
 public:
-	ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
+	WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
 	// +0x00 0x676100 (deleting 0x6760D0): the implicit destructor (Bar released; no table store)
 	virtual void Unknown_AC();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)
 
 	void Set_State(int state, unsigned int end_time);	// 0x676190 (ui_cpit.cpp: 5 incapacitated, 0 idle, 4 / 1 until a time, 2 flashed)  // NAME 2: what it does; NAME 1 [state, end_time]: what ui_cpit.cpp passes
 
 	RefCountPtr<RenderObjClass> Bar;					// +0x80 (the constructor's second model; slot +0xAC's 0x496110 highlight on it)  // NAME 2: ui_cpit.cpp's 'WARP_BAR'
-	int State;											// +0x84 (Set_State's: 0 idle, 1 / 4 timed, 2 / 3 flashed, 5 off)  // NAME 2: what Set_State stores
-	float Duration;										// +0x88 (the seconds to end_time)  // NAME 1: what Set_State stores
-	unsigned int EndTime;								// +0x8C (Set_State's sync time)  // NAME 1: what Set_State stores
+	int State;											// +0x84 (Set_State's: 0 idle, 1 / 4 timed, 2 / 3 flashed, 5 off)  // NAME 3 agree qwen+sonnet: what Set_State stores
+	float Duration;										// +0x88 (the seconds to end_time)  // NAME 3 agree qwen+sonnet: what Set_State stores
+	unsigned int EndTime;								// +0x8C (Set_State's sync time)  // NAME 3 agree qwen+sonnet: what Set_State stores
 	float Flash;										// +0x90 (1 on a flash, down to 0 by the frame time)  // NAME 1: what slot +0xAC does with it
 };
 
@@ -46,7 +46,7 @@ public:
 	ActionClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's
 	virtual ~ActionClass();								// 0x6766C0 (deleting 0x676690)
 
-	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 2: the INI entry and the assert
+	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 3 agree qwen+sonnet: the INI entry and the assert
 };
 
 #endif

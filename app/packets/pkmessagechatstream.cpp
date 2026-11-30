@@ -45,9 +45,9 @@ int MessageChatstreamPacketClass::Get_Data_Size()
 
 int MessageChatstreamPacketClass::Print(char *buffer, int)
 {
-	Unknown_ChatStreamClass stream(ChatString, Chatsize);
+	ChatStreamClass stream(ChatString, Chatsize);
 	char text[512] = "";
-	stream.Unknown_4C48C0(text);
+	stream.Get_Text(text);
 	return(sprintf(buffer, "%s {Chatsize=%hd ChatString=%s ShipID=%d Color=%d}", "Message_String", Chatsize, text, ShipID, Color));
 }
 

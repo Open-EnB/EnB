@@ -29,8 +29,8 @@
 #include "control_keys_manager.h"						// ControlKeysManager::Create / Destroy (0x719D50 / 0x719E10): Init's and the destructor's
 #include "mousetbl.h"									// Unknown_7228C0 / Unknown_723150 (0x7228C0 / 0x723150): the cursor table's loader / unloader
 														// (as tsk_login.cpp)
-void Unknown_6766E0(const char *ini);					// 0x6766E0: 'action.ini'
-void Unknown_676A00();									// 0x676A00: Load_INIs' 0x6766E0 undone
+void Load_Actions(const char *ini);					// 0x6766E0: 'action.ini'
+void Unload_Actions();									// 0x676A00: Load_INIs' 0x6766E0 undone
 class SkillNamesDatabase { public: static void Unknown_817070(const char *ini, const char *ex_ini);	// 0x817070: 'cskill_t.ini', 'cskill_ex_t.ini'
 	static void Unknown_816E60(); };						// 0x816E60
 class SkillAbilityNamesDatabase { public: static void Unknown_814620(const char *ini, const char *ex_ini);	// 0x814620: 'cskill_ability_t.ini', 'cskill_ability_ex_t.ini'
@@ -393,7 +393,7 @@ void SpaceClientClass::Load_INIs()
 {
 	if (INIUsers == 0) {
 		Unknown_7228C0();
-		Unknown_6766E0("action.ini");
+		Load_Actions("action.ini");
 		SkillNamesDatabase::Unknown_817070("cskill_t.ini", "cskill_ex_t.ini");
 		SkillAbilityNamesDatabase::Unknown_814620("cskill_ability_t.ini", "cskill_ability_ex_t.ini");
 		Unknown_74CA90("testeffects.ini");
@@ -423,7 +423,7 @@ void SpaceClientClass::Init()
 	Load_INIs();
 	ControlKeysManager::Create(this);
 	Mouse = new LoginUnknown18Class((int)this);
-	Mouse->Unknown_515120(2);
+	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
 	ChatPanel->Unknown_54();
 	LineDisplay = new LineDisplayInterface((LineDisplayClientClass *)this);
@@ -459,7 +459,7 @@ void SpaceClientClass::Init()
 	camera->Release_Ref();
 
 	CameraManager = new CameraManagerClass(this);
-	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->Module, this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
+	CameraModuleClass::Get_Signal_Map().connect((CameraModuleClass *)CameraManager->ChaseModule, this, &SpaceClientClass::Unknown_744E50);	// the typed connect: the client takes the sender (ebx) and the member pointer (edi:ebp) before calling Get_Signal_Map
 
 
 	if (OptionManagerClass::Instance->Get_Bool("Bridge_Mode")) {
@@ -501,7 +501,7 @@ void SpaceClientClass::Unload_INIs()
 {
 	if (--INIUsers == 0) {
 		Unknown_723150();
-		Unknown_676A00();
+		Unload_Actions();
 		SkillNamesDatabase::Unknown_816E60();
 		SkillAbilityNamesDatabase::Unknown_814430();
 		Unknown_70AD70();
@@ -538,7 +538,7 @@ void SpaceClientClass::Shutdown()
 	delete SectorSound;
 	SectorSound = NULL;
 
-	CameraModuleClass::Get_Signal_Map().Remove((CameraModuleClass *)CameraManager->Module, this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));
+	CameraModuleClass::Get_Signal_Map().Remove((CameraModuleClass *)CameraManager->ChaseModule, this, &SpaceClientClass::Unknown_744E50, CameraModuleSignal(false));
 
 
 
@@ -3279,7 +3279,7 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 		avatar->Unknown_781760(message.c_str());
 		int id = Unknown1138; ClientChatRequestPacketClass packet(1, id);
 		packet.Unknown14 = name;
-		packet.Unknown_878D90(avatar->Unknown_7817E0());
+		packet.Unknown_878D90(avatar->Get_Chat_Stream());
 		packet.Unknown34 = message;
 		Send_Packet(&packet);
 		Print(0x10, "To %s: %s", name.c_str(), message.c_str());
@@ -3317,7 +3317,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 			avatar->Unknown_781760(message);
 			int id = Unknown1138; ClientChatRequestPacketClass packet(1, id);
 			packet.Unknown14 = std::string(ChatPanel->Unknown1D8.c_str());
-			packet.Unknown_878D90(avatar->Unknown_7817E0());
+			packet.Unknown_878D90(avatar->Get_Chat_Stream());
 			packet.Unknown34 = std::string(message);
 			Send_Packet(&packet);
 			Print(0x10, "To %s: %s", ChatPanel->Unknown1D8.c_str(), message);

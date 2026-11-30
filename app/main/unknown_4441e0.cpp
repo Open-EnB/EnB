@@ -5,7 +5,7 @@
 RandomClass Unknown_BDBB84;				// 0xBDBB84 (initialiser 0x4441E0)  // NAME 1: neutral (D10)
 Random2Class Unknown_BDADC8;			// 0xBDADC8 (initialiser 0x444200)  // NAME 1: neutral (D10)
 Random3Class Unknown_BDB1B8;			// 0xBDB1B8 (initialiser 0x444220; nothing reads it)  // NAME 1: neutral (D10)
-Random4Class Unknown_BDB1C0(0x1105);	// 0xBDB1C0 (initialiser 0x444240)  // NAME 1: neutral (D10)
+Random4Class The_Camera_Random(0x1105);	// 0xBDB1C0 (initialiser 0x444240)  // NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: neutral (D10)
 
 /*
 **	Notes

@@ -4,7 +4,7 @@
 #include "camctl.h"
 #include "..\shared\g_assert.h"
 
-bool Unknown_42EC60(int unknown1, int unknown2);	// 0x42EC60 (input.cpp: the keyboard's slot +0x0C, a key held)  // NAME 1 [Unknown_42EC60, unknown1, unknown2]: as input.cpp's
+bool Unknown_42EC60(int key, int unknown2);	// 0x42EC60 (input.cpp: the keyboard's slot +0x0C, a key held)  // NAME 3 agree qwen+sonnet [key, Unknown_42EC60 1 neutral, unknown2 1 neutral]; was unknown1: as input.cpp's
 
 
 
@@ -14,8 +14,8 @@ CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &ou
 	RectangleGadgetClass(outer.X, outer.Y, outer.Width, outer.Height, 0x80),
 	Control(control),
 	Inside(false),
-	Outer(0.0f, 0.0f, 0.0f, 0.0f),
-	Inner(0.0f, 0.0f, 0.0f, 0.0f)
+	OuterRect(0.0f, 0.0f, 0.0f, 0.0f),
+	InnerRect(0.0f, 0.0f, 0.0f, 0.0f)
 
 
 
@@ -31,16 +31,16 @@ CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &ou
 	G_ASSERT(outer.Y <= inner.Y);
 	G_ASSERT(outer.X + outer.Width >= inner.X + inner.Width);
 	G_ASSERT(outer.Y + outer.Height >= inner.Y + inner.Height);
-	Outer = RectClass((float)outer.X * 0.0015625f, (float)outer.Y * 0.0020833334f, (float)(outer.Width + 1) * 0.0015625f, (float)(outer.Height + 1) * 0.0020833334f);
+	OuterRect = RectClass((float)outer.X * 0.0015625f, (float)outer.Y * 0.0020833334f, (float)(outer.Width + 1) * 0.0015625f, (float)(outer.Height + 1) * 0.0020833334f);
 	Inside = false;
-	Inner = RectClass((float)inner.X * 0.0015625f, (float)inner.Y * 0.0020833334f, (float)(inner.Width + 1) * 0.0015625f, (float)(inner.Height + 1) * 0.0020833334f);
+	InnerRect = RectClass((float)inner.X * 0.0015625f, (float)inner.Y * 0.0020833334f, (float)(inner.Width + 1) * 0.0015625f, (float)(inner.Height + 1) * 0.0020833334f);
 }
 
 // @0x65BC20
 bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if ((x < Inner.Left || x >= Inner.Left + Inner.Right || y < Inner.Top || y >= Inner.Top + Inner.Bottom) &&
-		(x >= Outer.Left && x < Outer.Left + Outer.Right && y >= Outer.Top && y < Outer.Top + Outer.Bottom)) {
+	if ((x < InnerRect.Left || x >= InnerRect.Left + InnerRect.Right || y < InnerRect.Top || y >= InnerRect.Top + InnerRect.Bottom) &&
+		(x >= OuterRect.Left && x < OuterRect.Left + OuterRect.Right && y >= OuterRect.Top && y < OuterRect.Top + OuterRect.Bottom)) {
 		if (Unknown_BE5F28 == this || Unknown_BE5F28 == NULL) {
 			if (!Inside) {
 				Unknown_68();
@@ -48,14 +48,14 @@ bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, un
 			}
 			float dx = 0.0f;
 			float dy = 0.0f;
-			if (x < Inner.Left) {
+			if (x < InnerRect.Left) {
 				dx = -1.0f;
-			} else if (x > Inner.Left + Inner.Right) {
+			} else if (x > InnerRect.Left + InnerRect.Right) {
 				dx = 1.0f;
 			}
-			if (y < Inner.Top) {
+			if (y < InnerRect.Top) {
 				dy = 1.0f;
-			} else if (y > Inner.Top + Inner.Bottom) {
+			} else if (y > InnerRect.Top + InnerRect.Bottom) {
 				dy = -1.0f;
 			}
 			unsigned int keys = 0;
@@ -89,7 +89,7 @@ bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, un
 **   destructor, the constructor's unwind) and 0x65BBE0 (this class's) are each a jmp to ~GadgetClass: the class
 **   declares no destructor (a declared empty one stores the table first: 11 bytes).
 ** - Nothing in the client constructs it (no caller of 0x65B930 or of its thunk): a gadget left in.
-** - The rectangles: Outer / Inner hold X and Y over 640 / 480 and (Width + 1), (Height + 1) the same way, in a
+** - The rectangles: OuterRect / Inner hold X and Y over 640 / 480 and (Width + 1), (Height + 1) the same way, in a
 **   RectClass's Left, Top, Right, Bottom (the band test adds Right to Left: a width, not a right edge).
 ** - Unknown_34's form: one return(false) at the end for both the band held by another gadget and the pointer outside
 **   when not Inside (the client's shared exit); early returns put an exit after each test.

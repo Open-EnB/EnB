@@ -426,7 +426,7 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	int stage = mission->Stage.Value;
 	int stage_idx = stage - 1;
 
-	mission_num_font->Unknown_6CE420(0, "%d", UnknownBC + 1 + cur_mission_idx);
+	mission_num_font->Set_Text(0, "%d", UnknownBC + 1 + cur_mission_idx);
 	title_grp->Unknown_6D0A70(title_name, name);
 
 	std::string text;
@@ -498,12 +498,12 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 		int secs = time / 1000;
 		int minutes = secs / 60;
 		if (minutes) {
-			time_font->Unknown_6CE420(0, "%d:%02d", minutes / 60, minutes % 60);
+			time_font->Set_Text(0, "%d:%02d", minutes / 60, minutes % 60);
 		} else {
-			time_font->Unknown_6CE420(0, "%d secs", secs);
+			time_font->Set_Text(0, "%d secs", secs);
 		}
 	} else {
-		time_font->Unknown_6CE420(0, " ");
+		time_font->Set_Text(0, " ");
 	}
 }
 

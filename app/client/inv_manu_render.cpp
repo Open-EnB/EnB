@@ -176,7 +176,7 @@ int InventoryManuRenderClass::Set_Sort_Level(int level)
 void InventoryManuRenderClass::Unknown_68BDA0(int value)
 {
 	if (value > 0) {
-		LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
+		LevelText->Set_Text(0, "%s", Get_Roman_Numeral(value));
 		Add_Sub_Object(LevelText);
 	} else {
 		Remove_Sub_Object(LevelText);

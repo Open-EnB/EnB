@@ -166,7 +166,7 @@ void SClientUnknown1334Class::Unknown_75CB10(int i, const Vector4 &color, Unknow
 		} else {
 			mat_desc->Unknown04[0][0] = TextureArray[i];
 		}
-		static const float epsilon = 0.00390625f;	// NAME 1 [epsilon]: neutral; a float variable, not a literal: the client compares with fld / fcompp
+		static const float epsilon = 0.00390625f;	// NAME 3 agree qwen+sonnet: neutral; a float variable, not a literal: the client compares with fld / fcompp
 		Vector4 diff = Vector4(1.0f, 1.0f, 1.0f, 1.0f) - color;
 		if (fabs(diff.X) > epsilon || fabs(diff.Y) > epsilon || fabs(diff.Z) > epsilon || fabs(diff.W) > epsilon) {
 			VertexMaterialClass *source = mat_desc->Unknown34[0].Peek();

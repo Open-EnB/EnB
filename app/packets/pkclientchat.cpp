@@ -129,7 +129,7 @@ ClientChatRequestPacketClass::~ClientChatRequestPacketClass()
 	}
 }
 
-void ClientChatRequestPacketClass::Unknown_878D90(Unknown_ChatStreamClass *stream)
+void ClientChatRequestPacketClass::Unknown_878D90(ChatStreamClass *stream)
 {
 	Unknown48 = stream->Unknown_04();
 	Unknown44 = (char *)stream->Unknown04;

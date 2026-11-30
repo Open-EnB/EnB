@@ -7,15 +7,15 @@
 #define Is_Valid() Unknown70
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it
 // unknown_7294d0.cpp's (0x7294D0 / 0x729770; that file has no header yet)
-struct Unknown729990Struct					// NAME 1: neutral (D10)
+struct LegoModelInfoStruct					// NAME 3 agree qwen+sonnet; was Unknown729990Struct: neutral (D10)
 {
-	Unknown729990Struct(void) : AssetId(-1), Model(NULL) {}
-	Unknown729990Struct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
+	LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
+	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
 
 	int AssetId;							// +0x00  // NAME 2: what 0x7294D0 passes to Create as the asset id
 	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 2: what it holds
 };
-Unknown729990Struct Unknown_729770(ClientClass *client, int base_asset, float scale);	// 0x729770  // NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
+LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale);	// 0x729770  // NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
 RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale);	// 0x7294D0  // NAME 1 [id, kind, value, client, scale]: what 0x6FEF70 passes
 #include "..\shared\auth_product.h"
 // 0x731FA0 (cdecl, co.cpp's constructor): the object's lego root
@@ -42,7 +42,7 @@ ClientLegoRootClass::ClientLegoRootClass(ClientObjectClass &client_object) :
 		AuxData = Unknown_Find_Field<DeltaLegoClass>((DeltaContainer *)client_object.AuxData, name);
 		if (AuxData) {
 			unsigned int count = AuxData->Attachments.Get_Size();
-			Identifiers.resize(count);
+			AttachmentIDs.resize(count);
 		}
 	}
 }
@@ -59,7 +59,7 @@ ClientLegoRootClass::~ClientLegoRootClass(void)
 void ClientLegoRootClass::Unknown_1C(void)
 {
 	if (AuxData && AuxData->Unknown70 > 1) {
-		Update();
+		On_Aux_Data_Changed();
 	}
 	ClientLegoImplClass::Unknown_1C();
 }
@@ -74,7 +74,7 @@ void ClientLegoRootClass::On_Radius_Changed(void)
 
 
 
-void ClientLegoRootClass::Update(void)
+void ClientLegoRootClass::On_Aux_Data_Changed(void)
 {
 	FAIL_IF(!AuxData) return;
 	FAIL_IF(!AuxData->Is_Valid()) return;
@@ -107,7 +107,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	bool create = false;
 	bool data_changed = false;
 	DeltaAttachmentClass *attachment = (DeltaAttachmentClass *)AuxData->Attachments.Children[aux_data_index];
-	LegoIdentifierClass &id = Identifiers[aux_data_index];
+	LegoIdentifierClass &id = AttachmentIDs[aux_data_index];
 	RefCountPtr<LegoClass> lego;
 
 
@@ -146,7 +146,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		if (lego) {
 			ClientClass *client = Object->Client;
 			FAIL_IF(!client) return;
-			Unknown729990Struct model = Unknown_729770(client, attachment->Assets.Value, Get_Scale());
+			LegoModelInfoStruct model = Unknown_729770(client, attachment->Assets.Value, Get_Scale());
 			if (!model.Model || model.AssetId < 0) {
 				Remove(id);
 				return;

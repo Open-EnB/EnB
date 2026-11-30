@@ -9,7 +9,7 @@
 #include "matrix3d.h"
 #include <math.h>
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;	// NAME 1: neutral (D10): the client's 0xBDB1C0 (seed 0x1105, initialiser 0x444240; its home file is unknown)
+extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: neutral (D10): the client's 0xBDB1C0 (seed 0x1105, initialiser 0x444240; its home file is unknown)
 Matrix3D Unknown_82ECB0(const Vector3 &dir, const Vector3 &pos);	// 0x82ECB0 (a frame along dir at pos; its file is unknown)  // NAME 1 [dir, pos]: what the placements pass
 
 // 0x7979A0
@@ -188,7 +188,7 @@ void CameraController02Class::Unknown_7981B0()
 	} else {
 		dir = tm.Get_X_Vector();
 	}
-	float angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
+	float angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
 	float back = angle + 3.1415927f;
 	float range = CameraManagerClass::Unknown_79B6B0();
 	float s = WWMath::Sin(angle);
@@ -211,7 +211,7 @@ void CameraController02Class::Unknown_7981B0()
 		((CameraModule79C8E0Class *)Unknown0C)->Position = second;
 	}
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
+	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
 
@@ -228,8 +228,8 @@ void CameraController02Class::Unknown_798570()
 		Vector3 pos = tm.Get_Translation();
 		dist = (dest->Unknown_24() - pos).Length();
 	}
-	angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
-	if (Unknown_BDB1C0(0, 1)) {
+	angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
+	if (The_Camera_Random(0, 1)) {
 		angle += 3.1415927f;
 	}
 	float s = WWMath::Sin(angle);
@@ -240,7 +240,7 @@ void CameraController02Class::Unknown_798570()
 	Matrix3D frame = Unknown_82ECB0(tm.Get_X_Vector(), tm.Get_Translation());
 	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
+	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
 
@@ -257,8 +257,8 @@ void CameraController02Class::Unknown_7987F0()
 	} else {
 		dir = tm.Get_X_Vector();
 	}
-	float angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 0.62831855f;
-	if (Unknown_BDB1C0(0, 1)) {
+	float angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
+	if (The_Camera_Random(0, 1)) {
 		angle += 3.1415927f;
 	}
 	float speed = Client->Get_Avatar()->Unknown_2C().Length();
@@ -271,7 +271,7 @@ void CameraController02Class::Unknown_7987F0()
 	Matrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());
 	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
+	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
 }

@@ -199,7 +199,7 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 
 // @0x75FB00
 // NOT EXACT: field-offset (explain.py; 0.84): FP operand order only: the client evaluates the inlined Matrix3::Rotate_Vector rows (Compute_Point) and Matrix3D::Inverse_Transform_Vector in another order than the tree's wwmath forms
-void ENBSceneClass::Unknown_75FB00(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
+void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
 {
 	Vector3 points[16];
 	int count = 0;

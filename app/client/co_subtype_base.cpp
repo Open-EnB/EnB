@@ -29,10 +29,10 @@ float ClientProximityObjectClass::Get_Radius()
 }
 
 // 0x70DCF0
-void ClientProximityObjectClass::Set_Radius(float value)
+void ClientProximityObjectClass::Set_Radius(float radius)
 {
-	DynamicObjectClass::Unknown04 = value;
-	ClientObjectClass::Set_Radius(value);
+	DynamicObjectClass::Unknown04 = radius;
+	ClientObjectClass::Set_Radius(radius);
 }
 
 // 0x70DD20
@@ -74,31 +74,31 @@ float ClientProximityObjectClass::Unknown_Dyn44()
 // 0x70DE80
 Vector3 ClientProximityObjectClass::Unknown_Dyn48()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_Translation());
+	return(Transforms[Unknown_BE350C ^ 1].Get_Translation());
 }
 
 // 0x70DEC0
 Vector3 ClientProximityObjectClass::Unknown_Dyn4C()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector());
 }
 
 // 0x70DF00
 Matrix3D ClientProximityObjectClass::Unknown_Dyn50()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1]);
+	return(Transforms[Unknown_BE350C ^ 1]);
 }
 
 // 0x70DF90
 Vector3 ClientProximityObjectClass::Unknown_Dyn54()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector());
 }
 
 // 0x70DFD0
 float ClientProximityObjectClass::Unknown_Dyn58()
 {
-	return(Unknown1AC[Unknown_BE350C ^ 1].Get_X_Vector().Length());
+	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector().Length());
 }
 
 // 0x70E040
@@ -120,7 +120,7 @@ ClientProximityObjectClass::~ClientProximityObjectClass()
 // 0x70E150
 void ClientProximityObjectClass::Unknown_20()
 {
-	Matrix3D &tm = Unknown1AC[Unknown_BE350C];
+	Matrix3D &tm = Transforms[Unknown_BE350C];
 	tm = Unknown_4C();
 	ClientObjectClass::Unknown_20();
 }

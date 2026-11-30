@@ -22,11 +22,11 @@
 
 class SceneClass;
 
-class Bar2DClass : public DynamicMeshClass  // NAME 2 [Bar2DClass]: bar2d.cpp's class (the file name, Westwood's Class suffix, Rectangle3DClass's precedent)
+class Bar2DClass : public DynamicMeshClass  // NAME 3 agree qwen+sonnet: bar2d.cpp's class (the file name, Westwood's Class suffix, Rectangle3DClass's precedent)
 {
 public:
 	Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &color3,
-		float height, float width, float x, float y, float percent, float rate, int orientation);	// 0x6B6900: x, y in 0..1 of the screen; orientation 1-3 turns it by 180, 90, 270 degrees  // NAME 2 [color0..3, height, width, x, y, percent, rate, orientation]: what it does with them
+		float height, float width, float x, float y, float percent, float rate, int orientation);	// 0x6B6900: x, y in 0..1 of the screen; orientation 1-3 turns it by 180, 90, 270 degrees  // NAME 3 agree qwen+sonnet [color0..3 2 builder, height 2 builder, width 2 builder, x 2 builder, y 2 builder, percent 2 builder, rate 2 builder, orientation 2 builder]: what it does with them
 	Bar2DClass(const Bar2DClass &src);							// 0x6B74D0: G_ASSERT(0)
 	Bar2DClass &operator=(const Bar2DClass &that);				// 0x6B75C0: G_ASSERT(0)
 	virtual ~Bar2DClass();										// 0x6B7770
@@ -46,7 +46,7 @@ protected:
 	float Rate;													// +0xF4: the constructor's rate / 1000 (per millisecond)  // NAME 2: what it is
 	AccelClass Percent;											// +0xF8  // NAME 2: what it holds
 	float Width;												// +0x108: twice the constructor's width  // NAME 2: what it is
-	float Height;												// +0x10C: twice the constructor's height  // NAME 2: what it is
+	float Height;												// +0x10C: twice the constructor's height  // NAME 3 agree qwen+sonnet: what it is
 	Vector4 Color0;												// +0x110: the start of the filled part  // NAME 2: Set_Colors' order
 	Vector4 Color1;												// +0x120: the fill edge of the filled part  // NAME 2: Set_Colors' order
 	Vector4 Color2;												// +0x130: the fill edge of the empty part  // NAME 2: Set_Colors' order

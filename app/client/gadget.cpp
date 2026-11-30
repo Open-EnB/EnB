@@ -43,7 +43,7 @@ void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0
 bool Unknown_42EA80(KernelEventClass *event);						// 0x42EA80 (the queue's next event, kept)  // NAME 1 [event]: neutral
 void Unknown_42E8A0(KernelEventClass *event);						// 0x42E8A0 (taken)  // NAME 1 [event]: neutral
 void Unknown_42ECF0(float *x, float *y);							// 0x42ECF0 (the pointer's position, 0..1)  // NAME 1 [x, y]: as scriptedmovie.cpp's
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a button down)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a button down)  // NAME 1 [button, arg]: neutral
 unsigned int Get_Milliseconds();										// (unknown_root.h's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
 

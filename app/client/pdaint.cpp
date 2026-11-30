@@ -456,14 +456,14 @@ void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
 void PDAInterface::Unknown_70(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Equipment"), (void *)7, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Cargo"), (void *)8, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Vault"), (void *)9, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Character"), (void *)10, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Missions"), (void *)11, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Nav Map"), (void *)12, 0);
-	manager->Add_Keys(&Unknown4C, std::string("Galaxy Map"), (void *)13, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Equipment"), (void *)7, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Cargo"), (void *)8, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Vault"), (void *)9, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Character"), (void *)10, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Missions"), (void *)11, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Nav Map"), (void *)12, 0);
+	manager->Add_Keys_To_List(&Unknown4C, std::string("Galaxy Map"), (void *)13, 0);
 }
 
 // 0x695110
@@ -471,14 +471,14 @@ void PDAInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys(&Unknown4C, std::string("Toggle Ping"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Equipment"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Cargo"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Vault"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Character"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Missions"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Nav Map"), 0);
-	manager->Remove_Keys(&Unknown4C, std::string("Galaxy Map"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Toggle Ping"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Equipment"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Cargo"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Vault"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Character"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Missions"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Nav Map"), 0);
+	manager->Remove_Keys_From_List(&Unknown4C, std::string("Galaxy Map"), 0);
 }
 
 // 0x695630

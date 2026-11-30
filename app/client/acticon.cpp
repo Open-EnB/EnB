@@ -31,7 +31,7 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 
 
-ActIconClass::ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
+WarpButtonClass::WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
 	Unknown_671300Class(robj, (int)bar, layer, 0, 0, 3),
 	Bar(Unknown_497300(bar)),
 	State(0),
@@ -50,7 +50,7 @@ ActIconClass::ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const Laye
 
 
 
-void ActIconClass::Set_State(int state, unsigned int end_time)
+void WarpButtonClass::Set_State(int state, unsigned int end_time)
 {
 	State = state;
 	unsigned int now = WW3D::Get_Sync_Time();
@@ -76,7 +76,7 @@ void ActIconClass::Set_State(int state, unsigned int end_time)
 }
 
 // 0x6762B0: the two colour calls in if / else (one shared return temporary, the call merged), not a ?: (D252)
-void ActIconClass::Unknown_AC()
+void WarpButtonClass::Unknown_AC()
 {
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	if (Flash > 0.0f) {
@@ -120,7 +120,7 @@ void ActIconClass::Unknown_AC()
 	}
 }
 
-void Unknown_6766E0(const char *filename)
+void Load_Actions(const char *filename)	// NAME 3 agree qwen+sonnet; was Unknown_6766E0
 {
 	INIClass ini;
 	ini.Load(filename);
@@ -144,7 +144,7 @@ void Unknown_6766E0(const char *filename)
 	Actions.Resize(count);
 }
 
-void Unknown_676A00()
+void Unload_Actions()	// NAME 3 agree qwen+sonnet; was Unknown_676A00
 {
 	for (int i = 0; i < Actions.Length(); i++) {
 		if (Actions[i]) {
@@ -154,7 +154,7 @@ void Unknown_676A00()
 }
 
 // 0x676A50 (no caller in the client)
-int Unknown_676A50()	// NAME 1: neutral (D10); it returns the entries' count
+int Get_Action_Count()	// NAME 3 agree qwen+sonnet; was Unknown_676A50: neutral (D10); it returns the entries' count
 {
 	return(Actions.Length());
 }

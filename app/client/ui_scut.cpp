@@ -489,10 +489,10 @@ void UIScutBarClass::Unknown_611300(ControlKeysManager *manager)
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Add_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(FirstId + lp), 0);
-		manager->Add_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(SecondId + lp), 0x1000);
-		manager->Add_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(FirstId + lp), 0x400);
-		manager->Add_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(SecondId + lp), 0x1400);
+		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(FirstId + lp), 0);
+		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, (void *)(SecondId + lp), 0x1000);
+		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(FirstId + lp), 0x400);
+		manager->Add_Keys_To_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), (void *)(SecondId + lp), 0x1400);
 	}
 }
 
@@ -504,11 +504,11 @@ void UIScutBarClass::Unknown_611710(ControlKeysManager *manager)
 	int slot = Bar * NUM_SHORTCUT_BUTTONS + 1;
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "Use Slot %d", lp + slot);
-		manager->Remove_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 1);
-		manager->Remove_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 0);
-		manager->Remove_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1000);
-		manager->Remove_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x400);
-		manager->Remove_Keys((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1400);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 1);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, name, 0);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1000);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x400);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Get_Owner()->Unknown4C, std::string(name), 0x1400);
 	}
 }
 

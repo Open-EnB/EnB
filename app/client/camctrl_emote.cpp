@@ -72,7 +72,7 @@ void EmoteCameraControllerClass::Update_Camera_Position()
 	}
 	Unknown0C->Position = pos;
 	Unknown0C->Unknown14 = true;
-	Unknown0C->Unknown18 = Client->AvatarID;
+	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
 

@@ -14,7 +14,7 @@
 **	The built-in font (0xB8DBF8, 0x16F2 bytes): font style 0 and DefaultFont's data. The client keeps it in .data,
 **	the font file's own size word first.
 */
-unsigned char DefaultFontData[0x16F2] = {											// NAME 2 [DefaultFontData]: the file's name (deffont) and FontData[0]
+unsigned char DefaultFontData[0x16F2] = {											// NAME 3 agree qwen+sonnet: the file's name (deffont) and FontData[0]
 	0xF2,0x16,0x00,0x05,0x0E,0x00,0x14,0x00,0xD8,0x01,0xBA,0x02,0x2E,0x15,0x12,0x10,
 	0x00,0xE1,0x0B,0x0A,0xBA,0x02,0xD6,0x02,0xBA,0x02,0x03,0x03,0xBA,0x02,0xBA,0x02,
 	0xBA,0x02,0xBA,0x02,0xBA,0x02,0xBA,0x02,0xBA,0x02,0xBA,0x02,0xBA,0x02,0xBA,0x02,
@@ -396,7 +396,7 @@ char const * FontNames[STYLE_COUNT] = {												// NAME 2 [FontNames]: FontDa
 	"Small_ft.fnt",
 };
 
-ConvertClass * Converter = NULL;													// NAME 1 [Converter]: 0xBE64A4, ConvertClass(Palette, Unknown_B8F870, ...)
+ConvertClass * Converter = NULL;													// NAME 1 [Converter]: 0xBE64A4, ConvertClass(Palette, Default_Palette, ...)
 int RemapSizes[REMAP_COUNT];														// NAME 1 [RemapSizes]: 0xBE6438, each Remaps row's byte count
 unsigned char * Remaps[REMAP_COUNT];												// NAME 1 [Remaps]: 0xBE63CC, fontpal.pcx's rows (byte 0 = 0)
 void * FontData[STYLE_COUNT];														// the client's assert '!FontData[style]' (0xBE63B8)
@@ -455,7 +455,7 @@ WWFontClass DefaultFont(DefaultFontData);											// NAME 2 [DefaultFont]: 0xB
 
 /*
 **	Start-up (0x6832C0, called by 0x526DE0): the font files into FontData, fontpal.pcx's palette into Palette and
-**	its rows into Remaps, the converter from Palette to Unknown_B8F870.
+**	its rows into Remaps, the converter from Palette to Default_Palette.
 */
 void Unknown_6832C0(void)
 {
@@ -498,7 +498,7 @@ void Unknown_6832C0(void)
 	surface->Unlock();
 	delete surface;
 
-	Converter = new ConvertClass(Palette, (PaletteClass const &)Unknown_B8F870, BSurface(16, 16, 1));
+	Converter = new ConvertClass(Palette, (PaletteClass const &)Default_Palette, BSurface(16, 16, 1));
 	DefaultFont.Set_XSpacing(-1);
 }
 
@@ -635,7 +635,7 @@ unsigned char * Unknown_683AC0(float val_norm, int type, unsigned char * remap)
 **	The default palette (0xB8F870), WW3D::Init's and the converter's screen palette; 0x684E00 replaces it from
 **	fontpal.pcx (6-bit components).
 */
-char Unknown_B8F870[768] = {														// NAME 1 [Unknown_B8F870]: neutral (D10), as app/main declares it
+char Default_Palette[768] = {														// NAME 3 agree qwen+sonnet; was Unknown_B8F870: neutral (D10), as app/main declares it
 	0x00,0x00,0x00,0x2A,0x00,0x2A,0x00,0x2A,0x2A,0x00,0x2A,0x00,0x16,0x3F,0x15,0x3F,
 	0x3F,0x15,0x3F,0x15,0x15,0x2A,0x15,0x00,0x2A,0x00,0x00,0x15,0x3F,0x3F,0x14,0x14,
 	0x3F,0x00,0x00,0x2A,0x00,0x00,0x00,0x15,0x15,0x15,0x2A,0x2A,0x2A,0x3F,0x3F,0x3F,
@@ -687,7 +687,7 @@ char Unknown_B8F870[768] = {														// NAME 1 [Unknown_B8F870]: neutral (D
 };
 
 /*
-**	Loads fontpal.pcx's palette into Unknown_B8F870 once (0x684E00, called by 0x526DE0 before WW3D::Init and by the
+**	Loads fontpal.pcx's palette into Default_Palette once (0x684E00, called by 0x526DE0 before WW3D::Init and by the
 **	start-up).
 */
 void Load_Default_Palette(void)
@@ -704,7 +704,7 @@ void Load_Default_Palette(void)
 			}
 			unsigned char * pal = palette;
 			for (int index = 0; index < 768; index++) {
-				Unknown_B8F870[index] = (char)(pal[index] >> 2);
+				Default_Palette[index] = (char)(pal[index] >> 2);
 			}
 		}
 		loaded = 1;
@@ -724,7 +724,7 @@ void Load_Default_Palette(void)
 **	The asserts sit on the client's lines: 466 / 481 (start-up), 586 (Load_Alloc_Data, inlined into the start-up
 **	too), 607-609 / 627 (0x683AC0).
 **	Data: DefaultFontData 0xB8DBF8, FontNames 0xB8F2EC ("" first: the loop reads FontNames[style] from 0xB8F2F0),
-**	0x49C zero bytes at 0xB8F300 that nothing references (not reproduced), the literals, Unknown_B8F870. BSS: 0xBE6098
+**	0x49C zero bytes at 0xB8F300 that nothing references (not reproduced), the literals, Default_Palette. BSS: 0xBE6098
 **	DefaultFont, 0xBE60B8 Palette, 0xBE63B8 FontData[5], 0xBE63CC Remaps[27], 0xBE6438 RemapSizes[27], 0xBE64A4
 **	Converter, 0xBE6578 0x684E00's flag.
 */

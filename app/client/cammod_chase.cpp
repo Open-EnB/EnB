@@ -28,7 +28,7 @@ void ChaseCameraModuleClass::Start()
 	Unknown34 = true;
 	ClientObjectClass *obj = Client->Find_Object(ObjectID);
 	FAIL_IF(!obj) {return;}
-	if (Unknown1C) {
+	if (HideObject) {
 		obj->Unknown_6F3BF0(true);
 	}
 	CameraModuleClass::Start();
@@ -48,7 +48,7 @@ void ChaseCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_qua
 void ChaseCameraModuleClass::Stop()
 {
 	Unknown34 = false;
-	if (Unknown1C) {
+	if (HideObject) {
 		ClientObjectClass *obj = Client->Find_Object(ObjectID);
 		if (obj) {
 			obj->Unknown_6F3BF0(false);
@@ -100,12 +100,12 @@ void ChaseCameraModuleClass::Set_Elevation_Offset(float offset)
 // 0x79BEF0
 void ChaseCameraModuleClass::Unknown_79BEF0(bool hidden)
 {
-	if (Unknown1C != hidden) {
-		Unknown1C = hidden;
+	if (HideObject != hidden) {
+		HideObject = hidden;
 		if (Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
-				obj->Unknown_6F3BF0(Unknown1C);
+				obj->Unknown_6F3BF0(HideObject);
 			}
 		}
 	}
@@ -115,14 +115,14 @@ void ChaseCameraModuleClass::Unknown_79BEF0(bool hidden)
 void ChaseCameraModuleClass::Set_Target_ID(int id)
 {
 	if (ObjectID != id) {
-		if (Unknown1C && Unknown34) {
+		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
 				obj->Unknown_6F3BF0(false);
 			}
 		}
 		ObjectID = id;
-		if (Unknown1C && Unknown34) {
+		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(id);
 			if (obj) {
 				obj->Unknown_6F3BF0(true);

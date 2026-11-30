@@ -26,8 +26,8 @@ public:
 	Vector3 Unknown18;									// +0x18
 	Vector3 Unknown24;									// +0x24
 	Vector3 Unknown30;									// +0x30
-	Quaternion Unknown3C;								// +0x3C
-	Quaternion Unknown4C;								// +0x4C
+	Quaternion StartRotation;								// +0x3C	// NAME 3 agree qwen+sonnet; was Unknown3C
+	Quaternion EndRotation;								// +0x4C	// NAME 3 agree qwen+sonnet; was Unknown4C
 	bool Unknown5C;										// +0x5C (the start clears it)
 };
 

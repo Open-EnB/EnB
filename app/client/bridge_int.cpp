@@ -104,7 +104,7 @@ void BridgeInterface::Unknown_00(ObserverSubjectClass *subject, void *event)
 }
 
 // 0x53B670
-void BridgeInterface::Get_Hit(const Vector3 &hit)
+void BridgeInterface::On_Hit(const Vector3 &hit)
 {
 	if (Scene) {
 		HitOffset = hit * HitScale;
@@ -116,13 +116,13 @@ void BridgeInterface::Get_Hit(const Vector3 &hit)
 }
 
 // 0x53B710
-void BridgeInterface::Start_Warp()
+void BridgeInterface::On_Warp_Done()
 {
 	Play_Animation(ANIM_START_WARP, 1.0f, 0, -1);
 }
 
 // 0x53B740
-void BridgeInterface::Stop_Hard()
+void BridgeInterface::On_Warp_Wait()
 {
 	Play_Animation(ANIM_STOP_HARD, 1.0f, 0, -1);
 }
@@ -223,7 +223,7 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 			BridgeName = "t_i_bridge";
 			break;
 	}
-	Mesh->Unknown_5B8850(BridgeName, 1);
+	Mesh->Load_Model(BridgeName, 1);
 	if (Mesh->InterfaceMesh) {
 		AvatarDescriptionClass pilot(*desc);
 		pilot.Personality = pilot.Gender ? 9 : 8;

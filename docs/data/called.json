@@ -2784,6 +2784,12 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
+"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"0xBE7BF8"
+],
+"data:?Default_Palette@@3PADA": [
+"0xB8F870"
+],
 "data:?DeltaUnknownCounter@@3HA": [
 "0xBE3B44"
 ],
@@ -2823,7 +2829,7 @@
 "data:?GlobalErrorStrings@@3PAPADA": [
 "0xBB25F0"
 ],
-"data:?GutterColors@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorSetStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorSetStruct@@@2@@std@@A": [
+"data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
 "0xBE70E8"
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
@@ -3032,6 +3038,9 @@
 ],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
+],
+"data:?The_Camera_Random@@3VRandom4Class@@A": [
+"0xBDB1C0"
 ],
 "data:?ThumbnailEnabled@WW3D@@0_NA": [
 "0xBB9654"
@@ -3267,9 +3276,6 @@
 "data:?Unknown_B8D448@@3HB": [
 "0xB8D448"
 ],
-"data:?Unknown_B8F870@@3PADA": [
-"0xB8F870"
-],
 "data:?Unknown_B93ACC@@3PAHA": [
 "0xB93ACC"
 ],
@@ -3381,9 +3387,6 @@
 "data:?Unknown_BDB1B8@@3VRandom3Class@@A": [
 "0xBDB1B8"
 ],
-"data:?Unknown_BDB1C0@@3VRandom4Class@@A": [
-"0xBDB1C0"
-],
 "data:?Unknown_BDBB84@@3VRandomClass@@A": [
 "0xBDBB84"
 ],
@@ -3474,7 +3477,7 @@
 "data:?Unknown_C404F8@@3_NA": [
 "0xC404F8"
 ],
-"data:?UseCount@CFactionDatabaseClass@@0HA": [
+"data:?UseCount@FactionDatabaseClass@@0HA": [
 "0xBE8B24"
 ],
 "data:?ZFar@DX8Wrapper@@1MA": [
@@ -3528,9 +3531,6 @@
 "data:?_DefaultSIM@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
 "0xBE7C30"
 ],
-"data:?_DefaultUser@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
-"0xBE7BF8"
-],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [
 "0xB6F408"
 ],
@@ -3549,7 +3549,7 @@
 "data:?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A": [
 "0xBE5980"
 ],
-"data:?_Factions@CFactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@CFactionDatabaseClass@@@2@@std@@A": [
+"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@A": [
 "0xBE8B08"
 ],
 "data:?_Fpz@std@@3_JB": [

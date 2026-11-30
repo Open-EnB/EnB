@@ -40,7 +40,7 @@ BuffInfoClass::~BuffInfoClass()
 
 
 
-BuffDatabaseClass::BuffDatabaseClass() : Buffs(0)
+BuffDatabaseClass::BuffDatabaseClass() : BuffMap(0)
 {
 	INIClass ini("buffdef.ini");
 	if (!ini.Is_Loaded()) {
@@ -77,7 +77,7 @@ BuffDatabaseClass::BuffDatabaseClass() : Buffs(0)
 				delete def;
 				Message_Info("Buff Database", "", __FILE__, __LINE__, "Duplicate buff type definition encountered");
 			} else {
-				Buffs[std::string(def->Type)] = def;
+				BuffMap[std::string(def->Type)] = def;
 			}
 		}
 		index++;
@@ -87,10 +87,10 @@ BuffDatabaseClass::BuffDatabaseClass() : Buffs(0)
 BuffDatabaseClass::~BuffDatabaseClass()
 {
 	std::hash_map<std::string, BuffInfoClass *>::iterator i;
-	for (i = Buffs.begin(); i != Buffs.end(); ++i) {
+	for (i = BuffMap.begin(); i != BuffMap.end(); ++i) {
 		delete (*i).second;
 	}
-	Buffs.clear();
+	BuffMap.clear();
 }
 
 void BuffDatabaseClass::Set_Instance(BuffDatabaseClass *database)
@@ -100,8 +100,8 @@ void BuffDatabaseClass::Set_Instance(BuffDatabaseClass *database)
 
 BuffInfoClass *BuffDatabaseClass::Find(const char *type)
 {
-	std::hash_map<std::string, BuffInfoClass *>::iterator i = Buffs.find(type);
-	if (i == Buffs.end()) return 0;
+	std::hash_map<std::string, BuffInfoClass *>::iterator i = BuffMap.find(type);
+	if (i == BuffMap.end()) return 0;
 	return (*i).second;
 }
 
@@ -110,7 +110,7 @@ BuffInfoClass *BuffDatabaseClass::Find(const char *type)
 **
 **	client.exe 0x676CD0-0x677660 (then the table's instances to 0x678420): BuffInfoClass's constructor
 **	0x676CD0 (nstrdup of the four strings) and destructor 0x676D40, the database's constructor 0x676DB0
-**	(the table built as Buffs(0): the client pushes 0 to the out-of-line three-argument table
+**	(the table built as BuffMap(0): the client pushes 0 to the out-of-line three-argument table
 **	constructor, the identical copies 0x450DB0 / 0x4E5B90 / 0x502200 / 0x6778A0), the destructor 0x677410,
 **	Set_Instance 0x677640 (0xBE6014) and Find 0x677660 (identical bytes to tutorial_manager.cpp's
 **	0x6AD230). The constructor reads sections BUFF-0, BUFF-1, ... until one is missing; the reports sit

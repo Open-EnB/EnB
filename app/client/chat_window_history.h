@@ -22,7 +22,7 @@ class ChatLineData : public RefCountClass  // NAME 5: thunk order A, binary.md 5
 {
 public:
 	ChatLineData(int id, const std::string &text, const Vector3 &color, bool first, bool last) :  // NAME 2 [id, text, color, first, last]: what they fill
-		Unknown08(id),
+		ID(id),
 		Text(text),
 		Color(color),
 		Unknown29(false)
@@ -36,13 +36,13 @@ public:
 
 	bool Is_Null() const { return (Flags & 0x10) != 0; }  // the asserts' Is_Null (bit 4)
 	bool Is_Last() const { return (Flags & 4) != 0; }  // the assert's (bit 2)
-	bool Is_First() const { return (Flags & 2) != 0; }  // NAME 2: 0x682770's walk back stops at it (bit 1)
+	bool Is_First() const { return (Flags & 2) != 0; }  // NAME 3 agree qwen+sonnet: 0x682770's walk back stops at it (bit 1)
 	bool Is_Bit_3() const { return (Flags & 8) != 0; }  // NAME 1: neutral (D10)
 	void Set_Flag_1() { Flags |= 1; }  // NAME 1: neutral (D10)
 	void Set_Bit_3() { if ((Flags & 8) != 8) { Flags |= 8; Flags |= 1; } }  // NAME 1: neutral (D10)
-	int Unknown08;  // +0x08  // NAME 1: neutral (D10)
+	int ID;  // +0x08  // NAME 3 agree qwen+sonnet; was Unknown08: neutral (D10)
 	std::string Text;  // +0x0C  // NAME 2: a string, the line's own
-	Vector3 Color;  // +0x1C: 0x680320's FontSys::Set_Color  // NAME 2: what it holds
+	Vector3 Color;  // +0x1C: 0x680320's FontSys::Set_Color  // NAME 3 agree qwen+sonnet: what it holds
 	union {
 		unsigned char Flags;  // +0x28: bit 2 the asserts' Is_Last  // NAME 2: what it holds
 		struct {
@@ -70,23 +70,23 @@ public:
 
 	void Set_Font(const RefCountPtr<Font32Bit> &font);  // 0x6817A0  // NAME 2: calls the splitter's Set_Font
 
-	const RefCountPtr<ChatLineData> &Unknown_682730(unsigned int index);  // 0x682730  // NAME 1 [index]: neutral (D10)
-	const RefCountPtr<ChatLineData> &Unknown_682770(unsigned int index);  // 0x682770 (lines 412, 418)  // NAME 1 [index]: neutral (D10)
+	const RefCountPtr<ChatLineData> &Unknown_682730(unsigned int index);  // 0x682730  // NAME 3 agree qwen+sonnet [index]: neutral (D10)
+	const RefCountPtr<ChatLineData> &Unknown_682770(unsigned int index);  // 0x682770 (lines 412, 418)  // NAME 3 agree qwen+sonnet [index]: neutral (D10)
 	int Unknown_682840();  // 0x682840  // NAME 1: neutral (D10)
 	int Unknown_682880();  // 0x682880  // NAME 1: neutral (D10)
 	void Unknown_681DB0();  // 0x681DB0  // NAME 1: neutral (D10)
 	void Unknown_6818C0();  // 0x6818C0  // NAME 1: neutral (D10)
 
 	std::vector< RefCountPtr<ChatLineData> > History;  // +0x04 (the asserts' History)
-	FontSplitStringClass Splitter;  // +0x14  // NAME 2: its class
-	RefCountPtr<ChatLineData> NullLine;  // +0x40  // NAME 2: 0x682770's not-found return
+	FontSplitStringClass Splitter;  // +0x14  // NAME 3 agree qwen+sonnet: its class
+	RefCountPtr<ChatLineData> NullLine;  // +0x40  // NAME 3 agree qwen+sonnet: 0x682770's not-found return
 	int Unknown44;  // +0x44  // NAME 1: neutral (D10)
-	unsigned int Unknown48;  // +0x48  // NAME 1: neutral (D10)
-	int Unknown4C;  // +0x4C  // NAME 1: neutral (D10)
-	unsigned int Unknown50;  // +0x50  // NAME 1: neutral (D10)
+	unsigned int MaxLines;  // +0x48  // NAME 3 agree qwen+sonnet; was Unknown48: neutral (D10)
+	int ScrollOffset;  // +0x4C  // NAME 3 agree qwen+sonnet; was Unknown4C: neutral (D10)
+	unsigned int VisibleLines;  // +0x50  // NAME 3 agree qwen+sonnet; was Unknown50: neutral (D10)
 	unsigned int Unknown54;  // +0x54  // NAME 1: neutral (D10)
 	int Unknown58;  // +0x58  // NAME 1: neutral (D10)
-	bool Unknown5C;  // +0x5C  // NAME 1: neutral (D10)
+	bool PageMode;  // +0x5C  // NAME 3 agree qwen+sonnet; was Unknown5C: neutral (D10)
 };
 
 #endif

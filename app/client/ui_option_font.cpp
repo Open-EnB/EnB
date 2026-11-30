@@ -408,7 +408,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 				if (dot) {
 					*dot = '\0';
 				}
-				text->Unknown_6CE420(0, "Select Font (%s)", file_name);
+				text->Set_Text(0, "Select Font (%s)", file_name);
 				if (dot) {
 					*dot = '.';
 				}
@@ -422,7 +422,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			}
 			float scale = fontDatabase->Get_Scale(FontNames[Selected].c_str());
 			if (text) {
-				text->Unknown_6CE420(0, "Scale Font (%1.1f)", scale);
+				text->Set_Text(0, "Scale Font (%1.1f)", scale);
 			}
 			float position = (scale - 0.5f) / step;
 			slider->Set_Value(position, false);
@@ -434,7 +434,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			}
 			int spacing = fontDatabase->Get_Spacing(FontNames[Selected].c_str());
 			if (text) {
-				text->Unknown_6CE420(0, "Letter Spacing (%1d)", spacing);
+				text->Set_Text(0, "Letter Spacing (%1d)", spacing);
 			}
 			slider->Set_Value((float)(spacing + 3), false);
 			break;
@@ -445,7 +445,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			}
 			int value = fontDatabase->Get_Unknown98(FontNames[Selected].c_str());
 			if (text) {
-				text->Unknown_6CE420(0, "Line Spacing (%1d)", value);
+				text->Set_Text(0, "Line Spacing (%1d)", value);
 			}
 			slider->Set_Value((float)(value + 12), false);
 			break;

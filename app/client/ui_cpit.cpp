@@ -150,7 +150,7 @@ void Unknown_57D6C0(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orie
 // The cockpit's five buttons: gd_text_editor.cpp's object (the turn buttons), gd_uiback.cpp's (the thrust buttons), and acticon.cpp's warp button
 #include "unknown_671300.h"
 #include "gd_uiback.h"
-#include "acticon.h"	// ActIconClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
+#include "acticon.h"	// WarpButtonClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
 
 
 
@@ -203,7 +203,7 @@ void Unknown_57D6C0(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orie
 
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
-class CtrnGadgetClass : public GadgetClass { public: CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Is_Over(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 2 d24: ctrngadg.h's (D24 class-from-file)
+class CockpitCameraGadgetClass : public GadgetClass { public: CockpitCameraGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Is_Over(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 3 agree qwen+sonnet [CockpitCameraGadgetClass, Is_Over 2 d24, Unknown30 2 d24]; was CtrnGadgetClass: ctrngadg.h's (D24 class-from-file)
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: neutral
 
@@ -293,7 +293,7 @@ void CockpitInterface::Unknown_54()
 	Unknown0AC->Set_Last_Sort_Group(true);
 	Unknown0AC->Set_Sort_Order(1000);
 	Unknown_5BB4F0(Unknown0AC);
-	GadgetClass *gadget = new CtrnGadgetClass(0, 0, 640, 480, Client);
+	GadgetClass *gadget = new CockpitCameraGadgetClass(0, 0, 640, 480, Client);
 	gadget->Set_Last_Sort_Group(true);
 	gadget->Unknown_65FFC0(-1, Unknown0AC);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
@@ -318,7 +318,7 @@ void CockpitInterface::Unknown_54()
 
 	RenderObjClass *object = InterfaceMesh->Get_Sub_Object_By_Name("WARP");
 	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object_By_Name("WARP_BAR");
-	Unknown0B4 = new ActIconClass(object, uv, Layer);
+	Unknown0B4 = new WarpButtonClass(object, uv, Layer);
 	Unknown64.Unknown_6870E0(Unknown0B4, 1, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0B4, "UI_CPIT", "WARP");
 	Unknown_5BB4F0(Unknown0B4);
@@ -621,48 +621,48 @@ void CockpitInterface::Unknown_70(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Stop", (void *)13, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)9, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)13, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)8, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)13, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", (void *)10, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Forward Lock", (void *)11, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Move Backward Lock", (void *)12, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)20, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)21, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)19, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)21, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)16, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)18, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)17, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)18, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)2, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Stop", (void *)13, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)9, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)8, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward", (void *)13, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", (void *)10, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", (void *)11, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", (void *)12, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)20, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, "Tilt Down", (void *)21, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)19, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), (void *)21, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)16, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)17, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), (void *)18, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)2, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
 void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Stop", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Backward", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Backward", 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Forward", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Forward", 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Forward Lock", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Move Backward Lock", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, "Tilt Down", 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Tilt Down"), 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Stop", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward", 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward", 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Toggle", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Forward Lock", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Move Backward Lock", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, "Tilt Down", 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Down"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Tilt Up"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Left"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Turn Right"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Warp"), 0x1000);
 }
 
 
@@ -1394,7 +1394,7 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 						if (time) Unknown0B4->Set_State(4, time->Value.Get());
 						Unknown0B4->Unknown_A4(0);
 						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
-						if (client && client->Bridge) client->Bridge->Stop_Hard();
+						if (client && client->Bridge) client->Bridge->On_Warp_Wait();
 						Unknown174->Set_Hidden(true);
 						break;
 					}
@@ -1414,7 +1414,7 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 						Unknown0B4->Unknown_A4(1.0f);
 						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Unknown_6E32E0(2, 1.0f, 0);
 						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
-						if (client && client->Bridge) client->Bridge->Start_Warp();
+						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
 					}
 				}

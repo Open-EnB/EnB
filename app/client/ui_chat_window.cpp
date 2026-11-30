@@ -22,7 +22,7 @@
 class ChatGadgetClass : public TextGadgetClass	// chatgadg.h
 {
 public:
-	void Unknown_65E7C0(bool reply);					// 0x65E7C0 (slot +0xAC's)  // NAME 1 [reply]: as chatgadg.h
+	void Unknown_65E7C0(bool reply);					// 0x65E7C0 (slot +0xAC's)  // NAME 3 agree qwen+sonnet [reply]: as chatgadg.h
 	void Unknown_65EBF0(char *buffer, int size, int &cursorpos, bool &insert);	// 0x65EBF0: the text, the cursor position and the insert mode  // NAME 1 [buffer, size, cursorpos, insert]: what 0x571470 does with them
 };
 
@@ -329,11 +329,11 @@ void ChatWindowInterface::Unknown_70(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), (void *)2, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), (void *)3, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), (void *)4, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), (void *)5, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), (void *)6, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), (void *)2, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), (void *)3, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), (void *)4, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), (void *)5, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), (void *)6, 0);
 }
 
 // 0x5708F0
@@ -341,11 +341,11 @@ void ChatWindowInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Up"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Chat Page Down"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Up"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Scroll Chat Down"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Toggle Chat Window"), 0);
 }
 
 // 0x570CD0
@@ -355,7 +355,7 @@ void ChatWindowInterface::Unknown_A4()
 	Unknown_571470(true);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		ChatWinStruct *chat_win = *it; Unknown_571A70(chat_win);
-		chat_win->ChatWindow->Unknown_6804E0(chat_win->Rect);
+		chat_win->ChatWindow->Set_Rect(chat_win->Rect);
 	}
 }
 
@@ -552,14 +552,14 @@ void ChatWindowInterface::Scroll_Down(int lines, unsigned int index)
 void ChatWindowInterface::Page_Up(int pages, unsigned int index)
 {
 	ChatWindowClass *chat_win = Unknown_571810(index);
-	if (chat_win) chat_win->Scroll(chat_win->Unknown48 * pages);
+	if (chat_win) chat_win->Scroll(chat_win->MaxLines * pages);
 }
 
 // 0x571950
 void ChatWindowInterface::Page_Down(int pages, unsigned int index)
 {
 	ChatWindowClass *chat_win = Unknown_571810(index);
-	if (chat_win) chat_win->Scroll(-(int)(chat_win->Unknown48 * pages));
+	if (chat_win) chat_win->Scroll(-(int)(chat_win->MaxLines * pages));
 }
 
 

@@ -56,7 +56,7 @@ extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, a
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: as ui_avatar_cust.cpp's
-bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: as ui_avatr.cpp's
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
@@ -528,7 +528,7 @@ void StarbaseInterface::Unknown_63B5A0()
 		}
 	}
 	if (client->Mouse->Unknown_515320() != 2 && !busy) {
-		client->Mouse->Unknown_515120(2);
+		client->Mouse->Set_Cursor(2);
 	}
 	UnknownB0->Unknown_6A0E50();
 }
@@ -600,7 +600,7 @@ void StarbaseInterface::Unknown_641B70()
 #include "random.h"
 #include "aux_group.h"
 #include "..\shared\auxdata\auxdata.h"
-extern RandomClass Unknown_BDBB84; extern Random4Class Unknown_BDB1C0;	// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, as camctrl_dock.cpp's
+extern RandomClass Unknown_BDBB84; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random]; was Unknown_BDB1C0: 0xBDB1C0, as camctrl_dock.cpp's
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 static const char *Unknown_B8A8B0[10] = { "terren_space_ship_dock_1.wav", "jenquai_space_ship_dock_1.wav", "progen_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav" };	// NAME 1: neutral (D10)
 static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jenquai_space_ship_undock_1.wav", "progen_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav" };	// NAME 1: neutral (D10): the undocking sounds (0x638500)
@@ -1204,7 +1204,7 @@ void StarbaseInterface::Unknown_88()
 		}
 	}
 	if (client->Mouse->Unknown_515320() != 2 && !busy) {
-		client->Mouse->Unknown_515120(2);
+		client->Mouse->Set_Cursor(2);
 	}
 	UnknownB0->Unknown_6A0E50();
 }
@@ -1304,22 +1304,22 @@ void StarbaseInterface::Unknown_63C590()
 void StarbaseInterface::Unknown_70(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys(&Unknown4C, "Move Forward Toggle", (void *)0x1D, 0);
-	manager->Add_Keys(&Unknown4C, "First Person", (void *)0x1B, 0);
-	manager->Add_Keys(&Unknown4C, "Avatar Run", (void *)0x1C, 0);
-	manager->Add_Keys(&Unknown4C, "Move Backward", (void *)0x1F, 0);
-	manager->Add_Keys(&Unknown4C, "Move Backward", (void *)0x20, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Move Forward", (void *)0x21, 0);
-	manager->Add_Keys(&Unknown4C, "Move Forward", (void *)0x22, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Tilt Down", (void *)0x27, 0);
-	manager->Add_Keys(&Unknown4C, "Tilt Down", (void *)0x28, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Tilt Up", (void *)0x29, 0);
-	manager->Add_Keys(&Unknown4C, "Tilt Up", (void *)0x2A, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Turn Left", (void *)0x23, 0);
-	manager->Add_Keys(&Unknown4C, "Turn Left", (void *)0x24, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Turn Right", (void *)0x25, 0);
-	manager->Add_Keys(&Unknown4C, "Turn Right", (void *)0x26, 0x1000);
-	manager->Add_Keys(&Unknown4C, "Restore Camera", (void *)0x1E, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Move Forward Toggle", (void *)0x1D, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "First Person", (void *)0x1B, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Avatar Run", (void *)0x1C, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Move Backward", (void *)0x1F, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Move Backward", (void *)0x20, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Move Forward", (void *)0x21, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Move Forward", (void *)0x22, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Tilt Down", (void *)0x27, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Tilt Down", (void *)0x28, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Tilt Up", (void *)0x29, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Tilt Up", (void *)0x2A, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Turn Left", (void *)0x23, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Turn Left", (void *)0x24, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Turn Right", (void *)0x25, 0);
+	manager->Add_Keys_To_List(&Unknown4C, "Turn Right", (void *)0x26, 0x1000);
+	manager->Add_Keys_To_List(&Unknown4C, "Restore Camera", (void *)0x1E, 0);
 }
 
 
@@ -1328,22 +1328,22 @@ void StarbaseInterface::Unknown_70(ControlKeysManager *manager)
 void StarbaseInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys(&Unknown4C, "Move Forward Toggle", 0);
-	manager->Remove_Keys(&Unknown4C, "First Person", 0);
-	manager->Remove_Keys(&Unknown4C, "Avatar Run", 0);
-	manager->Remove_Keys(&Unknown4C, "Move Backward", 0);
-	manager->Remove_Keys(&Unknown4C, "Move Backward", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Move Forward", 0);
-	manager->Remove_Keys(&Unknown4C, "Move Forward", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Tilt Down", 0);
-	manager->Remove_Keys(&Unknown4C, "Tilt Down", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Tilt Up", 0);
-	manager->Remove_Keys(&Unknown4C, "Tilt Up", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Turn Left", 0);
-	manager->Remove_Keys(&Unknown4C, "Turn Left", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Turn Right", 0);
-	manager->Remove_Keys(&Unknown4C, "Turn Right", 0x1000);
-	manager->Remove_Keys(&Unknown4C, "Restore Camera", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward Toggle", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "First Person", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Avatar Run", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Move Backward", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Move Backward", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Move Forward", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Down", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Down", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Up", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Tilt Up", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Turn Left", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Turn Left", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Turn Right", 0);
+	manager->Remove_Keys_From_List(&Unknown4C, "Turn Right", 0x1000);
+	manager->Remove_Keys_From_List(&Unknown4C, "Restore Camera", 0);
 }
 
 
@@ -1723,7 +1723,7 @@ void StarbaseInterface::Activate()
 
 
 
-	((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515120(2);
+	((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Set_Cursor(2);
 	((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 }
 
@@ -1916,7 +1916,7 @@ void StarbaseInterface::Unknown_639630()
 		GadgetClass *gadget = Unknown118[i];
 		if (gadget && Unknown_Is_Shown(gadget) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)gadget)->Peek_Render_Obj(), 10.0f)) {
 			if (!busy) {
-				sclient->Mouse->Unknown_515120(7);
+				sclient->Mouse->Set_Cursor(7);
 			}
 			UnknownB0->Unknown_6A0E80(Unknown_B8AAFC[Room * 4 + i]);
 		}
@@ -1926,7 +1926,7 @@ void StarbaseInterface::Unknown_639630()
 			Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown180)->Peek_Render_Obj(), 100.0f);
 			Unknown180->Enable(true);
 			if (!busy) {
-				sclient->Mouse->Unknown_515120(7);
+				sclient->Mouse->Set_Cursor(7);
 			}
 			UnknownB0->Unknown_6A0E80("Exit Starbase");
 		} else {
@@ -1945,7 +1945,7 @@ void StarbaseInterface::Unknown_639630()
 				}
 				UnknownF8[i]->Enable(true);
 				UnknownB0->Unknown_6A0E80(Unknown_B90BF8[facility->Type]);
-				if (!busy) sclient->Mouse->Unknown_515120(6);
+				if (!busy) sclient->Mouse->Set_Cursor(6);
 			} else {
 				UnknownF8[i]->Enable(false);
 			}
@@ -1964,7 +1964,7 @@ void StarbaseInterface::Unknown_639630()
 			if (Unknown_Is_Shown(gadget) && !((RenderObjGadgetClass *)gadget)->Peek_Render_Obj()->Is_Hidden() && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), obj, 6.0f)) {
 				Unknown13C[i]->Unknown14->Enable(true);
 				if (!obj) UnknownB0->Unknown_6A0E80("Black Market");
-				if (!busy) sclient->Mouse->Unknown_515120(5);
+				if (!busy) sclient->Mouse->Set_Cursor(5);
 			} else {
 				Unknown13C[i]->Unknown14->Enable(false);
 			}
@@ -1980,7 +1980,7 @@ void StarbaseInterface::Unknown_639630()
 		if (savatar->Unknown14) {
 			if (Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {
 				if (!busy) {
-					sclient->Mouse->Unknown_515120(5);
+					sclient->Mouse->Set_Cursor(5);
 				}
 				if (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {
 					UnknownB0->Unknown_6A0E80("");
@@ -2015,7 +2015,7 @@ void StarbaseInterface::Unknown_63A100()
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->Unknown380 || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201
 		|| UnknownC0.D->Avatar->Unknown318.size() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
 		if (sclient->Mouse->Unknown_515320() != 2 && sclient->Mouse->Unknown_515320() < 0x16 && !busy) {
-			sclient->Mouse->Unknown_515120(2);
+			sclient->Mouse->Set_Cursor(2);
 		}
 		if (!UnknownC0.D->Avatar->Unknown318.size()) {
 			if (UnknownC0.D->Avatar != NULL) {
@@ -2063,7 +2063,7 @@ void StarbaseInterface::Unknown_63A100()
 			}
 		} else {
 			if (middle && sclient->Mouse->Unknown_515320() != 0x12 && !busy) {
-				sclient->Mouse->Unknown_515120(0x12);
+				sclient->Mouse->Set_Cursor(0x12);
 			}
 			if ((bool)(((unsigned int)UnknownC0.D->Avatar->Unknown2F8 >> 1) & 1)) {
 				UnknownC0.D->Avatar->Set_Pickable(false);
@@ -2089,12 +2089,12 @@ void StarbaseInterface::Unknown_63A100()
 			}
 			if (top) {
 				if (sclient->Mouse->Unknown_515320() != 0x11 && !busy) {
-					sclient->Mouse->Unknown_515120(0x11);
+					sclient->Mouse->Set_Cursor(0x11);
 				}
 				return;
 			}
 			if (sclient->Mouse->Unknown_515320() != 0x0F && !busy) {
-				sclient->Mouse->Unknown_515120(0x0F);
+				sclient->Mouse->Set_Cursor(0x0F);
 			}
 			return;
 		}
@@ -2111,18 +2111,18 @@ void StarbaseInterface::Unknown_63A100()
 			}
 			if (top) {
 				if (sclient->Mouse->Unknown_515320() != 0x13 && !busy) {
-					sclient->Mouse->Unknown_515120(0x13);
+					sclient->Mouse->Set_Cursor(0x13);
 				}
 				return;
 			}
 			if (sclient->Mouse->Unknown_515320() != 0x15 && !busy) {
-				sclient->Mouse->Unknown_515120(0x15);
+				sclient->Mouse->Set_Cursor(0x15);
 			}
 		}
 		return;
 	}
 	if (sclient->Mouse->Unknown_515320() != 2 && (Unknown_Is_Shown(UnknownB8) || sclient->Mouse->Unknown_515320() < 0x16) && !busy) {
-		sclient->Mouse->Unknown_515120(2);
+		sclient->Mouse->Set_Cursor(2);
 	}
 	if (Unknown214) {
 		if ((bool)(((unsigned int)UnknownC0.D->Avatar->Unknown2F8 >> 1) & 1)) {
@@ -3081,7 +3081,7 @@ void StarbaseInterface::Unknown_63E4B0(int new_room, int old_room)
 void StarbaseInterface::Unknown_640150()
 {
 	Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("safe_spot");
-	tm.In_Place_Pre_Rotate_Z(Unknown_BDB1C0.Get_Float() * (WWMATH_PI * 2.0f));
+	tm.In_Place_Pre_Rotate_Z(The_Camera_Random.Get_Float() * (WWMATH_PI * 2.0f));
 	UnknownC0.D->Avatar->Set_Transform(tm);
 	UnknownC0.D->Avatar->Unknown330 = tm;
 	Unknown_63E2B0();

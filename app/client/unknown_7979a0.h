@@ -17,7 +17,7 @@ public:
 	virtual void Update_Camera(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C970 (looks from Position at the object Unknown18's bounding-sphere centre)	// NAME 5 thunk probable; was Unknown_08: override of the slot the rows name (0x409264)
 	Vector3 Position;									// +0x08 (the controller's placements set it; the constructor 0)  // NAME 1: what 0x798570 stores
 	bool Unknown14;										// +0x14 (the constructor true)
-	int Unknown18;										// +0x18 (the placements: the avatar's id)
+	int TargetID;										// +0x18 (the placements: the avatar's id)	// NAME 3 agree qwen+sonnet; was Unknown18
 };
 
 // The camera manager's third controller (state 2; vtable 0xB05268, 0x1C bytes)

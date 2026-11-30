@@ -10,7 +10,7 @@
 #include "hermitespline.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
 
 static float Unknown_B04D30 = 0.00002f;			// NAME 1: neutral (D10): the module's +0x38, signed at random
 
@@ -128,7 +128,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	dir.Normalize();
 	Vector3 side; Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);
 	Vector3 up; Vector3::Cross_Product(dir, side, &up);
-	if (Unknown_BDB1C0(0, 1)) {
+	if (The_Camera_Random(0, 1)) {
 		side = -side;
 	}
 	Vector3 offset = (side + up) * radius * 0.5f;
@@ -136,7 +136,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 to = target_pos + offset;
 	tm.Look_At(from, to, 0.0f);
 	{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }
-	Unknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
+	Unknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
 	Unknown0C->Unknown3C = 2;
 	Unknown0C->Start();
 

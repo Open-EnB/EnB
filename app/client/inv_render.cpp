@@ -370,7 +370,7 @@ void InventoryRenderClass::Set_Level(int value)
 {
 	if (LevelText) {
 		if (value > 0) {
-			LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
+			LevelText->Set_Text(0, "%s", Get_Roman_Numeral(value));
 			Add_Sub_Object(LevelText);
 		} else {
 			Remove_Sub_Object(LevelText);
@@ -382,7 +382,7 @@ void InventoryRenderClass::Set_Level(int value)
 void InventoryRenderClass::Set_Count(int count)
 {
 	if (count > 1) {
-		CountText->Unknown_6CE420(0, "%d", count);
+		CountText->Set_Text(0, "%d", count);
 		Add_Sub_Object(CountText);
 	} else {
 		Remove_Sub_Object(CountText);
@@ -417,7 +417,7 @@ InvItemRenderClass::~InvItemRenderClass()
 void InvItemRenderClass::Set_Count(int count)
 {
 	if (Unknown58 > 1) {
-		CountText->Unknown_6CE420(0, "%d", Unknown58);
+		CountText->Set_Text(0, "%d", Unknown58);
 		Add_Sub_Object(CountText);
 	} else {
 		Remove_Sub_Object(CountText);

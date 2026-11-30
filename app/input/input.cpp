@@ -175,9 +175,9 @@ char Unknown_42EB80(KernelEventClass *event)
 	return buffer[0];
 }
 
-bool Unknown_42EC60(int unknown1, int unknown2)	// NAME 1 [unknown1, unknown2]: neutral (D10), as KeyboardHandlerClass::Unknown_0C
+bool Unknown_42EC60(int key, int unknown2)	// NAME 3 agree qwen+sonnet [key, unknown2 1 neutral]; was unknown1: neutral (D10), as KeyboardHandlerClass::Unknown_0C
 {
-	return Unknown_BDAA70->Unknown_0C(unknown1, unknown2);
+	return Unknown_BDAA70->Unknown_0C(key, unknown2);
 }
 
 float Unknown_42EC90()

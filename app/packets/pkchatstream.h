@@ -22,7 +22,7 @@
 class ChatstreamPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ChatstreamPacketClass(int game_id, Unknown_ChatStreamClass *stream, char type, char *target_name);	// 0x87DEC0 (the stream's bytes and the name are the caller's, not copied)
+	ChatstreamPacketClass(int game_id, ChatStreamClass *stream, char type, char *target_name);	// 0x87DEC0 (the stream's bytes and the name are the caller's, not copied)
 	ChatstreamPacketClass(PacketClass *raw);	// 0x87E010
 	virtual ~ChatstreamPacketClass();	// +0x00 0x87E130 / 0x87DFE0
 	virtual PacketClass *Encode();	// +0x04 0x87E1A0  // NAME 5: thunk order confirmed, binary.md 5.11

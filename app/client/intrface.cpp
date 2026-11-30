@@ -199,7 +199,7 @@ void InterfaceClass::Activate()
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceClass::Unknown_541830);
 		}
-		Unknown4C.Unknown_721F40(View->Get_Unknown04(), Unknown70, this);
+		Unknown4C.Activate(View->Get_Unknown04(), Unknown70, this);
 		Active = true;
 	}
 }
@@ -226,7 +226,7 @@ void InterfaceClass::Deactivate()
 	G_ASSERT(!PartialDeactivatedGadget);
 	if (Active) {
 		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
-		Unknown4C.Unknown_721F80(View->Get_Unknown04(), this);
+		Unknown4C.Deactivate(View->Get_Unknown04(), this);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceClass::Unknown_541830, KeysSavedEvent());
 		}
@@ -399,10 +399,10 @@ InterfaceStaticSortListClass *InterfaceClass::Unknown_541800()
 void InterfaceClass::Unknown_541830(KeysSavedEvent *event, ControlKeysManager *key_manager)
 {
 	FAIL_IF(!key_manager) return;
-	Unknown4C.Unknown_721F80(View->Get_Unknown04(), this);
+	Unknown4C.Deactivate(View->Get_Unknown04(), this);
 	Remove_Control_Keys(key_manager);
 	Unknown_70(key_manager);
-	Unknown4C.Unknown_721F40(View->Get_Unknown04(), Unknown70, this);
+	Unknown4C.Activate(View->Get_Unknown04(), Unknown70, this);
 }
 
 

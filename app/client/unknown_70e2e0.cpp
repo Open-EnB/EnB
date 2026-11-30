@@ -23,18 +23,18 @@ Unknown70E2E0Class::~Unknown70E2E0Class()
 }
 
 // 0x70E3B0 (inlined into the next three)
-void Unknown70E2E0Class::Unknown_70E3B0(const Vector3 &pos)
+void Unknown70E2E0Class::Unknown_70E3B0(const Vector3 &position)
 {
 	HeightMapClass *field = Client->Unknown1144;
-	float height = field->Get_Height(pos);
-	Unknown20C = pos.Z - height;
+	float height = field->Get_Height(position);
+	Unknown20C = position.Z - height;
 }
 
 // 0x70E3F0
-void Unknown70E2E0Class::Unknown_Dyn68(Vector3 pos)
+void Unknown70E2E0Class::Unknown_Dyn68(Vector3 position)
 {
-	DynamicObjectClass::Unknown_Dyn68(pos);
-	Unknown_70E3B0(pos);
+	DynamicObjectClass::Unknown_Dyn68(position);
+	Unknown_70E3B0(position);
 }
 
 // 0x70E460

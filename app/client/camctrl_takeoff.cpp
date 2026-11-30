@@ -15,12 +15,12 @@
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
 
 class ENBSceneClass : public SimpleSceneClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	void Unknown_75FB00(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);
+	void Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);	// NAME 3 agree qwen+sonnet; was Unknown_75FB00
 };
 
 // @0x7961B0
@@ -129,7 +129,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 	if (elapsed < 2000) {
 		float t = (float)elapsed * 0.0005f;
 		Quaternion q;
-		Slerp(q, Unknown3C, Unknown4C, t * t);
+		Slerp(q, StartRotation, EndRotation, t * t);
 		Matrix3D tm = Build_Matrix3D(q);
 		Vector3 p = Lerp(Unknown24, Unknown30, t);
 		tm.Set_Translation(p);
@@ -143,18 +143,18 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 			Unknown5C = true;
 			
 			tm.Obj_Look_At(Unknown30, Unknown18, 0.0f);
-			float angle = (Unknown_BDB1C0.Get_Float() - 0.5f) * 30.0f; angle *= (WWMATH_PI / 180.0f);
-			switch (Unknown_BDB1C0(0, 1)) { case 1:
+			float angle = (The_Camera_Random.Get_Float() - 0.5f) * 30.0f; angle *= (WWMATH_PI / 180.0f);
+			switch (The_Camera_Random(0, 1)) { case 1:
 				angle = WWMATH_PI - angle;
 			}
-			float dist = (Unknown_BDB1C0.Get_Float() * 7.0f + 10.0f) * distance;
+			float dist = (The_Camera_Random.Get_Float() * 7.0f + 10.0f) * distance;
 			float s = WWMath::Sin(angle);
 			float c = WWMath::Cos(angle); c *= 1.5f; c *= distance; s *= 1.5f; s *= distance;
 			Vector3 offset(dist, c, s); Unknown0C->Position = tm * offset;
 			Unknown0C->Start();
 		}
 		float t = (float)(elapsed - 2000) * 0.00033333333f;
-		tm = Build_Matrix3D(Unknown4C);
+		tm = Build_Matrix3D(EndRotation);
 		Vector3 p; Lerp(Unknown30, Unknown18, t, &p);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
@@ -220,16 +220,16 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	}
 
 	Unknown24 = ship->Unknown_24();
-	Unknown30 = Vector3(Unknown24.X, Unknown24.Y, (Unknown_BDB1C0.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
-	Unknown3C = Build_Quaternion(ship->Unknown_28(true));
+	Unknown30 = Vector3(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
+	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 
 	int i = 0; while (true) {
 		if (i >= 10) {
 			Unknown18 = Vector3(Unknown30.X, Unknown30.Y, Unknown30.Z + 5000.0f);
 			break;
 		}
-		++i; float pitch = Unknown_BDB1C0.Get_Float() * 30.0f; pitch += 30.0f; pitch *= (WWMATH_PI / 180.0f);
-		float yaw = (Unknown_BDB1C0.Get_Float() * 315.0f + 45.0f) * (WWMATH_PI / 180.0f);
+		++i; float pitch = The_Camera_Random.Get_Float() * 30.0f; pitch += 30.0f; pitch *= (WWMATH_PI / 180.0f);
+		float yaw = (The_Camera_Random.Get_Float() * 315.0f + 45.0f) * (WWMATH_PI / 180.0f);
 		yaw += ship->Unknown_28(true).Get_Z_Rotation();
 		float c_p = WWMath::Cos(pitch);
 		float s_p = WWMath::Sin(pitch);
@@ -240,14 +240,14 @@ void TakeoffCameraControllerClass::Unknown_796920()
 
 		AABoxClass model_box; ship_ro->Get_Obj_Space_Bounding_Box(model_box); // NAME 2: 0x796b98
 		OBBoxClass local_box(Vector3(0.0f, 0.0f, 0.0f), model_box.Extent); // NAME 2: identity basis and model box, 0x796bd8
-		OBBoxClass start_box, end_box; // NAME 2: 0x796da1 and 0x796e42
+		OBBoxClass start_box, end_box; // NAME 3 agree qwen+sonnet [end_box, start_box 2 builder]: 0x796da1 and 0x796e42
 		rotation.Make_Identity(); rotation = ship->Unknown_28(true); // NAME 2: 0x796cc2
 		rotation.Set_Translation(Unknown30);
 		OBBoxClass::Transform(rotation, local_box, &start_box);
 		rotation.Set_Translation(Unknown18);
 		OBBoxClass::Transform(rotation, local_box, &end_box);
 		CastResultStruct result;
-		((ENBSceneClass *)Client->MainView->Unknown_64())->Unknown_75FB00(start_box, end_box, dir * 1000000.0f, &result, ship_ro, false);
+		((ENBSceneClass *)Client->MainView->Unknown_64())->Cast_Box(start_box, end_box, dir * 1000000.0f, &result, ship_ro, false);
 		if (result.Fraction >= 1.0f) {
 			break;
 		}
@@ -255,10 +255,10 @@ void TakeoffCameraControllerClass::Unknown_796920()
 
 	Matrix3D lookat;
 	lookat.Obj_Look_At(Unknown30, Unknown18, 0.0f);
-	Unknown4C = Build_Quaternion(lookat);
+	EndRotation = Build_Quaternion(lookat);
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
-	float angle = Unknown_BDB1C0.Get_Float() * 360.0f; angle *= (WWMATH_PI / 180.0f);
+	float angle = The_Camera_Random.Get_Float() * 360.0f; angle *= (WWMATH_PI / 180.0f);
 
 
 	lookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);
@@ -266,7 +266,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	float c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;
 	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
 	Unknown0C->Unknown14 = true;
-	Unknown0C->Unknown18 = Client->AvatarID;
+	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
 	ship->PositionalState = new Unknown718D70Class(Client->Unknown10BC, ship->Unknown_28(true), ship->PositionalState);

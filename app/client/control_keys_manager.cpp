@@ -15,16 +15,16 @@
 struct ContextEqualStruct  // NAME 2: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)
 {
 	bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; }
-}; struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Definitions calls hash_map() 0x71DCE0 out of line only through one
+}; struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one
 namespace std { template<> inline void vector<_Hashtable_node<pair<unsigned int const, ControlKeysManager > > *, _Bucket_allocator<_Hashtable_node<pair<unsigned int const, ControlKeysManager > > * > >::reserve(size_type _N) { if (capacity() < _N) { iterator _S = allocator.allocate(_N, (void *)0); _Ucopy(_First, _Last, _S); _Destroy(_First, _Last); allocator.deallocate(_First, _End - _First); _End = _S + _N; _Last = _S + (_First == 0 ? 0 : _Last - _First); _First = _S; } } }  /* Not the client's source: VC6's reserve with size() written out, which _Instances' implicit constructor 0x71D2F0 inlines one level deeper */ namespace std { template<> inline hashtable<pair<unsigned int const, ControlKeysManager >, unsigned int, hash<unsigned int >, _Select1st<pair<unsigned int const, ControlKeysManager > >, equal_to<unsigned int >, allocator<ControlKeysManager > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<unsigned int const, ControlKeysManager > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } template<> inline hashtable<pair<std::string const, auto_ptr<ControlKeyDefStruct> >, std::string, hash<std::string >, _Select1st<pair<std::string const, auto_ptr<ControlKeyDefStruct> > >, equal_to<std::string >, allocator<auto_ptr<ControlKeyDefStruct> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, auto_ptr<ControlKeyDefStruct> > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } template<> inline hashtable<pair<std::string const, KeyIdStruct >, std::string, hash<std::string >, _Select1st<pair<std::string const, KeyIdStruct > >, equal_to<std::string >, allocator<KeyIdStruct > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, KeyIdStruct > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } template<> inline hashtable<pair<const char * const, int >, const char *, hash<const char *>, _Select1st<pair<const char * const, int > >, ::ContextEqualStruct, allocator<int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<const char * const, int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x71D0E0 / 0x71D2F0 / 0x71D8F0 / 0x71DCE0 (reserve's size() inlined: the B form)
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
 class ControlKeysInstancesClass : public std::hash_map<unsigned int, ControlKeysManager> {}; ControlKeysInstancesClass ControlKeysManager::_Instances;  // 0xBE7BE0: its implicit constructor 0x71D2F0 and destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)
 unsigned int ControlKeysManager::_NumKeyDefs;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultPSW;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultSIM;
-std::vector<KeyMappingStruct> ControlKeysManager::_DefaultUser;
+std::vector<KeyMappingStruct> ControlKeysManager::DefaultUserKeys;
 std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
-std::hash_map<std::string, KeyIdStruct> ControlKeysManager::_KeyIds;
+std::hash_map<std::string, KeyIdStruct> ControlKeysManager::_KeyIds;	// NAME 3 agree qwen+sonnet
 #include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
 
 
@@ -157,7 +157,7 @@ void ControlKeysManager::Init(SpaceClientClass *sclient)
 	if (!_NumKeyDefs) {
 		G_ASSERT(_DefaultPSW.empty());
 		G_ASSERT(_DefaultSIM.empty());
-		Load_Definitions();
+		Load_Key_Definitions();
 	} else {
 		G_ASSERT(!_DefaultSIM.empty());
 		G_ASSERT(!_DefaultPSW.empty());
@@ -165,8 +165,8 @@ void ControlKeysManager::Init(SpaceClientClass *sclient)
 
 	FAIL_IF(!sclient) return;
 	Client = sclient;
-	Unknown_8B44E0(sclient->Ticket.Character_ID, PlayerID);
-	Load_Keys(&UserKeys, PlayerID);
+	Unknown_8B44E0(sclient->Ticket.Character_ID, PlayerIdString);
+	Load_Keys(&UserKeys, PlayerIdString);
 	Build_User_Keys_Map();
 	Copy_Keys(&RestoreKeys, UserKeys);
 }
@@ -181,12 +181,12 @@ void ControlKeysManager::Init(SpaceClientClass *sclient)
 
 
 
-void ControlKeysManager::Find_Mappings(std::vector<KeyMappingStruct *> *vector, int unknown30)
+void ControlKeysManager::Find_Mappings(std::vector<KeyMappingStruct *> *vector, int context)
 {
 	FAIL_IF(!vector) return;
 	vector->clear();
 	for (std::vector<KeyMappingStruct>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
-		if (it->Get_Unknown30() == unknown30) vector->push_back(&*it);
+		if (it->Get_Context() == context) vector->push_back(&*it);
 	}
 }
 
@@ -216,7 +216,7 @@ KeyMappingStruct *ControlKeysManager::Set_Key(KeyMappingStruct *entry, int set, 
 	return NULL;
 }
 
-// 0x71A940 (no caller in the client: Add_Keys / Remove_Keys inline it)
+// 0x71A940 (no caller in the client: Add_Keys_To_List / Remove_Keys_From_List inline it)
 ControlKeyStruct &ControlKeysManager::Get_Key(KeyMappingStruct *entry, int set)
 {
 	return entry->Keys[set];
@@ -234,7 +234,7 @@ ControlKeyStruct &ControlKeysManager::Get_Key(KeyMappingStruct *entry, int set)
 
 
 // 0x71A960 (modifiers is an int: the client loads the whole argument into ebx)
-int ControlKeysManager::Add_Keys(ControlKeyListClass *keylist, const std::string &name, void *handler, int modifiers)
+int ControlKeysManager::Add_Keys_To_List(ControlKeyListClass *keylist, const std::string &name, void *handler, int modifiers)
 {
 	FAIL_IF(!keylist) return -1;
 
@@ -260,8 +260,8 @@ int ControlKeysManager::Add_Keys(ControlKeyListClass *keylist, const std::string
 	return count;
 }
 
-// 0x71AB40 (modifiers is an int, as Add_Keys')
-int ControlKeysManager::Remove_Keys(ControlKeyListClass *keylist, const std::string &name, int modifiers)
+// 0x71AB40 (modifiers is an int, as Add_Keys_To_List')
+int ControlKeysManager::Remove_Keys_From_List(ControlKeyListClass *keylist, const std::string &name, int modifiers)
 {
 	FAIL_IF(!keylist) return -1;
 
@@ -291,7 +291,7 @@ int ControlKeysManager::Remove_Keys(ControlKeyListClass *keylist, const std::str
 
 void ControlKeysManager::Save()
 {
-	Save_Keys(&UserKeys, PlayerID);
+	Save_Keys_To_Ini(&UserKeys, PlayerIdString);
 	Build_User_Keys_Map();
 	Get_Signal_Map().emit(this, KeysSavedEvent());
 	Copy_Keys(&RestoreKeys, UserKeys);
@@ -373,7 +373,7 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 
 
 // NOT EXACT: inline budget, 25 rows: the client calls the first First_Valid 0x71BCC0 out of line and inlines the last KeyMappingStruct() temporary's array constructor, ours the reverse; frame 0x3e0 for 0x3dc (attempts.csv)
-void ControlKeysManager::Load_Definitions()
+void ControlKeysManager::Load_Key_Definitions()
 {
 	FAIL_IF(_NumKeyDefs) return;
 
@@ -445,7 +445,7 @@ void ControlKeysManager::Load_Definitions()
 
 	_DefaultPSW.resize(_NumKeyDefs);
 	_DefaultSIM.resize(_NumKeyDefs);
-	Load_Keys(&_DefaultUser, NULL);
+	Load_Keys(&DefaultUserKeys, NULL);
 }
 
 
@@ -474,10 +474,10 @@ void ControlKeysManager::Load_Keys(std::vector<KeyMappingStruct> *keys, const ch
 	}
 
 	if (!ini.Is_Present(section)) {
-		if (keys == &_DefaultUser) {
+		if (keys == &DefaultUserKeys) {
 			Copy_Keys(keys, _DefaultPSW);
 		} else {
-			Copy_Keys(keys, _DefaultUser);
+			Copy_Keys(keys, DefaultUserKeys);
 		}
 		return;
 	}
@@ -522,7 +522,7 @@ void ControlKeysManager::Load_Keys(std::vector<KeyMappingStruct> *keys, const ch
 }
 
 
-void ControlKeysManager::Save_Keys(std::vector<KeyMappingStruct> *keys, const char *section)
+void ControlKeysManager::Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, const char *section)
 {
 	FAIL_IF(!keys) return;
 	FAIL_IF(!section) return;
@@ -637,7 +637,7 @@ ControlKeyValueStruct::ControlKeyValueStruct(unsigned int value)
 
 
 // 0x71CAB0: exact once 0x42B7E0 takes inpkeys.h's KernelEventClass (FU1)
-std::string &KeyMappingStruct::Get_Key_String(int set, std::string &out)
+std::string &KeyMappingStruct::Get_Key_Text(int set, std::string &out)
 {
 	FAIL_IF((unsigned int)set > NUM_MAPPING_SETS) {
 		out.erase();
@@ -646,7 +646,7 @@ std::string &KeyMappingStruct::Get_Key_String(int set, std::string &out)
 	return Unknown_42B7E0(KernelEventClass(Keys[set].Key, Keys[set].Modifiers), out);
 }
 
-const std::string &ControlKeyDefClass::Get_Unknown10() const
+const std::string &ControlKeyDefClass::Get_Text() const
 {
 	FAIL_IF(!DefPtr) return _Empty;
 	return DefPtr->Unknown10;
@@ -665,10 +665,10 @@ const std::string &ControlKeyDefClass::Get_Unknown20() const
 }
 
 
-int ControlKeyDefClass::Get_Unknown30() const
+int ControlKeyDefClass::Get_Context() const
 {
 	FAIL_IF(!DefPtr) return -1;
-	return DefPtr->Unknown30;
+	return DefPtr->Context;
 }
 
 int ControlKeyDefClass::Get_Index() const
@@ -685,18 +685,18 @@ int ControlKeyDefClass::Get_Index() const
 **	(0xBE7BC8, ctor 0x71D0E0, destructor 0x719B50), the manager's functions 0x719D50-0x71CAB0
 **	(asserts on lines 64-642) and the definition accessors 0x71CC20-0x71CD20 (lines 651-676), then
 **	the containers' instances to 0x720F80. Rebuilt so far: the static string, Set_Key 0x71A860, the
-**	key value's helpers 0x71C9C0-0x71CA80 (called from the options screen 0x5CB000), Get_Key_String
+**	key value's helpers 0x71C9C0-0x71CA80 (called from the options screen 0x5CB000), Get_Key_Text
 **	0x71CAB0 and the definition accessors.
 **
-**	keymap.ini (Load_Keys 0x71BD90, Save_Keys 0x71C170): one section per player id ("1_Name" /
+**	keymap.ini (Load_Keys 0x71BD90, Save_Keys_To_Ini 0x71C170): one section per player id ("1_Name" /
 **	"2_Name" entries, 0x42A1A0 / 0x42A410 read and write a key), [Default] User names the section
-**	Load_Definitions loads into _DefaultUser (0xBE7BF8). control_keys.ini (Load_Definitions
+**	Load_Key_Definitions loads into DefaultUserKeys (0xBE7BF8). control_keys.ini (Load_Key_Definitions
 **	0x71B1F0): one section per key definition (Text, Context, KEY, PSW_1/2, SIM_1/2; a name starting
 **	with '-' is skipped). Save 0x71AD20 emits KeysSavedEvent on the SignalMap 0x71B0F0 returns.
 **	The key events are kernel.h's KernelEventClass (16 bytes: the float +4 / +8 members are the frame
-**	slots Add_Keys / Remove_Keys store 0 in). A mapping's 4-byte key converts through ControlKeyStruct's
-**	inline operator KernelEventClass (Save_Keys 0x71C170 is exact only with it; Add_Keys / Remove_Keys get
+**	slots Add_Keys_To_List / Remove_Keys_From_List store 0 in). A mapping's 4-byte key converts through ControlKeyStruct's
+**	inline operator KernelEventClass (Save_Keys_To_Ini 0x71C170 is exact only with it; Add_Keys_To_List / Remove_Keys_From_List get
 **	the client's two 16-byte objects per set from it), read through Get_Key 0x71A940, which the client
-**	keeps out of line between Set_Key and Add_Keys with no caller.
+**	keeps out of line between Set_Key and Add_Keys_To_List with no caller.
 **	P-H11-2: the private destructor (control_keys_manager.h) makes 0x71D4D0 / 0x71EE00 exact, 0x7198B0 identical (ambiguous); 0x71BCE0 unbuilt.
 */

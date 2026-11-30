@@ -8,7 +8,7 @@
 #include "random.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class Unknown_BDB1C0;				// NAME 1 [Unknown_BDB1C0]: 0xBDB1C0, the camera controllers' generator outside this file
+extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
 static float Unknown_B04FF8 = 4.0f;				// NAME 1: neutral (D10): 0x795C80's
 
 // @0x795900
@@ -33,7 +33,7 @@ StargateCameraControllerClass::~StargateCameraControllerClass()
 // @0x795A50
 void StargateCameraControllerClass::Start()
 {
-	Unknown_795C80(0);
+	Place_Camera(0);
 	Unknown10 = Client->Unknown10BC;
 	Unknown14 = 0;
 }
@@ -71,7 +71,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 			bool close = false;
 			unsigned int id = Client->Unknown13BC;
 			ClientObjectClass *gate = Client->Find_Object(id);
-			if (gate && gate->Unknown_6F5B70()) {
+			if (gate && gate->Is_Stargate()) {
 				float dist = Vector3::Distance(gate->Unknown_24(), Client->Get_Avatar()->Unknown_24());
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
@@ -80,7 +80,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 			if ((float)(Client->Unknown10BC - Unknown10) > Unknown_B05038 || close) {
 				Unknown14 = 1;
 				Unknown0C->Stop();
-				Unknown_795C80(1);
+				Place_Camera(1);
 				Client->CameraManager->Unknown_79B2B0(0x18);
 			}
 			break;
@@ -101,7 +101,7 @@ void StargateCameraControllerClass::Stop()
 
 // @0x795C80
 // NOT EXACT: register-only: registers and one spill slot; every call, literal and member offset is the client's; functional
-void StargateCameraControllerClass::Unknown_795C80(bool phase)
+void StargateCameraControllerClass::Place_Camera(bool phase)
 {
 	FAIL_IF(!Client->Get_Avatar()) {
 		return;
@@ -109,11 +109,11 @@ void StargateCameraControllerClass::Unknown_795C80(bool phase)
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
 	ClientObjectClass *gate = Client->Find_Object(Client->Unknown13BC);
-	if (gate && gate->Unknown_6F5B70()) {
+	if (gate && gate->Is_Stargate()) {
 		Vector3 pos; Vector3 offset;
 		if (phase) {
 			Matrix3D tm = gate->Unknown_28(true);
-			float angle = Unknown_BDB1C0.Get_Float() * (WWMATH_PI / 4.0f);
+			float angle = The_Camera_Random.Get_Float() * (WWMATH_PI / 4.0f);
 			switch (Unknown18) {
 				case 0: angle = WWMATH_PI - angle; break;
 				case 2: angle = -angle; break;
@@ -127,8 +127,8 @@ void StargateCameraControllerClass::Unknown_795C80(bool phase)
 		} else {
 			Matrix3D avatar_tm = Client->Get_Avatar()->Unknown_28(false);
 			avatar_tm.Set_Translation(Client->Get_Avatar()->Unknown_24());
-			float angle = Unknown_BDB1C0.Get_Float() * (WWMATH_PI / 4.0f);
-			Unknown18 = Unknown_BDB1C0() % 4;
+			float angle = The_Camera_Random.Get_Float() * (WWMATH_PI / 4.0f);
+			Unknown18 = The_Camera_Random() % 4;
 			switch (Unknown18) {
 				case 1: angle = WWMATH_PI - angle; break;
 				case 2: angle = angle + WWMATH_PI; break;
@@ -144,7 +144,7 @@ void StargateCameraControllerClass::Unknown_795C80(bool phase)
 		}
 		{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
 		Unknown0C->Unknown14 = true;
-		Unknown0C->Unknown18 = Client->AvatarID;
+		Unknown0C->TargetID = Client->AvatarID;
 		Unknown0C->Start();
 
 		ClientObjectClass *ship = Client->Get_Avatar();

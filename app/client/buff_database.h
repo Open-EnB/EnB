@@ -27,16 +27,16 @@ struct BuffInfoClass  // NAME 5: thunk order C, binary.md 5.11
 	~BuffInfoClass();																		// 0x676D40
 
 	char *Type;																				// +0x00, BuffType  // NAME 2: the ini key
-	char *Asset;																			// +0x04, BuffAsset  // NAME 2: the ini key
-	char *ToolTip;																			// +0x08, BuffToolTip  // NAME 2: the ini key
-	char *AltToolTip;																		// +0x0C, BuffAltToolTip  // NAME 2: the ini key
+	char *Asset;																			// +0x04, BuffAsset  // NAME 3 agree qwen+sonnet: the ini key
+	char *ToolTip;																			// +0x08, BuffToolTip  // NAME 3 agree qwen+sonnet: the ini key
+	char *AltToolTip;																		// +0x0C, BuffAltToolTip  // NAME 3 agree qwen+sonnet: the ini key
 	bool IsGoodBuff;																		// +0x10, IsGoodBuff  // NAME 2: the ini key
 };
 
-class BuffDatabaseClass  // NAME 2 d24: by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages)
+class BuffDatabaseClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages)
 {
 public:
-	BuffDatabaseClass();																	// 0x676DB0: loads buffdef.ini
+	BuffDatabaseClass();																	// 0x676DB0: loads buffdef.ini	// NAME 3 agree qwen+sonnet
 	~BuffDatabaseClass();																// 0x677410
 
 	static void Set_Instance(BuffDatabaseClass *database);					// 0x677640 (0xBE6014)  // NAME 2: describes what it does
@@ -45,7 +45,7 @@ public:
 	static BuffDatabaseClass *Instance;												// 0xBE6014  // NAME 2: describes what it holds
 
 private:
-	std::hash_map<std::string, BuffInfoClass *> Buffs;							// +0x00  // NAME 2: describes what it holds
+	std::hash_map<std::string, BuffInfoClass *> BuffMap;							// +0x00  // NAME 3 agree qwen+sonnet; was Buffs: describes what it holds
 };
 
 #endif //__BUFF_DATABASE_H

@@ -75,7 +75,7 @@ void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's 
 void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
 extern int Unknown_BDADB8;							// NAME 1 [Unknown_BDADB8]: display.cpp's (0: no display; WinMain skips to the assets)
 void Load_Default_Palette();	// NAME 5 thunk probable; was Unknown_684E00: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
-extern char Unknown_B8F870[];						// NAME 1 [Unknown_B8F870]: the 768-byte palette, WW3D::Init's default palette
+extern char Default_Palette[];						// NAME 3 agree qwen+sonnet; was Unknown_B8F870: the 768-byte palette, WW3D::Init's default palette
 void Unknown_6832C0();								// NAME 1 [Unknown_6832C0]: deffont.cpp's start-up ('!FontData[style]')
 void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-down
 #include "..\..\ww3d2\dx8wrapper.h"				// DX8Wrapper::Get_Current_Caps (0xC006A0 is DX8Wrapper::CurrentCaps; +0xDD
@@ -452,7 +452,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	MainWindow = Create_Main_Window(hInstance, 640, 480, 0);
 	Unknown_Debug_Begin_Step("initializing WW3D");
-	if (WW3D::Init(MainWindow, Unknown_B8F870, false) != WW3D_ERROR_OK) {
+	if (WW3D::Init(MainWindow, Default_Palette, false) != WW3D_ERROR_OK) {
 		MessageBox(MainWindow, "Unable to initialize WW3D", "WW3D Error", MB_OK);
 		exit(0);
 	}

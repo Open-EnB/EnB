@@ -10,7 +10,7 @@
 #include "..\..\ww3d2\hanim.h"
 #include "..\..\ww3d2\assetmgr.h"
 
-bool Unknown_42EC60(int button, int arg);				// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);				// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
 static bool FastAnim;									// 0xBE5D80: '-FASTANIM' on the command line  // NAME 1: after the switch
 
 // @0x5DCCE0

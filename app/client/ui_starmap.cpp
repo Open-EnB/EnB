@@ -299,20 +299,20 @@ void StarmapInterface::Unknown_70(ControlKeysManager *manager)
 
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xB, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xD, 0x1000);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xC, 0);
-	manager->Add_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xB, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), (void *)0xD, 0x1000);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xC, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), (void *)0xE, 0x1000);
 }
 
 // @0x7C7EA0
 void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0x1000);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0x1000);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map Out"), 0x1000);
 }
 
 // @0x7C81F0

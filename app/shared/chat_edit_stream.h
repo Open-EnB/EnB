@@ -26,31 +26,31 @@ class Unknown_ChatStreamBaseClass  // NAME 1: neutral (D10)
 public:
 	virtual char *Unknown_00() = 0;
 	virtual int Unknown_04() = 0;
-	virtual void Unknown_4C48C0(char *text) = 0;
-	virtual bool Unknown_4C4940() = 0;
+	virtual void Get_Text(char *text) = 0;	// NAME 3 agree qwen+sonnet; was Unknown_4C48C0
+	virtual bool Has_Text() = 0;	// NAME 3 agree qwen+sonnet; was Unknown_4C4940
 	virtual void Unknown_4C44A0() = 0;
 	virtual void *Unknown_4C4850(const void *blocks, bool skip_end) = 0;
-	virtual void *Unknown_4C47B0(class Unknown_ChatStreamClass *stream, bool skip_end) = 0;
+	virtual void *Unknown_4C47B0(class ChatStreamClass *stream, bool skip_end) = 0;
 	virtual void *Unknown_4C46E0(const void *block) = 0;
 	virtual void *Unknown_4C45B0(char type, unsigned char value, const char *text, short len) = 0;
 	virtual void *Unknown_4C4410() = 0;
 	virtual void Unknown_4C4830() = 0;
 };
 
-class Unknown_ChatStreamClass : public Unknown_ChatStreamBaseClass  // NAME 1: neutral (D10): what it reads
+class ChatStreamClass : public Unknown_ChatStreamBaseClass  // NAME 3 agree qwen+sonnet; was Unknown_ChatStreamClass: neutral (D10): what it reads
 {
 public:
-	Unknown_ChatStreamClass();	// 0x4C4430
-	Unknown_ChatStreamClass(const void *data, int size);	// 0x4C4360 (the bytes copied)
-	~Unknown_ChatStreamClass();	// 0x4C4460 (not virtual: the vtable has no destructor)
+	ChatStreamClass();	// 0x4C4430
+	ChatStreamClass(const void *data, int size);	// 0x4C4360 (the bytes copied)
+	~ChatStreamClass();	// 0x4C4460 (not virtual: the vtable has no destructor)
 
 	virtual char *Unknown_00();	// +0x00 0x4C43D0: Unknown04  // NAME 1: neutral (D10)
 	virtual int Unknown_04();	// +0x04 0x4C43F0: Unknown08 (AVATAR_EMOTE 94 takes it as its ChatSize)  // NAME 1: neutral (D10)
-	virtual void Unknown_4C48C0(char *text);	// +0x08 0x4C48C0: the type 1 blocks' text appended (strcat) to text  // NAME 1: neutral (D10)
-	virtual bool Unknown_4C4940();	// +0x0C 0x4C4940: a type 1 block before the end  // NAME 1: neutral (D10)
+	virtual void Get_Text(char *text);	// +0x08 0x4C48C0: the type 1 blocks' text appended (strcat) to text  // NAME 3 agree qwen+sonnet; was Unknown_4C48C0: neutral (D10)
+	virtual bool Has_Text();	// +0x0C 0x4C4940: a type 1 block before the end  // NAME 3 agree qwen+sonnet; was Unknown_4C4940: neutral (D10)
 	virtual void Unknown_4C44A0();	// +0x10 0x4C44A0: emptied (the avatar clears it before parsing)  // NAME 1: neutral (D10)
 	virtual void *Unknown_4C4850(const void *blocks, bool skip_end);	// +0x14 0x4C4850: emptied, then blocks' copied up to the end  // NAME 1 [blocks, skip_end]: neutral (D10)
-	virtual void *Unknown_4C47B0(Unknown_ChatStreamClass *stream, bool skip_end);	// +0x18 0x4C47B0: stream's blocks appended up to the end  // NAME 1 [stream, skip_end]: neutral (D10)
+	virtual void *Unknown_4C47B0(ChatStreamClass *stream, bool skip_end);	// +0x18 0x4C47B0: stream's blocks appended up to the end  // NAME 1 [stream, skip_end]: neutral (D10)
 	virtual void *Unknown_4C46E0(const void *block);	// +0x1C 0x4C46E0: one block appended  // NAME 1 [block]: neutral (D10)
 	virtual void *Unknown_4C45B0(char type, unsigned char value, const char *text, short len);	// +0x20 0x4C45B0: adds a block (nlp.cpp: 0 mood, 1 text with its talk animation, 2 gesture)  // NAME 1 [value, text, len]: neutral (D10)
 	virtual void *Unknown_4C4410();	// +0x24 0x4C4410: the end block (type 8)  // NAME 1: neutral (D10)

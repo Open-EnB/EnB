@@ -56,7 +56,7 @@ public:
 	void Unknown_564030(bool on);						// 0x564030  // NAME 1 [on]: neutral
 	void Unknown_564150(bool on);						// 0x564150 (FAIL_IFs '!big_robj', '!bigbutframe' ll.782 / 783)  // NAME 1 [on]: neutral
 	void Unknown_564400(bool on);						// 0x564400 (FAIL_IFs '!small_robj', '!smallbutframe' ll.798 / 799)  // NAME 1 [on]: neutral
-	bool Unknown_5646A0(int channel);					// 0x5646A0: talk on a channel (false, the reason on the chat, when no one is there)  // NAME 1 [channel]: neutral
+	bool Set_Channel(int channel);					// 0x5646A0: talk on a channel (false, the reason on the chat, when no one is there)  // NAME 3 agree qwen+sonnet [channel 1 neutral]; was Unknown_5646A0: neutral
 	bool Unknown_564F50();								// 0x564F50 (0x65DE90 tests its result): +0x1F4 copied to +0x204, 0x5646A0 on the default channel
 	void Unknown_565100();								// 0x565100: 0x5646A0 on +0x14C
 	void Unknown_565120();								// 0x565120

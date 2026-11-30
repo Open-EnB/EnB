@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-ChatstreamPacketClass::ChatstreamPacketClass(int game_id, Unknown_ChatStreamClass *stream, char type, char *target_name) :
+ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatStreamClass *stream, char type, char *target_name) :
 	GameID(game_id),
 	Type(type),
 	ChatString(NULL),
@@ -71,9 +71,9 @@ int ChatstreamPacketClass::Get_Data_Size()
 
 int ChatstreamPacketClass::Print(char *buffer, int)
 {
-	Unknown_ChatStreamClass stream(ChatString, ChatSize);
+	ChatStreamClass stream(ChatString, ChatSize);
 	char text[512] = "";
-	stream.Unknown_4C48C0(text);
+	stream.Get_Text(text);
 	return(sprintf(buffer, "%s {GameID=%d Type=%d ChatSize=%hd ChatString=%s TargetName=%d }", "Chatstream", GameID, Type, ChatSize, text, TargetName));
 }
 

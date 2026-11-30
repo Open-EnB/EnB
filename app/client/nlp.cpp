@@ -458,7 +458,7 @@ int PlayerNLPClass::Unknown_78EEF0(const char *text, int len)
 // 0x78F050: the text into the stream's blocks: punctuation ends a phrase (1, its talk animation),
 // '/name' is a body animation (2) or a mood (0, *mood set), a lexicon phrase gets its context's gesture
 // NOT EXACT: functional for POC (D64), shape (a merged or split tail)
-void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, Unknown_ChatStreamClass *stream)
+void PlayerNLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatStreamClass *stream)
 {
 	if (text == NULL) {
 		Unknown_78E2F0("NLP error: null input!\n");
@@ -712,7 +712,7 @@ int PlayerNLPClass::Unknown_78F640(const char *tag)
 }
 
 // 0x78F690
-void PlayerNLPClass::Unknown_78F690(const char *text, int len, int *mood, Unknown_ChatStreamClass *stream)
+void PlayerNLPClass::Unknown_78F690(const char *text, int len, int *mood, ChatStreamClass *stream)
 {
 	Unknown_78E2F0("Parsing Text '%s'\n", text);
 	Unknown_78E2F0("------------------------------------------------------\n");

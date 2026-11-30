@@ -1198,7 +1198,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 
 
-	InterfaceMesh->Unknown_5B8850(Unknown_B894A0[page][0], true);
+	InterfaceMesh->Load_Model(Unknown_B894A0[page][0], true);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
 	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
 	Unknown_BE67C4->Add(model);
@@ -1476,7 +1476,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			}
 			Unknown_495FD0(sub, Unknown240.Peek(), 0);
 		} else {
-			RefCountPtr<TextureClass> texture = Unknown330->Unknown_61DF40(Unknown314 + i - 1);
+			RefCountPtr<TextureClass> texture = Unknown330->Get_Texture(Unknown314 + i - 1);
 			Unknown_495FD0(sub, texture.Peek(), 0);
 			if (Unknown314 + i == Unknown318) {
 				Unknown_61BAC0(i + 0x1C);
@@ -2180,12 +2180,12 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 
 void StarbaseShipCustomizeInterface::Unknown_61E860()
 {
-	InterfaceMesh->Unknown_5B8850(NULL, 0);
+	InterfaceMesh->Load_Model(NULL, 0);
 }
 
 void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 {
-	InterfaceMesh->Unknown_5B8850(name, 1);
+	InterfaceMesh->Load_Model(name, 1);
 }
 
 // Notes (CS21, 2026-11-05; SC1, 2026-11-05). The file is the client's ui_ship_cust.cpp (__FILE__ 0xB896B8; its

@@ -225,7 +225,7 @@ public:
 	bool Unknown_6F5B10();
 	bool Unknown_6F5B30();
 	bool Unknown_6F5B50();
-	bool Unknown_6F5B70();
+	bool Is_Stargate();	// NAME 3 agree qwen+sonnet; was Unknown_6F5B70
 	bool Unknown_6F5B90();
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();

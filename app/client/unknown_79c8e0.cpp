@@ -12,7 +12,7 @@ CameraModule79C8E0Class::CameraModule79C8E0Class(SpaceClientClass *client) :
 	CameraModuleClass(client),
 	Position(0.0f, 0.0f, 0.0f),
 	Unknown14(true),
-	Unknown18(0)
+	TargetID(0)
 {
 }
 
@@ -20,7 +20,7 @@ CameraModule79C8E0Class::CameraModule79C8E0Class(SpaceClientClass *client) :
 // NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv)
 void CameraModule79C8E0Class::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
-	ClientObjectClass *obj = Client->Find_Object(Unknown18);
+	ClientObjectClass *obj = Client->Find_Object(TargetID);
 	if (obj) {
 		Vector3 pos = Position;
 		SphereClass sphere;

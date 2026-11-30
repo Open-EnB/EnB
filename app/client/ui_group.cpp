@@ -1890,7 +1890,7 @@ void GroupInterface::Unknown_70(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {
-		manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Formation"), (void *)47, 0);
+		manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Formation"), (void *)47, 0);
 	}
 }
 
@@ -1901,7 +1901,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {
-		manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Formation"), 0);
+		manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Formation"), 0);
 	}
 }
 

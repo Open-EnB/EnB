@@ -7,30 +7,30 @@
 ChatWindowClass::ChatWindowClass(GadgetSlider *owner, int unknown, int index) :
 	ChatWindowHistory(unknown),
 	Rect(0.0f, 0.0f, 0.0f, 0.0f),
-	Unknown74(owner),
+	Slider(owner),
 	LineHeight(0.0f),
 	Unknown90(0),
 	Unknown94(0),
 	Unknown98(0),
-	Unknown9C(true),
+	NeedsUpdate(true),
 	Unknown9D(false),
-	Unknown9E(false),
-	UnknownA0(0),
-	UnknownA4(0),
+	Hidden(false),
+	RenderLimit(0),
+	ExtraLines(0),
 	UnknownA8(1),
 	Name("Chat_Line_")
 {
 	char buffer[12];
 	sprintf(buffer, "%02d", index);
 	Name += buffer;
-	Unknown_67E670();
+	Init_Font();
 }
 
 ChatWindowClass::~ChatWindowClass()
 {
 	Clear_Fonts();
 	Scene = NULL;
-	Unknown74 = NULL;
+	Slider = NULL;
 }
 
 void ChatWindowClass::Change_Scene(const RefCountPtr<SceneClass> &scene)
@@ -147,7 +147,7 @@ void ChatWindowClass::Change_Scene(const RefCountPtr<SceneClass> &scene)
 		FAIL_IF(!font_ptr) continue;
 		font_ptr->Remove();
 	}
-	Unknown9C = true;
+	NeedsUpdate = true;
 }
 
 void ChatWindowClass::Unknown_0C(const Vector3 &color, const std::string &text)
@@ -165,9 +165,9 @@ int ChatWindowClass::Add_Text(const Vector3 &color, const std::string &text)
 	if (Fonts.empty()) {
 		return count;
 	}
-	Unknown9C = true;
-	if (Unknown4C != 0) {
-		Unknown74->Flash_Max_Arrow();
+	NeedsUpdate = true;
+	if (ScrollOffset != 0) {
+		Slider->Flash_Max_Arrow();
 		Update_Slider();
 		return count;
 	}
@@ -192,12 +192,12 @@ int ChatWindowClass::Add_Text(const Vector3 &color, const std::string &text)
 
 
 		FAIL_IF(chat_line->Is_Null()) break;
-		const RefCountPtr<ChatFontSys> &line_ptr = Get_Font(chat_line->Unknown08);
+		const RefCountPtr<ChatFontSys> &line_ptr = Get_Font(chat_line->ID);
 
 		FAIL_IF(!line_ptr) continue;
 		line_ptr->Set_Line_Always(chat_line);
 	}
-	Unknown90 = Unknown_682730(Unknown_682840())->Unknown08;
+	Unknown90 = Unknown_682730(Unknown_682840())->ID;
 	Unknown_6809B0();
 	Update_Slider();
 	return count;
@@ -216,14 +216,14 @@ int ChatWindowClass::Scroll(int unknown)
 bool ChatWindowClass::Handle_Chat_Command(const char *command)
 {
 	if (strncmp(command, "/chat render", strlen("/chat render")) == 0) {
-		UnknownA0 = atoi(command + strlen("/chat render") + 1);
+		RenderLimit = atoi(command + strlen("/chat render") + 1);
 		return true;
 	}
 	if (strncmp(command, "/chat extra", strlen("/chat extra")) == 0) {
 		int value = atoi(command + strlen("/chat extra") + 1);
-		if (UnknownA4 != value) {
-			UnknownA4 = value;
-			Unknown_04(Unknown48, Unknown54);
+		if (ExtraLines != value) {
+			ExtraLines = value;
+			Unknown_04(MaxLines, Unknown54);
 		}
 		return true;
 	}
@@ -237,7 +237,7 @@ bool ChatWindowClass::Handle_Chat_Command(const char *command)
 bool ChatWindowClass::Unknown_04(unsigned int max_lines, unsigned int width)
 {
 	bool changed = ChatWindowHistory::Unknown_04(max_lines, width);
-	if (Unknown_67F7F0(max_lines)) {
+	if (Resize_Fonts(max_lines)) {
 		changed = true;
 	}
 	if (changed) {
@@ -248,15 +248,15 @@ bool ChatWindowClass::Unknown_04(unsigned int max_lines, unsigned int width)
 }
 
 // The clamp is macro-style, 8 / width in each arm: the client tests it against 1 twice (0x67E78C, 0x67E79D)
-void ChatWindowClass::Unknown_67E670()
+void ChatWindowClass::Init_Font()
 {
 	RefCountPtr<ChatFontSys> font = Create_NEW(new ChatFontSys(Name.c_str()));
 	Font = font->Font;
 	int width = (int)(Font->Get_Char_Width(' ', 640.0f) < 1.0f ? 1.0f : Font->Get_Char_Width(' ', 640.0f));
 	int count = (unsigned int)(8 / width < 1 ? 1 : 8 / width) > 3 ?
 		3 : (8 / width < 1 ? 1 : 8 / width);
-	memset(UnknownBC, ' ', count);
-	UnknownBC[count] = 0;
+	memset(Indent, ' ', count);
+	Indent[count] = 0;
 	Set_Font(Font);
 }
 
@@ -297,9 +297,9 @@ void ChatWindowClass::Clear_Fonts()
 }
 
 // NOT EXACT: registers only (max_lines, old_size and the old font rotate; the client divides by the stack copy)
-bool ChatWindowClass::Unknown_67F7F0(unsigned int max_lines)
+bool ChatWindowClass::Resize_Fonts(unsigned int max_lines)
 {
-	max_lines += UnknownA4 * 2;
+	max_lines += ExtraLines * 2;
 	if (max_lines < 4) {
 		max_lines = 4;
 	}
@@ -319,7 +319,7 @@ bool ChatWindowClass::Unknown_67F7F0(unsigned int max_lines)
 		RefCountPtr<ChatFontSys> &font = old[i];
 		if (font.Peek()) {
 			if (font->Line.Peek()) {
-				unsigned int index = font->Line->Unknown08 % max_lines;
+				unsigned int index = font->Line->ID % max_lines;
 				if (!Fonts[index].Peek()) {
 					Fonts[index] = font;
 				} else {
@@ -342,9 +342,9 @@ void ChatWindowClass::Unknown_67FC60()
 	int count = Fonts.size();
 	if (count != 0) {
 		int pos = Unknown_682840();
-		int extra = UnknownA4;
+		int extra = ExtraLines;
 		int line = pos - extra;
-		line -= (Unknown4C < extra) ? Unknown4C : extra;
+		line -= (ScrollOffset < extra) ? ScrollOffset : extra;
 		if (line < 0) {
 			line = 0;
 		}
@@ -355,7 +355,7 @@ void ChatWindowClass::Unknown_67FC60()
 			if (chat_line->Is_Null()) {
 				break;
 			}
-			id = chat_line->Unknown08;
+			id = chat_line->ID;
 			if (line == pos) {
 				Unknown90 = id;
 			}
@@ -422,25 +422,25 @@ void ChatWindowClass::Unknown_67FC60()
 			line_ptr->Set_Line(RefCountPtr<ChatLineData>());
 		}
 		Unknown_6809B0();
-		Unknown9C = true;
+		NeedsUpdate = true;
 		Unknown9D = false;
 	}
 }
 
 void ChatWindowClass::Unknown_67FFD0()
 {
-	if (Unknown9E) {
+	if (Hidden) {
 		return;
 	}
 	if (Unknown9D) {
 		Unknown_67FC60();
 	}
-	if (Unknown9C) {
-		int limit = UnknownA0 ? UnknownA0 : Unknown50;
+	if (NeedsUpdate) {
+		int limit = RenderLimit ? RenderLimit : VisibleLines;
 		unsigned int id = Unknown90;
 		int done = 0;
 		unsigned int i = 0;
-		for (; i < Unknown50 && done < limit; i++, id++) {
+		for (; i < VisibleLines && done < limit; i++, id++) {
 			const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
 
 
@@ -455,7 +455,7 @@ void ChatWindowClass::Unknown_67FFD0()
 
 
 			FAIL_IF(!font_ptr) continue;
-			if (font_ptr->Unknown_680320(UnknownBC, Scene)) {
+			if (font_ptr->Unknown_680320(Indent, Scene)) {
 				done++;
 			}
 		}
@@ -471,10 +471,10 @@ void ChatWindowClass::Unknown_67FFD0()
 
 
 			FAIL_IF(!font_ptr) continue;
-			if (font_ptr->Unknown_680320(UnknownBC, RefCountPtr<SceneClass>())) { done++; }
+			if (font_ptr->Unknown_680320(Indent, RefCountPtr<SceneClass>())) { done++; }
 		}
 		if (done != 0) { return; }
-		Unknown9C = false;
+		NeedsUpdate = false;
 	}
 }
 bool ChatFontSys::Unknown_680320(const char *indent, RefCountPtr<SceneClass> scene)
@@ -487,9 +487,9 @@ bool ChatFontSys::Unknown_680320(const char *indent, RefCountPtr<SceneClass> sce
 			const char *text = Line->Text.c_str();
 			while (*text == ' ') { text++; }
 			if (Line->Is_First()) {
-				Unknown_6CE420(0, "%c%s", Line->Is_Bit_3() ? '^' : ' ', text);
+				Set_Text(0, "%c%s", Line->Is_Bit_3() ? '^' : ' ', text);
 			} else {
-				Unknown_6CE420(0, "%c%s%s", Line->Is_Bit_3() ? '^' : ' ', indent, text);
+				Set_Text(0, "%c%s%s", Line->Is_Bit_3() ? '^' : ' ', indent, text);
 			}
 			changed = true;
 		}
@@ -501,7 +501,7 @@ bool ChatFontSys::Unknown_680320(const char *indent, RefCountPtr<SceneClass> sce
 	return changed;
 }
 // The height and the count are each Top - Bottom: the client stores both (fst [esp+0xC]; fstp [esp+8])
-void ChatWindowClass::Unknown_6804E0(const RectClass &rect)
+void ChatWindowClass::Set_Rect(const RectClass &rect)
 {
 	Rect = rect;
 	float line_height = Font->Get_Line_Height(480.0f);
@@ -516,29 +516,29 @@ void ChatWindowClass::Unknown_6804E0(const RectClass &rect)
 	Vector3 extent((Rect.Right - Rect.Left) * 0.5f, height * 0.5f, 0.0f);
 	Vector3 center(extent.X + Rect.Left, Rect.Top - extent.Y, 0.0f);
 	AABoxClass box(center, extent);
-	Unknown74->Unknown_670230(box, false);
-	int width = (int)((Rect.Right - Rect.Left) - Font->Get_Text_Width(UnknownBC, 640.0f));
+	Slider->Unknown_670230(box, false);
+	int width = (int)((Rect.Right - Rect.Left) - Font->Get_Text_Width(Indent, 640.0f));
 	if (width < 1) { width = 1; }
 	Unknown_04(lines, width);
 }
 void ChatWindowClass::Unknown_680670()
 {
-	if (Scroll(Unknown94 - Get_Slider_Value())) { Unknown9C = true; }
+	if (Scroll(Unknown94 - Get_Slider_Value())) { NeedsUpdate = true; }
 	Unknown94 = Get_Slider_Value();
 }
 void ChatWindowClass::Unknown_6806C0()
 {
 	Clear_Fonts();
-	Unknown_67E670();
-	Unknown_67F7F0(Unknown48);
-	Unknown_6804E0(Rect);
+	Init_Font();
+	Resize_Fonts(MaxLines);
+	Set_Rect(Rect);
 	Unknown9D = true;
 }
 void ChatWindowClass::Unknown_680700(bool unknown)
 {
-	Unknown9E = unknown;
+	Hidden = unknown;
 	Update_Slider();
-	if (Unknown9E) {
+	if (Hidden) {
 		for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
 			const RefCountPtr<ChatFontSys> &font_ptr = *it;
 
@@ -548,32 +548,32 @@ void ChatWindowClass::Unknown_680700(bool unknown)
 			font_ptr->Remove();
 		}
 	} else {
-		Unknown9C = true;
+		NeedsUpdate = true;
 	}
 }
 
 void ChatWindowClass::Update_Slider()
 {
-	if (Unknown74 == NULL) {
+	if (Slider == NULL) {
 		return;
 	}
-	int total = History.size() + Unknown48;
+	int total = History.size() + MaxLines;
 	int pos = Unknown_682840();
 	if (Unknown98 != total) {
 		Unknown98 = total;
 		bool at_end = false;
-		if ((float)Get_Slider_Value() == Unknown74->UnknownC0 - Unknown74->UnknownC8) {
+		if ((float)Get_Slider_Value() == Slider->UnknownC0 - Slider->UnknownC8) {
 			at_end = true;
 		}
-		Unknown74->Set_Range((float)total, (float)Unknown48, true);
+		Slider->Set_Range((float)total, (float)MaxLines, true);
 		if (at_end) {
-			Unknown74->Set_Value((float)(Unknown98 - Unknown48), true);
+			Slider->Set_Value((float)(Unknown98 - MaxLines), true);
 		}
 	} else if (pos != Get_Slider_Value()) {
-		Unknown74->Set_Value((float)pos, false);
+		Slider->Set_Value((float)pos, false);
 	}
 	Unknown94 = Get_Slider_Value();
-	Unknown74->Unknown_8C(Unknown9E);
+	Slider->Unknown_8C(Hidden);
 }
 
 const RefCountPtr<ChatFontSys> &ChatWindowClass::Get_Font(unsigned int index)
@@ -604,7 +604,7 @@ void ChatWindowClass::Unknown_6809B0()
 	Vector3 pos(Rect.Left, Rect.Top + 3.0f, 0.0f);
 	unsigned int id = Unknown90;
 	unsigned int i = 0;
-	for (; i < Unknown50; i++, id++) {
+	for (; i < VisibleLines; i++, id++) {
 		const RefCountPtr<ChatFontSys> &font_ptr = Get_Font(id);
 
 
@@ -630,14 +630,14 @@ void ChatWindowClass::Unknown_6809B0()
 
 void ChatWindowClass::Unknown_680BD0(int arg)
 {
-	UnknownA0 = arg;
+	RenderLimit = arg;
 }
 
 void ChatWindowClass::Unknown_680BF0(int arg)
 {
-	if (UnknownA4 != arg) {
-		UnknownA4 = arg;
-		Unknown_04(Unknown48, Unknown54);
+	if (ExtraLines != arg) {
+		ExtraLines = arg;
+		Unknown_04(MaxLines, Unknown54);
 	}
 }
 

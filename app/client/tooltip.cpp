@@ -19,7 +19,7 @@
 #include "aabox.h"
 
 unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
-bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
 
 // 0x51C800's element: unknown_51c800.h (the line count kept for the FAIL_IFs below)
 #include "unknown_51c800.h"

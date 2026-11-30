@@ -27,7 +27,7 @@ extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 class AvatarClass : public RenderObjClass  // NAME 5: thunk order A, binary.md 5.11; avatar.h's (avatar_pip.h's +0x2C), as far as this file uses it
 {
 public:
-	void Unknown_77E3D0(int arg); void Unknown_781760(const char *text); class Unknown_ChatStreamClass *Unknown_7817E0();	// 0x77E3D0 (avatar.cpp; 0x563910 passes 1 or 2); 0x781760, 0x7817E0 (avatar.h's: 0x569A00's emotes)  // NAME 1 [arg, text]: neutral
+	void Unknown_77E3D0(int arg); void Unknown_781760(const char *text); class ChatStreamClass *Get_Chat_Stream();	// 0x77E3D0 (avatar.cpp; 0x563910 passes 1 or 2); 0x781760, 0x7817E0 (avatar.h's: 0x569A00's emotes)  // NAME 3 agree qwen+sonnet [arg 1 neutral, text 1 neutral]; was Unknown_7817E0: neutral
 	struct UnknownF8Struct { char Unknown00[0x18]; int Gender; char Unknown1C[0xD4 - 0x1C]; char Name[0x10C - 0xD4]; };	// NAME 1: neutral (D10): +0xD4 the name 0x563910 copies; +0x18 AvatarDescriptionClass's Gender (0x5689D0, 0x569A00)  // NAME 2 [Gender]: avatar_desc.h's
 	UnknownF8Struct *Get_UnknownF8() { return(&UnknownF8); }	// NAME 1: neutral (D10): the client tests the address
 
@@ -76,7 +76,7 @@ public:
 
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
-bool Unknown_42EC60(int a, int b);						// 0x42EC60 (cdecl): *0xBDAA70's slot +0x0C (0x567760: 1, 0 and 2, 0)  // NAME 1 [a, b]: what 0x567760 passes
+bool Unknown_42EC60(int key, int b);						// 0x42EC60 (cdecl): *0xBDAA70's slot +0x0C (0x567760: 1, 0 and 2, 0)  // NAME 1 [a, b]: what 0x567760 passes
 extern char *Unknown_BA8C20, *Unknown_BA8C24, *Unknown_BA8C28, *Unknown_BA8C2C, *Unknown_BA8C30, *Unknown_BA8C34, *Unknown_BA8C38, *Unknown_BA8C3C, *Unknown_BA8C40, *Unknown_BA8C44, *Unknown_BA8C48, *Unknown_BA8C4C, *Unknown_BA8C50;	// ui_option_channel.cpp's view of the chat channels' names (.data 0xBA8C20-0xBA8C50: General .. Enforcers)  // NAME 1: neutral (D10)
 // The chat channels the panel offers (0xB7C530: name, option, the destination's number as text), NULL-ended
 struct ChatChannelStruct	// NAME 1: neutral (D10)
@@ -830,7 +830,7 @@ void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
 // A device without bytes, not known to be the client's text (measured 2026-11-25, attempts.py show 0x5646A0): cases 2 and 3 share one ChatInt->Unknown_B4(Unknown_B7C2B8[Unknown148]) statement (goto show); with a copy in each of cases 0-3, which VC6 merges into the same single call, case 3's inlined "Group" _Eos stored [ecx+eax] where the client has [eax+ecx] (VC6 counts the copies before it merges them)
 // @0x5646A0
 // 0x5646A0: talk on channel 'channel' (0..5 channels, 6..8 +0x158 names, 9 reply); false on chat if unavailable (Guild/Group keeps channel)
-bool ChatPanelInterface::Unknown_5646A0(int channel)
+bool ChatPanelInterface::Set_Channel(int channel)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	int old = Unknown148;
@@ -919,13 +919,13 @@ show:
 bool ChatPanelInterface::Unknown_564F50()
 {
 	Unknown204 = Unknown1F4;
-	return(Unknown_5646A0(Unknown144));
+	return(Set_Channel(Unknown144));
 }
 
 // 0x565100
 void ChatPanelInterface::Unknown_565100()
 {
-	Unknown_5646A0(Unknown14C);
+	Set_Channel(Unknown14C);
 }
 
 // 0x565120
@@ -1016,7 +1016,7 @@ void ChatPanelInterface::Unknown_5658B0(const char *name)
 	for (int i = 0; i < 3; i++) {
 		if (strcmp(Unknown158[i].c_str(), name) == 0) {
 			Unknown14C = i + 6;
-			Unknown_5646A0(i + 6);
+			Set_Channel(i + 6);
 			return;
 		}
 	}
@@ -1025,7 +1025,7 @@ void ChatPanelInterface::Unknown_5658B0(const char *name)
 	}
 	Unknown158[0] = name;
 	Unknown14C = 6;
-	Unknown_5646A0(6);
+	Set_Channel(6);
 }
 
 // 0x565BA0
@@ -2155,7 +2155,7 @@ void ChatPanelInterface::Unknown_569A00()
 			if (!strcmp(Unknown_B7C398[i][gender], text.c_str()) && avatar) {
 				avatar->Unknown_781760(Unknown_B7C398[i][2]);
 				int id = ((ClientClass *)Client)->AvatarID;
-				((ClientClass *)Client)->Send_Packet(&ChatstreamPacketClass(id, avatar->Unknown_7817E0(), 1, NULL));
+				((ClientClass *)Client)->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
 				return;
 			}
 		}
@@ -2307,7 +2307,7 @@ void ChatPanelInterface::Unknown_70(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Help"), (void *)16, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Help"), (void *)16, 0);
 }
 
 // 0x56BD80
@@ -2315,7 +2315,7 @@ void ChatPanelInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Help"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Help"), 0);
 }
 
 
@@ -2411,7 +2411,7 @@ void ChatPanelInterface::Unknown_56C180(int window)
 		ChatInt->Unknown_5417D0(this);
 		ChatInt->Unknown_54();
 		ChatInt->Unknown_7C(View, active); Get_View();
-		Unknown_5646A0(Unknown148);
+		Set_Channel(Unknown148);
 	}
 
 

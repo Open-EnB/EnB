@@ -22,7 +22,7 @@ public:
 	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	bool Unknown14;										// +0x14 (dock.ini named a bone)
-	float Unknown18;									// +0x18 (dock.ini's Duration, in ms)
+	float Duration;									// +0x18 (dock.ini's Duration, in ms)	// NAME 3 agree qwen+sonnet; was Unknown18
 };
 
 #endif // CAMCTRL_DOCK_H

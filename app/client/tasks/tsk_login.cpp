@@ -52,7 +52,7 @@ static bool Unknown_BE82D4 = false;				// NAME 1 [Unknown_BE82D4]: neutral (D10)
 
 // 0x767240
 LoginTaskClass::LoginTaskClass() :
-	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Unknown0018(NULL), Done(false), Unknown001D(false),
+	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),
 	Unknown0020(0), Step(14), Previous_Step(14), GlobalConnection(NULL), Unknown0030(false), Ticket(0),
 	Galaxy_Address(0), Selected(0), Username(NULL), Password(NULL), Unknown108C(0), Error(0),
 	Unknown1138(false), Unknown113C(0), Referrer_Result(0)
@@ -61,7 +61,7 @@ LoginTaskClass::LoginTaskClass() :
 
 // 0x7675D0
 LoginTaskClass::LoginTaskClass(int mode) :
-	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Unknown0018(NULL), Done(false), Unknown001D(false),
+	Unknown000C(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),
 	Unknown0020(0), Step(mode), Previous_Step(mode), GlobalConnection(NULL), Unknown0030(false), Ticket(0),
 	Galaxy_Address(0), Selected(0), Username(NULL), Password(NULL), Unknown108C(0), Error(0),
 	Unknown1138(false), Unknown113C(0), Referrer_Result(0)
@@ -74,8 +74,8 @@ LoginTaskClass::LoginTaskClass(int mode) :
 	EATicket[0] = 0;
 	Unknown_7228C0();
 	SoundLibrary::Flush_Playlist();
-	Unknown0018 = new LoginUnknown18Class(0);
-	Unknown0018->Unknown_515120(1);
+	Mouse = new LoginUnknown18Class(0);
+	Mouse->Set_Cursor(1);
 	Create_Character_View();
 	Unknown000C = new LoginUnknown0CClass;
 }
@@ -140,7 +140,7 @@ LoginTaskClass::~LoginTaskClass()
 {
 	Delete_Character_View();
 	Unknown_723150();
-	delete Unknown0018;
+	delete Mouse;
 	delete Unknown000C;
 	delete GlobalConnection;
 	delete Username;
@@ -152,7 +152,7 @@ bool LoginTaskClass::Accept_Focus()
 {
 	Unknown_Debug_Print("LoginTask: accepting focus.");
 	if (CharacterView) {
-		Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	Done = false;
@@ -282,7 +282,7 @@ void LoginTaskClass::Run()
 		CharacterView->Unknown_67A300();
 		if (Step < 16) {
 			CharacterView->Unknown_67A370(Step);
-			Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+			Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
 		}
 		Unknown0014 = false;
 	}
@@ -294,8 +294,8 @@ void LoginTaskClass::Run()
 
 	if (CharacterView && CharacterView->Unknown34 && CharacterView->Unknown34->Active) {
 		CharacterView->Process();
-		if (CharacterView->Unknown34->Is_HTML() && !Unknown0018->Unknown24) {
-			Unknown0018->Unknown_5153B0();
+		if (CharacterView->Unknown34->Is_HTML() && !Mouse->Unknown24) {
+			Mouse->Unknown_5153B0();
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("OK") || CharacterView->Unknown34->Unknown_5890B0("OK_SMALL")) {
 			CharacterView->Unknown34->Deactivate();
@@ -311,8 +311,8 @@ void LoginTaskClass::Run()
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("HTML")) {
 			CharacterView->Unknown34->Deactivate();
-			if (Unknown0018->Unknown24) {
-				Unknown0018->Unknown_515400();
+			if (Mouse->Unknown24) {
+				Mouse->Unknown_515400();
 			}
 			if (Step == 15) {
 				Step = 17;
@@ -409,8 +409,8 @@ void LoginTaskClass::Run()
 			break;
 	}
 
-	if (Unknown0018) {
-		Unknown0018->Unknown_515440();
+	if (Mouse) {
+		Mouse->Unknown_515440();
 	}
 	Unknown_7CA2D0()->Unknown_7CB6F0(0);
 	Process_Packets();
@@ -463,9 +463,9 @@ void LoginTaskClass::Unknown_50()
 	}
 	if (Is_Registered_Character()) {
 		GlobalConnection->Send_Packet(&GlobalDeleteCharacterPacketClass(Selected));
-		unknown.Unknown_78DAF0(Selected);
+		unknown.Delete_Avatar(Selected);
 	} else {
-		unknown.Unknown_78DAF0(Selected);
+		unknown.Delete_Avatar(Selected);
 		Unknown001D = true;
 	}
 	Characters[Selected] = LoginCharacterClass();
@@ -528,7 +528,7 @@ void LoginTaskClass::Unknown_768CB0(LoginCharacterClass *characters, AvatarDescr
 		} else {
 			AvatarFileClass creator;
 			LoginNameDataClass name;
-			creator.Unknown_78D480(i, &Characters[i], &Unknown0350[i], &Unknown088C[i], &name);
+			creator.Load_Avatar(i, &Characters[i], &Unknown0350[i], &Unknown088C[i], &name);
 		}
 	}
 	Unknown001D = true;
@@ -946,7 +946,7 @@ void LoginTaskClass::Create_Character_View()
 		CharacterView = new CharacterViewClass(this, Step);
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Unknown_67A370(Step);
-		Unknown0018->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
 	}
 }
 
@@ -1222,7 +1222,7 @@ void LoginTaskClass::Load_Login()
 // 0x76B000
 void LoginTaskClass::Handle_Global_Error(GlobalErrorPacketClass *packet)
 {
-	if (CharacterView && (CharacterView->Unknown1B4 ? CharacterView->Unknown1B4->Unknown_78(packet) : false)) {
+	if (CharacterView && (CharacterView->CurrentInterface ? CharacterView->CurrentInterface->Unknown_78(packet) : false)) {
 		return;
 	}
 	int error = packet->Error; Unknown0020 = 2;

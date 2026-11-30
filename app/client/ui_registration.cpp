@@ -407,7 +407,7 @@ void RegistrationInterface::Unknown_5F1660()
 	UnknownBC->Unknown_67A9B0(0);
 	UnknownBC->Unknown_67A9B0(3);
 	WW3DAssetManager::Get_Instance()->Free_Assets();
-	UnknownC0->Unknown0018->Unknown_515400();
+	UnknownC0->Mouse->Unknown_515400();
 }
 
 // @0x5F1730 (the uncalled 0x5F1940 and 0x5FB030 inlined as the client's layers)
@@ -1032,7 +1032,7 @@ void RegistrationInterface::Unknown_5F3600()
 			break;
 		case 0x15:
 			Unknown_7CA2D0()->Unknown_7CB240(4);
-			UnknownC0->Unknown0018->Unknown_515400();
+			UnknownC0->Mouse->Unknown_515400();
 			break;
 	}
 	if (Unknown118) {
@@ -2522,7 +2522,7 @@ void RegistrationInterface::Unknown_5FB030()
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	RenderObjClass *label = DialogRenderObj->Get_Sub_Object_By_Name("LABEL_TEXT");
 	Unknown_7CA2D0()->Unknown_7CA5C0(4, label, NULL);
-	UnknownC0->Unknown0018->Unknown_5153B0();
+	UnknownC0->Mouse->Unknown_5153B0();
 	label->Release_Ref();
 }
 

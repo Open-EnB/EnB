@@ -721,7 +721,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
-	GutterColorSetStruct colors = Unknown_70B0A0(sclient, object);
+	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
 	ConFont->Set_Color(color.Color1);
 }
@@ -846,7 +846,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			FactionFont->Set_Hidden(0);
 			FactionFont->Change_Text("", 0);
 			int count = reputation->Faction.Children.size();
-			const std::string &name = CFactionDatabaseClass::Get_Name(std::string(faction->String));
+			const std::string &name = FactionDatabaseClass::Get_Name(std::string(faction->String));
 			FactionFont->Set_Color(Vector3(0.7f, 0.7f, 0.7f));
 			for (int i = 0; i < count; i++) {
 				const char *entry_name = ((DeltaFaction *)reputation->Faction.Children[i])->Name.Get(); // NAME 2: the faction entry string used by the null check and comparison

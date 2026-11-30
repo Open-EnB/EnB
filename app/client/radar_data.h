@@ -42,7 +42,7 @@ public:
 
 	int Unknown08;						// +0x08 (gutter_data.cpp's 0x7B63C0: 1 and 2 show the labels; 0x7c bytes: co_data.cpp's new)  // NAME 1: neutral (D10)
 	Vector3 Color;						// +0x0C (target_reticle.cpp 0x7C5690 colours the corners with it)  // NAME 2: what it does
-	GutterColorSetStruct Colors;		// +0x18  // NAME 2: what it holds
+	GutterColorsClass Colors;		// +0x18  // NAME 2: what it holds
 	bool Unknown78;						// +0x78 (0x7C4940 tests it; 0x70BAC0's result)
 	char Unknown79[0x7C - 0x79];		// +0x79
 };

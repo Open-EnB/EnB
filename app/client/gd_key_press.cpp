@@ -4,7 +4,7 @@
 #include "..\input\inpkeys.h"
 #include "..\shared\g_assert.h"
 
-bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [Unknown_42EC60, button, arg]: neutral (D10), as ctrngadg.cpp's
+bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [Unknown_42EC60, button, arg]: neutral (D10), as ctrngadg.cpp's
 
 KeyPressGadget::KeyPressGadget() :
 	GadgetClass(0xFFFF),

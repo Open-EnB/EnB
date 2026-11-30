@@ -32,7 +32,7 @@ void BackInterfaceClass::Unknown_54()
 void BackInterfaceClass::Activate()
 {
 	InterfaceClass::Activate();
-	RenderObjClass *robj = Override;
+	RenderObjClass *robj = Override;	// NAME 3 agree qwen+sonnet
 	if (robj == NULL) {
 		robj = Backdrop;
 	}

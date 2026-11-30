@@ -4,7 +4,7 @@
 #include "..\..\wwlib\wwstring.h"
 #include "aux_lego.h"	// the lego constructors (0x731490 numbers them); <stdio.h> through aux_roots.h
 namespace std { template<> inline hashtable<pair<int const, RefCountPtr<LegoBoneMapClass> >, int, hash<int >, _Select1st<pair<int const, RefCountPtr<LegoBoneMapClass> > >, equal_to<int >, allocator<RefCountPtr<LegoBoneMapClass> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql); }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x72E560 (reserve's size() inlined: the B form)
-static const char *_Attach_Bone = "ATTACH";  // NAME 1 [_Attach_Bone]: neutral (D10), 0xB95070
+static const char *_Attach_Bone = "ATTACH";  // NAME 3 agree qwen+sonnet: neutral (D10), 0xB95070
 static std::hash_map<int, RefCountPtr<LegoBoneMapClass> > _Global_Bone_Maps;  // 0xBE7D28: the client's assert (a file static: the asserts name it unqualified in the bone map's constructor too)
 static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
 
@@ -170,11 +170,11 @@ void ClientLegoImplClass::Init(int asset_id, const RefCountPtr<RenderObjClass> &
 		LegoChildStruct &child = (*it).second;
 		const std::string &bone_name = (*it).first;
 		if (0 != child.Knob) {
-			Detach(child.Child, RenderObject, child.Knob);
+			Detach_Child(child.Child, RenderObject, child.Knob);
 		}
-		child.Knob = BoneMap->Get_Knob(bone_name);
+		child.Knob = BoneMap->Find_Knob(bone_name);
 		if (child.Knob) {
-			Attach(child.Child, render_object, child.Knob);
+			Attach_Child(child.Child, render_object, child.Knob);
 		}
 	}
 	RenderObject = render_object;
@@ -340,7 +340,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) 
 		if (!BoneMap) {
 			return RenderObject->Get_Transform();
 		}
-		split.Name.size(); split.Name.size(); RefCountPtr<LegoKnobClass> knob = BoneMap->Get_Knob(split.Name);	// dead size()s (D130; not the client's): inline calls after the last Get_Transform return take its nested inline budget, so its Matrix3D keeps the ??_H call (each needed)
+		split.Name.size(); split.Name.size(); RefCountPtr<LegoKnobClass> knob = BoneMap->Find_Knob(split.Name);	// dead size()s (D130; not the client's): inline calls after the last Get_Transform return take its nested inline budget, so its Matrix3D keeps the ??_H call (each needed)
 		if (!knob) {
 			return RenderObject->Get_Bone_Transform(split.Name.c_str());
 		}
@@ -372,11 +372,11 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 			std::vector<RefCountPtr<LegoClass> > legos;
 			record.Child->Detach_All(legos);
 			if (record.Knob) {
-				Detach(record.Child, RenderObject, record.Knob);
+				Detach_Child(record.Child, RenderObject, record.Knob);
 			}
 			record.Child = lego;
 			if (record.Knob) {
-				Attach(lego, RenderObject, record.Knob);
+				Attach_Child(lego, RenderObject, record.Knob);
 				Update_Radius();
 			}
 			for (std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin(); it != legos.end(); ++it) {
@@ -387,11 +387,11 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 		LegoChildStruct child;
 		child.Child = lego;
 		if (BoneMap) {
-			child.Knob = BoneMap->Get_Knob(split.Name);
+			child.Knob = BoneMap->Find_Knob(split.Name);
 		}
 		Children[split.Name] = child;
 		if (child.Knob) {
-			Attach(lego, RenderObject, child.Knob);
+			Attach_Child(lego, RenderObject, child.Knob);
 			Update_Radius();
 		}
 		std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::iterator orphan_find = Orphans.find(split.Name);
@@ -494,7 +494,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoIdentifierClass &id
 			Orphans[split.Name] = orphan_data;
 		}
 		if (knob) {
-			Detach(child, RenderObject, knob);
+			Detach_Child(child, RenderObject, knob);
 			Update_Radius();
 		}
 		Children.erase(child_find);
@@ -525,7 +525,7 @@ void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<LegoClass> > &legos
 		LegoChildStruct &child = (*it).second;
 		child.Child->Detach_All(legos);
 		if (child.Knob) {
-			Detach(child.Child, RenderObject, child.Knob);
+			Detach_Child(child.Child, RenderObject, child.Knob);
 		}
 		legos.push_back(child.Child);
 	}
@@ -708,7 +708,7 @@ void ClientLegoImplClass::Child_Changed(const LegoIdentifierClass &)
 
 
 // 0x72D0E0
-void ClientLegoImplClass::Attach(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
+void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
 {
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
@@ -740,7 +740,7 @@ void ClientLegoImplClass::Attach(const RefCountPtr<LegoClass> &child, const RefC
 
 
 // 0x72D2A0
-void ClientLegoImplClass::Detach(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
+void ClientLegoImplClass::Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob)
 {
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
@@ -819,7 +819,7 @@ LegoBoneMapClass::~LegoBoneMapClass(void)
 	Knobs.clear();
 }
 
-RefCountPtr<LegoKnobClass> LegoBoneMapClass::Get_Knob(const std::string &bone_name)
+RefCountPtr<LegoKnobClass> LegoBoneMapClass::Find_Knob(const std::string &bone_name)
 {
 	std::hash_map<std::string, RefCountPtr<LegoKnobClass> >::iterator it = Knobs.find(bone_name);
 	if (it == Knobs.end()) {
@@ -843,10 +843,10 @@ LegoKnobClass::~LegoKnobClass(void)
 **	client.exe: the window 0x729BF0-0x72DC10 (asserts on lines 69-809), then the containers'
 **	instances (0x72E090-0x731F20). Every function of the window is written; exact: the bone maps'
 **	Init / Shutdown, Create, the constructor and destructor, the small virtuals, Detach_All, the
-**	parent links, Get_Bone_Map, the bone map's constructor, destructor and Get_Knob, the knob's
+**	parent links, Get_Bone_Map, the bone map's constructor, destructor and Find_Knob, the knob's
 **	constructor, Init, Update_Radius. Written but not byte-exact yet (attempts.csv):
 **	Find, Get_Lego_Transform, Add, Remove, Child_Moved, Attach and Detach.
-**	Get_Bone_Map is exact with a const_iterator for its find (H12's lever). The knob's constructor 0x72DE40 and the bone map's Get_Knob 0x72DDA0
+**	Get_Bone_Map is exact with a const_iterator for its find (H12's lever). The knob's constructor 0x72DE40 and the bone map's Find_Knob 0x72DDA0
 **	follow the window, exact. Not here: lego_identifier.cpp's split 0x844ED0 / 0x8451A0.
 **	* The bone map's constructor 0x72D5F0 is exact or 2 rows off (order) with the same source,
 **	  depending on what else the file holds (the inline budget's file state): re-check it after

@@ -157,7 +157,7 @@ bool SelectGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 		}
 		delete [] text;
 		Bar->Set_Rect(Vector4(X, Y, width, Height));
-		Text->Unknown_6CE420(0, "%d", Value);
+		Text->Set_Text(0, "%d", Value);
 		Text->Set_Position(Vector3(TextX, Y, 0.0f));
 	}
 	return(true);
@@ -399,7 +399,7 @@ void SelectGadgetClass::Enable(bool on)
 		TextX = Width + X + 1.0f;
 		TextBack->Set_Rect(Vector4(TextX, Y, char_width, Height));
 		TextX += 1.0f;
-		Text->Unknown_6CE420(2, "%d", Max);
+		Text->Set_Text(2, "%d", Max);
 		Value = Max;
 		if (!Text->Peek_Scene()) {
 			Text->Add((SceneClass *)View->Unknown_50());

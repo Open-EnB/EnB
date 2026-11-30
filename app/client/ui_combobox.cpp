@@ -29,7 +29,7 @@ inline void UIComboBoxClass::Show_Selected() { if (!Has_Label()) TextField->Set_
 
 void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (ro_funcs.cpp, cdecl: no N-patches on the model's meshes)  // NAME 1 [robj, on]: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, make_geometry_unique]: what the helpers pass
-bool Unknown_42EC60(int button, int arg);	// 0x42EC60 (input.cpp's, cdecl: a mouse button down)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);	// 0x42EC60 (input.cpp's, cdecl: a mouse button down)  // NAME 1 [button, arg]: neutral
 void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp's, cdecl: the pointer's position, 0..1)  // NAME 1 [x, y]: neutral
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: 0xBE67BC (fontdatabase.h's: the string files in use)
 

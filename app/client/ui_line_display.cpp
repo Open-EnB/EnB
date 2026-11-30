@@ -18,7 +18,7 @@ extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1 [Unknown_BE67BC]: neutral
 #include "aux_player.h"				// DeltaPlayerClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
 #include "ui_missn.h"				// Unknown_Strip_Tags (0x5C69D0)
-#include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys 0x71A960 / Remove_Keys 0x71AB40
+#include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys_To_List 0x71A960 / Remove_Keys_From_List 0x71AB40
 
 
 
@@ -281,15 +281,15 @@ void LineDisplayInterface::Deactivate()
 void LineDisplayInterface::Unknown_70(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), (void *)1, 0);
-	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), (void *)2, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), (void *)1, 0);
+	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), (void *)2, 0);
 }
 
 void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), 0);
-	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), 0);
+	manager->Remove_Keys_From_List((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), 0);
 }
 
 
@@ -400,7 +400,7 @@ void LineDisplayInterface::Unknown_60()
 	}
 	text->Set_Has_Focus(HistoryMode);
 	if (HistoryMode) {
-		text->Unknown_6CE420(2, "(%d) %s", History.size() - HistoryIndex, Current->Text.c_str());
+		text->Set_Text(2, "(%d) %s", History.size() - HistoryIndex, Current->Text.c_str());
 	} else {
 		text->Change_Text(Current->Text.c_str(), 1);
 	}

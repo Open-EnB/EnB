@@ -51,12 +51,12 @@ enum CharacterViewModeType	// NAME 1 [CharacterViewModeType]: neutral (D10); NAM
 // What the view holds five of at +0x1D4 (0x10 bytes): the animation of the model of the same type (+0x1B8)
 struct CharacterViewUnknown1D4Struct	// NAME 1: neutral (D10)
 {
-	CharacterViewUnknown1D4Struct() : Anim(NULL), Frame(0), Mode(0), Unknown0C(false), Unknown0D(false) {}
+	CharacterViewUnknown1D4Struct() : Anim(NULL), Frame(0), Mode(0), Unknown0C(false), Reverse(false) {}
 	HAnimClass *Anim;									// +0x00 (0x67AD30 gets it by name; the model's Set_Animation)  // NAME 2: what it holds
 	float Frame;										// +0x04 (0x67AD30: -1)  // NAME 1: what it holds
 	int Mode;											// +0x08 (0x67ADD0: 1, 0x67AE20 / 0x67AE60: 0)  // NAME 1: Set_Animation's mode
 	bool Unknown0C;										// +0x0C (0x67AEA0 tests and clears it)
-	bool Unknown0D;										// +0x0D (0x67AE60 sets it, 0x67AE20 clears it)
+	bool Reverse;										// +0x0D (0x67AE60 sets it, 0x67AE20 clears it)	// NAME 3 agree qwen+sonnet; was Unknown0D
 };
 
 // What the view holds at +0x510: an AudibleSoundClass released by the destructor  // NAME 1: neutral (D10)
@@ -93,8 +93,8 @@ public:
 
 	// the inline accessors ui_login.cpp reads the view through
 	ViewUnknown34Class *Get_Unknown034() { return(Unknown34); }	// NAME 1: neutral (D10)
-	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
-	int Get_Unknown1B0() { return(Unknown1B0); }		// NAME 1: neutral (D10)
+	AvatarClass *Get_Unknown198() { return(Narrator); }	// NAME 1: neutral (D10)
+	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
 #ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
 	LayerClass *Get_Unknown070() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 1: neutral (D10)
@@ -137,7 +137,7 @@ public:
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380 (+0x4B0)  // NAME 1 [in, index]: neutral
 	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
 	bool Unknown_67B2B0();								// 0x67B2B0 (the quit box answered: yes kills the kernel, no returns true)
-	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
+	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'Narrator': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67B4F0(bool on);						// 0x67B4F0 (the model of type 4's 'platform' shown, or hidden)  // NAME 1 [on]: what it selects
 	void Unknown_67C440(int index, bool now);			// 0x67C440 (+0x4D4 the colour index of 0xBE6018's three; with now, +0x4C8 too)  // NAME 1 [index, now]: what they select
 	void Stop_Speech();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)	// NAME 5 thunk probable; was Unknown_67C7B0
@@ -155,30 +155,30 @@ public:
 	void Unknown_67CD40();								// 0x67CD40 (no caller: the queue +0x4E0 emptied, as 0x67C7B0 without the dialog stop)
 	// 0x67CEF0: the deque's pop_front, out of line (Shutdown)
 
-	CharacterViewCameraStruct Unknown04C;				// +0x4C the camera (0x67A290 sets it; the frame moves the model's CAMERA bone by it)
+	CharacterViewCameraStruct Camera;				// +0x4C the camera (0x67A290 sets it; the frame moves the model's CAMERA bone by it)	// NAME 3 agree qwen+sonnet; was Unknown04C
 	CameraClass *Unknown068;							// +0x68 the 3-D camera (ui_login.cpp's Peek_Camera)
 	SimpleSceneClass *Unknown06C;						// +0x6C the 3-D scene
 	LayerClass *Unknown070;								// +0x70 a layer of +0x6C / +0x68
 	LayerClass *Unknown074;								// +0x74 a layer of the base's +0x1C / +0x20: what the screens are made over
-	CameraClass *Unknown078;							// +0x78 the backdrop's camera (rendered first, with +0x7C)
-	SimpleSceneClass *Unknown07C;						// +0x7C
+	CameraClass *BackdropCamera;							// +0x78 the backdrop's camera (rendered first, with +0x7C)	// NAME 3 agree qwen+sonnet; was Unknown078
+	SimpleSceneClass *BackdropScene;						// +0x7C	// NAME 3 agree qwen+sonnet; was Unknown07C
 	CameraClass *Unknown080;							// +0x80 (rendered after the 3-D scene, with +0x84)
 	SimpleSceneClass *Unknown084;						// +0x84
 	AvatarDescriptionClass Unknown088;							// +0x88
-	AvatarClass *AvatarRObj;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 2 builder: the assert's
-	AvatarClass *NarratorRObj;				// +0x198 (0x67A6C0's G_ASSERT 'NarratorRObj')  // NAME 2 builder: the assert's
+	AvatarClass *PlayerAvatar;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 3 agree qwen+sonnet; was AvatarRObj: the assert's
+	AvatarClass *Narrator;				// +0x198 (0x67A6C0's G_ASSERT 'Narrator')  // NAME 3 agree qwen+sonnet; was NarratorRObj: the assert's
 	bool Unknown19C;									// +0x19C
 	bool Unknown19D;									// +0x19D
 	bool Unknown19E;									// +0x19E
-	float Unknown1A0;									// +0x1A0 the platform's angle (the frame adds 0.2 per second)
-	AvatarClass *Unknown1A4[2];			// +0x1A4 (avatar.cpp's, as +0x194)
+	float PlatformAngle;									// +0x1A0 the platform's angle (the frame adds 0.2 per second)	// NAME 3 agree qwen+sonnet; was Unknown1A0
+	AvatarClass *PlatformAvatars[2];			// +0x1A4 (avatar.cpp's, as +0x194)	// NAME 3 agree qwen+sonnet; was Unknown1A4
 	int Mode;											// +0x1AC (0x67A370's FAIL_IF 'mode')  // NAME 2: the FAIL_IF's
-	int Unknown1B0;										// +0x1B0 the mode before (0x622180's screen tests it for 5)
-	InterfaceClass *Unknown1B4;							// +0x1B4 the mode's screen (0x679160)
+	int PreviousMode;										// +0x1B0 the mode before (0x622180's screen tests it for 5)	// NAME 3 agree qwen+sonnet; was Unknown1B0
+	InterfaceClass *CurrentInterface;							// +0x1B4 the mode's screen (0x679160)	// NAME 3 agree qwen+sonnet; was Unknown1B4
 	RenderObjClass *ViewRObjs[5];						// +0x1B8 (0x67AB20's G_ASSERT 'ViewRObjs[type]'; +0x1C8 has the 'platform' bone)  // NAME 2 builder: the assert's
 	bool Unknown1CC[5];									// +0x1CC (tsk_login.cpp sets [1]..[4]; 0x67A250 clears them)
-	CharacterViewUnknown1D4Struct Unknown1D4[5];		// +0x1D4
-	AudibleSoundClass *Unknown224;						// +0x224 'fe_music.mp3'
+	CharacterViewUnknown1D4Struct Animations[5];		// +0x1D4	// NAME 3 agree qwen+sonnet; was Unknown1D4
+	AudibleSoundClass *MusicSound;						// +0x224 'fe_music.mp3'	// NAME 3 agree qwen+sonnet; was Unknown224
 	bool Unknown228;									// +0x228
 	int Unknown22C;										// +0x22C (the frame counts it down before the narrator's next animation)
 	DazzleLayerClass *Unknown230;						// +0x230
@@ -188,16 +188,16 @@ public:
 	int Unknown240;										// +0x240
 	ShipCustDescClass Unknown244;						// +0x244
 	EnvironmentMapManagerClass *Unknown3A4;				// +0x3A4 'envmaps.ini' (ui_login.cpp's)
-	LightClass *Unknown3A8[2];							// +0x3A8 the two lights of the 3-D scene +0x6C (0x67B7A0; removed with the model of type 1 or 2)
-	LightClass *Unknown3B0[2];							// +0x3B0 the two lights of the model of type 4 (0x67BBE0)
-	AvatarClass *Unknown3B8[3][3][2];		// +0x3B8 an avatar for each race, profession and gender (0x67BF20, avatar.cpp's 0x77B870)
-	Vector2 Unknown400[10][2];							// +0x400 ten pairs of texture offsets (0.5 each; 0x67C200 / 0x67C270 by the pair's index)
+	LightClass *SceneLights[2];							// +0x3A8 the two lights of the 3-D scene +0x6C (0x67B7A0; removed with the model of type 1 or 2)	// NAME 3 agree qwen+sonnet; was Unknown3A8
+	LightClass *PlatformLights[2];							// +0x3B0 the two lights of the model of type 4 (0x67BBE0)	// NAME 3 agree qwen+sonnet; was Unknown3B0
+	AvatarClass *AvatarCache[3][3][2];		// +0x3B8 an avatar for each race, profession and gender (0x67BF20, avatar.cpp's 0x77B870)	// NAME 3 agree qwen+sonnet; was Unknown3B8
+	Vector2 TextureOffsets[10][2];							// +0x400 ten pairs of texture offsets (0.5 each; 0x67C200 / 0x67C270 by the pair's index)	// NAME 3 agree qwen+sonnet; was Unknown400
 	Vector2 Unknown4A0[2];								// +0x4A0 (0.5, 0.5)
 	Vector3 Unknown4B0[2];								// +0x4B0 (0.5, 0.5, 1)
 	Vector3 Unknown4C8;									// +0x4C8 (Unknown_04: the colour at 0xBE6018)
-	Vector3 Unknown4D4;									// +0x4D4 (likewise)
-	std::deque<std::string> Unknown4E0;					// +0x4E0 (the destructor pops it)
-	CharacterViewSoundClass Unknown510;					// +0x510
+	Vector3 TargetGlowColor;									// +0x4D4 (likewise)	// NAME 3 agree qwen+sonnet; was Unknown4D4
+	std::deque<std::string> DialogQueue;					// +0x4E0 (the destructor pops it)	// NAME 3 agree qwen+sonnet; was Unknown4E0
+	CharacterViewSoundClass DialogSound;					// +0x510	// NAME 3 agree qwen+sonnet; was Unknown510
 };
 
 #endif //CHARVIEW_H

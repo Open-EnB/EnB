@@ -25,7 +25,7 @@
 #include <typeinfo.h>
 #include "unknown_signalbase.h"	// SignalMap
 #include "..\kernel\kernel.h"	// KernelEventClass: the 16-byte key event 0x42A1A0 reads, 0x42A410 writes and 0x42B7E0 turns into text
-#include "control_key_list.h"	// ControlKeyListClass: the screen's key list Add_Keys / Remove_Keys fill
+#include "control_key_list.h"	// ControlKeyListClass: the screen's key list Add_Keys_To_List / Remove_Keys_From_List fill
 
 #define NUM_MAPPING_SETS	2	// the client's asserts compare '(unsigned int)set > NUM_MAPPING_SETS' with 2
 
@@ -34,20 +34,20 @@ struct ControlKeyDefStruct  // NAME 1: neutral (D10): what a key definition's De
 	std::string Name;																		// +0x00  // NAME 2: 0x71CC60 returns it; the table's key
 	std::string Unknown10;																// +0x10  // NAME 1: neutral (D10)
 	std::string Unknown20;																// +0x20  // NAME 1: neutral (D10)
-	ControlKeyDefStruct(const std::string &name, const std::string &text, const std::string &key, int context, int index) : Name(name), Unknown10(text), Unknown20(key), Unknown30(context), Index(index) {}	// Load_Definitions' new, inlined
+	ControlKeyDefStruct(const std::string &name, const std::string &text, const std::string &key, int context, int index) : Name(name), Unknown10(text), Unknown20(key), Context(context), Index(index) {}	// Load_Key_Definitions' new, inlined
 	int Get_Index() const { return Index; }				// the client's 'def->Get_Index()', inlined
 
-	int Unknown30;								// +0x30  // NAME 1: neutral (D10)
+	int Context;								// +0x30  // NAME 3 agree qwen+sonnet; was Unknown30: neutral (D10)
 	int Index;									// +0x34: def->Get_Index() in the asserts
 };
 
 class ControlKeyDefClass  // NAME 1: neutral (D10): the holder whose member the asserts call DefPtr
 {
 public:
-	const std::string &Get_Unknown10() const;										// 0x71CC20  // NAME 1: neutral (D10)
-	const std::string &Get_Name() const;											// 0x71CC60  // NAME 2: returns the definition's first string
+	const std::string &Get_Text() const;										// 0x71CC20  // NAME 3 agree qwen+sonnet; was Get_Unknown10: neutral (D10)
+	const std::string &Get_Name() const;											// 0x71CC60  // NAME 3 agree qwen+sonnet: returns the definition's first string
 	const std::string &Get_Unknown20() const;										// 0x71CCA0  // NAME 1: neutral (D10)
-	int Get_Unknown30() const;						// 0x71CCE0  // NAME 1: neutral (D10)
+	int Get_Context() const;						// 0x71CCE0  // NAME 3 agree qwen+sonnet; was Get_Unknown30: neutral (D10)
 	int Get_Index() const;							// 0x71CD20: the definition's +0x34, as 'def->Get_Index()'
 
 	ControlKeyDefStruct *DefPtr;														// +0x00: the client's '!DefPtr'
@@ -88,7 +88,7 @@ struct ControlKeyValueStruct  // NAME 1: neutral (D10): the 4-byte key value 0x5
 
 struct KeyMappingStruct : public ControlKeyDefClass  // NAME 1: neutral (D10): one key definition's mapping (0xC bytes): its DefPtr and keys
 {
-	std::string &Get_Key_String(int set, std::string &out);					// 0x71CAB0  // NAME 2: describes what it does
+	std::string &Get_Key_Text(int set, std::string &out);					// 0x71CAB0  // NAME 3 agree qwen+sonnet; was Get_Key_String: describes what it does
 
 
 	ControlKeyStruct Keys[NUM_MAPPING_SETS];										// +0x04: the client's 'set'
@@ -140,45 +140,45 @@ class ControlKeysManager  // NAME 5: the client's RTTI .?AVControlKeysManager@@
 public:
 	private: ControlKeysManager(); public:												// 0x71A300  // NAME 5: thunk order probable, binary.md 5.11
 
-	KeyMappingStruct *Set_Key(KeyMappingStruct *entry, int set, const ControlKeyStruct &key, bool force);	// 0x71A860: returns the mapping already using key unless force  // NAME 2: describes what it does
-	ControlKeyStruct &Get_Key(KeyMappingStruct *entry, int set);	// 0x71A940: the key of a mapping's set (no caller: inlined)  // NAME 2: describes what it does
-	int Add_Keys(ControlKeyListClass *keylist, const std::string &name, void *handler, int modifiers);	// 0x71A960  // NAME 2: describes what it does
-	int Remove_Keys(ControlKeyListClass *keylist, const std::string &name, int modifiers);	// 0x71AB40  // NAME 2: describes what it does
+	KeyMappingStruct *Set_Key(KeyMappingStruct *entry, int set, const ControlKeyStruct &key, bool force);	// 0x71A860: returns the mapping already using key unless force  // NAME 3 agree qwen+sonnet: describes what it does
+	ControlKeyStruct &Get_Key(KeyMappingStruct *entry, int set);	// 0x71A940: the key of a mapping's set (no caller: inlined)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Add_Keys_To_List(ControlKeyListClass *keylist, const std::string &name, void *handler, int modifiers);	// 0x71A960  // NAME 3 agree qwen+sonnet; was Add_Keys: describes what it does
+	int Remove_Keys_From_List(ControlKeyListClass *keylist, const std::string &name, int modifiers);	// 0x71AB40  // NAME 3 agree qwen+sonnet; was Remove_Keys: describes what it does
 	void Save();														// 0x71AD20: keymap.ini, then KeysSavedEvent  // NAME 2: describes what it does
-	static SignalMap &Get_Signal_Map();								// 0x71B0F0: the function-local static 0xBE7C08  // NAME 2: describes what it does
-	void Restore_Keys();												// 0x71ADC0: RestoreKeys back into UserKeys  // NAME 2: describes what it does
+	static SignalMap &Get_Signal_Map();								// 0x71B0F0: the function-local static 0xBE7C08  // NAME 3 agree qwen+sonnet: describes what it does
+	void Restore_Keys();												// 0x71ADC0: RestoreKeys back into UserKeys  // NAME 3 agree qwen+sonnet: describes what it does
 	void Set_Default_PSW();											// 0x71ADF0  // NAME 2: describes what it does
 	void Set_Default_SIM();											// 0x71AE20  // NAME 2: describes what it does
-	const std::string &Get_Key_Name(const ControlKeyValueStruct &key);	// 0x71AE50: the definition's name for a key  // NAME 2: describes what it does
+	const std::string &Get_Key_Name(const ControlKeyValueStruct &key);	// 0x71AE50: the definition's name for a key  // NAME 3 agree qwen+sonnet: describes what it does
 	void Build_User_Keys_Map();											// 0x71AEF0: UserKeysMap from UserKeys	// NAME 5 thunk probable; was Build_Keys_Map
 	void Init(SpaceClientClass *sclient);					// 0x719D50's, 0x71A3F0  // NAME 2: describes what it does
-	static void Load_Definitions();									// 0x71B1F0: control_keys.ini's sections  // NAME 2: describes what it does
-	static void Load_Keys(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71BD90: keymap.ini's section (the player's id), else _DefaultUser  // NAME 2: describes what it does
-	static void Save_Keys(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71C170: keymap.ini's section, and [Default] User  // NAME 2: describes what it does
-	void Find_Mappings(std::vector<KeyMappingStruct *> *vector, int unknown30);	// 0x71A5B0: the user mappings whose definition's +0x30 matches  // NAME 2: describes what it does
+	static void Load_Key_Definitions();									// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does
+	static void Load_Keys(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71BD90: keymap.ini's section (the player's id), else DefaultUserKeys  // NAME 2: describes what it does
+	static void Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet; was Save_Keys: describes what it does
+	void Find_Mappings(std::vector<KeyMappingStruct *> *vector, int context);	// 0x71A5B0: the user mappings whose definition's +0x30 matches  // NAME 2 builder [context 3 agree]: describes what it does
 	static bool Create(SpaceClientClass *client);				// 0x719D50 (sclient.cpp's Init): the client's manager, initialised  // NAME 2: describes what it does
 	static bool Destroy(SpaceClientClass *client);				// 0x719E10 (sclient.cpp's destructor): only checks that one exists  // NAME 2: what its caller uses it for
 	static ControlKeysManager *Get(SpaceClientClass *client);		// 0x719E80  // NAME 2: describes what it does
-	static int Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A100  // NAME 2: describes what it does
-	static int Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A190: the id Register_Key gave the key's definition, or -1  // NAME 2: describes what it does
+	static int Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A100  // NAME 3 agree qwen+sonnet: describes what it does
+	static int Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A190: the id Register_Key gave the key's definition, or -1  // NAME 3 agree qwen+sonnet: describes what it does
 	static bool Register_Key(const std::string &module_name, const std::string &key_name, int key_id);	// 0x719ED0  // NAME 2: describes what it does
 	static bool _Does_Key_Exist(const std::string &key_name);	// 0x71B160 (no caller; inlined at 0x719ED0): the client's assert
 	static void Reset_Keys(std::vector<KeyMappingStruct> *keys);			// 0x71C710: one cleared mapping per definition  // NAME 2: describes what it does
-	static void Copy_Keys(std::vector<KeyMappingStruct> *to, const std::vector<KeyMappingStruct> &from);	// 0x71C4C0  // NAME 2: describes what it does
+	static void Copy_Keys(std::vector<KeyMappingStruct> *to, const std::vector<KeyMappingStruct> &from);	// 0x71C4C0  // NAME 3 agree qwen+sonnet: describes what it does
 
-	SpaceClientClass *Client;									// +0x00: Init's sclient (the constructor zeroes it)  // NAME 2: what it holds
+	SpaceClientClass *Client;									// +0x00: Init's sclient (the constructor zeroes it)  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<unsigned int, ControlKeyDefStruct *> UserKeysMap;		// +0x04: the client's asserts, keyed by the key value; 100 buckets
 	static std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > _KeyDefinitions;	// 0xBE7BC8: the client's asserts
-	static std::hash_map<std::string, KeyIdStruct> _KeyIds;				// 0xBE7B98 (ctor 0x71D8F0, dtor 0x719C80)  // NAME 1: neutral (D10)
+	static std::hash_map<std::string, KeyIdStruct> _KeyIds;				// 0xBE7B98 (ctor 0x71D8F0, dtor 0x719C80)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	static std::vector<KeyMappingStruct> _DefaultPSW;					// 0xBE7BB8: the client's asserts
 	static std::vector<KeyMappingStruct> _DefaultSIM;					// 0xBE7C30: the client's asserts
-	static std::vector<KeyMappingStruct> _DefaultUser;					// 0xBE7BF8: keymap.ini's [Default] User section (Load_Definitions), _DefaultPSW's copy without one  // NAME 2: what it holds
+	static std::vector<KeyMappingStruct> DefaultUserKeys;					// 0xBE7BF8: keymap.ini's [Default] User section (Load_Key_Definitions), _DefaultPSW's copy without one  // NAME 3 agree qwen+sonnet; was _DefaultUser: what it holds
 	static unsigned int _NumKeyDefs;								// 0xBE7C44: the client's asserts
 	static ControlKeysInstancesClass _Instances;			// 0xBE7BE0: the client's asserts, one manager per SpaceClientClass; a class static (its atexit stub 0x719880 is guarded, 0xBE7B90) of a class type (hash_map<unsigned int, ControlKeysManager> inside its own class gives C2079)
 
 	std::vector<KeyMappingStruct> UserKeys;				// +0x1C: the client's asserts
 	std::vector<KeyMappingStruct> RestoreKeys;				// +0x2C: the client's asserts
-	char PlayerID[0x18];												// +0x3C: the player's 64-bit id in decimal (0x8B44E0)  // NAME 2: what it holds
+	char PlayerIdString[0x18];												// +0x3C: the player's 64-bit id in decimal (0x8B44E0)  // NAME 3 agree qwen+sonnet; was PlayerID: what it holds
 private:
 	~ControlKeysManager() {}									// P-H11-2: private, the map its friend: the client's _Instances destructor 0x7198B0 frees nodes without the values' destructors and operator[] 0x71D4D0 never destroys its pair temporary (VC6 gives pair<const unsigned int, ControlKeysManager> no destructor), while operator[] destroys its ControlKeysManager() temporary
 	friend class std::hash_map<unsigned int, ControlKeysManager>;

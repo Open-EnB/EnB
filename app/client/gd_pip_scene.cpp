@@ -149,7 +149,7 @@ void GadgetPipSceneClass::Set_Cursor(int cursor)
 
 	LoginUnknown18Class *mouse = PIPScene->Peek_Client()->Mouse;
 	FAIL_IF(!mouse) return;
-	mouse->Unknown_515120(cursor);
+	mouse->Set_Cursor(cursor);
 }
 
 /*

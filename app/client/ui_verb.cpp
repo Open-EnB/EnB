@@ -203,7 +203,7 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_GATE:
 				{
-					bool on = !client->CameraManager->Unknown_79B4F0(3);
+					bool on = !client->CameraManager->Is_State_Allowed(3);
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Target()->Get_Game_ID(), on));
 				}
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);

@@ -21,18 +21,18 @@
 #include <string>
 #include <hash_map.h>
 
-class CFactionDatabaseClass  // NAME 2 d24: by convention (D24) from the client's file cfaction_database.cpp
+class FactionDatabaseClass  // NAME 3 agree qwen+sonnet; was CFactionDatabaseClass: (2 d24) / by convention (D24) from the client's file cfaction_database.cpp
 {
 public:
 	static void Init();																		// 0x7E4BE0: loads cfaction_t.ini on the first call (a use count)  // NAME 2: describes what it does
-	static void Shutdown();																	// 0x7E4F00: empties the table on the last call  // NAME 2: describes what it does
-	static const std::string &Get_Name(const std::string &faction);					// 0x7E5040  // NAME 2: describes what it does
+	static void Shutdown();																	// 0x7E4F00: empties the table on the last call  // NAME 3 agree qwen+sonnet: describes what it does
+	static const std::string &Get_Name(const std::string &faction);					// 0x7E5040  // NAME 3 agree qwen+sonnet: describes what it does
 	static const std::string &Get_Description(const std::string &faction);		// 0x7E50D0 (line 98)  // NAME 2: describes what it does
 
 	struct FactionStruct  // NAME 2: describes what it holds
 	{
 		std::string Name;																	// +0x00, the ini's Name  // NAME 2: the ini key
-		std::string Description;														// +0x10, the ini's Description  // NAME 2: the ini key
+		std::string Description;														// +0x10, the ini's Description  // NAME 3 agree qwen+sonnet: the ini key
 	};
 
 private:

@@ -41,8 +41,8 @@ public:
 	LegoKnobClass(std::string bone_name, int bone_index);			// 0x72DE40
 	virtual ~LegoKnobClass(void);									// 0x72E020: declared (the client's stores the vtable first)
 
-	std::string BoneName;											// +0x08: what Add_Sub_Object_To_Bone gets  // NAME 2: what it holds
-	int BoneIndex;													// +0x18: what Capture_Bone / Release_Bone get  // NAME 2: what it holds
+	std::string BoneName;											// +0x08: what Add_Sub_Object_To_Bone gets  // NAME 3 agree qwen+sonnet: what it holds
+	int BoneIndex;													// +0x18: what Capture_Bone / Release_Bone get  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // One asset's knobs by bone name (cbasset.ini), 0x24 bytes, vtable 0xB02FF4.
@@ -51,9 +51,9 @@ class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neu
 public:
 	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections
 	virtual ~LegoBoneMapClass(void);								// 0x72DC10
-	RefCountPtr<LegoKnobClass> Get_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 2: what it returns
+	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet; was Get_Knob: what it returns
 
-	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 2: what it holds
+	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds
 };
 
@@ -90,7 +90,7 @@ inline LegoClass::~LegoClass(void)
 class LegoOrphanDataClass : public RefCountClass  // NAME 1 [LegoOrphanDataClass]: neutral (D10), the client's 'child_orphan_data' local
 {
 public:
-	std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 2: what it holds
+	std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // LegoSplitStruct (where one identifier sits relative to another): lego_identifier.h
@@ -119,8 +119,8 @@ public:
 
 	static void Init_Bone_Maps(const std::string &filename);		// 0x729BF0  // NAME 2: what it does
 	static void Shutdown_Bone_Maps(void);							// 0x729D60  // NAME 2: what it does
-	static RefCountPtr<LegoBoneMapClass> Get_Bone_Map(int asset_id);	// 0x72D3E0: one map per asset id, loaded once  // NAME 2: what it returns
-	static RefCountPtr<LegoClass> Create(const LegoIdentifierClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x729E00  // NAME 2: what it does
+	static RefCountPtr<LegoBoneMapClass> Get_Bone_Map(int asset_id);	// 0x72D3E0: one map per asset id, loaded once  // NAME 3 agree qwen+sonnet: what it returns
+	static RefCountPtr<LegoClass> Create(const LegoIdentifierClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x729E00  // NAME 3 agree qwen+sonnet: what it does
 
 	virtual const LegoIdentifierClass &Get_Identifier(void) const;	// 0x72A5A0
 	virtual float Get_Scale(void) const;							// 0x72A5C0
@@ -144,17 +144,17 @@ public:
 	virtual void Child_Moved(const LegoIdentifierClass &id);		// 0x72CE40
 	virtual void Child_Changed(const LegoIdentifierClass &id);		// 0x72D0C0
 
-	void Attach(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D0E0  // NAME 2: what it does
-	void Detach(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D2A0  // NAME 2: what it does
-	void Update_Radius(void);										// 0x72CC10: the client's assert '!BoneMap'  // NAME 2: what it does
+	void Attach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D0E0  // NAME 3 agree qwen+sonnet; was Attach: what it does
+	void Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D2A0  // NAME 3 agree qwen+sonnet; was Detach: what it does
+	void Update_Radius(void);										// 0x72CC10: the client's assert '!BoneMap'  // NAME 3 agree qwen+sonnet: what it does
 
 	std::hash_map<std::string, LegoChildStruct> Children;			// +0x0C: the client's asserts
 	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> > Orphans;	// +0x24: the client's asserts
-	LegoIdentifierClass Identifier;									// +0x3C  // NAME 2: what it holds
+	LegoIdentifierClass Identifier;									// +0x3C  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown50;													// +0x50: the constructor's second argument  // NAME 1: neutral (D10)
-	int AssetId;													// +0x54: -1 until Init  // NAME 2: Init's asset_id (the client's assert 'asset_id < 0')
+	int AssetId;													// +0x54: -1 until Init  // NAME 3 agree qwen+sonnet: Init's asset_id (the client's assert 'asset_id < 0')
 	RefCountPtr<LegoBoneMapClass> BoneMap;							// +0x58: the client's assert '!BoneMap'
-	float Scale;													// +0x5C  // NAME 2: what Set_Scale sets
+	float Scale;													// +0x5C  // NAME 3 agree qwen+sonnet: what Set_Scale sets
 	float Radius;													// +0x60  // NAME 2: what Update_Radius sets
 	bool Unknown64;													// +0x64  // NAME 1: neutral (D10)
 	bool Unknown65;													// +0x65  // NAME 1: neutral (D10)

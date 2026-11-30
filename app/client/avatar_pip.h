@@ -32,32 +32,32 @@ class SimpleSceneClass;
 class LightClass;
 class AvatarClass;
 
-class AvatarPipClass  // NAME 2 d24: class-from-file (D24) for app\client\avatar_pip.cpp
+class AvatarPipClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\avatar_pip.cpp
 {
 public:
-	AvatarPipClass();									// 0x7E31B0
+	AvatarPipClass();									// 0x7E31B0	// NAME 3 agree qwen+sonnet
 	~AvatarPipClass();									// 0x7E3410
 
 	void Unknown_7E35D0();								// 0x7E35D0 (the model off, then everything released; 0x7E36B0 inlines it)
 	bool Unknown_7E36B0(SpaceClientClass *sclient, const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7E36B0 (FAIL_IF '!vp', '!sclient', '!Client->CurrentView', '!PIPView': the scene, the camera)  // NAME 2 [sclient, vp]: the FAIL_IFs'; NAME 1 [arg]: neutral
-	bool Unknown_7E3A20(const char *name, unsigned id, AvatarClass *avatar);	// 0x7E3A20 (FAIL_IF '!Client', '!aux', '!npc_id' 'PIPAvatarID': the avatar of id, or the given one)  // NAME 1 [name, id, avatar]: what it does with them
+	bool Unknown_7E3A20(const char *name, unsigned id, AvatarClass *avatar);	// 0x7E3A20 (FAIL_IF '!Client', '!aux', '!npc_id' 'PIPAvatarID': the avatar of id, or the given one)  // NAME 3 agree qwen+sonnet [avatar, name 1 neutral, id 1 neutral]: what it does with them
 	void Unknown_7E4350();								// 0x7E4350 (the model off: the light and the carrier out of the scene, the scene out of PIPView's sort list)
-	void Unknown_7E43E0(const RefCountPtr<AvatarClass> &avatar);	// 0x7E43E0 (the avatar as the model)  // NAME 1 [avatar]: what it holds
-	void Unknown_7E4520(const RefCountPtr<RenderObjClass> &model);	// 0x7E4520 (the model onto the carrier, the scene into PIPView's sort list at the vp's sort level + 1)  // NAME 1 [model]: what it holds
-	void Unknown_7E4740(bool force);					// 0x7E4740 (the camera's viewport and view plane from the vp's position and size, unless unchanged)  // NAME 1 [force]: what it does
+	void Set_Avatar(const RefCountPtr<AvatarClass> &avatar);	// 0x7E43E0 (the avatar as the model)  // NAME 3 agree qwen+sonnet [avatar 3 agree]; was Unknown_7E43E0: what it holds
+	void Set_Model(const RefCountPtr<RenderObjClass> &model);	// 0x7E4520 (the model onto the carrier, the scene into PIPView's sort list at the vp's sort level + 1)  // NAME 3 agree qwen+sonnet [model 3 agree]; was Unknown_7E4520: what it holds
+	void Update_Camera(bool force);					// 0x7E4740 (the camera's viewport and view plane from the vp's position and size, unless unchanged)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_7E4740: what it does
 
 	SpaceClientClass *Client;									// +0x00 (0x7E36B0's FAIL_IF '!Client->CurrentView')  // NAME 2 builder: the FAIL_IF's
 	UIViewClass *PIPView;								// +0x04 (the current view's slot +0x20)  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 1: neutral (D10): what it holds
-	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 1: neutral (D10): what it holds
-	RefCountPtr<RenderObjClass> Unknown010;				// +0x10 the vp (0x7E36B0)
+	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
+	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
+	RefCountPtr<RenderObjClass> Viewport;				// +0x10 the vp (0x7E36B0)	// NAME 3 agree qwen+sonnet; was Unknown010
 	Vector2 Unknown014;									// +0x14 the vp's size (its bounding box's extent * 2)
 	Vector3 Unknown01C;									// +0x1C the vp's position
-	RefCountPtr<LightClass> Unknown028;					// +0x28 the point light (the constructor's)
+	RefCountPtr<LightClass> Light;					// +0x28 the point light (the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown028
 	RefCountPtr<AvatarClass> Unknown02C;	// +0x2C the avatar (0x7E43E0; ui_chat_panel.cpp tests its +0x204)
-	RefCountPtr<RenderObjClass> Unknown030;				// +0x30 the model (0x7E4520)
-	RefCountPtr<ProxyRenderObjClass> Unknown034;			// +0x34 the model's carrier (the constructor's)
-	bool Unknown038;									// +0x38 (0x7E36B0's arg; 0x7E3A20 hands it to 0x786410)
+	RefCountPtr<RenderObjClass> Model;				// +0x30 the model (0x7E4520)	// NAME 3 agree qwen+sonnet; was Unknown030
+	RefCountPtr<ProxyRenderObjClass> Carrier;			// +0x34 the model's carrier (the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown034
+	bool CloseUp;									// +0x38 (0x7E36B0's arg; 0x7E3A20 hands it to 0x786410)	// NAME 3 agree qwen+sonnet; was Unknown038
 };
 
 #endif // __AVATAR_PIP_H

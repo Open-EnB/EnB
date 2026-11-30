@@ -60,7 +60,7 @@ FactionInterface::FactionInterface(SpaceClientClass *client) :
 	UnknownC0(0),
 	UnknownC4(-1)
 {
-	CFactionDatabaseClass::Init();
+	FactionDatabaseClass::Init();
 	memset(UnknownC8, 0, sizeof(UnknownC8));
 
 
@@ -76,7 +76,7 @@ FactionInterface::~FactionInterface()
 		UnknownBC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	UnknownAC = NULL;
-	CFactionDatabaseClass::Shutdown();
+	FactionDatabaseClass::Shutdown();
 }
 
 // 0x58D3C0
@@ -385,7 +385,7 @@ void Unknown58E210Class::Enable(bool on)
 void Unknown58E210Class::Unknown_58E740(const std::string &faction, float reaction)
 {
 	Unknown64 = faction;
-	const std::string &name = CFactionDatabaseClass::Get_Name(faction);
+	const std::string &name = FactionDatabaseClass::Get_Name(faction);
 	if (Unknown34 != NULL) {
 		Unknown34->Change_Text(name.c_str(), 0);
 	}

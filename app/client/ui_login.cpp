@@ -377,8 +377,8 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 // 0x5AD380
 LoginInterface::~LoginInterface()
 {
-	if (CharacterView->NarratorRObj) {
-		CharacterView->NarratorRObj->Unknown_784E00();
+	if (CharacterView->Narrator) {
+		CharacterView->Narrator->Unknown_784E00();
 	}
 	Deactivate();
 	for (int i = 0; i < 5; i++) {
@@ -492,7 +492,7 @@ bool LoginInterface::Process_Input(int key)
 			return(false);
 		case 2:
 			if (Unknown_5FAE70()) {
-				CharacterView->NarratorRObj->Unknown_784E00();
+				CharacterView->Narrator->Unknown_784E00();
 				Unknown_5AE7F0();
 				Unknown0A0 = 12;
 				CharacterView->Unknown_67A8D0(1);
@@ -510,7 +510,7 @@ bool LoginInterface::Process_Input(int key)
 			break;
 		case 3:
 			if (Unknown_5FAE70()) {
-				CharacterView->NarratorRObj->Unknown_784E00();
+				CharacterView->Narrator->Unknown_784E00();
 				Unknown_5AE7F0();
 				Unknown0A0 = 11;
 				CharacterView->Unknown_67A8D0(1);
@@ -539,7 +539,7 @@ void LoginInterface::Unknown_5ADA50()
 		Unknown0C9 = false;
 		Enable_Buttons();
 		std::string speech;
-		if (CharacterView->Get_Unknown1B0() == 9) {
+		if (CharacterView->Get_Previous_Mode() == 9) {
 			speech = "WelcomeReg";
 		} else {
 			speech = "Welcome";
@@ -750,12 +750,12 @@ void LoginInterface::Unknown_5AE450()
 	Task->Set_Password(password);
 	delete name;
 	delete password;
-	CharacterView->NarratorRObj->Unknown_784E00();
+	CharacterView->Narrator->Unknown_784E00();
 	if (Task->Unknown_4C()) {
 		if (Unknown0B0 < 1) {
-			CharacterView->NarratorRObj->Unknown_784C90("RejectedOnce", 1);
+			CharacterView->Narrator->Unknown_784C90("RejectedOnce", 1);
 		} else {
-			CharacterView->NarratorRObj->Unknown_784C90("RejectedTwice", 1);
+			CharacterView->Narrator->Unknown_784C90("RejectedTwice", 1);
 		}
 		Unknown0B0++;
 		Enable_Buttons();

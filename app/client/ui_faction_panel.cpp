@@ -98,8 +98,8 @@ bool UIFactionPanelClass::Process_Input(int key)
 void UIFactionPanelClass::Set_Faction(const std::string &faction)
 {
 	if (WrapGroup) {
-		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", CFactionDatabaseClass::Get_Name(faction).c_str());
-		WrapGroup->Unknown_6D0A70("WRAP_DESC_TSI30B", CFactionDatabaseClass::Get_Description(faction).c_str());
+		WrapGroup->Unknown_6D0A70("WRAP_NAME_TSI30B", FactionDatabaseClass::Get_Name(faction).c_str());
+		WrapGroup->Unknown_6D0A70("WRAP_DESC_TSI30B", FactionDatabaseClass::Get_Description(faction).c_str());
 	}
 	Activate();
 }

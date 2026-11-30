@@ -2116,7 +2116,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 			}
 			Unknown_495FD0(sub, Unknown21C.Peek(), 0);
 		} else {
-			RefCountPtr<TextureClass> texture = Unknown268->Unknown_61DF40(Unknown260 + i - 1);
+			RefCountPtr<TextureClass> texture = Unknown268->Get_Texture(Unknown260 + i - 1);
 			Unknown_495FD0(sub, texture.Peek(), 0);
 			if (Unknown260 + i == Unknown264) {
 				Unknown_6257A0(i + 0x1D);

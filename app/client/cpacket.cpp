@@ -887,7 +887,7 @@ bool SetTargetPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *target = sclient->Find_Object(TargetID);
 	ClientObjectClass *object = sclient->Find_Object(Unknown10);
 	if (Unknown10 != -1 && object && object->Unknown_6F5DC0()) {
-		((Unknown70E5A0Class *)object)->Unknown_70E750(TargetID);
+		((Unknown70E5A0Class *)object)->Set_Target(TargetID);
 	}
 	return(true);
 }
@@ -2582,7 +2582,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 						sclient->ChatPanel->Unknown_563910(id, false);
 					}
 					if (sclient->AvatarID == id) return(true);
-					if (!avatar->Unknown_7817E0()->Unknown_4C4940()) return(true);
+					if (!avatar->Get_Chat_Stream()->Has_Text()) return(true);
 					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
 				} else {
 					panel->Unknown_565D80(Unknown14.c_str());
@@ -2787,7 +2787,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 			if (Chat_Avatar_ID(sclient) != ShipID && sclient->ChatPanel) {
 				sclient->ChatPanel->Unknown_563910(ShipID, false);
 			}
-			if (Chat_Avatar_ID(sclient) != ShipID && avatar->Unknown_7817E0()->Unknown_4C4940()) {
+			if (Chat_Avatar_ID(sclient) != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
 				AvatarDescriptionClass &desc = Unknown_Avatar_Desc(avatar); std::string name;
 				desc.Get_Full_Name(name);
 				int len = Chatsize + name.size() + 16;
@@ -2800,7 +2800,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 				} else if (Color == 4) {
 					_snprintf(text, len, "%s (group): ", name.c_str());
 				}
-				avatar->Unknown_7817E0()->Unknown_4C48C0(text);
+				avatar->Get_Chat_Stream()->Get_Text(text);
 				sclient->Unknown_74D990(Color, text, 0);
 				delete [] text;
 				SoundLibrary::Play_2D_Sound("private_message_beep", 2);

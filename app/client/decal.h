@@ -34,7 +34,7 @@ class SClientUnknown1334Class	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0
 public:
 	~SClientUnknown1334Class() {}						// 0x618A50 (inline, emitted out of line by its users)
 	void Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename);	// 0x75BE00  // NAME 2: what it does
-	RefCountPtr<TextureClass> Unknown_61DF40(int index) { return TextureArray[index]; }	// 0x61DF40 (the insignia's texture; inline, emitted out of line by ui_ship_cust.cpp, the client's copy, and ui_shipcust.cpp)  // NAME 1 [index]: neutral
+	RefCountPtr<TextureClass> Get_Texture(int index) { return TextureArray[index]; }	// 0x61DF40 (the insignia's texture; inline, emitted out of line by ui_ship_cust.cpp, the client's copy, and ui_shipcust.cpp)  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_61DF40: neutral
 	void Unknown_75CB10(int i, const Vector4 &color, Unknown619280Class *mat_desc);	// 0x75CB10 (decal index's material, tinted)  // NAME 2 builder [i, mat_desc]: the FAIL_IFs'; NAME 1 [color]: neutral
 
 	std::vector<RefCountPtr<TextureClass> > TextureArray;	// +0x00 (the FAIL_IF's name)

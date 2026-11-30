@@ -76,14 +76,14 @@ void InvTradeRenderClass::Update_Render(bool force)
 		}
 		if (CostText) {
 			MoneyClass cost = data->Get_Price(slot);
-			CostText->Unknown_6CE420(0, "Cost: %s each", cost.Amount_As_Text(true).c_str());
+			CostText->Set_Text(0, "Cost: %s each", cost.Amount_As_Text(true).c_str());
 		}
 		if (StackText) {
 			int stack = Unknown_68D7E0(slot);
 			if (stack > 1) {
-				StackText->Unknown_6CE420(0, "%d per stack", stack);
+				StackText->Set_Text(0, "%d per stack", stack);
 			} else {
-				StackText->Unknown_6CE420(0, " ");
+				StackText->Set_Text(0, " ");
 			}
 		}
 		if (OwnedTextValue) {
@@ -92,11 +92,11 @@ void InvTradeRenderClass::Update_Render(bool force)
 			PDAInterface *counter = Peek_Inv_Data()->Client->Unknown1284;	// NAME 1 [counter]: neutral
 			counter->Unknown_695E10(data->Get_Item_Template_ID(slot), &owned, &slots);
 			if (slots > 1) {
-				OwnedTextValue->Unknown_6CE420(0, "Owned: %d in %d slots", owned, slots);
+				OwnedTextValue->Set_Text(0, "Owned: %d in %d slots", owned, slots);
 			} else if (owned > 0) {
-				OwnedTextValue->Unknown_6CE420(0, "Owned: %d", owned);
+				OwnedTextValue->Set_Text(0, "Owned: %d", owned);
 			} else {
-				OwnedTextValue->Unknown_6CE420(0, " ");
+				OwnedTextValue->Set_Text(0, " ");
 			}
 		}
 

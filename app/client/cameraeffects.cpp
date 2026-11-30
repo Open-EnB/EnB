@@ -10,7 +10,7 @@
 #include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
 #include "..\shared\g_assert.h"
 #include "camera.h"
-#include "bridge_int.h"	// the bridge's Get_Hit (0x6E2CC0)
+#include "bridge_int.h"	// the bridge's On_Hit (0x6E2CC0)
 #include "..\shared\auth_product.h"
 // The file's own generator (0x6E2BA0 constructs it at 0xBE67E8, seeded with rand(); only this file's effects call it)
 static Random2Class CameraEffectsRandom(rand());	// NAME 1: neutral (D10)
@@ -57,16 +57,16 @@ public:
 };
 
 // The timed shake 0x6E32E0 makes for type 3 (0x10 bytes, table 0xAFFE74): the amount until the end time
-class UnknownAFFE74Class : public UnknownAFFE6CClass	// NAME 1: neutral (D10)
+class TimedShakeEffectClass : public UnknownAFFE6CClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10)
 {
 public:
-	UnknownAFFE74Class(CameraEffectsClass *owner, float amount, float time);	// 0x6E3E40 (inline in 0x6E32E0; +0x15 cleared)  // NAME 1 [owner, amount, time]: neutral
+	TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time);	// 0x6E3E40 (inline in 0x6E32E0; +0x15 cleared)  // NAME 1 [owner, amount, time]: neutral
 	virtual bool Unknown_00();						// +0x00 0x6E3F00
 	float Unknown08;								// +0x08 (0x6E32E0's amount)
 	unsigned Unknown0C;								// +0x0C (the tick count it ends at: time seconds from now)
 };
 
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	static inline float Unknown_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 1: neutral (D10): as co.cpp's; Unknown_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
+template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	static inline float Get_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 3 agree qwen+sonnet; was Unknown_Accel_Value: neutral (D10): as co.cpp's; Get_Accel_Value NAME 1: neutral (D10), the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
 
 // 0x6E2BD0
 CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *client) :
@@ -79,7 +79,7 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 }
 
 // a shake field of the ship's aux data (0x6E2CC0's four finds, one AuxDataName slot)
-static inline DeltaTemplateClass<float> *Unknown_Shake_Field(DeltaContainer *aux, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<DeltaTemplateClass<float> >(aux, name)); }	// NAME 1: neutral (D10)
+static inline DeltaTemplateClass<float> *Get_Shake_Field(DeltaContainer *aux, const char *field) { AuxDataName name(field); return(Unknown_Find_Field<DeltaTemplateClass<float> >(aux, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Shake_Field: neutral (D10)
 static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; } void Unknown_491550(float *x, float *y);	// 0x491550 (unknown_490900.cpp: the point snapped to whole device pixels)  // NAME 1: neutral (D10); Unknown_Wrap NAME 1 [v]: neutral (D10), 0x6E2CC0's two loops per axis (inline there)
 
 // (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is an inline layer, the budget that keeps the four finds out of line)
@@ -96,21 +96,21 @@ void CameraEffectsClass::Unknown_34()
 	if (client && client->Get_Ship()) {
 		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
 		if (aux) {
-			DeltaTemplateClass<float> *field = Unknown_Shake_Field(aux, "Shake.ForceX");
+			DeltaTemplateClass<float> *field = Get_Shake_Field(aux, "Shake.ForceX");
 			if (field && field->Unknown70 > 1) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Unknown_Shake_Field(aux, "Shake.ForceY");
+				field = Get_Shake_Field(aux, "Shake.ForceY");
 				if (field && field->Unknown70) force.Y = field->Value;
-				field = Unknown_Shake_Field(aux, "Shake.ForceZ");
+				field = Get_Shake_Field(aux, "Shake.ForceZ");
 				if (field && field->Unknown70) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Unknown_Shake_Field(aux, "Shake.Damage");
+			field = Get_Shake_Field(aux, "Shake.Damage");
 			if (field && field->Unknown70 > 1) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
@@ -151,7 +151,7 @@ void CameraEffectsClass::Unknown_34()
 			if (z > 0.0001f) {
 				hit /= z;
 			}
-			bridge->Get_Hit(hit);
+			bridge->On_Hit(hit);
 		}
 	}
 	// (budget-device audit 2026-11-19: two dead finds here changed nothing, the residue the same without them)
@@ -244,7 +244,7 @@ void CameraEffectsClass::Unknown_6E32E0(int type, float amount, float time)
 			new UnknownAFFE84Class(this, amount);
 			break;
 		case 3:
-			new UnknownAFFE74Class(this, amount, time);
+			new TimedShakeEffectClass(this, amount, time);
 			break;
 		default:
 			G_ASSERT(false);
@@ -253,7 +253,7 @@ void CameraEffectsClass::Unknown_6E32E0(int type, float amount, float time)
 }
 
 // 0x6E34F0: the camera effects of the client's current view (no caller in the client)
-CameraEffectsClass *Unknown_6E34F0(SpaceClientClass *client)	// NAME 1: neutral (D10)
+CameraEffectsClass *Get_Camera_Effects(SpaceClientClass *client)	// NAME 3 agree qwen+sonnet; was Unknown_6E34F0: neutral (D10)
 {
 	SpaceClientClass *self = (SpaceClientClass *)client->As_Space_Client();
 	if (self && self->CurrentView) {
@@ -329,7 +329,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 // 0x6E3710
 bool UnknownAFFE64Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -349,7 +349,7 @@ bool UnknownAFFE64Class::Unknown_00()
 // 0x6E3B60
 bool UnknownAFFE84Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
 	if (value <= 0.0f) {
 		return(false);
 	}
@@ -371,7 +371,7 @@ UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) 
 // 0x6E3D30
 bool UnknownAFFE70Class::Unknown_00()
 {
-	float value = Unknown_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -388,14 +388,14 @@ bool UnknownAFFE70Class::Unknown_00()
 }
 
 // 0x6E3E40
-UnknownAFFE74Class::UnknownAFFE74Class(CameraEffectsClass *owner, float amount, float time) : UnknownAFFE6CClass(owner), Unknown08(amount)
+TimedShakeEffectClass::TimedShakeEffectClass(CameraEffectsClass *owner, float amount, float time) : UnknownAFFE6CClass(owner), Unknown08(amount)
 {
 	owner->Unknown15 = false;
 	Unknown0C = Get_Milliseconds() + time * 1000.0f;
 }
 
 // 0x6E3F00
-bool UnknownAFFE74Class::Unknown_00()
+bool TimedShakeEffectClass::Unknown_00()
 {
 	if (Get_Milliseconds() >= Unknown0C) {
 		return(false);
@@ -425,6 +425,6 @@ bool UnknownAFFE74Class::Unknown_00()
 **	0xAFFDDC: SList's slots 0x6E4000-0x6E46C0 in this object, slot +0x34 0x6E2CC0); the effects' base adds itself
 **	with Add_Tail and its inline destructor (out of line 0x6E3560) takes itself off with Remove. The constructor
 **	0x6E2BD0, SList's destructor 0x6E2C40 and the implicit deleting copy 0x6E2C10 exact; 0x6E2CC0 (the shake fields,
-**	the effects run, the camera moved, the bridge's Get_Hit) not exact: two dead finds keep its four finds out of
+**	the effects run, the camera moved, the bridge's On_Hit) not exact: two dead finds keep its four finds out of
 **	line (D130, as 0x6E37F0).
 */

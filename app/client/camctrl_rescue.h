@@ -8,15 +8,15 @@
 
 // The camera manager's twelfth controller (state 11; vtable 0xB04F5C, 0x10 bytes): a camera behind and beside the
 // avatar, on 0x79C4A0's module
-class CameraController11Class : public CameraControllerClass	// NAME 1: neutral (D10)
+class RescueCameraControllerClass : public CameraControllerClass	// NAME 3 agree qwen+sonnet; was CameraController11Class: neutral (D10)
 {
 public:
-	CameraController11Class(SpaceClientClass *client);			// 0x7953B0
-	virtual ~CameraController11Class();					// 0x795480, deleting 0x795450
+	RescueCameraControllerClass(SpaceClientClass *client);			// 0x7953B0
+	virtual ~RescueCameraControllerClass();					// 0x795480, deleting 0x795450
 	virtual void Start();							// +0x04 0x795500  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x795520
 	virtual void Stop();							// +0x0C 0x795550  // NAME 2 d24: override of the NAME 5 virtual
-	void Unknown_795570();								// 0x795570 (places the module)
+	void Place_Camera();								// 0x795570 (places the module)	// NAME 3 agree qwen+sonnet; was Unknown_795570
 
 	CameraModule79C4A0Class *Unknown0C;					// +0x0C (0x79C4A0's module)
 };

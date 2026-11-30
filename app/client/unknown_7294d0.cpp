@@ -5,16 +5,16 @@
 #include "rendobj.h"
 #include "aux_lego.h"	// the lego constructors (0x7299E0 / 0x729A10 number them)
 // A base asset's model as 0x729770 returns it (8 bytes; constructors 0x729990 / 0x7299B0, destructor 0x729740)
-struct Unknown729990Struct					// NAME 1: neutral (D10)
+struct LegoModelInfoStruct					// NAME 3 agree qwen+sonnet; was Unknown729990Struct: neutral (D10)
 {
-	Unknown729990Struct(void) : AssetId(-1), Model(NULL) {}
-	Unknown729990Struct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
+	LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
+	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
 
 	int AssetId;							// +0x00  // NAME 2: what 0x7294D0 passes to Create as the asset id
 	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 2: what it holds
 };
 
-Unknown729990Struct Unknown_729770(ClientClass *client, int base_asset, float scale);	// NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
+LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale);	// NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
 
 // 0x7294D0 (cdecl): a lego for a base asset; kind 3 is kind 2's
 RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale)
@@ -24,7 +24,7 @@ RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, i
 			return(NULL);
 		case 1:
 			{
-				Unknown729990Struct model = Unknown_729770(client, value, scale);
+				LegoModelInfoStruct model = Unknown_729770(client, value, scale);
 				if (model.Model && model.AssetId > 0) {
 					return(ClientLegoImplClass::Create(id, 1, model.AssetId, model.Model));
 				}
@@ -32,7 +32,7 @@ RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, i
 			}
 		case 2:
 			{
-				Unknown729990Struct model = Unknown_729770(client, value, scale);
+				LegoModelInfoStruct model = Unknown_729770(client, value, scale);
 				if (model.Model && model.AssetId > 0) {
 					return(ClientLegoImplClass::Create(id, 2, model.AssetId, model.Model));
 				}
@@ -46,13 +46,13 @@ RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, i
 
 // 0x729770 (cdecl): the base asset's model (ClientObjectClass::Unknown_6F5140, no colour shift), or
 // a static {-1, NULL} when there is none
-Unknown729990Struct Unknown_729770(ClientClass *client, int base_asset, float scale)
+LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale)
 {
-	static Unknown729990Struct _null;
+	static LegoModelInfoStruct _null;
 	if (base_asset <= 0) {
 		return(_null);
 	}
-	Unknown729990Struct model;
+	LegoModelInfoStruct model;
 	model.AssetId = base_asset;
 	float hsv[3] = {0.0f, 0.0f, 0.0f};
 	model.Model = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv));

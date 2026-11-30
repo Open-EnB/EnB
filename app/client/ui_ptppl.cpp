@@ -226,9 +226,9 @@ void UIPTPplClass::Unknown_5E1390(int index)
 		} else {
 			Unknown696CD0RecordStruct *record = Unknown0B0->Unknown_6971B0(Unknown0D8);
 			font->Unknown_6D0A70("WRAP_Profile00_PT_PEOPLE", record->Background);
-			combat->Unknown_6CE420(0, "Combat: %d", record->Combat);
-			trade->Unknown_6CE420(0, "Trade: %d", record->Trade);
-			explore->Unknown_6CE420(0, "Explore: %d", record->Explore);
+			combat->Set_Text(0, "Combat: %d", record->Combat);
+			trade->Set_Text(0, "Trade: %d", record->Trade);
+			explore->Set_Text(0, "Explore: %d", record->Explore);
 			profession->Change_Text(record->Profession, 0);
 			person->Change_Text(record->Name, 0);
 		}
@@ -269,7 +269,7 @@ void UIPTPplClass::Unknown_5E15F0()
 			(*it)->Name->Change_Text(record->Name, 0);
 			(*it)->Prof->Change_Text(record->Profession, 0);
 			(*it)->Loc->Change_Text(record->Location, 0);
-			(*it)->Level->Unknown_6CE420(0, "%d", record->Level);
+			(*it)->Level->Set_Text(0, "%d", record->Level);
 		} else {
 			(*it)->Name->Change_Text(" ", 0);
 			(*it)->Prof->Change_Text(" ", 0);

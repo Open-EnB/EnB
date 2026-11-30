@@ -698,13 +698,13 @@ void Unknown5C3920Class::Unknown_10()
 	}
 	Vector3 position = object->Unknown_24();
 	if (Position.X != position.X) {
-		Lines[1]->Unknown_6CE420(0, "%d", (int)position.X);
+		Lines[1]->Set_Text(0, "%d", (int)position.X);
 	}
 	if (Position.Y != position.Y) {
-		Lines[3]->Unknown_6CE420(0, "%d", (int)position.Y);
+		Lines[3]->Set_Text(0, "%d", (int)position.Y);
 	}
 	if (Position.Z != position.Z) {
-		Lines[5]->Unknown_6CE420(0, "%d", (int)position.Z);
+		Lines[5]->Set_Text(0, "%d", (int)position.Z);
 	}
 	Position = position;
 	Matrix3D tm = object->Unknown_28(true);
@@ -712,7 +712,7 @@ void Unknown5C3920Class::Unknown_10()
 	Vector3 y(tm[0][2], tm[1][2], tm[2][2]);
 	int heading = (int)(atan2(x.X, x.Y) * 57.29577791868204 + 360.0) % 360;
 	if (Heading != heading) {
-		Lines[6]->Unknown_6CE420(0, "Heading:%d", heading);
+		Lines[6]->Set_Text(0, "Heading:%d", heading);
 		Heading = heading;
 	}
 	int pitch = (int)(180.0 - y.Z * 180.0) % 360;
@@ -720,7 +720,7 @@ void Unknown5C3920Class::Unknown_10()
 		pitch = -pitch;
 	}
 	if (Pitch != pitch) {
-		Lines[7]->Unknown_6CE420(0, "Pitch:%d", pitch);
+		Lines[7]->Set_Text(0, "Pitch:%d", pitch);
 		Pitch = pitch;
 	}
 	bool changed = false;
@@ -780,8 +780,8 @@ void Unknown5C3920Class::Unknown_10()
 	} else if (!changed) {
 		return;
 	}
-	Lines[0]->Unknown_6CE420(0, "%cX:%c", (char)((axis == 'x') ? '>' : ' '), DirectionX);
-	Lines[2]->Unknown_6CE420(0, "%cY:%c", (char)((axis == 'y') ? '>' : ' '), DirectionY);
-	Lines[4]->Unknown_6CE420(0, "%cZ:%c", (char)((axis == 'z') ? '>' : ' '), DirectionZ);
+	Lines[0]->Set_Text(0, "%cX:%c", (char)((axis == 'x') ? '>' : ' '), DirectionX);
+	Lines[2]->Set_Text(0, "%cY:%c", (char)((axis == 'y') ? '>' : ' '), DirectionY);
+	Lines[4]->Set_Text(0, "%cZ:%c", (char)((axis == 'z') ? '>' : ' '), DirectionZ);
 	DirectionZ = z_direction;
 }

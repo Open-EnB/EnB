@@ -38,7 +38,7 @@
 
 SMouseDragClass::SMouseDragClass(LoginUnknown18Class *mouse) :
 	Mouse(mouse),
-	Position(0.0f, 0.0f),
+	StartPosition(0.0f, 0.0f),
 	State(STATE_INACTIVE)
 {
 
@@ -60,13 +60,13 @@ void SMouseDragClass::Begin()
 	if (Mouse) {
 		Mouse->Unknown_515510(this);
 		float y = Mouse->Get_Y();
-		Position.X = Mouse->Get_X();
-		Position.Y = y;
+		StartPosition.X = Mouse->Get_X();
+		StartPosition.Y = y;
 	}
 }
 
 // 0x685040
-float SMouseDragClass::Threshold()
+float SMouseDragClass::Get_Drag_Threshold()
 {
 	return(0.0009f);
 }
@@ -75,9 +75,9 @@ float SMouseDragClass::Threshold()
 bool SMouseDragClass::Update_Drag(float x, float y)
 {
 	if (State == 1) {
-		Vector2 delta(x, y); // NAME 2 [delta]: displacement from the drag origin
-		delta -= Position;
-		if (delta.Length2() > Threshold()) {
+		Vector2 delta(x, y); // NAME 3 agree qwen+sonnet: displacement from the drag origin
+		delta -= StartPosition;
+		if (delta.Length2() > Get_Drag_Threshold()) {
 			State = 2;
 			return(true);
 		}

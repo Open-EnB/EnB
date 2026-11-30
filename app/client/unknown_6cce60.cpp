@@ -28,7 +28,7 @@ struct FontEffectStruct  // fontdatabase.cpp's (0x24 bytes)
 
 extern Unknown_6BCFB0Class *Unknown_BE67B4;	// NAME 1 [Unknown_BE67B4]: neutral (D10): FontSys's sounds (main_client.cpp declares it so)
 void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (cdecl): the pointer's position, 0..1 (gadget.cpp, scriptedmovie.cpp declare it so)  // NAME 1 [x, y]: neutral
-bool Unknown_42EC60(int button, int arg);	// 0x42EC60 (cdecl): a button down (gadget.cpp declares it so)  // NAME 1 [button, arg]: neutral
+bool Unknown_42EC60(int key, int arg);	// 0x42EC60 (cdecl): a button down (gadget.cpp declares it so)  // NAME 1 [button, arg]: neutral
 static inline void Add_Dots(StringClass &text) { text += "..."; }	// NAME 1 [Add_Dots]: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009)
 // 0x6CCE60: Update_Text's countdowns after the effects (+0x254 .. +0x268, one per frame): at zero each puts back what
 // its effect changed (+0x488 the offset, +0x27C, +0x4A4 the colour from Colors[+0x44C], +0x284, +0x288, and +0x29C
@@ -386,7 +386,7 @@ static inline void Clip_Text(FontSys *f, StringClass &text)	// NAME 1 [Clip_Text
 #include <stdio.h>
 #include <stdarg.h>
 // @0x6CE420
-void __cdecl FontSys::Unknown_6CE420(int unknown, const char *format, ...)
+void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 {
 	char buffer[0x400];
 	if (format) {

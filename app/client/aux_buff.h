@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	The buff constructors: Element (below: inline, plain in the roots' object), Buff, the Elements and Buffs arrays
+**	The buff constructors: Element (below: inline, plain in the roots' object), Buff, the Elements and BuffMap arrays
 **	(delta_item_array.h's DeltaDerivedItemArrayClass<T>; ui_buff: 0x561C10-0x561D30).
 **	The aux-data constructors are gated by family in aux_roots.h / aux_roots_send.h: an object compiles
 **	(and numbers at start-up, the Delta templates' per-class globals: workflow.md 3.4) exactly the

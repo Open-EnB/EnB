@@ -4,7 +4,7 @@
 **	File PROVISIONAL (D137), as control_key_list.cpp (client 0x721C70-0x721FC0, no string).
 **
 **	The key list of a screen (InterfaceClass +0x4C): the key events a screen answers and the
-**	handler id of each. ControlKeysManager::Add_Keys / Remove_Keys fill it from the user's key
+**	handler id of each. ControlKeysManager::Add_Keys_To_List / Remove_Keys_From_List fill it from the user's key
 **	mappings; the screens add their fixed keys (Escape, Return) themselves. The keys are the
 **	kernel's input events (kernel.h's KernelEventClass, 16 bytes): the entry 0x721C70 copies one
 **	whole and hands it to the input dispatcher (0x429AF0 / 0x429D90).
@@ -25,15 +25,15 @@ class RefCountClass;
 class InterfaceClass;
 struct InterfaceKeyEntryStruct;
 
-class ControlKeyListClass  // NAME 1: neutral (D10): the screen's key list Add_Keys / Remove_Keys fill ('keylist')
+class ControlKeyListClass  // NAME 3 agree qwen+sonnet: neutral (D10): the screen's key list Add_Keys_To_List / Remove_Keys_From_List fill ('keylist')
 {
 public:
-	ControlKeyListClass();																	// 0x721D50
+	ControlKeyListClass();																	// 0x721D50	// NAME 3 agree qwen+sonnet
 	~ControlKeyListClass();																	// 0x721D80
 	void Add(const KernelEventClass &event, void *handler);									// 0x721E60  // NAME 2: describes what it does
-	void Remove(const KernelEventClass &event);												// 0x721EF0  // NAME 2: describes what it does
-	void Unknown_721F40(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721F40 (activated)  // NAME 1 [dispatcher, handler, iface]: what intrface.cpp passes
-	void Unknown_721F80(LoginUnknown0CClass *dispatcher, InterfaceClass *iface);			// 0x721F80 (deactivated)  // NAME 1 [dispatcher, iface]: what intrface.cpp passes
+	void Remove(const KernelEventClass &event);												// 0x721EF0  // NAME 3 agree qwen+sonnet: describes what it does
+	void Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721F40 (activated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721F40: what intrface.cpp passes
+	void Deactivate(LoginUnknown0CClass *dispatcher, InterfaceClass *iface);			// 0x721F80 (deactivated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, iface 1 neutral]; was Unknown_721F80: what intrface.cpp passes
 
 	SList<InterfaceKeyEntryStruct> List;													// +0x00 (0x0C bytes)
 };

@@ -353,7 +353,7 @@ void UIOptionControlKeysClass::Unknown_60()
 
 					text += key_name;
 					text += " from ";
-					text += EditKey->Get_Unknown10();
+					text += EditKey->Get_Text();
 					text += "?";
 					Show_Dialog_Box("YES_NO", text.c_str());
 					KeyPress->Clear_Event();
@@ -368,7 +368,7 @@ void UIOptionControlKeysClass::Unknown_60()
 					std::string text;					// NAME 1: neutral (D10)
 					Unknown_42B7E0(KeyPress->Event, text);
 					text += " is already tied to:\n";
-					text += tied->Get_Unknown10() + "\nDo you want to change it to:\n" + EditKey->Get_Unknown10() + "?";
+					text += tied->Get_Text() + "\nDo you want to change it to:\n" + EditKey->Get_Text() + "?";
 					if (Show_Dialog_Box("YES_NO", text.c_str())) refresh = false;
 				} else {
 					EditKey = NULL;
@@ -525,8 +525,8 @@ void UIOptionControlKeysClass::Refresh()
 			Primary[lp]->Enable(true);
 			Secondary[lp]->Enable(true);
 			std::string key_text;						// NAME 1: neutral (D10)
-			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_String(0, key_text));
-			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_String(1, key_text));
+			Set_Key_Text(Primary[lp], (*keys_it)->Get_Key_Text(0, key_text));
+			Set_Key_Text(Secondary[lp], (*keys_it)->Get_Key_Text(1, key_text));
 		} else {
 			Primary[lp]->Enable(false);
 			Secondary[lp]->Enable(false);
@@ -534,7 +534,7 @@ void UIOptionControlKeysClass::Refresh()
 			HardCodedKey[lp]->Set_Hidden(false);
 			HardCodedKey[lp]->Set_Has_Focus(false);
 		}
-		KeyName[lp]->Change_Text((*keys_it)->Get_Unknown10().c_str(), 0);
+		KeyName[lp]->Change_Text((*keys_it)->Get_Text().c_str(), 0);
 		keys_it++;
 	}
 }

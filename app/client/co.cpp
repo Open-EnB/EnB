@@ -1076,7 +1076,7 @@ bool ClientObjectClass::Unknown_6F5B30() { if (Type == 9) return(true); return(f
 // 0x6F5B50
 bool ClientObjectClass::Unknown_6F5B50() { if (Type == 10) return(true); return(false); }
 // 0x6F5B70
-bool ClientObjectClass::Unknown_6F5B70() { if (Type == 11) return(true); return(false); }
+bool ClientObjectClass::Is_Stargate() { if (Type == 11) return(true); return(false); }
 // 0x6F5B90
 bool ClientObjectClass::Unknown_6F5B90() { if (Type == 12) return(true); return(false); }
 // 0x6F5BB0

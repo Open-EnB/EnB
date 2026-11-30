@@ -23,10 +23,10 @@ public:
 	virtual void Activate();											// 0x53AC00: the shown model into the scene, after the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();											// 0x53AC40: the shown model out, then the base's	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();											// 0x53AE30: the shown model to the camera's position
-	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 2 builder [robj]: the assert's
-	virtual void Unknown_8C(RenderObjClass *robj);						// 0x53AD40: the override model (NULL: back to the backdrop)  // NAME 1 [robj]: as +0x88's
-	RenderObjClass *Backdrop;											// +0x84  // NAME 1: what 0x513540 hands it
-	RenderObjClass *Override;											// +0x88  // NAME 1: it takes the backdrop's place while set
+	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 3 agree qwen+sonnet [robj]: the assert's
+	virtual void Unknown_8C(RenderObjClass *robj);						// 0x53AD40: the override model (NULL: back to the backdrop)  // NAME 3 agree qwen+sonnet [robj]: as +0x88's
+	RenderObjClass *Backdrop;											// +0x84  // NAME 3 agree qwen+sonnet: what 0x513540 hands it
+	RenderObjClass *Override;											// +0x88  // NAME 3 agree qwen+sonnet: it takes the backdrop's place while set
 };
 
 #endif

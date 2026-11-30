@@ -8,11 +8,11 @@
 
 // The camera manager's fifth controller (state 4; vtable 0xB04C98, 0x14 bytes): a camera beside the avatar at a random
 // angle, for five seconds, then request 7
-class CameraController04Class : public CameraControllerClass	// NAME 1: neutral (D10)
+class EnterSectorCameraControllerClass : public CameraControllerClass	// NAME 3 agree qwen+sonnet; was CameraController04Class: neutral (D10)
 {
 public:
-	CameraController04Class(SpaceClientClass *client);			// 0x793520
-	virtual ~CameraController04Class();					// 0x7935F0, deleting 0x7935C0
+	EnterSectorCameraControllerClass(SpaceClientClass *client);			// 0x793520
+	virtual ~EnterSectorCameraControllerClass();					// 0x7935F0, deleting 0x7935C0
 	virtual void Start();							// +0x04 0x793670  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x7936A0
 	virtual void Stop();							// +0x0C 0x793720  // NAME 2 d24: override of the NAME 5 virtual

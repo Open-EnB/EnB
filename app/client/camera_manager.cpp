@@ -20,7 +20,7 @@
 class ENBSceneClass : public SimpleSceneClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	void Unknown_75FB00(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);	// 0x75FB00 (sweeps the box through the scene; camctrl 0x796920 calls it too)  // NAME 1 [to, from, move, result, ignore, ship]: what 0x7998B0 passes
+	void Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);	// 0x75FB00 (sweeps the box through the scene; camctrl 0x796920 calls it too)  // NAME 3 agree qwen+sonnet [to 1 neutral, from 1 neutral, move 1 neutral, result 1 neutral, ignore 1 neutral, ship 1 neutral]; was Unknown_75FB00: what 0x7998B0 passes
 };
 
 
@@ -49,7 +49,7 @@ public:
 // 0x798D20
 CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 	Client(client),
-	Module(NULL),
+	ChaseModule(NULL),
 	Requests(0),
 	State(0),
 	Unknown20(0.001f),
@@ -59,20 +59,20 @@ CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 	Orientation(true),
 	FOV(1.5707964f)
 {
-	Module = new ChaseCameraModuleClass(Client);
+	ChaseModule = new ChaseCameraModuleClass(Client);
 	CameraControllerClass *controller;
 	controller = new NullCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new CameraController01Class(Client); Controllers.push_back(controller);
 	controller = new CameraController02Class(Client); Controllers.push_back(controller);
 	controller = new StargateCameraControllerClass(Client); Controllers.push_back(controller);
-	controller = new CameraController04Class(Client); Controllers.push_back(controller);
+	controller = new EnterSectorCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new LandCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new DockCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new PLandCameraControllerClass(Client); Controllers.push_back(controller);
-	controller = new CameraController08Class(Client); Controllers.push_back(controller);
+	controller = new TractorCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new TakeoffCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new EmoteCameraControllerClass(Client); Controllers.push_back(controller);
-	controller = new CameraController11Class(Client); Controllers.push_back(controller);
+	controller = new RescueCameraControllerClass(Client); Controllers.push_back(controller);
 	G_ASSERT(Controllers.size() == STATE_LAST_CONTROLLER);
 	Controllers[State]->Set_Flag(0);
 	Controllers[State]->Start();
@@ -81,9 +81,9 @@ CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 // 0x799220
 CameraManagerClass::~CameraManagerClass()
 {
-	if (Module) {
-		delete Module;
-		Module = NULL;
+	if (ChaseModule) {
+		delete ChaseModule;
+		ChaseModule = NULL;
 	}
 	for (int i = 0; i < STATE_LAST_CONTROLLER; i++) {
 		delete Controllers[i];
@@ -201,7 +201,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 		OBBoxClass::Transform(shift, box, &moved);
 		CastResultStruct result;
 		bool ship = OptionManagerClass::Instance->Get_Bool("Camera_Ship");
-		scene->Unknown_75FB00(moved, box, delta, &result, object->RenderObject, ship);
+		scene->Cast_Box(moved, box, delta, &result, object->RenderObject, ship);
 		if (result.Fraction < 1.0f) {
 			float fraction = result.Fraction;
 			float znear, zfar;
@@ -229,14 +229,14 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 
-static inline int Camera_Target_ID(SpaceClientClass *client) { return(client->Unknown13B4); }	// NAME 1: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
+static inline int Camera_Target_ID(SpaceClientClass *client) { return(client->Unknown13B4); }	// NAME 3 agree qwen+sonnet: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
 
 // 0x799DA0
 bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)
 {
 	FAIL_IF(!new_state) {return(false);}
 	bool result = true;
-	if (State != state && Unknown_79B4F0(state)) {
+	if (State != state && Is_State_Allowed(state)) {
 		*new_state = state;
 	} else {
 		result = false;
@@ -253,7 +253,7 @@ bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)
 // 0x799E40
 void CameraManagerClass::Unknown_799E40()
 {
-	int new_state = -1;
+	int new_state = -1;	// NAME 3 agree qwen+sonnet
 	bool ease = false;
 	int mode;
 	int target;
@@ -502,7 +502,7 @@ void CameraManagerClass::Unknown_799E40()
 	if ((Position - pos).Length2() > 6250000.0f) {
 		mode = 2;
 	}
-	if (!Unknown_79B4F0(2) && Client->Get_Avatar() && Client->Get_Avatar()->Unknown_6FC970()) {
+	if (!Is_State_Allowed(2) && Client->Get_Avatar() && Client->Get_Avatar()->Unknown_6FC970()) {
 		mode = 2;
 	}
 	switch (mode) {
@@ -637,21 +637,21 @@ bool CameraManagerClass::Unknown_79B330(int request)
 	return(set);
 }
 
-void CameraManagerClass::Set_Heading(float heading) { Module->Set_Heading(heading); }				// 0x79B370
-float CameraManagerClass::Get_Heading() { return(Module->Heading); }								// 0x79B390
-void CameraManagerClass::Set_Distance(float distance) { Module->Set_Distance(distance); }			// 0x79B3B0
-float CameraManagerClass::Get_Distance() { return(Module->Distance); }								// 0x79B3D0
-void CameraManagerClass::Set_Tilt(float tilt) { Module->Set_Tilt(tilt); }							// 0x79B3F0
-float CameraManagerClass::Get_Tilt() { return(Module->Tilt); }										// 0x79B410
-void CameraManagerClass::Unknown_79B430(bool arg) { Module->Unknown_79BE90(arg); }					// 0x79B430
-bool CameraManagerClass::Unknown_79B450() { return(Module->Unknown14); }							// 0x79B450
-void CameraManagerClass::Set_Elevation_Offset(float offset) { Module->Set_Elevation_Offset(offset); }	// 0x79B470
-float CameraManagerClass::Get_Elevation_Offset() { return(Module->ElevationOffset); }				// 0x79B490
-void CameraManagerClass::Unknown_79B4B0(bool first_mode) { Module->Unknown_79BEF0(first_mode); }	// 0x79B4B0
-bool CameraManagerClass::Unknown_79B4D0() { return(Module->Unknown1C); }							// 0x79B4D0
+void CameraManagerClass::Set_Heading(float heading) { ChaseModule->Set_Heading(heading); }				// 0x79B370
+float CameraManagerClass::Get_Heading() { return(ChaseModule->Heading); }								// 0x79B390
+void CameraManagerClass::Set_Distance(float distance) { ChaseModule->Set_Distance(distance); }			// 0x79B3B0
+float CameraManagerClass::Get_Distance() { return(ChaseModule->Distance); }								// 0x79B3D0
+void CameraManagerClass::Set_Tilt(float tilt) { ChaseModule->Set_Tilt(tilt); }							// 0x79B3F0
+float CameraManagerClass::Get_Tilt() { return(ChaseModule->Tilt); }										// 0x79B410
+void CameraManagerClass::Unknown_79B430(bool arg) { ChaseModule->Unknown_79BE90(arg); }					// 0x79B430
+bool CameraManagerClass::Unknown_79B450() { return(ChaseModule->Unknown14); }							// 0x79B450
+void CameraManagerClass::Set_Elevation_Offset(float offset) { ChaseModule->Set_Elevation_Offset(offset); }	// 0x79B470
+float CameraManagerClass::Get_Elevation_Offset() { return(ChaseModule->ElevationOffset); }				// 0x79B490
+void CameraManagerClass::Unknown_79B4B0(bool first_person) { ChaseModule->Unknown_79BEF0(first_person); }	// 0x79B4B0
+bool CameraManagerClass::Unknown_79B4D0() { return(ChaseModule->HideObject); }							// 0x79B4D0
 #pragma auto_inline(off)
 
-bool CameraManagerClass::Unknown_79B4F0(int state)
+bool CameraManagerClass::Is_State_Allowed(int state)
 {
 	bool result;
 	switch (state) {
