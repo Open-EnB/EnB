@@ -164,7 +164,7 @@ static void Check(bool ok, const char *what)
 
 extern unsigned int State_Blend_Time;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
-unsigned int Get_Milliseconds();	// unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real since DeltaContainer::Decode is
+#include "..\..\..\app\shared\auxdata\unknown_root.h"	// Get_Milliseconds: unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
 // main() jumps the real clock to Test_Get_Ticks (a second definition would be a LNK2005 with unknown_root.obj)
 void Hook_Audio_Functions();	// audio_stubs.cpp: WWAudioClass::Flush_Cache to a trace line
