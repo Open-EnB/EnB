@@ -32,4 +32,6 @@ public:
 
 inline void ObserverClass::Unknown_04(ObserverSubjectClass *subject) { subject->Detach(this); }
 
+extern int Frame_Toggle;	// 0xBE350C (observer.cpp): SpaceClientClass::Do_Frame sets it to the base's toggled +0x1128 for the frame  // NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10)
+
 #endif
