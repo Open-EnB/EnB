@@ -18,7 +18,7 @@
 #define __WINMSG_H
 
 void Unknown_42F940(int message, int (*handler)(int, int));	// 0x42F940: adds a window-message handler  // NAME 1 [Unknown_42F940, message, handler]: as main_client.cpp
-void Unknown_42FAC0(int message, int (*handler)(int, int));	// 0x42FAC0: removes it  // NAME 1 [Unknown_42FAC0, message, handler]: as main_client.cpp
+void Remove_Message_Handler(int message, int (*handler)(int, int));	// 0x42FAC0: removes it  // NAME 3 agree qwen+sonnet [message 1 neutral, handler 1 neutral]; was Unknown_42FAC0: as main_client.cpp
 int Unknown_42FBA0(int message, int wparam, int lparam);	// 0x42FBA0: the last handler's result, -1 when none takes it  // NAME 1 [Unknown_42FBA0, message, wparam, lparam]: neutral (D10)
 
 #endif //__WINMSG_H

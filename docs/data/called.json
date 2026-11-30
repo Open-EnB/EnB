@@ -2739,6 +2739,9 @@
 "data:?Borrow@?$Int@$0EA@@@2_NA": [
 "0xC1F255"
 ],
+"data:?Build_Type@@3PADA": [
+"0xB704A0"
+],
 "data:?BwIn@BandwidthAccountingClass@@2IA": [
 "0xBF4074"
 ],
@@ -2795,6 +2798,9 @@
 ],
 "data:?DeltaUnknownGlobal@@3HA": [
 "0xBE3A78"
+],
+"data:?Display_Window@@3HA": [
+"0xBDADB8"
 ],
 "data:?DopplerEnabled@@3_NA": [
 "0xC404F8"
@@ -3027,9 +3033,6 @@
 "data:?SortCountdown@BandwidthAccountingClass@@2HA": [
 "0xBB13EC"
 ],
-"data:?SoundManager@@3PAVSoundManagerClass@@A": [
-"0xBE82A4"
-],
 "data:?State_Blend_Time@@3IA": [
 "0xBE71D4"
 ],
@@ -3072,7 +3075,7 @@
 "data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
 "0xBE5BC4"
 ],
-"data:?ThePersonalityManager@@3PAVUnknown_790560Class@@A": [
+"data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
 "0xBE856C"
 ],
 "data:?TheRandom@@3VRandomClass@@A": [
@@ -3084,7 +3087,10 @@
 "data:?TheRenderStateFactory@@3VUnknown45C430Class@@A": [
 "0xBDC0A0"
 ],
-"data:?TheStarbaseLightsManager@@3PAVUnknown_764480Class@@A": [
+"data:?TheSoundManager@@3PAVSoundManagerClass@@A": [
+"0xBE82A4"
+],
+"data:?TheStarbaseLightsManager@@3PAVStarbaseLightsManagerClass@@A": [
 "0xBE82D0"
 ],
 "data:?TheTutorialManager@TutorialManagerClass@@2PAV1@A": [
@@ -3291,9 +3297,6 @@
 "data:?Unknown_B08CC0@@3HB": [
 "0xB08CC0"
 ],
-"data:?Unknown_B704A0@@3PADA": [
-"0xB704A0"
-],
 "data:?Unknown_B721A0@@3MA": [
 "0xB721A0"
 ],
@@ -3416,9 +3419,6 @@
 ],
 "data:?Unknown_BDAA78@@3PAVInputUnknownBDAA78Class@@A": [
 "0xBDAA78"
-],
-"data:?Unknown_BDADB8@@3HA": [
-"0xBDADB8"
 ],
 "data:?Unknown_BDADC8@@3VRandom2Class@@A": [
 "0xBDADC8"

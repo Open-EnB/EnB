@@ -41,7 +41,7 @@ LoginUnknown0CClass::~LoginUnknown0CClass()
 
 bool LoginUnknown0CClass::Process_Event(KernelEventClass *event)
 {
-	unsigned int key = Unknown_42A170(event);
+	unsigned int key = Get_Key(event);
 	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
 	if (i == Stacks.end()) {
 		return false;
@@ -63,7 +63,7 @@ bool LoginUnknown0CClass::Process_Event(KernelEventClass *event)
 
 bool LoginUnknown0CClass::Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner)
 {
-	unsigned int key = Unknown_42A170(event);
+	unsigned int key = Get_Key(event);
 	InputRecordStruct *record = new InputRecordStruct(owner, data, action);
 	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
 	if (i != Stacks.end()) {
@@ -96,7 +96,7 @@ bool Unknown_429D00()
 
 bool LoginUnknown0CClass::Unknown_429D90(KernelEventClass *event, void *owner)
 {
-	unsigned int key = Unknown_42A170(event);
+	unsigned int key = Get_Key(event);
 	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
 	if (i == Stacks.end()) {
 		return false;
@@ -150,7 +150,7 @@ bool LoginUnknown0CClass::Unknown_429F60(InputRecordStruct *stack, unsigned int 
 }
 
 
-unsigned int LoginUnknown0CClass::Unknown_42A170(KernelEventClass *event) const
+unsigned int LoginUnknown0CClass::Get_Key(KernelEventClass *event) const
 {
 	return (event->Flags << 16) | event->Key;
 }
@@ -195,7 +195,7 @@ bool Unknown_42A410(INIClass &ini, const char *section, const char *entry, const
 	}
 	const InputFlagsStruct &flags = (const InputFlagsStruct &)event.Flags;
 	std::string text;
-	if (flags.Is_09()) {
+	if (flags.Is_Ctrl()) {
 		text += '^';
 	}
 	if (flags.Is_08()) {

@@ -3,11 +3,11 @@
 #include "..\..\wwlib\slist.h"
 
 // One handler of a message (8 bytes)
-struct MessageHandlerStruct	// NAME 1 [MessageHandlerStruct]: neutral (D10)
+struct MessageHandlerStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	MessageHandlerStruct(int message, int (*handler)(int, int)) : Message(message), Handler(handler) {}
 
-	int Message;					// +0x00  // NAME 2: what it holds
+	int Message;					// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	int (*Handler)(int, int);		// +0x04: called with (message, wParam, lParam)  // NAME 2: what it holds
 };
 
@@ -19,7 +19,7 @@ void Unknown_42F940(int message, int (*handler)(int, int))
 }
 
 // The head read into its own local first: the client copies it into the loop register and tests the copy, so Remove's HeadNode test stays
-void Unknown_42FAC0(int message, int (*handler)(int, int))
+void Remove_Message_Handler(int message, int (*handler)(int, int))
 {
 	SLNode<MessageHandlerStruct> *head = Unknown_BDAAD8.Head();
 	for (SLNode<MessageHandlerStruct> *node = head; node != NULL; node = node->Next()) {

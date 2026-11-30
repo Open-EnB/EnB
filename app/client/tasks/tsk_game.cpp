@@ -404,7 +404,7 @@ void ClientTaskClass::Set_Mode(int mode)
 }
 
 // 0x7671E0
-int ClientTaskClass::Get_Interval()
+int ClientTaskClass::Get_Run_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -416,6 +416,6 @@ int ClientTaskClass::Get_Interval()
 **	Reconstruction notes (client.exe 0x765F80-0x767230; vtable 0xB03FF4, slots in tsk_game.h).
 **	LoginTaskClass's step 5 (0x769E70) makes the task with the login's name and password and calls
 **	Init with the kernel, the ticket, the 'lkey' string and the master server's address. Sector
-**	inlines Leave_Sector (line 363 appears in both). After Get_Interval: a guarded static (atexit
+**	inlines Leave_Sector (line 363 appears in both). After Get_Run_Interval: a guarded static (atexit
 **	0x42B320, <string>'s std::ctype id, every tasks object has it).
 */

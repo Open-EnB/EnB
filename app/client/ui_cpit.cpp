@@ -391,7 +391,7 @@ class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\soun
 public:
 	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: cpacket.cpp's
 };
-extern SoundManagerClass *SoundManager;	// 0xBE82A4  // NAME 2: what it holds
+extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 static std::string Unknown_BE5BD0("critical_hit_1.wav");	// 0xBE5BD0: the sound of an EMP hit (0x583DC0 plays it when inflicted is 3; initialiser 0x57D590)  // NAME 1: neutral (D10)
 
 
@@ -1882,7 +1882,7 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		}
 		DamageEffects.push_back(*(RenderObjClass **)&header); DamageEffects.size();
 		if (inflicted == 3) {
-			SoundManager->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
+			TheSoundManager->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
 		}
 	}
 }

@@ -91,7 +91,7 @@ public:
 	void Unknown_75B170(int channel);	// 0x75B170 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
 	void Unknown_75B2B0(int channel);	// 0x75B2B0 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
 };
-extern SoundManagerClass *SoundManager;	// 0xBE82A4  // NAME 2: what it holds
+extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
 // the per-object records of navigation_data.cpp, the gutter data and the emote data (co_data.h's
 // Get_Navigation_Data, Get_Gutter_Data, Get_Emote_Data); the gutter data's declared as far as the handlers call it
@@ -1561,9 +1561,9 @@ bool SoundPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SoundPacketClass::Process_Packet(void * instance)");
 	if (Queue) {
-		SoundManager->Unknown_75AE30(SoundName, Channel);
+		TheSoundManager->Unknown_75AE30(SoundName, Channel);
 	} else {
-		SoundManager->Unknown_75B0D0(SoundName, Channel);
+		TheSoundManager->Unknown_75B0D0(SoundName, Channel);
 	}
 	return(true);
 }
@@ -1574,16 +1574,16 @@ bool SoundCommandPacketClass::Process_Packet(void *instance)
 	WWPROFILE("SoundCommandPacketClass::Process_Packet(void * instance)");
 	switch (Command) {
 		case 0:
-			SoundManager->Unknown_75B2B0(Channel);
+			TheSoundManager->Unknown_75B2B0(Channel);
 			break;
 		case 1:
-			SoundManager->Unknown_75B2B0(Channel);
-			SoundManager->Unknown_75B170(Channel);
+			TheSoundManager->Unknown_75B2B0(Channel);
+			TheSoundManager->Unknown_75B170(Channel);
 			break;
 		case 2:
 			for (int channel = 0; channel < 16; channel++) {
-				SoundManager->Unknown_75B2B0(channel);
-				SoundManager->Unknown_75B170(channel);
+				TheSoundManager->Unknown_75B2B0(channel);
+				TheSoundManager->Unknown_75B170(channel);
 			}
 			break;
 	}

@@ -120,7 +120,7 @@ bool Stub_Focused = false;
 class FakeTaskClass : public KernelTaskClass
 {
 public:
-	virtual int Get_Interval() { return 0; }
+	virtual int Get_Run_Interval() { return 0; }
 	virtual bool Should_Delete() { return false; }
 };
 extern HWND Main_Window;

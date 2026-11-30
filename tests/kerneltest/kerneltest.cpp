@@ -96,7 +96,7 @@ public:
 			Kernel->Remove_Task(Remove_Other);
 		}
 	}
-	virtual int Get_Interval() { return Interval; }
+	virtual int Get_Run_Interval() { return Interval; }
 	virtual void Pre_Run() { fprintf(Out, "%s pre-run\n", Name); }
 	virtual void Render() { fprintf(Out, "%s render\n", Name); }
 	virtual bool Shutdown() { fprintf(Out, "%s shutdown\n", Name); return true; }

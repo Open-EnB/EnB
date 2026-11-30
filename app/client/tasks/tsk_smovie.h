@@ -31,7 +31,7 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x76CB80: the next script into the first client
 	virtual bool Yield_Focus();							// +0x2C 0x76CC20: once one client is left
 	virtual void Run();									// +0x30 0x76CD50
-	virtual int Get_Interval();							// +0x34 0x76CC50
+	virtual int Get_Run_Interval();							// +0x34 0x76CC50	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual void Pre_Run();								// +0x38 0x76CE70: the input to the first client
 	virtual void Render();								// +0x3C 0x76CC80
 	virtual bool Shutdown();							// +0x40 0x76CB60

@@ -5,39 +5,39 @@
 #include "point.h"
 #include "..\..\ww3d2\light.h"
 
-Unknown_764480Class *TheStarbaseLightsManager;	// 0xBE82D0
+StarbaseLightsManagerClass *TheStarbaseLightsManager;	// 0xBE82D0
 
 // 0x764480
-Unknown_764480Class::Unknown_764480Class()
+StarbaseLightsManagerClass::StarbaseLightsManagerClass()
 {
 	INI.Load("starbase_lights.ini");
 }
 
 // 0x7644F0
-Unknown_764480Class::~Unknown_764480Class()
+StarbaseLightsManagerClass::~StarbaseLightsManagerClass()
 {
 }
 
 // 0x764510
-void Unknown_764510(Unknown_764480Class *manager)
+void Unknown_764510(StarbaseLightsManagerClass *manager)
 {
 	TheStarbaseLightsManager = manager;
 }
 
 // 0x764530
-void Unknown_764480Class::Unknown_764530()
+void StarbaseLightsManagerClass::Unknown_764530()
 {
 	INI.Load("starbase_lights.ini");
 }
 
 // 0x764550
-void Unknown_764480Class::Save_Lights()
+void StarbaseLightsManagerClass::Save_Lights()
 {
 	INI.Save("starbase_lights.ini");
 }
 
 // 0x764570
-LightClass *Unknown_764480Class::Create_Light(int a, int b, int c, int index)
+LightClass *StarbaseLightsManagerClass::Create_Light(int a, int b, int c, int index)
 {
 	LightClass *light = new LightClass;
 	light->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
@@ -71,7 +71,7 @@ LightClass *Unknown_764480Class::Create_Light(int a, int b, int c, int index)
 }
 
 // 0x764880
-void Unknown_764480Class::Unknown_764880(int a, int b, int c, int index, LightClass *light)
+void StarbaseLightsManagerClass::Unknown_764880(int a, int b, int c, int index, LightClass *light)
 {
 	char section[64];
 	char entry[64];
@@ -96,7 +96,7 @@ void Unknown_764480Class::Unknown_764880(int a, int b, int c, int index, LightCl
 
 
 // 0x764AB0
-Vector3 Unknown_764480Class::Unknown_764AB0(int a, int b, int c, int index) {
+Vector3 StarbaseLightsManagerClass::Unknown_764AB0(int a, int b, int c, int index) {
 	char section[64];
 	char entry[64];
 	Vector3 offset(0.5f, 0.5f, 0.0f);
@@ -115,7 +115,7 @@ Vector3 Unknown_764480Class::Unknown_764AB0(int a, int b, int c, int index) {
 }
 
 // 0x764C30
-void Unknown_764480Class::Set_Light_Offset(int a, int b, int c, int index, const Vector3 &point)
+void StarbaseLightsManagerClass::Set_Light_Offset(int a, int b, int c, int index, const Vector3 &point)
 {
 	char section[64];
 	char entry[64];
@@ -126,7 +126,7 @@ void Unknown_764480Class::Set_Light_Offset(int a, int b, int c, int index, const
 
 
 // 0x764CF0
-Vector3 Unknown_764480Class::Get_Ambient_Color(int a, int b, int c) {
+Vector3 StarbaseLightsManagerClass::Get_Ambient_Color(int a, int b, int c) {
 	char section[64];
 	Vector3 color(0.0f, 0.0f, 0.0f);
 	TPoint3D<float> black(0.0f, 0.0f, 0.0f);
@@ -143,7 +143,7 @@ Vector3 Unknown_764480Class::Get_Ambient_Color(int a, int b, int c) {
 }
 
 // 0x764E20
-void Unknown_764480Class::Set_Ambient_Color(int a, int b, int c, const Vector3 &color)
+void StarbaseLightsManagerClass::Set_Ambient_Color(int a, int b, int c, const Vector3 &color)
 {
 	char section[64];
 	_snprintf(section, sizeof(section), "STARBASE-%d-%d-%d", a, b, c);
@@ -151,7 +151,7 @@ void Unknown_764480Class::Set_Ambient_Color(int a, int b, int c, const Vector3 &
 }
 
 // 0x764EA0
-float Unknown_764480Class::Unknown_764EA0(int a, int b, int c)
+float StarbaseLightsManagerClass::Unknown_764EA0(int a, int b, int c)
 {
 	char section[64];
 	float fill = 0.75f;
@@ -166,7 +166,7 @@ float Unknown_764480Class::Unknown_764EA0(int a, int b, int c)
 }
 
 // 0x764F60
-void Unknown_764480Class::Unknown_764F60(int a, int b, int c, float fill)
+void StarbaseLightsManagerClass::Unknown_764F60(int a, int b, int c, float fill)
 {
 	char section[64];
 	_snprintf(section, sizeof(section), "STARBASE-%d-%d-%d", a, b, c);

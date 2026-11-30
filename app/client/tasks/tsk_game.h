@@ -42,7 +42,7 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x7665A0
 	virtual bool Yield_Focus();							// +0x2C 0x7665F0
 	virtual void Run();									// +0x30 0x766630 ('ClientTask::Run')
-	virtual int Get_Interval();							// +0x34 0x7671E0
+	virtual int Get_Run_Interval();							// +0x34 0x7671E0	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual void Render();								// +0x3C 0x766F10
 	virtual bool Shutdown();							// +0x40 0x766F80
 	virtual bool Should_Delete() { return true; }	// +0x44 0x766170	// NAME 5 thunk confirmed; was Delete_On_Remove

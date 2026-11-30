@@ -30,7 +30,7 @@ public:
 
 	virtual void Describe(void *table);				// +0x00 0x8B2350 'TaskType' = 'MessageServer'
 	virtual void Run();								// +0x30 0x8B22C0 'MessageServerClass::Run'
-	virtual int Get_Interval();						// +0x34 0x8B22A0 200 ms
+	virtual int Get_Run_Interval();						// +0x34 0x8B22A0 200 ms	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual bool Shutdown();						// +0x40 0x8B2280 clears the reporters' server
 	virtual bool Should_Delete() { return true; }	// +0x44 0x8B2160 (emitted after the constructor: inline)	// NAME 5 thunk confirmed; was Delete_On_Remove
 

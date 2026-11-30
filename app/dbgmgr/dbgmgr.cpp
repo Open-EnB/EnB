@@ -13,16 +13,16 @@ void Message_Error(const char *sender, const char *category, const char *file, i
 unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 void Unknown_509C40(int type, const char *buf);	// NAME 1 [Unknown_509C40]: the log's output (WWDebug's handler 0x509C10 and the print forms)
 
-struct DbgStepStruct {			// NAME 1 [DbgStepStruct]: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
+struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
 	char Name[80];				// +0x00 Begin_Step's text
 	unsigned int Start;			// +0x50 Get_Milliseconds at Begin_Step (0 with Timing off)
 	unsigned int End;			// +0x54 0 at Begin_Step; End_Step puts Get_Milliseconds here (0x50A43B)  // NAME 2 [End]: its use
-	int Depth;					// +0x58 Unknown_BE59C4 at Begin_Step
+	int Depth;					// +0x58 Step_Depth at Begin_Step
 };
 
-struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()) : std::deque<DbgStepStruct>(alloc) {} static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 1 [Steps]: Begin_Step pushes, End_Step pops; NAME 2 [DbgStepDeque]: the wrapper
-static bool Timing = true;					// 0xB761D8  // NAME 1 [Timing]: End_Step prints the milliseconds
-static int Unknown_BE59C4;					// 0xBE59C4, cleared by Unknown_509E70
+struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()) : std::deque<DbgStepStruct>(alloc) {} static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 3 agree qwen+sonnet [Steps, DbgStepDeque 2 builder]: Begin_Step pushes, End_Step pops / the wrapper
+static bool Timing = true;					// 0xB761D8  // NAME 3 agree qwen+sonnet: End_Step prints the milliseconds
+static int Step_Depth;					// 0xBE59C4, cleared by Unknown_509E70	// NAME 3 agree qwen+sonnet; was Unknown_BE59C4
 
 static void Unknown_509C10(DebugType type, const char *message)	// NAME 1 [Unknown_509C10]: WWDebug's message handler
 {
@@ -85,7 +85,7 @@ void Unknown_509E50()
 
 void Unknown_509E70()
 {
-	Unknown_BE59C4 = 0;
+	Step_Depth = 0;
 	WWDebug_Install_Message_Handler(Unknown_509C10);
 	Unknown_509C40(0, "Earth and Beyond");
 }
@@ -150,7 +150,7 @@ void Unknown_Debug_Begin_Step(const char *buf)
 		step.Start = 0;
 	}
 	step.End = 0;
-	step.Depth = Unknown_BE59C4;
+	step.Depth = Step_Depth;
 	DbgStepDeque::Steps.push_back(step);
 }
 

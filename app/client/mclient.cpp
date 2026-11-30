@@ -19,7 +19,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 extern HWND Main_Window;							// 0xBDAA7C (input.cpp's: the window Init was given): what Unknown_10 redraws
-extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
+extern SoundManagerClass *TheSoundManager;					// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Movie makes it), as SpaceClientClass's
@@ -191,7 +191,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	if (!focused) {
 		return(0);
 	}
-	SoundManager->Unknown_75B320();
+	TheSoundManager->Unknown_75B320();
 	if (!View->Unknown172) {
 		View->Process();
 		return(0);

@@ -98,7 +98,7 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x767CE0 ('LoginTask: accepting focus.')
 	virtual bool Yield_Focus();							// +0x2C 0x767D30 ('LoginTask: yielding focus.')
 	virtual void Run();									// +0x30 0x767F50 ('LoginTask::Run')
-	virtual int Get_Interval();							// +0x34 0x767D70
+	virtual int Get_Run_Interval();							// +0x34 0x767D70	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual void Pre_Run();								// +0x38 0x767DA0
 	virtual void Render();								// +0x3C 0x767EE0
 	virtual bool Should_Delete() { return true; }	// +0x44 0x767580	// NAME 5 thunk confirmed; was Delete_On_Remove

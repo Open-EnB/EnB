@@ -40,7 +40,7 @@ public:
 		Tail = next;
 		return true;
 	}
-	bool Peek(KernelEventClass &event)	// inline only: the oldest event, kept  // NAME 1 [Peek]: what it does
+	bool Peek(KernelEventClass &event)	// inline only: the oldest event, kept  // NAME 3 agree qwen+sonnet: what it does
 	{
 		if (Head == Tail) {
 			return false;
@@ -48,7 +48,7 @@ public:
 		event = Buffer[Head];
 		return true;
 	}
-	bool Get(KernelEventClass &event)	// inline only: the oldest event, taken  // NAME 1 [Get]: what it does
+	bool Get(KernelEventClass &event)	// inline only: the oldest event, taken  // NAME 3 agree qwen+sonnet: what it does
 	{
 		if (Head == Tail) {
 			return false;
@@ -89,10 +89,10 @@ public:
 };
 
 // The keyboard for DIRECTX_KEYBOARD=T (vtable 0xAE7160): it does nothing
-class InputUnknownAE7160Class : public KeyboardHandlerClass	// NAME 1 [InputUnknownAE7160Class]: neutral (D10)
+class NullKeyboardHandlerClass : public KeyboardHandlerClass	// NAME 3 agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10)
 {
 public:
-	InputUnknownAE7160Class(KeyQueueClass *queue) : KeyboardHandlerClass(queue) {}
+	NullKeyboardHandlerClass(KeyQueueClass *queue) : KeyboardHandlerClass(queue) {}
 	virtual void Unknown_04() {}													// 0x42EF90
 	virtual void Unknown_08() {}													// 0x42EFB0
 	virtual bool Unknown_0C(int unknown1, int unknown2) { return false; }			// 0x42EFD0  // NAME 1 [unknown1, unknown2]: neutral (D10)
@@ -117,10 +117,10 @@ public:
 };
 
 // The mouse for DIRECTX_MOUSE=T (vtable 0xAE7134, one virtual more than the base): it does nothing
-class InputUnknownAE7134Class : public MouseHandlerClass	// NAME 1 [InputUnknownAE7134Class]: neutral (D10)
+class NullMouseHandlerClass : public MouseHandlerClass	// NAME 3 agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10)
 {
 public:
-	InputUnknownAE7134Class(KeyQueueClass *queue) : MouseHandlerClass(queue) {}
+	NullMouseHandlerClass(KeyQueueClass *queue) : MouseHandlerClass(queue) {}
 	virtual void Unknown_04() {}													// 0x42F090
 	virtual void Unknown_08() {}													// 0x42F0B0
 	virtual void Get_Pixel_Position(int *x, int *y) {}							// 0x42F0D0
@@ -152,7 +152,7 @@ void Unknown_42E7B0();									// 0x42E7B0: shut-down  // NAME 1 [Unknown_42E7B0
 void Unknown_42E8A0(KernelEventClass *event);			// 0x42E8A0: takes the next event (waits for one)  // NAME 3 agree qwen+sonnet [event, Unknown_42E8A0 1 neutral]: neutral (D10)
 bool Unknown_42EA80(KernelEventClass *event);			// 0x42EA80: the next event, kept  // NAME 3 agree qwen+sonnet [event, Unknown_42EA80 1 neutral]: neutral (D10)
 void Clear_Input_Queue();									// 0x42EB20: the queue emptied, the pointer's count cleared (TalkTreeInterface 0x64DF80)  // NAME 3 agree qwen+sonnet; was Unknown_42EB20: neutral (D10)
-bool Unknown_42EB50(KernelEventClass *event);			// 0x42EB50: an event into the queue (slot +0x04, Add); no caller in the client  // NAME 1 [Unknown_42EB50, event]: neutral (D10)
+bool Add_Event(KernelEventClass *event);			// 0x42EB50: an event into the queue (slot +0x04, Add); no caller in the client  // NAME 3 agree qwen+sonnet [event 1 neutral]; was Unknown_42EB50: neutral (D10)
 char Unknown_42EB80(KernelEventClass *event);			// 0x42EB80: a key event's character (ToAscii), 0 for none  // NAME 1 [Unknown_42EB80, event]: neutral (D10)
 float Unknown_42EC90();									// 0x42EC90: the pointer's x, 0..1  // NAME 1 [Unknown_42EC90]: neutral (D10)
 float Unknown_42ECC0();									// 0x42ECC0: the pointer's y, 0..1  // NAME 1 [Unknown_42ECC0]: neutral (D10)
@@ -167,7 +167,7 @@ bool Unknown_42EE90();									// 0x42EE90: the window has the focus  // NAME 1 
 // assert sits on the client's line 174 (D25)
 #include "..\shared\g_assert.h"
 
-inline void Unknown_Track_Mouse(int delta)	// NAME 1 [Unknown_Track_Mouse, delta]: neutral (D10)
+inline void Track_Mouse(int delta)	// NAME 3 agree qwen+sonnet [delta 1 neutral]; was Unknown_Track_Mouse: neutral (D10)
 {
 	TrackMouseCounter += delta;
 

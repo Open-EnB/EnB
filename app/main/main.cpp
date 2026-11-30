@@ -21,7 +21,7 @@ int Unknown_445330(EXCEPTION_POINTERS *info)
 }
 
 // 0x445350
-void Unknown_445350()
+void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_445350
 {
 	if (!Unknown_BDBE50) {
 		Unknown_BDBE50 = true;
@@ -68,7 +68,7 @@ int Unknown_4454A0(int unknown, int unknown2)
 }
 
 // 0x4454C0
-int Unknown_4454C0(int unknown, int unknown2)
+int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was Unknown_4454C0
 {
 	return 0;
 }

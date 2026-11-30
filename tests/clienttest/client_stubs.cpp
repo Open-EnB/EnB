@@ -106,8 +106,8 @@ void ClientLegoRootClass::Unknown_732690() {}
 // sound_manager.cpp's real SoundManagerClass and its global 0xBE82A4 (app.lib); the object WinMain makes is a static here
 #include "..\..\app\client\sound_manager.h"
 static SoundManagerClass The_Sound_Manager;
-extern SoundManagerClass *SoundManager;
-static struct Clienttest_Sound_Manager { Clienttest_Sound_Manager() { SoundManager = &The_Sound_Manager; } } Clienttest_Sound_Manager_Set;
+extern SoundManagerClass *TheSoundManager;
+static struct Clienttest_Sound_Manager { Clienttest_Sound_Manager() { TheSoundManager = &The_Sound_Manager; } } Clienttest_Sound_Manager_Set;
 
 // ui_line_display.cpp (the handlers 32-36 through SpaceClientClass +0x1280): the members cpacket.cpp calls, as
 // ui_line_display.h declares them (non-virtual: same mangling); clienttest.cpp points LineDisplay at a fake. The

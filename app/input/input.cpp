@@ -61,12 +61,12 @@ void Unknown_42E4A0(HWND window)
 	Main_Window = window;
 	Unknown_BDA968 = New_Key_Queue();
 	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false)) {
-		Unknown_BDAA70 = new InputUnknownAE7160Class((KeyQueueClass *)Unknown_BDA968);
+		Unknown_BDAA70 = new NullKeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	} else {
 		Unknown_BDAA70 = new Win32KeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	}
 	if (ini.Get_Bool(section, "DIRECTX_MOUSE", false)) {
-		Unknown_BDAA74 = new InputUnknownAE7134Class((KeyQueueClass *)Unknown_BDA968);
+		Unknown_BDAA74 = new NullMouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	} else {
 		Unknown_BDAA74 = new Win32MouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	}
@@ -83,7 +83,7 @@ void Unknown_42E4A0(HWND window)
 
 void Unknown_42E7B0()
 {
-	Unknown_42FAC0(WM_DESTROY, Unknown_42E390);
+	Remove_Message_Handler(WM_DESTROY, Unknown_42E390);
 	if (Unknown_BDA968) {
 		delete Unknown_BDA968;
 	}
@@ -138,7 +138,7 @@ void Clear_Input_Queue()
 	TrackMouseCounter = 0;
 }
 
-bool Unknown_42EB50(KernelEventClass *event)
+bool Add_Event(KernelEventClass *event)
 {
 	return Unknown_BDA968->Add(*event);
 }

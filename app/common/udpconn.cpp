@@ -613,7 +613,7 @@ void CordMgrTask::Run()
 }
 
 
-int CordMgrTask::Get_Interval()
+int CordMgrTask::Get_Run_Interval()
 {
 	return(100);
 }
@@ -807,7 +807,7 @@ int Unknown_82E1D0()
 **	  0x82E6A0-0x82EBB0 (shrink, remove, expand: exact, from libs\wwonline\wlib\dictionary.h, D73).
 **	* Exact: Get_Address, Connect, Is_Connected, Is_Dead, Disconnect, the key's operator ==,
 **	  Is_Fixed_Channel, Send_Message, Send_Packet, Receive, the task's destructor, Delete_On_Remove,
-**	  Get_Mgr, Shutdown_Task, Run (with its profile sample) and Get_Interval; since CordMgr has its
+**	  Get_Mgr, Shutdown_Task, Run (with its profile sample) and Get_Run_Interval; since CordMgr has its
 **	  key pair (0x95C bytes, step 8's tail): the constructors by name and by address (their members
 **	  in the initialiser list, a dead ntohs(Port) each), the task's constructor and Init,
 **	  UDPConnectionManager's and the listener's constructors; the destructor (Disconnect through

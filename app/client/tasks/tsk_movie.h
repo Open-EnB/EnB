@@ -30,7 +30,7 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x76C140: starts the current movie
 	virtual bool Yield_Focus();							// +0x2C 0x76C1C0: only after the last movie
 	virtual void Run();									// +0x30 0x76C430: the next movie, or removes itself
-	virtual int Get_Interval();							// +0x34 0x76C200
+	virtual int Get_Run_Interval();							// +0x34 0x76C200	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual void Pre_Run();								// +0x38 0x76C4D0: the input (skip)
 	virtual void Render();								// +0x3C 0x76C230
 	virtual bool Should_Delete() { return true; }	// +0x44 0x76BFE0	// NAME 5 thunk confirmed; was Delete_On_Remove

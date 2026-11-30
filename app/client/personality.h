@@ -107,11 +107,11 @@ public:
 };
 
 // The personality manager (0x14 bytes, 0xBE856C; WinMain makes it): personalities\PersonalityNN.ini from 00
-class Unknown_790560Class	// NAME 1: neutral (D10)
+class PersonalityManagerClass	// NAME 3 agree qwen+sonnet; was Unknown_790560Class: neutral (D10)
 {
 public:
-	Unknown_790560Class();							// 0x790560
-	~Unknown_790560Class();							// 0x790870
+	PersonalityManagerClass();							// 0x790560
+	~PersonalityManagerClass();							// 0x790870
 	void Load_Personalities();							// 0x790960: loads the files again (appends)  // NAME 3 agree qwen+sonnet; was Unknown_790960: neutral (D10)
 	void Unknown_790C70();							// 0x790C70: deletes them  // NAME 1: neutral (D10)
 	PersonalityEntryClass *Get_Entry(int index);	// 0x790D00  // NAME 3 agree qwen+sonnet; was Unknown_790D00: neutral (D10)
@@ -126,7 +126,7 @@ public:
 	Unknown_791310Class PhonemeConverter;					// +0x10  // NAME 3 agree qwen+sonnet; was Phonemes: what it does
 };
 
-void Unknown_790940(Unknown_790560Class *manager);	// 0x790940: sets 0xBE856C  // NAME 1: neutral (D10)
-extern Unknown_790560Class *ThePersonalityManager;			// 0xBE856C  // NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
+void Unknown_790940(PersonalityManagerClass *manager);	// 0x790940: sets 0xBE856C  // NAME 1: neutral (D10)
+extern PersonalityManagerClass *ThePersonalityManager;			// 0xBE856C  // NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
 
 #endif

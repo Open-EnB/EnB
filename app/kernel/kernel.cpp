@@ -290,7 +290,7 @@ bool KernelClass::Run_One_Cycle()
 	for (; Iterator != Tasks.end(); ++Iterator) {
 		Running_Task = *Iterator;
 		unsigned int last = Running_Task->Last_Run;
-		int wait = Running_Task->Get_Interval() + (int)(last - now);
+		int wait = Running_Task->Get_Run_Interval() + (int)(last - now);
 		if (sleep >= wait) {
 			sleep = wait;
 		}
@@ -303,7 +303,7 @@ bool KernelClass::Run_One_Cycle()
 	for (Iterator = Tasks.begin(); Iterator != Tasks.end();) {
 		Running_Task = *Iterator;
 		unsigned int last = Running_Task->Last_Run;
-		if ((int)(Running_Task->Get_Interval() + last) <= (int)now) {
+		if ((int)(Running_Task->Get_Run_Interval() + last) <= (int)now) {
 			KernelTaskClass *task = Running_Task;
 			task->Last_Run = now;
 			if (Running_Task == Current_Task) {

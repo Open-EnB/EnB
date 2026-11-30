@@ -195,7 +195,7 @@ bool ScriptedMovieTaskClass::Yield_Focus()
 }
 
 // 0x76CC50
-int ScriptedMovieTaskClass::Get_Interval()
+int ScriptedMovieTaskClass::Get_Run_Interval()
 {
 	if (Kernel != NULL && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;

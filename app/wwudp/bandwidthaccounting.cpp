@@ -59,7 +59,7 @@ public:
 	BandwidthAccountingClass();							// 0x84C760	// NAME 3 agree qwen+sonnet
 	virtual ~BandwidthAccountingClass();				// 0x84C830
 	virtual void Run();									// 0x84C970
-	virtual int Get_Interval() { return 2000; }			// 0x84C950
+	virtual int Get_Run_Interval() { return 2000; }			// 0x84C950	// NAME 3 agree qwen+sonnet; was Get_Interval
 	virtual bool Should_Delete() { return false; }	// 0x84C7E0	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	static void Record(bool out, int len, unsigned int ip, unsigned short port);					// 0x84C8B0  // NAME 2: what it does

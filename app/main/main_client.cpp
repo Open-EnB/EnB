@@ -53,13 +53,13 @@ bool Unknown_846C90();								// NAME 1 [Unknown_846C90]: the -MENU dialog; fals
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
 int Unknown_445330(EXCEPTION_POINTERS *info);		// NAME 1 [Unknown_445330]: Exception_Handler(code, info) (cdecl)  // NAME 1 [info]: its type
-void Unknown_445350();								// NAME 1 [Unknown_445350]: the application's exception callback
+void Application_Exception_Callback();								// NAME 3 agree qwen+sonnet; was Unknown_445350: the application's exception callback
 char *Unknown_445560();								// NAME 1 [Unknown_445560]: string resource 1
 char *Get_Build_Date();	// NAME 5 thunk probable; was Unknown_445590: string resource 2
 char *Unknown_445610();								// NAME 1 [Unknown_445610]: 'Release'
 int Unknown_445420(int unknown, int active);			// NAME 1 [Unknown_445420]: WM_ACTIVATEAPP: the kernel's rendering on / off  // NAME 1 [unknown, active]: its reads
 int Unknown_4454A0(int unknown, int unknown2);			// NAME 1 [Unknown_4454A0]: WM_DESTROY  // NAME 1 [unknown, unknown2]: neutral
-int Unknown_4454C0(int unknown, int unknown2);			// NAME 1 [Unknown_4454C0]: WM_CLOSE  // NAME 1 [unknown, unknown2]: neutral
+int On_Close(int unknown, int unknown2);			// NAME 3 agree qwen+sonnet [unknown 1 neutral, unknown2 1 neutral]; was Unknown_4454C0: WM_CLOSE / neutral
 extern unsigned long Unknown_BDBE4C;				// NAME 1 [Unknown_BDBE4C]: GetTickCount at start-up (main.cpp)
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
@@ -68,12 +68,12 @@ void Unknown_42E4A0(HWND window);					// NAME 1 [Unknown_42E4A0]: input.cpp's st
 bool Unknown_42EE00(bool enable);				// NAME 1 [Unknown_42EE00, enable]: input.cpp's key repeat (the 'KeyRepeatCount' assert)
 void Unknown_42E7B0();								// NAME 1 [Unknown_42E7B0]: input.cpp's shut-down
 void Unknown_42F940(int message, int (*handler)(int, int));	// NAME 1 [Unknown_42F940]: adds a window-message handler  // NAME 1 [message, handler]: what WinMain passes
-void Unknown_42FAC0(int message, int (*handler)(int, int));	// NAME 1 [Unknown_42FAC0]: removes it
+void Remove_Message_Handler(int message, int (*handler)(int, int));	// NAME 3 agree qwen+sonnet; was Unknown_42FAC0: removes it
 bool Unknown_4581E0();								// NAME 1 [Unknown_4581E0]: the render state class's start-up (a critical section, an event; rs.cpp)
 void Unknown_458250();								// NAME 1 [Unknown_458250]: its shut-down
 void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's start-up  // NAME 1 [window]: what WinMain passes
 void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
-extern int Unknown_BDADB8;							// NAME 1 [Unknown_BDADB8]: display.cpp's (0: no display; WinMain skips to the assets)
+extern int Display_Window;							// NAME 3 agree qwen+sonnet; was Unknown_BDADB8: display.cpp's (0: no display; WinMain skips to the assets)
 void Load_Default_Palette();	// NAME 5 thunk probable; was Unknown_684E00: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
 extern char Default_Palette[];						// NAME 3 agree qwen+sonnet; was Unknown_B8F870: the 768-byte palette, WW3D::Init's default palette
 void Unknown_6832C0();								// NAME 1 [Unknown_6832C0]: deffont.cpp's start-up ('!FontData[style]')
@@ -107,14 +107,14 @@ void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-dow
 
 
 // sound_manager.cpp's sound manager (0x340 bytes)
-class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	SoundManagerClass();							// 0x75AB10
 	~SoundManagerClass();							// 0x75AC50
 	char Unknown00[0x340];
 };
-extern SoundManagerClass *SoundManager;				// 0xBE82A4  // NAME 2: what it holds
+extern SoundManagerClass *TheSoundManager;				// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
 // The font system's four objects (fontdatabase.h's declarations clash with tsk_game.h's 0xBE67B8: see the notes)
 class FontDatabaseClass { public: FontDatabaseClass(); ~FontDatabaseClass(); char Unknown00[0xC8]; };	// 0x6BE5C0, 0x6BEBF0 (fontdatabase.h)
@@ -125,11 +125,11 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 extern Unknown_6BCFB0Class *TheFontSoundManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)
 
 // The other managers WinMain makes
-class Unknown_790560Class { public: Unknown_790560Class(); ~Unknown_790560Class(); char Unknown00[0x14]; };	// NAME 1 [Unknown_790560Class]: the personality manager (personalities\%sPersonality%02d.ini); 0x790560, 0x790870
-void Unknown_790940(Unknown_790560Class *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
-extern Unknown_790560Class *ThePersonalityManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
+class PersonalityManagerClass { public: PersonalityManagerClass(); ~PersonalityManagerClass(); char Unknown00[0x14]; };	// NAME 3 agree qwen+sonnet [PersonalityManagerClass]; was Unknown_790560Class: the personality manager (personalities\%sPersonality%02d.ini); 0x790560, 0x790870
+void Unknown_790940(PersonalityManagerClass *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
+extern PersonalityManagerClass *ThePersonalityManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
 #include "..\client\starbase_lights.h"	// the starbase lights manager (starbase_lights.ini); 0x764480, 0x7644F0, 0x764510
-// (starbase_lights.h: Unknown_764480Class, Unknown_764510 and TheStarbaseLightsManager;
+// (starbase_lights.h: StarbaseLightsManagerClass, Unknown_764510 and TheStarbaseLightsManager;
 // one line each before, kept for the line numbers below)
 #include "..\client\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
 // 0xBE67BC: sclient.h declares it (FontStringFilesClass *, P-H12-3)
@@ -383,7 +383,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 {
 	ArgvClass::Init(lpCmdLine, "@");
 	ArgvClass argv(false, true);
-	bool purchase = argv.Find("-PURCHASE") != NULL;	// NAME 1 [purchase]: its text
+	bool purchase = argv.Find("-PURCHASE") != NULL;	// NAME 3 agree qwen+sonnet: its text
 	WWMemoryLogClass::Init();
 
 	SetLastError(0);
@@ -402,7 +402,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	Register_Thread_ID(GetCurrentThreadId(), "Main Thread", true);
 
-	bool enable_exceptions = true;					// NAME 1 [enable_exceptions]: the value's name, inverted
+	bool enable_exceptions = true;					// NAME 3 agree qwen+sonnet: the value's name, inverted
 	HKEY key;
 	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Westwood Studios\\Earth and Beyond", 0, KEY_READ, &key) == ERROR_SUCCESS) {
 		DWORD type = REG_DWORD;
@@ -415,7 +415,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		}
 	}
 	if (enable_exceptions) {
-		Register_Application_Exception_Callback(Unknown_445350);
+		Register_Application_Exception_Callback(Application_Exception_Callback);
 		Set_Exit_On_Exception(true);
 		SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)Unknown_445330);
 	}
@@ -423,7 +423,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	CoInitialize(NULL);
 
 	_TheSimpleFileFactory->Set_Sub_Directory(".\\;..\\data\\client\\art\\;..\\data\\client\\avatar\\;..\\data\\client\\Font\\;..\\data\\client\\htmldocs\\;..\\data\\client\\ini\\;..\\data\\client\\movie\\;..\\data\\client\\sound\\;..\\data\\client\\sound\\talktree\\eng\\;..\\data\\common\\;..\\data\\common\\heightfields\\;..\\data\\client\\;..\\data\\client\\output\\;");
-	ComboFileFactoryClass file_factory("..\\data\\client\\mixfiles\\");	// NAME 1 [file_factory]: what it is
+	ComboFileFactoryClass file_factory("..\\data\\client\\mixfiles\\");	// NAME 3 agree qwen+sonnet: what it is
 	_TheFileFactory = &file_factory;
 	((SimpleFileFactoryClass *)_TheWritingFileFactory)->Set_Sub_Directory("..\\data\\client\\output\\;");
 
@@ -461,14 +461,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	WW3D::Enable_Sorting(false);
 	WW3D::Enable_Munge_Sort_On_Load(true);
 	WW3D::Enable_Overbright_Modify_On_Load(false);
-	const char *test_path = argv.Find_Value("-TEST_PATH");	// NAME 1 [test_path]: its text
+	const char *test_path = argv.Find_Value("-TEST_PATH");	// NAME 3 agree qwen+sonnet: its text
 	if (test_path != NULL) {
 		_TheSimpleFileFactory->Prepend_Sub_Directory(test_path);
 	}
 	WW3D::Set_Screen_UV_Bias(true);
 	ProgramInstance = hInstance;
 
-	MessageServerClass *message_server = NULL;				// NAME 1 [message_server]: its step text
+	MessageServerClass *message_server = NULL;				// NAME 3 agree qwen+sonnet: its step text
 	if (argv.Find("-ENABLE_MESSAGES")) {
 		Unknown_Debug_Begin_Step("starting message server");
 		message_server = new MessageServerClass;
@@ -483,7 +483,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("starting winsock services");
-	WSADATA wsa_data;								// NAME 1 [wsa_data]: its type
+	WSADATA wsa_data;								// NAME 3 agree qwen+sonnet: its type
 	if (WSAStartup(0x101, &wsa_data) != 0) {
 		Debug_End_Step("failed");
 	} else {
@@ -498,14 +498,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Unknown_442AC0(MainWindow);
 	Debug_End_Step("ok");
 
-	bool reduction = false;							// NAME 1 [reduction]: what it gives
+	bool reduction = false;							// NAME 3 agree qwen+sonnet: what it gives
 	if (DX8Wrapper::Get_Current_Caps() != NULL) {
 		reduction = DX8Wrapper::Get_Current_Caps()->Support_DXTC();
 	}
 	WW3D::Enable_Large_Texture_Extra_Reduction(!reduction);
 
-	if (Unknown_BDADB8 != 0) {
-		Splash *splash;				// NAME 1 [splash]: 0x6A9E40's 'Splash::Render'
+	if (Display_Window != 0) {
+		Splash *splash;				// NAME 3 agree qwen+sonnet: 0x6A9E40's 'Splash::Render'
 		if (Unknown_5FADE0() || !Unknown_5FAD50()) {
 			splash = new Splash(2);
 		} else {
@@ -525,18 +525,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing sound manager");
-		SoundManager = new SoundManagerClass;
+		TheSoundManager = new SoundManagerClass;
 		Debug_End_Step("ok");
 
-		KernelClass *kernel = new KernelClass;		// NAME 1 [kernel]: its class
+		KernelClass *kernel = new KernelClass;		// NAME 3 agree qwen+sonnet: its class
 		kernel->Cycle_Focus();
 		kernel->Render_Enabled = true;
 		Unknown_42F940(WM_ACTIVATEAPP, Unknown_445420);
 		Unknown_42F940(WM_DESTROY, Unknown_4454A0);
-		Unknown_42F940(WM_CLOSE, Unknown_4454C0);
+		Unknown_42F940(WM_CLOSE, On_Close);
 
 		if (!purchase) {
-			MovieTaskClass *movie = new MovieTaskClass;	// NAME 1 [movie]: its class
+			MovieTaskClass *movie = new MovieTaskClass;	// NAME 3 agree qwen+sonnet: its class
 			movie->Add_Movie("..//data//client//mixfiles//eb_sizzle.bik", 0x8000);
 			kernel->Add_Task(movie);
 			kernel->Set_Focus(movie);
@@ -554,9 +554,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		TheFontSoundManager = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {
-			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 1 [script]: its text
+			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 3 agree qwen+sonnet: its text
 			if (script->Is_Available()) {
-				ScriptedMovieTaskClass *scripted = new ScriptedMovieTaskClass("moviescript", 1);	// NAME 1 [scripted]: its class
+				ScriptedMovieTaskClass *scripted = new ScriptedMovieTaskClass("moviescript", 1);	// NAME 3 agree qwen+sonnet: its class
 				scripted->Init(kernel);
 				kernel->Add_Task(scripted);
 			}
@@ -564,7 +564,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Personality manager system");
-		Unknown_790940(new Unknown_790560Class);
+		Unknown_790940(new PersonalityManagerClass);
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Buff Database system");
@@ -576,7 +576,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing starbase lights manager");
-		Unknown_764510(new Unknown_764480Class);
+		Unknown_764510(new StarbaseLightsManagerClass);
 		Debug_End_Step("ok");
 
 		Unknown_7CA2D0();
@@ -587,7 +587,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			kernel->Add_Task(new MainMenuTaskClass);
 			Debug_End_Step("ok");
 		} else {
-			LoginTaskClass *login = new LoginTaskClass(7);	// NAME 1 [login]: its class
+			LoginTaskClass *login = new LoginTaskClass(7);	// NAME 3 agree qwen+sonnet: its class
 			login->Set_Step(0, false);
 			kernel->Add_Task(login);
 			kernel->Set_Focus(login);
@@ -599,9 +599,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_Begin_Step("shutting down kernel");
 		kernel->Shutdown();
 		delete kernel;
-		Unknown_42FAC0(WM_ACTIVATEAPP, Unknown_445420);
-		Unknown_42FAC0(WM_DESTROY, Unknown_4454A0);
-		Unknown_42FAC0(WM_CLOSE, Unknown_4454C0);
+		Remove_Message_Handler(WM_ACTIVATEAPP, Unknown_445420);
+		Remove_Message_Handler(WM_DESTROY, Unknown_4454A0);
+		Remove_Message_Handler(WM_CLOSE, On_Close);
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down starbase lights manager");
@@ -628,7 +628,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound manager");
-		delete SoundManager;
+		delete TheSoundManager;
 		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound library");

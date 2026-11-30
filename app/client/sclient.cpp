@@ -776,7 +776,7 @@ class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\soun
 public:
 	void Unknown_75B320();								// 0x75B320 (Do_Frame, after Process_Packets)
 };
-extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
+extern SoundManagerClass *TheSoundManager;					// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 extern int Frame_Toggle;								// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): Do_Frame sets it to the base's toggled +0x1128 for the frame
 extern unsigned int Unknown_BE5F34;						// gadget.cpp's: Do_Frame takes up to 20 more events while it has 0x1100
 unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
@@ -859,7 +859,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	}
 
 	Process_Packets();
-	SoundManager->Unknown_75B320();
+	TheSoundManager->Unknown_75B320();
 	if (!Unknown1198) {
 		Process_AI();
 		CurrentView->Process();

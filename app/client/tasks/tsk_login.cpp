@@ -33,8 +33,8 @@ static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonn
 static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
-struct Unknown_VersionStruct { int Major; int Minor; };	// NAME 1 [Unknown_VersionStruct]: the version 0x4456C0 returns (0xBDBE78)
-Unknown_VersionStruct *Unknown_4456C0();				// NAME 1 [Unknown_4456C0]: neutral (D10)
+struct VersionStruct { int Major; int Minor; };	// NAME 3 agree qwen+sonnet [VersionStruct]; was Unknown_VersionStruct: the version 0x4456C0 returns (0xBDBE78)
+VersionStruct *Unknown_4456C0();				// NAME 1 [Unknown_4456C0]: neutral (D10)
 #include "..\time_mgr.h"
 
 #include "..\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
@@ -171,7 +171,7 @@ bool LoginTaskClass::Yield_Focus()
 }
 
 // 0x767D70
-int LoginTaskClass::Get_Interval()
+int LoginTaskClass::Get_Run_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -853,7 +853,7 @@ bool LoginTaskClass::Unknown_64()
 					CharacterView->Unknown34->Deactivate();
 				}
 				Connected = true;
-				Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+				VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
 				GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 			}
 			return true;
@@ -894,7 +894,7 @@ bool LoginTaskClass::Unknown_64()
 		G_ASSERT(GlobalConnection);
 		if (GlobalConnection && GlobalConnection->Is_Connected()) {
 			Connected = true;
-			Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+			VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
 			GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 		} else {
 			Show_Message("Couldn't connect to the server, try again later.");

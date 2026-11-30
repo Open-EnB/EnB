@@ -211,7 +211,7 @@ LoginTaskClass::LoginTaskClass(int mode) : Ticket(0)
 	Login = this;
 	fprintf(Out, "login task mode %d\n", mode);
 }
-int LoginTaskClass::Get_Interval() { return 0; }
+int LoginTaskClass::Get_Run_Interval() { return 0; }
 // the rest of tsk_login.h's virtuals (not reached here)
 LoginTaskClass::~LoginTaskClass() {}
 bool LoginTaskClass::Yield_Focus() { return true; }
@@ -354,7 +354,7 @@ int Tasks_Test(FILE *out, const char *bik)
 	MainMenuTaskClass *menu = new MainMenuTaskClass;
 	kernel->Add_Task(menu);
 	fprintf(Out, "focus %s\n", Focus_Name(kernel, movie, smovie, menu));
-	fprintf(Out, "movie interval %d\n", movie->Get_Interval());
+	fprintf(Out, "movie interval %d\n", movie->Get_Run_Interval());
 
 	// the movie plays: the focused task's Render advances it (the smovie's clients run unfocused)
 	int cycles = 0;
