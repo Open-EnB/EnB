@@ -150,13 +150,13 @@ class RectangleGadgetClass : public GadgetClass  // NAME 2: what it is, a screen
 {
 public:
 	RectangleGadgetClass(int a, int b, int c, int d, int e);	// 0x660D30 (intrface.cpp passes 0, 0, 0, 0, 0)  // NAME 1 [a, b, c, d, e]: neutral
-	virtual bool Is_Over(float x, float y);							// +0x30 0x660DD0  // NAME 3: override of the NAME 5 virtual
+	virtual bool Is_Over(float x, float y);							// +0x30 0x660DD0  // NAME 5 thunk confirmed [x 2 builder, y 2 builder]: override of GadgetClass's confirmed Is_Over family
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x660E40  // NAME 1 [box]: what it fills  // NAME 3: override of the NAME 5 virtual
 
-	float X;															// +0x30 (the constructor's a / 640: 0x660DD0's test, 0x660E40's box)  // NAME 1: what 0x660DD0 tests
-	float Y;															// +0x34 (b / 480)  // NAME 1: what 0x660DD0 tests
-	float Width;														// +0x38 (c / 640)  // NAME 1: what 0x660DD0 tests
-	float Height;														// +0x3C (d / 480)  // NAME 1: what 0x660DD0 tests
+	float X;															// +0x30 (the constructor's a / 640: 0x660DD0's test, 0x660E40's box)  // NAME 2 builder: rectangle coordinate or extent used by the hit test
+	float Y;															// +0x34 (b / 480)  // NAME 2 builder: rectangle coordinate or extent used by the hit test
+	float Width;														// +0x38 (c / 640)  // NAME 2 builder: rectangle coordinate or extent used by the hit test
+	float Height;														// +0x3C (d / 480)  // NAME 2 builder: rectangle coordinate or extent used by the hit test
 };
 
 class DestroyGadgetEvent  // NAME 5: the client's RTTI .?AVDestroyGadgetEvent@@

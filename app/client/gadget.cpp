@@ -1092,9 +1092,9 @@ RectangleGadgetClass::RectangleGadgetClass(int a, int b, int c, int d, int e) :
 // 0x660DD0
 bool RectangleGadgetClass::Is_Over(float x, float y)
 {
-	float left = X;
-	float top = Y;
-	return(left <= x && x <= Width + left && top <= y && y <= Height + top);
+
+
+	return(x >= X && x <= Width + X && y >= Y && y <= Height + Y);
 }
 
 // 0x660E40

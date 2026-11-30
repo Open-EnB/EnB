@@ -1,0 +1,41 @@
+{
+  "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+  "before_pairs": 43148,
+  "after_pairs": 43149,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "gadget",
+        "0x660DD0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/cc91af81b285fa5664bd6951ceebeba021d31be4fb491b2782aab618f38be131/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-381/metadata-result/result.json",
+  "source_sha256": {
+    "app/client/gadget.cpp": "77216561b9cdf8d8fc3d2adbc2c27122f0667a0e4099b0caf18d45a144a0fb8a",
+    "app/client/gadget.h": "11b5e5ae9cbeb040c029cced72375262eb56b1b40cc87cbd8d331ffff4ca80c9"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-381/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/gadget.json",
+        "sha256": "5001ca05c6ea6baad0a1dde3a09d8cd786c85b188c2643dd567b554418c57d20"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "One fresh gadget source plus 759 unchanged source-hashed app objects. Header changes are line-preserving comment tags only; final committed preflight separately recompiles all 1049 registered sources."
+}
