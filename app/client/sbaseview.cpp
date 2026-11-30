@@ -184,9 +184,9 @@ void StarbaseViewClass::Shutdown()
 	Unknown178 = NULL;
 	Unknown17C = NULL;
 	Unknown180 = NULL;
-	Unknown184 = NULL;
-	Unknown188 = NULL;
-	Unknown18C = NULL;
+	Refinery = NULL;
+	Analyze = NULL;
+	Manufacturing = NULL;
 	Unknown190 = NULL;
 	Jobs = NULL;
 	Unknown198 = NULL;
@@ -360,9 +360,9 @@ bool StarbaseViewClass::Unknown_69CBE0()
 // 0x69CC10: as 0x69CCD0 without PTrade and +0x190
 bool StarbaseViewClass::Unknown_69CC10()
 {
-	if (Unknown184 && Unknown184->Is_Active()) return(true);
-	if (Unknown188 && Unknown188->Is_Active()) return(true);
-	if (Unknown18C && Unknown18C->Is_Active()) return(true);
+	if (Refinery && Refinery->Is_Active()) return(true);
+	if (Analyze && Analyze->Is_Active()) return(true);
+	if (Manufacturing && Manufacturing->Is_Active()) return(true);
 	if (Jobs && Jobs->Is_Active()) return(true);
 	if (Unknown198 && Unknown198->Is_Active()) return(true);
 	if (AvatarUI != NULL && AvatarUI->Is_Active()) return(true);
@@ -374,9 +374,9 @@ bool StarbaseViewClass::Unknown_69CC10()
 bool StarbaseViewClass::Unknown_69CCD0()
 {
 	if (PTrade != NULL && PTrade->Is_Active()) return(true);
-	if (Unknown184 && Unknown184->Is_Active()) return(true);
-	if (Unknown188 && Unknown188->Is_Active()) return(true);
-	if (Unknown18C && Unknown18C->Is_Active()) return(true);
+	if (Refinery && Refinery->Is_Active()) return(true);
+	if (Analyze && Analyze->Is_Active()) return(true);
+	if (Manufacturing && Manufacturing->Is_Active()) return(true);
 	if (Unknown190 && (Unknown190->Is_Active() || Unknown190->ActiveUI != 0)) return(true);
 	if (Jobs && Jobs->Is_Active()) return(true);
 	if (Unknown198 && Unknown198->Is_Active()) return(true);
@@ -393,9 +393,9 @@ void StarbaseViewClass::Unknown_69CDE0()
 		Unknown64->Unknown_7C(NULL, 0);
 		Unknown64 = NULL;
 		Unknown5C = -1;
-		Unknown184 = NULL;
-		Unknown188 = NULL;
-		Unknown18C = NULL;
+		Refinery = NULL;
+		Analyze = NULL;
+		Manufacturing = NULL;
 		Unknown190 = NULL;
 		Jobs = NULL;
 		Unknown198 = NULL;
@@ -1038,36 +1038,36 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 	Unknown_69CDE0();
 	switch (type) {
 		case 5:
-			if (!Unknown184) {
-				Unknown184 = Create_Get(new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h)
-				Unknown184->Unknown_54();
-				Unknown_6B4940(Unknown184.Peek());
-				Unknown184->Activate();
+			if (!Refinery) {
+				Refinery = Create_Get(new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h)
+				Refinery->Unknown_54();
+				Unknown_6B4940(Refinery.Peek());
+				Refinery->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown184;
+			Unknown64 = Refinery;
 			Unknown5C = type;
 			break;
 		case 6:
-			if (!Unknown188) {
-				Unknown188 = Create_Get(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
-				Unknown188->Unknown_54();
-				Unknown_6B4940(Unknown188.Peek());
-				Unknown188->Activate();
+			if (!Analyze) {
+				Analyze = Create_Get(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
+				Analyze->Unknown_54();
+				Unknown_6B4940(Analyze.Peek());
+				Analyze->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown188;
+			Unknown64 = Analyze;
 			Unknown5C = type;
 			break;
 		case 7:
-			if (!Unknown18C) {
-				Unknown18C = Create_Get(new UIManuClass(this, *Unknown7C));
-				Unknown18C->Unknown_54();
-				Unknown_6B4940(Unknown18C.Peek());
-				Unknown18C->Activate();
+			if (!Manufacturing) {
+				Manufacturing = Create_Get(new UIManuClass(this, *Unknown7C));
+				Manufacturing->Unknown_54();
+				Unknown_6B4940(Manufacturing.Peek());
+				Manufacturing->Activate();
 				((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74CA70();
 			}
-			Unknown64 = Unknown18C;
+			Unknown64 = Manufacturing;
 			Unknown5C = type;
 			break;
 		case 11:
