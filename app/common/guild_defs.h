@@ -26,7 +26,7 @@ char *Value_To_String(char *buf, int size, GuildRankType value);	// 0x83D860
 #ifdef __GUILD_DEFS_ALL	// guild_defs.cpp only (aux_roots.cpp's declaration count, above)
 
 // The ranks String_To_Value lets through: -1 (none, also what it stores for a number out of range) to 9.
-enum { GUILD_RANK_NONE = -1, NUM_GUILD_RANKS = 10 };	// NAME 1: what they bound (no client string names them)
+enum { GUILD_RANK_NONE = -1, NUM_GUILD_RANKS = 10 };	// NAME 3 agree qwen+sonnet [NUM_GUILD_RANKS, GUILD_RANK_NONE 1 neutral]: what they bound (no client string names them)
 
 #endif
 

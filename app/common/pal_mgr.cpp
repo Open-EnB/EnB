@@ -7,23 +7,23 @@
 #include "..\..\wwlib\targa.h"
 #include "..\shared\g_assert.h"
 
-struct Unknown848450Struct {	// NAME 1: neutral (D10): palette image width, height and BGR pixel buffer
-	int Width;					// NAME 2: what it holds
-	int Height;					// NAME 2: what it holds
+struct PaletteImageClass {	// NAME 3 agree qwen+sonnet; was Unknown848450Struct: neutral (D10): palette image width, height and BGR pixel buffer
+	int Width;					// NAME 3 agree qwen+sonnet: what it holds
+	int Height;					// NAME 3 agree qwen+sonnet: what it holds
 	unsigned char *Data;		// NAME 2: what it holds
 
-	Unknown848450Struct(int width, int height) : Width(width), Height(height), Data(NULL)
+	PaletteImageClass(int width, int height) : Width(width), Height(height), Data(NULL)
 	{
 		Data = new unsigned char[Width * Height * 3];
 	}
 };
 
-std::vector<Unknown848450Struct *> Public_Palettes;
-std::vector<Unknown848450Struct *> Secret_Palettes;
+std::vector<PaletteImageClass *> Public_Palettes;
+std::vector<PaletteImageClass *> Secret_Palettes;
 
-static void Unknown_848450(const char *filename, std::vector<Unknown848450Struct *> &palettes);	// NAME 1: neutral (D10)
+static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes);	// NAME 3 agree qwen+sonnet; was Unknown_848450: neutral (D10)
 
-void Unknown_848250(void)
+void Load_Palettes(void)
 {
 	Public_Palettes.clear();
 	Secret_Palettes.clear();
@@ -41,7 +41,7 @@ void Unknown_848250(void)
 			break;
 		}
 		public_ini.Get_String(section, "Image", "", image_name, sizeof(image_name));
-		Unknown_848450(image_name, Public_Palettes);
+		Load_Palette_Image(image_name, Public_Palettes);
 		i++;
 	}
 
@@ -52,7 +52,7 @@ void Unknown_848250(void)
 			break;
 		}
 		secret_ini.Get_String(section, "Image", "", image_name, sizeof(image_name));
-		Unknown_848450(image_name, Secret_Palettes);
+		Load_Palette_Image(image_name, Secret_Palettes);
 		i++;
 	}
 }
@@ -61,7 +61,7 @@ void Unknown_848250(void)
 
 
 
-static void Unknown_848450(const char *filename, std::vector<Unknown848450Struct *> &palettes)
+static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes)
 {
 	Targa targa;
 
@@ -69,7 +69,7 @@ static void Unknown_848450(const char *filename, std::vector<Unknown848450Struct
 	FAIL_IF(TARGA_ERROR_HANDLER(targa.Load(filename, TGAF_IMAGE, false),filename)) return;
 	FAIL_IF(targa.Header.PixelDepth != 24) return;
 	targa.YFlip();
-	Unknown848450Struct *image = new Unknown848450Struct(targa.Header.Width, targa.Header.Height);
+	PaletteImageClass *image = new PaletteImageClass(targa.Header.Width, targa.Header.Height);
 
 	FAIL_IF(!image) return;
 	memcpy(image->Data, targa.GetImage(), targa.Header.Width * targa.Header.Height * 3);
@@ -82,7 +82,7 @@ void Unknown_848810(void)
 	Secret_Palettes.clear();
 }
 
-static inline void Sample_Palette(Unknown848450Struct *pal, float u, float v, float *rgb)	// NAME 2: what it does
+static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, float *rgb)	// NAME 3 agree qwen+sonnet: what it does
 {
 	int x = (int)(pal->Width * u);
 	int y = (int)(pal->Height * v);
@@ -153,12 +153,12 @@ RelationshipClass::RelationshipClass() : Reaction((MobReactionType) 1), IsAttack
 **	- Client object: e:\build\beta\G\app\Common\pal_mgr.cpp (0x848130-0x848C61), after
 **	  unknown_847d20.cpp's <string> ctype guard (0x848100) and before prof.cpp (0x848C80-0x848FA0).
 **	- 0x848130 / 0x8481C0: Public_Palettes / Secret_Palettes static initialisers (.CRT$XCU).
-**	- 0x848250: Unknown_848250 (reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
-**	- 0x848450: Unknown_848450 (static helper; asserts on lines 68, 69, 70, 74).
+**	- 0x848250: Load_Palettes (reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
+**	- 0x848450: Load_Palette_Image (static helper; asserts on lines 68, 69, 70, 74).
 **	- 0x848810: Unknown_848810 (clears Public_Palettes and Secret_Palettes).
 **	- 0x8488A0 / 0x848A10: Unknown_8488A0 / Unknown_848A10 (sample RGB from Public_Palettes /
 **	  Secret_Palettes; asserts on lines 130-132, 139-141).
-**	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<Unknown848450Struct *>
+**	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<PaletteImageClass *>
 **	  instantiations (size, _Destroy, _Ucopy, _Ufill, std::_Construct).
 **	- 0x848C80: RelationshipClass::RelationshipClass (pk_player_object_relationship.h), the one
 **	  function between this object and prof.cpp; its own object's file is unknown, so it sits here by

@@ -434,7 +434,7 @@ void RadarSystemClass::Set_Hover(ClientObjectClass *hover)
 void RadarSystemClass::Unknown_7BD920(int index)
 {
 	SoundLibrary::Play_2D_Sound("starmap_pass_buoy_1.wav", 2);
-	if (!TargetPath->Set_Index(index)) {
+	if (!TargetPath->Set_Current(index)) {
 		TargetPath->Clear();
 	}
 }

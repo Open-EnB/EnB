@@ -21,7 +21,7 @@ class Vector3;
 
 extern "C" {
 float Unknown_831E90(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius);	// 0x831E90: the distance between two spheres (0 when they touch)  // NAME 1: neutral (D10)
-float Unknown_831F10(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius);	// 0x831F10: 0x831E90's distance squared  // NAME 1: neutral (D10)
+float Sphere_Distance_Squared(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius);	// 0x831F10: 0x831E90's distance squared  // NAME 3 agree qwen+sonnet; was Unknown_831F10: neutral (D10)
 int Unknown_831F90(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius, float range);	// 0x831F90: the two spheres within range  // NAME 1: neutral (D10)
 int Unknown_832010(const Vector3 &pos1, float radius1, const Vector3 &pos2, float radius2, float range1, float range2, float *distance);	// 0x832010: bit 0 within radius1 + both ranges, bit 1 within radius2 + both ranges; the distance when either  // NAME 1: neutral (D10)
 }

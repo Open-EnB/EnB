@@ -65,7 +65,7 @@ int StarbaseSetPacketClass::Get_Data_Size()
 
 int StarbaseSetPacketClass::Print(char *buffer, int)
 {
-	return(sprintf(buffer, "%s {StarbaseID=%d Action=%d ExitMode=%s}", "Starbase_Set", StarbaseID, Action, Sector_Type_Name(ExitMode)));
+	return(sprintf(buffer, "%s {StarbaseID=%d Action=%d ExitMode=%s}", "Starbase_Set", StarbaseID, Action, Sector_Type_To_String(ExitMode)));
 }
 
 StarbaseTowPacketClass::StarbaseTowPacketClass(int starbase_id1, int tow_cost1, int starbase_id2, int tow_cost2, int starbase_id3, int tow_cost3) : StarbaseID1(starbase_id1), StarbaseID2(starbase_id2), StarbaseID3(starbase_id3), TowCost1(tow_cost1), TowCost2(tow_cost2), TowCost3(tow_cost3)

@@ -14,7 +14,7 @@
 #ifndef __PAL_MGR_H  // NAME 2 d24 [pal_mgr.h]: header name assumed from the client's pal_mgr.cpp
 #define __PAL_MGR_H
 
-void Unknown_848250(void);										// 0x848250  // NAME 1: neutral (D10)
+void Load_Palettes(void);										// 0x848250  // NAME 3 agree qwen+sonnet; was Unknown_848250: neutral (D10)
 void Unknown_848810(void);										// 0x848810  // NAME 1: neutral (D10)
 void Unknown_8488A0(int palette, float u, float v, float *rgb);	// 0x8488A0  // NAME 1: neutral (D10)
 void Unknown_848A10(int palette, float u, float v, float *rgb);	// 0x848A10  // NAME 1: neutral (D10)

@@ -18,11 +18,11 @@
 #ifndef UNKNOWN_RATE_H  // NAME 1 [unknown_rate.h]: neutral file name (D37, D10)
 #define UNKNOWN_RATE_H
 
-class Unknown_RateClass	// NAME 1: neutral placeholder (D10)
+class RateClass	// NAME 3 agree qwen+sonnet; was Unknown_RateClass: neutral placeholder (D10)
 {
 public:
-	Unknown_RateClass(int type);		// 0x820830
-	~Unknown_RateClass();				// 0x820860 (empty)
+	RateClass(int type);		// 0x820830
+	~RateClass();				// 0x820860 (empty)
 	int Add(int bytes);				// 0x820880 (1 for bytes < 1)  // NAME 2: what it does
 	int Get();							// 0x820950: bytes per second  // NAME 2: what it returns
 	int Set_Period(int seconds);		// 0x820A20 (no caller)  // NAME 2: what it does

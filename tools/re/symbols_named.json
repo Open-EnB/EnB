@@ -17929,5 +17929,71 @@
   "symbol": "?Set_LKey_URL@SettingsStoreClass@@QAEXPBD@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SettingsStoreClass::Unknown_7CB610",
   "replaces": "?Unknown_7CB610@SettingsStoreClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x820830",
+  "symbol": "??0RateClass@@QAE@H@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::Unknown_RateClass",
+  "replaces": "??0Unknown_RateClass@@QAE@H@Z"
+ },
+ {
+  "address": "0x820860",
+  "symbol": "??1RateClass@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::~Unknown_RateClass",
+  "replaces": "??1Unknown_RateClass@@QAE@XZ"
+ },
+ {
+  "address": "0x820880",
+  "symbol": "?Add@RateClass@@QAEHH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::Add",
+  "replaces": "?Add@Unknown_RateClass@@QAEHH@Z"
+ },
+ {
+  "address": "0x820950",
+  "symbol": "?Get@RateClass@@QAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::Get",
+  "replaces": "?Get@Unknown_RateClass@@QAEHXZ"
+ },
+ {
+  "address": "0x820A20",
+  "symbol": "?Set_Period@RateClass@@QAEHH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::Set_Period",
+  "replaces": "?Set_Period@Unknown_RateClass@@QAEHH@Z"
+ },
+ {
+  "address": "0x820A70",
+  "symbol": "?Get_Fields@RateClass@@QAEXPAPAH000@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_RateClass::Get_Fields",
+  "replaces": "?Get_Fields@Unknown_RateClass@@QAEXPAPAH000@Z"
+ },
+ {
+  "address": "0x82A830",
+  "symbol": "?Send_Public_Key@TCPListenerClass@@QAEXPAVTCPConnectionClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TCPListenerClass::Send_Key",
+  "replaces": "?Send_Key@TCPListenerClass@@QAEXPAVTCPConnectionClass@@@Z"
+ },
+ {
+  "address": "0x82AA10",
+  "symbol": "?Get_Completed_Connection@TCPListenerClass@@QAEPAVConnectionClass@@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TCPListenerClass::Pump_Pending",
+  "replaces": "?Pump_Pending@TCPListenerClass@@QAEPAVConnectionClass@@XZ"
+ },
+ {
+  "address": "0x8468C0",
+  "symbol": "?Set_Current@NavigationListClass@@QAE_NI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was NavigationListClass::Set_Index",
+  "replaces": "?Set_Index@NavigationListClass@@QAE_NI@Z"
+ },
+ {
+  "address": "0x84BCB0",
+  "symbol": "??0TargetGeneratorFlagEntryStruct@@QAE@IPBD@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TargetGeneratorFlagStruct::TargetGeneratorFlagStruct",
+  "replaces": "??0TargetGeneratorFlagStruct@@QAE@IPBD@Z"
+ },
+ {
+  "address": "0x84BDF0",
+  "symbol": "??1TargetGeneratorFlagEntryStruct@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was TargetGeneratorFlagStruct::~TargetGeneratorFlagStruct",
+  "replaces": "??1TargetGeneratorFlagStruct@@QAE@XZ"
  }
 ]

@@ -26,19 +26,19 @@
 #include "..\shared\unknown_4fac20.h"
 
 // The name of an empty identifier (its initialiser 0x8436D0 opens the object, its destructor 0x843790)
-std::string LegoIdentifierClass::EmptyName("");	// 0xBF3598  // NAME 2: what it holds
+std::string LegoIdentifierClass::EmptyName("");	// 0xBF3598  // NAME 3 agree qwen+sonnet: what it holds
 
 // Between the bone names
 static char *Separator = "/";		// 0xBAECD4  // NAME 2: what it holds
 
-struct LegoTypeStruct	// NAME 2: what it holds
+struct LegoTypeEntryStruct	// NAME 3 agree qwen+sonnet; was LegoTypeStruct: what it holds
 {
 	const char *Name;
 	int Type;
 };
 
 // The lego types and their names (Lego_Type_Name, Lego_Type_From_Name)
-static const LegoTypeStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it holds
+static const LegoTypeEntryStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it holds
 	{ "tractor", 0 },
 	{ "emitter", 1 },
 	{ NULL, 1 }
@@ -49,7 +49,7 @@ static const LegoTypeStruct LegoTypes[] = {	// 0xB08C40  // NAME 2: what it hold
 // table's first entry (kept: it is the client's code).
 void Lego_Type_Name(char *buffer, int len, int *type)
 {
-	for (const LegoTypeStruct *entry = LegoTypes; entry->Name != NULL; ) {
+	for (const LegoTypeEntryStruct *entry = LegoTypes; entry->Name != NULL; ) {
 		if (entry->Type == *type) {
 			Bounded_Strcpy(buffer, len, entry->Name);
 			return;
@@ -66,7 +66,7 @@ void Lego_Type_Name(char *buffer, int len, int *type)
 //
 bool Lego_Type_From_Name(const char *name, int *type)
 {
-	for (const LegoTypeStruct *entry = LegoTypes; entry->Name != NULL; entry++) {
+	for (const LegoTypeEntryStruct *entry = LegoTypes; entry->Name != NULL; entry++) {
 		if (stricmp(entry->Name, name) == 0) {
 			*type = entry->Type;
 			return(true);

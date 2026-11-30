@@ -4,7 +4,7 @@
 RefCountPtr<ClientItemPropertySpecialEffectClass> ClientItemPropertySpecialEffectClass::Create(const ItemEffectClass &effect)
 {
 	std::string text = effect.Get_Name_Text();
-	std::string tooltip = effect.Get_Description_Text();
+	std::string tooltip = effect.Get_Description();
 	return(Create_NEW(new ClientItemPropertySpecialEffectClass(text, tooltip)));
 }
 

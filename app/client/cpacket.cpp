@@ -3297,7 +3297,7 @@ bool GuildRecruitConfirmSectorPacket::Process_Packet(void *instance)
 	return(true);
 }
 #include "..\shared\symbol_substitution.h"
-#include "..\common\guild_strings.h"	// Unknown_83D900 / Unknown_83D970 (0x83D900 / 0x83D970): a guild message's text and sound, by type
+#include "..\common\guild_strings.h"	// Get_Guild_Message_Text / Get_Guild_Message_Sound (0x83D900 / 0x83D970): a guild message's text and sound, by type
 
 // 0x73E9E0
 bool GuildMessageSectorPacket::Process_Packet(void *instance)
@@ -3308,11 +3308,11 @@ bool GuildMessageSectorPacket::Process_Packet(void *instance)
 	SymbolTableClass symbols;
 	symbols.Add_Symbol("OtherName", OtherName);
 	symbols.Add_Symbol("GuildName", GuildName);
-	std::string text(Unknown_83D900(MessageType));
+	std::string text(Get_Guild_Message_Text(MessageType));
 	Substitute_Symbols(text, symbols);
 	sclient->Unknown_74DFF0(8, text.c_str(), MessageType, 0);
-	if (Unknown_83D970(MessageType)) {
-		SoundLibrary::Play_2D_Sound(Unknown_83D970(MessageType), 2);
+	if (Get_Guild_Message_Sound(MessageType)) {
+		SoundLibrary::Play_2D_Sound(Get_Guild_Message_Sound(MessageType), 2);
 	}
 	return(true);
 }

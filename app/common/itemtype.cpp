@@ -195,7 +195,7 @@ char *Value_To_String(char *buf, int size, ItemTypeEnum item_type)
 
 
 // 0x8431F0
-std::string Item_Type_Name(ItemTypeEnum item_type)
+std::string Get_Item_Type_Display_Name(ItemTypeEnum item_type)
 {
 	FAIL_IF(item_type <= ITEMTYPE_NONE) return(std::string("UnknownItemType"));
 	FAIL_IF(item_type >= NUM_ITEMTYPE) return(std::string("UnknownItemType"));

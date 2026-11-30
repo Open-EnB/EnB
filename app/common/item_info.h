@@ -27,7 +27,7 @@ class PacketClass;
 // Which field of an item's info (the client's asserts 'item_info <= ITEM_INFO_NONE' and
 // 'item_info >= NUM_ITEM_INFO'; the values between them have no name in the client: named from
 // client_item_property_builder.cpp's labels, D239)
-enum ItemInfoEnum  // NAME 2: the asserts' ITEM_INFO_NONE / NUM_ITEM_INFO and the parameter 'iteminfo'
+enum ItemInfoEnum  // NAME 3 agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NUM_ITEM_INFO and the parameter 'iteminfo'
 {
 	ITEM_INFO_NONE = -1,
 	ITEM_INFO_00 = 0,							// 0: the builder's G_ASSERT(0): no property  // NAME 2: the builder's use
@@ -72,7 +72,7 @@ enum ItemInfoEnum  // NAME 2: the asserts' ITEM_INFO_NONE / NUM_ITEM_INFO and th
 };
 
 // One field: which one, and its value by the field's type (_ItemField's table in item_info.cpp)
-struct ItemFieldStruct  // NAME 2: the asserts' 'field->ItemInfo' and '_ItemField'
+struct ItemFieldStruct  // NAME 3 agree qwen+sonnet: the asserts' 'field->ItemInfo' and '_ItemField'
 {
 	int ItemInfo;																						// +0x00 (the client's 'field->ItemInfo')
 	union {
@@ -119,12 +119,12 @@ public:
 	std::string Get_Delta();																			// 0x841410 ('id:value' per field, the text Apply_Delta reads)  // NAME 2: what it returns
 	void Apply_Delta(const std::string &delta);															// 0x8417B0 (applies an encoded delta)  // NAME 2: what it does; NAME 1 [delta]
 
-	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// NAME 2: its member; an inline layer the client spends budget on
+	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// NAME 3 agree qwen+sonnet: its member; an inline layer the client spends budget on
 	const ItemEffectDescriptionClass &Get_Equip_Effects() const { return(EquipEffects); }			// NAME 2: its member; an inline layer the client spends budget on
 
 	std::vector<ItemFieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
 	unsigned char EnumMapping[NUM_ITEM_INFO];															// +0x18 (the client's 'EnumMapping[iteminfo]': the field's index in Fields, 0xFF: none)
-	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 2: the instance's Get_Activated_Effect_Info delta is applied to it
+	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 3 agree qwen+sonnet: the instance's Get_Activated_Effect_Info delta is applied to it
 	ItemEffectDescriptionClass EquipEffects;															// +0x68  // NAME 2: the instance's Get_Equip_Effect_Info delta is applied to it
 };
 

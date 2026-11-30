@@ -30,10 +30,10 @@ char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &v
 
 // A skill level's availability to a class: the names 'NotFound' (0) .. 'Trainable' (4); the client's
 // FAIL_IF texts name the parameter class_qualification and the table _ClassQualificationNames.
-enum ClassQualificationType { CLASS_QUALIFICATION_NOT_FOUND = 0 };	// NAME 2: the client's FAIL_IF texts (class_qualification, _ClassQualificationNames)
+enum ClassQualification { CLASS_QUALIFICATION_NOT_FOUND = 0 };	// NAME 3 agree qwen+sonnet [ClassQualification, CLASS_QUALIFICATION_NOT_FOUND 2 builder]; was ClassQualificationType: the client's FAIL_IF texts (class_qualification, _ClassQualificationNames)
 
-bool String_To_Value(const char *buf, ClassQualificationType *class_qualification);			// 0x84A470 (no caller in the client)
-char *Value_To_String(char *buf, int size, ClassQualificationType class_qualification);	// 0x84A4C0 (no caller in the client)
+bool String_To_Value(const char *buf, ClassQualification *class_qualification);			// 0x84A470 (no caller in the client)
+char *Value_To_String(char *buf, int size, ClassQualification class_qualification);	// 0x84A4C0 (no caller in the client)
 
 #endif
 

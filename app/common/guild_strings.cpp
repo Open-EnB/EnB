@@ -5,8 +5,8 @@
 
 // A guild message type's sound and text (the text's $OtherName$ / $GuildName$ symbols are substituted by
 // the caller, cpacket.cpp's GuildMessageSectorPacket::Process_Packet).
-struct GuildStringStruct {	// NAME 1: what it holds (no client string names it)
-	const char *Sound;	// +0x00: a sound name ('Guild_Error', 'Guild_Success' ...), or NULL  // NAME 2: what it holds
+struct GuildStringStruct {	// NAME 3 agree qwen+sonnet: what it holds (no client string names it)
+	const char *Sound;	// +0x00: a sound name ('Guild_Error', 'Guild_Success' ...), or NULL  // NAME 3 agree qwen+sonnet: what it holds
 	const char *Text;	// +0x04  // NAME 2: what it holds
 };
 
@@ -16,7 +16,7 @@ struct GuildStringStruct {	// NAME 1: what it holds (no client string names it)
 
 
 
-static GuildStringStruct _GuildStrings[GMSG_MAX] = {	// 0xBA9B00  // NAME 1: what it holds
+static GuildStringStruct _GuildStrings[GMSG_MAX] = {	// 0xBA9B00  // NAME 3 agree qwen+sonnet: what it holds
 	{ "Guild_Error", "INVALID" },
 	{ "Guild_Success", "$OtherName$" },
 	{ "Guild_Success", "$OtherName$" },
@@ -152,7 +152,7 @@ static GuildStringStruct _GuildStrings[GMSG_MAX] = {	// 0xBA9B00  // NAME 1: wha
 };
 
 // 0x83D900
-const char *Unknown_83D900(int message_type)
+const char *Get_Guild_Message_Text(int message_type)
 {
 	FAIL_IF(message_type < GMSG_INVALID) return(NULL);
 	FAIL_IF(message_type >= GMSG_MAX) return(NULL);
@@ -160,7 +160,7 @@ const char *Unknown_83D900(int message_type)
 }
 
 // 0x83D970
-const char *Unknown_83D970(int message_type)
+const char *Get_Guild_Message_Sound(int message_type)
 {
 	FAIL_IF(message_type < GMSG_INVALID) return(NULL);
 	FAIL_IF(message_type >= GMSG_MAX) return(NULL);

@@ -28,13 +28,13 @@ static uint32 Channel_Hash(const UDPChannelKeyClass &key)
 
 
 // The process's CordMgr as the connections and the manager keep it (0xBF16BC)
-static CordMgr *TheMgr;	// NAME 2: what it holds
+static CordMgr *TheCordMgr;	// NAME 3 agree qwen+sonnet; was TheMgr: what it holds
 
 // The pump task and the CordMgr, once (0x82C660; inlined in the constructors)
-void Init_Mgr()	// NAME 2: what it does
+void Init_CordMgr()	// NAME 3 agree qwen+sonnet; was Init_Mgr: what it does
 {
 	CordMgrTask::Init();
-	TheMgr = CordMgrTask::Mgr;
+	TheCordMgr = CordMgrTask::Mgr;
 }
 
 
@@ -96,8 +96,8 @@ UDPConnectionClass::UDPConnectionClass(const char *host, unsigned short port, bo
 		Fixed[i] = (unsigned int)-1;
 	}
 	ntohs(Port);	// a compiled-out message's argument: the client keeps the call
-	Init_Mgr();
-	Mgr = TheMgr;
+	Init_CordMgr();
+	Mgr = TheCordMgr;
 }
 
 UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, bool encrypt) :
@@ -115,8 +115,8 @@ UDPConnectionClass::UDPConnectionClass(unsigned int ip, unsigned short port, boo
 {
 	Name = nstrdup("unknown");
 	ntohs(Port);	// a compiled-out message's argument: the client keeps the call
-	Init_Mgr();
-	Mgr = TheMgr;
+	Init_CordMgr();
+	Mgr = TheCordMgr;
 	for (int i = 0; i < 16; i++) {
 		Fixed[i] = (unsigned int)-1;
 	}
@@ -349,13 +349,13 @@ bool UDPConnectionClass::Disconnect()
 
 
 
-static inline bool Find_Ptr(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 2: getPointer through one more inline layer (Send_Data's last lookup: inline budget)
+static inline bool Get_Channel_Pointer(Dictionary<UDPChannelKeyClass, UDPChannelClass> &d, UDPChannelKeyClass &k, UDPChannelClass **p)	// NAME 3 agree qwen+sonnet; was Find_Ptr: getPointer through one more inline layer (Send_Data's last lookup: inline budget)
 {
 	return(d.getPointer(k, p));
 }
 
 
-// Exact: the last lookup goes through Find_Ptr (getValue there leaves keyHash out of line, getPointer direct
+// Exact: the last lookup goes through Get_Channel_Pointer (getValue there leaves keyHash out of line, getPointer direct
 // inlines operator == too: inline budget); CordCon::write takes (channel, len, data, priority) in the client
 bool UDPConnectionClass::Send_Data(int len, int channel, int priority, bool reliable, bool close)
 {
@@ -410,7 +410,7 @@ bool UDPConnectionClass::Send_Data(int len, int channel, int priority, bool reli
 		}
 		key.Reliable = true;
 		UDPChannelClass *found = 0;
-		if (Find_Ptr(Channels, key, &found)) {
+		if (Get_Channel_Pointer(Channels, key, &found)) {
 			if (found) chan = *found;
 			if (!Is_Fixed_Channel(chan.Channel)) {
 				Con->closec(chan.Channel);
@@ -620,10 +620,10 @@ int CordMgrTask::Get_Interval()
 
 
 // UDPConnectionManagerClass (vtable 0xB08934): a ConnectionManagerClass over the process's CordMgr
-// Init_Mgr inlined: the task, the CordMgr (0x95C bytes with its key pair) and TheMgr
+// Init_CordMgr inlined: the task, the CordMgr (0x95C bytes with its key pair) and TheCordMgr
 UDPConnectionManagerClass::UDPConnectionManagerClass()
 {
-	Init_Mgr();
+	Init_CordMgr();
 }
 
 UDPConnectionManagerClass::~UDPConnectionManagerClass()
@@ -631,13 +631,13 @@ UDPConnectionManagerClass::~UDPConnectionManagerClass()
 }
 
 // UDPListenerClass (vtable 0xB08958): handshakes arriving on a port of the CordMgr
-// Init_Mgr inlined, as in UDPConnectionManagerClass's constructor
+// Init_CordMgr inlined, as in UDPConnectionManagerClass's constructor
 UDPListenerClass::UDPListenerClass() :
 	Mgr(0),
 	PortNumber(0)
 {
-	Init_Mgr();
-	Mgr = TheMgr;
+	Init_CordMgr();
+	Mgr = TheCordMgr;
 }
 
 bool UDPListenerClass::Is_Listening() { return(PortNumber != 0); }
@@ -786,8 +786,8 @@ ConnectionClass *UDPListenerClass::Accept()
 int Unknown_82E1D0()
 {
 	int pending = 0;
-	if (TheMgr) {
-		pending = TheMgr->Pending_Messages();
+	if (TheCordMgr) {
+		pending = TheCordMgr->Pending_Messages();
 	}
 	return(pending);
 }
@@ -796,8 +796,8 @@ int Unknown_82E1D0()
 **	Reconstruction notes (udpconn.cpp, PARTIAL)
 **
 **	* The client's functions, in order: static initialisers 0x82C530 (a std::map helper) and
-**	  0x82C5E0 (here Channel_Hash; the lock's initialiser sits beside it), 0x82C660 (Init_Mgr: the
-**	  pump task and the CordMgr, kept in 0xBF16BC as TheMgr), the constructor by name 0x82C680
+**	  0x82C5E0 (here Channel_Hash; the lock's initialiser sits beside it), 0x82C660 (Init_CordMgr: the
+**	  pump task and the CordMgr, kept in 0xBF16BC as TheCordMgr), the constructor by name 0x82C680
 **	  (gethostbyname or the dotted address; assert line 91), by address 0x82C980, over
 **	  an accepted CordCon 0x82CBF0, the destructor 0x82CDC0, the slots 0x82D060-0x82DB30, a member
 **	  with no caller 0x82DCB0 (Name = nstrdup("unknown"); one line, so the asserts below keep their
@@ -814,7 +814,7 @@ int Unknown_82E1D0()
 **	  the base class), Get_Stats (its locals declared at the top: declared in the block they take
 **	  the dead parameters' slots) and Try_Connect (CordMgr::Connect returns the session id).
 **	  NOT EXACT: the constructor over a CordCon (registers). Send_Data is exact (UDP, 2026-11-02:
-**	  its last lookup through the one-layer Find_Ptr; CordCon::write's argument order, see below).
+**	  its last lookup through the one-layer Get_Channel_Pointer; CordCon::write's argument order, see below).
 **	* Send_Data (NW1, 2026-11-01): one UDPChannelClass for the channel (getValue fills it, add copies
 **	  it), `channel >= 0` tested first, key.Reliable read for the open mode (an if, not ?:) and the
 **	  drop test, the two close lookups written out (no loop): getPointer goes out of line (0x82E800,

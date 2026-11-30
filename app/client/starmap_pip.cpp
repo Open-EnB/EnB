@@ -389,13 +389,13 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 		Unknown94 = warp_path->Unknown1C;
 		TargetPath->Set_Path(Client->Get_Avatar(), warp_path, Scene, false);
 	}
-	int index = warp_path->Index;
+	int index = warp_path->CurrentIndex;
 	TargetPath->Update(index);
 	if (Unknown98 != target_path->Unknown1C) {
 		Unknown98 = target_path->Unknown1C;
 		WarpPath->Set_Path(Client->Get_Avatar(), target_path, Scene, true);
 	}
-	WarpPath->Update(target_path->Index);
+	WarpPath->Update(target_path->CurrentIndex);
 	ClientObjectClass *hover = MouseTarget ? MouseTarget->Get_Target() : NULL;
 	HoverLabel->Set_Object(hover);
 	TargetLabel->Set_Object(target);

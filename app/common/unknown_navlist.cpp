@@ -4,7 +4,7 @@
 #include "..\packets\pk.h"
 #include <string.h>
 
-static const char *MusicTypeNames[] = { "", "MusicWander", "MusicPlanet", "MusicCombat", "MusicAmbient" };	// 0xBAF63C (the client's order, AU1 byte audit)  // NAME 2: what it holds
+static const char *MusicTypeNames[] = { "", "MusicWander", "MusicPlanet", "MusicCombat", "MusicAmbient" };	// 0xBAF63C (the client's order, AU1 byte audit)  // NAME 3 agree qwen+sonnet: what it holds
 
 bool Music_Type_From_Name(const char *name, int *type)
 {
@@ -24,18 +24,18 @@ char *Music_Type_Name(char *buffer, int len, int type)
 }
 
 NavigationListClass::NavigationListClass() :
-	Index(0)
+	CurrentIndex(0)
 {
 }
 
 NavigationListClass::NavigationListClass(const NavigationListClass &src) :
 	List(src.List),
-	Index(src.Index)
+	CurrentIndex(src.CurrentIndex)
 {
 }
 
 NavigationListClass::NavigationListClass(PacketClass *raw) :
-	Index(0)
+	CurrentIndex(0)
 {
 	unsigned short count;
 	raw->Get(&count, sizeof(count));
@@ -67,41 +67,41 @@ int NavigationListClass::Get_Data_Size()
 
 unsigned long NavigationListClass::Get_Current()
 {
-	if ((unsigned int)Index >= List.size()) {
+	if ((unsigned int)CurrentIndex >= List.size()) {
 		return((unsigned long)-1);
 	}
-	return(List[Index]);
+	return(List[CurrentIndex]);
 }
 
 bool NavigationListClass::Is_Last()
 {
-	return(Index == (int)List.size() - 1);
+	return(CurrentIndex == (int)List.size() - 1);
 }
 
 void NavigationListClass::Clear()
 {
 	List.clear();
-	Index = 0;
+	CurrentIndex = 0;
 }
 
-bool NavigationListClass::Set_Index(unsigned int index)
+bool NavigationListClass::Set_Current(unsigned int index)
 {
 	if (index >= List.size()) {
-		Index = -1;
+		CurrentIndex = -1;
 		return(false);
 	}
-	Index = index;
+	CurrentIndex = index;
 	return(true);
 }
 
 bool NavigationListClass::Next()
 {
-	if (Index >= 0) {
-		unsigned int next = Index + 1;
+	if (CurrentIndex >= 0) {
+		unsigned int next = CurrentIndex + 1;
 		if (next >= List.size()) {
-			Index = -1;
+			CurrentIndex = -1;
 		} else {
-			Index = next;
+			CurrentIndex = next;
 			return(true);
 		}
 	}
@@ -112,10 +112,10 @@ bool NavigationListClass::Contains(unsigned long id, bool from_current)
 {
 	std::vector<unsigned long>::iterator it = List.begin();
 	if (from_current) {
-		if ((unsigned int)Index >= List.size()) {
+		if ((unsigned int)CurrentIndex >= List.size()) {
 			return(false);
 		}
-		it = List.begin() + Index;
+		it = List.begin() + CurrentIndex;
 	}
 	for (; it != List.end(); ++it) {
 		if (*it == id) {

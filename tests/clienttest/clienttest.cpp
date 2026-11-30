@@ -1857,9 +1857,9 @@ static void Test_Chat(SpaceClientClass *client)
 // (symbol_substitution.cpp, rebuilt) and prints it (SpaceClientClass 0x74DFF0, rebuilt: with the chat panel's guild window
 // +0xE0 not set type 3 is dropped and type 4's lines go one by one to the chat, the stub 0x563760 traces them), then
 // plays the type's sound when it has one (0x83D970).
-const char *Unknown_83D900(int message_type) { return(message_type == 3 ? "$OtherName$ has joined $GuildName$." : "$OtherName$ left\n$GuildName$"); }
+const char *Get_Guild_Message_Text(int message_type) { return(message_type == 3 ? "$OtherName$ has joined $GuildName$." : "$OtherName$ left\n$GuildName$"); }
 static int Guild_Sound_Calls = 0;
-const char *Unknown_83D970(int message_type) { Guild_Sound_Calls++; return(message_type == 3 ? "guild_join" : 0); }
+const char *Get_Guild_Message_Sound(int message_type) { Guild_Sound_Calls++; return(message_type == 3 ? "guild_join" : 0); }
 static std::vector<unsigned char> Raw_Bytes(PacketClass *raw)
 {
 	std::vector<unsigned char> m(raw->Header.Size);

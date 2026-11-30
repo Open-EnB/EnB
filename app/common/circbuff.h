@@ -25,16 +25,16 @@ public:
 
 	int Read(void *buffer, int len);			// 0x830C80: at most BytesUsed; returns the bytes read  // NAME 2: what it does
 	int Write(void *buffer, int len);		// 0x830DA0: all or nothing  // NAME 5: thunk order probable, binary.md 5.11
-	int Get_Free() const;						// 0x830EB0: BufferSize - BytesUsed  // NAME 2: what it returns
+	int Get_Free() const;						// 0x830EB0: BufferSize - BytesUsed  // NAME 3 agree qwen+sonnet: what it returns
 	int Get_Used() const;						// 0x830ED0: BytesUsed  // NAME 2: what it returns
-	bool Unread(int len);						// 0x830EF0: the last len bytes read are back in front  // NAME 2: what it does
+	bool Unread(int len);						// 0x830EF0: the last len bytes read are back in front  // NAME 3 agree qwen+sonnet: what it does
 	int Get_Contiguous_Used() const;			// 0x830F60: the used bytes from ReadPtr before the wrap (no caller)  // NAME 2: what it returns
 	int Get_Contiguous_Free() const;			// 0x830F90: the free bytes from WritePtr before the wrap (no caller)  // NAME 2: what it returns
 	char *Peek(int offset, int *len);			// 0x830FD0: the byte offset bytes past ReadPtr and the contiguous run there (no caller)  // NAME 2: what it does
 	bool Is_Valid() const;						// 0x831060: the pointers agree with BytesUsed (no caller)  // NAME 2: what it checks
 	void Dump(const char *title, int row);		// 0x8310D0: the state and contents to the console at row (no caller)  // NAME 2: what it does						// 0x830EF0: the last len bytes read are back in front  // NAME 2: what it does
 
-	char *Buffer;					// +0x00  // NAME 2: what it holds
+	char *Buffer;					// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	int BufferSize;					// +0x04
 	int BytesUsed;					// +0x08
 	char *ReadPtr;					// +0x0C the next byte to read  // NAME 2: what it holds

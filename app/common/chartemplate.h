@@ -29,26 +29,26 @@ const char *Type_Name(CharTemplateEnum value);								// 0x82F2A0
 bool String_To_Value(const char *text, CharTemplateEnum *value);			// 0x82F2C0
 char *Value_To_String(char *buf, int size, CharTemplateEnum value);		// 0x82F310
 
-class CharTemplateClass {	// NAME 2 d24: built by convention from chartemplate.cpp (D24)
+class CharTemplateClass {	// NAME 3 agree qwen+sonnet: (2 d24) / built by convention from chartemplate.cpp (D24)
 public:
-	private: CharTemplateClass(int index, INIClass &ini);	// 0x82F7D0
+	private: CharTemplateClass(int index, INIClass &ini);	// 0x82F7D0	// NAME 3 agree qwen+sonnet
 	~CharTemplateClass();							// 0x82FC30
 
 	public: static void Init();								// 0x82F400  // NAME 2: reads 'chartemplate.ini' on the first reference
-	static void Shutdown();							// 0x82F740  // NAME 2: frees the templates with the last reference
-	static CharTemplateClass *Get_Template(int index);	// 0x82FF90  // NAME 2: what it returns
-	static CharTemplateClass *Get_First();			// 0x830000  // NAME 2: Get_Template(0)
-	CharTemplateClass *Get_Next() const;			// 0x830040  // NAME 2: the template after this one, or NULL
+	static void Shutdown();							// 0x82F740  // NAME 3 agree qwen+sonnet: frees the templates with the last reference
+	static CharTemplateClass *Get_Template(int index);	// 0x82FF90  // NAME 3 agree qwen+sonnet: what it returns
+	static CharTemplateClass *Get_First();			// 0x830000  // NAME 3 agree qwen+sonnet: Get_Template(0)
+	CharTemplateClass *Get_Next() const;			// 0x830040  // NAME 3 agree qwen+sonnet: the template after this one, or NULL
 	void Get_Reputation(std::hash_map<std::string, unsigned int> &reputation) const;	// 0x82FD40  // NAME 2: copies Reputation
 
 	const char *Name;								// +0x00: 0xBA8A08's entry  // NAME 2: what it holds
-	int Index;										// +0x04  // NAME 2: what it holds
+	int Index;										// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 	RaceType Race;									// +0x08: the ini's 'Race'  // NAME 2: the key it reads
-	ProfessionType Profession;						// +0x0C: the ini's 'Profession'  // NAME 2: the key it reads
-	std::hash_map<std::string, unsigned int> Reputation;		// +0x10: the ini's '<Name>\Reputation' section  // NAME 2: the section it reads
+	ProfessionType Profession;						// +0x0C: the ini's 'Profession'  // NAME 3 agree qwen+sonnet: the key it reads
+	std::hash_map<std::string, unsigned int> Reputation;		// +0x10: the ini's '<Name>\Reputation' section  // NAME 3 agree qwen+sonnet: the section it reads
 	std::string StartingAffiliation;				// +0x28: the client's assert
 
-	static std::vector<CharTemplateClass *> Templates;	// 0xBF3070  // NAME 2: what it holds
+	static std::vector<CharTemplateClass *> Templates;	// 0xBF3070  // NAME 3 agree qwen+sonnet: what it holds
 	static int _References;							// 0xBF3084: the client's assert
 };
 

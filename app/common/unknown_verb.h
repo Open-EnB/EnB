@@ -16,20 +16,20 @@
 // the high 16 bits pick the verb, the low 16 bits are an argument)
 enum VerbEnum  // NAME 2 builder: the client's own label 'VerbEnum' (0x84C450's Type_Name)
 {
-	VERB_NONE = 0,			// NAME 2 builder: the table's 'NA'
-	VERB_SCAN = 0x10000,	// NAME 2 builder: the table's 'Scan'
-	VERB_LAND = 0x20000,	// NAME 2 builder: the table's 'Land'
-	VERB_LOOT = 0x30000,	// NAME 2 builder: the table's 'Loot'
-	VERB_GROUP = 0x40000,	// NAME 2 builder: the table's 'Group'
-	VERB_MESSAGE = 0x50000,	// NAME 2 builder: the table's 'Message'
-	VERB_TRADE = 0x60000,	// NAME 2 builder: the table's 'Trade'
-	VERB_TRACTOR = 0x70000,	// NAME 2 builder: the table's 'Tractor'
-	VERB_DOCK = 0x80000,	// NAME 2 builder: the table's 'Dock'
-	VERB_PROSPECT = 0x90000,	// NAME 2 builder: the table's 'Prospect'
-	VERB_GATE = 0xA0000,	// NAME 2 builder: the table's 'Gate'
-	VERB_REGISTER = 0xB0000,	// NAME 2 builder: the table's 'Register'
-	VERB_JUMPSTART = 0xC0000,	// NAME 2 builder: the table's 'Jumpstart'
-	VERB_FOLLOW = 0xD0000	// NAME 2 builder: the table's 'Follow'
+	VERB_NA = 0,			// NAME 3 agree qwen+sonnet; was VERB_NONE: the table's 'NA'
+	VERB_SCAN = 0x10000,	// NAME 3 agree qwen+sonnet: the table's 'Scan'
+	VERB_LAND = 0x20000,	// NAME 3 agree qwen+sonnet: the table's 'Land'
+	VERB_LOOT = 0x30000,	// NAME 3 agree qwen+sonnet: the table's 'Loot'
+	VERB_GROUP = 0x40000,	// NAME 3 agree qwen+sonnet: the table's 'Group'
+	VERB_MESSAGE = 0x50000,	// NAME 3 agree qwen+sonnet: the table's 'Message'
+	VERB_TRADE = 0x60000,	// NAME 3 agree qwen+sonnet: the table's 'Trade'
+	VERB_TRACTOR = 0x70000,	// NAME 3 agree qwen+sonnet: the table's 'Tractor'
+	VERB_DOCK = 0x80000,	// NAME 3 agree qwen+sonnet: the table's 'Dock'
+	VERB_PROSPECT = 0x90000,	// NAME 3 agree qwen+sonnet: the table's 'Prospect'
+	VERB_GATE = 0xA0000,	// NAME 3 agree qwen+sonnet: the table's 'Gate'
+	VERB_REGISTER = 0xB0000,	// NAME 3 agree qwen+sonnet: the table's 'Register'
+	VERB_JUMPSTART = 0xC0000,	// NAME 3 agree qwen+sonnet: the table's 'Jumpstart'
+	VERB_FOLLOW = 0xD0000	// NAME 3 agree qwen+sonnet: the table's 'Follow'
 };
 
 const char *Type_Name(VerbEnum *);								// 0x84C450

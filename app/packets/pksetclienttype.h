@@ -17,7 +17,7 @@
 
 #include "pk.h"
 
-char *Sector_Type_Name(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 2: what it returns
+char *Sector_Type_To_String(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
 
 // opcode 60 (0x003C, CLIENT_TYPE): vtable 0xB0A170, constructor 0x87FD80, 0x10 bytes
 class SetClientTypePacketClass : public UnknownPacketBaseClass
@@ -30,7 +30,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x87FED0
 	virtual int Print(char *buffer, int len);	// +0x10 0x87FEF0
 
-	int Type;	// +0x0C (a sector type: Sector_Type_Name)  // NAME 2 gen: the client's Print text 'Type='
+	int Type;	// +0x0C (a sector type: Sector_Type_To_String)  // NAME 2 gen: the client's Print text 'Type='
 };
 
 #endif

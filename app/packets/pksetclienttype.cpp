@@ -26,7 +26,7 @@ int SetClientTypePacketClass::Get_Data_Size()
 
 int SetClientTypePacketClass::Print(char *buffer, int)
 {
-	return(sprintf(buffer, "%s {Type=%s}", "Set_Client_Type", Sector_Type_Name(Type)));
+	return(sprintf(buffer, "%s {Type=%s}", "Set_Client_Type", Sector_Type_To_String(Type)));
 }
 
 

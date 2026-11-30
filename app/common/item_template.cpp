@@ -42,8 +42,8 @@ Unknown831340Class::Unknown831340Class(int a, int b, int c, const RefCountPtr<It
 		sprintf(section, "BASE-%d", f);
 		char *file = ini.Get_Alloc_String(section, "Icon", 0);
 		if (file) {
-			int width = ini.Get_Int(section, "Width", -1);	// NAME 2: the INI key
-			int height = ini.Get_Int(section, "Height", -1);	// NAME 2: the INI key
+			int width = ini.Get_Int(section, "Width", -1);	// NAME 3 agree qwen+sonnet: the INI key
+			int height = ini.Get_Int(section, "Height", -1);	// NAME 3 agree qwen+sonnet: the INI key
 			Icon = new Bitmap2DObjClass(file, 0, 0, false, false, false, width, height, false);
 			free(file);
 		}
@@ -67,12 +67,12 @@ TextureClass *Unknown831340Class::Unknown_831840()
 	if (!Icon) {
 		return(0);
 	}
-	MaterialInfoClass *material = Icon->Get_Material_Info();	// NAME 2: what it holds
-	TextureClass *texture = material->Get_Texture(0);	// NAME 2: what it holds
+	MaterialInfoClass *material_info = Icon->Get_Material_Info();	// NAME 3 agree qwen+sonnet; was material: what it holds
+	TextureClass *texture = material_info->Get_Texture(0);	// NAME 3 agree qwen+sonnet: what it holds
 	if (!texture) {
 		texture = WW3DAssetManager::Get_Instance()->Get_Texture("BLANK.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 	}
-	material->Release_Ref();
+	material_info->Release_Ref();
 	return(texture);
 }
 

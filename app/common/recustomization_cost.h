@@ -40,7 +40,7 @@ public:
 	RecustomizationCostClass(const RecustomizationCostDataStruct &data);	// 0x849320  // NAME 1 [data]: neutral
 	int Unknown_849360(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar);	// 0x849360 (lines 50-52): the slot's cost (inline in 0x8493F0)  // NAME 5 [slot, oldavatar, newavatar]: the FAIL_IFs'
 	int Unknown_8493F0(AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar);	// 0x8493F0 (lines 60 / 61): the costs of the slots that differ, summed  // NAME 5 [oldavatar, newavatar]: the FAIL_IFs'
-	bool Unknown_8494C0(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar);	// 0x8494C0: the slot differs  // NAME 1 [slot, oldavatar, newavatar]: as 0x849360's
+	bool Is_Slot_Changed(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar);	// 0x8494C0: the slot differs  // NAME 3 agree qwen+sonnet [slot 1 neutral, oldavatar 1 neutral, newavatar 1 neutral]; was Unknown_8494C0: as 0x849360's
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x849920
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x849960
 	virtual int Get_Encoded_Size();	// +0x08 0x8499A0	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
@@ -63,8 +63,8 @@ public:
 	ShipRecustomizationCostClass(const ShipRecustomizationCostDataStruct &data);	// 0x8499F0  // NAME 1 [data]: neutral
 	int Unknown_849A30(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849A30 (lines 250-252): the slot's cost (inline in 0x849AC0)  // NAME 5 [slot, oldship, newship]: the FAIL_IFs'
 	int Unknown_849AC0(ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849AC0 (lines 259 / 260): the costs of the slots that differ, summed  // NAME 5 [oldship, newship]: the FAIL_IFs'
-	bool Unknown_849B90(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849B90: the slot differs  // NAME 1 [slot, oldship, newship]: as 0x849A30's
-	bool Unknown_84A150(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings);	// 0x84A150: a part's colour setting differs  // NAME 1 [oldsettings, newsettings]: neutral
+	bool Is_Slot_Changed(int slot, ShipCustDescClass *oldship, ShipCustDescClass *newship);	// 0x849B90: the slot differs  // NAME 3 agree qwen+sonnet [slot 1 neutral, oldship 1 neutral, newship 1 neutral]; was Unknown_849B90: as 0x849A30's
+	bool Is_Setting_Changed(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings);	// 0x84A150: a part's colour setting differs  // NAME 3 agree qwen+sonnet [oldsettings 1 neutral, newsettings 1 neutral]; was Unknown_84A150: neutral
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x84A1D0
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x84A210
 	virtual int Get_Encoded_Size();	// +0x08 0x84A250	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)

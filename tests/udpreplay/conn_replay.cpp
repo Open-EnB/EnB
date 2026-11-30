@@ -36,9 +36,9 @@ int Conn_Short = 0;		// messages under 4 bytes (the replay's 1-byte fillers): th
 
 // ------------------------------------------------------------------------- the rate (0x820830), functional
 
-Unknown_RateClass::Unknown_RateClass(int type) : Type(type), Bytes(0), Rate(0), Start(0), Period(5) {}
-Unknown_RateClass::~Unknown_RateClass() {}
-int Unknown_RateClass::Add(int bytes)
+RateClass::RateClass(int type) : Type(type), Bytes(0), Rate(0), Start(0), Period(5) {}
+RateClass::~RateClass() {}
+int RateClass::Add(int bytes)
 {
 	if (bytes < 1) {
 		return 1;
@@ -46,7 +46,7 @@ int Unknown_RateClass::Add(int bytes)
 	Bytes += bytes;
 	return 0;
 }
-int Unknown_RateClass::Get()
+int RateClass::Get()
 {
 	int now = (int)time(0);
 	if (Start != 0 && now > Start) {

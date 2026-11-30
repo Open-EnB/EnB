@@ -4,7 +4,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
 
-static const char *_InterruptStateNames[] = {	// 0xBAE0B8  // NAME 1: what it holds
+static const char *_InterruptStateNames[] = {	// 0xBAE0B8  // NAME 3 agree qwen+sonnet: what it holds
 	"None",
 	"Powering Up",
 	"Interrupted",

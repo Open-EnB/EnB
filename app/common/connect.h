@@ -96,7 +96,7 @@ public:
 	void Fill();													// 0x823840 (inlined): the transport into the ring  // NAME 2: what it does
 
 	CircularBufferClass Ring;		// +0x08 100,000 bytes  // NAME 2: what it is
-	char *ReadBuffer;		// +0x20 0x1000 bytes: Transport_Read's  // NAME 2: what it holds
+	char *ReadBuffer;		// +0x20 0x1000 bytes: Transport_Read's  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The peek connection (vtable 0xB0854C, 0x10 bytes; connect.cpp): the manager's wrapper round each
@@ -116,7 +116,7 @@ public:
 
 // The do-nothing connection (vtable 0xB02D3C, emitted in client.cpp, 0x08 bytes): what the client
 // base's constructor (client.cpp 0x726100) talks to until the redirect; sends succeed, nothing arrives
-class NullConnectionClass : public ConnectionClass	// NAME 2: what it does
+class NullConnectionClass : public ConnectionClass	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
 	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x8232E0: true
@@ -139,7 +139,7 @@ public:
 // The listener the manager factory 0x822F10 gives a manager (S: '%s is using composite manager'):
 // vtable 0xB0844C, constructor 0x820B30, 0x10 bytes: a TCP, a UDP and a memory listener on one port
 // (unknown_listener.cpp, PROVISIONAL file name).
-class CompositeListenerClass : public ConnectionSourceClass	// NAME 2: the client's log string
+class CompositeListenerClass : public ConnectionSourceClass	// NAME 3 agree qwen+sonnet: the client's log string
 {
 public:
 	CompositeListenerClass();										// 0x820B30
@@ -152,7 +152,7 @@ public:
 
 	ConnectionSourceClass *TCP;		// +0x04 a TCPListenerClass (tcpconn.h)  // NAME 2: what it holds
 	ConnectionSourceClass *UDP;		// +0x08 a UDPListenerClass (udpconn.h)  // NAME 2: what it holds
-	ConnectionSourceClass *Memory;	// +0x0C a MemoryListenerClass (memconn.h)  // NAME 2: what it holds
+	ConnectionSourceClass *Memory;	// +0x0C a MemoryListenerClass (memconn.h)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // One managed connection (8 bytes): Mark sets the flag, Clear_Marks 0x822630 clears them all
@@ -174,13 +174,13 @@ public:
 	virtual UnknownPacketBaseClass *Peek(bool next);							// +0x04 0x8223D0  // NAME 2: what it does
 	virtual UnknownPacketBaseClass *Get_Packet(bool next);						// +0x08 0x822490  // NAME 2: what it does
 	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x822500  // NAME 2: what it does
-	virtual int Broadcast(UnknownPacketBaseClass *packet);						// +0x10 0x822550  // NAME 2: what it does
+	virtual int Broadcast(UnknownPacketBaseClass *packet);						// +0x10 0x822550  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Mark(UnknownPacketBaseClass *packet);							// +0x14 0x8225C0  // NAME 2: what it does
-	virtual void Clear_Marks();										// +0x18 0x822630  // NAME 2: what it does
+	virtual void Clear_Marks();										// +0x18 0x822630  // NAME 3 agree qwen+sonnet: what it does
 
 	unsigned short Get_Port();										// 0x822200: the listener's  // NAME 2: what it does
-	void Set_Name(const char *name);								// 0x822220  // NAME 2: what it does
-	void Set_Listener(ConnectionSourceClass *listener);			// 0x822290 (inlined in the destructor with 0)  // NAME 2: what it does
+	void Set_Name(const char *name);								// 0x822220  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Listener(ConnectionSourceClass *listener);			// 0x822290 (inlined in the destructor with 0)  // NAME 3 agree qwen+sonnet: what it does
 	void Accept_Connections(std::list<ConnectionClass *> *accepted);		// 0x822300: adds the listener's new connections	// NAME 5 thunk probable; was Accept_New
 	bool Set_Unknown05(ConnectionClass *connection, bool on);		// 0x822660: returns the old value
 	bool Remove_Connection(ConnectionClass *connection);			// 0x8226D0  // NAME 2: what it does
@@ -189,21 +189,21 @@ public:
 	bool Destroy_All();											// 0x822AD0 (inlined in the destructor)  // NAME 2: what it does
 	bool Remove_Dead_Connections(std::list<ConnectionClass *> *removed);		// 0x822B50: deletes the dead connections (not flagged +0x05)	// NAME 5 thunk probable; was Remove_Dead
 	bool Is_Managed(ConnectionClass *connection);					// 0x822C80  // NAME 2: what it does
-	bool Add_Connection(ConnectionClass *connection);				// 0x822CC0: wraps it (peek, and logging or statistics)  // NAME 2: what it does
+	bool Add_Connection(ConnectionClass *connection);				// 0x822CC0: wraps it (peek, and logging or statistics)  // NAME 3 agree qwen+sonnet: what it does
 
-	std::vector<ConnectionEntryClass> Connections;	// +0x04  // NAME 2: what it holds
-	int RoundRobin;						// +0x14 the last connection read  // NAME 2: what it holds
-	BufferedConnectionClass *Current;		// +0x18 the connection Get_Packet read  // NAME 2: what it holds
+	std::vector<ConnectionEntryClass> Connections;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	int LastIndex;						// +0x14 the last connection read  // NAME 3 agree qwen+sonnet; was RoundRobin: what it holds
+	BufferedConnectionClass *CurrentConnection;		// +0x18 the connection Get_Packet read  // NAME 3 agree qwen+sonnet; was Current: what it holds
 	bool Unknown1C;						// +0x1C
 	char *Name;							// +0x20  // NAME 2: what it holds
-	ConnectionSourceClass *Listener;	// +0x24  // NAME 2: what it holds
+	ConnectionSourceClass *Listener;	// +0x24  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The factories (connect.cpp): by network.ini's server type 0x821000 (ClientTask's MODE_JOIN, LoginTask,
 // client.cpp's SectorServer), by name 0x821450, by address 0x821400
-ConnectionClass *Create_Connection(const char *server_type, bool connect);		// 0x821000  // NAME 2: what it does
-ConnectionClass *Create_Connection(const char *name, unsigned short port, bool encrypt, bool log, const char *server_type, bool connect);	// 0x821450  // NAME 2: what it does
-ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool encrypt, bool connect);	// 0x821400  // NAME 2: what it does
+ConnectionClass *Create_Connection(const char *server_type, bool connect);		// 0x821000  // NAME 3 agree qwen+sonnet: what it does
+ConnectionClass *Create_Connection(const char *name, unsigned short port, bool encrypt, bool log, const char *server_type, bool connect);	// 0x821450  // NAME 3 agree qwen+sonnet: what it does
+ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool encrypt, bool connect);	// 0x821400  // NAME 3 agree qwen+sonnet: what it does
 ConnectionManagerClass *Create_Connection_Manager(const char *server_type);	// 0x822F10: listening on network.ini's port, or the first free one from 3500  // NAME 2: what it does
 
 #endif

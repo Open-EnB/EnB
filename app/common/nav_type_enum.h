@@ -9,9 +9,9 @@
 
 enum NavType {			// NAME 5: client Type_Name 'NavType'
 	NAV_TYPE_INVALID = -1,	// NAME 5: FAIL_IF 'v <= NAV_TYPE_INVALID'
-	NAV_TYPE_NONE = 0,		// NAME 2 builder: table 'None'
-	NAV_TYPE_PATH = 1,		// NAME 2 builder: table 'Path'
-	NAV_TYPE_END = 2,		// NAME 2 builder: table 'End'
+	NAV_TYPE_NONE = 0,		// NAME 3 agree qwen+sonnet: table 'None'
+	NAV_TYPE_PATH = 1,		// NAME 3 agree qwen+sonnet: table 'Path'
+	NAV_TYPE_END = 2,		// NAME 3 agree qwen+sonnet: table 'End'
 	NAV_TYPE_COUNT = 3		// NAME 5: FAIL_IF 'v >= NAV_TYPE_COUNT'
 };
 

@@ -2970,7 +2970,7 @@
 "data:?ProgramInstance@@3PAUHINSTANCE__@@A": [
 "0xC1E1B8"
 ],
-"data:?Public_Palettes@@3V?$vector@PAUUnknown848450Struct@@V?$allocator@PAUUnknown848450Struct@@@std@@@std@@A": [
+"data:?Public_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F58"
 ],
 "data:?Queue@KeyboardHandlerClass@@2PAVKeyQueueClass@@A": [
@@ -3000,7 +3000,7 @@
 "data:?ScreenResolution@Render2DClass@@1VRectClass@@A": [
 "0xC07550"
 ],
-"data:?Secret_Palettes@@3V?$vector@PAUUnknown848450Struct@@V?$allocator@PAUUnknown848450Struct@@@std@@@std@@A": [
+"data:?Secret_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F68"
 ],
 "data:?SectionBuffer@?1??Make_Section@@YAPBDPBD0PAD@Z@4PADA": [

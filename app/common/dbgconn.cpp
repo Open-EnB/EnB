@@ -12,7 +12,7 @@ unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, 
 namespace std { template<> inline hashtable<pair<std::string const, PacketStatsStruct >, std::string, hash<std::string >, _Select1st<pair<std::string const, PacketStatsStruct > >, equal_to<std::string >, allocator<PacketStatsStruct > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, PacketStatsStruct > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x8257D0 (reserve's size() inlined: the B form)
 #include "network_ini.h"
 static PacketStatsMap Packet_Stats;	// 0xBE9008 (the statistics wrapper's)  // NAME 2: what it holds
-static char Log_Directory[256];	// 0xBE9024  // NAME 2: what it holds
+static char Log_Directory[256];	// 0xBE9024  // NAME 3 agree qwen+sonnet: what it holds
 
 static FILE *Open_Log(const char *name)	// NAME 1: what it does (no client copy: inlined at its one call)
 {
@@ -113,7 +113,7 @@ done:
 TimedLogConnectionClass::TimedLogConnectionClass(ConnectionClass *connection, const char *name) :
 	LogConnectionClass(connection, name)
 {
-	Start = Get_Milliseconds();
+	StartTime = Get_Milliseconds();
 }
 
 // mm:ss.mmm (0x824A20)
@@ -125,7 +125,7 @@ int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)
 int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
 {
 	unsigned int now = Get_Milliseconds();
-	int len = Format_Time(Buffer, now - Start);
+	int len = Format_Time(Buffer, now - StartTime);
 	len += sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t", label, packet->Serial, packet->Get_Data_Size() + 4);
 	len += packet->Print(Buffer + len, 0x800 - len);
 	return(len + sprintf(Buffer + len, "\t time=%u", now));
@@ -134,7 +134,7 @@ int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char
 int TimedLogConnectionClass::Describe(PacketClass *packet, const char *label)
 {
 	unsigned int now = Get_Milliseconds();
-	int size = packet->Header.Size; int len = Format_Time(Buffer, now - Start);
+	int size = packet->Header.Size; int len = Format_Time(Buffer, now - StartTime);
 	return(len + sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t%s\t time=%u", label, 0, size, packet->Unknown2A, now));
 }
 

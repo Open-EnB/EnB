@@ -80,7 +80,7 @@ char *Value_To_String(char *buf, int size, ItemStateEnum value)
 
 
 // @0x842A60
-int Item_State_Message(std::string &text, std::string &sound, const char *name, int state)	// NAME 2: what it does (no caller found in the client)
+int Get_Item_State_Message(std::string &text, std::string &sound, const char *name, int state)	// NAME 3 agree qwen+sonnet; was Item_State_Message: what it does (no caller found in the client)
 {
 	char buffer[128];
 	const char *format = NULL;

@@ -4,10 +4,10 @@
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
 
-static const char *_RoomNames[] = { "Hangar", "MainHall", "Bazaar", "NPCLounge", "PlayerLounge" };	// 0xBB0C98  // NAME 1: what it holds
-static const char *_FacilityNames[] = { "Refinery", "Analyze", "Manufacturing", "News", "Web", "Training", "Customize", "Repair", "Bank" };	// 0xBB0CAC  // NAME 1: what it holds
-static const char *_RoomDecorationNames[] = { "Dividers", "Rafters", "Bar", "Tables", "Monitors", "Eyecandy", "SmallRoom", "AltRoom", "Fog" };	// 0xBB0CD0  // NAME 1: what it holds
-static const char *_ArtNames[] = { "Terran", "Jenquai", "Progen", "Solsec", "Black11", "Highport", "Net7", "PleasurePort", "Pirates", "Thule" };	// 0xBB0CF4  // NAME 1: what it holds
+static const char *_RoomNames[] = { "Hangar", "MainHall", "Bazaar", "NPCLounge", "PlayerLounge" };	// 0xBB0C98  // NAME 3 agree qwen+sonnet: what it holds
+static const char *_FacilityNames[] = { "Refinery", "Analyze", "Manufacturing", "News", "Web", "Training", "Customize", "Repair", "Bank" };	// 0xBB0CAC  // NAME 3 agree qwen+sonnet: what it holds
+static const char *_RoomDecorationNames[] = { "Dividers", "Rafters", "Bar", "Tables", "Monitors", "Eyecandy", "SmallRoom", "AltRoom", "Fog" };	// 0xBB0CD0  // NAME 3 agree qwen+sonnet: what it holds
+static const char *_ArtNames[] = { "Terran", "Jenquai", "Progen", "Solsec", "Black11", "Highport", "Net7", "PleasurePort", "Pirates", "Thule" };	// 0xBB0CF4  // NAME 3 agree qwen+sonnet: what it holds
 
 // 0x84A640
 const char *Type_Name(StarbaseRoomEnum value)

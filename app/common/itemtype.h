@@ -28,11 +28,11 @@ enum ItemTypeEnum { ITEMTYPE_NONE = -1, ITEMTYPE_MISSILE = 15, NUM_ITEMTYPE = 19
 // An item's basic type: 'a <= BASICITEMTYPE_NOT_BASIC', 'a >= NUM_BASICITEMTYPE'.
 enum BasicItemTypeEnum { BASICITEMTYPE_NOT_BASIC = -1, NUM_BASICITEMTYPE = 8 };	// NAME 2: the client's 'UnknownBasicItemType'
 // An item list's sort order: 'a <= ITEMSORT_NAME_ASC', 'a >= NUM_ITEMSORT' (0 is 'no sort').
-enum ItemSortEnum { ITEMSORT_NONE = 0, ITEMSORT_NAME_ASC = 1, NUM_ITEMSORT = 11 };	// NAME 2 builder: the client's 'UnknownItemSortEnum'; ITEMSORT_NONE: the name 'no sort'
+enum ItemSortEnum { ITEMSORT_NONE = 0, ITEMSORT_NAME_ASC = 1, NUM_ITEMSORT = 11 };	// NAME 3 agree qwen+sonnet [ItemSortEnum, ITEMSORT_NONE 2 builder, ITEMSORT_NAME_ASC 2 builder, NUM_ITEMSORT 2 builder]: the client's 'UnknownItemSortEnum'; ITEMSORT_NONE: the name 'no sort'
 
 bool String_To_Value(const char *buf, ItemTypeEnum *item_type);				// 0x843110
 char *Value_To_String(char *buf, int size, ItemTypeEnum item_type);			// 0x8431B0
-std::string Item_Type_Name(ItemTypeEnum item_type);							// 0x8431F0: the type's display name ('Beam Weapon' ...)  // NAME 2: what it returns
+std::string Get_Item_Type_Display_Name(ItemTypeEnum item_type);							// 0x8431F0: the type's display name ('Beam Weapon' ...)  // NAME 3 agree qwen+sonnet; was Item_Type_Name: what it returns
 int Unknown_8433C0(const char *buf);											// 0x8433C0: the mask of the first name buf starts with  // NAME 1: neutral (D10)
 bool String_To_Value(const char *buf, BasicItemTypeEnum *a);					// 0x843480
 char *Value_To_String(char *buf, int size, BasicItemTypeEnum a);				// 0x843500

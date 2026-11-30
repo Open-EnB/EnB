@@ -6,9 +6,9 @@
 #include <string>
 #include "unknown_847d20.h"
 
-static HBRUSH Unknown_BF3DB4 = NULL;		// NAME 1 [Unknown_BF3DB4]: background brush for the EULA / ROC static text (0xBF3DB4)
+static HBRUSH Eula_Background_Brush = NULL;		// NAME 3 agree qwen+sonnet; was Unknown_BF3DB4: background brush for the EULA / ROC static text (0xBF3DB4)
 
-static BOOL CALLBACK Unknown_847FE0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);		// NAME 1 [Unknown_847FE0]: dialog procedure for the EULA / ROC dialog (0x847FE0)
+static BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);		// NAME 3 agree qwen+sonnet; was Unknown_847FE0: dialog procedure for the EULA / ROC dialog (0x847FE0)
 
 // @0x847D20
 bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
@@ -32,7 +32,7 @@ bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text 
 		}
 		fclose(fp);
 	}
-	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x70), NULL, Unknown_847FE0, (LPARAM)text.c_str()) == 2) {
+	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x70), NULL, Eula_Dialog_Proc, (LPARAM)text.c_str()) == 2) {
 		return false;
 	}
 	return true;
@@ -40,13 +40,13 @@ bool Unknown_847D20(const char *filename)		// NAME 1 [Unknown_847D20]: the text 
 
 // @0x847FE0
 
-static BOOL CALLBACK Unknown_847FE0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
+static BOOL CALLBACK Eula_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
 	case WM_DESTROY:
-		if (Unknown_BF3DB4) {
-			DeleteObject(Unknown_BF3DB4);
-			Unknown_BF3DB4 = NULL;
+		if (Eula_Background_Brush) {
+			DeleteObject(Eula_Background_Brush);
+			Eula_Background_Brush = NULL;
 		}
 		return FALSE;
 
@@ -58,12 +58,12 @@ static BOOL CALLBACK Unknown_847FE0(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 		return TRUE;
 
 	case WM_CTLCOLORSTATIC:
-		if (!Unknown_BF3DB4) {
-			Unknown_BF3DB4 = CreateSolidBrush(RGB(255, 255, 255));
+		if (!Eula_Background_Brush) {
+			Eula_Background_Brush = CreateSolidBrush(RGB(255, 255, 255));
 		}
 		SetTextColor((HDC)wParam, RGB(0, 0, 0));
 		SetBkColor((HDC)wParam, RGB(255, 255, 255));
-		return (BOOL)Unknown_BF3DB4;
+		return (BOOL)Eula_Background_Brush;
 
 	case WM_COMMAND:
 		if (LOWORD(wParam) == 2) {

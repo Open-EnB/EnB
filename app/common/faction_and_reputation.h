@@ -23,7 +23,7 @@
 #include "..\packets\relationship.h"
 
 // An NPC's reaction to the player (the FAIL_IF 'reaction >= NPC_REACTION_COUNT'; the names are the table's, 0xBA9624)
-enum NPCReactionType  // NAME 2: after the client's NPC_REACTION_COUNT, as MobReactionType
+enum NPCReactionType  // NAME 3 agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType
 {
 	NPC_REACTION_RUDE,			// 'Rude'  // NAME 2: the client's text
 	NPC_REACTION_SHUN,			// 'Shun'  // NAME 2: the client's text

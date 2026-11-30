@@ -25,20 +25,20 @@
 #include <hash_map.h>
 
 // The statistics wrapper's counts per packet name (the node's value at +0x18 / +0x20 / +0x28 / +0x2C)
-struct PacketStatsStruct	// NAME 2: what it holds
+struct PacketStatsStruct	// NAME 3 agree qwen+sonnet: what it holds
 {
 	PacketStatsStruct() : ReceivedBytes(0), SentBytes(0), ReceivedCount(0), SentCount(0) {}
 
-	__int64 ReceivedBytes;	// NAME 2: what it holds
-	__int64 SentBytes;		// NAME 2: what it holds
-	int ReceivedCount;		// NAME 2: what it holds
-	int SentCount;			// NAME 2: what it holds
+	__int64 ReceivedBytes;	// NAME 3 agree qwen+sonnet: what it holds
+	__int64 SentBytes;		// NAME 3 agree qwen+sonnet: what it holds
+	int ReceivedCount;		// NAME 3 agree qwen+sonnet: what it holds
+	int SentCount;			// NAME 3 agree qwen+sonnet: what it holds
 };
 typedef std::hash_map<std::string, PacketStatsStruct>
-	PacketStatsMap;	// NAME 2: what it holds
+	PacketStatsMap;	// NAME 3 agree qwen+sonnet: what it holds
 
 // The log directory: network.ini's [Network] LogPath with the first free 3-digit suffix (0x824450)
-const char *Get_Log_Directory();	// NAME 2: what it does
+const char *Get_Log_Directory();	// NAME 3 agree qwen+sonnet: what it does
 
 // The packet log ('netlog': a 'Sent' / 'Received' line per message into <LogPath>nnn\<name>-nnn.log;
 // vtable 0xB086C4, constructor 0x823F70, 0x14 bytes)
@@ -66,9 +66,9 @@ public:
 	virtual int Describe(UnknownPacketBaseClass *packet, const char *label);	// +0x38 0x824860
 	virtual int Describe(PacketClass *packet, const char *label);	// +0x34 0x824950
 
-	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 2: what it does
+	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 3 agree qwen+sonnet: what it does
 
-	unsigned int Start;	// +0x14 (Get_Milliseconds at construction)  // NAME 2: what it holds
+	unsigned int StartTime;	// +0x14 (Get_Milliseconds at construction)  // NAME 3 agree qwen+sonnet; was Start: what it holds
 };
 
 // The rate wrapper (vtable 0xB08754, constructor 0x824A90, 0x34 bytes): the bytes in and out per second,
@@ -82,10 +82,10 @@ struct RateCounterStruct	// NAME 2: what it holds
 	AverageClass Average;	// +0x08  // NAME 2: what it holds
 };
 
-class RateConnectionClass : public ForwardingConnectionClass	// NAME 2: what it does
+class RateConnectionClass : public ForwardingConnectionClass	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
-	RateConnectionClass(ConnectionClass *connection);					// 0x824A90
+	RateConnectionClass(ConnectionClass *connection);					// 0x824A90	// NAME 3 agree qwen+sonnet
 	// +0x00 0x824C00 / 0x824C50: the implicit destructor (no vtable store of its own)
 	virtual bool Send_Message(PacketClass *packet);					// +0x04 0x824CF0
 	virtual bool Send_Packet(UnknownPacketBaseClass *packet);						// +0x08 0x824D90

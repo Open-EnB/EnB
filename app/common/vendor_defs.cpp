@@ -7,8 +7,8 @@
 
 #include "..\shared\unknown_4a1590.h"
 
-static char *VendorTypeNames[] = { "Weapon", "System", "Core", "Consumable", "Junk", "Component", "Resource", "BlackMarket" };	// 0xBB10D8  // NAME 1: what it holds
-static char *AmbientTypeNames[] = { "None", "Npc", "Vendor", "Bartender" };	// 0xBB10F8  // NAME 1: what it holds
+static char *VendorTypeNames[] = { "Weapon", "System", "Core", "Consumable", "Junk", "Component", "Resource", "BlackMarket" };	// 0xBB10D8  // NAME 3 agree qwen+sonnet: what it holds
+static char *AmbientTypeNames[] = { "None", "Npc", "Vendor", "Bartender" };	// 0xBB10F8  // NAME 3 agree qwen+sonnet: what it holds
 
 
 

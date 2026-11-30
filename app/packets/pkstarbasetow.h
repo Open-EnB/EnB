@@ -18,7 +18,7 @@
 
 #include "pk.h"
 
-char *Sector_Type_Name(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 2: what it returns
+char *Sector_Type_To_String(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
 
 // opcode 78 (0x004E, STARBASE_REQUEST): vtable 0xB0B868, constructor 0x8A2DF0, 0x18 bytes
 class StarbaseReqPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
@@ -50,7 +50,7 @@ public:
 
 	int StarbaseID;	// +0x0C  // NAME 2 gen: the client's Print text 'StarbaseID='
 	unsigned char Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
-	unsigned char ExitMode;	// +0x11 (a sector type: Sector_Type_Name)  // NAME 2 gen: the client's Print text 'ExitMode='
+	unsigned char ExitMode;	// +0x11 (a sector type: Sector_Type_To_String)  // NAME 2 gen: the client's Print text 'ExitMode='
 };
 
 // opcode 80 (0x0050, ?): vtable 0xB0B8C8, constructor 0x8A3370, 0x24 bytes

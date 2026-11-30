@@ -52,7 +52,7 @@ void EffectDescriptionClass::Get_Description_Values(std::vector<float> &values) 
 // 0x832B10: the three strings, then each value list as its count and the values
 int EffectDescriptionClass::Get_Size()
 {
-	int size = PacketClass::Get_Size(Unknown00);	// NAME 1 [size]: neutral
+	int size = PacketClass::Get_Size(Unknown00);	// NAME 3 agree qwen+sonnet: neutral
 	size += PacketClass::Get_Size(Name);
 	size += PacketClass::Get_Size(Description);
 	size += sizeof(int) + NameValues.size() * sizeof(float);
@@ -108,8 +108,8 @@ void EffectDescriptionClass::Read(PacketClass *raw)
 struct Unknown832E00Struct  // NAME 1: neutral (D10)
 {
 	Unknown832E00Struct(const std::string &text);
-	std::string Text;	// NAME 1: what it holds
-	std::vector<float> Values;	// NAME 1: what it holds
+	std::string Text;	// NAME 3 agree qwen+sonnet: what it holds
+	std::vector<float> Values;	// NAME 3 agree qwen+sonnet: what it holds
 };
 Unknown832E00Struct::Unknown832E00Struct(const std::string &text) :
 	Text(text)
@@ -124,7 +124,7 @@ void EffectDescriptionClass::Set_Name(const std::string &name)
 
 // The first tag in text replaced by value_text, false when text has none (an inline layer: Replace_Value and Fill_Values
 // call string::replace 0x834650 out of line through it)
-inline bool Replace_Tag(std::string &text, const std::string &tag, const std::string &value_text)  // NAME 1: what it does
+inline bool Replace_Tag(std::string &text, const std::string &tag, const std::string &value_text)  // NAME 3 agree qwen+sonnet: what it does
 {
 	int pos = text.find(tag);
 	if (pos == std::string::npos) {
@@ -134,7 +134,7 @@ inline bool Replace_Tag(std::string &text, const std::string &tag, const std::st
 	return(true);
 }
 
-static std::string ValueTag("%value");	// 0xBF32A8 (a value's tag: '%value', its printf format, '%')  // NAME 1: what it is
+static std::string ValueTag("%value");	// 0xBF32A8 (a value's tag: '%value', its printf format, '%')  // NAME 3 agree qwen+sonnet: what it is
 
 
 
@@ -173,7 +173,7 @@ static std::string ValueTag("%value");	// 0xBF32A8 (a value's tag: '%value', its
 
 
 // 0x8331E0: the first value tag of text replaced by value, false when text has none (no caller in the client)
-bool Replace_Value(std::string &text, float value)  // NAME 1: what it does; NAME 1 [text, value, tag, format, buffer, value_text, pos]
+bool Replace_Value(std::string &text, float value)  // NAME 3 agree qwen+sonnet: what it does
 {
 	int match_start = text.find(ValueTag);
 	FAIL_IF(match_start == std::string::npos) return(false);
@@ -184,12 +184,12 @@ bool Replace_Value(std::string &text, float value)  // NAME 1: what it does; NAM
 	FAIL_IF(match_end == std::string::npos) return(false);
 	static int tag_length = ValueTag.length();
 	std::string tag = text.substr(match_start, match_end - match_start + 1);
-	std::string format_end = tag.substr(tag_length);
+	std::string format_end = tag.substr(tag_length);	// NAME 3 agree qwen+sonnet
 	std::string format = std::string("%") + format_end.substr(0, format_end.length() - 1);
 	char buffer[32];
 	sprintf(buffer, format.c_str(), value);
 	std::string value_text = buffer;
-	bool replaced = Replace_Tag(text, tag, value_text);	// NAME 1 [replaced]: what it holds
+	bool replaced = Replace_Tag(text, tag, value_text);	// NAME 3 agree qwen+sonnet: what it holds
 	return(replaced);
 }
 
@@ -218,10 +218,10 @@ bool Replace_Value(std::string &text, float value)  // NAME 1: what it does; NAM
 // 0x833880 (match a pair: its implicit constructor inlined leaves the strings' 0x603BB0 out of line)
 // Text's first value tag and its printf format ("%0.1f" when the tag has no end), empty strings when text has none;
 // static, so the client emits it after Fill_Values, its caller
-static std::pair<std::string, std::string> Find_Value_Tag(const std::string &text)  // NAME 1: what it does
+static std::pair<std::string, std::string> Find_Value_Tag(const std::string &text)  // NAME 3 agree qwen+sonnet: what it does
 {
 	static int tag_length = ValueTag.length();
-	std::pair<std::string, std::string> match;	// NAME 1 [match]: the tag and its format
+	std::pair<std::string, std::string> match;	// NAME 3 agree qwen+sonnet: the tag and its format
 
 	int match_start = text.find(ValueTag);
 	if (match_start == std::string::npos) {
@@ -234,7 +234,7 @@ static std::pair<std::string, std::string> Find_Value_Tag(const std::string &tex
 		return(match);
 	}
 	match.first = text.substr(match_start, match_end - match_start + 1);
-	std::string format_end = match.first.substr(tag_length); match.second = std::string("%") + format_end.substr(0, format_end.length() - 1);	// NAME 1 [format_end]: as Replace_Value's
+	std::string format_end = match.first.substr(tag_length); match.second = std::string("%") + format_end.substr(0, format_end.length() - 1);	// NAME 3 agree qwen+sonnet: as Replace_Value's
 	return(match);
 }
 
@@ -256,12 +256,12 @@ static std::pair<std::string, std::string> Find_Value_Tag(const std::string &tex
 
 // 0x8335D0 (top-tested loop as the client; find out of line through the dead read below)
 // Text with each value tag replaced by the next of values
-static std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 1: what it does
+static std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 3 agree qwen+sonnet: what it does
 {
 	std::string result = text;
 	std::vector<float>::const_iterator value_iterator = values.begin();
 	for (; true;) {
-		std::pair<std::string, std::string> match = Find_Value_Tag(result);
+		std::pair<std::string, std::string> match = Find_Value_Tag(result);	// NAME 3 agree qwen+sonnet
 		if (match.first.empty()) {
 			G_ASSERT(value_iterator == values.end());
 			return(result);
@@ -284,12 +284,12 @@ std::string EffectDescriptionClass::Get_Name_Text() const
 }
 
 // 0x833D40
-std::string EffectDescriptionClass::Get_Description_Text() const
+std::string EffectDescriptionClass::Get_Description() const
 {
 	return(Fill_Values(Description, DescriptionValues));
 }
-static std::string NameDescriptionSeparator("^");	// 0xBF32D8 (between a summary's name and description values)  // NAME 1: what it is
-static std::string ValueSeparator(",");				// 0xBF32C0 (after each value of a summary)  // NAME 1: what it is
+static std::string NameDescriptionSeparator("^");	// 0xBF32D8 (between a summary's name and description values)  // NAME 3 agree qwen+sonnet: what it is
+static std::string ValueSeparator(",");				// 0xBF32C0 (after each value of a summary)  // NAME 3 agree qwen+sonnet: what it is
 // 0x833FE0: the name values, then the description values, each followed by ValueSeparator
 std::string EffectDescriptionClass::Get_Summary() const
 {
@@ -313,7 +313,7 @@ std::string EffectDescriptionClass::Get_Summary() const
 
 
 // Each value from its string
-inline void Set_Values(const std::vector<std::string> &strings, std::vector<float> &values)  // NAME 1: what it does; NAME 1 [value, it]
+inline void Set_Values(const std::vector<std::string> &strings, std::vector<float> &values)  // NAME 3 agree qwen+sonnet: what it does
 {
 	G_ASSERT(strings.size() == values.size());
 	std::vector<float>::iterator value = values.begin();

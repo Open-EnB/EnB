@@ -19,7 +19,7 @@ float Get_Distance_Squared(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
 {
 	FAIL_IF(!obj_a) return(0.0f);
 	FAIL_IF(!obj_b) return(0.0f);
-	return(Unknown_831F10(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius()));
+	return(Sphere_Distance_Squared(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius()));
 }
 
 

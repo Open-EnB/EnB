@@ -191,7 +191,7 @@ public:
 	LightClass *SceneLights[2];							// +0x3A8 the two lights of the 3-D scene +0x6C (0x67B7A0; removed with the model of type 1 or 2)	// NAME 3 agree qwen+sonnet; was Unknown3A8
 	LightClass *PlatformLights[2];							// +0x3B0 the two lights of the model of type 4 (0x67BBE0)	// NAME 3 agree qwen+sonnet; was Unknown3B0
 	AvatarClass *AvatarCache[3][3][2];		// +0x3B8 an avatar for each race, profession and gender (0x67BF20, avatar.cpp's 0x77B870)	// NAME 3 agree qwen+sonnet; was Unknown3B8
-	Vector2 TextureOffsets[10][2];							// +0x400 ten pairs of texture offsets (0.5 each; 0x67C200 / 0x67C270 by the pair's index)	// NAME 3 agree qwen+sonnet; was Unknown400
+	Vector2 TextureOffsets[10][2];							// +0x400 ten pairs of texture offsets (0.5 each; 0x67C200 / 0x67C270 by the pair's index)	// NAME 3 agree qwen+sonnet; was PrimeQ
 	Vector2 Unknown4A0[2];								// +0x4A0 (0.5, 0.5)
 	Vector3 Unknown4B0[2];								// +0x4B0 (0.5, 0.5, 1)
 	Vector3 Unknown4C8;									// +0x4C8 (Unknown_04: the colour at 0xBE6018)

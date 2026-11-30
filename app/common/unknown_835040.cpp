@@ -16,8 +16,8 @@ struct EffectGeneratorUsageNameStruct  // NAME 1: what it is
 {
 	EffectGeneratorUsageNameStruct(int value, const char *name) : Value(value), Name(name) {}	// 0x8351E0
 
-	int Value;	// NAME 1: what it holds
-	std::string Name;	// NAME 1: what it holds
+	int Value;	// NAME 3 agree qwen+sonnet: what it holds
+	std::string Name;	// NAME 3 agree qwen+sonnet: what it holds
 };
 
 static EffectGeneratorUsageNameStruct EffectGeneratorUsageNames[4] = {	// 0xBF3308 (the converters' table)  // NAME 1: what it is

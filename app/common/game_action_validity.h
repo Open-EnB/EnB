@@ -6,10 +6,10 @@
 
 // A game action's validity: the GameActionValidityBitFlag bits that stop it (0 when it is valid) and the
 // first reason given (0x14 bytes; its members are out of line and the client calls none of them)
-class GameActionValidityClass	// NAME 2 builder: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds
+class GameActionValidityClass	// NAME 3 agree qwen+sonnet: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds
 {
 public:
-	GameActionValidityClass();	// 0x83C870
+	GameActionValidityClass();	// 0x83C870	// NAME 3 agree qwen+sonnet
 	GameActionValidityClass(unsigned int flags, const std::string &reason);	// 0x83C8A0  // NAME 1 [flags, reason]: what they hold
 	~GameActionValidityClass();	// 0x83CE30
 

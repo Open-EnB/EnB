@@ -27,7 +27,7 @@ struct MemoryMessageClass	// NAME 1: describes what it is
 {
 
 
-	PacketClass *Packet;	// +0x00  // NAME 2: what it holds
+	PacketClass *Packet;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	unsigned int Time;		// +0x04 (Get_Milliseconds')  // NAME 2: what it holds
 };
 
@@ -37,9 +37,9 @@ class MemoryPipeClass	// NAME 1: describes what it is
 public:
 	MemoryPipeClass() : Delay(0), RefCount(0) {}
 
-	std::list<MemoryMessageClass> Messages;	// +0x00  // NAME 2: what it holds
-	int Delay;								// +0x0C (ms)  // NAME 2: what it holds
-	unsigned int RefCount;					// +0x10 (2 while both ends are open)  // NAME 2: what it holds
+	std::list<MemoryMessageClass> Messages;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	int Delay;								// +0x0C (ms)  // NAME 3 agree qwen+sonnet: what it holds
+	unsigned int RefCount;					// +0x10 (2 while both ends are open)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The memory connection (vtable 0xB087D4, 0x10 bytes)
@@ -60,7 +60,7 @@ public:
 	void Set_Send_Delay(int delay);									// 0x826C60  // NAME 2: what it does
 	void Set_Recv_Delay(int delay);									// 0x826CB0  // NAME 2: what it does
 	void Clear_Pipe(MemoryPipeClass *pipe);					// 0x8267E0: frees its messages (no caller)  // NAME 2: what it does
-	static void Create_Pair(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2);	// 0x826A50  // NAME 2: what it does
+	static void Create_Pair(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2);	// 0x826A50  // NAME 3 agree qwen+sonnet: what it does
 
 	MemoryPipeClass *SendPipe;	// +0x08 (S: the asserts)
 	MemoryPipeClass *RecvPipe;	// +0x0C (S: the asserts)
@@ -89,7 +89,7 @@ public:
 
 	void Clear_Pending();											// 0x827130  // NAME 2: what it does
 
-	std::list<ConnectionClass *> Pending;	// +0x08 the server's ends not accepted yet  // NAME 2: what it holds
+	std::list<ConnectionClass *> PendingConnections;	// +0x08 the server's ends not accepted yet  // NAME 3 agree qwen+sonnet; was Pending: what it holds
 	unsigned short PortNumber;				// +0x14 (S: the asserts)
 };
 
@@ -97,9 +97,9 @@ public:
 class MemoryConnectionFactoryClass	// NAME 1: describes what it is
 {
 public:
-	bool Register(unsigned short port, MemoryServerClass *server);	// 0x827700  // NAME 2: what it does
+	bool Register(unsigned short port, MemoryServerClass *server);	// 0x827700  // NAME 3 agree qwen+sonnet: what it does
 	bool Is_Listening(unsigned short port);							// 0x8277C0  // NAME 2: what it does
-	bool Unregister(unsigned short port);							// 0x827840  // NAME 2: what it does
+	bool Unregister(unsigned short port);							// 0x827840  // NAME 3 agree qwen+sonnet: what it does
 	bool Unregister_All();											// 0x8279A0 (no caller left: Servers.clear())  // NAME 2: what it does
 	ConnectionClass *Connect(unsigned short port);					// 0x827A80  // NAME 2: what it does
 };

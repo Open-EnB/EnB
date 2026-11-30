@@ -6,12 +6,12 @@
 
 struct VerbNameStruct  // NAME 1: what it holds
 {
-	int Code;	// NAME 1: what it holds
-	char *Name;	// NAME 1: what it holds
+	int Code;	// NAME 3 agree qwen+sonnet: what it holds
+	char *Name;	// NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The verbs (the high 16 bits of a VerbEnum) and their names
-static VerbNameStruct VerbNames[] = {	// 0xBB1218  // NAME 1: what it holds
+static VerbNameStruct VerbNames[] = {	// 0xBB1218  // NAME 3 agree qwen+sonnet: what it holds
 	{ 0x00000, "NA" },
 	{ 0x10000, "Scan" },
 	{ 0x20000, "Land" },
@@ -29,7 +29,7 @@ static VerbNameStruct VerbNames[] = {	// 0xBB1218  // NAME 1: what it holds
 };
 
 // The low 16 bits' texts (why a verb is unavailable)
-static VerbNameStruct VerbReasons[] = {	// 0xBB1288  // NAME 1: what it holds
+static VerbNameStruct VerbReasons[] = {	// 0xBB1288  // NAME 3 agree qwen+sonnet: what it holds
 	{ 0x0001, ": Player already in a group" },
 	{ 0x0002, ": Too Far" },
 	{ 0xFFFF, ": Unavailable" }

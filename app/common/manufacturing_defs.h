@@ -44,10 +44,10 @@ char *Value_To_String(char *buf, int size, UnknownB013ECEnum value);			// 0x8459
 enum
 {
 	MODE_NONE = 0,
-	MODE_MANUFACTURE,		// NAME 2: the name table
-	MODE_ANALYZE,			// NAME 2: the name table
+	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
+	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
 	MODE_DISMANTLE,
-	MODE_REFINE,			// NAME 2: the name table
+	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
 	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
 };
 

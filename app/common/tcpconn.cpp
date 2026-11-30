@@ -16,7 +16,7 @@ void Message_Info(const char *sender, const char *category, const char *file, in
 	const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
 #include <string>	// the client object ends with <string>'s guard 0x82C5B0 (CRT entry 747)
 // 0x828C40 (no caller): TCPMgr::setBlocking's ioctlsocket as a free function
-int Set_Blocking(SOCKET socket, bool block) { unsigned long flag = 1; if (block) flag = 0; return(ioctlsocket(socket, FIONBIO, &flag)); }	// NAME 1: what it does (no caller)
+int Set_Blocking(SOCKET socket, bool block) { unsigned long flag = 1; if (block) flag = 0; return(ioctlsocket(socket, FIONBIO, &flag)); }	// NAME 3 agree qwen+sonnet: what it does (no caller)
 
 
 
@@ -575,8 +575,8 @@ TCPConnectionClass::TCPConnectionClass(SOCKET socket) :
 	Name = nstrdup("unknown");
 }
 void TCPConnectionClass::Set_Name_Unknown() { Name = nstrdup("unknown"); }	// 0x829E00 (no caller)  // NAME 1: what it does
-TCPMgr *TCPConnectionClass::Get_Manager() { return(&TCPManager); }	// 0x829E30 (no caller)  // NAME 1: what it returns
-// TCPListenerClass (vtable 0xB08880): the server's TCP listener; Pump_Pending 0x82AA10 takes the key
+TCPMgr *TCPConnectionClass::Get_Manager() { return(&TCPManager); }	// 0x829E30 (no caller)  // NAME 3 agree qwen+sonnet: what it returns
+// TCPListenerClass (vtable 0xB08880): the server's TCP listener; Get_Completed_Connection 0x82AA10 takes the key
 // exchange's second step. The key pair comes from 'server_rsa_keyset.dat'; every listener is in Listeners.
 TCPListenerClass::TCPListenerClass() :
 	Socket(INVALID_SOCKET),
@@ -741,14 +741,14 @@ ConnectionClass *TCPListenerClass::Accept()
 }
 
 // A finished key exchange (pump), else a new socket: its connection starts the exchange (the
-// server's key, Send_Key) and waits in Pending
+// server's key, Send_Public_Key) and waits in Pending
 ConnectionClass *TCPListenerClass::Accept(bool pump)
 {
 	if (Socket == INVALID_SOCKET) {
 		return(0);
 	}
 	if (pump) {
-		ConnectionClass *connection = Pump_Pending();
+		ConnectionClass *connection = Get_Completed_Connection();
 		if (connection != 0) {
 			return(connection);
 		}
@@ -778,14 +778,14 @@ ConnectionClass *TCPListenerClass::Accept(bool pump)
 
 
 	FAIL_IF(!new_connection) return(0);
-	Pending.push_back(new_connection);
-	Send_Key(new_connection);
+	PendingConnections.push_back(new_connection);
+	Send_Public_Key(new_connection);
 	return(0);
 }
 
 // The server's half, first step: its public key to a new connection, in the clear ({u32 n bytes, n,
-// u32 e bytes, e}, network order); Pump_Pending takes the session key that comes back
-void TCPListenerClass::Send_Key(TCPConnectionClass *connection)
+// u32 e bytes, e}, network order); Get_Completed_Connection takes the session key that comes back
+void TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)
 {
 	BigInt n;
 	BigInt e;
@@ -817,12 +817,12 @@ void TCPListenerClass::Pump_All()
 // the session key encrypted with the server's public key}) takes the key the private key decrypts
 // (by the Chinese remainder theorem), leaves Pending and is returned; a closed connection or a bad
 // answer is deleted. A zero key, or a key pair without n or e, takes the number as it came.
-ConnectionClass *TCPListenerClass::Pump_Pending()
+ConnectionClass *TCPListenerClass::Get_Completed_Connection()
 {
 	unsigned char *data = 0;
 	ConnectionClass *retval = 0;
 	std::list<TCPConnectionClass *>::iterator it;
-	for (it = Pending.begin(); it != Pending.end(); ++it) {
+	for (it = PendingConnections.begin(); it != PendingConnections.end(); ++it) {
 		TCPConnectionClass *connection = *it;
 		if (connection != 0) {
 			connection->Con->pumpReads();
@@ -866,7 +866,7 @@ ConnectionClass *TCPListenerClass::Pump_Pending()
 					(*it)->SendRC4.Prepare_Key((unsigned char *)&key, 8);
 					(*it)->ReceiveRC4.Prepare_Key((unsigned char *)&key, 8);
 					retval = *it;
-					Pending.erase(it);
+					PendingConnections.erase(it);
 					break;
 					}
 				} else {
@@ -876,9 +876,9 @@ ConnectionClass *TCPListenerClass::Pump_Pending()
 			}
 		}
 	}
-	for (it = Pending.begin(); it != Pending.end();) {
+	for (it = PendingConnections.begin(); it != PendingConnections.end();) {
 		if (*it == 0) {
-			it = Pending.erase(it);
+			it = PendingConnections.erase(it);
 		} else {
 			++it;
 		}
@@ -899,7 +899,7 @@ ConnectionClass *TCPListenerClass::Pump_Pending()
 **	  Transport_Write 0x829A30 (line 440), Transport_Read 0x829BC0 (line 518), the constructor over an
 **	  accepted socket 0x829C80 (line 564), two members with no caller 0x829E00 / 0x829E30; the listener 0x829E50-0x82AA10 (lines 645-780, the
 **	  server's): the constructor 0x829E50 (the key file), destructor, Listen 0x82A470 (functional), Stop, Accept and
-**	  Send_Key 0x82A830, Pump_All 0x82A990, Pump_Pending 0x82AA10 (the server's exchange: RSAKeyClass::Decrypt inlined, BigInt's
+**	  Send_Public_Key 0x82A830, Pump_All 0x82A990, Get_Completed_Connection 0x82AA10 (the server's exchange: RSAKeyClass::Decrypt inlined, BigInt's
 **	  -=, +, >=, exp_b_mod_c, Unsigned_Divide out of line after it, 0x82C0B0-0x82C220) rebuilt. The exchange 0x829180 is exact.
 **	* The TCP layer is WWOnline wnet's TCPMgr / TCPCon (libs\wwonline\wnet, D73): E&B's TCPCon is an
 **	  OutputDevice with a lock and tcpqueue.cpp's queues (wnet's tcpcon.cpp and tcpqueue.cpp),

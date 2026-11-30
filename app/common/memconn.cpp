@@ -254,10 +254,10 @@ MemoryListenerClass::~MemoryListenerClass()
 
 void MemoryListenerClass::Clear_Pending()
 {
-	for (std::list<ConnectionClass *>::iterator it = Pending.begin(); it != Pending.end(); ++it) {
+	for (std::list<ConnectionClass *>::iterator it = PendingConnections.begin(); it != PendingConnections.end(); ++it) {
 		delete *it;
 	}
-	Pending.clear();
+	PendingConnections.clear();
 }
 
 // A new pair: the server's end waits for Accept, the client gets the other
@@ -266,17 +266,17 @@ ConnectionClass *MemoryListenerClass::Connect()
 	MemoryConnectionClass *c1 = 0;
 	MemoryConnectionClass *c2 = 0;
 	MemoryConnectionClass::Create_Pair(c1, c2);
-	Pending.push_back(c2);
+	PendingConnections.push_back(c2);
 	return(c1);
 }
 
 ConnectionClass *MemoryListenerClass::Accept()
 {
-	if (Pending.size() == 0) {
+	if (PendingConnections.size() == 0) {
 		return(0);
 	}
-	ConnectionClass *connection = Pending.front();
-	Pending.pop_front();
+	ConnectionClass *connection = PendingConnections.front();
+	PendingConnections.pop_front();
 	return(connection);
 }
 

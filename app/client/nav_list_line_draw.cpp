@@ -67,7 +67,7 @@ void NavListLineDrawClass::Set_Path(ClientObjectClass *avatar, NavigationListBui
 	if (avatar) {
 		Scene = scene;
 		*List = *path;
-		List->Set_Index(0);
+		List->Set_Current(0);
 		unsigned int count = List->List.size();
 		if (count) {
 			Unknown20 = 0.0f;
