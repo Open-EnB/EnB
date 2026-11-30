@@ -220,7 +220,7 @@ void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventCla
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
 		int slot = gadget->Get_Slot();
 		SlotDrag->Unknown_685500(slot, 1, false);
-		SlotDataRenderClass *render = SlotDrag->SlotRender;
+		SlotDataRenderClass *render = SlotDrag->SlotRender;	// NAME 2 builder
 		FAIL_IF(!render) return;
 		SkillRenderClass *srender = render->Unknown_20();
 

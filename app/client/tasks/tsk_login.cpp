@@ -85,7 +85,7 @@ LoginTaskClass::LoginTaskClass(int mode) :
 
 
 #include "..\gadget.h"	// 0x65F780: GadgetClass::Process_Input over the view's gadgets
-class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass { public: GlobalDeleteCharacterPacketClass(int slot); ~GlobalDeleteCharacterPacketClass(); int Unknown0C; char Unknown10[4]; };	// opcode 113: 0x8647B0, 0x8648B0 (pkglobaldeletecharacter.h lacks the destructor this file calls through its thunk, 0x7684AA)	// NAME 3 agree qwen+sonnet [slot 3 agree]
+class GlobalDeleteCharacterPacketClass : public UnknownPacketBaseClass { public: GlobalDeleteCharacterPacketClass(int slot); ~GlobalDeleteCharacterPacketClass(); int Unknown0C; char Unknown10[4]; };	// opcode 113: 0x8647B0, 0x8648B0 (pkglobaldeletecharacter.h lacks the destructor this file calls through its thunk, 0x7684AA)	// NAME 3 agree qwen+sonnet [GlobalDeleteCharacterPacketClass 3 agree, ~GlobalDeleteCharacterPacketClass 3 agree, slot 3 agree, Unknown0C 1 neutral, Unknown10 1 neutral]: the constructor and destructor share the class's name
 
 #include "..\..\shared\unknown_4a1590.h"
 

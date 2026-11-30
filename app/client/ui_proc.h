@@ -25,7 +25,7 @@ public:
 	virtual bool Unknown_04() { Unknown_5DCCE0(1, -1); return(true); }	// +0x04 0x5B9790: started
 	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 3 agree qwen+sonnet [time]: what 0x5B9410 passes
 	virtual void Unknown_0C() { Unknown_5DCCE0(2, -1); }	// +0x0C 0x5B96D0: ended
-	virtual UIAnimProcessClass *Unknown_10() { return(0); }	// +0x10 0x5B96F0: the animation process (0x5DCEB0) or NULL
+	virtual UIAnimProcessClass *Unknown_10() { return(0); }	// +0x10 0x5B96F0: the animation process (0x5DCEB0) or NULL  // NAME 1 neutral: a placeholder (tags-only pass; As_Anim_Process proposed)
 	void Unknown_5DCCE0(int event, int arg);			// 0x5DCCE0: { this, event, arg } to the mesh's observers (0x49EAB0)  // NAME 1 [event, arg]: neutral
 
 	DataNode<UIProcessClass *> Node;						// +0x04  // NAME 3 agree qwen+sonnet: what it is
@@ -47,12 +47,12 @@ struct UIProcEventStruct	// NAME 1: neutral (D10)
 class UIAnimProcessClass : public UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCD20  // NAME 2 builder [uimesh, anim_name]: the FAIL_IFs'; NAME 2 [cycle, delete_self, start_frame, end_frame]: the members'; NAME 1 [reverse]: neutral
-	UIAnimProcessClass(UIMeshClass *uimesh, HAnimClass *morph_anim, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCF00  // NAME 2 builder [uimesh, morph_anim]: the FAIL_IFs'; NAME 2 [cycle, delete_self, start_frame, end_frame]: the members'; NAME 1 [reverse]: neutral; was UIMorphProcessClass's (ui_proc.h's view)
-	virtual ~UIAnimProcessClass();						// 0x5DD2E0 (deleting 0x5DCED0)
-	virtual bool Unknown_08(float time);				// +0x08 0x5DD3C0: the next frame; false when done  // NAME 3 agree qwen+sonnet [time]: neutral
-	virtual void Unknown_0C();							// +0x0C 0x5DD720: off the combo, ended
-	virtual UIAnimProcessClass *Unknown_10() { return(this); }	// +0x10 0x5DCEB0
+	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCD20  // NAME 5 thunk A [uimesh 2 builder, anim_name 2 builder, cycle 2 builder, delete_self 2 builder, reverse 1 neutral, start_frame 2 builder, end_frame 2 builder]: the class's name; uimesh / anim_name the FAIL_IFs', the rest the members'
+	UIAnimProcessClass(UIMeshClass *uimesh, HAnimClass *morph_anim, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCF00  // NAME 5 thunk A [uimesh 2 builder, morph_anim 2 builder, cycle 2 builder, delete_self 2 builder, reverse 1 neutral, start_frame 2 builder, end_frame 2 builder]; was UIMorphProcessClass: the class's name (0x5DCF00 stores 0xAF5D94); uimesh / morph_anim the FAIL_IFs', the rest the members'
+	virtual ~UIAnimProcessClass();						// 0x5DD2E0 (deleting 0x5DCED0)  // NAME 5 thunk A: the class's name
+	virtual bool Unknown_08(float time);				// +0x08 0x5DD3C0: the next frame; false when done  // NAME 1 neutral [time 3 agree qwen+sonnet]: the base's unnamed slot
+	virtual void Unknown_0C();							// +0x0C 0x5DD720: off the combo, ended  // NAME 1 neutral: the base's unnamed slot
+	virtual UIAnimProcessClass *Unknown_10() { return(this); }	// +0x10 0x5DCEB0  // NAME 1 neutral: the base's placeholder (As_Anim_Process proposed)
 	void Init_Anim(HAnimClass *anim);				// 0x5DD030: the combo data for anim, the frames clamped  // NAME 3 agree qwen+sonnet [anim 3 agree]; was Unknown_5DD030: neutral
 
 	HAnimComboDataClass *AnimComboData;					// +0x20  // NAME 2 builder: the FAIL_IFs' '!AnimComboData'
