@@ -247,7 +247,7 @@ unless `--lever` cites a new row of the table in §3.1.2.
   line count (techniques: "Keeping `__LINE__`" in §3.1.2; a member line added above data_binder.h's asserts shifts their immediates and explain.py then says `literal`, hiding the real class: put additions on an existing line) and check: `git diff --numstat`, then every
   FAIL_IF / G_ASSERT line against HEAD and the client's pushed line numbers, not only the pair count. A function that goes `none` after a `#define` or
   guard line is removed or added above it is this, not inline depth: compare the push immediates (`client.py dis`,
-  our .obj) before looking for an inline cause; a blank or comment line in its place keeps every line. Deleting a NOT EXACT comment line or cutting blank padding shifts every later assert line the same way: recheck the pushed lines after each such edit.
+  our .obj) before looking for an inline cause; a blank or comment line in its place keeps every line. Deleting a NOT EXACT comment line or cutting blank padding shifts every later assert line the same way: recheck the pushed lines after each such edit. Removing a repeated declaration from a .cpp (to an owner header) shifts them the same way: 125 pairs lost in one such item looked pad-driven (2026-11-30); leave a blank line for each removed line and compare the pushed lines before reading a loss as a pad loss.
 * **Re-verify the whole file after a change:** shrinking a function (or wrapping a find in an early-return
   helper) can make it small enough to inline into callers that then stop matching; added code can make the
   file's other near misses exact (re-verify its NOT EXACT functions); a header with inline bodies, a changed
@@ -1292,6 +1292,8 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   temporary.
 * **Counting `rep movsd`:** a struct copy has `mov ecx, imm` before it; an inlined string memcpy has `shr
   ecx,2` before and `rep movsb` after.
+* **A declaration in one header can make VC6 fail C1001 in another header's template (2026-11-30):** declaring Unknown_6A93E0 / Unknown_6A9660 once in slot_data_render.h gave C1001 at duration.h(25) in two translation units, so the copies stayed. A verify that reports N errors names no file: read `compile_errors` of docs/data/imports/app/library.json before pairs_cmp.
+* **`class INISection;` forward-declared before wwlib's inisup.h makes its struct members private (2026-11-30):** VC6 then rejects INISection member access: include inisup.h first.
 * **VC6 compiler limits:** C1001 on `template<> void C::M<T>(...);` and on out-of-class specialisations of
   member templates, C2893 on an out-of-line member template, C2909 on explicit instantiation of a ctor:
   define them as plain overloads in a minimal class declaration of your own (member-template functions are
@@ -1522,6 +1524,8 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   free-function callers (a friend line on the same declaration keeps lines and bytes). A tag script must work on the
   lines that held the old name, not match the new name over whole files (it tags other classes' Hide / Shutdown).
   A friend we added ourselves is no exception to D290 (b)'s access check.
+  Also (2026-11-30, BB2 / BB3): its object_type misreads `x[i]->m` with an operator[], `T name(args)` locals and array index variables, and it cannot type typedef'd template members or `Tmpl<T>::` definitions.
+* **Mass renames by tools/re/agreeapply.py (2026-11-30):** one batch runner per worktree (two share the batch state); the asserts come in many macro spellings, so a name used in an assert expression is parked, not renamed; a library's friend declaration ties a class name to that library (never renamed from app/); the `Clienttest_*` stand-ins rename in step with their classes (only the link finds a missed one).
 * **Client-style virtual calls on members:** a call through the object's own class (reference included) is
   devirtualised; cast to the base class reference (`((DeltaClass &)EndTime)`, `((VectorClass<T>
   &)Entries).Clear()`).
@@ -1618,7 +1622,7 @@ are in 3.0.
   the file through `appfile.py match`) before restoring the shards. A HEAD that briefly does not compile shows as
   many losses in a worktree verify: read `compile_errors` before pairs_cmp. The log's "N errors" names no file
   ("2 errors" there means build.py shows FAILED; a rebased retype that removes a type landed files still use shows only so): compile the suspect file alone with
-  `importer.compile_and_match` (verify's includes, defines, flags and `source_alias`) to see the errors.
+  `importer.compile_and_match` (verify's includes, defines, flags and `source_alias`) to see the errors. VC6's build log shows the first error per file only (2026-11-30): a second error in a file appears after the first is fixed.
 * **Verify compiles the tree as it is:** chain a tree writer and verify with `&&` (a failed writer leaves verify
   compiling new headers with old sources), and a worktree script must `git checkout -- .` before `checkout
   --detach`, or the checkout aborts and the next verify runs on a stale tree. `verify.py` imports objmatch at process start: editing objmatch while a verify waits for the lock does not change that verify.
@@ -1788,6 +1792,7 @@ are in 3.0.
   shown as `lost outright` by pairs_cmp / wt.py; a duplicated guarded initialiser): land its correction alone in a
   small PR to master (no library: it passes at once, and master's move reruns the run PR), cherry-pick it onto the
   run branch before the landing, and name it in the commit. Precedent: 0x5495A0, 0x604150.
+* **Never resolve accepted-corrections.json conflicts line by line (2026-11-30):** restore the target's file and re-apply your entries with a script.
 * **The pads and the key residue (D1, 2026-11-30; D279 as revised):** c1xx numbers every symbol it creates, per
   file (a key: an enumerator, typedef, `extern`, variable, forward declaration, local (unused too) or string literal 1;
   a prototype 1 + its parameters; a definition 2 + its parameters; a class 8 + its members; a `#define` 0), and c2.dll
@@ -1811,6 +1816,7 @@ are in 3.0.
   if a pad-held pair is out of the ledger, the sweeps (`python tools/vc6/auxpad.py sweep --lockfree`, `auxpad.py set
   N`, `python tools/vc6/sendpad.py --lockfree`) and the verify. The two bullets below describe the pads and the sweeps;
   where they say "after any landing", read "at the handoff".
+  residue.py (2026-11-30): a function's fingerprint must strip `$gen$NNN` (else D1's count of 33 changed functions is inflated); a hard-killed parent leaves Popen workers holding claim files. Two residue-shifting changes in one header can cancel (I11: "residue changes cancel").
 * **co.cpp's aux pad (`CoSymbolPadType`, `tools/re/auxroots.py`, `tools/vc6/auxpad.py`):** the aux-data constructors are generated by
   auxroots.py into co.cpp's region (between its GENERATED marker lines after 0x6F5F60, in the client's order; never hand-edit it:
   `generate` writes the committed aux_roots.h, the region and aux_roots_send.h byte for byte, tools/test_auxroots_gen.py checks
@@ -1849,7 +1855,7 @@ are in 3.0.
   watch list (client_item_property_builder.cpp in §3.9 has the case). The window's middle is not safe either:
   skill_data.cpp includes aux_roots_send.h, so skill_data 0x4A0880 / 0x6A4F40 follow the send pad but are not
   watched (a middle value of 50 lost both; 57 kept them): confirm the set value with one full verify.
-* **More pad-sensitive headers:** declarations added to a header reached through sbaseview.h move sclient's send pad 0x758210 (a declaration stays local in the .cpp that needs it); replacing aux_roots.h's views with an include of a new header lost the six padded constructors (0x702240, 0x7045F0): keep co.cpp's declaration count, with money.h's guard pattern. Out-of-class definitions of member templates compile in VC6 (only explicit specialisations hit C1001): a way to add a member without changing a pad-sensitive header (a plain overload in kv_encoder_base.h cost the send pad and 0x597080). Members added to aux_roots_types.h move skill_data 0x6A4F40, client_lego_impl 0x72D5F0 and sbaseview 0x6A1180 like a pad window; `appfile.py` cannot see it, only the full verify does.
+* **More pad-sensitive headers:** declarations added to a header reached through sbaseview.h move sclient's send pad 0x758210 (a declaration stays local in the .cpp that needs it); replacing aux_roots.h's views with an include of a new header lost the six padded constructors (0x702240, 0x7045F0): keep co.cpp's declaration count, with money.h's guard pattern. Out-of-class definitions of member templates compile in VC6 (only explicit specialisations hit C1001): a way to add a member without changing a pad-sensitive header (a plain overload in kv_encoder_base.h cost the send pad and 0x597080). Members added to aux_roots_types.h move skill_data 0x6A4F40, client_lego_impl 0x72D5F0 and sbaseview 0x6A1180 like a pad window; `appfile.py` cannot see it, only the full verify does. (2026-11-30) A header gaining declarations moves tie-breaks in files that never include it directly: pairs_cmp the files you did not touch. One unused inline added to client.h changed registers in TUs that only reach it (key % 64): an inline layer one file needs goes in that file. One inline in a wide header undid another TU's include-order fix: re-measure include order after every header change. After an include swap an order-only loss came back by putting the include on an existing include line (no new line).
 * **Names inside a header guard macro** (money.h's `__X_ALL` pattern) cannot be enumerators of a type declared outside the guard: use anonymous enums, with casts where an enum value is returned or passed (C2440 / C2665).
 * **Keeping both pads still:** put members only one file needs behind a guard macro defined only by its users
   (money.h's pattern; a declaration added to delta_array.h reaches aux_roots and sclient: `#ifdef
@@ -1906,7 +1912,7 @@ are in 3.0.
   remove it with `pool.py destroy`). (Reported once; the limit is not measured.)
 * **`appfile.py match --pool` refuses a stale object** (the object older than the draft, or lacking a marked
   non-inline function): rerun.
-* **`appfile.py match --pool` on a scratch copy takes no importer lock** (about 24 s a variant). When the draft's own
+* **`appfile.py match --pool` on a scratch copy takes no importer lock** (about 24 s a variant). With HEAD's copy as an untracked baseline it is about 1 minute a file; keep a second draft worktree so work continues while a verify waits (the verify compiles the tree as it is at its start). When the draft's own
   header changes, the copy needs that header too (the invocation bullet below says a header beside the draft is
   not used: unresolved); move scratch files out of app/ before names.py runs, else they land in not-exact.md;
   trydiff.py's FILE is relative to the library root, and its `%TEMP%\td_<name>` folders are shared between builders
@@ -1919,6 +1925,7 @@ are in 3.0.
 * **An app build that compiles "0/690" after a chained binkmovie build (2026-11-14, O25):** a transient tool failure,
   not your source: rerun the app build alone (the chained command is the trigger).
 * **A pool VM failing with "tar: Can't unlink" during the source sync:** rerun once; it passed the second time.
+* **Never edit or sweep a worktree while another compile syncs it (2026-11-30):** the sync tars the tree as it is, so an edit or a pad write made meanwhile lands in that compile's objects.
 * **Background jobs:** a Bash `&` job is killed when the tool call ends (`cmd &` also leaves a verify detached):
   use the tool's run_in_background. Claude
   Code's memory reaper can kill background shells (lease-wait loops); a process started detached (PowerShell
@@ -2157,7 +2164,7 @@ are in 3.0.
   disassembling OUR linked exe (pefile + capstone; `tools/re/client.py` refuses a non-retail exe). There is no
   tool for it in the tree yet (progress.md §4, Tools).
 * **explain.py, 2026-11 limits:** it stops at the auxdata.h `__FILE__` string relocation (D41) on co.cpp's finds (use objdiff row counts); its client window overruns a function whose next start is not verified, inflating the masked residue (cut it at the client's `ret`, `.work/nf/ex.py`); and it masks jump targets, so a branch that skips one store reads as "identical once masked" and can be misread as a relocation / slot class: run `.work/JD/rowdiff.py OBJ SYMBOL ADDR` (branches whose targets differ) or `.work/Q1-relcheck.py` first. A NULL test whose `je` jumps past the `= NULL` store is `if (p) { release; p = NULL; }`, not REF_PTR_RELEASE / `RefCountPtr = NULL` (both store unconditionally). Its first-mismatch `[reg+N]` line is not evidence of a wrong member when the blocks are ordered differently: count the displacements on each side first. Its relocation check is lenient (two swapped globals pass when both appear on both sides); a strict per-relocation compare is needed. objdiff truncates long rows in our column, which hides immediates. Look objects up by mangled name, never demangled: overloads pair with the wrong body.
-* **`appfile.py match`, 2026-11:** it prints nothing / "0 of 0 markers" for files whose functions carry `// 0xADDR:` comments and no `// @0x` markers: run objdiff.py on `.work/<ID>/appfile/obj/<file>.obj`, or add the marker in a draft copy. In its exact list, dead `vector.size()` reads add template instances (_Ucopy, _Ufill, insert) as "exact": other objects' copies, not gains.
+* **`appfile.py match`, 2026-11:** it prints nothing / "0 of 0 markers" for files whose functions carry `// 0xADDR:` comments and no `// @0x` markers: run objdiff.py on `.work/<ID>/appfile/obj/<file>.obj`, or add the marker in a draft copy. In its exact list, dead `vector.size()` reads add template instances (_Ucopy, _Ufill, insert) as "exact": other objects' copies, not gains. Further (2026-11-30): its key count differs from verify's (shiputils -13, sbaseview -15, sclient -17 keys), so it calls a function lost that verify keeps; it reports `$E` initialisers, `ctype::id`, 10-byte inlines and `<string>` guard initialisers as lost or short (compare with an unedited baseline match, not with the client); it cannot compile ambientsoundmanager.cpp (its include search misses wwaudio / ww3d2); do not wrap `--pool` in `timeout` (the kill while it waits for a VM reads as 0 exact).
 * **names.py** reads `// NAME 1: neutral` after a `static std::string X(...)` declaration as naming `std:`: use `// NAME 1 [X]: ...`.
 * **Crediting-tool scripts hard-code a worktree:** a crediting session's measure.py / census.py carry `MREPO = .work/wt/<id>` of the session that wrote them: set it to your own worktree before running, or they read another tree's objects.
 * **Census `credited_callers` counts the client's callers of the uncredited address, not the tree's callers of the symbol:** bound a location source by client call sites.
@@ -2174,6 +2181,7 @@ are in 3.0.
 * **trybatch, more (2026-11-27):** `trybatch run --only X` swallows the variants path (put VARIANTS.py first); trybatch reads every module-level name in VARIANTS.py (a variable named `FLAGS` goes to the compiler); a slice by a common anchor (`case 3:`) can match an earlier function; a `timeout` around `run --file-check` kills the batch: run long batches in the background with `ENB_LOCK_WAIT=6000`; trybatch prints its summary only when the batch ends (nothing to poll); judge forms by region sums, not the whole-function figure (it misaligns once the call structure changes); anchor a destructor's hunk on its signature line (the body text repeats); a batch whose old text no longer matches the tree compiles the base silently, and a variant anchored on text a later commit changed fails 'anchor count 0'; a form script's `str.replace` of an indented statement can also match a deeper copy (once it deleted `pos += len`): anchor on full indentation and the previous line, and diff behaviour-bearing statements before the commit. The claim runners' stashes are unified diffs in four layouts whose anchors go stale after renames: re-anchor with `genpatch.py`'s rename map, one span hunk per form (`genvar.py`).
 * **Renames and thunk names (2026-11):** a vtable-referenced thunk to a `??_G` deleting destructor is `j_??_E` (VC6's weak alias): every pass that derives thunk names goes through `symbols.thunk_symbol`; mangle.py's pattern needs the name's start, so strip a thunk row's `j_` first; symbols.json's `name` can be a plain `Class::Method`. Another header may test a renamed file's include guard (`#ifdef UNKNOWN_675120_H`: 102 compile errors): `filerename.py` renames guards everywhere. A generator that builds names by a pattern (auxroots.py's `Delta<X>Class`, pkemit.py's name tables) must follow a rename or the next `generate` undoes it. An access-label edit script reads a label already on the line (`protected:`, a trailing `public:`).
 * **Reading a list or an anchor (2026-11):** a list's ours column taken from symbols.json can be stale while the source is right: compare against the objects (`sigaudit.py --refresh`). A confirmed single-slot anchor can be a chance hit a sibling form fits as well: test a family-wide alternative's near part before using the anchor as a reference. `loop.py` appends only its own hits: a separate `gapguess.py test --out` run's hits go in with `loop.append_hits`. A const on an inline in a widely included header (SignalMap in unknown_signalbase.h) flipped register / order ties in three files that never call it: measure header renames with build.py objects, not appfile.py match. `symbols.py --apply-named` rewrites ghidra_symbols.py wholesale when HEAD's copy is stale.
+* **gapguess.py / loop.py (2026-11-30):** `gapguess.py test`'s summary overstates "confirmed" after a cascade (reload the state); loop.py appends to docs/data/thunk-name-hits.tsv even without `--write`: never run it in the main tree.
 * **trybatch.py compiles the tree of the path it is started by:** run from the main tree's path it compiles the main tree and ignores the worktree's header hunks, so run it from inside the worktree. Even there a header hunk can fail to take effect (an indirectly included header is ignored unless the including header is overlaid too): measure a header-dependent form in a worktree whose header edit is committed (`trybatch.py base` shows it).
 * **A trybatch row count can run past the function's end** (0x68F510: rows beyond the last instruction): check the rows ours / client before reading the count.
 * **trybatch / regions / seq details (2026-11-26):** trybatch's obj lives under `<worktree>/.work/trybatch`; `regions.py --show` takes the number without the `r`; a heredoc replace in a variant file mangles `\n` and `\t` (so does `sed -i`: `\n` becomes a real newline) (write the variant with a script), and an anchor matches deeper indents too (prefix it with `\n`; blank-line runs are stable anchors); `FILE -1` on a template copy is the file-end inline state; behaudit's rel flags pair 'inconsistent' rows wrongly in long NOT EXACT functions; `seq.py`'s byte scan reads 0xE8 inside `mov ecx, imm32` as a call (use capstone). A trybatch anchor must be unique in the file (a repeated one hits the first site, not yours).
@@ -2569,6 +2577,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   when `// opcode N (` sits directly above `class X`; a comment between them duplicates it in pk_classes.h.
   When a class in pkclasses.py's OVERRIDES is rebuilt with inline virtuals, empty its harness stub list
   (pk_ctor_stubs.cpp would redefine them).
+  (2026-11-30) pkemit / auxroots outputs already differ from the tree: compare tag lines only; run pkdecode.py before pkemit (a stale pickle). `auxroots.py generate` rewrites more than asked (stale tables): keep only the target hunk. A class-renames.tsv keep row or a classrename.TAG change alters its output: run tools/test_auxroots_gen.py.
 * Objects: a class's inline virtuals (Get_Channel, Get_Type, Get_Name) come before its scalar deleting
   destructor; an out-of-line one comes after Build. An object without an assert ends at the guarded-static
   atexit call inside its last Print; handlers without asserts can be moved so the asserted ones sit on the
