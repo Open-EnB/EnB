@@ -21,7 +21,7 @@
 #include <stdio.h>
 bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
-#include "ui_starmap.h"
+class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 3 agree qwen+sonnet [on, StarmapInterface 5 thunk A, Get_Starmap_PIP 5 thunk A]: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
 #include "..\shared\auth_product.h"
 
 

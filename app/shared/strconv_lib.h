@@ -33,7 +33,7 @@ bool String_To_Value(const char *text, unsigned int *value);			// 0x4A35C0 (ssca
 
 // Vector3's reader (sscanf "%f,%f,%f"), which the effect and relationship tables call
 class Vector3;
-bool String_To_Value(const char *text, Vector3 *value);					// 0x4A3810  // NAME 2: as the pairs'
+bool String_To_Value(const char *text, Vector3 *value);					// 0x4A3810  // NAME 2 [text 2 builder, value 2 builder]: as the pairs'
 
 // The money pair's are MoneyClass's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
 // 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
