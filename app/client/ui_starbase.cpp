@@ -276,7 +276,7 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)
 	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
 	FontSys *tag = (FontSys *)NameTag.Peek();
 	tag->CurrentColor.Color = color;
-	tag->Unknown4A4 = tag->CurrentColor;
+	tag->TargetColor = tag->CurrentColor;
 	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
 }
 
@@ -4017,7 +4017,7 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 			((FontSys *)savatar->NameTag.Peek())->Change_Text("\".....\"", 0);
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
 			tag->CurrentColor.Color = color;
-			tag->Unknown4A4 = tag->CurrentColor;
+			tag->TargetColor = tag->CurrentColor;
 			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
 			return;
 		}

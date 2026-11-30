@@ -83,7 +83,7 @@ public:
 	void Unknown_7EE690(int id, int frame, RenderObjClass *mesh);	// 0x7EE690: the animation's sounds started on the model  // NAME 3 agree qwen+sonnet [id, frame 1 neutral, mesh 1 neutral]: what 0x7EF850 passes
 	void Unknown_7EE700(int id);						// 0x7EE700: the animation's sounds ended  // NAME 3 agree qwen+sonnet [id]: as above
 	void Set_Frame(int id, int frame);				// 0x7EE770: the animation's frame  // NAME 3 agree qwen+sonnet [id 3 agree, frame 1 neutral]; was Unknown_7EE770: as above
-	void Unknown_7EE7E0(unsigned int ms);				// 0x7EE7E0: a frame of every animation's sounds  // NAME 1 [ms]: WW3D's frame time
+	void Update_Sounds(unsigned int ms);				// 0x7EE7E0: a frame of every animation's sounds  // NAME 3 agree qwen+sonnet [ms 1 neutral]; was Unknown_7EE7E0: WW3D's frame time
 	MeshSoundListClass *Get_Sound_List(int id);			// 0x7EE830: the animation's sounds or NULL (no callers)  // NAME 3 agree qwen+sonnet [id 3 agree]; was Unknown_7EE830: as above
 };
 

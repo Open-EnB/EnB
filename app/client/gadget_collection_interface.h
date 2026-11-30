@@ -20,7 +20,7 @@ class GadgetCollectionInterface  // NAME 5: the client's RTTI .?AVGadgetCollecti
 public:
 	virtual ~GadgetCollectionInterface() {}													// 0x58A030 (deleting 0x58A050)
 	virtual GadgetClass *Get_Main_Gadget() = 0;													// +0x04 (0x58AA40: +0x8C, the main gadget)  // NAME 3 agree qwen+sonnet; was Unknown84_04: neutral (D10)
-	virtual void Add_Gadget(GadgetClass *gadget, int arg1, int arg2) = 0;					// +0x08 (0x58AA60: FAIL_IF 'Is_Active()', '!gadget')  // NAME 3 agree qwen+sonnet [gadget 3 agree qwen+sonnet, arg1 1 neutral, arg2 1 neutral]; was Unknown84_08: neutral
+	virtual void Add_Gadget(GadgetClass *gadget, int arg1, int arg2) = 0;					// +0x08 (0x58AA60: FAIL_IF 'Is_Active()', '!gadget')  // NAME 3 agree qwen+sonnet [gadget 3 agree, arg1 1 neutral, arg2 1 neutral]; was Unknown84_08: neutral
 	virtual void Unknown84_0C(GadgetClass *gadget) = 0;										// +0x0C (0x58AD00: out of the gadget list)  // NAME 3 agree qwen+sonnet [gadget]: neutral
 	virtual int Get_Next_Gadget_Id() = 0;															// +0x10 (0x58AD80: +0x90, the next id)  // NAME 3 agree qwen+sonnet; was Unknown84_10: neutral (D10)
 };

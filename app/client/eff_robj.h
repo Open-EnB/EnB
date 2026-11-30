@@ -71,7 +71,7 @@ public:
 class RObjLookAtEffectClass : public RenderObjEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'RObjLookAtEffect' (0xB92F7C), which the helper 0x6EA5E0 makes
 {
 public:
-	RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EFC70 (flags 0x80 / 0x100 set)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral]: the base's
+	RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EFC70 (flags 0x80 / 0x100 set)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EFF20  // NAME 1 [position]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F0130
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6EFF90  // NAME 1 [game_id]: the base's

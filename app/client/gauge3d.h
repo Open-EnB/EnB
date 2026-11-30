@@ -31,7 +31,7 @@ public:
 	// rect is x, y, width, height (y down by the height); value 0..1; speed per second; direction
 	// the edge the gauge fills from (0 left, 1 right, 2 bottom, 3 top)
 	Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &rect,
-		float value, float speed, int flags, int direction);	// 0x6D9360  // NAME 3 agree qwen+sonnet [all parameters 2 builder]: what it does with them
+		float value, float speed, int flags, int direction);	// 0x6D9360  // NAME 3 agree qwen+sonnet [all parameters 2 builder 3 agree qwen+sonnet]: what it does with them
 	Gauge3DClass(const Gauge3DClass &src);						// 0x6D9980: G_ASSERT(0)
 	Gauge3DClass &operator=(const Gauge3DClass &that);			// 0x6D9A50: G_ASSERT(0)
 	virtual ~Gauge3DClass();									// 0x6D9C00

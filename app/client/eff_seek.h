@@ -39,7 +39,7 @@ public:
 class StraightSeekEffectClass : public Unknown6F0580EffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'StraightSeekEffect' (0xB92E30's fifth), which the helper 0x6EAFA0 makes
 {
 public:
-	StraightSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6F07F0  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral]: the base's
+	StraightSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6F07F0  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's
 	virtual void Unknown_0C(unsigned duration);			// +0x0C 0x6F0980  // NAME 1 [duration]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F0A00
 
@@ -51,7 +51,7 @@ public:
 class SpiralSeekEffectClass : public Unknown6F0580EffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'SpiralSeekEffect', which the helper 0x6EB150 makes
 {
 public:
-	SpiralSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, float radius, float spin_rate);	// 0x6F0B10  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral]: the base's; radius, spin_rate: the members
+	SpiralSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, float radius, float spin_rate);	// 0x6F0B10  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's; radius, spin_rate: the members
 	virtual void Unknown_0C(unsigned duration);			// +0x0C 0x6F0CC0  // NAME 1 [duration]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F0D40
 
@@ -65,7 +65,7 @@ public:
 class SplineRandomSeekEffectClass : public Unknown6F0580EffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'SplineRandomSeekEffect', which the helper 0x6EB330 makes
 {
 public:
-	SplineRandomSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, unsigned change_time, float max_error_dist);	// 0x6F0FD0 (FAIL_IF 'ChangeTime < 100' l.200, 'MaxErrorDist < 0.0f' l.204)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral]: the base's; change_time, max_error_dist: the members
+	SplineRandomSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, unsigned change_time, float max_error_dist);	// 0x6F0FD0 (FAIL_IF 'ChangeTime < 100' l.200, 'MaxErrorDist < 0.0f' l.204)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's; change_time, max_error_dist: the members
 	virtual void Unknown_0C(unsigned duration);			// +0x0C 0x6F1320  // NAME 1 [duration]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F1390
 
@@ -81,7 +81,7 @@ public:
 class LinearRandomSeekEffectClass : public Unknown6F0580EffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'LinearRandomSeekEffect', which the helper 0x6EB590 makes
 {
 public:
-	LinearRandomSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, unsigned change_time, unsigned time_to_change, float max_error_dist);	// 0x6F1760 (FAIL_IF 'ChangeTime < 100' l.308, 'TimeToChange < 100' l.312, 'MaxErrorDist < 0.0f' l.316)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral]: the base's; change_time .. max_error_dist: the members
+	LinearRandomSeekEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj, unsigned change_time, unsigned time_to_change, float max_error_dist);	// 0x6F1760 (FAIL_IF 'ChangeTime < 100' l.308, 'TimeToChange < 100' l.312, 'MaxErrorDist < 0.0f' l.316)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's; change_time .. max_error_dist: the members
 	virtual void Unknown_0C(unsigned duration);			// +0x0C 0x6F1A60  // NAME 1 [duration]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F1AD0
 

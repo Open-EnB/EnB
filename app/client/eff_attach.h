@@ -25,7 +25,7 @@
 class AttachEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'AttachEffect' (0xB92EB8), which the helper 0x6EC570 makes
 {
 public:
-	AttachEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<RenderObjClass> &robj, const char *bone_prefix);	// 0x6E4750  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral]: the base's; robj, bone_prefix: the members
+	AttachEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<RenderObjClass> &robj, const char *bone_prefix);	// 0x6E4750  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet]: the base's; robj, bone_prefix: the members
 	virtual ~AttachEffectClass();						// +0x00 0x6E4A30 (scalar deleting 0x6E4940)
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E4BA0 (Transform's translation)  // NAME 1 [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6E4BE0 (the copies onto the source's model)

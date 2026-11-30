@@ -1312,10 +1312,10 @@ void RsTrackClass::Remove_Projection_Target()
 class Unknown462690Class : public CullableClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown462690Class(RsTrackClass *owner) : Owner(owner), Unknown2C(0) {}	// NAME 1 [owner]: neutral
+	Unknown462690Class(RsTrackClass *owner) : Owner(owner), Flags(0) {}	// NAME 1 [owner]: neutral
 
 	RsTrackClass *Owner;			// +0x28  // NAME 3 agree qwen+sonnet: neutral (D10)
-	int Unknown2C;					// +0x2C  // NAME 1: neutral (D10)
+	int Flags;					// +0x2C  // NAME 3 agree qwen+sonnet; was Unknown2C: neutral (D10)
 };
 
 

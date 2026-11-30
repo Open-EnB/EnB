@@ -249,7 +249,7 @@ void Movie3DSoundClass::Set_Frame(int id, int frame)
 }
 
 // 0x7EE7E0
-void Movie3DSoundClass::Unknown_7EE7E0(unsigned int ms)
+void Movie3DSoundClass::Update_Sounds(unsigned int ms)
 {
 	for (HashNodeClass<MeshSoundListClass *> *node = First_Valid(); node != NULL; node = node->Next_Valid()) {
 		node->Get_Record()->Update(ms);

@@ -203,7 +203,7 @@ public:
 	int HashID;																	// +0x0C  // NAME 2: Get_Hash_ID's
 	std::string Name;															// +0x10  // NAME 1 [Name]: a string on the wire (Read_String)
 	Vector3 Color;															// +0x20	// NAME 3 agree qwen+sonnet; was Unknown20
-	Vector3 Unknown2C;															// +0x2C
+	Vector3 Position;															// +0x2C	// NAME 3 agree qwen+sonnet; was Unknown2C
 	float Scale;															// +0x38 (1.0f)	// NAME 3 agree qwen+sonnet; was Unknown38
 	int Unknown3C;																// +0x3C (3)
 };
@@ -226,7 +226,7 @@ public:
 	int Unknown10;																// +0x10 (-1)
 	std::string Name;															// +0x14  // NAME 1 [Name]: a string on the wire, as the system's
 	int Unknown24;																// +0x24 (-1; Get_Type returns it)
-	Vector3 Unknown28;															// +0x28
+	Vector3 NextUpdateTime;															// +0x28	// NAME 3 agree qwen+sonnet; was Unknown28
 };
 
 // A gate (vtable 0xB08BD4, 0x18 bytes; destructor 0x838AD0 (implicit), deleting 0x838AA0)

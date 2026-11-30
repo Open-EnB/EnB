@@ -63,7 +63,7 @@ inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1 neutral
 inline void Unknown_Clear1(std::vector<TalkTreeResponseStruct> &responses) { responses.clear(); }	// NAME 1: neutral (D10): a codeless layer
 inline void Unknown_Clear(std::vector<TalkTreeResponseStruct> &responses) { Unknown_Clear1(responses); }	// NAME 1: neutral (D10): a codeless layer
 inline void Unknown_Append(std::string &text, const char *more) { text += more; }	// NAME 1 neutral [text 3 agree]: neutral (D10): a codeless layer
-inline bool Is_Unknown2C_02_03(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: 0x64E7A0's bit test, one word load)  // NAME 1: neutral (D10)
+inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: 0x64E7A0's bit test, one word load)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 
 // NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
@@ -845,7 +845,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 		if (!Buttons[lp]->Is_Enabled()) {
 			break;
 		}
-		if (Is_Unknown2C_02_03(Buttons[lp])) {
+		if (Is_Hovered_Front(Buttons[lp])) {
 			bttn_obj = Unknown_497300(Buttons[lp]->Peek_Render_Obj());
 			active = lp - 1;
 			break;

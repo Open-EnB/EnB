@@ -143,7 +143,7 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 		color[1] = (float)rgb[2] * 0.00392156f;
 		color[2] = (float)rgb[3] * 0.00392156f;
 		color[3] = 1.0f;
-		Unknown4A4 = CurrentColor;
+		TargetColor = CurrentColor;
 		rgb = (const int *)Colors[1];
 		second[0] = (float)rgb[1] * 0.00392156f;
 		second[1] = (float)rgb[2] * 0.00392156f;
@@ -154,7 +154,7 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 		color[1] = 10.0f;
 		color[2] = 10.0f;
 		color[3] = 1.0f;
-		Unknown4A4 = CurrentColor;
+		TargetColor = CurrentColor;
 		second[0] = 0.0f;
 		second[1] = 0.0f;
 		second[2] = 0.0f;
@@ -428,7 +428,7 @@ void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");
 	float *color = (float *)&CurrentColor;		// r, g, b, a now
-	float *target = (float *)&Unknown4A4;		// r, g, b, a it moves to
+	float *target = (float *)&TargetColor;		// r, g, b, a it moves to
 	float *second = (float *)&SecondColor;		// the second pass's r, g, b
 	float *offset = (float *)&Unknown488;		// +0x488: an offset added to the position (floats)
 	float pos_x = 0.0f;

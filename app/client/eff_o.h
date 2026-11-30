@@ -127,7 +127,7 @@ public:
 			unsigned GoAwayWhenSourceDoes : 1;						// 0x200 (the binary end: GoAwayWhenSourceDoes)	// NAME 3 agree qwen+sonnet; was Unknown9
 			unsigned Unknown10 : 1;						// 0x400 (the binary end: GoAwayWhenTargetDoes)
 			unsigned Unknown11 : 1;						// 0x800 (the binary end: UnaryStartLinkToTarget)
-			unsigned Unknown12 : 1;						// 0x1000 (the binary end: UnaryNextLinkToTarget)
+			unsigned UnaryNextLinkToTarget : 1;						// 0x1000 (the binary end: UnaryNextLinkToTarget)	// NAME 3 agree qwen+sonnet; was Unknown12
 			unsigned Unknown13 : 1;						// 0x2000 (the binary end: the effect packets' OutsideTargetRadius)
 			unsigned Unknown14 : 1;						// 0x4000 (eff_robj.cpp's binary effect: a unary next link gets the render object's transform, slot +0x3C)
 			unsigned Unknown15 : 1;						// 0x8000 (eff_robj.cpp's binary effect: Reset_All_Texture_Mappers at the start)

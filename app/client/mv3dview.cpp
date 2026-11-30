@@ -164,7 +164,7 @@ int Movie3DViewClass::Render(bool on)
 			Meshes[i]->Unknown70 &= ~1;
 		}
 	}
-	Sounds->Unknown_7EE7E0(WW3D::Get_Frame_Time());
+	Sounds->Update_Sounds(WW3D::Get_Frame_Time());
 	return(0);
 }
 

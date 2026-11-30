@@ -148,7 +148,7 @@ bool SkillPanelClass::Process_Input(int key)
 class AttrbFontSys : public FontSys	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	void Set_Color(float r, float g, float b) { CurrentColor.Color.X = r; FontStyleColorStruct &c = CurrentColor; CurrentColor.Color.Y = g; CurrentColor.Color.Z = b; Unknown4A4 = c; }	// NAME 1 [Set_Color, r, g, b]: neutral (D10)
+	void Set_Color(float r, float g, float b) { CurrentColor.Color.X = r; FontStyleColorStruct &c = CurrentColor; CurrentColor.Color.Y = g; CurrentColor.Color.Z = b; TargetColor = c; }	// NAME 1 [Set_Color, r, g, b]: neutral (D10)
 };
 
 // 0x548D60 (exact; FontSys color stores take &CurrentColor after storing X so eax/ecx match)

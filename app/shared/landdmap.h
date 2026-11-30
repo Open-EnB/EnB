@@ -56,7 +56,7 @@ public:
 	int							Unknown0C;							// NAME 1: +0x0C, 1 after the ctor
 	bool							Enabled;									// NAME 5: +0x10, DisplacementMappingEnabled (registry), cleared without the hardware
 	bool							Unknown11;							// NAME 1: +0x11, the land uses the object (cleared when not Enabled)
-	bool							Wireframe;	// NAME 3 agree qwen+sonnet; was Unknown12
+	bool							Wireframe;	// NAME 3 agree qwen+sonnet; was UnaryNextLinkToTarget
 	int							BaseTessellationSize;				// NAME 5: +0x14, BaseTessellationSize (registry, 16)
 	int							DisplacementMapSize;					// NAME 5: +0x18, DisplacementMapSize (registry, 256)
 	HeightMapClass *		HeightMap;									// NAME 3 agree qwen+sonnet; was Field: +0x1C, the ctor's argument

@@ -46,7 +46,7 @@ void FontSys::Unknown_6CCE60()
 	}
 	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
 		ColorInfoStruct *&color = Colors[ColorIndex];
-		float *rgb = (float *)&Unknown4A4;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
+		float *rgb = (float *)&TargetColor;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
 		rgb[0] = (float)color->RGB.X * 0.00392156f;
 		rgb[1] = (float)color->RGB.Y * 0.00392156f;
 		rgb[2] = (float)color->RGB.Z * 0.00392156f;
@@ -321,7 +321,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 				if (Colors[0] != NULL) {
 					Set_Opaque_Color(&CurrentColor, (float)Colors[0]->RGB.X * 0.00392156f, (float)Colors[0]->RGB.Y * 0.00392156f, (float)Colors[0]->RGB.Z * 0.00392156f);
 					Set_Opaque_Color(&SecondColor, (float)Colors[1]->RGB.X * 0.00392156f, (float)Colors[1]->RGB.Y * 0.00392156f, (float)Colors[1]->RGB.Z * 0.00392156f);
-					Unknown4A4 = CurrentColor;
+					TargetColor = CurrentColor;
 				}
 				for (int j = 0; j < 0xFF; j++) {
 					LetterRevealed[j] = 0;

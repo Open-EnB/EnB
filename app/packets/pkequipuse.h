@@ -33,7 +33,7 @@ public:
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	char Inventory;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Inventory='
 	char Slot;	// +0x11  // NAME 2 gen: the client's Print text 'Slot='
-	char Wireframe[0x2];	// +0x12	// NAME 3 agree qwen+sonnet; was Unknown12
+	char Wireframe[0x2];	// +0x12	// NAME 3 agree qwen+sonnet; was UnaryNextLinkToTarget
 };
 
 #endif

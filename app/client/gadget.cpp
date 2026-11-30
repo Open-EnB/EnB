@@ -51,7 +51,7 @@ KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event;
 class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);					// 0x4960C0  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: neutral
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (a model's highlight)  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_avsel.cpp's
 bool Unknown_496620(RenderObjClass *robj);							// 0x496620  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 3 agree qwen+sonnet [robj 3 agree qwen+sonnet, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
+bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 3 agree qwen+sonnet [robj 3 agree, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
@@ -1029,14 +1029,14 @@ void GadgetClass::Toggle_Unknown2C_00()
 
 
 
-static inline bool Is_Unknown2C_02_03(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 1: neutral (D10)
+static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 // 0x6609A0 (the flash's frame: a one-second pulse unless the gadget is held under the pointer)
 void GadgetClass::Update_Flash()
 {
 	FAIL_IF(!Flash) return;
 	float alpha = 1.0f;
 	bool pulse = true;
-	if (Is_Unknown2C_02_03(this)) {
+	if (Is_Hovered_Front(this)) {
 		if (Flash->Unknown0C) {
 			pulse = false;
 		} else {

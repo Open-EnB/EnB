@@ -66,7 +66,7 @@ public:
 	void Unknown_6D5170(RenderObjClass *object);										// 0x6D5170: the set-up both constructors end with  // NAME 1 [Unknown_6D5170, object]: neutral (D10)
 	void Unknown_6D6390();													// 0x6D6390  // NAME 1 [Unknown_6D6390]: neutral (D10)
 	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
-	void Set_Color(const Vector3 &color) { CurrentColor.Color = color; Unknown4A4 = CurrentColor; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Color(const Vector3 &color) { CurrentColor.Color = color; TargetColor = CurrentColor; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Set_Alpha(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 3 agree qwen+sonnet; was Unknown_Set_2FC: neutral (D10), as ui_manu.cpp's
 
 	void Unknown_6D5140();	// 0x6D5140: its +0x38 virtual, then Release_Ref  // NAME 1 [Unknown_6D5140]: neutral (D10)
@@ -150,7 +150,7 @@ public:
 	Vector3 Position;													// +0x47C: Info's +0x34 / +0x38 times 640 / 480 (0x6D5170, 0x6CDAB0), y moved per line by 0x6CF930  // NAME 3 agree qwen+sonnet; was Unknown47C: neutral (D10)
 	Vector3 Unknown488;													// +0x488: the effects' offset added to the position (SHAKE; 0x6D8650); zeroed by 0x6D5170  // NAME 1: neutral (D10)
 	FontStyleColorStruct CurrentColor;									// +0x494: 0x6D1010's color  // NAME 3 agree qwen+sonnet; was Unknown494: neutral (D10)
-	FontStyleColorStruct Unknown4A4;									// +0x4A4: a copy of +0x494 (0x6D1010)  // NAME 1: neutral (D10)
+	FontStyleColorStruct TargetColor;									// +0x4A4: a copy of +0x494 (0x6D1010)  // NAME 3 agree qwen+sonnet; was Unknown4A4: neutral (D10)
 	FontStyleColorStruct SecondColor;									// +0x4B4: Colors[1] as floats (0x6D5170, Change_Text)  // NAME 3 agree qwen+sonnet; was Unknown4B4: neutral (D10)
 	bool Unknown4C4;													// +0x4C4: Render clears it  // NAME 1: neutral (D10)
 	bool Unknown4C5;													// +0x4C5: Set_Transform / Set_Position clear it  // NAME 1: neutral (D10)

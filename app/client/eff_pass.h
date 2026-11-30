@@ -32,7 +32,7 @@ class CompositeMatrixMapperClass;
 class PassEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'PassEffect' (0xB92E30's list), and the helper 0x6EB9B0's "for PassEffect %d"
 {
 public:
-	PassEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1);	// 0x6ED6C0 (flag 0x80 set)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral]: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present
+	PassEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1);	// 0x6ED6C0 (flag 0x80 set)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet]: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EDB70 (Transform's translation)  // NAME 3 agree qwen+sonnet [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6EDC00 (the pass onto the model's render hook, the projections sized; FAIL_IF '!rend_hook' l.89)
 	virtual void Unknown_1C();							// +0x1C 0x6EE260 (the texture transforms from the camera; FAIL_IF '!Camera' l.196, '!texture' l.210 / l.238)

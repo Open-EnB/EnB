@@ -195,7 +195,7 @@ void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 {
 	FontSys *style = Get_Style(name);
 	style->CurrentColor.Color.X = color.X; style->CurrentColor.Color.Y = color.Y; style->CurrentColor.Color.Z = color.Z;
-	FontStyleColorStruct *c = &style->CurrentColor; style->Unknown4A4.Color.X = c->Color.X; style->Unknown4A4.Color.Y = c->Color.Y; style->Unknown4A4.Color.Z = c->Color.Z; style->Unknown4A4.Unknown0C = c->Unknown0C;
+	FontStyleColorStruct *c = &style->CurrentColor; style->TargetColor.Color.X = c->Color.X; style->TargetColor.Color.Y = c->Color.Y; style->TargetColor.Color.Z = c->Color.Z; style->TargetColor.Unknown0C = c->Unknown0C;
 }
 #pragma inline_depth()
 // 0x6D10B0 (exact with the colour typed as floats: the client copies the three dwords)

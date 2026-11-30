@@ -1244,7 +1244,7 @@ const SphereClass &GalaxyMapRenderSystemClass::Unknown_7AAB60(GalaxyMapClient *m
 
 	FAIL_IF(!robj) { return(sphere); }
 	FAIL_IF(!map) { return(sphere); }
-	Vector3 pos = Data->Unknown2C; pos *= Data->Scale;
+	Vector3 pos = Data->Position; pos *= Data->Scale;
 	pos = map->Unknown_7A5470(pos);
 	robj->Set_Position(pos);
 	std::vector<Vector3> points;
@@ -1407,7 +1407,7 @@ void GalaxyMapRenderSectorClass::Update_Position(GalaxyMapClient *map, const Vec
 
 
 	FAIL_IF(!robj) { return; }
-	Vector3 pos = map->Unknown_7A54F0(Data->Unknown28);
+	Vector3 pos = map->Unknown_7A54F0(Data->NextUpdateTime);
 	if (position) { *position = pos; }
 	pos += offset;
 	Matrix3D tm(pos);

@@ -475,9 +475,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		style->Unknown4C5 = false;
 
 
-		style->Unknown4A4.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->ColorIndex]->RGB.X)) * 0.00392156f;
-		style->Unknown4A4.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->ColorIndex]->RGB.Y)) * 0.00392156f;
-		float &z = style->Unknown4A4.Color[2]; z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)) * 0.00392156f;
+		style->TargetColor.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->ColorIndex]->RGB.X)) * 0.00392156f;
+		style->TargetColor.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->ColorIndex]->RGB.Y)) * 0.00392156f;
+		float &z = style->TargetColor.Color[2]; z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -501,9 +501,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
 		TPoint3D<int> mid(second->RGB.X + current->RGB.X, second->RGB.Y + current->RGB.Y, second->RGB.Z + current->RGB.Z); mid = mid / 2;
-		style->Unknown4A4.Color.X = (half.X * wave + mid.X) * 0.00392156f;
-		style->Unknown4A4.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
-		style->Unknown4A4.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
+		style->TargetColor.Color.X = (half.X * wave + mid.X) * 0.00392156f;
+		style->TargetColor.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
+		style->TargetColor.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -513,9 +513,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		style->Unknown4C5 = false;
 		const ColorInfoStruct *second = style->Colors[1];
 		float step = (float)delta * effect->Speed * 0.01f;
-		style->Unknown4A4.Color.X = Approach(style->Unknown4A4.Color.X, (float)second->RGB.X * 0.00392156f, step);
-		style->Unknown4A4.Color.Y = Approach(style->Unknown4A4.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
-		style->Unknown4A4.Color.Z = Approach(style->Unknown4A4.Color.Z, (float)second->RGB.Z * 0.00392156f, step);
+		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
+		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
+		style->TargetColor.Color.Z = Approach(style->TargetColor.Color.Z, (float)second->RGB.Z * 0.00392156f, step);
 		style->Unknown254[1] = 2;
 		Set_Complete(style, true);
 		break;
@@ -729,7 +729,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	strings " " (0xB6E948) and "..." (0xB750A8, appended while Unknown406 is set). The text texture is rebuilt through
 **	Unknown_6D8DC0 (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinXSpacing first (RANDLETTER, STAY).
 **
-**	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), Unknown4A4.Color
+**	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), TargetColor.Color
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
 **	Inline budget (FX, run 2026-11-21): Set_Complete is a file-local layer over the +0x404 stores; with it the client's

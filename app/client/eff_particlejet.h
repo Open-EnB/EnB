@@ -24,7 +24,7 @@ class ParticleEmitterClass;
 class ParticleJetEffectClass : public BinaryEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'ParticleJetEffect', which the helper 0x6EC950 makes
 {
 public:
-	ParticleJetEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *emitter, float min_lifetime);	// 0x6ECC50 (FAIL_IFs '!Emitter' l.18, 'ForwardVelocity < 0.01f' l.37)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral, emitter 1 neutral, min_lifetime 3 agree]: effect.ini's 'MinLifetime' / the base's, the helper's
+	ParticleJetEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *emitter, float min_lifetime);	// 0x6ECC50 (FAIL_IFs '!Emitter' l.18, 'ForwardVelocity < 0.01f' l.37)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet, emitter 1 neutral, min_lifetime 3 agree]: effect.ini's 'MinLifetime' / the base's, the helper's
 	virtual ~ParticleJetEffectClass();					// +0x00 0x6ECED0 (0x6ECEA0)
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6ECFF0 (the line's point closest to position)  // NAME 3 agree qwen+sonnet [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6ED130 (the lifetime fitted, the emitter into the scene; FAIL_IF l.72)

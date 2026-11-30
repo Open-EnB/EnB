@@ -25,7 +25,7 @@ class SegmentedLineClass;
 class LineEffectClass : public BinaryEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'LineEffect', which the helper 0x6EAC50 makes
 {
 public:
-	LineEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, SegmentedLineClass *line, float start_offset, float end_offset, int grow_time, int shrink_time, float grow_accel, float shrink_accel, float tiling_min_length);	// 0x6E5040 (FAIL_IF '!SegLineRObj' l.51)  // NAME 3 agree qwen+sonnet [start_offset .. tiling_min_length 2 builder, client .. cycle_time 1 neutral, line 1 neutral]: effect.ini's keys / the base's
+	LineEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, SegmentedLineClass *line, float start_offset, float end_offset, int grow_time, int shrink_time, float grow_accel, float shrink_accel, float tiling_min_length);	// 0x6E5040 (FAIL_IF '!SegLineRObj' l.51)  // NAME 3 agree qwen+sonnet [start_offset .. tiling_min_length 2 builder 3 agree qwen+sonnet, client .. cycle_time 1 neutral 3 agree qwen+sonnet, line 1 neutral]: effect.ini's keys / the base's
 	virtual ~LineEffectClass();							// +0x00 0x6E5600 (0x6E54E0)
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E5720 (the line's point closest to position)  // NAME 3 agree qwen+sonnet [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6E5960 (the line into the scene; FAIL_IF l.138)
