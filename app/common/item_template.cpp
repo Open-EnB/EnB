@@ -14,6 +14,7 @@
 #include "matrix3d.h"
 #include "vector4.h"
 #include "..\packets\pkitemba.h"
+#include "item_template.h"
 // 0x831340
 ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
 	const std::string &name, const std::string &m, const std::string &n) :

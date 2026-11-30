@@ -7,7 +7,7 @@
 #include "intersec.h"
 #include "layer.h"
 #include "g_assert.h"
-
+#include "ro_funcs.h"
 #include "part_emt.h"
 
 

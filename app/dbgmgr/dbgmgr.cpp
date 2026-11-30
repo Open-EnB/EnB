@@ -6,7 +6,7 @@
 #include "wwdebug.h"
 #include "wwmemlog.h"
 #include "..\shared\g_assert.h"
-
+#include "dbgmgr.h"
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC000 (message.h)
 void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC130 (message.h)
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (message.h)
