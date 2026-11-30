@@ -9,7 +9,7 @@
 
 // money.cpp's (not rebuilt), declared here only: in money.h / strconv_lib.h any new declaration moves
 // aux_roots.cpp's inline budget (six of its functions, TK5); the comparisons are free functions
-const char *Type_Name(MoneyClass value);	// 0x4F0AB0 (the value pushed, 8 bytes)
+#include "..\strconv_lib.h"
 bool operator==(const MoneyClass &a, const MoneyClass &b);	// 0x4F0600
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640 (MoneyClass's member != stands in elsewhere)
 

@@ -5,7 +5,7 @@
 #include "..\..\..\wwlib\nstrdup.h"
 
 // app\dbgmgr\dbgmgr.cpp's formatted debug output (0x509DC0; its header is not rebuilt yet)
-void Unknown_Debug_Printf(const char *format, ...);
+#include "..\..\dbgmgr\dbgmgr.h"
 
 // One interned string: the table's slots chain these (size 0xC)
 class PermStringEntryClass  // NAME 3 agree qwen+sonnet: describes what it does

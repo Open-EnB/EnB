@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+#include "fontmanager.h"
 
 // The buttons Unknown_54 makes: their models' names (0xB853D0)
 static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)

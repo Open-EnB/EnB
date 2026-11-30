@@ -12,7 +12,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+#include "fontmanager.h"
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
 static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 1: neutral (D10)

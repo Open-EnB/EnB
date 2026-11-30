@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>

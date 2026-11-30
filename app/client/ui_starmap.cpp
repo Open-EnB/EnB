@@ -27,13 +27,13 @@
 #include "galaxy_map_pip.h"
 #include "ui_starmap.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
-extern unsigned int Unknown_BE5F34;			// (gadget.cpp's: the event mask)
-extern KernelEventClass Unknown_BE5EB0;		// (gadget.cpp's: the last event)
+#include "fontmanager.h"
+#include "..\shared\ro_funcs.h"
+
 
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }
-bool Unknown_496240(RenderObjClass *robj, float opacity);	// 0x496240 (ro_funcs.cpp's)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)
+
+
 
 enum { UISTARMAP_PTR_SIZE = sizeof(RefCountPtr<StarmapInterface>) };	// (instantiates its friends: Create_Peek(this) is 0x7C9620, converted to the slot's RefCountPtr<InterfaceClass>)
 

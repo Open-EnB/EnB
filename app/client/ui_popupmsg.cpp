@@ -18,7 +18,7 @@
 
 #include "fontmanager.h"
 
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+#include "..\shared\ro_funcs.h"
 
 // gd_uimesh.cpp's button gadget (the screen's seven buttons)
 #include "gd_uimesh.h"
@@ -29,7 +29,7 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 // The character view: charview.h's CharacterViewClass
 #include "charview.h"
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
+
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.cpp's
 
 // The asset manager (*0xBFAEE0)

@@ -35,7 +35,7 @@
 #include "tutorial_manager.h"
 #define __UI_REGISTRATION_MEMBERS
 #include "ui_registration.h"
-extern FontManagerClass *TheFontManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+#include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
 extern const int Unknown_B08C90;  // NAME 1 [Unknown_B08C90]: 0xB08C90 (textgadg.h's flags)
@@ -152,14 +152,14 @@ static const char *PaymentTypeTexts[] = {  // NAME 1 [PaymentTypeTexts]: client 
 
 static const int DaysInMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };  // NAME 1 [DaysInMonth]: client .rdata 0xAF6F58 (0x5F9460)
 
-extern int Unknown_BE8AD4;  // NAME 1 [Unknown_BE8AD4]: 0xBE8AD4 (0x7CF190 zeroes it; the registration requests' last argument)
+#include "..\shared\ro_funcs.h"
 void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...);
-extern UIComboBoxClass *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (ui_combobox.cpp)
-extern FontStringFilesClass *Unknown_BE67BC;  // NAME 1: 0xBE67BC (fontdatabase.h's)
-extern const int Unknown_B08CBC;  // NAME 1 [Unknown_B08CBC]: 0x800, what 0x5F2D30 adds to the text gadgets' flags
-extern const int Unknown_B08CC0;  // NAME 1 [Unknown_B08CC0]: 0x1000
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);
-void Unknown_Debug_Printf(const char *format, ...);
+#include "..\dbgmgr\dbgmgr.h"
+
+
+
+
+
 
 
 // 0xB8139C: the account site's address, a literal in 0x5F2280 (it pushes the address; a static pointer is a load)

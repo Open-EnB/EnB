@@ -26,7 +26,7 @@
 #include "local_interface_sort.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-extern FontManagerClass *TheFontManager;
+#include "..\shared\ro_funcs.h"
 extern const int TextGadgetFlags;					// 0xB08C9C (8: or'ed with textgadg.h's Unknown_B08CAC for the name's gadget)  // NAME 3 agree qwen+sonnet [TheFontManager 1 neutral]; was Unknown_B08C9C: neutral (D10) / 0xBE67C4
 #include "..\shared\auth_product.h"
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_class.cpp's)
@@ -41,8 +41,8 @@ extern const int TextGadgetFlags;					// 0xB08C9C (8: or'ed with textgadg.h's Un
 
 
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, stage]; was unknown: as ui_manu.cpp's
+
+
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 
 static const char *Unknown_B8901C[] = { "button_shard00", "button_shard01", "button_shard02", "button_shard03", "button_shard04", "button_shard05", "skip", "name", "button_cancel", "exit" };	// NAME 1: neutral (D10)

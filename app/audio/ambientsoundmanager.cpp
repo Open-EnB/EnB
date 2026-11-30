@@ -9,7 +9,7 @@
 #include "..\..\wwmath\wwmath.h"
 #include "soundlib.h"
 
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // @0x433D00
 AmbientSoundManagerClass::AmbientSoundManagerClass(int num_channels) :

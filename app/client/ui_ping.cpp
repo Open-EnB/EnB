@@ -20,9 +20,9 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\message.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
+#include "..\shared\ro_funcs.h"
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: neutral
-RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj);	// 0x589CA0 (unknown_msgbox.cpp: the text of an element)
+#include "unknown_msgbox.h"
 
 inline RenderObjClass *UIPing_Peek_Model(ButtonGadgetClass *button) { return(button->RObj); }	// (an inline accessor: 0x5D85B0 loads the model in each branch)  // NAME 1: neutral
 // 0xB84410: the rows' labels

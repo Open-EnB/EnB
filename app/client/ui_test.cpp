@@ -10,7 +10,7 @@
 #include "fontdatabase.h"
 #include "..\..\wwlib\argv.h"
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 
 // 0x64F790
 UITestClass::UITestClass(UIViewClass *view, const LayerClass &layer) :

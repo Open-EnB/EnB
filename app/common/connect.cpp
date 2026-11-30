@@ -30,8 +30,8 @@ static PacketHeaderClass Header;
 #include <winsock.h>
 #include <stdio.h>
 
-void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
+#include "..\dbgmgr\dbgmgr.h"
+
 
 #include "network_ini.h"
 INIClass NetworkINIClass::Network_INI;	// 0xBE8EA8: network.ini (S: the assert l.395)
@@ -42,8 +42,8 @@ static unsigned long Local_IP = 0xFFFFFFFF;	// 0xBA82A8 (host order; 0 when the 
 bool Is_Local(const char *name);										// 0x821930  // NAME 2: what it does
 
 static unsigned short Next_Probe_Port = 3500;	// 0xBA82AC: the next port the manager factory probes  // NAME 3 agree qwen+sonnet; was Next_Port: what it holds
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+
+
 
 
 

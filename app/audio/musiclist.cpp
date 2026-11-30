@@ -5,7 +5,7 @@
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\..\wwaudio\WWAudio.h"
 #include "..\..\wwlib\random.h"
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // @0x437180
 MusicListClass::MusicListClass() :

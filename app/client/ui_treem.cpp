@@ -17,7 +17,7 @@
 #include "ui_treem.h"
 #include "..\audio\soundlib.h"
 
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+
 
 
 

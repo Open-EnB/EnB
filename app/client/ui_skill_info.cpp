@@ -13,11 +13,11 @@
 #include "dynamic_window_class.h"
 #include "local_interface_sort.h"
 #include "..\shared\g_assert.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10), as inv_trade_render.cpp declares it
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);				// 0x496AE0 (ro_funcs.cpp)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);			// 0x495FD0 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"
+
+
 bool Unknown_496110(RenderObjClass *robj, float r, float g, float b);				// 0x496110 (ro_funcs.cpp)
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);		// 0x496730 (ro_funcs.cpp)
+
 
 // A row of the window: an ability's name ('tsi01a_right') and its icon ('tsi01a_circle') (0x14 bytes; destructor 0x62CCC0)
 class UISkillInfoAbilityClass	// NAME 1: neutral (D10)

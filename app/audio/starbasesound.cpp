@@ -8,7 +8,7 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\client\ui_mesh.h"
 
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // the rooms' section names in starbasesounds<n>.ini, by channel (0xB6F73C)
 static const char *_RoomSectionNames[StarbaseSoundManagerClass::NUM_ROOMS] = {	// NAME 3 agree qwen+sonnet: what it holds

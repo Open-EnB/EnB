@@ -14,13 +14,13 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+#include "..\shared\ro_funcs.h"
 extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
 extern const int TextGadgetFlags;			// 0xB08C9C (8)  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+
+
 
 // The buttons Unknown_54 makes: their models' names (0xB8BA54), also the tooltips' keys
 static const char *Unknown_B8BA54[4] = { "CANCEL", "EXIT", "CONFIRM", "VALUE_BUTTON" };	// NAME 1: neutral (D10)
