@@ -87,4 +87,6 @@ public:
 	RefCountPtr<FontSys> DebugFont;								// +0x18: "DebugFont"  // NAME 3 agree qwen+sonnet: what it holds
 };
 
+extern FontManagerClass *TheFontManager;	// 0xBE67C4 (fontmanager.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 #endif //__FONTMANAGER_H
