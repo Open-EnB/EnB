@@ -441,3 +441,24 @@ bool StringEditClass::Move_Cursor(int delta)
 {
 	return(Set_Cursor_Position((Cursor - String) + delta));
 }
+
+// The text gadgets' flags (textgadg.h declares them; the gadgets hand them to StringEditClass's Flags): .rdata
+// 0xB08C90-0xB08CC4 lies after recustomization_cost.cpp's tables (0xB08C7C) and before wwudp's bandwidthaccounting.cpp
+// (0xB08CD4); of the common objects linked between them (sector_types.cpp ... weapontype.cpp) this is the one whose
+// class takes these flags (1 upper case, 2 lower, 4 digits, 8 letters, 0x10 both, 0x20 Chars refused, 0x40 enter,
+// 0x200 space). Defined after the code, which folds them (Process_Key's 0x40 is an immediate); other files read
+// them from memory.
+extern const int Unknown_B08C90 = 0x1;	// NAME 1 neutral: an upper-case flag by StringEditClass's Flags, readers not named
+extern const int Unknown_B08C94 = 0x2;	// NAME 1 neutral: a lower-case flag by StringEditClass's Flags, readers not named
+extern const int Unknown_B08C98 = 0x4;	// NAME 1 neutral: the digits flag, readers not named
+extern const int TextGadgetFlags = 0x8;	// NAME 2 builder: was Unknown_B08C9C (an old NAME 3 vote)
+extern const int Unknown_B08CA0 = 0x10;	// NAME 1 neutral: readers not named
+extern const int Unknown_B08CA4 = 0x20;	// NAME 1 neutral: no reader in the client (the Chars-refused flag)
+extern const int Unknown_B08CA8 = 0x40;	// NAME 1 neutral: the enter flag, readers not named
+extern const int Unknown_B08CAC = 0x80;	// NAME 1 neutral: readers not named
+extern const int Unknown_B08CB0 = 0x100;	// NAME 1 neutral: readers not named
+extern const int Unknown_B08CB4 = 0x200;	// NAME 1 neutral: the space flag, readers not named
+extern const int Unknown_B08CB8 = 0x400;	// NAME 1 neutral: readers not named
+extern const int Unknown_B08CBC = 0x800;	// NAME 1 neutral: readers not named
+extern const int Unknown_B08CC0 = 0x1000;	// NAME 1 neutral: readers not named
+extern const int TEXT_GADGET_FLAGS = 0x2C0;	// NAME 2 builder: the login boxes' flags; was Unknown_B08CC4 (an old NAME 3 vote)

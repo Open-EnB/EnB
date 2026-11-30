@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1334 | 665 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1333 | 664 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5276 | 3268 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18975 | 5515 |
+| 3 | two models agree, and the name follows the conventions | 6349 | 0 |
+| 2 | one namer's description of what it is or does | 5280 | 3268 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18974 | 5515 |
 
 ## For review (score 3 and below)
 
@@ -3025,17 +3025,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4960C0` | `app/client/gadget.cpp:1058` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gadget.cpp:1073` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/gadget.cpp:1075` | untagged neutral name |
-| 1 | `Unknown_B08C90` | `app/client/gadget.cpp:1127` | untagged neutral name |
-| 1 | `Unknown_B08C94` | `app/client/gadget.cpp:1128` | untagged neutral name |
-| 1 | `Unknown_B08C98` | `app/client/gadget.cpp:1129` | untagged neutral name |
-| 1 | `Unknown_B08CA0` | `app/client/gadget.cpp:1131` | untagged neutral name |
-| 1 | `Unknown_B08CA8` | `app/client/gadget.cpp:1132` | untagged neutral name |
-| 1 | `Unknown_B08CAC` | `app/client/gadget.cpp:1133` | untagged neutral name |
-| 1 | `Unknown_B08CB0` | `app/client/gadget.cpp:1134` | untagged neutral name |
-| 1 | `Unknown_B08CB4` | `app/client/gadget.cpp:1135` | untagged neutral name |
-| 1 | `Unknown_B08CB8` | `app/client/gadget.cpp:1136` | untagged neutral name |
-| 1 | `Unknown_B08CBC` | `app/client/gadget.cpp:1137` | untagged neutral name |
-| 1 | `Unknown_B08CC0` | `app/client/gadget.cpp:1138` | untagged neutral name |
 | 1 | `GadgetFlashStruct` | `app/client/gadget.h:49` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/gadget.h:51` | untagged neutral name |
 | 1 | `Clone` | `app/client/gadget.h:55` | neutral (D10) |
@@ -15939,6 +15928,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `I0C` | `app/common/skill_level_availability.h:43` | neutral: as I00 |
 | 1 | `Is_Bit06` | `app/common/skill_level_availability.h:49` | neutral (D10): a bool accessor (the client's word load, shr, test 1) |
 | 1 | `Unknown_42EB80` | `app/common/stredit.cpp:278` | untagged neutral name |
+| 1 | `Unknown_B08C90` | `app/common/stredit.cpp:451` | neutral: an upper-case flag by StringEditClass's Flags, readers not named |
+| 1 | `Unknown_B08C94` | `app/common/stredit.cpp:452` | neutral: a lower-case flag by StringEditClass's Flags, readers not named |
+| 1 | `Unknown_B08C98` | `app/common/stredit.cpp:453` | neutral: the digits flag, readers not named |
+| 1 | `Unknown_B08CA0` | `app/common/stredit.cpp:455` | neutral: readers not named |
+| 1 | `Unknown_B08CA4` | `app/common/stredit.cpp:456` | neutral: no reader in the client (the Chars-refused flag) |
+| 1 | `Unknown_B08CA8` | `app/common/stredit.cpp:457` | neutral: the enter flag, readers not named |
+| 1 | `Unknown_B08CAC` | `app/common/stredit.cpp:458` | neutral: readers not named |
+| 1 | `Unknown_B08CB0` | `app/common/stredit.cpp:459` | neutral: readers not named |
+| 1 | `Unknown_B08CB4` | `app/common/stredit.cpp:460` | neutral: the space flag, readers not named |
+| 1 | `Unknown_B08CB8` | `app/common/stredit.cpp:461` | neutral: readers not named |
+| 1 | `Unknown_B08CBC` | `app/common/stredit.cpp:462` | neutral: readers not named |
+| 1 | `Unknown_B08CC0` | `app/common/stredit.cpp:463` | neutral: readers not named |
 | 1 | `string` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
 | 1 | `flags` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
 | 1 | `chars` | `app/common/stredit.h:31` | neutral: parameter of maxlen |
@@ -16292,8 +16293,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `message` | `app/input/winmsg.h:22` | neutral (D10) |
 | 1 | `wparam` | `app/input/winmsg.h:22` | neutral (D10) |
 | 1 | `lparam` | `app/input/winmsg.h:22` | neutral (D10) |
-| 1 | `Unknown0000` | `app/kernel/kernel.cpp:92` | untagged neutral name |
-| 1 | `Unknown4074` | `app/kernel/kernel.cpp:93` | untagged neutral name |
 | 1 | `Unknown_Restore_Device` | `app/kernel/kernel.cpp:317` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:491` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/kernel/kernel.cpp:492` | untagged neutral name |
@@ -22363,6 +22362,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `skill_level_availability.h` | `app/common/skill_level_availability.h:19` | d24: header name assumed from the client's skill_level_availability.cpp |
 | 2 | `CLASS_QUALIFICATION_NOT_FOUND` | `app/common/skill_level_availability.h:61` | builder: parameter of ClassQualification |
 | 2 | `starbase_defs.h` | `app/common/starbase_defs.h:16` | d24: header name assumed from the client's starbase_defs.cpp |
+| 2 | `TextGadgetFlags` | `app/common/stredit.cpp:454` | builder: was Unknown_B08C9C (an old NAME 3 vote) |
+| 2 | `TEXT_GADGET_FLAGS` | `app/common/stredit.cpp:464` | builder: the login boxes' flags; was Unknown_B08CC4 (an old NAME 3 vote) |
 | 2 | `stredit.h` | `app/common/stredit.h:18` | d24: header name assumed from the client's stredit.cpp |
 | 2 | `Insert` | `app/common/stredit.h:34` | what it does |
 | 2 | `Chars` | `app/common/stredit.h:51` | what it holds |
@@ -24161,6 +24162,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `String_Tokenize` | `app/shared/unknown_4fac20.h:59` | what it does |
 | 2 | `Set_Font` | `app/shared/unknown_font_split_string.h:32` | what it does |
 | 2 | `Font` | `app/shared/unknown_font_split_string.h:38` | what it holds |
+| 2 | `new` | `app/shared/unknown_new.cpp:7` | builder: the standard placement form |
+| 2 | `p` | `app/shared/unknown_new.cpp:7` | builder: parameter of new |
 | 2 | `object` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `callback` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `extent` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
@@ -25188,7 +25191,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `event` | `app/client/gadget.cpp:442` | agree qwen+sonnet |
 | 3 | `mask` | `app/client/gadget.cpp:463` | agree qwen+sonnet |
 | 3 | `Is_Hovered_Front` | `app/client/gadget.cpp:1032` | agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10) |
-| 3 | `TextGadgetFlags` | `app/client/gadget.cpp:1130` | agree qwen+sonnet; was Unknown_B08C9C |
 | 3 | `Model` | `app/client/gadget.h:54` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Indicator` | `app/client/gadget.h:56` | agree qwen+sonnet: neutral (D10) |
 | 3 | `mask` | `app/client/gadget.h:63` | agree qwen+sonnet: slot +0x34 masks its argument with it |
@@ -30628,7 +30630,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 4 |
-| kind not stated (old form) | 665 |
+| kind not stated (old form) | 664 |
 | rtti | 2 |
 | string | 6 |
 | thunk | 25 |
