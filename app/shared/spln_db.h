@@ -145,7 +145,7 @@ public:
 	const char *			Get_First_Name(void);
 	const char *			Get_Next_Name(void);
 // NAME 2: polls the mailslot and reloads when an editor wrote to it (0x486AD0)
-	bool						Update(void);
+	bool						Check_Mailslot(void);	// NAME 5 thunk probable; was Update
 // NAME 2: lookups by key (0x486C40, 0x486CE0), by curve (0x486C90)
 	SplineEntryClass *	Find(unsigned int key, int unused = 0);		// NAME 1 [unused]: ret 8 in the client (0x486C40), as the lookup by name
 	SplineEntryClass *	Find(Curve1DClass *curve, int unused = 0);	// NAME 1 [unused]: ret 8 in the client (0x486C90)

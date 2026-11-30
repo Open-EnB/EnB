@@ -36,7 +36,7 @@ public:
 	virtual ~UIAvatarDialogClass();						// 0x552310 (G_ASSERT 'State == UI_CLOSED' l.85)
 	virtual void Unknown_54();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)
 	virtual void Activate();							// +0x58 0x552980 (opens: the answers shown, the avatar in the PIP over 'PICTURE', 'message_1.wav')  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x552C20 (closes; the PIP's model off)
+	virtual void Deactivate();							// +0x5C 0x552C20 (closes; the PIP's model off)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)
 	virtual bool Process_Input(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 

@@ -206,7 +206,7 @@ void ClientTaskClass::Wait_For_Redirect()
 {
 	G_ASSERT(Mode == MODE_WAIT_FOR_REDIRECT);
 	if (Client) {
-		Client->Unknown_64();
+		Client->Render();
 	}
 
 	if (Master_Connection && !Master_Connection->Is_Dead()) {
@@ -236,7 +236,7 @@ void ClientTaskClass::Wait_For_Redirect()
 void ClientTaskClass::Redirect(unsigned long ip, unsigned short port)
 {
 	G_ASSERT(Mode == MODE_WAIT_FOR_REDIRECT);
-	Client->Open_Connection(ip, port);
+	Client->Connect(ip, port);
 	LoginPacketClass packet(Ticket, ArgvClass().Find("-GM_NAME"), 0);
 	Client->Send_Packet(&packet);
 	Set_Mode(MODE_SECTOR);
@@ -262,7 +262,7 @@ void ClientTaskClass::Sector()
 {
 	G_ASSERT(Mode == MODE_SECTOR);
 	G_ASSERT(Client);
-	switch (Client->Do_Frame(Is_Focused())) {
+	switch (Client->Do_Frame(Has_Focus())) {
 		case 0:
 			Unknown_7CA2D0()->Unknown_7CB6F0(0);
 			break;
@@ -327,7 +327,7 @@ void ClientTaskClass::Render()
 {
 	G_ASSERT(Client);
 	if (Mode == MODE_SECTOR || Client->LoadingView->Unknown68) {
-		Client->Unknown_64();
+		Client->Render();
 	}
 }
 

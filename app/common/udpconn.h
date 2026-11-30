@@ -126,7 +126,7 @@ public:
 	virtual ~CordMgrTask(); public:		// +0x04 0x82DD70 / 0x82DDA0: deletes it  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Run();					// +0x30 0x82DF90 ('CordMgr::Run')
 	virtual int Get_Interval();			// +0x34 0x82E020 (100 ms)
-	virtual bool Delete_On_Remove();	// +0x44 0x82DE30 (false)
+	virtual bool Should_Delete();	// +0x44 0x82DE30 (false)	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	static CordMgrTask *Init();	// 0x82DE50: the task (added to the kernel) and the CordMgr, once  // NAME 2: what it does
 	static CordMgr *Get_Mgr();			// 0x82DF40  // NAME 2: what it returns

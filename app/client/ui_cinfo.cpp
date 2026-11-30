@@ -120,13 +120,13 @@ void CharacterInfoInterface::Activate()
 }
 
 // 0x573D50
-void CharacterInfoInterface::Unknown_5C()
+void CharacterInfoInterface::Deactivate()
 {
 	if (Active) {
 		UnknownB0 = UnknownAC;
 		Unknown_573E80(0);
 		Unknown_BE67C4->Remove(InterfaceMesh->InterfaceMesh);
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 
@@ -230,16 +230,16 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 	FontSys *font = NULL;
 	switch (UnknownAC) {
 	case 1:
-		UnknownB4->Unknown_5C();
+		UnknownB4->Deactivate();
 		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		break;
 	case 2:
 		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
-		UnknownB8->Unknown_5C();
+		UnknownB8->Deactivate();
 		break;
 	case 3:
 		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
-		UnknownBC->Unknown_5C();
+		UnknownBC->Deactivate();
 		break;
 	}
 	if (font) {

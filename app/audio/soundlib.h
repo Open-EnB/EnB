@@ -89,7 +89,7 @@ public:
 	static void Set_Listener_Transform(const Matrix3D &tm);				// 0x43FA20  // NAME 2 net7: SoundSceneClass's
 	static Matrix3D Get_Listener_Transform();								// 0x43FA50  // NAME 2 net7: SoundSceneClass's
 	static void Flush_Playlist();												// 0x43FA80  // NAME 2 net7: WWAudioClass's
-	static void Update();														// 0x43FAA0: volumes eased to the options, then the frame  // NAME 2: what it does
+	static void On_Frame_Update();														// 0x43FAA0: volumes eased to the options, then the frame	// NAME 5 thunk probable; was Update
 	static void Apply_Volumes();												// 0x43FD70  // NAME 2: what it does
 	static void Load(const char *filename);								// 0x43FE30  // NAME 2: what it does
 

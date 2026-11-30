@@ -641,11 +641,11 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		if (CurrentView == MainView || CurrentView == Unknown135C) {
 			PDAWindow->Unknown_7C(inner, 1);
 			ChatPanel->Unknown_7C(inner, 1);
-			if (MainView) MainView->Unknown34->Unknown_5C();
-			if (Unknown135C) Unknown135C->Unknown34->Unknown_5C();
+			if (MainView) MainView->Unknown34->Deactivate();
+			if (Unknown135C) Unknown135C->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
-			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Unknown_5C();
-			if (Unknown135C && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4 && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Unknown_5C();
+			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Deactivate();
+			if (Unknown135C && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4 && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
 			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
@@ -672,7 +672,7 @@ void SpaceClientClass::Process_Packets()
 
 	UnknownPacketBaseClass *packet;
 	while ((packet = ((BufferedConnectionClass *)Connection)->Peek()) != NULL) {
-		if (Task->Is_Focused() && LoadingView->Unknown68) {
+		if (Task->Has_Focus() && LoadingView->Unknown68) {
 			LoadingView->Render(true);
 		}
 		if (!packet->Process_Packet(this)) {
@@ -755,14 +755,14 @@ void SpaceClientClass::Unknown_7429B0()
 		FAIL_IF(!dialog) return;
 		int button = dialog->Unknown_5890B0("YES_NO");
 		if (button == 1) {
-			dialog->Unknown_5C();
+			dialog->Deactivate();
 			Unknown1378 = 0;
 			Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), "/resetship", 4, NULL));
 
 			return;
 		} else if (button > 1) {
 
-			dialog->Unknown_5C();
+			dialog->Deactivate();
 			Unknown1378 = 0;
 		}
 	}
@@ -779,7 +779,7 @@ public:
 extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
 extern int Unknown_BE350C;								// NAME 1: neutral (D10): Do_Frame sets it to the base's toggled +0x1128 for the frame
 extern unsigned int Unknown_BE5F34;						// gadget.cpp's: Do_Frame takes up to 20 more events while it has 0x1100
-unsigned int Unknown_Get_Ticks();						// 0x4A3B40, the aux-data clock (unknown_root.h)
+unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 void Unknown_42EDB0();									// NAME 1 [Unknown_42EDB0]: neutral (D10) (input.cpp's neighbourhood), as tsk_login.cpp
 bool Unknown_42EA80(KernelEventClass *event);			// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp), as tsk_login.cpp
@@ -829,7 +829,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	int saved = Unknown_BE350C;
 	Unknown_BE350C = Unknown1128 ^ 1; Unknown1128 = Unknown_BE350C;
 	Unknown12D4 = 0;
-	Unknown10BC = Unknown_Get_Ticks();
+	Unknown10BC = Get_Milliseconds();
 
 	// input
 	if (focused) {
@@ -867,7 +867,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 			Bridge->Do_Frame((CameraClass *)MainView->Unknown_7C());
 		}
 		if (CurrentView == MainView) {
-			MainView->Unknown_512A00();
+			MainView->Update_Radar();
 		}
 		if (Unknown12BC && Unknown12BC->Unknown_04()) {
 			delete Unknown12BC;
@@ -892,7 +892,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		UIViewClass *view = (CurrentView && CurrentView == Unknown135C) ? Unknown135C : MainView;
 		if (view->Get_Unknown34()->Unknown_5890B0(NULL) > 0) {
 			Unknown12D4 = 1;
-			MainView->Get_Unknown34()->Unknown_5C();
+			MainView->Get_Unknown34()->Deactivate();
 			Unknown1388 = false;
 		}
 	}
@@ -1440,7 +1440,7 @@ void SpaceClientClass::Unknown_745E40(int move_direction, bool fixed_speed)
 // 0x74B5E0 (0x639630, 0x63A100)
 bool SpaceClientClass::Unknown_74B5E0()
 {
-	return(Task->Is_Focused());
+	return(Task->Has_Focus());
 }
 
 // 0x74B600 (cpacket.cpp: mode change 76, mode 0)
@@ -2097,7 +2097,7 @@ void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleCl
 void SpaceClientClass::Unknown_744E70(bool arg)
 {
 	if (!(CurrentView != NULL && CurrentView == Unknown135C) && !arg) {
-		ClientObjectClass *target = MainView->Unknown_5C();
+		ClientObjectClass *target = MainView->Get_Target_Object();
 
 
 
@@ -2176,7 +2176,7 @@ void SpaceClientClass::Unknown_745080()
 
 
 
-ClientObjectClass *SpaceClientClass::Get_Target() { return(MainView->Unknown_5C()); }	// 0x744FE0 (called only from other files)
+ClientObjectClass *SpaceClientClass::Get_Target() { return(MainView->Get_Target_Object()); }	// 0x744FE0 (called only from other files)
 // 0x745000
 void SpaceClientClass::Unknown_745000(int base_asset)
 {
@@ -2753,7 +2753,7 @@ bool SpaceClientClass::Unknown_747510(const char *text)
 	G_ASSERT(Connection);
 	if (Connection) {
 		if (strcmp(text, "/group invite") == 0) {
-			ClientObjectClass *target = MainView->Unknown_5C();
+			ClientObjectClass *target = MainView->Get_Target_Object();
 			if (target) {
 				Connection->Send_Packet(&ActionPacketClass(AvatarID, 10, target->Get_Game_ID(), 0));
 				return(true);
@@ -2770,7 +2770,7 @@ bool SpaceClientClass::Unknown_747510(const char *text)
 			return(true);
 		}
 		if (strcmp(text, "/group kick") == 0) {
-			ClientObjectClass *target = MainView->Unknown_5C();
+			ClientObjectClass *target = MainView->Get_Target_Object();
 			if (target) {
 				Connection->Send_Packet(&ActionPacketClass(AvatarID, 15, target->Get_Game_ID(), 0));
 				return(true);
@@ -4477,7 +4477,7 @@ void Unknown_74CA90(const char *filename)
 
 #include "aux_roots_send.h"			// DeltaHullClass (0x7518A0)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
-bool SpaceClientClass::Unknown_74D570()
+bool SpaceClientClass::Is_In_Group()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
 	if (group && group->Unknown70) {
@@ -4490,7 +4490,7 @@ bool SpaceClientClass::Unknown_74D570()
 }
 
 // 0x74D690 (the player leads its group: GroupInfo.IsGroupLeader)
-bool SpaceClientClass::Unknown_74D690()
+bool SpaceClientClass::Is_Group_Leader()
 {
 	AuxDataName name("GroupInfo"); DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(AuxData, name);
 	return(group && group->Unknown70 && group->IsGroupLeader.Value);
@@ -4515,7 +4515,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *co);	// 0x70BAC0 (cdecl; 0x74D780 skips such an object)  // NAME 1 [client, co]: what 0x74D780 passes
 
 // 0x74D780
-bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
+bool SpaceClientClass::Is_PVP_Attackable(ClientObjectClass *co)
 {
 
 	FAIL_IF(!co) return(false);
@@ -4528,7 +4528,7 @@ bool SpaceClientClass::Unknown_74D780(ClientObjectClass *co)
 	if (Unknown_70BAC0(this, co)) {
 		return(false);
 	}
-	return(Is_In_PVP() && co->Unknown_6F5ED0());
+	return(Is_In_PVP() && co->Is_In_PVP());
 }
 
 
@@ -4543,7 +4543,7 @@ bool SpaceClientClass::Is_In_PVP() const
 {
 	ClientObjectClass *co = const_cast<SpaceClientClass *>(this)->Get_Avatar();
 	FAIL_IF(!co) return(false);
-	return(co->Unknown_6F5ED0());
+	return(co->Is_In_PVP());
 }
 
 bool SpaceClientClass::Unknown_74D8B0(ClientObjectClass *co)	// 0x74D8B0
@@ -4772,7 +4772,7 @@ void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int ty
 		}
 		case 1:
 			if (ChatPanel) {
-				ChatPanel->Unknown_56BAA0(1, message.c_str());
+				ChatPanel->Show_Message_Button(1, message.c_str());
 				Unknown11AC[1].push_back(id);
 			}
 			break;
@@ -4812,103 +4812,103 @@ void SpaceClientClass::Unknown_74EDB0()
 	int button;
 	button = dialog->Unknown_5890B0("GUILD_LEADER_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), true));
 		changed = true;
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_PROMOTE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Unknown1138(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_NEWLEADER_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Unknown1138(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_DEMOTE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Unknown1138(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_REMOVE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Unknown1138(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_LEAVE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_DISBAND_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_RECRUIT_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), true));
 		changed = true;
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DISBAND_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_REMOVE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_PROMOTE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DEMOTE_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Unknown1138(), Unknown119C.c_str()));
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_RENAME_CONFIRM");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Unknown1138(), ""));
 		changed = true;
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 	if (changed && ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
@@ -4987,7 +4987,7 @@ void SpaceClientClass::Unknown_74F5C0()
 		if (button <= 0) {
 			Unknown_750210();
 		} else {
-			dialog->Unknown_5C();
+			dialog->Deactivate();
 			std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 1 [timedlist]: 0x74EB00's queue
 
 
@@ -5053,7 +5053,7 @@ void SpaceClientClass::Unknown_74FA30()
 			}
 			timedlist.erase(it);
 			confirmedlist.pop_front();
-			dialog->Unknown_5C();
+			dialog->Deactivate();
 		}
 	}
 }
@@ -5080,7 +5080,7 @@ void SpaceClientClass::Unknown_74FEC0()
 			timedlist.erase(it);
 			confirmedlist.pop_front();
 			if (confirmedlist.empty()) {
-				chat_panel->Unknown_56BAA0(0, NULL);
+				chat_panel->Show_Message_Button(0, NULL);
 			}
 		}
 	}
@@ -5191,7 +5191,7 @@ void SpaceClientClass::Unknown_750800()
 			} (void)timedlist.size();
 			Send_Packet(&ConfirmedActionResponsePacket(Get_Avatar_ID(), id, true));
 		}
-		panel->Unknown_56BAA0(0, NULL);
+		panel->Show_Message_Button(0, NULL);
 	}
 }
 
@@ -5291,11 +5291,11 @@ void SpaceClientClass::Unknown_750C20(int index)
 	for (unsigned i = 0; i < count; i++) {
 		EffectClass *effect = Unknown_6E9490(desc_id, 0, duration, i * interval - delay + Unknown10BC, this, scale, hsv_shift, speedup, -1, 0);
 		if (effect) {
-			UnaryEffectClass *unary = effect->Unknown_10();
+			UnaryEffectClass *unary = effect->As_Unary_Effect();
 			if (unary) {
 				unary->Set_Source_Object_ID(Get_Avatar_ID());
 			} else {
-				BinaryEffectClass *binary = effect->Unknown_14();
+				BinaryEffectClass *binary = effect->As_Binary_Effect();
 				if (binary) {
 					if (target) {
 						binary->Set_Target_Object_ID(Get_Avatar_ID());
@@ -5413,11 +5413,11 @@ void SpaceClientClass::Unknown_751660()
 	FAIL_IF(!dialog) return;
 	int button = dialog->Unknown_5890B0("SPEND_BUDDY_POINTS");
 	if (button == 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 		Send_Packet(&SpendReferralPointPacketClass(Unknown14F4));
 		Unknown14F4 = 0;
 	} else if (button > 1) {
-		dialog->Unknown_5C();
+		dialog->Deactivate();
 	}
 }
 
@@ -5491,7 +5491,7 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 	DurationClass base(0);
 	from->Unknown_0C(buf);
 	buf.Seek(0);
-	to->Unknown_10(buf, base);
+	to->Peek_Inv_Data(buf, base);
 	to->Unknown_1C();
 }
 
@@ -5747,10 +5747,10 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)
 // 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
 // NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
 // 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
-void SpaceClientClass::Unknown_64()
+void SpaceClientClass::Render()
 {
 	ThreadClass::Switch_Thread();
-	if (Task->Is_Focused() && LoadingView->Unknown68) {
+	if (Task->Has_Focus() && LoadingView->Unknown68) {
 		ChatPanelInterface *panel = ChatPanel.Peek();
 		if (panel) {
 			panel->Unknown_5685C0();
@@ -5758,7 +5758,7 @@ void SpaceClientClass::Unknown_64()
 		LoadingView->Render(true);
 		if (MusicManager) {
 			MusicManager->Update(MusicManagerClass::MUSIC_THEME_WANDER, 0, 0, 8);
-			SoundLibrary::Update();
+			SoundLibrary::On_Frame_Update();
 		}
 		if (SectorSound) {
 			delete SectorSound;
@@ -5817,7 +5817,7 @@ void SpaceClientClass::Unknown_64()
 		float z = tm[2][3];
 		SectorSound->Update(Unknown10BC, z);
 	}
-	SoundLibrary::Update();
+	SoundLibrary::On_Frame_Update();
 }
 
 #include "..\packets\pkstarbasetow.h"	// StarbaseRequestPacketClass (0x8A2D70): 0x74B680, 0x74BA30

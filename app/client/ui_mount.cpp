@@ -72,10 +72,10 @@ void UIMountClass::Activate()
 }
 
 // 0x5C7600
-void UIMountClass::Unknown_5C()
+void UIMountClass::Deactivate()
 {
 	Hide();
-	UIInvClass::Unknown_5C();
+	UIInvClass::Deactivate();
 }
 
 

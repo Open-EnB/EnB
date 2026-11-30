@@ -56,7 +56,7 @@ public:
 	DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 1 [view, scene, ini]: what 0x50C690 passes
 	virtual ~DebrisInterfaceClass();					// 0x53D840 (deleting 0x53D7D0)
 	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x53D9A0: the base's, then the shown field out
+	virtual void Deactivate();							// +0x5C 0x53D9A0: the base's, then the shown field out	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)
 	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 1 [ini]: InterfaceClass's

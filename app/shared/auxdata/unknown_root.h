@@ -62,6 +62,6 @@ public:
 };
 
 // The aux-data clock 0x4A3B40: milliseconds since its first call (timeGetTime).
-unsigned int Unknown_Get_Ticks();
+unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 #endif //__UNKNOWN_ROOT_H

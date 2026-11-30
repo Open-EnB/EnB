@@ -93,7 +93,7 @@ bool ShipCustDescClass::Read(LinearBuffer *buffer)
 }
 
 // 0x4F6510
-int ShipCustDescClass::Get_Size()
+int ShipCustDescClass::Get_Encoded_Size()
 {
 	return(0xC2);
 }

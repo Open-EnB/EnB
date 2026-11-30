@@ -28,7 +28,7 @@ public:
 	virtual ~ClientLegoRootClass(void);								// 0x7324F0 (scalar deleting 0x7324C0)
 
 	virtual void Unknown_1C(void);									// +0x1C 0x732650: the aux data's changes first
-	virtual void Notify_Parent(void);								// +0x48 0x732750: the object gets the radius (its slot +0x34)
+	virtual void On_Radius_Changed(void);								// +0x48 0x732750: the object gets the radius (its slot +0x34)	// NAME 5 thunk confirmed; was Notify_Parent
 
 	void Unknown_732690(void);									// 0x732690 (co.cpp's destructor): every lego off the root  // NAME 1: neutral (D10)
 	void Update(void);												// 0x732790: the client's asserts '!AuxData', '!AuxData->Is_Valid()'  // NAME 2: what it does

@@ -18,7 +18,7 @@ public:
 	virtual ~UIRadioEntryClass();						// 0x5E6330
 	virtual void Unknown_54();							// +0x54 0x5E63C0 ('cht04': the buttons 'EXIT', 'TEXT_FIELD00', 'TEXT_FIELD01', 'BUTTON02', 'BUTTON03', the text boxes)
 	virtual void Activate();							// +0x58 0x5E6610  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5E66E0
+	virtual void Deactivate();							// +0x5C 0x5E66E0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5E6700 (every frame: the text boxes; enter moves on, then sends)
 	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E6A20(int key);						// 0x5E6A20 (cancel or OK per state)  // NAME 1 [key]: what 0x5E6840 passes

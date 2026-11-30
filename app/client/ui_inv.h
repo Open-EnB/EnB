@@ -28,7 +28,7 @@ public:
 	UIInvClass(SpaceClientClass *client, int kind);				// 0x59F3D0 (the kind into +0xBC: the trade window passes 7)  // NAME 1 [client]: neutral; NAME 2 [kind]: what it chooses
 	virtual ~UIInvClass();								// 0x59F940 (deleting 0x59F440)
 	virtual void Unknown_54();							// 0x59F470 (InvType and the flags by the kind; G_ASSERT 'InvType != INV_NONE' l.306)
-	virtual void Unknown_5C();							// 0x59FD70 (the transaction cancelled, then the base's)
+	virtual void Deactivate();							// 0x59FD70 (the transaction cancelled, then the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x59FDA0 (the transaction's steps)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x59FD00 (FAIL_IF '!InvTransaction' l.383)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual SlotDataClass *Unknown_88();				// 0x59FA00 (a new InvDataClass of InvType)

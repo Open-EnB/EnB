@@ -88,9 +88,9 @@ void DebrisInterfaceClass::Activate()
 }
 
 // 0x53D9A0
-void DebrisInterfaceClass::Unknown_5C()
+void DebrisInterfaceClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	Fields[Mode]->Remove();
 }
 
@@ -155,7 +155,7 @@ bool DebrisInterfaceClass::Process_Input(int key)
 	switch (key) {
 		case 0:
 			if (Active) {
-				Unknown_5C();
+				Deactivate();
 			} else {
 				Activate();
 			}

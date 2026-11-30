@@ -61,16 +61,16 @@ UIGroupFindClass::UIGroupFindClass(SpaceClientClass *client) :
 // 0x599080
 UIGroupFindClass::~UIGroupFindClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x599260
 void UIGroupFindClass::Unknown_54()
 {
-	if (Unknown_98("tsi25a", "fa_tsi25a.ini")) {
+	if (Load_Interface_Mesh("tsi25a", "fa_tsi25a.ini")) {
 		int i;
 		for (i = 0; i < 4; i++) {
 			Unknown0A8[i] = Add_Button(i + 1, Unknown_B7FB40[i], NULL);
@@ -93,7 +93,7 @@ void UIGroupFindClass::Unknown_54()
 			Unknown0D8[i].Level = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0xF, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -132,12 +132,12 @@ UIGroupFindPlayerInfoClass::~UIGroupFindPlayerInfoClass()
 
 
 // 0x599880
-void UIGroupFindClass::Unknown_5C()
+void UIGroupFindClass::Deactivate()
 {
 	if (Active) {
 		Unknown_599D00();
 		Unknown_599E60();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 
 
 
@@ -161,7 +161,7 @@ bool UIGroupFindClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 2:
 		case 3:
@@ -187,7 +187,7 @@ bool UIGroupFindClass::Process_Input(int key)
 // 0x599B10
 void UIGroupFindClass::Unknown_599B10(int count)
 {
-	Slider->Unknown_66FA90((float)count, 8.0f, true);
+	Slider->Set_Range((float)count, 8.0f, true);
 	Unknown_599B80();
 }
 
@@ -290,13 +290,13 @@ void UIGroupFindClass::Unknown_59A1D0()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
 		if (Unknown0B8[i]->Is_Over(x, y)) {
-			Unknown0D8[i].Name->Unknown_6CE910(true);
-			Unknown0D8[i].Class->Unknown_6CE910(true);
-			Unknown0D8[i].Level->Unknown_6CE910(true);
+			Unknown0D8[i].Name->Set_Has_Focus(true);
+			Unknown0D8[i].Class->Set_Has_Focus(true);
+			Unknown0D8[i].Level->Set_Has_Focus(true);
 		} else {
-			Unknown0D8[i].Name->Unknown_6CE910(false);
-			Unknown0D8[i].Class->Unknown_6CE910(false);
-			Unknown0D8[i].Level->Unknown_6CE910(false);
+			Unknown0D8[i].Name->Set_Has_Focus(false);
+			Unknown0D8[i].Class->Set_Has_Focus(false);
+			Unknown0D8[i].Level->Set_Has_Focus(false);
 		}
 	}
 }

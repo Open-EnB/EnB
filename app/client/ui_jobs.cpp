@@ -97,7 +97,7 @@ UIJobsClass::~UIJobsClass()
 {
 	G_ASSERT(State == UI_CLOSED);
 	if (Unknown0AC) {
-		Unknown0AC->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Unknown0AC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	Unknown0B0 = NULL;
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
@@ -138,7 +138,7 @@ void UIJobsClass::Unknown_54()
 	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
 	Unknown0AC = new GadgetSlider(false);
-	Unknown0AC->Unknown_66E460(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
+	Unknown0AC->Attach(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(Unknown0AC, 0x16, View, 1, 0);
 	Unknown_5BB4F0(Unknown0AC);
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
@@ -188,7 +188,7 @@ void UIJobsClass::Activate()
 }
 
 // @0x5A2480
-void UIJobsClass::Unknown_5C()
+void UIJobsClass::Deactivate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_OPEN) {
@@ -197,8 +197,8 @@ void UIJobsClass::Unknown_5C()
 			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC60();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 9, 0));
-		Unknown0B0->Unknown_5C();
-		Unknown5BB320Class::Unknown_5C();
+		Unknown0B0->Deactivate();
+		Unknown5BB320Class::Deactivate();
 		sclient->Unknown_744560(0x1C);
 	}
 }
@@ -486,15 +486,15 @@ void UIJobsClass::Unknown_5A2C50()
 void UIJobsClass::Unknown_5A2FB0(int row)
 {
 	if (Unknown0CC == Unknown0B4 + row) {
-		Unknown14C[row].Type->Unknown_6CE910(true);
-		Unknown14C[row].Level->Unknown_6CE910(true);
-		Unknown14C[row].Sponsor->Unknown_6CE910(true);
-		Unknown14C[row].Reward->Unknown_6CE910(true);
+		Unknown14C[row].Type->Set_Has_Focus(true);
+		Unknown14C[row].Level->Set_Has_Focus(true);
+		Unknown14C[row].Sponsor->Set_Has_Focus(true);
+		Unknown14C[row].Reward->Set_Has_Focus(true);
 	} else {
-		Unknown14C[row].Type->Unknown_6CE910(false);
-		Unknown14C[row].Level->Unknown_6CE910(false);
-		Unknown14C[row].Sponsor->Unknown_6CE910(false);
-		Unknown14C[row].Reward->Unknown_6CE910(false);
+		Unknown14C[row].Type->Set_Has_Focus(false);
+		Unknown14C[row].Level->Set_Has_Focus(false);
+		Unknown14C[row].Sponsor->Set_Has_Focus(false);
+		Unknown14C[row].Reward->Set_Has_Focus(false);
 	}
 }
 
@@ -546,7 +546,7 @@ void UIJobsClass::Unknown_5A32B0()
 // @0x5A3390
 void UIJobsClass::Unknown_5A3390(int count)
 {
-	Unknown0AC->Unknown_66FA90((float)count, 10.0f, true);
+	Unknown0AC->Set_Range((float)count, 10.0f, true);
 	Unknown_5A3400();
 }
 
@@ -572,10 +572,10 @@ void UIJobsClass::Unknown_5A3440(int category)
 		int id = Unknown_5A45A0(i);
 		if (Unknown0D4 == i) {
 			Unknown0F8[id]->Unknown2C_0B = true;
-			Unknown0F8[id]->Unknown_6603A0(false, NULL);
+			Unknown0F8[id]->Start_Flashing(false, NULL);
 		} else {
 			Unknown0F8[id]->Unknown2C_0B = false;
-			Unknown0F8[id]->Unknown_6607D0();
+			Unknown0F8[id]->Stop_Flashing();
 		}
 	}
 	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JNEWS00", InterfaceMesh->Peek_Mesh_Object()));

@@ -140,7 +140,7 @@ void UIVaultClass::Unknown_54()
 			Buttons3[i] = new ButtonGadgetClass(robj, 0x55, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons3[i], "UI_VAULT", VaultButtonNames[i]);
-		Buttons3[i]->Unknown_65FFA0(first);
+		Buttons3[i]->Set_Sort_Order(first);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons3[i], i + 37, View, 1, 0);
 	}
@@ -153,8 +153,8 @@ void UIVaultClass::Unknown_54()
 	Filter->Set_Label("Filter");
 	Unknown_62F620(FilterName.c_str());
 	GadgetInvSlider *slider = new GadgetInvSlider(this, NULL);
-	slider->Unknown_65FFA0(first);
-	slider->Unknown_66E460(InterfaceMesh, false, 0);
+	slider->Set_Sort_Order(first);
+	slider->Attach(InterfaceMesh, false, 0);
 	slider->Unknown_66A300(6, 6);
 	Unknown64.Unknown_6870E0(slider, 0x29, View, 1, 0);
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
@@ -182,14 +182,14 @@ void UIVaultClass::Activate()
 }
 
 // 0x6579F0
-void UIVaultClass::Unknown_5C()
+void UIVaultClass::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
 			OptionManagerClass::Instance->Save();
 		}
-		Filter->Unknown_5C();
-		UIInvClass::Unknown_5C();
+		Filter->Deactivate();
+		UIInvClass::Deactivate();
 	}
 }
 
@@ -217,17 +217,17 @@ bool UIVaultClass::Process_Input(int key)
 {
 	switch (key) {
 		case 37:
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 38:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_657DA0(false);
-			Buttons3[1]->Unknown_6607D0();
+			Buttons3[1]->Stop_Flashing();
 			return(true);
 		case 39:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_657DA0(true);
-			Buttons3[2]->Unknown_6607D0();
+			Buttons3[2]->Stop_Flashing();
 			return(true);
 		case 42:
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);

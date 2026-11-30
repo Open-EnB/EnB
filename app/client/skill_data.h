@@ -28,7 +28,7 @@ public:
 	virtual bool Unknown_18();										// +0x18 0x6A4F00
 	virtual DeltaContainer *Unknown_1C();					// +0x1C 0x6A4EE0
 	virtual bool Unknown_20();										// +0x20 0x6A4F40
-	virtual void Unknown_24();										// +0x24 0x6A4EA0
+	virtual void Clear_Data();										// +0x24 0x6A4EA0	// NAME 5 thunk confirmed; was Unknown_24
 
 	int Get_Skill_Points();											// 0x6A47E0  // NAME 2: the client's field name 'RPGInfo.SkillPoints'
 	int Get_Skill_Powerup_Start();								// 0x6A48C0  // NAME 2: the client's field name 'RPGInfo.SkillPowerupStart'

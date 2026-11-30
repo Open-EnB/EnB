@@ -55,11 +55,11 @@ UIOptionSliderClass::UIOptionSliderClass(SpaceClientClass *client, int page, boo
 UIOptionSliderClass::~UIOptionSliderClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Sliders[i]) {
-			Sliders[i]->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+			Sliders[i]->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 		}
 	}
 }
@@ -67,7 +67,7 @@ UIOptionSliderClass::~UIOptionSliderClass()
 // 0x5CEFB0
 void UIOptionSliderClass::Unknown_54()
 {
-	if (Unknown_98("opt04a", Unknown_B836B0[Page])) {
+	if (Load_Interface_Mesh("opt04a", Unknown_B836B0[Page])) {
 		int i;
 		for (i = 0; i < 4; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B8369C[i], Unknown_B836BC[Page][i]);
@@ -75,7 +75,7 @@ void UIOptionSliderClass::Unknown_54()
 		}
 		for (i = 0; i < 5; i++) {
 			Sliders[i] = Add_Slider(i + 6, 0);
-			Sliders[i]->Unknown_66E460(InterfaceMesh, 1, i);
+			Sliders[i]->Attach(InterfaceMesh, 1, i);
 			if (Unknown_B836F8[Page][i]) {
 				Sliders[i]->Enable(true);
 				Sliders[i]->Unknown_8C(false);
@@ -109,10 +109,10 @@ void UIOptionSliderClass::Activate()
 }
 
 // 0x5CF2C0
-void UIOptionSliderClass::Unknown_5C()
+void UIOptionSliderClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -135,7 +135,7 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -146,7 +146,7 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Unknown_5CF7E0();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 3:
@@ -157,13 +157,13 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Unknown_5CF880(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			chat->Unknown_565F30(10);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 12:
@@ -211,7 +211,7 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
-			Sliders[i]->Unknown_66FA90(100.0f, 1.0f, true);
+			Sliders[i]->Set_Range(100.0f, 1.0f, true);
 			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
 			if (option) {
 				Sliders[i]->Set_Value(option->Get_Value(), false);

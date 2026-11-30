@@ -41,7 +41,7 @@ Unknown65A020Class::Unknown65A020Class(SpaceClientClass *client) :
 // @0x65A160
 Unknown65A020Class::~Unknown65A020Class()
 {
-	Unknown_5C();
+	Deactivate();
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_JWEB00.INI");
 }
@@ -73,12 +73,12 @@ void Unknown65A020Class::Activate()
 }
 
 // @0x65A4E0
-void Unknown65A020Class::Unknown_5C()
+void Unknown65A020Class::Deactivate()
 {
 	if (Unknown_7CA2D0()->Unknown_7CA570(BROWSER_PIT)) {
 		Unknown_7CA2D0()->Unknown_7CB240(BROWSER_PIT);
 	}
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	Client->As_Space_Client()->Mouse->Unknown_515400();
 }
 

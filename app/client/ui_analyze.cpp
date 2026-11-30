@@ -206,7 +206,7 @@ void UIAnalyzeClass::Activate()
 }
 
 // @0x544270
-void UIAnalyzeClass::Unknown_5C()
+void UIAnalyzeClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
@@ -215,14 +215,14 @@ void UIAnalyzeClass::Unknown_5C()
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Analyze_Player_Id(sclient), 0));
 		Unknown0D0->Unknown_69DC60();
-		Unknown0D4->Unknown_5C();
-		Unknown0D8->Unknown_5C();
-		Unknown0DC->Unknown_5C();
+		Unknown0D4->Deactivate();
+		Unknown0D8->Deactivate();
+		Unknown0DC->Deactivate();
 		if (Unknown118) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
 		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		sclient->Unknown_744560(0x1A);
 	}
 }

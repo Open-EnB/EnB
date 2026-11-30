@@ -50,12 +50,12 @@ public:
 	PDAInterface(SpaceClientClass *client);					// 0x693140  // NAME 1 [client]: neutral
 	virtual ~PDAInterface();						// 0x693950 (deleting 0x693200)
 	virtual void Unknown_54();							// +0x54 0x693230 (the mesh, the windows, the buttons)
-	virtual void Activate();							// +0x58 0x694AD0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x694AF0 (the base's when Active)
+	virtual void Activate();							// +0x58 0x694AD0 (the base's)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x694AF0 (the base's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)
 	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 1 [key]: InterfaceClass's  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); thunk order probable, binary.md 5.11
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 1 [view, arg]: InterfaceClass's
 	RefCountPtr<UIInvClass> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<UIInvClass>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)
 	RefCountPtr<UIInvClass> Unknown_695680();	// 0x695680 (the cargo window)

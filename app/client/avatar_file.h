@@ -31,7 +31,7 @@ public:
 	LoginNameDataClass() { Name[0] = 0; }
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x78E0E0
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x78E110
-	virtual int Get_Size();								// +0x08 0x78E140
+	virtual int Get_Encoded_Size();								// +0x08 0x78E140	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 	void Set_Name(const char *name);					// 0x78E0A0 (no caller)  // NAME 2: what it does
 
 	char Name[0x80];									// +0x04 NAME 1: 0x80 bytes on the wire

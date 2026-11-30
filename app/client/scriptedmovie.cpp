@@ -473,7 +473,7 @@ int ScriptedMovieViewClass::Render(bool on)
 	if (OrbitalScene) {
 		DazzleRenderObjClass::Set_Current_Dazzle_Layer(BackgroundDazzleLayer);
 		float znear, zfar;
-		Unknown_801D70(&znear, &zfar);
+		Get_Orbital_Clip_Planes(&znear, &zfar);
 		Unknown_801AE0(znear, zfar);
 		Unknown_801C40(znear, zfar);
 	}
@@ -697,7 +697,7 @@ void ScriptedMovieViewClass::Unknown_801C40(float znear, float zfar)
 
 
 // 0x801D70: the orbitals' near plane scaled for the camera's FOV, and their far plane (the main view's 0x50CCF0)
-void ScriptedMovieViewClass::Unknown_801D70(float *znear, float *zfar)
+void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	G_ASSERT(ScriptedCamera);
 	G_ASSERT(OrbitalManager);
@@ -753,7 +753,7 @@ void ScriptedMovieViewClass::Process()
 	}
 	for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
 		FAIL_IF((*itor).Mesh == NULL) {return;}
-		(*itor).Mesh->Unknown_5B9410();
+		(*itor).Mesh->Process();
 	}
 	UIViewClass::Process();
 	Unknown_802420();
@@ -1255,10 +1255,10 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 	object->PositionalState = new Unknown7192A0Class(robj, object->PositionalState, bone_name);
 	object->Set_Render_Object(robj, -1, 1.0f);
 	if (bone_name) {
-		object->Unknown_34(100.0f);
+		object->Set_Radius(100.0f);
 	} else {
 		SphereClass sphere = robj->Get_Bounding_Sphere();
-		object->Unknown_34(sphere.Radius);
+		object->Set_Radius(sphere.Radius);
 	}
 	client->ClientClass::Add_Object(object);
 	return(id);
@@ -1379,7 +1379,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	if (params->Unknown_7FFD30("DISABLE_LETTERBOX")) return(Enable_Letterbox(params, false));
 	if (params->Unknown_7FFD30("SET_CLIP_PLANE")) return(Set_Clip_Plane(params));
 	if (params->Unknown_7FFD30("TURN_ON_FOG")) return(Set_Fog(params));
-	if (params->Unknown_7FFD30("TURN_OFF_FOG")) return(Unknown_808840());
+	if (params->Unknown_7FFD30("TURN_OFF_FOG")) return(Turn_Off_Fog());
 	if (params->Unknown_7FFD30("STOP_AUDIO")) return(Stop_Audio(params));
 	if (params->Unknown_7FFD30("TURN_ON_MOUSE_MOVEMENT_OF_CAMERA")) return(Unknown_809750(true, params));
 	if (params->Unknown_7FFD30("TURN_OFF_MOUSE_MOVEMENT_OF_CAMERA")) return(Unknown_809750(false, NULL));
@@ -1792,7 +1792,7 @@ bool ScriptedMovieViewClass::Attach_Camera(ScriptedMovieLineClass *params)
 			if (ScriptedCamera->Get_Container()) {
 				ScriptedCamera->Remove();
 			}
-			(*itor).Mesh->Unknown_5B9100(param, ScriptedCamera);
+			(*itor).Mesh->Attach_Object(param, ScriptedCamera);
 			return(true);
 		}
 	}
@@ -1952,7 +1952,7 @@ bool ScriptedMovieViewClass::Attach_Light_To_Bone(ScriptedMovieLineClass *params
 
 
 	FAIL_IF((param == NULL) && "User error: Attach_Light_To_Bone: Need bone name") {return(false);}
-	parent->Unknown_5B9100(param, Lights[objectslot]);
+	parent->Attach_Object(param, Lights[objectslot]);
 	return(true);
 }
 
@@ -2065,7 +2065,7 @@ bool ScriptedMovieViewClass::Create_Light(ScriptedMovieLineClass *params, int ty
 			G_ASSERT((*itor).Mesh);
 			param = params->Unknown_7FFDC0();
 			FAIL_IF((param == NULL) && "User error: Create_Point_Light: Need bone name") {return(false);}
-			(*itor).Mesh->Unknown_5B9100(param, Lights[lightslot]);
+			(*itor).Mesh->Attach_Object(param, Lights[lightslot]);
 			return(true);
 		}
 	}
@@ -2590,7 +2590,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Objects(ScriptedMovie
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
 		for (std::vector<ScriptedMovieObjectStruct>::iterator itor = Objects.begin(); itor != Objects.end(); itor++) {
@@ -2674,7 +2674,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Bones(ScriptedMovieLi
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
@@ -2744,7 +2744,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_Between_Object_And_Bone(Scrip
 	if (effect != NULL) {
 
 
-		BinaryEffectClass *binary_effect = effect->Unknown_14();
+		BinaryEffectClass *binary_effect = effect->As_Binary_Effect();
 
 
 		FAIL_IF(binary_effect == NULL) {return(false);}
@@ -2809,7 +2809,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Bone(ScriptedMovieLineClas
 	if (effect == NULL) {
 		return(false);
 	}
-	UnaryEffectClass *unary_effect = effect->Unknown_10();
+	UnaryEffectClass *unary_effect = effect->As_Unary_Effect();
 
 
 	FAIL_IF(unary_effect == NULL) {return(false);}
@@ -2859,7 +2859,7 @@ bool ScriptedMovieViewClass::Create_Special_Effect_On_Object(ScriptedMovieLineCl
 	if (effect == NULL) {
 		return(false);
 	}
-	UnaryEffectClass *unary_effect = effect->Unknown_10();
+	UnaryEffectClass *unary_effect = effect->As_Unary_Effect();
 
 
 	FAIL_IF(unary_effect == NULL) {return(false);}
@@ -3040,7 +3040,7 @@ bool ScriptedMovieViewClass::Set_Fog(ScriptedMovieLineClass *params)
 
 
 // 0x808840: the scene's fog off
-bool ScriptedMovieViewClass::Unknown_808840()
+bool ScriptedMovieViewClass::Turn_Off_Fog()
 {
 	FAIL_IF(ScriptedScene == NULL) {return(false);}
 	ScriptedScene->Set_Fog_Enable(false);

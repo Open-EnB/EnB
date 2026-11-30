@@ -78,7 +78,7 @@ MissionInterface::~MissionInterface()
 	REF_PTR_RELEASE(DescriptionPanel);
 	REF_PTR_RELEASE(UnknownC4);
 	if (UnknownB8) {
-		UnknownB8->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		UnknownB8->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
@@ -172,7 +172,7 @@ void MissionInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(gadget, 7, View, 1, 0);
 
 	UnknownB8 = new GadgetSlider(false);
-	UnknownB8->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	UnknownB8->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownB8, 6, View, 1, 0);
 
 	Initialize();
@@ -196,14 +196,14 @@ void MissionInterface::Activate()
 }
 
 // 0x5C4C40
-void MissionInterface::Unknown_5C()
+void MissionInterface::Deactivate()
 {
 	if (Active) {
 		if (UnknownC4 && UnknownC4->Active) {
-			UnknownC4->Unknown_5C();
+			UnknownC4->Deactivate();
 		}
 		Unknown_5C5DB0(-1);
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 
@@ -362,7 +362,7 @@ void MissionInterface::Unknown_5C5330(bool arg)
 			Render_Time(i, true);
 		}
 	}
-	UnknownB8->Unknown_66FA90((float)count, 3.0f, true);
+	UnknownB8->Set_Range((float)count, 3.0f, true);
 	GadgetSlider *slider = UnknownB8;
 	int page = UnknownBC;
 	if ((int)slider->Value != page) {
@@ -515,7 +515,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 void MissionInterface::Unknown_5C5DB0(int new_mission)
 {
 	if (UnknownC4 && UnknownC4->Active) {
-		UnknownC4->Unknown_5C();
+		UnknownC4->Deactivate();
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
 		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
@@ -663,18 +663,18 @@ void MissionInterface::Unknown_5C6610()
 		FAIL_IF(!sclient) return;
 
 		if (sclient->Unknown1298 && sclient->Unknown1298->Active) {
-			UnknownC4->Unknown_5C();
+			UnknownC4->Deactivate();
 			return;
 		}
 		switch (UnknownC4->Unknown_5890B0("UI_MISSN")) {
 			case 0:
 				break;
 			case 1:
-				UnknownC4->Unknown_5C();
+				UnknownC4->Deactivate();
 				Unknown_5C66D0();
 				break;
 			default:
-				UnknownC4->Unknown_5C();
+				UnknownC4->Deactivate();
 				break;
 		}
 	}

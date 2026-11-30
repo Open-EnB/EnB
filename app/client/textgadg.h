@@ -78,7 +78,7 @@ public:
 
 	void Unknown_6AAD10();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)
 	void Set_Unknown58(float scale) { Unknown58 = scale; Changed = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)
-	static char *Unknown_6AB190(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)  // NAME 2 builder [pwidth, cp]: the asserts'; NAME 1 [string, font]: neutral
+	static char *Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)	// NAME 5 thunk probable [pwidth 2, cp 2, string 1, font 1]; was Unknown_6AB190
 
 	RefCountPtr<FontSys> Text;									// +0x44 (0x4E8 bytes, 0x6D47C0: string_name's style on the model)  // NAME 2: what it draws
 	RefCountPtr<RenderObjClass> Model;									// +0x48  // NAME 2: the constructor's model

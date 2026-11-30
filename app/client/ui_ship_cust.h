@@ -69,7 +69,7 @@ public:
 	int Unknown_61BC50(short group);					// 0x61BC50 (the selected id of a group: as 0x625930)  // NAME 1 [group]: neutral
 	void Unknown_61BD80(int page);						// 0x61BD80 (a page's model, fonts and buttons: as ui_shipcust.cpp's 0x625A60)  // NAME 1 [page]: neutral
 	void Unknown_61BCE0(short group);					// 0x61BCE0 (a group's buttons unselected: as 0x6259C0)  // NAME 1 [group]: neutral
-	void Unknown_61D260();								// 0x61D260 (the page's buttons from the description: as ui_shipcust.cpp's 0x6277A0)
+	void Update_Button_States();								// 0x61D260 (the page's buttons from the description: as ui_shipcust.cpp's 0x6277A0)	// NAME 5 thunk probable; was Unknown_61D260
 	float *Unknown_61D180();							// 0x61D180 (the colour's palette position: as ui_shipcust.cpp's 0x627110)
 	Vector3 *Unknown_61D1C0();							// 0x61D1C0 (the colour: as 0x627160)
 	bool *Unknown_61D200();								// 0x61D200 (the setting's matte flag: as 0x6271A0)
@@ -80,7 +80,7 @@ public:
 	void Unknown_61E8B0();
 	void Unknown_61E8E0(bool any);						// 0x61E8E0 (the credits and cost texts: as ui_avatar_cust.cpp's 0x551520)  // NAME 1 [any]: as ui_avatar_cust.cpp's
 	void Unknown_61EF60();								// 0x61EF60 (the confirmation box: as ui_avatar_cust.cpp's 0x551900)
-	void Unknown_61F0E0();								// 0x61F0E0								// 0x61E8B0 (the client's 0x74C960 for its avatar)
+	void Process_Confirmation();								// 0x61F0E0								// 0x61E8B0 (the client's 0x74C960 for its avatar)	// NAME 5 thunk probable; was Unknown_61F0E0
 	void Unknown_61F180();								// 0x61F180 (after the model changes)
 	void Unknown_61F690();								// 0x61F690 (RECUSTOMIZE_SHIP_DONE with the description)
 	void Unknown_61F1D0();								// 0x61F1D0 (STARBASE_REQUEST, action 11: as ui_avatar_cust.cpp's 0x551C80)

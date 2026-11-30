@@ -52,7 +52,7 @@ Win32KeyboardHandlerClass::~Win32KeyboardHandlerClass()
 	Unknown_42FAC0(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
 }
 
-bool Win32KeyboardHandlerClass::Set_Repeat(bool enable)
+bool Win32KeyboardHandlerClass::Set_Key_Repeat(bool enable)
 {
 	bool old = Unknown_B6EA58;
 	Unknown_B6EA58 = enable;

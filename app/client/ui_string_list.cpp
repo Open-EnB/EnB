@@ -146,10 +146,10 @@ void UIStringListClass::Activate()
 }
 
 
-void UIStringListClass::Unknown_5C()
+void UIStringListClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 

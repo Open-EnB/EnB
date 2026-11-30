@@ -63,7 +63,7 @@ bool DeltaTemplateClass<DurationClass>::Write(LinearBuffer &buf)
 
 
 // the time since the first call (0x4A3B40; delta_interpolator.cpp uses it too)
-unsigned int Unknown_Get_Ticks();
+unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // The time field's value as the key/value pairs see it (vtable 0xAEB244, size 0xC): whole seconds
 // of wall-clock time (time()), 0 for a zero time. The name is a guess (D10).
@@ -83,7 +83,7 @@ static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration);  /
 
 void DeltaTemplateClass<DurationClass>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Value(Unknown80, Name.Get_String(), Make_Accessor(&Value));
+	visitor->Add_Accessor(Unknown80, Name.Get_String(), Make_Accessor(&Value));
 }
 
 static KVAccessorClass<unsigned int> *Make_Accessor(DurationClass *duration)
@@ -101,7 +101,7 @@ const unsigned int &DurationAccessorClass::Get()
 		Seconds = 0;
 		return Seconds;
 	}
-	unsigned int ticks = Unknown_Get_Ticks();
+	unsigned int ticks = Get_Milliseconds();
 	__int64 now = (__int64)time(NULL) * 1000;
 	DurationClass seconds((now + Duration->Time - ticks) / 1000);
 	Seconds = seconds.Get();
@@ -112,7 +112,7 @@ const unsigned int &DurationAccessorClass::Get()
 
 void DurationAccessorClass::Set(const unsigned int &value)
 {
-	unsigned __int64 ticks = Unknown_Get_Ticks();
+	unsigned __int64 ticks = Get_Milliseconds();
 	int now = time(NULL);
 	Duration->Time = ((__int64)value - now) * 1000 + ticks;
 }
@@ -133,7 +133,7 @@ KVAccessorClass<unsigned int> *DurationAccessorClass::Clone() const
 **	client's lines 31 and 58. The constructor 0x4A8150 (vtable 0xAEB1EC) and the visitor slot
 **	0x4A8330 (Unknown_00: a key/value pair through DurationAccessorClass, vtable 0xAEB244, made by
 **	the static 0x4A8370; its Get 0x4A83B0, Set 0x4A84E0, Clone 0x4A8550), with the unsigned int
-**	pair they instantiate (KVEncoderBaseClass::Add_Value 0x4A8630, KVPairTemplateClass 0x4A8770-
+**	pair they instantiate (KVEncoderBaseClass::Add_Accessor 0x4A8630, KVPairTemplateClass 0x4A8770-
 **	0x4A8990, vtable 0xAEB26C). Not rebuilt yet: 0x4A8060 (vtable 0xAEB13C, statics with atexit,
 **	permstr.cpp 0x4AE1E0).
 */

@@ -39,14 +39,14 @@ UIOptionAccountClass::UIOptionAccountClass(SpaceClientClass *client, int mode) :
 UIOptionAccountClass::~UIOptionAccountClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5C8980
 void UIOptionAccountClass::Unknown_54()
 {
-	if (Unknown_98("opt05a", "fa_opt05a.ini")) {
+	if (Load_Interface_Mesh("opt05a", "fa_opt05a.ini")) {
 		for (int i = 0; i < 2; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B82B7C[i], Unknown_B82B88[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_ACCOUNT", Unknown_B82B7C[i]);
@@ -66,10 +66,10 @@ void UIOptionAccountClass::Activate()
 }
 
 // 0x5C8AB0
-void UIOptionAccountClass::Unknown_5C()
+void UIOptionAccountClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -81,11 +81,11 @@ bool UIOptionAccountClass::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (Mode == 1) {
 				chat->Unknown_565F30(5);

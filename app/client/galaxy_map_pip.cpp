@@ -93,7 +93,7 @@ bool GalaxyMapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr,
 		return(false);
 	}
 	Unknown_53FE30();
-	Unknown_10(vp);
+	Update_Viewport(vp);
 	Camera->Set_Clip_Planes(0.01f, 1000.0f);
 	return(true);
 }
@@ -175,7 +175,7 @@ void GalaxyMapPIPClass::Unknown_53FCA0(float arg)
 {
 	Ease = -1.0f;
 	FocalPoint.MaxDistance = Render->Bounds.Radius * 3.0f;
-	FocalPoint.Unknown_7A5E10(arg);
+	FocalPoint.Zoom(arg);
 	FocalPoint.Unknown_7A5890(Camera);
 }
 

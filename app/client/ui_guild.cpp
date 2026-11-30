@@ -151,16 +151,16 @@ UIGuildClass::~UIGuildClass()
 	Unknown0BC = NULL;
 	Unknown0C0 = NULL;
 	Unknown0C4 = NULL;
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x8199F0
 void UIGuildClass::Unknown_54()
 {
-	if (Unknown_98("tsi35a", "fa_tsi35a.ini")) {
+	if (Load_Interface_Mesh("tsi35a", "fa_tsi35a.ini")) {
 		int i;
 		for (i = 0; i < 13; i++) {
 			Unknown0E8[i] = Add_Button(i + 1, Unknown_BA7ED8[i], NULL);
@@ -183,7 +183,7 @@ void UIGuildClass::Unknown_54()
 		Unknown0C4->Unknown_54();
 		Unknown0C4->Unknown0CD = true;
 		Slider = Add_Slider(0x17, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -223,13 +223,13 @@ void UIGuildClass::Activate()
 }
 
 // 0x81A200
-void UIGuildClass::Unknown_5C()
+void UIGuildClass::Deactivate()
 {
 	if (Active) {
 		Unknown_81BA60(false);
 		Unknown_81AC90();
 		Unknown_81AE10();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -241,13 +241,13 @@ void UIGuildClass::Unknown_60()
 	Unknown_81CB90();
 	if (Client->As_Space_Client()->Unknown_728300() && Unknown0BC && Unknown0BC->Active) {
 		if (Unknown0BC->Unknown0A8 == 1) {
-			Unknown0BC->Unknown_5C();
+			Unknown0BC->Deactivate();
 		} else if (Unknown0BC->Unknown0A8 == 2) {
-			Unknown0BC->Unknown_5C();
+			Unknown0BC->Deactivate();
 		}
 	}
 	if (!InterfaceMesh->Is_Hidden() && !Client->As_Space_Client()->Unknown_728300()) {
-		Unknown_5C();
+		Deactivate();
 		Closed = 1;
 	}
 }
@@ -259,7 +259,7 @@ bool UIGuildClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -351,7 +351,7 @@ void UIGuildClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x81AAD0
 void UIGuildClass::Unknown_81AAD0(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_81AB50();
 }
 
@@ -466,11 +466,11 @@ void UIGuildClass::Unknown_81B350()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
-			Unknown138[i]->Unknown_6CE910(true);
-			Unknown154[i]->Unknown_6CE910(true);
+			Unknown138[i]->Set_Has_Focus(true);
+			Unknown154[i]->Set_Has_Focus(true);
 		} else {
-			Unknown138[i]->Unknown_6CE910(false);
-			Unknown154[i]->Unknown_6CE910(false);
+			Unknown138[i]->Set_Has_Focus(false);
+			Unknown154[i]->Set_Has_Focus(false);
 		}
 	}
 }
@@ -503,7 +503,7 @@ void UIGuildClass::Unknown_81B610(int key)
 			case 12:
 				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
 				if (Unknown0BC->Is_Active()) {
-					Unknown0BC->Unknown_5C();
+					Unknown0BC->Deactivate();
 				}
 				break;
 		}
@@ -655,7 +655,7 @@ void UIGuildClass::Unknown_81CB90()
 				case 13:
 				((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), (char *)Unknown_8192C0("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
 					if (Unknown0BC->Is_Active()) {
-						Unknown0BC->Unknown_5C();
+						Unknown0BC->Deactivate();
 					}
 					break;
 				case 8:
@@ -669,9 +669,9 @@ void UIGuildClass::Unknown_81CB90()
 					break;
 			}
 		}
-		entry->Unknown_5C();
+		entry->Deactivate();
 		if (Unknown0C8 == 24) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 		} else {
 			Unknown_81BA60(true);
@@ -702,9 +702,9 @@ void UIGuildClass::Unknown_81D500()
 {
 	if (Client->As_Space_Client()->Unknown_728300() && Unknown0BC && Unknown0BC->Active) {
 		if (Unknown0BC->Unknown0A8 == 1) {
-			Unknown0BC->Unknown_5C();
+			Unknown0BC->Deactivate();
 		} else if (Unknown0BC->Unknown0A8 == 2) {
-			Unknown0BC->Unknown_5C();
+			Unknown0BC->Deactivate();
 		}
 	}
 }

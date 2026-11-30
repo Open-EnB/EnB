@@ -22,7 +22,7 @@ public:
 	virtual ~UICpitInvClass();							// 0x585210 (deleting 0x5851E0)
 	virtual void Unknown_54();							// 0x585500 (the model, its slots, the button and the slider; FAIL_IF '!robj' l.102)
 	virtual void Activate();							// 0x5852D0 (FAIL_IF '!View' l.76: the model into the view's scene, opened)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x585440 (closed, the model out of its scene, then UIInvClass's)
+	virtual void Deactivate();							// 0x585440 (closed, the model out of its scene, then UIInvClass's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5857C0 (the animation's frame; the slider laid out when it ends, then UIInvClass's)
 	virtual bool Process_Input(int key);					// 0x585780 (9: the cockpit's 0x581CE0; 10: nothing)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_585840();								// 0x585840 (the animation turned: open / closed)

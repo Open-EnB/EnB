@@ -173,10 +173,10 @@ void UITreeMClass::Activate()
 }
 
 
-void UITreeMClass::Unknown_5C()
+void UITreeMClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 

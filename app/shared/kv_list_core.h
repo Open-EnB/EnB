@@ -40,7 +40,7 @@ public:
 
 	void Add(KVPairClass *item);											// 0x4B6760 (line 23): replaces (and deletes) a pair with the same key  // NAME 2: describes what it does
 	KVPairClass *Find(const char *key) const;									// 0x4B69A0 (line 51)  // NAME 2: describes what it does
-	const char *Get_Type_Name(const char *key);						// 0x4B6A80 (line 68)  // NAME 2: describes what it does
+	const char *Get_Type(const char *key);						// 0x4B6A80 (line 68)	// NAME 5 thunk probable; was Get_Type_Name
 	const char *Get_Value_String(const char *key);					// 0x4B6B60 (line 82; shared conversion buffer 0xBE3B60)  // NAME 2: describes what it does
 	char *Get_Value_String(const char *key, char *buf, int size);	// 0x4B6BF0 (line 97)
 	bool Set_Value_String(const char *key, const char *value);		// 0x4B6CE0 (line 113)  // NAME 2: describes what it does

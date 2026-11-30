@@ -122,7 +122,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 // 0x5DB9F0
 Unknown5DB670InterfaceClass::~Unknown5DB670InterfaceClass()
 {
-	Unknown_5C();
+	Deactivate();
 	Unknown_BE67C4->Unknown_6D2310(Model);
 	Unknown_BE67BC->Unload("end_screen00.ini");
 	Model = NULL;

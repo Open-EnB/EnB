@@ -94,7 +94,7 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 	SimpleSceneClass *scene = new SimpleSceneClass;
 	ProxyRenderObjClass *proxy = new ProxyRenderObjClass(false);
 	proxy->Set_Transform(robj->Get_Transform());
-	proxy->Unknown_47FF70(robj);
+	proxy->Set_Proxied_Object(robj);
 	scene->Add_Render_Object(proxy);
 	scene->Add_Render_Object(Light);
 	scene->Set_Ambient_Light(Vector3(0.2f, 0.2f, 0.2f));

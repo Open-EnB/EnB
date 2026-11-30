@@ -98,9 +98,9 @@ bool UIComboBoxTextClass::Is_Over(float x, float y)
 			Hover = false;
 		}
 		if ((!Selected || HoverOnly) && !Hover && strcmp(Text->Unknown_6D87D0(), "-send to:-") != 0) {
-			Text->Unknown_6CE910(false);
+			Text->Set_Has_Focus(false);
 		} else {
-			Text->Unknown_6CE910(true);
+			Text->Set_Has_Focus(true);
 		}
 		return(Hover);
 	}
@@ -182,11 +182,11 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client
 // 0x578D50
 UIComboBoxClass::~UIComboBoxClass()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	Clear_Items();
 	Model->Remove_Sub_Objects_From_Bone(AttachBone);
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), false, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), false, 0);
 		Unknown64.Unknown_687150(Slider);
 	}
 	while (Rows.size()) {
@@ -238,12 +238,12 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 #line 310
 	G_ASSERT(AttachBone);
 	Model->Add_Sub_Object_To_Bone(Mesh->Peek_Object(), AttachBone);
-	Matrix3D tm = Mesh->Unknown_5B9210("TEXTFIELD01");
+	Matrix3D tm = Mesh->Get_Bone_Transform("TEXTFIELD01");
 	int right = (int)tm.Get_X_Translation();
 	for (int i = 0; i < MaxRows; i++) {
 		char bone[10];
 		_snprintf(bone, 10, "TBONE%02d", i + 1);
-		Matrix3D bone_tm = Mesh->Unknown_5B9210(bone);
+		Matrix3D bone_tm = Mesh->Get_Bone_Transform(bone);
 		int left = (int)bone_tm.Get_X_Translation();
 		UIComboBoxTextClass *row = NULL;
 		if (client) {
@@ -251,7 +251,7 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 		} else {
 			row = new UIComboBoxTextClass(Mesh, bone, Layer, right - left);
 		}
-		row->Unknown_65FFA0(-3);
+		row->Set_Sort_Order(-3);
 		row->Enable(false);
 		row->Unknown_8C(true);
 		Unknown64.Unknown_6870E0(row, i + 3, View, true, false);
@@ -262,19 +262,19 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 	} else {
 		Arrow = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, 5, 3);
 	}
-	Arrow->Unknown_65FFA0(-2);
+	Arrow->Set_Sort_Order(-2);
 	Unknown_496AE0(Arrow->RObj, false);
 	Unknown64.Unknown_6870E0(Arrow, 1, Get_View(), true, false);
-	Matrix3D left_tm = Mesh->Unknown_5B9210("TEXTFIELD00");
+	Matrix3D left_tm = Mesh->Get_Bone_Transform("TEXTFIELD00");
 	int left = (int)left_tm.Get_X_Translation();
-	tm = Mesh->Unknown_5B9210("TEXTFIELD02");
+	tm = Mesh->Get_Bone_Transform("TEXTFIELD02");
 	right = (int)tm.Get_X_Translation();
 	if (client) {
 		TextField = new UIComboBoxTextClass(Mesh, "TEXTFIELD00", right - left);
 	} else {
 		TextField = new UIComboBoxTextClass(Mesh, "TEXTFIELD00", Layer, right - left);
 	}
-	TextField->Unknown_65FFA0(-1);
+	TextField->Set_Sort_Order(-1);
 	TextField->RObj->Set_Sort_Level(5);
 	Unknown64.Unknown_6870E0(TextField, 1, View, true, false);
 	if (client) {
@@ -282,7 +282,7 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 	} else {
 		Slider = new GadgetSlider(false, Layer);
 	}
-	Slider->Unknown_65FFA0(-2);
+	Slider->Set_Sort_Order(-2);
 	Unknown64.Unknown_6870E0(Slider, 2, View, true, false);
 	Selected = 0;
 }
@@ -294,9 +294,9 @@ void UIComboBoxClass::Activate()
 }
 
 // 0x579DA0
-void UIComboBoxClass::Unknown_5C()
+void UIComboBoxClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 
@@ -416,7 +416,7 @@ void UIComboBoxClass::Update_Drop_Down()
 				Rows[0]->Unknown_8C(true);
 				Unknown_BE5BC4 = NULL;
 				if ((int)Items.size() > NumRows) {
-					Unknown_5C();
+					Deactivate();
 					Slider->Unknown_66E3A0();
 					Slider->Enable(false);
 					Activate();
@@ -436,11 +436,11 @@ void UIComboBoxClass::Update_Drop_Down()
 			if (drop->Is_Hidden()) {
 				Unknown_BE5BC4 = this;
 				Owner->Process_Input(ToggleKey);
-				Unknown_5C();
+				Deactivate();
 				drop->Set_Hidden(0);
 				if ((int)Items.size() > NumRows) {
-					Slider->Unknown_66E460(Unknown_497300(Mesh->Peek_Object()), false, 0);
-					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
+					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Unknown_66FD80(false);
 					Slider->Set_Value((float)TopItem, 0);
@@ -457,7 +457,7 @@ void UIComboBoxClass::Update_Drop_Down()
 			if (RowsShown >= (float)NumRows) {
 				RowsShown = (float)NumRows;
 				State = 3;
-				Unknown_5C();
+				Deactivate();
 				if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
 					TopItem = min((unsigned)Selected, Items.size() - NumRows);
 					TopItem = Unknown_Clamp(TopItem, 0u, Items.size() - NumRows);
@@ -466,8 +466,8 @@ void UIComboBoxClass::Update_Drop_Down()
 				}
 				if ((int)Items.size() > NumRows) {
 					Slider->Unknown_66E3A0();
-					Slider->Unknown_66E460(Unknown_497300(Mesh->Peek_Object()), false, 0);
-					Slider->Unknown_66FA90((float)(Items.size() - NumRows + 1), 1.0f, true);
+					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Set_Value((float)TopItem, 0);
 				}

@@ -180,7 +180,7 @@ UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) 
 	Window->Add_Object(Section.Peek(), 0);
 	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
-	Gadget->Unknown_65FFA0(-1);
+	Gadget->Set_Sort_Order(-1);
 }
 
 // The options removed through Unknown_645A60, as the chat reply list's destructor 0x56E5A0
@@ -188,7 +188,7 @@ UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) 
 UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 	Unknown_645A60();
@@ -240,7 +240,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 				break;
 			case 4:
 				_snprintf(name, sizeof(name), "Group Invite");
-				if (client->Unknown_74D690() || !client->Unknown_74D570()) {
+				if (client->Is_Group_Leader() || !client->Is_In_Group()) {
 					usable = true;
 				}
 				break;
@@ -259,7 +259,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 		option->Window->Add_Object(option->Text.Peek(), 0);
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
-		option->Gadget->Unknown_65FFA0(-1);
+		option->Gadget->Set_Sort_Order(-1);
 		option->Gadget->Enable(usable);
 		Options.push_back(option);
 	}
@@ -297,10 +297,10 @@ void UIStarbaseUnknown1F8Class::Activate()
 }
 
 // 0x645C50
-void UIStarbaseUnknown1F8Class::Unknown_5C()
+void UIStarbaseUnknown1F8Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }

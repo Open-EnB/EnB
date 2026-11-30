@@ -121,7 +121,7 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 	FAIL_IF(!ViewportGadget) return(false);
 	Unknown_14();
 	Unknown44 = vp->Get_Sort_Level() - 1;
-	if (!Unknown_10(vp)) {
+	if (!Update_Viewport(vp)) {
 		return(false);
 	}
 	iface_ptr->Unknown64.Unknown_6870E0(ViewportGadget, arg, iface_ptr->View, true, true);
@@ -207,7 +207,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 	}
 	if (Unknown40 != on) {
 		if (on) {
-			if (!Unknown_7BB080(Interface->Get_View(), 100, Unknown44)) {
+			if (!Add_To_View(Interface->Get_View(), 100, Unknown44)) {
 				return(false);
 			}
 			if (Unknown48) {
@@ -232,7 +232,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 	return(false);
 }
 
-bool MapPIPClass::Unknown_10(const RefCountPtr<RenderObjClass> &vp)
+bool MapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
 {
 	if (!Unknown_7BACD0(Unknown_497300(vp->Get_Container()), true)) {
 		return(false);

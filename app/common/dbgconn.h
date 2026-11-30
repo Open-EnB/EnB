@@ -68,7 +68,7 @@ public:
 
 	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 2: what it does
 
-	unsigned int Start;	// +0x14 (Unknown_Get_Ticks at construction)  // NAME 2: what it holds
+	unsigned int Start;	// +0x14 (Get_Milliseconds at construction)  // NAME 2: what it holds
 };
 
 // The rate wrapper (vtable 0xB08754, constructor 0x824A90, 0x34 bytes): the bytes in and out per second,
@@ -78,7 +78,7 @@ struct RateCounterStruct	// NAME 2: what it holds
 	RateCounterStruct(int count) : Average(count) {}
 
 	int Current;			// +0x00 this second's total  // NAME 2: what it holds
-	unsigned int Time;		// +0x04 the start of this second (Unknown_Get_Ticks)  // NAME 2: what it holds
+	unsigned int Time;		// +0x04 the start of this second (Get_Milliseconds)  // NAME 2: what it holds
 	AverageClass Average;	// +0x08  // NAME 2: what it holds
 };
 

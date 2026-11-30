@@ -305,7 +305,7 @@ SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, S
 
 
 
-void SlotDataShortcutGadget::Unknown_04()
+void SlotDataShortcutGadget::On_Destroy()
 {
 	if (ShortcutOwner) {
 		ShortcutOwner->Unknown_611E20(this);

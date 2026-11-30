@@ -26,7 +26,7 @@ static int Asserts = 0;
 
 // ------------------------------------------------------------------------- what kernel.cpp calls
 
-unsigned int Unknown_Get_Ticks() { return Clock; }
+unsigned int Get_Milliseconds() { return Clock; }
 int Unknown_9179D0() { return 0; }
 KernelEventClass Pending;
 bool Has_Pending = false;
@@ -88,7 +88,7 @@ public:
 	virtual void Run()
 	{
 		Runs++;
-		fprintf(Out, "%s run %d at %u%s\n", Name, Runs, Clock, Is_Focused() ? " (focused)" : "");
+		fprintf(Out, "%s run %d at %u%s\n", Name, Runs, Clock, Has_Focus() ? " (focused)" : "");
 		if (Runs == Remove_At) {
 			Kernel->Remove_Task(this);
 		}
@@ -100,7 +100,7 @@ public:
 	virtual void Pre_Run() { fprintf(Out, "%s pre-run\n", Name); }
 	virtual void Render() { fprintf(Out, "%s render\n", Name); }
 	virtual bool Shutdown() { fprintf(Out, "%s shutdown\n", Name); return true; }
-	virtual bool Delete_On_Remove() { return Owned; }
+	virtual bool Should_Delete() { return Owned; }
 
 	const char *Name;
 	int Interval;

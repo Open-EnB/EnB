@@ -57,7 +57,7 @@ PingInterface::PingInterface(LineDisplayClientClass *client) :
 // 0x5D7A00
 PingInterface::~PingInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Efficiency) {
 		Efficiency->Remove();
 		Efficiency = NULL;
@@ -137,14 +137,14 @@ void PingInterface::Activate()
 }
 
 // 0x5D8460
-void PingInterface::Unknown_5C()
+void PingInterface::Deactivate()
 {
 	if (Active) {
 		if (Shown) {
 			Window->Remove_From_Scene();
 			Shown = false;
 		}
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -288,9 +288,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%d", efficiency);
 		Efficiency->Change_Text(buffer, 0);
 		if (efficiency < 75) {
-			Efficiency->Unknown_6CE910(true);
+			Efficiency->Set_Has_Focus(true);
 		} else {
-			Efficiency->Unknown_6CE910(false);
+			Efficiency->Set_Has_Focus(false);
 		}
 	}
 
@@ -299,9 +299,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[0], (int)rtt);
 		text->Change_Text(buffer, 0);
 		if (rtt > 500.0f) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[0]->Invalidate();
 
@@ -310,9 +310,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[1], volume);
 		text->Change_Text(buffer, 0);
 		if (volume > 1000) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[1]->Invalidate();
 
@@ -321,9 +321,9 @@ void PingInterface::Unknown_5D85B0()
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[2], efficiency);
 		text->Change_Text(buffer, 0);
 		if (efficiency < 75) {
-			text->Unknown_6CE910(true);
+			text->Set_Has_Focus(true);
 		} else {
-			text->Unknown_6CE910(false);
+			text->Set_Has_Focus(false);
 		}
 		Rows[2]->Invalidate();
 	}

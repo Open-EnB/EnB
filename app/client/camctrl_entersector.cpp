@@ -42,7 +42,7 @@ void CameraController04Class::Start()
 // @0x7936A0
 void CameraController04Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	if (Client->Unknown10BC - Unknown10 > 5000) {
 		Client->CameraManager->Unknown_79B2B0(7);
 		*mode = 2;
@@ -54,7 +54,7 @@ void CameraController04Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 // @0x793720
 void CameraController04Class::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 }
 
 // @0x793740
@@ -86,7 +86,7 @@ void CameraController04Class::Unknown_793740()
 	Unknown0C->Position = tm * offset;
 	Unknown0C->Unknown14 = true;
 	Unknown0C->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 /*

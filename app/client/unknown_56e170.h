@@ -34,7 +34,7 @@ public:
 	UIChatReplyListClass(SpaceClientClass *client);				// 0x56E2A0  // NAME 1 [client]: what 0x5629E0 passes
 	virtual ~UIChatReplyListClass();					// +0x00 0x56E5A0 (deleting 0x56E570)
 	virtual void Activate();							// +0x58 0x56ED10 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x56EE40
+	virtual void Deactivate();							// +0x5C 0x56EE40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x56EE70 (a row chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_56E7F0(std::list<std::string> &names, int arg);	// 0x56E7F0 (a row for each name)  // NAME 1 [names, arg]: what 0x56EED0 passes
 	void Unknown_56EC50();								// 0x56EC50 (the rows removed; uncalled out of line)

@@ -58,7 +58,7 @@ OptionFontInterface::~OptionFontInterface()
 {
 	for (int i = 0; i < OPTION_FONT_SLIDERS; i++) {
 		if (Sliders[i]) {
-			Sliders[i]->Unknown_66E460(RefCountPtr<RenderObjClass>(), false, 0);
+			Sliders[i]->Attach(RefCountPtr<RenderObjClass>(), false, 0);
 			Sliders[i] = NULL;
 		}
 	}
@@ -125,7 +125,7 @@ OptionFontInterface::~OptionFontInterface()
 // 0x5CC9D0
 void OptionFontInterface::Unknown_54()
 {
-	if (Unknown_98("opt04a", "fc_option_font.ini")) {
+	if (Load_Interface_Mesh("opt04a", "fc_option_font.ini")) {
 		KernelEventClass escape(0x1B);	((ControlKeyListClass *)&Unknown4C)->Add(escape, (void *)1);	// NAME 1: neutral (D10)
 		FAIL_IF(FontNames.empty()) return;
 
@@ -167,7 +167,7 @@ void OptionFontInterface::Unknown_54()
 			sprintf(text_name, "slider_text_opt_font_%02d", k);
 			SliderText[k] = Unknown_BE67C4->Unknown_6D2700(text_name, InterfaceMesh);
 			Sliders[k] = Add_Slider(k + 6, false);
-			Sliders[k]->Unknown_66E460(InterfaceMesh, true, k);
+			Sliders[k]->Attach(InterfaceMesh, true, k);
 			char track_name[32];						// NAME 1: neutral (D10)
 			_snprintf(track_name, sizeof(track_name), "track%02d", k);
 			Tracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name));
@@ -185,9 +185,9 @@ void OptionFontInterface::Activate()
 }
 
 // 0x5CCFE0
-void OptionFontInterface::Unknown_5C()
+void OptionFontInterface::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	if (Accepted) {
 		fontDatabase->Unknown_6C49C0();
 		return;
@@ -205,12 +205,12 @@ bool OptionFontInterface::Process_Input(int key)
 		case 1:
 		case 3:
 			Accepted = false;
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			Accepted = true;
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4: {
@@ -376,7 +376,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 	switch (index) {
 		case 0:
 			if (init) {
-				slider->Unknown_66FA90((float)Labels.size(), 1.0f, true);
+				slider->Set_Range((float)Labels.size(), 1.0f, true);
 			}
 			slider->Set_Value((float)Selected, false);
 			if (SameCheck->Checked) {
@@ -396,7 +396,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 			break;
 		case 1: {
 			if (init) {
-				slider->Unknown_66FA90((float)fontDatabase->AllFonts.size(), 1.0f, true);
+				slider->Set_Range((float)fontDatabase->AllFonts.size(), 1.0f, true);
 			}
 			int file_index = fontDatabase->Get_Font_File_Index(FontNames[Selected].c_str());
 			slider->Set_Value((float)file_index, false);
@@ -418,7 +418,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 		case 2: {
 			static const float step = 0.1f;
 			if (init) {
-				slider->Unknown_66FA90(16.0f, 1.0f, true);
+				slider->Set_Range(16.0f, 1.0f, true);
 			}
 			float scale = fontDatabase->Get_Scale(FontNames[Selected].c_str());
 			if (text) {
@@ -430,7 +430,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 		}
 		case 3: {
 			if (init) {
-				slider->Unknown_66FA90(8.0f, 1.0f, true);
+				slider->Set_Range(8.0f, 1.0f, true);
 			}
 			int spacing = fontDatabase->Get_Spacing(FontNames[Selected].c_str());
 			if (text) {
@@ -441,7 +441,7 @@ void OptionFontInterface::Update_Slider(int index, bool init)
 		}
 		case 4: {
 			if (init) {
-				slider->Unknown_66FA90(18.0f, 1.0f, true);
+				slider->Set_Range(18.0f, 1.0f, true);
 			}
 			int value = fontDatabase->Get_Unknown98(FontNames[Selected].c_str());
 			if (text) {

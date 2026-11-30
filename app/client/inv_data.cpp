@@ -167,7 +167,7 @@ bool InvDataClass::Unknown_20()
 	if (!Unknown_688F70()) {
 		return(false);
 	}
-	SlotDataClass::Unknown_24();
+	SlotDataClass::Clear_Data();
 	unsigned int &seen = Unknown160; seen = 0;
 	bool filtered = (Unknown164.size() != 0);
 	unsigned long index = 0;
@@ -207,14 +207,14 @@ bool InvDataClass::Unknown_20()
 
 
 // 0x688EF0
-void InvDataClass::Unknown_24()
+void InvDataClass::Clear_Data()
 {
 	Unknown160 = 0;
 	Unknown17C.clear();
 	DeltaContainer *root = Peek_Aux_Data();
 	Unknown54.Attach(root);
 	UnknownD8.Attach(root);
-	SlotDataClass::Unknown_24();
+	SlotDataClass::Clear_Data();
 }
 
 

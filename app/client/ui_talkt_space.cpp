@@ -104,9 +104,9 @@ void SpaceTalkTreeInterface::Unknown_54()
 }
 
 // 0x64F4F0
-void SpaceTalkTreeInterface::Unknown_5C()
+void SpaceTalkTreeInterface::Deactivate()
 {
-	TalkTreeInterface::Unknown_5C();
+	TalkTreeInterface::Deactivate();
 	AvatarPIP->Unknown_7E4350();
 }
 
@@ -124,12 +124,12 @@ void SpaceTalkTreeInterface::Unknown_60()
 {
 	TalkTreeInterface::Unknown_60();
 	if (Active) {
-		Unknown_64F630();
+		Update_Avatar();
 	}
 }
 
 // 0x64F630: the NPC's picture and full name (0x64CF90 returns the name, or NULL)
-void SpaceTalkTreeInterface::Unknown_64F630()
+void SpaceTalkTreeInterface::Update_Avatar()
 {
 	const char *name = Unknown_64CF90();	// NAME 1: what 0x7E3A20 takes
 	if (AvatarPIP->Unknown_7E3A20(name, 0, NULL)) {

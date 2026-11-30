@@ -385,10 +385,10 @@ void UIInvClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x59FD70
-void UIInvClass::Unknown_5C()
+void UIInvClass::Deactivate()
 {
 	InvTransaction->Unknown_690FA0();
-	SlotDataInterface::Unknown_5C();
+	SlotDataInterface::Deactivate();
 }
 
 // 0x59FDA0

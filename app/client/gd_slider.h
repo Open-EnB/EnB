@@ -35,12 +35,12 @@ public:
 	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_66E3A0();								// 0x66E3A0
-	void Unknown_66E460(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx);	// 0x66E460
-	void Unknown_66FA90(float total, float page, bool a);	// 0x66FA90 (ui_class.cpp's 0x576360: the skills' count, 8, 1)  // NAME 1 [total, page, a]: neutral
+	void Attach(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx);	// 0x66E460	// NAME 5 thunk probable; was Unknown_66E460
+	void Set_Range(float total, float page, bool a);	// 0x66FA90 (ui_class.cpp's 0x576360: the skills' count, 8, 1)	// NAME 5 thunk probable [total 1, page 1, a 1]; was Unknown_66FA90
 	bool Unknown_66FD80(bool force = false);			// 0x66FD80 (the bars laid out from the two bones; FAIL_IF '!SliderObject')
 	void Unknown_670230(const AABoxClass &box, bool force);	// 0x670230 (the wheel box set, then 0x66FD80)  // NAME 1 [box, force]: neutral
-	bool Unknown_6702A0();								// 0x6702A0 (the flash on the up arrow)
-	bool Unknown_6702D0();								// 0x6702D0 (the flash on the down arrow)
+	bool Flash_Min_Arrow();								// 0x6702A0 (the flash on the up arrow)	// NAME 5 thunk probable; was Unknown_6702A0
+	bool Flash_Max_Arrow();								// 0x6702D0 (the flash on the down arrow)	// NAME 5 thunk probable; was Unknown_6702D0
 	void Unknown_670300();								// 0x670300 (the thumb animated and placed; FAIL_IF '!Thumb')
 	float Unknown_6705A0();								// 0x6705A0 (inline: the thumb animation's frame, never below 0)
 	void Unknown_670440();								// 0x670440 (the value from the dragged thumb)

@@ -291,7 +291,7 @@ void CockpitInterface::Unknown_54()
 	Unknown0AC = new ViewButtonClass(0, 0, 640, 480, (MainViewClass *)View->As_Main_View());
 	Unknown64.Unknown_6870E0(Unknown0AC, 0x48, View, 1, 1);
 	Unknown0AC->Set_Last_Sort_Group(true);
-	Unknown0AC->Unknown_65FFA0(1000);
+	Unknown0AC->Set_Sort_Order(1000);
 	Unknown_5BB4F0(Unknown0AC);
 	GadgetClass *gadget = new CtrnGadgetClass(0, 0, 640, 480, Client);
 	gadget->Set_Last_Sort_Group(true);
@@ -413,7 +413,7 @@ CockpitInterface::~CockpitInterface()
 	Unknown154 = NULL;
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
 	Unknown_BE67BC->Unload("fc_cpit.ini");
-	Unknown_5C();
+	Deactivate();
 	delete Unknown0D0;
 	Unknown0D0 = NULL;
 	GadgetClass::Destroy(Unknown0AC);
@@ -454,17 +454,17 @@ void CockpitInterface::Activate()
 }
 
 // 0x57F1B0
-void CockpitInterface::Unknown_5C()
+void CockpitInterface::Deactivate()
 {
 	if (Unknown148 == 1) {
 		Unknown0B0->Remove();
 		InterfaceMesh->Unknown_5B9830();
 		InterfaceMesh->Unknown_5B9930(-1);
-		HulkUI->Unknown_5C();
-		Unknown0CC->Unknown_5C();
-		UnknownDC->Unknown_5C();
-		Scan->Unknown_5C();
-		Unknown5BB320Class::Unknown_5C();
+		HulkUI->Deactivate();
+		Unknown0CC->Deactivate();
+		UnknownDC->Deactivate();
+		Scan->Deactivate();
+		Unknown5BB320Class::Deactivate();
 		Unknown148 = 0;
 	}
 }
@@ -641,7 +641,7 @@ void CockpitInterface::Unknown_70(ControlKeysManager *manager)
 	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Warp"), (void *)3, 0x1000);
 }
 // 0x57FCC0
-void CockpitInterface::Set_Control_Keys(ControlKeysManager *manager)
+void CockpitInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -1079,7 +1079,7 @@ void CockpitInterface::Unknown_60()
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745B90(0);
 			((ClientClass *)Client)->Send_Packet(&TiltPacketClass(Unknown_Avatar_ID(Client), 0));
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745C70(0);
-			avatar->Unknown_6FC880();
+			avatar->Stop_Warp_Effects();
 			Unknown0B4->Set_State(5, 0);
 			Unknown0B4->Unknown_A4(2.0f);
 			Unknown13D = true;
@@ -1215,7 +1215,7 @@ void CockpitInterface::Unknown_582070()
 {
 	if (HulkWatch) {
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(12);
-		HulkUI->Unknown_5C();
+		HulkUI->Deactivate();
 		HulkWatch = NULL;
 	}
 }
@@ -1230,7 +1230,7 @@ void CockpitInterface::Unknown_5820C0(bool on)
 		Unknown0CC->Activate();
 	} else {
 		CurrentHarvestable = NULL;
-		Unknown0CC->Unknown_5C();
+		Unknown0CC->Deactivate();
 	}
 }
 
@@ -1452,7 +1452,7 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f < speed) {
 			if (Unknown0B8->Unknown80 == 0) Unknown0B8->Unknown_674120(1);
-			((FontSys *)Unknown154)->Unknown_6CE910(1);
+			((FontSys *)Unknown154)->Set_Has_Focus(1);
 			return;
 		}
 	} else if (Unknown144 == 2 || Unknown144 == 4) {
@@ -1460,11 +1460,11 @@ void CockpitInterface::Unknown_5821C0(ClientObjectClass *avatar)
 		if (!t) return;
 		if (t->Value * 0.99f > speed) {
 			if (Unknown0BC->Unknown80 == 0) Unknown0BC->Unknown_674120(1);
-			((FontSys *)Unknown154)->Unknown_6CE910(1);
+			((FontSys *)Unknown154)->Set_Has_Focus(1);
 			return;
 		}
 	}
-	((FontSys *)Unknown154)->Unknown_6CE910(0);
+	((FontSys *)Unknown154)->Set_Has_Focus(0);
 
 
 
@@ -2057,7 +2057,7 @@ void CockpitInterface::Unknown_584690(IncapacitanceDetailsPacket *packet)
 void CockpitInterface::Unknown_584A20()
 {
 	if (Unknown0E0 && Unknown0E0->Is_Active()) {
-		Unknown0E0->Unknown_5C();
+		Unknown0E0->Deactivate();
 		Unknown0E4 = false;
 	}
 }

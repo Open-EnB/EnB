@@ -260,7 +260,7 @@ void Unknown78A910AvatarClass::Unknown_78BB60()
 		if (roll >= min && roll <= max) {
 			char name[64];
 			_snprintf(name, sizeof(name), "%s.ABANIM%02d-%02d", Unknown_B9D55C[Desc.Gender], (int)Desc.Personality, Unknown388[i].Anim);
-			Unknown_7831C0(name);
+			Play_Body_Animation(name);
 			if (!Unknown388[i].Model.empty() && !Unknown388[i].Motion.empty()) {
 				Unknown3DC = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown388[i].Model.c_str()));
 				BodyObj->Add_Sub_Object(Unknown3DC.Peek());

@@ -214,15 +214,15 @@ void StarbaseViewClass::Shutdown()
 		Unknown_69F480(i);
 	}
 	if (PTrade) {
-		PTrade->Unknown_5C();
+		PTrade->Deactivate();
 		PTrade = NULL;
 	}
 	if (Unknown1A8) {
-		Unknown1A8->Unknown_5C();
+		Unknown1A8->Deactivate();
 		Unknown1A8 = NULL;
 	}
 	if (Unknown1AC) {
-		Unknown1AC->Unknown_5C();
+		Unknown1AC->Deactivate();
 		Unknown1AC = NULL;
 	}
 	Unknown_6A0E00();
@@ -335,11 +335,11 @@ void StarbaseViewClass::Process()
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
 		((ClientClass *)((ClientClass *)Client)->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
-		PTrade->Unknown_5C();
+		PTrade->Deactivate();
 	}
 	if ((Unknown64 && Unknown64->Is_Active()) || (Unknown190 && (Unknown190->Is_Active() || Unknown190->Unknown_64EEA0())) || (PTrade && PTrade->Is_Active())) {
 		if (Unknown1A8 && Unknown1A8->Is_Active()) {
-			Unknown1A8->Unknown_5C();
+			Unknown1A8->Deactivate();
 		}
 	} else {
 		if (Unknown1A8 && !Unknown1A8->Is_Active()) {
@@ -418,7 +418,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 	if (!Info && index != -1) return;
 	if (index == Unknown50) return;
 	if (Starbase) {
-		Starbase->Unknown_5C();
+		Starbase->Deactivate();
 	}
 	Unknown50 = index;
 	switch (index) {
@@ -1490,7 +1490,7 @@ void StarbaseViewClass::Unknown_6A1B80()
 		} else if (button == 2) {
 			((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 12, ((ClientClass *)Client)->AvatarID, 0));
 		}
-		Unknown34->Unknown_5C();
+		Unknown34->Deactivate();
 	}
 }
 

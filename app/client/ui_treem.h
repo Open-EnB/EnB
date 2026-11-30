@@ -56,7 +56,7 @@ public:
 	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
 	virtual void Unknown_54();							// 0x654E30 (empty)
 	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x655420 (closes when active)
+	virtual void Deactivate();							// 0x655420 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x655440 (the lines shown)
 	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 1: what it does

@@ -174,8 +174,8 @@ public:
 	virtual Vector3 Unknown_24();						// +0x24 0x6F4C20: +0x98's slot +0x0C clamped to the client's bounds (G_ASSERT 'pos.Is_Valid()', l.762)
 	virtual Matrix3D Unknown_28(bool thrust);			// +0x28 0x6F4610 the state's transform at the client clock (0x6FEC40 transforms the sphere by it; the per-frame update passes true: the engine-thrust tilt 0x6F3FA0 and the thrust models)  // NAME 2 [thrust]: what true adds
 	virtual Vector3 Unknown_2C();						// +0x2C 0x6F5050
-	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_34(float value);				// +0x34 0x6F3BA0  // NAME 1 [value]: neutral
+	virtual float Get_Radius() { return(Radius); }		// +0x30 0x6F2CC0	// NAME 5 thunk confirmed: thunk order probable, binary.md 5.11
+	virtual void Set_Radius(float value);				// +0x34 0x6F3BA0	// NAME 5 thunk confirmed [value 1]; was Unknown_34
 	virtual void Update_Radius();							// +0x38 0x6F39F0: the radius from cbasset.ini's BASE-n section (FAIL_IF l.331 / 336)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_3C() {}						// +0x3C 0x6F2CE0 (empty)
 	virtual int Unknown_40() { return(0); }				// +0x40 0x6F2D00
@@ -209,13 +209,13 @@ public:
 	float Unknown_6F4590();								// 0x6F4590
 	bool Unknown_6F58B0();								// 0x6F58B0 an organic type (0, 1, 25) that isn't IsOrganic
 	bool Is_Organic();								// 0x6F5E40 the aux data's IsOrganic  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6F5ED0();
+	bool Is_In_PVP();	// NAME 5 thunk probable; was Unknown_6F5ED0
 	bool Unknown_6F5F60();								// 0x6F5F60 the aux data's IsInPVP field with +0x70 above 1
 	bool Unknown_7008B0();								// 0x7008B0 0x810750 on the model of an organic object that isn't IsOrganic								// 0x6F5ED0 the aux data's IsInPVP
 	bool Unknown_6F5850();								// 0x6F5850 the type tests on Type, 0x6F5850-0x6F5E20
 	bool Unknown_6F5880();								// 0x6F5880 0x6F5850's twin (0x6FCB70 calls it)
-	bool Unknown_6F5980();
-	bool Unknown_6F5A10();
+	bool Is_Targetable();	// NAME 5 thunk probable; was Unknown_6F5980
+	bool Is_Ship();	// NAME 5 thunk probable; was Unknown_6F5A10
 	bool Unknown_6F5A40();
 	bool Unknown_6F5A60();
 	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 2 builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
@@ -253,7 +253,7 @@ public:
 	int Unknown_700800();								// 0x700800 returns 0 (unreferenced in the client)  // NAME 1: return type from xor eax, eax
 	void Unknown_700820(const Vector3 &position);		// 0x700820  // NAME 1 [position]: a Vector3
 	bool Unknown_700860();								// 0x700860
-	void Unknown_6FC880();								// 0x6FC880 stops the two sounds, removes the effect, sets the model's state 2 for a type-1 object
+	void Stop_Warp_Effects();								// 0x6FC880 stops the two sounds, removes the effect, sets the model's state 2 for a type-1 object	// NAME 5 thunk probable; was Unknown_6FC880
 	void Unknown_6FC9A0();								// 0x6FC9A0 the aux data's changed values into the model
 	void Unknown_6FCB20(bool visible);					// 0x6FCB20  // NAME 2 [visible]: what it toggles
 	void Unknown_6FD2C0();								// 0x6FD2C0 (FAIL_IF '!RenderObject', l.1779)

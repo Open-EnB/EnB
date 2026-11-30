@@ -336,8 +336,8 @@ void LineEffectClass::Unknown_6E6030(Vector3 *start, Vector3 *end)
 **	180, '!start || !end' on 188, 215 and 261, '!Camera' on 262. effect.ini's EffectClass 'LineEffect'
 **	(0xB92F4C) is this class: eff_o.cpp's helper 0x6EAC50 makes it for a segmented line model.
 **
-**	Emitted here as well: the base's inline virtuals EffectClass::Unknown_10 0x6E5420,
-**	BinaryEffectClass::Unknown_14 0x6E5440, Unknown_30 0x6E5460 and Unknown_38 0x6E54A0, the
+**	Emitted here as well: the base's inline virtuals EffectClass::As_Unary_Effect 0x6E5420,
+**	BinaryEffectClass::As_Binary_Effect 0x6E5440, Unknown_30 0x6E5460 and Unknown_38 0x6E54A0, the
 **	scalar deleting destructor 0x6E54E0 and the binary end's implicit destructor 0x6E5510 (inlined by
 **	0x6E5600).
 **

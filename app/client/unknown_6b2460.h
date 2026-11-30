@@ -21,7 +21,7 @@ public:
 	virtual ~Unknown6B2460Class();						// 0x6B25D0 (deleting 0x6B25A0)
 	virtual void Unknown_54();							// +0x54 0x6B27E0 ('tsi27a', 'fa_tsi27a.ini': the four buttons, the seven rows, the title, the slider)
 	virtual void Activate();							// +0x58 0x6B2AB0 (activated: the list emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x6B2C30 (deactivated: the buttons off, the list emptied)
+	virtual void Deactivate();							// +0x5C 0x6B2C30 (deactivated: the buttons off, the list emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x6B2D10 (every frame: the slider, the rows lit)
 	virtual bool Process_Input(int key);					// +0x68 0x6B2DF0 (1 exit; 2 'Reset'; 3 'Reset All'; 6-12 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x6B2F30  // NAME 1 [view, arg]: InterfaceClass's

@@ -42,8 +42,8 @@ public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
 	virtual ~VerbInterface();								// 0x658280 (deleting 0x658250)
 	virtual void Unknown_54();							// 0x6583B0
-	virtual void Activate();							// 0x6583D0 (only when not active)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x6583F0 (only when active)
+	virtual void Activate();							// 0x6583D0 (only when not active)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x6583F0 (only when active)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x658410
 	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Client_Object(ClientObjectClass *object);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds  // NAME 5: thunk order probable, binary.md 5.11
@@ -53,7 +53,7 @@ public:
 	void Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops);	// 0x659010 (drops first: each one's button disabled; then adds as 0x658F40)  // NAME 1 [adds, drops]: VERB_UPDATE's fields
 	ClientObjectClass *Get_Target() { return(Object); }	// NAME 2: what it does
 	UIVerbButtonClass *Find_Button(VerbEnum verb);		// 0x6591F0  // NAME 2: what it does
-	void Add_Verb(VerbEnum verb);						// 0x659240 (makes the button if there is none)  // NAME 2: what it does
+	void Add_Verb_Button(VerbEnum verb);						// 0x659240 (makes the button if there is none)	// NAME 5 thunk probable; was Add_Verb
 	void Update_Verb(VerbEnum verb);					// 0x659710 (G_ASSERT 'vb')  // NAME 2: what it does
 	void Clear_Buttons();								// 0x659870  // NAME 2: what it does
 

@@ -54,7 +54,7 @@ PacketClass *GlobalCreateCharacterPacketClass::Encode()
 // The description counted as 0x10C bytes (its wire size), only the ship asked, as in pkcreatecharacter.cpp
 int GlobalCreateCharacterPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ship).Get_Size() + 0x159);
+	return(((Unknown_PacketDataClass &)Ship).Get_Encoded_Size() + 0x159);
 }
 
 int GlobalCreateCharacterPacketClass::Print(char *buffer, int)

@@ -84,7 +84,7 @@ UIPTPplClass::UIPTPplClass(UIViewClass *view, LayerClass *layer) :
 // 0x5E0C60
 UIPTPplClass::~UIPTPplClass()
 {
-	Unknown_5C();
+	Deactivate();
 	GadgetClass::Destroy(Unknown0C4);
 	Unknown0C4 = NULL;
 	delete Unknown0B0;
@@ -161,7 +161,7 @@ void UIPTPplClass::Activate()
 }
 
 // 0x5E11E0
-void UIPTPplClass::Unknown_5C()
+void UIPTPplClass::Deactivate()
 {
 	if (Active) {
 		Unknown_BE67C4->Remove(ListScreen);
@@ -173,7 +173,7 @@ void UIPTPplClass::Unknown_5C()
 		}
 		Unknown0B4.clear();
 		if (Unknown0C8) Unknown0C8->Release_Ref();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -252,16 +252,16 @@ void UIPTPplClass::Unknown_5E15F0()
 	Unknown0DC = Unknown0D8 - index;
 	for (std::vector<UIPTPplRowStruct *>::iterator it = Unknown0B4.begin(); it != Unknown0B4.end(); it++) {
 		if (old == row) {
-			(*it)->Name->Unknown_6CE910(false);
-			(*it)->Prof->Unknown_6CE910(false);
-			(*it)->Loc->Unknown_6CE910(false);
-			(*it)->Level->Unknown_6CE910(false);
+			(*it)->Name->Set_Has_Focus(false);
+			(*it)->Prof->Set_Has_Focus(false);
+			(*it)->Loc->Set_Has_Focus(false);
+			(*it)->Level->Set_Has_Focus(false);
 		}
 		if (Unknown0DC == row) {
-			(*it)->Name->Unknown_6CE910(true);
-			(*it)->Prof->Unknown_6CE910(true);
-			(*it)->Loc->Unknown_6CE910(true);
-			(*it)->Level->Unknown_6CE910(true);
+			(*it)->Name->Set_Has_Focus(true);
+			(*it)->Prof->Set_Has_Focus(true);
+			(*it)->Loc->Set_Has_Focus(true);
+			(*it)->Level->Set_Has_Focus(true);
 		}
 		row++;
 		Unknown696CD0RecordStruct *record = Unknown0B0->Unknown_6971B0(index++);

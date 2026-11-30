@@ -117,7 +117,7 @@ bool LoginCharacterClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8C0AC0
-int LoginCharacterClass::Get_Size()
+int LoginCharacterClass::Get_Encoded_Size()
 {
 	return(0x85);
 }
@@ -251,7 +251,7 @@ bool TicketClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8C1B30
-int TicketClass::Get_Size()
+int TicketClass::Get_Encoded_Size()
 {
 	return(0x40);
 }

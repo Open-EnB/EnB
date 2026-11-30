@@ -111,7 +111,7 @@ public:
 	void Unknown_67B7A0(int set);						// 0x67B7A0 (ui_avsel.cpp's and 0x574710's constructors: the two lights of the 3-D scene, the set's colours and directions)  // NAME 1 [set]: neutral
 	void Unknown_67BBE0();								// 0x67BBE0 (0x67AB20, type 4: the two lights into +0x84)
 	void Unknown_67A440(AvatarDescriptionClass *desc, bool copy);	// 0x67A440 (the G_ASSERT 'AvatarRObj': ui_avatr.cpp's player avatar, from desc or from a fresh description of its race, profession and gender)  // NAME 1 [desc, copy]: what it does with them
-	void Unknown_67A670();								// 0x67A670 (+0x198 released)
+	void Remove_Narrator();								// 0x67A670 (+0x198 released)	// NAME 5 thunk probable; was Unknown_67A670
 	void Unknown_67A8D0(bool off);						// 0x67A8D0 (the narrator walks off, or on)  // NAME 1 [off]: what it selects
 	void Unknown_67A960();								// 0x67A960 (the narrator's Idle0)
 	void Unknown_67ACE0(int type);						// 0x67ACE0 (the type's animation released)  // NAME 2 [type]: as 0x67AB20's
@@ -123,8 +123,8 @@ public:
 	void Unknown_67AED0(int type, bool first);			// 0x67AED0 (the animation set at its first frame, or its last)  // NAME 2 [type]: as 0x67AB20's; NAME 1 [first]: what it selects
 	void Unknown_67B090();								// 0x67B090 (the narrator's walk; inlined in the frame)
 	void Unknown_67B120();								// 0x67B120 (the narrator's idle; inlined in the frame)
-	void Unknown_67B1A0(const char *name);				// 0x67B1A0 (the music: the old one stopped, name looped)  // NAME 1 [name]: what Play_2D_Sound gets
-	void Unknown_67B220();								// 0x67B220 (the music stopped)
+	void Play_Music(const char *name);				// 0x67B1A0 (the music: the old one stopped, name looped)	// NAME 5 thunk probable [name 1]; was Unknown_67B1A0
+	void Stop_Music();								// 0x67B220 (the music stopped)	// NAME 5 thunk probable; was Unknown_67B220
 	void Unknown_67B320();								// 0x67B320 (the two avatars of +0x1A4 off the platform and released)
 	void Unknown_67B390(int race, int profession);		// 0x67B390 (the cached male and female avatars of +0x3B8 onto the platform)  // NAME 1 [race, profession]: the cache's indices
 	void Unknown_67B750();								// 0x67B750 (the lights of +0x3A8 released)
@@ -140,7 +140,7 @@ public:
 	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67B4F0(bool on);						// 0x67B4F0 (the model of type 4's 'platform' shown, or hidden)  // NAME 1 [on]: what it selects
 	void Unknown_67C440(int index, bool now);			// 0x67C440 (+0x4D4 the colour index of 0xBE6018's three; with now, +0x4C8 too)  // NAME 1 [index, now]: what they select
-	void Unknown_67C7B0();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)
+	void Stop_Speech();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)	// NAME 5 thunk probable; was Unknown_67C7B0
 	void Unknown_67A9B0(int type);						// 0x67A9B0 (ui_login.cpp: the destructor passes 0)  // NAME 2 [type]: 0x67AB20's G_ASSERT 'ViewRObjs[type]'
 	void Unknown_67AF70(float time);					// 0x67AF70 (the frame passes the frame time in seconds)  // NAME 1 [time]: what the frame passes
 	void Unknown_67BEB0();								// 0x67BEB0 (Shutdown: the eighteen avatars of +0x3B8 released)
@@ -150,7 +150,7 @@ public:
 	void Unknown_67C1E0();								// 0x67C1E0 (no caller: empty)
 	void Unknown_67C4C0(const Vector3 &color, bool now);	// 0x67C4C0 (no caller: +0x4D4 set to the colour; with now, +0x4C8 too)  // NAME 1 [color, now]: as 0x67C440's
 	void Unknown_Inline_Platform();					// (inline in the frame 0x679930: the platform turned by +0x1A0)  // NAME 1: neutral (D10)
-	void Unknown_67C920(std::string name);				// 0x67C920 (ui_avsel / ui_avatr screens: a dialog queued on +0x4E0; an empty name is dropped)  // NAME 1 [name]: what the callers pass
+	void Queue_Speech(std::string name);				// 0x67C920 (ui_avsel / ui_avatr screens: a dialog queued on +0x4E0; an empty name is dropped)	// NAME 5 thunk probable [name 1]; was Unknown_67C920
 	void Unknown_67CBD0();								// 0x67CBD0 (the frame, first: the next queued dialog when none plays)
 	void Unknown_67CD40();								// 0x67CD40 (no caller: the queue +0x4E0 emptied, as 0x67C7B0 without the dialog stop)
 	// 0x67CEF0: the deque's pop_front, out of line (Shutdown)

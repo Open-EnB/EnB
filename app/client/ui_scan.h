@@ -53,8 +53,8 @@ public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ScannerInterface();								// 0x60DF90 (deleting 0x60D8A0)
 	virtual void Unknown_54();							// 0x60D8D0
-	virtual void Activate();							// 0x60E1E0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x60E2C0
+	virtual void Activate();							// 0x60E1E0	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x60E2C0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x60E480
 	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
@@ -63,7 +63,7 @@ public:
 	void Unknown_60E540(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level);	// 0x60E540 (the main view's 0x513630)  // NAME 1 [target, assessment, sound, level]: what the main view's 0x512400 passes (TargetThreat, TargetThreatSound, TargetThreatLevel)
 	void Unknown_60ED60(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level);	// 0x60ED60 (the threat onto +0x1A0)  // NAME 1 [target, assessment, sound, level]: 0x60E540's
 	void Unknown_60E6A0(ClientObjectClass *object);		// 0x60E6A0 (0x60F1A0 when the target's InterruptState turns 1: the threat's +0x2C made)  // NAME 2 [object]: what 0x60F1A0 passes
-	void Unknown_60ED10(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object);	// 0x60ED10: the target's relationship changed  // NAME 2 [event, object]: the event's type
+	void On_Relationship_Change(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object);	// 0x60ED10: the target's relationship changed	// NAME 5 thunk probable [event 2, object 2]; was Unknown_60ED10
 	void Unknown_60EFE0(ClientObjectClass *object);		// 0x60EFE0 (0x60E580's new target)  // NAME 2 [object]: what 0x60E580 passes
 	void Unknown_60F1A0(bool arg);						// 0x60F1A0 (0x60E480 passes 0, 0x60E580 1)  // NAME 1 [arg]: neutral
 	void Create_Mesh();									// (inline in 0x60D8D0: G_ASSERT '!UIMesh' l.270)  // NAME 2: what it does

@@ -37,7 +37,7 @@ public:
 	virtual void Set_Position(const Vector3 &v);						// +0x54 0x7B31F0
 
 	void Unknown_7B3440(std::vector<Vector3> &points);	// 0x7B3440  // NAME 1 [points]: what it walks
-	void Unknown_7B3690(bool on);						// 0x7B3690  // NAME 1 [on]: neutral
+	void Set_Highlight(bool on);						// 0x7B3690	// NAME 5 thunk probable [on 1]; was Unknown_7B3690
 	void Unknown_7B3700(bool on);						// 0x7B3700  // NAME 1 [on]: neutral
 	void Unknown_7B3770(const Vector2 &min, const Vector2 &max, bool resize);	// 0x7B3770: the quad from min to max  // NAME 1 [min, max, resize]: what it does with them
 	void Unknown_7B3C60();								// 0x7B3C60 (no caller; inlined in 0x7B31F0 and 0x7B3770): the name placed at the position plus NameOffset

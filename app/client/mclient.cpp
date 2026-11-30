@@ -20,7 +20,7 @@
 #include "..\shared\auth_product.h"
 extern HWND Unknown_BDAA7C;							// 0xBDAA7C (input.cpp's: the window Init was given): what Unknown_10 redraws
 extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
-unsigned int Unknown_Get_Ticks();						// 0x4A3B40, the aux-data clock (unknown_root.h)
+unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Script makes it), as SpaceClientClass's
 // SClientMovieCallbackClass (sclient.h) is for SpaceClientClass
@@ -196,7 +196,7 @@ int MovieClientClass::Do_Frame(bool focused)
 		View->Process();
 		return(0);
 	}
-	unsigned int time = Unknown_Get_Ticks();
+	unsigned int time = Get_Milliseconds();
 	if (!Synced) {
 		Unknown10BC = time;
 		WW3D::Sync(time);
@@ -311,5 +311,5 @@ void MovieClientClass::Unknown_7ED100()
 **	The object runs 0x7EC3E0-0x7ED140 (meshsnd.cpp's starts at 0x7ED150). MovieClientCallbackClass's two slots are its
 **	inline members' copies (0x7ECD60 / 0x7ECD80, after Load_Script, which makes the vtable); 0x7EC550 is the inline
 **	+0x1C's copy after the constructor. Render saves and clears DX8Wrapper's and SortingRendererClass's
-**	_EnableTriangleDraw (0xBB9C40 / 0xBBB5D0) for the frames Unknown1158 counts, as SpaceClientClass::Unknown_64 does.
+**	_EnableTriangleDraw (0xBB9C40 / 0xBBB5D0) for the frames Unknown1158 counts, as SpaceClientClass::Render does.
 */

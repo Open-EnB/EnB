@@ -78,7 +78,7 @@ void Unknown_42E4A0(HWND window)
 	memset(Unknown_BDA96C, 0, sizeof(Unknown_BDA96C));
 	Unknown_42F940(WM_DESTROY, Unknown_42E390);
 	KeyRepeatCount = 1;
-	Unknown_BDAA70->Set_Repeat(true);
+	Unknown_BDAA70->Set_Key_Repeat(true);
 }
 
 void Unknown_42E7B0()
@@ -297,7 +297,7 @@ bool Unknown_42EE00(bool enable)
 		}
 		FAIL_IF(KeyRepeatCount) KeyRepeatCount = 0;
 	}
-	return Unknown_BDAA70->Set_Repeat(enable);
+	return Unknown_BDAA70->Set_Key_Repeat(enable);
 }
 
 bool Unknown_42EE90()

@@ -31,7 +31,7 @@ UIPetitionPlayerClass::~UIPetitionPlayerClass()
 // 0x5D5880
 void UIPetitionPlayerClass::Unknown_54()
 {
-	if (Unknown_98("hsi04a", "fa_hsi04a.ini")) {
+	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
 			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 1: neutral (D10)
 			Buttons[i] = button;
@@ -58,9 +58,9 @@ void UIPetitionPlayerClass::Activate()
 }
 
 // 0x5D5A70
-void UIPetitionPlayerClass::Unknown_5C()
+void UIPetitionPlayerClass::Deactivate()
 {
-	UIPetitionAvatarPipClass::Unknown_5C();
+	UIPetitionAvatarPipClass::Deactivate();
 }
 
 // 0x5D5A90
@@ -69,7 +69,7 @@ void UIPetitionPlayerClass::Unknown_60()
 	if (Page && Page->Closed) {
 		Page->Unknown_7C(NULL, 0);
 		if (Page->Closed == 2) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 2;
 		}
 		Page = NULL;
@@ -93,7 +93,7 @@ bool UIPetitionPlayerClass::Process_Input(int key)
 			if (Page) {
 				Page->Unknown_94();
 			} else {
-				Unknown_5C();
+				Deactivate();
 				Closed = 2;
 			}
 			return(true);

@@ -146,7 +146,7 @@ bool RecustomizationCostClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8499A0
-int RecustomizationCostClass::Get_Size()
+int RecustomizationCostClass::Get_Encoded_Size()
 {
 	return(sizeof(Costs));
 }
@@ -327,7 +327,7 @@ bool ShipRecustomizationCostClass::Read(LinearBuffer *buffer)
 }
 
 // 0x84A250
-int ShipRecustomizationCostClass::Get_Size()
+int ShipRecustomizationCostClass::Get_Encoded_Size()
 {
 	return(sizeof(Costs));
 }

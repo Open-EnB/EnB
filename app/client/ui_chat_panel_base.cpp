@@ -117,7 +117,7 @@ CheckBoxGadgetClass *ChatPanelUIBase::Add_Check_Button(int id, const char *bttn_
 	Unknown_496AE0(robj.Peek(), false);
 	CheckBoxGadgetClass *gadget = new CheckBoxGadgetClass(robj.Peek(), 0x55);
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
-	gadget->Unknown_65FFA0(-1);
+	gadget->Set_Sort_Order(-1);
 	if (text != NULL) {
 		FontSys *style = Unknown_BE67C4->Get_Style(text, InterfaceMesh.Peek());
 		gadget->Unknown_98(style);
@@ -149,14 +149,14 @@ UIBackGadget *ChatPanelUIBase::Add_Back_Gadget(bool movable, const Vector3 &offs
 		gadget = new UIBackGadget(InterfaceMesh);
 	}
 	Unknown64.Unknown_6870E0(gadget, 0, View, true, false);
-	gadget->Unknown_65FFA0(1000);
+	gadget->Set_Sort_Order(1000);
 	return(gadget);
 }
 
 
 
 // 0x56DB20
-bool ChatPanelUIBase::Unknown_98(const char *name, const char *ini)
+bool ChatPanelUIBase::Load_Interface_Mesh(const char *name, const char *ini)
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
 	FAIL_IF(!InterfaceMesh) return(false);

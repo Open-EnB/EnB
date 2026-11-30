@@ -161,7 +161,7 @@ bool EffectClass::Unknown_6E6AD0()
 			StartTime = Client->Unknown10BC;
 			Flag.State = 1;
 			if (!(bool)Flag.Unknown3) {
-				Unknown_6E70F0();
+				Play_SFX();
 			}
 			Unknown_18();
 			Unknown_6E6FE0();
@@ -179,7 +179,7 @@ bool EffectClass::Unknown_6E6AD0()
 				if ((bool)Flag.Unknown3) {
 					Vector3 camera = Camera->Get_Position();
 					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
-						Unknown_6E70F0();
+						Play_SFX();
 						int delay = Unknown_BDBB84(Unknown40, Unknown44);
 						Unknown48 = Client->Unknown10BC + delay;
 					}
@@ -272,7 +272,7 @@ void EffectClass::Unknown_6E7080()
 }
 
 // 0x6E70F0
-void EffectClass::Unknown_6E70F0()
+void EffectClass::Play_SFX()
 {
 	if (Client->Unknown_1C()) {
 		return;
@@ -301,7 +301,7 @@ void EffectClass::Unknown_6E7260()
 {
 	Vector3 camera = Camera->Get_Position();
 	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
-		Unknown_6E70F0();
+		Play_SFX();
 		int delay = Unknown_BDBB84(Unknown40, Unknown44);
 		Unknown48 = Client->Unknown10BC + delay;
 	}
@@ -537,7 +537,7 @@ void UnaryEffectClass::Unknown_24(int next)
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
-		UnaryEffectClass *unary = link->Unknown_10();
+		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
@@ -788,7 +788,7 @@ void BinaryEffectClass::Unknown_24(int next)
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
-		BinaryEffectClass *binary = link->Unknown_14();
+		BinaryEffectClass *binary = link->As_Binary_Effect();
 		if (binary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
@@ -807,7 +807,7 @@ void BinaryEffectClass::Unknown_24(int next)
 			binary->TargetOffset = TargetOffset;
 			return;
 		}
-		UnaryEffectClass *unary = link->Unknown_10();
+		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
 			Unknown_3C(unary, next);
 			return;
@@ -1131,12 +1131,12 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 			bool sfx_2d = ini->Get_Bool(section, "SFX2D", false);
 			effect->Unknown_6E73F0(string, sfx_2d, radius, min_ms, max_ms);
 		}
-		if (effect->Unknown_10()) {
+		if (effect->As_Unary_Effect()) {
 			if (ini->Is_Present(section, "TrackSource")) {
 				effect->Set_Flag(0x80, ini->Get_Bool(section, "TrackSource", false));
 			}
 			effect->Set_Flag(0x100, duration == (unsigned)-1 || ini->Get_Bool(section, "GoAwayWhenSourceDoes", false));
-		} else if (effect->Unknown_14()) {
+		} else if (effect->As_Binary_Effect()) {
 			if (ini->Is_Present(section, "TrackSource")) {
 				effect->Set_Flag(0x80, ini->Get_Bool(section, "TrackSource", false));
 			}

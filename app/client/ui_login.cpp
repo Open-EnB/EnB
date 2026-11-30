@@ -232,8 +232,8 @@ public:
 	void Unknown_5ADA50();								// 0x5ADA50 (slot +0x60's first call)
 	void Unknown_5AEA60();								// 0x5AEA60 (once the task's +0x1D is set: the account expiry)
 	bool Unknown_5AE120();								// 0x5AE120: no character in any of the five slots
-	void Unknown_5AE160();								// 0x5AE160: the buttons on
-	void Unknown_5AE240();								// 0x5AE240: the buttons off
+	void Enable_Buttons();								// 0x5AE160: the buttons on	// NAME 5 thunk probable; was Unknown_5AE160
+	void Disable_Buttons();								// 0x5AE240: the buttons off	// NAME 5 thunk probable; was Unknown_5AE240
 	void Unknown_5AE320();								// 0x5AE320 (FAIL_IF '!textptr')
 	void Unknown_5AE390();								// 0x5AE390: the focus to the next text gadget
 	void Unknown_5AE450();								// 0x5AE450: the name and password handed to the task
@@ -363,7 +363,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67AE20(0);
 	}
 	Unknown0CA = true;
-	Unknown_5AE240();
+	Disable_Buttons();
 	CharacterView->Unknown3A4->Unknown_760770(100000, true);
 	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -380,7 +380,7 @@ LoginInterface::~LoginInterface()
 	if (CharacterView->NarratorRObj) {
 		CharacterView->NarratorRObj->Unknown_784E00();
 	}
-	Unknown_5C();
+	Deactivate();
 	for (int i = 0; i < 5; i++) {
 		if (Buttons[i]) {
 			GadgetClass::Destroy(Buttons[i]);
@@ -461,13 +461,13 @@ bool LoginInterface::Process_Input(int key)
 				Unknown_5AE450();
 				break;
 			case 5:
-				Unknown_5AE240();
+				Disable_Buttons();
 				CharacterView->Unknown_67B270();
 				break;
 			case 4:
 				NameGadget->Unknown_74(false);
 				PasswordGadget->Unknown_74(false);
-				Unknown_5AE240();
+				Disable_Buttons();
 				Unknown_5AE590();
 				break;
 			case 9:
@@ -484,7 +484,7 @@ bool LoginInterface::Process_Input(int key)
 		case 4:
 		case 5:
 			Unknown_5AE7F0();
-			Unknown_5AE160();
+			Enable_Buttons();
 			return(false);
 		case 1:
 			Unknown0D8 = true;
@@ -537,7 +537,7 @@ void LoginInterface::Unknown_5ADA50()
 	if (CharacterView->Get_Unknown198()->Is_Unknown220() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0CA = false;
 		Unknown0C9 = false;
-		Unknown_5AE160();
+		Enable_Buttons();
 		std::string speech;
 		if (CharacterView->Get_Unknown1B0() == 9) {
 			speech = "WelcomeReg";
@@ -579,10 +579,10 @@ void LoginInterface::Unknown_5ADA50()
 			CharacterView->Unknown1CC[3] = true;
 			CharacterView->Unknown1CC[4] = true;
 			Get_Task()->Go_Next_Step();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 		}
 		CharacterView->Unknown_67ACE0(4);
-		CharacterView->Unknown_67A670();
+		CharacterView->Remove_Narrator();
 	}
 	if (Get_Task()->Unknown001D) {
 		if (!Unknown0DA) {
@@ -609,29 +609,29 @@ void LoginInterface::Unknown_5ADA50()
 		}
 	}
 	if (CharacterView->Unknown_67B2B0()) {
-		Unknown_5AE160();
+		Enable_Buttons();
 	}
 	if (CharacterView->Get_Unknown034()->Active && !Unknown0DA) {
 		if (!Unknown0C9) {
 			Unknown0C9 = true;
-			Unknown_5AE240();
+			Disable_Buttons();
 		}
 		Unknown0D9 = false;
 	} else if (Unknown0C9 && !Unknown0D9 && !Unknown0CA) {
 		Unknown0C9 = false;
-		Unknown_5AE160();
+		Enable_Buttons();
 	}
 	if (Unknown0D8) {
 		int button = CharacterView->Get_Unknown034()->Unknown_5890B0("YES_NO");
 		if (button) {
 			if (button == 1) {
-				CharacterView->Get_Unknown034()->Unknown_5C();
+				CharacterView->Get_Unknown034()->Deactivate();
 				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown0D8 = false;
-				Get_Task()->Unknown_6C();
+				Get_Task()->Quit();
 				return;
 			}
-			CharacterView->Get_Unknown034()->Unknown_5C();
+			CharacterView->Get_Unknown034()->Deactivate();
 			Unknown0D8 = false;
 		}
 	}
@@ -653,7 +653,7 @@ bool LoginInterface::Unknown_5AE120()
 
 
 // 0x5AE160
-void LoginInterface::Unknown_5AE160()
+void LoginInterface::Enable_Buttons()
 {
 	if (AccountMenu) {
 		Unknown_5AE8E0(true);
@@ -674,7 +674,7 @@ void LoginInterface::Unknown_5AE160()
 
 
 // 0x5AE240
-void LoginInterface::Unknown_5AE240()
+void LoginInterface::Disable_Buttons()
 {
 	if (AccountMenu) {
 		Unknown_5AE8E0(false);
@@ -743,7 +743,7 @@ void LoginInterface::Unknown_5AE450()
 	Unknown0AC = false;
 	NameGadget->Unknown_74(false);
 	PasswordGadget->Unknown_74(false);
-	Unknown_5AE240();
+	Disable_Buttons();
 	char *name = NameGadget->Get_Text();
 	char *password = PasswordGadget->Get_Text();
 	Task->Set_Username(name);
@@ -758,7 +758,7 @@ void LoginInterface::Unknown_5AE450()
 			CharacterView->NarratorRObj->Unknown_784C90("RejectedTwice", 1);
 		}
 		Unknown0B0++;
-		Unknown_5AE160();
+		Enable_Buttons();
 		Unknown0C9 = false;
 		Unknown0D9 = false;
 	}
@@ -781,7 +781,7 @@ void LoginInterface::Unknown_5AE450()
 // 0x5AE590
 void LoginInterface::Unknown_5AE590()
 {
-	Unknown_5C();
+	Deactivate();
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	AccountMenu = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("FE13A"));
 	G_ASSERT(AccountMenu);
@@ -815,7 +815,7 @@ void LoginInterface::Unknown_5AE590()
 // 0x5AE7F0
 void LoginInterface::Unknown_5AE7F0()
 {
-	Unknown_5C();
+	Deactivate();
 	for (int i = 0; i < 4; i++) {
 		Unknown64.Unknown_687150(AccountButtons[i]);
 		AccountButtons[i] = NULL;

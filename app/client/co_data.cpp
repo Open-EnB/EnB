@@ -49,7 +49,7 @@ ClientObjectDataClass::~ClientObjectDataClass()
 
 
 
-ClientClass *ClientObjectDataClass::Get_Client()
+ClientClass *ClientObjectDataClass::Peek_Client()
 {
 	FAIL_IF(!ClientObject) {
 		return(0);
@@ -59,7 +59,7 @@ ClientClass *ClientObjectDataClass::Get_Client()
 
 int ClientObjectDataClass::Unknown_18()
 {
-	ClientClass *client = Get_Client();
+	ClientClass *client = Peek_Client();
 	if (client != 0) {
 		return(client->As_Space_Client());
 	}

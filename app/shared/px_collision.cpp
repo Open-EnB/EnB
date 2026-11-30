@@ -71,7 +71,7 @@ void PxCollision::Unknown_453C20()
 			if (speed <= 0.0f) {
 				return;
 			}
-			aimpulse = bimpulse = ((B->Unknown_Dyn94() + A->Unknown_Dyn94()) * 0.5f + 1.0f) * (bmass * amass / (bmass + amass)) * speed;
+			aimpulse = bimpulse = ((B->Get_Elasticity() + A->Get_Elasticity()) * 0.5f + 1.0f) * (bmass * amass / (bmass + amass)) * speed;
 			break;
 		}
 		default:

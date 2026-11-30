@@ -70,13 +70,13 @@ public:
 	virtual ~DeltaClass() {}															// +0x04 0x4A5150
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A4FE0  // NAME 2: describes what it does
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, Unknown_38 then Write
-	virtual bool Unknown_10(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then Unknown_3C
+	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then Unknown_3C	// NAME 5 thunk probable; was Unknown_10: override of the slot the rows name (0x40AC77)
 	virtual void Set_Parent(DeltaClass *parent, int slot, int &index);		// +0x14 0x4A5000  // NAME 2: describes what it does
 	virtual void Unknown_18();															// +0x18 0x4A4DB0
 	virtual void Unknown_1C();															// +0x1C 0x4A4DD0
 	virtual void Unknown_20();															// +0x20 0x4A4DF0
 	virtual DeltaClass *As_Delta() { return this; }								// +0x24 0x4A3C50  // NAME 2: describes what it does
-	virtual DeltaContainer *As_Compound();									// +0x28 0x4A4E30  // NAME 2: describes what it does
+	virtual DeltaContainer *As_Container();									// +0x28 0x4A4E30	// NAME 5 thunk probable; was As_Compound: override of the slot the rows name (0x417EE5)
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
 																								// the time field subtracts the 8-byte base from its value, 0x4A81D0)
 	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 2: describes what it does
@@ -109,12 +109,12 @@ public:
 	virtual ~DeltaContainer();													// +0x04 0x4A5070
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A5650
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A5270
-	virtual bool Unknown_10(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A5300
+	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A5300	// NAME 5 thunk probable; was Unknown_10
 	virtual void Set_Parent(DeltaClass *parent, int slot, int &index);		// +0x14 0x4A51A0
 	virtual void Unknown_18();															// +0x18 0x4A5410
 	virtual void Unknown_1C();															// +0x1C 0x4A5490
 	virtual void Unknown_20();															// +0x20 0x4A53A0
-	virtual DeltaContainer *As_Compound() { return this; }				// +0x28 0x4A3CB0
+	virtual DeltaContainer *As_Container() { return this; }				// +0x28 0x4A3CB0	// NAME 5 thunk probable; was As_Compound
 	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Add(DeltaClass *child);														// 0x4A5670  // NAME 2: describes what it does

@@ -31,9 +31,9 @@ public:
 	void Unknown_55E070();								// 0x55E070 ('Avatar_Highlight', every frame)
 	void Unknown_55E2E0(int text, const char *string, bool selected);	// 0x55E2E0 (FAIL_IF '!textptr', line 769)  // NAME 1 [text, string, selected]: neutral
 	void Unknown_55E370(bool active);					// 0x55E370 (G_ASSERT 'chars', line 782: the five slots' avatars and names)  // NAME 1 [active]: neutral
-	void Unknown_55E8E0();								// 0x55E8E0
-	void Unknown_55ED20();								// 0x55ED20 (the buttons lit)
-	void Unknown_55EF90();								// 0x55EF90 (the buttons dimmed)
+	void Update_Selection();								// 0x55E8E0	// NAME 5 thunk probable; was Unknown_55E8E0
+	void Enable_Buttons();								// 0x55ED20 (the buttons lit)	// NAME 5 thunk probable; was Unknown_55ED20
+	void Disable_Buttons();								// 0x55EF90 (the buttons dimmed)	// NAME 5 thunk probable; was Unknown_55EF90
 	void Unknown_55F140();								// 0x55F140 (the selected character's texts)
 	void Unknown_55F680();								// 0x55F680
 	void Unknown_55F6D0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55F6D0 (the FlashingGadgetEvent callback: 'Login_Mouse_Over_Buttons')  // NAME 1: neutral (D10); NAME 1 [sender]: neutral

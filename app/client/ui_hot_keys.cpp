@@ -58,7 +58,7 @@ void UIHotKeysClass::Unknown_70(ControlKeysManager *manager)
 }
 
 // @0x59D180
-void UIHotKeysClass::Set_Control_Keys(ControlKeysManager *manager)
+void UIHotKeysClass::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	manager->Remove_Keys(&Unknown4C, "Autofollow", 0);
 	manager->Remove_Keys(&Unknown4C, "Fire All Weapons", 0);

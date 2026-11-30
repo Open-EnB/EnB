@@ -81,7 +81,7 @@ public:
 	virtual ~UIManuClass();								// 0x5AFCD0 (slot 0x5AFCA0)
 	virtual void Unknown_54();							// 0x5AFFC0
 	virtual void Activate();							// 0x5B0BB0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5B10A0
+	virtual void Deactivate();							// 0x5B10A0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5B1230
 	virtual bool Process_Input(int key);					// 0x5B16C0  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5B0B40 (InterfaceClass's, then the three sub-windows')  // NAME 1 [view, arg]: InterfaceClass's

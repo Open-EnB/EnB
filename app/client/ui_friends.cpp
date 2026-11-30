@@ -87,11 +87,11 @@ UIFriendsClass::UIFriendsClass(SpaceClientClass *client) :
 // 0x58F450
 UIFriendsClass::~UIFriendsClass()
 {
-	Unknown0B0->Unknown_5C();
+	Unknown0B0->Deactivate();
 	Unknown0B0 = NULL;
-	Unknown_5C(); Unknown0B0.Peek(); Unknown0B0.Peek();
+	Deactivate(); Unknown0B0.Peek(); Unknown0B0.Peek();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	OptionManagerClass *options = OptionManagerClass::Instance;
 	if (options) {
@@ -106,7 +106,7 @@ UIFriendsClass::~UIFriendsClass()
 // 0x58F6B0
 void UIFriendsClass::Unknown_54()
 {
-	if (Unknown_98("tsi28a", "fa_tsi28a.ini")) {
+	if (Load_Interface_Mesh("tsi28a", "fa_tsi28a.ini")) {
 		int i;
 		for (i = 0; i < 8; i++) {
 			Unknown0D0[i] = Add_Button(i + 1, Unknown_B7F268[i], NULL);
@@ -129,7 +129,7 @@ void UIFriendsClass::Unknown_54()
 		Unknown10C[0]->Unknown_7E8030(!Unknown0AD);
 		Unknown10C[1]->Unknown_7E8030(Unknown0AD);
 		Slider = Add_Slider(0x15, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Unknown0B0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->Unknown_54();
 		Unknown0B0->Unknown0CD = true;
@@ -169,13 +169,13 @@ void UIFriendsClass::Activate()
 }
 
 // 0x58FDD0
-void UIFriendsClass::Unknown_5C()
+void UIFriendsClass::Deactivate()
 {
 	if (Active) {
 		Unknown_591030(false);
 		Unknown_5906C0();
 		Unknown_590810();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -192,12 +192,12 @@ void UIFriendsClass::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
+	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		Unknown0D0[3]->Enable(true);
 	} else {
 		Unknown0D0[3]->Enable(false);
 	}
-	if (sclient->Unknown_74D570()) {
+	if (sclient->Is_In_Group()) {
 		Unknown0D0[7]->Enable(true);
 	} else {
 		Unknown0D0[7]->Enable(false);
@@ -210,7 +210,7 @@ bool UIFriendsClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -293,7 +293,7 @@ void UIFriendsClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x590480
 void UIFriendsClass::Unknown_590480(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_590500();
 }
 
@@ -402,15 +402,15 @@ void UIFriendsClass::Unknown_590C70()
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
-			Unknown114[i]->Unknown_6CE910(true);
+			Unknown114[i]->Set_Has_Focus(true);
 			Unknown114[i]->Unknown_Set_2FC(1.0f);
 			if (selected) {
-				Unknown130[i]->Unknown_6CE910(true);
+				Unknown130[i]->Set_Has_Focus(true);
 				Unknown130[i]->Unknown_Set_2FC(1.0f);
 			}
 		} else {
-			Unknown114[i]->Unknown_6CE910(false);
-			Unknown130[i]->Unknown_6CE910(false);
+			Unknown114[i]->Set_Has_Focus(false);
+			Unknown130[i]->Set_Has_Focus(false);
 			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
 				Unknown114[i]->Unknown_Set_2FC(0.5f);
 				Unknown130[i]->Unknown_Set_2FC(0.5f);
@@ -427,7 +427,7 @@ void UIFriendsClass::Unknown_590DB0(int index)
 		int size = PlayersInfo.size();
 		if (Top + index < size) {
 			int selection = Top + index;
-			if (Selection == selection && Unknown0F0[index]->Is_Unknown2C_00())
+			if (Selection == selection && Unknown0F0[index]->Is_Double_Clicked())
 				Unknown_591EE0();
 			else {
 				Selection = selection;
@@ -452,7 +452,7 @@ void UIFriendsClass::Unknown_590E50()
 				packet.Unknown14 = std::string(Unknown0B0->Unknown_64A240());
 				((ClientClass *)Client)->Send_Packet(&packet);
 			}
-			Unknown0B0->Unknown_5C();
+			Unknown0B0->Deactivate();
 		}
 	}
 }
@@ -645,7 +645,7 @@ void UIFriendsClass::Unknown_591A30()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
@@ -735,12 +735,12 @@ void UIFriendsClass::Unknown_592090()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
+	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		Unknown0D0[3]->Enable(true);
 	} else {
 		Unknown0D0[3]->Enable(false);
 	}
-	if (sclient->Unknown_74D570()) {
+	if (sclient->Is_In_Group()) {
 		Unknown0D0[7]->Enable(true);
 	} else {
 		Unknown0D0[7]->Enable(false);
@@ -756,7 +756,7 @@ ClientObjectClass *UIFriendsClass::Unknown_592150()
 	}
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
-		target = sclient->MainView->Unknown_5C();
+		target = sclient->MainView->Get_Target_Object();
 		if (target == NULL || !target->Unknown_6F5A40()) {
 			return(NULL);
 		}

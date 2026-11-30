@@ -52,18 +52,18 @@ PlayerOptionsInterface::PlayerOptionsInterface(SpaceClientClass *client) :
 // 0x5D8E90
 PlayerOptionsInterface::~PlayerOptionsInterface()
 {
-	Unknown0AC->Unknown_5C();
+	Unknown0AC->Deactivate();
 	Unknown0AC = NULL;
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x5D9100
 void PlayerOptionsInterface::Unknown_54()
 {
-	if (Unknown_98("tsi27a", "fa_tsi27a.ini")) {
+	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		int i;
 		for (i = 0; i < 4; i++) {
 			Unknown0CC[i] = Add_Button(i + 1, Unknown_B84594[i], NULL);
@@ -78,7 +78,7 @@ void PlayerOptionsInterface::Unknown_54()
 			Unknown0F8[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0xE, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Unknown0AC = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
 		Unknown0AC->Unknown_54();
 		Unknown0AC->Unknown0CD = true;
@@ -98,7 +98,7 @@ void PlayerOptionsInterface::Activate()
 		Top = -1;
 		Unknown_5D9A40(0);
 		Unknown_5DA570();
-		Unknown_5DA2B0(true);
+		Enable_Buttons(true);
 		if (Unknown0CC[0]) {
 			((RenderObjGadgetClass *)Unknown0CC[0])->Unknown_66C360();
 		}
@@ -106,13 +106,13 @@ void PlayerOptionsInterface::Activate()
 }
 
 // 0x5D9610
-void PlayerOptionsInterface::Unknown_5C()
+void PlayerOptionsInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_5DA2B0(false);
+		Enable_Buttons(false);
 		Unknown_5D9BB0();
 		Unknown_5D9C70();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -120,8 +120,8 @@ void PlayerOptionsInterface::Unknown_5C()
 void PlayerOptionsInterface::Unknown_60()
 {
 	Unknown_5D9AC0();
-	Unknown_5D9FD0();
-	Unknown_5DAAD0();
+	Update_Highlights();
+	Update_Target_Button();
 	Unknown_5DA0D0();
 }
 
@@ -131,7 +131,7 @@ bool PlayerOptionsInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -175,7 +175,7 @@ void PlayerOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5D9A40
 void PlayerOptionsInterface::Unknown_5D9A40(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_5D9AC0();
 }
 
@@ -241,16 +241,16 @@ void PlayerOptionsInterface::Unknown_5D9D10()
 }
 
 // 0x5D9FD0
-void PlayerOptionsInterface::Unknown_5D9FD0()
+void PlayerOptionsInterface::Update_Highlights()
 {
 	float x;
 	float y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown0DC[i]->Is_Over(x, y) || Top + i == Selection) {
-			Unknown0F8[i]->Unknown_6CE910(true);
+			Unknown0F8[i]->Set_Has_Focus(true);
 		} else {
-			Unknown0F8[i]->Unknown_6CE910(false);
+			Unknown0F8[i]->Set_Has_Focus(false);
 		}
 	}
 }
@@ -279,13 +279,13 @@ void PlayerOptionsInterface::Unknown_5DA0D0()
 				packet.Unknown14 = std::string(Unknown0AC->Unknown_64A240());
 				((ClientClass *)Client)->Send_Packet(&packet);
 			}
-			Unknown0AC->Unknown_5C();
+			Unknown0AC->Deactivate();
 		}
 	}
 }
 
 // 0x5DA2B0
-void PlayerOptionsInterface::Unknown_5DA2B0(bool on)
+void PlayerOptionsInterface::Enable_Buttons(bool on)
 {
 	int i;
 	for (i = 0; i < 4; i++) {
@@ -417,7 +417,7 @@ void PlayerOptionsInterface::Unknown_5DA600(std::vector<std::string> names)
 	}
 	Unknown_5D9D10();
 	Unknown_5D9B10();
-	Unknown_5DA2B0(true);
+	Enable_Buttons(true);
 }
 
 // 0x5DA780
@@ -429,7 +429,7 @@ void PlayerOptionsInterface::Unknown_5DA780(std::string name)
 }
 
 // 0x5DA8C0
-void PlayerOptionsInterface::Unknown_5DA8C0(std::string name)
+void PlayerOptionsInterface::Remove_Player(std::string name)
 {
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); it++) {
 		std::string other = *it;
@@ -443,11 +443,11 @@ void PlayerOptionsInterface::Unknown_5DA8C0(std::string name)
 }
 
 // 0x5DAAD0
-void PlayerOptionsInterface::Unknown_5DAAD0()
+void PlayerOptionsInterface::Update_Target_Button()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		Unknown0CC[3]->Enable(true);
 	} else {
 		Unknown0CC[3]->Enable(false);
@@ -477,7 +477,7 @@ ClientObjectClass *PlayerOptionsInterface::Unknown_5DAD50()
 	}
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
-		target = sclient->MainView->Unknown_5C();
+		target = sclient->MainView->Get_Target_Object();
 		if (target == NULL || !target->Unknown_6F5A40()) {
 			return(NULL);
 		}

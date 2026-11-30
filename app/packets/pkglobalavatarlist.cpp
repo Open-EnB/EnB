@@ -59,12 +59,12 @@ int GlobalAvatarListPacketClass::Get_Data_Size()
 {
 	int size = 0;
 	for (int i = 0; i < 5; i++) {
-		size += ((Unknown_PacketDataClass &)Characters[i]).Get_Size();
-		size += ((Unknown_PacketDataClass &)Avatars[i]).Get_Size();
+		size += ((Unknown_PacketDataClass &)Characters[i]).Get_Encoded_Size();
+		size += ((Unknown_PacketDataClass &)Avatars[i]).Get_Encoded_Size();
 	}
 	size += sizeof(int);
 	for (std::list<LoginGalaxyClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {
-		size += ((Unknown_PacketDataClass &)*it).Get_Size();
+		size += ((Unknown_PacketDataClass &)*it).Get_Encoded_Size();
 	}
 	return(size);
 }

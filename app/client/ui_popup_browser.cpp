@@ -50,7 +50,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
@@ -78,7 +78,7 @@ const char *Unknown_BE5D70[1];	// NAME 1: neutral (D10)
 // @0x5DB2D0
 void PopupBrowserInterface::Unknown_54()
 {
-	if (Unknown_98("JWEB01", "fc_jweb01.ini")) {
+	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
 		ExitButton = Add_Button(1, Unknown_B8463C[0], Unknown_BE5D70[0]);
 		ExitButton->Set_First_Sort_Group(true);
 		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
@@ -102,11 +102,11 @@ void PopupBrowserInterface::Activate()
 }
 
 // @0x5DB4E0
-void PopupBrowserInterface::Unknown_5C()
+void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
@@ -118,7 +118,7 @@ bool PopupBrowserInterface::Process_Input(int id)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (id) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 	}

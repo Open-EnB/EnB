@@ -31,17 +31,17 @@ public:
 	virtual ~RenderStateListClass();								// +0x00 0x45C310 (deleting 0x45C0B0)
 	virtual void Unknown_04(float scale, float *hsv);				// +0x04 0x45C990  // NAME 1 [scale, hsv]: what 0x45FFB0 passes
 	// the INI readers (this unused; 0x45A2D0-0x45A6F0, inlined into their callers too)
-	int Unknown_45A2D0(INIClass &ini, const char *section);		// 0x45A2D0 ('ID', -1)  // NAME 1 [ini, section]: neutral
+	int Get_ID(INIClass &ini, const char *section);		// 0x45A2D0 ('ID', -1)	// NAME 5 thunk probable [ini 1, section 1]; was Unknown_45A2D0
 	int Unknown_45A300(INIClass &ini, const char *section, char *buffer);	// 0x45A300 ('FILE')  // NAME 1 [buffer]: neutral
 	void Unknown_45A340(const char *filename);						// 0x45A340 (the asset manager loads it)  // NAME 1 [filename]: neutral
 	int Unknown_45A370(INIClass &ini, const char *section, char *buffer);	// 0x45A370 ('OBJECT')
 	int Unknown_45A3B0(INIClass &ini, const char *section, char *anim, char *suffix);	// 0x45A3B0 ('ANIM', 'SUFFIX'; strlen(anim))  // NAME 1 [anim, suffix]: the keys
 	int Unknown_45A430(INIClass &ini, const char *section, char *buffer);	// 0x45A430 ('BONE')
-	int Unknown_45A470(INIClass &ini, const char *section);		// 0x45A470 ('NEXT', -1)
-	int Unknown_45A4A0(INIClass &ini, const char *section);		// 0x45A4A0 ('LINK', -1)
+	int Get_Next(INIClass &ini, const char *section);		// 0x45A470 ('NEXT', -1)	// NAME 5 thunk probable; was Unknown_45A470
+	int Get_Link(INIClass &ini, const char *section);		// 0x45A4A0 ('LINK', -1)	// NAME 5 thunk probable; was Unknown_45A4A0
 	int Unknown_45A4D0(INIClass &ini, const char *section);		// 0x45A4D0 ('MESSAGE', 0)
 	protected: float Get_Duration(INIClass &ini, const char *section); public:		// 0x45A500 ('DURATION', 0)  // NAME 5: thunk order probable, binary.md 5.11
-	unsigned int Unknown_45A530(INIClass &ini, const char *section);	// 0x45A530 (the RS_ flags)
+	unsigned int Get_Flags(INIClass &ini, const char *section);	// 0x45A530 (the RS_ flags)	// NAME 5 thunk probable; was Unknown_45A530
 	char *Unknown_45A6F0(INIClass &ini, const char *section);		// 0x45A6F0 ('INITSTR', allocated)
 	RenderStateClass *Unknown_45A720(int id);						// 0x45A720  // NAME 1 [id]: neutral
 	RenderStateClass *Unknown_45A750(int id);						// 0x45A750  // NAME 1 [id]: neutral
@@ -98,12 +98,12 @@ public:
 	RenderStateRenderObjClass(const RenderStateListClass *list, const RenderStateRenderObjClass &source);	// 0x45E9F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~RenderStateRenderObjClass();									// 0x45EC00 (deleting 0x45E850)
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45EB70
-	virtual void Unknown_0C();										// +0x0C 0x45EF10 (drops a model it can load again)  // NAME 1: neutral (D10)
+	virtual void Release_Data();										// +0x0C 0x45EF10 (drops a model it can load again)	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10();										// +0x10 0x45EF80 (loads the model)  // NAME 1: neutral (D10)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45EE50
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x45EED0
 	virtual RenderObjClass *Peek_Render_Object() const;					// +0x20 0x45EDC0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_24(void *value, bool recursive);			// +0x24 0x45EC90
+	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x45EC90	// NAME 5 thunk confirmed; was Unknown_24
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x45ECD0
 	virtual void Unknown_40(float scale, float *hsv);				// +0x40 0x45F280
 	protected: RenderStateClass *Get_Next_Render_State(); public:						// 0x45ED70 (no caller; inlined into 0x45ECD0)  // NAME 5: thunk order confirmed, binary.md 5.11

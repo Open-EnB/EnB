@@ -81,7 +81,7 @@ void RenderStateClass::Unknown_457E90()
 }
 
 // 0x457EE0
-void RenderStateClass::Unknown_457EE0(const char *text)
+void RenderStateClass::Set_Source_Filename(const char *text)
 {
 	if (Unknown14 != NULL) {
 		delete Unknown14;
@@ -91,10 +91,10 @@ void RenderStateClass::Unknown_457EE0(const char *text)
 }
 
 // 0x457F60: the chain onto the list's head
-void RenderStateClass::Unknown_457F60(RenderStateListClass *list)
+void RenderStateClass::Add_To_List(RenderStateListClass *list)
 {
 	if (Next != NULL) {
-		Next->Unknown_457F60(list);
+		Next->Add_To_List(list);
 	}
 	Next = list->Head;
 	list->Head = this;
@@ -180,7 +180,7 @@ void Unknown_458250()								// NAME 1 [Unknown_458250]: as main_client.cpp
 }
 
 // 0x4582C0
-void RenderStateClass::Unknown_24(void *value, bool recursive)
+void RenderStateClass::Set_User_Data(void *value, bool recursive)
 {
 }
 

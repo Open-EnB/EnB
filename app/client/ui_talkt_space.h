@@ -13,11 +13,11 @@ public:
 	SpaceTalkTreeInterface(SpaceClientClass *client);				// 0x64F310
 	~SpaceTalkTreeInterface();							// 0x64F390 (slot 0x64F360)
 	virtual void Unknown_54();							// +0x54 0x64F430
-	virtual void Unknown_5C();							// +0x5C 0x64F4F0
+	virtual void Deactivate();							// +0x5C 0x64F4F0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x64F600
 	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64F520  // NAME 1 [packet]: the base's  // NAME 5: thunk order probable, binary.md 5.11
 
-	void Unknown_64F630();								// 0x64F630 (0x64F600, while Active)
+	void Update_Avatar();								// 0x64F630 (0x64F600, while Active)	// NAME 5 thunk probable; was Unknown_64F630
 
 	AvatarPipClass *AvatarPIP;							// +0x180  // NAME 2 builder: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
 };

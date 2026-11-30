@@ -131,7 +131,7 @@ bool Unknown548D60Class::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("skill_train_1.wav", 2);

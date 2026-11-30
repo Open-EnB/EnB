@@ -9,7 +9,7 @@
 static bool TicksFirst = true;			// 0xB72FF8
 static DWORD TicksStart;				// 0xBE3A6C
 
-unsigned int Unknown_Get_Ticks()
+unsigned int Get_Milliseconds()
 {
 	if (TicksFirst) {
 		TicksStart = timeGetTime();
@@ -158,7 +158,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **
 **	client.exe 0x4A3B40-0x4A4780 (no assert, no __FILE__: the file name is provisional, as
 **	unknown_root.cpp; the user decides the name). Rebuilt here:
-**	* Unknown_Get_Ticks 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
+**	* Get_Milliseconds 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
 **	* UnknownRootClass (vtable 0xAEAB88, size 0xA0): constructor 0x4A3BD0 (int, name: the int at
 **	  +0x9C), destructor 0x4A3D30 (deleting 0x4A3D00). The 10 roots of the CREATE factory 0x6F6000
 **	  and the Player root 0x752510 derive from it (app/client/aux_roots.cpp, generated).

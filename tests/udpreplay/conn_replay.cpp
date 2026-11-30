@@ -59,7 +59,7 @@ int Unknown_RateClass::Get()
 
 // ------------------------------------------------------------------------- kernel.cpp's externals
 
-unsigned int Unknown_Get_Ticks() { return 0; }
+unsigned int Get_Milliseconds() { return 0; }
 int Unknown_9179D0() { return 0; }
 bool Unknown_42EA80(KernelEventClass *) { return false; }
 void Unknown_42E8A0(KernelEventClass *) {}

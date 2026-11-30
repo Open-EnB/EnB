@@ -74,7 +74,7 @@ RenderObjClass *ProxyRenderObjClass::Clone(void) const
 }
 
 // 0x47FF70
-bool ProxyRenderObjClass::Unknown_47FF70(RenderObjClass *obj)
+bool ProxyRenderObjClass::Set_Proxied_Object(RenderObjClass *obj)
 {
 	if (Proxied == obj) {
 		return(false);

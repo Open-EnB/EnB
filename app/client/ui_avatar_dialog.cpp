@@ -172,11 +172,11 @@ void UIAvatarDialogClass::Activate()
 }
 
 // 0x552C20
-void UIAvatarDialogClass::Unknown_5C()
+void UIAvatarDialogClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		Pip->Unknown_7E4350();
 	}
 }
@@ -186,7 +186,7 @@ void UIAvatarDialogClass::Unknown_60()
 {
 	Pip->Unknown_7E3A20(NULL, 0, AvatarRObj.Peek());
 	if (Unknown0E0 && Pip->Unknown02C->Unknown220) {
-		Unknown_5C();
+		Deactivate();
 	}
 	Unknown5BB320Class::Unknown_60();
 }
@@ -199,7 +199,7 @@ bool UIAvatarDialogClass::Process_Input(int key)
 		case 1:
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		case 5:
 		case 6:
@@ -233,7 +233,7 @@ void UIAvatarDialogClass::Unknown_552D90(int answer)
 		Buttons[1]->Enable(true);
 		Buttons[1]->Unknown_8C(false);
 	} else {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 

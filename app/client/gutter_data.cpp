@@ -88,7 +88,7 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 
 	std::string text("");
 	std::string level("");
-	if (co->Unknown_6F5A10() && !co->Unknown_6F5A40()) {
+	if (co->Is_Ship() && !co->Unknown_6F5A40()) {
 		co->Get_Combat_Level(level);
 	}
 	if (!NameLabel) {
@@ -132,7 +132,7 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 			GuildLabel->Set_Color(color);
 		}
 	} else {
-		if (!co->Unknown_700400() && !Get_Client()->Unknown_7283F0()) {
+		if (!co->Unknown_700400() && !Peek_Client()->Unknown_7283F0()) {
 			goto done;
 		}
 		co->Unknown_6FFFF0(text);
@@ -306,7 +306,7 @@ float GutterDataClass::Update(const Vector3 &pos, float size, bool on_screen, co
 	pt.X = pt.X * 640.0f - 320.0f;
 	pt.Y = (float)(pt.Y * -480.0f) + 240.0f;
 	Get_Icon_RObj()->Set_Position(pt);
-	Set_Scale(scale);
+	Set_Icon_Scale(scale);
 	Update_Labels();
 	return(size);
 }
@@ -384,7 +384,7 @@ void GutterDataClass::Update_Indicator(const Vector3 &pos, float size)
 }
 
 // @0x7B61F0
-void GutterDataClass::Set_Scale(float scale)
+void GutterDataClass::Set_Icon_Scale(float scale)
 {
 	if ((scale >= 0.0f) && (scale <= 1.0f)) {
 		Matrix3D m(true);

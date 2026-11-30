@@ -24,13 +24,13 @@ Unknown59DEA0Class::Unknown59DEA0Class(SpaceClientClass *client) :
 // @0x59DF20
 Unknown59DEA0Class::~Unknown59DEA0Class()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // @0x59DFA0
 void Unknown59DEA0Class::Unknown_54()
 {
-	if (Unknown_98("founders00a", "fa_founders00a.ini")) {
+	if (Load_Interface_Mesh("founders00a", "fa_founders00a.ini")) {
 		for (int i = 0; i < 2; i++) {
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B802A0[i]));
 			if (robj) {
@@ -50,11 +50,11 @@ bool Unknown59DEA0Class::Process_Input(int key)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), "/founder enable", 3, NULL));
-			Unknown_5C();
+			Deactivate();
 			break;
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			break;
 		default:
 			return(false);
@@ -71,7 +71,7 @@ bool Unknown59DEA0Class::Process_Input(int key)
 **   'fa_founders00a.ini' 0xB802BC, '/founder enable' 0xB802D4.
 ** - Nothing in the client constructs it (no caller of 0x59DEA0 or of its thunk): a window left in.
 ** - Its tables are its neighbours' (ui_option_quit.cpp's pattern): its own slots +0x00, +0x54 and +0x68; the destructor
-**   calls InterfaceClass::Unknown_5C unconditionally (ui_option_quit.cpp's tests Active first).
+**   calls InterfaceClass::Deactivate unconditionally (ui_option_quit.cpp's tests Active first).
 ** - The matcher's window for 0x59E110 runs to 0x59E220 (the initialiser's start is not a verified one): its 192 bytes
 **   are the client's.
 */

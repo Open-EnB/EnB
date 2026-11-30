@@ -114,7 +114,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 // 0x5723B0
 void ChatWindowSplitInterface::Unknown_54()
 {
-	if (!Unknown_98(Unknown_B7D938[UnknownE8], NULL)) return;
+	if (!Load_Interface_Mesh(Unknown_B7D938[UnknownE8], NULL)) return;
 	ChatWindowInterface::Unknown_54();
 
 	UnknownEC = new HAnimComboClass;
@@ -184,7 +184,7 @@ void ChatWindowSplitInterface::Unknown_54()
 	option = Unknown11C;
 	option += "Split";
 	Unknown_5732A0(size, OptionManagerClass::Instance->Get_Int(option.c_str()));
-	int kind = (UnknownE8 != 0) + 1; Unknown_A0(kind);	// a named local: the closing RefCountPtr Release_Ref then loads the vtable into eax as the client
+	int kind = (UnknownE8 != 0) + 1; Create_Windows(kind);	// a named local: the closing RefCountPtr Release_Ref then loads the vtable into eax as the client
 }
 
 
@@ -196,9 +196,9 @@ void ChatWindowSplitInterface::Activate()
 }
 
 // 0x572E00
-void ChatWindowSplitInterface::Unknown_5C()
+void ChatWindowSplitInterface::Deactivate()
 {
-	ChatWindowInterface::Unknown_5C();
+	ChatWindowInterface::Deactivate();
 }
 
 // 0x572E20

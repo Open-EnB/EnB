@@ -16,7 +16,7 @@ public:
 	virtual ~UIRadioMainClass();						// 0x5E9600
 	virtual void Unknown_54();							// +0x54 0x5E96F0 ('cht01': the buttons 'EXIT', 'BUTTON01'-'BUTTON03', then the texts)
 	virtual void Activate();							// +0x58 0x5E97C0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5E9860
+	virtual void Deactivate();							// +0x5C 0x5E9860	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x5E9890 (1 exit; 2-4 the buttons: 0x5E9910)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E9910(int key);						// 0x5E9910 (a button per state: leave, create, the other windows)  // NAME 1 [key]: what 0x5E9890 passes
 	void Unknown_5E9AD0(RefCountPtr<FontSys> font, const char *text, int id);	// 0x5E9AD0 (the text, and button id's tooltip, 'EMPTY' for none)  // NAME 1 [font, text, id]: neutral

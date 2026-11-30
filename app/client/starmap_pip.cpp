@@ -182,9 +182,9 @@ bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr, c
 
 // (the double compare is the client's fld X; fld Y; fcompp: a float compare gives fld X; fcomp Y)
 // @0x7C0C80
-bool StarmapPIPClass::Unknown_10(const RefCountPtr<RenderObjClass> &vp)
+bool StarmapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
 {
-	if (!MapPIPClass::Unknown_10(vp)) {
+	if (!MapPIPClass::Update_Viewport(vp)) {
 		return(false);
 	}
 	Unknown68.Z = ((double)ViewportSize.X > ViewportSize.Y) ? ViewportSize.X : ViewportSize.Y;
@@ -375,7 +375,7 @@ void StarmapPIPClass::Unknown_7C0620(RadarSystemDataCacheClass *entry)
 	position.X = position.X / ViewportSize.X + 0.5f;
 	position.Y = 0.5f - position.Y / ViewportSize.Y;
 	float angle = co->Unknown_28(true).Get_Z_Rotation() - WWMATH_PI / 2.0f;
-	sdata->Update_Transform(map_pos, position, angle, CurMult, co->Unknown_6F5A10());
+	sdata->Update_Transform(map_pos, position, angle, CurMult, co->Is_Ship());
 	if (MouseTarget && position.X >= 0.0f && position.X <= 1.0f && position.Y >= 0.0f && position.Y <= 1.0f) {
 		MouseTarget->Test(sdata, Vector3(position.X, position.Y, -1.0f), radius * CurMult, MouseTarget->Get_Half_Size().X);
 	}
@@ -1341,7 +1341,7 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 }
 
 // @0x7C2D30
-void StarmapPIPClass::Unknown_7C2D30()
+void StarmapPIPClass::Clear_Paths()
 {
 	TargetPath->Unknown_7B9CD0();
 	WarpPath->Unknown_7B9CD0();

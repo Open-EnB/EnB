@@ -57,7 +57,7 @@ void PxCallbackAccurate::Tight_Enter(PxObject *object)
 		Deactivate(object, overlap.Flag);
 	}
 	if (!overlap.Flag) {
-		Enter(object);
+		On_Enter(object);
 	}
 	overlap.State = 2;
 	overlap.Flag = true;
@@ -183,7 +183,7 @@ void PxCallbackAccurate::Process()
 		bool inside = Test(object);
 		if (inside != it->Inside) {
 			if (inside) {
-				Enter(object);
+				On_Enter(object);
 			} else {
 				Exit(object);
 			}
@@ -193,7 +193,7 @@ void PxCallbackAccurate::Process()
 }
 
 // 0x44F370
-void PxCallbackAccurate::Enter(PxObject *object)
+void PxCallbackAccurate::On_Enter(PxObject *object)
 {
 	Callback(Object->Owner, object->Owner, PX_EVENT_ENTER);
 }

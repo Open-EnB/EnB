@@ -24,7 +24,7 @@ public:
 	virtual ~UIRefineryClass();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)
 	virtual void Unknown_54();							// 0x5EBC30
 	virtual void Activate();							// 0x5EC270  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5EC570
+	virtual void Deactivate();							// 0x5EC570	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5EC6D0
 	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceClass's, then the two sub-windows')  // NAME 1 [view, arg]: InterfaceClass's

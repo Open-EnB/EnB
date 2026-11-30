@@ -92,7 +92,7 @@ void InvDataPeekClass::Attach(DeltaContainer *root)
 		LookupClass *lookup = root->Get_Lookup();
 		DeltaClass *d = lookup->Find(name);
 		if (d) {
-			List = d->As_Compound();
+			List = d->As_Container();
 			if (List) {
 				Count = List->Children.size();
 			}
@@ -345,7 +345,7 @@ DeltaContainer *InvDataPeekClass::Get_Slot(int slot)
 	if ((unsigned int)slot >= Count) return(0);
 	DeltaClass *ditem = List->Children[slot];
 	FAIL_IF(!ditem) return(0);
-	DeltaContainer *dcont = ditem->As_Compound();
+	DeltaContainer *dcont = ditem->As_Container();
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
@@ -395,7 +395,7 @@ void InvDataPeekClass::Update_Fields()
 	if (List) {
 		DeltaClass *ditem = List->Children[0];
 		FAIL_IF(!ditem) return;
-		DeltaContainer *dcont = ditem->As_Compound();
+		DeltaContainer *dcont = ditem->As_Container();
 
 		FAIL_IF(!dcont) return;
 		int count = dcont->Children.size();

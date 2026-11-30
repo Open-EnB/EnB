@@ -185,7 +185,7 @@ RenderObjGadgetClass *ShortcutGadgetsInterface::Create_Shortcut(int slot, UIScut
 
 
 	FAIL_IF(!ShortcutUI) return(NULL);
-	RenderObjGadgetClass *gadget = Unknown_0C(slot);
+	RenderObjGadgetClass *gadget = Create_Shortcut_Gadget(slot);
 	if (!gadget) return(NULL);
 	if (button) {
 		button->Set_Shortcut(gadget);
@@ -302,7 +302,7 @@ void ShortcutGadgetsInterface::Clean()
 
 
 		FAIL_IF(!scut_gadg) continue;
-		if (!scut_gadg->Unknown_88() && Unknown_BE5F24 != scut_gadg && Unknown_BE5F28 != scut_gadg) {
+		if (!scut_gadg->Is_On_Shortcut_Bar() && Unknown_BE5F24 != scut_gadg && Unknown_BE5F28 != scut_gadg) {
 			if (Delete_Shortcut(lp)) {
 				lp--;
 				size--;

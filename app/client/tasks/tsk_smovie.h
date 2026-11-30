@@ -35,7 +35,7 @@ public:
 	virtual void Pre_Run();								// +0x38 0x76CE70: the input to the first client
 	virtual void Render();								// +0x3C 0x76CC80
 	virtual bool Shutdown();							// +0x40 0x76CB60
-	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x76C780
+	virtual bool Should_Delete() { return true; }	// +0x44 0x76C780	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	bool Init(KernelClass *kernel);						// 0x76C8B0 (the assert 'kernel == NULL')  // NAME 2: what it does
 	void Set_Movie_Name(const char *moviename);			// 0x76CD00 (the assert '!moviename')  // NAME 2: what it does

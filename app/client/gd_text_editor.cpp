@@ -135,7 +135,7 @@ TextEditorGadget::TextEditorGadget(InterfaceClass *iface, const RefCountPtr<Rend
 	Client(NULL)
 {
 	Unknown5C_03 = false;
-	Unknown_65FFA0(-1001);
+	Set_Sort_Order(-1001);
 	Set_First_Sort_Group(true);
 	if (slider) {
 		slider->Unknown_65FFC0(-1, this);
@@ -289,7 +289,7 @@ bool TextEditorGadget::Unknown_68()
 	if (GadgetClass::Unknown_68()) {
 		for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 			RefCountPtr<FontSys> line = *it;
-			line->Unknown_6CE910(true);
+			line->Set_Has_Focus(true);
 		}
 		return true;
 	}
@@ -302,7 +302,7 @@ void TextEditorGadget::Unknown_6C()
 	GadgetClass::Unknown_6C();
 	for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 		RefCountPtr<FontSys> line = *it;
-		line->Unknown_6CE910(false);
+		line->Set_Has_Focus(false);
 	}
 	Cursor->Hide();
 }
@@ -366,7 +366,7 @@ void TextEditorGadget::Unknown_672A60()
 }
 
 // @0x672AD0
-void TextEditorGadget::Unknown_672AD0()
+void TextEditorGadget::Update()
 {
 	if (Slider) {
 		Slider->Unknown_66FD80(false);
@@ -387,7 +387,7 @@ void TextEditorGadget::Update_Lines(bool split)
 		if (LineCount - rows <= 0) {
 			TopLine = 0;
 			if (Slider) {
-				Slider->Unknown_66FA90(0, 0, true);
+				Slider->Set_Range(0, 0, true);
 			}
 		} else {
 			if (CursorLine < TopLine) {
@@ -397,7 +397,7 @@ void TextEditorGadget::Update_Lines(bool split)
 				TopLine = CursorLine - rows + 1;
 			}
 			if (Slider) {
-				Slider->Unknown_66FA90((float)LineCount, (float)rows, true);
+				Slider->Set_Range((float)LineCount, (float)rows, true);
 				Slider->Set_Value((float)TopLine, false);
 			}
 		}
@@ -479,7 +479,7 @@ bool TextEditorGadget::Cursor_Home()
 		moved = Edit->Move_Cursor(-CursorColumn);
 		CursorColumn = 0;
 	} else {
-		moved = Edit->Set_Cursor(0);
+		moved = Edit->Set_Cursor_Position(0);
 		CursorLine = 0;
 	}
 	if (moved) {
@@ -502,7 +502,7 @@ bool TextEditorGadget::Cursor_End()
 				return true;
 			}
 		} else {
-			if (Edit->Set_Cursor(Edit->Get_Max_Len())) {
+			if (Edit->Set_Cursor_Position(Edit->Get_Max_Len())) {
 				Update_Lines(true);
 				return true;
 			}
@@ -604,7 +604,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 			length += strlen(text);
 		}
 	}
-	Edit->Set_Cursor(length);
+	Edit->Set_Cursor_Position(length);
 	Update_Lines(false);
 }
 

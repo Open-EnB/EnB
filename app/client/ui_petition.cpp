@@ -38,7 +38,7 @@ UIPetitionClass::~UIPetitionClass()
 // 0x5D34F0
 void UIPetitionClass::Unknown_54()
 {
-	if (Unknown_98("hsi01a", "fa_hsi01a.ini")) {
+	if (Load_Interface_Mesh("hsi01a", "fa_hsi01a.ini")) {
 		for (int i = 1; i < 8; i++) {
 			GadgetClass *button = Add_Button(i, Unknown_B83CD0[i - 1], Unknown_B83CF0[i - 1]);	// NAME 1: neutral (D10)
 			Buttons[i] = button;
@@ -92,13 +92,13 @@ bool UIPetitionClass::Process_Input(int key)
 			if (Page) {
 				Page->Unknown_94();
 			} else {
-				Unknown_5C();
+				Deactivate();
 				Closed = 2;
 			}
 			return(true);
 		case 2:
 			if (!Page) {
-				Unknown_5C();
+				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 0, "Knowledgebase", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
@@ -107,7 +107,7 @@ bool UIPetitionClass::Process_Input(int key)
 			break;
 		case 3:
 			if (!Page) {
-				Unknown_5C();
+				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 2, "Bug Submission", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
@@ -116,7 +116,7 @@ bool UIPetitionClass::Process_Input(int key)
 			break;
 		case 4:
 			if (!Page) {
-				Unknown_5C();
+				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), 1, "Tech Support", NULL));
 				Page->Unknown_54();
 				Page->Unknown_7C(View, 1);
@@ -143,7 +143,7 @@ bool UIPetitionClass::Process_Input(int key)
 			if (Page) {
 				return(true);
 			}
-			Unknown_5C();
+			Deactivate();
 			Page = Create_Get(new UIPetitionPlayerClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
 			Page->Unknown_5417D0(this);
 			Page->Unknown_54();
@@ -162,7 +162,7 @@ void UIPetitionClass::Unknown_5D3F80()
 	if (Page && Page->Closed) {
 		Page->Unknown_7C(NULL, 0);
 		if (Page->Closed == 2) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 2;
 		} else if (!Active) {
 			Activate();

@@ -180,18 +180,18 @@ void ShipCustSettingsClass::Unknown_00(KVEncoderClass *) {}
 void ShipCustPartClass::Unknown_00(KVEncoderClass *) {}
 bool LoginCharacterClass::Write(LinearBuffer *) { return true; }
 bool LoginCharacterClass::Read(LinearBuffer *) { return true; }
-int LoginCharacterClass::Get_Size() { return 0; }
+int LoginCharacterClass::Get_Encoded_Size() { return 0; }
 void LoginCharacterClass::Unknown_00(KVEncoderClass *) {}
 bool AvatarDescriptionClass::Write(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Write_Short(LinearBuffer *) { return true; }
 bool AvatarDescriptionClass::Read_Short(LinearBuffer *) { return true; }
 int AvatarDescriptionClass::Get_Short_Size() { return 0; }
 bool AvatarDescriptionClass::Read(LinearBuffer *) { return true; }
-int AvatarDescriptionClass::Get_Size() { return 0; }
+int AvatarDescriptionClass::Get_Encoded_Size() { return 0; }
 void AvatarDescriptionClass::Unknown_00(KVEncoderClass *) {}
 bool ShipCustDescClass::Write(LinearBuffer *) { return true; }
 bool ShipCustDescClass::Read(LinearBuffer *) { return true; }
-int ShipCustDescClass::Get_Size() { return 0; }
+int ShipCustDescClass::Get_Encoded_Size() { return 0; }
 bool ShipCustDescClass::Write_Short(LinearBuffer *) { return true; }
 bool ShipCustDescClass::Read_Short(LinearBuffer *) { return true; }
 int ShipCustDescClass::Get_Short_Size() { return 0; }
@@ -201,11 +201,11 @@ void ShipCustDescClass::Reset_Parts() {}
 void ShipCustDescClass::Set_Profession(int) {}
 bool LoginGalaxyClass::Write(LinearBuffer *) { return true; }
 bool LoginGalaxyClass::Read(LinearBuffer *) { return true; }
-int LoginGalaxyClass::Get_Size() { return 0; }
+int LoginGalaxyClass::Get_Encoded_Size() { return 0; }
 TicketClass::~TicketClass() {}
 bool TicketClass::Write(LinearBuffer *) { return true; }
 bool TicketClass::Read(LinearBuffer *) { return true; }
-int TicketClass::Get_Size() { return 0; }
+int TicketClass::Get_Encoded_Size() { return 0; }
 LoginTaskClass::LoginTaskClass(int mode) : Ticket(0)
 {
 	Login = this;
@@ -227,7 +227,7 @@ void LoginTaskClass::Unknown_5C() {}
 void LoginTaskClass::Set_Step(int, bool) {}
 bool LoginTaskClass::Unknown_64() { return false; }
 void LoginTaskClass::Process_Packets() {}
-void LoginTaskClass::Unknown_6C() {}
+void LoginTaskClass::Quit() {}
 void LoginTaskClass::Create_Character_View() {}
 
 // mclient.cpp's client: each script plays for 2 runs.

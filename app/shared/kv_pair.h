@@ -32,7 +32,7 @@ public:
 	virtual KVPairClass *Clone() const = 0;									// +0x04 a copy (accessor cloned)  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual const char *Get_Type_Name() const = 0;							// +0x08 ("char *": 0x4B8090, "float")  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual char *Get_Value_String(char *buf, int size) const = 0;		// +0x0C the value as text, into buf  // NAME 2: descriptive name of the vtable slot (D57)
-	virtual bool Set_Value_String(const char *text) = 0;					// +0x10 parses text into the value  // NAME 2: descriptive name of the vtable slot (D57)
+	virtual bool Set_Value(const char *text) = 0;					// +0x10 parses text into the value	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0); descriptive name of the vtable slot (D57)
 	virtual bool Is_Changed() const = 0;										// +0x14 the value differs from the saved one  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual void Update_Saved() = 0;											// +0x18 saves the current value  // NAME 2: descriptive name of the vtable slot (D57)
 
@@ -69,7 +69,7 @@ public:
 	virtual KVPairClass *Clone() const;
 	virtual const char *Get_Type_Name() const;
 	virtual char *Get_Value_String(char *buf, int size) const;
-	virtual bool Set_Value_String(const char *text);
+	virtual bool Set_Value(const char *text);	// NAME 5 thunk probable; was Set_Value_String: override of the slot the rows name (0x405FB0)
 	virtual bool Is_Changed() const;
 	virtual void Update_Saved();
 
@@ -99,7 +99,7 @@ template<class T> char *KVPairTemplateClass<T>::Get_Value_String(char *buf, int 
 	return Value_To_String(buf, size, Accessor->Get());
 }
 
-template<class T> bool KVPairTemplateClass<T>::Set_Value_String(const char *text)
+template<class T> bool KVPairTemplateClass<T>::Set_Value(const char *text)
 {
 	T value;
 	if (String_To_Value(text, &value)) {

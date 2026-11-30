@@ -69,7 +69,7 @@ public:
 
 	virtual void Unknown_480810(float scale);				// 0x480810 (slot +0x1C4, new here: the proxied object's Scale)  // NAME 1: neutral
 
-	bool Unknown_47FF70(RenderObjClass *obj);				// 0x47FF70 (the proxied object, referenced; false when it is already there)  // NAME 1 [obj]: neutral
+	bool Set_Proxied_Object(RenderObjClass *obj);				// 0x47FF70 (the proxied object, referenced; false when it is already there)	// NAME 5 thunk probable [obj 1]; was Unknown_47FF70
 
 	RenderObjClass *Proxied;								// +0x8C (ro_offset.h's assert 'Proxied', 0xB71A94)
 	Matrix3D Unknown090;									// +0x90 identity; the proxied object's transform as it was before Render set this object's

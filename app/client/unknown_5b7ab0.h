@@ -20,7 +20,7 @@ public:
 	virtual ~Unknown5B7AB0Class();						// +0x00 0x5B7BA0 (deletes the mesh first; the deleting destructor 0x5B7B70)
 	virtual void Unknown_54();							// +0x54 0x5B7C40 (the five option buttons, then slot +0x10)
 	virtual void Activate();							// +0x58 0x5B7EE0 (the base's under a sort scope, then the idle and on animations)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5B7FA0 (the base's)
+	virtual void Deactivate();							// +0x5C 0x5B7FA0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5B80B0 (the base's)
 	virtual bool Process_Input(int key);					// +0x68 0x5B7FC0 (keys 1..5: that option's animation, then the on one; false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 };

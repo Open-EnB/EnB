@@ -32,7 +32,7 @@ public:
 	virtual ~UIPetitionPlayerEntryClass();				// 0x5D6100
 	virtual void Unknown_54();							// +0x54 0x5D61E0 (the entry window's, then the name box over it)
 	virtual void Activate();							// +0x58 0x5D6440 (with the name box)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5D6480 (with the name box)
+	virtual void Deactivate();							// +0x5C 0x5D6480 (with the name box)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D64C0 (the dialog's answer: G_ASSERT 'choice == USER_SELECT_OK')
 	virtual void Unknown_64();							// +0x64 0x5D6530 (the entry window's)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D6400 (the name box off the view first)  // NAME 1 [view, arg]: intrface.h's

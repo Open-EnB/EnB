@@ -19,8 +19,8 @@ public:
 	CharacterInfoInterface(SpaceClientClass *client);						// 0x5734D0 (0xD8 bytes; deleting 0x573740)  // NAME 1 [client]: what the base's 0x5BB320 takes
 	virtual ~CharacterInfoInterface();							// 0x573770 ('fa_cinfo.ini' unloaded)
 	virtual void Unknown_54();							// 0x5738B0 (the four tabs made, parented and initialised)
-	virtual void Activate();							// 0x573CE0 (activated: the mesh's fonts, the tab +0xB0 shown, the exit button on)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x573D50 (deactivated: the shown tab kept in +0xB0)
+	virtual void Activate();							// 0x573CE0 (activated: the mesh's fonts, the tab +0xB0 shown, the exit button on)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x573D50 (deactivated: the shown tab kept in +0xB0)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x573DA0 (the base's)
 	virtual bool Process_Input(int key);					// 0x573DC0 (keys 1..3 the tabs, 4 the PDA, 6 taken)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x573C70 (the base's, then each tab's with false)  // NAME 1 [view, arg]: InterfaceClass's

@@ -241,10 +241,10 @@ void LineDisplayInterface::Activate()
 }
 
 
-void LineDisplayInterface::Unknown_5C()
+void LineDisplayInterface::Deactivate()
 {
 	Clear();
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 
@@ -285,7 +285,7 @@ void LineDisplayInterface::Unknown_70(ControlKeysManager *manager)
 	manager->Add_Keys((ControlKeyListClass *)Unknown4C, std::string("Next Ephemeral History"), (void *)2, 0);
 }
 
-void LineDisplayInterface::Set_Control_Keys(ControlKeysManager *manager)
+void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), 0);
@@ -398,7 +398,7 @@ void LineDisplayInterface::Unknown_60()
 	} else {
 		UnknownFC = true;
 	}
-	text->Unknown_6CE910(HistoryMode);
+	text->Set_Has_Focus(HistoryMode);
 	if (HistoryMode) {
 		text->Unknown_6CE420(2, "(%d) %s", History.size() - HistoryIndex, Current->Text.c_str());
 	} else {

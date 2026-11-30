@@ -36,7 +36,7 @@ bool LoginGalaxyClass::Read(LinearBuffer *buffer)
 }
 
 // 0x83C850
-int LoginGalaxyClass::Get_Size()
+int LoginGalaxyClass::Get_Encoded_Size()
 {
 	return(0x54);
 }

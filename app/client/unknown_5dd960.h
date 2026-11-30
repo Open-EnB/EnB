@@ -23,7 +23,7 @@ public:
 	Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer);	// 0x5DD960  // NAME 1 [view, mesh, layer]: what it does with them
 	virtual ~Unknown5DD960Class();						// 0x5DDAE0 (deleting 0x5DDAB0)
 	virtual void Activate();							// 0x5DDB20  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5DDB40
+	virtual void Deactivate();							// 0x5DDB40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5DDC20
 	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return(10); }			// +0x8C 0x5DDA90

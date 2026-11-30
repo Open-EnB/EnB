@@ -105,7 +105,7 @@ void TakeoffCameraControllerClass::Start()
 
 	FAIL_IF(!effect) return;
 
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Client->AvatarID);
 	} else {
@@ -124,7 +124,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 	FAIL_IF(!ship) {
 		return;
 	}
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	unsigned int elapsed = Client->Unknown10BC - Unknown10;
 	if (elapsed < 2000) {
 		float t = (float)elapsed * 0.0005f;
@@ -151,7 +151,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 			float s = WWMath::Sin(angle);
 			float c = WWMath::Cos(angle); c *= 1.5f; c *= distance; s *= 1.5f; s *= distance;
 			Vector3 offset(dist, c, s); Unknown0C->Position = tm * offset;
-			Unknown0C->Unknown_04();
+			Unknown0C->Start();
 		}
 		float t = (float)(elapsed - 2000) * 0.00033333333f;
 		tm = Build_Matrix3D(Unknown4C);
@@ -185,7 +185,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 // @0x796850
 void TakeoffCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 	FAIL_IF(!ship) {
 		return;
@@ -267,7 +267,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
 	Unknown0C->Unknown14 = true;
 	Unknown0C->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 
 	ship->PositionalState = new Unknown718D70Class(Client->Unknown10BC, ship->Unknown_28(true), ship->PositionalState);
 }

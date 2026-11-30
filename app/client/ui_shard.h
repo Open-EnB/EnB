@@ -28,11 +28,11 @@ public:
 
 	void Unknown_616A10();							// 0x616A10 (the frame: the narrator, the task's answer)
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
-	void Unknown_617190();							// 0x617190 (the up / down arrows on or off)
-	void Unknown_617270();							// 0x617270 (one row up; inlined in slot +0x68)
+	void Update_Arrows();							// 0x617190 (the up / down arrows on or off)	// NAME 5 thunk probable; was Unknown_617190
+	void Scroll_Up();							// 0x617270 (one row up; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_617270
 	void Unknown_6172A0();							// 0x6172A0 (one row down; inlined in slot +0x68)
-	void Unknown_617310();							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)
-	void Unknown_617540();							// 0x617540 (the buttons off, their texts dimmed)
+	void Enable_Buttons();							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)	// NAME 5 thunk probable; was Unknown_617310
+	void Disable_Buttons();							// 0x617540 (the buttons off, their texts dimmed)	// NAME 5 thunk probable; was Unknown_617540
 	void Unknown_617660(bool named);				// 0x617660 (the name button's texture: green once named)  // NAME 1 [named]: what it selects
 	void Unknown_6176F0();							// 0x6176F0 (SortedGalaxies from the task's list, by +0x54)
 	void Unknown_6179D0(int row);					// 0x6179D0 (a row picked; inlined in slot +0x68)  // NAME 1 [row]: neutral

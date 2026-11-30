@@ -55,7 +55,7 @@ static void Debug_Assert(const char *message) { Movie_Log("[wwassert] %s\n", mes
 // ------------------------------------------------------------------ what kernel.cpp calls
 
 static DWORD Ticks_Start;
-unsigned int Unknown_Get_Ticks() { return timeGetTime() - Ticks_Start; }	// the client's 0x4A3B40
+unsigned int Get_Milliseconds() { return timeGetTime() - Ticks_Start; }	// the client's 0x4A3B40
 int Unknown_9179D0() { return 0; }											// WW3D's device check: fine
 bool Unknown_42EA80(KernelEventClass *) { return false; }					// no input events
 void Unknown_42E8A0(KernelEventClass *) {}

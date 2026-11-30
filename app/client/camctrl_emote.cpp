@@ -25,24 +25,24 @@ EmoteCameraControllerClass::~EmoteCameraControllerClass()
 // @0x793230
 void EmoteCameraControllerClass::Start()
 {
-	Unknown_7932A0();
+	Update_Camera_Position();
 }
 
 // @0x793250
 void EmoteCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	*mode = 1;
 }
 
 // @0x793280
 void EmoteCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 }
 
 // @0x7932A0
-void EmoteCameraControllerClass::Unknown_7932A0()
+void EmoteCameraControllerClass::Update_Camera_Position()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();
 
@@ -73,7 +73,7 @@ void EmoteCameraControllerClass::Unknown_7932A0()
 	Unknown0C->Position = pos;
 	Unknown0C->Unknown14 = true;
 	Unknown0C->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 /*

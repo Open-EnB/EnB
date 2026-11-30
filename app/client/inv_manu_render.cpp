@@ -69,10 +69,10 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				Unknown_496110(Mesh, 0.5f, 0.5f, 0.5f);
 			}
 		} else if (force) {
-			Unknown_6A8FE0(LevelText);
+			Remove_Sub_Object(LevelText);
 		}
 	} else if (force) {
-		Unknown_6A8FE0(LevelText);
+		Remove_Sub_Object(LevelText);
 	}
 	SlotDataRenderClass::Update_Render(force);
 }
@@ -162,9 +162,9 @@ InvDataClass *InventoryManuRenderClass::Peek_Inv_Data()
 }
 
 // 0x68BD60
-int InventoryManuRenderClass::Unknown_30(int level)
+int InventoryManuRenderClass::Set_Sort_Level(int level)
 {
-	int result = SlotDataRenderClass::Unknown_30(level);
+	int result = SlotDataRenderClass::Set_Sort_Level(level);
 	if (result) {
 		result--;
 	}
@@ -177,9 +177,9 @@ void InventoryManuRenderClass::Unknown_68BDA0(int value)
 {
 	if (value > 0) {
 		LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
-		Unknown_6A8F00(LevelText);
+		Add_Sub_Object(LevelText);
 	} else {
-		Unknown_6A8FE0(LevelText);
+		Remove_Sub_Object(LevelText);
 	}
 }
 

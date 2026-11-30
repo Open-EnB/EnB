@@ -128,7 +128,7 @@ void GalaxyMapFocalPoint::Rotate(const Vector2 &arg)
 	}
 }
 
-void GalaxyMapFocalPoint::Unknown_7A5E10(float arg)
+void GalaxyMapFocalPoint::Zoom(float arg)
 {
 	float m = (Distance < 1.0f) ? 1.0f : Distance;
 	float d = Distance;

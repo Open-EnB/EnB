@@ -27,8 +27,8 @@ public:
 	MissionInterface(SpaceClientClass *client);						// 0x5C4170 (0xEC bytes; deleting 0x5C42B0)  // NAME 1 [client]: as BioInterface's
 	virtual ~MissionInterface();							// 0x5C42E0 ('fa_TSI22A.ini' unloaded)
 	virtual void Unknown_54();							// 0x5C4610 (FAIL_IFs '!DescriptionPanel' / '!forfeit', G_ASSERTs on the button textures)
-	virtual void Activate();							// 0x5C4BB0 (activated: 0x5C5330(true) under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5C4C40 (deactivated: the dialog box's +0x5C, 0x5C5DB0(-1))
+	virtual void Activate();							// 0x5C4BB0 (activated: 0x5C5330(true) under a sort scope)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x5C4C40 (deactivated: the dialog box's +0x5C, 0x5C5DB0(-1))	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x5C4C90 (FAIL_IFs '!sclient' / '!ad_player')
 	virtual bool Process_Input(int key);					// 0x5C4EA0 (keys 1..3 a mission, 6 the slider)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5C4490 (the dialog box made again over the view)  // NAME 1 [view, arg]: InterfaceClass's

@@ -42,7 +42,7 @@ public:
 	virtual ~ShortcutGadgetsInterface();						// +0x00 0x613A20 (deleting 0x6139F0)
 	virtual void Set_UI(const RefCountPtr<ShortcutInterface> &ui);	// +0x04 0x613BA0: the old bars saved and emptied, the new one kept  // NAME 2: what it does
 	virtual void Clear_UI();							// +0x08 0x613D70 (no direct caller)  // NAME 2: what it does
-	virtual RenderObjGadgetClass *Unknown_0C(int slot) = 0;	// +0x0C (0x614360: makes the gadget)  // NAME 2 builder [slot]: as Create_Shortcut's
+	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot) = 0;	// +0x0C (0x614360: makes the gadget)	// NAME 5 thunk probable [slot 2]; was Unknown_0C: override of the slot the rows name (0x4129B8)
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key) = 0;	// +0x10 (0x614FB0: the gadget's %d_Key)  // NAME 2 [gadget, key]: what it fills
 	virtual RenderObjGadgetClass *Unknown_14(const char *key) = 0;	// +0x14 (0x614040: the gadget of a %d_Key)  // NAME 2 [key]: what it is given
 	virtual int Unknown_18() { return(0); }				// +0x18 0x6139D0 (0x614360: the bar for a new gadget)

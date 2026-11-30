@@ -37,7 +37,7 @@ RenderStateClass *RenderStateSoundClass::Unknown_04(RenderStateListClass *list)
 RenderStateSoundClass::~RenderStateSoundClass()
 {
 	Unknown_45FA30();
-	Unknown_0C();
+	Release_Data();
 	if (SoundName != NULL) {
 		delete [] SoundName;
 		SoundName = NULL;
@@ -59,7 +59,7 @@ void RenderStateSoundClass::Unknown_18(RsTrackClass *owner)
 	}
 }
 
-void RenderStateSoundClass::Unknown_45F890(const char *sound)
+void RenderStateSoundClass::Set_Sound(const char *sound)
 {
 	Unknown_45FA30();
 	if (SoundName != NULL) {
@@ -98,7 +98,7 @@ void RenderStateSoundClass::Unknown_45FA30()
 	}
 }
 
-void RenderStateSoundClass::Unknown_0C()
+void RenderStateSoundClass::Release_Data()
 {
 	Unknown_45FA30();
 }

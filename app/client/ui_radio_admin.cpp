@@ -41,16 +41,16 @@ UIRadioAdminClass::UIRadioAdminClass(SpaceClientClass *client) :
 // layer down (Unknown_5C -> the clear helper -> clear), out of line
 UIRadioAdminClass::~UIRadioAdminClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x5E4500
 void UIRadioAdminClass::Unknown_54()
 {
-	if (Unknown_98("cht05", "cht05.ini")) {
+	if (Load_Interface_Mesh("cht05", "cht05.ini")) {
 		int i;
 		for (i = 0; i < 7; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B85344[i], NULL);
@@ -65,7 +65,7 @@ void UIRadioAdminClass::Unknown_54()
 			Texts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0x11, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -89,13 +89,13 @@ void UIRadioAdminClass::Activate()
 }
 
 // 0x5E49A0
-void UIRadioAdminClass::Unknown_5C()
+void UIRadioAdminClass::Deactivate()
 {
 	if (Active) {
 		Unknown_5E5A40(false);
 		Unknown_5E4DB0();
 		Unknown_5E4E70();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -113,7 +113,7 @@ bool UIRadioAdminClass::Process_Input(int key)
 		case 1:
 		case 7:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -141,7 +141,7 @@ bool UIRadioAdminClass::Process_Input(int key)
 // 0x5E4C60
 void UIRadioAdminClass::Unknown_5E4C60(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_5E4CD0();
 }
 
@@ -218,9 +218,9 @@ void UIRadioAdminClass::Unknown_5E5200()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
-			Texts[i]->Unknown_6CE910(true);
+			Texts[i]->Set_Has_Focus(true);
 		} else {
-			Texts[i]->Unknown_6CE910(false);
+			Texts[i]->Set_Has_Focus(false);
 		}
 	}
 }

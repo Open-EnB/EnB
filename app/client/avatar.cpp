@@ -648,13 +648,13 @@ void AvatarClass::Unknown_77E350(int a)
 // 0x77E370
 void AvatarClass::Unknown_77E370(const char *name)
 {
-	Desc.Unknown_4C1460(name, true);
+	Desc.Set_First_Name(name, true);
 }
 
 // 0x77E3A0
-void AvatarClass::Unknown_77E3A0(const char *name)
+void AvatarClass::Set_Last_Name(const char *name)
 {
-	Desc.Unknown_4C15F0(name, true);
+	Desc.Set_Last_Name(name, true);
 }
 
 // 0x77E3D0
@@ -906,7 +906,7 @@ void AvatarClass::Unknown_77F000(int num)
 		if (HeadSource) {
 			if (HairSource) {
 				Unknown_789D80(&HairSource, "HAIR");
-				Unknown_77FFA0(Desc.Hair_Color, false);
+				Set_Hair_Color(Desc.Hair_Color, false);
 			}
 			if (Unknown2CC) {
 				Unknown_789D80(&Unknown2CC, "EAR");
@@ -916,7 +916,7 @@ void AvatarClass::Unknown_77F000(int num)
 			}
 			if (BeardSource) {
 				Unknown_789D80(&BeardSource, "BEARD");
-				Unknown_7802F0(Desc.Hair_Color, false);
+				Set_Beard_Color(Desc.Hair_Color, false);
 			}
 		}
 		Unknown_77F750();
@@ -967,7 +967,7 @@ void AvatarClass::Unknown_77F750()
 	Unknown_496DB0(HeadObj.Peek());
 	if (Desc.Avatar_Type == 0) {
 		Unknown_780F30();
-		Unknown_7804A0(Desc.Eye_Color);
+		Set_Eye_Color(Desc.Eye_Color);
 		Unknown_7857D0(Desc.Head_Texture_Num);
 		Unknown_7859F0(Desc.Tattoo_Texture_Num);
 		Unknown_785C00(Desc.Tattoo_Offset);
@@ -1018,7 +1018,7 @@ void AvatarClass::Unknown_77FC20(int num, bool rebuild)
 {
 	Desc.Hair_Num = (char)num;
 	Unknown_77F960("HAIR", num, &HairSource);
-	Unknown_77FFA0(Desc.Hair_Color, false);
+	Set_Hair_Color(Desc.Hair_Color, false);
 	if (rebuild) {
 		Unknown_77F750();
 	}
@@ -1050,7 +1050,7 @@ void AvatarClass::Unknown_77FD30(int num, bool rebuild)
 {
 	Desc.Beard_Num = (char)num;
 	Unknown_77F960("BEARD", num, &BeardSource);
-	Unknown_7802F0(Desc.Beard_Color, false);
+	Set_Beard_Color(Desc.Beard_Color, false);
 	if (rebuild) {
 		Unknown_77F750();
 	}
@@ -1109,7 +1109,7 @@ void AvatarClass::Unknown_77FEC0(RefCountPtr<RenderObjClass> *robj, const Vector
 
 // 0x77FFA0: the hair colour onto the head prototype's HAIR0..4 and BEARD0..4 meshes; rebuild: 0x77F750
 // (each mesh a RefCountPtr local, Create_Get 0x474080; 0x77FEC0 and 0x7802F0 inline)
-void AvatarClass::Unknown_77FFA0(const Vector3 &color, bool rebuild)
+void AvatarClass::Set_Hair_Color(const Vector3 &color, bool rebuild)
 {
 	char name[64];
 	int i;
@@ -1122,7 +1122,7 @@ void AvatarClass::Unknown_77FFA0(const Vector3 &color, bool rebuild)
 
 		}
 	}
-	Unknown_7802F0(color, false);
+	Set_Beard_Color(color, false);
 	if (rebuild) {
 		Unknown_77F750();
 	}
@@ -1130,7 +1130,7 @@ void AvatarClass::Unknown_77FFA0(const Vector3 &color, bool rebuild)
 
 // 0x7802F0: the beard colour onto the head prototype's BEARD0..4 meshes; rebuild: 0x77F750
 // (each mesh a RefCountPtr local, Create_Get 0x474080; 0x77FEC0 inline)
-void AvatarClass::Unknown_7802F0(const Vector3 &color, bool rebuild)
+void AvatarClass::Set_Beard_Color(const Vector3 &color, bool rebuild)
 {
 	char name[64];
 	Desc.Beard_Color = color;
@@ -1149,7 +1149,7 @@ void AvatarClass::Unknown_7802F0(const Vector3 &color, bool rebuild)
 
 // 0x7804A0: the eye colour onto the head object's LEYE010..4 and REYE010..4 meshes (vertex material 1)
 // (each mesh a RefCountPtr local, Create_Get 0x474080; 0x77FEC0 inline)
-void AvatarClass::Unknown_7804A0(const Vector3 &color)
+void AvatarClass::Set_Eye_Color(const Vector3 &color)
 {
 	Desc.Eye_Color = color;
 	if (HeadObj) {
@@ -1647,7 +1647,7 @@ void AvatarClass::Unknown_781EA0()
 		Unknown314 = n;
 	}
 	std::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));
-	Unknown_7831C0(anim.c_str());
+	Play_Body_Animation(anim.c_str());
 	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
 		Unknown0BC->Release_Keys();
 		Unknown_782FF0("");
@@ -1677,7 +1677,7 @@ void AvatarClass::Unknown_782200()
 
 	if (Unknown248 > 0) {
 		name = Unknown_781D10(NLP_Of(this)->Unknown_78EE00(Unknown248, Unknown210 != 0));
-		Unknown_7831C0(name.c_str());
+		Play_Body_Animation(name.c_str());
 		int frames;
 		if (Unknown0C0[1]) {
 			frames = Unknown0C0[1]->Get_Num_Frames();
@@ -1696,7 +1696,7 @@ void AvatarClass::Unknown_782200()
 			int phonemes[256];
 			int count = Unknown_BE856C->Phonemes.Unknown_791400(entry->Text, phonemes, 0xFF);
 			anim = PlayerNLP->Unknown_78EE00(count * delay, true);
-			name = Unknown_781D10(anim); Unknown_7831C0(name.c_str());
+			name = Unknown_781D10(anim); Play_Body_Animation(name.c_str());
 		} else {
 			anim = entry->Anim;
 			if (entry->Mood >= 0) {
@@ -1704,7 +1704,7 @@ void AvatarClass::Unknown_782200()
 			}
 			Unknown22C = 0.0f;
 			Unknown244 = 0;
-			name = Unknown_781D10(anim); Unknown_7831C0(name.c_str());
+			name = Unknown_781D10(anim); Play_Body_Animation(name.c_str());
 		}
 
 		if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
@@ -1749,7 +1749,7 @@ void AvatarClass::Unknown_7826A0()
 	}
 
 
-	Unknown_7831C0(name);
+	Play_Body_Animation(name);
 	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
 		Unknown0BC->Release_Keys();
 		Unknown_782CA0();
@@ -1774,7 +1774,7 @@ void AvatarClass::Unknown_782850()
 	}
 	int anim = NLP_Of(this)->Unknown_78F640(tag);
 	_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, anim);
-	Unknown_7831C0(name);
+	Play_Body_Animation(name);
 	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
 		Unknown0BC->Release_Keys();
 		Unknown_782CA0();
@@ -2127,7 +2127,7 @@ void AvatarClass::Unknown_782FF0(const char *text)
 
 // 0x7831C0
 // (the 0.5 a constant in .rdata, 0xB04494, shared with 0x783620; the not-rested test as a bool)
-void AvatarClass::Unknown_7831C0(const char *name)
+void AvatarClass::Play_Body_Animation(const char *name)
 {
 	static const float blend = 0.5f;	// NAME 1: neutral (D10)
 	int i = 1;
@@ -3159,7 +3159,7 @@ void AvatarClass::Unknown_7862D0()
 }
 
 // 0x786320
-void AvatarClass::Unknown_786320()
+void AvatarClass::Play_Footstep_Sound()
 {
 	if (Unknown2F4) {
 		Unknown_4428E0(Unknown23C, Unknown330);
@@ -3290,14 +3290,14 @@ void AvatarClass::Unknown_786C70()
 }
 
 // 0x786CC0
-void AvatarClass::Unknown_786CC0(float rate)
+void AvatarClass::Turn_Right(float rate)
 {
 	Unknown2F8 = (Unknown2F8 & 0xFFF3) | 8;
 	Unknown2FC = rate;
 }
 
 // 0x786CF0
-void AvatarClass::Unknown_786CF0(float rate)
+void AvatarClass::Turn_Left(float rate)
 {
 	Unknown2F8 = (Unknown2F8 & 0xFFF3) | 4;
 	Unknown2FC = rate;
@@ -3543,9 +3543,9 @@ void AvatarClass::Unknown_788900()
 				return;
 			}
 			if (facing < 0.0f) {
-				Unknown_786CF0((float)fabs(facing));
+				Turn_Left((float)fabs(facing));
 			} else {
-				Unknown_786CC0((float)fabs(facing));
+				Turn_Right((float)fabs(facing));
 			}
 			return;
 		}
@@ -3571,15 +3571,15 @@ void AvatarClass::Unknown_788900()
 			}
 			if (side < 0.0f) {
 				if (full) {
-					Unknown_786CF0(1.0f);
+					Turn_Left(1.0f);
 				} else {
-					Unknown_786CF0((float)fabs(side));
+					Turn_Left((float)fabs(side));
 				}
 			} else {
 				if (full) {
-					Unknown_786CC0(1.0f);
+					Turn_Right(1.0f);
 				} else {
-					Unknown_786CC0((float)fabs(side));
+					Turn_Right((float)fabs(side));
 				}
 			}
 			return;
@@ -3591,9 +3591,9 @@ void AvatarClass::Unknown_788900()
 
 		}
 		if (side < 0.0f) {
-			Unknown_786CC0((float)fabs(side));
+			Turn_Right((float)fabs(side));
 		} else {
-			Unknown_786CF0((float)fabs(side));
+			Turn_Left((float)fabs(side));
 		}
 		return;
 	}
@@ -3900,7 +3900,7 @@ void AvatarClass::Unknown_7899F0(const char *anim, float frame, int flags)
 
 	FAIL_IF(!anim) return;
 	std::string name = Unknown_781D10(body_anim->AnimNumber);
-	Unknown_7831C0(name.c_str());
+	Play_Body_Animation(name.c_str());
 	Unknown_789C10(frame, flags);
 }
 

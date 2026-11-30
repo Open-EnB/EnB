@@ -28,7 +28,7 @@ enum TargetFindFlagEnum	// NAME 1: neutral (D10): the bits' names are what 0x7C4
 	TARGET_FIND_SELF = 0x20,			// NAME 2: GameID == the client's AvatarID
 	TARGET_FIND_GROUP = 0x40,			// NAME 1: neutral: self in a group, or radar data +0x78; what 0x7C43A0 sets
 	TARGET_FIND_ATTACKING = 0x80,		// NAME 2: Relationship.IsAttacking
-	TARGET_FIND_UNKNOWN_100 = 0x100,	// NAME 1: neutral (D10): Unknown_74D780, or a Reaction of 0 or 1
+	TARGET_FIND_UNKNOWN_100 = 0x100,	// NAME 1: neutral (D10): Is_PVP_Attackable, or a Reaction of 0 or 1
 	TARGET_FIND_UNKNOWN_200 = 0x200,	// NAME 1: neutral (D10): a non-avatar with any other Reaction
 };
 

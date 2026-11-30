@@ -275,8 +275,8 @@ void AvatarPipClass::Unknown_7E4350()
 	if (Unknown030) {
 		Unknown028->Remove();
 		Unknown034->Remove();
-		Unknown034->Unknown_47FF70(NULL);
-		PIPView->Unknown_65B7E0(Scene);
+		Unknown034->Set_Proxied_Object(NULL);
+		PIPView->Remove_PIP_Scene(Scene);
 		Unknown02C = NULL;
 		Unknown030 = NULL;
 	}
@@ -294,7 +294,7 @@ void AvatarPipClass::Unknown_7E43E0(const RefCountPtr<AvatarClass> &avatar)
 
 void AvatarPipClass::Unknown_7E4520(const RefCountPtr<RenderObjClass> &model) {
 	Unknown_7E4350(); if (model) { Unknown030 = model;
-		Unknown034->Unknown_47FF70(Unknown030.Peek());
+		Unknown034->Set_Proxied_Object(Unknown030.Peek());
 		Unknown034->Set_Transform(Matrix3D(true));
 		Unknown034->Add(Scene.Peek()); int polys;
 		if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
@@ -302,7 +302,7 @@ void AvatarPipClass::Unknown_7E4520(const RefCountPtr<RenderObjClass> &model) {
 		} else {
 			int space = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f));
 			polys = (int)((float)space * 0.1f); }
-		PIPView->Unknown_65B7A0(Scene, Camera, polys, Unknown010->Get_Sort_Level() + 1);
+		PIPView->Add_PIP_Scene(Scene, Camera, polys, Unknown010->Get_Sort_Level() + 1);
 		Unknown028->Add(Scene.Peek()); }
 }
 

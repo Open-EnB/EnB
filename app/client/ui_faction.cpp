@@ -73,7 +73,7 @@ FactionInterface::~FactionInterface()
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi30a.ini");
 	if (UnknownBC) {
-		UnknownBC->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		UnknownBC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	UnknownAC = NULL;
 	CFactionDatabaseClass::Shutdown();
@@ -147,7 +147,7 @@ void FactionInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(gadget, 9, View, 1, 0);
 
 	UnknownBC = new GadgetSlider(false);
-	UnknownBC->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	UnknownBC->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownBC, 8, View, 1, 0);
 
 	Initialize();
@@ -167,11 +167,11 @@ void FactionInterface::Activate()
 }
 
 // 0x58DA80
-void FactionInterface::Unknown_5C()
+void FactionInterface::Deactivate()
 {
 	if (Active) {
-		UnknownAC->Unknown_5C();
-		Unknown5BB320Class::Unknown_5C();
+		UnknownAC->Deactivate();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 
@@ -286,7 +286,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		Unknown_58DC20(true);
 		return;
 	}
-	UnknownBC->Unknown_66FA90((float)listed, 6.0f, true);
+	UnknownBC->Set_Range((float)listed, 6.0f, true);
 	if ((int)UnknownBC->Value != UnknownC0) {
 		UnknownBC->Set_Value((float)UnknownC0, false);
 	}
@@ -306,7 +306,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 void FactionInterface::Unknown_Select(int index)
 {
 	if (UnknownC4 != -1) {
-		UnknownAC->Unknown_5C();
+		UnknownAC->Deactivate();
 	}
 	UnknownC4 = index;
 	if (index != -1) {

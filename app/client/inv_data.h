@@ -23,7 +23,7 @@ public:
 	virtual bool Unknown_18();							// +0x18 0x688B50 (either list changed)
 	virtual DeltaContainer *Unknown_1C();			// +0x1C 0x6889F0 (the inventory's aux root, both lists attached to it)
 	virtual bool Unknown_20();							// +0x20 0x688B90 (the shown slots rebuilt when the used slots changed)
-	virtual void Unknown_24();							// +0x24 0x688EF0 (both lists attached again, then the base's)
+	virtual void Clear_Data();							// +0x24 0x688EF0 (both lists attached again, then the base's)	// NAME 5 thunk confirmed; was Unknown_24: override of the slot the rows name (0x404A6B, 0x406636)
 
 	InvDataPeekClass *Unknown_688830();				// 0x688830 (+0x54)  // NAME 1: neutral (D10)
 	InvDataPeekClass *Unknown_688850();				// 0x688850 (+0xD8)  // NAME 1: neutral (D10)

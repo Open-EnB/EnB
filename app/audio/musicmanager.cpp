@@ -9,7 +9,7 @@
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
 extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)
+unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
 #include <string>	// the client object ends with <string>'s guard 0x43BFA0 (CRT entry 8)
@@ -216,7 +216,7 @@ void MusicManagerClass::Load_INI(int race)
 	for (type = 0; type < NUM_MUSIC_THEME_TYPES; type++) {
 		Queue_Themes(type, 8);
 	}
-	SilenceEnd = Unknown_Get_Ticks() + 5000;
+	SilenceEnd = Get_Milliseconds() + 5000;
 }
 
 // @0x43ACE0
@@ -675,7 +675,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			}
 			break;
 		case 2:
-			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Unknown_Get_Ticks();
+			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_THEME_STARGATE) {
 				Enabled = false;
 			}
@@ -688,7 +688,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			} else {
 				Queue_Themes(CurrentMusicType, theme_race);
 			}
-			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Unknown_Get_Ticks();
+			SilenceEnd = Unknown_BDBB84(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_THEME_STARGATE) {
 				Enabled = false;
 			}

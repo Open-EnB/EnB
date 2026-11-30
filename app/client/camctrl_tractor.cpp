@@ -59,7 +59,7 @@ void CameraController08Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 	if (Unknown1C == 1 && Unknown18 != Client->Unknown13B4) {
 		Unknown_797740();
 	}
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	if (Unknown1C == 3) {
 		Client->CameraManager->Unknown_79B2B0(0x10);
 		Client->Unknown13B4 = 0;
@@ -109,7 +109,7 @@ void CameraController08Class::Unknown_797570()
 // @0x797720
 void CameraController08Class::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 }
 
 // @0x797770
@@ -192,7 +192,7 @@ void CameraController08Class::Unknown_797770()
 	Unknown0C->Position = tm * offset;
 	Unknown0C->Unknown14 = true;
 	Unknown0C->Unknown18 = Client->Unknown13B4;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 /*

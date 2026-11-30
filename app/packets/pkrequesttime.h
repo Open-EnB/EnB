@@ -29,7 +29,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AAF60
 	virtual int Get_Priority() { return(63); }	// +0x1C 0x8AAD90
 
-	unsigned int TimeSent;	// +0x0C (Build stamps it: Unknown_Get_Ticks)  // NAME 2 gen: the client's Print text 'TimeSent='
+	unsigned int TimeSent;	// +0x0C (Build stamps it: Get_Milliseconds)  // NAME 2 gen: the client's Print text 'TimeSent='
 	unsigned int TimeReceived;	// +0x10 (the raw constructor stamps it)  // NAME 2 gen: the client's Print text 'TimeReceived='
 };
 
@@ -47,7 +47,7 @@ public:
 
 	unsigned int ClientSent;	// +0x0C  // NAME 2 gen: the client's Print text 'ClientSent='
 	unsigned int ServerReceived;	// +0x10  // NAME 2 gen: the client's Print text 'ServerReceived='
-	unsigned int ServerSent;	// +0x14 (Build stamps it: Unknown_Get_Ticks)  // NAME 2 gen: the client's Print text 'ServerSent='
+	unsigned int ServerSent;	// +0x14 (Build stamps it: Get_Milliseconds)  // NAME 2 gen: the client's Print text 'ServerSent='
 	unsigned int ClientReceived;	// +0x18 (the raw constructor stamps it)  // NAME 2 gen: the client's Print text 'ClientReceived='
 };
 

@@ -40,7 +40,7 @@ public:
 	virtual ~UIPTNewClass();							// 0x5DFBB0 (deleting 0x5DFB80)
 	virtual void Unknown_54();							// 0x5DFDC0 (the slot +0x10, as the base's)
 	virtual void Activate();							// 0x5DFDE0 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5E0180 (closes)
+	virtual void Deactivate();							// 0x5E0180 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5E0260 (empty)
 	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E03A0(int index);						// 0x5E03A0: an item selected  // NAME 1 [index]: neutral

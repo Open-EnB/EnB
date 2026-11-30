@@ -501,7 +501,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 			}
 		}
 	}
-	proxim.Unknown_456900(box_min, box_max);
+	proxim.Update_Avoidance(box_min, box_max);
 	return(result);
 }
 

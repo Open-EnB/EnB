@@ -14,8 +14,8 @@ class CameraModule79C4A0Class : public CameraModuleClass	// NAME 1: neutral (D10
 public:
 	CameraModule79C4A0Class(SpaceClientClass *client);			// 0x79C4A0
 	virtual ~CameraModule79C4A0Class() {}				// 0x79C540, deleting 0x79C510
-	virtual void Unknown_04();							// +0x04 0x79C560 (the start time, then the base's)
-	virtual void Unknown_08(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C590 (+0x08 turned about axis +0x3C by the time since the start times +0x38)
+	virtual void Start();							// +0x04 0x79C560 (the start time, then the base's)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40C180, 0x40E31D)
+	virtual void Update_Camera(Vector3 *des_pos, Quaternion *des_quat);	// +0x08 0x79C590 (+0x08 turned about axis +0x3C by the time since the start times +0x38)	// NAME 5 thunk probable; was Unknown_08: override of the slot the rows name (0x409264)
 
 	Matrix3D Unknown08;									// +0x08 (0x793CE0: the camera's transform)
 	float Unknown38;									// +0x38 (0x793CE0: +-0.00002 at random)

@@ -40,7 +40,7 @@ public:
 	virtual ~UIPTMisClass();							// 0x5DEAE0 (deleting 0x5DEAB0)
 	virtual void Unknown_54();							// 0x5DECF0 (the slot +0x10, as the base's)
 	virtual void Activate();							// 0x5DED10 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5DF120 (closes)
+	virtual void Deactivate();							// 0x5DF120 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5DF200 (empty)
 	virtual bool Process_Input(int key);					// 0x5DF220 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5DF340(int index);						// 0x5DF340: a mission selected  // NAME 1 [index]: neutral

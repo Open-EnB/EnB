@@ -257,7 +257,7 @@ void ScriptedMovieTaskClass::Render()
 	FAIL_IF(Clients.size() == 0) {
 		return;
 	}
-	if (!Clients[0]->Is_Done() && Is_Focused()) {
+	if (!Clients[0]->Is_Done() && Has_Focus()) {
 		Clients[0]->Render();
 	}
 }
@@ -305,7 +305,7 @@ void ScriptedMovieTaskClass::Run()
 	FAIL_IF(Clients.size() == 0) {
 		return;
 	}
-	Clients[0]->Do_Frame(Is_Focused());
+	Clients[0]->Do_Frame(Has_Focus());
 	if (Clients[0]->Is_Done()) {
 		delete Clients[0];
 		Clients[0] = NULL;

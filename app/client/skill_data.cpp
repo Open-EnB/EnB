@@ -23,7 +23,7 @@ SkillDataClass::SkillDataClass(SpaceClientClass *client) :
 // 0x6A4710
 SkillDataClass::~SkillDataClass()
 {
-	Unknown_24();
+	Clear_Data();
 }
 
 
@@ -107,11 +107,11 @@ float SkillDataClass::Unknown_6A4C20()
 }
 
 // 0x6A4EA0
-void SkillDataClass::Unknown_24()
+void SkillDataClass::Clear_Data()
 {
 	Skills.Attach(Unknown_1C());
 	Abilities.Attach(Unknown_1C());
-	SlotDataClass::Unknown_24();
+	SlotDataClass::Clear_Data();
 }
 
 
@@ -148,7 +148,7 @@ bool SkillDataClass::Unknown_20()
 	if (!Unknown40.empty()) {
 		return(false);
 	}
-	SlotDataClass::Unknown_24();
+	SlotDataClass::Clear_Data();
 	int num_skills;
 
 

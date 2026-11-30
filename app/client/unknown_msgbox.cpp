@@ -84,7 +84,7 @@ ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &laye
 ViewUnknown34Class::~ViewUnknown34Class()
 {
 	Flush_Queue();
-	Unknown_5C();
+	Deactivate();
 	Unknown_588340();
 	if (Gadget) {
 		Unknown64.Unknown_687150(Gadget);
@@ -149,7 +149,7 @@ void ViewUnknown34Class::Unknown_587D50()
 					Keys[OptionCount].Flags = 0x400;
 				}
 				OptionGadgets[OptionCount] = new DynamicWindowGadgetClass(Options[OptionCount], 0x55, 3, true);
-				OptionGadgets[OptionCount]->Unknown_65FFA0(-1002);
+				OptionGadgets[OptionCount]->Set_Sort_Order(-1002);
 				OptionGadgets[OptionCount]->Set_First_Sort_Group(true);
 				Unknown64.Unknown_6870E0(OptionGadgets[OptionCount], OptionCount + 1, View, 1, 1);
 				OptionCount++;
@@ -225,10 +225,10 @@ void ViewUnknown34Class::Activate()
 }
 
 // 0x588640
-void ViewUnknown34Class::Unknown_5C()
+void ViewUnknown34Class::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		if (HTML) {
 			Unknown_7CA2D0()->Unknown_7CB240(7);
 		}
@@ -278,7 +278,7 @@ bool ViewUnknown34Class::Process_Input(int key)
 {
 	if (key) {
 		if (HideOnKey) {
-			Unknown_5C();
+			Deactivate();
 		} else {
 			Button = key;
 		}
@@ -303,7 +303,7 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 	}
 	if (flush) {
 		Flush_Queue();
-		Unknown_5C();
+		Deactivate();
 	}
 	if (Active) {
 		Unknown_589140(type, follow_mouse, text, width, hide_on_key);
@@ -413,7 +413,7 @@ void ViewUnknown34Class::Flush_Queue()
 void ViewUnknown34Class::Unknown_5896C0(const char *type)
 {
 	if (type && strcmp(Type, type) == 0) {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 

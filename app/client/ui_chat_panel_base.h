@@ -26,12 +26,12 @@ class ChatPanelUIBase : public InterfaceClass	// NAME 5: the client's RTTI (the 
 public:
 	ChatPanelUIBase(SpaceClientClass *client);				// 0x56D280  // NAME 1 [client]: what 0x561DD0 passes
 	virtual ~ChatPanelUIBase();					// 0x56D330 (deleting 0x56D300; out of line: ui_starbase.cpp's lights panel 0x646290 calls it)
-	virtual void Activate();							// +0x58 0x56D4F0 (InterfaceClass's: activates; Closed cleared first)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x56D4F0 (InterfaceClass's: activates; Closed cleared first)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name);	// +0x88 0x56DD80 (the model out of the layer and onto robj's bone; FAIL_IF '!robj', the assert's bone_name)
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x56DE60 (the model off robj and back into the layer; FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()')
 	virtual int Unknown_90() { return(0); }				// +0x90 0x5623B0 (emitted with the chat panel's table)
 	virtual void Unknown_94() {}						// +0x94 0x5623D0
-	virtual bool Unknown_98(const char *name, const char *ini);	// +0x98 0x56DB20 (the model and its ini: ui_starbase.cpp's lights panel passes 'light02a', 'fa_light02a.ini')  // NAME 1 [name, ini]: what 0x646360 passes
+	virtual bool Load_Interface_Mesh(const char *name, const char *ini);	// +0x98 0x56DB20 (the model and its ini: ui_starbase.cpp's lights panel passes 'light02a', 'fa_light02a.ini')	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
 	virtual void Unknown_9C() {}						// +0x9C 0x5623F0 (the movable back gadget moved the window: 0x56DEE0 calls it)
 
 	ButtonGadgetClass *Add_Button(int id, const char *bttn_name, const char *text);	// 0x56D510 (a button over the model's sub-object bttn_name, with the font style 'text' when given; the lights panel's 0x646360)  // NAME 2 [Add_Button]: what it does; NAME 1 [id, text]: what 0x646360 passes; NAME 2 builder [bttn_name]: the FAIL_IF's

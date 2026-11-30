@@ -173,21 +173,21 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 	if (ProjectorManager != NULL) {
 		ProjectionSceneClass::Apply_Projectors(camera);
 		if (Land != NULL) {
-			Land->Clear_Unknown1218();
+			Land->Clear_Projectors();
 			Matrix3D tm = camera->Get_Transform();
 			TexProjListIterator dynamic_it(&ProjectorManager->DynamicProjectorList);
 			for (; !dynamic_it.Is_Done(); dynamic_it.Next()) {
 				TexProjectClass *projector = dynamic_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
-				Land->Add_Unknown1218(ptr);
+				Land->Add_Projector(ptr);
 			}
 			TexProjListIterator static_it(&ProjectorManager->StaticProjectorList);
 			for (; !static_it.Is_Done(); static_it.Next()) {
 				TexProjectClass *projector = static_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
-				Land->Add_Unknown1218(ptr);
+				Land->Add_Projector(ptr);
 			}
 		}
 	}

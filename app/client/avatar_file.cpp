@@ -72,7 +72,7 @@ int __stdcall Unknown_78D450(const unsigned char *data, unsigned int size)
 // 0x78D480
 void AvatarFileClass::Unknown_78D480(int slot, LoginCharacterClass *character, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name)
 {
-	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Size();
+	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
 	StringClass path;
 	RawFileClass file;
@@ -107,7 +107,7 @@ void AvatarFileClass::Unknown_78D480(int slot, LoginCharacterClass *character, A
 // 0x78D8A0
 void AvatarFileClass::Unknown_78D8A0(int slot, AvatarDescriptionClass *avatar, ShipCustDescClass *ship, LoginNameDataClass *name) {
 	StringClass path;
-	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Size();
+	int size = avatar->Get_Short_Size() + ship->Get_Short_Size() + name->Get_Encoded_Size();
 	LinearBuffer buffer(size, 0x400);
 	RawFileClass file;
 	bool ok = Get_File_Name(slot, path);
@@ -132,7 +132,7 @@ void AvatarFileClass::Unknown_78DAF0(int slot)
 {
 	StringClass path;
 	RawFileClass file;
-	int size = AvatarDescriptionClass().Get_Short_Size() + ShipCustDescClass().Get_Short_Size() + LoginNameDataClass().Get_Size();
+	int size = AvatarDescriptionClass().Get_Short_Size() + ShipCustDescClass().Get_Short_Size() + LoginNameDataClass().Get_Encoded_Size();
 
 	if (Get_File_Name(slot, path)) {
 		file.Open(path, RawFileClass::READ | RawFileClass::WRITE);
@@ -198,7 +198,7 @@ bool LoginNameDataClass::Read(LinearBuffer *buffer)
 }
 
 // 0x78E140
-int LoginNameDataClass::Get_Size()
+int LoginNameDataClass::Get_Encoded_Size()
 {
 	return(sizeof(Name));
 }

@@ -44,7 +44,7 @@ public:
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
 	virtual void Unknown_80(int arg) {}									// +0x80 0x51AD60 (0x611BD0: the bar it comes off)  // NAME 1 [arg]: neutral
 	virtual void Unknown_84(int arg) {}									// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 [arg]: neutral
-	virtual bool Unknown_88() { return(false); }						// +0x88 0x51ADA0
+	virtual bool Is_On_Shortcut_Bar() { return(false); }						// +0x88 0x51ADA0	// NAME 5 thunk confirmed; was Unknown_88
 	virtual void Unknown_8C(bool on);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 1 [on]: neutral
 	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 1 [texture]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Set_Render_Obj(RenderObjClass *robj);					// +0x94 0x66C000 (the flags carried over to the new model)  // NAME 2: as Peek_Render_Obj; NAME 1 [robj]: neutral
@@ -55,7 +55,7 @@ public:
 	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 2 builder: the FAIL_IF's
 	void Unknown_66C220(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10)  // NAME 1 [r, g, b]: neutral
 	void Unknown_66C260(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 1 [color]: neutral
-	void Unknown_66C2A0(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)  // NAME 1 [opacity]: as ro_funcs.cpp's
+	void Set_Opacity(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)	// NAME 5 thunk probable [opacity 1]; was Unknown_66C2A0
 	void Unknown_66C2D0();												// 0x66C2D0 (the highlight on: slot +0x9C, the style's 0x6CE910)
 	void Unknown_66C360();												// 0x66C360 (the highlight off: slot +0xA0)
 	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5: thunk order probable, binary.md 5.11

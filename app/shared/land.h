@@ -144,7 +144,7 @@ public:
 	virtual ~LandClass(void);
 
 // NAME 2: Create, Load_Assets describe VIDTEST 0x4068F0 / 0x405750 and the client's 0x46A3A0 / 0x4691D0 ("LoadAssets" in symbols.json)
-	static LandClass *		Create(const char *ini_name, bool flag);
+	static LandClass *		Create_Land(const char *ini_name, bool flag);	// NAME 5 thunk probable; was Create
 	bool							Load_Assets(const char *ini_name, bool flag);
 
 	// RenderObjClass
@@ -172,8 +172,8 @@ public:
 	void							Set_Strip_Buffer(int level);
 	void							Set_Edge_Buffer(int level);
 // NAME 1: the vector at +0x1218 (0x4786A0 push_back, 0x4788B0 clear; called by 0x75F8B0)
-	void							Add_Unknown1218(const RefCountPtr<TexProjectClass> &object);
-	void							Clear_Unknown1218(void);
+	void							Add_Projector(const RefCountPtr<TexProjectClass> &object);	// NAME 5 thunk probable; was Add_Unknown1218
+	void							Clear_Projectors(void);	// NAME 5 thunk probable; was Clear_Unknown1218
 // NAME 2: VIDTEST's: it writes +0x136 (0x40AB10); none in the client
 	void							Set_Dirty(void)							{ Dirty = true; }
 // NAME 2: the decorations (decoration.ini, the zone's land_%04d.dcb; mainview's loader 0x5137F0 reads the .dcb and builds

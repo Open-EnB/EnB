@@ -192,7 +192,7 @@ void InvTransactionClass::Unknown_690D20()
 				case 0:
 					return;
 				default:
-					DropQuery->Unknown_5C();
+					DropQuery->Deactivate();
 
 
 
@@ -220,7 +220,7 @@ void InvTransactionClass::Unknown_690D20()
 					State = 0;
 					return;
 				case 2:
-					DropQuery->Unknown_5C();
+					DropQuery->Deactivate();
 					break;
 			}
 		} else if (ToInv == 11) {
@@ -275,7 +275,7 @@ void InvTransactionClass::Unknown_690FA0()
 
 			FAIL_IF(!DropQuery) return;
 			if (DropQuery->Active && !strcmp(DropQuery->Type, "UI_TRANSACTION_DUMP_ITEM")) {
-				DropQuery->Unknown_5C();
+				DropQuery->Deactivate();
 			}
 			break;
 	}

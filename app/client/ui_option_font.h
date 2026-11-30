@@ -37,7 +37,7 @@ public:
 	virtual ~OptionFontInterface();						// 0x5CC780
 	virtual void Unknown_54();							// +0x54 0x5CC9D0 ('opt04a': FAIL_IF 'FontNames.empty()'; the title, the buttons, the check box, the sliders, Escape)
 	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)
+	virtual void Deactivate();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5CD720 (empty)
 	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_9C();							// +0x9C 0x5CD740 (the window moved: the sliders laid out again)

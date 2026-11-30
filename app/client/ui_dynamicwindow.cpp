@@ -31,7 +31,7 @@ UIDynamicWindowClass::UIDynamicWindowClass(LineDisplayClientClass *client, const
 	MainWindow = Create_Get(new DynamicWindowClass(name, 4));
 	MainWindow->Set_Level(level);
 	Unknown8C = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
-	Unknown8C->Unknown_65FFA0(1000);
+	Unknown8C->Set_Sort_Order(1000);
 	Unknown8C->Set_Dynamic_Object(MainWindow);
 	Unknown64.Unknown_6870E0(Unknown8C, 0xFFFFFF, View, 1, 1);
 }
@@ -63,10 +63,10 @@ void UIDynamicWindowClass::Activate()
 }
 
 // 0x58A390
-void UIDynamicWindowClass::Unknown_5C()
+void UIDynamicWindowClass::Deactivate()
 {
 	MainWindow->Remove_From_Scene();
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // 0x58A3C0
@@ -80,7 +80,7 @@ bool UIDynamicWindowClass::Process_Input(int key)
 		return(false);
 	}
 	if (UnknownA9) {
-		Unknown_5C();
+		Deactivate();
 	}
 	return(true);
 }
@@ -95,7 +95,7 @@ void UIDynamicWindowClass::Unknown_60()
 		}
 		UnknownA4 += WW3D::Get_Frame_Time();
 		if (UnknownA4 > 1000) {
-			Unknown_5C();
+			Deactivate();
 		}
 	}
 }

@@ -111,7 +111,7 @@ void GadgetInvSlider::Unknown_66A3C0(bool force)
 	int count = ((SlotDataClass *)Inventory->Unknown_59FE10())->Unknown_6A7990();
 	if (force || count != Count) {
 		Count = count;
-		Unknown_66FA90((float)((SlotsPerNotch - 1 + count) / SlotsPerNotch), (float)VisibleNotches, true);
+		Set_Range((float)((SlotsPerNotch - 1 + count) / SlotsPerNotch), (float)VisibleNotches, true);
 	}
 }
 

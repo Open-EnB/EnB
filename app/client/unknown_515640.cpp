@@ -27,13 +27,13 @@ void Unknown515640Class::Activate()
 }
 
 // @0x515930
-void Unknown515640Class::Unknown_5C()
+void Unknown515640Class::Deactivate()
 {
 	if (Unknown84 != NULL) {
 		delete Unknown84;
 		Unknown84 = NULL;
 	}
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // @0x515980

@@ -171,7 +171,7 @@ void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
 }
 
 // the time since the first call (0x4A3B40, timeGetTime through a pointer; not rebuilt yet)
-unsigned int Unknown_Get_Ticks();
+unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // The interpolator's value for the encoder (vtable 0xAEAF08): read-only
 class DeltaInterpolatorValueClass : public KVAccessorClass<float>  // NAME 2: describes what it does
@@ -193,7 +193,7 @@ void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
 	visitor->Set_Flags(visitor->Get_Flags() & Unknown80);
 	((DeltaClass &)EndTime).Unknown_00(visitor);
 	((DeltaClass &)ChangePerTick).Unknown_00(visitor);
-	visitor->Add_Value(4, "CurrentValue", new DeltaInterpolatorValueClass(this));
+	visitor->Add_Accessor(4, "CurrentValue", new DeltaInterpolatorValueClass(this));
 	visitor->Pop_Flags();
 	visitor->Pop_Prefix();
 }
@@ -205,7 +205,7 @@ KVAccessorClass<float> *DeltaInterpolatorValueClass::Clone() const
 
 const float &DeltaInterpolatorValueClass::Get()
 {
-	Value = Owner->Get_Value(DurationClass(Unknown_Get_Ticks()));
+	Value = Owner->Get_Value(DurationClass(Get_Milliseconds()));
 	return Value;
 }
 
@@ -222,7 +222,7 @@ const float &DeltaInterpolatorValueClass::Get()
 **	the change), `change >= 0.0f` tested first in Update.
 **	Unknown_00 0x4A6930: the encoder's prefix and flags pushed, EndTime and ChangePerTick through
 **	their vtables (the casts give the virtual calls; StartValue isn't encoded), then "CurrentValue"
-**	as a DeltaInterpolatorValueClass (vtable 0xAEAF08; KVEncoderBaseClass::Add_Value inlined):
+**	as a DeltaInterpolatorValueClass (vtable 0xAEAF08; KVEncoderBaseClass::Add_Accessor inlined):
 **	Clone 0x4A6AF0, Get 0x4A6B30 (Get_Value inlined, at the time 0x4A3B40 gives), Set 0x4A6BF0
 **	empty; its destructors 0x4A6C10/0x4A6C40 are the compiler's. Not rebuilt yet: this object's
 **	initialisers 0x4A6070 (a guarded static, atexit 0x42B320), 0x4A60A0 (a permstr.cpp object at

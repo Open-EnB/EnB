@@ -69,7 +69,7 @@ int MovieTaskClass::Get_Interval()
 // 0x76C230
 void MovieTaskClass::Render()
 {
-	if (!BINKMovie::Is_Complete() && Is_Focused()) {
+	if (!BINKMovie::Is_Complete() && Has_Focus()) {
 		if (Starting) {
 			Start_Time = timeGetTime();
 			Starting = false;

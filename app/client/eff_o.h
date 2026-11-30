@@ -58,8 +58,8 @@ public:
 	virtual void Unknown_04(int arg);					// +0x04 0x6E6850 (empty)  // NAME 1 [arg]: unused
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E6870 (zero; the sound's position from the camera's)  // NAME 1 [position]: what 0x6E6AD0 passes
 	virtual void Unknown_0C(unsigned duration);		// +0x0C 0x6E6F10 (Unknown_6E6F90, then the start link's with flag 0x20)  // NAME 1 [duration]: what it sets
-	virtual UnaryEffectClass *Unknown_10() { return(NULL); }	// +0x10 0x6E5420 (the unary end)
-	virtual BinaryEffectClass *Unknown_14() { return(NULL); }	// +0x14 0x6E4860 (the binary end)
+	virtual UnaryEffectClass *As_Unary_Effect() { return(NULL); }	// +0x10 0x6E5420 (the unary end)	// NAME 5 thunk confirmed; was Unknown_10
+	virtual BinaryEffectClass *As_Binary_Effect() { return(NULL); }	// +0x14 0x6E4860 (the binary end)	// NAME 5 thunk confirmed; was Unknown_14
 	virtual void Unknown_18();							// +0x18 0x6E68A0 (empty; called when the effect starts)
 	virtual void Unknown_1C();							// +0x1C 0x6E68C0 (empty; called every frame while it runs)
 	virtual void Unknown_20();							// +0x20 0x6E68E0 (empty; called when it ends)
@@ -86,7 +86,7 @@ public:
 	void Set_Flag(unsigned flag, bool on) { if (on) Flags |= flag; else Flags &= ~flag; }	// 0x6E8090 (out of line in 0x6E7ED0)  // NAME 2: what it does
 	void Unknown_6E6FE0();								// 0x6E6FE0 (the start link from StartLinkID)
 	void Unknown_6E7080();								// 0x6E7080 (the next link from NextLinkID; no caller, 0x6E6AD0 writes it out)
-	void Unknown_6E70F0();								// 0x6E70F0 (the SFX played)
+	void Play_SFX();								// 0x6E70F0 (the SFX played)	// NAME 5 thunk probable; was Unknown_6E70F0
 	void Unknown_6E73F0(const char *name, bool sfx_2d, float radius, int min_time, int max_time);	// 0x6E73F0 (the SFX: shiputils 0x812210 calls it)  // NAME 1 [name .. max_time]: effect.ini's SFX, SFX2D, TriggerSFXRadius, TriggerSFXMin/MaxElapsedTime
 	void Unknown_6E7260();								// 0x6E7260 (the SFX trigger within its radius of the camera; no caller, 0x6E6AD0 writes it out)
 	void Unknown_6E7330();								// 0x6E7330 (the sound at +0x38 stopped and released)
@@ -150,7 +150,7 @@ class UnaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md
 public:
 	UnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7540  // NAME 1 [client .. cycle_time]: the base's
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7690 (arg the node that goes: the source's, then flag 0x100 ends it)  // NAME 1 [arg]: the base's
-	virtual UnaryEffectClass *Unknown_10() { return(this); }	// +0x10 0x6E4880
+	virtual UnaryEffectClass *As_Unary_Effect() { return(this); }	// +0x10 0x6E4880	// NAME 5 thunk confirmed; was Unknown_10
 	virtual void Unknown_18();							// +0x18 0x6E7850
 	virtual void Unknown_1C();							// +0x1C 0x6E7870 (with flag 0x80)
 	virtual void Unknown_24(int next);					// +0x24 0x6E78A0 (StartLink or NextLink takes this effect's render object, camera, end and source; G_ASSERT l.553)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink
@@ -174,7 +174,7 @@ class BinaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.m
 public:
 	BinaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7D70  // NAME 1 [client .. cycle_time]: the base's
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7ED0 (the source's or the target's node goes: flags 0x200 / 0x400 end it)  // NAME 1 [arg]: the base's
-	virtual BinaryEffectClass *Unknown_14() { return(this); }	// +0x14 0x6E5440
+	virtual BinaryEffectClass *As_Binary_Effect() { return(this); }	// +0x14 0x6E5440	// NAME 5 thunk confirmed; was Unknown_14
 	virtual void Unknown_18();							// +0x18 0x6E8800
 	virtual void Unknown_1C();							// +0x1C 0x6E8890
 	virtual void Unknown_24(int next);					// +0x24 0x6E8B60 (as the unary end's, both ends; a unary link through slot +0x3C; G_ASSERT l.815)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink

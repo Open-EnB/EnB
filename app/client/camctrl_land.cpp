@@ -67,7 +67,7 @@ void LandCameraControllerClass::Start()
 
 	FAIL_IF(!effect) return;
 
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Client->AvatarID);
 	} else {
@@ -80,7 +80,7 @@ void LandCameraControllerClass::Start()
 // @0x793BC0
 void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	if (Client->Unknown10BC - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(9);
 		*mode = 2;
@@ -92,7 +92,7 @@ void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 // @0x793C40
 void LandCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 	FAIL_IF(!ship) {
 		return;
@@ -138,7 +138,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }
 	Unknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
 	Unknown0C->Unknown3C = 2;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 
 	Vector3 key0 = from + dir * 100.0f;
 	offset.Normalize();

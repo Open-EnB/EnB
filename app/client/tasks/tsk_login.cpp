@@ -12,7 +12,7 @@
 #include "..\..\packets\pkversionrequest.h"
 #include "..\..\packets\pkglobalsetreferrer.h"
 #include "..\..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "ww3d.h"
 #include "wwprofile.h"
 #include "nstrdup.h"
@@ -258,7 +258,7 @@ void LoginTaskClass::Pre_Run()
 // 0x767EE0
 void LoginTaskClass::Render()
 {
-	WW3D::Sync(Unknown_Get_Ticks());
+	WW3D::Sync(Get_Milliseconds());
 	if (Step < 16) {
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Render(true);
@@ -298,19 +298,19 @@ void LoginTaskClass::Run()
 			Unknown0018->Unknown_5153B0();
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("OK") || CharacterView->Unknown34->Unknown_5890B0("OK_SMALL")) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			if (Step == 15) {
 				Step = 17;
 			}
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("CANCEL")) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			if (Step == 1) {
 				Step = 17;
 			}
 		}
 		if (CharacterView->Unknown34->Unknown_5890B0("HTML")) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 			if (Unknown0018->Unknown24) {
 				Unknown0018->Unknown_515400();
 			}
@@ -590,7 +590,7 @@ void LoginTaskClass::Unknown_7692A0()
 
 
 // 0x769360
-void LoginTaskClass::Unknown_6C()
+void LoginTaskClass::Quit()
 {
 	if (CharacterView && Unknown_7CA2D0()->Unknown24.length() == 0 && Unknown_5FADE0()) {
 		CharacterView->Unknown1CC[1] = true;
@@ -809,7 +809,7 @@ void LoginTaskClass::Set_Password(const char *password)
 void LoginTaskClass::Show_Message(const char *text)
 {
 	if (CharacterView) {
-		CharacterView->Unknown34->Unknown_5C();
+		CharacterView->Unknown34->Deactivate();
 		CharacterView->Unknown34->Unknown_588A70("OK", 0, text, 320, 0, 0);
 	}
 	Step = 15;
@@ -819,7 +819,7 @@ void LoginTaskClass::Show_Message(const char *text)
 void LoginTaskClass::Show_Message(const char *text, const char *button)
 {
 	if (CharacterView) {
-		CharacterView->Unknown34->Unknown_5C();
+		CharacterView->Unknown34->Deactivate();
 		if (text && strlen(text) > 0) {
 			CharacterView->Get_Unknown034()->Unknown_588A70(button, 0, text, 320, 0, 0);
 		}
@@ -850,7 +850,7 @@ bool LoginTaskClass::Unknown_64()
 					return false;
 				}
 				if (CharacterView) {
-					CharacterView->Unknown34->Unknown_5C();
+					CharacterView->Unknown34->Deactivate();
 				}
 				Unknown0030 = true;
 				Unknown_VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
@@ -872,7 +872,7 @@ bool LoginTaskClass::Unknown_64()
 
 		G_ASSERT(0);
 		if (CharacterView) {
-			CharacterView->Unknown34->Unknown_5C();
+			CharacterView->Unknown34->Deactivate();
 		}
 		Unknown0030 = true;
 		return false;
@@ -1036,7 +1036,7 @@ void LoginTaskClass::Unknown_76A370()
 							*it = 'X';
 						}
 					}
-					info.Unknown_4C1460(name.c_str(), 1);
+					info.Set_First_Name(name.c_str(), 1);
 					Unknown_48(&info, &look, -1, 1); name.size();	// dead size() (D130; not the client's): spends VC6's inline budget with the two after the switch
 				} else {
 					Unknown_5C();

@@ -442,7 +442,7 @@ float MainViewClass::Unknown_50CC10()
 
 
 
-void MainViewClass::Unknown_50CCF0(float *znear, float *zfar)
+void MainViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 {
 	FAIL_IF(!znear) {return;}
 	FAIL_IF(!zfar) {return;}
@@ -504,7 +504,7 @@ void MainViewClass::Unknown_50D060()
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-void MainViewClass::Unknown_50D1E0()
+void MainViewClass::Render_Stars()
 {
 	if (Unknown130) {
 		float old_near, old_far;
@@ -519,7 +519,7 @@ void MainViewClass::Unknown_50D1E0()
 	}
 }
 
-void MainViewClass::Unknown_50D310(float znear, float zfar)
+void MainViewClass::Render_Main_Scene(float znear, float zfar)
 {
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
@@ -626,7 +626,7 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
 	float near2, far2;
-	Unknown_50CCF0(&near2, &far2);
+	Get_Orbital_Clip_Planes(&near2, &far2);
 	Camera->Set_Clip_Planes(near2, far2);
 	Unknown11C->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(znear, zfar);
@@ -637,7 +637,7 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
 	Unknown_50CE00(near2, far2);
 	Unknown_50D060();
-	Unknown_50D310(znear, zfar);
+	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
@@ -659,7 +659,7 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
 	float near2, far2;
-	Unknown_50CCF0(&near2, &far2);
+	Get_Orbital_Clip_Planes(&near2, &far2);
 	Camera->Set_Clip_Planes(near2, far2);
 	Unknown11C->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(znear, zfar);
@@ -669,15 +669,15 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
 	if (Get_Client()->Unknown10FA) {
-		Unknown_50D1E0();
+		Render_Stars();
 		Unknown_50CE00(near2, far2);
 		Unknown_50D060();
 	} else {
 		Unknown_50D060();
-		Unknown_50D1E0();
+		Render_Stars();
 		Unknown_50CE00(near2, far2);
 	}
-	Unknown_50D310(znear, zfar);
+	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
@@ -704,7 +704,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
 	float near2, far2;
-	Unknown_50CCF0(&near2, &far2);
+	Get_Orbital_Clip_Planes(&near2, &far2);
 	Camera->Set_Clip_Planes(near2, far2);
 	Unknown11C->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(znear, zfar);
@@ -716,18 +716,18 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	if (Get_Client()->Unknown10FA) {
 		if (!under) {
 			Unknown_50D060();
-			Unknown_50D1E0();
+			Render_Stars();
 			Unknown_50CE00(near2, far2);
 		}
 	} else {
-		if (Unknown16C.Length2() < 0.3f && !under) { Unknown_50D1E0(); }
+		if (Unknown16C.Length2() < 0.3f && !under) { Render_Stars(); }
 		Unknown_50CE00(near2, far2);
 		if (!under) {
 			Unknown_50CF70();
 			Unknown_50D060();
 		}
 	}
-	Unknown_50D310(znear, zfar);
+	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
 	Unknown_50D520();
 	WW3D::End_Render(true);
@@ -1457,7 +1457,7 @@ void MainViewClass::Unknown_512400()
 		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
 		return;
 	}
-	if (co != Unknown_5C() && client->ChatPanel.Peek()) {
+	if (co != Get_Target_Object() && client->ChatPanel.Peek()) {
 		if (co->Unknown_6F5A40()) {
 			if (co->Get_Game_ID() != client->ChatPanel->Unknown118) client->ChatPanel->Unknown_563910(co->Get_Game_ID(), true);
 		} else {
@@ -1606,7 +1606,7 @@ void MainViewClass::Process()
 
 // 0x512A00: every frame while the main view is current (SpaceClientClass::Do_Frame): inside local_interface_sort.cpp's sort,
 // the radar from the +0x84 object, the PDA's +0xA8 object and the scene
-void MainViewClass::Unknown_512A00()
+void MainViewClass::Update_Radar()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
@@ -1930,7 +1930,7 @@ ScannerInterface *MainViewClass::Unknown_5136A0()
 	return(Cpit ? Cpit->Scan : NULL);
 }
 
-ClientObjectClass *MainViewClass::Unknown_5C()
+ClientObjectClass *MainViewClass::Get_Target_Object()
 {
 	return((Cpit && Cpit->Scan) ? Cpit->Scan->Object : NULL);
 }
@@ -1967,7 +1967,7 @@ void MainViewClass::Unknown_513700(unsigned sector)
 }
 
 // 0x5137F0: the land of sector `sector` (cpacket.cpp: SERVER_PARAMETERS 66 in view mode 1): land%04d.ini through
-// LandClass::Create into the scene, the sea fog and colour from its [GENERAL], and the decorations from land%04d.dcb, or
+// LandClass::Create_Land into the scene, the sea fog and colour from its [GENERAL], and the decorations from land%04d.dcb, or
 // made from decoration.ini when the .dcb has none
 void MainViewClass::Unknown_5137F0(unsigned sector)
 {
@@ -1979,7 +1979,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 
 	FAIL_IF(!sclient) {return;}
-	bool flag = sclient->Unknown1320; Land = LandClass::Create(filename, flag);	// the flag through a local, as the client (one line: the FAIL_IFs)
+	bool flag = sclient->Unknown1320; Land = LandClass::Create_Land(filename, flag);	// the flag through a local, as the client (one line: the FAIL_IFs)
 	FAIL_IF(NULL==Land) {return;}
 	Scene->Add_Render_Object(Land);
 	INIClass ini(filename);
@@ -2150,7 +2150,7 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 {
 	if ((oldmode == 5 || oldmode == 0 || oldmode == 1) && (newmode == 5 || newmode == 0 || newmode == 1)) {
 		bool on = Unknown138->Active;
-		if (on) Unknown138->Unknown_5C();
+		if (on) Unknown138->Deactivate();
 		Scene->Remove_All_Render_Objects();
 		if (on) Unknown138->Activate();
 	}
@@ -2160,11 +2160,11 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 	switch (oldmode) {
 		case 0:
 		case 5:
-			Cpit->Unknown_5C();
-			Unknown138->Unknown_5C();
+			Cpit->Deactivate();
+			Unknown138->Deactivate();
 			break;
 		case 1:
-			Cpit->Unknown_5C();
+			Cpit->Deactivate();
 			Camera->Set_Depth_Range(0.0f, 1.0f);
 			break;
 	}
@@ -2176,7 +2176,7 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 			break;
 		case 1:
 			Cpit->Activate();
-			Unknown138->Unknown_5C();
+			Unknown138->Deactivate();
 			if (Land) Scene->Add_Render_Object(Land);
 			break;
 	}
@@ -2196,17 +2196,17 @@ void MainViewClass::Unknown_5141A0()
 
 void MainViewClass::Unknown_5141E0()
 {
-	Cpit->Unknown_5C();
-	((ViewUnknown34Class *)Unknown1D4)->Unknown_5C();
-	((ViewUnknown34Class *)Group)->Unknown_5C();
+	Cpit->Deactivate();
+	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
+	((ViewUnknown34Class *)Group)->Deactivate();
 }
 
 void MainViewClass::Unknown_514220()
 {
-	Cpit->Unknown_5C();
-	((ViewUnknown34Class *)Unknown1D4)->Unknown_5C();
-	((ViewUnknown34Class *)Group)->Unknown_5C();
-	Unknown1E4->Unknown_5C();
+	Cpit->Deactivate();
+	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
+	((ViewUnknown34Class *)Group)->Deactivate();
+	Unknown1E4->Deactivate();
 }
 
 
@@ -2376,7 +2376,7 @@ void MainViewClass::Unknown_18(bool arg)
 **	neighbour 0x513B90 (gas%04d.ini's wind) after it, and 0x513700 (the stars, orbital%04d.ini) before it (HN2:
 **	clienttest's fake main view carries a StarField and an OrbitalManager for it).
 **	Client->Unknown_18() is ClientClass's slot +0x18 (0 in the base, 0x7268E0); SpaceClientClass's override returns the
-**	SpaceClientClass ('!sclient'). Its +0x1320 byte is LandClass::Create's flag.
+**	SpaceClientClass ('!sclient'). Its +0x1320 byte is LandClass::Create_Land's flag.
 **
 **	MV1 (2026-10-28): the class's layout from the constructor 0x50B360 (its stores in member order before the
 **	table, sclient.h), the destructor 0x50B950, the table 0xAECF78 (34 slots: +0x5C..+0x84 are the main view's own;

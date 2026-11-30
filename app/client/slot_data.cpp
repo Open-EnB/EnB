@@ -25,7 +25,7 @@ void SlotDataClass::Unknown_Watch_0C()
 {
 	AuxData = 0;
 	Unknown_08(NULL);
-	Unknown_24();
+	Clear_Data();
 	Unknown_6A7AB0().emit(this, SlotDataEventDataChange(2));
 }
 
@@ -59,7 +59,7 @@ void SlotDataClass::Unknown_6A7860()
 {
 	AuxData = 0;
 	Unknown_08(NULL);
-	Unknown_24();
+	Clear_Data();
 	Unknown_6A7730();
 }
 
@@ -88,7 +88,7 @@ int SlotDataClass::Unknown_6A7A00(unsigned int index)
 }
 
 // 0x6A7A40
-void SlotDataClass::Unknown_24()
+void SlotDataClass::Clear_Data()
 {
 	Unknown30.clear();
 	Unknown40.clear();

@@ -78,7 +78,7 @@ public:
 	virtual void Unknown_3C(int unknown) = 0;						// +0x3C  // NAME 1: neutral (D10)
 	virtual void Set_Parent(LegoParentClass *parent) = 0;			// +0x40: the client's assert 'parent'  // NAME 2: what it does
 	virtual void Clear_Parent(void) = 0;							// +0x44  // NAME 2: what it does
-	virtual void Notify_Parent(void) = 0;							// +0x48  // NAME 2: what it does
+	virtual void On_Radius_Changed(void) = 0;							// +0x48	// NAME 5 thunk confirmed; was Notify_Parent: override of the slot the rows name (0x40F9E3, 0x4172A6)
 	virtual const Matrix3D &Get_Transform(void) const = 0;			// +0x4C  // NAME 2: what it returns
 };
 
@@ -138,7 +138,7 @@ public:
 	virtual void Unknown_3C(int unknown);							// 0x72CBF0
 	virtual void Set_Parent(LegoParentClass *parent);				// 0x72CAE0
 	virtual void Clear_Parent(void);								// 0x72CB50
-	virtual void Notify_Parent(void);								// 0x72CB90
+	virtual void On_Radius_Changed(void);								// 0x72CB90	// NAME 5 thunk confirmed; was Notify_Parent
 	virtual const Matrix3D &Get_Transform(void) const;				// 0x72CBD0
 
 	virtual void Child_Moved(const LegoIdentifierClass &id);		// 0x72CE40

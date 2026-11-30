@@ -435,7 +435,7 @@ StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *vi
 StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
-	Unknown_5C();
+	Deactivate();
 	Unknown0B4->Unknown_69DC60();
 	if (Unknown31C) {
 		delete Unknown31C;
@@ -1178,10 +1178,10 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 		Unknown320[Unknown358].Set(cu, cv);
 		switch (Unknown358) {
 			case 0:
-				Unknown0BC->Unknown_77FFA0(color, true);
+				Unknown0BC->Set_Hair_Color(color, true);
 				break;
 			case 1:
-				Unknown0BC->Unknown_7804A0(color);
+				Unknown0BC->Set_Eye_Color(color);
 				break;
 			case 2:
 				Unknown0BC->Unknown_780680(0, color);
@@ -1324,68 +1324,68 @@ void StarbaseAvatarCreationInterface::Unknown_550670()
 {
 	if (Unknown0B0 == 1) {
 		Unknown1CC[0]->Unknown2C_0B = true;
-		Unknown1CC[0]->Unknown_6603A0(0, NULL);
+		Unknown1CC[0]->Start_Flashing(0, NULL);
 	} else {
 		Unknown1CC[0]->Unknown2C_0B = false;
-		Unknown1CC[0]->Unknown_6607D0();
+		Unknown1CC[0]->Stop_Flashing();
 	}
 	if (Unknown0B0 == 2) {
 		Unknown1CC[1]->Unknown2C_0B = true;
-		Unknown1CC[1]->Unknown_6603A0(0, NULL);
+		Unknown1CC[1]->Start_Flashing(0, NULL);
 	} else {
 		Unknown1CC[1]->Unknown2C_0B = false;
-		Unknown1CC[1]->Unknown_6607D0();
+		Unknown1CC[1]->Stop_Flashing();
 	}
 	if (Unknown358 == 0) {
-		Unknown204[10]->Unknown_6607D0();
+		Unknown204[10]->Stop_Flashing();
 		Unknown204[10]->Unknown2C_0B = true;
-		Unknown204[10]->Unknown_6603A0(0, NULL);
+		Unknown204[10]->Start_Flashing(0, NULL);
 	} else {
 		Unknown204[10]->Unknown2C_0B = false;
-		Unknown204[10]->Unknown_6607D0();
+		Unknown204[10]->Stop_Flashing();
 	}
 	if (Unknown358 == 1) {
 		Unknown204[11]->Unknown2C_0B = true;
-		Unknown204[11]->Unknown_6603A0(0, NULL);
+		Unknown204[11]->Start_Flashing(0, NULL);
 	} else {
 		Unknown204[11]->Unknown2C_0B = false;
-		Unknown204[11]->Unknown_6607D0();
+		Unknown204[11]->Stop_Flashing();
 	}
 	if (Unknown358 == 2) {
 		Unknown204[12]->Unknown2C_0B = true;
-		Unknown204[12]->Unknown_6603A0(0, NULL);
+		Unknown204[12]->Start_Flashing(0, NULL);
 	} else {
 		Unknown204[12]->Unknown2C_0B = false;
-		Unknown204[12]->Unknown_6607D0();
+		Unknown204[12]->Stop_Flashing();
 	}
 	if (Unknown358 == 3) {
-		Unknown240[4]->Unknown_6607D0();
+		Unknown240[4]->Stop_Flashing();
 		Unknown240[4]->Unknown2C_0B = true;
-		Unknown240[4]->Unknown_6603A0(0, NULL);
+		Unknown240[4]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[4]->Unknown2C_0B = false;
-		Unknown240[4]->Unknown_6607D0();
+		Unknown240[4]->Stop_Flashing();
 	}
 	if (Unknown358 == 4) {
 		Unknown240[5]->Unknown2C_0B = true;
-		Unknown240[5]->Unknown_6603A0(0, NULL);
+		Unknown240[5]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[5]->Unknown2C_0B = false;
-		Unknown240[5]->Unknown_6607D0();
+		Unknown240[5]->Stop_Flashing();
 	}
 	if (Unknown358 == 5) {
 		Unknown240[6]->Unknown2C_0B = true;
-		Unknown240[6]->Unknown_6603A0(0, NULL);
+		Unknown240[6]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[6]->Unknown2C_0B = false;
-		Unknown240[6]->Unknown_6607D0();
+		Unknown240[6]->Stop_Flashing();
 	}
 	if (Unknown358 == 6) {
 		Unknown240[7]->Unknown2C_0B = true;
-		Unknown240[7]->Unknown_6603A0(0, NULL);
+		Unknown240[7]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[7]->Unknown2C_0B = false;
-		Unknown240[7]->Unknown_6607D0();
+		Unknown240[7]->Stop_Flashing();
 	}
 }
 
@@ -1433,7 +1433,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 		tm.Get_Translation(&pos);
 		newtm.Set_Translation(pos);
 		model->Set_Transform(newtm);
-		Unknown240[8]->Unknown_6608F0();
+		Unknown240[8]->Update_Flash_Transform();
 	}
 	model = Unknown_497300(Unknown240[9]->Peek_Render_Obj());
 	if (model) {
@@ -1451,7 +1451,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 		tm.Get_Translation(&pos);
 		newtm.Set_Translation(pos);
 		model->Set_Transform(newtm);
-		Unknown240[9]->Unknown_6608F0();
+		Unknown240[9]->Update_Flash_Transform();
 	}
 	model = Unknown_497300(Unknown240[10]->Peek_Render_Obj());
 	if (model) {
@@ -1469,7 +1469,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 		tm.Get_Translation(&pos);
 		newtm.Set_Translation(pos);
 		model->Set_Transform(newtm);
-		Unknown240[10]->Unknown_6608F0();
+		Unknown240[10]->Update_Flash_Transform();
 	}
 }
 
@@ -2283,13 +2283,13 @@ void StarbaseAvatarCreationInterface::Unknown_551A80()
 				Unknown_54EC30();
 				Unknown0B4->Unknown_69F440();
 			}
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 		if (View->Get_Unknown34()->Unknown_5890B0("NEED_FUNDS")) {
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 		if (View->Get_Unknown34()->Unknown_5890B0("NO_CHANGES")) {
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 	}
 }

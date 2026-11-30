@@ -54,7 +54,7 @@ bool ExprLexerImpl::Has_Token()
 
 
 // @0x4C5110
-bool ExprLexerImpl::Has_Error()
+bool ExprLexerImpl::Is_Error()
 {
 	return !m_token.Is_Valid() && *m_cursor != '\0';
 }

@@ -15,7 +15,7 @@
 #include "..\..\ww3d2\soundlibrarybridge.h"
 #include "..\..\ww3d2\animatedsoundmgr.h"
 
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock
+unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
 void Unknown_442650();							// NAME 1 [Unknown_442650]: 0x442650, surfacetypes.cpp's loader
 void Unknown_442870();							// NAME 1 [Unknown_442870]: 0x442870, surfacetypes.cpp's release
 extern Random2Class Unknown_BDADC8;			// NAME 1 [Unknown_BDADC8]: 0xBDADC8, a global generator outside this file
@@ -302,7 +302,7 @@ const char *SoundDefClass::Pick_Filename()
 AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
 {
 	if (SecsBetweenCalls != 0) {
-		unsigned int now = Unknown_Get_Ticks();
+		unsigned int now = Get_Milliseconds();
 		if (now - NextCallTime < 0x80000000) {
 			NextCallTime = now + SecsBetweenCalls;
 		} else {
@@ -345,7 +345,7 @@ AudibleSoundClass *SoundDefClass::Create_Sound(int mode)
 Sound3DClass *SoundDefClass::Create_3D_Sound(const Matrix3D &tm, int mode, float scale)
 {
 	if (SecsBetweenCalls != 0) {
-		unsigned int now = Unknown_Get_Ticks();
+		unsigned int now = Get_Milliseconds();
 		if (now - NextCallTime < 0x80000000) {
 			NextCallTime = now + SecsBetweenCalls;
 		} else {
@@ -744,7 +744,7 @@ void SoundLibrary::Flush_Playlist()
 }
 
 
-void SoundLibrary::Update()
+void SoundLibrary::On_Frame_Update()
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
 	float target = OptionManagerClass::Instance->Get_Float("Sound_SFX") * 0.01F;

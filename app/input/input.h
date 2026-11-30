@@ -83,7 +83,7 @@ public:
 	virtual void Unknown_04() = 0;	// NAME 1 [Unknown_04]: neutral (D10)
 	virtual void Unknown_08() = 0;	// NAME 1 [Unknown_08]: neutral (D10)
 	virtual bool Unknown_0C(int unknown1, int unknown2) = 0;	// NAME 1 [Unknown_0C, unknown1, unknown2]: neutral (D10)
-	virtual bool Set_Repeat(bool enable) = 0;	// +0x10: 0x42EE00 counts its callers  // NAME 1 [Set_Repeat, enable]: 0x42EE00's 'KeyRepeatCount'
+	virtual bool Set_Key_Repeat(bool enable) = 0;	// +0x10: 0x42EE00 counts its callers	// NAME 5 thunk probable [enable 1]; was Set_Repeat: override of the slot the rows name (0x403094)
 
 	static KeyQueueClass *Queue;	// 0xBDAAC4  // NAME 2: what it holds
 };
@@ -96,7 +96,7 @@ public:
 	virtual void Unknown_04() {}													// 0x42EF90
 	virtual void Unknown_08() {}													// 0x42EFB0
 	virtual bool Unknown_0C(int unknown1, int unknown2) { return false; }			// 0x42EFD0  // NAME 1 [unknown1, unknown2]: neutral (D10)
-	virtual bool Set_Repeat(bool enable) { return false; }							// 0x42EFF0  // NAME 1 [enable]: as KeyboardHandlerClass's
+	virtual bool Set_Key_Repeat(bool enable) { return false; }							// 0x42EFF0	// NAME 5 thunk probable [enable 1]; was Set_Repeat: override of the slot the rows name (0x403094)
 };
 
 // The mouse handler's base (vtable 0xAE71A8, 4 bytes)

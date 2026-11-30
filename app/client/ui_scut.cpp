@@ -135,7 +135,7 @@ void ShortcutInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 
-void ShortcutInterface::Set_Control_Keys(ControlKeysManager *manager)
+void ShortcutInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611710(manager);

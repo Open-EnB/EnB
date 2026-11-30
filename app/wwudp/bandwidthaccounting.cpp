@@ -28,7 +28,7 @@
 void Message_Stat(const char *window, const char *sender, const char *file, int line, int x, int y,
 	const char *format, ...);	// NAME 5 [Message_Stat]: the client's WWPROFILE("Message_Stat") label (D198)
 
-unsigned int Unknown_Get_Ticks();	// the aux-data clock 0x4A3B40 (unknown_root.h)
+unsigned int Get_Milliseconds();	// the aux-data clock 0x4A3B40 (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 // One address's counts (0x3C bytes).
 struct BandwidthEntryClass		// NAME 2: describes what it holds
@@ -60,7 +60,7 @@ public:
 	virtual ~BandwidthAccountingClass();				// 0x84C830
 	virtual void Run();									// 0x84C970
 	virtual int Get_Interval() { return 2000; }			// 0x84C950
-	virtual bool Delete_On_Remove() { return false; }	// 0x84C7E0
+	virtual bool Should_Delete() { return false; }	// 0x84C7E0	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	static void Record(bool out, int len, unsigned int ip, unsigned short port);					// 0x84C8B0  // NAME 2: what it does
 	static void Print_Address(int index, int row);												// 0x84CB80  // NAME 2: what it does
@@ -164,7 +164,7 @@ void BandwidthAccountingClass::Record(bool out, int len, unsigned int ip, unsign
 // 0x84C970: the rates since the last run, the windows; addresses idle for 10 runs are dropped.
 void BandwidthAccountingClass::Run()
 {
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	if (LastTime != 0) {
 		unsigned int msec = now - LastTime;
 		BwOut = BytesOut * 1000 / msec;
@@ -399,7 +399,7 @@ void BandwidthAccountingClass::Reset()
 	((VectorClass<BandwidthEntryClass> &)Entries).Resize(size);
 	ForgetIn = true;
 	ForgetOut = true;
-	LastTime = Unknown_Get_Ticks();
+	LastTime = Get_Milliseconds();
 	PacketsOut = 0;
 	PacketsIn = 0;
 	BytesOut = 0;

@@ -79,7 +79,7 @@ UIOptionControlKeysClass::~UIOptionControlKeysClass()
 // 0x5CA330
 void UIOptionControlKeysClass::Unknown_54()
 {
-	if (Unknown_98("tsi31a", "tsi31a.ini")) {
+	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
 		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 		std::string text;
 		for (int i = 0; i < CONTROL_KEYS_ROWS; i++) {
@@ -109,7 +109,7 @@ void UIOptionControlKeysClass::Unknown_54()
 			((Unknown_66B770Class *)Secondary[lp])->Unknown60 |= 5;
 		}
 		Slider = Add_Slider(13, false);
-		Slider->Unknown_66E460(InterfaceMesh, false, 0);
+		Slider->Attach(InterfaceMesh, false, 0);
 		KeyPress = new KeyPressGadget;
 		Unknown64.Unknown_6870E0(KeyPress, 14, View, true, false);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -171,15 +171,15 @@ void UIOptionControlKeysClass::Activate()
 }
 
 // 0x5CA980
-void UIOptionControlKeysClass::Unknown_5C()
+void UIOptionControlKeysClass::Deactivate()
 {
 	if (Active) {
 		if (DialogBoxUI) {
-			DialogBoxUI->Unknown_5C();
+			DialogBoxUI->Deactivate();
 			DialogBoxUI = NULL;
 			DialogBoxID = NULL;
 		}
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 // The row first and the button by it, and the font in a local: the client's lea eax for the row and its Create_Peek temp in eax
@@ -216,12 +216,12 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			key_manager->Restore_Keys();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
 			key_manager->Restore_Keys();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
 				chat->Unknown_565F30(1);
@@ -229,7 +229,7 @@ bool UIOptionControlKeysClass::Process_Input(int key)
 			return(true);
 		case 3:
 			key_manager->Save();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
 				chat->Unknown_565F30(1);
@@ -444,7 +444,7 @@ void UIOptionControlKeysClass::Unknown_60()
 				ControlKeyValueStruct value(*(ControlKeyValueStruct *)&KeyPress->Event);	// NAME 1: neutral (D10)
 				key_manager->Set_Key(EditKey, !EditPrimary, *(ControlKeyStruct *)&value, true);
 			}
-			DialogBoxUI->Unknown_5C();
+			DialogBoxUI->Deactivate();
 			DialogBoxUI = NULL;
 			DialogBoxID = NULL;
 			EditKey = NULL;
@@ -469,7 +469,7 @@ void UIOptionControlKeysClass::Set_Context(int context)
 	FAIL_IF(!key_manager) return;
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);
-	Slider->Unknown_66FA90((float)CurrentKeys.size(), 11.0f, false);
+	Slider->Set_Range((float)CurrentKeys.size(), 11.0f, false);
 	Slider->Set_Value(0.0f, false);
 	Refresh();
 }
@@ -532,7 +532,7 @@ void UIOptionControlKeysClass::Refresh()
 			Secondary[lp]->Enable(false);
 			HardCodedKey[lp]->Change_Text(hard_coded.c_str(), 0);
 			HardCodedKey[lp]->Set_Hidden(false);
-			HardCodedKey[lp]->Unknown_6CE910(false);
+			HardCodedKey[lp]->Set_Has_Focus(false);
 		}
 		KeyName[lp]->Change_Text((*keys_it)->Get_Unknown10().c_str(), 0);
 		keys_it++;

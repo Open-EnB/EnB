@@ -40,7 +40,7 @@ public:
 	void Hide();									// 0x7B5FF0 (no caller)  // NAME 2: what it does
 	bool Set_Click_Indicator(bool turn_on, UIViewClass *view);	// 0x7B6040 (the click indicator packet)  // NAME 2 [turn_on, view]: the packet's, the FAIL_IF's
 	void Update_Indicator(const Vector3 &pos, float size);	// 0x7B6170 (gutter_radar.cpp's 0x7B7040)  // NAME 2 [Update_Indicator, pos, size]: what 0x7B7040 passes
-	void Set_Scale(float scale);					// 0x7B61F0 (no caller; inlined in 0x7B5BF0)  // NAME 2: what it does
+	void Set_Icon_Scale(float scale);					// 0x7B61F0 (no caller; inlined in 0x7B5BF0)	// NAME 5 thunk probable; was Set_Scale
 
 	RefCountPtr<FontSys> NameLabel;					// +0x1C ('RADAR_NAME'; target_reticle.cpp 0x7C5690: the label it places its text under)  // NAME 2: what it holds
 	RefCountPtr<FontSys> GuildLabel;				// +0x20 (target_reticle.cpp 0x7C5690: used instead of +0x1C when its +0x300 is set)  // NAME 2: what it holds

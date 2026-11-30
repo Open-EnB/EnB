@@ -40,21 +40,21 @@ UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceCla
 	EnergyGauge = new UIPowerGaugeClass(mesh, "reactor_bar%d", "PROPULSION");
 	EnergyGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "ENERGY", 0, 0);
-	EnergyGauge->Unknown_65FFA0(arg);
+	EnergyGauge->Set_Sort_Order(arg);
 	if (EnergyGauge->Exists) {
 		Parent->Unknown64.Unknown_6870E0(EnergyGauge, 0, Parent->Get_View(), true, true);
 	}
 	ShieldGauge = new UIPowerGaugeClass(mesh, "shield_bar%d", "SHIELD");
 	ShieldGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "SHIELDS", 0, 0);
-	ShieldGauge->Unknown_65FFA0(arg);
+	ShieldGauge->Set_Sort_Order(arg);
 	if (ShieldGauge->Exists) {
 		Parent->Unknown64.Unknown_6870E0(ShieldGauge, 0, Parent->View, true, true);
 	}
 	HullGauge = new UIPowerGaugeClass(mesh, "hull_bar%d", "SHIELD");
 	HullGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", 0, 0);
-	HullGauge->Unknown_65FFA0(arg);
+	HullGauge->Set_Sort_Order(arg);
 	if (HullGauge->Exists) {
 		Parent->Unknown64.Unknown_6870E0(HullGauge, 0, Parent->View, true, true);
 	}

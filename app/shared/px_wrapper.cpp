@@ -45,7 +45,7 @@ PxWrapper::PxWrapper(DynamicObjectClass *owner, const PxWrapper &src) :
 		}
 	}
 	Unknown_456840(src.Unknown0C);
-	Unknown_456890(src.Unknown0D);
+	Set_Avoidance(src.Unknown0D);
 	Unknown_4567D0(src.Unknown0E);
 }
 
@@ -185,7 +185,7 @@ void PxWrapper::Unknown_456840(bool value)
 }
 
 // 0x456890
-void PxWrapper::Unknown_456890(bool value)
+void PxWrapper::Set_Avoidance(bool value)
 {
 	if (Unknown0D != value) {
 		if (List) {
@@ -242,7 +242,7 @@ static bool Is_Close(float a, float b)  // NAME 2: as above
 
 
 // 0x456900
-void PxWrapper::Unknown_456900(const Vector3 &low, const Vector3 &high)
+void PxWrapper::Update_Avoidance(const Vector3 &low, const Vector3 &high)
 {
 	FAIL_IF(!low.Is_Valid()) return;
 	FAIL_IF(!high.Is_Valid()) return;
@@ -357,7 +357,7 @@ static void _Collision_Callback(DynamicObjectClass *a, DynamicObjectClass *b, in
 ** reporting to _Collision_Callback, the callback box Test 5 / Mask 5); the copy clones the source's callbacks and
 ** copies its three flags through their setters (which flip bits 8 and 0x10 of the boxes' filters). Update sets the
 ** loose box to the radius around pos and the tight box to radius / sqrt(3) (0.57735026), skipping changes under 0.1,
-** then updates every callback; Unknown_456900 sets the callback box's corners. _Collision_Callback hands each pair
+** then updates every callback; Update_Avoidance sets the callback box's corners. _Collision_Callback hands each pair
 ** of loose boxes (once, the lower address first) to px_collision.cpp's PxCollision::Process.
 **
 ** The vector<PxCallback *> members 0x457780-0x457B30 are this file's instances; 0x456080 (the vector's construct

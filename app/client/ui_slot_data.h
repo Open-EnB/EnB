@@ -34,7 +34,7 @@ public:
 	virtual ~SlotDataInterface();						// 0x62E320
 	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x62E800
+	virtual void Deactivate();							// 0x62E800	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x62E870
 	virtual void Unknown_64();							// 0x62E890
 	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual

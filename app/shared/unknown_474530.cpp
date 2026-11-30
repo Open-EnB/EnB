@@ -303,12 +303,12 @@ void LandClass::Set_Edge_Buffer(int level)
 	DX8Wrapper::Set_Index_Buffer(EdgeBuffers[level], 0);
 }
 
-void LandClass::Add_Unknown1218(const RefCountPtr<TexProjectClass> &object)
+void LandClass::Add_Projector(const RefCountPtr<TexProjectClass> &object)
 {
 	Unknown1218.push_back(object);
 }
 
-void LandClass::Clear_Unknown1218(void)
+void LandClass::Clear_Projectors(void)
 {
 	Unknown1218.clear();
 }

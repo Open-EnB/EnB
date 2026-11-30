@@ -105,7 +105,7 @@ UILogClass::~UILogClass()
 // 0x5AB030
 void UILogClass::Unknown_54()
 {
-	if (Unknown_98("log00a", "fa_log00a.ini")) {
+	if (Load_Interface_Mesh("log00a", "fa_log00a.ini")) {
 		InterfaceSortScopeClass sort(this);
 		for (int id = 1; id < 6; id++) {
 			Buttons[id] = Add_Button(id, Unknown_B80F58[id - 1], Unknown_B80F74[id - 1]);
@@ -113,8 +113,8 @@ void UILogClass::Unknown_54()
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Slider = new GadgetSlider(false);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
-		Slider->Unknown_66FA90(0, 0, true);
+		Slider->Attach(InterfaceMesh, 0, 0);
+		Slider->Set_Range(0, 0, true);
 		RefCountPtr<RenderObjClass> message = Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("message"));
 		Editor = new TextEditorGadget(this, message, "UI_LOG_FONT", Slider, 0x400, "");
 		GadgetClass::Set_Tooltip(Editor, "UI_LOG", "DETAILS");
@@ -145,7 +145,7 @@ void UILogClass::Activate()
 // 0x5AB510
 void UILogClass::Unknown_60()
 {
-	Editor->Unknown_672AD0();
+	Editor->Update();
 	PageEntry->Unknown_6AAD10();
 	if (Unknown0C8 && Editor->Unknown_6732A0()) {
 		((RenderObjGadgetClass *)Buttons[4])->Unknown_66C360();
@@ -181,7 +181,7 @@ bool UILogClass::Process_Input(int key)
 		{
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Save_Page();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Current_Log_Page");
 			if (option) {

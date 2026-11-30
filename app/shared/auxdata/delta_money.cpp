@@ -34,7 +34,7 @@ DeltaTemplateClass<MoneyClass>::DeltaTemplateClass(const char *name, const Money
 DeltaTemplateClass<MoneyClass>::~DeltaTemplateClass() {}
 void DeltaTemplateClass<MoneyClass>::Assign(const MoneyClass &value) { Value = value; Unknown_34(this); }
 DeltaTemplateClass<MoneyClass> &DeltaTemplateClass<MoneyClass>::operator=(const DeltaTemplateClass &that) { Value = that.Value; Unknown_34(this); return *this; }
-void DeltaTemplateClass<MoneyClass>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Value(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<MoneyClass>(this)); }
+void DeltaTemplateClass<MoneyClass>::Unknown_00(KVEncoderClass *visitor) { visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<MoneyClass>(this)); }
 
 
 

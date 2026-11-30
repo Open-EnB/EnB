@@ -459,7 +459,7 @@ WWFontClass DefaultFont(DefaultFontData);											// NAME 2 [DefaultFont]: 0xB
 */
 void Unknown_6832C0(void)
 {
-	Unknown_684E00();
+	Load_Default_Palette();
 
 	FontData[0] = DefaultFontData;
 	for (int style = 1; style < STYLE_COUNT; style++) {
@@ -690,7 +690,7 @@ char Unknown_B8F870[768] = {														// NAME 1 [Unknown_B8F870]: neutral (D
 **	Loads fontpal.pcx's palette into Unknown_B8F870 once (0x684E00, called by 0x526DE0 before WW3D::Init and by the
 **	start-up).
 */
-void Unknown_684E00(void)
+void Load_Default_Palette(void)
 {
 	static int loaded = 0;															// NAME 1 [loaded]: 0xBE6578
 	if (!loaded) {

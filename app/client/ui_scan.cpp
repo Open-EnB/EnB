@@ -52,7 +52,7 @@ ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
 ScannerInterface::~ScannerInterface()
 {
 	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 	}
 	REF_PTR_RELEASE(Verb);
 	delete InterruptInfo;
@@ -292,13 +292,13 @@ void ScannerInterface::Activate()
 }
 
 // @0x60E2C0
-void ScannerInterface::Unknown_5C()
+void ScannerInterface::Deactivate()
 {
 	if (Active) {
 		if (RObj->Peek_Scene() != NULL) {
 			RObj->Remove();
 		}
-		MFDInterface::Unknown_5C();
+		MFDInterface::Deactivate();
 	}
 }
 
@@ -486,7 +486,7 @@ void ScannerInterface::Unknown_60()
 		}
 	}
 	Unknown_60F1A0(false);
-	UIMesh->Unknown_5B9410();
+	UIMesh->Process();
 	MFDInterface::Unknown_60();
 }
 
@@ -505,12 +505,12 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 	if (object != old) {
 		Unknown_80();
 		if (old != NULL) {
-			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 			InterruptInfo->Unknown_60FEE0();
 		}
 		MFDInterface::Unknown_88(object);
 		if (object != NULL) {
-			Unknown_4F7EF0().Add(object, this, &ScannerInterface::Unknown_60ED10, PlayerObjectRelationshipChangeEvent());
+			Unknown_4F7EF0().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 		}
 		Unknown_60EFE0(object);
 		Verb->Set_Client_Object(Object);
@@ -524,7 +524,7 @@ UIScanThreatClass::~UIScanThreatClass()
 {
 	bool active = Owner->Is_Active();
 	if (active) {
-		Owner->Unknown_5C();
+		Owner->Deactivate();
 	}
 	Unknown_60FEE0();
 	if (active) {
@@ -656,7 +656,7 @@ SpaceClientClass *ScannerInterface::Get_Space_Client()
 
 
 // @0x60ED10
-void ScannerInterface::Unknown_60ED10(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
+void ScannerInterface::On_Relationship_Change(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Object()) return;
 	Unknown_60EFE0(object);
@@ -1008,7 +1008,7 @@ void UIScanThreatClass::Unknown_Refresh()
 {
 	bool active = Owner->Is_Active();
 	if (active) {
-		Owner->Unknown_5C();
+		Owner->Deactivate();
 	}
 	Unknown_60FEE0();
 	if (active) {

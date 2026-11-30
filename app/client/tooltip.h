@@ -45,7 +45,7 @@ public:
 
 	UIViewClass *View;									// +0x00  // NAME 1 [View]: what the constructor stores
 	GadgetClass *CurGadget;								// +0x04 (0x6AB8F0's assert 'CurGadget != gadget')
-	unsigned int Unknown08;								// +0x08 (Unknown_Get_Ticks plus the delay: when the window shows)
+	unsigned int Unknown08;								// +0x08 (Get_Milliseconds plus the delay: when the window shows)
 	bool Unknown0C;										// +0x0C (shown)
 	bool Unknown0D;										// +0x0D (0x6AB8C0; the held-button check skipped)
 	bool Unknown0E;										// +0x0E (the client's DebugMode while Alt (0x12) is down: the gadget's name for the text, Packet_0068 when it goes)

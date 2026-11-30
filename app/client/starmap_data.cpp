@@ -49,7 +49,7 @@ StarmapDataClass::StarmapDataClass(ClientObjectClass *co) :
 	Unknown38(false)
 {
 	Set_Icon(Unknown_7BF4C0(co));
-	Get_Client()->ObjectsChanged = true;
+	Peek_Client()->ObjectsChanged = true;
 }
 
 // @0x7BE780
@@ -154,12 +154,12 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 		if (nav->Unknown0C) {
 			if (Unknown38) {
 				Set_Icon(Unknown_7BF4C0(co));
-				Get_Client()->ObjectsChanged = true;
+				Peek_Client()->ObjectsChanged = true;
 				Unknown38 = false;
 			}
 		} else if (!Unknown38) {
 			Set_Icon("m_unknown");
-			Get_Client()->ObjectsChanged = true;
+			Peek_Client()->ObjectsChanged = true;
 			Unknown38 = true;
 		}
 	}

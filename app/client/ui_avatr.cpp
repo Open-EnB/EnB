@@ -155,7 +155,7 @@ public:
 	void Unknown_67A290(const Vector3 &position, const Vector3 &rotation, float fov);	// 0x67A290
 	void Unknown_67A3F0();								// 0x67A3F0 (+0x194 released)
 	void Unknown_67A440(AvatarDescriptionClass *desc, bool copy);	// 0x67A440
-	void Unknown_67A670();								// 0x67A670 (+0x198 released)
+	void Remove_Narrator();								// 0x67A670 (+0x198 released)	// NAME 5 thunk probable; was Unknown_67A670
 	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
 	void Unknown_67B4F0(bool on);						// 0x67B4F0
 	void Unknown_67C200(Vector2 *offsets, int size, int which);	// 0x67C200
@@ -165,8 +165,8 @@ public:
 	void Unknown_67C310(const Vector2 *in, int index);	// 0x67C310
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (out of line in this file: +0x88 = desc; ui_avsel.cpp's too)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_67C7B0();								// 0x67C7B0
-	void Unknown_67C920(std::string name);				// 0x67C920
+	void Stop_Speech();								// 0x67C7B0	// NAME 5 thunk probable; was Unknown_67C7B0
+	void Queue_Speech(std::string name);				// 0x67C920	// NAME 5 thunk probable; was Unknown_67C920
 	char Unknown00[0x14];								// +0x00
 	ClientTaskClass *Unknown14;							// +0x14 (UIViewClass's: the task)
 	char Unknown18[0x34 - 0x18];						// +0x18
@@ -393,7 +393,7 @@ public:
 	void Unknown_55A060(Vector2 uv); void Unknown_55A1F0(int arg);	// 0x55A060 (the blend weights from a point, kept at +0x164); 0x55A1F0 (0x554D60: 0 on the body tab, 1 on the head tab)  // NAME 1 [arg]: neutral
 	void Unknown_55A960();								// 0x55A960
 	void Unknown_55AE50();								// 0x55AE50 (0x5560E0, last)
-	void Unknown_55AFD0();								// 0x55AFD0 (the gender text)
+	void Update_Gender_Text();								// 0x55AFD0 (the gender text)	// NAME 5 thunk probable; was Unknown_55AFD0
 	void Unknown_55B540(int zoom);						// 0x55B540 (the head's scale: 1 smaller, 2 larger)  // NAME 1 [zoom]: neutral
 	void Unknown_55BAC0();								// 0x55BAC0
 	void Unknown_559F30();								// 0x559F30 (the destructor)
@@ -604,11 +604,11 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	if (Unknown094) {
 		Unknown094->Enable(true);
 	}
-	Unknown_55AFD0();
+	Update_Gender_Text();
 	Unknown_556B20(0);
-	Unknown08C->Unknown_67C7B0();
+	Unknown08C->Stop_Speech();
 	if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationIntro")) {
-		Unknown08C->Unknown_67C920("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
+		Unknown08C->Queue_Speech("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
 		TutorialManagerClass::Instance->Set_Completed("AvatarCreationIntro");
 	}
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
@@ -619,7 +619,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 // 0x554B50
 AvatarCreationInterface::~AvatarCreationInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Unknown180) {
 		delete Unknown180;
 		Unknown180 = NULL;
@@ -702,11 +702,11 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_556B20(1);
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationHead")) {
-				Unknown08C->Unknown_67C920("1492_00_351se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_352se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_353se.mp3");
+				Unknown08C->Queue_Speech("1492_00_351se.mp3");
+				Unknown08C->Queue_Speech("1492_00_352se.mp3");
+				Unknown08C->Queue_Speech("1492_00_353se.mp3");
 				TutorialManagerClass::Instance->Set_Completed("AvatarCreationHead");
 			}
 			return(true);
@@ -714,11 +714,11 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_556B20(2);
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationBody")) {
-				Unknown08C->Unknown_67C920("1492_00_355se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_356se.mp3");
-				Unknown08C->Unknown_67C920("1492_00_357se.mp3");
+				Unknown08C->Queue_Speech("1492_00_355se.mp3");
+				Unknown08C->Queue_Speech("1492_00_356se.mp3");
+				Unknown08C->Queue_Speech("1492_00_357se.mp3");
 				TutorialManagerClass::Instance->Set_Completed("AvatarCreationBody");
 			}
 			return(true);
@@ -729,22 +729,22 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown08C->Set_Unknown1CD(true);
 			Unknown090->Go_Next_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			return(true);
 		case 0x10:
 			Unknown08C->Unknown_67A3F0();
 			Unknown08C->Unknown_67ACE0(1);
 			Unknown08C->Unknown_67ACE0(4);
-			Unknown08C->Unknown_67A670();
+			Unknown08C->Remove_Narrator();
 			Unknown08C->Set_Unknown1CD(true);
 			Unknown090->Go_Back_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			return(true);
 		case 0x3A:
 			Unknown08C->Unknown_67B270();
 			Unknown1C5 = true;
-			Unknown08C->Unknown_67C7B0();
+			Unknown08C->Stop_Speech();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case 5:
@@ -1201,7 +1201,7 @@ void AvatarCreationInterface::Unknown_559900()
 }
 
 // 0x55AFD0
-void AvatarCreationInterface::Unknown_55AFD0()
+void AvatarCreationInterface::Update_Gender_Text()
 {
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
@@ -1321,7 +1321,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[12]->Unknown_6608F0();
+		Unknown124[12]->Update_Flash_Transform();
 	}
 	model = Unknown_55BAC0_Model(Unknown124[13]->Peek_Render_Obj());
 	if (model) {
@@ -1332,7 +1332,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[13]->Unknown_6608F0();
+		Unknown124[13]->Update_Flash_Transform();
 	}
 	model = Unknown_55BAC0_Model(Unknown124[14]->Peek_Render_Obj());
 	if (model) {
@@ -1343,7 +1343,7 @@ void AvatarCreationInterface::Unknown_55BAC0()
 			tm.Rotate_Y(slow);
 		}
 		model->Set_Transform(tm);
-		Unknown124[14]->Unknown_6608F0();
+		Unknown124[14]->Update_Flash_Transform();
 	}
 }
 static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1: neutral (D10). Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
@@ -1511,8 +1511,8 @@ void AvatarCreationInterface::Unknown_55A960()
 
 		AvatarClass *avatar = Unknown08C->Peek_Unknown194();
 		switch (Unknown1BC.Part) {
-			case 0: avatar->Unknown_77FFA0(color, true); break;
-			case 1: avatar->Unknown_7804A0(color); break;
+			case 0: avatar->Set_Hair_Color(color, true); break;
+			case 1: avatar->Set_Eye_Color(color); break;
 			case 2: avatar->Unknown_780680(0, color); break;
 			case 3: avatar->Unknown_780680(1, color); Unknown_55B9A0(-1); break;
 			case 4: avatar->Unknown_780680(2, color); Unknown_55B9A0(-1); break;
@@ -1558,7 +1558,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 	Vector3 *v170 = &Unknown170;
 	Unknown08C->Unknown_67C380(v170, old.Gender);
 	desc->Desc.Gender = (desc->Desc.Gender == 0);
-	Unknown_55AFD0();
+	Update_Gender_Text();
 	if (Unknown2D8) {
 		Unknown08C->Unknown_67A3F0();
 		Unknown08C->Unknown_67A440(&Unknown1CC, false);
@@ -1593,11 +1593,11 @@ void AvatarCreationInterface::Unknown_5582A0()
 	avatar->Unknown_780810(Unknown08C->Peek_Unknown3A4());
 	avatar->Unknown232 = true;
 	Unknown094->Unknown_84(avatar);
-	Unknown08C->Unknown_67C7B0();
+	Unknown08C->Stop_Speech();
 	if (avatar->Desc.Gender == 1) {
-		Unknown08C->Unknown_67C920("1492_00_350se.mp3");
+		Unknown08C->Queue_Speech("1492_00_350se.mp3");
 	} else {
-		Unknown08C->Unknown_67C920("1492_00_349se.mp3");
+		Unknown08C->Queue_Speech("1492_00_349se.mp3");
 	}
 }
 
@@ -1632,8 +1632,8 @@ void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 	Vector3 color;
 	if (stored) Unknown_496C00(palette.Peek(), uv.X, 1.0f - uv.Y, &color); else Unknown_496C00(palette.Peek(), uv.X, uv.Y, &color);
 	switch (which) {
-		case 1: avatar->Unknown_7804A0(color); break;
-		case 0: avatar->Unknown_77FFA0(color, true); break;
+		case 1: avatar->Set_Eye_Color(color); break;
+		case 0: avatar->Set_Hair_Color(color, true); break;
 		case 2: avatar->Unknown_780680(0, color); break;
 		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, Unknown_BDBB84(-1, 2)); break;
 		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, Unknown_BDBB84(-1, 2)); break;
@@ -1874,13 +1874,13 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 //  {
 //      if (on) {
 //          if (stop_first) {
-//              gadget->Unknown_6607D0();
+//              gadget->Stop_Flashing();
 //          }
 //          gadget->Unknown2C_0B = 1;
-//          gadget->Unknown_6603A0(false, NULL);
+//          gadget->Start_Flashing(false, NULL);
 //      } else {
 //          gadget->Unknown2C_0B = 0;
-//          gadget->Unknown_6607D0();
+//          gadget->Stop_Flashing();
 //      }
 //  }
 
@@ -1889,16 +1889,16 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 // 0x55B650
 void AvatarCreationInterface::Unknown_55B650()
 {
-	if (Unknown088 == 0) { Unknown098[0]->Unknown2C_0B = 1; Unknown098[0]->Unknown_6603A0(false, NULL); } else { Unknown098[0]->Unknown2C_0B = 0; Unknown098[0]->Unknown_6607D0(); }
-	if (Unknown088 == 1) { Unknown098[1]->Unknown2C_0B = 1; Unknown098[1]->Unknown_6603A0(false, NULL); } else { Unknown098[1]->Unknown2C_0B = 0; Unknown098[1]->Unknown_6607D0(); }
-	if (Unknown088 == 2) { Unknown098[2]->Unknown2C_0B = 1; Unknown098[2]->Unknown_6603A0(false, NULL); } else { Unknown098[2]->Unknown2C_0B = 0; Unknown098[2]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 0) { Unknown098[30]->Unknown_6607D0(); Unknown098[30]->Unknown2C_0B = 1; Unknown098[30]->Unknown_6603A0(false, NULL); } else { Unknown098[30]->Unknown2C_0B = 0; Unknown098[30]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 1) { Unknown098[31]->Unknown2C_0B = 1; Unknown098[31]->Unknown_6603A0(false, NULL); } else { Unknown098[31]->Unknown2C_0B = 0; Unknown098[31]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 2) { Unknown098[32]->Unknown2C_0B = 1; Unknown098[32]->Unknown_6603A0(false, NULL); } else { Unknown098[32]->Unknown2C_0B = 0; Unknown098[32]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 3) { Unknown098[39]->Unknown_6607D0(); Unknown098[39]->Unknown2C_0B = 1; Unknown098[39]->Unknown_6603A0(false, NULL); } else { Unknown098[39]->Unknown2C_0B = 0; Unknown098[39]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 4) { Unknown098[40]->Unknown2C_0B = 1; Unknown098[40]->Unknown_6603A0(false, NULL); } else { Unknown098[40]->Unknown2C_0B = 0; Unknown098[40]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 5) { Unknown098[41]->Unknown2C_0B = 1; Unknown098[41]->Unknown_6603A0(false, NULL); } else { Unknown098[41]->Unknown2C_0B = 0; Unknown098[41]->Unknown_6607D0(); }
-	if (Unknown1BC.Part == 6) { Unknown098[42]->Unknown2C_0B = 1; Unknown098[42]->Unknown_6603A0(false, NULL); } else { Unknown098[42]->Unknown2C_0B = 0; Unknown098[42]->Unknown_6607D0(); }
+	if (Unknown088 == 0) { Unknown098[0]->Unknown2C_0B = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->Unknown2C_0B = 0; Unknown098[0]->Stop_Flashing(); }
+	if (Unknown088 == 1) { Unknown098[1]->Unknown2C_0B = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->Unknown2C_0B = 0; Unknown098[1]->Stop_Flashing(); }
+	if (Unknown088 == 2) { Unknown098[2]->Unknown2C_0B = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->Unknown2C_0B = 0; Unknown098[2]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->Unknown2C_0B = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->Unknown2C_0B = 0; Unknown098[30]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 1) { Unknown098[31]->Unknown2C_0B = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->Unknown2C_0B = 0; Unknown098[31]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 2) { Unknown098[32]->Unknown2C_0B = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->Unknown2C_0B = 0; Unknown098[32]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->Unknown2C_0B = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->Unknown2C_0B = 0; Unknown098[39]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 4) { Unknown098[40]->Unknown2C_0B = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->Unknown2C_0B = 0; Unknown098[40]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 5) { Unknown098[41]->Unknown2C_0B = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->Unknown2C_0B = 0; Unknown098[41]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 6) { Unknown098[42]->Unknown2C_0B = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->Unknown2C_0B = 0; Unknown098[42]->Stop_Flashing(); }
 }
 
 // The body tab's weight and height ranges by race * 2 + gender (0xB7B134 / 0xB7B14C: lbs, 0xB7B164 / 0xB7B17C: inches)

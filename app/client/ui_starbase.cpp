@@ -200,7 +200,7 @@ StarbaseInterface::~StarbaseInterface()
 		delete Unknown190;
 		Unknown190 = NULL;
 	}
-	StarbaseInterface::Unknown_5C();
+	StarbaseInterface::Deactivate();
 	Unknown1F8 = NULL;
 	RoomInfo = NULL;
 	InterfaceMesh->Unknown_5B9930(-1);
@@ -688,7 +688,7 @@ void StarbaseInterface::Unknown_54()
 		InterfaceSortScopeClass scope(this);
 		UnknownB8 = new UIStarbaseGadget6B6050Class(0, 0, 640, 480, UnknownB0);
 		UnknownB8->Set_Last_Sort_Group(true);
-		UnknownB8->Unknown_65FFA0(1000);
+		UnknownB8->Set_Sort_Order(1000);
 		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
 		Unknown_5BB4F0(UnknownB8);
 		Unknown_Model()->Set_Ignore_LOD_Cost(true);
@@ -1325,7 +1325,7 @@ void StarbaseInterface::Unknown_70(ControlKeysManager *manager)
 
 
 // 0x637A90
-void StarbaseInterface::Set_Control_Keys(ControlKeysManager *manager)
+void StarbaseInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys(&Unknown4C, "Move Forward Toggle", 0);
@@ -1350,7 +1350,7 @@ void StarbaseInterface::Set_Control_Keys(ControlKeysManager *manager)
 // @0x00636D50
 // 0x636D50 (slot +0x5C, the interface closed: the teleport effect, the ship, the animation channels, the lights, the
 // models' parts, the +0xEC entries, the NPC slots and the own avatar taken out; the client's view by room)
-void StarbaseInterface::Unknown_5C()
+void StarbaseInterface::Deactivate()
 {
 	int i;
 	if (Unknown220) {
@@ -1426,7 +1426,7 @@ void StarbaseInterface::Unknown_5C()
 			break;
 	}
 	((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown_744560(view);
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	Unknown_63C890();
 }
 
@@ -2082,7 +2082,7 @@ void StarbaseInterface::Unknown_63A100()
 				UnknownC0.D->Avatar->Unknown_786DC0(0.5f - x);
 			} else {
 				UnknownC0.D->Avatar->Unknown_786E40();
-				UnknownC0.D->Avatar->Unknown_786CF0(0.5f - x);
+				UnknownC0.D->Avatar->Turn_Left(0.5f - x);
 			}
 			if (middle) {
 				return;
@@ -2104,7 +2104,7 @@ void StarbaseInterface::Unknown_63A100()
 				UnknownC0.D->Avatar->Unknown_786E00(x - 0.5f);
 			} else {
 				UnknownC0.D->Avatar->Unknown_786E40();
-				UnknownC0.D->Avatar->Unknown_786CC0(x - 0.5f);
+				UnknownC0.D->Avatar->Turn_Right(x - 0.5f);
 			}
 			if (middle) {
 				return;
@@ -2145,7 +2145,7 @@ void StarbaseInterface::Unknown_63A100()
 			UnknownC0.D->Avatar->Unknown_786E00(1.0f);
 		} else {
 			UnknownC0.D->Avatar->Unknown_786E40();
-			UnknownC0.D->Avatar->Unknown_786CC0(1.0f);
+			UnknownC0.D->Avatar->Turn_Right(1.0f);
 		}
 	} else if (Unknown216) {
 		if (key) {
@@ -2153,7 +2153,7 @@ void StarbaseInterface::Unknown_63A100()
 			UnknownC0.D->Avatar->Unknown_786DC0(1.0f);
 		} else {
 			UnknownC0.D->Avatar->Unknown_786E40();
-			UnknownC0.D->Avatar->Unknown_786CF0(1.0f);
+			UnknownC0.D->Avatar->Turn_Left(1.0f);
 		}
 	} else if (x > 0.99f && key) {
 		UnknownC0.D->Avatar->Unknown_786D20();
@@ -2762,7 +2762,7 @@ static inline LayerClass &Unknown_Layer(StarbaseViewClass *view) { return(*view-
 void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int flags)
 {
 	InterfaceSortScopeClass scope(this);
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	SpaceClientClass *sclient = ((LineDisplayClientClass *)Client)->As_Space_Client();
 	UIStarbaseUnknownCCClass *savatar = new UIStarbaseUnknownCCClass;
 	savatar->Unknown00 = id;
@@ -2829,7 +2829,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 // 0x63D060
 void StarbaseInterface::Unknown_63D060(unsigned int id)
 {
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	UIStarbaseUnknownD4TableClass::iterator it;
 	it = UnknownD4.find(id);
 	if (it.Cur) {
@@ -2966,18 +2966,18 @@ void StarbaseInterface::Unknown_63DFE0()
 {
 	if (Unknown1F8->Is_Active()) {
 		if (UnknownB0->Unknown_69CCD0()) {
-			Unknown1F8->Unknown_5C();
+			Unknown1F8->Deactivate();
 		}
 		SpaceClientClass *sclient = ((LineDisplayClientClass *)Client)->As_Space_Client();
 		UIStarbaseUnknownD4TableClass::const_iterator it = UnknownD4.find(UnknownC0.C);
 		UIStarbaseUnknownCCClass *savatar;
 		if (it == UnknownD4.end() || (savatar = it.Cur->Value) == NULL) {
 			sclient->Unknown_74D990(0x13, "The player you are interacting with has left the area.", 0);
-			Unknown1F8->Unknown_5C();
+			Unknown1F8->Deactivate();
 			return;
 		}
 		if (savatar->Unknown_633010()) {
-			Unknown1F8->Unknown_5C();
+			Unknown1F8->Deactivate();
 			return;
 		}
 		int option = Unknown1F8->Unknown_645DC0();
@@ -3001,7 +3001,7 @@ void StarbaseInterface::Unknown_63DFE0()
 					}
 					break;
 			}
-			Unknown1F8->Unknown_5C();
+			Unknown1F8->Deactivate();
 			Unknown_641B00();
 		}
 	}
@@ -3112,7 +3112,7 @@ void StarbaseInterface::Unknown_641C00()
 // 0x641EB0
 bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 {
-	if (savatar && ((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown_74D570()) {
+	if (savatar && ((LineDisplayClientClass *)Client)->As_Space_Client()->Is_In_Group()) {
 		DeltaContainer *aux_data = ((LineDisplayClientClass *)Client)->As_Space_Client()->AuxData;
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
@@ -3151,7 +3151,7 @@ void StarbaseInterface::Unknown_6418F0()
 	((ClientObjectClass *)Unknown190)->PositionalState = new Unknown7192A0Class(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
 	((ClientObjectClass *)Unknown190)->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
 	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
-	((ClientObjectClass *)Unknown190)->Unknown_34(sphere.Radius);
+	((ClientObjectClass *)Unknown190)->Set_Radius(sphere.Radius);
 	((ClientClass *)Client)->ClientClass::Add_Object((ClientObjectClass *)Unknown190);
 }
 // 0x6415B0
@@ -3183,7 +3183,7 @@ void StarbaseInterface::Unknown_6415B0()
 		SoundLibrary::Play_2D_Sound(Unknown_B8A8B0[column], 2);
 	}
 	InterfaceMesh->Unknown_5B8EE0(0, 0, anim, false, 0, 0, 0, -1);
-	InterfaceMesh->Unknown_5B9410();
+	InterfaceMesh->Process();
 	Unknown1FD = false;
 	Unknown200 = true;
 	client->Unknown13C1 = false;
@@ -3471,7 +3471,7 @@ void StarbaseInterface::Unknown_63FCB0()
 void StarbaseInterface::Unknown_640360()
 {
 	if (Unknown18C) {
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		if (Unknown180) {
 			Unknown64.Unknown_687150(Unknown180);
 			GadgetClass::Destroy(Unknown180);
@@ -3606,7 +3606,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 		} else if (distance < 1) {
 			distance = 1;
 		}
-		gadget->Unknown_65FFA0(distance);
+		gadget->Set_Sort_Order(distance);
 	}
 }
 
@@ -3819,7 +3819,7 @@ void StarbaseInterface::Unknown_6417D0()
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
 	EffectClass *effect = Unknown_6E9490(0x30E, ((ClientClass *)Client)->Next_Local_ID(), 0, ((ClientClass *)Client)->Unknown10BC, (ClientClass *)Client, 1.0f, hsv_shift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return;
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
 	}
@@ -3947,7 +3947,7 @@ void StarbaseInterface::Unknown_63E2B0()
 		} else if (distance < 1) { \
 			distance = 1; \
 		} \
-		(gadget)->Unknown_65FFA0(distance); \
+		(gadget)->Set_Sort_Order(distance); \
 	}
 
 // The same through a difference vector (the hash table's copy: its own x87 order)
@@ -3961,7 +3961,7 @@ void StarbaseInterface::Unknown_63E2B0()
 		} else if (distance < 1) { \
 			distance = 1; \
 		} \
-		(gadget)->Unknown_65FFA0(distance); \
+		(gadget)->Set_Sort_Order(distance); \
 	}
 
 // NOT EXACT: 0x641FA0, register only (this in edi, the gadget in ebx: the client's are swapped; SB1)
@@ -3970,7 +3970,7 @@ void StarbaseInterface::Unknown_641FA0()
 {
 	int i;
 	if (UnknownC0.D->Avatar) {
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		for (i = 0; i < 4; i++) {
 			GadgetClass *gadget = Unknown118[i];
 			UNKNOWN_DISTANCE(gadget)

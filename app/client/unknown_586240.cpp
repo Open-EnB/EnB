@@ -53,7 +53,7 @@ UISpaceLightsClass::~UISpaceLightsClass()
 	delete Pull;
 	Pull = NULL;
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -64,7 +64,7 @@ static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", 
 // 0x5863D0
 void UISpaceLightsClass::Unknown_54()
 {
-	if (Unknown_98("light01a", "fa_light01a.ini")) {
+	if (Load_Interface_Mesh("light01a", "fa_light01a.ini")) {
 		Unknown_5868D0();
 		int i;
 		for (i = 0; i < 7; i++) {
@@ -72,12 +72,12 @@ void UISpaceLightsClass::Unknown_54()
 		}
 		for (i = 0; i < 4; i++) {
 			Slider[i] = Add_Slider(i + 9, 0);
-			Slider[i]->Unknown_66E460(InterfaceMesh, true, i);
+			Slider[i]->Attach(InterfaceMesh, true, i);
 			if (i == 3) {
-				Slider[i]->Unknown_66FA90(4.0f, 0.01f, true);
+				Slider[i]->Set_Range(4.0f, 0.01f, true);
 				Slider[3]->Set_Value(0.5f, false);
 			} else {
-				Slider[i]->Unknown_66FA90(1.9f, 0.1f, true);
+				Slider[i]->Set_Range(1.9f, 0.1f, true);
 				Slider[i]->Set_Value(0.95f, false);
 			}
 		}
@@ -89,7 +89,7 @@ void UISpaceLightsClass::Unknown_54()
 		Pull->Pull = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
 		Unknown_496AE0(Pull->Pull, true);
 		Pull->Unknown_5859A0();
-		Pull->Gadget->Unknown_65FFA0(-1);
+		Pull->Gadget->Set_Sort_Order(-1);
 		Unknown64.Unknown_6870E0(Pull->Gadget, 0xE, View, true, true);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
@@ -108,10 +108,10 @@ void UISpaceLightsClass::Activate()
 }
 
 // 0x5867B0
-void UISpaceLightsClass::Unknown_5C()
+void UISpaceLightsClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -130,7 +130,7 @@ bool UISpaceLightsClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			Unknown_586AA0();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -246,9 +246,9 @@ void UISpaceLightsClass::Unknown_586D90(int key)
 		Slider[1]->Set_Value(Offset[Current].Y, false);
 		Slider[2]->Set_Value(Offset[Current].Z, false);
 		if (Current == 4) {
-			Slider[3]->Unknown_66FA90(1.0f, 0.01f, true);
+			Slider[3]->Set_Range(1.0f, 0.01f, true);
 		} else {
-			Slider[3]->Unknown_66FA90(4.0f, 0.01f, true);
+			Slider[3]->Set_Range(4.0f, 0.01f, true);
 		}
 		Slider[3]->Set_Value(Intensity[Current], false);
 		int i;
@@ -257,10 +257,10 @@ void UISpaceLightsClass::Unknown_586D90(int key)
 		}
 		Unknown_587310(Position[Current]);
 		for (i = 0; i < 5; i++) {
-			Buttons[i + 2]->Unknown_6607D0();
+			Buttons[i + 2]->Stop_Flashing();
 			Buttons[i + 2]->Unknown2C_0B = false;
 		}
-		Buttons[Current + 2]->Unknown_6603A0(false, NULL);
+		Buttons[Current + 2]->Start_Flashing(false, NULL);
 		Buttons[Current + 2]->Unknown2C_0B = true;
 	}
 }

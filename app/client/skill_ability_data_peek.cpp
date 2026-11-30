@@ -38,7 +38,7 @@ void SkillAbilityDataPeekClass::Attach(DeltaContainer *root)
 		LookupClass *lookup = root->Get_Lookup();
 		DeltaClass *d = lookup->Find(name);
 		if (d) {
-			List = d->As_Compound();
+			List = d->As_Container();
 			if (List) {
 				Count = List->Children.size();
 			}
@@ -157,7 +157,7 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 
 
 	FAIL_IF(!dskill) return(0);
-	DeltaContainer *dcont = dskill->As_Compound();
+	DeltaContainer *dcont = dskill->As_Container();
 
 	FAIL_IF(!dcont) return(0);
 	if (dcont->Unknown70) {
@@ -210,7 +210,7 @@ void SkillAbilityDataPeekClass::Update_Fields()
 
 
 		FAIL_IF(!dskill) return;
-		DeltaContainer *dcont = dskill->As_Compound();
+		DeltaContainer *dcont = dskill->As_Container();
 
 		FAIL_IF(!dcont) return;
 		int count = dcont->Children.size();

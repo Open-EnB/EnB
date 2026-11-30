@@ -190,7 +190,7 @@ void PlayerTradeInterface::Activate()
 		}
 		font = Create_Peek(Unknown_BE67C4->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		if (font) font->Change_Text("", 0);
-		Unknown_5E3750(true);
+		Enable_Buttons(true);
 		Unknown_5E2F70(false);
 		Unknown0E0 = MoneyClass();
 		Unknown0D8 = 0;	// (budget-device audit 2026-11-19: a dead font.Peek() here is no longer needed (the file is exact without it))
@@ -198,20 +198,20 @@ void PlayerTradeInterface::Activate()
 }
 
 // 0x5E2B30
-void PlayerTradeInterface::Unknown_5C()
+void PlayerTradeInterface::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		Unknown0AC->Unknown_5C();
-		Unknown0B0->Unknown_5C();
-		Unknown0B4->Unknown_5C();
+		Unknown0AC->Deactivate();
+		Unknown0B0->Deactivate();
+		Unknown0B4->Deactivate();
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		if (Unknown0DC) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
 		Unknown_5E2F70(false);
 		Unknown_5E3050(false);
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		PlayerPIP->Unknown_7E4350();
 		OtherPIP->Unknown_7E4350();
 	}
@@ -230,7 +230,7 @@ void PlayerTradeInterface::Unknown_60()
 		Unknown0D8 -= WW3D::Get_Frame_Time() * 0.001f;
 		if (Unknown0D8 < 0.0f) {
 			Unknown0D8 = 0.0f;
-			Unknown_5C();
+			Deactivate();
 		}
 	}
 }
@@ -261,7 +261,7 @@ bool PlayerTradeInterface::Process_Input(int key)
 			} else {
 				Unknown0B4->Unknown_64A2B0("");
 			}
-			Unknown_5E3750(false);
+			Enable_Buttons(false);
 			return(true);
 		}
 	}
@@ -294,7 +294,7 @@ void PlayerTradeInterface::Unknown_5E3130()
 	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) font->Change_Text("Trading has successfully completed.", 0);
 	Unknown0D8 = 2.0f;
-	Unknown_5E3750(false);
+	Enable_Buttons(false);
 }
 
 
@@ -418,7 +418,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 
 
 // 0x5E3750
-void PlayerTradeInterface::Unknown_5E3750(bool on)
+void PlayerTradeInterface::Enable_Buttons(bool on)
 {
 	for (int i = 0; i < 4; i++) {
 		Unknown0BC[i]->Enable(on);
@@ -427,8 +427,8 @@ void PlayerTradeInterface::Unknown_5E3750(bool on)
 		if (!Unknown0AC->Active) Unknown0AC->Activate();
 		if (!Unknown0B0->Active) Unknown0B0->Activate();
 	} else {
-		if (Unknown0AC->Active) Unknown0AC->Unknown_5C();
-		if (Unknown0B0->Active) Unknown0B0->Unknown_5C();
+		if (Unknown0AC->Active) Unknown0AC->Deactivate();
+		if (Unknown0B0->Active) Unknown0B0->Deactivate();
 	}
 }
 
@@ -474,8 +474,8 @@ void PlayerTradeInterface::Unknown_5E39F0()
 					Client->As_Space_Client()->Unknown_74D990(0x11, (char *)text.c_str(), 0);
 				}
 			}
-			Unknown0B4->Unknown_5C();
-			Unknown_5E3750(true);
+			Unknown0B4->Deactivate();
+			Enable_Buttons(true);
 		}
 	}
 }

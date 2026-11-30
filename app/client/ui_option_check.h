@@ -16,7 +16,7 @@ public:
 	virtual ~UIOptionCheckClass();						// 0x5C99C0
 	virtual void Unknown_54();							// +0x54 0x5C9A50 ('opt03a': the buttons 'exit', 'ok', 'cancel', the 12 checks, Escape)
 	virtual void Activate();							// +0x58 0x5C9C00 (the checks from the options, then the base's, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5C9CE0 (InterfaceClass's when Active)
+	virtual void Deactivate();							// +0x5C 0x5C9CE0 (InterfaceClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x5C9D00 (1 exit; 2 ok: 0x5C9F20; 3 cancel; 5-16 the checks)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5C9E40(bool on);						// 0x5C9E40 (every gadget's slot +0x40; nothing calls it)  // NAME 1 [on]: GadgetClass's
 	void Unknown_5C9EB0();								// 0x5C9EB0 (the checks from the options; inlined into 0x5C9C00)

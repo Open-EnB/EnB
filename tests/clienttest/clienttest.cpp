@@ -115,13 +115,13 @@ static void Set_View_744B60(SpaceClientClass *client, bool on)
 	}
 }
 bool Stub_Focused = false;
-// KernelTaskClass::Is_Focused is the real one (kernel.cpp): a fake task on a real KernelClass whose Current_Task is the fake
+// KernelTaskClass::Has_Focus is the real one (kernel.cpp): a fake task on a real KernelClass whose Current_Task is the fake
 // while Stub_Focused is set
 class FakeTaskClass : public KernelTaskClass
 {
 public:
 	virtual int Get_Interval() { return 0; }
-	virtual bool Delete_On_Remove() { return false; }
+	virtual bool Should_Delete() { return false; }
 };
 extern HWND Unknown_BDAA7C;
 extern InputQueueClass *Unknown_BDA968;
@@ -164,7 +164,7 @@ static void Check(bool ok, const char *what)
 
 extern unsigned int Unknown_BE71D4;	// postate.cpp (CLIENT_SET_TIME 52 stores the round trip time)
 static unsigned int Test_Ticks = 0;
-unsigned int Unknown_Get_Ticks();	// unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real since DeltaContainer::Decode is
+unsigned int Get_Milliseconds();	// unknown_root.cpp's 0x4A3B40 (timeGetTime since the first call), linked for real since DeltaContainer::Decode is
 static unsigned int Test_Get_Ticks() { return Test_Ticks; }		// the aux-data clock (dbgconn.cpp's rate wrapper; SpaceClientClass::Do_Frame's clock): 0 but in (4)
 // main() jumps the real clock to Test_Get_Ticks (a second definition would be a LNK2005 with unknown_root.obj)
 void Hook_Audio_Functions();	// audio_stubs.cpp: WWAudioClass::Flush_Cache to a trace line
@@ -187,7 +187,7 @@ static LONG WINAPI Crash_Filter(EXCEPTION_POINTERS *info)
 }
 static void Hook_Get_Ticks()
 {
-	unsigned char *at = (unsigned char *)Unknown_Get_Ticks;
+	unsigned char *at = (unsigned char *)Get_Milliseconds;
 	DWORD old;
 	VirtualProtect(at, 5, PAGE_EXECUTE_READWRITE, &old);
 	at[0] = 0xE9;
@@ -708,10 +708,10 @@ static void Test_Lists(SpaceClientClass *client)
 	client->Add_Effect(e3, (int)&Fake_View64, (int)Fake_Camera);
 	Check(client->Get_Effect(40 + 257) == e3, "Get_Effect 297");
 	Check(client->Find_Effect(40) == e1 || client->Find_Effect(40) == e2, "Find_Effect 40 finds one of the two");
-	EffectClass *last = client->Remove_Effects(40);
+	EffectClass *last = client->Remove_Effect(40);
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
-	Check(client->Remove_Effects(41) == 0, "Remove_Effects 41: NULL");
+	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
 	delete e1;
 	delete e2;
 }
@@ -742,7 +742,7 @@ static void Test_Debug(SpaceClientClass *client)
 	Trace("== (2) DEBUG and the redirect");
 	client->Set_Debug_Mode(true);
 	Check(client->DebugMode, "Set_Debug_Mode true before the redirect (the do-nothing connection)");
-	client->Open_Connection(0x7F000001, 7000);
+	client->Connect(0x7F000001, 7000);
 	Check(Memory != 0, "the redirect opened the memory connection");
 	if (Memory == 0) {
 		return;
@@ -873,7 +873,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 		} else if (opcode == 52 && next.size() >= 4 + 12) {
 			// CLIENT_SET_TIME (pkrequesttime.cpp: ClientSent, ServerReceived, ServerSent; ClientReceived the clock):
 			// +0x10C0 = ((SR + SS) - (CS + CR)) / 2, +0x10C8 / +0x10D0 cleared, 0xBE71D4 = (CR - CS) - (SS - SR)
-			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Unknown_Get_Ticks();
+			__int64 cs = *(unsigned *)&next[4], sr = *(unsigned *)&next[8], ss = *(unsigned *)&next[12], cr = Get_Milliseconds();
 			__int64 correction = ((sr + ss) - (cs + cr)) / 2, rtt = (cr - cs) - (ss - sr);
 			set_times++;
 			Trace("state CLIENT_SET_TIME correction %d rtt %d", (int)correction, (int)rtt);
@@ -966,7 +966,7 @@ static void Trace_Matrix(const char *what, const Matrix3D &tm)
 // 0x6F5140 and the fake asset manager, Set_Model 0x6F33F0 with cbasset.ini's radius and, for a type 0 ship,
 // the six part models on its bones (0x6FCB70), the mount points 0x7251C0, Add_Object), then
 // SIMPLE_POSITIONAL_UPDATE 8; each frame is SpaceClientClass::Do_Frame 0x742B60: the age step (the player's and every
-// object's aux data, slot +0x20), the clock +0x10BC from Unknown_Get_Ticks (Test_Ticks), input when focused,
+// object's aux data, slot +0x20), the clock +0x10BC from Get_Milliseconds (Test_Ticks), input when focused,
 // Process_Packets (the real handler, cpacket.cpp 0x733DC0: the simple state, postate.cpp 0x715AB0, over
 // extrap.cpp's linear node 0x70F250), then Process_AI 0x744260: every object's per-frame update (co.cpp
 // 0x6F3C60: slot +0x28 0x6F4610 asks the state for its matrix at the clock, re-orthogonalises it and hands it
@@ -1121,7 +1121,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Memory->Incoming.push_back(Built_Message(&first));
 	int transforms = model->Transforms;
 	int result = Frame(client, 1500, true);
-	Check(result == 0 && client->Unknown10BC == 1500, "Do_Frame returns 0 and sets the clock from Unknown_Get_Ticks");
+	Check(result == 0 && client->Unknown10BC == 1500, "Do_Frame returns 0 and sets the clock from Get_Milliseconds");
 	Check(object->PositionalState != 0 && object->PositionalState->Get_Type() == 3, "SIMPLE_POSITIONAL_UPDATE 8 (time 1000) replaced it with the simple state (type 3)");
 	Matrix3D want(orient, pos + vel * 500.0f);
 	Trace_Matrix("model", model->LastTransform);
@@ -1210,7 +1210,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 			"DynObj's constructor (0x44AC70) gave it a PxWrapper (a stand-in) that records its owner");
 		Check(proximity->Unknown04 == 12.5f && type24->Unknown220 == false,
 			"type 24's slot +0x34 (0x70DCF0) put the radius into the proximity object's +0x04 as well; +0x220 is false");
-		Check(proximity->Unknown_Dyn20() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
+		Check(proximity->Get_Type() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
 			"through the proximity object: slot +0x20 (0x70E220) gives the type 24, slot +0x30 (0x70DD20) the name 'Unnamed ClientProximityObject'");
 		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == (int)object24,
 			"type 24's slots +0x40 (0x70DCB0) and +0x44 (0x70E330) return the object");
@@ -1926,7 +1926,7 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 // (Unknown0C) gets chat_defs.cpp's text (Value_To_String 0x830AA0, written here) and a line per request type (Unknown10), the success
 // case (code 0) a line for types 3 / 5 / 20 / 21 / 22, both in colour 0x13. 204: a question per Type to 0x74E580.
 static FakeMainViewClass *Test_Main_View = 0;
-class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Unknown_5DA8C0(std::string name); };
+class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Remove_Player(std::string name); };
 class Clienttest_UIRadioListClass { public: void Unknown_5E8E30(int state, std::vector<std::string> names); void Unknown_5E8FF0(int state, std::string name); void Unknown_5E9160(int state, std::string name); };
 class Clienttest_UIRadioAdminClass { public: void Unknown_5E5D70(std::vector<std::string> names); void Unknown_5E5EF0(std::string name); void Unknown_5E6030(std::string name); };
 static std::string List_Log;
@@ -1937,7 +1937,7 @@ void Clienttest_UIRadioAdminClass::Unknown_5E5D70(std::vector<std::string> names
 // CLIENT_CHAT_EVENT 165's calls of the same two windows (clienttest.py renames cpacket.cpp's UIRadioListClass /
 // UIRadioAdminClass / PlayerOptionsInterface to these: ui_chat_panel.obj pulls the real ones in)
 void Clienttest_UIPlayerOptClass::Unknown_5DA780(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA780 '%s'", name.c_str()); }
-void Clienttest_UIPlayerOptClass::Unknown_5DA8C0(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA8C0 '%s'", name.c_str()); }
+void Clienttest_UIPlayerOptClass::Remove_Player(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Remove_Player '%s'", name.c_str()); }
 void Clienttest_UIRadioListClass::Unknown_5E8FF0(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E8FF0 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioListClass::Unknown_5E9160(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E9160 %d '%s'", state, name.c_str()); }
 void Clienttest_UIRadioAdminClass::Unknown_5E5EF0(std::string name) { Trace("stub Clienttest_UIRadioAdminClass::Unknown_5E5EF0 '%s'", name.c_str()); }

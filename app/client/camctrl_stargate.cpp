@@ -67,7 +67,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 	}
 	switch (Unknown14) {
 		case 0: {
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			bool close = false;
 			unsigned int id = Client->Unknown13BC;
 			ClientObjectClass *gate = Client->Find_Object(id);
@@ -79,14 +79,14 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 			static float Unknown_B05038 = 7000.0f;
 			if ((float)(Client->Unknown10BC - Unknown10) > Unknown_B05038 || close) {
 				Unknown14 = 1;
-				Unknown0C->Unknown_0C();
+				Unknown0C->Stop();
 				Unknown_795C80(1);
 				Client->CameraManager->Unknown_79B2B0(0x18);
 			}
 			break;
 		}
 		case 1:
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			*mode = 2;
 			return;
 	}
@@ -96,7 +96,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 // @0x795C60
 void StargateCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 }
 
 // @0x795C80
@@ -145,7 +145,7 @@ void StargateCameraControllerClass::Unknown_795C80(bool phase)
 		{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
 		Unknown0C->Unknown14 = true;
 		Unknown0C->Unknown18 = Client->AvatarID;
-		Unknown0C->Unknown_04();
+		Unknown0C->Start();
 
 		ClientObjectClass *ship = Client->Get_Avatar();
 

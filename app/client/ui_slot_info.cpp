@@ -26,7 +26,7 @@ UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *nam
 	UIDynamicWindowClass(client, name, 8),
 	UnknownAC(0)
 {
-	Unknown84_04()->Unknown_65FFA0(-1);
+	Unknown84_04()->Set_Sort_Order(-1);
 }
 
 
@@ -81,7 +81,7 @@ UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *nam
 UISlotInfoClass::~UISlotInfoClass()
 {
 	FAIL_IF(Is_Active()) {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 
@@ -111,7 +111,7 @@ void UISlotInfoClass::Activate()
 	if (!Active) {
 		if (_ActiveInterface) {
 			G_ASSERT(_ActiveInterface != this);
-			_ActiveInterface->Unknown_5C();
+			_ActiveInterface->Deactivate();
 		}
 		_ActiveInterface = this;
 		UIDynamicWindowClass::Activate();
@@ -122,12 +122,12 @@ void UISlotInfoClass::Activate()
 
 
 // 0x630020
-void UISlotInfoClass::Unknown_5C()
+void UISlotInfoClass::Deactivate()
 {
 	if (Active) {
 		G_ASSERT(this == _ActiveInterface);
 		_ActiveInterface = NULL;
-		UIDynamicWindowClass::Unknown_5C();
+		UIDynamicWindowClass::Deactivate();
 	}
 }
 

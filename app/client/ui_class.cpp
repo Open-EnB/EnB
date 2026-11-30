@@ -151,7 +151,7 @@ static int Unknown_5746C0(int index, bool forward)
 }
 #pragma auto_inline(on)
 static inline CameraClass *Camera_Of(CharacterViewClass *v) { return v->Unknown068; }
-inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Unknown_67C920(name); }
+inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer) :
@@ -228,13 +228,13 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	}
 
 	Slider = new GadgetSlider(false, layer);
-	((GadgetSlider *)Slider)->Unknown_66E460(Unknown_497300(model), 0, 0);
+	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x10);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)1);
 
-	Unknown_5760C0(true);
+	Enable_Buttons(true);
 
 	for (i = 0; i < 9; i++) {
 		if (Unknown_B7DB60[i].Race == CharacterView->Unknown088.Race &&
@@ -249,7 +249,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	Unknown_5779D0();
 	Unknown_576A80();
 	CharacterView->Unknown3A4->Unknown_760770(100000, 1);
-	CharacterView->Unknown_67C7B0();
+	CharacterView->Stop_Speech();
 
 	if (!TutorialManagerClass::Instance->Is_Completed("ClassSelectionIntro")) {
 		Unknown_Dialog("1492_00_328se.mp3");
@@ -274,7 +274,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 ClassSelectInterface::~ClassSelectInterface()
 {
 	Unknown_576A60();
-	Unknown_5C();
+	Deactivate();
 	Descriptions.clear();
 	SkillDescriptions.clear();
 	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
@@ -313,7 +313,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			CharacterView->Unknown1CC[1] = true;
 			Unknown_575D50();
 			LoginTask->Go_Next_Step();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
@@ -326,7 +326,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			CharacterView->Unknown1CC[1] = true;
 			CharacterView->Unknown1CC[3] = true;
 			CharacterView->Unknown1CC[4] = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 3: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
@@ -350,7 +350,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Unknown_67B270();
 			Flags.Unknown13D = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
@@ -476,12 +476,12 @@ void ClassSelectInterface::Unknown_575CD0()
 	bool active = CharacterView->Unknown34->Active;
 	if (CharacterView->Unknown34->Active && !Flags.Unknown13D) {
 		Flags.Unknown13D = true;
-		Unknown_5760C0(false);
+		Enable_Buttons(false);
 		return;
 	}
 	if (!CharacterView->Unknown34->Active && Flags.Unknown13D) {
 		Flags.Unknown13D = false;
-		Unknown_5760C0(true);
+		Enable_Buttons(true);
 	}
 }
 
@@ -495,7 +495,7 @@ void ClassSelectInterface::Unknown_575D50()
 
 
 // @0x5760C0
-void ClassSelectInterface::Unknown_5760C0(bool arg)
+void ClassSelectInterface::Enable_Buttons(bool arg)
 {
 	for (int i = 0; i < 14; i++) {
 		if (Buttons[i]) {
@@ -576,7 +576,7 @@ void ClassSelectInterface::Unknown_5779D0()
 		UnknownE8 = (float)delta + UnknownE4;
 		SoundLibrary::Play_2D_Sound("planet_spin.wav", 2);
 	}
-	CharacterView->Unknown_67C7B0();
+	CharacterView->Stop_Speech();
 }
 
 
@@ -953,10 +953,10 @@ void ClassSelectInterface::Unknown_577D30()
 		if (Buttons[i + 5]) {
 			if (Unknown8C == i) {
 				Buttons[i + 5]->Unknown2C_0B = 1;
-				Buttons[i + 5]->Unknown_6603A0(0, 0);
+				Buttons[i + 5]->Start_Flashing(0, 0);
 			} else {
 				Buttons[i + 5]->Unknown2C_0B = 0;
-				Buttons[i + 5]->Unknown_6607D0();
+				Buttons[i + 5]->Stop_Flashing();
 			}
 		}
 	}
@@ -987,7 +987,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 // @0x577E70
 void ClassSelectInterface::Unknown_577E70(int count)
 {
-	((GadgetSlider *)Slider)->Unknown_66FA90((float)count, 8.0f, true);
+	((GadgetSlider *)Slider)->Set_Range((float)count, 8.0f, true);
 	int value = (int)((GadgetSlider *)Slider)->Value;
 	if (SliderValue != value) {
 		SliderValue = value;
@@ -1125,9 +1125,9 @@ void ClassSelectInterface::Unknown_576AC0()
 	Matrix3D tm(true);
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Planet_Of(this));
 	int bone = model->Get_Bone_Index("planet");
-	Unknown_5760C0(true); float angle;
+	Enable_Buttons(true); float angle;
 	if (UnknownEC > 0.0f) {
-		Unknown_5760C0(false);
+		Enable_Buttons(false);
 
 		UnknownEC -= frame;
 		if (UnknownEC < 0.0f) {
@@ -1140,37 +1140,37 @@ void ClassSelectInterface::Unknown_576AC0()
 			}
 			int idx = Unknown8C; angle = UnknownE4;
 			View_Of(this)->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			switch (Unknown8C) {
 				case 0:
-					CharacterView->Unknown_67C920("1492_00_344se.mp3");
-					CharacterView->Unknown_67C920("1492_00_345se.mp3");
-					CharacterView->Unknown_67C920("1492_00_346se.mp3");
+					CharacterView->Queue_Speech("1492_00_344se.mp3");
+					CharacterView->Queue_Speech("1492_00_345se.mp3");
+					CharacterView->Queue_Speech("1492_00_346se.mp3");
 					break;
 				case 2:
-					CharacterView->Unknown_67C920("1492_00_335se.mp3");
-					CharacterView->Unknown_67C920("1492_00_336se.mp3");
-					CharacterView->Unknown_67C920("1492_00_337se.mp3");
+					CharacterView->Queue_Speech("1492_00_335se.mp3");
+					CharacterView->Queue_Speech("1492_00_336se.mp3");
+					CharacterView->Queue_Speech("1492_00_337se.mp3");
 					break;
 				case 3:
-					CharacterView->Unknown_67C920("1492_00_338se.mp3");
-					CharacterView->Unknown_67C920("1492_00_339se.mp3");
-					CharacterView->Unknown_67C920("1492_00_340se.mp3");
+					CharacterView->Queue_Speech("1492_00_338se.mp3");
+					CharacterView->Queue_Speech("1492_00_339se.mp3");
+					CharacterView->Queue_Speech("1492_00_340se.mp3");
 					break;
 				case 5:
-					CharacterView->Unknown_67C920("1492_00_329se.mp3");
-					CharacterView->Unknown_67C920("1492_00_330se.mp3");
-					CharacterView->Unknown_67C920("1492_00_331se.mp3");
+					CharacterView->Queue_Speech("1492_00_329se.mp3");
+					CharacterView->Queue_Speech("1492_00_330se.mp3");
+					CharacterView->Queue_Speech("1492_00_331se.mp3");
 					break;
 				case 6:
-					CharacterView->Unknown_67C920("1492_00_341se.mp3");
-					CharacterView->Unknown_67C920("1492_00_342se.mp3");
-					CharacterView->Unknown_67C920("1492_00_343se.mp3");
+					CharacterView->Queue_Speech("1492_00_341se.mp3");
+					CharacterView->Queue_Speech("1492_00_342se.mp3");
+					CharacterView->Queue_Speech("1492_00_343se.mp3");
 					break;
 				case 8:
-					CharacterView->Unknown_67C920("1492_00_332se.mp3");
-					CharacterView->Unknown_67C920("1492_00_333se.mp3");
-					CharacterView->Unknown_67C920("1492_00_334se.mp3");
+					CharacterView->Queue_Speech("1492_00_332se.mp3");
+					CharacterView->Queue_Speech("1492_00_333se.mp3");
+					CharacterView->Queue_Speech("1492_00_334se.mp3");
 					break;
 			}
 		} else {

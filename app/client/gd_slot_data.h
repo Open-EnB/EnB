@@ -57,7 +57,7 @@ public:
 	virtual void Set_Texture(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual Vector3 Unknown_9C();										// +0x9C 0x670D50 (the base's, darkened when the render says so)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0
-	virtual SlotDataShortcutGadget *Unknown_A4() { return(NULL); }			// +0xA4 0x670760
+	virtual SlotDataShortcutGadget *As_SlotDataShortcutGadget() { return(NULL); }			// +0xA4 0x670760	// NAME 5 thunk confirmed; was Unknown_A4
 	virtual void Unknown_A8(bool arg);									// +0xA8 0x670CB0 (the render's +0x2C)  // NAME 1 [arg]: neutral
 	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's  // NAME 5: thunk order probable, binary.md 5.11
 
@@ -75,12 +75,12 @@ class SlotDataShortcutGadget : public SlotDataGadget  // NAME 5: thunk order A, 
 public:
 	SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 1 [layer]: what slot +0x28 takes
 	protected: virtual ~SlotDataShortcutGadget() {} public:									// +0x00 0x670F70 (deleting 0x670F40)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_04();											// +0x04 0x671050 (off its shortcut bar)
+	virtual void On_Destroy();											// +0x04 0x671050 (off its shortcut bar)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40173A)
 	virtual void Unknown_7C(int arg);									// +0x7C 0x671090 (ShortcutOwner set)  // NAME 1 [arg]: the base's
 	virtual void Unknown_80(int arg);									// +0x80 0x671110 (ShortcutOwner cleared)  // NAME 1 [arg]: the base's
 	virtual void Unknown_84(int arg);									// +0x84 0x671150 ('scut_gadg': its tooltip from the render)  // NAME 1 [arg]: the base's
-	virtual bool Unknown_88() { return(ShortcutOwner != NULL); }		// +0x88 0x670F20
-	virtual SlotDataShortcutGadget *Unknown_A4() { return(this); }			// +0xA4 0x670F00
+	virtual bool Is_On_Shortcut_Bar() { return(ShortcutOwner != NULL); }		// +0x88 0x670F20	// NAME 5 thunk confirmed; was Unknown_88
+	virtual SlotDataShortcutGadget *As_SlotDataShortcutGadget() { return(this); }			// +0xA4 0x670F00	// NAME 5 thunk confirmed; was Unknown_A4
 
 	UIScutBarClass *ShortcutOwner;										// +0x6C  // NAME 2 builder: the asserts'
 };

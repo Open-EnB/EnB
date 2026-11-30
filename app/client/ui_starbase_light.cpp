@@ -172,8 +172,8 @@ public:
 	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 1 [client]: the base's
 	virtual ~StarbaseLightInterface();					// 0x646290 (deleting 0x646260)
 	virtual void Unknown_54();							// +0x54 0x646360
-	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x6467B0
+	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x6467B0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
 	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
@@ -232,7 +232,7 @@ StarbaseLightInterface::StarbaseLightInterface(SpaceClientClass *client) :
 StarbaseLightInterface::~StarbaseLightInterface()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -255,7 +255,7 @@ static const char *Unknown_B8B880[6] = { NULL, "save_light02a", "previous_light0
 // 0x646360
 void StarbaseLightInterface::Unknown_54()
 {
-	if (Unknown_98("light02a", "fa_light02a.ini")) {
+	if (Load_Interface_Mesh("light02a", "fa_light02a.ini")) {
 		Unknown_646940();
 		int i;
 		for (i = 0; i < 6; i++) {
@@ -263,15 +263,15 @@ void StarbaseLightInterface::Unknown_54()
 		}
 		for (i = 0; i < 4; i++) {
 			Slider[i] = Add_Slider(i + 8, 0);
-			Slider[i]->Unknown_66E460(InterfaceMesh, true, i);
+			Slider[i]->Attach(InterfaceMesh, true, i);
 			if (i == 2) {
-				Slider[2]->Unknown_66FA90(3.0f, 0.01f, true);
+				Slider[2]->Set_Range(3.0f, 0.01f, true);
 				Slider[2]->Set_Value(0.5f, false);
 			} else if (i == 3) {
-				Slider[3]->Unknown_66FA90(3.0f, 0.01f, true);
+				Slider[3]->Set_Range(3.0f, 0.01f, true);
 				Slider[3]->Set_Value(0.75f, false);
 			} else {
-				Slider[i]->Unknown_66FA90(1000.0f, 0.1f, true);
+				Slider[i]->Set_Range(1000.0f, 0.1f, true);
 				Slider[i]->Set_Value(500.0f, false);
 			}
 		}
@@ -283,7 +283,7 @@ void StarbaseLightInterface::Unknown_54()
 		UnknownD8->Unknown04 = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
 		Unknown_496AE0(UnknownD8->Unknown04, true);
 		UnknownD8->Unknown_5859A0();
-		UnknownD8->Unknown00->Unknown_65FFA0(-1);
+		UnknownD8->Unknown00->Set_Sort_Order(-1);
 		Unknown64.Unknown_6870E0(UnknownD8->Unknown00, 0xD, View, true, false);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown4C.Add(KernelEventClass(0x1B), (void *)1);
@@ -304,10 +304,10 @@ void StarbaseLightInterface::Activate()
 }
 
 // 0x6467B0
-void StarbaseLightInterface::Unknown_5C()
+void StarbaseLightInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -326,7 +326,7 @@ bool StarbaseLightInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:

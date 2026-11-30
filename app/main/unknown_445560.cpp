@@ -42,7 +42,7 @@ char *Unknown_445560()
 }
 
 // 0x445590
-char *Unknown_445590()
+char *Get_Build_Date()
 {
 	LoadString(ProgramInstance, 2, Unknown_BDBF10, sizeof(Unknown_BDBF10));
 	return Unknown_BDBF10;

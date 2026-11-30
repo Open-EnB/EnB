@@ -145,7 +145,7 @@ RenderObjClass *UIMeshClass::Get_Sub_Object_By_Name(const char *name)
 	return(robj);
 }
 
-void UIMeshClass::Unknown_5B8C10(RenderObjClass *robj, float r, float g, float b)
+void UIMeshClass::Set_Emissive(RenderObjClass *robj, float r, float g, float b)
 {
 	MaterialInfoClass *info = robj->Get_Material_Info();
 	for (int i = 0; i < info->Vertex_Material_Count(); i++) {
@@ -209,7 +209,7 @@ void UIMeshClass::Unknown_5B8FF0(int slot, int id, const char *morph_anim, bool 
 	Unknown4C[slot]->Add_Tail(&proc->Node);
 }
 
-void UIMeshClass::Unknown_5B9100(const char *bone_name, RenderObjClass *object)
+void UIMeshClass::Attach_Object(const char *bone_name, RenderObjClass *object)
 {
 	InterfaceMesh->Add_Sub_Object_To_Bone(object, bone_name);
 }
@@ -224,12 +224,12 @@ int UIMeshClass::Get_Bone_Index(const char *bone_name)
 	return(InterfaceMesh->Get_Bone_Index(bone_name));
 }
 
-Matrix3D UIMeshClass::Unknown_5B9190(int bone)
+Matrix3D UIMeshClass::Get_Bone_Transform(int bone)
 {
 	return(InterfaceMesh->Get_Bone_Transform(bone));
 }
 
-Matrix3D UIMeshClass::Unknown_5B9210(const char *bone_name)
+Matrix3D UIMeshClass::Get_Bone_Transform(const char *bone_name)
 {
 	return(InterfaceMesh->Get_Bone_Transform(bone_name));
 }
@@ -265,10 +265,10 @@ UIProcessClass *UIMeshClass::Unknown_5B92D0(int slot)
 
 void UIMeshClass::Unknown_00()
 {
-	Unknown_5B9410();
+	Process();
 }
 
-void UIMeshClass::Unknown_5B9410()
+void UIMeshClass::Process()
 {
 	for (int i = 0; i < Unknown6C; i++) {
 		Unknown_5B92D0(i);
@@ -361,12 +361,12 @@ void UIMeshClass::Unknown_5B9930(int id)
 	}
 }
 
-void UIMeshClass::Unknown_5B99C0(GadgetClass *gadget)
+void UIMeshClass::Add_Gadget(GadgetClass *gadget)
 {
 	Gadgets.Add_Head(gadget);
 }
 
-void UIMeshClass::Unknown_5B99F0(GadgetClass *gadget)
+void UIMeshClass::Remove_Gadget(GadgetClass *gadget)
 {
 	Gadgets.Remove(gadget);
 }
@@ -440,7 +440,7 @@ void UIMeshClass::Unknown_5B9BC0(int slot, const char *name, int arg)
 
 
 
-void UIMeshClass::Unknown_5B9D80(const char *name, TextureClass *texture)
+void UIMeshClass::Set_Texture(const char *name, TextureClass *texture)
 {
 	RenderObjClass *robj = Get_Sub_Object_By_Name(name);
 	G_ASSERT(robj);
@@ -448,7 +448,7 @@ void UIMeshClass::Unknown_5B9D80(const char *name, TextureClass *texture)
 	robj->Release_Ref();
 }
 
-void UIMeshClass::Unknown_5B9DF0(int slot, const char *name, bool on)
+void UIMeshClass::Queue_Set_Hidden(int slot, const char *name, bool on)
 {
 	UIProcessClass *proc = new UIProc5DD8A0Class(this, name, on);
 	proc->Slot = slot;
@@ -478,7 +478,7 @@ bool UIMeshClass::Unknown_5BA030(const char *name)
 	return(hidden);
 }
 
-void UIMeshClass::Unknown_5BA0B0(int slot, const char *name)
+void UIMeshClass::Queue_Play_Sound(int slot, const char *name)
 {
 	UIProcessClass *proc = new UIProc5DD910Class(this, name);
 	proc->Slot = slot;

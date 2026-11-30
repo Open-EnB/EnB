@@ -196,11 +196,11 @@ void UISkillInfoClass::Activate()
 
 
 // 0x62C8E0
-void UISkillInfoClass::Unknown_5C()
+void UISkillInfoClass::Deactivate()
 {
 	Unknown_62CA20(NULL);
 	if (Active) {
-		UISlotInfoClass::Unknown_5C();
+		UISlotInfoClass::Deactivate();
 	}
 }
 // 0x62C910
@@ -210,7 +210,7 @@ bool UISkillInfoClass::Process_Input(int key)
 	unsigned int index = key - 1;	// NAME 1 [index]: neutral
 	if (index < UnknownBC.size()) {
 		SkillRender->Unknown_6A72E0(UnknownBC[index]->Ability, true);
-		Unknown_5C();
+		Deactivate();
 		return true;
 	}
 	return UISlotInfoClass::Process_Input(key);

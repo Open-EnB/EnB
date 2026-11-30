@@ -36,7 +36,7 @@ public:
 	AvatarDescriptionClass(const AvatarDescriptionClass &that);		// 0x4BED80 (16 callers in the UI)
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x4BF260
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x4BF550
-	virtual int Get_Size();								// +0x08 0x4BF910
+	virtual int Get_Encoded_Size();								// +0x08 0x4BF910	// NAME 5 thunk probable; was Get_Size
 	virtual bool Write_Short(LinearBuffer *buffer);	// +0x0C 0x4BF930: without +0x0C and the string  // NAME 2: what it does
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4BFBF0  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4BFEB0  // NAME 2: what it does
@@ -48,8 +48,8 @@ public:
 	void Load_Defaults(int type, const char *name);		// 0x4C05D0: avatardef.ini's section for the type (0 the gender, race and profession, 1 the narrator, 2 the name)  // NAME 2: what it does
 	std::string Get_Full_Name() const;						// 0x4C1020: the first and last names, a space between  // NAME 5: thunk order confirmed, binary.md 5.11
 	std::string &Get_Full_Name(std::string &name) const;		// 0x4C1200: the same into name  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Unknown_4C1460(const char *name, bool convert);	// 0x4C1460: First_Name (the fast start's 'Fast' + the user name, 1; convert: through 0x4BE9D0)  // NAME 1 [convert]: what it selects
-	void Unknown_4C15F0(const char *name, bool convert);	// 0x4C15F0: Last_Name, the same way
+	void Set_First_Name(const char *name, bool convert);	// 0x4C1460: First_Name (the fast start's 'Fast' + the user name, 1; convert: through 0x4BE9D0)	// NAME 5 thunk probable [convert 1]; was Unknown_4C1460
+	void Set_Last_Name(const char *name, bool convert);	// 0x4C15F0: Last_Name, the same way	// NAME 5 thunk probable; was Unknown_4C15F0
 	Vector3 Get_Body_Morph(int morph);					// 0x4C1780: avatardef.ini's '<gender><race>morph' section, 1-4 short_skinny .. tall_skinny  // NAME 2: what it does
 	Vector3 Get_Head_Morph(int morph);					// 0x4C1930: the same, short_narrow .. long_narrow (Y and Z)  // NAME 2: what it does
 	void Get_Facial_Feature(bool &movable, int &scale);	// 0x4C1AC0: 'FacialFeature-%02d' of the tattoo texture  // NAME 2: what it does

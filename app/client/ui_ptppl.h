@@ -43,7 +43,7 @@ public:
 	virtual ~UIPTPplClass();							// 0x5E0C60 (deleting 0x5E0C30)
 	virtual void Unknown_54();							// 0x5E0DE0 (the slot +0x10, as the base's)
 	virtual void Activate();							// 0x5E0E00 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5E11E0 (closes)
+	virtual void Deactivate();							// 0x5E11E0 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5E12F0 (empty)
 	virtual bool Process_Input(int key);					// 0x5E1310 (the buttons: 1 the list, 6.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E1390(int index);						// 0x5E1390: a person selected  // NAME 1 [index]: neutral

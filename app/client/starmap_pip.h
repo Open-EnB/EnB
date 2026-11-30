@@ -69,7 +69,7 @@ public:
 	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x7C0BC0  // NAME 2 [iface_ptr, vp]: map_pip.h's  // NAME 1 [arg]: neutral
 	virtual bool Unknown_08();							// +0x08 0x7C0D40
 	virtual bool Unknown_0C(bool on);					// +0x0C 0x7C0AF0  // NAME 1 [on]: neutral
-	virtual bool Unknown_10(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x7C0C80  // NAME 2 [vp]: map_pip.h's
+	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x7C0C80	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
 	virtual void Unknown_14();							// +0x14 0x7C0D70
 	virtual GadgetClass *Unknown_18();					// +0x18 0x7C01C0 (news the 0x50-byte gadget 0x7B4700)
 	virtual void Unknown_1C(int arg);					// +0x1C 0x7C0240 (the next coordinates mode)  // NAME 1 [arg]: neutral
@@ -101,7 +101,7 @@ public:
 	void Unknown_7C2340(unsigned id, std::string name, int type);	// 0x7C2340 (a label for the object id; 0x7C2850)  // NAME 1 [id, name, type]: what it does with them
 	void Unknown_7C2850(bool force);					// 0x7C2850 (the labels)  // NAME 1 [force]: neutral
 	bool Is_Grouped(ClientObjectClass *co);				// 0x7C2760 (no caller: the object is one of the avatar's group's five members; 0x7C2850 expands it inline)  // NAME 2: what it does
-	void Unknown_7C2D30();								// 0x7C2D30 (0x7C8E50)
+	void Clear_Paths();								// 0x7C2D30 (0x7C8E50)	// NAME 5 thunk probable; was Unknown_7C2D30
 
 	bool Unknown50;										// +0x50 (0x7C0D70 clears it)
 	bool Unknown51;										// +0x51

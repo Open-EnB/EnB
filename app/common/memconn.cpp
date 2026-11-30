@@ -2,7 +2,7 @@
 #include "memconn.h"
 #include "..\packets\pk.h"
 #include "..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 MemoryConnectionClass::MemoryConnectionClass() :
 	SendPipe(0), RecvPipe(0)
@@ -12,7 +12,7 @@ MemoryConnectionClass::MemoryConnectionClass() :
 
 MemoryConnectionClass::~MemoryConnectionClass()
 {
-	Release();
+	Release_Pipes();
 }
 
 bool MemoryConnectionClass::Send_Message(PacketClass *packet)
@@ -38,7 +38,7 @@ bool MemoryConnectionClass::Send_Packet(UnknownPacketBaseClass *vp)
 	if (!Is_Connected()) {
 		return(false);
 	}
-	MemoryMessageClass message; message.Packet = vp->Encode(); message.Time = Unknown_Get_Ticks() + SendPipe->Delay;
+	MemoryMessageClass message; message.Packet = vp->Encode(); message.Time = Get_Milliseconds() + SendPipe->Delay;
 	SendPipe->Messages.push_back(message);
 	return(true);
 }
@@ -48,7 +48,7 @@ UnknownPacketBaseClass *MemoryConnectionClass::Receive()
 {
 	if (RecvPipe != 0 && RecvPipe->Messages.size() != 0) {
 		MemoryMessageClass &message = RecvPipe->Messages.front();
-		if (message.Time <= Unknown_Get_Ticks()) {
+		if (message.Time <= Get_Milliseconds()) {
 			message.Packet->Data.Seek(0);
 			UnknownPacketBaseClass *packet = Unknown_869790(message.Packet);
 			packet->Connection = this;
@@ -72,7 +72,7 @@ bool MemoryConnectionClass::Is_Dead()
 
 bool MemoryConnectionClass::Disconnect()
 {
-	Release();
+	Release_Pipes();
 	return(true);
 }
 
@@ -86,7 +86,7 @@ void MemoryConnectionClass::Clear_Pipe(MemoryPipeClass *pipe)
 
 // Each pipe is freed with its last connection
 // (Clear_Pipe's loop takes `++it`: `it++` spends the inline budget, so the two copies here inline less.)
-void MemoryConnectionClass::Release()
+void MemoryConnectionClass::Release_Pipes()
 {
 	if (SendPipe != 0) {
 		SendPipe->RefCount--;

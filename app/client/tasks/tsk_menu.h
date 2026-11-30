@@ -28,7 +28,7 @@ public:
 	virtual bool Yield_Focus();							// +0x2C 0x76BD30: only once the login task is started
 	virtual int Get_Interval() { return 0; }			// +0x34 0x76BCA0
 	virtual void Pre_Run();								// +0x38 0x76BD70: event 0x43 to Handle_Input
-	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x76BC80
+	virtual bool Should_Delete() { return true; }	// +0x44 0x76BC80	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	void Handle_Input(KernelEventClass *event);			// 0x76BDB0  // NAME 2: what it does
 

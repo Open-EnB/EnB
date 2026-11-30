@@ -24,7 +24,7 @@ public:
 	virtual ~UIVaultClass();							// 0x6572F0
 	virtual void Unknown_54();							// +0x54 0x657430 (FAIL_IFs '!InterfaceMesh' l.115, '!first_bttn' l.126)
 	virtual void Activate();							// +0x58 0x657970 (FAIL_IF '!InterfaceMesh' l.176)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x6579F0 (the options saved, the combo's, the base's)
+	virtual void Deactivate();							// +0x5C 0x6579F0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x657A30 (every frame: the combo's, the base's)
 	virtual bool Process_Input(int key);					// +0x68 0x657AA0 (the buttons 37..39, the filter 42 / 43)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x657A60 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's

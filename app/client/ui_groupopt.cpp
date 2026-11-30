@@ -55,13 +55,13 @@ UIGroupOptClass::~UIGroupOptClass()
 	if (FindUI) {
 		FindUI = NULL;
 	}
-	Unknown_5C();
+	Deactivate();
 }
 
 // 0x59AFF0
 void UIGroupOptClass::Unknown_54()
 {
-	if (Unknown_98("tsi24a", "fa_tsi24a.ini")) {
+	if (Load_Interface_Mesh("tsi24a", "fa_tsi24a.ini")) {
 		FindUI->Unknown_54();
 		FindUI->Unknown_7C(View, true);
 		int i;
@@ -97,11 +97,11 @@ void UIGroupOptClass::Activate()
 }
 
 // 0x59B1F0
-void UIGroupOptClass::Unknown_5C()
+void UIGroupOptClass::Deactivate()
 {
 	if (Active) {
-		FindUI->Unknown_5C();
-		InterfaceClass::Unknown_5C();
+		FindUI->Deactivate();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -192,7 +192,7 @@ void UIGroupOptClass::Unknown_60()
 	}
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->GameID != Unknown0A4) {
-		FindUI->Unknown_5C();
+		FindUI->Deactivate();
 		Unknown0A4 = avatar->GameID;
 	}
 	if (!FindUI->Is_Active()) {
@@ -208,7 +208,7 @@ bool UIGroupOptClass::Process_Input(int key)
 	int game_id; switch (key) {	// NAME 1 [game_id]: neutral (D10)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -225,7 +225,7 @@ bool UIGroupOptClass::Process_Input(int key)
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (FindUI->Is_Active()) {
-				FindUI->Unknown_5C();
+				FindUI->Deactivate();
 			} else {
 				((ClientClass *)Client)->Send_Packet(&ActionPacketClass(((ClientClass *)Client)->AvatarID, 16, ((ClientClass *)Client)->AvatarID, 0));
 				FindUI->Activate();
@@ -392,7 +392,7 @@ bool UIGroupOptClass::Unknown_59BBC0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return(false);
-	return(sclient->Unknown_74D570());
+	return(sclient->Is_In_Group());
 }
 
 // 0x59BC00
@@ -401,7 +401,7 @@ bool UIGroupOptClass::Unknown_59BC00()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 
 	FAIL_IF(!sclient) return(false);
-	return(sclient->Unknown_74D690());
+	return(sclient->Is_Group_Leader());
 }
 
 

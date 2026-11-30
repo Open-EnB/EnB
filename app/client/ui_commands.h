@@ -31,7 +31,7 @@ public:
 	virtual ~UICommandsClass();							// 0x57BBE0
 	virtual void Unknown_54();							// +0x54 0x57BE50 ('tsi29a': the buttons 'exit', 'add', the rows 'name00'-'name06', the slider, the list)
 	virtual void Activate();							// +0x58 0x57C080 (when not Active: the base's, the rows from the top, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x57C1C0 (when Active: the buttons off, InterfaceClass's)
+	virtual void Deactivate();							// +0x5C 0x57C1C0 (when Active: the buttons off, InterfaceClass's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x57C210 (every frame: the rows from the slider, the selected one lit)
 	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceClass's unless already on the view)  // NAME 1 [view, arg]: InterfaceClass's

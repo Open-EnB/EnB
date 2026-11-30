@@ -34,7 +34,7 @@ public:
 	virtual ~PIPSceneClass();							// +0x00 0x7BAC10 (deleting 0x7BABE0)
 
 	bool Unknown_7BACD0(const RefCountPtr<RenderObjClass> &vp, bool arg);	// 0x7BACD0 (FAIL_IF '!vp')  // NAME 2 [vp]: the FAIL_IF's  // NAME 1 [arg]: neutral (true: the 'tl' / 'br' bones, false: the bounding box)
-	bool Unknown_7BB080(UIViewClass *view, int arg1, int arg2);	// 0x7BB080 (FAIL_IF '!view'; UIViewClass::Unknown_65B7A0's poly budget, sort level)  // NAME 2 [view]: the FAIL_IF's  // NAME 1 [arg1, arg2]: neutral
+	bool Add_To_View(UIViewClass *view, int arg1, int arg2);	// 0x7BB080 (FAIL_IF '!view'; UIViewClass::Add_PIP_Scene's poly budget, sort level)	// NAME 5 thunk probable [view 2, arg1 1, arg2 1]; was Unknown_7BB080
 	bool Hide();								// 0x7BB110 (true: it was in a view)  // NAME 5: thunk order probable, binary.md 5.11
 
 	SpaceClientClass *Peek_Client() { return(Unknown04); }		// (inline: gd_pip_scene.cpp's FAIL_IF '!PIPScene->Peek_Client()' l.148)  // NAME 2 builder: the FAIL_IF's

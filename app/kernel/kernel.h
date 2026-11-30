@@ -71,9 +71,9 @@ public:
 	virtual void Pre_Run();								// +0x38 0x444100: the focused task, before Run  // NAME 1: Run_One_Cycle's order
 	virtual void Render();								// +0x3C 0x444120 ('Current_Task->Render()')
 	virtual bool Shutdown();							// +0x40 0x444140 ('Pending_Delete->Shutdown()')
-	virtual bool Delete_On_Remove() = 0;				// +0x44: the kernel deletes the task  // NAME 2: Remove_Task's use
+	virtual bool Should_Delete() = 0;				// +0x44: the kernel deletes the task	// NAME 5 thunk confirmed; was Delete_On_Remove: override of the slot the rows name (0x40132F, 0x406BCC, 0x4099E4); Remove_Task's use
 
-	bool Is_Focused();									// 0x443020  // NAME 2: what it does
+	bool Has_Focus();									// 0x443020	// NAME 5 thunk probable; was Is_Focused
 	void Set_Kernel(KernelClass *kernel);				// 0x4430C0  // NAME 2: what it does
 	KernelClass *Get_Kernel() { return(Kernel); }		// (inline: LoginTaskClass::Start_Game 0x769E70 re-reads the kernel through it for Remove_Task)  // NAME 1: what it returns
 

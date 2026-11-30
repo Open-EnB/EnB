@@ -575,7 +575,7 @@ CordMgrTask::~CordMgrTask()
 }
 
 
-bool CordMgrTask::Delete_On_Remove()
+bool CordMgrTask::Should_Delete()
 {
 	return(false);
 }

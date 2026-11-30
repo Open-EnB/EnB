@@ -31,12 +31,12 @@ Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, 
 	Unknown1C = new TrailGaugeGadgetClass(robj, "inter_bar%d");
 	Unknown1C->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(Unknown1C, "UI_INTERRUPT", "INT_PROGRESS", 0);
-	Unknown1C->Unknown_65FFA0(unknown);
+	Unknown1C->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(Unknown1C, 0, Owner->Get_View(), true, true);
 	Unknown20 = new TrailGaugeGadgetClass(robj, "inter2_bar%d");
 	Unknown20->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(Unknown20, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
-	Unknown20->Unknown_65FFA0(unknown);
+	Unknown20->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(Unknown20, 0, Owner->Get_View(), true, true);
 	Unknown_08(object);
 }

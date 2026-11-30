@@ -10,7 +10,7 @@ KeyPressGadget::KeyPressGadget() :
 	GadgetClass(0xFFFF),
 	Unknown44(0)
 {
-	Unknown_65FFA0(-1000);
+	Set_Sort_Order(-1000);
 	GadgetClass::Enable(false);
 }
 
@@ -120,7 +120,7 @@ void KeyPressGadget::Enable(bool on)
 		Unknown_66AB50();
 	} else if (Text) {
 		Unknown_66AB50();
-		Text->Unknown_6CE910(false);
+		Text->Set_Has_Focus(false);
 		Text = NULL;
 	}
 	GadgetClass::Enable(on);
@@ -144,7 +144,7 @@ void KeyPressGadget::Set_Text(const RefCountPtr<FontSys> &text)
 void KeyPressGadget::Unknown_66AB50()
 {
 	FAIL_IF(!Text) return;
-	Text->Unknown_6CE910(true);
+	Text->Set_Has_Focus(true);
 	if (Event.Key == 0 && Event.Flags == 0) {
 		Text->Change_Text("????", 0);
 		return;

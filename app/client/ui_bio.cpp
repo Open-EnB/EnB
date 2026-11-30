@@ -26,7 +26,7 @@ BioInterface::BioInterface(SpaceClientClass *client) :
 {
 	Unknown_BE67BC->Load("fa_bio.ini");
 	UnknownAC = new GadgetSlider(false);
-	UnknownAC->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	UnknownAC->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(UnknownAC, 1, View, 1, 0);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 2, View, 1, 0);
@@ -37,7 +37,7 @@ BioInterface::~BioInterface()
 {
 	Unknown_BE67BC->Unload("fa_bio.ini");
 	if (UnknownAC) {
-		UnknownAC->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		UnknownAC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
@@ -57,11 +57,11 @@ void BioInterface::Activate()
 }
 
 // 0x5607A0
-void BioInterface::Unknown_5C()
+void BioInterface::Deactivate()
 {
 	if (Active) {
 		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 

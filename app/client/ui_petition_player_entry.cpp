@@ -75,12 +75,12 @@ void UIPetitionPlayerEntryClass::Activate()
 }
 
 // 0x5D6480
-void UIPetitionPlayerEntryClass::Unknown_5C()
+void UIPetitionPlayerEntryClass::Deactivate()
 {
 	if (Active) {
-		UIPetitionEntryClass::Unknown_5C();
+		UIPetitionEntryClass::Deactivate();
 		if (!Active) {
-			PlayerName->Unknown_5C();
+			PlayerName->Deactivate();
 		}
 	}
 }
@@ -276,7 +276,7 @@ UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
 // 0x5D6BC0
 void UIPetitionPlayerNameClass::Unknown_54()
 {
-	if (Unknown_98("hsi03a", "fa_hsi03a.ini")) {
+	if (Load_Interface_Mesh("hsi03a", "fa_hsi03a.ini")) {
 		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 1: neutral (D10)
 		GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER_ENTRY", "IMPORT");
 		button = Add_Button(2, "Entry_Field01", NULL);

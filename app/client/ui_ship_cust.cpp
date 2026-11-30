@@ -157,7 +157,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
 	SBaseView->Unknown_69DC60();
-	Unknown_5C();
+	Deactivate();
 	Unknown2E0->Unknown_80();
 	Unknown2E0->Unknown_80C180();
 	Unknown64.Unknown_687150(Unknown2E0);
@@ -232,7 +232,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 		NameGadget->Unknown_6AAD10();
 	}
 	Unknown_61A4D0();
-	Unknown_61F0E0();
+	Process_Confirmation();
 	Unknown2E0->Unknown_78();
 	Unknown_61DF80();
 	Unknown_61B170();
@@ -286,25 +286,25 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 		case 8:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Hull_Style >= 3) { Desc.Hull_Style = 0; }
-			Unknown_61D260();
+			Update_Button_States();
 			Unknown_61AFC0();
 			return(false);
 		case 7:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Hull_Style < 0) { Desc.Hull_Style = 2; }
-			Unknown_61D260();
+			Update_Button_States();
 			Unknown_61AFC0();
 			return(false);
 		case 10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Wing_Style >= 3) { Desc.Wing_Style = 0; }
-			Unknown_61D260();
+			Update_Button_States();
 			Unknown_61AFC0();
 			return(false);
 		case 9:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Wing_Style < 0) { Desc.Wing_Style = 2; }
-			Unknown_61D260();
+			Update_Button_States();
 			Unknown_61AFC0();
 			return(false);
 		case 0x10:
@@ -315,7 +315,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			Unknown_61F180();
 			Unknown_621390(Unknown318, Unknown330);
 			Unknown_61F180();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x0F:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -325,56 +325,56 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			Unknown_61F180();
 			Unknown_621390(Unknown318, Unknown330);
 			Unknown_61F180();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x11: case 0x12: case 0x13:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Desc.Parts[Unknown30C].Settings[Unknown310].Metal = (ShipCustomizationMetal)(key - 0x11);
 			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
 			Unknown_61F180();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x16:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 0;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x17:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 2;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x18:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 1;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x19:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 3;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown310 = 0;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x15:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown310 = 1;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -393,17 +393,17 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 		case 0x28:
 			if (Unknown314 != 0) { Unknown314--; }
 			Unknown_61DBF0();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x29:
 			if ((unsigned int)Unknown314 < Unknown330->TextureArray.size() - 8) { Unknown314++; }
 			Unknown_61DBF0();
-			Unknown_61D260();
+			Update_Button_States();
 			return(false);
 		case 0x32:
 			if (Page == 1) {
 				Desc.Parts[Unknown30C].Settings[Unknown310].Metal = METAL_NONE;
-				Unknown_61D260();
+				Update_Button_States();
 			}
 			Unknown_61F180();
 			return(false);
@@ -734,7 +734,7 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	if (!SBaseView->Unknown34->Active && Unknown235) {
 		Unknown235 = false;
 		Unknown_61AC20(true);
-		Unknown_61D260();
+		Update_Button_States();
 	}
 
 
@@ -1133,7 +1133,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
 
 
 	Gadgets[id].Gadget->Unknown2C_0B = 1;
-	Gadgets[id].Gadget->Unknown_6603A0(false, NULL);
+	Gadgets[id].Gadget->Start_Flashing(false, NULL);
 	Gadgets[id].Selected = true;
 }
 
@@ -1158,7 +1158,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
 			it->second.Gadget->Unknown2C_0B = 0;
-			it->second.Gadget->Unknown_6607D0();
+			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
 			found = true;
 		}
@@ -1171,7 +1171,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
 	InterfaceSortScopeClass sort(this);
-	Unknown_5C();
+	Deactivate();
 	Unknown_61AF50();
 	if (Unknown2FC) {
 		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
@@ -1230,7 +1230,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Activate();
 			Unknown_61BAC0(1);
-			Unknown_61D260();
+			Update_Button_States();
 			break;
 
 		case 1:
@@ -1266,7 +1266,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Activate();
 			Unknown_61BAC0((Gadgets.size(), Gadgets.size(), 4));	// dead reads (D272), evaluated before the call (after it: 49): with the three at the end, the client's lookup mix
 			Unknown_61B580();
-			Unknown_61D260();
+			Update_Button_States();
 			break;
 
 		case 2:
@@ -1300,7 +1300,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 				Unknown314 = first;
 			}
 			Unknown_61DBF0();
-			Unknown_61D260();
+			Update_Button_States();
 			break;
 
 		case 3:
@@ -1370,7 +1370,7 @@ ShipCustomizationMetal *StarbaseShipCustomizeInterface::Unknown_61D230()
 }
 
 // @0x61D260
-void StarbaseShipCustomizeInterface::Unknown_61D260()
+void StarbaseShipCustomizeInterface::Update_Button_States()
 {
 	int i;
 	switch (Page) {
@@ -1972,7 +1972,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DF80()
 		Matrix3D newtm(Unknown244[0]);
 		newtm.Set_Translation(tm.Get_Translation());
 		Unknown2D4->Set_Transform(newtm);
-		Gadgets[0x11].Gadget->Unknown_6608F0();
+		Gadgets[0x11].Gadget->Update_Flash_Transform();
 	}
 	if (Unknown2D8 != NULL) {
 		Matrix3D tm = Unknown2D8->Get_Transform();
@@ -1987,7 +1987,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DF80()
 		Matrix3D newtm(Unknown244[1]);
 		newtm.Set_Translation(tm.Get_Translation());
 		Unknown2D8->Set_Transform(newtm);
-		Gadgets[0x12].Gadget->Unknown_6608F0();
+		Gadgets[0x12].Gadget->Update_Flash_Transform();
 	}
 	if (Unknown2DC != NULL) {
 		Matrix3D tm = Unknown2DC->Get_Transform();
@@ -2002,7 +2002,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DF80()
 		Matrix3D newtm(Unknown244[2]);
 		newtm.Set_Translation(tm.Get_Translation());
 		Unknown2DC->Set_Transform(newtm);
-		Gadgets[0x13].Gadget->Unknown_6608F0();
+		Gadgets[0x13].Gadget->Update_Flash_Transform();
 	}
 }
 
@@ -2104,7 +2104,7 @@ void StarbaseShipCustomizeInterface::Unknown_61EF60()
 }
 
 // @0x61F0E0
-void StarbaseShipCustomizeInterface::Unknown_61F0E0()
+void StarbaseShipCustomizeInterface::Process_Confirmation()
 {
 	if (View->Get_Unknown34()->Is_Active()) {
 		int button = View->Get_Unknown34()->Unknown_5890B0("SHIP_CONFIRMATION");
@@ -2113,13 +2113,13 @@ void StarbaseShipCustomizeInterface::Unknown_61F0E0()
 				Unknown23C = 5;
 				Unknown239 = true;
 			}
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 		if (View->Get_Unknown34()->Unknown_5890B0("NEED_FUNDS")) {
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 		if (View->Get_Unknown34()->Unknown_5890B0("NO_CHANGES")) {
-			View->Get_Unknown34()->Unknown_5C();
+			View->Get_Unknown34()->Deactivate();
 		}
 	}
 }

@@ -46,7 +46,7 @@ public:
 	virtual ~UIStringListClass();						// 0x648770 (deleting 0x648740)
 	virtual void Unknown_54();							// 0x648A60 (empty)
 	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x648D60 (closes when active)
+	virtual void Deactivate();							// 0x648D60 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x648D80 (the lines shown)
 	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x648AA0  // NAME 1: what it does

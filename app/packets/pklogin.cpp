@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\packets\pklogin.cpp. Notes at the end of the file.
 #include "pklogin.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include <stdio.h>
 #include <string.h>
 #include "..\shared\auth_product.h"
@@ -25,7 +25,7 @@ LoginPacketClass::LoginPacketClass(PacketClass *raw) :
 {
 	raw->Get(&Ticket);
 	raw->Get(&TimeSent, sizeof(TimeSent));
-	TimeReceived = Unknown_Get_Ticks();
+	TimeReceived = Get_Milliseconds();
 	raw->Get(Name, sizeof(Name));
 	raw->Get(&UnknownA4, sizeof(UnknownA4));
 	UnknownA8 = 0;
@@ -41,7 +41,7 @@ PacketClass *LoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(2, Get_Data_Size());
 	raw->Add(Ticket);
-	TimeSent = Unknown_Get_Ticks();
+	TimeSent = Get_Milliseconds();
 	raw->Add(&TimeSent, sizeof(TimeSent));
 	raw->Add(Name, sizeof(Name));
 	raw->Add(&UnknownA4, sizeof(UnknownA4));
@@ -50,7 +50,7 @@ PacketClass *LoginPacketClass::Encode()
 
 int LoginPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ticket).Get_Size() + sizeof(TimeSent) + sizeof(Name) + sizeof(UnknownA4));
+	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size() + sizeof(TimeSent) + sizeof(Name) + sizeof(UnknownA4));
 }
 
 int LoginPacketClass::Print(char *buffer, int)

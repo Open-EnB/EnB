@@ -29,7 +29,7 @@ public:
 	virtual ~ItemExaminationInterface();														// 0x5321C0 (deleting 0x532190)
 	virtual void Unknown_54();																// 0x532480 (Escape into the key list)  // NAME 1: neutral (D10)
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_5C();																// 0x532500 (the panels cleared)  // NAME 1: neutral (D10)
+	virtual void Deactivate();																// 0x532500 (the panels cleared)	// NAME 5 thunk confirmed; was Unknown_5C: (D10)
 	virtual void Unknown_60();																// 0x5325C0 (the base's)  // NAME 1: neutral (D10)
 	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x532610 (the base's)  // NAME 1 [view, arg]: InterfaceClass's

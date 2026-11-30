@@ -236,7 +236,7 @@ RenderStateRenderObjClass::~RenderStateRenderObjClass()
 }
 
 // 0x45EC90
-void RenderStateRenderObjClass::Unknown_24(void *value, bool recursive)
+void RenderStateRenderObjClass::Set_User_Data(void *value, bool recursive)
 {
 	if (Test_Flag(8) && RenderObj != NULL) {
 		RenderObj->Set_User_Data(value, recursive);
@@ -315,7 +315,7 @@ void RenderStateRenderObjClass::Unknown_18(RsTrackClass *owner)
 }
 
 // 0x45EF10: drops a model it can make again (from the source list, or by name from its file)
-void RenderStateRenderObjClass::Unknown_0C()
+void RenderStateRenderObjClass::Release_Data()
 {
 	if (Test_Flag(RS_DATA_PRESENT) && RenderObj != NULL && (List->Source != NULL || (Get_Source_Filename() != NULL && RenderObjName != NULL))) {
 		RenderObj->Release_Ref();

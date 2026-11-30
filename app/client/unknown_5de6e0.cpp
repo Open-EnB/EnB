@@ -37,7 +37,7 @@ void Unknown5DE6E0Class::Unknown_5DE830()
 // 0x5DE860
 void Unknown5DE6E0Class::Unknown_5DE860()
 {
-	Mesh->Unknown_5B9410();
+	Mesh->Process();
 }
 
 // 0x5DE880

@@ -41,7 +41,7 @@ float Unknown_B93AE8 = 1.0f;			// 0xB93AE8
 float Unknown_B93AEC = 1.5f;			// 0xB93AEC
 
 // 0x6F3BA0
-void ClientObjectClass::Unknown_34(float value)
+void ClientObjectClass::Set_Radius(float value)
 {
 	Radius = value;
 }
@@ -308,7 +308,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 			Unknown124->Attach_To_Object(RenderObject, -1);
 		}
 	} else {
-		Unknown_34(0);
+		Set_Radius(0);
 	}
 	if (scene) {
 		scene->Release_Ref();
@@ -336,7 +336,7 @@ void ClientObjectClass::Update_Radius()
 		FAIL_IF(radius < 0.0f) {
 			radius = 0.0f;
 		}
-		Unknown_34(radius);
+		Set_Radius(radius);
 	}
 }
 
@@ -564,7 +564,7 @@ done:
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
-	if (!Unknown_6F5A10()) {
+	if (!Is_Ship()) {
 		return;
 	}
 	if (Is_Organic()) {
@@ -1007,7 +1007,7 @@ bool ClientObjectClass::Unknown_6F5850()
 }
 bool ClientObjectClass::Unknown_6F5880() { if (Type >= 0 && (Type <= 1 || Type == 25)) return(true); return(false); }	// 0x6F5880 (0x6F5850's twin; 0x6FCB70 calls it out of line)
 // 0x6F5980
-bool ClientObjectClass::Unknown_6F5980()
+bool ClientObjectClass::Is_Targetable()
 {
 	switch (Type) {
 		case 0:
@@ -1033,7 +1033,7 @@ bool ClientObjectClass::Unknown_6F5980()
 }
 
 // 0x6F5A10
-bool ClientObjectClass::Unknown_6F5A10()
+bool ClientObjectClass::Is_Ship()
 {
 	if (Type >= 0 && Type <= 1) {
 		return(true);
@@ -1180,7 +1180,7 @@ bool ClientObjectClass::Is_Organic()
 }
 
 // 0x6F5ED0
-bool ClientObjectClass::Unknown_6F5ED0()
+bool ClientObjectClass::Is_In_PVP()
 {
 	AuxDataName name("IsInPVP");
 	DeltaTemplateClass<bool> *t = Unknown_Find_Field<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
@@ -1571,7 +1571,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (!effect) {
 				return;
 			}
-			UnaryEffectClass *target = effect->Unknown_10();
+			UnaryEffectClass *target = effect->As_Unary_Effect();
 			if (target) {
 				target->Set_Source_Object_ID(GameID);
 			} else {
@@ -1613,7 +1613,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (!effect) {
 				return;
 			}
-			UnaryEffectClass *target = effect->Unknown_10();
+			UnaryEffectClass *target = effect->As_Unary_Effect();
 			if (target) {
 				target->Set_Source_Object_ID(GameID);
 			} else {
@@ -1633,12 +1633,12 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (Unknown_6F5A40() && Unknown184 != true) {
 				Play_State_Animation(RenderObject, 2, 0); Unknown184 = true;
 			}
-			Unknown_6FC880(); break;
+			Stop_Warp_Effects(); break;
 	}
 }
 
 // 0x6FC880
-void ClientObjectClass::Unknown_6FC880()
+void ClientObjectClass::Stop_Warp_Effects()
 {
 	if (Unknown118) {
 		Unknown118->Stop(true);
@@ -1749,7 +1749,7 @@ void ClientObjectClass::Unknown_6FCB70()
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client(); if (sclient && sclient->AvatarID == GameID) sclient->Unknown_74D950();
-	if (Unknown_6F5A10()) {
+	if (Is_Ship()) {
 		AuxDataName name("IsOrganic");
 		DeltaTemplateClass<bool> *t = Unknown_Find_Valid<DeltaTemplateClass<bool> >((DeltaContainer *)AuxData, name);
 		if (!t || !t->Value) {
@@ -2427,7 +2427,7 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 // 0x6FFE90
 bool ClientObjectClass::Unknown_6FFE90()
 {
-	if (!Unknown_6F5A10()) return(false);
+	if (!Is_Ship()) return(false);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
 	return(*(int *)(aux_data + 0x393C) != -1);
 }
@@ -2437,7 +2437,7 @@ bool ClientObjectClass::Unknown_6FFE90()
 // 0x6FFF00
 int ClientObjectClass::Unknown_6FFF00()
 {
-	if (!Unknown_6F5A10()) return(0);
+	if (!Is_Ship()) return(0);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
 	return(*(int *)(aux_data + 0x38B4));
 }
@@ -2447,7 +2447,7 @@ int ClientObjectClass::Unknown_6FFF00()
 // 0x6FFF50
 int ClientObjectClass::Unknown_6FFF50()
 {
-	if (!Unknown_6F5A10()) return(-1);
+	if (!Is_Ship()) return(-1);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(-1);
 	return(*(int *)(aux_data + 0x393C));
 }
@@ -2457,7 +2457,7 @@ int ClientObjectClass::Unknown_6FFF50()
 // 0x6FFFA0
 int ClientObjectClass::Unknown_6FFFA0()
 {
-	if (!Unknown_6F5A10()) return(0);
+	if (!Is_Ship()) return(0);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(0);
 	return(*(int *)(aux_data + 0x39C4));
 }
@@ -2586,7 +2586,7 @@ void ClientObjectClass::Unknown_700820(const Vector3 &position)
 // 0x700860
 bool ClientObjectClass::Unknown_700860()
 {
-	if (!Unknown_6F5A10()) return(false);
+	if (!Is_Ship()) return(false);
 	char *aux_data = AuxData; FAIL_IF(!aux_data) return(false);
 	return(*(bool *)(aux_data + 0x11FC));
 }
@@ -2674,7 +2674,7 @@ template class UnknownRTTIClass<DeltaStatsClass>;	// the CurrentStats find's Cas
 **	+0x104-+0x114 = 1 and the six RefCountPtrs cleared. The destructor 0x6F2FE0 has 7 EH states and
 **	releases +0x118-+0x124 (slots +0xA0 / +0x70, a ref count at +0x14), +0x8C, +0xB4 (0x732690), +0xAC.
 **
-**	Forms: the aux-data accessors leave through 'if (!Unknown_6F5A10()) return(x);' (the inline type
+**	Forms: the aux-data accessors leave through 'if (!Is_Ship()) return(x);' (the inline type
 **	test): a plain '(Type >= 0 && Type <= 1)' merges the early return with the FAIL_IF's tail. Tests of
 **	type 1 go through the inline one-case switch 0x6F5A40 (movsx, dec, jne) where the client has that
 **	form, and a plain 'Type == 1' where it compares the byte. Float copies the client makes through the

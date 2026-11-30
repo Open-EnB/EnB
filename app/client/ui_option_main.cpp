@@ -36,14 +36,14 @@ UIOptionMainClass::UIOptionMainClass(SpaceClientClass *client) :
 UIOptionMainClass::~UIOptionMainClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CE350
 void UIOptionMainClass::Unknown_54()
 {
-	if (Unknown_98("opt01a", "fa_opt01a.ini")) {
+	if (Load_Interface_Mesh("opt01a", "fa_opt01a.ini")) {
 		for (int i = 0; i < 8; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B834B0[i], Unknown_B834D4[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_MAIN", Unknown_B834B0[i]);
@@ -62,10 +62,10 @@ void UIOptionMainClass::Activate()
 }
 
 // 0x5CE480
-void UIOptionMainClass::Unknown_5C()
+void UIOptionMainClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -78,41 +78,41 @@ bool UIOptionMainClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			OptionManagerClass::Instance->Save();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(4);
 			return(true);
 		case 3:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(8);
 			return(true);
 		case 4:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(7);
 			return(true);
 		case 5:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(5);
 			return(true);
 		case 6:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(6);
 			return(true);
 		case 7:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(11);
 			return(true);
 		case 8:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			chat->Unknown_565F30(12);
 			return(true);

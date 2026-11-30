@@ -34,11 +34,11 @@ bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int chi
 			child->Unknown_14(this, slot, child_slot);
 			if (((ClientObjectClass *)child->Unknown04)->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
-				((ClientObjectClass *)child->Unknown04)->Unknown_34(radius);
+				((ClientObjectClass *)child->Unknown04)->Set_Radius(radius);
 			}
 			if (((ClientObjectClass *)Unknown04)->Type != 29) {
 				float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-				((ClientObjectClass *)Unknown04)->Unknown_34(radius);
+				((ClientObjectClass *)Unknown04)->Set_Radius(radius);
 			}
 			return(true);
 		}
@@ -75,11 +75,11 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 			child->Unknown_18(this, slot, child_slot);
 			if (((ClientObjectClass *)child->Unknown04)->Type != 29) {
 				float radius = child->Unknown_725C60(Vector3(0, 0, 0), child->Buffer.Radius);
-				((ClientObjectClass *)child->Unknown04)->Unknown_34(radius);
+				((ClientObjectClass *)child->Unknown04)->Set_Radius(radius);
 			}
 			if (((ClientObjectClass *)Unknown04)->Type != 29) {
 				float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-				((ClientObjectClass *)Unknown04)->Unknown_34(radius);
+				((ClientObjectClass *)Unknown04)->Set_Radius(radius);
 			}
 			return(true);
 		}
@@ -110,7 +110,7 @@ void UnknownB02C90Class::Unknown_725BF0()
 {
 	if (((ClientObjectClass *)Unknown04)->Type != 29) {
 		float radius = Unknown_725C60(Vector3(0, 0, 0), Buffer.Radius);
-		((ClientObjectClass *)Unknown04)->Unknown_34(radius);
+		((ClientObjectClass *)Unknown04)->Set_Radius(radius);
 	}
 }
 

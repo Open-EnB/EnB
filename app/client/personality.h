@@ -40,7 +40,7 @@ public:
 	virtual int Get_Gender() { return(Gender); }				// +0x08 0x78F730  // NAME 2: what it returns
 	virtual const char *Get_Name() const { return(Name); }			// +0x0C 0x78F750  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual const char *Get_Label() const { return(Text.Label); }			// +0x10 0x78F770  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual const char *Get_Desc() { return(Text.Desc); }			// +0x14 0x78F790  // NAME 2: what it returns
+	virtual const char *Get_Description() { return(Text.Desc); }			// +0x14 0x78F790	// NAME 5 thunk probable; was Get_Desc
 	virtual int Get_Speech_Delay() const { return(SpeechDelay); }	// +0x18 0x78F7B0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
 	protected: virtual int Get_Blink_Delay() { return(BlinkDelay); } friend class AvatarClass; public:		// +0x1C 0x78F7D0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Get_Fidget_Delay() const { return(FidgetDelay); }	// +0x20 0x78F7F0  // NAME 2: what it returns  // NAME 5: thunk order confirmed, binary.md 5.11

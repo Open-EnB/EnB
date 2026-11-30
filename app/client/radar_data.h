@@ -34,7 +34,7 @@ public:
 	void Unknown_7BB8C0(int state);						// 0x7BB8C0: 0 none, 1 hovered, 2 targeted (radar_system.cpp)  // NAME 2 [state]: what 0x7BD6E0 / 0x7BD860 pass
 	void Unknown_7BB910();								// 0x7BB910: sets Unknown78 (FAIL_IF '!client', line 201)
 	void Unknown_7BB960();								// 0x7BB960: reads Colors (FAIL_IF '!client', line 209)
-	void Unknown_7BBA90(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object);	// 0x7BBA90: the object's relationship changed  // NAME 2 [event, object]: the event's type, the FAIL_IF
+	void On_Relationship_Changed(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object);	// 0x7BBA90: the object's relationship changed	// NAME 5 thunk probable [event 2, object 2]; was Unknown_7BBA90
 	void Unknown_7BBC00(ClientGroupEvent *event, ClientObjectClass *object);	// 0x7BBC00: the object's group changed  // NAME 2 [event, object]: the event's type, the FAIL_IF
 
 	SpaceClientClass *Peek_SClient() { return((SpaceClientClass *)Unknown_18()); }	// NAME 1: neutral

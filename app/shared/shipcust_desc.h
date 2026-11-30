@@ -86,7 +86,7 @@ public:
 	}
 	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x4F6330 (thunk 0x40C7F2)
 	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x4F6420
-	virtual int Get_Size();								// +0x08 0x4F6510
+	virtual int Get_Encoded_Size();								// +0x08 0x4F6510	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 	virtual bool Write_Short(LinearBuffer *buffer);	// +0x0C 0x4F6530: the name one byte shorter  // NAME 2: what it does
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4F6620  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4F6730  // NAME 2: what it does

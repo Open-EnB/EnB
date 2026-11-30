@@ -78,7 +78,7 @@ UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
 // 0x5DEAE0
 UIPTMisClass::~UIPTMisClass()
 {
-	Unknown_5C();
+	Deactivate();
 	GadgetClass::Destroy(Unknown0B0);
 	Unknown0B0 = NULL;
 	delete Unknown0B4;
@@ -151,7 +151,7 @@ void UIPTMisClass::Activate()
 }
 
 // 0x5DF120
-void UIPTMisClass::Unknown_5C()
+void UIPTMisClass::Deactivate()
 {
 	if (Active) {
 		Unknown_BE67C4->Remove(ListScreen);
@@ -162,7 +162,7 @@ void UIPTMisClass::Unknown_5C()
 			delete *it;
 		}
 		Unknown0B8.clear();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -223,14 +223,14 @@ void UIPTMisClass::Unknown_5DF410()
 	Unknown0CC = Unknown0C8 - index;
 	for (std::vector<UIPTMisRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
 		if (old == row) {
-			(*it)->Mission->Unknown_6CE910(false);
-			(*it)->Request->Unknown_6CE910(false);
-			(*it)->Payout->Unknown_6CE910(false);
+			(*it)->Mission->Set_Has_Focus(false);
+			(*it)->Request->Set_Has_Focus(false);
+			(*it)->Payout->Set_Has_Focus(false);
 		}
 		if (Unknown0CC == row) {
-			(*it)->Mission->Unknown_6CE910(true);
-			(*it)->Request->Unknown_6CE910(true);
-			(*it)->Payout->Unknown_6CE910(true);
+			(*it)->Mission->Set_Has_Focus(true);
+			(*it)->Request->Set_Has_Focus(true);
+			(*it)->Payout->Set_Has_Focus(true);
 		}
 		row++;
 		Unknown696320RecordStruct *record = Unknown0B4->Unknown_6967A0(index++);

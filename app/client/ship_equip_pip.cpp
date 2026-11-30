@@ -155,7 +155,7 @@ ShipEquipPipClass::~ShipEquipPipClass()
 void ShipEquipPipClass::Unknown_542250(const RefCountPtr<RenderObjClass> &robj)
 {
 	if (Proxy->Proxied != robj.Peek()) {
-		Proxy->Unknown_47FF70(robj.Peek());
+		Proxy->Set_Proxied_Object(robj.Peek());
 		Proxy->Set_Transform(Matrix3D::Identity);
 		if (robj) {
 			Vector3 center(0, 0, 0);

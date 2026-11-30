@@ -29,9 +29,9 @@ UIPetitionAvatarPipClass::~UIPetitionAvatarPipClass()
 }
 
 // 0x5D42E0
-void UIPetitionAvatarPipClass::Unknown_5C()
+void UIPetitionAvatarPipClass::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	if (Pip) {
 		Pip->Unknown_7E4350();
 	}

@@ -200,9 +200,9 @@ void BuffGadgetClass::Unknown_AC()
 		if (Unknown_BC > Unknown_B8) {
 			Unknown_BC = 0;
 			Unknown_B8 = 0;
-			Unknown_66C2A0(1.0f);
+			Set_Opacity(1.0f);
 		} else {
-			Unknown_66C2A0(Unknown_BC / Unknown_B8);
+			Set_Opacity(Unknown_BC / Unknown_B8);
 		}
 	} else if (!Info.IsPermanent && left < DurationClass(PulseTime.Time * 1000)) {
 		float speed = (DurationClass(PulseTime.Time * 1000) - left).Get() * 0.0005f;
@@ -212,9 +212,9 @@ void BuffGadgetClass::Unknown_AC()
 			speed = 15.0f;
 		}
 		Unknown_BC += (int)speed * frame_time;
-		Unknown_66C2A0((float)((cos(Unknown_BC) + 1.0) * 0.5));
+		Set_Opacity((float)((cos(Unknown_BC) + 1.0) * 0.5));
 	} else {
-		Unknown_66C2A0(1.0f);
+		Set_Opacity(1.0f);
 		Unknown_B8 = 0;
 		Unknown_BC = 0;
 	}
@@ -346,7 +346,7 @@ void BuffGadgetClass::Unknown_666570()
 **
 **	Forms the client needs: the order's expiry test on Time ('>', duration.h has no operator>); 0x6661F0 computes 'grew'
 **	before the expiry test and compares the old and new BuffRemovalTime after the assignment (as the client does).
-**	RenderObjGadgetClass::Unknown_66C2A0 takes a float (0x665F20 passes the pulse 0..1; ro_funcs.cpp's 0x496240 'opacity').
+**	RenderObjGadgetClass::Set_Opacity takes a float (0x665F20 passes the pulse 0..1; ro_funcs.cpp's 0x496240 'opacity').
 **	0x666570 appends '+' or ' ' through an if / else (the client's two pushes before one call: the tails merged; a ?:
 **	gives neg / sbb). Not matching, the same residue each time: the element's copies 0x665940, its implicit copy
 **	constructor 0x667A60 and _Construct 0x667230 call basic_string::assign where ours inlines it.

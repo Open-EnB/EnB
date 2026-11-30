@@ -34,13 +34,13 @@ public:
 	virtual ~RenderStateClass();									// 0x457D20 (deleting 0x457BB0)
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list) = 0;	// +0x04 (pure: E&B's _purecall 0x9CCD10; 0x458970 clones into list)  // NAME 1 [list]: neutral
 	virtual void Unknown_08(RsTrackClass *owner, int link_id) {}	// +0x08 0x458590 (INIT_RENDER_STATE 47)  // NAME 1 [owner, link_id]: neutral; what 0x460880 passes
-	virtual void Unknown_0C() {}									// +0x0C 0x4585B0  // NAME 1: neutral (D10)
+	virtual void Release_Data() {}									// +0x0C 0x4585B0	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10() { return(true); }						// +0x10 0x4585D0 (the loader thread 0x458150 runs it)  // NAME 1: neutral (D10)
 	virtual void Unknown_14(RsTrackClass *owner) = 0;				// +0x14 (pure; 0x460440 activates through it)  // NAME 1 [owner]: neutral
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x4582E0 (0x460710 deactivates through it)  // NAME 1 [owner]: neutral
 	virtual void Unknown_1C(RsTrackClass *owner);					// +0x1C 0x458330  // NAME 1 [owner]: neutral
 	virtual RenderObjClass *Peek_Render_Object() const { return(NULL); }	// +0x20 0x4585F0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_24(void *value, bool recursive);			// +0x24 0x4582C0 (rs_robj.cpp's 0x45EC90 passes them to Set_User_Data)  // NAME 1 [value, recursive]: Set_User_Data's
+	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x4582C0 (rs_robj.cpp's 0x45EC90 passes them to Set_User_Data)	// NAME 5 thunk confirmed [value 1, recursive 1]; was Unknown_24
 	virtual void Unknown_28(int a, int b) {}						// +0x28 0x458610  // NAME 1 [a, b]: neutral
 	virtual void Unknown_2C(int a, int b) {}						// +0x2C 0x458630  // NAME 1 [a, b]: neutral
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x458350 (rs_robj.cpp's 0x45ECD0 adds seconds to its timer)  // NAME 1 [owner, seconds]: Unknown_45A870's
@@ -52,8 +52,8 @@ public:
 	virtual void Unknown_48(float seconds) {}						// +0x48 0x4586F0 (rs_hanim.cpp's 0x459AA0 fades in over seconds)  // NAME 1 [seconds]: neutral
 	void Unknown_457E10();											// 0x457E10 (flag 4 on, into the list's +0x20 chain)  // NAME 1: neutral (D10)
 	void Unknown_457E90();											// 0x457E90 (flag 4 off, unlinked)  // NAME 1: neutral (D10)
-	void Unknown_457EE0(const char *text);							// 0x457EE0 (copies text into Unknown14)  // NAME 1 [text]: neutral
-	void Unknown_457F60(RenderStateListClass *list);				// 0x457F60 (pushes the chain onto list's Head)  // NAME 1 [list]: neutral
+	void Set_Source_Filename(const char *text);							// 0x457EE0 (copies text into Unknown14)	// NAME 5 thunk probable [text 1]; was Unknown_457EE0
+	void Add_To_List(RenderStateListClass *list);				// 0x457F60 (pushes the chain onto list's Head)	// NAME 5 thunk probable [list 1]; was Unknown_457F60
 	void Unknown_458010();											// 0x458010 (resolves Link from LinkID)  // NAME 1: neutral (D10)
 	void Unknown_458040();											// 0x458040 (waits for the loader thread)  // NAME 1: neutral (D10)
 	void Unknown_4580D0();											// 0x4580D0 (starts the loader thread 0x458150)  // NAME 1: neutral (D10)

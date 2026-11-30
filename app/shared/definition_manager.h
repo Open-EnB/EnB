@@ -99,7 +99,7 @@ public:
 
 
 
-	virtual T *Create(const std::string &name) = 0;			// NAME 2: what it does
+	virtual T *Create_Definition(const std::string &name) = 0;	// NAME 5 thunk probable; was Create: override of the slot the rows name (0x410F91)
 	virtual void Destroy(T *definition)								// NAME 2: what it does
 	{
 		G_ASSERT(false);
@@ -123,7 +123,7 @@ public:
 	{
 		DefinitionMap::iterator find = Definitions.find(name);
 		if (find == Definitions.end()) {
-			T *definition = Create(name);
+			T *definition = Create_Definition(name);
 			if (definition == 0) {
 				return 0;
 			}

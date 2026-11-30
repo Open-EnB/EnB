@@ -55,7 +55,7 @@ class ConstantPositionalStateClass : public PositionalStateClass  // NAME 5: thu
 {
 public:
 	ConstantPositionalStateClass(ConstantPositionalUpdatePacketClass *packet);	// 0x714B50  // NAME 1 [packet]: what the handler passes
-	void Unknown_714D50(ConstantPositionalUpdatePacketClass *packet);	// 0x714D50  // NAME 1 [packet]: what the handler passes
+	void Update(ConstantPositionalUpdatePacketClass *packet);	// 0x714D50	// NAME 5 thunk probable [packet 1]; was Unknown_714D50
 
 	virtual int Get_Type() { return(1); }									// +0x04 0x714BE0
 	virtual Matrix3D Unknown_08(int unknown) { return(Transform); }			// +0x08 0x714C00  // NAME 1 [unknown]: neutral
@@ -100,7 +100,7 @@ class PlanetPositionalStateClass : public UnknownB027A0Class  // NAME 5: thunk o
 {
 public:
 	PlanetPositionalStateClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x715CF0  // NAME 1 [packet, client]: what the handler passes
-	void Unknown_715E60(PlanetPositionalUpdatePacketClass *packet);	// 0x715E60  // NAME 1 [packet]: what the handler passes
+	void Update(PlanetPositionalUpdatePacketClass *packet);	// 0x715E60	// NAME 5 thunk probable [packet 1]; was Unknown_715E60
 
 	virtual int Get_Type() { return(5); }		// +0x04 0x715D90
 

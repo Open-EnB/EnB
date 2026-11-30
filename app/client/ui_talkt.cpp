@@ -89,7 +89,7 @@ TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
 // 0x64B940
 TalkTreeInterface::~TalkTreeInterface()
 {
-	TalkTreeInterface::Unknown_5C();
+	TalkTreeInterface::Deactivate();
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload(FontFile);
 	delete [] FontFile;
@@ -285,7 +285,7 @@ void TalkTreeInterface::Activate()
 }
 
 // 0x64C8D0; D272: the six dead SpeechFile.max_size() reads are not the client's: a budget device (a pool by count, their place is free), with them the temporary string's _Tidy / _Eos and 0x64E640's erase are called and 0x64D100's erase is inlined one level, as the client does (five inline 0x64E640's erase, seven call both)
-void TalkTreeInterface::Unknown_5C()
+void TalkTreeInterface::Deactivate()
 {
 	SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size(); SpeechFile.max_size();	// six dead reads (D272)
 	if (ActiveUI) {
@@ -324,7 +324,7 @@ void TalkTreeInterface::Unknown_5C()
 
 			G_ASSERT(!ActiveUI->Is_Active());
 		} else {
-			ActiveUI->Unknown_5C();
+			ActiveUI->Deactivate();
 			ActiveUI = NULL;
 		}
 	} else {
@@ -339,7 +339,7 @@ void TalkTreeInterface::Unknown_5C()
 	Unknown_64E640();
 	Unknown_64D100();
 	if (Active) {
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 
@@ -626,7 +626,7 @@ void TalkTreeInterface::Unknown_60()
 		int id = sclient->Unknown1138; sclient->Send_Packet(&SelectTalkTreePacketClass(id, response));
 	}
 	if (Unknown158 < 0) {
-		Unknown_5C();
+		Deactivate();
 	}
 	if (!SpeechFile.empty() && !NPCSpeechHandle) {
 		NPCSpeechHandle = Create_Get(SoundLibrary::Play_Dialog(SpeechFile.c_str(), 1));
@@ -642,14 +642,14 @@ void TalkTreeInterface::Unknown_64()
 {
 	if (ActiveUI) {
 		if (Unknown158 != 0) {
-			ActiveUI->Unknown_5C();
+			ActiveUI->Deactivate();
 			ActiveUI = NULL;
-			Unknown_5C();
+			Deactivate();
 		} else if (!ActiveUI->Is_Active()) {
 			if (Unknown164) {
 				Unknown158 = TALK_TREE_QUIT;
 				ActiveUI = NULL;
-				Unknown_5C();
+				Deactivate();
 			} else {
 				Activate();
 				ActiveUI = NULL;
@@ -812,7 +812,7 @@ void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceClass> &ui, bo
 	G_ASSERT(!ActiveUI);
 	ActiveUI = ui;
 	Unknown164 = quit;
-	Unknown_5C();
+	Deactivate();
 	ActiveUI->Unknown_7C(View, true);
 }
 
@@ -940,11 +940,11 @@ bool TalkTreeInterface::Unknown_64EEA0()
 void TalkTreeInterface::Unknown_64EED0()
 {
 	if (ActiveUI) {
-		ActiveUI->Unknown_5C();
+		ActiveUI->Deactivate();
 		ActiveUI = NULL;
-		Unknown_5C();
+		Deactivate();
 	} else if (Active) {
-		Unknown_5C();
+		Deactivate();
 	}
 }
 

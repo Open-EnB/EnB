@@ -190,7 +190,7 @@ bool AvatarDescriptionClass::Read(LinearBuffer *buffer) {
 }
 
 // 0x4BF910
-int AvatarDescriptionClass::Get_Size()
+int AvatarDescriptionClass::Get_Encoded_Size()
 {
 	return(Skeleton.length() + 0xF1);
 }
@@ -769,7 +769,7 @@ std::string &AvatarDescriptionClass::Get_Full_Name(std::string &name) const
 }
 
 // 0x4C1460
-void AvatarDescriptionClass::Unknown_4C1460(const char *name, bool convert)
+void AvatarDescriptionClass::Set_First_Name(const char *name, bool convert)
 {
 	std::string text;
 	if (convert) {
@@ -781,7 +781,7 @@ void AvatarDescriptionClass::Unknown_4C1460(const char *name, bool convert)
 }
 
 // 0x4C15F0
-void AvatarDescriptionClass::Unknown_4C15F0(const char *name, bool convert)
+void AvatarDescriptionClass::Set_Last_Name(const char *name, bool convert)
 {
 	std::string text;
 	if (convert) {

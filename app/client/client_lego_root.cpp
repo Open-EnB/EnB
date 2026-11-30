@@ -64,9 +64,9 @@ void ClientLegoRootClass::Unknown_1C(void)
 	ClientLegoImplClass::Unknown_1C();
 }
 
-void ClientLegoRootClass::Notify_Parent(void)
+void ClientLegoRootClass::On_Radius_Changed(void)
 {
-	Object->Unknown_34(Get_Radius());
+	Object->Set_Radius(Get_Radius());
 }
 
 

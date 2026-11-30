@@ -162,7 +162,7 @@ SlotDataRenderClass::~SlotDataRenderClass()
 
 
 	FAIL_IF(AddedToScene) {
-		Unknown_6A8C40();
+		Remove_From_Scene();
 	}
 	Unknown_495FD0(Mesh, Unknown24, 0);
 	Unknown_6A8A40(0);
@@ -250,7 +250,7 @@ const char *SlotDataRenderClass::Unknown_4C()
 }
 
 // 0x6A89A0
-int SlotDataRenderClass::Unknown_30(int level)
+int SlotDataRenderClass::Set_Sort_Level(int level)
 {
 	Unknown_496730(Mesh, level - 1, false);
 	return(level);
@@ -281,7 +281,7 @@ void SlotDataRenderClass::Unknown_6A8A40(TextureClass *texture)
 }
 
 // 0x6A8AB0
-void SlotDataRenderClass::Unknown_6A8AB0(bool on)
+void SlotDataRenderClass::Set_Mask(bool on)
 {
 	if (Mask) {
 		if (on) {
@@ -317,7 +317,7 @@ void SlotDataRenderClass::Add_To_Scene(SceneClass *scene)
 	Update_Render(true);
 }
 // 0x6A8C40
-void SlotDataRenderClass::Unknown_6A8C40()
+void SlotDataRenderClass::Remove_From_Scene()
 {
 	if (AddedToScene) {
 		RenderObjClass *robj = Container;
@@ -352,7 +352,7 @@ void SlotDataRenderClass::Unknown_6A8D00(SlotDataRenderClass *icon)
 	FAIL_IF(!his) return;
 
 	mine->Add_Sub_Object_To_Bone(his, Unknown1C);
-	icon->Unknown_30(Mesh->Get_Sort_Level() - 1);
+	icon->Set_Sort_Level(Mesh->Get_Sort_Level() - 1);
 	icon->IsSubIcon = true;
 }
 
@@ -383,7 +383,7 @@ void SlotDataRenderClass::Unknown_6A8EC0()
 }
 
 // 0x6A8F00
-void SlotDataRenderClass::Unknown_6A8F00(RenderObjClass *robj)
+void SlotDataRenderClass::Add_Sub_Object(RenderObjClass *robj)
 {
 
 
@@ -413,7 +413,7 @@ void SlotDataRenderClass::Unknown_6A8F00(RenderObjClass *robj)
 }
 
 // 0x6A8FE0
-void SlotDataRenderClass::Unknown_6A8FE0(RenderObjClass *robj)
+void SlotDataRenderClass::Remove_Sub_Object(RenderObjClass *robj)
 {
 
 

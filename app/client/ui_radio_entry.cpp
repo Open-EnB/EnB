@@ -33,14 +33,14 @@ UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
 UIRadioEntryClass::~UIRadioEntryClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5E63C0
 void UIRadioEntryClass::Unknown_54()
 {
-	if (Unknown_98("cht04", "cht04.ini")) {
+	if (Load_Interface_Mesh("cht04", "cht04.ini")) {
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B853D0[i], NULL);
 		}
@@ -81,10 +81,10 @@ void UIRadioEntryClass::Activate()
 }
 
 // 0x5E66E0
-void UIRadioEntryClass::Unknown_5C()
+void UIRadioEntryClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -134,7 +134,7 @@ bool UIRadioEntryClass::Process_Input(int key)
 			if (ConfirmGadget) {
 				ConfirmGadget->Unknown_74(false);
 			}
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -187,20 +187,20 @@ void UIRadioEntryClass::Unknown_5E6A20(int key)
 		case 0:
 		case 1:
 			if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(3);
 				}
 			} else if (key == 5) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				Unknown_5E6EC0();
 			}
 			break;
 		case 2:
 			if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(8);
@@ -307,7 +307,7 @@ void UIRadioEntryClass::Unknown_5E70A0()
 		packet.Unknown34 = std::string(PasswordGadget->Get_Text());
 		packet.Unknown24 = chat->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);
-		Unknown_5C();
+		Deactivate();
 		Closed = 1;
 		return;
 	}

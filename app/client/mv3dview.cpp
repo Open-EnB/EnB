@@ -75,10 +75,10 @@ void Movie3DViewClass::Init()
 		int ship = INI.Get_Int(Movie->Section, "Ship", 0);
 		if (ship >= 0) {
 			RenderObjClass *model = Client->Get_Avatar()->Get_Render_Object();
-			Ship->Unknown_47FF70(model);
+			Ship->Set_Proxied_Object(model);
 			Ship->Set_LOD_Level(model->Get_LOD_Count() - 1);
 			model->Release_Ref();
-			Meshes[ship]->Unknown_5B9100("Ship", Ship);
+			Meshes[ship]->Attach_Object("Ship", Ship);
 		}
 		CameraMesh = INI.Get_Int(Movie->Section, "Camera", 0);
 		char section[256];
@@ -109,7 +109,7 @@ Movie3DViewClass::~Movie3DViewClass()
 	delete Sounds;
 	Light->Release_Ref();
 	delete Settings;
-	Ship->Unknown_47FF70(NULL);
+	Ship->Set_Proxied_Object(NULL);
 	Ship->Release_Ref();
 }
 
@@ -185,7 +185,7 @@ void Movie3DViewClass::Process()
 {
 	int i = Meshes.Count();
 	while (i--) {
-		Meshes[i]->Unknown_5B9410();
+		Meshes[i]->Process();
 	}
 	UIViewClass::Process();
 	Unknown_7F06C0();
@@ -571,7 +571,7 @@ void Movie3DViewClass::Unknown_7F0460()
 void Movie3DViewClass::Unknown_7F06C0()
 {
 	if (CameraMesh >= 0) {
-		Matrix3D tm = Meshes[CameraMesh]->Unknown_5B9210("camera");
+		Matrix3D tm = Meshes[CameraMesh]->Get_Bone_Transform("camera");
 		tm.Rotate_Y(DEG_TO_RADF(-90.0f));
 		tm.Rotate_Z(DEG_TO_RADF(-90.0f));
 		Camera->Set_Transform(tm);

@@ -150,7 +150,7 @@ bool RadarSystemDataCacheClass::Get_Is_Targetable()
 	if (IsTargetableValid) return(IsTargetable);
 
 	FAIL_IF(!ClientObject) return(false);
-	IsTargetable = ClientObject->Unknown_6F5980();
+	IsTargetable = ClientObject->Is_Targetable();
 	IsTargetableValid = true;
 	return(IsTargetable);
 }

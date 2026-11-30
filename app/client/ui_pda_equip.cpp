@@ -236,7 +236,7 @@ void UIPdaEquipClass::Activate()
 	if (attach) {
 		ShipPip->Unknown_7BACD0(attach, false);
 		UIViewClass *view = View;
-		ShipPip->Unknown_7BB080(view, 0x9C4, attach->Get_Sort_Level() + 1);
+		ShipPip->Add_To_View(view, 0x9C4, attach->Get_Sort_Level() + 1);
 	}
 	if (Client) {
 		ClientObjectClass *ship = Client->Get_Ship();
@@ -255,10 +255,10 @@ void UIPdaEquipClass::Activate()
 
 
 // @0x5D20E0
-void UIPdaEquipClass::Unknown_5C()
+void UIPdaEquipClass::Deactivate()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	if (Active) { ShipPip->Hide(); UIInvClass::Unknown_5C(); }
+	if (Active) { ShipPip->Hide(); UIInvClass::Deactivate(); }
 }
 
 

@@ -33,7 +33,7 @@ public:
 	virtual ~UIPTermClass();							// 0x5DDEF0 (deleting 0x5DDEC0)
 	virtual void Unknown_54();							// 0x5DE030 (makes the three pages)
 	virtual void Activate();							// 0x5DE230 (opens: the 'icl01a' animation, the missions page)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5DE350 (closes)
+	virtual void Deactivate();							// 0x5DE350 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5DE410 (every frame)
 	virtual bool Process_Input(int key);					// 0x5DE480 (the buttons: 1..3 a page, 4 exit)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceClass's, then the pages')  // NAME 1 [view, arg]: InterfaceClass's

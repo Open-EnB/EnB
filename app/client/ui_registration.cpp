@@ -400,10 +400,10 @@ void RegistrationInterface::Unknown_5F1660()
 	Unknown1B8 = NULL;
 	Unknown1B4 = NULL;
 	RegistrationUnknown1ACClass::Unknown_7CF190();
-	Unknown_5C();
-	InterfaceClass::Unknown_5C();
+	Deactivate();
+	InterfaceClass::Deactivate();
 	Unknown_5F3600();
-	UnknownBC->Unknown_67A670();
+	UnknownBC->Remove_Narrator();
 	UnknownBC->Unknown_67A9B0(0);
 	UnknownBC->Unknown_67A9B0(3);
 	WW3DAssetManager::Get_Instance()->Free_Assets();
@@ -677,33 +677,33 @@ void RegistrationInterface::Unknown_5F2280()
 		int button = UnknownBC->Get_Unknown34()->Unknown_5890B0("YES_NO");
 		if (button != 0) {
 			if (button == 1) {
-				UnknownBC->Get_Unknown34()->Unknown_5C();
+				UnknownBC->Get_Unknown34()->Deactivate();
 				Unknown119 = false;
 				Unknown_5F1660();
-				UnknownC0->Unknown_6C();
+				UnknownC0->Quit();
 			} else {
-				UnknownBC->Get_Unknown34()->Unknown_5C();
+				UnknownBC->Get_Unknown34()->Deactivate();
 				Unknown119 = false;
 			}
 		}
 		button = UnknownBC->Get_Unknown34()->Unknown_5890B0("OK");
 		if (button != 0) {
-			UnknownBC->Get_Unknown34()->Unknown_5C();
+			UnknownBC->Get_Unknown34()->Deactivate();
 			Unknown119 = false;
 			Unknown_5F1660();
-			UnknownC0->Unknown_6C();
+			UnknownC0->Quit();
 		}
 	}
 	if (Unknown11A) {
 		int button = UnknownBC->Get_Unknown34()->Unknown_5890B0("YES_NO");
 		if (button != 0) {
 			if (button == 1) {
-				UnknownBC->Get_Unknown34()->Unknown_5C();
+				UnknownBC->Get_Unknown34()->Deactivate();
 				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown11A = false;
-				UnknownC0->Unknown_6C();
+				UnknownC0->Quit();
 			} else {
-				UnknownBC->Get_Unknown34()->Unknown_5C();
+				UnknownBC->Get_Unknown34()->Deactivate();
 				Unknown11A = false;
 			}
 		}
@@ -1266,8 +1266,8 @@ void RegistrationInterface::Unknown_5F3600()
 // @0x5F3770 (cases in jump table 0x5F7214's layout order; case 0xC country block in client order, card-type loop exits on end(), D272 UnknownD8.begin() x4 before case 0xD tutorial + x4 post-return)
 void RegistrationInterface::Unknown_5F3770(int state)
 {
-	Unknown_5C();
-	InterfaceClass::Unknown_5C();
+	Deactivate();
+	InterfaceClass::Deactivate();
 	Unknown_5F3600();
 	if (state == 0x18) {
 		UnknownD4 = 0x18;
@@ -1385,7 +1385,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 10:
 			{
 				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Unknown5C.c_str(), 0, 0, Unknown_BE5DAC, Unknown_B85ED0);
-				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Unknown_5F98C0(1900, Unknown124.tm_year + 1900);
+				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Unknown124.tm_year + 1900);
 				if (Unknown3C4.Unknown7E > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", (int)Unknown3C4.Unknown7E); Unknown108[0x16].Combo->Select_Text(buffer);
 				} else {
@@ -1399,7 +1399,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(0x18, "RADIO_FEMALE", 0, 0, 1, false);
 				Unknown_5F3250((Unknown3C4.Unknown58 != 0) + 0x17);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
-				Unknown_5F9700();
+				Fill_Country_Combo();
 				if (Unknown3C4.Unknown80.size() != 0) {
 					Unknown108[0x19].Combo->Select_Text(Unknown3C4.Unknown80.c_str());
 				} else {
@@ -1485,7 +1485,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Unknown84.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
 				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, Unknown_BE5DD0,0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
-				Unknown_5F9700();
+				Fill_Country_Combo();
 				if (!Unknown478.Unknown64.empty()) {
 					Unknown108[0x19].Combo->Select_Text(Unknown478.Unknown64.c_str());
 					Unknown108[0x19].Combo->Enable(0);
@@ -1516,7 +1516,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
 				if (Unknown478.UnknownE8 > 0) { Unknown108[0x14].Combo->Select(Unknown478.UnknownE8 - 1); } else { Unknown108[0x14].Combo->Select(0); }
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
-				Unknown_5F98C0(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
+				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
 				if (Unknown478.UnknownEC > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
 					Unknown108[0x16].Combo->Select_Text(buffer);
@@ -1687,7 +1687,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.UnknownD8.c_str(),0x24,0,Unknown_BE5DB0,0);
 				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.UnknownB8.c_str(),0,0,Unknown_BE5DC0, 0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
-				Unknown_5F9700();
+				Fill_Country_Combo();
 				if (!Unknown478.Unknown64.empty()) { Unknown108[0x19].Combo->Select_Text(Unknown478.Unknown64.c_str()); Unknown108[0x19].Combo->Enable(0); }
 				else if (Unknown3C4.Unknown80.size() != 0) { Unknown108[0x19].Combo->Select_Text(Unknown3C4.Unknown80.c_str()); Unknown108[0x19].Combo->Enable(0); }
 				else { G_ASSERT(0);
@@ -1719,7 +1719,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
 				if (Unknown478.UnknownE8 > 0) { Unknown108[0x14].Combo->Select(Unknown478.UnknownE8 - 1); } else { Unknown108[0x14].Combo->Select(0); }
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
-				Unknown_5F98C0(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
+				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
 				if (Unknown478.UnknownEC > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
 					Unknown108[0x16].Combo->Select_Text(buffer);
@@ -2100,7 +2100,7 @@ void RegistrationInterface::Unknown_5F9460()
 }
 
 // @0x5F9700
-void RegistrationInterface::Unknown_5F9700()
+void RegistrationInterface::Fill_Country_Combo()
 {
 	for (std::vector<StringClass>::iterator it = UnknownAC.begin(); it != UnknownAC.end(); it++) {
 		Unknown108[0x19].Combo->Add_Item(*it);
@@ -2108,7 +2108,7 @@ void RegistrationInterface::Unknown_5F9700()
 }
 
 // @0x5F98C0
-void RegistrationInterface::Unknown_5F98C0(int from, int to)
+void RegistrationInterface::Fill_Year_Combo(int from, int to)
 {
 	for (int i = from; i <= to; i++) {
 		char text[6];
@@ -2576,7 +2576,7 @@ std::string RegistrationInterface::Unknown_5FB330(std::string str)
 }
 
 // @0x5FB540
-std::string RegistrationInterface::Unknown_5FB540(std::string str)
+std::string RegistrationInterface::Strip_Spaces(std::string str)
 {
 	std::string copy = str;
 	for (std::string::iterator it = copy.begin(); it != copy.end(); ) {
@@ -3069,7 +3069,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			char *username = UnknownF8[10].Gadget->Get_Text();
 			Unknown248 = username;
 			delete username;
-			Unknown248 = Unknown_5FB540(Unknown248);
+			Unknown248 = Strip_Spaces(Unknown248);
 			if (Unknown248.size() < 4) {
 				Unknown_5FB7A0(this, "Please enter a valid Username.\nUsernames must be at least %d characters long.", 4);
 				return;
@@ -3103,7 +3103,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			Unknown1E8 = password;
 			delete username;
 			delete password;
-			Unknown1D8 = Unknown_5FB540(Unknown1D8);
+			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
 				goto bad_login;
 			}
@@ -3154,7 +3154,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			delete username;
 			delete password;
 			delete retype;
-			Unknown1D8 = Unknown_5FB540(Unknown1D8);
+			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
 				goto bad_login;
 			}
@@ -3194,7 +3194,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			Unknown208 = password;
 			delete username;
 			delete password;
-			Unknown1D8 = Unknown_5FB540(Unknown1D8);
+			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown1D8.size() < 4 || Unknown208.size() < 4) {
 				goto bad_login;
 			}
@@ -3276,7 +3276,7 @@ bad_login:
 
 
 			Unknown1D8 = Unknown3C4.Unknown00[selected - 0xD];
-			Unknown1D8 = Unknown_5FB540(Unknown1D8);
+			Unknown1D8 = Strip_Spaces(Unknown1D8);
 			if (Unknown_5FA900()) {
 				return;
 			}

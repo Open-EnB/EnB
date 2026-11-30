@@ -70,7 +70,7 @@ void PLandCameraControllerClass::Start()
 
 	FAIL_IF(!effect) return;
 
-	UnaryEffectClass *source = effect->Unknown_10();
+	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Client->AvatarID);
 	} else {
@@ -83,7 +83,7 @@ void PLandCameraControllerClass::Start()
 // @0x794970
 void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	if (Client->Unknown10BC - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(0x0E);
 		*mode = 2;
@@ -95,7 +95,7 @@ void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *
 // @0x7949F0
 void PLandCameraControllerClass::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 	ClientObjectClass *ship = Client->Get_Avatar();
 	FAIL_IF(!ship) {
 		return;
@@ -161,7 +161,7 @@ void PLandCameraControllerClass::Unknown_794A90()
 	{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
 	Unknown0C->Unknown14 = true;
 	Unknown0C->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 
 	Unknown718510Class *state = new Unknown718510Class(Client->Unknown10BC, Client->Unknown10BC + 4000, configured_up, up_dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();

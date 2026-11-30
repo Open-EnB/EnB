@@ -29,10 +29,10 @@ float ClientProximityObjectClass::Get_Radius()
 }
 
 // 0x70DCF0
-void ClientProximityObjectClass::Unknown_34(float value)
+void ClientProximityObjectClass::Set_Radius(float value)
 {
 	DynamicObjectClass::Unknown04 = value;
-	ClientObjectClass::Unknown_34(value);
+	ClientObjectClass::Set_Radius(value);
 }
 
 // 0x70DD20
@@ -132,7 +132,7 @@ unsigned ClientProximityObjectClass::Unknown_Dyn1C()
 }
 
 // 0x70E220
-int ClientProximityObjectClass::Unknown_Dyn20()
+int ClientProximityObjectClass::Get_Type()
 {
 	return(Type);
 }

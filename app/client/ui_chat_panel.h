@@ -39,14 +39,14 @@ public:
 	ChatPanelInterface(SpaceClientClass *client);					// 0x561DD0
 	virtual ~ChatPanelInterface();						// 0x562410
 	virtual void Unknown_54();							// 0x5629E0 (the set-up)
-	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x563060 (the combo released, the chat window deactivated)
+	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// 0x563060 (the combo released, the chat window deactivated)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x5630B0 (every frame)
 	virtual void Unknown_64();							// 0x563260 (empty)
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 1 [view, arg]: intrface.h's
 	virtual void Unknown_70(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 2 builder [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
 	bool Unknown_5638E0(int key);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 [key]: neutral
@@ -91,7 +91,7 @@ public:
 	void Unknown_56B700();								// 0x56B700: the chat requests sent ('RestrictedStatus'), once
 	void Unknown_56BA40(bool on);						// 0x56BA40 (SpaceClientClass's Do_Frame, when the lag changes)  // NAME 1 [on]: what Do_Frame passes
 	bool Unknown_56BA80();								// 0x56BA80
-	void Unknown_56BAA0(bool show, const char *text);	// 0x56BAA0 (FAIL_IF '!font' l.2297; 0x74E710: 1 and the message)  // NAME 1 [show, text]: what 0x74E710 passes
+	void Show_Message_Button(bool show, const char *text);	// 0x56BAA0 (FAIL_IF '!font' l.2297; 0x74E710: 1 and the message)	// NAME 5 thunk probable [show 1, text 1]; was Unknown_56BAA0
 	void Unknown_56BEF0();								// 0x56BEF0 (FAIL_IF '!sclient' l.2326): talk to the main view's target
 	void Unknown_56C0C0();								// 0x56C0C0 (G_ASSERT 'false' l.2377: 'DefaultChatWindow')
 	void Unknown_56C180(int window);					// 0x56C180  // NAME 1 [window]: neutral

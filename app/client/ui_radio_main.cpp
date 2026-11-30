@@ -33,14 +33,14 @@ UIRadioMainClass::~UIRadioMainClass()
 {
 	if (Active) {
 		Unknown_5EA260(false);
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5E96F0
 void UIRadioMainClass::Unknown_54()
 {
-	if (Unknown_98("cht01", "cht01.ini")) {
+	if (Load_Interface_Mesh("cht01", "cht01.ini")) {
 		for (int i = 0; i < 4; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B85774[i], NULL);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_RADIO_MAIN", Unknown_B85774[i]);
@@ -64,11 +64,11 @@ void UIRadioMainClass::Activate()
 }
 
 // 0x5E9860
-void UIRadioMainClass::Unknown_5C()
+void UIRadioMainClass::Deactivate()
 {
 	if (Active) {
 		Unknown_5EA260(false);
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -78,7 +78,7 @@ bool UIRadioMainClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -98,7 +98,7 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (key == 2) {
 				Unknown_5EA7F0();
@@ -113,7 +113,7 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			}
 			break;
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (key == 2) {
 				if (chat) {
@@ -126,7 +126,7 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			break;
 		case 2:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(2);
@@ -135,11 +135,11 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			break;
 		case 3:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				Unknown_5EA550();
 			} else if (key == 4) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(9);

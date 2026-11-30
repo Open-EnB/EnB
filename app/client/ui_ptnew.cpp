@@ -99,7 +99,7 @@ UIPTNewClass::UIPTNewClass(UIViewClass *view, LayerClass *layer) :
 // 0x5DFBB0
 UIPTNewClass::~UIPTNewClass()
 {
-	Unknown_5C();
+	Deactivate();
 	ListScreen->Release_Ref();
 	DescScreen->Release_Ref();
 	GadgetClass::Destroy(Unknown0B0);
@@ -172,7 +172,7 @@ void UIPTNewClass::Activate()
 }
 
 // 0x5E0180
-void UIPTNewClass::Unknown_5C()
+void UIPTNewClass::Deactivate()
 {
 	if (Active) {
 		Unknown_BE67C4->Remove(ListScreen);
@@ -183,7 +183,7 @@ void UIPTNewClass::Unknown_5C()
 			delete *it;
 		}
 		Unknown0B8.clear();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -244,14 +244,14 @@ void UIPTNewClass::Unknown_5E0470()
 	Unknown0CC = Unknown0C8 - index;
 	for (std::vector<UIPTNewRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
 		if (old == row) {
-			(*it)->Date->Unknown_6CE910(false);
-			(*it)->Location->Unknown_6CE910(false);
-			(*it)->Title->Unknown_6CE910(false);
+			(*it)->Date->Set_Has_Focus(false);
+			(*it)->Location->Set_Has_Focus(false);
+			(*it)->Title->Set_Has_Focus(false);
 		}
 		if (Unknown0CC == row) {
-			(*it)->Date->Unknown_6CE910(true);
-			(*it)->Location->Unknown_6CE910(true);
-			(*it)->Title->Unknown_6CE910(true);
+			(*it)->Date->Set_Has_Focus(true);
+			(*it)->Location->Set_Has_Focus(true);
+			(*it)->Title->Set_Has_Focus(true);
 		}
 		row++;
 		Unknown696810RecordStruct *record = Unknown0B4->Unknown_696C60(index++);

@@ -460,7 +460,7 @@ void FontSys::Unknown_6CE7D0(int unknown)
 }
 
 // 0x6CE910: on while the box has the focus (Unknown44C: which of Colors the text uses); a change redraws the text.
-void FontSys::Unknown_6CE910(bool on)
+void FontSys::Set_Has_Focus(bool on)
 {
 	int old = Unknown44C;
 	Unknown44C = (on != false);

@@ -17,7 +17,7 @@
 #include <malloc.h>
 #include "ww3d.h"			// WW3D::Unknown_Restore_Device (0x9179D0): the device check
 #include <string>	// the client object ends with <string>'s guard 0x4441B0 (CRT entry 16)
-unsigned int Unknown_Get_Ticks();		// the aux-data clock 0x4A3B40 (unknown_root.h)
+unsigned int Get_Milliseconds();		// the aux-data clock 0x4A3B40 (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 bool Unknown_42EA80(KernelEventClass *event);	// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
 void Unknown_42E8A0(KernelEventClass *event);	// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
 
@@ -26,7 +26,7 @@ KernelClass *KernelClass::Instance = NULL;
 // ------------------------------------------------------------------------ KernelTaskClass
 
 // 0x443020
-bool KernelTaskClass::Is_Focused()
+bool KernelTaskClass::Has_Focus()
 {
 	if (Kernel != NULL) {
 		return Kernel->Is_Focus(this) ? true : false;
@@ -129,7 +129,7 @@ bool KernelClass::Shutdown()
 	for (std::list<KernelTaskClass *>::iterator it = Tasks.begin(); it != Tasks.end(); ++it) {
 		KernelTaskClass *task = *it;
 		task->Shutdown();
-		if (task->Delete_On_Remove()) {
+		if (task->Should_Delete()) {
 			delete task;
 		}
 	}
@@ -208,7 +208,7 @@ bool KernelClass::Remove_Task(KernelTaskClass *task)
 		Tasks.remove(task); Tasks.size();	// the dead size() (D40) leaves the iterator's operator++(int) 0x444190 out of line, as the client calls it
 	}
 	task->Kernel = NULL;
-	if (task->Delete_On_Remove()) {
+	if (task->Should_Delete()) {
 		if (task == Running_Task) {
 
 
@@ -285,7 +285,7 @@ bool KernelClass::Run_One_Cycle()
 		return true;
 	}
 	Iterator = Tasks.begin();
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	int sleep = 0x7FFFFFFF;
 	for (; Iterator != Tasks.end(); ++Iterator) {
 		Running_Task = *Iterator;
@@ -298,7 +298,7 @@ bool KernelClass::Run_One_Cycle()
 	if (sleep > 0) {
 		WWPROFILE("Kernel::Sleep");
 		Sleep(sleep);
-		now = Unknown_Get_Ticks();
+		now = Get_Milliseconds();
 	}
 	for (Iterator = Tasks.begin(); Iterator != Tasks.end();) {
 		Running_Task = *Iterator;
@@ -331,7 +331,7 @@ bool KernelClass::Run_One_Cycle()
 				delete Pending_Delete;
 				Pending_Delete = NULL;
 			}
-			now = Unknown_Get_Ticks();
+			now = Get_Milliseconds();
 		}
 		if (Running_Task != NULL) {
 			Iterator++;

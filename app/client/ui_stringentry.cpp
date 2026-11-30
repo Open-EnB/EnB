@@ -57,7 +57,7 @@ void UIPTradeCreditsClass::Unknown_54()
 		Unknown_496AE0(robj.Peek(), 0);
 		Unknown0B0[i] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown0B0[i], i + 1, View, 1, 0);
-		Unknown0B0[i]->Unknown_65FFA0(-1001);
+		Unknown0B0[i]->Set_Sort_Order(-1001);
 		GadgetClass::Set_Tooltip(Unknown0B0[i], "UI_STRINGENTRY", Unknown_B8BA54[i]);
 	}
 	RefCountPtr<RenderObjClass> model = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name("TEXT_BOX"));
@@ -92,7 +92,7 @@ void UIPTradeCreditsClass::Activate()
 }
 
 // 0x649F70
-void UIPTradeCreditsClass::Unknown_5C()
+void UIPTradeCreditsClass::Deactivate()
 {
 	if (Active) {
 		if (Unknown0AC) {
@@ -101,7 +101,7 @@ void UIPTradeCreditsClass::Unknown_5C()
 		for (int i = 0; i < 4; i++) {
 			Unknown0B0[i]->Enable(false);
 		}
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 	}
 }
 

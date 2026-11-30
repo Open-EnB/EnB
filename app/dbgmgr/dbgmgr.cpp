@@ -10,13 +10,13 @@
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC000 (message.h)
 void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC130 (message.h)
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (message.h)
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock (unknown_root.h)
+unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 void Unknown_509C40(int type, const char *buf);	// NAME 1 [Unknown_509C40]: the log's output (WWDebug's handler 0x509C10 and the print forms)
 
 struct DbgStepStruct {			// NAME 1 [DbgStepStruct]: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
 	char Name[80];				// +0x00 Begin_Step's text
-	unsigned int Start;			// +0x50 Unknown_Get_Ticks at Begin_Step (0 with Timing off)
-	unsigned int End;			// +0x54 0 at Begin_Step; End_Step puts Unknown_Get_Ticks here (0x50A43B)  // NAME 2 [End]: its use
+	unsigned int Start;			// +0x50 Get_Milliseconds at Begin_Step (0 with Timing off)
+	unsigned int End;			// +0x54 0 at Begin_Step; End_Step puts Get_Milliseconds here (0x50A43B)  // NAME 2 [End]: its use
 	int Depth;					// +0x58 Unknown_BE59C4 at Begin_Step
 };
 
@@ -145,7 +145,7 @@ void Unknown_Debug_Begin_Step(const char *buf)
 	strncpy(step.Name, buf, sizeof(step.Name));
 	step.Name[sizeof(step.Name) - 1] = 0;
 	if (Timing) {
-		step.Start = Unknown_Get_Ticks();
+		step.Start = Get_Milliseconds();
 	} else {
 		step.Start = 0;
 	}
@@ -163,7 +163,7 @@ void Unknown_Debug_End_Step(const char *buf)
 	DbgStepStruct step = DbgStepDeque::Steps.back();
 	DbgStepDeque::Steps.pop_back();
 	if (Timing) {
-		step.End = Unknown_Get_Ticks();
+		step.End = Get_Milliseconds();
 	}
 	if (Timing) {
 		Unknown_Debug_Printf("%s [done %s] (%u ms)", buf, step.Name, step.End - step.Start);

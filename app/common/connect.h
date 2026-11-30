@@ -181,13 +181,13 @@ public:
 	unsigned short Get_Port();										// 0x822200: the listener's  // NAME 2: what it does
 	void Set_Name(const char *name);								// 0x822220  // NAME 2: what it does
 	void Set_Listener(ConnectionSourceClass *listener);			// 0x822290 (inlined in the destructor with 0)  // NAME 2: what it does
-	void Accept_New(std::list<ConnectionClass *> *accepted);		// 0x822300: adds the listener's new connections  // NAME 2: what it does
+	void Accept_Connections(std::list<ConnectionClass *> *accepted);		// 0x822300: adds the listener's new connections	// NAME 5 thunk probable; was Accept_New
 	bool Set_Unknown05(ConnectionClass *connection, bool on);		// 0x822660: returns the old value
 	bool Remove_Connection(ConnectionClass *connection);			// 0x8226D0  // NAME 2: what it does
 	bool Add_Unwrapped(BufferedConnectionClass *connection);			// 0x822790: adds it as it is (no caller)  // NAME 2: what it does
 	bool Destroy_Connection(ConnectionClass *connection);			// 0x822A00: removes, disconnects and deletes it  // NAME 2: what it does
 	bool Destroy_All();											// 0x822AD0 (inlined in the destructor)  // NAME 2: what it does
-	bool Remove_Dead(std::list<ConnectionClass *> *removed);		// 0x822B50: deletes the dead connections (not flagged +0x05)  // NAME 2: what it does
+	bool Remove_Dead_Connections(std::list<ConnectionClass *> *removed);		// 0x822B50: deletes the dead connections (not flagged +0x05)	// NAME 5 thunk probable; was Remove_Dead
 	bool Is_Managed(ConnectionClass *connection);					// 0x822C80  // NAME 2: what it does
 	bool Add_Connection(ConnectionClass *connection);				// 0x822CC0: wraps it (peek, and logging or statistics)  // NAME 2: what it does
 

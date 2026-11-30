@@ -26,6 +26,6 @@ void Unknown_6832C0(void);															// NAME 1 [Unknown_6832C0]: deffont.cpp
 void Unknown_683940(void);															// NAME 1 [Unknown_683940]: deffont.cpp's shut-down
 void * Load_Alloc_Data(char const * filename);										// NAME 2 [Load_Alloc_Data]: Westwood's name for the whole-file load (wwlib's Load_Alloc_Data(FileClass &))
 unsigned char * Unknown_683AC0(float val_norm, int type, unsigned char * remap);	// NAME 1 [Unknown_683AC0]: neutral (D10)
-void Unknown_684E00(void);															// NAME 1 [Unknown_684E00]: loads fontpal.pcx into Unknown_B8F870
+void Load_Default_Palette(void);	// NAME 5 thunk probable; was Unknown_684E00: loads fontpal.pcx into Unknown_B8F870
 
 #endif

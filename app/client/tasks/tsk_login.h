@@ -101,7 +101,7 @@ public:
 	virtual int Get_Interval();							// +0x34 0x767D70
 	virtual void Pre_Run();								// +0x38 0x767DA0
 	virtual void Render();								// +0x3C 0x767EE0
-	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x767580
+	virtual bool Should_Delete() { return true; }	// +0x44 0x767580	// NAME 5 thunk confirmed; was Delete_On_Remove
 	virtual void Unknown_48(AvatarDescriptionClass *a, ShipCustDescClass *b, int galaxy, bool c);	// +0x48 0x7689E0 (the FAIL_IF 'Galaxies.empty()'): sends the character creation
 	virtual bool Unknown_4C();							// +0x4C 0x768B00: the ticket step
 	virtual void Unknown_50();							// +0x50 0x7683F0
@@ -111,7 +111,7 @@ public:
 	virtual void Set_Step(int step, bool force);		// +0x60 0x7694D0: not past step 16 unless forced  // NAME 1: what it does
 	virtual bool Unknown_64();							// +0x64 0x7698E0
 	virtual void Process_Packets();						// +0x68 0x7683A0: the global connection's  // NAME 1: what it does
-	virtual void Unknown_6C();							// +0x6C 0x769360
+	virtual void Quit();							// +0x6C 0x769360	// NAME 5 thunk probable; was Unknown_6C
 	virtual void Create_Character_View();				// +0x70 0x769D60  // NAME 1: what it does
 
 	int Get_Selected() { return(Selected); }			// 0x55D860 (out of line in ui_avsel.cpp's window, called by its 0x55D060)  // NAME 1: what it returns

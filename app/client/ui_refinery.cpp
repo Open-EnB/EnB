@@ -93,7 +93,7 @@ UIRefineryClass::~UIRefineryClass()
 {
 	G_ASSERT(State == UI_CLOSED);
 	if (Unknown0B0) {
-		Unknown0B0->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Unknown0B0->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	Unknown0B4 = NULL;
 	Unknown0B8 = NULL;
@@ -123,7 +123,7 @@ void UIRefineryClass::Unknown_54()
 	GadgetClass::Set_Tooltip(Unknown0BC[3], "UI_REFINE", "ICON_STACK");
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 	Unknown0B0 = new GadgetSlider(false, &Layer);
-	Unknown0B0->Unknown_66E460(Unknown_497300(InterfaceMesh->Peek_Object()), 0, 1);
+	Unknown0B0->Attach(Unknown_497300(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
 	Unknown_5BB4F0(Unknown0B0);
 	Unknown0B4 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
@@ -185,21 +185,21 @@ void UIRefineryClass::Activate()
 }
 
 // @0x5EC570
-void UIRefineryClass::Unknown_5C()
+void UIRefineryClass::Deactivate()
 {
 	State = UI_CLOSED;
 	Unknown0AC->Unknown_69DC60();
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Refinery_Player_Id(sclient), 0));
 	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Refinery_Player_Id(sclient), 0));
-	Unknown0B4->Unknown_5C();
-	Unknown0B8->Unknown_5C();
+	Unknown0B4->Deactivate();
+	Unknown0B8->Deactivate();
 	if (Unknown0AFC) {
 		sclient->PDAWindow->Unknown_695A00(0, 1);
 	}
 	Unknown0AEC = 0;
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	sclient->Unknown_744560(0x1E);
 }
 
@@ -407,9 +407,9 @@ void UIRefineryClass::Unknown_5ECCE0(int row)
 void UIRefineryClass::Unknown_5ECDD0(int row)
 {
 	if (Unknown0AF8 == Unknown0AE0 + row) {
-		Unknown0F4[row]->Unknown_6CE910(true);
+		Unknown0F4[row]->Set_Has_Focus(true);
 	} else {
-		Unknown0F4[row]->Unknown_6CE910(false);
+		Unknown0F4[row]->Set_Has_Focus(false);
 	}
 }
 
@@ -480,14 +480,14 @@ void UIRefineryClass::Unknown_5ECEF0()
 void UIRefineryClass::Unknown_5ED230()
 {
 	Unknown0AF8 = -1;
-	Unknown0B0->Unknown_66FA90(0, 10.0f, true);
+	Unknown0B0->Set_Range(0, 10.0f, true);
 	Unknown_5ED310();
 }
 
 // @0x5ED2A0
 void UIRefineryClass::Unknown_5ED2A0(int top)
 {
-	Unknown0B0->Unknown_66FA90((float)top, 10.0f, true);
+	Unknown0B0->Set_Range((float)top, 10.0f, true);
 	Unknown_5ED310();
 }
 

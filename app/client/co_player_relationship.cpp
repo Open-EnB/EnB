@@ -226,7 +226,7 @@ bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, GutterC
 bool Unknown_70BF60(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BF60]: type 1 and SpaceClientClass's PvP test 0x74D780 (no direct caller; inlined by 0x70BF90)
 {
 	if (object->Type != 1) return(false);
-	return(client->Unknown_74D780(object));
+	return(client->Is_PVP_Attackable(object));
 }
 bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, GutterColorSetStruct &colors)	// NAME 1 [Unknown_70BF90]: 'PVPAttackable' when 0x70BF60 says so
 {

@@ -129,7 +129,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	}
 	SoundLibrary::Play_2D_Sound("fontshoosh.wav", 2);
 	UnknownD2 = true;
-	Unknown_617540();
+	Disable_Buttons();
 	LoginTaskClass *task = LoginTask;
 	task->Unknown0020 = 0;
 	task->Error = 0;
@@ -140,7 +140,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 // @0x616090
 ShardInterface::~ShardInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	int i;
 	for (i = 0; i < 10; i++) {
 		if (Buttons[i]) {
@@ -173,14 +173,14 @@ void ShardInterface::Unknown_60()
 			if (NameGadget->Get_Text_Length() == 0) {
 				Unknown9C = false;
 				Unknown_617660(false);
-				Unknown_617310();
+				Enable_Buttons();
 			}
 		}
 		if (!Buttons[8]->Is_Enabled()) {
 			if (NameGadget->Get_Text_Length() != 0 && strcmp(NameGadget->Get_Text(), Unknown_B8909C) != 0) {
 				Unknown9C = true;
 				Unknown_617660(true);
-				Unknown_617310();
+				Enable_Buttons();
 			}
 		}
 	}
@@ -207,7 +207,7 @@ bool ShardInterface::Process_Input(int key)
 			NameGadget->Set_Text(NULL, 0);
 			Unknown9C = false;
 			Unknown_617660(false);
-			Unknown_617310();
+			Enable_Buttons();
 			return true;
 
 		case 1:
@@ -220,7 +220,7 @@ bool ShardInterface::Process_Input(int key)
 			return true;
 
 		case 13:
-			Unknown_617270();
+			Scroll_Up();
 			return true;
 
 		case 14:
@@ -231,10 +231,10 @@ bool ShardInterface::Process_Input(int key)
 			if (Unknown9C && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size() && !UnknownE8) {
 				Unknown94 = 9;
 				NameGadget->Unknown_74(false);
-				Unknown_617540();
+				Disable_Buttons();
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
-				CharacterView->Unknown088.Unknown_4C1460(name, true);
+				CharacterView->Unknown088.Set_First_Name(name, true);
 				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->Unknown244, Unknown_617A10(), Unknown9D);
 				UnknownE8 = true;
 			}
@@ -249,7 +249,7 @@ bool ShardInterface::Process_Input(int key)
 			UnknownD3 = true;
 			CharacterView->NarratorRObj->Unknown_784E00();
 			CharacterView->Unknown_67A8D0(1);
-			Unknown_617540();
+			Disable_Buttons();
 			return true;
 
 		case 12:
@@ -272,7 +272,7 @@ void ShardInterface::Unknown_616A10()
 {
 	if (UnknownD2 && CharacterView->Unknown_67AEA0(0)) {
 		UnknownD2 = false;
-		Unknown_617310();
+		Enable_Buttons();
 		CharacterView->NarratorRObj->Unknown_784C90("ChooseShard", false);
 	}
 	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
@@ -288,10 +288,10 @@ void ShardInterface::Unknown_616A10()
 		if (Unknown94 == 10) {
 			if (LoginTask->Previous_Step == 2) {
 				LoginTask->Set_Step(2, false);
-				CharacterView->Unknown_67A670();
+				CharacterView->Remove_Narrator();
 			} else {
 				LoginTask->Go_Back_Step();
-				CharacterView->Unknown_67A670();
+				CharacterView->Remove_Narrator();
 			}
 		} else if (Unknown94 == 9) {
 			LoginTask->Go_Next_Step();
@@ -324,10 +324,10 @@ void ShardInterface::Unknown_616A10()
 	}
 	if (CharacterView->Unknown34->Active && !UnknownD1) {
 		UnknownD1 = true;
-		Unknown_617540();
+		Disable_Buttons();
 	} else if (!CharacterView->Unknown34->Active && UnknownD1) {
 		UnknownD1 = false;
-		Unknown_617310();
+		Enable_Buttons();
 		UnknownE8 = false;
 	}
 }
@@ -346,10 +346,10 @@ void ShardInterface::Unknown_616DA0()
 			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
 			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
-			Buttons[row]->Unknown_6607D0();
+			Buttons[row]->Stop_Flashing();
 			Buttons[row]->Unknown2C_0B = 0;
 		}
-		Unknown_617190();
+		Update_Arrows();
 		return;
 	}
 	row = 0;
@@ -369,10 +369,10 @@ void ShardInterface::Unknown_616DA0()
 		}
 		Unknown_BE67C4->Unknown_6D2500(name, text, model, 0);
 		if (ShardSelection == row + Unknown8C) {
-			Buttons[row]->Unknown_6603A0(false, NULL);
+			Buttons[row]->Start_Flashing(false, NULL);
 			Buttons[row]->Unknown2C_0B = 1;
 		} else {
-			Buttons[row]->Unknown_6607D0();
+			Buttons[row]->Stop_Flashing();
 			Buttons[row]->Unknown2C_0B = 0;
 		}
 	}
@@ -383,17 +383,17 @@ void ShardInterface::Unknown_616DA0()
 			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
 			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
-			Buttons[row]->Unknown_6607D0();
+			Buttons[row]->Stop_Flashing();
 			Buttons[row]->Unknown2C_0B = 0;
 			row++;
 		} while (--count != 0);
 	}
-	Unknown_617190();
+	Update_Arrows();
 }
 
 
 // @0x617190
-void ShardInterface::Unknown_617190()
+void ShardInterface::Update_Arrows()
 {
 	if (Unknown8C == 0) {
 		Arrows[0]->Enable(false);
@@ -413,7 +413,7 @@ void ShardInterface::Unknown_617190()
 
 
 // @0x617270
-void ShardInterface::Unknown_617270()
+void ShardInterface::Scroll_Up()
 {
 	if (Unknown8C != 0) {
 		Unknown8C--;
@@ -433,7 +433,7 @@ void ShardInterface::Unknown_6172A0()
 
 
 // @0x617310
-void ShardInterface::Unknown_617310()
+void ShardInterface::Enable_Buttons()
 {
 	int i;
 	for (i = 0; i < 10; i++) {
@@ -466,7 +466,7 @@ void ShardInterface::Unknown_617310()
 
 
 // @0x617540
-void ShardInterface::Unknown_617540()
+void ShardInterface::Disable_Buttons()
 {
 	int i;
 	for (i = 0; i < 10; i++) {
@@ -534,7 +534,7 @@ void ShardInterface::Unknown_6179D0(int row)
 {
 	ShardSelection = Unknown8C + row;
 	Unknown_616DA0();
-	Unknown_617310();
+	Enable_Buttons();
 }
 
 
@@ -734,7 +734,7 @@ void ShardInterface::Unknown_617AA0()
 **	disassembly; the FAIL_IF sits on the client's line 707 through the blank lines above 0x617A10 (D25).
 **
 **	The Accept (event 9; its button is the model's 'button_cancel') names the character view's avatar (+0x88,
-**	AvatarDescriptionClass::Unknown_4C1460 with the text gadget's 0x14 characters) and calls LoginTaskClass slot +0x48
+**	AvatarDescriptionClass::Set_First_Name with the text gadget's 0x14 characters) and calls LoginTaskClass slot +0x48
 **	(0x7689E0) with the view's avatar, its ship (+0x244), the picked galaxy's ID and the tutorial skip: the
 **	GlobalCreateCharacterPacketClass (opcode 114) on the global connection. The answer comes back through the
 **	task's +0x20 (1: approved, then +0x1D) or its error +0x1090 (8-13: the narrator's 'NameTaken' ...).

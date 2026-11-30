@@ -306,7 +306,7 @@ void StarmapInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // @0x7C7EA0
-void StarmapInterface::Set_Control_Keys(ControlKeysManager *manager)
+void StarmapInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Keys((ControlKeyListClass *)&Unknown4C, std::string("Zoom Map In"), 0);
@@ -337,11 +337,11 @@ void StarmapInterface::Activate()
 }
 
 // @0x7C8440
-void StarmapInterface::Unknown_5C()
+void StarmapInterface::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
-	HowToStarmap->Unknown_5C();
-	HowToGalaxyMap->Unknown_5C();
+	InterfaceClass::Deactivate();
+	HowToStarmap->Deactivate();
+	HowToGalaxyMap->Deactivate();
 	Unknown_7C94C0(false);
 	StarmapPip->Unknown_08();
 	((MapPIPClass *)GalaxyMapPip)->Unknown_08();
@@ -367,8 +367,8 @@ bool StarmapInterface::Process_Input(int key)
 		return(true);
 	case 3:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-		HowToStarmap->Unknown_5C();
-		HowToGalaxyMap->Unknown_5C();
+		HowToStarmap->Deactivate();
+		HowToGalaxyMap->Deactivate();
 		if (Maximized) {
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_744560(0x16);
 		} else {
@@ -381,11 +381,11 @@ bool StarmapInterface::Process_Input(int key)
 	case 4:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 		if (HowToStarmap->Active) {
-			HowToStarmap->Unknown_5C();
+			HowToStarmap->Deactivate();
 			return(true);
 		}
 		if (HowToGalaxyMap->Active) {
-			HowToGalaxyMap->Unknown_5C();
+			HowToGalaxyMap->Deactivate();
 			return(true);
 		}
 		{
@@ -588,8 +588,8 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 	if (Unknown_7C8BA0(mode)) {
 		return;
 	}
-	HowToStarmap->Unknown_5C();
-	HowToGalaxyMap->Unknown_5C();
+	HowToStarmap->Deactivate();
+	HowToGalaxyMap->Deactivate();
 	bool active = CurrentPip ? CurrentPip->Unknown_693040() : false;
 	if (active) {
 		Unknown_7C94C0(false);
@@ -607,7 +607,7 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 	}
 	if (active) {
 		Unknown_7C94C0(true);
-		CurrentPip->Unknown_10(Viewport);
+		CurrentPip->Update_Viewport(Viewport);
 	}
 	Unknown_7C8E50(true);
 }
@@ -632,7 +632,7 @@ void StarmapInterface::Unknown_7C8E00(float frame)
 {
 	Frame = frame;
 	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, 0);
-	CurrentPip->Unknown_10(Viewport);
+	CurrentPip->Update_Viewport(Viewport);
 }
 
 // @0x7C8E50
@@ -720,7 +720,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 			SystemName->Change_Text(galaxy_map->Unknown_9C.c_str(), 0);
 			SectorName->Change_Text(galaxy_map->Unknown_AC.c_str(), 0);
 			StarbaseName->Change_Text(galaxy_map->Unknown_BC.c_str(), 0);
-			StarmapPip->Unknown_7C2D30();
+			StarmapPip->Clear_Paths();
 		} else {
 			SectorFont->Change_Text(galaxy_map->Unknown_AC.c_str(), 0);
 		}

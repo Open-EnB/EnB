@@ -83,14 +83,14 @@ void UICpitInvClass::Activate()
 }
 
 // @0x585440
-void UICpitInvClass::Unknown_5C()
+void UICpitInvClass::Deactivate()
 {
 	Unknown0D8->Enable(false);
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
 	UIMesh->Unknown_5B92B0();
-	UIInvClass::Unknown_5C();
+	UIInvClass::Deactivate();
 }
 
 // @0x585500
@@ -105,7 +105,7 @@ void UICpitInvClass::Unknown_54()
 	GadgetClass::Set_Tooltip(Unknown0D8, "UI_CPIT", "X_SPECIALS");
 	Unknown64.Unknown_6870E0(Unknown0D8, 9, View, 1, 0);
 	Slider = new GadgetInvSlider(this, NULL);
-	Slider->Unknown_66E460(robj, true, 0);
+	Slider->Attach(robj, true, 0);
 	Slider->Unknown_66A300(4, 2);
 	Unknown64.Unknown_6870E0(Slider, 10, View, 1, 0);
 	Unknown_62F4D0(robj, 0xFFF);
@@ -129,7 +129,7 @@ bool UICpitInvClass::Process_Input(int key)
 // @0x5857C0
 void UICpitInvClass::Unknown_60()
 {
-	UIMesh->Unknown_5B9410();
+	UIMesh->Process();
 	if (Unknown0E1) {
 		if (UIMesh->Unknown_5BA320(0, !Unknown0E0)) {
 			Slider->Unknown_66FD80(false);

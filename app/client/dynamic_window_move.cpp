@@ -66,7 +66,7 @@ DynamicWindowMoveGadgetClass::DynamicWindowMoveGadgetClass(const RefCountPtr<Ren
 	MovableUIBackGadget(model, target),
 	UnknownA4(gadget)
 {
-	Unknown_65FFA0(1000);
+	Set_Sort_Order(1000);
 }
 
 /*

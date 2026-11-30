@@ -66,11 +66,11 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 	Unknown_54B050();
 	UnknownFC = NULL;
 	if (UnknownD4) {
-		UnknownD4->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		UnknownD4->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 		UnknownD4 = NULL;
 	}
 	if (UnknownD8) {
-		UnknownD8->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		UnknownD8->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 		UnknownD8 = NULL;
 	}
 	UnknownDC = NULL;
@@ -133,11 +133,11 @@ void AttributeSkillsInterface::Unknown_54()
 	UnknownFC->Unknown_54();
 
 	UnknownD4 = new GadgetSlider(false);
-	UnknownD4->Unknown_66E460(Create_Peek(InterfaceMesh.Peek()), false, 1);
+	UnknownD4->Attach(Create_Peek(InterfaceMesh.Peek()), false, 1);
 	Unknown64.Unknown_6870E0(UnknownD4, 0x138A, View, 1, 0);
 
 	UnknownD8 = new GadgetSlider(false);
-	UnknownD8->Unknown_66E460(Create_Peek(InterfaceMesh.Peek()), false, 0);
+	UnknownD8->Attach(Create_Peek(InterfaceMesh.Peek()), false, 0);
 	Unknown64.Unknown_6870E0(UnknownD8, 0x138B, View, 1, 0);
 
 	RefCountPtr<RenderObjClass> robj;
@@ -222,7 +222,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 {
 	bool active = Active;
 	if (active) {
-		UISkillsClass::Unknown_5C();
+		UISkillsClass::Deactivate();
 	}
 	Unknown_54B050();
 	unsigned id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);
@@ -370,9 +370,9 @@ void AttributeSkillsInterface::Unknown_54A900()
 		level++;
 	}
 	if (UnknownE4) {
-		UnknownD4->Unknown_66FA90((float)(UnknownF8 + UnknownC4.size()), (float)UnknownF0, true);
+		UnknownD4->Set_Range((float)(UnknownF8 + UnknownC4.size()), (float)UnknownF0, true);
 	} else {
-		UnknownD8->Unknown_66FA90((float)(UnknownF8 + UnknownC4.size()), (float)UnknownF0, true);
+		UnknownD8->Set_Range((float)(UnknownF8 + UnknownC4.size()), (float)UnknownF0, true);
 	}
 }
 
@@ -511,7 +511,7 @@ void AttributeSkillsInterface::Unknown_54B140()
 		if (UnknownF0 == 6) {
 			slider = true;
 		} else if (UnknownF0 == 10) {
-			UnknownC0->Unknown_5C();
+			UnknownC0->Deactivate();
 			common = true;
 		}
 	} else {
@@ -596,12 +596,12 @@ void AttributeSkillsInterface::Unknown_54B400()
 }
 
 // 0x54A3C0
-void AttributeSkillsInterface::Unknown_5C()
+void AttributeSkillsInterface::Deactivate()
 {
 	if (Active) {
-		UnknownFC->Unknown_5C();
-		UnknownC0->Unknown_5C();
-		UISkillsClass::Unknown_5C();
+		UnknownFC->Deactivate();
+		UnknownC0->Deactivate();
+		UISkillsClass::Deactivate();
 	}
 }
 

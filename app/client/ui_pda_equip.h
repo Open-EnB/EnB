@@ -45,7 +45,7 @@ public:
 	virtual ~UIPdaEquipClass();							// 0x5D1A00
 	virtual void Unknown_54();							// +0x54 0x5D1250 (FAIL_IF '!InterfaceMesh' l.110)
 	virtual void Activate();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)
+	virtual void Deactivate();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D2150 (every frame)
 	virtual bool Process_Input(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 1 [view, arg]: InterfaceClass's

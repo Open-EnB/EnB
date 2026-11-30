@@ -20,7 +20,7 @@ public:
 	UISkillInfoClass(LineDisplayClientClass *client, SkillDataClass *skill);				// 0x62B930  // NAME 1 [client, skill]: what 0x630280 passes
 	virtual ~UISkillInfoClass();															// 0x62BA70 (slot 0x62BA40)
 	virtual void Activate();																// 0x62C520 (beside the slot's shortcut: FAIL_IF '!window', '!scut_robj', '!bttn_sub')  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();																// 0x62C8E0 (the gadget let go)  // NAME 1: neutral (D10)
+	virtual void Deactivate();																// 0x62C8E0 (the gadget let go)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
 	virtual void Unknown_60();																// 0x62C9B0 (UnknownA8: the gadget's bit 2 clear)  // NAME 1: neutral (D10)
 	virtual bool Process_Input(int key);														// 0x62C910 (key 1..n: the n-th ability into the shortcut)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return((int)this); }									// +0x8C 0x62BA20 (itself: ui_skills.cpp reads it as UISkillInfoClass *; the base keeps int, retyping it loses 0x532170's short credit)  // NAME 1: neutral (D10)

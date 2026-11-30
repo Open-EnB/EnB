@@ -55,7 +55,7 @@ bool Unknown_846C90();								// NAME 1 [Unknown_846C90]: the -MENU dialog; fals
 int Unknown_445330(EXCEPTION_POINTERS *info);		// NAME 1 [Unknown_445330]: Exception_Handler(code, info) (cdecl)  // NAME 1 [info]: its type
 void Unknown_445350();								// NAME 1 [Unknown_445350]: the application's exception callback
 char *Unknown_445560();								// NAME 1 [Unknown_445560]: string resource 1
-char *Unknown_445590();								// NAME 1 [Unknown_445590]: string resource 2
+char *Get_Build_Date();	// NAME 5 thunk probable; was Unknown_445590: string resource 2
 char *Unknown_445610();								// NAME 1 [Unknown_445610]: 'Release'
 int Unknown_445420(int unknown, int active);			// NAME 1 [Unknown_445420]: WM_ACTIVATEAPP: the kernel's rendering on / off  // NAME 1 [unknown, active]: its reads
 int Unknown_4454A0(int unknown, int unknown2);			// NAME 1 [Unknown_4454A0]: WM_DESTROY  // NAME 1 [unknown, unknown2]: neutral
@@ -63,7 +63,7 @@ int Unknown_4454C0(int unknown, int unknown2);			// NAME 1 [Unknown_4454C0]: WM_
 extern unsigned long Unknown_BDBE4C;				// NAME 1 [Unknown_BDBE4C]: GetTickCount at start-up (main.cpp)
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
-HWND Unknown_431CA0(HINSTANCE instance, int width, int height, bool topmost);	// NAME 1 [Unknown_431CA0]: registers the class, makes the 'Earth & Beyond' window (w32window.cpp)  // NAME 1 [instance, width, height, topmost]: what WinMain passes
+HWND Create_Main_Window(HINSTANCE instance, int width, int height, bool topmost);	// NAME 5 thunk probable [instance 1, width 1, height 1, topmost 1]; was Unknown_431CA0: registers the class, makes the 'Earth & Beyond' window (w32window.cpp)
 void Unknown_42E4A0(HWND window);					// NAME 1 [Unknown_42E4A0]: input.cpp's start-up (input.ini, the DirectInput devices)  // NAME 1 [window]: what WinMain passes
 bool Unknown_42EE00(bool enable);				// NAME 1 [Unknown_42EE00, enable]: input.cpp's key repeat (the 'KeyRepeatCount' assert)
 void Unknown_42E7B0();								// NAME 1 [Unknown_42E7B0]: input.cpp's shut-down
@@ -74,7 +74,7 @@ void Unknown_458250();								// NAME 1 [Unknown_458250]: its shut-down
 void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's start-up  // NAME 1 [window]: what WinMain passes
 void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
 extern int Unknown_BDADB8;							// NAME 1 [Unknown_BDADB8]: display.cpp's (0: no display; WinMain skips to the assets)
-void Unknown_684E00();								// NAME 1 [Unknown_684E00]: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
+void Load_Default_Palette();	// NAME 5 thunk probable; was Unknown_684E00: loads fontpal.pcx into 0xB8F870 (deffont.cpp)
 extern char Unknown_B8F870[];						// NAME 1 [Unknown_B8F870]: the 768-byte palette, WW3D::Init's default palette
 void Unknown_6832C0();								// NAME 1 [Unknown_6832C0]: deffont.cpp's start-up ('!FontData[style]')
 void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-down
@@ -430,7 +430,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	WWMath::Init();
 	Unknown_BDBE4C = GetTickCount();
 	Unknown_509E70();
-	Unknown_Debug_Printf("Build: %s %s %s\n", Unknown_445610(), Unknown_445590(), Unknown_445560());
+	Unknown_Debug_Printf("Build: %s %s %s\n", Unknown_445610(), Get_Build_Date(), Unknown_445560());
 
 	Unknown_Debug_Begin_Step("initializing the asset manager");
 	AssetManager = new ENBAssetManager;
@@ -440,7 +440,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 	Unknown_Debug_End_Step("ok");
 
-	Unknown_684E00();
+	Load_Default_Palette();
 	if (argv.Find("-MENU") && !Unknown_846C90()) {
 		WW3DAssetManager::Delete_This();
 		Unknown_509EB0();
@@ -450,7 +450,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		return -1;
 	}
 
-	MainWindow = Unknown_431CA0(hInstance, 640, 480, 0);
+	MainWindow = Create_Main_Window(hInstance, 640, 480, 0);
 	Unknown_Debug_Begin_Step("initializing WW3D");
 	if (WW3D::Init(MainWindow, Unknown_B8F870, false) != WW3D_ERROR_OK) {
 		MessageBox(MainWindow, "Unable to initialize WW3D", "WW3D Error", MB_OK);

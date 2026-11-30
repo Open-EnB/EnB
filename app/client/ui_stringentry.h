@@ -14,7 +14,7 @@ public:
 	~UIPTradeCreditsClass();							// 0x649A00 (table 0xAF88BC; slot 0x6499D0)
 	virtual void Unknown_54();							// +0x54 0x649AA0 (the buttons, the entry, the back)
 	virtual void Activate();							// +0x58 0x649E90 (activated: the entry focused and emptied)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x649F70 (deactivated)
+	virtual void Deactivate();							// +0x5C 0x649F70 (deactivated)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x649FE0 (every frame: the entry redrawn; closed with no button: accepted)
 	virtual bool Process_Input(int key);					// +0x68 0x64A110 (the buttons: 1, 2 cancel, 3 confirm, 4 the entry again)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	int Unknown_64A220();								// 0x64A220: its +0xC0 (0x5E39F0: 0 still open, 2 accepted)

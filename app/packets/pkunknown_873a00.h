@@ -26,7 +26,7 @@ public:
 	MoneyPacketDataClass(MoneyClass *money) : Money(money) {}
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x873A00
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x873A40
-	virtual int Get_Size();	// +0x08 0x873A90
+	virtual int Get_Encoded_Size();	// +0x08 0x873A90	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 
 	MoneyClass *Money;	// +0x04  // NAME 2: what it points at
 };

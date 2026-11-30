@@ -28,7 +28,7 @@ struct MemoryMessageClass	// NAME 1: describes what it is
 
 
 	PacketClass *Packet;	// +0x00  // NAME 2: what it holds
-	unsigned int Time;		// +0x04 (Unknown_Get_Ticks')  // NAME 2: what it holds
+	unsigned int Time;		// +0x04 (Get_Milliseconds')  // NAME 2: what it holds
 };
 
 // One direction of a pair (0x14 bytes): its messages, its delay, and the connections using it
@@ -56,7 +56,7 @@ public:
 	virtual bool Is_Dead();											// +0x20 0x826790
 	virtual bool Unknown_30(int option, int *data);					// +0x30 0x826D00: 0 / 1 get, 2 / 3 set the send / receive delay
 
-	void Release();													// 0x826870: leaves both pipes  // NAME 2: what it does
+	void Release_Pipes();													// 0x826870: leaves both pipes	// NAME 5 thunk probable; was Release
 	void Set_Send_Delay(int delay);									// 0x826C60  // NAME 2: what it does
 	void Set_Recv_Delay(int delay);									// 0x826CB0  // NAME 2: what it does
 	void Clear_Pipe(MemoryPipeClass *pipe);					// 0x8267E0: frees its messages (no caller)  // NAME 2: what it does

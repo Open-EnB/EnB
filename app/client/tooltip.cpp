@@ -18,7 +18,7 @@
 #include "..\shared\g_assert.h"
 #include "aabox.h"
 
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock
+unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
 bool Unknown_42EC60(int button, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
 
 // 0x51C800's element: unknown_51c800.h (the line count kept for the FAIL_IFs below)
@@ -113,7 +113,7 @@ void ToolTipClass::Unknown_6AB5B0() {
 	}
 	if (!Unknown0D && (Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget)) {
 		Unknown_6ABC10();
-		Unknown08 = Unknown_Get_Ticks();
+		Unknown08 = Get_Milliseconds();
 		int delay = (gadget->Is_Unknown2C_06() ? 30 : 1200) * 2;
 		if (!Unknown0F) {
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
@@ -132,7 +132,7 @@ void ToolTipClass::Unknown_6AB5B0() {
 		if (Window->Peek_Scene() == NULL) {
 			Window->Add_To_Scene((SceneClass *)View->Unknown_50());
 		}
-	} else if (Unknown08 <= Unknown_Get_Ticks()) {
+	} else if (Unknown08 <= Get_Milliseconds()) {
 		Unknown_6ABC60();
 	}
 	CurGadget->Unknown2C_07 = false;
@@ -196,7 +196,7 @@ bool ToolTipClass::Unknown_6AB890()
 void ToolTipClass::Unknown_6AB8C0()
 {
 	if (CurGadget) {
-		Unknown08 = Unknown_Get_Ticks();
+		Unknown08 = Get_Milliseconds();
 		Unknown0D = true;
 	}
 }
@@ -244,7 +244,7 @@ void ToolTipClass::Unknown_6AB930(GadgetClass *gadget)
 				return;
 			}
 		}
-		Unknown08 = Unknown_Get_Ticks();
+		Unknown08 = Get_Milliseconds();
 		int delay = gadget->Is_Unknown2C_06() ? 30 : 1200;
 		if (!Unknown0F) {
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
@@ -341,7 +341,7 @@ void ToolTipClass::Unknown_6ABC60()
 fits:
 	for (int i = 0; i < lines; i++) {
 		Lines[i]->Change_Text(split.Get(i), 2);
-		Lines[i]->Unknown_6CE910(!CurGadget->Is_Enabled());
+		Lines[i]->Set_Has_Focus(!CurGadget->Is_Enabled());
 		DynamicWindowElement *element = new Unknown51C800Class(Lines[i], 6);
 		Window->Add_Object(element, i);
 		element->Release_Ref();

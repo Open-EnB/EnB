@@ -222,7 +222,7 @@ bool UIProc5DD7E0Class::Unknown_04()
 // @0x5DD830
 bool UIProc5DD830Class::Unknown_04()
 {
-	UIMesh->Unknown_5B9D80(Name, (TextureClass *)Unknown24);
+	UIMesh->Set_Texture(Name, (TextureClass *)Unknown24);
 	Unknown_5DCCE0(1, -1);
 	return(false);
 }

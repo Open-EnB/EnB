@@ -89,7 +89,7 @@ bool UIFactionPanelClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			return(true);
 	}
 	return(false);

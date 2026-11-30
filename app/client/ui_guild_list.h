@@ -20,7 +20,7 @@ public:
 	virtual ~UIGuildListClass();						// 0x81E1E0 (deleting 0x81E1B0)
 	virtual void Unknown_54();							// +0x54 0x81E3E0 ('tsi36a', 'fa_tsi36a.ini': the two buttons, the nine rows, the slider)
 	virtual void Activate();							// +0x58 0x81E5C0 (activated: the lines emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x81E770 (deactivated: the buttons off, the lines emptied)
+	virtual void Deactivate();							// +0x5C 0x81E770 (deactivated: the buttons off, the lines emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x81E860 (every frame: the slider)
 	virtual bool Process_Input(int key);					// +0x68 0x81E920 (the buttons 1-2: Unknown0A8 set)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x81E970  // NAME 1 [view, arg]: InterfaceClass's

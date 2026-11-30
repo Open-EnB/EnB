@@ -43,7 +43,7 @@ public:
 	bool Unknown_8494C0(int slot, AvatarDescriptionClass *oldavatar, AvatarDescriptionClass *newavatar);	// 0x8494C0: the slot differs  // NAME 1 [slot, oldavatar, newavatar]: as 0x849360's
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x849920
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x849960
-	virtual int Get_Size();	// +0x08 0x8499A0
+	virtual int Get_Encoded_Size();	// +0x08 0x8499A0	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 
 	RecustomizationCostDataStruct Costs;	// +0x04  // NAME 5: the FAIL_IF 'Costs.Per_Cost[slot] == 0'
 };
@@ -67,7 +67,7 @@ public:
 	bool Unknown_84A150(ShipCustSettingsClass oldsettings, ShipCustSettingsClass newsettings);	// 0x84A150: a part's colour setting differs  // NAME 1 [oldsettings, newsettings]: neutral
 	virtual bool Write(LinearBuffer *buffer);	// +0x00 0x84A1D0
 	virtual bool Read(LinearBuffer *buffer);	// +0x04 0x84A210
-	virtual int Get_Size();	// +0x08 0x84A250
+	virtual int Get_Encoded_Size();	// +0x08 0x84A250	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 
 	ShipRecustomizationCostDataStruct Costs;	// +0x04  // NAME 5: the FAIL_IF 'Costs.Per_Cost[slot] == 0'
 };

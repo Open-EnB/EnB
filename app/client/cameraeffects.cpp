@@ -7,7 +7,7 @@
 #include "client.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_interpolator.h"
-#include "..\shared\auxdata\unknown_root.h"	// Unknown_Get_Ticks (0x6E32E0, 0x6E3F00)
+#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
 #include "..\shared\g_assert.h"
 #include "camera.h"
 #include "bridge_int.h"	// the bridge's Get_Hit (0x6E2CC0)
@@ -391,13 +391,13 @@ bool UnknownAFFE70Class::Unknown_00()
 UnknownAFFE74Class::UnknownAFFE74Class(CameraEffectsClass *owner, float amount, float time) : UnknownAFFE6CClass(owner), Unknown08(amount)
 {
 	owner->Unknown15 = false;
-	Unknown0C = Unknown_Get_Ticks() + time * 1000.0f;
+	Unknown0C = Get_Milliseconds() + time * 1000.0f;
 }
 
 // 0x6E3F00
 bool UnknownAFFE74Class::Unknown_00()
 {
-	if (Unknown_Get_Ticks() >= Unknown0C) {
+	if (Get_Milliseconds() >= Unknown0C) {
 		return(false);
 	}
 	Owner->Unknown18.X += CameraEffectsRandom(-100, 100) * Unknown08;

@@ -32,7 +32,7 @@ public:
 	virtual KVPairClass *Clone() const;											// +0x04 0x4B8250
 	virtual const char *Get_Type_Name() const;									// +0x08 0x4B8090
 	virtual char *Get_Value_String(char *buf, int size) const;				// +0x0C 0x4B8360
-	virtual bool Set_Value_String(const char *text);							// +0x10 0x4B83A0
+	virtual bool Set_Value(const char *text);							// +0x10 0x4B83A0	// NAME 5 thunk probable; was Set_Value_String
 	virtual bool Is_Changed() const;												// +0x14 0x4B83D0
 	virtual void Update_Saved();													// +0x18 0x4B8450
 

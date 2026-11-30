@@ -73,7 +73,7 @@ public:
 	// hands value to a new pair if mask has either bit class (deletes it otherwise)
 	void Add_String(int mask, const char *name, StringValueClass *value);	// 0x4B48A0  // NAME 2: describes what it does (D38)
 	// the same for a typed accessor (inlined for float in 0x4A6930; probably the time field's 0x4A8630)
-	template<class T> void Add_Value(int mask, const char *name, KVAccessorClass<T> *accessor)  // NAME 2: describes what it does
+	template<class T> void Add_Accessor(int mask, const char *name, KVAccessorClass<T> *accessor)	// NAME 5 thunk probable; was Add_Value
 	{
 		bool even;
 		bool odd;

@@ -41,12 +41,12 @@ void DeltaClass::Unknown_00(KVEncoderClass *)
 {
 }
 
-DeltaContainer *DeltaClass::As_Compound()
+DeltaContainer *DeltaClass::As_Container()
 {
 	return 0;
 }
 
-bool DeltaClass::Unknown_10(LinearBuffer &buf, const DurationClass &base)
+bool DeltaClass::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 {
 	if (!Read(buf, base)) {
 		return false;
@@ -169,14 +169,14 @@ bool DeltaContainer::Unknown_0C(LinearBuffer &buf)
 }
 
 
-bool DeltaContainer::Unknown_10(LinearBuffer &buf, const DurationClass &base)
+bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 {
-	if (!DeltaClass::Unknown_10(buf, base)) {
+	if (!DeltaClass::Peek_Inv_Data(buf, base)) {
 		return false;
 	}
 	int count = Children.size();
 	for (int i = 0; i < count; i++) {
-		if (!Children[i]->Unknown_10(buf, base)) {
+		if (!Children[i]->Peek_Inv_Data(buf, base)) {
 			return false;
 		}
 	}

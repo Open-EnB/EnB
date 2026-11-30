@@ -82,14 +82,14 @@ UIOptionChannelClass::UIOptionChannelClass(SpaceClientClass *client, bool mode) 
 UIOptionChannelClass::~UIOptionChannelClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5C8EF0
 void UIOptionChannelClass::Unknown_54()
 {
-	if (Unknown_98("opt06a", "fa_opt06a.ini")) {
+	if (Load_Interface_Mesh("opt06a", "fa_opt06a.ini")) {
 		int i;
 		for (i = 0; i < 3; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B82C94[i], Unknown_B82CA0[i]);
@@ -120,10 +120,10 @@ void UIOptionChannelClass::Activate()
 }
 
 // 0x5C9150
-void UIOptionChannelClass::Unknown_5C()
+void UIOptionChannelClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -135,7 +135,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -144,7 +144,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Unknown_5C93B0();
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 3:
@@ -160,7 +160,7 @@ bool UIOptionChannelClass::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Unknown_5C();
+	Deactivate();
 	Closed = 1;
 	return(true);
 }

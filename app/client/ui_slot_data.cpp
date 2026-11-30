@@ -46,9 +46,9 @@ public:
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C();
+	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Set_Control_Keys(); virtual void Unknown_78();
+	virtual void Unknown_70(); virtual void Remove_Control_Keys(); virtual void Unknown_78();	// NAME 5 thunk confirmed [Remove_Control_Keys]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C (InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	char Unknown04[0x38 - 0x04];
 	RefCountClass Ref;									// +0x38 (InterfaceClass's RefCountClass)  // NAME 1: neutral (D10)
@@ -61,7 +61,7 @@ class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the
 {
 public:
 	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
-	virtual RenderObjGadgetClass *Unknown_0C(int slot);		// +0x0C 0x631000  // NAME 2 [slot]: as ui_slot_scut.h's
+	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000	// NAME 5 thunk probable [slot 2]; was Unknown_0C
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540  // NAME 2 [gadget, key]: as ui_slot_scut.h's
 	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270  // NAME 2 builder [key]: as ui_slot_scut.h's
 	virtual int Unknown_18();							// +0x18 0x6315C0
@@ -281,13 +281,13 @@ void SlotDataInterface::Activate()
 }
 
 // 0x62E800
-void SlotDataInterface::Unknown_5C()
+void SlotDataInterface::Deactivate()
 {
-	Unknown9C->Unknown_5C();
+	Unknown9C->Deactivate();
 	SlotDrag->Unknown_0C();
 	UnknownB4 = -1;
 	Unknown_C8();
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 // 0x62E850
@@ -710,7 +710,7 @@ SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *s
 
 	FAIL_IF(!bttn) return(NULL);
 	Buttons.push_back(bttn);
-	bttn->Unknown_65FFA0(UnknownB0);
+	bttn->Set_Sort_Order(UnknownB0);
 	Unknown64.Unknown_6870E0(bttn, index + 1, View, true, true);
 	VisibleButtons = Buttons.size();
 	UnknownA8 = 0;

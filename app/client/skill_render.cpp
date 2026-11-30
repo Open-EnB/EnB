@@ -172,16 +172,16 @@ void SkillRenderClass::Update_Render(bool force)
 			break;
 		case 2:
 			if (force) {
-				Unknown_6A8FE0(ValidityIndicator.Peek());
-				Unknown_6A8FE0(WrongTargetTypeIndicator.Peek());
-				Unknown_6A8FE0(RechargeIndicator.Peek());
+				Remove_Sub_Object(ValidityIndicator.Peek());
+				Remove_Sub_Object(WrongTargetTypeIndicator.Peek());
+				Remove_Sub_Object(RechargeIndicator.Peek());
 			}
 			return;
 		default:
 			if (force) {
-				Unknown_6A8FE0(ValidityIndicator.Peek());
-				Unknown_6A8FE0(WrongTargetTypeIndicator.Peek());
-				Unknown_6A8FE0(RechargeIndicator.Peek());
+				Remove_Sub_Object(ValidityIndicator.Peek());
+				Remove_Sub_Object(WrongTargetTypeIndicator.Peek());
+				Remove_Sub_Object(RechargeIndicator.Peek());
 
 
 
@@ -447,9 +447,9 @@ SkillRenderClass *Unknown_6A7380(SlotDataGadget *gadget)
 void SkillRenderClass::Unknown_6A73C0(bool on, const RefCountPtr<RenderObjClass> &robj)
 {
 	if (on) {
-		Unknown_6A8F00(robj.Peek());
+		Add_Sub_Object(robj.Peek());
 	} else {
-		Unknown_6A8FE0(robj.Peek());
+		Remove_Sub_Object(robj.Peek());
 	}
 }
 

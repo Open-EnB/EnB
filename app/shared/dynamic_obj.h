@@ -36,7 +36,7 @@ public:
 	virtual int Unknown_Dyn14() { return(0); }			// +0x14 0x44B270
 	virtual int Unknown_Dyn18() { return(0); }			// +0x18 0x44B290
 	virtual unsigned Unknown_Dyn1C() = 0;				// +0x1C
-	virtual int Unknown_Dyn20() = 0;					// +0x20
+	virtual int Get_Type() = 0;					// +0x20	// NAME 5 thunk probable; was Unknown_Dyn20: override of the slot the rows name (0x40C2D9)
 	virtual bool Unknown_Dyn24(int a) { return(false); }	// +0x24 0x44B2B0  // NAME 1 [a]: neutral
 	virtual bool Unknown_Dyn28(int a, int b) { return(false); }	// +0x28 0x44B2D0  // NAME 1 [a, b]: neutral
 	virtual bool Unknown_Dyn2C() { return(false); }		// +0x2C 0x44B2F0
@@ -65,7 +65,7 @@ public:
 	virtual float Unknown_Dyn88() { return(0.0f); }		// +0x88 0x44B660
 	virtual float Unknown_Dyn8C() { return(0.0f); }		// +0x8C 0x44B680
 	virtual float Unknown_Dyn90(float value) { return(value); }	// +0x90 0x44B6A0  // NAME 1 [value]: what it returns
-	virtual float Unknown_Dyn94() { return(0.25f); }	// +0x94 0x44B6C0
+	virtual float Get_Elasticity() { return(0.25f); }	// +0x94 0x44B6C0	// NAME 5 thunk probable; was Unknown_Dyn94
 	virtual bool Unknown_Dyn98() { return(false); }		// +0x98 0x44B6E0
 	virtual bool Unknown_Dyn9C() { return(false); }		// +0x9C 0x44B700
 	virtual bool Unknown_DynA0(DynamicObjectClass *other, const Vector3 &impulse, const Vector3 &point, bool flag) { return(false); }	// +0xA0 0x44B720 (PxCollision 0x453C20: true asks for slot +0x64)  // NAME 1 [other, impulse, point, flag]: what 0x453C20 passes

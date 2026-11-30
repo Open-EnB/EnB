@@ -15,8 +15,8 @@ public:
 	virtual ~PopupBrowserInterface();						// 0x5DB170 (deleting 0x5DB140; adjustors 0x5DB650 / 0x5DB660)
 
 	virtual void Unknown_54();							// +0x54 0x5DB2D0 ('JWEB01': the exit button, the title 'TITLE_JWEB01', the back gadget; FAIL_IF '!font')
-	virtual void Activate();							// +0x58 0x5DB4A0 (activated: the base's, the software mouse hidden)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5DB4E0 (deactivated: the browser closed, the mouse shown)
+	virtual void Activate();							// +0x58 0x5DB4A0 (activated: the base's, the software mouse hidden)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x5DB4E0 (deactivated: the browser closed, the mouse shown)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5DB580 (every frame: the browser opened on the count's last frame)
 	virtual bool Process_Input(int id);					// +0x68 0x5DB530 (a button: 1 closes the panel)  // NAME 1 [id]: neutral  // NAME 2 d24: override of the NAME 5 virtual
 

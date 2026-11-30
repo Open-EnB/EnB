@@ -43,7 +43,7 @@ public:
 	void Set_Text(std::string &text);				// 0x6729B0 (the slider back to the top)  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Insert_Text(std::string &text);			// 0x6729F0  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Unknown_672A60();								// 0x672A60 (FAIL_IF '!Slider': the top line from the slider)
-	void Unknown_672AD0();								// 0x672AD0 (the slider's 0x66FD80)
+	void Update();								// 0x672AD0 (the slider's 0x66FD80)	// NAME 5 thunk probable; was Unknown_672AD0
 	void Update_Lines(bool split);						// 0x672B00 (split: the text cut into lines again, the slider set; the lines and the cursor drawn)  // NAME 2: what it does; NAME 1 [split]: neutral
 	bool Cursor_Up(bool update);						// 0x672DC0  // NAME 2: what it does; NAME 1 [update]: neutral
 	bool Cursor_Down(bool update);						// 0x672E40  // NAME 2: what it does; NAME 1 [update]: neutral

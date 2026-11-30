@@ -9,7 +9,7 @@
 
 #include "kv_accessor.h"
 
-// A tick count (milliseconds of Unknown_Get_Ticks) as wall-clock seconds (vtable 0xAEB39C, 0xC bytes)
+// A tick count (milliseconds of Get_Milliseconds) as wall-clock seconds (vtable 0xAEB39C, 0xC bytes)
 class KVTickSecondsAccessorClass : public KVAccessorClass<unsigned int>	// NAME 2: what it does
 {
 public:

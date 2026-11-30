@@ -308,15 +308,15 @@ void CharacterViewClass::Shutdown()
 		Unknown_67ACE0(i);
 		Unknown_67A9B0(i);
 	}
-	Unknown_67C7B0();
+	Stop_Speech();
 	if (Unknown3A4) {
 		delete Unknown3A4;
 		Unknown3A4 = NULL;
 	}
 	Unknown_67BEB0();
-	Unknown_67B220();
+	Stop_Music();
 	Unknown_67A3F0();
-	Unknown_67A670();
+	Remove_Narrator();
 	Unknown_67B320();
 	Unknown_67A300();
 	UIViewClass::Shutdown();
@@ -457,7 +457,7 @@ void CharacterViewClass::Unknown_18(bool on)
 		if (on) {
 			Unknown1B4->Activate();
 		} else {
-			Unknown1B4->Unknown_5C();
+			Unknown1B4->Deactivate();
 		}
 	}
 }
@@ -567,7 +567,7 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 
 
 // 0x67A670
-void CharacterViewClass::Unknown_67A670()
+void CharacterViewClass::Remove_Narrator()
 {
 	if (NarratorRObj) {
 		NarratorRObj->Unknown_784E00();
@@ -839,7 +839,7 @@ void CharacterViewClass::Unknown_67B120()
 }
 
 // 0x67B1A0
-void CharacterViewClass::Unknown_67B1A0(const char *name)
+void CharacterViewClass::Play_Music(const char *name)
 {
 	if (Unknown224) {
 		Unknown224->Stop(true);
@@ -852,7 +852,7 @@ void CharacterViewClass::Unknown_67B1A0(const char *name)
 }
 
 // 0x67B220
-void CharacterViewClass::Unknown_67B220()
+void CharacterViewClass::Stop_Music()
 {
 	if (Unknown224) {
 		Unknown224->Stop(true);
@@ -873,10 +873,10 @@ bool CharacterViewClass::Unknown_67B2B0()
 	if (Unknown228) {
 		int button = Unknown34->Unknown_5890B0("YES_NO");
 		if (button == 1) {
-			Unknown34->Unknown_5C();
-			((LoginTaskClass *)Unknown14->Unknown_08())->Unknown_6C();
+			Unknown34->Deactivate();
+			((LoginTaskClass *)Unknown14->Unknown_08())->Quit();
 		} else if (button > 1) {
-			Unknown34->Unknown_5C();
+			Unknown34->Deactivate();
 			Unknown228 = false;
 			return(true);
 		}
@@ -1313,7 +1313,7 @@ void CharacterViewClass::Unknown_67C380(const Vector3 *in, int index)
 }
 
 // 0x67C7B0
-void CharacterViewClass::Unknown_67C7B0()
+void CharacterViewClass::Stop_Speech()
 {
 	SoundLibrary::Stop_Dialog();
 	while (Unknown4E0.size() != 0) {
@@ -1330,7 +1330,7 @@ static inline void Unknown_Inline_Push(std::deque<std::string> &queue, const std
 }
 
 // 0x67C920 (the screens queue a dialog; an empty name is dropped)
-void CharacterViewClass::Unknown_67C920(std::string name)
+void CharacterViewClass::Queue_Speech(std::string name)
 {
 	if (name.length()) {
 		Unknown_Inline_Push(Unknown4E0, name);

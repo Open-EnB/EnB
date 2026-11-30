@@ -36,7 +36,7 @@ public:
 
 	void Set_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);							// 0x84B200 (Clear, then Insert of the text)  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Insert_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);						// 0x84B270 (Insert with InsertMode on)  // NAME 5: thunk order confirmed, binary.md 5.11
-	bool Set_Cursor(unsigned int position);								// 0x84B2B0 (true when it moved)  // NAME 2: what it does; NAME 1 [position]: neutral
+	bool Set_Cursor_Position(unsigned int position);								// 0x84B2B0 (true when it moved)	// NAME 5 thunk probable [position 1]; was Set_Cursor
 	bool Move_Cursor(int delta);										// 0x84B2F0 (true when it moved)  // NAME 2: what it does; NAME 1 [delta]: neutral
 
 	int Get_Max_Len() { return(MaxLen); }								// (inline: gd_text_editor.cpp 0x6730B0)  // NAME 1 [Get_Max_Len]: the member it returns

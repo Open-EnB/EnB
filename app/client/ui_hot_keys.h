@@ -18,7 +18,7 @@ public:
 	virtual ~UIHotKeysClass();							// 0x59C760 (deleting 0x59C730)
 	virtual bool Process_Input(int key);					// +0x68 0x59DB10 (FAIL_IFs '!Client' l.106, '!sclient' l.108, '!targeting' l.111)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x59C790 (the 18 keys added)  // NAME 1 [manager]: InterfaceClass's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x59D180 (the 18 keys removed)  // NAME 1 [manager]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x59D180 (the 18 keys removed)	// NAME 5 thunk confirmed [manager 1]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 };
 
 #endif

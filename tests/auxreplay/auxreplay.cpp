@@ -102,7 +102,7 @@ static void Sync(DeltaClass *d)
 {
 	std::map<DeltaClass *, unsigned int>::iterator i = Version.find(d);
 	d->Unknown70 = i == Version.end() ? 0 : i->second;
-	DeltaContainer *c = d->As_Compound();
+	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
 		for (size_t j = 0; j < c->Children.size(); j++) {
 			Sync(c->Children[j]);
@@ -204,14 +204,14 @@ static void Lists(FILE *f)
 		for (size_t j = 0; j < Touched.List[k].size(); j++) {
 			std::string path;
 			Path(Touched.List[k][j], path);
-			fprintf(f, "m %c %s%s\n", "UDX"[k], path.c_str(), Touched.List[k][j]->As_Compound() ? " *" : "");
+			fprintf(f, "m %c %s%s\n", "UDX"[k], path.c_str(), Touched.List[k][j]->As_Container() ? " *" : "");
 		}
 	}
 }
 
 static void Leaves(FILE *f, int k, DeltaClass *d)
 {
-	DeltaContainer *c = d->As_Compound();
+	DeltaContainer *c = d->As_Container();
 	if (c != 0) {
 		for (size_t i = 0; i < c->Children.size(); i++) {
 			Leaves(f, k, c->Children[i]);
@@ -318,7 +318,7 @@ static void Print_Lists(FILE *f, UnknownRootClass *root, PolicyClass *policy, Ch
 		for (DeltaListNodeClass *node = lists[k]->Head; node != 0; node = node->Next) {
 			std::string path;
 			Path(node->Delta, path);
-			fprintf(f, "e %c %s%s\n", "UDX"[k], path.c_str(), node->Delta->As_Compound() ? " *" : "");
+			fprintf(f, "e %c %s%s\n", "UDX"[k], path.c_str(), node->Delta->As_Container() ? " *" : "");
 		}
 	}
 	std::copy(after.begin(), after.end(), changes->Entries.begin());

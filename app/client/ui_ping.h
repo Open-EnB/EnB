@@ -22,8 +22,8 @@ public:
 	PingInterface(LineDisplayClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 1 [client]: InterfaceClass's
 	virtual ~PingInterface();								// 0x5D7A00 (deleting 0x5D79D0)
 	virtual void Unknown_54();							// +0x54 0x5D7D60 (the mesh, its gadgets, the texts)
-	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5D8460 (deactivated: the dialog box taken off)
+	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)	// NAME 5 thunk probable: override of the NAME 5 virtual
+	virtual void Deactivate();							// +0x5C 0x5D8460 (deactivated: the dialog box taken off)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5D84A0 (every frame: the texts once a second)
 	virtual bool Process_Input(int key);					// +0x68 0x5D8510 (key 1: the dialog box on / off)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5D85B0();								// 0x5D85B0 (the connection's stats: FAIL_IF '!client' line 256, 'NET_STATS' lines 265-271)

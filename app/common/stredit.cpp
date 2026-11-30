@@ -427,7 +427,7 @@ void StringEditClass::Insert_String(std::string &text)
 	InsertMode = mode;
 }
 
-bool StringEditClass::Set_Cursor(unsigned int position)
+bool StringEditClass::Set_Cursor_Position(unsigned int position)
 {
 	int old = Cursor - String;
 	if (position > (unsigned int)StrLen) {
@@ -439,5 +439,5 @@ bool StringEditClass::Set_Cursor(unsigned int position)
 
 bool StringEditClass::Move_Cursor(int delta)
 {
-	return(Set_Cursor((Cursor - String) + delta));
+	return(Set_Cursor_Position((Cursor - String) + delta));
 }

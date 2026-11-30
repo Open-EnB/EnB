@@ -122,10 +122,10 @@ void VerbInterface::Activate()
 }
 
 
-void VerbInterface::Unknown_5C()
+void VerbInterface::Deactivate()
 {
 	if (Is_Active()) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -166,7 +166,7 @@ bool VerbInterface::Process_Input(int event)
 				client->Unknown13B8 = Get_Target()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_LOOT:
 				main_view->Cpit->Unknown_581E60();
@@ -195,7 +195,7 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_DOCK:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Target()->Get_Game_ID(), 0));
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_PROSPECT:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Target()->Get_Game_ID(), 0));
@@ -207,7 +207,7 @@ bool VerbInterface::Process_Input(int event)
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Target()->Get_Game_ID(), on));
 				}
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
-				client->Get_Ship()->Unknown_6FC880();
+				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_REGISTER:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Target()->Get_Game_ID(), 0));
@@ -250,7 +250,7 @@ bool VerbInterface::Process_Input(int event)
 				G_ASSERT(false);
 				return(false);
 		}
-		vb->Unknown_6607D0();
+		vb->Stop_Flashing();
 		return(true);
 	}
 	char text[129];
@@ -265,7 +265,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 	ClientObjectClass *old = Object; Buttons.size();	// (dead: VC6's inline budget)
 	if (object != old) {
 		if (old != NULL) {
-			Unknown_5C();
+			Deactivate();
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F6A0(old->Get_Game_ID(), this);
 		}
@@ -309,10 +309,10 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 
 	G_ASSERT(is_active);
 	if (is_active) {
-		Unknown_5C();
+		Deactivate();
 	}
 	for (std::set<VerbEnum>::const_iterator it = verbs->begin(); it != verbs->end(); it++) {
-		Add_Verb(*it);
+		Add_Verb_Button(*it);
 	}
 	if (is_active) {
 		Activate();
@@ -324,7 +324,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 {
 	bool is_active = Is_Active();
 	if (is_active) {
-		Unknown_5C();
+		Deactivate();
 	}
 	for (std::set<VerbEnum>::const_iterator it = drops->begin(); it != drops->end(); it++) {
 		int arg = (*it) & 0xFFFF;
@@ -334,7 +334,7 @@ void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::se
 		Update_Verb((VerbEnum)(Verb_Type(*it) + arg));
 	}
 	for (std::set<VerbEnum>::const_iterator it2 = adds->begin(); it2 != adds->end(); it2++) {
-		Add_Verb(*it2);
+		Add_Verb_Button(*it2);
 	}
 	if (is_active) {
 		Activate();
@@ -352,7 +352,7 @@ UIVerbButtonClass *VerbInterface::Find_Button(VerbEnum verb)
 }
 
 
-void VerbInterface::Add_Verb(VerbEnum verb)
+void VerbInterface::Add_Verb_Button(VerbEnum verb)
 {
 
 
@@ -489,7 +489,7 @@ VerbEnum UIVerbButtonClass::Get_Verb()
 void UIVerbButtonClass::Start_Flash()
 {
 	if (Verb == VERB_LOOT && !Flashed) {
-		Unknown_6603A0(false, NULL);
+		Start_Flashing(false, NULL);
 		Flashed = true;
 	}
 }
@@ -497,7 +497,7 @@ void UIVerbButtonClass::Start_Flash()
 
 void UIVerbButtonClass::Stop_Flash()
 {
-	Unknown_6607D0();
+	Stop_Flashing();
 }
 
 /*

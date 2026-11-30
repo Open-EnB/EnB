@@ -38,16 +38,16 @@ UIGuildListClass::UIGuildListClass(SpaceClientClass *client) :
 // 0x81E1E0
 UIGuildListClass::~UIGuildListClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x81E3E0
 void UIGuildListClass::Unknown_54()
 {
-	if (Unknown_98("tsi36a", "fa_tsi36a.ini")) {
+	if (Load_Interface_Mesh("tsi36a", "fa_tsi36a.ini")) {
 		int i;
 		for (i = 0; i < 2; i++) {
 			Unknown0BC[i] = Add_Button(i + 1, Unknown_BA8204[i], NULL);
@@ -59,7 +59,7 @@ void UIGuildListClass::Unknown_54()
 			Unknown0C4[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0x0E, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -82,13 +82,13 @@ void UIGuildListClass::Activate()
 }
 
 // 0x81E770
-void UIGuildListClass::Unknown_5C()
+void UIGuildListClass::Deactivate()
 {
 	if (Is_Active()) {
 		Unknown0A8 = 0;
 		Unknown_81EC50(false);
 		Unknown_81EB90();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -121,7 +121,7 @@ void UIGuildListClass::Unknown_7C(UIViewClass *view, bool arg)
 // 0x81E9A0
 void UIGuildListClass::Unknown_81E9A0(int count)
 {
-	Slider->Unknown_66FA90((float)count, 9.0f, true);
+	Slider->Set_Range((float)count, 9.0f, true);
 	Unknown_81EA70();
 }
 

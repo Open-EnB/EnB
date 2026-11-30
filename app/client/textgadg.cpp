@@ -411,7 +411,7 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 		Unknown_6AA340(print, max + 1, &cursorpos, &insert, NULL, Unknown5C);
 		char *string = print;
 		if (Model) {
-			const AABoxClass &box = Model->Get_Bounding_Box(); string = Unknown_6AB190(print, box.Extent.X * Unknown58 * 2.0f, font, cursorpos);	// NAME 1 [box]: neutral (D10)
+			const AABoxClass &box = Model->Get_Bounding_Box(); string = Wrap_Text(print, box.Extent.X * Unknown58 * 2.0f, font, cursorpos);	// NAME 1 [box]: neutral (D10)
 		}
 		if (self->Flags & Unknown_B08CB8) {
 			if (Active) {
@@ -450,10 +450,10 @@ void UnknownTextGadgetClass::Unknown_6AAD10()
 				Unknown54 = now;
 			}
 		} else {
-			Text->Unknown_6CE910(true);
+			Text->Set_Has_Focus(true);
 		}
 	} else {
-		Text->Unknown_6CE910(false);
+		Text->Set_Has_Focus(false);
 		Cursor->Hide();
 	}
 }
@@ -536,7 +536,7 @@ void UnknownTextGadgetClass::Unknown_28(LayerClass *layer)
 
 
 
-char *UnknownTextGadgetClass::Unknown_6AB190(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp)
+char *UnknownTextGadgetClass::Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp)
 {
 	FAIL_IF(pwidth <= 0.0f) {
 		pwidth = 1.0f;

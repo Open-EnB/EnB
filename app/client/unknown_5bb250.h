@@ -25,7 +25,7 @@ public:
 	Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 1 [mesh, view, layer]: what 0x57D830 passes
 	virtual ~Unknown5BB320Class();						// +0x00 0x5BB3B0 (deletes the mesh; the deleting destructor 0x5BB2F0)
 	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceClass's, under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceClass's; the group window's destructor calls it first)
+	virtual void Deactivate();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceClass's; the group window's destructor calls it first)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5BB660 (every frame: the mesh's processes, 0x5B9410; InterfaceClass's is not called)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5BB470 (the layer onto the view's scene and camera, or off them, then InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Unknown_88() {}						// +0x88 0x543750 (inline: emitted in ui_analyze.cpp, the first object that makes one; only the starbase window overrides it, 0x638CB0)

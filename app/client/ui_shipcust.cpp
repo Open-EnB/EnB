@@ -566,11 +566,11 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 			Desc.Reset_Parts();
 			Desc.Set_Profession(CharacterView->Unknown088.Profession);
 		}
-		CharacterView->Unknown_67C7B0();
+		CharacterView->Stop_Speech();
 		if (!TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationGeometry")) {
-			CharacterView->Unknown_67C920(std::string("1492_00_300se.mp3"));
-			CharacterView->Unknown_67C920(std::string("1492_00_301se.mp3"));
-			CharacterView->Unknown_67C920(std::string("1492_00_302se.mp3")); CharacterView->Unknown_67C920(std::string("1492_00_303se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_300se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_301se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3")); CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
 			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();
 		}
 	}
@@ -609,8 +609,8 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 // @0x622B90
 ShipCustomizeInterface::~ShipCustomizeInterface()
 {
-	Unknown_5C();
-	InterfaceClass::Unknown_5C();
+	Deactivate();
+	InterfaceClass::Deactivate();
 	Unknown22C->Unknown_80();
 	Unknown22C->Unknown_80C180();
 	Unknown64.Unknown_687150(Unknown22C);
@@ -677,48 +677,48 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(false);
 		case 2:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(false);
 		case 3:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(false);
 		case 4:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(false);
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 5;
 			Unknown215 = true;
 			if (NameGadget) { NameGadget->Unknown_74(false); }
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 0;
 			Unknown215 = true;
 			if (NameGadget) { NameGadget->Unknown_74(false); }
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 0x1C:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown211 = false;
 			CharacterView->Unknown_67B270();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -819,15 +819,15 @@ bool ShipCustomizeInterface::Process_Input(int key)
 		case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27: case 0x28:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown264 = Unknown260 - 0x1D + key;
-			Unknown_6280E0();
+			Update_Decal_Textures();
 			Unknown_621390(Unknown264, Unknown268); return(false);
 		case 0x29:
 			if (Unknown260 != 0) { Unknown260--; }
-			Unknown_6280E0();
+			Update_Decal_Textures();
 			Unknown_6277A0(); return(false);
 		case 0x2A:
 			if ((unsigned int)Unknown260 < Unknown268->TextureArray.size() - 9) { Unknown260++; }
-			Unknown_6280E0();
+			Update_Decal_Textures();
 			Unknown_6277A0(); return(false);
 		case 0x33:
 			if (Page != 1) { return(false); }
@@ -1629,7 +1629,7 @@ void ShipCustomizeInterface::Unknown_6257A0(int id)
 
 
 	Gadgets[id].Gadget->Unknown2C_0B = 1;
-	Gadgets[id].Gadget->Unknown_6603A0(false, NULL);
+	Gadgets[id].Gadget->Start_Flashing(false, NULL);
 	Gadgets[id].Selected = true;
 }
 
@@ -1657,7 +1657,7 @@ void ShipCustomizeInterface::Unknown_6259C0(short group)
 	while (it != Gadgets.end()) {
 		if (it->second.Group == group) {
 			it->second.Gadget->Unknown2C_0B = 0;
-			it->second.Gadget->Unknown_6607D0();
+			it->second.Gadget->Stop_Flashing();
 			it->second.Selected = false;
 			found = true;
 		}
@@ -1670,8 +1670,8 @@ void ShipCustomizeInterface::Unknown_6259C0(short group)
 void ShipCustomizeInterface::Unknown_625A60(int page)
 {
 	InterfaceSortScopeClass sort(this);
-	Unknown_5C();
-	InterfaceClass::Unknown_5C();
+	Deactivate();
+	InterfaceClass::Deactivate();
 	Unknown_624D00();
 	if (Unknown248) {
 		Unknown_BE67C4->Remove(CharacterView->Peek_Model());
@@ -1770,13 +1770,13 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 			Unknown_625440();
 			Unknown_625260();
 			Unknown_6277A0();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			if (TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationColor")) {
 				break;
 			}
-			CharacterView->Unknown_67C920(std::string("1492_00_306se.mp3"));
-			CharacterView->Unknown_67C920(std::string("1492_00_307se.mp3"));
-			CharacterView->Unknown_67C920(std::string("1492_00_308se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_306se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_307se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_308se.mp3"));
 			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationColor");
 			break;
 
@@ -1810,13 +1810,13 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 				}
 				Unknown260 = first;
 			}
-			Unknown_6280E0();
+			Update_Decal_Textures();
 			Unknown_6277A0();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			if (TutorialManagerClass::Instance->Is_Completed("ShipCreationDecal")) {
 				break;
 			}
-			CharacterView->Unknown_67C920(std::string("1492_00_311se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_311se.mp3"));
 			TutorialManagerClass::Instance->Set_Completed("ShipCreationDecal");
 			break;
 
@@ -1850,11 +1850,11 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 			}
 			Unknown64.Unknown_6870E0(NameGadget, 0x36, View, 1, 0);
 			Unknown_625440();
-			CharacterView->Unknown_67C7B0();
+			CharacterView->Stop_Speech();
 			if (TutorialManagerClass::Instance->Is_Completed("ShipCreationName")) {
 				break;
 			}
-			CharacterView->Unknown_67C920(std::string("1492_00_312se.mp3"));
+			CharacterView->Queue_Speech(std::string("1492_00_312se.mp3"));
 			TutorialManagerClass::Instance->Set_Completed("ShipCreationName");
 			break;
 	}
@@ -1944,7 +1944,7 @@ void ShipCustomizeInterface::Unknown_627200()
 					if (metal_or_paint != 0) {
 						*Unknown_6271D0() = (ShipCustomizationMetal)metal;
 					} else {
-						Unknown_627730(color);
+						Set_Current_Color(color);
 						Unknown_6251F0(uv);
 						*Unknown_6271D0() = METAL_NONE;
 						*Unknown_6271A0() = (matte != 0);
@@ -1969,7 +1969,7 @@ void ShipCustomizeInterface::Unknown_627200()
 			} else {
 				Unknown260 = count - 10;
 			}
-			Unknown_6280E0();
+			Update_Decal_Textures();
 			Unknown_621390(Unknown264, Unknown268);
 			Unknown_6277A0();
 			return;
@@ -1981,7 +1981,7 @@ void ShipCustomizeInterface::Unknown_627200()
 			position->X = (float)Unknown_BDBB84(0, 100) * 0.01f; position->Y = (float)Unknown_BDBB84(0, 100) * 0.01f;
 			Vector3 color;
 			RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);
-			Unknown_627730(color);
+			Set_Current_Color(color);
 			Unknown_6251F0(Desc.Unknown3C);
 			Unknown_625260();
 			Unknown_621500();
@@ -1995,7 +1995,7 @@ void ShipCustomizeInterface::Unknown_627200()
 
 	// every client caller calls 0x627730 out of line
 // @0x627730
-void ShipCustomizeInterface::Unknown_627730(Vector3 color)
+void ShipCustomizeInterface::Set_Current_Color(Vector3 color)
 {
 	Vector3 *setting = Unknown_627160();
 	setting->X = color.X;
@@ -2093,7 +2093,7 @@ void ShipCustomizeInterface::Unknown_627FA0()
 
 
 // @0x6280E0
-void ShipCustomizeInterface::Unknown_6280E0()
+void ShipCustomizeInterface::Update_Decal_Textures()
 {
 	Unknown_6259C0(2);
 
@@ -2136,15 +2136,15 @@ void ShipCustomizeInterface::Unknown_628420()
 	float fast = time + time;
 	if (Unknown220 != NULL) {
 		Matrix3D tm = Unknown220->Get_Transform(); if (*Unknown_6271D0() == METAL_CHROME) { tm.Rotate_Y(fast); } else { tm.Rotate_Y(slow); }
-		Unknown220->Set_Transform(tm); Gadgets[0x12].Gadget->Unknown_6608F0();
+		Unknown220->Set_Transform(tm); Gadgets[0x12].Gadget->Update_Flash_Transform();
 	}
 	if (Unknown224 != NULL) {
 		Matrix3D tm = Unknown224->Get_Transform(); if (*Unknown_6271D0() == METAL_BRONZE) { tm.Rotate_Y(fast); } else { tm.Rotate_Y(slow); }
-		Unknown224->Set_Transform(tm); Gadgets[0x13].Gadget->Unknown_6608F0();
+		Unknown224->Set_Transform(tm); Gadgets[0x13].Gadget->Update_Flash_Transform();
 	}
 	if (Unknown228 != NULL) {
 		Matrix3D tm = Unknown228->Get_Transform(); if (*Unknown_6271D0() == METAL_COPPER) { tm.Rotate_Y(fast); } else { tm.Rotate_Y(slow); }
-		Unknown228->Set_Transform(tm); Gadgets[0x14].Gadget->Unknown_6608F0();
+		Unknown228->Set_Transform(tm); Gadgets[0x14].Gadget->Update_Flash_Transform();
 	}
 }
 

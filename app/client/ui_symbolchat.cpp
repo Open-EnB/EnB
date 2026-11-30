@@ -113,14 +113,14 @@ UISymbolChatClass::UISymbolChatClass(SpaceClientClass *sclient) :
 	}
 	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
-	Gadget->Unknown_65FFA0(-1);
+	Gadget->Set_Sort_Order(-1);
 }
 
 // 0x64A7D0
 UISymbolChatClass::~UISymbolChatClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
@@ -173,7 +173,7 @@ void UISymbolChatClass::Unknown_64A9B0()
 				option->Window->Add_Object(option->Text.Peek(), 0);
 				option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 5, 3, false);
 				Unknown64.Unknown_6870E0(option->Gadget, count + 1, View, true, true);
-				option->Gadget->Unknown_65FFA0(-1);
+				option->Gadget->Set_Sort_Order(-1);
 				option->Unknown0C = nstrdup(symbol_asset);
 				option->Unknown10 = category == 2 ? true : false;
 				Options.push_back(option);
@@ -219,10 +219,10 @@ void UISymbolChatClass::Activate()
 }
 
 // 0x64B180
-void UISymbolChatClass::Unknown_5C()
+void UISymbolChatClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
@@ -256,7 +256,7 @@ void UISymbolChatClass::Unknown_60()
 		Unknown_42ECF0(&x, &y);
 		if (!Gadget->Is_Over(x, y)) {
 			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
-				Unknown_5C();
+				Deactivate();
 			}
 		}
 	}

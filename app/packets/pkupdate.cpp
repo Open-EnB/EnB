@@ -340,11 +340,11 @@ unsigned int AdvancedPositionalUpdatePacketClass::Get_Flags()
 	Set_Flag(&flags, 0, Has_Current_Speed());
 	Set_Flag(&flags, 1, Has_Set_Speed());
 	Set_Flag(&flags, 2, Has_Acceleration());
-	Set_Flag(&flags, 3, Has_RotY());
+	Set_Flag(&flags, 3, Has_Rot_Y());
 	Set_Flag(&flags, 4, Has_Desired_Y());
-	Set_Flag(&flags, 5, Has_RotZ());
-	Set_Flag(&flags, 6, Has_DesiredZ());
-	Set_Flag(&flags, 7, Has_Imparted());
+	Set_Flag(&flags, 5, Has_Rot_Z());
+	Set_Flag(&flags, 6, Has_Desired_Z());
+	Set_Flag(&flags, 7, Has_Imparted_Motion());
 	Set_Flag(&flags, 8, Has_Update_Period());
 	return(flags);
 }
@@ -364,7 +364,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Acceleration() const
 	return(Acceleration != 0.0f && fabs(SetSpeed - CurrentSpeed) >= WWMATH_EPSILON);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_RotY()
+bool AdvancedPositionalUpdatePacketClass::Has_Rot_Y()
 {
 	return(fabs(RotY) >= FLAG_EPSILON);
 }
@@ -383,12 +383,12 @@ bool AdvancedPositionalUpdatePacketClass::Has_Desired_Y()
 	return(true);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_RotZ()
+bool AdvancedPositionalUpdatePacketClass::Has_Rot_Z()
 {
 	return(fabs(RotZ) >= FLAG_EPSILON);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_DesiredZ()
+bool AdvancedPositionalUpdatePacketClass::Has_Desired_Z()
 {
 	if (fabs(RotZ) < FLAG_EPSILON) {
 		return(false);
@@ -402,7 +402,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_DesiredZ()
 	return(true);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_Imparted()
+bool AdvancedPositionalUpdatePacketClass::Has_Imparted_Motion()
 {
 	return(WWMath::Fabs(ImpartedVelocity.X) >= FLAG_EPSILON || WWMath::Fabs(ImpartedVelocity.Y) >= FLAG_EPSILON || WWMath::Fabs(ImpartedVelocity.Z) >= FLAG_EPSILON
 		|| fabs(ImpartedSpin) >= FLAG_EPSILON || fabs(ImpartedRoll) >= FLAG_EPSILON || fabs(ImpartedPitch) >= FLAG_EPSILON);

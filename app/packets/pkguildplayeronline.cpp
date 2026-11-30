@@ -724,7 +724,7 @@ PacketClass *GuildDeductFeePacket::Encode()
 
 int GuildDeductFeePacket::Get_Data_Size()
 {
-	return(PacketClass::Get_Size(Description) + sizeof(PlayerID) + MoneyPacketDataClass(&NumCredits).Get_Size());
+	return(PacketClass::Get_Size(Description) + sizeof(PlayerID) + MoneyPacketDataClass(&NumCredits).Get_Encoded_Size());
 }
 
 int GuildDeductFeePacket::Print(char *buffer, int len)

@@ -156,9 +156,9 @@ void ChatWindowClass::Unknown_0C(const Vector3 &color, const std::string &text)
 	ChatWindowHistory::Unknown_0C(color, text);
 }
 
-int ChatWindowClass::Unknown_08(const Vector3 &color, const std::string &text)
+int ChatWindowClass::Add_Text(const Vector3 &color, const std::string &text)
 {
-	int count = ChatWindowHistory::Unknown_08(color, text);
+	int count = ChatWindowHistory::Add_Text(color, text);
 	if (count == 0) {
 		return 0;
 	}
@@ -167,8 +167,8 @@ int ChatWindowClass::Unknown_08(const Vector3 &color, const std::string &text)
 	}
 	Unknown9C = true;
 	if (Unknown4C != 0) {
-		Unknown74->Unknown_6702D0();
-		Unknown_680790();
+		Unknown74->Flash_Max_Arrow();
+		Update_Slider();
 		return count;
 	}
 	for (int i = 0; i < count; i++) {
@@ -199,16 +199,16 @@ int ChatWindowClass::Unknown_08(const Vector3 &color, const std::string &text)
 	}
 	Unknown90 = Unknown_682730(Unknown_682840())->Unknown08;
 	Unknown_6809B0();
-	Unknown_680790();
+	Update_Slider();
 	return count;
 }
 
-int ChatWindowClass::Unknown_10(int unknown)
+int ChatWindowClass::Scroll(int unknown)
 {
-	int result = ChatWindowHistory::Unknown_10(unknown);
+	int result = ChatWindowHistory::Scroll(unknown);
 	if (result != 0) {
 		Unknown_67FC60();
-		Unknown_680790();
+		Update_Slider();
 	}
 	return result;
 }
@@ -242,7 +242,7 @@ bool ChatWindowClass::Unknown_04(unsigned int max_lines, unsigned int width)
 	}
 	if (changed) {
 		Unknown_67FC60();
-		Unknown_680790();
+		Update_Slider();
 	}
 	return changed;
 }
@@ -523,7 +523,7 @@ void ChatWindowClass::Unknown_6804E0(const RectClass &rect)
 }
 void ChatWindowClass::Unknown_680670()
 {
-	if (Unknown_10(Unknown94 - Get_Slider_Value())) { Unknown9C = true; }
+	if (Scroll(Unknown94 - Get_Slider_Value())) { Unknown9C = true; }
 	Unknown94 = Get_Slider_Value();
 }
 void ChatWindowClass::Unknown_6806C0()
@@ -537,7 +537,7 @@ void ChatWindowClass::Unknown_6806C0()
 void ChatWindowClass::Unknown_680700(bool unknown)
 {
 	Unknown9E = unknown;
-	Unknown_680790();
+	Update_Slider();
 	if (Unknown9E) {
 		for (std::vector< RefCountPtr<ChatFontSys> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
 			const RefCountPtr<ChatFontSys> &font_ptr = *it;
@@ -552,7 +552,7 @@ void ChatWindowClass::Unknown_680700(bool unknown)
 	}
 }
 
-void ChatWindowClass::Unknown_680790()
+void ChatWindowClass::Update_Slider()
 {
 	if (Unknown74 == NULL) {
 		return;
@@ -565,7 +565,7 @@ void ChatWindowClass::Unknown_680790()
 		if ((float)Get_Slider_Value() == Unknown74->UnknownC0 - Unknown74->UnknownC8) {
 			at_end = true;
 		}
-		Unknown74->Unknown_66FA90((float)total, (float)Unknown48, true);
+		Unknown74->Set_Range((float)total, (float)Unknown48, true);
 		if (at_end) {
 			Unknown74->Set_Value((float)(Unknown98 - Unknown48), true);
 		}

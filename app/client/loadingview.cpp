@@ -5,7 +5,7 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\ww3d2\render2d.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40, the aux-data clock (unknown_root.h's, not included: the client's object opens with no _PermStringInit)
+unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (unknown_root.h's, not included: the client's object opens with no _PermStringInit)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "mss.h"
 #include <string.h>
 #include "..\shared\auth_product.h"
@@ -226,7 +226,7 @@ int LoadingViewClass::Render(bool on)
 {
 	static unsigned int last;	// 0xBE65D0  // NAME 1: what it holds
 	static int dots = 5;		// 0xB90830  // NAME 1: what it holds
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	WW3D::Sync(now);
 	if (now - last > 1000) {
 		FontSys *text = Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek());

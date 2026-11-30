@@ -34,7 +34,7 @@ public:
 	virtual ~UIMountClass();							// 0x5C74D0
 	virtual void Unknown_54();							// 0x5C74A0 (the base's, then Build)
 	virtual void Activate();							// 0x5C7570 (Build under a sort scope; built: hidden, the base's)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// 0x5C7600 (hidden, the base's)
+	virtual void Deactivate();							// 0x5C7600 (hidden, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Is_Shown() { return(Shown); }			// +0xD4 (inline: 0x58B770, emitted with 0x58B680's file)  // NAME 2: what it returns
 	virtual void Show() { if (!Shown) Toggle(); }		// +0xD8 (inline: 0x58B790)  // NAME 2: what it does
 	virtual void Hide() { if (Shown) Toggle(); }		// +0xDC (inline: 0x58B7C0)  // NAME 2: what it does

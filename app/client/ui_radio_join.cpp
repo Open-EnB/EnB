@@ -36,14 +36,14 @@ UIRadioJoinClass::UIRadioJoinClass(SpaceClientClass *client, int state) :
 UIRadioJoinClass::~UIRadioJoinClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5EAC50
 void UIRadioJoinClass::Unknown_54()
 {
-	if (Unknown_98("cht03", "cht03.ini")) {
+	if (Load_Interface_Mesh("cht03", "cht03.ini")) {
 		for (int i = 0; i < 4; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B85AB0[i], NULL);
 		}
@@ -71,10 +71,10 @@ void UIRadioJoinClass::Activate()
 }
 
 // 0x5EAEA0
-void UIRadioJoinClass::Unknown_5C()
+void UIRadioJoinClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -84,7 +84,7 @@ void UIRadioJoinClass::Unknown_60()
 	if (Entry) {
 		Entry->Unknown_6AAD10();
 		if (UnknownA8 && !Entry->Active) {
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			Unknown_5EB2F0();
 		}
@@ -100,7 +100,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -114,7 +114,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (chat) {
 				chat->Unknown_565F60(2);
@@ -123,7 +123,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			Unknown_5EB2F0();
 			return(true);

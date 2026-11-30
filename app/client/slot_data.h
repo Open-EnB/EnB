@@ -42,7 +42,7 @@ public:
 	virtual bool Unknown_18() = 0;								// +0x18
 	virtual DeltaContainer *Unknown_1C() = 0;				// +0x1C
 	virtual bool Unknown_20() = 0;								// +0x20
-	virtual void Unknown_24();										// +0x24 0x6A7A40
+	virtual void Clear_Data();										// +0x24 0x6A7A40	// NAME 5 thunk confirmed; was Unknown_24
 
 	bool Unknown_6A7730();											// 0x6A7730
 	void Unknown_6A7860();											// 0x6A7860

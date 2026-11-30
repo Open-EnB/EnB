@@ -53,7 +53,7 @@ BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unkno
 // 0x560A10
 BuffInterface::~BuffInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	for (int i = 0; i < MAX_BUFFS; i++) Remove_Buff(i);	// (inlined)
 	Unknown_BE67BC->Unload("fc_buff.ini");
 }
@@ -68,10 +68,10 @@ void BuffInterface::Activate()
 }
 
 // 0x560B60
-void BuffInterface::Unknown_5C()
+void BuffInterface::Deactivate()
 {
 	if (UnknownAC == 1) {
-		Unknown5BB320Class::Unknown_5C();
+		Unknown5BB320Class::Deactivate();
 		UnknownAC = 0;
 	}
 }
@@ -132,7 +132,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 	BuffInfoClass *buffinfo = BuffDatabaseClass::Instance->Find(type);
 	FAIL_IF(!buffinfo) return;
 
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 
 	const char *asset = buffinfo->Asset;
 	RenderObjClass *buff_obj = WW3DAssetManager::Get_Instance()->Create_Render_Obj(asset);
@@ -156,7 +156,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 void BuffInterface::Remove_Buff(int slot)
 {
 	if (BuffTable[slot]) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		RenderObjClass *robj = BuffTable[slot]->Peek_Render_Obj();
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj);
 		Unknown64.Unknown_687150(BuffTable[slot]);

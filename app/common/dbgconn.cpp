@@ -2,7 +2,7 @@
 #include "dbgconn.h"
 #include "..\packets\pk.h"
 #include "..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)
+unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, not included: the client object has no permstr.h static)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "..\..\wwlib\ini.h"
 #include <string.h>
 #include <direct.h>
@@ -113,7 +113,7 @@ done:
 TimedLogConnectionClass::TimedLogConnectionClass(ConnectionClass *connection, const char *name) :
 	LogConnectionClass(connection, name)
 {
-	Start = Unknown_Get_Ticks();
+	Start = Get_Milliseconds();
 }
 
 // mm:ss.mmm (0x824A20)
@@ -124,7 +124,7 @@ int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)
 
 int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
 {
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	int len = Format_Time(Buffer, now - Start);
 	len += sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t", label, packet->Serial, packet->Get_Data_Size() + 4);
 	len += packet->Print(Buffer + len, 0x800 - len);
@@ -133,7 +133,7 @@ int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char
 
 int TimedLogConnectionClass::Describe(PacketClass *packet, const char *label)
 {
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	int size = packet->Header.Size; int len = Format_Time(Buffer, now - Start);
 	return(len + sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t%s\t time=%u", label, 0, size, packet->Unknown2A, now));
 }
@@ -144,7 +144,7 @@ RateConnectionClass::RateConnectionClass(ConnectionClass *connection) :
 	In(4),
 	Out(4)
 {
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	In.Time = now;
 	In.Current = 0;
 	Out.Time = now;
@@ -185,7 +185,7 @@ UnknownPacketBaseClass *RateConnectionClass::Receive()
 // either moved costs the order)
 void RateConnectionClass::Count(int bytes, RateCounterStruct &counter)
 {
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	while (counter.Time < now - 1000) {
 		counter.Average.Add(counter.Current);
 		counter.Current = 0;

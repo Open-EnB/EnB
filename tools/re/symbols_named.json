@@ -12014,5 +12014,1553 @@
   "symbol": "?Update_Render@InvTradeRenderClass@@UAEX_N@Z",
   "evidence": "the thunk order's confirmed name (n2m1, binary.md 5.11), source renamed Unknown_2C -> Update_Render in InvTradeRenderClass (R5); not exact, so symbols.json needs the row",
   "replaces": "?Unknown_2C@InvTradeRenderClass@@UAEX_N@Z"
+ },
+ {
+  "address": "0x42EFF0",
+  "symbol": "?Set_Key_Repeat@InputUnknownAE7160Class@@UAE_N_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InputUnknownAE7160Class::Set_Repeat",
+  "replaces": "?Set_Repeat@InputUnknownAE7160Class@@UAE_N_N@Z"
+ },
+ {
+  "address": "0x4306D0",
+  "symbol": "?Set_Key_Repeat@Win32KeyboardHandlerClass@@UAE_N_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Win32KeyboardHandlerClass::Set_Repeat",
+  "replaces": "?Set_Repeat@Win32KeyboardHandlerClass@@UAE_N_N@Z"
+ },
+ {
+  "address": "0x431CA0",
+  "symbol": "?Create_Main_Window@@YAPAUHWND__@@PAUHINSTANCE__@@HH_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_431CA0",
+  "replaces": "?Unknown_431CA0@@YAPAUHWND__@@PAUHINSTANCE__@@HH_N@Z"
+ },
+ {
+  "address": "0x43FAA0",
+  "symbol": "?On_Frame_Update@SoundLibrary@@SAXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SoundLibrary::Update",
+  "replaces": "?Update@SoundLibrary@@SAXXZ"
+ },
+ {
+  "address": "0x443020",
+  "symbol": "?Has_Focus@KernelTaskClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was KernelTaskClass::Is_Focused",
+  "replaces": "?Is_Focused@KernelTaskClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x445590",
+  "symbol": "?Get_Build_Date@@YAPADXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_445590",
+  "replaces": "?Unknown_445590@@YAPADXZ"
+ },
+ {
+  "address": "0x44B6C0",
+  "symbol": "?Get_Elasticity@DynamicObjectClass@@UAEMXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DynamicObjectClass::Unknown_Dyn94",
+  "replaces": "?Unknown_Dyn94@DynamicObjectClass@@UAEMXZ"
+ },
+ {
+  "address": "0x44F370",
+  "symbol": "?On_Enter@PxCallbackAccurate@@UAEXPAVPxObject@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PxCallbackAccurate::Enter",
+  "replaces": "?Enter@PxCallbackAccurate@@UAEXPAVPxObject@@@Z"
+ },
+ {
+  "address": "0x456890",
+  "symbol": "?Set_Avoidance@PxWrapper@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PxWrapper::Unknown_456890",
+  "replaces": "?Unknown_456890@PxWrapper@@QAEX_N@Z"
+ },
+ {
+  "address": "0x456900",
+  "symbol": "?Update_Avoidance@PxWrapper@@QAEXABVVector3@@0@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PxWrapper::Unknown_456900",
+  "replaces": "?Unknown_456900@PxWrapper@@QAEXABVVector3@@0@Z"
+ },
+ {
+  "address": "0x457EE0",
+  "symbol": "?Set_Source_Filename@RenderStateClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateClass::Unknown_457EE0",
+  "replaces": "?Unknown_457EE0@RenderStateClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x457F60",
+  "symbol": "?Add_To_List@RenderStateClass@@QAEXPAVRenderStateListClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateClass::Unknown_457F60",
+  "replaces": "?Unknown_457F60@RenderStateClass@@QAEXPAVRenderStateListClass@@@Z"
+ },
+ {
+  "address": "0x4582C0",
+  "symbol": "?Set_User_Data@RenderStateClass@@UAEXPAX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateClass::Unknown_24",
+  "replaces": "?Unknown_24@RenderStateClass@@UAEXPAX_N@Z"
+ },
+ {
+  "address": "0x4585B0",
+  "symbol": "?Release_Data@RenderStateClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateClass::Unknown_0C",
+  "replaces": "?Unknown_0C@RenderStateClass@@UAEXXZ"
+ },
+ {
+  "address": "0x45A2D0",
+  "symbol": "?Get_ID@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateListClass::Unknown_45A2D0",
+  "replaces": "?Unknown_45A2D0@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A470",
+  "symbol": "?Get_Next@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateListClass::Unknown_45A470",
+  "replaces": "?Unknown_45A470@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A4A0",
+  "symbol": "?Get_Link@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateListClass::Unknown_45A4A0",
+  "replaces": "?Unknown_45A4A0@RenderStateListClass@@QAEHAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45A530",
+  "symbol": "?Get_Flags@RenderStateListClass@@QAEIAAVINIClass@@PBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateListClass::Unknown_45A530",
+  "replaces": "?Unknown_45A530@RenderStateListClass@@QAEIAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x45EC90",
+  "symbol": "?Set_User_Data@RenderStateRenderObjClass@@UAEXPAX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateRenderObjClass::Unknown_24",
+  "replaces": "?Unknown_24@RenderStateRenderObjClass@@UAEXPAX_N@Z"
+ },
+ {
+  "address": "0x45EF10",
+  "symbol": "?Release_Data@RenderStateRenderObjClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateRenderObjClass::Unknown_0C",
+  "replaces": "?Unknown_0C@RenderStateRenderObjClass@@UAEXXZ"
+ },
+ {
+  "address": "0x45F890",
+  "symbol": "?Set_Sound@RenderStateSoundClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateSoundClass::Unknown_45F890",
+  "replaces": "?Unknown_45F890@RenderStateSoundClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x45FAA0",
+  "symbol": "?Release_Data@RenderStateSoundClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderStateSoundClass::Unknown_0C",
+  "replaces": "?Unknown_0C@RenderStateSoundClass@@UAEXXZ"
+ },
+ {
+  "address": "0x46A3A0",
+  "symbol": "?Create_Land@LandClass@@SAPAV1@PBD_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LandClass::Create",
+  "replaces": "?Create@LandClass@@SAPAV1@PBD_N@Z"
+ },
+ {
+  "address": "0x4786A0",
+  "symbol": "?Add_Projector@LandClass@@QAEXABV?$RefCountPtr@VTexProjectClass@@@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LandClass::Add_Unknown1218",
+  "replaces": "?Add_Unknown1218@LandClass@@QAEXABV?$RefCountPtr@VTexProjectClass@@@@@Z"
+ },
+ {
+  "address": "0x4788B0",
+  "symbol": "?Clear_Projectors@LandClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LandClass::Clear_Unknown1218",
+  "replaces": "?Clear_Unknown1218@LandClass@@QAEXXZ"
+ },
+ {
+  "address": "0x47FF70",
+  "symbol": "?Set_Proxied_Object@ProxyRenderObjClass@@QAE_NPAVRenderObjClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ProxyRenderObjClass::Unknown_47FF70",
+  "replaces": "?Unknown_47FF70@ProxyRenderObjClass@@QAE_NPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x486AD0",
+  "symbol": "?Check_Mailslot@SplineDatabaseClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SplineDatabaseClass::Update",
+  "replaces": "?Update@SplineDatabaseClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x4A3B40",
+  "symbol": "?Get_Milliseconds@@YAIXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_Get_Ticks",
+  "replaces": "?Unknown_Get_Ticks@@YAIXZ"
+ },
+ {
+  "address": "0x4A3CB0",
+  "symbol": "?As_Container@DeltaContainer@@UAEPAV1@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaContainer::As_Compound",
+  "replaces": "?As_Compound@DeltaContainer@@UAEPAV1@XZ"
+ },
+ {
+  "address": "0x4A4E30",
+  "symbol": "?As_Container@DeltaClass@@UAEPAVDeltaContainer@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaClass::As_Compound",
+  "replaces": "?As_Compound@DeltaClass@@UAEPAVDeltaContainer@@XZ"
+ },
+ {
+  "address": "0x4A4E80",
+  "symbol": "?Peek_Inv_Data@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaClass::Unknown_10",
+  "replaces": "?Unknown_10@DeltaClass@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+ },
+ {
+  "address": "0x4A5300",
+  "symbol": "?Peek_Inv_Data@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was DeltaContainer::Unknown_10",
+  "replaces": "?Unknown_10@DeltaContainer@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+ },
+ {
+  "address": "0x4A8630",
+  "symbol": "?Add_Accessor@KVEncoderBaseClass@@QAEXHPBDPAV?$KVAccessorClass@I@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was KVEncoderBaseClass::Add_Value",
+  "replaces": "?Add_Value@KVEncoderBaseClass@@QAEXHPBDPAV?$KVAccessorClass@I@@@Z"
+ },
+ {
+  "address": "0x4B6A80",
+  "symbol": "?Get_Type@KVListClass@@QAEPBDPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was KVListClass::Get_Type_Name",
+  "replaces": "?Get_Type_Name@KVListClass@@QAEPBDPBD@Z"
+ },
+ {
+  "address": "0x4B83A0",
+  "symbol": "?Set_Value@KVStringPairClass@@UAE_NPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was KVStringPairClass::Set_Value_String",
+  "replaces": "?Set_Value_String@KVStringPairClass@@UAE_NPBD@Z"
+ },
+ {
+  "address": "0x4BF910",
+  "symbol": "?Get_Encoded_Size@AvatarDescriptionClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarDescriptionClass::Get_Size",
+  "replaces": "?Get_Size@AvatarDescriptionClass@@UAEHXZ"
+ },
+ {
+  "address": "0x4C1460",
+  "symbol": "?Set_First_Name@AvatarDescriptionClass@@QAEXPBD_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarDescriptionClass::Unknown_4C1460",
+  "replaces": "?Unknown_4C1460@AvatarDescriptionClass@@QAEXPBD_N@Z"
+ },
+ {
+  "address": "0x4C15F0",
+  "symbol": "?Set_Last_Name@AvatarDescriptionClass@@QAEXPBD_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarDescriptionClass::Unknown_4C15F0",
+  "replaces": "?Unknown_4C15F0@AvatarDescriptionClass@@QAEXPBD_N@Z"
+ },
+ {
+  "address": "0x4C5110",
+  "symbol": "?Is_Error@ExprLexerImpl@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ExprLexerImpl::Has_Error",
+  "replaces": "?Has_Error@ExprLexerImpl@@UAE_NXZ"
+ },
+ {
+  "address": "0x4E9D40",
+  "symbol": "?Create_Definition@INIManager@@UAEPAVINIClass@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was INIManager::Create",
+  "replaces": "?Create@INIManager@@UAEPAVINIClass@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x4F6510",
+  "symbol": "?Get_Encoded_Size@ShipCustDescClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShipCustDescClass::Get_Size",
+  "replaces": "?Get_Size@ShipCustDescClass@@UAEHXZ"
+ },
+ {
+  "address": "0x50CCF0",
+  "symbol": "?Get_Orbital_Clip_Planes@MainViewClass@@QAEXPAM0@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainViewClass::Unknown_50CCF0",
+  "replaces": "?Unknown_50CCF0@MainViewClass@@QAEXPAM0@Z"
+ },
+ {
+  "address": "0x50D1E0",
+  "symbol": "?Render_Stars@MainViewClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainViewClass::Unknown_50D1E0",
+  "replaces": "?Unknown_50D1E0@MainViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x50D310",
+  "symbol": "?Render_Main_Scene@MainViewClass@@QAEXMM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainViewClass::Unknown_50D310",
+  "replaces": "?Unknown_50D310@MainViewClass@@QAEXMM@Z"
+ },
+ {
+  "address": "0x512A00",
+  "symbol": "?Update_Radar@MainViewClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainViewClass::Unknown_512A00",
+  "replaces": "?Unknown_512A00@MainViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5136D0",
+  "symbol": "?Get_Target_Object@MainViewClass@@UAEPAVClientObjectClass@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainViewClass::Unknown_5C",
+  "replaces": "?Unknown_5C@MainViewClass@@UAEPAVClientObjectClass@@XZ"
+ },
+ {
+  "address": "0x515730",
+  "symbol": "?Remove_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InterfaceClass::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@InterfaceClass@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x515930",
+  "symbol": "?Deactivate@Unknown515640Class@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown515640Class::Unknown_5C",
+  "replaces": "?Unknown_5C@Unknown515640Class@@UAEXXZ"
+ },
+ {
+  "address": "0x51ADA0",
+  "symbol": "?Is_On_Shortcut_Bar@RenderObjGadgetClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderObjGadgetClass::Unknown_88",
+  "replaces": "?Unknown_88@RenderObjGadgetClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x532500",
+  "symbol": "?Deactivate@ItemExaminationInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ItemExaminationInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@ItemExaminationInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x53AC40",
+  "symbol": "?Deactivate@BackInterfaceClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was BackInterfaceClass::Unknown_5C",
+  "replaces": "?Unknown_5C@BackInterfaceClass@@UAEXXZ"
+ },
+ {
+  "address": "0x541210",
+  "symbol": "?Deactivate@InterfaceClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InterfaceClass::Unknown_5C",
+  "replaces": "?Unknown_5C@InterfaceClass@@UAEXXZ"
+ },
+ {
+  "address": "0x544270",
+  "symbol": "?Deactivate@UIAnalyzeClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIAnalyzeClass::Unknown_5C",
+  "replaces": "?Unknown_5C@UIAnalyzeClass@@UAEXXZ"
+ },
+ {
+  "address": "0x54A3C0",
+  "symbol": "?Deactivate@AttributeSkillsInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AttributeSkillsInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@AttributeSkillsInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x55AFD0",
+  "symbol": "?Update_Gender_Text@AvatarCreationInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarCreationInterface::Unknown_55AFD0",
+  "replaces": "?Unknown_55AFD0@AvatarCreationInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x55E8E0",
+  "symbol": "?Update_Selection@AvatarSelectionInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarSelectionInterface::Unknown_55E8E0",
+  "replaces": "?Unknown_55E8E0@AvatarSelectionInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x55ED20",
+  "symbol": "?Enable_Buttons@AvatarSelectionInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarSelectionInterface::Unknown_55ED20",
+  "replaces": "?Unknown_55ED20@AvatarSelectionInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x55EF90",
+  "symbol": "?Disable_Buttons@AvatarSelectionInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarSelectionInterface::Unknown_55EF90",
+  "replaces": "?Unknown_55EF90@AvatarSelectionInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5607A0",
+  "symbol": "?Deactivate@BioInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was BioInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@BioInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x560B60",
+  "symbol": "?Deactivate@BuffInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was BuffInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@BuffInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x563060",
+  "symbol": "?Deactivate@ChatPanelInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatPanelInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@ChatPanelInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x56BAA0",
+  "symbol": "?Show_Message_Button@ChatPanelInterface@@QAEX_NPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatPanelInterface::Unknown_56BAA0",
+  "replaces": "?Unknown_56BAA0@ChatPanelInterface@@QAEX_NPBD@Z"
+ },
+ {
+  "address": "0x56BD80",
+  "symbol": "?Remove_Control_Keys@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatPanelInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@ChatPanelInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x56DB20",
+  "symbol": "?Load_Interface_Mesh@ChatPanelUIBase@@UAE_NPBD0@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatPanelUIBase::Unknown_98",
+  "replaces": "?Unknown_98@ChatPanelUIBase@@UAE_NPBD0@Z"
+ },
+ {
+  "address": "0x56F9F0",
+  "symbol": "?Load_Interface_Mesh@ChatWindowInterface@@UAE_NPBD0@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_98",
+  "replaces": "?Unknown_98@ChatWindowInterface@@UAE_NPBD0@Z"
+ },
+ {
+  "address": "0x56FD30",
+  "symbol": "?Create_Windows@ChatWindowInterface@@UAEXI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_A0",
+  "replaces": "?Unknown_A0@ChatWindowInterface@@UAEXI@Z"
+ },
+ {
+  "address": "0x570210",
+  "symbol": "?Deactivate@ChatWindowInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@ChatWindowInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5708F0",
+  "symbol": "?Remove_Control_Keys@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@ChatWindowInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x571860",
+  "symbol": "?Scroll_Up@ChatWindowInterface@@UAEXHI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_BC",
+  "replaces": "?Unknown_BC@ChatWindowInterface@@UAEXHI@Z"
+ },
+ {
+  "address": "0x5718B0",
+  "symbol": "?Scroll_Down@ChatWindowInterface@@UAEXHI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_C0",
+  "replaces": "?Unknown_C0@ChatWindowInterface@@UAEXHI@Z"
+ },
+ {
+  "address": "0x571900",
+  "symbol": "?Page_Up@ChatWindowInterface@@UAEXHI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_C4",
+  "replaces": "?Unknown_C4@ChatWindowInterface@@UAEXHI@Z"
+ },
+ {
+  "address": "0x571950",
+  "symbol": "?Page_Down@ChatWindowInterface@@UAEXHI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowInterface::Unknown_C8",
+  "replaces": "?Unknown_C8@ChatWindowInterface@@UAEXHI@Z"
+ },
+ {
+  "address": "0x572E00",
+  "symbol": "?Deactivate@ChatWindowSplitInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowSplitInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@ChatWindowSplitInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x573D50",
+  "symbol": "?Deactivate@CharacterInfoInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterInfoInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@CharacterInfoInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5760C0",
+  "symbol": "?Enable_Buttons@ClassSelectInterface@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClassSelectInterface::Unknown_5760C0",
+  "replaces": "?Unknown_5760C0@ClassSelectInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x57F1B0",
+  "symbol": "?Deactivate@CockpitInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CockpitInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@CockpitInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x57FCC0",
+  "symbol": "?Remove_Control_Keys@CockpitInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CockpitInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@CockpitInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x588640",
+  "symbol": "?Deactivate@ViewUnknown34Class@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ViewUnknown34Class::Unknown_5C",
+  "replaces": "?Unknown_5C@ViewUnknown34Class@@UAEXXZ"
+ },
+ {
+  "address": "0x58DA80",
+  "symbol": "?Deactivate@FactionInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was FactionInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@FactionInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x58FDD0",
+  "symbol": "?Deactivate@UIFriendsClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIFriendsClass::Unknown_5C",
+  "replaces": "?Unknown_5C@UIFriendsClass@@UAEXXZ"
+ },
+ {
+  "address": "0x596DB0",
+  "symbol": "?Process_Symbol_Chat@GroupInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Unknown_596DB0",
+  "replaces": "?Unknown_596DB0@GroupInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x597200",
+  "symbol": "?Get_Main_Sort_Level@GroupInterface@@QAEHV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Unknown_597200",
+  "replaces": "?Unknown_597200@GroupInterface@@QAEHV?$RefCountPtr@VRenderObjClass@@@@@Z"
+ },
+ {
+  "address": "0x597920",
+  "symbol": "?Emit_Group_Event@GroupInterface@@QAEXI_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Unknown_597920",
+  "replaces": "?Unknown_597920@GroupInterface@@QAEXI_N@Z"
+ },
+ {
+  "address": "0x597B00",
+  "symbol": "?Is_Group_Leader@GroupInterface@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Unknown_597B00",
+  "replaces": "?Unknown_597B00@GroupInterface@@QAE_NXZ"
+ },
+ {
+  "address": "0x598370",
+  "symbol": "?Update_Formation_Display@GroupInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Unknown_598370",
+  "replaces": "?Unknown_598370@GroupInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x598720",
+  "symbol": "?Remove_Control_Keys@GroupInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GroupInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@GroupInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x5A6520",
+  "symbol": "?Deactivate@LineDisplayInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LineDisplayInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@LineDisplayInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5A6780",
+  "symbol": "?Remove_Control_Keys@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LineDisplayInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@LineDisplayInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x5AE160",
+  "symbol": "?Enable_Buttons@LoginInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginInterface::Unknown_5AE160",
+  "replaces": "?Unknown_5AE160@LoginInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5AE240",
+  "symbol": "?Disable_Buttons@LoginInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginInterface::Unknown_5AE240",
+  "replaces": "?Unknown_5AE240@LoginInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5B10A0",
+  "symbol": "?Deactivate@UIManuClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIManuClass::Unknown_5C",
+  "replaces": "?Unknown_5C@UIManuClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5B8C10",
+  "symbol": "?Set_Emissive@UIMeshClass@@QAEXPAVRenderObjClass@@MMM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B8C10",
+  "replaces": "?Unknown_5B8C10@UIMeshClass@@QAEXPAVRenderObjClass@@MMM@Z"
+ },
+ {
+  "address": "0x5B9100",
+  "symbol": "?Attach_Object@UIMeshClass@@QAEXPBDPAVRenderObjClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9100",
+  "replaces": "?Unknown_5B9100@UIMeshClass@@QAEXPBDPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x5B9190",
+  "symbol": "?Get_Bone_Transform@UIMeshClass@@QAE?AVMatrix3D@@H@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9190",
+  "replaces": "?Unknown_5B9190@UIMeshClass@@QAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x5B9210",
+  "symbol": "?Get_Bone_Transform@UIMeshClass@@QAE?AVMatrix3D@@PBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9210",
+  "replaces": "?Unknown_5B9210@UIMeshClass@@QAE?AVMatrix3D@@PBD@Z"
+ },
+ {
+  "address": "0x5B9410",
+  "symbol": "?Process@UIMeshClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9410",
+  "replaces": "?Unknown_5B9410@UIMeshClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5B99C0",
+  "symbol": "?Add_Gadget@UIMeshClass@@QAEXPAVGadgetClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B99C0",
+  "replaces": "?Unknown_5B99C0@UIMeshClass@@QAEXPAVGadgetClass@@@Z"
+ },
+ {
+  "address": "0x5B99F0",
+  "symbol": "?Remove_Gadget@UIMeshClass@@QAEXPAVGadgetClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B99F0",
+  "replaces": "?Unknown_5B99F0@UIMeshClass@@QAEXPAVGadgetClass@@@Z"
+ },
+ {
+  "address": "0x5B9D80",
+  "symbol": "?Set_Texture@UIMeshClass@@QAEXPBDPAVTextureClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9D80",
+  "replaces": "?Unknown_5B9D80@UIMeshClass@@QAEXPBDPAVTextureClass@@@Z"
+ },
+ {
+  "address": "0x5B9DF0",
+  "symbol": "?Queue_Set_Hidden@UIMeshClass@@QAEXHPBD_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5B9DF0",
+  "replaces": "?Unknown_5B9DF0@UIMeshClass@@QAEXHPBD_N@Z"
+ },
+ {
+  "address": "0x5BA0B0",
+  "symbol": "?Queue_Play_Sound@UIMeshClass@@QAEXHPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIMeshClass::Unknown_5BA0B0",
+  "replaces": "?Unknown_5BA0B0@UIMeshClass@@QAEXHPBD@Z"
+ },
+ {
+  "address": "0x5BB5E0",
+  "symbol": "?Deactivate@Unknown5BB320Class@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown5BB320Class::Unknown_5C",
+  "replaces": "?Unknown_5C@Unknown5BB320Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5BC5A0",
+  "symbol": "?Deactivate@MFDInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MFDInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@MFDInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5C4C40",
+  "symbol": "?Deactivate@MissionInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MissionInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@MissionInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5D8460",
+  "symbol": "?Deactivate@PingInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PingInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@PingInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5D9610",
+  "symbol": "?Deactivate@PlayerOptionsInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerOptionsInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@PlayerOptionsInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5D9FD0",
+  "symbol": "?Update_Highlights@PlayerOptionsInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerOptionsInterface::Unknown_5D9FD0",
+  "replaces": "?Unknown_5D9FD0@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5DA2B0",
+  "symbol": "?Enable_Buttons@PlayerOptionsInterface@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerOptionsInterface::Unknown_5DA2B0",
+  "replaces": "?Unknown_5DA2B0@PlayerOptionsInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5DA8C0",
+  "symbol": "?Remove_Player@PlayerOptionsInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerOptionsInterface::Unknown_5DA8C0",
+  "replaces": "?Unknown_5DA8C0@PlayerOptionsInterface@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x5DAAD0",
+  "symbol": "?Update_Target_Button@PlayerOptionsInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerOptionsInterface::Unknown_5DAAD0",
+  "replaces": "?Unknown_5DAAD0@PlayerOptionsInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5DB4E0",
+  "symbol": "?Deactivate@PopupBrowserInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PopupBrowserInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@PopupBrowserInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5E2B30",
+  "symbol": "?Deactivate@PlayerTradeInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerTradeInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@PlayerTradeInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x5E3750",
+  "symbol": "?Enable_Buttons@PlayerTradeInterface@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlayerTradeInterface::Unknown_5E3750",
+  "replaces": "?Unknown_5E3750@PlayerTradeInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5F9700",
+  "symbol": "?Fill_Country_Combo@RegistrationInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RegistrationInterface::Unknown_5F9700",
+  "replaces": "?Unknown_5F9700@RegistrationInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5F98C0",
+  "symbol": "?Fill_Year_Combo@RegistrationInterface@@QAEXHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RegistrationInterface::Unknown_5F98C0",
+  "replaces": "?Unknown_5F98C0@RegistrationInterface@@QAEXHH@Z"
+ },
+ {
+  "address": "0x5FB540",
+  "symbol": "?Strip_Spaces@RegistrationInterface@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V23@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RegistrationInterface::Unknown_5FB540",
+  "replaces": "?Unknown_5FB540@RegistrationInterface@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V23@@Z"
+ },
+ {
+  "address": "0x60E2C0",
+  "symbol": "?Deactivate@ScannerInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ScannerInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@ScannerInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x60ED10",
+  "symbol": "?On_Relationship_Change@ScannerInterface@@QAEXPAVPlayerObjectRelationshipChangeEvent@@PAVClientObjectClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ScannerInterface::Unknown_60ED10",
+  "replaces": "?Unknown_60ED10@ScannerInterface@@QAEXPAVPlayerObjectRelationshipChangeEvent@@PAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x6107C0",
+  "symbol": "?Remove_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShortcutInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@ShortcutInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x617190",
+  "symbol": "?Update_Arrows@ShardInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShardInterface::Unknown_617190",
+  "replaces": "?Unknown_617190@ShardInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x617270",
+  "symbol": "?Scroll_Up@ShardInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShardInterface::Unknown_617270",
+  "replaces": "?Unknown_617270@ShardInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x617310",
+  "symbol": "?Enable_Buttons@ShardInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShardInterface::Unknown_617310",
+  "replaces": "?Unknown_617310@ShardInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x617540",
+  "symbol": "?Disable_Buttons@ShardInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShardInterface::Unknown_617540",
+  "replaces": "?Unknown_617540@ShardInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x61D260",
+  "symbol": "?Update_Button_States@StarbaseShipCustomizeInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarbaseShipCustomizeInterface::Unknown_61D260",
+  "replaces": "?Unknown_61D260@StarbaseShipCustomizeInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x61F0E0",
+  "symbol": "?Process_Confirmation@StarbaseShipCustomizeInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarbaseShipCustomizeInterface::Unknown_61F0E0",
+  "replaces": "?Unknown_61F0E0@StarbaseShipCustomizeInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x627730",
+  "symbol": "?Set_Current_Color@ShipCustomizeInterface@@QAEXVVector3@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShipCustomizeInterface::Unknown_627730",
+  "replaces": "?Unknown_627730@ShipCustomizeInterface@@QAEXVVector3@@@Z"
+ },
+ {
+  "address": "0x6280E0",
+  "symbol": "?Update_Decal_Textures@ShipCustomizeInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ShipCustomizeInterface::Unknown_6280E0",
+  "replaces": "?Unknown_6280E0@ShipCustomizeInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x631000",
+  "symbol": "?Create_Shortcut_Gadget@SlotDataShortcutInterface@@UAEPAVRenderObjGadgetClass@@H@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataShortcutInterface::Unknown_0C",
+  "replaces": "?Unknown_0C@SlotDataShortcutInterface@@UAEPAVRenderObjGadgetClass@@H@Z"
+ },
+ {
+  "address": "0x636D50",
+  "symbol": "?Deactivate@StarbaseInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarbaseInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@StarbaseInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x637A90",
+  "symbol": "?Remove_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarbaseInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@StarbaseInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x6467B0",
+  "symbol": "?Deactivate@StarbaseLightInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarbaseLightInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@StarbaseLightInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x64C8D0",
+  "symbol": "?Deactivate@TalkTreeInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was TalkTreeInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@TalkTreeInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x64F4F0",
+  "symbol": "?Deactivate@SpaceTalkTreeInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceTalkTreeInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@SpaceTalkTreeInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x64F630",
+  "symbol": "?Update_Avatar@SpaceTalkTreeInterface@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceTalkTreeInterface::Unknown_64F630",
+  "replaces": "?Unknown_64F630@SpaceTalkTreeInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x6583F0",
+  "symbol": "?Deactivate@VerbInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was VerbInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@VerbInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x659240",
+  "symbol": "?Add_Verb_Button@VerbInterface@@QAEXW4VerbEnum@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was VerbInterface::Add_Verb",
+  "replaces": "?Add_Verb@VerbInterface@@QAEXW4VerbEnum@@@Z"
+ },
+ {
+  "address": "0x65B7A0",
+  "symbol": "?Add_PIP_Scene@UIViewClass@@QAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIViewClass::Unknown_65B7A0",
+  "replaces": "?Unknown_65B7A0@UIViewClass@@QAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z"
+ },
+ {
+  "address": "0x65B7E0",
+  "symbol": "?Remove_PIP_Scene@UIViewClass@@QAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UIViewClass::Unknown_65B7E0",
+  "replaces": "?Unknown_65B7E0@UIViewClass@@QAE_NABV?$RefCountPtr@VSimpleSceneClass@@@@@Z"
+ },
+ {
+  "address": "0x65EF90",
+  "symbol": "?On_Destroy@GadgetClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Unknown_04",
+  "replaces": "?Unknown_04@GadgetClass@@UAEXXZ"
+ },
+ {
+  "address": "0x65FFA0",
+  "symbol": "?Set_Sort_Order@GadgetClass@@QAEXH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Unknown_65FFA0",
+  "replaces": "?Unknown_65FFA0@GadgetClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x6603A0",
+  "symbol": "?Start_Flashing@GadgetClass@@QAEX_NPAVUIViewClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Unknown_6603A0",
+  "replaces": "?Unknown_6603A0@GadgetClass@@QAEX_NPAVUIViewClass@@@Z"
+ },
+ {
+  "address": "0x6607D0",
+  "symbol": "?Stop_Flashing@GadgetClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Unknown_6607D0",
+  "replaces": "?Unknown_6607D0@GadgetClass@@QAEXXZ"
+ },
+ {
+  "address": "0x6608F0",
+  "symbol": "?Update_Flash_Transform@GadgetClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Unknown_6608F0",
+  "replaces": "?Unknown_6608F0@GadgetClass@@QAEXXZ"
+ },
+ {
+  "address": "0x660940",
+  "symbol": "?Is_Double_Clicked@GadgetClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetClass::Is_Unknown2C_00",
+  "replaces": "?Is_Unknown2C_00@GadgetClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x66C2A0",
+  "symbol": "?Set_Opacity@RenderObjGadgetClass@@QAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RenderObjGadgetClass::Unknown_66C2A0",
+  "replaces": "?Unknown_66C2A0@RenderObjGadgetClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x66E460",
+  "symbol": "?Attach@GadgetSlider@@QAEXABV?$RefCountPtr@VRenderObjClass@@@@_NH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetSlider::Unknown_66E460",
+  "replaces": "?Unknown_66E460@GadgetSlider@@QAEXABV?$RefCountPtr@VRenderObjClass@@@@_NH@Z"
+ },
+ {
+  "address": "0x66FA90",
+  "symbol": "?Set_Range@GadgetSlider@@QAEXMM_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetSlider::Unknown_66FA90",
+  "replaces": "?Unknown_66FA90@GadgetSlider@@QAEXMM_N@Z"
+ },
+ {
+  "address": "0x6702A0",
+  "symbol": "?Flash_Min_Arrow@GadgetSlider@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetSlider::Unknown_6702A0",
+  "replaces": "?Unknown_6702A0@GadgetSlider@@QAE_NXZ"
+ },
+ {
+  "address": "0x6702D0",
+  "symbol": "?Flash_Max_Arrow@GadgetSlider@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GadgetSlider::Unknown_6702D0",
+  "replaces": "?Unknown_6702D0@GadgetSlider@@QAE_NXZ"
+ },
+ {
+  "address": "0x670760",
+  "symbol": "?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataGadget::Unknown_A4",
+  "replaces": "?Unknown_A4@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ"
+ },
+ {
+  "address": "0x670F00",
+  "symbol": "?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataShortcutGadget::Unknown_A4",
+  "replaces": "?Unknown_A4@SlotDataShortcutGadget@@UAEPAV1@XZ"
+ },
+ {
+  "address": "0x670F20",
+  "symbol": "?Is_On_Shortcut_Bar@SlotDataShortcutGadget@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataShortcutGadget::Unknown_88",
+  "replaces": "?Unknown_88@SlotDataShortcutGadget@@UAE_NXZ"
+ },
+ {
+  "address": "0x671050",
+  "symbol": "?On_Destroy@SlotDataShortcutGadget@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataShortcutGadget::Unknown_04",
+  "replaces": "?Unknown_04@SlotDataShortcutGadget@@UAEXXZ"
+ },
+ {
+  "address": "0x672AD0",
+  "symbol": "?Update@TextEditorGadget@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was TextEditorGadget::Unknown_672AD0",
+  "replaces": "?Unknown_672AD0@TextEditorGadget@@QAEXXZ"
+ },
+ {
+  "address": "0x67A670",
+  "symbol": "?Remove_Narrator@CharacterViewClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterViewClass::Unknown_67A670",
+  "replaces": "?Unknown_67A670@CharacterViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x67B1A0",
+  "symbol": "?Play_Music@CharacterViewClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterViewClass::Unknown_67B1A0",
+  "replaces": "?Unknown_67B1A0@CharacterViewClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x67B220",
+  "symbol": "?Stop_Music@CharacterViewClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterViewClass::Unknown_67B220",
+  "replaces": "?Unknown_67B220@CharacterViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x67C7B0",
+  "symbol": "?Stop_Speech@CharacterViewClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterViewClass::Unknown_67C7B0",
+  "replaces": "?Unknown_67C7B0@CharacterViewClass@@QAEXXZ"
+ },
+ {
+  "address": "0x67C920",
+  "symbol": "?Queue_Speech@CharacterViewClass@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CharacterViewClass::Unknown_67C920",
+  "replaces": "?Unknown_67C920@CharacterViewClass@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x67E250",
+  "symbol": "?Add_Text@ChatWindowClass@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowClass::Unknown_08",
+  "replaces": "?Unknown_08@ChatWindowClass@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x67E480",
+  "symbol": "?Scroll@ChatWindowClass@@UAEHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowClass::Unknown_10",
+  "replaces": "?Unknown_10@ChatWindowClass@@UAEHH@Z"
+ },
+ {
+  "address": "0x680790",
+  "symbol": "?Update_Slider@ChatWindowClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowClass::Unknown_680790",
+  "replaces": "?Unknown_680790@ChatWindowClass@@QAEXXZ"
+ },
+ {
+  "address": "0x682080",
+  "symbol": "?Scroll@ChatWindowHistory@@UAEHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowHistory::Unknown_10",
+  "replaces": "?Unknown_10@ChatWindowHistory@@UAEHH@Z"
+ },
+ {
+  "address": "0x6821F0",
+  "symbol": "?Add_Text@ChatWindowHistory@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChatWindowHistory::Unknown_08",
+  "replaces": "?Unknown_08@ChatWindowHistory@@UAEHABVVector3@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x684E00",
+  "symbol": "?Load_Default_Palette@@YAXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was Unknown_684E00",
+  "replaces": "?Unknown_684E00@@YAXXZ"
+ },
+ {
+  "address": "0x68BD60",
+  "symbol": "?Set_Sort_Level@InventoryManuRenderClass@@UAEHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InventoryManuRenderClass::Unknown_30",
+  "replaces": "?Unknown_30@InventoryManuRenderClass@@UAEHH@Z"
+ },
+ {
+  "address": "0x68D690",
+  "symbol": "?Set_Sort_Level@InventoryRenderClass@@UAEHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InventoryRenderClass::Unknown_30",
+  "replaces": "?Unknown_30@InventoryRenderClass@@UAEHH@Z"
+ },
+ {
+  "address": "0x68D700",
+  "symbol": "?Set_Level@InventoryRenderClass@@QAEXH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InventoryRenderClass::Unknown_68D700",
+  "replaces": "?Unknown_68D700@InventoryRenderClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x68D790",
+  "symbol": "?Set_Count@InventoryRenderClass@@UAEXH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InventoryRenderClass::Unknown_50",
+  "replaces": "?Unknown_50@InventoryRenderClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x68D900",
+  "symbol": "?Set_Count@InvItemRenderClass@@UAEXH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was InvItemRenderClass::Unknown_50",
+  "replaces": "?Unknown_50@InvItemRenderClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x692EF0",
+  "symbol": "?Update_Viewport@MapPIPClass@@UAE_NABV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MapPIPClass::Unknown_10",
+  "replaces": "?Unknown_10@MapPIPClass@@UAE_NABV?$RefCountPtr@VRenderObjClass@@@@@Z"
+ },
+ {
+  "address": "0x694AF0",
+  "symbol": "?Deactivate@PDAInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PDAInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@PDAInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x695110",
+  "symbol": "?Remove_Control_Keys@PDAInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PDAInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@PDAInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x6A4EA0",
+  "symbol": "?Clear_Data@SkillDataClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SkillDataClass::Unknown_24",
+  "replaces": "?Unknown_24@SkillDataClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6A7A40",
+  "symbol": "?Clear_Data@SlotDataClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataClass::Unknown_24",
+  "replaces": "?Unknown_24@SlotDataClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6A89A0",
+  "symbol": "?Set_Sort_Level@SlotDataRenderClass@@UAEHH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataRenderClass::Unknown_30",
+  "replaces": "?Unknown_30@SlotDataRenderClass@@UAEHH@Z"
+ },
+ {
+  "address": "0x6A8AB0",
+  "symbol": "?Set_Mask@SlotDataRenderClass@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataRenderClass::Unknown_6A8AB0",
+  "replaces": "?Unknown_6A8AB0@SlotDataRenderClass@@QAEX_N@Z"
+ },
+ {
+  "address": "0x6A8C40",
+  "symbol": "?Remove_From_Scene@SlotDataRenderClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataRenderClass::Unknown_6A8C40",
+  "replaces": "?Unknown_6A8C40@SlotDataRenderClass@@QAEXXZ"
+ },
+ {
+  "address": "0x6A8F00",
+  "symbol": "?Add_Sub_Object@SlotDataRenderClass@@QAEXPAVRenderObjClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataRenderClass::Unknown_6A8F00",
+  "replaces": "?Unknown_6A8F00@SlotDataRenderClass@@QAEXPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6A8FE0",
+  "symbol": "?Remove_Sub_Object@SlotDataRenderClass@@QAEXPAVRenderObjClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SlotDataRenderClass::Unknown_6A8FE0",
+  "replaces": "?Unknown_6A8FE0@SlotDataRenderClass@@QAEXPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6CE910",
+  "symbol": "?Set_Has_Focus@FontSys@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was FontSys::Unknown_6CE910",
+  "replaces": "?Unknown_6CE910@FontSys@@QAEX_N@Z"
+ },
+ {
+  "address": "0x6E4860",
+  "symbol": "?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was EffectClass::Unknown_14",
+  "replaces": "?Unknown_14@EffectClass@@UAEPAVBinaryEffectClass@@XZ"
+ },
+ {
+  "address": "0x6E4880",
+  "symbol": "?As_Unary_Effect@UnaryEffectClass@@UAEPAV1@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was UnaryEffectClass::Unknown_10",
+  "replaces": "?Unknown_10@UnaryEffectClass@@UAEPAV1@XZ"
+ },
+ {
+  "address": "0x6E5420",
+  "symbol": "?As_Unary_Effect@EffectClass@@UAEPAVUnaryEffectClass@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was EffectClass::Unknown_10",
+  "replaces": "?Unknown_10@EffectClass@@UAEPAVUnaryEffectClass@@XZ"
+ },
+ {
+  "address": "0x6E5440",
+  "symbol": "?As_Binary_Effect@BinaryEffectClass@@UAEPAV1@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was BinaryEffectClass::Unknown_14",
+  "replaces": "?Unknown_14@BinaryEffectClass@@UAEPAV1@XZ"
+ },
+ {
+  "address": "0x6E70F0",
+  "symbol": "?Play_SFX@EffectClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was EffectClass::Unknown_6E70F0",
+  "replaces": "?Unknown_6E70F0@EffectClass@@QAEXXZ"
+ },
+ {
+  "address": "0x6F3BA0",
+  "symbol": "?Set_Radius@ClientObjectClass@@UAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectClass::Unknown_34",
+  "replaces": "?Unknown_34@ClientObjectClass@@UAEXM@Z"
+ },
+ {
+  "address": "0x6F5980",
+  "symbol": "?Is_Targetable@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectClass::Unknown_6F5980",
+  "replaces": "?Unknown_6F5980@ClientObjectClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x6F5A10",
+  "symbol": "?Is_Ship@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectClass::Unknown_6F5A10",
+  "replaces": "?Unknown_6F5A10@ClientObjectClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x6F5ED0",
+  "symbol": "?Is_In_PVP@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectClass::Unknown_6F5ED0",
+  "replaces": "?Unknown_6F5ED0@ClientObjectClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x6FC880",
+  "symbol": "?Stop_Warp_Effects@ClientObjectClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectClass::Unknown_6FC880",
+  "replaces": "?Unknown_6FC880@ClientObjectClass@@QAEXXZ"
+ },
+ {
+  "address": "0x70DCF0",
+  "symbol": "?Set_Radius@ClientProximityObjectClass@@UAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientProximityObjectClass::Unknown_34",
+  "replaces": "?Unknown_34@ClientProximityObjectClass@@UAEXM@Z"
+ },
+ {
+  "address": "0x70E220",
+  "symbol": "?Get_Type@ClientProximityObjectClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientProximityObjectClass::Unknown_Dyn20",
+  "replaces": "?Unknown_Dyn20@ClientProximityObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x714D50",
+  "symbol": "?Update@ConstantPositionalStateClass@@QAEXPAVConstantPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ConstantPositionalStateClass::Unknown_714D50",
+  "replaces": "?Unknown_714D50@ConstantPositionalStateClass@@QAEXPAVConstantPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x715E60",
+  "symbol": "?Update@PlanetPositionalStateClass@@QAEXPAVPlanetPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PlanetPositionalStateClass::Unknown_715E60",
+  "replaces": "?Unknown_715E60@PlanetPositionalStateClass@@QAEXPAVPlanetPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x71AEF0",
+  "symbol": "?Build_User_Keys_Map@ControlKeysManager@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ControlKeysManager::Build_Keys_Map",
+  "replaces": "?Build_Keys_Map@ControlKeysManager@@QAEXXZ"
+ },
+ {
+  "address": "0x7278F0",
+  "symbol": "?Remove_Effect@ClientClass@@UAEPAVEffectClass@@I@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientClass::Remove_Effects",
+  "replaces": "?Remove_Effects@ClientClass@@UAEPAVEffectClass@@I@Z"
+ },
+ {
+  "address": "0x727E10",
+  "symbol": "?Connect@ClientClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientClass::Open_Connection",
+  "replaces": "?Open_Connection@ClientClass@@QAEXXZ"
+ },
+ {
+  "address": "0x727F00",
+  "symbol": "?Connect@ClientClass@@QAEXKG@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientClass::Open_Connection",
+  "replaces": "?Open_Connection@ClientClass@@QAEXKG@Z"
+ },
+ {
+  "address": "0x72CB90",
+  "symbol": "?On_Radius_Changed@ClientLegoImplClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientLegoImplClass::Notify_Parent",
+  "replaces": "?Notify_Parent@ClientLegoImplClass@@UAEXXZ"
+ },
+ {
+  "address": "0x732750",
+  "symbol": "?On_Radius_Changed@ClientLegoRootClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientLegoRootClass::Notify_Parent",
+  "replaces": "?Notify_Parent@ClientLegoRootClass@@UAEXXZ"
+ },
+ {
+  "address": "0x744690",
+  "symbol": "?Render@SpaceClientClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceClientClass::Unknown_64",
+  "replaces": "?Unknown_64@SpaceClientClass@@UAEXXZ"
+ },
+ {
+  "address": "0x74D570",
+  "symbol": "?Is_In_Group@SpaceClientClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceClientClass::Unknown_74D570",
+  "replaces": "?Unknown_74D570@SpaceClientClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x74D690",
+  "symbol": "?Is_Group_Leader@SpaceClientClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceClientClass::Unknown_74D690",
+  "replaces": "?Unknown_74D690@SpaceClientClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x74D780",
+  "symbol": "?Is_PVP_Attackable@SpaceClientClass@@QAE_NPAVClientObjectClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was SpaceClientClass::Unknown_74D780",
+  "replaces": "?Unknown_74D780@SpaceClientClass@@QAE_NPAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x766170",
+  "symbol": "?Should_Delete@ClientTaskClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientTaskClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@ClientTaskClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x767580",
+  "symbol": "?Should_Delete@LoginTaskClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginTaskClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@LoginTaskClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x769360",
+  "symbol": "?Quit@LoginTaskClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginTaskClass::Unknown_6C",
+  "replaces": "?Unknown_6C@LoginTaskClass@@UAEXXZ"
+ },
+ {
+  "address": "0x76BC80",
+  "symbol": "?Should_Delete@MainMenuTaskClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MainMenuTaskClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@MainMenuTaskClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x76BFE0",
+  "symbol": "?Should_Delete@MovieTaskClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MovieTaskClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@MovieTaskClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x76C780",
+  "symbol": "?Should_Delete@ScriptedMovieTaskClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ScriptedMovieTaskClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@ScriptedMovieTaskClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x77E3A0",
+  "symbol": "?Set_Last_Name@AvatarClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_77E3A0",
+  "replaces": "?Unknown_77E3A0@AvatarClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x77FFA0",
+  "symbol": "?Set_Hair_Color@AvatarClass@@QAEXABVVector3@@_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_77FFA0",
+  "replaces": "?Unknown_77FFA0@AvatarClass@@QAEXABVVector3@@_N@Z"
+ },
+ {
+  "address": "0x7802F0",
+  "symbol": "?Set_Beard_Color@AvatarClass@@QAEXABVVector3@@_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_7802F0",
+  "replaces": "?Unknown_7802F0@AvatarClass@@QAEXABVVector3@@_N@Z"
+ },
+ {
+  "address": "0x7804A0",
+  "symbol": "?Set_Eye_Color@AvatarClass@@QAEXABVVector3@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_7804A0",
+  "replaces": "?Unknown_7804A0@AvatarClass@@QAEXABVVector3@@@Z"
+ },
+ {
+  "address": "0x7831C0",
+  "symbol": "?Play_Body_Animation@AvatarClass@@QAEXPBD@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_7831C0",
+  "replaces": "?Unknown_7831C0@AvatarClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x786320",
+  "symbol": "?Play_Footstep_Sound@AvatarClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_786320",
+  "replaces": "?Unknown_786320@AvatarClass@@QAEXXZ"
+ },
+ {
+  "address": "0x786CC0",
+  "symbol": "?Turn_Right@AvatarClass@@QAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_786CC0",
+  "replaces": "?Unknown_786CC0@AvatarClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x786CF0",
+  "symbol": "?Turn_Left@AvatarClass@@QAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AvatarClass::Unknown_786CF0",
+  "replaces": "?Unknown_786CF0@AvatarClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x78E140",
+  "symbol": "?Get_Encoded_Size@LoginNameDataClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginNameDataClass::Get_Size",
+  "replaces": "?Get_Size@LoginNameDataClass@@UAEHXZ"
+ },
+ {
+  "address": "0x78F790",
+  "symbol": "?Get_Description@PersonalityClass@@UAEPBDXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PersonalityClass::Get_Desc",
+  "replaces": "?Get_Desc@PersonalityClass@@UAEPBDXZ"
+ },
+ {
+  "address": "0x7932A0",
+  "symbol": "?Update_Camera_Position@EmoteCameraControllerClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was EmoteCameraControllerClass::Unknown_7932A0",
+  "replaces": "?Unknown_7932A0@EmoteCameraControllerClass@@QAEXXZ"
+ },
+ {
+  "address": "0x79BA50",
+  "symbol": "?Start@CameraModuleClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CameraModuleClass::Unknown_04",
+  "replaces": "?Unknown_04@CameraModuleClass@@UAEXXZ"
+ },
+ {
+  "address": "0x79BAD0",
+  "symbol": "?Stop@CameraModuleClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CameraModuleClass::Unknown_0C",
+  "replaces": "?Unknown_0C@CameraModuleClass@@UAEXXZ"
+ },
+ {
+  "address": "0x79BCE0",
+  "symbol": "?Start@ChaseCameraModuleClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChaseCameraModuleClass::Unknown_04",
+  "replaces": "?Unknown_04@ChaseCameraModuleClass@@UAEXXZ"
+ },
+ {
+  "address": "0x79BD50",
+  "symbol": "?Update_Camera@ChaseCameraModuleClass@@UAEXPAVVector3@@PAVQuaternion@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChaseCameraModuleClass::Unknown_08",
+  "replaces": "?Unknown_08@ChaseCameraModuleClass@@UAEXPAVVector3@@PAVQuaternion@@@Z"
+ },
+ {
+  "address": "0x79BDC0",
+  "symbol": "?Stop@ChaseCameraModuleClass@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChaseCameraModuleClass::Unknown_0C",
+  "replaces": "?Unknown_0C@ChaseCameraModuleClass@@UAEXXZ"
+ },
+ {
+  "address": "0x79BF40",
+  "symbol": "?Set_Target_ID@ChaseCameraModuleClass@@QAEXH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ChaseCameraModuleClass::Unknown_79BF40",
+  "replaces": "?Unknown_79BF40@ChaseCameraModuleClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x79C560",
+  "symbol": "?Start@CameraModule79C4A0Class@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CameraModule79C4A0Class::Unknown_04",
+  "replaces": "?Unknown_04@CameraModule79C4A0Class@@UAEXXZ"
+ },
+ {
+  "address": "0x79C590",
+  "symbol": "?Update_Camera@CameraModule79C4A0Class@@UAEXPAVVector3@@PAVQuaternion@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CameraModule79C4A0Class::Unknown_08",
+  "replaces": "?Unknown_08@CameraModule79C4A0Class@@UAEXPAVVector3@@PAVQuaternion@@@Z"
+ },
+ {
+  "address": "0x79C970",
+  "symbol": "?Update_Camera@CameraModule79C8E0Class@@UAEXPAVVector3@@PAVQuaternion@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CameraModule79C8E0Class::Unknown_08",
+  "replaces": "?Unknown_08@CameraModule79C8E0Class@@UAEXPAVVector3@@PAVQuaternion@@@Z"
+ },
+ {
+  "address": "0x79D1A0",
+  "symbol": "?Peek_Client@ClientObjectDataClass@@QAEPAVClientClass@@XZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ClientObjectDataClass::Get_Client",
+  "replaces": "?Get_Client@ClientObjectDataClass@@QAEPAVClientClass@@XZ"
+ },
+ {
+  "address": "0x7A5E10",
+  "symbol": "?Zoom@GalaxyMapFocalPoint@@QAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GalaxyMapFocalPoint::Unknown_7A5E10",
+  "replaces": "?Unknown_7A5E10@GalaxyMapFocalPoint@@QAEXM@Z"
+ },
+ {
+  "address": "0x7B3690",
+  "symbol": "?Set_Highlight@GalaxyMapSystemRObj@@QAEX_N@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GalaxyMapSystemRObj::Unknown_7B3690",
+  "replaces": "?Unknown_7B3690@GalaxyMapSystemRObj@@QAEX_N@Z"
+ },
+ {
+  "address": "0x7B61F0",
+  "symbol": "?Set_Icon_Scale@GutterDataClass@@QAEXM@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was GutterDataClass::Set_Scale",
+  "replaces": "?Set_Scale@GutterDataClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x7BB080",
+  "symbol": "?Add_To_View@PIPSceneClass@@QAE_NPAVUIViewClass@@HH@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was PIPSceneClass::Unknown_7BB080",
+  "replaces": "?Unknown_7BB080@PIPSceneClass@@QAE_NPAVUIViewClass@@HH@Z"
+ },
+ {
+  "address": "0x7BBA90",
+  "symbol": "?On_Relationship_Changed@RadarDataClass@@QAEXPAVPlayerObjectRelationshipChangeEvent@@PAVClientObjectClass@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was RadarDataClass::Unknown_7BBA90",
+  "replaces": "?Unknown_7BBA90@RadarDataClass@@QAEXPAVPlayerObjectRelationshipChangeEvent@@PAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x7C0C80",
+  "symbol": "?Update_Viewport@StarmapPIPClass@@UAE_NABV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarmapPIPClass::Unknown_10",
+  "replaces": "?Unknown_10@StarmapPIPClass@@UAE_NABV?$RefCountPtr@VRenderObjClass@@@@@Z"
+ },
+ {
+  "address": "0x7C2D30",
+  "symbol": "?Clear_Paths@StarmapPIPClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarmapPIPClass::Unknown_7C2D30",
+  "replaces": "?Unknown_7C2D30@StarmapPIPClass@@QAEXXZ"
+ },
+ {
+  "address": "0x7C7EA0",
+  "symbol": "?Remove_Control_Keys@StarmapInterface@@UAEXPAVControlKeysManager@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarmapInterface::Set_Control_Keys",
+  "replaces": "?Set_Control_Keys@StarmapInterface@@UAEXPAVControlKeysManager@@@Z"
+ },
+ {
+  "address": "0x7C8440",
+  "symbol": "?Deactivate@StarmapInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StarmapInterface::Unknown_5C",
+  "replaces": "?Unknown_5C@StarmapInterface@@UAEXXZ"
+ },
+ {
+  "address": "0x801D70",
+  "symbol": "?Get_Orbital_Clip_Planes@ScriptedMovieViewClass@@QAEXPAM0@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ScriptedMovieViewClass::Unknown_801D70",
+  "replaces": "?Unknown_801D70@ScriptedMovieViewClass@@QAEXPAM0@Z"
+ },
+ {
+  "address": "0x808840",
+  "symbol": "?Turn_Off_Fog@ScriptedMovieViewClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ScriptedMovieViewClass::Unknown_808840",
+  "replaces": "?Unknown_808840@ScriptedMovieViewClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x822300",
+  "symbol": "?Accept_Connections@ConnectionManagerClass@@QAEXPAV?$list@PAVConnectionClass@@V?$allocator@PAVConnectionClass@@@std@@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ConnectionManagerClass::Accept_New",
+  "replaces": "?Accept_New@ConnectionManagerClass@@QAEXPAV?$list@PAVConnectionClass@@V?$allocator@PAVConnectionClass@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x822B50",
+  "symbol": "?Remove_Dead_Connections@ConnectionManagerClass@@QAE_NPAV?$list@PAVConnectionClass@@V?$allocator@PAVConnectionClass@@@std@@@std@@@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ConnectionManagerClass::Remove_Dead",
+  "replaces": "?Remove_Dead@ConnectionManagerClass@@QAE_NPAV?$list@PAVConnectionClass@@V?$allocator@PAVConnectionClass@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x826870",
+  "symbol": "?Release_Pipes@MemoryConnectionClass@@QAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MemoryConnectionClass::Release",
+  "replaces": "?Release@MemoryConnectionClass@@QAEXXZ"
+ },
+ {
+  "address": "0x82DE30",
+  "symbol": "?Should_Delete@CordMgrTask@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was CordMgrTask::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@CordMgrTask@@UAE_NXZ"
+ },
+ {
+  "address": "0x83C850",
+  "symbol": "?Get_Encoded_Size@LoginGalaxyClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginGalaxyClass::Get_Size",
+  "replaces": "?Get_Size@LoginGalaxyClass@@UAEHXZ"
+ },
+ {
+  "address": "0x84B2B0",
+  "symbol": "?Set_Cursor_Position@StringEditClass@@QAE_NI@Z",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was StringEditClass::Set_Cursor",
+  "replaces": "?Set_Cursor@StringEditClass@@QAE_NI@Z"
+ },
+ {
+  "address": "0x84C7E0",
+  "symbol": "?Should_Delete@BandwidthAccountingClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was BandwidthAccountingClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@BandwidthAccountingClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x873A90",
+  "symbol": "?Get_Encoded_Size@MoneyPacketDataClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MoneyPacketDataClass::Get_Size",
+  "replaces": "?Get_Size@MoneyPacketDataClass@@UAEHXZ"
+ },
+ {
+  "address": "0x8AD730",
+  "symbol": "?Has_Rot_Y@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AdvancedPositionalUpdatePacketClass::Has_RotY",
+  "replaces": "?Has_RotY@AdvancedPositionalUpdatePacketClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x8AD7E0",
+  "symbol": "?Has_Rot_Z@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AdvancedPositionalUpdatePacketClass::Has_RotZ",
+  "replaces": "?Has_RotZ@AdvancedPositionalUpdatePacketClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x8AD810",
+  "symbol": "?Has_Desired_Z@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AdvancedPositionalUpdatePacketClass::Has_DesiredZ",
+  "replaces": "?Has_DesiredZ@AdvancedPositionalUpdatePacketClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x8AD890",
+  "symbol": "?Has_Imparted_Motion@AdvancedPositionalUpdatePacketClass@@QAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was AdvancedPositionalUpdatePacketClass::Has_Imparted",
+  "replaces": "?Has_Imparted@AdvancedPositionalUpdatePacketClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x8B2160",
+  "symbol": "?Should_Delete@MessageServerClass@@UAE_NXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was MessageServerClass::Delete_On_Remove",
+  "replaces": "?Delete_On_Remove@MessageServerClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x8C0AC0",
+  "symbol": "?Get_Encoded_Size@LoginCharacterClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginCharacterClass::Get_Size",
+  "replaces": "?Get_Size@LoginCharacterClass@@UAEHXZ"
+ },
+ {
+  "address": "0x8C1B30",
+  "symbol": "?Get_Encoded_Size@TicketClass@@UAEHXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was TicketClass::Get_Size",
+  "replaces": "?Get_Size@TicketClass@@UAEHXZ"
  }
 ]

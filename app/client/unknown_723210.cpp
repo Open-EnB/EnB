@@ -93,7 +93,7 @@ public:
 
 ClientObjectClass *Unknown_723210(SpaceClientClass *client)
 {
-	return(client->MainView->Unknown_5C());
+	return(client->MainView->Get_Target_Object());
 }
 
 void Unknown_723230(SpaceClientClass *client, ClientObjectClass *target)
@@ -107,7 +107,7 @@ ClientObjectClass *Unknown_7232D0(SpaceClientClass *client)
 	HashNodeClass<ClientObjectClass *> *scan = client->ObjectList.First_Valid();
 	while (scan && scan->Next()) {
 		ClientObjectClass *object = scan->Get_Record();
-		if (object->Unknown_6F5A10() && object->Get_Game_ID() != client->Get_Avatar_ID()) {
+		if (object->Is_Ship() && object->Get_Game_ID() != client->Get_Avatar_ID()) {
 			objects.push_back(object);
 		}
 		scan = scan->Next();
@@ -257,7 +257,7 @@ bool UnknownB02C60Class::Execute(SpaceClientClass *client)
 
 bool UnknownB02C5CClass::Execute(SpaceClientClass *client)
 {
-	if (client->MainView->Unknown_5C()) {
+	if (client->MainView->Get_Target_Object()) {
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), -1));
 	}
 	Time = RandomClass()(6000, 10000) + client->Unknown10BC;
@@ -277,7 +277,7 @@ bool UnknownB02C58Class::Execute(SpaceClientClass *client)
 bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(10000, 15000) + client->Unknown10BC;
-	if (client->MainView->Unknown_5C()) {
+	if (client->MainView->Get_Target_Object()) {
 		int slot = (rand() % 3) + 3;
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), slot));
 	}
@@ -287,7 +287,7 @@ bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 bool UnknownB02C64Class::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(10000, 20000) + client->Unknown10BC;
-	ClientObjectClass *target = client->MainView->Unknown_5C();
+	ClientObjectClass *target = client->MainView->Get_Target_Object();
 	if (target) {
 		if (Attacked) {
 			return(true);

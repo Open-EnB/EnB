@@ -10,7 +10,7 @@
 #include "unknown_signalbase.h"
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
-unsigned int Unknown_Get_Ticks();				// 0x4A3B40, the aux-data clock
+unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "..\shared\auth_product.h"
 
 
@@ -72,7 +72,7 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 
 	G_ASSERT(co);
 	Unknown_7BB960();
-	Unknown_4F7EF0().Add(co, this, &RadarDataClass::Unknown_7BBA90, PlayerObjectRelationshipChangeEvent());
+	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
 	Unknown_4F7EF0().Add(co, this, &RadarDataClass::Unknown_7BBC00, ClientGroupEvent());
 	Unknown_7BB910();
 	Unknown_7BB570();
@@ -81,7 +81,7 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 // @0x7BB450
 RadarDataClass::~RadarDataClass()
 {
-	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::Unknown_7BBA90, PlayerObjectRelationshipChangeEvent());
+	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
 	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::Unknown_7BBC00, ClientGroupEvent());
 }
 
@@ -100,7 +100,7 @@ void RadarDataClass::Unknown_7BB570()
 		case 2:
 		{
 			color = Colors.Target;
-			float t = (float)fabs((float)(int)(Unknown_Get_Ticks() % 1000) * 0.001f - 0.5f) * 2.0f;
+			float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;
 			Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;
 			Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;
 			Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;
@@ -111,7 +111,7 @@ void RadarDataClass::Unknown_7BB570()
 			GutterColorStruct c = Colors.Mouse;
 			color = c;
 		}
-			if ((int)(Unknown_Get_Ticks() % 2000) > 1000) Color = color.Color1;
+			if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
 			else Color = color.Color2;
 			return;
 		case 0:
@@ -124,7 +124,7 @@ void RadarDataClass::Unknown_7BB570()
 			}
 			break;
 	}
-	if ((int)(Unknown_Get_Ticks() % 2000) > 1000) Color = color.Color1;
+	if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
 	else Color = color.Color2;
 
 }
@@ -208,11 +208,11 @@ void RadarDataClass::Unknown_7BB960()
 	SpaceClientClass *client = Peek_SClient();
 	FAIL_IF(!client) return;
 	Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Get_Unknown78(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
-	Get_Client()->ObjectsChanged = true;
+	Peek_Client()->ObjectsChanged = true;
 }
 
 // @0x7BBA90
-void RadarDataClass::Unknown_7BBA90(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
+void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent *event, ClientObjectClass *object)
 {
 
 

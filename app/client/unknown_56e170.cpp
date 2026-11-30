@@ -60,7 +60,7 @@ UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
 UIChatReplyListClass::~UIChatReplyListClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 	Unknown_56EC50();
@@ -96,7 +96,7 @@ void UIChatReplyListClass::Unknown_56E7F0(std::list<std::string> &names, int arg
 		option->Window->Add_Object(option->Text.Peek(), 0);
 		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
-		option->Gadget->Unknown_65FFA0(-1001);
+		option->Gadget->Set_Sort_Order(-1001);
 		Options.push_back(option);
 		i++;
 	}
@@ -134,10 +134,10 @@ void UIChatReplyListClass::Activate()
 }
 
 // 0x56EE40
-void UIChatReplyListClass::Unknown_5C()
+void UIChatReplyListClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }

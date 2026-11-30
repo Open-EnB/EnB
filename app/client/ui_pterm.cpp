@@ -93,14 +93,14 @@ void UIPTermClass::Activate()
 }
 
 // 0x5DE350
-void UIPTermClass::Unknown_5C()
+void UIPTermClass::Deactivate()
 {
 	if (Active) {
 		if (Unknown0AC == 0) {
-			InterfaceClass::Unknown_5C();
+			InterfaceClass::Deactivate();
 		} else {
 			Unknown_5DE500(0);
-			Unknown5BB320Class::Unknown_5C();
+			Unknown5BB320Class::Deactivate();
 		}
 		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_TEXT_CLICK_2.wav", 2);
@@ -117,7 +117,7 @@ void UIPTermClass::Unknown_60()
 	if (Unknown0AC == 0) {
 		Unknown_5DE500(1);
 		if (Unknown0AC == 0) return;
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 		Unknown5BB320Class::Activate();
 	}
 	Unknown5BB320Class::Unknown_60();
@@ -152,15 +152,15 @@ void UIPTermClass::Unknown_5DE500(int page)
 	switch (Unknown0AC) {
 		case 1:
 			font = Unknown_BE67C4->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
-			Unknown0B0->Unknown_5C();
+			Unknown0B0->Deactivate();
 			break;
 		case 2:
-			Unknown0B4->Unknown_5C();
+			Unknown0B4->Deactivate();
 			font = Unknown_BE67C4->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
 			font = Unknown_BE67C4->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
-			Unknown0B8->Unknown_5C();
+			Unknown0B8->Deactivate();
 			break;
 	}
 	if (font) {

@@ -21,7 +21,7 @@ extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 1 [a, b, c]: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// ro_funcs.cpp's
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 1 [robj]: as ui_avatr.cpp's
-unsigned int Unknown_Get_Ticks();	// (unknown_root.h's)
+unsigned int Get_Milliseconds();	// (unknown_root.h's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
 static int Unknown_B9E934 = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 1: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)
@@ -392,10 +392,10 @@ bool GalaxyMapRenderClass::Unknown_7A7070(bool arg)
 		Version = 0;
 	}
 	int version = GalaxyMap->Version;
-	if (version != Version && Unknown28 < Unknown_Get_Ticks()) {
+	if (version != Version && Unknown28 < Get_Milliseconds()) {
 		Unknown_7A8B70();
 		Version = version;
-		Unknown28 = Unknown_Get_Ticks() + 1000;
+		Unknown28 = Get_Milliseconds() + 1000;
 		Unknown_7A8770(SectorNum);
 		Unknown_7A7D70(true);
 		return(true);
@@ -1289,7 +1289,7 @@ void GalaxyMapRenderSystemClass::Unknown_7AAE10(RefCountPtr<GalaxyMapRenderSecto
 	RenderObjClass *robj = Peek_RObj();
 	FAIL_IF(!robj) { return; }
 	Find_Nearest(result, Sectors, ray, pos);
-	((GalaxyMapSystemRObj *)robj)->Unknown_7B3690(true);
+	((GalaxyMapSystemRObj *)robj)->Set_Highlight(true);
 }
 
 
@@ -1297,7 +1297,7 @@ void GalaxyMapRenderSystemClass::Unknown_7AAE90()
 {
 	RenderObjClass *robj = Peek_RObj();
 	FAIL_IF(!robj) { return; }
-	((GalaxyMapSystemRObj *)robj)->Unknown_7B3690(false);
+	((GalaxyMapSystemRObj *)robj)->Set_Highlight(false);
 }
 
 void GalaxyMapRenderSystemClass::Unknown_7AAED0(bool on)

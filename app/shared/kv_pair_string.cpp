@@ -60,7 +60,7 @@ char *KVStringPairClass::Get_Value_String(char *buf, int size) const
 	return buf;
 }
 
-bool KVStringPairClass::Set_Value_String(const char *text)
+bool KVStringPairClass::Set_Value(const char *text)
 {
 	Accessor->Set(text);
 	return true;

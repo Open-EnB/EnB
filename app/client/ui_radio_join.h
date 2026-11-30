@@ -18,7 +18,7 @@ public:
 	virtual ~UIRadioJoinClass();						// 0x5EABC0
 	virtual void Unknown_54();							// +0x54 0x5EAC50 ('cht03': the buttons 'EXIT', 'TEXT_FIELD', 'BUTTON01', 'BUTTON03', the text box 'TEXTFIELD_Cht03')
 	virtual void Activate();							// +0x58 0x5EADD0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5EAEA0
+	virtual void Deactivate();							// +0x5C 0x5EAEA0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5EAEC0 (every frame: the text box; enter joins)
 	virtual bool Process_Input(int key);					// +0x68 0x5EAF30 (1 exit; 2 the text box; 3 cancel; 4 join)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5EB0B0(RefCountPtr<FontSys> font, const char *text);	// 0x5EB0B0  // NAME 1 [font, text]: neutral

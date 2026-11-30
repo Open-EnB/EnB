@@ -167,7 +167,7 @@ void ControlKeysManager::Init(SpaceClientClass *sclient)
 	Client = sclient;
 	Unknown_8B44E0(sclient->Ticket.Character_ID, PlayerID);
 	Load_Keys(&UserKeys, PlayerID);
-	Build_Keys_Map();
+	Build_User_Keys_Map();
 	Copy_Keys(&RestoreKeys, UserKeys);
 }
 
@@ -292,7 +292,7 @@ int ControlKeysManager::Remove_Keys(ControlKeyListClass *keylist, const std::str
 void ControlKeysManager::Save()
 {
 	Save_Keys(&UserKeys, PlayerID);
-	Build_Keys_Map();
+	Build_User_Keys_Map();
 	Get_Signal_Map().emit(this, KeysSavedEvent());
 	Copy_Keys(&RestoreKeys, UserKeys);
 }
@@ -313,13 +313,13 @@ void ControlKeysManager::Restore_Keys()
 void ControlKeysManager::Set_Default_PSW()
 {
 	Copy_Keys(&UserKeys, _DefaultPSW);
-	Build_Keys_Map();
+	Build_User_Keys_Map();
 }
 
 void ControlKeysManager::Set_Default_SIM()
 {
 	Copy_Keys(&UserKeys, _DefaultSIM);
-	Build_Keys_Map();
+	Build_User_Keys_Map();
 }
 
 
@@ -344,7 +344,7 @@ const std::string &ControlKeysManager::Get_Key_Name(const ControlKeyValueStruct 
 
 
 // 0x71AEF0: exact with the key read as two words (the client's (Modifiers << 16) | Key, not one dword load)
-void ControlKeysManager::Build_Keys_Map()
+void ControlKeysManager::Build_User_Keys_Map()
 {
 	UserKeysMap.clear();
 	for (std::vector<KeyMappingStruct>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {

@@ -38,14 +38,14 @@ void CameraController11Class::Start()
 // @0x795520
 void CameraController11Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
-	Unknown0C->Unknown_08(pos, rot);
+	Unknown0C->Update_Camera(pos, rot);
 	*mode = 1;
 }
 
 // @0x795550
 void CameraController11Class::Stop()
 {
-	Unknown0C->Unknown_0C();
+	Unknown0C->Stop();
 }
 
 // @0x795570
@@ -90,7 +90,7 @@ void CameraController11Class::Unknown_795570()
 	static float Unknown_B04F84 = 0.000005f;	// NAME 1: neutral (D10)
 	Unknown0C->Unknown38 = Unknown_BDB1C0(0, 1) ? Unknown_B04F84 : Unknown_B04F80;
 	Unknown0C->Unknown3C = Unknown_BDB1C0(0, 2);
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 /*

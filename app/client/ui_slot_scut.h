@@ -43,7 +43,7 @@ public:
 	virtual void Unknown_24();
 	virtual void Unknown_28();
 	virtual void Update_Render();  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_30();
+	virtual void Set_Sort_Level();	// NAME 5 thunk confirmed; was Unknown_30
 	virtual void Unknown_34();
 	virtual void Unknown_38();
 	virtual void Unknown_3C();
@@ -56,7 +56,7 @@ class Unknown6A90A0Interface; SlotDataRenderClass *Unknown_6A90A0(int kind, Unkn
 class SlotDataGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	virtual SlotDataGadget *Unknown_A4();			// +0xA4 (0x6309F0: 'scut_gadg')
+	virtual SlotDataGadget *As_SlotDataShortcutGadget();			// +0xA4 (0x6309F0: 'scut_gadg')	// NAME 5 thunk confirmed; was Unknown_A4
 	virtual void Unknown_A8(int arg);					// +0xA8 (0x6309F0 passes 0)  // NAME 1 [arg]: neutral
 	int Unknown_670910();								// 0x670910 (its render's slot)
 
@@ -96,7 +96,7 @@ public:
 	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
 	virtual ~SlotDataShortcutInterface();				// +0x00 0x6307B0 (deleting 0x630650; FAIL_IF l.72)
 	virtual void Set_UI(const RefCountPtr<ShortcutInterface> &ui);	// +0x04 0x630980 (FAIL_IF l.83)  // NAME 2: the base's
-	virtual RenderObjGadgetClass *Unknown_0C(int slot);		// +0x0C 0x631000 (FAIL_IFs l.247-256)  // NAME 2 [slot]: what the render's slot +0x40 gets
+	virtual RenderObjGadgetClass *Create_Shortcut_Gadget(int slot);		// +0x0C 0x631000 (FAIL_IFs l.247-256)	// NAME 5 thunk probable [slot 2]; was Unknown_0C
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540 (FAIL_IFs l.295, l.298)  // NAME 2 [gadget, key]: the base's
 	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270 (FAIL_IFs l.269-276)  // NAME 2 builder [key]: the FAIL_IF's
 	virtual int Unknown_18();							// +0x18 0x6315C0 (FAIL_IF l.306)

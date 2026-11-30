@@ -43,16 +43,16 @@ UIRadioListClass::UIRadioListClass(SpaceClientClass *client, int state) :
 // layer down (Unknown_5C -> the clear helper -> clear), out of line
 UIRadioListClass::~UIRadioListClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x5E78B0
 void UIRadioListClass::Unknown_54()
 {
-	if (Unknown_98("cht02", "cht02.ini")) {
+	if (Load_Interface_Mesh("cht02", "cht02.ini")) {
 		int i;
 		for (i = 0; i < 3; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B856CC[i], NULL);
@@ -67,7 +67,7 @@ void UIRadioListClass::Unknown_54()
 		}
 		Unknown_5E8C20();
 		Slider = Add_Slider(0x0D, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -92,13 +92,13 @@ void UIRadioListClass::Activate()
 }
 
 // 0x5E7C80
-void UIRadioListClass::Unknown_5C()
+void UIRadioListClass::Deactivate()
 {
 	if (Active) {
 		Unknown_5E8860(false);
 		Unknown_5E80E0();
 		Unknown_5E81A0();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -115,7 +115,7 @@ bool UIRadioListClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -140,7 +140,7 @@ bool UIRadioListClass::Process_Input(int key)
 // 0x5E7F90
 void UIRadioListClass::Unknown_5E7F90(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_5E8000();
 }
 
@@ -213,9 +213,9 @@ void UIRadioListClass::Unknown_5E84F0()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
-			Texts[i]->Unknown_6CE910(true);
+			Texts[i]->Set_Has_Focus(true);
 		} else {
-			Texts[i]->Unknown_6CE910(false);
+			Texts[i]->Set_Has_Focus(false);
 		}
 	}
 }
@@ -240,7 +240,7 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 	switch (State) {
 		case 0:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (Selection >= 0) {
 					int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
@@ -249,7 +249,7 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 					((ClientClass *)Client)->Send_Packet(&packet);
 				}
 			} else if (key == 3) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(2);
@@ -258,7 +258,7 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 			break;
 		case 1:
 			if (key == 2) {
-				Unknown_5C();
+				Deactivate();
 				Closed = 1;
 				if (chat) {
 					chat->Unknown_565F60(1);

@@ -340,7 +340,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 			object->PositionalState = new ConstantPositionalStateClass(this);
 		} else {
 			ConstantPositionalStateClass *state = (ConstantPositionalStateClass *)object->PositionalState;
-			state->Unknown_714D50(this);
+			state->Update(this);
 		}
 		object->Unknown_3C();
 	}
@@ -470,7 +470,7 @@ bool PlanetPositionalUpdatePacketClass::Process_Packet(void *instance)
 			object->PositionalState = new PlanetPositionalStateClass(this, sclient);
 		} else {
 			PlanetPositionalStateClass *state = (PlanetPositionalStateClass *)object->PositionalState;
-			state->Unknown_715E60(this);
+			state->Update(this);
 		}
 	}
 	return(true);
@@ -613,7 +613,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return(true);
-	UnaryEffectClass *target = effect->Unknown_10();
+	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
 		target->Set_Source_Object_ID(GameID);
 	} else {
@@ -641,7 +641,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return(true);
-	UnaryEffectClass *target = effect->Unknown_10();
+	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
 		target->Set_Transform(Matrix3D(Location));
 	} else {
@@ -668,7 +668,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
-	BinaryEffectClass *binary = effect->Unknown_14();
+	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
 			binary->Unknown_2C(SourceGameID, SourceLego);
@@ -706,7 +706,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
-	BinaryEffectClass *binary = effect->Unknown_14();
+	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
 			binary->Unknown_2C(SourceGameID, SourceLego);
@@ -716,7 +716,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		binary->Set_Target_Object_ID(0);
 		EffectClass *target = sclient->Get_Effect(TargetGameID);
 		Vector3 position = target->Unknown_08(Vector3(binary->SourcePosition));
-		BinaryEffectClass *target_binary = target->Unknown_14();
+		BinaryEffectClass *target_binary = target->As_Binary_Effect();
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;
 		}
@@ -757,7 +757,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);
 	FAIL_IF(!effect) return(true);
-	BinaryEffectClass *binary = effect->Unknown_14();
+	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
 			binary->Unknown_2C(SourceGameID, SourceLego);
@@ -796,7 +796,7 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 	int duration = Duration >= 0 ? Duration : -1;
 	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
 	FAIL_IF(!effect) return(true);
-	BinaryEffectClass *binary = effect->Unknown_14();
+	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
 			binary->Unknown_2C(SourceGameID, SourceLego);
@@ -1113,13 +1113,13 @@ bool CameraControlPacketClass::Process_Packet(void *instance)
 			sclient->CameraManager->Unknown_79B2B0(6);
 			{ int id = GameID; sclient->Unknown13BC = id; }
 			sclient->Get_Ship()->Unknown_6FC950(true);
-			sclient->Get_Ship()->Unknown_6FC880();
+			sclient->Get_Ship()->Stop_Warp_Effects();
 			break;
 		case 5:
 			sclient->CameraManager->Unknown_79B2B0(0x0A);
 			{ int id = GameID; sclient->Unknown13AC = id; }
 			sclient->Get_Ship()->Unknown_6FC950(true);
-			sclient->Get_Ship()->Unknown_6FC880();
+			sclient->Get_Ship()->Stop_Warp_Effects();
 			SoundLibrary::Play_2D_Sound("Docking_Init", 2);
 			if (sclient->MusicManager) {
 				sclient->MusicManager->Fade_Out();
@@ -1854,8 +1854,8 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 	if ((Function & 2) && iface) iface->Unknown_8C(false);
 	if (Function & 4) gadget->Enable(true);
 	if (Function & 8) gadget->Enable(false);
-	if ((Function & 0x10) && sclient->CurrentView) gadget->Unknown_6603A0(1, sclient->CurrentView->Unknown_1C());
-	if ((Function & 0x20) && sclient->CurrentView) gadget->Unknown_6607D0();
+	if ((Function & 0x10) && sclient->CurrentView) gadget->Start_Flashing(1, sclient->CurrentView->Unknown_1C());
+	if ((Function & 0x20) && sclient->CurrentView) gadget->Stop_Flashing();
 	return(true);
 }
 
@@ -2175,7 +2175,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
 			case 0: { int partner = PartnerID; client->Unknown1134 = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
-			case 1: trade->Unknown_5C(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
+			case 1: trade->Deactivate(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 2: trade->Unknown_5E3130(); client->Unknown1134 = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
 			case 4: trade->Unknown_5E2F70(false); break;
@@ -2638,7 +2638,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			return(true);
 		case 20:
 			if (panel->UnknownD8) {
-				panel->UnknownD8->Unknown_5DA8C0(Get_Unknown54());
+				panel->UnknownD8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is no longer ignoring %s.", from, text);
 			sclient->Unknown_74D990(0, buffer, 0);
@@ -3139,13 +3139,13 @@ bool CTAResponsePacketClass::Process_Packet(void *instance)
 			break;
 		case 14:
 			sclient->Unknown13C0 = false;
-			if (!sclient->Unknown_74D690()) {
+			if (!sclient->Is_Group_Leader()) {
 				group_interface->Unknown_5981B0();
 			}
 			break;
 		case 15:
 			sclient->Unknown13C0 = true;
-			if (!sclient->Unknown_74D690()) {
+			if (!sclient->Is_Group_Leader()) {
 				group_interface->Unknown_598200(true);
 			}
 			break;

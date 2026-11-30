@@ -58,9 +58,9 @@ public:
 	virtual ~ChatWindowClass();  // 0x67DF50 (deleting 0x67DF20)
 
 	virtual bool Unknown_04(unsigned int max_lines, unsigned int width);  // +0x04 0x67E620
-	virtual int Unknown_08(const Vector3 &color, const std::string &text);  // +0x08 0x67E250
+	virtual int Add_Text(const Vector3 &color, const std::string &text);  // +0x08 0x67E250	// NAME 5 thunk confirmed; was Unknown_08
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x67E220
-	virtual int Unknown_10(int unknown);  // +0x10 0x67E480  // NAME 1 [unknown]: neutral (D10)
+	virtual int Scroll(int unknown);  // +0x10 0x67E480	// NAME 5 thunk confirmed [unknown 1]; was Unknown_10
 	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 2 [command]: its strings  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Unknown_67E670();  // 0x67E670  // NAME 1: neutral (D10)
@@ -73,7 +73,7 @@ public:
 	void Unknown_680670();  // 0x680670  // NAME 1: neutral (D10)
 	void Unknown_6806C0();  // 0x6806C0  // NAME 1: neutral (D10)
 	void Unknown_680700(bool unknown);  // 0x680700 (FAIL_IF l.547)  // NAME 1 [unknown]: neutral (D10)
-	void Unknown_680790();  // 0x680790  // NAME 1: neutral (D10)
+	void Update_Slider();  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatFontSys> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
 	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)

@@ -59,7 +59,7 @@ public:
 
 	virtual void Process();								// 0x44F2F0 (node slot +0x04)
 	virtual bool Test(PxObject *object) = 0;			// node slot +0x08  // NAME 2: what Process asks
-	virtual void Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)  // NAME 2: what it reports
+	virtual void On_Enter(PxObject *object);				// 0x44F370 (PX_EVENT_ENTER)	// NAME 5 thunk probable; was Enter: what it reports
 	virtual void Exit(PxObject *object);				// 0x44F3A0 (PX_EVENT_EXIT)  // NAME 2: as above
 
 	void Overlap(PxBox *box, bool enter);				// 0x44E470 (no caller; PxAccurateBox's On_Enter / On_Exit inline it)  // NAME 1 [box, enter]: what it does

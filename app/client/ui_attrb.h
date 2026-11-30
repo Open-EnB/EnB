@@ -24,7 +24,7 @@ public:
 	virtual void Unknown_54();							// +0x54 0x546DD0 (the mesh, the experience display, the picture, the styles)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5472C0 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Activate();							// +0x58 0x5472F0 (onto the tab mesh, every text set)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x547370
+	virtual void Deactivate();							// +0x5C 0x547370	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	void Unknown_5473B0();								// 0x5473B0 (the picture's avatar unless +0xAC; StarbaseInterface::Unknown_60 calls it)
 	virtual void Unknown_60();							// +0x60 0x5473F0 (every frame: the picture, the changed texts)
 	virtual bool Process_Input(int key);					// +0x68 0x547550 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual

@@ -41,14 +41,14 @@ UIOptionQuitClass::UIOptionQuitClass(SpaceClientClass *client, bool mode) :
 UIOptionQuitClass::~UIOptionQuitClass()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
 // 0x5CE830
 void UIOptionQuitClass::Unknown_54()
 {
-	if (Unknown_98("opt02a", "fa_opt02a.ini")) {
+	if (Load_Interface_Mesh("opt02a", "fa_opt02a.ini")) {
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B835F0[i], Unknown_B83608[i]);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_OPTION_QUIT", Unknown_B835F0[i]);
@@ -72,10 +72,10 @@ void UIOptionQuitClass::Activate()
 }
 
 // 0x5CEAE0
-void UIOptionQuitClass::Unknown_5C()
+void UIOptionQuitClass::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -87,11 +87,11 @@ bool UIOptionQuitClass::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			if (!Mode) {
 				chat->Unknown_565F30(1);
@@ -100,22 +100,22 @@ bool UIOptionQuitClass::Process_Input(int key)
 		case 3:
 			OptionManagerClass::Instance->Save();
 			sclient->Unknown_74BB50(1);
-			Unknown_5C();
-			Unknown_5C();
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4:
 			OptionManagerClass::Instance->Save();
 			sclient->Unknown_74BB50(3);
-			Unknown_5C();
-			Unknown_5C();
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 5:
 			OptionManagerClass::Instance->Save();
 			sclient->Unknown_74BB50(2);
-			Unknown_5C();
-			Unknown_5C();
+			Deactivate();
+			Deactivate();
 			Closed = 1;
 			return(true);
 	}

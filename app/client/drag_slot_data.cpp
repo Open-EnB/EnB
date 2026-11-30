@@ -62,7 +62,7 @@ DragSlotDataClass::DragSlotDataClass(SpaceClientClass *client, SlotDataRenderCla
 {
 	REF_PTR_SET(SlotRender, render);
 	FAIL_IF(!SlotRender) return;
-	SlotRender->Unknown_30(6);
+	SlotRender->Set_Sort_Level(6);
 	SlotRender->Unknown_6A8EC0();
 }
 
@@ -194,7 +194,7 @@ bool DragSlotDataClass::Cancel()
 {
 	if (SMouseDragClass::Cancel()) {
 		FAIL_IF(!SlotRender) return(true);
-		SlotRender->Unknown_6A8C40();
+		SlotRender->Remove_From_Scene();
 		SlotRender->Set_Slot(-1);
 		return(true);
 	}

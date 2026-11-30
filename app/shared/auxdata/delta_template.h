@@ -128,7 +128,7 @@ public:
 
 template<class T> void DeltaTemplateClass<T>::Unknown_00(KVEncoderClass *visitor)
 {
-	visitor->Add_Value(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<T>(this));
+	visitor->Add_Accessor(Unknown80, Name.Get_String(), new DeltaTemplateAccessorClass<T>(this));
 }
 
 #endif //__DELTA_TEMPLATE_H

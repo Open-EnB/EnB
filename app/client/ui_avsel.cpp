@@ -351,7 +351,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		Unknown084->Unknown_67AE20(1);
 	}
 	Unknown0FC = true;
-	Unknown_55EF90();
+	Disable_Buttons();
 	Unknown084->Unknown3A4->Unknown_760770(100001, true);
 	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::Unknown_55F6D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -361,7 +361,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 // 0x55CCC0
 AvatarSelectionInterface::~AvatarSelectionInterface()
 {
-	Unknown_5C();
+	Deactivate();
 	int i;
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i]) {
@@ -405,7 +405,7 @@ void AvatarSelectionInterface::Unknown_60()
 	if (Unknown0F0 > 0.0f && (Unknown0F0 -= elapsed) < 0.0f) {
 		Unknown0F0 = 0.0f;
 		if (!Unknown0F9) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 	}
 	if (Unknown0EC > 0.0f) {
@@ -417,7 +417,7 @@ void AvatarSelectionInterface::Unknown_60()
 				Unknown088->Unknown_50();
 				Unknown0F4 = -1;
 				Unknown0F0 = 30.0f;
-				Unknown_55EF90();
+				Disable_Buttons();
 				return;
 			}
 		} else if (Unknown0EC < 0.7f && Unknown0F4 > -1) {
@@ -425,7 +425,7 @@ void AvatarSelectionInterface::Unknown_60()
 				Unknown0BC[Unknown0F4]->Unknown_786370(true);
 			}
 		}
-		Unknown_55EF90();
+		Disable_Buttons();
 	}
 }
 
@@ -434,7 +434,7 @@ void AvatarSelectionInterface::Unknown_60()
 bool AvatarSelectionInterface::Process_Input(int key)
 {
 	if (Unknown0F4 > -1 || Unknown0F0 != 0.0f) {
-		Unknown_55EF90();
+		Disable_Buttons();
 		return true;
 	}
 	if (Unknown0F8 || Unknown0F9 || Unknown0FA || Unknown0FB || Unknown0FC || Unknown0FD || Unknown095 || Unknown094) {
@@ -444,7 +444,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 		int previous;
 		switch (key) {
 			case 17:
-				Unknown_55EF90();
+				Disable_Buttons();
 				Unknown_55F760();
 				return false;
 			case 1: case 2: case 3: case 4: case 5:
@@ -454,8 +454,8 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				}
 				previous = Unknown090;
 				Unknown090 = key - 1;
-				Unknown_55ED20();
-				if (Unknown090 != previous) Unknown_55E8E0(); return true;
+				Enable_Buttons();
+				if (Unknown090 != previous) Update_Selection(); return true;
 			case 11: case 12: case 13: case 14: case 15:
 				SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 				if (Unknown096) {
@@ -463,8 +463,8 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				}
 				previous = Unknown090;
 				Unknown090 = key - 11;
-				Unknown_55ED20();
-				if (Unknown090 != previous) Unknown_55E8E0(); return true;
+				Enable_Buttons();
+				if (Unknown090 != previous) Update_Selection(); return true;
 			case 6:
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
 				if (Unknown090 >= 0) {
@@ -472,7 +472,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					Unknown084->Get_Unknown034()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
 					Unknown097 = true;
 					Unknown0F9 = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 				return true;
 			case 7:
@@ -498,7 +498,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 							Unknown084->Unknown_67AE60(1);
 						}
 						Unknown0FD = true;
-						Unknown_55EF90();
+						Disable_Buttons();
 					}
 				}
 				return true;
@@ -516,7 +516,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 						Unknown084->Unknown_67AE60(1);
 					}
 					Unknown0FD = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 				return true;
 
@@ -524,7 +524,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				Unknown084->Unknown_67B270();
 				Unknown0F9 = true;
-				Unknown_55EF90();
+				Disable_Buttons();
 				return true;
 
 
@@ -538,7 +538,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 			case 1: case 8:
 				Unknown11C = "";
 				Unknown_55FBB0();
-				Unknown_55ED20();
+				Enable_Buttons();
 				return false;
 			case 4:
 				Unknown114->Unknown_74(true);
@@ -595,11 +595,11 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 			Unknown118 = NULL;
 			Unknown_55FE50(false);
 		}
-		Unknown_55ED20();
+		Enable_Buttons();
 		Unknown120 = false;
 	}
 	if (Unknown095 || Unknown094) {
-		Unknown_55EF90();
+		Disable_Buttons();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown0BC[i]) {
@@ -610,7 +610,7 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 		Unknown095 = false;
 		Unknown096 = true;
 		Unknown0BC[Unknown090]->Unknown_784A50("/happy at your service", 1, 0);
-		Unknown_55ED20();
+		Enable_Buttons();
 	}
 	if (Unknown094 && Unknown084->Unknown_67AEA0(1)) {
 		Unknown094 = false;
@@ -619,36 +619,36 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 			Unknown084->Unknown_67ADD0(1);
 		}
 		if (Unknown090 < 0) {
-			Unknown_55ED20();
-			Unknown_55E8E0();
+			Enable_Buttons();
+			Update_Selection();
 		} else if (Unknown08C != 7 && Unknown08C != 8) {
 			if (Unknown0E4[Unknown090]) {
 				Unknown_88();
-				Unknown_55EF90();
+				Disable_Buttons();
 			} else if (Unknown090 < 5 && Unknown098) {
 				Unknown08C = 7;
 				if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
 					Unknown084->Unknown_67AE60(1);
 				}
 				Unknown0FD = true;
-				Unknown_55EF90();
+				Disable_Buttons();
 			} else {
 				Unknown090 = -1;
 				Unknown08C = 0;
-				Unknown_55ED20();
+				Enable_Buttons();
 			}
 		} else {
 			if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-1")) {
 				Unknown084->Unknown_67AE60(1);
 			}
 			Unknown0FD = true;
-			Unknown_55EF90();
+			Disable_Buttons();
 		}
 	}
 	if (Unknown088->Unknown001D) {
 		Unknown_55E370(false);
 		Unknown088->Unknown001D = false;
-		Unknown_55EF90();
+		Disable_Buttons();
 		Unknown0F0 = 3.0f;
 	}
 	if (Unknown0FA && Unknown084->Unknown_67AEA0(0)) {
@@ -659,7 +659,7 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 	}
 	if (!Unknown0FA && Unknown0FC && Unknown084->Unknown_67AEA0(1)) {
 		Unknown0FC = false;
-		Unknown_55ED20();
+		Enable_Buttons();
 		if (Unknown084->Unknown_67AD30(1, "FE01C.FE01C-10")) {
 			Unknown084->Unknown_67ADD0(1);
 		}
@@ -682,13 +682,13 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 	if (Unknown084->Unknown_67B2B0()) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 	}
 	if (Unknown097) {
 		int answer = Unknown084->Unknown34->Unknown_5890B0("YES_NO");
 		if (answer) {
-			Unknown084->Unknown34->Unknown_5C();
+			Unknown084->Unknown34->Deactivate();
 			Unknown0F9 = false;
 			Unknown097 = false;
 			if (answer == 1) {
@@ -700,17 +700,17 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 				Unknown_8C();
 			} else {
 				Unknown0BC[Unknown090]->Unknown_784A50("/happy yeah", 1, 0);
-				Unknown_55ED20();
+				Enable_Buttons();
 			}
 		}
 	}
 	if (Unknown084->Unknown34->Active && !Unknown0F9) {
 		Unknown0F9 = true;
-		Unknown_55EF90();
+		Disable_Buttons();
 	} else if (!Unknown084->Unknown34->Active && Unknown0F9) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
-			Unknown_55ED20();
+			Enable_Buttons();
 		}
 		if (Unknown08C == 7) {
 			Unknown08C = 0;
@@ -768,7 +768,7 @@ void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool
 	FontSys *textptr = Unknown_BE67C4->Get_Style(Unknown_B7B904[text], Unknown084->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text(string, 0);
-	textptr->Unknown_6CE910(selected);
+	textptr->Set_Has_Focus(selected);
 }
 
 
@@ -782,7 +782,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (!Unknown0E4[i]) {
@@ -824,10 +824,10 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 }
 
 // 0x55E8E0
-void AvatarSelectionInterface::Unknown_55E8E0()
+void AvatarSelectionInterface::Update_Selection()
 {
 	AvatarDescriptionClass *descs = Unknown088->Unknown0350;
-	Unknown_55ED20();
+	Enable_Buttons();
 	for (int i = 0; i < 5; i++) {
 		if (Unknown0E4[i]) {
 			if (i == Unknown090) {
@@ -850,7 +850,7 @@ void AvatarSelectionInterface::Unknown_55E8E0()
 						Unknown084->Unknown_67AE60(1);
 					}
 					Unknown0FD = true;
-					Unknown_55EF90();
+					Disable_Buttons();
 				}
 			}
 			Unknown_55E2E0(i, "New Character", i == Unknown090);
@@ -868,7 +868,7 @@ void AvatarSelectionInterface::Unknown_88()
 		if (Unknown084->Unknown_67AD30(1, name)) {
 			Unknown084->Unknown_67AE20(1);
 			Unknown095 = true;
-			Unknown_55EF90();
+			Disable_Buttons();
 			Unknown0F9 = true;
 			Unknown084->Unknown_67AD30(0, "FE12A.FE12A-1");
 			Unknown084->Unknown_67AE20(0);
@@ -884,14 +884,14 @@ void AvatarSelectionInterface::Unknown_8C()
 		Unknown084->Unknown_67AE60(1);
 		Unknown094 = true;
 		Unknown096 = false;
-		Unknown_55EF90();
+		Disable_Buttons();
 		Unknown0F9 = true;
 		Unknown084->Unknown_67AE60(0);
 	}
 }
 
 // 0x55ED20
-void AvatarSelectionInterface::Unknown_55ED20()
+void AvatarSelectionInterface::Enable_Buttons()
 {
 	int i;
 	FontSys *text;
@@ -945,7 +945,7 @@ void AvatarSelectionInterface::Unknown_55ED20()
 }
 
 // 0x55EF90
-void AvatarSelectionInterface::Unknown_55EF90()
+void AvatarSelectionInterface::Disable_Buttons()
 {
 	int i;
 	FontSys *text;
@@ -1122,7 +1122,7 @@ void AvatarSelectionInterface::Unknown_55F680()
 		Unknown084->Unknown_67AE60(1);
 	}
 	Unknown0FD = true;
-	Unknown_55EF90();
+	Disable_Buttons();
 }
 
 // 0x55F6D0
@@ -1153,7 +1153,7 @@ void AvatarSelectionInterface::Unknown_55F6D0(FlashingGadgetEvent *event, Gadget
 // 0x55F760
 void AvatarSelectionInterface::Unknown_55F760()
 {
-	Unknown_5C();
+	Deactivate();
 	Unknown11C = "";
 	RenderObjClass *model = Unknown084->Peek_Model();
 	BuddyReferralUI = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("BUDDYREF1"));
@@ -1202,7 +1202,7 @@ void AvatarSelectionInterface::Unknown_55F760()
 // 0x55FBB0
 void AvatarSelectionInterface::Unknown_55FBB0()
 {
-	Unknown_5C();
+	Deactivate();
 	Unknown64.Unknown_687150(Unknown114);
 	Unknown114 = NULL;
 	for (int i = 0; i < 2; i++) {

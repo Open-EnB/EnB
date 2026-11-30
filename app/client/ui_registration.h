@@ -201,8 +201,8 @@ public:
 	bool Unknown_5F8EA0(int month, int day, int year);  // 0x5F8EA0 (a date check: false before 1900)  // NAME 1 [month, day, year]: 0x5F9460 passes 2, 29, the year box's year
 	bool Unknown_5F8F60(const char *text);  // NAME 1 [text]: neutral
 	void Unknown_5F9460();
-	void Unknown_5F9700();
-	void Unknown_5F98C0(int from, int to);  // NAME 1 [from, to]: the loop's bounds
+	void Fill_Country_Combo();	// NAME 5 thunk probable; was Unknown_5F9700
+	void Fill_Year_Combo(int from, int to);	// NAME 5 thunk probable [from 1, to 1]; was Unknown_5F98C0
 	void Unknown_5F9A90();
 	void Unknown_5F9C90();
 	void Unknown_5F9EB0();
@@ -215,7 +215,7 @@ public:
 	void Unknown_5FB030();
 	void Unknown_5FB0C0();
 	std::string Unknown_5FB330(std::string str);  // 0x5FB330 (0x5FA900 calls it with ecx = this)
-	std::string Unknown_5FB540(std::string str);
+	std::string Strip_Spaces(std::string str);	// NAME 5 thunk probable; was Unknown_5FB540
 	bool Unknown_5FB750(const char *test);
 	void Unknown_5FB890();
 	void Unknown_5FBD30();

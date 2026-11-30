@@ -66,9 +66,9 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 				Unknown10 = 2;
 				Unknown14 = Client->Unknown10BC + 5000;
 				Unknown18 = Client->Unknown10BC;
-				Unknown0C->Unknown_0C();
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
+				Unknown0C->Stop();
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
 			}
 			break;
 		case 2:
@@ -90,7 +90,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 						if ((dist - 1000.0f) / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
 							Unknown10 = 4;
 							Unknown14 = -1;
-							Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 							Unknown_7987F0();
 						}
 					}
@@ -106,7 +106,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 						if (dist / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
 							Unknown10 = 3;
 							Unknown14 = Client->Unknown10BC + 4000;
-							Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 							Unknown_798570();
 						}
 					}
@@ -121,9 +121,9 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 				Unknown10 = 2;
 				Unknown14 = Client->Unknown10BC + 5000;
 				Unknown18 = Client->Unknown10BC;
-				Unknown0C->Unknown_0C();
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_79BF40(Client->AvatarID);
-				Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_04();
+				Unknown0C->Stop();
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
+				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
 			}
 			break;
 		case 4:
@@ -137,17 +137,17 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 	}
 	switch (Unknown10) {
 		case 0:
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			*mode = 1;
 			break;
 		case 2:
-			Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_08(pos, rot);
+			Client->CameraManager->Get_Player_Chase_Camera_Module()->Update_Camera(pos, rot);
 			*mode = 2;
 			break;
 		case 1:
 		case 3:
 		case 4:
-			Unknown0C->Unknown_08(pos, rot);
+			Unknown0C->Update_Camera(pos, rot);
 			*mode = 2;
 			break;
 	}
@@ -158,19 +158,19 @@ void CameraController02Class::Stop()
 {
 	switch (Unknown10) {
 		case 0:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 1:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 2:
-			Client->CameraManager->Get_Player_Chase_Camera_Module()->Unknown_0C();
+			Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 			break;
 		case 3:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 		case 4:
-			Unknown0C->Unknown_0C();
+			Unknown0C->Stop();
 			break;
 	}
 }
@@ -212,7 +212,7 @@ void CameraController02Class::Unknown_7981B0()
 	}
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 
@@ -241,7 +241,7 @@ void CameraController02Class::Unknown_798570()
 	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 }
 
 
@@ -272,7 +272,7 @@ void CameraController02Class::Unknown_7987F0()
 	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
 	((CameraModule79C8E0Class *)Unknown0C)->Unknown18 = Client->AvatarID;
-	Unknown0C->Unknown_04();
+	Unknown0C->Start();
 
 }
 

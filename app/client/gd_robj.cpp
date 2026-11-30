@@ -111,7 +111,7 @@ void RenderObjGadgetClass::Unknown_66C260(const Vector3 &color)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_66C2A0(float opacity)
+void RenderObjGadgetClass::Set_Opacity(float opacity)
 {
 	Unknown_496240(RObj, opacity);
 }
@@ -122,7 +122,7 @@ void RenderObjGadgetClass::Unknown_66C2D0()
 		Vector3 color = Unknown_9C();
 		Unknown_66C220(color.X, color.Y, color.Z);
 		if (Unknown34) {
-			Unknown34->Unknown_6CE910(true);
+			Unknown34->Set_Has_Focus(true);
 		}
 		Unknown5C_00 = true;
 	}
@@ -134,7 +134,7 @@ void RenderObjGadgetClass::Unknown_66C360()
 		Vector3 color = Unknown_A0();
 		Unknown_66C220(color.X, color.Y, color.Z);
 		if (Unknown34) {
-			Unknown34->Unknown_6CE910(false);
+			Unknown34->Set_Has_Focus(false);
 		}
 		Unknown5C_00 = false;
 	}
@@ -206,7 +206,7 @@ void RenderObjGadgetClass::Unknown_74()
 
 void RenderObjGadgetClass::Unknown_78()
 {
-	Unknown_6607D0();
+	Stop_Flashing();
 	if (RObj) {
 		Unknown5C_01 = false;
 		RObj->Remove();

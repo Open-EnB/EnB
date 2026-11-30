@@ -184,7 +184,7 @@ bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Dur
 		if (buf.Read(&id, 4) != 4) {
 			return false;
 		}
-		if (!lookup->Get_Delta(id)->Unknown_10(buf, base)) {
+		if (!lookup->Get_Delta(id)->Peek_Inv_Data(buf, base)) {
 			return false;
 		}
 	}
@@ -276,7 +276,7 @@ void TreeCodecClass::Visit(DeltaClass *delta)
 {
 	switch (Mode) {
 		case 0:
-			Error = !delta->Unknown_10(*Buffer, *Base);
+			Error = !delta->Peek_Inv_Data(*Buffer, *Base);
 			break;
 		case 1:
 			delta->Unknown_18();
@@ -392,7 +392,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 	}
 	if (whole) {
 		if (updated) {
-			Error = !delta->Unknown_10(*Buffer, *Base);
+			Error = !delta->Peek_Inv_Data(*Buffer, *Base);
 		} else if (defaulted) {
 			delta->Unknown_18();
 		} else if (cleared) {
@@ -566,8 +566,8 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 		DeltaClass *delta = node->Delta;
 		int id = delta->Unknown7C;
 		G_ASSERT(Records[id] == 0);
-		if (delta->As_Compound() != 0) {
-			CompoundRecordClass *record = new CompoundRecordClass(delta->As_Compound(), true);
+		if (delta->As_Container() != 0) {
+			CompoundRecordClass *record = new CompoundRecordClass(delta->As_Container(), true);
 			switch (kind) {
 				case 0:
 					record->Updated.Set_All();

@@ -611,7 +611,7 @@ void ClientLegoImplClass::Clear_Parent(void)
 	Parent = NULL;
 }
 
-void ClientLegoImplClass::Notify_Parent(void)
+void ClientLegoImplClass::On_Radius_Changed(void)
 {
 	if (Parent) {
 		Parent->Child_Changed(Get_Identifier());
@@ -635,7 +635,7 @@ void ClientLegoImplClass::Update_Radius(void)
 	FAIL_IF(!BoneMap) {
 		if (Radius != 0.0f) {
 			Radius = 0.0f;
-			Notify_Parent();
+			On_Radius_Changed();
 		}
 		return;
 	}
@@ -643,7 +643,7 @@ void ClientLegoImplClass::Update_Radius(void)
 	float radius = 0.0f;
 	if (!RenderObject) {
 		Radius = min_radius;
-		Notify_Parent();
+		On_Radius_Changed();
 		return;
 	}
 	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
@@ -659,7 +659,7 @@ void ClientLegoImplClass::Update_Radius(void)
 		}
 	}
 	Radius = min_radius > radius ? min_radius : radius;
-	Notify_Parent();
+	On_Radius_Changed();
 }
 
 

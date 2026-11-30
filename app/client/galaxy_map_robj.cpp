@@ -177,7 +177,7 @@ void GalaxyMapSystemRObj::Unknown_7B3440(std::vector<Vector3> &points)
 }
 
 // @0x7B3690
-void GalaxyMapSystemRObj::Unknown_7B3690(bool on)
+void GalaxyMapSystemRObj::Set_Highlight(bool on)
 {
 	if (on) {
 		if (!Blink) {

@@ -25,7 +25,7 @@ PacketClass *GlobalTicketPacketClass::Encode()
 
 int GlobalTicketPacketClass::Get_Data_Size()
 {
-	return(((Unknown_PacketDataClass &)Ticket).Get_Size() + sizeof(int));
+	return(((Unknown_PacketDataClass &)Ticket).Get_Encoded_Size() + sizeof(int));
 }
 
 int GlobalTicketPacketClass::Print(char *buffer, int)

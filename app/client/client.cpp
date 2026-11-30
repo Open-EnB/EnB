@@ -246,7 +246,7 @@ void ClientClass::Add_Effect(EffectClass *effect, int a, int b)
 }
 
 // 0x7278F0
-EffectClass *ClientClass::Remove_Effects(unsigned id)
+EffectClass *ClientClass::Remove_Effect(unsigned id)
 {
 	EffectClass *effect = NULL;
 	HashNodeClass<EffectClass *> *node = EffectList.Find(id);
@@ -289,7 +289,7 @@ Unknown86CRecordClass *ClientClass::Remove_Unknown86C(unsigned id)
 }
 
 // 0x727E10
-void ClientClass::Open_Connection()
+void ClientClass::Connect()
 {
 	ConnectionClass *connection = new BufferedConnectionClass(new RateConnectionClass(Create_Connection("SectorServer", true)));
 	delete Connection;
@@ -297,7 +297,7 @@ void ClientClass::Open_Connection()
 }
 
 // 0x727F00
-void ClientClass::Open_Connection(unsigned long ip, unsigned short port)
+void ClientClass::Connect(unsigned long ip, unsigned short port)
 {
 	ConnectionClass *connection = new BufferedConnectionClass(new RateConnectionClass(Create_Connection(ip, port, true, true)));
 	delete Connection;

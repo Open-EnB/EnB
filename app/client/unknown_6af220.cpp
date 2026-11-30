@@ -42,16 +42,16 @@ Unknown6AF220Class::Unknown6AF220Class(SpaceClientClass *client) :
 // 0x6AF810
 Unknown6AF220Class::~Unknown6AF220Class()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
 // 0x6AFB10
 void Unknown6AF220Class::Unknown_54()
 {
-	if (Unknown_98("tsi27a", "fa_tsi27a.ini")) {
+	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
 		int i;
 		for (i = 0; i < 4; i++) {
@@ -83,7 +83,7 @@ void Unknown6AF220Class::Unknown_54()
 			title->Change_Text("Inventory", 0);
 		}
 		Slider = Add_Slider(0xE, 0);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 	}
 }
@@ -106,12 +106,12 @@ void Unknown6AF220Class::Activate()
 }
 
 // 0x6AFF60
-void Unknown6AF220Class::Unknown_5C()
+void Unknown6AF220Class::Deactivate()
 {
 	if (Active) {
 		Unknown_6B0940(false);
 		Unknown_6B1000();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -128,7 +128,7 @@ bool Unknown6AF220Class::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 2:
@@ -165,7 +165,7 @@ void Unknown6AF220Class::Unknown_7C(UIViewClass *view, bool arg)
 // 0x6B02C0
 void Unknown6AF220Class::Unknown_6B02C0(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_6B0340();
 }
 
@@ -229,9 +229,9 @@ void Unknown6AF220Class::Unknown_6B06C0()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Unknown_6B0390(Top + i)) {
-			RowTexts[i]->Unknown_6CE910(true);
+			RowTexts[i]->Set_Has_Focus(true);
 		} else {
-			RowTexts[i]->Unknown_6CE910(false);
+			RowTexts[i]->Set_Has_Focus(false);
 		}
 	}
 }
@@ -298,7 +298,7 @@ void Unknown6AF220Class::Unknown_6B0E90()
 {
 	GMDestroyItemRequestPacketClass packet(Unknown104, NULL, true);
 	((ClientClass *)Client)->Send_Packet(&packet);
-	Unknown_5C();
+	Deactivate();
 	Closed = 1;
 }
 

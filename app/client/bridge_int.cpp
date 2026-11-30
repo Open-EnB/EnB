@@ -318,7 +318,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	FAIL_IF(!bridge) return;
 	bridge->Set_Transform(BridgeTransform);
 	bridge->Set_Sub_Object_Transforms_Dirty(true);
-	Mesh->Unknown_5B9410();
+	Mesh->Process();
 	Update_Avatar();
 
 

@@ -162,7 +162,7 @@ public:
 	virtual void Add_Object(ClientObjectClass *object);	// +0x40 0x7274D0 (the assert names 'object')  // NAME 2: what it does
 	virtual ClientObjectClass *Remove_Object(unsigned id);	// +0x44 0x727600  // NAME 2: what it does
 	virtual void Add_Effect(EffectClass *effect, int a, int b);	// +0x48 0x727780  // NAME 2: what it does  // NAME 1 [a, b]: handed to the effect
-	virtual EffectClass *Remove_Effects(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last  // NAME 2: what it does
+	virtual EffectClass *Remove_Effect(unsigned id);	// +0x4C 0x7278F0: every one with the id; returns the last	// NAME 5 thunk probable; was Remove_Effects
 	virtual EffectClass *Get_Effect(unsigned id);	// +0x50 0x727AD0  // NAME 2: what it does
 	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40
 	virtual Unknown86CRecordClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
@@ -172,8 +172,8 @@ public:
 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2: what it does
 	EffectClass *Find_Effect(unsigned id);		// 0x7273F0  // NAME 2: what it does
 	Unknown86CRecordClass *Find_Unknown86C(unsigned id);	// 0x727460
-	void Open_Connection();								// 0x727E10: network.ini's SectorServer (no caller in the client)  // NAME 2: what it does
-	void Open_Connection(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect  // NAME 2: what it does
+	void Connect();								// 0x727E10: network.ini's SectorServer (no caller in the client)	// NAME 5 thunk probable; was Open_Connection
+	void Connect(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect	// NAME 5 thunk probable; was Open_Connection
 	bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// 0x728100: the connection's  // NAME 2: what it does
 	bool Send_Packet(UnknownPacketBaseClass *packet);				// 0x728150  // NAME 2: what it does
 	void Unknown_728180();								// 0x728180

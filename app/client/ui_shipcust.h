@@ -101,10 +101,10 @@ public:
 	bool *Unknown_6271A0();							// 0x6271A0 (the setting's matte flag)
 	ShipCustomizationMetal *Unknown_6271D0();		// 0x6271D0 (the setting's metal)
 	void Unknown_627200();							// 0x627200 (RANDOM)
-	void Unknown_627730(Vector3 color);				// 0x627730 (the colour; its callers copy a Vector3 onto the stack)  // NAME 1 [color]: neutral
+	void Set_Current_Color(Vector3 color);				// 0x627730 (the colour; its callers copy a Vector3 onto the stack)	// NAME 5 thunk probable [color 1]; was Unknown_627730
 	void Unknown_6277A0();							// 0x6277A0 (the page's buttons from the description)
 	void Unknown_627FA0();							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)
-	void Unknown_6280E0();							// 0x6280E0 (the insignia list's textures)
+	void Update_Decal_Textures();							// 0x6280E0 (the insignia list's textures)	// NAME 5 thunk probable; was Unknown_6280E0
 	void Unknown_628420();							// 0x628420 (the metal models turned)
 	void Unknown_628900(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x628900 (FAIL_IFs '!event', '!gadget')  // NAME 2 builder [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
 

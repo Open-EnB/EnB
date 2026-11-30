@@ -24,7 +24,7 @@ public:
 	virtual ~PlayerOptionsInterface();						// 0x5D8E90 (deleting 0x5D8E60)
 	virtual void Unknown_54();							// +0x54 0x5D9100 ('tsi27a', 'fa_tsi27a.ini': the buttons, the rows, the slider, the 'Ignore Player' entry)
 	virtual void Activate();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_5C();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)
+	virtual void Deactivate();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5D9730 (every frame)
 	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 [view, arg]: InterfaceClass's
@@ -34,16 +34,16 @@ public:
 	void Unknown_5D9BB0();								// 0x5D9BB0 (the names emptied)
 	void Unknown_5D9C70();								// 0x5D9C70 (the list emptied)
 	void Unknown_5D9D10();								// 0x5D9D10 (the names rebuilt from the list, sorted; the selection cleared)
-	void Unknown_5D9FD0();								// 0x5D9FD0 (the rows under the pointer or selected lit)
+	void Update_Highlights();								// 0x5D9FD0 (the rows under the pointer or selected lit)	// NAME 5 thunk probable; was Unknown_5D9FD0
 	void Unknown_5DA060(int index);						// 0x5DA060 (a row clicked)  // NAME 1 [index]: neutral
 	void Unknown_5DA0D0();								// 0x5DA0D0 (the entry answered: request 10 with the name typed)
-	void Unknown_5DA2B0(bool on);						// 0x5DA2B0 (the buttons and rows' slot +0x40; [2] off while nothing is selected)  // NAME 1 [on]: neutral
+	void Enable_Buttons(bool on);						// 0x5DA2B0 (the buttons and rows' slot +0x40; [2] off while nothing is selected)	// NAME 5 thunk probable [on 1]; was Unknown_5DA2B0
 	void Unknown_5DA340();								// 0x5DA340 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 395: request 11 with the selected name)
 	void Unknown_5DA570();								// 0x5DA570 (request 0x17)
 	void Unknown_5DA600(std::vector<std::string> names);	// 0x5DA600 (the list replaced)  // NAME 1 [names]: neutral
 	void Unknown_5DA780(std::string name);				// 0x5DA780 (a name added)  // NAME 1 [name]: neutral
-	void Unknown_5DA8C0(std::string name);				// 0x5DA8C0 (a name removed)  // NAME 1 [name]: neutral
-	void Unknown_5DAAD0();								// 0x5DAAD0 ([3] on with a player target)
+	void Remove_Player(std::string name);				// 0x5DA8C0 (a name removed)	// NAME 5 thunk probable [name 1]; was Unknown_5DA8C0
+	void Update_Target_Button();								// 0x5DAAD0 ([3] on with a player target)	// NAME 5 thunk probable; was Unknown_5DAAD0
 	void Unknown_5DAB50();								// 0x5DAB50 (request 10 with the target's name, when the target is a player)
 	ClientObjectClass *Unknown_5DAD50();				// 0x5DAD50 (the main view's target when it is a player, else NULL)
 

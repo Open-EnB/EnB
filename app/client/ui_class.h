@@ -31,7 +31,7 @@ public:
 
 	void Unknown_577B80();							// 0x577B80
 	void Unknown_5779D0();							// 0x5779D0
-	void Unknown_5760C0(bool arg);					// 0x5760C0  // NAME 1 [arg]: neutral
+	void Enable_Buttons(bool arg);					// 0x5760C0	// NAME 5 thunk probable [arg 1]; was Unknown_5760C0
 	void Unknown_576270();							// 0x576270
 	void Unknown_576360();							// 0x576360 (0x5779D0 calls it)
 	void Unknown_5767F0();							// 0x5767F0 (0x5779D0 calls it)

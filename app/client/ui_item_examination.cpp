@@ -93,7 +93,7 @@ ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *clien
 		gadget->Set_Unknown14("Close this window");
 		gadget->Unknown2C_06 = false;
 		Unknown84_08(gadget, 1, -2);
-		gadget->Unknown_65FFA0(-1000);
+		gadget->Set_Sort_Order(-1000);
 		gadget->Unknown5C_03 = true;
 	}
 	Add_Element(CloseButton, 0);
@@ -115,7 +115,7 @@ ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *clien
 
 ItemExaminationInterface::~ItemExaminationInterface()
 {
-	ItemExaminationInterface::Unknown_5C();
+	ItemExaminationInterface::Deactivate();
 	Remove_All(true);
 	Unknown_58ADA0();
 	Unknown_BE67BC->Unload("FA_IEI00.INI");
@@ -158,7 +158,7 @@ void ItemExaminationInterface::Activate()
 
 
 
-void ItemExaminationInterface::Unknown_5C()
+void ItemExaminationInterface::Deactivate()
 {
 	switch (State) {
 		case 0:
@@ -167,7 +167,7 @@ void ItemExaminationInterface::Unknown_5C()
 		case 1:
 		case 2:
 			State = UI_CLOSED;
-			UISlotInfoClass::Unknown_5C();
+			UISlotInfoClass::Deactivate();
 			Title->Clear();
 			Attributes->Clear();
 			Specials->Clear();
@@ -188,7 +188,7 @@ bool ItemExaminationInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			Unknown_5C();
+			Deactivate();
 			return(true);
 	}
 	return(UISlotInfoClass::Process_Input(key));

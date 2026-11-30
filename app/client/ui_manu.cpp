@@ -141,7 +141,7 @@ UIManuClass::~UIManuClass()
 		Unknown110[i] = NULL;
 	}
 	if (Unknown0B0) {
-		Unknown0B0->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Unknown0B0->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	InterfaceMesh->Unknown_5B9930(-1);
 	Unknown0B4 = NULL;
@@ -267,7 +267,7 @@ void UIManuClass::Activate()
 }
 
 static inline int Manu_Player_Id(SpaceClientClass *sclient) { return sclient->Unknown1138; }  // NAME 2: the player id read as the client's inline accessor
-void UIManuClass::Unknown_5C()
+void UIManuClass::Deactivate()
 {
 	State = UI_CLOSED;
 	Unknown0AC->Unknown_69DC60();
@@ -275,15 +275,15 @@ void UIManuClass::Unknown_5C()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Manu_Player_Id(sclient), 0));
 	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Manu_Player_Id(sclient), 0));
-	Unknown0B4->Unknown_5C();
-	Unknown0B8->Unknown_5C();
-	Unknown0BC->Unknown_5C();
+	Unknown0B4->Deactivate();
+	Unknown0B8->Deactivate();
+	Unknown0BC->Deactivate();
 	if (Unknown0BAC) {
 		sclient->PDAWindow->Unknown_695A00(0, 1);
 	}
 	Unknown0BA0 = 0;
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 	sclient->Unknown_744560(0x18);
 	for (int i = 0; i < 10; i++) {
 		if (Unknown16C[i]) {
@@ -434,7 +434,7 @@ void UIManuClass::Unknown_54()
 
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 	Unknown0B0 = new GadgetSlider(false, &Layer);
-	Unknown0B0->Unknown_66E460(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
+	Unknown0B0->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(Unknown0B0, 0x35, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0B4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
@@ -450,7 +450,7 @@ void UIManuClass::Unknown_54()
 			if (robj) {
 				Unknown_496AE0(robj.Peek(), 0);
 				Unknown0C0[k]->Gadgets[i] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
-				Unknown0C0[k]->Gadgets[i]->Unknown_65FFA0(-1);
+				Unknown0C0[k]->Gadgets[i]->Set_Sort_Order(-1);
 				Unknown64.Unknown_6870E0(Unknown0C0[k]->Gadgets[i], Unknown_B818A8[k] + i, View, 1, 1);
 				Unknown_5BB4F0(Unknown0C0[k]->Gadgets[i]);
 			}
@@ -741,11 +741,11 @@ void UIManuClass::Unknown_5B2060(int index)
 void UIManuClass::Unknown_5B21A0(int row)
 {
 	if (Unknown0B80[Unknown0B98] == Unknown0B90 + row) {
-		Unknown16C[row]->Unknown_6CE910(true);
-		Unknown194[row]->Unknown_6CE910(true);
+		Unknown16C[row]->Set_Has_Focus(true);
+		Unknown194[row]->Set_Has_Focus(true);
 	} else {
-		Unknown16C[row]->Unknown_6CE910(false);
-		Unknown194[row]->Unknown_6CE910(false);
+		Unknown16C[row]->Set_Has_Focus(false);
+		Unknown194[row]->Set_Has_Focus(false);
 	}
 }
 
@@ -789,10 +789,10 @@ void UIManuClass::Unknown_5B2480()
 	for (int i = 0; i < 3; i++) {
 		Unknown_5B42F0(i);
 		if (Unknown0B98 == i) {
-			Unknown0CC[i + 2]->Unknown_6603A0(0, 0);
+			Unknown0CC[i + 2]->Start_Flashing(0, 0);
 			Unknown0CC[i + 2]->Unknown2C_0B = 1;
 		} else {
-			Unknown0CC[i + 2]->Unknown_6607D0();
+			Unknown0CC[i + 2]->Stop_Flashing();
 			Unknown0CC[i + 2]->Unknown2C_0B = 0;
 		}
 	}
@@ -822,14 +822,14 @@ void UIManuClass::Unknown_5B2820()
 	for (int j = 0; j < 4; j++) {
 		Unknown0B80[j] = -1;
 	}
-	Unknown0B0->Unknown_66FA90(0, 10.0f, true);
+	Unknown0B0->Set_Range(0, 10.0f, true);
 	Unknown_5B2950();
 }
 
 // 0x5B28E0
 void UIManuClass::Unknown_5B28E0(int top)
 {
-	Unknown0B0->Unknown_66FA90((float)top, 10.0f, true);
+	Unknown0B0->Set_Range((float)top, 10.0f, true);
 	Unknown_5B2950();
 }
 
@@ -882,7 +882,7 @@ void UIManuClass::Unknown_5B2B40()
 		Unknown98C[i] = true;
 	}
 	Unknown0B94 = 0;
-	Unknown0B0->Unknown_66FA90(0, 10.0f, true);
+	Unknown0B0->Set_Range(0, 10.0f, true);
 	Unknown_5B2950();
 }
 
@@ -1733,7 +1733,7 @@ CheckBoxGadgetClass *UIManuClass::Unknown_5B6410(int id, const char *bttn_name, 
 		button = new UIManuTechLevelButtonClass(robj.Peek(), &Layer, this, tech_level);
 	}
 	Unknown64.Unknown_6870E0(button, id, View, 1, 0);
-	button->Unknown_65FFA0(-1);
+	button->Set_Sort_Order(-1);
 	return(button);
 }
 

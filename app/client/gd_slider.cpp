@@ -136,7 +136,7 @@ extern const int Unknown_B8D440;	// 0xB8D440 (2, .rdata: read by fisub, not fold
 
 
 // @0x66E460
-void GadgetSlider::Unknown_66E460(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx)
+void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_horizontal, int bone_idx)
 {
 	Unknown_66E3A0();
 	if (object.Peek() == NULL) {
@@ -215,7 +215,7 @@ public:
 };
 
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 1 [robj, a, b, c]: as ui_group.h
-unsigned int Unknown_Get_Ticks();										// 0x4A3B40, the aux-data clock
+unsigned int Get_Milliseconds();										// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
 extern KernelEventClass Unknown_BE5EB0;								// 0xBE5EB0 (gadget.cpp's: the last input event)  // NAME 1: neutral (D10)
 
 extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
@@ -272,7 +272,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 	UnknownE0 = 0;
 	UnknownEC = x * 640.0f - 320.0f;
 	UnknownF0 = (-480.0f * y) + 240.0f;
-	unsigned int now = Unknown_Get_Ticks();
+	unsigned int now = Get_Milliseconds();
 	Unknown100 = now;
 	if (Unknown_BE5EB0.Key != 0x101 && Unknown_BE5EB0.Key != 0x102) {
 		if (!Unknown108) {
@@ -417,7 +417,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
-		unsigned int now = Unknown_Get_Ticks();
+		unsigned int now = Get_Milliseconds();
 		int delay = Unknown_B8D434;
 		if (mask & 0x11) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
@@ -571,7 +571,7 @@ done:
 
 // (always.h's MAX reloads +0xBC where WWMath::Max's by-value copy spilled it)
 // @0x66FA90
-void GadgetSlider::Unknown_66FA90(float total, float page, bool a)
+void GadgetSlider::Set_Range(float total, float page, bool a)
 {
 	if (a || total != UnknownC0 || page != UnknownC8) {
 		if (total < 0.0001f) {
@@ -773,7 +773,7 @@ bool GadgetSlider::Unknown_66FD80(bool force)
 		MaxArrow->Set_Position(Vector3(UnknownA0, UnknownB8 - Unknown80, 0.0f));
 	}
 	Unknown_8C(false);
-	Unknown_66FA90(UnknownC0, UnknownC8, true);
+	Set_Range(UnknownC0, UnknownC8, true);
 	return(true);
 }
 
@@ -786,18 +786,18 @@ void GadgetSlider::Unknown_670230(const AABoxClass &box, bool force)
 }
 
 // @0x6702A0
-bool GadgetSlider::Unknown_6702A0()
+bool GadgetSlider::Flash_Min_Arrow()
 {
 	UnknownE8 = 1;
-	Unknown_6603A0(false, NULL);
+	Start_Flashing(false, NULL);
 	return(true);
 }
 
 // @0x6702D0
-bool GadgetSlider::Unknown_6702D0()
+bool GadgetSlider::Flash_Max_Arrow()
 {
 	UnknownE8 = 5;
-	Unknown_6603A0(false, NULL);
+	Start_Flashing(false, NULL);
 	return(true);
 }
 
@@ -901,7 +901,7 @@ void GadgetSlider::Unknown_670440()
 **	0x66E1A0 (scalar deleting destructor): byte-exact.
 **	0x66E1D0 (~GadgetSlider): byte-exact.
 **	0x66E3A0 (Unknown_66E3A0): byte-exact.
-**	0x66E460 (Unknown_66E460): byte-exact (NEX 2026-11-03: is_horizontal is a bool, ThumbAnim a RefCountPtr<HAnimClass>
+**	0x66E460 (Attach): byte-exact (NEX 2026-11-03: is_horizontal is a bool, ThumbAnim a RefCountPtr<HAnimClass>
 **	through Get_HAnim (Create_Get 0x57B6B0), the render objects through Create_NEW (0x47D2E0), the wheel region a ?:
 **	with a conditional temporary, FAIL_IF returns, and the arrow width subtracts the not-folded int 0xB8D440).
 **	0x66DFC0 (constructor): byte-exact (CS14 2026-11-05: the members 0x66EF00 / 0x66F330 / 0x66FC70 read as ints typed

@@ -198,7 +198,7 @@ void PDAInterface::Unknown_60()
 static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // NAME 1: neutral (D10)
 // the window's own close, called with the raw pointer of a temporary: the client keeps it in esi and the temporary
 // alive until the call returns (EH state set around Unknown_5C), each expansion in its own stack slots
-inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Unknown_5C(); window->Closed = 1; }	// NAME 1: neutral (D10)
+inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Deactivate(); window->Closed = 1; }	// NAME 1: neutral (D10)
 // a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
 #define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { PDA_Close_Window(chat->Unknown_694AA0().Peek()); } }	// NAME 1: neutral (D10)
@@ -341,7 +341,7 @@ play40:
 		break;
 	case 6:
 		if (Ping->Is_Active()) {
-			Ping->Unknown_5C();
+			Ping->Deactivate();
 		} else {
 			Ping->Activate();
 		}
@@ -367,10 +367,10 @@ void PDAInterface::Activate()
 }
 
 // 0x694AF0
-void PDAInterface::Unknown_5C()
+void PDAInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -467,7 +467,7 @@ void PDAInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // 0x695110
-void PDAInterface::Set_Control_Keys(ControlKeysManager *manager)
+void PDAInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -607,7 +607,7 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 	if (!window || !window->Is_Active()) {
 		return(false);
 	}
-	window->Unknown_5C();
+	window->Deactivate();
 	switch (index) {
 	case 0:
 		OpenedCargoInterface = NULL;
@@ -751,7 +751,7 @@ void PDAInterface::Unknown_695FE0(bool on)
 		UnknownBC = on;
 		if (!on) {
 			Unknown_695F40();
-			Unknown_5C();
+			Deactivate();
 			return;
 		}
 		Activate();

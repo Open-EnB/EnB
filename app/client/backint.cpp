@@ -40,14 +40,14 @@ void BackInterfaceClass::Activate()
 }
 
 // 0x53AC40
-void BackInterfaceClass::Unknown_5C()
+void BackInterfaceClass::Deactivate()
 {
 	if (Override) {
 		Override->Remove();
 	} else {
 		Backdrop->Remove();
 	}
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 }
 
 

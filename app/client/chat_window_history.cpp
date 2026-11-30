@@ -115,7 +115,7 @@ void ChatWindowHistory::Unknown_681DB0()
 	}
 }
 
-int ChatWindowHistory::Unknown_10(int unknown)
+int ChatWindowHistory::Scroll(int unknown)
 {
 	unsigned int page = Unknown48;
 	int result = 0;
@@ -159,10 +159,10 @@ int ChatWindowHistory::Unknown_10(int unknown)
 void ChatWindowHistory::Unknown_0C(const Vector3 &color, const std::string &text)
 {
 	Unknown4C = 0;
-	ChatWindowHistory::Unknown_08(color, text);
+	ChatWindowHistory::Add_Text(color, text);
 }
 
-int ChatWindowHistory::Unknown_08(const Vector3 &color, const std::string &text)
+int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 {
 	if (text.empty()) {
 		return 0;

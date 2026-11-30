@@ -403,7 +403,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 3:
-						if (((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D570()) {
+						if (((SpaceClientClass *)Client->As_Space_Client())->Is_In_Group()) {
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 1, NULL));
 						} else {
@@ -673,7 +673,7 @@ bool ChatGadgetClass::Unknown_65E5E0()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (sclient != NULL && sclient->MainView != NULL && (target = sclient->MainView->Unknown_5C()) != NULL) {
+	if (sclient != NULL && sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL) {
 		char text[0x100];
 		text[0] = 0;
 		if (target->AuxData != NULL) {
@@ -731,7 +731,7 @@ bool ChatGadgetClass::Unknown_65E840()
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return(false);
 	ClientObjectClass *target;
-	if (sclient->MainView != NULL && (target = sclient->MainView->Unknown_5C()) != NULL && target->Unknown_6F5A40() && target->AuxData != NULL) {
+	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40() && target->AuxData != NULL) {
 		AuxDataName field("Owner");
 		DeltaString *owner = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
 		const char *string = owner->String;

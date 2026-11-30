@@ -20,7 +20,7 @@ public:
 	virtual ~UIGroupOptClass();							// 0x59AEE0 (deleting 0x59AEB0)
 	virtual void Unknown_54();							// +0x54 0x59AFF0 ('tsi24a', 'fa_tsi24a.ini': the buttons, the check buttons)
 	virtual void Activate();							// +0x58 0x59B150 (activated: the buttons and checks from GroupInfo)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x59B1F0 (deactivated: the list window too)
+	virtual void Deactivate();							// +0x5C 0x59B1F0 (deactivated: the list window too)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x59B220 (every frame: GroupInfo's members, the avatar, the find button's text; FAIL_IF '!sclient')
 	virtual bool Process_Input(int key);					// +0x68 0x59B380 (1 exit, 2 look for a group, 3 the list, 4 leave, 5 disband, 7-10 the options)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x59B8D0 (the list window moved too)  // NAME 1 [view, arg]: InterfaceClass's

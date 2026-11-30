@@ -143,7 +143,7 @@ void UIPdaCargoClass::Unknown_54()
 			Buttons5[i] = new ButtonGadgetClass(robj, 0x55, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons5[i], "UI_PDA_CARGO", CargoButtonNames[i]);
-		Buttons5[i]->Unknown_65FFA0(first);
+		Buttons5[i]->Set_Sort_Order(first);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons5[i], i + 13, View, 1, 0);
 	}
@@ -168,8 +168,8 @@ void UIPdaCargoClass::Unknown_54()
 	Buttons5[0]->Unknown_98(font);
 
 	Slider = new GadgetInvSlider(this, NULL);
-	Slider->Unknown_65FFA0(first);
-	Slider->Unknown_66E460(InterfaceMesh, true, 0);
+	Slider->Set_Sort_Order(first);
+	Slider->Attach(InterfaceMesh, true, 0);
 	Slider->Unknown_66A300(4, 3);
 	Unknown64.Unknown_6870E0(Slider, 0x13, View, 1, 0);
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
@@ -202,14 +202,14 @@ void UIPdaCargoClass::Activate()
 
 
 // 0x5D05E0
-void UIPdaCargoClass::Unknown_5C()
+void UIPdaCargoClass::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
 			OptionManagerClass::Instance->Save();
 		}
-		Filter->Unknown_5C();
-		UIInvClass::Unknown_5C();
+		Filter->Deactivate();
+		UIInvClass::Deactivate();
 	}
 }
 
@@ -229,12 +229,12 @@ bool UIPdaCargoClass::Process_Input(int key)
 		case 15:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D0D20(false);
-			Buttons5[2]->Unknown_6607D0();
+			Buttons5[2]->Stop_Flashing();
 			return(true);
 		case 16:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D0D20(true);
-			Buttons5[3]->Unknown_6607D0();
+			Buttons5[3]->Stop_Flashing();
 			return(true);
 		case 17:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);

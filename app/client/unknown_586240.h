@@ -23,7 +23,7 @@ public:
 	virtual ~UISpaceLightsClass();						// 0x586310
 	virtual void Unknown_54();							// +0x54 0x5863D0 ('light01a': seven buttons, four sliders, the pad; Escape)
 	virtual void Activate();							// +0x58 0x586720 (activated: the lights read, light 0)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5867B0 (InterfaceClass's when Active)
+	virtual void Deactivate();							// +0x5C 0x5867B0 (InterfaceClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5867D0 (every frame: the sliders, the pad)
 	virtual bool Process_Input(int key);					// +0x68 0x586800 (1 exit: the lights put back; 2 save; 3-7 a light chosen)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5868D0();								// 0x5868D0 (the defaults: 0.5, the offsets 0.95)

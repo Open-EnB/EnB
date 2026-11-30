@@ -193,7 +193,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 // @0x7C44B0
 ClientObjectClass *TargetFindClass::Select_Player()
 {
-	Filter = Client->Unknown_74D570() ? TARGET_FIND_GROUP : TARGET_FIND_AVATAR;
+	Filter = Client->Is_In_Group() ? TARGET_FIND_GROUP : TARGET_FIND_AVATAR;
 	return(Select(Client->Get_Avatar()));
 }
 
@@ -217,7 +217,7 @@ void TargetFindClass::Build_List(std::vector<TargetFindEntryStruct> &list)
 	for (HashNodeClass<ClientObjectClass *> *node = Client->ObjectList.First_Valid(); node; node = node->Next_Valid()) {
 		ClientObjectClass *co = node->Get_Record();
 		if (co) {
-			if (co->Unknown_6F5980()) {
+			if (co->Is_Targetable()) {
 				if (Filter ? Match_Filter(co) : true) {
 					TargetFindEntryStruct entry;
 					entry.Object = co;
@@ -255,7 +255,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 		flags |= TARGET_FIND_AVATAR;
 		if (co->GameID == Client->AvatarID) {
 			flags |= TARGET_FIND_SELF;
-			if (Client->Unknown_74D570()) {
+			if (Client->Is_In_Group()) {
 				flags |= TARGET_FIND_GROUP;
 			}
 		}
@@ -263,7 +263,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 		if (radar && radar->Unknown78) {
 			flags |= TARGET_FIND_GROUP;
 		}
-		if (Client->Unknown_74D780(co)) {
+		if (Client->Is_PVP_Attackable(co)) {
 			flags |= TARGET_FIND_UNKNOWN_100;
 		}
 	} else {

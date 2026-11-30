@@ -77,7 +77,7 @@ UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *nam
 {
 
 	FAIL_IF(!name) return;
-	Unknown_65FFA0(-1);
+	Set_Sort_Order(-1);
 
 	RefCountPtr<RenderObjClass> robj = Create_Get(mesh->Get_Sub_Object_By_Name(name));
 

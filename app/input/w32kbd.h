@@ -28,7 +28,7 @@ public:
 	virtual void Unknown_04();														// 0x430700
 	virtual void Unknown_08();														// 0x430750
 	virtual bool Unknown_0C(int unknown1, int unknown2);							// 0x430CA0  // NAME 1 [unknown1, unknown2]: neutral (D10)
-	virtual bool Set_Repeat(bool enable);											// 0x4306D0  // NAME 1 [enable]: as KeyboardHandlerClass's
+	virtual bool Set_Key_Repeat(bool enable);											// 0x4306D0	// NAME 5 thunk probable [enable 1]; was Set_Repeat
 };
 
 

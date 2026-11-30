@@ -129,7 +129,7 @@ void UIViewClass::Process()
 void UIViewClass::Shutdown()
 {
 	ViewClass::Shutdown();
-	Unknown34->Unknown_5C();
+	Unknown34->Deactivate();
 	REF_PTR_RELEASE(Unknown34);
 	delete Unknown30;
 	Unknown30 = NULL;
@@ -277,7 +277,7 @@ void UIViewClass::Unknown_65B6C0(const Vector2 &coords, Vector2 *norm)
 }
 
 // 0x65B7A0
-bool UIViewClass::Unknown_65B7A0(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
+bool UIViewClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
 {
 	if (Unknown1C) {
 		return(((InterfaceSceneClass *)Unknown1C)->Add_PIP_Scene(scene, camera, poly_budget, sort_level));
@@ -286,7 +286,7 @@ bool UIViewClass::Unknown_65B7A0(const RefCountPtr<SimpleSceneClass> &scene, con
 }
 
 // 0x65B7E0
-bool UIViewClass::Unknown_65B7E0(const RefCountPtr<SimpleSceneClass> &scene)
+bool UIViewClass::Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 {
 	if (Unknown1C) {
 		return(((InterfaceSceneClass *)Unknown1C)->Remove_PIP_Scene(scene));

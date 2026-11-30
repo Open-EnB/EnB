@@ -20,7 +20,7 @@ public:
 	virtual ~UIRadioAdminClass();						// 0x5E4300
 	virtual void Unknown_54();							// +0x54 0x5E4500 ('cht05': the buttons 'EXIT', 'BUTTON01'-'BUTTON06', the rows 'NAME00'-'NAME06')
 	virtual void Activate();							// +0x58 0x5E4720 (activated: the lists emptied, the members requested)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5E49A0
+	virtual void Deactivate();							// +0x5C 0x5E49A0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5E4AC0 (every frame: the slider, the rows under the pointer or selected lit)
 	virtual bool Process_Input(int key);					// +0x68 0x5E4B80 (1, 7 exit; 2-6 the requests: 0x5E5360; 9-15 the rows: 0x5E5290)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E4C60(int count);						// 0x5E4C60 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral

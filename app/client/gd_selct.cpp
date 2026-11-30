@@ -35,7 +35,7 @@ SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :
 	TextBack(NULL),
 	View(view)
 {
-	Unknown_65FFA0(-1000);
+	Set_Sort_Order(-1000);
 	Edit = new StringEditClass(10, NULL, Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, NULL);
 	Bar = new Rectangle3DClass(Vector4(0.0f, 0.8f, 0.3f, 1.0f), Vector4(0.1f, 0.1f, 0.1f, 0.1f));
 	Frame = new Rectangle3DClass(Vector4(0.1f, 1.0f, 0.1f, 1.0f), Vector4(0.1f, 0.1f, 0.1f, 0.1f));

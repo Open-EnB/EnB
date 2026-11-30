@@ -286,7 +286,7 @@ void ShipPIPClass::Unknown_80()
 		Unknown04C->Remove();
 		Unknown050->Remove();
 		FloatParent->Remove_Sub_Objects_From_Bone("NewShipScale");
-		PIPView->Unknown_65B7E0(Scene);
+		PIPView->Remove_PIP_Scene(Scene);
 		Unknown054 = NULL;
 	}
 }
@@ -325,7 +325,7 @@ void ShipPIPClass::Unknown_7C(const RefCountPtr<RenderObjClass> &model)
 	tm.Translate_Z(-sphere.Center.Z);
 	FloatParent->Control_Bone(bone, tm, false);
 	FloatParent->Add_Sub_Object_To_Bone(Unknown054.Peek(), "NewShipScale");
-	PIPView->Unknown_65B7A0(Scene, Camera, Unknown_B07D78, Unknown048);
+	PIPView->Add_PIP_Scene(Scene, Camera, Unknown_B07D78, Unknown048);
 	Unknown_88();
 	Unknown_8C();
 	Unknown_90();

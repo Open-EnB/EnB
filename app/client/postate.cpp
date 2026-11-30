@@ -97,7 +97,7 @@ ConstantPositionalStateClass::ConstantPositionalStateClass(ConstantPositionalUpd
 {
 }
 
-void ConstantPositionalStateClass::Unknown_714D50(ConstantPositionalUpdatePacketClass *packet)
+void ConstantPositionalStateClass::Update(ConstantPositionalUpdatePacketClass *packet)
 {
 	Position = packet->Position;
 	Transform = Matrix3D(packet->Orientation, packet->Position);
@@ -311,7 +311,7 @@ PlanetPositionalStateClass::PlanetPositionalStateClass(PlanetPositionalUpdatePac
 	Extrap = new Unknown713520Class(packet, Client);
 }
 
-void PlanetPositionalStateClass::Unknown_715E60(PlanetPositionalUpdatePacketClass *packet)
+void PlanetPositionalStateClass::Update(PlanetPositionalUpdatePacketClass *packet)
 {
 	delete Extrap;
 	Extrap = new Unknown713520Class(packet, Client);

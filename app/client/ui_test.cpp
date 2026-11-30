@@ -80,7 +80,7 @@ void UITestClass::Activate()
 }
 
 // 0x64FF10
-void UITestClass::Unknown_5C()
+void UITestClass::Deactivate()
 {
 	Ini.Clear();
 	while (Windows.Count()) {

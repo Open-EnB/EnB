@@ -220,7 +220,7 @@ void MFDInterface::Unknown_54()
 		GadgetClass *gadget;
 		if (i == 1) {
 			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, 0x1055, 0);
-			gadget->Unknown_65FFA0(1);
+			gadget->Set_Sort_Order(1);
 		} else {
 			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, 0x55, 0);
 		}
@@ -260,9 +260,9 @@ void MFDInterface::Activate()
 	Unknown_5BCB30();
 }
 
-void MFDInterface::Unknown_5C()
+void MFDInterface::Deactivate()
 {
-	InterfaceClass::Unknown_5C();
+	InterfaceClass::Deactivate();
 	Items[Current]->Unknown_0C();
 	Current = 0;
 }

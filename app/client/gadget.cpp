@@ -44,7 +44,7 @@ bool Unknown_42EA80(KernelEventClass *event);						// 0x42EA80 (the queue's next
 void Unknown_42E8A0(KernelEventClass *event);						// 0x42E8A0 (taken)  // NAME 1 [event]: neutral
 void Unknown_42ECF0(float *x, float *y);							// 0x42ECF0 (the pointer's position, 0..1)  // NAME 1 [x, y]: as scriptedmovie.cpp's
 bool Unknown_42EC60(int button, int arg);							// 0x42EC60 (a button down)  // NAME 1 [button, arg]: neutral
-unsigned int Unknown_Get_Ticks();										// (unknown_root.h's)
+unsigned int Get_Milliseconds();										// (unknown_root.h's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
 
 // ro_funcs.cpp's (cdecl)
@@ -163,11 +163,11 @@ void GadgetClass::Destroy(GadgetClass *del_me)
 	Get_Signal_Map().emit(del_me, DestroyGadgetEvent());
 	del_me->Enable(false);
 	del_me->Destroyed = true;
-	del_me->Unknown_04();
+	del_me->On_Destroy();
 	delete del_me;
 }
 
-void GadgetClass::Unknown_04()
+void GadgetClass::On_Destroy()
 {
 }
 
@@ -431,7 +431,7 @@ void GadgetClass::Enable(bool on)
 		if (Unknown_BE5F28 == this) {
 			Unknown_BE5F28 = NULL;
 		}
-		Unknown_6607D0();
+		Stop_Flashing();
 	}
 }
 
@@ -548,16 +548,16 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 					gadget->Unknown2C_03 = true;
 					front = true;
 					if (last_over == gadget && !gadget->Flash) {
-						gadget->Unknown_6603A0(false, NULL);
+						gadget->Start_Flashing(false, NULL);
 					}
 				}
 				if (gadget->Unknown_34(&event, x, y, mask)) {
 					handled = gadget;
 					if (handled) {
 						if (gadget->Flash) {
-							gadget->Unknown_6607D0();
+							gadget->Stop_Flashing();
 						} else {
-							gadget->Unknown_6603A0(false, NULL);
+							gadget->Start_Flashing(false, NULL);
 						}
 					}
 				}
@@ -579,7 +579,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 
 
 
-void GadgetClass::Unknown_65FFA0(int arg)
+void GadgetClass::Set_Sort_Order(int arg)
 {
 	Unknown0C = arg;
 }
@@ -848,7 +848,7 @@ GadgetFlashStruct::~GadgetFlashStruct()
 
 
 // 0x6603A0
-void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
+void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 {
 	float frame = 0.0f;
 	Vector3 position;
@@ -860,7 +860,7 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 		//
 		// Stop the old flash first.
 		//
-		Unknown_6607D0();
+		Stop_Flashing();
 		G_ASSERT(!Flash);
 	}
 	if (model) {
@@ -874,7 +874,7 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 		}
 		Flash->Model = model;
 		if (!Unknown_496620(Flash->Clone) && !indicator) {
-			Unknown_6607D0();
+			Stop_Flashing();
 		} else {
 			Unknown_4967F0(Flash->Clone, -1, Flash->Model);
 			Unknown_496AE0(Flash->Clone, 0);
@@ -896,7 +896,7 @@ void GadgetClass::Unknown_6603A0(bool indicator, UIViewClass *view)
 	}
 }
 
-void GadgetClass::Unknown_6607D0()
+void GadgetClass::Stop_Flashing()
 {
 	if (Flash) {
 		Flash->Clone->Remove();
@@ -906,7 +906,7 @@ void GadgetClass::Unknown_6607D0()
 	}
 }
 
-void GadgetClass::Unknown_6608F0()
+void GadgetClass::Update_Flash_Transform()
 {
 	if (Flash && Flash->Clone) {
 		RenderObjClass *model = Flash->Model;
@@ -916,7 +916,7 @@ void GadgetClass::Unknown_6608F0()
 	}
 }
 
-bool GadgetClass::Is_Unknown2C_00()
+bool GadgetClass::Is_Double_Clicked()
 {
 	return(Unknown2C_00);
 }
@@ -1047,20 +1047,20 @@ void GadgetClass::Unknown_6609A0()
 			if (Unknown2C_0B) {
 				Flash->Unknown0C = false; return;
 			}
-			Unknown_6607D0(); return;
+			Stop_Flashing(); return;
 		}
-		float t = (float)(Unknown_Get_Ticks() % 1000) * 0.001f - 0.5f;
+		float t = (float)(Get_Milliseconds() % 1000) * 0.001f - 0.5f;
 		alpha = (t < 0.0f) ? (t * -2.0f) : (t + t);
 	}
 	float frame = 0.0f;
 	Vector3 position;
 	RenderObjClass *model = Unknown_24(&position, &frame, Flash->Indicator != NULL);
 	if (model != Flash->Model || Unknown_4960C0(model, 0) != Unknown_4960C0(Flash->Clone, 0)) {
-		Unknown_6607D0();
+		Stop_Flashing();
 		if (!model) {
 			return;
 		}
-		Unknown_6603A0(false, NULL);
+		Start_Flashing(false, NULL);
 		if (!Flash) {
 			return;
 		}

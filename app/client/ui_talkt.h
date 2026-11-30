@@ -20,12 +20,12 @@ public:
 	~TalkTreeInterface();							// 0x64B940 (table 0xAF8B4C; slot 0x64B910)
 	virtual void Unknown_54();					// +0x54 0x64BCA0
 	virtual void Activate();					// +0x58 0x64C800  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();					// +0x5C 0x64C8D0
+	virtual void Deactivate();					// +0x5C 0x64C8D0	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();					// +0x60 0x64D770
 	virtual void Unknown_64();					// +0x64 0x64DA40
 	virtual bool Process_Input(int event_id);		// +0x68 0x64D400  // NAME 2 builder [event_id]: the FAIL_IFs'  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64CC40
-	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)  // NAME 2 builder [packet]: the FAIL_IF's '!packet'  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64CC90 (TALK_TREE 84)	// NAME 5 thunk confirmed [packet 2]: thunk order probable, binary.md 5.11
 
 	const char *Unknown_64CF90();				// 0x64CF90: NPCText, NULL when empty (the starbase view's 0x69C8F0)
 	const char *Unknown_64CFC0();				// 0x64CFC0: PlayerText, NULL when empty

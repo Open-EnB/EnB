@@ -112,7 +112,7 @@ UITradeClass::~UITradeClass()
 	SlotDataInterface::Unknown_BC();
 	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_ce02a.ini");
-	Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+	Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	GadgetClass::Destroy(Slider);
 	Slider = NULL;
 	if (Client->As_Space_Client()->LineDisplay) {
@@ -200,7 +200,7 @@ void UITradeClass::Unknown_54()
 			Unknown_496AE0(robj, false);
 			ButtonGadgetClass *button = new ButtonGadgetClass(robj, 0x55, 4);
 			Unknown0D4[i] = button;
-			button->Unknown_65FFA0(id);
+			button->Set_Sort_Order(id);
 			robj->Release_Ref(); Unknown64.Unknown_6870E0(button, i + 6, View, 1, 0);
 			if (i != 12) {
 				char style[64];
@@ -211,9 +211,9 @@ void UITradeClass::Unknown_54()
 		GadgetClass *back = new UIBackGadget(InterfaceMesh);
 		Unknown64.Unknown_6870E0(back, 5, View, 1, 0);
 		Slider = new GadgetInvSlider(this, NULL);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Slider->Unknown_66A300(5, 1);
-		Slider->Unknown_65FFA0(id);
+		Slider->Set_Sort_Order(id);
 		Unknown64.Unknown_6870E0(Slider, 25, View, 1, 1);
 		((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x53, 0x400), (void *)14);
 		((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x42, 0x400), (void *)12);
@@ -254,13 +254,13 @@ void UITradeClass::Activate()
 }
 
 // @0x651470
-void UITradeClass::Unknown_5C()
+void UITradeClass::Deactivate()
 {
 	Unknown13C = -2;
 	Close_Box();
 	PDA->Unknown_695DC0(false);
 	Unknown17C.clear();
-	UIInvClass::Unknown_5C();
+	UIInvClass::Deactivate();
 }
 
 // @0x651510
@@ -320,7 +320,7 @@ void UITradeClass::Unknown_60()
 	}
 	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
 	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Enable(can_buy_stack);
-	if (!PDA->Unknown_695CE0()) Unknown_5C();
+	if (!PDA->Unknown_695CE0()) Deactivate();
 	UIInvClass::Unknown_60();
 }
 
@@ -450,7 +450,7 @@ bool UITradeClass::Process_Input(int key)
 		case 18:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Close_Box();
-			Unknown_5C();
+			Deactivate();
 			return(true);
 		default:
 			if (key >= 6 && key <= 11) {
@@ -679,7 +679,7 @@ void UITradeClass::Unknown_652360()
 		FontSys *font = bttn->Unknown34;
 		FAIL_IF(!font) continue;
 		font->Change_Text(Unknown_BAE854[Unknown120[i]], 0);
-		font->Unknown_6CE910(selected);
+		font->Set_Has_Focus(selected);
 	}
 }
 

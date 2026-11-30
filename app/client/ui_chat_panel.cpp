@@ -452,7 +452,7 @@ void ChatPanelInterface::Unknown_54()
 	static const char *const buttons[6] = { "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C284
 	static const char *const texts[6] = { NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C268
 	static const char *const tips[6] = { "RESIZE_MAX", "RESIZE_MIN", "GIZMO_EXPAND", NULL, "AVATAR_THEM", "AVATAR_THEM" };	// 0xB7C2A0
-	if (!Unknown_98("tsi05b", "fa_tsi05b.ini")) {
+	if (!Load_Interface_Mesh("tsi05b", "fa_tsi05b.ini")) {
 		return;
 	}
 	Unknown114 = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("cockpit"));
@@ -480,7 +480,7 @@ void ChatPanelInterface::Unknown_54()
 		if (UnknownA4[1]) UnknownA4[1]->Unknown_65FFC0(-1, UnknownA4[6]);
 		if (UnknownA4[2]) UnknownA4[2]->Unknown_65FFC0(-1, UnknownA4[6]);
 	}
-	Unknown_56BAA0(false, NULL);
+	Show_Message_Button(false, NULL);
 	Unknown1E8 = Create_Get((InterfaceClass *)new UIChatReplyListClass(Client->As_Space_Client()));
 	Unknown1E8->Unknown_54();
 	Unknown110 = new AvatarPipClass;
@@ -511,11 +511,11 @@ void ChatPanelInterface::Activate()
 }
 
 // 0x563060
-void ChatPanelInterface::Unknown_5C()
+void ChatPanelInterface::Deactivate()
 {
 	if (UnknownD4) UnknownD4 = NULL;
-	ChatInt->Unknown_5C();
-	InterfaceClass::Unknown_5C();
+	ChatInt->Deactivate();
+	InterfaceClass::Deactivate();
 }
 
 
@@ -543,8 +543,8 @@ void ChatPanelInterface::Unknown_60()
 	}
 	bool changed = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (Unknown265 != sclient->Unknown_74D570()) {
-		Unknown265 = sclient->Unknown_74D570();
+	if (Unknown265 != sclient->Is_In_Group()) {
+		Unknown265 = sclient->Is_In_Group();
 		changed = true;
 	}
 	if (Unknown266 != sclient->Unknown_728300()) {
@@ -644,7 +644,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (sclient->Unknown_744B60()) return;
 	InterfaceSortScopeClass sort(this);
-	ClientObjectClass *target = sclient->MainView->Unknown_5C();
+	ClientObjectClass *target = sclient->MainView->Get_Target_Object();
 	ClientObjectClass *co = sclient->Find_Object(id);
 	if (!co) {
 		Unknown118 = 0;
@@ -878,7 +878,7 @@ bool ChatPanelInterface::Unknown_5646A0(int channel)
 				Unknown238 = "Guild";
 				goto show;	// one label call for cases 2 and 3: the device described above the function
 			case 3:
-				if (!sclient->Unknown_74D570()) {
+				if (!sclient->Is_In_Group()) {
 					sclient->Unknown_74D990(17, "Not in a group.", 0);
 					Unknown148 = old;
 					return(false);
@@ -936,7 +936,7 @@ void ChatPanelInterface::Unknown_565120()
 	for (int i = 0; Unknown_B7C530[i].Name; i++) {
 		if (OptionManagerClass::Instance->Get_Bool(Unknown_B7C530[i].Option)) {
 			if (strcmp(Unknown_B7C530[i].Name, "Guild") || sclient->Unknown_728300()) {
-				if (strcmp(Unknown_B7C530[i].Name, "Group") || sclient->Unknown_74D570()) {
+				if (strcmp(Unknown_B7C530[i].Name, "Group") || sclient->Is_In_Group()) {
 					Unknown228.push_back(std::string(Unknown_B7C530[i].Name));
 				}
 			}
@@ -1077,7 +1077,7 @@ void ChatPanelInterface::Unknown_565D80(const char *name)
 	}
 	Unknown188[0] = name;
 	if (Unknown1E8->Is_Active()) {
-		Unknown1E8->Unknown_5C();
+		Unknown1E8->Deactivate();
 		Unknown_567540(true);
 	}
 	return; Unknown1D8 = name;	// not the client's: a dead assign after the return (unreachable: no code) spends the inline budget the client spent (D130), so the last assign calls _Grow out of line as the client's
@@ -1252,7 +1252,7 @@ void ChatPanelInterface::Unknown_567760()
 				}
 				Client->As_Space_Client()->Unknown_744E70(true);
 			}
-			Unknown1E8->Unknown_5C();
+			Unknown1E8->Deactivate();
 			Unknown1EC = 0;
 		}
 		if (!Unknown_42EC60(1, 0) && !Unknown_42EC60(2, 0)) {
@@ -1261,7 +1261,7 @@ void ChatPanelInterface::Unknown_567760()
 		}
 		if (Unknown1F0) {
 			Unknown1F0 = false;
-			Unknown1E8->Unknown_5C();
+			Unknown1E8->Deactivate();
 			Unknown1EC = 0;
 		}
 	}
@@ -1434,7 +1434,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		case 0: {
 			if (Combo[0]) {
 				Combo[0]->Close_Drop_Down();
-				Combo[0]->Unknown_5C();
+				Combo[0]->Deactivate();
 				Combo[0]->Clear_Items();
 			} else {
 				Combo[0] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b00", 15, 8, 20, 32, "Combo01"));
@@ -1455,7 +1455,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				if (entry->Name) {
 					if (options->Get_Bool(entry->Option)
 						&& (strcmp(entry->Name, "Guild") || sclient->Unknown_728300())
-						&& (strcmp(entry->Name, "Group") || sclient->Unknown_74D570())) {
+						&& (strcmp(entry->Name, "Group") || sclient->Is_In_Group())) {
 						Combo[0]->Add_Item(entry->Name);
 						if (!chosen) {
 							name = entry->Name;
@@ -1547,7 +1547,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		case 4: {
 			if (Combo[4]) {
 				Combo[4]->Close_Drop_Down();
-				Combo[4]->Unknown_5C();
+				Combo[4]->Deactivate();
 				Combo[4]->Clear_Items();
 			} else {
 				Combo[4] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
@@ -2287,7 +2287,7 @@ bool ChatPanelInterface::Unknown_56BA80()
 }
 
 // 0x56BAA0
-void ChatPanelInterface::Unknown_56BAA0(bool show, const char *text)
+void ChatPanelInterface::Show_Message_Button(bool show, const char *text)
 {
 	if (!UnknownA4[4]) return;
 	UnknownA4[4]->Enable(show);
@@ -2311,7 +2311,7 @@ void ChatPanelInterface::Unknown_70(ControlKeysManager *manager)
 }
 
 // 0x56BD80
-void ChatPanelInterface::Set_Control_Keys(ControlKeysManager *manager)
+void ChatPanelInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -2327,7 +2327,7 @@ void ChatPanelInterface::Unknown_56BEF0()
 	if (sclient->Unknown_744B60()) return;
 	ClientObjectClass *co = NULL;
 	if (sclient->MainView) {
-		co = sclient->MainView->Unknown_5C();
+		co = sclient->MainView->Get_Target_Object();
 		if (!co) return;
 		if (!co->Unknown_6F5A40()) return;
 	}

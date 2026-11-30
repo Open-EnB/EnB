@@ -45,7 +45,7 @@ public:
 	virtual int Get_Interval();							// +0x34 0x7671E0
 	virtual void Render();								// +0x3C 0x766F10
 	virtual bool Shutdown();							// +0x40 0x766F80
-	virtual bool Delete_On_Remove() { return true; }	// +0x44 0x766170
+	virtual bool Should_Delete() { return true; }	// +0x44 0x766170	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	bool Init(KernelClass *kernel, TicketClass *ticket, const std::string &login_key, unsigned long address);	// 0x766350 (the assert 'kernel && ticket')  // NAME 1 [Init, login_key, address]: what they are
 	void Join();										// 0x7667F0 (MODE_JOIN)  // NAME 1: what it does
@@ -170,7 +170,7 @@ public:
 
 	std::map<int, Unknown_7C9F00Struct> Unknown04;		// +0x04: the browsers by id  // NAME 1: neutral (D10)
 	Unknown_7CD500Class Unknown14;						// +0x14: the browsers' game dispatch  // NAME 1: neutral (D10)
-	std::string Unknown24;								// +0x24: the URL 0x7CB3D0 opens at exit (its length at +0x2C: LoginTaskClass::Unknown_6C tests it)  // NAME 1: neutral (D10)
+	std::string Unknown24;								// +0x24: the URL 0x7CB3D0 opens at exit (its length at +0x2C: LoginTaskClass::Quit tests it)  // NAME 1: neutral (D10)
 	bool Unknown34;										// +0x34 (the chat panel's slot +0x68 0x563280: set, no Online Manual): a browser is open
 	bool Get_Unknown34() { return(Unknown34); }			// the chat panel's tests read it through an inline getter (0x563280, 0x569A00: the flag in al)  // NAME 1 [Get_Unknown34]: neutral (D10)
 	unsigned int Unknown38;								// +0x38: a GetTickCount deadline (mode 1)

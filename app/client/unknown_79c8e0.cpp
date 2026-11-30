@@ -18,7 +18,7 @@ CameraModule79C8E0Class::CameraModule79C8E0Class(SpaceClientClass *client) :
 
 // 0x79C970
 // NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv)
-void CameraModule79C8E0Class::Unknown_08(Vector3 *des_pos, Quaternion *des_quat)
+void CameraModule79C8E0Class::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
 	ClientObjectClass *obj = Client->Find_Object(Unknown18);
 	if (obj) {

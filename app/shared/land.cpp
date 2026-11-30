@@ -480,7 +480,7 @@ void LandClass::Limit_Levels(int x, int y)
 	}
 }
 
-LandClass *LandClass::Create(const char *ini_name, bool flag)
+LandClass *LandClass::Create_Land(const char *ini_name, bool flag)
 {
 	LandClass *land = new LandClass;
 	if (!land->Load_Assets(ini_name, flag)) {

@@ -54,9 +54,9 @@ public:
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Unknown_5C();
+	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Set_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();
+	virtual void Unknown_70(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 5 thunk confirmed [Remove_Control_Keys]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5)
 	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88();
 	virtual UISkillInfoClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
 	char Unknown04[0xB0 - 0x04];
@@ -108,19 +108,19 @@ bool UISkillsClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, 
 	if (info && info->UnknownB0) {
 		if (gadget == info->UnknownB0) {
 			if (up) {
-				info->Unknown_5C();
+				info->Deactivate();
 			}
 			if (right) {
 				return(true);
 			}
 		} else {
-			info->Unknown_5C();
+			info->Deactivate();
 		}
 	}
 	if (!SlotDataInterface::Unknown_98(gadget, event, mask) && !right) {
 		if (mask & 0x1000) {
 			if (up) {
-				Unknown_62D730((SlotDataGadget *)gadget->Unknown_A4());
+				Unknown_62D730((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 				return(true);
 			}
 		} else {
@@ -241,7 +241,7 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 		int from_slot = gadget->Unknown_670910();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
 		if (!SlotDrag->Unknown_08()) {
-			Unknown_62D730((SlotDataGadget *)gadget->Unknown_A4());
+			Unknown_62D730((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 			return;
 		}
 		SlotDrag->Unknown_0C();

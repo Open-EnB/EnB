@@ -543,7 +543,7 @@ void ConnectionManagerClass::Set_Listener(ConnectionSourceClass *listener)
 }
 
 
-void ConnectionManagerClass::Accept_New(std::list<ConnectionClass *> *accepted)
+void ConnectionManagerClass::Accept_Connections(std::list<ConnectionClass *> *accepted)
 {
 	while (Listener != 0) {
 		ConnectionClass *connection = Listener->Accept();
@@ -798,7 +798,7 @@ bool ConnectionManagerClass::Is_Managed(ConnectionClass *connection)
 }
 
 // The round robin's index through std::distance: its budget keeps the list's _Construct 0x823DB0 out of line
-bool ConnectionManagerClass::Remove_Dead(std::list<ConnectionClass *> *removed)
+bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *> *removed)
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end();) {
 		if (!it->Unknown05 && it->Connection->Is_Dead()) {

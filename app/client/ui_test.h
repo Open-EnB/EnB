@@ -23,7 +23,7 @@ public:
 	virtual ~UITestClass();							// +0x00 0x64F990 (the deleting destructor 0x64F920)
 	virtual void Unknown_54();						// +0x54 0x64FB10 (nothing)
 	virtual void Activate();						// +0x58 0x64FB30 (activates: the ini, the string files, the mesh windows)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();						// +0x5C 0x64FF10 (deactivates: the ini cleared, the windows and string files released)
+	virtual void Deactivate();						// +0x5C 0x64FF10 (deactivates: the ini cleared, the windows and string files released)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();						// +0x60 0x650040 (every frame: each window's +0x60)
 	virtual bool Process_Input(int key);				// +0x68 0x650080 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 

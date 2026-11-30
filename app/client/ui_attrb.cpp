@@ -125,7 +125,7 @@ Unknown546A80Class::~Unknown546A80Class()
 	if (Active) {
 		InterfaceMesh->Remove();
 		AvatarPip->Unknown_7E4350();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 	if (Experience) {
 		Experience->Unknown_58CF60();
@@ -181,12 +181,12 @@ void Unknown546A80Class::Activate()
 }
 
 // @0x547370
-void Unknown546A80Class::Unknown_5C()
+void Unknown546A80Class::Deactivate()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
 		AvatarPip->Unknown_7E4350();
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 

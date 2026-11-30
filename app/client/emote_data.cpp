@@ -101,14 +101,14 @@ void EmoteDataClass::Unknown_7E6860()
 		Unknown_7E7780();
 		Emote = Queue.front();
 		Queue.pop_front();
-		StartTime = Get_Client()->Unknown10BC;
+		StartTime = Peek_Client()->Unknown10BC;
 		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Unknown_6F5A40()) {
 			SoundLibrary::Play_2D_Sound(EmoteSounds[Emote], 2);
 		} else {
 			Sound = Create_Get(SoundLibrary::Play_3D_Sound(EmoteSounds[Emote], Matrix3D(true), 1, 1.0f));
 		}
 	}
-	unsigned int elapsed = Get_Client()->Unknown10BC - StartTime;
+	unsigned int elapsed = Peek_Client()->Unknown10BC - StartTime;
 	float t;
 	switch (Emote) {
 		case 0:
@@ -140,10 +140,10 @@ void EmoteDataClass::Unknown_7E6860()
 		PositionalStateClass *state = Peek_Client_Object()->PositionalState;
 		PositionalStateClass *inner = state->Unknown_28();
 		if (inner != 0) {
-			base = inner->Unknown_08(Get_Client()->Unknown10BC);
+			base = inner->Unknown_08(Peek_Client()->Unknown10BC);
 		}
 		Matrix3D result = base * tm;
-		((Unknown718D70Class *)state)->Unknown_30(Get_Client()->Unknown10BC, result);
+		((Unknown718D70Class *)state)->Unknown_30(Peek_Client()->Unknown10BC, result);
 		if (Sound) {
 			Sound->Set_Transform(result);
 		}
@@ -286,13 +286,13 @@ void EmoteDataClass::Unknown_7E7780()
 			case 9:
 			case 10:
 			case 11:
-				tm = state->Unknown_08(Get_Client()->Unknown10BC);
+				tm = state->Unknown_08(Peek_Client()->Unknown10BC);
 				break;
 			default: G_ASSERT(0);
 				return;
 		}
 	}
-	Peek_Client_Object()->PositionalState = new Unknown718D70Class(Get_Client()->Unknown10BC, tm, state);
+	Peek_Client_Object()->PositionalState = new Unknown718D70Class(Peek_Client()->Unknown10BC, tm, state);
 }
 
 void EmoteDataClass::Unknown_7E79D0()

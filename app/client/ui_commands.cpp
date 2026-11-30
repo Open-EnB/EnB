@@ -33,9 +33,9 @@ UICommandsClass::UICommandsClass(SpaceClientClass *client) :
 // @0x57BBE0
 UICommandsClass::~UICommandsClass()
 {
-	Unknown_5C();
+	Deactivate();
 	if (Slider != NULL) {
-		Slider->Unknown_66E460(RefCountPtr<RenderObjClass>(), 0, 0);
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	Commands.clear();
 }
@@ -43,7 +43,7 @@ UICommandsClass::~UICommandsClass()
 // @0x57BE50
 void UICommandsClass::Unknown_54()
 {
-	if (Unknown_98("tsi29a", "fa_tsi29a.ini")) {
+	if (Load_Interface_Mesh("tsi29a", "fa_tsi29a.ini")) {
 		int i;
 		for (i = 0; i < 2; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B7E4D4[i], NULL);
@@ -58,7 +58,7 @@ void UICommandsClass::Unknown_54()
 			Texts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
 		}
 		Slider = Add_Slider(12, false);
-		Slider->Unknown_66E460(InterfaceMesh, 0, 0);
+		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
 		Unknown_57C480();
 	}
@@ -79,11 +79,11 @@ void UICommandsClass::Activate()
 }
 
 // @0x57C1C0
-void UICommandsClass::Unknown_5C()
+void UICommandsClass::Deactivate()
 {
 	if (Active) {
 		Unknown_57CB20(false);
-		InterfaceClass::Unknown_5C();
+		InterfaceClass::Deactivate();
 	}
 }
 
@@ -101,7 +101,7 @@ bool UICommandsClass::Process_Input(int key)
 		case 1:
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5C();
+			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4:
@@ -161,7 +161,7 @@ void UICommandsClass::Unknown_57C480()
 // @0x57C8B0
 void UICommandsClass::Unknown_57C8B0(int count)
 {
-	Slider->Unknown_66FA90((float)count, 7.0f, true);
+	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_57C980();
 }
 
@@ -182,9 +182,9 @@ void UICommandsClass::Unknown_57CA20()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Top + i == Selected) {
-			Texts[i]->Unknown_6CE910(true);
+			Texts[i]->Set_Has_Focus(true);
 		} else {
-			Texts[i]->Unknown_6CE910(false);
+			Texts[i]->Set_Has_Focus(false);
 		}
 	}
 }

@@ -19,7 +19,7 @@ public:
 	virtual ~UIOptionSliderClass();						// 0x5CEEC0 (the sliders off the model)
 	virtual void Unknown_54();							// +0x54 0x5CEFB0 ('opt04a': the buttons 'exit', 'ok', 'cancel', 'resolution', the five sliders, the check)
 	virtual void Activate();							// +0x58 0x5CF230 (the base's, then 0x5CF6C0 and 0x5CF580, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();							// +0x5C 0x5CF2C0 (InterfaceClass's when Active)
+	virtual void Deactivate();							// +0x5C 0x5CF2C0 (InterfaceClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5CF2E0 (until Closed: the sliders into the options, 0x5CF880)
 	virtual bool Process_Input(int key);					// +0x68 0x5CF310 (1 exit, 3 cancel: the options back; 2 ok: the sliders kept; 4 resolution: the chat panel's page 10; 12 the check)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5CF580();								// 0x5CF580 (page 0: the sliders' texts and the sliders on unless the check is set)

@@ -18,12 +18,12 @@ public:
 	RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source);	// 0x45F4D0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~RenderStateSoundClass();									// 0x45F6C0 (deleting 0x45F4A0)
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45F5B0
-	virtual void Unknown_0C();										// +0x0C 0x45FAA0 (stops the sound)
+	virtual void Release_Data();										// +0x0C 0x45FAA0 (stops the sound)	// NAME 5 thunk confirmed; was Unknown_0C
 	virtual bool Unknown_10();										// +0x10 0x45FB10 (starts it: true when it plays)
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45F7D0
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x45F810
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x45FC50
-	void Unknown_45F890(const char *sound);							// 0x45F890 (a new sound name, started)  // NAME 1 [sound]: the key
+	void Set_Sound(const char *sound);							// 0x45F890 (a new sound name, started)	// NAME 5 thunk probable [sound 1]; was Unknown_45F890
 	void Unknown_45F960(const char *sound);							// 0x45F960 (a new sound name)  // NAME 1 [sound]: the key
 	void Unknown_45FA30();											// 0x45FA30 (stops and releases the sound)  // NAME 1: neutral (D10)
 	void Unknown_45FB40();											// 0x45FB40 (plays it from the start)  // NAME 1: neutral (D10)

@@ -181,7 +181,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	} else {
 		poly = (int)((float)(int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f)) * 0.1f);
 	}
-	((UIViewClass *)Owner->View)->Unknown_65B7A0(Scene, Camera, poly, level);
+	((UIViewClass *)Owner->View)->Add_PIP_Scene(Scene, Camera, poly, level);
 	Vector3 pos = PIPVP->Get_Position();
 	Vector2 p(pos.X - Size.X * 0.5f, pos.Y + Size.Y * 0.5f);
 	p.X = p.X + 320.0f;
@@ -207,7 +207,7 @@ void UIMFDPIPItemClass::Unknown_0C()
 			robj->Remove();
 		}
 	}
-	((UIViewClass *)Owner->View)->Unknown_65B7E0(Scene);
+	((UIViewClass *)Owner->View)->Remove_PIP_Scene(Scene);
 }
 
 // 0x5C2920
@@ -317,9 +317,9 @@ void Unknown5C2CD0Class::Unknown_04(ClientObjectClass *object)
 
 
 		G_ASSERT(targ_robj);
-		Carrier->Unknown_47FF70(targ_robj);
+		Carrier->Set_Proxied_Object(targ_robj);
 	} else {
-		Carrier->Unknown_47FF70(NULL);
+		Carrier->Set_Proxied_Object(NULL);
 	}
 }
 

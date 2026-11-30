@@ -25,7 +25,7 @@ Unknown_7C3220Class::Unknown_7C3220Class(const RefCountPtr<SceneClass> &scene, b
 		case 4:
 			Text = Create_NEW(new FontSys("RADAR_NAME", 0, 0));
 			Text->Set_Sort_Level(arg ? 1 : 2);
-			Text->Unknown_6CE910(!arg);
+			Text->Set_Has_Focus(!arg);
 			break;
 		case 3:
 			Text = Create_NEW(new FontSys("RADAR_JUMPSTART", 0, 0));

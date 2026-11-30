@@ -33,13 +33,13 @@ public:
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
 	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual int Unknown_30(int level);										// +0x30 0x68D690
+	virtual int Set_Sort_Level(int level);										// +0x30 0x68D690	// NAME 5 thunk confirmed; was Unknown_30
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
-	virtual void Unknown_50(int count);										// +0x50 0x68D790 (the count's text)  // NAME 1 [count]: neutral
+	virtual void Set_Count(int count);										// +0x50 0x68D790 (the count's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50
 
 	const std::string &Get_Filter() { return(Unknown44); }					// NAME 1: what 0x68EB10 compares it with
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
-	void Unknown_68D700(int value);											// 0x68D700 (the level's text)  // NAME 1 [value]: neutral
+	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	void Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container)  // NAME 1 [on, robj]: neutral
 	void Unknown_68EB10(Unknown688830Item *item);							// 0x68EB10  // NAME 1 [item]: neutral
@@ -60,7 +60,7 @@ public:
 	virtual ~InvItemRenderClass();											// +0x04 0x68D8E0 (deleting 0x68D8B0)
 	virtual void Update_Render(bool force);									// +0x2C 0x68D9E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Set_Slot(int slot);										// +0x40 0x68D950  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_50(int count);										// +0x50 0x68D900 (Unknown58's text)
+	virtual void Set_Count(int count);										// +0x50 0x68D900 (Unknown58's text)	// NAME 5 thunk confirmed; was Unknown_50
 
 	bool Unknown_68DA20(bool force);										// 0x68DA20
 

@@ -53,9 +53,9 @@ void Unknown5B7AB0Class::Activate()
 }
 
 // 0x5B7FA0
-void Unknown5B7AB0Class::Unknown_5C()
+void Unknown5B7AB0Class::Deactivate()
 {
-	Unknown5BB320Class::Unknown_5C();
+	Unknown5BB320Class::Deactivate();
 }
 
 // 0x5B7FC0

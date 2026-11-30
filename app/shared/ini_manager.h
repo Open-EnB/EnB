@@ -32,7 +32,7 @@ public:
 		Free_Unused();
 	}
 
-	virtual INIClass *Create(const std::string &name);			// 0x4E9D40
+	virtual INIClass *Create_Definition(const std::string &name);			// 0x4E9D40	// NAME 5 thunk probable; was Create
 	virtual void Destroy(INIClass *ini);								// 0x4E9DD0
 
 	static DefinitionAutoPtr<INIClass> Get_INI(const std::string &name);	// 0x4E9E00  // NAME 2: what it does

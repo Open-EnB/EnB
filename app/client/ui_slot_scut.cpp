@@ -177,10 +177,10 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 
 				FAIL_IF(!sdata_gadg) continue;
-				SlotDataGadget *scut_gadg = sdata_gadg->Unknown_A4();
+				SlotDataGadget *scut_gadg = sdata_gadg->As_SlotDataShortcutGadget();
 
 				FAIL_IF(!scut_gadg) continue;
-				if (scut_gadg->Unknown_88()) {
+				if (scut_gadg->Is_On_Shortcut_Bar()) {
 					std::set<int>::iterator found = added.find(scut_gadg->Unknown_670910());
 					if (found != added.end()) {
 						added.erase(found);
@@ -229,7 +229,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 }
 
 // @0x631000
-RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_0C(int slot)
+RenderObjGadgetClass *SlotDataShortcutInterface::Create_Shortcut_Gadget(int slot)
 {
 
 

@@ -140,7 +140,7 @@ void Unknown68C5A0Class::Clear()
 	Usable = true;
 }
 static inline void Unknown_Cannot_Use(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 1: neutral (D10)
-static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, Unknown688830Item *item) { render->Unknown_68D700(level); render->Unknown_50(count); Unknown_Cannot_Use(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1: neutral (D10)
+static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, Unknown688830Item *item) { render->Set_Level(level); render->Set_Count(count); Unknown_Cannot_Use(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1: neutral (D10)
 
 
 
@@ -353,9 +353,9 @@ InvDataClass *InventoryRenderClass::Peek_Inv_Data()
 }
 
 // 0x68D690
-int InventoryRenderClass::Unknown_30(int level)
+int InventoryRenderClass::Set_Sort_Level(int level)
 {
-	int result = SlotDataRenderClass::Unknown_30(level);
+	int result = SlotDataRenderClass::Set_Sort_Level(level);
 	if (result) {
 		result--;
 	}
@@ -366,26 +366,26 @@ int InventoryRenderClass::Unknown_30(int level)
 }
 
 // 0x68D700
-void InventoryRenderClass::Unknown_68D700(int value)
+void InventoryRenderClass::Set_Level(int value)
 {
 	if (LevelText) {
 		if (value > 0) {
 			LevelText->Unknown_6CE420(0, "%s", Get_Roman_Numeral(value));
-			Unknown_6A8F00(LevelText);
+			Add_Sub_Object(LevelText);
 		} else {
-			Unknown_6A8FE0(LevelText);
+			Remove_Sub_Object(LevelText);
 		}
 	}
 }
 
 // 0x68D790
-void InventoryRenderClass::Unknown_50(int count)
+void InventoryRenderClass::Set_Count(int count)
 {
 	if (count > 1) {
 		CountText->Unknown_6CE420(0, "%d", count);
-		Unknown_6A8F00(CountText);
+		Add_Sub_Object(CountText);
 	} else {
-		Unknown_6A8FE0(CountText);
+		Remove_Sub_Object(CountText);
 	}
 }
 
@@ -414,13 +414,13 @@ InvItemRenderClass::~InvItemRenderClass()
 }
 
 // 0x68D900
-void InvItemRenderClass::Unknown_50(int count)
+void InvItemRenderClass::Set_Count(int count)
 {
 	if (Unknown58 > 1) {
 		CountText->Unknown_6CE420(0, "%d", Unknown58);
-		Unknown_6A8F00(CountText);
+		Add_Sub_Object(CountText);
 	} else {
-		Unknown_6A8FE0(CountText);
+		Remove_Sub_Object(CountText);
 	}
 }
 
@@ -658,7 +658,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 		if (self) {
 			Unknown74 = Unknown_7E6060(target, self);
 		}
-		if (target->Unknown_6F5A10() && !target->Unknown_6F5A40()) {
+		if (target->Is_Ship() && !target->Unknown_6F5A40()) {
 			flag = true;
 		}
 	}
@@ -800,9 +800,9 @@ have:
 void InventoryRenderClass::Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj)
 {
 	if (on) {
-		Unknown_6A8F00(robj.Peek());
+		Add_Sub_Object(robj.Peek());
 	} else {
-		Unknown_6A8FE0(robj.Peek());
+		Remove_Sub_Object(robj.Peek());
 	}
 }
 
@@ -813,61 +813,61 @@ void InventoryRenderClass::Unknown_68EB10(Unknown688830Item *item)
 	if (item) {
 		type = item->Get_Type();
 	}
-	Unknown_6A8AB0(false);
+	Set_Mask(false);
 	RefCountPtr<TextureClass> texture;
 	switch (type) {
 		case 10:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Ammo") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 14:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Beams") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 15:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Missile Launchers") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 16:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_red.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Projectile Launchers") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 6:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Engines") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 7:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Reactors") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 2:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Shields") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 11:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_grey.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Devices") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 18:
 			texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_blue.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 			if (Get_Filter() != "All" && Get_Filter() != "Overrides") {
-				Unknown_6A8AB0(true);
+				Set_Mask(true);
 			}
 			break;
 		case 13:
@@ -879,17 +879,17 @@ void InventoryRenderClass::Unknown_68EB10(Unknown688830Item *item)
 			if (sub_kind == 0x88) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_green.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Trade Goods") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
 			} else if (sub_kind == 0x80 && (group == 0x50 || (group == -1 && kind == -1))) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_yellow.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Resources") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
 			} else {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_brown.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Components") {
-					Unknown_6A8AB0(true);
+					Set_Mask(true);
 				}
 			}
 			break;

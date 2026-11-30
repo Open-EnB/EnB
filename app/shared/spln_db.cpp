@@ -1058,7 +1058,7 @@ const char *SplineDatabaseClass::Get_Next_Name(void)
 	return NULL;
 }
 
-bool SplineDatabaseClass::Update(void)
+bool SplineDatabaseClass::Check_Mailslot(void)
 {
 	if (HasSplines) {
 		if (Mailslot == INVALID_HANDLE_VALUE) {

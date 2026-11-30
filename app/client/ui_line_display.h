@@ -80,11 +80,11 @@ public:
 	virtual ~LineDisplayInterface();															// 0x5A58A0
 	virtual void Unknown_54();																// 0x5A5DA0: loads ephemeral.ini and fc_line_display.ini  // NAME 1: neutral (D10)
 	virtual void Activate();																// 0x5A6500  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5C();																// 0x5A6520
+	virtual void Deactivate();																// 0x5A6520	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();																// 0x5A69B0: shows the next line
 	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);								// 0x5A6550: registers the history keys
-	virtual void Set_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Remove_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5A7E80
 
 	std::string Format_Line(const char *text, int count, int index);				// 0x5A72B0: one of count lines, '...' where it was split  // NAME 2: describes what it does
