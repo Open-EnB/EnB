@@ -1927,13 +1927,13 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 // case (code 0) a line for types 3 / 5 / 20 / 21 / 22, both in colour 0x13. 204: a question per Type to 0x74E580.
 static FakeMainViewClass *Test_Main_View = 0;
 class Clienttest_UIPlayerOptClass { public: void Unknown_5DA600(std::vector<std::string> names); void Unknown_5DA780(std::string name); void Remove_Player(std::string name); };
-class Clienttest_UIRadioListClass { public: void Unknown_5E8E30(int state, std::vector<std::string> names); void Unknown_5E8FF0(int state, std::string name); void Unknown_5E9160(int state, std::string name); };
-class Clienttest_UIRadioAdminClass { public: void Unknown_5E5D70(std::vector<std::string> names); void Unknown_5E5EF0(std::string name); void Unknown_5E6030(std::string name); };
+class Clienttest_UIRadioListClass { public: void Set_Channel_List(int state, std::vector<std::string> names); void Unknown_5E8FF0(int state, std::string name); void Unknown_5E9160(int state, std::string name); };
+class Clienttest_UIRadioAdminClass { public: void Set_Member_List(std::vector<std::string> names); void Unknown_5E5EF0(std::string name); void Unknown_5E6030(std::string name); };
 static std::string List_Log;
 static void List_Add(const char *who, const std::vector<std::string> &names) { char b[64]; sprintf(b, "%s(%d) ", who, (int)names.size()); List_Log += b; }
 void Clienttest_UIPlayerOptClass::Unknown_5DA600(std::vector<std::string> names) { List_Add("5DA600", names); }
-void Clienttest_UIRadioListClass::Unknown_5E8E30(int state, std::vector<std::string> names) { List_Add(state ? "5E8E30-1" : "5E8E30-0", names); }
-void Clienttest_UIRadioAdminClass::Unknown_5E5D70(std::vector<std::string> names) { List_Add("5E5D70", names); }
+void Clienttest_UIRadioListClass::Set_Channel_List(int state, std::vector<std::string> names) { List_Add(state ? "5E8E30-1" : "5E8E30-0", names); }
+void Clienttest_UIRadioAdminClass::Set_Member_List(std::vector<std::string> names) { List_Add("5E5D70", names); }
 // CLIENT_CHAT_EVENT 165's calls of the same two windows (clienttest.py renames cpacket.cpp's UIRadioListClass /
 // UIRadioAdminClass / PlayerOptionsInterface to these: ui_chat_panel.obj pulls the real ones in)
 void Clienttest_UIPlayerOptClass::Unknown_5DA780(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA780 '%s'", name.c_str()); }
