@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1026 | 736 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1027 | 736 |
 | 4 | unused | 33 | 33 |
-| 3 | two models agree, and the name follows the conventions | 2270 | 2270 |
-| 2 | one namer's description of what it is or does | 5260 | 5260 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26735 | 9473 |
+| 3 | two models agree, and the name follows the conventions | 2269 | 2269 |
+| 2 | one namer's description of what it is or does | 5266 | 5260 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26731 | 9469 |
 
 ## For review (score 3 and below)
 
@@ -34296,6 +34296,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 279 |
 | thunk B | 2 |
 | thunk C | 9 |
+| thunk confirmed | 1 |
 
 | Thunk order | Name | Where |
 |---|---|---|
