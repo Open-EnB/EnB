@@ -64,9 +64,13 @@ buffer, never a screen grab. Never run a program with the game's install folder 
 directory or write into it; reading its files in place and copying them out (into build/) are fine (D143). No registry changes (the original E&BConfig runs only supervised, with a backup).
 Running the tree's own programs unattended is allowed (D48).
 
-**Names (D56, conventions.md §1).** Tag every name chosen without the client's own evidence
-`// NAME n: evidence` at the end of its declaring line; run `python tools/re/names.py` and commit
-`docs/data/names-review.md` with the change. Functional code written from pseudocode carries
+**Names (conventions.md §1, the scale and tag form of 2026-11-29).** Tag every name you choose or rename at the
+end of its declaring line, in the form `// NAME <score> <kind> ...`: 5 only with the client's own evidence, its
+kind stated (`string`, `assert`, `rtti`, `file`, `thunk ...`); `2 builder` for a name that says what the thing
+is or does; `1 neutral` for an `Unknown...` placeholder or a filler name, with the reason when you looked and
+could not tell. A function's parameters are scored in the tag's bracket list, and a header's and its .cpp's
+parameter names match. Never write 3: it takes a second model's blind vote. Keep `; was <old>` when you
+replace a placeholder. Run `python tools/re/names.py` and commit `docs/data/names-review.md` with the change. Functional code written from pseudocode carries
 `// NOT EXACT:` above the function (D64; names.py lists them in `docs/data/not-exact.md`).
 
 **Attempts.** Read `python tools/re/attempts.py show ADDR` before retrying any function (rows and
