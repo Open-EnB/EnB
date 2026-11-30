@@ -591,7 +591,7 @@ void LineDisplayInterface::Flush_Lines()
 void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 {
 	Clear();
-	LineDisplaySClientClass *sclient = Client ? (LineDisplaySClientClass *)Client->As_Space_Client() : 0;
+	LineDisplaySClientClass *sclient = Client ? (LineDisplaySClientClass *)Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) {
 		view = 0;
 	}
@@ -654,7 +654,7 @@ void LineDisplayInterface::Skip()
 // 0x5A8350: the mission messages (the stage, completed, expired and failed lines and their sounds); the client's Add_Line_3 / Add_Line_7 wrappers and the stage item in a local
 void LineDisplayInterface::Update_Mission_Messages()
 {
-	LineDisplaySClientClass *sclient = (LineDisplaySClientClass *)Client->As_Space_Client();
+	LineDisplaySClientClass *sclient = (LineDisplaySClientClass *)Client->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) return;
 
 	DeltaPlayerClass *ad_player = sclient->AuxData;

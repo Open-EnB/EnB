@@ -1064,9 +1064,9 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
-		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
+		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);	// NAME 2 builder: the pull's bone in the model
 		model->Capture_Bone(bone);
-		Matrix3D tm = pull->Pull->Get_Transform();
+		Matrix3D tm = pull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		tm[2][3] = 0.0f;
@@ -1116,9 +1116,9 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 	width = box.Extent.X * 2.0f;
 	height = box.Extent.Y * 2.0f;
 	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
-	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
+	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);	// NAME 2 builder: the pull's bone in the model
 	model->Capture_Bone(bone);
-	Matrix3D tm = pull->Pull->Get_Transform();
+	Matrix3D tm = pull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
 	tm.Set_X_Translation((width * point.X) + left - box.Center.X);
 	tm.Set_Y_Translation((height * point.Y) + top - box.Center.Y);
 	tm[2][3] = 0.0f;
@@ -1147,9 +1147,9 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RenderObjClass *model = InterfaceMesh->Peek_Object();
-		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);
+		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);	// NAME 2 builder: the pull's bone in the model
 		model->Capture_Bone(bone);
-		Matrix3D tm = ColorPull->Pull->Get_Transform();
+		Matrix3D tm = ColorPull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
@@ -1173,7 +1173,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 			cv = point.Y;
 		}
 		Vector3 color;
-		RenderObjGadgetClass *area = ColorPull->Gadget->As_RObjGadget();
+		RenderObjGadgetClass *area = ColorPull->Gadget->As_RObjGadget();	// NAME 2 builder: the colour pull's gadget as a render object gadget
 		Unknown_496C00(area->RObj, cu, 1.0f - cv, &color);
 		Unknown320[CurrentPart].Set(cu, cv);
 		switch (CurrentPart) {
@@ -1223,9 +1223,9 @@ void StarbaseAvatarCreationInterface::Unknown_54FFC0()
 	float width = box.Extent.X * 2.0f;
 	float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);
+	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);	// NAME 2 builder: the pull's bone in the model
 	model->Capture_Bone(bone);
-	Matrix3D tm = ColorPull->Pull->Get_Transform();
+	Matrix3D tm = ColorPull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
 	tm.Set_X_Translation((width * Unknown320[CurrentPart].Unknown00) + left - box.Center.X);
 	tm.Set_Y_Translation((height * Unknown320[CurrentPart].Unknown04) + top - box.Center.Y);
 	model->Control_Bone(bone, tm, false);
