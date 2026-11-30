@@ -14,7 +14,7 @@ GlobalDeleteCharacterPacketClass::GlobalDeleteCharacterPacketClass(PacketClass *
 	raw->Get(Unknown0C);
 }
 
-GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass()
+GlobalDeleteCharacterPacketClass::~GlobalDeleteCharacterPacketClass()	// NAME 2 builder: the class's destructor
 {
 }
 

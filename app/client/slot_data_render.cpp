@@ -442,13 +442,13 @@ void SlotDataRenderClass::Remove_Sub_Object(RenderObjClass *robj)
 }
 
 // 0x6A90A0
-SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj)
+SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj)	// NAME 1 neutral [kind 2, iface 2, robj 1]: the slot windows' render factory (kind 0 / 1 / 2: the caller's view)
 {
 
 	FAIL_IF(!iface) return(0);
 
-	UIInvClass *item = (UIInvClass *)iface->Unknown_90();
-	InterfaceClass *skill = iface->Unknown_94();
+	UIInvClass *item = (UIInvClass *)iface->Unknown_90();	// NAME 2 builder: the inventory window (slot +0x90)
+	InterfaceClass *skill = iface->Unknown_94();	// NAME 2 builder: the skills tab (slot +0x94)
 	SlotDataRenderClass *render = NULL;
 
 	switch (kind) {

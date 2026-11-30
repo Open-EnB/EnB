@@ -148,7 +148,7 @@ void SlotDataInterface::Unknown_54()
 	InterfaceClass::Unknown_54();
 	G_ASSERT(!SlotData);
 	SlotData = Unknown_88();
-	SlotDataRenderClass *render = Unknown_6A90A0(2, this, NULL);
+	SlotDataRenderClass *render = Unknown_6A90A0(2, this, NULL);	// NAME 2 builder
 	SlotDrag = new SlotDragClass(Client->As_Space_Client(), render);
 	if (render) {
 		render->Release_Ref();
@@ -699,7 +699,7 @@ void SlotDataInterface::Unknown_BC()
 SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *slot)
 {
 	FAIL_IF(!robj) return(NULL);
-	SlotDataRenderClass *slot_render = Unknown_6A90A0(0, this, robj);
+	SlotDataRenderClass *slot_render = Unknown_6A90A0(0, this, robj);	// NAME 2 builder
 
 	FAIL_IF(!slot_render) return(NULL);
 	int index = Buttons.size();
