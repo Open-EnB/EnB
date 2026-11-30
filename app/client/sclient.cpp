@@ -841,7 +841,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 				int i = 0;
 				do {
 					event = GadgetClass::Process_Input((GadgetListManagerClass *)Unknown1278);
-					if (!Unknown1270->Unknown_429A20(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Unknown_429A20(&event))) {
+					if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
 						} else if (!Unknown_7436A0(event)) {
@@ -1051,7 +1051,7 @@ void SpaceClientClass::Process_AI()
 // scripted movie view or the key handler 0x7436A0)
 void SpaceClientClass::Unknown_743380(KernelEventClass *event)
 {
-	if (!Unknown1270->Unknown_429A20(event) && (!CurrentView || !CurrentView->Get_Unknown04()->Unknown_429A20(event))) {
+	if (!Unknown1270->Process_Event(event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(event))) {
 		if (ScriptedMovieView) {
 			ScriptedMovieView->Unknown_802960(*event);
 		} else {
@@ -1066,11 +1066,11 @@ void SpaceClientClass::Unknown_743440() {
 	KernelEventClass event; Unknown_42EDB0();
 	if (Unknown1278) { int i = 0;
 		do { event = GadgetClass::Process_Input((GadgetListManagerClass *)Unknown1278);
-			if (!Unknown1270->Unknown_429A20(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Unknown_429A20(&event))) {
+			if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); }
 		} while ((Unknown_BE5F34 & 0x1100) && i++ < 20);
 	} else { if (Unknown_42EA80(&event)) Unknown_42E8A0(&event);
-		if (!Unknown1270->Unknown_429A20(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Unknown_429A20(&event))) {
+		if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); } } }
 
 #include "option.h"

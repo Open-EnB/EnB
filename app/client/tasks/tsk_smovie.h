@@ -22,10 +22,10 @@
 
 class MovieClientClass;
 
-class ScriptedMovieTaskClass : public KernelTaskClass		// NAME 2: tsk_smovie.cpp's task: movie scripts (D24)
+class ScriptedMovieTaskClass : public KernelTaskClass		// NAME 3 agree qwen+sonnet: tsk_smovie.cpp's task: movie scripts (D24)
 {
 public:
-	ScriptedMovieTaskClass(const char *moviename, int script_number);	// 0x76C670 (the assert 'moviename')  // NAME 2 [script_number]: the first script's number (WinMain: 1)
+	ScriptedMovieTaskClass(const char *moviename, int script_number);	// 0x76C670 (the assert 'moviename')  // NAME 3 agree qwen+sonnet [script_number 2 builder]: the first script's number (WinMain: 1)
 	virtual ~ScriptedMovieTaskClass();					// 0x76C7D0 (scalar deleting 0x76C7A0)
 	virtual int Unknown_18() { return (int)this; }		// +0x18 0x76C760 (the base's returns 0)
 	virtual bool Accept_Focus();						// +0x28 0x76CB80: the next script into the first client
@@ -38,8 +38,8 @@ public:
 	virtual bool Should_Delete() { return true; }	// +0x44 0x76C780	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	bool Init(KernelClass *kernel);						// 0x76C8B0 (the assert 'kernel == NULL')  // NAME 2: what it does
-	void Set_Movie_Name(const char *moviename);			// 0x76CD00 (the assert '!moviename')  // NAME 2: what it does
-	void Handle_Input(KernelEventClass *event);			// 0x76CF60 (inlined in Pre_Run)  // NAME 2: what it does
+	void Set_Movie_Name(const char *moviename);			// 0x76CD00 (the assert '!moviename')  // NAME 3 agree qwen+sonnet: what it does
+	void Handle_Input(KernelEventClass *event);			// 0x76CF60 (inlined in Pre_Run)  // NAME 3 agree qwen+sonnet: what it does
 
 	char *Movie_Name;									// +0x0C NAME 3: the asserts' 'moviename'
 	std::vector<MovieClientClass *> Clients;			// +0x10 (the asserts 'Clients.size() == 0')

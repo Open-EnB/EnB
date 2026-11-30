@@ -315,7 +315,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	for (int j = 0; j < 4; j++) {
 		AccountButtons[j] = NULL;
 	}
-	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Unknown60.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
+	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = (LoginViewClass *)View->Unknown_28();
 	Task = (LoginTaskClass *)Get_Character_View()->Unknown14->Unknown_08();
 	Get_Task()->Close_Global_Connection();
@@ -589,7 +589,7 @@ void LoginInterface::Unknown_5ADA50()
 			AccountExpiryShown = true;
 			Unknown_5AEA60();
 		}
-		if (!CharacterView->Get_Unknown034()->Active) {
+		if (!CharacterView->Get_Message_Box()->Active) {
 			Get_Task()->Unknown001D = false;
 			Unknown_7CA2D0()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
 			if (Unknown_5AE120()) {
@@ -611,7 +611,7 @@ void LoginInterface::Unknown_5ADA50()
 	if (CharacterView->Unknown_67B2B0()) {
 		Enable_Buttons();
 	}
-	if (CharacterView->Get_Unknown034()->Active && !AccountExpiryShown) {
+	if (CharacterView->Get_Message_Box()->Active && !AccountExpiryShown) {
 		if (!Unknown0C9) {
 			Unknown0C9 = true;
 			Disable_Buttons();
@@ -622,16 +622,16 @@ void LoginInterface::Unknown_5ADA50()
 		Enable_Buttons();
 	}
 	if (Unknown0D8) {
-		int button = CharacterView->Get_Unknown034()->Unknown_5890B0("YES_NO");
+		int button = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");
 		if (button) {
 			if (button == 1) {
-				CharacterView->Get_Unknown034()->Deactivate();
+				CharacterView->Get_Message_Box()->Deactivate();
 				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown0D8 = false;
 				Get_Task()->Quit();
 				return;
 			}
-			CharacterView->Get_Unknown034()->Deactivate();
+			CharacterView->Get_Message_Box()->Deactivate();
 			Unknown0D8 = false;
 		}
 	}

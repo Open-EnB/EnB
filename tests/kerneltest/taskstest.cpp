@@ -161,7 +161,7 @@ void Unknown_509E70() {}
 void Unknown_509EB0() {}
 void Unknown_Debug_Print(const char *text) { fprintf(Out, "log: %s\n", text); }
 void Unknown_Debug_Begin_Step(const char *text) { fprintf(Out, "step: %s\n", text); }
-void Unknown_Debug_End_Step(const char *text) { fprintf(Out, "step end: %s\n", text); }
+void Debug_End_Step(const char *text) { fprintf(Out, "step end: %s\n", text); }
 bool Unknown_5FAE70() { return false; }
 bool Unknown_5FAD50() { return false; }
 void Fail_If_Report(const char *expr, const char *, int line) { fprintf(Out, "fail_if %s (line %d)\n", expr, line); }

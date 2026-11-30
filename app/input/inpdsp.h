@@ -50,7 +50,7 @@ class LoginUnknown0CClass	// NAME 1: neutral (D10): what LoginTaskClass +0x0C po
 public:
 	LoginUnknown0CClass();																// 0x429630 (0x18 bytes)
 	~LoginUnknown0CClass();																// 0x429800
-	bool Unknown_429A20(KernelEventClass *event);										// 0x429A20: the top record's action takes the event  // NAME 1 [Unknown_429A20]: neutral (D10)
+	bool Process_Event(KernelEventClass *event);										// 0x429A20: the top record's action takes the event  // NAME 3 agree qwen+sonnet; was Unknown_429A20: neutral (D10)
 	bool Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner);	// 0x429AF0: pushes a record (false: the owner has one)  // NAME 1 [Unknown_429AF0]: neutral (D10)
 	bool Unknown_429D90(KernelEventClass *event, void *owner);							// 0x429D90: removes the owner's record of a key  // NAME 1 [Unknown_429D90]: neutral (D10)
 	int Unknown_429E50(void *owner);													// 0x429E50: removes the owner's records of every key  // NAME 1 [Unknown_429E50]: neutral (D10)

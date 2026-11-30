@@ -31,7 +31,7 @@ static PacketHeaderClass Header;
 #include <stdio.h>
 
 void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Unknown_Debug_End_Step(const char *text);		// NAME 1 [Unknown_Debug_End_Step]: 0x50A1E0 (dbgmgr.cpp)
+void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
 
 #include "network_ini.h"
 INIClass NetworkINIClass::Network_INI;	// 0xBE8EA8: network.ini (S: the assert l.395)
@@ -229,7 +229,7 @@ ConnectionClass *Create_Connection(const char *name, unsigned short port, bool e
 		new_connection = new PacketStatsConnection(new_connection);
 		G_ASSERT(new_connection);
 	}
-	Unknown_Debug_End_Step("done");
+	Debug_End_Step("done");
 	return(new_connection);
 }
 

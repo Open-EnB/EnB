@@ -92,7 +92,7 @@ public:
 	virtual int Unknown_5C() { return(0); }				// +0x5C 0x678800
 
 	// the inline accessors ui_login.cpp reads the view through
-	ViewUnknown34Class *Get_Unknown034() { return(Unknown34); }	// NAME 1: neutral (D10)
+	ViewUnknown34Class *Get_Message_Box() { return(Unknown34); }	// NAME 3 agree qwen+sonnet; was Get_Unknown034: neutral (D10)
 	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's

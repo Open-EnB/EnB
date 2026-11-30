@@ -145,7 +145,7 @@ void TalkTreeInterface::Unknown_64EED0() { Trace("gen UITalkTreeClass::Unknown_6
 void G_Assert_Report(const char *expr, const char *, int line) { Trace("assert %s (line %d)", expr, line); }
 void Fail_If_Report(const char *expr, const char *, int line) { Trace("fail_if %s (line %d)", expr, line); }
 void Unknown_Debug_Begin_Step(const char *text) { Trace("step: %s", text); }
-void Unknown_Debug_End_Step(const char *text) { Trace("step end: %s", text); }
+void Debug_End_Step(const char *text) { Trace("step end: %s", text); }
 void Unknown_Debug_Print(const char *text) { Trace("log: %s", text); }
 void Unknown_Debug_Printf(const char *, ...) {}	// 0x509DC0 (app\dbgmgr\dbgmgr.cpp is real; this keeps dbgmgr.obj, and its step log, out)
 

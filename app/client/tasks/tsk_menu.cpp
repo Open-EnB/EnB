@@ -16,7 +16,7 @@
 // NAME 1 [tsk_menu.cpp]: neutral name from the class's log text, sorting between tsk_login.cpp and tsk_movie.cpp (the link order)
 void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
 void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Unknown_Debug_End_Step(const char *text);		// NAME 1 [Unknown_Debug_End_Step]: 0x50A1E0 (dbgmgr.cpp)
+void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
 bool Unknown_5FAE70();								// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
 bool Unknown_5FAD50();								// NAME 1 [Unknown_5FAD50]: ui_registration.cpp
 
@@ -73,7 +73,7 @@ void MainMenuTaskClass::Handle_Input(KernelEventClass *event)
 			Unknown_Debug_Begin_Step("starting login task");
 			kernel->Set_Focus(task);
 			kernel->Remove_Task(this);
-			Unknown_Debug_End_Step("ok");
+			Debug_End_Step("ok");
 			break;
 		}
 		case 0x51:

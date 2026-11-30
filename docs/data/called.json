@@ -3597,6 +3597,9 @@
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@std@@U_Kfn@?$map@HPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@std@@1PAU_Node@12@A": [
 "0xBE8E7C"
 ],
+"data:?_Nil@?$_Tree@HU?$pair@$$CBHUBrowserInfoStruct@@@std@@U_Kfn@?$map@HUBrowserInfoStruct@@U?$less@H@std@@V?$allocator@UBrowserInfoStruct@@@3@@2@U?$less@H@2@V?$allocator@UBrowserInfoStruct@@@2@@std@@1PAU_Node@12@A": [
+"0xBE888C"
+],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHURegistrationButtonStruct@@@std@@U_Kfn@?$map@HURegistrationButtonStruct@@U?$less@H@std@@V?$allocator@URegistrationButtonStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationButtonStruct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5DFC"
 ],
@@ -3611,9 +3614,6 @@
 ],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5E28"
-],
-"data:?_Nil@?$_Tree@HU?$pair@$$CBHUUnknown_7C9F00Struct@@@std@@U_Kfn@?$map@HUUnknown_7C9F00Struct@@U?$less@H@std@@V?$allocator@UUnknown_7C9F00Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_7C9F00Struct@@@2@@std@@1PAU_Node@12@A": [
-"0xBE888C"
 ],
 "data:?_Nil@?$_Tree@HU?$pair@$$CBHUUnknown_BE5648Struct@@@std@@U_Kfn@?$map@HUUnknown_BE5648Struct@@U?$less@H@std@@V?$allocator@UUnknown_BE5648Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_BE5648Struct@@@2@@std@@1PAU_Node@12@A": [
 "0xBE5668"
@@ -3642,6 +3642,9 @@
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@std@@U_Kfn@?$map@HPAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@PAV?$list@PAVVerbInterface@@V?$allocator@PAVVerbInterface@@@std@@@std@@@2@@std@@1IA": [
 "0xBE8E78"
 ],
+"data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUBrowserInfoStruct@@@std@@U_Kfn@?$map@HUBrowserInfoStruct@@U?$less@H@std@@V?$allocator@UBrowserInfoStruct@@@3@@2@U?$less@H@2@V?$allocator@UBrowserInfoStruct@@@2@@std@@1IA": [
+"0xBE8888"
+],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHURegistrationButtonStruct@@@std@@U_Kfn@?$map@HURegistrationButtonStruct@@U?$less@H@std@@V?$allocator@URegistrationButtonStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationButtonStruct@@@2@@std@@1IA": [
 "0xBE5DF8"
 ],
@@ -3656,9 +3659,6 @@
 ],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@1IA": [
 "0xBE5E24"
-],
-"data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUUnknown_7C9F00Struct@@@std@@U_Kfn@?$map@HUUnknown_7C9F00Struct@@U?$less@H@std@@V?$allocator@UUnknown_7C9F00Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_7C9F00Struct@@@2@@std@@1IA": [
-"0xBE8888"
 ],
 "data:?_Nilrefs@?$_Tree@HU?$pair@$$CBHUUnknown_BE5648Struct@@@std@@U_Kfn@?$map@HUUnknown_BE5648Struct@@U?$less@H@std@@V?$allocator@UUnknown_BE5648Struct@@@3@@2@U?$less@H@2@V?$allocator@UUnknown_BE5648Struct@@@2@@std@@1IA": [
 "0xBE5664"

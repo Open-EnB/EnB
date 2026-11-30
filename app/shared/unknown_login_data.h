@@ -74,7 +74,7 @@ public:
 
 	int Slot;											// +0x08 NAME 2: its key 'slot'
 	int Sector;											// +0x0C NAME 2: its key 'sector'
-	int Galaxy_ID;										// +0x10 NAME 1: key 'shard_id'; compared with the galaxies' (0x769400)
+	int Galaxy_ID;										// +0x10 NAME 1: key 'shard_id'; compared with the galaxies' (0x769400)	// NAME 3 agree qwen+sonnet
 	int Save_Count;										// +0x14 NAME 2: its key 'save_count'
 	__int64 ID;											// +0x18 NAME 1: key 'avatar_id'; 0 for a new character (Go_Next_Step)
 	__int64 Account_ID;									// +0x20 NAME 2: its key 'account_id'

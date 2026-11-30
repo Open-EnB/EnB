@@ -17917,5 +17917,17 @@
   "symbol": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
   "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
+ },
+ {
+  "address": "0x429A20",
+  "symbol": "?Process_Event@LoginUnknown0CClass@@QAE_NPAUKernelEventClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was LoginUnknown0CClass::Unknown_429A20",
+  "replaces": "?Unknown_429A20@LoginUnknown0CClass@@QAE_NPAUKernelEventClass@@@Z"
+ },
+ {
+  "address": "0x7CB610",
+  "symbol": "?Set_LKey_URL@SettingsStoreClass@@QAEXPBD@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SettingsStoreClass::Unknown_7CB610",
+  "replaces": "?Unknown_7CB610@SettingsStoreClass@@QAEXPBD@Z"
  }
 ]

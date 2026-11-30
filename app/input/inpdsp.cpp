@@ -39,7 +39,7 @@ LoginUnknown0CClass::~LoginUnknown0CClass()
 	Stacks.clear();
 }
 
-bool LoginUnknown0CClass::Unknown_429A20(KernelEventClass *event)
+bool LoginUnknown0CClass::Process_Event(KernelEventClass *event)
 {
 	unsigned int key = Unknown_42A170(event);
 	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);

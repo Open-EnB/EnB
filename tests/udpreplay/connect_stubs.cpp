@@ -30,6 +30,6 @@ bool MemoryConnectionFactoryClass::Is_Listening(unsigned short) { return(false);
 ConnectionClass *MemoryConnectionFactoryClass::Connect(unsigned short) { Not_In_Replay("memconn"); return(0); }
 
 void Unknown_Debug_Begin_Step(const char *text) { printf("step: %s\n", text); }
-void Unknown_Debug_End_Step(const char *text) { printf("step end: %s\n", text); }
+void Debug_End_Step(const char *text) { printf("step end: %s\n", text); }
 void Unknown_Debug_Print(const char *text) { printf("log: %s\n", text); }
 void Unknown_Debug_Printf(const char *, ...) {}	// 0x509DC0 (app\dbgmgr\dbgmgr.cpp is real; this keeps dbgmgr.obj, and its step log, out)

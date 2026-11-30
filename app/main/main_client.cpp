@@ -40,7 +40,7 @@
 // dbgmgr.cpp's log (the step texts, D38)
 void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
 void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Unknown_Debug_End_Step(const char *text);		// NAME 1 [Unknown_Debug_End_Step]: 0x50A1E0 (dbgmgr.cpp)
+void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
 void Unknown_509E70();								// NAME 1 [Unknown_509E70]: dbgmgr.cpp, opens the log ('Earth and Beyond')
 void Unknown_509EB0();								// NAME 1 [Unknown_509EB0]: dbgmgr.cpp, closes it (the allocation count assert, WWMemoryLog's Release_Log)
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
@@ -438,7 +438,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		MessageBox(MainWindow, "Unable to initialize the asset manager", "WW3D Error", MB_OK);
 		exit(0);
 	}
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Load_Default_Palette();
 	if (argv.Find("-MENU") && !Unknown_846C90()) {
@@ -456,7 +456,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		MessageBox(MainWindow, "Unable to initialize WW3D", "WW3D Error", MB_OK);
 		exit(0);
 	}
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 	WW3D::Enable_Static_Sort_Lists(true);
 	WW3D::Enable_Sorting(false);
 	WW3D::Enable_Munge_Sort_On_Load(true);
@@ -474,29 +474,29 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		message_server = new MessageServerClass;
 		message_server->Initialize();
 		message_server->Run();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("initializing input handler");
 	Unknown_42E4A0(MainWindow);
 	Unknown_42EE00(0);
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("starting winsock services");
 	WSADATA wsa_data;								// NAME 1 [wsa_data]: its type
 	if (WSAStartup(0x101, &wsa_data) != 0) {
-		Unknown_Debug_End_Step("failed");
+		Debug_End_Step("failed");
 	} else {
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("initializing render state class");
 	Unknown_4581E0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("initializing display handler");
 	Unknown_442AC0(MainWindow);
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	bool reduction = false;							// NAME 1 [reduction]: what it gives
 	if (DX8Wrapper::Get_Current_Caps() != NULL) {
@@ -517,16 +517,16 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		Unknown_Debug_Begin_Step("initializing options manager");
 		OptionManagerClass::Set_Instance(new OptionManagerClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 		Unknown_6832C0();
 
 		Unknown_Debug_Begin_Step("initializing sound library");
 		SoundLibrary::Init();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing sound manager");
 		SoundManager = new SoundManagerClass;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		KernelClass *kernel = new KernelClass;		// NAME 1 [kernel]: its class
 		kernel->Cycle_Focus();
@@ -544,7 +544,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				Unknown_Debug_Begin_Step("adding message server to kernel");
 				kernel->Add_Task(message_server);
 				message_server->Run();
-				Unknown_Debug_End_Step("ok");
+				Debug_End_Step("ok");
 			}
 		}
 
@@ -561,23 +561,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				kernel->Add_Task(scripted);
 			}
 		}
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Personality manager system");
 		Unknown_790940(new Unknown_790560Class);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Buff Database system");
 		BuffDatabaseClass::Set_Instance(new BuffDatabaseClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("starting up Tutorial Manager system");
 		TutorialManagerClass::Set_Instance(new TutorialManagerClass);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("initializing starbase lights manager");
 		Unknown_764510(new Unknown_764480Class);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_7CA2D0();
 		DX8WebBrowser::Initialize();
@@ -585,7 +585,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		if (!purchase) {
 			Unknown_Debug_Begin_Step("starting menu task");
 			kernel->Add_Task(new MainMenuTaskClass);
-			Unknown_Debug_End_Step("ok");
+			Debug_End_Step("ok");
 		} else {
 			LoginTaskClass *login = new LoginTaskClass(7);	// NAME 1 [login]: its class
 			login->Set_Step(0, false);
@@ -602,52 +602,52 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_42FAC0(WM_ACTIVATEAPP, Unknown_445420);
 		Unknown_42FAC0(WM_DESTROY, Unknown_4454A0);
 		Unknown_42FAC0(WM_CLOSE, Unknown_4454C0);
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down starbase lights manager");
 		delete TheStarbaseLightsManager;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down tutorial manager system");
 		delete TutorialManagerClass::TheTutorialManager;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down buff database system");
 		delete BuffDatabaseClass::Instance;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down Personality manager system");
 		delete ThePersonalityManager;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down font system");
 		delete TheFontSoundManager;
 		delete Unknown_BE67BC;
 		delete TheFontManager;
 		delete fontDatabase;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound manager");
 		delete SoundManager;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down sound library");
 		SoundLibrary::Shutdown();
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 		Unknown_683940();
 
 		Unknown_Debug_Begin_Step("shutting down options manager");
 		delete OptionManagerClass::Instance;
-		Unknown_Debug_End_Step("ok");
+		Debug_End_Step("ok");
 	}
 
 	Unknown_Debug_Begin_Step("freeing assets");
 	AssetManager->Free_Assets();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down the asset manager");
 	WW3DAssetManager::Delete_This();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_7CA2D0()->Unknown_7CB3D0();
 	Unknown_7CA2D0();
@@ -655,19 +655,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	Unknown_Debug_Begin_Step("shutting down display handler");
 	Unknown_442FF0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down render state class");
 	Unknown_458250();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("uninitializing input handler");
 	Unknown_42E7B0();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down winsock services");
 	WSACleanup();
-	Unknown_Debug_End_Step("ok");
+	Debug_End_Step("ok");
 
 	WWMath::Shutdown();
 	Unknown_509EB0();

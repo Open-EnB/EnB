@@ -336,7 +336,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	}
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)10);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)7);
-	if (LoginTask->Unknown1138) {
+	if (LoginTask->ReferralAvailable) {
 		RenderObjClass *robj = model->Get_Sub_Object_By_Name("click_me");
 		Unknown_496AE0(robj, 0);
 		ReferralButton = new ButtonGadgetClass(robj, layer, 0x55, 3);
@@ -469,7 +469,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
 				if (SelectedSlot >= 0) {
 					Avatars[SelectedSlot]->Unknown_784A50("/angry please no", 1, 0);
-					CharacterView->Get_Unknown034()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
 					Unknown097 = true;
 					Unknown0F9 = true;
 					Disable_Buttons();
@@ -487,7 +487,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 							LoginTask->Unknown_5C();
 						} else {
 							CharacterView->Set_Avatar_Description(LoginTask->Get_Avatar_Descs()[LoginTask->Get_Selected()]);
-							CharacterView->Set_Ship_Desc(LoginTask->Unknown088C[LoginTask->Selected]); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
+							CharacterView->Set_Ship_Desc(LoginTask->ShipDescs[LoginTask->Selected]); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
 							CharacterView->Unknown_67ACE0(1);
 							CharacterView->Unknown1CC[1] = true;
 							CharacterView->Unknown1CC[2] = true;
@@ -551,11 +551,11 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					delete text;
 				}
 				if (strcmp(ReferralName, "") == 0) {
-					CharacterView->Get_Unknown034()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
 					return false;
 				}
 				if (stricmp(ReferralName, LoginTask->Ticket_Info.EA_Customer.c_str()) == 0) {
-					CharacterView->Get_Unknown034()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 					return false;
 				}
 				Unknown_55FBB0();
@@ -591,7 +591,7 @@ void AvatarSelectionInterface::Unknown_55D9C0()
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
-		if (!LoginTask->Unknown1138) {
+		if (!LoginTask->ReferralAvailable) {
 			ReferralButton = NULL;
 			Unknown_55FE50(false);
 		}
@@ -778,7 +778,7 @@ void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool
 void AvatarSelectionInterface::Unknown_55E370(bool active)
 {
 	LoginCharacterClass *chars = LoginTask->Characters;
-	AvatarDescriptionClass *descs = LoginTask->Unknown0350;
+	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
@@ -826,7 +826,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 // 0x55E8E0
 void AvatarSelectionInterface::Update_Selection()
 {
-	AvatarDescriptionClass *descs = LoginTask->Unknown0350;
+	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
 	Enable_Buttons();
 	for (int i = 0; i < 5; i++) {
 		if (SlotUsed[i]) {
@@ -1249,7 +1249,7 @@ void AvatarSelectionInterface::Unknown_55FDC0(bool enabled)
 void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 {
 	int hidden = !enabled;
-	if (!LoginTask->Unknown1138) hidden = true;
+	if (!LoginTask->ReferralAvailable) hidden = true;
 	RefCountPtr<RenderObjClass> robj = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("click_me"));
 	G_ASSERT(robj);
 	robj->Set_Hidden(hidden);
