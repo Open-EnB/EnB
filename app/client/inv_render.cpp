@@ -735,7 +735,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 	}
 	mode = 0;
 have:
-	RangeGauge->Unknown_6A4020(Distance, Unknown70, mode, flag);
+	RangeGauge->Update(Distance, Unknown70, mode, flag);
 	DurationClass now((unsigned)sclient->Unknown10BC);
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update, on]: neutral

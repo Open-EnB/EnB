@@ -42,7 +42,7 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 // it before 'this' is set, as the client does (CV2: a plain member read schedules both loads first, 0.79)
 static inline EnvironmentMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *view)
 {
-	return view->Unknown3A4;
+	return view->EnvironmentMapManager;
 }
 
 
@@ -164,7 +164,7 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 	Unknown238(0),
 	Unknown23C(0),
 	Unknown240(0),
-	Unknown3A4(NULL),
+	EnvironmentMapManager(NULL),
 	Unknown4C8(0.0f, 0.0f, 0.0f),
 	TargetGlowColor(0.0f, 0.0f, 0.0f)
 {
@@ -243,9 +243,9 @@ void CharacterViewClass::Init()
 		MusicSound->Set_Loop_Count(0);
 	}
 
-	Unknown3A4 = new EnvironmentMapManagerClass;
-	Unknown3A4->Load("envmaps.ini");
-	Unknown3A4->Unknown_760770(100000, true);
+	EnvironmentMapManager = new EnvironmentMapManagerClass;
+	EnvironmentMapManager->Load("envmaps.ini");
+	EnvironmentMapManager->Unknown_760770(100000, true);
 	Unknown_67BF20();
 	TargetGlowColor = Glow_Colors[0];
 	Unknown4C8 = Glow_Colors[0];
@@ -309,9 +309,9 @@ void CharacterViewClass::Shutdown()
 		Unknown_67A9B0(i);
 	}
 	Stop_Speech();
-	if (Unknown3A4) {
-		delete Unknown3A4;
-		Unknown3A4 = NULL;
+	if (EnvironmentMapManager) {
+		delete EnvironmentMapManager;
+		EnvironmentMapManager = NULL;
 	}
 	Unknown_67BEB0();
 	Stop_Music();

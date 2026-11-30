@@ -78,7 +78,7 @@ public:
 	virtual void Unknown_54();							// 0x610940
 	virtual void Unknown_60();							// 0x610980
 	virtual bool Process_Input(int key);					// 0x610A40  // NAME 1 [key]: the base's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x610780  // NAME 1 [manager]: the base's
+	virtual void Add_Keys(ControlKeysManager *manager);	// 0x610780  // NAME 3 agree qwen+sonnet [manager 1 neutral]; was Unknown_70: the base's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x6107C0	// NAME 5 thunk confirmed [manager 1]; was Set_Control_Keys: override of the NAME 5 virtual
 
 	bool Unknown_610B00(GadgetClass *gadget);			// 0x610B00: the gadget onto the first free button of either bar  // NAME 1 [gadget]: 0x611BD0's

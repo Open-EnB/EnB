@@ -28,7 +28,7 @@ class SlotDataEventDataChange	// NAME 5: the client's RTTI, 0xB8A690
 {
 public:
 	SlotDataEventDataChange(int value) : Value(value) {}
-	int Value;															// +0x00 2 or 1: Unknown_20's answer  // NAME 2: describes what it does
+	int Value;															// +0x00 2 or 1: Unknown_20's answer  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
 class SlotDataClass : public UnknownObjectWatchClass, public RefCountClass	// NAME 5: the client's RTTI, 0xB8A5C8
@@ -47,14 +47,14 @@ public:
 	bool Unknown_6A7730();											// 0x6A7730
 	void Unknown_6A7860();											// 0x6A7860
 	int Unknown_6A7990();											// 0x6A7990 (Unknown40's size)
-	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 1 [index]: neutral
-	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 1 [index]: neutral
+	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 3 agree qwen+sonnet [index]: neutral
+	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 3 agree qwen+sonnet [index]: neutral
 	static SignalMap &Get_Signal_Map();							// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
 
-	SpaceClientClass *Get_Client() { return(Client); }					// NAME 2 builder: skill_data.cpp's FAIL_IF
+	SpaceClientClass *Get_Client() { return(Client); }					// NAME 3 agree qwen+sonnet: skill_data.cpp's FAIL_IF
 	DeltaContainer *Peek_Aux_Data() { return(AuxData); }	// NAME 2 builder: skill_data.cpp's FAIL_IF
 
-	SpaceClientClass *Client;													// +0x20  // NAME 2 builder: Get_Client()
+	SpaceClientClass *Client;													// +0x20  // NAME 3 agree qwen+sonnet: Get_Client()
 	DeltaContainer *AuxData;									// +0x24  // NAME 2 builder: Peek_Aux_Data()
 	char Unknown28[8];												// +0x28
 	std::vector<unsigned long> Unknown30;									// +0x30

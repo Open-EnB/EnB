@@ -195,7 +195,7 @@ void InterfaceClass::Activate()
 		Unknown58.Activate();
 		Unknown64.Activate(View->Get_Unknown04(), Unknown70, Unknown78);
 		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? ((ClientClass *)Client)->As_Space_Client() : 0));
-		Unknown_70(manager);
+		Add_Keys(manager);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceClass::On_Keys_Saved);
 		}
@@ -401,7 +401,7 @@ void InterfaceClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *ke
 	FAIL_IF(!key_manager) return;
 	Unknown4C.Deactivate(View->Get_Unknown04(), this);
 	Remove_Control_Keys(key_manager);
-	Unknown_70(key_manager);
+	Add_Keys(key_manager);
 	Unknown4C.Activate(View->Get_Unknown04(), Unknown70, this);
 }
 

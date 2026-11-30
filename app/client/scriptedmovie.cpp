@@ -144,7 +144,7 @@ class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknow
 
 
 // decal.cpp's decal INIs at the view's +0x144 (sclient.h's SClientUnknown1334Class), as far as the shutdown deletes it
-class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class Unknown74; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 2 builder [textures, swatches, secret_textures]: the INI names (sclient.cpp's)
+class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class DefaultMaterial; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 agree qwen+sonnet [DefaultMaterial, textures 2 builder, swatches 2 builder, secret_textures 2 builder]; was Unknown74: the INI names (sclient.cpp's)
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 

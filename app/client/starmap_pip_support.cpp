@@ -57,7 +57,7 @@ Unknown_7C3220Class::~Unknown_7C3220Class()
 }
 
 // @0x7C3830
-void Unknown_7C3220Class::Unknown_7C3830(ClientObjectClass *co)
+void Unknown_7C3220Class::Set_Object(ClientObjectClass *co)
 {
 	if (co) {
 		unsigned id = co->Get_Game_ID();
@@ -96,7 +96,7 @@ void Unknown_7C3220Class::Unknown_7C3A90(int left, int top, int right, int botto
 }
 
 
-StarmapPipSupportClass::StarmapPipSupportClass() :
+StarmapPIPLineClass::StarmapPIPLineClass() :
 	Unknown_466920Class(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 1.0f, 1.0f), 2.0f, 0.8f, 0.8f, 0.8f, 0.8f),
 	Unknown10C(0.0f, 0.0f),
 	Unknown114(1.0f)
@@ -104,7 +104,7 @@ StarmapPipSupportClass::StarmapPipSupportClass() :
 }
 
 
-StarmapPipSupportClass::~StarmapPipSupportClass()
+StarmapPIPLineClass::~StarmapPIPLineClass()
 {
 
 
@@ -151,13 +151,13 @@ StarmapPipSupportClass::~StarmapPipSupportClass()
 	G_ASSERT(!Peek_Scene());
 }
 
-void StarmapPipSupportClass::Unknown_7C3C60(const Vector2 &arg1, float arg2)
+void StarmapPIPLineClass::Unknown_7C3C60(const Vector2 &arg1, float arg2)
 {
 	Unknown10C = arg1;
 	Unknown114 = arg2;
 }
 
-void StarmapPipSupportClass::Unknown_7C3CA0(float total_range, float arg1, float arg2, bool arg3)
+void StarmapPIPLineClass::Set_Range(float total_range, float arg1, float arg2, bool arg3)
 {
 	FAIL_IF(!total_range) return;
 	float a = arg1 / total_range;

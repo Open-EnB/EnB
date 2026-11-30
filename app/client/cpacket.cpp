@@ -86,10 +86,10 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
-	void Unknown_75AE30(const char *name, int channel);	// 0x75AE30 (CLIENT_SOUND 106, Queue set)  // NAME 1 [name, channel]: the packet's fields
-	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0 (CLIENT_SOUND 106, Queue clear)  // NAME 1 [name, channel]: the packet's fields
-	void Unknown_75B170(int channel);	// 0x75B170 (SOUND_COMMAND 107)  // NAME 1 [channel]: the packet's field
-	void Unknown_75B2B0(int channel);	// 0x75B2B0 (SOUND_COMMAND 107)  // NAME 1 [channel]: the packet's field
+	void Unknown_75AE30(const char *name, int channel);	// 0x75AE30 (CLIENT_SOUND 106, Queue set)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the packet's fields
+	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0 (CLIENT_SOUND 106, Queue clear)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the packet's fields
+	void Unknown_75B170(int channel);	// 0x75B170 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
+	void Unknown_75B2B0(int channel);	// 0x75B2B0 (SOUND_COMMAND 107)  // NAME 3 agree qwen+sonnet [channel]: the packet's field
 };
 extern SoundManagerClass *SoundManager;	// 0xBE82A4  // NAME 2: what it holds
 

@@ -32,7 +32,7 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, unknown 1 neutral]: as ui_manu.cpp's
 
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
@@ -65,7 +65,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE
 // The item's fields this file reads (as ui_manu.cpp's)
 // 'Validity': DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB01394Enum> (aux_roots.h; its per-class global 0xC41640)
 
-template<class C> static inline C *Unknown_Find_Root_Field(DeltaContainer *root, AuxDataName &name) { if (!root) return(NULL); C *t = Unknown_Find_Field<C>(root, name); if (!t) return(NULL); return(t); }	// NAME 1: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client)  // NAME 1 [root, name]: neutral
+template<class C> static inline C *Find_Root_Field(DeltaContainer *root, AuxDataName &name) { if (!root) return(NULL); C *t = Unknown_Find_Field<C>(root, name); if (!t) return(NULL); return(t); }	// NAME 3 agree qwen+sonnet [root 1 neutral, name 1 neutral]; was Unknown_Find_Root_Field: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client) / neutral
 // The field if it is set, else NULL, through two inline layers: with them the client's finds 0x546780 / 0x5467F0 stay out of line in 0x545E40 (the root copied after the AuxDataName: the client's registers; IB1)
 template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)  // NAME 1 [root, name, n, r, t]: neutral
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// NAME 1: neutral (D10)  // NAME 1 [root, name]: neutral
@@ -85,12 +85,12 @@ UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer)
 	Unknown0D0(view),
 	State(UI_CLOSED),
 	Unknown10C(0),
-	Unknown110(false),
+	IsAnalyzing(false),
 	Unknown114(0),
 	Unknown118(false)
 {
-	memset(Unknown0E0, 0, sizeof(Unknown0E0));
-	memset(Unknown0FC, 0, sizeof(Unknown0FC));
+	memset(Buttons, 0, sizeof(Buttons));
+	memset(CategoryIcons, 0, sizeof(CategoryIcons));
 	Unknown_BE67BC->Load("FA_TSM02A.INI");
 }
 
@@ -115,11 +115,11 @@ UIAnalyzeClass::~UIAnalyzeClass()
 {
 	G_ASSERT(State == UI_CLOSED);
 	for (int i = 0; i < 3; i++) {
-		if (Unknown0FC[i]) Unknown0FC[i] = NULL;
+		if (CategoryIcons[i]) CategoryIcons[i] = NULL;
 	}
 	Unknown0D4 = NULL;
-	Unknown0D8 = NULL;
-	Unknown0DC = NULL;
+	ResultStrip = NULL;
+	OverStrip = NULL;
 	Unknown_BE67BC->Unload("FA_TSM02A.INI");
 }
 
@@ -130,28 +130,28 @@ void UIAnalyzeClass::Unknown_54()
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Unknown0E0[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown0E0[id], id, View, 1, 0);
-		Unknown_5BB4F0(Unknown0E0[id]);
+		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, 0x55, 3);
+		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
+		Unknown_5BB4F0(Buttons[id]);
 	}
-	GadgetClass::Set_Tooltip(Unknown0E0[5], "UI_ANALYZE", "ICON_GO");
-	GadgetClass::Set_Tooltip(Unknown0E0[6], "UI_ANALYZE", "ICON_INV");
+	GadgetClass::Set_Tooltip(Buttons[5], "UI_ANALYZE", "ICON_GO");
+	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->Unknown_54();
 	Unknown0D4->Unknown_7C(View, 0);
-	Unknown0D8 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
-	Unknown0D8->Unknown_54();
-	Unknown0D8->Unknown_7C(View, 0);
-	Unknown0DC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
-	Unknown0DC->Unknown_54();
-	Unknown0DC->Unknown_7C(View, 0);
+	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
+	ResultStrip->Unknown_54();
+	ResultStrip->Unknown_7C(View, 0);
+	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
+	OverStrip->Unknown_54();
+	OverStrip->Unknown_7C(View, 0);
 	char name[64];
 	for (int i = 0; i < 3; i++) {
 		sprintf(name, "%sf", Unknown_B79660[i + 2]);
-		Unknown0FC[i] = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(name));
-		Unknown0FC[i]->Set_Hidden(true);
+		CategoryIcons[i] = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(name));
+		CategoryIcons[i]->Set_Hidden(true);
 	}
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
@@ -169,11 +169,11 @@ void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
 	if (Unknown0D4) {
 		Unknown0D4->Unknown_7C(view, arg);
 	}
-	if (Unknown0D8) {
-		Unknown0D8->Unknown_7C(view, arg);
+	if (ResultStrip) {
+		ResultStrip->Unknown_7C(view, arg);
 	}
-	if (Unknown0DC) {
-		Unknown0DC->Unknown_7C(view, arg);
+	if (OverStrip) {
+		OverStrip->Unknown_7C(view, arg);
 	}
 }
 
@@ -190,17 +190,17 @@ void UIAnalyzeClass::Activate()
 		Unknown_545610();
 		Unknown0D0->Unknown_69DC40();
 		Unknown0D4->Activate();
-		Unknown0D8->Activate();
-		Unknown0DC->Activate();
+		ResultStrip->Activate();
+		OverStrip->Activate();
 		Unknown5BB320Class::Activate();
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
 			Unknown10C = (DeltaContainer *)target->AuxData;
 		}
-		Unknown0E0[2]->Enable(false);
-		Unknown0E0[3]->Enable(false);
-		Unknown0E0[4]->Enable(false);
+		Buttons[2]->Enable(false);
+		Buttons[3]->Enable(false);
+		Buttons[4]->Enable(false);
 		sclient->Unknown_744560(0x19);
 	}
 }
@@ -216,8 +216,8 @@ void UIAnalyzeClass::Deactivate()
 		((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Analyze_Player_Id(sclient), 0));
 		Unknown0D0->Unknown_69DC60();
 		Unknown0D4->Deactivate();
-		Unknown0D8->Deactivate();
-		Unknown0DC->Deactivate();
+		ResultStrip->Deactivate();
+		OverStrip->Deactivate();
 		if (Unknown118) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
@@ -311,23 +311,23 @@ void UIAnalyzeClass::Deactivate()
 
 
 
-// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Unknown_Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find's name in its own block; one dead read of 0x544C50's accessor before the result texts, two at the end (D272) (0x5443F0)
+// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find's name in its own block; one dead read of 0x544C50's accessor before the result texts, two at the end (D272) (0x5443F0)
 // @0x5443F0
 void UIAnalyzeClass::Unknown_60()
 {
-	Unknown_545190();
+	Update_Changed_Texts();
 	if (Unknown114 != 0.0f) {
 		Unknown114 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
 		if (Unknown114 < 0.0f) {
 			Unknown114 = 0;
 			Unknown_544C50(6, true, Unknown_B7967C[10]);
 			Unknown_544C50(7, true, Unknown_B7967C[10]);
-			if (!Unknown110) {
-				if (Unknown0D8) {
-					Unknown0D8->Unknown_62F5B0(true);
+			if (!IsAnalyzing) {
+				if (ResultStrip) {
+					ResultStrip->Unknown_62F5B0(true);
 				}
-				if (Unknown0DC) {
-					Unknown0DC->Unknown_62F5B0(true);
+				if (OverStrip) {
+					OverStrip->Unknown_62F5B0(true);
 				}
 			}
 			DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Valid<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, "Validity");
@@ -335,17 +335,17 @@ void UIAnalyzeClass::Unknown_60()
 				int player = ((SpaceClientClass *)Client)->Unknown1138; ManufactureActionPacketClass packet(player, 1); ((ClientClass *)Client)->Send_Packet(&packet);
 			}
 		}
-	} else if (Unknown110) {
+	} else if (IsAnalyzing) {
 
 
 
 
-		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
+		AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Find_Root_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
 		if (validity && validity->Unknown70 && validity->Value != 13) {
-			Unknown110 = false;
+			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
-			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Unknown_Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
+			AuxDataName mode_name("Mode"); DeltaTemplateClass<UnknownB013ECEnum> *mode = Find_Root_Field<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, mode_name);
 			if (mode && mode->Unknown70) {
 				bool analyze = mode->Value == 2;
 				const char *result = NULL;
@@ -395,7 +395,7 @@ void UIAnalyzeClass::Unknown_60()
 	{ AuxDataName name("Validity"); DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
 	if (validity && validity->Unknown70 > 1) {
 		Unknown_545610();
-		Unknown_546090();
+		Show_Failure_Message();
 	} }
 	Unknown5BB320Class::Unknown_60(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();	// two dead reads of 0x544C50's accessor (D272): they take the inlined 0x544C50s' nested budget, so the FAIL_IF return paths join the out-of-line ~RefCountPtr 0x51C630 as the client's (1-8 swept: 2 best)
 }
@@ -403,7 +403,7 @@ void UIAnalyzeClass::Unknown_60()
 // @0x544BB0
 bool UIAnalyzeClass::Process_Input(int key)
 {
-	if (!Unknown110) {
+	if (!IsAnalyzing) {
 		switch (key) {
 			case 1:
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -411,7 +411,7 @@ bool UIAnalyzeClass::Process_Input(int key)
 				return(true);
 			case 5:
 				SoundLibrary::Play_2D_Sound("analyze_1.wav", 2);
-				Unknown_5458B0();
+				Start_Analysis();
 				return(true);
 			case 6:
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -514,7 +514,7 @@ void UIAnalyzeClass::Unknown_544D80()
 
 // 0x545190: the four finds out of line under Unknown_Find_Changed's two layers, one dead read (D272); the cases in the client's body order (its jump table)
 // @0x545190
-void UIAnalyzeClass::Unknown_545190()
+void UIAnalyzeClass::Update_Changed_Texts()
 {
 	MoneyClass cost;
 	DeltaTemplateClass<MoneyClass> *negotiated = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(Unknown10C, "NegotiatedCost");
@@ -569,18 +569,18 @@ void UIAnalyzeClass::Unknown_545190()
 // @0x545610
 void UIAnalyzeClass::Unknown_545610()
 {
-	Unknown0E0[6]->Enable(true);
-	Unknown0E0[1]->Enable(true);
-	Unknown0E0[2]->Unknown_8C(true);
-	Unknown0E0[3]->Unknown_8C(true);
-	Unknown0E0[4]->Unknown_8C(true);
-	Unknown0FC[0]->Set_Hidden(true);
-	Unknown0FC[1]->Set_Hidden(true);
-	Unknown0FC[2]->Set_Hidden(true);
+	Buttons[6]->Enable(true);
+	Buttons[1]->Enable(true);
+	Buttons[2]->Unknown_8C(true);
+	Buttons[3]->Unknown_8C(true);
+	Buttons[4]->Unknown_8C(true);
+	CategoryIcons[0]->Set_Hidden(true);
+	CategoryIcons[1]->Set_Hidden(true);
+	CategoryIcons[2]->Set_Hidden(true);
 	AuxDataName name("Validity");
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplateClass<UnknownB01394Enum> >(Unknown10C, name);
 	if (!validity) {
-		Unknown0E0[5]->Enable(false);
+		Buttons[5]->Enable(false);
 		Unknown_544C50(1, true, "");
 		return;
 	}
@@ -607,22 +607,22 @@ void UIAnalyzeClass::Unknown_545610()
 			break;
 	}
 	Unknown_544C50(1, true, go);
-	Unknown0E0[5]->Enable(on);
+	Buttons[5]->Enable(on);
 }
 
 
 
 // 0x5458B0: the 'Mode' find out of line (0x546630) under Unknown_Find_Valid's two layers, as the client
 // @0x5458B0
-void UIAnalyzeClass::Unknown_5458B0()
+void UIAnalyzeClass::Start_Analysis()
 {
-	Unknown110 = true;
+	IsAnalyzing = true;
 	Unknown114 = Unknown_AEF0EC;
-	if (Unknown0D8) {
-		Unknown0D8->Unknown_62F5B0(false);
+	if (ResultStrip) {
+		ResultStrip->Unknown_62F5B0(false);
 	}
-	if (Unknown0DC) {
-		Unknown0DC->Unknown_62F5B0(false);
+	if (OverStrip) {
+		OverStrip->Unknown_62F5B0(false);
 	}
 	DeltaTemplateClass<UnknownB013ECEnum> *mode = Unknown_Find_Valid<DeltaTemplateClass<UnknownB013ECEnum> >(Unknown10C, "Mode");
 	if (mode) {
@@ -638,7 +638,7 @@ void UIAnalyzeClass::Unknown_5458B0()
 	}
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(Analyze_Player_Id(Client->As_Space_Client()), 2));
 	Unknown_546000();
-	Unknown0E0[5]->Enable(false);
+	Buttons[5]->Enable(false);
 	Unknown_544C50(1, true, "");
 }
 
@@ -647,12 +647,12 @@ void UIAnalyzeClass::Unknown_545D30()
 {
 	int player = Client->As_Space_Client()->Unknown1138;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
-	Unknown0E0[2]->Unknown_8C(true);
-	Unknown0E0[3]->Unknown_8C(true);
-	Unknown0E0[4]->Unknown_8C(true);
-	Unknown0FC[0]->Set_Hidden(true);
-	Unknown0FC[1]->Set_Hidden(true);
-	Unknown0FC[2]->Set_Hidden(true);
+	Buttons[2]->Unknown_8C(true);
+	Buttons[3]->Unknown_8C(true);
+	Buttons[4]->Unknown_8C(true);
+	CategoryIcons[0]->Set_Hidden(true);
+	CategoryIcons[1]->Set_Hidden(true);
+	CategoryIcons[2]->Set_Hidden(true);
 }
 
 // The finds through Unknown_Find_Valid (two inline layers, the file's top): out of line as the client's
@@ -687,30 +687,30 @@ void UIAnalyzeClass::Unknown_545E40()
 // @0x546000
 void UIAnalyzeClass::Unknown_546000()
 {
-	Unknown0E0[2]->Unknown_8C(true);
-	Unknown0E0[3]->Unknown_8C(true);
-	Unknown0E0[4]->Unknown_8C(true);
-	Unknown0FC[0]->Set_Hidden(true);
-	Unknown0FC[1]->Set_Hidden(true);
-	Unknown0FC[2]->Set_Hidden(true);
+	Buttons[2]->Unknown_8C(true);
+	Buttons[3]->Unknown_8C(true);
+	Buttons[4]->Unknown_8C(true);
+	CategoryIcons[0]->Set_Hidden(true);
+	CategoryIcons[1]->Set_Hidden(true);
+	CategoryIcons[2]->Set_Hidden(true);
 }
 #pragma auto_inline(on)
 
-// 0x546090 finds through Unknown_Find_Root_Field (the file's top): the client's Cast out of line inside the inlined find
+// 0x546090 finds through Find_Root_Field (the file's top): the client's Cast out of line inside the inlined find
 // @0x546090
-void UIAnalyzeClass::Unknown_546090()
+void UIAnalyzeClass::Show_Failure_Message()
 {
 	AuxDataName name("FailureMessage");
-	DeltaString *failure = Unknown_Find_Root_Field<DeltaString>(Unknown10C, name);
+	DeltaString *failure = Find_Root_Field<DeltaString>(Unknown10C, name);
 	if (failure && failure->Unknown70) {
 		if (strcmp(failure->Get(), "") != 0) {
 			Unknown_544C50(7, true, failure->Get());
 			Unknown114 = Unknown_AEF0EC;
-			if (Unknown0D8) {
-				Unknown0D8->Unknown_62F5B0(false);
+			if (ResultStrip) {
+				ResultStrip->Unknown_62F5B0(false);
 			}
-			if (Unknown0DC) {
-				Unknown0DC->Unknown_62F5B0(false);
+			if (OverStrip) {
+				OverStrip->Unknown_62F5B0(false);
 			}
 		}
 	}
@@ -735,8 +735,8 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 			sprintf(file, "IM_%d%d%d.tga", a, b, c);
 			break;
 	}
-	Unknown0E0[level + 2]->Unknown2C_06 = 0;
-	GadgetClass::Set_Tooltip(Unknown0E0[level + 2], "UI_MANUFACTURE", name);
+	Buttons[level + 2]->Unknown2C_06 = 0;
+	GadgetClass::Set_Tooltip(Buttons[level + 2], "UI_MANUFACTURE", name);
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (texture) {
 		if (!texture->Is_Initialized()) {
@@ -744,14 +744,14 @@ void UIAnalyzeClass::Unknown_5461C0(int level, int a, int b, int c)
 		}
 	}
 	if (texture && !texture->Is_Missing_Texture()) {
-		RenderObjClass *robj = Unknown0E0[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
-		Unknown0E0[level + 2]->Enable(true);
-		Unknown0E0[level + 2]->Unknown_8C(false);
-		Unknown0FC[level]->Set_Hidden(false);
+		RenderObjClass *robj = Buttons[level + 2]->RObj; Unknown_495FD0(robj, texture.Peek(), 0);
+		Buttons[level + 2]->Enable(true);
+		Buttons[level + 2]->Unknown_8C(false);
+		CategoryIcons[level]->Set_Hidden(false);
 	} else {
-		Unknown0E0[level + 2]->Enable(false);
-		Unknown0E0[level + 2]->Unknown_8C(true);
-		Unknown0FC[level]->Set_Hidden(true);
+		Buttons[level + 2]->Enable(false);
+		Buttons[level + 2]->Unknown_8C(true);
+		CategoryIcons[level]->Set_Hidden(true);
 	}
 }
 

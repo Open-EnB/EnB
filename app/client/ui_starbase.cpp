@@ -53,7 +53,7 @@ public:
 };
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ui_avatar_cust.cpp's
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_avatar_cust.cpp's
 bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
@@ -405,7 +405,7 @@ void StarbaseInterface::Unknown_640810()
 			break;
 		}
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name);
-		LightClass *light = Unknown_BE82D0->Unknown_764570(a, room, c, i);
+		LightClass *light = Unknown_BE82D0->Create_Light(a, room, c, i);
 		light->Set_Transform(tm);
 		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
 		Lights.push_back(light);
@@ -527,7 +527,7 @@ void StarbaseInterface::Unknown_63B5A0()
 			busy = true;
 		}
 	}
-	if (client->Mouse->Unknown_515320() != 2 && !busy) {
+	if (client->Mouse->Get_Cursor() != 2 && !busy) {
 		client->Mouse->Set_Cursor(2);
 	}
 	UnknownB0->Unknown_6A0E50();
@@ -1203,7 +1203,7 @@ void StarbaseInterface::Unknown_88()
 			busy = true;
 		}
 	}
-	if (client->Mouse->Unknown_515320() != 2 && !busy) {
+	if (client->Mouse->Get_Cursor() != 2 && !busy) {
 		client->Mouse->Set_Cursor(2);
 	}
 	UnknownB0->Unknown_6A0E50();
@@ -1301,7 +1301,7 @@ void StarbaseInterface::Unknown_63C590()
 	}
 }
 // 0x637130
-void StarbaseInterface::Unknown_70(ControlKeysManager *manager)
+void StarbaseInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Add_Keys_To_List(&Unknown4C, "Move Forward Toggle", (void *)0x1D, 0);
@@ -2014,7 +2014,7 @@ void StarbaseInterface::Unknown_63A100()
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->Unknown380 || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201
 		|| UnknownC0.D->Avatar->Unknown318.size() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
-		if (sclient->Mouse->Unknown_515320() != 2 && sclient->Mouse->Unknown_515320() < 0x16 && !busy) {
+		if (sclient->Mouse->Get_Cursor() != 2 && sclient->Mouse->Get_Cursor() < 0x16 && !busy) {
 			sclient->Mouse->Set_Cursor(2);
 		}
 		if (!UnknownC0.D->Avatar->Unknown318.size()) {
@@ -2062,7 +2062,7 @@ void StarbaseInterface::Unknown_63A100()
 				UnknownC0.D->Avatar->Unknown_786C70();
 			}
 		} else {
-			if (middle && sclient->Mouse->Unknown_515320() != 0x12 && !busy) {
+			if (middle && sclient->Mouse->Get_Cursor() != 0x12 && !busy) {
 				sclient->Mouse->Set_Cursor(0x12);
 			}
 			if ((bool)(((unsigned int)UnknownC0.D->Avatar->Unknown2F8 >> 1) & 1)) {
@@ -2088,12 +2088,12 @@ void StarbaseInterface::Unknown_63A100()
 				return;
 			}
 			if (top) {
-				if (sclient->Mouse->Unknown_515320() != 0x11 && !busy) {
+				if (sclient->Mouse->Get_Cursor() != 0x11 && !busy) {
 					sclient->Mouse->Set_Cursor(0x11);
 				}
 				return;
 			}
-			if (sclient->Mouse->Unknown_515320() != 0x0F && !busy) {
+			if (sclient->Mouse->Get_Cursor() != 0x0F && !busy) {
 				sclient->Mouse->Set_Cursor(0x0F);
 			}
 			return;
@@ -2110,18 +2110,18 @@ void StarbaseInterface::Unknown_63A100()
 				return;
 			}
 			if (top) {
-				if (sclient->Mouse->Unknown_515320() != 0x13 && !busy) {
+				if (sclient->Mouse->Get_Cursor() != 0x13 && !busy) {
 					sclient->Mouse->Set_Cursor(0x13);
 				}
 				return;
 			}
-			if (sclient->Mouse->Unknown_515320() != 0x15 && !busy) {
+			if (sclient->Mouse->Get_Cursor() != 0x15 && !busy) {
 				sclient->Mouse->Set_Cursor(0x15);
 			}
 		}
 		return;
 	}
-	if (sclient->Mouse->Unknown_515320() != 2 && (Unknown_Is_Shown(UnknownB8) || sclient->Mouse->Unknown_515320() < 0x16) && !busy) {
+	if (sclient->Mouse->Get_Cursor() != 2 && (Unknown_Is_Shown(UnknownB8) || sclient->Mouse->Get_Cursor() < 0x16) && !busy) {
 		sclient->Mouse->Set_Cursor(2);
 	}
 	if (Unknown214) {

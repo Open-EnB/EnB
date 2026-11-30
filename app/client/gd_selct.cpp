@@ -347,10 +347,10 @@ void SelectGadgetClass::Enable(bool on)
 		Y = 0.0f;
 		LoginUnknown18Class *mouse = (LoginUnknown18Class *)View->Unknown_44();
 		if (mouse) {
-			X = mouse->Unknown1C;
+			X = mouse->HotSpotX;
 			Y = mouse->Unknown20;
 			X += mouse->Unknown14;
-			Y += mouse->Unknown18;
+			Y += mouse->Y;
 		} else {
 			X = Unknown_42EC90();
 			Y = Unknown_42ECC0();

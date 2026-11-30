@@ -324,12 +324,12 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 						t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
 					}
 					const char *name = t ? t->String : "Unknown";	// NAME 1: neutral (D10)
-					bool append = NameEditor->Unknown3B;	// NAME 1: neutral (D10)
+					bool append = NameEditor->TextChanged;	// NAME 1: neutral (D10)
 					if (append) {
 						NameEditor->Set_Text("; ", true);
 					}
 					NameEditor->Set_Text(name, append);
-					NameEditor->Unknown3B = true;
+					NameEditor->TextChanged = true;
 					return(true);
 				}
 				sclient->Unknown_74D990(0x13, "Player target must be selected!", 0);
@@ -343,7 +343,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 // 0x5D7150
 bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 {
-	if (!NameEditor->Unknown3B) return(false);
+	if (!NameEditor->TextChanged) return(false);
 	names = NameEditor->Get_Text();
 	if (!UIPetitionEntryClass::Has_Printable(names.c_str(), 2)) {
 		names.erase();

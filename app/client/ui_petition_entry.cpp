@@ -254,7 +254,7 @@ void UIPetitionEntryClass::Unknown_94()
 // 0x5D4FD0
 bool UIPetitionEntryClass::Has_Text(bool warn)
 {
-	if (!DetailsEditor->Unknown60 && SubjectEditor->Unknown3B) {
+	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
 		std::string text = DetailsEditor->Get_Text();	// NAME 1: neutral (D10)
 		if (Has_Printable(text.c_str(), 3)) {
 			text = SubjectEditor->Get_Text();

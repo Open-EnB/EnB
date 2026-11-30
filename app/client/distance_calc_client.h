@@ -18,7 +18,7 @@
 class ClientObjectClass;
 
 float Unknown_7E6060(ClientObjectClass *obj_a, ClientObjectClass *obj_b);	// 0x7E6060: the gap between the two objects' spheres (0x831E90)  // NAME 1: neutral (D10); NAME 2 builder [obj_a, obj_b]: its FAIL_IFs
-float Unknown_7E6130(ClientObjectClass *obj_a, ClientObjectClass *obj_b);	// 0x7E6130: the gap squared (0x831F10)  // NAME 1: neutral (D10); NAME 2 builder [obj_a, obj_b]: its FAIL_IFs
+float Get_Distance_Squared(ClientObjectClass *obj_a, ClientObjectClass *obj_b);	// 0x7E6130: the gap squared (0x831F10)  // NAME 3 agree qwen+sonnet [obj_a 2 builder, obj_b 2 builder]; was Unknown_7E6130: neutral (D10) / its FAIL_IFs
 char Unknown_7E6200(ClientObjectClass *obj_a, ClientObjectClass *obj_b, float range);	// 0x7E6200: the two spheres within range (0x831F90; no caller)  // NAME 1: neutral (D10); NAME 2 builder [obj_a, obj_b]: its FAIL_IFs; NAME 2 [range]: 0x831F90's
 
 #endif

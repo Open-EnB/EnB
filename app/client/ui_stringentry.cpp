@@ -112,7 +112,7 @@ void UIPTradeCreditsClass::Unknown_60()
 		if (Unknown0CD) {
 			Unknown0AC->Set_Text(Unknown_4BE9D0(Unknown0AC->Get_Text()).c_str(), 0);
 		}
-		Unknown0AC->Changed = true;
+		Unknown0AC->Dirty = true;
 		Unknown0AC->Unknown_6AAD10();
 	}
 	if (Unknown0CC && !Unknown0AC->Active && Unknown0C0 == 0) {

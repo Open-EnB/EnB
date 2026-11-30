@@ -35,10 +35,10 @@ class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\soun
 public:
 	SoundManagerClass();															// 0x75AB10
 	~SoundManagerClass();															// 0x75AC50
-	void Unknown_75AE30(const char *name, int channel);								// 0x75AE30 (queued on the channel)  // NAME 1 [name, channel]: the assert's channel
-	void Unknown_75B0D0(const char *name, int channel);								// 0x75B0D0 (the channel's sound stopped, name played)  // NAME 1 [name, channel]: the assert's channel
-	void Unknown_75B170(int channel);												// 0x75B170  // NAME 1 [channel]: neutral
-	void Unknown_75B2B0(int channel);												// 0x75B2B0  // NAME 1 [channel]: neutral
+	void Unknown_75AE30(const char *name, int channel);								// 0x75AE30 (queued on the channel)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
+	void Unknown_75B0D0(const char *name, int channel);								// 0x75B0D0 (the channel's sound stopped, name played)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
+	void Unknown_75B170(int channel);												// 0x75B170  // NAME 3 agree qwen+sonnet [channel]: neutral
+	void Unknown_75B2B0(int channel);												// 0x75B2B0  // NAME 3 agree qwen+sonnet [channel]: neutral
 	void Unknown_75B320();															// 0x75B320
 
 	std::deque<SoundManagerQueueEntryStruct *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70)  // NAME 2: what they hold

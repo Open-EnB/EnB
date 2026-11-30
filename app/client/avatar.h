@@ -210,9 +210,9 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	float Unknown228;									// +0x228
 	float Unknown22C;									// +0x22C (0x783B50: the time idle)
 	bool Unknown230;									// +0x230 (0x77B870 sets it)
-	bool Unknown231;									// +0x231 (0x67A440 clears it)
+	bool IsHeadMode;									// +0x231 (0x67A440 clears it)	// NAME 3 agree qwen+sonnet; was Unknown231
 	bool Unknown232;									// +0x232 (0x67A440 sets it)
-	void Unknown_Inline_231() { Unknown231 = false; Unknown214 = true; }	// NAME 1: neutral (D10)
+	void Unknown_Inline_231() { IsHeadMode = false; Unknown214 = true; }	// NAME 1: neutral (D10)
 	bool Unknown233;									// +0x233 (0x77B870 sets it)
 	float Unknown234;									// +0x234 (0x781410: K_HEAD's height above skel_reference)
 	int Unknown238;										// +0x238 (0x783620: footsteps played)

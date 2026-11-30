@@ -127,7 +127,7 @@ ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
 }
 
 
-void ShortcutInterface::Unknown_70(ControlKeysManager *manager)
+void ShortcutInterface::Add_Keys(ControlKeysManager *manager)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611300(manager);

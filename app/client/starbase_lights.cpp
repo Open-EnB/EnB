@@ -37,7 +37,7 @@ void Unknown_764480Class::Unknown_764550()
 }
 
 // 0x764570
-LightClass *Unknown_764480Class::Unknown_764570(int a, int b, int c, int index)
+LightClass *Unknown_764480Class::Create_Light(int a, int b, int c, int index)
 {
 	LightClass *light = new LightClass;
 	light->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
@@ -115,7 +115,7 @@ Vector3 Unknown_764480Class::Unknown_764AB0(int a, int b, int c, int index) {
 }
 
 // 0x764C30
-void Unknown_764480Class::Unknown_764C30(int a, int b, int c, int index, const Vector3 &point)
+void Unknown_764480Class::Set_Light_Offset(int a, int b, int c, int index, const Vector3 &point)
 {
 	char section[64];
 	char entry[64];
@@ -143,7 +143,7 @@ Vector3 Unknown_764480Class::Unknown_764CF0(int a, int b, int c) {
 }
 
 // 0x764E20
-void Unknown_764480Class::Unknown_764E20(int a, int b, int c, const Vector3 &color)
+void Unknown_764480Class::Set_Ambient_Color(int a, int b, int c, const Vector3 &color)
 {
 	char section[64];
 	_snprintf(section, sizeof(section), "STARBASE-%d-%d-%d", a, b, c);

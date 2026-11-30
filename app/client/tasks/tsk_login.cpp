@@ -152,7 +152,7 @@ bool LoginTaskClass::Accept_Focus()
 {
 	Unknown_Debug_Print("LoginTask: accepting focus.");
 	if (CharacterView) {
-		Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 	Done = false;
@@ -282,7 +282,7 @@ void LoginTaskClass::Run()
 		CharacterView->Unknown_67A300();
 		if (Step < 16) {
 			CharacterView->Unknown_67A370(Step);
-			Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
+			Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 		}
 		Unknown0014 = false;
 	}
@@ -410,7 +410,7 @@ void LoginTaskClass::Run()
 	}
 
 	if (Mouse) {
-		Mouse->Unknown_515440();
+		Mouse->Update();
 	}
 	Unknown_7CA2D0()->Unknown_7CB6F0(0);
 	Process_Packets();
@@ -946,7 +946,7 @@ void LoginTaskClass::Create_Character_View()
 		CharacterView = new CharacterViewClass(this, Step);
 		FAIL_IF(!CharacterView) return;
 		CharacterView->Unknown_67A370(Step);
-		Mouse->Unknown_515340((void *)CharacterView->Unknown_3C());
+		Mouse->Set_Scene((void *)CharacterView->Unknown_3C());
 	}
 }
 
@@ -966,7 +966,7 @@ void LoginTaskClass::Start_Game()
 {
 	if (Ticket.Character_ID != 0) {
 		LoginTicketInfoClass info = Ticket_Info;
-		TimeMgrClass::Get_Instance()->Set_Time(info.Create_Time);
+		TimeManagerClass::Get_Instance()->Set_Time(info.Create_Time);
 		Unknown_Debug_Print("LoginTask: removing self.");
 		KernelClass *kernel = Kernel;
 		Done = true;

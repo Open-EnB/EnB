@@ -45,13 +45,13 @@ public:
 
 	char *Name;								// +0x00  // NAME 2: 'All Skills' entry's value
 	char *Icon;								// +0x04  // NAME 2: its 'Icon'
-	char *Category;						// +0x08  // NAME 2: its 'Category'
-	char *Description;					// +0x0C  // NAME 2: its 'Description'
-	bool Selectable;						// +0x10  // NAME 2: its 'Selectable'
+	char *Category;						// +0x08  // NAME 3 agree qwen+sonnet: its 'Category'
+	char *Description;					// +0x0C  // NAME 3 agree qwen+sonnet: its 'Description'
+	bool Selectable;						// +0x10  // NAME 3 agree qwen+sonnet: its 'Selectable'
 	int Max[NUM_CHAR_TEMPLATES];		// +0x14  // NAME 5: the assert 'max < 0'
-	std::string Trainers[NUM_CHAR_TEMPLATES];		// +0x38  // NAME 2: its section's 'Trainer'
+	std::string Trainers[NUM_CHAR_TEMPLATES];		// +0x38  // NAME 3 agree qwen+sonnet: its section's 'Trainer'
 	std::vector<unsigned long> Ranges;			// +0xC8  // NAME 5: the assert 'idx >= Ranges.size()'
-	std::vector<std::string> Descriptions;			// +0xD8  // NAME 2: its 'Desc_N'
+	std::vector<std::string> Descriptions;			// +0xD8  // NAME 3 agree qwen+sonnet: its 'Desc_N'
 };
 
 inline SkillNameClass::SkillNameClass(const char *name, const char *icon, const char *category, const char *description, bool selectable) :
@@ -144,7 +144,7 @@ std::vector<SkillNameClass *> SkillNamesDatabase::_AllSkills;				// 0xBE8E28  //
 std::hash_map<std::string, int> SkillNamesDatabase::_SkillIndex;			// 0xBE8E38  // NAME 2: describes what it does
 
 // 0x816E60
-void SkillNamesDatabase::Unknown_816E60()
+void SkillNamesDatabase::Unload()
 {
 	for (std::vector<SkillNameClass *>::iterator it = _AllSkills.begin(); it != _AllSkills.end(); ++it) {
 		delete *it;
@@ -288,7 +288,7 @@ void SkillNamesDatabase::Unknown_817070(const char *ini_name, const char *ex_ini
 }
 
 // 0x818170
-int SkillNamesDatabase::Unknown_818170(const std::string &name)
+int SkillNamesDatabase::Get_Skill_Index(const std::string &name)
 {
 	std::hash_map<std::string, int>::iterator it = _SkillIndex.find(name);
 	if (it == _SkillIndex.end()) {
@@ -320,7 +320,7 @@ const char *SkillNamesDatabase::Unknown_818200(int index)
 }
 
 // 0x818250
-const char *SkillNamesDatabase::Unknown_818250(int index)
+const char *SkillNamesDatabase::Get_Skill_Description(int index)
 {
 	FAIL_IF(index >= _AllSkills.size()) return("?Skill Error?");
 	return(_AllSkills[index]->Description);
@@ -333,7 +333,7 @@ const char *SkillNamesDatabase::Unknown_8182A0(int index, int level)
 	return(_AllSkills[index]->Get_Description(level));
 }
 // 0x818340
-int SkillNamesDatabase::Unknown_818340(int index, unsigned int idx)
+int SkillNamesDatabase::Get_Skill_Range(int index, unsigned int idx)
 {
 	FAIL_IF(index >= _AllSkills.size()) return(0);
 	return(_AllSkills[index]->Get_Range(idx));
@@ -348,7 +348,7 @@ const char *SkillNamesDatabase::Unknown_8183E0(int index)
 }
 
 // 0x818430
-TextureClass *SkillNamesDatabase::Unknown_818430(int index)
+TextureClass *SkillNamesDatabase::Get_Skill_Icon(int index)
 {
 	const char *icon = Unknown_8183E0(index);
 	if (icon && *icon) {
@@ -361,7 +361,7 @@ TextureClass *SkillNamesDatabase::Unknown_818430(int index)
 }
 
 // 0x8184D0
-const char *SkillNamesDatabase::Unknown_8184D0(int index)
+const char *SkillNamesDatabase::Get_Category(int index)
 {
 
 
@@ -371,7 +371,7 @@ const char *SkillNamesDatabase::Unknown_8184D0(int index)
 }
 
 // 0x818520
-int SkillNamesDatabase::Unknown_818520(const char *name)
+int SkillNamesDatabase::Find_Skill(const char *name)
 {
 	for (unsigned int i = 0; i < _AllSkills.size(); i++) {
 		if (!stricmp(name, _AllSkills[i]->Name)) {
@@ -408,7 +408,7 @@ const char *SkillNamesDatabase::Unknown_818640(int index, int char_tmpl)
 **	Only SkillNamesDatabase::Max_Skill is named by the client (0x6A4F40's assert). The others are its static members too:
 **	their asserts read _AllSkills unqualified, and only members with external linkage give both the statics' guarded
 **	atexit stubs (0x816DB0, 0x816E30) and 0x816E60's and 0x817070's code: a file static gives other registers there, a
-**	plain global loses the guards. Unknown_818430 calls Unknown_8183E0, inlined one level: the assert's line 346 is shared.
+**	plain global loses the guards. Get_Skill_Icon calls Unknown_8183E0, inlined one level: the assert's line 346 is shared.
 **	SkillNameClass's inline members carry this file's __FILE__ on lines 65-139, so the class is this file's, not a header's.
 **
 **	Forms 0x817070 needs: Add_Range, an inline taking the value, shares the atoi temporary's slot with the constructor's

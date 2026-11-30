@@ -46,7 +46,7 @@ public:
 	~UIAvatrUnknown2ECStruct();							// 0x585BF0 (ui_avatr.cpp's 0x559F30)
 	void Unknown_585C90();								// 0x585C90 (the next choice, wrapping to 0)
 	void Unknown_585CC0();								// 0x585CC0 (the previous choice, wrapping to +0x20)
-	void Unknown_585CF0(int choice);					// 0x585CF0 (+0x18 set)  // NAME 1 [choice]: neutral
+	void Unknown_585CF0(int choice);					// 0x585CF0 (+0x18 set)  // NAME 3 agree qwen+sonnet [choice]: neutral
 	void Unknown_585D10();								// 0x585D10 (+0x20: how many '%s%02d' models, or '%s%02d.tga' textures, exist)
 	void Unknown_585F30();								// 0x585F30 (both gadgets' slot +0x40 on)
 	void Unknown_585F60();								// 0x585F60 (both gadgets' slot +0x40 off)

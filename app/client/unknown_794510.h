@@ -6,7 +6,7 @@
 #include "camctrl.h"
 
 // The camera manager's second controller (state 1; vtable 0xB04DF8, 0x10 bytes): drives the manager's chase module
-// on the avatar; stays while the options' CameraMode is set, else hands back state 2
+// on the avatar; stays while the options' CurrentCameraMode is set, else hands back state 2
 class CameraController01Class : public CameraControllerClass	// NAME 1: neutral (D10)
 {
 public:

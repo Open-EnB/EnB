@@ -40,37 +40,37 @@ StarmapPIPClass::StarmapPIPClass(SpaceClientClass *client) :
 	MapPIPClass(client, true),
 	Unknown50(false),
 	Unknown51(false),
-	Unknown54(1.0f),
+	BaseScale(1.0f),
 	ScaleMult(1.0f),
 	CurMult(1.0f),
 	Unknown60(0),
 	Unknown68(0.0f, 0.0f, 0.0f),
 	// (+0x70 is Unknown68.Z)
-	Unknown74(0.0f, 0.0f),
-	Unknown7C(0.0f, 0.0f),
+	MapMin(0.0f, 0.0f),
+	MapMax(0.0f, 0.0f),
 	MapRange_ws(0.0f, 0.0f),
 	TargetPath(NULL),
 	WarpPath(NULL),
 	Unknown94(-1),
 	Unknown98(-1),
 	MouseTarget(NULL),
-	UnknownA0(NULL),
-	UnknownA4(NULL),
+	TargetLabel(NULL),
+	HoverLabel(NULL),
 	ShowCoords(0),
 	UnknownB8(1.0f),
 	UnknownBC(1.0f),
-	Label(0)
+	LabelMode(0)
 {
 	Unknown_BE67BC->Load("fc_radar.ini");
 	TargetPath = new NavListLineDrawClass(Client, 0.75f, 1, Vector3(0.0f, 0.8f, 0.0f), 0.5f);
 	WarpPath = new NavListLineDrawClass(Client, 0.75f, 2, Vector3(0.8f, 0.0f, 0.0f), 0.5f);
-	UnknownA0 = new Unknown_7C3220Class(Scene, false, 4);
-	UnknownA4 = new Unknown_7C3220Class(Scene, true, 4);
+	TargetLabel = new Unknown_7C3220Class(Scene, false, 4);
+	HoverLabel = new Unknown_7C3220Class(Scene, true, 4);
 	XPos = Create_NEW(new FontSys("STARMAP_X_POS", 0, 0));
 	YPos = Create_NEW(new FontSys("STARMAP_Y_POS", 0, 0));
 	ZPos = Create_NEW(new FontSys("STARMAP_Z_POS", 0, 0));
 	ShowCoords = OptionManagerClass::Instance->Get_Int("Starmap_ShowCoords");
-	Label = OptionManagerClass::Instance->Get_Int("Starmap_Label");
+	LabelMode = OptionManagerClass::Instance->Get_Int("Starmap_Label");
 }
 
 
@@ -83,14 +83,14 @@ StarmapPIPClass::~StarmapPIPClass()
 	}
 	option = OptionManagerClass::Instance->Find_Int("Starmap_Label");
 	if (option) {
-		option->Set_Value(Label);
+		option->Set_Value(LabelMode);
 	}
 	OptionManagerClass::Instance->Save();
 	Unknown_7C2280();
-	delete UnknownA0;
-	UnknownA0 = NULL;
-	delete UnknownA4;
-	UnknownA4 = NULL;
+	delete TargetLabel;
+	TargetLabel = NULL;
+	delete HoverLabel;
+	HoverLabel = NULL;
 	delete TargetPath;
 	TargetPath = NULL;
 	delete WarpPath;
@@ -107,7 +107,7 @@ GadgetClass *StarmapPIPClass::Unknown_18()
 // @0x7C0240
 void StarmapPIPClass::Unknown_1C(int arg)
 {
-	Unknown_7C2060(ShowCoords + 1);
+	Set_Coords_Mode(ShowCoords + 1);
 }
 
 // @0x7C0260
@@ -115,7 +115,7 @@ void StarmapPIPClass::Unknown_20(int arg)
 {
 	Unknown60 = Client->AvatarID;
 	if ((char)arg && Unknown50) {
-		Unknown_Set_ScaleMult(0.5f);
+		Set_Scale_Mult(0.5f);
 	}
 }
 
@@ -127,29 +127,29 @@ void StarmapPIPClass::Unknown_24(int arg)
 	if (!Unknown50) {
 		return;
 	}
-	switch (Label) {
+	switch (LabelMode) {
 		case 0:
-			Label = 1;
+			LabelMode = 1;
 			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
 			break;
 		case 1:
-			Label = 2;
+			LabelMode = 2;
 			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of all visible ships.", 0);
 			break;
 		case 2:
-			Label = 3;
+			LabelMode = 3;
 			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display all visible labels in the sector.", 0);
 			break;
 		case 3:
-			Label = 0;
+			LabelMode = 0;
 			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");
 	if (option) {
-		option->Set_Value(Label);
+		option->Set_Value(LabelMode);
 	}
-	Unknown_7C2850(true);
+	Update_Labels(true);
 }
 
 
@@ -176,7 +176,7 @@ bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr, c
 	XPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
 	YPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
 	ZPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	Unknown_7C2060(ShowCoords);
+	Set_Coords_Mode(ShowCoords);
 	return(true);
 }
 
@@ -203,7 +203,7 @@ bool StarmapPIPClass::Unknown_08()
 	if (!MapPIPClass::Unknown_08()) {
 		return(false);
 	}
-	Unknown_7C2060(ShowCoords);
+	Set_Coords_Mode(ShowCoords);
 	return(true);
 }
 
@@ -219,10 +219,10 @@ void StarmapPIPClass::Unknown_14()
 	}
 	Unknown48->Set_Hidden(true);
 	Unknown4C->Set_Hidden(true);
-	Unknown74.Set(FLT_MAX, FLT_MAX);
-	Unknown7C.Set(-FLT_MAX, -FLT_MAX);
-	UnknownA4->Unknown_7C3830(NULL);
-	UnknownA0->Unknown_7C3830(NULL);
+	MapMin.Set(FLT_MAX, FLT_MAX);
+	MapMax.Set(-FLT_MAX, -FLT_MAX);
+	HoverLabel->Set_Object(NULL);
+	TargetLabel->Set_Object(NULL);
 	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
 		delete *it;
 	}
@@ -301,7 +301,7 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 		ClientObjectClass *co = Client->Find_Object(Unknown60);
 		if (co) {
 			Vector3 pos = co->Unknown_24();
-			Unknown_7C1770(pos.X, pos.Y);
+			Set_Center(pos.X, pos.Y);
 		}
 	} else {
 		Unknown60 = 0;
@@ -353,7 +353,7 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 
 void Unknown_491550(float *x, float *y);			// 0x491550 (unknown_490900.cpp; not in its header: sbaseview.h reaches sclient.cpp, whose send pad 0x758210 moves with a declaration more)  // NAME 1: neutral (D10)
 // @0x7C0620
-void StarmapPIPClass::Unknown_7C0620(RadarSystemDataCacheClass *entry)
+void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 {
 	StarmapDataClass *sdata = entry->Get_Starmap_Data(true);
 
@@ -397,9 +397,9 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 	}
 	WarpPath->Update(target_path->Index);
 	ClientObjectClass *hover = MouseTarget ? MouseTarget->Get_Target() : NULL;
-	UnknownA4->Unknown_7C3830(hover);
-	UnknownA0->Unknown_7C3830(target);
-	Unknown_7C2850(false);
+	HoverLabel->Set_Object(hover);
+	TargetLabel->Set_Object(target);
+	Update_Labels(false);
 	Unknown_7C1C50(target, hover);
 	MouseTarget = NULL;
 }
@@ -685,7 +685,7 @@ bool StarmapPIPClass::Unknown_7C0FA0()
 
 
 			FAIL_IF(!targeting) return(false);
-			targeting->Select_And_Set_Filter(hover);
+			targeting->Select_Object(hover);
 			SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 			return(true);
 		}
@@ -750,7 +750,7 @@ void StarmapPIPClass::Unknown_7C1120(float arg)
 		if (mult < 0.5f) {
 			mult = 0.5f;
 		}
-		Unknown_Set_ScaleMult(mult);
+		Set_Scale_Mult(mult);
 	}
 }
 
@@ -769,24 +769,24 @@ Vector2 StarmapPIPClass::Screen_To_Map(const Vector2 &mouse)
 void StarmapPIPClass::Unknown_7C1280(const Vector3 &position, float radius)
 {
 	bool changed = false;
-	if (position.X - radius < Unknown74.X) {
-		Unknown74.X = position.X - radius;
+	if (position.X - radius < MapMin.X) {
+		MapMin.X = position.X - radius;
 		changed = true;
 	}
-	if (Unknown7C.X < position.X + radius) {
-		Unknown7C.X = position.X + radius;
+	if (MapMax.X < position.X + radius) {
+		MapMax.X = position.X + radius;
 		changed = true;
 	}
-	if (position.Y - radius < Unknown74.Y) {
-		Unknown74.Y = position.Y - radius;
+	if (position.Y - radius < MapMin.Y) {
+		MapMin.Y = position.Y - radius;
 		changed = true;
 	}
-	if (Unknown7C.Y < position.Y + radius) {
-		Unknown7C.Y = position.Y + radius;
+	if (MapMax.Y < position.Y + radius) {
+		MapMax.Y = position.Y + radius;
 		changed = true;
 	}
 	if (changed) {
-		MapRange_ws.Set(Unknown7C.X - Unknown74.X, Unknown7C.Y - Unknown74.Y);
+		MapRange_ws.Set(MapMax.X - MapMin.X, MapMax.Y - MapMin.Y);
 		Unknown51 = true;
 	}
 }
@@ -883,10 +883,10 @@ bool StarmapPIPClass::Unknown_7C1350()
 	Unknown_7C1510(false);
 	if (!Unknown60) {
 		if (ScaleMult == 1.0f) {
-			Unknown_7C1770(MapRange_ws.X * 0.5f + Unknown74.X, MapRange_ws.Y * 0.5f + Unknown74.Y);
+			Set_Center(MapRange_ws.X * 0.5f + MapMin.X, MapRange_ws.Y * 0.5f + MapMin.Y);
 		} else if (avatar) {
 			Vector3 pos = avatar->Unknown_24();
-			Unknown_7C1770(pos.X, pos.Y);
+			Set_Center(pos.X, pos.Y);
 		}
 	}
 	return(true);
@@ -920,11 +920,11 @@ void StarmapPIPClass::Unknown_7C1510(bool arg)
 	if (Unknown50) {
 		FAIL_IF(MapRange_ws.X < WWMATH_EPSILON) return;
 		FAIL_IF(MapRange_ws.Y < WWMATH_EPSILON) return;
-		float old = Unknown54;
+		float old = BaseScale;
 		Vector2 scale(ViewportSize.X / MapRange_ws.X, ViewportSize.Y / MapRange_ws.Y);
-		Unknown_Set_54(min(scale.X, scale.Y));
+		Set_Base_Scale(min(scale.X, scale.Y));
 		if (arg) {
-			Unknown_7C1A90(old * ScaleMult / Unknown54);
+			Unknown_7C1A90(old * ScaleMult / BaseScale);
 		}
 
 
@@ -969,12 +969,12 @@ void StarmapPIPClass::Unknown_7C1510(bool arg)
 
 
 // @0x7C1770
-void StarmapPIPClass::Unknown_7C1770(float x, float y)
+void StarmapPIPClass::Set_Center(float x, float y)
 {
 	if (Unknown50) {
 		FAIL_IF(!Camera) return;
-		x = WWMath::Clamp(x, Unknown74.X, Unknown7C.X);
-		y = WWMath::Clamp(y, Unknown74.Y, Unknown7C.Y);
+		x = WWMath::Clamp(x, MapMin.X, MapMax.X);
+		y = WWMath::Clamp(y, MapMin.Y, MapMax.Y);
 		Unknown68.X = x * CurMult;
 		Unknown68.Y = y * CurMult;
 		Vector3 pos = Unknown68;
@@ -984,8 +984,8 @@ void StarmapPIPClass::Unknown_7C1770(float x, float y)
 		int top = (int)(ViewportSize.Y * 0.5f + pos.Y);
 		int right = (int)(ViewportSize.X * 0.5f + pos.X);
 		int bottom = (int)(pos.Y - ViewportSize.Y * 0.5f);
-		UnknownA0->Unknown_7C3A90(left, top, right, bottom);
-		UnknownA4->Unknown_7C3A90(left, top, right, bottom);
+		TargetLabel->Unknown_7C3A90(left, top, right, bottom);
+		HoverLabel->Unknown_7C3A90(left, top, right, bottom);
 		for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
 			(*it)->Unknown_7C3A90(left, top, right, bottom);
 		}
@@ -1007,9 +1007,9 @@ void StarmapPIPClass::Unknown_7C1770(float x, float y)
 		Vector2 range = MapRange_ws * 3.0f;
 		Vector2 min = MapRange_ws / ScaleMult;
 		Vector2 diff = range - min;
-		Vector2 t((x - Unknown74.X) / MapRange_ws.X, (Unknown7C.Y - y) / MapRange_ws.Y);
-		Unknown48->Unknown_7C3CA0(range.X, min.X, diff.X * t.X, true);
-		Unknown4C->Unknown_7C3CA0(range.Y, min.Y, diff.Y * t.Y, false);
+		Vector2 t((x - MapMin.X) / MapRange_ws.X, (MapMax.Y - y) / MapRange_ws.Y);
+		Unknown48->Set_Range(range.X, min.X, diff.X * t.X, true);
+		Unknown4C->Set_Range(range.Y, min.Y, diff.Y * t.Y, false);
 	}
 }
 
@@ -1033,7 +1033,7 @@ void StarmapPIPClass::Unknown_7C1770(float x, float y)
 
 
 
-inline void StarmapPIPClass::Unknown_Set_ScaleMult(float mult)
+inline void StarmapPIPClass::Set_Scale_Mult(float mult)
 {
 	if (ScaleMult == mult) return;
 	FAIL_IF(CurMult < WWMATH_EPSILON) {
@@ -1041,8 +1041,8 @@ inline void StarmapPIPClass::Unknown_Set_ScaleMult(float mult)
 	}
 	Vector2 scale(Unknown68.X / CurMult, Unknown68.Y / CurMult);
 	ScaleMult = mult;
-	CurMult = Unknown54 * mult;
-	Unknown_7C1770(scale.X, scale.Y);
+	CurMult = BaseScale * mult;
+	Set_Center(scale.X, scale.Y);
 }
 
 
@@ -1053,7 +1053,7 @@ void StarmapPIPClass::Unknown_7C1A90(float mult)
 		if (mult < 0.5f) {
 			mult = 0.5f;
 		}
-		Unknown_Set_ScaleMult(mult);
+		Set_Scale_Mult(mult);
 	}
 }
 
@@ -1063,16 +1063,16 @@ void StarmapPIPClass::Unknown_7C1A90(float mult)
 
 
 
-inline void StarmapPIPClass::Unknown_Set_54(float value)
+inline void StarmapPIPClass::Set_Base_Scale(float value)
 {
-	if (Unknown54 == value) return;
+	if (BaseScale == value) return;
 	FAIL_IF(CurMult < WWMATH_EPSILON) {
 		CurMult = 1.0f;
 	}
 	Vector2 scale(Unknown68.X / CurMult, Unknown68.Y / CurMult);
-	Unknown54 = value;
+	BaseScale = value;
 	CurMult = ScaleMult * value;
-	Unknown_7C1770(scale.X, scale.Y);
+	Set_Center(scale.X, scale.Y);
 }
 
 
@@ -1080,14 +1080,14 @@ inline void StarmapPIPClass::Unknown_Set_54(float value)
 void StarmapPIPClass::Unknown_7C1B70(float value)
 {
 	if (Unknown50) {
-		Unknown_Set_54(value);
+		Set_Base_Scale(value);
 	}
 }
 
 // @0x7C1C30
 void StarmapPIPClass::Unknown_7C1C30()
 {
-	CurMult = ScaleMult * Unknown54;
+	CurMult = ScaleMult * BaseScale;
 }
 
 
@@ -1180,7 +1180,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 
 // NOT EXACT: written from the pseudocode (D64), functional
 // @0x7C2060
-void StarmapPIPClass::Unknown_7C2060(int mode)
+void StarmapPIPClass::Set_Coords_Mode(int mode)
 {
 	ShowCoords = mode;
 	if (!Interface) {
@@ -1243,7 +1243,7 @@ void StarmapPIPClass::Unknown_7C2280()
 }
 
 // @0x7C2340
-void StarmapPIPClass::Unknown_7C2340(unsigned id, std::string name, int type)
+void StarmapPIPClass::Add_Label(unsigned id, std::string name, int type)
 {
 	ClientObjectClass *co = ((SpaceClientClass *)Client->As_Space_Client())->Find_Object(id);
 	if (!co) {
@@ -1255,7 +1255,7 @@ void StarmapPIPClass::Unknown_7C2340(unsigned id, std::string name, int type)
 	label->Unknown_7C3A90((int)(pos.X - ViewportSize.X * 0.5f), (int)(ViewportSize.Y * 0.5f + pos.Y),
 		(int)(ViewportSize.X * 0.5f + pos.X), (int)(pos.Y - ViewportSize.Y * 0.5f));
 	label->Set_Name(name);
-	label->Unknown_7C3830(co);
+	label->Set_Object(co);
 	Labels.push_back(label);
 }
 
@@ -1270,14 +1270,14 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 #include "aux_group.h"					// DeltaGroupInfoClass (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the AuxDataName and the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850); Find_Set_Field's instance 0x7C30E0 spelled out here, its four dead reads (D272) send Cast out of line in 0x7C2760 only.
 template<> inline DeltaContainer *Unknown_Find_Set_Field<DeltaContainer>(DeltaContainer *root, const AuxDataName &name) { DeltaContainer *t = Unknown_Find_Field<DeltaContainer>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Unknown70) { return(t); } } return(NULL); }
-static DeltaGroupInfoClass *Find_Group(DeltaContainer *aux) { AuxDataName name("GroupInfo"); return((DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(aux, name)); }	// NAME 2: describes what it does
+static DeltaGroupInfoClass *Get_Group_Info(DeltaContainer *aux) { AuxDataName name("GroupInfo"); return((DeltaGroupInfoClass *)Unknown_Find_Set_Field<DeltaContainer>(aux, name)); }	// NAME 3 agree qwen+sonnet; was Find_Group: describes what it does
 // @0x7C2760
 bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 {
 	if (co->Unknown_6F5A40()) {
 		DeltaContainer *aux = ((SpaceClientClass *)Client->As_Space_Client())->AuxData;
 		if (aux) {
-			DeltaGroupInfoClass *group = Find_Group(aux);
+			DeltaGroupInfoClass *group = Get_Group_Info(aux);
 			if (group) {
 				unsigned id = co->GameID; for (int i = 0; i < 5; i++) {
 					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; if (id == member->GameID.Value) {
@@ -1290,13 +1290,13 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 	return(false);
 }
 
-// Is_Grouped is expanded here (its AuxDataName and Find_Set_Field 0x7C30E0 out of line through Find_Group, the bool in
+// Is_Grouped is expanded here (its AuxDataName and Find_Set_Field 0x7C30E0 out of line through Get_Group_Info, the bool in
 // the dead force slot); its id and member locals give the client's registers in the expanded loop (the Children base
 // in edi, the element in ecx). attempts.py show 0x7C2850
 // @0x7C2850
-void StarmapPIPClass::Unknown_7C2850(bool force)
+void StarmapPIPClass::Update_Labels(bool force)
 {
-	if (!Label) {
+	if (!LabelMode) {
 		Delete_Labels(this);
 		return;
 	}
@@ -1304,7 +1304,7 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 		for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
 			Unknown_7C3220Class *label = *it; unsigned id = label->ObjectID; ClientObjectClass *co = ((SpaceClientClass *)Client->As_Space_Client())->Find_Object(id);
 			if (co) {
-				label->Unknown_7C3830(co);
+				label->Set_Object(co);
 			}
 		}
 		return;
@@ -1315,7 +1315,7 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 		ClientObjectClass *co = node->Get_Record();
 		node = node->Next_Valid();
 		StarmapDataClass *sdata = Get_Starmap_Data(co, false);
-		if (!sdata || sdata->Unknown38) {
+		if (!sdata || sdata->IsUnknownIcon) {
 			continue;
 		}
 		bool flag = false;
@@ -1326,16 +1326,16 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 		co->Get_Display_Name(name);
 		if (player && co->Unknown_700860()) { flag = true; }
 		if (!name.length()) { continue; }
-		if (Label == 1 && !grouped && !avatar) { continue; }
-		if (Label == 2 && !player) { continue; }
+		if (LabelMode == 1 && !grouped && !avatar) { continue; }
+		if (LabelMode == 2 && !player) { continue; }
 		if (flag) {
-			Unknown_7C2340(co->Get_Game_ID(), name, 3);
+			Add_Label(co->Get_Game_ID(), name, 3);
 		} else if (grouped) {
-			Unknown_7C2340(co->Get_Game_ID(), name, 0);
+			Add_Label(co->Get_Game_ID(), name, 0);
 		} else if (player) {
-			Unknown_7C2340(co->Get_Game_ID(), name, 1);
+			Add_Label(co->Get_Game_ID(), name, 1);
 		} else {
-			Unknown_7C2340(co->Get_Game_ID(), name, 2);
+			Add_Label(co->Get_Game_ID(), name, 2);
 		}
 	}
 }
@@ -1363,7 +1363,7 @@ void StarmapPIPClass::Clear_Paths()
 **	starmap_pip_support.cpp's, so the label class 0x7C3220-0x7C3A90 is there (PS, run 2026-11-18).
 **
 **	The FAIL_IFs on 1039 and 1069 sit in inlines the client expands (1039: 0x7C0260, 0x7C1120, 0x7C1510, 0x7C1A90;
-**	1069: 0x7C1510, 0x7C1B70): Unknown_Set_ScaleMult and Unknown_Set_54 here, defined where their lines put them, after
+**	1069: 0x7C1510, 0x7C1B70): Set_Scale_Mult and Set_Base_Scale here, defined where their lines put them, after
 **	their first callers (VC6 inlines them from the later definition). 0x7C2280 (no caller) is the labels' delete
 **	that 0x7C0AF0 and the destructor expand; 0x7C0D70 has the loop written out (that form is the exact one there).
 **	+0x84 is a Vector2: as two ints the constructor's 'or ecx,-1' moved one store earlier.
@@ -1377,7 +1377,7 @@ void StarmapPIPClass::Clear_Paths()
 **	0x7C1350, 0x7C1510, 0x7C1770, 0x7C1A90, 0x7C1B70, 0x7C1C30, 0x7C1C50, 0x7C2280, 0x7C2340, 0x7C25B0, 0x7C2D30, 0x7C3220, 0x7C3720,
 **	0x7C3830, 0x7C3A90. NOT EXACT (D64, functional; attempts.csv): 0x7C0260 (MapPIPClass's slot +0x20 takes an
 **	int, the client tests a byte), 0x7C0440 (the else block's store order), 0x7C0C80 now exact (its max is a
-**	double compare, O5), 0x7C2060 (registers, order); 0x7C2850 exact (Find_Group, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
+**	double compare, O5), 0x7C2060 (registers, order); 0x7C2850 exact (Get_Group_Info, Is_Grouped's locals); 0x7C2760 exact (Find_Set_Field's instance spelled out with four dead reads). 0x7C1770 exact with t.Y * diff.Y written diff.Y * t.Y
 **	(the operand order picks the slots; +0x68..+0x70 is one Vector3, copied whole). Not rebuilt: 0x7C2DA0-0x7C30E0 (template instances; the POC and
 **	clienttest get them from generated stubs).
 */

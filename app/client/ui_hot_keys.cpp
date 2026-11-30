@@ -35,7 +35,7 @@ UIHotKeysClass::~UIHotKeysClass()
 }
 
 // @0x59C790
-void UIHotKeysClass::Unknown_70(ControlKeysManager *manager)
+void UIHotKeysClass::Add_Keys(ControlKeysManager *manager)
 {
 	manager->Add_Keys_To_List(&Unknown4C, "Autofollow", (void *)0, 0);
 	manager->Add_Keys_To_List(&Unknown4C, "Fire All Weapons", (void *)1, 0);

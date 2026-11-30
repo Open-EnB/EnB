@@ -2859,9 +2859,6 @@
 "data:?Instance@OptionManagerClass@@2PAV1@A": [
 "0xBE8B38"
 ],
-"data:?Instance@TutorialManagerClass@@2PAV1@A": [
-"0xBE66C8"
-],
 "data:?Invalid_Text@ExprLexerToken@@2PBDB": [
 "0xB7459C"
 ],
@@ -3050,6 +3047,9 @@
 ],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
+],
+"data:?TheTutorialManager@TutorialManagerClass@@2PAV1@A": [
+"0xBE66C8"
 ],
 "data:?The_Camera_Random@@3VRandom4Class@@A": [
 "0xBDB1C0"

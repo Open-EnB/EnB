@@ -67,45 +67,45 @@ bool SkillAbilityDataPeekClass::Unknown_813B30(int ability)
 }
 
 // 0x813B70
-bool SkillAbilityDataPeekClass::Get_Has_Ability(int ability)
+bool SkillAbilityDataPeekClass::Has_Ability(int ability)
 {
-	return(Peek_Value(ability, 0, (bool *)0));
+	return(Get_Value(ability, 0, (bool *)0));
 }
 
 // 0x813BE0
 EffectGeneratorUsageBF SkillAbilityDataPeekClass::Get_Usage(int ability)
 {
-	return(Peek_Value(ability, 1, (EffectGeneratorUsageBF *)0));
+	return(Get_Value(ability, 1, (EffectGeneratorUsageBF *)0));
 }
 
 // 0x813C50
 TargetGeneratorSummaryBF SkillAbilityDataPeekClass::Get_Targets(int ability)
 {
-	return(Peek_Value(ability, 2, (TargetGeneratorSummaryBF *)0));
+	return(Get_Value(ability, 2, (TargetGeneratorSummaryBF *)0));
 }
 
 // 0x813CC0
 int SkillAbilityDataPeekClass::Get_Range(int ability)
 {
-	return(Peek_Value(ability, 3, (int *)0));
+	return(Get_Value(ability, 3, (int *)0));
 }
 
 // 0x813D30
 int SkillAbilityDataPeekClass::Get_Radius(int ability)
 {
-	return(Peek_Value(ability, 4, (int *)0));
+	return(Get_Value(ability, 4, (int *)0));
 }
 
 // 0x813DA0
 GameActionValidityBitFlag SkillAbilityDataPeekClass::Get_Validity(int ability)
 {
-	return(Peek_Value(ability, 5, (GameActionValidityBitFlag *)0));
+	return(Get_Value(ability, 5, (GameActionValidityBitFlag *)0));
 }
 
 // 0x813E10
 bool SkillAbilityDataPeekClass::Get_Can_Be_Used_While_Incapacitated(int ability)
 {
-	return(Peek_Value(ability, 6, (bool *)0));
+	return(Get_Value(ability, 6, (bool *)0));
 }
 
 

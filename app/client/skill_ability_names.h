@@ -29,25 +29,25 @@ struct Unknown815320Struct	// NAME 1: neutral (D10)
 	Unknown815320Struct(const std::string &name, unsigned int index, unsigned int skill, unsigned int min_level, bool activated, const Vector3 *color, int energy_cost, const std::string &description) :
 		Name(name),
 		Unknown10(index),
-		Unknown14(skill),
+		Skill(skill),
 		Unknown18(min_level),
 		Unknown1C(activated),
-		Unknown20(1.0f, 1.0f, 1.0f),
+		Color(1.0f, 1.0f, 1.0f),
 		EnergyCost(energy_cost),
 		Description(description)
 	{
 		if (color) {
-			Unknown20 = *color;
+			Color = *color;
 		}
 	}
 	std::string Name;				// +0x00 the ini's section  // NAME 2: 0x6A6A80 writes it as the ability's name
 	int Unknown10;					// +0x10 its index in _AllAbilities
-	int Unknown14;					// +0x14 its skill
+	int Skill;					// +0x14 its skill	// NAME 3 agree qwen+sonnet; was Unknown14
 	unsigned int Unknown18;		// +0x18 'MinLevel'
 	bool Unknown1C;				// +0x1C from 'Activated Abilities'
-	Vector3 Unknown20;			// +0x20 'Color', or AbilityColors' Level_N
-	int EnergyCost;				// +0x2C 'Cost'  // NAME 2: 0x815720's 'Energy cost'
-	std::string Description;	// +0x30 'Desc'  // NAME 2: the ini's key
+	Vector3 Color;			// +0x20 'Color', or AbilityColors' Level_N	// NAME 3 agree qwen+sonnet; was Unknown20
+	int EnergyCost;				// +0x2C 'Cost'  // NAME 3 agree qwen+sonnet: 0x815720's 'Energy cost'
+	std::string Description;	// +0x30 'Desc'  // NAME 3 agree qwen+sonnet: the ini's key
 };
 
 struct Unknown8155B0Struct	// NAME 1: neutral (D10)
@@ -60,15 +60,15 @@ struct Unknown8155B0Struct	// NAME 1: neutral (D10)
 class SkillAbilityNamesDatabase	// NAME 2 builder: its sibling SkillNamesDatabase, skill_ability_names.cpp's __FILE__
 {
 public:
-	static void Unknown_814430();													// 0x814430 (SpaceClientClass::Unload_INIs)
+	static void Unload();													// 0x814430 (SpaceClientClass::Unload_INIs)	// NAME 3 agree qwen+sonnet; was Unknown_814430
 	static void Unknown_814620(const char *ini, const char *ex_ini);		// 0x814620 (SpaceClientClass's 'cskill_ability_t.ini', 'cskill_ability_ex_t.ini')
 	static int Unknown_815230();													// 0x815230 (_AllAbilities' size)
-	static int Unknown_815260(const std::string &name);						// 0x815260 (an ability by name, or -1)
+	static int Get_Ability_Index(const std::string &name);						// 0x815260 (an ability by name, or -1)	// NAME 3 agree qwen+sonnet; was Unknown_815260
 	static unsigned int Unknown_815300(const std::string &name);			// 0x815300 (a skill by name)
-	static Unknown815320Struct *Unknown_815320(int ability);					// 0x815320
-	static const Unknown8155B0Struct &Unknown_8155B0(int skill);			// 0x8155B0
-	static TextureClass *Unknown_815690(int ability, Vector3 *color);		// 0x815690
-	static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level);	// 0x815720
+	static Unknown815320Struct *Get_Ability(int ability);					// 0x815320	// NAME 3 agree qwen+sonnet; was Unknown_815320
+	static const Unknown8155B0Struct &Get_Skill_Abilities(int skill);			// 0x8155B0	// NAME 3 agree qwen+sonnet; was Unknown_8155B0
+	static TextureClass *Get_Ability_Icon(int ability, Vector3 *color);		// 0x815690	// NAME 3 agree qwen+sonnet; was Unknown_815690
+	static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level);	// 0x815720	// NAME 3 agree qwen+sonnet [string]
 
 private:
 	static void Unknown_814A30(INIClass &ini, const char *section, unsigned int &index, bool activated);	// 0x814A30

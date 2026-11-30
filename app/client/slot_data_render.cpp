@@ -19,7 +19,7 @@ class Unknown00Base { public: virtual void Unknown_00(); char Unknown04[0x14]; }
 class SlotDataClass : public Unknown00Base, public RefCountClass {};	// NAME 2 builder: 0x6A7310's FAIL_IF
 // What 0x6A90A0's callers (0x62DF90, 0x62EF80, 0x631000, 0x631270) pass: slots +0x90 and +0x94, +0x98 the data
 class Unknown6A90A0Item { public: char Unknown00[0xBC]; int Unknown_BC; };	// NAME 1: neutral (D10); NAME 1 [Unknown_BC]: the item's kind (0, 10; 1, 11; 7; 12, 13)
-class Unknown6A90A0Interface { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C(); virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C(); virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C(); virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C(); virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C(); virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C(); virtual Unknown6A90A0Item *Unknown_90(); virtual void *Unknown_94(); SlotDataClass *Get_Data() { return(Unknown98); } char Unknown04[0x94]; SlotDataClass *Unknown98; };	// NAME 1: neutral (D10); NAME 2 builder [iface]: its FAIL_IF
+class Unknown6A90A0Interface { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C(); virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C(); virtual void Unknown_50(); virtual void Unknown_54(); virtual void Unknown_58(); virtual void Unknown_5C(); virtual void Unknown_60(); virtual void Unknown_64(); virtual void Unknown_68(); virtual void Unknown_6C(); virtual void Unknown_70(); virtual void Unknown_74(); virtual void Unknown_78(); virtual void Unknown_7C(); virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C(); virtual Unknown6A90A0Item *Get_Item(); virtual void *Get_Skill(); SlotDataClass *Get_Data() { return(Data); } char Unknown04[0x94]; SlotDataClass *Data; };	// NAME 3 agree qwen+sonnet [iface 2 builder, Unknown6A90A0Interface 1 neutral, Unknown_00 1 neutral, Unknown_04 1 neutral, Unknown_08 1 neutral, Unknown_0C 1 neutral, Unknown_10 1 neutral, Unknown_14 1 neutral, Unknown_18 1 neutral, Unknown_1C 1 neutral, Unknown_20 1 neutral, Unknown_24 1 neutral, Unknown_28 1 neutral, Unknown_2C 1 neutral, Unknown_30 1 neutral, Unknown_34 1 neutral, Unknown_38 1 neutral, Unknown_3C 1 neutral, Unknown_40 1 neutral, Unknown_44 1 neutral, Unknown_48 1 neutral, Unknown_4C 1 neutral, Unknown_50 1 neutral, Unknown_54 1 neutral, Unknown_58 1 neutral, Unknown_5C 1 neutral, Unknown_60 1 neutral, Unknown_64 1 neutral, Unknown_68 1 neutral, Unknown_6C 1 neutral, Unknown_70 1 neutral, Unknown_74 1 neutral, Unknown_78 1 neutral, Unknown_7C 1 neutral, Unknown_80 1 neutral, Unknown_84 1 neutral, Unknown_88 1 neutral, Unknown_8C 1 neutral, Get_Data 1 neutral, Unknown04 1 neutral, Data 3 agree]; was Unknown_94: neutral (D10) / its FAIL_IF
 #include "inv_trade_render.h"
 
 
@@ -28,7 +28,7 @@ class Unknown6A90A0Interface { public: virtual void Unknown_00(); virtual void U
 
 // ro_funcs.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool a);	TextureClass *Unknown_4960C0(RenderObjClass *robj, int a);	// NAME 3 agree qwen+sonnet [robj, a 1 neutral, Unknown_496AE0 1 neutral, Unknown_4960C0 1 neutral]: neutral (D10) / neutral
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int a);	void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1: neutral (D10); NAME 1 [robj, texture, a, b]: neutral
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int a);	void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 3 agree qwen+sonnet [robj, texture, a 1 neutral, b 1 neutral, Unknown_495FD0 1 neutral, Unknown_496730 1 neutral]: neutral (D10) / neutral
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// NAME 1 neutral [a 1 neutral, b 1 neutral, c 1 neutral, robj 3 agree]: neutral (D10) / neutral
 
 void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *serial_string, std::string &string);	// NAME 1: neutral (D10)
@@ -38,7 +38,7 @@ SlotDataRenderClass::SlotDataRenderClass() :
 	SlotData(0),
 	Mesh(0),
 	Container(0),
-	Unknown1C(0),
+	BoneIndex(0),
 	Unknown20(-1),
 	Unknown24(0)
 {
@@ -124,12 +124,12 @@ bool SlotDataRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 
 		G_ASSERT(!loaded || (Container == loaded));
 		Container->Add_Ref();
-		Unknown1C = Container->Get_Sub_Object_Bone_Index(Mesh);
+		BoneIndex = Container->Get_Sub_Object_Bone_Index(Mesh);
 	} else {
 
 
 		G_ASSERT(false);
-		Unknown1C = 0;
+		BoneIndex = 0;
 	}
 
 	Unknown10 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("inv_blank01"));
@@ -137,7 +137,7 @@ bool SlotDataRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 	Mask = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("inv_blank01"));
 	if (Mask) {
 		Unknown_496AE0(Mask.Peek(), 0);
-		RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture("icon_mask.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
+		RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture("icon_mask.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));	// NAME 3 agree qwen+sonnet
 		if (texture) Unknown_495FD0(Mask.Peek(), texture.Peek(), 0);
 	}
 
@@ -173,7 +173,7 @@ SlotDataRenderClass::~SlotDataRenderClass()
 	REF_PTR_RELEASE(Mesh);
 	REF_PTR_RELEASE(Container);
 	REF_PTR_RELEASE(SlotData);
-	Unknown1C = 0;
+	BoneIndex = 0;
 }
 
 // 0x6A82F0
@@ -225,14 +225,14 @@ void SlotDataRenderClass::Update_Render(bool force)
 {
 	if (!force) return;
 
-	int slot = Get_Slot();
-	RefCountPtr<TextureClass> texture;
+	int slot = Get_Slot();	// NAME 3 agree qwen+sonnet
+	RefCountPtr<TextureClass> texture;	// NAME 3 agree qwen+sonnet
 	if (slot == -1) {
 		const char *name = Unknown_4C();
 		if (name && *name) texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 	} else {
 		texture = Create_NEW(Unknown_34());
-		Vector3 color;
+		Vector3 color;	// NAME 3 agree qwen+sonnet
 		if (Unknown_38(color)) Unknown_496110(Mesh, color.X, color.Y, color.Z);
 	}
 	if (texture) {
@@ -275,7 +275,7 @@ void SlotDataRenderClass::Unknown_6A8A40(TextureClass *texture)
 		Container->Remove_Sub_Object(Unknown10.Peek());
 		if (texture && Mesh) {
 			Unknown_495FD0(Unknown10.Peek(), texture, 0);
-			Container->Add_Sub_Object_To_Bone(Unknown10.Peek(), Unknown1C);
+			Container->Add_Sub_Object_To_Bone(Unknown10.Peek(), BoneIndex);
 		}
 	}
 }
@@ -289,7 +289,7 @@ void SlotDataRenderClass::Set_Mask(bool on)
 
 
 			FAIL_IF(Mask->Get_Container() != 0) return;
-			Container->Add_Sub_Object_To_Bone(Mask.Peek(), Unknown1C);
+			Container->Add_Sub_Object_To_Bone(Mask.Peek(), BoneIndex);
 		} else {
 			Container->Remove_Sub_Object(Mask.Peek());
 		}
@@ -351,7 +351,7 @@ void SlotDataRenderClass::Unknown_6A8D00(SlotDataRenderClass *icon)
 	RenderObjClass *his = icon->Container;
 	FAIL_IF(!his) return;
 
-	mine->Add_Sub_Object_To_Bone(his, Unknown1C);
+	mine->Add_Sub_Object_To_Bone(his, BoneIndex);
 	icon->Set_Sort_Level(Mesh->Get_Sort_Level() - 1);
 	icon->IsSubIcon = true;
 }
@@ -405,7 +405,7 @@ void SlotDataRenderClass::Add_Sub_Object(RenderObjClass *robj)
 	FAIL_IF(!container) return;
 
 	if (!robj->Get_Container()) {
-		container->Add_Sub_Object_To_Bone(robj, Unknown1C);
+		container->Add_Sub_Object_To_Bone(robj, BoneIndex);
 		robj->Set_Sort_Level(Mesh->Get_Sort_Level() - 1);
 	} else {
 		G_ASSERT(robj->Get_Container() == container);
@@ -447,8 +447,8 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, Ren
 
 	FAIL_IF(!iface) return(0);
 
-	Unknown6A90A0Item *item = iface->Unknown_90();
-	void *skill = iface->Unknown_94();
+	Unknown6A90A0Item *item = iface->Get_Item();
+	void *skill = iface->Get_Skill();
 	SlotDataRenderClass *render = NULL;
 
 	switch (kind) {

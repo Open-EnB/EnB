@@ -82,7 +82,7 @@ bool UISkillInfoClass::Unknown_94()
 	FAIL_IF(!SkillData) return false;
 	int skill = SkillRender->Get_Slot();
 	unsigned int level = SkillData->Skills.Get_Level(skill);
-	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Unknown_8155B0(skill);
+	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
 	int row = 0;
 	RefCountPtr<Unknown51C800Class> label;			// NAME 1 [label, robj, skill_sub, circle, icon, texture, color, id]: neutral
 	RefCountPtr<RenderObjClass> robj;
@@ -121,7 +121,7 @@ bool UISkillInfoClass::Unknown_94()
 			circle = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_circle"));
 			Unknown_496AE0(circle.Peek(), false);
 			icon = Create_Get(circle->Get_Sub_Object_By_Name("ICON"));
-			texture = Create_Get(SkillAbilityNamesDatabase::Unknown_815690(ability->Unknown10, &color));
+			texture = Create_Get(SkillAbilityNamesDatabase::Get_Ability_Icon(ability->Unknown10, &color));
 			Unknown_495FD0(icon.Peek(), texture.Peek(), 0);
 			Unknown_496110(icon.Peek(), color.X, color.Y, color.Z);
 			UnknownBC.push_back(new UISkillInfoAbilityClass(robj, circle, icon, font_group, ability->Unknown10));
@@ -241,15 +241,15 @@ bool UISkillInfoClass::Unknown_62CA20(SlotDataGadget *gadget)
 	if (gadget) {
 		SkillRender = Create_Peek(Unknown_6A7380(gadget));
 		FAIL_IF(!SkillRender) return false;
-		if (SkillRender->Unknown38) {
+		if (SkillRender->SlotType) {
 			SkillRender = NULL;
 			return false;
 		}
 		UnknownB0 = gadget;
-		SkillRender->Unknown38 = 1;
+		SkillRender->SlotType = 1;
 		return true;
 	} else if (SkillRender) {
-		SkillRender->Unknown38 = 0;
+		SkillRender->SlotType = 0;
 		SkillRender = NULL;
 		UnknownB0 = NULL;
 	}

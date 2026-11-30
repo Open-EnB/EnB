@@ -41,12 +41,12 @@ static float PCIconSize = 0.0f;					// 0xBE8788  // NAME 2: what it holds
 // @0x7BE640
 StarmapDataClass::StarmapDataClass(ClientObjectClass *co) :
 	RadarIconDataClass(co, NULL),
-	WorldPosition(0.0f, 0.0f, 0.0f),
+	LastPosition(0.0f, 0.0f, 0.0f),
 	Mesh(NULL),
 	Texture(NULL),
 	Radius(0.0f),
-	MeshSize(-1.0f),
-	Unknown38(false)
+	LastSize(-1.0f),
+	IsUnknownIcon(false)
 {
 	Set_Icon(Unknown_7BF4C0(co));
 	Peek_Client()->ObjectsChanged = true;
@@ -87,9 +87,9 @@ RefCountPtr<RenderObjClass> StarmapDataClass::Get_Render_Obj()
 bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &pos, const RefCountPtr<SceneClass> &scene)
 {
 	bool changed = false;
-	if (WorldPosition != pos) {
+	if (LastPosition != pos) {
 		changed = true;
-		WorldPosition = pos;
+		LastPosition = pos;
 	}
 	ClientObjectClass *co = Peek_Client_Object();
 
@@ -152,15 +152,15 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 	NavigationDataClass *nav = cache->Get_Navigation_Data();
 	if (nav) {
 		if (nav->Unknown0C) {
-			if (Unknown38) {
+			if (IsUnknownIcon) {
 				Set_Icon(Unknown_7BF4C0(co));
 				Peek_Client()->ObjectsChanged = true;
-				Unknown38 = false;
+				IsUnknownIcon = false;
 			}
-		} else if (!Unknown38) {
+		} else if (!IsUnknownIcon) {
 			Set_Icon("m_unknown");
 			Peek_Client()->ObjectsChanged = true;
-			Unknown38 = true;
+			IsUnknownIcon = true;
 		}
 	}
 	Get_Color();
@@ -176,7 +176,7 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 	}
 	Get_Icon_RObj()->Set_Transform(tm);
 	Position = position;
-	if (!Unknown38) {
+	if (!IsUnknownIcon) {
 		float s = size * Radius;
 		s = s + s;
 		if (Unknown_7BF630() < s) {
@@ -189,7 +189,7 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 			if (Mesh->Peek_Scene() == NULL) {
 				Mesh->Add(Get_Scene());
 			}
-			if (size != MeshSize) {
+			if (size != LastSize) {
 				float half = size * Radius;
 				Mesh->Resize(Unknown_B9F38C, Unknown_B9F390);
 				Mesh->Set_Texture(Texture.Peek());
@@ -201,7 +201,7 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 				Mesh->Vertex(neg, half, 0, 0.0f, 0.0f);
 				Mesh->Vertex(half, half, 0, 1.0f, 0.0f);
 				Mesh->End_Tri_Strip();
-				MeshSize = size;
+				LastSize = size;
 			}
 			if (!rotate_icon) {
 				tm.Rotate_Z(angle);
@@ -282,7 +282,7 @@ void StarmapDataClass::Create_Mesh()
 	Mesh = Create_NEW((DynamicMeshClass *)new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));
 	Mesh->Disable_Sort();
 	Mesh->Set_Sort_Level(4);
-	MeshSize = -1.0f;
+	LastSize = -1.0f;
 	robj->Set_Transform(old_tm);
 	}
 	}

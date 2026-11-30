@@ -30,14 +30,14 @@ public:
 	virtual bool Unknown_20();										// +0x20 0x6A4F40
 	virtual void Clear_Data();										// +0x24 0x6A4EA0	// NAME 5 thunk confirmed; was Unknown_24
 
-	int Get_Skill_Points();											// 0x6A47E0  // NAME 2: the client's field name 'RPGInfo.SkillPoints'
+	int Get_Skill_Points();											// 0x6A47E0  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPoints'
 	int Get_Skill_Powerup_Start();								// 0x6A48C0  // NAME 2: the client's field name 'RPGInfo.SkillPowerupStart'
-	int Get_Skill_Powerup_End();									// 0x6A4A00  // NAME 2: the client's field name 'RPGInfo.SkillPowerupEnd'
-	int Get_Skill_Powerup_Ability_Number();					// 0x6A4B40  // NAME 2: the client's field name 'RPGInfo.SkillPowerupAbilityNumber'
+	int Get_Skill_Powerup_End();									// 0x6A4A00  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPowerupEnd'
+	int Get_Skill_Powerup_Ability_Number();					// 0x6A4B40  // NAME 3 agree qwen+sonnet: the client's field name 'RPGInfo.SkillPowerupAbilityNumber'
 	float Unknown_6A4C20();											// how far the powerup has run, 0 to 1  // NAME 1: neutral (D10)
 
 	SkillDataPeekClass Skills;										// +0x50  // NAME 2: what it views
-	SkillAbilityDataPeekClass Abilities;						// +0xB0  // NAME 2: what it views
+	SkillAbilityDataPeekClass SkillAbilities;						// +0xB0  // NAME 3 agree qwen+sonnet; was Abilities: what it views
 };
 
 #endif //__SKILL_DATA_H

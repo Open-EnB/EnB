@@ -41,7 +41,7 @@ public:
 	void Unknown_664430();									// 0x664430 (hidden, detached, its slot gadgets dropped)
 	void Unknown_664500();									// 0x664500 (each shown slot gadget's level state)
 	int Unknown_6645A0(int level, bool arg);				// 0x6645A0 (onto 'FILL_BONE%02d', large or small)  // NAME 1 [level, arg]: neutral
-	void Unknown_6647F0();									// 0x6647F0 (hidden)
+	void Hide();									// 0x6647F0 (hidden)	// NAME 3 agree qwen+sonnet; was Unknown_6647F0
 	void Unknown_664890(bool on);							// 0x664890 (the 'I_BLANK_SEL' / 'co0101' texture)  // NAME 3 agree qwen+sonnet [on]: neutral
 	void Unknown_6649F0();									// 0x6649F0 (the level dots)
 	void Unknown_664AE0(int index, int state);				// 0x664AE0 (a dot's texture: 0 'IF_DOT00', 1 'IF_DOT01')  // NAME 1 [index, state]: neutral

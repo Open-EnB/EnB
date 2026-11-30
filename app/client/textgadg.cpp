@@ -38,7 +38,7 @@ TextGadgetClass *TextGadgetClass::_ActiveUI = NULL;
 **	the keys); Hidden holds a star per character for
 **	the password box. Slot +0x74 moves the input focus ('_ActiveUI', 0xBE66C0) and the keyboard's text mode
 **	(input.cpp's 0x42EE00, a bool here). Slot +0x2C takes the key events (mask 0x100) while active: tab to Next (or
-**	Unknown39 when none), enter, escape (Unknown3A), the rest to Edit (Unknown3B, Changed).
+**	Unknown39 when none), enter, escape (EscapePressed), the rest to Edit (TextChanged, Changed).
 **	UnknownTextGadgetClass (0x6AA810-0x6AB190): a FontSys (fontmanager.h, 0x4E8 bytes) named string_name on the model
 **	(or its top container), the box of the model's sub-object named by the style's Attach, a cursor
 **	(fontsys_cursor.cpp's FontSysCursor, 0x685680). 0x6AAD10 runs every frame: on Changed the text redrawn
@@ -53,16 +53,16 @@ TextGadgetClass *TextGadgetClass::_ActiveUI = NULL;
 TextGadgetClass::TextGadgetClass(int length, unsigned int flags, const char *chars) :
 	GadgetClass(0x100),
 	Edit(NULL),
-	Hidden(NULL),
-	Changed(false),
+	PasswordEdit(NULL),
+	Dirty(false),
 	Unknown39(false),
-	Unknown3A(false),
-	Unknown3B(false),
+	EscapePressed(false),
+	TextChanged(false),
 	Active(false),
 	Next(NULL)
 {
 	Edit = new StringEditClass(length, NULL, flags, chars);
-	Hidden = new StringEditClass(length, NULL, Unknown_B08CC4, NULL);
+	PasswordEdit = new StringEditClass(length, NULL, Unknown_B08CC4, NULL);
 }
 
 TextGadgetClass::~TextGadgetClass()
@@ -71,7 +71,7 @@ TextGadgetClass::~TextGadgetClass()
 		Unknown_74(false);
 	}
 	delete Edit;
-	delete Hidden;
+	delete PasswordEdit;
 }
 
 bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
@@ -95,13 +95,13 @@ bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 				case 0x1B:
 					SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 					Unknown_74(false);
-					Unknown3A = true;
+					EscapePressed = true;
 					break;
 				default:
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 					if (Edit->Process_Key(event)) {
-						Unknown3B = true;
-						Changed = true;
+						TextChanged = true;
+						Dirty = true;
 					}
 					break;
 			}
@@ -205,7 +205,7 @@ void TextGadgetClass::Unknown_6AA340(char *print, int s_size, int *cursorpos, bo
 	if (password) {
 		Unknown_6AA5F0();
 	}
-	char *text = (password ? Hidden : Edit)->Get_String();
+	char *text = (password ? PasswordEdit : Edit)->Get_String();
 	if (text != NULL) {
 		strncat(print, text, s_size - strlen(print) - 1);
 		*cursorpos += Edit->Cursor - Edit->String;
@@ -218,7 +218,7 @@ void TextGadgetClass::Unknown_6AA340(char *print, int s_size, int *cursorpos, bo
 
 void TextGadgetClass::Set_Text(const char *text, bool append)
 {
-	Changed = true;
+	Dirty = true;
 	if (!append) {
 		Edit->Clear();
 	}
@@ -235,8 +235,8 @@ void TextGadgetClass::Unknown_6AA5F0()
 		memset(stars, '*', len);
 	}
 	stars[len] = '\0';
-	Hidden->Clear();
-	Hidden->Insert(stars);
+	PasswordEdit->Clear();
+	PasswordEdit->Insert(stars);
 }
 
 int TextGadgetClass::Get_Text_Length()
@@ -251,7 +251,7 @@ char *TextGadgetClass::Get_Text()
 
 char *TextGadgetClass::Get_Hidden_Text()
 {
-	return(Hidden->Get_String(Hidden->Get_Length() + 1));
+	return(PasswordEdit->Get_String(PasswordEdit->Get_Length() + 1));
 }
 
 
@@ -293,14 +293,14 @@ void TextGadgetClass::Unknown_74(bool on)
 				_ActiveUI->Unknown_74(false);
 			}
 			_ActiveUI = this;
-			if (!Unknown3B) {
+			if (!TextChanged) {
 				Edit->Clear();
 			}
 		} else if (_ActiveUI == this) {
 			_ActiveUI = NULL;
 		}
 		Unknown_42EE00(Active);
-		Changed = true;
+		Dirty = true;
 	}
 }
 
@@ -390,8 +390,8 @@ void UnknownTextGadgetClass::Unknown_74(bool on)
 // tests read Flags through a this pointer local (test ecx, eax with Flags first, as in the client)
 void UnknownTextGadgetClass::Unknown_6AAD10()
 {
-	bool changed = Changed;
-	Changed = false;
+	bool changed = Dirty;
+	Dirty = false;
 	if (changed) { UnknownTextGadgetClass *self = this;	// NAME 1 [self]: neutral (D10)
 		RefCountPtr<Font32Bit> &font = Text->Font;
 		G_ASSERT(font);

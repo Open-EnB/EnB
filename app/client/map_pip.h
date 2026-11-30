@@ -28,7 +28,7 @@ class SimpleSceneClass;
 class CameraClass;
 class RenderObjClass;
 class UIViewClass;
-class StarmapPipSupportClass;
+class StarmapPIPLineClass;
 
 // The gadget a map PIP makes in slot +0x18: gd_pip_scene.h's GadgetPipSceneClass (0x66ACE0)
 #include "gd_pip_scene.h"
@@ -64,8 +64,8 @@ public:
 	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	bool Unknown40;										// +0x40
 	int SortLevel;										// +0x44	// NAME 3 agree qwen+sonnet; was Unknown44
-	RefCountPtr<StarmapPipSupportClass> Unknown48;		// +0x48 (arg's: 0x7C3AC0)
-	RefCountPtr<StarmapPipSupportClass> Unknown4C;		// +0x4C (arg's: 0x7C3AC0)
+	RefCountPtr<StarmapPIPLineClass> Unknown48;		// +0x48 (arg's: 0x7C3AC0)
+	RefCountPtr<StarmapPIPLineClass> Unknown4C;		// +0x4C (arg's: 0x7C3AC0)
 };
 
 #endif // __MAP_PIP_H

@@ -235,7 +235,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 			if (mask & 1) {
 				TargetSelectClass *targeting = sclient->Targeting;
 				FAIL_IF(!targeting) return(true);
-				targeting->Select_And_Set_Filter(hover);
+				targeting->Select_Object(hover);
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 			}
 		} else {

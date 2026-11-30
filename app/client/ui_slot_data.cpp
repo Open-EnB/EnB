@@ -48,7 +48,7 @@ public:
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
 	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Remove_Control_Keys(); virtual void Unknown_78();	// NAME 5 thunk confirmed [Remove_Control_Keys]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5)
+	virtual void Add_Keys(); virtual void Remove_Control_Keys(); virtual void Unknown_78();	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed]; was Unknown_70: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5) / was Set_Control_Keys
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C (InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	char Unknown04[0x38 - 0x04];
 	RefCountClass Ref;									// +0x38 (InterfaceClass's RefCountClass)  // NAME 1: neutral (D10)

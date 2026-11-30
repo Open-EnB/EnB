@@ -278,7 +278,7 @@ void LineDisplayInterface::Deactivate()
 
 
 
-void LineDisplayInterface::Unknown_70(ControlKeysManager *manager)
+void LineDisplayInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Add_Keys_To_List((ControlKeyListClass *)Unknown4C, std::string("Prev Ephemeral History"), (void *)1, 0);

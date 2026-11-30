@@ -39,7 +39,7 @@ public:
 	virtual void Deactivate();							// +0x5C 0x7C8440	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x7C8980 (per frame)
 	virtual bool Process_Input(int key);					// +0x68 0x7C8490  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x7C7B40 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x7C7B40 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x7C7EA0 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 
 	float Get_Frame() { return(Frame); }				// (the x87 load before the inlined 0x7C8E00)  // NAME 2: what it does

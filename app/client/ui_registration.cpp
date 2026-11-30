@@ -633,8 +633,8 @@ void RegistrationInterface::Unknown_5F2280()
 	Unknown_5FB0C0();
 	if (UnknownD4 == 0xC || UnknownD4 == 0xD) {
 		TextGadgetClass *gadget = UnknownF8[0x23].Gadget;
-		bool changed = gadget->Changed;
-		gadget->Changed = false;
+		bool changed = gadget->Dirty;
+		gadget->Dirty = false;
 		if (changed) {
 			if (gadget->Active) {
 				char *text = gadget->Get_Text();
@@ -657,7 +657,7 @@ void RegistrationInterface::Unknown_5F2280()
 				}
 				delete[] text;
 			}
-			gadget->Changed = true;
+			gadget->Dirty = true;
 		}
 	}
 	if (UnknownBC->Get_Unknown198()->Is_Unknown220() && Flags.UnknownC6) {
@@ -926,7 +926,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	gadget->Unknown_28(Layer);
 	gadget->Set_Text(text, 0);
 	gadget->Unknown5C = password;
-	gadget->Unknown3B = true;
+	gadget->TextChanged = true;
 	UnknownF8.insert(std::map<int, RegistrationTextStruct>::value_type(id, value));
 	Unknown64.Unknown_6870E0(gadget, 0x2F, View, true, false);
 	Unknown_5F2B20(id, name, NULL, 0, 0, false);
@@ -2534,8 +2534,8 @@ void RegistrationInterface::Unknown_5FB0C0()
 		return;
 	}
 	TextGadgetClass *gadget = UnknownF8[0x2B].Gadget;
-	bool changed = gadget->Changed;
-	gadget->Changed = false;
+	bool changed = gadget->Dirty;
+	gadget->Dirty = false;
 	if (!changed) {
 		return;
 	}
@@ -2558,7 +2558,7 @@ void RegistrationInterface::Unknown_5FB0C0()
 		}
 		gadget->Set_Text(number.c_str(), false);
 	}
-	gadget->Changed = true;
+	gadget->Dirty = true;
 }
 
 // @0x5FB330

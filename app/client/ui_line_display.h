@@ -83,7 +83,7 @@ public:
 	virtual void Deactivate();																// 0x5A6520	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();																// 0x5A69B0: shows the next line
 	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);								// 0x5A6550: registers the history keys
+	virtual void Add_Keys(ControlKeysManager *manager);								// 0x5A6550: registers the history keys	// NAME 3 agree qwen+sonnet; was Unknown_70
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5A7E80
 

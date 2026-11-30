@@ -325,7 +325,7 @@ bool ChatWindowInterface::Process_Input(int key)
 
 
 // 0x570510
-void ChatWindowInterface::Unknown_70(ControlKeysManager *manager)
+void ChatWindowInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -488,8 +488,8 @@ void ChatWindowInterface::Unknown_571470(bool force)
 	ChatGadgetClass *edit = Unknown_570F20();
 	if (edit != NULL) {
 		Unknown_5715F0(true, false);
-		bool changed = edit->Changed;
-		edit->Changed = false;
+		bool changed = edit->Dirty;
+		edit->Dirty = false;
 		if (changed || force) {
 			char buffer[512];
 			int cursorpos;

@@ -1886,7 +1886,7 @@ void GroupInterface::Update_Formation_Display()
 
 
 // 0x5985A0
-void GroupInterface::Unknown_70(ControlKeysManager *manager)
+void GroupInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {

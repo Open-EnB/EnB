@@ -359,7 +359,7 @@ void UIGroupFindClass::Unknown_59A290(int row)
 		ClientObjectClass *co = sclient->Find_Object(id);
 
 		FAIL_IF(!co) return;
-		targeting->Select_And_Set_Filter(co);
+		targeting->Select_Object(co);
 	}
 }
 

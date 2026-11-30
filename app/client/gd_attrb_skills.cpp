@@ -21,7 +21,7 @@ struct SkillLevelAvailabilityStruct { int Unknown00; int Unknown04; };	// NAME 1
 class SkillDataPeekClass	// NAME 1: neutral (D10), as ui_attrb_skills.cpp's
 {
 public:
-	bool Unknown_6A5470(int skill);	SkillLevelAvailabilityStruct &Get_Availability(int skill);	int Get_Level(int skill);	int Get_Max_Skill_Levels(int skill);	// NAME 1 [skill]: neutral
+	bool Unknown_6A5470(int skill);	SkillLevelAvailabilityStruct &Get_Availability(int skill);	int Get_Level(int skill);	int Get_Max_Skill_Levels(int skill);	// NAME 3 agree qwen+sonnet [skill 3 agree]: neutral
 };
 // ui_attrb_skills.cpp's list (0x62D710's answer); its reference count sits at +0x18 here
 class Unknown6A7A00Base { public: virtual void Unknown_00(); char Unknown04[0x14]; };	// NAME 1: neutral (D10)
@@ -38,11 +38,11 @@ public:
 
 
 
-struct Unknown815320Struct { char Unknown00[0x10]; int Unknown10; int Unknown14; unsigned int Unknown18; bool Unknown1C; unsigned int Get_18() { return(Unknown18); } };	// NAME 1: neutral (D10)
+struct Unknown815320Struct { char Unknown00[0x10]; int Unknown10; int Skill; unsigned int Unknown18; bool Unknown1C; unsigned int Get_18() { return(Unknown18); } };	// NAME 3 agree qwen+sonnet [Skill, Unknown815320Struct 1 neutral, Unknown00 1 neutral, Unknown10 1 neutral, Unknown18 1 neutral, Unknown1C 1 neutral, Get_18 1 neutral]; was Unknown14: neutral (D10)
 
 struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int Unknown10; };	// NAME 3 agree qwen+sonnet [Abilities]: its assert
-class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Unknown_815320(int ability); static const Unknown8155B0Struct &Unknown_8155B0(int skill); };	// NAME 1: neutral (D10)
-class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static const char *Unknown_818250(int skill); static const char *Unknown_8182A0(int skill, int level);	// as ui_attrb.cpp
+class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Get_Ability(int ability); static const Unknown8155B0Struct &Get_Skill_Abilities(int skill); };	// NAME 3 agree qwen+sonnet; was Unknown_815320: neutral (D10)
+class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static const char *Get_Skill_Description(int skill); static const char *Unknown_8182A0(int skill, int level);	// as ui_attrb.cpp	// NAME 3 agree qwen+sonnet [skill 3 agree]; was Unknown_818250
 	static unsigned int Unknown_8185C0(int skill, int index); };	// NAME 1: neutral (D10)
 bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &layer);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
@@ -238,10 +238,10 @@ int AttributeSkillsGadget::Unknown_663DF0(AttributeSkillsInterface *ui, int skil
 	AttachTo = ui->InterfaceMesh;
 
 	FAIL_IF(!AttachTo) return(-1);
-	SkillData = Create_Peek(ui->Unknown_62D710());
+	SkillData = Create_Peek(ui->Get_Skill_Data());
 	Unknown6C = skill;
 	Unknown100->Change_Text(SkillNamesDatabase::Unknown_818200(skill), 0);
-	const Unknown8155B0Struct &skill_a = SkillAbilityNamesDatabase::Unknown_8155B0(skill);
+	const Unknown8155B0Struct &skill_a = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
 	int count = 0;
 	Unknown110 = skill_a.Unknown10;
 	std::vector<Unknown815320Struct *>::const_iterator it = skill_a.Abilities.begin();
@@ -311,7 +311,7 @@ int AttributeSkillsGadget::Unknown_663DF0(AttributeSkillsInterface *ui, int skil
 // 0x664430
 void AttributeSkillsGadget::Unknown_664430()
 {
-	Unknown_6647F0();
+	Hide();
 	AttachTo = NULL;
 	SkillData = NULL;
 	Unknown6C = -1;
@@ -325,7 +325,7 @@ void AttributeSkillsGadget::Unknown_664500()
 	for (std::vector<SlotDataGadget *>::iterator it = SlotGadgets.begin(); it != SlotGadgets.end(); it++) {
 		SlotDataGadget *gadget = *it;
 		if (gadget->Is_Enabled()) {
-			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(Unknown_6A7380(gadget)->Get_34());
+			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(Unknown_6A7380(gadget)->Get_34());
 			bool on = ability->Get_18() <= (unsigned int)Unknown104;	// NAME 3 agree qwen+sonnet
 			if (on != gadget->ReportEvents) {
 				gadget->Unknown_670C90(on);
@@ -389,7 +389,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 
 
 			FAIL_IF(!skill_render) continue;
-			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Unknown_815320(skill_render->Get_34());
+			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(skill_render->Get_34());
 			gadget->Unknown_670C90(ability->Get_18() <= (unsigned int)Unknown104);
 		}
 	}
@@ -398,7 +398,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 }
 
 // 0x6647F0
-void AttributeSkillsGadget::Unknown_6647F0()
+void AttributeSkillsGadget::Hide()
 {
 	if (Is_Enabled()) {
 		Unknown_66B770Class::Enable(false);
@@ -477,7 +477,7 @@ void AttributeSkillsGadget::Unknown_664C60()
 			_snprintf(buffer, 256, "Unavailable %s\n\n", Unknown110 ? "Activated Skill" : "Passive Skill");
 		}
 		text = buffer;
-		SplitStringClass split(SkillNamesDatabase::Unknown_818250(Unknown6C), (float)TooltipWidth, 0);
+		SplitStringClass split(SkillNamesDatabase::Get_Skill_Description(Unknown6C), (float)TooltipWidth, 0);
 		for (unsigned int lp = 0; lp < split.Count(); lp++) {
 			text += split.Get(lp);
 			text += "\n";

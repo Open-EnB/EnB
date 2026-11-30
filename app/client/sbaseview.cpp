@@ -1343,7 +1343,7 @@ void StarbaseViewClass::Unknown_6A0EC0()
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
-		if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Unknown_515320() == 5) {
+		if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Mouse->Get_Cursor() == 5) {
 			y = WWMath::Min(1.0f, y + 0.02f);
 		} else {
 			y = WWMath::Max(0.0f, y - 0.01f);

@@ -275,7 +275,7 @@ void StarmapInterface::Unknown_54()
 }
 
 // @0x7C7B40
-void StarmapInterface::Unknown_70(ControlKeysManager *manager)
+void StarmapInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 

@@ -14,9 +14,9 @@
 namespace std { template<> inline hashtable<pair<std::string const, unsigned int >, std::string, hash<std::string >, _Select1st<pair<std::string const, unsigned int > >, equal_to<std::string >, allocator<unsigned int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, unsigned int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x42C650 (inpkeys.cpp's copy, the one the static initialiser 0x8143D0 calls)
 // skillnam.cpp's (not rebuilt yet)
 class SkillNamesDatabase { public: static int Max_Skill();	// NAME 5: 0x6A4F40's assert
-	static int Unknown_818170(const std::string &name);	// NAME 1: neutral (D10)
-	static int Unknown_818340(int skill, unsigned int level);	// NAME 1: neutral (D10)
-	static TextureClass *Unknown_818430(int skill); };	// NAME 1: neutral (D10)
+	static int Get_Skill_Index(const std::string &name);	// NAME 3 agree qwen+sonnet; was Unknown_818170: neutral (D10)
+	static int Get_Skill_Range(int skill, unsigned int level);	// NAME 3 agree qwen+sonnet; was Unknown_818340: neutral (D10)
+	static TextureClass *Get_Skill_Icon(int skill); };	// NAME 3 agree qwen+sonnet; was Unknown_818430: neutral (D10)
 // kv_util.cpp's
 bool Unknown_4BB3F0(KVTripleListClass &list, INIClass &ini, const char *section);	// NAME 1: neutral (D10)
 
@@ -27,7 +27,7 @@ int SkillAbilityNamesDatabase::_NumActivated;															// 0xBE8DF8  // NAME
 
 
 // 0x814430
-void SkillAbilityNamesDatabase::Unknown_814430()
+void SkillAbilityNamesDatabase::Unload()
 {
 	std::vector<Unknown815320Struct *>::iterator it;
 	for (it = _AllAbilities.begin(); it != _AllAbilities.end(); ++it) {
@@ -129,7 +129,7 @@ void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *sectio
 		sprintf(level_key, "Level_%d", level);
 		TPoint3D<float> color = ini.Get_Point("AbilityColors", level_key, white);
 		color = ini.Get_Point(name.c_str(), "Color", color);
-		unsigned int skill_index = SkillNamesDatabase::Unknown_818170(skill_name);
+		unsigned int skill_index = SkillNamesDatabase::Get_Skill_Index(skill_name);
 
 
 
@@ -156,7 +156,7 @@ int SkillAbilityNamesDatabase::Unknown_815230()
 }
 
 // 0x815260
-int SkillAbilityNamesDatabase::Unknown_815260(const std::string &name)
+int SkillAbilityNamesDatabase::Get_Ability_Index(const std::string &name)
 {
 	if (_AbilityIndex.find(name) == _AbilityIndex.end()) {
 		return(-1);
@@ -167,7 +167,7 @@ int SkillAbilityNamesDatabase::Unknown_815260(const std::string &name)
 // 0x815300
 unsigned int SkillAbilityNamesDatabase::Unknown_815300(const std::string &name)
 {
-	return(SkillNamesDatabase::Unknown_818170(name));
+	return(SkillNamesDatabase::Get_Skill_Index(name));
 }
 
 
@@ -178,7 +178,7 @@ unsigned int SkillAbilityNamesDatabase::Unknown_815300(const std::string &name)
 
 
 // 0x815320
-Unknown815320Struct *SkillAbilityNamesDatabase::Unknown_815320(int ability_idx)
+Unknown815320Struct *SkillAbilityNamesDatabase::Get_Ability(int ability_idx)
 {
 	static Unknown815320Struct null_ability("null", -1, -1, 0, false, NULL, 0, "");
 	if ((unsigned int)ability_idx < _AllAbilities.size()) {
@@ -199,7 +199,7 @@ Unknown815320Struct *SkillAbilityNamesDatabase::Unknown_815320(int ability_idx)
 }
 
 // 0x8155B0
-const Unknown8155B0Struct &SkillAbilityNamesDatabase::Unknown_8155B0(int skill)
+const Unknown8155B0Struct &SkillAbilityNamesDatabase::Get_Skill_Abilities(int skill)
 {
 	static Unknown8155B0Struct empty;
 	if ((unsigned int)skill >= _SkillAbilities.size()) {
@@ -209,14 +209,14 @@ const Unknown8155B0Struct &SkillAbilityNamesDatabase::Unknown_8155B0(int skill)
 }
 
 // 0x815690
-TextureClass *SkillAbilityNamesDatabase::Unknown_815690(int ability_idx, Vector3 *color)
+TextureClass *SkillAbilityNamesDatabase::Get_Ability_Icon(int ability_idx, Vector3 *color)
 {
 	FAIL_IF((unsigned int)ability_idx >= _AllAbilities.size()) return(NULL);
-	Unknown815320Struct *ability = Unknown_815320(ability_idx);
+	Unknown815320Struct *ability = Get_Ability(ability_idx);
 	if (color) {
-		*color = ability->Unknown20;
+		*color = ability->Color;
 	}
-	return(SkillNamesDatabase::Unknown_818430(ability->Unknown14));
+	return(SkillNamesDatabase::Get_Skill_Icon(ability->Skill));
 }
 
 
@@ -230,8 +230,8 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 		*string = "Error: Invalid skill index.";
 		return;
 	}
-	Unknown815320Struct *ability = Unknown_815320(ability_idx);
-	int range = SkillNamesDatabase::Unknown_818340(ability->Unknown14, level > ability->Unknown18 ? level : ability->Unknown18);
+	Unknown815320Struct *ability = Get_Ability(ability_idx);
+	int range = SkillNamesDatabase::Get_Skill_Range(ability->Skill, level > ability->Unknown18 ? level : ability->Unknown18);
 	char cost[64];
 	if (ability->EnergyCost >= 0) {
 		itoa(ability->EnergyCost, cost, 10);

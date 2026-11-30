@@ -221,12 +221,12 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 void StarbaseShipCustomizeInterface::Unknown_60()
 {
 	if (NameGadget) {
-		bool changed = NameGadget->Changed;
-		NameGadget->Changed = false;
+		bool changed = NameGadget->Dirty;
+		NameGadget->Dirty = false;
 		if (changed) {
 			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_Text());
 			Unknown_621500();
-			NameGadget->Changed = true;
+			NameGadget->Dirty = true;
 			Unknown_61F180();
 		}
 		NameGadget->Unknown_6AAD10();

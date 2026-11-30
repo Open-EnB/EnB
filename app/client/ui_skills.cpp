@@ -56,7 +56,7 @@ public:
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
 	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Unknown_70(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 5 thunk confirmed [Remove_Control_Keys]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5)
+	virtual void Add_Keys(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed]; was Unknown_70: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5) / was Set_Control_Keys
 	virtual void Partial_Deactivate(); virtual void Unknown_84(); virtual void Unknown_88();	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual UISkillInfoClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
 	char Unknown04[0xB0 - 0x04];
@@ -165,12 +165,12 @@ SlotDataGadget *UISkillsClass::Unknown_AC(RenderObjClass *robj, const int *slot)
 {
 	SlotDataGadget *gadget = SlotDataInterface::Unknown_AC(robj, slot);
 	SkillRenderClass *render = Unknown_6A7380(gadget);
-	if (render) render->Unknown38 = 2; else G_ASSERT(render);
+	if (render) render->SlotType = 2; else G_ASSERT(render);
 	return(gadget);
 }
 
 // 0x62D710
-SkillDataClass *UISkillsClass::Unknown_62D710()
+SkillDataClass *UISkillsClass::Get_Skill_Data()
 {
 	return(SlotData->Unknown_14());
 }
@@ -193,8 +193,8 @@ void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 	FAIL_IF(!skill_render) return;
 	SkillDataClass *data = skill_render->Peek_Skill_Data();
 	FAIL_IF(!data) return;
-	SkillAbilityDataPeekClass abilities = data->Abilities;
-	int ability = skill_render->Unknown34;
+	SkillAbilityDataPeekClass abilities = data->SkillAbilities;
+	int ability = skill_render->Ability;
 	if (ability != -1) {
 		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {
 			Client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
@@ -251,7 +251,7 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 				UIScutProxyGadgetClass *button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget();
 				if (button && ShortcutUI) {
 					SkillRenderClass *render = Unknown_6A7380((SlotDataGadget *)gadget->As_SlotDataGadget());
-					int ability = render->Unknown34;
+					int ability = render->Ability;
 					int slot = render->Get_Slot();
 					RenderObjGadgetClass *shortcut = ShortcutUI->Create_Shortcut(from_slot, button);
 					SkillRenderClass *new_render = Unknown_6A7380((SlotDataGadget *)shortcut->As_SlotDataGadget());
@@ -287,9 +287,9 @@ void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 // 0x62DC00
 bool UISkillsClass::Unknown_9C(int slot, bool arg)
 {
-	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Unknown_8155B0(slot);
+	const Unknown8155B0Struct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
 	if (abilities.NumActivatable) {
-		unsigned int level = Unknown_62D710()->Skills.Get_Level(slot);
+		unsigned int level = Get_Skill_Data()->Skills.Get_Level(slot);
 		for (std::vector<Unknown815320Struct *>::const_iterator it = abilities.Abilities.begin(); it != abilities.Abilities.end(); it++) {
 			if ((*it)->Unknown1C && (*it)->Unknown18 <= level) {
 				return(true);

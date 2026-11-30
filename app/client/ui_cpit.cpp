@@ -312,7 +312,7 @@ void CockpitInterface::Unknown_54()
 	UnknownDC->Unknown_5417D0(this);
 	UnknownDC->Unknown_54();
 	View->Unknown_6B4940(UnknownDC);
-	Unknown0E0 = Create_NEW(new UIAvatarDialogClass(sclient));
+	Unknown0E0 = Create_NEW(new AvatarDialogClass(sclient));
 	Unknown0E0->Unknown_54();
 	Unknown0E0->Unknown_7C(View, 0);
 
@@ -389,7 +389,7 @@ inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientCl
 class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
-	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0  // NAME 1 [name, channel]: cpacket.cpp's
+	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: cpacket.cpp's
 };
 extern SoundManagerClass *SoundManager;	// 0xBE82A4  // NAME 2: what it holds
 static std::string Unknown_BE5BD0("critical_hit_1.wav");	// 0xBE5BD0: the sound of an EMP hit (0x583DC0 plays it when inflicted is 3; initialiser 0x57D590)  // NAME 1: neutral (D10)
@@ -470,7 +470,7 @@ void CockpitInterface::Deactivate()
 }
 
 // 0x57F240
-void CockpitInterface::Unknown_70(ControlKeysManager *manager)
+void CockpitInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 
@@ -1099,7 +1099,7 @@ void CockpitInterface::Unknown_60()
 		Unknown13F = false;
 	}
 	if (Unknown0E4 && !Unknown0E0->Is_Active()) {
-		int choice = Unknown0E0->Unknown_553A40();
+		int choice = Unknown0E0->Get_Answer();
 		Unknown0E4 = false;
 		if (choice != -1) {
 			switch (choice) {
@@ -2034,9 +2034,9 @@ void CockpitInterface::Unknown_584690(IncapacitanceDetailsPacket *packet)
 	second.push_back(packet->Unknown178);
 	second.push_back(packet->Unknown188);
 	Unknown0E0->Unknown_552FC0(&packet->Desc);
-	Unknown0E0->Unknown_553370(packet->Unknown128);
-	Unknown0E0->Unknown_553500(first);
-	Unknown0E0->Unknown_5537A0(second);
+	Unknown0E0->Set_Text(packet->Unknown128);
+	Unknown0E0->Set_Answers(first);
+	Unknown0E0->Set_Replies(second);
 	Unknown0E0->Activate();
 	Unknown0E4 = true;
 }

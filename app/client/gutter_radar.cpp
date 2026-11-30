@@ -143,9 +143,9 @@ void GutterRadarClass::Update(RadarSystemDataCacheClass *entry)
 	float radius = co->Get_Radius();
 	bool on_screen = Project(pos, radius);
 	float icon_scale = Get_Icon_Scale(pos, radius); float scale = gdata->Update(Position, Size, on_screen, Scene, icon_scale);
-	if (co == Reticle08->Peek_Client_Object()) {
+	if (co == Reticle08->Get_Client_Object()) {
 		Reticle08->Update(Position, Size);
-	} else if (co == SecondaryReticle->Peek_Client_Object()) {
+	} else if (co == SecondaryReticle->Get_Client_Object()) {
 		SecondaryReticle->Update(Position, Size);
 	}
 	if (MouseTarget) {

@@ -33,17 +33,17 @@ public:
 	bool Unknown_6A5440();										// the list's Unknown70 > 1  // NAME 1: neutral (D10)
 	bool Unknown_6A5470(int skill);							// skill's Unknown70 > 1  // NAME 1: neutral (D10)
 
-	int Get_Level(int skill);									// 0x6A54B0  // NAME 2: the client's field name (0xB913DC)
-	DurationClass Get_Recycle_Time(int skill);				// 0x6A5520  // NAME 2: the client's field name (0xB913DC)
-	DurationClass Get_Last_Activation(int skill);			// 0x6A55B0  // NAME 2: the client's field name (0xB913DC)
-	SkillLevelAvailabilityStruct &Get_Availability(int skill);	// 0x6A5640  // NAME 2: the client's field name (0xB913DC)
-	std::string Get_Affiliations(int skill);				// 0x6A5730  // NAME 2: the client's field name (0xB913DC)
-	int Get_Quest_Only_Levels(int skill);					// 0x6A5970  // NAME 2: the client's field name (0xB913DC)
-	int Get_Max_Skill_Levels(int skill);					// 0x6A59E0  // NAME 2: the client's field name (0xB913DC)
+	int Get_Level(int skill);									// 0x6A54B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	DurationClass Get_Recycle_Time(int skill);				// 0x6A5520  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	DurationClass Get_Last_Activation(int skill);			// 0x6A55B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	SkillLevelAvailabilityStruct &Get_Availability(int skill);	// 0x6A5640  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	std::string Get_Affiliations(int skill);				// 0x6A5730  // NAME 3 agree qwen+sonnet [skill 3 agree]: the client's field name (0xB913DC)
+	int Get_Quest_Only_Levels(int skill);					// 0x6A5970  // NAME 3 agree qwen+sonnet [skill 3 agree]: the client's field name (0xB913DC)
+	int Get_Max_Skill_Levels(int skill);					// 0x6A59E0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
 
 protected:
 	DeltaContainer *Get_Skill(int skill);				// 0x6A5A50  // NAME 2: describes what it does
-	DeltaClass *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 2: describes what it does
+	DeltaClass *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet: describes what it does
 	void Update_Fields();										// 0x6A5BD0  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
@@ -141,7 +141,7 @@ protected:
 		return(T());
 	}
 
-	void *Owner;					// +0x00 the constructor's argument  // NAME 2: describes what it does
+	void *Owner;					// +0x00 the constructor's argument  // NAME 3 agree qwen+sonnet: describes what it does
 	AuxDataName Name;				// +0x04 'RPGInfo.Skills'  // NAME 2: describes what it does
 	DeltaContainer *List;	// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does

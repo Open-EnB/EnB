@@ -364,7 +364,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	}
 	Unknown0CA = true;
 	Disable_Buttons();
-	CharacterView->Unknown3A4->Unknown_760770(100000, true);
+	CharacterView->EnvironmentMapManager->Unknown_760770(100000, true);
 	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->Add(0, new LoginCallbackClass(this, function));
@@ -421,8 +421,8 @@ void LoginInterface::Unknown_60()
 			tab = true;
 		}
 	}
-	if (PasswordGadget->Unknown3A) {
-		PasswordGadget->Unknown3A = false;
+	if (PasswordGadget->EscapePressed) {
+		PasswordGadget->EscapePressed = false;
 		Unknown0AC = false;
 	} else if (tab || AccountMenu) {
 		Unknown0AC = false;
@@ -544,17 +544,17 @@ void LoginInterface::Unknown_5ADA50()
 		} else {
 			speech = "Welcome";
 		}
-		if (!TutorialManagerClass::Instance->Is_Completed(speech.c_str())) {
+		if (!TutorialManagerClass::TheTutorialManager->Is_Completed(speech.c_str())) {
 			CharacterView->Get_Unknown198()->Unknown_784C90(speech.c_str(), 0);
-			TutorialManagerClass::Instance->Set_Completed("Welcome");
-			TutorialManagerClass::Instance->Set_Completed("WelcomeReg");
+			TutorialManagerClass::TheTutorialManager->Set_Completed("Welcome");
+			TutorialManagerClass::TheTutorialManager->Set_Completed("WelcomeReg");
 		} else {
 			char name[64];
 			_snprintf(name, 64, "ReturningUser%d", time(NULL) % 3);
-			if (!TutorialManagerClass::Instance->Is_Completed(name)) {
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed(name)) {
 				CharacterView->Get_Unknown198()->Unknown_784C90(name, 1);
-				TutorialManagerClass::Instance->Set_Completed("ReturningUser0");
-				TutorialManagerClass::Instance->Set_Completed("ReturningUser1");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser0");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
 			Focus = 1;
 			PasswordGadget->Unknown_74(true);

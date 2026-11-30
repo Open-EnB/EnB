@@ -25,7 +25,7 @@ public:
 	void Set_Tilt(float tilt);							// 0x79BE60  // NAME 3 agree qwen+sonnet: the manager's
 	void Unknown_79BE90(bool arg);						// 0x79BE90  // NAME 1 [arg]: neutral
 	void Set_Elevation_Offset(float offset);			// 0x79BEC0  // NAME 3 agree qwen+sonnet: the manager's
-	void Unknown_79BEF0(bool hidden);					// 0x79BEF0 (SpaceClientClass::Init passes CameraMode == 0)  // NAME 3 agree qwen+sonnet [hidden]: what it passes to 0x6F3BF0
+	void Unknown_79BEF0(bool hidden);					// 0x79BEF0 (SpaceClientClass::Init passes CurrentCameraMode == 0)  // NAME 3 agree qwen+sonnet [hidden]: what it passes to 0x6F3BF0
 	void Set_Target_ID(int id);						// 0x79BF40 (the followed object's id)	// NAME 5 thunk probable [id 1]; was Unknown_79BF40
 	void Unknown_79BFC0(ClientObjectClass *obj, Quaternion *des_quat, Vector3 *des_pos);	// 0x79BFC0 (NOT EXACT)  // NAME 2 [des_quat, des_pos, obj]: its FAIL_IFs
 

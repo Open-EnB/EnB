@@ -32,7 +32,7 @@ TargetFindClass::~TargetFindClass()
 }
 
 // @0x7C3FB0
-ClientObjectClass *TargetFindClass::Select_Next(ClientObjectClass *co)
+ClientObjectClass *TargetFindClass::Select_Next_Unfiltered(ClientObjectClass *co)
 {
 	Filter = 0;
 	return(Select(Find_Next(co)));
@@ -59,7 +59,7 @@ ClientObjectClass *TargetFindClass::Find_Next(ClientObjectClass *co)
 }
 
 // @0x7C40E0
-ClientObjectClass *TargetFindClass::Select_Prev(ClientObjectClass *co)
+ClientObjectClass *TargetFindClass::Select_Prev_Unfiltered(ClientObjectClass *co)
 {
 	Filter = 0;
 	return(Select(FindPrev(co)));
@@ -115,7 +115,7 @@ ClientObjectClass *TargetFindClass::Select_Nearest_Attacking()
 // @0x7C42E0
 ClientObjectClass *TargetFindClass::Select_Nearest_100()
 {
-	Filter = TARGET_FIND_UNKNOWN_100;
+	Filter = TARGET_FIND_PVP;
 	return(Select(Find_Next(NULL)));
 }
 
@@ -198,7 +198,7 @@ ClientObjectClass *TargetFindClass::Select_Player()
 }
 
 // @0x7C44F0
-ClientObjectClass *TargetFindClass::Select_And_Set_Filter(ClientObjectClass *co)
+ClientObjectClass *TargetFindClass::Select_Object(ClientObjectClass *co)
 {
 	if (co) {
 		Filter = Get_Flags(co);
@@ -218,10 +218,10 @@ void TargetFindClass::Build_List(std::vector<TargetFindEntryStruct> &list)
 		ClientObjectClass *co = node->Get_Record();
 		if (co) {
 			if (co->Is_Targetable()) {
-				if (Filter ? Match_Filter(co) : true) {
+				if (Filter ? Matches_Filter(co) : true) {
 					TargetFindEntryStruct entry;
 					entry.Object = co;
-					float distance = Unknown_7E6130(player, co);
+					float distance = Get_Distance_Squared(player, co);
 					entry.Distance = distance;
 					list.push_back(entry);
 				}
@@ -264,7 +264,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 			flags |= TARGET_FIND_GROUP;
 		}
 		if (Client->Is_PVP_Attackable(co)) {
-			flags |= TARGET_FIND_UNKNOWN_100;
+			flags |= TARGET_FIND_PVP;
 		}
 	} else {
 		if (Get_Navigation_Data(co, false)) {
@@ -274,7 +274,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 		} else {
 			flags |= TARGET_FIND_NOT_AVATAR;
 			if (co->Relationship.Reaction >= 0 && co->Relationship.Reaction <= 1) {
-				flags |= TARGET_FIND_UNKNOWN_100;
+				flags |= TARGET_FIND_PVP;
 			} else {
 				flags |= TARGET_FIND_UNKNOWN_200;
 			}
@@ -297,7 +297,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 **	0xBE87E0 and its atexit) open the next object, target_reticle.cpp. TargetSelectClass (targeting.cpp, 0x7C6120, table
 **	0xB07134, SpaceClientClass +0x12A4) derives from this class.
 **
-**	Forms the bytes decide (Build_List 0x7C4530): 'Filter ? Match_Filter(co) : true' keeps the
+**	Forms the bytes decide (Build_List 0x7C4530): 'Filter ? Matches_Filter(co) : true' keeps the
 **	client's sete / test (|| folds them); a float local keeps the fstp after the pushes; the entry's
 **	empty constructor gives std::_Sort 0x7C4E30's temporaries (without one it falls on 0x75EA60's
 **	form); std::find with a pointer operator== is Find_Next's and Find_Prev's loop.

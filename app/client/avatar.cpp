@@ -42,7 +42,7 @@ static const char *Unknown_B9CD44[2] = { "L", "R" };	// NAME 1 [Unknown_B9CD44]:
 
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// NAME 3 agree qwen+sonnet [robj]
 void Unknown_496DB0(RenderObjClass *robj);
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index	// NAME 3 agree qwen+sonnet [texture, robj]
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)	// 0x496DB0 (ro_funcs: every LOD to its last, the sub-objects too)
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): the avatar's models
 // (body 0x77E9D0, head 0x77F000, weapon 0x77E0E0, accessory 0x77F960) load overbright (MODULATE2X), as FE_ROOM does
@@ -101,7 +101,7 @@ AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, Environme
 	  Unknown228(0.0f),
 	  Unknown22C(0.0f),
 	  Unknown230(true),
-	  Unknown231(false),
+	  IsHeadMode(false),
 	  Unknown232(false),
 	  Unknown233(true),
 	  Unknown234(0.0f),
@@ -1636,7 +1636,7 @@ void AvatarClass::Unknown_781EA0()
 		Unknown22C = 0.0f;
 		Unknown224 = Unknown_BDBB84(0, delay / 2);
 		Unknown_785480();
-	} else if (Unknown231) {
+	} else if (IsHeadMode) {
 		_snprintf(name, 0x20, "stand_still");
 	} else if (Unknown314 != 1) {
 		_snprintf(name, 0x20, "breathe1");
@@ -2507,7 +2507,7 @@ void AvatarClass::Unknown_1C4()
 	if (!Unknown36C) {
 		Set_Transform(Unknown330);
 	}
-	if (!Unknown231 && !Unknown232) {
+	if (!IsHeadMode && !Unknown232) {
 		if (Unknown208 == 0 && Unknown210 == 0 && Unknown230) {
 			Unknown22C += time;
 		}
@@ -2530,7 +2530,7 @@ void AvatarClass::Unknown_1C4()
 	if (Unknown2EC && (BodyObj == NULL || !BodyObj->Is_Hidden())) {
 		Unknown2F0 -= time;
 		if (Unknown2F0 < 0.0f) {
-			TutorialManagerClass::Instance->Start_Step(Unknown2EC);
+			TutorialManagerClass::TheTutorialManager->Start_Step(Unknown2EC);
 			Unknown2F0 = 60.0f;
 		}
 	}
@@ -2563,7 +2563,7 @@ void AvatarClass::Unknown_1C4()
 		}
 	}
 	if (MaskObj != NULL) {
-		if (TimeMgrClass::Get_Instance()->Is_Unknown_819280()) {
+		if (TimeManagerClass::Get_Instance()->Is_Halloween()) {
 			MaskObj->Set_Hidden(0);
 			HeadObj->Set_Hidden(1);
 		} else {
@@ -2730,24 +2730,24 @@ void AvatarClass::Unknown_784C90(const char *name, bool a)
 		return;
 	}
 	if (!a) {
-		if (TutorialManagerClass::Instance->Is_Completed(name)) {
+		if (TutorialManagerClass::TheTutorialManager->Is_Completed(name)) {
 			return;
 		}
-		TutorialManagerClass::Instance->Set_Completed(name);
+		TutorialManagerClass::TheTutorialManager->Set_Completed(name);
 	}
 	if (SpeechSound) {
 		SpeechSound->Stop(1);
 		SpeechSound = NULL;
 
 	}
-	TutorialManagerClass::Instance->Stop_Step();
+	TutorialManagerClass::TheTutorialManager->Stop_Step();
 	Unknown208 = 0;
 	Unknown214 = true;
 	if (Unknown2EC) {
 		delete Unknown2EC;
 		Unknown2EC = NULL;
 	}
-	TutorialManagerClass::Instance->Start_Step(name);
+	TutorialManagerClass::TheTutorialManager->Start_Step(name);
 	Unknown2F0 = 60.0f;
 	Unknown2EC = nstrdup(name);
 }
@@ -2760,7 +2760,7 @@ void AvatarClass::Unknown_784E00()
 		SpeechSound = NULL;
 	}
 
-	TutorialManagerClass::Instance->Stop_Step();
+	TutorialManagerClass::TheTutorialManager->Stop_Step();
 
 	Unknown208 = 0;
 	Unknown214 = true;
@@ -2770,7 +2770,7 @@ void AvatarClass::Unknown_784E00()
 	}
 }
 
-bool AvatarClass::Is_Tutorial_Done(const char *name) { return(TutorialManagerClass::Instance->Was_Just_Finished(name)); }	// 0x784EA0 (on one line: avatar.cpp's later asserts keep their lines)
+bool AvatarClass::Is_Tutorial_Done(const char *name) { return(TutorialManagerClass::TheTutorialManager->Was_Just_Finished(name)); }	// 0x784EA0 (on one line: avatar.cpp's later asserts keep their lines)
 
 // 0x784ED0
 void AvatarClass::Unknown_784ED0()
@@ -3122,7 +3122,7 @@ void AvatarClass::Unknown_7860A0()
 bool AvatarClass::Unknown_7860C0()
 {
 	if (Desc.Avatar_Type != 0) {
-		TutorialLineStruct *line = TutorialManagerClass::Instance->Next_Line();
+		TutorialLineStruct *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();
 		if (line) {
 			const char *text = line->Text;
 			Unknown_781760(text);

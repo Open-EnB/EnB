@@ -21,7 +21,7 @@ public:
 	virtual bool Update(float x, float y) = 0;			// +0x10 (drag_slot_data.cpp's 0x685380)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral]: what it does / the pointer's (0..1)
 	virtual float Get_Drag_Threshold();							// +0x14 0x685040 (0.0009: the squared distance a drag starts at)  // NAME 3 agree qwen+sonnet; was Threshold: what it returns
 	bool Update_Drag(float x, float y);					// 0x685060 (State 2 once past Threshold; the mouse hidden while dragging)  // NAME 2: what it does; NAME 1 [x, y]: as Update's
-	void Unknown_685190();								// 0x685190 (smouse.cpp: let go, +0x0C while State is set)
+	void Release();								// 0x685190 (smouse.cpp: let go, +0x0C while State is set)	// NAME 3 agree qwen+sonnet; was Unknown_685190
 
 	LoginUnknown18Class *Mouse;							// +0x04  // NAME 3 agree qwen+sonnet: the G_ASSERT's
 	Vector2 StartPosition;									// +0x08 (the mouse's position at Begin; constructor 0x684F20)  // NAME 3 agree qwen+sonnet; was Position: what it holds

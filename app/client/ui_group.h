@@ -89,7 +89,7 @@ public:
 	virtual void Unknown_54();							// 0x594040 (0x50C690 calls it after construction)
 	virtual void Unknown_60();							// 0x5944D0
 	virtual bool Process_Input(int key);					// 0x5946D0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Add_Keys(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 1 [view, arg]: what 0x50C690 passes
 	void Unknown_5954C0();								// 0x5954C0 (the destructor expands it: the NAMEnn_TSI03A styles hidden)

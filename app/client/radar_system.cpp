@@ -221,7 +221,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 				gdata->Remove_From_Scene();
 			}
 			if (show_starmap) {
-				starmap->Unknown_7C0620(&data_cache);
+				starmap->Update_Object(&data_cache);
 			} else if (sdata) {
 				sdata->Remove_From_Scene();
 			}

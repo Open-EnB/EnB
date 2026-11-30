@@ -31,7 +31,7 @@ static const char *Unknown_B7AD2C[10] = { "MORE", "SKILL", "TRADE", "EXIT", "ANS
 static const char *Unknown_B7AD54[10] = { "More_TLI01A_AV", "Skill_TLI01A_AV", "Trade_TLI01A_AV", NULL, "WRAP_Answer00_TLI01A_AV", "WRAP_Answer01_TLI01A_AV", "WRAP_Answer02_TLI01A_AV", "WRAP_Answer03_TLI01A_AV", "WRAP_Answer04_TLI01A_AV", NULL };	// NAME 1: neutral (D10)
 
 // 0x551FB0
-UIAvatarDialogClass::UIAvatarDialogClass(SpaceClientClass *client) :
+AvatarDialogClass::AvatarDialogClass(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("TLI01A", true), client),
 	Pip(NULL),
 	State(UI_CLOSED),
@@ -80,7 +80,7 @@ UIAvatarDialogClass::UIAvatarDialogClass(SpaceClientClass *client) :
 
 
 // 0x552310
-UIAvatarDialogClass::~UIAvatarDialogClass()
+AvatarDialogClass::~AvatarDialogClass()
 {
 	G_ASSERT(State == UI_CLOSED);
 	delete Pip;
@@ -104,10 +104,10 @@ UIAvatarDialogClass::~UIAvatarDialogClass()
 
 
 // 0x5524F0
-void UIAvatarDialogClass::Unknown_54()
+void AvatarDialogClass::Unknown_54()
 {
 	for (int id = 1; id < 10; id++) {
-		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD2C[id - 1]));
+		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD2C[id - 1]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
 		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
@@ -139,7 +139,7 @@ void UIAvatarDialogClass::Unknown_54()
 
 // NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first)
 // 0x552980
-void UIAvatarDialogClass::Activate()
+void AvatarDialogClass::Activate()
 {
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
@@ -172,7 +172,7 @@ void UIAvatarDialogClass::Activate()
 }
 
 // 0x552C20
-void UIAvatarDialogClass::Deactivate()
+void AvatarDialogClass::Deactivate()
 {
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
@@ -182,7 +182,7 @@ void UIAvatarDialogClass::Deactivate()
 }
 
 // 0x552C60
-void UIAvatarDialogClass::Unknown_60()
+void AvatarDialogClass::Unknown_60()
 {
 	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
 	if (Unknown0E0 && Pip->Unknown02C->Unknown220) {
@@ -192,7 +192,7 @@ void UIAvatarDialogClass::Unknown_60()
 }
 
 // 0x552CD0
-bool UIAvatarDialogClass::Process_Input(int key)
+bool AvatarDialogClass::Process_Input(int key)
 {
 	SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 	switch (key) {
@@ -207,14 +207,14 @@ bool UIAvatarDialogClass::Process_Input(int key)
 		case 8:
 		case 9:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_552D90(key - 5);
+			Select_Answer(key - 5);
 			return(true);
 	}
 	return(false);
 }
 
 // 0x552D90
-void UIAvatarDialogClass::Unknown_552D90(int answer)
+void AvatarDialogClass::Select_Answer(int answer)
 {
 	Answer = answer;
 	for (int i = 0; i < NUM_ANSWERS; i++) {
@@ -227,7 +227,7 @@ void UIAvatarDialogClass::Unknown_552D90(int answer)
 		reply->Set_Hidden(true);
 	}
 	if (!Replies[Answer].empty()) {
-		Unknown_553370(Replies[Answer].c_str());
+		Set_Text(Replies[Answer].c_str());
 		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = true;
 		Buttons[1]->Enable(true);
@@ -298,7 +298,7 @@ void UIAvatarDialogClass::Unknown_552D90(int answer)
 
 
 // 0x552FC0
-void UIAvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
+void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 {
 	AvatarRObj = Create_NEW(new AvatarClass(desc, 1, 0, Unknown_Inline_Env_Maps((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())));
 	FAIL_IF(!AvatarRObj) return;
@@ -321,7 +321,7 @@ void UIAvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 }
 
 // 0x553370
-void UIAvatarDialogClass::Unknown_553370(std::string text)
+void AvatarDialogClass::Set_Text(std::string text)
 {
 	Text = text;
 	RefCountPtr<RenderObjClass> talk = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TALK00"));
@@ -346,7 +346,7 @@ void UIAvatarDialogClass::Unknown_553370(std::string text)
 
 
 // 0x553500
-void UIAvatarDialogClass::Unknown_553500(std::vector<std::string> lines)
+void AvatarDialogClass::Set_Answers(std::vector<std::string> lines)
 {
 	int num = lines.size();
 	FAIL_IF(num > NUM_ANSWERS) num = NUM_ANSWERS;
@@ -365,7 +365,7 @@ void UIAvatarDialogClass::Unknown_553500(std::vector<std::string> lines)
 
 
 // 0x5537A0
-void UIAvatarDialogClass::Unknown_5537A0(std::vector<std::string> lines)
+void AvatarDialogClass::Set_Replies(std::vector<std::string> lines)
 {
 	int num = lines.size();
 	FAIL_IF(num > NUM_ANSWERS) num = NUM_ANSWERS;
@@ -378,7 +378,7 @@ void UIAvatarDialogClass::Unknown_5537A0(std::vector<std::string> lines)
 }
 
 // 0x553A40
-int UIAvatarDialogClass::Unknown_553A40()
+int AvatarDialogClass::Get_Answer()
 {
 	return(Answer);
 }

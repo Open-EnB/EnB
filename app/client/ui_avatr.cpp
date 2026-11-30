@@ -82,7 +82,7 @@ public:
 
 
 void Unknown_5860B0(float *weights, Vector2 uv);		// 0x5860B0 (cdecl)  // NAME 1 [Unknown_5860B0, weights, uv]: neutral (D10)
-extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [x, y, robj, u, v, color]: as gadget.cpp's / ro_funcs.cpp's
+extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, Unknown_BDBB84 1 neutral, x 1 neutral, y 1 neutral, u 1 neutral, v 1 neutral, color 1 neutral]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -184,12 +184,12 @@ public:
 	char Unknown1C0[0x1CD - 0x1C0];						// +0x1C0
 	bool Unknown1CD;	void Set_Unknown1CD(bool on) { Unknown1CD = on; }	// +0x1CD (Unknown1CC[1]; 0x554E80 sets it through the inline setter: the client's eax)  // NAME 1 [Set_Unknown1CD]: neutral (D10)
 	char Unknown1CE[0x3A4 - 0x1CE];						// +0x1CE
-	EnvironmentMapManagerClass *Unknown3A4;	EnvironmentMapManagerClass *Peek_Unknown3A4() { return(Unknown3A4); }	// +0x3A4 'envmaps.ini' (0x559010 / 0x5591E0 read it through the inline getter)  // NAME 1 [Peek_Unknown3A4]: neutral (D10)
+	EnvironmentMapManagerClass *EnvironmentMapManager;	EnvironmentMapManagerClass *Peek_Unknown3A4() { return(EnvironmentMapManager); }	// +0x3A4 'envmaps.ini' (0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet [EnvironmentMapManager, Peek_Unknown3A4 1 neutral]; was Unknown3A4: neutral (D10)
 };
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, unknown 1 neutral]: as ui_manu.cpp's
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -349,10 +349,10 @@ public:
 	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: what 0x559900 passes
 	void Unknown_585C90();								// 0x585C90 (the next choice: the odd ids)
 	void Unknown_585CC0();								// 0x585CC0 (the previous choice: the even ids)
-	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 1 [choice]: neutral
+	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice]: neutral
 	void Unknown_585D10();								// 0x585D10 (+0x20: how many choices exist)
 	char Unknown00[0x18];								// +0x00
-	int Unknown18;	int Get_Unknown18() { return(Unknown18); }	// +0x18 (the choice; 0x559010 / 0x5591E0 read it through the inline getter)  // NAME 1 [Get_Unknown18]: neutral (D10)
+	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the choice; 0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
 	char Unknown1C[0x20 - 0x1C];						// +0x1C
 	int Unknown20;	int Get_Unknown20() { return(Unknown20); }	// +0x20 (how many head types 0x558170 picks from; 0x557290 reads it through the inline getter)  // NAME 1 [Get_Unknown20]: neutral (D10)
 };
@@ -607,9 +607,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	Update_Gender_Text();
 	Unknown_556B20(0);
 	Unknown08C->Stop_Speech();
-	if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationIntro")) {
+	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationIntro")) {
 		Unknown08C->Queue_Speech("1492_00_347se.mp3"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();
-		TutorialManagerClass::Instance->Set_Completed("AvatarCreationIntro");
+		TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationIntro");
 	}
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -703,11 +703,11 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown08C->Stop_Speech();
-			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationHead")) {
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationHead")) {
 				Unknown08C->Queue_Speech("1492_00_351se.mp3");
 				Unknown08C->Queue_Speech("1492_00_352se.mp3");
 				Unknown08C->Queue_Speech("1492_00_353se.mp3");
-				TutorialManagerClass::Instance->Set_Completed("AvatarCreationHead");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationHead");
 			}
 			return(true);
 		case 3:
@@ -715,11 +715,11 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_55B650();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown08C->Stop_Speech();
-			if (!TutorialManagerClass::Instance->Is_Completed("AvatarCreationBody")) {
+			if (!TutorialManagerClass::TheTutorialManager->Is_Completed("AvatarCreationBody")) {
 				Unknown08C->Queue_Speech("1492_00_355se.mp3");
 				Unknown08C->Queue_Speech("1492_00_356se.mp3");
 				Unknown08C->Queue_Speech("1492_00_357se.mp3");
-				TutorialManagerClass::Instance->Set_Completed("AvatarCreationBody");
+				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationBody");
 			}
 			return(true);
 		case 0xF:
@@ -766,34 +766,34 @@ bool AvatarCreationInterface::Process_Input(int key)
 			Unknown_5591E0(2);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x16:
-			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Unknown18()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+			Unknown2DC->Unknown_585CC0(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x17:
-			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Unknown18()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
+			Unknown2DC->Unknown_585C90(); desc->Unknown_77F000(Unknown2DC->Get_Value()); desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x18:
-			Unknown2E8->Unknown_585CC0(); desc->Unknown_7857D0(Unknown2E8->Get_Unknown18());
+			Unknown2E8->Unknown_585CC0(); desc->Unknown_7857D0(Unknown2E8->Get_Value());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x19:
-			Unknown2E8->Unknown_585C90(); desc->Unknown_7857D0(Unknown2E8->Get_Unknown18());
+			Unknown2E8->Unknown_585C90(); desc->Unknown_7857D0(Unknown2E8->Get_Value());
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1A:
-			Unknown2EC->Unknown_585CC0(); desc->Unknown_7859F0(Unknown2EC->Get_Unknown18()); Unknown_55B2D0();
+			Unknown2EC->Unknown_585CC0(); desc->Unknown_7859F0(Unknown2EC->Get_Value()); Unknown_55B2D0();
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1B:
-			Unknown2EC->Unknown_585C90(); desc->Unknown_7859F0(Unknown2EC->Get_Unknown18()); Unknown_55B2D0();
+			Unknown2EC->Unknown_585C90(); desc->Unknown_7859F0(Unknown2EC->Get_Value()); Unknown_55B2D0();
 			Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1C:
-			Unknown2F0->Unknown_585CC0(); desc->Unknown_77FCE0(Unknown2F0->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
+			Unknown2F0->Unknown_585CC0(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1D:
-			Unknown2F0->Unknown_585C90(); desc->Unknown_77FCE0(Unknown2F0->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
+			Unknown2F0->Unknown_585C90(); desc->Unknown_77FCE0(Unknown2F0->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1E:
-			Unknown2F4->Unknown_585CC0(); desc->Unknown_77FC90(Unknown2F4->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
+			Unknown2F4->Unknown_585CC0(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x1F:
-			Unknown2F4->Unknown_585C90(); desc->Unknown_77FC90(Unknown2F4->Get_Unknown18(), 1); TheDX8MeshRenderer.Invalidate();
+			Unknown2F4->Unknown_585C90(); desc->Unknown_77FC90(Unknown2F4->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Unknown_780810(Unknown08C->Peek_Unknown3A4()); Unknown094->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		case 0x20:
 		case 0x21:
@@ -1005,7 +1005,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
 			avatar->Unknown214 = true; }
 			break;
 		case 1:
@@ -1020,7 +1020,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(true);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = true;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = true;
 			avatar->Unknown214 = true; }
 			break;
 		case 2:
@@ -1034,7 +1034,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Set_Near_View(false);
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
-			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Unknown231 = false;
+			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->IsHeadMode = false;
 			avatar->Unknown214 = true; } frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek(); frame.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (5 too few)
 			break;
 	}
@@ -1453,7 +1453,7 @@ void AvatarCreationInterface::Unknown_559010(int dir)
 		Unknown_559010(dir);
 		return;
 	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Unknown18(), true);
+	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Value(), true);
 	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
 	Unknown094->Unknown_84(desc);
 }
@@ -1467,7 +1467,7 @@ void AvatarCreationInterface::Unknown_5591E0(int dir)
 	} else {
 		Unknown2E4->Unknown_585C90();
 	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Unknown18(), true);
+	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Value(), true);
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	desc->Unknown_780810(Unknown08C->Peek_Unknown3A4());
 	Unknown094->Unknown_84(desc);

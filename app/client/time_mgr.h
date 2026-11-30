@@ -16,22 +16,22 @@
 
 #include <time.h>
 
-class TimeMgrClass	// NAME 2 d24: D24, the client's file time_mgr.cpp
+class TimeManagerClass	// NAME 3 agree qwen+sonnet; was TimeMgrClass: (2 d24) / D24, the client's file time_mgr.cpp
 {
 public:
-	TimeMgrClass() : Time(0), Dirty(true), Result(false) {}
-	virtual ~TimeMgrClass();
+	TimeManagerClass() : Time(0), Dirty(true), IsHalloween(false) {}
+	virtual ~TimeManagerClass();
 
-	static TimeMgrClass *Get_Instance();	// 0x8190D0  // NAME 2: a local static's address
+	static TimeManagerClass *Get_Instance();	// 0x8190D0  // NAME 3 agree qwen+sonnet: a local static's address
 
 	void Set_Time(time_t time);																// 0x8191B0  // NAME 2: describes what it does
 	bool In_Date_Range(int month1, int day1, int hour1, int month2, int day2, int hour2);	// 0x8191E0  // NAME 2: describes what it does
-	bool Is_Unknown_819280();																	// 0x819280, in 30 Oct 17:00 - 3 Nov 17:00 (Halloween?)  // NAME 1: neutral (D10)
+	bool Is_Halloween();																	// 0x819280, in 30 Oct 17:00 - 3 Nov 17:00 (Halloween?)  // NAME 3 agree qwen+sonnet; was Is_Unknown_819280: neutral (D10)
 
 private:
 	time_t Time;	// +0x04  // NAME 2: 0x8191E0's gmtime
-	bool Dirty;		// +0x08  // NAME 2: Result is out of date
-	bool Result;	// +0x09  // NAME 2: 0x819280's cached answer
+	bool Dirty;		// +0x08  // NAME 3 agree qwen+sonnet: Result is out of date
+	bool IsHalloween;	// +0x09  // NAME 3 agree qwen+sonnet; was Result: 0x819280's cached answer
 };
 
 #endif

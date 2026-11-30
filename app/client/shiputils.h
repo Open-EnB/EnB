@@ -31,7 +31,7 @@ void Play_State_Animation(RenderObjClass *robj, int state, float fraction);	// 0
 
 // The engines' glow: 'exhaust*' bones' objects shown or hidden, 'eng#' bones given 'p-eng1'..'p-eng4' first;
 // recursive over the sub-objects
-void Set_Engine_Glow(RenderObjClass *robj, bool on);	// 0x810750 (cdecl; FAIL_IF '!robj' l.537)  // NAME 1 [robj, on]: what it does with them
+void Set_Engine_Glow(RenderObjClass *robj, bool on);	// 0x810750 (cdecl; FAIL_IF '!robj' l.537)  // NAME 3 agree qwen+sonnet [robj 1 neutral, on 1 neutral]: what it does with them
 
 // The damage particles on the bones: 'part0q<0..3>' by the four quadrants' levels, 'tractor' / '~weap_' by the hull's
 // (0 no change, 1 cleared, 2-4 smoke / sparks / fire); recursive; ends the client's effect effect_id and returns 0, else effect_id

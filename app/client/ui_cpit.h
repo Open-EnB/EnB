@@ -81,7 +81,7 @@ class UICpitInvClass;
 
 
 
-#include "ui_avatar_dialog.h"	// UIAvatarDialogClass: what +0xE0 holds (0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
+#include "ui_avatar_dialog.h"	// AvatarDialogClass: what +0xE0 holds (0x1B4 bytes, constructor 0x551FB0; the incapacitance question)
 
 
 
@@ -110,7 +110,7 @@ public:
 	virtual void Deactivate();							// 0x57F1B0 (the main view's 0x5141E0 / 0x514220)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x581670
 	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 1 [key]: the base's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Add_Keys(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x57F010  // NAME 1 [view, arg]: the base's
 	void Unknown_581CE0(InterfaceClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 1 [ui]: what it compares
@@ -146,7 +146,7 @@ public:
 	ScannerInterface *Scan;									// +0xD4 (0x1B0 bytes, 0x60D800; the main view's 0x5136A0 returns it, 0x513630 calls 0x60E540 on it)  // NAME 2 d24: its file's (ui_scan.cpp)
 	int Unknown0D8;										// +0xD8
 	ShortcutInterface *UnknownDC;								// +0xDC (0xB8 bytes, 0x610570; the main view's 0x514400 returns it)
-	RefCountPtr<UIAvatarDialogClass> Unknown0E0;				// +0xE0 (0x1B4 bytes, 0x551FB0)
+	RefCountPtr<AvatarDialogClass> Unknown0E0;				// +0xE0 (0x1B4 bytes, 0x551FB0)
 	bool Unknown0E4;									// +0xE4 (0x584A20 clears it)
 	int Unknown0E8;										// +0xE8
 	char Unknown0EC[0xF4 - 0xEC];						// +0xEC

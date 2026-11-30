@@ -453,7 +453,7 @@ void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x694BE0
-void PDAInterface::Unknown_70(ControlKeysManager *manager)
+void PDAInterface::Add_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Add_Keys_To_List(&Unknown4C, std::string("Toggle Ping"), (void *)6, 0);

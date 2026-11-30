@@ -23,7 +23,7 @@ private:
 };
 bool Full_Path_File_Exists(char const *file_name);								// 0x6B6880 (wnd_file.cpp)
 
-TutorialManagerClass *TutorialManagerClass::Instance;
+TutorialManagerClass *TutorialManagerClass::TheTutorialManager;
 
 TutorialStepStruct::~TutorialStepStruct()
 {
@@ -157,7 +157,7 @@ TutorialManagerClass::~TutorialManagerClass()
 
 void TutorialManagerClass::Set_Instance(TutorialManagerClass *manager)
 {
-	Instance = manager;
+	TheTutorialManager = manager;
 }
 
 
@@ -233,7 +233,7 @@ TutorialStepStruct *TutorialManagerClass::Find(const char *name)
 	return (*i).second;
 }
 
-TutorialLineStruct *TutorialManagerClass::Next_Line()
+TutorialLineStruct *TutorialManagerClass::Get_Next_Line()
 {
 	if (CurrentStep == 0) {
 		return 0;
@@ -436,12 +436,12 @@ void TutorialManagerClass::Reload()
 **	caller, inlined where used), the manager's constructor 0x6AC600 (the table built as Steps(100)), the
 **	destructor 0x6ACD10, Set_Instance 0x6ACF30 (0xBE66C8), Start_Step 0x6ACF50, Stop_Step 0x6AD080,
 **	Set_Completed 0x6AD0A0, Is_Completed 0x6AD120, Was_Just_Finished 0x6AD1A0, Find 0x6AD230 (no caller;
-**	identical bytes to buff_database.cpp's 0x677660), Next_Line 0x6AD350, Write_Completed_File 0x6AD3E0
+**	identical bytes to buff_database.cpp's 0x677660), Get_Next_Line 0x6AD350, Write_Completed_File 0x6AD3E0
 **	and Read_Completed_File 0x6AD4B0 (tutorial.dat through wnd_file.cpp's StandardFileClass), Reload
 **	0x6AD7B0 (no caller). The loaders read sections TUTORIAL-0, TUTORIAL-1, ... until one is missing, and
 **	in each the entries Speech0/Text0, Speech1/Text1, ... until a Speech%d is missing; the reports sit on
 **	the client's lines 94 / 114 (constructor), 190 (Start_Step) and 382 / 402 (Reload) (D25). Forms as
 **	in buff_database.cpp: the indices outside their loops, incremented after an inner block; the
 **	duplicate test first. Callers: 0x526DE0 (new, Set_Instance, delete), 0x783B50 / 0x784C90 (Start_Step,
-**	Next_Line, Stop_Step), 31 callers each of Set_Completed and Is_Completed.
+**	Get_Next_Line, Stop_Step), 31 callers each of Set_Completed and Is_Completed.
 */

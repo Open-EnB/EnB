@@ -108,7 +108,7 @@ bool SMouseDragClass::Cancel()
 	if (State != STATE_INACTIVE) {
 		State = STATE_INACTIVE;
 		if (Mouse) {
-			Mouse->Unknown_5155A0(this);
+			Mouse->End_Drag(this);
 			Mouse->Unknown_515400();
 		}
 		return(true);
@@ -117,7 +117,7 @@ bool SMouseDragClass::Cancel()
 }
 
 // 0x685190
-void SMouseDragClass::Unknown_685190()
+void SMouseDragClass::Release()
 {
 	if (State != STATE_INACTIVE) {
 		Cancel();

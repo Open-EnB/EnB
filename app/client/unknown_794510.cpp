@@ -28,7 +28,7 @@ void CameraController01Class::Start()
 void CameraController01Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	Client->CameraManager->Get_Player_Chase_Camera_Module()->Update_Camera(pos, rot);
-	if (!Unknown0C && Client->CameraMode) {
+	if (!Unknown0C && Client->CurrentCameraMode) {
 		*mode = 1;
 	} else {
 		*mode = 2;

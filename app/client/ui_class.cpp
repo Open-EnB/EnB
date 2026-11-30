@@ -248,12 +248,12 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	CharacterView->Unknown_67C440(Unknown_B7DB60[Unknown8C].Race, 1);
 	Unknown_5779D0();
 	Unknown_576A80();
-	CharacterView->Unknown3A4->Unknown_760770(100000, 1);
+	CharacterView->EnvironmentMapManager->Unknown_760770(100000, 1);
 	CharacterView->Stop_Speech();
 
-	if (!TutorialManagerClass::Instance->Is_Completed("ClassSelectionIntro")) {
+	if (!TutorialManagerClass::TheTutorialManager->Is_Completed("ClassSelectionIntro")) {
 		Unknown_Dialog("1492_00_328se.mp3");
-		TutorialManagerClass::Instance->Set_Completed("ClassSelectionIntro");
+		TutorialManagerClass::TheTutorialManager->Set_Completed("ClassSelectionIntro");
 	}
 
 	bool back = LoginTask->Previous_Step == 4; if (!back && Unknown8C == 0) {
@@ -266,7 +266,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->connect(NULL, new UIClassCallbackClass(this, function));
 
-	CharacterViewClass *cv = CharacterView; cv->Unknown30->Unknown0F = true;
+	CharacterViewClass *cv = CharacterView; cv->Unknown30->NoDelayScale = true;
 }
 
 

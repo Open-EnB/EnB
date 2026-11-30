@@ -80,9 +80,9 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 
 // skillnam.cpp's, as far as this file calls them (cdecl)
 class SkillNamesDatabase { public: static int Max_Skill();	// 0x818590 (skillnam.h's)
-	static const char *Unknown_8184D0(int skill);	// 0x8184D0: 'Combat', 'Trade' or 'Explore'  // NAME 1: neutral (D10)
+	static const char *Get_Category(int skill);	// 0x8184D0: 'Combat', 'Trade' or 'Explore'  // NAME 3 agree qwen+sonnet; was Unknown_8184D0: neutral (D10)
 	static const char *Unknown_818200(int skill);					// 0x818200: the skill's name  // NAME 1: neutral (D10)
-	static const char *Unknown_818250(int skill);					// 0x818250: its description  // NAME 1: neutral (D10)
+	static const char *Get_Skill_Description(int skill);					// 0x818250: its description  // NAME 3 agree qwen+sonnet; was Unknown_818250: neutral (D10)
 	static const char *Unknown_8182A0(int skill, int level);		// 0x8182A0: a level's detail  // NAME 1: neutral (D10)
 	static const char *Unknown_818640(int skill, int index); };	// 0x818640: not yet trained  // NAME 1: neutral (D10)
 
@@ -104,15 +104,15 @@ const char *Unknown_82F3C0(int index);				// chartemplate.cpp's 0x82F3C0 (the cl
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's
-template<class C> inline C *Unknown_Find(DeltaContainer *root, const char *name, bool all) { return(all ? Unknown_Find_Valid<C>(root, name) : Unknown_Find_Changed<C>(root, name)); }	// NAME 1: neutral (D10)
+template<class C> inline C *Unknown_Find(DeltaContainer *root, const char *name, bool all) { return(all ? Unknown_Find_Valid<C>(root, name) : Unknown_Find_Changed<C>(root, name)); }	// NAME 1 neutral [all 3 agree]: neutral (D10)
 template<class C> inline C *Unknown_Find_ValidR(DeltaContainer *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): the root by reference: the root by reference (0x547E40 reads it again after the AuxDataName)
 template<class C> inline C *Unknown_Find_ChangedR(DeltaContainer *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10): the root by reference: the root by reference (0x547E40 reads it again after the AuxDataName)
-template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const char *name, bool all) { return(all ? Unknown_Find_ValidR<C>(root, name) : Unknown_Find_ChangedR<C>(root, name)); }	// NAME 1: neutral (D10): the root by reference
+template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const char *name, bool all) { return(all ? Unknown_Find_ValidR<C>(root, name) : Unknown_Find_ChangedR<C>(root, name)); }	// NAME 1 neutral [all 3 agree]: neutral (D10): the root by reference
 
 // @0x546A80
-Unknown546A80Class::Unknown546A80Class(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
+AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
 	InterfaceClass((LineDisplayClientClass *)client),
-	Unknown84(mesh),
+	TabMesh(mesh),
 	Experience(NULL),
 	AvatarPip(NULL),
 	UnknownAC(false)
@@ -120,7 +120,7 @@ Unknown546A80Class::Unknown546A80Class(SpaceClientClass *client, RefCountPtr<Ren
 }
 
 // @0x546B50
-Unknown546A80Class::~Unknown546A80Class()
+AttributesPanelClass::~AttributesPanelClass()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
@@ -141,7 +141,7 @@ Unknown546A80Class::~Unknown546A80Class()
 }
 
 // @0x546DD0
-void Unknown546A80Class::Unknown_54()
+void AttributesPanelClass::Unknown_54()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
@@ -152,36 +152,36 @@ void Unknown546A80Class::Unknown_54()
 	}
 	AvatarPip = new AvatarPipClass;
 	Unknown90 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_NAME_ATT", InterfaceMesh.Peek()));
-	Unknown94 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_LEVEL_ATT", InterfaceMesh.Peek()));
-	Unknown98 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CLASS_NAME_ATT", InterfaceMesh.Peek()));
-	Unknown9C = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_RANK_ATT", InterfaceMesh.Peek()));
-	UnknownA0 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CREDITS_ATT", InterfaceMesh.Peek()));
+	LevelFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_LEVEL_ATT", InterfaceMesh.Peek()));
+	ClassNameFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CLASS_NAME_ATT", InterfaceMesh.Peek()));
+	RankFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_RANK_ATT", InterfaceMesh.Peek()));
+	CreditsFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CREDITS_ATT", InterfaceMesh.Peek()));
 	UnknownA4 = Create_Peek(Unknown_BE67C4->Get_Style("EXP_DEBT_ATT", InterfaceMesh.Peek()));
 	Initialize();
 }
 
 // @0x5472C0
-void Unknown546A80Class::Unknown_7C(UIViewClass *view, bool arg)
+void AttributesPanelClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	InterfaceClass::Unknown_7C(view, arg);
 }
 
 // @0x5472F0
-void Unknown546A80Class::Activate()
+void AttributesPanelClass::Activate()
 {
 	if (!Active) {
 		InterfaceClass::Activate();
-		Unknown84->Add_Sub_Object_To_Bone(InterfaceMesh.Peek(), "CHAR_ATTRIB");
+		TabMesh->Add_Sub_Object_To_Bone(InterfaceMesh.Peek(), "CHAR_ATTRIB");
 		Unknown_547570();
-		Unknown_5477C0(true);
-		Unknown_547C20(true);
-		Unknown_547FD0(true);
+		Update_Levels(true);
+		Update_Credits(true);
+		Update_XP_Debt(true);
 		UnknownAC = true;
 	}
 }
 
 // @0x547370
-void Unknown546A80Class::Deactivate()
+void AttributesPanelClass::Deactivate()
 {
 	if (Active) {
 		InterfaceMesh->Remove();
@@ -191,7 +191,7 @@ void Unknown546A80Class::Deactivate()
 }
 
 // @0x5473B0
-void Unknown546A80Class::Unknown_5473B0()
+void AttributesPanelClass::Unknown_5473B0()
 {
 	if (!UnknownAC) {
 		AvatarPip->Update_Avatar(NULL, ((ClientClass *)Client)->AvatarID, NULL);
@@ -199,7 +199,7 @@ void Unknown546A80Class::Unknown_5473B0()
 }
 
 // @0x5473F0
-void Unknown546A80Class::Unknown_60()
+void AttributesPanelClass::Unknown_60()
 {
 	if (UnknownAC) {
 		UnknownAC = false;
@@ -208,20 +208,20 @@ void Unknown546A80Class::Unknown_60()
 	} else if (!Client->As_Space_Client()->Unknown_744B60()) {
 		Unknown_5473B0();
 	}
-	Unknown_547C20(false);
-	Unknown_5477C0(false);
-	Unknown_547E40(false);
-	Unknown_547FD0(false);
+	Update_Credits(false);
+	Update_Levels(false);
+	Update_Rank(false);
+	Update_XP_Debt(false);
 }
 
 // @0x547550
-bool Unknown546A80Class::Process_Input(int key)
+bool AttributesPanelClass::Process_Input(int key)
 {
 	return(false);
 }
 
 // @0x547570
-void Unknown546A80Class::Unknown_547570()
+void AttributesPanelClass::Unknown_547570()
 {
 	if (SkillNamesDatabase::Max_Skill()) {
 		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(((ClientClass *)Client)->Get_Avatar_ID());
@@ -247,13 +247,13 @@ void Unknown546A80Class::Unknown_547570()
 		Unknown90->Change_Text(name.c_str(), 0);
 		char text[64];
 		_snprintf(text, sizeof(text), "%s %s", RaceNames[race], Unknown_82F3C0(Unknown_82F350(race, profession)));
-		Unknown98->Change_Text(text, 0);
-		Unknown_547E40(true);
+		ClassNameFont->Change_Text(text, 0);
+		Update_Rank(true);
 	}
 }
 
 // @0x547730
-int Unknown546A80Class::Unknown_547730(DeltaTemplateClass<int> *field, const char *style)
+int AttributesPanelClass::Set_Level_Text(DeltaTemplateClass<int> *field, const char *style)
 {
 	int value = field ? field->Value : -1;
 	char text[256];
@@ -264,7 +264,7 @@ int Unknown546A80Class::Unknown_547730(DeltaTemplateClass<int> *field, const cha
 }
 
 // @0x5477C0
-void Unknown546A80Class::Unknown_5477C0(bool all)
+void AttributesPanelClass::Update_Levels(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	bool changed = false;
@@ -275,7 +275,7 @@ void Unknown546A80Class::Unknown_5477C0(bool all)
 		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.CombatLevel");
 	}
 	if (field || all) {
-		Unknown_547730(field, "Combat_val");
+		Set_Level_Text(field, "Combat_val");
 		changed = true;
 	}
 	if (all) {
@@ -284,7 +284,7 @@ void Unknown546A80Class::Unknown_5477C0(bool all)
 		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.TradeLevel");
 	}
 	if (field || all) {
-		Unknown_547730(field, "Trade_val");
+		Set_Level_Text(field, "Trade_val");
 		changed = true;
 	}
 	if (all) {
@@ -293,7 +293,7 @@ void Unknown546A80Class::Unknown_5477C0(bool all)
 		field = Unknown_Find_Changed<DeltaTemplateClass<int> >(aux, "RPGInfo.ExploreLevel");
 	}
 	if (field || all) {
-		Unknown_547730(field, "Exploration_val");
+		Set_Level_Text(field, "Exploration_val");
 		changed = true;
 	}
 	if (changed || all) {
@@ -301,7 +301,7 @@ void Unknown546A80Class::Unknown_5477C0(bool all)
 		level += Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.TradeLevel")->Value;
 		char text[32];
 		_snprintf(text, sizeof(text), "Level: %d", Unknown_Find_Valid<DeltaTemplateClass<int> >(aux, "RPGInfo.ExploreLevel")->Value + level);
-		Unknown94->Change_Text(text, 0);
+		LevelFont->Change_Text(text, 0);
 	}
 	if (Experience) {
 		int value = (int)Experience->Object;
@@ -314,7 +314,7 @@ void Unknown546A80Class::Unknown_5477C0(bool all)
 
 // NOT EXACT: layout (similarity 0.61: the client keeps the valid branch's null merge, xor eax / test eax, where ours threads it; the logic is the client's; attempts.csv)
 // @0x547C20
-void Unknown546A80Class::Unknown_547C20(bool all)
+void AttributesPanelClass::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	MoneyClass money;
@@ -330,7 +330,7 @@ void Unknown546A80Class::Unknown_547C20(bool all)
 	}
 	char text[32];
 	_snprintf(text, sizeof(text), "Credits: %s", money.Amount_As_Text(true).c_str());
-	UnknownA0->Change_Text(text, 0);
+	CreditsFont->Change_Text(text, 0);
 }
 
 
@@ -376,25 +376,25 @@ void Unknown546A80Class::Unknown_547C20(bool all)
 
 #pragma auto_inline(off)
 // @0x547E40
-void Unknown546A80Class::Unknown_547E40(bool all)
+void AttributesPanelClass::Update_Rank(bool all)
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();
 	G_ASSERT(avatar);
 	if (avatar && avatar->AuxData) {
 		DeltaString *rank = Unknown_FindR<DeltaString>(*(DeltaContainer **)&avatar->AuxData, "Rank", all);
 		if (rank) {
-			Unknown9C->Change_Text(rank->String, 0);
+			RankFont->Change_Text(rank->String, 0);
 			return;
 		}
 	}
 	if (all) {
-		Unknown9C->Change_Text("", 0);
+		RankFont->Change_Text("", 0);
 	}
 }
 
 template<class C> static inline C *Unknown_Find_Valid_547FD0(DeltaContainer *r, const char *s) { return(Unknown_Find_Valid<C>(r, s)); }	// NAME 1: neutral (D10): extra inline layer keeps 0x547FD0's valid null merge unthreaded
 // @0x547FD0
-void Unknown546A80Class::Unknown_547FD0(bool all)
+void AttributesPanelClass::Update_XP_Debt(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	DeltaTemplateClass<int> *debt;
@@ -418,7 +418,7 @@ void Unknown546A80Class::Unknown_547FD0(bool all)
 **	Notes (AT2, 2026-11-06)
 **
 **	The client's object ui_attrb.obj runs 0x546A80-0x54962F (after ui_analyze.obj, before ui_attrb_skills.obj 0x549640):
-**	two classes. First the attributes panel at ui_attrb_skills.cpp's +0xC0 (Unknown546A80Class, 0xB0 bytes; AT3,
+**	two classes. First the attributes panel at ui_attrb_skills.cpp's +0xC0 (AttributesPanelClass, 0xB0 bytes; AT3,
 **	2026-11-08): the constructor 0x546A80 (InterfaceClass through the __INTRFACE_MEMBERS constructor 0x540D30), the
 **	deleting destructor 0x546B20, the destructor 0x546B50 (the slot +0x5C body written out: the client does not call it),
 **	slots +0x54 0x546DD0, +0x7C 0x5472C0, +0x58 0x5472F0, +0x5C 0x547370, +0x60 0x5473F0, +0x68 0x547550, 0x5473B0, 0x547570
@@ -432,7 +432,7 @@ void Unknown546A80Class::Unknown_547FD0(bool all)
 **	0x547C20 (layout) and 0x547FD0 (inline budget): attempts.csv. PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
-**	+0xFC (Unknown548D60Class): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
+**	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
 **	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (auto_inline(off) around it: 0x548D60 calls it out of line); 0x548D60
 **	(the selected skill's texts, called by ui_attrb_skills.cpp) NOT EXACT: the title's colour stores (tried: Vector3
 **	assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the

@@ -24,14 +24,14 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 	Unknown30.Unknown24[0].Set_Fog_Func(ShaderClass::FOG_ENABLE);
 	Unknown30.Unknown34[0] = Create_NEW(new VertexMaterialClass);
 	Unknown30.Unknown34[0]->Set_Lighting(true);
-	Unknown74.Unknown00 = 1;
-	Unknown74.Unknown04[0][0] = NULL;
-	Unknown74.Unknown04[0][1] = NULL;
-	Unknown74.Unknown24[0] = ShaderClass::_PresetOpaqueShader;
-	Unknown74.Unknown24[0].Set_Color_Mask(ShaderClass::COLOR_WRITE_DISABLE);
-	Unknown74.Unknown24[0].Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
-	Unknown74.Unknown24[0].Set_Texturing(ShaderClass::TEXTURING_DISABLE);
-	Unknown74.Unknown34[0] = Create_NEW(new VertexMaterialClass);
+	DefaultMaterial.Unknown00 = 1;
+	DefaultMaterial.Unknown04[0][0] = NULL;
+	DefaultMaterial.Unknown04[0][1] = NULL;
+	DefaultMaterial.Unknown24[0] = ShaderClass::_PresetOpaqueShader;
+	DefaultMaterial.Unknown24[0].Set_Color_Mask(ShaderClass::COLOR_WRITE_DISABLE);
+	DefaultMaterial.Unknown24[0].Set_Depth_Mask(ShaderClass::DEPTH_WRITE_DISABLE);
+	DefaultMaterial.Unknown24[0].Set_Texturing(ShaderClass::TEXTURING_DISABLE);
+	DefaultMaterial.Unknown34[0] = Create_NEW(new VertexMaterialClass);
 
 	FAIL_IF(!decal_texture_ini_filename) return;
 	FAIL_IF(!decal_swatch_ini_filename) return;
@@ -151,7 +151,7 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 #define SECRET_DECALS 1000	// NAME 2 builder: the FAIL_IF's 'i - SECRET_DECALS'
 // The decal index's material, tinted (the tint's copy through VertexMaterialClass::Clone, as the client's slots show)
 // @0x75CB10
-void SClientUnknown1334Class::Unknown_75CB10(int i, const Vector4 &color, Unknown619280Class *mat_desc)
+void SClientUnknown1334Class::Get_Decal_Material(int i, const Vector4 &color, Unknown619280Class *mat_desc)
 {
 	if (i < SECRET_DECALS) {
 		FAIL_IF(i >= (int)TextureArray.size() || i < -(int)SwatchArray.size()) return;

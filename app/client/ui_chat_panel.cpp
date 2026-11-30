@@ -2303,7 +2303,7 @@ void ChatPanelInterface::Show_Message_Button(bool show, const char *text)
 
 
 // 0x56BC10
-void ChatPanelInterface::Unknown_70(ControlKeysManager *manager)
+void ChatPanelInterface::Add_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;

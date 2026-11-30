@@ -123,7 +123,7 @@ extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10)
 
 
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 1 [robj, u, v, color]: as ro_funcs.cpp's
+void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ro_funcs.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as gadget.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
@@ -153,7 +153,7 @@ class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avat
 };
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, unknown 1 neutral]: as ui_manu.cpp's
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -188,9 +188,9 @@ bool operator>=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0740  // NAME 
 struct UIAvatarCustPartStruct	// NAME 1: neutral (D10)
 {
 	const char *Button;		// NAME 1: neutral (also the metal models' bone: 0x550A10 hands it to Get_Bone_Index)
-	const char *Text;		// NAME 1: neutral
+	const char *Text;		// NAME 3 agree qwen+sonnet: neutral
 };
-static UIAvatarCustPartStruct UIAvatarCustParts[40] = {	// NAME 1: neutral (D10)
+static UIAvatarCustPartStruct UIAvatarCustParts[40] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	{ "head_tab", "head_buy_avatar00" },
 	{ "body_tab", "physique_buy_avatar00" },
 	{ "turn", NULL },
@@ -232,8 +232,8 @@ static UIAvatarCustPartStruct UIAvatarCustParts[40] = {	// NAME 1: neutral (D10)
 	{ "metal01", NULL },
 	{ "metal02", NULL },
 };
-static const char *UIAvatarCustGenders[2] = { "AM", "AF" };	// 0xB7A464: the models' gender prefix (as ui_avatr.cpp's)  // NAME 1: neutral (D10)
-static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the models' race prefix  // NAME 1: neutral (D10)
+static const char *UIAvatarCustGenders[2] = { "AM", "AF" };	// 0xB7A464: the models' gender prefix (as ui_avatr.cpp's)  // NAME 3 agree qwen+sonnet: neutral (D10)
+static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the models' race prefix  // NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 
@@ -270,13 +270,13 @@ class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10), as unknown_585920.cpp / 
 public:
 	~UIAvatrUnknown2ECStruct();						// 0x585BF0
 	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: as ui_avatr.cpp's
-	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 1 [choice]: as ui_avatr.cpp's
+	void Unknown_585CF0(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice]: as ui_avatr.cpp's
 	void Unknown_585D10();								// 0x585D10 (how many choices exist)
 	void Unknown_585C90();								// 0x585C90 (0x54EAD0: any direction but 1)
 	void Unknown_585CC0();								// 0x585CC0 (0x54EAD0: direction 1)
 
 	char Unknown00[0x18];								// +0x00
-	int Unknown18;	int Get_Unknown18() { return(Unknown18); }	// +0x18 (the value: 0x54EAD0 hands it to the avatar's 0x77FD30; 0x54CBC0's 0x14-0x19 and 0x54E950 read it through the inline getter)  // NAME 1 [Get_Unknown18]: neutral (D10)
+	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the value: 0x54EAD0 hands it to the avatar's 0x77FD30; 0x54CBC0's 0x14-0x19 and 0x54E950 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
 	char Unknown1C[0x24 - 0x1C];						// +0x1C (0x24 bytes: 0x54EEC0)
 };
 
@@ -388,28 +388,28 @@ StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *vi
 	Unknown5BB320Class(new UIMeshClass("buy_avatar00", -1), view, layer),
 	Unknown0AC(&layer),
 	Unknown0B0(3),
-	Unknown0B4((StarbaseViewClass *)view->Unknown_30()),
-	Unknown0B8(NULL),
+	StarbaseView((StarbaseViewClass *)view->Unknown_30()),
+	ShipPip(NULL),
 	Unknown2FC(NULL),
 	Unknown300(0.5f, 0.5f),
-	Unknown308(NULL),
+	HeadPull(NULL),
 	Unknown30C(0.5f, 0.5f, 1.0f),
-	Unknown318(1.0f),
+	MaxZoom(1.0f),
 
-	Unknown31C(NULL),
-	Unknown358(0),
-	Unknown35C(-1),
+	ColorPull(NULL),
+	CurrentPart(0),
+	MetalIndex(-1),
 	Unknown360(false),
-	Unknown361(false),
+	GadgetsHidden(false),
 	Unknown362(false),
 	Unknown363(false),
 	Unknown364(false),
 	Unknown365(false),
-	Unknown368(NULL),
-	Unknown36C(NULL),
-	Unknown370(NULL),
-	Unknown374(NULL),
-	Unknown378(NULL),
+	HairChooser(NULL),
+	BeardChooser(NULL),
+	TattooChooser(NULL),
+	GoggleChooser(NULL),
+	EarChooser(NULL),
 	Unknown3CC(false)
 {
 	int i;
@@ -436,25 +436,25 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
 	Deactivate();
-	Unknown0B4->Unknown_69DC60();
-	if (Unknown31C) {
-		delete Unknown31C;
-		Unknown31C = NULL;
+	StarbaseView->Unknown_69DC60();
+	if (ColorPull) {
+		delete ColorPull;
+		ColorPull = NULL;
 	}
-	if (Unknown308) {
-		delete Unknown308;
-		Unknown308 = NULL;
+	if (HeadPull) {
+		delete HeadPull;
+		HeadPull = NULL;
 	}
 	if (Unknown2FC) {
 		delete Unknown2FC;
 		Unknown2FC = NULL;
 	}
-	Unknown0B8->Unknown_80();
-	Unknown0B8->Unknown_80C180();
-	if (Unknown0BC) {
-		Unknown0BC = NULL;
+	ShipPip->Unknown_80();
+	ShipPip->Unknown_80C180();
+	if (Avatar) {
+		Avatar = NULL;
 	}
-	Unknown64.Unknown_687150((GadgetClass *)Unknown0B8);
+	Unknown64.Unknown_687150((GadgetClass *)ShipPip);
 	Unknown_54F2B0();
 	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
 	Unknown_BE67BC->Unload("fa_buy_avatar00.ini");
@@ -469,16 +469,16 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 void StarbaseAvatarCreationInterface::Unknown_54()
 {
 	int i;
-	Unknown0B4->Unknown_69DC40();
+	StarbaseView->Unknown_69DC40();
 	InterfaceSortScopeClass sort(this);
-	SpaceClientClass *client = Unknown0B4->Client;
+	SpaceClientClass *client = StarbaseView->Client;
 	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
-	Unknown0BC = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
-	Unknown0BC->Unknown_77E3D0(1);
-	Unknown0BC->Unknown_Inline_231();
-	Unknown0BC->Unknown232 = true;
+	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
+	Avatar->Unknown_77E3D0(1);
+	Avatar->Unknown_Inline_231();
+	Avatar->Unknown232 = true;
 	Unknown0C0 = *avatar;
-	Unknown30C = Unknown0BC->Desc.Tattoo_Offset;
+	Unknown30C = Avatar->Desc.Tattoo_Offset;
 	Unknown30C.Y = 1.0f - Unknown30C.Y;
 	Unknown_BE67BC->Load("fa_buy_avatar00.ini");
 	Unknown_BE67C4->Add(InterfaceMesh->Peek_Object());
@@ -510,25 +510,25 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 			sub->Set_Hidden(1);
 		}
 	}
-	Unknown0B8 = new ShipPIPClass(1);
-	Unknown0B8->Unknown_74(Unknown0BC->Desc.Race);
-	Unknown0B8->Unknown_80C220((ViewClass *)Unknown0B4);
-	Unknown0B8->Set_Last_Sort_Group(true);
-	Unknown0B8->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
-	Unknown64.Unknown_6870E0((GadgetClass *)Unknown0B8, 0x2C, View, 1, 0);
-	Unknown0B8->Unknown_7C(Unknown0BC);
+	ShipPip = new ShipPIPClass(1);
+	ShipPip->Unknown_74(Avatar->Desc.Race);
+	ShipPip->Unknown_80C220((ViewClass *)StarbaseView);
+	ShipPip->Set_Last_Sort_Group(true);
+	ShipPip->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
+	Unknown64.Unknown_6870E0((GadgetClass *)ShipPip, 0x2C, View, 1, 0);
+	ShipPip->Unknown_7C(Avatar);
 	Unknown_54EEC0();
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0xE);
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek(); Unknown0BC.Peek();
-	Unknown0BC->Unknown_780810(client->Peek_Environment_Map_Manager());
-	Unknown0BC->Unknown232 = true;
-	Unknown0B8->Unknown_84(Unknown0BC);
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();
+	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
+	Avatar->Unknown232 = true;
+	ShipPip->Unknown_84(Avatar);
 	Unknown_54DC20(Unknown0B0, true);
-	if (Unknown0B8) {
-		Unknown0B8->Enable(true);
+	if (ShipPip) {
+		ShipPip->Enable(true);
 	}
 	Initialize();
 	Unknown_7C(View, true);
@@ -538,7 +538,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
 	FontSys *title = Unknown_BE67C4->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
-		title->Change_Text(Unknown0BC->Desc.Get_Full_Name().c_str(), 0);
+		title->Change_Text(Avatar->Desc.Get_Full_Name().c_str(), 0);
 	}
 	Unknown_551520(true);
 	Unknown_551C80();
@@ -550,13 +550,13 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 	Unknown_54E610();
 	Unknown_551A80();
 	if (Unknown0B0 == 1) {
-		Unknown_54F390(1);
+		Update_Head_Pull(1);
 	}
 	Unknown_551520(false);
 	Unknown_54FAA0();
 	Unknown_550A10();
-	Unknown0B8->Unknown_78();
-	((AvatarClass *)Unknown0B8->Unknown054.Peek())->Unknown_1C4();
+	ShipPip->Unknown_78();
+	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
 	Unknown5BB320Class::Unknown_60();
 }
 
@@ -569,11 +569,11 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 // 0x54CBC0
 bool StarbaseAvatarCreationInterface::Process_Input(int key)
 {
-	SpaceClientClass *client = Unknown0B4->Client;
+	SpaceClientClass *client = StarbaseView->Client;
 	if (!Unknown3CC) {
 		goto done;
 	}
-	if (Unknown360 || Unknown361 || Unknown362 || Unknown363 || Unknown364 || Unknown365) {
+	if (Unknown360 || GadgetsHidden || Unknown362 || Unknown363 || Unknown364 || Unknown365) {
 		return(false);
 	}
 	switch (key) {
@@ -591,14 +591,14 @@ bool StarbaseAvatarCreationInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case 0xE:
-			Unknown0B4->Unknown_69F440();
+			StarbaseView->Unknown_69F440();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case 3:
-			Unknown0B8->Unknown_8C();
+			ShipPip->Unknown_8C();
 			break;
 		case 8:
-			Unknown0B8->Unknown_88();
+			ShipPip->Unknown_88();
 			break;
 		case 0x10:
 			Unknown_54E950(1);
@@ -613,28 +613,28 @@ bool StarbaseAvatarCreationInterface::Process_Input(int key)
 			Unknown_54EAD0(2);
 			break;
 		case 0x14:
-			Unknown370->Unknown_585CC0(); Unknown0BC->Unknown_7859F0(Unknown370->Get_Unknown18()); Unknown_5502F0();
-			Unknown0B8->Unknown_84(Unknown0BC);
+			TattooChooser->Unknown_585CC0(); Avatar->Unknown_7859F0(TattooChooser->Get_Value()); Unknown_5502F0();
+			ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x15:
-			Unknown370->Unknown_585C90(); Unknown0BC->Unknown_7859F0(Unknown370->Get_Unknown18()); Unknown_5502F0();
-			Unknown0B8->Unknown_84(Unknown0BC);
+			TattooChooser->Unknown_585C90(); Avatar->Unknown_7859F0(TattooChooser->Get_Value()); Unknown_5502F0();
+			ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x16:
-			Unknown374->Unknown_585CC0(); Unknown0BC->Unknown_77FCE0(Unknown374->Get_Unknown18(), true); TheDX8MeshRenderer.Invalidate();
-			Unknown0BC->Unknown_780810(client->Peek_Environment_Map_Manager()); Unknown0B8->Unknown_84(Unknown0BC);
+			GoggleChooser->Unknown_585CC0(); Avatar->Unknown_77FCE0(GoggleChooser->Get_Value(), true); TheDX8MeshRenderer.Invalidate();
+			Avatar->Unknown_780810(client->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x17:
-			Unknown374->Unknown_585C90(); Unknown0BC->Unknown_77FCE0(Unknown374->Get_Unknown18(), true); TheDX8MeshRenderer.Invalidate();
-			Unknown0BC->Unknown_780810(client->Peek_Environment_Map_Manager()); Unknown0B8->Unknown_84(Unknown0BC);
+			GoggleChooser->Unknown_585C90(); Avatar->Unknown_77FCE0(GoggleChooser->Get_Value(), true); TheDX8MeshRenderer.Invalidate();
+			Avatar->Unknown_780810(client->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x18:
-			Unknown378->Unknown_585CC0(); Unknown0BC->Unknown_77FC90(Unknown378->Get_Unknown18(), true); TheDX8MeshRenderer.Invalidate();
-			Unknown0BC->Unknown_780810(client->Peek_Environment_Map_Manager()); Unknown0B8->Unknown_84(Unknown0BC);
+			EarChooser->Unknown_585CC0(); Avatar->Unknown_77FC90(EarChooser->Get_Value(), true); TheDX8MeshRenderer.Invalidate();
+			Avatar->Unknown_780810(client->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x19:
-			Unknown378->Unknown_585C90(); Unknown0BC->Unknown_77FC90(Unknown378->Get_Unknown18(), true); TheDX8MeshRenderer.Invalidate();
-			Unknown0BC->Unknown_780810(client->Peek_Environment_Map_Manager()); Unknown0B8->Unknown_84(Unknown0BC);
+			EarChooser->Unknown_585C90(); Avatar->Unknown_77FC90(EarChooser->Get_Value(), true); TheDX8MeshRenderer.Invalidate();
+			Avatar->Unknown_780810(client->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(Avatar);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); Unknown_551BF0(); goto done;
 		case 0x1A:
 		case 0x1B:
@@ -696,31 +696,31 @@ void StarbaseAvatarCreationInterface::Unknown_54D720(int text)
 // 0x54D8A0
 void StarbaseAvatarCreationInterface::Unknown_54D8A0()
 {
-	Unknown31C = new UIAvatrPullClass;
+	ColorPull = new UIAvatrPullClass;
 	RenderObjClass *palette = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("COLOR_PALETTE");
 	Unknown_496AE0(palette, 0);
-	Unknown31C->Unknown00 = new Unknown_671300Class(palette, 0, *Unknown0AC, 0, 0, 0);
-	Unknown31C->Unknown00->Unknown2C_0A = true;
-	Unknown31C->Unknown_5859A0();
+	ColorPull->Unknown00 = new Unknown_671300Class(palette, 0, *Unknown0AC, 0, 0, 0);
+	ColorPull->Unknown00->Unknown2C_0A = true;
+	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
-	Unknown31C->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
-	Unknown_496AE0(Unknown31C->Unknown04, 1);
-	Unknown64.Unknown_6870E0(Unknown31C->Unknown00, 0x2F, View, 1, 1);
+	ColorPull->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
+	Unknown_496AE0(ColorPull->Unknown04, 1);
+	Unknown64.Unknown_6870E0(ColorPull->Unknown00, 0x2F, View, 1, 1);
 	Unknown_54FFC0();
 }
 
 // 0x54DA50
 void StarbaseAvatarCreationInterface::Unknown_54DA50()
 {
-	Unknown308 = new UIAvatrPullClass;
+	HeadPull = new UIAvatrPullClass;
 	RefCountPtr<RenderObjClass> area = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
-	Unknown308->Unknown00 = new Unknown_671300Class(area.Peek(), 0, *Unknown0AC, 0, 0, 0);
-	Unknown308->Unknown00->Unknown2C_0A = true;
-	Unknown308->Unknown_5859A0();
-	Unknown308->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
-	Unknown_496AE0(Unknown308->Unknown04, 1);
-	Unknown64.Unknown_6870E0(Unknown308->Unknown00, 0x2E, View, 1, 1);
+	HeadPull->Unknown00 = new Unknown_671300Class(area.Peek(), 0, *Unknown0AC, 0, 0, 0);
+	HeadPull->Unknown00->Unknown2C_0A = true;
+	HeadPull->Unknown_5859A0();
+	HeadPull->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
+	Unknown_496AE0(HeadPull->Unknown04, 1);
+	Unknown64.Unknown_6870E0(HeadPull->Unknown00, 0x2E, View, 1, 1);
 }
 
 // 0x54DC20
@@ -738,17 +738,17 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 					if (text) text->Set_Hidden(!on);
 				}
 			}
-			if (Unknown31C) {
-				Unknown31C->Unknown00->Enable(on);
-				Unknown31C->Unknown00->Unknown_8C(!on);
-				Unknown31C->Unknown04->Set_Hidden(!on);
+			if (ColorPull) {
+				ColorPull->Unknown00->Enable(on);
+				ColorPull->Unknown00->Unknown_8C(!on);
+				ColorPull->Unknown04->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
 				Unknown2FC->Unknown00->Enable(false);
 				Unknown2FC->Unknown00->Unknown_8C(true);
 				Unknown2FC->Unknown04->Set_Hidden(true);
 			}
-			if (Unknown0BC->Get_Desc()->Gender == 1) {
+			if (Avatar->Get_Desc()->Gender == 1) {
 				Unknown204[2]->Enable(false);
 				Unknown204[2]->Unknown_8C(true);
 				Unknown204[3]->Enable(false);
@@ -766,20 +766,20 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 					if (text) text->Set_Hidden(!on);
 				}
 			}
-			if (Unknown31C) {
-				Unknown31C->Unknown00->Enable(on);
-				Unknown31C->Unknown00->Unknown_8C(!on);
-				Unknown31C->Unknown04->Set_Hidden(!on);
+			if (ColorPull) {
+				ColorPull->Unknown00->Enable(on);
+				ColorPull->Unknown00->Unknown_8C(!on);
+				ColorPull->Unknown04->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
 				Unknown2FC->Unknown00->Enable(false);
 				Unknown2FC->Unknown00->Unknown_8C(true);
 				Unknown2FC->Unknown04->Set_Hidden(true);
 			}
-			if (Unknown308) {
-				Unknown308->Unknown00->Enable(false);
-				Unknown308->Unknown00->Unknown_8C(true);
-				Unknown308->Unknown04->Set_Hidden(true);
+			if (HeadPull) {
+				HeadPull->Unknown00->Enable(false);
+				HeadPull->Unknown00->Unknown_8C(true);
+				HeadPull->Unknown04->Set_Hidden(true);
 			}
 			break;
 	}
@@ -806,10 +806,10 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_550140(0x1A);
 			Unknown_5513E0("fa_avatar_color.tga");
-			Unknown0B8->Set_Near_View(true);
-			Unknown0B8->Unknown_88();
-			Unknown0B8->Unknown_8C();
-			{ AvatarClass *avatar = Unknown0BC.Peek(); avatar->Unknown231 = true;
+			ShipPip->Set_Near_View(true);
+			ShipPip->Unknown_88();
+			ShipPip->Unknown_8C();
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->IsHeadMode = true;
 			avatar->Unknown214 = true; }
 			break;
 		case 2:
@@ -818,11 +818,11 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			if (frame) frame->Set_Hidden(false);
 			Unknown_550140(0x24);
 			Unknown_5513E0("fa_avatar_color.tga");
-			Unknown0B8->Set_Near_View(false);
-			Unknown0B8->Unknown_88();
-			Unknown0B8->Unknown_8C();
-			{ AvatarClass *avatar = Unknown0BC.Peek(); avatar->Unknown231 = false;
-			avatar->Unknown214 = true; } Unknown0BC.Peek(); Unknown0BC.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line
+			ShipPip->Set_Near_View(false);
+			ShipPip->Unknown_88();
+			ShipPip->Unknown_8C();
+			{ AvatarClass *avatar = Avatar.Peek(); avatar->IsHeadMode = false;
+			avatar->Unknown214 = true; } Avatar.Peek(); Avatar.Peek();	// dead Peek()s (D130; not the client's): they spend VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line
 			break;
 	}
 }
@@ -831,31 +831,31 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 {
 	if (UIAvatarCust_Held(Unknown1CC[3])) {
-		UIAvatarCust_Set(Unknown0B8->TurnSpeedX, -UIAvatarCustTurn);
+		UIAvatarCust_Set(ShipPip->TurnSpeedX, -UIAvatarCustTurn);
 	} else if (UIAvatarCust_Held(Unknown1CC[4])) {
-		UIAvatarCust_Set(Unknown0B8->TurnSpeedX, UIAvatarCustTurn);
+		UIAvatarCust_Set(ShipPip->TurnSpeedX, UIAvatarCustTurn);
 	} else {
-		Unknown0B8->TurnSpeedX = 0;
-		Unknown0B8->TurnSpeedY = 0;
+		ShipPip->TurnSpeedX = 0;
+		ShipPip->TurnSpeedY = 0;
 	}
 	if (UIAvatarCust_Held(Unknown1CC[11])) {
-		UIAvatarCust_Set(Unknown0B8->PanSpeedX, -UIAvatarCustTilt);
+		UIAvatarCust_Set(ShipPip->PanSpeedX, -UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[10])) {
-		UIAvatarCust_Set(Unknown0B8->PanSpeedX, UIAvatarCustTilt);
+		UIAvatarCust_Set(ShipPip->PanSpeedX, UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[8])) {
-		UIAvatarCust_Set(Unknown0B8->PanSpeedY, -UIAvatarCustTilt);
+		UIAvatarCust_Set(ShipPip->PanSpeedY, -UIAvatarCustTilt);
 	} else if (UIAvatarCust_Held(Unknown1CC[9])) {
-		UIAvatarCust_Set(Unknown0B8->PanSpeedY, UIAvatarCustTilt);
+		UIAvatarCust_Set(ShipPip->PanSpeedY, UIAvatarCustTilt);
 	} else {
-		Unknown0B8->PanSpeedX = 0;
-		Unknown0B8->PanSpeedY = 0;
+		ShipPip->PanSpeedX = 0;
+		ShipPip->PanSpeedY = 0;
 	}
 	if (UIAvatarCust_Held(Unknown1CC[5])) {
-		UIAvatarCust_Set(Unknown0B8->ZoomSpeed, -UIAvatarCustRise);
+		UIAvatarCust_Set(ShipPip->ZoomSpeed, -UIAvatarCustRise);
 	} else if (UIAvatarCust_Held(Unknown1CC[6])) {
-		UIAvatarCust_Set(Unknown0B8->ZoomSpeed, UIAvatarCustRise);
+		UIAvatarCust_Set(ShipPip->ZoomSpeed, UIAvatarCustRise);
 	} else {
-		Unknown0B8->ZoomSpeed = 0;
+		ShipPip->ZoomSpeed = 0;
 	}
 	if (Unknown0B0 == 1) {
 		if (UIAvatarCust_Held(Unknown204[13])) {
@@ -872,15 +872,15 @@ void StarbaseAvatarCreationInterface::Unknown_54E3C0()
 void StarbaseAvatarCreationInterface::Unknown_54E610()
 {
 	Unknown_54E3C0();
-	if (Unknown0B4->Unknown34->Active) {
-		if (!Unknown361) {
-			Unknown361 = true;
+	if (StarbaseView->Unknown34->Active) {
+		if (!GadgetsHidden) {
+			GadgetsHidden = true;
 			Unknown_551B20(false);
 			return;
 		}
 	}
-	if (!Unknown0B4->Unknown34->Active && Unknown361) {
-		Unknown361 = false;
+	if (!StarbaseView->Unknown34->Active && GadgetsHidden) {
+		GadgetsHidden = false;
 		Unknown_551B20(true);
 		Unknown_550670();
 	}
@@ -890,8 +890,8 @@ void StarbaseAvatarCreationInterface::Unknown_54E610()
 // 0x54E690
 void StarbaseAvatarCreationInterface::Unknown_54E690(int dir)
 {
-	int body = Unknown0BC->Get_Desc()->Body_Type;
-	int pants = Unknown0BC->Get_Desc()->Pants_Type;
+	int body = Avatar->Get_Desc()->Body_Type;
+	int pants = Avatar->Get_Desc()->Pants_Type;
 	if (dir == 2) {
 		body = (body + 1) % 3;
 	} else if (dir == 1) {
@@ -899,9 +899,9 @@ void StarbaseAvatarCreationInterface::Unknown_54E690(int dir)
 			body = 2;
 		}
 	}
-	Unknown0BC->Unknown_77E9D0(body, pants, true);
-	Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->Peek_Environment_Map_Manager());
-	Unknown0B8->Unknown_84(Unknown0BC);
+	Avatar->Unknown_77E9D0(body, pants, true);
+	Avatar->Unknown_780810(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
+	ShipPip->Unknown_84(Avatar);
 	Unknown_551BF0();
 }
 
@@ -909,8 +909,8 @@ void StarbaseAvatarCreationInterface::Unknown_54E690(int dir)
 // 0x54E7F0
 void StarbaseAvatarCreationInterface::Unknown_54E7F0(int dir)
 {
-	int body = Unknown0BC->Get_Desc()->Body_Type;
-	int pants = Unknown0BC->Get_Desc()->Pants_Type;
+	int body = Avatar->Get_Desc()->Body_Type;
+	int pants = Avatar->Get_Desc()->Pants_Type;
 	if (dir == 2) {
 		pants = (pants + 1) % 3;
 	} else if (dir == 1) {
@@ -918,9 +918,9 @@ void StarbaseAvatarCreationInterface::Unknown_54E7F0(int dir)
 			pants = 2;
 		}
 	}
-	Unknown0BC->Unknown_77E9D0(body, pants, true);
-	Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->Peek_Environment_Map_Manager());
-	Unknown0B8->Unknown_84(Unknown0BC);
+	Avatar->Unknown_77E9D0(body, pants, true);
+	Avatar->Unknown_780810(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
+	ShipPip->Unknown_84(Avatar);
 	Unknown_551BF0();
 }
 
@@ -928,31 +928,31 @@ void StarbaseAvatarCreationInterface::Unknown_54E7F0(int dir)
 // 0x54E950
 void StarbaseAvatarCreationInterface::Unknown_54E950(int dir) {
 	for (;;) { if (dir == 1) {
-			Unknown368->Unknown_585CC0();
+			HairChooser->Unknown_585CC0();
 		} else {
-			Unknown368->Unknown_585C90();
+			HairChooser->Unknown_585C90();
 		}
-		int gender = Unknown0BC->Get_Desc()->Gender;
-		if (gender != 1 || Unknown368->Unknown18) {
+		int gender = Avatar->Get_Desc()->Gender;
+		if (gender != 1 || HairChooser->Unknown18) {
 			break; } }
-	Unknown0BC->Unknown_77FC20(Unknown368->Get_Unknown18(), true);
-	Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->Peek_Environment_Map_Manager());
-	Unknown0B8->Unknown_84(Unknown0BC);
+	Avatar->Unknown_77FC20(HairChooser->Get_Value(), true);
+	Avatar->Unknown_780810(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
+	ShipPip->Unknown_84(Avatar);
 	Unknown_551BF0();
 }
 
-// As 0x54E690's, the chooser's value through Get_Unknown18() (the client's eax)
+// As 0x54E690's, the chooser's value through Get_Value() (the client's eax)
 // 0x54EAD0
 void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 {
 	if (dir == 1) {
-		Unknown36C->Unknown_585CC0();
+		BeardChooser->Unknown_585CC0();
 	} else {
-		Unknown36C->Unknown_585C90();
+		BeardChooser->Unknown_585C90();
 	}
-	Unknown0BC->Unknown_77FD30(Unknown36C->Get_Unknown18(), true);
-	Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->Peek_Environment_Map_Manager());
-	Unknown0B8->Unknown_84(Unknown0BC);
+	Avatar->Unknown_77FD30(BeardChooser->Get_Value(), true);
+	Avatar->Unknown_780810(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
+	ShipPip->Unknown_84(Avatar);
 	Unknown_551BF0();
 }
 
@@ -962,20 +962,20 @@ void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
 	client->Unknown_74C530(Client->AvatarID);
-	client->Unknown_74C3B0(Client->AvatarID, *Unknown0BC->Get_Desc());
+	client->Unknown_74C3B0(Client->AvatarID, *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->Unknown135C)->Get_Starbase().Peek();
 	if (starbase) {
 		starbase->Unknown_6435E0();
 	}
-	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->Unknown1138, *Unknown0BC->Get_Desc()));
+	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->Unknown1138, *Avatar->Get_Desc()));
 }
 
 // 0x54EE40
 void StarbaseAvatarCreationInterface::Unknown_54EE40()
 {
 	Unknown_54DC20(Unknown0B0, true);
-	if (Unknown0B8) {
-		Unknown0B8->Enable(true);
+	if (ShipPip) {
+		ShipPip->Enable(true);
 	}
 }
 
@@ -983,8 +983,8 @@ void StarbaseAvatarCreationInterface::Unknown_54EE40()
 void StarbaseAvatarCreationInterface::Unknown_54EE80()
 {
 	Unknown_54DC20(Unknown0B0, false);
-	if (Unknown0B8) {
-		Unknown0B8->Enable(false);
+	if (ShipPip) {
+		ShipPip->Enable(false);
 	}
 }
 
@@ -994,49 +994,49 @@ void StarbaseAvatarCreationInterface::Unknown_54EEC0()
 	char name[64];
 	Unknown_54F2B0();
 	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
-	_snprintf(name, sizeof(name), "%s%shair", UIAvatarCustGenders[Unknown0BC->Get_Desc()->Gender], UIAvatarCustRaces[Unknown0BC->Get_Desc()->Race]);
-	Unknown368 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
-	Unknown368->Unknown_585CF0(Unknown0BC->Get_Desc()->Hair_Num);
-	Unknown368->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatarCustGenders[Unknown0BC->Get_Desc()->Gender], UIAvatarCustRaces[Unknown0BC->Get_Desc()->Race]);
-	Unknown36C = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
-	Unknown36C->Unknown_585CF0(Unknown0BC->Get_Desc()->Beard_Num);
-	Unknown36C->Unknown_585D10();
-	Unknown370 = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
-	Unknown370->Unknown_585CF0(Unknown0BC->Get_Desc()->Tattoo_Texture_Num);
-	Unknown370->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatarCustGenders[Unknown0BC->Get_Desc()->Gender], UIAvatarCustRaces[Unknown0BC->Get_Desc()->Race]);
-	Unknown374 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
-	Unknown374->Unknown_585CF0(Unknown0BC->Get_Desc()->Goggle_Num);
-	Unknown374->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatarCustGenders[Unknown0BC->Get_Desc()->Gender], UIAvatarCustRaces[Unknown0BC->Get_Desc()->Race]);
-	Unknown378 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
-	Unknown378->Unknown_585CF0(Unknown0BC->Get_Desc()->Ear_Num);
-	Unknown378->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%shair", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
+	HairChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
+	HairChooser->Unknown_585CF0(Avatar->Get_Desc()->Hair_Num);
+	HairChooser->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
+	BeardChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
+	BeardChooser->Unknown_585CF0(Avatar->Get_Desc()->Beard_Num);
+	BeardChooser->Unknown_585D10();
+	TattooChooser = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
+	TattooChooser->Unknown_585CF0(Avatar->Get_Desc()->Tattoo_Texture_Num);
+	TattooChooser->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
+	GoggleChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
+	GoggleChooser->Unknown_585CF0(Avatar->Get_Desc()->Goggle_Num);
+	GoggleChooser->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
+	EarChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
+	EarChooser->Unknown_585CF0(Avatar->Get_Desc()->Ear_Num);
+	EarChooser->Unknown_585D10();
 }
 
 // 0x54F2B0
 void StarbaseAvatarCreationInterface::Unknown_54F2B0()
 {
-	if (Unknown368) {
-		delete Unknown368;
-		Unknown368 = NULL;
+	if (HairChooser) {
+		delete HairChooser;
+		HairChooser = NULL;
 	}
-	if (Unknown36C) {
-		delete Unknown36C;
-		Unknown36C = NULL;
+	if (BeardChooser) {
+		delete BeardChooser;
+		BeardChooser = NULL;
 	}
-	if (Unknown370) {
-		delete Unknown370;
-		Unknown370 = NULL;
+	if (TattooChooser) {
+		delete TattooChooser;
+		TattooChooser = NULL;
 	}
-	if (Unknown374) {
-		delete Unknown374;
-		Unknown374 = NULL;
+	if (GoggleChooser) {
+		delete GoggleChooser;
+		GoggleChooser = NULL;
 	}
-	if (Unknown378) {
-		delete Unknown378;
-		Unknown378 = NULL;
+	if (EarChooser) {
+		delete EarChooser;
+		EarChooser = NULL;
 	}
 }
 
@@ -1044,9 +1044,9 @@ void StarbaseAvatarCreationInterface::Unknown_54F2B0()
 // thread the first je past the client's re-test of +0x64 (B24, run 2026-11-27)
 static inline bool Left_Held(Unknown_671300Class *gadget) { return gadget->Unknown64; }	// NAME 2: +0x64, the left button held
 // 0x54F390
-void StarbaseAvatarCreationInterface::Unknown_54F390(int arg)
+void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 {
-	UIAvatrPullClass *pull = Unknown308;
+	UIAvatrPullClass *pull = HeadPull;
 	if (Left_Held((Unknown_671300Class *)pull->Unknown00)) {
 		pull->Unknown08 = true;
 	}
@@ -1090,7 +1090,7 @@ void StarbaseAvatarCreationInterface::Unknown_54F390(int arg)
 // 0x54F6F0
 void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, float du, float dv)
 {
-	UIAvatrPullClass *pull = Unknown308;
+	UIAvatrPullClass *pull = HeadPull;
 	Vector2 point;
 	point.X = Unknown30C.X;
 	point.Y = Unknown30C.Y;
@@ -1125,18 +1125,18 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 	model->Control_Bone(bone, tm, false);
 	Unknown30C.X = point.X;
 	Unknown30C.Y = point.Y;
-	Unknown0BC->Unknown_785C00(Vector3(Unknown30C.X, 1.0f - Unknown30C.Y, Unknown30C.Z));
+	Avatar->Unknown_785C00(Vector3(Unknown30C.X, 1.0f - Unknown30C.Y, Unknown30C.Z));
 }
 
 // 0x54FAA0
 void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 {
-	if (((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown64) {
-		Unknown31C->Unknown08 = true;
+	if (((Unknown_671300Class *)ColorPull->Unknown00)->Unknown64) {
+		ColorPull->Unknown08 = true;
 	}
-	if ((((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown64 || ((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown65) && Unknown31C->Unknown08) {
+	if ((((Unknown_671300Class *)ColorPull->Unknown00)->Unknown64 || ((Unknown_671300Class *)ColorPull->Unknown00)->Unknown65) && ColorPull->Unknown08) {
 		AABoxClass box;
-		Unknown31C->Unknown00->Get_Bounding_Box(box);
+		ColorPull->Unknown00->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1147,9 +1147,9 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RenderObjClass *model = InterfaceMesh->Peek_Object();
-		int bone = model->Get_Sub_Object_Bone_Index(Unknown31C->Unknown04);
+		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Unknown04);
 		model->Capture_Bone(bone);
-		Matrix3D tm = Unknown31C->Unknown04->Get_Transform();
+		Matrix3D tm = ColorPull->Unknown04->Get_Transform();
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
@@ -1173,42 +1173,42 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 			cv = point.Y;
 		}
 		Vector3 color;
-		RenderObjGadgetClass *area = Unknown31C->Unknown00->As_RObjGadget();
+		RenderObjGadgetClass *area = ColorPull->Unknown00->As_RObjGadget();
 		Unknown_496C00(area->RObj, cu, 1.0f - cv, &color);
-		Unknown320[Unknown358].Set(cu, cv);
-		switch (Unknown358) {
+		Unknown320[CurrentPart].Set(cu, cv);
+		switch (CurrentPart) {
 			case 0:
-				Unknown0BC->Set_Hair_Color(color, true);
+				Avatar->Set_Hair_Color(color, true);
 				break;
 			case 1:
-				Unknown0BC->Set_Eye_Color(color);
+				Avatar->Set_Eye_Color(color);
 				break;
 			case 2:
-				Unknown0BC->Unknown_780680(0, color);
+				Avatar->Unknown_780680(0, color);
 				break;
 			case 3:
-				Unknown0BC->Unknown_780680(1, color);
+				Avatar->Unknown_780680(1, color);
 				Unknown_550970(-1);
 				break;
 			case 4:
-				Unknown0BC->Unknown_780680(2, color);
+				Avatar->Unknown_780680(2, color);
 				Unknown_550970(-1);
 				break;
 			case 5:
-				Unknown0BC->Unknown_780680(3, color);
+				Avatar->Unknown_780680(3, color);
 				Unknown_550970(-1);
 				break;
 			case 6:
-				Unknown0BC->Unknown_780680(4, color);
+				Avatar->Unknown_780680(4, color);
 				Unknown_550970(-1);
 				break;
 		}
-		Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->Peek_Environment_Map_Manager());
+		Avatar->Unknown_780810(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
 		Unknown_551BF0();
 	} else {
-		Unknown31C->Unknown08 = false;
+		ColorPull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)Unknown31C->Unknown00)->Unknown_671630();
+	((Unknown_671300Class *)ColorPull->Unknown00)->Unknown_671630();
 }
 
 // The translations through Set_X / Set_Y_Translation with the products parenthesised (either alone leaves
@@ -1217,17 +1217,17 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 void StarbaseAvatarCreationInterface::Unknown_54FFC0()
 {
 	AABoxClass box;
-	Unknown31C->Unknown00->Get_Bounding_Box(box);
+	ColorPull->Unknown00->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;
 	float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	int bone = model->Get_Sub_Object_Bone_Index(Unknown31C->Unknown04);
+	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Unknown04);
 	model->Capture_Bone(bone);
-	Matrix3D tm = Unknown31C->Unknown04->Get_Transform();
-	tm.Set_X_Translation((width * Unknown320[Unknown358].Unknown00) + left - box.Center.X);
-	tm.Set_Y_Translation((height * Unknown320[Unknown358].Unknown04) + top - box.Center.Y);
+	Matrix3D tm = ColorPull->Unknown04->Get_Transform();
+	tm.Set_X_Translation((width * Unknown320[CurrentPart].Unknown00) + left - box.Center.X);
+	tm.Set_Y_Translation((height * Unknown320[CurrentPart].Unknown04) + top - box.Center.Y);
 	model->Control_Bone(bone, tm, false);
 }
 
@@ -1236,29 +1236,29 @@ void StarbaseAvatarCreationInterface::Unknown_550140(int id)
 {
 	switch (id) {
 		case 0x1A:
-			Unknown358 = 0;
+			CurrentPart = 0;
 			break;
 		case 0x1B:
-			Unknown358 = 1;
+			CurrentPart = 1;
 			break;
 		case 0x1C:
-			Unknown358 = 2;
+			CurrentPart = 2;
 			break;
 		case 0x24:
-			Unknown358 = 3;
-			Unknown35C = Unknown0BC->Get_Desc()->Shirt_Primary_Metal;
+			CurrentPart = 3;
+			MetalIndex = Avatar->Get_Desc()->Shirt_Primary_Metal;
 			break;
 		case 0x25:
-			Unknown358 = 4;
-			Unknown35C = Unknown0BC->Get_Desc()->Shirt_Secondary_Metal;
+			CurrentPart = 4;
+			MetalIndex = Avatar->Get_Desc()->Shirt_Secondary_Metal;
 			break;
 		case 0x26:
-			Unknown358 = 5;
-			Unknown35C = Unknown0BC->Get_Desc()->Pants_Primary_Metal;
+			CurrentPart = 5;
+			MetalIndex = Avatar->Get_Desc()->Pants_Primary_Metal;
 			break;
 		case 0x27:
-			Unknown358 = 6;
-			Unknown35C = Unknown0BC->Get_Desc()->Pants_Secondary_Metal;
+			CurrentPart = 6;
+			MetalIndex = Avatar->Get_Desc()->Pants_Secondary_Metal;
 			break;
 	}
 	Unknown_54FFC0();
@@ -1271,20 +1271,20 @@ void StarbaseAvatarCreationInterface::Unknown_550140(int id)
 // 0x5502F0
 void StarbaseAvatarCreationInterface::Unknown_5502F0()
 {
-	AvatarDescriptionClass desc(*Unknown0BC->Get_Desc());
+	AvatarDescriptionClass desc(*Avatar->Get_Desc());
 	bool movable;
 	int scale;
 	desc.Get_Facial_Feature(movable, scale);
-	Unknown318 = (float)scale;
+	MaxZoom = (float)scale;
 	if (Unknown0B0 == 1) {
-		Unknown308->Unknown00->Enable(movable);
-		Unknown308->Unknown00->Unknown_8C(!movable);
-		Unknown308->Unknown04->Set_Hidden(!movable);
+		HeadPull->Unknown00->Enable(movable);
+		HeadPull->Unknown00->Unknown_8C(!movable);
+		HeadPull->Unknown04->Set_Hidden(!movable);
 		if (!movable) {
 			Unknown30C.X = 0.5f;
 			Unknown30C.Y = 0.5f;
 		}
-		bool zoom = Unknown318 > 1.0f;
+		bool zoom = MaxZoom > 1.0f;
 		Unknown204[13]->Enable(zoom);
 		Unknown204[13]->Unknown_8C(!zoom);
 		Unknown204[14]->Enable(zoom);
@@ -1293,7 +1293,7 @@ void StarbaseAvatarCreationInterface::Unknown_5502F0()
 			Unknown30C.Z = 1.0f;
 		}
 	}
-	Unknown30C.Z = WWMath::Min(Unknown30C.Z, Unknown318);
+	Unknown30C.Z = WWMath::Min(Unknown30C.Z, MaxZoom);
 	Unknown30C.Z = WWMath::Max(Unknown30C.Z, 0.5f);
 	Unknown_550550(0);
 }
@@ -1309,8 +1309,8 @@ void StarbaseAvatarCreationInterface::Unknown_550550(int dir)
 		}
 		Unknown204[14]->Enable(true);
 	} else if (dir == 2) {
-		Unknown30C.Z = WWMath::Min(step + Unknown30C.Z, Unknown318);
-		if (Unknown30C.Z == Unknown318) {
+		Unknown30C.Z = WWMath::Min(step + Unknown30C.Z, MaxZoom);
+		if (Unknown30C.Z == MaxZoom) {
 			Unknown204[14]->Enable(false);
 		}
 		Unknown204[13]->Enable(true);
@@ -1336,7 +1336,7 @@ void StarbaseAvatarCreationInterface::Unknown_550670()
 		Unknown1CC[1]->Unknown2C_0B = false;
 		Unknown1CC[1]->Stop_Flashing();
 	}
-	if (Unknown358 == 0) {
+	if (CurrentPart == 0) {
 		Unknown204[10]->Stop_Flashing();
 		Unknown204[10]->Unknown2C_0B = true;
 		Unknown204[10]->Start_Flashing(0, NULL);
@@ -1344,21 +1344,21 @@ void StarbaseAvatarCreationInterface::Unknown_550670()
 		Unknown204[10]->Unknown2C_0B = false;
 		Unknown204[10]->Stop_Flashing();
 	}
-	if (Unknown358 == 1) {
+	if (CurrentPart == 1) {
 		Unknown204[11]->Unknown2C_0B = true;
 		Unknown204[11]->Start_Flashing(0, NULL);
 	} else {
 		Unknown204[11]->Unknown2C_0B = false;
 		Unknown204[11]->Stop_Flashing();
 	}
-	if (Unknown358 == 2) {
+	if (CurrentPart == 2) {
 		Unknown204[12]->Unknown2C_0B = true;
 		Unknown204[12]->Start_Flashing(0, NULL);
 	} else {
 		Unknown204[12]->Unknown2C_0B = false;
 		Unknown204[12]->Stop_Flashing();
 	}
-	if (Unknown358 == 3) {
+	if (CurrentPart == 3) {
 		Unknown240[4]->Stop_Flashing();
 		Unknown240[4]->Unknown2C_0B = true;
 		Unknown240[4]->Start_Flashing(0, NULL);
@@ -1366,21 +1366,21 @@ void StarbaseAvatarCreationInterface::Unknown_550670()
 		Unknown240[4]->Unknown2C_0B = false;
 		Unknown240[4]->Stop_Flashing();
 	}
-	if (Unknown358 == 4) {
+	if (CurrentPart == 4) {
 		Unknown240[5]->Unknown2C_0B = true;
 		Unknown240[5]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[5]->Unknown2C_0B = false;
 		Unknown240[5]->Stop_Flashing();
 	}
-	if (Unknown358 == 5) {
+	if (CurrentPart == 5) {
 		Unknown240[6]->Unknown2C_0B = true;
 		Unknown240[6]->Start_Flashing(0, NULL);
 	} else {
 		Unknown240[6]->Unknown2C_0B = false;
 		Unknown240[6]->Stop_Flashing();
 	}
-	if (Unknown358 == 6) {
+	if (CurrentPart == 6) {
 		Unknown240[7]->Unknown2C_0B = true;
 		Unknown240[7]->Start_Flashing(0, NULL);
 	} else {
@@ -1395,14 +1395,14 @@ void StarbaseAvatarCreationInterface::Unknown_550970(int value)
 	if (Unknown0B0 != 2) {
 		return;
 	}
-	Unknown35C = value;
-	switch (Unknown358) {
-		case 3: Unknown0BC->Unknown_780790(1, value); break;
-		case 4: Unknown0BC->Unknown_780790(2, value); break;
-		case 5: Unknown0BC->Unknown_780790(3, value); break;
-		case 6: Unknown0BC->Unknown_780790(4, value); break;
+	MetalIndex = value;
+	switch (CurrentPart) {
+		case 3: Avatar->Unknown_780790(1, value); break;
+		case 4: Avatar->Unknown_780790(2, value); break;
+		case 5: Avatar->Unknown_780790(3, value); break;
+		case 6: Avatar->Unknown_780790(4, value); break;
 	}
-	Unknown0BC->Unknown_780810(Unknown0B4->Get_Client()->EnvironmentMapManager);
+	Avatar->Unknown_780810(StarbaseView->Get_Client()->EnvironmentMapManager);
 	Unknown_551BF0();
 }
 
@@ -1420,7 +1420,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown240[8]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown35C == 0) {
+		if (MetalIndex == 0) {
 			Unknown26C[0].Rotate_Y(fast);
 		} else {
 			Unknown26C[0].Rotate_Y(slow);
@@ -1438,7 +1438,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 	model = Unknown_497300(Unknown240[9]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown35C == 1) {
+		if (MetalIndex == 1) {
 			Unknown26C[1].Rotate_Y(fast);
 		} else {
 			Unknown26C[1].Rotate_Y(slow);
@@ -1456,7 +1456,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 	model = Unknown_497300(Unknown240[10]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown35C == 2) {
+		if (MetalIndex == 2) {
 			Unknown26C[2].Rotate_Y(fast);
 		} else {
 			Unknown26C[2].Rotate_Y(slow);
@@ -2243,11 +2243,11 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 		money = Unknown_Find_Changed<DeltaTemplateClass<MoneyClass> >(aux, "Money");
 	}
 	if (money) {
-		Unknown380 = money->Value;
+		Credits = money->Value;
 		FontSys *text = Unknown_BE67C4->Get_Style("credits_buy_avatar00", InterfaceMesh->Peek_Object());
 		if (text) {
 			std::string line("Credits: ");
-			line += Unknown380.Amount_As_Text(true);
+			line += Credits.Amount_As_Text(true);
 			text->Change_Text(line.c_str(), 0);
 		}
 	}
@@ -2264,7 +2264,7 @@ void StarbaseAvatarCreationInterface::Unknown_551900()
 {
 	if (Unknown388 == MoneyClass()) {
 		View->Get_Unknown34()->Unknown_588A70("NO_CHANGES", 0, NULL, 0x140, 0, 0);
-	} else if (Unknown380 >= Unknown388) {
+	} else if (Credits >= Unknown388) {
 		char text[128];
 		_snprintf(text, sizeof(text), "Total changes cost %s credits. Proceed with update?", Unknown388.Amount_As_Text(false).c_str());
 		View->Get_Unknown34()->Unknown_588A70("AVATAR_CONFIRMATION", 0, text, 0x140, 0, 0);
@@ -2281,7 +2281,7 @@ void StarbaseAvatarCreationInterface::Unknown_551A80()
 		if (button) {
 			if (button == 1) {
 				Unknown_54EC30();
-				Unknown0B4->Unknown_69F440();
+				StarbaseView->Unknown_69F440();
 			}
 			View->Get_Unknown34()->Deactivate();
 		}
@@ -2307,16 +2307,16 @@ void StarbaseAvatarCreationInterface::Unknown_551B20(bool on)
 	for (i = 0; i < 11; i++) {
 		if (Unknown240[i]) Unknown240[i]->Enable(on);
 	}
-	if (Unknown0B8) Unknown0B8->Enable(on);
-	if (Unknown31C) Unknown31C->Unknown00->Enable(on);
-	if (Unknown308) Unknown308->Unknown00->Enable(on);
+	if (ShipPip) ShipPip->Enable(on);
+	if (ColorPull) ColorPull->Unknown00->Enable(on);
+	if (HeadPull) HeadPull->Unknown00->Enable(on);
 }
 
 // 0x551BF0
 void StarbaseAvatarCreationInterface::Unknown_551BF0()
 {
 	if (Unknown3CC) {
-		AvatarDescriptionClass *newavatar = &Unknown0BC->Desc;
+		AvatarDescriptionClass *newavatar = &Avatar->Desc;
 		Unknown388 = Unknown390.Unknown_8493F0(&Unknown0C0, newavatar);
 	}
 }

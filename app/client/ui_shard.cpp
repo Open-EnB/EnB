@@ -42,7 +42,7 @@ extern const int Unknown_B08C9C;					// 0xB08C9C (8: or'ed with textgadg.h's Unk
 
 
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 1 [robj, texture, unknown]: as ui_manu.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, unknown 1 neutral]: as ui_manu.cpp's
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 
 static const char *Unknown_B8901C[] = { "button_shard00", "button_shard01", "button_shard02", "button_shard03", "button_shard04", "button_shard05", "skip", "name", "button_cancel", "exit" };	// NAME 1: neutral (D10)
@@ -133,7 +133,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	LoginTaskClass *task = LoginTask;
 	task->Unknown0020 = 0;
 	task->Error = 0;
-	Unknown9E = TutorialManagerClass::Instance->Read_Completed_File(true);
+	Unknown9E = TutorialManagerClass::TheTutorialManager->Read_Completed_File(true);
 }
 
 
@@ -295,7 +295,7 @@ void ShardInterface::Unknown_616A10()
 			}
 		} else if (Unknown94 == 9) {
 			LoginTask->Go_Next_Step();
-			TutorialManagerClass::Instance->Write_Completed_File();
+			TutorialManagerClass::TheTutorialManager->Write_Completed_File();
 		}
 	}
 	if (LoginTask->Unknown0020 != 0) {

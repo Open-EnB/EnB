@@ -15,7 +15,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: as gadget.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 1 [robj, tex, index]: as avatar.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 3 agree qwen+sonnet [robj, tex 1 neutral, index 1 neutral]: as avatar.cpp's
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its Unknown70 set), else NULL (the name a local of its own:
@@ -88,10 +88,10 @@ public:
 		return(HigherIsBetter[i]);
 	}
 	const char *String[NUM_SHIP_DISPLAY_FIELDS];		// NAME 5: the G_ASSERT 'String[lp]'
-	bool HigherIsBetter[NUM_SHIP_DISPLAY_FIELDS];		// NAME 2: what it holds (false for 'Visibility' only)
+	bool HigherIsBetter[NUM_SHIP_DISPLAY_FIELDS];		// NAME 3 agree qwen+sonnet: what it holds (false for 'Visibility' only)
 };
 
-static SSDC ShipDisplayFields;	// NAME 1: neutral (D10)
+static SSDC ShipDisplayFields;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 
@@ -126,8 +126,8 @@ ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, RefCountP
 
 
 		FAIL_IF(!ChangeArrows[lp]) continue;
-		if (!Unknown80) {
-			Unknown80 = Create_Peek(Unknown_4960C0(ChangeArrows[lp].Peek(), 0));
+		if (!UnchangedTexture) {
+			UnchangedTexture = Create_Peek(Unknown_4960C0(ChangeArrows[lp].Peek(), 0));
 		}
 	}
 	Up = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("if_check_up.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
@@ -170,7 +170,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			if (UnknownC8) Values[0] = max_hp;
 			if (ChangeArrows[0]) {
 				TextureClass *tex;
-				if (Values[0] == max_hp) tex = Unknown80.Peek();
+				if (Values[0] == max_hp) tex = UnchangedTexture.Peek();
 				else if (Values[0] < max_hp) tex = Up.Peek();
 				else tex = Down.Peek();
 				Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);
@@ -233,7 +233,7 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		if (UnknownC8) Values[lp] = value;
 		if (ChangeArrows[lp]) {
 			TextureClass *tex;
-			if (Values[lp] == value) tex = Unknown80.Peek();
+			if (Values[lp] == value) tex = UnchangedTexture.Peek();
 			else if (Values[lp] < value) tex = Up.Peek();
 			else tex = Down.Peek();
 			Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);

@@ -452,7 +452,7 @@ void GutterDataClass::Update_Labels()
 		if (client) {
 			mouse = client->Mouse;
 			if (mouse) {
-				cursor = mouse->Unknown04;
+				cursor = mouse->CursorModel;
 			}
 		}
 	}
@@ -464,7 +464,7 @@ void GutterDataClass::Update_Labels()
 	if (cursor) {
 		Unknown_42ECF0(&label_pos.X, &label_pos.Y);
 		float mouse_height = mouse->Unknown20;
-		label_pos.X -= mouse->Unknown1C * 0.5f; label_pos.Y += mouse_height * 0.5f;
+		label_pos.X -= mouse->HotSpotX * 0.5f; label_pos.Y += mouse_height * 0.5f;
 		horizontal = 3;
 		if (old_horizontal == horizontal) {
 			if (label_pos.X > 0.6) {

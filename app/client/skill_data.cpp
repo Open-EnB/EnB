@@ -14,10 +14,10 @@ struct UnknownClientTime { char Unknown00[0x10BC]; unsigned int Time; };	// NAME
 SkillDataClass::SkillDataClass(SpaceClientClass *client) :
 	SlotDataClass(client),
 	Skills(client),
-	Abilities(client)
+	SkillAbilities(client)
 {
 	Skills.Attach((DeltaContainer *)Client->AuxData);
-	Abilities.Attach((DeltaContainer *)Client->AuxData);
+	SkillAbilities.Attach((DeltaContainer *)Client->AuxData);
 }
 
 // 0x6A4710
@@ -110,7 +110,7 @@ float SkillDataClass::Unknown_6A4C20()
 void SkillDataClass::Clear_Data()
 {
 	Skills.Attach(Unknown_1C());
-	Abilities.Attach(Unknown_1C());
+	SkillAbilities.Attach(Unknown_1C());
 	SlotDataClass::Clear_Data();
 }
 
@@ -125,7 +125,7 @@ DeltaContainer *SkillDataClass::Unknown_1C()
 // 0x6A4F00
 bool SkillDataClass::Unknown_18()
 {
-	if (!Skills.Unknown_6A5440() && !Abilities.Unknown_813B00()) {
+	if (!Skills.Unknown_6A5440() && !SkillAbilities.Unknown_813B00()) {
 		return(false);
 	}
 	return(true);

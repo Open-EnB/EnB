@@ -132,7 +132,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 
 	}
 	float speed = WW3D::Get_Frame_Time() * 0.1f;
-	if (((SpaceClientClass *)Client)->CameraMode == 0) {
+	if (((SpaceClientClass *)Client)->CurrentCameraMode == 0) {
 		speed *= 0.5f;
 		BridgeInterface *bridge = ((SpaceClientClass *)Client)->Bridge;
 		if (!bridge || !bridge->Scene.Peek() || !ctrl) goto release;

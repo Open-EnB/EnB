@@ -23,7 +23,7 @@ public:
 	static SignalMap &Get_Signal_Map();					// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
 	static SignalMap &Signal() { return(Get_Signal_Map()); }
 	int Unknown_6A7990();								// 0x6A7990 (the slots: +0x44's vector's size)
-	int Unknown_6A7A00(unsigned int index);				// 0x6A7A00 (one of them, or -1)  // NAME 1 [index]: neutral
+	int Unknown_6A7A00(unsigned int index);				// 0x6A7A00 (one of them, or -1)  // NAME 3 agree qwen+sonnet [index]: neutral
 
 	char Unknown00[0x24];								// +0x00
 	int Unknown24;										// +0x24 (0x6309F0 stops while it is zero)
@@ -47,7 +47,7 @@ public:
 	virtual void Unknown_34();
 	virtual void Unknown_38();
 	virtual void Unknown_3C();
-	virtual void Set_Slot(int slot);					// +0x40 (0x631000)  // NAME 2 [slot]: what 0x62DA30 passes  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Set_Slot(int slot);					// +0x40 (0x631000)  // NAME 5 thunk [slot 3 agree]: what 0x62DA30 passes / thunk order confirmed, binary.md 5.11
 
 
 };

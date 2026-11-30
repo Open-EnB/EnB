@@ -15,7 +15,7 @@ float Unknown_7E6060(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
 
 
 // 0x7E6130
-float Unknown_7E6130(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
+float Get_Distance_Squared(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
 {
 	FAIL_IF(!obj_a) return(0.0f);
 	FAIL_IF(!obj_b) return(0.0f);

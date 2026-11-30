@@ -122,7 +122,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 					} while (History[HistoryIndex] == NULL);
 					Edit->Clear();
 					Edit->Insert(History[HistoryIndex]);
-					Changed = true;
+					Dirty = true;
 					Unknown7C = true;
 				}
 				break;
@@ -137,14 +137,14 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 					}
 					Edit->Clear();
 					Edit->Insert(History[HistoryIndex]);
-					Changed = true;
+					Dirty = true;
 					Unknown7C = true;
 				}
 				break;
 			default:
 				if (Edit->Process_Key(event)) {
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-					Changed = true;
+					Dirty = true;
 				} else {
 					Unknown_65DE90(event);
 				}
@@ -504,7 +504,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 		case 6:
 			if (Active) return(true);
 			Edit->Insert("/");
-			Unknown3B = true;
+			TextChanged = true;
 			break;
 		case 7:
 			if (Reply_To_Target()) break;
@@ -536,7 +536,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 					Unknown_65CCD0();
 					return(true);
 				}
-				Changed = true;
+				Dirty = true;
 				return(true);
 			}
 			if (key < 0x0C || key > 0x14) {
@@ -547,14 +547,14 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 				return(true);
 			}
 			Unknown_65E3E0(key - 0x0B);
-			Unknown3B = true;
+			TextChanged = true;
 			break;
 	}
 	if (!Active) {
 		SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 		Unknown_74(true);
 	}
-	Changed = true;
+	Dirty = true;
 	return(true);
 }
 
@@ -662,7 +662,7 @@ bool ChatGadgetClass::Insert_Position()
 		char text[0x100];
 		sprintf(text, "Position (%1.2f, %1.2f, %1.2f) ", position.X * 0.001f, position.Y * 0.001f, position.Z * 0.001f);
 		Edit->Insert(text);
-		Changed = true;
+		Dirty = true;
 		return(true);
 	}
 	return(false);
@@ -691,11 +691,11 @@ bool ChatGadgetClass::Insert_Target_Position()
 		Matrix3D transform = target->Unknown_28(true); Vector3 position = transform.Get_Translation();
 		sprintf(text + strlen(text), "(%1.2f, %1.2f, %1.2f) ", position.X * 0.001f, position.Y * 0.001f, position.Z * 0.001f);
 		Edit->Insert(text);
-		Changed = true;
+		Dirty = true;
 		return(true);
 	}
 	Edit->Insert("No target.");
-	Changed = true;
+	Dirty = true;
 	return(true);
 }
 
@@ -707,7 +707,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool reply)
 			return;
 		}
 		Unknown_74(true);
-		Changed = true;
+		Dirty = true;
 		Edit->Clear();
 	}
 }

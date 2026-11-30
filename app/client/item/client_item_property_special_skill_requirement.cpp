@@ -94,7 +94,7 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)
 	FAIL_IF(!skills_aux_data) return(false);
 
-	int skill_index = SkillNamesDatabase::Unknown_818520(Skill.c_str());
+	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
 	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Children[skill_index];

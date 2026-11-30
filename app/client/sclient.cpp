@@ -32,9 +32,9 @@
 void Load_Actions(const char *ini);					// 0x6766E0: 'action.ini'
 void Unload_Actions();									// 0x676A00: Load_INIs' 0x6766E0 undone
 class SkillNamesDatabase { public: static void Unknown_817070(const char *ini, const char *ex_ini);	// 0x817070: 'cskill_t.ini', 'cskill_ex_t.ini'
-	static void Unknown_816E60(); };						// 0x816E60
+	static void Unload(); };						// 0x816E60	// NAME 3 agree qwen+sonnet; was Unknown_816E60
 class SkillAbilityNamesDatabase { public: static void Unknown_814620(const char *ini, const char *ex_ini);	// 0x814620: 'cskill_ability_t.ini', 'cskill_ability_ex_t.ini'
-	static void Unknown_814430(); };						// 0x814430
+	static void Unload(); };						// 0x814430	// NAME 3 agree qwen+sonnet; was Unknown_814430
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
 void Unknown_70A7E0(const std::string &ini);			// 0x70A7E0: 'gutter_color.ini'
 void Unknown_70AD70();									// 0x70AD70
@@ -70,7 +70,7 @@ public:
 	std::vector<RefCountPtr<TextureClass> > Unknown10;	// +0x10 (SecretTextureArray)
 	std::vector<Unknown619280Class> Unknown20;			// +0x20 (SwatchArray)
 	Unknown619280Class Unknown30;						// +0x30
-	Unknown619280Class Unknown74;						// +0x74
+	Unknown619280Class DefaultMaterial;						// +0x74	// NAME 3 agree qwen+sonnet; was Unknown74
 };
 
 class Unknown67D360Class		// NAME 1: neutral (D10): 0x14 bytes, destructor 0x67D360
@@ -469,12 +469,12 @@ void SpaceClientClass::Init()
 	}
 	Unknown12B0 = Unknown10BC;
 
-	CameraModeStruct &mode = Current_Camera_Mode();
+	CameraModeStruct &mode = Get_Current_Camera_Mode();
 	CameraManager->Set_Heading(mode.Heading);
 	CameraManager->Set_Distance(mode.Distance);
 	CameraManager->Set_Tilt(mode.Tilt);
 	CameraManager->Set_Elevation_Offset(mode.ElevationOffset);
-	CameraManager->Unknown_79B4B0(CameraMode == 0);
+	CameraManager->Unknown_79B4B0(CurrentCameraMode == 0);
 	Unknown_Set_FOV(CameraManager, mode.FOV);	// fld / fstp in the client (inline setter)
 	Unknown_744C10();
 
@@ -502,8 +502,8 @@ void SpaceClientClass::Unload_INIs()
 	if (--INIUsers == 0) {
 		Unknown_723150();
 		Unload_Actions();
-		SkillNamesDatabase::Unknown_816E60();
-		SkillAbilityNamesDatabase::Unknown_814430();
+		SkillNamesDatabase::Unload();
+		SkillAbilityNamesDatabase::Unload();
 		Unknown_70AD70();
 		ClientLegoImplClass::Shutdown_Bone_Maps();
 	}
@@ -636,7 +636,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 	if (view) {
 		inner = view->Unknown_1C();
 		if (inner) Unknown1278 = (int)inner->Unknown2C; else Unknown1278 = 0;
-		Mouse->Unknown_515340((void *)view->Unknown_3C());
+		Mouse->Set_Scene((void *)view->Unknown_3C());
 		CurrentView->Unknown_18(true);
 		if (CurrentView == MainView || CurrentView == Unknown135C) {
 			PDAWindow->Unknown_7C(inner, 1);
@@ -652,7 +652,7 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		}
 		HotKeys->Unknown_7C(CurrentView->Unknown_1C(), 1);
 	} else {
-		Mouse->Unknown_515340(NULL);
+		Mouse->Set_Scene(NULL);
 		PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0); HotKeys->Unknown_7C(NULL, 0);
 	}
 	LineDisplay->Unknown_7C(inner, 1);
@@ -727,15 +727,15 @@ unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)
 	return(ClientClass::Set_Avatar_ID(id));
 }
 #include "..\packets\pkclientchat.h"
-// 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
+// 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
 void SpaceClientClass::Unknown_744D80() {
 	Unknown12B0.Time = Unknown10BC;
-	CameraModeStruct &mode = Current_Camera_Mode();
+	CameraModeStruct &mode = Get_Current_Camera_Mode();
 	CameraManager->Set_Heading(mode.Heading);
 	CameraManager->Set_Distance(mode.Distance);
 	CameraManager->Set_Tilt(mode.Tilt);
 	CameraManager->Set_Elevation_Offset(mode.ElevationOffset);
-	CameraManager->Unknown_79B4B0(CameraMode == 0);
+	CameraManager->Unknown_79B4B0(CurrentCameraMode == 0);
 	{ float fov = mode.FOV; CameraManager->FOV = fov; }	// the client copies it through the FPU (fld / fstp), as in Init
 	Unknown_744C10(); }
 // The packet is a temporary (a named local cost 6 rows); the avatar id through Get_Avatar_ID() gives the client's eax for the button > 1 call's table
@@ -1076,7 +1076,7 @@ void SpaceClientClass::Unknown_743440() {
 #include "option.h"
 #include "..\packets\pkmove.h"
 static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static inline float Unknown_Get_FOV(CameraManagerClass *cm) { return cm->FOV; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key, cm, module, name, id]: neutral (D10)
-// 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
+// 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 {
@@ -1115,7 +1115,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case 3:
 				if (!CurrentView || CurrentView != Unknown135C) {
 					BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");
-					if (CameraMode == 0) {
+					if (CurrentCameraMode == 0) {
 						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
 						if (option) option->Set_Value(false);
 					} else {
@@ -1129,29 +1129,29 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case 4:
 				if (CurrentView && CurrentView == Unknown135C) {
 					Unknown_74D990(0x17, "Cannot save camera in starbase.", 0);
-				} else if (CameraMode == 0) {
+				} else if (CurrentCameraMode == 0) {
 					Unknown_74D990(0x17, "Cannot save camera in first person mode.", 0);
 				} else {
-					CameraModeStruct &mode = Current_Camera_Mode();
+					CameraModeStruct &mode = Get_Current_Camera_Mode();
 					mode.Tilt = CameraManager->Get_Tilt();
 					mode.Distance = CameraManager->Get_Distance();
 					mode.Heading = CameraManager->Get_Heading();
 					mode.ElevationOffset = CameraManager->Get_Elevation_Offset();
 					mode.FOV = Unknown_Get_FOV(CameraManager);
 					if (Unknown_745490()) {
-						Print(0x17, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
+						Print(0x17, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
 						return(true);
 					}
-					Print(0x17, "Failed to save Camera Slot %i!", CameraMode);
+					Print(0x17, "Failed to save Camera Slot %i!", CurrentCameraMode);
 					return(true);
 				}
 				break;
 			case 5:
 			case 6:
 				if (!CurrentView || CurrentView != Unknown135C) {
-					if (CameraMode == 0) {
+					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
-						if (*(volatile unsigned *)&CameraMode == 0 && *(volatile bool *)&Unknown28) {
+						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {
 							Unknown_74D990(0x17, "Camera set to 1st person mode with bridge.", 0);
 						} else {
 							Unknown_74D990(0x17, "Camera set to 1st person mode without bridge.", 0);
@@ -1163,7 +1163,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 							case 6: Unknown_75A5A0(); break;
 						}
 						Unknown_744D80();
-						Print(0x17, "Camera set to 3rd person mode %i", CameraMode);
+						Print(0x17, "Camera set to 3rd person mode %i", CurrentCameraMode);
 					} return(true); }
 				break;
 			default:
@@ -2067,7 +2067,7 @@ void SpaceClientClass::Unknown_744C10()
 	SimpleSceneClass *scene = NULL;
 	FAIL_IF(!CameraManager) return;
 	FAIL_IF(!CameraManager->Get_Player_Chase_Camera_Module()) return;
-	if (CurrentView == MainView && CameraMode == 0 && Unknown28 && Unknown_Chase_Flag(CameraManager->Get_Player_Chase_Camera_Module())) {
+	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && Unknown_Chase_Flag(CameraManager->Get_Player_Chase_Camera_Module())) {
 		scene = MainView->Unknown_78();
 	}
 	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
@@ -2279,12 +2279,12 @@ bool SpaceClientClass::Unknown_745490()
 	char filename[256];
 	_snprintf(filename, 255, "cam%d.ini", Ticket.Character_ID);
 	ini.Load(filename);
-	int index = CameraMode;
+	int index = CurrentCameraMode;
 	sprintf(section, "Mode%02d", index);
 	if (!ini.Find_Section(section)) {
 		return(false);
 	}
-	CameraModeStruct *mode = &CameraModes[CameraMode];
+	CameraModeStruct *mode = &CameraModes[CurrentCameraMode];
 	ini.Put_Float(section, "Heading", RAD_TO_DEG(mode->Heading));
 	ini.Put_Float(section, "Distance", mode->Distance);
 	ini.Put_Float(section, "Tilt", RAD_TO_DEG(mode->Tilt));
@@ -5773,7 +5773,7 @@ void SpaceClientClass::Render()
 	if (Unknown1198 && !Unknown1388) {
 		return;
 	}
-	Mouse->Unknown_515440();
+	Mouse->Update();
 	bool dx8_draw = DX8Wrapper::_Is_Triangle_Draw_Enabled();
 	bool sorting_draw = SortingRendererClass::_Is_Triangle_Draw_Enabled();
 	bool on = true;

@@ -121,7 +121,7 @@ int UIViewClass::Render(bool on)
 void UIViewClass::Process()
 {
 	Unknown34->Unknown_588870();
-	Unknown30->Unknown_6AB5B0();
+	Unknown30->Update();
 	ViewClass::Process();
 }
 
