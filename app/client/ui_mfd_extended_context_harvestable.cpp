@@ -203,7 +203,7 @@ std::string UIMFDExtendedContextHarvestableClass::Get_Line_Text(unsigned int lin
 	if (id == -1) {
 		return("");
 	}
-	InvDataPeekItemStruct *item = Peek.Get_Item(slot, true);
+	ItemTemplateClass *item = Peek.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 
 
 	FAIL_IF(0 == item)
@@ -229,7 +229,7 @@ bool UIMFDExtendedContextHarvestableClass::Has_Contents(unsigned int slot)
 	if (id == -1) {
 		return(false);
 	}
-	InvDataPeekItemStruct *item = Peek.Get_Item(slot, true);
+	ItemTemplateClass *item = Peek.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 
 
 	FAIL_IF(0 == item)

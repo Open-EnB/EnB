@@ -11,13 +11,6 @@
 
 class ClientClass;
 
-// What inv_data_peek.h's Get_Item gives for one slot (only its name is read here)
-struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
-{
-	char Unknown00[0x14];
-	std::string Name;									// +0x14  // NAME 2: '%s (%d)'
-};
-
 // The panel of a harvestable object's contents (0xE4 bytes, vtable 0xAF3934; 'TEXT%02d_HARV' from 'fa_harvesting.ini')
 class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsClass	// NAME 3 agree qwen+sonnet: (2 d24) / D24 class-from-file for ui_mfd_extended_context_harvestable.cpp
 {

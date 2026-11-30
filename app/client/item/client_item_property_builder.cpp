@@ -2,7 +2,7 @@
 #include "client_item_property_builder.h"	// ItemTemplateClass (0x831840): client.h's item template, through inv_data.h
 #include "..\ui_item_examination_property_router.h"
 #include "..\..\shared\g_assert.h"
-ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot) :
+ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot) :
 	SpaceClient(space_client),
 	Item(item),
 	Data(data),
@@ -21,8 +21,8 @@ void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseCl
 	Build_Effect_Properties(router);
 	Build_Flag_Properties(router);
 }
-
-static inline int Unknown_Item_Unknown08(const InvDataPeekItem *item) { return(item->Unknown08); }	// NAME 1 [Unknown_Item_Unknown08, item]: neutral (D10); inline accessor layer for 0x521C10
+static inline const RefCountPtr<ItemInfoClass> &Get_Template_Info(const ItemTemplateClass *item) { return(item->Info); }	// NAME 1 neutral [item 1]: neutral (D10); an inline layer the client spends budget on (InvDataPeekItem's member)
+static inline int Get_Item_Subcategory(const ItemTemplateClass *item) { return(item->Subcategory); }	// NAME 2 builder [item 1 neutral]; was Unknown_Item_Unknown08: neutral (D10); inline accessor layer for 0x521C10
 // 0x521C10
 void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
@@ -30,13 +30,13 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	std::string name = Item->Name;
 	std::string maker2 = Item->Unknown34;
 	router.Route(ClientItemPropertyNameClass::Create(name));
-	router.Route(ClientItemPropertyCategoryClass::Create(Unknown_Item_Unknown08(Item)));
-	router.Route(ClientItemPropertyIconClass::Create(Create_Get(((ItemTemplateClass *)Item)->Get_Icon_Texture())));
-	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
+	router.Route(ClientItemPropertyCategoryClass::Create(Get_Item_Subcategory(Item)));
+	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
+	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
 	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
-		int id = Item->Unknown08; int type = Item->Level; router.Route(ClientItemPropertyTypeClass::Create(type, value, id));	// NAME 1 [id, type]: neutral; both branches start with the same loads, which VC6 hoists above the branch as the client has them
+		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, value, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them
 	} else {
-		int id = Item->Unknown08; int type = Item->Level; router.Route(ClientItemPropertyTypeClass::Create(type, id));
+		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type
 	}
 	router.Route(ClientItemPropertyDescriptionClass::Create(Item->Description));
 	float quality = Data->Unknown_688830()->Get_Quality(Slot);
@@ -83,7 +83,7 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	Data->Unknown_688830()->Get_Quality(Slot);
-	const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();	// NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
+	const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert: the FAIL_IF '!template_info' (l.155)  // NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
 	Data.Peek();
 	Data.Peek();
 	Data.Peek();
@@ -327,9 +327,9 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 		}
 		case ITEM_INFO_EQUIP_SKILL: {
 			std::string skill;
-			int unknown = Item->Level;
+			int tech_level = Item->TechLevel;	// NAME 2 builder: the field it reads; was unknown
 			template_info->Get_String(ITEM_INFO_EQUIP_SKILL, skill);
-			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, unknown, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP);
+			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, tech_level, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP);	// NAME 2 builder
 			router.Route(property);
 			break;
 		}
@@ -812,7 +812,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 // 0x527F40
 void ClientItemPropertyBuilderClass::Build_Effect_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
-	const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
+	const RefCountPtr<ItemInfoClass> &template_info = Get_Template_Info(Item);	// NAME 5 assert: the FAIL_IF '!template_info' (l.818)
 
 
 	FAIL_IF(!template_info) return;
@@ -842,7 +842,7 @@ void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRou
 
 void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
-	ItemFlagsStruct flags = Item->Flags;	// NAME 1 [flags, special]: neutral
+	ItemFlagsStruct flags = *(const ItemFlagsStruct *)&Item->Flags;	// NAME 1 [flags, special]: neutral
 	if (flags.Is_NotTradable()) {
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Tradable", "This item cannot be traded or sold.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));

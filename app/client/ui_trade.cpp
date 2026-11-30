@@ -26,14 +26,14 @@ bool operator<(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of
 MoneyClass operator*(const MoneyClass &a, float b);			// money.cpp's (out of line, ??D@YA?AVMoneyClass@@ABV0@M@Z)  // NAME 1 [a, b]: neutral
 MoneyClass operator*(float a, const MoneyClass &b);			// money.cpp's (out of line, ??D@YA?AVMoneyClass@@MABV0@@Z)  // NAME 1 [a, b]: neutral
 MoneyClass operator+(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??H@YA?AVMoneyClass@@ABV0@0@Z)  // NAME 1 [a, b]: neutral
-struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10): as far as this file reads it (ui_mfd_extended_context_harvestable.h's +0x14 Name)
-{
-	char Unknown00[0x0C];
-	int ItemKind;										// +0x0C (13: a kind the sale warns about)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
-	char Unknown10[0x14 - 0x10];
-	std::string Name;									// +0x14 (0x653450 sorts by it)  // NAME 2: as ui_mfd_extended_context_harvestable.h's
-	char Unknown24[0x50 - 0x24]; int StackCount;		// +0x50 (the stack count: 0x651510 enables the stack button over 1)  // NAME 3 agree qwen+sonnet [StackCount, Unknown24 1 neutral]; was Unknown50: neutral (D10)
-};
+
+
+
+
+
+
+
+
 // The money field's lookup through two inline layers (as ui_ptrade.cpp's): the client calls the Cast out of line
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 
@@ -312,10 +312,10 @@ void TradeInterfaceClass::Unknown_60()
 	bool can_buy = false;
 	bool can_buy_stack = false;
 	if (slot >= 0) {
-		InvDataPeekItemStruct *item = Unknown_59FE10()->Unknown_688830()->Get_Item(slot, false);
+		ItemTemplateClass *item = Unknown_59FE10()->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 		if (item) {
 			can_buy = true;
-			if (item->StackCount > 1) can_buy_stack = true;
+			if (item->MaxStack > 1) can_buy_stack = true;
 		}
 	}
 	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
@@ -829,7 +829,7 @@ bool TradeInterfaceClass::Unknown_652EB0()
 		if (slot == -1) return(false);
 		InvDataClass *inv = cargo->Unknown_59FE10();
 		InvDataPeekClass *peek = inv->Unknown_688830();
-		InvDataPeekItemStruct *item = peek->Get_Item(slot, false);
+		ItemTemplateClass *item = peek->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 		if (item == NULL) return(false);
 	}
 	return(true);
@@ -885,7 +885,7 @@ void TradeInterfaceClass::Sell_Item(bool arg)
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
 		MoneyClass price = peek->Get_Price(slot);
 		float value = peek->Get_Average_Cost(slot);
-		if (peek->Get_Item(slot, false)->ItemKind == 13 && operator<(price, MoneyClass((__int64)value))) {
+		if (peek->Get_Item(slot, false)->ItemType == 13 && operator<(price, MoneyClass((__int64)value))) {
 			bool significant = operator<(price, MoneyClass((__int64)(value * 0.5f)));
 			Show_Loss_Warning(arg, significant);
 		} else {
@@ -922,14 +922,14 @@ void TradeInterfaceClass::Unknown_653450()
 		int slot = SlotData->Unknown_6A7A00(i);
 		MoneyClass price = peek->Get_Price(slot);
 		std::string name("");
-		InvDataPeekItemStruct *item = peek->Get_Item(slot, true);
+		ItemTemplateClass *item = peek->Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 		if (item) name = item->Name;
 		std::vector<int>::iterator it;
 		for (it = ShownSlots.begin(); it != ShownSlots.end(); it++) {
 			int other_slot = *it;
 			if (by_name) {
 				std::string other("");
-				InvDataPeekItemStruct *other_item = peek->Get_Item(other_slot, true);
+				ItemTemplateClass *other_item = peek->Get_Item(other_slot, true);	// NAME 2 builder: the other slot's item template
 				if (other_item) other = other_item->Name;
 				if (name.compare(other) < 0) { ShownSlots.insert(it, slot); goto inserted; }
 			} else {

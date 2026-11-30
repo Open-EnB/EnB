@@ -26,7 +26,7 @@
 #include "aux_roots.h"
 
 class ClientClass;
-struct InvDataPeekItemStruct;
+class ItemTemplateClass;	// client.h's item template (Get_Item's)
 
 class InvDataPeekClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file inv_data_peek.cpp
 {
@@ -55,7 +55,7 @@ public:
 	float Get_Target_Range(int slot);									// 0x68A7C0  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	ItemStateEnum Get_Item_State(int slot);								// 0x68A840  // NAME 3 agree qwen+sonnet: the client's field name (0xB8FEB4)
 	std::string Get_Builder_Name(int slot);								// 0x68A8C0  // NAME 2: the client's field name (0xB8FEB4)
-	InvDataPeekItemStruct *Get_Item(int slot, bool flag);			// 0x68AAA0 (the item template, 0x8318B0's)  // NAME 2: what it returns
+	ItemTemplateClass *Get_Item(int slot, bool flag);			// 0x68AAA0 (the item template, 0x8318B0's)  // NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
 
 	InvSlotStruct *Get_Mount(int slot);								// 0x68AB80  // NAME 2: the field Inventory.Mounts
 	int Get_Mount_Type(int slot);											// 0x68AC50  // NAME 3 agree qwen+sonnet; was Get_Mount_I00: neutral (D10), as InvSlotStruct's member

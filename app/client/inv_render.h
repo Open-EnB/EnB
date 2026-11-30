@@ -22,7 +22,7 @@
 class FontSys;
 class InvDataClass;
 class ShortcutRangeGaugeClass;	// shortcut_range_gauge.h
-class InvDataPeekItem;
+class ItemTemplateClass;	// client.h's item template
 
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order A, binary.md 5.11
 {
@@ -42,7 +42,7 @@ public:
 	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	void Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container)  // NAME 1 [on, robj]: neutral
-	void Unknown_68EB10(InvDataPeekItem *item);							// 0x68EB10  // NAME 3 agree qwen+sonnet [item]: neutral
+	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template
 	FontSys *CountFont;														// +0x30 ('INVENTORY_COUNT')  // NAME 3 agree qwen+sonnet; was CountText: its string template

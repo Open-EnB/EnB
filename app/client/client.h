@@ -59,7 +59,8 @@ public:
 
 // The 0x60-byte objects of ClientClass's fourth list (constructor 0x831340, destructor 0x8316D0, after
 // circbuff.cpp; the constructor makes one named 'Null Item'): the item templates (ui_manu.cpp's FAIL_IF '!item_template'
-// on 0x8318B0's result); rebuilt in app\common\item_template.cpp (PROVISIONAL file name, D137)
+// on 0x8318B0's result); rebuilt in app\common\item_template.cpp (PROVISIONAL file name, D137). inv_data_peek.cpp's Get_Item
+// (0x68AAA0) returns 0x8318B0's answer: the views InvDataPeekItemStruct / InvDataPeekItem (was Unknown688830Item) were this class.
 class ItemTemplateClass	// NAME 3 agree qwen+sonnet; was Unknown831340Class: neutral (D10)
 {
 public:
@@ -67,26 +68,26 @@ public:
 		const std::string &name, const std::string &m, const std::string &n);	// 0x831340  // NAME 3 agree qwen+sonnet [name, a..n 1 neutral]: the arguments are unknown / 'Null Item'
 	~ItemTemplateClass();								// 0x8316D0 (not virtual: delete calls it directly)
 
-	int Get_Item_Type() { return(ItemType); }			// (cpacket.cpp: ITEM_BASE 37's G_ASSERT 'ItemType == inode->Get()->Get_Item_Type()', l.1234)  // NAME 2 builder: the assert's
+	int Get_Item_Type() { return(ItemType); }			// (cpacket.cpp: ITEM_BASE 37's G_ASSERT 'ItemType == inode->Get()->Get_Item_Type()', l.1234)  // NAME 2 builder: the assert's; was Get_Type (InvDataPeekItem's)
 	const std::string &Get_Name() { return(Name); }		// (ITEM_BASE 37's G_ASSERT 'Name == inode->Get()->Get_Name()', l.1235)  // NAME 3 agree qwen+sonnet: the assert's
 
 	class TextureClass *Get_Icon_Texture();				// 0x831840 (item_template.cpp): the icon's texture, else BLANK.TGA (inv_render.cpp's slot icons)	// NAME 3 agree qwen+sonnet; was Unknown_831840
 
 	int ItemTemplateID;									// +0x00 the constructor's a (ITEM_BASE 37's ItemTemplateID; ClientClass's list key)  // NAME 2 builder: the packet's Print text
-	int Category;										// +0x04 b  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Category='
-	int Subcategory;									// +0x08 c  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Subcategory='
-	int ItemType;										// +0x0C the constructor's g (ITEM_BASE 37 passes its ItemType)  // NAME 2 builder: Get_Item_Type's
+	int Category;										// +0x04 b  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Category='; was Unknown04 (InvDataPeekItem's)
+	int Subcategory;									// +0x08 c  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Subcategory='; was Unknown08 (InvDataPeekItem's)
+	int ItemType;										// +0x0C the constructor's g (ITEM_BASE 37 passes its ItemType)  // NAME 2 builder: Get_Item_Type's, ITEM_BASE 37's Print text 'ItemType='; was Type (InvDataPeekItem's), ItemKind (InvDataPeekItemStruct's)
 	RenderObjClass *Icon;								// +0x10 a Bitmap2DObjClass of basset.ini's BASE-<f> 'Icon' (0 when f is -1)  // NAME 2: what it holds
 	std::string Name;									// +0x14 the constructor's name  // NAME 2 builder: Get_Name's
-	std::string Unknown24;								// +0x24 m (ITEM_BASE 37's Unknown30)
+	std::string Description;							// +0x24 m (ITEM_BASE 37's Unknown30; 0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it (InvDataPeekItem's); was Unknown24
 	std::string Unknown34;								// +0x34 n (ITEM_BASE 37's Unknown40)
 	int GameBasset;										// +0x44 e  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'GameBasset='
-	int TechLevel;										// +0x48 h  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'TechLevel='
+	int TechLevel;										// +0x48 h  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'TechLevel='; was Level (InvDataPeekItem's)
 	int Cost;											// +0x4C i  // NAME 2 builder: ITEM_BASE 37's Print text 'Cost='
-	int MaxStack;										// +0x50 j  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'MaxStack='
-	unsigned int EffectUsage;							// +0x54 k  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'EffectUsage='
-	int Flags;											// +0x58 l  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Flags='
-	RefCountPtr<ItemInfoClass> Info;				// +0x5C d (a new one when d is empty)  // NAME 2 builder: ITEM_BASE 37's FAIL_IF '!Info'
+	int MaxStack;										// +0x50 j  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'MaxStack='; was Unknown50 (InvDataPeekItem's), StackCount (InvDataPeekItemStruct's)
+	unsigned int EffectUsage;							// +0x54 k  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'EffectUsage='; was Unknown54 (InvDataPeekItemStruct's)
+	int Flags;											// +0x58 l  // NAME 3 agree qwen+sonnet: ITEM_BASE 37's Print text 'Flags='; client_item_property_builder.h's ItemFlagsStruct reads its bits; was Unknown58 (InvDataPeekItem's)
+	RefCountPtr<ItemInfoClass> Info;				// +0x5C d (a new one when d is empty)  // NAME 2 builder: ITEM_BASE 37's FAIL_IF '!Info'; was TemplateInfo (InvDataPeekItem's)
 };
 
 // px.cpp's PxList (0x34 bytes, constructor 0x44BE90, destructor 0x44BF00; app\shared\px.h)

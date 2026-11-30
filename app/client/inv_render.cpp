@@ -14,7 +14,7 @@
 #include "ui_item_examination_property_router.h"
 #include "aux_item.h"	// the item family's constructors (0x68FAA0 numbers them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830 / 688850)
-#include "item\client_item_property_builder.h"	// InvDataPeekItem (0x68AAA0's item), ClientItemPropertyBuilderClass (0x521B80)
+#include "item\client_item_property_builder.h"	// ClientItemPropertyBuilderClass (0x521B80)
 
 #include "sclient.h"	// SClient (Get_Target 0x744FE0, the slot +0x28 Get_Avatar, the clock +0x10BC) and co.h's ClientObjectClass
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
@@ -34,7 +34,7 @@ bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cp
 
 #include "item\client_item_property_special.h"	// ClientItemPropertySpecialClass (0x68C680 asks Is_Usable)
 
-const char *Get_Roman_Numeral(int value);
+
 
 static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3 agree qwen+sonnet: the assert at line 1107
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
@@ -121,7 +121,7 @@ bool InventoryRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 }
 
 // 0x68C3E0
-bool Unknown_68C3E0(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1 neutral [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: neutral (D10) / neutral
+bool Unknown_68C3E0(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1 neutral [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: neutral (D10) / neutral
 {
 	Unknown68C5A0Class visitor;	// NAME 1 [visitor]: neutral
 	ClientItemPropertyBuilderClass info(space_client, item, data, slot);	// NAME 1 [info]: neutral
@@ -140,7 +140,7 @@ void Unknown68C5A0Class::Clear()
 	Usable = true;
 }
 static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet; was Unknown_Cannot_Use: neutral (D10)
-static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, InvDataPeekItem *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1 neutral [item 3 agree]: neutral (D10)
+static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
 
@@ -184,11 +184,11 @@ void InventoryRenderClass::Update_Render(bool force)
 	int slot = Get_Slot();
 	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
 	bool usable = true;
-	InvDataPeekItem *item = 0;	// NAME 3 agree qwen+sonnet
+	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
-		item = (InvDataPeekItem *)data->Get_Item(slot, false);
+		item = data->Get_Item(slot, false);
 		if (!data->Status) {
 			force = true;
 		}
@@ -198,7 +198,7 @@ void InventoryRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			InvDataPeekItem *other = (InvDataPeekItem *)data->Get_Item(slot, false);
+			ItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 2 builder: the other list's item template
 			if (!data->Status) {
 				force = true;
 			}
@@ -208,7 +208,7 @@ void InventoryRenderClass::Update_Render(bool force)
 					force = true;
 				}
 			}
-			int item_level = item->Level;
+			int item_level = item->TechLevel;	// NAME 2 builder
 			DurationClass now((unsigned)space_client->CurrentTime);
 			if (!force && NextRefreshTime.Time <= now.Time) {
 				goto done;
@@ -235,14 +235,14 @@ TextureClass *InventoryRenderClass::Unknown_34()
 	int slot = Unknown20;
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();  // NAME 2 builder: what it holds
-		InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
-			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
+			return(item->Get_Icon_Texture());
 		}
 		data = Peek_Inv_Data()->Unknown_688830();
-		item = (InvDataPeekItem *)data->Get_Item(slot, false);
+		item = data->Get_Item(slot, false);
 		if (item) {
-			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
+			return(item->Get_Icon_Texture());
 		}
 	}
 	return(0);
@@ -263,7 +263,7 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 	SlotDataRenderClass::Unknown_28(string);
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	int slot = Get_Slot();
-	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		*string += item->Get_Name();
 		*string += "\n";
@@ -283,7 +283,7 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 			_snprintf(buffer, sizeof(buffer), "Price %s\n", price.Amount_As_Text(true).c_str());
 			*string += buffer;
 		}
-		if (item->Get_Type() == 13) {
+		if (item->Get_Item_Type() == 13) {
 			float cost = data->Get_Average_Cost(slot);
 			if (cost != 0.0f) {
 				_snprintf(buffer, sizeof(buffer), "Avg. Cost %1.1f\n", cost);
@@ -393,9 +393,9 @@ void InventoryRenderClass::Set_Count(int count)
 int InventoryRenderClass::Unknown_68D7E0(int slot)
 {
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
-	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
-		return(item->Unknown50);
+		return(item->MaxStack);
 	}
 	return(1);
 }
@@ -666,8 +666,8 @@ void Unknown68DC20Class::Update_Render(bool force)
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
-	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
-	int type = item ? item->Type : -1;
+	ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
+	int type = item ? item->ItemType : -1;	// NAME 2 builder: the item type
 	bool weapon = false;
 	bool device = false;
 	int mode;
@@ -807,11 +807,11 @@ void InventoryRenderClass::Unknown_68EAE0(bool on, const RefCountPtr<RenderObjCl
 }
 
 // 0x68EB10
-void InventoryRenderClass::Unknown_68EB10(InvDataPeekItem *item)
+void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 {
 	int type = -1;	// NAME 1 [type, texture, group, kind, sub_kind, name]: neutral
 	if (item) {
-		type = item->Get_Type();
+		type = item->Get_Item_Type();
 	}
 	Set_Mask(false);
 	RefCountPtr<TextureClass> texture;
@@ -872,16 +872,16 @@ void InventoryRenderClass::Unknown_68EB10(InvDataPeekItem *item)
 			break;
 		case 13:
 		{
-			int group = item->Unknown04;
-			int kind = item->Unknown08;
-			int sub_kind = item->Unknown58;
+			int category = item->Category;	// NAME 2 builder: the field it reads; was group
+			int subcategory = item->Subcategory;	// NAME 2 builder: the field it reads; was kind
+			int flags = item->Flags;	// NAME 2 builder: the field it reads; was sub_kind
 			std::string name(item->Name);  // NAME 2 builder: what it holds
-			if (sub_kind == 0x88) {
+			if (flags == 0x88) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_green.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Trade Goods") {
 					Set_Mask(true);
 				}
-			} else if (sub_kind == 0x80 && (group == 0x50 || (group == -1 && kind == -1))) {
+			} else if (flags == 0x80 && (category == 0x50 || (category == -1 && subcategory == -1))) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_yellow.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Resources") {
 					Set_Mask(true);

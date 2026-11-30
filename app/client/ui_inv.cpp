@@ -13,17 +13,17 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// An item of the inventory as this file reads it (inv_data_peek.cpp's Get_Item)
-struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
-{
-	char Unknown00[0x0C];
-	int ItemKind;										// +0x0C (the item's type: a bit of +0xC8's mask)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
-	char Unknown10[0x14 - 0x10];
-	std::string Name;									// +0x14 (0x5A00C0's name of the buy)  // NAME 2: as ui_trade.cpp's
-	char Unknown24[0x50 - 0x24];
-	int StackCount;										// +0x50 (the stack bought)  // NAME 3 agree qwen+sonnet; was Unknown50: neutral (D10)
-	unsigned char Unknown54;							// +0x54  // NAME 1: neutral (D10)
-};
+
+
+
+
+
+
+
+
+
+
+
 
 #include "inv_data.h"	// InvDataClass and its lists (inv_data_peek.h's InvDataPeekClass)
 #include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
@@ -333,10 +333,10 @@ SlotDataClass *UIInvClass::Unknown_88()
 bool UIInvClass::Unknown_9C(int slot, bool arg)
 {
 	InvDataClass *inv = SlotData->Unknown_10();
-	InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
+	ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 	if (!item) return(false);
-	unsigned int bit = (item->ItemKind == -1) ? 0 : (1 << item->ItemKind);
-	if (arg && !(bit & 0x1C022) && !(item->Unknown54 & 5)) return(false);
+	unsigned int bit = (item->ItemType == -1) ? 0 : (1 << item->ItemType);	// NAME 2 builder: the item type's bit
+	if (arg && !(bit & 0x1C022) && !(item->EffectUsage & 5)) return(false);
 	return((UnknownC8 & bit) == bit);
 }
 
@@ -545,9 +545,9 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return;
 	InvDataClass *inv = SlotData->Unknown_10();
-	InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
+	ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 	if (item) {
-		*count = item->StackCount;
+		*count = item->MaxStack;
 		*name = item->Name;
 	}
 }
@@ -574,8 +574,8 @@ bool UIInvClass::Buy_Item(bool arg)
 	int num = 1;
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
-		InvDataPeekItemStruct *item = inv->Unknown_688830()->Get_Item(slot, false);
-		if (item) num = item->StackCount;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
+		ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line through auto_inline(off) at its definition: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1));
 }
@@ -780,7 +780,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 					if (num) {
 						if (SlotDrag->Unknown1C == 1) num = 1;
 						InvTransaction->Unknown_690AA0(InvType, from_slot, num, true, to_inv, -1);
-						InvDataPeekItemStruct *item = peek->Get_Item(from_slot, false);
+						ItemTemplateClass *item = peek->Get_Item(from_slot, false);	// NAME 2 builder: the slot's item template
 						if (item) {
 							if (num == 1) {
 								sclient->Print(0, "Transferring %s to %s.", item->Name.c_str(), to_name);
@@ -792,7 +792,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 				}
 			} else {
 				InvDataPeekClass *peek = SlotData->Unknown_10()->Unknown_688830();
-				InvDataPeekItemStruct *item = peek->Get_Item(from_slot, true);
+				ItemTemplateClass *item = peek->Get_Item(from_slot, true);	// NAME 2 builder: the slot's item template
 				switch (InvType) {
 					case INV_VENDOR:
 						switch (SlotDrag->Unknown1C) {

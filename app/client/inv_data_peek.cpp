@@ -9,7 +9,7 @@ static const char *ItemFieldNames[14] = {	// 0xB8FEB4  // NAME 2: describes what
 	"Quality", "InstanceInfo", "InstanceActivatedEffectInfo", "InstanceEquipEffectInfo", "BuilderName", "Effects"
 };
 
-class ItemTemplateClass; ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's
+#include "..\common\item_template.h"	// Find_Item_Template (0x8318B0): client.h's item template
 
 // 0x689A80
 InvDataPeekClass::InvDataPeekClass(ClientClass *client, const char *name, bool mounts) :
@@ -279,16 +279,16 @@ std::string InvDataPeekClass::Get_Builder_Name(int slot)
 
 
 // 0x68AAA0
-InvDataPeekItemStruct *InvDataPeekClass::Get_Item(int slot, bool flag)
+ItemTemplateClass *InvDataPeekClass::Get_Item(int slot, bool flag)	// NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
 {
 	int id = Get_Field_Value(slot, 0, -2);
 	if (Status == 2) return(0);
 	if (id == -2) return(0);
 	if (id == -1 && !flag) return(0);
-	InvDataPeekItemStruct *item = (InvDataPeekItemStruct *)Find_Item_Template(id, Client);
+	ItemTemplateClass *item = Find_Item_Template(id, Client);	// NAME 2 builder
 	if (item) return(item);
 	G_ASSERT(false);
-	return((InvDataPeekItemStruct *)Find_Item_Template(-1, Client));
+	return(Find_Item_Template(-1, Client));
 }
 
 // 0x68AB80

@@ -5,12 +5,12 @@
 #include "co.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// The item 0x68AAA0 returns, as far as this file reads it (as ui_inv.cpp declares it)
-struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
-{
-	char Unknown00[0x0C];
-	int ItemKind;										// +0x0C (the item's type: a bit of +0x15C's mask)  // NAME 3 agree qwen+sonnet; was Unknown0C: neutral (D10)
-};
+
+
+
+
+
+
 
 
 // 0x688410
@@ -180,9 +180,9 @@ bool InvDataClass::Unknown_20()
 				show = true;
 			}
 			if (id != -1) {
-				InvDataPeekItemStruct *item = Items.Get_Item(slot, true);
+				ItemTemplateClass *item = Items.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 				if (Items.Status != 2 && item != NULL) {
-					unsigned int bit = (item->ItemKind == -1) ? 0 : (1 << item->ItemKind);
+					unsigned int bit = (item->ItemType == -1) ? 0 : (1 << item->ItemType);	// NAME 2 builder: the item type's bit
 					seen |= bit;
 					if ((Unknown15C & bit) == bit) {
 						if (filtered) {

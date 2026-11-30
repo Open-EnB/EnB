@@ -11,7 +11,7 @@
 #include "fontdatabase.h"
 #include "pdaint.h"	// PDAInterface::Unknown_695E10
 #include "inv_data.h"	// InvDataClass, its list InvDataPeekClass (inv_data_peek.h)
-#include "item\client_item_property_builder.h"	// InvDataPeekItem
+#include "client.h"	// ItemTemplateClass (0x68AAA0's item)
 #include "sclient.h"	// SpaceClientClass (its PDAWindow +0x1284), Unknown_BE67BC
 
 
@@ -111,7 +111,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 
 
 
-			InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, true);
+			ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 2 builder
 			name = !item ? (G_ASSERT(item), std::string("Item Unknown")) : item->Name;
 			DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), name.c_str());
 			DescriptionGroup->Unknown_6D0A70(DescriptionBodyName.c_str(), " ");
