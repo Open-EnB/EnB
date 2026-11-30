@@ -52,7 +52,9 @@ bring-over: puts wt/NAME's commits on TARGET only when the loss rule below holds
      tools/vc6/link_baseline.json (what their gen_stubs cannot write). Once per batch in the batch form.
      --no-link skips it with a warning (doc-only or tools-only landings). Minutes: the app build. The harness run
      (D182) stays separate;
-  5. landing: under the importer lock, the worktree that has TARGET checked out (the main tree for
+  5. landing: under the importer lock (the global one, plus the tree lock of a linked worktree holding TARGET:
+     the only step of a bring-over that waits for other verifies; steps 3-4 run in the scratch worktree on its own
+     lease, tree scope, vc6lock.py), the worktree that has TARGET checked out (the main tree for
      master) gets each changed path 3-way merged with its uncommitted copy (git merge-file; attempts.csv
      by row union; any other conflict, a ledger shard's included, refuses), then `update-ref refs/heads/TARGET NEW OLD` (compare-and-swap), then the merged files
      are written and their index entries reset to the new HEAD. TARGET moved past OLD meanwhile (pipeline-plan §4
@@ -676,6 +678,28 @@ def release_lock():
     lockq.release(LOCK)
 
 
+def hold_tree_locks(holders, wait=900):
+    """The tree locks (lockq.tree_lock) of the linked worktrees among HOLDERS, after the global lock: a verify or
+    report.py in such a worktree on its own leased VMs takes only its tree's lock (vc6lock's tree scope, TL2), and
+    the landing writes into that tree. The locks taken, to give back with release_tree_locks."""
+    taken = []
+    me = {'agent': 'wt.py bring-over', 'host': socket.gethostname(), 'pid': os.getpid(), 'cmd': ' '.join(sys.argv)}
+    for wt in holders:
+        if os.path.normcase(os.path.abspath(wt)) == os.path.normcase(os.path.abspath(ROOT)):
+            continue
+        lock = lockq.tree_lock(wt)
+        if not lockq.acquire(lock, me, wait, log=lambda s: print(f'wt: tree {os.path.basename(wt)}: {s}', flush=True)):
+            release_tree_locks(taken)
+            sys.exit(f'wt: the tree lock of {wt} is still held; nothing landed')
+        taken.append(lock)
+    return taken
+
+
+def release_tree_locks(locks):
+    for lock in locks:
+        lockq.release(lock)
+
+
 def merge_work(wt, path, old, new):
     """The new working-copy text of path in worktree wt (blob form), None to delete, or
     ('conflict', why). Unchanged when the working copy already equals NEW."""
@@ -797,7 +821,9 @@ def land(target, old, new, wait=900, refuse_dirty=False):
     first. (why, landed tip): why None when it landed."""
     holder = target_holders(target)
     hold_lock(wait)
+    trees = []
     try:
+        trees = hold_tree_locks(holder, wait)
         base, tip = old, new
         for _ in range(5):              # a plain `git commit` on TARGET doesn't take the lock: re-check each time
             now = rev('refs/heads/' + target)
@@ -849,6 +875,7 @@ def land(target, old, new, wait=900, refuse_dirty=False):
                   f'{sum(1 for k in plan if k[0] == wt)} file(s) written, index entries of {len(paths)} reset')
         return None, new
     finally:
+        release_tree_locks(trees)
         release_lock()
 
 
