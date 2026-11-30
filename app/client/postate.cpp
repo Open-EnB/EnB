@@ -92,15 +92,15 @@ Vector3 UnknownB026ECClass::Unknown_14(int unknown)
 }
 
 ConstantPositionalStateClass::ConstantPositionalStateClass(ConstantPositionalUpdatePacketClass *packet) :
-	Transform(*(Quaternion *)packet->Unknown1C, *(Vector3 *)packet->Unknown10),
-	Position(*(Vector3 *)packet->Unknown10)
+	Transform(packet->Orientation, packet->Position),
+	Position(packet->Position)
 {
 }
 
 void ConstantPositionalStateClass::Unknown_714D50(ConstantPositionalUpdatePacketClass *packet)
 {
-	Position = *(Vector3 *)packet->Unknown10;
-	Transform = Matrix3D(*(Quaternion *)packet->Unknown1C, *(Vector3 *)packet->Unknown10);
+	Position = packet->Position;
+	Transform = Matrix3D(packet->Orientation, packet->Position);
 }
 
 Matrix3D Unknown714E10Struct::Unknown_714E10(int time)

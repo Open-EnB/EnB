@@ -21,23 +21,23 @@
 #include "quat.h"
 
 // opcode 64 (0x0040, CONSTANT_POSITIONAL_UPDATE): vtable 0xB0C0B4, constructor 0x8ABBF0, 0x34 bytes
-class ConstantPositionalUpdatePacketClass : public UnknownPacketBaseClass
+class ConstantPositionalUpdatePacketClass : public UnknownPacketBaseClass // NAME 2 builder: constant position/orientation update packet
 {
 public:
-	ConstantPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ABBF0
+	ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); ConstantPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ABA80 value / 0x8ABBF0 raw  // NAME 2 builder [priority 2 builder, game_id 2 builder, pos 2 builder, orient 2 builder, raw 2 builder]: constructors
 	virtual PacketClass *Encode();	// +0x04 0x8ABCB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x733C80 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8ABDB0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8ABDD0
-	virtual int Get_Channel() { return(Unknown2C); }	// +0x18 0x8ABB60
-	virtual int Get_Priority() { return(Unknown30); }	// +0x1C 0x8ABB80
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8ABB60  // NAME 5 thunk confirmed: existing client method, on order
+	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x8ABB80  // NAME 5 thunk confirmed: existing client method, on order
 	virtual int Get_Type();	// +0x28 0x8ABD90  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Unknown10[3];	// +0x10
-	char Unknown1C[16];	// +0x1C
-	int Unknown2C;	// +0x2C
-	int Unknown30;	// +0x30
+	int GameID;	// +0x0C  // NAME 5 string: Print text GameID=
+	Vector3 Position;	// +0x10  // NAME 5 string; was Unknown10: Print label Position
+	Quaternion Orientation;	// +0x1C  // NAME 2 builder; was Unknown1C: quaternion copied into the positional transform
+	int Channel;	// +0x2C  // NAME 2 builder; was Unknown2C: Get_Channel result
+	int Priority;	// +0x30  // NAME 2 builder; was Unknown30: Get_Priority result
 };
 
 // opcode 8 (0x0008, SIMPLE_POSITIONAL_UDPATE): vtable 0xB0C0E8, constructor 0x8AC1B0, 0x44 bytes

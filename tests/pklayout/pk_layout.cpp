@@ -288,10 +288,10 @@ LY_OFF(PlanetPositionalUpdatePacketClass, RotateRate, 0x34)	// client
 LY_OFF(PlanetPositionalUpdatePacketClass, TiltAngle, 0x38)	// client
 LY_SIZE(ConstantPositionalUpdatePacketClass, 0x34)	// opcode 64 (pkupdate.h)
 LY_OFF(ConstantPositionalUpdatePacketClass, GameID, 0xC)	// client
-LY_OFF(ConstantPositionalUpdatePacketClass, Unknown10, 0x10)	// client
-LY_OFF(ConstantPositionalUpdatePacketClass, Unknown1C, 0x1C)	// client
-LY_OFF(ConstantPositionalUpdatePacketClass, Unknown2C, 0x2C)	// client
-LY_OFF(ConstantPositionalUpdatePacketClass, Unknown30, 0x30)	// client
+LY_OFF(ConstantPositionalUpdatePacketClass, Position, 0x10)	// client
+LY_OFF(ConstantPositionalUpdatePacketClass, Orientation, 0x1C)	// client
+LY_OFF(ConstantPositionalUpdatePacketClass, Channel, 0x2C)	// client
+LY_OFF(ConstantPositionalUpdatePacketClass, Priority, 0x30)	// client
 LY_SIZE(FormationPositionalUpdatePacketClass, 0x24)	// opcode 65 (pkupdate.h)
 LY_OFF(FormationPositionalUpdatePacketClass, GameID, 0xC)	// header
 LY_OFF(FormationPositionalUpdatePacketClass, LeaderID, 0x10)	// header

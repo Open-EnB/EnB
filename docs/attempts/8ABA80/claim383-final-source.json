@@ -1,0 +1,103 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x8ABA80",
+  "classification": "final constructor/consumer/naming/layout verification control; not another source hypothesis",
+  "source_provenance": {
+    "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+    "inputs": [
+      {
+        "unit": "app/packets/pkupdate.cpp",
+        "base_sha256": "264696f2fe0baf455315efad260c8be3248acd4fee49fed3bc7fc87941a83f82",
+        "input_sha256": "b4282ee11ebeb0a4ff4246927c648c89f5dd0eaf4896e892abd35f09c255a211",
+        "edits": [
+          {
+            "start": 403,
+            "end": 403,
+            "text": "ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient) :\n\tGameID(game_id), Position(pos), Orientation(orient), Priority(priority)\n{\n\tChannel = Unknown_14(GameID, -1);\n}\n\n"
+          },
+          {
+            "start": 532,
+            "end": 614,
+            "text": "\traw->Get(&Position, sizeof(Position));\n\traw->Get(&Orientation, sizeof(Orientation));\n"
+          },
+          {
+            "start": 780,
+            "end": 862,
+            "text": "\traw->Add(&Position, sizeof(Position));\n\traw->Add(&Orientation, sizeof(Orientation));\n"
+          },
+          {
+            "start": 1008,
+            "end": 1073,
+            "text": "\treturn(sizeof(GameID) + sizeof(Position) + sizeof(Orientation));\n"
+          },
+          {
+            "start": 1144,
+            "end": 1288,
+            "text": "\treturn(sprintf(buffer, \"%s {GameID=%d Position={%f %f %f}}\", \"Constant_Positional_Update\", GameID, Position.X, Position.Y, Position.Z));\n"
+          },
+          {
+            "start": 1798,
+            "end": 1804,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "unit": "app/packets/pkupdate.h",
+        "base_sha256": "9d6abe1aa06f59ae94c03171abfb56ac87a74e976408d27cbbd811a9b7088c1c",
+        "input_sha256": "ba94571802d74ea4dc96532f4b76cf5b7fcbdf06545c3a5517ae5338082b2331",
+        "edits": [
+          {
+            "start": 625,
+            "end": 699,
+            "text": "class ConstantPositionalUpdatePacketClass : public UnknownPacketBaseClass // NAME 2 builder: constant position/orientation update packet\n"
+          },
+          {
+            "start": 709,
+            "end": 777,
+            "text": "\tConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); ConstantPositionalUpdatePacketClass(PacketClass *raw);\t// 0x8ABA80 value / 0x8ABBF0 raw  // NAME 2 builder [priority 2 builder, game_id 2 builder, pos 2 builder, orient 2 builder, raw 2 builder]: constructors\n"
+          },
+          {
+            "start": 1062,
+            "end": 1199,
+            "text": "\tvirtual int Get_Channel() { return(Channel); }\t// +0x18 0x8ABB60  // NAME 5 thunk confirmed: existing client method, on order\n\tvirtual int Get_Priority() { return(Priority); }\t// +0x1C 0x8ABB80  // NAME 5 thunk confirmed: existing client method, on order\n"
+          },
+          {
+            "start": 1325,
+            "end": 1503,
+            "text": "\tint GameID;\t// +0x0C  // NAME 5 string: Print text GameID=\n\tVector3 Position;\t// +0x10  // NAME 5 string; was Unknown10: Print label Position\n\tQuaternion Orientation;\t// +0x1C  // NAME 2 builder; was Unknown1C: quaternion copied into the positional transform\n\tint Channel;\t// +0x2C  // NAME 2 builder; was Unknown2C: Get_Channel result\n\tint Priority;\t// +0x30  // NAME 2 builder; was Unknown30: Get_Priority result\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/postate.cpp",
+        "base_sha256": "1bff577a2639b6d9be83c5e495501f7e4a3c268e00800fd4bb6090ec8049bdf8",
+        "input_sha256": "49f0ee635014515b9da5e8f8c05f7b6e7a85752f7e148e973239ff1c73fc93db",
+        "edits": [
+          {
+            "start": 2077,
+            "end": 2195,
+            "text": "\tTransform(packet->Orientation, packet->Position),\n\tPosition(packet->Position)\n"
+          },
+          {
+            "start": 2297,
+            "end": 2428,
+            "text": "\tPosition = packet->Position;\n\tTransform = Matrix3D(packet->Orientation, packet->Position);\n"
+          }
+        ]
+      },
+      {
+        "unit": "tests/pklayout/pk_layout.cpp",
+        "base_sha256": "c1c1569e1f96bc1274f0bfcd55cddf2333551e4479dce21af8ccda1adaef8d3d",
+        "input_sha256": "94d8a321e96e91971c674f7cc1cd4af997b7327606ec770c1c41a7ed895119dc",
+        "edits": [
+          {
+            "start": 18313,
+            "end": 18597,
+            "text": "LY_OFF(ConstantPositionalUpdatePacketClass, Position, 0x10)\t// client\nLY_OFF(ConstantPositionalUpdatePacketClass, Orientation, 0x1C)\t// client\nLY_OFF(ConstantPositionalUpdatePacketClass, Channel, 0x2C)\t// client\nLY_OFF(ConstantPositionalUpdatePacketClass, Priority, 0x30)\t// client\n"
+          }
+        ]
+      }
+    ]
+  }
+}

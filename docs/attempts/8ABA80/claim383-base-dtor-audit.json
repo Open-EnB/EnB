@@ -1,0 +1,27 @@
+{
+  "object_sha256": "078246b6076eee2af6a63f41440f43f02448e18bb435b3452491326e40ecf17a",
+  "source_sha256": "b4282ee11ebeb0a4ff4246927c648c89f5dd0eaf4896e892abd35f09c255a211",
+  "functions": [
+    {
+      "symbol": "??1UnknownPacketBaseClass@@UAE@XZ",
+      "va": "0x5953d0",
+      "length": 7,
+      "relocations": [
+        {
+          "offset": "0x2",
+          "symbol": "??_7UnknownPacketBaseClass@@6B@",
+          "kind": 6,
+          "addend": "0x0",
+          "linked": "0xaede88",
+          "resolved": "0xaede88"
+        }
+      ],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}
