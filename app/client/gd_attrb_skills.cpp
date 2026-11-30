@@ -44,9 +44,9 @@ extern const int TooltipWidth;	// 0xB0804C: 40, the tooltip's width (read as an 
 
 #include "skillnam.h"	// SkillNamesDatabase
 
-bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &layer);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
+
+
 
 // 0x662DC0
 AttributeSkillsGadget::AttributeSkillsGadget() :

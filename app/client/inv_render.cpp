@@ -19,7 +19,7 @@
 #include "sclient.h"	// SClient (Get_Target 0x744FE0, the slot +0x28 Get_Avatar, the clock +0x10BC) and co.h's ClientObjectClass
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #include "..\shared\auth_product.h"
-class LineDisplayClientClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual SpaceClientClass *As_Space_Client(); };	// NAME 1: neutral (D10), as ui_cinfo.cpp declares it
+#include "line_display_client.h"	// LineDisplayClientClass: the client at InterfaceClass +0x40 (+0x18 As_Space_Client)
 #include "slot_data.h"	// SlotDataClass (InvDataClass's base: Unknown_6A7990 / 6A7A00, Unknown_10)
 #include "inv_data.h"	// InvDataClass (Peek_Inv_Data)
 // (InvDataClass's client is SpaceClientClass: its slot +0x18 Unknown_18 answers itself, 0x740AC0)
@@ -27,8 +27,8 @@ class LineDisplayClientClass { public: virtual void Unknown_00(); virtual void U
 #include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
 class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
-// ro_funcs.cpp's
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1 neutral [robj 3 agree, a 1 neutral, b 1 neutral]: neutral (D10) / neutral
+
+#include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cpp's inequality
 
 

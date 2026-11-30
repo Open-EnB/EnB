@@ -11,7 +11,7 @@
 #include "..\shared\g_assert.h"
 #include "ui_attrb_skills.h"
 #include "avatar.h"
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+
 #include "gd_attrb_skills.h"
 #include "..\shared\auth_product.h"
 
@@ -79,16 +79,16 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 	Unknown_BE67BC->Unload("fa_att.ini");
 }
 
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-};
+
+#include "line_display_client.h"	// LineDisplayClientClass: the client at InterfaceClass +0x40 (+0x18 As_Space_Client)
+
+
+
+
+
+
 #include "..\audio\soundlib.h"
-int Unknown_82F350(int race, int prof);				// chartemplate.cpp's 0x82F350 (race and profession to the class index)  // NAME 1: neutral (D10), as chartemplate.cpp's
+#include "..\common\chartemplate.h"	// Unknown_82F350 (0x82F350): race and profession to the class index
 #include "ui_attrb.h"
 
 

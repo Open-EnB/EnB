@@ -21,7 +21,7 @@
 
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 // What the avatar pip's +0x2C holds (avatar.h's AvatarClass: 0x563C50 reads its +0x204, 0x563910 its Desc's name)
 #include "avatar.h"
 
@@ -48,14 +48,14 @@ extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknow
 
 
 
-// The client at InterfaceClass +0x40, as this file calls it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+
+#include "line_display_client.h"	// LineDisplayClientClass: the client at InterfaceClass +0x40 (+0x18 As_Space_Client)
+
+
+
+
+
+
 
 // local_interface_sort.cpp's sort object (8 bytes; as ui_cpit.cpp declares it)
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x541980 / 0x6E18B0)
@@ -76,7 +76,7 @@ public:
 
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
-bool Unknown_42EC60(int key, int b);						// 0x42EC60 (cdecl): *0xBDAA70's slot +0x0C (0x567760: 1, 0 and 2, 0)  // NAME 1 [a, b]: what 0x567760 passes
+#include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
 extern char *Unknown_BA8C20, *Unknown_BA8C24, *Unknown_BA8C28, *Unknown_BA8C2C, *Unknown_BA8C30, *Unknown_BA8C34, *Unknown_BA8C38, *Unknown_BA8C3C, *Unknown_BA8C40, *Unknown_BA8C44, *Unknown_BA8C48, *Unknown_BA8C4C, *Unknown_BA8C50;	// ui_option_channel.cpp's view of the chat channels' names (.data 0xBA8C20-0xBA8C50: General .. Enforcers)  // NAME 1: neutral (D10)
 // The chat channels the panel offers (0xB7C530: name, option, the destination's number as text), NULL-ended
 struct ChatChannelStruct	// NAME 1: neutral (D10)
@@ -131,7 +131,7 @@ static const char *HelpMenuItems[] = { "Commands", "Get Help", "Self Help", "Cap
 static const char *ShipEmoteTable[][2] = { { "Loop", "/loop" }, { "Dive", "/dive" }, { "Barrel Left", "/leftroll" }, { "Barrel Right", "/rightroll" }, { "Spin Left", "/leftspin" }, { "Spin Right", "/rightspin" }, { "Wing Wave", "/wave" }, { NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C358: neutral (D10)
 static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "Bored", "Bored", "/bored" }, { "Bow", "Bow", "/bow" }, { "Celebrate", "Celebrate", "/celebrate" }, { "Chuckle", "Chuckle", "/chuckle" }, { "Clap", "Clap", "/clap" }, { "Crash", "Crash", "/crash" }, { "Crazy", "Crazy", "/crazy" }, { "Give", "Give", "/give" }, { "No", "No", "/no" }, { "No Way!", "No Way!", "/noway" }, { "Point", "Point", "/point" }, { "Rude", "Rude", "/rude" }, { "Shocked", "Shocked", "/shocked" }, { "Shoot", "Shoot", "/shoot" }, { "Shrug", "Shrug", "/shrug" }, { "Sick", "Sick", "/sick" }, { "Sleep", "Sleep", "/sleep" }, { "Smash", "Smash", "/smash" }, { "Take", "Take", "/take" }, { "Threaten", "Threaten", "/threaten" }, { "Thumbs", "Thumbs", "/thumbs" }, { "Wave", "Wave", "/handwave" }, { "Mime", "Mime", "/mime" }, { "Disco", "Disco", "/disco" }, { "Robot", "Robot", "/robot" }, { "Drunk", "Drunk", "/drunk" }, { "Drink", "Drink", "/drink" }, { "Sneak", "Sneak", "/sneak" }, { "Salute", "Salute", "/salute" }, { "Doh", "Flip", "/gender1" }, { "Judo", "Pirouette", "/gender2" }, { "Moonwalk", "Rumpshake", "/gender3" }, { NULL, NULL, NULL } };	// NAME 3 agree qwen+sonnet; was Unknown_B7C398: neutral (D10)
 
-extern unsigned int Unknown_BE5F34;						// gadget.cpp's: the key modifiers (0x70 for slot +0x68's key 3)
+
 
 // The windows the panel opens (slot +0x68's key 16 'Online Manual', 0x565F80's requests), each over the window base
 #include "ui_popup_browser.h"	// UIPopupBrowserClass (0x5DAE90, 0xCC bytes: request 11 'Credits', key 16 'Online Manual')
@@ -178,7 +178,7 @@ extern unsigned int Unknown_BE5F34;						// gadget.cpp's: the key modifiers (0x7
 
 
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl): slot +0x58 hands the result to the pip  // NAME 3 agree qwen+sonnet [robj]: neutral
+#include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 // 0x65EFB0 is GadgetClass::Set_Tooltip (variadic as gadget.h declares it)
 
 
@@ -254,7 +254,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 #include "ui_guild.h"	// UIGuildClass (0x819420, 0x190 bytes: 'Guild Info', kept at +0xE0)
 #include "ui_commands.h"	// UICommandsClass (0x57BAD0, 0xFC bytes: 'Commands')
 #include "ui_petition.h"	// UIPetitionClass (0x5D33B0, 0xCC bytes: 'Get Help')
-class UILogClass : public ChatPanelUIBase { public: UILogClass(SpaceClientClass *client); char Unknown0A0[0xCC - 0xA0]; };	// ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log'; declared in ui_log.cpp, no header)	// NAME 3 agree qwen+sonnet [client]
+#include "ui_log.h"	// UILogClass: ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log')
 #include "..\packets\pkchatstream.h"	// AvatarEmotePacketClass (0x87DEC0: the avatar's emotes)
 #include "camera_manager.h"	// CameraManagerClass (SClient +0x12A8; 0x79B600 before the ship's emotes)
 // (4 dead size() reads send _Eos out of line; the combo through 0x568910 and the chat window through 0x56C6A0 inlined give 0x56CC30, Remove 0x56CE40 and ChatInt=NULL 0x56CD50 out of line; the deletes' own null tests)

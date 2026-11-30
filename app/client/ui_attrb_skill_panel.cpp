@@ -16,7 +16,7 @@
 #include "..\audio\soundlib.h"
 #include "ui_attrb.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
