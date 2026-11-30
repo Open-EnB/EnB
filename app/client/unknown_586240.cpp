@@ -20,20 +20,7 @@
 #include "..\shared\auth_product.h"
 #include "..\input\input.h"	// Unknown_42ECF0
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496C00
-
-// unknown_585920.cpp's pull: a gadget with its pull model (0x10 bytes)
-class UIAvatrPullClass	// NAME 1: neutral (D10), as ui_avatr.cpp's
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950
-	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
-
-	Unknown_671300Class *Gadget;						// +0x00  // NAME 3 agree qwen+sonnet: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('PULL_COLOR')  // NAME 3 agree qwen+sonnet: what ui_avatr.cpp's 0x556290 puts there
-	bool Unknown08;										// +0x08 (dragging)
-	float Unknown0C;									// +0x0C (0.5)
-};
+#include "unknown_585920.h"	// UIAvatrPullClass
 
 // 0x586240
 UISpaceLightsClass::UISpaceLightsClass(SpaceClientClass *client) :

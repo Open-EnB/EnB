@@ -11,7 +11,7 @@
 #include "..\..\wwmath\sphere.h"
 #include "..\..\wwmath\matrix3d.h"
 
-struct ProjectedDecalClass { float F00; float F04; float F08; int ProjDecalAssetID; float F10; };
+#include "aux_roots_types.h"	// ProjectedDecalClass
 
 // @0x763050
 void ProjDecalManagerClass::Load(const char *ini_filename)
@@ -87,8 +87,8 @@ void ProjDecalManagerClass::Unknown_7633E0(DecalGeneratorClass *generator, const
 ** - Object range in retail client.exe: 0x763050..0x763DFF (between unknown_761c80.cpp
 **   and unknown_763e00.cpp). __FILE__ at 0xB9B458 is "e:\build\beta\G\app\Client\proj_decal_manager.cpp".
 ** - Lines 41, 42, 54, 56 match the retail G_ASSERT / FAIL_IF __LINE__ values.
-** - ProjectedDecalClass is defined locally (rather than including aux_roots.h, which
-**   pulls in <string> and emits a ctype<unsigned short>::id initializer absent here).
+** - ProjectedDecalClass is aux_roots_types.h's (audit 2026-11-29, item #2; it was a local copy, kept for a
+**   ctype<unsigned short>::id initializer that <string> emits: the verify loses nothing with the include).
 ** - Load (0x763050), Unknown_7633E0 (0x7633E0), Create_Get<MaterialPassClass> (0x763850),
 **   std::vector<ProjectedDecalAssetClass> helpers (0x763820..0x7639E0) and std::_Construct (0x763DC0)
 **   all compile byte-exact.

@@ -8,24 +8,24 @@
 #include <string.h>
 #include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
 
-// fontdatabase.cpp defines it in its own file; its layout restated here (data members only, as unknown_6ca0c0.cpp does).
-struct ColorInfoStruct  // fontdatabase.cpp's (0x10 bytes)
-{
-	StringClass Name;														// +0x00
-	TPoint3D<int> RGB;														// +0x04
-};
+// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; blank lines keep the assert's __LINE__)
 
-struct EffectInfoStruct  // fontdatabase.cpp's (0x24 bytes)
-{
-	StringClass Name;														// +0x00
-	int EffectType;															// +0x04: unknown_6ca0c0.h's FontEffectType
-	float Initial;															// +0x08
-	float Intensity;														// +0x0C
-	float Speed;															// +0x10
-	float Time;																// +0x14
-	int Direction;															// +0x18
-	TPoint2D<float> Offset;													// +0x1C
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // (two lines in place of the removed local declarations: the assert below keeps the client's __LINE__)
 

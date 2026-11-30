@@ -2,6 +2,7 @@
 #include "unknown_6ca0c0.h"
 #include "fontsys.h"
 #include "fontstring.h"
+#include "fontdatabase.h"	// ColorInfoStruct, EffectInfoStruct
 #include "font32bit.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\wwlib\wwstring.h"
@@ -9,26 +10,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-
-// fontdatabase.cpp defines these two in its own file; their layouts restated here (data members only, no
-// constructors, so nothing of theirs is emitted from this object). Proposal: move both to fontdatabase.h.
-struct ColorInfoStruct  // fontdatabase.cpp's (0x10 bytes)
-{
-	StringClass Name;														// +0x00
-	TPoint3D<int> RGB;														// +0x04
-};
-
-struct EffectInfoStruct  // fontdatabase.cpp's (0x24 bytes)
-{
-	StringClass Name;														// +0x00
-	int EffectType;															// +0x04: FontEffectType	// NAME 3 agree qwen+sonnet
-	float Initial;															// +0x08
-	float Intensity;														// +0x0C
-	float Speed;															// +0x10
-	float Time;																// +0x14
-	int Direction;															// +0x18: FontEffectDirection
-	TPoint2D<float> Offset;													// +0x1C
-};
 
 // Moves value toward target by step without passing it (the client's inlined pattern in every gradual effect).
 static inline float Approach(float value, float target, float step)
@@ -718,8 +699,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	Interim file (D137): the function before 0x6CA0C0 is fontdatabase.cpp's, the next one avatar_file's; no known file
 **	fits. Both are FontSys members, as in the client (__thiscall over the style; PF, run 2026-11-02-night; 0x6D5B10
 **	sits just before fontsys.cpp's Get_Obj_Space_Bounding_Sphere 0x6D5B90, so its file is probably fontsys.cpp).
-**	ColorInfoStruct / EffectInfoStruct stay restated above: defining them in fontdatabase.h instantiates their TPoints
-**	there, which costs fontdatabase.cpp's Load_Init its match (fontdatabase.cpp's notes).
+**	ColorInfoStruct / EffectInfoStruct are fontdatabase.h's (defined once there since the audit 2026-11-29, item #2).
 **
 **	The switch is the client's: EffectType 1..20 through the jump table 0x6CC4BC; the names are the ini words of
 **	FontDatabaseClass::Get_Effect_Type 0x6C25A0 (PULSE ... STRETCH), the directions Get_Direction 0x6C2460's.

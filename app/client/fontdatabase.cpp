@@ -241,38 +241,38 @@ void FontDatabaseClass::Clear_Strings()
 	Strings.clear();
 }
 
-struct ColorInfoStruct  // NAME 3 agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
-{
-	ColorInfoStruct() { Name = ""; RGB.X = RGB.Y = RGB.Z = 0; }
+// (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; these blank lines keep the asserts' __LINE__ values)
 
-	StringClass Name;														// +0x00, ColorID (the table's key; the destructor 0x6BF1B0 is its)  // NAME 2: the ini key
-	TPoint3D<int> RGB;														// +0x04, RGB  // NAME 2: the ini key
-};
 
-struct EffectInfoStruct  // NAME 3 agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes)
-{
-	EffectInfoStruct()
-	{
-		Name = "";
-		EffectType = 0;
-		Initial = 0;
-		Intensity = 1.0f;
-		Speed = 1.0f;
-		Time = 0;
-		Direction = 0;
-		Offset.X = 0;
-		Offset.Y = 0;
-	}
 
-	StringClass Name;														// +0x00, EffectID (the table's key; the destructor 0x6BF1D0 is its)  // NAME 2: the ini key
-	int EffectType;														// +0x04, EffectType through 0x6C25A0  // NAME 2: the ini key
-	float Initial;															// +0x08, Initial  // NAME 2: the ini key
-	float Intensity;														// +0x0C, Intensity  // NAME 3 agree qwen+sonnet: the ini key
-	float Speed;															// +0x10, Speed  // NAME 2: the ini key
-	float Time;															// +0x14, Time  // NAME 2: the ini key
-	int Direction;															// +0x18, Direction through 0x6C2460  // NAME 3 agree qwen+sonnet: the ini key
-	TPoint2D<float> Offset;													// +0x1C, Offset  // NAME 3 agree qwen+sonnet: the ini key
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void FontDatabaseClass::Clear_Tables()
@@ -1374,9 +1374,9 @@ FontStringFilesClass::~FontStringFilesClass()
 **	the FAIL_IF); the ALL_FONTS loop as while (true) (a for loop is rotated), the section tests with the
 **	found branch first and the ini loader's buffers at function scope (else they share slots); the table loops step with ++it (it++ spends the budget that inlines the vector's size()
 **	in operator++); ColorInfoStruct and EffectInfoStruct (TPoint3D<int> / TPoint2D<float> members, assigned
-**	from INIClass::Get_Point) are defined in this file after the INIT loaders, with Clear_Tables after them:
-**	instantiating the TPoints in the header moves Load_Init's registers (the section pointer reloaded in its
-**	font loop); Find_Font_File_Index's counter stepped in the body after the test, not in the for header
+**	from INIClass::Get_Point) were defined in this file after the INIT loaders: instantiating the TPoints in the
+**	header moves Load_Init's registers (the section pointer reloaded in its font loop); since the audit 2026-11-29
+**	(item #2, D293) they are defined once, in fontdatabase.h; Find_Font_File_Index's counter stepped in the body after the test, not in the for header
 **	(the latter keeps it in another register); the table finds as `const_iterator it = Table.find(std::string(name));
 **	return it == Table.end() ? NULL : (*it).second;` (the conversion copies the node into a register before the key's
 **	destructor, and the client then calls find out of line and inlines the key: an iterator and two returns inline

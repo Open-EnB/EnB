@@ -16,7 +16,7 @@
 
 extern const int Unknown_B9F38C;	// the mesh's polys  // NAME 1: neutral
 extern const int Unknown_B9F390;	// the mesh's vertices  // NAME 1: neutral
-class CameraManagerClass { public: static float Unknown_79B6B0(); };	// camera_manager.h's 0x79B6B0 (a constant), as far as this file calls it
+#include "camera_manager.h"	// CameraManagerClass::Unknown_79B6B0 (0x79B6B0)
 const char *Unknown_7BF4C0(ClientObjectClass *co);
 float Unknown_7BF630();
 
