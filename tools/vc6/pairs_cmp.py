@@ -95,6 +95,37 @@ def load_pad_held(path=PAD_HELD):
         return set()
 
 
+STALE = int(os.environ.get('ENB_PAD_HELD_STALE', '20'))     # commits to the measured sources since the measurement
+
+
+def pad_held_status(path=PAD_HELD, repo=ROOT, stale=None):
+    """One line on pad-held.json's measurement (tools/vc6/residue.py write: its `measured` record): the measuring
+    commit and how many commits changed the measured sources since (in REPO's HEAD); a warning past STALE (a
+    landing is usually 1-5 such commits) or when the commit is not an ancestor of HEAD. Never fails."""
+    import subprocess
+    stale = STALE if stale is None else stale
+    try:
+        with open(path, encoding='utf-8') as f:
+            m = json.load(f).get('measured')
+    except (OSError, ValueError):
+        return 'pad-held.json: missing or unreadable'
+    if not m:
+        return 'pad-held.json: hand-maintained (no measurement; tools/vc6/residue.py run, then write)'
+    commit = m['commit'] if isinstance(m['commit'], str) else m['commit'][0]
+
+    def git(*a):
+        return subprocess.run(['git'] + list(a), cwd=repo, capture_output=True, text=True)
+    if git('merge-base', '--is-ancestor', commit, 'HEAD').returncode != 0:
+        return (f'WARNING pad-held.json measured at {commit[:10]}, not an ancestor of HEAD: the pad-held list may be '
+                f'stale (re-measure at the handoff: residue.py run --pool 7, then write)')
+    n = git('rev-list', '--count', f'{commit}..HEAD', '--', *m.get('paths', ['app'])).stdout.strip() or '?'
+    line = f'pad-held.json measured at {commit[:10]} ({m.get("date", "?")}); {n} commits to {",".join(m.get("paths", ["app"]))} since'
+    if n.isdigit() and int(n) > stale:
+        return (f'WARNING {line}: stale past {stale} (ENB_PAD_HELD_STALE); a pair outside the list may now be '
+                f'residue-sensitive: re-measure at the handoff (residue.py run --pool 7, then write)')
+    return line
+
+
 def split_pad_held(lost, pad_held=None):
     """(held, rest): the LOST pairs D279 lists (exact only inside a window of their file's symbol pad, which no
     landing tunes: the handoff's sweep brings them back) and the other lost pairs."""
@@ -167,7 +198,8 @@ def main(argv):
     for dec in sorted({e['decision'] for e, _ in r['corrected']}):
         print(f'corrected (accepted: {dec})',
               sorted((lib, f, a, e['moved_to']) for e, (lib, f, a) in r['corrected'] if e['decision'] == dec))
-    print('pad-held (D279: not a loss, the handoff sweep retunes)', r['pad_held'])
+    print(pad_held_status())
+    print('pad-held (D279: residue-sensitive by measurement, not a loss)', r['pad_held'])
     print('lost', r['lost'])
     print('lost tie-break (counted in lost)', r['lost_tiebreak'])
     print('lost tie-break with its caller (D66 vii, not a loss)', r['with_caller'])
