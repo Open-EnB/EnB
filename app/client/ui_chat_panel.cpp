@@ -653,7 +653,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 		if (Unknown118 != id) {
 			Unknown118 = id;
 			Unknown110->Unknown_7E4350();
-			Unknown110->Unknown_7E3A20(0, Unknown118, 0);
+			Unknown110->Update_Avatar(0, Unknown118, 0);
 		}
 		Unknown11C = id;
 		RefCountPtr<AvatarClass> avatar = Unknown110->Unknown02C;
@@ -667,7 +667,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 		if (Unknown118 != id) {
 			Unknown118 = id;
 			if (Unknown11C) Unknown110->Unknown_7E4350();
-			Unknown110->Unknown_7E3A20(0, Unknown118, 0);
+			Unknown110->Update_Avatar(0, Unknown118, 0);
 			RefCountPtr<AvatarClass> avatar = Unknown110->Unknown02C;
 			if (avatar) {
 				avatar->Unknown_77E3D0(2);
@@ -696,7 +696,7 @@ void ChatPanelInterface::Unknown_563C50()
 		}
 	}
 	if (Unknown118 != 0) {
-		if (Unknown120) Unknown110->Unknown_7E3A20(0, Unknown118, 0);
+		if (Unknown120) Unknown110->Update_Avatar(0, Unknown118, 0);
 		if (!Unknown267) Unknown_563DC0(true);
 	} else {
 		if (Unknown267) Unknown_563DC0(false);
@@ -736,7 +736,7 @@ void ChatPanelInterface::Unknown_564030(bool on)
 	Unknown120 = on;
 	if (on) {
 		InterfaceSortScopeClass sort(this);
-		Unknown110->Unknown_7E3A20(0, Unknown118, 0);
+		Unknown110->Update_Avatar(0, Unknown118, 0);
 		Unknown114->Set_Hidden(0);
 		Unknown_564150(true);
 		Unknown_564400(false);

@@ -88,7 +88,7 @@ void UIPetitionAvatarPipClass::Activate()
 	InterfaceSortScopeClass scope(this);
 	ChatPanelUIBase::Activate();
 	if (Pip) {
-		Pip->Unknown_7E3A20(NULL, 0, Avatar.Peek());
+		Pip->Update_Avatar(NULL, 0, Avatar.Peek());
 	}
 }
 
@@ -96,7 +96,7 @@ void UIPetitionAvatarPipClass::Activate()
 void UIPetitionAvatarPipClass::Unknown_60()
 {
 	if (Pip) {
-		Pip->Unknown_7E3A20(NULL, 0, Avatar.Peek());
+		Pip->Update_Avatar(NULL, 0, Avatar.Peek());
 	}
 }
 

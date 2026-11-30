@@ -132,7 +132,7 @@ void SpaceTalkTreeInterface::Unknown_60()
 void SpaceTalkTreeInterface::Update_Avatar()
 {
 	const char *name = Unknown_64CF90();	// NAME 1: what 0x7E3A20 takes
-	if (AvatarPIP->Unknown_7E3A20(name, 0, NULL)) {
+	if (AvatarPIP->Update_Avatar(name, 0, NULL)) {
 		RefCountPtr<AvatarClass> &avatar = AvatarPIP->Unknown02C;	// NAME 2: the PIP's +0x2C avatar
 		std::string full_name;	// NAME 2: what Get_Full_Name fills
 		avatar->Desc.Get_Full_Name(full_name);

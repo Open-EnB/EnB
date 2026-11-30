@@ -197,7 +197,7 @@ bool AvatarPipClass::Unknown_7E36B0(SpaceClientClass *sclient, const RefCountPtr
 // @0x7E3A20
 // NOT EXACT: order (4 masked rows): the client pushes the light's Set_Transform argument before the last translation
 // store; pos is a dead copy here (without it the distance's squares sum in another order)
-bool AvatarPipClass::Unknown_7E3A20(const char *name, unsigned id, AvatarClass *avatar)
+bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *avatar)
 {
 	bool changed = false;
 	if (!Viewport) return(false);

@@ -161,7 +161,7 @@ void UIAvatarDialogClass::Activate()
 		}
 		SpaceClientClass *sclient = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client());
 		Pip->Unknown_7E36B0(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
-		Pip->Unknown_7E3A20(Text.c_str(), 0, AvatarRObj.Peek());
+		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = false;
 		Answer = -1;
 		SoundLibrary::Play_2D_Sound("message_1.wav", 2);
@@ -184,7 +184,7 @@ void UIAvatarDialogClass::Deactivate()
 // 0x552C60
 void UIAvatarDialogClass::Unknown_60()
 {
-	Pip->Unknown_7E3A20(NULL, 0, AvatarRObj.Peek());
+	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
 	if (Unknown0E0 && Pip->Unknown02C->Unknown220) {
 		Deactivate();
 	}
@@ -228,7 +228,7 @@ void UIAvatarDialogClass::Unknown_552D90(int answer)
 	}
 	if (!Replies[Answer].empty()) {
 		Unknown_553370(Replies[Answer].c_str());
-		Pip->Unknown_7E3A20(Text.c_str(), 0, AvatarRObj.Peek());
+		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = true;
 		Buttons[1]->Enable(true);
 		Buttons[1]->Unknown_8C(false);

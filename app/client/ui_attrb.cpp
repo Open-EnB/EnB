@@ -194,7 +194,7 @@ void Unknown546A80Class::Deactivate()
 void Unknown546A80Class::Unknown_5473B0()
 {
 	if (!UnknownAC) {
-		AvatarPip->Unknown_7E3A20(NULL, ((ClientClass *)Client)->AvatarID, NULL);
+		AvatarPip->Update_Avatar(NULL, ((ClientClass *)Client)->AvatarID, NULL);
 	}
 }
 

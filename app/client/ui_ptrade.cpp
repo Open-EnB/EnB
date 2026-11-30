@@ -223,8 +223,8 @@ void PlayerTradeInterface::Unknown_60()
 	Unknown_5E3C90();
 	Unknown_5E39F0();
 	Unknown_5E37F0();
-	PlayerPIP->Unknown_7E3A20(0, ((ClientClass *)Client)->AvatarID, 0);
-	OtherPIP->Unknown_7E3A20(0, ((ClientClass *)Client)->Unknown1134, 0);
+	PlayerPIP->Update_Avatar(0, ((ClientClass *)Client)->AvatarID, 0);
+	OtherPIP->Update_Avatar(0, ((ClientClass *)Client)->Unknown1134, 0);
 	Unknown5BB320Class::Unknown_60();
 	if (Unknown0D8 > 0.0f) {
 		Unknown0D8 -= WW3D::Get_Frame_Time() * 0.001f;
