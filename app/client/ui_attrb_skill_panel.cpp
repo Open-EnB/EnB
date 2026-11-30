@@ -157,10 +157,10 @@ public:
 void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 {
 	UnknownAC = skill;
-	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);
-	int level = list->Skills.Get_Level(UnknownAC);
-	int max = list->Skills.Get_Quest_Only_Levels(UnknownAC);
-	bool maxed = (info->I00 == 3 || level >= max);
+	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);  // NAME 2 builder: what it holds
+	int level = list->Skills.Get_Level(UnknownAC);  // NAME 2 builder: what it holds
+	int max = list->Skills.Get_Quest_Only_Levels(UnknownAC);  // NAME 2 builder: what it holds
+	bool maxed = (info->I00 == 3 || level >= max);  // NAME 2 builder: what it holds
 	const char *category = SkillNamesDatabase::Get_Category(UnknownAC);
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));

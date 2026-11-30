@@ -72,15 +72,15 @@ public:
 	int Unknown04;																						// +0x04 (inv_render.cpp's group)  // NAME 1: neutral
 	int Unknown08;																						// +0x08 (0x529810's)  // NAME 1: neutral
 	int Type;																							// +0x0C (inv_render.cpp's Get_Type)  // NAME 3 agree qwen+sonnet; was Unknown0C
-	char Unknown10[4];
+	char Unknown10[4];  // NAME 1 neutral: filler
 	std::string Name;																					// +0x14 (0x52A360's)  // NAME 2: inv_render.cpp's Get_Name
 	std::string Description;																			// +0x24 (0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it
 	std::string Unknown34;																				// +0x34 (0x52C770's, flag true)  // NAME 1: neutral
 	char Unknown44[0x48 - 0x44];
 	int Level;																						// +0x48 (0x52FFB0 / 0x530070's)  // NAME 3 agree qwen+sonnet; was Unknown48: neutral
-	char Unknown4C[4];
+	char Unknown4C[4];  // NAME 1 neutral: filler
 	int Unknown50;																						// +0x50 (inv_render.cpp's stack count limit)  // NAME 1: neutral
-	char Unknown54[4];
+	char Unknown54[4];  // NAME 1 neutral: filler
 	union {
 		ItemFlagsStruct Flags;																			// +0x58  // NAME 3 agree qwen+sonnet: the specials 0x5285A0 makes of them
 		int Unknown58;																					// +0x58 as one number (inv_render.cpp's sub kind)  // NAME 1: neutral

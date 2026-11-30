@@ -173,7 +173,7 @@ void AttributeSkillsGadget::Unknown_A4(bool arg)
 	if (!arg && !data.Skills.Unknown_6A5470(Unknown6C)) {
 		return;
 	}
-	SkillLevelAvailabilityStruct *info = &(*SkillData).Skills.Get_Availability(Unknown6C);
+	SkillLevelAvailabilityStruct *info = &(*SkillData).Skills.Get_Availability(Unknown6C);  // NAME 2 builder: what it holds
 	Unknown104 = data.Skills.Get_Level(Unknown6C);
 	MaxLevels = data.Skills.Get_Max_Skill_Levels(Unknown6C);
 	Unknown10C = info->I04 == 0;

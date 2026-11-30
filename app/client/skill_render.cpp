@@ -199,7 +199,7 @@ void SkillRenderClass::Update_Render(bool force)
 			return;
 	}
 
-	SpaceClientClass *sclient = Peek_Skill_Data()->Get_Client();
+	SpaceClientClass *sclient = Peek_Skill_Data()->Get_Client();  // NAME 2 builder: what it holds
 
 	FAIL_IF(!sclient) return;
 	ClientObjectClass *a = sclient->Get_Target();
@@ -219,8 +219,8 @@ void SkillRenderClass::Update_Render(bool force)
 
 
 	FAIL_IF(!skill_data) return;
-	SkillDataPeekClass &skill = skill_data->Skills;
-	SkillAbilityDataPeekClass &ability = skill_data->SkillAbilities;
+	SkillDataPeekClass &skill = skill_data->Skills;  // NAME 2 builder: what it holds
+	SkillAbilityDataPeekClass &ability = skill_data->SkillAbilities;  // NAME 2 builder: what it holds
 
 	unsigned int flags = ability.Get_Validity(Ability);
 	unsigned int flags2 = ability.Get_Targets(Ability);

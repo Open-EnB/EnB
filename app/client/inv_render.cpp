@@ -187,7 +187,7 @@ void InventoryRenderClass::Update_Render(bool force)
 	InvDataPeekItem *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
 	if (slot != -1) {
-		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 		item = (InvDataPeekItem *)data->Get_Item(slot, false);
 		if (!data->Status) {
 			force = true;
@@ -234,7 +234,7 @@ TextureClass *InventoryRenderClass::Unknown_34()
 {
 	int slot = Unknown20;
 	if (slot != -1) {
-		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();  // NAME 2 builder: what it holds
 		InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
 			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
@@ -261,7 +261,7 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 {
 	FAIL_IF(!string) return(0);
 	SlotDataRenderClass::Unknown_28(string);
-	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	int slot = Get_Slot();
 	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
@@ -392,7 +392,7 @@ void InventoryRenderClass::Set_Count(int count)
 // 0x68D7E0
 int InventoryRenderClass::Unknown_68D7E0(int slot)
 {
-	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		return(item->Unknown50);
@@ -445,7 +445,7 @@ void InvItemRenderClass::Update_Render(bool force)
 // 0x68DA20
 bool InvItemRenderClass::Unknown_68DA20(bool force)
 {
-	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	if (force || data->Changed()) {
 		int old_count = Unknown58;
 		int old_slot = Unknown20;
@@ -662,7 +662,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 			flag = true;
 		}
 	}
-	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
@@ -875,7 +875,7 @@ void InventoryRenderClass::Unknown_68EB10(InvDataPeekItem *item)
 			int group = item->Unknown04;
 			int kind = item->Unknown08;
 			int sub_kind = item->Unknown58;
-			std::string name(item->Name);
+			std::string name(item->Name);  // NAME 2 builder: what it holds
 			if (sub_kind == 0x88) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_green.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Trade Goods") {

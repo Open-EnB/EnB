@@ -24,10 +24,10 @@
 // NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline)
 struct SkillLevelAvailabilityStruct
 {
-	SkillLevelAvailabilityStruct() : I00(0), I04(0), I08(0), I0C(0) {}
-	int I00;										// +0x00 (3: no further level; 0x6A4F40 tests 0 and 1)
+	SkillLevelAvailabilityStruct() : I00(0), I04(0), I08(0), I0C(0) {}  // NAME 5 string: its class's Get_Type_Name
+	int I00;										// +0x00 (3: no further level; 0x6A4F40 tests 0 and 1)  // NAME 1 neutral: a state, values 0-4 seen
 	union {
-		unsigned int I04;							// +0x04 (0: the upgrade allowed; 0x663CA7 / 0x663C99 read it)
+		unsigned int I04;							// +0x04 (0: the upgrade allowed; 0x663CA7 / 0x663C99 read it)  // NAME 1 neutral: the bits below as one word
 		struct {
 			unsigned int Upgrade_Requires_Level : 1;				// bit 0: 'Upgrade requires level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_00
 			unsigned int InsufficientSkillPoints : 1;				// bit 1: 'Insufficient skill points'	// NAME 3 agree qwen+sonnet; was Unknown04_01
@@ -39,8 +39,8 @@ struct SkillLevelAvailabilityStruct
 			unsigned int AffiliationOnly : 1;				// bit 7: '%s Only.'	// NAME 3 agree qwen+sonnet; was Unknown04_07
 		};
 	};
-	int I08;										// +0x08: the level the bits ask for (ui_attrb_skill_panel.cpp's RequiredLevel, NAME 3)
-	int I0C;										// +0x0C: the upgrade's cost in skill points
+	int I08;										// +0x08: the level the bits ask for (ui_attrb_skill_panel.cpp's RequiredLevel, NAME 3)  // NAME 1 neutral: as I00 (ui_attrb_skill_panel.cpp's RequiredLevel needs skill_level_availability.cpp, outside I6)
+	int I0C;										// +0x0C: the upgrade's cost in skill points  // NAME 1 neutral: as I00
 	bool Is_Upgrade_Requires_Level() const { return(Upgrade_Requires_Level); }			// NAME 3 agree qwen+sonnet; was Is_Bit00: a bool accessor (the client's word load, shr, test 1)
 	bool Is_Insufficient_Skill_Points() const { return(InsufficientSkillPoints); }			// NAME 3 agree qwen+sonnet; was Is_Bit01: a bool accessor (the client's word load, shr, test 1)
 	bool Is_Requires_Combat_Level() const { return(RequiresCombatLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit03: a bool accessor (the client's word load, shr, test 1)
