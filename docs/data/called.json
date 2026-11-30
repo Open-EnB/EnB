@@ -2811,7 +2811,7 @@
 "data:?Enabled@BandwidthAccountingClass@@2_NA": [
 "0xBF40A8"
 ],
-"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthEntryClass@@@@A": [
+"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UAddressStatsClass@@@@A": [
 "0xBF4048"
 ],
 "data:?Error@?$Int@$0EA@@@2HA": [
@@ -2825,12 +2825,6 @@
 ],
 "data:?FontNames@@3PAPBDA": [
 "0xB8F2EC"
-],
-"data:?ForgetIn@BandwidthAccountingClass@@2_NA": [
-"0xBB13E8"
-],
-"data:?ForgetOut@BandwidthAccountingClass@@2_NA": [
-"0xBB13E9"
 ],
 "data:?FrameCount@WW3D@@0HA": [
 "0xBFAE58"
@@ -2858,6 +2852,9 @@
 ],
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
+],
+"data:?InCacheInvalid@BandwidthAccountingClass@@2_NA": [
+"0xBB13E8"
 ],
 "data:?Info@@3PAUPickInfoStruct@@A": [
 "0xBE71E0"
@@ -2907,7 +2904,7 @@
 "data:?LastOutPort@BandwidthAccountingClass@@2GA": [
 "0xBF40B8"
 ],
-"data:?LastTime@BandwidthAccountingClass@@2IA": [
+"data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
 ],
 "data:?Legacy_Meshes_Fogged@MeshClass@@2_NA": [
@@ -2940,6 +2937,9 @@
 "data:?Next_Serial@UnknownPacketBaseClass@@2HA": [
 "0xBF4128"
 ],
+"data:?OutCacheInvalid@BandwidthAccountingClass@@2_NA": [
+"0xBB13E9"
+],
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
 ],
@@ -2952,14 +2952,14 @@
 "data:?Palette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
-"data:?PeakIn@BandwidthAccountingClass@@2HA": [
+"data:?PeakBwIn@BandwidthAccountingClass@@2HA": [
 "0xBF408C"
+],
+"data:?PeakBwOut@BandwidthAccountingClass@@2HA": [
+"0xBF4084"
 ],
 "data:?PeakInPerAddr@BandwidthAccountingClass@@2IA": [
 "0xBF4090"
-],
-"data:?PeakOut@BandwidthAccountingClass@@2HA": [
-"0xBF4084"
 ],
 "data:?PeakOutPerAddr@BandwidthAccountingClass@@2IA": [
 "0xBF4088"

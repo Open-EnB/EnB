@@ -1338,7 +1338,7 @@ FontStringFilesClass::~FontStringFilesClass()
 **	hash_map instances (libs/sgistl, D87; the bucket functions over the string hash 0x42DB00 at 0x6C7D80 /
 **	0x6C7F00 / 0x6C8080 / 0x6C8200).
 **
-**	Written so far: StringInfo's constructors 0x6BDA40 / 0x6BDD30 and Reset 0x6BE0E0 (the
+**	MessageCount so far: StringInfo's constructors 0x6BDA40 / 0x6BDD30 and Reset 0x6BE0E0 (the
 **	struct's implicit destructor is the client's folded copy 0x67F490 in chat_window.cpp), 0x6BE520 (walks Strings, its body compiled out), the constructor 0x6BE5C0 (through an inline Load: Clear_Infos, Clear_Tables, the three ini
 **	loaders, Clear_Strings, 0x6C2080), FontStruct's inline constructor 0x6BE7C0 and implicit destructor
 **	0x6BEB60, the destructor 0x6BEBF0, Load_Init 0x6BF330 (an INIT section, its Template%d sections first,

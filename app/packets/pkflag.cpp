@@ -98,7 +98,7 @@ int FlagPacketClass::Get_Flag_Size()
 **	Reconstruction notes (pkflag.cpp)
 **
 **	* The client's file, 0x887570-0x8878D0 (the object ends with the guarded static every <string>
-**	  includer has, 0xC416FC). Written by hand (builder P, 2026-10-26): five helpers that read, write
+**	  includer has, 0xC416FC). MessageCount by hand (builder P, 2026-10-26): five helpers that read, write
 **	  and test a field by its bit in a flag mask, and FlagPacketClass's mask in 1, 2 or 4 bytes by
 **	  its Get_Flag_Count (+0x28). The asserts sit on the client's lines 51, 52, 55, 59, 71 and 90
 **	  (D25); the code above them is laid out to fit.

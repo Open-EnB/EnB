@@ -132,7 +132,7 @@ bool GameEditorSpawnDefaultsPacketClass::Process_Packet(void *)
 **	Reconstruction notes (pkgespwn.cpp)
 **
 **	* The client's app\Packets\gameedit\pkgespwn.cpp (its asserts' __FILE__), 0x862350-0x862970 (0x862320 is
-**	  the previous object's guarded static, 0xC416FC; this one's is 0x862970). Written by hand (builder P5,
+**	  the previous object's guarded static, 0xC416FC; this one's is 0x862970). MessageCount by hand (builder P5,
 **	  2026-10-27): opcode 30017 (a text the value constructor keeps, G_ASSERT(s) on line 17, the raw one's
 **	  G_ASSERT(Data) on line 33) and the send-only 30018 (not in the packet switch: its Process_Packet
 **	  returns true here; G_ASSERT(Data) on line 93 and Build's G_ASSERT(packet) on line 109).

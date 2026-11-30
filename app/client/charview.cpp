@@ -1412,7 +1412,7 @@ void CharacterViewClass::Unknown_67C530()
 **	The frame 0x679930: the listener from the 3-D camera, the platform's turn, the avatars, the camera from
 **	the model's CAMERA bone, then the backdrop (+0x7C / +0x78), the 3-D scene (+0x6C / +0x68) and its dazzles,
 **	+0x84 / +0x80, and the base's 2-D scenes.
-**	Written functional first for the proof-of-concept client (D64, D179); the asserts' lines: 0x67A370's
+**	MessageCount functional first for the proof-of-concept client (D64, D179); the asserts' lines: 0x67A370's
 **	FAIL_IF on 505, 0x67A440 'AvatarRObj' 548, 0x67A6C0 'NarratorRObj' 588, 0x67AB20 'ViewRObjs[type]' 693,
 **	0x67C200 / 0x67C270 'size > MAX_OFFSET' 1274 / 1285.
 */

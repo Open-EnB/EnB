@@ -14,7 +14,7 @@ CordStatsClass::CordStatsClass(int max_window)
 	Window = 200;
 	Threshold = 0x7FFFFFFF;
 	MaxWindow = max_window;
-	InFlight = 0;
+	BytesInFlight = 0;
 	RoundStart.setDay(0);
 	RoundStart.setMsec(0);
 	Round = 0;
@@ -32,7 +32,7 @@ CordStatsClass::~CordStatsClass()
 // 0x85C090
 bool CordStatsClass::Can_Send() const
 {
-	if (Window - InFlight >= 200 && PeerWindow - InFlight >= 200) {
+	if (Window - BytesInFlight >= 200 && PeerWindow - BytesInFlight >= 200) {
 		return true;
 	}
 	return false;
@@ -69,25 +69,25 @@ void CordStatsClass::Get_Resend_Timeout(Xtime &out) const
 bool CordStatsClass::Add_In_Flight(int bytes)
 {
 	if (bytes != 0) {
-		InFlight += bytes;
+		BytesInFlight += bytes;
 	}
-	if (InFlight > Peak) {
-		Peak = InFlight;
+	if (BytesInFlight > Peak) {
+		Peak = BytesInFlight;
 	}
 	return true;
 }
 
-static int AckRound = -1;		// NAME 2: 0xBB1DB4
+static int LastAckRound = -1;		// NAME 3 agree qwen+sonnet; was AckRound: 0xBB1DB4
 static int AckGrowth;			// NAME 2: 0xBF411C the window growth this round, all connections
 
 // 0x85C250
 bool CordStatsClass::On_Ack(int bytes)
 {
-	if (AckRound != Round) {
+	if (LastAckRound != Round) {
 		AckGrowth = 0;
-		AckRound = Round;
+		LastAckRound = Round;
 	}
-	InFlight -= bytes;
+	BytesInFlight -= bytes;
 	if (Window < Threshold) {
 		Window += 200;
 	} else {
@@ -112,8 +112,8 @@ static int RoundTripRound = -1;	// NAME 2: 0xBB1DB8
 // 0x85C310
 bool CordStatsClass::On_Round_Trip(int msec)
 {
-	if (InFlight > Peak) {
-		Peak = InFlight;
+	if (BytesInFlight > Peak) {
+		Peak = BytesInFlight;
 	}
 	if (RoundTripRound == Round) {
 		return false;
@@ -130,12 +130,12 @@ bool CordStatsClass::On_Round_Trip(int msec)
 	return true;
 }
 
-static int LossRound = -1;		// NAME 2: 0xBB1DBC
+static int LastLossRound = -1;		// NAME 3 agree qwen+sonnet; was LossRound: 0xBB1DBC
 
 // 0x85C3A0
 bool CordStatsClass::On_Loss(int bytes, bool timeout)
 {
-	if (LossRound == Round) {
+	if (LastLossRound == Round) {
 		if (timeout) {
 			int w = Threshold / 2;
 			if (w <= 400) {
@@ -145,7 +145,7 @@ bool CordStatsClass::On_Loss(int bytes, bool timeout)
 		}
 		return false;
 	}
-	LossRound = Round;
+	LastLossRound = Round;
 	Threshold = Window * 3 / 4;
 	if (timeout) {
 		int w = Threshold / 2;
@@ -157,26 +157,26 @@ bool CordStatsClass::On_Loss(int bytes, bool timeout)
 	return true;
 }
 
-static unsigned int LimitedAt;	// NAME 2: 0xBF4120 when the rate limit last held a send back
+static unsigned int LastRateLimitTime;	// NAME 3 agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back
 
 // 0x85C430
 bool CordStatsClass::Allow(int channel, unsigned int len, int send_count, const Xtime &now)
 {
 	Xtime elapsed(now);
-	elapsed -= SecondStart;
+	elapsed -= RateWindowStart;
 	if ((int)elapsed.getMsec() >= 1000) {
 		SecondBytes = 0;
-		SecondStart.update();
+		RateWindowStart.update();
 	}
 	LastSecondBytes = SecondBytes;
 	if (send_count == 0 && len != 0 && channel != 0) {
 		if (SecondBytes > RateLimit) {
-			if (now.getTime_t() != LimitedAt) {
-				LimitedAt = now.getTime_t();
+			if (now.getTime_t() != LastRateLimitTime) {
+				LastRateLimitTime = now.getTime_t();
 			}
 			return false;
 		}
-		if ((unsigned int)(Window - InFlight) < len || (unsigned int)(PeerWindow - InFlight) < len) {
+		if ((unsigned int)(Window - BytesInFlight) < len || (unsigned int)(PeerWindow - BytesInFlight) < len) {
 			return false;
 		}
 	}

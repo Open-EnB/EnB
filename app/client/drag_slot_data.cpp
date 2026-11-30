@@ -215,6 +215,6 @@ int SlotDragClass::Get_Slot()
 /*
 **	Notes (SK1, 2026-11-09).
 **	The object runs from 0x6851B0 to 0x685680 (0x685290, the table's +0x04, is drag_slot_data.h's inline Begin: its
-**	G_ASSERT 'false' names the header, line 44). Written from the pseudocode, the asserts on the client's lines; the
+**	G_ASSERT 'false' names the header, line 44). MessageCount from the pseudocode, the asserts on the client's lines; the
 **	functions so marked (D64) are functional only.
 */

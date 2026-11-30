@@ -75,7 +75,7 @@ int SetClientTimePacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkrequesttime.cpp)
 **
 **	* Client 0x8AAD50-0x8AB27F (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand (builder P4, 2026-10-26). REQUEST_TIME's destructor
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand (builder P4, 2026-10-26). REQUEST_TIME's destructor
 **	  (0x733550) is a copy from an earlier object (COMDAT); CLIENT_SET_TIME's is this object's (0x8AB040).
 **	* Both Builds stamp a field with the aux-data clock (Get_Milliseconds 0x4A3B40), so a rebuilt
 **	  Build can't give the received message back: udpreplay.py compares opcodes 52 and 68 with that

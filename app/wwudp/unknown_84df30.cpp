@@ -20,16 +20,16 @@ static inline void Reset_Channel(CordChannel *c)	// NAME 2: Reset's body
 	c->IsClosed = true;
 	c->LastWrite = (unsigned int)time(0);
 	c->Priority = 0;
-	c->Written = 0;
+	c->MessageCount = 0;
 	c->Delivered = 0;
 	c->Expected = 0;
 	c->NextSequenced = 0;
-	c->LastSeq = 0;
+	c->LastReceivedSeq = 0;
 	c->Queue.clear();
-	c->Incoming.Clear();
+	c->ReceiveList.Clear();
 	c->Sent.clear();
 	c->ToAck.clear();
-	c->Missing.clear();
+	c->ResendRequests.clear();
 }
 
 CordChannel::CordChannel()	// 0x84DFC0
@@ -73,16 +73,16 @@ void CordChannel::Copy(const CordChannel &other)
 	LastWrite = from.LastWrite;
 	NextSeq = from.NextSeq;
 	Priority = from.Priority;
-	Written = from.Written;
+	MessageCount = from.MessageCount;
 	Delivered = from.Delivered;
 	Expected = from.Expected;
 	NextSequenced = from.NextSequenced;
-	LastSeq = from.LastSeq;
+	LastReceivedSeq = from.LastReceivedSeq;
 	ToAck = from.ToAck;
-	Missing = from.Missing;
+	ResendRequests = from.ResendRequests;
 	IsClosed = from.IsClosed;
-	CordMessage *p; int j; Incoming.Clear();
-	for (j = 0; j < from.Incoming.Entries; j++) { from.Incoming.getPointer(&p, j); Incoming.Add_Tail(*p); }
+	CordMessage *p; int j; ReceiveList.Clear();
+	for (j = 0; j < from.ReceiveList.Entries; j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.Add_Tail(*p); }
 	unsigned int i;
 	Queue.clear();
 	for (i = 0; i < from.Queue.size(); i++) {
@@ -115,16 +115,16 @@ void CordChannel::Reset()
 	IsClosed = true;
 	LastWrite = (unsigned int)time(0);
 	Priority = 0;
-	Written = 0;
+	MessageCount = 0;
 	Delivered = 0;
 	Expected = 0;
 	NextSequenced = 0;
-	LastSeq = 0;
+	LastReceivedSeq = 0;
 	Queue.clear();
-	Incoming.Clear();
+	ReceiveList.Clear();
 	Sent.clear();
 	ToAck.clear();
-	Missing.clear();
+	ResendRequests.clear();
 }
 #pragma auto_inline(on)
 

@@ -16,10 +16,10 @@
 #include <string>	// the client object ends with <string>'s guard 0x85BF00 (CRT entry 793)
 // 0x85BE00: never sent, received now.
 CordMessage::CordMessage() :
-	SentTime(0)
+	SendTime(0)
 {
-	SentTime.setDay(0);
-	SentTime.setMsec(0);
+	SendTime.setDay(0);
+	SendTime.setMsec(0);
 	SendCount = 0;
 	Length = 0;
 	TotalLength = 0;
@@ -29,7 +29,7 @@ CordMessage::CordMessage() :
 	Fragments = 0;
 	Time = (unsigned int)time(0);
 	Flags = 0;
-	FragIndex = 0;
+	FragmentIndex = 0;
 }
 
 // 0x85BEA0: the client's only destroys its Xtime. The data stays: Free releases it.

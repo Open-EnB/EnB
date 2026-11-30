@@ -70,7 +70,7 @@ int GalaxyMapRequestPacketClass::Get_Data_Size()
 **	Reconstruction notes (pkgalaxymap.cpp)
 **
 **	* Client 0x870E90-0x8714C0 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand from the client (builder P, 2026-10-26): the galaxy
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): the galaxy
 **	  map packet (opcode 151: a type, a byte count and the bytes) and the request derived from it (152:
 **	  also the channel and a flag). Get_Channel and Get_Type are inline (emitted before each class's
 **	  scalar deleting destructor); Build takes its opcode from Get_Type. The request's Build calls the

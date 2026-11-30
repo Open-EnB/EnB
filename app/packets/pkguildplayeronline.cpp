@@ -738,7 +738,7 @@ int GuildDeductFeePacket::Print(char *buffer, int len)
 **	Reconstruction notes (pkguildplayeronline.cpp)
 **
 **	* Client 0x88EC70-0x894390 (0x88EC40 is the previous object's guarded static, 0xC416FC; this one's
-**	  is 0x894390): the guild packets 193-220 not in pkguildranknamesrequestclient.cpp. Written by hand
+**	  is 0x894390): the guild packets 193-220 not in pkguildranknamesrequestclient.cpp. MessageCount by hand
 **	  (builder P4, 2026-10-27); each class's value constructor comes first, then the raw one.
 **	* The file name is provisional (no assert names it).
 **	* Opcode 220 written by hand (builder P5, 2026-10-27): NumCredits goes through the packet-data wrapper

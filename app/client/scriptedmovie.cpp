@@ -3803,7 +3803,7 @@ void ScriptedMovieFadeClass::Unknown_80A730(float time, Vector3 from, Vector3 to
 **
 **	scriptedmovie.cpp is the scripted movie view (ScriptedMovieViewClass, sclient.h: 0x178 bytes over uiview.cpp's
 **	UIViewClass; SpaceClientClass 0x74BD90 makes it), client 0x7FFD30-0x80A730 (appfile.py show app\client\scriptedmovie.cpp;
-**	__FILE__ e:\build\beta\G\app\Client\scriptedmovie.cpp, 254 asserts on lines 206-3533). Written so far: a few
+**	__FILE__ e:\build\beta\G\app\Client\scriptedmovie.cpp, 254 asserts on lines 206-3533). MessageCount so far: a few
 **	short members, the asserting ones on the client's lines (D25: 832, 855, 877, 1178); the script commands
 **	(0x806AD0 near line 2318's 0x806AF0, 0x809710 / 0x809730 before line 3533's 0x809750) placed by their
 **	neighbours. Not rebuilt: the constructor 0x8000C0, the destructor 0x8008B0 (it inlines 0x802D30) and the rest.

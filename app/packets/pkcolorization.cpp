@@ -55,7 +55,7 @@ int ColorizationPacketClass::Print(char *buffer, int)
 **	Reconstruction notes (pkcolorization.cpp)
 **
 **	* Client 0x87F2F0-0x87F8F0 (the object ends with the guarded static every <string> includer has,
-**	  0xC416FC, atexit 0x42B320). Written by hand (builder P3, 2026-10-26), 4 of 5 exact in appfile.py
+**	  0xC416FC, atexit 0x42B320). MessageCount by hand (builder P3, 2026-10-26), 4 of 5 exact in appfile.py
 **	  match: a std::vector of 32-byte regions (Vector3 members: the client copies them member by
 **	  member); the raw constructor reserves the count first. The value constructor 0x87F320 exact
 **	  (builder PK3, 2026-10-29) once a region is two {int, Vector3} halves: the nested copy

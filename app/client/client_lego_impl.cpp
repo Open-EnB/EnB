@@ -844,7 +844,7 @@ LegoKnobClass::~LegoKnobClass(void)
 **	instances (0x72E090-0x731F20). Every function of the window is written; exact: the bone maps'
 **	Init / Shutdown, Create, the constructor and destructor, the small virtuals, Detach_All, the
 **	parent links, Get_Bone_Map, the bone map's constructor, destructor and Find_Knob, the knob's
-**	constructor, Init, Update_Radius. Written but not byte-exact yet (attempts.csv):
+**	constructor, Init, Update_Radius. MessageCount but not byte-exact yet (attempts.csv):
 **	Find, Get_Lego_Transform, Add, Remove, Child_Moved, Attach and Detach.
 **	Get_Bone_Map is exact with a const_iterator for its find (H12's lever). The knob's constructor 0x72DE40 and the bone map's Find_Knob 0x72DDA0
 **	follow the window, exact. Not here: lego_identifier.cpp's split 0x844ED0 / 0x8451A0.
@@ -861,7 +861,7 @@ LegoKnobClass::~LegoKnobClass(void)
 **	  setne / test); a plain `if (child.Knob)` leaves the loop's registers swapped.
 **	* Update_Radius: the bone's matrix is copied into a Matrix3D local (the client's frame 0x60 and
 **	  its int-move copies of the translation), the result a min_radius > radius ternary (FPU copy).
-**	* Written by builder H17 (2026-10-27).
+**	* MessageCount by builder H17 (2026-10-27).
 **	* F6 (2026-10-27): E&B's ref_ptr.h has no G_ASSERT in RefCountPtr(DummyPtrType *) (importer.py's
 **	  PATCHES, wwlib/ref_ptr.h): with it every `return NULL` spent the caller's inline budget on an
 **	  expansion that folds away, and Find 0x72ABB0 called the split's string destructor at its last

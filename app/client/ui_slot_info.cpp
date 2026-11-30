@@ -256,6 +256,6 @@ SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass
 
 /*
 **	Notes (SK1, 2026-11-09).
-**	The object runs from 0x62FDF0 to the adjustor thunks 0x630460-0x630480. Written from the pseudocode, the
+**	The object runs from 0x62FDF0 to the adjustor thunks 0x630460-0x630480. MessageCount from the pseudocode, the
 **	asserts on the client's lines (the ones so marked, D64, are functional only); 0x62FEC0 inlines 0x630020 (G_ASSERT l.128 inside the FAIL_IF l.83).
 */

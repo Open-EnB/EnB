@@ -227,6 +227,6 @@ bool LegoSplitStruct::Is_Invalid(void) const
 **	  136 and 175 (the constructor 0x843970 inlines Set_Name: its FAIL_IF is line 175 too).
 **	* 0x844ED0 is LegoSplitStruct's constructor (WE6, NOT EXACT 0.79); its Is_Invalid 0x8451A0 (exact) is
 **	  placed here provisionally (D137): the 20-byte function at this object's end, before manufacturing_defs.cpp.
-**	* Written by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
+**	* MessageCount by builder P4 (2026-10-26) for the object-to-object effects (pkpointeffect.cpp, opcodes
 **	  11-14), which send an identifier's name and set one from the received string.
 */

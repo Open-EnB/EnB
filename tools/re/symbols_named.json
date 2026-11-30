@@ -20076,5 +20076,109 @@
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown45D9E0Class@@6BRefCountClass@@@",
   "replaces": "??_7Unknown45D9E0Class@@6BRefCountClass@@@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x84C720",
+  "symbol": "??1?$DynamicVectorClass@UAddressStatsClass@@@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$DynamicVectorClass@UBandwidthEntryClass@@@@UAE@XZ",
+  "replaces": "??1?$DynamicVectorClass@UBandwidthEntryClass@@@@UAE@XZ"
+ },
+ {
+  "address": "0x84D960",
+  "symbol": "??8AddressStatsClass@@QBE_NABU0@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was BandwidthEntryClass::operator==",
+  "replaces": "??8BandwidthEntryClass@@QBE_NABU0@@Z"
+ },
+ {
+  "address": "0x84D990",
+  "symbol": "??9AddressStatsClass@@QBE_NABU0@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was BandwidthEntryClass::operator!=",
+  "replaces": "??9BandwidthEntryClass@@QBE_NABU0@@Z"
+ },
+ {
+  "address": "0x84D9C0",
+  "symbol": "??8?$VectorClass@UAddressStatsClass@@@@UBE_NABV0@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??8?$VectorClass@UBandwidthEntryClass@@@@UBE_NABV0@@Z",
+  "replaces": "??8?$VectorClass@UBandwidthEntryClass@@@@UBE_NABV0@@Z"
+ },
+ {
+  "address": "0x84DA40",
+  "symbol": "?Resize@?$VectorClass@UAddressStatsClass@@@@UAE_NHPBUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Resize@?$VectorClass@UBandwidthEntryClass@@@@UAE_NHPBUBandwidthEntryClass@@@Z",
+  "replaces": "?Resize@?$VectorClass@UBandwidthEntryClass@@@@UAE_NHPBUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DB30",
+  "symbol": "?Clear@?$VectorClass@UAddressStatsClass@@@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clear@?$VectorClass@UBandwidthEntryClass@@@@UAEXXZ",
+  "replaces": "?Clear@?$VectorClass@UBandwidthEntryClass@@@@UAEXXZ"
+ },
+ {
+  "address": "0x84DB70",
+  "symbol": "?ID@?$VectorClass@UAddressStatsClass@@@@UAEHABUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?ID@?$VectorClass@UBandwidthEntryClass@@@@UAEHABUBandwidthEntryClass@@@Z",
+  "replaces": "?ID@?$VectorClass@UBandwidthEntryClass@@@@UAEHABUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DBE0",
+  "symbol": "?ID@?$VectorClass@UAddressStatsClass@@@@UAEHPBUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?ID@?$VectorClass@UBandwidthEntryClass@@@@UAEHPBUBandwidthEntryClass@@@Z",
+  "replaces": "?ID@?$VectorClass@UBandwidthEntryClass@@@@UAEHPBUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DC20",
+  "symbol": "??0?$DynamicVectorClass@UAddressStatsClass@@@@QAE@IPBUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??0?$DynamicVectorClass@UBandwidthEntryClass@@@@QAE@IPBUBandwidthEntryClass@@@Z",
+  "replaces": "??0?$DynamicVectorClass@UBandwidthEntryClass@@@@QAE@IPBUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DCB0",
+  "symbol": "?Clear@?$DynamicVectorClass@UAddressStatsClass@@@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Clear@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEXXZ",
+  "replaces": "?Clear@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEXXZ"
+ },
+ {
+  "address": "0x84DCF0",
+  "symbol": "?ID@?$DynamicVectorClass@UAddressStatsClass@@@@UAEHPBUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?ID@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEHPBUBandwidthEntryClass@@@Z",
+  "replaces": "?ID@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEHPBUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DD30",
+  "symbol": "?Resize@?$DynamicVectorClass@UAddressStatsClass@@@@UAE_NHPBUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?Resize@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAE_NHPBUBandwidthEntryClass@@@Z",
+  "replaces": "?Resize@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAE_NHPBUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DE40",
+  "symbol": "?ID@?$DynamicVectorClass@UAddressStatsClass@@@@UAEHABUAddressStatsClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?ID@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEHABUBandwidthEntryClass@@@Z",
+  "replaces": "?ID@?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEHABUBandwidthEntryClass@@@Z"
+ },
+ {
+  "address": "0x84DE90",
+  "symbol": "??_G?$VectorClass@UAddressStatsClass@@@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$VectorClass@UBandwidthEntryClass@@@@UAEPAXI@Z",
+  "replaces": "??_G?$VectorClass@UBandwidthEntryClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x84DF00",
+  "symbol": "??_G?$DynamicVectorClass@UAddressStatsClass@@@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_G?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEPAXI@Z",
+  "replaces": "??_G?$DynamicVectorClass@UBandwidthEntryClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0xB08CD4",
+  "symbol": "??_7?$VectorClass@UAddressStatsClass@@@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$VectorClass@UBandwidthEntryClass@@@@6B@",
+  "replaces": "??_7?$VectorClass@UBandwidthEntryClass@@@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xB08D48",
+  "symbol": "??_7?$DynamicVectorClass@UAddressStatsClass@@@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7?$DynamicVectorClass@UBandwidthEntryClass@@@@6B@",
+  "replaces": "??_7?$DynamicVectorClass@UBandwidthEntryClass@@@@6B@",
+  "kind": "vtable"
  }
 ]

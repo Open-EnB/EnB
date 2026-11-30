@@ -110,7 +110,7 @@ struct BrowserInfoStruct								// NAME 3 agree qwen+sonnet; was Unknown_7C9F00S
 };
 
 // The object the browsers get as their game dispatch (window.external): a COM object over CreateStdDispatch, with
-// ATL's shapes (CComObjectRootBase's count, CComObject's lock count and destructor). Written without ATL's headers here.
+// ATL's shapes (CComObjectRootBase's count, CComObject's lock count and destructor). MessageCount without ATL's headers here.
 struct ComObjectRootStruct							// NAME 3 agree qwen+sonnet; was Unknown_7C9CD0RootStruct: neutral (D10); ATL's CComObjectRootBase
 {
 	ComObjectRootStruct();							// inline in 0x7C9CD0 (the count stored before the table: a base's constructor body)

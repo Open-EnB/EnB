@@ -1556,7 +1556,7 @@ void CordMgr::Init()
 	SecureRandomClass random;
 	Unknown04 = random.Randval();
 	NextSession_ = (unsigned short)random.Randval() ^ (unsigned short)time(NULL) ^ 0x2121;
-	KeyPair.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
+	ServerKey.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
 }
 
 // 0x8578C0 (no caller; in the client after the destructor): Connect's buffer loop on its own: MaxPerSocket_
