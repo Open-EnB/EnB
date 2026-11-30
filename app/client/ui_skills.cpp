@@ -24,18 +24,18 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18
 };
 
-// drag_slot_data.cpp's drag of a slot (SlotDataInterface's +0xA0), as this file calls it (as ui_inv.cpp declares it)
-class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04();
-	virtual bool Unknown_08();							// +0x08 (a drop onto a gadget)
-	virtual void Unknown_0C();							// +0x0C
-	char Unknown04[0x18 - 0x04];
-	SlotDataRenderClass *Unknown18;						// +0x18 (the dragged slot's render)  // NAME 1: neutral (D10)
-	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (drag_slot_data.cpp)  // NAME 1 [slot, mode, arg]: what 0x5A05B0 passes
-	int Get_Slot();										// 0x685610  // NAME 3 agree qwen+sonnet: the assert 'from_slot != SlotDrag->Get_Slot()'
-};
+#include "drag_slot_data.h"	// SlotDragClass (SlotDataInterface's +0xA0)
+
+
+
+
+
+
+
+
+
+
+
 
 struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
 {
@@ -43,32 +43,32 @@ struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x
 	SlotDragClass *Unknown2C;						// +0x2C (the drag under way)
 };
 
-class SkillInfoInterfaceClass;
 
-// ui_slot_info.cpp's screen (SlotDataInterface's +0x9C), as far as this file calls it
-class SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISlotInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_slot_info.cpp
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
-	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Add_Keys(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed]; was Unknown_70: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5) / was Set_Control_Keys
-	virtual void Partial_Deactivate(); virtual void Unknown_84(); virtual void Unknown_88();	// NAME 3 agree qwen+sonnet; was Unknown_80
-	virtual SkillInfoInterfaceClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
-	char Unknown04[0xB0 - 0x04];
-};
 
-// ui_skill_info.cpp's window (0xCC bytes, 0x630280 makes it over SlotInfoInterfaceClass), as far as this file calls it
-class SkillInfoInterfaceClass : public SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISkillInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_skill_info.cpp
-{
-public:
-	bool Set_Gadget(SlotDataGadget *gadget);	// 0x62CA20  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_62CA20: what 0x62D540 passes
-	SlotDataGadget *UnknownB0;						// +0xB0 (the gadget shown)  // NAME 1: neutral (D10)
-};
+#include "ui_skill_info.h"	// SkillInfoInterfaceClass over ui_slot_info.h's SlotInfoInterfaceClass (SlotDataInterface's +0x9C)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x62D1F0
 SkillsInterfaceClass::SkillsInterfaceClass(SpaceClientClass *client) :
@@ -220,7 +220,7 @@ void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventCla
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
 		int slot = gadget->Get_Slot();
 		SlotDrag->Unknown_685500(slot, 1, false);
-		SlotDataRenderClass *render = SlotDrag->Unknown18;
+		SlotDataRenderClass *render = SlotDrag->SlotRender;
 		FAIL_IF(!render) return;
 		SkillRenderClass *srender = render->Unknown_20();
 
@@ -240,11 +240,11 @@ void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag) {
 		int from_slot = gadget->Get_Slot();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
-		if (!SlotDrag->Unknown_08()) {
+		if (!SlotDrag->Drop()) {
 			Use_Ability((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 			return;
 		}
-		SlotDrag->Unknown_0C();
+		SlotDrag->Cancel();
 		if (from_slot != -1) {
 			GadgetClass *target = GadgetClass::Unknown_65F5F0((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278, true, false);
 			if (target) {

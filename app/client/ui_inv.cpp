@@ -35,21 +35,21 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18
 };
 
-// drag_slot_data.cpp's drag of a slot (the slot window's +0xA0), as this file calls it
-class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04();
-	virtual bool Unknown_08();							// +0x08 (0x5A0740: a drop onto a gadget)
-	virtual void Unknown_0C();							// +0x0C
-	char Unknown04[0x10 - 0x04];
-	int Unknown10;										// +0x10
-	char Unknown14[0x1C - 0x14];
-	int Unknown1C;										// +0x1C (1, 2, 3: how much is moved)
-	bool Unknown20;										// +0x20
-	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (drag_slot_data.cpp)  // NAME 1 [slot, mode, arg]: what 0x5A05B0 passes
-	int Get_Slot();										// 0x685610 (ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()')  // NAME 2 builder: the assert's
-};
+#include "drag_slot_data.h"	// SlotDragClass (the slot window's +0xA0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct UIInvSlotGadgetStruct	// NAME 1: neutral (D10): a slot gadget's +0x68, as 0x5A0740 reads it
 {
@@ -398,7 +398,7 @@ void UIInvClass::Unknown_60()
 	if (Is_Busy()) {
 		InvTransaction->Unknown_690D20();
 		if (!Is_Busy()) {
-			SlotDrag->Unknown_0C();
+			SlotDrag->Cancel();
 		}
 	}
 }
@@ -473,11 +473,11 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 	bool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;
 	bool button = (mask & 0xF0) != 0;
 	int slot = slot_gadget->Get_Slot();
-	if (down && button && SlotDrag->Unknown10 != 2) {
+	if (down && button && SlotDrag->State != 2) {
 		switch (SlotDrag->Unknown1C) {
 			case 0:
 			case 2:
-				SlotDrag->Unknown_0C();
+				SlotDrag->Cancel();
 				return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));
 		}
 	}
@@ -502,7 +502,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 	}
 	if (down) {
 		if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {
-			SlotDrag->Unknown_0C();
+			SlotDrag->Cancel();
 		}
 	} else {
 		Unknown_5A05B0(slot_gadget, event, button);
@@ -676,7 +676,7 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 {
 	if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(gadget)) {
-		SlotDrag->Unknown_0C();
+		SlotDrag->Cancel();
 	}
 }
 
@@ -750,7 +750,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 
 	FAIL_IF(from_slot == InvDataClass::NO_SLOT) return(true);
 	UIInvGadgetClass *gadget = (UIInvGadgetClass *)slot_gadget;
-	if (!SlotDrag->Unknown_08()) {
+	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Unknown_750B60()) {
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);

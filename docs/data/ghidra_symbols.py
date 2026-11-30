@@ -11877,7 +11877,7 @@ SYMBOLS = [
     (0x00415492, 'j___Distance_std__YAXPBK0AAHUrandom_access_iterator_tag_1__Z', 'thunk'),
     (0x00415497, 'j__Set_Movie_Name_ScriptedMovieTaskClass__QAEXPBD_Z', 'thunk'),
     (0x0041549C, 'j____GDeltaComponentClass__UAEPAXI_Z', 'thunk'),
-    (0x004154A1, 'j__Unknown_8C_SlotInfoInterfaceClass__UAEHXZ', 'thunk'),
+    (0x004154A1, 'j__Unknown_8C_SlotInfoInterfaceClass__UAEPAVSkillInfoInterfaceClass__XZ', 'thunk'),
     (0x004154A6, 'j__endPeekRead_TCPCon__QAEXXZ', 'thunk'),
     (0x004154AB, 'j____GMissionDismissPacketClass__UAEPAXI_Z', 'thunk'),
     (0x004154B0, 'j__size___vector_V__RefCountPtr_VChatFontSys____V__allocator_V__RefCountPtr_VChatFontSys_____std___std__QBEIXZ', 'thunk'),

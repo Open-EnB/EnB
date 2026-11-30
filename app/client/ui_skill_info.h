@@ -23,7 +23,7 @@ public:
 	virtual void Deactivate();																// 0x62C8E0 (the gadget let go)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
 	virtual void Unknown_60();																// 0x62C9B0 (UnknownA8: the gadget's bit 2 clear)  // NAME 1: neutral (D10)
 	virtual bool Process_Input(int key);														// 0x62C910 (key 1..n: the n-th ability into the shortcut)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
-	virtual int Unknown_8C() { return((int)this); }									// +0x8C 0x62BA20 (itself: ui_skills.cpp reads it as SkillInfoInterfaceClass *; the base keeps int, retyping it loses 0x532170's short credit)  // NAME 1: neutral (D10)
+	virtual SkillInfoInterfaceClass *Unknown_8C() { return(this); }							// +0x8C 0x62BA20 (itself: ui_skills.cpp's 0x62D39B reads [eax+0xB0] of it)  // NAME 1: neutral (D10)
 	virtual SlotDataClass *Peek_Slot_Data();													// +0x90 0x62C500 (SkillData)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_94();																// +0x94 0x62BC40 (the abilities' rows rebuilt: FAIL_IF '!SkillRender', '!SkillData', '!font_group')  // NAME 1: neutral (D10)
 

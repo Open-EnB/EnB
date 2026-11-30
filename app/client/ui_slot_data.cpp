@@ -25,36 +25,36 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18
 };
 #include "..\shared\auth_product.h"
-// drag_slot_data.cpp's drag of a slot (+0xA0), as this file calls it (as ui_inv.cpp declares it)
-class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
-{
-public:
-	SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (0x24 bytes)  // NAME 1 [client, render]: what 0x62DF90 passes
-	virtual ~SlotDragClass();						// +0x00
-	virtual void Unknown_04();
-	virtual bool Unknown_08();							// +0x08 (a drop onto a gadget)
-	virtual void Unknown_0C();							// +0x0C (the drag dropped)
-	char Unknown04[0x24 - 0x04];
-};
+#include "drag_slot_data.h"	// SlotDragClass (+0xA0)
 
-// ui_slot_info.cpp's screen (+0x9C), as far as this file calls it
-class SlotInfoInterfaceClass	// NAME 3 agree qwen+sonnet; was UISlotInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_slot_info.cpp
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
-	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
-	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
-	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
-	virtual void Add_Keys(); virtual void Remove_Control_Keys(); virtual void Unknown_78();	// NAME 3 agree qwen+sonnet [Remove_Control_Keys 5 thunk confirmed]; was Unknown_70: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5) / was Set_Control_Keys
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C (InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
-	char Unknown04[0x38 - 0x04];
-	RefCountClass Ref;									// +0x38 (InterfaceClass's RefCountClass)  // NAME 1: neutral (D10)
-	bool Show_Slot_Info(UIViewClass *view, int slot, bool a, bool b);	// 0x630070 (the slot's information shown)  // NAME 3 agree qwen+sonnet [view 1 neutral, slot 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_630070: what 0x62E8B0 passes
-};
-SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass *slot_data);	// 0x630280 (ui_slot_info.cpp: an item's examination or a skill's information)  // NAME 3 agree qwen+sonnet [client 1 neutral, slot_data 1 neutral]; was Unknown_630280: what 0x62DF90 passes
+
+
+
+
+
+
+
+
+
+
+#include "ui_slot_info.h"	// SlotInfoInterfaceClass (+0x9C) and Create_Slot_Info 0x630280
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ui_slot_scut.cpp's shortcut gadgets of a slot interface (0x60 bytes), as this file calls it (ui_slot_scut.h declares it whole)
 class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
@@ -184,7 +184,7 @@ SlotDataInterface::~SlotDataInterface()
 		ShortcutUI = NULL;
 	}
 	if (SlotInfo) {
-		SlotInfo->Ref.Release_Ref();
+		SlotInfo->Release_Ref();
 	}
 	SlotInfo = NULL;
 	if (SlotDrag) {
@@ -284,7 +284,7 @@ void SlotDataInterface::Activate()
 void SlotDataInterface::Deactivate()
 {
 	SlotInfo->Deactivate();
-	SlotDrag->Unknown_0C();
+	SlotDrag->Cancel();
 	SelectedSlot = -1;
 	Unknown_C8();
 	InterfaceClass::Deactivate();

@@ -17399,9 +17399,9 @@
  },
  {
   "address": "0x532170",
-  "symbol": "?Unknown_8C@SlotInfoInterfaceClass@@UAEHXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UISlotInfoClass::Unknown_8C",
-  "replaces": "?Unknown_8C@UISlotInfoClass@@UAEHXZ"
+  "symbol": "?Unknown_8C@SlotInfoInterfaceClass@@UAEPAVSkillInfoInterfaceClass@@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UISlotInfoClass::Unknown_8C. Returns SkillInfoInterfaceClass * (run 2026-11-29 I5): ui_skills.cpp's 0x62D39B calls [eax+0x8C] and reads [eax+0xB0] of the answer; SkillInfoInterfaceClass's override 0x62BA20 is mov eax,ecx",
+  "replaces": "?Unknown_8C@SlotInfoInterfaceClass@@UAEHXZ"
  },
  {
   "address": "0x5497A0",

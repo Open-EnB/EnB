@@ -8,7 +8,7 @@
 
 // What the screens show: an inventory's or a skill's slot data (slot_data.h; 0x630280 gets it from its argument's slot +0x10)
 class SlotDataClass;
-
+class SkillInfoInterfaceClass;	// ui_skill_info.h's (the +0x8C answer)
 
 
 
@@ -25,7 +25,7 @@ public:
 	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x630020 (G_ASSERT 'this == _ActiveInterface')	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
 	virtual int Unknown_88() { return(0); }													// +0x88 0x532150 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
-	virtual int Unknown_8C() { return(0); }													// +0x8C 0x532170 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
+	virtual SkillInfoInterfaceClass *Unknown_8C() { return(0); }								// +0x8C 0x532170 (inline: emitted in ui_item_examination.cpp; the skill window or NULL: ui_skills.cpp's 0x62D39B reads [eax+0xB0] of the answer)  // NAME 1: neutral (D10)
 	virtual SlotDataClass *Peek_Slot_Data() = 0;												// +0x90  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_94() = 0;															// +0x94  // NAME 1: neutral (D10)
 
