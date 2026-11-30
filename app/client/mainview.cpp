@@ -21,7 +21,7 @@
 #include <stdio.h>
 bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral (D10): the client's 0xC404F8, 0x514480 copies 'Doppler_Enabled' to it (its home file is unknown)
 #include "enbscene.h"	// the +0x10C scene (0x75ECF0, 0xF4 bytes)
-class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  // NAME 3 agree qwen+sonnet [on, StarmapInterface 5 thunk A, Get_Starmap_PIP 5 thunk A]: thunk order A, binary.md 5.11; ui_starmap.h's, as far as 0x512A00 calls it (the PDA's +0xA8 object)
+#include "ui_starmap.h"	// StarmapInterface, the PDA's +0xA8 object (0x512A00 calls its Get_Starmap_PIP)
 #include "..\shared\auth_product.h"
 
 
@@ -1605,13 +1605,13 @@ void MainViewClass::Process()
 }
 
 // 0x512A00: every frame while the main view is current (SpaceClientClass::Do_Frame): inside local_interface_sort.cpp's sort,
-// the radar from the +0x84 object, the PDA's +0xA8 object and the scene
+// the radar from the +0x84 object, the PDA's +0xA8 object and the scene (as a RefCountClass *: the client calls Create_Peek<RefCountClass> 0x514960; ui_starmap.h instantiates RefCountPtr<SceneClass>, whose friend Create_Peek would win otherwise)
 void MainViewClass::Update_Radar()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
-	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
+	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((RefCountClass *)Unknown_64()));
 }
 
 
