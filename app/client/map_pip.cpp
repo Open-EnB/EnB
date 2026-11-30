@@ -20,7 +20,7 @@
 
 
 
-bool Unknown_4967F0(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0 (gadget.cpp declares it the same)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral, model 1 neutral]: neutral
+bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0 (gadget.cpp declares it the same)  // NAME 3 agree qwen+sonnet [robj 3 agree qwen+sonnet, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (gadget.cpp declares it the same)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
 MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
@@ -128,7 +128,7 @@ bool MapPIPClass::Unknown_04(const RefCountPtr<InterfaceClass> &iface, const Ref
 	ViewportGadget->Enable(false);
 	Interface = iface;
 	if (Unknown48) {
-		Unknown_4967F0(Unknown48.Peek(), -1, vp->Get_Container());
+		Adjust_Sort_Level(Unknown48.Peek(), -1, vp->Get_Container());
 		Unknown4C->Set_Sort_Level(Unknown48->Get_Sort_Level());
 	}
 	return(true);

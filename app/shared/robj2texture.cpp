@@ -18,7 +18,7 @@
 
 // @0x4973E0
 RObj2Texture::RObj2Texture(const Vector2i &size, const Vector2i &x_border, const Vector2i &y_border) :
-	Orthographic(true),
+	IsOrtho(true),
 	Format(WW3D_FORMAT_A8R8G8B8),
 	XBorder(x_border),
 	YBorder(y_border),
@@ -69,7 +69,7 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 	}
 	SphereClass bsphere = *sphere;
 
-	if (Orthographic) {
+	if (IsOrtho) {
 		Camera->Set_Projection_Type(CameraClass::ORTHO);
 		Camera->Set_View_Plane(Vector2(-bsphere.Radius, -bsphere.Radius), Vector2(bsphere.Radius, bsphere.Radius));
 	} else {
@@ -201,7 +201,7 @@ TextureClass *Create_Projector_Render_Target(int width, int height)
 ** - The class: the constructor sets the camera (0.2 to 500, 90 degrees both ways) with its viewport inset by the
 **   two border pairs, and a point light (as avatar_pip.cpp's, ambient 0.3). Render_TextureMap renders the object
 **   (lowest LOD, unhidden) through a ProxyRenderObjClass in a SimpleSceneClass, with the camera at the bounding sphere's
-**   top (orthographic over the radius when Orthographic), copies the back buffer, makes black pixels transparent
+**   top (orthographic over the radius when IsOrtho), copies the back buffer, makes black pixels transparent
 **   and returns a clamped texture without mipmaps (converted when Format is not A8R8G8B8). The viewport it
 **   "restores" is read through the reference it scaled, so the restore writes the scaled one back (the client's
 **   code: 0x497BB5 copies from the camera's own viewport).

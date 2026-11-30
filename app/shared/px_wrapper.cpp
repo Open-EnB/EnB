@@ -136,7 +136,7 @@ void PxWrapper::Add_To_List(PxList *list)
 		list->Insert(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Attach(list);
+		(*it)->Add_To_List(list);
 	}
 }
 
@@ -158,7 +158,7 @@ void PxWrapper::Remove()
 		List->Remove(CallbackBox);
 	}
 	for (std::vector<PxCallback *>::iterator it = Callbacks.begin(); it != Callbacks.end(); it++) {
-		(*it)->Detach(List);
+		(*it)->Remove_From_List(List);
 	}
 	List = NULL;
 }
@@ -205,12 +205,12 @@ std::vector<DynamicObjectClass *> &PxWrapper::Unknown_4568E0()
 	return(CallbackBox->Owners);
 }
 
-static bool Is_Close(const Vector3 &a, const Vector3 &b)  // NAME 2: what it tests
+static bool Is_Close(const Vector3 &a, const Vector3 &b)  // NAME 3 agree qwen+sonnet: what it tests
 {
 	return(WWMath::Fabs(a.X - b.X) < 0.1f && WWMath::Fabs(a.Y - b.Y) < 0.1f && WWMath::Fabs(a.Z - b.Z) < 0.1f);
 }
 
-static bool Is_Close(float a, float b)  // NAME 2: as above
+static bool Is_Close(float a, float b)  // NAME 3 agree qwen+sonnet: as above
 {
 	return(WWMath::Fabs(a - b) < 0.1f);
 }
@@ -318,7 +318,7 @@ void PxWrapper::Add_Callback(PxCallback *callback)
 {
 	Callbacks.push_back(callback);
 	if (List) {
-		callback->Attach(List);
+		callback->Add_To_List(List);
 	}
 }
 
@@ -330,7 +330,7 @@ bool PxWrapper::Unknown_4575E0(void *callback)
 		return(false);
 	}
 	if (List) {
-		((PxCallback *)callback)->Detach(List);
+		((PxCallback *)callback)->Remove_From_List(List);
 	}
 	Callbacks.erase(it);
 	return(true);

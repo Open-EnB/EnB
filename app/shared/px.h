@@ -16,7 +16,7 @@
 
 #include "vector3.h"
 
-class PxBox; struct PxBoxAccess { static void Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants); static void Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants); };
+class PxBox; struct PxBoxAccess { static void Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants); static void Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants); };	// NAME 3 agree qwen+sonnet
 class PxList;
 
 /*
@@ -25,7 +25,7 @@ class PxList;
 class PxEnd  // NAME 2: a box's low or high end in the sorted lists
 {
 public:
-	enum EndType {  // NAME 2 builder: PxList's dump prints "LOW" / "HIGH" for it
+	enum EndType {  // NAME 3 agree qwen+sonnet: PxList's dump prints "LOW" / "HIGH" for it
 		LOW = 0,  // NAME 2 builder: as above
 		HIGH = 1  // NAME 2 builder: as above
 	};
@@ -53,11 +53,11 @@ public:
 	protected: friend class PxList; friend struct PxBoxAccess; virtual void On_Enter(PxBox *b);						// 0x44BAF0 'PxBox::On_Enter'  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void On_Exit(PxBox *b); public:							// 0x44BB20 'PxBox::On_Exit'  // NAME 5: thunk order confirmed, binary.md 5.11
 
-	void Get_Corners(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 2: what it does
+	void Get_Bounds(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 3 agree qwen+sonnet; was Get_Corners: what it does
 	void Remove();											// 0x44BB50 (FAIL_IF '!List' l.200)  // NAME 2: what it does
 	void Set_Self(int self);								// 0x44BB90  // NAME 2 builder: the dump's "Self"
-	void Set_Test(int test);								// 0x44BBD0  // NAME 2 builder: the dump's "Test"
-	void Set_Mask(int mask);								// 0x44BC10  // NAME 2 builder: the dump's "Mask"
+	void Set_Test(int test);								// 0x44BBD0  // NAME 3 agree qwen+sonnet: the dump's "Test"
+	void Set_Mask(int mask);								// 0x44BC10  // NAME 3 agree qwen+sonnet: the dump's "Mask"
 	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 2 builder: as above
 	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 

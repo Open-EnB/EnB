@@ -8,7 +8,7 @@
 #include <string>
 #include "duration.h"
 
-class TimeStringFormatClass  // NAME 2 d24: by convention (D24) from the client's file time_string_format.cpp (D37)
+class TimeStringFormatClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file time_string_format.cpp (D37)
 {
 public:
 	// the static formatters (0x4FF390 ..) store the three limits and zero RemainingTime; Started is

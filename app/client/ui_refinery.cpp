@@ -421,7 +421,7 @@ void UIRefineryClass::Unknown_5ECE20()
 			char text[64];
 			int index = FirstRow + i;
 			if (index < EntryCount && Unknown11C[index]) {
-				Bounded_Strcpy(text, sizeof(text), Unknown11C[index]);
+				Safe_Strncpy(text, sizeof(text), Unknown11C[index]);
 			} else {
 				text[0] = '\0';
 			}

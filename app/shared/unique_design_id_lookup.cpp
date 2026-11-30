@@ -26,7 +26,7 @@
 
 UniqueDesignIDLookupClass::UniqueDesignIDLookupClass(const std::string &filename, const std::string &section_name) :
 	Filename(filename),
-	Section(section_name),
+	SectionName(section_name),
 	Map(100)
 {
 	FAIL_IF(!INI.Load(filename.c_str())) return;
@@ -101,11 +101,11 @@ void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::strin
 		G_ASSERT(identifier == find_result->first);
 		return;
 	}
-	INI.Put_String(Section.c_str(), stream.str().c_str(), key.c_str());
+	INI.Put_String(SectionName.c_str(), stream.str().c_str(), key.c_str());
 	Map[identifier] = id;
 }
 
-const int UniqueDesignIDLookupClass::INVALID_ID = 0;
+const int UniqueDesignIDLookupClass::INVALID_ID = 0;	// NAME 3 agree qwen+sonnet
 
 /*
 **	Reconstruction notes

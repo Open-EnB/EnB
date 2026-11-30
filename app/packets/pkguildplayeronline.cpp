@@ -615,7 +615,7 @@ GuildDeletePlayerPacket::GuildDeletePlayerPacket(__int64 player_id, int slot, co
 	Slot(slot),
 	AccountID(account_id)
 {
-	Bounded_Strcpy(AccountName, sizeof(AccountName), account_name);
+	Safe_Strncpy(AccountName, sizeof(AccountName), account_name);
 }
 
 GuildDeletePlayerPacket::GuildDeletePlayerPacket(PacketClass *raw)
@@ -655,7 +655,7 @@ GuildPlayerInfoDeletedPacket::GuildPlayerInfoDeletedPacket(__int64 player_id, in
 	Unknown68(0),
 	Unknown6C(0)
 {
-	Bounded_Strcpy(AccountName, sizeof(AccountName), account_name);
+	Safe_Strncpy(AccountName, sizeof(AccountName), account_name);
 }
 
 GuildPlayerInfoDeletedPacket::GuildPlayerInfoDeletedPacket(PacketClass *raw) :

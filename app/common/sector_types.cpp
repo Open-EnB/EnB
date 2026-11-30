@@ -49,7 +49,7 @@ bool String_To_Value(const char *buf, SectorType *s)
 char *Value_To_String(char *buf, int size, SectorType s)
 {
 	FAIL_IF(!buf) return(NULL);
-	return(Bounded_Strcpy(buf, size, Sector_Type_To_String(s)));
+	return(Safe_Strncpy(buf, size, Sector_Type_To_String(s)));
 }
 
 

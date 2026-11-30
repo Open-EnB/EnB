@@ -288,9 +288,9 @@ bool Damage_Type_From_Name(const char *name, int *dam_type)
 // 0x49E150
 char *Damage_Type_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageType");
-	FAIL_IF(a >= DAMTYPE_COUNT) return Bounded_Strcpy(buffer, size, "BadDamageType");
-	Bounded_Strcpy(buffer, size, DamageTypeNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageType");
+	FAIL_IF(a >= DAMTYPE_COUNT) return Safe_Strncpy(buffer, size, "BadDamageType");
+	Safe_Strncpy(buffer, size, DamageTypeNames[a]);
 	return buffer;
 }
 
@@ -345,9 +345,9 @@ bool Damage_Mark_Type_From_Name(const char *name, int *type)
 // 0x49E3C0
 char *Damage_Mark_Type_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageMarkType");
-	FAIL_IF(a > DAMAGE_MARK_TYPE_BLOTCH) return Bounded_Strcpy(buffer, size, "BadDamageMarkType");
-	Bounded_Strcpy(buffer, size, DamageMarkTypeNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageMarkType");
+	FAIL_IF(a > DAMAGE_MARK_TYPE_BLOTCH) return Safe_Strncpy(buffer, size, "BadDamageMarkType");
+	Safe_Strncpy(buffer, size, DamageMarkTypeNames[a]);
 	return buffer;
 }
 
@@ -380,9 +380,9 @@ bool Damage_Spread_From_Name(const char *name, int *spread)
 // 0x49E500
 char *Damage_Spread_Name(char *buffer, int size, int a)
 {
-	FAIL_IF(a < 0) return Bounded_Strcpy(buffer, size, "BadDamageSpreadType");
-	FAIL_IF(a > DAMAGE_SPREAD_ONE_QUADRANT) return Bounded_Strcpy(buffer, size, "BadDamageSpreadType");
-	Bounded_Strcpy(buffer, size, DamageSpreadNames[a]);
+	FAIL_IF(a < 0) return Safe_Strncpy(buffer, size, "BadDamageSpreadType");
+	FAIL_IF(a > DAMAGE_SPREAD_ONE_QUADRANT) return Safe_Strncpy(buffer, size, "BadDamageSpreadType");
+	Safe_Strncpy(buffer, size, DamageSpreadNames[a]);
 	return buffer;
 }
 

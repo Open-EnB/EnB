@@ -9,19 +9,19 @@
 
 // 0x45FDA0
 RsTrackClass::RsTrackClass(RenderStateListClass *list) :
-	Unknown8C(0),
+	Flags(0),
 	RenderStateList(list),
-	UnknownC0(false),
-	UnknownC4(NULL),
+	StateChanged(false),
+	AnimCombo(NULL),
 	UnknownC8(NULL),
-	UnknownCC(NULL),
+	ProjectionTarget(NULL),
 	CullingObject(NULL),
-	UnknownD4(true),
-	UnknownD8(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
-	UnknownE8(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f))
+	TransformDirty(true),
+	ObjSpaceBoundingSphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
+	ObjSpaceBoundingBox(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f))
 {
-	const unsigned char &flags = RenderStateList.Unknown2C; // NAME 2 [flags]: source state flags
-	Unknown8C = flags;
+	const unsigned char &flags = RenderStateList.Flags; // NAME 2 [flags]: source state flags
+	Flags = flags;
 	RenderStateList.Current = NULL;
 	for (RenderStateClass *state = list->Head; state != NULL; state = state->Next) {
 		if (state->Unknown_Flag16() && state->ID != -1) {
@@ -32,20 +32,20 @@ RsTrackClass::RsTrackClass(RenderStateListClass *list) :
 
 // 0x45FFB0
 RsTrackClass::RsTrackClass(RenderStateListClass *list, float scale, float *hsv) :
-	Unknown8C(0),
+	Flags(0),
 	RenderStateList(list),
-	UnknownC0(false),
-	UnknownC4(NULL),
+	StateChanged(false),
+	AnimCombo(NULL),
 	UnknownC8(NULL),
-	UnknownCC(NULL),
+	ProjectionTarget(NULL),
 	CullingObject(NULL),
-	UnknownD4(true),
-	UnknownD8(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
-	UnknownE8(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f))
+	TransformDirty(true),
+	ObjSpaceBoundingSphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
+	ObjSpaceBoundingBox(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f))
 {
 	RenderStateList.Unknown_04(scale, hsv);
-	unsigned char &flags = Unknown8C; // NAME 2 [flags]: destination state flags
-	flags = RenderStateList.Unknown2C;
+	unsigned char &flags = Flags; // NAME 2 [flags]: destination state flags
+	flags = RenderStateList.Flags;
 	RenderStateList.Current = NULL;
 	for (RenderStateClass *state = list->Head; state != NULL; state = state->Next) {
 		if (state->Unknown_Flag16() && state->ID != -1) {
@@ -61,7 +61,7 @@ RenderObjClass *RsTrackClass::Clone(void) const
 }
 
 // 0x460260
-void RsTrackClass::Unknown_460260(RenderObjClass *robj)
+void RsTrackClass::Set_Render_Object(RenderObjClass *robj)
 {
 	if (robj != NULL) {
 		robj->Add_Ref();
@@ -83,20 +83,20 @@ void RsTrackClass::Unknown_460260(RenderObjClass *robj)
 		robj->Set_User_Data(Get_User_Data(), true);
 		SphereClass sphere;
 		robj->Get_Obj_Space_Bounding_Sphere(sphere);
-		UnknownD8.Center = sphere.Center;
-		UnknownD8.Radius = sphere.Radius;
-		robj->Get_Obj_Space_Bounding_Box(UnknownE8);
+		ObjSpaceBoundingSphere.Center = sphere.Center;
+		ObjSpaceBoundingSphere.Radius = sphere.Radius;
+		robj->Get_Obj_Space_Bounding_Box(ObjSpaceBoundingBox);
 	} else {
-		UnknownD8.Center.Set(0.0f, 0.0f, 0.0f);
-		UnknownD8.Radius = 0.0f;
-		UnknownE8.Center.Set(0.0f, 0.0f, 0.0f);
-		UnknownE8.Extent.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingSphere.Center.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingSphere.Radius = 0.0f;
+		ObjSpaceBoundingBox.Center.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingBox.Extent.Set(0.0f, 0.0f, 0.0f);
 	}
-	Unknown8C &= ~2;
+	Flags &= ~2;
 }
 
 // 0x460410
-RenderObjClass *RsTrackClass::Unknown_460410()
+RenderObjClass *RsTrackClass::Clone_Render_Object()
 {
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj != NULL) {
@@ -183,7 +183,7 @@ RenderObjClass *RsTrackClass::Unknown_460410()
 
 
 // 0x460440
-void RsTrackClass::Unknown_460440(RenderStateClass *state, int depth)
+void RsTrackClass::Activate_State_Chain(RenderStateClass *state, int depth)
 {
 	if (depth < 0) {
 		return;
@@ -200,9 +200,9 @@ void RsTrackClass::Unknown_460440(RenderStateClass *state, int depth)
 		if (state == NULL) {
 			return;
 		}
-		Unknown_460440(state, depth - 1);
+		Activate_State_Chain(state, depth - 1);
 	} else {
-		Unknown_460440(link, depth - 1);
+		Activate_State_Chain(link, depth - 1);
 	}
 }
 
@@ -238,8 +238,8 @@ void RsTrackClass::Activate_Render_State(int render_state_id)
 	} else {
 		RenderStateClass *state = RenderStateList.Unknown_45A750(render_state_id);
 		if (state != NULL && !state->Is_Enabled()) {
-			Unknown_460440(state, 50);
-			UnknownC0 = true;
+			Activate_State_Chain(state, 50);
+			StateChanged = true;
 		}
 	}
 }
@@ -301,7 +301,7 @@ void RsTrackClass::Deactivate_Render_State(int render_state_id)
 		RenderStateClass *state = RenderStateList.Unknown_45A720(render_state_id);
 		if (state != NULL) {
 			Unknown_460710(state, 50);
-			UnknownC0 = true;
+			StateChanged = true;
 		}
 	}
 }
@@ -339,15 +339,15 @@ void RsTrackClass::Unknown_460880(int render_state_id, int link_id)
 		}
 		state->Unknown_08(this, link_id);
 		if (active) {
-			Unknown_460440(state, 50);
+			Activate_State_Chain(state, 50);
 		}
 	}
 }
 
 // 0x460940
-void RsTrackClass::Unknown_1CC(RenderStateClass *state, RenderObjClass *robj)
+void RsTrackClass::Set_Current_State(RenderStateClass *state, RenderObjClass *robj)
 {
-	Unknown_460260(robj);
+	Set_Render_Object(robj);
 	if (RenderStateList.Current != NULL) {
 		RenderStateList.Current->Unknown_18(this);
 	}
@@ -450,7 +450,7 @@ void RsTrackClass::Unknown_1D8(int a, int b)
 // 0x460BC0
 void RsTrackClass::Unknown_460BC0()
 {
-	UnknownD4 = true;
+	TransformDirty = true;
 	Invalidate_Cached_Bounding_Volumes();
 }
 
@@ -458,11 +458,11 @@ void RsTrackClass::Unknown_460BC0()
 void RsTrackClass::Validate_Transform(void) const
 {
 	_isnan(Transform[0][0]);
-	if (UnknownD4 || RenderStateList.Current->Unknown_Flag10()) {
+	if (TransformDirty || RenderStateList.Current->Unknown_Flag10()) {
 		RenderObjClass *robj = Peek_Render_Object();
 		if (robj != NULL) {
 			robj->Set_Transform(Transform);
-			((RsTrackClass *)this)->UnknownD4 = false;
+			((RsTrackClass *)this)->TransformDirty = false;
 			if (CullingObject != NULL) {
 				CullingObject->Set_Cull_Box(Get_Bounding_Box());
 			}
@@ -482,20 +482,20 @@ RsTrackClass::~RsTrackClass()
 		}
 	}
 	if (RenderStateList.Current != NULL) {
-		Unknown_460260(NULL);
+		Set_Render_Object(NULL);
 		RenderStateList.Current->Unknown_18(this);
 	}
-	if (UnknownC4 != NULL) {
-		delete UnknownC4;
-		UnknownC4 = NULL;
+	if (AnimCombo != NULL) {
+		delete AnimCombo;
+		AnimCombo = NULL;
 	}
 	if (UnknownC8 != NULL) {
 		UnknownC8->Release_Ref();
 		UnknownC8 = NULL;
 	}
-	if (UnknownCC != NULL) {
-		UnknownCC->Release_Ref();
-		UnknownCC = NULL;
+	if (ProjectionTarget != NULL) {
+		ProjectionTarget->Release_Ref();
+		ProjectionTarget = NULL;
 	}
 	if (CullingObject != NULL) {
 		CullingObject->Release_Ref();
@@ -504,7 +504,7 @@ RsTrackClass::~RsTrackClass()
 }
 
 // 0x460E80
-bool RsTrackClass::Unknown_1C8()
+bool RsTrackClass::Update_Animation()
 {
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj == NULL) {
@@ -514,19 +514,19 @@ bool RsTrackClass::Unknown_1C8()
 		return(false);
 	}
 	RenderStateList.Unknown_45A870(this, (float)WW3D::Get_Frame_Time() * 0.001f);
-	if ((Unknown8C & 2) == 0) {
-		if (UnknownC4 != NULL) {
-			UnknownC4->Reset();
+	if ((Flags & 2) == 0) {
+		if (AnimCombo != NULL) {
+			AnimCombo->Reset();
 		}
 		RenderStateList.Unknown_45A9F0(this);
-		Unknown8C |= 2;
-		if (UnknownC4 != NULL && UnknownC4->Get_Num_Anims() == 0 && (Unknown8C & 4) == 0) {
-			delete UnknownC4;
-			UnknownC4 = NULL;
+		Flags |= 2;
+		if (AnimCombo != NULL && AnimCombo->Get_Num_Anims() == 0 && (Flags & 4) == 0) {
+			delete AnimCombo;
+			AnimCombo = NULL;
 			robj->Set_Animation();
-		} else if (UnknownC4 != NULL && UnknownC4->Get_Num_Anims() > 0) {
-			UnknownC4->Normalize_Weights();
-			robj->Set_Animation(UnknownC4);
+		} else if (AnimCombo != NULL && AnimCombo->Get_Num_Anims() > 0) {
+			AnimCombo->Normalize_Weights();
+			robj->Set_Animation(AnimCombo);
 		} else {
 			robj->Set_Animation();
 		}
@@ -541,12 +541,12 @@ void RsTrackClass::Render(RenderInfoClass &rinfo)
 	if (robj != NULL && !robj->Is_Hidden()) {
 		Validate_Transform();
 		RenderStateList.Unknown_45A8F0(this, rinfo);
-		if (UnknownCC != NULL) {
-			UnknownCC->Unknown_45DFC0(rinfo);
+		if (ProjectionTarget != NULL) {
+			ProjectionTarget->Unknown_45DFC0(rinfo);
 		}
 		robj->Render(rinfo);
-		if (UnknownCC != NULL) {
-			UnknownCC->Unknown_45E030(rinfo);
+		if (ProjectionTarget != NULL) {
+			ProjectionTarget->Unknown_45E030(rinfo);
 		}
 		RenderStateList.Unknown_45A970(this, rinfo);
 	}
@@ -672,7 +672,7 @@ void RsTrackClass::Scale(float scalex, float scaley, float scalez)
 // 0x461460
 void RsTrackClass::On_Frame_Update(void)
 {
-	if (Unknown_1C8() && Peek_Render_Object() != NULL) {
+	if (Update_Animation() && Peek_Render_Object() != NULL) {
 		Validate_Transform();
 	}
 }
@@ -714,7 +714,7 @@ void RsTrackClass::Set_Transform(const Matrix3D &m)
 {
 	RenderObjClass::Set_Transform(m);
 	Invalidate_Cached_Bounding_Volumes();
-	UnknownD4 = true;
+	TransformDirty = true;
 	Validate_Transform();
 }
 
@@ -723,7 +723,7 @@ void RsTrackClass::Set_Position(const Vector3 &v)
 {
 	RenderObjClass::Set_Position(v);
 	Invalidate_Cached_Bounding_Volumes();
-	UnknownD4 = true;
+	TransformDirty = true;
 	Validate_Transform();
 }
 
@@ -883,13 +883,13 @@ const SphereClass &RsTrackClass::Get_Bounding_Sphere(void) const
 // 0x461740
 void RsTrackClass::Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const
 {
-	sphere = UnknownD8;
+	sphere = ObjSpaceBoundingSphere;
 }
 
 // 0x461780
 void RsTrackClass::Get_Obj_Space_Bounding_Box(AABoxClass &box) const
 {
-	box = UnknownE8;
+	box = ObjSpaceBoundingBox;
 }
 
 // 0x4617D0
@@ -907,14 +907,14 @@ void RsTrackClass::Update_Obj_Space_Bounding_Volumes(void)
 	if (robj != NULL) {
 		SphereClass sphere;
 		robj->Get_Obj_Space_Bounding_Sphere(sphere);
-		UnknownD8.Center = sphere.Center;
-		UnknownD8.Radius = sphere.Radius;
-		robj->Get_Obj_Space_Bounding_Box(UnknownE8);
+		ObjSpaceBoundingSphere.Center = sphere.Center;
+		ObjSpaceBoundingSphere.Radius = sphere.Radius;
+		robj->Get_Obj_Space_Bounding_Box(ObjSpaceBoundingBox);
 	} else {
-		UnknownD8.Center.Set(0.0f, 0.0f, 0.0f);
-		UnknownD8.Radius = 0.0f;
-		UnknownE8.Center.Set(0.0f, 0.0f, 0.0f);
-		UnknownE8.Extent.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingSphere.Center.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingSphere.Radius = 0.0f;
+		ObjSpaceBoundingBox.Center.Set(0.0f, 0.0f, 0.0f);
+		ObjSpaceBoundingBox.Extent.Set(0.0f, 0.0f, 0.0f);
 	}
 	Invalidate_Cached_Bounding_Volumes();
 	RenderObjClass *container = Get_Container();
@@ -926,9 +926,9 @@ void RsTrackClass::Update_Obj_Space_Bounding_Volumes(void)
 // 0x461910
 void RsTrackClass::Update_Cached_Bounding_Volumes(void) const
 {
-	CachedBoundingSphere.Center = Get_Transform() * UnknownD8.Center;
-	CachedBoundingSphere.Radius = UnknownD8.Radius;
-	CachedBoundingBox = UnknownE8;
+	CachedBoundingSphere.Center = Get_Transform() * ObjSpaceBoundingSphere.Center;
+	CachedBoundingSphere.Radius = ObjSpaceBoundingSphere.Radius;
+	CachedBoundingBox = ObjSpaceBoundingBox;
 	CachedBoundingBox.Transform(Get_Transform());
 	Validate_Cached_Bounding_Volumes();
 }
@@ -1174,12 +1174,12 @@ int RsTrackClass::Add_Sub_Object_To_Bone(RenderObjClass *subobj, int bone_index)
 }
 
 // 0x462180
-void RsTrackClass::Unknown_462180(HAnimComboDataClass *data)
+void RsTrackClass::Add_Anim_Combo_Data(HAnimComboDataClass *data)
 {
-	if (UnknownC4 == NULL) {
-		UnknownC4 = new HAnimComboClass;
+	if (AnimCombo == NULL) {
+		AnimCombo = new HAnimComboClass;
 	}
-	UnknownC4->Append_Anim_Combo_Data(data);
+	AnimCombo->Append_Anim_Combo_Data(data);
 }
 
 // 0x462220
@@ -1252,13 +1252,13 @@ void RsTrackClass::Control_Bone(int bindex, const Matrix3D &objtm, bool world_sp
 }
 
 // 0x462470
-void RsTrackClass::Unknown_462470(ProjectionDefClass *def, ProjectionManagerClass *manager)
+void RsTrackClass::Create_Projection_Source(ProjectionDefClass *def, ProjectionManagerClass *manager)
 {
 	if (UnknownC8 != NULL) {
 		UnknownC8->Release_Ref();
 		UnknownC8 = NULL;
 	}
-	UnknownC8 = new Unknown45D9E0Class(this, def, manager);
+	UnknownC8 = new ProjectionCasterClass(this, def, manager);
 }
 
 
@@ -1279,17 +1279,17 @@ void RsTrackClass::Unknown_462470(ProjectionDefClass *def, ProjectionManagerClas
 // 0x462530
 void RsTrackClass::Unknown_462530(int a)
 {
-	if (UnknownCC != NULL) {
-		UnknownCC->Release_Ref();
-		UnknownCC = NULL;
+	if (ProjectionTarget != NULL) {
+		ProjectionTarget->Release_Ref();
+		ProjectionTarget = NULL;
 	}
 	G_ASSERT(CullingObject != 0);
-	UnknownCC = new Unknown45DC80Class(this, CullingObject, a);
+	ProjectionTarget = new Unknown45DC80Class(this, CullingObject, a);
 }
 
 
 // 0x462610
-void RsTrackClass::Unknown_462610()
+void RsTrackClass::Remove_Projection_Source()
 {
 	if (UnknownC8 != NULL) {
 		UnknownC8->Release_Ref();
@@ -1299,11 +1299,11 @@ void RsTrackClass::Unknown_462610()
 
 
 // 0x462650
-void RsTrackClass::Unknown_462650()
+void RsTrackClass::Remove_Projection_Target()
 {
-	if (UnknownCC != NULL) {
-		UnknownCC->Release_Ref();
-		UnknownCC = NULL;
+	if (ProjectionTarget != NULL) {
+		ProjectionTarget->Release_Ref();
+		ProjectionTarget = NULL;
 	}
 }
 
@@ -1314,13 +1314,13 @@ class Unknown462690Class : public CullableClass	// NAME 1: neutral (D10)
 public:
 	Unknown462690Class(RsTrackClass *owner) : Owner(owner), Unknown2C(0) {}	// NAME 1 [owner]: neutral
 
-	RsTrackClass *Owner;			// +0x28  // NAME 1: neutral (D10)
+	RsTrackClass *Owner;			// +0x28  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int Unknown2C;					// +0x2C  // NAME 1: neutral (D10)
 };
 
 
 // 0x462690
-void RsTrackClass::Unknown_462690()
+void RsTrackClass::Create_Culling_Object()
 {
 	if (CullingObject == NULL) {
 		CullingObject = new Unknown462690Class(this);

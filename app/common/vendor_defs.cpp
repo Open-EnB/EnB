@@ -46,7 +46,7 @@ char *Value_To_String(char *buf, int size, VendorTypeEnum r)
 {
 	FAIL_IF(r <= VENDOR_TYPE_INVALID) return("invalid");
 	FAIL_IF(r >= VENDOR_TYPE_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, VendorTypeNames[r]));
+	return(Safe_Strncpy(buf, size, VendorTypeNames[r]));
 }
 
 
@@ -84,7 +84,7 @@ char *Value_To_String(char *buf, int size, AmbientTypeEnum r)
 {
 	FAIL_IF(r <= AMBIENT_TYPE_INVALID) return("invalid");
 	FAIL_IF(r >= AMBIENT_TYPE_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, AmbientTypeNames[r]));
+	return(Safe_Strncpy(buf, size, AmbientTypeNames[r]));
 }
 
 /*

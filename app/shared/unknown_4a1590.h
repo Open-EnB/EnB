@@ -21,6 +21,6 @@
 
 // 0x4A1590: copies string into buffer, at most size - 1 characters, and always ends it with a 0
 // (strncpy that never leaves the buffer open). size 0 writes nothing. Returns buffer.
-char *Bounded_Strcpy(char *buffer, int size, const char *string);	// NAME 2: what it does (no client string names it)
+char *Safe_Strncpy(char *buffer, int size, const char *string);	// NAME 3 agree qwen+sonnet; was Bounded_Strcpy: what it does (no client string names it)
 
 #endif

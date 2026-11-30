@@ -33,7 +33,7 @@ char *Value_To_String(char *buf, int size, InterruptStateType value)
 		buf[0] = 0;
 		return(buf);
 	}
-	return(Bounded_Strcpy(buf, size, _InterruptStateNames[idx]));
+	return(Safe_Strncpy(buf, size, _InterruptStateNames[idx]));
 }
 // 0x83DA80
 bool String_To_Value(const char *buf, InterruptStateType *value)

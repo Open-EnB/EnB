@@ -32,7 +32,7 @@ void KVTripleClass::Copy_Member(char *member, unsigned int member_size, const ch
 {
 	if (value != 0) {
 		G_ASSERT(strlen(value) < member_size);
-		Bounded_Strcpy(member, member_size, value);
+		Safe_Strncpy(member, member_size, value);
 	} else {
 		member[0] = 0;
 	}

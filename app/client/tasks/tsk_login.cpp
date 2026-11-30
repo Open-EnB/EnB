@@ -1147,7 +1147,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 
 
 
-		Bounded_Strcpy(EATicket, sizeof(EATicket), response.Get_Ticket());
+		Safe_Strncpy(EATicket, sizeof(EATicket), response.Get_Ticket());
 		G_ASSERT(sizeof(EATicket) > strlen(response.Get_Ticket()) + 1);
 	}
 	authFactory->Release();

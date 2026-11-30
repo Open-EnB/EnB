@@ -1,25 +1,25 @@
 #include "unknown_45a090.h"
 
-Unknown45A090Class::Unknown45A090Class(RenderStateListClass *list, int id, int link_id, unsigned int flags) :
+RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, int id, int link_id, unsigned int flags) :
 	RenderStateClass(list, id, link_id, flags)
 {
 }
 
-Unknown45A090Class::Unknown45A090Class(RenderStateListClass *list, const Unknown45A090Class &source) :
+RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, const RenderStateLinkClass &source) :
 	RenderStateClass(list, source)
 {
 }
 
-RenderStateClass *Unknown45A090Class::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateLinkClass::Unknown_04(RenderStateListClass *list)
 {
-	return(new Unknown45A090Class(list, *this));
+	return(new RenderStateLinkClass(list, *this));
 }
 
-Unknown45A090Class::~Unknown45A090Class()
+RenderStateLinkClass::~RenderStateLinkClass()
 {
 }
 
-void Unknown45A090Class::Unknown_08(RsTrackClass *owner, int link_id)
+void RenderStateLinkClass::Unknown_08(RsTrackClass *owner, int link_id)
 {
 	if (LinkID != link_id) {
 		if (Is_Enabled() && Link != NULL && Link->Is_Enabled()) {
@@ -40,7 +40,7 @@ void Unknown45A090Class::Unknown_08(RsTrackClass *owner, int link_id)
 	}
 }
 
-RenderObjClass *Unknown45A090Class::Peek_Render_Object()
+RenderObjClass *RenderStateLinkClass::Peek_Render_Object()
 {
 	if (Link != NULL) {
 		return(Link->Peek_Render_Object());
@@ -48,7 +48,7 @@ RenderObjClass *Unknown45A090Class::Peek_Render_Object()
 	return(NULL);
 }
 
-void Unknown45A090Class::Unknown_14(RsTrackClass *owner)
+void RenderStateLinkClass::Unknown_14(RsTrackClass *owner)
 {
 	Unknown_457E10();
 }

@@ -4,7 +4,7 @@
 #include <math.h>
 #include "..\shared\g_assert.h"
 
-extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
 
 // 0x448C30
 FpItaClass::FpItaClass(float max_turn)
@@ -118,21 +118,21 @@ FpItaClass::~FpItaClass()
 // 0x448D00
 int FpItaClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch) {
 	Vector3 pos;
-	transforms[Unknown_BE350C ^ 1].Get_Translation(&pos);
+	transforms[Frame_Toggle ^ 1].Get_Translation(&pos);
 	Vector3 dir = target - pos;
 	float len2 = dir.Length2();
 	if (len2 < 0.000001f) {
-		transforms[Unknown_BE350C] = transforms[Unknown_BE350C ^ 1];
-		transforms[Unknown_BE350C].Translate_X(dist);
+		transforms[Frame_Toggle] = transforms[Frame_Toggle ^ 1];
+		transforms[Frame_Toggle].Translate_X(dist);
 		return(2); }
 	dir *= WWMath::Inv_Sqrt(len2);
-	Vector3 x_axis = transforms[Unknown_BE350C ^ 1].Get_X_Vector();
+	Vector3 x_axis = transforms[Frame_Toggle ^ 1].Get_X_Vector();
 	Vector3 axis;
 	Vector3::Cross_Product(x_axis, dir, &axis);
 	float sin2 = axis.Length2();
 	if (sin2 < 3.046171e-06f) {
-		transforms[Unknown_BE350C] = transforms[Unknown_BE350C ^ 1];
-		transforms[Unknown_BE350C].Translate_X(dist);
+		transforms[Frame_Toggle] = transforms[Frame_Toggle ^ 1];
+		transforms[Frame_Toggle].Translate_X(dist);
 		return(2);
 	} Vector3 x;
 	if (sin2 < MaxTurnSin * MaxTurnSin) {
@@ -147,13 +147,13 @@ int FpItaClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, f
 		y_axis.X = -x.Y; y_axis.Y = x.X; y_axis.Z = 0.0f;
 		y_axis.Normalize();
 	} else {
-		y_axis = transforms[Unknown_BE350C ^ 1].Get_Y_Vector();
+		y_axis = transforms[Frame_Toggle ^ 1].Get_Y_Vector();
 		G_ASSERT(y_axis.Z < 0.0001f);
 	}
 	Vector3 z_axis;
 	Vector3::Cross_Product(x, y_axis, &z_axis);
 	pos += x * dist;
-	transforms[Unknown_BE350C].Set(x, y_axis, z_axis, pos);
+	transforms[Frame_Toggle].Set(x, y_axis, z_axis, pos);
 	return(2);
 }
 
@@ -184,7 +184,7 @@ int FpItaClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float di
 **	  0x448CE0 is the base's inline one (the table 0xAE7910 stored).
 **	- 0x448D00 turns the previous transform's X axis toward the target by at most the constructor's angle (the full
 **	  turn when the sine of the angle between them is within it), keeps Y level (the old Y axis when X is vertical,
-**	  G_ASSERT 'y_axis.Z < 0.0001f'), moves dist along the new X and writes this frame's transform (Unknown_BE350C);
+**	  G_ASSERT 'y_axis.Z < 0.0001f'), moves dist along the new X and writes this frame's transform (Frame_Toggle);
 **	  a target on the position or straight ahead copies the old transform and moves it along X. Unknown_08 asserts and
 **	  returns 1; Unknown_0C clears both angles (one line: the client's line 171 leaves no room).
 **	- 0x448D00 is NOT EXACT (order: the first normalising multiply loads the factor first, inv * dir.X, and the push

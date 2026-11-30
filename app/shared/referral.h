@@ -25,7 +25,7 @@ public:
 	Unknown49F200Class();								// 0x49EFE0
 	virtual ~Unknown49F200Class();						// 0x49F1C0
 
-	const BuddyRewardStruct &Unknown_49F270(int level);	// 0x49F270 (inlined in 0x49F300)  // NAME 1 [level]: compared with RewardLevel
+	const BuddyRewardStruct &Get_Reward_For_Level(int level);	// 0x49F270 (inlined in 0x49F300)  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_49F270: compared with RewardLevel
 	std::vector<BuddyRewardStruct> Unknown_49F300(int points_spent, int points);	// 0x49F300 (SpaceClientClass 0x751460)  // NAME 1 [points_spent, points]: what 0x751460 passes
 
 protected:

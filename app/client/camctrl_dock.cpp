@@ -168,7 +168,7 @@ void DockCameraControllerClass::Unknown_792750()
 		const char *name = robj->Get_Name();
 		static INIClass ini("dock.ini");
 		char section[100];
-		Bounded_Strcpy(section, 100, name);
+		Safe_Strncpy(section, 100, name);
 		for (int i = 0; i < (int)strlen(section); i++) {
 			section[i] = toupper(section[i]);
 		}

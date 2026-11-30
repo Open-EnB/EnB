@@ -29,9 +29,9 @@ public:
 	PxObject(DynamicObjectClass *owner, const PxObject &src);	// 0x455820 (no caller)  // NAME 2 [owner, src]: as PxBox's
 	~PxObject();						// 0x455860 (empty, not inline)
 
-	DynamicObjectClass *Owner;						// +0x00  // NAME 2: the constructor's argument
+	DynamicObjectClass *Owner;						// +0x00  // NAME 3 agree qwen+sonnet: the constructor's argument
 	Vector3 Pos;						// +0x04  // NAME 2: Update's pos
-	float Radius;						// +0x10  // NAME 2: Update's radius
+	float Radius;						// +0x10  // NAME 3 agree qwen+sonnet: Update's radius
 };
 
 class PxCollision

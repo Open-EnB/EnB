@@ -54,7 +54,7 @@ public:
 	int		Get_Num_Polys(void) const		{ return Quads ? NumStars << 1 : NumStars; }
 
 // NAME 2: members after their WW3D types and the ini keys
-	PointGroupClass *									PointGroup;
+	PointGroupClass *									PointGroup;	// NAME 3 agree qwen+sonnet
 	RefCountPtr<ShareBufferClass<Vector3> >			Points;
 	RefCountPtr<ShareBufferClass<Vector3> >			TransformedPoints;
 	RefCountPtr<ShareBufferClass<float> >				Sizes;
@@ -81,12 +81,12 @@ public:
 // NAME 2: deletes the layers (0x482920)
 	void							Free_Layers(void);
 // NAME 2: the polygon budget at +0xA0
-	void							Set_Budget(unsigned int budget)	{ Budget = budget; }
+	void							Set_Budget(unsigned int budget)	{ Budget = budget; }	// NAME 3 agree qwen+sonnet
 	unsigned int				Get_Budget(void) const				{ return Budget; }
 
 protected:
 // NAME 2: Layers (+0x8C), TotalPolys (+0x9C), Budget (+0xA0)
-	std::vector<StarLayerClass *>	Layers;
+	std::vector<StarLayerClass *>	Layers;	// NAME 3 agree qwen+sonnet
 	int									TotalPolys;
 	unsigned int						Budget;
 };

@@ -91,7 +91,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 	Set_Sort_Level(level);
 
 	char *buffer = new char[cursorpos + 2];
-	Bounded_Strcpy(buffer, cursorpos + 2, text);
+	Safe_Strncpy(buffer, cursorpos + 2, text);
 	char c = buffer[cursorpos];
 	int width = (int)(c ? style->Font->Get_Char_Width(c, 640.0f) : style->Font->Get_Char_Width('n', 640.0f)) + 1;
 	if (width < 2) {

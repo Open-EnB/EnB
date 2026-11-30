@@ -2799,6 +2799,9 @@
 "data:?DopplerEnabled@@3_NA": [
 "0xC404F8"
 ],
+"data:?EffectPassTypeNames@@3PAPADA": [
+"0xB70E40"
+],
 "data:?EmptyName@LegoIdentifierClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBF3598"
 ],
@@ -2834,6 +2837,9 @@
 ],
 "data:?FrameCounter@WWProfileManager@@0HA": [
 "0xC4048C"
+],
+"data:?Frame_Toggle@@3HA": [
+"0xBE350C"
 ],
 "data:?GlobalErrorStrings@@3PAPADA": [
 "0xBB25F0"
@@ -3051,6 +3057,9 @@
 "data:?TheDX8MeshRenderer@@3VDX8MeshRendererClass@@A": [
 "0xC07630"
 ],
+"data:?TheDisplacementMapLand@@3PAVDisplacementMapLandClass@@A": [
+"0xBDC0D8"
+],
 "data:?TheFontManager@@3PAVFontManagerClass@@A": [
 "0xBE67C4"
 ],
@@ -3071,6 +3080,9 @@
 ],
 "data:?TheRecordCodec@@3VRecordCodecClass@@A": [
 "0xBE3AB4"
+],
+"data:?TheRenderStateFactory@@3VUnknown45C430Class@@A": [
+"0xBDC0A0"
 ],
 "data:?TheStarbaseLightsManager@@3PAVUnknown_764480Class@@A": [
 "0xBE82D0"
@@ -3282,9 +3294,6 @@
 "data:?Unknown_B704A0@@3PADA": [
 "0xB704A0"
 ],
-"data:?Unknown_B70E40@@3PAPADA": [
-"0xB70E40"
-],
 "data:?Unknown_B721A0@@3MA": [
 "0xB721A0"
 ],
@@ -3420,17 +3429,8 @@
 "data:?Unknown_BDBE4C@@3KA": [
 "0xBDBE4C"
 ],
-"data:?Unknown_BDC0A0@@3VUnknown45C430Class@@A": [
-"0xBDC0A0"
-],
-"data:?Unknown_BDC0D8@@3PAVDisplacementMapLandClass@@A": [
-"0xBDC0D8"
-],
 "data:?Unknown_BE34D0@@3_NA": [
 "0xBE34D0"
-],
-"data:?Unknown_BE350C@@3HA": [
-"0xBE350C"
 ],
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"

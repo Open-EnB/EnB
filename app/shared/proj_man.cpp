@@ -188,7 +188,7 @@ ProjectionManagerClass::ProjectionManagerClass(void) :
 	Unknown2C(false),
 	StaticProjectorCullingSystem(NULL),
 	DynamicProjectorCullingSystem(NULL),
-	ShadowLightDirection(0.0f,0.0f,1.0f)
+	LightDirection(0.0f,0.0f,1.0f)
 {
 	StaticProjectorCullingSystem = new TypedAABTreeCullSystemClass<TexProjectClass>;
 	DynamicProjectorCullingSystem = new TypedGridCullSystemClass<TexProjectClass>;
@@ -353,7 +353,7 @@ void ProjectionManagerClass::Remove_Dynamic_Texture_Projector(TexProjectClass * 
 	DynamicProjectorCullingSystem->Remove_Object(projector);
 }
 
-void ProjectionManagerClass::Remove_Texture_Projector(TexProjectClass * projector)
+void ProjectionManagerClass::Remove_Projector(TexProjectClass * projector)
 {
 	G_ASSERT(projector);
 
@@ -601,7 +601,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 		ProjectionSourceClass * obj = shadow_gen_iterator.Peek_Obj();
 		Vector3 sunvector;
 		Get_Shadow_Light_Direction(&sunvector);
-		Setup_Static_Directional_Shadow(obj,sunvector);
+		Generate_Static_Shadow(obj,sunvector);
 	}
 }
 
@@ -625,7 +625,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 
 
 // NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Tex_Mgr (mov eax,esi / test eax,eax)
-void ProjectionManagerClass::Setup_Static_Directional_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir)
+void ProjectionManagerClass::Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir)
 {
 	ProjectionDefClass * def = caster->ProjectionDef;
 	if (def == NULL) {
@@ -701,12 +701,12 @@ void ProjectionManagerClass::Setup_Static_Directional_Shadow(ProjectionSourceCla
 void ProjectionManagerClass::Get_Shadow_Light_Direction(Vector3 * set_vector)
 {
 	G_ASSERT(set_vector != NULL);
-	*set_vector = ShadowLightDirection;
+	*set_vector = LightDirection;
 }
 
 void ProjectionManagerClass::Set_Shadow_Light_Direction(const Vector3 & dir)
 {
-	ShadowLightDirection = dir;
+	LightDirection = dir;
 }
 
 

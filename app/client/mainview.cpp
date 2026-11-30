@@ -954,10 +954,10 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			Unknown16C = sky;
 			Lighting.SkyColor = ambient;
 			bool valid = Orbitals->Unknown4C;	Lighting.Valid = valid;
-			Lighting.SunAngle = Orbitals->Unknown2C;
+			Lighting.SunAngle = Orbitals->SunAngle;
 			Lighting.LightColor = sun;
 			Lighting.SunDirection = Orbitals->Unknown20;
-			Lighting.ShadowBias = Orbitals->Unknown30;
+			Lighting.ShadowBias = Orbitals->ShadowBias;
 			((ENBSceneClass *)Scene)->Unknown_75F700(sun * 0.5f);
 			const LandLightingStruct &lighting = Lighting;
 
@@ -1090,7 +1090,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	}
 	if (Orbitals->Unknown4C) {
 		Scene->Add_Render_Object(Unknown144[0].Peek());
-		Vector3 shadow_dir = -Orbitals->Unknown20;	ProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectorManager;	projectors->Set_Shadow_Light_Direction(shadow_dir);
+		Vector3 shadow_dir = -Orbitals->Unknown20;	ProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectionManager;	projectors->Set_Shadow_Light_Direction(shadow_dir);
 		((ENBSceneClass *)Scene)->Apply_Projectors(Camera);
 		if (Get_Client()->Unknown10F8) {
 			Vector3 dir;		// one vector for both (the client: one slot, its X kept in st(0) across Get_Diffuse's null test)

@@ -7,7 +7,7 @@
 
 // @0x494EE0
 ProjectionSceneClass::ProjectionSceneClass(void) :
-	ProjectorManager(NULL),
+	ProjectionManager(NULL),
 	ProjectionDef(NULL),
 	StaticCullingSystem(NULL),
 	DynamicCullingSystem(NULL)
@@ -31,10 +31,10 @@ void ProjectionSceneClass::Add_Render_Object(RenderObjClass * obj)
 
 	if ((obj->Class_ID() == 0x10001) && ((StaticCullingSystem != NULL) || (DynamicCullingSystem != NULL))) {
 		RsTrackClass * track = (RsTrackClass *)obj;
-		if (track->Unknown8C & 0x08) {
+		if (track->Flags & 0x08) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {
-				track->Unknown_462690();
+				track->Create_Culling_Object();
 				cull = track->CullingObject;
 
 
@@ -85,7 +85,7 @@ void ProjectionSceneClass::Add_Render_Object(RenderObjClass * obj)
 
 				G_ASSERT(cull);
 			}
-			if ((track->Unknown8C & 0x10) == 0x10) {
+			if ((track->Flags & 0x10) == 0x10) {
 				if (StaticCullingSystem != NULL) {
 					StaticCullingSystem->Add_Object((ProjectorReceiverCullClass *)cull);
 				}
@@ -107,7 +107,7 @@ void ProjectionSceneClass::Remove_Render_Object(RenderObjClass * obj)
 		RsTrackClass * track = (RsTrackClass *)obj;
 		CullableClass * cull = track->CullingObject;
 		if (cull != NULL) {
-			if ((track->Unknown8C & 0x10) == 0x10) {
+			if ((track->Flags & 0x10) == 0x10) {
 				if (StaticCullingSystem != NULL) {
 					StaticCullingSystem->Remove_Object((ProjectorReceiverCullClass *)cull);
 				}
@@ -117,9 +117,9 @@ void ProjectionSceneClass::Remove_Render_Object(RenderObjClass * obj)
 				}
 			}
 		}
-		Unknown45D9E0Class * caster = track->UnknownC8;
+		ProjectionCasterClass * caster = track->UnknownC8;
 		if ((caster != NULL) && (caster->Projection != NULL)) {
-			if (track->Unknown8C & 0x10) {
+			if (track->Flags & 0x10) {
 				caster->Manager->Remove_Static_Texture_Projector(caster->Projection);
 			} else {
 				caster->Manager->Remove_Dynamic_Texture_Projector(caster->Projection);
@@ -141,10 +141,10 @@ void ProjectionSceneClass::Remove_All_Render_Objects(void)
 // @0x495280
 void ProjectionSceneClass::Create_Projector_Manager(void)
 {
-	if (ProjectorManager == NULL) {
+	if (ProjectionManager == NULL) {
 		ArgvClass args(false, true);
 		if (args.Find("-NOPROJECTORS") == NULL) {
-			ProjectorManager = new ProjectionManagerClass;
+			ProjectionManager = new ProjectionManagerClass;
 			ProjectionDef = new ProjectionDefClass;
 
 			RefRenderObjListIterator it(&RenderList);
@@ -158,9 +158,9 @@ void ProjectionSceneClass::Create_Projector_Manager(void)
 // @0x4953E0
 void ProjectionSceneClass::Delete_Projector_Manager(void)
 {
-	if (ProjectorManager != NULL) {
-		delete ProjectorManager;
-		ProjectorManager = NULL;
+	if (ProjectionManager != NULL) {
+		delete ProjectionManager;
+		ProjectionManager = NULL;
 		ProjectionDef->Release_Ref();
 		ProjectionDef = NULL;
 	}
@@ -169,15 +169,15 @@ void ProjectionSceneClass::Delete_Projector_Manager(void)
 // @0x495430
 void ProjectionSceneClass::Create_Projectors(RenderObjClass * obj)
 {
-	if (ProjectorManager == NULL) {
+	if (ProjectionManager == NULL) {
 		return;
 	}
 	if (obj->Class_ID() == 0x10001) {
 		RsTrackClass * track = (RsTrackClass *)obj;
-		if (track->Unknown8C & 0x20) {
-			Unknown45D9E0Class * shadowSource = track->UnknownC8;
+		if (track->Flags & 0x20) {
+			ProjectionCasterClass * shadowSource = track->UnknownC8;
 			if (shadowSource == NULL) {
-				track->Unknown_462470(ProjectionDef, ProjectorManager);
+				track->Create_Projection_Source(ProjectionDef, ProjectionManager);
 				shadowSource = track->UnknownC8;
 
 
@@ -218,17 +218,17 @@ void ProjectionSceneClass::Create_Projectors(RenderObjClass * obj)
 				G_ASSERT(shadowSource);
 			}
 			if (shadowSource->Projection != NULL) {
-				if (track->Unknown8C & 0x10) {
-					ProjectorManager->Add_Static_Texture_Projector(shadowSource->Projection);
+				if (track->Flags & 0x10) {
+					ProjectionManager->Add_Static_Texture_Projector(shadowSource->Projection);
 				} else {
-					ProjectorManager->Add_Dynamic_Texture_Projector(shadowSource->Projection);
+					ProjectionManager->Add_Dynamic_Texture_Projector(shadowSource->Projection);
 				}
 			}
 		}
-		if ((track->Unknown8C & 0x40) && (track->UnknownCC == NULL)) {
-			track->Unknown_462690();
-			track->Unknown_462530((int)ProjectorManager);
-			Unknown45DC80Class * projectionTarget = track->UnknownCC;
+		if ((track->Flags & 0x40) && (track->ProjectionTarget == NULL)) {
+			track->Create_Culling_Object();
+			track->Unknown_462530((int)ProjectionManager);
+			Unknown45DC80Class * projectionTarget = track->ProjectionTarget;
 
 
 
@@ -295,10 +295,10 @@ void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 	G_ASSERT(StaticCullingSystem);
 	if ((obj != NULL) && (obj->Class_ID() == 0x10001)) {
 		RsTrackClass * track = (RsTrackClass *)obj;
-		if ((track->Unknown8C & 0x08) && ((track->Unknown8C & 0x10) == 0x10)) {
+		if ((track->Flags & 0x08) && ((track->Flags & 0x10) == 0x10)) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {
-				track->Unknown_462690();
+				track->Create_Culling_Object();
 				cull = track->CullingObject;
 
 
@@ -314,10 +314,10 @@ void ProjectionSceneClass::Add_Dynamic_Receiver(RenderObjClass * obj)
 	G_ASSERT(DynamicCullingSystem);
 	if ((obj != NULL) && (obj->Class_ID() == 0x10001)) {
 		RsTrackClass * track = (RsTrackClass *)obj;
-		if ((track->Unknown8C & 0x08) && ((track->Unknown8C & 0x10) == 0)) {
+		if ((track->Flags & 0x08) && ((track->Flags & 0x10) == 0)) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {
-				track->Unknown_462690();
+				track->Create_Culling_Object();
 				cull = track->CullingObject;
 
 
@@ -351,7 +351,7 @@ void ProjectionSceneClass::Delete_Dynamic_Culling_System(void)
 // @0x495990
 void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
 {
-	if (ProjectorManager == NULL) return;
+	if (ProjectionManager == NULL) return;
 	ProjectorReceiverListClass dynamic_receivers;
 	dynamic_receivers.Is_Empty();	// a dead read: it sends this list's constructor out of line, as the client has it (inline budget)
 	if (DynamicCullingSystem != NULL) {
@@ -379,7 +379,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
 			}
 		}
 	}
-	ProjectorManager->Apply_Projectors(*camera, dynamic_receivers, static_receivers, StaticCullingSystem, DynamicCullingSystem);
+	ProjectionManager->Apply_Projectors(*camera, dynamic_receivers, static_receivers, StaticCullingSystem, DynamicCullingSystem);
 }
 
 /*

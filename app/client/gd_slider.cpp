@@ -84,7 +84,7 @@ void GadgetSlider::Unknown_66E3A0()
 }
 
 
-bool Unknown_4967F0(RenderObjClass *robj, int delta, RenderObjClass *base_robj);
+bool Adjust_Sort_Level(RenderObjClass *robj, int delta, RenderObjClass *base_robj);
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);
 
@@ -183,9 +183,9 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 	Unknown_496AE0(MaxArrow.Peek(), true);
 	Unknown_496AE0(MinArrow.Peek(), true);
 
-	Unknown_4967F0(Thumb.Peek(), -1, object.Peek());
-	Unknown_4967F0(MaxArrow.Peek(), 0, Thumb.Peek());
-	Unknown_4967F0(MinArrow.Peek(), 0, Thumb.Peek());
+	Adjust_Sort_Level(Thumb.Peek(), -1, object.Peek());
+	Adjust_Sort_Level(MaxArrow.Peek(), 0, Thumb.Peek());
+	Adjust_Sort_Level(MinArrow.Peek(), 0, Thumb.Peek());
 
 	const AABoxClass &box = MinArrow->Get_Bounding_Box();
 	if (IsHorizontal) {

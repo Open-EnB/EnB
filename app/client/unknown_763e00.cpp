@@ -35,7 +35,7 @@ void RSLRegistryClass::Unknown_763E70(const char *ini_name)
 			}
 		}
 		sprintf(section, "%d", i);
-		Lists[i] = new RenderStateListClass(ini, section, &Unknown_BDC0A0);
+		Lists[i] = new RenderStateListClass(ini, section, &TheRenderStateFactory);
 		i++;
 	}
 }
@@ -74,7 +74,7 @@ RenderStateListClass *RSLRegistryClass::Unknown_764060(const char *name)
 	ini.Put_String(section, "FILE", file);
 	Lists.Resize(id + 1);
 	sprintf(section, "%d", id);
-	Lists[id] = new RenderStateListClass(ini, section, &Unknown_BDC0A0);
+	Lists[id] = new RenderStateListClass(ini, section, &TheRenderStateFactory);
 	return(Lists[id]);
 }
 

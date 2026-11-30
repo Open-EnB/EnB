@@ -42,15 +42,15 @@ public:
 	static OrbitalObject *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
 	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 [camera, time]: what OrbitalManager::Update passes
 
-	RenderObjClass *Object;								// +0x00  // NAME 2: the client's assert 'orb->Object'
-	float StartAngle;									// +0x04  // NAME 2: the INI key
+	RenderObjClass *Object;								// +0x00  // NAME 3 agree qwen+sonnet: the client's assert 'orb->Object'
+	float StartAngle;									// +0x04  // NAME 3 agree qwen+sonnet: the INI key
 	float RX;											// +0x08  // NAME 2: the INI key
 	float RZ;											// +0x0C  // NAME 2: the INI key
-	float Distance;										// +0x10  // NAME 2: the INI key
-	float OrbitsPerHour;								// +0x14  // NAME 2: the INI key
-	float PhasePerHour;									// +0x18  // NAME 2: the INI key
-	float LightRadius;									// +0x1C  // NAME 2: the INI key
-	bool EmitsLight;									// +0x20  // NAME 2: the INI key
+	float Distance;										// +0x10  // NAME 3 agree qwen+sonnet: the INI key
+	float OrbitsPerHour;								// +0x14  // NAME 3 agree qwen+sonnet: the INI key
+	float PhasePerHour;									// +0x18  // NAME 3 agree qwen+sonnet: the INI key
+	float LightRadius;									// +0x1C  // NAME 3 agree qwen+sonnet: the INI key
+	bool EmitsLight;									// +0x20  // NAME 3 agree qwen+sonnet: the INI key
 	Curve1DClass *LightIntensityR;						// +0x24  // NAME 2: the INI key
 	Curve1DClass *LightIntensityG;						// +0x28  // NAME 2: the INI key
 	Curve1DClass *LightIntensityB;						// +0x2C  // NAME 2: the INI key
@@ -62,8 +62,8 @@ public:
 	float Time;											// +0x4C (the curves' time)  // NAME 1: neutral
 	Vector3 LightValue;									// +0x50  // NAME 1: neutral
 	Vector3 SkyValue;									// +0x5C  // NAME 1: neutral
-	float Unknown68;									// +0x68 (how far it is up)
-	float Unknown6C;									// +0x6C (how much of it is unblocked)
+	float Elevation;									// +0x68 (how far it is up)	// NAME 3 agree qwen+sonnet; was Unknown68
+	float Visibility;									// +0x6C (how much of it is unblocked)	// NAME 3 agree qwen+sonnet; was Unknown6C
 };
 
 
@@ -88,8 +88,8 @@ OrbitalObject::OrbitalObject() :
 	Time(0),
 	LightValue(0, 0, 0),
 	SkyValue(0, 0, 0),
-	Unknown68(0),
-	Unknown6C(1.0f)
+	Elevation(0),
+	Visibility(1.0f)
 {
 }
 
@@ -190,9 +190,9 @@ void OrbitalObject::Update(CameraClass *camera, float time)
 		SkyIntensityR->Evaluate(Time, &SkyValue.X);
 		SkyIntensityG->Evaluate(Time, &SkyValue.Y);
 		SkyIntensityB->Evaluate(Time, &SkyValue.Z);
-		Unknown68 = (Angle + LightRadius) / (LightRadius + LightRadius);
-		if (Unknown68 > 1.0f) {
-			Unknown68 = 1.0f;
+		Elevation = (Angle + LightRadius) / (LightRadius + LightRadius);
+		if (Elevation > 1.0f) {
+			Elevation = 1.0f;
 		}
 	}
 }
@@ -205,7 +205,7 @@ OrbitalManager::OrbitalManager(SpaceClientClass *client, MainViewOrbitalCallback
 	Unknown_4F3310();
 	QMCSamplingClass sampler(2);
 	for (int i = 0; i < 16; i++) {
-		sampler.Sample(&Unknown150[i].X);
+		sampler.Sample(&QMCSamples[i].X);
 	}
 }
 
@@ -303,10 +303,10 @@ void OrbitalManager::Unknown_4F3310()
 	Orbitals.clear();
 	Unknown14.Set(0, 0, 0);
 	Unknown20.Set(0, 0, 1);
-	Unknown2C = 0;
-	Unknown30 = 0;
+	SunAngle = 0;
+	ShadowBias = 0;
 	Unknown34.Set(0, 0, 0);
-	Unknown40.Set(0, 0, 0);
+	TotalLight.Set(0, 0, 0);
 	Unknown4C = false;
 	SkyColor[0] = NULL;
 	SkyColor[1] = NULL;
@@ -318,11 +318,11 @@ void OrbitalManager::Unknown_4F3310()
 	SkyEmissive[1] = NULL;
 	SkyEmissive[2] = NULL;
 	for (int i = 0; i < 5; i++) {
-		Unknown88[i].Set(0, 0, 0, 0);
+		LightColors[i].Set(0, 0, 0, 0);
 		UnknownD8[i].Set(0, 0, 0);
 		Unknown114[i].Set(0.5f, 0.5f, 0);
 	}
-	Unknown50 = 1.0f;
+	NearPlane = 1.0f;
 	Unknown54 = 1.0f;
 	Unknown58.Set(0, 0, 0);
 }
@@ -344,7 +344,7 @@ void OrbitalManager::Load_Orbitals(INIClass &ini)
 	splines->Get_Color_Curves(name, &SkyColor[0], &SkyColor[1], &SkyColor[2]);
 	ini.Get_String("ORBITALS", "SKYEMISSIVE", "SkyEmissive.Default", name, sizeof(name));
 	splines->Get_Color_Curves(name, &SkyEmissive[0], &SkyEmissive[1], &SkyEmissive[2]);
-	Unknown_4F37C0(&ini);
+	Load_Lights(&ini);
 	int count = ini.Get_Int("ORBITALS", "NUM_ORBITALS", 0);
 	bool first = true;
 	for (int i = 0; i < count; i++) {
@@ -356,19 +356,19 @@ void OrbitalManager::Load_Orbitals(INIClass &ini)
 			float radius = orb->Object->Get_Bounding_Sphere().Radius;
 			if (first) {
 				first = false;
-				Unknown50 = orb->Distance - radius;
+				NearPlane = orb->Distance - radius;
 				Unknown54 = radius + orb->Distance;
 			} else {
-				Unknown50 = WWMath::Min(Unknown50, orb->Distance - radius);
+				NearPlane = WWMath::Min(NearPlane, orb->Distance - radius);
 				Unknown54 = WWMath::Max(Unknown54, radius + orb->Distance);
 			}
 		}
 	}
-	if (Unknown50 < 1.0f) {
-		Unknown50 = 1.0f;
+	if (NearPlane < 1.0f) {
+		NearPlane = 1.0f;
 	}
-	if (Unknown54 < Unknown50) {
-		Unknown54 = Unknown50 + 1.0f;
+	if (Unknown54 < NearPlane) {
+		Unknown54 = NearPlane + 1.0f;
 	}
 	SkyEmissive[0]->Evaluate(0, &Unknown58.X);
 	SkyEmissive[1]->Evaluate(0, &Unknown58.Y);
@@ -385,7 +385,7 @@ void OrbitalManager::Load_Orbitals(INIClass &ini)
 
 
 
-bool OrbitalManager::Unknown_4F37C0(INIClass *ini)
+bool OrbitalManager::Load_Lights(INIClass *ini)
 {
 	G_ASSERT(ViewInterface);
 	char filename[64];
@@ -405,38 +405,38 @@ bool OrbitalManager::Unknown_4F37C0(INIClass *ini)
 
 void OrbitalManager::Unknown_4F38E0(INIClass &ini)
 {
-	Unknown88[0].X = ini.Get_Float("LIGHTS", "KEYR", 0);
-	Unknown88[0].Y = ini.Get_Float("LIGHTS", "KEYG", 0);
-	Unknown88[0].Z = ini.Get_Float("LIGHTS", "KEYB", 0);
-	Unknown88[0].W = ini.Get_Float("LIGHTS", "KEYI", 0);
+	LightColors[0].X = ini.Get_Float("LIGHTS", "KEYR", 0);
+	LightColors[0].Y = ini.Get_Float("LIGHTS", "KEYG", 0);
+	LightColors[0].Z = ini.Get_Float("LIGHTS", "KEYB", 0);
+	LightColors[0].W = ini.Get_Float("LIGHTS", "KEYI", 0);
 	UnknownD8[0].X = ini.Get_Float("LIGHTS", "KEYX", 0);
 	UnknownD8[0].Y = ini.Get_Float("LIGHTS", "KEYY", 0);
 	UnknownD8[0].Z = ini.Get_Float("LIGHTS", "KEYZ", 0);
-	Unknown88[1].X = ini.Get_Float("LIGHTS", "RKEYR", 0);
-	Unknown88[1].Y = ini.Get_Float("LIGHTS", "RKEYG", 0);
-	Unknown88[1].Z = ini.Get_Float("LIGHTS", "RKEYB", 0);
-	Unknown88[1].W = ini.Get_Float("LIGHTS", "RKEYI", 0);
+	LightColors[1].X = ini.Get_Float("LIGHTS", "RKEYR", 0);
+	LightColors[1].Y = ini.Get_Float("LIGHTS", "RKEYG", 0);
+	LightColors[1].Z = ini.Get_Float("LIGHTS", "RKEYB", 0);
+	LightColors[1].W = ini.Get_Float("LIGHTS", "RKEYI", 0);
 	UnknownD8[1].X = ini.Get_Float("LIGHTS", "RKEYX", 0);
 	UnknownD8[1].Y = ini.Get_Float("LIGHTS", "RKEYY", 0);
 	UnknownD8[1].Z = ini.Get_Float("LIGHTS", "RKEYZ", 0);
-	Unknown88[2].X = ini.Get_Float("LIGHTS", "CAMERAR", 0);
-	Unknown88[2].Y = ini.Get_Float("LIGHTS", "CAMERAG", 0);
-	Unknown88[2].Z = ini.Get_Float("LIGHTS", "CAMERAB", 0);
-	Unknown88[2].W = ini.Get_Float("LIGHTS", "CAMERAI", 0);
+	LightColors[2].X = ini.Get_Float("LIGHTS", "CAMERAR", 0);
+	LightColors[2].Y = ini.Get_Float("LIGHTS", "CAMERAG", 0);
+	LightColors[2].Z = ini.Get_Float("LIGHTS", "CAMERAB", 0);
+	LightColors[2].W = ini.Get_Float("LIGHTS", "CAMERAI", 0);
 	UnknownD8[2].X = ini.Get_Float("LIGHTS", "CAMERAX", 0);
 	UnknownD8[2].Y = ini.Get_Float("LIGHTS", "CAMERAY", 0);
 	UnknownD8[2].Z = ini.Get_Float("LIGHTS", "CAMERAZ", 0);
-	Unknown88[3].X = ini.Get_Float("LIGHTS", "RCAMERAR", 0);
-	Unknown88[3].Y = ini.Get_Float("LIGHTS", "RCAMERAG", 0);
-	Unknown88[3].Z = ini.Get_Float("LIGHTS", "RCAMERAB", 0);
-	Unknown88[3].W = ini.Get_Float("LIGHTS", "RCAMERAI", 0);
+	LightColors[3].X = ini.Get_Float("LIGHTS", "RCAMERAR", 0);
+	LightColors[3].Y = ini.Get_Float("LIGHTS", "RCAMERAG", 0);
+	LightColors[3].Z = ini.Get_Float("LIGHTS", "RCAMERAB", 0);
+	LightColors[3].W = ini.Get_Float("LIGHTS", "RCAMERAI", 0);
 	UnknownD8[3].X = ini.Get_Float("LIGHTS", "RCAMERAX", 0);
 	UnknownD8[3].Y = ini.Get_Float("LIGHTS", "RCAMERAY", 0);
 	UnknownD8[3].Z = ini.Get_Float("LIGHTS", "RCAMERAZ", 0);
-	Unknown88[4].X = ini.Get_Float("LIGHTS", "AMBIENTR", 0);
-	Unknown88[4].Y = ini.Get_Float("LIGHTS", "AMBIENTG", 0);
-	Unknown88[4].Z = ini.Get_Float("LIGHTS", "AMBIENTB", 0);
-	Unknown88[4].W = ini.Get_Float("LIGHTS", "AMBIENTI", 0);
+	LightColors[4].X = ini.Get_Float("LIGHTS", "AMBIENTR", 0);
+	LightColors[4].Y = ini.Get_Float("LIGHTS", "AMBIENTG", 0);
+	LightColors[4].Z = ini.Get_Float("LIGHTS", "AMBIENTB", 0);
+	LightColors[4].W = ini.Get_Float("LIGHTS", "AMBIENTI", 0);
 	Unknown114[0].X = ini.Get_Float("PICKER", "PKX", 0.5f);
 	Unknown114[0].Y = ini.Get_Float("PICKER", "PKY", 0.5f);
 	Unknown114[0].Z = ini.Get_Float("PICKER", "PKZ", 0);
@@ -458,38 +458,38 @@ void OrbitalManager::Unknown_4F38E0(INIClass &ini)
 void OrbitalManager::Unknown_4F3EF0()
 {
 	INIClass ini;
-	ini.Put_Float("LIGHTS", "KEYR", Unknown88[0].X);
-	ini.Put_Float("LIGHTS", "KEYG", Unknown88[0].Y);
-	ini.Put_Float("LIGHTS", "KEYB", Unknown88[0].Z);
-	ini.Put_Float("LIGHTS", "KEYI", Unknown88[0].W);
+	ini.Put_Float("LIGHTS", "KEYR", LightColors[0].X);
+	ini.Put_Float("LIGHTS", "KEYG", LightColors[0].Y);
+	ini.Put_Float("LIGHTS", "KEYB", LightColors[0].Z);
+	ini.Put_Float("LIGHTS", "KEYI", LightColors[0].W);
 	ini.Put_Float("LIGHTS", "KEYX", UnknownD8[0].X);
 	ini.Put_Float("LIGHTS", "KEYY", UnknownD8[0].Y);
 	ini.Put_Float("LIGHTS", "KEYZ", UnknownD8[0].Z);
-	ini.Put_Float("LIGHTS", "RKEYR", Unknown88[1].X);
-	ini.Put_Float("LIGHTS", "RKEYG", Unknown88[1].Y);
-	ini.Put_Float("LIGHTS", "RKEYB", Unknown88[1].Z);
-	ini.Put_Float("LIGHTS", "RKEYI", Unknown88[1].W);
+	ini.Put_Float("LIGHTS", "RKEYR", LightColors[1].X);
+	ini.Put_Float("LIGHTS", "RKEYG", LightColors[1].Y);
+	ini.Put_Float("LIGHTS", "RKEYB", LightColors[1].Z);
+	ini.Put_Float("LIGHTS", "RKEYI", LightColors[1].W);
 	ini.Put_Float("LIGHTS", "RKEYX", UnknownD8[1].X);
 	ini.Put_Float("LIGHTS", "RKEYY", UnknownD8[1].Y);
 	ini.Put_Float("LIGHTS", "RKEYZ", UnknownD8[1].Z);
-	ini.Put_Float("LIGHTS", "CAMERAR", Unknown88[2].X);
-	ini.Put_Float("LIGHTS", "CAMERAG", Unknown88[2].Y);
-	ini.Put_Float("LIGHTS", "CAMERAB", Unknown88[2].Z);
-	ini.Put_Float("LIGHTS", "CAMERAI", Unknown88[2].W);
+	ini.Put_Float("LIGHTS", "CAMERAR", LightColors[2].X);
+	ini.Put_Float("LIGHTS", "CAMERAG", LightColors[2].Y);
+	ini.Put_Float("LIGHTS", "CAMERAB", LightColors[2].Z);
+	ini.Put_Float("LIGHTS", "CAMERAI", LightColors[2].W);
 	ini.Put_Float("LIGHTS", "CAMERAX", UnknownD8[2].X);
 	ini.Put_Float("LIGHTS", "CAMERAY", UnknownD8[2].Y);
 	ini.Put_Float("LIGHTS", "CAMERAZ", UnknownD8[2].Z);
-	ini.Put_Float("LIGHTS", "RCAMERAR", Unknown88[3].X);
-	ini.Put_Float("LIGHTS", "RCAMERAG", Unknown88[3].Y);
-	ini.Put_Float("LIGHTS", "RCAMERAB", Unknown88[3].Z);
-	ini.Put_Float("LIGHTS", "RCAMERAI", Unknown88[3].W);
+	ini.Put_Float("LIGHTS", "RCAMERAR", LightColors[3].X);
+	ini.Put_Float("LIGHTS", "RCAMERAG", LightColors[3].Y);
+	ini.Put_Float("LIGHTS", "RCAMERAB", LightColors[3].Z);
+	ini.Put_Float("LIGHTS", "RCAMERAI", LightColors[3].W);
 	ini.Put_Float("LIGHTS", "RCAMERAX", UnknownD8[3].X);
 	ini.Put_Float("LIGHTS", "RCAMERAY", UnknownD8[3].Y);
 	ini.Put_Float("LIGHTS", "RCAMERAZ", UnknownD8[3].Z);
-	ini.Put_Float("LIGHTS", "AMBIENTR", Unknown88[4].X);
-	ini.Put_Float("LIGHTS", "AMBIENTG", Unknown88[4].Y);
-	ini.Put_Float("LIGHTS", "AMBIENTB", Unknown88[4].Z);
-	ini.Put_Float("LIGHTS", "AMBIENTI", Unknown88[4].W);
+	ini.Put_Float("LIGHTS", "AMBIENTR", LightColors[4].X);
+	ini.Put_Float("LIGHTS", "AMBIENTG", LightColors[4].Y);
+	ini.Put_Float("LIGHTS", "AMBIENTB", LightColors[4].Z);
+	ini.Put_Float("LIGHTS", "AMBIENTI", LightColors[4].W);
 	ini.Put_Float("PICKER", "PKX", Unknown114[0].X);
 	ini.Put_Float("PICKER", "PKY", Unknown114[0].Y);
 	ini.Put_Float("PICKER", "PKZ", Unknown114[0].Z);
@@ -522,28 +522,28 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 	}
 	Unknown14.Set(0, 0, 0);
 	Unknown20.Set(0, 0, 1);
-	Unknown2C = 0;
-	Unknown30 = 0;
+	SunAngle = 0;
+	ShadowBias = 0;
 	Unknown34.Set(0, 0, 0);
-	Unknown40.Set(0, 0, 0);
+	TotalLight.Set(0, 0, 0);
 	Unknown4C = false;
 	float brightest = -1.0f;
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		OrbitalObject *orb = *it;
 		if (orb->EmitsLight) {
-			if (!planet || orb->Unknown68 >= 0.0f) {
+			if (!planet || orb->Elevation >= 0.0f) {
 				SphereClass sphere = orb->Object->Get_Bounding_Sphere();
 				Vector3 center = sphere.Center;
 				float radius = sphere.Radius * 0.6f;
 				int blocked = 0;
 				for (int i = 0; i < 16; i++) {
-					float angle = Unknown150[i].X * (WWMATH_PI * 2.0f);
+					float angle = QMCSamples[i].X * (WWMATH_PI * 2.0f);
 					CastResultStruct result;
-					float r = WWMath::Sqrt((1.0f - Unknown150[i].Y) * Unknown150[i].Y);
+					float r = WWMath::Sqrt((1.0f - QMCSamples[i].Y) * QMCSamples[i].Y);
 					float d = r * radius * 2.0f;
 					float s = WWMath::Sin(angle);
 					float c = WWMath::Cos(angle);
-					Vector3 point = Vector3(c * d, s * d, (1.0f - 2.0f * Unknown150[i].Y) * radius) + center;
+					Vector3 point = Vector3(c * d, s * d, (1.0f - 2.0f * QMCSamples[i].Y) * radius) + center;
 					LineSegClass ray(camera->Get_Position(), point);
 					for (std::vector<OrbitalObject *>::iterator other = Orbitals.begin(); other != Orbitals.end(); other++) {
 						if (orb != *other) { const SphereClass &other_sphere = (*other)->Object->Get_Bounding_Sphere();
@@ -554,9 +554,9 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 						}
 					}
 				}
-				orb->Unknown6C = (float)(16 - blocked) * 0.0625f;
+				orb->Visibility = (float)(16 - blocked) * 0.0625f;
 			} else {
-				orb->Unknown6C = 0;
+				orb->Visibility = 0;
 			}
 		}
 	}
@@ -565,11 +565,11 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 		OrbitalObject *orb = *it;
 		if (orb->EmitsLight) {
 			if (!planet) {
-				orb->Unknown68 = 1.0f;
+				orb->Elevation = 1.0f;
 			}
-			if (orb->Unknown68 > 0.0f) {
+			if (orb->Elevation > 0.0f) {
 				bool is_sun = false;
-				float bright = orb->LightValue.Length2() * orb->Unknown68 * orb->Unknown6C;
+				float bright = orb->LightValue.Length2() * orb->Elevation * orb->Visibility;
 				if (Unknown4C) {
 					if (brightest < bright) {
 						brightest = bright;
@@ -587,19 +587,19 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 				sky.X *= orb->SkyValue.X;
 				sky.Y *= orb->SkyValue.Y;
 				sky.Z *= orb->SkyValue.Z;
-				Unknown34 += orb->Unknown68 * sky * orb->Unknown6C;
+				Unknown34 += orb->Elevation * sky * orb->Visibility;
 				Vector3 light; LightColor[0]->Evaluate(orb->Time, &light.X);
 				LightColor[1]->Evaluate(orb->Time, &light.Y);
 				LightColor[2]->Evaluate(orb->Time, &light.Z);
 				light.X *= orb->LightValue.X;
 				light.Y *= orb->LightValue.Y;
 				light.Z *= orb->LightValue.Z;
-				Unknown40 += orb->Unknown68 * light * orb->Unknown6C;
+				TotalLight += orb->Elevation * light * orb->Visibility;
 				if (is_sun) {
 					Unknown14 = light;
 					Unknown20 = orb->Direction;
-					Unknown2C = orb->Angle;
-					Unknown30 = orb->LightRadius;
+					SunAngle = orb->Angle;
+					ShadowBias = orb->LightRadius;
 					sun = orb;
 				}
 			}
@@ -611,9 +611,9 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 	Unknown34.X = WWMath::Clamp(Unknown34.X, 0.0f, 1.0f);
 	Unknown34.Y = WWMath::Clamp(Unknown34.Y, 0.0f, 1.0f);
 	Unknown34.Z = WWMath::Clamp(Unknown34.Z, 0.0f, 1.0f);
-	Unknown40.X = WWMath::Clamp(Unknown40.X, 0.0f, 1.0f);
-	Unknown40.Y = WWMath::Clamp(Unknown40.Y, 0.0f, 1.0f);
-	Unknown40.Z = WWMath::Clamp(Unknown40.Z, 0.0f, 1.0f);
+	TotalLight.X = WWMath::Clamp(TotalLight.X, 0.0f, 1.0f);
+	TotalLight.Y = WWMath::Clamp(TotalLight.Y, 0.0f, 1.0f);
+	TotalLight.Z = WWMath::Clamp(TotalLight.Z, 0.0f, 1.0f);
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		OrbitalObject *orb = *it;
 		if (orb->PhasePerHour == 0.0f && !planet) {
@@ -736,7 +736,7 @@ float OrbitalManager::Unknown_4F5090(RenderObjClass *obj)
 	for (std::vector<OrbitalObject *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		OrbitalObject *orb = *it;
 		if (orb->Object == obj) {
-			return(orb->Unknown6C);
+			return(orb->Visibility);
 		}
 	}
 	return(1.0f);
@@ -745,13 +745,13 @@ float OrbitalManager::Unknown_4F5090(RenderObjClass *obj)
 
 const Vector4 &OrbitalManager::Get_Light_Color(int index)
 {
-	return(Unknown88[index]);
+	return(LightColors[index]);
 }
 
 
-void OrbitalManager::Unknown_4F5100(int index, const Vector4 &value)
+void OrbitalManager::Set_Light_Color(int index, const Vector4 &value)
 {
-	Unknown88[index] = value;
+	LightColors[index] = value;
 }
 
 
@@ -761,7 +761,7 @@ const Vector3 &OrbitalManager::Get_Light_Offset(int index)
 }
 
 
-void OrbitalManager::Unknown_4F5160(int index, const Vector3 &value)
+void OrbitalManager::Set_Light_Offset(int index, const Vector3 &value)
 {
 	UnknownD8[index] = value;
 }

@@ -14,10 +14,10 @@ class Vector3;
 class SegmentedLineCreatorClass	// NAME 3 agree qwen+sonnet; was Unknown4981E0Class: neutral (D10)
 {
 public:
-	SegmentedLineCreatorClass(bool create);										// 0x4981E0  // NAME 1 [create]: neutral
+	SegmentedLineCreatorClass(bool create);										// 0x4981E0  // NAME 3 agree qwen+sonnet [create]: neutral
 	SegmentedLineCreatorClass(const RefCountPtr<SegmentedLineClass> &line);		// 0x4982F0
 	~SegmentedLineCreatorClass();													// 0x498320
-	void Unknown_498350(const RefCountPtr<SegmentedLineClass> &line);		// 0x498350 (no caller)  // NAME 1 [Unknown_498350]: neutral (D10)
+	void Set_Line(const RefCountPtr<SegmentedLineClass> &line);		// 0x498350 (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_498350: neutral (D10)
 	void Load_From_INI(INIClass *ini, const char *section, float scale, const Vector3 &hsv_shift);	// 0x4983A0  // NAME 3 agree qwen+sonnet [hsv_shift 1 neutral]; was Unknown_4983A0: EA's Recolor argument
 	void Load_From_INI(INIClass *ini, const char *section, float scale, float *hsv) { Load_From_INI(ini, section, scale, *(Vector3 *)hsv); }	// co.cpp's form	// NAME 3 agree qwen+sonnet; was Unknown_4983A0
 

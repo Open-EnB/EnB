@@ -51,12 +51,12 @@ void Lego_Type_Name(char *buffer, int len, int *type)
 {
 	for (const LegoTypeEntryStruct *entry = LegoTypes; entry->Name != NULL; ) {
 		if (entry->Type == *type) {
-			Bounded_Strcpy(buffer, len, entry->Name);
+			Safe_Strncpy(buffer, len, entry->Name);
 			return;
 		}
 	}
 	G_ASSERT(0);
-	Bounded_Strcpy(buffer, len, "root");
+	Safe_Strncpy(buffer, len, "root");
 }
 
 

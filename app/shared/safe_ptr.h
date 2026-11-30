@@ -18,11 +18,11 @@ public:
 	SafePtrBaseClass(void);
 	~SafePtrBaseClass(void);
 
-	void Set(SafePtrTargetClass *target); // NAME 1: 0x4F5ED0 unlinks the old target, links the new one
+	void Set(SafePtrTargetClass *target); // NAME 3 agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one
 	SafePtrTargetClass *Get(void) const { return(m_target); } // NAME 1
 
 protected:
-	SafePtrBaseClass *m_next; // NAME 1: beside the client's m_prev
+	SafePtrBaseClass *m_next; // NAME 3 agree qwen+sonnet: beside the client's m_prev
 	SafePtrBaseClass **m_prev;
 	SafePtrTargetClass *m_target; // NAME 1
 };
@@ -31,7 +31,7 @@ protected:
 **	The pointed-to object: its destructor (0x4F5E10, table 0xAEC890: the destructor only) clears every
 **	pointer still linked to it.
 */
-class SafePtrTargetClass // NAME 1: vtable 0xAEC890, the head of the pointers' list at +4
+class SafePtrTargetClass // NAME 3 agree qwen+sonnet: vtable 0xAEC890, the head of the pointers' list at +4
 {
 public:
 	SafePtrTargetClass(void) : m_head(NULL) {}

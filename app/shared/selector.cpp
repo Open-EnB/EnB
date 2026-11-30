@@ -9,33 +9,33 @@
 static Random2Class Random(time(NULL));	// NAME 2: the generator every selector rolls (0xBE3538, its initialiser 0x49FA80)
 
 // 'Dependent': one index, the chances weighted against each other (table 0xAEA9C0)
-class DependentSelectorClass : public SelectorClass	// NAME 2 d24: the client's 'Dependent' (0x49FAB0), Westwood style (D24)
+class DependentSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonnet: (2 d24) / the client's 'Dependent' (0x49FAB0), Westwood style (D24)
 {
 	public:
-		DependentSelectorClass(void);
+		DependentSelectorClass(void);	// NAME 3 agree qwen+sonnet
 		virtual ~DependentSelectorClass(void);
 		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
-		virtual SelectorType Get_Type(void) { return DEPENDENT; }
+		virtual SelectorType Get_Type(void) { return DEPENDENT; }	// NAME 3 agree qwen+sonnet
 };
 
 // 'Independent': every index whose chance (0..1) comes up, each rolled on its own (table 0xAEA9D0)
-class IndependentSelectorClass : public SelectorClass	// NAME 2 d24: the client's 'Independent' (0x49FAB0), Westwood style (D24)
+class IndependentSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonnet: (2 d24) / the client's 'Independent' (0x49FAB0), Westwood style (D24)
 {
 	public:
-		IndependentSelectorClass(void);
+		IndependentSelectorClass(void);	// NAME 3 agree qwen+sonnet
 		virtual ~IndependentSelectorClass(void);
 		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
-		virtual SelectorType Get_Type(void) { return INDEPENDENT; }
+		virtual SelectorType Get_Type(void) { return INDEPENDENT; }	// NAME 3 agree qwen+sonnet
 };
 
 // 'Counted': each index once in every chances[i] calls, at a random call of each round (table 0xAEA9E8, 0x24 bytes)
-class CountedSelectorClass : public SelectorClass	// NAME 2 d24: the client's 'Counted' (0x49FAB0), Westwood style (D24)
+class CountedSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonnet: (2 d24) / the client's 'Counted' (0x49FAB0), Westwood style (D24)
 {
 	public:
-		CountedSelectorClass(const std::vector<float> &chances);
+		CountedSelectorClass(const std::vector<float> &chances);	// NAME 3 agree qwen+sonnet
 		virtual ~CountedSelectorClass(void);
 		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
-		virtual SelectorType Get_Type(void) { return COUNTED; }
+		virtual SelectorType Get_Type(void) { return COUNTED; }	// NAME 3 agree qwen+sonnet
 
 	protected:
 		std::vector<unsigned long> TriggerCount;	// +0x04: calls so far in this round

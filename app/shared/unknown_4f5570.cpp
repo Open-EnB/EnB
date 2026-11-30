@@ -78,7 +78,7 @@ char *Value_To_String(char *buf, int size, ValidityRequirementBitFlag value)
 	if (text.empty()) {
 		return(NULL);
 	}
-	return(Bounded_Strcpy(buf, size, text.c_str()));
+	return(Safe_Strncpy(buf, size, text.c_str()));
 }
 
 /*

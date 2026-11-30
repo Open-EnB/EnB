@@ -277,7 +277,7 @@ void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// 
 
 // 0x4967F0
 
-bool Unknown_4967F0(RenderObjClass *robj, int delta, RenderObjClass *base_robj)
+bool Adjust_Sort_Level(RenderObjClass *robj, int delta, RenderObjClass *base_robj)
 {
 	if (robj == NULL) {
 		return false;

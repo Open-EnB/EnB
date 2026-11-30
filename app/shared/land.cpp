@@ -42,7 +42,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern DisplacementMapLandClass *Unknown_BDC0D8;	// NAME 1: unknown
+extern DisplacementMapLandClass *TheDisplacementMapLand;	// NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
 // NAME 2: the distance (in field cells) of level 1 per lod setting, doubled per level (0xB7188C: eight entries, VIDTEST's
 // Land LOD 0..7 indexes it directly)
 int LandLodDistances[8] = { 8, 16, 24, 32, 48, 64, 96, 128 };
@@ -65,21 +65,21 @@ LandClass::LandClass(void) :
 	FrontLightmap(0),
 	BackLightmap(1),
 	SeaCount(0),
-	Unknown17C(ShaderClass::_PresetOpaqueShader),
-	Unknown184(ShaderClass::_PresetOpaqueShader),
+	TreeShader(ShaderClass::_PresetOpaqueShader),
+	ShadowShader(ShaderClass::_PresetOpaqueShader),
 	PatchRecords(NULL),
-	Unknown190(false),
-	Unknown191(false),
-	Unknown192(true),
+	HasTrees(false),
+	HasShadows(false),
+	DecorationsEnabled(true),
 	Thread(NULL),
 	UpdateMin(0, 0),
 	UpdateMax(0, 0),
 	CursorX(0),
 	CursorY(0),
 	ThreadDone(false),
-	Unknown1E4(NULL),
-	Unknown1E8(NULL),
-	Unknown1EC(NULL),
+	NormalIndices(NULL),
+	HorizonWest(NULL),
+	HorizonEast(NULL),
 	Unknown1F0(NULL),
 	Unknown1F4(NULL),
 	Unknown1F8(NULL),
@@ -136,9 +136,9 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	PatchSize = 1 << PatchLog2;
 	PatchVerts = PatchSize + 1;
 	Reciprocals = new float[Field->Get_Size() * 2 - 1];
-	Unknown1E4 = new unsigned char[Field->Get_Count()];
-	Unknown1E8 = new unsigned short[Field->Get_Count()];
-	Unknown1EC = new unsigned short[Field->Get_Count()];
+	NormalIndices = new unsigned char[Field->Get_Count()];
+	HorizonWest = new unsigned short[Field->Get_Count()];
+	HorizonEast = new unsigned short[Field->Get_Count()];
 	Unknown1F0 = new unsigned char[Field->Get_Count()];
 	Unknown1F4 = new unsigned char[Field->Get_Count()];
 	Unknown1F8 = new unsigned char[Field->Get_Count()];
@@ -344,9 +344,9 @@ LandClass::~LandClass(void)
 	REF_PTR_RELEASE(Unknown120);
 	REF_PTR_RELEASE(DetailTexture);
 	REF_PTR_RELEASE(Material);
-	Unknown178 = 0;
-	Unknown180 = 0;
-	Unknown188 = 0;
+	TreeTexture = 0;
+	TreeMaterial = 0;
+	ShadowMaterial = 0;
 	int i;
 	if (HasSea) {
 		for (i = 0; i < MAX_SEA_PASSES; i++) {
@@ -375,9 +375,9 @@ LandClass::~LandClass(void)
 		}
 	}
 	if (Reciprocals != NULL) delete [] Reciprocals;
-	if (Unknown1E4 != NULL) delete [] Unknown1E4;
-	if (Unknown1E8 != NULL) delete [] Unknown1E8;
-	if (Unknown1EC != NULL) delete [] Unknown1EC;
+	if (NormalIndices != NULL) delete [] NormalIndices;
+	if (HorizonWest != NULL) delete [] HorizonWest;
+	if (HorizonEast != NULL) delete [] HorizonEast;
 	if (Unknown1F0 != NULL) delete [] Unknown1F0;
 	if (Unknown1F4 != NULL) delete [] Unknown1F4;
 	if (Unknown1F8 != NULL) delete [] Unknown1F8;
@@ -600,10 +600,10 @@ void LandClass::Update_Patches(CameraClass &camera, int lod)
 			record->Level = patch->Level;
 		}
 	}
-	if (Unknown_BDC0D8->Unknown11) {
+	if (TheDisplacementMapLand->Unknown11) {
 		Matrix4 scale(Field->Get_Spacing(), 0.0f, 0.0f, 0.0f, 0.0f, Field->Get_YSpacing(), 0.0f, 0.0f,
 			0.0f, 0.0f, Field->Get_VScale(), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-		Unknown_BDC0D8->Unknown_466F40(camera, lod, scale);
+		TheDisplacementMapLand->Unknown_466F40(camera, lod, scale);
 	}
 }
 

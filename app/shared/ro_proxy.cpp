@@ -19,20 +19,20 @@
 static void Unknown_480A40(RenderObjClass *robj, RenderInfoClass &rinfo);	// NAME 1: neutral
 
 // 0x47FA70
-ProxyRenderObjClass::ProxyRenderObjClass(bool arg) :
+ProxyRenderObjClass::ProxyRenderObjClass(bool render_particles) :
 	Proxied(NULL),
-	Unknown090(true),
+	SavedTransform(true),
 	SortLevel(0)
 {
-	Unknown0C1 = arg;
+	RenderParticles = render_particles;
 }
 
 // 0x47FB60
 ProxyRenderObjClass::ProxyRenderObjClass(const ProxyRenderObjClass &src) :
 	Proxied(src.Proxied),
-	Unknown090(src.Unknown090),
+	SavedTransform(src.SavedTransform),
 	SortLevel(src.SortLevel),
-	Unknown0C1(src.Unknown0C1)
+	RenderParticles(src.RenderParticles)
 {
 	if (Proxied != NULL) {
 		Proxied->Add_Ref();
@@ -125,10 +125,10 @@ void ProxyRenderObjClass::Render(RenderInfoClass &rinfo)
 	if (WW3D::Are_Static_Sort_Lists_Enabled() && SortLevel != 0) {
 		WW3D::Add_To_Static_Sort_List(this, SortLevel);
 	} else {
-		Unknown090 = Proxied->Get_Transform();
+		SavedTransform = Proxied->Get_Transform();
 		Proxied->Set_Transform(Get_Transform());
 		Proxied->Render(rinfo);
-		if (Unknown0C1) {
+		if (RenderParticles) {
 			Unknown_480A40(Proxied, rinfo);
 		}
 	}

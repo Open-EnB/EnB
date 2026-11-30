@@ -39,7 +39,7 @@ char *Value_To_String(char *buf, int size, StarbaseRoomEnum r)
 {
 	FAIL_IF(r <= STARBASE_ROOM_INVALID) return("invalid");
 	FAIL_IF(r >= STARBASE_ROOM_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, _RoomNames[r]));
+	return(Safe_Strncpy(buf, size, _RoomNames[r]));
 }
 
 // 0x84A730
@@ -81,7 +81,7 @@ char *Value_To_String(char *buf, int size, StarbaseFacilityEnum r)
 {
 	FAIL_IF(r <= STARBASE_FACILITY_INVALID) return("invalid");
 	FAIL_IF(r >= STARBASE_FACILITY_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, _FacilityNames[r]));
+	return(Safe_Strncpy(buf, size, _FacilityNames[r]));
 }
 
 // 0x84A820
@@ -122,7 +122,7 @@ char *Value_To_String(char *buf, int size, StarbaseRoomDecorationEnum r)
 {
 	FAIL_IF(r <= STARBASE_ROOM_DECORATION_INVALID) return("invalid");
 	FAIL_IF(r >= STARBASE_ROOM_DECORATION_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, _RoomDecorationNames[r]));
+	return(Safe_Strncpy(buf, size, _RoomDecorationNames[r]));
 }
 
 // 0x84A910
@@ -164,7 +164,7 @@ char *Value_To_String(char *buf, int size, StarbaseArtEnum r)
 {
 	FAIL_IF(r <= STARBASE_ART_INVALID) return("invalid");
 	FAIL_IF(r >= STARBASE_ART_NUM) return("invalid");
-	return(Bounded_Strcpy(buf, size, _ArtNames[r]));
+	return(Safe_Strncpy(buf, size, _ArtNames[r]));
 }
 
 /*

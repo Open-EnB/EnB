@@ -7,7 +7,7 @@
 #include <float.h>
 #include "..\shared\g_assert.h"
 
-extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
 
 // 0x449360
 FpTTClass::FpTTClass(float max_yaw, float max_pitch, float max_slope, bool unknown38) :
@@ -43,7 +43,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 {
 	Unknown2C = NULL;
 	float xy_len = 1.0f;
-	Vector3 x_axis = transforms[Unknown_BE350C ^ 1].Get_X_Vector();
+	Vector3 x_axis = transforms[Frame_Toggle ^ 1].Get_X_Vector();
 	Vector2 heading;
 	heading.X = x_axis.X;
 	heading.Y = x_axis.Y;
@@ -55,7 +55,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 		heading.Y = inv * x_axis.Y;
 		xy_len = inv * len2;
 	}
-	Vector3 pos = transforms[Unknown_BE350C ^ 1].Get_Translation();
+	Vector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();
 	Vector2 dir;
 	float slope;
 	{
@@ -157,7 +157,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 	pos += x * dist;
 	Vector3 y(-heading.Y, heading.X, 0.0f);
 	Vector3 z(-(climb_s * heading.X), y.X * climb_s, heading.X * x.X - y.X * x.Y);
-	transforms[Unknown_BE350C].Set(x, y, z, pos);
+	transforms[Frame_Toggle].Set(x, y, z, pos);
 
 	if (Unknown38 && !aligned) {
 		float dx = target.X - pos.X;
@@ -321,7 +321,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
-	Vector3 pos = transforms[Unknown_BE350C ^ 1].Get_Translation();
+	Vector3 pos = transforms[Frame_Toggle ^ 1].Get_Translation();
 	Vector3 delta = target - pos;
 	std::vector<DynamicObjectClass *> &list = proxim.Unknown_4568E0();
 	DynamicObjectClass *nearest = NULL;
@@ -359,7 +359,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 	}
 
 	float xy_len = 1.0f;
-	Vector3 x_axis = transforms[Unknown_BE350C ^ 1].Get_X_Vector();
+	Vector3 x_axis = transforms[Frame_Toggle ^ 1].Get_X_Vector();
 	Vector2 heading;
 	heading.X = x_axis.X;
 	heading.Y = x_axis.Y;
@@ -460,7 +460,7 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 
 
 
-		transforms[Unknown_BE350C].Set(x, y, z, pos);
+		transforms[Frame_Toggle].Set(x, y, z, pos);
 	} else {
 		result = Steer(target, transforms, dist, yaw, pitch);
 	}
@@ -476,9 +476,9 @@ int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dis
 
 
 
-	Vector3 now = transforms[Unknown_BE350C].Get_Translation();
-	aims[Unknown_BE350C] = target - now;
-	aims[Unknown_BE350C].Normalize();
+	Vector3 now = transforms[Frame_Toggle].Get_Translation();
+	aims[Frame_Toggle] = target - now;
+	aims[Frame_Toggle].Normalize();
 	float margin = radius * 3.0f;
 	Vector3 box_max(now.X + margin, now.Y + margin, now.Z + margin);
 	Vector3 box_min(now.X - margin, now.Y - margin, now.Z - margin);
@@ -523,7 +523,7 @@ void FpTTClass::Get_Angles(float &yaw, float &pitch)
 **	- The constructor clamps through WWMath::Max / Min (the tan argument's double load is Min over Max's result);
 **	  0x44AC40's pitch is atan (fld1; fpatan), not atan2.
 **	- 0x449540 steers the heading with Vector2::Rotate_Towards_Vector (state 0) or a forced turn toward +0x30 (states 1
-**	  and 2), the climb the same way against the clamped slope, and writes this frame's transform (Unknown_BE350C) from
+**	  and 2), the climb the same way against the clamped slope, and writes this frame's transform (Frame_Toggle) from
 **	  the other one.
 **	- 0x449EA0 (2778 bytes: the obstacle pass over the proximity list 0x4568E0, then 0x449540's steer, or its own around
 **	  or away from the nearest obstacle, then the proximity box toward the target) is written NOT EXACT.

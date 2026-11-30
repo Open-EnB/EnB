@@ -8,25 +8,25 @@
 
 // PLACEMENT: provisional (D137): see message.h
 
-static MessageServerProtocolClass *Unknown_BE55D0;	// 0xBE55D0 the server  // NAME 1: neutral (D10)
+static MessageServerProtocolClass *The_Internal_Server_Protocol;	// 0xBE55D0 the server  // NAME 3 agree qwen+sonnet; was Unknown_BE55D0: neutral (D10)
 
 // 0x4BBE90
 MessageServerProtocolClass *Get_Internal_Server_Protocol()
 {
-	return Unknown_BE55D0;
+	return The_Internal_Server_Protocol;
 }
 
 // 0x4BBEB0
 void Set_Internal_Server_Protocol(MessageServerProtocolClass *server)
 {
-	Unknown_BE55D0 = server;
+	The_Internal_Server_Protocol = server;
 }
 
 // 0x4BBED0
 void Message_Debug(const char *sender, const char *category, const char *file, int line, const char *format, ...)
 {
 	WWPROFILE("Message_Debug");
-	if (Unknown_BE55D0 == NULL || !Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol == NULL || !The_Internal_Server_Protocol->Get_Client_Count()) {
 		return;
 	}
 	char buffer[2048 + 1];
@@ -41,7 +41,7 @@ void Message_Debug(const char *sender, const char *category, const char *file, i
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...)
 {
 	WWPROFILE("Message_Info");
-	if (Unknown_BE55D0 == NULL || !Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol == NULL || !The_Internal_Server_Protocol->Get_Client_Count()) {
 		return;
 	}
 	char buffer[2048 + 1];
@@ -56,7 +56,7 @@ void Message_Info(const char *sender, const char *category, const char *file, in
 void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...)
 {
 	WWPROFILE("Message_Warn");
-	if (Unknown_BE55D0 == NULL || !Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol == NULL || !The_Internal_Server_Protocol->Get_Client_Count()) {
 		return;
 	}
 	char buffer[2048 + 1];
@@ -71,7 +71,7 @@ void Message_Warn(const char *sender, const char *category, const char *file, in
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...)
 {
 	WWPROFILE("Message_Error");
-	if (Unknown_BE55D0 == NULL || !Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol == NULL || !The_Internal_Server_Protocol->Get_Client_Count()) {
 		return;
 	}
 	char buffer[2048 + 1];
@@ -80,7 +80,7 @@ void Message_Error(const char *sender, const char *category, const char *file, i
 	_vsnprintf(buffer, 2048, format, args);
 	buffer[2048] = 0;
 	Message_Common(sender, category, file, line, 8, 0, 0, buffer);
-	Unknown_BE55D0->Unknown_4BCD30();
+	The_Internal_Server_Protocol->Unknown_4BCD30();
 }
 
 // 0x4BC3A0
@@ -91,9 +91,9 @@ void Message_Critical(const char *sender, const char *category, const char *file
 	va_start(args, format);
 	_vsnprintf(buffer, 2048, format, args);
 	buffer[2048] = 0;
-	if (Unknown_BE55D0 != NULL && Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol != NULL && The_Internal_Server_Protocol->Get_Client_Count()) {
 		Message_Common(sender, category, file, line, 0x20, 0, 0, buffer);
-		Unknown_BE55D0->Unknown_4BCD30();
+		The_Internal_Server_Protocol->Unknown_4BCD30();
 	}
 }
 
@@ -101,7 +101,7 @@ void Message_Critical(const char *sender, const char *category, const char *file
 void Message_Stat(const char *sender, const char *category, const char *file, int line, int x, int y, const char *format, ...)
 {
 	WWPROFILE("Message_Stat");
-	if (Unknown_BE55D0 == NULL || !Unknown_BE55D0->Unknown_4BCD10()) {
+	if (The_Internal_Server_Protocol == NULL || !The_Internal_Server_Protocol->Get_Client_Count()) {
 		return;
 	}
 	char buffer[2048 + 1];
@@ -116,7 +116,7 @@ void Message_Stat(const char *sender, const char *category, const char *file, in
 void Message_Common(const char *sender, const char *category, const char *file, int line, int level, int x, int y, const char *text)
 {
 	WWPROFILE("Message_Common");
-	if (Unknown_BE55D0 == NULL) {
+	if (The_Internal_Server_Protocol == NULL) {
 		return;
 	}
 	MessageRecordClass message;
@@ -139,8 +139,8 @@ void Message_Common(const char *sender, const char *category, const char *file, 
 	message.Time.Update();
 	message.X = x;
 	message.Y = y;
-	Unknown_BE55D0->Messages.addTail(message);
-	Unknown_BE55D0->Unknown_4BCD30();
+	The_Internal_Server_Protocol->Messages.addTail(message);
+	The_Internal_Server_Protocol->Unknown_4BCD30();
 }
 
 /*

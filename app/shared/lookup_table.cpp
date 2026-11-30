@@ -12,7 +12,7 @@
 static RefCountPtr<LookupTableSetClass> _LookupTables;	// 0xBE566C (file-static: its release has the client's register form)
 
 // The self-test's samples (TestFloor, TestCeiling, TestClosest and TestInterpolated in the ini)
-static float sample_indices[9] = { -1.0f, 0.0f, 1.0f, 2.0f, 10.0f, 11.0f, 17.0f, 23.0f, 40.0f };	// 0xB75240  // NAME 2: what it holds
+static float Test_Indices[9] = { -1.0f, 0.0f, 1.0f, 2.0f, 10.0f, 11.0f, 17.0f, 23.0f, 40.0f };	// 0xB75240  // NAME 3 agree qwen+sonnet; was sample_indices: what it holds
 static float floor_output[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 10.0f, 10.0f, 20.0f, 30.0f };		// 0xB75264
 static float ceiling_output[9] = { 0.0f, 0.0f, 10.0f, 10.0f, 10.0f, 20.0f, 20.0f, 30.0f, 30.0f };	// 0xB75288
 static float closest_output[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 10.0f, 20.0f, 20.0f, 30.0f };	// 0xB752AC
@@ -52,7 +52,7 @@ void LookupTableManagerClass::Init(const std::string &filename)
 
 
 	for (int sample_index = 0; sample_index < 9; sample_index++) {
-		float index = sample_indices[sample_index];
+		float index = Test_Indices[sample_index];
 		G_ASSERT(floor->Lookup(index) == floor_output[sample_index]);
 		G_ASSERT(ceiling->Lookup(index) == ceiling_output[sample_index]);
 		G_ASSERT(closest->Lookup(index) == closest_output[sample_index]);
@@ -196,7 +196,7 @@ float ContinuousLookupTable::Lookup(float index) const
 
 
 
-static bool Compare_Samples(const LookupSampleStruct &a, const LookupSampleStruct &b)	// NAME 2: what it does
+static bool Compare_Samples(const LookupSampleStruct &a, const LookupSampleStruct &b)	// NAME 3 agree qwen+sonnet: what it does
 {
 	return a.Index < b.Index;
 }

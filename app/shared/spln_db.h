@@ -106,21 +106,21 @@ public:
 // NAME 2: writes the database to database_filename, or Filename (0x484D00)
 	bool						Save(const char *database_filename);
 // NAME 2: loads Filename again (0x487900, assert 'database_filename'; the mailslot's reload)
-	bool						Reload(void);
+	bool						Reload(void);	// NAME 3 agree qwen+sonnet
 	bool						Has_Splines(void) const		{ return HasSplines; }
-	int						Get_Count(void)				{ return Splines.Num_Records(); }
+	int						Get_Count(void)				{ return Entries.Num_Records(); }
 
 // NAME 2: prints "name description" or "name <not present>" (0x485020, assert 'SplineName')
 	void						Print(FileClass *file, unsigned int depth, const char *SplineName);
 // NAME 2: an entry's type (0x485110, assert 'spline_name')
-	bool						Get_Type(const char *spline_name, int *type);
+	bool						Get_Type(const char *spline_name, int *type);	// NAME 3 agree qwen+sonnet
 // NAME 2: a blend entry's two entries' names, resolved once (0x4851D0, assert 'spline_name')
 	bool						Get_Blend_Names(const char *spline_name, char **alpha_clr, char **beta_clr);
 // NAME 2: an entry's curve (0x485380, assert 'spline_name')
-	bool						Get_Curve(const char *spline_name, Curve1DClass **curve);
+	bool						Get_Curve(const char *spline_name, Curve1DClass **curve);	// NAME 3 agree qwen+sonnet
 // NAME 2: the curves of name_R, name_G, name_B (0x485440; the client's lighting 0x4F2960, 0x4F34C0)
 	bool						Get_Color_Curves(const char *base_name, Curve1DClass **r, Curve1DClass **g,
-									Curve1DClass **b);
+									Curve1DClass **b);	// NAME 3 agree qwen+sonnet
 // NAME 2: an entry's curve sampled at resolution evenly spaced times in [0, 1) (0x485620), and the
 // colour curves name_R, _G, _B the same way (0x485790); asserts 'resolution >= 0'
 	bool						Evaluate_Curve(const char *spline_name, SplineFloatArrayClass &values, int resolution);
@@ -128,30 +128,30 @@ public:
 // NAME 2: new entries for an editor: a linear (0x485990) or Catmull-Rom (0x485C10) curve, the three
 // hidden name_R/_G/_B curves and their colour entry (0x485E80, 0x486040, asserts 'base_name'), a colour
 // entry over three keys (0x487400, assert 'name')
-	bool						Create_Linear(const char *spline_name, const char *description, Curve1DClass **curve, bool hidden);
+	bool						Create_Linear(const char *spline_name, const char *description, Curve1DClass **curve, bool hidden);	// NAME 3 agree qwen+sonnet
 	bool						Create_Hermite(const char *spline_name, const char *description, Curve1DClass **curve, bool hidden);
 	bool						Create_Linear_Color(const char *base_name, const char *description, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b);
 	bool						Create_Hermite_Color(const char *base_name, const char *description, Curve1DClass **r, Curve1DClass **g, Curve1DClass **b);
 	bool						Create_Color(const char *name, const char *description, unsigned int red_key, unsigned int green_key, unsigned int blue_key);
 // NAME 2: a blend entry over two others (0x486200, asserts 'spline_name', 'alpha_clr', 'beta_clr'); deletes an entry and a colour's components (0x4864F0)
-	bool						Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve);
+	bool						Create_Blend(const char *spline_name, const char *description, const char *alpha_clr, const char *beta_clr, Curve1DClass **curve);	// NAME 3 agree qwen+sonnet
 	bool						Delete(const char *spline_name);
 // NAME 2: the key names (chunk 0x808): add 0x4867B0, find 0x4868A0, get 0x486930, remove 0x486970
-	int						Add_Key_Name(const char *name);
+	int						Add_Key_Name(const char *name);	// NAME 3 agree qwen+sonnet
 	int						Find_Key_Name(const char *name);
 	bool						Get_Key_Name(unsigned int index, char **name);
 	bool						Remove_Key_Name(unsigned int index);
 // NAME 2: the entries' names in list order, hidden ones only with ShowHidden (0x4869C0, 0x486A40)
-	const char *			Get_First_Name(void);
+	const char *			Get_First_Name(void);	// NAME 3 agree qwen+sonnet
 	const char *			Get_Next_Name(void);
 // NAME 2: polls the mailslot and reloads when an editor wrote to it (0x486AD0)
 	bool						Check_Mailslot(void);	// NAME 5 thunk probable; was Update
 // NAME 2: lookups by key (0x486C40, 0x486CE0), by curve (0x486C90)
 	SplineEntryClass *	Find(unsigned int key, int unused = 0);		// NAME 1 [unused]: ret 8 in the client (0x486C40), as the lookup by name
 	SplineEntryClass *	Find(Curve1DClass *curve, int unused = 0);	// NAME 1 [unused]: ret 8 in the client (0x486C90)
-	Curve1DClass *			Get_Curve(unsigned int key);
+	Curve1DClass *			Get_Curve(unsigned int key);	// NAME 3 agree qwen+sonnet
 // NAME 2: names to keys (0x486D30), keys to entries (0x486D80), a name's key (0x4873E0)
-	void						Get_Keys(unsigned int count, const char **names, unsigned int *keys);
+	void						Get_Keys(unsigned int count, const char **names, unsigned int *keys);	// NAME 3 agree qwen+sonnet
 	void						Get_Entries(unsigned int count, const unsigned int *keys, SplineEntryClass **entries);
 	static unsigned int	Get_Key(const char *name);
 // NAME 2: entries packed for a message (0x486E10 size, assert 'entry_array[count]'; 0x486EF0, assert 'EntryArray[i]')
@@ -164,13 +164,13 @@ public:
 
 protected:
 // NAME 2: deletes the entries (0x487190)
-	void						Free_Splines(void);
+	void						Clear_Entries(void);	// NAME 3 agree qwen+sonnet; was Free_Splines
 // NAME 2: deletes the key names but entry 0 (0x487360)
 	void						Free_Key_Names(void);
 // NAME 2: the save side (0x487B20, 0x487E70, 0x487F00, 0x4881F0, 0x4883A0, 0x488FB0): chunk 0x800, 0x808, one 0x811 per entry
 	bool						Save_Chunks(ChunkSaveClass &csave);
-	bool						Save_Header(ChunkSaveClass &csave); bool Save_Key_Names(ChunkSaveClass &csave);	// NAME 1: neutral, what it writes (the key names' chunk 0x808; inline in Save_Chunks, no client copy)
-	static bool				Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry); static bool Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header);	// NAME 1: neutral (an entry's header, name, description and curve inside chunk 0x811; inline in Save_Entry, no client copy)
+	bool						Save_Header(ChunkSaveClass &csave); bool Save_Key_Names(ChunkSaveClass &csave);	// NAME 3 agree qwen+sonnet: neutral, what it writes (the key names' chunk 0x808; inline in Save_Chunks, no client copy)
+	static bool				Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry); static bool Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header);	// NAME 3 agree qwen+sonnet: neutral (an entry's header, name, description and curve inside chunk 0x811; inline in Save_Entry, no client copy)
 	static bool				Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry);
 	static bool				Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry);
 	static bool				Write_String(ChunkSaveClass &csave, const char *string);
@@ -179,28 +179,28 @@ protected:
 // NAME 2: the chunks after the file's opening (0x488500)
 	bool						Load_Chunks(ChunkLoadClass &cload);
 // NAME 2: chunk 0x800 into a static record (0x4887F0)
-	SplineFileHeaderStruct *	Load_Header(ChunkLoadClass &cload); bool Load_Key_Names(ChunkLoadClass &cload);	// (inline in Load_Chunks 0x488500, no client copy)  // NAME 1: neutral, what it reads
+	SplineFileHeaderStruct *	Load_Header(ChunkLoadClass &cload); bool Load_Key_Names(ChunkLoadClass &cload);	// (inline in Load_Chunks 0x488500, no client copy)  // NAME 3 agree qwen+sonnet: neutral, what it reads
 // NAME 2: one chunk 0x810 / 0x811 (0x488870)
-	static SplineEntryClass *	Load_Entry(ChunkLoadClass &cload);
+	static SplineEntryClass *	Load_Entry(ChunkLoadClass &cload);	// NAME 3 agree qwen+sonnet
 // NAME 2: a Hermite curve's keys and tangents (0x488DC0)
-	static bool				Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry);
+	static bool				Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 3 agree qwen+sonnet
 // NAME 2: a length-prefixed string (0x488F20)
-	static bool				Read_String(ChunkLoadClass &cload, char **string);
+	static bool				Read_String(ChunkLoadClass &cload, char **string);	// NAME 3 agree qwen+sonnet
 
 // NAME 2: +0x000, the name iteration (0x4869C0) returns hidden entries too when set
-	bool																		ShowHidden;
+	bool																		ShowHidden;	// NAME 3 agree qwen+sonnet
 // NAME 2: the entries by CRC::String(name)
-	HashListClass<SplineEntryClass *, HashDefaultUserClass, 512>	Splines;
+	HashListClass<SplineEntryClass *, HashDefaultUserClass, 512>	Entries;	// NAME 3 agree qwen+sonnet; was Splines
 // NAME 2: chunk 0x808's names; entry 0 is NULL
-	DynamicVectorClass<char *>											KeyNames;
+	DynamicVectorClass<char *>											KeyNames;	// NAME 3 agree qwen+sonnet
 // NAME 2: the assert 'database_filename' names the argument kept here
-	char *																	Filename;
+	char *																	Filename;	// NAME 3 agree qwen+sonnet
 // NAME 2: +0x844, the name iteration's node (0x4869C0, 0x486A40)
-	HashNodeClass<SplineEntryClass *> *								Iterator;
+	HashNodeClass<SplineEntryClass *> *								CurrentNode;	// NAME 3 agree qwen+sonnet; was Iterator
 // NAME 2: set when an entry is added
 	bool																		HasSplines;
 // NAME 2: the mailslot "\\.\mailslot\G\SplineDatabaseUpdate" (0x486AD0)
-	void *																	Mailslot;
+	void *																	MailslotHandle;	// NAME 3 agree qwen+sonnet; was Mailslot
 };
 
 #endif //__SPLN_DB_H

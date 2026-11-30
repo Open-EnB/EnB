@@ -64,7 +64,7 @@ void PxProcessList::Remove(PxProcessNode *node)
 }
 
 // 0x455C80
-void PxProcessList::Remove_All()
+void PxProcessList::Clear()
 {
 	while (Root.Next != &Root) {
 		Root.Next->Remove();
@@ -86,9 +86,9 @@ PxProcessList *PxProcessList::Get_Current()
 }
 
 // 0x455D10
-void PxProcessList::Push(PxProcessList *process)
+void PxProcessList::Push(PxProcessList *list)
 {
-	Stack.push_back(process);
+	Stack.push_back(list);
 }
 
 // 0x455F60

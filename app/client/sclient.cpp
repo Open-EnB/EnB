@@ -777,7 +777,7 @@ public:
 	void Unknown_75B320();								// 0x75B320 (Do_Frame, after Process_Packets)
 };
 extern SoundManagerClass *SoundManager;					// 0xBE82A4  // NAME 2: what it holds
-extern int Unknown_BE350C;								// NAME 1: neutral (D10): Do_Frame sets it to the base's toggled +0x1128 for the frame
+extern int Frame_Toggle;								// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): Do_Frame sets it to the base's toggled +0x1128 for the frame
 extern unsigned int Unknown_BE5F34;						// gadget.cpp's: Do_Frame takes up to 20 more events while it has 0x1100
 unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
@@ -826,8 +826,8 @@ int SpaceClientClass::Do_Frame(bool focused)
 		}
 	}
 	PxProcessList::Push(PxProcess);
-	int saved = Unknown_BE350C;
-	Unknown_BE350C = Unknown1128 ^ 1; Unknown1128 = Unknown_BE350C;
+	int saved = Frame_Toggle;
+	Frame_Toggle = Unknown1128 ^ 1; Unknown1128 = Frame_Toggle;
 	Unknown12D4 = 0;
 	Unknown10BC = Get_Milliseconds();
 
@@ -896,7 +896,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 			Unknown1388 = false;
 		}
 	}
-	Unknown_BE350C = saved;
+	Frame_Toggle = saved;
 	PxProcessList::Pop();
 	return(Unknown12D4);
 }
@@ -2878,7 +2878,7 @@ bool SpaceClientClass::Unknown_747C70(const char *text)
 
 
 
-#include "..\shared\unknown_4a1590.h"			// Bounded_Strcpy (0x4A1590): the chat commands' copies (0x747FA0, 0x749020)
+#include "..\shared\unknown_4a1590.h"			// Safe_Strncpy (0x4A1590): the chat commands' copies (0x747FA0, 0x749020)
 
 // 0x747FA0 (0x74ABC0): '/resetcolor', '/setcolor <type> <red> <green> <blue>', '/seecolor <type>' over the chat
 // line colours (+0x13CC)
@@ -2893,7 +2893,7 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 		return(true);
 	}
 	if (strncmp(text, "/setcolor", 9) == 0) {
-		Bounded_Strcpy(buffer, 256, text);
+		Safe_Strncpy(buffer, 256, text);
 		strtok(buffer, " \t");
 		char *type = strtok(NULL, " \t");
 		char *red_text = strtok(NULL, " \t");
@@ -2984,7 +2984,7 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 		return(true);
 	}
 	if (strncmp(text, "/seecolor", 9) == 0) {
-		Bounded_Strcpy(buffer, 256, text);
+		Safe_Strncpy(buffer, 256, text);
 		strtok(buffer, " \t");
 		char *type = strtok(NULL, " \t");
 		if (type == NULL) {
@@ -3058,7 +3058,7 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 	}
 	if (strncmp(text, "/sethud", 7) == 0) {
 		char buffer[256];
-		Bounded_Strcpy(buffer, 256, text);
+		Safe_Strncpy(buffer, 256, text);
 		strtok(buffer, " \t");
 		char *type = strtok(NULL, " \t");
 		char *value_text = strtok(NULL, " \t");
@@ -3256,7 +3256,7 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	ChatPanelInterface *chat_panel = ChatPanel.Peek();
 	G_ASSERT(chat_panel);
 	char buffer[512];
-	Bounded_Strcpy(buffer, 512, text);
+	Safe_Strncpy(buffer, 512, text);
 	if ((int)strlen(buffer) <= skip) {
 		if (skip == 6) {
 			Unknown_74D990(6, "Usage: /tell <player> <message>.", 0);
@@ -3305,7 +3305,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 	}
 	if (skip == 0) return(false);
 	char buffer[512];
-	Bounded_Strcpy(buffer, 512, text);
+	Safe_Strncpy(buffer, 512, text);
 	if ((int)strlen(buffer) > skip) {
 		if (strcmp(ChatPanel->Unknown1D8.c_str(), "") == 0) {
 			Unknown_74D990(0x11, "Unable to reply - nothing to reply to.", 0);
@@ -3402,7 +3402,7 @@ invalid:
 		return(false);
 	}
 	char buffer[512];
-	Bounded_Strcpy(buffer, 512, text);
+	Safe_Strncpy(buffer, 512, text);
 	std::vector<std::string> words;
 	Unknown_740050(buffer, " ", 2, words);
 	if (words.size() != 2) {
@@ -4468,7 +4468,7 @@ void Unknown_74CA90(const char *filename)
 
 		FAIL_IF(f_advance < 0.0f) f_advance = 0.0f;
 		record.Delay = (int)(f_advance * 1000.0f);
-		Bounded_Strcpy(record.Name, sizeof(record.Name), section->Section);
+		Safe_Strncpy(record.Name, sizeof(record.Name), section->Section);
 		Unknown_BE7D80.push_back(record);
 	}
 }
@@ -5629,7 +5629,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/deco") == 0) {
 		LandClass *land = MainView->Land;
 		if (land) {
-			bool &decorations = ((bool *)land)[0x192];	// LandClass's Unknown192 (protected)
+			bool &decorations = ((bool *)land)[0x192];	// LandClass's DecorationsEnabled (protected)
 			decorations = !decorations;
 			if (decorations) {
 				Unknown_74D990(0x17, "Decoration rendering is on.", 0);

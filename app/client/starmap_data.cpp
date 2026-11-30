@@ -276,7 +276,7 @@ void StarmapDataClass::Create_Mesh()
 	NavigationDataClass *nav = Get_Navigation_Data(Peek_Client_Object(), false);
 	const Vector2i &size = (nav && nav->Unknown14) ? LargeTextureSize : SmallTextureSize;
 	RObj2Texture r2t(size, Vector2i(0, 0), Vector2i(0, 0));
-	r2t.Orthographic = true;
+	r2t.IsOrtho = true;
 	r2t.Format = WW3D_FORMAT_R5G6B5;
 	Texture = Create_Get(r2t.Render_TextureMap(robj, &sphere));
 	Mesh = Create_NEW((DynamicMeshClass *)new StarmapRenderObject(Unknown_B9F38C, Unknown_B9F390));

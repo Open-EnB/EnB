@@ -3,7 +3,7 @@
 #include "vector3.h"
 #include "matrix3d.h"
 
-extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
 
 // strconv_lib.cpp's conversions of the wwmath types
 char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750
@@ -21,12 +21,12 @@ template<class T> class KVFrameAccessorClass : public KVAccessorClass<T>	// NAME
 {
 public:
 	KVFrameAccessorClass(T &other, T &current) :
-		Value0(Unknown_BE350C ? &other : &current),
-		Value1(Unknown_BE350C ? &current : &other)
+		Value0(Frame_Toggle ? &other : &current),
+		Value1(Frame_Toggle ? &current : &other)
 	{
 	}
 	KVFrameAccessorClass(T *value0, T *value1) : Value0(value0), Value1(value1) {}
-	virtual const T &Get() { return *(Unknown_BE350C ? Value1 : Value0); }
+	virtual const T &Get() { return *(Frame_Toggle ? Value1 : Value0); }
 	virtual void Set(const T &value) { *Value0 = *Value1 = value; }
 	virtual KVAccessorClass<T> *Clone() const { return new KVFrameAccessorClass<T>(Value0, Value1); }
 
@@ -86,7 +86,7 @@ void KVFilterEncoderClass::Add_Vector3_Frame(int mask, const char *name, Vector3
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVFrameAccessorClass<Vector3>(value[Unknown_BE350C ^ 1], value[Unknown_BE350C]), even, odd));
+		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVFrameAccessorClass<Vector3>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -97,7 +97,7 @@ void KVFilterEncoderClass::Add_Matrix3D_Frame(int mask, const char *name, Matrix
 	bool odd;
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVFrameAccessorClass<Matrix3D>(value[Unknown_BE350C ^ 1], value[Unknown_BE350C]), even, odd));
+		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVFrameAccessorClass<Matrix3D>(value[Frame_Toggle ^ 1], value[Frame_Toggle]), even, odd));
 	}
 }
 
@@ -146,9 +146,9 @@ void KVEncoderClass::Add_Vector3_Elements_Frame(int mask, const char *name, Vect
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
 		Push_Prefix(name);
-		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVFrameAccessorClass<float>(value[Unknown_BE350C ^ 1].X, value[Unknown_BE350C].X), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVFrameAccessorClass<float>(value[Unknown_BE350C ^ 1].Y, value[Unknown_BE350C].Y), even, odd));
-		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVFrameAccessorClass<float>(value[Unknown_BE350C ^ 1].Z, value[Unknown_BE350C].Z), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("X"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].X, value[Frame_Toggle].X), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("Y"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Y, value[Frame_Toggle].Y), even, odd));
+		List->Add(new KVPairTemplateClass<float>(Make_Key("Z"), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1].Z, value[Frame_Toggle].Z), even, odd));
 		Pop_Prefix();
 	}
 }
@@ -164,7 +164,7 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 		for (int column = 0; column < 4; column++) {
 			for (int row = 0; row < 3; row++) {
 				const char *key = MatrixElementKeys[column * 3 + row];
-				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVFrameAccessorClass<float>(value[Unknown_BE350C ^ 1][row][column], value[Unknown_BE350C][row][column]), even, odd));
+				List->Add(new KVPairTemplateClass<float>(Make_Key(key), new KVFrameAccessorClass<float>(value[Frame_Toggle ^ 1][row][column], value[Frame_Toggle][row][column]), even, odd));
 			}
 		}
 		Pop_Prefix();

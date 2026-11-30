@@ -777,7 +777,7 @@ void AvatarDescriptionClass::Set_First_Name(const char *name, bool convert)
 	} else {
 		text = name;
 	}
-	Bounded_Strcpy(First_Name, sizeof(First_Name), text.c_str());
+	Safe_Strncpy(First_Name, sizeof(First_Name), text.c_str());
 }
 
 // 0x4C15F0
@@ -789,7 +789,7 @@ void AvatarDescriptionClass::Set_Last_Name(const char *name, bool convert)
 	} else {
 		text = name;
 	}
-	Bounded_Strcpy(Last_Name, sizeof(Last_Name), text.c_str());
+	Safe_Strncpy(Last_Name, sizeof(Last_Name), text.c_str());
 }
 
 // 0x4C1780

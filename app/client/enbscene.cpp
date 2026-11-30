@@ -170,19 +170,19 @@ static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color)
 // NOT EXACT: field-offset (explain.py; 0.78): the client addresses the projector lists' heads from the manager (+0x60 / +0x64, +0x48 / +0x4C), ours from the list (add 0x5C, +4 / +8), and copies the camera's transform in another order
 void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 {
-	if (ProjectorManager != NULL) {
+	if (ProjectionManager != NULL) {
 		ProjectionSceneClass::Apply_Projectors(camera);
 		if (Land != NULL) {
 			Land->Clear_Projectors();
 			Matrix3D tm = camera->Get_Transform();
-			TexProjListIterator dynamic_it(&ProjectorManager->DynamicProjectorList);
+			TexProjListIterator dynamic_it(&ProjectionManager->DynamicProjectorList);
 			for (; !dynamic_it.Is_Done(); dynamic_it.Next()) {
 				TexProjectClass *projector = dynamic_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);
 				RefCountPtr<TexProjectClass> ptr = Create_Peek(projector);
 				Land->Add_Projector(ptr);
 			}
-			TexProjListIterator static_it(&ProjectorManager->StaticProjectorList);
+			TexProjListIterator static_it(&ProjectionManager->StaticProjectorList);
 			for (; !static_it.Is_Done(); static_it.Next()) {
 				TexProjectClass *projector = static_it.Peek_Obj();
 				projector->Pre_Render_Update(tm);

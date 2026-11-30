@@ -112,13 +112,13 @@ public:
 // NAME 1: members after their offsets (ctor 0x474990)
 // +0x00 / +0x08 the decorations' and their shadows' vertex buffers, +0x04 / +0x0C their index buffers: Build_Decorations
 // 0x47A2F0 fills them through Create_NEW<DX8VertexBufferClass> 0x47CF50 and Create_NEW<DX8IndexBufferClass> 0x47CFB0
-	RefCountPtr<DX8VertexBufferClass>	Unknown00;
-	RefCountPtr<DX8IndexBufferClass>	Unknown04;
-	RefCountPtr<DX8VertexBufferClass>	Unknown08;
-	RefCountPtr<DX8IndexBufferClass>	Unknown0C;
-	int							Unknown10;
-	int							Unknown14;
-	int							Unknown18;
+	RefCountPtr<DX8VertexBufferClass>	TreeVertexBuffer;	// NAME 3 agree qwen+sonnet; was Unknown00
+	RefCountPtr<DX8IndexBufferClass>	TreeIndexBuffer;	// NAME 3 agree qwen+sonnet; was Unknown04
+	RefCountPtr<DX8VertexBufferClass>	ShadowVertexBuffer;	// NAME 3 agree qwen+sonnet; was Unknown08
+	RefCountPtr<DX8IndexBufferClass>	ShadowIndexBuffer;	// NAME 3 agree qwen+sonnet; was Unknown0C
+	int							TreeVertexCount;	// NAME 3 agree qwen+sonnet; was Unknown10
+	int							TreeIndexCount;	// NAME 3 agree qwen+sonnet; was Unknown14
+	int							ShadowVertexCount;	// NAME 3 agree qwen+sonnet; was Unknown18
 	int							Unknown1C;
 	bool							Visible;				// NAME 2: +0x20, the patch's Visible (Update_Patches 0x46B3C0)
 	int							Level;					// NAME 2: +0x24, the patch's Level (Update_Patches)
@@ -217,7 +217,7 @@ protected:
 	void							Unknown_473290(unsigned char **a, unsigned char **b, unsigned char **c);
 	void							Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char *c);
 // NAME 1: unknown; the sky's share per vertex in R, G, B from eight horizon codes, the normal's index and the colour (0x472F80, called by 0x470F80)
-	void							Unknown_472F80(unsigned char *red, unsigned char *green, unsigned char *blue, unsigned char *horizons, unsigned char normal, const Vector3 &color);
+	void							Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue, unsigned char *horizons, unsigned char normal, const Vector3 &color);	// NAME 3 agree qwen+sonnet; was Unknown_472F80
 // NAME 2: the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined
 // by their callers (0x46F120, 0x470F80); the out-of-line copies are unreferenced
 	unsigned char					Nearest_Normal(const Vector3 &n);
@@ -273,15 +273,15 @@ protected:
 	float							SeaLevel;								// +0x160, [SEA] SEA_LEVEL
 	float							SeaDetailScales[MAX_SEA_PASSES][2];		// +0x164, [SEA] DETAIL_SCALE..DETAIL_SCALE4
 	int							SeaCount;								// +0x174
-	RefCountPtr<TextureClass>	Unknown178;							// +0x178, the trees' texture (released by 0x46BE90, Render's Set_Texture)
-	ShaderClass					Unknown17C;
-	RefCountPtr<VertexMaterialClass>	Unknown180;				// +0x180, the trees' material (released by 0x46BEC0, Render's Set_Material)
-	ShaderClass					Unknown184;
-	RefCountPtr<VertexMaterialClass>	Unknown188;				// +0x188, the shadows' material (0x46BEC0)
+	RefCountPtr<TextureClass>	TreeTexture;							// +0x178, the trees' texture (released by 0x46BE90, Render's Set_Texture)	// NAME 3 agree qwen+sonnet; was Unknown178
+	ShaderClass					TreeShader;	// NAME 3 agree qwen+sonnet; was Unknown17C
+	RefCountPtr<VertexMaterialClass>	TreeMaterial;				// +0x180, the trees' material (released by 0x46BEC0, Render's Set_Material)	// NAME 3 agree qwen+sonnet; was Unknown180
+	ShaderClass					ShadowShader;	// NAME 3 agree qwen+sonnet; was Unknown184
+	RefCountPtr<VertexMaterialClass>	ShadowMaterial;				// +0x188, the shadows' material (0x46BEC0)	// NAME 3 agree qwen+sonnet; was Unknown188
 	LandPatchRecordClass *	PatchRecords;							// +0x18C, PatchCount
-	bool							Unknown190;
-	bool							Unknown191;
-	bool							Unknown192;
+	bool							HasTrees;	// NAME 3 agree qwen+sonnet; was Unknown190
+	bool							HasShadows;	// NAME 3 agree qwen+sonnet; was Unknown191
+	bool							DecorationsEnabled;	// NAME 3 agree qwen+sonnet; was Unknown192
 	void *						Thread;									// +0x194, a HANDLE the dtor waits for
 // NAME 2: the 0x2D-byte lighting record (VIDTEST's LandLightingStruct, its names), one struct member: its generated operator= 0x4744C0 is what the
 // inlined Update_Lightmap_Full calls in 0x46DA70 / 0x46DDD0; the defaults are its constructor's, inlined into the land's (0x468E90)
@@ -292,9 +292,9 @@ protected:
 	int							CursorX;									// +0x1D8, steps of LightmapChunk
 	int							CursorY;									// +0x1DC
 	bool							ThreadDone;							// +0x1E0, Update_Lightmap_Threaded's worker has finished
-	unsigned char *			Unknown1E4;							// Field Count bytes
-	unsigned short *			Unknown1E8;							// Field Count shorts
-	unsigned short *			Unknown1EC;							// Field Count shorts
+	unsigned char *			NormalIndices;							// Field Count bytes	// NAME 3 agree qwen+sonnet; was Unknown1E4
+	unsigned short *			HorizonWest;							// Field Count shorts	// NAME 3 agree qwen+sonnet; was Unknown1E8
+	unsigned short *			HorizonEast;							// Field Count shorts	// NAME 3 agree qwen+sonnet; was Unknown1EC
 	unsigned char *			Unknown1F0;							// Field Count bytes
 	unsigned char *			Unknown1F4;							// Field Count bytes
 	unsigned char *			Unknown1F8;							// Field Count bytes
@@ -309,7 +309,7 @@ protected:
 	unsigned int *				LightmapPixels;							// Field Count dwords	// NAME 3 agree qwen+sonnet; was Unknown120C
 	unsigned char *			Colors;									// +0x1210, [LAND] COLOR_MAP, RGB per vertex
 	unsigned char *			ColorAlpha;							// one byte per vertex from the colour map	// NAME 3 agree qwen+sonnet; was Unknown1214
-	std::vector< RefCountPtr<TexProjectClass> >	Unknown1218;
+	std::vector< RefCountPtr<TexProjectClass> >	Projectors;	// NAME 3 agree qwen+sonnet; was Unknown1218
 };
 
 #endif //__LAND_H

@@ -51,7 +51,7 @@ KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event;
 class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);					// 0x4960C0  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: neutral
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (a model's highlight)  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_avsel.cpp's
 bool Unknown_496620(RenderObjClass *robj);							// 0x496620  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Unknown_4967F0(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral, model 1 neutral]: neutral
+bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 3 agree qwen+sonnet [robj 3 agree qwen+sonnet, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
@@ -876,7 +876,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 		if (!Unknown_496620(Flash->Clone) && !indicator) {
 			Stop_Flashing();
 		} else {
-			Unknown_4967F0(Flash->Clone, -1, Flash->Model);
+			Adjust_Sort_Level(Flash->Clone, -1, Flash->Model);
 			Unknown_496AE0(Flash->Clone, 0);
 			HAnimClass *anim = model->Peek_Animation();
 			if (anim) {

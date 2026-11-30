@@ -34,15 +34,15 @@ public:
 	void				Create_Projector_Manager(void);							// 0x495280 (-NOPROJECTORS: none)  // NAME 2: what it does
 	void				Delete_Projector_Manager(void);							// 0x4953E0 (no caller)  // NAME 2: what it does
 	void				Create_Projectors(RenderObjClass * obj);				// 0x495430  // NAME 2: what it does
-	void				Create_Static_Culling_System(void);						// 0x495560  // NAME 2: what it does
-	void				Create_Dynamic_Culling_System(const Vector3 & min,const Vector3 & max,float objdim);	// 0x495680 (ret 0xC, the arguments unused; the caller 0x75EDC8 passes a box and 10000)  // NAME 2: what it does [min, max, objdim]: GridCullSystemClass::Re_Partition's
+	void				Create_Static_Culling_System(void);						// 0x495560  // NAME 3 agree qwen+sonnet: what it does
+	void				Create_Dynamic_Culling_System(const Vector3 & min,const Vector3 & max,float objdim);	// 0x495680 (ret 0xC, the arguments unused; the caller 0x75EDC8 passes a box and 10000)  // NAME 3 agree qwen+sonnet: what it does [min, max, objdim]: GridCullSystemClass::Re_Partition's
 	void				Add_Static_Receiver(RenderObjClass * obj);				// 0x4957A0  // NAME 2: what it does
 	void				Add_Dynamic_Receiver(RenderObjClass * obj);			// 0x495870  // NAME 2: what it does
 	void				Delete_Static_Culling_System(void);						// 0x495930 (no caller)  // NAME 2: what it does
-	void				Delete_Dynamic_Culling_System(void);					// 0x495960 (no caller)  // NAME 2: what it does
+	void				Delete_Dynamic_Culling_System(void);					// 0x495960 (no caller)  // NAME 3 agree qwen+sonnet: what it does
 
-	ProjectionManagerClass *				ProjectorManager;					// +0x98  // NAME 2: what it holds
-	ProjectionDefClass *					ProjectionDef;						// +0x9C  // NAME 2: as ProjectionSourceClass's
+	ProjectionManagerClass *				ProjectionManager;					// +0x98  // NAME 3 agree qwen+sonnet; was ProjectorManager: what it holds
+	ProjectionDefClass *					ProjectionDef;						// +0x9C  // NAME 3 agree qwen+sonnet: as ProjectionSourceClass's
 	ReceiverAABTreeCullSystemClass *	StaticCullingSystem;				// +0xA0 (the assert's)
 	ReceiverGridCullSystemClass *		DynamicCullingSystem;			// +0xA4 (the assert's)
 };

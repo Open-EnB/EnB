@@ -40,12 +40,12 @@ public:
 	void To_String(Wstring &out);			// 0x4BB9C0 'M%d`%s`%s`%d`%d`%d`%d.%06d`' and the text  // NAME 2: what it does
 	bit8 From_String(Wstring &in);			// 0x4BBAA0 its inverse  // NAME 2: what it does
 
-	int Level;			// +0x00 the reporter's (1 debug ... 0x20)  // NAME 2: what it holds
+	int Level;			// +0x00 the reporter's (1 debug ... 0x20)  // NAME 3 agree qwen+sonnet: what it holds
 	Wstring Sender;		// +0x04 sender ',' category  // NAME 2: what it holds
 	Wstring File;		// +0x0C __FILE__ without its directories  // NAME 2: what it holds
 	int Line;			// +0x14  // NAME 2: what it holds
-	int X;				// +0x18 Message_Stat's position  // NAME 1: neutral
-	int Y;				// +0x1C  // NAME 1: neutral
+	int X;				// +0x18 Message_Stat's position  // NAME 3 agree qwen+sonnet: neutral
+	int Y;				// +0x1C  // NAME 3 agree qwen+sonnet: neutral
 	Wtime Time;			// +0x20 when  // NAME 2: what it holds
 	Wstring Text;		// +0x2C  // NAME 2: what it holds
 };
@@ -57,10 +57,10 @@ class MessageFilterClass	// NAME 2: what it does, filters messages (D198)
 public:
 	MessageFilterClass();								// 0x4BDFE0
 	~MessageFilterClass();								// 0x4BDFE0's destructor 0x4BE060
-	bit8 Unknown_4BE0F0(FILE *out, char *section);		// 0x4BE0F0 writes it as an ini section (no caller)  // NAME 1: neutral (D10)
-	bit8 Unknown_4BE1E0(ConfigFile &config, char *section);	// 0x4BE1E0 reads it from one (no caller)  // NAME 1: neutral (D10)
-	bit8 Unknown_4BE2C0(MessageRecordClass *message);	// 0x4BE2C0 the message passes it  // NAME 1: neutral (D10)
-	bit8 Unknown_4BE7A0(Wstring &text);					// 0x4BE7A0 parses it  // NAME 1: neutral (D10)
+	bit8 Write(FILE *out, char *section);		// 0x4BE0F0 writes it as an ini section (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_4BE0F0: neutral (D10)
+	bit8 Read(ConfigFile &config, char *section);	// 0x4BE1E0 reads it from one (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_4BE1E0: neutral (D10)
+	bit8 Passes(MessageRecordClass *message);	// 0x4BE2C0 the message passes it  // NAME 3 agree qwen+sonnet; was Unknown_4BE2C0: neutral (D10)
+	bit8 Parse(Wstring &text);					// 0x4BE7A0 parses it  // NAME 3 agree qwen+sonnet; was Unknown_4BE7A0: neutral (D10)
 	void Format_Text(Wstring &text); // NAME 2 builder [text 2]
 	Wstring Name;			// +0x00  // NAME 5: the client's ini key "Name" (0x4BE0F0 / 0x4BE1E0)
 	int Type;				// +0x08 the levels it takes (0xFFFFFF: clears the client's filters)  // NAME 5: ini key "Type"
@@ -74,9 +74,9 @@ struct MessageServerProtocolEntryStruct	// NAME 2: a client of the message serve
 {
 	MessageServerProtocolEntryStruct() : Mask(0) {}	// (0x4BCD30's store order: the mask with the list, before the connection)
 
-	ArrayList<MessageFilterClass> Filters;	// +0x00  // NAME 2: what it holds
+	ArrayList<MessageFilterClass> Filters;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	uint32 Mask;							// +0x0C the levels its filters take  // NAME 2: what it holds
-	TCPCon *Connection;						// +0x10  // NAME 2: what it holds
+	TCPCon *Connection;						// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // The message server (constructor 0x4BCA80, destructor 0x4BCB50; one instance, 0xBE55D0)
@@ -86,22 +86,22 @@ public:
 	MessageServerProtocolClass();								// 0x4BCA80
 	~MessageServerProtocolClass();								// 0x4BCB50
 	void Unknown_4BCCB0();								// 0x4BCCB0 listens on the first free port of 9999-10009  // NAME 1: neutral (D10)
-	void Unknown_4BD470(int level, Wstring &sender, Wstring &file, int line, int x, int y, Wstring &text);	// 0x4BD470 (no caller)  // NAME 1: neutral (D10)
+	void Add_Message(int level, Wstring &sender, Wstring &file, int line, int x, int y, Wstring &text);	// 0x4BD470 (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_4BD470: neutral (D10)
 	bit8 Unknown_4BD3F0(MessageServerProtocolEntryStruct *client, MessageRecordClass *message);	// 0x4BD3F0 (no caller; this unused)  // NAME 1: neutral (D10)
-	int Unknown_4BCD10();								// 0x4BCD10 the clients' count  // NAME 1: neutral (D10)
+	int Get_Client_Count();								// 0x4BCD10 the clients' count  // NAME 3 agree qwen+sonnet; was Unknown_4BCD10: neutral (D10)
 	void Unknown_4BCD30();								// 0x4BCD30 accepts clients, reads their filters, sends them the messages (the error reporters call it after the message)  // NAME 1: neutral (D10)
-	void Unknown_4BCCF0(bool value);					// 0x4BCCF0 Unknown38  // NAME 1: neutral (D10)
+	void Set_Thread_Safe(bool value);					// 0x4BCCF0 Unknown38  // NAME 3 agree qwen+sonnet; was Unknown_4BCCF0: neutral (D10)
 
-	TCPMgr *Unknown00;		// +0x00 (0x28 bytes, made by the constructor)
-	ArrayList<MessageServerProtocolEntryStruct> Unknown04;	// +0x04 the clients
+	TCPMgr *TCPManager;		// +0x00 (0x28 bytes, made by the constructor)	// NAME 3 agree qwen+sonnet; was Unknown00
+	ArrayList<MessageServerProtocolEntryStruct> Clients;	// +0x04 the clients	// NAME 3 agree qwen+sonnet; was Unknown04
 	ArrayList<MessageRecordClass> Messages;	// +0x10  // NAME 2: what it holds
 	int Unknown1C;			// +0x1C
-	CritSec Unknown20;		// +0x20
-	bool Unknown38;			// +0x38
+	CritSec Lock;		// +0x20	// NAME 3 agree qwen+sonnet; was Unknown20
+	bool UseLock;			// +0x38	// NAME 3 agree qwen+sonnet; was Unknown38
 };
 
 MessageServerProtocolClass *Get_Internal_Server_Protocol();		// 0x4BBE90 the server  // NAME 5: msgserv.cpp's assert 'Get_Internal_Server_Protocol() == NULL'
-void Set_Internal_Server_Protocol(MessageServerProtocolClass *server);	// 0x4BBEB0  // NAME 1: the getter's pair
+void Set_Internal_Server_Protocol(MessageServerProtocolClass *server);	// 0x4BBEB0  // NAME 3 agree qwen+sonnet: the getter's pair
 
 // The reporters, by the level they pass (and the profiler label they run under)
 void Message_Debug(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BBED0 1 "Message_Debug"  // NAME 5: the client's WWPROFILE("Message_Debug") label (D198)

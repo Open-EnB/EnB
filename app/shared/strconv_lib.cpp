@@ -22,7 +22,7 @@ char *Value_To_String(char *buf, int size, const Vector3 &value)
 	char tmp[128];
 	sprintf(tmp, "%f,%f,%f", value.X, value.Y, value.Z);
 	G_ASSERT((int)strlen(tmp) < size);
-	return Bounded_Strcpy(buf, size, tmp);
+	return Safe_Strncpy(buf, size, tmp);
 }
 
 bool String_To_Value(const char *text, Vector3 *value)
@@ -55,7 +55,7 @@ char *Value_To_String(char *buf, int size, const Matrix3D &value)
 	Vector3 t = value.Get_Translation();
 	sprintf(tmp, "%f,%f,%f, %f,%f,%f, %f,%f,%f, %f,%f,%f", x.X, x.Y, x.Z, y.X, y.Y, y.Z, z.X, z.Y, z.Z, t.X, t.Y, t.Z);
 	G_ASSERT((int)strlen(tmp) < size);
-	return Bounded_Strcpy(buf, size, tmp);
+	return Safe_Strncpy(buf, size, tmp);
 }
 
 bool String_To_Value(const char *text, Matrix3D *value)

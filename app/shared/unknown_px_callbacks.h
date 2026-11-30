@@ -28,8 +28,8 @@ public:
 	PxBoxCallback(PxObject *object, const PxBoxCallback &src);						// 0x451DA0  // NAME 2 [object, src]: as PxBox's
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x451EB0  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Attach(PxList *list);					// 0x451FE0
-	virtual void Detach(PxList *list);					// 0x452000
+	virtual void Add_To_List(PxList *list);					// 0x451FE0	// NAME 3 agree qwen+sonnet; was Attach
+	virtual void Remove_From_List(PxList *list);					// 0x452000	// NAME 3 agree qwen+sonnet; was Detach
 	virtual void Update();								// 0x452020 (the box to the extent around the position)
 	virtual void Add_Filter(int mask, int test);		// 0x4520A0
 	protected: virtual void On_Enter(PxBox *box);					// 0x4520D0 (PX_EVENT_ENTER)

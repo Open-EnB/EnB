@@ -5,7 +5,7 @@
 
 
 SplitStringClass::SplitStringClass(const char *text, float width, int cursor) :
-	Width(0),
+	MaxLineWidth(0),
 	CursorLine(0),
 	CursorColumn(0),
 	NewLines(0),
@@ -29,7 +29,7 @@ SplitStringClass::~SplitStringClass()
 bool SplitStringClass::Split(const char *text, float width, int cursor)
 {
 	Lines.clear();
-	Width = 0;
+	MaxLineWidth = 0;
 	CursorColumn = 0;
 	CursorLine = 0;
 	NewLines = 0;
@@ -69,7 +69,7 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 			// one word wider than the width: the whole text is the line
 			if (strlen(buf) == 0) {
 				Lines.clear();
-				Width = -1.0f;
+				MaxLineWidth = -1.0f;
 				Lines.push_back(std::string(text));
 				delete [] buf;
 				return false;
@@ -104,8 +104,8 @@ add_line:
 		}
 		memset(buf, 0, size);
 		out = buf;
-		if (Width < line_width) {
-			Width = line_width;
+		if (MaxLineWidth < line_width) {
+			MaxLineWidth = line_width;
 		}
 		line_width = 0.0f;
 	}
@@ -126,8 +126,8 @@ add_line:
 			std::string line(buf);
 			Lines.push_back(line);
 		}
-		if (Width < line_width) {
-			Width = line_width;
+		if (MaxLineWidth < line_width) {
+			MaxLineWidth = line_width;
 		}
 	}
 

@@ -47,13 +47,13 @@ char *PxCallbackType_To_String(char *buf, int size, PxCallbackType type)
 	FAIL_IF(!buf) return(NULL);
 	switch (type) {
 		case PX_CALLBACK_ACCURATE:
-			Bounded_Strcpy(buf, size, "Accurate"); break;
+			Safe_Strncpy(buf, size, "Accurate"); break;
 		case PX_CALLBACK_LIBERAL:
-			Bounded_Strcpy(buf, size, "Liberal"); break;
+			Safe_Strncpy(buf, size, "Liberal"); break;
 		case PX_CALLBACK_CONSERVATIVE:
-			Bounded_Strcpy(buf, size, "Conservative"); break;
+			Safe_Strncpy(buf, size, "Conservative"); break;
 		case PX_CALLBACK_POLLING:
-			Bounded_Strcpy(buf, size, "Polling"); break;
+			Safe_Strncpy(buf, size, "Polling"); break;
 		default:
 			return(NULL);
 	}
@@ -101,7 +101,7 @@ char *PxCallbackEvent_To_String(char *buf, int size, int index)
 	FAIL_IF(index < 0) return(NULL);
 	FAIL_IF(index >= sizeof(_EventStrings) / sizeof(_EventStrings[0])) return(NULL);
 	FAIL_IF(!buf) return(NULL);
-	Bounded_Strcpy(buf, size, _EventStrings[index]); return(buf);
+	Safe_Strncpy(buf, size, _EventStrings[index]); return(buf);
 }
 
 

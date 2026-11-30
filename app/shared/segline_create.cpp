@@ -32,7 +32,7 @@ SegmentedLineCreatorClass::~SegmentedLineCreatorClass()
 }
 
 // @0x498350
-void SegmentedLineCreatorClass::Unknown_498350(const RefCountPtr<SegmentedLineClass> &line)
+void SegmentedLineCreatorClass::Set_Line(const RefCountPtr<SegmentedLineClass> &line)
 {
 	Line = line;
 }

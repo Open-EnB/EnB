@@ -42,7 +42,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern DisplacementMapLandClass *Unknown_BDC0D8;	// NAME 1: unknown
+extern DisplacementMapLandClass *TheDisplacementMapLand;	// NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 
@@ -79,8 +79,8 @@ void LandClass::Render(RenderInfoClass &rinfo)
 	sea_quads.Reset_Active();
 	float extent_x = Field->Get_Spacing() * (float)(unsigned int)PatchSize;
 	float ys = Field->Get_YSpacing(); float extent_y = (float)(unsigned int)PatchSize * ys;
-	bool companion = Unknown_BDC0D8->Unknown11;
-	Unknown_BDC0D8->Unknown_466F60(rinfo);
+	bool companion = TheDisplacementMapLand->Unknown11;
+	TheDisplacementMapLand->Render(rinfo);
 	int level, i;
 	level = 0; do {
 		LandPatchClass **patch = Patches;
@@ -171,7 +171,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 	// the projectors on the land (+0x1218): their boxes' triangles drawn with their material passes
 	static std::vector<Vector3> projected;
 	DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix3D(true));
-	for (std::vector< RefCountPtr<TexProjectClass> >::iterator it = Unknown1218.begin(); it != Unknown1218.end(); it++) {
+	for (std::vector< RefCountPtr<TexProjectClass> >::iterator it = Projectors.begin(); it != Projectors.end(); it++) {
 		TexProjectClass *projector = (*it).Peek();
 		projected.clear();
 		Field->Get_Triangles(projector->Get_Bounding_Volume(), projected);
@@ -181,32 +181,32 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 	// the patch records' extra buffers (+0x00 / +0x04 and +0x08 / +0x0C), up to level 2; the dead size() reads spend the
 	// inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's
-	Unknown1218.size(); Unknown1218.size(); Unknown1218.size(); Unknown1218.size(); Unknown1218.size(); Unknown1218.size(); Unknown1218.size(); if (Unknown192) {
-		if (Unknown190) {
-			DX8Wrapper::Set_Texture(0, Unknown178.Peek());
+	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {
+		if (HasTrees) {
+			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);
-			DX8Wrapper::Set_Shader(Unknown17C);
-			DX8Wrapper::Set_Material(Unknown180.Peek());
+			DX8Wrapper::Set_Shader(TreeShader);
+			DX8Wrapper::Set_Material(TreeMaterial.Peek());
 			for (i = 0; i < PatchCount; i++) {
-				if (PatchRecords[i].Visible && PatchRecords[i].Unknown10 > 0 && (unsigned int)PatchRecords[i].Level < 3) {
-					DX8Wrapper::Set_Vertex_Buffer((VertexBufferClass *)PatchRecords[i].Unknown00.Peek());
-					DX8Wrapper::Set_Index_Buffer((IndexBufferClass *)PatchRecords[i].Unknown04.Peek(), 0);
-					DX8Wrapper::Draw_Triangles(0, (unsigned short)(PatchRecords[i].Unknown14 / 3), 0, (unsigned short)PatchRecords[i].Unknown10);
+				if (PatchRecords[i].Visible && PatchRecords[i].TreeVertexCount > 0 && (unsigned int)PatchRecords[i].Level < 3) {
+					DX8Wrapper::Set_Vertex_Buffer((VertexBufferClass *)PatchRecords[i].TreeVertexBuffer.Peek());
+					DX8Wrapper::Set_Index_Buffer((IndexBufferClass *)PatchRecords[i].TreeIndexBuffer.Peek(), 0);
+					DX8Wrapper::Draw_Triangles(0, (unsigned short)(PatchRecords[i].TreeIndexCount / 3), 0, (unsigned short)PatchRecords[i].TreeVertexCount);
 				}
 
 			}
 		}
-		if (Unknown191) {
-			DX8Wrapper::Set_Texture(0, Unknown178.Peek());
+		if (HasShadows) {
+			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);
-			DX8Wrapper::Set_Shader(Unknown184);
-			DX8Wrapper::Set_Material(Unknown188.Peek());
+			DX8Wrapper::Set_Shader(ShadowShader);
+			DX8Wrapper::Set_Material(ShadowMaterial.Peek());
 			DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 1);
 			for (i = 0; i < PatchCount; i++) {
-				if (PatchRecords[i].Visible && PatchRecords[i].Unknown18 > 0 && (unsigned int)PatchRecords[i].Level < 3) {
-					DX8Wrapper::Set_Vertex_Buffer((VertexBufferClass *)PatchRecords[i].Unknown08.Peek());
-					DX8Wrapper::Set_Index_Buffer((IndexBufferClass *)PatchRecords[i].Unknown0C.Peek(), 0);
-					DX8Wrapper::Draw_Triangles(0, (unsigned short)(PatchRecords[i].Unknown1C / 3), 0, (unsigned short)PatchRecords[i].Unknown18);
+				if (PatchRecords[i].Visible && PatchRecords[i].ShadowVertexCount > 0 && (unsigned int)PatchRecords[i].Level < 3) {
+					DX8Wrapper::Set_Vertex_Buffer((VertexBufferClass *)PatchRecords[i].ShadowVertexBuffer.Peek());
+					DX8Wrapper::Set_Index_Buffer((IndexBufferClass *)PatchRecords[i].ShadowIndexBuffer.Peek(), 0);
+					DX8Wrapper::Draw_Triangles(0, (unsigned short)(PatchRecords[i].Unknown1C / 3), 0, (unsigned short)PatchRecords[i].ShadowVertexCount);
 				}
 			}
 			DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 0);
@@ -272,9 +272,9 @@ LandPatchClass::~LandPatchClass(void)
 #pragma auto_inline(on)
 
 LandPatchRecordClass::LandPatchRecordClass(void) :
-	Unknown10(0),
-	Unknown14(0),
-	Unknown18(0),
+	TreeVertexCount(0),
+	TreeIndexCount(0),
+	ShadowVertexCount(0),
 	Unknown1C(0),
 	Visible(false),
 	Level(0)
@@ -286,10 +286,10 @@ LandPatchRecordClass::LandPatchRecordClass(void) :
 #pragma auto_inline(off)
 LandPatchRecordClass::~LandPatchRecordClass(void)
 {
-	Unknown00 = NULL;
-	Unknown04 = NULL;
-	Unknown08 = NULL;
-	Unknown0C = NULL;
+	TreeVertexBuffer = NULL;
+	TreeIndexBuffer = NULL;
+	ShadowVertexBuffer = NULL;
+	ShadowIndexBuffer = NULL;
 }
 #pragma auto_inline(on)
 
@@ -305,12 +305,12 @@ void LandClass::Set_Edge_Buffer(int level)
 
 void LandClass::Add_Projector(const RefCountPtr<TexProjectClass> &object)
 {
-	Unknown1218.push_back(object);
+	Projectors.push_back(object);
 }
 
 void LandClass::Clear_Projectors(void)
 {
-	Unknown1218.clear();
+	Projectors.clear();
 }
 
 #include "unknown_4a1590.h"
@@ -479,7 +479,7 @@ void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<La
 }
 
 // NAME 2: a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block
-struct LandDecorationVertexStruct
+struct DecorationVertexStruct	// NAME 3 agree qwen+sonnet; was LandDecorationVertexStruct
 {
 	float						Position[3];
 	float						Normal[3];
@@ -532,7 +532,7 @@ void LandClass::Generate_Decorations(int set)
 
 // 0x47C580 (VIDTEST 0x418400): the first mesh under robj, depth first, whose name holds ".d" or ".D" (a tree) or ".s" or
 // ".S" (its shadow); add-reffed
-static RenderObjClass *Land_Find_Decoration_Mesh(RenderObjClass *robj, bool tree)	// NAME 2: after what it does
+static RenderObjClass *Find_Decoration_Mesh(RenderObjClass *robj, bool tree)	// NAME 3 agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does
 {
 	RenderObjClass *found = NULL;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -552,7 +552,7 @@ static RenderObjClass *Land_Find_Decoration_Mesh(RenderObjClass *robj, bool tree
 		int count = robj->Get_Num_Sub_Objects();
 		for (int i = 0; i < count; i++) {
 			RenderObjClass *sub = robj->Get_Sub_Object(i);
-			found = Land_Find_Decoration_Mesh(sub, tree);
+			found = Find_Decoration_Mesh(sub, tree);
 			REF_PTR_RELEASE(sub);
 			if (found != NULL) {
 				break;
@@ -567,7 +567,7 @@ static RenderObjClass *Land_Find_Decoration_Mesh(RenderObjClass *robj, bool tree
 // Each index read into its own unsigned short before its maximum (the client loads tri.J / tri.K into di before the previous
 // maximum's ftol); the triangle through a reference, the two returns, `polys && points`, the plain normals / uv tests and the
 // uncast pushed sums give the client's inlining of the third push_back (attempts.csv 0x47C6A0)
-static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<LandDecorationVertexStruct> &vertices,
+static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<DecorationVertexStruct> &vertices,
 	std::vector<unsigned short> &indices, unsigned short base, const Matrix3D &tm, float scale)	// NAME 2: after what it does
 {
 	unsigned short largest = 0;
@@ -582,7 +582,7 @@ static unsigned short Land_Append_Decoration_Mesh(MeshClass *mesh, std::vector<L
 		int poly_count = model->Get_Polygon_Count();
 		for (i = 0; i < vertex_count; i++) {
 			Vector3 pos = tm * (scale * points[i]);
-			LandDecorationVertexStruct vertex;
+			DecorationVertexStruct vertex;
 			vertex.Position[0] = pos.X;
 			vertex.Position[1] = pos.Y;
 			vertex.Position[2] = pos.Z;
@@ -637,8 +637,8 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 	int proto_count = names.size();
 	std::vector< RefCountPtr<MeshClass> > trees;
 	std::vector< RefCountPtr<MeshClass> > shadows;
-	Unknown190 = false;
-	Unknown191 = false;
+	HasTrees = false;
+	HasShadows = false;
 	if (Field->Is_Wrapping()) {
 		return;
 	}
@@ -651,14 +651,14 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		if (robj == NULL) {
 			return;
 		}
-		MeshClass *mesh = (MeshClass *)Land_Find_Decoration_Mesh(robj.Peek(), true);
+		MeshClass *mesh = (MeshClass *)Find_Decoration_Mesh(robj.Peek(), true);
 		RefCountPtr<MeshClass> tree;
 		RefCountPtr<MeshClass> shadow;
 		if (mesh != NULL) {
 			tree = Create_NEW(mesh);
 		}
 		trees.push_back(tree);
-		mesh = (MeshClass *)Land_Find_Decoration_Mesh(robj.Peek(), false);
+		mesh = (MeshClass *)Find_Decoration_Mesh(robj.Peek(), false);
 		if (mesh != NULL) {
 			shadow = Create_NEW(mesh);
 		}
@@ -673,9 +673,9 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		MeshClass *mesh = trees[j].Peek();
 		if (mesh != NULL) {
 			RefCountPtr<MaterialInfoClass> info = Create_Get(mesh->Get_Material_Info());
-			Unknown178 = Create_Get(info->Get_Texture(0));
-			Unknown17C = mesh->Peek_Model()->Get_Shader(0, 0);
-			Unknown180 = Create_Get(info->Get_Vertex_Material(0));
+			TreeTexture = Create_Get(info->Get_Texture(0));
+			TreeShader = mesh->Peek_Model()->Get_Shader(0, 0);
+			TreeMaterial = Create_Get(info->Get_Vertex_Material(0));
 			has_trees = true;
 			break;
 		}
@@ -684,8 +684,8 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		MeshClass *mesh = shadows[j].Peek();
 		if (mesh != NULL) {
 			RefCountPtr<MaterialInfoClass> info = Create_Get(mesh->Get_Material_Info());
-			Unknown184 = mesh->Peek_Model()->Get_Shader(0, 0);
-			Unknown188 = Create_Get(info->Get_Vertex_Material(0));
+			ShadowShader = mesh->Peek_Model()->Get_Shader(0, 0);
+			ShadowMaterial = Create_Get(info->Get_Vertex_Material(0));
 			has_shadows = true;
 			break;
 		}
@@ -706,7 +706,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				texture = Create_Get(info->Get_Texture(0));
 				shader = tree->Peek_Model()->Get_Shader(0, 0);
 				material = Create_Get(info->Get_Vertex_Material(0));
-				same = texture == Unknown178 && shader == Unknown17C && material->Get_CRC() == Unknown180->Get_CRC();
+				same = texture == TreeTexture && shader == TreeShader && material->Get_CRC() == TreeMaterial->Get_CRC();
 				if (!same) {
 					return;
 				}
@@ -717,17 +717,17 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 				texture = Create_Get(info->Get_Texture(0));
 				shader = shadow->Peek_Model()->Get_Shader(0, 0);
 				material = Create_Get(info->Get_Vertex_Material(0));
-				same = texture == Unknown178 && shader == Unknown184 && material->Get_CRC() == Unknown188->Get_CRC();
+				same = texture == TreeTexture && shader == ShadowShader && material->Get_CRC() == ShadowMaterial->Get_CRC();
 				if (!same) {
 					return;
 				}
 			}
 		}
-		Unknown190 = has_trees;
-		Unknown191 = has_shadows;
-		std::vector<LandDecorationVertexStruct> *tree_vertices = new std::vector<LandDecorationVertexStruct>[PatchCount];
+		HasTrees = has_trees;
+		HasShadows = has_shadows;
+		std::vector<DecorationVertexStruct> *tree_vertices = new std::vector<DecorationVertexStruct>[PatchCount];
 		std::vector<unsigned short> *tree_indices = new std::vector<unsigned short>[PatchCount];
-		std::vector<LandDecorationVertexStruct> *shadow_vertices = new std::vector<LandDecorationVertexStruct>[PatchCount];
+		std::vector<DecorationVertexStruct> *shadow_vertices = new std::vector<DecorationVertexStruct>[PatchCount];
 		std::vector<unsigned short> *shadow_indices = new std::vector<unsigned short>[PatchCount];
 		unsigned short *tree_counts = new unsigned short[PatchCount];
 		unsigned short *shadow_counts = new unsigned short[PatchCount];
@@ -737,7 +737,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 			LandDecorationStruct decoration;
 			float gi, gj;
 			MeshClass *mesh;
-			if (Unknown190) {
+			if (HasTrees) {
 				decoration = decorations[d];
 				mesh = trees[decoration.Proto].Peek();
 				if (mesh != NULL) {
@@ -750,7 +750,7 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 						decoration.Transform, decoration.Scale) + 1;
 				}
 			}
-			if (Unknown191) {
+			if (HasShadows) {
 				mesh = shadows[decoration.Proto].Peek();
 				if (mesh != NULL) {
 					Matrix3D shadow;
@@ -793,56 +793,56 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 			int nv = tree_vertices[p].size();
 			int ni = tree_indices[p].size();
 			if (nv > 0) {
-				PatchRecords[p].Unknown10 = nv;
-				PatchRecords[p].Unknown14 = ni;
-				PatchRecords[p].Unknown00 = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
-				PatchRecords[p].Unknown04 = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
+				PatchRecords[p].TreeVertexCount = nv;
+				PatchRecords[p].TreeIndexCount = ni;
+				PatchRecords[p].TreeVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
+				PatchRecords[p].TreeIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
-					VertexBufferClass::WriteLockClass lock(PatchRecords[p].Unknown00.Peek());
-					LandDecorationVertexStruct *out = (LandDecorationVertexStruct *)lock.Get_Vertex_Array();
+					VertexBufferClass::WriteLockClass lock(PatchRecords[p].TreeVertexBuffer.Peek());
+					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
 					for (int v = 0; v < nv; v++) {
 						out[v] = tree_vertices[p][v];
 					}
 				}
 				{
-					IndexBufferClass::WriteLockClass lock(PatchRecords[p].Unknown04.Peek());
+					IndexBufferClass::WriteLockClass lock(PatchRecords[p].TreeIndexBuffer.Peek());
 					unsigned short *out = lock.Get_Index_Array();
 					for (int n = 0; n < ni; n++) {
 						out[n] = tree_indices[p][n];
 					}
 				}
 			} else {
-				PatchRecords[p].Unknown10 = 0;
-				PatchRecords[p].Unknown14 = 0;
-				PatchRecords[p].Unknown00 = NULL;
-				PatchRecords[p].Unknown04 = NULL;
+				PatchRecords[p].TreeVertexCount = 0;
+				PatchRecords[p].TreeIndexCount = 0;
+				PatchRecords[p].TreeVertexBuffer = NULL;
+				PatchRecords[p].TreeIndexBuffer = NULL;
 			}
 			nv = shadow_vertices[p].size();
 			ni = shadow_indices[p].size();
 			if (nv > 0) {
-				PatchRecords[p].Unknown18 = nv;
+				PatchRecords[p].ShadowVertexCount = nv;
 				PatchRecords[p].Unknown1C = ni;
-				PatchRecords[p].Unknown08 = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
-				PatchRecords[p].Unknown0C = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
+				PatchRecords[p].ShadowVertexBuffer = Create_NEW(new DX8VertexBufferClass(0x112, (unsigned short)nv));
+				PatchRecords[p].ShadowIndexBuffer = Create_NEW(new DX8IndexBufferClass((unsigned short)ni));
 				{
-					VertexBufferClass::WriteLockClass lock(PatchRecords[p].Unknown08.Peek());
-					LandDecorationVertexStruct *out = (LandDecorationVertexStruct *)lock.Get_Vertex_Array();
+					VertexBufferClass::WriteLockClass lock(PatchRecords[p].ShadowVertexBuffer.Peek());
+					DecorationVertexStruct *out = (DecorationVertexStruct *)lock.Get_Vertex_Array();
 					for (int v = 0; v < nv; v++) {
 						out[v] = shadow_vertices[p][v];
 					}
 				}
 				{
-					IndexBufferClass::WriteLockClass lock(PatchRecords[p].Unknown0C.Peek());
+					IndexBufferClass::WriteLockClass lock(PatchRecords[p].ShadowIndexBuffer.Peek());
 					unsigned short *out = lock.Get_Index_Array();
 					for (int n = 0; n < ni; n++) {
 						out[n] = shadow_indices[p][n];
 					}
 				}
 			} else {
-				PatchRecords[p].Unknown18 = 0;
+				PatchRecords[p].ShadowVertexCount = 0;
 				PatchRecords[p].Unknown1C = 0;
-				PatchRecords[p].Unknown08 = NULL;
-				PatchRecords[p].Unknown0C = NULL;
+				PatchRecords[p].ShadowVertexBuffer = NULL;
+				PatchRecords[p].ShadowIndexBuffer = NULL;
 			}
 		}
 		delete [] tree_vertices;
@@ -871,7 +871,7 @@ void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<La
 	for (id = 0; id < count; id++) {
 		char name[32];
 		memset(name, 0, sizeof(name));
-		Bounded_Strcpy(name, sizeof(name), names[id].c_str());
+		Safe_Strncpy(name, sizeof(name), names[id].c_str());
 		file->Write(name, sizeof(name));
 	}
 	file->Write(&decoration_count, 4);

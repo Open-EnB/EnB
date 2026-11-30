@@ -11,10 +11,10 @@ class Sound3DClass;
 
 // The 'sound' render state (vtable 0xAE821C, 0x3C bytes; rs.ini TYPE 'sound'): a message state that plays
 // a 3D sound by name while it is active, moved along with the owner's transform; flag 3 keeps it looping.
-class RenderStateSoundClass : public Unknown45D840Class  // NAME 5: thunk order A, binary.md 5.11
+class RenderStateSoundClass : public RenderStateMessageClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	RenderStateSoundClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *sound, int message);	// 0x45F390  // NAME 5: thunk order confirmed, binary.md 5.11
+	RenderStateSoundClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *sound, int message);	// 0x45F390  // NAME 5 thunk [sound 3 agree]: thunk order confirmed, binary.md 5.11
 	RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source);	// 0x45F4D0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~RenderStateSoundClass();									// 0x45F6C0 (deleting 0x45F4A0)
 	virtual RenderStateClass *Unknown_04(RenderStateListClass *list);	// +0x04 0x45F5B0
@@ -23,13 +23,13 @@ public:
 	virtual void Unknown_14(RsTrackClass *owner);					// +0x14 0x45F7D0
 	virtual void Unknown_18(RsTrackClass *owner);					// +0x18 0x45F810
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x45FC50
-	void Set_Sound(const char *sound);							// 0x45F890 (a new sound name, started)	// NAME 5 thunk probable [sound 1]; was Unknown_45F890
-	void Unknown_45F960(const char *sound);							// 0x45F960 (a new sound name)  // NAME 1 [sound]: the key
+	void Set_Sound(const char *sound);							// 0x45F890 (a new sound name, started)	// NAME 5 thunk probable [sound 3 agree]; was Unknown_45F890
+	void Set_Sound_Name(const char *sound);							// 0x45F960 (a new sound name)  // NAME 3 agree qwen+sonnet [sound 3 agree]; was Unknown_45F960: the key
 	void Unknown_45FA30();											// 0x45FA30 (stops and releases the sound)  // NAME 1: neutral (D10)
 	void Unknown_45FB40();											// 0x45FB40 (plays it from the start)  // NAME 1: neutral (D10)
 
-	char *SoundName;												// +0x30  // NAME 1: rs.ini's SOUND
-	Sound3DClass *Sound;											// +0x34  // NAME 2: Play_3D_Sound's
+	char *SoundName;												// +0x30  // NAME 3 agree qwen+sonnet: rs.ini's SOUND
+	Sound3DClass *Sound;											// +0x34  // NAME 3 agree qwen+sonnet: Play_3D_Sound's
 	bool Unknown38;													// +0x38 (in the scene)  // NAME 1: neutral (D10)
 };
 

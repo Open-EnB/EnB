@@ -175,7 +175,7 @@ PxBox::~PxBox()
 
 
 // 0x44BA70
-void PxBox::Get_Corners(Vector3 *low, Vector3 *high) const
+void PxBox::Get_Bounds(Vector3 *low, Vector3 *high) const
 {
 	FAIL_IF(!(low && high)) return;
 	*low = Low->Pos;
@@ -614,7 +614,7 @@ static void Move(PxEnd *e, PxEnd *next, int i)  // NAME 2: unlinks e on axis i a
 	next->Prev[i] = e;
 }
 
-void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 2: the On_Enter pair
+void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)  // NAME 3 agree qwen+sonnet: the On_Enter pair
 {
 	if (box_wants) box->On_Enter(other);
 	if (other_wants) other->On_Enter(box);
@@ -626,7 +626,7 @@ void PxBoxAccess::Exit(PxBox *box, PxBox *other, bool box_wants, bool other_want
 	if (other_wants) other->On_Exit(box);
 }
 
-static struct PxBoxVector : public std::vector<PxBox *> {} Notified;  // NAME 2: the boxes a corner change has already reported; the wrapper's name too (notes)
+static struct NotifiedList : public std::vector<PxBox *> {} Notified;  // NAME 3 agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes)
 
 static bool Notify_Once(PxBox *b)  // NAME 2: what it does (the five lower_bound + insert sites)
 {
@@ -798,7 +798,7 @@ bool PxList::Is_Sorted()
 **
 ** Notified's initialiser 0x44C840 calls a no-argument constructor 0x44C8D0 out of line and its atexit stub
 ** 0x44C870 tail-jumps to the destructor 0x44C890 (both emitted right after the stub): the implicit constructor and
-** destructor of a class over the vector (PxBoxVector, its name provisional), which VC6 keeps out of a $E where a
+** destructor of a class over the vector (NotifiedList, its name provisional), which VC6 keeps out of a $E where a
 ** bare vector's inline. The vector<PxBox *> members 0x44D370-0x44D6D0 (insert, lower_bound, clear and their helpers) are this file's
 ** instances. 0x44D040, between Set_Corners and Dump, is not px.cpp's (PX2): it is the implicit copy constructor of
 ** a 0x5C-byte structure (std::strings at +0x00, +0x10, +0x24, +0x34, ints at +0x20, +0x44, +0x48, a bool at +0x4C,

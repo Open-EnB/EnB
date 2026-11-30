@@ -731,7 +731,7 @@ bool TalkTreeInterface::Unknown_64DD50()
 		const char *line = NPCTextSplit->Get(NextLine++);
 		if (line) {
 			char buffer[1024];
-			Bounded_Strcpy(buffer, sizeof(buffer), line);
+			Safe_Strncpy(buffer, sizeof(buffer), line);
 			Unknown_64D360(buffer);
 			NPCLines[lp]->Change_Text(buffer, 0);
 			NPCText += line;

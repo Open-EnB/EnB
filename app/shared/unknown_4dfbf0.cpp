@@ -10,7 +10,7 @@ AttribLinkModClass *Link_Attribute(AttributeDirectory *src, const std::string &s
 }
 
 AttribLinkModClass::AttribLinkModClass(AttributeDirectory *src, const std::string &src_name, AttributeDirectory *dst, const std::string &dst_name, int type, void *owner) :
-	Shadow(src->Get_Shadow(src_name.c_str())),
+	SrcShadow(src->Get_Shadow(src_name.c_str())),
 	Src(src),
 	SrcName(src_name),
 	Dst(dst),
@@ -37,7 +37,7 @@ void *AttribLinkModClass::Get_Owner()
 
 float AttribLinkModClass::Get_Value()
 {
-	return Shadow.Get_Value();
+	return SrcShadow.Get_Value();
 }
 
 void AttribLinkModClass::Value_Changed(const char *name, float value)

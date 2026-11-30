@@ -8,7 +8,7 @@
 #include "matrix3d.h"
 #include <d3dx8.h>
 
-DisplacementMapLandClass *Unknown_BDC0D8;
+DisplacementMapLandClass *TheDisplacementMapLand;
 
 // NAME 1: unknown; a vertex shader constant with an empty destructor (the client's function-local static registers 0x4676B0
 // through atexit)
@@ -78,13 +78,13 @@ static const char Unknown_B71650[] =
 
 
 DisplacementMapLandClass::DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v) :
-	Unknown04(NULL),
+	Cells(NULL),
 	Enabled(false),
 	Unknown11(true),
-	Unknown12(false),
-	Field(field),
+	Wireframe(false),
+	HeightMap(field),
 	TessellationRate(80000.0f),
-	DisplacementMap(NULL),
+	DisplacementTexture(NULL),
 	HeightTexture(NULL)
 {
 	Read_Registry();
@@ -93,7 +93,7 @@ DisplacementMapLandClass::DisplacementMapLandClass(HeightMapClass *field, float 
 	if (Enabled) {
 		Create_Displacement_Map();
 		Create_Height_Texture();
-		Unknown_4677B0(Field);
+		Unknown_4677B0(HeightMap);
 		Unknown_467910();
 		Unknown_467A50(detail_u, detail_v);
 		Unknown_467E40();
@@ -114,15 +114,15 @@ DisplacementMapLandClass::~DisplacementMapLandClass(void)
 
 void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v)
 {
-	Unknown_BDC0D8 = new DisplacementMapLandClass(field, detail_u, detail_v);
+	TheDisplacementMapLand = new DisplacementMapLandClass(field, detail_u, detail_v);
 }
 
 void Unknown_466F10(void)
 {
-	if (Unknown_BDC0D8 != NULL) {
-		delete Unknown_BDC0D8;
+	if (TheDisplacementMapLand != NULL) {
+		delete TheDisplacementMapLand;
 	}
-	Unknown_BDC0D8 = NULL;
+	TheDisplacementMapLand = NULL;
 }
 
 void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale)
@@ -149,15 +149,15 @@ void DisplacementMapLandClass::Read_Registry(void)
 // 0x466F60: the scale factors are by-value Vector3 copies of the field's spacing (Get_Scale() returns by value: the client's integer-move temporaries, frame
 // 0x220); the DWORD one read as constant 4's float bits gives the client's second store of 1 (+0x4C)
 
-void DisplacementMapLandClass::Unknown_466F60(RenderInfoClass &rinfo)
+void DisplacementMapLandClass::Render(RenderInfoClass &rinfo)
 {
 	if (!Unknown11) {
 		return;
 	}
 
-	float size = (float)(unsigned int)Field->Get_Size();
+	float size = (float)(unsigned int)HeightMap->Get_Size();
 	D3DXMATRIX scale;
-	D3DXMatrixScaling(&scale, Field->Get_Spacing_Vector().X * size, Field->Get_Spacing_Vector().Y * size, Field->Get_Spacing_Vector().Z * size);
+	D3DXMatrixScaling(&scale, HeightMap->Get_Spacing_Vector().X * size, HeightMap->Get_Spacing_Vector().Y * size, HeightMap->Get_Spacing_Vector().Z * size);
 
 
 
@@ -228,16 +228,16 @@ void DisplacementMapLandClass::Unknown_466F60(RenderInfoClass &rinfo)
 	DX8Wrapper::_Get_D3D_Device8()->SetTextureStageState(4, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
 	DX8Wrapper::_Get_D3D_Device8()->SetTextureStageState(4, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
 	DX8Wrapper::_Get_D3D_Device8()->SetTextureStageState(4, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
-	DX8Wrapper::_Get_D3D_Device8()->SetTexture(4, DisplacementMap);
+	DX8Wrapper::_Get_D3D_Device8()->SetTexture(4, DisplacementTexture);
 	DX8Wrapper::_Get_D3D_Device8()->SetVertexShader(VertexShader);
-	if (Unknown12) {
+	if (Wireframe) {
 		DX8Wrapper::_Get_D3D_Device8()->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
 	}
 	DX8Wrapper::_Get_D3D_Device8()->SetStreamSource(0, VertexBuffer, 0x34);
 	DX8Wrapper::_Get_D3D_Device8()->SetIndices(IndexBuffer, 0);
 	DX8Wrapper::_Get_D3D_Device8()->SetTransform(D3DTS_WORLD, &scale);
 	DX8Wrapper::_Get_D3D_Device8()->DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, VertexCount, 0, IndexCount / 3);
-	if (Unknown12) {
+	if (Wireframe) {
 		DX8Wrapper::_Get_D3D_Device8()->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 	}
 	DX8Wrapper::_Get_D3D_Device8()->SetTransform(D3DTS_VIEW, &view);
@@ -246,7 +246,7 @@ void DisplacementMapLandClass::Unknown_466F60(RenderInfoClass &rinfo)
 
 void DisplacementMapLandClass::Create_Displacement_Map(void)
 {
-	DX8CALL(CreateTexture(DisplacementMapSize, DisplacementMapSize, 0, 0, (D3DFORMAT)0x102B0001, D3DPOOL_DEFAULT, &DisplacementMap));
+	DX8CALL(CreateTexture(DisplacementMapSize, DisplacementMapSize, 0, 0, (D3DFORMAT)0x102B0001, D3DPOOL_DEFAULT, &DisplacementTexture));
 }
 
 void DisplacementMapLandClass::Create_Height_Texture(void)
@@ -256,9 +256,9 @@ void DisplacementMapLandClass::Create_Height_Texture(void)
 
 void DisplacementMapLandClass::Release_Displacement_Map(void)
 {
-	if (DisplacementMap != NULL) {
-		DisplacementMap->Release();
-		DisplacementMap = NULL;
+	if (DisplacementTexture != NULL) {
+		DisplacementTexture->Release();
+		DisplacementTexture = NULL;
 	}
 }
 
@@ -298,7 +298,7 @@ void DisplacementMapLandClass::Unknown_467910(void)
 		D3DLOCKED_RECT src;
 		D3DLOCKED_RECT dst;
 		HeightTexture->LockRect(level, &src, NULL, 0);
-		DisplacementMap->LockRect(level, &dst, NULL, 0);
+		DisplacementTexture->LockRect(level, &dst, NULL, 0);
 		unsigned char *from = (unsigned char *)src.pBits;
 		unsigned char *to = (unsigned char *)dst.pBits;
 		for (unsigned int y = 0; y < desc.Height; y++) {
@@ -306,18 +306,18 @@ void DisplacementMapLandClass::Unknown_467910(void)
 				to[dst.Pitch * y + x] = from[src.Pitch * y + x];
 			}
 		}
-		DX8_ErrorCode(DisplacementMap->UnlockRect(level));
+		DX8_ErrorCode(DisplacementTexture->UnlockRect(level));
 		DX8_ErrorCode(HeightTexture->UnlockRect(level));
 	}
 }
 
 // NAME 1: unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves)
-struct LandDMapVertexStruct
+struct LandDMapVertexStruct	// NAME 3 agree qwen+sonnet
 {
 	D3DXVECTOR3	Position;	// +0x00
-	D3DXVECTOR4	Normal;		// NAME 1: +0x0C, (0, 0, 1, 0)
-	D3DXVECTOR4	UV;			// NAME 1: +0x1C, (u, v, 1, 1)
-	D3DXVECTOR2	Detail;		// NAME 1: +0x2C, (u, v) times the detail scales
+	D3DXVECTOR4	Normal;		// NAME 3 agree qwen+sonnet: +0x0C, (0, 0, 1, 0)
+	D3DXVECTOR4	UV;			// NAME 3 agree qwen+sonnet: +0x1C, (u, v, 1, 1)
+	D3DXVECTOR2	Detail;		// NAME 3 agree qwen+sonnet: +0x2C, (u, v) times the detail scales
 };
 
 void DisplacementMapLandClass::Unknown_467A50(float detail_u, float detail_v)
@@ -364,7 +364,7 @@ void DisplacementMapLandClass::Unknown_467A50(float detail_u, float detail_v)
 	VertexBuffer->Unlock();
 	}
 	Release_Cells();
-	Unknown_468920();
+	Build_Cells();
 }
 
 void DisplacementMapLandClass::Unknown_467E00(void)
@@ -452,10 +452,10 @@ void DisplacementMapLandClass::Unknown_468240(CameraClass &camera, const D3DXMAT
 	D3DXMATRIX m;
 	D3DXMatrixMultiply(&m, &wv, &proj);
 	D3DXMatrixTranspose(&m, &m);
-	Planes[0] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));
-	Planes[1] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));
-	Planes[2] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._21, m._22, m._23, m._24));
-	Planes[3] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._21, m._22, m._23, m._24));
+	FrustumPlanes[0] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._11, m._12, m._13, m._14));
+	FrustumPlanes[1] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._11, m._12, m._13, m._14));
+	FrustumPlanes[2] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) - D3DXVECTOR4(m._21, m._22, m._23, m._24));
+	FrustumPlanes[3] = -(D3DXVECTOR4(m._41, m._42, m._43, m._44) + D3DXVECTOR4(m._21, m._22, m._23, m._24));
 }
 
 // 0x468760: the box against the four side planes: 0 outside one, 1 crossing one, 2 inside all (the client's form)
@@ -468,7 +468,7 @@ int DisplacementMapLandClass::Unknown_468760(const Vector3 &center, const Vector
 	float hiy = extent.Y + center.Y;
 	float hiz = extent.Z + center.Z;
 	for (int i = 0; i < 4; i++) {
-		const D3DXVECTOR4 &p = Planes[i];
+		const D3DXVECTOR4 &p = FrustumPlanes[i];
 		// near: the corner with the smallest distance along the plane's normal (kept on the FPU); far: the largest
 		float nx, ny, nz;
 		D3DXVECTOR4 f;	// the far corner: a 4-vector (the client's frame 0x24 holds its unused w)
@@ -484,8 +484,8 @@ int DisplacementMapLandClass::Unknown_468760(const Vector3 &center, const Vector
 
 void DisplacementMapLandClass::Release_Cells(void)
 {
-	delete [] Unknown04;
-	Unknown04 = NULL;
+	delete [] Cells;
+	Cells = NULL;
 }
 
 // NAME 1: unknown; the client inlines it into 0x468920: a corner and the point one unit above it
@@ -498,35 +498,35 @@ static inline void Set_Pair(Vector3 &lo, Vector3 &hi, const Vector3 &v)
 // instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 45 rows, 20 with registers
 // masked). The corner indices are 16-bit products (imul bx, di); the position is copied as a POD (integer moves)
 // and the corner picked through an if-chain on k (an inlined accessor, the client's own shape)
-void DisplacementMapLandClass::Unknown_468920(void)
+void DisplacementMapLandClass::Build_Cells(void)
 {
 	Release_Cells();
-	Unknown08 = (BaseTessellationSize - 1) * (BaseTessellationSize - 1);
-	Unknown04 = new LandUnknown466BE0CellStruct[Unknown08];
+	CellCount = (BaseTessellationSize - 1) * (BaseTessellationSize - 1);
+	Cells = new LandUnknown466BE0CellStruct[CellCount];
 	int cell = 0;
 	for (unsigned int y = 1; y < (unsigned int)BaseTessellationSize; y++) {
 		for (unsigned int x = 1; x < (unsigned int)BaseTessellationSize; x++) {
-			Unknown04[cell].Corner[0] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)(y - 1) + x - 1);
-			Unknown04[cell].Corner[1] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)y + x - 1);
-			Unknown04[cell].Corner[2] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)(y - 1) + x);
-			Unknown04[cell].Corner[3] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)y + x);
+			Cells[cell].Corner[0] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)(y - 1) + x - 1);
+			Cells[cell].Corner[1] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)y + x - 1);
+			Cells[cell].Corner[2] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)(y - 1) + x);
+			Cells[cell].Corner[3] = (unsigned short)((unsigned short)BaseTessellationSize * (unsigned short)y + x);
 			cell++;
 		}
 	}
 	float *verts;
 	VertexBuffer->Lock(0, VertexCount * 0x34, (BYTE **)&verts, 0);
-	for (int i = 0; i < Unknown08; i++) {
+	for (int i = 0; i < CellCount; i++) {
 		// the four corners, then the four one unit up
 		Vector3 points[8];
 		for (int k = 0; k < 4; k++) {
 			D3DVECTOR p;
-			if (k == 0) p = *(const D3DVECTOR *)(verts + Unknown04[i].Corner[0] * 13);
-			else if (k == 1) p = *(const D3DVECTOR *)(verts + Unknown04[i].Corner[1] * 13);
-			else if (k == 2) p = *(const D3DVECTOR *)(verts + Unknown04[i].Corner[2] * 13);
-			else if (k == 3) p = *(const D3DVECTOR *)(verts + Unknown04[i].Corner[3] * 13);
+			if (k == 0) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[0] * 13);
+			else if (k == 1) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[1] * 13);
+			else if (k == 2) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[2] * 13);
+			else if (k == 3) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[3] * 13);
 			Set_Pair(points[k], points[k + 4], Vector3(p.x, p.y, p.z));
 		}
-		Unknown_468BE0(Unknown04[i].Box, points);
+		Unknown_468BE0(Cells[i].Box, points);
 	}
 	VertexBuffer->Unlock();
 }
@@ -565,13 +565,13 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 	for (int i = 0; i < VertexCount; i++) {
 		verts[i * 13 + 10] = 0.0f;
 	}
-	for (int c = 0; c < Unknown08; c++) {
-		int result = Unknown_468760(Unknown04[c].Box.Center, Unknown04[c].Box.Extent);
+	for (int c = 0; c < CellCount; c++) {
+		int result = Unknown_468760(Cells[c].Box.Center, Cells[c].Box.Extent);
 		if (result >= 1) {
-			verts[Unknown04[c].Corner[0] * 13 + 10] = 1.0f;
-			verts[Unknown04[c].Corner[1] * 13 + 10] = 1.0f;
-			verts[Unknown04[c].Corner[2] * 13 + 10] = 1.0f;
-			verts[Unknown04[c].Corner[3] * 13 + 10] = 1.0f;
+			verts[Cells[c].Corner[0] * 13 + 10] = 1.0f;
+			verts[Cells[c].Corner[1] * 13 + 10] = 1.0f;
+			verts[Cells[c].Corner[2] * 13 + 10] = 1.0f;
+			verts[Cells[c].Corner[3] * 13 + 10] = 1.0f;
 		}
 	}
 	VertexBuffer->Unlock();

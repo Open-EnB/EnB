@@ -41,7 +41,7 @@ Unknown49F200Class *Unknown_49F200()
 	return &rewards;
 }
 
-const BuddyRewardStruct &Unknown49F200Class::Unknown_49F270(int level)
+const BuddyRewardStruct &Unknown49F200Class::Get_Reward_For_Level(int level)
 {
 	if (level == 0) {
 		return Rewards[0];
@@ -61,7 +61,7 @@ std::vector<BuddyRewardStruct> Unknown49F200Class::Unknown_49F300(int points_spe
 		return rewards;
 	}
 	for (int i = 1; i <= points; i++) {
-		BuddyRewardStruct reward = Unknown_49F270(points_spent + i);
+		BuddyRewardStruct reward = Get_Reward_For_Level(points_spent + i);
 		rewards.push_back(reward);
 	}
 	return rewards;

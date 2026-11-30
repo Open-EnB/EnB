@@ -168,7 +168,7 @@ void UISpaceLightsClass::Set_Defaults()
 void UISpaceLightsClass::Unknown_586940()
 {
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
-	if (main_view && main_view->Orbitals->Unknown_4F37C0(NULL)) {
+	if (main_view && main_view->Orbitals->Load_Lights(NULL)) {
 		for (int i = 0; i < 5; i++) {
 			Vector4 light = main_view->Orbitals->Get_Light_Color(i);
 			Color[i].X = light.X;
@@ -201,9 +201,9 @@ void UISpaceLightsClass::Restore_Lights()
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view) {
 		for (int i = 0; i < 5; i++) {
-			main_view->Orbitals->Unknown_4F5100(i, Vector4(Color[i].X, Color[i].Y, Color[i].Z, Intensity[i]));
+			main_view->Orbitals->Set_Light_Color(i, Vector4(Color[i].X, Color[i].Y, Color[i].Z, Intensity[i]));
 			main_view->Orbitals->Unknown_4F51C0(i, Position[i]);
-			main_view->Orbitals->Unknown_4F5160(i, Vector3(Offset[i].X - 0.95f, Offset[i].Y - 0.95f, Offset[i].Z - 0.95f));
+			main_view->Orbitals->Set_Light_Offset(i, Vector3(Offset[i].X - 0.95f, Offset[i].Y - 0.95f, Offset[i].Z - 0.95f));
 		}
 	}
 }
@@ -227,9 +227,9 @@ void UISpaceLightsClass::Update_Sliders()
 		Intensity[Current] = Slider[3]->Get_Value();
 		int index = Current;
 		Vector4 light(Color[Current].X, Color[Current].Y, Color[Current].Z, Intensity[Current]);
-		main_view->Orbitals->Unknown_4F5100(index, light);
+		main_view->Orbitals->Set_Light_Color(index, light);
 		Vector3 offset(Offset[Current].X - 0.95f, Offset[Current].Y - 0.95f, Offset[Current].Z - 0.95f);
-		main_view->Orbitals->Unknown_4F5160(index, offset);
+		main_view->Orbitals->Set_Light_Offset(index, offset);
 		for (i = 0; i < 4; i++) {
 			SliderValue[i] = Slider[i]->Get_Value();
 		}
@@ -301,7 +301,7 @@ void UISpaceLightsClass::Update_Color_Pad()
 		if (main_view) {
 			int index = Current;
 			Vector4 light(Color[Current].X, Color[Current].Y, Color[Current].Z, Intensity[Current]);
-			main_view->Orbitals->Unknown_4F5100(index, light);
+			main_view->Orbitals->Set_Light_Color(index, light);
 			main_view->Orbitals->Unknown_4F51C0(index, Position[Current]);
 		}
 	} else {

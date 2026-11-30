@@ -11,7 +11,7 @@
 
 
 // @0x458C10
-Unknown458C10Class::Unknown458C10Class(RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, const char *texture, bool a, bool b, ShaderClass shader) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, const char *texture, bool a, bool b, ShaderClass shader) :
 	RenderStateClass(list, id, link_id, flags),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(two_sided),
@@ -32,7 +32,7 @@ Unknown458C10Class::Unknown458C10Class(RenderStateListClass *list, int id, int l
 }
 
 // @0x458DD0
-Unknown458C10Class::Unknown458C10Class(RenderStateListClass *list, const Unknown458C10Class &source) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, const RenderStateEffectPassClass &source) :
 	RenderStateClass(list, source),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(source.TwoSided),
@@ -47,7 +47,7 @@ Unknown458C10Class::Unknown458C10Class(RenderStateListClass *list, const Unknown
 }
 
 // @0x458F10
-Unknown458C10Class::~Unknown458C10Class()
+RenderStateEffectPassClass::~RenderStateEffectPassClass()
 {
 	if (MaterialPass != NULL) {
 		MaterialPass->Release_Ref();
@@ -56,26 +56,26 @@ Unknown458C10Class::~Unknown458C10Class()
 }
 
 // @0x458FA0
-RenderStateClass *Unknown458C10Class::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateEffectPassClass::Unknown_04(RenderStateListClass *list)
 {
-	return new Unknown458C10Class(list, *this);
+	return new RenderStateEffectPassClass(list, *this);
 }
 
 // @0x459030
-void Unknown458C10Class::Unknown_14(RsTrackClass *owner)
+void RenderStateEffectPassClass::Unknown_14(RsTrackClass *owner)
 {
 	Unknown_457E10();
 	Flags &= ~0x80;
 }
 
 // @0x459060
-void Unknown458C10Class::Unknown_18(RsTrackClass *owner)
+void RenderStateEffectPassClass::Unknown_18(RsTrackClass *owner)
 {
 	Unknown_457E90();
 }
 
 // @0x459080
-void Unknown458C10Class::Unknown_28(int a, int b)
+void RenderStateEffectPassClass::Unknown_28(int a, int b)
 {
 	RenderInfoClass &rinfo = *(RenderInfoClass *)b;
 	rinfo.Push_Material_Pass(MaterialPass);
@@ -85,7 +85,7 @@ void Unknown458C10Class::Unknown_28(int a, int b)
 }
 
 // @0x4590F0
-void Unknown458C10Class::Unknown_2C(int a, int b)
+void RenderStateEffectPassClass::Unknown_2C(int a, int b)
 {
 	RenderInfoClass &rinfo = *(RenderInfoClass *)b;
 	rinfo.Pop_Override_Flags();
@@ -93,20 +93,20 @@ void Unknown458C10Class::Unknown_2C(int a, int b)
 }
 
 // @0x459120
-void Unknown458C10Class::Unknown_459120(TextureMapperClass *mapper)
+void RenderStateEffectPassClass::Unknown_459120(TextureMapperClass *mapper)
 {
 	MaterialPass->Peek_Material()->Set_Mapper(mapper);
 }
 
 // @0x459170
-TextureMapperClass *Unknown458C10Class::Unknown_459170()
+TextureMapperClass *RenderStateEffectPassClass::Unknown_459170()
 {
 	return MaterialPass->Peek_Material()->Get_Mapper();
 }
 
 // @0x4591A0
-Unknown4591A0Class::Unknown4591A0Class(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, const char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
-	Unknown458C10Class(list, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader),
+RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, const char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
+	RenderStateEffectPassClass(list, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader),
 	CurrentTime(0.0f),
 	NextID(next_id),
 	NextRenderState(NULL)
@@ -128,13 +128,13 @@ Unknown4591A0Class::Unknown4591A0Class(RenderStateListClass *list, int id, int l
 }
 
 // @0x459340
-Unknown4591A0Class::~Unknown4591A0Class()
+RenderStateScrollingEffectPassClass::~RenderStateScrollingEffectPassClass()
 {
 }
 
 // @0x4593D0
-Unknown4591A0Class::Unknown4591A0Class(RenderStateListClass *list, const Unknown4591A0Class &source) :
-	Unknown458C10Class(list, source),
+RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, const RenderStateScrollingEffectPassClass &source) :
+	RenderStateEffectPassClass(list, source),
 	CurrentTime(source.CurrentTime),
 	TimeRate(source.TimeRate),
 	StartV(source.StartV),
@@ -145,7 +145,7 @@ Unknown4591A0Class::Unknown4591A0Class(RenderStateListClass *list, const Unknown
 }
 
 // @0x459440
-void Unknown4591A0Class::Unknown_18(RsTrackClass *owner)
+void RenderStateScrollingEffectPassClass::Unknown_18(RsTrackClass *owner)
 {
 	Unknown_457E90();
 	CurrentTime = 0.0f;
@@ -243,25 +243,25 @@ void Unknown4591A0Class::Unknown_18(RsTrackClass *owner)
 
 
 // @0x459630
-RenderStateClass *Unknown4591A0Class::Unknown_459630()
+RenderStateClass *RenderStateScrollingEffectPassClass::Get_Next_Render_State()
 {
 	if (NextID == -1) {
 		return NULL;
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Unknown_45A7E0(NextID);
+		NextRenderState = List->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return NextRenderState;
 }
 
 // @0x459470
-void Unknown4591A0Class::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateScrollingEffectPassClass::Unknown_30(RsTrackClass *owner, float seconds)
 {
 	float new_time = CurrentTime + seconds * TimeRate;
 	if (new_time >= 1.0f) {
 		float remaining = seconds - (1.0f - CurrentTime) / TimeRate;
-		Unknown_4584B0(owner, remaining, Unknown_459630());
+		Unknown_4584B0(owner, remaining, Get_Next_Render_State());
 		if (Flags & 0x10) {
 			if (!(Flags & 0x44)) {
 				new_time = (float)(new_time - floor(new_time));
@@ -277,16 +277,16 @@ void Unknown4591A0Class::Unknown_30(RsTrackClass *owner, float seconds)
 }
 
 // @0x459590
-void Unknown4591A0Class::Unknown_34(float seconds)
+void RenderStateScrollingEffectPassClass::Unknown_34(float seconds)
 {
 	CurrentTime = seconds * TimeRate;
 }
 
 // @0x4595B0
-void Unknown4591A0Class::Unknown_3C()
+void RenderStateScrollingEffectPassClass::Unknown_3C()
 {
 	if (Flags & 1) {
-		RenderStateClass *next = Unknown_459630();
+		RenderStateClass *next = Get_Next_Render_State();
 		if (next != NULL) {
 			next->Unknown_3C();
 		}
@@ -297,4 +297,4 @@ void Unknown4591A0Class::Unknown_3C()
 
 // EFFECT_PASS_TYPE's names (rs_track.h; .data 0xB70E40, their strings after them, then this file's
 // 'NextRenderState' and __FILE__): rs_list.cpp's 0x45B550 reads them
-char *Unknown_B70E40[] = { "Axial", "Silhouette", "Environment", "Screen", NULL };
+char *EffectPassTypeNames[] = { "Axial", "Silhouette", "Environment", "Screen", NULL };

@@ -36,7 +36,7 @@ public:
 
 	void Initialize();							// 0x8B2230 listens, installs the server (assert 'Get_Internal_Server_Protocol() == NULL')  // NAME 5: thunk order probable, binary.md 5.11
 
-	MessageServerProtocolClass Server;						// +0x0C  // NAME 2: what it holds
+	MessageServerProtocolClass Server;						// +0x0C  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif //__MSGSERV_H

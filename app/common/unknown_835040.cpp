@@ -72,7 +72,7 @@ char *Value_To_String(char *buf, int size, EffectGeneratorUsageBF value)
 	if (text.size() == 0) {
 		return(NULL);
 	}
-	return(Bounded_Strcpy(buf, size, text.c_str()));
+	return(Safe_Strncpy(buf, size, text.c_str()));
 }
 
 // A word's bits or'ed (the client's |= loads each word pair before it stores, as through this reference)

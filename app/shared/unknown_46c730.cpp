@@ -42,7 +42,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern DisplacementMapLandClass *Unknown_BDC0D8;	// NAME 1: unknown
+extern DisplacementMapLandClass *TheDisplacementMapLand;	// NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 
@@ -229,9 +229,9 @@ void LandClass::Compute_Lighting(void)
 		for (unsigned int j = UpdateMin.J; j < (unsigned int)UpdateMax.J; j++) {
 			for (unsigned int i = UpdateMin.I; i < (unsigned int)UpdateMax.I; i++) {
 				n = Field->Get_Size() * j + i;
-				horizon = Unknown1E8[n];
+				horizon = HorizonWest[n];
 				if (low > horizon) {
-					LightmapPixels[n] = NormalColors[Unknown1E4[n]];
+					LightmapPixels[n] = NormalColors[NormalIndices[n]];
 					color = (unsigned char *)&LightmapPixels[n];
 					unsigned int r = (unsigned char)((Unknown1F0[n] * sky[2]) >> 8) + color[2];
 					unsigned int g = (unsigned char)((Unknown1F4[n] * sky[1]) >> 8) + color[1];
@@ -245,7 +245,7 @@ void LandClass::Compute_Lighting(void)
 					color[3] = 0xFF;
 				} else if (high > horizon) {
 					float t = (float)(int)(high - horizon) * step;
-					LightmapPixels[n] = NormalColors[Unknown1E4[n]];
+					LightmapPixels[n] = NormalColors[NormalIndices[n]];
 					color = (unsigned char *)&LightmapPixels[n];
 					unsigned int r = (unsigned int)((float)(unsigned char)((Unknown1F0[n] * sky[2]) >> 8) + (float)color[2] * t);
 					unsigned int g = (unsigned int)((float)(unsigned char)((Unknown1F4[n] * sky[1]) >> 8) + (float)color[1] * t);
@@ -274,9 +274,9 @@ void LandClass::Compute_Lighting(void)
 		for (unsigned int j = UpdateMin.J; j < (unsigned int)UpdateMax.J; j++) {
 			for (unsigned int i = UpdateMin.I; i < (unsigned int)UpdateMax.I; i++) {
 				n = Field->Get_Size() * j + i;
-				horizon = Unknown1EC[n];
+				horizon = HorizonEast[n];
 				if (low > horizon) {
-					LightmapPixels[n] = NormalColors[Unknown1E4[n]];
+					LightmapPixels[n] = NormalColors[NormalIndices[n]];
 					color = (unsigned char *)&LightmapPixels[n];
 					unsigned int r = (unsigned char)((Unknown1F0[n] * sky[2]) >> 8) + color[2];
 					unsigned int g = (unsigned char)((Unknown1F4[n] * sky[1]) >> 8) + color[1];
@@ -290,7 +290,7 @@ void LandClass::Compute_Lighting(void)
 					color[3] = 0xFF;
 				} else if (high > horizon) {
 					float t = (float)(int)(high - horizon) * step;
-					LightmapPixels[n] = NormalColors[Unknown1E4[n]];
+					LightmapPixels[n] = NormalColors[NormalIndices[n]];
 					color = (unsigned char *)&LightmapPixels[n];
 					unsigned int r = (unsigned int)((float)(unsigned char)((Unknown1F0[n] * sky[2]) >> 8) + (float)color[2] * t);
 					unsigned int g = (unsigned int)((float)(unsigned char)((Unknown1F4[n] * sky[1]) >> 8) + (float)color[1] * t);
@@ -382,12 +382,12 @@ void LandClass::Apply_Colors(void)
 }
 
 // NAME 2: the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC)
-static const float LandDirectionX[8] = { 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f, 0.29289323f, 0.70710677f };
+static const float LandDirectionX[8] = { 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f, 0.29289323f, 0.70710677f };	// NAME 3 agree qwen+sonnet
 static const float LandDirectionY[8] = { 0.29289323f, 0.70710677f, 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f };
 
 // NAME 2: a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30:
 // 16 bits). Inlined everywhere; the client keeps their unreferenced out-of-line copies
-unsigned char Pack_Slope8(float slope)
+unsigned char Pack_Slope8(float slope)	// NAME 3 agree qwen+sonnet
 {
 	unsigned char code;
 	if (slope >= 248.0f) {
@@ -671,7 +671,7 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c6 = Vector3::Cross_Product(v02, v01);
 			Vector3 c7 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c0 + c1 + c2 + c3 + c4 + c5 + c6 + c7);
-			Unknown1E4[index] = Nearest_Normal(n);
+			NormalIndices[index] = Nearest_Normal(n);
 			index += size - 1;
 		}
 		index = (size - 1) * size;
@@ -707,9 +707,9 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c9 = Vector3::Cross_Product(v02, v01);
 			Vector3 c8 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c8 + c9);
-			Unknown1E4[index++] = Nearest_Normal(n);
+			NormalIndices[index++] = Nearest_Normal(n);
 			Land_Normalize(n, c10 + c11);
-			Unknown1E4[index++] = Nearest_Normal(n);
+			NormalIndices[index++] = Nearest_Normal(n);
 		}
 		index = (size - 1) * size + 1;
 	}
@@ -745,9 +745,9 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c15 = Vector3::Cross_Product(v22, v12);
 			Vector3 c14 = Vector3::Cross_Product(v12, v02);
 			Land_Normalize(n, c12 + c13);
-			Unknown1E4[index] = Nearest_Normal(n);
+			NormalIndices[index] = Nearest_Normal(n);
 			Land_Normalize(n, c14 + c15);
-			Unknown1E4[index + size] = Nearest_Normal(n);
+			NormalIndices[index + size] = Nearest_Normal(n);
 			index += size - 1;
 		}
 		index += 3 - size * 2;
@@ -789,13 +789,13 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c20 = Vector3::Cross_Product(v02, v01);
 			Vector3 c16 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c16 + c17);
-			Unknown1E4[index] = Nearest_Normal(n);
+			NormalIndices[index] = Nearest_Normal(n);
 			Land_Normalize(n, c18 + c19);
-			Unknown1E4[index + 1] = Nearest_Normal(n);
+			NormalIndices[index + 1] = Nearest_Normal(n);
 			Land_Normalize(n, c20 + c21);
-			Unknown1E4[index + size] = Nearest_Normal(n);
+			NormalIndices[index + size] = Nearest_Normal(n);
 			Land_Normalize(n, c22 + c23);
-			Unknown1E4[index + size + 1] = Nearest_Normal(n);
+			NormalIndices[index + size + 1] = Nearest_Normal(n);
 			index += 2;
 		}
 		index += size + 1;
@@ -845,10 +845,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j3 = i3 + k3;
 	{
 		unsigned short avg[2];
-		unsigned short *ec = Unknown1EC;
+		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
 		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
@@ -859,7 +859,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		h[6] = (unsigned char)(((unsigned int)b[j0] + (unsigned int)b[j1] + (unsigned int)b[j2] + (unsigned int)b[j3]) >> 2);
 		h[7] = (unsigned char)(((unsigned int)a[j0 + 2] + (unsigned int)a[j1 + 2] + (unsigned int)a[j2 + 2] + (unsigned int)a[j3 + 2]) >> 2);
 		Get_Vertex_Color(0, 0, color);
-		Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+		Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 		n++;
 	}
 	i0 += 2;
@@ -869,10 +869,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	for (x = 1; x < size - 1; x++) {
 		{
 			unsigned short avg[2];
-			unsigned short *ec = Unknown1EC;
+			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
 			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
@@ -883,7 +883,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			h[6] = (unsigned char)(((unsigned int)b[j1] + (unsigned int)b[j0]) >> 1);
 			h[7] = (unsigned char)(((unsigned int)a[j1 + 2] + (unsigned int)a[j0 + 2]) >> 1);
 			Get_Vertex_Color(x, 0, color);
-			Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
 		i0 += 2;
@@ -899,10 +899,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j3 = i3 + k3;
 	{
 		unsigned short avg[2];
-		unsigned short *ec = Unknown1EC;
+		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
 		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
@@ -913,7 +913,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		h[6] = (unsigned char)(((unsigned int)b[j0] + (unsigned int)b[j1] + (unsigned int)b[j2] + (unsigned int)b[j3]) >> 2);
 		h[7] = (unsigned char)(((unsigned int)a[j0 + 2] + (unsigned int)a[j1 + 2] + (unsigned int)a[j2 + 2] + (unsigned int)a[j3 + 2]) >> 2);
 		Get_Vertex_Color(size - 1, 0, color);
-		Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+		Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 		n++;
 	}
 	// the inner rows: the first and last columns average with each other, the rest is the cell's own
@@ -926,10 +926,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		j2 = i2 + k2;
 		{
 			unsigned short avg[2];
-			unsigned short *ec = Unknown1EC;
+			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i2] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
 			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
@@ -940,14 +940,14 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			h[6] = (unsigned char)(((unsigned int)b[j2] + (unsigned int)b[j1]) >> 1);
 			h[7] = (unsigned char)(((unsigned int)a[j2 + 2] + (unsigned int)a[j1 + 2]) >> 1);
 			Get_Vertex_Color(0, y, color);
-			Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
 		i1 += 2;
 		j1 += 3;
 		for (x = 1; x < size - 1; x++) {
-			Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1])) * HORIZON_SCALE_1);
-			Unknown1EC[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1 + 1])) * HORIZON_SCALE_1);
+			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1])) * HORIZON_SCALE_1);
+			HorizonEast[n] = (unsigned short)(atan(Unpack_Slope16(hz[i1 + 1])) * HORIZON_SCALE_1);
 			h[0] = (unsigned char)(hz[i1] >> 8);
 			h[1] = (unsigned char)(hz[i1 + 1] >> 8);
 			h[2] = a[j1 + 1];
@@ -957,7 +957,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			h[6] = b[j1];
 			h[7] = a[j1 + 2];
 			Get_Vertex_Color(x, y, color);
-			Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 			i1 += 2;
 			j1 += 3;
@@ -967,10 +967,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		j2 = i2 + k2;
 		{
 			unsigned short avg[2];
-			unsigned short *ec = Unknown1EC;
+			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i2] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
 			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
@@ -981,7 +981,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			h[6] = (unsigned char)(((unsigned int)b[j2] + (unsigned int)b[j1]) >> 1);
 			h[7] = (unsigned char)(((unsigned int)a[j2 + 2] + (unsigned int)a[j1 + 2]) >> 1);
 			Get_Vertex_Color(size - 1, y, color);
-			Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
 	}
@@ -1000,10 +1000,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j3 = i3 + k3;
 	{
 		unsigned short avg[2];
-		unsigned short *ec = Unknown1EC;
+		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
 		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
@@ -1014,7 +1014,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		h[6] = (unsigned char)(((unsigned int)b[j0] + (unsigned int)b[j1] + (unsigned int)b[j2] + (unsigned int)b[j3]) >> 2);
 		h[7] = (unsigned char)(((unsigned int)a[j0 + 2] + (unsigned int)a[j1 + 2] + (unsigned int)a[j2 + 2] + (unsigned int)a[j3 + 2]) >> 2);
 		Get_Vertex_Color(0, size - 1, color);
-		Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+		Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 		n++;
 	}
 	i0 += 2;
@@ -1024,10 +1024,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	for (x = 1; x < size - 1; x++) {
 		{
 			unsigned short avg[2];
-			unsigned short *ec = Unknown1EC;
+			unsigned short *ec = HorizonEast;
 			avg[0] = (unsigned short)(((unsigned int)hz[i0] + (unsigned int)hz[i1]) >> 1);
 			avg[1] = (unsigned short)(((unsigned int)hz[i0 + 1] + (unsigned int)hz[i1 + 1]) >> 1);
-			Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
+			HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_2);
 			ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_2);
 			h[0] = (unsigned char)(avg[0] >> 8);
 			h[1] = (unsigned char)(avg[1] >> 8);
@@ -1038,7 +1038,7 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 			h[6] = (unsigned char)(((unsigned int)b[j1] + (unsigned int)b[j0]) >> 1);
 			h[7] = (unsigned char)(((unsigned int)a[j1 + 2] + (unsigned int)a[j0 + 2]) >> 1);
 			Get_Vertex_Color(x, size - 1, color);
-			Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+			Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 			n++;
 		}
 		i0 += 2;
@@ -1054,10 +1054,10 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 	j3 = i3 + k3;
 	{
 		unsigned short avg[2];
-		unsigned short *ec = Unknown1EC;
+		unsigned short *ec = HorizonEast;
 		avg[0] = (unsigned short)(((unsigned int)hz[i3] + (unsigned int)hz[i2] + (unsigned int)hz[i1] + (unsigned int)hz[i0]) >> 2);
 		avg[1] = (unsigned short)(((unsigned int)hz[i3 + 1] + (unsigned int)hz[i2 + 1] + (unsigned int)hz[i1 + 1] + (unsigned int)hz[i0 + 1]) >> 2);
-		Unknown1E8[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
+		HorizonWest[n] = (unsigned short)(atan(Unpack_Slope16(avg[0])) * HORIZON_SCALE_4);
 		ec[n] = (unsigned short)(atan(Unpack_Slope16(avg[1])) * HORIZON_SCALE_4);
 		h[0] = (unsigned char)(avg[0] >> 8);
 		h[1] = (unsigned char)(avg[1] >> 8);
@@ -1068,13 +1068,13 @@ void LandClass::Unknown_470F80(unsigned char *a, unsigned char *b, unsigned char
 		h[6] = (unsigned char)(((unsigned int)b[j0] + (unsigned int)b[j1] + (unsigned int)b[j2] + (unsigned int)b[j3]) >> 2);
 		h[7] = (unsigned char)(((unsigned int)a[j0 + 2] + (unsigned int)a[j1 + 2] + (unsigned int)a[j2 + 2] + (unsigned int)a[j3 + 2]) >> 2);
 		Get_Vertex_Color(size - 1, size - 1, color);
-		Unknown_472F80(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, Unknown1E4[n], color);
+		Compute_Sky_Light(&Unknown1F0[n], &Unknown1F4[n], &Unknown1F8[n], h, NormalIndices[n], color);
 		n++;
 	}
 }
 
 // NOT EXACT: literal (13 masked rows: the direction loop's x87 stack, the client copies nz and ny where ours copies w.Y and exchanges w.X; attempts.csv 0x472F80)
-void LandClass::Unknown_472F80(unsigned char *red, unsigned char *green, unsigned char *blue,
+void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsigned char *blue,
 	unsigned char *horizons, unsigned char normal, const Vector3 &color)
 {
 	// 1 / sin(67.5), 1 / sin(22.5) degrees: per direction 2..5, the step's length over the cell
@@ -1181,8 +1181,8 @@ void LandClass::Compute_Horizons(INIClass &ini)
 	Unknown_470F80(a, b, c);
 	for (index = 0; index < (int)Field->Get_Count(); index++) {
 		if (mask[index] != 0) {
-			Unknown1E8[index] = 0xFFFF;
-			Unknown1EC[index] = 0xFFFF;
+			HorizonWest[index] = 0xFFFF;
+			HorizonEast[index] = 0xFFFF;
 		}
 	}
 	memcpy(field_heights, heights, Field->Get_Count() * 2);
@@ -1368,9 +1368,9 @@ bool LandClass::Load_PLD(const char *filename)
 	if (file != NULL) {
 		unsigned int count = 0;
 		if (fread(&count, 4, 1, file) == 1 && count == Field->Get_Count()
-			&& fread(Unknown1E4, 1, count, file) == count
-			&& fread(Unknown1E8, 2, count, file) == count
-			&& fread(Unknown1EC, 2, count, file) == count
+			&& fread(NormalIndices, 1, count, file) == count
+			&& fread(HorizonWest, 2, count, file) == count
+			&& fread(HorizonEast, 2, count, file) == count
 			&& fread(Unknown1F0, 1, count, file) == count
 			&& fread(Unknown1F4, 1, count, file) == count
 			&& fread(Unknown1F8, 1, count, file) == count
@@ -1389,9 +1389,9 @@ void LandClass::Save_PLD(const char *filename)
 	if (file != NULL) {
 		unsigned int count = Field->Get_Count();
 		if (fwrite(&count, 4, 1, file) == 1
-			&& fwrite(Unknown1E4, 1, count, file) == count
-			&& fwrite(Unknown1E8, 2, count, file) == count
-			&& fwrite(Unknown1EC, 2, count, file) == count
+			&& fwrite(NormalIndices, 1, count, file) == count
+			&& fwrite(HorizonWest, 2, count, file) == count
+			&& fwrite(HorizonEast, 2, count, file) == count
 			&& fwrite(Unknown1F0, 1, count, file) == count
 			&& fwrite(Unknown1F4, 1, count, file) == count
 			&& fwrite(Unknown1F8, 1, count, file) == count) {

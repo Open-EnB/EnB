@@ -2,7 +2,7 @@
 #include "co_subtypes.h"
 #include "client.h"
 
-extern int Unknown_BE350C;	// NAME 1: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
 
 // 0x70DBC0
 ClientProximityObjectClass::ClientProximityObjectClass(ClientClass *client, int type, unsigned id) :
@@ -74,31 +74,31 @@ float ClientProximityObjectClass::Unknown_Dyn44()
 // 0x70DE80
 Vector3 ClientProximityObjectClass::Get_Position()
 {
-	return(Transforms[Unknown_BE350C ^ 1].Get_Translation());
+	return(Transforms[Frame_Toggle ^ 1].Get_Translation());
 }
 
 // 0x70DEC0
 Vector3 ClientProximityObjectClass::Unknown_Dyn4C()
 {
-	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector());
 }
 
 // 0x70DF00
 Matrix3D ClientProximityObjectClass::Unknown_Dyn50()
 {
-	return(Transforms[Unknown_BE350C ^ 1]);
+	return(Transforms[Frame_Toggle ^ 1]);
 }
 
 // 0x70DF90
 Vector3 ClientProximityObjectClass::Unknown_Dyn54()
 {
-	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector());
 }
 
 // 0x70DFD0
 float ClientProximityObjectClass::Unknown_Dyn58()
 {
-	return(Transforms[Unknown_BE350C ^ 1].Get_X_Vector().Length());
+	return(Transforms[Frame_Toggle ^ 1].Get_X_Vector().Length());
 }
 
 // 0x70E040
@@ -120,7 +120,7 @@ ClientProximityObjectClass::~ClientProximityObjectClass()
 // 0x70E150
 void ClientProximityObjectClass::Unknown_20()
 {
-	Matrix3D &tm = Transforms[Unknown_BE350C];
+	Matrix3D &tm = Transforms[Frame_Toggle];
 	tm = Unknown_4C();
 	ClientObjectClass::Unknown_20();
 }

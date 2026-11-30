@@ -10,39 +10,39 @@
 
 // 0x4BCA80
 MessageServerProtocolClass::MessageServerProtocolClass() :
-	Unknown00(NULL),
+	TCPManager(NULL),
 	Unknown1C(0),
-	Unknown38(false)
+	UseLock(false)
 {
-	Unknown00 = new TCPMgr;
+	TCPManager = new TCPMgr;
 }
 
 // 0x4BCB50
 MessageServerProtocolClass::~MessageServerProtocolClass()
 {
-	delete Unknown00;
+	delete TCPManager;
 }
 
 // 0x4BCCB0
 void MessageServerProtocolClass::Unknown_4BCCB0()
 {
 	for (uint16 port = 9999; port <= 10009; port++) {
-		if (Unknown00->addListener(0, port, FALSE) == TRUE) {
+		if (TCPManager->addListener(0, port, FALSE) == TRUE) {
 			return;
 		}
 	}
 }
 
 // 0x4BCCF0
-void MessageServerProtocolClass::Unknown_4BCCF0(bool value)
+void MessageServerProtocolClass::Set_Thread_Safe(bool value)
 {
-	Unknown38 = value;
+	UseLock = value;
 }
 
 // 0x4BCD10
-int MessageServerProtocolClass::Unknown_4BCD10()
+int MessageServerProtocolClass::Get_Client_Count()
 {
-	return Unknown04.length();
+	return Clients.length();
 }
 
 
@@ -60,22 +60,22 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 	int j;
 	int n;
 	time_t now = time(NULL);
-	if (Unknown38) {
-		Unknown20.lock();
+	if (UseLock) {
+		Lock.lock();
 	}
-	clients = Unknown04.length();
+	clients = Clients.length();
 	if (now != Unknown1C) {
 		Unknown1C = now;
-		while (Unknown00->getIncomingConnection(&con, 0, 0)) {
-			Unknown00->setBufferedWrites(con, TRUE);
+		while (TCPManager->getIncomingConnection(&con, 0, 0)) {
+			TCPManager->setBufferedWrites(con, TRUE);
 			MessageServerProtocolEntryStruct entry;
 			entry.Connection = con;
-			Unknown04.addTail(entry);
+			Clients.addTail(entry);
 		}
-		clients = Unknown04.length();
+		clients = Clients.length();
 		j = 0;
 		for (i = 0; i < clients; i++) {
-			if (!Unknown04.getPointer(&client, j)) {
+			if (!Clients.getPointer(&client, j)) {
 				break;
 			}
 			for (n = client->Connection->read((uint8 *)buffer, 255, 0); n > 0; n = client->Connection->read((uint8 *)buffer, 255, 0)) {
@@ -87,7 +87,7 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 				}
 				Wstring text;
 				text.set(buffer);
-				if (filter.Unknown_4BE7A0(text)) {
+				if (filter.Parse(text)) {
 					ArrayList<MessageFilterClass> &filters = client->Filters;
 					if (filter.Type == 0xFFFFFF) {
 						filters.clear();
@@ -100,10 +100,10 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 				client->Connection->unread((uint8 *)buffer + strlen(buffer) + 1, n - strlen(buffer) - 1);
 			}
 			if (n == 0) {
-				Unknown00->setBufferedWrites(client->Connection, FALSE);
+				TCPManager->setBufferedWrites(client->Connection, FALSE);
 				client->Connection->close(TRUE);
 				delete client->Connection;
-				Unknown04.remove(j);
+				Clients.remove(j);
 			} else {
 				j++;
 			}
@@ -115,16 +115,16 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 		Wstring text;
 		message->To_String(text);
 		for (j = 0; j < clients; j++) {
-			Unknown04.getPointer(&client, j);
+			Clients.getPointer(&client, j);
 			if (Unknown_4BD3F0(client, message)) {
 				client->Connection->write((uint8 *)text.get(), text.length() + 1, 0);
 			}
 		}
 	}
 	Messages.clear();
-	Unknown00->pumpWriters();
-	if (Unknown38) {
-		Unknown20.unlock();
+	TCPManager->pumpWriters();
+	if (UseLock) {
+		Lock.unlock();
 	}
 }
 
@@ -136,7 +136,7 @@ bit8 MessageServerProtocolClass::Unknown_4BD3F0(MessageServerProtocolEntryStruct
 		for (int i = 0; i < count; i++) {
 			MessageFilterClass *filter;
 			client->Filters.getPointer(&filter, i);
-			if ((client->Mask & message->Level) != 0 && filter->Unknown_4BE2C0(message) == TRUE) {
+			if ((client->Mask & message->Level) != 0 && filter->Passes(message) == TRUE) {
 				return(TRUE);
 			}
 		}
@@ -145,7 +145,7 @@ bit8 MessageServerProtocolClass::Unknown_4BD3F0(MessageServerProtocolEntryStruct
 }
 
 // 0x4BD470
-void MessageServerProtocolClass::Unknown_4BD470(int level, Wstring &sender, Wstring &file, int line, int x, int y, Wstring &text)
+void MessageServerProtocolClass::Add_Message(int level, Wstring &sender, Wstring &file, int line, int x, int y, Wstring &text)
 {
 	char *name = file.get();
 	char *next;
@@ -164,12 +164,12 @@ void MessageServerProtocolClass::Unknown_4BD470(int level, Wstring &sender, Wstr
 	message.Time = time(NULL);
 	message.X = x;
 	message.Y = y;
-	if (Unknown38) {
-		Unknown20.lock();
+	if (UseLock) {
+		Lock.lock();
 	}
 	Messages.addTail(message);
-	if (Unknown38) {
-		Unknown20.unlock();
+	if (UseLock) {
+		Lock.unlock();
 	}
 }
 

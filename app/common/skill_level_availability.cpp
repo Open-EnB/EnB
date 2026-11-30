@@ -52,9 +52,9 @@ bool String_To_Value(const char *buf, ClassQualification *class_qualification)
 // 0x84A4C0
 char *Value_To_String(char *buf, int size, ClassQualification class_qualification)
 {
-	FAIL_IF(class_qualification < 0) return(Bounded_Strcpy(buf, size, "NotFound"));
-	FAIL_IF(class_qualification >= sizeof(_ClassQualificationNames)/sizeof(const char *)) return(Bounded_Strcpy(buf, size, "NotFound"));
-	return(Bounded_Strcpy(buf, size, _ClassQualificationNames[class_qualification]));
+	FAIL_IF(class_qualification < 0) return(Safe_Strncpy(buf, size, "NotFound"));
+	FAIL_IF(class_qualification >= sizeof(_ClassQualificationNames)/sizeof(const char *)) return(Safe_Strncpy(buf, size, "NotFound"));
+	return(Safe_Strncpy(buf, size, _ClassQualificationNames[class_qualification]));
 }
 
 
@@ -69,7 +69,7 @@ char *Value_To_String(char *buf, int size, const SkillLevelAvailabilityStruct &v
 	char tmp[256];
 	sprintf(tmp, "%d,%d,%d,%d", value.I00, value.I04, value.I08, value.I0C);
 	G_ASSERT((int)strlen(tmp) < size);
-	return(Bounded_Strcpy(buf, size, tmp));
+	return(Safe_Strncpy(buf, size, tmp));
 }
 
 // 0x84A600

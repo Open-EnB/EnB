@@ -448,7 +448,7 @@ char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 	if (text.length() == 0) {
 		result = Value_To_String(buf, size, (UnknownB013ECEnum)MODE_NONE);
 	} else {
-		Bounded_Strcpy(buf, size, text.c_str());
+		Safe_Strncpy(buf, size, text.c_str());
 		result = buf;
 	}
 	return(result);

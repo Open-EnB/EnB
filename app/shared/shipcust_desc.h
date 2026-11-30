@@ -113,12 +113,12 @@ public:
 	}
 	void Set_Race(int race);							// 0x4F6210  // NAME 2: what it does
 	void Reset_Parts();									// 0x4F6230: the race's default settings  // NAME 2: what it does
-	void Set_Profession(int profession);				// 0x4F62F0: with the race's hull and wing  // NAME 2: what it does
+	void Set_Profession(int profession);				// 0x4F62F0: with the race's hull and wing  // NAME 3 agree qwen+sonnet: what it does
 
 	int Tech_Level;										// +0x08 NAME 2: its key 'TechLevel'
 	int Hull_Style;										// +0x0C NAME 2: its key 'HullStyle'
 	int Wing_Style;										// +0x10 NAME 2: its key 'WingStyle'
-	char Ship_Name[0x1A];							// +0x14 (0x620E40 copies the full array once)  // NAME 2: its key 'ShipName'
+	char Ship_Name[0x1A];							// +0x14 (0x620E40 copies the full array once)  // NAME 3 agree qwen+sonnet: its key 'ShipName'
 
 	Vector3 Ship_Name_Color;							// +0x30 NAME 2: its key 'ShipNameColor'
 	Vector2 Unknown3C;									// +0x3C (neither written nor a key)

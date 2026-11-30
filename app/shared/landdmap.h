@@ -29,9 +29,9 @@ public:
 	protected: friend void Unknown_466E70(HeightMapClass *field, float detail_u, float detail_v); friend void Unknown_466F10(void); DisplacementMapLandClass(HeightMapClass *field, float detail_u, float detail_v);  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~DisplacementMapLandClass(void); public:  // NAME 5: thunk order confirmed, binary.md 5.11
 	void							Unknown_466F40(CameraClass &camera, int lod, const Matrix4 &scale);	// NAME 1: unknown; empty
-	void							Unknown_466F60(RenderInfoClass &rinfo);	// NAME 1: unknown; called first by Render 0x474B30
+	void							Render(RenderInfoClass &rinfo);	// NAME 3 agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30
 	void							Create_Displacement_Map(void);	// NAME 2: CreateTexture into +0x30 (0x4676D0; inlined in the ctor)
-	void							Create_Height_Texture(void);	// NAME 2: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor)
+	void							Create_Height_Texture(void);	// NAME 3 agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor)
 	void							Release_Displacement_Map(void);	// NAME 2: (0x467750; inlined in the dtor)
 	void							Release_Height_Texture(void);	// NAME 2: (0x467780; inlined in the dtor)
 	void							Read_Registry(void);	// NAME 2: reads the DMap key's four values (0x468120)
@@ -41,37 +41,37 @@ public:
 	void							Unknown_467E00(void);	// NAME 1: unknown; empty, no caller (0x467E00: a bare ret)
 	void							Unknown_467E20(void);	// NAME 1: unknown; empty, no caller (0x467E20: a bare ret)
 	void							Unknown_467E40(void);	// NAME 1: unknown; the vertex shader (+0x2C)
-	void							Release_Vertex_Shader(void);	// NAME 2: DeleteVertexShader of +0x2C (0x467FD0; inlined in the dtor)
-	DWORD							Create_Vertex_Shader(const char *source, DWORD *declaration);	// NAME 2: assembles a shader into +0x2C (0x468010; never called)
+	void							Release_Vertex_Shader(void);	// NAME 3 agree qwen+sonnet: DeleteVertexShader of +0x2C (0x467FD0; inlined in the dtor)
+	DWORD							Create_Vertex_Shader(const char *source, DWORD *declaration);	// NAME 3 agree qwen+sonnet: assembles a shader into +0x2C (0x468010; never called)
 	void							Check_Hardware(void);	// NAME 2: keeps Enabled only on a Matrox (0x102B) with pixel shader 1.3 (0x4680D0; inlined in the ctor)
 	void							Unknown_468240(CameraClass &camera, const D3DXMATRIX &scale);	// NAME 1: unknown; the planes (+0x40) from scale * view * proj
 	int							Unknown_468760(const Vector3 &center, const Vector3 &extent);	// NAME 1: unknown; 0 outside a plane, 1 crossing, 2 inside
-	void							Release_Cells(void);	// NAME 2: deletes the cells (+0x04) (0x4688F0; inlined in the dtor, 0x467A50 and 0x468920)
-	void							Unknown_468920(void);	// NAME 1: unknown; the cells (+0x04) and their bounds
+	void							Release_Cells(void);	// NAME 3 agree qwen+sonnet: deletes the cells (+0x04) (0x4688F0; inlined in the dtor, 0x467A50 and 0x468920)
+	void							Build_Cells(void);	// NAME 3 agree qwen+sonnet; was Unknown_468920: unknown; the cells (+0x04) and their bounds
 	void							Unknown_468BE0(AABoxClass &box, const Vector3 *points);	// NAME 1: unknown; the box around eight points
 	void							Unknown_468D50(void);	// NAME 1: unknown; marks the vertices of the cells inside the planes
 
-	LandUnknown466BE0CellStruct *	Unknown04;			// NAME 1: +0x04, the cells (0x468920), deleted by the dtor and 0x467A50
-	int							Unknown08;							// NAME 1: +0x08, the cell count, (size - 1) squared (0x468920)
+	LandUnknown466BE0CellStruct *	Cells;			// NAME 3 agree qwen+sonnet; was Unknown04: +0x04, the cells (0x468920), deleted by the dtor and 0x467A50
+	int							CellCount;							// NAME 3 agree qwen+sonnet; was Unknown08: +0x08, the cell count, (size - 1) squared (0x468920)
 	int							Unknown0C;							// NAME 1: +0x0C, 1 after the ctor
 	bool							Enabled;									// NAME 5: +0x10, DisplacementMappingEnabled (registry), cleared without the hardware
 	bool							Unknown11;							// NAME 1: +0x11, the land uses the object (cleared when not Enabled)
-	bool							Unknown12;
+	bool							Wireframe;	// NAME 3 agree qwen+sonnet; was Unknown12
 	int							BaseTessellationSize;				// NAME 5: +0x14, BaseTessellationSize (registry, 16)
 	int							DisplacementMapSize;					// NAME 5: +0x18, DisplacementMapSize (registry, 256)
-	HeightMapClass *		Field;									// NAME 2: +0x1C, the ctor's argument
+	HeightMapClass *		HeightMap;									// NAME 3 agree qwen+sonnet; was Field: +0x1C, the ctor's argument
 	float							TessellationRate;						// NAME 5: +0x20, TessellationRate (registry, 80000)
-	IDirect3DVertexBuffer8 *	VertexBuffer;						// NAME 2: +0x24, CreateVertexBuffer (0x467A50)
-	IDirect3DIndexBuffer8 *	IndexBuffer;							// NAME 2: +0x28, CreateIndexBuffer (0x467A50)
-	DWORD							VertexShader;							// NAME 2: +0x2C, DeleteVertexShader in the dtor
-	IDirect3DTexture8 *		DisplacementMap;						// NAME 2: +0x30, format 0x102B0001 (CreateTexture in the ctor)
-	IDirect3DTexture8 *		HeightTexture;							// NAME 2: +0x34, D3DFMT_L8, managed (D3DXCreateTexture in the ctor)
-	int							IndexCount;								// NAME 2: +0x38, (6 size - 6)(size - 1) (0x467A50)
-	int							VertexCount;							// NAME 2: +0x3C, size squared (0x467A50)
-	D3DXVECTOR4					Planes[4];							// NAME 2: +0x40, the side planes of scale * view * proj (0x468240: D3DXVECTOR4 differences, its ctor 0x468730 out of line)
-	float							FogStart;								// NAME 2: +0x80, D3DRS_FOGSTART read back by 0x466F60
-	float							FogEnd;								// NAME 2: +0x84
-	float							FogRange;								// NAME 2: +0x88, FogEnd - FogStart
+	IDirect3DVertexBuffer8 *	VertexBuffer;						// NAME 3 agree qwen+sonnet: +0x24, CreateVertexBuffer (0x467A50)
+	IDirect3DIndexBuffer8 *	IndexBuffer;							// NAME 3 agree qwen+sonnet: +0x28, CreateIndexBuffer (0x467A50)
+	DWORD							VertexShader;							// NAME 3 agree qwen+sonnet: +0x2C, DeleteVertexShader in the dtor
+	IDirect3DTexture8 *		DisplacementTexture;						// NAME 3 agree qwen+sonnet; was DisplacementMap: +0x30, format 0x102B0001 (CreateTexture in the ctor)
+	IDirect3DTexture8 *		HeightTexture;							// NAME 3 agree qwen+sonnet: +0x34, D3DFMT_L8, managed (D3DXCreateTexture in the ctor)
+	int							IndexCount;								// NAME 3 agree qwen+sonnet: +0x38, (6 size - 6)(size - 1) (0x467A50)
+	int							VertexCount;							// NAME 3 agree qwen+sonnet: +0x3C, size squared (0x467A50)
+	D3DXVECTOR4					FrustumPlanes[4];							// NAME 3 agree qwen+sonnet; was Planes: +0x40, the side planes of scale * view * proj (0x468240: D3DXVECTOR4 differences, its ctor 0x468730 out of line)
+	float							FogStart;								// NAME 3 agree qwen+sonnet: +0x80, D3DRS_FOGSTART read back by 0x466F60
+	float							FogEnd;								// NAME 3 agree qwen+sonnet: +0x84
+	float							FogRange;								// NAME 3 agree qwen+sonnet: +0x88, FogEnd - FogStart
 	float							Unknown8C;							// NAME 1: +0x8C, never written
 };
 

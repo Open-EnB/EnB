@@ -22,9 +22,9 @@ RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int
 	Unknown48(arg)
 {
 	if (bone_path != NULL && *bone_path != 0) {
-		Unknown44 = nstrdup(bone_path);
+		BonePath = nstrdup(bone_path);
 	} else {
-		Unknown44 = NULL;
+		BonePath = NULL;
 	}
 }
 
@@ -32,10 +32,10 @@ RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int
 RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, const RenderStateBoneClass &source) :
 	RenderStateRenderObjClass(list, source)
 {
-	if (source.Unknown44 != NULL && *source.Unknown44 != 0) {
-		Unknown44 = nstrdup(source.Unknown44);
+	if (source.BonePath != NULL && *source.BonePath != 0) {
+		BonePath = nstrdup(source.BonePath);
 	} else {
-		Unknown44 = NULL;
+		BonePath = NULL;
 	}
 	Unknown48 = source.Unknown48;
 }
@@ -46,9 +46,9 @@ RenderStateBoneClass::RenderStateBoneClass(const RenderStateListClass *list, int
 	Unknown48(arg)
 {
 	if (bone_path != NULL && *bone_path != 0) {
-		Unknown44 = nstrdup(bone_path);
+		BonePath = nstrdup(bone_path);
 	} else {
-		Unknown44 = NULL;
+		BonePath = NULL;
 	}
 }
 
@@ -61,8 +61,8 @@ RenderStateClass *RenderStateBoneClass::Unknown_04(RenderStateListClass *list)
 // 0x458A60
 RenderStateBoneClass::~RenderStateBoneClass()
 {
-	if (Unknown44 != NULL) {
-		delete Unknown44;
+	if (BonePath != NULL) {
+		delete BonePath;
 	}
 }
 
@@ -70,9 +70,9 @@ RenderStateBoneClass::~RenderStateBoneClass()
 void RenderStateBoneClass::Set_Bone_Name(const char *bone_path)
 {
 	if (bone_path != NULL && *bone_path != 0) {
-		Unknown44 = nstrdup(bone_path);
+		BonePath = nstrdup(bone_path);
 	} else {
-		Unknown44 = NULL;
+		BonePath = NULL;
 	}
 }
 
@@ -84,7 +84,7 @@ void RenderStateBoneClass::Unknown_14(RsTrackClass *owner)
 	if (robj != NULL) {
 		robj->Set_Hidden(false);
 	}
-	owner->Unknown_1D0((int)this, Unknown44, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
+	owner->Unknown_1D0((int)this, BonePath, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
 }
 
 // 0x458B70: deactivation: hidden, off the bone path
@@ -94,7 +94,7 @@ void RenderStateBoneClass::Unknown_18(RsTrackClass *owner)
 	RenderObjClass *robj = Peek_Render_Object();
 	if (robj != NULL) {
 		robj->Set_Hidden(true);
-		owner->Unknown_461D60(robj, Unknown44);
+		owner->Unknown_461D60(robj, BonePath);
 	}
 }
 
@@ -106,7 +106,7 @@ void RenderStateBoneClass::Unknown_1C(RsTrackClass *owner)
 	if (robj != NULL) {
 		robj->Set_Hidden(false);
 	}
-	owner->Unknown_1D0((int)this, Unknown44, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
+	owner->Unknown_1D0((int)this, BonePath, robj, Unknown48);	// the state as Unknown_1D0's first argument (declared int there)
 }
 /*
 **	Reconstruction notes
