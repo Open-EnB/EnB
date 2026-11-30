@@ -170,6 +170,7 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 ## Landing and run-branch traps
 
 Landing and bring-over (the lander does the landing; these are what you see around it):
+- **Preflight before the lock:** `wt.py bring-over NAMES --target run/<date> --preflight-only` (seconds, no lock, no VM; bring-over runs it first anyway) refuses naming, conflicts, merges, dirty trees, record losses and stand-ins with one line per branch naming who acts; have builders run it before reporting, `--skip-naming NAME` for a branch you waived.
 - **A batch can lose a function no builder lost alone** (one new declaration in a widely included header flips
   it): the landing's verify is the check that matters. D202: bring-over refuses an address lost outright; D66
   moves and shared holders land, printed, and still need the maintainer's `/accept-d66`.
