@@ -27,7 +27,7 @@
 
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
-class EnvMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };
+#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
 
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_avsel.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -55,7 +55,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, ClassSelectInterface, void 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs; 0x577B80 calls it on each shown sub-object)
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (the pointer's position, 0..1)
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
 void Unknown_6CDBC0(const char *text, int a);	// 0x6CDBC0
 void Unknown_65F2D0(const char *text);	// 0x65F2D0
 float Unknown_77B7D0(float t);	// 0x77B7D0 (cdecl: 0..1 eased with sin / cos; 0x576AC0 passes the turn time left)  // NAME 3 agree qwen+sonnet [t]: neutral

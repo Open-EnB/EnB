@@ -8,7 +8,7 @@
 #include "co_data.h"
 #include "navigation_data.h"
 #include "..\shared\g_assert.h"
-extern "C" bool Unknown_831F90(const Vector3 &a, float a_radius, const Vector3 &b, float b_radius, float range);	// 0x831F90 (distance_calc.h, C linkage): the two spheres within range; the client reads al, the definition returns an int  // NAME 1: neutral (D10)
+#include "..\common\distance_calc.h"
 // @0x7BDFC0
 RadarSystemDataCacheClass::RadarSystemDataCacheClass(ClientObjectClass *player, float extra_range) :
 	Player(player),

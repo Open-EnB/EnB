@@ -1,4 +1,5 @@
 // Earth & Beyond client (reconstruction): the sphere distances (PROVISIONAL file, D137). Notes at the end of the file.
+#define DISTANCE_CALC_DEFINITIONS	// the int definition of 0x831F90 (distance_calc.h)
 #include "distance_calc.h"
 #include "vector3.h"
 #include "wwmath.h"

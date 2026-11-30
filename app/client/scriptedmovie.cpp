@@ -26,7 +26,7 @@
 // the screen fade and the letterbox (unknown_screenfade.cpp, 0x7FF010-0x7FFC4F, before scriptedmovieline.cpp's object)
 void Unknown_7FF830(bool on, float time);							// 0x7FF830: the letterbox  // NAME 1 [on, time]: what Enable_Letterbox passes
 void Unknown_7FFA30(float red, float green, float blue, float time);	// 0x7FFA30: the fade's colour  // NAME 1 [red, green, blue, time]: what Set_Screen_Fade_Color passes
-void Set_Engine_Glow(RenderObjClass *model, bool on);					// 0x810750 (shiputils.cpp; co.h declares it so): a ship model's engine trails  // NAME 1 [model, on]: what co.cpp passes
+
 void Unknown_7FFBE0(float opacity, float time);						// 0x7FFBE0: the fade's opacity  // NAME 1 [opacity, time]: what Set_Screen_Fade_Opacity passes
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first
@@ -130,11 +130,11 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "font3d.h"
 #include "..\audio\soundlib.h"
 #include "ini.h"
-// the members' classes as far as the constructor builds them (sclient.cpp defines them so)
-class Unknown67D360Class { public: ~Unknown67D360Class(); char Unknown00[0x14]; };	// 0x67D360  // NAME 1: neutral (D10)
-class Unknown619280Class { public: Unknown619280Class(); ~Unknown619280Class(); char Unknown00[0x44]; };	// 0x619280  // NAME 1: neutral (D10)
-// env_map_manager.cpp's object at the view's +0x140 (sclient.cpp's EnvMapManagerClass), as far as Create_Skybox calls it
-class EnvMapManagerClass { public: EnvMapManagerClass() : Unknown10(2) {} ~EnvMapManagerClass(); void Load(const char *ini); void Unknown_760770(int base_asset, bool a); std::vector<Unknown67D360Class> Unknown00; int Unknown10; INIClass INI; };	// destructor 0x679820, Load 0x760360, 0x760770  // NAME 3 agree qwen+sonnet [EnvMapManagerClass, base_asset 1 neutral, a 1 neutral]; was EnvironmentMapManagerClass: sclient.cpp's
+#include "env_map_manager.h"	// EnvMapManagerClass (the view's +0x140, its destructor 0x679820) and Unknown67D360Class (0x67D360)
+#include "decal.h"	// DecalLibraryClass (the view's +0x144) and Unknown619280Class (0x619280)
+#include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
+
 // the skybox's interface: backint.cpp's BackInterfaceClass (backint.h, through sclient.h)
 
 
@@ -143,8 +143,8 @@ class EnvMapManagerClass { public: EnvMapManagerClass() : Unknown10(2) {} ~EnvMa
 
 
 
-// decal.cpp's decal INIs at the view's +0x144 (sclient.h's DecalLibraryClass), as far as the shutdown deletes it
-class DecalLibraryClass { public: ~DecalLibraryClass(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class DefaultMaterial; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 agree qwen+sonnet [DefaultMaterial, DecalLibraryClass, textures 2 builder, swatches 2 builder, secret_textures 2 builder]; was SClientUnknown1334Class: the INI names (sclient.cpp's) / was Unknown74
+
+
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 
@@ -794,7 +794,7 @@ void ScriptedMovieViewClass::Process()
 
 
 #include "..\packets\pkcolorization.h"
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
+
 // Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
@@ -900,7 +900,7 @@ void ScriptedMovieViewClass::Unknown_18(bool on)
 
 
 
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (cdecl: slot +0x10 of the object at 0xBDAA74): the pointer's position, 0..1  // NAME 1 [x, y]: neutral
+
 
 // 0x802420: the camera's transform: turned to look down its bone's axis unless +0x7C, then (with +0x6F) by the pointer
 void ScriptedMovieViewClass::Unknown_802420()
@@ -3274,7 +3274,7 @@ bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptedMovieLineClass *params
 
 
 
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);	// 0x810CF0 (shiputils.cpp; co.cpp declares it so)
+
 // the damage levels Turn_On_Damage_Particles takes (its FAIL_IF names the ends; shiputils.cpp's 0x810CF0 gets them)
 enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 2 builder [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
 // 0x808FD0: the slot's damage particles, every hull section or one
@@ -3341,7 +3341,7 @@ bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *pa
 
 
 
-void Unknown_80FF20(RenderObjClass *model, const char *name, float *rgb);	// 0x80FF20 (shiputils.cpp; cpacket.cpp declares it so)
+
 
 // 0x8091B0: a name decal on the slot's ship, in a colour
 bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
@@ -3383,7 +3383,7 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 
 
 #include "..\packets\pknamedecal.h"
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (shiputils.cpp; cpacket.cpp declares it so)
+
 
 
 

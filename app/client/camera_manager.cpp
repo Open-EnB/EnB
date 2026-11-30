@@ -16,12 +16,12 @@
 #include "castres.h"
 #include "scene.h"
 #include "emote_data.h"
-// the main view's scene (mainview.cpp's 0x75ECF0, its +0x10C), as far as 0x7998B0 calls it
-class ENBSceneClass : public SimpleSceneClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	void Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);	// 0x75FB00 (sweeps the box through the scene; camctrl 0x796920 calls it too)  // NAME 3 agree qwen+sonnet [to 1 neutral, from 1 neutral, move 1 neutral, result 1 neutral, ignore 1 neutral, ship 1 neutral]; was Unknown_75FB00: what 0x7998B0 passes
-};
+#include "enbscene.h"
+
+
+
+
+
 
 
 

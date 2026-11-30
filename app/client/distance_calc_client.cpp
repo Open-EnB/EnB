@@ -30,7 +30,7 @@ char Unknown_7E6200(ClientObjectClass *obj_a, ClientObjectClass *obj_b, float ra
 {
 	FAIL_IF(!obj_a) return(0x54);
 	FAIL_IF(!obj_b) return(0x60);
-	return((char)Unknown_831F90(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius(), range));
+	return(Unknown_831F90(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius(), range));
 }
 
 /*
@@ -40,5 +40,5 @@ char Unknown_7E6200(ClientObjectClass *obj_a, ClientObjectClass *obj_b, float ra
 **	starts at 0x7E62F0). Each function passes two client objects' position (slot +0x24) and radius (slot +0x30) to
 **	distance_calc.h's sphere distances, obj_b's first (VC6's right-to-left arguments). The FAIL_IFs pin lines 9-10,
 **	20-21 and 31-32. 0x7E6200 returns a byte: its FAIL_IFs return 0x54 and 0x60 (mov al, the client's own
-**	constants), and 0x831F90's int result goes out in al unconverted.
+**	constants), and 0x831F90's result (the callers' bool view, distance_calc.h) goes out in al unconverted.
 */

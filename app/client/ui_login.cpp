@@ -84,7 +84,7 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 
 
 
-extern const int TEXT_GADGET_FLAGS;						// NAME 3 agree qwen+sonnet; was Unknown_B08CC4: neutral (D10): what the text gadgets get
+#include "textgadg.h"	// TEXT_GADGET_FLAGS (0xB08CC4)
 
 #include "gd_uimesh.h"
 
@@ -208,8 +208,8 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-class EnvMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 3 agree qwen+sonnet [EnvMapManagerClass, Unknown_760770 2 d24]; was EnvironmentMapManagerClass: by convention (D24) from the client's env_map_manager.cpp
-bool Unknown_5FAE70();									// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
+#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
 
 
 

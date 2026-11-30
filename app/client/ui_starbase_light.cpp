@@ -138,18 +138,18 @@ struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the m
 
 
 // The starbase lights panel (0x646170-0x648238): moved after the file's other functions, as the client's order (SU1)
-// The colour pad's gadget (0x80 bytes, constructor 0x671300), as ui_avatar_cust.cpp's UIAvatarCustGadget671300Class
-class Unknown_671300Class : public GadgetClass	// NAME 1: neutral (D10)
-{
-public:
-	Unknown_671300Class(RenderObjClass *area, int bar_model, int scroll_x, int scroll_y, int flags);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, area 1 neutral, a 1 neutral, b 1 neutral, c 1 neutral, d 1 neutral]; was unknown2, unknown3: neutral / was unknown1, unknown4
-	virtual bool Is_Over(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
-	void Clear_Button_Flags();								// 0x671630 (the buttons' flags off)	// NAME 3 agree qwen+sonnet; was Unknown_671630
-	char Unknown30[0x64 - 0x30];						// +0x30
-	bool Unknown64;										// +0x64 (the left button held)
-	bool Unknown65;										// +0x65 (the right button held)
-	char MiddleButtonHeld[0x80 - 0x66];						// +0x66	// NAME 3 agree qwen+sonnet; was Unknown66
-};
+#include "unknown_671300.h"	// the colour pad's gadget (0x80 bytes, constructor 0x671300 / 0x671410)
+
+
+
+
+
+
+
+
+
+
+
 
 // The pad and its pull (the panel's +0xD8), as ui_avatar_cust.cpp's UIAvatarCustGadgetHolderStruct
 struct UIAvatrPullClass	// NAME 1: neutral (D10)

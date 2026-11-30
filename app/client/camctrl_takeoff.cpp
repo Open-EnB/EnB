@@ -15,13 +15,13 @@
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
+#include "enbscene.h"
 extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
 
-class ENBSceneClass : public SimpleSceneClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	void Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship);	// NAME 3 agree qwen+sonnet; was Unknown_75FB00
-};
+
+
+
+
 
 // @0x7961B0
 TakeoffCameraControllerClass::TakeoffCameraControllerClass(SpaceClientClass *client) :

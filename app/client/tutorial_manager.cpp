@@ -6,22 +6,22 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
+#include "..\shared\message.h"
+#include "wnd_file.h"
 
-class StandardFileClass  // NAME 2 net7: Westwood's wnd_file.cpp (Generals' Tools/Autorun/Wnd_File.h), the client's 0x6B61B0-0x6B6880
-{
-public:
-	StandardFileClass();																	// 0x6B61B0
-	~StandardFileClass();																// 0x6B61D0
-	bool Open(const char *file_name, int open_mode);							// 0x6B6240
-	bool Close();																			// 0x6B63B0
-	int Write(void *buffer, unsigned long int bytes_to_write);				// 0x6B65A0
 
-private:
-	char Data[0x130];																		// FILE *, struct stat, the name, Currently_Open
-};
-bool Full_Path_File_Exists(char const *file_name);								// 0x6B6880 (wnd_file.cpp)
+
+
+
+
+
+
+
+
+
+
+
+
 
 TutorialManagerClass *TutorialManagerClass::TheTutorialManager;
 

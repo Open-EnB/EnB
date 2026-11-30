@@ -54,24 +54,24 @@ static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *vi
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): FE_ROOM loads overbright
 
-// sclient.cpp's env map object (0x24 bytes): its implicit destructor is out of line here (0x679820)
-class Unknown67D360Class		// NAME 1: neutral (D10): 0x14 bytes (env_map_manager.cpp's); its destructor out of line here (0x67D360)
-{
-public:
-	~Unknown67D360Class() { if (Unknown10) { Unknown10->Release_Ref(); Unknown10 = NULL; } }
-	std::string Unknown00;								// +0x00
-	RefCountClass *Unknown10;							// +0x10 (released by the destructor)
-};
-class EnvMapManagerClass	// NAME 3 agree qwen+sonnet; was EnvironmentMapManagerClass: (2 d24) / by convention (D24) from the client's env_map_manager.cpp
-{
-public:
-	EnvMapManagerClass() : Unknown10(2) {}
-	void Load(const char *ini);							// 0x760360 (env_map_manager.cpp): 'envmaps.ini'  // NAME 2: what it does
-	void Unknown_760770(int base_asset, bool a);		// 0x760770 (env_map_manager.cpp)  // NAME 1 [base_asset, a]: sclient.cpp's
-	std::vector<Unknown67D360Class> Unknown00;			// +0x00
-	int Unknown10;										// +0x10 (2)
-	INIClass INI;										// +0x14  // NAME 2: what it is
-};
+#include "env_map_manager.h"	// EnvMapManagerClass (+0x3A4; its implicit destructor out of line here, 0x679820) and Unknown67D360Class (0x67D360)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The mode's screens (0x679160), declared as far as this file makes them
 class LoginInterface : public InterfaceClass	// NAME 5: the client's RTTI (ui_login.cpp's)
@@ -98,24 +98,24 @@ public:
 	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (ui_avatr.cpp)  // NAME 1 [view, layer, keep]: as ui_avatr.cpp's
 	char Unknown84[0x2F8 - 0x84];
 };
-class ShardInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	ShardInterface(UIViewClass *view, LayerClass *layer);	// 0x615A50  // NAME 1 [view, layer]: as LoginInterface's
-	char Unknown84[0xEC - 0x84];
-};
+#include "ui_shard.h"	// ShardInterface (0x615A50): mode 5
+
+
+
+
+
 // mode 6: ShipCustomizeInterface (ui_shipcust.h; the lines it held kept blank, so the FAIL_IFs below keep the client's __LINE__)
 
 
 
 
 
-class RegistrationInterface : public InterfaceClass	// NAME 3 agree qwen+sonnet: neutral (D10): modes 9-12
-{
-public:
-	RegistrationInterface(UIViewClass *view, LayerClass *layer, int unknown);	// 0x5EF0B0 (3, 20, 3, 0)  // NAME 1 [view, layer, unknown]: neutral
-	char Unknown84[0x5B8 - 0x84];
-};
+#include "ui_combobox.h"	// (ui_registration.h's members use UIComboBoxClass)
+#include "textgadg.h"
+#include "gd_uimesh.h"
+#define __UI_REGISTRATION_MEMBERS	// ui_registration.h's classes (RegistrationInterface)
+#include "ui_registration.h"	// RegistrationInterface (0x5EF0B0): modes 9-12
+
 
 // three colours (the static initializer 0x67C3C0)
 static Vector3 Glow_Colors[3] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE6018: neutral (D10)
