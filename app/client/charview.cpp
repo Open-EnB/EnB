@@ -147,8 +147,8 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 	BackdropScene(NULL),
 	Unknown080(NULL),
 	Unknown084(NULL),
-	PlayerAvatar(NULL),
-	Narrator(NULL),
+	AvatarRObj(NULL),
+	NarratorRObj(NULL),
 	Unknown19C(false),
 	Unknown19D(false),
 	Unknown19E(false),
@@ -383,11 +383,11 @@ int CharacterViewClass::Render(bool on)
 	Unknown_67AF70(time);
 	Unknown_67C530();
 
-	if (PlayerAvatar) {
-		PlayerAvatar->Unknown_1C4();
+	if (AvatarRObj) {
+		AvatarRObj->Unknown_1C4();
 	}
-	if (Narrator) {
-		Narrator->Unknown_1C4();
+	if (NarratorRObj) {
+		NarratorRObj->Unknown_1C4();
 		Unknown_67B090();
 		Unknown_67B120();
 
@@ -512,10 +512,10 @@ void CharacterViewClass::Unknown_67A370(int mode)
 // 0x67A3F0
 void CharacterViewClass::Unknown_67A3F0()
 {
-	if (PlayerAvatar) {
-		PlayerAvatar->Remove();
-		PlayerAvatar->Release_Ref();
-		PlayerAvatar = NULL;
+	if (AvatarRObj) {
+		AvatarRObj->Remove();
+		AvatarRObj->Release_Ref();
+		AvatarRObj = NULL;
 	}
 }
 
@@ -537,20 +537,20 @@ void CharacterViewClass::Unknown_67A3F0()
 // client has them; CV2)
 void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 {
-	if (PlayerAvatar == NULL) {
+	if (AvatarRObj == NULL) {
 		if (copy) {
 			AvatarDescriptionClass *fresh = new AvatarDescriptionClass(desc->Race, desc->Profession, desc->Gender);
-			PlayerAvatar = new AvatarClass(fresh, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(fresh, 1, 1, Unknown_Inline_Env_Maps(this));
 			delete fresh;
 		} else {
-			PlayerAvatar = new AvatarClass(desc, 1, 1, Unknown_Inline_Env_Maps(this));
+			AvatarRObj = new AvatarClass(desc, 1, 1, Unknown_Inline_Env_Maps(this));
 		}
-		G_ASSERT(PlayerAvatar);
-		if (PlayerAvatar) {
-			PlayerAvatar->Unknown_77E3D0(1);
-			PlayerAvatar->Unknown_Inline_231();
+		G_ASSERT(AvatarRObj);
+		if (AvatarRObj) {
+			AvatarRObj->Unknown_77E3D0(1);
+			AvatarRObj->Unknown_Inline_231();
 
-			PlayerAvatar->Unknown232 = true;
+			AvatarRObj->Unknown232 = true;
 		}
 		TheDX8MeshRenderer.Invalidate();
 	}
@@ -569,11 +569,11 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 // 0x67A670
 void CharacterViewClass::Remove_Narrator()
 {
-	if (Narrator) {
-		Narrator->Unknown_784E00();
-		Narrator->Remove();
-		Narrator->Release_Ref();
-		Narrator = NULL;
+	if (NarratorRObj) {
+		NarratorRObj->Unknown_784E00();
+		NarratorRObj->Remove();
+		NarratorRObj->Release_Ref();
+		NarratorRObj = NULL;
 	}
 }
 
@@ -581,20 +581,20 @@ void CharacterViewClass::Remove_Narrator()
 // 0x67A6C0
 void CharacterViewClass::Create_Narrator()
 {
-	if (Narrator == NULL && ViewRObjs[4] != NULL) {
+	if (NarratorRObj == NULL && ViewRObjs[4] != NULL) {
 		AvatarDescriptionClass *desc = new AvatarDescriptionClass(1, (const char *)NULL);
-		Narrator = new AvatarClass(desc, 1, 0, NULL);
+		NarratorRObj = new AvatarClass(desc, 1, 0, NULL);
 		delete desc;
-		G_ASSERT(Narrator);
-		if (Narrator) {
-			ViewRObjs[4]->Add_Sub_Object_To_Bone(Narrator, "NARRATOR");
-			Narrator->Unknown_77E3D0(1);
+		G_ASSERT(NarratorRObj);
+		if (NarratorRObj) {
+			ViewRObjs[4]->Add_Sub_Object_To_Bone(NarratorRObj, "NARRATOR");
+			NarratorRObj->Unknown_77E3D0(1);
 		}
 		Unknown19C = true;
 		Unknown19D = true;
-		Narrator->Unknown_786370(true);
-		if (Narrator && Unknown19C && Unknown19C == Unknown19D) {
-			Narrator->Unknown_784A50("/walk_on", 1, 1);
+		NarratorRObj->Unknown_786370(true);
+		if (NarratorRObj && Unknown19C && Unknown19C == Unknown19D) {
+			NarratorRObj->Unknown_784A50("/walk_on", 1, 1);
 			Unknown22C = 3;
 			Unknown19D = false;
 		}
@@ -605,11 +605,11 @@ void CharacterViewClass::Create_Narrator()
 // 0x67A8D0
 void CharacterViewClass::Unknown_67A8D0(bool off)
 {
-	if (Narrator && Unknown19C != off && Unknown19C == Unknown19D) {
+	if (NarratorRObj && Unknown19C != off && Unknown19C == Unknown19D) {
 		if (off) {
-			Narrator->Unknown_784A50("/walk_off", 1, 0);
+			NarratorRObj->Unknown_784A50("/walk_off", 1, 0);
 		} else {
-			Narrator->Unknown_784A50("/walk_on", 1, 1);
+			NarratorRObj->Unknown_784A50("/walk_on", 1, 1);
 			Unknown22C = 3;
 		}
 		Unknown19D = off;
@@ -620,8 +620,8 @@ void CharacterViewClass::Unknown_67A8D0(bool off)
 // 0x67A960
 void CharacterViewClass::Unknown_67A960()
 {
-	if (Narrator && Unknown19C == true) {
-		Narrator->Unknown_784C90("Idle0", 1);
+	if (NarratorRObj && Unknown19C == true) {
+		NarratorRObj->Unknown_784C90("Idle0", 1);
 		Unknown22C = 3;
 		Unknown19E = true;
 	}
@@ -804,8 +804,8 @@ void CharacterViewClass::Unknown_67AED0(int type, bool first)
 void CharacterViewClass::Unknown_67B090()
 {
 	if (Unknown19C != Unknown19D) {
-		if (Unknown19D == true && Narrator->Unknown220) {
-			Narrator->Unknown_786370(true);
+		if (Unknown19D == true && NarratorRObj->Unknown220) {
+			NarratorRObj->Unknown_786370(true);
 			Unknown19C = Unknown19D;
 		}
 		if (Unknown19D == false) {
@@ -813,7 +813,7 @@ void CharacterViewClass::Unknown_67B090()
 				Unknown22C--;
 				return;
 			}
-			Narrator->Unknown_786370(false);
+			NarratorRObj->Unknown_786370(false);
 			Unknown19C = Unknown19D;
 		}
 	}
@@ -823,16 +823,16 @@ void CharacterViewClass::Unknown_67B090()
 void CharacterViewClass::Unknown_67B120()
 {
 	if (Unknown19E) {
-		if (Narrator->Unknown_7863E0()) {
+		if (NarratorRObj->Unknown_7863E0()) {
 			if (Unknown22C) {
 				Unknown22C--;
 				return;
 			}
-			Narrator->Unknown_786370(false);
+			NarratorRObj->Unknown_786370(false);
 			return;
 		}
-		if (Narrator->Unknown220) {
-			Narrator->Unknown_786370(true);
+		if (NarratorRObj->Unknown220) {
+			NarratorRObj->Unknown_786370(true);
 			Unknown19E = false;
 		}
 	}
@@ -1413,6 +1413,6 @@ void CharacterViewClass::Unknown_67C530()
 **	the model's CAMERA bone, then the backdrop (+0x7C / +0x78), the 3-D scene (+0x6C / +0x68) and its dazzles,
 **	+0x84 / +0x80, and the base's 2-D scenes.
 **	Written functional first for the proof-of-concept client (D64, D179); the asserts' lines: 0x67A370's
-**	FAIL_IF on 505, 0x67A440 'AvatarRObj' 548, 0x67A6C0 'Narrator' 588, 0x67AB20 'ViewRObjs[type]' 693,
+**	FAIL_IF on 505, 0x67A440 'AvatarRObj' 548, 0x67A6C0 'NarratorRObj' 588, 0x67AB20 'ViewRObjs[type]' 693,
 **	0x67C200 / 0x67C270 'size > MAX_OFFSET' 1274 / 1285.
 */

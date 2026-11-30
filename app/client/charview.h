@@ -93,7 +93,7 @@ public:
 
 	// the inline accessors ui_login.cpp reads the view through
 	ViewUnknown34Class *Get_Unknown034() { return(Unknown34); }	// NAME 1: neutral (D10)
-	AvatarClass *Get_Unknown198() { return(Narrator); }	// NAME 1: neutral (D10)
+	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
 #ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
@@ -137,7 +137,7 @@ public:
 	void Unknown_67C380(const Vector3 *in, int index);	// 0x67C380 (+0x4B0)  // NAME 1 [in, index]: neutral
 	void Unknown_67B270();								// 0x67B270 ('Are you sure you want to quit?')
 	bool Unknown_67B2B0();								// 0x67B2B0 (the quit box answered: yes kills the kernel, no returns true)
-	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'Narrator': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
+	void Create_Narrator();								// 0x67A6C0 (the G_ASSERT 'NarratorRObj': the narrator made, walking on)  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_67B4F0(bool on);						// 0x67B4F0 (the model of type 4's 'platform' shown, or hidden)  // NAME 1 [on]: what it selects
 	void Unknown_67C440(int index, bool now);			// 0x67C440 (+0x4D4 the colour index of 0xBE6018's three; with now, +0x4C8 too)  // NAME 1 [index, now]: what they select
 	void Stop_Speech();								// 0x67C7B0 (the dialog stopped, the queue +0x4E0 emptied)	// NAME 5 thunk probable; was Unknown_67C7B0
@@ -165,8 +165,8 @@ public:
 	CameraClass *Unknown080;							// +0x80 (rendered after the 3-D scene, with +0x84)
 	SimpleSceneClass *Unknown084;						// +0x84
 	AvatarDescriptionClass Unknown088;							// +0x88
-	AvatarClass *PlayerAvatar;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 3 agree qwen+sonnet; was AvatarRObj: the assert's
-	AvatarClass *Narrator;				// +0x198 (0x67A6C0's G_ASSERT 'Narrator')  // NAME 3 agree qwen+sonnet; was NarratorRObj: the assert's
+	AvatarClass *AvatarRObj;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 2 builder: the assert's
+	AvatarClass *NarratorRObj;				// +0x198 (0x67A6C0's G_ASSERT 'NarratorRObj')  // NAME 2 builder: the assert's
 	bool Unknown19C;									// +0x19C
 	bool Unknown19D;									// +0x19D
 	bool Unknown19E;									// +0x19E

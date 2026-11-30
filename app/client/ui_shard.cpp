@@ -98,7 +98,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67B4F0(0);
 	}
 	CharacterView->Create_Narrator();
-	if (CharacterView->Narrator->Unknown_7863E0()) {
+	if (CharacterView->NarratorRObj->Unknown_7863E0()) {
 		CharacterView->Unknown_67A8D0(0);
 	}
 	Unknown_BE67BC->Load("fa_fe02a.ini");
@@ -247,7 +247,7 @@ bool ShardInterface::Process_Input(int key)
 			}
 			NameGadget->Unknown_74(false);
 			UnknownD3 = true;
-			CharacterView->Narrator->Unknown_784E00();
+			CharacterView->NarratorRObj->Unknown_784E00();
 			CharacterView->Unknown_67A8D0(1);
 			Disable_Buttons();
 			return true;
@@ -273,9 +273,9 @@ void ShardInterface::Unknown_616A10()
 	if (UnknownD2 && CharacterView->Unknown_67AEA0(0)) {
 		UnknownD2 = false;
 		Enable_Buttons();
-		CharacterView->Narrator->Unknown_784C90("ChooseShard", false);
+		CharacterView->NarratorRObj->Unknown_784C90("ChooseShard", false);
 	}
-	if (CharacterView->Narrator->Is_Tutorial_Done("AllGood")) {
+	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
 		if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-2")) {
 			CharacterView->Unknown_67AE20(0);
 		}
@@ -304,18 +304,18 @@ void ShardInterface::Unknown_616A10()
 			Unknown_617660(false);
 			Unknown9C = false;
 			switch (LoginTask->Error) {
-				case 8: CharacterView->Narrator->Unknown_784C90("NameTaken", true); break;
-				case 9: CharacterView->Narrator->Unknown_784C90("NameWithNumbers", true); break;
-				case 10: CharacterView->Narrator->Unknown_784C90("NameTooShort", true); break;
-				case 11: CharacterView->Narrator->Unknown_784C90("NameNoVowels", true); break;
-				case 12: CharacterView->Narrator->Unknown_784C90("NameRepeatCharacters", true); break;
-				case 13: CharacterView->Narrator->Unknown_784C90("NameRestricted", true); break;
+				case 8: CharacterView->NarratorRObj->Unknown_784C90("NameTaken", true); break;
+				case 9: CharacterView->NarratorRObj->Unknown_784C90("NameWithNumbers", true); break;
+				case 10: CharacterView->NarratorRObj->Unknown_784C90("NameTooShort", true); break;
+				case 11: CharacterView->NarratorRObj->Unknown_784C90("NameNoVowels", true); break;
+				case 12: CharacterView->NarratorRObj->Unknown_784C90("NameRepeatCharacters", true); break;
+				case 13: CharacterView->NarratorRObj->Unknown_784C90("NameRestricted", true); break;
 			}
 			Clear_Result(LoginTask);
 		} else {
 			if (LoginTask->Unknown001D) {
 				Clear_Result(LoginTask);
-				CharacterView->Narrator->Unknown_784C90("AllGood", true);
+				CharacterView->NarratorRObj->Unknown_784C90("AllGood", true);
 			}
 		}
 	}

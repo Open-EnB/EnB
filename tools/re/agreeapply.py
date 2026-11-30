@@ -53,7 +53,7 @@ GEN_INPUTS = ('tools/re/auxroots_names.json', 'docs/data/packet-factory.txt')   
 GEN_OUTPUTS = ('app/packets/pk.cpp', 'tests/udpreplay/pk_ctor_stubs.cpp')       # besides the GENERATED-headed files
 VOTERS = 'qwen+sonnet'
 MAX_BATCH = 350
-ASSERT_RE = re.compile(r'(?i)^(?:ww)?_?assert\w*$|^FAIL_IF\w*$|^VERIFY\w*$|^ASSERT\w*$|^WWASSERT\w*$|^_ASSERTE$')
+ASSERT_RE = re.compile(r'(?i)assert|^FAIL_IF|^VERIFY|^WWVERIFY')    # G_ASSERT, WWASSERT, FAIL_IF: they stringise
 IDENT = re.compile(r'[A-Za-z_]\w*')
 CPP_WORDS = set('''asm auto bool break case catch char class const const_cast continue default delete do double
 dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new
@@ -475,7 +475,7 @@ def in_assert(code, o):
                 b = e - 1
                 while b >= 0 and (code[b].isalnum() or code[b] == '_'):
                     b -= 1
-                if ASSERT_RE.match(code[b + 1:e] or '-'):
+                if ASSERT_RE.search(code[b + 1:e] or '-'):
                     return True
             else:
                 depth -= 1
@@ -582,6 +582,12 @@ def plan_local(tree, row, decls, new, keep=False):
             ent.edits.add((rel, o, nm, new))
         if nm != old:
             ent.mismatch = True
+    if not keep:
+        for rel in {m[0] for m in merged.values()}:
+            c = tree.files[rel]
+            for r, o, w in tree.idx.get(old, ()):
+                if r == rel and w == 'comment' and quoted(c.text, o, len(old)):
+                    raise Park("a comment quotes it (the client's text)", '%s:%d' % (rel, c.line(o)))
     ent.scope = tuple(sorted((rel, a) for rel, a, b, frm, nm, g in merged.values()))
     ent.region = [(rel, a, b) for rel, a, b, frm, nm, g in merged.values()]
     ent.decls = decls
@@ -694,7 +700,7 @@ def plan_member(tree, row, decls, new, exclude, keep=False):
     others = [d for d in tree.decls.get(old, []) if d not in gdecls]
     unique = not others
     occ = () if keep else tree.idx.get(old, ())
-    strings = []
+    strings, quotes = [], []
     heads = {}
     for k in group:
         for r in tree.class_files.get(k, ()):
@@ -706,7 +712,9 @@ def plan_member(tree, row, decls, new, exclude, keep=False):
             continue
         q, qual = qualifier(c.code if w != 'comment' else c.text, o)
         if w == 'comment':
-            if (q == '::' and qual in group) or unique:
+            if quoted(c.text, o, len(old)):
+                quotes.append((r, o))
+            elif (q == '::' and qual in group) or unique:
                 ent.edits.add((r, o, old, new))
             continue
         if unique:
@@ -757,7 +765,7 @@ def plan_member(tree, row, decls, new, exclude, keep=False):
         elif not declares(tree, owner, old) and not local_or_global(tree, r, o, old):
             if tree.includes_closure(r) & set(heads):
                 raise Park('unresolved use', '%s:%d (in %s)' % (r, c.line(o), owner))
-    string_check(tree, row, ent, strings)
+    string_check(tree, row, ent, strings, quotes)
     # tags: each declaration in a class body; an out-of-line definition only when its line has a tag
     for d in gdecls:
         ln = tag_line_of(d)
@@ -814,7 +822,7 @@ def plan_global(tree, row, decls, new, exclude, keep=False):
         ent.role = 'class' if re.search(r'\b(class|struct)\b', line) and not re.search(r'\btypedef\b', line) else 'type'
     else:
         ent.role = 'method' if is_fn else 'enum' if is_enum else 'global'
-    strings = []
+    strings, quotes = [], []
     for r, o, w in (() if keep else tree.idx.get(old, ())):
         c = tree.files[r]
         if file_local and r != next(iter(static_files)):
@@ -823,14 +831,17 @@ def plan_global(tree, row, decls, new, exclude, keep=False):
             strings.append((r, o))
             continue
         if w == 'comment':
-            ent.edits.add((r, o, old, new))
+            if quoted(c.text, o, len(old)):
+                quotes.append((r, o))
+            else:
+                ent.edits.add((r, o, old, new))
             continue
         q, qual = qualifier(c.code, o)
         if q in ('.', '->') or (q == '::' and qual and not (is_type and qual == old)):
             raise Park('used as a member somewhere', '%s:%d' % (r, c.line(o)))
         check_occurrence(tree, r, o, w)
         ent.edits.add((r, o, old, new))
-    string_check(tree, row, ent, strings)
+    string_check(tree, row, ent, strings, quotes)
     # tags: the header declaration (else every declaration) and every tagged one
     heads = [d for d in mine if d.path.endswith(('.h', '.hpp', '.inl')) and d.path.startswith('app/')]
     prim = heads[:1] or [d for d in mine if d.path.startswith('app/')][:1]
@@ -855,13 +866,26 @@ def decls_by_cls_def(self, group):
 Tree.decls_by_cls_def = decls_by_cls_def
 
 
-def string_check(tree, row, ent, strings):
+def quoted(text, o, n):
+    """True when the name at o is quoted ('Name', "Name", '!Name ...'): a comment citing the client's own text."""
+    a = text[o - 1] if o else ''
+    a2 = text[o - 2] if o > 1 else ''
+    b = text[o + n] if o + n < len(text) else ''
+    return a in '\'"' and a != '' or (a == '!' and a2 in '\'"' and a2 != '') or (b in '\'"' and b != '' and a in ' (!*&\'"')
+
+
+def string_check(tree, row, ent, strings, quotes=()):
     """A string holding the name in a file the rename edits (or the row's own pair): the name may be the data's
-    (an INI key, a table of names), so it is not replaced by a vote."""
-    files = {e[0] for e in ent.edits} | {os.path.splitext(row['file'])[0] + x for x in ('.h', '.cpp')}
+    (an INI key, a table of names), so it is not replaced by a vote. The same for a comment there that quotes
+    the name: an assert's or a string's text, the client naming it."""
+    files = {e[0] for e in ent.edits} | {os.path.splitext(row['file'])[0] + x for x in ('.h', '.cpp')} | {
+        d.path for d in ent.decls}
     for r, o in strings:
         if r in files:
             raise Park('the name is in a string', '%s:%d' % (r, tree.files[r].line(o)))
+    for r, o in quotes:
+        if r in files:
+            raise Park("a comment quotes it (the client's text)", '%s:%d' % (r, tree.files[r].line(o)))
 
 
 def declares(tree, cls, name):
