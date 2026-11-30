@@ -3,7 +3,7 @@
 #include "vector3.h"
 #include "matrix3d.h"
 
-extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+#include "observer.h"
 
 // strconv_lib.cpp's conversions of the wwmath types
 char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750

@@ -29,8 +29,7 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"
 #include "..\shared\unknown_4a1590.h"
 
 // The control keys event slot +0x54 registers (0x10 bytes; as ui_jobs.cpp's)
@@ -672,7 +671,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 }
 
-ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template, as ui_manu.cpp declares it)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
+#include "..\common\item_template.h"
 
 
 

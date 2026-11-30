@@ -16,7 +16,7 @@
 #include "..\..\ww3d2\vertmaterial.h"
 #include "..\..\ww3d2\scene.h"
 
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);
+#include "..\shared\ro_funcs.h"
 
 UIMeshClass::UIMeshClass(const char *name, int count) : ObserverSubjectClass(2), InterfaceMesh(NULL), AnimCombo(NULL), ChannelCount(0), Unknown70(0)
 {

@@ -19,7 +19,7 @@
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
 
 struct VersionStruct							// NAME 3 agree qwen+sonnet; was Unknown_VersionStruct: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's)
 {

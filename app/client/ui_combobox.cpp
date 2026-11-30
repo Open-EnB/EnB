@@ -21,16 +21,13 @@
 #include "ui_combobox.h"
 
 template<class T> inline T Unknown_Clamp(T val, T lo, T hi) { if (val < lo) return(lo); if (val > hi) return(hi); return(val); }	// 0x57BA10 (out of line for unsigned: 0x579DC0)  // NAME 1: neutral (D10): WWMath::Clamp_Int's form, unsigned (0x57A330's top row)
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
+#include "..\shared\ro_funcs.h"
 UIComboBoxClass *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
 
 // (the header's inline: the text field shows the selected item unless it shows a label)
 inline void UIComboBoxClass::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
 
-void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (ro_funcs.cpp, cdecl: no N-patches on the model's meshes)  // NAME 1 [robj, on]: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
-bool Unknown_42EC60(int key, int arg);	// 0x42EC60 (input.cpp's, cdecl: a mouse button down)  // NAME 1 [button, arg]: neutral
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp's, cdecl: the pointer's position, 0..1)  // NAME 1 [x, y]: neutral
+#include "..\input\input.h"
 
 // 0x578120
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :

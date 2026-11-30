@@ -1382,9 +1382,6 @@
 "?Register_Thread_ID@@YAXKPAD_N@Z": [
 "0x9CE540"
 ],
-"?Registry_Load_Render_Device@WW3D@@SA_NPBDPADHAAH2222@Z": [
-"0x917990"
-],
 "?ReleaseDC@DSurface@@QAEHPAUHDC__@@@Z": [
 "0x9DF430"
 ],
@@ -1541,9 +1538,6 @@
 "?Set_Ambient@VertexMaterialClass@@QAEXMMM@Z": [
 "0x92EDF0"
 ],
-"?Set_Any_Render_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
-"0x9177D0"
-],
 "?Set_Arrays@LineGroupClass@@QAEXPAV?$ShareBufferClass@VVector3@@@@0PAV?$ShareBufferClass@VVector4@@@@1PAV?$ShareBufferClass@I@@PAV?$ShareBufferClass@M@@3H@Z": [
 "0x97B820"
 ],
@@ -1637,9 +1631,6 @@
 "?Set_Merge_Intersections@SegmentedLineClass@@QAEXH@Z": [
 "0x969420"
 ],
-"?Set_MeshModel_Flag@@YAXPAVRenderObjClass@@HH@Z": [
-"0x940FE0"
-],
 "?Set_Mip_Mapping@TextureClass@@QAEXW4FilterType@1@@Z": [
 "0x94CA20"
 ],
@@ -1648,9 +1639,6 @@
 ],
 "?Set_Music_Volume@WWAudioClass@@QAEXM@Z": [
 "0x9F2480"
-],
-"?Set_NPatches_Level@WW3D@@SAXI@Z": [
-"0x917600"
 ],
 "?Set_Noise_Amplitude@SegmentedLineClass@@QAEXM@Z": [
 "0x969340"
@@ -1681,12 +1669,6 @@
 ],
 "?Set_Position@RenderObjClass@@UAEXABVVector3@@@Z": [
 "0x941CF0"
-],
-"?Set_Render_Device@WW3D@@SA?AW4WW3DErrorType@@HHHHH_N@Z": [
-"0x9177E0"
-],
-"?Set_Render_Device@WW3D@@SA?AW4WW3DErrorType@@PBDHHHH_N@Z": [
-"0x917790"
 ],
 "?Set_Render_Target@TexProjectClass@@QAEXPAVTextureClass@@PAVZTextureClass@@@Z": [
 "0x93E020"
@@ -1768,9 +1750,6 @@
 ],
 "?Set_Texture@TexProjectClass@@QAEXPAVTextureClass@@@Z": [
 "0x93D670"
-],
-"?Set_Texture_Bitdepth@WW3D@@SAXH@Z": [
-"0x918FE0"
 ],
 "?Set_Texture_Filter@WW3D@@SAXH@Z": [
 "0x917A90"
@@ -2819,9 +2798,6 @@
 "data:?Count@Unknown_6D8B90Class@@2HA": [
 "0xBE67CC"
 ],
-"data:?CreateThumbnailIfNotFound@ThumbnailManagerClass@@0_NA": [
-"0xBFAEA5"
-],
 "data:?CurrentAdapterIdentifier@DX8Wrapper@@1U_D3DADAPTER_IDENTIFIER8@@A": [
 "0xBFF838"
 ],
@@ -2839,9 +2815,6 @@
 ],
 "data:?DefaultFontData@@3PAEA": [
 "0xB8DBF8"
-],
-"data:?DefaultNativeScreenSize@WW3D@@0MA": [
-"0xBB964C"
 ],
 "data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
 "0xBE7BF8"
@@ -3740,9 +3713,6 @@
 "data:?_NumKeyDefs@ControlKeysManager@@2IA": [
 "0xBE7C44"
 ],
-"data:?_ParticleEmitterLoader@@3VParticleEmitterLoaderClass@@A": [
-"0xBFAE1C"
-],
 "data:?_PlayUndefined@SoundLibrary@@2_NA": [
 "0xBDAC78"
 ],
@@ -3806,9 +3776,6 @@
 "data:?_References@CharTemplateClass@@2HA": [
 "0xBF3084"
 ],
-"data:?_RingLoader@@3VRingLoaderClass@@A": [
-"0xBFA960"
-],
 "data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A": [
 "0xBE8DB8"
 ],
@@ -3817,9 +3784,6 @@
 ],
 "data:?_SoundDefs@SoundLibrary@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefClass@@@2@@std@@A": [
 "0xBDAC48"
-],
-"data:?_SphereLoader@@3VSphereLoaderClass@@A": [
-"0xBFA954"
 ],
 "data:?_Stz@?$fpos@H@std@@0HA": [
 "0xC416C8"

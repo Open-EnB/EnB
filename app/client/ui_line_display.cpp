@@ -8,7 +8,7 @@
 #include "..\..\wwlib\random.h"
 #include "..\..\wwmath\vector3.h"
 #include "..\shared\auth_product.h"
-extern RandomClass TheRandom;  // NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10): the random generator the fonts are picked with
+#include "..\main\unknown_4441e0.h"
 
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 #include "fontmanager.h"	// FontSys, the text objects

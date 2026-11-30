@@ -11,8 +11,7 @@
 #include "auxdata\linearbu.h"
 #include <winsock.h>
 
-unsigned __int64 Unknown_8B4510(unsigned __int64 value);	// NAME 1 [Unknown_8B4510]: wwonline's 64-bit htonl (a byte-order probe, then two htonl)
-unsigned __int64 Unknown_8B4560(unsigned __int64 value);	// NAME 1 [Unknown_8B4560]: wwonline's 64-bit ntohl
+#include "unknown_8b4560.h"
 
 // 0x8C0F90 the quad pair's text: the client loads both of the value's halves before buf / size, as a
 // reference local bound to Accessor->Get() compiles (kv_pair.h's body loads them between the pushes;

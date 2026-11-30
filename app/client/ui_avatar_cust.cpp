@@ -18,7 +18,7 @@
 #include "avatar.h"	// CharacterViewAvatarClass (the window's +0xBC)
 #include "aabox.h"
 #include "random.h"
-extern RandomClass TheRandom;					// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
+#include "..\main\unknown_4441e0.h"
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x54BD30)
 #include "gd_uimesh.h"	// ButtonGadgetClass (0x54BD30's buttons)
 #include "control_key_list.h"	// ControlKeyListClass (0x54BD30: Escape_Text)
@@ -123,9 +123,8 @@ extern RandomClass TheRandom;					// NAME 3 agree qwen+sonnet; was Unknown_BDBB8
 
 
 
-void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, color, u 1 neutral, v 1 neutral]: as ro_funcs.cpp's
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as gadget.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
+#include "..\shared\ro_funcs.h"
+#include "..\input\input.h"
 
 // The client at InterfaceClass +0x40, as this file calls it
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -152,8 +151,6 @@ class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avat
 	char Unknown09[0x10 - 0x09];						// +0x09
 };
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, stage]; was unknown: as ui_manu.cpp's
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)

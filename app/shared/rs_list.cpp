@@ -14,7 +14,7 @@
 #include "..\shared\g_assert.h"
 #include "unknown_45a090.h"
 #include "rs_sound.h"
-void Unknown_Debug_Print(const char *text);			// 0x509E30 (dbgmgr.cpp, D38)
+#include "..\dbgmgr\dbgmgr.h"
 
 Unknown45C430Class TheRenderStateFactory;
 

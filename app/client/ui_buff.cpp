@@ -16,7 +16,7 @@
 #include "fontdatabase.h"
 #include "ui_buff.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5B64, initialised by 0x561D80)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp; as avatar.cpp declares it)
+#include "..\shared\ro_funcs.h"
 #include "gd_buffgadg.h"		// (gd_buffgadg.cpp's gadget and buff values)
 #include "..\shared\auth_product.h"
 
@@ -182,7 +182,7 @@ void BuffInterface::Remove_Buff(int slot)
 #include "aux_buff.h"				// (after auxdata.h, as ui_cpit.cpp)
 #include "co.h"
 #include "tooltip.h"
-void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (the pointer's position, 0..1; as gadget.cpp declares it)  // NAME 1 [x, y]: neutral
+#include "..\input\input.h"
 
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
 template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030

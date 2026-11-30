@@ -97,8 +97,7 @@ public:
 	virtual ClientObjectClass *Get_Avatar();			// +0x28 (client.h's)  // NAME 2: ClientClass's slot +0x28
 };
 
-int Unknown_82F350(int race, int prof);				// chartemplate.cpp's 0x82F350 (race and profession to the class index)  // NAME 1: neutral (D10), as chartemplate.cpp's
-const char *Unknown_82F3C0(int index);				// chartemplate.cpp's 0x82F3C0 (the class's name)  // NAME 1: neutral (D10), as chartemplate.cpp's
+#include "..\common\chartemplate.h"
 
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's

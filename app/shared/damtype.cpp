@@ -9,7 +9,7 @@
 #include <string.h>
 #include <vector>
 
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // A damage type's section (0x24 bytes: 0x49D460 news it)
 struct DamageTypeInfoStruct	// NAME 1: neutral (D10)

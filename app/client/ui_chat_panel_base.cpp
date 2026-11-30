@@ -15,7 +15,7 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as dynamic_window_background.cpp
+#include "..\shared\ro_funcs.h"
 
 
 

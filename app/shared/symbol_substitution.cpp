@@ -2,7 +2,7 @@
 #include "symbol_substitution.h"
 #include "g_assert.h"
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
+#include "message.h"
 
 SymbolTableClass::SymbolTableClass()
 {

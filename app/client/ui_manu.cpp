@@ -341,8 +341,7 @@ public:
 	UIManuClass *Owner;									// +0x68  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the callers pass
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, stage]; was unknown: what 0x5B42F0 passes
+#include "..\shared\ro_funcs.h"
 // 0x65EFB0 is GadgetClass::Set_Tooltip (the static above, variadic as gadget.h declares it: the client pops each call's arguments on its own)
 
 // The formula lists under the target item's aux data ('KnownFormula', 'PreviousAttempts'; their class's global at +0x04 is
@@ -1508,7 +1507,7 @@ void UIManuClass::Unknown_5B4B10()
 	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
-ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
+#include "..\common\item_template.h"
 // 0x5B5CD0
 static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
 {

@@ -4,7 +4,7 @@
 #include <math.h>
 #include "..\shared\g_assert.h"
 
-extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+#include "observer.h"
 
 // 0x448C30
 FpItaClass::FpItaClass(float max_turn)

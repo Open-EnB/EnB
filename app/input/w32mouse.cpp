@@ -12,7 +12,7 @@
 #define WHEEL_DELTA		120
 #endif
 
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
 
 static Win32MouseHandlerClass *Mouse;		// 0xBDAACC (the client's assert 'Mouse == NULL')
 static bool CursorVisible;				// the cursor is shown  // NAME 3 agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10)

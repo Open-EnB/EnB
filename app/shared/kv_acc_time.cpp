@@ -2,7 +2,7 @@
 #include <time.h>
 #include "kv_acc_time.h"
 
-unsigned int Get_Milliseconds();	// 0x4A3B40: the time since the first call (delta_time.cpp)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "auxdata\unknown_root.h"
 
 inline unsigned int Round_Tenths(unsigned int value)	// NAME 2: what it does
 {

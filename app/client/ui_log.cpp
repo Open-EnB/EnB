@@ -39,7 +39,7 @@ static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Ch
 }
 
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)
-std::string Format_String(const char *format, ...);	// NAME 3 agree qwen+sonnet; was Unknown_8192C0: neutral (D10)
+#include "ui_guild.h"
 
 // The log book: a page of free text per character and page number, saved as player%d_log-%d.ini (0xCC bytes;
 // constructor 0x5AAE40 over ui_chat_panel_base.cpp's 0x56D280, destructor 0x5AAF60, tables 0xAF2A74 / 0xAF2A68 / 0xAF2A5C)

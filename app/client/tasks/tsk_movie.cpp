@@ -23,8 +23,7 @@ public:
 	static void Shutdown();				// 0xA162A0
 	static bool Is_Complete();			// 0xA162D0
 };
-bool Unknown_42EA80(KernelEventClass *event);	// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
-void Unknown_42E8A0(KernelEventClass *event);	// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
+#include "..\..\input\input.h"
 
 // 0x76BF40
 MovieTaskClass::MovieTaskClass() :

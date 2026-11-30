@@ -9,7 +9,7 @@
 #include "..\shared\g_assert.h"
 
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
+#include "..\shared\ro_funcs.h"
 static const char *ModelNames[] = { "tsi05f", "tsi05d", "tsi05e" };	// 0xB7D938 (the kinds' models: slot +0x98's names, the animations '<model>.<model>-1' / '-2')  // NAME 3 agree qwen+sonnet; was Unknown_B7D938: neutral (D10)
 
 // 0x571F00

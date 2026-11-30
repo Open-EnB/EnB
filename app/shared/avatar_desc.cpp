@@ -407,7 +407,7 @@ void AvatarDescriptionClass::Reset()
 	Load_Defaults(0, 0);
 }
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
+#include "message.h"
 
 // (AvatarDefinitions 0xBE55D8: defined at the top, AvatarDescriptionClass's static member)
 static const char *GenderNames[] = { "male_", "female_" };	// 0xB73CC8  // NAME 3 agree qwen+sonnet; was AvatarGenderNames: what it holds

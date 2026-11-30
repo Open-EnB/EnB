@@ -7,7 +7,7 @@
 #include <float.h>
 #include "..\shared\g_assert.h"
 
-extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+#include "observer.h"
 
 // 0x449360
 FpTTClass::FpTTClass(float max_yaw, float max_pitch, float max_slope, bool unknown38) :
