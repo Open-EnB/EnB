@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction): app\client\slot_data_render.cpp, what draws a slot's item
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\slot_data_render.cpp' at 0xB91684). Notes at the end.
-#include "slot_data.h"	// SlotDataClass (0x6A7420): its RefCountClass sits at +0x18 (0x6A7C00: `inc [edi+0x1C]`, `lea ecx,[eax+0x18]`)
 #include "assetmgr.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>
 #include "..\shared\g_assert.h"
+#include "slot_data.h"	// SlotDataClass (0x6A7420): its RefCountClass sits at +0x18 (0x6A7C00: `inc [edi+0x1C]`, `lea ecx,[eax+0x18]`)
 #include "slot_data_render.h"
 #include "skill_render.h"
 #include "rendobj.h"

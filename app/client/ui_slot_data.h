@@ -71,6 +71,7 @@ public:
 
 	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 2 builder: the assert's
 	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'
+	SlotDataClass *Get_Slot_Data() { return(SlotData); }	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
 	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 2 builder: the FAIL_IF's
 	SlotInfoInterfaceClass *SlotInfo;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 3 agree qwen+sonnet; was Unknown9C: neutral (D10)
 	SlotDragClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 3 agree qwen+sonnet: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'

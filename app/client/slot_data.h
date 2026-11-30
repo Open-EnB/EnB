@@ -5,7 +5,7 @@
 **	client's RTTI (.?AVSlotDataClass@@, 0xB8A5C8). The client holds no string of this header.
 **
 **	What a slot's data derives from: constructor 0x6A7420, destructor 0x6A7530 (deleting 0x6A7500), table 0xAFD758 and, for its
-**	RefCountClass at +0x18, 0xAFD74C (ui_slot_scut.h and four other files still declare their own stand-ins).
+**	RefCountClass at +0x18, 0xAFD74C (inv_manu_render.cpp still declares its own stand-in).
 */
 
 #if defined(_MSC_VER)
@@ -49,6 +49,7 @@ public:
 	int Unknown_6A7990();											// 0x6A7990 (Unknown40's size)
 	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 3 agree qwen+sonnet [index]: neutral
 	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 3 agree qwen+sonnet [index]: neutral
+	static SignalMap &Signal() { return(Get_Signal_Map()); }	// (ui_slot_scut.cpp: an inline layer with no code of its own)  // NAME 2 builder: what it returns
 	static SignalMap &Get_Signal_Map();							// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
 
 	SpaceClientClass *Get_Client() { return(Client); }					// NAME 3 agree qwen+sonnet: skill_data.cpp's FAIL_IF

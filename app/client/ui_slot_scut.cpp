@@ -70,7 +70,7 @@ SlotDataShortcutInterface::~SlotDataShortcutInterface()
 {
 	SlotDataClass *slotdata = SlotIFace->Get_Slot_Data();
 	FAIL_IF(!slotdata) return;
-	SlotDataClass::Signal().disconnect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange());
+	SlotDataClass::Signal().disconnect(slotdata, this, &SlotDataShortcutInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
 }
 
 // @0x630980
@@ -95,7 +95,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 	FAIL_IF(!SlotIFace) return;
 	FAIL_IF(!slotdata) return;
 	int state = Get_State();
-	if (state == STATE_NO_UI || !slotdata->Unknown24) return;
+	if (state == STATE_NO_UI || !slotdata->AuxData) return;
 	int num = slotdata->Unknown_6A7990();
 	if (!num) return;
 	bool add = Updated || !ShortcutBeenCreated;
