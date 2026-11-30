@@ -328,14 +328,6 @@
    "moved_to": null,
    "decision": "D293",
    "note": "SlotDataRenderClass::Init (Unknown_08): lost in the full verify after wt/i9's rebase onto I8 / I10 (359f79293, 8c3a6ed7a): slot_data_render.cpp's factory 0x6A90A0 takes ui_slot_data.h's SlotDataInterface and includes ui_inv.h (UIInvClass's Kind at +0xBC) in place of its Unknown6A90A0Interface / Item views. explain.py: order-only (the same 353 instructions in another order); EXACT when slot_data_render.cpp is compiled alone (appfile.py match): a cross-file tie-break in one cl.exe process (audit item #1). Regain round: ui_inv.h's include moved after ro_funcs.h: still lost. Include-order sensitive (wt/i6 regained it by including slot_data.h first). Lost until regained."
-  },
-  {
-   "address": "0x6FD310",
-   "lib": "app",
-   "file": "co",
-   "moved_to": null,
-   "decision": "D293",
-   "note": "ClientObjectClass::Unknown_6FD310 (the damage decals): I11 (audit item #2) drops aux_roots_types.h's copies of the Vector3 conversions Value_To_String 0x4A3750 / String_To_Value 0x4A3810 (auxroots.py's 0xB00A00 block; strconv_lib.h declares them since I9 and aux_roots_types.h includes it), which co.cpp reaches before its aux pad. explain.py: registers only (2 rows differ with stack offsets, targets and relocations masked, 0 with registers masked): a key % 64 residue (D1). Regain round: sclient.h's Unknown_BE67BC copy kept instead (the other declaration change co.cpp reaches): still lost, so the aux_roots_types.h change moves it (as I9's Is_Validity_Attempt trial did). Lost until regained."
   }
  ]
 }
