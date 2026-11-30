@@ -46,8 +46,7 @@ are too (`m_Unknown7C`). It is NAME 1 on
 D56's scale (D65): replaced as soon as the code that uses it, or a structure-matched Net-7 name
 (D59), gives better evidence, the tag recording that evidence.
 
-**Name certainty** (decision D56; the scale and the tag form below are the user's revision of 2026-11-29, its
-decision row still to be written): every declaration in `app/` has a score, recorded in a tag comment at the
+**Name certainty** (decision D292, 2026-11-29, which replaced D56's scale): every declaration in `app/` has a score, recorded in a tag comment at the
 end of its declaring line. Code outside `app/` (the libraries, `stubs/`, `programs/`, `tests/`) is not scored
 and takes no tags.
 

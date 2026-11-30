@@ -27,7 +27,7 @@ forms by subsystem) and §3.9 (one `####` heading per file or library: grep the 
 2026-11-10 (D223); re-measure when a section grows by a third.
 
 `grep -n '^#' docs/workflow.md` gives the section lines. Decisions cited by a section (D9, D20,
-D23-D25, D54, D56, D62, D66, D69) are one table row each in progress.md §2; read those rows.
+D23-D25, D54, D56, D62, D66, D69, D292) are one table row each in progress.md §2; read those rows.
 
 ## 2. Rules
 
@@ -64,7 +64,7 @@ buffer, never a screen grab. Never run a program with the game's install folder 
 directory or write into it; reading its files in place and copying them out (into build/) are fine (D143). No registry changes (the original E&BConfig runs only supervised, with a backup).
 Running the tree's own programs unattended is allowed (D48).
 
-**Names (conventions.md §1, the scale and tag form of 2026-11-29).** Tag every name you choose or rename at the
+**Names (D292, conventions.md §1).** Tag every name you choose or rename at the
 end of its declaring line, in the form `// NAME <score> <kind> ...`: 5 only with the client's own evidence, its
 kind stated (`string`, `assert`, `rtti`, `file`, `thunk ...`); `2 builder` for a name that says what the thing
 is or does; `1 neutral` for an `Unknown...` placeholder or a filler name, with the reason when you looked and
