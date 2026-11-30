@@ -1,6 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skills.cpp, the character info window's attributes tab (the
 // client's file per its asserts, 'e:\build\beta\G\app\Client\ui_attrb_skills.cpp'). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#define __INTRFACE_MEMBERS	// intrface.h's members: InterfaceClass's Unknown58 (intrlist.cpp's InterfaceUnknown58Class)
 #include "sclient.h"
 #include "rendobj.h"
 #include "..\..\wwlib\ref_ptr.h"
@@ -22,26 +23,25 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 
 
 
+#include "skill_data.h"	// SkillDataClass (0x62D710's answer): SlotDataClass, its Skills (+0x50)
 
-// What the skill base's 0x62D710 returns, as far as this file calls it
-class SkillDataPeekClass  // NAME 1: neutral (D10)
-{
-public:
-	bool Unknown_6A5440();								// 0x6A5440
-};
-class SlotDataClass { public: int Unknown_6A7990(); void Unknown_6A7860(); int Unknown_6A7A00(unsigned int index); char Unknown00[0x50]; };	// +0x00; 0x6A7990 (0x54A200: zero, then 0x6A7860) / 0x6A7860 / 0x6A7A00 (+0x44's element, else -1)  // NAME 3 agree qwen+sonnet [index]: neutral
-class SkillDataClass : public SlotDataClass  // NAME 2 builder: skill_data.cpp
-{
-public:
-	SkillDataPeekClass Unknown50;						// +0x50
-};
 
-// intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
-class InterfaceUnknown58Class  // NAME 1: neutral (D10)
-{
-public:
-	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);	void Unknown_686DD0(RenderObjClass *robj);	// 0x686CC0 / 0x686DD0	// NAME 3 agree qwen+sonnet; was Unknown_686CC0
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x549640
 AttributeSkillsInterface::AttributeSkillsInterface(SpaceClientClass *client) :
@@ -62,7 +62,7 @@ AttributeSkillsInterface::AttributeSkillsInterface(SpaceClientClass *client) :
 // 0x549830
 AttributeSkillsInterface::~AttributeSkillsInterface()
 {
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686DD0(InterfaceMesh.Peek());	// (InterfaceClass +0x58)
+	Unknown58.Unknown_686DD0(InterfaceMesh.Peek());	// (InterfaceClass +0x58)
 	Unknown_54B050();
 	UnknownFC = NULL;
 	if (UnknownD4) {
@@ -120,7 +120,7 @@ void AttributeSkillsInterface::Unknown_54()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 
@@ -394,7 +394,7 @@ void AttributeSkillsInterface::Unknown_54A900()
 // 0x54AB20
 void AttributeSkillsInterface::Unknown_54AB20()
 {
-	if (Get_Skill_Data()->Unknown50.Unknown_6A5440()) {
+	if (Get_Skill_Data()->Skills.Unknown_6A5440()) {
 		int index = UnknownE8;
 		int count = UnknownC4.size();
 		for (int i = 0; i < UnknownF0 && index < count; i++, index++) {

@@ -13,24 +13,24 @@ class ClientObjectClass;
 #include "..\shared\auth_product.h"
 #include "sclient.h"	// (0x744FE0 Get_Target, the slot +0x28 Get_Avatar, the client clock +0x10BC)
 
-// skill_data.cpp's list (gd_attrb_skills.cpp's SkillDataClass): its bases sit at +0x50 and +0xB0 (the `add ecx, 0x50` after the arguments)
+#include "skill_data.h"	// SkillDataClass (0x6A45D0): its Skills (+0x50) and SkillAbilities (+0xB0) are members
 struct UnknownDurationSum { UnknownDurationSum(__int64 v) : Value(v) {} UnknownDurationSum operator+(const UnknownDurationSum &r) const { return(UnknownDurationSum(Value + r.Value)); } __int64 Value; };	// (added with a member operator, 0x6A6550; duration.h's class has none yet)  // NAME 2: describes what it does
-class SkillDataPeekClass { public: bool Unknown_6A5470(int skill); int Get_Level(int skill); DurationClass Get_Recycle_Time(int skill); DurationClass Get_Last_Activation(int skill); char Unknown00[0x60]; };	// NAME 3 agree qwen+sonnet [skill, SkillDataPeekClass 1 neutral, Unknown_6A5470 1 neutral, Get_Level 1 neutral, Get_Recycle_Time 1 neutral, Get_Last_Activation 1 neutral, Unknown00 1 neutral]: neutral (D10), as gd_attrb_skills.cpp's / neutral
-enum TargetGeneratorSummaryBF; enum GameActionValidityBitFlag; class SkillAbilityDataPeekClass { public: TargetGeneratorSummaryBF Get_Targets(int ability); int Get_Range(int ability); GameActionValidityBitFlag Get_Validity(int ability); };	// NAME 1: neutral (D10); NAME 1 [ability]: neutral
-class Unknown6A7A00Base { public: char Unknown00[0x20]; SpaceClientClass *Unknown20; char Unknown24[0x2C]; };	// NAME 1: neutral (D10)
-class SkillDataClass : public Unknown6A7A00Base, public SkillDataPeekClass, public SkillAbilityDataPeekClass { public: int Get_Level(int skill) { return(SkillDataPeekClass::Get_Level(skill)); } int Get_Skill_Powerup_Ability_Number(); float Unknown_6A4C20(); };	// NAME 1: neutral (D10); NAME 2 [Get_Level]: 0x6A54B0's result is compared with the abilities' levels; NAME 1 [skill]: neutral
-class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual SkillDataClass *Unknown_14(); };	// NAME 3 agree qwen+sonnet [SlotDataClass, Unknown_00 2 builder, Unknown_04 2 builder, Unknown_08 2 builder, Unknown_0C 2 builder, Unknown_10 2 builder, Unknown_14 2 builder]: its local sd (0x6A7310)
+
+
+
+
+
 // gd_gauge.cpp's gauge (ui_faction.cpp's), shortcut_range_gauge.cpp's
 #include "gd_gauge.h"	// GaugeGadgetClass (0x669570)
 #include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
 
 // skill_ability_names.cpp's, skillnam.cpp's, slot_data_render.cpp's, ro_funcs.cpp's, distance_calc_client.cpp's
-struct Unknown815320Struct { std::string Name; int Unknown10; int Skill; unsigned int Unknown18; bool Unknown1C; Vector3 Color; };	// NAME 3 agree qwen+sonnet [Skill, Color, Name 2 builder, Unknown815320Struct 1 neutral, Unknown10 1 neutral, Unknown18 1 neutral, Unknown1C 1 neutral]; was Unknown20, Unknown14: neutral (D10) / 0x6A6A80 writes it as the ability
+#include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityNamesDatabase
 
-struct SkillAbilitiesStruct { std::vector<Unknown815320Struct *> Abilities; int NumActivatable; };	// NAME 3 agree qwen+sonnet [SkillAbilitiesStruct, Abilities 2 builder, NumActivatable 2 builder]; was Unknown8155B0Struct: asserts
+
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
-class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Get_Ability(int ability); static const SkillAbilitiesStruct &Get_Skill_Abilities(int skill); static int Get_Ability_Index(const std::string &name); static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level); };	// NAME 3 agree qwen+sonnet; was Unknown_815260: neutral (D10)
-class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static int Find_Skill(const char *name); static TextureClass *Get_Skill_Icon(int skill); };	// NAME 3 agree qwen+sonnet; was Unknown_818430: neutral (D10)
+
+#include "skillnam.h"	// SkillNamesDatabase
 void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *state, std::string &string);	// NAME 3 agree qwen+sonnet [string, Unknown_6A93E0 1 neutral, Unknown_6A9660 1 neutral]: neutral (D10)
 void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1: neutral (D10)
 
@@ -142,7 +142,7 @@ void SkillRenderClass::Update_Render(bool force)
 	FAIL_IF(!skills) return;
 
 	int slot = Unknown20;
-	if (slot != -1 && skills->Unknown_6A5470(slot)) {
+	if (slot != -1 && skills->Skills.Unknown_6A5470(slot)) {
 		force = true;
 	}
 	SlotDataRenderClass::Update_Render(force);
@@ -199,7 +199,7 @@ void SkillRenderClass::Update_Render(bool force)
 			return;
 	}
 
-	SpaceClientClass *sclient = Peek_Skill_Data()->Unknown20;
+	SpaceClientClass *sclient = Peek_Skill_Data()->Get_Client();
 
 	FAIL_IF(!sclient) return;
 	ClientObjectClass *a = sclient->Get_Target();
@@ -219,8 +219,8 @@ void SkillRenderClass::Update_Render(bool force)
 
 
 	FAIL_IF(!skill_data) return;
-	SkillDataPeekClass &skill = *skill_data;
-	SkillAbilityDataPeekClass &ability = *skill_data;
+	SkillDataPeekClass &skill = skill_data->Skills;
+	SkillAbilityDataPeekClass &ability = skill_data->SkillAbilities;
 
 	unsigned int flags = ability.Get_Validity(Ability);
 	unsigned int flags2 = ability.Get_Targets(Ability);

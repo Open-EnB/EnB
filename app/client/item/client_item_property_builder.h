@@ -58,22 +58,33 @@ struct ItemFlagsStruct  // NAME 1: neutral (D10)
 	unsigned int NotManufacturable : 1;																	// bit 7 'Not Manufacturable'  // NAME 2: its label
 };
 
-// The slot's item (inv_data_peek.cpp's, not rebuilt; inv_render.cpp's name)
+// The slot's item (inv_data_peek.cpp's, not rebuilt; inv_render.cpp's name): 0x68AAA0 returns 0x8318B0's answer, so this is
+// client.h's ItemTemplateClass (0x60 bytes, constructor 0x831340) under a second name, field for field (+0x0C ItemType,
+// +0x14 Name, +0x48 TechLevel, +0x50 MaxStack, +0x58 Flags, +0x5C Info); one class with it waits for client.h (I8).
 class InvDataPeekItem  // NAME 3 agree qwen+sonnet; was Unknown688830Item: neutral (D10)
 {
 public:
 	const RefCountPtr<ItemInfoClass> &Get_Template_Info() const { return(TemplateInfo); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
+	int Get_Type() { return(Type); }																	// (inv_render.cpp: 0x68CFF0's type 13)  // NAME 1: neutral (D10)
+	const std::string &Get_Name() { return(Name); }													// (inv_render.cpp's tooltip)  // NAME 1: neutral (D10)
 	// (0x831840 is client.h's item template's Get_Icon_Texture: callers cast)																		// 0x831840 (its +0x10, with a reference)  // NAME 1: neutral (D10)
-	char Unknown00[0x08];
+	char Unknown00[4];
+	int Unknown04;																						// +0x04 (inv_render.cpp's group)  // NAME 1: neutral
 	int Unknown08;																						// +0x08 (0x529810's)  // NAME 1: neutral
-	char Type[0x14 - 0x0C];	// NAME 3 agree qwen+sonnet; was Unknown0C
+	int Type;																							// +0x0C (inv_render.cpp's Get_Type)  // NAME 3 agree qwen+sonnet; was Unknown0C
+	char Unknown10[4];
 	std::string Name;																					// +0x14 (0x52A360's)  // NAME 2: inv_render.cpp's Get_Name
 	std::string Description;																			// +0x24 (0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it
 	std::string Unknown34;																				// +0x34 (0x52C770's, flag true)  // NAME 1: neutral
 	char Unknown44[0x48 - 0x44];
 	int Level;																						// +0x48 (0x52FFB0 / 0x530070's)  // NAME 3 agree qwen+sonnet; was Unknown48: neutral
-	char Unknown4C[0x58 - 0x4C];
-	ItemFlagsStruct Flags;																				// +0x58  // NAME 3 agree qwen+sonnet: the specials 0x5285A0 makes of them
+	char Unknown4C[4];
+	int Unknown50;																						// +0x50 (inv_render.cpp's stack count limit)  // NAME 1: neutral
+	char Unknown54[4];
+	union {
+		ItemFlagsStruct Flags;																			// +0x58  // NAME 3 agree qwen+sonnet: the specials 0x5285A0 makes of them
+		int Unknown58;																					// +0x58 as one number (inv_render.cpp's sub kind)  // NAME 1: neutral
+	};
 	RefCountPtr<ItemInfoClass> TemplateInfo;													// +0x5C  // NAME 3 agree qwen+sonnet: the FAIL_IFs '!template_info'
 };
 

@@ -22,19 +22,19 @@
 
 
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+// What the avatar pip's +0x2C holds (avatar.h's AvatarClass: 0x563C50 reads its +0x204, 0x563910 its Desc's name)
+#include "avatar.h"
 
-// What the avatar pip's +0x2C holds (a render object), as far as 0x563C50 reads it
-class AvatarClass : public RenderObjClass  // NAME 5: thunk order A, binary.md 5.11; avatar.h's (avatar_pip.h's +0x2C), as far as this file uses it
-{
-public:
-	void Unknown_77E3D0(int arg); void Unknown_781760(const char *text); class ChatStreamClass *Get_Chat_Stream();	// 0x77E3D0 (avatar.cpp; 0x563910 passes 1 or 2); 0x781760, 0x7817E0 (avatar.h's: 0x569A00's emotes)  // NAME 3 agree qwen+sonnet [arg 1 neutral, text 1 neutral]; was Unknown_7817E0: neutral
-	struct UnknownF8Struct { char Unknown00[0x18]; int Gender; char Unknown1C[0xD4 - 0x1C]; char Name[0x10C - 0xD4]; };	// NAME 1: neutral (D10): +0xD4 the name 0x563910 copies; +0x18 AvatarDescriptionClass's Gender (0x5689D0, 0x569A00)  // NAME 2 [Gender]: avatar_desc.h's
-	UnknownF8Struct *Get_UnknownF8() { return(&UnknownF8); }	// NAME 1: neutral (D10): the client tests the address
 
-	char Unknown_Pad[0xF8 - sizeof(RenderObjClass)];
-	UnknownF8Struct UnknownF8;							// +0xF8
-	int Unknown204;										// +0x204 (0x563C50: 0 hides the pip)
-};
+
+
+
+
+
+
+
+
+
 
 #include "avatar_pip.h"	// AvatarPipClass: the panel's +0x110 (0x7E36B0, 0x7E3A20, 0x7E4350; 0x563C50 tests its +0x2C's +0x204)
 
@@ -182,7 +182,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 // 0x65EFB0 is GadgetClass::Set_Tooltip (variadic as gadget.h declares it)
 
 
-class ChatGadgetClass { public: ChatGadgetClass(LineDisplayClientClass *client); char Unknown00[0x80]; };	// 0x65BFD0 (chatgadg.h, 0x80 bytes, slot +0x54)
+#include "chatgadg.h"	// ChatGadgetClass (0x65BFD0, 0x80 bytes, slot +0x54)
 #include "assetmgr.h"
 
 
@@ -659,7 +659,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 		RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 		if (avatar) {
 			avatar->Unknown_77E3D0(1);
-			if (avatar->Get_UnknownF8()) AvatarName = avatar->Get_UnknownF8()->Name;
+			if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 		}
 		Unknown_564030(Unknown120);
 		Unknown267 = false;
@@ -671,7 +671,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 			RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 			if (avatar) {
 				avatar->Unknown_77E3D0(2);
-				if (avatar->Get_UnknownF8()) AvatarName = avatar->Get_UnknownF8()->Name;
+				if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 			}
 			Unknown_564030(Unknown120);
 		}
@@ -1428,7 +1428,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 	if (!sclient) return;
 	int id = ((ClientClass *)Client)->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);
 	int gender = 0;
-	if (avatar) gender = avatar->Get_UnknownF8()->Gender;
+	if (avatar) gender = avatar->Get_Desc()->Gender;
 	InterfaceSortScopeClass sort(this);
 	switch (index) {
 		case 0: {
@@ -1992,7 +1992,7 @@ void ChatPanelInterface::Unknown_569A00()
 	AvatarClass *avatar = sclient->Unknown_74C840(id);
 	std::string text(ActiveCombo->Get_Selected_Text());
 	int gender = 0;
-	if (avatar) gender = avatar->Get_UnknownF8()->Gender;
+	if (avatar) gender = avatar->Get_Desc()->Gender;
 	if (!strcmp(text.c_str(), "Set Channels")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new UIOptionChannelClass(Client->As_Space_Client(), 1));

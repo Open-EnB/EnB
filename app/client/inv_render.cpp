@@ -14,8 +14,8 @@
 #include "ui_item_examination_property_router.h"
 #include "aux_item.h"	// the item family's constructors (0x68FAA0 numbers them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830 / 688850)
-class InvDataPeekItem { public: int Get_Type() { return(Type); } const std::string &Get_Name() { return(Unknown14); } char Unknown00[4]; int Unknown04; int Unknown08; int Type; char Unknown10[4]; std::string Unknown14; char Unknown24[0x48 - 0x24]; int Level; char Unknown4C[4]; int Unknown50; char Unknown54[4]; int Unknown58; };	// NAME 3 agree qwen+sonnet [InvDataPeekItem, Type, Level, Get_Type 1 neutral, Get_Name 1 neutral, Unknown00 1 neutral, Unknown04 1 neutral, Unknown08 1 neutral, Unknown10 1 neutral, Unknown14 1 neutral, Unknown24 1 neutral, Unknown4C 1 neutral, Unknown50 1 neutral, Unknown54 1 neutral, Unknown58 1 neutral]; was Unknown0C, Unknown48, Unknown688830Item: neutral (D10)
-typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
+#include "item\client_item_property_builder.h"	// InvDataPeekItem (0x68AAA0's item), ClientItemPropertyBuilderClass (0x521B80)
+
 #include "sclient.h"	// SClient (Get_Target 0x744FE0, the slot +0x28 Get_Avatar, the clock +0x10BC) and co.h's ClientObjectClass
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #include "..\shared\auth_product.h"
@@ -23,15 +23,15 @@ class LineDisplayClientClass { public: virtual void Unknown_00(); virtual void U
 #include "slot_data.h"	// SlotDataClass (InvDataClass's base: Unknown_6A7990 / 6A7A00, Unknown_10)
 #include "inv_data.h"	// InvDataClass (Peek_Inv_Data)
 // (InvDataClass's client is SpaceClientClass: its slot +0x18 Unknown_18 answers itself, 0x740AC0)
-extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
+
 #include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
 class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
 // ro_funcs.cpp's
 void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1 neutral [robj 3 agree, a 1 neutral, b 1 neutral]: neutral (D10) / neutral
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cpp's inequality
-// 0x521B80: what walks an item's properties (client_item_property_builder.h's class, declared here as far as 0x68C3E0 uses it: that header's InvDataPeekItem differs from this file's)
-class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot); ~ClientItemPropertyBuilderClass(); void Build(UIItemExaminationPropertyRouterBaseClass &router); int Unknown00[4]; };	// 0x521B80 / 0x521BB0 / 0x521BD0	// NAME 3 agree qwen+sonnet [item, space_client, ClientItemPropertyBuilderClass, ~ClientItemPropertyBuilderClass, Build, Unknown00]
+
+
 #include "item\client_item_property_special.h"	// ClientItemPropertySpecialClass (0x68C680 asks Is_Usable)
 
 const char *Get_Roman_Numeral(int value);
@@ -187,7 +187,7 @@ void InventoryRenderClass::Update_Render(bool force)
 	InvDataPeekItem *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 		item = (InvDataPeekItem *)data->Get_Item(slot, false);
 		if (!data->Status) {
 			force = true;
@@ -234,7 +234,7 @@ TextureClass *InventoryRenderClass::Unknown_34()
 {
 	int slot = Unknown20;
 	if (slot != -1) {
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688850();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();
 		InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
 			return(((ItemTemplateClass *)item)->Get_Icon_Texture());
@@ -261,7 +261,7 @@ const char *InventoryRenderClass::Unknown_28(std::string *string)
 {
 	FAIL_IF(!string) return(0);
 	SlotDataRenderClass::Unknown_28(string);
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 	int slot = Get_Slot();
 	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
@@ -392,7 +392,7 @@ void InventoryRenderClass::Set_Count(int count)
 // 0x68D7E0
 int InventoryRenderClass::Unknown_68D7E0(int slot)
 {
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 	InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		return(item->Unknown50);
@@ -445,7 +445,7 @@ void InvItemRenderClass::Update_Render(bool force)
 // 0x68DA20
 bool InvItemRenderClass::Unknown_68DA20(bool force)
 {
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 	if (force || data->Changed()) {
 		int old_count = Unknown58;
 		int old_slot = Unknown20;
@@ -662,7 +662,7 @@ void Unknown68DC20Class::Update_Render(bool force)
 			flag = true;
 		}
 	}
-	Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
@@ -875,7 +875,7 @@ void InventoryRenderClass::Unknown_68EB10(InvDataPeekItem *item)
 			int group = item->Unknown04;
 			int kind = item->Unknown08;
 			int sub_kind = item->Unknown58;
-			std::string name(item->Unknown14);
+			std::string name(item->Name);
 			if (sub_kind == 0x88) {
 				texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("icon_green.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 				if (Get_Filter() != "All" && Get_Filter() != "Trade Goods") {

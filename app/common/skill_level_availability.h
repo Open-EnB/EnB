@@ -19,8 +19,36 @@
 #ifndef SKILL_LEVEL_AVAILABILITY_H  // NAME 2 d24 [skill_level_availability.h]: header name assumed from the client's skill_level_availability.cpp
 #define SKILL_LEVEL_AVAILABILITY_H
 
-// NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline), leaf vtable 0xB03694
-struct SkillLevelAvailabilityStruct { int I00; int I04; int I08; int I0C; SkillLevelAvailabilityStruct() : I00(0), I04(0), I08(0), I0C(0) {} };	// vtable 0xB03694, 16 bytes, zeroed (0x757B00)
+// 16 bytes, no vtable: 0x6A5640's static default is four zero stores and 0x757B00 zeroes 0x10 bytes; 0xB03694 is the
+// vtable of DeltaTemplateClass<SkillLevelAvailabilityStruct>, the delta that holds it (DeltaSkill 0x753520 stores it).
+// NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline)
+struct SkillLevelAvailabilityStruct
+{
+	SkillLevelAvailabilityStruct() : I00(0), I04(0), I08(0), I0C(0) {}
+	int I00;										// +0x00 (3: no further level; 0x6A4F40 tests 0 and 1)
+	union {
+		unsigned int I04;							// +0x04 (0: the upgrade allowed; 0x663CA7 / 0x663C99 read it)
+		struct {
+			unsigned int Upgrade_Requires_Level : 1;				// bit 0: 'Upgrade requires level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_00
+			unsigned int InsufficientSkillPoints : 1;				// bit 1: 'Insufficient skill points'	// NAME 3 agree qwen+sonnet; was Unknown04_01
+			unsigned int Unknown04_02 : 1;				// bit 2  // NAME 1: neutral (D10)
+			unsigned int RequiresCombatLevel : 1;				// bit 3: 'Requires combat level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_03
+			unsigned int RequiresTradeLevel : 1;				// bit 4: 'Requires trade level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_04
+			unsigned int RequiresExploreLevel : 1;				// bit 5: 'Requires explore level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_05
+			unsigned int MaxLevelAttained : 1;				// bit 6: 'Maximum Level Attained'	// NAME 3 agree qwen+sonnet; was Unknown04_06
+			unsigned int AffiliationOnly : 1;				// bit 7: '%s Only.'	// NAME 3 agree qwen+sonnet; was Unknown04_07
+		};
+	};
+	int I08;										// +0x08: the level the bits ask for (ui_attrb_skill_panel.cpp's RequiredLevel, NAME 3)
+	int I0C;										// +0x0C: the upgrade's cost in skill points
+	bool Is_Upgrade_Requires_Level() const { return(Upgrade_Requires_Level); }			// NAME 3 agree qwen+sonnet; was Is_Bit00: a bool accessor (the client's word load, shr, test 1)
+	bool Is_Insufficient_Skill_Points() const { return(InsufficientSkillPoints); }			// NAME 3 agree qwen+sonnet; was Is_Bit01: a bool accessor (the client's word load, shr, test 1)
+	bool Is_Requires_Combat_Level() const { return(RequiresCombatLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit03: a bool accessor (the client's word load, shr, test 1)
+	bool Is_Requires_Trade_Level() const { return(RequiresTradeLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit04: a bool accessor (the client's word load, shr, test 1)
+	bool Is_Requires_Explore_Level() const { return(RequiresExploreLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit05: a bool accessor (the client's word load, shr, test 1)
+	bool Is_Bit06() const { return(MaxLevelAttained); }			// NAME 1: neutral (D10): a bool accessor (the client's word load, shr, test 1)
+	bool Is_Affiliation_Only() const { return(AffiliationOnly); }			// NAME 3 agree qwen+sonnet; was Is_Bit07: a bool accessor (the client's word load, shr, test 1)
+};
 inline bool operator!=(const SkillLevelAvailabilityStruct &a, const SkillLevelAvailabilityStruct &b) { return a.I00 != b.I00 || a.I04 != b.I04 || a.I08 != b.I08 || a.I0C != b.I0C; }
 inline const char *Type_Name(SkillLevelAvailabilityStruct *) { return "SkillLevelAvailabilityStruct"; }
 bool String_To_Value(const char *text, SkillLevelAvailabilityStruct *value);	// 0x84A600

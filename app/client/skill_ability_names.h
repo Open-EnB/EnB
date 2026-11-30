@@ -48,6 +48,7 @@ struct Unknown815320Struct	// NAME 1: neutral (D10)
 	Vector3 Color;			// +0x20 'Color', or AbilityColors' Level_N	// NAME 3 agree qwen+sonnet; was Unknown20
 	int EnergyCost;				// +0x2C 'Cost'  // NAME 3 agree qwen+sonnet: 0x815720's 'Energy cost'
 	std::string Description;	// +0x30 'Desc'  // NAME 3 agree qwen+sonnet: the ini's key
+	unsigned int Get_18() { return(Unknown18); }	// gd_attrb_skills.cpp's 0x6645A0 / 0x6647F0 read it through an accessor (it picks the registers)  // NAME 1: neutral (D10)
 };
 
 struct SkillAbilitiesStruct	// NAME 3 agree qwen+sonnet; was Unknown8155B0Struct: neutral (D10)

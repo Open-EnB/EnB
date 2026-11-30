@@ -28,60 +28,60 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\g_assert.h"
 #include "..\common\race.h"		// RaceNames (0xBB06E0)
-#include "ui_experience.h"	// ExperienceBarsClass (+0x8C)
-// What 0x6A5640 returns for a skill (0x548D60 reads it), as far as this file reads it
-struct SkillLevelAvailabilityStruct  // NAME 3 agree qwen+sonnet: neutral (D10)
-{
-	int Unknown00;										// +0x00 (3: no further level)
-	union {
-		unsigned int Unknown04;							// +0x04 (0: the upgrade allowed)
-		struct {
-			unsigned int Upgrade_Requires_Level : 1;				// bit 0: 'Upgrade requires level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_00
-			unsigned int InsufficientSkillPoints : 1;				// bit 1: 'Insufficient skill points'	// NAME 3 agree qwen+sonnet; was Unknown04_01
-			unsigned int Unknown04_02 : 1;				// bit 2
-			unsigned int RequiresCombatLevel : 1;				// bit 3: 'Requires combat level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_03
-			unsigned int RequiresTradeLevel : 1;				// bit 4: 'Requires trade level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_04
-			unsigned int RequiresExploreLevel : 1;				// bit 5: 'Requires explore level %d'	// NAME 3 agree qwen+sonnet; was Unknown04_05
-			unsigned int MaxLevelAttained : 1;				// bit 6: 'Maximum Level Attained'	// NAME 3 agree qwen+sonnet; was Unknown04_06
-			unsigned int AffiliationOnly : 1;				// bit 7: '%s Only.'	// NAME 3 agree qwen+sonnet; was Unknown04_07
-		};
-	};
-	bool Is_Upgrade_Requires_Level() const { return(Upgrade_Requires_Level); }			// NAME 3 agree qwen+sonnet; was Is_Bit00: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Insufficient_Skill_Points() const { return(InsufficientSkillPoints); }			// NAME 3 agree qwen+sonnet; was Is_Bit01: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Requires_Combat_Level() const { return(RequiresCombatLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit03: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Requires_Trade_Level() const { return(RequiresTradeLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit04: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Requires_Explore_Level() const { return(RequiresExploreLevel); }			// NAME 3 agree qwen+sonnet; was Is_Bit05: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Bit06() const { return(MaxLevelAttained); }			// NAME 1: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	bool Is_Affiliation_Only() const { return(AffiliationOnly); }			// NAME 3 agree qwen+sonnet; was Is_Bit07: neutral (D10): a bool accessor (the client's word load, shr, test 1)
-	int RequiredLevel;										// +0x08: the level the bits ask for	// NAME 3 agree qwen+sonnet; was Unknown08
-	int Unknown0C;										// +0x0C: the upgrade's cost in skill points
-};
-#include "..\shared\auth_product.h"
-// The skill base's +0x50 (ui_attrb_skills.cpp's name), as far as this file calls it
-class SkillDataPeekClass  // NAME 3 agree qwen+sonnet: neutral (D10)
-{
-public:
-	SkillLevelAvailabilityStruct &Get_Availability(int skill);		// 0x6A5640  // NAME 3 agree qwen+sonnet [skill]: neutral
-	int Get_Level(int skill);						// 0x6A54B0: the skill's level  // NAME 3 agree qwen+sonnet [skill]: neutral
-	int Get_Quest_Only_Levels(int skill);						// 0x6A5970: its highest level  // NAME 3 agree qwen+sonnet [skill]: neutral
-	std::string Get_Affiliations(int skill);				// 0x6A5730: who may train it ('%s Only.')  // NAME 3 agree qwen+sonnet [skill]: neutral
-};
-// What ui_attrb_skills.cpp passes (its name), as far as this file calls it
-class SkillDataClass  // NAME 3 agree qwen+sonnet: neutral (D10)
-{
-public:
-	int Get_Skill_Points();								// 0x6A47E0: the skill points available
-	char Unknown00[0x50];								// +0x00
-	SkillDataPeekClass Unknown50;						// +0x50
-};
+#include "..\common\skill_level_availability.h"	// SkillLevelAvailabilityStruct (0x6A5640 returns it; 0x548D60 reads it)
 
-// skillnam.cpp's, as far as this file calls them (cdecl)
-class SkillNamesDatabase { public: static int Max_Skill();	// 0x818590 (skillnam.h's)
-	static const char *Get_Category(int skill);	// 0x8184D0: 'Combat', 'Trade' or 'Explore'  // NAME 3 agree qwen+sonnet; was Unknown_8184D0: neutral (D10)
-	static const char *Unknown_818200(int skill);					// 0x818200: the skill's name  // NAME 1: neutral (D10)
-	static const char *Get_Skill_Description(int skill);					// 0x818250: its description  // NAME 3 agree qwen+sonnet; was Unknown_818250: neutral (D10)
-	static const char *Unknown_8182A0(int skill, int level);		// 0x8182A0: a level's detail  // NAME 1: neutral (D10)
-	static const char *Unknown_818640(int skill, int index); };	// 0x818640: not yet trained  // NAME 1: neutral (D10)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "..\shared\auth_product.h"
+#include "skill_data.h"	// SkillDataClass, its Skills (+0x50)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "skillnam.h"	// SkillNamesDatabase
+
+
+
+
+
+
 
 // The level names (0xB79F04)
 static const char *Unknown_B79F04[] = { "", "", "Improved", "Advanced", "Expert", "Super", "Ultra", "Master", "Extreme", "Awesome" };	// NAME 1: neutral (D10)
@@ -157,10 +157,10 @@ public:
 void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 {
 	UnknownAC = skill;
-	SkillLevelAvailabilityStruct *info = &list->Unknown50.Get_Availability(skill);
-	int level = list->Unknown50.Get_Level(UnknownAC);
-	int max = list->Unknown50.Get_Quest_Only_Levels(UnknownAC);
-	bool maxed = (info->Unknown00 == 3 || level >= max);
+	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);
+	int level = list->Skills.Get_Level(UnknownAC);
+	int max = list->Skills.Get_Quest_Only_Levels(UnknownAC);
+	bool maxed = (info->I00 == 3 || level >= max);
 	const char *category = SkillNamesDatabase::Get_Category(UnknownAC);
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
@@ -200,17 +200,17 @@ void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 	} else {
 		UnknownBC->Unknown_6D0A70("WRAP_NEXT_LEVEL_DETAIL_ATT", SkillNamesDatabase::Unknown_8182A0(UnknownAC, level + 1));
 		if (info->Is_Affiliation_Only()) {
-			_snprintf(buffer, sizeof(buffer), "%s Only.", list->Unknown50.Get_Affiliations(UnknownAC).c_str());
+			_snprintf(buffer, sizeof(buffer), "%s Only.", list->Skills.Get_Affiliations(UnknownAC).c_str());
 		} else if (maxed) {
 			buffer[0] = 0;
 		} else if (info->Is_Upgrade_Requires_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Upgrade requires level %d", info->RequiredLevel);
+			_snprintf(buffer, sizeof(buffer), "Upgrade requires level %d", info->I08);
 		} else if (info->Is_Requires_Combat_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires combat level %d", info->RequiredLevel);
+			_snprintf(buffer, sizeof(buffer), "Requires combat level %d", info->I08);
 		} else if (info->Is_Requires_Trade_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires trade level %d", info->RequiredLevel);
+			_snprintf(buffer, sizeof(buffer), "Requires trade level %d", info->I08);
 		} else if (info->Is_Requires_Explore_Level()) {
-			_snprintf(buffer, sizeof(buffer), "Requires explore level %d", info->RequiredLevel);
+			_snprintf(buffer, sizeof(buffer), "Requires explore level %d", info->I08);
 		} else if (info->Is_Insufficient_Skill_Points()) {
 			_snprintf(buffer, sizeof(buffer), "Insufficient skill points");
 		} else {
@@ -221,13 +221,13 @@ void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 	_snprintf(buffer, sizeof(buffer), "Skill points available: %d", list->Get_Skill_Points());
 	UnknownD0->Change_Text(buffer, 0);
 	if (!maxed && !info->Is_Bit06()) {
-		_snprintf(buffer, sizeof(buffer), "Upgrade costs %d skill points", info->Unknown0C);
+		_snprintf(buffer, sizeof(buffer), "Upgrade costs %d skill points", info->I0C);
 	} else {
 		_snprintf(buffer, sizeof(buffer), " ");
 	}
 	UnknownD8->Change_Text(buffer, 0);
 	Activate();
-	if (info->Unknown04 == 0 && !maxed) {
+	if (info->I04 == 0 && !maxed) {
 		Set_Upgrade_Enabled(true);
 	} else {
 		Set_Upgrade_Enabled(false);

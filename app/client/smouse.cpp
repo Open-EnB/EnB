@@ -7,7 +7,7 @@
 #include "vector3.h"
 #include "..\shared\g_assert.h"
 #include <math.h>
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp): the pointer's position, 0..1  // NAME 1 [x, y]: as scriptedmovie.cpp's
+#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0): the pointer's position, 0..1
 #include "..\shared\auth_product.h"
 // mousetbl.cpp's table (0xBE7C70, filled by 0x7228C0: 'arrow_blank.tga', 'arrow.tga', 'cursor_w.tga' ...)
 #include "mousetbl.h"
@@ -18,17 +18,17 @@ void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (input.cpp): the pointer's 
 
 
 
-// What the mouse drags (+0x2C), as far as this file calls it
-class SMouseDragClass  // NAME 1: neutral (D10)
-{
-public:
-	void Release();										// 0x685190: let go (slot +0x0C when its +0x10 is set)	// NAME 3 agree qwen+sonnet; was Unknown_685190
-	virtual void Unknown_00();
-	virtual void Unknown_04();
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10(float x, float y);					// +0x10: the pointer moved  // NAME 1 [x, y]: what 0x515440 passes
-};
+#include "drag_mouse.h"	// SMouseDragClass, what the mouse drags (+0x2C)
+
+
+
+
+
+
+
+
+
+
 
 static inline void Release_Model(RenderObjClass *&model)
 {
@@ -151,7 +151,7 @@ void LoginUnknown18Class::Update()
 		CursorModel->Set_Position(Vector3(HotSpotX + Unknown14, Unknown20 + Y, 0.0f));
 	}
 	if (DragObject != NULL) {
-		DragObject->Unknown_10(Unknown14, Y);
+		DragObject->Update(Unknown14, Y);
 	}
 }
 
