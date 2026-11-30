@@ -24,7 +24,7 @@
 #include "..\input\winmsg.h"
 #include "display.h"
 // dbgmgr.cpp's log
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
+#include "..\dbgmgr\dbgmgr.h"
 
 // E&B's asset manager (main_client.cpp makes it)
 #include "..\shared\enbassetmgr.h"
