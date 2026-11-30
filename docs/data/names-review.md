@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1026 | 736 |
 | 4 | unused | 33 | 33 |
 | 3 | two models agree, and the name follows the conventions | 2270 | 2270 |
-| 2 | one namer's description of what it is or does | 5260 | 5260 |
+| 2 | one namer's description of what it is or does | 5263 | 5260 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26735 | 9473 |
 
 ## For review (score 3 and below)
@@ -25510,8 +25510,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4BE0F0` | `app/shared/message_filter.cpp:25` | untagged neutral name |
 | 1 | `Unknown_4BE1E0` | `app/shared/message_filter.cpp:38` | untagged neutral name |
 | 1 | `Unknown_4BE2C0` | `app/shared/message_filter.cpp:63` | untagged neutral name |
-| 1 | `Unknown_4BE7A0` | `app/shared/message_filter.cpp:124` | untagged neutral name |
-| 1 | `Unknown_4BE9D0` | `app/shared/message_filter.cpp:161` | neutral (D10) |
+| 1 | `Unknown_4BE7A0` | `app/shared/message_filter.cpp:135` | untagged neutral name |
+| 1 | `Unknown_4BE9D0` | `app/shared/message_filter.cpp:172` | neutral (D10) |
 | 1 | `Unknown00` | `app/shared/message_server.cpp:13` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/message_server.cpp:14` | untagged neutral name |
 | 1 | `Unknown38` | `app/shared/message_server.cpp:15` | untagged neutral name |
@@ -31351,6 +31351,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Time` | `app/shared/message.h:49` | what it holds |
 | 2 | `Text` | `app/shared/message.h:50` | what it holds |
 | 2 | `MessageFilterClass` | `app/shared/message.h:55` | what it does, filters messages (D198) |
+| 2 | `Format_Text` | `app/shared/message.h:64` | builder |
+| 2 | `text` | `app/shared/message.h:64` | builder: parameter of Format_Text |
 | 2 | `MessageServerProtocolEntryStruct` | `app/shared/message.h:73` | a client of the message server (D198) |
 | 2 | `Filters` | `app/shared/message.h:77` | what it holds |
 | 2 | `Mask` | `app/shared/message.h:78` | what it holds |
@@ -31359,6 +31361,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Messages` | `app/shared/message.h:97` | what it holds |
 | 2 | `Message_Critical` | `app/shared/message.h:111` | what it does: level 0x20, the highest; the client's name is unknown (D198) |
 | 2 | `Server` | `app/shared/message/msgserv.h:39` | what it holds |
+| 2 | `buffer` | `app/shared/message_filter.cpp:126` | builder |
 | 2 | `MoneyClass::Divide` | `app/shared/money.cpp:37` | describes what it does |
 | 2 | `MoneyClass::Divide` | `app/shared/money.cpp:49` | describes what it does |
 | 2 | `MoneyClass::Div` | `app/shared/money.cpp:61` | describes what it does |

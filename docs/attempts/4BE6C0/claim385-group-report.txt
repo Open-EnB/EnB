@@ -1,0 +1,65 @@
+Claim 385 first-pass whole-group review; 0x4BE6C0
+
+Scope: read-only examination of the actual terra_01 inputs, old and new objects,
+pair deltas, retail body, and audit implementation. No compilation, production
+edit, or GitHub write. Final tagged-source and full-consumer receipts are pending.
+
+The recorded source, header, baseline object, and candidate object SHA-256 values
+were independently checked against the actual files. The input delta adds the
+formatter body and replaces one blank header line with its declaration; no data
+member or virtual method changed. Physical layout and vtable shape are unchanged.
+The header declaration and definition use the same parameter name.
+
+The recorded narrow delta is one pair gained, 0x4BE6C0, with no pair lost, 15 to
+16 in message_filter.cpp. Independently rerunning the graph audit against the
+recorded object and actual retail image passed all 163 body bytes with 13
+relocations, their addends and destination bindings, the complete literal payloads,
+and no exception graph. All branches and ret 4 are included in that body check.
+The retail image SHA-256 matches the brief. A separate preservation rerun checked
+all 15 previously matched object graphs and found zero changes.
+
+The retail control flow evaluates Prefix length/get, then Files, then Modules,
+with a single ASCII space for each empty value, then loads Type and gets Name.
+The format has the S marker and backtick delimiters, followed by the five fields
+in Name, Type, Modules, Files, Prefix order. Its local buffer is 128 bytes, and
+the formatted bytes go to the output Wstring's set method. Name has no separate
+length guard. The independently rerun audit confirms the format and fallback
+payloads and the linked call targets, including sprintf and Wstring methods.
+
+The final set result remains in the return register. The retail body and zero
+reported direct callers do not distinguish a void return from a forwarded char;
+reference versus pointer is also not established by this body. Void and Wstring&
+are reasonable reconstruction choices, with the companion parser supporting the
+reference convention, but must remain stated as uncertainties, not client proof.
+
+Format_Text, text, and buffer are descriptive names correctly scored 2 builder;
+the header parameter tag and local tag are present. tryname.py for Format_Text,
+Write_Text and Serialize independently returns not testable, so there is no
+client-name hit. No new score 5 or shared-header rename is supported. Final
+declaration census and naming metadata must be generated from the final source.
+
+Precommit canonical receipt review: the production source and header hashes
+equal the reviewed inputs; the staged target object and ledger hashes equal their
+receipts. The pair comparison reports 43,148 to 43,149, the sole gain being
+message_filter 0x4BE6C0, with zero raw or adjusted losses. The final target audit
+reports 163 bytes, 13 relocations and no EH; the file preservation receipt reports
+15 unchanged graphs. The application preservation receipt reports 32,269 unchanged
+old graphs in 746 translation units. Changed-line census is zero untagged and the
+naming check is zero malformed tags. No precommit review blocker found.
+
+The precommit stage consists of one freshly compiled target TU and 759 cached
+app objects: these receipts do not establish a fresh rebuild of all header
+consumers. The coordinator's final committed 1,049-source preflight remains
+pending; its results must be checked independently before claiming that proof.
+
+Actual inputs and results:
+/home/dev/Projects/EnB/.work/claim-385/runs/terra_01/input.json
+/home/dev/Projects/EnB/.work/claim-385/runs/terra_01/deltas.json
+/home/dev/Projects/EnB/.work/claim-385/runs/terra_01/message_filter/message_filter.obj
+/home/dev/Projects/EnB/.work/claim-385/runs/baseline/message_filter/message_filter.obj
+/home/dev/Projects/EnB/.work/claim-385/group/audit.json
+/home/dev/Projects/EnB/.work/claim-385/group/preservation.json
+/home/dev/Projects/EnB/.work/claim-385/precommit-proof.json
+/home/dev/Projects/EnB/.work/claim-385/root-final-target-audit.json
+/home/dev/Projects/EnB/.work/claim-385/root-final-file-preservation.json
+/home/dev/Projects/EnB/.work/claim-385/root-final-app-preservation.json

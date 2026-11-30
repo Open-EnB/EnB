@@ -61,7 +61,7 @@ public:
 	bit8 Unknown_4BE1E0(ConfigFile &config, char *section);	// 0x4BE1E0 reads it from one (no caller)  // NAME 1: neutral (D10)
 	bit8 Unknown_4BE2C0(MessageRecordClass *message);	// 0x4BE2C0 the message passes it  // NAME 1: neutral (D10)
 	bit8 Unknown_4BE7A0(Wstring &text);					// 0x4BE7A0 parses it  // NAME 1: neutral (D10)
-
+	void Format_Text(Wstring &text); // NAME 2 builder [text 2]
 	Wstring Name;			// +0x00  // NAME 5: the client's ini key "Name" (0x4BE0F0 / 0x4BE1E0)
 	int Type;				// +0x08 the levels it takes (0xFFFFFF: clears the client's filters)  // NAME 5: ini key "Type"
 	Wstring Modules;		// +0x0C senders / categories (',' or ';' separated)  // NAME 5: ini key "Modules"
