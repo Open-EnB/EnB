@@ -345,7 +345,7 @@ void CockpitInterface::Unknown_54()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE_UV");
-	Unknown0B8 = new Unknown_673EE0Class(object, (int)uv, Layer, -1, 0);
+	Unknown0B8 = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(Unknown0B8, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0B8, "UI_CPIT", "THROTTLE");
 	Unknown_5BB4F0(Unknown0B8);
@@ -354,7 +354,7 @@ void CockpitInterface::Unknown_54()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE_UV");
-	Unknown0BC = new Unknown_673EE0Class(object, (int)uv, Layer, -1, 0);
+	Unknown0BC = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(Unknown0BC, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0BC, "UI_CPIT", "REVERSE");
 	Unknown_5BB4F0(Unknown0BC);
@@ -1631,7 +1631,7 @@ void CockpitInterface::Unknown_583250()
 			}
 		}
 	}
-	Unknown0B4->Unknown_AC();
+	Unknown0B4->On_Frame_Update();
 	Unknown0B4->Unknown_671630();
 }
 
@@ -1723,8 +1723,8 @@ void CockpitInterface::Unknown_583510()
 		sclient->Unknown_745B90(1.0f);
 		Unknown0C4->Unknown_671740(true, 1.0f);
 	}
-	Unknown0C0->Unknown_AC();
-	Unknown0C4->Unknown_AC();
+	Unknown0C0->On_Frame_Update();
+	Unknown0C4->On_Frame_Update();
 	Unknown0C0->Unknown_671630();
 	Unknown0C4->Unknown_671630();
 }
@@ -1802,8 +1802,8 @@ void CockpitInterface::Unknown_583790()
 		Unknown0BC->Unknown_674160(1);
 		Unknown0BC->Unknown_671740(true, 2.0f);
 	}
-	Unknown0B8->Unknown_AC();
-	Unknown0BC->Unknown_AC();
+	Unknown0B8->On_Frame_Update();
+	Unknown0BC->On_Frame_Update();
 	Unknown0B8->Unknown_671630();
 	Unknown0BC->Unknown_671630();
 }

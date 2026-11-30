@@ -22,16 +22,16 @@
 
 class DynamicWindowElement;
 
-class DynamicElementGadgetClass : public GadgetClass  // NAME 1 [DynamicElementGadgetClass]: what it is (no RTTI, no string)
+class DynamicElementGadgetClass : public GadgetClass  // NAME 3 agree qwen+sonnet: what it is (no RTTI, no string)
 {
 public:
-	DynamicElementGadgetClass(DynamicWindowElement *element);		// 0x6686F0 (mask 0x55)  // NAME 1 [element]: what it holds
+	DynamicElementGadgetClass(DynamicWindowElement *element);		// 0x6686F0 (mask 0x55)  // NAME 3 agree qwen+sonnet [element 3 agree]: what it holds
 	virtual ~DynamicElementGadgetClass() {}								// +0x00 0x668750 (deleting 0x668720)
 	virtual bool Is_Over(float x, float y);							// +0x30 0x668770 (the pointer inside the element's bounds)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x668840 (the element's bounds)  // NAME 2 d24: override of the NAME 5 virtual
 
 protected:
-	DynamicWindowElement *Element;									// +0x30  // NAME 1: what it holds
+	DynamicWindowElement *Element;									// +0x30  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

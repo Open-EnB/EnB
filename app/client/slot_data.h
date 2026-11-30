@@ -49,7 +49,7 @@ public:
 	int Unknown_6A7990();											// 0x6A7990 (Unknown40's size)
 	int Unknown_6A79C0(unsigned int index);					// 0x6A79C0  // NAME 1 [index]: neutral
 	int Unknown_6A7A00(unsigned int index);					// 0x6A7A00  // NAME 1 [index]: neutral
-	static SignalMap &Unknown_6A7AB0();							// 0x6A7AB0 (the function-local static 0xBE6688)
+	static SignalMap &Get_Signal_Map();							// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
 
 	SpaceClientClass *Get_Client() { return(Client); }					// NAME 2 builder: skill_data.cpp's FAIL_IF
 	DeltaContainer *Peek_Aux_Data() { return(AuxData); }	// NAME 2 builder: skill_data.cpp's FAIL_IF

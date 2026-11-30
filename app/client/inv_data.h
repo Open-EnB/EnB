@@ -27,21 +27,21 @@ public:
 
 	InvDataPeekClass *Unknown_688830();				// 0x688830 (+0x54)  // NAME 1: neutral (D10)
 	InvDataPeekClass *Unknown_688850();				// 0x688850 (+0xD8)  // NAME 1: neutral (D10)
-	void Unknown_688870(unsigned int mask, const std::hash_set<int> *ids);	// 0x688870 (ui_trade.cpp: a category's bit, 0 for all)  // NAME 1 [mask, ids]: neutral
+	void Set_Filter(unsigned int mask, const std::hash_set<int> *ids);	// 0x688870 (ui_trade.cpp: a category's bit, 0 for all)  // NAME 3 agree qwen+sonnet [mask 1 neutral, ids 1 neutral]; was Unknown_688870: neutral
 	ClientObjectClass *Peek_Object() { return(Object); }	// NAME 2 builder: the G_ASSERT '!Peek_Object()' (l.97)
 
 protected:
 	bool Unknown_688F70();								// 0x688F70 (the used slots, true when they changed)  // NAME 1: neutral (D10)
-	static const char *Unknown_689100(int inv_type, int list);	// 0x689100 (the aux list's name: list 0 the items, 1 the ammo)  // NAME 1: neutral (D10); NAME 1 [list]: neutral
+	static const char *Get_List_Name(int inv_type, int list);	// 0x689100 (the aux list's name: list 0 the items, 1 the ammo)  // NAME 3 agree qwen+sonnet [list 1 neutral]; was Unknown_689100: neutral (D10) / neutral
 
 public:
-	int Unknown50;										// +0x50 the inventory type (0x522860 routes 0x52AD00's property when 2)  // NAME 1: neutral
-	InvDataPeekClass Unknown54;							// +0x54 the items (0x689100's list 0)  // NAME 1: neutral
-	InvDataPeekClass UnknownD8;							// +0xD8 the ammo (0x689100's list 1)  // NAME 1: neutral
+	int InvType;										// +0x50 the inventory type (0x522860 routes 0x52AD00's property when 2)  // NAME 3 agree qwen+sonnet; was Unknown50: neutral
+	InvDataPeekClass Items;							// +0x54 the items (0x689100's list 0)  // NAME 3 agree qwen+sonnet; was Unknown54: neutral
+	InvDataPeekClass Ammo;							// +0xD8 the ammo (0x689100's list 1)  // NAME 3 agree qwen+sonnet; was UnknownD8: neutral
 	unsigned int Unknown15C;							// +0x15C the item types shown (bits; -1 all)  // NAME 1: neutral
 	unsigned int Unknown160;							// +0x160 the item types present (bits)  // NAME 1: neutral
 	std::hash_set<int> Unknown164;						// +0x164 the item templates shown (-1 alone: none)  // NAME 1: neutral
-	std::vector<bool> Unknown17C;						// +0x17C each slot used  // NAME 1: neutral
+	std::vector<bool> SlotUsed;						// +0x17C each slot used  // NAME 3 agree qwen+sonnet; was Unknown17C: neutral
 };
 
 #endif //INV_DATA_H

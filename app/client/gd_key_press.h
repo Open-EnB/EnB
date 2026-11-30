@@ -32,9 +32,9 @@ public:
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66A860 (over it while it is on)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Enable(bool on);					// +0x40 0x66A9C0 (FAIL_IF '!Text && ...' l.117: on clears the key)  // NAME 1 [on]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 
-	void Set_Text(const RefCountPtr<FontSys> &text);	// 0x66AAD0 (FAIL_IF 'Is_Enabled()' l.135: the text the key is shown in)  // NAME 2 builder: the client's FAIL_IF 'KeyPressGadget::Set_Text()'; NAME 2 [text]: the member it sets
-	void Unknown_66AB50();								// 0x66AB50 (FAIL_IF '!Text' l.146: the key's name into the text, "????" for none)
-	void Clear_Event() { memset(&Event, 0, sizeof(Event)); }	// (inline: ui_option_control_keys.cpp's Escape)  // NAME 1: what it does
+	void Set_Text(const RefCountPtr<FontSys> &text);	// 0x66AAD0 (FAIL_IF 'Is_Enabled()' l.135: the text the key is shown in)  // NAME 3 agree qwen+sonnet [text 2 builder]: the client's FAIL_IF 'KeyPressGadget::Set_Text()' / the member it sets
+	void Update_Text();								// 0x66AB50 (FAIL_IF '!Text' l.146: the key's name into the text, "????" for none)	// NAME 3 agree qwen+sonnet; was Unknown_66AB50
+	void Clear_Event() { memset(&Event, 0, sizeof(Event)); }	// (inline: ui_option_control_keys.cpp's Escape)  // NAME 3 agree qwen+sonnet: what it does
 
 	RefCountPtr<FontSys> Text;							// +0x30  // NAME 2 builder: the client's FAIL_IF '!Text'
 	KernelEventClass Event;								// +0x34 (the key taken)  // NAME 2: what it holds

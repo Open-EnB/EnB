@@ -3048,6 +3048,9 @@
 "data:?ThumbnailEnabled@WW3D@@0_NA": [
 "0xBB9654"
 ],
+"data:?TooltipWidth@@3HB": [
+"0xB0804C"
+],
 "data:?TotalCost@PredictiveLODOptimizerClass@@0MA": [
 "0xC0754C"
 ],
@@ -3203,9 +3206,6 @@
 ],
 "data:?UnknownGlobal@DeltaString@@2HA": [
 "0xBE3A9C"
-],
-"data:?Unknown_B0804C@@3HB": [
-"0xB0804C"
 ],
 "data:?Unknown_B08C90@@3HB": [
 "0xB08C90"

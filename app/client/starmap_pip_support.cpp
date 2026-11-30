@@ -62,7 +62,7 @@ void Unknown_7C3220Class::Unknown_7C3830(ClientObjectClass *co)
 	if (co) {
 		unsigned id = co->Get_Game_ID();
 		std::string name("");
-		co->Unknown_6FF7A0(name);
+		co->Get_Display_Name(name);
 		if (ObjectID != id || strcmp(Text->Unknown_6D87D0(), name.c_str()) != 0) {
 			ObjectID = id;
 			if (name.compare("Unknown") == 0 && Name.length()) {

@@ -503,7 +503,7 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 {
 	ClientObjectClass *old = Object;
 	if (object != old) {
-		Unknown_80();
+		Partial_Deactivate();
 		if (old != NULL) {
 			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 			InterruptInfo->Unknown_60FEE0();
@@ -569,7 +569,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 
 
 	G_ASSERT(InterruptInfo);
-	Unknown_80();
+	Partial_Deactivate();
 	InterruptInfo->Unknown18 = false;
 	if (!InterruptInfo->Unknown30) {
 		InterruptInfo->Unknown30 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi08c"));

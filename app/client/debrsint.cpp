@@ -405,7 +405,7 @@ void DebrisInterfaceClass::Set_Max_Dist(float max_dist)
 }
 
 // 0x53E470
-void DebrisInterfaceClass::Unknown_53E470(const Vector3 &offset)
+void DebrisInterfaceClass::Update_Wind(const Vector3 &offset)
 {
 	Fields[Mode]->Set_Wind_Offset(offset);
 }

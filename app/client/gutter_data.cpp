@@ -25,7 +25,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x49
 void Unknown_42ECF0(float *x, float *y);							// 0x42ECF0 (cdecl): the pointer's position, 0..1  // NAME 1 [x, y]: as gadget.cpp's
 const char *Get_Icon_Name(ClientObjectClass *co);		// 0x7B6A00
 #include "..\shared\auth_product.h"
-inline void GutterDataClass::Remove_Labels_From_Scene()
+inline void GutterDataClass::Remove_Labels()
 {
 	if (NameLabel && NameLabel->Peek_Scene()) {
 		NameLabel->Remove();
@@ -41,7 +41,7 @@ GutterDataClass::GutterDataClass(ClientObjectClass *co) :
 	NameLabel(NULL),
 	GuildLabel(NULL),
 	OnScreen(false),
-	Indicator(NULL)
+	ClickIndicator(NULL)
 {
 	RefCountPtr<TextureClass> icon = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(Get_Icon_Name(co), MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 
@@ -92,10 +92,10 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 		co->Get_Combat_Level(level);
 	}
 	if (!NameLabel) {
-		co->Unknown_6FF7A0(text);
+		co->Get_Display_Name(text);
 		text += level;
 		NameLabel = Create_NEW(new FontSys("RADAR_NAME", 0, text.c_str()));
-	} else if (co->Unknown174 > 0.0f) {
+	} else if (co->MaskTimer > 0.0f) {
 		NameLabel->Change_Text("\"....................\"", 0);
 		NameLabel->Unknown_6D8A80(true);
 	} else if (co->Unknown_6FFC80(text)) {
@@ -103,7 +103,7 @@ void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
 		NameLabel->Change_Text(text.c_str(), 0);
 		NameLabel->Unknown_6D8A80(false);
 	} else if (strcmp(NameLabel->Unknown_6D87D0(), "\"....................\"") == 0) {
-		co->Unknown_6FF7A0(text);
+		co->Get_Display_Name(text);
 		text += level;
 		NameLabel->Change_Text(text.c_str(), 0);
 		NameLabel->Unknown_6D8A80(false);
@@ -158,9 +158,9 @@ bool GutterDataClass::Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 {
 	bool added = RadarIconDataClass::Add_To_Scene(scene);
 	if (added) {
-		if (Indicator) {
+		if (ClickIndicator) {
 			LocalInterfaceSort sort((InterfaceSceneClass *)scene.Peek(), false);
-			Indicator->Unknown_6B3ED0(scene);
+			ClickIndicator->Unknown_6B3ED0(scene);
 		}
 		return(true);
 	}
@@ -170,9 +170,9 @@ bool GutterDataClass::Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 // @0x7B5A60
 bool GutterDataClass::Remove_From_Scene()
 {
-	Remove_Labels_From_Scene();
-	if (Indicator) {
-		Indicator->Unknown_6B4400();
+	Remove_Labels();
+	if (ClickIndicator) {
+		ClickIndicator->Unknown_6B4400();
 	}
 	return(RadarIconDataClass::Remove_From_Scene());
 }
@@ -314,16 +314,16 @@ float GutterDataClass::Update(const Vector3 &pos, float size, bool on_screen, co
 // @0x7B5FF0
 void GutterDataClass::Hide()
 {
-	Remove_Labels_From_Scene();
+	Remove_Labels();
 	Remove_From_Scene();
 }
 
 // @0x7B6040
 bool GutterDataClass::Set_Click_Indicator(bool turn_on, UIViewClass *view)
 {
-	if (Indicator) {
-		delete Indicator;
-		Indicator = NULL;
+	if (ClickIndicator) {
+		delete ClickIndicator;
+		ClickIndicator = NULL;
 	}
 	if (turn_on) {
 
@@ -361,8 +361,8 @@ bool GutterDataClass::Set_Click_Indicator(bool turn_on, UIViewClass *view)
 
 
 		FAIL_IF(!view) return(false);
-		Indicator = new UserClickIndicatorClass;
-		if (!Indicator->Unknown_6B3D00(view)) {
+		ClickIndicator = new UserClickIndicatorClass;
+		if (!ClickIndicator->Unknown_6B3D00(view)) {
 			Set_Click_Indicator(false, NULL);
 			return(false);
 		}
@@ -373,13 +373,13 @@ bool GutterDataClass::Set_Click_Indicator(bool turn_on, UIViewClass *view)
 // @0x7B6170
 void GutterDataClass::Update_Indicator(const Vector3 &pos, float size)
 {
-	if (Indicator) {
+	if (ClickIndicator) {
 		SphereClass sphere;
 		sphere.Center.Z = 0.0f;
 		sphere.Center.X = pos.X * 640.0f - 320.0f;
 		sphere.Center.Y = (float)(pos.Y * -480.0f) + 240.0f;
 		sphere.Radius = size * 640.0f;
-		Indicator->Unknown_6B3F50(sphere);
+		ClickIndicator->Unknown_6B3F50(sphere);
 	}
 }
 
@@ -419,11 +419,11 @@ void GutterDataClass::Update_Labels()
 	Update_Name_Label(rdata_co);
 	Update_Guild_Label(rdata_co);
 	if ((rdata->Unknown08 != 1) && (rdata->Unknown08 != 2) && ((rdata_co->Type != 1) || !OnScreen)) {
-		Remove_Labels_From_Scene();
+		Remove_Labels();
 		return;
 	}
-	if (rdata_co->Unknown174 > 0.0f) {
-		Vector3 masked_color = rdata_co->Unknown178;
+	if (rdata_co->MaskTimer > 0.0f) {
+		Vector3 masked_color = rdata_co->MaskedColor;
 		NameLabel->Set_Color(masked_color);
 	} else {
 		NameLabel->Set_Color(color);

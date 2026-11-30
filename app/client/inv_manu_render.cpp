@@ -49,7 +49,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			Unknown831340Class *other = (Unknown831340Class *)data->Get_Item(slot, false);	// NAME 1 [other]: neutral
+			Unknown831340Class *other = (Unknown831340Class *)data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
 			if (!data->Status) {
 				force = true;
 			}
@@ -126,7 +126,7 @@ const char *InventoryManuRenderClass::Unknown_28(std::string *string)
 	if (item) {
 		*string += item->Name;
 		*string += "\n";
-		float structure = data->Get_Structure(slot);	// NAME 1 [structure]: neutral
+		float structure = data->Get_Structure(slot);	// NAME 3 agree qwen+sonnet: neutral
 		float quality = data->Get_Quality(slot);
 		if (structure != -1.0f) {
 			sprintf(buffer, "Quality %0.0f%%\n", quality * 100.0f);

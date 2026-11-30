@@ -2,7 +2,7 @@
 #include "client_item_property_builder.h"	// Unknown831340Class (0x831840): client.h's item template, through inv_data.h
 #include "..\ui_item_examination_property_router.h"
 #include "..\..\shared\g_assert.h"
-ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, Unknown688830Item *item, const RefCountPtr<InvDataClass> &data, int slot) :
+ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot) :
 	SpaceClient(space_client),
 	Item(item),
 	Data(data),
@@ -22,7 +22,7 @@ void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseCl
 	Unknown_5285A0(router);
 }
 
-static inline int Unknown_Item_Unknown08(const Unknown688830Item *item) { return(item->Unknown08); }	// NAME 1 [Unknown_Item_Unknown08, item]: neutral (D10); inline accessor layer for 0x521C10
+static inline int Unknown_Item_Unknown08(const InvDataPeekItem *item) { return(item->Unknown08); }	// NAME 1 [Unknown_Item_Unknown08, item]: neutral (D10); inline accessor layer for 0x521C10
 // 0x521C10
 void ClientItemPropertyBuilderClass::Unknown_521C10(UIItemExaminationPropertyRouterBaseClass &router)
 {
@@ -34,9 +34,9 @@ void ClientItemPropertyBuilderClass::Unknown_521C10(UIItemExaminationPropertyRou
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(((Unknown831340Class *)Item)->Unknown_831840())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
 	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
-		int id = Item->Unknown08; int type = Item->Unknown48; router.Route(ClientItemPropertyTypeClass::Create(type, value, id));	// NAME 1 [id, type]: neutral; both branches start with the same loads, which VC6 hoists above the branch as the client has them
+		int id = Item->Unknown08; int type = Item->Level; router.Route(ClientItemPropertyTypeClass::Create(type, value, id));	// NAME 1 [id, type]: neutral; both branches start with the same loads, which VC6 hoists above the branch as the client has them
 	} else {
-		int id = Item->Unknown08; int type = Item->Unknown48; router.Route(ClientItemPropertyTypeClass::Create(type, id));
+		int id = Item->Unknown08; int type = Item->Level; router.Route(ClientItemPropertyTypeClass::Create(type, id));
 	}
 	router.Route(ClientItemPropertyDescriptionClass::Create(Item->Description));
 	float quality = Data->Unknown_688830()->Get_Quality(Slot);
@@ -178,7 +178,7 @@ void ClientItemPropertyBuilderClass::Unknown_522860(UIItemExaminationPropertyRou
 			break;
 		}
 		case ITEM_INFO_AUTO_FIRE:
-			if (Data->Unknown50 == 2) {
+			if (Data->InvType == 2) {
 				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyOptionAutoFireClass::Create(SpaceClient, Data, Slot);
 				router.Route(property);
 			}
@@ -327,7 +327,7 @@ void ClientItemPropertyBuilderClass::Unknown_522860(UIItemExaminationPropertyRou
 		}
 		case ITEM_INFO_EQUIP_SKILL: {
 			std::string skill;
-			int unknown = Item->Unknown48;
+			int unknown = Item->Level;
 			template_info->Get_String(ITEM_INFO_EQUIP_SKILL, skill);
 			RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, unknown, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP);
 			router.Route(property);
@@ -817,13 +817,13 @@ void ClientItemPropertyBuilderClass::Unknown_527F40(UIItemExaminationPropertyRou
 
 	FAIL_IF(!template_info) return;
 	ItemEffectDescriptionClass effects = template_info->Get_Activated_Effects();	// NAME 1 [effects, delta, effects2, delta2]: neutral
-	std::string delta = Data->Unknown_688830()->Get_Instance_Activated_Effect_Info(Slot);
+	std::string delta = Data->Unknown_688830()->Get_Activated_Effect_Info(Slot);
 	if (!delta.empty()) {
 		effects.Set_Summary(delta);
 	}
 	Unknown_528460(router, effects);
 	ItemEffectDescriptionClass effects2 = template_info->Get_Equip_Effects();
-	std::string delta2 = Data->Unknown_688830()->Get_Instance_Equip_Effect_Info(Slot);
+	std::string delta2 = Data->Unknown_688830()->Get_Equip_Effect_Info(Slot);
 	if (!delta2.empty()) {
 		effects2.Set_Summary(delta2);
 	}

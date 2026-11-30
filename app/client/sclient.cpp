@@ -5669,7 +5669,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	ClientObjectClass *ship;
 	if (stricmp(text, "/art name") == 0 && (ship = Get_Ship()) != NULL) {
 		std::string name;
-		ship->Unknown_6FF7A0(name);
+		ship->Get_Display_Name(name);
 		RadarSystemClass *radar;
 		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
 			radar->Unknown4D = !radar->Unknown4D;

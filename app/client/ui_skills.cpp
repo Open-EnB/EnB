@@ -57,7 +57,7 @@ public:
 	virtual void Unknown_50(); virtual void Unknown_54(); virtual void Activate(); virtual void Deactivate();	// NAME 5 thunk confirmed [Deactivate]; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60(); virtual void Unknown_64(); virtual void Process_Input(); virtual void Unknown_6C();
 	virtual void Unknown_70(); virtual void Remove_Control_Keys(); virtual void Unknown_78(); virtual void Unknown_7C();	// NAME 5 thunk confirmed [Remove_Control_Keys]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5)
-	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88();
+	virtual void Partial_Deactivate(); virtual void Unknown_84(); virtual void Unknown_88();	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual UISkillInfoClass *Unknown_8C();				// +0x8C (the skill information window, or NULL)
 	char Unknown04[0xB0 - 0x04];
 };

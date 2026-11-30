@@ -25,31 +25,31 @@
 #include "..\shared\auth_product.h"
 extern unsigned int Unknown_BE5F34;										// 0xBE5F34 (gadget.cpp's: the event mask)  // NAME 1: neutral (D10)
 // @0x671300
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3, int unknown4) :
-	ButtonGadgetClass(robj, layer, 0x77, unknown4),
-	Unknown64(false), Unknown65(false), Unknown66(false), Unknown68(NULL), Unknown6C(0), Unknown70(0), Unknown74(false),
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int unknown2, int unknown3, int flags) :
+	ButtonGadgetClass(robj, layer, 0x77, flags),
+	Unknown64(false), Unknown65(false), Unknown66(false), UVController(NULL), ScrollTime(0), Unknown70(0), Unknown74(false),
 	Unknown78(unknown2), Unknown7C(unknown3)
 {
-	if (unknown1) {
-		Unknown68 = new UVControllerClass((RenderObjClass *)unknown1, 0, 0);
+	if (bar_model) {
+		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
 	}
 }
 // @0x671410
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int unknown1, int unknown2, int unknown3, int unknown4) :
-	ButtonGadgetClass(robj, 0x77, unknown4),
-	Unknown64(false), Unknown65(false), Unknown66(false), Unknown68(NULL), Unknown6C(0), Unknown70(0), Unknown74(false),
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int unknown2, int unknown3, int flags) :
+	ButtonGadgetClass(robj, 0x77, flags),
+	Unknown64(false), Unknown65(false), Unknown66(false), UVController(NULL), ScrollTime(0), Unknown70(0), Unknown74(false),
 	Unknown78(unknown2), Unknown7C(unknown3)
 {
-	if (unknown1) {
-		Unknown68 = new UVControllerClass((RenderObjClass *)unknown1, 0, 0);
+	if (bar_model) {
+		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
 	}
 }
 // @0x6714F0
 Unknown_671300Class::~Unknown_671300Class()
 {
-	if (Unknown68) {
-		delete Unknown68;
-		Unknown68 = NULL;
+	if (UVController) {
+		delete UVController;
+		UVController = NULL;
 	}
 }
 // @0x671570
@@ -91,17 +91,17 @@ void Unknown_671300Class::Unknown_A4(float speed)
 void Unknown_671300Class::Unknown_A8()
 {
 	Unknown74 = false;
-	Unknown6C = 0;
+	ScrollTime = 0;
 	Unknown70 = 0;
-	Unknown68->Unknown_4A13A0(Vector2(0, 0));
+	UVController->Set_UV_Offset(Vector2(0, 0));
 }
 // @0x6716B0
-void Unknown_671300Class::Unknown_AC()
+void Unknown_671300Class::On_Frame_Update()
 {
-	if (Unknown68 && Unknown74) {
-		Unknown6C += WW3D::Get_Frame_Time() * 0.001f;
-		float offset = Unknown6C * Unknown70;
-		Unknown68->Unknown_4A13A0(Vector2(Unknown78 * offset, Unknown7C * offset));
+	if (UVController && Unknown74) {
+		ScrollTime += WW3D::Get_Frame_Time() * 0.001f;
+		float offset = ScrollTime * Unknown70;
+		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, Unknown7C * offset));
 	}
 }
 // @0x671740
@@ -129,9 +129,9 @@ TextEditorGadget::TextEditorGadget(InterfaceClass *iface, const RefCountPtr<Rend
 	Width(0),
 	Slider(slider),
 	Unknown_A8(false),
-	Unknown_A9(false),
+	SliderHeld(false),
 	LineHeight(0),
-	Unknown_B0(0),
+	FirstLineWidth(0),
 	Client(NULL)
 {
 	Unknown5C_03 = false;
@@ -185,7 +185,7 @@ void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
 		height = height + 1.0f;
 		height = floor(height);
 		LineHeight = height;
-		Unknown_B0 = width;
+		FirstLineWidth = width;
 		const AABoxClass &box = object->Get_Bounding_Box();
 		int rows = box.Extent.Y * 2 / height;
 		Width = box.Extent.X * 2;
@@ -208,10 +208,10 @@ bool TextEditorGadget::Is_Over(float x, float y)
 {
 	if (Slider) {
 		if (Slider->Is_Held()) {
-			Unknown_A9 = true;
+			SliderHeld = true;
 			return false;
 		}
-		if (Unknown_A9) {
+		if (SliderHeld) {
 			Update_Lines(false);
 		}
 	}
@@ -222,8 +222,8 @@ bool TextEditorGadget::Is_Over(float x, float y)
 bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Unknown_BE5F24 == this) {
-		if (Unknown_A9) {
-			Unknown_A9 = false;
+		if (SliderHeld) {
+			SliderHeld = false;
 			return true;
 		}
 		if (!event->Is_Up()) {
@@ -311,13 +311,13 @@ void TextEditorGadget::Unknown_6C()
 void TextEditorGadget::Unknown_74()
 {
 	RefCountPtr<SceneClass> scene = Create_Peek(Layer.Peek_Scene());
-	Cursor->Unknown_685A30(scene);
+	Cursor->Set_Scene(scene);
 }
 
 // @0x6727E0
 void TextEditorGadget::Unknown_78()
 {
-	Cursor->Unknown_685A30(NULL);
+	Cursor->Set_Scene(NULL);
 }
 
 // @0x672870
@@ -591,7 +591,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 		measure->Change_Text(buffer, 0);
 		measure->Unknown_6D5B10(width, height);
 		column = i;
-		if (px - Unknown_B0 <= width) {
+		if (px - FirstLineWidth <= width) {
 			break;
 		}
 	}

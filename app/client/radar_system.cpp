@@ -247,7 +247,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 		if (target && last != target) {
 			last = target;
 			std::string text;
-			target->Unknown_6FF7A0(text);
+			target->Get_Display_Name(text);
 			text += ": RenderObjName: ";
 			RenderObjClass *robj = target->RenderObject;
 			if (robj) {

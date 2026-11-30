@@ -26,7 +26,7 @@ class WarpButtonClass : public Unknown_671300Class  // NAME 3 agree qwen+sonnet;
 public:
 	WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
 	// +0x00 0x676100 (deleting 0x6760D0): the implicit destructor (Bar released; no table store)
-	virtual void Unknown_AC();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)
+	virtual void On_Frame_Update();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)	// NAME 3 agree qwen+sonnet; was Unknown_AC
 
 	void Set_State(int state, unsigned int end_time);	// 0x676190 (ui_cpit.cpp: 5 incapacitated, 0 idle, 4 / 1 until a time, 2 flashed)  // NAME 2: what it does; NAME 1 [state, end_time]: what ui_cpit.cpp passes
 

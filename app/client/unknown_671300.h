@@ -21,21 +21,21 @@
 class Unknown_671300Class : public ButtonGadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown_671300Class(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3, int unknown4);	// 0x671300 (ButtonGadgetClass 0x675240 with 0x77)  // NAME 1 [robj, unknown1, layer, unknown2, unknown3, unknown4]: neutral, the base's
-	Unknown_671300Class(RenderObjClass *robj, int unknown1, int unknown2, int unknown3, int unknown4);	// 0x671410 (ButtonGadgetClass 0x675310 with 0x77)  // NAME 1 [robj, unknown1, unknown2, unknown3, unknown4]: neutral, the base's
+	Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int unknown2, int unknown3, int flags);	// 0x671300 (ButtonGadgetClass 0x675240 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, robj 1 neutral, layer 1 neutral, unknown2 1 neutral, unknown3 1 neutral]; was unknown1, unknown4: neutral, the base's
+	Unknown_671300Class(RenderObjClass *robj, int bar_model, int unknown2, int unknown3, int flags);	// 0x671410 (ButtonGadgetClass 0x675310 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, robj 1 neutral, unknown2 1 neutral, unknown3 1 neutral]; was unknown1, unknown4: neutral, the base's
 	virtual ~Unknown_671300Class();						// +0x00 0x6714F0 (deleting 0x6713E0)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x671570  // NAME 1 [event, x, y, mask]: the base's
 	virtual void Unknown_A4(float speed);				// +0xA4 0x671650  // NAME 1 [speed]: what 0x6716B0 does with it
 	virtual void Unknown_A8();							// +0xA8 0x671670
-	virtual void Unknown_AC();							// +0xAC 0x6716B0 (the buff gadget's 0x665F20: every frame)
+	virtual void On_Frame_Update();							// +0xAC 0x6716B0 (the buff gadget's 0x665F20: every frame)	// NAME 3 agree qwen+sonnet; was Unknown_AC
 	void Unknown_671630();								// 0x671630 (the buttons' flags off)
 	void Unknown_671740(bool on, float speed);			// 0x671740 (ui_cpit.cpp's 0x583510: 1, 1.0f; 0, 0)  // NAME 1 [on, speed]: neutral
 
 	bool Unknown64;										// +0x64 (the left button held)
 	bool Unknown65;										// +0x65 (the right button held)
 	bool Unknown66;										// +0x66
-	UVControllerClass *Unknown68;						// +0x68 (0x4A1240's)
-	float Unknown6C;									// +0x6C (its offset: the seconds run)
+	UVControllerClass *UVController;						// +0x68 (0x4A1240's)	// NAME 3 agree qwen+sonnet; was Unknown68
+	float ScrollTime;									// +0x6C (its offset: the seconds run)	// NAME 3 agree qwen+sonnet; was Unknown6C
 	float Unknown70;									// +0x70 (the seconds' scale)
 	bool Unknown74;										// +0x74 (it runs)
 	int Unknown78;										// +0x78

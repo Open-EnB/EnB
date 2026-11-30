@@ -10,12 +10,12 @@
 #include "..\shared\g_assert.h"
 
 // @0x673EE0
-Unknown_673EE0Class::Unknown_673EE0Class(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3) :
+ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3) :
 	Unknown_671300Class(robj, unknown1, layer, unknown2, unknown3, 3), Unknown80(0), Unknown84(0) {}
 // @0x673F60
-Unknown_673EE0Class::~Unknown_673EE0Class() {}
+ThrustButtonClass::~ThrustButtonClass() {}
 // @0x673F80
-bool Unknown_673EE0Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ThrustButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
 		if (mask & 0x11) {
@@ -40,32 +40,32 @@ bool Unknown_673EE0Class::Unknown_2C(KernelEventClass *event, float x, float y, 
 	return(false);
 }
 // @0x6740E0
-bool Unknown_673EE0Class::Unknown_6740E0(float seconds)
+bool ThrustButtonClass::Unknown_6740E0(float seconds)
 {
 	if (Unknown80 == 1 && Unknown84 > seconds) { Unknown84 = 0; return(true); }
 	return(false);
 }
 // @0x674120
-void Unknown_673EE0Class::Unknown_674120(bool on) { if (on) { Unknown80 = 1; } else { Unknown80 = 0; } }
+void ThrustButtonClass::Unknown_674120(bool on) { if (on) { Unknown80 = 1; } else { Unknown80 = 0; } }
 // @0x674160
-void Unknown_673EE0Class::Unknown_674160(bool on) { if (on) { Unknown80 = 2; } else { Unknown80 = 0; } }
+void ThrustButtonClass::Unknown_674160(bool on) { if (on) { Unknown80 = 2; } else { Unknown80 = 0; } }
 // @0x6741A0
 UIBackGadget::UIBackGadget(UIMeshClass *mesh, const char *name) : UIMeshGadgetClass(mesh, name, 0x10FF) { Unknown5C_03 = false; Set_Sort_Order(1000); }
 // @0x674260
 UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), 0x10FF) { Unknown5C_03 = false; Set_Sort_Order(1000); }
 // @0x6742F0
 UIBackGadget::~UIBackGadget() {}
-class Unknown_AFB77CClass : public Unknown_AFB794Class { public:	// NAME 1: neutral (D10): the target over a model (table 0xAFB77C); NAME 2 builder [render_object]: 0x6744E0's FAIL_IF; NAME 1 [position, Object]: neutral
-	Unknown_AFB77CClass(const RefCountPtr<RenderObjClass> &render_object) : Object(render_object) {} ~Unknown_AFB77CClass() {}
-	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); } virtual Vector3 Get_Position() { return(Object->Get_Position()); } virtual RenderObjClass *Peek_Object() { return(Object.Peek()); }
+class RenderObjTargetClass : public Unknown_AFB794Class { public:	// NAME 3 agree qwen+sonnet [render_object 2 builder, position 1 neutral, Object 1 neutral]; was Unknown_AFB77CClass: neutral (D10): the target over a model (table 0xAFB77C) / 0x6744E0's FAIL_IF / neutral
+	RenderObjTargetClass(const RefCountPtr<RenderObjClass> &render_object) : Object(render_object) {} ~RenderObjTargetClass() {}
+	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); } virtual Vector3 Get_Position() { return(Object->Get_Position()); } virtual RenderObjClass *Get_Render_Object() { return(Object.Peek()); }	// NAME 3 agree qwen+sonnet; was Peek_Object
 	RefCountPtr<RenderObjClass> Object; };
 // @0x6744E0
-static RefCountPtr<Unknown_AFB77CClass> Unknown_6744E0(const RefCountPtr<RenderObjClass> &render_object)	// NAME 1: neutral (D10)
+static RefCountPtr<RenderObjTargetClass> Unknown_6744E0(const RefCountPtr<RenderObjClass> &render_object)	// NAME 1: neutral (D10)
 {
 	FAIL_IF (!render_object) {
 		return(NULL);
 	}
-	return(Create_NEW(new Unknown_AFB77CClass(render_object)));
+	return(Create_NEW(new RenderObjTargetClass(render_object)));
 }
 
 // @0x674310
@@ -77,14 +77,14 @@ MovableUIBackGadget::MovableUIBackGadget(const RefCountPtr<RenderObjClass> &mode
 	Unknown80(offset),
 	Unknown8C(-320.0f, -240.0f),
 	Unknown94(320.0f, 240.0f),
-	Unknown9C(0, 0)
+	HalfExtent(0, 0)
 {
 	Unknown60 = Unknown_6744E0(model);
-	RenderObjClass *robj = Unknown60->Peek_Object();
+	RenderObjClass *robj = Unknown60->Get_Render_Object();
 	if (robj) {
 		AABoxClass box = robj->Get_Bounding_Box();
-		Unknown9C.X = box.Extent.X;
-		Unknown9C.Y = box.Extent.Y;
+		HalfExtent.X = box.Extent.X;
+		HalfExtent.Y = box.Extent.Y;
 	}
 }
 
@@ -98,7 +98,7 @@ MovableUIBackGadget::MovableUIBackGadget(const RefCountPtr<RenderObjClass> &mode
 	Unknown80(0, 0, 0),
 	Unknown8C(-320.0f, -240.0f),
 	Unknown94(320.0f, 240.0f),
-	Unknown9C(0, 0)
+	HalfExtent(0, 0)
 {
 }
 
@@ -135,8 +135,8 @@ bool MovableUIBackGadget::Unknown_2C(KernelEventClass *event, float x, float y, 
 			position += delta;
 			position.X = (float)floor(position.X);
 			position.Y = (float)floor(position.Y);
-			position.X = WWMath::Clamp(position.X, Unknown8C.X + Unknown9C.X - Unknown80.X, Unknown94.X - Unknown9C.X - Unknown80.X);
-			position.Y = WWMath::Clamp(position.Y, Unknown8C.Y + Unknown9C.Y - Unknown80.Y, Unknown94.Y - Unknown9C.Y - Unknown80.Y);
+			position.X = WWMath::Clamp(position.X, Unknown8C.X + HalfExtent.X - Unknown80.X, Unknown94.X - HalfExtent.X - Unknown80.X);
+			position.Y = WWMath::Clamp(position.Y, Unknown8C.Y + HalfExtent.Y - Unknown80.Y, Unknown94.Y - HalfExtent.Y - Unknown80.Y);
 			if (position != Unknown60->Get_Position()) {
 				Unknown64 = true;
 				Unknown60->Set_Position(position);
@@ -239,7 +239,7 @@ bool BoundedUIBackGadget::Is_Over(float x, float y)
 **	The client's 0x6744E0 has line 65, before everything else with a line, and sits behind its only caller 0x674310: a static's
 **	place in .text says nothing of its place in the source.
 **
-**	The rest of the object: RefCountPtr<Unknown_AFB77CClass>'s Create_NEW 0x674F00 and destructor 0x674F30, and the initialiser.
-**	JD (2026-11-15): Unknown_AFB77CClass declares an empty destructor: the client's 0x674690 stores the class's own table
+**	The rest of the object: RefCountPtr<RenderObjTargetClass>'s Create_NEW 0x674F00 and destructor 0x674F30, and the initialiser.
+**	JD (2026-11-15): RenderObjTargetClass declares an empty destructor: the client's 0x674690 stores the class's own table
 **	0xAFB77C first, which the implicit one does not.
 */

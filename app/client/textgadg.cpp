@@ -469,7 +469,7 @@ void UnknownTextGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 
 void UnknownTextGadgetClass::Unknown_28(LayerClass *layer)
 {
-	Cursor->Unknown_685A30(Create_Peek(layer->Scene));
+	Cursor->Set_Scene(Create_Peek(layer->Scene));
 }
 
 

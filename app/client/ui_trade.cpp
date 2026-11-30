@@ -25,7 +25,7 @@ bool operator<(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of
 MoneyClass operator*(const MoneyClass &a, float b);			// money.cpp's (out of line, ??D@YA?AVMoneyClass@@ABV0@M@Z)  // NAME 1 [a, b]: neutral
 MoneyClass operator*(float a, const MoneyClass &b);			// money.cpp's (out of line, ??D@YA?AVMoneyClass@@MABV0@@Z)  // NAME 1 [a, b]: neutral
 MoneyClass operator+(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??H@YA?AVMoneyClass@@ABV0@0@Z)  // NAME 1 [a, b]: neutral
-struct InvDataPeekItemStruct	// NAME 1: neutral (D10): as far as this file reads it (ui_mfd_extended_context_harvestable.h's +0x14 Name)
+struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10): as far as this file reads it (ui_mfd_extended_context_harvestable.h's +0x14 Name)
 {
 	char Unknown00[0x0C];
 	int Unknown0C;										// +0x0C (13: a kind the sale warns about)  // NAME 1: neutral (D10)
@@ -301,7 +301,7 @@ void UITradeClass::Unknown_60()
 		if (Unknown13C == -3) {
 			Unknown_652030();
 		} else {
-			inv->Unknown_688870((Unknown120[Unknown13C] == -1) ? 0 : (1 << Unknown120[Unknown13C]), 0);
+			inv->Set_Filter((Unknown120[Unknown13C] == -1) ? 0 : (1 << Unknown120[Unknown13C]), 0);
 		}
 		Slider->Set_Value(value, 0);
 		Unknown178--;
@@ -604,16 +604,16 @@ void UITradeClass::Unknown_651F60(int index)
 	InvDataClass *inv = Unknown_59FE10();
 	if (Unknown138 > 0) {
 		if (index == -2) {
-			inv->Unknown_688870(0, 0);
+			inv->Set_Filter(0, 0);
 			Unknown13C = -2;
 		} else {
 			if (index >= Unknown138) index = Unknown138 - 1;
 			if (index < 0) index = 0;
 			Unknown13C = index;
 			if (Unknown120[index] == -1) {
-				inv->Unknown_688870(0, 0);
+				inv->Set_Filter(0, 0);
 			} else {
-				inv->Unknown_688870(1 << Unknown120[index], 0);
+				inv->Set_Filter(1 << Unknown120[index], 0);
 			}
 		}
 	} else {
@@ -652,7 +652,7 @@ void UITradeClass::Unknown_652030()
 			if (ammo_id != -1 && ammo_id != -2) ids.insert(ammo_id);
 		}
 	}
-	InvDataClass *own = Unknown_59FE10(); own->Unknown_688870(-1, &ids);
+	InvDataClass *own = Unknown_59FE10(); own->Set_Filter(-1, &ids);
 	Unknown_653450();
 }
 
@@ -884,7 +884,7 @@ void UITradeClass::Unknown_6531F0(bool arg)
 		int slot = cargo->UnknownB4;
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
 		MoneyClass price = peek->Get_Price(slot);
-		float value = peek->Get_Ave_Cost(slot);
+		float value = peek->Get_Average_Cost(slot);
 		if (peek->Get_Item(slot, false)->Unknown0C == 13 && operator<(price, MoneyClass((__int64)value))) {
 			bool significant = operator<(price, MoneyClass((__int64)(value * 0.5f)));
 			Unknown_652BA0(arg, significant);

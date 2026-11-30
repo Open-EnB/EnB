@@ -20,8 +20,8 @@ class SlotDataEventDataChange {};	// NAME 5: the client's RTTI
 class SlotDataClass	// NAME 5: the client's RTTI, 0xB8A5C8
 {
 public:
-	static SignalMap &Unknown_6A7AB0();					// 0x6A7AB0 (the function-local static 0xBE6688)
-	static SignalMap &Signal() { return(Unknown_6A7AB0()); }
+	static SignalMap &Get_Signal_Map();					// 0x6A7AB0 (the function-local static 0xBE6688)	// NAME 3 agree qwen+sonnet; was Unknown_6A7AB0
+	static SignalMap &Signal() { return(Get_Signal_Map()); }
 	int Unknown_6A7990();								// 0x6A7990 (the slots: +0x44's vector's size)
 	int Unknown_6A7A00(unsigned int index);				// 0x6A7A00 (one of them, or -1)  // NAME 1 [index]: neutral
 
@@ -69,7 +69,7 @@ class SlotDataShortcutGadget : public SlotDataGadget  // NAME 5: thunk order A, 
 {
 public:
 	SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30 (gd_slot_data.h's, which this declaration must match)
-	char Unknown68[0x70 - 0x68];
+	char ReportEvents[0x70 - 0x68];	// NAME 3 agree qwen+sonnet; was Unknown68
 };
 
 // The slot windows' base (0x62DE80, tables 0xAF7F5C / 0xAF7F50 / 0xAF7F44), as far as this file calls it

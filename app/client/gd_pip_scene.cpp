@@ -66,7 +66,7 @@ bool GadgetPipSceneClass::Is_Over(float x, float y)
 		return(false);
 	}
 	bool wrapped = false;
-	PIPSceneClass *pip = PIPScene;
+	PIPSceneClass *pip = PIPScene;	// NAME 3 agree qwen+sonnet
 	if (WrapPointer) {
 		if (Wrap_Pointer()) {
 			Unknown_42ECF0(&x, &y);

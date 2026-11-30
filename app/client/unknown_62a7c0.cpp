@@ -26,9 +26,9 @@ Unknown62A7C0Class::Unknown62A7C0Class(RenderObjClass *robj) :
 	shield = robj->Get_Sub_Object_By_Name("shield03");
 	Shield[2] = new UVControllerClass(shield, 0, 1);
 	shield->Release_Ref();
-	Shield[0]->Unknown_4A13A0(Vector2(0.0f, -0.29f));
-	Shield[1]->Unknown_4A13A0(Vector2(0.0f, -0.29f));
-	Shield[2]->Unknown_4A13A0(Vector2(0.0f, -0.29f));
+	Shield[0]->Set_UV_Offset(Vector2(0.0f, -0.29f));
+	Shield[1]->Set_UV_Offset(Vector2(0.0f, -0.29f));
+	Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.29f));
 }
 
 // @0x62A9D0
@@ -70,9 +70,9 @@ void Unknown62A7C0Class::Unknown_00()
 void Unknown62A7C0Class::Unknown_62ADE0(float percent)
 {
 	if (percent != Percent) {
-		Shield[2]->Unknown_4A13A0(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) * 3.0f) - 0.29f));
-		Shield[1]->Unknown_4A13A0(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) * 3.0f) - 0.29f));
-		Shield[0]->Unknown_4A13A0(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) * 3.0f) - 0.29f));
+		Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) * 3.0f) - 0.29f));
+		Shield[1]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 1.0f / 3.0f, 2.0f / 3.0f) - 1.0f / 3.0f) * 3.0f) - 0.29f));
+		Shield[0]->Set_UV_Offset(Vector2(0.0f, -0.71f * ((WWMath::Clamp(percent, 2.0f / 3.0f, 1.0f) - 2.0f / 3.0f) * 3.0f) - 0.29f));
 		Percent = percent;
 	}
 }
@@ -80,7 +80,7 @@ void Unknown62A7C0Class::Unknown_62ADE0(float percent)
 // @0x62AFA0
 void Unknown62A7C0Class::Unknown_62AFA0(UVControllerClass *shield, float fill)
 {
-	shield->Unknown_4A13A0(Vector2(0.0f, -0.71f * fill - 0.29f));
+	shield->Set_UV_Offset(Vector2(0.0f, -0.71f * fill - 0.29f));
 }
 
 /*

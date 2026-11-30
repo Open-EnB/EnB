@@ -25,13 +25,13 @@
 class SceneClass;
 class RenderInfoClass;
 
-class Gauge3DClass : public DynamicMeshClass  // NAME 2 [Gauge3DClass]: gauge3d.cpp's class (the file name, Westwood's Class suffix, as Rectangle3DClass)
+class Gauge3DClass : public DynamicMeshClass  // NAME 3 agree qwen+sonnet: gauge3d.cpp's class (the file name, Westwood's Class suffix, as Rectangle3DClass)
 {
 public:
 	// rect is x, y, width, height (y down by the height); value 0..1; speed per second; direction
 	// the edge the gauge fills from (0 left, 1 right, 2 bottom, 3 top)
 	Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &rect,
-		float value, float speed, int flags, int direction);	// 0x6D9360  // NAME 2 [all parameters]: what it does with them
+		float value, float speed, int flags, int direction);	// 0x6D9360  // NAME 3 agree qwen+sonnet [all parameters 2 builder]: what it does with them
 	Gauge3DClass(const Gauge3DClass &src);						// 0x6D9980: G_ASSERT(0)
 	Gauge3DClass &operator=(const Gauge3DClass &that);			// 0x6D9A50: G_ASSERT(0)
 	virtual ~Gauge3DClass();									// 0x6D9C00
@@ -45,20 +45,20 @@ public:
 
 	void Set_Value(float value);								// 0x6DA2D0: at once  // NAME 2: what it does
 	void Set_Target(float value);								// 0x6DA360: moving at the speed  // NAME 2: what it does
-	void Set_Colors(const Vector4 &color0, const Vector4 &color1);	// 0x6DA3E0  // NAME 2: what it does
+	void Set_Colors(const Vector4 &color0, const Vector4 &color1);	// 0x6DA3E0  // NAME 3 agree qwen+sonnet: what it does
 
 	enum {
-		FLAG_FADE = 0x01,			// NAME 1: the color fades from Color0 to Color1 with the value
-		FLAG_KEEP_EMPTY = 0x10,		// NAME 1: the empty edge's two vertices keep their color
+		FLAG_FADE = 0x01,			// NAME 3 agree qwen+sonnet: the color fades from Color0 to Color1 with the value
+		FLAG_KEEP_EMPTY = 0x10,		// NAME 3 agree qwen+sonnet: the empty edge's two vertices keep their color
 	};
 
 protected:
-	int Direction;					// +0xF4  // NAME 2: the edge the gauge fills from
-	int Flags;						// +0xF8  // NAME 2: FLAG_*
+	int Direction;					// +0xF4  // NAME 3 agree qwen+sonnet: the edge the gauge fills from
+	int Flags;						// +0xF8  // NAME 3 agree qwen+sonnet: FLAG_*
 	bool Dirty;						// +0xFC  // NAME 2: the vertices need moving
-	float Speed;					// +0x100: per millisecond  // NAME 2: the AccelClass rate
-	AccelClass Value;				// +0x104  // NAME 2: the gauge's value 0..1
-	Vector2 Position;				// +0x114  // NAME 2: the rectangle's left, top (y down by the height)
+	float Rate;					// +0x100: per millisecond  // NAME 3 agree qwen+sonnet; was Speed: the AccelClass rate
+	AccelClass Value;				// +0x104  // NAME 3 agree qwen+sonnet: the gauge's value 0..1
+	Vector2 Position;				// +0x114  // NAME 3 agree qwen+sonnet: the rectangle's left, top (y down by the height)
 	Vector2 Size;					// +0x11C  // NAME 2: width, height; the copy constructor copies only Size
 	Vector4 Color0;					// +0x124  // NAME 1: the color at value 0
 	Vector4 Color1;					// +0x134  // NAME 1: the color at value 1

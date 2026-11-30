@@ -76,7 +76,7 @@ public:
 	void Set_Min_Dist(float min_dist);					// 0x53E2F0 (at least 0; MaxDist kept above it)  // NAME 3 agree qwen+sonnet: the field it sets
 	float Get_Max_Dist();								// 0x53E3C0  // NAME 3 agree qwen+sonnet: the field it reads
 	void Set_Max_Dist(float max_dist);					// 0x53E3F0 (at least 1; above MinDist)  // NAME 3 agree qwen+sonnet: the field it sets
-	void Unknown_53E470(const Vector3 &offset);			// 0x53E470 (the main view's Update, view mode 5: the hours times the wind)  // NAME 1 [offset]: neutral
+	void Update_Wind(const Vector3 &offset);			// 0x53E470 (the main view's Update, view mode 5: the hours times the wind)  // NAME 3 agree qwen+sonnet [offset 1 neutral]; was Unknown_53E470: neutral
 	float Get_Blur_Time();								// 0x53E4A0  // NAME 3 agree qwen+sonnet: the field it reads
 	void Set_Blur_Time(float blur_time);				// 0x53E4D0  // NAME 3 agree qwen+sonnet: the field it sets
 

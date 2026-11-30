@@ -10,7 +10,7 @@
 #include "fontmanager.h"
 #include "fontdatabase.h"
 // inv_data.cpp's, as far as this file calls it (its list: inv_data_peek.h's class, declared here as far as used: the header's statics would change this file's initialiser 0x690850)
-class Unknown688830Item { public: char Unknown00[0x14]; std::string Unknown14; };	// NAME 1: neutral (D10)
+class InvDataPeekItem { public: char Unknown00[0x14]; std::string Unknown14; };	// NAME 3 agree qwen+sonnet [InvDataPeekItem, Unknown00 1 neutral, Unknown14 1 neutral]; was Unknown688830Item: neutral (D10)
 struct InvDataPeekItemStruct; class InvDataPeekClass { public: InvDataPeekItemStruct *Get_Item(int slot, bool flag); int Get_Item_Template_ID(int slot); bool Slot_Changed(int slot); MoneyClass Get_Price(int slot); }; typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's, as this file calls it  // NAME 1: neutral (D10)
 class PDAInterface { public: void Unknown_695E10(int type, int *num_items, int *num_slots); };  // NAME 5: thunk order A, binary.md 5.11; pdaint.h's, as far as this file calls it
 class SpaceClientClass { public: char Unknown00[0x1284]; PDAInterface *Unknown1284; };  // NAME 5: thunk order A, binary.md 5.11; sclient.cpp's, as far as this file reads it
@@ -111,10 +111,10 @@ void InvTradeRenderClass::Update_Render(bool force)
 
 
 
-			Unknown688830Item *item = (Unknown688830Item *)data->Get_Item(slot, true);
+			InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, true);
 			name = !item ? (G_ASSERT(item), std::string("Item Unknown")) : item->Unknown14;
-			DescriptionGroup->Unknown_6D0A70(Unknown58.c_str(), name.c_str());
-			DescriptionGroup->Unknown_6D0A70(Unknown68.c_str(), " ");
+			DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), name.c_str());
+			DescriptionGroup->Unknown_6D0A70(DescriptionBodyName.c_str(), " ");
 		}
 	}
 	if (force) {
@@ -132,11 +132,11 @@ void InvTradeRenderClass::Update_Render(bool force)
 		}
 		if (DescriptionGroup) {
 			if (hidden) {
-				DescriptionGroup->Unknown_6D0550(Unknown58.c_str());
-				DescriptionGroup->Unknown_6D0550(Unknown68.c_str());
+				DescriptionGroup->Unknown_6D0550(DescriptionTextName.c_str());
+				DescriptionGroup->Unknown_6D0550(DescriptionBodyName.c_str());
 			} else {
-				DescriptionGroup->Unknown_6D0390(Unknown58.c_str());
-				DescriptionGroup->Unknown_6D0390(Unknown68.c_str());
+				DescriptionGroup->Unknown_6D0390(DescriptionTextName.c_str());
+				DescriptionGroup->Unknown_6D0390(DescriptionBodyName.c_str());
 			}
 		}
 	}
@@ -152,16 +152,16 @@ void InvTradeRenderClass::Unknown_6902E0(RenderObjClass *robj, int index, const 
 	FAIL_IF(!robj) return;
 	char name[128];	// NAME 1 [name]: neutral
 	sprintf(name, "WRAP_text%02d_%s", index, suffix);
-	Unknown58 = name;
+	DescriptionTextName = name;
 	sprintf(name, "WRAP_BODY%02d_%s", index, suffix);
-	Unknown68 = name;
+	DescriptionBodyName = name;
 
 
 
 
 	DescriptionGroup = Unknown_BE67C4->Find(robj);
 	G_ASSERT(DescriptionGroup);
-	DescriptionGroup->Unknown_6D0A70(Unknown58.c_str(), " ");
+	DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), " ");
 	sprintf(name, "cost%02d_%s", index, suffix);
 	CostText = Create_Get(Unknown_BE67C4->Get_Style(name, robj));
 

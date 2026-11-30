@@ -22,7 +22,7 @@
 class FontSys;
 class InvDataClass;
 class ShortcutRangeGaugeClass;	// shortcut_range_gauge.h
-class Unknown688830Item;
+class InvDataPeekItem;
 
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order A, binary.md 5.11
 {
@@ -37,17 +37,17 @@ public:
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
 	virtual void Set_Count(int count);										// +0x50 0x68D790 (the count's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50
 
-	const std::string &Get_Filter() { return(Unknown44); }					// NAME 1: what 0x68EB10 compares it with
+	const std::string &Get_Filter() { return(Unknown44); }					// NAME 3 agree qwen+sonnet: what 0x68EB10 compares it with
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
 	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	void Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container)  // NAME 1 [on, robj]: neutral
-	void Unknown_68EB10(Unknown688830Item *item);							// 0x68EB10  // NAME 1 [item]: neutral
+	void Unknown_68EB10(InvDataPeekItem *item);							// 0x68EB10  // NAME 3 agree qwen+sonnet [item]: neutral
 
-	FontSys *LevelText;														// +0x2C ('INVENTORY_LEVEL')  // NAME 2: its string template
-	FontSys *CountText;														// +0x30 ('INVENTORY_COUNT')  // NAME 2: its string template
+	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template
+	FontSys *CountFont;														// +0x30 ('INVENTORY_COUNT')  // NAME 3 agree qwen+sonnet; was CountText: its string template
 	char Unknown34[4];														// +0x34
-	DurationClass Unknown38;												// +0x38 (the next time 0x68C6B0 looks)
+	DurationClass NextRefreshTime;												// +0x38 (the next time 0x68C6B0 looks)	// NAME 3 agree qwen+sonnet; was Unknown38
 	RefCountPtr<RenderObjClass> CannotUseIndicator;							// +0x40  // NAME 2 builder: 0x68C2D0's assert
 	std::string Unknown44;													// +0x44 ('All')
 	char Unknown54[4];														// +0x54
@@ -65,7 +65,7 @@ public:
 	bool Unknown_68DA20(bool force);										// 0x68DA20
 
 	int Unknown58;															// +0x58
-	int Unknown5C;															// +0x5C (-1)
+	int TemplateID;															// +0x5C (-1)	// NAME 3 agree qwen+sonnet; was Unknown5C
 };
 
 class Unknown68DC20Class : public InventoryRenderClass	// NAME 1: neutral (D10)
@@ -76,20 +76,20 @@ public:
 	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
 	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_3C() { Unknown88 = true; }							// +0x3C 0x68E340
+	virtual void Unknown_3C() { FirstUpdate = true; }							// +0x3C 0x68E340
 
 	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> WrongTargetTypeIndicator;	// +0x64 ('item_noskill')  // NAME 2: skill_render.cpp's, same model
 	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 2 builder: 0x68DCC0's assert
-	ShortcutRangeGaugeClass *Unknown6C;											// +0x6C (destructor 0x6A3F10)
+	ShortcutRangeGaugeClass *RangeGauge;											// +0x6C (destructor 0x6A3F10)	// NAME 3 agree qwen+sonnet; was Unknown6C
 	float Unknown70;														// +0x70 (the range)
-	float Unknown74;														// +0x74 (-1)
-	DurationClass Unknown78;												// +0x78
+	float Distance;														// +0x74 (-1)	// NAME 3 agree qwen+sonnet; was Unknown74
+	DurationClass ReadyTime;												// +0x78	// NAME 3 agree qwen+sonnet; was Unknown78
 	unsigned Unknown80;														// +0x80
 	unsigned Unknown84;														// +0x84 (0x100)
-	bool Unknown88;															// +0x88
+	bool FirstUpdate;															// +0x88	// NAME 3 agree qwen+sonnet; was Unknown88
 };
 
 #endif

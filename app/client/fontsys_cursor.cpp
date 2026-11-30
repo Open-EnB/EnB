@@ -39,7 +39,7 @@ FontSysCursor::~FontSysCursor()
 
 
 
-void FontSysCursor::Unknown_685A30(const RefCountPtr<SceneClass> &scene)
+void FontSysCursor::Set_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	if (Peek_Scene()) {
 		Remove();

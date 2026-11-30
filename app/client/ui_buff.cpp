@@ -95,7 +95,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 	BuffInfoClass *buffinfo = buff_gadget->BuffInfo;
 	FAIL_IF(!buffinfo) return;
-	if (buff_gadget->Unknown_6661F0(info, DurationClass((unsigned int)((ClientClass *)Client)->Unknown10BC))) {
+	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->Unknown10BC))) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
 		Unknown_561B40(good);
@@ -118,7 +118,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 	// a buff that has run out is not shown
 	DurationClass now((unsigned int)((ClientClass *)Client)->Unknown10BC);
 	bool permanent = info.IsPermanent;
-	if (!permanent && info.BuffRemovalTime < now) {
+	if (!permanent && info.RemovalTime < now) {
 		return;
 	}
 
@@ -256,7 +256,7 @@ void BuffInterface::Unknown_561030()
 					BuffTable[i]->Unknown_6664E0(false);
 				}
 				if (BuffTable[i]) {
-					BuffTable[i]->Unknown_AC();
+					BuffTable[i]->On_Frame_Update();
 					BuffTable[i]->Unknown_671630();
 				}
 				shown = true;

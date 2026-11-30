@@ -105,7 +105,7 @@ void UIExperienceBarClass::Set_Value(float value)
 
 	FAIL_IF(!Exists) return;
 	if (Controller.Value != value) {
-		Controller.Gauge->Unknown_4A13A0(Vector2(0.0f, value * 0.46));
+		Controller.Gauge->Set_UV_Offset(Vector2(0.0f, value * 0.46));
 		Controller.Value = value;
 	}
 }
@@ -121,7 +121,7 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 	} else if (value > 1.0f) {
 		value = 1.0f;
 	}
-	Controller.Gauge->Unknown_4A13A0(Vector2(0.0f, value * 0.46));
+	Controller.Gauge->Set_UV_Offset(Vector2(0.0f, value * 0.46));
 	Controller.Value = value;
 }
 

@@ -192,7 +192,7 @@ void ShipEquipPipClass::Unknown_542250(const RefCountPtr<RenderObjClass> &robj)
 			Distance = (tm.Get_Translation() - sphere.Center).Length();
 
 			if (Unknown4C == 0.0f) {
-				Unknown_542EE0(0);
+				Zoom_Camera(0);
 			}
 		}
 	}
@@ -220,7 +220,7 @@ void ShipEquipPipClass::Unknown_542250(const RefCountPtr<RenderObjClass> &robj)
 
 // (W3DView's trackball rotation, GraphicView.cpp: to_object = inverse * sphere centre, Translate(to_object), the rotation, Translate(-to_object); any four named scalars order the lighting sums: attempts.py show 0x542A10)
 // 0x542A10
-void ShipEquipPipClass::Unknown_542A10(const Vector2 &point, bool on)
+void ShipEquipPipClass::Rotate_Ship(const Vector2 &point, bool on)
 {
 	float time = Unknown4C;
 	if (time <= 0.0f) {
@@ -276,7 +276,7 @@ void ShipEquipPipClass::Unknown_542A10(const Vector2 &point, bool on)
 #pragma auto_inline(off)
 
 // 0x542EE0 (out of line in all three callers, 0x542250's included)
-void ShipEquipPipClass::Unknown_542EE0(float zoom)
+void ShipEquipPipClass::Zoom_Camera(float zoom)
 {
 	CameraClass *camera = Camera.Peek();
 	FAIL_IF(!camera) return;
@@ -354,7 +354,7 @@ void ShipEquipPipClass::Unknown_543270(const Matrix3D &tm)
 **	(InterfaceClass's deleting destructor), then the class from the constructor 0x541DE0 to Unknown_543270 0x543270,
 **	RefCountPtr<ProxyRenderObjClass>'s Create_NEW 0x543520 and its Clear 0x543550 (also in the unwinds of 0xAD34A0); the next
 **	object opens with permstr.h's PermStringInit static 0x543580. No <string> static: this file includes none.
-**	Unknown_542EE0 is out of line in its three callers (0x542250 here, gd_ship_equip_pip.cpp's two): auto_inline(off)
+**	Zoom_Camera is out of line in its three callers (0x542250 here, gd_ship_equip_pip.cpp's two): auto_inline(off)
 **	at its definition keeps 0x542250 from inlining it. Unknown_543270 has no callers: 0x542250 (twice), 0x542A10 and
 **	0x542EE0 inline it. Unknown_543200 takes the point by value (the client copies it onto the stack).
 **	0x542250 is exact (FB6, 2026-11-26): its target and unit are one SphereClass (the radius at [ebp-0x40] behind the

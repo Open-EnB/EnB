@@ -24,7 +24,7 @@ class StarmapPIPClass;	// starmap_pip.h's: the star map's PIP
 class GadgetStarmapClass : public GadgetPipSceneClass  // NAME 2: class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
 {
 public:
-	GadgetStarmapClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 1 [pip]: the base's
+	GadgetStarmapClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 3 agree qwen+sonnet [pip]: the base's
 	virtual ~GadgetStarmapClass();						// +0x00 0x7B47C0 (deleting 0x7B4790)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7B47F0 (FAIL_IF '!StarmapPIP' l.75: buttons 1 / 5 hold the gadget; a click targets the hovered object or centres the map, a drag pans or zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
 

@@ -755,7 +755,7 @@ void StarmapPIPClass::Unknown_7C1120(float arg)
 }
 
 // @0x7C1200
-Vector2 StarmapPIPClass::Unknown_7C1200(const Vector2 &mouse)
+Vector2 StarmapPIPClass::Screen_To_Map(const Vector2 &mouse)
 {
 	Vector2 pos((mouse.X - 0.5f) * ViewportSize.X, -((mouse.Y - 0.5f) * ViewportSize.Y));
 	pos.X += Unknown68.X;
@@ -1144,7 +1144,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 		pos = target->Unknown_24();
 		color = &TargetCoordsColor;
 	} else if (inside && ShowCoords == 2) {
-		Vector2 p = Unknown_7C1200(ViewportGadget->Position);
+		Vector2 p = Screen_To_Map(ViewportGadget->Position);
 		pos.X = p.X;
 		pos.Y = p.Y;
 		pos.Z = 0.0f;
@@ -1323,7 +1323,7 @@ void StarmapPIPClass::Unknown_7C2850(bool force)
 		bool player = co->Unknown_6F5A40();
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
-		co->Unknown_6FF7A0(name);
+		co->Get_Display_Name(name);
 		if (player && co->Unknown_700860()) { flag = true; }
 		if (!name.length()) { continue; }
 		if (Label == 1 && !grouped && !avatar) { continue; }

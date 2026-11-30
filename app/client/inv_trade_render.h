@@ -29,8 +29,8 @@ public:
 
 	void Unknown_6902E0(RenderObjClass *robj, int index, const char *suffix);	// 0x6902E0 (0x650A40 calls it)  // NAME 1 [robj, index, suffix]: neutral
 
-	std::string Unknown58;													// +0x58 ('WRAP_text%02d_%s')
-	std::string Unknown68;													// +0x68 ('WRAP_BODY%02d_%s')
+	std::string DescriptionTextName;													// +0x58 ('WRAP_text%02d_%s')	// NAME 3 agree qwen+sonnet; was Unknown58
+	std::string DescriptionBodyName;													// +0x68 ('WRAP_BODY%02d_%s')	// NAME 3 agree qwen+sonnet; was Unknown68
 	ManagedFontClass *DescriptionGroup;											// +0x78  // NAME 2 builder: DescriptionGroup, 0x6902E0's assert
 	RefCountPtr<FontSys> CostText;									// +0x7C ('cost%02d_%s')  // NAME 2 builder: CostText, 0x6902E0's assert
 	RefCountPtr<FontSys> StackText;									// +0x80 ('stack%02d_%s')  // NAME 2 builder: StackText, 0x6902E0's assert

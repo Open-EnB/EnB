@@ -160,7 +160,7 @@ void SlotDataInterface::Unknown_54()
 	G_ASSERT(SelectedHilight);
 	Unknown9C = Unknown_630280(Client->As_Space_Client(), SlotData);
 	Unknown9C->Unknown_54();
-	SlotDataClass::Unknown_6A7AB0().connect(SlotData, this, &SlotDataInterface::Slot_Data_Changed);
+	SlotDataClass::Get_Signal_Map().connect(SlotData, this, &SlotDataInterface::Slot_Data_Changed);
 }
 
 
@@ -198,7 +198,7 @@ SlotDataInterface::~SlotDataInterface()
 
 
 
-	SlotDataClass::Unknown_6A7AB0().Remove(SlotData, this, &SlotDataInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
+	SlotDataClass::Get_Signal_Map().Remove(SlotData, this, &SlotDataInterface::Slot_Data_Changed, SlotDataEventDataChange(0));
 	REF_PTR_RELEASE(SelectedHilight);
 	REF_PTR_RELEASE(SlotData);
 }
@@ -447,7 +447,7 @@ bool SlotDataInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *eve
 
 
 // 0x62E940
-bool SlotDataInterface::Unknown_62E940(unsigned int notches, unsigned int notch_size)
+bool SlotDataInterface::Scroll_To_Notch(unsigned int notches, unsigned int notch_size)
 {
 	FAIL_IF(notch_size == 0) return(false);
 	FAIL_IF((VisibleButtons % notch_size) != 0) return(false);

@@ -20,15 +20,15 @@
 #include "..\..\wwlib\refcount.h"
 
 // The cockpit's two thrust buttons (ui_cpit.cpp's 'THROTTLE' and 'REVERSE'; 0x88 bytes, table 0xAFB498)
-class Unknown_673EE0Class : public Unknown_671300Class	// NAME 1: neutral (D10)
+class ThrustButtonClass : public Unknown_671300Class	// NAME 3 agree qwen+sonnet; was Unknown_673EE0Class: neutral (D10)
 {
 public:
-	Unknown_673EE0Class(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3);	// 0x673EE0 (Unknown_671300Class with 3)  // NAME 1 [robj, unknown1, layer, unknown2, unknown3]: neutral, the base's
-	virtual ~Unknown_673EE0Class();						// +0x00 0x673F60 (deleting 0x673F30)
+	ThrustButtonClass(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3);	// 0x673EE0 (Unknown_671300Class with 3)  // NAME 1 [robj, unknown1, layer, unknown2, unknown3]: neutral, the base's
+	virtual ~ThrustButtonClass();						// +0x00 0x673F60 (deleting 0x673F30)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x673F80  // NAME 1 [event, x, y, mask]: the base's
-	bool Unknown_6740E0(float seconds);					// 0x6740E0 (ui_cpit.cpp's 0x583790 passes 1.0f)  // NAME 1 [seconds]: what it is compared with
-	void Unknown_674120(bool on);						// 0x674120 (+0x80 = 1 or 0)  // NAME 1 [on]: neutral
-	void Unknown_674160(bool on);						// 0x674160 (+0x80 = 2 or 0)  // NAME 1 [on]: neutral
+	bool Unknown_6740E0(float seconds);					// 0x6740E0 (ui_cpit.cpp's 0x583790 passes 1.0f)  // NAME 3 agree qwen+sonnet [seconds]: what it is compared with
+	void Unknown_674120(bool on);						// 0x674120 (+0x80 = 1 or 0)  // NAME 3 agree qwen+sonnet [on]: neutral
+	void Unknown_674160(bool on);						// 0x674160 (+0x80 = 2 or 0)  // NAME 3 agree qwen+sonnet [on]: neutral
 
 	int Unknown80;										// +0x80 (0, 1 counts the time held, 2)
 	float Unknown84;									// +0x84 (the seconds held, while +0x80 is 1)
@@ -38,9 +38,9 @@ public:
 class Unknown_AFB794Class : public RefCountClass	// NAME 1: neutral (D10)
 {
 public:
-	virtual void Set_Position(const Vector3 &position) = 0;	// +0x08  // NAME 2: 0x6745F0 forwards to the model's  // NAME 1 [position]: neutral
-	virtual Vector3 Get_Position() = 0;						// +0x0C  // NAME 2: 0x674610 forwards to the model's
-	virtual RenderObjClass *Peek_Object() = 0;				// +0x10  // NAME 2: 0x674640 returns its model
+	virtual void Set_Position(const Vector3 &position) = 0;	// +0x08  // NAME 3 agree qwen+sonnet [position 1 neutral]: 0x6745F0 forwards to the model's / neutral
+	virtual Vector3 Get_Position() = 0;						// +0x0C  // NAME 3 agree qwen+sonnet: 0x674610 forwards to the model's
+	virtual RenderObjClass *Get_Render_Object() = 0;				// +0x10  // NAME 3 agree qwen+sonnet; was Peek_Object: 0x674640 returns its model
 };
 
 class RenderObjClass;
@@ -70,7 +70,7 @@ public:
 	Vector3 Unknown80;									// +0x80 (the offset out of the limits)
 	Vector2 Unknown8C;									// +0x8C (the limits' least: -320, -240)
 	Vector2 Unknown94;									// +0x94 (the limits' most: 320, 240)
-	Vector2 Unknown9C;									// +0x9C (the target's bounding box's half size)
+	Vector2 HalfExtent;									// +0x9C (the target's bounding box's half size)	// NAME 3 agree qwen+sonnet; was Unknown9C
 };
 
 // The event 0x6748F0 emits when the target has moved (RTTI 'MovableUIBackGadgetMoved')

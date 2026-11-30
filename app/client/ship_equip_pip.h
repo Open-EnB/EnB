@@ -20,8 +20,8 @@ public:
 	ShipEquipPipClass(SpaceClientClass *client);					// 0x541DE0 (FAIL_IF '!scene' l.96)  // NAME 1 [client]: what the window passes
 	virtual ~ShipEquipPipClass();						// +0x00 0x542180 (deleting 0x542150)
 	void Unknown_542250(const RefCountPtr<RenderObjClass> &robj);	// 0x542250 (FAIL_IF '!camera' l.177): the ship's model (ui_pda_equip.cpp's 0x5D2B90), the camera eased to the unit's distance  // NAME 1 [Unknown_542250, robj]: neutral (D10)
-	void Unknown_542A10(const Vector2 &point, bool on);	// 0x542A10 (FAIL_IF '!camera' l.234): gd_ship_equip_pip.cpp's drag from the point  // NAME 1 [Unknown_542A10, point, on]: neutral (D10)
-	void Unknown_542EE0(float zoom);					// 0x542EE0 (FAIL_IF '!camera' l.282): gd_ship_equip_pip.cpp's wheel, +-0.05  // NAME 1 [Unknown_542EE0, zoom]: what the wheel passes
+	void Rotate_Ship(const Vector2 &point, bool on);	// 0x542A10 (FAIL_IF '!camera' l.234): gd_ship_equip_pip.cpp's drag from the point  // NAME 3 agree qwen+sonnet [point 1 neutral, on 1 neutral]; was Unknown_542A10: neutral (D10)
+	void Zoom_Camera(float zoom);					// 0x542EE0 (FAIL_IF '!camera' l.282): gd_ship_equip_pip.cpp's wheel, +-0.05  // NAME 3 agree qwen+sonnet [zoom 1 neutral]; was Unknown_542EE0: what the wheel passes
 	void Unknown_543200(Vector2 *dest_mouse, Vector2 point);	// 0x543200 (FAIL_IF '!dest_mouse' l.318): the point to -1..1  // NAME 1 [Unknown_543200, point]: neutral (D10); [dest_mouse]: the FAIL_IF's
 	void Unknown_543270(const Matrix3D &tm);			// 0x543270 (FAIL_IF '!camera' l.340; no callers: the others inline it): the camera's and the light's transform  // NAME 1 [Unknown_543270, tm]: neutral (D10)
 

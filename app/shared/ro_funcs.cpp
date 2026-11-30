@@ -112,7 +112,7 @@ bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 3 a
 
 
 // 0x496240
-bool Unknown_496240(RenderObjClass *robj, float opacity)	// NAME 1 [Unknown_496240, robj, opacity]: neutral (D10)
+bool Unknown_496240(RenderObjClass *robj, float opacity)	// NAME 3 agree qwen+sonnet [opacity, Unknown_496240 1 neutral, robj 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return false;

@@ -993,7 +993,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		Scene->Set_Fog_Color(sky);
 		Scene->Set_Fog_Enable(true);
 		Scene->Set_Fog_Range(Get_Client()->Unknown10EC, Get_Client()->Unknown10F0);
-		Unknown138->Unknown_53E470(hours * Wind);
+		Unknown138->Update_Wind(hours * Wind);
 		break;
 	default:
 

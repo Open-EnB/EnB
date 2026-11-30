@@ -59,7 +59,7 @@ public:
 	virtual Vector3 Unknown_A0();										// +0xA0 0x670DE0
 	virtual SlotDataShortcutGadget *As_SlotDataShortcutGadget() { return(NULL); }			// +0xA4 0x670760	// NAME 5 thunk confirmed; was Unknown_A4
 	virtual void Unknown_A8(bool arg);									// +0xA8 0x670CB0 (the render's +0x2C)  // NAME 1 [arg]: neutral
-	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 1 [slot]: as the render's  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 5 thunk [slot 3 agree]: as the render's / thunk order probable, binary.md 5.11
 
 	int Unknown_670910();												// 0x670910 (the render's +0x20, or -1)
 	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)
@@ -67,13 +67,13 @@ public:
 
 	SlotDataIFaceClass *SlotIFace;										// +0x60  // NAME 2 builder: the asserts'
 	SlotDataRenderClass *SlotRender;									// +0x64 (referenced)  // NAME 2 builder: the asserts'
-	bool Unknown68;														// +0x68 (true; 0x670C90: the report to SlotIFace on or off)
+	bool ReportEvents;														// +0x68 (true; 0x670C90: the report to SlotIFace on or off)	// NAME 3 agree qwen+sonnet; was Unknown68
 };
 
 class SlotDataShortcutGadget : public SlotDataGadget  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 1 [layer]: what slot +0x28 takes
+	SlotDataShortcutGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render, LayerClass *layer);	// 0x670E30  // NAME 3 agree qwen+sonnet [layer]: what slot +0x28 takes
 	protected: virtual ~SlotDataShortcutGadget() {} public:									// +0x00 0x670F70 (deleting 0x670F40)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void On_Destroy();											// +0x04 0x671050 (off its shortcut bar)	// NAME 5 thunk confirmed; was Unknown_04: override of the slot the rows name (0x40173A)
 	virtual void Unknown_7C(int arg);									// +0x7C 0x671090 (ShortcutOwner set)  // NAME 1 [arg]: the base's

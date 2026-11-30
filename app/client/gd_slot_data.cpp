@@ -64,7 +64,7 @@ extern GadgetClass *Unknown_BE5F28;
 
 
 SlotDataGadget::SlotDataGadget(SlotDataIFaceClass *slot_iface, SlotDataRenderClass *slot_render) :
-	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), Unknown68(true)
+	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
 {
 	G_ASSERT(SlotIFace);
 	FAIL_IF(!SlotRender) return;
@@ -211,7 +211,7 @@ bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			handled = true;
 		}
-		if (handled && Unknown68) {
+		if (handled && ReportEvents) {
 
 
 
@@ -231,7 +231,7 @@ bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 
 void SlotDataGadget::Unknown_670C90(bool on)
 {
-	Unknown68 = on;
+	ReportEvents = on;
 }
 
 void SlotDataGadget::Unknown_A8(bool arg)

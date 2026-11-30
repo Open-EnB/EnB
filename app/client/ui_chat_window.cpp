@@ -517,13 +517,13 @@ void ChatWindowInterface::Unknown_5715F0(bool on, bool force)
 		UnknownDC->Unknown_8C(false);
 		const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
 		UnknownD4->Set_Hidden(false);
-		UnknownD8->Unknown_685A30(Create_Peek((SceneClass *)scene));
+		UnknownD8->Set_Scene(Create_Peek((SceneClass *)scene));
 	} else {
 		UnknownDC->Enable(false);
 		UnknownDC->Unknown_8C(true);
 		if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
 		UnknownD4->Set_Hidden(true);
-		UnknownD8->Unknown_685A30(RefCountPtr<SceneClass>());
+		UnknownD8->Set_Scene(RefCountPtr<SceneClass>());
 	}
 }
 

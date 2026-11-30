@@ -265,7 +265,7 @@ bool ShortcutInterface::Process_Input(int key)
 		case 1: {
 			UIScutProxyGadgetClass *proxy = Unknown_610F30();
 			if (proxy) {
-				proxy->Owner->Unknown_611BD0(NULL, proxy->BttnIdx, CURRENT_GROUP, true);
+				proxy->Owner->Unknown_611BD0(NULL, proxy->ButtonIndex, CURRENT_GROUP, true);
 			}
 			return(false);
 		}
@@ -812,7 +812,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			}
 			KernelEventClass event;
 			mouse->Unknown28++;
-			ProxyButtons[index]->Save_Sticky(false);
+			ProxyButtons[index]->Set_Sticky(false);
 			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
 			sclient->Unknown_743380(&event);
@@ -828,7 +828,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 		if (ProxyButtons[index]->Pressed) {
 			mouse->Unknown28++;
 			KernelEventClass event(0, 0x1000);
-			ProxyButtons[index]->Save_Sticky(true);
+			ProxyButtons[index]->Set_Sticky(true);
 			if (shortcut) {
 				Matrix3D pos = shortcut->Get_Transform();
 				shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 4) | 0x1000));
@@ -908,7 +908,7 @@ void UIScutBarClass::Unknown_612430()
 		if (mouse->Unknown2C == NULL) {
 			ActiveShortcut = NULL;
 		} else if (mouse->Unknown2C->Unknown10 == 2) {
-			Unknown_611BD0(NULL, ActiveShortcut->BttnIdx, CURRENT_GROUP, true);
+			Unknown_611BD0(NULL, ActiveShortcut->ButtonIndex, CURRENT_GROUP, true);
 			ActiveShortcut = NULL;
 		}
 	}

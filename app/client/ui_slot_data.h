@@ -60,7 +60,7 @@ public:
 	virtual void Unknown_D0();							// +0xD0 0x62E5B0 (+0xB8(false))
 	void Unknown_62E150();								// 0x62E150 (FAIL_IF 'ShortcutUI' l.172, G_ASSERT '!Is_Active()' l.173: the shortcut bar)
 	void Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x62E5D0 (FAIL_IFs '!event' l.236, 'SlotData != slot_data' l.237)  // NAME 2: as ui_slot_scut.cpp's; NAME 2 builder [event, slot_data]: the FAIL_IFs'
-	bool Unknown_62E940(unsigned int notches, unsigned int notch_size);	// 0x62E940 (FAIL_IFs l.452 / 453)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
+	bool Scroll_To_Notch(unsigned int notches, unsigned int notch_size);	// 0x62E940 (FAIL_IFs l.452 / 453)  // NAME 3 agree qwen+sonnet [notch_size 2 builder, notches 1 neutral]; was Unknown_62E940: the FAIL_IFs' / neutral
 	bool Unknown_62E9E0(int notches, unsigned int notch_size);	// 0x62E9E0 (FAIL_IFs l.479 / 480: up)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
 	bool Unknown_62EAA0(unsigned int notches, unsigned int notch_size);	// 0x62EAA0 (FAIL_IFs l.511 / 512: down)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
 	void Unknown_62EDC0(int count);						// 0x62EDC0 (VisibleButtons, at most the buttons)  // NAME 1 [count]: neutral

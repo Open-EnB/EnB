@@ -643,7 +643,7 @@ void MFDInterface::Set_Name(UIMFDValueStruct &value)
 	ClientObjectClass *co = value.Target;
 	if (co != NULL && co->AuxData != NULL) {
 		std::string name;
-		co->Unknown_6FF7A0(name);
+		co->Get_Display_Name(name);
 		if (name.size() != 0) {
 			value.String = nstrdup(name.c_str());
 			value.Flags |= 1;

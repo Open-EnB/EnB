@@ -6,7 +6,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // The item 0x68AAA0 returns, as far as this file reads it (as ui_inv.cpp declares it)
-struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
+struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	char Unknown00[0x0C];
 	int Unknown0C;										// +0x0C (the item's type: a bit of +0x15C's mask)  // NAME 1: neutral (D10)
@@ -16,9 +16,9 @@ struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
 // 0x688410
 InvDataClass::InvDataClass(int inv_type, SpaceClientClass *client) :
 	SlotDataClass(client),
-	Unknown50(inv_type),
-	Unknown54(client, Unknown_689100(inv_type, 0), inv_type == 2),
-	UnknownD8(client, Unknown_689100(inv_type, 1), false),
+	InvType(inv_type),
+	Items(client, Get_List_Name(inv_type, 0), inv_type == 2),
+	Ammo(client, Get_List_Name(inv_type, 1), false),
 	Unknown15C((unsigned int)-1),
 	Unknown160(0)
 {
@@ -33,18 +33,18 @@ InvDataClass::~InvDataClass()
 // 0x688830
 InvDataPeekClass *InvDataClass::Unknown_688830()
 {
-	return(&Unknown54);
+	return(&Items);
 }
 
 // 0x688850
 InvDataPeekClass *InvDataClass::Unknown_688850()
 {
-	return(&UnknownD8);
+	return(&Ammo);
 }
 
 
 // 0x688870
-void InvDataClass::Unknown_688870(unsigned int mask, const std::hash_set<int> *ids)
+void InvDataClass::Set_Filter(unsigned int mask, const std::hash_set<int> *ids)
 {
 	Unknown15C = mask;
 	if (ids != NULL) {
@@ -97,7 +97,7 @@ DeltaContainer *InvDataClass::Unknown_1C()
 	G_ASSERT(!Peek_Object());
 	DeltaContainer *root = NULL;
 	ClientObjectClass *object = NULL;
-	switch (Unknown50) {
+	switch (InvType) {
 		case 3:
 		case 19:
 		case 20:
@@ -146,18 +146,18 @@ DeltaContainer *InvDataClass::Unknown_1C()
 	if (object != NULL && (root = (DeltaContainer *)object->AuxData) != NULL) {
 		Unknown_08(object);
 	}
-	Unknown54.Attach(root);
-	UnknownD8.Attach(root);
+	Items.Attach(root);
+	Ammo.Attach(root);
 	return(root);
 }
 
 // 0x688B50
 bool InvDataClass::Unknown_18()
 {
-	if (Unknown54.Changed()) {
+	if (Items.Changed()) {
 		return(true);
 	}
-	return(UnknownD8.Changed() ? true : false);
+	return(Ammo.Changed() ? true : false);
 }
 
 // (slot / index typed as the vectors' unsigned long: the client passes their own address to push_back; slot < count signed)
@@ -171,17 +171,17 @@ bool InvDataClass::Unknown_20()
 	unsigned int &seen = Unknown160; seen = 0;
 	bool filtered = (Unknown164.size() != 0);
 	unsigned long index = 0;
-	int count = Unknown54.Count;
+	int count = Items.SlotCount;
 	for (unsigned long slot = 0; (int)slot < count; slot++) {
-		int id = Unknown54.Get_Item_Template_ID(slot);
+		int id = Items.Get_Item_Template_ID(slot);
 		bool show = false;
 		if (id != -2) {
 			if (Unknown15C == (unsigned int)-1) {
 				show = true;
 			}
 			if (id != -1) {
-				InvDataPeekItemStruct *item = Unknown54.Get_Item(slot, true);
-				if (Unknown54.Status != 2 && item != NULL) {
+				InvDataPeekItemStruct *item = Items.Get_Item(slot, true);
+				if (Items.Status != 2 && item != NULL) {
 					unsigned int bit = (item->Unknown0C == -1) ? 0 : (1 << item->Unknown0C);
 					seen |= bit;
 					if ((Unknown15C & bit) == bit) {
@@ -210,10 +210,10 @@ bool InvDataClass::Unknown_20()
 void InvDataClass::Clear_Data()
 {
 	Unknown160 = 0;
-	Unknown17C.clear();
+	SlotUsed.clear();
 	DeltaContainer *root = Peek_Aux_Data();
-	Unknown54.Attach(root);
-	UnknownD8.Attach(root);
+	Items.Attach(root);
+	Ammo.Attach(root);
 	SlotDataClass::Clear_Data();
 }
 
@@ -221,13 +221,13 @@ void InvDataClass::Clear_Data()
 // 0x688F70
 bool InvDataClass::Unknown_688F70()
 {
-	int count = Unknown54.Count;
+	int count = Items.SlotCount;
 	std::vector<bool> used;
 	for (int slot = 0; slot < count; slot++) {
-		used.push_back(Unknown54.Get_Item_Template_ID(slot) != -2);
+		used.push_back(Items.Get_Item_Template_ID(slot) != -2);
 	}
-	if (Unknown17C != used) {
-		Unknown17C.swap(used);
+	if (SlotUsed != used) {
+		SlotUsed.swap(used);
 		return(true);
 	}
 	return(false);
@@ -311,7 +311,7 @@ bool InvDataClass::Unknown_688F70()
 
 
 // 0x689100
-const char *InvDataClass::Unknown_689100(int inv_type, int list)
+const char *InvDataClass::Get_List_Name(int inv_type, int list)
 {
 	switch (list) {
 		case 0:

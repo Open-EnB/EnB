@@ -95,7 +95,7 @@ UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(Clien
 	Peek.Attach((DeltaContainer *)co->AuxData);
 	Create_Fonts();
 	Unknown_Clear(Slots);
-	unsigned int count = Peek.Count;
+	unsigned int count = Peek.SlotCount;
 	for (unsigned int slot = 0; slot < count; slot++) {
 		if (Has_Contents(slot)) {
 			Slots.push_back(slot);
@@ -129,7 +129,7 @@ void UIMFDExtendedContextHarvestableClass::Unknown_10()
 	if (!Peek.Changed()) {
 		return;
 	}
-	unsigned int count = Peek.Count;
+	unsigned int count = Peek.SlotCount;
 	for (unsigned int slot = 0; slot < count; slot++) {
 		if (Peek.Slot_Changed(slot)) {
 			std::list<int>::iterator it = std::find(Slots.begin(), Slots.end(), (int)slot);

@@ -21,10 +21,10 @@
 
 
 
-static int _max_polys = 2;			// 0xB9EB1C  // NAME 1: what DynamicMeshClass takes
-static int _max_verts = 4;			// 0xB9EB20  // NAME 1: what DynamicMeshClass takes
+static int _max_polys = 2;			// 0xB9EB1C  // NAME 3 agree qwen+sonnet: what DynamicMeshClass takes
+static int _max_verts = 4;			// 0xB9EB20  // NAME 3 agree qwen+sonnet: what DynamicMeshClass takes
 static float _name_scale = -1.0f;	// 0xB9EB24: galaxy_map_c.ini's SystemNameScale  // NAME 2 builder: the FAIL_IF's
-static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // NAME 1: what it holds
+static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // NAME 3 agree qwen+sonnet: what it holds
 
 
 
@@ -202,7 +202,7 @@ void GalaxyMapSystemRObj::Unknown_7B3700(bool on)
 	}
 }
 
-static inline void Swap_UV(Vector2 &uv) { if (uv.X != uv.Y) { float t = uv.X; uv.X = uv.Y; uv.Y = t; } }	// (inlined four times in 0x7B3770)  // NAME 1: what it does
+static inline void Swap_UV(Vector2 &uv) { if (uv.X != uv.Y) { float t = uv.X; uv.X = uv.Y; uv.Y = t; } }	// (inlined four times in 0x7B3770)  // NAME 3 agree qwen+sonnet: what it does
 
 
 
@@ -368,9 +368,9 @@ bool GalaxyMapLineRObj::Unknown_7B3F00(INIClass &ini, const char *name, const Ve
 {
 	FAIL_IF(!from) return(false);
 	FAIL_IF(!to) return(false);
-	Unknown4981E0Class segline(Create_Peek((SegmentedLineClass *)this));
+	SegmentedLineCreatorClass segline(Create_Peek((SegmentedLineClass *)this));
 
-	segline.Unknown_4983A0(&ini, name, 1.0f, Vector3(0, 0, 0));
+	segline.Load_From_INI(&ini, name, 1.0f, Vector3(0, 0, 0));
 	RefCountPtr<TextureClass> texture = Create_Get(Get_Texture());
 
 

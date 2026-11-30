@@ -14,7 +14,7 @@ enum { INV_NONE = 0, MAX_ITEMS = -1, USER_SELECT_NO = 1 };	// NAME 2 builder: th
 // The quantity gadget
 #include "gd_selct.h"
 // The view it works in, past UIViewClass's 0x4C bytes
-class Unknown690880ViewClass : public UIViewClass { public: Unknown690880ViewClass(); ClientClass *Unknown4C; };	// NAME 1: neutral (D10)
+class Unknown690880ViewClass : public UIViewClass { public: Unknown690880ViewClass(); ClientClass *Client; };	// NAME 3 agree qwen+sonnet [Client, Unknown690880ViewClass 1 neutral]; was Unknown4C: neutral (D10)
 // What 0x6908E0 takes: its slot +0x20 gives the view
 class Unknown6908E0Class { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C(); virtual Unknown690880ViewClass *Unknown_20(); };	// NAME 1: neutral (D10)
 
@@ -54,7 +54,7 @@ void InvTransactionClass::Unknown_6908E0(Unknown6908E0Class *arg)
 		QuantityGadget->Set_First_Sort_Group(true);
 		QuantityGadget->Enable(false);
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
-		SpaceClientClass *sclient = (SpaceClientClass *)View->Unknown4C->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
+		SpaceClientClass *sclient = (SpaceClientClass *)View->Client->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
 		if (sclient) {
 			if (sclient->Unknown_744B60()) {
 				DropQuery = sclient->Unknown135C->Get_Unknown34();
@@ -137,10 +137,10 @@ bool InvTransactionClass::Unknown_690AA0(int from_inv, int from_slot, int num, b
 	if (one) {
 		State = 2;
 	} else {
-		LocalInterfaceSort sort(View, true);	// NAME 1 [sort]: neutral
+		LocalInterfaceSort sort(View, true);	// NAME 3 agree qwen+sonnet: neutral
 		State = 1;
 		QuantityGadget->Set_Max(Num);
-		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_54(manager, 0);	// NAME 1 [manager]: the slot's parameter
+		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_54(manager, 0);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		QuantityGadget->Enable(true);
 	}
 
@@ -177,7 +177,7 @@ void InvTransactionClass::Unknown_690D20()
 		Num = QuantityGadget->Value;
 		if (!QuantityGadget->Finished) return;
 		QuantityGadget->Enable(false);
-		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_58(manager);	// NAME 1 [manager]: the slot's parameter
+		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_58(manager);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		if (Num == 0) {
 			State = 0;
 			return;
@@ -185,7 +185,7 @@ void InvTransactionClass::Unknown_690D20()
 		State = 2;
 	}
 	if (State == 2) {
-		bool active = DropQuery->Active;	// NAME 1 [active]: neutral
+		bool active = DropQuery->Active;	// NAME 3 agree qwen+sonnet: neutral
 		if (active && !strcmp(DropQuery->Type, "UI_TRANSACTION_DUMP_ITEM")) {
 			int choice = DropQuery->Unknown_5890B0("UI_TRANSACTION_DUMP_ITEM");	// NAME 2 builder [choice]: the assert's
 			switch (choice) {
@@ -235,7 +235,7 @@ void InvTransactionClass::Unknown_690D20()
 		State = 3;
 	}
 	if (State != 3) return;
-	ClientClass *client = View->Unknown4C;	// NAME 1 [client]: neutral
+	ClientClass *client = View->Client;	// NAME 3 agree qwen+sonnet: neutral
 	if (client) {
 		int id = client->ShipID;	// NAME 1 [id]: neutral
 		client->Send_Packet(&InvPacketClass(id, (InventoryEnum)FromInv, FromSlot, (InventoryEnum)ToInv, ToSlot, Num));

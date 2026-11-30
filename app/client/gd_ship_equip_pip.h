@@ -20,10 +20,10 @@
 
 class ShipEquipPipClass;	// ship_equip_pip.h's: the ship's PIP
 
-class GadgetShipEquipPipClass : public GadgetPipSceneClass  // NAME 2: class-from-file (D24) for app\Client\gd_ship_equip_pip.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
+class GadgetShipEquipPipClass : public GadgetPipSceneClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for app\Client\gd_ship_equip_pip.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
 {
 public:
-	GadgetShipEquipPipClass(ShipEquipPipClass *pip);	// 0x66DA50  // NAME 1 [pip]: the base's
+	GadgetShipEquipPipClass(ShipEquipPipClass *pip);	// 0x66DA50  // NAME 3 agree qwen+sonnet [pip 3 agree]: the base's
 	virtual ~GadgetShipEquipPipClass();					// +0x00 0x66DAC0 (deleting 0x66DA90)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66DB10 (FAIL_IF '!ShipPIP' l.61, G_ASSERT 'false' l.123: buttons 1 / 5 hold the gadget, a drag turns the ship, the wheel zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66DAE0 (the point kept, then the base's)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual

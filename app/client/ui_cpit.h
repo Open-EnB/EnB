@@ -12,7 +12,7 @@ class ClientObjectClass;
 class RenderObjClass;
 class GadgetClass;
 class WarpButtonClass;	// acticon.h's
-class Unknown_673EE0Class;
+class ThrustButtonClass;
 class Unknown_671300Class;
 class IncapacitanceDetailsPacket;
 class AvatarDescriptionClass;
@@ -136,8 +136,8 @@ public:
 	GadgetClass *Unknown0AC;							// +0xAC (0x57DD20 news it, 0x5C bytes, 0x6B56A0; the destructor deletes it through 0x65EED0)
 	RefCountPtr<RenderObjClass> Unknown0B0;				// +0xB0 'tsi01_gutter' (the constructor)
 	WarpButtonClass *Unknown0B4;							// +0xB4 'WARP' (0x57DD20)
-	Unknown_673EE0Class *Unknown0B8;							// +0xB8 'THROTTLE'
-	Unknown_673EE0Class *Unknown0BC;							// +0xBC 'REVERSE'
+	ThrustButtonClass *Unknown0B8;							// +0xB8 'THROTTLE'
+	ThrustButtonClass *Unknown0BC;							// +0xBC 'REVERSE'
 	Unknown_671300Class *Unknown0C0;							// +0xC0 'LEFT'
 	Unknown_671300Class *Unknown0C4;							// +0xC4 'RIGHT'
 	InterfaceClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder: the assert's

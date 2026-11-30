@@ -12,7 +12,7 @@
 class ClientClass;
 
 // What inv_data_peek.h's Get_Item gives for one slot (only its name is read here)
-struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
+struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	char Unknown00[0x14];
 	std::string Name;									// +0x14  // NAME 2: '%s (%d)'

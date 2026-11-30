@@ -1020,7 +1020,7 @@ void GroupInterface::Unknown_5954C0()
 // (the view through InterfaceClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
 void GroupInterface::Unknown_595530()
 {
-	Unknown_80();
+	Partial_Deactivate();
 	Unknown_5954C0();
 	int index = 0;
 	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {

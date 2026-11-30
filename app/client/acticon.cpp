@@ -55,7 +55,7 @@ void WarpButtonClass::Set_State(int state, unsigned int end_time)
 	State = state;
 	unsigned int now = WW3D::Get_Sync_Time();
 	EndTime = end_time;
-	Unknown6C = 0.0f;
+	ScrollTime = 0.0f;
 	if (state == 1 || state == 4) {
 		Unknown70 = 0.0f;
 		if (end_time < 0x80000000 && end_time > now) {
@@ -66,17 +66,17 @@ void WarpButtonClass::Set_State(int state, unsigned int end_time)
 	} else if (state == 2 || state == 3) {
 		Flash = 1.0f;
 	}
-	if (Unknown68) {
+	if (UVController) {
 		if (State == 5) {
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, 0.46f));
 		} else if (State == 0) {
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, 0.0f));
+			UVController->Set_UV_Offset(Vector2(0.0f, 0.0f));
 		}
 	}
 }
 
 // 0x6762B0: the two colour calls in if / else (one shared return temporary, the call merged), not a ?: (D252)
-void WarpButtonClass::Unknown_AC()
+void WarpButtonClass::On_Frame_Update()
 {
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	if (Flash > 0.0f) {
@@ -95,28 +95,28 @@ void WarpButtonClass::Unknown_AC()
 			}
 		}
 	}
-	if (Unknown68 && Unknown74) {
+	if (UVController && Unknown74) {
 		if (State == 1) {
-			Unknown6C += time;
-			float f = Unknown6C / Duration;
+			ScrollTime += time;
+			float f = ScrollTime / Duration;
 			if (1.0f < f) {
 				f = 1.0f;
 			}
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, f * 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, f * 0.46f));
 			return;
 		}
 		if (State == 4) {
-			Unknown6C += time;
-			float f = Unknown6C / Duration;
+			ScrollTime += time;
+			float f = ScrollTime / Duration;
 			if (1.0f < f) {
 				f = 1.0f;
 			}
-			Unknown68->Unknown_4A13A0(Vector2(0.0f, (1.0f - f) * 0.46f));
+			UVController->Set_UV_Offset(Vector2(0.0f, (1.0f - f) * 0.46f));
 			Unknown_496110(Bar.Peek(), 1.0f, 0.0f, 0.0f);
 			return;
 		}
-		Unknown6C += time * Unknown70 * 8.0f;
-		Unknown_496110(Bar.Peek(), (float)((cos(Unknown6C) + 1.0) * 0.5), 0.0f, 0.0f);
+		ScrollTime += time * Unknown70 * 8.0f;
+		Unknown_496110(Bar.Peek(), (float)((cos(ScrollTime) + 1.0) * 0.5), 0.0f, 0.0f);
 	}
 }
 

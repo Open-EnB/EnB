@@ -42,13 +42,13 @@ public:
 	void Unknown_664500();									// 0x664500 (each shown slot gadget's level state)
 	int Unknown_6645A0(int level, bool arg);				// 0x6645A0 (onto 'FILL_BONE%02d', large or small)  // NAME 1 [level, arg]: neutral
 	void Unknown_6647F0();									// 0x6647F0 (hidden)
-	void Unknown_664890(bool on);							// 0x664890 (the 'I_BLANK_SEL' / 'co0101' texture)  // NAME 1 [on]: neutral
+	void Unknown_664890(bool on);							// 0x664890 (the 'I_BLANK_SEL' / 'co0101' texture)  // NAME 3 agree qwen+sonnet [on]: neutral
 	void Unknown_6649F0();									// 0x6649F0 (the level dots)
 	void Unknown_664AE0(int index, int state);				// 0x664AE0 (a dot's texture: 0 'IF_DOT00', 1 'IF_DOT01')  // NAME 1 [index, state]: neutral
 	void Unknown_664C60();									// 0x664C60 (the tooltip's text)
 
 	RefCountPtr<RenderObjClass> AttachTo;					// +0x64  // NAME 2 builder: its asserts
-	RefCountPtr<SkillDataClass> SkillData;				// +0x68  // NAME 2 builder: its assert
+	RefCountPtr<SkillDataClass> SkillData;				// +0x68  // NAME 3 agree qwen+sonnet: its assert
 	int Unknown6C;											// +0x6C (the skill)
 	RefCountPtr<RenderObjClass> Unknown70;					// +0x70 (the 'TSI12D' model)
 	RefCountPtr<RenderObjClass> LargeBttn;					// +0x74 ('HIGHLIGHT01')  // NAME 2 builder: its assert
@@ -57,15 +57,15 @@ public:
 	RefCountPtr<RenderObjClass> SmallDarken;				// +0x80 ('DARKEN00')  // NAME 2 builder: its assert
 	RefCountPtr<RenderObjClass> UpgradeRObj;				// +0x84 ('UP00')  // NAME 2 builder: its assert
 	int Unknown88;											// +0x88 (the dot under the pointer, -1)
-	RefCountPtr<RenderObjClass> Unknown8C[11];				// +0x8C ('DOT00_%02d'; MAX_SKILLS, the assert's)
+	RefCountPtr<RenderObjClass> LevelDots[11];				// +0x8C ('DOT00_%02d'; MAX_SKILLS, the assert's)	// NAME 3 agree qwen+sonnet; was Unknown8C
 	RefCountPtr<RenderObjClass> AbilityIcons[7];			// +0xB8 ('ICON_BOX%02d')  // NAME 2 builder: its assert
 	RefCountPtr<RenderObjClass> AbilityIconBox[7];			// +0xD4 ('SKILL_BOX%02d')  // NAME 2 builder: its assert
-	std::vector<SlotDataGadget *> UnknownF0;			// +0xF0 (its allocator byte, then +0xF4 first / +0xF8 last / +0xFC end)
+	std::vector<SlotDataGadget *> SlotGadgets;			// +0xF0 (its allocator byte, then +0xF4 first / +0xF8 last / +0xFC end)	// NAME 3 agree qwen+sonnet; was UnknownF0
 	RefCountPtr<FontSys> Unknown100;						// +0x100 ('SKILL_NAME_ATT', on 'DESC00')
 	int Unknown104;											// +0x104 (0x6A54B0: the level)
-	int Unknown108;											// +0x108 (0x6A59E0: the dots shown; 11 at first)
+	int MaxLevels;											// +0x108 (0x6A59E0: the dots shown; 11 at first)	// NAME 3 agree qwen+sonnet; was Unknown108
 	bool Unknown10C;										// +0x10C
-	bool Unknown10D;										// +0x10D (large)
+	bool IsLarge;										// +0x10D (large)	// NAME 3 agree qwen+sonnet; was Unknown10D
 	int Unknown110;											// +0x110 (the slot gadgets; 0x54B370 counts the gadgets where it is set)
 };
 

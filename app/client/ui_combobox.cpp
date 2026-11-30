@@ -351,7 +351,7 @@ void UIComboBoxClass::Update_Rows()
 {
 	for (int i = 0; i < NumRows; i++) {
 		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
-			if (Rows[i]->Unknown5C_02) {
+			if (Rows[i]->Hidden) {
 				Rows[i]->Enable(true);
 				Rows[i]->Unknown_8C(false);
 			}
@@ -362,7 +362,7 @@ void UIComboBoxClass::Update_Rows()
 				Rows[i]->Selected = false;
 			}
 		} else {
-			if (!(Rows[i]->Unknown5C_02)) {
+			if (!(Rows[i]->Hidden)) {
 				Rows[i]->Enable(false);
 				Rows[i]->Unknown_8C(true);
 			}

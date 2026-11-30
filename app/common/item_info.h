@@ -124,8 +124,8 @@ public:
 
 	std::vector<ItemFieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
 	unsigned char EnumMapping[NUM_ITEM_INFO];															// +0x18 (the client's 'EnumMapping[iteminfo]': the field's index in Fields, 0xFF: none)
-	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 2: the instance's Get_Instance_Activated_Effect_Info delta is applied to it
-	ItemEffectDescriptionClass EquipEffects;															// +0x68  // NAME 2: the instance's Get_Instance_Equip_Effect_Info delta is applied to it
+	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 2: the instance's Get_Activated_Effect_Info delta is applied to it
+	ItemEffectDescriptionClass EquipEffects;															// +0x68  // NAME 2: the instance's Get_Equip_Effect_Info delta is applied to it
 };
 
 #endif

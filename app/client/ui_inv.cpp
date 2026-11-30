@@ -14,7 +14,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // An item of the inventory as this file reads it (inv_data_peek.cpp's Get_Item)
-struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
+struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	char Unknown00[0x0C];
 	int Unknown0C;										// +0x0C (the item's type: a bit of +0xC8's mask)  // NAME 1: neutral (D10)
@@ -632,14 +632,14 @@ void UIInvClass::Unknown_5A0450(int type, int *num_items, int *num_slots)
 	*num_slots = 0;
 	InvDataPeekClass *peek = SlotData->Unknown_10()->Unknown_688830();
 	unsigned int i;
-	for (i = 0; i < peek->Count; i++) {
+	for (i = 0; i < peek->SlotCount; i++) {
 		if (peek->Get_Item_Template_ID(i) == type) {
 			*num_items += peek->Get_Stack_Count(i);
 			(*num_slots)++;
 		}
 	}
 	InvDataPeekClass *peek2 = SlotData->Unknown_10()->Unknown_688850();
-	for (i = 0; i < peek->Count; i++) {		// (the client's: the first list's count)
+	for (i = 0; i < peek->SlotCount; i++) {		// (the client's: the first list's count)
 		if (peek2->Get_Item_Template_ID(i) == type) {
 			*num_items += peek2->Get_Stack_Count(i);
 			(*num_slots)++;
@@ -971,7 +971,7 @@ bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
 	bool all = (SlotDrag->Unknown1C == 3 || (SlotDrag->Unknown1C == 2 && SlotDrag->Unknown20));
 	UnknownB4 = -1;
 	Unknown_C8();
-	int to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->Unknown50, to_slot));
+	int to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->InvType, to_slot));
 }
 
 // 0x5A0EB0

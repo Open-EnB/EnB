@@ -35,7 +35,7 @@ class LoginUnknown0CClass;  // sclient.h's: the views' +0x04 (the input dispatch
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceClass;
 class SignalMap;
-struct InterfaceUnknown64EntryStruct;  // intrlist.cpp's list entry
+struct InterfaceGadgetEntryStruct;  // intrlist.cpp's list entry
 
 // What InterfaceClass holds at +0x64 (0x0C bytes, constructor 0x686FA0; intrlist.cpp's functions), as far as ui_group.cpp calls it
 class InterfaceUnknown64Class  // NAME 1: neutral (D10)
@@ -44,13 +44,13 @@ public:
 #ifdef __INTRFACE_MEMBERS
 	InterfaceUnknown64Class();																// 0x686FA0
 	~InterfaceUnknown64Class();																// 0x686FD0
-	void Unknown_6871D0(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 1 [dispatcher, handler, parent]: what intrface.cpp passes
+	void Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, parent 1 neutral]; was Unknown_6871D0: what intrface.cpp passes
 	void Unknown_6872A0(LoginUnknown0CClass *dispatcher, InterfaceClass *parent);			// 0x6872A0 (deactivated)  // NAME 1 [dispatcher, parent]: what intrface.cpp passes
 	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 [view]: what intrface.cpp passes
 #endif
 	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 [gadget, id, view, active, unknown]: the entry's members (stored as bytes)
 	void Unknown_687150(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 1 [gadget]: what ui_group.cpp passes
-	SList<InterfaceUnknown64EntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
+	SList<InterfaceGadgetEntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
 };
 
 #ifdef __INTRFACE_MEMBERS
@@ -59,7 +59,7 @@ class ControlKeysManager;
 class GadgetGroupToFrontEvent;
 struct InterfaceKeyEntryStruct;
 
-struct InterfaceUnknown58EntryStruct;
+struct InterfaceRenderObjEntryStruct;
 class RenderObjClass;
 class SceneClass;
 
@@ -71,15 +71,15 @@ class InterfaceUnknown58Class  // NAME 1: neutral (D10)
 public:
 	InterfaceUnknown58Class();																// 0x686B50
 	~InterfaceUnknown58Class();																// 0x686B80
-	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);							// 0x686CC0
-	void Unknown_686DA0(RenderObjClass *&robj, SceneClass *scene);							// 0x686DA0
+	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);							// 0x686CC0	// NAME 3 agree qwen+sonnet [scene]
+	void Unknown_686DA0(RenderObjClass *&robj, SceneClass *scene);							// 0x686DA0	// NAME 3 agree qwen+sonnet [scene]
 	void Unknown_686DD0(RenderObjClass *robj);												// 0x686DD0
-	void Unknown_686E90();																	// 0x686E90 (activated)
-	void Unknown_686EE0();																	// 0x686EE0 (deactivated)
-	void Unknown_686F10(SceneClass *scene);													// 0x686F10 (onto a new view: its scene)  // NAME 1 [scene]: what intrface.cpp passes
-	void Unknown_686F10(int scene) { Unknown_686F10((SceneClass *)scene); }
+	void Activate();																	// 0x686E90 (activated)	// NAME 3 agree qwen+sonnet; was Unknown_686E90
+	void Deactivate();																	// 0x686EE0 (deactivated)	// NAME 3 agree qwen+sonnet; was Unknown_686EE0
+	void Unknown_686F10(SceneClass *scene);													// 0x686F10 (onto a new view: its scene)  // NAME 3 agree qwen+sonnet [scene]: what intrface.cpp passes
+	void Unknown_686F10(int scene) { Unknown_686F10((SceneClass *)scene); }	// NAME 3 agree qwen+sonnet [scene]
 
-	SList<InterfaceUnknown58EntryStruct> List;												// +0x00 (0x0C bytes)
+	SList<InterfaceRenderObjEntryStruct> List;												// +0x00 (0x0C bytes)
 };
 
 class InterfaceKeyHandlerClass;
@@ -102,24 +102,24 @@ public:
 	virtual void Unknown_60();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
 	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 1 [ini]: what 0x745080 passes
+	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes
 	virtual void Unknown_70(ControlKeysManager *manager) {}							// 0x515710
 	virtual void Remove_Control_Keys(ControlKeysManager *manager) {}							// 0x515730	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual bool Unknown_78(void *arg) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [arg]: neutral
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 1 [view, arg]: what the callers pass
-	virtual void Unknown_80();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')
+	virtual void Partial_Deactivate();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual void Unknown_84();																// 0x541690 (FAIL_IF '!PartialDeactivatedGadget', '!Active')
-	InterfaceStaticSortListClass *Unknown_541800();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)
+	InterfaceStaticSortListClass *Get_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 3 agree qwen+sonnet; was Unknown_541800
 	void Unknown_5417D0(InterfaceClass *parent);											// 0x5417D0 (+0x78: the parent's, or this)  // NAME 1 [parent]: neutral
 #ifdef __INTRFACE_MEMBERS
-	InterfaceClass(LineDisplayClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 1 [client]: the member's
-	void Unknown_541830(KeysSavedEvent *event, ControlKeysManager *key_manager);	// (not a slot: ControlKeysManager's KeysSavedEvent callback, FAIL_IF '!key_manager')  // NAME 2 [key_manager]: the FAIL_IF's; NAME 1 [event]: neutral
-	void Unknown_5418C0(GadgetGroupToFrontEvent *event, void *sender);						// 0x5418C0 (the gadgets' GadgetGroupToFrontEvent callback, FAIL_IF '!ssl')  // NAME 1 [event, sender]: neutral
-	void Unknown_541930();																	// 0x541930 (FAIL_IF '!ssl': the static sort list's 0x6DB950)
+	InterfaceClass(LineDisplayClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 3 agree qwen+sonnet [client]: the member's
+	void On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager);	// (not a slot: ControlKeysManager's KeysSavedEvent callback, FAIL_IF '!key_manager')  // NAME 3 agree qwen+sonnet [key_manager 2 builder, event 1 neutral]; was Unknown_541830: the FAIL_IF's / neutral
+	void On_Gadget_Group_To_Front(GadgetGroupToFrontEvent *event, void *sender);						// 0x5418C0 (the gadgets' GadgetGroupToFrontEvent callback, FAIL_IF '!ssl')  // NAME 3 agree qwen+sonnet [event 1 neutral, sender 1 neutral]; was Unknown_5418C0: neutral
+	void Bring_To_Front();																	// 0x541930 (FAIL_IF '!ssl': the static sort list's 0x6DB950)	// NAME 3 agree qwen+sonnet; was Unknown_541930
 #endif
-	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 2: what it returns
+	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 3 agree qwen+sonnet: what it returns
 	SceneClass *Peek_Scene() { return((SceneClass *)Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2: what 0x692E00 does with it
-	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 2 builder: the asserts'
+	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
 	LineDisplayClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)
@@ -150,7 +150,7 @@ public:
 class InterfaceKeyHandlerClass : public RefCountClass  // NAME 1: neutral (D10)
 {
 public:
-	InterfaceKeyHandlerClass(InterfaceClass *owner) { Owner = owner; }						// NAME 1 [owner]: neutral
+	InterfaceKeyHandlerClass(InterfaceClass *owner) { Owner = owner; }						// NAME 3 agree qwen+sonnet [owner]: neutral
 	virtual bool Unknown_08(int key) { return(Owner->Process_Input(key)); }					// +0x08 0x540C90  // NAME 1 [key]: InterfaceClass's
 
 	InterfaceClass *Owner;																	// +0x08  // NAME 1: neutral (D10)

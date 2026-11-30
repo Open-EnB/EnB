@@ -142,7 +142,7 @@ struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the m
 class Unknown_671300Class : public GadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown_671300Class(RenderObjClass *area, int a, int b, int c, int d);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 1 [area, a, b, c, d]: neutral
+	Unknown_671300Class(RenderObjClass *area, int bar_model, int b, int c, int flags);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 3 agree qwen+sonnet [bar_model, flags, area 1 neutral, a 1 neutral, b 1 neutral, c 1 neutral, d 1 neutral]; was unknown1, unknown4: neutral
 	virtual bool Is_Over(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
 	void Unknown_671630();								// 0x671630 (the buttons' flags off)
 	char Unknown30[0x64 - 0x30];						// +0x30

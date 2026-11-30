@@ -12,7 +12,7 @@
 #include "g_assert.h"
 
 // @0x4981E0
-Unknown4981E0Class::Unknown4981E0Class(bool create)
+SegmentedLineCreatorClass::SegmentedLineCreatorClass(bool create)
 	: Line(NULL)
 {
 	if (create) {
@@ -21,18 +21,18 @@ Unknown4981E0Class::Unknown4981E0Class(bool create)
 }
 
 // @0x4982F0
-Unknown4981E0Class::Unknown4981E0Class(const RefCountPtr<SegmentedLineClass> &line)
+SegmentedLineCreatorClass::SegmentedLineCreatorClass(const RefCountPtr<SegmentedLineClass> &line)
 	: Line(line)
 {
 }
 
 // @0x498320
-Unknown4981E0Class::~Unknown4981E0Class()
+SegmentedLineCreatorClass::~SegmentedLineCreatorClass()
 {
 }
 
 // @0x498350
-void Unknown4981E0Class::Unknown_498350(const RefCountPtr<SegmentedLineClass> &line)
+void SegmentedLineCreatorClass::Unknown_498350(const RefCountPtr<SegmentedLineClass> &line)
 {
 	Line = line;
 }
@@ -67,7 +67,7 @@ void Unknown4981E0Class::Unknown_498350(const RefCountPtr<SegmentedLineClass> &l
 
 
 // @0x4983A0
-void Unknown4981E0Class::Unknown_4983A0(INIClass *ini, const char *section, float scale, const Vector3 &hsv_shift)
+void SegmentedLineCreatorClass::Load_From_INI(INIClass *ini, const char *section, float scale, const Vector3 &hsv_shift)
 {
 	FAIL_IF(!Line) return;
 
@@ -214,7 +214,7 @@ void Unknown4981E0Class::Unknown_4983A0(INIClass *ini, const char *section, floa
 **   <SegmentedLineClass> 0x498B90, ~RefCountPtr<SegmentedLineClass> 0x498BC0 (the constructor's unwind) and
 **   operator-> 0x498BF0 (0x4983A0's Set_Shader call); accel.cpp's object follows at 0x498C10. Before it, 0x498120
 **   (the render target maker proj_man.h names) belongs to another file.
-** - The class (Unknown4981E0Class, a neutral name) holds one RefCountPtr<SegmentedLineClass>, Line by the FAIL_IF.
+** - The class (SegmentedLineCreatorClass, a neutral name) holds one RefCountPtr<SegmentedLineClass>, Line by the FAIL_IF.
 **   0x4981E0 makes a new line when asked; 0x4982F0 wraps one (galaxy_map_robj.cpp's own line); 0x498350, with no
 **   caller, sets it.
 ** - 0x4983A0 reads the line's settings from an INI section: Width and Noise scaled, the texture through

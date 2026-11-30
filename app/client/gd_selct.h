@@ -27,24 +27,24 @@ class FontSys;
 class SelectGadgetClass : public RectangleGadgetClass  // NAME 2: class-from-file (D24) for app\Client\gd_selct.cpp, after its GD_SELECT_FONT
 {
 public:
-	SelectGadgetClass(UIViewClass *view, int max);		// 0x66CC00 (the base's 0, 0, 1, 1, 0x1FF; the edit, the four rectangles and the text made)  // NAME 1 [view]: what inv_transaction.cpp passes; NAME 1 [max]: what it holds
+	SelectGadgetClass(UIViewClass *view, int max);		// 0x66CC00 (the base's 0, 0, 1, 1, 0x1FF; the edit, the four rectangles and the text made)  // NAME 3 agree qwen+sonnet [view, max 1 neutral]: what inv_transaction.cpp passes / what it holds
 	virtual ~SelectGadgetClass();						// +0x00 0x66D080 (deleting 0x66D050)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66D1E0 (the buttons and keys; the bar and the number follow the pointer or the typed number)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66D1B0 (every point while shown and not finished)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Enable(bool on);					// +0x40 0x66D520 (G_ASSERT 'font' l.369: on, at the pointer, the number reset to Max; off, the models out of the scene)  // NAME 1 [on]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Enable(bool on);					// +0x40 0x66D520 (G_ASSERT 'font' l.369: on, at the pointer, the number reset to Max; off, the models out of the scene)  // NAME 2 d24 [on 3 agree]: GadgetClass's / override of the NAME 5 virtual
 
-	bool Finished;										// +0x40 (a click or key let go: inv_transaction.cpp reads Value then)  // NAME 1: what slot +0x2C does with it
-	bool Armed;											// +0x41 (the button or key that finishes went down on this gadget)  // NAME 1: what slot +0x2C does with it
+	bool Finished;										// +0x40 (a click or key let go: inv_transaction.cpp reads Value then)  // NAME 3 agree qwen+sonnet: what slot +0x2C does with it
+	bool Armed;											// +0x41 (the button or key that finishes went down on this gadget)  // NAME 3 agree qwen+sonnet: what slot +0x2C does with it
 	void Set_Max(int max) { Max = max; }	int Max;											// +0x44 (inv_transaction.cpp's stack count; Set_Max inline: its 0x690AA0 loads the gadget into ecx)  // NAME 1 [Max, Set_Max]: what slot +0x40 does with it
-	int Value;											// +0x48 (the number picked; 0 when cancelled)  // NAME 1: what inv_transaction.cpp reads
-	StringEditClass *Edit;									// +0x4C (10 digits, flags 0xC4)  // NAME 1: its type
-	FontSys *Text;										// +0x50 (GD_SELECT_FONT: the number)  // NAME 1: what it shows
-	float TextX;										// +0x54 (the number's x: right of the bar)  // NAME 1: what slot +0x40 puts there
-	Rectangle3DClass *Bar;									// +0x58 (green: the part picked)  // NAME 1: what slot +0x2C sizes
-	Rectangle3DClass *Frame;									// +0x5C (light green, a pixel larger: the outline)  // NAME 1: what slot +0x40 puts there
-	Rectangle3DClass *Back;									// +0x60 (dark: the whole range)  // NAME 1: what slot +0x40 puts there
-	Rectangle3DClass *TextBack;								// +0x64 (dark: behind the number)  // NAME 1: what slot +0x40 puts there
-	UIViewClass *View;									// +0x68 (slot +0x44 the mouse, +0x50 the scene)  // NAME 1: its type
+	int Value;											// +0x48 (the number picked; 0 when cancelled)  // NAME 3 agree qwen+sonnet: what inv_transaction.cpp reads
+	StringEditClass *Edit;									// +0x4C (10 digits, flags 0xC4)  // NAME 3 agree qwen+sonnet: its type
+	FontSys *Text;										// +0x50 (GD_SELECT_FONT: the number)  // NAME 3 agree qwen+sonnet: what it shows
+	float TextX;										// +0x54 (the number's x: right of the bar)  // NAME 3 agree qwen+sonnet: what slot +0x40 puts there
+	Rectangle3DClass *Bar;									// +0x58 (green: the part picked)  // NAME 3 agree qwen+sonnet: what slot +0x2C sizes
+	Rectangle3DClass *Frame;									// +0x5C (light green, a pixel larger: the outline)  // NAME 3 agree qwen+sonnet: what slot +0x40 puts there
+	Rectangle3DClass *Back;									// +0x60 (dark: the whole range)  // NAME 3 agree qwen+sonnet: what slot +0x40 puts there
+	Rectangle3DClass *TextBack;								// +0x64 (dark: behind the number)  // NAME 3 agree qwen+sonnet: what slot +0x40 puts there
+	UIViewClass *View;									// +0x68 (slot +0x44 the mouse, +0x50 the scene)  // NAME 3 agree qwen+sonnet: its type
 };
 
 #endif

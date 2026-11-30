@@ -143,7 +143,7 @@ UVControllerClass::~UVControllerClass()
 
 
 
-void UVControllerClass::Unknown_4A13A0(const Vector2 &offset)
+void UVControllerClass::Set_UV_Offset(const Vector2 &offset)
 {
 	FAIL_IF(!Mapper) return;
 	((LinearOffsetTextureMapperClass *)Mapper)->Set_Current_UV_Offset(offset);
@@ -190,7 +190,7 @@ char *Bounded_Strcpy(char *buffer, int size, const char *string)
 **	constructor 0x4A0FB0 (inlined into both derived constructors), its destructor 0x4A1080 and scalar deleting destructor
 **	0x4A1000 (table 0xAEAA18), Unknown_4A10D0 (the render object's material info -> vertex material index -> its mapper
 **	of stage stage, kept when its Mapper_ID is the one asked for), UVControllerClass's constructor 0x4A1240
-**	(MAPPER_ID_LINEAR_OFFSET, the offset rate zeroed), destructor 0x4A1350 / 0x4A1320 (table 0xAEAA20), Unknown_4A13A0
+**	(MAPPER_ID_LINEAR_OFFSET, the offset rate zeroed), destructor 0x4A1350 / 0x4A1320 (table 0xAEAA20), Set_UV_Offset
 **	(Set_Current_UV_Offset), Unknown4A13F0Class's constructor 0x4A13F0 (MAPPER_ID_GRID, Set_Frame_Per_Second(0)),
 **	destructor 0x4A1500 / 0x4A14D0 (table 0xAEAA24) and Unknown_4A1550 (Set_Frame). Caller: Unknown_671300Class
 **	(gd_text_editor.cpp 0x671300 / 0x671410: the gadget's second render object, vertex material 0, stage 0).

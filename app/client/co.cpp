@@ -110,8 +110,8 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Unknown150(0),
 	Unknown154(0),
 	Unknown170(false),
-	Unknown174(0),
-	Unknown178(0.0f, 0.0f, 0.0f),
+	MaskTimer(0),
+	MaskedColor(0.0f, 0.0f, 0.0f),
 	Unknown184(true)
 {
 	AuxData = (char *)Unknown_Create_Aux_Root(type, id);
@@ -460,10 +460,10 @@ void ClientObjectClass::Unknown_20()
 	if (Type == 38) {
 		Unknown_6FF1D0();
 	}
-	if (Unknown174 > 0.0f) {
-		Unknown174 -= (float)WW3D::Get_Frame_Time() * 0.001f;
-		if (Unknown174 < 0.0f) {
-			Unknown174 = 0.0f;
+	if (MaskTimer > 0.0f) {
+		MaskTimer -= (float)WW3D::Get_Frame_Time() * 0.001f;
+		if (MaskTimer < 0.0f) {
+			MaskTimer = 0.0f;
 		}
 	}
 }
@@ -941,8 +941,8 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 
 	}
 	if (ini.Is_Present(section, "Width")) {
-		Unknown4981E0Class segline(true);
-		segline.Unknown_4983A0(&ini, section, scale, hsv);
+		SegmentedLineCreatorClass segline(true);
+		segline.Load_From_INI(&ini, section, scale, hsv);
 		RenderObjClass *line = segline.Line.Peek();
 		FAIL_IF(!segline) return(NULL);
 		line->Add_Ref();
@@ -2360,7 +2360,7 @@ bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Name")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Rank")
 		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Title")) {
-		Unknown_6FF7A0(text);
+		Get_Display_Name(text);
 		return(true);
 	}
 	return(false);
@@ -2570,8 +2570,8 @@ int ClientObjectClass::Unknown_700800() { return(0); }
 // 0x700820
 void ClientObjectClass::Unknown_700820(const Vector3 &position)
 {
-	Unknown174 = 2.0f;
-	Unknown178 = position;
+	MaskTimer = 2.0f;
+	MaskedColor = position;
 }
 
 
@@ -2607,7 +2607,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 
 
 // 0x6FF7A0 the name label: the object's name, behind its Title or Rank for a type other than 0. The Name / Owner pick is an inline of its own (Unknown_Name_Sel: an inlined function's AuxDataName locals each keep a slot, as the client's four; inside the function the two arms share theirs), Title / Rank in closed scopes (they take the last slot, the client's esp+0x74); the valid-or-NULL lookup __forceinline inside the pick (a plain inline is called there)  // NOT EXACT: branch (two jump targets: the first lookup's valid exit of each arm passes the join's test eax where the client jumps past it, 0x6FF7FC / 0x6FF868; all else identical, the frame slots included)
-void ClientObjectClass::Unknown_6FF7A0(std::string &text)
+void ClientObjectClass::Get_Display_Name(std::string &text)
 {
 	DeltaString *t = Unknown_Name_Sel(this);
 	const char *name = t ? t->String : "Unknown";

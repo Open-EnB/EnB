@@ -236,7 +236,7 @@ bool ItemExaminationInterface::Unknown_94()
 	FAIL_IF(!client) return(false);
 	SpaceClientClass *space_client = client->As_Space_Client();
 	FAIL_IF(!space_client) return(false);
-	ClientItemPropertyBuilderClass info(space_client, (Unknown688830Item *)entry, Item, slot);	// NAME 1 [info]: neutral
+	ClientItemPropertyBuilderClass info(space_client, (InvDataPeekItem *)entry, Item, slot);	// NAME 1 [info]: neutral
 	UIItemExaminationPropertyRouterClass visitor(*Title, *Attributes, *Specials, *Options, *Description);	// NAME 1 [visitor]: neutral
 	info.Build(visitor);
 	Attributes->Rebuild();

@@ -20,7 +20,7 @@ FullScreenGadgetClass::~FullScreenGadgetClass()
 UIScutProxyGadgetClass::UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx) :
 	RObjProxyGadgetClass(robj, layer, mask),
 	Owner(owner),
-	BttnIdx(bttn_idx)
+	ButtonIndex(bttn_idx)
 {
 }
 
@@ -50,7 +50,7 @@ bool UIScutProxyGadgetClass::Unknown_2C(KernelEventClass *event, float x, float 
 
 void UIScutProxyGadgetClass::Set_Shortcut(GadgetClass *gadget)
 {
-	Owner->Unknown_611BD0(gadget, BttnIdx, CURRENT_GROUP, true);
+	Owner->Unknown_611BD0(gadget, ButtonIndex, CURRENT_GROUP, true);
 }
 
 

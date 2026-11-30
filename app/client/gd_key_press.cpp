@@ -31,7 +31,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 			Event.Flags ^= 0x1000;
 			Enable(false);
 		} else {
-			Unknown_66AB50();
+			Update_Text();
 		}
 		event->Key = 0;
 		event->Flags = 0;
@@ -47,7 +47,7 @@ bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		Enable(false);
 		return(false);
 	}
-	Unknown_66AB50();
+	Update_Text();
 	Unknown44 = Event.Flags;
 	return(false);
 }
@@ -117,9 +117,9 @@ void KeyPressGadget::Enable(bool on)
 		FAIL_IF(!Text && "KeyPressGadget::Set_Text() must be called first!") return;
 		Event = KernelEventClass();
 		Unknown44 = 0;
-		Unknown_66AB50();
+		Update_Text();
 	} else if (Text) {
-		Unknown_66AB50();
+		Update_Text();
 		Text->Set_Has_Focus(false);
 		Text = NULL;
 	}
@@ -141,7 +141,7 @@ void KeyPressGadget::Set_Text(const RefCountPtr<FontSys> &text)
 
 
 
-void KeyPressGadget::Unknown_66AB50()
+void KeyPressGadget::Update_Text()
 {
 	FAIL_IF(!Text) return;
 	Text->Set_Has_Focus(true);

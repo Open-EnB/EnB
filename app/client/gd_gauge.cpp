@@ -11,7 +11,7 @@
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp; declared as avatar.cpp does)
 
 // The longest sub-object name a gauge's format may give
-const int GAUGE_OBJ_NAME_SIZE = 32;	// NAME 1: neutral (D10): the asserts' 'size'
+const int GAUGE_OBJ_NAME_SIZE = 32;	// NAME 3 agree qwen+sonnet: neutral (D10): the asserts' 'size'
 
 // The texture's V offset at the value 1
 #define GAUGE_FULL_OFFSET 0.46f	// NAME 1: neutral (D10)
@@ -123,7 +123,7 @@ bool GaugeGadgetClass::Set_Value(float value)
 	if (Current.Value == value) {
 		return(false);
 	}
-	Current.Gauge->Unknown_4A13A0(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
+	Current.Gauge->Set_UV_Offset(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
 	Current.Value = value;
 	return(true);
 }
@@ -137,7 +137,7 @@ float GaugeGadgetClass::Force_Value(float value)
 		value = 1.0f;
 	}
 	if (Exists) {
-		Current.Gauge->Unknown_4A13A0(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
+		Current.Gauge->Set_UV_Offset(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
 	}
 	Current.Value = value;
 	return(value);
@@ -155,7 +155,7 @@ TrailGaugeGadgetClass::TrailGaugeGadgetClass(RenderObjClass *mesh, const char *f
 		obj_name[size] = 0;
 		sprintf(obj_name, format, 1);
 		G_ASSERT(!obj_name[size]);
-		RenderObjClass *robj = mesh->Get_Sub_Object_By_Name(obj_name);
+		RenderObjClass *robj = mesh->Get_Sub_Object_By_Name(obj_name);	// NAME 3 agree qwen+sonnet
 		if (robj) {
 			Unknown_496AE0(robj, true);
 			Trail.Gauge = new UVControllerClass(robj, 0, 0);
@@ -193,7 +193,7 @@ bool TrailGaugeGadgetClass::Set_Value(float value)
 			trail = 1.0f;
 		}
 		if (trail != Trail.Value) {
-			Trail.Gauge->Unknown_4A13A0(Vector2(0.0f, trail * GAUGE_FULL_OFFSET));
+			Trail.Gauge->Set_UV_Offset(Vector2(0.0f, trail * GAUGE_FULL_OFFSET));
 			Trail.Value = trail;
 		}
 	}
@@ -206,7 +206,7 @@ float TrailGaugeGadgetClass::Force_Value(float value)
 	value = GaugeGadgetClass::Force_Value(value);
 	if (Trail.Gauge) {
 		TrailAccel.Set(value, value, GAUGE_TRAIL_ACCEL);
-		Trail.Gauge->Unknown_4A13A0(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
+		Trail.Gauge->Set_UV_Offset(Vector2(0.0f, value * GAUGE_FULL_OFFSET));
 		Trail.Value = value;
 	}
 	return(value);

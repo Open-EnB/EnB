@@ -38,7 +38,7 @@ class UVControllerClass : public Unknown4A0FB0Class	// NAME 2 d24: class-from-fi
 public:
 	UVControllerClass(RenderObjClass *robj, int index, int stage);	// 0x4A1240 (MAPPER_ID_LINEAR_OFFSET)
 	virtual ~UVControllerClass();						// 0x4A1350 (deleting 0x4A1320)
-	void Unknown_4A13A0(const Vector2 &offset);			// 0x4A13A0 (the mapper's current UV offset)  // NAME 1 [offset]: what it sets
+	void Set_UV_Offset(const Vector2 &offset);			// 0x4A13A0 (the mapper's current UV offset)  // NAME 3 agree qwen+sonnet [offset 1 neutral]; was Unknown_4A13A0: what it sets
 };
 
 // A grid mapper's controller (table 0xAEAA24)

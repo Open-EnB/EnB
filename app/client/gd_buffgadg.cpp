@@ -16,10 +16,10 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
 
-static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 1: what 0x665F20 does with it
+static DurationClass PulseTime(30);	// 0xBE5FA0 (seconds; initialised by 0x665150): the last seconds of a buff pulse  // NAME 3 agree qwen+sonnet: what 0x665F20 does with it
 
 // 0x665180
-BuffDataClass::BuffDataClass() : IsPermanent(false), BuffRemovalTime(0)
+BuffDataClass::BuffDataClass() : IsPermanent(false), RemovalTime(0)
 {
 }
 
@@ -38,7 +38,7 @@ void BuffDataClass::Set_Is_Permanent(bool permanent)
 // 0x665360
 void BuffDataClass::Set_Buff_Removal_Time(const DurationClass &time)
 {
-	BuffRemovalTime = time;
+	RemovalTime = time;
 }
 
 // 0x665390
@@ -106,7 +106,7 @@ BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std
 }
 
 // The elements' order (0x667950): the active first, then the larger magnitude, the later expiry, the names
-struct BuffElementSortClass	// NAME 1: neutral (D10)
+struct BuffElementSortClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	bool operator()(const BuffElementStruct &a, const BuffElementStruct &b) const
 	{
@@ -158,7 +158,7 @@ BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, c
 	Unknown84(false),
 	Unknown_B8(0),
 	Unknown_BC(0),
-	Unknown_C4(""),
+	TooltipText(""),
 	Client(client)
 {
 	Unknown60 &= ~3;
@@ -168,9 +168,9 @@ BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, c
 	if (robj) {
 		robj->Add_Sub_Object(BuffCount.Peek());
 	}
-	Unknown_6661F0(info, DurationClass((unsigned int)Client->Unknown10BC));
+	Update_Info(info, DurationClass((unsigned int)Client->Unknown10BC));
 	Unknown_666570();
-	Set_Unknown14(Unknown_C4.c_str());
+	Set_Unknown14(TooltipText.c_str());
 }
 
 
@@ -186,14 +186,14 @@ BuffGadgetClass::~BuffGadgetClass()
 }
 
 // 0x665F20
-void BuffGadgetClass::Unknown_AC()
+void BuffGadgetClass::On_Frame_Update()
 {
 	float frame_time = (float)WW3D::Get_Frame_Time();
 	frame_time *= 0.001f;
 	DurationClass now((unsigned int)Client->Unknown10BC);
 	DurationClass left(0);
 	if (!Unknown_666470()) {
-		left = Info.BuffRemovalTime - now;
+		left = Info.RemovalTime - now;
 	}
 	if (!Info.IsPermanent && Unknown_B8 > Unknown_BC) {
 		Unknown_BC += frame_time;
@@ -218,27 +218,27 @@ void BuffGadgetClass::Unknown_AC()
 		Unknown_B8 = 0;
 		Unknown_BC = 0;
 	}
-	if (Unknown68 != NULL && Unknown74) {
-		Unknown6C += frame_time;
-		Unknown68->Unknown_4A13A0(Vector2(Unknown6C, 0));
+	if (UVController != NULL && Unknown74) {
+		ScrollTime += frame_time;
+		UVController->Set_UV_Offset(Vector2(ScrollTime, 0));
 	}
 }
 
 // 0x6661F0 exact via provisional site-local volatile read of was_permanent pinning ecx / edx at 0x66625E
 // 0x6661F0
-bool BuffGadgetClass::Unknown_6661F0(const BuffDataClass &info, const DurationClass &now)
+bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass &now)
 {
 	bool was_permanent = Info.IsPermanent;
 	unsigned int old_count = Info.Elements.size();
 	unsigned int count = info.Elements.size();
 	bool grew = count > old_count;
-	bool later = info.BuffRemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.BuffRemovalTime.Time > Info.BuffRemovalTime.Time;	// provisional (workflow.md 3.1.2): pins now -> edx, info low -> ecx at 0x66625E
+	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// provisional (workflow.md 3.1.2): pins now -> edx, info low -> ecx at 0x66625E
 	Info = info;
 	Unknown_666570();
 	if (!Unknown84) {
-		Set_Unknown14(Unknown_C4.c_str());
+		Set_Unknown14(TooltipText.c_str());
 	}
-	if (!was_permanent && Info.BuffRemovalTime != info.BuffRemovalTime) {
+	if (!was_permanent && Info.RemovalTime != info.RemovalTime) {
 		Unknown_B8 = 0;
 		Unknown_BC = 0;
 	}
@@ -271,10 +271,10 @@ bool BuffGadgetClass::Unknown_666470()
 	if (Info.IsPermanent) {
 		return false;
 	}
-	if (Info.BuffRemovalTime == 0) {
+	if (Info.RemovalTime == 0) {
 		return true;
 	}
-	return DurationClass((unsigned int)Client->Unknown10BC).Time > Info.BuffRemovalTime.Time;
+	return DurationClass((unsigned int)Client->Unknown10BC).Time > Info.RemovalTime.Time;
 }
 
 // 0x6664E0
@@ -290,7 +290,7 @@ void BuffGadgetClass::Unknown_6664E0(bool on)
 		} else {
 			Unknown2C_06 = false;
 			if (BuffInfo != NULL) {
-				Set_Unknown14(Unknown_C4.c_str());
+				Set_Unknown14(TooltipText.c_str());
 			}
 		}
 	}
@@ -299,33 +299,33 @@ void BuffGadgetClass::Unknown_6664E0(bool on)
 // 0x666570
 void BuffGadgetClass::Unknown_666570()
 {
-	Unknown_C4 = "";
+	TooltipText = "";
 	if (BuffInfo != NULL) {
-		Unknown_C4 += BuffInfo->ToolTip;
+		TooltipText += BuffInfo->ToolTip;
 	}
 	std::string type = Info.Get_Scrub_Type_Name();
 	if (type.length() != 0) {
-		if (Unknown_C4.length() != 0) {
-			Unknown_C4 += "\n";
+		if (TooltipText.length() != 0) {
+			TooltipText += "\n";
 		}
-		Unknown_C4 += std::string("(") + type + ")";
+		TooltipText += std::string("(") + type + ")";
 	}
 	unsigned int count = Info.Get_Element_Count();
 	for (unsigned int i = 0; i < count; i++) {
 		const BuffElementStruct &element = Info.Get_Element(i);
-		Unknown_C4 += "\n ";
+		TooltipText += "\n ";
 		if (element.IsActive) {
-			Unknown_C4 += '+';
+			TooltipText += '+';
 		} else {
-			Unknown_C4 += ' ';
+			TooltipText += ' ';
 		}
 		if (element.SourceEntity.length() == 0) {
-			Unknown_C4 += "(unknown)";
+			TooltipText += "(unknown)";
 		} else {
-			Unknown_C4 += element.SourceEntity;
+			TooltipText += element.SourceEntity;
 		}
-		Unknown_C4 += ": ";
-		Unknown_C4 += element.SourceObject;
+		TooltipText += ": ";
+		TooltipText += element.SourceObject;
 	}
 }
 

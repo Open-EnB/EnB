@@ -19,41 +19,41 @@ GadgetSlider::GadgetSlider(bool arg, LayerClass *layer) :
 	Thumb(NULL),
 	WheelRegion(NULL),
 	ThumbAnim(NULL),
-	Unknown80(0.0f),
+	ArrowSize(0.0f),
 	MinBoneIdx(-1),
 	MaxBoneIdx(-1),
 	IsHorizontal(false),
 	MinBonePos(0.0f, 0.0f, 0.0f),
 	MaxBonePos(0.0f, 0.0f, 0.0f),
-	UnknownA0(0.0f),
+	BarCenter(0.0f),
 	UnknownA4(0.0f,
 		0.0f),
 	UnknownAC(0.0f,
 		0.0f),
 	UnknownB4(0.0f),
 	UnknownB8(0.0f),
-	UnknownBC(0.0f),
+	TrackLength(0.0f),
 	UnknownC0(0.0f),
-	UnknownC4(0.0f),
+	MaxValue(0.0f),
 	UnknownC8(0.0f),
-	UnknownCC(0.0f),
-	UnknownD0(0.0f),
+	ThumbLength(0.0f),
+	ThumbTravel(0.0f),
 	Value(0.0f),
 	UnknownD8(0),
-	UnknownDC(0.0f),
-	UnknownE0(0),
-	UnknownE4(0),
+	ThumbPos(0.0f),
+	HoverPart(0),
+	PressedPart(0),
 	UnknownE8(0),
 	UnknownEC(0.0f),
 	UnknownF0(0.0f),
-	UnknownF4(0.0f),
-	UnknownF8(0.0f),
+	DragStartValue(0.0f),
+	DragOffset(0.0f),
 	UnknownFC(0),
-	Unknown100(0),
+	LastMoveTicks(0),
 	PressedObject(NULL),
 	Unknown108(false),
 	Unknown109(false),
-	Unknown10C(
+	WheelBox(
 		Vector3(0.0f,
 			0.0f, 0.0f),
 		Vector3(0.0f,
@@ -189,9 +189,9 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 
 	const AABoxClass &box = MinArrow->Get_Bounding_Box();
 	if (IsHorizontal) {
-		Unknown80 = box.Extent.X * 2.0f - Unknown_B8D440;
+		ArrowSize = box.Extent.X * 2.0f - Unknown_B8D440;
 	} else {
-		Unknown80 = box.Extent.Y * 2.0f - Unknown_B8D440;
+		ArrowSize = box.Extent.Y * 2.0f - Unknown_B8D440;
 	}
 
 	SliderObject = object;
@@ -209,9 +209,9 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 class GadgetSliderEvent  // NAME 5: the client's RTTI .?AVGadgetSliderEvent@@
 {
 public:
-	GadgetSliderEvent(int value) : Value(value) {}						// NAME 1 [value]: neutral
+	GadgetSliderEvent(int value) : Value(value) {}						// NAME 3 agree qwen+sonnet [value]: neutral
 
-	int Value;															// +0x00 (the slider's +0xD8)  // NAME 1: neutral (D10)
+	int Value;															// +0x00 (the slider's +0xD8)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h
@@ -228,7 +228,7 @@ extern const int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the ba
 // 0x6705A0: the thumb animation's frame (its length past the least), emitted out of line after 0x670440
 inline float GadgetSlider::Unknown_6705A0()
 {
-	float frame = UnknownCC - Unknown_B8D438;
+	float frame = ThumbLength - Unknown_B8D438;
 	return((frame > 0.0f) ? frame : 0.0f);
 }
 
@@ -245,12 +245,12 @@ void GadgetSlider::Unknown_8C(bool on)
 	if (UnknownC0 == UnknownC8) {
 		on = true;
 	}
-	if (UnknownBC < (float)(Unknown_B8D438 - Unknown_B8D43C)) {
+	if (TrackLength < (float)(Unknown_B8D438 - Unknown_B8D43C)) {
 		RenderObjGadgetClass::Unknown_8C(true);
 	} else {
 		RenderObjGadgetClass::Unknown_8C(on);
 	}
-	if (UnknownBC <= 0.0f) {
+	if (TrackLength <= 0.0f) {
 		on = true;
 	}
 	if (MaxArrow != NULL) {
@@ -268,12 +268,12 @@ bool GadgetSlider::Is_Over(float x, float y)
 	if (Thumb == NULL) {
 		return(false);
 	}
-	unsigned int last = Unknown100;
-	UnknownE0 = 0;
+	unsigned int last = LastMoveTicks;
+	HoverPart = 0;
 	UnknownEC = x * 640.0f - 320.0f;
 	UnknownF0 = (-480.0f * y) + 240.0f;
 	unsigned int now = Get_Milliseconds();
-	Unknown100 = now;
+	LastMoveTicks = now;
 	if (Unknown_BE5EB0.Key != 0x101 && Unknown_BE5EB0.Key != 0x102) {
 		if (!Unknown108) {
 			return(false);
@@ -290,30 +290,30 @@ bool GadgetSlider::Is_Over(float x, float y)
 		if (UnknownF0 > UnknownAC.Y) {
 			return(false);
 		}
-		Unknown100 = last;
+		LastMoveTicks = last;
 		if (IsHorizontal) {
 			if (UnknownEC < UnknownB4) {
-				UnknownE0 = 1;
-			} else if (UnknownEC < UnknownDC) {
-				UnknownE0 = 2;
-			} else if (UnknownEC < UnknownCC + UnknownDC && !Thumb->Is_Hidden()) {
-				UnknownE0 = 3;
+				HoverPart = 1;
+			} else if (UnknownEC < ThumbPos) {
+				HoverPart = 2;
+			} else if (UnknownEC < ThumbLength + ThumbPos && !Thumb->Is_Hidden()) {
+				HoverPart = 3;
 			} else if (UnknownEC < UnknownB8) {
-				UnknownE0 = 4;
+				HoverPart = 4;
 			} else {
-				UnknownE0 = 5;
+				HoverPart = 5;
 			}
 		} else {
 			if (UnknownF0 > UnknownB4) {
-				UnknownE0 = 1;
-			} else if (UnknownF0 > UnknownDC) {
-				UnknownE0 = 2;
-			} else if (UnknownF0 > UnknownDC - UnknownCC && !Thumb->Is_Hidden()) {
-				UnknownE0 = 3;
+				HoverPart = 1;
+			} else if (UnknownF0 > ThumbPos) {
+				HoverPart = 2;
+			} else if (UnknownF0 > ThumbPos - ThumbLength && !Thumb->Is_Hidden()) {
+				HoverPart = 3;
 			} else if (UnknownF0 > UnknownB8) {
-				UnknownE0 = 4;
+				HoverPart = 4;
 			} else {
-				UnknownE0 = 5;
+				HoverPart = 5;
 			}
 		}
 		if (Unknown_BE5F24 == this) {
@@ -325,10 +325,10 @@ bool GadgetSlider::Is_Over(float x, float y)
 		if (!Unknown_BE5F24->As_SlotDataGadget()) {
 			return(true);
 		}
-		if (Unknown_B8D444 + Unknown100 >= now) {
+		if (Unknown_B8D444 + LastMoveTicks >= now) {
 			return(true);
 		}
-		switch (UnknownE0) {
+		switch (HoverPart) {
 			case 1:
 			case 5:
 				return(true);
@@ -341,7 +341,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 		return(false);
 	}
 	const AABoxClass *pbox;
-	if (Unknown109) pbox = &Unknown10C; else pbox = &WheelRegion->Get_Bounding_Box();
+	if (Unknown109) pbox = &WheelBox; else pbox = &WheelRegion->Get_Bounding_Box();
 	const AABoxClass &box = *pbox;
 	if (UnknownEC < box.Center.X - box.Extent.X) {
 		return(false);
@@ -355,7 +355,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 	if (UnknownF0 > box.Center.Y + box.Extent.Y) {
 		return(false);
 	}
-	UnknownE0 = 6;
+	HoverPart = 6;
 	return(true);
 }
 
@@ -423,15 +423,15 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			Unknown_68();
 			delay = Unknown_B8D430;
-			UnknownE4 = UnknownE0;
+			PressedPart = HoverPart;
 			UnknownFC = now;
-			UnknownF4 = Value;
+			DragStartValue = Value;
 			if (IsHorizontal) {
-				UnknownF8 = UnknownEC - Thumb->Get_Position().X;
+				DragOffset = UnknownEC - Thumb->Get_Position().X;
 			} else {
-				UnknownF8 = UnknownF0 - Thumb->Get_Position().Y;
+				DragOffset = UnknownF0 - Thumb->Get_Position().Y;
 			}
-			switch (UnknownE4) {
+			switch (PressedPart) {
 				default:
 					FAIL_IF(PressedObject) {
 						PressedObject = NULL;
@@ -483,13 +483,13 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			return(true);
 		}
 
-		if (UnknownE4 == 3) {
+		if (PressedPart == 3) {
 			Unknown_670440();
 			return(true);
 		}
-		if (UnknownE4 == UnknownE0 && UnknownFC <= now) {
+		if (PressedPart == HoverPart && UnknownFC <= now) {
 			UnknownFC += delay;
-			switch (UnknownE0) {
+			switch (HoverPart) {
 				case 1:
 					Set_Value(Value - 1.0f, false);
 					break;
@@ -535,7 +535,7 @@ void GadgetSlider::Unknown_78()
 RenderObjClass *GadgetSlider::Unknown_24(Vector3 *position, float *frame, bool indicator)
 {
 	RefCountPtr<RenderObjClass> object;
-	int part = UnknownE0;
+	int part = HoverPart;
 	if (UnknownE8 == part) {
 		UnknownE8 = 0;
 	}
@@ -578,30 +578,30 @@ void GadgetSlider::Set_Range(float total, float page, bool a)
 			UnknownC0 = 0.0f;
 			UnknownC8 = 0.0f;
 			float least = Unknown_B8D438;
-			UnknownCC = MAX(UnknownBC, least);
+			ThumbLength = MAX(TrackLength, least);
 		} else if (page < 0.0001f) {
 			UnknownC8 = 0.0f;
 			UnknownC0 = total;
-			UnknownCC = Unknown_B8D438;
+			ThumbLength = Unknown_B8D438;
 		} else {
 			UnknownC0 = total;
 			UnknownC8 = page;
 			if (Unknown124) {
-				UnknownC4 = total + 1.0f;
+				MaxValue = total + 1.0f;
 			} else if (total >= page) {
-				UnknownC4 = total - page;
+				MaxValue = total - page;
 			} else {
-				UnknownC4 = 0.0f;
+				MaxValue = 0.0f;
 				UnknownC0 = page;
 			}
-			float thumb = page / UnknownC0 * UnknownBC;
+			float thumb = page / UnknownC0 * TrackLength;
 			float least = Unknown_B8D438;
 			if (thumb <= least) {
 				thumb = least;
 			}
-			UnknownCC = thumb;
+			ThumbLength = thumb;
 		}
-		UnknownD0 = WWMath::Max(0.0f, UnknownBC - UnknownCC);
+		ThumbTravel = WWMath::Max(0.0f, TrackLength - ThumbLength);
 		Unknown_8C(false);
 		Set_Value(Value, true);
 	}
@@ -612,8 +612,8 @@ void GadgetSlider::Set_Value(float val, bool arg2)
 {
 	if (val < 0.0f) {
 		val = 0.0f;
-	} else if (val > UnknownC4) {
-		val = UnknownC4;
+	} else if (val > MaxValue) {
+		val = MaxValue;
 	}
 	if (arg2 || Value != val) {
 		int index = (int)floor(val);
@@ -742,35 +742,35 @@ bool GadgetSlider::Unknown_66FD80(bool force)
 	MinBonePos = min_pos;
 	MaxBonePos = max_pos;
 	if (IsHorizontal) {
-		UnknownA0 = min_pos.Y;
-		UnknownA4.Set(WWMath::Min(min_pos.X, max_pos.X), min_pos.Y - Unknown80 * 0.5f);
-		UnknownAC.Set(WWMath::Max(min_pos.X, max_pos.X), Unknown80 * 0.5f + UnknownA0);
-		UnknownB4 = UnknownA4.X + Unknown80;
-		UnknownB8 = UnknownAC.X - Unknown80;
-		UnknownBC = UnknownB8 - UnknownB4;
-		if (UnknownBC < 1.0f) {
-			float mid = UnknownB4 - UnknownBC * 0.5f;
-			UnknownBC = 0.0f;
+		BarCenter = min_pos.Y;
+		UnknownA4.Set(WWMath::Min(min_pos.X, max_pos.X), min_pos.Y - ArrowSize * 0.5f);
+		UnknownAC.Set(WWMath::Max(min_pos.X, max_pos.X), ArrowSize * 0.5f + BarCenter);
+		UnknownB4 = UnknownA4.X + ArrowSize;
+		UnknownB8 = UnknownAC.X - ArrowSize;
+		TrackLength = UnknownB8 - UnknownB4;
+		if (TrackLength < 1.0f) {
+			float mid = UnknownB4 - TrackLength * 0.5f;
+			TrackLength = 0.0f;
 			UnknownB4 = mid;
 			UnknownB8 = mid;
 		}
-		MinArrow->Set_Position(Vector3(UnknownB4 - Unknown80, UnknownA0, 0.0f));
-		MaxArrow->Set_Position(Vector3(UnknownB8 + Unknown80, UnknownA0, 0.0f));
+		MinArrow->Set_Position(Vector3(UnknownB4 - ArrowSize, BarCenter, 0.0f));
+		MaxArrow->Set_Position(Vector3(UnknownB8 + ArrowSize, BarCenter, 0.0f));
 	} else {
-		UnknownA0 = min_pos.X;
-		UnknownA4.Set(min_pos.X - Unknown80 * 0.5f, WWMath::Min(min_pos.Y, max_pos.Y));
-		UnknownAC.Set(Unknown80 * 0.5f + UnknownA0, WWMath::Max(min_pos.Y, max_pos.Y));
-		UnknownB4 = UnknownAC.Y - Unknown80;
-		UnknownB8 = UnknownA4.Y + Unknown80;
-		UnknownBC = UnknownB4 - UnknownB8;
-		if (UnknownBC < 1.0f) {
-			float mid = UnknownBC * 0.5f + UnknownB4;
-			UnknownBC = 0.0f;
+		BarCenter = min_pos.X;
+		UnknownA4.Set(min_pos.X - ArrowSize * 0.5f, WWMath::Min(min_pos.Y, max_pos.Y));
+		UnknownAC.Set(ArrowSize * 0.5f + BarCenter, WWMath::Max(min_pos.Y, max_pos.Y));
+		UnknownB4 = UnknownAC.Y - ArrowSize;
+		UnknownB8 = UnknownA4.Y + ArrowSize;
+		TrackLength = UnknownB4 - UnknownB8;
+		if (TrackLength < 1.0f) {
+			float mid = TrackLength * 0.5f + UnknownB4;
+			TrackLength = 0.0f;
 			UnknownB4 = mid;
 			UnknownB8 = mid;
 		}
-		MinArrow->Set_Position(Vector3(UnknownA0, UnknownB4 + Unknown80, 0.0f));
-		MaxArrow->Set_Position(Vector3(UnknownA0, UnknownB8 - Unknown80, 0.0f));
+		MinArrow->Set_Position(Vector3(BarCenter, UnknownB4 + ArrowSize, 0.0f));
+		MaxArrow->Set_Position(Vector3(BarCenter, UnknownB8 - ArrowSize, 0.0f));
 	}
 	Unknown_8C(false);
 	Set_Range(UnknownC0, UnknownC8, true);
@@ -781,7 +781,7 @@ bool GadgetSlider::Unknown_66FD80(bool force)
 void GadgetSlider::Unknown_670230(const AABoxClass &box, bool force)
 {
 	Unknown109 = true;
-	Unknown10C = box;
+	WheelBox = box;
 	Unknown_66FD80(force);
 }
 
@@ -855,40 +855,40 @@ void GadgetSlider::Unknown_670300()
 
 	Thumb->Set_Animation(ThumbAnim.Peek(), Unknown_6705A0(), 0);
 	float offset;
-	if (UnknownC4 > 0.0f) {
-		offset = Value / UnknownC4 * UnknownD0;
+	if (MaxValue > 0.0f) {
+		offset = Value / MaxValue * ThumbTravel;
 	} else {
 		offset = 0.0f;
 	}
 	if (IsHorizontal) {
-		UnknownDC = offset + UnknownB4;
-		Thumb->Set_Position(Vector3(UnknownDC, UnknownA0, 0.0f));
+		ThumbPos = offset + UnknownB4;
+		Thumb->Set_Position(Vector3(ThumbPos, BarCenter, 0.0f));
 	} else {
-		UnknownDC = UnknownB4 - offset;
-		Thumb->Set_Position(Vector3(UnknownA0, UnknownDC, 0.0f));
+		ThumbPos = UnknownB4 - offset;
+		Thumb->Set_Position(Vector3(BarCenter, ThumbPos, 0.0f));
 	}
 }
 
 // @0x670440
 void GadgetSlider::Unknown_670440()
 {
-	if (UnknownD0 > 0.0001f) {
-		if (UnknownE0 == 0 && (UnknownEC < UnknownA4.X - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.X < UnknownEC
+	if (ThumbTravel > 0.0001f) {
+		if (HoverPart == 0 && (UnknownEC < UnknownA4.X - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.X < UnknownEC
 			|| UnknownF0 < UnknownA4.Y - Unknown_B8D448 || Unknown_B8D448 + UnknownAC.Y < UnknownF0)) {
-			Set_Value(UnknownF4, false);
+			Set_Value(DragStartValue, false);
 			return;
 		}
 		float pos;
 		if (IsHorizontal) {
-			pos = (UnknownEC - UnknownF8) - UnknownB4;
+			pos = (UnknownEC - DragOffset) - UnknownB4;
 		} else {
-			pos = UnknownB4 - (UnknownF0 - UnknownF8);
+			pos = UnknownB4 - (UnknownF0 - DragOffset);
 		}
 		if (pos < 0.0001f) {
 			Set_Value(0.0f, false);
 			return;
 		}
-		Set_Value(pos / UnknownD0 * UnknownC4, false);
+		Set_Value(pos / ThumbTravel * MaxValue, false);
 		return;
 	}
 	Set_Value(0.0f, false);

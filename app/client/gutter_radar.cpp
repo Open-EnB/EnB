@@ -35,21 +35,21 @@ GutterRadarClass::GutterRadarClass(SpaceClientClass *client, const RefCountPtr<S
 	Client(client),
 	Scene(scene),
 	Reticle08(NULL),
-	Reticle0C(NULL),
+	SecondaryReticle(NULL),
 	Position(0.0f, 0.0f, 0.0f),
 
 	Size(0.0f),
 	MouseTarget(NULL)
 {
 	Reticle08 = new TargetReticleClass(Client, scene, 0x1C, false);
-	Reticle0C = new TargetReticleClass(Client, scene, 0x1A, true);
+	SecondaryReticle = new TargetReticleClass(Client, scene, 0x1A, true);
 }
 
 // @0x7B6D80
 GutterRadarClass::~GutterRadarClass()
 {
 	delete Reticle08;
-	delete Reticle0C;
+	delete SecondaryReticle;
 }
 
 
@@ -108,7 +108,7 @@ void GutterRadarClass::Set_Targets(ClientObjectClass *first, ClientObjectClass *
 			LayerClass(Client->MainView->Unknown_64(), (CameraClass *)Client->MainView->Unknown_7C()));
 	}
 	Reticle08->Set_Client_Object(first);
-	Reticle0C->Set_Client_Object(second);
+	SecondaryReticle->Set_Client_Object(second);
 }
 
 
@@ -145,8 +145,8 @@ void GutterRadarClass::Update(RadarSystemDataCacheClass *entry)
 	float icon_scale = Get_Icon_Scale(pos, radius); float scale = gdata->Update(Position, Size, on_screen, Scene, icon_scale);
 	if (co == Reticle08->Peek_Client_Object()) {
 		Reticle08->Update(Position, Size);
-	} else if (co == Reticle0C->Peek_Client_Object()) {
-		Reticle0C->Update(Position, Size);
+	} else if (co == SecondaryReticle->Peek_Client_Object()) {
+		SecondaryReticle->Update(Position, Size);
 	}
 	if (MouseTarget) {
 		MouseTarget->Test(gdata, Position, Size, scale);

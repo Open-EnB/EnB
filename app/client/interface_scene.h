@@ -26,10 +26,10 @@ class RenderObjClass;
 class RenderInfoClass;
 class InterfaceStaticSortListClass;
 
-class InterfaceSceneClass : public SimpleSceneClass  // NAME 2 d24: class-from-file (D24) for app\client\interface_scene.cpp
+class InterfaceSceneClass : public SimpleSceneClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\interface_scene.cpp
 {
 public:
-	InterfaceSceneClass();									// 0x6DA4D0
+	InterfaceSceneClass();									// 0x6DA4D0	// NAME 3 agree qwen+sonnet
 	virtual ~InterfaceSceneClass();							// 0x6DA5C0 (scalar deleting 0x6DA590)
 
 	virtual int Get_Scene_ID(void) const { return(SCENE_ID_LAST + 1); }	// 0x6DA570 (0x10000)
@@ -38,15 +38,15 @@ public:
 	virtual void Remove_Render_Object(RenderObjClass *obj);	// 0x6DA680
 	virtual void Visibility_Check(CameraClass *camera);		// 0x6DA6B0 (the PIP scenes' budget to the LOD optimizer's cost)
 
-	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x6DA6F0 (UIViewClass's 0x65B7A0)  // NAME 1: the sort list's
-	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x6DA730 (UIViewClass's 0x65B7E0)  // NAME 1: the sort list's
+	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x6DA6F0 (UIViewClass's 0x65B7A0)  // NAME 3 agree qwen+sonnet: the sort list's
+	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x6DA730 (UIViewClass's 0x65B7E0)  // NAME 3 agree qwen+sonnet: the sort list's
 	void Render_With_PIP_Scenes(const RefCountPtr<CameraClass> &camera);	// 0x6DA760 (UIViewClass::Render and the main view's 0x50D520 pass their +0x20 camera)  // NAME 2: after the assert's InsideRenderWithPIPScenes
 
 protected:
 	virtual void Customized_Render(RenderInfoClass &rinfo);	// 0x6DA880 (FAIL_IF '!InsideRenderWithPIPScenes'; only outside the sort list's render)
 
 public:
-	bool InsideSortListRender;								// +0x98 (set while the sort list draws: the scene's own render skips)  // NAME 1: neutral
+	bool InsideSortListRender;								// +0x98 (set while the sort list draws: the scene's own render skips)  // NAME 3 agree qwen+sonnet: neutral
 	bool InsideRenderWithPIPScenes;							// +0x99  // NAME 2: the assert's
 	InterfaceStaticSortListClass *SSL;						// +0x9C (the asserts' 'ssl')  // NAME 2: the asserts'
 };

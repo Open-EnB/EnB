@@ -434,7 +434,7 @@ void ShortcutGadgetsInterface::Init_Name(ClientClass *client)
 		FAIL_IF(!client) return;
 		ClientObjectClass *avatar = client->Get_Avatar();
 		if (avatar) {
-			avatar->Unknown_6FF7A0(Name);
+			avatar->Get_Display_Name(Name);
 		} else {
 			Name = "";
 		}

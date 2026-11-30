@@ -191,7 +191,7 @@ public:
 	int Unknown_6FFF50();								// 0x6FFF50 (co.cpp)
 	bool Unknown_700400();								// 0x700400 (co.cpp)
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
-	void Unknown_6FF7A0(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 1 [text]: neutral
+	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral
 	RenderObjClass *Get_Render_Object();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Unknown_6F5DC0();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)
 	void Set_Decal_Name(std::string name) { DecalName = name; }	// 0x736140 (out of line in cpacket.cpp's object, after NAME_DECAL 178, its only caller)  // NAME 2: what it does
@@ -313,8 +313,8 @@ public:
 	int Unknown154;										// +0x154
 	RefCountPtr<RenderObjClass> Unknown158[6];			// +0x158 the models 0x6F3810 hangs on the ~FL ~FR ~BL ~BR ~FL ~FR bones (the constructor's vector constructor 0x5464F0 / 0x4740B0)
 	bool Unknown170;									// +0x170
-	float Unknown174;									// +0x174 (0x700820 sets 2.0f)
-	Vector3 Unknown178;									// +0x178 (0x700820)
+	float MaskTimer;									// +0x174 (0x700820 sets 2.0f)	// NAME 3 agree qwen+sonnet; was Unknown174
+	Vector3 MaskedColor;									// +0x178 (0x700820)	// NAME 3 agree qwen+sonnet; was Unknown178
 	bool Unknown184;									// +0x184 (the constructor's 1; 0x7009A0's state)
 	char Unknown185[0x188 - 0x185];						// +0x185 (CREATE allocates 0x188 bytes)
 };

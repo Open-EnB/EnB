@@ -45,13 +45,13 @@ public:
 	RefCountPtr<FontSys> NameLabel;					// +0x1C ('RADAR_NAME'; target_reticle.cpp 0x7C5690: the label it places its text under)  // NAME 2: what it holds
 	RefCountPtr<FontSys> GuildLabel;				// +0x20 (target_reticle.cpp 0x7C5690: used instead of +0x1C when its +0x300 is set)  // NAME 2: what it holds
 	bool OnScreen;									// +0x24  // NAME 2: 0x7B5BF0's on_screen
-	UserClickIndicatorClass *Indicator;				// +0x28  // NAME 2: what it holds
+	UserClickIndicatorClass *ClickIndicator;				// +0x28  // NAME 3 agree qwen+sonnet; was Indicator: what it holds
 
 private:
 	void Update_Name_Label(ClientObjectClass *co);	// 0x7B50D0  // NAME 2: what it does
 	void Update_Guild_Label(ClientObjectClass *co);	// 0x7B54E0  // NAME 2: what it does
-	void Remove_Labels_From_Scene();				// inlined in 0x7B57D0, 0x7B5A60, 0x7B5FF0 and 0x7B63C0  // NAME 2: what it does
-	void Update_Labels();							// 0x7B63C0  // NAME 2: what it does
+	void Remove_Labels();				// inlined in 0x7B57D0, 0x7B5A60, 0x7B5FF0 and 0x7B63C0  // NAME 3 agree qwen+sonnet; was Remove_Labels_From_Scene: what it does
+	void Update_Labels();							// 0x7B63C0  // NAME 3 agree qwen+sonnet: what it does
 };
 
 #endif //__GUTTER_DATA_H

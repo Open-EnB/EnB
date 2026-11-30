@@ -726,7 +726,7 @@ void UIFriendsClass::Unknown_591EE0()
 	}
 	cpanel->Unknown_5658B0(friend_info->Name.c_str());
 	sclient->Unknown_744E70(true);
-	cpanel->Unknown_541930();
+	cpanel->Bring_To_Front();
 }
 
 // 0x592090

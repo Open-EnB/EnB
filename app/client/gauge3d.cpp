@@ -15,7 +15,7 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 	Direction(direction),
 	Flags(flags),
 	Dirty(true),
-	Speed(speed * 0.001f),
+	Rate(speed * 0.001f),
 	Value(),
 	Position(&rect.X),
 	Size(&rect.Z),
@@ -163,7 +163,7 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 // NOT EXACT: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them
 Gauge3DClass::Gauge3DClass(const Gauge3DClass &src) :
 	DynamicMeshClass(src),
-	Speed(src.Speed),
+	Rate(src.Rate),
 	Size(src.Size)
 {
 	G_ASSERT(0);
@@ -311,7 +311,7 @@ void Gauge3DClass::Set_Value(float value)
 
 void Gauge3DClass::Set_Target(float value)
 {
-	Value.Set_Target(WWMath::Clamp(value, 0.0f, 1.0f), Speed);
+	Value.Set_Target(WWMath::Clamp(value, 0.0f, 1.0f), Rate);
 }
 
 
