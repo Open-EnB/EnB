@@ -84,9 +84,9 @@ void GadgetSlider::Unknown_66E3A0()
 }
 
 
-bool Adjust_Sort_Level(RenderObjClass *robj, int delta, RenderObjClass *base_robj);
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);
+#include "..\shared\ro_funcs.h"
+
+
 
 extern const int Unknown_B8D440;	// 0xB8D440 (2, .rdata: read by fisub, not folded: defined at the end of the file)  // NAME 1: neutral
 
@@ -214,9 +214,9 @@ public:
 	int Value;															// +0x00 (the slider's +0xD8)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h
-unsigned int Get_Milliseconds();										// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
-extern KernelEventClass Unknown_BE5EB0;								// 0xBE5EB0 (gadget.cpp's: the last input event)  // NAME 1: neutral (D10)
+
+#include "..\shared\auxdata\unknown_root.h"
+#include "gadget.h"
 
 extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral
 extern const int Unknown_B8D434;	// 0xB8D434 (100: the repeat delay, ms)  // NAME 1: neutral

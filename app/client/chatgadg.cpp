@@ -23,7 +23,7 @@
 #include "..\shared\unknown_8b4560.h"
 
 #define NUM_QUICK_MESSAGES 9	// the FAIL_IFs' constant (the keys 'Save / Send Quick Message 1..9')
-extern const int Unknown_B08CA8;	// 0xB08CA8 (0x40: StringEditClass's enter flag; the text gadgets' constants, textgadg.h)  // NAME 1: neutral (D10), as ui_log.cpp
+#include "textgadg.h"
 // The 'chatgadg' module's control keys (ControlKeysManager): the dynamic initialiser 0x65BEA0, atexit 0x65BF60
 static std::string ModuleName("chatgadg");	// 0xBE5E78  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 

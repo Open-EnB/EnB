@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 #include "..\kernel\kernel.h"
 
-bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's, as ctrngadg.cpp declares it)  // NAME 1 [button, arg]: neutral
+#include "..\input\input.h"
 
 
 

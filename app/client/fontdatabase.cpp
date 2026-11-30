@@ -9,11 +9,11 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\inisup.h"
 
-class WW3D  // NAME 5: WW3D2's class (ww3d.h), declared here for the one call
-{
-public:
-	static void Get_Device_Resolution(int &set_w, int &set_h, int &get_bits, bool &get_windowed);	// 0x9178F0
-};
+#include "..\..\ww3d2\ww3d.h"
+
+
+
+
 
 #include "option.h"														// OptionClass, option.cpp's object at 0xBE8B38 (D107)
 

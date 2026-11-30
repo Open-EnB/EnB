@@ -28,7 +28,7 @@
 #include "env_map_manager.h"
 #include "..\packets\pkcolorization.h"
 #include "time_mgr.h"
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // 0xB9CD28: the default skeletons by gender (0x781D10, 0x7826A0)
 static const char *Unknown_B9CD28[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9CD28]: neutral (D10)
@@ -40,15 +40,15 @@ static const char *Unknown_B9CD38[5] = { "T", "J", "P", "L", "R" };	// NAME 1 [U
 // 0xB9CD44: the eye sides (0x7804A0)
 static const char *Unknown_B9CD44[2] = { "L", "R" };	// NAME 1 [Unknown_B9CD44]: neutral (D10)
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// NAME 3 agree qwen+sonnet [robj]
-void Unknown_496DB0(RenderObjClass *robj);
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index	// NAME 3 agree qwen+sonnet [texture, robj, stage]; was unknown
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)	// 0x496DB0 (ro_funcs: every LOD to its last, the sub-objects too)
+#include "..\shared\ro_funcs.h"
+
+
+
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): the avatar's models
 // (body 0x77E9D0, head 0x77F000, weapon 0x77E0E0, accessory 0x77F960) load overbright (MODULATE2X), as FE_ROOM does
 static inline NLPClass *NLP_Of(AvatarClass *avatar) { return(avatar->PlayerNLP); } // NAME 1: neutral (D10)
-void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *env_maps,
-	const Vector3 *skin);	// 0x80FCE0 (shiputils.cpp)
+#include "shiputils.h"
+
 
 // 0x77B760: a count from first, one more while Random(0, 1000) * 0.001 stays at or above 0.7, up to last (0x781EA0
 // inlines it for the breathe animation's number); the client emits it first in the object: interim placement (D137)

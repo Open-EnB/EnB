@@ -13,6 +13,8 @@ class SphereClass;
 class Vector3;
 
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (cdecl): the texture onto the mesh's stage index  // NAME 3 agree qwen+sonnet [robj, Unknown_495FD0 1 neutral, tex 1 neutral, stage 1 neutral]: neutral (D10)
+TextureClass *Unknown_4960C0(RenderObjClass *robj, int index);	// 0x4960C0: the mesh's texture out of the material's table at index  // NAME 3 agree qwen+sonnet [robj, Unknown_4960C0 1 neutral, index 1 neutral]: neutral (D10)
+bool Unknown_496110(RenderObjClass *robj, float r, float g, float b);	// 0x496110 (cdecl): a model's highlight (1, 0.6, 0; 1, 1, 1 to reset), through the sub-objects  // NAME 3 agree qwen+sonnet [robj, Unknown_496110 1 neutral, r 1 neutral, g 1 neutral, b 1 neutral]: neutral (D10)
 bool Unknown_496240(RenderObjClass *robj, float opacity);	// 0x496240 (over the sub-objects)  // NAME 3 agree qwen+sonnet [opacity, Unknown_496240 1 neutral, robj 1 neutral]: neutral (D10)
 bool Unknown_496490(RenderObjClass *robj, bool half);	// 0x496490 (cdecl: 0x55E070 highlights the avatar under the pointer)  // NAME 1 [Unknown_496490, robj, half]: neutral (D10)
 bool Unknown_496620(RenderObjClass *robj);	// 0x496620  // NAME 3 agree qwen+sonnet [robj, Unknown_496620 1 neutral]: neutral (D10)

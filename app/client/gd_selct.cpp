@@ -15,9 +15,9 @@
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
 
-extern const int Unknown_B08C98;			// 0xB08C98 (4: StringEditClass's digits; textgadg.h's flag constants)  // NAME 1: neutral (D10), as ui_log.cpp
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40: enter)  // NAME 1: neutral (D10), as ui_log.cpp
-extern const int Unknown_B08CAC;			// 0xB08CAC (0x80)  // NAME 1: neutral (D10), as textgadg.h
+#include "textgadg.h"
+
+
 
 
 SelectGadgetClass::SelectGadgetClass(UIViewClass *view, int max) :

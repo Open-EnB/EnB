@@ -8,7 +8,7 @@
 #include "..\..\ww3d2\ww3d.h"
 // (no permstr.h: 0x669F60 follows this object's code and opens gd_inv_slider.cpp's object)
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp; declared as avatar.cpp does)
+#include "..\shared\ro_funcs.h"
 
 // The longest sub-object name a gauge's format may give
 const int GAUGE_OBJ_NAME_SIZE = 32;	// NAME 3 agree qwen+sonnet: neutral (D10): the asserts' 'size'

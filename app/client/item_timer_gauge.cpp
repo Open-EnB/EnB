@@ -2,7 +2,7 @@
 #include "item_timer_gauge.h"
 #include "rendobj.h"
 #include "assetmgr.h"
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);
+#include "..\shared\ro_funcs.h"
 #include "matrix3d.h"
 #include "..\shared\g_assert.h"
 

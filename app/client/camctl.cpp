@@ -4,7 +4,7 @@
 #include "camctl.h"
 #include "..\shared\g_assert.h"
 
-bool Unknown_42EC60(int key, int unknown2);	// 0x42EC60 (input.cpp: the keyboard's slot +0x0C, a key held)  // NAME 3 agree qwen+sonnet [key, Unknown_42EC60 1 neutral, unknown2 1 neutral]: as input.cpp's / was unknown1
+#include "..\input\input.h"
 
 
 

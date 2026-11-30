@@ -8,9 +8,9 @@
 #include "..\shared\g_assert.h"
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (0xBFAE3C - 0xBFAE40, read inline)
 #include "..\shared\auth_product.h"
-bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
-bool Unknown_42EE90();												// 0x42EE90 (input.cpp: the window has the focus)
-void Unknown_42ED20(float x, float y);								// 0x42ED20 (input.cpp: the pointer placed, 0..1)  // NAME 1 [x, y]: input.h's
+#include "..\input\input.h"
+
+
 
 
 #include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
@@ -41,7 +41,7 @@ void Unknown_42ED20(float x, float y);								// 0x42ED20 (input.cpp: the pointe
 
 
 
-extern unsigned int Unknown_BE5F34;										// 0xBE5F34 (gadget.cpp's: the event mask)  // NAME 1: neutral (D10)
+#include "gadget.h"
 
 // A value set for a scope and restored after it (the slot calls run with 0xBE5F34 set to 1)
 template <class T> class CtrnValueHolderClass	// NAME 1: neutral (D10)

@@ -4,15 +4,15 @@
 #include "font32bit.h"
 #include "..\shared\g_assert.h"
 
-// local_interface_sort.cpp's sort object (8 bytes; constructor 0x6E0E80 over an interface, destructor 0x6E18B0), as intrface.cpp's
-class LocalInterfaceSort  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	LocalInterfaceSort(InterfaceClass *iface);		// 0x6E0E80  // NAME 3 agree qwen+sonnet [iface]: neutral
-	~LocalInterfaceSort();							// 0x6E18B0
+#include "local_interface_sort.h"
 
-	char Unknown00[8];
-};
+
+
+
+
+
+
+
 
 #include "..\shared\unknown_4a1590.h"
 

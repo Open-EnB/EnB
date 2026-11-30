@@ -9,7 +9,7 @@
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 
 static Vector3 Offset_Scale(50.0f, 1.25f, 1.25f);	// NAME 3 agree qwen+sonnet; was Unknown_BE8688: neutral (D10): the offset's scale (initialiser 0x7934F0)
 static float Angle_Spread = 0.3f * WWMATH_PI;		// NAME 3 agree qwen+sonnet; was Unknown_B04CBC: neutral (D10): the angle's spread (54 degrees)

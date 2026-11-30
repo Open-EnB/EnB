@@ -19,7 +19,7 @@
 #include "..\..\ww3d2\camera.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
+#include "..\main\unknown_4441e0.h"
 
 // 0xB78CD4: the mesh's camera bone for each view (a fifth, empty entry follows the four)
 static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1: what it holds

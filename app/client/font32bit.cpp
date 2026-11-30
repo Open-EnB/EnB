@@ -5,11 +5,11 @@
 #include "..\..\wwmath\vector2i.h"
 #include <string.h>
 
-class WW3D  // NAME 5: WW3D2's class (ww3d.h), declared here for the one call (as fontdatabase.cpp does)
-{
-public:
-	static void Get_Device_Resolution(int &set_w, int &set_h, int &get_bits, bool &get_windowed);	// 0x9178F0
-};
+#include "..\..\ww3d2\ww3d.h"
+
+
+
+
 
 
 Font32Bit::Font32Bit(const char * font_name, int spacing, float scale) :

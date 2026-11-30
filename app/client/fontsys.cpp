@@ -315,7 +315,7 @@ void FontSys::Unknown_6D6390()
 
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): the frame time is
 // WW3D::Get_Frame_Time() (the client reads the two statics inline).
-extern Unknown_6BCFB0Class *TheFontSoundManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10): FontSys's sounds (main_client.cpp declares it so)
+
 
 // 0x6D5F40: the shader for Info.BlendType[FontIndex]; every case ends with no depth writes and an always-pass compare
 void FontSys::Unknown_6D5F40(ShaderClass &shader)

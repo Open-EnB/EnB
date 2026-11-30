@@ -14,7 +14,7 @@
 #include "wwaudio.h"
 #include <stdlib.h>
 #include "..\shared\px.h"
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
+#include "..\dbgmgr\dbgmgr.h"
 #include "..\packets\pkitemba.h"
 // Exact with Vector2 members at +0x10D4 / +0x10DC / +0x10E4 / +0x1110 (the member stores' order) and eight dead reads at the 'Null Item' statement (D272: five inside the full expression, three after it; they give the client's inline state: the 'Null Item' string's assign and _Tidy and the node's constructor out of line, the two "" strings inline)
 // 0x726100

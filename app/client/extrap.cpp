@@ -7,8 +7,8 @@
 #include "sclient.h"
 #include <math.h>
 
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
+
 
 
 

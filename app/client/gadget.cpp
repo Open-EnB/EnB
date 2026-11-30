@@ -25,7 +25,7 @@ static char LastTooltipName[32];			// 0xBE5EC4 (0x65F340: the last tooltip name)
 static int Unknown_BE5F38;				// 0xBE5F38 (0x65F340: its count)  // NAME 1: neutral (D10)
 #include "..\shared\auth_product.h"
 static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 as the client's .data: above every key code the key lists match)  // NAME 1: neutral (D10)
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\dbgmgr\dbgmgr.h"
 
 #include "user_click_indicator.h"	// UserClickIndicatorClass (0x6B3A90-0x6B4470)
 
@@ -40,20 +40,20 @@ void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0
 
 
 // the input (input.cpp's neighbourhood, cdecl)
-bool Unknown_42EA80(KernelEventClass *event);						// 0x42EA80 (the queue's next event, kept)  // NAME 3 agree qwen+sonnet [event]: neutral
-void Unknown_42E8A0(KernelEventClass *event);						// 0x42E8A0 (taken)  // NAME 3 agree qwen+sonnet [event]: neutral
-void Unknown_42ECF0(float *x, float *y);							// 0x42ECF0 (the pointer's position, 0..1)  // NAME 1 [x, y]: as scriptedmovie.cpp's
-bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a button down)  // NAME 1 [button, arg]: neutral
-unsigned int Get_Milliseconds();										// (unknown_root.h's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\input\input.h"
+
+
+
+#include "..\shared\auxdata\unknown_root.h"
 KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
 
 // ro_funcs.cpp's (cdecl)
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);					// 0x4960C0  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: neutral
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (a model's highlight)  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_avsel.cpp's
-bool Unknown_496620(RenderObjClass *robj);							// 0x496620  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0  // NAME 3 agree qwen+sonnet [robj 3 agree, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"
+
+
+
+
+
 
 // local_interface_sort.cpp's sort object over a model (constructor 0x6E1730, destructor 0x6E18B0)
 #include "local_interface_sort.h"	// InterfaceSortClass (0x6E0E80-0x6E18B0) and the windows' scope 0x541980

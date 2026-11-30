@@ -18,10 +18,10 @@
 #include "matrix3d.h"
 
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 1 [a, b, c]: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// ro_funcs.cpp's
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
-unsigned int Get_Milliseconds();	// (unknown_root.h's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\ro_funcs.h"
+
+
+#include "..\shared\auxdata\unknown_root.h"
 
 static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort level  // NAME 3 agree qwen+sonnet; was Unknown_B9E934: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)

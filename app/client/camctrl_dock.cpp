@@ -15,7 +15,7 @@
 #include <ctype.h>
 #include "..\shared\auth_product.h"
 #include "..\shared\unknown_4a1590.h"
-extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 
 static float Default_Speed = 0.4f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AF0: neutral (D10): dock.ini's Speed default
 static float Default_Lead = 1000.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF4: neutral (D10): EnterLead / ExitLead default

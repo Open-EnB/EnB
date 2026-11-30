@@ -20,8 +20,8 @@
 
 
 
-bool Adjust_Sort_Level(RenderObjClass *robj, int arg, RenderObjClass *model);	// 0x4967F0 (gadget.cpp declares it the same)  // NAME 3 agree qwen+sonnet [robj 3 agree, arg 1 neutral, model 1 neutral]; was Unknown_4967F0: neutral
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (gadget.cpp declares it the same)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"
+
 
 MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
 	PIPSceneClass(client),

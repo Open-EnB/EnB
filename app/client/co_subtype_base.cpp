@@ -2,7 +2,7 @@
 #include "co_subtypes.h"
 #include "client.h"
 
-extern int Frame_Toggle;	// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): SpaceClientClass::Do_Frame's frame toggle (sclient.cpp)
+#include "..\shared\observer.h"
 
 // 0x70DBC0
 ClientProximityObjectClass::ClientProximityObjectClass(ClientClass *client, int type, unsigned id) :

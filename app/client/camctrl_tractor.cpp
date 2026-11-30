@@ -9,7 +9,7 @@
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 
 static float AngleSpread = 45.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B05198: neutral (D10): the angle's spread (degrees)
 static float Unknown_B0519C = -3.0f;			// NAME 1: neutral (D10): the offset along the line, in 0x79B6B0's distances

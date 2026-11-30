@@ -5,14 +5,14 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\ww3d2\render2d.h"
-unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (unknown_root.h's, not included: the client's object opens with no _PermStringInit)	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\auxdata\unknown_root.h"
 #include "mss.h"
 #include <string.h>
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC (P-H12-3)
 
 

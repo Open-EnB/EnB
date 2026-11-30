@@ -8,7 +8,7 @@
 #include "random.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"
 static float Unknown_B04FF8 = 4.0f;				// NAME 1: neutral (D10): 0x795C80's
 
 // @0x795900

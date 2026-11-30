@@ -6,17 +6,17 @@
 // The asserts name DeltaClass::Is_Valid(), not declared in delta.h (a declaration there moves aux_roots.cpp's pad window: interim, D137)
 #define Is_Valid() Unknown70
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it
-// unknown_7294d0.cpp's (0x7294D0 / 0x729770; that file has no header yet)
-struct LegoModelInfoStruct					// NAME 3 agree qwen+sonnet; was Unknown729990Struct: neutral (D10)
-{
-	LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
-	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
 
-	int AssetId;							// +0x00  // NAME 2: what 0x7294D0 passes to Create as the asset id
-	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 2: what it holds
-};
-LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale);	// 0x729770  // NAME 1 [client, base_asset, scale]: what 0x7294D0 passes
-RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale);	// 0x7294D0  // NAME 1 [id, kind, value, client, scale]: what 0x6FEF70 passes
+
+
+
+
+
+
+
+
+#include "unknown_7294d0.h"
+
 #include "..\shared\auth_product.h"
 // 0x731FA0 (cdecl, co.cpp's constructor): the object's lego root
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object)

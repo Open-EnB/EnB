@@ -51,7 +51,7 @@ public:
 	ButtonGadgetClass *BootButton;								// +0x50 (0x595530: the BOOT button)	// NAME 3 agree qwen+sonnet; was Unknown50
 };
 
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl): a model's highlight (1, 0.6, 0; 1, 1, 1 to reset)  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: neutral
+#include "..\shared\ro_funcs.h"
 
 // What +0xE8 points to (0x34 bytes; constructor 0x592910 over the window; its inline destructor calls 0x592BB0)
 class UIGroupUnknownE8Class	// NAME 1: neutral (D10)

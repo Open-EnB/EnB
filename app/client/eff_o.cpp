@@ -25,8 +25,8 @@
 #include "nstrdup.h"
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\Sound3D.h"
-bool String_To_Value(const char *text, Vector3 *value);	// 0x4A3810 (strconv_lib.cpp, not in strconv_lib.h: sscanf "%f,%f,%f")  // NAME 2: as strconv_lib.h's pairs
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (g_assert.h's reporter)
+#include "..\shared\strconv_lib.h"
+#include "..\shared\message.h"
 static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffect", "LineEffect", "StraightSeekEffect", "SpiralSeekEffect", "SplineRandomSeekEffect", "LinearRandomSeekEffect", "SoundEffect", "PassEffect", "AttachEffect", "RenderStateEffect", "ParticleJetEffect", NULL};	// 0xB92E30: effect.ini's EffectClass values, the factory's switch  // NAME 3 agree qwen+sonnet; was Unknown_B92E30: neutral (D10)
 #include "unknown_82ecb0.h"
 // The render-state effect the factory's helper 0x6EC7D0 makes (0xE4 bytes; its file, between eff_robj.cpp and
@@ -46,8 +46,8 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 #include "eff_attach.h"	// AttachEffectClass, 0x6E4750, eff_attach.cpp's effect of 0x6EC570
 #include "eff_particlejet.h"	// ParticleJetEffectClass, 0x6ECC50, eff_particlejet.cpp's effect of 0x6EC950
 #include "eff_line.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as ui_line_display.cpp's
+#include "..\shared\ro_funcs.h"
+#include "..\main\unknown_4441e0.h"
 static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
