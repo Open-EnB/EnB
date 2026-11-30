@@ -12,10 +12,10 @@ enum ValidityRequirementBitFlag {	// NAME 5: client string 'ValidityRequirementB
 	VALIDITY_REQUIREMENT_SUFFICIENT = 2,	// NAME 2: from the client's table at 0xBE5678
 };
 
-static std::string ValidityRequirementSeparator("|");	// 0xBE56B8 (between the names of Value_To_String 0x4F5AA0)  // NAME 1: what it is
+static std::string ValidityRequirementSeparator("|");	// 0xBE56B8 (between the names of Value_To_String 0x4F5AA0)  // NAME 3 agree qwen+sonnet: what it is
 
 // One bit's name (0x14 bytes)
-struct ValidityRequirementNameStruct	// NAME 1: what it is
+struct ValidityRequirementNameStruct	// NAME 3 agree qwen+sonnet: what it is
 {
 	// 0x4F56F0 (implicit destructor 0x4F5830, array atexit 0x4F5800)
 	ValidityRequirementNameStruct(unsigned int flag, const char *name) : Flag(flag), Name(name) {}	// NAME 2 [flag, name]: what they hold
@@ -25,7 +25,7 @@ struct ValidityRequirementNameStruct	// NAME 1: what it is
 };
 
 // 0xBE5678 (initialised by 0x4F56A0)
-static ValidityRequirementNameStruct ValidityRequirementNames[3] = {	// NAME 1: what it is
+static ValidityRequirementNameStruct ValidityRequirementNames[3] = {	// NAME 3 agree qwen+sonnet: what it is
 	ValidityRequirementNameStruct(1, "necessary"),
 	ValidityRequirementNameStruct(2, "sufficient"),
 	ValidityRequirementNameStruct(0, "irrelevant"),
@@ -49,7 +49,7 @@ bool String_To_Value(const char *text, ValidityRequirementBitFlag *value)
 {
 	*value = (ValidityRequirementBitFlag)0;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
-	String_Split(list, std::string(text), ValidityRequirementSeparator);
+	Split_String(list, std::string(text), ValidityRequirementSeparator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (int i = 0; i < sizeof(ValidityRequirementNames) / sizeof(ValidityRequirementNames[0]); i++) {

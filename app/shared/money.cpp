@@ -16,7 +16,7 @@
 // @0x4F0080
 MoneyClass Unknown_4F0080(const std::string &str)	// NAME 1: neutral
 {
-	return MoneyClass(Unknown_8B44C0(str.c_str()));
+	return MoneyClass(String_To_Int64(str.c_str()));
 }
 
 // 0x4F00C0: the amount in decimal; with commas, grouped in threes ("29,597,354": the PDA's "Credits:" line)
@@ -28,7 +28,7 @@ std::string MoneyClass::Amount_As_Text(bool commas) const
 	if (!commas) {
 		return std::string(buffer);
 	}
-	String_Insert_Commas(text);
+	Add_Commas(text);
 	return text;
 }
 

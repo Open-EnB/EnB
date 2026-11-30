@@ -31,7 +31,7 @@ std::string String_Trim(const char *text, const char *characters);						// 0x4FA
 
 // Puts a ',' between every three digits, counted from the right ("29597354" -> "29,597,354").
 // False, and number untouched, when it is empty or holds anything but digits.
-bool String_Insert_Commas(std::string &number);											// 0x4FAEE0  // NAME 2: what it does (money.cpp's 0x4F00C0 calls it)
+bool Add_Commas(std::string &number);											// 0x4FAEE0  // NAME 3 agree qwen+sonnet; was String_Insert_Commas: what it does (money.cpp's 0x4F00C0 calls it)
 
 // Case: a converted copy, or the string converted in place (tolower / toupper per character).
 std::string String_To_Lower(const std::string &string);									// 0x4FB150  // NAME 2 [String_To_Lower]: what it does
@@ -47,10 +47,10 @@ std::string String_Join(const std::vector<std::string> &list, const std::string 
 // NULL) receives it; next (may be NULL) receives where to go on: after the token and the white space
 // that follows it. False when no token is left (or a quote is not closed).
 bool String_Get_Token(const char *first, const char *last, std::string *token, const char **next);		// 0x4FB810  // NAME 2: what it does
-int String_Count_Tokens(const char *first, const char *last);											// 0x4FBA70  // NAME 2: what it does
+int Count_Tokens(const char *first, const char *last);											// 0x4FBA70  // NAME 3 agree qwen+sonnet; was String_Count_Tokens: what it does
 // The next "quoted string" only: skips everything up to the first '"'. next receives the character
 // after the closing '"'.
-bool String_Get_Quoted(const char *first, const char *last, std::string *token, const char **next);		// 0x4FBAE0  // NAME 2: what it does
+bool Get_Quoted_String(const char *first, const char *last, std::string *token, const char **next);		// 0x4FBAE0  // NAME 3 agree qwen+sonnet; was String_Get_Quoted: what it does
 
 // strtok over a copy of text: every piece between delimiters is appended to list. With count, at most
 // count pieces: the last one is the rest of the text, delimiters included (count 0 appends nothing,
@@ -59,11 +59,11 @@ void String_Tokenize(const char *text, const char *delimiters, std::vector<std::
 void String_Tokenize(const char *text, const char *delimiters, unsigned int count, std::vector<std::string> &list);	// 0x4FBEC0  // NAME 2: what it does
 
 // The first character of [first, last) that is not white space / that is white space (last if none).
-const char *String_Skip_Whitespace(const char *first, const char *last);				// 0x4FC270  // NAME 2: what it does
-const char *String_Find_Whitespace(const char *first, const char *last);				// 0x4FC2B0  // NAME 2: what it does
+const char *Skip_White_Space(const char *first, const char *last);				// 0x4FC270  // NAME 3 agree qwen+sonnet; was String_Skip_Whitespace: what it does
+const char *Find_White_Space(const char *first, const char *last);				// 0x4FC2B0  // NAME 3 agree qwen+sonnet; was String_Find_Whitespace: what it does
 
 // Splits string at every separator into list (cleared first). Unlike strtok it keeps empty pieces:
 // two separators in a row give an empty string. An empty string gives an empty list.
-void String_Split(std::vector<std::string> &list, const std::string &string, const std::string &separator);	// 0x4FC2F0  // NAME 2: what it does (12 callers)
+void Split_String(std::vector<std::string> &list, const std::string &string, const std::string &separator);	// 0x4FC2F0  // NAME 3 agree qwen+sonnet; was String_Split: what it does (12 callers)
 
 #endif

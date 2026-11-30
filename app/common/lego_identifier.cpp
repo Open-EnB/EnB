@@ -175,7 +175,7 @@ void LegoIdentifierClass::Set_Name(const std::string &name)
 		!BoneNameChain.empty()) {
 		BoneNameChain.clear(); }
 	if (name != EmptyName) {
-		String_Split(BoneNameChain, name, std::string(Separator));
+		Split_String(BoneNameChain, name, std::string(Separator));
 	}
 }
 

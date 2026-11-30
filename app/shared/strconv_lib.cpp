@@ -74,7 +74,7 @@ char *Value_To_String(char *buf, int size, __int64 value)
 
 bool String_To_Value(const char *text, __int64 *value)
 {
-	*value = Unknown_8B44C0(text);
+	*value = String_To_Int64(text);
 	return true;
 }
 
@@ -86,7 +86,7 @@ char *Value_To_String(char *buf, int size, unsigned __int64 value)
 
 bool String_To_Value(const char *text, unsigned __int64 *value)
 {
-	*value = Unknown_8B44C0(text);
+	*value = String_To_Int64(text);
 	return true;
 }
 

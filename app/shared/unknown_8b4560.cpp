@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 // 0x8B44C0
-__int64 Unknown_8B44C0(const char *text)	// NAME 1: neutral placeholder (D10)
+__int64 String_To_Int64(const char *text)	// NAME 3 agree qwen+sonnet; was Unknown_8B44C0: neutral placeholder (D10)
 {
 	return(_atoi64(text));
 }

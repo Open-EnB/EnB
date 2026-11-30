@@ -533,7 +533,7 @@ void ItemInfoClass::Apply_Delta(const std::string &delta)
 {
 	Reset_Fields();
 	std::vector<std::string> fields;
-	String_Split(fields, delta, std::string(DeltaSeparator));
+	Split_String(fields, delta, std::string(DeltaSeparator));
 	for (std::vector<std::string>::iterator it = fields.begin(); it != fields.end(); ++it) {
 		int field_separator = it->find(':');
 

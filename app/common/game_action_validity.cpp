@@ -98,7 +98,7 @@ bool String_To_Value(const char *text, GameActionValidityBitFlag *value)
 {
 	*value = (GameActionValidityBitFlag)0;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
-	String_Split(list, std::string(text), GameActionValiditySeparator);
+	Split_String(list, std::string(text), GameActionValiditySeparator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (int i = 0; i < sizeof(GameActionValidityNames) / sizeof(GameActionValidityNames[0]); i++) {

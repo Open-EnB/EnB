@@ -94,7 +94,7 @@ bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 {
 	*value = (TargetGeneratorSummaryBF)0;
 	std::vector<std::string> list;
-	String_Split(list, Unknown_Pass(std::string(text)), The_Flag_Separator);
+	Split_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
 		for (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {

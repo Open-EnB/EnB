@@ -23,10 +23,10 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\client\fontdatabase.h"
 
-class FontSplitStringClass : public SplitStringClass  // NAME 2: a SplitStringClass measured with a font
+class FontSplitStringClass : public SplitStringClass  // NAME 3 agree qwen+sonnet: a SplitStringClass measured with a font
 {
 public:
-	FontSplitStringClass(const RefCountPtr<Font32Bit> &font, const char *text = NULL, float width = 0.0f, int cursor = 0);	// 0x4FA8F0
+	FontSplitStringClass(const RefCountPtr<Font32Bit> &font, const char *text = NULL, float width = 0.0f, int cursor = 0);	// 0x4FA8F0	// NAME 3 agree qwen+sonnet
 	virtual ~FontSplitStringClass();												// 0x4FA9F0 (deleting 0x4FA9C0)
 
 	void Set_Font(const RefCountPtr<Font32Bit> &font);							// 0x4FAAC0  // NAME 2: what it does

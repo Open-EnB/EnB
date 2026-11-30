@@ -143,7 +143,7 @@ RefCountPtr<LookupTableClass> LookupTableSetClass::Get(const std::string &name)
 RefCountPtr<LookupTableClass> ContinuousLookupTable::Create(const std::string &values)
 {
 	std::vector<std::string> strings;
-	String_Split(strings, values, std::string(","));
+	Split_String(strings, values, std::string(","));
 	FAIL_IF(strings.empty()) return 0;
 	RefCountPtr<ContinuousLookupTable> table = Create_NEW(new ContinuousLookupTable);
 	std::vector<float> &vals = table->Values;

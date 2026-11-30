@@ -21,10 +21,10 @@
 ** 0x34 bytes; vtables 0xAE7BDC (box) and 0xAE7BC0 (callback, +0x20). The factories make it for the Liberal and
 ** Conservative types without Polling (the extent the radius, or the radius over sqrt(3)).
 */
-class PxBoxCallback : public PxBox, public PxCallback  // NAME 2: what it does
+class PxBoxCallback : public PxBox, public PxCallback  // NAME 3 agree qwen+sonnet: what it does
 {
 public:
-	PxBoxCallback(PxObject *object, PxCallbackFunction callback, const Vector3 &extent);	// 0x451C30  // NAME 2 [object, callback, extent]: what it stores
+	PxBoxCallback(PxObject *object, PxCallbackFunction callback, const Vector3 &extent);	// 0x451C30  // NAME 3 agree qwen+sonnet [object 2 builder, callback 2 builder, extent 2 builder]: what it stores
 	PxBoxCallback(PxObject *object, const PxBoxCallback &src);						// 0x451DA0  // NAME 2 [object, src]: as PxBox's
 
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x451EB0  // NAME 5: thunk order probable, binary.md 5.11
@@ -36,7 +36,7 @@ public:
 	virtual void On_Exit(PxBox *box);					// 0x452100 (PX_EVENT_EXIT)
 
 	public: PxCallbackFunction Callback;						// +0x24  // NAME 2: as PxPollCallback's
-	Vector3 Extent;										// +0x28  // NAME 2: as above
+	Vector3 Extent;										// +0x28  // NAME 3 agree qwen+sonnet: as above
 };
 
 #endif
