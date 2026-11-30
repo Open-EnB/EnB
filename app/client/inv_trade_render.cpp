@@ -9,14 +9,14 @@
 #include "rendobj.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-// inv_data.cpp's, as far as this file calls it (its list: inv_data_peek.h's class, declared here as far as used: the header's statics would change this file's initialiser 0x690850)
-class InvDataPeekItem { public: char Unknown00[0x14]; std::string Unknown14; };	// NAME 3 agree qwen+sonnet [InvDataPeekItem, Unknown00 1 neutral, Unknown14 1 neutral]; was Unknown688830Item: neutral (D10)
-struct InvDataPeekItemStruct; class InvDataPeekClass { public: InvDataPeekItemStruct *Get_Item(int slot, bool flag); int Get_Item_Template_ID(int slot); bool Slot_Changed(int slot); MoneyClass Get_Price(int slot); }; typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's, as this file calls it  // NAME 1: neutral (D10)
-class PDAInterface { public: void Unknown_695E10(int type, int *num_items, int *num_slots); };  // NAME 5: thunk order A, binary.md 5.11; pdaint.h's, as far as this file calls it
-class SpaceClientClass { public: char Unknown00[0x1284]; PDAInterface *Unknown1284; };  // NAME 5: thunk order A, binary.md 5.11; sclient.cpp's, as far as this file reads it
-class InvDataClass { public: Unknown688830Class *Unknown_688830(); char Unknown00[0x20]; SpaceClientClass *Client; };	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
-extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+#include "pdaint.h"	// PDAInterface::Unknown_695E10 (before sclient.h, whose view of the class it replaces)
+#include "inv_data.h"	// InvDataClass, its list InvDataPeekClass (inv_data_peek.h)
+#include "item\client_item_property_builder.h"	// InvDataPeekItem
+#include "sclient.h"	// SpaceClientClass (its PDAWindow +0x1284), Unknown_BE67BC
+
+
+
+
 #include "..\shared\auth_product.h"
 
 // 0x68FB60
@@ -70,7 +70,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 	bool hidden = true;	// NAME 1 [hidden, data, cost, stack, slots, owned, name, item]: neutral
 	if (slot != -1) {
 		hidden = false;
-		Unknown688830Class *data = Peek_Inv_Data()->Unknown_688830();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
 		if (!force && !data->Slot_Changed(slot)) {
 			return;
 		}
@@ -89,7 +89,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 		if (OwnedTextValue) {
 			int slots = 0;
 			int owned = 0;
-			PDAInterface *counter = Peek_Inv_Data()->Client->Unknown1284;	// NAME 1 [counter]: neutral
+			PDAInterface *counter = Peek_Inv_Data()->Client->PDAWindow;	// NAME 1 [counter]: neutral
 			counter->Unknown_695E10(data->Get_Item_Template_ID(slot), &owned, &slots);
 			if (slots > 1) {
 				OwnedTextValue->Set_Text(0, "Owned: %d in %d slots", owned, slots);
@@ -112,7 +112,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 
 
 			InvDataPeekItem *item = (InvDataPeekItem *)data->Get_Item(slot, true);
-			name = !item ? (G_ASSERT(item), std::string("Item Unknown")) : item->Unknown14;
+			name = !item ? (G_ASSERT(item), std::string("Item Unknown")) : item->Name;
 			DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), name.c_str());
 			DescriptionGroup->Unknown_6D0A70(DescriptionBodyName.c_str(), " ");
 		}
