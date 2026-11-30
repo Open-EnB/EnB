@@ -34,7 +34,7 @@ struct LoginTicketInfoClass	// NAME 1: what it holds
 	std::string Entitlement_Expiry;						// +0x68 NAME 3: the client's Print text 'EntitlementExpiry='
 	std::string Approval_Code;							// +0x78 NAME 3: the client's Print text 'ApprovalCode='
 	std::string Approval_Message;						// +0x88 NAME 3: the client's Print text 'ApprovalMessage='
-	int Create_Time;									// +0x98: handed to 0x8190D0 (step 16)  // NAME 3: the client's Print text 'CreateTime='
+	int Create_Time;									// +0x98: handed to 0x8190D0 (step 16)  // NAME 2 gen: the client's Print text 'CreateTime='
 };
 
 // opcode 118 (0x0076, ?): vtable 0xB095C4, constructor 0x866050, 0xC0 bytes
@@ -55,9 +55,9 @@ public:
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
 	LoginTicketInfoClass Ticket_Info;	// +0x10  // NAME 1: copied to the login task's
 	// +0xAC: Ticket_Info's tail padding (never set; Ticket_Info is 0xA0 bytes)
-	short Referral_Available;	// +0xB0  // NAME 3: the client's Print text 'ReferralAvailable=' (YES / NO)
-	int Total_Referral_Points;	// +0xB4  // NAME 3: the client's Print text 'TotalReferralPoints='
-	int Spent_Referral_Points;	// +0xB8  // NAME 3: the client's Print text 'SpentReferralPoints='
+	short Referral_Available;	// +0xB0  // NAME 2 gen: the client's Print text 'ReferralAvailable=' (YES / NO)
+	int Total_Referral_Points;	// +0xB4  // NAME 2 gen: the client's Print text 'TotalReferralPoints='
+	int Spent_Referral_Points;	// +0xB8  // NAME 2 gen: the client's Print text 'SpentReferralPoints='
 	int Unknown0BC;	// +0xBC (never set: the class is 0xC0 bytes)  // NAME 1: neutral (D10)
 };
 

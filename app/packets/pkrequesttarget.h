@@ -30,8 +30,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A80D0
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8A7EF0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int TargetID;	// +0x10  // NAME 3: the client's Print text 'TargetID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int TargetID;	// +0x10  // NAME 2 gen: the client's Print text 'TargetID='
 };
 
 // opcode 24 (0x0018, REQUEST_TARGETS_TARGET): vtable 0xB0BD20, constructor 0x8A81B0, 0x14 bytes
@@ -46,8 +46,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A8340
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8A8160
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int TargetID;	// +0x10  // NAME 3: the client's Print text 'TargetID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int TargetID;	// +0x10  // NAME 2 gen: the client's Print text 'TargetID='
 };
 
 // opcode 25 (0x0019, SET_TARGET): vtable 0xB0BD50, constructor 0x8A8420, 0x14 bytes
@@ -61,7 +61,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A8590
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A85B0
 
-	int TargetID;	// +0x0C  // NAME 3: the client's Print text 'TargetID='
+	int TargetID;	// +0x0C  // NAME 2 gen: the client's Print text 'TargetID='
 	int Unknown10;	// +0x10
 };
 

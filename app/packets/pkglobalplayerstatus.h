@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKGLOBALPLAYERSTATUS_H  // NAME 3 [pkglobalplayerstatus.h]: by convention from its class GlobalPlayerStatusPacketClass (thunk order) and its place in retail's object order (after pkgloballogin)
+#ifndef PKGLOBALPLAYERSTATUS_H  // NAME 2 d24 [pkglobalplayerstatus.h]: by convention from its class GlobalPlayerStatusPacketClass (thunk order) and its place in retail's object order (after pkgloballogin)
 #define PKGLOBALPLAYERSTATUS_H
 
 #include "pk.h"

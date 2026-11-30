@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __LOCAL_INTERFACE_SORT_H  // NAME 3 [local_interface_sort.h]: header name assumed from the client's local_interface_sort.cpp
+#ifndef __LOCAL_INTERFACE_SORT_H  // NAME 2 d24 [local_interface_sort.h]: header name assumed from the client's local_interface_sort.cpp
 #define __LOCAL_INTERFACE_SORT_H
 
 #include "..\..\wwlib\ref_ptr.h"

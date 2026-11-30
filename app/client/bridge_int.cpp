@@ -34,7 +34,7 @@ static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1
 // (the model's name goes before it: 't_i_bridge.t_i_bridge-ml'), and whether it plays backwards
 struct BridgeTransitionStruct	// NAME 1: what it is
 {
-	const char *AnimName;		// NAME 3: the FAIL_IF's '!anim.AnimName'
+	const char *AnimName;		// NAME 2 builder: the FAIL_IF's '!anim.AnimName'
 	bool Reverse;				// NAME 1: what 0x5B8EE0 does with it
 };
 static BridgeTransitionStruct Transitions[BridgeInterface::NUM_VIEWS * BridgeInterface::NUM_VIEWS] = {	// NAME 1: what it holds

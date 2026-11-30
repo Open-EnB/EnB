@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef RECUSTOMIZATION_COST_H  // NAME 3 [recustomization_cost.h]: header name assumed from the client's recustomization_cost.cpp
+#ifndef RECUSTOMIZATION_COST_H  // NAME 2 d24 [recustomization_cost.h]: header name assumed from the client's recustomization_cost.cpp
 #define RECUSTOMIZATION_COST_H
 
 #include "..\packets\pk.h"

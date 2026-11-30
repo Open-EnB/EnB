@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_TOGGLE_H  // NAME 3 [dynamic_window_toggle.h]: header name assumed from the client's dynamic_window_toggle.cpp
+#ifndef DYNAMIC_WINDOW_TOGGLE_H  // NAME 2 d24 [dynamic_window_toggle.h]: header name assumed from the client's dynamic_window_toggle.cpp
 #define DYNAMIC_WINDOW_TOGGLE_H
 
 #include "dynamic_window_render_object.h"
@@ -54,7 +54,7 @@ protected:
 	Vector2 ButtonSize;																			// +0x4C  // NAME 1: what it holds
 	GadgetCollectionInterface *Collection;														// +0x54  // NAME 1: what it holds
 	int State;																					// +0x58 (Set_State's)  // NAME 2: the FAIL_IF's 'state'
-	std::vector< RefCountPtr<RenderObjClass> > StateRenderObjects;								// +0x5C (FAIL_IF 'StateRenderObjects.empty()')  // NAME 3: the FAIL_IF's
+	std::vector< RefCountPtr<RenderObjClass> > StateRenderObjects;								// +0x5C (FAIL_IF 'StateRenderObjects.empty()')  // NAME 2 builder: the FAIL_IF's
 	GadgetClass *Gadget;																		// +0x6C (gd_dynamicelement.h's, over the toggle)  // NAME 1: what it holds
 	int GadgetId;																				// +0x70 (the collection's slot +0x10; the events' id)  // NAME 1: what it holds
 };

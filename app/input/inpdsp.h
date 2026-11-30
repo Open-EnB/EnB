@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __INPDSP_H  // NAME 3 [inpdsp.h]: header name assumed from the client's inpdsp.cpp
+#ifndef __INPDSP_H  // NAME 2 d24 [inpdsp.h]: header name assumed from the client's inpdsp.cpp
 #define __INPDSP_H
 
 #include <string>

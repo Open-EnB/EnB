@@ -40,16 +40,16 @@ struct UIGroupFindRowStruct	// NAME 1: neutral (D10)
 // ui_groupfind.cpp's window (0x154 bytes; constructor 0x598DF0 over ui_chat_panel_base.cpp's 0x56D280, destructor
 // 0x599080, tables 0xAF1D80 / 0xAF1D74 / 0xAF1D68): the players looking for a group ('tsi25a'), sorted by name, by race
 // and profession or by level. ui_groupopt.cpp's window holds it at +0xA8; FIND_MEMBER 83 fills it (0x59A400).
-class UIGroupFindClass : public ChatPanelUIBase	// NAME 3: class-from-file (D24) for ui_groupfind.cpp (its tooltips' 'UI_GROUPFIND')
+class UIGroupFindClass : public ChatPanelUIBase	// NAME 2 d24: class-from-file (D24) for ui_groupfind.cpp (its tooltips' 'UI_GROUPFIND')
 {
 public:
 	UIGroupFindClass(SpaceClientClass *client);					// 0x598DF0 (ui_groupopt.cpp's 0x59AD10)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIGroupFindClass();						// 0x599080 (deleting 0x599050)
 	virtual void Unknown_54();							// +0x54 0x599260 ('tsi25a', 'fa_tsi25a.ini': the buttons, the rows, the slider)
-	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x599660 (activated: both lists emptied, the slider reset)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x599880 (deactivated: both lists emptied)
 	virtual void Unknown_60();							// +0x60 0x5999F0 (every frame: the rows lit, the slider)
-	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x599A30 (1 exit, 2-4 the sorts, 6-13 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_599B10(int count);						// 0x599B10 (the slider over count rows, 8 shown)  // NAME 1 [count]: neutral
 	void Unknown_599B80();								// 0x599B80 (Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_599BC0();								// 0x599BC0 (the rows from Top)
@@ -66,7 +66,7 @@ public:
 	GadgetClass *Unknown0A8[4];							// +0xA8 the buttons 'exit', 'name', 'rc', 'level' (ids 1-4)
 	GadgetClass *Unknown0B8[8];							// +0xB8 the rows 'name%02d' (ids 6-13; slot +0x30: the pointer over one)
 	UIGroupFindRowStruct Unknown0D8[8];					// +0xD8 the rows' texts
-	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 3: the assert's
+	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 2 builder: the assert's
 	std::list<UIGroupFindPlayerInfoClass *> Unknown148;	// +0x148 (FIND_MEMBER 83's players)
 };
 

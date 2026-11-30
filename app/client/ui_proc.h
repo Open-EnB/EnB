@@ -14,7 +14,7 @@ class UIMeshClass;
 class UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UIProcessClass(UIMeshClass *uimesh) : UIMesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 3 [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
+	UIProcessClass(UIMeshClass *uimesh) : UIMesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
 	virtual ~UIProcessClass() {}							// 0x5B97E0 (deleting 0x5B97B0)
 	virtual bool Unknown_04() { Unknown_5DCCE0(1, -1); return(true); }	// +0x04 0x5B9790: started
 	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 1 [time]: what 0x5B9410 passes
@@ -32,7 +32,7 @@ public:
 class UIAnimProcessClass : public UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool loop, bool a, bool b, int c, int d);	// 0x5DCD20  // NAME 3 [uimesh, anim_name]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
+	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool loop, bool a, bool b, int c, int d);	// 0x5DCD20  // NAME 2 builder [uimesh, anim_name]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
 	char Unknown20[0x30 - 0x20];						// +0x20
 };
 
@@ -40,7 +40,7 @@ public:
 class UIProc5DCF00Class : public UIProcessClass	// NAME 1: neutral (D10)
 {
 public:
-	UIProc5DCF00Class(UIMeshClass *uimesh, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5DCF00  // NAME 3 [uimesh, morph_anim]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
+	UIProc5DCF00Class(UIMeshClass *uimesh, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5DCF00  // NAME 2 builder [uimesh, morph_anim]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
 	char Unknown20[0x30 - 0x20];						// +0x20
 };
 

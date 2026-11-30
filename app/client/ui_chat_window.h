@@ -25,8 +25,8 @@ struct ChatViewportStruct	// NAME 1: neutral (D10)
 {
 	ChatViewportStruct() : TLBone(0), BRBone(0) {}
 	RectClass Rect;										// +0x00 (0x571A70: the bones' x and y)  // NAME 1: neutral
-	int TLBone;											// +0x10  // NAME 3: the assert's 'chat_win->TLBone'
-	int BRBone;											// +0x14  // NAME 3: the assert's 'chat_win->BRBone'
+	int TLBone;											// +0x10  // NAME 2 builder: the assert's 'chat_win->TLBone'
+	int BRBone;											// +0x14  // NAME 2 builder: the assert's 'chat_win->BRBone'
 };
 
 // One chat window's part of the model (0x1C bytes, 0x56FD30 news them; the asserts' 'chat_win', 'window')
@@ -34,7 +34,7 @@ struct ChatWinStruct : public ChatViewportStruct	// NAME 1: neutral (D10)
 {
 	ChatWinStruct(GadgetSlider *slider, unsigned int index);	// (inline in 0x56FD30)  // NAME 1 [slider, index]: neutral
 	~ChatWinStruct();									// (inline in 0x56F560)
-	ChatWindowClass *ChatWindow;						// +0x18 (0xC0 bytes, 0x67DC80)  // NAME 3: the assert's 'window->ChatWindow'
+	ChatWindowClass *ChatWindow;						// +0x18 (0xC0 bytes, 0x67DC80)  // NAME 2 builder: the assert's 'window->ChatWindow'
 };
 
 // The chat window (0xE8 bytes; constructor 0x56F420, destructor 0x56F560, table 0xAF0390); the chat panel's ChatInt
@@ -42,15 +42,15 @@ struct ChatWinStruct : public ChatViewportStruct	// NAME 1: neutral (D10)
 class ChatWindowInterface : public ChatPanelUIBase	// NAME 5: the client's RTTI (.?AVChatWindowInterface@@ 0xB7D3E0, the Sender_Type of the callback table 0xAEFFF8 and of 0x570390's emit): the assert's 'ChatInt'
 {
 public:
-	ChatWindowInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 3 [history]: the asserts' ChatHistory; NAME 1 [client, edit]: neutral
+	ChatWindowInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 2 builder [history]: the asserts' ChatHistory; NAME 1 [client, edit]: neutral
 	virtual ~ChatWindowInterface();						// 0x56F560 (deleting 0x56F530)
 	virtual void Unknown_54();							// +0x54 0x56F780 (G_ASSERT '!Interface_Mesh()' l.119: the set-up)
-	virtual void Activate();							// +0x58 0x5701C0 (activated)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5701C0 (activated)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x570210 (deactivated)
 	virtual void Unknown_60();							// +0x60 0x570340 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x570260 (onto the view: the windows into its scene)  // NAME 1 [view, arg]: intrface.h's
 	virtual bool Unknown_98(const char *name, const char *ini);	// +0x98 0x56F9F0 (G_ASSERT 'false' l.163: the model's parts)  // NAME 1 [name, ini]: the base's
 	virtual void Unknown_A0(unsigned int count);		// +0xA0 0x56FD30 (the chat windows made, the ring's lines put in them)  // NAME 1 [count]: neutral
@@ -76,17 +76,17 @@ public:
 #else
 	Vector3 Unknown_5719A0(const Unknown67D430EntryStruct &entry);	// (as the other files see it; not called outside ui_chat_window.cpp)
 #endif
-	void Unknown_571A70(ChatViewportStruct *vp);		// 0x571A70 (FAIL_IF '!vp' l.625: the rectangle from the bones)  // NAME 3 [vp]: the FAIL_IF's
+	void Unknown_571A70(ChatViewportStruct *vp);		// 0x571A70 (FAIL_IF '!vp' l.625: the rectangle from the bones)  // NAME 2 builder [vp]: the FAIL_IF's
 
-	Unknown67D430Class *ChatHistory;					// +0xA0  // NAME 3: the assert's '!ChatHistory'
+	Unknown67D430Class *ChatHistory;					// +0xA0  // NAME 2 builder: the assert's '!ChatHistory'
 	ChatGadgetClass *UnknownA4;						// +0xA4 (the text entry; the gadget 7)
-	std::vector<ChatWinStruct *> ChatWindows;			// +0xA8  // NAME 3: the assert's '!ChatWindows.empty()'
+	std::vector<ChatWinStruct *> ChatWindows;			// +0xA8  // NAME 2 builder: the assert's '!ChatWindows.empty()'
 	RefCountPtr<FontSys> UnknownB8;						// +0xB8 ('Chat_Line': the entry's text)
 	ChatViewportStruct Viewport;						// +0xBC ('chat_vp_tl', 'chat_vp_br')  // NAME 1: neutral
 	RefCountPtr<RenderObjClass> UnknownD4;				// +0xD4 ('TEXTBOX')
 	RefCountPtr<FontSysCursor> UnknownD8;				// +0xD8 (the entry's cursor, 0x685680)
 	ButtonGadgetClass *UnknownDC;						// +0xDC ('DEST_BOX', the gadget 1)
-	RefCountPtr<FontSys> DestBttnText;					// +0xE0 ('Chat_Dest_Bttn')  // NAME 3: the assert's '!DestBttnText'
+	RefCountPtr<FontSys> DestBttnText;					// +0xE0 ('Chat_Dest_Bttn')  // NAME 2 builder: the assert's '!DestBttnText'
 	bool UnknownE4;										// +0xE4 (0x571210 flips it: the frame hidden)
 };
 

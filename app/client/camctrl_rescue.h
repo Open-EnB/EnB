@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_rescue.h, the rescue camera (the client's camctrl_rescue.cpp
 // per its __FILE__ 0xB9E440; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_RESCUE_H  // NAME 3 [camctrl_rescue.h]: header name from camctrl_rescue.cpp (D24)
+#ifndef CAMCTRL_RESCUE_H  // NAME 2 d24 [camctrl_rescue.h]: header name from camctrl_rescue.cpp (D24)
 #define CAMCTRL_RESCUE_H
 
 #include "camctrl.h"
@@ -13,9 +13,9 @@ class CameraController11Class : public CameraControllerClass	// NAME 1: neutral 
 public:
 	CameraController11Class(SpaceClientClass *client);			// 0x7953B0
 	virtual ~CameraController11Class();					// 0x795480, deleting 0x795450
-	virtual void Start();							// +0x04 0x795500  // NAME 3: override of the NAME 5 virtual
+	virtual void Start();							// +0x04 0x795500  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x795520
-	virtual void Stop();							// +0x0C 0x795550  // NAME 3: override of the NAME 5 virtual
+	virtual void Stop();							// +0x0C 0x795550  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_795570();								// 0x795570 (places the module)
 
 	CameraModule79C4A0Class *Unknown0C;					// +0x0C (0x79C4A0's module)

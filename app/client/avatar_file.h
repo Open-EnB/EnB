@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef AVATAR_FILE_H  // NAME 3 [avatar_file.h]: by convention from its class AvatarFileClass (thunk order) and its place in retail's object order (between avatar and nlp)
+#ifndef AVATAR_FILE_H  // NAME 2 d24 [avatar_file.h]: by convention from its class AvatarFileClass (thunk order) and its place in retail's object order (between avatar and nlp)
 #define AVATAR_FILE_H
 
 #include "..\shared\unknown_packetdata.h"

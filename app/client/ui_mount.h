@@ -27,13 +27,13 @@ struct UIMountPointStruct	// NAME 1: neutral (D10)
 
 // The mount points window (0x404 bytes, tables 0xAF3DE8 / 0xAF3DDC / 0xAF3DD0; 0x58B680 makes it): the player ship's
 // mount bones (Inventory.MountBoneNames on Inventory.EquipMountModel) projected through the camera, a button at each
-class UIMountClass : public UIInvClass  // NAME 3: class-from-file (D24) for ui_mount.cpp
+class UIMountClass : public UIInvClass  // NAME 2 d24: class-from-file (D24) for ui_mount.cpp
 {
 public:
 	UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused);	// 0x5C73B0 (deleting 0x5C7470; 0x58B680 passes 0 last)  // NAME 1 [client, camera, kind, unused]: what it does with them
 	virtual ~UIMountClass();							// 0x5C74D0
 	virtual void Unknown_54();							// 0x5C74A0 (the base's, then Build)
-	virtual void Activate();							// 0x5C7570 (Build under a sort scope; built: hidden, the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x5C7570 (Build under a sort scope; built: hidden, the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5C7600 (hidden, the base's)
 	virtual bool Is_Shown() { return(Shown); }			// +0xD4 (inline: 0x58B770, emitted with 0x58B680's file)  // NAME 2: what it returns
 	virtual void Show() { if (!Shown) Toggle(); }		// +0xD8 (inline: 0x58B790)  // NAME 2: what it does

@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __KV_LIST_CORE_H  // NAME 3 [kv_list_core.h]: inferred declaration-header split
+#ifndef __KV_LIST_CORE_H  // NAME 2 builder [kv_list_core.h]: inferred declaration-header split
 #define __KV_LIST_CORE_H
 
 #include <string.h>
@@ -32,7 +32,7 @@ namespace std { template <class _Value, class _HashFcn, class _EqualKey, class _
 
 class KVPairClass;
 
-class KVListClass  // NAME 3: by convention (D24) from the client's file kv_list.cpp
+class KVListClass  // NAME 2 d24: by convention (D24) from the client's file kv_list.cpp
 {
 public:
 	KVListClass();																// 0x4B62B0

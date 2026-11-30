@@ -30,7 +30,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8775E0
 	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x877400
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
 	int Unknown10;	// +0x10
 };
 

@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef TOOLTIP_H  // NAME 3 [tooltip.h]: header name assumed from the client's tooltip.cpp
+#ifndef TOOLTIP_H  // NAME 2 d24 [tooltip.h]: header name assumed from the client's tooltip.cpp
 #define TOOLTIP_H
 
 #include "..\..\wwlib\ref_ptr.h"

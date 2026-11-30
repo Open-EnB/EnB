@@ -22,10 +22,10 @@ public:
 	UITestClass(UIViewClass *view, const LayerClass &layer);	// 0x64F790 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 1 [view, layer]: Unknown5BB320Class's
 	virtual ~UITestClass();							// +0x00 0x64F990 (the deleting destructor 0x64F920)
 	virtual void Unknown_54();						// +0x54 0x64FB10 (nothing)
-	virtual void Activate();						// +0x58 0x64FB30 (activates: the ini, the string files, the mesh windows)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();						// +0x58 0x64FB30 (activates: the ini, the string files, the mesh windows)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();						// +0x5C 0x64FF10 (deactivates: the ini cleared, the windows and string files released)
 	virtual void Unknown_60();						// +0x60 0x650040 (every frame: each window's +0x60)
-	virtual bool Process_Input(int key);				// +0x68 0x650080 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x650080 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	DynamicVectorClass<Unknown5BB320Class *> Windows;	// +0x84 (tables 0xAF8E98 / 0xAF8EB4: this object's instances)  // NAME 1: what it holds
 	DynamicVectorClass<char *> Files;				// +0x9C (the string files' names, nstrdup'd)  // NAME 1: what it holds

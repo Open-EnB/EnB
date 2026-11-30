@@ -20,8 +20,8 @@ class SkillNamesDatabase { public: static int Max_Skill();	// NAME 5: 0x6A4F40's
 // kv_util.cpp's
 bool Unknown_4BB3F0(KVTripleListClass &list, INIClass &ini, const char *section);	// NAME 1: neutral (D10)
 
-std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 3: its asserts
-std::vector<Unknown8155B0Struct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 3: its asserts
+std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
+std::vector<Unknown8155B0Struct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
 std::hash_map<std::string, unsigned int> SkillAbilityNamesDatabase::_AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
 int SkillAbilityNamesDatabase::_NumActivated;															// 0xBE8DF8  // NAME 2: describes what it does
 

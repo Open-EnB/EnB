@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __RADAR_ICON_DATA_H  // NAME 3 [radar_icon_data.h]: header name assumed from the client's radar_icon_data.cpp
+#ifndef __RADAR_ICON_DATA_H  // NAME 2 d24 [radar_icon_data.h]: header name assumed from the client's radar_icon_data.cpp
 #define __RADAR_ICON_DATA_H
 
 #include "co_data.h"
@@ -25,7 +25,7 @@ class SceneClass;
 class Vector3;
 class VertexMaterialClass;
 
-class RadarIconDataClass : public ClientObjectDataClass  // NAME 3: by convention (D24) from the client's radar_icon_data.cpp
+class RadarIconDataClass : public ClientObjectDataClass  // NAME 2 d24: by convention (D24) from the client's radar_icon_data.cpp
 {
 public:
 	RadarIconDataClass(ClientObjectClass *co, const char *icon_name);	// 0x7BC040 (radar_icon_data.cpp)  // NAME 2 [icon_name]: gutter_data.cpp's 'gutter_icon'

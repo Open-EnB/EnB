@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __MAP_PIP_H  // NAME 3 [map_pip.h]: header name assumed from the client's map_pip.cpp
+#ifndef __MAP_PIP_H  // NAME 2 d24 [map_pip.h]: header name assumed from the client's map_pip.cpp
 #define __MAP_PIP_H
 
 #include "always.h"
@@ -60,8 +60,8 @@ public:
 	bool Unknown_693040();								// 0x693040 (+0x40; 0x7C8C20, 0x7C8DB0, 0x7C8E50, 0x7C91A0)
 
 	SpaceClientClass *Client;									// +0x34 (0x6927C0's client)  // NAME 1: neutral (D10): what it holds
-	GadgetPipSceneClass *ViewportGadget;				// +0x38  // NAME 3: the FAIL_IF's
-	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 3: the FAIL_IF's
+	GadgetPipSceneClass *ViewportGadget;				// +0x38  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<InterfaceClass> Interface;				// +0x3C  // NAME 2 builder: the FAIL_IF's
 	bool Unknown40;										// +0x40
 	int Unknown44;										// +0x44
 	RefCountPtr<StarmapPipSupportClass> Unknown48;		// +0x48 (arg's: 0x7C3AC0)

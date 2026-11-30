@@ -10,25 +10,25 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_MATH_LEXER_H	// NAME 3 [expr_math_lexer.h]: interim header, named after expr_math_lexer_factory.cpp
+#ifndef __EXPR_MATH_LEXER_H	// NAME 2 builder [expr_math_lexer.h]: interim header, named after expr_math_lexer_factory.cpp
 #define __EXPR_MATH_LEXER_H
 
 #include <string>
 
-class ExprLexerToken  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprLexerToken]: 0x14 bytes, a type and its text
+class ExprLexerToken  // NAME 5: thunk order A, binary.md 5.11; NAME 2 builder [ExprLexerToken]: 0x14 bytes, a type and its text
 {
 public:
 	ExprLexerToken();										// 0x4C7620: type -1, the text from a global
 	ExprLexerToken(int type, const char *text);				// 0x4C7740
 	ExprLexerToken(int type, const std::string &text);		// 0x4C7850
 
-	bool Is_Valid() const;		// 0x4C79E0  // NAME 3 [Is_Valid]: type != -1 and the text differs from Invalid_Text
+	bool Is_Valid() const;		// 0x4C79E0  // NAME 2 builder [Is_Valid]: type != -1 and the text differs from Invalid_Text
 	bool operator==(const ExprLexerToken &other) const;	// 0x4C7A60
 	bool operator!=(const ExprLexerToken &other) const;	// 0x4C7AE0
 
-	static const char *Invalid_Text;	// 0xB7459C ("")  // NAME 3 [Invalid_Text]: the default token's text
+	static const char *Invalid_Text;	// 0xB7459C ("")  // NAME 2 builder [Invalid_Text]: the default token's text
 
-	int Type;					// NAME 3 [Type]: 0 white space (skipped by the parser), 1 names, 2 numbers, 3 parentheses, 4 operators
+	int Type;					// NAME 2 builder [Type]: 0 white space (skipped by the parser), 1 names, 2 numbers, 3 parentheses, 4 operators
 	std::string Text;			// NAME 3 [Text]
 };
 
@@ -38,11 +38,11 @@ class ExprLexer  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprLexer]
 public:
 	virtual ~ExprLexer() {}
 	virtual ExprLexerToken Get_Token() const = 0;	// +4  // NAME 3 [Get_Token]
-	virtual bool Has_Token() = 0;					// +8  // NAME 3 [Has_Token]: the current token is valid
-	virtual bool Has_Error() = 0;					// +0xC  // NAME 3 [Has_Error]: no valid token, text left
+	virtual bool Has_Token() = 0;					// +8  // NAME 2 builder [Has_Token]: the current token is valid
+	virtual bool Has_Error() = 0;					// +0xC  // NAME 2 builder [Has_Error]: no valid token, text left
 	virtual void Next() = 0;						// +0x10  // NAME 3 [Next]
-	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 3 [Set_Source]: 'source' from the assert
-	virtual void Reset() = 0;						// +0x18  // NAME 3 [Reset]: back to the source's start
+	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 2 builder [Set_Source]: 'source' from the assert
+	virtual void Reset() = 0;						// +0x18  // NAME 2 builder [Reset]: back to the source's start
 };
 
 #include "expr_lexer_match.h"	// ExprLexerMatchClass

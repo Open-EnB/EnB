@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef FACTION_AND_REPUTATION_H  // NAME 3 [faction_and_reputation.h]: header name assumed from the client's faction_and_reputation.cpp (D57)
+#ifndef FACTION_AND_REPUTATION_H  // NAME 2 d24 [faction_and_reputation.h]: header name assumed from the client's faction_and_reputation.cpp (D57)
 #define FACTION_AND_REPUTATION_H
 
 // MobReactionType and its Value_To_String: relationship.h (interim; pk_player_object_relationship.h includes it

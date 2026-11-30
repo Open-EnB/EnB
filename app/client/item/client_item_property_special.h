@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_SPECIAL_H  // NAME 3 [client_item_property_special.h]: the client's __FILE__ 0xB78B68
+#ifndef CLIENT_ITEM_PROPERTY_SPECIAL_H  // NAME 2 builder [client_item_property_special.h]: the client's __FILE__ 0xB78B68
 #define CLIENT_ITEM_PROPERTY_SPECIAL_H
 
 #include "..\..\wwlib\refcount.h"

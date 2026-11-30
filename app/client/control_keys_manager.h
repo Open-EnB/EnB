@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __CONTROL_KEYS_MANAGER_H  // NAME 3 [control_keys_manager.h]: header name assumed from the client's control_keys_manager.cpp
+#ifndef __CONTROL_KEYS_MANAGER_H  // NAME 2 d24 [control_keys_manager.h]: header name assumed from the client's control_keys_manager.cpp
 #define __CONTROL_KEYS_MANAGER_H
 
 #include <string>

@@ -15,7 +15,7 @@ class AudibleSoundClass;
 // The game's music, from music.ini: the themes of each kind of music ([MusicTheme-NNN]: Type, Race, Sector,
 // LevelAvailable, components), one play list per kind, and the kind playing now. 0x1FC bytes (SpaceClientClass's
 // +0x132C, made at Init).
-class MusicManagerClass  // NAME 3: class-from-file (D24) for audio\musicmanager.cpp
+class MusicManagerClass  // NAME 2 d24: class-from-file (D24) for audio\musicmanager.cpp
 {
 public:
 	// the kinds of music: music.ini's Type (the values 0x43B5A0 returns for the names)

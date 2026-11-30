@@ -294,7 +294,7 @@ public:
 
 // The operator groups: each creates a node by its operator's name, NULL for a name not in it.
 template <class T>
-class ExprMathArithmeticOpsClass	// NAME 3 [ExprMathArithmeticOpsClass]: flag 1
+class ExprMathArithmeticOpsClass	// NAME 2 builder [ExprMathArithmeticOpsClass]: flag 1
 {
 public:
 	typedef RefCountPtr<ExprMathEvalClass<T> > PtrType;
@@ -325,7 +325,7 @@ public:
 };
 
 template <class T>
-class ExprMathFunctionOpsClass	// NAME 3 [ExprMathFunctionOpsClass]: flag 0x10
+class ExprMathFunctionOpsClass	// NAME 2 builder [ExprMathFunctionOpsClass]: flag 0x10
 {
 public:
 	typedef RefCountPtr<ExprMathEvalClass<T> > PtrType;
@@ -350,7 +350,7 @@ public:
 };
 
 template <class T>
-class ExprMathCompareOpsClass	// NAME 3 [ExprMathCompareOpsClass]: flag 2
+class ExprMathCompareOpsClass	// NAME 2 builder [ExprMathCompareOpsClass]: flag 2
 {
 public:
 	typedef RefCountPtr<ExprMathEvalClass<T> > PtrType;
@@ -378,7 +378,7 @@ public:
 };
 
 template <class T>
-class ExprMathLogicOpsClass	// NAME 3 [ExprMathLogicOpsClass]: flag 8
+class ExprMathLogicOpsClass	// NAME 2 builder [ExprMathLogicOpsClass]: flag 8
 {
 public:
 	typedef RefCountPtr<ExprMathEvalClass<T> > PtrType;
@@ -418,7 +418,7 @@ public:
 };
 
 template <class T>
-class ExprMathBitwiseOpsClass	// NAME 3 [ExprMathBitwiseOpsClass]: flag 4
+class ExprMathBitwiseOpsClass	// NAME 2 builder [ExprMathBitwiseOpsClass]: flag 4
 {
 public:
 	typedef RefCountPtr<ExprMathEvalClass<T> > PtrType;

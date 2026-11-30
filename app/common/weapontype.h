@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef WEAPONTYPE_H  // NAME 3 [weapontype.h]: header name assumed from the client's weapontype.cpp
+#ifndef WEAPONTYPE_H  // NAME 2 d24 [weapontype.h]: header name assumed from the client's weapontype.cpp
 #define WEAPONTYPE_H
 
 // Its names (0xBB1358): Beam, Projectile, Missile, Area Effect.

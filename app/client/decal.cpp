@@ -148,7 +148,7 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 	}
 }
 
-#define SECRET_DECALS 1000	// NAME 3: the FAIL_IF's 'i - SECRET_DECALS'
+#define SECRET_DECALS 1000	// NAME 2 builder: the FAIL_IF's 'i - SECRET_DECALS'
 // The decal index's material, tinted (the tint's copy through VertexMaterialClass::Clone, as the client's slots show)
 // @0x75CB10
 void SClientUnknown1334Class::Unknown_75CB10(int i, const Vector4 &color, Unknown619280Class *mat_desc)

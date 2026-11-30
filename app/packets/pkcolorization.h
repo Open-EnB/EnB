@@ -47,8 +47,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x87F8A0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x87F480
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	std::vector<ColorizationRegionStruct> Regions;	// +0x10 (a short count, then the regions)  // NAME 3: the client's Print text 'NumRegions='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	std::vector<ColorizationRegionStruct> Regions;	// +0x10 (a short count, then the regions)  // NAME 2 gen: the client's Print text 'NumRegions='
 	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 

@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef INTERRUPT_DEFS_H  // NAME 3 [interrupt_defs.h]: header name assumed from the client's interrupt_defs.cpp
+#ifndef INTERRUPT_DEFS_H  // NAME 2 d24 [interrupt_defs.h]: header name assumed from the client's interrupt_defs.cpp
 #define INTERRUPT_DEFS_H
 
 // NAME 5: the client's Get_Type_Name string 'InterruptStateType' (KVPair vtable 0xB01B40, 0x7083B0 inline), leaf vtable 0xB009A8

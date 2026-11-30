@@ -31,7 +31,7 @@ public:
 	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x8A16F0
 	virtual bool Close_Channel() { return(true); }	// +0x24 0x8A1710
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Unknown10;	// +0x10
 };
 

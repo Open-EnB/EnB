@@ -23,7 +23,7 @@ void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);		/
 class UISkillInfoAbilityClass	// NAME 1: neutral (D10)
 {
 public:
-	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, ManagedFontClass *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability]: neutral; NAME 3 [font_group]: the FAIL_IF's
+	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, ManagedFontClass *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability]: neutral; NAME 2 builder [font_group]: the FAIL_IF's
 		Robj(robj),
 		Circle(circle),
 		Icon(icon),
@@ -35,7 +35,7 @@ public:
 	RefCountPtr<RenderObjClass> Robj;			// +0x00 ('tsi01a_right': the name, the font group's id)  // NAME 1: neutral (D10)
 	RefCountPtr<RenderObjClass> Circle;		// +0x04 ('tsi01a_circle', onto Robj's 'SKILL' bone)  // NAME 1: neutral (D10)
 	RefCountPtr<RenderObjClass> Icon;			// +0x08 (Circle's 'ICON')  // NAME 1: neutral (D10)
-	ManagedFontClass *FontGroup;				// +0x0C  // NAME 3: the FAIL_IF's 'font_group'
+	ManagedFontClass *FontGroup;				// +0x0C  // NAME 2 builder: the FAIL_IF's 'font_group'
 	int Ability;								// +0x10 (the ability's index)  // NAME 1: neutral (D10)
 };
 

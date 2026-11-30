@@ -31,8 +31,8 @@ public:
 	Unknown620D20Class();								// 0x620D20
 	~Unknown620D20Class();								// 0x6210A0 (0x621E20, then the five models released)
 
-	void Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager);	// 0x6211D0 (G_ASSERT 'environmentmapmanager != NULL' l.174): the parts' colours onto the model  // NAME 3 [environmentmapmanager]: the assert's
-	void Unknown_621390(int decal, SClientUnknown1334Class *decalmaterialmanager);	// 0x621390 (G_ASSERT 'decalmaterialmanager != NULL' l.237): the insignia onto the model  // NAME 3 [decalmaterialmanager]: the assert's; NAME 1 [decal]: neutral
+	void Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager);	// 0x6211D0 (G_ASSERT 'environmentmapmanager != NULL' l.174): the parts' colours onto the model  // NAME 2 builder [environmentmapmanager]: the assert's
+	void Unknown_621390(int decal, SClientUnknown1334Class *decalmaterialmanager);	// 0x621390 (G_ASSERT 'decalmaterialmanager != NULL' l.237): the insignia onto the model  // NAME 2 builder [decalmaterialmanager]: the assert's; NAME 1 [decal]: neutral
 	void Unknown_621500();								// 0x621500 (the name onto the model)
 	char *Unknown_621530(int race, int part, int style, int variant);	// 0x621530 (a part's model name, 'S' race part style variant; this unused: 0x621790 sets ecx)  // NAME 1 [all]: neutral
 	bool Unknown_621610(RenderObjClass *model, RenderObjClass *part, const char *format);	// 0x621610 (copies of part on the model's numbered bones; this unused)  // NAME 1 [all]: neutral
@@ -76,7 +76,7 @@ public:
 	ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2);	// 0x622180 (charview.cpp's 0x679160: the mode before was 5, 0; unknown2 a bool: the client tests it as a byte, mov al,[esp+0x50]; test al,al)  // NAME 1 [view, layer, unknown, unknown2]: as charview.cpp's
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_78(void *arg);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [arg]: InterfaceClass's
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)
@@ -106,7 +106,7 @@ public:
 	void Unknown_627FA0();							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)
 	void Unknown_6280E0();							// 0x6280E0 (the insignia list's textures)
 	void Unknown_628420();							// 0x628420 (the metal models turned)
-	void Unknown_628900(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x628900 (FAIL_IFs '!event', '!gadget')  // NAME 3 [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
+	void Unknown_628900(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x628900 (FAIL_IFs '!event', '!gadget')  // NAME 2 builder [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
 
 	CharacterViewClass *CharacterView;				// +0x208 (the view's slot +0x28)  // NAME 1: as ui_class.h's
 	LoginTaskClass *LoginTask;						// +0x20C  // NAME 1: as ui_class.h's
@@ -125,7 +125,7 @@ public:
 	std::map<int, ShipCustGadgetStruct> Gadgets;	// +0x238  // NAME 1: what it holds
 	bool Unknown248;								// +0x248 (the page's fonts loaded)
 	UIAvatrPullClass *Unknown24C;					// +0x24C the colour palette and its pull (pages 1 and 3)
-	RefCountPtr<TextureClass> ColorSliderTexture;	// +0x250  // NAME 3: the G_ASSERT's
+	RefCountPtr<TextureClass> ColorSliderTexture;	// +0x250  // NAME 2 builder: the G_ASSERT's
 	UnknownTextGadgetClass *NameGadget;					// +0x254 ('NAME_fa_ship04', id 0x36)  // NAME 1: as ui_login.cpp's
 	int Unknown258;									// +0x258 the part (0 hull .. 3 engine)
 	int Unknown25C;									// +0x25C the part's setting (primary, secondary)

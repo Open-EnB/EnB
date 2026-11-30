@@ -22,10 +22,10 @@ public:
 	UISpaceLightsClass(SpaceClientClass *client);				// 0x586240 (deleting 0x5862E0)  // NAME 1 [client]: the base's
 	virtual ~UISpaceLightsClass();						// 0x586310
 	virtual void Unknown_54();							// +0x54 0x5863D0 ('light01a': seven buttons, four sliders, the pad; Escape)
-	virtual void Activate();							// +0x58 0x586720 (activated: the lights read, light 0)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x586720 (activated: the lights read, light 0)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5867B0 (InterfaceClass's when Active)
 	virtual void Unknown_60();							// +0x60 0x5867D0 (every frame: the sliders, the pad)
-	virtual bool Process_Input(int key);					// +0x68 0x586800 (1 exit: the lights put back; 2 save; 3-7 a light chosen)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x586800 (1 exit: the lights put back; 2 save; 3-7 a light chosen)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5868D0();								// 0x5868D0 (the defaults: 0.5, the offsets 0.95)
 	void Unknown_586940();								// 0x586940 (the lights read from the main view's OrbitalManager)
 	void Unknown_586A70();								// 0x586A70 (the lights saved: OrbitalManager 0x4F3EF0; inlined into 0x586800)

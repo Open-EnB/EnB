@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __CHATGADG_H  // NAME 3 [chatgadg.h]: header name assumed from the client's ChatGadg.cpp
+#ifndef __CHATGADG_H  // NAME 2 d24 [chatgadg.h]: header name assumed from the client's ChatGadg.cpp
 #define __CHATGADG_H
 
 #include "textgadg.h"
@@ -26,7 +26,7 @@ class LineDisplayClientClass;
 class ClientClass;
 class INIClass;
 
-class ChatGadgetClass : public TextGadgetClass  // NAME 3: class-from-file (D24) for app\Client\ChatGadg.cpp
+class ChatGadgetClass : public TextGadgetClass  // NAME 2 d24: class-from-file (D24) for app\Client\ChatGadg.cpp
 {
 public:
 	ChatGadgetClass(LineDisplayClientClass *client);					// 0x65BFD0 (the 'chatgadg' keys registered on the first one; chat.ini loaded)  // NAME 1 [client]: what ui_chat_panel.cpp passes

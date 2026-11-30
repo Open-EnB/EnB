@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_LEXER_MATCH_LIST_H	// NAME 3 [expr_lexer_match_list.h]: header name assumed from the client's expr_lexer_match_list.cpp
+#ifndef __EXPR_LEXER_MATCH_LIST_H	// NAME 2 d24 [expr_lexer_match_list.h]: header name assumed from the client's expr_lexer_match_list.cpp
 #define __EXPR_LEXER_MATCH_LIST_H
 
 #include <hash_map.h>
@@ -33,12 +33,12 @@ struct ExprLexerMatchNodeStruct	// NAME 3 [ExprLexerMatchNodeStruct]
 		Children.clear();
 	}
 
-	bool Terminal;														// +0  // NAME 3 [Terminal]: a listed token ends here
+	bool Terminal;														// +0  // NAME 2 builder [Terminal]: a listed token ends here
 	std::hash_map<char, ExprLexerMatchNodeStruct *> Children;			// +4  // NAME 3 [Children]
 };
 
 // 8 bytes, vtable 0xAEBBD0.
-class ExprLexerMatchList : public ExprLexerMatch  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprLexerMatchList]: class-from-file (D24)
+class ExprLexerMatchList : public ExprLexerMatch  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [ExprLexerMatchList]: class-from-file (D24)
 {
 public:
 	ExprLexerMatchList();									// 0x4C5930
@@ -46,11 +46,11 @@ public:
 	virtual ~ExprLexerMatchList();							// 0x4C5EC0
 	virtual int Match(const char *text) const;						// 0x4C6530  // NAME 5: thunk order probable, binary.md 5.11
 
-	void Add(const char *tokens);								// 0x4C6160  // NAME 3 [Add]: the tokens, separated by spaces
-	void Add_Token(const char *token);							// 0x4C62C0  // NAME 3 [Add_Token]: 'token' from the assert
+	void Add(const char *tokens);								// 0x4C6160  // NAME 2 builder [Add]: the tokens, separated by spaces
+	void Add_Token(const char *token);							// 0x4C62C0  // NAME 2 builder [Add_Token]: 'token' from the assert
 
 protected:
-	ExprLexerMatchNodeStruct *Begin;							// +4  // NAME 3 [Begin]: from the constructors' asserts
+	ExprLexerMatchNodeStruct *Begin;							// +4  // NAME 2 builder [Begin]: from the constructors' asserts
 };
 
 #endif

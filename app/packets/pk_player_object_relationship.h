@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef PK_PLAYER_OBJECT_RELATIONSHIP_H  // NAME 3 [pk_player_object_relationship.h]: after the client's .cpp (D57)
+#ifndef PK_PLAYER_OBJECT_RELATIONSHIP_H  // NAME 2 builder [pk_player_object_relationship.h]: after the client's .cpp (D57)
 #define PK_PLAYER_OBJECT_RELATIONSHIP_H
 
 #include "pk.h"
@@ -35,7 +35,7 @@ public:
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873BA0
 
-	int ObjectID;	// +0x0C (-1 by default)  // NAME 3: the client's Print text 'ObjectID='
+	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
 	RelationshipClass Relationship;	// +0x10  // NAME 2: what it holds
 	int Priority;	// +0x18 (-63 by default; not read from the message)  // NAME 2: Get_Priority returns it
 	int Channel;	// +0x1C (UnknownPacketBaseClass::Unknown_14 of ObjectID; -1 by default)  // NAME 2: Get_Channel returns it
@@ -55,7 +55,7 @@ struct ReactionUpdateStruct  // NAME 1: neutral (D10): what it holds
 class ReactionUpdateIteratorClass  // NAME 1: neutral (D10): what it does
 {
 public:
-	virtual bool Is_Done() = 0;	// NAME 3: the client's FAIL_IF text 'Is_Done()'
+	virtual bool Is_Done() = 0;	// NAME 2 builder: the client's FAIL_IF text 'Is_Done()'
 	virtual ReactionUpdateStruct Get() = 0;	// NAME 2: what it does
 	virtual void Next() = 0;	// NAME 2: what it does
 };
@@ -63,7 +63,7 @@ public:
 class AttackerUpdateIteratorClass  // NAME 1: neutral (D10): what it does
 {
 public:
-	virtual bool Is_Done() = 0;	// NAME 3: the client's FAIL_IF text 'Is_Done()'
+	virtual bool Is_Done() = 0;	// NAME 2 builder: the client's FAIL_IF text 'Is_Done()'
 	virtual int Get() = 0;	// NAME 2: what it does
 	virtual void Next() = 0;	// NAME 2: what it does
 };
@@ -102,7 +102,7 @@ public:
 	void Add_Attacker(unsigned long id);	// 0x875060 (push_back)  // NAME 2: what it does
 	AttackerUpdateIteratorClass *Get_Iterator();	// 0x875280 (new'd)  // NAME 2: what it returns
 
-	bool Attacking;	// +0x0C  // NAME 3: the client's Print text 'Attacking='
+	bool Attacking;	// +0x0C  // NAME 2 gen: the client's Print text 'Attacking='
 	std::vector<unsigned long> Attackers;	// +0x10 (a count and the ids in the message: Print says '[data not displayed]')  // NAME 2: what it holds
 	int Priority;	// +0x20 (not read from the message)  // NAME 2: Get_Priority returns it
 };

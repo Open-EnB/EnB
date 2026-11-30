@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef VIEWBTTN_H  // NAME 3 [viewbttn.h]: header name assumed from the client's viewbttn.cpp
+#ifndef VIEWBTTN_H  // NAME 2 d24 [viewbttn.h]: header name assumed from the client's viewbttn.cpp
 #define VIEWBTTN_H
 
 #include "gadget.h"
@@ -37,7 +37,7 @@ public:
 	float Unknown10;									// +0x10 (1/32: a cell's height)
 };
 
-class ViewButtonClass : public RectangleGadgetClass	// NAME 3: class-from-file (D24) for viewbttn.cpp
+class ViewButtonClass : public RectangleGadgetClass	// NAME 2 d24: class-from-file (D24) for viewbttn.cpp
 {
 public:
 	ViewButtonClass(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 1 [x, y, width, height, view]: what the cockpit passes (0, 0, 640, 480)
@@ -50,7 +50,7 @@ public:
 
 	int Unknown40;										// +0x40 (the constructor leaves it)
 	MainViewClass *View;								// +0x44 (its client +0x4C, radar +0x80, cockpit +0x1D0)  // NAME 2: what it holds
-	bool ThrottleRightMouse;							// +0x48  // NAME 3: the option 'Cpit_ThrottleRightMouse' it holds
+	bool ThrottleRightMouse;							// +0x48  // NAME 2 builder: the option 'Cpit_ThrottleRightMouse' it holds
 	bool Unknown49;										// +0x49 (moving forward; the cockpit's 0x584A60 reads it)
 	bool Unknown4A;										// +0x4A (turning)
 	UnknownAFE0B8Class *Unknown4C;						// +0x4C

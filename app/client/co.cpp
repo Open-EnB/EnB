@@ -1729,8 +1729,8 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 // here: declaring it in the header moves aux_roots.cpp's pairs (the 0x6FB1E0 canary, workflow.md 3.4; P-DF1-2)
 template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaClass *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
-#define NUM_DAMAGE_POOLS 3	// NAME 3: the FAIL_IF's name
-class ProjDecalManagerClass	// NAME 3: the FAIL_IF's 'proj_decal_manager' (sclient.cpp declares its other members)
+#define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
+class ProjDecalManagerClass	// NAME 2 builder: the FAIL_IF's 'proj_decal_manager' (sclient.cpp declares its other members)
 {
 public:
 	void Unknown_7633E0(DecalGeneratorClass *generator, const ProjectedDecalClass &decal, RenderObjClass *model);	// 0x7633E0 (the damage decals 0x6FD310: an aux item's value onto the model)  // NAME 1 [generator, decal, model]: what 0x6FD310 passes

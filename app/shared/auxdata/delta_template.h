@@ -24,7 +24,7 @@
 #include "linearbu.h"
 #include "..\g_assert.h"
 
-template<class T> class DeltaTemplateClass : public DeltaClass  // NAME 3: by convention (D24) from the client's file delta_template.h
+template<class T> class DeltaTemplateClass : public DeltaClass  // NAME 2 d24: by convention (D24) from the client's file delta_template.h
 {
 public:
 	// in class, as the client's objects show: an object numbers the types whose constructors it compiles (the

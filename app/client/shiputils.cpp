@@ -29,7 +29,7 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 	const Vector3 *skin);
 
 // The decals by slot (0x18 bytes each, 16 slots: DecalStruct's layout, the slot in +0x00, 0x7FFFFFF in +0x04 for none)
-#define MAX_NUM_DECAL_SLOTS 16	// NAME 3: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
+#define MAX_NUM_DECAL_SLOTS 16	// NAME 2 builder: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
 
 static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) { d = s; }	// (inline: 0x80EAF0 calls operator= 0x75DA20 out of line one layer down)  // NAME 1: neutral (D10)
 // A mesh named '[prefix.]decalNN' gets slot NN's material (an empty slot's from the library, else the slot's decal
@@ -152,7 +152,7 @@ void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct>
 
 static INIClass _MetalDatabase;	// 0xBE8D30  // NAME 2: metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase
 // @0x80F470
-static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region)	// NAME 3 [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
+static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region)	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF; NAME 1 [Unknown_80F470]: neutral (D10); The region's first colour (a metal's from metal_equivalent_rgbs.ini) onto the '~s1' vertex materials once they differ
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
 		return;
@@ -780,7 +780,7 @@ static void Clear_Particle_Acceleration(RenderObjClass *robj)	// NAME 2: what it
 		}
 	}
 }
-static INIClass _BloodDatabase;	// 0xBE8D40  // NAME 3: the FAIL_IF '!_BloodDatabase.Find_Section(section)'
+static INIClass _BloodDatabase;	// 0xBE8D40  // NAME 2 builder: the FAIL_IF '!_BloodDatabase.Find_Section(section)'
 // The blood of a damaged organic object: blood.ini's section by the object's number (its BloodType, else Blood1 / Blood0)
 // @0x8117D0
 int Update_Blood_Particles(RenderObjClass *robj, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int effect_id)	// NAME 2 [all]: what it does with them (co.cpp's 0x6FE1E0 passes them)
@@ -932,7 +932,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 // '~S1' / '~S2' vertex materials (colour, stage 1 mapper, the shaders' post-detail colour function) and the skin colour
 // onto '~SK'. The work after the first loop is nested in the 'present' test, as 0x80F470 nests its own in 'if (differs)'
 // @0x812390
-void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region,	// NAME 3 [reg_mat_defs, current_region]: the FAIL_IF
+void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region,	// NAME 2 builder [reg_mat_defs, current_region]: the FAIL_IF
 	int axis, const Vector3 *skin)
 {
 	FAIL_IF(current_region >= reg_mat_defs.size()) {
@@ -1004,8 +1004,8 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 
 	FAIL_IF(!minfo) return;
 	int vmat_count = minfo->Vertex_Material_Count();
-	bool primary_material_present = false;	// NAME 3: the FAIL_IF
-	bool secondary_material_present = false;	// NAME 3: the FAIL_IF
+	bool primary_material_present = false;	// NAME 2 builder: the FAIL_IF
+	bool secondary_material_present = false;	// NAME 2 builder: the FAIL_IF
 	bool skin_material_present = false;	// NAME 2: as primary_material_present, '~SK'
 	for (int i = 0; i < vmat_count; i++) {
 		RefCountPtr<VertexMaterialClass> vmat = Create_Get(minfo->Get_Vertex_Material(i));

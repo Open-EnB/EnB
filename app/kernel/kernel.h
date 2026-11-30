@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef KERNEL_H  // NAME 3 [kernel.h]: header name assumed from the client's kernel.cpp
+#ifndef KERNEL_H  // NAME 2 d24 [kernel.h]: header name assumed from the client's kernel.cpp
 #define KERNEL_H
 
 #include <list>

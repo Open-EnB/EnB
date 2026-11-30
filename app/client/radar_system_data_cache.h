@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __RADAR_SYSTEM_DATA_CACHE_H  // NAME 3 [radar_system_data_cache.h]: header name assumed from the client's radar_system_data_cache.cpp
+#ifndef __RADAR_SYSTEM_DATA_CACHE_H  // NAME 2 d24 [radar_system_data_cache.h]: header name assumed from the client's radar_system_data_cache.cpp
 #define __RADAR_SYSTEM_DATA_CACHE_H
 
 #include "vector3.h"
@@ -23,7 +23,7 @@ class NavigationDataClass;
 class RadarDataClass;
 class StarmapDataClass;
 
-class RadarSystemDataCacheClass	// NAME 3: class-from-file (D24) for radar_system_data_cache.cpp
+class RadarSystemDataCacheClass	// NAME 2 d24: class-from-file (D24) for radar_system_data_cache.cpp
 {
 public:
 	RadarSystemDataCacheClass(ClientObjectClass *player, float extra_range);	// 0x7BDFC0  // NAME 2 [extra_range]: 0x7BE3A0 adds it; radar_system.cpp's 0x7BCA70 passes 0

@@ -25,7 +25,7 @@ class GlobalLockBasePacketClass : public UnknownPacketBaseClass  // NAME 5: thun
 public:
 	GlobalLockBasePacketClass(__int64 a, int b);	// 0x8653F0
 	GlobalLockBasePacketClass(PacketClass *raw);	// 0x865470
-	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client) = 0;	// +0x08 _purecall
 	virtual int Get_Data_Size();	// +0x0C 0x865570
 	virtual int Print(char *buffer, int len) = 0;	// +0x10 _purecall
@@ -36,7 +36,7 @@ public:
 };
 
 // opcode 227 (0x00E3, ?): vtable 0xB09528, constructor 0x865630, 0x28 bytes
-class GlobalLockRequestPacketClass : public GlobalLockBasePacketClass  // NAME 3: the client's Print text 'GlobalLockRequest'
+class GlobalLockRequestPacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockRequest'
 {
 public:
 	GlobalLockRequestPacketClass(__int64 a, int b, int x);	// 0x865590
@@ -50,7 +50,7 @@ public:
 };
 
 // opcode 228 (0x00E4, ?): vtable 0xB0955C, constructor 0x8658D0, 0x28 bytes
-class GlobalLockResponsePacketClass : public GlobalLockBasePacketClass  // NAME 3: the client's Print text 'GlobalLockResponse'
+class GlobalLockResponsePacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockResponse'
 {
 public:
 	GlobalLockResponsePacketClass(int x, __int64 a, int b);	// 0x865830
@@ -64,7 +64,7 @@ public:
 };
 
 // opcode 229 (0x00E5, ?): vtable 0xB09590, constructor 0x865B50, 0x20 bytes
-class GlobalLockReleasePacketClass : public GlobalLockBasePacketClass  // NAME 3: the client's Print text 'GlobalLockRelease'
+class GlobalLockReleasePacketClass : public GlobalLockBasePacketClass  // NAME 2 gen: the client's Print text 'GlobalLockRelease'
 {
 public:
 	GlobalLockReleasePacketClass(__int64 a);	// 0x865AD0

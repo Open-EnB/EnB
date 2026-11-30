@@ -15,7 +15,7 @@
 #include "..\..\wwmath\wwmath.h"
 #include "..\shared\auth_product.h"
 static Vector3 *_Points = NULL;		// 0xBE82C0: 16 sample directions on the unit sphere  // NAME 1: neutral (D10)
-static int _Instances = 0;			// 0xBE82C4  // NAME 3: the FAIL_IF's
+static int _Instances = 0;			// 0xBE82C4  // NAME 2 builder: the FAIL_IF's
 
 struct DazzleOccluderStruct			// NAME 1: neutral (D10): what 0x75DEE0 collects from the scene (8 bytes)
 {

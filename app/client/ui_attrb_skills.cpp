@@ -30,7 +30,7 @@ public:
 	bool Unknown_6A5440();								// 0x6A5440
 };
 class SlotDataClass { public: int Unknown_6A7990(); void Unknown_6A7860(); int Unknown_6A7A00(unsigned int index); char Unknown00[0x50]; };	// +0x00; 0x6A7990 (0x54A200: zero, then 0x6A7860) / 0x6A7860 / 0x6A7A00 (+0x44's element, else -1)  // NAME 1 [index]: neutral
-class SkillDataClass : public SlotDataClass  // NAME 3: skill_data.cpp
+class SkillDataClass : public SlotDataClass  // NAME 2 builder: skill_data.cpp
 {
 public:
 	SkillDataPeekClass Unknown50;						// +0x50
@@ -85,7 +85,7 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
 };
 #include "..\audio\soundlib.h"
 int Unknown_82F350(int race, int prof);				// chartemplate.cpp's 0x82F350 (race and profession to the class index)  // NAME 1: neutral (D10), as chartemplate.cpp's

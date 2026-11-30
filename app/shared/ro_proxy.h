@@ -73,7 +73,7 @@ public:
 
 	RenderObjClass *Proxied;								// +0x8C (ro_offset.h's assert 'Proxied', 0xB71A94)
 	Matrix3D Unknown090;									// +0x90 identity; the proxied object's transform as it was before Render set this object's
-	char SortLevel;											// +0xC0 (Get_Sort_Level / Set_Sort_Level; Render's static sort list)  // NAME 3: what it holds
+	char SortLevel;											// +0xC0 (Get_Sort_Level / Set_Sort_Level; Render's static sort list)  // NAME 2 builder: what it holds
 	bool Unknown0C1;										// +0xC1 (Render: the proxied object's particle buffers drawn as well)
 };
 

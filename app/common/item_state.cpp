@@ -51,8 +51,8 @@ bool String_To_Value(const char *text, ItemStateEnum *value)
 // @0x842970
 char *Value_To_String(char *buf, int size, ItemStateEnum value)
 {
-	char str_enum[64];	// NAME 3: the FAIL_IF's 'str_enum'
-	int slen = strlen("ItemStateEnum:");	// NAME 3: the FAIL_IF's 'slen'
+	char str_enum[64];	// NAME 2 builder: the FAIL_IF's 'str_enum'
+	int slen = strlen("ItemStateEnum:");	// NAME 2 builder: the FAIL_IF's 'slen'
 	sprintf(str_enum, "%x", value);
 	FAIL_IF((int)(slen + strlen(str_enum) + 1 ) > size) return(NULL);
 	strcpy(buf, "ItemStateEnum:");

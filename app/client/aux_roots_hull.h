@@ -21,7 +21,7 @@ inline char *Value_To_String(char *buf, int, const HullPreviewStatusEnum &value)
 inline bool String_To_Value(const char *text, HullPreviewStatusEnum *value) { return sscanf(text, "%d", *value) != 0; }
 
 // vtable 0xB03304, built inline in 0x7518A0
-// NAME 3: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match)
+// NAME 2 d24: the client's root string "Hull", Westwood XxxClass (D24); structure = - (no match)
 class DeltaHullClass : public UnknownSendRootClass
 {
 public:

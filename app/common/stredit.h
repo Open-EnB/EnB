@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __STREDIT_H  // NAME 3 [stredit.h]: header name assumed from the client's stredit.cpp
+#ifndef __STREDIT_H  // NAME 2 d24 [stredit.h]: header name assumed from the client's stredit.cpp
 #define __STREDIT_H
 
 #include <string.h>
@@ -28,7 +28,7 @@ namespace std { template<class _E> struct char_traits; template<class _Ty> class
 class StringEditClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	StringEditClass(int maxlen, const char *string, unsigned int flags, const char *chars);	// 0x84AA10 (String gets maxlen + 2 bytes)  // NAME 3 [maxlen]: the asserts' MaxLen; NAME 1 [string, flags, chars]: neutral
+	StringEditClass(int maxlen, const char *string, unsigned int flags, const char *chars);	// 0x84AA10 (String gets maxlen + 2 bytes)  // NAME 2 builder [maxlen]: the asserts' MaxLen; NAME 1 [string, flags, chars]: neutral
 	~StringEditClass();													// 0x84AAB0
 	bool Process_Key(KernelEventClass *event);							// 0x84AAD0 (G_ASSERT 'String[MaxLen + 1] == STRING_CHECK_VALUE': true when the key was taken)  // NAME 2: what it does
 	bool Insert(const char *text);										// 0x84B020 (G_ASSERT 'StrLen == (int)strlen(String)': at the cursor)  // NAME 2: what it does

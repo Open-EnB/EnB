@@ -31,9 +31,9 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x8813C0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x8813A0
 
-	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 3: the client's Print text 'String='
-	int Type;	// +0x10  // NAME 3: the client's Print text 'Type='
-	short Size;	// +0x14  // NAME 3: the client's Print text 'Size='
+	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
+	int Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='
+	short Size;	// +0x14  // NAME 2 gen: the client's Print text 'Size='
 };
 
 #endif

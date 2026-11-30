@@ -16,7 +16,7 @@ class ClientObjectClass;
 
 // The panel (vtable 0xAF3894, slots +0x08..+0x10 pure; constructor 0x5BF600, destructor 0x5BF660, deleting 0x5BF630, all in
 // the object before ui_mfd_extended_context_harvestable.cpp's)
-class UIMFDExtendedContextClass : public RefCountClass	// NAME 3: D24 class-from-file for ui_mfd_extended_context.h
+class UIMFDExtendedContextClass : public RefCountClass	// NAME 2 d24: D24 class-from-file for ui_mfd_extended_context.h
 {
 public:
 	UIMFDExtendedContextClass(MFDInterface *owner);		// 0x5BF600  // NAME 2 [owner]: what it holds

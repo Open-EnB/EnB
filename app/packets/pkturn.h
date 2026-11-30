@@ -30,8 +30,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AB790
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AB5B0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Intensity;	// +0x10  // NAME 3: the client's Print text 'Intensity='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	float Intensity;	// +0x10  // NAME 2 gen: the client's Print text 'Intensity='
 };
 
 #endif

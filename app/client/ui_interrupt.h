@@ -43,8 +43,8 @@ public:
 	TrailGaugeGadgetClass *Unknown1C;					// +0x1C ('inter_bar%d': the interrupt's progress)
 	TrailGaugeGadgetClass *Unknown20;					// +0x20 ('inter2_bar%d': the skill's progress)
 	int Unknown24;										// +0x24 (the constructor leaves it)
-	DurationClass StartTime;							// +0x28 (0x60EC70; G_ASSERT '(ActivationTime - StartTime) > Millisecond(0)')  // NAME 3: the assert's
-	DurationClass ActivationTime;						// +0x30 (0x60ECA0)  // NAME 3: the assert's
+	DurationClass StartTime;							// +0x28 (0x60EC70; G_ASSERT '(ActivationTime - StartTime) > Millisecond(0)')  // NAME 2 builder: the assert's
+	DurationClass ActivationTime;						// +0x30 (0x60ECA0)  // NAME 2 builder: the assert's
 	InterruptStateType Unknown38;						// +0x38 (0x60F1A0: the threat's state +0x28; 1 'Powering Up' / 3 'Interrupt Failed' run the skill's bar)
 	float Unknown3C;									// +0x3C (the skill's progress: the times' share, 0..1)
 	float Unknown40;									// +0x40 (0x60F1A0: the target's InterruptProgress, else 0)

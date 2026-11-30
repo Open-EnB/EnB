@@ -21,7 +21,7 @@
 #pragma once
 #endif
 
-#ifndef __KV_TRIPL_H  // NAME 3 [kv_tripl.h]: by convention from the client's kv_tripl.cpp and this header's assert
+#ifndef __KV_TRIPL_H  // NAME 2 d24 [kv_tripl.h]: by convention from the client's kv_tripl.cpp and this header's assert
 #define __KV_TRIPL_H
 
 #include <string.h>
@@ -34,7 +34,7 @@
 **	One triple: three strings copied into fixed buffers (0x340 bytes, from operator new). Each copy
 **	asserts that the string fits ('strlen(value) < member_size', kv_tripl.cpp line 34).
 */
-class KVTripleClass  // NAME 3: by convention (D24) from the client's file kv_tripl.cpp
+class KVTripleClass  // NAME 2 d24: by convention (D24) from the client's file kv_tripl.cpp
 {
 public:
 	KVTripleClass(const char *key, const char *value, const char *type);	// 0x4B84C0
@@ -50,7 +50,7 @@ public:
 /*
 **	The list: the triples in the order added (V, the client's name) and an index by key.
 */
-class KVTripleListClass  // NAME 3: by convention (D24) from kv_tripl.cpp, KVListClass's sibling
+class KVTripleListClass  // NAME 2 d24: by convention (D24) from kv_tripl.cpp, KVListClass's sibling
 {
 public:
 	KVTripleListClass();																				// 0x4B87B0

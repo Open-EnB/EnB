@@ -2,7 +2,7 @@
 // properties to the item examination window's panels (the client's ui_item_examination_property_router.cpp, __FILE__
 // 0xB78AB0; this header's name is assumed from it, NAME 3). 0x1C bytes, tables 0xAEE6CC / 0xAEE6A0 (+0x04); the window's
 // slot +0x94 0x532640 makes one on the stack.
-#ifndef UI_ITEM_EXAMINATION_PROPERTY_ROUTER_H  // NAME 3 [ui_item_examination_property_router.h]: header name assumed from the client's ui_item_examination_property_router.cpp
+#ifndef UI_ITEM_EXAMINATION_PROPERTY_ROUTER_H  // NAME 2 d24 [ui_item_examination_property_router.h]: header name assumed from the client's ui_item_examination_property_router.cpp
 #define UI_ITEM_EXAMINATION_PROPERTY_ROUTER_H
 
 #include "..\..\wwlib\refcount.h"
@@ -55,10 +55,10 @@ class UIItemExaminationPropertyRouterBaseClass  // NAME 1: neutral (D10)
 {
 public:
 	virtual void Clear() = 0;																// +0x00  // NAME 1 [Clear]: what it does
-	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property) = 0;			// +0x04 (FAIL_IF '!property'; the parameter's type: the builder 0x522860 converts each RefCountPtr<ClientItemPropertyClass> local into a temporary of another instantiation, 0x5292C0, dtor 0x529040)  // NAME 3 [property]: the FAIL_IF's; NAME 1 [Route]: the file's
+	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property) = 0;			// +0x04 (FAIL_IF '!property'; the parameter's type: the builder 0x522860 converts each RefCountPtr<ClientItemPropertyClass> local into a temporary of another instantiation, 0x5292C0, dtor 0x529040)  // NAME 2 builder [property]: the FAIL_IF's; NAME 1 [Route]: the file's
 };
 
-class UIItemExaminationPropertyRouterClass : public UIItemExaminationPropertyRouterBaseClass, public ClientItemPropertyVisitorClass  // NAME 3: class-from-file (D24) for ui_item_examination_property_router.cpp
+class UIItemExaminationPropertyRouterClass : public UIItemExaminationPropertyRouterBaseClass, public ClientItemPropertyVisitorClass  // NAME 2 d24: class-from-file (D24) for ui_item_examination_property_router.cpp
 {
 public:
 	UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description);	// 0x537830  // NAME 1 [title, attributes, specials, options, description]: the panels

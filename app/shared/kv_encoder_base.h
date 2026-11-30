@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __KV_ENCODER_BASE_H  // NAME 3 [kv_encoder_base.h]: header name assumed from the client's kv_encoder_base.cpp
+#ifndef __KV_ENCODER_BASE_H  // NAME 2 d24 [kv_encoder_base.h]: header name assumed from the client's kv_encoder_base.cpp
 #define __KV_ENCODER_BASE_H
 
 #include <list>
@@ -54,7 +54,7 @@ public:
 };
 
 // vtable 0xAEB62C (the destructor only), size 0x0C
-class KVEncoderBaseClass  // NAME 3: by convention (D24) from the client's file kv_encoder_base.cpp
+class KVEncoderBaseClass  // NAME 2 d24: by convention (D24) from the client's file kv_encoder_base.cpp
 {
 public:
 	KVEncoderBaseClass(KVListClass &list, int flags, const char *prefix);	// 0x4B3850

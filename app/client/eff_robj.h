@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef EFF_ROBJ_H  // NAME 3 [eff_robj.h]: header name assumed from the client's eff_robj.cpp
+#ifndef EFF_ROBJ_H  // NAME 2 d24 [eff_robj.h]: header name assumed from the client's eff_robj.cpp
 #define EFF_ROBJ_H
 
 #include "eff_o.h"
@@ -22,7 +22,7 @@
 // A render object on the unary end (vtable 0xB001C0, 12 slots, 0xDC bytes, constructor 0x6EEEA0, destructor
 // 0x6EF040). Its own flag bits: 0x200 the model scaled by the source's radius, 0x400 moved from the source's
 // centre to its surface towards the camera, 0x800 facing the camera, 0x1000 its texture mappers reset at the start.
-class RObjEffectClass : public UnaryEffectClass	// NAME 3: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes
+class RObjEffectClass : public UnaryEffectClass	// NAME 2 builder: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes
 {
 public:
 	RObjEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EEEA0 (FAIL_IF '!RObj' l.40)  // NAME 1 [client .. cycle_time]: the base's; robj: the member
@@ -33,7 +33,7 @@ public:
 	virtual void Unknown_20();							// +0x20 0x6EF4A0 (the model out of its scene)
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6EF160 (flag 0x200: the scale undone, then made again for the new source)  // NAME 1 [game_id]: the base's
 
-	RenderObjClass *RObj;								// +0xD8  // NAME 3: the constructor's FAIL_IF '!RObj'
+	RenderObjClass *RObj;								// +0xD8  // NAME 2 builder: the constructor's FAIL_IF '!RObj'
 };
 
 // The unary effect on the screen (vtable 0xB001FC, 12 slots, 0xF0 bytes, constructor 0x6EF4C0; its destructor is
@@ -61,14 +61,14 @@ public:
 	virtual void Unknown_20();							// +0x20 0x6EFC00 (the model out of its scene)
 	virtual void Unknown_3C(UnaryEffectClass *unary, int next);	// +0x3C 0x6EFC20 (flag 0x4000)  // NAME 1 [unary, next]: the base's
 
-	RenderObjClass *RObj;								// +0xE0  // NAME 3: the destructor's G_ASSERT 'RObj->Get_Scene() == NULL'
+	RenderObjClass *RObj;								// +0xE0  // NAME 2 builder: the destructor's G_ASSERT 'RObj->Get_Scene() == NULL'
 };
 
 // The binary effect that looks along its line (vtable 0xB00284, 16 slots, 0xE4 bytes, constructor 0x6EFC70; its
 // destructor is the implicit one, 0x6EFDE0, scalar deleting 0x6EFDB0). Its own flag bits: 0x10000 the model scaled
 // by its object's radius, 0x20000 at the source looking at the target (clear: at the target looking at the
 // source), 0x40000 from the target's position (ClientObjectClass slot +0x24) instead of TargetPosition.
-class RObjLookAtEffectClass : public Unknown6EF910EffectClass	// NAME 3: effect.ini's EffectClass 'RObjLookAtEffect' (0xB92F7C), which the helper 0x6EA5E0 makes
+class RObjLookAtEffectClass : public Unknown6EF910EffectClass	// NAME 2 builder: effect.ini's EffectClass 'RObjLookAtEffect' (0xB92F7C), which the helper 0x6EA5E0 makes
 {
 public:
 	RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EFC70 (flags 0x80 / 0x100 set)  // NAME 1 [client .. robj]: the base's

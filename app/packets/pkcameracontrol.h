@@ -31,8 +31,8 @@ public:
 	virtual int Get_Channel() { return(Unknown14); }	// +0x18 0x878320
 	virtual int Get_Type();	// +0x28 0x878520  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int Message;	// +0x0C  // NAME 3: the client's Print text 'Message='
-	int GameID;	// +0x10  // NAME 3: the client's Print text 'GameID='
+	int Message;	// +0x0C  // NAME 2 gen: the client's Print text 'Message='
+	int GameID;	// +0x10  // NAME 2 gen: the client's Print text 'GameID='
 	int Unknown14;	// +0x14
 };
 

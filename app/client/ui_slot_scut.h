@@ -61,7 +61,7 @@ public:
 	int Unknown_670910();								// 0x670910 (its render's slot)
 
 	char Unknown60[0x64 - sizeof(RenderObjGadgetClass)];
-	SlotDataRenderClass *SlotRender;					// +0x64 (0x670910's FAIL_IF '!SlotRender')  // NAME 3: the FAIL_IF's
+	SlotDataRenderClass *SlotRender;					// +0x64 (0x670910's FAIL_IF '!SlotRender')  // NAME 2 builder: the FAIL_IF's
 };
 
 // The 0x70-byte gadget of a shortcut (table 0xAFB1A4)
@@ -85,7 +85,7 @@ public:
 
 	SlotDataClass *Get_Slot_Data() { return(SlotData); }
 	char Unknown84[0x98 - 0x84];						// +0x84
-	SlotDataClass *SlotData;							// +0x98 (0x62DE80's class's FAIL_IF '!SlotData')  // NAME 3: the FAIL_IF's
+	SlotDataClass *SlotData;							// +0x98 (0x62DE80's class's FAIL_IF '!SlotData')  // NAME 2 builder: the FAIL_IF's
 };
 
 // The shortcut gadgets of a slot interface's slots (0x60 bytes, table 0xAF82A8; 0x62E150 makes it). The name is the client's RTTI:
@@ -93,18 +93,18 @@ public:
 class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
 {
 public:
-	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 3 [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
+	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490 (FAIL_IFs l.61, l.64)  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
 	virtual ~SlotDataShortcutInterface();				// +0x00 0x6307B0 (deleting 0x630650; FAIL_IF l.72)
 	virtual void Set_UI(const RefCountPtr<ShortcutInterface> &ui);	// +0x04 0x630980 (FAIL_IF l.83)  // NAME 2: the base's
 	virtual RenderObjGadgetClass *Unknown_0C(int slot);		// +0x0C 0x631000 (FAIL_IFs l.247-256)  // NAME 2 [slot]: what the render's slot +0x40 gets
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540 (FAIL_IFs l.295, l.298)  // NAME 2 [gadget, key]: the base's
-	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270 (FAIL_IFs l.269-276)  // NAME 3 [key]: the FAIL_IF's
+	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270 (FAIL_IFs l.269-276)  // NAME 2 builder [key]: the FAIL_IF's
 	virtual int Unknown_18();							// +0x18 0x6315C0 (FAIL_IF l.306)
 
 	void Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x6309D0 (the SlotDataEventDataChange callback)  // NAME 2: what it does; NAME 2 [event, slot_data]: the callback's types
-	void Update(SlotDataClass *slotdata);				// 0x6309F0 (FAIL_IFs l.95, l.96, l.179, l.182, l.226; G_ASSERT 'restored' l.138): a shortcut for each new slot  // NAME 2: what it does; NAME 3 [slotdata]: the FAIL_IF's
+	void Update(SlotDataClass *slotdata);				// 0x6309F0 (FAIL_IFs l.95, l.96, l.179, l.182, l.226; G_ASSERT 'restored' l.138): a shortcut for each new slot  // NAME 2: what it does; NAME 2 builder [slotdata]: the FAIL_IF's
 
-	SlotDataInterface *SlotIFace;						// +0x48 (FAIL_IF '!SlotIFace' l.61)  // NAME 3: the FAIL_IF's
+	SlotDataInterface *SlotIFace;						// +0x48 (FAIL_IF '!SlotIFace' l.61)  // NAME 2 builder: the FAIL_IF's
 	bool Updated;										// +0x4C (0x6309F0: set on its first full pass)  // NAME 2: what it holds
 	std::set<int> Slots;								// +0x50 (the slots shortcuts have been made for)  // NAME 2: what it holds
 };

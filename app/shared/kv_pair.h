@@ -15,14 +15,14 @@
 #pragma once
 #endif
 
-#ifndef __KV_PAIR_H  // NAME 3 [kv_pair.h]: header name assumed from the client's kv_pair.cpp
+#ifndef __KV_PAIR_H  // NAME 2 d24 [kv_pair.h]: header name assumed from the client's kv_pair.cpp
 #define __KV_PAIR_H
 
 #include "auxdata\permstr.h"
 #include "strconv_lib.h"
 
 // vtable 0xAEB7EC (the destructor, then six pure slots), size 0x0C
-class KVPairClass  // NAME 3: by convention (D24) from the client's file kv_pair.cpp
+class KVPairClass  // NAME 2 d24: by convention (D24) from the client's file kv_pair.cpp
 {
 public:
 	KVPairClass(const char *key, bool even, bool odd);						// 0x4B7EB0
@@ -36,7 +36,7 @@ public:
 	virtual bool Is_Changed() const = 0;										// +0x14 the value differs from the saved one  // NAME 2: descriptive name of the vtable slot (D57)
 	virtual void Update_Saved() = 0;											// +0x18 saves the current value  // NAME 2: descriptive name of the vtable slot (D57)
 
-	PermString Key;					// +0x04  // NAME 3: after the assert's parameter key (kv_pair.cpp)
+	PermString Key;					// +0x04  // NAME 2 builder: after the assert's parameter key (kv_pair.cpp)
 	bool Unknown08;					// +0x08 the encoder's even bits (KVEncoderBaseClass::Unknown_Test)
 	bool Unknown09;					// +0x09 the odd bits
 
@@ -73,7 +73,7 @@ public:
 	virtual bool Is_Changed() const;
 	virtual void Update_Saved();
 
-	KVAccessorClass<T> *Accessor;		// +0x0C  // NAME 3: after the assert's parameter accessor (kv_pair.cpp)
+	KVAccessorClass<T> *Accessor;		// +0x0C  // NAME 2 builder: after the assert's parameter accessor (kv_pair.cpp)
 	T Value;									// +0x10 the saved value  // NAME 2: describes what it does
 };
 

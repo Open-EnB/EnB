@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef GD_UIMESH_H  // NAME 3 [gd_uimesh.h]: by convention from its class UIMeshGadgetClass (thunk order) and its place in retail's object order (between gd_uiback and gd_uisld)
+#ifndef GD_UIMESH_H  // NAME 2 d24 [gd_uimesh.h]: by convention from its class UIMeshGadgetClass (thunk order) and its place in retail's object order (between gd_uiback and gd_uisld)
 #define GD_UIMESH_H
 
 #include "gd_robj.h"

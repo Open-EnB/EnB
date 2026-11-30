@@ -13,17 +13,17 @@
 #ifndef PX_CALLBACK_TYPE_H  // NAME 1 [px_callback_type.h]: provisional header name (px_callback_type.cpp's)
 #define PX_CALLBACK_TYPE_H
 
-enum PxCallbackType {  // NAME 3: the client's name string 'PxCallbackType' (0x453740)
-	PX_CALLBACK_ACCURATE = 1,  // NAME 3: the string 'Accurate'
-	PX_CALLBACK_LIBERAL = 2,  // NAME 3: the string 'Liberal'
-	PX_CALLBACK_CONSERVATIVE = 4,  // NAME 3: the string 'Conservative'
-	PX_CALLBACK_POLLING = 8  // NAME 3: the string 'Polling'
+enum PxCallbackType {  // NAME 2 builder: the client's name string 'PxCallbackType' (0x453740)
+	PX_CALLBACK_ACCURATE = 1,  // NAME 2 builder: the string 'Accurate'
+	PX_CALLBACK_LIBERAL = 2,  // NAME 2 builder: the string 'Liberal'
+	PX_CALLBACK_CONSERVATIVE = 4,  // NAME 2 builder: the string 'Conservative'
+	PX_CALLBACK_POLLING = 8  // NAME 2 builder: the string 'Polling'
 };
 
-enum PxCallbackEvent {  // NAME 3: the client's name string 'PxCallbackEvent' (0x453900)
-	PX_EVENT_ENTER = 0,  // NAME 3: _EventStrings[0] 'Enter'
-	PX_EVENT_EXIT = 1,  // NAME 3: _EventStrings[1] 'Exit'
-	PX_EVENT_UPDATE = 2  // NAME 3: _EventStrings[2] 'Update' (the loose box's process passes 2)
+enum PxCallbackEvent {  // NAME 2 builder: the client's name string 'PxCallbackEvent' (0x453900)
+	PX_EVENT_ENTER = 0,  // NAME 2 builder: _EventStrings[0] 'Enter'
+	PX_EVENT_EXIT = 1,  // NAME 2 builder: _EventStrings[1] 'Exit'
+	PX_EVENT_UPDATE = 2  // NAME 2 builder: _EventStrings[2] 'Update' (the loose box's process passes 2)
 };
 
 const char *PxCallbackType_Name();												// 0x453740 'PxCallbackType'  // NAME 2: what it returns

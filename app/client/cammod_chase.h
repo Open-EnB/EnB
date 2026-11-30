@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\cammod_chase.h, the chase camera module (the client's
 // cammod_chase.cpp per its __FILE__ 0xB9E658; this header's name by convention, D24). Laid out from the constructor
 // 0x79BB80 (0x38 bytes, CameraManagerClass's new) (CM1, 2026-11-07).
-#ifndef CAMMOD_CHASE_H  // NAME 3 [cammod_chase.h]: header name from cammod_chase.cpp (D24)
+#ifndef CAMMOD_CHASE_H  // NAME 2 d24 [cammod_chase.h]: header name from cammod_chase.cpp (D24)
 #define CAMMOD_CHASE_H
 
 #include "cammod.h"

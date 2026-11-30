@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __MOUSE_TARGETING_H  // NAME 3 [mouse_targeting.h]: header name assumed from the client's mouse_targeting.cpp
+#ifndef __MOUSE_TARGETING_H  // NAME 2 d24 [mouse_targeting.h]: header name assumed from the client's mouse_targeting.cpp
 #define __MOUSE_TARGETING_H
 
 #include "ref_ptr.h"

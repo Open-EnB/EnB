@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __FONTDATABASE_H  // NAME 3 [fontdatabase.h]: header name assumed from the client's fontdatabase.cpp
+#ifndef __FONTDATABASE_H  // NAME 2 d24 [fontdatabase.h]: header name assumed from the client's fontdatabase.cpp
 #define __FONTDATABASE_H
 
 #include <string>
@@ -98,7 +98,7 @@ struct FontInitStruct  // NAME 2: one INIT-n section of fontsys.ini (a screen re
 
 #include "fontstring.h"	// FontStruct, FontSoundStruct, FontStringStruct
 
-class FontDatabaseClass  // NAME 3: by convention (D24) from the client's fontdatabase.cpp
+class FontDatabaseClass  // NAME 2 d24: by convention (D24) from the client's fontdatabase.cpp
 {
 public:
 	FontDatabaseClass();													// 0x6BE5C0

@@ -49,16 +49,16 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 };
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
-class UITreeMClass : public InterfaceClass	// NAME 3: class-from-file (D24) for app\Client\ui_treem.cpp
+class UITreeMClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
 {
 public:
 	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's
 	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
 	virtual void Unknown_54();							// 0x654E30 (empty)
-	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x655420 (closes when active)
 	virtual void Unknown_60();							// 0x655440 (the lines shown)
-	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 1: what it does
 	virtual void Add_Child(int id, const char *string, int parent);	// +0x8C 0x6551B0 (an item under the item 'parent')  // NAME 1: what it does
 	virtual bool Refresh();								// +0x90 0x655700 (the lines' texts and buttons from the items; false when unchanged)  // NAME 1: what it does

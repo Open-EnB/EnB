@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_radio_entry.h, the private channel's password window (its
 // model 'cht04', 'cht04.ini': 'Enter Password', 'Create Password'). The file name is the client's (ui_radio_entry.cpp's
 // assert '!PasswordGadget || !ConfirmGadget'); the client holds no string of this header (NAME 3, D137).
-#ifndef UI_RADIO_ENTRY_H  // NAME 3 [ui_radio_entry.h]: header name assumed from the client's ui_radio_entry.cpp
+#ifndef UI_RADIO_ENTRY_H  // NAME 2 d24 [ui_radio_entry.h]: header name assumed from the client's ui_radio_entry.cpp
 #define UI_RADIO_ENTRY_H
 
 #include <string>
@@ -11,16 +11,16 @@
 class UnknownTextGadgetClass;
 
 // The private channel's password window (0xC4 bytes, tables 0xAF683C / 0xAF6830 / 0xAF6824)
-class UIRadioEntryClass : public ChatPanelUIBase	// NAME 3: class-from-file (D24) for app\client\ui_radio_entry.cpp
+class UIRadioEntryClass : public ChatPanelUIBase	// NAME 2 d24: class-from-file (D24) for app\client\ui_radio_entry.cpp
 {
 public:
 	UIRadioEntryClass(SpaceClientClass *client, int state);		// 0x5E6290 (deleting 0x5E6300)  // NAME 1 [client, state]: what the members hold
 	virtual ~UIRadioEntryClass();						// 0x5E6330
 	virtual void Unknown_54();							// +0x54 0x5E63C0 ('cht04': the buttons 'EXIT', 'TEXT_FIELD00', 'TEXT_FIELD01', 'BUTTON02', 'BUTTON03', the text boxes)
-	virtual void Activate();							// +0x58 0x5E6610  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5E6610  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5E66E0
 	virtual void Unknown_60();							// +0x60 0x5E6700 (every frame: the text boxes; enter moves on, then sends)
-	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5E6840 (1 exit; 2, 3 the text boxes; 4 cancel; 5 OK: 0x5E6A20)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E6A20(int key);						// 0x5E6A20 (cancel or OK per state)  // NAME 1 [key]: what 0x5E6840 passes
 	void Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text);	// 0x5E6B10  // NAME 1 [font, text]: neutral
 	void Unknown_5E6BA0();								// 0x5E6BA0 (the title, the message and the boxes' labels per state)

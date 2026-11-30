@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#ifndef __INTRFACE_H  // NAME 3 [intrface.h]: header name assumed from the client's intrface.cpp
+#ifndef __INTRFACE_H  // NAME 2 d24 [intrface.h]: header name assumed from the client's intrface.cpp
 #define __INTRFACE_H
 
 #include "..\..\wwlib\refcount.h"
@@ -90,21 +90,21 @@ class InterfaceKeyHandlerClass;
 // emitted next to smouse.cpp, +0x58 / +0x5C / +0x60 / +0x7C / +0x80 / +0x84 intrface.cpp's (activate /
 // deactivate). The views release them through the RefCountClass at +0x38 (dec [p+0x3C], then [[p+0x38]]'s slot 0)
 class SceneClass;
-class InterfaceClass : public GClass, public RefCountClass  // NAME 3: by convention (D24) from the client's intrface.cpp (constructors 0x540A90 / 0x540D30, table 0xAEEF98)
+class InterfaceClass : public GClass, public RefCountClass  // NAME 2 d24: by convention (D24) from the client's intrface.cpp (constructors 0x540A90 / 0x540D30, table 0xAEEF98)
 {
 public:
 	InterfaceClass(UIViewClass *view, int unknown);										// 0x540A90 (+0x48 the view, +0x44 the second, referenced)  // NAME 2 [view]: the member's assert '!View'; NAME 1 [unknown]: neutral
 	virtual ~InterfaceClass();																// 0x540E90 (slot 0x540D00; G_ASSERT '!View')
 	static SignalMap &Get_Signal_Map();													// 0x540A20: the function-local static 0xBE5AF0 (the chat panel's, chat window's and font option's events)  // NAME 2: as GadgetClass's and ControlKeysManager's
 	virtual void Unknown_54() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction
-	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x541210 (deactivates when Active)
 	virtual void Unknown_60();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
-	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 1 [ini]: what 0x745080 passes
 	virtual void Unknown_70(ControlKeysManager *manager) {}							// 0x515710
-	virtual void Set_Control_Keys(ControlKeysManager *manager) {}							// 0x515730  // NAME 3: override of the NAME 5 virtual
+	virtual void Set_Control_Keys(ControlKeysManager *manager) {}							// 0x515730  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_78(void *arg) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [arg]: neutral
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 1 [view, arg]: what the callers pass
 	virtual void Unknown_80();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')
@@ -119,12 +119,12 @@ public:
 #endif
 	UIViewClass *Get_View() { return(View); }												// (map_pip.cpp's 0x692E00: the register after the load matches only so)  // NAME 2: what it returns
 	SceneClass *Peek_Scene() { return((SceneClass *)Unknown44); }							// (map_pip.cpp's 0x692E00; +0x44 is what the render objects are added to)  // NAME 2: what 0x692E00 does with it
-	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3: the asserts'
-	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 3: the assert's
+	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 2 builder: the asserts'
+	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
 	LineDisplayClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)
 	int Unknown44;																			// +0x44: nothing is shown while it is 0 (the view's scene, slot +0x50: referenced)
-	UIViewClass *View;																		// +0x48 (the destructor's G_ASSERT '!View')  // NAME 3: the assert's
+	UIViewClass *View;																		// +0x48 (the destructor's G_ASSERT '!View')  // NAME 2 builder: the assert's
 #ifdef __INTRFACE_MEMBERS
 	// (typed here only for intrface.cpp until the windows' casts of the array, (X *)Unknown4C, take its address)
 	InterfaceKeyListClass Unknown4C;														// +0x4C (0x721D50 / 0x721D80): what the control keys are registered with
@@ -140,8 +140,8 @@ public:
 #else
 	char Unknown70[0x7C - 0x70];															// +0x70
 #endif
-	bool Active;																			// +0x7C (FAIL_IF '!Active'; the views' slot +0x14 tests it)  // NAME 3: the FAIL_IF's
-	GadgetClass *PartialDeactivatedGadget;															// +0x80 (0x541550 news it, 0x40 bytes, 0x660D30)  // NAME 3: the assert's
+	bool Active;																			// +0x7C (FAIL_IF '!Active'; the views' slot +0x14 tests it)  // NAME 2 builder: the FAIL_IF's
+	GadgetClass *PartialDeactivatedGadget;															// +0x80 (0x541550 news it, 0x40 bytes, 0x660D30)  // NAME 2 builder: the assert's
 };
 
 #ifdef __INTRFACE_MEMBERS

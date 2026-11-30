@@ -7,7 +7,7 @@
 
 // One piece of music of a theme: music.ini's Component-NN of a [MusicTheme-NNN] section. 0xC bytes (made at
 // MusicThemeClass::Add_Component 0x43C100).
-class MusicComponentClass  // NAME 3: class-from-file (D24) for audio\musiccomponent.cpp
+class MusicComponentClass  // NAME 2 d24: class-from-file (D24) for audio\musiccomponent.cpp
 {
 public:
 	MusicComponentClass(const char *name, float fade_in, float fade_out);	// 0x4370C0 (G_ASSERT 'name', l.45; the times are seconds)  // NAME 2 [fade_in, fade_out]: the ini's FadeIn-NN, read twice

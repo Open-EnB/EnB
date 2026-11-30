@@ -25,7 +25,7 @@
 #pragma once
 #endif
 
-// NAME 3 [stars.h]: header of the client's app\shared\stars.cpp (assert __FILE__)
+// NAME 2 d24 [stars.h]: header of the client's app\shared\stars.cpp (assert __FILE__)
 #ifndef __STARS_H
 #define __STARS_H
 

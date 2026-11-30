@@ -20,7 +20,7 @@ class Matrix3D;
 // (2-D) or attached to a bone of a model (3-D). 0x2C bytes (BridgeSoundManagerClass's first own member is at +0x2C).
 // The class and its member names LoopingSounds, RandomSounds, NumChannels, CurrentChannel, and the sounds'
 // RenderObj and Sound, are the client's (ambientsoundmanager.cpp's FAIL_IF / G_ASSERT texts, l.84-577).
-class AmbientSoundManagerClass  // NAME 3: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2)
+class AmbientSoundManagerClass  // NAME 2 d24: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2)
 {
 public:
 	// a sound started at random intervals (0x28 bytes, made at 0x434C60; the destructor 0x4346C0 is the compiler's)

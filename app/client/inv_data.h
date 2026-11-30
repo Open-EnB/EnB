@@ -13,10 +13,10 @@ class ClientObjectClass;
 
 // An inventory's slot data (0x18C bytes, table 0xAFC9B0 and, for its RefCountClass at +0x18, 0xAFC9A4): ui_inv.cpp's slot
 // +0x88 (0x59FA00) and ui_trade.cpp (0x652670) make it for an inventory type (1 the cargo, 2 the equipment, ...: 0x689100)
-class InvDataClass : public SlotDataClass	// NAME 3: Peek_Inv_Data, inv_data's __FILE__ 0xB8FDC4
+class InvDataClass : public SlotDataClass	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB8FDC4
 {
 public:
-	enum { NO_SLOT = -1 };								// NAME 3: ui_inv.cpp's FAIL_IFs 'slot == InvDataClass::NO_SLOT'
+	enum { NO_SLOT = -1 };								// NAME 2 builder: ui_inv.cpp's FAIL_IFs 'slot == InvDataClass::NO_SLOT'
 	InvDataClass(int inv_type, SpaceClientClass *client);		// 0x688410  // NAME 1 [inv_type, client]: what 0x59FA00 passes
 	virtual ~InvDataClass();							// +0x00 0x6886D0 (deleting 0x6886A0)
 	virtual InvDataClass *Unknown_10() { return(this); }	// +0x10 0x688680
@@ -28,7 +28,7 @@ public:
 	InvDataPeekClass *Unknown_688830();				// 0x688830 (+0x54)  // NAME 1: neutral (D10)
 	InvDataPeekClass *Unknown_688850();				// 0x688850 (+0xD8)  // NAME 1: neutral (D10)
 	void Unknown_688870(unsigned int mask, const std::hash_set<int> *ids);	// 0x688870 (ui_trade.cpp: a category's bit, 0 for all)  // NAME 1 [mask, ids]: neutral
-	ClientObjectClass *Peek_Object() { return(Object); }	// NAME 3: the G_ASSERT '!Peek_Object()' (l.97)
+	ClientObjectClass *Peek_Object() { return(Object); }	// NAME 2 builder: the G_ASSERT '!Peek_Object()' (l.97)
 
 protected:
 	bool Unknown_688F70();								// 0x688F70 (the used slots, true when they changed)  // NAME 1: neutral (D10)

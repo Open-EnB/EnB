@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __STARMAP_DATA_H  // NAME 3 [starmap_data.h]: header name assumed from the client's starmap_data.cpp
+#ifndef __STARMAP_DATA_H  // NAME 2 d24 [starmap_data.h]: header name assumed from the client's starmap_data.cpp
 #define __STARMAP_DATA_H
 
 #include "radar_icon_data.h"

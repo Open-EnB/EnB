@@ -41,7 +41,7 @@ public:
 };
 
 // opcode 8 (0x0008, SIMPLE_POSITIONAL_UDPATE): vtable 0xB0C0E8, constructor 0x8AC1B0, 0x44 bytes
-class SimplePositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Simple_Positional_Update'
+class SimplePositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Simple_Positional_Update'
 {
 public:
 	protected: SimplePositionalUpdatePacketClass(); public:	// 0x8ABE20
@@ -56,17 +56,17 @@ public:
 	virtual bool Is_Reliable() { return(false); }	// +0x20 0x8ABED0
 	virtual int Get_Type();	// +0x28 0x8AC4F0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	unsigned int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	Vector3 Position;	// +0x14  // NAME 3: the client's assert 'Position.Is_Valid()'
-	Quaternion Orientation;	// +0x20  // NAME 3: the client's assert 'Orientation.Is_Valid()'
-	Vector3 Velocity;	// +0x30  // NAME 3: the client's assert 'Velocity.Is_Valid()'
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	Vector3 Position;	// +0x14  // NAME 2 builder: the client's assert 'Position.Is_Valid()'
+	Quaternion Orientation;	// +0x20  // NAME 2 builder: the client's assert 'Orientation.Is_Valid()'
+	Vector3 Velocity;	// +0x30  // NAME 2 builder: the client's assert 'Velocity.Is_Valid()'
 	int Channel;	// +0x3C (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x40 (not in the message)  // NAME 2: Get_Priority returns it
 };
 
 // opcode 70 (0x0046, COMPONENT_POSITIONAL_UPDATE): vtable 0xB0C1A0, constructor 0x8AE240, 0x54 bytes
-class ComponentPositionalUpdatePacketClass : public SimplePositionalUpdatePacketClass  // NAME 3: the client's Print text 'Component_Positional_Update'
+class ComponentPositionalUpdatePacketClass : public SimplePositionalUpdatePacketClass  // NAME 2 gen: the client's Print text 'Component_Positional_Update'
 {
 public:
 	ComponentPositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel, float imparted_decay, float tractor_speed, int tractor_id, int tractor_effect_id);	// 0x8AE130
@@ -79,14 +79,14 @@ public:
 
 	int Print_Tractor(char *buffer, int len);	// 0x8AE390 (Print's second half, inlined there)  // NAME 2: what it prints
 
-	float ImpartedDecay;	// +0x44  // NAME 3: the client's Print text 'ImpartedDecay='
-	float TractorSpeed;	// +0x48  // NAME 3: the client's Print text 'TractorSpeed='
-	int TractorID;	// +0x4C  // NAME 3: the client's Print text 'TractorID='
-	int TractorEffectID;	// +0x50  // NAME 3: the client's Print text 'TractorEffectID='
+	float ImpartedDecay;	// +0x44  // NAME 2 gen: the client's Print text 'ImpartedDecay='
+	float TractorSpeed;	// +0x48  // NAME 2 gen: the client's Print text 'TractorSpeed='
+	int TractorID;	// +0x4C  // NAME 2 gen: the client's Print text 'TractorID='
+	int TractorEffectID;	// +0x50  // NAME 2 gen: the client's Print text 'TractorEffectID='
 };
 
 // opcode 65 (0x0041, FORMATION_POSITIONAL_UPDATE): vtable 0xB0C1D4, constructor 0x8AE5C0, 0x24 bytes
-class FormationPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'FormationPositionalUpdate'
+class FormationPositionalUpdatePacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'FormationPositionalUpdate'
 {
 public:
 	FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset);	// 0x8AE4B0
@@ -96,9 +96,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8AE770
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AE790
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int LeaderID;	// +0x10  // NAME 3: the client's Print text 'LeaderID='
-	Vector3 Offset;	// +0x14  // NAME 3: the client's Print text 'Offset='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int LeaderID;	// +0x10  // NAME 2 gen: the client's Print text 'LeaderID='
+	Vector3 Offset;	// +0x14  // NAME 2 gen: the client's Print text 'Offset='
 	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
 };
 
@@ -133,23 +133,23 @@ public:
 	bool Is_Moving();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 5: thunk order probable, binary.md 5.11
 	AdvancedPositionalUpdatePacketClass *Clone();	// 0x8ADBA0 (never called: a new copy)  // NAME 2: what it does
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	unsigned int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	Vector3 Position;	// +0x14  // NAME 3: the client's Print text 'Position='
-	Quaternion Orientation;	// +0x20  // NAME 3: the client's Print text 'Orientation='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	Vector3 Position;	// +0x14  // NAME 2 gen: the client's Print text 'Position='
+	Quaternion Orientation;	// +0x20  // NAME 2 gen: the client's Print text 'Orientation='
 	float CurrentSpeed;	// +0x30 (flag 0) (named by the client's assert)
 	float SetSpeed;	// +0x34 (flag 1; CurrentSpeed when absent) (named by the client's assert)
 	float Acceleration;	// +0x38 (flag 2) (named by the client's assert)
 	float RotY;	// +0x3C (flag 3) (named by the client's assert)
-	float DesiredY;	// +0x40 (flag 4)  // NAME 3: the client's Print text 'DesiredY='
+	float DesiredY;	// +0x40 (flag 4)  // NAME 2 gen: the client's Print text 'DesiredY='
 	float RotZ;	// +0x44 (flag 5) (named by the client's assert)
-	float DesiredZ;	// +0x48 (flag 6)  // NAME 3: the client's Print text 'DesiredZ='
+	float DesiredZ;	// +0x48 (flag 6)  // NAME 2 gen: the client's Print text 'DesiredZ='
 	Vector3 ImpartedVelocity;	// +0x4C (flag 7) (named by the client's assert)
 	float ImpartedSpin;	// +0x58 (flag 7) (named by the client's assert)
 	float ImpartedRoll;	// +0x5C (flag 7) (named by the client's assert)
 	float ImpartedPitch;	// +0x60 (flag 7) (named by the client's assert)
-	unsigned int MovementID;	// +0x64  // NAME 3: the client's Print text 'MovementID='
-	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 3: the client's Print text 'UpdatePeriod='
+	unsigned int MovementID;	// +0x64  // NAME 2 gen: the client's Print text 'MovementID='
+	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 2 gen: the client's Print text 'UpdatePeriod='
 	int Channel;	// +0x6C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x70 (not read from the message)  // NAME 2: Get_Priority returns it
 };
@@ -167,16 +167,16 @@ public:
 	virtual int Get_Channel() { return(-1); }	// +0x18 0x8ADD80
 	virtual int Get_Type();	// +0x28 0x8AE070  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	Vector3 Position;	// +0x14 (the constructor 0x8ADCC0 copies a const Vector3 &; Print leaves it out)  // NAME 2: AdvancedPositionalUpdatePacketClass's Position at the same offset
-	int OrbitID;	// +0x20  // NAME 3: the client's Print text 'OrbitID='
-	float OrbitDist;	// +0x24  // NAME 3: the client's Print text 'OrbitDist='
-	float OrbitAngle;	// +0x28  // NAME 3: the client's Print text 'OrbitAngle='
-	float OrbitRate;	// +0x2C  // NAME 3: the client's Print text 'OrbitRate='
-	float RotateAngle;	// +0x30  // NAME 3: the client's Print text 'RotateAngle='
-	float RotateRate;	// +0x34  // NAME 3: the client's Print text 'RotateRate='
-	float TiltAngle;	// +0x38  // NAME 3: the client's Print text 'TiltAngle='
+	int OrbitID;	// +0x20  // NAME 2 gen: the client's Print text 'OrbitID='
+	float OrbitDist;	// +0x24  // NAME 2 gen: the client's Print text 'OrbitDist='
+	float OrbitAngle;	// +0x28  // NAME 2 gen: the client's Print text 'OrbitAngle='
+	float OrbitRate;	// +0x2C  // NAME 2 gen: the client's Print text 'OrbitRate='
+	float RotateAngle;	// +0x30  // NAME 2 gen: the client's Print text 'RotateAngle='
+	float RotateRate;	// +0x34  // NAME 2 gen: the client's Print text 'RotateRate='
+	float TiltAngle;	// +0x38  // NAME 2 gen: the client's Print text 'TiltAngle='
 };
 
 #endif

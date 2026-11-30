@@ -32,7 +32,7 @@ struct JobStruct  // NAME 1: neutral (D10): what it holds
 };
 
 // opcode 147 (0x0093, JOB_LIST): vtable 0xB0AEF4, constructor 0x895F80, 0x20 bytes
-class JobListPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'JobList'
+class JobListPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'JobList'
 {
 public:
 	JobListPacketClass();	// 0x895F00
@@ -50,7 +50,7 @@ public:
 };
 
 // opcode 148 (0x0094, JOB_DESCRIPTION): vtable 0xB0AF24, constructor 0x8969C0, 0x1C bytes
-class JobDescriptionPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'JobDescription' and FAIL_IF '!Title || !Description'
+class JobDescriptionPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'JobDescription' and FAIL_IF '!Title || !Description'
 {
 public:
 	JobDescriptionPacketClass(unsigned int job_id, bool still_avail, const char *title, const char *description);	// 0x8968D0
@@ -61,10 +61,10 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x896BC0
 	virtual int Print(char *buffer, int len);	// +0x10 0x896C30
 
-	unsigned int JobID;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'JobID:'
-	bool StillAvail;	// +0x10 (1 byte as it is)  // NAME 3: the client's Print text 'StillAvail:'
-	char *Title;	// +0x14 (nstrdup'd; sent as a string)  // NAME 3: the client's FAIL_IF and Print text 'Title:'
-	char *Description;	// +0x18 (nstrdup'd; sent as a string)  // NAME 3: the client's FAIL_IF and Print text 'Description:'
+	unsigned int JobID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'JobID:'
+	bool StillAvail;	// +0x10 (1 byte as it is)  // NAME 2 gen: the client's Print text 'StillAvail:'
+	char *Title;	// +0x14 (nstrdup'd; sent as a string)  // NAME 2 builder: the client's FAIL_IF and Print text 'Title:'
+	char *Description;	// +0x18 (nstrdup'd; sent as a string)  // NAME 2 builder: the client's FAIL_IF and Print text 'Description:'
 };
 
 // opcode 149 (0x0095, JOB_DELETE): vtable 0xB0AF54, constructor 0x896D10, 0x10 bytes
@@ -78,7 +78,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x896E60
 	virtual int Print(char *buffer, int len);	// +0x10 0x896E80
 
-	int JobID;	// +0x0C  // NAME 3: the client's Print text 'JobID='
+	int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
 };
 
 // opcode 150 (0x0096, JOB_ACCEPT_REPLY): vtable 0xB0AF84, constructor 0x896F60, 0x18 bytes
@@ -92,9 +92,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x897100
 	virtual int Print(char *buffer, int len);	// +0x10 0x897120
 
-	int JobID;	// +0x0C  // NAME 3: the client's Print text 'JobID='
-	int AcceptStatus;	// +0x10  // NAME 3: the client's Print text 'AcceptStatus='
-	int SecondsRemaining;	// +0x14  // NAME 3: the client's Print text 'SecondsRemaining='
+	int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
+	int AcceptStatus;	// +0x10  // NAME 2 gen: the client's Print text 'AcceptStatus='
+	int SecondsRemaining;	// +0x14  // NAME 2 gen: the client's Print text 'SecondsRemaining='
 };
 
 #endif

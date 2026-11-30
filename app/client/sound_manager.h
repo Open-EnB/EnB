@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef SOUND_MANAGER_H  // NAME 3 [sound_manager.h]: beside the client's sound_manager.cpp
+#ifndef SOUND_MANAGER_H  // NAME 2 builder [sound_manager.h]: beside the client's sound_manager.cpp
 #define SOUND_MANAGER_H
 
 #include <deque>
@@ -30,7 +30,7 @@ struct SoundManagerQueueEntryStruct  // NAME 1: neutral (D10)
 	char *Name;																		// +0x00  // NAME 2: what 0x75AE30 stores (nstrdup of its name)
 };
 
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	SoundManagerClass();															// 0x75AB10

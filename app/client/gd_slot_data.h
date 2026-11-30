@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef GD_SLOT_DATA_H  // NAME 3 [gd_slot_data.h]: header name assumed from the client's gd_slot_data.cpp
+#ifndef GD_SLOT_DATA_H  // NAME 2 d24 [gd_slot_data.h]: header name assumed from the client's gd_slot_data.cpp
 #define GD_SLOT_DATA_H
 
 #include "gd_robj.h"
@@ -65,8 +65,8 @@ public:
 	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)
 	void Unknown_670C90(bool on);										// 0x670C90 (Unknown68)  // NAME 1 [on]: neutral
 
-	SlotDataIFaceClass *SlotIFace;										// +0x60  // NAME 3: the asserts'
-	SlotDataRenderClass *SlotRender;									// +0x64 (referenced)  // NAME 3: the asserts'
+	SlotDataIFaceClass *SlotIFace;										// +0x60  // NAME 2 builder: the asserts'
+	SlotDataRenderClass *SlotRender;									// +0x64 (referenced)  // NAME 2 builder: the asserts'
 	bool Unknown68;														// +0x68 (true; 0x670C90: the report to SlotIFace on or off)
 };
 
@@ -82,7 +82,7 @@ public:
 	virtual bool Unknown_88() { return(ShortcutOwner != NULL); }		// +0x88 0x670F20
 	virtual SlotDataShortcutGadget *Unknown_A4() { return(this); }			// +0xA4 0x670F00
 
-	UIScutBarClass *ShortcutOwner;										// +0x6C  // NAME 3: the asserts'
+	UIScutBarClass *ShortcutOwner;										// +0x6C  // NAME 2 builder: the asserts'
 };
 
 #endif

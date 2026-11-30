@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __INI_MANAGER_H  // NAME 3 [ini_manager.h]: header name assumed from the client's ini_manager.cpp
+#ifndef __INI_MANAGER_H  // NAME 2 d24 [ini_manager.h]: header name assumed from the client's ini_manager.cpp
 #define __INI_MANAGER_H
 
 #include "definition_manager.h"

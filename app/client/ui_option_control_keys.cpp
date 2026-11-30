@@ -343,7 +343,7 @@ void UIOptionControlKeysClass::Unknown_60()
 		}
 		bool refresh = true;							// NAME 1: neutral (D10)
 		if (allowed) {
-			int set = EditPrimary ? 0 : 1;				// NAME 3: control_keys_manager.cpp's 'set'
+			int set = EditPrimary ? 0 : 1;				// NAME 2 builder: control_keys_manager.cpp's 'set'
 			if (event.Key == 0x1B && (event.Flags & 0x700) == 0) {
 				KernelEventClass combo = *(ControlKeyValueStruct *)&EditKey->Keys[set];	// NAME 1: neutral (D10)
 				if (combo.Key != 0) {

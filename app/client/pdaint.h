@@ -50,12 +50,12 @@ public:
 	PDAInterface(SpaceClientClass *client);					// 0x693140  // NAME 1 [client]: neutral
 	virtual ~PDAInterface();						// 0x693950 (deleting 0x693200)
 	virtual void Unknown_54();							// +0x54 0x693230 (the mesh, the windows, the buttons)
-	virtual void Activate();							// +0x58 0x694AD0 (the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x694AD0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x694AF0 (the base's when Active)
 	virtual void Unknown_60();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)
 	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 1 [key]: InterfaceClass's  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')  // NAME 3 [manager]: the FAIL_IF's  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Unknown_70(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 1 [view, arg]: InterfaceClass's
 	RefCountPtr<UIInvClass> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<UIInvClass>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)
 	RefCountPtr<UIInvClass> Unknown_695680();	// 0x695680 (the cargo window)
@@ -66,11 +66,11 @@ public:
 	bool Unknown_695CE0();								// 0x695CE0 (any window Active or asked for)
 	bool Unknown_695D70(int index);						// 0x695D70 (toggles window 'index')  // NAME 1 [index]: neutral
 	void Unknown_695DC0(bool on);						// 0x695DC0 (the cargo window's 0x5D0A20, then open or close it)  // NAME 1 [on]: neutral
-	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 3 [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
+	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
 	void Unknown_695F40();								// 0x695F40 (SpaceClientClass 0x742530, ui_chat_panel.cpp, on every change of view: all closed)
 	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 1 [on]: neutral
 	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Unknown_60)  // NAME 1: its member's
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IFs '!Get_Client()')  // NAME 3: the FAIL_IFs'
+	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IFs '!Get_Client()')  // NAME 2 builder: the FAIL_IFs'
 
 	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 1: neutral
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x94 ('TSI14A')  // NAME 1: as ui_starmap.h's
@@ -79,7 +79,7 @@ public:
 	RefCountPtr<UIVaultClass> Vault;				// +0xA0 (window 3)  // NAME 2: its key's
 	RefCountPtr<CharacterInfoInterface> Character;				// +0xA4 (window 2)  // NAME 2: its key's
 	RefCountPtr<StarmapInterface> Starmap;				// +0xA8 (window 4; the main view's 0x512A00 calls its 0x7C8DB0)  // NAME 1: its class's
-	RefCountPtr<InterfaceClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 3: the assert's
+	RefCountPtr<InterfaceClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 2 builder: the assert's
 	RefCountPtr<InterfaceClass> UnknownB0;				// +0xB0 (the window asked for: Active on the next frame without a bridge request)
 	UIExperienceClass *Experience;						// +0xB4 (0x58C450)  // NAME 1: its file's
 	RefCountPtr<PingInterface> Ping;						// +0xB8 (the key 'Toggle Ping')  // NAME 2: its key's

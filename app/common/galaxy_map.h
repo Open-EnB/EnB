@@ -153,7 +153,7 @@ class GalaxyMapStarbaseClass;
 class GalaxyMapDataClass : public RefCountClass	// NAME 2: the map's 'AllData' (galaxy_map.h's asserts) holds them
 {
 public:
-	enum { NOT_IN_GALAXY_MAP = -1 };	// NAME 3: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP'
+	enum { NOT_IN_GALAXY_MAP = -1 };	// NAME 2 builder: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP'
 
 	GalaxyMapDataClass() : GalaxyMapID(NOT_IN_GALAXY_MAP) {}	// (inline: 0x837C70)
 	virtual ~GalaxyMapDataClass()
@@ -167,11 +167,11 @@ public:
 	virtual GalaxyMapSectorClass *As_Sector() { return(NULL); }				// +0x18 0x837E10  // NAME 2: Remove_Data 0x836B70 calls the sector's Get_Hash_ID through it (Sectors)
 	virtual GalaxyMapGateClass *As_Gate() { return(NULL); }					// +0x1C 0x837E30  // NAME 2: Remove_Data's Gates branch
 	virtual GalaxyMapStarbaseClass *As_Starbase() { return(NULL); }			// +0x20 0x837E50  // NAME 2: Remove_Data's Starbases branch
-	virtual int Get_Hash_ID() = 0;												// +0x24 _purecall  // NAME 3: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'
+	virtual int Get_Hash_ID() = 0;												// +0x24 _purecall  // NAME 2 builder: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'
 
-	bool Is_In_Galaxy_Map() { return(GalaxyMapID != NOT_IN_GALAXY_MAP); }	// NAME 3: the destructor's G_ASSERT
+	bool Is_In_Galaxy_Map() { return(GalaxyMapID != NOT_IN_GALAXY_MAP); }	// NAME 2 builder: the destructor's G_ASSERT
 
-	int GalaxyMapID;															// +0x08  // NAME 3: the asserts'
+	int GalaxyMapID;															// +0x08  // NAME 2 builder: the asserts'
 
 
 
@@ -182,7 +182,7 @@ public:
 
 
 
-	void Remove_From_Galaxy_Map() { G_ASSERT(GalaxyMapID != NOT_IN_GALAXY_MAP); GalaxyMapID = NOT_IN_GALAXY_MAP; }	// NAME 3: the assert's (line 185; Remove_Data, the map's destructor)
+	void Remove_From_Galaxy_Map() { G_ASSERT(GalaxyMapID != NOT_IN_GALAXY_MAP); GalaxyMapID = NOT_IN_GALAXY_MAP; }	// NAME 2 builder: the assert's (line 185; Remove_Data, the map's destructor)
 };
 
 // A system (vtable 0xB08B44, 0x40 bytes; destructor 0x837F80, deleting 0x837F50)
@@ -291,12 +291,12 @@ public:
 	const RefCountPtr<GalaxyMapSectorClass> &Get_Sector(int hash_id);				// 0x837A50  // NAME 2: Sectors.find
 	const RefCountPtr<GalaxyMapStarbaseClass> &Get_Starbase(int hash_id);			// 0x837B30  // NAME 2: Starbases.find
 
-	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> > Systems;					// +0x14  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > Sectors;					// +0x2C  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > Gates;						// +0x44  // NAME 3: the asserts'
-	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > Starbases;				// +0x5C  // NAME 3: the asserts'
-	int MaxDataObjects;																// +0x74  // NAME 3: Add_Data's FAIL_IF '(int)id >= MaxDataObjects'
+	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> > Systems;					// +0x14  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > Sectors;					// +0x2C  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > Gates;						// +0x44  // NAME 2 builder: the asserts'
+	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > Starbases;				// +0x5C  // NAME 2 builder: the asserts'
+	int MaxDataObjects;																// +0x74  // NAME 2 builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects'
 };
 
 // The map's Systems in turn (galaxy_map.cpp 0x839140-0x839310; 0x10 bytes)

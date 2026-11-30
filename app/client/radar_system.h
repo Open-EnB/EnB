@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __RADAR_SYSTEM_H  // NAME 3 [radar_system.h]: header name assumed from the client's radar_system.cpp
+#ifndef __RADAR_SYSTEM_H  // NAME 2 d24 [radar_system.h]: header name assumed from the client's radar_system.cpp
 #define __RADAR_SYSTEM_H
 
 #include "ref_ptr.h"
@@ -39,7 +39,7 @@ public:
 	RadarSystemClass *Owner;							// +0x18  // NAME 2: what it holds
 };
 
-class RadarSystemClass	// NAME 3: class-from-file (D24) for radar_system.cpp
+class RadarSystemClass	// NAME 2 d24: class-from-file (D24) for radar_system.cpp
 {
 public:
 	RadarSystemClass(SpaceClientClass *client);					// 0x7BC770 (the main view's 0x50BA60)  // NAME 2 [client]: what it stores

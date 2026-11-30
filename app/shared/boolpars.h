@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __BOOLPARS_H  // NAME 3 [boolpars.h]: header name assumed from the client's boolpars.cpp
+#ifndef __BOOLPARS_H  // NAME 2 d24 [boolpars.h]: header name assumed from the client's boolpars.cpp
 #define __BOOLPARS_H
 
 #include <string>
@@ -161,7 +161,7 @@ public:
 	BoolNodeClass *TreeRoot;																// +0x00, the client's name (its assert)
 };
 
-class BoolParserClass  // NAME 3: by convention (D24) from the client's file boolpars.cpp (vtable 0xAEA938)
+class BoolParserClass  // NAME 2 d24: by convention (D24) from the client's file boolpars.cpp (vtable 0xAEA938)
 {
 public:
 	BoolParserClass(BoolEvaluatorMap *callbacks);										// 0x49A390

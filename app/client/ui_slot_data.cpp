@@ -26,7 +26,7 @@ public:
 };
 #include "..\shared\auth_product.h"
 // drag_slot_data.cpp's drag of a slot (+0xA0), as this file calls it (as ui_inv.cpp declares it)
-class DragSlotDataClass	// NAME 3: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
 	DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (0x24 bytes)  // NAME 1 [client, render]: what 0x62DF90 passes
@@ -38,11 +38,11 @@ public:
 };
 
 // ui_slot_info.cpp's screen (+0x9C), as far as this file calls it
-class UISlotInfoClass	// NAME 3: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
-	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 3: override of the NAME 5 virtual
+	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
@@ -60,10 +60,10 @@ UISlotInfoClass *Unknown_630280(SpaceClientClass *client, SlotDataClass *slot_da
 class SlotDataShortcutInterface : public ShortcutGadgetsInterface	// NAME 5: the client's RTTI
 {
 public:
-	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 3 [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
+	SlotDataShortcutInterface(SlotDataInterface *slot_iface, const std::string &name, SpaceClientClass *sclient);	// 0x630490  // NAME 2 builder [slot_iface]: the FAIL_IF's; NAME 2 [name, sclient]: the base's
 	virtual RenderObjGadgetClass *Unknown_0C(int slot);		// +0x0C 0x631000  // NAME 2 [slot]: as ui_slot_scut.h's
 	virtual bool Unknown_10(RenderObjGadgetClass *gadget, std::string &key);	// +0x10 0x631540  // NAME 2 [gadget, key]: as ui_slot_scut.h's
-	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270  // NAME 3 [key]: as ui_slot_scut.h's
+	virtual RenderObjGadgetClass *Unknown_14(const char *key);	// +0x14 0x631270  // NAME 2 builder [key]: as ui_slot_scut.h's
 	virtual int Unknown_18();							// +0x18 0x6315C0
 	char Unknown48[0x60 - 0x48];
 };

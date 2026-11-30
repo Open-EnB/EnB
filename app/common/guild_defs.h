@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef GUILD_DEFS_H  // NAME 3 [guild_defs.h]: header name assumed from the client's guild_defs.cpp
+#ifndef GUILD_DEFS_H  // NAME 2 d24 [guild_defs.h]: header name assumed from the client's guild_defs.cpp
 #define GUILD_DEFS_H
 
 // NAME 5: the client's Get_Type_Name string 'GuildRankType' (KVPair vtable 0xB01AF4, 0x708240, Type_Name 0x83D8B0), leaf vtable 0xB00A58

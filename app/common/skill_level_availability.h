@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef SKILL_LEVEL_AVAILABILITY_H  // NAME 3 [skill_level_availability.h]: header name assumed from the client's skill_level_availability.cpp
+#ifndef SKILL_LEVEL_AVAILABILITY_H  // NAME 2 d24 [skill_level_availability.h]: header name assumed from the client's skill_level_availability.cpp
 #define SKILL_LEVEL_AVAILABILITY_H
 
 // NAME 5: the client's Get_Type_Name string 'SkillLevelAvailabilityStruct' (KVPair vtable 0xB03AB4, 0x759CE0 inline), leaf vtable 0xB03694

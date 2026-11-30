@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef SPLASH_H  // NAME 3 [splash.h]: after the class name 'Splash' (0x6A9E40's profile string)
+#ifndef SPLASH_H  // NAME 2 builder [splash.h]: after the class name 'Splash' (0x6A9E40's profile string)
 #define SPLASH_H
 
 class CameraClass;

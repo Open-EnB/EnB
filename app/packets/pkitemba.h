@@ -22,7 +22,7 @@
 #include "..\common\item_info.h"	// ItemInfoClass
 
 // opcode 37 (0x0025, ITEM_BASE): vtable 0xB0AE94, constructor 0x8955C0, 0x6C bytes
-class ItemBasePacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Item_Base' and Net-7's ITEM_BASE
+class ItemBasePacketClass : public UnknownPacketBaseClass  // NAME 2 net7: the client's Print text 'Item_Base' and Net-7's ITEM_BASE
 {
 public:
 	ItemBasePacketClass(int item_template_id, int category, int subcategory, int item_type, const RefCountPtr<ItemInfoClass> &info,
@@ -37,21 +37,21 @@ public:
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x895570
 
 	int Channel;	// +0x0C (the value constructor's last argument; not sent)  // NAME 2: what Get_Channel returns
-	int ItemTemplateID;	// +0x10 (network order)  // NAME 3: the client's Print text 'ItemTemplateID='
-	int Category;	// +0x14  // NAME 3: the client's Print text 'Category='
-	int Subcategory;	// +0x18  // NAME 3: the client's Print text 'Subcategory='
-	int ItemType;	// +0x1C  // NAME 3: the client's Print text 'ItemType='
-	std::string Name;	// +0x20  // NAME 3: the client's Print text 'Name='
+	int ItemTemplateID;	// +0x10 (network order)  // NAME 2 gen: the client's Print text 'ItemTemplateID='
+	int Category;	// +0x14  // NAME 2 gen: the client's Print text 'Category='
+	int Subcategory;	// +0x18  // NAME 2 gen: the client's Print text 'Subcategory='
+	int ItemType;	// +0x1C  // NAME 2 gen: the client's Print text 'ItemType='
+	std::string Name;	// +0x20  // NAME 2 gen: the client's Print text 'Name='
 	std::string Unknown30;	// +0x30
 	std::string Unknown40;	// +0x40
-	int Cost;	// +0x50 (network order)  // NAME 3: the client's Print text 'Cost='
-	int MaxStack;	// +0x54 (network order)  // NAME 3: the client's Print text 'MaxStack='
-	short GameBasset;	// +0x58  // NAME 3: the client's Print text 'GameBasset='
-	short IconBaseAsset;	// +0x5A  // NAME 3: the client's Print text 'IconBaseAsset='
-	short TechLevel;	// +0x5C  // NAME 3: the client's Print text 'TechLevel='
-	unsigned int EffectUsage;	// +0x60 (sent as an int, network order)  // NAME 3: the client's Print text 'EffectUsage='
-	int Flags;	// +0x64  // NAME 3: the client's Print text 'Flags='
-	RefCountPtr<ItemInfoClass> Info;	// +0x68  // NAME 3: the client's FAIL_IF '!Info'
+	int Cost;	// +0x50 (network order)  // NAME 2 gen: the client's Print text 'Cost='
+	int MaxStack;	// +0x54 (network order)  // NAME 2 gen: the client's Print text 'MaxStack='
+	short GameBasset;	// +0x58  // NAME 2 gen: the client's Print text 'GameBasset='
+	short IconBaseAsset;	// +0x5A  // NAME 2 gen: the client's Print text 'IconBaseAsset='
+	short TechLevel;	// +0x5C  // NAME 2 gen: the client's Print text 'TechLevel='
+	unsigned int EffectUsage;	// +0x60 (sent as an int, network order)  // NAME 2 gen: the client's Print text 'EffectUsage='
+	int Flags;	// +0x64  // NAME 2 gen: the client's Print text 'Flags='
+	RefCountPtr<ItemInfoClass> Info;	// +0x68  // NAME 2 builder: the client's FAIL_IF '!Info'
 };
 
 #endif

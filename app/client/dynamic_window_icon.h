@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_ICON_H  // NAME 3 [dynamic_window_icon.h]: header name assumed from the client's dynamic_window_icon.cpp
+#ifndef DYNAMIC_WINDOW_ICON_H  // NAME 2 d24 [dynamic_window_icon.h]: header name assumed from the client's dynamic_window_icon.cpp
 #define DYNAMIC_WINDOW_ICON_H
 
 #include "dynamic_window_render_object.h"

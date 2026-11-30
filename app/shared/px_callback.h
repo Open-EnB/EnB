@@ -24,7 +24,7 @@ public:
 	virtual PxCallback *Clone(PxObject *object) const = 0;		// +0x04 (PxWrapper's copy)  // NAME 2: what the copy uses it for
 	virtual void Attach(PxList *list) = 0;					// +0x08 (PxWrapper::Add_To_List)  // NAME 2: inserts its box in the list
 	virtual void Detach(PxList *list) = 0;					// +0x0C (PxWrapper::Remove)  // NAME 2: removes it
-	virtual void Update() = 0;								// +0x10 ('PxWrapper::Update(Callbacks)')  // NAME 3: the profile string
+	virtual void Update() = 0;								// +0x10 ('PxWrapper::Update(Callbacks)')  // NAME 2 builder: the profile string
 	virtual void Add_Filter(int mask, int test) = 0;		// +0x14 (ORs the bits into its box's Mask / Test)  // NAME 2 [mask, test]: what it does
 };
 

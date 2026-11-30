@@ -65,13 +65,13 @@ public:
 
 	void Unknown_6D5170(RenderObjClass *object);										// 0x6D5170: the set-up both constructors end with  // NAME 1 [Unknown_6D5170, object]: neutral (D10)
 	void Unknown_6D6390();													// 0x6D6390  // NAME 1 [Unknown_6D6390]: neutral (D10)
-	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 3: the client's label; NAME 1 [unknown]: neutral (D10)
+	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
 	void Set_Color(const Vector3 &color) { Unknown494.Color = color; Unknown4A4 = Unknown494; }	// inlined in 0x6D10B0  // NAME 2: describes what it does
 	void Unknown_Set_2FC(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 1 [Unknown_Set_2FC]: neutral (D10), as ui_manu.cpp's
 
 	void Unknown_6D5140();	// 0x6D5140: its +0x38 virtual, then Release_Ref  // NAME 1 [Unknown_6D5140]: neutral (D10)
 	void Unknown_6CE7D0(int unknown);										// 0x6CE7D0  // NAME 1 [Unknown_6CE7D0]: neutral (D10)
-	void Change_Text(const char *text, int unknown);						// 0x6CDBC0: the client's profile label 'FontSys::Change_Text'  // NAME 3: the client's label
+	void Change_Text(const char *text, int unknown);						// 0x6CDBC0: the client's profile label 'FontSys::Change_Text'  // NAME 2 builder: the client's label
 	void Unknown_6D5A80(float &width, float &height);					// 0x6D5A80: a character cell's size (+0x420.. extents over +0x2B4 / +0x2B8, times Scale; dynamic_window_multi_line_text.cpp's 'CharacterHeight')  // NAME 1: neutral (D10)
 	void Unknown_6D5D40();													// 0x6D5D40  // NAME 1 [Unknown_6D5D40]: neutral (D10)
 	void Unknown_6D5EF0(int onoff);										// 0x6D5EF0 (ui_registration.cpp's 0x5F8DB0): RenderObjClass::Set_Hidden, but showing only while +0x300 (not hidden by Set_Hidden) is set  // NAME 1 [Unknown_6D5EF0, onoff]: neutral (D10), onoff as Set_Hidden's
@@ -100,7 +100,7 @@ public:
 	FontColorStruct *Colors[2];											// +0x1E0: Info.Color's two (FontDatabaseClass::Find_Color; the second defaults to the first, 0x6D5170)  // NAME 2: what 0x6D5170 stores
 	FontEffectStruct *Effects[6][4];									// +0x1E8: Info's six effect lists (EffectOn ... EffectTriggered) found by name (0x6D5170)  // NAME 2: what 0x6D5170 stores
 	RenderObjClass *Object;												// +0x248: the constructors' object, the model the text attaches to (Info.Attach: 0x6D5D40, 0x6D6390)  // NAME 2: what the constructors pass
-	RefCountPtr<Font32Bit> Font;										// +0x24C (textgadg.cpp's G_ASSERT 'font'; its widths at 640; a member with a destructor: 0x67F230's EH state 1)  // NAME 3: the assert's
+	RefCountPtr<Font32Bit> Font;										// +0x24C (textgadg.cpp's G_ASSERT 'font'; its widths at 640; a member with a destructor: 0x67F230's EH state 1)  // NAME 2 builder: the assert's
 	int Unknown250;														// +0x250: 0x6D28C0 sets it in every style of a font  // NAME 1: neutral (D10)
 	int Unknown254[6];													// +0x254: zeroed by 0x6D5170  // NAME 1: neutral (D10)
 	int Unknown26C;														// +0x26C: 0x6CF930 sets it per line (ftol)  // NAME 1: neutral (D10)

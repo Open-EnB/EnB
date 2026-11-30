@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __TUTORIAL_MANAGER_H  // NAME 3 [tutorial_manager.h]: header name assumed from the client's tutorial_manager.cpp
+#ifndef __TUTORIAL_MANAGER_H  // NAME 2 d24 [tutorial_manager.h]: header name assumed from the client's tutorial_manager.cpp
 #define __TUTORIAL_MANAGER_H
 
 #include <string>
@@ -47,7 +47,7 @@ struct TutorialStepStruct  // NAME 2: what it holds (one TUTORIAL-n section, 0x1
 	std::vector<TutorialLineStruct *> Lines;										// +0x04  // NAME 2: describes what it holds
 };
 
-class TutorialManagerClass  // NAME 3: by convention (D24) from the client's file tutorial_manager.cpp ('Tutorial Manager' in its messages, 'starting up Tutorial Manager system')
+class TutorialManagerClass  // NAME 2 d24: by convention (D24) from the client's file tutorial_manager.cpp ('Tutorial Manager' in its messages, 'starting up Tutorial Manager system')
 {
 public:
 	TutorialManagerClass();																// 0x6AC600: loads tutorialdef.ini

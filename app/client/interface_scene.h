@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __INTERFACE_SCENE_H  // NAME 3 [interface_scene.h]: header name assumed from the client's interface_scene.cpp
+#ifndef __INTERFACE_SCENE_H  // NAME 2 d24 [interface_scene.h]: header name assumed from the client's interface_scene.cpp
 #define __INTERFACE_SCENE_H
 
 #include "..\..\ww3d2\scene.h"
@@ -26,7 +26,7 @@ class RenderObjClass;
 class RenderInfoClass;
 class InterfaceStaticSortListClass;
 
-class InterfaceSceneClass : public SimpleSceneClass  // NAME 3: class-from-file (D24) for app\client\interface_scene.cpp
+class InterfaceSceneClass : public SimpleSceneClass  // NAME 2 d24: class-from-file (D24) for app\client\interface_scene.cpp
 {
 public:
 	InterfaceSceneClass();									// 0x6DA4D0

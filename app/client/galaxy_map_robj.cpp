@@ -23,7 +23,7 @@
 
 static int _max_polys = 2;			// 0xB9EB1C  // NAME 1: what DynamicMeshClass takes
 static int _max_verts = 4;			// 0xB9EB20  // NAME 1: what DynamicMeshClass takes
-static float _name_scale = -1.0f;	// 0xB9EB24: galaxy_map_c.ini's SystemNameScale  // NAME 3: the FAIL_IF's
+static float _name_scale = -1.0f;	// 0xB9EB24: galaxy_map_c.ini's SystemNameScale  // NAME 2 builder: the FAIL_IF's
 static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // NAME 1: what it holds
 
 

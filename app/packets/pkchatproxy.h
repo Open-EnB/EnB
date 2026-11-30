@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKCHATPROXY_H  // NAME 3 [pkchatproxy.h]: by convention from its class ChatProxy... (5) (thunk order) and its place in retail's object order (after pkchatbasicrequest)
+#ifndef PKCHATPROXY_H  // NAME 2 d24 [pkchatproxy.h]: by convention from its class ChatProxy... (5) (thunk order) and its place in retail's object order (after pkchatbasicrequest)
 #define PKCHATPROXY_H
 
 #include "pk.h"

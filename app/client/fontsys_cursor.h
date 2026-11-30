@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef FONTSYS_CURSOR_H  // NAME 3 [fontsys_cursor.h]: the header of fontsys_cursor.cpp
+#ifndef FONTSYS_CURSOR_H  // NAME 2 d24 [fontsys_cursor.h]: the header of fontsys_cursor.cpp
 #define FONTSYS_CURSOR_H
 
 #include "rect3d.h"

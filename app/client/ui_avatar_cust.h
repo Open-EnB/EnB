@@ -30,7 +30,7 @@ struct UIAvatarCustPairStruct	// NAME 1: neutral (D10)
 };
 
 // The avatar customisation window (ui_avatar_cust.cpp's __FILE__), as far as this file's functions so far use it
-class StarbaseAvatarCreationInterface : public Unknown5BB320Class	// NAME 3: the client's RTTI (0xB7AC88: SignalBaseClass::MemberCallback<GadgetClass,StarbaseAvatarCreationInterface,...>, the FlashingGadgetEvent handler 0x551320's)
+class StarbaseAvatarCreationInterface : public Unknown5BB320Class	// NAME 2 builder: the client's RTTI (0xB7AC88: SignalBaseClass::MemberCallback<GadgetClass,StarbaseAvatarCreationInterface,...>, the FlashingGadgetEvent handler 0x551320's)
 {
 public:
 	StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer);	// 0x54B7B0 (0x3D0 bytes; the starbase view's 0x69F8F0 passes itself and its +0x7C)  // NAME 1 [view, layer]: what 0x69F8F0 passes  // NAME 5: thunk order probable, binary.md 5.11
@@ -38,7 +38,7 @@ public:
 	void Unknown_551320(FlashingGadgetEvent *event, GadgetClass *gadget);	// 0x551320 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 2 [event, gadget]: the FAIL_IFs'
 	virtual void Unknown_54();							// +0x54 0x54BD30 (InterfaceClass's: Init calls it after construction)
 	virtual void Unknown_60();							// +0x60 0x54CAE0 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x54CBC0 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x54CBC0 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Set_Unknown30C(float u, float v) { Unknown30C.X = u; Unknown30C.Y = v; }	// NAME 1: neutral (D10): inline (0x54F390 computes v first)  // NAME 1 [u, v]: neutral
 	void Unknown_54F390(int arg);						// 0x54F390 (0x54CAE0 in mode 1: 1; the head pull dragged: its point +0x30C)  // NAME 1 [arg]: neutral
 	void Unknown_54FAA0();								// 0x54FAA0 (0x54CAE0: the colour pull dragged, the part's colour from the palette)

@@ -46,16 +46,16 @@ struct UIJobsRowStruct	// NAME 1: neutral (D10)
 
 // ui_jobs.cpp's job board window (0x1F8 bytes, tables 0xAF27E4 / 0xAF27D8 / 0xAF27CC; made by 0x69F8F0, sbaseview.cpp,
 // case 8: the starbase view's +0x194)
-class UIJobsClass : public Unknown5BB320Class	// NAME 3: class-from-file (D24) for app\client\ui_jobs.cpp
+class UIJobsClass : public Unknown5BB320Class	// NAME 2 d24: class-from-file (D24) for app\client\ui_jobs.cpp
 {
 public:
 	UIJobsClass(SpaceClientClass *client);						// 0x5A1170 (the starbase view's 0x69F8F0, case 8)  // NAME 1 [client]: what 0x69F8F0 passes
 	virtual ~UIJobsClass();								// 0x5A1540 (G_ASSERT 'State == UI_CLOSED', l.98; deleting 0x5A1510)
 	virtual void Unknown_54();							// 0x5A1760
-	virtual void Activate();							// 0x5A2050  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x5A2050  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5A2480
 	virtual void Unknown_60();							// 0x5A2560
-	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5A2730(int row);						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for  // NAME 1 [row]: neutral
 	void Unknown_5A2900(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 1 [index, show, text]: as ui_manu.cpp's 0x5B1AF0
@@ -85,7 +85,7 @@ public:
 	RefCountPtr<UIInvRobjStripClass> Unknown0B0;				// +0x0B0 'JNEWS00.C00'
 	int Unknown0B4;										// +0x0B4 the first row shown
 	int Unknown0B8;										// +0x0B8
-	int State;											// +0x0BC (UI_CLOSED when shut)  // NAME 3: the assert's
+	int State;											// +0x0BC (UI_CLOSED when shut)  // NAME 2 builder: the assert's
 	int Unknown0C0;										// +0x0C0
 	int Unknown0C4;										// +0x0C4: a request pending (2 a description, 3 an accept; slot +0x68 waits)
 	int Unknown0C8;										// +0x0C8
@@ -93,7 +93,7 @@ public:
 	int Unknown0D0;										// +0x0D0 the pick's job id (0 for none)
 	int Unknown0D4;										// +0x0D4 the category shown (-1 for none)
 	bool Unknown0D8;									// +0x0D8 the order turned round
-	std::vector<UIJobsInfoStruct *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 3: the FAIL_IF's
+	std::vector<UIJobsInfoStruct *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 2 builder: the FAIL_IF's
 	std::list<UIJobsInfoStruct *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)
 	ButtonGadgetClass *Unknown0F8[11];					// +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept')
 	ButtonGadgetClass *Unknown124[10];					// +0x124 the rows' buttons ('name%02d')

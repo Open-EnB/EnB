@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __EXTRAP_H  // NAME 3 [extrap.h]: header name assumed from the client's extrap.cpp
+#ifndef __EXTRAP_H  // NAME 2 d24 [extrap.h]: header name assumed from the client's extrap.cpp
 #define __EXTRAP_H
 
 #include "vector3.h"
@@ -32,7 +32,7 @@ class AdvancedPositionalUpdatePacketClass;
 class FormationPositionalUpdatePacketClass;
 
 // The base of every extrapolator (vtable 0xB02398, 4 bytes)
-class StateNode	// NAME 3: the client's assert 'Bad function call! StateNode::Set_Motion()'
+class StateNode	// NAME 2 builder: the client's assert 'Bad function call! StateNode::Set_Motion()'
 {
 public:
 	virtual ~StateNode() {}	// 0x70F320 (scalar deleting), 0x70F610
@@ -42,9 +42,9 @@ public:
 	virtual float Unknown_10(int time);		// +0x10 0x70F150 (Unknown_1C's speed)  // NAME 2 [time]: as Unknown_04's
 	virtual Vector3 Unknown_14(int time);	// +0x14 0x70F180 (Unknown_1C's rotation rate)  // NAME 2 [time]: as Unknown_04's
 	virtual Vector3 Unknown_18(int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F2D0  // NAME 2 [time]: as Unknown_04's
-	virtual void Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown) = 0;	// +0x1C (pure)  // NAME 3 [position, orientation, velocity, speed, rotrate]: the client's asserts 'position->Is_Valid()' ... (0x70F630)  // NAME 1 [unknown]: neutral
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x70F1D0 (the base asserts)  // NAME 3: the client's assert text  // NAME 2 [time, speed, acceleration, turn_rate, tilt_rate]: the aux fields postate's 0x717430 reads for them  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void End_Tilt(int time, float rate);	// +0x24 0x70F210 (the base asserts)  // NAME 3: the client's assert text  // NAME 2 [time, rate]: what postate's 0x7179A0 passes
+	virtual void Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown) = 0;	// +0x1C (pure)  // NAME 2 builder [position, orientation, velocity, speed, rotrate]: the client's asserts 'position->Is_Valid()' ... (0x70F630)  // NAME 1 [unknown]: neutral
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x70F1D0 (the base asserts)  // NAME 2 builder: the client's assert text  // NAME 2 [time, speed, acceleration, turn_rate, tilt_rate]: the aux fields postate's 0x717430 reads for them  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void End_Tilt(int time, float rate);	// +0x24 0x70F210 (the base asserts)  // NAME 2 builder: the client's assert text  // NAME 2 [time, rate]: what postate's 0x7179A0 passes
 	virtual StateNode *Unknown_28(int time) { return(this); }	// +0x28 0x70F300 (the node to use from now on: a blend returns its end node once it is over)  // NAME 2 [time]: as Unknown_04's
 };
 
@@ -155,7 +155,7 @@ public:
 	virtual Vector3 Unknown_18(int time);	// +0x18 0x70FFE0  // NAME 2 [time]: as the base's
 	virtual void Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown);	// +0x1C 0x70F630  // NAME 2: as the base's
 
-	Unknown710030Class *Current;	// +0x04  // NAME 3: the client's assert 'Current' (0x710110)
+	Unknown710030Class *Current;	// +0x04  // NAME 2 builder: the client's assert 'Current' (0x710110)
 	Unknown710030Class *Unknown08;	// +0x08 (asked before Current by Unknown_18)
 	Unknown710030Class *Unknown0C;	// +0x0C
 	Unknown710030Class *Unknown10;	// +0x10
@@ -184,23 +184,23 @@ public:
 class Unknown7119B0Class : public StateNode	// NAME 1: neutral (D10)
 {
 public:
-	Unknown7119B0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7119B0 (type 8's change of course)  // NAME 3 [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
+	Unknown7119B0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7119B0 (type 8's change of course)  // NAME 2 builder [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
 	virtual ~Unknown7119B0Class();	// 0x711C80 (0x711C50 scalar deleting)
 	virtual Vector3 Unknown_18(int time);	// +0x18 0x7120A0  // NAME 2 [time]: as the base's
 	virtual void Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown);	// +0x1C 0x711D60  // NAME 2: as the base's
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7120F0  // NAME 2: as the base's
 	virtual StateNode *Unknown_28(int time);	// +0x28 0x711D10  // NAME 2 [time]: as the base's
-	void Unknown_712170(int time, Vector3 *position, Vector3 *velocity);	// 0x712170 (the Hermite curve's point and tangent; 'time >= StartTime && time <= EndTime')  // NAME 3 [time]: the client's assert  // NAME 2 [position, velocity]: what Unknown_1C does with them
+	void Unknown_712170(int time, Vector3 *position, Vector3 *velocity);	// 0x712170 (the Hermite curve's point and tangent; 'time >= StartTime && time <= EndTime')  // NAME 2 builder [time]: the client's assert  // NAME 2 [position, velocity]: what Unknown_1C does with them
 	void Unknown_712480(int time);	// 0x712480 (a new start at time: Set_Motion's)  // NAME 2 [time]: what Set_Motion passes
 
-	StateNode *StartState;		// +0x04  // NAME 3: the client's assert 'StartState && EndState'
+	StateNode *StartState;		// +0x04  // NAME 2 builder: the client's assert 'StartState && EndState'
 	Vector3 Unknown08;			// +0x08 (StartState's position at StartTime)
 	Vector3 Unknown14;			// +0x14 (StartState's velocity at StartTime, times the blend's length)
-	unsigned int StartTime;		// +0x20  // NAME 3: the client's assert 'EndTime >= StartTime'
-	StateNode *EndState;		// +0x24  // NAME 3: as StartState
+	unsigned int StartTime;		// +0x20  // NAME 2 builder: the client's assert 'EndTime >= StartTime'
+	StateNode *EndState;		// +0x24  // NAME 2 builder: as StartState
 	Vector3 Unknown28;			// +0x28 (EndState's position at EndTime, less Unknown08)
 	Vector3 Unknown34;			// +0x34 (EndState's velocity at EndTime, times the blend's length)
-	unsigned int EndTime;		// +0x40  // NAME 3: as StartTime
+	unsigned int EndTime;		// +0x40  // NAME 2 builder: as StartTime
 	Matrix3D Unknown44;			// +0x44 (Build_Matrix3D of StartState's orientation)
 	bool Unknown74;				// +0x74 (EndState's speed is negative: the orientation looks back)
 	bool Unknown75;				// +0x75 (restarted by Unknown_712480: Unknown_1C holds at StartTime)
@@ -210,7 +210,7 @@ public:
 class Unknown7125F0Class : public StateNode	// NAME 1: neutral (D10)
 {
 public:
-	Unknown7125F0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7125F0 (type 3's update: the old and the new, from the packet's time for 2 s)  // NAME 3 [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
+	Unknown7125F0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time);	// 0x7125F0 (type 3's update: the old and the new, from the packet's time for 2 s)  // NAME 2 builder [start, end, start_time, end_time]: the client's asserts 'StartState && EndState', 'EndTime >= StartTime'
 	virtual ~Unknown7125F0Class();	// 0x7126F0 (0x7126C0 scalar deleting)
 	virtual Vector3 Unknown_18(int time);	// +0x18 0x712C10  // NAME 2 [time]: as the base's
 	virtual void Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown);	// +0x1C 0x712780  // NAME 2: as the base's
@@ -218,10 +218,10 @@ public:
 	virtual void End_Tilt(int time, float rate);	// +0x24 0x712CF0  // NAME 2: as the base's
 	virtual StateNode *Unknown_28(int time);	// +0x28 0x712D60  // NAME 2 [time]: as the base's
 
-	StateNode *StartState;		// +0x04  // NAME 3: the client's assert 'StartState && EndState'
-	StateNode *EndState;		// +0x08  // NAME 3: as StartState
-	unsigned int StartTime;		// +0x0C  // NAME 3: the client's assert 'EndTime >= StartTime'
-	unsigned int EndTime;		// +0x10  // NAME 3: as StartTime
+	StateNode *StartState;		// +0x04  // NAME 2 builder: the client's assert 'StartState && EndState'
+	StateNode *EndState;		// +0x08  // NAME 2 builder: as StartState
+	unsigned int StartTime;		// +0x0C  // NAME 2 builder: the client's assert 'EndTime >= StartTime'
+	unsigned int EndTime;		// +0x10  // NAME 2 builder: as StartTime
 };
 
 // One node's state at a time (0x38 bytes: Unknown712DB0Class keeps two)

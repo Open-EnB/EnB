@@ -43,8 +43,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x880D50
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x880720
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3: the client's Print text 'NumDecals='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 2 gen: the client's Print text 'NumDecals='
 	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -60,8 +60,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8810A0
 	virtual int Get_Channel() { return(Unknown3C); }	// +0x18 0x880E70
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char Name[32];	// +0x10  // NAME 3: the client's Print text 'Name='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	char Name[32];	// +0x10  // NAME 2 gen: the client's Print text 'Name='
 	Vector3 ColorRGB;	// +0x30  // NAME 2: the client's Print text 'RGB=' (RGB itself is windows.h's macro: udpreplay's one-TU build)
 	int Unknown3C;	// +0x3C
 };

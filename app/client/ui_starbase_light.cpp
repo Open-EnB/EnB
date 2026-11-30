@@ -43,12 +43,12 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40();
 	virtual void Unknown_44(int arg);					// +0x44 (the starbase interface's destructor passes its +0x190's +0x90)  // NAME 1 [arg]: neutral
 	char Unknown04[0x112C - 0x04];
-	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 3: client.h's
+	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 2 builder: client.h's
 	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
 };
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
@@ -172,10 +172,10 @@ public:
 	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 1 [client]: the base's
 	virtual ~StarbaseLightInterface();					// 0x646290 (deleting 0x646260)
 	virtual void Unknown_54();							// +0x54 0x646360
-	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x6467B0
 	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
-	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
 	void Unknown_646A00();								// 0x646A00 (the lights read)
 	void Unknown_646E00();								// 0x646E00 (key 2)

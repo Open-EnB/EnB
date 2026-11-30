@@ -18,18 +18,18 @@ public:
 
 	BuffInterface(UIViewClass *view, const LayerClass &layer);	// 0x5608D0 (0xEC bytes; slot 0x5609E0)  // NAME 1 [view, layer]: the base 0x5BB250's (0x50C690 passes the main view)
 	virtual ~BuffInterface();								// 0x560A10
-	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x560B60 (the base's, once)
 	virtual void Unknown_60();							// 0x560B90 (0x561030, then the base's)
 
-	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 3 [slot]: the asserts' 'BuffTable[slot]'
-	void Unknown_560D20(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 1 [type, info]: neutral; NAME 3 [slot]: the asserts'
-	private: void Remove_Buff(int slot); public:						// 0x560FA0 (the slot's gadget taken off; inlined into the others)  // NAME 3 [slot]: the asserts'  // NAME 5: thunk order probable, binary.md 5.11
+	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 2 builder [slot]: the asserts' 'BuffTable[slot]'
+	void Unknown_560D20(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 1 [type, info]: neutral; NAME 2 builder [slot]: the asserts'
+	private: void Remove_Buff(int slot); public:						// 0x560FA0 (the slot's gadget taken off; inlined into the others)  // NAME 2 builder [slot]: the asserts'  // NAME 5: thunk order probable, binary.md 5.11
 	void Unknown_561B40(bool good);					// 0x561B40 (click1c.wav for a good buff, else cost.wav; inlined into the others)  // NAME 1 [good]: what it tells (BuffInfoClass::IsGoodBuff)
 	void Unknown_561030();								// 0x561030 (the ship's BuffArray to the slots; 'frame' hidden without buffs)
 
 	int UnknownAC;										// +0xAC: 1 while slot +0x58 has run (slot +0x5C clears it)
-	BuffGadgetClass *BuffTable[MAX_BUFFS];			// +0xB0  // NAME 3: the asserts' 'BuffTable[slot]'
+	BuffGadgetClass *BuffTable[MAX_BUFFS];			// +0xB0  // NAME 2 builder: the asserts' 'BuffTable[slot]'
 };
 
 #endif // UI_BUFF_H

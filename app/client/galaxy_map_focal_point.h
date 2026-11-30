@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __GALAXY_MAP_FOCAL_POINT_H  // NAME 3 [galaxy_map_focal_point.h]: header name assumed from the client's galaxy_map_focal_point.cpp
+#ifndef __GALAXY_MAP_FOCAL_POINT_H  // NAME 2 d24 [galaxy_map_focal_point.h]: header name assumed from the client's galaxy_map_focal_point.cpp
 #define __GALAXY_MAP_FOCAL_POINT_H
 
 #include "always.h"

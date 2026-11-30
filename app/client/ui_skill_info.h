@@ -14,17 +14,17 @@ class UISkillInfoAbilityClass;
 
 // ui_skill_info.cpp's window (0xCC bytes; tables 0xAF7C64 / 0xAF7C58 / 0xAF7C4C / 0xAF7C34; 'SKILL_INFO_MAIN',
 // 'fc_skillinfo.ini'): a skill's abilities, one row each, with the slot's shortcut button beside them
-class UISkillInfoClass : public UISlotInfoClass  // NAME 3: class-from-file (D24) for app\Client\ui_skill_info.cpp
+class UISkillInfoClass : public UISlotInfoClass  // NAME 2 d24: class-from-file (D24) for app\Client\ui_skill_info.cpp
 {
 public:
 	UISkillInfoClass(LineDisplayClientClass *client, SkillDataClass *skill);				// 0x62B930  // NAME 1 [client, skill]: what 0x630280 passes
 	virtual ~UISkillInfoClass();															// 0x62BA70 (slot 0x62BA40)
-	virtual void Activate();																// 0x62C520 (beside the slot's shortcut: FAIL_IF '!window', '!scut_robj', '!bttn_sub')  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();																// 0x62C520 (beside the slot's shortcut: FAIL_IF '!window', '!scut_robj', '!bttn_sub')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x62C8E0 (the gadget let go)  // NAME 1: neutral (D10)
 	virtual void Unknown_60();																// 0x62C9B0 (UnknownA8: the gadget's bit 2 clear)  // NAME 1: neutral (D10)
-	virtual bool Process_Input(int key);														// 0x62C910 (key 1..n: the n-th ability into the shortcut)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);														// 0x62C910 (key 1..n: the n-th ability into the shortcut)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return((int)this); }									// +0x8C 0x62BA20 (itself: ui_skills.cpp reads it as UISkillInfoClass *; the base keeps int, retyping it loses 0x532170's short credit)  // NAME 1: neutral (D10)
-	virtual SlotDataClass *Peek_Slot_Data();													// +0x90 0x62C500 (SkillData)  // NAME 3: override of the NAME 5 virtual
+	virtual SlotDataClass *Peek_Slot_Data();													// +0x90 0x62C500 (SkillData)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_94();																// +0x94 0x62BC40 (the abilities' rows rebuilt: FAIL_IF '!SkillRender', '!SkillData', '!font_group')  // NAME 1: neutral (D10)
 
 	SkillDataClass *Unknown_62C9E0();														// 0x62C9E0 (no caller; FAIL_IF '!SkillData', its slot +0x14)  // NAME 1: neutral (D10)
@@ -32,8 +32,8 @@ public:
 	void Unknown_62CBB0();																	// 0x62CBB0 (no caller: the rows removed)  // NAME 1: neutral (D10)
 
 	SlotDataGadget *UnknownB0;															// +0xB0 (the gadget shown)  // NAME 1: neutral (D10)
-	RefCountPtr<SkillRenderClass> SkillRender;												// +0xB4 (its +0x38: 1 while shown here)  // NAME 3: the FAIL_IFs'
-	SkillDataClass *SkillData;																// +0xB8  // NAME 3: the FAIL_IFs'
+	RefCountPtr<SkillRenderClass> SkillRender;												// +0xB4 (its +0x38: 1 while shown here)  // NAME 2 builder: the FAIL_IFs'
+	SkillDataClass *SkillData;																// +0xB8  // NAME 2 builder: the FAIL_IFs'
 	std::vector<UISkillInfoAbilityClass *> UnknownBC;										// +0xBC (one per ability shown; Unknown_68's keys)  // NAME 1: neutral (D10)
 };
 

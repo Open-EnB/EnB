@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef GD_RESIZE_H  // NAME 3 [gd_resize.h]: header name assumed from the client's gd_resize.cpp
+#ifndef GD_RESIZE_H  // NAME 2 d24 [gd_resize.h]: header name assumed from the client's gd_resize.cpp
 #define GD_RESIZE_H
 
 #include "gd_robj.h"
@@ -22,7 +22,7 @@
 
 #include "gd_uimesh.h"
 
-class ResizeGadget : public UIMeshGadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ResizeGadget]: class-from-file (D24) for app\Client\gd_resize.cpp
+class ResizeGadget : public UIMeshGadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [ResizeGadget]: class-from-file (D24) for app\Client\gd_resize.cpp
 {
 public:
 	ResizeGadget(const RefCountPtr<RenderObjClass> &robj);		// 0x66BA50 (mask 0x77)  // NAME 1 [robj]: neutral

@@ -29,8 +29,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x89C830
 	virtual int Print(char *buffer, int len);	// +0x10 0x89C850
 
-	int playerid;	// +0x0C  // NAME 3: the client's Print text 'playerid='
-	int ID;	// +0x10  // NAME 3: the client's Print text 'ID='
+	int playerid;	// +0x0C  // NAME 2 gen: the client's Print text 'playerid='
+	int ID;	// +0x10  // NAME 2 gen: the client's Print text 'ID='
 };
 
 // opcode 135 (0x0087, MISSION_DISMISSAL): vtable 0xB0B2B4, constructor 0x89C900, 0x14 bytes
@@ -44,8 +44,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x89CA70
 	virtual int Print(char *buffer, int len);	// +0x10 0x89CA90
 
-	int playerid;	// +0x0C  // NAME 3: the client's Print text 'playerid='
-	int ID;	// +0x10  // NAME 3: the client's Print text 'ID='
+	int playerid;	// +0x0C  // NAME 2 gen: the client's Print text 'playerid='
+	int ID;	// +0x10  // NAME 2 gen: the client's Print text 'ID='
 };
 
 #endif

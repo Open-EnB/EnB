@@ -30,7 +30,7 @@ public:
 	virtual int Get_Priority() { return(0x7F); }	// +0x1C 0x89CB40
 
 	int Unknown0C;	// +0x0C (4 bytes as they are)
-	int Mode;	// +0x10 (4 bytes as they are: an index into 0xBB56B0's names)  // NAME 3: the client's Print text 'Mode='
+	int Mode;	// +0x10 (4 bytes as they are: an index into 0xBB56B0's names)  // NAME 2 gen: the client's Print text 'Mode='
 };
 
 #endif

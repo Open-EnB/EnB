@@ -133,10 +133,10 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 3: the FAIL_IF's in ui_manu.cpp
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
 
 	char Unknown04[0x112C - 0x04];						// +0x04
-	unsigned AvatarID;									// +0x112C (0x54EC30)  // NAME 3: client.h's ClientClass::AvatarID
+	unsigned AvatarID;									// +0x112C (0x54EC30)  // NAME 2 builder: client.h's ClientClass::AvatarID
 };
 
 // An object whose first member is a gadget (the window's +0x2FC / +0x308 / +0x31C, as far as 0x551B20 reads them;

@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __INTERFACE_STATIC_SORT_LIST_H  // NAME 3 [interface_static_sort_list.h]: header name assumed from the client's interface_static_sort_list.cpp
+#ifndef __INTERFACE_STATIC_SORT_LIST_H  // NAME 2 d24 [interface_static_sort_list.h]: header name assumed from the client's interface_static_sort_list.cpp
 #define __INTERFACE_STATIC_SORT_LIST_H
 
 #include <vector>
@@ -94,7 +94,7 @@ struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
 	unsigned int SortLevel;									// +0x10  // NAME 1: neutral
 };
 
-class InterfaceStaticSortListClass : public StaticSortListClass  // NAME 3: class-from-file (D24) for app\client\interface_static_sort_list.cpp
+class InterfaceStaticSortListClass : public StaticSortListClass  // NAME 2 d24: class-from-file (D24) for app\client\interface_static_sort_list.cpp
 {
 public:
 	typedef std::hash_map<InterfaceClass *, RefCountPtr<InterfaceRenderClass> > InterfaceMapType;	// NAME 1: neutral

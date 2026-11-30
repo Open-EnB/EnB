@@ -19,7 +19,7 @@ void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (input.h: the pointer's 
 
 
 
-UISlotInfoClass *UISlotInfoClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 3: the asserts' '_ActiveInterface'
+UISlotInfoClass *UISlotInfoClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
 UISlotInfoClass::UISlotInfoClass(LineDisplayClientClass *client, const char *name) :

@@ -8,9 +8,9 @@
 The trees come from tools/re/auxextract.py (symbolic execution of the 12 roots' constructors: the
 CREATE factory 0x6F6000's ten, the Player root 0x752510 and the Hull root SpaceClientClass 0x7518A0 builds inline). Each compound the client builds has
 its own vtable, so each becomes one C++ class: the roots `Delta<Name>Class` (derived from
-UnknownRootClass, unknown_root.h; `<Name>` is the client's string; D56 score 3), the nested
+UnknownRootClass, unknown_root.h; `<Name>` is the client's string; NAME 2 d24, D292), the nested
 compounds `Delta<X>Class` where tools/re/auxnames.py matched Net-7's `Aux<X>` (or a C# class) by
-structure (tools/re/auxroots_names.json; score 4, the evidence in the `// NAME` tag), else
+structure (tools/re/auxroots_names.json; NAME 2 net7, D292, the evidence in the `// NAME` tag), else
 `Unknown<VTABLE>Class` (score 1). Arrays are the client's templates where it has one
 (DeltaArrayClass<T>, DeltaItemArrayClass<T>). A compound's fields that sit inside
 its object are members (declared in offset order, constructed in the init list); the ones the
@@ -544,16 +544,16 @@ class Gen:
         n7, cs, ev = h.get('net7'), h.get('cs'), h.get('evidence', '')
         both = ' / '.join(x for x in (f'Net-7 {n7}' if n7 else '', f'C# {cs}' if cs else '') if x)
         if root:
-            return (f'Delta{root}Class', f'// NAME 3: the client\'s root string "{root}", Westwood XxxClass (D24); '
+            return (f'Delta{root}Class', f'// NAME 2 d24: the client\'s root string "{root}", Westwood XxxClass (D24); '
                     f'structure = {both or "-"} ({ev or "no match"})')
         if n7 and '/' not in n7 and '!=' not in ev:
-            return (f'Delta{n7[3:]}Class', f'// NAME 4: Net-7 {n7} confirmed by structure ({ev})'
+            return (f'Delta{n7[3:]}Class', f'// NAME 2 net7: Net-7 {n7} confirmed by structure ({ev})'
                     + (f'; C# {cs}' if cs else ''))
         if n7 and '/' not in n7:
-            return (f'Delta{n7[3:]}Class', f'// NAME 3: Net-7 {n7} at the same place in the tree, its child count '
+            return (f'Delta{n7[3:]}Class', f'// NAME 2 net7: Net-7 {n7} at the same place in the tree, its child count '
                     f'differs ({ev})' + (f'; C# {cs}' if cs else ''))
         if cs:
-            return (f'Delta{cs}Class', f'// NAME 4: C# {cs} confirmed by structure ({ev})')
+            return (f'Delta{cs}Class', f'// NAME 2 net7: C# {cs} confirmed by structure ({ev})')
         return (f'Unknown{hexu(vt)}Class', f'// NAME 1: neutral (no Net-7 or C# match), vtable 0x{hexu(vt)}')
 
     @staticmethod

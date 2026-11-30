@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __BITSET_H  // NAME 3 [bitset.h]: header name assumed from the client's bitset.cpp
+#ifndef __BITSET_H  // NAME 2 d24 [bitset.h]: header name assumed from the client's bitset.cpp
 #define __BITSET_H
 
 class BitSet  // NAME 5: thunk order A, binary.md 5.11

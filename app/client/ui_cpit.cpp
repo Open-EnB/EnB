@@ -203,7 +203,7 @@ void Unknown_57D6C0(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orie
 
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
 #include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
-class CtrnGadgetClass : public GadgetClass { public: CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Is_Over(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 3: ctrngadg.h's (D24 class-from-file)
+class CtrnGadgetClass : public GadgetClass { public: CtrnGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client); virtual bool Is_Over(float x, float y); char Unknown30[0x50 - 0x30]; };	// 0x50A850 (0x50 bytes): ctrngadg.h's, as far as the set-up makes it (that header's gadget.h clashes with this file's GadgetClass)  // NAME 2 d24: ctrngadg.h's (D24 class-from-file)
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 1 [robj]: neutral
 
@@ -386,7 +386,7 @@ inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((Cli
 inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->Unknown1138); }	// NAME 1: neutral (D10)
 
 // sound_manager.cpp's sound manager (the global 0xBE82A4), as far as the damage texts call it (cpacket.cpp declares it too)
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	void Unknown_75B0D0(const char *name, int channel);	// 0x75B0D0  // NAME 1 [name, channel]: cpacket.cpp's

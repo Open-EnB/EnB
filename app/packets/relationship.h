@@ -30,8 +30,8 @@ class RelationshipClass  // NAME 2: what it holds (the packet's Print names both
 public:
 	RelationshipClass();	// 0x848C80 (pal_mgr.cpp by position, D137)
 
-	MobReactionType Reaction;	// +0x00  // NAME 3: the client's Print text 'Reaction='
-	bool IsAttacking;	// +0x04  // NAME 3: the client's Print text 'IsAttacking='
+	MobReactionType Reaction;	// +0x00  // NAME 2 gen: the client's Print text 'Reaction='
+	bool IsAttacking;	// +0x04  // NAME 2 gen: the client's Print text 'IsAttacking='
 };
 
 #endif

@@ -33,14 +33,14 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AED20
 	virtual int Get_Type();	// +0x28 0x8AECE0  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
-	int SubjectID;	// +0x0C  // NAME 3: the client's Print text 'SubjectID='
-	int ObjectID;	// +0x10  // NAME 3: the client's Print text 'ObjectID='
-	int Action;	// +0x14  // NAME 3: the client's Print text 'Action='
+	int SubjectID;	// +0x0C  // NAME 2 gen: the client's Print text 'SubjectID='
+	int ObjectID;	// +0x10  // NAME 2 gen: the client's Print text 'ObjectID='
+	int Action;	// +0x14  // NAME 2 gen: the client's Print text 'Action='
 };
 
 
 // opcode 91 (0x005B, ?): vtable 0xB0C268, constructor 0x8AF150, 0x20 bytes
-class VerbListPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'VerbList'
+class VerbListPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'VerbList'
 {
 public:
 	VerbListPacketClass(int game_id, const std::set<VerbEnum> &verbs);	// 0x8AED60
@@ -51,8 +51,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AF6D0
 	virtual int Get_Type() { return(91); }	// +0x28 0x8AF690
 
-	int GameID;	// +0x0C (network order)  // NAME 3: the client's Print text 'GameID='
-	std::set<VerbEnum> Verbs;	// +0x10  // NAME 3: the client's Print text 'Verbs='
+	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	std::set<VerbEnum> Verbs;	// +0x10  // NAME 2 gen: the client's Print text 'Verbs='
 };
 
 // opcode 92 (0x005C, VERB_UPDATE): vtable 0xB0C29C, constructor 0x8AFD10, 0x30 bytes
@@ -67,9 +67,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8B0150
 	virtual int Get_Type() { return(92); }	// +0x28 0x8B0110
 
-	int GameID;	// +0x0C (network order)  // NAME 3: the client's Print text 'GameID='
-	std::set<VerbEnum> Drops;	// +0x10  // NAME 3: the client's Print text 'Drops=' (the first string it prints)
-	std::set<VerbEnum> Adds;	// +0x20  // NAME 3: the client's Print text 'Adds='
+	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	std::set<VerbEnum> Drops;	// +0x10  // NAME 2 gen: the client's Print text 'Drops=' (the first string it prints)
+	std::set<VerbEnum> Adds;	// +0x20  // NAME 2 gen: the client's Print text 'Adds='
 };
 
 #endif

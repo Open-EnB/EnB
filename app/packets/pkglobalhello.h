@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKGLOBALHELLO_H  // NAME 3 [pkglobalhello.h]: by convention from its class GlobalHelloPacketClass (thunk order) and its place in retail's object order (between pkglobalerror and pkgloballock)
+#ifndef PKGLOBALHELLO_H  // NAME 2 d24 [pkglobalhello.h]: by convention from its class GlobalHelloPacketClass (thunk order) and its place in retail's object order (between pkglobalerror and pkgloballock)
 #define PKGLOBALHELLO_H
 
 #include "pk.h"

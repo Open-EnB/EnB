@@ -3,7 +3,7 @@
 #pragma once
 #endif
 
-#ifndef VERBMANAGER_H  // NAME 3: the header of verbmanager.cpp (the client's __FILE__ 0xBA8268)
+#ifndef VERBMANAGER_H  // NAME 2 d24: the header of verbmanager.cpp (the client's __FILE__ 0xBA8268)
 #define VERBMANAGER_H
 
 #include <list>
@@ -16,7 +16,7 @@ class VerbInterface;					// ui_verb.h
 
 // 0x14 bytes: SpaceClientClass::Init creates it (+0x1294), the verb packets update it. For each object's
 // game id, the verb windows that asked for its verbs; each is told what the server answers.
-class VerbManagerClass		// NAME 3: class-from-file (D24) for verbmanager.cpp (constructor 0x81F100, 0x14 bytes)
+class VerbManagerClass		// NAME 2 d24: class-from-file (D24) for verbmanager.cpp (constructor 0x81F100, 0x14 bytes)
 {
 public:
 	VerbManagerClass(SpaceClientClass *client);					// 0x81F100

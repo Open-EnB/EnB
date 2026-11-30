@@ -31,8 +31,8 @@ public:
 	virtual int Get_Channel() { return(Unknown1C); }	// +0x18 0x876AC0
 
 	int Unknown0C;	// +0x0C (the sending constructor's first argument, Unknown1C's channel)
-	int Parent_ID;	// +0x10  // NAME 3: the client's Print text 'Parent_ID='
-	int Child_ID;	// +0x14  // NAME 3: the client's Print text 'Child_ID='
+	int Parent_ID;	// +0x10  // NAME 2 gen: the client's Print text 'Parent_ID='
+	int Child_ID;	// +0x14  // NAME 2 gen: the client's Print text 'Child_ID='
 	int Unknown18;	// +0x18
 	int Unknown1C;	// +0x1C
 };

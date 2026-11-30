@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __LOOKUP_H  // NAME 3 [lookup.h]: header name assumed from the client's lookup.cpp
+#ifndef __LOOKUP_H  // NAME 2 d24 [lookup.h]: header name assumed from the client's lookup.cpp
 #define __LOOKUP_H
 
 #include <vector>
@@ -27,7 +27,7 @@ class DeltaClass;
 class DeltaContainer;
 class AuxDataName;
 
-class LookupClass  // NAME 3: by convention (D24) from the client's file lookup.cpp
+class LookupClass  // NAME 2 d24: by convention (D24) from the client's file lookup.cpp
 {
 public:
 	LookupClass(DeltaContainer *owner);				// 0x4AC250

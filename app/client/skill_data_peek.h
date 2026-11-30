@@ -22,7 +22,7 @@
 
 struct SkillLevelAvailabilityStruct;
 
-class SkillDataPeekClass  // NAME 3: by convention (D24) from the client's file skill_data_peek.cpp
+class SkillDataPeekClass  // NAME 2 d24: by convention (D24) from the client's file skill_data_peek.cpp
 {
 public:
 	SkillDataPeekClass(void *owner);							// 0x6A5330

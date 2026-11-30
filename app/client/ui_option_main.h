@@ -13,9 +13,9 @@ public:
 	UIOptionMainClass(SpaceClientClass *client);					// 0x5CE240 (deleting 0x5CE290)
 	virtual ~UIOptionMainClass();						// 0x5CE2C0
 	virtual void Unknown_54();							// +0x54 0x5CE350 ('opt01a': the buttons 'exit', 'bttn00'-'bttn06', the texts, Escape)
-	virtual void Activate();							// +0x58 0x5CE460 (the base's when not Active)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5CE460 (the base's when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CE480 (InterfaceClass's when Active)
-	virtual bool Process_Input(int key);					// +0x68 0x5CE4A0 (1 exit: the options saved; 2-8 the chat panel's pages 4, 8, 7, 5, 6, 11, 12)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CE4A0 (1 exit: the options saved; 2-8 the chat panel's pages 4, 8, 7, 5, 6, 11, 12)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5CE670(bool on);						// 0x5CE670 (every button's slot +0x40; nothing calls it)  // NAME 1 [on]: GadgetClass's
 
 	GadgetClass *Buttons[8];							// +0xA0 'exit', then the pages: camera, control, interface, graphics, sound, credits, fonts  // NAME 2: what they are

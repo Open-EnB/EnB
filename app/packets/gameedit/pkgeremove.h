@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGEREMOVE_H  // NAME 3 [pkgeremove.h]: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28)
+#ifndef PKGEREMOVE_H  // NAME 2 d24 [pkgeremove.h]: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28)
 #define PKGEREMOVE_H
 
 #include "..\pk.h"
@@ -28,7 +28,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x861D10
 	virtual int Print(char *buffer, int len);	// +0x10 0x861D30
 
-	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'GameID='
 };
 
 #endif

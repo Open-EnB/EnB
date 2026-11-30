@@ -14,7 +14,7 @@ class Unknown4A13F0Class;		// uvcontrl.h's frame mapper
 // The range gauge (0x18 bytes, no table; inv_render.cpp's and skill_render.cpp's slots make it over their mesh): the
 // 'if_targ' model on the slot's bone, its frame (0..15) from the target's distance against the range, turned while in
 // range, and the 'weapon_range_green_1.wav' sound
-class ShortcutRangeGaugeClass	// NAME 3: class-from-file (D24) for app\Client\shortcut_range_gauge.cpp
+class ShortcutRangeGaugeClass	// NAME 2 d24: class-from-file (D24) for app\Client\shortcut_range_gauge.cpp
 {
 public:
 	ShortcutRangeGaugeClass(RenderObjClass *robj);		// 0x6A3D60 (FAIL_IF '!RenderObject' l.48)  // NAME 1 [robj]: what the slots pass

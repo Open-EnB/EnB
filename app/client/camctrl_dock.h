@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_dock.h, the docking camera (the client's camctrl_dock.cpp per
 // its __FILE__ 0xB9E248; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_DOCK_H  // NAME 3 [camctrl_dock.h]: header name from camctrl_dock.cpp (D24)
+#ifndef CAMCTRL_DOCK_H  // NAME 2 d24 [camctrl_dock.h]: header name from camctrl_dock.cpp (D24)
 #define CAMCTRL_DOCK_H
 
 #include "camctrl.h"
@@ -13,7 +13,7 @@ class DockCameraControllerClass : public CameraControllerClass  // NAME 5: thunk
 public:
 	DockCameraControllerClass(SpaceClientClass *client);			// 0x792320
 	virtual ~DockCameraControllerClass();					// 0x7924E0, deleting 0x7924B0
-	virtual void Start();							// +0x04 0x792560  // NAME 3: override of the NAME 5 virtual
+	virtual void Start();							// +0x04 0x792560  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x792590
 	virtual void Stop();							// +0x0C 0x7926B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x792490

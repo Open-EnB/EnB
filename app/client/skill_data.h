@@ -19,7 +19,7 @@
 #include "skill_data_peek.h"
 #include "skill_ability_data_peek.h"
 
-class SkillDataClass : public SlotDataClass	// NAME 3: by convention (D24) from the client's file skill_data.cpp
+class SkillDataClass : public SlotDataClass	// NAME 2 d24: by convention (D24) from the client's file skill_data.cpp
 {
 public:
 	SkillDataClass(SpaceClientClass *client);								// 0x6A45D0

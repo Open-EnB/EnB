@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __GUTTER_DATA_H  // NAME 3 [gutter_data.h]: header name assumed from the client's gutter_data.cpp
+#ifndef __GUTTER_DATA_H  // NAME 2 d24 [gutter_data.h]: header name assumed from the client's gutter_data.cpp
 #define __GUTTER_DATA_H
 
 #include "radar_icon_data.h"

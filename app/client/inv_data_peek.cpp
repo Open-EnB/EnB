@@ -9,7 +9,7 @@ static const char *ItemFieldNames[14] = {	// 0xB8FEB4  // NAME 2: describes what
 	"Quality", "InstanceInfo", "InstanceActivatedEffectInfo", "InstanceEquipEffectInfo", "BuilderName", "Effects"
 };
 
-class Unknown831340Class; Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10); NAME 3 [item_template_id]: ui_manu.cpp's
+class Unknown831340Class; Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10); NAME 2 builder [item_template_id]: ui_manu.cpp's
 
 // 0x689A80
 InvDataPeekClass::InvDataPeekClass(ClientClass *client, const char *name, bool mounts) :

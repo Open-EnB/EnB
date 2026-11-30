@@ -69,12 +69,12 @@ struct GaugeBarStruct  // NAME 1: neutral (D10): what it holds
 		G_ASSERT(!Gauge);
 	}
 
-	UVControllerClass *Gauge;							// +0x00 (G_ASSERT '!Gauge' l.69, '!Current.Gauge')  // NAME 3: the asserts'
+	UVControllerClass *Gauge;							// +0x00 (G_ASSERT '!Gauge' l.69, '!Current.Gauge')  // NAME 2 builder: the asserts'
 	float Value;										// +0x04 (0..1; the texture's V offset is 0.46 of it)  // NAME 1: what slots +0xA4 / +0xA8 store
 };
 
 // A gauge (0x6C bytes, table 0xAFA1AC): ui_faction.cpp's love / hate bars, skill_render.cpp's 'REACTOR_BAR1'
-class GaugeGadgetClass : public UIMeshGadgetClass	// NAME 3: class-from-file (D24) for app\Client\gd_gauge.cpp
+class GaugeGadgetClass : public UIMeshGadgetClass	// NAME 2 d24: class-from-file (D24) for app\Client\gd_gauge.cpp
 {
 public:
 	GaugeGadgetClass(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 1 [mesh, format]: what it does with them
@@ -86,7 +86,7 @@ public:
 	float Get_Value() { return(Current.Value); }		// (inline: ui_power.cpp's 0x5DCBE0 loads it through the FPU)  // NAME 2: what it returns
 
 	bool Exists;										// +0x60 (the sub-object found: Set_Render_Obj sets it, the slots test it)  // NAME 2: as ui_experience.cpp's bars'
-	GaugeBarStruct Current;								// +0x64 (G_ASSERT '!Current.Gauge')  // NAME 3: the assert's
+	GaugeBarStruct Current;								// +0x64 (G_ASSERT '!Current.Gauge')  // NAME 2 builder: the assert's
 };
 
 // A gauge with a second bar that follows the value (0x88 bytes, table 0xAFA280): ui_power.cpp's three

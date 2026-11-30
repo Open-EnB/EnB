@@ -19,11 +19,11 @@
 #endif
 
 #ifndef AVERAGE_H
-#define AVERAGE_H	// NAME 3: after the client's average.h (D24)
+#define AVERAGE_H	// NAME 2 d24: after the client's average.h (D24)
 
 #include "..\shared\g_assert.h"
 
-class AverageClass	// NAME 3: after the client's average.h (D24)
+class AverageClass	// NAME 2 d24: after the client's average.h (D24)
 {
 public:
 

@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\camera_manager.h, the camera manager (the client's camera_manager.cpp
 // per its __FILE__ 0xB9E5C0; this header's name is provisional, NAME 3 by D24). Laid out from the constructor 0x798D20
 // (0x4C bytes, SpaceClientClass::Init's new) and the destructor 0x799220 (CM1, 2026-11-07).
-#ifndef CAMERA_MANAGER_H  // NAME 3 [camera_manager.h]: header name from camera_manager.cpp (D24)
+#ifndef CAMERA_MANAGER_H  // NAME 2 d24 [camera_manager.h]: header name from camera_manager.cpp (D24)
 #define CAMERA_MANAGER_H
 
 #include <vector>
@@ -24,7 +24,7 @@
 
 class SpaceClientClass;
 
-class CameraManagerClass	// NAME 3: class-from-file (D24) for camera_manager.cpp
+class CameraManagerClass	// NAME 2 d24: class-from-file (D24) for camera_manager.cpp
 {
 public:
 	enum {

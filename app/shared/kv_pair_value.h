@@ -1,4 +1,4 @@
-#ifndef __KV_PAIR_VALUE_H  // NAME 3 [kv_pair_value.h]: inferred private conversion-header name
+#ifndef __KV_PAIR_VALUE_H  // NAME 2 builder [kv_pair_value.h]: inferred private conversion-header name
 #define __KV_PAIR_VALUE_H
 
 #include "kv_pair.h"

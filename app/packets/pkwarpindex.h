@@ -31,8 +31,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8B1DC0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8B1DE0
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID='
-	NavigationListClass *List;	// +0x10 (unknown_navlist.h)  // NAME 3: the client's Print text 'NavigationListSize='
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
+	NavigationListClass *List;	// +0x10 (unknown_navlist.h)  // NAME 2 gen: the client's Print text 'NavigationListSize='
 };
 
 // opcode 156 (0x009C, WARP_INDEX): vtable 0xB0C360, constructor 0x8B1EB0, 0x10 bytes
@@ -46,7 +46,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8B2000
 	virtual int Print(char *buffer, int len);	// +0x10 0x8B2020
 
-	int Index;	// +0x0C  // NAME 3: the client's Print text 'Index='
+	int Index;	// +0x0C  // NAME 2 gen: the client's Print text 'Index='
 };
 
 #endif

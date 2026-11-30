@@ -14,14 +14,14 @@
 #pragma once
 #endif
 
-#ifndef ACTICON_H  // NAME 3 [acticon.h]: header name assumed from the client's acticon.cpp
+#ifndef ACTICON_H  // NAME 2 d24 [acticon.h]: header name assumed from the client's acticon.cpp
 #define ACTICON_H
 
 #include "unknown_671300.h"
 #include "unknown_685e80.h"
 #include "..\..\wwlib\ref_ptr.h"
 
-class ActIconClass : public Unknown_671300Class  // NAME 3: class-from-file (D24) for app\Client\acticon.cpp
+class ActIconClass : public Unknown_671300Class  // NAME 2 d24: class-from-file (D24) for app\Client\acticon.cpp
 {
 public:
 	ActIconClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'

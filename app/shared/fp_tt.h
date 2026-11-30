@@ -13,13 +13,13 @@
 #pragma once
 #endif
 
-#ifndef FP_TT_H  // NAME 3 [fp_tt.h]: the header of fp_tt.cpp
+#ifndef FP_TT_H  // NAME 2 d24 [fp_tt.h]: the header of fp_tt.cpp
 #define FP_TT_H
 
 #include "vector2.h"
 #include "fp_ita.h"	// FpBaseClass, Vector3, Matrix3D, PxWrapper, DynObj
 
-class FpTTClass : public FpBaseClass  // NAME 3 [FpTTClass]: class-from-file (D24) for fp_tt.cpp
+class FpTTClass : public FpBaseClass  // NAME 2 d24 [FpTTClass]: class-from-file (D24) for fp_tt.cpp
 {
 public:
 	FpTTClass(float max_yaw, float max_pitch, float max_slope, bool unknown38);	// 0x449360 (the angles clamped to 0..pi)  // NAME 1 [all]: what it does with them

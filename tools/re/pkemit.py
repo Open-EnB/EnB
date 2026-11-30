@@ -94,7 +94,7 @@ def decl(cls, ctors):
         if mv['off'] > pos:
             out.append('\tchar Unknown%02X[0x%X];\t// +0x%02X' % (pos, mv['off'] - pos, pos))
         arr = '[%d]' % mv['count'] if mv['count'] else ''
-        tag = ("  // NAME 3: the client's Print text '%s='" % mv['cname']) if mv['named'] else ''
+        tag = ("  // NAME 2 gen: the client's Print text '%s='" % mv['cname']) if mv['named'] else ''
         out.append('\t%s %s%s;\t// +0x%02X%s' % (mv['ctype'], mv['cname'], arr, mv['off'], tag))
         pos = mv['off'] + mv['size']
     if cls['size'] > pos:

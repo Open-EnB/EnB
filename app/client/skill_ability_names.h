@@ -52,12 +52,12 @@ struct Unknown815320Struct	// NAME 1: neutral (D10)
 
 struct Unknown8155B0Struct	// NAME 1: neutral (D10)
 {
-	std::vector<Unknown815320Struct *> Abilities;	// NAME 3: skill_render.cpp's FAIL_IF
-	int NumActivatable;										// +0x10  // NAME 3: skill_render.cpp's FAIL_IF
+	std::vector<Unknown815320Struct *> Abilities;	// NAME 2 builder: skill_render.cpp's FAIL_IF
+	int NumActivatable;										// +0x10  // NAME 2 builder: skill_render.cpp's FAIL_IF
 	Unknown8155B0Struct() : NumActivatable(0) {}		// 0x815640
 };
 
-class SkillAbilityNamesDatabase	// NAME 3: its sibling SkillNamesDatabase, skill_ability_names.cpp's __FILE__
+class SkillAbilityNamesDatabase	// NAME 2 builder: its sibling SkillNamesDatabase, skill_ability_names.cpp's __FILE__
 {
 public:
 	static void Unknown_814430();													// 0x814430 (SpaceClientClass::Unload_INIs)
@@ -73,8 +73,8 @@ public:
 private:
 	static void Unknown_814A30(INIClass &ini, const char *section, unsigned int &index, bool activated);	// 0x814A30
 
-	static std::vector<Unknown815320Struct *> _AllAbilities;					// 0xBE8DA8  // NAME 3: its asserts
-	static std::vector<Unknown8155B0Struct> _SkillAbilities;					// 0xBE8DB8  // NAME 3: its asserts
+	static std::vector<Unknown815320Struct *> _AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
+	static std::vector<Unknown8155B0Struct> _SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
 	static std::hash_map<std::string, unsigned int> _AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
 	static int _NumActivated;															// 0xBE8DF8  // NAME 2: describes what it does
 };

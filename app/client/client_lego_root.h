@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __CLIENT_LEGO_ROOT_H  // NAME 3 [client_lego_root.h]: header name assumed from the client's client_lego_root.cpp
+#ifndef __CLIENT_LEGO_ROOT_H  // NAME 2 d24 [client_lego_root.h]: header name assumed from the client's client_lego_root.cpp
 #define __CLIENT_LEGO_ROOT_H
 
 #include "client_lego_impl.h"
@@ -21,7 +21,7 @@
 class ClientObjectClass;
 class DeltaLegoClass;
 
-class ClientLegoRootClass : public ClientLegoImplClass  // NAME 3 [ClientLegoRootClass]: by convention (D24) from the client's client_lego_root.cpp
+class ClientLegoRootClass : public ClientLegoImplClass  // NAME 2 d24 [ClientLegoRootClass]: by convention (D24) from the client's client_lego_root.cpp
 {
 public:
 	ClientLegoRootClass(ClientObjectClass &client_object);			// 0x732030: the client's assert 'client_object.AuxData'

@@ -19,7 +19,7 @@ class SkillDataPeekClass { public: bool Unknown_6A5470(int skill); int Get_Level
 enum TargetGeneratorSummaryBF; enum GameActionValidityBitFlag; class SkillAbilityDataPeekClass { public: TargetGeneratorSummaryBF Get_Targets(int ability); int Get_Range(int ability); GameActionValidityBitFlag Get_Validity(int ability); };	// NAME 1: neutral (D10); NAME 1 [ability]: neutral
 class Unknown6A7A00Base { public: char Unknown00[0x20]; SpaceClientClass *Unknown20; char Unknown24[0x2C]; };	// NAME 1: neutral (D10)
 class SkillDataClass : public Unknown6A7A00Base, public SkillDataPeekClass, public SkillAbilityDataPeekClass { public: int Get_Level(int skill) { return(SkillDataPeekClass::Get_Level(skill)); } int Get_Skill_Powerup_Ability_Number(); float Unknown_6A4C20(); };	// NAME 1: neutral (D10); NAME 2 [Get_Level]: 0x6A54B0's result is compared with the abilities' levels; NAME 1 [skill]: neutral
-class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual SkillDataClass *Unknown_14(); };	// NAME 3: its local sd (0x6A7310)
+class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual void Unknown_10(); virtual SkillDataClass *Unknown_14(); };	// NAME 2 builder: its local sd (0x6A7310)
 // gd_gauge.cpp's gauge (ui_faction.cpp's), shortcut_range_gauge.cpp's
 #include "gd_gauge.h"	// GaugeGadgetClass (0x669570)
 #include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
@@ -27,7 +27,7 @@ class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04
 // skill_ability_names.cpp's, skillnam.cpp's, slot_data_render.cpp's, ro_funcs.cpp's, distance_calc_client.cpp's
 struct Unknown815320Struct { std::string Name; int Unknown10; int Unknown14; unsigned int Unknown18; bool Unknown1C; Vector3 Unknown20; };	// NAME 1: neutral (D10); NAME 2 [Name]: 0x6A6A80 writes it as the ability
 
-struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int NumActivatable; };	// NAME 3 [Abilities, NumActivatable]: asserts
+struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int NumActivatable; };	// NAME 2 builder [Abilities, NumActivatable]: asserts
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Unknown_815320(int ability); static const Unknown8155B0Struct &Unknown_8155B0(int skill); static int Unknown_815260(const std::string &name); static void Unknown_815720(std::string *string, int ability, bool below, unsigned int level); };	// NAME 1: neutral (D10)
 class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static int Unknown_818520(const char *name); static TextureClass *Unknown_818430(int skill); };	// NAME 1: neutral (D10)

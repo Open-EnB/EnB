@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef GD_ROBJ_H  // NAME 3 [gd_robj.h]: header name assumed from the client's gd_robj.cpp
+#ifndef GD_ROBJ_H  // NAME 2 d24 [gd_robj.h]: header name assumed from the client's gd_robj.cpp
 #define GD_ROBJ_H
 
 #include "always.h"
@@ -26,7 +26,7 @@
 class RenderObjClass;
 class FontSys;
 
-class RenderObjGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [RenderObjGadgetClass]: class-from-file (D24) for app\Client\gd_robj.cpp
+class RenderObjGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [RenderObjGadgetClass]: class-from-file (D24) for app\Client\gd_robj.cpp
 {
 public:
 	RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask);	// 0x66BDF0  // NAME 1 [robj, layer, mask]: what it does with them
@@ -52,7 +52,7 @@ public:
 	virtual Vector3 Unknown_9C();										// +0x9C 0x66C860 (0.35 grey: the highlight's colour)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x66C890 (white: the colour without it)
 
-	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 3: the FAIL_IF's
+	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 2 builder: the FAIL_IF's
 	void Unknown_66C220(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10)  // NAME 1 [r, g, b]: neutral
 	void Unknown_66C260(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 1 [color]: neutral
 	void Unknown_66C2A0(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)  // NAME 1 [opacity]: as ro_funcs.cpp's
@@ -61,7 +61,7 @@ public:
 	TextureClass *Peek_Texture();												// 0x66C4A0 (ro_funcs.cpp's 0x4960C0 on the model, index 0)  // NAME 5: thunk order probable, binary.md 5.11
 	const Matrix3D &Get_Transform() const;									// 0x66C6C0 (the model's transform, or a static identity)  // NAME 5: thunk order probable, binary.md 5.11
 
-	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 3: the assert's
+	RenderObjClass *RObj;												// +0x30 (G_ASSERT 'RObj' l.250)  // NAME 2 builder: the assert's
 	FontSys *Unknown34;											// +0x34 (slot +0x98; hidden and highlighted with the model)
 	LayerClass Layer;													// +0x38 (0x24 bytes; slot +0x28 sets it)  // NAME 1: its type
 	unsigned char Unknown5C_00 : 1;										// +0x5C bit 0: highlighted (0x66C2D0 / 0x66C360)

@@ -17,7 +17,7 @@
 #endif
 
 #ifndef MEMCONN_H
-#define MEMCONN_H	// NAME 3: a .h paired with the client's memconn.cpp (D24)
+#define MEMCONN_H	// NAME 2 d24: a .h paired with the client's memconn.cpp (D24)
 
 #include "connect.h"
 #include <list>

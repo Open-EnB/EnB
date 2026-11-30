@@ -3,7 +3,7 @@
 // destructor 0x539E80, deleting 0x539E50; made by the examination window 0x531660 at its +0xC4). The client's
 // ui_item_examination_title.cpp (its __FILE__ in 0x53A2F0's FAIL_IFs '!text') follows the panel's code; this header's
 // name is assumed from it (NAME 3).
-#ifndef UI_ITEM_EXAMINATION_TITLE_H  // NAME 3 [ui_item_examination_title.h]: header name assumed from the client's ui_item_examination_title.cpp
+#ifndef UI_ITEM_EXAMINATION_TITLE_H  // NAME 2 d24 [ui_item_examination_title.h]: header name assumed from the client's ui_item_examination_title.cpp
 #define UI_ITEM_EXAMINATION_TITLE_H
 
 #include "dynamic_window_horizontal.h"

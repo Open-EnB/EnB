@@ -208,7 +208,7 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 3: by convention (D24) from the client's env_map_manager.cpp
+class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp
 bool Unknown_5FAE70();									// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
 
 
@@ -228,7 +228,7 @@ public:
 	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer]: what 0x679160 passes
 	virtual ~LoginInterface();							// 0x5AD380 (slot 0x5AD350)
 	virtual void Unknown_60();							// 0x5AD540 (every frame)
-	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5ADA50();								// 0x5ADA50 (slot +0x60's first call)
 	void Unknown_5AEA60();								// 0x5AEA60 (once the task's +0x1D is set: the account expiry)
 	bool Unknown_5AE120();								// 0x5AE120: no character in any of the five slots
@@ -240,10 +240,10 @@ public:
 	void Unknown_5AE590();								// 0x5AE590: the account menu shown (G_ASSERT 'AccountMenu')
 	void Unknown_5AE7F0();								// 0x5AE7F0: the account menu hidden (G_ASSERT 'AccountMenu')
 	void Unknown_5AE8E0(bool on);						// 0x5AE8E0: the account menu's buttons  // NAME 1 [on]: neutral
-	void Unknown_5AE9D0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x5AE9D0 (FAIL_IFs '!event', '!gadget': the event's gadget)  // NAME 3 [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
+	void Unknown_5AE9D0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x5AE9D0 (FAIL_IFs '!event', '!gadget': the event's gadget)  // NAME 2 builder [event]: the FAIL_IF's; NAME 1 [sender]: the callback's type
 
 	GadgetClass *AccountButtons[4];						// +0x84 (the account menu's 'BUTTON01' ..)  // NAME 1: neutral (D10)
-	RefCountPtr<RenderObjClass> AccountMenu;			// +0x94 ('FE13A')  // NAME 3: the G_ASSERT's
+	RefCountPtr<RenderObjClass> AccountMenu;			// +0x94 ('FE13A')  // NAME 2 builder: the G_ASSERT's
 	LoginViewClass *Get_Character_View() { return(CharacterView); }	// NAME 1: neutral (D10)
 	LoginViewClass *CharacterView;						// +0x98 (the view's slot +0x28)  // NAME 1: tsk_login.h's
 	LoginTaskClass *Get_Task() { return(Task); }		// NAME 1: neutral (D10)

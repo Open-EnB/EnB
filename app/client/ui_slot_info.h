@@ -17,22 +17,22 @@ class SlotDataClass;
 
 // ui_slot_info.cpp's screen (0xB0 bytes; tables 0xAF814C / 0xAF8140 / 0xAF8134 / 0xAF811C; 0x630280 makes the
 // item examination window or 0x62B930's)
-class UISlotInfoClass : public UIDynamicWindowClass  // NAME 3: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class UISlotInfoClass : public UIDynamicWindowClass  // NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	UISlotInfoClass(LineDisplayClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 1 [client, name]: the base's
 	virtual ~UISlotInfoClass();																// 0x62FEC0 (slot 0x62FE90)
-	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x630020 (G_ASSERT 'this == _ActiveInterface')  // NAME 1: neutral (D10)
 	virtual int Unknown_88() { return(0); }													// +0x88 0x532150 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
 	virtual int Unknown_8C() { return(0); }													// +0x8C 0x532170 (inline: emitted in ui_item_examination.cpp)  // NAME 1: neutral (D10)
-	virtual SlotDataClass *Peek_Slot_Data() = 0;												// +0x90  // NAME 3: override of the NAME 5 virtual
+	virtual SlotDataClass *Peek_Slot_Data() = 0;												// +0x90  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_94() = 0;															// +0x94  // NAME 1: neutral (D10)
 
 	bool Unknown_630070(UIViewClass *view, int slot, bool a, bool b);						// 0x630070 (the slot's information shown beside it; SlotDataInterface's 0x62E8B0)  // NAME 1 [view, slot, a, b]: what 0x62E8B0 passes
 
 	int UnknownAC;																			// +0xAC (0x68AAA0's slot)  // NAME 1: neutral (D10)
-	static UISlotInfoClass *_ActiveInterface;												// 0xBE5E5C (the one shown)  // NAME 3: the asserts'
+	static UISlotInfoClass *_ActiveInterface;												// 0xBE5E5C (the one shown)  // NAME 2 builder: the asserts'
 };
 
 class SpaceClientClass;

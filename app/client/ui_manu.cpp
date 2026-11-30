@@ -183,7 +183,7 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 3: the FAIL_IF's
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: the FAIL_IF's
 };
 
 
@@ -313,7 +313,7 @@ void UIManuClass::Unknown_5C()
 class UIManuTechLevelButtonClass : public CheckBoxGadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, UIManuClass *owner, int tech_level) : CheckBoxGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}	// NAME 1 [robj, layer, owner]: neutral; NAME 3 [tech_level]: the FAIL_IF's
+	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, UIManuClass *owner, int tech_level) : CheckBoxGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}	// NAME 1 [robj, layer, owner]: neutral; NAME 2 builder [tech_level]: the FAIL_IF's
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)
 	{
 		bool result = CheckBoxGadgetClass::Unknown_2C(event, x, y, mask);
@@ -324,7 +324,7 @@ public:
 	}
 
 	UIManuClass *Owner;									// +0x68  // NAME 2: what it holds
-	int TechLevel;										// +0x6C (1..9)  // NAME 3: the FAIL_IF's
+	int TechLevel;										// +0x6C (1..9)  // NAME 2 builder: the FAIL_IF's
 };
 class UIManuAllLevelsButtonClass : public CheckBoxGadgetClass	// NAME 1: neutral (D10)
 {
@@ -1509,9 +1509,9 @@ void UIManuClass::Unknown_5B4B10()
 	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
-Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10)  // NAME 3 [item_template_id]: the FAIL_IF's
+Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10)  // NAME 2 builder [item_template_id]: the FAIL_IF's
 // 0x5B5CD0
-static std::string Unknown_5B5CD0(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 1: neutral (D10)  // NAME 3 [auxdata, client]: the FAIL_IFs'
+static std::string Unknown_5B5CD0(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 1: neutral (D10)  // NAME 2 builder [auxdata, client]: the FAIL_IFs'
 {
 	static std::string unknown_item("Unknown Item");
 	FAIL_IF(!auxdata) return(unknown_item);

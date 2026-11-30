@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __POLICY_H  // NAME 3 [policy.h]: header name assumed from the client's policy.cpp
+#ifndef __POLICY_H  // NAME 2 d24 [policy.h]: header name assumed from the client's policy.cpp
 #define __POLICY_H
 
 #include <vector>
@@ -78,7 +78,7 @@ public:
 	}
 
 	AuxDataName Pattern;					// +0x00  // NAME 2: describes what it does
-	int Action;								// +0x34 (DESCEND: the rule belongs to its node)  // NAME 3: after the assert's parameter action (policy.cpp)
+	int Action;								// +0x34 (DESCEND: the rule belongs to its node)  // NAME 2 builder: after the assert's parameter action (policy.cpp)
 	unsigned int Value;					// +0x38 the value Get_Action hands back  // NAME 2: describes what it does
 	bool *Enabled;							// +0x3C the rule applies while its set is enabled  // NAME 2: describes what it does
 	PolicyRuleSetClass *RuleSet;		// +0x40 (the assert's name)
@@ -94,7 +94,7 @@ public:
 };
 
 // A set of rules (vtable 0xAEACB4, 0x18 bytes): enabled as its condition says (Get_Condition)
-class PolicyRuleSetClass  // NAME 3: after the assert's RuleSet (policy.cpp)
+class PolicyRuleSetClass  // NAME 2 builder: after the assert's RuleSet (policy.cpp)
 {
 public:
 	PolicyRuleSetClass() : Enabled(true) {}
@@ -141,7 +141,7 @@ public:
 };
 
 // size 0x18 (UnknownSendRootClass's +0xA0)
-class PolicyClass  // NAME 3: by convention (D24) from the client's file policy.cpp
+class PolicyClass  // NAME 2 d24: by convention (D24) from the client's file policy.cpp
 {
 public:
 	PolicyClass() : PolicyHead(0), Compiled(0) {}

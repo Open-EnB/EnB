@@ -74,10 +74,10 @@ public:
 	MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag);	// 0x5BB720  // NAME 1 [view, robj, layer, flag]: what it does with them
 	virtual ~MFDInterface();								// 0x5BC2E0 (deleting 0x5BBCC0)
 	virtual void Unknown_54();							// 0x5BBF70
-	virtual void Activate();							// 0x5BC510  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x5BC510  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5BC5A0
 	virtual void Unknown_60();							// 0x5BC940
-	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x5BC9E0 ('0 == monitor'; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)
@@ -96,19 +96,19 @@ public:
 	ClientObjectClass *Unknown_5BD520();				// 0x5BD520
 	void Get_Value(int type, UIMFDValueStruct &value);	// 0x5BD540  // NAME 2: what it does
 	void Set_Name(UIMFDValueStruct &value);				// 0x5BD9A0 (line label: none)  // NAME 2: what it does
-	void Set_Turn_To(UIMFDValueStruct &value);			// 0x5BDAB0 ('Turn To: ')  // NAME 3: the client's label
-	void Set_Dist(UIMFDValueStruct &value);				// 0x5BDBE0 ('Dist: ')  // NAME 3: the client's label
-	void Set_ETA(UIMFDValueStruct &value);				// 0x5BDC20 ('ETA: ')  // NAME 3: the client's label
-	void Set_Dir(UIMFDValueStruct &value);				// 0x5BDD80 ('Dir: ')  // NAME 3: the client's label
-	void Set_Same_Dir(UIMFDValueStruct &value);			// 0x5BDDF0 ('Same Dir: ')  // NAME 3: the client's label
-	void Set_SP_Cur(UIMFDValueStruct &value);			// 0x5BDED0 ('SP Cur: ')  // NAME 3: the client's label
-	void Set_SP_Percent(UIMFDValueStruct &value, bool as_float);	// 0x5BE120 ('SP %: ')  // NAME 3: the client's label; NAME 2 [as_float]: what it does
-	void Set_SP_Max(UIMFDValueStruct &value);			// 0x5BE330 ('SP Max: ')  // NAME 3: the client's label
-	void Set_Level(UIMFDValueStruct &value);			// 0x5BE3F0 ('Lev: ', empty)  // NAME 3: the client's label
-	void Set_Prof(UIMFDValueStruct &value);				// 0x5BE410 ('Prof: ', empty)  // NAME 3: the client's label
-	void Set_Race(UIMFDValueStruct &value);				// 0x5BE430 ('Race: ', empty)  // NAME 3: the client's label
-	void Set_Vel(UIMFDValueStruct &value);				// 0x5BE450 ('Vel: ')  // NAME 3: the client's label
-	void Set_Rel_Vel(UIMFDValueStruct &value);			// 0x5BE4D0 ('RelVel: ', empty)  // NAME 3: the client's label
+	void Set_Turn_To(UIMFDValueStruct &value);			// 0x5BDAB0 ('Turn To: ')  // NAME 2 builder: the client's label
+	void Set_Dist(UIMFDValueStruct &value);				// 0x5BDBE0 ('Dist: ')  // NAME 2 builder: the client's label
+	void Set_ETA(UIMFDValueStruct &value);				// 0x5BDC20 ('ETA: ')  // NAME 2 builder: the client's label
+	void Set_Dir(UIMFDValueStruct &value);				// 0x5BDD80 ('Dir: ')  // NAME 2 builder: the client's label
+	void Set_Same_Dir(UIMFDValueStruct &value);			// 0x5BDDF0 ('Same Dir: ')  // NAME 2 builder: the client's label
+	void Set_SP_Cur(UIMFDValueStruct &value);			// 0x5BDED0 ('SP Cur: ')  // NAME 2 builder: the client's label
+	void Set_SP_Percent(UIMFDValueStruct &value, bool as_float);	// 0x5BE120 ('SP %: ')  // NAME 2 builder: the client's label; NAME 2 [as_float]: what it does
+	void Set_SP_Max(UIMFDValueStruct &value);			// 0x5BE330 ('SP Max: ')  // NAME 2 builder: the client's label
+	void Set_Level(UIMFDValueStruct &value);			// 0x5BE3F0 ('Lev: ', empty)  // NAME 2 builder: the client's label
+	void Set_Prof(UIMFDValueStruct &value);				// 0x5BE410 ('Prof: ', empty)  // NAME 2 builder: the client's label
+	void Set_Race(UIMFDValueStruct &value);				// 0x5BE430 ('Race: ', empty)  // NAME 2 builder: the client's label
+	void Set_Vel(UIMFDValueStruct &value);				// 0x5BE450 ('Vel: ')  // NAME 2 builder: the client's label
+	void Set_Rel_Vel(UIMFDValueStruct &value);			// 0x5BE4D0 ('RelVel: ', empty)  // NAME 2 builder: the client's label
 
 	int Unknown9C;										// +0x9C (the constructor's last argument: 1 lets 0x5BC5E0's shifted key reach the starmap)
 	RenderObjClass *RObj;								// +0xA0  // NAME 5: the client's assert

@@ -51,7 +51,7 @@ public:
 	RefCountPtr<ChatLineData> Line;  // +0x4E8  // NAME 2: what it holds
 };
 
-class ChatWindowClass : public ChatWindowHistory  // NAME 3: the file's name, the assert 'window->ChatWindow'
+class ChatWindowClass : public ChatWindowHistory  // NAME 2 d24: the file's name, the assert 'window->ChatWindow'
 {
 public:
 	ChatWindowClass(GadgetSlider *owner, int unknown, int index);  // 0x67DC80 (ui_chat_window.cpp's 0x56FD30)  // NAME 1 [owner, unknown, index]: neutral (D10)
@@ -82,7 +82,7 @@ public:
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds
 	GadgetSlider *Unknown74;  // +0x74: the constructor's owner  // NAME 1: neutral (D10)
 	float LineHeight;  // +0x78: Font->Get_Char_Height(480)  // NAME 2: what it holds
-	std::vector< RefCountPtr<ChatFontSys> > Fonts;  // +0x7C  // NAME 3: the asserts' font_ptr
+	std::vector< RefCountPtr<ChatFontSys> > Fonts;  // +0x7C  // NAME 2 builder: the asserts' font_ptr
 	RefCountPtr<Font32Bit> Font;  // +0x8C  // NAME 2: its class
 	unsigned int Unknown90;  // +0x90  // NAME 1: neutral (D10)
 	int Unknown94;  // +0x94  // NAME 1: neutral (D10)

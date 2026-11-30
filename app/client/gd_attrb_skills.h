@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef GD_ATTRB_SKILLS_H  // NAME 3 [gd_attrb_skills.h]: header name assumed from the client's gd_attrb_skills.cpp
+#ifndef GD_ATTRB_SKILLS_H  // NAME 2 d24 [gd_attrb_skills.h]: header name assumed from the client's gd_attrb_skills.cpp
 #define GD_ATTRB_SKILLS_H
 
 #include <vector>
@@ -47,19 +47,19 @@ public:
 	void Unknown_664AE0(int index, int state);				// 0x664AE0 (a dot's texture: 0 'IF_DOT00', 1 'IF_DOT01')  // NAME 1 [index, state]: neutral
 	void Unknown_664C60();									// 0x664C60 (the tooltip's text)
 
-	RefCountPtr<RenderObjClass> AttachTo;					// +0x64  // NAME 3: its asserts
-	RefCountPtr<SkillDataClass> SkillData;				// +0x68  // NAME 3: its assert
+	RefCountPtr<RenderObjClass> AttachTo;					// +0x64  // NAME 2 builder: its asserts
+	RefCountPtr<SkillDataClass> SkillData;				// +0x68  // NAME 2 builder: its assert
 	int Unknown6C;											// +0x6C (the skill)
 	RefCountPtr<RenderObjClass> Unknown70;					// +0x70 (the 'TSI12D' model)
-	RefCountPtr<RenderObjClass> LargeBttn;					// +0x74 ('HIGHLIGHT01')  // NAME 3: its assert
-	RefCountPtr<RenderObjClass> SmallBttn;					// +0x78 ('HIGHLIGHT00')  // NAME 3: its assert
-	RefCountPtr<RenderObjClass> LargeDarken;				// +0x7C ('DARKEN01')  // NAME 3: its assert
-	RefCountPtr<RenderObjClass> SmallDarken;				// +0x80 ('DARKEN00')  // NAME 3: its assert
-	RefCountPtr<RenderObjClass> UpgradeRObj;				// +0x84 ('UP00')  // NAME 3: its assert
+	RefCountPtr<RenderObjClass> LargeBttn;					// +0x74 ('HIGHLIGHT01')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> SmallBttn;					// +0x78 ('HIGHLIGHT00')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> LargeDarken;				// +0x7C ('DARKEN01')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> SmallDarken;				// +0x80 ('DARKEN00')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> UpgradeRObj;				// +0x84 ('UP00')  // NAME 2 builder: its assert
 	int Unknown88;											// +0x88 (the dot under the pointer, -1)
 	RefCountPtr<RenderObjClass> Unknown8C[11];				// +0x8C ('DOT00_%02d'; MAX_SKILLS, the assert's)
-	RefCountPtr<RenderObjClass> AbilityIcons[7];			// +0xB8 ('ICON_BOX%02d')  // NAME 3: its assert
-	RefCountPtr<RenderObjClass> AbilityIconBox[7];			// +0xD4 ('SKILL_BOX%02d')  // NAME 3: its assert
+	RefCountPtr<RenderObjClass> AbilityIcons[7];			// +0xB8 ('ICON_BOX%02d')  // NAME 2 builder: its assert
+	RefCountPtr<RenderObjClass> AbilityIconBox[7];			// +0xD4 ('SKILL_BOX%02d')  // NAME 2 builder: its assert
 	std::vector<SlotDataGadget *> UnknownF0;			// +0xF0 (its allocator byte, then +0xF4 first / +0xF8 last / +0xFC end)
 	RefCountPtr<FontSys> Unknown100;						// +0x100 ('SKILL_NAME_ATT', on 'DESC00')
 	int Unknown104;											// +0x104 (0x6A54B0: the level)

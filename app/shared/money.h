@@ -14,12 +14,12 @@
 #pragma once
 #endif
 
-#ifndef __MONEY_H  // NAME 3 [money.h]: header name assumed from the client's money.cpp
+#ifndef __MONEY_H  // NAME 2 d24 [money.h]: header name assumed from the client's money.cpp
 #define __MONEY_H
 
 #include <string>
 
-class MoneyClass  // NAME 3: by convention (D24) from the client's file money.cpp (D37)
+class MoneyClass  // NAME 2 d24: by convention (D24) from the client's file money.cpp (D37)
 {
 public:
 	// The constructors and the destructor (inline, M1.3): the roots' money fields get a temporary

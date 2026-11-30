@@ -22,16 +22,16 @@ typedef List<DataNode<UIProcessClass *> *> UIProcListClass;	// table 0xAF3218 (d
 
 // The mesh (0x74 bytes, table 0xAF31DC; observer.cpp's subject at +0x04, its constructor 0x49E890 and destructor 0x49E950
 // called out of line, the destructor's through a null-checked this + 4): a model, its animation channels and the processes playing on them
-class UIMeshClass : public ObserverSubjectClass	// NAME 3: class-from-file (D24) for ui_mesh.cpp
+class UIMeshClass : public ObserverSubjectClass	// NAME 2 d24: class-from-file (D24) for ui_mesh.cpp
 {
 public:
 	UIMeshClass(const char *name, int count);			// 0x5B8120 (ui_scut.cpp's 0x610570 passes 2)  // NAME 1 [name, count]: what Create_Object passes / what 0x5B8850 does with it
-	UIMeshClass(const char *name, ClientClass *client);	// 0x5B8330 (a ship's: Create_Object; the model a render state track)  // NAME 3 [client]: the assert's
+	UIMeshClass(const char *name, ClientClass *client);	// 0x5B8330 (a ship's: Create_Object; the model a render state track)  // NAME 2 builder [client]: the assert's
 	~UIMeshClass();										// 0x5B8640 (Destroy_Object deletes it)
 	virtual void Unknown_00();							// +0x00 0x5B93F0: 0x5B9410
 
 	void Unknown_5B8850(const char *name, int count);	// 0x5B8850: the model of that name with count channels (ui_ship_cust.cpp's 0x61BD80: the page's style name, 1)  // NAME 1 [name, count]: neutral
-	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 3: the assert's
+	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 2 builder: the assert's
 	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5: thunk order probable, binary.md 5.11
 	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 2: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239); NAME 1 [name]: neutral
 	void Unknown_5B8C10(RenderObjClass *robj, float r, float g, float b);	// 0x5B8C10: every vertex material's emissive  // NAME 1 [robj, r, g, b]: neutral
@@ -73,7 +73,7 @@ public:
 	RenderObjClass *Unknown_5E26D0();					// 0x5E26D0: Peek_Object's read, out of line in ui_ptrade.cpp's window (0x809600, 0x808C30)
 	RenderObjClass *Peek_Mesh_Object() { return(InterfaceMesh); }
 
-	RenderObjClass *InterfaceMesh;						// +0x1C: the model  // NAME 3: the asserts' '(InterfaceMesh != 0)' (l.47) / FAIL_IF '!InterfaceMesh' (l.101)
+	RenderObjClass *InterfaceMesh;						// +0x1C: the model  // NAME 2 builder: the asserts' '(InterfaceMesh != 0)' (l.47) / FAIL_IF '!InterfaceMesh' (l.101)
 	SList<GadgetClass> Gadgets;							// +0x20 (table 0xAF321C)  // NAME 1: what it holds
 	HAnimComboClass *Unknown2C;							// +0x2C: the channels' blend
 	UIProcListClass Unknown30;							// +0x30: the running processes

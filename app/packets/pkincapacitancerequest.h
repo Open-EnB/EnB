@@ -30,7 +30,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x872130
 	virtual int Print(char *buffer, int len);	// +0x10 0x872150
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 };
 
 // opcode 142 (0x008E, ?): vtable 0xB09A24, constructor 0x872200, 0x14 bytes
@@ -44,8 +44,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x872370
 	virtual int Print(char *buffer, int len);	// +0x10 0x872390
 
-	int GameID;	// +0x0C (network order; -1 by default)  // NAME 3: the client's Print text 'GameID='
-	bool On;	// +0x10 (true by default)  // NAME 3: the client's Print text 'On='
+	int GameID;	// +0x0C (network order; -1 by default)  // NAME 2 gen: the client's Print text 'GameID='
+	bool On;	// +0x10 (true by default)  // NAME 2 gen: the client's Print text 'On='
 };
 
 // opcode 143 (0x008F, ?): vtable 0xB09A54, constructor 0x872450, 0x10 bytes
@@ -54,16 +54,16 @@ class Packet_008FClass : public UnknownPacketBaseClass  // NAME 1: neutral (D10)
 public:
 	Packet_008FClass(int game_id);	// 0x8723E0
 	Packet_008FClass(PacketClass *raw);	// 0x872450
-	virtual PacketClass *Encode();	// +0x04 0x8724E0  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x8724E0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868A90 (clientstub.cpp l.269)
 	virtual int Get_Data_Size();	// +0x0C 0x8725A0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8725C0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 };
 
 // opcode 144 (0x0090, ?): vtable 0xB09A84, constructor 0x872A80, 0x198 bytes
-class IncapacitanceDetailsPacket : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
+class IncapacitanceDetailsPacket : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Incapacitance Details' (kept from pk_classes.h)
 {
 public:
 	IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188);	// 0x8725F0

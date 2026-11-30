@@ -28,7 +28,7 @@
 class ClientClass;
 struct InvDataPeekItemStruct;
 
-class InvDataPeekClass  // NAME 3: by convention (D24) from the client's file inv_data_peek.cpp
+class InvDataPeekClass  // NAME 2 d24: by convention (D24) from the client's file inv_data_peek.cpp
 {
 public:
 	InvDataPeekClass(ClientClass *client, const char *name, bool mounts);	// 0x689A80  // NAME 2 [client, name, mounts]: what it does with them

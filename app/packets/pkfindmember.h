@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKFINDMEMBER_H  // NAME 3 [pkfindmember.h]: the header of the client's pkfindmember.cpp
+#ifndef PKFINDMEMBER_H  // NAME 2 d24 [pkfindmember.h]: the header of the client's pkfindmember.cpp
 #define PKFINDMEMBER_H
 
 #include "pk.h"
@@ -28,7 +28,7 @@ struct FindMemberStruct  // NAME 1: neutral (D10): what it holds
 };
 
 // opcode 83 (0x0053, FIND_MEMBER): vtable 0xB0A58C, constructor 0x886710, 0x1C bytes
-class FindMemberPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
+class FindMemberPacketClass : public UnknownPacketBaseClass  // NAME 2 net7: the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
 {
 public:
 	FindMemberPacketClass();	// 0x886580

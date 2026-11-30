@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_DISTANCE_H  // NAME 3 [client_item_property_attribute_distance.h]: assumed from the client's client_item_property_attribute_distance.cpp
+#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_DISTANCE_H  // NAME 2 d24 [client_item_property_attribute_distance.h]: assumed from the client's client_item_property_attribute_distance.cpp
 #define CLIENT_ITEM_PROPERTY_ATTRIBUTE_DISTANCE_H
 
 #include "..\..\wwlib\refcount.h"
@@ -19,10 +19,10 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributeDistanceClass : public ClientItemPropertyAttributeClass  // NAME 3: class-from-file (D24) for client_item_property_attribute_distance.cpp
+class ClientItemPropertyAttributeDistanceClass : public ClientItemPropertyAttributeClass  // NAME 2 d24: class-from-file (D24) for client_item_property_attribute_distance.cpp
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributeDistanceClass> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, int base, int actual, int level);	// 0x51FEA0 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 1 [Create]: as the icon's; NAME 3 [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, unknown, base, actual, level]: the builder's
+	static RefCountPtr<ClientItemPropertyAttributeDistanceClass> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, int base, int actual, int level);	// 0x51FEA0 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 1 [Create]: as the icon's; NAME 2 builder [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, unknown, base, actual, level]: the builder's
 
 	ClientItemPropertyAttributeDistanceClass(int sort, const std::string &label, const std::string &tooltip, int unknown, int base, int actual, int level);	// 0x520080
 	virtual ~ClientItemPropertyAttributeDistanceClass();									// 0x5201F0 (deleting 0x5201C0)

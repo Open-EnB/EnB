@@ -38,7 +38,7 @@ public:
 	virtual void Unknown_50(int count);										// +0x50 0x68D790 (the count's text)  // NAME 1 [count]: neutral
 
 	const std::string &Get_Filter() { return(Unknown44); }					// NAME 1: what 0x68EB10 compares it with
-	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 3: the assert '!Peek_Inv_Data()->Get_Client()'
+	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
 	void Unknown_68D700(int value);											// 0x68D700 (the level's text)  // NAME 1 [value]: neutral
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	void Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container)  // NAME 1 [on, robj]: neutral
@@ -48,7 +48,7 @@ public:
 	FontSys *CountText;														// +0x30 ('INVENTORY_COUNT')  // NAME 2: its string template
 	char Unknown34[4];														// +0x34
 	DurationClass Unknown38;												// +0x38 (the next time 0x68C6B0 looks)
-	RefCountPtr<RenderObjClass> CannotUseIndicator;							// +0x40  // NAME 3: 0x68C2D0's assert
+	RefCountPtr<RenderObjClass> CannotUseIndicator;							// +0x40  // NAME 2 builder: 0x68C2D0's assert
 	std::string Unknown44;													// +0x44 ('All')
 	char Unknown54[4];														// +0x54
 };
@@ -73,16 +73,16 @@ class Unknown68DC20Class : public InventoryRenderClass	// NAME 1: neutral (D10)
 public:
 	Unknown68DC20Class();													// 0x68DC20
 	virtual ~Unknown68DC20Class();											// +0x04 0x68E120 (deleting 0x68DC90)
-	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 3: override of the NAME 5 virtual
+	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
-	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 3: override of the NAME 5 virtual
+	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_3C() { Unknown88 = true; }							// +0x3C 0x68E340
 
-	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 3: 0x68DCC0's assert
-	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 3: 0x68DCC0's assert
-	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 3: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 2 builder: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 2 builder: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> WrongTargetTypeIndicator;	// +0x64 ('item_noskill')  // NAME 2: skill_render.cpp's, same model
-	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 3: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 2 builder: 0x68DCC0's assert
 	ShortcutRangeGaugeClass *Unknown6C;											// +0x6C (destructor 0x6A3F10)
 	float Unknown70;														// +0x70 (the range)
 	float Unknown74;														// +0x74 (-1)

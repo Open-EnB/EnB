@@ -36,13 +36,13 @@ public:
 	int Get_Size(unsigned int flags);	// 0x882E90 (the payload's bytes for these flags)  // NAME 2: what it returns
 	private: unsigned int Get_Flags(); public:	// 0x882F20 (the bit of each field that differs from its default; HSVShift's Z sets bit 5 again, so bit 6 is never sent)  // NAME 2: what it returns
 
-	int EffectID;	// +0x0C (flag 0)  // NAME 3: the client's Print text 'EffectID='
-	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 3: the client's Print text 'TimeStamp='
-	int GameID;	// +0x14  // NAME 3: the client's Print text 'GameID='
-	short Duration;	// +0x18 (flag 2; -1 for a negative one)  // NAME 3: the client's Print text 'Duration='
-	short EffectDescID;	// +0x1A  // NAME 3: the client's Print text 'EffectDescID='
-	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; DefaultHSVShift by default)  // NAME 3: the client's Print text 'HSVShift='
+	int EffectID;	// +0x0C (flag 0)  // NAME 2 gen: the client's Print text 'EffectID='
+	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 2 gen: the client's Print text 'TimeStamp='
+	int GameID;	// +0x14  // NAME 2 gen: the client's Print text 'GameID='
+	short Duration;	// +0x18 (flag 2; -1 for a negative one)  // NAME 2 gen: the client's Print text 'Duration='
+	short EffectDescID;	// +0x1A  // NAME 2 gen: the client's Print text 'EffectDescID='
+	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
 	int Channel;	// +0x2C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -57,13 +57,13 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8836E0
 	virtual int Print(char *buffer, int len);	// +0x10 0x883700
 
-	int EffectID;	// +0x0C  // NAME 3: the client's Print text 'EffectID='
-	int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	Vector3 Location;	// +0x14  // NAME 3: the client's Print text 'Location='
-	short Duration;	// +0x20  // NAME 3: the client's Print text 'Duration='
-	short EffectDescID;	// +0x22  // NAME 3: the client's Print text 'EffectDescID='
-	float Scale;	// +0x24  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x28  // NAME 3: the client's Print text 'HSVShift='
+	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
+	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	Vector3 Location;	// +0x14  // NAME 2 gen: the client's Print text 'Location='
+	short Duration;	// +0x20  // NAME 2 gen: the client's Print text 'Duration='
+	short EffectDescID;	// +0x22  // NAME 2 gen: the client's Print text 'EffectDescID='
+	float Scale;	// +0x24  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x28  // NAME 2 gen: the client's Print text 'HSVShift='
 };
 
 // opcode 11 (0x000B, OBJECT_TO_OBJECT_EFFECT): vtable 0xB0A438, constructor 0x883A60, 0x60 bytes
@@ -82,20 +82,20 @@ public:
 	int Get_Size(unsigned int flags);	// 0x884050 (the payload's bytes for these flags)  // NAME 2: what it returns
 	unsigned int Get_Flags();	// 0x8841D0 (the bit of each field that differs from its default)  // NAME 2: what it returns
 
-	int EffectID;	// +0x0C (flag 0)  // NAME 3: the client's Print text 'EffectID='
-	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 3: the client's Print text 'TimeStamp='
-	int SourceGameID;	// +0x14  // NAME 3: the client's Print text 'SourceGameID='
+	int EffectID;	// +0x0C (flag 0)  // NAME 2 gen: the client's Print text 'EffectID='
+	unsigned int TimeStamp;	// +0x10 (flag 1)  // NAME 2 gen: the client's Print text 'TimeStamp='
+	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
-	int TargetGameID;	// +0x2C  // NAME 3: the client's Print text 'TargetGameID='
-	short Duration;	// +0x30 (flag 2)  // NAME 3: the client's Print text 'Duration='
-	short EffectDescID;	// +0x32  // NAME 3: the client's Print text 'EffectDescID='
+	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
+	short Duration;	// +0x30 (flag 2)  // NAME 2 gen: the client's Print text 'Duration='
+	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
 	short Unknown34;	// +0x34 (flag 3; not printed)
 	short Unknown36;	// +0x36 (flag 4; not printed)
-	bool OutsideTargetRadius;	// +0x38 (flag 5, no data)  // NAME 3: the client's Print text 'OutsideTargetRadius='
-	Vector3 TargetOffset;	// +0x3C (flag 6; DefaultTargetOffset by default)  // NAME 3: the client's Print text 'TargetOffset='
-	float Scale;	// +0x48 (flag 7; 1 by default)  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; DefaultHSVShift by default)  // NAME 3: the client's Print text 'HSVShift='
-	float Speedup;	// +0x58 (flag 11; 1 by default)  // NAME 3: the client's Print text 'Speedup='
+	bool OutsideTargetRadius;	// +0x38 (flag 5, no data)  // NAME 2 gen: the client's Print text 'OutsideTargetRadius='
+	Vector3 TargetOffset;	// +0x3C (flag 6; DefaultTargetOffset by default)  // NAME 2 gen: the client's Print text 'TargetOffset='
+	float Scale;	// +0x48 (flag 7; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
+	float Speedup;	// +0x58 (flag 11; 1 by default)  // NAME 2 gen: the client's Print text 'Speedup='
 	int Channel;	// +0x5C (UnknownPacketBaseClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -111,19 +111,19 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x884C80
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8846D0
 
-	int EffectID;	// +0x0C  // NAME 3: the client's Print text 'EffectID='
-	unsigned int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	int SourceGameID;	// +0x14  // NAME 3: the client's Print text 'SourceGameID='
+	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
+	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
-	int TargetGameID;	// +0x2C  // NAME 3: the client's Print text 'TargetGameID='
-	short Duration;	// +0x30  // NAME 3: the client's Print text 'Duration='
-	short EffectDescID;	// +0x32  // NAME 3: the client's Print text 'EffectDescID='
+	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
+	short Duration;	// +0x30  // NAME 2 gen: the client's Print text 'Duration='
+	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
 	short Unknown34;	// +0x34 (not printed)
 	short Unknown36;	// +0x36 (not printed)
-	Vector3 TargetOffset;	// +0x38  // NAME 3: the client's Print text 'TargetOffset='
-	float Scale;	// +0x44  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x48  // NAME 3: the client's Print text 'HSVShift='
-	float Speedup;	// +0x54  // NAME 3: the client's Print text 'Speedup='
+	Vector3 TargetOffset;	// +0x38  // NAME 2 gen: the client's Print text 'TargetOffset='
+	float Scale;	// +0x44  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x48  // NAME 2 gen: the client's Print text 'HSVShift='
+	float Speedup;	// +0x54  // NAME 2 gen: the client's Print text 'Speedup='
 	int Channel;	// +0x58 (UnknownPacketBaseClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -139,16 +139,16 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x885460
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x884F00
 
-	int EffectID;	// +0x0C  // NAME 3: the client's Print text 'EffectID='
-	unsigned int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	int SourceGameID;	// +0x14  // NAME 3: the client's Print text 'SourceGameID='
+	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
+	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
-	Vector3 TargetPoint;	// +0x2C (printed as '{...}')  // NAME 3: the client's Print text 'TargetPoint='
-	short Duration;	// +0x38  // NAME 3: the client's Print text 'Duration='
-	short EffectDescID;	// +0x3A  // NAME 3: the client's Print text 'EffectDescID='
-	float Scale;	// +0x3C  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x40  // NAME 3: the client's Print text 'HSVShift='
-	float Speedup;	// +0x4C  // NAME 3: the client's Print text 'Speedup='
+	Vector3 TargetPoint;	// +0x2C (printed as '{...}')  // NAME 2 gen: the client's Print text 'TargetPoint='
+	short Duration;	// +0x38  // NAME 2 gen: the client's Print text 'Duration='
+	short EffectDescID;	// +0x3A  // NAME 2 gen: the client's Print text 'EffectDescID='
+	float Scale;	// +0x3C  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x40  // NAME 2 gen: the client's Print text 'HSVShift='
+	float Speedup;	// +0x4C  // NAME 2 gen: the client's Print text 'Speedup='
 	int Channel;	// +0x50 (UnknownPacketBaseClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -164,20 +164,20 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x885C70
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885690
 
-	int EffectID;	// +0x0C  // NAME 3: the client's Print text 'EffectID='
-	unsigned int TimeStamp;	// +0x10  // NAME 3: the client's Print text 'TimeStamp='
-	int SourceGameID;	// +0x14  // NAME 3: the client's Print text 'SourceGameID='
+	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
+	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
+	int SourceGameID;	// +0x14  // NAME 2 gen: the client's Print text 'SourceGameID='
 	LegoIdentifierClass SourceLego;	// +0x18 (sent as its name)  // NAME 2: what it holds
-	int TargetGameID;	// +0x2C  // NAME 3: the client's Print text 'TargetGameID='
-	short DurationLinkedEffectDescID;	// +0x30  // NAME 3: the client's Print text 'DurationLinkedEffectDescID='
-	short EffectDescID;	// +0x32  // NAME 3: the client's Print text 'EffectDescID='
+	int TargetGameID;	// +0x2C  // NAME 2 gen: the client's Print text 'TargetGameID='
+	short DurationLinkedEffectDescID;	// +0x30  // NAME 2 gen: the client's Print text 'DurationLinkedEffectDescID='
+	short EffectDescID;	// +0x32  // NAME 2 gen: the client's Print text 'EffectDescID='
 	short Unknown34;	// +0x34 (not printed)
 	short Unknown36;	// +0x36 (not printed)
-	bool OutsideTargetRadius;	// +0x38  // NAME 3: the client's Print text 'OutsideTargetRadius='
-	Vector3 TargetOffset;	// +0x3C  // NAME 3: the client's Print text 'TargetOffset='
-	float Scale;	// +0x48  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x4C  // NAME 3: the client's Print text 'HSVShift='
-	float Speedup;	// +0x58  // NAME 3: the client's Print text 'Speedup='
+	bool OutsideTargetRadius;	// +0x38  // NAME 2 gen: the client's Print text 'OutsideTargetRadius='
+	Vector3 TargetOffset;	// +0x3C  // NAME 2 gen: the client's Print text 'TargetOffset='
+	float Scale;	// +0x48  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x4C  // NAME 2 gen: the client's Print text 'HSVShift='
+	float Speedup;	// +0x58  // NAME 2 gen: the client's Print text 'Speedup='
 	int Channel;	// +0x5C (UnknownPacketBaseClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -193,7 +193,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x885FA0
 	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x885DC0
 
-	int EffectID;	// +0x0C  // NAME 3: the client's Print text 'EffectID='
+	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	int Unknown10;	// +0x10
 };
 

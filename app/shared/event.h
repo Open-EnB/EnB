@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\event.h (the header's name by convention, D24, from event.cpp).
 */
-#ifndef EVENT_H	// NAME 3 [event.h]: by convention from event.cpp (D24)
+#ifndef EVENT_H	// NAME 2 d24 [event.h]: by convention from event.cpp (D24)
 #define EVENT_H
 
 #include <list>

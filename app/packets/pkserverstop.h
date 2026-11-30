@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKSERVERSTOP_H  // NAME 3 [pkserverstop.h]: by convention from its class ServerStopPacketClass (thunk order) and its place in retail's object order (between pkserverready and pkstart)
+#ifndef PKSERVERSTOP_H  // NAME 2 d24 [pkserverstop.h]: by convention from its class ServerStopPacketClass (thunk order) and its place in retail's object order (between pkserverready and pkstart)
 #define PKSERVERSTOP_H
 
 #include "pk.h"

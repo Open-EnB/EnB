@@ -29,9 +29,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x86F2C0
 	virtual int Print(char *buffer, int len);	// +0x10 0x86F2E0
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int TargetID;	// +0x10  // NAME 3: the client's Print text 'TargetID='
-	int RequestType;	// +0x14  // NAME 3: the client's Print text 'RequestType='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	int TargetID;	// +0x10  // NAME 2 gen: the client's Print text 'TargetID='
+	int RequestType;	// +0x14  // NAME 2 gen: the client's Print text 'RequestType='
 };
 
 // opcode 189 (0x00BD, CTA_RESPONSE): vtable 0xB0980C, constructor 0x86F3C0, 0x18 bytes
@@ -46,9 +46,9 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x86F5B0
 	virtual int Get_Channel() { return(AvatarID); }	// +0x18 0x86F370
 
-	int AvatarID;	// +0x0C  // NAME 3: the client's Print text 'AvatarID='
-	int RequestType;	// +0x10  // NAME 3: the client's Print text 'RequestType='
-	bool Success;	// +0x14  // NAME 3: the client's Print text 'Success='
+	int AvatarID;	// +0x0C  // NAME 2 gen: the client's Print text 'AvatarID='
+	int RequestType;	// +0x10  // NAME 2 gen: the client's Print text 'RequestType='
+	bool Success;	// +0x14  // NAME 2 gen: the client's Print text 'Success='
 };
 
 #endif

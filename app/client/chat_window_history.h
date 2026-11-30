@@ -48,9 +48,9 @@ public:
 		struct {
 			unsigned char Dirty : 1;  // NAME 2: 0x680320 clears it when it redraws
 			unsigned char First : 1;  // NAME 2: the first of a split
-			unsigned char Last : 1;  // NAME 3: the assert's Is_Last
+			unsigned char Last : 1;  // NAME 2 builder: the assert's Is_Last
 			unsigned char Bit3 : 1;  // NAME 1: neutral (D10)
-			unsigned char Null : 1;  // NAME 3: the assert's Is_Null
+			unsigned char Null : 1;  // NAME 2 builder: the assert's Is_Null
 		};
 	};
 	bool Unknown29;  // +0x29  // NAME 1: neutral (D10)

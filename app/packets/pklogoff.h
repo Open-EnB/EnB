@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 3 (0x0003, LOGOFF): vtable 0xB0B044, constructor 0x89ABE0, 0x10 bytes
-class LogoffPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Logoff' and the UnknownPacketBaseClass convention
+class LogoffPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Logoff' and the UnknownPacketBaseClass convention
 {
 public:
 	LogoffPacketClass(int player_id);					// 0x89AB30
@@ -30,11 +30,11 @@ public:
 	virtual int Print(char *buffer, int len);			// +0x10 0x89AD50
 	virtual bool Close_Channel() { return(true); }		// +0x24 0x89AB70
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID=%d'
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID=%d'
 };
 
 // opcode 185 (0x00B9, LOGOFF_REQUEST): vtable 0xB0B074, constructor 0x89ADF0, 0x10 bytes
-class LogoffRequestPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention
+class LogoffRequestPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Logoff Request {' and the UnknownPacketBaseClass convention
 {
 public:
 	LogoffRequestPacketClass(int player_id);			// 0x89AD80
@@ -44,7 +44,7 @@ public:
 	virtual int Get_Data_Size();						// +0x0C 0x89AF40
 	virtual int Print(char *buffer, int len);			// +0x10 0x89AF60
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID=%d'
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID=%d'
 };
 
 // opcode 186 (0x00BA, LOGOFF_CONFIRMATION): vtable 0xB0B0A4, constructor 0x89B020, 0xC bytes
@@ -67,7 +67,7 @@ public:
 	Packet_00BBClass();									// 0x89B140
 	Packet_00BBClass(PacketClass *raw);				// 0x89B1D0
 	virtual ~Packet_00BBClass() {}						// +0x00 0x89B180 (0x89B1B0)
-	virtual PacketClass *Encode();					// +0x04 0x89B210  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();					// +0x04 0x89B210  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);			// +0x08 0x867B60 (clientstub.cpp l.26)
 	virtual int Get_Data_Size();						// +0x0C 0x89B2A0
 	virtual int Print(char *buffer, int len);			// +0x10 0x89B2C0

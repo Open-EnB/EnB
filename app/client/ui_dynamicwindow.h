@@ -21,15 +21,15 @@ class RenderObjClass;
 #include "gadget_collection_interface.h"
 
 // ui_dynamicwindow.cpp's screen (0xAC bytes; tables 0xAF12DC / 0xAF12D0 / 0xAF12C4 / 0xAF12AC)
-class UIDynamicWindowClass : public InterfaceClass, public GadgetCollectionInterface  // NAME 3: class-from-file (D24) for app\Client\ui_dynamicwindow.cpp
+class UIDynamicWindowClass : public InterfaceClass, public GadgetCollectionInterface  // NAME 2 d24: class-from-file (D24) for app\Client\ui_dynamicwindow.cpp
 {
 public:
 	UIDynamicWindowClass(LineDisplayClientClass *client, const char *name, int level);		// 0x589D30 (InterfaceClass 0x540D30; a 'STANDARD_BLANK_WINDOW' without a name; MainWindow's Set_Level(level))  // NAME 1 [client, name]: what it passes on; NAME 2 [level]: Set_Level's
 	virtual ~UIDynamicWindowClass();														// 0x58A0B0 (slot 0x58A080)
-	virtual void Activate();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x58A390 (MainWindow out of the scene)  // NAME 1: neutral (D10)
 	virtual void Unknown_60();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 1: neutral (D10)
-	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual GadgetClass *Unknown84_04();														// 0x58AA40  // NAME 1: neutral (D10)
 	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 1: neutral (D10)
 	virtual void Unknown84_0C(GadgetClass *gadget);											// 0x58AD00  // NAME 1: neutral (D10)
@@ -49,7 +49,7 @@ public:
 	static void Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58AE90 (FAIL_IF '!window'; DynamicWindowTextClass::Create(font_name, text, flags | 6))  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [window, font_name]: the FAIL_IF's, Create's
 	void Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58B160 (FAIL_IF '!MainWindow'; cdecl; ui_starmap.cpp's 'STARMAP_HOW_TO' lines)  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [font_name]: Create's
 
-	RefCountPtr<DynamicWindowClass> MainWindow;												// +0x88 (FAIL_IF '!MainWindow')  // NAME 3: the FAIL_IF's
+	RefCountPtr<DynamicWindowClass> MainWindow;												// +0x88 (FAIL_IF '!MainWindow')  // NAME 2 builder: the FAIL_IF's
 	DynamicWindowGadgetClass *Unknown8C;													// +0x8C (slot +0x04; the constructor's DynamicWindowGadgetClass over MainWindow, id 0xFFFFFF)  // NAME 1: neutral (D10)
 	int Unknown90;																			// +0x90 (0x457; slot +0x10 counts on)  // NAME 1: neutral (D10)
 	std::vector<GadgetClass *> Unknown94;													// +0x94 (slot +0x08 adds, slot +0x0C removes; Unknown_58ADA0 destroys them)  // NAME 1: neutral (D10)

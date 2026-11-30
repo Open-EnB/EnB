@@ -25,7 +25,7 @@ class UIRadioAdminClass;		// ui_radio_admin.h's (+0xE8)
 
 class OptionFontInterfaceEvent;	class OptionFontInterface;	// ui_option_font.h's (0x56C7B0's sender)
 
-enum { NUM_COMBO = 5 };	// NAME 3: the assert's
+enum { NUM_COMBO = 5 };	// NAME 2 builder: the assert's
 
 #include "ui_chat_panel_base.h"	// ChatPanelUIBase (moved out of this header for ui_chat_window.h)
 
@@ -39,14 +39,14 @@ public:
 	ChatPanelInterface(SpaceClientClass *client);					// 0x561DD0
 	virtual ~ChatPanelInterface();						// 0x562410
 	virtual void Unknown_54();							// 0x5629E0 (the set-up)
-	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x563060 (the combo released, the chat window deactivated)
 	virtual void Unknown_60();							// 0x5630B0 (every frame)
 	virtual void Unknown_64();							// 0x563260 (empty)
-	virtual bool Process_Input(int key);					// 0x563280  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 1 [view, arg]: intrface.h's
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
+	virtual void Unknown_70(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Unknown_563760(int type, const std::string &text);	// 0x563760 (SpaceClientClass's 0x74D990): a chat line logged, kept and shown  // NAME 1 [type, text]: what 0x74D990 passes
 	bool Unknown_5638E0(int key);						// 0x5638E0: the chat window's slot +0xB8, false without one  // NAME 1 [key]: neutral
@@ -97,7 +97,7 @@ public:
 	void Unknown_56C180(int window);					// 0x56C180  // NAME 1 [window]: neutral
 	void Unknown_56C6A0();								// 0x56C6A0: the chat window's handler removed, the window released
 	void Unknown_56C7E0();								// 0x56C7E0 (request 12: the chat font settings)
-	void Unknown_56C730(ChatWindowInterfaceEvent *event, ChatWindowInterface *chat_int);	// 0x56C730: the chat window's event handler (FAIL_IF 'chat_int != ChatInt.Peek()' l.2441)  // NAME 3 [chat_int]: the FAIL_IF's; NAME 1 [event]: neutral
+	void Unknown_56C730(ChatWindowInterfaceEvent *event, ChatWindowInterface *chat_int);	// 0x56C730: the chat window's event handler (FAIL_IF 'chat_int != ChatInt.Peek()' l.2441)  // NAME 2 builder [chat_int]: the FAIL_IF's; NAME 1 [event]: neutral
 	void Unknown_56C7B0(OptionFontInterfaceEvent *event, OptionFontInterface *sender);	// 0x56C7B0: the +0xF8 window's event handler (the chat window's 0x571430; the sender's type is the callback's RTTI 0xB7D308)  // NAME 1 [event, sender]: neutral
 
 	RefCountPtr<RenderObjClass> UnknownA0;										// +0xA0
@@ -127,7 +127,7 @@ public:
 	bool Unknown120;									// +0x120 (constructor: true)
 	std::string Unknown124;								// +0x124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
-	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 3: the assert's 'ChatInt.Peek()'
+	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
 	int Unknown13C;										// +0x13C
 	int Unknown140;										// +0x140
 	int Unknown144;										// +0x144 (the default channel)
@@ -155,7 +155,7 @@ public:
 	bool Unknown25C;									// +0x25C (the lag flag: 0x56BA40 / 0x56BA80)
 	float Unknown260;									// +0x260 (the lag light's blink time, 0x5630B0)
 	bool MessageButtonShowing;							// +0x264 (sclient.cpp's getter)  // NAME 2: its getter's
-	bool Is_Message_Button_Showing() { return(MessageButtonShowing); }	// (sclient.cpp 0x74FEC0's FAIL_IF names it)  // NAME 3: the FAIL_IF's
+	bool Is_Message_Button_Showing() { return(MessageButtonShowing); }	// (sclient.cpp 0x74FEC0's FAIL_IF names it)  // NAME 2 builder: the FAIL_IF's
 	bool Unknown265;									// +0x265
 	bool Unknown266;									// +0x266
 	bool Unknown267;									// +0x267

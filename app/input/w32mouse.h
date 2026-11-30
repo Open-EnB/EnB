@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __W32MOUSE_H	// NAME 3 [w32mouse.h]: header name assumed from the client's w32mouse.cpp
+#ifndef __W32MOUSE_H	// NAME 2 d24 [w32mouse.h]: header name assumed from the client's w32mouse.cpp
 #define __W32MOUSE_H
 
 #include "input.h"

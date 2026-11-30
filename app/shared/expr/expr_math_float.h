@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_MATH_FLOAT_H	// NAME 3 [expr_math_float.h]: header name assumed from the client's expr_math_float.cpp
+#ifndef __EXPR_MATH_FLOAT_H	// NAME 2 d24 [expr_math_float.h]: header name assumed from the client's expr_math_float.cpp
 #define __EXPR_MATH_FLOAT_H
 
 #include <string>

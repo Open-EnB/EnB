@@ -30,7 +30,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x877C10
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8779A0
 
-	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'GameID='
 	AvatarDescriptionClass Desc;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 2: what it holds
 	int Channel;	// +0x11C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };

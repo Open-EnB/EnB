@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef GUILD_STRINGS_H  // NAME 3 [guild_strings.h]: header name assumed from the client's guild_strings.cpp
+#ifndef GUILD_STRINGS_H  // NAME 2 d24 [guild_strings.h]: header name assumed from the client's guild_strings.cpp
 #define GUILD_STRINGS_H
 
 // A guild message's type: the client's FAIL_IF texts 'message_type < GMSG_INVALID' and

@@ -14,7 +14,7 @@
 #include "..\shared\auth_product.h"
 // (duration.h's, not rebuilt there yet: interim placement, D137)
 inline bool operator > (const DurationClass &a, const DurationClass &b) { return(a.Time > b.Time); }
-inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 3: the assert's
+inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 2 builder: the assert's
 
 // (the view through InterfaceClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
 // @0x59E2C0

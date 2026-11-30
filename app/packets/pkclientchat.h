@@ -33,11 +33,11 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x878690
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x878670
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char *String;	// +0x10 (Size bytes, the text and its 0)  // NAME 3: the client's Print text 'String='
-	short Size;	// +0x14  // NAME 3: the client's Print text 'Size='
-	char Type;	// +0x16 (ChatTypeNames' index)  // NAME 3: the client's Print text 'Type='
-	char *Target;	// +0x18 (TargetSize bytes, or none)  // NAME 3: the client's Print text 'Target='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	char *String;	// +0x10 (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
+	short Size;	// +0x14  // NAME 2 gen: the client's Print text 'Size='
+	char Type;	// +0x16 (ChatTypeNames' index)  // NAME 2 gen: the client's Print text 'Type='
+	char *Target;	// +0x18 (TargetSize bytes, or none)  // NAME 2 gen: the client's Print text 'Target='
 	short TargetSize;	// +0x1C  // NAME 2: Target's Size
 	bool Owned;	// +0x1E (the raw constructor new[]'d the strings: the destructor deletes them)  // NAME 2: what it means
 };

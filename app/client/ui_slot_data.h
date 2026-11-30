@@ -33,11 +33,11 @@ public:
 	SlotDataInterface(UIViewClass *view, int unknown);	// 0x62DD20 (no caller found)  // NAME 1 [view, unknown]: InterfaceClass's
 	virtual ~SlotDataInterface();						// 0x62E320
 	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
-	virtual void Activate();							// 0x62E7C0  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x62E800
 	virtual void Unknown_60();							// 0x62E870
 	virtual void Unknown_64();							// 0x62E890
-	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x62E660  // NAME 1 [view, arg]: InterfaceClass's
 	virtual SlotDataClass *Unknown_88() = 0;			// +0x88 (ui_inv.cpp's 0x59FA00: a new InvDataClass; ui_skills.cpp's 0x62D270)
 	virtual InterfaceClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)
@@ -59,24 +59,24 @@ public:
 	virtual void Unknown_CC();							// +0xCC 0x62E580 (the slots changed: from the top)
 	virtual void Unknown_D0();							// +0xD0 0x62E5B0 (+0xB8(false))
 	void Unknown_62E150();								// 0x62E150 (FAIL_IF 'ShortcutUI' l.172, G_ASSERT '!Is_Active()' l.173: the shortcut bar)
-	void Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x62E5D0 (FAIL_IFs '!event' l.236, 'SlotData != slot_data' l.237)  // NAME 2: as ui_slot_scut.cpp's; NAME 3 [event, slot_data]: the FAIL_IFs'
-	bool Unknown_62E940(unsigned int notches, unsigned int notch_size);	// 0x62E940 (FAIL_IFs l.452 / 453)  // NAME 3 [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
-	bool Unknown_62E9E0(int notches, unsigned int notch_size);	// 0x62E9E0 (FAIL_IFs l.479 / 480: up)  // NAME 3 [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
-	bool Unknown_62EAA0(unsigned int notches, unsigned int notch_size);	// 0x62EAA0 (FAIL_IFs l.511 / 512: down)  // NAME 3 [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
+	void Slot_Data_Changed(SlotDataEventDataChange *event, SlotDataClass *slot_data);	// 0x62E5D0 (FAIL_IFs '!event' l.236, 'SlotData != slot_data' l.237)  // NAME 2: as ui_slot_scut.cpp's; NAME 2 builder [event, slot_data]: the FAIL_IFs'
+	bool Unknown_62E940(unsigned int notches, unsigned int notch_size);	// 0x62E940 (FAIL_IFs l.452 / 453)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
+	bool Unknown_62E9E0(int notches, unsigned int notch_size);	// 0x62E9E0 (FAIL_IFs l.479 / 480: up)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
+	bool Unknown_62EAA0(unsigned int notches, unsigned int notch_size);	// 0x62EAA0 (FAIL_IFs l.511 / 512: down)  // NAME 2 builder [notch_size]: the FAIL_IFs'; NAME 1 [notches]: neutral
 	void Unknown_62EDC0(int count);						// 0x62EDC0 (VisibleButtons, at most the buttons)  // NAME 1 [count]: neutral
-	SlotDataGadget *Unknown_62F290(unsigned int idx);	// 0x62F290 (FAIL_IF 'idx >= Buttons.size()' l.780)  // NAME 3 [idx]: the FAIL_IF's
+	SlotDataGadget *Unknown_62F290(unsigned int idx);	// 0x62F290 (FAIL_IF 'idx >= Buttons.size()' l.780)  // NAME 2 builder [idx]: the FAIL_IF's
 	void Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int id);	// 0x62F4D0 (FAIL_IF '!robj' l.822: a back gadget; the attributes tab passes its 'new_frame' and 0x138C)  // NAME 1 [frame, id]: neutral
 	void Unknown_62F5B0(bool on);						// 0x62F5B0 (UnknownB8_2 and every button's 0x670C90)  // NAME 1 [on]: neutral
 	void Unknown_62F620(const char *name);				// 0x62F620 (a name into every button's render)  // NAME 1 [name]: neutral
 
-	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 3: the assert's
-	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 3: the FAIL_IF 'idx >= Buttons.size()'
-	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 3: the FAIL_IF's
+	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 2 builder: the assert's
+	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'
+	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 2 builder: the FAIL_IF's
 	UISlotInfoClass *Unknown9C;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 1: neutral (D10)
-	DragSlotDataClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 3: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
-	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 3: the G_ASSERT's
+	DragSlotDataClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
+	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 2 builder: the G_ASSERT's
 	int UnknownA8;										// +0xA8 (the first slot shown)  // NAME 1: neutral (D10)
-	int VisibleButtons;									// +0xAC  // NAME 3: the FAIL_IFs '(VisibleButtons % notch_size) != 0'
+	int VisibleButtons;									// +0xAC  // NAME 2 builder: the FAIL_IFs '(VisibleButtons % notch_size) != 0'
 	int UnknownB0;										// +0xB0 (-1: the buttons' 0x65FFA0)
 	int UnknownB4;										// +0xB4 (the selected slot, -1 none: the trade window sets -1 before slot +0xC8)  // NAME 1: neutral (D10)
 	unsigned char UnknownB8_0 : 1;						// +0xB8 bit 0 (ui_inv.cpp's 0x5A05B0: a click selects)  // NAME 1: neutral (D10)

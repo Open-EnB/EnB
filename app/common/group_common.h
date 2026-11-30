@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef GROUP_COMMON_H  // NAME 3 [group_common.h]: the header of group_common.cpp
+#ifndef GROUP_COMMON_H  // NAME 2 d24 [group_common.h]: the header of group_common.cpp
 #define GROUP_COMMON_H
 
 enum GroupAccessType  // NAME 2 [GroupAccessType]: what its names describe

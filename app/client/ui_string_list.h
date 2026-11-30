@@ -39,16 +39,16 @@ struct UIStringListLineStruct  // NAME 1: neutral (D10)
 };
 
 // The list (0xD0 bytes, tables 0xAF8770 / 0xAF8764 / 0xAF8758)
-class UIStringListClass : public InterfaceClass	// NAME 3: class-from-file (D24) for app\Client\ui_string_list.cpp
+class UIStringListClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_string_list.cpp
 {
 public:
 	UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 1 [mesh, view, layer, format, owns_strings, unknown]: what it does with them
 	virtual ~UIStringListClass();						// 0x648770 (deleting 0x648740)
 	virtual void Unknown_54();							// 0x648A60 (empty)
-	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x648D60 (closes when active)
 	virtual void Unknown_60();							// 0x648D80 (the lines shown)
-	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x648AA0  // NAME 1: what it does
 	virtual bool Refresh();								// +0x8C 0x648E40 (the lines' texts from the items; false when unchanged)  // NAME 1: what it does
 	void Clear();										// 0x648990  // NAME 1: what it does
@@ -57,7 +57,7 @@ public:
 	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 1: what it does
 	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled
 
-	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 3: the assert's
+	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 2 builder: the assert's
 	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 1: neutral
 	std::vector<UIStringListLineStruct *> Lines;		// +0xA4 (one per 'DESC%02d' bone)  // NAME 1: neutral
 	int TopIndex;										// +0xB4 (the scroll bar's first row)  // NAME 1: neutral

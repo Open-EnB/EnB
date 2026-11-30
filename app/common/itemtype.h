@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef ITEMTYPE_H  // NAME 3 [itemtype.h]: header name assumed from the client's itemtype.cpp
+#ifndef ITEMTYPE_H  // NAME 2 d24 [itemtype.h]: header name assumed from the client's itemtype.cpp
 #define ITEMTYPE_H
 
 const char *Unknown_843440(int mount_type);	// 0x843440: a mount's type as text (the mask table's name; NULL when none)  // NAME 1: neutral (D10); NAME 1 [mount_type]: what it is given
@@ -28,7 +28,7 @@ enum ItemTypeEnum { ITEMTYPE_NONE = -1, ITEMTYPE_MISSILE = 15, NUM_ITEMTYPE = 19
 // An item's basic type: 'a <= BASICITEMTYPE_NOT_BASIC', 'a >= NUM_BASICITEMTYPE'.
 enum BasicItemTypeEnum { BASICITEMTYPE_NOT_BASIC = -1, NUM_BASICITEMTYPE = 8 };	// NAME 2: the client's 'UnknownBasicItemType'
 // An item list's sort order: 'a <= ITEMSORT_NAME_ASC', 'a >= NUM_ITEMSORT' (0 is 'no sort').
-enum ItemSortEnum { ITEMSORT_NONE = 0, ITEMSORT_NAME_ASC = 1, NUM_ITEMSORT = 11 };	// NAME 3: the client's 'UnknownItemSortEnum'; ITEMSORT_NONE: the name 'no sort'
+enum ItemSortEnum { ITEMSORT_NONE = 0, ITEMSORT_NAME_ASC = 1, NUM_ITEMSORT = 11 };	// NAME 2 builder: the client's 'UnknownItemSortEnum'; ITEMSORT_NONE: the name 'no sort'
 
 bool String_To_Value(const char *buf, ItemTypeEnum *item_type);				// 0x843110
 char *Value_To_String(char *buf, int size, ItemTypeEnum item_type);			// 0x8431B0

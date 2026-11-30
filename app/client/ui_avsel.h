@@ -18,13 +18,13 @@ class UnknownTextGadgetClass;
 
 // The character select window (ui_avsel.cpp's __FILE__; the client's RTTI: the type name of its FlashingGadgetEvent
 // callback, 0xB7C068), 0x124 bytes, tables 0xAEFB20 / 0xAEFB14 / 0xAEFB08
-class AvatarSelectionInterface : public InterfaceClass	// NAME 3: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
+class AvatarSelectionInterface : public InterfaceClass	// NAME 2 builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
 {
 public:
 	AvatarSelectionInterface(UIViewClass *view, LayerClass &layer);	// 0x55C650 (charview.cpp's 0x679160, step 2)  // NAME 1 [view, layer]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~AvatarSelectionInterface();				// 0x55CCC0 (0x55CC90 the deleting one)
 	virtual void Unknown_60();							// +0x60 0x55CEA0 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88();							// +0x88 0x55EBD0
 	virtual void Unknown_8C();							// +0x8C 0x55ECB0
 	void Unknown_55D9C0();								// 0x55D9C0 (the referral's result, every frame)
@@ -66,7 +66,7 @@ public:
 	bool Unknown0FD;									// +0xFD
 	int Unknown100;										// +0x100
 	LayerClass *Layer;									// +0x104 (the constructor's)  // NAME 2: what it holds
-	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 3: the assert's
+	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 2 builder: the assert's
 	GadgetClass *Unknown10C[2];							// +0x10C (Unknown_B7B960's buttons)
 	UnknownTextGadgetClass *Unknown114;						// +0x114
 	GadgetClass *Unknown118;							// +0x118 ('click_me')

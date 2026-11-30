@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_emote.h, the emote camera (the client's camctrl_emote.cpp per
 // its __FILE__ 0xB9E2D8; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_EMOTE_H  // NAME 3 [camctrl_emote.h]: header name from camctrl_emote.cpp (D24)
+#ifndef CAMCTRL_EMOTE_H  // NAME 2 d24 [camctrl_emote.h]: header name from camctrl_emote.cpp (D24)
 #define CAMCTRL_EMOTE_H
 
 #include "camctrl.h"

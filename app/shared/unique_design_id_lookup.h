@@ -16,14 +16,14 @@
 #pragma once
 #endif
 
-#ifndef __UNIQUE_DESIGN_ID_LOOKUP_H  // NAME 3 [unique_design_id_lookup.h]: header name assumed from the client's unique_design_id_lookup.cpp
+#ifndef __UNIQUE_DESIGN_ID_LOOKUP_H  // NAME 2 d24 [unique_design_id_lookup.h]: header name assumed from the client's unique_design_id_lookup.cpp
 #define __UNIQUE_DESIGN_ID_LOOKUP_H
 
 #include <string>
 #include <hash_map.h>
 #include "..\..\wwlib\ini.h"
 
-class UniqueDesignIDLookupClass  // NAME 3: by convention (D24) from the client's file unique_design_id_lookup.cpp (vtable 0xAECCF4)
+class UniqueDesignIDLookupClass  // NAME 2 d24: by convention (D24) from the client's file unique_design_id_lookup.cpp (vtable 0xAECCF4)
 {
 public:
 	UniqueDesignIDLookupClass(const std::string &filename, const std::string &section_name);	// 0x4FFC70

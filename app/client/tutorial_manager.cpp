@@ -9,7 +9,7 @@
 void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Error]: the client's WWPROFILE("Message_Error") label (D198)
 
-class StandardFileClass  // NAME 4: Westwood's wnd_file.cpp (Generals' Tools/Autorun/Wnd_File.h), the client's 0x6B61B0-0x6B6880
+class StandardFileClass  // NAME 2 net7: Westwood's wnd_file.cpp (Generals' Tools/Autorun/Wnd_File.h), the client's 0x6B61B0-0x6B6880
 {
 public:
 	StandardFileClass();																	// 0x6B61B0

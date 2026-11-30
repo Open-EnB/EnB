@@ -31,7 +31,7 @@ public:
 };
 
 // vtable 0xB038B8 (e.g. Player.GroupInfo)
-// NAME 4: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo
+// NAME 2 net7: Net-7 AuxGroupInfo confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# PilotGroupInfo
 class DeltaGroupInfoClass : public DeltaContainer
 {
 public:

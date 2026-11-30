@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef COLOR_COMMON_H  // NAME 3 [color_common.h]: header name assumed from the client's color_common.cpp
+#ifndef COLOR_COMMON_H  // NAME 2 d24 [color_common.h]: header name assumed from the client's color_common.cpp
 #define COLOR_COMMON_H
 
 class Vector3;

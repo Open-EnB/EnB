@@ -11,7 +11,7 @@ class SkillDataClass;	// skill_data.h's (what 0x62D710 returns; ui_attrb_skills.
 
 // ui_skills.cpp's window (0xBC bytes, constructor 0x62D1F0, destructor 0x62D300 (deleting 0x62D240)): the slots of the
 // avatar's skills; the attributes tab (ui_attrb_skills.h) is over it
-class UISkillsClass : public SlotDataInterface	// NAME 3: class-from-file (D24) for app\Client\ui_skills.cpp
+class UISkillsClass : public SlotDataInterface	// NAME 2 d24: class-from-file (D24) for app\Client\ui_skills.cpp
 {
 public:
 	UISkillsClass(SpaceClientClass *client);						// 0x62D1F0  // NAME 1 [client]: as SlotDataInterface's

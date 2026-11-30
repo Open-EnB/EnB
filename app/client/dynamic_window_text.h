@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_TEXT_H  // NAME 3 [dynamic_window_text.h]: header name assumed from the client's dynamic_window_text.cpp
+#ifndef DYNAMIC_WINDOW_TEXT_H  // NAME 2 d24 [dynamic_window_text.h]: header name assumed from the client's dynamic_window_text.cpp
 #define DYNAMIC_WINDOW_TEXT_H
 
 #include "dynamic_window_render_object.h"

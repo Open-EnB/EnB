@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 87 (0x0057, SKILL_UP): vtable 0xB0BA48, constructor 0x8A4A70, 0x18 bytes
-class SkillPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Skill {' and the UnknownPacketBaseClass convention
+class SkillPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Skill {' and the UnknownPacketBaseClass convention
 {
 public:
 	SkillPacketClass(int game_id, int action, int skill_index);	// 0x8A49F0
@@ -29,9 +29,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A4C10
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A4C30
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int Action;	// +0x10  // NAME 3: the client's Print text 'Action='
-	int SkillIndex;	// +0x14  // NAME 3: the client's Print text 'SkillIndex='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
+	int SkillIndex;	// +0x14  // NAME 2 gen: the client's Print text 'SkillIndex='
 };
 
 // opcode 88 (0x0058, SKILL_ABILITY): vtable 0xB0BA78, constructor 0x8A4CF0, 0x18 bytes
@@ -45,9 +45,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A4E90
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A4EB0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int Action;	// +0x10  // NAME 3: the client's Print text 'Action='
-	int AbilityIndex;	// +0x14  // NAME 3: the client's Print text 'AbilityIndex='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int Action;	// +0x10  // NAME 2 gen: the client's Print text 'Action='
+	int AbilityIndex;	// +0x14  // NAME 2 gen: the client's Print text 'AbilityIndex='
 };
 
 #endif

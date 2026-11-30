@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef STARBASE_LIGHTS_H  // NAME 3 [starbase_lights.h]: its INI file's name
+#ifndef STARBASE_LIGHTS_H  // NAME 2 builder [starbase_lights.h]: its INI file's name
 #define STARBASE_LIGHTS_H
 
 #include "..\..\wwlib\ini.h"

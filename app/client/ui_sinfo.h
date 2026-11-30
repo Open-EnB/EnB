@@ -22,7 +22,7 @@ public:
 };
 
 // The corners of one model (0x20 bytes)
-class UISInfoClass  // NAME 3: class-from-file (D24) for app\Client\ui_sinfo.cpp
+class UISInfoClass  // NAME 2 d24: class-from-file (D24) for app\Client\ui_sinfo.cpp
 {
 public:
 	UISInfoClass(RenderObjClass *object);						// 0x62B020  // NAME 2 [object]: the model the texts go on

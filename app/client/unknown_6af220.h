@@ -21,10 +21,10 @@ public:
 	Unknown6AF220Class(SpaceClientClass *client);				// 0x6AF220  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~Unknown6AF220Class();						// 0x6AF810 (deleting 0x6AF6A0)
 	virtual void Unknown_54();							// +0x54 0x6AFB10 ('tsi27a', 'fa_tsi27a.ini': the four buttons, the seven rows, the title, the slider)
-	virtual void Activate();							// +0x58 0x6AFDE0 (activated: the list emptied, the buttons on)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x6AFDE0 (activated: the list emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x6AFF60 (deactivated: the buttons off, the list emptied)
 	virtual void Unknown_60();							// +0x60 0x6B0040 (every frame: the slider, the rows lit)
-	virtual bool Process_Input(int key);					// +0x68 0x6B0090 (1 exit; 2 'Remove'; 3 'Remove All'; 6-12 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x6B0090 (1 exit; 2 'Remove'; 3 'Remove All'; 6-12 the rows)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x6B0290  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_6B02C0(int count);						// 0x6B02C0 (the slider over count rows, 7 shown; every caller expands it)  // NAME 1 [count]: neutral
 	void Unknown_6B0340();								// 0x6B0340 (Top from the slider's value; the rows refreshed when it moved)

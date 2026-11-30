@@ -15,7 +15,7 @@
 #include "aux_roots_types.h"
 
 // vtable 0xB0111C (e.g. Ship.Inventory.Cargo.N)
-// NAME 4: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item
+// NAME 2 net7: Net-7 AuxItem confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 10 children = ours); C# Item
 class DeltaItemClass : public DeltaContainer
 {
 public:
@@ -34,7 +34,7 @@ public:
 };
 
 // vtable 0xB01790 (e.g. Ship.Inventory.Equipped.N.Effects)
-// NAME 4: Net-7 AuxEffect confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ItemEffects
+// NAME 2 net7: Net-7 AuxEffect confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ItemEffects
 class DeltaEffectClass : public DeltaContainer
 {
 public:
@@ -62,7 +62,7 @@ public:
 };
 
 // vtable 0xB01734 (e.g. Ship.Inventory.Equipped.N)
-// NAME 4: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem
+// NAME 2 net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem
 class DeltaEquipItemClass : public DeltaItemClass
 {
 public:

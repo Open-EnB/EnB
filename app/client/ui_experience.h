@@ -2,7 +2,7 @@
 // per its asserts; this header's name is provisional, NAME 3). Laid out from the constructor 0x58C450, the destructor
 // 0x58C6E0 and the table 0xAF16BC; the PDA (pdaint.cpp's set-up 0x693230) and the character info window's attributes
 // panel (ui_attrb.cpp's 0x546DD0) make it.
-#ifndef UI_EXPERIENCE_H  // NAME 3 [ui_experience.h]: provisional header name for ui_experience.cpp
+#ifndef UI_EXPERIENCE_H  // NAME 2 builder [ui_experience.h]: provisional header name for ui_experience.cpp
 #define UI_EXPERIENCE_H
 
 #include "ui_cpit.h"		// UnknownObjectWatchClass (interim placement, D137)
@@ -17,7 +17,7 @@ class UIExperienceBarClass;
 // The parent's holder: a plain base declared first (the constructor stores Parent before the watcher's vtable and
 // node, 0x58C473); VC6 lays the polymorphic watcher out first, so Parent sits at +0x18 (ui_power.cpp's twin)
 class UnknownExperienceParentClass { public: UnknownExperienceParentClass(InterfaceClass *parent) : Parent(parent) {} InterfaceClass *Parent; };	// NAME 1: neutral (D10)
-class UIExperienceClass : public UnknownExperienceParentClass, public UnknownObjectWatchClass	// NAME 3: class-from-file (D24) for app\client\ui_experience.cpp
+class UIExperienceClass : public UnknownExperienceParentClass, public UnknownObjectWatchClass	// NAME 2 d24: class-from-file (D24) for app\client\ui_experience.cpp
 {
 public:
 	UIExperienceClass(RenderObjClass *mesh, InterfaceClass *parent);	// 0x58C450 ('combat_bar', 'trade_bar', 'explore_bar'; tooltips UI_EXPERIENCE)  // NAME 1 [mesh, parent]: what its callers pass

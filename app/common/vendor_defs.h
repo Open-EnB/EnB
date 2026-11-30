@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef VENDOR_DEFS_H  // NAME 3 [vendor_defs.h]: header name assumed from the client's vendor_defs.cpp
+#ifndef VENDOR_DEFS_H  // NAME 2 d24 [vendor_defs.h]: header name assumed from the client's vendor_defs.cpp
 #define VENDOR_DEFS_H
 
 // The client's Type_Name 'VendorTypeEnum'; its names (0xBB10D8) are Weapon, System, Core, Consumable,

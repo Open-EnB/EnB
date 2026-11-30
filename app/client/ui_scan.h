@@ -26,7 +26,7 @@ class UIScanThreatClass	// NAME 1: neutral (D10)
 public:
 	UIScanThreatClass(ScannerInterface *owner);				// 0x60FBA0 (out of line, no caller; inline in 0x60D8D0)  // NAME 2 [owner]: what it holds
 	~UIScanThreatClass();
-	ScannerInterface *Get_Interface() { return(Owner); }		// (inline: 0x60FEE0's G_ASSERT 'Get_Interface()->Is_Active()', as GroupInterface's members')  // NAME 3: the assert's
+	ScannerInterface *Get_Interface() { return(Owner); }		// (inline: 0x60FEE0's G_ASSERT 'Get_Interface()->Is_Active()', as GroupInterface's members')  // NAME 2 builder: the assert's
 	void Unknown_60FEE0();								// 0x60FEE0 (the scanner's 0x60E580 when the target goes; the destructor between hide and show)
 	void Unknown_Update();								// 0x60FD90 (out of line, no caller; inline in 0x60F1A0: the progress display's state and redraw)  // NAME 1: neutral (D10)
 	void Unknown_Clear();								// 0x60FDC0 (out of line, no caller; inline in 0x60E6A0, and 0x60FEE0's after its assert: the progress display deleted, the state and name cleared)  // NAME 1: neutral (D10)
@@ -53,10 +53,10 @@ public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ScannerInterface();								// 0x60DF90 (deleting 0x60D8A0)
 	virtual void Unknown_54();							// 0x60D8D0
-	virtual void Activate();							// 0x60E1E0  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x60E1E0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x60E2C0
 	virtual void Unknown_60();							// 0x60E480
-	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
 	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C
 
@@ -67,8 +67,8 @@ public:
 	void Unknown_60EFE0(ClientObjectClass *object);		// 0x60EFE0 (0x60E580's new target)  // NAME 2 [object]: what 0x60E580 passes
 	void Unknown_60F1A0(bool arg);						// 0x60F1A0 (0x60E480 passes 0, 0x60E580 1)  // NAME 1 [arg]: neutral
 	void Create_Mesh();									// (inline in 0x60D8D0: G_ASSERT '!UIMesh' l.270)  // NAME 2: what it does
-	ClientObjectClass *Peek_Object() { return(Object); }	// (inline: 0x60ED10's FAIL_IF 'object != Peek_Object()')  // NAME 3: the FAIL_IF's
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)  // NAME 3: the FAIL_IF's
+	ClientObjectClass *Peek_Object() { return(Object); }	// (inline: 0x60ED10's FAIL_IF 'object != Peek_Object()')  // NAME 2 builder: the FAIL_IF's
+	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)  // NAME 2 builder: the FAIL_IF's
 	TargetSelectClass *Get_Targeting();					// 0x60F110 (out of line, no caller; inline in 0x60E300: FAIL_IFs '!Client', '!sclient', '!ts' l.733-739)  // NAME 2: what it returns
 	SpaceClientClass *Get_Space_Client();						// 0x60ECF0 (no caller: Client's As_Space_Client)  // NAME 1: what it returns
 

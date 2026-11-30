@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __GADGET_H  // NAME 3 [gadget.h]: header name assumed from the client's gadget.cpp
+#ifndef __GADGET_H  // NAME 2 d24 [gadget.h]: header name assumed from the client's gadget.cpp
 #define __GADGET_H
 
 class SignalMap;
@@ -85,7 +85,7 @@ public:
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 [manager]: the FAIL_IF's; NAME 1 [iface]: what intrface.cpp passes (its +0x78)
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 2 [manager]: the FAIL_IF's
 	virtual int Get_Id() { return(Id); }								// +0x5C 0x50AAA0  // NAME 1: neutral (D10): the member it returns
-	virtual bool Is_Enabled() const { return(Unknown2C_05); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 3: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
+	virtual bool Is_Enabled() const { return(Unknown2C_05); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 2 builder: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6602F0 (zero)  // NAME 1 [box]: what it fills  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_68();											// +0x68 0x6601E0 (G_ASSERT '*sticky == NULL': held by the last event's buttons)
 	virtual void Unknown_6C();											// +0x6C 0x660250 (G_ASSERT '*sticky == this': released)
@@ -125,11 +125,11 @@ public:
 	char *Unknown14;													// +0x14 (the tooltip's text: 0x65EFB0, 0x65F2D0; 0x65F320 returns it)
 	GadgetClass *Owner;													// +0x18 (slots +0x48 / +0x4C; slot +0x2C calls its +0x44)  // NAME 1: neutral (D10)
 	int Unknown1C;														// +0x1C
-	GadgetFlashStruct *Flash;											// +0x20 (the asserts' '!Flash')  // NAME 3: the asserts'
+	GadgetFlashStruct *Flash;											// +0x20 (the asserts' '!Flash')  // NAME 2 builder: the asserts'
 	char *Unknown24;													// +0x24 (the tooltip's name, '%s_%s': 0x65F340)
 	float Unknown28;													// +0x28 (slot +0x34: a timer, 0.5 when bit 0 is set)
 	unsigned int Unknown2C_00 : 1;										// +0x2C bit 0 (slot +0x34 toggles it)
-	unsigned int InList : 1;											// +0x2C bit 1 (FAIL_IF 'InList'; slot +0x54 sets it)  // NAME 3: the FAIL_IFs'
+	unsigned int InList : 1;											// +0x2C bit 1 (FAIL_IF 'InList'; slot +0x54 sets it)  // NAME 2 builder: the FAIL_IFs'
 	unsigned int Unknown2C_02 : 1;										// +0x2C bit 2 (0x65F780: under the pointer; the windows' mouse-over sound)
 	unsigned int Unknown2C_03 : 1;										// +0x2C bit 3
 	unsigned int Unknown2C_04 : 1;										// +0x2C bit 4
@@ -137,11 +137,11 @@ public:
 	unsigned int Unknown2C_06 : 1;										// +0x2C bit 6
 	unsigned int Unknown2C_07 : 1;										// +0x2C bit 7 (the tooltip changed)
 	unsigned int Unknown2C_08 : 1;										// +0x2C bit 8
-	unsigned int Destroyed : 1;											// +0x2C bit 9 (G_ASSERT 'Destroyed')  // NAME 3: the assert's
+	unsigned int Destroyed : 1;											// +0x2C bit 9 (G_ASSERT 'Destroyed')  // NAME 2 builder: the assert's
 	unsigned int Unknown2C_0A : 1;										// +0x2C bit 10 (0x6603A0: no model)
 	unsigned int Unknown2C_0B : 1;										// +0x2C bit 11 (0x6609A0: the flash stays)
-	unsigned int FirstSortGroup : 1;									// +0x2C bit 12 (FAIL_IF 'FirstSortGroup')  // NAME 3: the FAIL_IF's
-	unsigned int LastSortGroup : 1;										// +0x2C bit 13 (FAIL_IF 'LastSortGroup')  // NAME 3: the FAIL_IF's
+	unsigned int FirstSortGroup : 1;									// +0x2C bit 12 (FAIL_IF 'FirstSortGroup')  // NAME 2 builder: the FAIL_IF's
+	unsigned int LastSortGroup : 1;										// +0x2C bit 13 (FAIL_IF 'LastSortGroup')  // NAME 2 builder: the FAIL_IF's
 	unsigned int Unknown2C_0E : 18;										// +0x2C bits 14-31 (the constructor leaves them)
 };
 

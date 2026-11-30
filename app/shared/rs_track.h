@@ -200,7 +200,7 @@ public:
 
 // rs_track.cpp's render object (0x100 bytes, Class_ID 0x10001): a render object that shows one render state's
 // model at a time
-class RsTrackClass : public RenderObjClass	// NAME 3: class-from-file (D24) for app\shared\rs_track.cpp
+class RsTrackClass : public RenderObjClass	// NAME 2 d24: class-from-file (D24) for app\shared\rs_track.cpp
 {
 public:
 	RsTrackClass(RenderStateListClass *list);						// 0x45FDA0  // NAME 1 [list]: neutral

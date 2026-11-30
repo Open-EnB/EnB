@@ -16,23 +16,23 @@ class DeltaContainer;	// the item's aux data (+0x10C)
 #define ENB_UI_STATE_ENUM
 enum
 {
-	UI_CLOSED = 0,										// (the destructor's G_ASSERT 'State == UI_CLOSED'; slot +0x5C sets it)  // NAME 3: the assert's
+	UI_CLOSED = 0,										// (the destructor's G_ASSERT 'State == UI_CLOSED'; slot +0x5C sets it)  // NAME 2 builder: the assert's
 	UI_OPEN = 2											// (slot +0x58 sets it)  // NAME 1: neutral (D10)
 };
 #endif
 
 // ui_analyze.cpp's analysis window (0x11C bytes, tables 0xAEF120 / 0xAEF114 / 0xAEF108; constructor 0x5435D0, made by
 // sbaseview.cpp's 0x69F8F0 case 6; laid out from the constructor; as far as this file's rebuilt functions use it)
-class UIAnalyzeClass : public Unknown5BB320Class	// NAME 3: class-from-file (D24) for app\client\ui_analyze.cpp
+class UIAnalyzeClass : public Unknown5BB320Class	// NAME 2 d24: class-from-file (D24) for app\client\ui_analyze.cpp
 {
 public:
 	UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 1 [view, layer]: as ui_manu.cpp's
 	virtual ~UIAnalyzeClass();							// 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
 	virtual void Unknown_54();							// 0x5439F0 (the buttons, the three sub-windows, the icons)
-	virtual void Activate();							// 0x544090  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x544090  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x544270
 	virtual void Unknown_60();							// 0x5443F0 (the result shown when the attempt ends)
-	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x544020 (InterfaceClass's, then the three sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_544D80();								// 0x544D80: the cost and probability texts
 	void Unknown_545190();								// 0x545190: the cost and probability texts as they change, the 'Validity' message
@@ -52,7 +52,7 @@ public:
 	RefCountPtr<UIInvRobjStripClass> Unknown0DC;			// +0x0DC 'TSM02A.OVER'
 	ButtonGadgetClass *Unknown0E0[7];					// +0x0E0 (+0xE8..+0xF0: the category columns)
 	RefCountPtr<RenderObjClass> Unknown0FC[3];			// +0x0FC the category columns' icons
-	int State;											// +0x108 (UI_CLOSED when shut)  // NAME 3: the destructor's G_ASSERT 'State == UI_CLOSED'
+	int State;											// +0x108 (UI_CLOSED when shut)  // NAME 2 builder: the destructor's G_ASSERT 'State == UI_CLOSED'
 	DeltaContainer *Unknown10C;						// +0x10C: the item's aux data
 	bool Unknown110;									// +0x110
 	float Unknown114;									// +0x114 (0x546090: 2.0f)

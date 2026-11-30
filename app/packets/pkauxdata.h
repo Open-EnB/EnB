@@ -33,8 +33,8 @@ public:
 	virtual int Get_Type() { return(27); }	// +0x28 0x876E20  // NAME 2: what it returns (the opcode), as MessageLinePacketClass's
 	virtual const char *Get_Name() { return("Aux_Data"); }	// +0x2C 0x876E40  // NAME 2: what it returns (Print's '%s {')
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	short Size;	// +0x10  // NAME 3: the client's Print text 'Size='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
 	char *Data;	// +0x14 (new[] Size bytes; Print shows its first dword as 'Flags=')  // NAME 2: what it holds
 	int Channel;	// +0x18 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };

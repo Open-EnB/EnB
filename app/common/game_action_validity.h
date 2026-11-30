@@ -6,7 +6,7 @@
 
 // A game action's validity: the GameActionValidityBitFlag bits that stop it (0 when it is valid) and the
 // first reason given (0x14 bytes; its members are out of line and the client calls none of them)
-class GameActionValidityClass	// NAME 3: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds
+class GameActionValidityClass	// NAME 2 builder: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds
 {
 public:
 	GameActionValidityClass();	// 0x83C870

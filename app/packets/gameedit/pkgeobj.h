@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKGEOBJ_H  // NAME 3 [pkgeobj.h]: the header of the client's gameedit\pkgeobj.cpp
+#ifndef PKGEOBJ_H  // NAME 2 d24 [pkgeobj.h]: the header of the client's gameedit\pkgeobj.cpp
 #define PKGEOBJ_H
 
 #include "..\pk.h"
@@ -32,7 +32,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x85FB00
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
-	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
 
@@ -49,7 +49,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x85FDC0
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
-	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
 
@@ -77,7 +77,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x860180
 	virtual int Print(char *buffer, int len);	// +0x10 0x8601A0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 };
 
 // opcode 30010 (0x753A, ?): vtable 0xB090C8, constructor 0x8602C0, 0x40 bytes
@@ -91,7 +91,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x860430
 	virtual int Print(char *buffer, int len);	// +0x10 0x860450
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	Matrix3D Transform;	// +0x10 (sent as its 48 bytes; the value constructor copies it through Matrix3D's copy constructor)  // NAME 2: GameEditorMove's new transform
 };
 
@@ -107,7 +107,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8606F0
 	virtual int Print(char *buffer, int len);	// +0x10 0x860710
 
-	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
@@ -125,7 +125,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x8609F0
 
 	int Size;	// +0x0C (4 bytes as they are)  // NAME 2: what it holds
-	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x10 (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
 
@@ -141,7 +141,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x860C90
 	virtual int Print(char *buffer, int len);	// +0x10 0x860CB0
 
-	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 3: the client's assert 'Data'
+	char *Data;	// +0x0C (Size bytes; printed as a string)  // NAME 2 builder: the client's assert 'Data'
 	int Size;	// +0x10 (4 bytes as they are)  // NAME 2: what it holds
 	bool Owned;	// +0x14 (Data new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };

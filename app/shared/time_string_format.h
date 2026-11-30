@@ -2,13 +2,13 @@
 // name is assumed from the client's time_string_format.cpp). A duration as text: "2 days, 3 hours",
 // the units from the largest down, a ", " between them (time_string_format.cpp, 0x4FE780-0x4FF7B0).
 
-#ifndef __TIME_STRING_FORMAT_H  // NAME 3 [time_string_format.h]: see above
+#ifndef __TIME_STRING_FORMAT_H  // NAME 2 builder [time_string_format.h]: see above
 #define __TIME_STRING_FORMAT_H
 
 #include <string>
 #include "duration.h"
 
-class TimeStringFormatClass  // NAME 3: by convention (D24) from the client's file time_string_format.cpp (D37)
+class TimeStringFormatClass  // NAME 2 d24: by convention (D24) from the client's file time_string_format.cpp (D37)
 {
 public:
 	// the static formatters (0x4FF390 ..) store the three limits and zero RemainingTime; Started is

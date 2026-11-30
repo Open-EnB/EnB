@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __TARGET_RETICLE_H  // NAME 3 [target_reticle.h]: header name assumed from the client's target_reticle.cpp
+#ifndef __TARGET_RETICLE_H  // NAME 2 d24 [target_reticle.h]: header name assumed from the client's target_reticle.cpp
 #define __TARGET_RETICLE_H
 
 #include "ref_ptr.h"
@@ -26,7 +26,7 @@ class VertexMaterialClass;
 class FontSys;
 class ClientObjectClass;
 
-class TargetReticleClass	// NAME 3: class-from-file (D24) for target_reticle.cpp
+class TargetReticleClass	// NAME 2 d24: class-from-file (D24) for target_reticle.cpp
 {
 public:
 	enum { CORNER_COUNT = 4 };	// NAME 2: UL, UR, BR, BL

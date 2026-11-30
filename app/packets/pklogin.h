@@ -32,8 +32,8 @@ public:
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
 	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface)  // NAME 2: what it holds
-	unsigned int TimeSent;	// +0x58 (Build stamps it: Unknown_Get_Ticks)  // NAME 3: the client's Print text 'TimeSent='
-	unsigned int TimeReceived;	// +0x5C (the raw constructor stamps it)  // NAME 3: the client's Print text 'TimeReceived='
+	unsigned int TimeSent;	// +0x58 (Build stamps it: Unknown_Get_Ticks)  // NAME 2 gen: the client's Print text 'TimeSent='
+	unsigned int TimeReceived;	// +0x5C (the raw constructor stamps it)  // NAME 2 gen: the client's Print text 'TimeReceived='
 	char Name[0x41];	// +0x60 (strncpy'd, 0x40 at most)  // NAME 1: neutral (D10)
 	int UnknownA4;	// +0xA4  // NAME 1: neutral (D10)
 	int UnknownA8;	// +0xA8 (0; not in the message)  // NAME 1: neutral (D10)

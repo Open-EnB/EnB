@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __STARMAP_PIP_H  // NAME 3 [starmap_pip.h]: header name assumed from the client's starmap_pip.cpp
+#ifndef __STARMAP_PIP_H  // NAME 2 d24 [starmap_pip.h]: header name assumed from the client's starmap_pip.cpp
 #define __STARMAP_PIP_H
 
 #include <string>
@@ -106,19 +106,19 @@ public:
 	bool Unknown50;										// +0x50 (0x7C0D70 clears it)
 	bool Unknown51;										// +0x51
 	float Unknown54;									// +0x54 (1.0; times the mult: CurMult)
-	float ScaleMult;									// +0x58 (1.0; 0x7C0260 sets 0.5)  // NAME 3: 0x7C1770's FAIL_IF 'ScaleMult < WWMATH_EPSILON'
-	float CurMult;										// +0x5C (1.0)  // NAME 3: the FAIL_IF's
+	float ScaleMult;									// +0x58 (1.0; 0x7C0260 sets 0.5)  // NAME 2 builder: 0x7C1770's FAIL_IF 'ScaleMult < WWMATH_EPSILON'
+	float CurMult;										// +0x5C (1.0)  // NAME 2 builder: the FAIL_IF's
 	unsigned Unknown60;									// +0x60 (the client's AvatarID, 0x7C0260 / 0x7C0AF0)
 	RefCountPtr<RenderObjClass> Unknown64;				// +0x64
 	Vector3 Unknown68;									// +0x68 (X, Y over CurMult: 0x7C1770's scale; Z: 0x7C0C80, the viewport's larger side; 0x7C1770 copies it whole)
 	Vector2 Unknown74;									// +0x74 (0x7C0D70: FLT_MAX, FLT_MAX)
 	Vector2 Unknown7C;									// +0x7C (0x7C0D70: -FLT_MAX, -FLT_MAX)
-	Vector2 MapRange_ws;									// +0x84 (0x7C1280: +0x7C less +0x74)  // NAME 3: 0x7C1510's FAIL_IF 'MapRange_ws.X < WWMATH_EPSILON'
-	NavListLineDrawClass *TargetPath;					// +0x8C (0.75, 1, green)  // NAME 3: 0x7C0EE0's FAIL_IF
-	NavListLineDrawClass *WarpPath;						// +0x90 (0.75, 2, red)  // NAME 3: 0x7C0EE0's FAIL_IF
+	Vector2 MapRange_ws;									// +0x84 (0x7C1280: +0x7C less +0x74)  // NAME 2 builder: 0x7C1510's FAIL_IF 'MapRange_ws.X < WWMATH_EPSILON'
+	NavListLineDrawClass *TargetPath;					// +0x8C (0.75, 1, green)  // NAME 2 builder: 0x7C0EE0's FAIL_IF
+	NavListLineDrawClass *WarpPath;						// +0x90 (0.75, 2, red)  // NAME 2 builder: 0x7C0EE0's FAIL_IF
 	int Unknown94;										// +0x94 (-1)
 	int Unknown98;										// +0x98 (-1)
-	MouseTargeting *MouseTarget;						// +0x9C (0x7C0440 sets it, 0x7C0620 tests against it, 0x7C0910 clears it)  // NAME 3: 0x7C0440's FAIL_IF 'MouseTarget'
+	MouseTargeting *MouseTarget;						// +0x9C (0x7C0440 sets it, 0x7C0620 tests against it, 0x7C0910 clears it)  // NAME 2 builder: 0x7C0440's FAIL_IF 'MouseTarget'
 	Unknown_7C3220Class *UnknownA0;						// +0xA0 (type 4, the scene's)
 	Unknown_7C3220Class *UnknownA4;						// +0xA4 (type 4, on)
 	RefCountPtr<FontSys> XPos;							// +0xA8 ('STARMAP_X_POS')  // NAME 2: the font's

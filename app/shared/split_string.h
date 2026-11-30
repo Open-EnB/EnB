@@ -15,13 +15,13 @@
 #pragma once
 #endif
 
-#ifndef __SPLIT_STRING_H  // NAME 3: header name assumed from the client's split_string.cpp
+#ifndef __SPLIT_STRING_H  // NAME 2 d24: header name assumed from the client's split_string.cpp
 #define __SPLIT_STRING_H
 
 #include <string>
 #include <vector>
 
-class SplitStringClass  // NAME 3: D24, from split_string.cpp
+class SplitStringClass  // NAME 2 d24: D24, from split_string.cpp
 {
 public:
 	SplitStringClass(const char *text = NULL, float width = 0.0f, int cursor = 0);	// 0x4F9BF0

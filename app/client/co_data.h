@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __CO_DATA_H  // NAME 3 [co_data.h]: header name assumed from the client's co_data.cpp
+#ifndef __CO_DATA_H  // NAME 2 d24 [co_data.h]: header name assumed from the client's co_data.cpp
 #define __CO_DATA_H
 
 #include "..\shared/data_binder.h"
@@ -31,7 +31,7 @@ __STL_TEMPLATE_NULL struct hash<ClientObjectClass *> {
 };
 __STL_END_NAMESPACE
 
-class ClientObjectDataClass  // NAME 3: by convention (D24) from the client's co_data.cpp
+class ClientObjectDataClass  // NAME 2 d24: by convention (D24) from the client's co_data.cpp
 {
 public:
 	ClientObjectDataClass(ClientObjectClass *co);			// 0x79D0F0 (the assert names 'co')

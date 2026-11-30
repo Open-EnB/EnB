@@ -55,7 +55,7 @@ UIBackGadget::UIBackGadget(UIMeshClass *mesh, const char *name) : UIMeshGadgetCl
 UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), 0x10FF) { Unknown5C_03 = false; Unknown_65FFA0(1000); }
 // @0x6742F0
 UIBackGadget::~UIBackGadget() {}
-class Unknown_AFB77CClass : public Unknown_AFB794Class { public:	// NAME 1: neutral (D10): the target over a model (table 0xAFB77C); NAME 3 [render_object]: 0x6744E0's FAIL_IF; NAME 1 [position, Object]: neutral
+class Unknown_AFB77CClass : public Unknown_AFB794Class { public:	// NAME 1: neutral (D10): the target over a model (table 0xAFB77C); NAME 2 builder [render_object]: 0x6744E0's FAIL_IF; NAME 1 [position, Object]: neutral
 	Unknown_AFB77CClass(const RefCountPtr<RenderObjClass> &render_object) : Object(render_object) {} ~Unknown_AFB77CClass() {}
 	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); } virtual Vector3 Get_Position() { return(Object->Get_Position()); } virtual RenderObjClass *Peek_Object() { return(Object.Peek()); }
 	RefCountPtr<RenderObjClass> Object; };

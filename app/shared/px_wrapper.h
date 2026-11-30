@@ -59,10 +59,10 @@ public:
 	bool Unknown0C;														// +0x0C false (0x456840: bit 8 of the loose box's Self and Mask)
 	bool Unknown0D;														// +0x0D false (0x456890: the callback box is in the list)
 	bool Unknown0E;														// +0x0E (the constructor sets it: bit 0x10 of the loose and tight boxes)
-	PxBox *TightBox;													// +0x10  // NAME 3: 'PxWrapper::Update(TightBox)'
-	PxPollCallback *LooseBox;											// +0x14  // NAME 3: 'PxWrapper::Update(LooseBox)'
+	PxBox *TightBox;													// +0x10  // NAME 2 builder: 'PxWrapper::Update(TightBox)'
+	PxPollCallback *LooseBox;											// +0x14  // NAME 2 builder: 'PxWrapper::Update(LooseBox)'
 	PxBoxOwnerList *CallbackBox;												// +0x18  // NAME 2: in the list with Unknown0D
-	std::vector<PxCallback *> Callbacks;								// +0x1C  // NAME 3: 'PxWrapper::Update(Callbacks)'
+	std::vector<PxCallback *> Callbacks;								// +0x1C  // NAME 2 builder: 'PxWrapper::Update(Callbacks)'
 };
 
 #endif

@@ -64,7 +64,7 @@ class SClientUnknown1334Class
 {
 public:
 	// (its destructor 0x618A50 is the implicit one: ~SpaceClientClass calls it out of line, Shutdown inlines it)
-	void Load(const char *textures, const char *swatches, const char *secret_textures);	// 0x75BE00 (decal.cpp)  // NAME 2: what it does  // NAME 3 [textures, swatches, secret_textures]: the INI names
+	void Load(const char *textures, const char *swatches, const char *secret_textures);	// 0x75BE00 (decal.cpp)  // NAME 2: what it does  // NAME 2 builder [textures, swatches, secret_textures]: the INI names
 
 	std::vector<RefCountPtr<TextureClass> > Unknown00;	// +0x00 (decal.h's TextureArray)
 	std::vector<RefCountPtr<TextureClass> > Unknown10;	// +0x10 (SecretTextureArray)
@@ -771,7 +771,7 @@ void SpaceClientClass::Unknown_7429B0()
 
 
 // sound_manager.cpp's sound manager (the global 0xBE82A4), as far as Do_Frame calls it (cpacket.cpp declares its other members)
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	void Unknown_75B320();								// 0x75B320 (Do_Frame, after Process_Packets)
@@ -4749,7 +4749,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 	Unknown119C = value;
 }
 #include "..\packets\pkguildranknamesrequestclient.h"
-enum { ACTIONTYPE_MAX = 2 };							// NAME 3: the assert's (Unknown120C's two queues)
+enum { ACTIONTYPE_MAX = 2 };							// NAME 2 builder: the assert's (Unknown120C's two queues)
 // 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190): type 0 asks in the current view's dialog, type 1 in the
 // chat panel; the id joins its type's offer queue
 void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int type)
@@ -5032,7 +5032,7 @@ void SpaceClientClass::Unknown_74FA30()
 	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
 
 	FAIL_IF(!dialog) return;
-	std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 3 [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
+	std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
 	if (!timedlist.empty()) {
 		while (strcmp(dialog->Type, "CONFIRMED_ACTION_DIALOG") == 0) {
 
@@ -5067,7 +5067,7 @@ void SpaceClientClass::Unknown_74FA30()
 // with the last one
 void SpaceClientClass::Unknown_74FEC0()
 {
-	std::deque<int> &timedlist = Unknown120C[1]; std::deque<int> &confirmedlist = Unknown11AC[1]; ChatPanelInterface *chat_panel = ChatPanel.Peek();	// NAME 3 [confirmedlist, chat_panel]: the FAIL_IFs'  // NAME 1 [timedlist]: 0x74EB00's queue
+	std::deque<int> &timedlist = Unknown120C[1]; std::deque<int> &confirmedlist = Unknown11AC[1]; ChatPanelInterface *chat_panel = ChatPanel.Peek();	// NAME 2 builder [confirmedlist, chat_panel]: the FAIL_IFs'  // NAME 1 [timedlist]: 0x74EB00's queue
 	FAIL_IF(!chat_panel) return;
 
 	FAIL_IF(chat_panel->Is_Message_Button_Showing() && confirmedlist.empty()) {
@@ -5180,7 +5180,7 @@ void SpaceClientClass::Unknown_750260(bool reset)
 void SpaceClientClass::Unknown_750800()
 {
 	ChatPanelInterface *panel = ChatPanel.Peek();
-	if (panel && panel->Is_Message_Button_Showing()) { std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 3 [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
+	if (panel && panel->Is_Message_Button_Showing()) { std::deque<int> &confirmedlist = Unknown11AC[1]; std::deque<int> &timedlist = Unknown120C[1];	// NAME 2 builder [confirmedlist]: the G_ASSERT's  // NAME 1 [timedlist]: 0x74EB00's queue
 		G_ASSERT(!confirmedlist.empty());
 		if (!confirmedlist.empty()) {
 			int id = confirmedlist.front();

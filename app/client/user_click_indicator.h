@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __USER_CLICK_INDICATOR_H  // NAME 3 [user_click_indicator.h]: header name assumed from the client's user_click_indicator.cpp
+#ifndef __USER_CLICK_INDICATOR_H  // NAME 2 d24 [user_click_indicator.h]: header name assumed from the client's user_click_indicator.cpp
 #define __USER_CLICK_INDICATOR_H
 
 #include "ref_ptr.h"
@@ -24,7 +24,7 @@ class RenderObjClass;
 class MaterialInfoClass;
 class VertexMaterialClass;
 
-class UserClickIndicatorClass  // NAME 3: class-from-file (D24)
+class UserClickIndicatorClass  // NAME 2 d24: class-from-file (D24)
 {
 public:
 	UserClickIndicatorClass();							// 0x6B3A90
@@ -41,7 +41,7 @@ public:
 		VertexMaterialClass *VertexMaterial;			// +0x08 (its Get_Vertex_Material(0))  // NAME 1: what it holds
 	};
 
-	RenderObjClass *Indicator;							// +0x00 (hud04a)  // NAME 3: the FAIL_IF's '!Indicator'
+	RenderObjClass *Indicator;							// +0x00 (hud04a)  // NAME 2 builder: the FAIL_IF's '!Indicator'
 	BoneStruct Bones[4];								// +0x04 (T, R, B, L)  // NAME 1: what it holds
 	float Size;											// +0x34 (the bones' offset: grows or shrinks to 0.8 of the sphere's radius)  // NAME 1: what it holds
 	bool Unknown38;										// +0x38 (set while Size changes; the spin waits for it)  // NAME 1: neutral (D10)

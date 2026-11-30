@@ -107,7 +107,7 @@ void Unknown_683940();								// NAME 1 [Unknown_683940]: deffont.cpp's shut-dow
 
 
 // sound_manager.cpp's sound manager (0x340 bytes)
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	SoundManagerClass();							// 0x75AB10

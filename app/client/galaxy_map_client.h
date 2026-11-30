@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#ifndef __GALAXY_MAP_CLIENT_H  // NAME 3 [galaxy_map_client.h]: header name assumed from the client's galaxy_map_client.cpp
+#ifndef __GALAXY_MAP_CLIENT_H  // NAME 2 d24 [galaxy_map_client.h]: header name assumed from the client's galaxy_map_client.cpp
 #define __GALAXY_MAP_CLIENT_H
 
 #include <string>

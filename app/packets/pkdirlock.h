@@ -27,13 +27,13 @@ struct Unknown_DirLockStruct
 
 // the base of DirLockRequestPacketClass, DirLockResponseSectorPacketClass, DirLockResponseGlobalPacketClass,
 // DirLockReleasePacketClass: vtable 0xB0A290, constructors 0x8816D0 / 0x8817C0 (inlined in the derived ones)
-class DirLockPacketClass : public UnknownPacketBaseClass  // NAME 3: by convention from its derived classes' Print texts 'DirLock...'
+class DirLockPacketClass : public UnknownPacketBaseClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
 {
 public:
 	DirLockPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x8816D0
 	DirLockPacketClass(PacketClass *raw);	// 0x8817C0
 	virtual ~DirLockPacketClass();	// +0x00 0x881880 / 0x881790
-	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client) = 0;	// +0x08 _purecall
 	virtual int Get_Data_Size();	// +0x0C 0x881910
 	virtual int Print(char *buffer, int len) = 0;	// +0x10 _purecall
@@ -47,7 +47,7 @@ public:
 };
 
 // opcode 223 (0x00DF, ?): vtable 0xB0A2C4, constructor 0x881A30, 0x30 bytes
-class DirLockRequestPacketClass : public DirLockPacketClass  // NAME 3: the client's Print text 'DirLockRequest'
+class DirLockRequestPacketClass : public DirLockPacketClass  // NAME 2 gen: the client's Print text 'DirLockRequest'
 {
 public:
 	DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881930
@@ -59,7 +59,7 @@ public:
 };
 
 // opcode 225 (0x00E1, ?): vtable 0xB0A2F8, constructor 0x881D60, 0x38 bytes
-class DirLockResponseSectorPacketClass : public DirLockPacketClass  // NAME 3: the client's Print text 'DirLockResponseSector'
+class DirLockResponseSectorPacketClass : public DirLockPacketClass  // NAME 2 gen: the client's Print text 'DirLockResponseSector'
 {
 public:
 	DirLockResponseSectorPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881C60
@@ -73,7 +73,7 @@ public:
 };
 
 // opcode 224 (0x00E0, ?): vtable 0xB0A32C, constructor 0x8820D0, 0x38 bytes
-class DirLockResponseGlobalPacketClass : public DirLockPacketClass  // NAME 3: the client's Print text 'DirLockResponseGlobal'
+class DirLockResponseGlobalPacketClass : public DirLockPacketClass  // NAME 2 gen: the client's Print text 'DirLockResponseGlobal'
 {
 public:
 	DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d);	// 0x881FC0
@@ -88,7 +88,7 @@ public:
 };
 
 // opcode 226 (0x00E2, ?): vtable 0xB0A360, constructor 0x882450, 0x30 bytes
-class DirLockReleasePacketClass : public DirLockPacketClass  // NAME 3: the client's Print text 'DirLockRelease'
+class DirLockReleasePacketClass : public DirLockPacketClass  // NAME 2 gen: the client's Print text 'DirLockRelease'
 {
 public:
 	DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x882350

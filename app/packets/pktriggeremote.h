@@ -52,8 +52,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x886230
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x886050
 
-	int GameID;	// +0x0C (network order)  // NAME 3: the client's Print text 'GameID='
-	int Emote;	// +0x10 (EmoteNames' index)  // NAME 3: the client's Print text 'Emote='
+	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
 };
 
 // opcode 162 (0x00A2, NOTIFY_EMOTE): vtable 0xB0A55C, constructor 0x886380, 0x18 bytes
@@ -68,8 +68,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x886510
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x886310
 
-	int GameID;	// +0x0C (network order)  // NAME 3: the client's Print text 'GameID='
-	int Emote;	// +0x10 (EmoteNames' index)  // NAME 3: the client's Print text 'Emote='
+	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
+	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
 	int Channel;	// +0x14 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 2: Get_Channel returns it
 };
 

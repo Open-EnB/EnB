@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __W32KBD_H	// NAME 3 [w32kbd.h]: header name assumed from the client's w32kbd.cpp
+#ifndef __W32KBD_H	// NAME 2 d24 [w32kbd.h]: header name assumed from the client's w32kbd.cpp
 #define __W32KBD_H
 
 #include "input.h"

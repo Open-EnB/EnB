@@ -24,7 +24,7 @@ public:
 	ShardInterface(UIViewClass *view, LayerClass *layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~ShardInterface();			// 0x616090 (0x616060 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x616220 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Unknown_616A10();							// 0x616A10 (the frame: the narrator, the task's answer)
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
@@ -42,7 +42,7 @@ public:
 	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)  // NAME 1: as ui_class.h's
 	LoginTaskClass *LoginTask;						// +0x88 (the view's +0x14's slot +0x08)  // NAME 1: as ui_class.h's
 	int Unknown8C;									// +0x8C (the first row shown)
-	int ShardSelection;								// +0x90 (-1: none)  // NAME 3: the FAIL_IF's
+	int ShardSelection;								// +0x90 (-1: none)  // NAME 2 builder: the FAIL_IF's
 	int Unknown94;									// +0x94 (how it leaves: 9 next, 10 back)
 	UnknownTextGadgetClass *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 1: as ui_login.cpp's
 	bool Unknown9C;									// +0x9C (a name is set)
@@ -56,7 +56,7 @@ public:
 	bool UnknownD3;									// +0xD3 (the narrator's last animation runs)
 	bool UnknownD4;									// +0xD4
 	bool UnknownD5;									// +0xD5
-	std::vector<LoginGalaxyClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 3: the FAIL_IF's
+	std::vector<LoginGalaxyClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 2 builder: the FAIL_IF's
 	bool UnknownE8;									// +0xE8 (the creation sent: waiting for the answer)
 };
 

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_land.h, the landing camera (the client's camctrl_land.cpp per
 // its __FILE__ 0xB9E374; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_LAND_H  // NAME 3 [camctrl_land.h]: header name from camctrl_land.cpp (D24)
+#ifndef CAMCTRL_LAND_H  // NAME 2 d24 [camctrl_land.h]: header name from camctrl_land.cpp (D24)
 #define CAMCTRL_LAND_H
 
 #include "camctrl.h"

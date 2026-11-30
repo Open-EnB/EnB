@@ -184,7 +184,7 @@ void BuffInterface::Remove_Buff(int slot)
 #include "tooltip.h"
 void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (the pointer's position, 0..1; as gadget.cpp declares it)  // NAME 1 [x, y]: neutral
 
-enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 3: the assert's (the ship's BuffArray.N.Elements count)
+enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
 template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 1: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
 // (the removal time a named local, its own slot as the client's; three dead Children.size() reads on the empty path: D272)

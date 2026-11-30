@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#ifndef __EXPR_MATH_PARSER_H	// NAME 3 [expr_math_parser.h]: header name assumed from expr_math_parser_impl.cpp
+#ifndef __EXPR_MATH_PARSER_H	// NAME 2 d24 [expr_math_parser.h]: header name assumed from expr_math_parser_impl.cpp
 #define __EXPR_MATH_PARSER_H
 
 #include <stddef.h>
@@ -18,11 +18,11 @@
 class ExprLexer;
 class ExprMathTreeNode;
 
-class ExprMathParser  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprMathParser]: base of ExprMathParserImplClass
+class ExprMathParser  // NAME 5: thunk order A, binary.md 5.11; NAME 2 builder [ExprMathParser]: base of ExprMathParserImplClass
 {
 public:
 	virtual ~ExprMathParser() {}											// 0x4D0A20, deleting 0x4D0A40
-	virtual ExprMathTreeNode *Parse(ExprLexer *lex) { return NULL; }	// NAME 3 [Parse]: lex from the assert '!lex'
+	virtual ExprMathTreeNode *Parse(ExprLexer *lex) { return NULL; }	// NAME 2 builder [Parse]: lex from the assert '!lex'
 };
 
 #endif

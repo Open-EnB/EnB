@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 103 (0x0067, ?): vtable 0xB0A65C, constructor 0x887A20, 0x18 bytes
-class GadgetPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Gadget Control'
+class GadgetPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Gadget Control'
 {
 public:
 	GadgetPacketClass(int function, char *name);	// 0x887900 (Name not copied, not owned)
@@ -33,9 +33,9 @@ public:
 	virtual int Get_Type() { return(103); }	// +0x28 0x8879B0  // NAME 2: what it returns (the opcode Build sends), as SuperLinePacketClass's
 	protected: virtual const char *Get_Name() { return("Gadget Control"); }	// +0x2C 0x8879D0  // NAME 2: what it returns (Print's name), as MessageLinePacketClass's
 
-	public: int Function;	// +0x0C (4 bytes as they are)  // NAME 3: the client's Print text 'Function='
-	char *Name;	// +0x10 (Size bytes)  // NAME 3: the client's Print text 'Name='
-	short Size;	// +0x14 (2 bytes as they are: the name's length with its 0)  // NAME 3: the client's Print text 'Size='
+	public: int Function;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Function='
+	char *Name;	// +0x10 (Size bytes)  // NAME 2 gen: the client's Print text 'Name='
+	short Size;	// +0x14 (2 bytes as they are: the name's length with its 0)  // NAME 2 gen: the client's Print text 'Size='
 	bool Owned;	// +0x16 (the raw constructor's new[]'d Name; the destructor deletes it then)  // NAME 2: what it means
 };
 
@@ -45,7 +45,7 @@ class Packet_0068Class : public GadgetPacketClass  // NAME 1: neutral (D10): opc
 public:
 	Packet_0068Class(int unknown18, int function, char *name);	// 0x887CC0
 	Packet_0068Class(PacketClass *raw);	// 0x887DB0
-	virtual PacketClass *Encode();	// +0x04 0x887EC0  // NAME 3: override of the NAME 5 virtual Encode
+	virtual PacketClass *Encode();	// +0x04 0x887EC0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868640 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x887EA0
 	virtual int Get_Type() { return(104); }	// +0x28 0x887D40  // NAME 2: as GadgetPacketClass's

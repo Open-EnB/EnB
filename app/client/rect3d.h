@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef RECT3D_H  // NAME 3 [rect3d.h]: the header of rect3d.cpp
+#ifndef RECT3D_H  // NAME 2 d24 [rect3d.h]: the header of rect3d.cpp
 #define RECT3D_H
 
 #include "..\..\ww3d2\dynamesh.h"

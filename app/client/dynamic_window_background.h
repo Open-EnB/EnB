@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_BACKGROUND_H  // NAME 3 [dynamic_window_background.h]: header name assumed from the client's dynamic_window_background.cpp
+#ifndef DYNAMIC_WINDOW_BACKGROUND_H  // NAME 2 d24 [dynamic_window_background.h]: header name assumed from the client's dynamic_window_background.cpp
 #define DYNAMIC_WINDOW_BACKGROUND_H
 
 #include "dynamic_window_render_object.h"

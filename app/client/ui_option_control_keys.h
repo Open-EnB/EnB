@@ -24,31 +24,31 @@ public:
 	UIOptionControlKeysClass(SpaceClientClass *client, bool mode);	// 0x5CA010 (deleting 0x5CA180)  // NAME 1 [client, mode]: what it does with them
 	virtual ~UIOptionControlKeysClass();				// 0x5CA1B0
 	virtual void Unknown_54();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape)
-	virtual void Activate();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CA980 (the dialog box closed; InterfaceClass's when Active)
 	virtual void Unknown_60();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)
-	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Set_Context(int context);						// 0x5CB8F0 (FAIL_IF '!key_manager': the mappings of one set, the slider reset)  // NAME 1 [Set_Context, context]: ControlKeyDefStruct's
 	void Refresh();										// 0x5CB9D0 (the rows from the slider's position: FAIL_IF '!KeyName[lp]' ...)  // NAME 1: neutral
 	static int Key_To_Context(int key);						// 0x5CBCC0 (keys 6-11 to the sets 0, 3, 4, 1, 5, 2)  // NAME 1 [key]: Unknown_68's
 	static int Context_To_Key(int context);					// 0x5CBD50 (the reverse; nothing calls it)  // NAME 1 [context]: as Set_Context's
-	bool Show_Dialog_Box(const char *dialog_name, const char *text);	// 0x5CBDE0 (FAIL_IF '!dialog_name', '!DialogBoxUI': the view's dialog box)  // NAME 3 [dialog_name]: the FAIL_IF's; NAME 1 [text]: 0x588A70's
-	void Set_Key_Text(GadgetClass *bttn, const std::string &text);	// 0x5CC030 (FAIL_IF '!bttn', '!font': the button's text)  // NAME 3 [bttn]: the FAIL_IF's; NAME 1 [text]: neutral
+	bool Show_Dialog_Box(const char *dialog_name, const char *text);	// 0x5CBDE0 (FAIL_IF '!dialog_name', '!DialogBoxUI': the view's dialog box)  // NAME 2 builder [dialog_name]: the FAIL_IF's; NAME 1 [text]: 0x588A70's
+	void Set_Key_Text(GadgetClass *bttn, const std::string &text);	// 0x5CC030 (FAIL_IF '!bttn', '!font': the button's text)  // NAME 2 builder [bttn]: the FAIL_IF's; NAME 1 [text]: neutral
 
-	std::vector<KeyMappingStruct *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 3: the FAIL_IF 'keys_it == CurrentKeys.end()'
+	std::vector<KeyMappingStruct *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 2 builder: the FAIL_IF 'keys_it == CurrentKeys.end()'
 	int Context;										// +0xB0 (the set shown: Find_Mappings' argument)  // NAME 1: ControlKeyDefStruct's 'context'
 	GadgetSlider *Slider;								// +0xB4 (id 13)  // NAME 2: what it is
 	int TopRow;											// +0xB8 (the slider's position at the last Refresh)  // NAME 2: what it holds
-	RefCountPtr<FontSys> KeyName[CONTROL_KEYS_ROWS];	// +0xBC 'LABEL_TEXT%02d_tsi31a'  // NAME 3: the FAIL_IF '!KeyName[lp]'
-	RefCountPtr<FontSys> HardCodedKey[CONTROL_KEYS_ROWS];	// +0xE8 'PRIME_KEY%02d_tsi31a'  // NAME 3: the FAIL_IF '!HardCodedKey[lp]'
-	GadgetClass *Primary[CONTROL_KEYS_ROWS];			// +0x114 'Prime_Key%02d' (ids 15-25)  // NAME 3: the FAIL_IF '!Primary[lp]'
-	GadgetClass *Secondary[CONTROL_KEYS_ROWS];			// +0x140 'Alt_Key%02d' (ids 26-36)  // NAME 3: the FAIL_IF '!Secondary[lp]'
+	RefCountPtr<FontSys> KeyName[CONTROL_KEYS_ROWS];	// +0xBC 'LABEL_TEXT%02d_tsi31a'  // NAME 2 builder: the FAIL_IF '!KeyName[lp]'
+	RefCountPtr<FontSys> HardCodedKey[CONTROL_KEYS_ROWS];	// +0xE8 'PRIME_KEY%02d_tsi31a'  // NAME 2 builder: the FAIL_IF '!HardCodedKey[lp]'
+	GadgetClass *Primary[CONTROL_KEYS_ROWS];			// +0x114 'Prime_Key%02d' (ids 15-25)  // NAME 2 builder: the FAIL_IF '!Primary[lp]'
+	GadgetClass *Secondary[CONTROL_KEYS_ROWS];			// +0x140 'Alt_Key%02d' (ids 26-36)  // NAME 2 builder: the FAIL_IF '!Secondary[lp]'
 	KeyPressGadget *KeyPress;							// +0x16C (id 14)  // NAME 2: its class
 	KeyMappingStruct *EditKey;							// +0x170 (the mapping whose key the gadget takes)  // NAME 2: what it holds
 	bool EditPrimary;									// +0x174 (true: its first key; false: its second)  // NAME 2: what it holds
-	RefCountPtr<ViewUnknown34Class> DialogBoxUI;		// +0x178  // NAME 3: the FAIL_IF '!DialogBoxUI'
-	const char *DialogBoxID;							// +0x17C  // NAME 3: the FAIL_IF '!DialogBoxID'
+	RefCountPtr<ViewUnknown34Class> DialogBoxUI;		// +0x178  // NAME 2 builder: the FAIL_IF '!DialogBoxUI'
+	const char *DialogBoxID;							// +0x17C  // NAME 2 builder: the FAIL_IF '!DialogBoxID'
 	bool Mode;											// +0x180 (the constructor's; false: ok and cancel go back to the chat panel's page 1)  // NAME 1: as UIOptionCheckClass's
 	GadgetClass *Buttons[CONTROL_KEYS_ROWS];			// +0x184 'exit', 'BUTTON03', 'BUTTON00'-'BUTTON02', 'TOP_BUTTON00'-'05' (ids 1-11)  // NAME 2: what they are
 };

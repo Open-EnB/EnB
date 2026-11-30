@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef CHARTEMPLATE_H  // NAME 3 [chartemplate.h]: header name assumed from the client's chartemplate.cpp
+#ifndef CHARTEMPLATE_H  // NAME 2 d24 [chartemplate.h]: header name assumed from the client's chartemplate.cpp
 #define CHARTEMPLATE_H
 
 #include <string>
@@ -29,7 +29,7 @@ const char *Type_Name(CharTemplateEnum value);								// 0x82F2A0
 bool String_To_Value(const char *text, CharTemplateEnum *value);			// 0x82F2C0
 char *Value_To_String(char *buf, int size, CharTemplateEnum value);		// 0x82F310
 
-class CharTemplateClass {	// NAME 3: built by convention from chartemplate.cpp (D24)
+class CharTemplateClass {	// NAME 2 d24: built by convention from chartemplate.cpp (D24)
 public:
 	private: CharTemplateClass(int index, INIClass &ini);	// 0x82F7D0
 	~CharTemplateClass();							// 0x82FC30

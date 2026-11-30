@@ -474,7 +474,7 @@ void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv)	
 }
 
 // @0x48DD00
-void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3 [Recolor_Sphere]: EA hueshift style for CLASSID_SPHERE
+void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 2 net7 [Recolor_Sphere]: EA hueshift style for CLASSID_SPHERE
 {
 	SphereRenderObjClass *sphere = (SphereRenderObjClass *)robj;
 	SphereColorChannelClass &channel = sphere->Get_Color_Channel();
@@ -502,7 +502,7 @@ void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3
 }
 
 // @0x48E0F0
-void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 [Recolor_Ring]: EA hueshift style for CLASSID_RING
+void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 2 net7 [Recolor_Ring]: EA hueshift style for CLASSID_RING
 {
 	RingRenderObjClass *ring = (RingRenderObjClass *)robj;
 	RingColorChannelClass &channel = ring->Get_Color_Channel();

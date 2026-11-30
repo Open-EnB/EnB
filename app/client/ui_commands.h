@@ -18,8 +18,8 @@ class UIViewClass;
 struct SlashCommandStruct  // NAME 1: neutral, after the file it is read from
 {
 	SlashCommandStruct() : Command(""), Desc("") {}		// (0x57C480 builds each with two empty strings)
-	std::string Command;								// +0x00 (the key 'Command', default 'Undefined')  // NAME 3: the ini key
-	std::string Desc;									// +0x10 (the key 'Desc', default 'No Description available')  // NAME 3: the ini key
+	std::string Command;								// +0x00 (the key 'Command', default 'Undefined')  // NAME 2 builder: the ini key
+	std::string Desc;									// +0x10 (the key 'Desc', default 'No Description available')  // NAME 2 builder: the ini key
 };
 
 // The slash commands window (0xFC bytes, tables 0xAF0B9C / 0xAF0B90 / 0xAF0B84; the chat panel's 0x569A00 makes it):
@@ -30,10 +30,10 @@ public:
 	UICommandsClass(SpaceClientClass *client);					// 0x57BAD0 (deleting 0x57BBB0)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UICommandsClass();							// 0x57BBE0
 	virtual void Unknown_54();							// +0x54 0x57BE50 ('tsi29a': the buttons 'exit', 'add', the rows 'name00'-'name06', the slider, the list)
-	virtual void Activate();							// +0x58 0x57C080 (when not Active: the base's, the rows from the top, the buttons on)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x57C080 (when not Active: the base's, the rows from the top, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x57C1C0 (when Active: the buttons off, InterfaceClass's)
 	virtual void Unknown_60();							// +0x60 0x57C210 (every frame: the rows from the slider, the selected one lit)
-	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceClass's unless already on the view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_57C480();								// 0x57C480 (the list from slash_commands.ini, 'SLASH-000' on until a section is missing)
 	void Unknown_57C8B0(int count);						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)  // NAME 1 [count]: what 0x57C080 passes

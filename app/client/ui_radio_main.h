@@ -15,9 +15,9 @@ public:
 	UIRadioMainClass(SpaceClientClass *client, int state, std::string channel);	// 0x5E9410 (deleting 0x5E95D0)  // NAME 1 [client, state, channel]: what the members hold
 	virtual ~UIRadioMainClass();						// 0x5E9600
 	virtual void Unknown_54();							// +0x54 0x5E96F0 ('cht01': the buttons 'EXIT', 'BUTTON01'-'BUTTON03', then the texts)
-	virtual void Activate();							// +0x58 0x5E97C0  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5E97C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5E9860
-	virtual bool Process_Input(int key);					// +0x68 0x5E9890 (1 exit; 2-4 the buttons: 0x5E9910)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5E9890 (1 exit; 2-4 the buttons: 0x5E9910)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E9910(int key);						// 0x5E9910 (a button per state: leave, create, the other windows)  // NAME 1 [key]: what 0x5E9890 passes
 	void Unknown_5E9AD0(RefCountPtr<FontSys> font, const char *text, int id);	// 0x5E9AD0 (the text, and button id's tooltip, 'EMPTY' for none)  // NAME 1 [font, text, id]: neutral
 	void Unknown_5E9BB0();								// 0x5E9BB0 (the title, the message and the buttons' texts per state)

@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef LEGO_IDENTIFIER_H  // NAME 3 [lego_identifier.h]: by convention from the client's lego_identifier.cpp (D24)
+#ifndef LEGO_IDENTIFIER_H  // NAME 2 d24 [lego_identifier.h]: by convention from the client's lego_identifier.cpp (D24)
 #define LEGO_IDENTIFIER_H
 
 #include <string>
@@ -25,7 +25,7 @@
 void Lego_Type_Name(char *buffer, int len, int *type);			// 0x843810 (lego_identifier.cpp l.58)  // NAME 2: what it does
 bool Lego_Type_From_Name(const char *name, int *type);			// 0x843890 (l.75)  // NAME 2: what it does
 
-class LegoIdentifierClass	// NAME 3: by convention from the client's lego_identifier.cpp (D24)
+class LegoIdentifierClass	// NAME 2 d24: by convention from the client's lego_identifier.cpp (D24)
 {
 public:
 	static std::string EmptyName;	// 0xBF3598: an empty identifier's name (atexit 0x843790, guarded: a static member)  // NAME 2: what it holds
@@ -54,7 +54,7 @@ public:
 struct LegoSplitStruct  // NAME 1 [LegoSplitStruct]: neutral (D10), the client's 'split' locals
 {
 	LegoSplitStruct(const LegoIdentifierClass &base, const LegoIdentifierClass &id);	// 0x844ED0
-	bool Is_Invalid(void) const;									// 0x8451A0: State is neither 0 nor 1  // NAME 3: the client's asserts 'split.Is_Invalid()'
+	bool Is_Invalid(void) const;									// 0x8451A0: State is neither 0 nor 1  // NAME 2 builder: the client's asserts 'split.Is_Invalid()'
 
 	int State;														// +0x00  // NAME 1: neutral (D10)
 	LegoIdentifierClass Base;										// +0x04  // NAME 1: neutral (D10)

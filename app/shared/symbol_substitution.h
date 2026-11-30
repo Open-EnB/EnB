@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __SYMBOL_SUBSTITUTION_H  // NAME 3 [symbol_substitution.h]: header name assumed from the client's symbol_substitution.cpp
+#ifndef __SYMBOL_SUBSTITUTION_H  // NAME 2 d24 [symbol_substitution.h]: header name assumed from the client's symbol_substitution.cpp
 #define __SYMBOL_SUBSTITUTION_H
 
 #include <string>

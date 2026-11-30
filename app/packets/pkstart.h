@@ -29,7 +29,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A67F0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A6810
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID='
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
 
 // opcode 6 (0x0006, START_ACK): vtable 0xB0BC30, constructor 0x8A68B0, 0x10 bytes
@@ -43,7 +43,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A6A00
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A6A20
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID='
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
 
 #endif

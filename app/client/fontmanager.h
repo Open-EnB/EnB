@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __FONTMANAGER_H  // NAME 3 [fontmanager.h]: header name assumed from the client's fontmanager.cpp
+#ifndef __FONTMANAGER_H  // NAME 2 d24 [fontmanager.h]: header name assumed from the client's fontmanager.cpp
 #define __FONTMANAGER_H
 
 #include <string>
@@ -59,7 +59,7 @@ public:
 	std::hash_map<std::string, FontSys *> Styles;				// +0x0C: its styles by name (0x6D1C10 walks them)  // NAME 2: what it holds
 };
 
-class FontManagerClass  // NAME 3 [FontManagerClass]: by convention (D24) from the client's fontmanager.cpp
+class FontManagerClass  // NAME 2 d24 [FontManagerClass]: by convention (D24) from the client's fontmanager.cpp
 {
 public:
 	FontManagerClass();													// 0x6D16E0

@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_RENDER_OBJECT_H  // NAME 3 [dynamic_window_render_object.h]: header name assumed from the client's dynamic_window_render_object.cpp
+#ifndef DYNAMIC_WINDOW_RENDER_OBJECT_H  // NAME 2 d24 [dynamic_window_render_object.h]: header name assumed from the client's dynamic_window_render_object.cpp
 #define DYNAMIC_WINDOW_RENDER_OBJECT_H
 
 #include "..\..\wwlib\refcount.h"

@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef LINE2D_H  // NAME 3 [line2d.h]: the client's __FILE__
+#ifndef LINE2D_H  // NAME 2 builder [line2d.h]: the client's __FILE__
 #define LINE2D_H
 
 #include "unknown_6e1ab0.h"

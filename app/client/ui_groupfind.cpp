@@ -27,13 +27,13 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
 extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 
-#define NUMBER_PLAYER_RACES		3	// NAME 3: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
-#define MAX_PLAYER_PROFESSIONS	3	// NAME 3: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
+#define NUMBER_PLAYER_RACES		3	// NAME 2 builder: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
+#define MAX_PLAYER_PROFESSIONS	3	// NAME 2 builder: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
 
 // The buttons' models and tooltips (0xB7FB40)
 static const char *Unknown_B7FB40[] = { "exit", "name", "rc", "level", NULL };	// NAME 1: neutral (D10)

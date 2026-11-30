@@ -33,10 +33,10 @@ class UISymbolChatClass : public InterfaceClass	// NAME 2: the FAIL_IF's '!Symbo
 public:
 	UISymbolChatClass(SpaceClientClass *sclient);				// 0x64A480 (0x594040)  // NAME 1 [sclient]: what 0x594040 passes
 	virtual ~UISymbolChatClass();						// +0x00 0x64A7D0 (deleting 0x64A7A0)
-	virtual void Activate();							// +0x58 0x64B050 (opened at the pointer, 'fontclick.wav')  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x64B050 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x64B180
 	virtual void Unknown_60();							// +0x60 0x64B230 (closed by a click outside it)
-	virtual bool Process_Input(int key);					// +0x68 0x64B1C0 (a symbol chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x64B1C0 (a symbol chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x64B200 (only onto another view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_64A9B0();								// 0x64A9B0 (the symbols of 'symbolchatdef.ini' made)
 	void Unknown_64AF80();								// 0x64AF80 (the symbols removed)

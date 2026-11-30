@@ -18,7 +18,7 @@
 #pragma once
 #endif
 
-#ifndef __SOUNDLIB_H  // NAME 3 [soundlib.h]: header name assumed from the client's soundlib.cpp
+#ifndef __SOUNDLIB_H  // NAME 2 d24 [soundlib.h]: header name assumed from the client's soundlib.cpp
 #define __SOUNDLIB_H
 
 #include <string>
@@ -32,7 +32,7 @@ class AudibleSoundClass;
 class Sound3DClass;
 class WWAudioClass;
 
-class SoundDefClass  // NAME 3: from the client's _NextDialogDef (0x68 bytes)
+class SoundDefClass  // NAME 2 builder: from the client's _NextDialogDef (0x68 bytes)
 {
 public:
 	SoundDefClass(INIClass &ini, const char *section);					// 0x43D3E0
@@ -84,11 +84,11 @@ public:
 	static void Update_Dialog();												// 0x43F720  // NAME 2: what it does
 	static void Stop_Dialog();													// 0x43F920  // NAME 2: what it does
 	static bool Is_Dialog_Playing();											// 0x43F9A0  // NAME 2: what it does
-	static void Set_Listener_Position(const Vector3 &pos);				// 0x43F9C0  // NAME 4: SoundSceneClass's
-	static Vector3 Get_Listener_Position();								// 0x43F9F0  // NAME 4: SoundSceneClass's
-	static void Set_Listener_Transform(const Matrix3D &tm);				// 0x43FA20  // NAME 4: SoundSceneClass's
-	static Matrix3D Get_Listener_Transform();								// 0x43FA50  // NAME 4: SoundSceneClass's
-	static void Flush_Playlist();												// 0x43FA80  // NAME 4: WWAudioClass's
+	static void Set_Listener_Position(const Vector3 &pos);				// 0x43F9C0  // NAME 2 net7: SoundSceneClass's
+	static Vector3 Get_Listener_Position();								// 0x43F9F0  // NAME 2 net7: SoundSceneClass's
+	static void Set_Listener_Transform(const Matrix3D &tm);				// 0x43FA20  // NAME 2 net7: SoundSceneClass's
+	static Matrix3D Get_Listener_Transform();								// 0x43FA50  // NAME 2 net7: SoundSceneClass's
+	static void Flush_Playlist();												// 0x43FA80  // NAME 2 net7: WWAudioClass's
 	static void Update();														// 0x43FAA0: volumes eased to the options, then the frame  // NAME 2: what it does
 	static void Apply_Volumes();												// 0x43FD70  // NAME 2: what it does
 	static void Load(const char *filename);								// 0x43FE30  // NAME 2: what it does

@@ -9,7 +9,7 @@
 #pragma once
 #endif
 
-#ifndef GD_UISLD_H  // NAME 3 [GD_UISLD_H]: header name from gd_uisld.cpp's __FILE__ (D24)
+#ifndef GD_UISLD_H  // NAME 2 d24 [GD_UISLD_H]: header name from gd_uisld.cpp's __FILE__ (D24)
 #define GD_UISLD_H
 
 #include "gd_uimesh.h"
@@ -22,7 +22,7 @@ class LayerClass;
 
 // The windows' scroll bar: a 'bar_*' model with a 'pull_*' bone the pointer drags along it (0xD0 bytes, table 0xAFBA80;
 // ui_ptmis.cpp, ui_ptnew.cpp, ui_ptppl.cpp, ui_string_list.cpp, ui_treem.cpp and ui_commands.cpp make it)
-class UISliderGadget : public UIMeshGadgetClass	// NAME 3: class-from-file (D24) for app\Client\gd_uisld.cpp, as gd_uiback.cpp's UIBackGadget (RTTI)
+class UISliderGadget : public UIMeshGadgetClass	// NAME 2 d24: class-from-file (D24) for app\Client\gd_uisld.cpp, as gd_uiback.cpp's UIBackGadget (RTTI)
 {
 public:
 	UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra);	// 0x675370 (the gadget's model the screen's 'bar_*')  // NAME 1 [screen, pull, bar, layer, horizontal, extra]: what the pages pass and what 0x6755E0 does with them
@@ -30,8 +30,8 @@ public:
 	virtual ~UISliderGadget();							// +0x00 0x675810 (the pull's bone put back and released; deleting 0x6754C0)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x675C10 (FAIL_IF '!retval': the pull while it is held, else the bar)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x675A90 (pressed, dragged, released)
-	virtual bool Is_Over(float x, float y);			// +0x30 0x675900 (the pointer on the pull, else the base's)  // NAME 3: override of the NAME 5 virtual
-	virtual void Enable(bool on);					// +0x40 0x6758E0 (the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Is_Over(float x, float y);			// +0x30 0x675900 (the pointer on the pull, else the base's)  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Enable(bool on);					// +0x40 0x6758E0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_8C(bool on);					// +0x8C 0x675CA0 (the pull hidden with the bar)
 	virtual void Unknown_A4(int top);					// +0xA4 0x675D30 (the first row: clamped, the pull's bone moved; 'SR_rollover14b.wav' when it changes)  // NAME 1 [top]: what it sets
 	virtual int Unknown_A8() { return(Unknown0B4); }	// +0xA8 0x675460 (the first row shown)

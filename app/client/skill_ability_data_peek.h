@@ -21,7 +21,7 @@
 enum EffectGeneratorUsageBF;
 enum GameActionValidityBitFlag;
 enum TargetGeneratorSummaryBF;
-class SkillAbilityDataPeekClass  // NAME 3: by convention (D24) from the client's file skill_ability_data_peek.cpp
+class SkillAbilityDataPeekClass  // NAME 2 d24: by convention (D24) from the client's file skill_ability_data_peek.cpp
 {
 public:
 	SkillAbilityDataPeekClass(void *owner);							// 0x8139F0

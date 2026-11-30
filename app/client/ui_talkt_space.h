@@ -19,7 +19,7 @@ public:
 
 	void Unknown_64F630();								// 0x64F630 (0x64F600, while Active)
 
-	AvatarPipClass *AvatarPIP;							// +0x180  // NAME 3: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
+	AvatarPipClass *AvatarPIP;							// +0x180  // NAME 2 builder: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
 };
 
 #endif

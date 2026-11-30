@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef FP_ITA_H  // NAME 3 [fp_ita.h]: the header of fp_ita.cpp
+#ifndef FP_ITA_H  // NAME 2 d24 [fp_ita.h]: the header of fp_ita.cpp
 #define FP_ITA_H
 
 #include "vector3.h"
@@ -31,7 +31,7 @@ public:
 	virtual void Unknown_0C(float &yaw, float &pitch) = 0;										// +0x0C  // NAME 1 [yaw, pitch]: the angles fp_tt.cpp's returns
 };
 
-class FpItaClass : public FpBaseClass  // NAME 3 [FpItaClass]: class-from-file (D24) for fp_ita.cpp
+class FpItaClass : public FpBaseClass  // NAME 2 d24 [FpItaClass]: class-from-file (D24) for fp_ita.cpp
 {
 public:
 	FpItaClass(float max_turn);																	// 0x448C30 (the angle clamped to 0..pi)  // NAME 1 [max_turn]: what it does with it

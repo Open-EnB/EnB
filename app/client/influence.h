@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __INFLUENCE_H  // NAME 3 [influence.h]: header name assumed from the client's influence.cpp
+#ifndef __INFLUENCE_H  // NAME 2 d24 [influence.h]: header name assumed from the client's influence.cpp
 #define __INFLUENCE_H
 
 #include "client.h"
@@ -55,7 +55,7 @@ public:
 	bool Contains(const Vector3 &point) { return(BoundaryMesh->Contains(point) ^ Inverted); }
 
 	RenderObjClass *Model;								// +0x28 (a collection named 'Room%02d', an HLod once it has additional models)  // NAME 1: what it holds
-	MeshClass *BoundaryMesh;							// +0x2C  // NAME 3: the assert's
+	MeshClass *BoundaryMesh;							// +0x2C  // NAME 2 builder: the assert's
 	bool Inverted;										// +0x30 (the first room's: the camera is in it while outside its mesh)  // NAME 1: what it does
 };
 
@@ -78,7 +78,7 @@ public:
 	Vector3 BetweenFogColor;							// +0x9C ([Between] FogColorR / G / B)  // NAME 2: its keys'
 	float BetweenFogNear;								// +0xA8 ([Between] FogNearRange)  // NAME 2: its key's
 	float BetweenFogFar;								// +0xAC ([Between] FogFarRange)  // NAME 2: its key's
-	RoomClass **TempRoomPtrs;							// +0xB0  // NAME 3: the asserts'
+	RoomClass **TempRoomPtrs;							// +0xB0  // NAME 2 builder: the asserts'
 	int RoomCount;										// +0xB4 (the model's bones)  // NAME 1: what it holds
 };
 

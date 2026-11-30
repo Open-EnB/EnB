@@ -20,7 +20,7 @@
 #include <string>
 
 // opcode 58 (0x003A, SERVER_HANDOFF): vtable 0xB0ADD4, constructor 0x8946B0, 0x98 bytes
-class ServerHandoffPacketClass : public UnknownPacketBaseClass  // NAME 3: the client's Print text 'Server_Handoff'
+class ServerHandoffPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'Server_Handoff'
 {
 public:
 	ServerHandoffPacketClass(const TicketClass &ticket, const std::string &source_sector, const std::string &source_system,
@@ -33,10 +33,10 @@ public:
 
 	int Unknown0C;	// +0x0C (never set)  // NAME 1: neutral (D10)
 	TicketClass Ticket;	// +0x10 (through PacketClass's Add / Get of its wire interface; Print's 'Dest Sector' its +0x18)  // NAME 2: what it holds
-	std::string Source_Sector;	// +0x58  // NAME 3: the client's Print text 'Source Sector='
-	std::string Source_System;	// +0x68  // NAME 3: the client's Print text 'Source System='
-	std::string Name;	// +0x78  // NAME 3: the client's Print text 'Name='
-	std::string System;	// +0x88  // NAME 3: the client's Print text 'System='
+	std::string Source_Sector;	// +0x58  // NAME 2 gen: the client's Print text 'Source Sector='
+	std::string Source_System;	// +0x68  // NAME 2 gen: the client's Print text 'Source System='
+	std::string Name;	// +0x78  // NAME 2 gen: the client's Print text 'Name='
+	std::string System;	// +0x88  // NAME 2 gen: the client's Print text 'System='
 };
 
 #endif

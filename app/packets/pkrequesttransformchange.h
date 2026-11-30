@@ -31,11 +31,11 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A2A80
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A2AA0
 
-	int PlayerID;	// +0x0C  // NAME 3: the client's Print text 'PlayerID='
-	int GameID;	// +0x10  // NAME 3: the client's Print text 'GameID='
-	Vector3 Position;	// +0x14  // NAME 3: the client's Print text 'Position='
-	Quaternion Orientation;	// +0x20  // NAME 3: the client's Print text 'Orientation='
-	Vector3 Velocity;	// +0x30  // NAME 3: the client's Print text 'Velocity='
+	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
+	int GameID;	// +0x10  // NAME 2 gen: the client's Print text 'GameID='
+	Vector3 Position;	// +0x14  // NAME 2 gen: the client's Print text 'Position='
+	Quaternion Orientation;	// +0x20  // NAME 2 gen: the client's Print text 'Orientation='
+	Vector3 Velocity;	// +0x30  // NAME 2 gen: the client's Print text 'Velocity='
 };
 
 #endif

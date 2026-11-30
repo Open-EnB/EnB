@@ -50,15 +50,15 @@ class TextureClass;
 // debrsint.cpp's interface (0xA4 bytes, tables 0xAEEB6C / 0xAEEB60 / 0xAEEB54): the main view's +0x138, over its
 // +0x10C scene. It reads settings.ini's Debris00, Debris01... sections into one debris field each, shows the one
 // the mode picks, and the main view forwards the debug keys and the field's settings to it (0x513CD0-0x513F30).
-class DebrisInterfaceClass : public InterfaceClass	// NAME 3: class-from-file (D24) for debrsint.cpp, as backint.cpp's BackInterfaceClass
+class DebrisInterfaceClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for debrsint.cpp, as backint.cpp's BackInterfaceClass
 {
 public:
 	DebrisInterfaceClass(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 1 [view, scene, ini]: what 0x50C690 passes
 	virtual ~DebrisInterfaceClass();					// 0x53D840 (deleting 0x53D7D0)
-	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x53D9A0: the base's, then the shown field out
 	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)
-	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 1 [ini]: InterfaceClass's
 
 	void Set_Mode(unsigned mode);						// 0x53DFB0 (SpaceClientClass's DebrisMode, through the main view's 0x513CD0)  // NAME 2: what it sets; NAME 2 [mode]: DebrisMode

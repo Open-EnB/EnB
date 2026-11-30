@@ -22,7 +22,7 @@
 
 // 0x18 bytes
 template <class T>
-class DefinitionAutoPtr  // NAME 3: from the client's file definition_auto_ptr.h
+class DefinitionAutoPtr  // NAME 2 builder: from the client's file definition_auto_ptr.h
 {
 public:
 	DefinitionAutoPtr() : Pointer(0) {}

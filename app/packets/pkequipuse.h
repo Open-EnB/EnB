@@ -23,16 +23,16 @@ class UseInventoryPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk 
 {
 public:
 	UseInventoryPacketClass(PacketClass *raw);	// 0x8AE8B0
-	UseInventoryPacketClass(int game_id, int inventory, int slot);	// 0x8AE810 (ui_inv.cpp's 0x59FE30 / 0x5A0740: the client's ShipID, the window's InvType and the slot)  // NAME 3 [game_id, inventory, slot]: the Print text's fields
+	UseInventoryPacketClass(int game_id, int inventory, int slot);	// 0x8AE810 (ui_inv.cpp's 0x59FE30 / 0x5A0740: the client's ShipID, the window's InvType and the slot)  // NAME 2 builder [game_id, inventory, slot]: the Print text's fields
 	virtual PacketClass *Encode();	// +0x04 0x8AE970  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867C80 (clientstub.cpp l.44)
 	virtual int Get_Data_Size();	// +0x0C 0x8AEA50
 	virtual int Print(char *buffer, int len);	// +0x10 0x8AEA70
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8AE860
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char Inventory;	// +0x10  // NAME 3: the client's Print text 'Inventory='
-	char Slot;	// +0x11  // NAME 3: the client's Print text 'Slot='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	char Inventory;	// +0x10  // NAME 2 gen: the client's Print text 'Inventory='
+	char Slot;	// +0x11  // NAME 2 gen: the client's Print text 'Slot='
 	char Unknown12[0x2];	// +0x12
 };
 

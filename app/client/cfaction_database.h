@@ -15,13 +15,13 @@
 #pragma once
 #endif
 
-#ifndef __CFACTION_DATABASE_H  // NAME 3 [cfaction_database.h]: header name assumed from the client's cfaction_database.cpp
+#ifndef __CFACTION_DATABASE_H  // NAME 2 d24 [cfaction_database.h]: header name assumed from the client's cfaction_database.cpp
 #define __CFACTION_DATABASE_H
 
 #include <string>
 #include <hash_map.h>
 
-class CFactionDatabaseClass  // NAME 3: by convention (D24) from the client's file cfaction_database.cpp
+class CFactionDatabaseClass  // NAME 2 d24: by convention (D24) from the client's file cfaction_database.cpp
 {
 public:
 	static void Init();																		// 0x7E4BE0: loads cfaction_t.ini on the first call (a use count)  // NAME 2: describes what it does

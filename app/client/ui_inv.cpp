@@ -36,7 +36,7 @@ public:
 };
 
 // drag_slot_data.cpp's drag of a slot (the slot window's +0xA0), as this file calls it
-class DragSlotDataClass	// NAME 3: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04();
@@ -48,7 +48,7 @@ public:
 	int Unknown1C;										// +0x1C (1, 2, 3: how much is moved)
 	bool Unknown20;										// +0x20
 	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (drag_slot_data.cpp)  // NAME 1 [slot, mode, arg]: what 0x5A05B0 passes
-	int Get_Slot();										// 0x685610 (ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()')  // NAME 3: the assert's
+	int Get_Slot();										// 0x685610 (ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()')  // NAME 2 builder: the assert's
 };
 
 struct UIInvSlotGadgetStruct	// NAME 1: neutral (D10): a slot gadget's +0x68, as 0x5A0740 reads it
@@ -78,7 +78,7 @@ public:
 	virtual void Unknown_80(); virtual void Unknown_84(); virtual void Unknown_88(); virtual void Unknown_8C();
 	virtual void Unknown_90(); virtual void Unknown_94(); virtual void Unknown_98(); virtual void Unknown_9C();
 	virtual void Unknown_A0();
-	virtual class SlotDataShortcutGadget *As_SlotDataShortcutGadget();	// +0xA4  // NAME 3: the FAIL_IF's
+	virtual class SlotDataShortcutGadget *As_SlotDataShortcutGadget();	// +0xA4  // NAME 2 builder: the FAIL_IF's
 };
 
 struct UIInvViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it

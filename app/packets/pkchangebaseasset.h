@@ -31,10 +31,10 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x87E730
 	virtual int Get_Channel() { return(Unknown24); }	// +0x18 0x87E4F0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int BaseAsset;	// +0x10  // NAME 3: the client's Print text 'BaseAsset='
-	float Scale;	// +0x14  // NAME 3: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x18  // NAME 3: the client's Print text 'HSVShift='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int BaseAsset;	// +0x10  // NAME 2 gen: the client's Print text 'BaseAsset='
+	float Scale;	// +0x14  // NAME 2 gen: the client's Print text 'Scale='
+	Vector3 HSVShift;	// +0x18  // NAME 2 gen: the client's Print text 'HSVShift='
 	int Unknown24;	// +0x24
 };
 

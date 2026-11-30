@@ -4,14 +4,14 @@
 #pragma once
 #endif
 
-#ifndef __NAV_TYPE_ENUM_H  // NAME 3 [nav_type_enum.h]: header name assumed from nav_type_enum.cpp
+#ifndef __NAV_TYPE_ENUM_H  // NAME 2 d24 [nav_type_enum.h]: header name assumed from nav_type_enum.cpp
 #define __NAV_TYPE_ENUM_H
 
 enum NavType {			// NAME 5: client Type_Name 'NavType'
 	NAV_TYPE_INVALID = -1,	// NAME 5: FAIL_IF 'v <= NAV_TYPE_INVALID'
-	NAV_TYPE_NONE = 0,		// NAME 3: table 'None'
-	NAV_TYPE_PATH = 1,		// NAME 3: table 'Path'
-	NAV_TYPE_END = 2,		// NAME 3: table 'End'
+	NAV_TYPE_NONE = 0,		// NAME 2 builder: table 'None'
+	NAV_TYPE_PATH = 1,		// NAME 2 builder: table 'Path'
+	NAV_TYPE_END = 2,		// NAME 2 builder: table 'End'
 	NAV_TYPE_COUNT = 3		// NAME 5: FAIL_IF 'v >= NAV_TYPE_COUNT'
 };
 

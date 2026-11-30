@@ -20,10 +20,10 @@ public:
 	BackInterfaceClass(UIViewClass *view, SimpleSceneClass *scene);	// 0x53AA30  // NAME 1 [view, scene]: what 0x50C690 / 0x804800 pass
 	virtual ~BackInterfaceClass();										// 0x53AAB0 (deleting 0x53AA80)
 	virtual void Unknown_54();											// 0x53AB80: the backdrop's NULL object
-	virtual void Activate();											// 0x53AC00: the shown model into the scene, after the base's  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();											// 0x53AC00: the shown model into the scene, after the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();											// 0x53AC40: the shown model out, then the base's
 	virtual void Unknown_60();											// 0x53AE30: the shown model to the camera's position
-	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 3 [robj]: the assert's
+	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 2 builder [robj]: the assert's
 	virtual void Unknown_8C(RenderObjClass *robj);						// 0x53AD40: the override model (NULL: back to the backdrop)  // NAME 1 [robj]: as +0x88's
 	RenderObjClass *Backdrop;											// +0x84  // NAME 1: what 0x513540 hands it
 	RenderObjClass *Override;											// +0x88  // NAME 1: it takes the backdrop's place while set

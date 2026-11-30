@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef EFF_O_H  // NAME 3 [eff_o.h]: header name assumed from the client's eff_o.cpp
+#ifndef EFF_O_H  // NAME 2 d24 [eff_o.h]: header name assumed from the client's eff_o.cpp
 #define EFF_O_H
 
 #include "hashlist.h"
@@ -94,8 +94,8 @@ public:
 	HashNodeClass<EffectClass *> Node;			// +0x04 ClientClass::EffectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x20 (its +0x10BC: the time)  // NAME 2: what it holds
 	unsigned StartTime;									// +0x24  // NAME 2: what it holds
-	unsigned Duration;									// +0x28 (-1: infinite)  // NAME 3: effect.ini's 'Duration'
-	unsigned CycleTime;									// +0x2C  // NAME 3: effect.ini's 'CycleTime'
+	unsigned Duration;									// +0x28 (-1: infinite)  // NAME 2 builder: effect.ini's 'Duration'
+	unsigned CycleTime;									// +0x2C  // NAME 2 builder: effect.ini's 'CycleTime'
 	unsigned ID;										// +0x30 the list's key  // NAME 2: what it is
 	char *Unknown34;									// +0x34 (nstrdup; the SFX name)
 	AudibleSoundClass *Unknown38;						// +0x38 (the sound playing)
@@ -104,15 +104,15 @@ public:
 	int Unknown44;										// +0x44 (TriggerSFXMaxElapsedTime)
 	unsigned Unknown48;									// +0x48 (the next trigger time)
 	SceneClass *Scene;									// +0x4C (Unknown_6E74B0's; the derived effects pass it to their render object's Add, RenderObjClass slot +0x34)  // NAME 2: what RenderObjClass::Add takes
-	CameraClass *Camera;								// +0x50  // NAME 3: 0x6E6AD0's FAIL_IF '!Camera'
-	int StartLinkID;									// +0x54 (-1: none)  // NAME 3: effect.ini's 'StartLinkID'
-	int NextLinkID;										// +0x58 (-1: none)  // NAME 3: effect.ini's 'NextLinkID'
+	CameraClass *Camera;								// +0x50  // NAME 2 builder: 0x6E6AD0's FAIL_IF '!Camera'
+	int StartLinkID;									// +0x54 (-1: none)  // NAME 2 builder: effect.ini's 'StartLinkID'
+	int NextLinkID;										// +0x58 (-1: none)  // NAME 2 builder: effect.ini's 'NextLinkID'
 	EffectClass *StartLink;						// +0x5C  // NAME 2: the effect StartLinkID makes
 	EffectClass *NextLink;						// +0x60  // NAME 2: the effect NextLinkID makes
 	int Unknown64;										// +0x64
-	float Scale;										// +0x68 (1; passed to the linked effects)  // NAME 3: the effect packets' Scale
-	Vector3 HSVShift;									// +0x6C (passed to the linked effects)  // NAME 3: the effect packets' HSVShift
-	float Speedup;										// +0x78 (1; passed to the linked effects)  // NAME 3: the effect packets' Speedup
+	float Scale;										// +0x68 (1; passed to the linked effects)  // NAME 2 builder: the effect packets' Scale
+	Vector3 HSVShift;									// +0x6C (passed to the linked effects)  // NAME 2 builder: the effect packets' HSVShift
+	float Speedup;										// +0x78 (1; passed to the linked effects)  // NAME 2 builder: the effect packets' Speedup
 	union {
 		unsigned Flags;									// +0x7C  // NAME 2: what it holds
 		struct {
@@ -160,7 +160,7 @@ public:
 	void Unknown_6E7810(int game_id, const LegoIdentifierClass &lego);	// 0x6E7810 (no caller)  // NAME 1 [game_id, lego]: what it sets
 	void Unknown_6E7AA0();								// 0x6E7AA0 (the transform from the source's model: FAIL_IF '!SourceObject')
 
-	ClientObjectClass *SourceObject;					// +0x80  // NAME 3: 0x6E7AA0's FAIL_IF '!SourceObject'
+	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E7AA0's FAIL_IF '!SourceObject'
 	DataNode<UnknownAF0DD0Class *> SourceNode;	// +0x84 (vtable 0xAF0DDC; its value +0x90)  // NAME 2: SourceObject's watch node
 	Matrix3D Transform;									// +0x94  // NAME 2: what it holds
 	LegoIdentifierClass SourceLego;						// +0xC4  // NAME 2: what it holds
@@ -190,14 +190,14 @@ public:
 	void Unknown_6E8F80();								// 0x6E8F80 (SourcePosition from the source: FAIL_IF '!SourceObject')
 	void Unknown_6E9190();								// 0x6E9190 (FAIL_IF '!TargetObject')
 
-	ClientObjectClass *SourceObject;					// +0x80  // NAME 3: 0x6E8F80's FAIL_IF '!SourceObject'
-	ClientObjectClass *TargetObject;					// +0x84  // NAME 3: 0x6E9190's FAIL_IF '!TargetObject'
+	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E8F80's FAIL_IF '!SourceObject'
+	ClientObjectClass *TargetObject;					// +0x84  // NAME 2 builder: 0x6E9190's FAIL_IF '!TargetObject'
 	DataNode<UnknownAF0DD0Class *> SourceNode;	// +0x88 (vtable 0xAF0DDC)  // NAME 2: SourceObject's watch node
 	DataNode<UnknownAF0DD0Class *> TargetNode;	// +0x98 (vtable 0xAF0DDC)  // NAME 2: TargetObject's watch node
 	Vector3 SourcePosition;								// +0xA8  // NAME 2: what it holds
 	Vector3 TargetPosition;								// +0xB4  // NAME 2: what it holds
-	Vector3 TargetOffset;								// +0xC0  // NAME 3: the effect packets' TargetOffset
-	LegoIdentifierClass SourceLego;						// +0xCC  // NAME 3: the effect packets' SourceLego
+	Vector3 TargetOffset;								// +0xC0  // NAME 2 builder: the effect packets' TargetOffset
+	LegoIdentifierClass SourceLego;						// +0xCC  // NAME 2 builder: the effect packets' SourceLego
 };
 
 // A unary end that tracks its source from the start (vtable 0xB000F0, 0xD8 bytes, constructor 0x6E9230; a

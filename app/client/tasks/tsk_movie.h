@@ -15,14 +15,14 @@
 #pragma once
 #endif
 
-#ifndef TSK_MOVIE_H  // NAME 3 [tsk_movie.h]: header name assumed from the client's tsk_movie.cpp
+#ifndef TSK_MOVIE_H  // NAME 2 d24 [tsk_movie.h]: header name assumed from the client's tsk_movie.cpp
 #define TSK_MOVIE_H
 
 #include <string>
 #include <vector>
 #include "..\..\kernel\kernel.h"
 
-class MovieTaskClass : public KernelTaskClass		// NAME 3: after tsk_movie.cpp and LoginTaskClass (D24)
+class MovieTaskClass : public KernelTaskClass		// NAME 2 d24: after tsk_movie.cpp and LoginTaskClass (D24)
 {
 public:
 	MovieTaskClass();									// 0x76BF40

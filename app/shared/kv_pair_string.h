@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __KV_PAIR_STRING_H  // NAME 3 [kv_pair_string.h]: header name assumed from the client's kv_pair_string.cpp
+#ifndef __KV_PAIR_STRING_H  // NAME 2 d24 [kv_pair_string.h]: header name assumed from the client's kv_pair_string.cpp
 #define __KV_PAIR_STRING_H
 
 #include "kv_pair.h"
@@ -36,7 +36,7 @@ public:
 	virtual bool Is_Changed() const;												// +0x14 0x4B83D0
 	virtual void Update_Saved();													// +0x18 0x4B8450
 
-	StringValueClass *Accessor;		// +0x0C  // NAME 3: after the assert's parameter accessor (kv_pair_string.cpp)
+	StringValueClass *Accessor;		// +0x0C  // NAME 2 builder: after the assert's parameter accessor (kv_pair_string.cpp)
 	char *Unknown10;					// +0x10 the saved value (strdup)
 };
 

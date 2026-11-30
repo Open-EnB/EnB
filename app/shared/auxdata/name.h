@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __NAME_H  // NAME 3 [name.h]: header name assumed from the client's name.cpp
+#ifndef __NAME_H  // NAME 2 d24 [name.h]: header name assumed from the client's name.cpp
 #define __NAME_H
 
 #include "permstr.h"

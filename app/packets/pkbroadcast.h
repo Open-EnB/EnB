@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKBROADCAST_H  // NAME 3 [pkbroadcast.h]: by convention from its class BroadcastPacketClass (thunk order) and its place in retail's object order (between the avatar packets and pkcameracontrol)
+#ifndef PKBROADCAST_H  // NAME 2 d24 [pkbroadcast.h]: by convention from its class BroadcastPacketClass (thunk order) and its place in retail's object order (between the avatar packets and pkcameracontrol)
 #define PKBROADCAST_H
 
 #include "pk.h"
@@ -30,8 +30,8 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x877F80
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x877D20
 
-	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 3: the client's Print text 'String='
-	short Size;	// +0x10  // NAME 3: the client's Print text 'Size='
+	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
+	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
 	int Unknown14;	// +0x14 (in network order: Get(int &) / Add(const int &); not printed)
 };
 

@@ -15,9 +15,9 @@ public:
 	UIOptionCheckClass(SpaceClientClass *client, int page, bool mode);	// 0x5C9910 (deleting 0x5C9990)  // NAME 1 [client, page, mode]: what it does with them
 	virtual ~UIOptionCheckClass();						// 0x5C99C0
 	virtual void Unknown_54();							// +0x54 0x5C9A50 ('opt03a': the buttons 'exit', 'ok', 'cancel', the 12 checks, Escape)
-	virtual void Activate();							// +0x58 0x5C9C00 (the checks from the options, then the base's, when not Active)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5C9C00 (the checks from the options, then the base's, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5C9CE0 (InterfaceClass's when Active)
-	virtual bool Process_Input(int key);					// +0x68 0x5C9D00 (1 exit; 2 ok: 0x5C9F20; 3 cancel; 5-16 the checks)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5C9D00 (1 exit; 2 ok: 0x5C9F20; 3 cancel; 5-16 the checks)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5C9E40(bool on);						// 0x5C9E40 (every gadget's slot +0x40; nothing calls it)  // NAME 1 [on]: GadgetClass's
 	void Unknown_5C9EB0();								// 0x5C9EB0 (the checks from the options; inlined into 0x5C9C00)
 	void Unknown_5C9F20();								// 0x5C9F20 (the checks into the options, saved; page 0: the chat panel's 0x5689D0)

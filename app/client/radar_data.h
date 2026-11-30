@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __RADAR_DATA_H  // NAME 3 [radar_data.h]: header name assumed from the client's radar_data.cpp
+#ifndef __RADAR_DATA_H  // NAME 2 d24 [radar_data.h]: header name assumed from the client's radar_data.cpp
 #define __RADAR_DATA_H
 
 #include "co_data.h"

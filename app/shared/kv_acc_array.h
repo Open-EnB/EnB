@@ -25,7 +25,7 @@
 #include <string.h>
 
 // vtable 0xAEBA6C (float), 0x20 bytes
-template<class T> class KVArrayAccessorClass : public StringValueClass  // NAME 3: by convention (D24) from kv_acc_array.h
+template<class T> class KVArrayAccessorClass : public StringValueClass  // NAME 2 d24: by convention (D24) from kv_acc_array.h
 {
 public:
 	KVArrayAccessorClass(T *array, unsigned int capacity, char separator) :

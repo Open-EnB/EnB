@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PK_SUB_PARTS_H  // NAME 3 [pk_sub_parts.h]: by convention from the client's pk_sub_parts.cpp (D24)
+#ifndef PK_SUB_PARTS_H  // NAME 2 d24 [pk_sub_parts.h]: by convention from the client's pk_sub_parts.cpp (D24)
 #define PK_SUB_PARTS_H
 
 #include "pk.h"
@@ -45,7 +45,7 @@ public:
 	int Get_Count();	// 0x875A40  // NAME 2: what it returns
 	const SubPartStruct &Get(unsigned int index);	// 0x875A80 (an empty one out of range)  // NAME 2: what it returns
 
-	int GameID;	// +0x0C (network order)  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
 	int Channel;	// +0x10 (UnknownPacketBaseClass::Unknown_14 of the game id; -1 when received)  // NAME 2: Get_Channel returns it
 	std::vector<SubPartStruct> SubParts;	// +0x14  // NAME 5: the client's assert 'index >= SubParts.size()'
 };

@@ -1,17 +1,17 @@
 // Earth & Beyond client (reconstruction): app\shared\selector.h, the selectors that pick entries from a list of
 // chances (the client's app\shared\selector.cpp per its asserts; this header's name is provisional, NAME 3). Laid out
 // from the factory 0x49FB70 and the three tables 0xAEA9C0 / 0xAEA9D0 / 0xAEA9E8. Notes at the end of selector.cpp.
-#ifndef SELECTOR_H  // NAME 3 [selector.h]: provisional header name for selector.cpp
+#ifndef SELECTOR_H  // NAME 2 builder [selector.h]: provisional header name for selector.cpp
 #define SELECTOR_H
 
 #include <vector>
 
 // What every selector does (4 bytes: the table only). It declares no destructor: each kind's table holds its own
 // in slot +0x08, and the kinds' constructors and destructors store only their own table (0x49FC90, 0x4A0640).
-class SelectorClass	// NAME 3: Westwood style (D24) after the client's selector.cpp
+class SelectorClass	// NAME 2 d24: Westwood style (D24) after the client's selector.cpp
 {
 	public:
-		enum SelectorType {	// NAME 3: the numbers 0x49FAB0 passes to 0x49FB70 for 'Dependent', 'Independent', 'Counted'
+		enum SelectorType {	// NAME 2 builder: the numbers 0x49FAB0 passes to 0x49FB70 for 'Dependent', 'Independent', 'Counted'
 			DEPENDENT = 0,
 			INDEPENDENT,
 			COUNTED

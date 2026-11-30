@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGEADD_H  // NAME 3 [pkgeadd.h]: by convention from its class GameEditorAddPacketClass (thunk order) and its place in retail's object order (before pkgeaset)
+#ifndef PKGEADD_H  // NAME 2 d24 [pkgeadd.h]: by convention from its class GameEditorAddPacketClass (thunk order) and its place in retail's object order (before pkgeaset)
 #define PKGEADD_H
 
 #include "..\pk.h"
@@ -28,9 +28,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x85D9F0
 	virtual int Print(char *buffer, int len);	// +0x10 0x85DA10
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	int Type;	// +0x10  // NAME 3: the client's Print text 'Type='
-	float Radius;	// +0x14  // NAME 3: the client's Print text 'Radius='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	int Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='
+	float Radius;	// +0x14  // NAME 2 gen: the client's Print text 'Radius='
 };
 
 #endif

@@ -153,7 +153,7 @@
 // ------------------------------------------------------------------------- the compounds
 
 // vtable 0xB00CD8 (e.g. Ship.Shake)
-// NAME 4: Net-7 AuxShake confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ShipShake
+// NAME 2 net7: Net-7 AuxShake confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# ShipShake
 class DeltaShakeClass : public DeltaContainer
 {
 public:
@@ -357,7 +357,7 @@ public:
 
 
 // vtable 0xB01F74 (e.g. Ship.BuffArray.N.Elements.N)
-// NAME 4: Net-7 AuxElement confirmed by structure (Net-7 Construct 5 = ours; the element of AuxElements (Net-7 sizes that 4, the client 5); C# fields = ours (same names, same order)); C# BuffElement
+// NAME 2 net7: Net-7 AuxElement confirmed by structure (Net-7 Construct 5 = ours; the element of AuxElements (Net-7 sizes that 4, the client 5); C# fields = ours (same names, same order)); C# BuffElement
 class DeltaElementClass : public DeltaContainer
 {
 public:
@@ -371,7 +371,7 @@ public:
 };
 
 // vtable 0xB01EBC: DeltaDerivedItemArrayClass<DeltaElementClass> on DeltaItemArrayClass<DeltaElementClass> (vtable 0xB01F18) with a vtable and per-class global of its own (e.g. Ship.BuffArray.N.Elements): the client builds the base, then stores the two
-// NAME 3: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5)
+// NAME 2 net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5)
 typedef DeltaDerivedItemArrayClass<DeltaElementClass> DeltaElementsClass;
 
 
@@ -388,7 +388,7 @@ typedef DeltaDerivedItemArrayClass<DeltaElementClass> DeltaElementsClass;
 
 
 // vtable 0xB01E60 (e.g. Ship.BuffArray.N)
-// NAME 4: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff
+// NAME 2 net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff
 class DeltaBuffClass : public DeltaContainer
 {
 public:
@@ -419,7 +419,7 @@ public:
 };
 
 // vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffClass> on DeltaItemArrayClass<DeltaBuffClass> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
-// NAME 3: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15)
+// NAME 2 net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15)
 typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 
@@ -437,7 +437,7 @@ typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
 
 
 // vtable 0xB00AB0 (e.g. Ship.BaseStats)
-// NAME 4: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
+// NAME 2 net7: Net-7 AuxStats confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 15 children = ours); C# ShipStats
 class DeltaStatsClass : public DeltaContainer
 {
 public:
@@ -498,7 +498,7 @@ public:
 };
 
 // vtable 0xB0094C, constructor 0x6F66E0
-// NAME 3: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours)
+// NAME 2 d24: the client's root string "Ship", Westwood XxxClass (D24); structure = Net-7 AuxShipIndex / C# ShipObject (C# fields = ours (same names, same order); Net-7 Construct 58 children = ours)
 class DeltaShipClass : public UnknownRootClass
 {
 public:
@@ -570,7 +570,7 @@ public:
 };
 
 // vtable 0xB01610, constructor 0x6FBDA0
-// NAME 3: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Component", Westwood XxxClass (D24); structure = C# ComponentObject (C# fields = ours (same names, same order))
 class DeltaComponentClass : public UnknownRootClass
 {
 public:
@@ -580,7 +580,7 @@ public:
 };
 
 // vtable 0xB00FB0, constructor 0x6F9870
-// NAME 3: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Light", Westwood XxxClass (D24); structure = C# LightObject (C# fields = ours (same names, same order))
 class DeltaLightClass : public UnknownRootClass
 {
 public:
@@ -597,7 +597,7 @@ public:
 
 #ifndef __AUX_ROOTS_DECORATION_H
 // vtable 0xB01064, constructor 0x6F9C30
-// NAME 3: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
 class DeltaDecorationClass : public UnknownRootClass
 {
 public:
@@ -609,7 +609,7 @@ public:
 };
 #endif
 // vtable 0xB010C0, constructor 0x6F9ED0
-// NAME 3: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours)
+// NAME 2 d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours)
 class DeltaHarvestableClass : public UnknownRootClass
 {
 public:
@@ -940,7 +940,7 @@ public:
 
 
 // vtable 0xB008F0
-// NAME 3: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours)
+// NAME 2 d24: the client's root string "Hulk", Westwood XxxClass (D24); structure = Net-7 AuxHulkIndex / C# HulkObject (C# fields = ours (same names, same order); Net-7 Construct 8 children = ours)
 class DeltaHulkClass : public UnknownRootClass
 {
 public:
@@ -989,7 +989,7 @@ public:
 };
 
 // vtable 0xB00894
-// NAME 3: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Planet", Westwood XxxClass (D24); structure = C# PlanetObject (C# fields = ours (same names, same order))
 class DeltaPlanetClass : public UnknownRootClass
 {
 public:
@@ -1009,7 +1009,7 @@ public:
 };
 
 // vtable 0xB00838
-// NAME 3: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order))
 class DeltaStarbaseClass : public UnknownRootClass
 {
 public:
@@ -1029,7 +1029,7 @@ public:
 };
 
 // vtable 0xB007DC
-// NAME 3: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Stargate", Westwood XxxClass (D24); structure = C# StargateObject (C# fields = ours (same names, same order))
 class DeltaStargateClass : public UnknownRootClass
 {
 public:

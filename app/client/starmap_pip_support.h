@@ -13,14 +13,14 @@
 #pragma once
 #endif
 
-#ifndef __STARMAP_PIP_SUPPORT_H  // NAME 3 [starmap_pip_support.h]: header name assumed from the client's starmap_pip_support.cpp
+#ifndef __STARMAP_PIP_SUPPORT_H  // NAME 2 d24 [starmap_pip_support.h]: header name assumed from the client's starmap_pip_support.cpp
 #define __STARMAP_PIP_SUPPORT_H
 
 #include "always.h"
 #include "vector2.h"
 #include "..\shared\unknown_466920.h"	// Unknown_466920Class (constructor 0x466920)
 
-class StarmapPipSupportClass : public Unknown_466920Class  // NAME 3: class-from-file (D24) for app\client\starmap_pip_support.cpp
+class StarmapPipSupportClass : public Unknown_466920Class  // NAME 2 d24: class-from-file (D24) for app\client\starmap_pip_support.cpp
 {
 public:
 	StarmapPipSupportClass();							// 0x7C3AC0

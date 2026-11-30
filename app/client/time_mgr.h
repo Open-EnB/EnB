@@ -16,7 +16,7 @@
 
 #include <time.h>
 
-class TimeMgrClass	// NAME 3: D24, the client's file time_mgr.cpp
+class TimeMgrClass	// NAME 2 d24: D24, the client's file time_mgr.cpp
 {
 public:
 	TimeMgrClass() : Time(0), Dirty(true), Result(false) {}

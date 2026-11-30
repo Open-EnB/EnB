@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef LINEBOX_H  // NAME 3 [linebox.h]: the header of linebox.cpp
+#ifndef LINEBOX_H  // NAME 2 d24 [linebox.h]: the header of linebox.cpp
 #define LINEBOX_H
 
 #include "..\..\ww3d2\rendobj.h"

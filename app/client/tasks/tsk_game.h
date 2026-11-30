@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef TSK_GAME_H  // NAME 3 [tsk_game.h]: header name assumed from the client's tsk_game.cpp
+#ifndef TSK_GAME_H  // NAME 2 d24 [tsk_game.h]: header name assumed from the client's tsk_game.cpp
 #define TSK_GAME_H
 
 #include "..\..\kernel\kernel.h"
@@ -26,7 +26,7 @@
 class ConnectionClass;
 class SpaceClientClass;
 
-class ClientTaskClass : public KernelTaskClass		// NAME 3: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24)
+class ClientTaskClass : public KernelTaskClass		// NAME 2 d24: the client's 'ClientTask' (its profile label) in LoginTaskClass's form (D24)
 {
 public:
 	enum {

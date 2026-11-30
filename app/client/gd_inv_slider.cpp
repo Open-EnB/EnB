@@ -7,7 +7,7 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 // inv_data.cpp's inventory, as this file calls it (as ui_inv.cpp declares it)
-class InvDataClass : public SlotDataClass	// NAME 3: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
+class InvDataClass : public SlotDataClass	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
 {
 public:
 	InvDataClass(int inv_type, SpaceClientClass *client);		// 0x688410 (0x18C bytes)  // NAME 1 [inv_type, client]: what 0x59FA00 passes
@@ -126,7 +126,7 @@ void GadgetInvSlider::Unknown_66A4E0(SlotDataEventDataChange *event, SlotDataCla
 
 	FAIL_IF(!event) return;
 	switch (event->Value) {
-		case 2: Set_Value(Get_Value(), true); break;	// NAME 3: override of the NAME 5 virtual
+		case 2: Set_Value(Get_Value(), true); break;	// NAME 2 d24: override of the NAME 5 virtual
 	}
 }
 

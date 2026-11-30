@@ -34,7 +34,7 @@ public:
 class UIScutProxyGadgetClass : public RObjProxyGadgetClass  // NAME 1: neutral (D10): after ui_scut.cpp, its maker
 {
 public:
-	UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx);	// 0x66C9C0 (ui_scut.cpp's 0x610F80: the bar, its 'bttn_%d_%02d' model, the layer, 0x55, the button)  // NAME 3 [owner]: the assert's 'Owner'; NAME 1 [robj, layer, mask]: the base's; NAME 3 [bttn_idx]: 0x611BD0's asserts
+	UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx);	// 0x66C9C0 (ui_scut.cpp's 0x610F80: the bar, its 'bttn_%d_%02d' model, the layer, 0x55, the button)  // NAME 2 builder [owner]: the assert's 'Owner'; NAME 1 [robj, layer, mask]: the base's; NAME 2 builder [bttn_idx]: 0x611BD0's asserts
 	virtual ~UIScutProxyGadgetClass();									// +0x00 0x66CA60 (deleting 0x66CA30)
 	virtual UIScutProxyGadgetClass *As_UIScutProxyGadget() { return(this); }						// +0x14 0x66CA10 (inline; itself: 'are you a shortcut button')
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66CA80 (the base's; bit 0 makes this the bar's active shortcut, bit 2 clears it)  // NAME 1 [event, x, y, mask]: the base's
@@ -43,8 +43,8 @@ public:
 	void Unknown_66CB50();												// 0x66CB50 (ui_scut.cpp's 0x612430, every frame: the target's slot +0x84 with this button)
 	static bool Can_Be_Shortcut(GadgetClass *gadget);					// 0x66CB80 (no caller: a model gadget with a model that is no shortcut button)  // NAME 2: what it answers; NAME 1 [gadget]: neutral
 
-	UIScutBarClass *Owner;												// +0x78 (G_ASSERT 'ActiveShortcut->Owner == this' l.904 of ui_scut.cpp)  // NAME 3: the assert's
-	int BttnIdx;														// +0x7C (the button on the bar: 0x66CB20 passes it as 0x611BD0's bttn_idx)  // NAME 3: 0x611BD0's asserts' 'bttn_idx'
+	UIScutBarClass *Owner;												// +0x78 (G_ASSERT 'ActiveShortcut->Owner == this' l.904 of ui_scut.cpp)  // NAME 2 builder: the assert's
+	int BttnIdx;														// +0x7C (the button on the bar: 0x66CB20 passes it as 0x611BD0's bttn_idx)  // NAME 2 builder: 0x611BD0's asserts' 'bttn_idx'
 };
 
 #endif

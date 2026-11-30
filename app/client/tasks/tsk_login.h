@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef TSK_LOGIN_H  // NAME 3 [tsk_login.h]: header name assumed from the client's tsk_login.cpp
+#ifndef TSK_LOGIN_H  // NAME 2 d24 [tsk_login.h]: header name assumed from the client's tsk_login.cpp
 #define TSK_LOGIN_H
 
 #include "..\..\kernel\kernel.h"

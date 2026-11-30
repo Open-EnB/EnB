@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKDEBUG_H  // NAME 3 [pkdebug.h]: by convention from the client's pkdebug.cpp (D24)
+#ifndef PKDEBUG_H  // NAME 2 d24 [pkdebug.h]: by convention from the client's pkdebug.cpp (D24)
 #define PKDEBUG_H
 
 #include "pk.h"
@@ -29,9 +29,9 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8804E0
 	virtual int Print(char *buffer, int len);	// +0x10 0x880500
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int DebugIdx;	// +0x10 (DebugLabels' index: the Print text's 'Command')  // NAME 5: the client's assert 'DebugIdx >= 0 && DebugIdx < label_count'
-	int UserData;	// +0x14  // NAME 3: the client's Print text 'UserData='
+	int UserData;	// +0x14  // NAME 2 gen: the client's Print text 'UserData='
 };
 
 #endif

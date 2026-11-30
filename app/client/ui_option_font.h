@@ -36,10 +36,10 @@ public:
 	OptionFontInterface(SpaceClientClass *client, const char **font_names, const char **labels, const std::string &title);	// 0x5CC350 (deleting 0x5CC750; NULL-ended lists)  // NAME 1 [client, font_names, labels, title]: what it does with them
 	virtual ~OptionFontInterface();						// 0x5CC780
 	virtual void Unknown_54();							// +0x54 0x5CC9D0 ('opt04a': FAIL_IF 'FontNames.empty()'; the title, the buttons, the check box, the sliders, Escape)
-	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5CCFC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CCFE0 (ok: the fonts kept; else set back; the event sent)
 	virtual void Unknown_60();							// +0x60 0x5CD720 (empty)
-	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CD0C0 (1 exit, 2 ok, 3 cancel, 4 the defaults; 6-10 the sliders; 12 the check box)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_9C();							// +0x9C 0x5CD740 (the window moved: the sliders laid out again)
 
 	void Update_Slider(int index, bool init);			// 0x5CD780 (FAIL_IF '!::fontDatabase', '!slider': one slider and its text from the font shown)  // NAME 1 [Update_Slider, index, init]: what it does
@@ -50,7 +50,7 @@ public:
 	GadgetSlider *Sliders[OPTION_FONT_SLIDERS];			// +0xB4 (ids 6-10)  // NAME 2: what they are
 	RefCountPtr<RenderObjClass> Tracks[OPTION_FONT_SLIDERS];	// +0xC8 'track%02d'  // NAME 2: the sub-objects' names
 	RefCountPtr<FontSys> SliderText[OPTION_FONT_SLIDERS];	// +0xDC 'slider_text_opt_font_%02d'  // NAME 2: the styles' names
-	std::vector<std::string> FontNames;					// +0xF0 (the chat fonts)  // NAME 3: the FAIL_IF 'FontNames.empty()'
+	std::vector<std::string> FontNames;					// +0xF0 (the chat fonts)  // NAME 2 builder: the FAIL_IF 'FontNames.empty()'
 	std::vector<std::string> Labels;					// +0x100 (slider 0's text per font)  // NAME 2: what they are
 	std::string Title;									// +0x110 ('title_opt_font')  // NAME 2: what it is
 	std::vector<OptionFontSettingStruct> Settings;		// +0x120 (per font, as found)  // NAME 2: what they are

@@ -27,7 +27,7 @@ public:
 	void Unknown_49EA60();								// 0x49EA60: every observer told to detach, last first (inlined in the destructor)
 	void Unknown_49EAB0(void *event);					// 0x49EAB0: event to each observer, last first (ui_proc.cpp's 0x5DCCE0 passes { process, event, arg })  // NAME 1 [event]: neutral
 
-	DynamicVectorClass<ObserverClass *> Observers;		// +0x00  // NAME 3: the assert's 'Observers.Count()' (l.102)
+	DynamicVectorClass<ObserverClass *> Observers;		// +0x00  // NAME 2 builder: the assert's 'Observers.Count()' (l.102)
 };
 
 inline void ObserverClass::Unknown_04(ObserverSubjectClass *subject) { subject->Detach(this); }

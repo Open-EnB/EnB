@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (name PROVISIONAL, D137, from kv_encoder_base.cpp): see kv_encoder.cpp's notes.
 */
-#ifndef __KV_ENCODER_H	// NAME 3 [kv_encoder.h]: PROVISIONAL
+#ifndef __KV_ENCODER_H	// NAME 2 builder [kv_encoder.h]: PROVISIONAL
 #define __KV_ENCODER_H
 
 #include "auxdata\delta.h"

@@ -83,7 +83,7 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 
 // sound_manager.cpp's sound manager (the global 0xBE82A4), declared as far as the sound packets call it
-class SoundManagerClass	// NAME 3: class-from-file (D24) for app\client\sound_manager.cpp
+class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
 {
 public:
 	void Unknown_75AE30(const char *name, int channel);	// 0x75AE30 (CLIENT_SOUND 106, Queue set)  // NAME 1 [name, channel]: the packet's fields
@@ -100,7 +100,7 @@ extern SoundManagerClass *SoundManager;	// 0xBE82A4  // NAME 2: what it holds
 
 
 
-class GutterDataClass	// NAME 3: class-from-file (D24) for app\client\gutter_data.cpp
+class GutterDataClass	// NAME 2 d24: class-from-file (D24) for app\client\gutter_data.cpp
 {
 public:
 	bool Set_Click_Indicator(bool turn_on, class UIViewClass *view);	// 0x7B6040 (the click indicator 105): gutter_data.h's

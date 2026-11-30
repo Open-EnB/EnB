@@ -25,7 +25,7 @@ public:
 };
 
 // drag_slot_data.cpp's drag of a slot (SlotDataInterface's +0xA0), as this file calls it (as ui_inv.cpp declares it)
-class DragSlotDataClass	// NAME 3: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04();
@@ -34,7 +34,7 @@ public:
 	char Unknown04[0x18 - 0x04];
 	SlotDataRenderClass *Unknown18;						// +0x18 (the dragged slot's render)  // NAME 1: neutral (D10)
 	void Unknown_685500(int slot, int mode, bool arg);	// 0x685500 (drag_slot_data.cpp)  // NAME 1 [slot, mode, arg]: what 0x5A05B0 passes
-	int Get_Slot();										// 0x685610  // NAME 3: the assert 'from_slot != SlotDrag->Get_Slot()'
+	int Get_Slot();										// 0x685610  // NAME 2 builder: the assert 'from_slot != SlotDrag->Get_Slot()'
 };
 
 struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
@@ -46,11 +46,11 @@ struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x
 class UISkillInfoClass;
 
 // ui_slot_info.cpp's screen (SlotDataInterface's +0x9C), as far as this file calls it
-class UISlotInfoClass	// NAME 3: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Get_Name();
-	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 3: override of the NAME 5 virtual
+	virtual void Initialize(); virtual void Unknown_14(); virtual void Unknown_18(); virtual void Unknown_1C();	// NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
 	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C();
 	virtual void Unknown_40(); virtual void Unknown_44(); virtual void Unknown_48(); virtual void Unknown_4C();
@@ -63,7 +63,7 @@ public:
 };
 
 // ui_skill_info.cpp's window (0xCC bytes, 0x630280 makes it over UISlotInfoClass), as far as this file calls it
-class UISkillInfoClass : public UISlotInfoClass	// NAME 3: class-from-file (D24) for app\Client\ui_skill_info.cpp
+class UISkillInfoClass : public UISlotInfoClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_skill_info.cpp
 {
 public:
 	bool Unknown_62CA20(SlotDataGadget *gadget);	// 0x62CA20  // NAME 1 [gadget]: what 0x62D540 passes

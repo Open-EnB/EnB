@@ -3,11 +3,11 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\accel.h (the header's name by convention, D24, from accel.cpp).
 */
-#ifndef __ACCEL_H	// NAME 3 [accel.h]: by convention from accel.cpp (D24)
+#ifndef __ACCEL_H	// NAME 2 d24 [accel.h]: by convention from accel.cpp (D24)
 #define __ACCEL_H
 
 // A value that moves towards a target by Accel per unit of time
-class AccelClass	// NAME 3: the pair's type name "AccelClass" (kv_encoder.cpp's string)
+class AccelClass	// NAME 2 builder: the pair's type name "AccelClass" (kv_encoder.cpp's string)
 {
 public:
 	AccelClass();														// 0x498C10
@@ -26,9 +26,9 @@ public:
 	bool operator!=(const AccelClass &that) const;				// 0x499000
 
 	bool IsActive;															// +0x00 (accel.cpp's assert)
-	float Target;															// +0x04  // NAME 3: kv_encoder.cpp's key "Target"
-	float Accel;																// +0x08  // NAME 3: kv_encoder.cpp's key "Accel"
-	float Current;															// +0x0C  // NAME 3: kv_encoder.cpp's key "Current"
+	float Target;															// +0x04  // NAME 2 builder: kv_encoder.cpp's key "Target"
+	float Accel;																// +0x08  // NAME 2 builder: kv_encoder.cpp's key "Accel"
+	float Current;															// +0x0C  // NAME 2 builder: kv_encoder.cpp's key "Current"
 };
 
 char *Value_To_String(char *buf, int size, const AccelClass &value);	// 0x499070  // NAME 2: as strconv_lib's

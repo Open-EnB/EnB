@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_H  // NAME 3 [client.h]: header name assumed from the client's client.cpp
+#ifndef CLIENT_H  // NAME 2 d24 [client.h]: header name assumed from the client's client.cpp
 #define CLIENT_H
 
 #include "hashlist.h"
@@ -91,26 +91,26 @@ public:
 		const std::string &name, const std::string &m, const std::string &n);	// 0x831340  // NAME 1 [a..n]: the arguments are unknown  // NAME 2 [name]: 'Null Item'
 	~Unknown831340Class();								// 0x8316D0 (not virtual: delete calls it directly)
 
-	int Get_Item_Type() { return(ItemType); }			// (cpacket.cpp: ITEM_BASE 37's G_ASSERT 'ItemType == inode->Get()->Get_Item_Type()', l.1234)  // NAME 3: the assert's
-	const std::string &Get_Name() { return(Name); }		// (ITEM_BASE 37's G_ASSERT 'Name == inode->Get()->Get_Name()', l.1235)  // NAME 3: the assert's
+	int Get_Item_Type() { return(ItemType); }			// (cpacket.cpp: ITEM_BASE 37's G_ASSERT 'ItemType == inode->Get()->Get_Item_Type()', l.1234)  // NAME 2 builder: the assert's
+	const std::string &Get_Name() { return(Name); }		// (ITEM_BASE 37's G_ASSERT 'Name == inode->Get()->Get_Name()', l.1235)  // NAME 2 builder: the assert's
 
 	class TextureClass *Unknown_831840();				// 0x831840 (item_template.cpp): the icon's texture, else BLANK.TGA (inv_render.cpp's slot icons)
 
-	int ItemTemplateID;									// +0x00 the constructor's a (ITEM_BASE 37's ItemTemplateID; ClientClass's list key)  // NAME 3: the packet's Print text
-	int Category;										// +0x04 b  // NAME 3: ITEM_BASE 37's Print text 'Category='
-	int Subcategory;									// +0x08 c  // NAME 3: ITEM_BASE 37's Print text 'Subcategory='
-	int ItemType;										// +0x0C the constructor's g (ITEM_BASE 37 passes its ItemType)  // NAME 3: Get_Item_Type's
+	int ItemTemplateID;									// +0x00 the constructor's a (ITEM_BASE 37's ItemTemplateID; ClientClass's list key)  // NAME 2 builder: the packet's Print text
+	int Category;										// +0x04 b  // NAME 2 builder: ITEM_BASE 37's Print text 'Category='
+	int Subcategory;									// +0x08 c  // NAME 2 builder: ITEM_BASE 37's Print text 'Subcategory='
+	int ItemType;										// +0x0C the constructor's g (ITEM_BASE 37 passes its ItemType)  // NAME 2 builder: Get_Item_Type's
 	RenderObjClass *Icon;								// +0x10 a Bitmap2DObjClass of basset.ini's BASE-<f> 'Icon' (0 when f is -1)  // NAME 2: what it holds
-	std::string Name;									// +0x14 the constructor's name  // NAME 3: Get_Name's
+	std::string Name;									// +0x14 the constructor's name  // NAME 2 builder: Get_Name's
 	std::string Unknown24;								// +0x24 m (ITEM_BASE 37's Unknown30)
 	std::string Unknown34;								// +0x34 n (ITEM_BASE 37's Unknown40)
-	int GameBasset;										// +0x44 e  // NAME 3: ITEM_BASE 37's Print text 'GameBasset='
-	int TechLevel;										// +0x48 h  // NAME 3: ITEM_BASE 37's Print text 'TechLevel='
-	int Cost;											// +0x4C i  // NAME 3: ITEM_BASE 37's Print text 'Cost='
-	int MaxStack;										// +0x50 j  // NAME 3: ITEM_BASE 37's Print text 'MaxStack='
-	unsigned int EffectUsage;							// +0x54 k  // NAME 3: ITEM_BASE 37's Print text 'EffectUsage='
-	int Flags;											// +0x58 l  // NAME 3: ITEM_BASE 37's Print text 'Flags='
-	RefCountPtr<ItemInfoClass> Info;				// +0x5C d (a new one when d is empty)  // NAME 3: ITEM_BASE 37's FAIL_IF '!Info'
+	int GameBasset;										// +0x44 e  // NAME 2 builder: ITEM_BASE 37's Print text 'GameBasset='
+	int TechLevel;										// +0x48 h  // NAME 2 builder: ITEM_BASE 37's Print text 'TechLevel='
+	int Cost;											// +0x4C i  // NAME 2 builder: ITEM_BASE 37's Print text 'Cost='
+	int MaxStack;										// +0x50 j  // NAME 2 builder: ITEM_BASE 37's Print text 'MaxStack='
+	unsigned int EffectUsage;							// +0x54 k  // NAME 2 builder: ITEM_BASE 37's Print text 'EffectUsage='
+	int Flags;											// +0x58 l  // NAME 2 builder: ITEM_BASE 37's Print text 'Flags='
+	RefCountPtr<ItemInfoClass> Info;				// +0x5C d (a new one when d is empty)  // NAME 2 builder: ITEM_BASE 37's FAIL_IF '!Info'
 };
 
 // px.cpp's PxList (0x34 bytes, constructor 0x44BE90, destructor 0x44BF00; app\shared\px.h)
@@ -121,7 +121,7 @@ class PxList;
 
 // The 0x10-byte object at ClientClass +0x18 (constructor 0x763E00, destructor 0x763E30: between
 // proj_decal_manager.cpp and tsk_game.cpp; file unknown)
-class RSLRegistryClass	// NAME 3: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1)
+class RSLRegistryClass	// NAME 2 d24: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1)
 {
 public:
 	RSLRegistryClass();								// 0x763E00
@@ -134,7 +134,7 @@ public:
 };
 
 #pragma pack(push, 4)		// the client's layout: the vtable pointer isn't padded for Unknown10C0 (as tsk_game.h)
-class ClientClass		// NAME 3: class-from-file (D24) for client.cpp; the client names no class
+class ClientClass		// NAME 2 d24: class-from-file (D24) for client.cpp; the client names no class
 {
 public:
 	ClientClass();										// 0x726100
@@ -144,8 +144,8 @@ public:
 	virtual void Init() = 0;							// +0x00: ClientTaskClass::Init calls it once Kernel is set  // NAME 2: what SpaceClientClass's does
 	virtual void Shutdown() = 0;						// +0x04: ClientTaskClass::Shutdown  // NAME 2: what SpaceClientClass's does
 	virtual void Unknown_08() = 0;						// +0x08
-	virtual void Process_Packets() = 0;					// +0x0C (SpaceClientClass: 'SpaceClientClass::Process_Packets')  // NAME 3: SpaceClientClass's string names its override
-	virtual void Process_Messages() = 0;						// +0x10  // NAME 3: override of the NAME 5 virtual
+	virtual void Process_Packets() = 0;					// +0x0C (SpaceClientClass: 'SpaceClientClass::Process_Packets')  // NAME 2 builder: SpaceClientClass's string names its override
+	virtual void Process_Messages() = 0;						// +0x10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused) = 0;				// +0x14: ClientTaskClass::Sector, 0 .. 5  // NAME 2: what SpaceClientClass's does  // NAME 1 [focused]: Is_Focused()
 	virtual int As_Space_Client() { return(0); }			// +0x18 0x7268E0  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
 	virtual int Unknown_1C() { return(0); }				// +0x1C 0x726900
@@ -186,12 +186,12 @@ public:
 	bool Get_Objects_Changed();							// 0x728430: reads and clears ObjectsChanged  // NAME 2: what it does
 
 	int Unknown04;										// +0x04 (the constructor leaves it)
-	PxList *Px;											// +0x08  // NAME 3: px.cpp's
-	PxProcessList *PxProcess;							// +0x0C  // NAME 3: px_process.cpp's
+	PxList *Px;											// +0x08  // NAME 2 builder: px.cpp's
+	PxProcessList *PxProcess;							// +0x0C  // NAME 2 builder: px_process.cpp's
 	bool DebugMode;										// +0x10 (slots +0x38 / +0x3C, the DEBUG packet's user data)  // NAME 2: what it holds
 	bool Unknown11;										// +0x11 (Set_Avatar_ID's DEBUG packet's user data)
 	KernelClass *Kernel;								// +0x14 ClientTaskClass::Init sets it  // NAME 2: what it holds
-	RSLRegistryClass *RSLRegistry;					// +0x18  // NAME 3: mclient.cpp's G_ASSERT 'RSLRegistry' (l.83)
+	RSLRegistryClass *RSLRegistry;					// +0x18  // NAME 2 builder: mclient.cpp's G_ASSERT 'RSLRegistry' (l.83)
 	HashListClass<ClientObjectClass *> ObjectList;		// +0x1C (the assert's name)
 	HashListClass<EffectClass *> EffectList;		// +0x444  // NAME 2: what it holds
 	HashListClass<Unknown86CRecordClass *> Unknown86CList;	// +0x86C

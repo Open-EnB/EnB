@@ -38,7 +38,7 @@
 #pragma once
 #endif
 
-#ifndef CORDCON_H  // NAME 3 [cordcon.h]: header name assumed from the client's cordcon.cpp
+#ifndef CORDCON_H  // NAME 2 d24 [cordcon.h]: header name assumed from the client's cordcon.cpp
 #define CORDCON_H
 
 #include <vector>

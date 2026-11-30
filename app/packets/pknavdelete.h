@@ -30,11 +30,11 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x89EBF0
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x89E980
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	float Signature;	// +0x10  // NAME 3: the client's Print text 'Signature='
-	bool PlayerHasVisited;	// +0x14  // NAME 3: the client's Print text 'PlayerHasVisited='
-	int NavType;	// +0x18 (-1 by default)  // NAME 3: the client's Print text 'NavType='
-	bool IsHuge;	// +0x1C  // NAME 3: the client's Print text 'IsHuge='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	float Signature;	// +0x10  // NAME 2 gen: the client's Print text 'Signature='
+	bool PlayerHasVisited;	// +0x14  // NAME 2 gen: the client's Print text 'PlayerHasVisited='
+	int NavType;	// +0x18 (-1 by default)  // NAME 2 gen: the client's Print text 'NavType='
+	bool IsHuge;	// +0x1C  // NAME 2 gen: the client's Print text 'IsHuge='
 	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -50,7 +50,7 @@ public:
 	virtual int Print(char *buffer, int len);	// +0x10 0x89EEC0
 	virtual int Get_Channel() { return(Unknown10); }	// +0x18 0x89ECE0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int Unknown10;	// +0x10
 };
 

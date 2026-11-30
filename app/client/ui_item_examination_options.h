@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef UI_ITEM_EXAMINATION_OPTIONS_H  // NAME 3 [ui_item_examination_options.h]: header name assumed from the client's ui_item_examination_options.cpp
+#ifndef UI_ITEM_EXAMINATION_OPTIONS_H  // NAME 2 d24 [ui_item_examination_options.h]: header name assumed from the client's ui_item_examination_options.cpp
 #define UI_ITEM_EXAMINATION_OPTIONS_H
 
 #include "dynamic_window_vertical.h"
@@ -34,9 +34,9 @@ public:
 	virtual ~ItemOptionObject();												// +0x04 0x5362F0 (deleting 0x5362C0)
 
 protected:
-	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 3 [event]: the FAIL_IF's
+	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 2 builder [event]: the FAIL_IF's
 
-	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 [Option]: the FAIL_IF's '!Option'
+	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 2 builder [Option]: the FAIL_IF's '!Option'
 	GadgetCollectionInterface *Listener;													// +0x68 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
 	DynamicElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 1 [Gadget]: what it holds
 	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 1 [Toggle]: what it holds

@@ -18,7 +18,7 @@
 #pragma once
 #endif
 
-#ifndef __ATTRIB_DIR_H  // NAME 3 [attrib_dir.h]: header name assumed from the client's attrib_dir.cpp
+#ifndef __ATTRIB_DIR_H  // NAME 2 d24 [attrib_dir.h]: header name assumed from the client's attrib_dir.cpp
 #define __ATTRIB_DIR_H
 
 #include <float.h>

@@ -29,11 +29,11 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x895E60
 	virtual int Print(char *buffer, int len);	// +0x10 0x895E80
 
-	int ID;	// +0x0C  // NAME 3: the client's Print text 'ID='
-	int State;	// +0x10  // NAME 3: the client's Print text 'State='
-	char BoolVal;	// +0x14  // NAME 3: the client's Print text 'BoolVal='
-	char Inventory;	// +0x15  // NAME 3: the client's Print text 'Inventory='
-	char Slot;	// +0x16  // NAME 3: the client's Print text 'Slot='
+	int ID;	// +0x0C  // NAME 2 gen: the client's Print text 'ID='
+	int State;	// +0x10  // NAME 2 gen: the client's Print text 'State='
+	char BoolVal;	// +0x14  // NAME 2 gen: the client's Print text 'BoolVal='
+	char Inventory;	// +0x15  // NAME 2 gen: the client's Print text 'Inventory='
+	char Slot;	// +0x16  // NAME 2 gen: the client's Print text 'Slot='
 	char Unknown17[0x1];	// +0x17
 };
 

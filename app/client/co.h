@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __CO_H  // NAME 3 [co.h]: header name assumed from the client's co.cpp
+#ifndef __CO_H  // NAME 2 d24 [co.h]: header name assumed from the client's co.cpp
 #define __CO_H
 
 #include "hashlist.h"
@@ -164,7 +164,7 @@ public:
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
 // the delete, CREATE 4 calls +0x04 with the BaseAsset, CREATE_ATTACHMENT 74 calls +0x0C), the decal system's
 // 0xB006F4 at +0x4C (its slot +0x00 the thunk 0x709E90, +0x10 the inline Generate_Decal_Id 0x6F2C90)
-class ClientObjectClass : public UnknownB02C90Class, public MultiFixedPoolDecalSystemClass		// NAME 3: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable
+class ClientObjectClass : public UnknownB02C90Class, public MultiFixedPoolDecalSystemClass		// NAME 2 builder: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable
 {
 public:
 	ClientObjectClass(ClientClass *client, int type, int id);	// 0x6F2820 (CREATE 4 passes its SpaceClientClass, the packet's Type and GameID)  // NAME 2 [client, type, id]: what CREATE passes  // NAME 5: thunk order probable, binary.md 5.11
@@ -218,7 +218,7 @@ public:
 	bool Unknown_6F5A10();
 	bool Unknown_6F5A40();
 	bool Unknown_6F5A60();
-	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 4: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
+	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 2 builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
 	bool Unknown_6F5AB0();
 	bool Unknown_6F5AD0();
 	bool Unknown_6F5AF0();
@@ -276,14 +276,14 @@ public:
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80
-	char *AuxData;										// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461)  // NAME 3: the FAIL_IF's name
+	char *AuxData;										// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461)  // NAME 2 builder: the FAIL_IF's name
 	Unknown8CClass *Unknown8C;							// +0x8C (the destructor deletes it)
-	unsigned GameID;									// +0x90  // NAME 3: Get_Game_ID's
+	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds
 	char Unknown95[0x98 - 0x95];						// +0x95
 	PositionalStateClass *PositionalState;							// +0x98 (the constructor's new)  // NAME 5: emote_data.cpp's FAIL_IF text 0xBA147C '!Peek_Client_Object()->PositionalState'
 	float Radius;										// +0x9C 1.0f (slot +0x34 0x6F3BA0 sets it from 0x6F39F0's radius; 0x6FED30's sphere radius without a model)  // NAME 2: what it holds
-	float RadiusAdjust;									// +0xA0 (0x6F39F0: cbasset.ini's RadiusAdjust)  // NAME 3: the INI key
+	float RadiusAdjust;									// +0xA0 (0x6F39F0: cbasset.ini's RadiusAdjust)  // NAME 2 builder: the INI key
 	float Scale;										// +0xA4 1.0f (co.cpp's FAIL_IF 'Scale <= 0.0f', l.331)
 	int BaseAsset;										// +0xA8 -1 (CREATE 4 and CHANGE_BASE_ASSET 38 store the packet's BaseAsset; 0x6F39F0's 'BASE-%d' number; D121)
 	RenderObjClass *RenderObject;						// +0xAC (cpacket.cpp's render-state handlers: Class_ID, then rs_track.cpp's methods): co.cpp's G_ASSERT 'RenderObject != 0', l.361

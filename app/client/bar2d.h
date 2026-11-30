@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef BAR2D_H  // NAME 3 [bar2d.h]: the header of bar2d.cpp
+#ifndef BAR2D_H  // NAME 2 d24 [bar2d.h]: the header of bar2d.cpp
 #define BAR2D_H
 
 #include "..\..\ww3d2\dynamesh.h"

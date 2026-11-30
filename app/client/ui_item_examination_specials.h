@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef UI_ITEM_EXAMINATION_SPECIALS_H  // NAME 4 [ui_item_examination_specials.h]: assumed from the window section 'ITEM_EXAMINATION_SPECIALS' (interim, D137)
+#ifndef UI_ITEM_EXAMINATION_SPECIALS_H  // NAME 2 d24 [ui_item_examination_specials.h]: assumed from the window section 'ITEM_EXAMINATION_SPECIALS' (interim, D137)
 #define UI_ITEM_EXAMINATION_SPECIALS_H
 
 #include "dynamic_window_vertical.h"

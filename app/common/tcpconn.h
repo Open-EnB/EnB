@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef TCPCONN_H  // NAME 3 [tcpconn.h]: header name assumed from the client's tcpconn.cpp
+#ifndef TCPCONN_H  // NAME 2 d24 [tcpconn.h]: header name assumed from the client's tcpconn.cpp
 #define TCPCONN_H
 
 #include "connect.h"

@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __LINEARBU_H  // NAME 3 [linearbu.h]: header name assumed from the client's linearbu.cpp
+#ifndef __LINEARBU_H  // NAME 2 d24 [linearbu.h]: header name assumed from the client's linearbu.cpp
 #define __LINEARBU_H
 
 class LinearBuffer  // NAME 5: thunk order A, binary.md 5.11
@@ -46,10 +46,10 @@ public:
 
 	char *Buffer;					// +0x00  // NAME 2: describes what it does
 	int Unknown04;				// +0x04 not set by the constructors
-	int Size;						// +0x08 the bytes of data  // NAME 3: after the assert's parameter size (linearbu.cpp)
-	int Capacity;					// +0x0C the bytes allocated  // NAME 3: after the assert's parameter capacity (linearbu.cpp)
+	int Size;						// +0x08 the bytes of data  // NAME 2 builder: after the assert's parameter size (linearbu.cpp)
+	int Capacity;					// +0x0C the bytes allocated  // NAME 2 builder: after the assert's parameter capacity (linearbu.cpp)
 	int GrowBy;						// +0x10  // NAME 2: describes what it does
-	int Pos;							// +0x14  // NAME 3: after the assert's parameter pos (linearbu.cpp)
+	int Pos;							// +0x14  // NAME 2 builder: after the assert's parameter pos (linearbu.cpp)
 	bool OwnsBuffer;				// +0x18 Buffer is deleted with the buffer  // NAME 2: describes what it does
 };
 

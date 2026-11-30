@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef AVATAR_DESC_H  // NAME 3 [avatar_desc.h]: header name assumed from the client's avatar_desc.cpp
+#ifndef AVATAR_DESC_H  // NAME 2 d24 [avatar_desc.h]: header name assumed from the client's avatar_desc.cpp
 #define AVATAR_DESC_H
 
 #include "unknown_packetdata.h"

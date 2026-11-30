@@ -30,8 +30,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A4460
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A4480
 
-	float Min;	// +0x0C  // NAME 3: the client's Print text 'Min='
-	float Max;	// +0x10  // NAME 3: the client's Print text 'Max='
+	float Min;	// +0x0C  // NAME 2 gen: the client's Print text 'Min='
+	float Max;	// +0x10  // NAME 2 gen: the client's Print text 'Max='
 };
 
 // opcode 43 (0x002B, SET_BBOX): vtable 0xB0B9E8, constructor 0x8A4580, 0x1C bytes
@@ -45,8 +45,8 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x8A46F0
 	virtual int Print(char *buffer, int len);	// +0x10 0x8A4710
 
-	Vector2 XMin;	// +0x0C  // NAME 3: the client's Print text 'XMin='
-	Vector2 XMax;	// +0x14  // NAME 3: the client's Print text 'XMax='
+	Vector2 XMin;	// +0x0C  // NAME 2 gen: the client's Print text 'XMin='
+	Vector2 XMax;	// +0x14  // NAME 2 gen: the client's Print text 'XMax='
 };
 
 #endif

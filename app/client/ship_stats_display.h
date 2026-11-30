@@ -15,7 +15,7 @@ class FontSys;
 // The ship's statistics (0xCC bytes, no table; ui_pda_equip.cpp makes it over its 'tsi07a' mesh and deletes it): one
 // text per field (the mesh's named font styles 'HullStrength' .. 'ResistPsionic') and one change arrow per field ('ud00'
 // .. 'ud14', textured up, down or as it was against the value last kept)
-class ShipStatsDisplayClass	// NAME 3: class-from-file (D24) for app\Client\ship_stats_display.cpp
+class ShipStatsDisplayClass	// NAME 2 d24: class-from-file (D24) for app\Client\ship_stats_display.cpp
 {
 public:
 	enum { NUM_FIELDS = 15 };							// NAME 1: SSDC::NUM_SHIP_DISPLAY_FIELDS's value (the FAIL_IF text)

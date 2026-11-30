@@ -28,7 +28,7 @@
 
 // One cached definition and its users (12 bytes)
 template <class T>
-struct DefinitionRefCount  // NAME 3: from the client's 'drc->RefCount'
+struct DefinitionRefCount  // NAME 2 builder: from the client's 'drc->RefCount'
 {
 	DefinitionRefCount(T *definition) : Definition(definition), RefCount(0), Unknown08(false) {}
 
@@ -39,7 +39,7 @@ struct DefinitionRefCount  // NAME 3: from the client's 'drc->RefCount'
 
 // The cache (0x24 bytes; vtable slots: Delete_This, the destructor, Create, Destroy)
 template <class T>
-class DefinitionManagerClass : public RefCountClass  // NAME 3: by convention (D24) from the client's definition_manager.h
+class DefinitionManagerClass : public RefCountClass  // NAME 2 d24: by convention (D24) from the client's definition_manager.h
 {
 public:
 	typedef std::hash_map<std::string, DefinitionRefCount<T> *> DefinitionMap;

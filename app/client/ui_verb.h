@@ -4,7 +4,7 @@
 #pragma once
 #endif
 
-#ifndef UI_VERB_H  // NAME 3: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C)
+#ifndef UI_VERB_H  // NAME 2 d24: the header of ui_verb.cpp (the client's __FILE__ 0xB8C43C)
 #define UI_VERB_H
 
 #include <set>
@@ -42,10 +42,10 @@ public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
 	virtual ~VerbInterface();								// 0x658280 (deleting 0x658250)
 	virtual void Unknown_54();							// 0x6583B0
-	virtual void Activate();							// 0x6583D0 (only when not active)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x6583D0 (only when not active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x6583F0 (only when active)
 	virtual void Unknown_60();							// 0x658410
-	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Client_Object(ClientObjectClass *object);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_Watch_0C() { Set_Client_Object(NULL); }	// second base's +0x0C 0x658220
 

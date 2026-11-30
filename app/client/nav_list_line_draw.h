@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __NAV_LIST_LINE_DRAW_H  // NAME 3 [nav_list_line_draw.h]: header name assumed from the client's nav_list_line_draw.cpp
+#ifndef __NAV_LIST_LINE_DRAW_H  // NAME 2 d24 [nav_list_line_draw.h]: header name assumed from the client's nav_list_line_draw.cpp
 #define __NAV_LIST_LINE_DRAW_H
 
 #include <vector>
@@ -29,7 +29,7 @@ class ClientObjectClass;
 class NavigationListClass;
 class NavigationListBuilder;
 
-class NavListLineDrawClass  // NAME 3: class-from-file (D24) for app\client\nav_list_line_draw.cpp
+class NavListLineDrawClass  // NAME 2 d24: class-from-file (D24) for app\client\nav_list_line_draw.cpp
 {
 public:
 	NavListLineDrawClass(SpaceClientClass *client, float width, int sort, const Vector3 &color, float opacity);	// 0x7B97F0  // NAME 1 [width, sort, color, opacity]: what 0x7B99C0 hands the lines (0x466920's arguments, +0x108)
@@ -38,11 +38,11 @@ public:
 	void Unknown_7B9CD0();								// 0x7B9CD0 (the lines out of the scene and released; StarmapPIPClass 0x7C2D30)
 	void Unknown_7B9DC0(int index);						// 0x7B9DC0 (FAIL_IF '!Client' l.137, '!sdata' l.149; G_ASSERTs l.172-210; StarmapPIPClass 0x7C0910)  // NAME 1 [index]: the list's Index that 0x7C0910 passes
 
-	SpaceClientClass *Client;									// +0x00  // NAME 3: 0x7B9DC0's FAIL_IF '!Client'
+	SpaceClientClass *Client;									// +0x00  // NAME 2 builder: 0x7B9DC0's FAIL_IF '!Client'
 	ClientObjectClass *Unknown04;						// +0x04 (0x7B99C0's avatar; 0x7B9CD0 clears it; 0x7B9DC0 draws only with it set)
 	NavigationListClass *List;							// +0x08 (the constructor news it; 0x7B99C0 copies the path into it)  // NAME 2: what it holds
-	std::vector<RefCountPtr<Unknown_466920Class> > Lines;	// +0x0C (the lines: 0x7B9CD0 reads their +0x7C, the scene, directly)  // NAME 3: 0x7B9DC0's G_ASSERT 'line == Lines.end()'
-	int CurLine;										// +0x1C (0x7B99C0: the list's size, or 0)  // NAME 3: 0x7B9DC0's G_ASSERT 'lines_drawn < CurLine'
+	std::vector<RefCountPtr<Unknown_466920Class> > Lines;	// +0x0C (the lines: 0x7B9CD0 reads their +0x7C, the scene, directly)  // NAME 2 builder: 0x7B9DC0's G_ASSERT 'line == Lines.end()'
+	int CurLine;										// +0x1C (0x7B99C0: the list's size, or 0)  // NAME 2 builder: 0x7B9DC0's G_ASSERT 'lines_drawn < CurLine'
 	float Unknown20;									// +0x20 (0x7B9DC0 adds the frame time to it)
 	RefCountPtr<SceneClass> Scene;						// +0x24 (0x7B99C0's scene)  // NAME 2: what it holds
 	Vector3 Color;										// +0x28  // NAME 2: what the constructor's callers pass (green, red)

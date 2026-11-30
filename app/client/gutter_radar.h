@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef __GUTTER_RADAR_H  // NAME 3 [gutter_radar.h]: header name assumed from the client's gutter_radar.cpp
+#ifndef __GUTTER_RADAR_H  // NAME 2 d24 [gutter_radar.h]: header name assumed from the client's gutter_radar.cpp
 #define __GUTTER_RADAR_H
 
 #include "ref_ptr.h"
@@ -26,7 +26,7 @@ class TargetReticleClass;
 class MouseTargeting;
 class RadarSystemDataCacheClass;
 
-class GutterRadarClass	// NAME 3: class-from-file (D24) for gutter_radar.cpp
+class GutterRadarClass	// NAME 2 d24: class-from-file (D24) for gutter_radar.cpp
 {
 public:
 	GutterRadarClass(SpaceClientClass *client, const RefCountPtr<SimpleSceneClass> &scene);	// 0x7B6BD0  // NAME 2 [client, scene]: what it stores

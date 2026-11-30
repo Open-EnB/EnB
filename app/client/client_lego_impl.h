@@ -18,7 +18,7 @@
 #pragma once
 #endif
 
-#ifndef __CLIENT_LEGO_IMPL_H  // NAME 3 [client_lego_impl.h]: header name assumed from the client's client_lego_impl.cpp
+#ifndef __CLIENT_LEGO_IMPL_H  // NAME 2 d24 [client_lego_impl.h]: header name assumed from the client's client_lego_impl.cpp
 #define __CLIENT_LEGO_IMPL_H
 
 #include <string>
@@ -111,7 +111,7 @@ struct LegoChildStruct  // NAME 1 [LegoChildStruct]: neutral (D10): a child lego
 	RefCountPtr<LegoKnobClass> Knob;								// +0x04: the client's asserts '!knob'  // NAME 2: what it holds
 };
 
-class ClientLegoImplClass : public LegoClass, public LegoParentClass  // NAME 3 [ClientLegoImplClass]: by convention (D24) from the client's client_lego_impl.cpp
+class ClientLegoImplClass : public LegoClass, public LegoParentClass  // NAME 2 d24 [ClientLegoImplClass]: by convention (D24) from the client's client_lego_impl.cpp
 {
 public:
 	ClientLegoImplClass(const LegoIdentifierClass &id, int unknown);	// 0x729FC0  // NAME 1 [unknown]: neutral (D10)

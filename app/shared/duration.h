@@ -22,7 +22,7 @@
 #include <limits.h>
 #include "g_assert.h"
 
-template<int UNIT> class DurationTemplateClass  // NAME 3: by convention (D24) from the client's file duration.h (D37)
+template<int UNIT> class DurationTemplateClass  // NAME 2 d24: by convention (D24) from the client's file duration.h (D37)
 {
 public:
 	DurationTemplateClass() {}
@@ -215,7 +215,7 @@ typedef DurationTemplateClass<60000> MinutesClass;		// NAME 2: the unit (" minut
 typedef DurationTemplateClass<3600000> HoursClass;		// NAME 2: the unit (" hour")
 typedef DurationTemplateClass<86400000> DaysClass;		// NAME 2: the unit (" day")
 
-class DurationClass : public MillisecondsClass  // NAME 3: by convention (D24) from the client's file duration.h (D37)
+class DurationClass : public MillisecondsClass  // NAME 2 d24: by convention (D24) from the client's file duration.h (D37)
 {
 public:
 	DurationClass() {}

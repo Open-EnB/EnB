@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef CHARVIEW_H  // NAME 3 [charview.h]: the header of charview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\charview.cpp')
+#ifndef CHARVIEW_H  // NAME 2 d24 [charview.h]: the header of charview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\charview.cpp')
 #define CHARVIEW_H
 
 #include "sclient.h"
@@ -42,7 +42,7 @@ class EnvironmentMapManagerClass;		// sclient.cpp's: env_map_manager.cpp's 'envm
 
 // The view's modes (+0x1AC): the FAIL_IF 'mode < CHARACTER_POPUP_MESSAGE || mode >= CHARACTER_LASTVIEWMODE' (0x67A370)
 // and the screens 0x679160 makes for them
-enum CharacterViewModeType	// NAME 1 [CharacterViewModeType]: neutral (D10); NAME 3 [CHARACTER_POPUP_MESSAGE, CHARACTER_LASTVIEWMODE]: the FAIL_IF's
+enum CharacterViewModeType	// NAME 1 [CharacterViewModeType]: neutral (D10); NAME 2 builder [CHARACTER_POPUP_MESSAGE, CHARACTER_LASTVIEWMODE]: the FAIL_IF's
 {
 	CHARACTER_POPUP_MESSAGE = 0,						// 0x5DB670's screen
 	CHARACTER_LASTVIEWMODE = 15
@@ -129,8 +129,8 @@ public:
 	void Unknown_67B390(int race, int profession);		// 0x67B390 (the cached male and female avatars of +0x3B8 onto the platform)  // NAME 1 [race, profession]: the cache's indices
 	void Unknown_67B750();								// 0x67B750 (the lights of +0x3A8 released)
 	void Unknown_67BB90();								// 0x67BB90 (the lights of +0x3B0 released)
-	void Unknown_67C200(Vector2 *offsets, int size, int which);	// 0x67C200 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets out)  // NAME 3 [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
-	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets in)  // NAME 3 [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
+	void Unknown_67C200(Vector2 *offsets, int size, int which);	// 0x67C200 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets out)  // NAME 2 builder [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
+	void Unknown_67C270(const Vector2 *offsets, int size, int which);	// 0x67C270 (FAIL_IF 'size > MAX_OFFSET': +0x400's offsets in)  // NAME 2 builder [size]: the FAIL_IF's; NAME 1 [offsets, which]: neutral
 	void Unknown_67C2E0(Vector2 *out, int index);		// 0x67C2E0 (+0x4A0)  // NAME 1 [out, index]: neutral
 	void Unknown_67C310(const Vector2 *in, int index);	// 0x67C310 (+0x4A0)  // NAME 1 [in, index]: neutral
 	void Unknown_67C340(Vector3 *out, int index);		// 0x67C340 (+0x4B0)  // NAME 1 [out, index]: neutral
@@ -165,8 +165,8 @@ public:
 	CameraClass *Unknown080;							// +0x80 (rendered after the 3-D scene, with +0x84)
 	SimpleSceneClass *Unknown084;						// +0x84
 	AvatarDescriptionClass Unknown088;							// +0x88
-	AvatarClass *AvatarRObj;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 3: the assert's
-	AvatarClass *NarratorRObj;				// +0x198 (0x67A6C0's G_ASSERT 'NarratorRObj')  // NAME 3: the assert's
+	AvatarClass *AvatarRObj;				// +0x194 (0x67A440's G_ASSERT 'AvatarRObj')  // NAME 2 builder: the assert's
+	AvatarClass *NarratorRObj;				// +0x198 (0x67A6C0's G_ASSERT 'NarratorRObj')  // NAME 2 builder: the assert's
 	bool Unknown19C;									// +0x19C
 	bool Unknown19D;									// +0x19D
 	bool Unknown19E;									// +0x19E
@@ -175,7 +175,7 @@ public:
 	int Mode;											// +0x1AC (0x67A370's FAIL_IF 'mode')  // NAME 2: the FAIL_IF's
 	int Unknown1B0;										// +0x1B0 the mode before (0x622180's screen tests it for 5)
 	InterfaceClass *Unknown1B4;							// +0x1B4 the mode's screen (0x679160)
-	RenderObjClass *ViewRObjs[5];						// +0x1B8 (0x67AB20's G_ASSERT 'ViewRObjs[type]'; +0x1C8 has the 'platform' bone)  // NAME 3: the assert's
+	RenderObjClass *ViewRObjs[5];						// +0x1B8 (0x67AB20's G_ASSERT 'ViewRObjs[type]'; +0x1C8 has the 'platform' bone)  // NAME 2 builder: the assert's
 	bool Unknown1CC[5];									// +0x1CC (tsk_login.cpp sets [1]..[4]; 0x67A250 clears them)
 	CharacterViewUnknown1D4Struct Unknown1D4[5];		// +0x1D4
 	AudibleSoundClass *Unknown224;						// +0x224 'fe_music.mp3'

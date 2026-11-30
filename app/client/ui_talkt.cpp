@@ -28,7 +28,7 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
 
@@ -54,11 +54,11 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 
 
-enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_SKILL = 8, BTTN_TRADE = 9, TALK_TREE_QUIT = -26 };	// NAME 3 [BTTN_MORE]: the FAIL_IF's; NAME 1 [the others]: neutral
+enum { NPC_LINE_COUNT = 6, ANSWER_COUNT = 5, BTTN_EXIT = 6, BTTN_MORE = 7, BTTN_SKILL = 8, BTTN_TRADE = 9, TALK_TREE_QUIT = -26 };	// NAME 2 builder [BTTN_MORE]: the FAIL_IF's; NAME 1 [the others]: neutral
 
 static const char *Unknown_B8BBC4[] = { "TLI00A", "TLI02A", NULL };	// 0xB8BBC4: the meshes by Mode  // NAME 1: neutral (D10)
 
-inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 3: the FAIL_IF's
+inline bool Quit_Talk_Tree(int action) { return(action < 0); }	// NAME 2 builder: the FAIL_IF's
 inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1: neutral (D10): a codeless layer
 inline void Unknown_Clear1(std::vector<TalkTreeResponseStruct> &responses) { responses.clear(); }	// NAME 1: neutral (D10): a codeless layer
 inline void Unknown_Clear(std::vector<TalkTreeResponseStruct> &responses) { Unknown_Clear1(responses); }	// NAME 1: neutral (D10): a codeless layer

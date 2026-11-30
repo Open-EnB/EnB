@@ -58,7 +58,7 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 #include "ww3d.h"										// WW3D::Get_Frame_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, read inline)
 
-#define NUM_SITES 6										// NAME 3: the G_ASSERT's
+#define NUM_SITES 6										// NAME 2 builder: the G_ASSERT's
 
 #include "ui_popupmsg.h"	// the end screen (Unknown5DB670InterfaceClass)
 

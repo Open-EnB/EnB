@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef CHAT_DEFS_H  // NAME 3 [chat_defs.h]: header name assumed from the client's chat_defs.cpp
+#ifndef CHAT_DEFS_H  // NAME 2 d24 [chat_defs.h]: header name assumed from the client's chat_defs.cpp
 #define CHAT_DEFS_H
 
 // The event names are the table's own strings (0xBA8FB8 ..), the enumerators' names stringised.

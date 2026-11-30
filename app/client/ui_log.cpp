@@ -25,7 +25,7 @@ class LineDisplayClientClass  // NAME 1: neutral (D10)
 public:
 	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
 	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 3: ui_manu.cpp's FAIL_IF's
+	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
 // The text gadgets' flags 0x40 and 4 (textgadg.h's run 0xB08C90-0xB08CC4)
@@ -49,9 +49,9 @@ public:
 	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)
 	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)
-	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Previous_Page();								// 0x5AB9E0  // NAME 2: what it does
 	void Next_Page();									// 0x5AB8B0  // NAME 2: what it does
 	void Insert_Date();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 2: what it does

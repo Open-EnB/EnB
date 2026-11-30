@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef ENV_MAP_MANAGER_H  // NAME 3 [env_map_manager.h]: beside the client's env_map_manager.cpp
+#ifndef ENV_MAP_MANAGER_H  // NAME 2 builder [env_map_manager.h]: beside the client's env_map_manager.cpp
 #define ENV_MAP_MANAGER_H
 
 #include <string>
@@ -36,7 +36,7 @@ public:
 	RefCountPtr<SurfaceClass> Surface;					// +0x10 (the assert's 'BaseGridTextures.back().Surface')
 };
 
-class EnvironmentMapManagerClass	// NAME 3: by convention (D24) from the client's env_map_manager.cpp
+class EnvironmentMapManagerClass	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp
 {
 public:
 	EnvironmentMapManagerClass() : Unknown10(2) {}

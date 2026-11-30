@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __ATTRIB_DIR_COLLECTIVE_H  // NAME 3 [attrib_dir_collective.h]: header name assumed from the client's attrib_dir_collective.cpp
+#ifndef __ATTRIB_DIR_COLLECTIVE_H  // NAME 2 d24 [attrib_dir_collective.h]: header name assumed from the client's attrib_dir_collective.cpp
 #define __ATTRIB_DIR_COLLECTIVE_H
 
 #include <vector>
@@ -103,7 +103,7 @@ public:
 
 
 // Several directories' attributes combined into one directory's (0x48 bytes)
-class AttribDirCollective  // NAME 3: by convention (D24) from the client's attrib_dir_collective.cpp
+class AttribDirCollective  // NAME 2 d24: by convention (D24) from the client's attrib_dir_collective.cpp
 {
 public:
 	// A member attribute's destination: its name in Dir and the value function (0x14 bytes)

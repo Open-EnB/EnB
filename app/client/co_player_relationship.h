@@ -9,7 +9,7 @@
 #pragma once
 #endif
 
-#ifndef __CO_PLAYER_RELATIONSHIP_H  // NAME 3 [co_player_relationship.h]: header name assumed from the client's co_player_relationship.cpp
+#ifndef __CO_PLAYER_RELATIONSHIP_H  // NAME 2 d24 [co_player_relationship.h]: header name assumed from the client's co_player_relationship.cpp
 #define __CO_PLAYER_RELATIONSHIP_H
 
 #include "vector3.h"
@@ -36,10 +36,10 @@ struct GutterColorSetStruct	// NAME 2: what it holds
 	GutterColorSetStruct(INISection *section);	// 0x70A010
 	void Read_Color(INISection *section, const std::basic_string<char, std::char_traits<char>, std::allocator<char> > &name, GutterColorStruct &color);	// 0x70A2E0 (ecx unused)  // NAME 2: what it does
 
-	GutterColorStruct Target;	// +0x00  // NAME 3: the ini name 'Target'
-	GutterColorStruct Mouse;	// +0x18  // NAME 3: the ini name 'Mouse'
-	GutterColorStruct NotTarget;	// +0x30  // NAME 3: the ini name 'NotTarget'
-	GutterColorStruct JumpStart;	// +0x48  // NAME 3: the ini name 'JumpStart'
+	GutterColorStruct Target;	// +0x00  // NAME 2 builder: the ini name 'Target'
+	GutterColorStruct Mouse;	// +0x18  // NAME 2 builder: the ini name 'Mouse'
+	GutterColorStruct NotTarget;	// +0x30  // NAME 2 builder: the ini name 'NotTarget'
+	GutterColorStruct JumpStart;	// +0x48  // NAME 2 builder: the ini name 'JumpStart'
 };
 
 GutterColorSetStruct Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70B0A0 (radar_data.cpp)  // NAME 1 [Unknown_70B0A0]: the gutter colours of an object

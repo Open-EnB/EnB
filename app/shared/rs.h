@@ -21,9 +21,9 @@ class RenderStateListClass;
 
 
 // the flag groups rs.cpp's asserts name (0x458370-0x458460)
-#define RS_MUTABLE_FLAG_MASK	0x300										// NAME 3 [RS_MUTABLE_FLAG_MASK]: the asserts' text
-#define RS_THREAD_FLAG_MASK		0x3000										// NAME 3 [RS_THREAD_FLAG_MASK]: the asserts' text (the loader thread's bits 12 / 13)
-#define RS_DATA_PRESENT			9											// NAME 3 [RS_DATA_PRESENT]: rs_robj.cpp's assert text (Test_Flag(RS_DATA_PRESENT): bit 9, 0x200, set with the model)
+#define RS_MUTABLE_FLAG_MASK	0x300										// NAME 2 builder [RS_MUTABLE_FLAG_MASK]: the asserts' text
+#define RS_THREAD_FLAG_MASK		0x3000										// NAME 2 builder [RS_THREAD_FLAG_MASK]: the asserts' text (the loader thread's bits 12 / 13)
+#define RS_DATA_PRESENT			9											// NAME 2 builder [RS_DATA_PRESENT]: rs_robj.cpp's assert text (Test_Flag(RS_DATA_PRESENT): bit 9, 0x200, set with the model)
 
 // rs.cpp's render state, declared as far as rs.cpp and rs_track.cpp use it
 class RenderStateClass : public Node<RenderStateClass *>	// NAME 2: rs_track.cpp's assert names State and Get_Render_State_List()

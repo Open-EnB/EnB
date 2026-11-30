@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef UI_HDAMG_H  // NAME 3 [ui_hdamg.h]: the header of ui_hdamg.cpp
+#ifndef UI_HDAMG_H  // NAME 2 d24 [ui_hdamg.h]: the header of ui_hdamg.cpp
 #define UI_HDAMG_H
 
 #include "..\shared\accel.h"

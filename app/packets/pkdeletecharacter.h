@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKDELETECHARACTER_H  // NAME 3 [pkdeletecharacter.h]: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter)
+#ifndef PKDELETECHARACTER_H  // NAME 2 d24 [pkdeletecharacter.h]: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter)
 #define PKDELETECHARACTER_H
 
 #include "pk.h"

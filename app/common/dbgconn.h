@@ -16,7 +16,7 @@
 #endif
 
 #ifndef DBGCONN_H
-#define DBGCONN_H	// NAME 3: a .h paired with the client's dbgconn.cpp (D24)
+#define DBGCONN_H	// NAME 2 d24: a .h paired with the client's dbgconn.cpp (D24)
 
 #include "connect.h"
 #include "average.h"

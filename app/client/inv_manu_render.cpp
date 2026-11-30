@@ -11,8 +11,8 @@
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830)
 class Unknown831340Class { public: class TextureClass *Unknown_831840(); char Unknown00[0x14]; std::string Name; char Unknown24[0x48 - 0x24]; int TechLevel; };	// client.h's item template (item_template.cpp), as far as this file reads it
 typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
-class InvDataClass { public: Unknown688830Class *Unknown_688830(); Unknown688830Class *Unknown_688850(); };	// NAME 3: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
-class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual InvDataClass *Unknown_10(); };	// NAME 3: slot_data_render.h's
+class InvDataClass { public: Unknown688830Class *Unknown_688830(); Unknown688830Class *Unknown_688850(); };	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
+class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual InvDataClass *Unknown_10(); };	// NAME 2 builder: slot_data_render.h's
 // ro_funcs.cpp's
 void Unknown_496730(RenderObjClass *robj, int a, bool b);	void Unknown_496AE0(RenderObjClass *robj, bool a);	bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// NAME 1: neutral (D10); NAME 1 [robj, a, b, c]: neutral
 const char *Get_Roman_Numeral(int value);	// inv_render.cpp's

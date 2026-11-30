@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef CIRCBUFF_H  // NAME 3 [circbuff.h]: header name assumed from the client's circbuff.cpp
+#ifndef CIRCBUFF_H  // NAME 2 d24 [circbuff.h]: header name assumed from the client's circbuff.cpp
 #define CIRCBUFF_H
 
 class CircularBufferClass  // NAME 5: thunk order A, binary.md 5.11

@@ -15,7 +15,7 @@
 #include "aux_roots_types.h"
 
 // vtable 0xB01064, constructor 0x6F9C30
-// NAME 3: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
+// NAME 2 d24: the client's root string "Decoration", Westwood XxxClass (D24); structure = C# DecorationObject (C# fields = ours (same names, same order))
 class DeltaDecorationClass : public UnknownRootClass
 {
 public:

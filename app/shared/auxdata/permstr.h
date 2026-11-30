@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __PERMSTR_H  // NAME 3 [permstr.h]: header name assumed from the client's permstr.cpp
+#ifndef __PERMSTR_H  // NAME 2 d24 [permstr.h]: header name assumed from the client's permstr.cpp
 #define __PERMSTR_H
 
 class PermString

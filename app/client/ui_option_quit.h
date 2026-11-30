@@ -13,9 +13,9 @@ public:
 	UIOptionQuitClass(SpaceClientClass *client, bool mode);		// 0x5CE700 (deleting 0x5CE770)  // NAME 1 [client, mode]: what it does with them
 	virtual ~UIOptionQuitClass();						// 0x5CE7A0
 	virtual void Unknown_54();							// +0x54 0x5CE830 ('opt02a': the five buttons, the texts; Escape, Q, C, L)
-	virtual void Activate();							// +0x58 0x5CE9C0 (the base's, then 0x5CECB0, when not Active)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5CE9C0 (the base's, then 0x5CECB0, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5CEAE0 (InterfaceClass's when Active)
-	virtual bool Process_Input(int key);					// +0x68 0x5CEB00 (1 exit; 2 cancel: the chat panel's page 1 unless Mode; 3-5 the options saved and SpaceClientClass's 0x74BB50: desktop, character select, login)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5CEB00 (1 exit; 2 cancel: the chat panel's page 1 unless Mode; 3-5 the options saved and SpaceClientClass's 0x74BB50: desktop, character select, login)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5CEC30 (InterfaceClass's and 0x5CECB0 when the view changes)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5CEC70(bool on);						// 0x5CEC70 (every button's slot +0x40; nothing calls it)  // NAME 1 [on]: GadgetClass's
 	void Unknown_5CECB0();								// 0x5CECB0 (the text 'Note_opt02a' hidden by SpaceClientClass's 0x744B60; inlined into 0x5CE9C0)

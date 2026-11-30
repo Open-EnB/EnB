@@ -25,7 +25,7 @@ struct InterfaceUnknown64EntryStruct  // NAME 1: neutral (D10)
 {
 	GadgetClass *Gadget;		// +0x00 (slot +0x54 onto the view's manager; slot +0x5C its id, the key)
 	int Data;					// +0x04 (non-zero: a key record pushed with it)
-	UIViewClass *View;			// +0x08 (FAIL_IF '!View')  // NAME 3: the FAIL_IF's
+	UIViewClass *View;			// +0x08 (FAIL_IF '!View')  // NAME 2 builder: the FAIL_IF's
 	bool Active;				// +0x0C  // NAME 1: describes what it gates
 	bool Unknown0D;				// +0x0D
 	InterfaceUnknown64EntryStruct(GadgetClass *gadget, int data, UIViewClass *view, bool active, bool unknown);	// 0x686920

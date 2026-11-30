@@ -16,7 +16,7 @@ public:
 	~UIManuUnknownC0Class();							// 0x5B7430
 	void Unknown_5B74A0();								// 0x5B74A0 (no callers: every button and sub-object shown)
 	void Unknown_5B74F0(bool on);						// 0x5B74F0: hidden at once (true), else faded out  // NAME 1 [on]: neutral
-	void Unknown_5B7570(bool *disabled, int primary, int category);	// 0x5B7570 (0x5B2230: the window's +0x98C and the first two picks; the icons, then faded in)  // NAME 3 [primary, category]: the asserts'; NAME 1 [disabled]: neutral
+	void Unknown_5B7570(bool *disabled, int primary, int category);	// 0x5B7570 (0x5B2230: the window's +0x98C and the first two picks; the icons, then faded in)  // NAME 2 builder [primary, category]: the asserts'; NAME 1 [disabled]: neutral
 	void Unknown_5B7880();								// 0x5B7880: one step of the fade (ui_manu.cpp's slot +0x60)
 
 	ButtonGadgetClass *Gadgets[5];						// +0x00 (slot +0x60: picked)  // NAME 2: what it holds

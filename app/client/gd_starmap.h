@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef GD_STARMAP_H  // NAME 3 [gd_starmap.h]: header name assumed from the client's gd_starmap.cpp
+#ifndef GD_STARMAP_H  // NAME 2 d24 [gd_starmap.h]: header name assumed from the client's gd_starmap.cpp
 #define GD_STARMAP_H
 
 #include "gd_pip_scene.h"
@@ -32,7 +32,7 @@ public:
 	void Unknown_7B4C50();								// 0x7B4C50 (the first button's drag: the map panned by the pointer's move)
 	void Unknown_7B4D80();								// 0x7B4D80 (FAIL_IF '!StarmapPIP' l.193: the second button's drag, the zoom by its vertical move)
 
-	StarmapPIPClass *StarmapPIP;						// +0x4C (G_ASSERT 'StarmapPIP')  // NAME 3: the asserts'
+	StarmapPIPClass *StarmapPIP;						// +0x4C (G_ASSERT 'StarmapPIP')  // NAME 2 builder: the asserts'
 };
 
 #endif

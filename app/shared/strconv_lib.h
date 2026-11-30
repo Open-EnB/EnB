@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#ifndef __STRCONV_LIB_H  // NAME 3 [strconv_lib.h]: header name assumed from the client's strconv_lib.cpp (D57)
+#ifndef __STRCONV_LIB_H  // NAME 2 d24 [strconv_lib.h]: header name assumed from the client's strconv_lib.cpp (D57)
 #define __STRCONV_LIB_H
 
 char *Value_To_String(char *buf, int size, bool value);					// 0x4A30A0 ("true" / "false")  // NAME 2: describes what it does

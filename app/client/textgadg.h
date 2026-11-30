@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __TEXTGADG_H  // NAME 3 [textgadg.h]: header name assumed from the client's textgadg.cpp
+#ifndef __TEXTGADG_H  // NAME 2 d24 [textgadg.h]: header name assumed from the client's textgadg.cpp
 #define __TEXTGADG_H
 
 #include "gadget.h"
@@ -47,7 +47,7 @@ public:
 	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Unknown_74(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 1 [on]: neutral
 
-	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 3 [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
+	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 2 builder [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
 	void Set_Text(const char *text, bool append);						// 0x6AA570  // NAME 2: what it does; NAME 1 [text, append]: neutral
 	void Unknown_6AA5F0();												// 0x6AA5F0 (Hidden gets a star per character; no caller: inlined in 0x6AA340)
 	int Get_Text_Length();												// 0x6AA690  // NAME 2: what it does
@@ -73,12 +73,12 @@ public:
 	UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 5 [string_name]: the assert's; NAME 1 [iface, length, model, flags, chars]: what ui_login.cpp passes (chars: StringEditClass's)
 	virtual ~UnknownTextGadgetClass();											// +0x00 0x6AAB60 (deleting 0x6AAB30)
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 1 [layer]: what the windows pass
-	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 3: override of the NAME 5 virtual
+	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 1 [on]: neutral
 
 	void Unknown_6AAD10();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)
 	void Set_Unknown58(float scale) { Unknown58 = scale; Changed = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)
-	static char *Unknown_6AB190(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)  // NAME 3 [pwidth, cp]: the asserts'; NAME 1 [string, font]: neutral
+	static char *Unknown_6AB190(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)  // NAME 2 builder [pwidth, cp]: the asserts'; NAME 1 [string, font]: neutral
 
 	RefCountPtr<FontSys> Text;									// +0x44 (0x4E8 bytes, 0x6D47C0: string_name's style on the model)  // NAME 2: what it draws
 	RefCountPtr<RenderObjClass> Model;									// +0x48  // NAME 2: the constructor's model

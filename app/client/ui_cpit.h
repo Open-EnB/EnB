@@ -109,13 +109,13 @@ public:
 	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();							// 0x57F1B0 (the main view's 0x5141E0 / 0x514220)
 	virtual void Unknown_60();							// 0x581670
-	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 1 [key]: the base's  // NAME 3: override of the NAME 5 virtual
-	virtual void Unknown_70(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 [manager]: the FAIL_IF's
-	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)  // NAME 3 [manager]: the FAIL_IF's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 1 [key]: the base's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Unknown_70(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 2 builder [manager]: the FAIL_IF's
+	virtual void Set_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)  // NAME 2 builder [manager]: the FAIL_IF's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x57F010  // NAME 1 [view, arg]: the base's
 	void Unknown_581CE0(InterfaceClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 1 [ui]: what it compares
 	void Unknown_581E60();								// 0x581E60 (FAIL_IF '!current_target' l.1188)
-	void Unknown_581F90(ClientObjectClass *hulk);		// 0x581F90 (cpacket.cpp: LOOT_HULK_PERMISSION 140; FAIL_IFs l.1194 / 1197, G_ASSERT 'HulkUI' l.1208)  // NAME 3 [hulk]: the FAIL_IF's
+	void Unknown_581F90(ClientObjectClass *hulk);		// 0x581F90 (cpacket.cpp: LOOT_HULK_PERMISSION 140; FAIL_IFs l.1194 / 1197, G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder [hulk]: the FAIL_IF's
 	void Unknown_582070();								// 0x582070: the hulk let go
 	void Unknown_5820C0(bool on);						// 0x5820C0 (cpacket.cpp: OPEN_INTERFACE 102 passes UIChange == 0; G_ASSERTs l.1227 / 1229)  // NAME 1 [on]: what the handler passes
 	void Unknown_5821C0(ClientObjectClass *avatar);		// 0x5821C0 (slot +0x60 passes the avatar)  // NAME 1 [avatar]: what it gets
@@ -140,10 +140,10 @@ public:
 	Unknown_673EE0Class *Unknown0BC;							// +0xBC 'REVERSE'
 	Unknown_671300Class *Unknown0C0;							// +0xC0 'LEFT'
 	Unknown_671300Class *Unknown0C4;							// +0xC4 'RIGHT'
-	InterfaceClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 3: the assert's
+	InterfaceClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder: the assert's
 	InterfaceClass *Unknown0CC;							// +0xCC (0xE4 bytes, 0x5850E0: the harvesting window)
 	UIPowerClass *Unknown0D0;						// +0xD0 (0x28 bytes, 0x5DBFC0: ui_power.h)
-	ScannerInterface *Scan;									// +0xD4 (0x1B0 bytes, 0x60D800; the main view's 0x5136A0 returns it, 0x513630 calls 0x60E540 on it)  // NAME 3: its file's (ui_scan.cpp)
+	ScannerInterface *Scan;									// +0xD4 (0x1B0 bytes, 0x60D800; the main view's 0x5136A0 returns it, 0x513630 calls 0x60E540 on it)  // NAME 2 d24: its file's (ui_scan.cpp)
 	int Unknown0D8;										// +0xD8
 	ShortcutInterface *UnknownDC;								// +0xDC (0xB8 bytes, 0x610570; the main view's 0x514400 returns it)
 	RefCountPtr<UIAvatarDialogClass> Unknown0E0;				// +0xE0 (0x1B4 bytes, 0x551FB0)
@@ -151,7 +151,7 @@ public:
 	int Unknown0E8;										// +0xE8
 	char Unknown0EC[0xF4 - 0xEC];						// +0xEC
 	UICpitHulkWatchClass HulkWatch;						// +0xF4 (0x581F90 sets it to the hulk)  // NAME 2: what it holds
-	UICpitHarvestWatchClass CurrentHarvestable;			// +0x110 (G_ASSERTs 'CurrentHarvestable == 0' / '!= 0', l.1227 / 1229)  // NAME 3: the asserts'
+	UICpitHarvestWatchClass CurrentHarvestable;			// +0x110 (G_ASSERTs 'CurrentHarvestable == 0' / '!= 0', l.1227 / 1229)  // NAME 2 builder: the asserts'
 	int Unknown12C;										// +0x12C
 	int Unknown130;										// +0x130 (0xFFFFFF)
 	int Unknown134;										// +0x134

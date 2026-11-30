@@ -19,7 +19,7 @@ struct InvDataPeekItemStruct	// NAME 1: neutral (D10)
 };
 
 // The panel of a harvestable object's contents (0xE4 bytes, vtable 0xAF3934; 'TEXT%02d_HARV' from 'fa_harvesting.ini')
-class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsClass	// NAME 3: D24 class-from-file for ui_mfd_extended_context_harvestable.cpp
+class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsClass	// NAME 2 d24: D24 class-from-file for ui_mfd_extended_context_harvestable.cpp
 {
 public:
 	UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner);	// 0x5BFB00

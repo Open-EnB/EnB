@@ -10,7 +10,7 @@
 
 // One [MusicTheme-NNN] section of music.ini: its components and where it may play. 0x1C bytes (made at
 // MusicManagerClass::Load_INI 0x43A1F0).
-class MusicThemeClass  // NAME 3: class-from-file (D24) for audio\musictheme.cpp
+class MusicThemeClass  // NAME 2 d24: class-from-file (D24) for audio\musictheme.cpp
 {
 public:
 	MusicThemeClass();						// 0x43BFD0: Sector -1, LevelAvailable 0, Race 8

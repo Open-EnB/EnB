@@ -103,7 +103,7 @@ public:
 // The maker: ClientItemPropertySpecialMakerClass, client_item_property_special_maker.h (one line for two here and the #include)
 
 // The attributes and requirements 0x522860 makes
-enum { MODE_NONE_BF = 0 };																				// the mode flags' none (G_ASSERT 'mode_flags != MODE_NONE_BF')  // NAME 3: the client's assert
+enum { MODE_NONE_BF = 0 };																				// the mode flags' none (G_ASSERT 'mode_flags != MODE_NONE_BF')  // NAME 2 builder: the client's assert
 // ClientItemPropertySpecialLevelRequirementClass: client_item_property_special_level_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialProfessionRequirementClass: client_item_property_special_profession_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialRaceRequirementClass: client_item_property_special_race_requirement.h (one line for two here and the #include)
@@ -112,7 +112,7 @@ enum { MODE_NONE_BF = 0 };																				// the mode flags' none (G_ASSERT 
 
 // What hands an item's properties to a router (16 bytes on the caller's stack: the item examination window's slot +0x94
 // 0x532640, inv_render.cpp's 0x68C3E0 and 0x68C6B0)
-class ClientItemPropertyBuilderClass  // NAME 3: class-from-file (D24) for client_item_property_builder.cpp
+class ClientItemPropertyBuilderClass  // NAME 2 d24: class-from-file (D24) for client_item_property_builder.cpp
 {
 public:
 	ClientItemPropertyBuilderClass(SpaceClientClass *space_client, Unknown688830Item *item, const RefCountPtr<InvDataClass> &data, int slot);	// 0x521B80  // NAME 1 [space_client, item, data, slot]: neutral

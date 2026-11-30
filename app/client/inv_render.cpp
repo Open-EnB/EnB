@@ -36,7 +36,7 @@ class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(Sp
 
 const char *Get_Roman_Numeral(int value);
 
-static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3: the assert at line 1107
+static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 2 builder: the assert at line 1107
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
 };
 

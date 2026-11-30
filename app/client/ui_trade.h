@@ -22,16 +22,16 @@ class SlotDataClass;			// slot_data.h's (the base's +0x98)
 class InvDataClass;				// inv_data.h's (the base's 0x59FE10; +0x150 the three inventories)
 
 // The trade window (0x190 bytes, tables 0xAF8F70 / 0xAF8F64 / 0xAF8F58; 'fa_ce02a.ini'; ui_talkt.cpp makes it)
-class UITradeClass : public UIInvClass  // NAME 3: class-from-file (D24) for ui_trade.cpp
+class UITradeClass : public UIInvClass  // NAME 2 d24: class-from-file (D24) for ui_trade.cpp
 {
 public:
 	UITradeClass(SpaceClientClass *client);						// 0x650560 (G_ASSERT 'PDA' l.106)
 	virtual ~UITradeClass();							// 0x6507C0 (deleting 0x650790)
 	virtual void Unknown_54();							// +0x54 0x650A40 (FAIL_IFs l.137-199: the model, the highlights, the buttons, the slider)
-	virtual void Activate();							// +0x58 0x651390 (FAIL_IF '!PDA' l.247: the cargo window opened with it)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x651390 (FAIL_IF '!PDA' l.247: the cargo window opened with it)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x651470 (the box closed, the cargo window closed, the shown slots emptied)
 	virtual void Unknown_60();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)
-	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_B0();							// +0xB0 0x6538E0 (every button's slot from UnknownA8 on, through +0x17C)
 	virtual void Unknown_C8();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)
 	virtual void Unknown_CC();							// +0xCC 0x651C30 (the categories again, then the base's)
@@ -57,7 +57,7 @@ public:
 	int Get_Shown(unsigned int index) { int slot = -1; if (index < Unknown17C.size()) slot = Unknown17C[index]; return(slot); }	// (inline in 0x6538E0)  // NAME 1: neutral (D10)
 	int Find_Shown(int slot) { int pos = 0; for (int i = 0; i < (int)Unknown17C.size(); i++) { if (Unknown17C[i] == slot) { pos = i; break; } } return(pos); }	// (inline in 0x651DB0)  // NAME 1: neutral (D10)
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 (the window's model 'ce02a': the styles' object; FAIL_IF '!InterfaceMesh' l.137)  // NAME 3: the FAIL_IF's
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 (the window's model 'ce02a': the styles' object; FAIL_IF '!InterfaceMesh' l.137)  // NAME 2 builder: the FAIL_IF's
 	ButtonGadgetClass *Unknown0D4[13];					// +0xD4 (0..5 the category buttons, 6..9 buy, buy all, sell, sell all, 11 the sort)  // NAME 1: neutral (D10)
 	ProxyGadgetClass *Unknown108[5];					// +0x108 (the slots' 'HIGHLIGHT%02d' proxies)  // NAME 1: neutral (D10)
 	int Unknown11C;										// +0x11C (the inventory's item types last seen)  // NAME 1: neutral (D10)
@@ -69,9 +69,9 @@ public:
 	MoneyClass Money;									// +0x148 (the credits shown; 0xFFFFFFFF without the field)  // NAME 2: what it holds
 	std::vector<RefCountPtr<InvDataClass> > Unknown150;	// +0x150 (0x652670's three inventories)  // NAME 1: neutral (D10)
 	GadgetInvSlider *Slider;								// +0x160 (destroyed by the destructor)  // NAME 2: as the other windows'
-	RefCountPtr<PDAInterface> PDA;					// +0x164 (0x653B90's, the client's +0x1284; G_ASSERT 'PDA' l.106)  // NAME 3: the assert's
-	RefCountPtr<TextureClass> StandardBttnTexture;		// +0x168 (G_ASSERT 'StandardBttnTexture' l.190)  // NAME 3: the assert's
-	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0x16C ('I_blank_SEL.tga'; G_ASSERT 'SelectedBttnTexture' l.194)  // NAME 3: the assert's
+	RefCountPtr<PDAInterface> PDA;					// +0x164 (0x653B90's, the client's +0x1284; G_ASSERT 'PDA' l.106)  // NAME 2 builder: the assert's
+	RefCountPtr<TextureClass> StandardBttnTexture;		// +0x168 (G_ASSERT 'StandardBttnTexture' l.190)  // NAME 2 builder: the assert's
+	RefCountPtr<TextureClass> SelectedBttnTexture;		// +0x16C ('I_blank_SEL.tga'; G_ASSERT 'SelectedBttnTexture' l.194)  // NAME 2 builder: the assert's
 	int Unknown170;										// +0x170 (the highlighted proxy, -1)  // NAME 1: neutral (D10)
 	int Unknown174;										// +0x174 (the box shown: 0 none, 2 / 3 a loss warning, 4 the stack)  // NAME 1: neutral (D10)
 	int Unknown178;										// +0x178 (frames the shown slots are rebuilt for: 3 on opening)  // NAME 1: neutral (D10)

@@ -84,7 +84,7 @@ public:
 	void Update_Avoidance(const Vector3 &low, const Vector3 &high);	// 0x44B150 'DynamicObjectClass::Update_Avoidance'  // NAME 1 [low, high]: PxWrapper 0x456900's FAIL_IFs
 
 	float Unknown04;									// +0x04 0 (type 24's slot +0x34 0x70DCF0 stores its radius here; Update_Proximity passes it as PxWrapper::Update's radius)
-	AABoxClass Unknown08;								// +0x08 (slot +0x7C returns it by value, the copy constructor copies it)  // NAME 3 [AABoxClass]: 6 dwords returned by value; type a guess
+	AABoxClass Unknown08;								// +0x08 (slot +0x7C returns it by value, the copy constructor copies it)  // NAME 2 builder [AABoxClass]: 6 dwords returned by value; type a guess
 	PxWrapper *ProximityObject;							// +0x20 (new 0x2C bytes, 0x4560B0; the client's name, the FAIL_IF 'ProximityObject->Is_In_List()')
 };
 

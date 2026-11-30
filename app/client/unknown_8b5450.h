@@ -22,14 +22,14 @@
 class Runnable;
 
 // Starts a thread in a function or in a Runnable (EA matchbot wlib/threadfac.h)
-class ThreadFactory	// NAME 4: EA matchbot wlib/threadfac.h
+class ThreadFactory	// NAME 2 net7: EA matchbot wlib/threadfac.h
 {
 public:
 	static bit8 startThread(void (*start_func)(void *), void *data);	// 0x8B5360
 	static bit8 startThread(Runnable &runable, void *data, bit8 destroy = FALSE);	// 0x8B52D0
 };
 
-class Runnable	// NAME 4: EA matchbot wlib/threadfac.h (E&B made ThreadCount_ and CritSec_ per-instance at +4/+8)
+class Runnable	// NAME 2 net7: EA matchbot wlib/threadfac.h (E&B made ThreadCount_ and CritSec_ per-instance at +4/+8)
 {
 public:
 	Runnable();
@@ -43,8 +43,8 @@ public:
 private:
 	friend class ThreadFactory;
 	friend void __cdecl threadClassLauncher(void *temp);
-	int ThreadCount_;	// NAME 4: EA matchbot wlib/threadfac.h (per-instance at +0x04)
-	CritSec CritSec_;	// NAME 4: EA matchbot wlib/threadfac.h (per-instance at +0x08)
+	int ThreadCount_;	// NAME 2 net7: EA matchbot wlib/threadfac.h (per-instance at +0x04)
+	CritSec CritSec_;	// NAME 2 net7: EA matchbot wlib/threadfac.h (per-instance at +0x08)
 };
 
 #endif //__UNKNOWN_8B5450_H

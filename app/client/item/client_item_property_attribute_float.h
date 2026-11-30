@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_FLOAT_H  // NAME 3 [client_item_property_attribute_float.h]: assumed from the client's client_item_property_attribute_float.cpp
+#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_FLOAT_H  // NAME 2 d24 [client_item_property_attribute_float.h]: assumed from the client's client_item_property_attribute_float.cpp
 #define CLIENT_ITEM_PROPERTY_ATTRIBUTE_FLOAT_H
 
 #include "..\..\wwlib\refcount.h"
@@ -19,10 +19,10 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributeFloatClass : public ClientItemPropertyAttributeClass  // NAME 3: class-from-file (D24) for client_item_property_attribute_float.cpp
+class ClientItemPropertyAttributeFloatClass : public ClientItemPropertyAttributeClass  // NAME 2 d24: class-from-file (D24) for client_item_property_attribute_float.cpp
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributeFloatClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x5203D0 (FAIL_IFs 'label.empty()', 'units.empty()', 'tooltip.empty()', lines 30, 31 and 32)  // NAME 1 [Create]: as the icon's; NAME 3 [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, units, unknown, base, actual, level]: the builder's
+	static RefCountPtr<ClientItemPropertyAttributeFloatClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x5203D0 (FAIL_IFs 'label.empty()', 'units.empty()', 'tooltip.empty()', lines 30, 31 and 32)  // NAME 1 [Create]: as the icon's; NAME 2 builder [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, units, unknown, base, actual, level]: the builder's
 
 	ClientItemPropertyAttributeFloatClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520530
 	virtual ~ClientItemPropertyAttributeFloatClass();	// 0x5205D0 (deleting 0x5205A0)

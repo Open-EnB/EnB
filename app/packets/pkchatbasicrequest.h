@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef PKCHATBASICREQUEST_H  // NAME 3 [pkchatbasicrequest.h]: by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkclientchat)
+#ifndef PKCHATBASICREQUEST_H  // NAME 2 d24 [pkchatbasicrequest.h]: by convention from its class ChatBasicRequestPacketClass (thunk order) and its place in retail's object order (after pkclientchat)
 #define PKCHATBASICREQUEST_H
 
 #include "pk.h"

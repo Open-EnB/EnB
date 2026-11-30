@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef GD_DYNAMICWINDOW_H  // NAME 3 [gd_dynamicwindow.h]: header name assumed from the client's gd_dynamicwindow.cpp
+#ifndef GD_DYNAMICWINDOW_H  // NAME 2 d24 [gd_dynamicwindow.h]: header name assumed from the client's gd_dynamicwindow.cpp
 #define GD_DYNAMICWINDOW_H
 
 #include "gd_uimesh.h"
@@ -21,7 +21,7 @@
 
 class DynamicWindowRenderObjectClass;
 
-class DynamicWindowGadgetClass : public ButtonGadgetClass  // NAME 3 [DynamicWindowGadgetClass]: class-from-file (D24) for app\Client\gd_dynamicwindow.cpp
+class DynamicWindowGadgetClass : public ButtonGadgetClass  // NAME 2 d24 [DynamicWindowGadgetClass]: class-from-file (D24) for app\Client\gd_dynamicwindow.cpp
 {
 public:
 	DynamicWindowGadgetClass(const RefCountPtr<DynamicWindowRenderObjectClass> &object, unsigned int mask, unsigned int flags, bool highlight);	// 0x668860  // NAME 1 [object, mask, flags, highlight]: the base's and what it does
@@ -32,7 +32,7 @@ public:
 
 	void Set_Dynamic_Object(const RefCountPtr<DynamicWindowRenderObjectClass> &object);	// 0x668BE0 (the window's model becomes the gadget's)  // NAME 1 [Set_Dynamic_Object, object]: the FAIL_IF's DynamicObject
 
-	RefCountPtr<DynamicWindowRenderObjectClass> DynamicObject;						// +0x64 (FAIL_IF '!DynamicObject' l.61)  // NAME 3: the FAIL_IF's
+	RefCountPtr<DynamicWindowRenderObjectClass> DynamicObject;						// +0x64 (FAIL_IF '!DynamicObject' l.61)  // NAME 2 builder: the FAIL_IF's
 	bool Highlight;														// +0x68 (0.6 grey, white while the pointer is over it)  // NAME 1: what it does
 };
 

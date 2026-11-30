@@ -19,10 +19,10 @@ public:
 	UIRadioListClass(SpaceClientClass *client, int state);		// 0x5E7500 (deleting 0x5E7680)  // NAME 1 [client, state]: what the members hold
 	virtual ~UIRadioListClass();						// 0x5E76B0
 	virtual void Unknown_54();							// +0x54 0x5E78B0 ('cht02': the buttons 'EXIT', 'BUTTON01', 'BUTTON02', the rows 'NAME00'-'NAME06')
-	virtual void Activate();							// +0x58 0x5E7AD0 (activated: the lists emptied, the list requested)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5E7AD0 (activated: the lists emptied, the list requested)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5E7C80
 	virtual void Unknown_60();							// +0x60 0x5E7DA0 (every frame: the slider, the rows under the pointer or selected lit)
-	virtual bool Process_Input(int key);					// +0x68 0x5E7E60 (1 exit; 2, 3 the buttons: 0x5E85F0; 5-11 the rows: 0x5E8580)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5E7E60 (1 exit; 2, 3 the buttons: 0x5E85F0; 5-11 the rows: 0x5E8580)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E7F90(int count);						// 0x5E7F90 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Unknown_5E8000();								// 0x5E8000 (Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_5E8040();								// 0x5E8040 (the rows from Top)

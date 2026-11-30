@@ -26,7 +26,7 @@ public:
 	virtual void Activate();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)
 	virtual void Unknown_60();							// +0x60 0x5D9730 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5D9A40(int count);						// 0x5D9A40 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Unknown_5D9AC0();								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)
@@ -49,7 +49,7 @@ public:
 
 	GadgetSlider *Slider;								// +0xA0 (0xE)  // NAME 1: neutral
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 1: as ui_friends.h's
-	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 3: the assert's
+	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 2 builder: the assert's
 	RefCountPtr<UIPTradeCreditsClass> Unknown0AC;		// +0xAC ('Ignore Player')
 	std::vector<std::string> Unknown0B0;				// +0xB0 the names, sorted (the assert's 'list_size')
 	std::list<std::string> Unknown0C0;					// +0xC0 the names as received

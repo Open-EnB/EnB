@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __BUFF_DATABASE_H  // NAME 3 [buff_database.h]: header name assumed from the client's buff_database.cpp
+#ifndef __BUFF_DATABASE_H  // NAME 2 d24 [buff_database.h]: header name assumed from the client's buff_database.cpp
 #define __BUFF_DATABASE_H
 
 #include <string>
@@ -33,7 +33,7 @@ struct BuffInfoClass  // NAME 5: thunk order C, binary.md 5.11
 	bool IsGoodBuff;																		// +0x10, IsGoodBuff  // NAME 2: the ini key
 };
 
-class BuffDatabaseClass  // NAME 3: by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages)
+class BuffDatabaseClass  // NAME 2 d24: by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages)
 {
 public:
 	BuffDatabaseClass();																	// 0x676DB0: loads buffdef.ini

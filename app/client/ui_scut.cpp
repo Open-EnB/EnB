@@ -15,7 +15,7 @@
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC and fontmanager.h's FontManagerClass at 0xBE67C4, as far as this
 // file calls them (fontdatabase.h's 0xBE67B8 clashes with tsk_game.h's, so neither header can be included here)
 class FontStringFilesClass { public: void Load(const char *name); void Unload(const char *name); };	// NAME 2: fontdatabase.h's
-class ManagedFontClass; class FontManagerClass { public: ManagedFontClass *Add(RenderObjClass *object); };	// NAME 3: fontmanager.h's (0x6D1D80; a void return linked to no definition: the POC's generated stand-in)
+class ManagedFontClass; class FontManagerClass { public: ManagedFontClass *Add(RenderObjClass *object); };	// NAME 2 builder: fontmanager.h's (0x6D1D80; a void return linked to no definition: the POC's generated stand-in)
 extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
 
 // local_interface_sort.cpp's sort object (8 bytes; view.cpp, mainview.cpp and ui_line_display.cpp declare it too)
@@ -101,9 +101,9 @@ public:
 	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
 	virtual ~UIScutBankGadgetClass();					// 0x612740 (slot 0x612710)
 	virtual void Enable(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
-	void Unknown_612820(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 3 [num]: the FAIL_IFs'
+	void Unknown_612820(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 2 builder [num]: the FAIL_IFs'
 
-	RenderObjClass *GroupRObj[NUM_GROUPS];				// +0x64 (FAIL_IF '!GroupRObj[lp]' l.978)  // NAME 3: the FAIL_IF's
+	RenderObjClass *GroupRObj[NUM_GROUPS];				// +0x64 (FAIL_IF '!GroupRObj[lp]' l.978)  // NAME 2 builder: the FAIL_IF's
 	int Group;											// +0x6C  // NAME 2: what it holds
 };
 
@@ -279,7 +279,7 @@ struct ShortcutSlotStruct	// NAME 1: neutral (D10)
 	bool Found;											// +0x00  // NAME 1: neutral
 	int Group;											// +0x04  // NAME 1: neutral
 	int Bttn;											// +0x08  // NAME 1: neutral
-	int Bar;											// +0x0C  // NAME 3: the assert's 'a.Bar'
+	int Bar;											// +0x0C  // NAME 2 builder: the assert's 'a.Bar'
 };
 
 // The sort's order (0x613090, out of line in the sort): found first, then the lower group, then the lower bar

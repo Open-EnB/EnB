@@ -26,8 +26,8 @@ public:
 	void Unknown_5153B0();								// 0x5153B0: hidden
 	void Unknown_515400();								// 0x515400: shown again
 	void Unknown_515440();								// 0x515440: every LoginTaskClass::Run
-	bool Unknown_515510(SMouseDragClass *drag);			// 0x515510 (FAIL_IF '!drag')  // NAME 3 [drag]: the FAIL_IF's
-	bool Unknown_5155A0(SMouseDragClass *drag);			// 0x5155A0 (FAIL_IF 'DragObject != drag')  // NAME 3 [drag]: the FAIL_IF's
+	bool Unknown_515510(SMouseDragClass *drag);			// 0x515510 (FAIL_IF '!drag')  // NAME 2 builder [drag]: the FAIL_IF's
+	bool Unknown_5155A0(SMouseDragClass *drag);			// 0x5155A0 (FAIL_IF 'DragObject != drag')  // NAME 2 builder [drag]: the FAIL_IF's
 
 	float Get_X() { return(Unknown14); }				// (inline: gutter_radar.cpp's 0x7B6E40 reads it through the FPU)  // NAME 2: what it does
 	float Get_Y() { return(Unknown18); }				// (as Get_X)  // NAME 2: what it does
@@ -43,7 +43,7 @@ public:
 	float Unknown20;									// +0x20: the hot spot's y offset (-1/480 per pixel)
 	bool Unknown24;										// +0x24: hidden
 	int Unknown28;										// +0x28
-	SMouseDragClass *DragObject;						// +0x2C  // NAME 3: the FAIL_IFs'
+	SMouseDragClass *DragObject;						// +0x2C  // NAME 2 builder: the FAIL_IFs'
 };
 
 #endif

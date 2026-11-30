@@ -31,12 +31,12 @@ class GadgetClass;
 class BridgeInterface : public ObserverClass	// NAME 5: the client's RTTI (the receiver in MemberCallback<GadgetClass, BridgeInterface, void (BridgeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent>, the type descriptor 0xB78F28)
 {
 public:
-	BridgeInterface(ClientClass *client);				// 0x53B040  // NAME 3 [client]: the member's
+	BridgeInterface(ClientClass *client);				// 0x53B040  // NAME 2 builder [client]: the member's
 	~BridgeInterface();									// 0x53B380
 	virtual void Unknown_00(ObserverSubjectClass *subject, void *event);	// +0x00 0x53B500: the mesh's animation started (1: the camera back to the main bone), ended (3: the view reached) or else (the mesh's flag bit 0 cleared)
 	void Set_Avatar(AvatarDescriptionClass *desc);				// 0x53B7A0 (0x74C3B0: the player's own avatar arrived): the race's bridge model and a second avatar of that description for the chair  // NAME 1: what it does; [desc]: what it is
 	void Set_Scene(const RefCountPtr<RefCountClass> &scene);	// 0x53BBC0 (0x744C10: the main view's bridge scene, or NULL when the camera is outside): the mesh and the avatar out of the old scene and into the new one  // NAME 1: what it does; [scene]: what it is (a RefCountClass as 0x744C10 wraps it: its Create_Peek is the client's 0x514960)
-	void Do_Frame(CameraClass *camera);					// 0x53BD40 (SpaceClientClass's Do_Frame, while there is a scene): the processes, the avatar, the bridge's transform and the camera's (FAIL_IF '!camera')  // NAME 1: its caller's; NAME 3 [camera]: the FAIL_IF's
+	void Do_Frame(CameraClass *camera);					// 0x53BD40 (SpaceClientClass's Do_Frame, while there is a scene): the processes, the avatar, the bridge's transform and the camera's (FAIL_IF '!camera')  // NAME 1: its caller's; NAME 2 builder [camera]: the FAIL_IF's
 
 	// What the avatar plays in its chair (+0x7C). The high word is the rank: a playing animation is not replaced by
 	// one of a higher rank number. Each name is the animation's tag in the avatar's personality.
@@ -70,7 +70,7 @@ public:
 	void Set_Yaw(float yaw);							// 0x53CA00 (the same, -0.25 .. 0.25)  // NAME 1: what it sets; [yaw]: what the gadget passes
 	void Update_Camera_Bone();							// 0x53CA80 (line 462's FAIL_IF '!bridge'; inline in its four callers): CameraBone for the view  // NAME 1: what it does
 	void Update_Avatar();								// 0x53CB40: the avatar's frame, the turn animations from the ship's roll  // NAME 1: what it does
-	void On_Gadget_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x53CCD0 (the signal map's callback while in a scene): 'use_controls'  // NAME 1: what it handles; NAME 3 [event]: the FAIL_IF's '!event'; NAME 1 [sender]: the callback's second argument
+	void On_Gadget_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x53CCD0 (the signal map's callback while in a scene): 'use_controls'  // NAME 1: what it handles; NAME 2 builder [event]: the FAIL_IF's '!event'; NAME 1 [sender]: the callback's second argument
 	void Play_Animation(int anim, float frame, int flags, int variant);	// 0x53CD60: the tag's body animation onto the avatar (variant 1..4 of 'use_controls', else random)  // NAME 1: what it does; [anim, variant]: what they are; [frame, flags]: 0x789C10's
 	void Stop_Animation();								// 0x53CEE0  // NAME 1: what it does
 	void Reset_Sounds(int time);						// 0x53CF20: BridgeSoundManagerClass::Reset  // NAME 1: what it does; [time]: bridgesounds.h's
@@ -79,7 +79,7 @@ public:
 	SimpleSceneClass *Peek_Scene() { return((SimpleSceneClass *)Scene.Peek()); }	// NAME 1: what it returns
 	ClientClass *Peek_Client() { return(Client); }		// NAME 1: what it returns
 
-	ClientClass *Client;								// +0x04: the constructor stores it between the observer's table and this class's (its first member); NAME 3: the FAIL_IF's 'Client == NULL' (l.404)
+	ClientClass *Client;								// +0x04: the constructor stores it between the observer's table and this class's (its first member); NAME 2 builder: the FAIL_IF's 'Client == NULL' (l.404)
 	UIMeshClass *Mesh;									// +0x08: the bridge (its model is the FAIL_IFs' 'bridge')  // NAME 1: what it is
 	const char *BridgeName;								// +0x0C: the race's model name  // NAME 1: what it holds
 	RefCountPtr<AvatarClass> Avatar;		// +0x10: the player in the chair  // NAME 1: what it is

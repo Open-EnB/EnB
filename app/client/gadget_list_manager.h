@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __GADGET_LIST_MANAGER_H  // NAME 3 [gadget_list_manager.h]: header name assumed from the client's gadget_list_manager.cpp
+#ifndef __GADGET_LIST_MANAGER_H  // NAME 2 d24 [gadget_list_manager.h]: header name assumed from the client's gadget_list_manager.cpp
 #define __GADGET_LIST_MANAGER_H
 
 #include <list>
@@ -33,7 +33,7 @@ __STL_TEMPLATE_NULL struct hash<InterfaceClass *> {  // the key's address (as co
 };
 __STL_END_NAMESPACE
 
-class GadgetListManagerClass  // NAME 3: class-from-file (D24) for app\client\gadget_list_manager.cpp
+class GadgetListManagerClass  // NAME 2 d24: class-from-file (D24) for app\client\gadget_list_manager.cpp
 {
 public:
 	GadgetListManagerClass();											// 0x6611B0
@@ -49,7 +49,7 @@ public:
 	std::list<GadgetListType *>::iterator Unknown_661CE0();				// 0x661CE0 (GroupLists.begin())
 	std::list<GadgetListType *>::iterator Unknown_661D00();				// 0x661D00 (GroupLists.end())
 
-	std::list<GadgetListType *> GroupLists;								// +0x00 (G_ASSERT 'GroupLists.empty()')  // NAME 3: the assert's
+	std::list<GadgetListType *> GroupLists;								// +0x00 (G_ASSERT 'GroupLists.empty()')  // NAME 2 builder: the assert's
 	std::hash_map<InterfaceClass *, GadgetListType> Unknown0C;				// +0x0C (by the gadgets' interface, +0x08; 100 buckets)
 	GadgetListType Unknown24;											// +0x24 (the first sort group's)
 	GadgetListType Unknown30;											// +0x30 (the last sort group's)
@@ -67,7 +67,7 @@ public:
 	GadgetListIteratorClass &operator ++();								// 0x661E10 (FAIL_IF '!Manager')
 	GadgetClass *Get();													// 0x661E80 (FAIL_IF '!Manager')  // NAME 1: neutral (D10)
 
-	GadgetListManagerClass *Manager;									// +0x00 (the FAIL_IFs' '!Manager')  // NAME 3: the FAIL_IFs'
+	GadgetListManagerClass *Manager;									// +0x00 (the FAIL_IFs' '!Manager')  // NAME 2 builder: the FAIL_IFs'
 	std::list<GadgetListType *>::iterator ListIt;						// +0x04  // NAME 1: neutral (D10)
 	GadgetListType::iterator GadgetIt;									// +0x08  // NAME 1: neutral (D10)
 };

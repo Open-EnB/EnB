@@ -62,7 +62,7 @@ public:
 	std::string Unknown00;								// +0x00
 	RefCountClass *Unknown10;							// +0x10 (released by the destructor)
 };
-class EnvironmentMapManagerClass	// NAME 3: by convention (D24) from the client's env_map_manager.cpp
+class EnvironmentMapManagerClass	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp
 {
 public:
 	EnvironmentMapManagerClass() : Unknown10(2) {}
@@ -92,7 +92,7 @@ public:
 
 
 
-class AvatarCreationInterface : public InterfaceClass	// NAME 3: the client's RTTI (ui_avatr.cpp's window, mode 4), as far as this file makes it
+class AvatarCreationInterface : public InterfaceClass	// NAME 2 builder: the client's RTTI (ui_avatr.cpp's window, mode 4), as far as this file makes it
 {
 public:
 	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (ui_avatr.cpp)  // NAME 1 [view, layer, keep]: as ui_avatr.cpp's
@@ -1266,7 +1266,7 @@ void CharacterViewClass::Unknown_67C1E0()
 {
 }
 
-#define MAX_OFFSET 10	// the offset pairs at +0x400 (0x67C200 / 0x67C270)  // NAME 3 [MAX_OFFSET]: the FAIL_IFs'
+#define MAX_OFFSET 10	// the offset pairs at +0x400 (0x67C200 / 0x67C270)  // NAME 2 builder [MAX_OFFSET]: the FAIL_IFs'
 
 // 0x67C200
 void CharacterViewClass::Unknown_67C200(Vector2 *offsets, int size, int which)

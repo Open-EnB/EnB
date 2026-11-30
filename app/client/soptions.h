@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef SOPTIONS_H  // NAME 3 [soptions.h]: header name assumed from the client's soptions.cpp
+#ifndef SOPTIONS_H  // NAME 2 d24 [soptions.h]: header name assumed from the client's soptions.cpp
 #define SOPTIONS_H
 
 #include "vector.h"
@@ -51,16 +51,16 @@ public:
 	bool Unknown04;										// +0x04
 	bool Unknown05;										// +0x05
 	bool Unknown06;										// +0x06 (true)
-	int PolyBudget;										// +0x08 the registry's 'PolyBudget'  // NAME 3: the registry value's name
-	int StarBudget;										// +0x0C 'StarBudget'  // NAME 3: the registry value's name
-	int LandPolyBudget;									// +0x10 'LandPolyBudget'  // NAME 3: the registry value's name
-	int LandLOD;										// +0x14 'LandLOD'  // NAME 3: the registry value's name
-	int TextureReduction;								// +0x18 'TextureReduction'  // NAME 3: the registry value's name
-	float GlobalZ;										// +0x1C (0: the constructor; SpaceClientClass 0x745080 pushes it as Put_Float's float to settings.ini's 'Lights' 'GlobalZ'; the registry's 'TextureFilter' goes to a local)  // NAME 3: the INI entry 0x745080 writes
+	int PolyBudget;										// +0x08 the registry's 'PolyBudget'  // NAME 2 builder: the registry value's name
+	int StarBudget;										// +0x0C 'StarBudget'  // NAME 2 builder: the registry value's name
+	int LandPolyBudget;									// +0x10 'LandPolyBudget'  // NAME 2 builder: the registry value's name
+	int LandLOD;										// +0x14 'LandLOD'  // NAME 2 builder: the registry value's name
+	int TextureReduction;								// +0x18 'TextureReduction'  // NAME 2 builder: the registry value's name
+	float GlobalZ;										// +0x1C (0: the constructor; SpaceClientClass 0x745080 pushes it as Put_Float's float to settings.ini's 'Lights' 'GlobalZ'; the registry's 'TextureFilter' goes to a local)  // NAME 2 builder: the INI entry 0x745080 writes
 	bool Unknown20;										// +0x20
 	float Unknown24;									// +0x24 (2.0)
 	bool Unknown28;										// +0x28 (true)
-	unsigned CameraMode;								// +0x2C (Set_Camera_Mode's; SpaceClientClass::Init indexes CameraModes with it)  // NAME 3: the assert's 'cameramode'
+	unsigned CameraMode;								// +0x2C (Set_Camera_Mode's; SpaceClientClass::Init indexes CameraModes with it)  // NAME 2 builder: the assert's 'cameramode'
 	unsigned CameraModeCount;							// +0x30 (the assert's name)
 	unsigned LastCameraMode;							// +0x34 (1; Set_Camera_Mode keeps the last mode that isn't 0)  // NAME 2: what it holds
 	VectorClass<CameraModeStruct> CameraModes;			// +0x38 vtable 0xB03C04 (the assert's name)

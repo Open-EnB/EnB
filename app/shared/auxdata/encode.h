@@ -93,7 +93,7 @@ public:
 // ------------------------------------------------------------------------- the records
 
 // One field's record (vtable 0xAEB2E4: the destructor and two pure slots)
-class RecordClass  // NAME 3: after the asserts' Records (encode.cpp)
+class RecordClass  // NAME 2 builder: after the asserts' Records (encode.cpp)
 {
 public:
 	virtual ~RecordClass() {}

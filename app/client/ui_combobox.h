@@ -2,7 +2,7 @@
 // its __FILE__; this header's name is provisional). Moved out of ui_combobox.cpp with ui_chat_panel.h's stand-in
 // UIChatComboClass, the same class (its Select_Text; P-TG4-1, 2026-11-03). Two classes (tables 0xAF097C and
 // 0xAF0A58 with its two base tables 0xAF0A4C / 0xAF0A40): the text gadget of a row and of the text field, and the box.
-#ifndef UI_COMBOBOX_H  // NAME 3 [ui_combobox.h]: header name by convention (D24) from the client's ui_combobox.cpp
+#ifndef UI_COMBOBOX_H  // NAME 2 d24 [ui_combobox.h]: header name by convention (D24) from the client's ui_combobox.cpp
 #define UI_COMBOBOX_H
 
 #include <string>
@@ -29,7 +29,7 @@ public:
 	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width);	// 0x578120  // NAME 1 [mesh, bone, layer, width]: the members they set
 	UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width);	// 0x578210 (an empty layer)  // NAME 1 [mesh, bone, width]: the members they set
 	virtual ~UIComboBoxTextClass();						// +0x00 0x5782B0 (deleting 0x5781E0)
-	virtual bool Is_Over(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)  // NAME 3: override of the NAME 5 virtual
+	virtual bool Is_Over(float x, float y);			// +0x30 0x578490 (the pointer within Width of the bone, 0.9 of the text's height above and below: Hover and the text's highlight)  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Init();										// 0x578350 (the text 'Combobox_Default' onto the bone)  // NAME 2: describes what it does
 	void Set_Text(const char *text);					// 0x578670  // NAME 2: describes what it does; NAME 1 [text]: neutral
@@ -47,16 +47,16 @@ public:
 #endif
 
 // The combo box (0x118 bytes, table 0xAF0A58): an interface of its own on its owner's view
-class UIComboBoxClass : public InterfaceClass	// NAME 3: class-from-file (D24)
+class UIComboBoxClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24)
 {
 public:
 	UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5786C0 (ui_registration.cpp's 0x5F2F90)  // NAME 1 [owner, layer, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
 	UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5789E0 (ui_pda_cargo.cpp's filter: 'filter', 0x15, 0x14, 0x19, 0xC, 'Combo01')  // NAME 1 [owner, client, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
 	virtual ~UIComboBoxClass();							// +0x00 0x578D50 (deleting 0x5789B0)
-	virtual void Activate();							// +0x58 0x579D80 (the base's)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x579D80 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x579DA0 (the base's)
 	virtual void Unknown_60();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)
-	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
 
 	void Init(SpaceClientClass *client);							// 0x5790C0 (the mesh, the animations, the rows, the arrow, the text field, the slider; client NULL: the gadgets on Layer)  // NAME 2: describes what it does; NAME 1 [client]: what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner)
@@ -83,7 +83,7 @@ public:
 	void Show_Selected();	// (inline: 0x57AC70, 0x57AD50; ui_combobox.cpp defines it: it needs the text gadget)  // NAME 2: describes what it does
 
 	UIMeshClass *Mesh;									// +0x84 ('Combo00', or the style's)  // NAME 2: its type and use
-	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 3: the assert's
+	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 2 builder: the assert's
 	RenderObjClass *Model;								// +0x8C (the owner's model)  // NAME 1: what the constructors are given
 	std::string Style;									// +0x90 ('Combo01': the mesh's and the animations' name; empty: 'Combo00')  // NAME 1: neutral
 	HAnimComboClass *Anim;								// +0xA0 (the two animations: 0 the width, 1 the drop-down's rows)  // NAME 2: its type and use

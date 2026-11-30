@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef UDPCONN_H  // NAME 3 [udpconn.h]: header name assumed from the client's udpconn.cpp
+#ifndef UDPCONN_H  // NAME 2 d24 [udpconn.h]: header name assumed from the client's udpconn.cpp
 #define UDPCONN_H
 
 #include "connect.h"

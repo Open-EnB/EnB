@@ -32,9 +32,9 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x89E1B0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89E190
 
-	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 3: the client's Print text 'String='
-	short Size;	// +0x10  // NAME 3: the client's Print text 'Size='
-	unsigned char Color;	// +0x12  // NAME 3: the client's Print text 'Color='
+	char *String;	// +0x0C (Size bytes, the text and its 0)  // NAME 2 gen: the client's Print text 'String='
+	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
+	unsigned char Color;	// +0x12  // NAME 2 gen: the client's Print text 'Color='
 	bool Owned;	// +0x13 (String new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means
 };
 

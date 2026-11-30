@@ -4,7 +4,7 @@
 **	Original location: unknown (name PROVISIONAL, D137, as kv_acc_array.h): the time accessors of kv_acc.cpp, which
 **	kv_time_adds.cpp's adds make.
 */
-#ifndef __KV_ACC_TIME_H	// NAME 3 [kv_acc_time.h]: PROVISIONAL
+#ifndef __KV_ACC_TIME_H	// NAME 2 builder [kv_acc_time.h]: PROVISIONAL
 #define __KV_ACC_TIME_H
 
 #include "kv_accessor.h"

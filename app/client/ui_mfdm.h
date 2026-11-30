@@ -99,8 +99,8 @@ public:
 	virtual int Unknown_28() { return((int)this); }		// 0x5C3A60
 
 	FontSys *Lines[8];									// +0x08 ('MFD_X_DIRECTION' ...)  // NAME 2: what it holds
-	int Pitch;											// +0x28  // NAME 3: its label 'Pitch: %d'
-	int Heading;										// +0x2C  // NAME 3: its label 'Heading: %d'
+	int Pitch;											// +0x28  // NAME 2 builder: its label 'Pitch: %d'
+	int Heading;										// +0x2C  // NAME 2 builder: its label 'Heading: %d'
 	int Unknown30;										// +0x30
 	char DirectionY;									// +0x34  // NAME 2: 'Y %c'
 	char DirectionX;									// +0x35  // NAME 2: 'X %c'

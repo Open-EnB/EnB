@@ -6,7 +6,7 @@
 **	every object found here.
 */
 
-#ifndef __TARGET_FIND_H  // NAME 3 [target_find.h]: header name assumed from the client's target_find.cpp
+#ifndef __TARGET_FIND_H  // NAME 2 d24 [target_find.h]: header name assumed from the client's target_find.cpp
 #define __TARGET_FIND_H
 
 #include <vector>
@@ -44,7 +44,7 @@ struct TargetFindEntryStruct	// NAME 1: neutral (D10)
 	bool operator==(ClientObjectClass *co) const { return(co == Object); }
 };
 
-class TargetFindClass	// NAME 3: class-from-file (D24) for target_find.cpp
+class TargetFindClass	// NAME 2 d24: class-from-file (D24) for target_find.cpp
 {
 public:
 	TargetFindClass(SpaceClientClass *client);								// 0x7C3F10
@@ -63,7 +63,7 @@ public:
 	ClientObjectClass *Select_Nearest_200();						// 0x7C4310  // NAME 1: neutral (D10)
 	ClientObjectClass *Select_Nearest_Navigation();					// 0x7C4340  // NAME 2: what it does
 	ClientObjectClass *Select_Nearest_Neutral();					// 0x7C4370  // NAME 2: what it does
-	ClientObjectClass *Select_Group_Member(unsigned idx);			// 0x7C43A0 (0x5946D0, 0x59DB10)  // NAME 3 [idx]: the FAIL_IF's  // NAME 2: what it does
+	ClientObjectClass *Select_Group_Member(unsigned idx);			// 0x7C43A0 (0x5946D0, 0x59DB10)  // NAME 2 builder [idx]: the FAIL_IF's  // NAME 2: what it does
 	ClientObjectClass *Select_Player();								// 0x7C44B0: the player; the group's, or the avatars', filter  // NAME 2: what it does
 	ClientObjectClass *Select_And_Set_Filter(ClientObjectClass *co);	// 0x7C44F0: co; further cycling stays among its kind  // NAME 2: what it does
 

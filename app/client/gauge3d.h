@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef GAUGE3D_H  // NAME 3 [gauge3d.h]: the header of gauge3d.cpp
+#ifndef GAUGE3D_H  // NAME 2 d24 [gauge3d.h]: the header of gauge3d.cpp
 #define GAUGE3D_H
 
 #include "..\..\ww3d2\dynamesh.h"

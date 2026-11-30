@@ -9,7 +9,7 @@
 
 class INIClass;
 
-class BridgeSoundManagerClass : public AmbientSoundManagerClass  // NAME 3: class-from-file (D24) for audio/bridgesounds.cpp (P-L18-2)
+class BridgeSoundManagerClass : public AmbientSoundManagerClass  // NAME 2 d24: class-from-file (D24) for audio/bridgesounds.cpp (P-L18-2)
 {
 public:
 	BridgeSoundManagerClass();

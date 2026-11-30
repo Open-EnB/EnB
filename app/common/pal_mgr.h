@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef __PAL_MGR_H  // NAME 3 [pal_mgr.h]: header name assumed from the client's pal_mgr.cpp
+#ifndef __PAL_MGR_H  // NAME 2 d24 [pal_mgr.h]: header name assumed from the client's pal_mgr.cpp
 #define __PAL_MGR_H
 
 void Unknown_848250(void);										// 0x848250  // NAME 1: neutral (D10)

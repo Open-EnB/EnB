@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef __GALAXY_MAP_PIP_H  // NAME 3 [galaxy_map_pip.h]: header name assumed from the client's galaxy_map_pip.cpp
+#ifndef __GALAXY_MAP_PIP_H  // NAME 2 d24 [galaxy_map_pip.h]: header name assumed from the client's galaxy_map_pip.cpp
 #define __GALAXY_MAP_PIP_H
 
 #include "always.h"
@@ -71,8 +71,8 @@ public:
 	GalaxyMapFocalPoint Start;						// +0xD0 (the ease's start)  // NAME 2: what it holds
 	float Ease;											// +0x10C (0 .. 1 while easing, else -1)  // NAME 2: what it holds
 	float EaseRate;										// +0x110 (0x5406A0: 0.001)  // NAME 2: what it holds
-	RefCountPtr<RenderObjClass> GalaxyBackground;		// +0x114  // NAME 3: the FAIL_IF's
-	RefCountPtr<RenderObjClass> Grid;					// +0x118  // NAME 3: the FAIL_IF's
+	RefCountPtr<RenderObjClass> GalaxyBackground;		// +0x114  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<RenderObjClass> Grid;					// +0x118  // NAME 2 builder: the FAIL_IF's
 };
 
 #endif // __GALAXY_MAP_PIP_H

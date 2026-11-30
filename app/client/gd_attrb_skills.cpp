@@ -15,7 +15,7 @@
 #include "gd_slot_data.h"
 #include "skill_render.h"
 extern const int Unknown_B0804C;	// 0xB0804C: 40, the tooltip's width (read as an int, so not a literal; no other reader)  // NAME 1: neutral (D10)
-#define MAX_SKILLS 11	// NAME 3: the assert's; the dots' array
+#define MAX_SKILLS 11	// NAME 2 builder: the assert's; the dots' array
 // What the skill data holds about a skill, as far as this file calls it (0x6A5440's class, at the data's +0x50)
 struct SkillLevelAvailabilityStruct { int Unknown00; int Unknown04; };	// NAME 1: neutral (D10), as ui_attrb.cpp's
 class SkillDataPeekClass	// NAME 1: neutral (D10), as ui_attrb_skills.cpp's
@@ -40,7 +40,7 @@ public:
 
 struct Unknown815320Struct { char Unknown00[0x10]; int Unknown10; int Unknown14; unsigned int Unknown18; bool Unknown1C; unsigned int Get_18() { return(Unknown18); } };	// NAME 1: neutral (D10)
 
-struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int Unknown10; };	// NAME 3 [Abilities]: its assert
+struct Unknown8155B0Struct { std::vector<Unknown815320Struct *> Abilities; int Unknown10; };	// NAME 2 builder [Abilities]: its assert
 class SkillAbilityNamesDatabase { public: static Unknown815320Struct *Unknown_815320(int ability); static const Unknown8155B0Struct &Unknown_8155B0(int skill); };	// NAME 1: neutral (D10)
 class SkillNamesDatabase { public: static const char *Unknown_818200(int skill); static const char *Unknown_818250(int skill); static const char *Unknown_8182A0(int skill, int level);	// as ui_attrb.cpp
 	static unsigned int Unknown_8185C0(int skill, int index); };	// NAME 1: neutral (D10)

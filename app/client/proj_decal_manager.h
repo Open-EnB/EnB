@@ -8,7 +8,7 @@
 #pragma once
 #endif
 
-#ifndef PROJ_DECAL_MANAGER_H	// NAME 3 [proj_decal_manager.h]: beside the client's proj_decal_manager.cpp
+#ifndef PROJ_DECAL_MANAGER_H	// NAME 2 builder [proj_decal_manager.h]: beside the client's proj_decal_manager.cpp
 #define PROJ_DECAL_MANAGER_H
 
 #include <vector>
@@ -29,7 +29,7 @@ public:
 	bool Lighting;								// +0x08  // NAME 2: from INI key 'Lighting'
 };
 
-class ProjDecalManagerClass		// NAME 3: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector)
+class ProjDecalManagerClass		// NAME 2 d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector)
 {
 public:
 	void Load(const char *ini_filename);		// 0x763050: 'proj_dec.ini'  // NAME 2: what it does

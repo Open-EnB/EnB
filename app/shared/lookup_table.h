@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#ifndef __LOOKUP_TABLE_H  // NAME 3 [lookup_table.h]: header name assumed from the client's lookup_table.cpp
+#ifndef __LOOKUP_TABLE_H  // NAME 2 d24 [lookup_table.h]: header name assumed from the client's lookup_table.cpp
 #define __LOOKUP_TABLE_H
 
 #include <string>
@@ -32,7 +32,7 @@
 struct INISection;
 
 // One table: maps an index to a value (vtable 0xAEC798, its Lookup a pure virtual)
-class LookupTableClass : public RefCountClass  // NAME 3: by convention (D24) from the client's file lookup_table.cpp
+class LookupTableClass : public RefCountClass  // NAME 2 d24: by convention (D24) from the client's file lookup_table.cpp
 {
 public:
 	protected: virtual ~LookupTableClass() {} public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2: what it does (the self-test's floor->Lookup(index))

@@ -14,14 +14,14 @@
 #pragma once
 #endif
 
-#ifndef PKFLAG_H  // NAME 3 [pkflag.h]: after the client's pkflag.cpp (D57)
+#ifndef PKFLAG_H  // NAME 2 builder [pkflag.h]: after the client's pkflag.cpp (D57)
 #define PKFLAG_H
 
 #include "pk.h"
 
 // the base of the flagged packets: vtable 0xB0A3D4 (UnknownPacketBaseClass's slots, +0x28 pure; its scalar
 // deleting destructor 0x882950 and destructor 0x882910 are emitted in the effects' object)
-class FlagPacketClass : public UnknownPacketBaseClass  // NAME 3: after the client's file pkflag.cpp (D24)
+class FlagPacketClass : public UnknownPacketBaseClass  // NAME 2 d24: after the client's file pkflag.cpp (D24)
 {
 public:
 	virtual int Get_Flag_Count() = 0;	// +0x28 (the number of flag bits)  // NAME 2: what pkflag.cpp's asserts call it (flag_max)

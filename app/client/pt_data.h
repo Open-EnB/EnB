@@ -38,7 +38,7 @@ class Unknown696320Class  // NAME 1: neutral (D10)
 public:
 	Unknown696320Class();								// 0x696320
 	~Unknown696320Class();								// 0x696700
-	Unknown696320RecordStruct *Unknown_6967A0(int idx);	// 0x6967A0 (G_ASSERT 'idx >= 0')  // NAME 3 [idx]: the G_ASSERT's
+	Unknown696320RecordStruct *Unknown_6967A0(int idx);	// 0x6967A0 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
 	std::vector<Unknown696320RecordStruct *> List;		// +0x00  // NAME 1: what it holds
@@ -62,7 +62,7 @@ class Unknown696810Class  // NAME 1: neutral (D10)
 public:
 	Unknown696810Class();								// 0x696810
 	~Unknown696810Class();								// 0x696BC0
-	Unknown696810RecordStruct *Unknown_696C60(int idx);	// 0x696C60 (G_ASSERT 'idx >= 0')  // NAME 3 [idx]: the G_ASSERT's
+	Unknown696810RecordStruct *Unknown_696C60(int idx);	// 0x696C60 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
 	std::vector<Unknown696810RecordStruct *> List;		// +0x00  // NAME 1: what it holds
@@ -90,7 +90,7 @@ class Unknown696CD0Class  // NAME 1: neutral (D10)
 public:
 	Unknown696CD0Class();								// 0x696CD0
 	~Unknown696CD0Class();								// 0x697110
-	Unknown696CD0RecordStruct *Unknown_6971B0(int idx);	// 0x6971B0 (G_ASSERT 'idx >= 0')  // NAME 3 [idx]: the G_ASSERT's
+	Unknown696CD0RecordStruct *Unknown_6971B0(int idx);	// 0x6971B0 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
 	std::vector<Unknown696CD0RecordStruct *> List;		// +0x00  // NAME 1: what it holds

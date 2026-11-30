@@ -14,7 +14,7 @@ class ProxyRenderObjClass;
 // The ship's PIP (0xB0 bytes, table 0xAEF058: the destructor only; ui_pda_equip.cpp makes it, gd_ship_equip_pip.cpp
 // turns and zooms it): the ship's model through a proxy in the PIP's scene, a light turned 30 degrees off the camera,
 // the camera on a trackball at a distance scaled by CameraManagerClass::Unknown_79B6B0
-class ShipEquipPipClass : public PIPSceneClass	// NAME 3: class-from-file (D24) for app\Client\ship_equip_pip.cpp
+class ShipEquipPipClass : public PIPSceneClass	// NAME 2 d24: class-from-file (D24) for app\Client\ship_equip_pip.cpp
 {
 public:
 	ShipEquipPipClass(SpaceClientClass *client);					// 0x541DE0 (FAIL_IF '!scene' l.96)  // NAME 1 [client]: what the window passes

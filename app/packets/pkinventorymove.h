@@ -34,12 +34,12 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x894F50
 	virtual int Print(char *buffer, int len);	// +0x10 0x894F70
 
-	int ID;	// +0x0C (network order)  // NAME 3: the client's Print text 'ID='
-	InventoryEnum FromInv;	// +0x10  // NAME 3: the client's Print text 'FromInv='
-	int FromSlot;	// +0x14  // NAME 3: the client's Print text 'FromSlot='
-	InventoryEnum ToInv;	// +0x18  // NAME 3: the client's Print text 'ToInv='
-	int ToSlot;	// +0x1C  // NAME 3: the client's Print text 'ToSlot='
-	int Num;	// +0x20  // NAME 3: the client's Print text 'Num='
+	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
+	InventoryEnum FromInv;	// +0x10  // NAME 2 gen: the client's Print text 'FromInv='
+	int FromSlot;	// +0x14  // NAME 2 gen: the client's Print text 'FromSlot='
+	InventoryEnum ToInv;	// +0x18  // NAME 2 gen: the client's Print text 'ToInv='
+	int ToSlot;	// +0x1C  // NAME 2 gen: the client's Print text 'ToSlot='
+	int Num;	// +0x20  // NAME 2 gen: the client's Print text 'Num='
 };
 
 // opcode 40 (0x0028, INVENTORY_SORT): vtable 0xB0AE64, constructor 0x895070, 0x24 bytes
@@ -53,12 +53,12 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x895260
 	virtual int Print(char *buffer, int len);	// +0x10 0x895280
 
-	int ID;	// +0x0C (network order)  // NAME 3: the client's Print text 'ID='
-	InventoryEnum TargetInv;	// +0x10  // NAME 3: the client's Print text 'TargetInv='
-	int Sort1;	// +0x14  // NAME 3: the client's Print text 'Sort1='
-	int Sort2;	// +0x18  // NAME 3: the client's Print text 'Sort2='
-	int Sort3;	// +0x1C  // NAME 3: the client's Print text 'Sort3='
-	bool Reverse;	// +0x20  // NAME 3: the client's Print text 'Reverse='
+	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
+	InventoryEnum TargetInv;	// +0x10  // NAME 2 gen: the client's Print text 'TargetInv='
+	int Sort1;	// +0x14  // NAME 2 gen: the client's Print text 'Sort1='
+	int Sort2;	// +0x18  // NAME 2 gen: the client's Print text 'Sort2='
+	int Sort3;	// +0x1C  // NAME 2 gen: the client's Print text 'Sort3='
+	bool Reverse;	// +0x20  // NAME 2 gen: the client's Print text 'Reverse='
 };
 
 #endif

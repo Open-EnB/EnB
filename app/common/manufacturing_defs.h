@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef MANUFACTURING_DEFS_H  // NAME 3 [manufacturing_defs.h]: header name assumed from the client's manufacturing_defs.cpp
+#ifndef MANUFACTURING_DEFS_H  // NAME 2 d24 [manufacturing_defs.h]: header name assumed from the client's manufacturing_defs.cpp
 #define MANUFACTURING_DEFS_H
 
 // NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
@@ -58,9 +58,9 @@ enum { MANUFACTURING_VALIDITY_START = 0, MANUFACTURING_VALIDITY_COUNT = 18 };
 enum { MANUFACTURING_DIFFICULTY_INVALID = 0, NUM_MANUFACTURING_DIFFICULTY = 7 };
 
 // An item's manufacturing type (the client's _TypeDef 0xBAED48: None -1, Items 0, Components 1).
-enum MfgTypeEnum { MFG_TYPE_NONE = -1 };	// NAME 3: the client's MfgTypeStruct / _TypeDef
+enum MfgTypeEnum { MFG_TYPE_NONE = -1 };	// NAME 2 builder: the client's MfgTypeStruct / _TypeDef
 // An item's manufacturing category (_CategoryDef 0xBAED68: None -1, Weapons 10 ... Trade Goods 90).
-enum MfgCategoryEnum { MFG_CATEGORY_NONE = -1 };	// NAME 3: the client's MfgCategoryStruct / _CategoryDef
+enum MfgCategoryEnum { MFG_CATEGORY_NONE = -1 };	// NAME 2 builder: the client's MfgCategoryStruct / _CategoryDef
 // The lab's modes as bit flags (Mode_To_Bit_Flag 0x845990, Bit_Flag_To_Mode 0x845A10).
 enum ManufacturingModeBitFlag { MODE_FLAG_NONE = 0 };	// NAME 2: by analogy with the client's GameActionValidityBitFlag
 

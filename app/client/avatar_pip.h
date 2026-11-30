@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef __AVATAR_PIP_H  // NAME 3 [avatar_pip.h]: header name assumed from the client's avatar_pip.cpp
+#ifndef __AVATAR_PIP_H  // NAME 2 d24 [avatar_pip.h]: header name assumed from the client's avatar_pip.cpp
 #define __AVATAR_PIP_H
 
 #include "always.h"
@@ -32,7 +32,7 @@ class SimpleSceneClass;
 class LightClass;
 class AvatarClass;
 
-class AvatarPipClass  // NAME 3: class-from-file (D24) for app\client\avatar_pip.cpp
+class AvatarPipClass  // NAME 2 d24: class-from-file (D24) for app\client\avatar_pip.cpp
 {
 public:
 	AvatarPipClass();									// 0x7E31B0
@@ -46,8 +46,8 @@ public:
 	void Unknown_7E4520(const RefCountPtr<RenderObjClass> &model);	// 0x7E4520 (the model onto the carrier, the scene into PIPView's sort list at the vp's sort level + 1)  // NAME 1 [model]: what it holds
 	void Unknown_7E4740(bool force);					// 0x7E4740 (the camera's viewport and view plane from the vp's position and size, unless unchanged)  // NAME 1 [force]: what it does
 
-	SpaceClientClass *Client;									// +0x00 (0x7E36B0's FAIL_IF '!Client->CurrentView')  // NAME 3: the FAIL_IF's
-	UIViewClass *PIPView;								// +0x04 (the current view's slot +0x20)  // NAME 3: the FAIL_IF's
+	SpaceClientClass *Client;									// +0x00 (0x7E36B0's FAIL_IF '!Client->CurrentView')  // NAME 2 builder: the FAIL_IF's
+	UIViewClass *PIPView;								// +0x04 (the current view's slot +0x20)  // NAME 2 builder: the FAIL_IF's
 	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 1: neutral (D10): what it holds
 	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 1: neutral (D10): what it holds
 	RefCountPtr<RenderObjClass> Unknown010;				// +0x10 the vp (0x7E36B0)

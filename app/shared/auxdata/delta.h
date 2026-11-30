@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __DELTA_H  // NAME 3 [delta.h]: header name assumed from the client's delta.cpp
+#ifndef __DELTA_H  // NAME 2 d24 [delta.h]: header name assumed from the client's delta.cpp
 #define __DELTA_H
 
 #include <vector>
@@ -62,7 +62,7 @@ public:
 extern int DeltaUnknownGlobal; extern int DeltaUnknownCounter;  // NAME 1: neutral (D10); the counter (0xBE3B44) numbers them
 
 // vtable 0xAEAD70, size 0x84
-class DeltaClass : public DeltaInterfaceClass  // NAME 3: by convention (D24) from the client's file delta.cpp (D37; earlier research notes: DeltaBase)
+class DeltaClass : public DeltaInterfaceClass  // NAME 2 d24: by convention (D24) from the client's file delta.cpp (D37; earlier research notes: DeltaBase)
 {
 public:
 	DeltaClass(const char *name);														// 0x4A4D40

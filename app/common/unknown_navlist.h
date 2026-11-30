@@ -25,7 +25,7 @@ class PacketClass;
 bool Music_Type_From_Name(const char *name, int *type);		// 0x8462A0 (no caller)  // NAME 2: what it does
 char *Music_Type_Name(char *buffer, int len, int type);		// 0x8462F0 (no caller)  // NAME 2: what it does
 
-class NavigationListClass	// NAME 3: WARP's Print text 'NavigationListSize='
+class NavigationListClass	// NAME 2 builder: WARP's Print text 'NavigationListSize='
 {
 public:
 	NavigationListClass();								// 0x846330

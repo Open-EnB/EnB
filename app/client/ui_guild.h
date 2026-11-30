@@ -26,10 +26,10 @@ public:
 	UIGuildClass(SpaceClientClass *client);						// 0x819420  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIGuildClass();							// 0x8196D0 (deleting 0x8196A0)
 	virtual void Unknown_54();							// +0x54 0x8199F0 ('tsi35a', 'fa_tsi35a.ini': the buttons, the rows, the list window and the two entries, the slider)
-	virtual void Activate();							// +0x58 0x819FB0 (activated: the lists emptied; the rank names and the list requested, or 'Create a new Guild')  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x819FB0 (activated: the lists emptied; the rank names and the list requested, or 'Create a new Guild')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x81A200 (deactivated: the buttons off, the lists emptied)
 	virtual void Unknown_60();							// +0x60 0x81A330 (every frame: the slider, the rows, the entries; closed when out of a guild)
-	virtual bool Process_Input(int key);					// +0x68 0x81A420 (the buttons 1-13, the rows 15-21)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x81A420 (the buttons 1-13, the rows 15-21)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x81AA50 (the three entries moved too)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_81AAD0(int count);						// 0x81AAD0 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Unknown_81AB50();								// 0x81AB50 (Top from the slider's value; the rows refreshed when it moved)

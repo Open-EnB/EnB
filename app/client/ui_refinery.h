@@ -17,16 +17,16 @@ class UIManuListClass;			// ui_manu.cpp's formula list ('KnownFormula')
 
 // ui_refinery.cpp's refinery window (0xB08 bytes, tables 0xAF6DBC / 0xAF6DB0 / 0xAF6DA4; made by 0x69F8F0, sbaseview.cpp,
 // case 5: the starbase view's +0x184)
-class UIRefineryClass : public Unknown5BB320Class	// NAME 3: class-from-file (D24) for app\client\ui_refinery.cpp
+class UIRefineryClass : public Unknown5BB320Class	// NAME 2 d24: class-from-file (D24) for app\client\ui_refinery.cpp
 {
 public:
 	UIRefineryClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 1 [view, layer]: what 0x69F8F0 passes (as ui_manu.h's)
 	virtual ~UIRefineryClass();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)
 	virtual void Unknown_54();							// 0x5EBC30
-	virtual void Activate();							// 0x5EC270  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// 0x5EC270  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// 0x5EC570
 	virtual void Unknown_60();							// 0x5EC6D0
-	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceClass's, then the two sub-windows')  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5ECBB0(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 1 [index, show, text]: as ui_manu.h's 0x5B1AF0
 	void Unknown_5ECCE0(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 1 [row]: neutral
@@ -57,7 +57,7 @@ public:
 	bool Unknown8EC[500];								// +0x8EC
 	int Unknown0AE0;									// +0xAE0 the first row shown
 	int Unknown0AE4;									// +0xAE4 the entries in the list
-	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 3: the assert's
+	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 2 builder: the assert's
 	DeltaContainer *Unknown0AEC;					// +0xAEC: the target item's aux data
 	int Unknown0AF0;									// +0xAF0: what is pending (1 an item id, 2 a refresh, 3 an attempt)
 	float Unknown0AF4;									// +0xAF4 (counted down by slot +0x60)

@@ -13,7 +13,7 @@ class RenderObjClass;
 
 // A starbase's ambient sounds, from starbasesounds<n>.ini: five channels, one per room ('Hangar' ... : the
 // section-name table 0xB6F73C). 0x4C bytes (the starbase view's +0x1F4; the view is 0x240).
-class StarbaseSoundClass : public AmbientSoundManagerClass  // NAME 3: class-from-file (D24) for audio/starbasesound.cpp
+class StarbaseSoundClass : public AmbientSoundManagerClass  // NAME 2 d24: class-from-file (D24) for audio/starbasesound.cpp
 {
 public:
 	enum {

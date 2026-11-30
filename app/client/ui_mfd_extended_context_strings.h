@@ -10,7 +10,7 @@
 class FontSys;
 
 // A panel of text lines (vtable 0xAF39FC, slots +0x14..+0x1C pure): one FontSys per named string template
-class UIMFDExtendedContextStringsClass : public UIMFDExtendedContextClass	// NAME 3: D24 class-from-file for ui_mfd_extended_context_strings.cpp
+class UIMFDExtendedContextStringsClass : public UIMFDExtendedContextClass	// NAME 2 d24: D24 class-from-file for ui_mfd_extended_context_strings.cpp
 {
 public:
 	UIMFDExtendedContextStringsClass(ClientObjectClass *co, MFDInterface *owner);	// 0x5C1090 (co unused)  // NAME 2 [co, owner]: what its subclass passes

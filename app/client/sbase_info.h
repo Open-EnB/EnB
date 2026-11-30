@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __SBASE_INFO_H  // NAME 3 [sbase_info.h]: header name assumed from the client's sbase_info.cpp
+#ifndef __SBASE_INFO_H  // NAME 2 d24 [sbase_info.h]: header name assumed from the client's sbase_info.cpp
 #define __SBASE_INFO_H
 
 #include <string>
@@ -55,7 +55,7 @@ public:
 };
 
 // An NPC of a room: 0x12C bytes
-class StarbaseNPCClass	// NAME 3: by the other two classes' names and the assert '!npc'
+class StarbaseNPCClass	// NAME 2 builder: by the other two classes' names and the assert '!npc'
 {
 public:
 	// The booths: ui_starbase.cpp's VB_ models by Get_Booth_Index() (0xB8AA18)
@@ -123,7 +123,7 @@ public:
 };
 
 // The starbase: 0x1C bytes (the starbase view's +0x1B4)
-class StarbaseInfoClass	// NAME 3: by convention (D24) from the client's file sbase_info.cpp and its message category 'Starbase Info'
+class StarbaseInfoClass	// NAME 2 d24: by convention (D24) from the client's file sbase_info.cpp and its message category 'Starbase Info'
 {
 public:
 	StarbaseInfoClass(int style);	// 0x6981C0

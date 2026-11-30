@@ -25,19 +25,19 @@ class PxList;
 class PxEnd  // NAME 2: a box's low or high end in the sorted lists
 {
 public:
-	enum EndType {  // NAME 3: PxList's dump prints "LOW" / "HIGH" for it
-		LOW = 0,  // NAME 3: as above
-		HIGH = 1  // NAME 3: as above
+	enum EndType {  // NAME 2 builder: PxList's dump prints "LOW" / "HIGH" for it
+		LOW = 0,  // NAME 2 builder: as above
+		HIGH = 1  // NAME 2 builder: as above
 	};
 
 	PxEnd(PxBox *box, int type);	// 0x44B760  // NAME 2 [box, type]: what it stores
 	~PxEnd();						// 0x44B7B0 (empty)
 
-	PxBox *Box;						// +0x00  // NAME 3: the dump's "Box = %p"
+	PxBox *Box;						// +0x00  // NAME 2 builder: the dump's "Box = %p"
 	PxEnd *Next[3];					// +0x04 per axis  // NAME 2: the following end in the axis's list
 	PxEnd *Prev[3];					// +0x10 per axis  // NAME 2: the preceding end
-	Vector3 Pos;					// +0x1C  // NAME 3: the dump's "Pos = %f"
-	int Type;						// +0x28 LOW / HIGH  // NAME 3: the dump's "Type = %s"
+	Vector3 Pos;					// +0x1C  // NAME 2 builder: the dump's "Pos = %f"
+	int Type;						// +0x28 LOW / HIGH  // NAME 2 builder: the dump's "Type = %s"
 };
 
 /*
@@ -55,11 +55,11 @@ public:
 
 	void Get_Corners(Vector3 *low, Vector3 *high) const;			// 0x44BA70 (FAIL_IF '!(low && high)' l.180)  // NAME 2: what it does
 	void Remove();											// 0x44BB50 (FAIL_IF '!List' l.200)  // NAME 2: what it does
-	void Set_Self(int self);								// 0x44BB90  // NAME 3: the dump's "Self"
-	void Set_Test(int test);								// 0x44BBD0  // NAME 3: the dump's "Test"
-	void Set_Mask(int mask);								// 0x44BC10  // NAME 3: the dump's "Mask"
-	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 3: as above
-	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 3: PxList::Set_Corners
+	void Set_Self(int self);								// 0x44BB90  // NAME 2 builder: the dump's "Self"
+	void Set_Test(int test);								// 0x44BBD0  // NAME 2 builder: the dump's "Test"
+	void Set_Mask(int mask);								// 0x44BC10  // NAME 2 builder: the dump's "Mask"
+	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 2 builder: as above
+	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 
 	bool Wants(const PxBox *b) const { return((b->Self & Mask) == Test); }	// NAME 2: the filter every notification tests
 
@@ -67,9 +67,9 @@ public:
 	void *Owner;											// +0x08  // NAME 2: the constructor's argument
 	PxEnd *High;											// +0x0C (Type HIGH)  // NAME 2: 'new_high'
 	PxEnd *Low;												// +0x10 (Type LOW)  // NAME 2: 'new_low'
-	int Self;												// +0x14  // NAME 3: the dump's "Self"
-	int Test;												// +0x18  // NAME 3: the dump's "Test"
-	int Mask;												// +0x1C  // NAME 3: the dump's "Mask"
+	int Self;												// +0x14  // NAME 2 builder: the dump's "Self"
+	int Test;												// +0x18  // NAME 2 builder: the dump's "Test"
+	int Mask;												// +0x1C  // NAME 2 builder: the dump's "Mask"
 };
 
 /*
@@ -78,15 +78,15 @@ public:
 class PxList : public PxEnd
 {
 public:
-	PxList();												// 0x44BE90  // NAME 3: PxList is the client's (PxList::Insert)
+	PxList();												// 0x44BE90  // NAME 2 builder: PxList is the client's (PxList::Insert)
 	~PxList();												// 0x44BF00 (FAIL_IF '!Is_Empty()' l.292)
 
 	bool Is_Empty() const { return(Next[0] == (const PxEnd *)this); }		// the client's name, the FAIL_IF '!Is_Empty()'
 	void Insert(PxBox *box);								// 0x44BFC0 'PxList::Insert' (FAIL_IFs l.306 / 309)
 	void Remove(PxBox *box);								// 0x44C2E0 (FAIL_IFs l.410 / 413)  // NAME 2: Insert's opposite
 	void Remove_All();										// 0x44C4E0  // NAME 2: what it does
-	void Set_Self(PxBox *box, int self);					// 0x44C520 (FAIL_IF '!box' l.490)  // NAME 3: PxBox::Set_Self's
-	void Set_Test_Mask(PxBox *box, int test, int mask);		// 0x44C690 (FAIL_IF '!box' l.564)  // NAME 3: as above
+	void Set_Self(PxBox *box, int self);					// 0x44C520 (FAIL_IF '!box' l.490)  // NAME 2 builder: PxBox::Set_Self's
+	void Set_Test_Mask(PxBox *box, int test, int mask);		// 0x44C690 (FAIL_IF '!box' l.564)  // NAME 2 builder: as above
 	void Set_Corners(PxBox *box, const Vector3 &low, const Vector3 &high);	// 0x44C900 'PxList::Set_Corners'
 	void Dump();											// 0x44D210 (prints the three axes)  // NAME 2: what it does
 	bool Is_Sorted();										// 0x44D320  // NAME 2: what it tests

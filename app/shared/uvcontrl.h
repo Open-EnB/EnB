@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef UVCONTRL_H  // NAME 3 [uvcontrl.h]: header-from-file (D137) for app\shared\uvcontrl.cpp
+#ifndef UVCONTRL_H  // NAME 2 builder [uvcontrl.h]: header-from-file (D137) for app\shared\uvcontrl.cpp
 #define UVCONTRL_H
 
 class RenderObjClass;
@@ -33,7 +33,7 @@ protected:
 };
 
 // A linear offset mapper's controller (table 0xAEAA20); Unknown_671300Class scrolls its texture with it
-class UVControllerClass : public Unknown4A0FB0Class	// NAME 3: class-from-file (D24) for app\shared\uvcontrl.cpp
+class UVControllerClass : public Unknown4A0FB0Class	// NAME 2 d24: class-from-file (D24) for app\shared\uvcontrl.cpp
 {
 public:
 	UVControllerClass(RenderObjClass *robj, int index, int stage);	// 0x4A1240 (MAPPER_ID_LINEAR_OFFSET)

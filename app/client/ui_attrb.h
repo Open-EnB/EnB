@@ -23,11 +23,11 @@ public:
 	virtual ~Unknown546A80Class();						// 0x546B50 (deleting 0x546B20)
 	virtual void Unknown_54();							// +0x54 0x546DD0 (the mesh, the experience display, the picture, the styles)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5472C0 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
-	virtual void Activate();							// +0x58 0x5472F0 (onto the tab mesh, every text set)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5472F0 (onto the tab mesh, every text set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x547370
 	void Unknown_5473B0();								// 0x5473B0 (the picture's avatar unless +0xAC; StarbaseInterface::Unknown_60 calls it)
 	virtual void Unknown_60();							// +0x60 0x5473F0 (every frame: the picture, the changed texts)
-	virtual bool Process_Input(int key);					// +0x68 0x547550 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x547550 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_547570();								// 0x547570 (the name and the class; G_ASSERT 'avatar' line 237)
 	int Unknown_547730(DeltaTemplateClass<int> *field, const char *style);	// 0x547730 (the field's value, or -1, into the style; 0x5477C0 inlines it)  // NAME 1 [field, style]: neutral
 	void Unknown_5477C0(bool all);						// 0x5477C0 (the three levels and their sum; then the experience display)  // NAME 1 [all]: neutral (true: every set field, false: the changed ones)
@@ -61,7 +61,7 @@ public:
 	Unknown548D60Class(SpaceClientClass *client);				// 0x5482B0 (0xDC bytes)  // NAME 1 [client]: as BioInterface's
 	virtual ~Unknown548D60Class();						// 0x548440 (deleting 0x548410)
 	virtual void Unknown_54();							// 0x548610 (the buttons, the styles, the gadget)
-	virtual bool Process_Input(int key);					// 0x548C50 (key 1 closes, key 2 sends SkillPacketClass)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x548C50 (key 1 closes, key 2 sends SkillPacketClass)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_548D60(class SkillDataClass *list, int skill, int index);	// 0x548D60: the selected skill's texts (ui_attrb_skills.cpp calls it)  // NAME 1 [list, skill, index]: as ui_attrb_skills.cpp's
 	void Unknown_5494E0(bool on);						// 0x5494E0 ('UPGRADE' on, its style shown and the requirement hidden; or the other way)  // NAME 1 [on]: neutral
 

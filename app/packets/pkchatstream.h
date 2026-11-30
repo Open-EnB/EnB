@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKCHATSTREAM_H  // NAME 3 [pkchatstream.h]: by convention from its class ChatstreamPacketClass (thunk order) and its place in retail's object order (after pkchatproxy)
+#ifndef PKCHATSTREAM_H  // NAME 2 d24 [pkchatstream.h]: by convention from its class ChatstreamPacketClass (thunk order) and its place in retail's object order (after pkchatproxy)
 #define PKCHATSTREAM_H
 
 #include "pk.h"
@@ -32,11 +32,11 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x87DFC0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x87DFA0
 
-	int GameID;	// +0x0C  // NAME 3: the client's Print text 'GameID='
-	char Type;	// +0x10  // NAME 3: the client's Print text 'Type='
-	char *ChatString;	// +0x14 (ChatSize bytes)  // NAME 3: the client's Print text 'ChatString='
-	short ChatSize;	// +0x18  // NAME 3: the client's Print text 'ChatSize='
-	char *TargetName;	// +0x1C (TargetNameSize bytes, the name and its 0; printed as %d)  // NAME 3: the client's Print text 'TargetName='
+	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
+	char Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='
+	char *ChatString;	// +0x14 (ChatSize bytes)  // NAME 2 gen: the client's Print text 'ChatString='
+	short ChatSize;	// +0x18  // NAME 2 gen: the client's Print text 'ChatSize='
+	char *TargetName;	// +0x1C (TargetNameSize bytes, the name and its 0; printed as %d)  // NAME 2 gen: the client's Print text 'TargetName='
 	short TargetNameSize;	// +0x20  // NAME 2: what it holds
 	bool Owned;	// +0x22 (the strings new[]'d by the packet: the destructor deletes them)  // NAME 2: what it means, as MessageStringPacketClass's
 };

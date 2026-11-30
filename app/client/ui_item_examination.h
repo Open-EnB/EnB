@@ -31,18 +31,18 @@ public:
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Unknown_5C();																// 0x532500 (the panels cleared)  // NAME 1: neutral (D10)
 	virtual void Unknown_60();																// 0x5325C0 (the base's)  // NAME 1: neutral (D10)
-	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);														// 0x5325E0 (key 1 closes)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x532610 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual SlotDataClass *Peek_Slot_Data();													// 0x532460 (Item)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_94();																// 0x532640 (FAIL_IF 'State != UI_CLOSED', '!client', '!space_client')  // NAME 1: neutral (D10)
 
-	enum { UI_CLOSED = 0 };																	// (the FAIL_IF 'State != UI_CLOSED')  // NAME 3: the FAIL_IF's
+	enum { UI_CLOSED = 0 };																	// (the FAIL_IF 'State != UI_CLOSED')  // NAME 2 builder: the FAIL_IF's
 
 	RefCountPtr<InvDataClass> Item;														// +0xB0  // NAME 1: neutral (D10)
 	ControlKeyListClass Keys;																// +0xB4  // NAME 1: neutral (D10)
-	int State;																				// +0xC0 (FAIL_IF 'State != UI_CLOSED')  // NAME 3: the FAIL_IF's
+	int State;																				// +0xC0 (FAIL_IF 'State != UI_CLOSED')  // NAME 2 builder: the FAIL_IF's
 	RefCountPtr<UIItemExaminationTitleClass> Title;											// +0xC4  // NAME 1: neutral (D10)
-	RefCountPtr<DynamicWindowIconClass> CloseButton;										// +0xC8 (G_ASSERT 'CloseButton')  // NAME 3: the assert's
+	RefCountPtr<DynamicWindowIconClass> CloseButton;										// +0xC8 (G_ASSERT 'CloseButton')  // NAME 2 builder: the assert's
 	RefCountPtr<UIItemExaminationAttributesClass> Attributes;								// +0xCC  // NAME 1: neutral (D10)
 	RefCountPtr<UIItemExaminationSpecialsClass> Specials;									// +0xD0  // NAME 1: neutral (D10)
 	RefCountPtr<UIItemExaminationOptionsClass> Options;										// +0xD4  // NAME 1: neutral (D10)

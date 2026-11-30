@@ -17,7 +17,7 @@ public:
 	virtual void Unknown_54();							// +0x54 0x5D34F0 ('hsi01a': the buttons, their colours, the back gadget at 'frame04', the PIP)
 	virtual void Unknown_60();							// +0x60 0x5D3710 (the page checked, then the PIP's)
 	virtual void Unknown_64();							// +0x64 0x5D3800 (the page checked)
-	virtual bool Process_Input(int key);					// +0x68 0x5D38F0 (1 exit, 2-4 a pop-up browser, 5 / 6 the stuck page, 7 the players window)  // NAME 1 [key]: InterfaceClass's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5D38F0 (1 exit, 2-4 a pop-up browser, 5 / 6 the stuck page, 7 the players window)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D36D0 (InterfaceClass's, then the page's)  // NAME 1 [view, arg]: intrface.h's
 	void Unknown_5D3F80();								// 0x5D3F80 (a closed page released, the buttons reset; inlined into 0x5D3710 / 0x5D3800)
 	void Unknown_5D4070(int key);						// 0x5D4070 (buttons 2-7 on but key's; inlined into 0x5D38F0)  // NAME 1 [key]: Unknown_68's

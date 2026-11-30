@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-#ifndef PKGLOBALCONTAINER_H  // NAME 3 [pkglobalcontainer.h]: by convention from its class GlobalContainerRequest / Response (thunk order) and its place in retail's object order (between pkglobalconnect and pkglobalcreatecharacter)
+#ifndef PKGLOBALCONTAINER_H  // NAME 2 d24 [pkglobalcontainer.h]: by convention from its class GlobalContainerRequest / Response (thunk order) and its place in retail's object order (between pkglobalconnect and pkglobalcreatecharacter)
 #define PKGLOBALCONTAINER_H
 
 #include "pk.h"

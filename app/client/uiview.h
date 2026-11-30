@@ -12,7 +12,7 @@
 #pragma once
 #endif
 
-// NAME 3 [uiview.h]: the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp')
+// NAME 2 d24 [uiview.h]: the header of uiview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp')
 #ifndef __UIVIEW_H
 #define __UIVIEW_H
 

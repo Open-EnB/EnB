@@ -16,7 +16,7 @@ class AudibleSoundClass;
 // Its functions (0x437180-0x438800, the deque's instances to 0x439C40) lie right before musicmanager.cpp's in the
 // client, an object of its own (musicmanager.cpp calls Reset, Fade_Out, Fade_In, Add_Theme and Get_Current_Name out
 // of line; 0x43B190 tail-calls 0x438800, whose asserts l.364 / l.365 are). musiclist.cpp's notes give the evidence.
-class MusicListClass  // NAME 3: class-from-file (D24) for audio\musiclist.cpp
+class MusicListClass  // NAME 2 d24: class-from-file (D24) for audio\musiclist.cpp
 {
 public:
 	typedef std::vector<MusicComponentClass *> ThemeType;	// the client's local is 'theme' (asserts 'CurrentComponent < theme.size()', l.161; 'component < theme.size()', l.365)  // NAME 2: what it holds

@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_STRING_H  // NAME 3 [client_item_property_attribute_string.h]: assumed from the client's client_item_property_attribute_string.cpp
+#ifndef CLIENT_ITEM_PROPERTY_ATTRIBUTE_STRING_H  // NAME 2 d24 [client_item_property_attribute_string.h]: assumed from the client's client_item_property_attribute_string.cpp
 #define CLIENT_ITEM_PROPERTY_ATTRIBUTE_STRING_H
 
 #include "..\..\wwlib\refcount.h"
@@ -19,10 +19,10 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributeStringClass : public ClientItemPropertyAttributeClass  // NAME 3: class-from-file (D24) for client_item_property_attribute_string.cpp
+class ClientItemPropertyAttributeStringClass : public ClientItemPropertyAttributeClass  // NAME 2 d24: class-from-file (D24) for client_item_property_attribute_string.cpp
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributeStringClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, const std::string &value);	// 0x521560 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 29 and 30)  // NAME 1 [Create]: as the icon's; NAME 3 [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, units, unknown, value]: the builder's
+	static RefCountPtr<ClientItemPropertyAttributeStringClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, const std::string &value);	// 0x521560 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 29 and 30)  // NAME 1 [Create]: as the icon's; NAME 2 builder [label, tooltip]: the FAIL_IFs'; NAME 1 [sort, units, unknown, value]: the builder's
 
 	ClientItemPropertyAttributeStringClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, const std::string &value);	// 0x5216D0 (the base's level 1)
 	virtual ~ClientItemPropertyAttributeStringClass();	// 0x5218E0 (deleting 0x5218B0)

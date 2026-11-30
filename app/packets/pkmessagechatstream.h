@@ -32,10 +32,10 @@ public:
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x89D3A0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89D380
 
-	char *ChatString;	// +0x0C (Chatsize bytes)  // NAME 3: the client's Print text 'ChatString='
-	short Chatsize;	// +0x10  // NAME 3: the client's Print text 'Chatsize='
-	int ShipID;	// +0x14  // NAME 3: the client's Print text 'ShipID='
-	unsigned char Color;	// +0x18  // NAME 3: the client's Print text 'Color='
+	char *ChatString;	// +0x0C (Chatsize bytes)  // NAME 2 gen: the client's Print text 'ChatString='
+	short Chatsize;	// +0x10  // NAME 2 gen: the client's Print text 'Chatsize='
+	int ShipID;	// +0x14  // NAME 2 gen: the client's Print text 'ShipID='
+	unsigned char Color;	// +0x18  // NAME 2 gen: the client's Print text 'Color='
 	bool Owned;	// +0x19 (ChatString new[]'d by the packet: the destructor deletes it)  // NAME 2: what it means, as MessageStringPacketClass's
 };
 

@@ -9,7 +9,7 @@
 #pragma once
 #endif
 
-#ifndef GD_UIBACK_H  // NAME 3 [GD_UIBACK_H]: header name from gd_uiback.cpp's __FILE__ (D24)
+#ifndef GD_UIBACK_H  // NAME 2 d24 [GD_UIBACK_H]: header name from gd_uiback.cpp's __FILE__ (D24)
 #define GD_UIBACK_H
 
 #include "unknown_671300.h"
@@ -46,7 +46,7 @@ public:
 class RenderObjClass;
 
 // The base of the movable gadget and of 0x674C10's class (0x60 bytes, over UIMeshGadgetClass; ui_bio.cpp's bio tab, ui_cinfo.cpp's character info window and ui_cpit.cpp make it)
-class UIBackGadget : public UIMeshGadgetClass	// NAME 3: MovableUIBackGadget's base (RTTI); gd_uiback.cpp (D208)
+class UIBackGadget : public UIMeshGadgetClass	// NAME 2 builder: MovableUIBackGadget's base (RTTI); gd_uiback.cpp (D208)
 {
 public:
 	UIBackGadget(UIMeshClass *mesh, const char *name);	// 0x6741A0 (nothing calls it)  // NAME 1 [mesh, name]: the base's
@@ -84,7 +84,7 @@ class BoundedUIBackGadget : public UIBackGadget	// NAME 2: answers the pointer o
 public:
 	BoundedUIBackGadget(const RefCountPtr<RenderObjClass> &model);	// 0x674C10  // NAME 1 [model]: what ui_starmap.cpp passes
 	virtual ~BoundedUIBackGadget();						// +0x00 0x674D50 (deleting 0x674D20)
-	virtual bool Is_Over(float x, float y);			// +0x30 0x674DE0  // NAME 1 [x, y]: the base's  // NAME 3: override of the NAME 5 virtual
+	virtual bool Is_Over(float x, float y);			// +0x30 0x674DE0  // NAME 1 [x, y]: the base's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_674D70();								// 0x674D70 (FAIL_IF '!robj': the bones' indices; inlined in the constructor)
 
 	int Unknown60;										// +0x60 ('back_tl')

@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#ifndef NLP_H	// NAME 3: by convention from nlp.cpp
+#ifndef NLP_H	// NAME 2 d24: by convention from nlp.cpp
 #define NLP_H
 
 #include <string.h>

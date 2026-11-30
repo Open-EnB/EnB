@@ -13,7 +13,7 @@ class RenderStateListClass;
 // The 0x10-byte object at ClientClass +0x18 (constructor 0x763E00, destructor 0x763E30): rs.ini's render state
 // lists by RSLID. Its one member is a VectorClass (whose vtable 0xB03EC8 the constructor stores): not derived, as
 // ClientClass's destructor 0x726C60 calls 0x763E30 directly before operator delete.
-class RSLRegistryClass	// NAME 3: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1)
+class RSLRegistryClass	// NAME 2 d24: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1)
 {
 public:
 	RSLRegistryClass();								// 0x763E00

@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#ifndef __UI_LINE_DISPLAY_H  // NAME 3 [ui_line_display.h]: header name assumed from the client's ui_line_display.cpp
+#ifndef __UI_LINE_DISPLAY_H  // NAME 2 d24 [ui_line_display.h]: header name assumed from the client's ui_line_display.cpp
 #define __UI_LINE_DISPLAY_H
 
 #include <string>
@@ -79,12 +79,12 @@ public:
 	LineDisplayInterface(LineDisplayClientClass *client);										// 0x5A5410
 	virtual ~LineDisplayInterface();															// 0x5A58A0
 	virtual void Unknown_54();																// 0x5A5DA0: loads ephemeral.ini and fc_line_display.ini  // NAME 1: neutral (D10)
-	virtual void Activate();																// 0x5A6500  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();																// 0x5A6500  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();																// 0x5A6520
 	virtual void Unknown_60();																// 0x5A69B0: shows the next line
-	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 3: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_70(ControlKeysManager *manager);								// 0x5A6550: registers the history keys
-	virtual void Set_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them  // NAME 3: override of the NAME 5 virtual
+	virtual void Set_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5A7E80
 
 	std::string Format_Line(const char *text, int count, int index);				// 0x5A72B0: one of count lines, '...' where it was split  // NAME 2: describes what it does

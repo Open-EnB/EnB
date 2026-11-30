@@ -144,7 +144,7 @@ class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknow
 
 
 // decal.cpp's decal INIs at the view's +0x144 (sclient.h's SClientUnknown1334Class), as far as the shutdown deletes it
-class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class Unknown74; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 [textures, swatches, secret_textures]: the INI names (sclient.cpp's)
+class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class Unknown74; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 2 builder [textures, swatches, secret_textures]: the INI names (sclient.cpp's)
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 
@@ -3276,7 +3276,7 @@ bool ScriptedMovieViewClass::Toggle_Engine_Trails(ScriptedMovieLineClass *params
 
 int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);	// 0x810CF0 (shiputils.cpp; co.cpp declares it so)
 // the damage levels Turn_On_Damage_Particles takes (its FAIL_IF names the ends; shiputils.cpp's 0x810CF0 gets them)
-enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 3 [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
+enum { DAMAGE_PARTICLES_NO_CHANGE = 0, DAMAGE_PARTICLES_3 = 4 };	// NAME 2 builder [DAMAGE_PARTICLES_NO_CHANGE, DAMAGE_PARTICLES_3]: the FAIL_IF's text (0x808FD0); values from its tests
 // 0x808FD0: the slot's damage particles, every hull section or one
 bool ScriptedMovieViewClass::Turn_On_Damage_Particles(ScriptedMovieLineClass *params)
 {
@@ -3622,7 +3622,7 @@ bool ScriptedMovieViewClass::Hide_Object(ScriptedMovieLineClass *params, bool hi
 #include "wwfile.h"
 #include "nstrdup.h"
 #include <algorithm>
-#define DEFAULT_STRING_SIZE 512	// NAME 3 [DEFAULT_STRING_SIZE]: the assert's 'count < DEFAULT_STRING_SIZE' (0x200)
+#define DEFAULT_STRING_SIZE 512	// NAME 2 builder [DEFAULT_STRING_SIZE]: the assert's 'count < DEFAULT_STRING_SIZE' (0x200)
 // (two for loops over q: the tabs, then the leading blanks, where q follows p; a blank skip on p alone puts p = line after the tab loop)
 // 0x8099B0: the script loaded: one command a line ('<frame> <command>,<parameters>', ';' a comment; FRAME_PAD
 // and SOUNDTRACK set the view, CREATE_SFX lines also run at once), the lines sorted by frame (0x7FFEA0)

@@ -22,7 +22,7 @@ public:
 	void Unknown_4983A0(INIClass *ini, const char *section, float scale, float *hsv) { Unknown_4983A0(ini, section, scale, *(Vector3 *)hsv); }	// co.cpp's form
 
 	bool operator!() const { return(!Line); }
-	RefCountPtr<SegmentedLineClass> Line;									// +0x00  // NAME 3 [Line]: the FAIL_IF '!Line'
+	RefCountPtr<SegmentedLineClass> Line;									// +0x00  // NAME 2 builder [Line]: the FAIL_IF '!Line'
 };
 
 #endif

@@ -32,7 +32,7 @@ struct DataBinderType  // NAME 1: neutral (D10), an empty tag type
 };
 
 template<class KEY>
-class DataBinderClass  // NAME 3: by convention (D24) from the client's data_binder.h
+class DataBinderClass  // NAME 2 d24: by convention (D24) from the client's data_binder.h
 {
 public:
 	typedef std::hash_map<std::string, void *> TypeMapType;  // NAME 2: what it holds

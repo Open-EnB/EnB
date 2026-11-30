@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#ifndef DYNAMIC_WINDOW_CLASS_H  // NAME 3 [dynamic_window_class.h]: header name assumed from the client's dynamic_window_class.cpp
+#ifndef DYNAMIC_WINDOW_CLASS_H  // NAME 2 d24 [dynamic_window_class.h]: header name assumed from the client's dynamic_window_class.cpp
 #define DYNAMIC_WINDOW_CLASS_H
 
 #include "dynamic_window_background.h"

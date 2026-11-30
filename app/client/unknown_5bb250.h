@@ -24,7 +24,7 @@ public:
 	Unknown5BB320Class(UIMeshClass *mesh, SpaceClientClass *client);	// 0x5BB320 (the mesh at +0x84, the client to 0x540D30)  // NAME 1 [mesh, client]: what 0x593BD0 passes
 	Unknown5BB320Class(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 1 [mesh, view, layer]: what 0x57D830 passes
 	virtual ~Unknown5BB320Class();						// +0x00 0x5BB3B0 (deletes the mesh; the deleting destructor 0x5BB2F0)
-	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceClass's, under a sort scope)  // NAME 3: override of the NAME 5 virtual
+	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceClass's, under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_5C();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceClass's; the group window's destructor calls it first)
 	virtual void Unknown_60();							// +0x60 0x5BB660 (every frame: the mesh's processes, 0x5B9410; InterfaceClass's is not called)
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5BB470 (the layer onto the view's scene and camera, or off them, then InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
@@ -33,7 +33,7 @@ public:
 	void Unknown_5BB4F0(GadgetClass *gadget);			// 0x5BB4F0 (onto the mesh's gadgets, 0x5B99C0)  // NAME 1 [gadget]: what 0x594040 passes
 	void Unknown_5BB520(GadgetClass *gadget);			// 0x5BB520 (the mesh's 0x5B99F0; nothing calls it)  // NAME 1 [gadget]: UIMeshClass's
 
-	UIMeshClass *InterfaceMesh;							// +0x84 (the destructor deletes it)  // NAME 3: the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC)
+	UIMeshClass *InterfaceMesh;							// +0x84 (the destructor deletes it)  // NAME 2 builder: the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC)
 	LayerClass Layer;									// +0x88 (0x24 bytes, to +0xAC: LayerClass::LayerClass in the constructors; the gadgets are made over it)  // NAME 2: what it is
 };
 

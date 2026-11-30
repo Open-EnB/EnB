@@ -13,7 +13,7 @@
 #pragma once
 #endif
 
-#ifndef DEBRIS_H  // NAME 3 [debris.h]: the header of debris.cpp
+#ifndef DEBRIS_H  // NAME 2 d24 [debris.h]: the header of debris.cpp
 #define DEBRIS_H
 
 #include "rendobj.h"
@@ -25,7 +25,7 @@
 
 class TextureClass;
 
-class DebrisFieldClass : public RenderObjClass	// NAME 3: the profile name's ('DebrisFieldClass::Render' 0xB921E4)
+class DebrisFieldClass : public RenderObjClass	// NAME 2 builder: the profile name's ('DebrisFieldClass::Render' 0xB921E4)
 {
 public:
 	DebrisFieldClass(float spacing, float size, float min_dist, float max_dist, float r, float g, float b, float a, bool additive, TextureClass *texture, float fade_in, float fade_out, int primitive, unsigned rows_columns_log2, float blur_time);	// 0x6B8F20  // NAME 2 [all]: the Debris%02d keys they come from

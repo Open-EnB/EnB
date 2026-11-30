@@ -24,7 +24,7 @@
 #pragma once
 #endif
 
-#ifndef CORDMGR_H  // NAME 3 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
+#ifndef CORDMGR_H  // NAME 2 d24 [cordmgr.h]: header name assumed from the client's cordmgr.cpp
 #define CORDMGR_H
 
 #include "cordcon.h"

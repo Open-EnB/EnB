@@ -14,7 +14,7 @@
 #pragma once
 #endif
 
-#ifndef __SHIP_PIP_H  // NAME 3 [ship_pip.h]: header name assumed from the client's ship_pip.cpp
+#ifndef __SHIP_PIP_H  // NAME 2 d24 [ship_pip.h]: header name assumed from the client's ship_pip.cpp
 #define __SHIP_PIP_H
 
 #include "always.h"
@@ -59,7 +59,7 @@ public:
 	LoginUnknown18Class *Unknown_80E7D0();								// 0x80E7D0 (the software mouse: PIPView's task's +0x18, or slot +0x30's +0x4C's +0x1274)
 
 	int Type;															// +0x30 (the constructor's: 0 or 1)  // NAME 1: neutral (D10)
-	UIViewClass *PIPView;												// +0x34 (0x80C220: the view's slot +0x1C)  // NAME 3: the FAIL_IF's
+	UIViewClass *PIPView;												// +0x34 (0x80C220: the view's slot +0x1C)  // NAME 2 builder: the FAIL_IF's
 	RefCountPtr<CameraClass> Camera;									// +0x38 (0x80C220; slot +0x90 sets its transform)  // NAME 1: neutral (D10): what it holds
 	RefCountPtr<SimpleSceneClass> Scene;								// +0x3C (0x80C220; PIPView's 0x65B7A0 / 0x65B7E0)  // NAME 1: neutral (D10): what it holds
 	float Unknown040;													// +0x40 the width (0x80C540; slot +0x30)
@@ -86,7 +86,7 @@ public:
 	float Unknown0C8;													// +0xC8 zoom speed (slot +0x78)
 	float Unknown0CC;													// +0xCC the pan x (0x80E020)
 	float Unknown0D0;													// +0xD0 the pan y (0x80E020)
-	RefCountPtr<RenderObjClass> FloatParent;							// +0xD4 'BONE_HOV01A' (0x80C220's G_ASSERT; the model on its bone 'NewShipScale')  // NAME 3: the assert's
+	RefCountPtr<RenderObjClass> FloatParent;							// +0xD4 'BONE_HOV01A' (0x80C220's G_ASSERT; the model on its bone 'NewShipScale')  // NAME 2 builder: the assert's
 	RefCountPtr<RenderObjClass> Unknown0D8;								// +0xD8 (only released: 0x80C180, 0x80C220, the destructor; its type is not known)
 	bool Unknown0DC;													// +0xDC (slots +0x88 / +0x8C, type 1: the near view)
 	void Set_Unknown0DC(bool on) { Unknown0DC = on; }					// (ui_avatr.cpp's 0x556B20 and ui_avatar_cust.cpp's 0x54DFE0 store through an inline setter: eax for the store)  // NAME 1: neutral (D10): the member it sets; [on]: neutral

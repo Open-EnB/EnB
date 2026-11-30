@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#ifndef __COMBO_FFACTORY_H  // NAME 3 [combo_ffactory.h]: header name assumed from the client's combo_ffactory.cpp
+#ifndef __COMBO_FFACTORY_H  // NAME 2 d24 [combo_ffactory.h]: header name assumed from the client's combo_ffactory.cpp
 #define __COMBO_FFACTORY_H
 
 #include <string>
@@ -26,7 +26,7 @@
 
 class MixFileFactoryClass;
 
-class ComboFileFactoryClass : public FileFactoryClass  // NAME 3: by convention (D24) from the client's file combo_ffactory.cpp
+class ComboFileFactoryClass : public FileFactoryClass  // NAME 2 d24: by convention (D24) from the client's file combo_ffactory.cpp
 {
 public:
 	ComboFileFactoryClass(const char *path);											// 0x4E4D10: the directory and its *.MIX files

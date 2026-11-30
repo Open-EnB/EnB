@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#ifndef __OPTION_H  // NAME 3 [option.h]: header name assumed from the client's option.cpp
+#ifndef __OPTION_H  // NAME 2 d24 [option.h]: header name assumed from the client's option.cpp
 #define __OPTION_H
 
 #include <string>

@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\camctrl_tractor.h, the tractor camera (the client's
 // camctrl_tractor.cpp per its __FILE__ 0xB9E504; this header's name is provisional, NAME 3 by D24) (CC1, 2026-11-07).
-#ifndef CAMCTRL_TRACTOR_H  // NAME 3 [camctrl_tractor.h]: header name from camctrl_tractor.cpp (D24)
+#ifndef CAMCTRL_TRACTOR_H  // NAME 2 d24 [camctrl_tractor.h]: header name from camctrl_tractor.cpp (D24)
 #define CAMCTRL_TRACTOR_H
 
 #include "camctrl.h"
@@ -13,9 +13,9 @@ class CameraController08Class : public CameraControllerClass	// NAME 1: neutral 
 public:
 	CameraController08Class(SpaceClientClass *client);			// 0x797320
 	virtual ~CameraController08Class();					// 0x797410, deleting 0x7973E0
-	virtual void Start();							// +0x04 0x797490  // NAME 3: override of the NAME 5 virtual
+	virtual void Start();							// +0x04 0x797490  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x7974D0
-	virtual void Stop();							// +0x0C 0x797720  // NAME 3: override of the NAME 5 virtual
+	virtual void Stop();							// +0x0C 0x797720  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_797570();								// 0x797570 (the phases)
 	void Unknown_797740();								// 0x797740 (stop and start again; inlined in the update)
 	void Unknown_797770();								// 0x797770 (places the module)
