@@ -32,7 +32,7 @@
 struct INISection;
 
 // One table: maps an index to a value (vtable 0xAEC798, its Lookup a pure virtual)
-class LookupTableClass : public RefCountClass  // NAME 2 d24: by convention (D24) from the client's file lookup_table.cpp
+class LookupTableClass : public RefCountClass  // NAME 5 thunk confirmed: ??0LookupTableClass@@QAE@XZ (0x4EDAB0) and RefCountPtr<LookupTableClass>'s slots on order; wwmath's LookupTableClass is in the client too (two classes, one name)
 {
 public:
 	protected: virtual ~LookupTableClass() {} public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2: what it does (the self-test's floor->Lookup(index))
