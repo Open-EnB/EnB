@@ -221,7 +221,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 void UIStarbaseUnknown1F8Class::Create_Options()
 {
 	InterfaceSortScopeClass scope(this);
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	for (int i = 1; i < 5; i++) {
 		char name[32];
 		bool usable = false;

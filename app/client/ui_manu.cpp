@@ -1565,7 +1565,7 @@ void UIManuClass::Unknown_5B5320()
 	if (validity && validity->Unknown70 > 1) {
 		int value = validity->Value; std::string reason = Get_Validity_Message(value);
 		if (reason.length() && !Unknown0BB4) {
-			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);
+			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x11, (char *)message.c_str(), 0);
 		}

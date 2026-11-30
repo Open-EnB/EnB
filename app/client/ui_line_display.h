@@ -76,7 +76,7 @@ struct LineDisplayLineStruct  // NAME 2: what it holds
 class LineDisplayInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LineDisplayInterface(ClientClass *client);										// 0x5A5410
+	LineDisplayInterface(ClientClass *client);										// 0x5A5410  // NAME 2 builder [client 2 builder]: the class's constructor
 	virtual ~LineDisplayInterface();															// 0x5A58A0
 	virtual void Unknown_54();																// 0x5A5DA0: loads ephemeral.ini and fc_line_display.ini  // NAME 1: neutral (D10)
 	virtual void Activate();																// 0x5A6500  // NAME 2 d24: override of the NAME 5 virtual

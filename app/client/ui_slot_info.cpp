@@ -22,7 +22,7 @@
 SlotInfoInterfaceClass *SlotInfoInterfaceClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
-SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *name) :
+SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *name) :	// NAME 2 builder: the class's constructor (the header's tag)
 	DynamicWindowInterfaceClass(client, name, 8),
 	UnknownAC(0)
 {

@@ -644,7 +644,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 			if (Unknown0B05) {
 				SelectedRow = -1;
 			} else {
-				ClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);
+				ClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 				Client->As_Space_Client()->Unknown_74D990(0x11, (char *)message.c_str(), 0);
 			}

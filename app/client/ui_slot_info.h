@@ -20,7 +20,7 @@ class SkillInfoInterfaceClass;	// ui_skill_info.h's (the +0x8C answer)
 class SlotInfoInterfaceClass : public DynamicWindowInterfaceClass  // NAME 3 agree qwen+sonnet; was UISlotInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
-	SlotInfoInterfaceClass(ClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 1 [client, name]: the base's
+	SlotInfoInterfaceClass(ClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 2 builder [client 1, name 1]: the base's
 	virtual ~SlotInfoInterfaceClass();																// 0x62FEC0 (slot 0x62FE90)
 	virtual void Activate();																// 0x62FFB0 (G_ASSERT '_ActiveInterface != this')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x630020 (G_ASSERT 'this == _ActiveInterface')	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)

@@ -519,7 +519,7 @@ void StarbaseInterface::Unknown_639030(int arg)
 // 0x63B5A0
 void StarbaseInterface::Unknown_63B5A0()
 {
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	bool busy = false;
 	ChatPanelInterface *panel = client->ChatPanel.Peek();
 	if (panel) {
@@ -697,7 +697,7 @@ void StarbaseInterface::Unknown_54()
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 		UnknownC0.D = new UIStarbaseUnknownCCClass;
 		UnknownB0->Unknown_6A1880(UnknownC0.D->NameTag, 0);
-		unsigned int id = ((ClientClass *)Client)->AvatarID;
+		unsigned int id = ((ClientClass *)Client)->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 		UnknownC0.D->Avatar = Create_NEW((AvatarClass *)((ClientClass *)Client)->As_Space_Client()->Unknown_74C7B0(id));
 		UnknownC0.D->NameTag->Change_Text(UnknownC0.D->Avatar->Desc.First_Name, 0);
 		UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
@@ -986,7 +986,7 @@ void StarbaseInterface::Unknown_63C080(const char *name, bool a, bool b)
 	}
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->Avatar = NULL;
-	unsigned int id = ((ClientClass *)Client)->AvatarID;
+	unsigned int id = ((ClientClass *)Client)->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)((ClientClass *)Client)->As_Space_Client()->Unknown_74C7B0(id));
 	UnknownB0->Unknown70.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
 	UnknownB0->Unknown70.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
@@ -1195,7 +1195,7 @@ void StarbaseInterface::Unknown_88()
 			Unknown13C[i]->Unknown14->Enable(false);
 		}
 	}
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	bool busy = false;
 	ChatPanelInterface *panel = client->ChatPanel.Peek();
 	if (panel) {
@@ -1459,7 +1459,7 @@ void StarbaseInterface::Unknown_60()
 	Unknown5BB320Class::Unknown_60();
 	Unknown_6390A0();
 	Unknown_63FCB0();
-	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	if (sclient && sclient->PDAWindow) {
 		CharacterInfoInterface *cinfo = sclient->PDAWindow->Get_Character().Peek();
 		if (cinfo && cinfo->AttributesTab && cinfo->AttributesTab->UnknownC0 && cinfo->AttributesTab->UnknownC0->Active) {
@@ -1625,7 +1625,7 @@ void StarbaseInterface::Activate()
 	Unknown5BB320Class::Activate();
 	Unknown1F8->Unknown_7C(Get_View(), false);
 	int column = Get_Info()->Style;
-	EnvMapManagerClass *env = ((ClientClass *)Client)->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);
+	EnvMapManagerClass *env = ((ClientClass *)Client)->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvMapManagerClass
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
 	Unknown1B3 = false;
@@ -1876,7 +1876,7 @@ void StarbaseInterface::Unknown_639630()
 {
 	int i;
 	UnknownB0->Unknown_6A0E50();
-	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	bool busy = false;
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel) {
@@ -2000,7 +2000,7 @@ void StarbaseInterface::Unknown_639630()
 // 0x63A100
 void StarbaseInterface::Unknown_63A100()
 {
-	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	FAIL_IF(!sclient) return;
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	bool busy = false;
@@ -2337,7 +2337,7 @@ void StarbaseInterface::Unknown_63AC60()
 
 		}
 
-		ClientObjectClass *object = ((ClientClass *)Client)->As_Space_Client()->Find_Object(savatar->Unknown00);
+		ClientObjectClass *object = ((ClientClass *)Client)->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type
 		if (object && object->Unknown_6FFF50() != savatar->Unknown34) {
 			if (object->Unknown_6FFE90()) {
 				object->Unknown_6FFFF0(savatar->Unknown24);
@@ -2763,7 +2763,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 {
 	InterfaceSortScopeClass scope(this);
 	Unknown5BB320Class::Deactivate();
-	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	UIStarbaseUnknownCCClass *savatar = new UIStarbaseUnknownCCClass;
 	savatar->Unknown00 = id;
 	savatar->Avatar = Create_NEW(sclient->Unknown_74C7B0(id));
@@ -2968,7 +2968,7 @@ void StarbaseInterface::Unknown_63DFE0()
 		if (UnknownB0->Unknown_69CCD0()) {
 			Unknown1F8->Deactivate();
 		}
-		SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 		UIStarbaseUnknownD4TableClass::const_iterator it = UnknownD4.find(UnknownC0.C);
 		UIStarbaseUnknownCCClass *savatar;
 		if (it == UnknownD4.end() || (savatar = it.Cur->Value) == NULL) {
@@ -3071,7 +3071,7 @@ void StarbaseInterface::Unknown_63E4B0(int new_room, int old_room)
 	if (old_room >= 0) {
 		old = old_room;
 	}
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	client->Send_Packet(&StarbaseAvatarRoomChangePacketClass(((ClientClass *)Client)->Get_Avatar_ID(), room, old));
 	Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Changing room from %d to %d", UnknownC0.D->Avatar->Desc.First_Name, old, room);
 }
@@ -3113,7 +3113,7 @@ void StarbaseInterface::Unknown_641C00()
 bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 {
 	if (savatar && ((ClientClass *)Client)->As_Space_Client()->Is_In_Group()) {
-		DeltaContainer *aux_data = ((ClientClass *)Client)->As_Space_Client()->AuxData;
+		DeltaContainer *aux_data = ((ClientClass *)Client)->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
 		if (aux_data) {
 			AuxDataName name("GroupInfo");
 			DeltaGroupInfoClass *group = (DeltaGroupInfoClass *)Unknown_Find_Field<DeltaContainer>(aux_data, name);
@@ -3134,7 +3134,7 @@ void StarbaseInterface::Unknown_6435E0()
 	Matrix3D tm = UnknownC0.D->Avatar->Get_Transform();
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->Avatar = NULL;
-	unsigned int id = ((ClientClass *)Client)->AvatarID;
+	unsigned int id = ((ClientClass *)Client)->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 	UnknownC0.D->Avatar = Create_NEW((AvatarClass *)((ClientClass *)Client)->As_Space_Client()->Unknown_74C7B0(id));
 	Unknown_63BDB0(tm);
 }
@@ -3157,7 +3157,7 @@ void StarbaseInterface::Unknown_6418F0()
 // 0x6415B0
 void StarbaseInterface::Unknown_6415B0()
 {
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	RenderObjClass *ship = Unknown184.Peek();
 	int column = UnknownB0->Info->Style;
 	if (ship) {
@@ -3577,7 +3577,7 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 			return;
 		}
 	}
-	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	if (client && client->AvatarID != avatar_id) {
 		Matrix3D tm(true);
 		tm.Rotate_Z(orient);
@@ -3617,7 +3617,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 
 
 
-static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->EnvironmentMapManager); }	// (0x642740 reads the avatar's environment maps through this: read in place its arguments' registers and later temporaries are one step off the client's)  // NAME 1: neutral (D10)
+static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->EnvironmentMapManager); }	// (0x642740 reads the avatar's environment maps through this: read in place its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
@@ -3823,7 +3823,7 @@ void StarbaseInterface::Unknown_6417D0()
 	if (source) {
 		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
 	}
-	StarbaseViewClass *view = (StarbaseViewClass *)((ClientClass *)Client)->As_Space_Client()->StarbaseView;
+	StarbaseViewClass *view = (StarbaseViewClass *)((ClientClass *)Client)->As_Space_Client()->StarbaseView;	// NAME 1 neutral: restates StarbaseViewClass
 	((ClientClass *)Client)->Add_Effect(effect, (int)view->Unknown_5C(), (int)view->Unknown6C.Peek());
 	Unknown220 = effect->ID;
 }
@@ -3926,7 +3926,7 @@ void StarbaseInterface::Unknown_63E2B0()
 		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;
 		orient = tm.Get_Z_Rotation(); }
 		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();
-		SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
+		SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 		int room = -1;
 		if (Room >= 0) {
 			room = Room;
@@ -4176,7 +4176,7 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 // 0x6437A0
 void StarbaseInterface::Unknown_6437A0(int unknown, AvatarDescriptionClass *desc)
 {
-	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder
 	FAIL_IF(!sclient) return;
 	sclient->Unknown_74C530(unknown);
 	sclient->Unknown_74C3B0(unknown, *desc);

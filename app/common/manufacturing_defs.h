@@ -77,5 +77,5 @@ bool Is_Validity_Failure(UnknownB01394Enum validity);							// 0x8461E0 (0..12) 
 bool Is_Validity_Success(UnknownB01394Enum validity);							// 0x846240 (16..17)  // NAME 2: what it does
 
 #endif
-bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2: what it does
+bool Is_Validity_Attempt(UnknownB01394Enum validity);							// 0x846210 (14..17: an attempt's result; outside the guard: ui_manu.cpp and ui_refinery.cpp call it)  // NAME 2 builder [validity 2]: what it does
 #endif

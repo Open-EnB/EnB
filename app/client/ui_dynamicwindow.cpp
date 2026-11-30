@@ -17,7 +17,7 @@
 #include <stdarg.h>
 
 // 0x589D30
-DynamicWindowInterfaceClass::DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level) :
+DynamicWindowInterfaceClass::DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level) :	// NAME 2 builder: the class's constructor (the header's tag)
 	InterfaceClass(client),
 	MainGadget(NULL),
 	NextGadgetId(0x457),

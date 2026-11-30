@@ -239,7 +239,7 @@ void UIPdaEquipClass::Activate()
 		ShipPip->Add_To_View(view, 0x9C4, attach->Get_Sort_Level() + 1);
 	}
 	if (Client) {
-		ClientObjectClass *ship = Client->Get_Ship();
+		ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 		if (ship) {
 			RefCountPtr<FontSys> font = TheFontManager->Unknown_6D2700("Ship_Name", InterfaceMesh);
 			if (font) {
@@ -353,7 +353,7 @@ void UIPdaEquipClass::Unknown_B0()
 		}
 	}
 
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
@@ -428,7 +428,7 @@ void UIPdaEquipClass::Unknown_A4(std::string &name, int index, int bttn_idx)
 // @0x5D2B90
 void UIPdaEquipClass::Unknown_5D2B90()
 {
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	ShipPip->Unknown_542250(Unknown_497300(ship ? ship->RenderObject : NULL));
 }
 
@@ -449,7 +449,7 @@ void UIPdaEquipClass::Load_Mounts()
 
 
 	FAIL_IF(!Get_Client()) return;
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship || !ship->RenderObject) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;

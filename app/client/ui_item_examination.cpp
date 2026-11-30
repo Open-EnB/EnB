@@ -68,7 +68,7 @@ static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 
 
 
 
-ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item) :
+ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item) :	// NAME 2 builder: the class's constructor (the header's tag)
 	SlotInfoInterfaceClass(client, "ITEM_EXAMINATION_MAIN"),
 	Item(item),
 	State(UI_CLOSED)
@@ -232,7 +232,7 @@ bool ItemExaminationInterface::Unknown_94()
 
 
 
-	ClientClass *client = Client;
+	ClientClass *client = Client;	// NAME 2 builder
 	FAIL_IF(!client) return(false);
 	SpaceClientClass *space_client = client->As_Space_Client();
 	FAIL_IF(!space_client) return(false);

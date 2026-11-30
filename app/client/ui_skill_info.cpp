@@ -40,7 +40,7 @@ public:
 };
 
 // 0x62B930
-SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill) :
+SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill) :	// NAME 2 builder: the class's constructor (the header's tag)
 	SlotInfoInterfaceClass(client, "SKILL_INFO_MAIN"),
 	UnknownB0(NULL),
 	SkillData(skill)

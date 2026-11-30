@@ -714,7 +714,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 		return;
 	}
 
-	ClientClass *client = Client;
+	ClientClass *client = Client;	// NAME 2 builder
 
 
 	FAIL_IF(!client) return;

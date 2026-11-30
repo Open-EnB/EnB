@@ -54,7 +54,7 @@ public:
 };
 
 // @0x50A850
-CockpitCameraGadgetClass::CockpitCameraGadgetClass(int x, int y, int width, int height, ClientClass *client) :
+CockpitCameraGadgetClass::CockpitCameraGadgetClass(int x, int y, int width, int height, ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
 	RectangleGadgetClass(x, y, width, height, 0x1080),
 	Client(client),
 	Unknown44(true),

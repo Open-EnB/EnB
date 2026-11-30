@@ -608,7 +608,7 @@ void ChatWindowInterface::Page_Down(int pages, unsigned int index)
 Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry)
 {
 	int type = entry.Get_Type();
-	color.Set(1.0f, 1.0f, 1.0f); ClientClass *client = Client;
+	color.Set(1.0f, 1.0f, 1.0f); ClientClass *client = Client;	// NAME 2 builder
 	FAIL_IF(!client) return(color);
 	SpaceClientClass *sclient = client->As_Space_Client();
 

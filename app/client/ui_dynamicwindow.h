@@ -24,7 +24,7 @@ class RenderObjClass;
 class DynamicWindowInterfaceClass : public InterfaceClass, public GadgetCollectionInterface  // NAME 3 agree qwen+sonnet; was UIDynamicWindowClass: (2 d24) / class-from-file (D24) for app\Client\ui_dynamicwindow.cpp
 {
 public:
-	DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level);		// 0x589D30 (InterfaceClass 0x540D30; a 'STANDARD_BLANK_WINDOW' without a name; MainWindow's Set_Level(level))  // NAME 1 [client, name]: what it passes on; NAME 2 [level]: Set_Level's
+	DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level);		// 0x589D30 (InterfaceClass 0x540D30; a 'STANDARD_BLANK_WINDOW' without a name; MainWindow's Set_Level(level))  // NAME 2 builder [client 1, name 1, level 2]: client and name what it passes on; level Set_Level's
 	virtual ~DynamicWindowInterfaceClass();														// 0x58A0B0 (slot 0x58A080)
 	virtual void Activate();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x58A390 (MainWindow out of the scene)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
