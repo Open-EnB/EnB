@@ -1039,7 +1039,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 	switch (type) {
 		case 5:
 			if (!Unknown184) {
-				Unknown184 = Create_Get((SBaseViewUnknown184Class *)(InterfaceClass *)new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h; sbaseview.h keeps its stand-in type: sclient.cpp's pad, RF1)
+				Unknown184 = Create_Get(new UIRefineryClass(this, *Unknown7C));	// (ui_refinery.h)
 				Unknown184->Unknown_54();
 				Unknown_6B4940(Unknown184.Peek());
 				Unknown184->Activate();
@@ -1050,7 +1050,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 6:
 			if (!Unknown188) {
-				Unknown188 = Create_Get((SBaseViewUnknown188Class *)(InterfaceClass *)new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h; sbaseview.h keeps its stand-in type, as case 5)
+				Unknown188 = Create_Get(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
 				Unknown188->Unknown_54();
 				Unknown_6B4940(Unknown188.Peek());
 				Unknown188->Activate();
