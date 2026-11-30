@@ -47,7 +47,7 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 	int c;
 
 	Data = data;
-	Length = length;
+	DataLength = length;
 	Position = 0;
 	memset(Line, 0, sizeof(Line)); int status = 0;
 
@@ -60,11 +60,11 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 
 	if (strncmp((char *)buffer, "GIF87a", 3) == 0 && buffer[3] >= '0' && buffer[3] <= '9' && buffer[4] >= '0' && buffer[4] <= '9' && buffer[5] >= 'A' && buffer[5] <= 'z') {
 		Width = (buffer[7] << 8) | buffer[6];
-		Height = (buffer[9] << 8) | buffer[8]; int palette_bits = (buffer[10] & 0x0F) + 1; // NAME 2 [palette_bits]: global color-table size exponent from the GIF descriptor
+		Height = (buffer[9] << 8) | buffer[8]; int color_bits = (buffer[10] & 0x0F) + 1; // NAME 3 agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor
 		if (Width <= 0x800 && Height <= 0x800) {
 			Create_Surface(Width, Height);
 			if (buffer[10] & 0x80) {
-				ColorCount = 1 << palette_bits;
+				ColorCount = 1 << color_bits;
 				int palette_bytes = ColorCount * 3; for (i = 0; i < palette_bytes; i++) {
 					c = Get_Byte();
 					if (c < 0)
@@ -75,7 +75,7 @@ int HtmlGifImageClass::Set_Data(char *data, int length)
 
 
 				while (true) {
-					if (Position >= Length) goto block_error;
+					if (Position >= DataLength) goto block_error;
 					c = (unsigned char)Data[Position++];
 
 
@@ -493,13 +493,13 @@ short HtmlGifImageClass::Get_Next_Code(void)
 {
 	if (BitsLeft == 0) {
 		if (BytesLeft <= 0) {
-			BlockPointer = Block;
+			BytePtr = ByteBuffer;
 			if ((BytesLeft = (short)Get_Byte()) < 0)
 				return(BytesLeft);
 			else if (BytesLeft)
-				Get_Bytes(Block, BytesLeft);
+				Get_Bytes(ByteBuffer, BytesLeft);
 		}
-		b1 = *BlockPointer++;
+		b1 = *BytePtr++;
 		BitsLeft = 8;
 		--BytesLeft;
 	}
@@ -507,13 +507,13 @@ short HtmlGifImageClass::Get_Next_Code(void)
 	ret = b1 >> (8 - BitsLeft);
 	while (CodeSize > BitsLeft) {
 		if (BytesLeft <= 0) {
-			BlockPointer = Block;
+			BytePtr = ByteBuffer;
 			if ((BytesLeft = (short)Get_Byte()) < 0)
 				return(BytesLeft);
 			else if (BytesLeft)
-				Get_Bytes(Block, BytesLeft);
+				Get_Bytes(ByteBuffer, BytesLeft);
 		}
-		b1 = *BlockPointer++;
+		b1 = *BytePtr++;
 		ret |= b1 << BitsLeft;
 		BitsLeft += 8;
 		--BytesLeft;
@@ -535,8 +535,8 @@ void HtmlGifImageClass::Init(void)
 	CodeSize = 0;
 	BytesLeft = 0;
 	BitsLeft = 0;
-	memset(Block, 0, sizeof(Block));
-	BlockPointer = NULL;
+	memset(ByteBuffer, 0, sizeof(ByteBuffer));
+	BytePtr = NULL;
 	BadCodes = 0;
 	memset(Lengths, 0, 4096);
 	memset(Prefix, 0, 4096);
@@ -547,14 +547,14 @@ void HtmlGifImageClass::Init(void)
 
 int HtmlGifImageClass::Get_Byte(void)
 {
-	if (Position < Length)
+	if (Position < DataLength)
 		return((unsigned char)Data[Position++]);
 	return(-1);
 }
 
 int HtmlGifImageClass::Get_Bytes(unsigned char *buffer, int count)
 {
-	int left = Length - Position;
+	int left = DataLength - Position;
 	if (left <= 0)
 		return(-1);
 	if (left < count)

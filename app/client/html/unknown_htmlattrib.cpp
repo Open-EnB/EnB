@@ -13,26 +13,26 @@ char *Get_Mime_Type(char *filename)
 	return("text/html");
 }
 
-HtmlAttributeStackClass::HtmlAttributeStackClass(void) : Values(Wstring_Hash)
+HtmlAttributeClass::HtmlAttributeClass(void) : Attributes(Wstring_Hash)
 {
 }
 
-HtmlAttributeStackClass::~HtmlAttributeStackClass(void)
+HtmlAttributeClass::~HtmlAttributeClass(void)
 {
 }
 
-void HtmlAttributeStackClass::Add_All(HtmlAttributeStackClass &other)
+void HtmlAttributeClass::Add_All(HtmlAttributeClass &other)
 {
 	int index = 0;
 	int offset = 0;
 	Wstring key;
 	ArrayList<Wstring> value;
 
-	while (other.Values.iterate(index, offset, key, value))
-		Values.add(key, value);
+	while (other.Attributes.iterate(index, offset, key, value))
+		Attributes.add(key, value);
 }
 
-void HtmlAttributeStackClass::Set(char *key, char *value, int length)
+void HtmlAttributeClass::Set(char *key, char *value, int length)
 {
 	Wstring k;
 	Wstring v;
@@ -43,19 +43,19 @@ void HtmlAttributeStackClass::Set(char *key, char *value, int length)
 	else
 		v.set(length, value);
 
-	Values.remove(k);
+	Attributes.remove(k);
 	ArrayList<Wstring> list;
 	list.addTail(v);
-	Values.add(k, list);
+	Attributes.add(k, list);
 }
 
-char *HtmlAttributeStackClass::Get(char *key)
+char *HtmlAttributeClass::Get(char *key)
 {
 	Wstring k;
 	k.set(key);
 
 	ArrayList<Wstring> *list;
-	if (Values.getPointer(k, &list)) {
+	if (Attributes.getPointer(k, &list)) {
 		Wstring *s;
 		list->getPointer(&s, list->length() - 1);
 		return(s->get());
@@ -63,7 +63,7 @@ char *HtmlAttributeStackClass::Get(char *key)
 	return(NULL);
 }
 
-void HtmlAttributeStackClass::Push(char *key, char *value, int length)
+void HtmlAttributeClass::Push(char *key, char *value, int length)
 {
 	Wstring k;
 	Wstring v;
@@ -75,15 +75,15 @@ void HtmlAttributeStackClass::Push(char *key, char *value, int length)
 		v.set(length, value);
 
 	ArrayList<Wstring> *list = NULL;
-	if (!Values.getPointer(k, &list)) {
+	if (!Attributes.getPointer(k, &list)) {
 		ArrayList<Wstring> empty;
-		Values.add(k, empty);
-		Values.getPointer(k, &list);
+		Attributes.add(k, empty);
+		Attributes.getPointer(k, &list);
 	}
 	list->addTail(v);
 }
 
-bit8 HtmlAttributeStackClass::Pop(char *key, char *value, int length)
+bit8 HtmlAttributeClass::Pop(char *key, char *value, int length)
 {
 	Wstring k;
 	Wstring v;
@@ -97,13 +97,13 @@ bit8 HtmlAttributeStackClass::Pop(char *key, char *value, int length)
 	}
 
 	ArrayList<Wstring> *list;
-	if (!Values.getPointer(k, &list))
+	if (!Attributes.getPointer(k, &list))
 		return(FALSE);
 
 	if (value == NULL) {
 		bool result = list->remove(list->length() - 1);
 		if (list->length() == 0)
-			Values.remove(k);
+			Attributes.remove(k);
 		return(result);
 	}
 
@@ -113,23 +113,23 @@ bit8 HtmlAttributeStackClass::Pop(char *key, char *value, int length)
 		if (*s == v) {
 			bool result = list->remove(i);
 			if (list->length() == 0)
-				Values.remove(k);
+				Attributes.remove(k);
 			return(result);
 		}
 	}
 	return(FALSE);
 }
 
-bool HtmlAttributeStackClass::Remove(char *key)
+bool HtmlAttributeClass::Remove(char *key)
 {
 	Wstring k;
 	k.set(key);
-	return(Values.remove(k));
+	return(Attributes.remove(k));
 }
 
-void HtmlAttributeStackClass::Clear(void)
+void HtmlAttributeClass::Clear(void)
 {
-	Values.clear();
+	Attributes.clear();
 }
 
 static uint32 Wstring_Hash(const Wstring &string)

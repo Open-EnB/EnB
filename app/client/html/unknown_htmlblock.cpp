@@ -4,7 +4,7 @@
 #include <string.h>
 #include <ctype.h>
 
-HtmlBlockClass::HtmlBlockClass(void *owner, int width, int height, HtmlAttributeStackClass *attributes, HtmlAttributeStackClass *styles) :
+HtmlBlockClass::HtmlBlockClass(void *owner, int width, int height, HtmlAttributeClass *attributes, HtmlAttributeClass *styles) :
 	HPadding(0),
 	VPadding(0),
 	Owner(owner),
@@ -182,7 +182,7 @@ int HtmlBlockClass::Get_Align(void)
 
 int HtmlBlockClass::Get_Font_Height(HtmlItemStruct *item)
 {
-	char *size = Find_Style(item, "Font.HSize");
+	char *size = Get_Item_Attribute(item, "Font.HSize");
 	if (size != NULL && isdigit(*size)) {
 		switch (atol(size)) {
 			case 1:
@@ -195,7 +195,7 @@ int HtmlBlockClass::Get_Font_Height(HtmlItemStruct *item)
 				return 22;
 		}
 	} else {
-		char *base = Find_Style(item, "Font.BaseSize");
+		char *base = Get_Item_Attribute(item, "Font.BaseSize");
 		if (base == NULL)
 			return 18;
 		return (atol(base) + 1) * 6;

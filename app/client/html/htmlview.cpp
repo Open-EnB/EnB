@@ -181,7 +181,7 @@ void HTMLViewer::Layout(void)
 		if (!Links.getPointer(&link, i))
 			link = NULL;
 		if (strcmp(link->Name, Url) == 0) {
-			HtmlAttributeStackClass attributes;
+			HtmlAttributeClass attributes;
 			char buffer[64];
 			sprintf(buffer, "%d", 10);
 			attributes.Set("Horizontal_Padding", buffer);
@@ -453,9 +453,9 @@ static inline bool Has_Graph(char *str)
 
 
 
-static int TableDepth;  // NAME 1: 0xBE83F0, counted up by <table>, down by </table>; nothing reads it
-static int RowDepth;  // NAME 1: 0xBE83F4, the same for <tr>
-static int CellDepth;  // NAME 1: 0xBE83F8, the same for <td>
+static int TableDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F0, counted up by <table>, down by </table>; nothing reads it
+static int RowDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F4, the same for <tr>
+static int CellDepth;  // NAME 3 agree qwen+sonnet: 0xBE83F8, the same for <td>
 
 static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0
 
@@ -477,8 +477,8 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 	ArrayList<HtmlBlockClass *> rowcells;
 	ArrayList<int> colwidths;
 	int column = 0;
-	HtmlAttributeStackClass tableattrs;
-	HtmlAttributeStackClass rowattrs;
+	HtmlAttributeClass tableattrs;
+	HtmlAttributeClass rowattrs;
 	char buffer[128];
 
 
@@ -757,7 +757,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				rowattrs.Clear();
 			} else if (strcmp(name.get(), "td") == 0) {
 				CellDepth++;
-				HtmlAttributeStackClass cellattrs;
+				HtmlAttributeClass cellattrs;
 				Wstring key;
 				Wstring value; char *end;
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
@@ -796,7 +796,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					cellattrs.Set("Border", buffer);
 					border = 1;
 				}
-				HtmlAttributeStackClass attributes;
+				HtmlAttributeClass attributes;
 				attributes.Add_All(tableattrs);
 				attributes.Add_All(rowattrs);
 				attributes.Add_All(cellattrs);
@@ -1587,8 +1587,8 @@ void HTMLViewer::Draw_Line(int x1, int y1, int x2, int y2, int clipx, int clipy,
 }
 
 #pragma auto_inline(off)
-static unsigned int Alpha32;  // NAME 1: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products)
-static unsigned int InvAlpha32;  // NAME 1: 0xC41554, 0xFF - Alpha32 (assigned first)
+static unsigned int Alpha32;  // NAME 3 agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products)
+static unsigned int InvAlpha32;  // NAME 3 agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first)
 
 #define BLEND32(dst, col, alph) \
 	{ \
@@ -1688,8 +1688,8 @@ void HTMLViewer::Draw_Line_24(int, int, int, int, int, int, int, int, int, int)
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
-static unsigned int Alpha16;  // NAME 1: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
-static unsigned int InvAlpha16;  // NAME 1: 0xC4154C, 0xFF - Alpha16 (assigned first)
+static unsigned int Alpha16;  // NAME 3 agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
+static unsigned int InvAlpha16;  // NAME 3 agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first)
 
 #define BLEND16(dst, col, alph) \
 	{ \
