@@ -19,7 +19,7 @@
 #include "..\..\ww3d2\camera.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 
 // 0xB78CD4: the mesh's camera bone for each view (a fifth, empty entry follows the four)
 static const char *CameraBoneNames[BridgeInterface::NUM_VIEWS + 1] = {	// NAME 1: what it holds
@@ -555,7 +555,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 		case ANIM_GET_HIT:
 			base = "get_hit";
 		numbered:
-			if (variant < 1 || variant > 4) variant = Unknown_BDBB84(1, 4);
+			if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
 			sprintf(buffer, "%s%d", base, variant);
 			name = buffer;
 			break;

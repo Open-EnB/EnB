@@ -87,7 +87,7 @@ void Unknown65A020Class::Unknown_60()
 {
 	if (Unknown0B4 && --Unknown0B4 == 0) {
 		RefCountPtr<RenderObjClass> browser = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("BROWSER"));
-		Unknown_7CA2D0()->Unknown_7CA5C0(BROWSER_PIT, browser.Peek(), NULL);
+		Unknown_7CA2D0()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
 	}
 	Unknown5BB320Class::Unknown_60();
 }

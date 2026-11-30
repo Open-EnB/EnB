@@ -153,7 +153,7 @@ void PersonalityClass::Unknown_7901C0()
 }
 
 // 0x790260
-Unknown_790260Class::Unknown_790260Class(const char *filename)
+PersonalityEntryClass::PersonalityEntryClass(const char *filename)
 {
 	strcpy(Filename, filename);
 	_strlwr(Filename);
@@ -166,7 +166,7 @@ Unknown_790260Class::Unknown_790260Class(const char *filename)
 }
 
 // 0x790320
-Unknown_790260Class::~Unknown_790260Class()
+PersonalityEntryClass::~PersonalityEntryClass()
 {
 	if (Data) {
 		delete Data;
@@ -176,7 +176,7 @@ Unknown_790260Class::~Unknown_790260Class()
 
 // 0x790360
 
-PersonalityClass *Unknown_790260Class::Get_Data()
+PersonalityClass *PersonalityEntryClass::Get_Data()
 {
 	bool needs_load = Data == NULL; // NAME 1: the null predicate materialized at 0x790384
 	if (needs_load) {

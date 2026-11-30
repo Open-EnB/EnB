@@ -38,20 +38,20 @@ struct UnknownB02C78CompareStruct  // NAME 1: neutral (D10)
 };
 
 // The robot (vtable 0xB02C78, 0x1C bytes)
-class UnknownB02C78Class : public SClientUnknown12BCClass  // NAME 1: neutral (D10), its vtable's
+class ClientRobotClass : public SClientUnknown12BCClass  // NAME 3 agree qwen+sonnet; was UnknownB02C78Class: neutral (D10), its vtable's
 {
 public:
-	UnknownB02C78Class(SpaceClientClass *client);				// 0x723680 (no caller)  // NAME 2 [client]: what the actions get
-	virtual ~UnknownB02C78Class();						// 0x723B50
+	ClientRobotClass(SpaceClientClass *client);				// 0x723680 (no caller)  // NAME 2 [client]: what the actions get
+	virtual ~ClientRobotClass();						// 0x723B50
 	virtual bool Unknown_04();							// +0x04 0x723C80: every due action run (always false)
 
-	std::priority_queue<UnknownB02C78ActionClass *, std::vector<UnknownB02C78ActionClass *>, UnknownB02C78CompareStruct> Actions;	// +0x04  // NAME 1: what it holds
-	SpaceClientClass *Client;									// +0x18  // NAME 2: the constructor's argument
+	std::priority_queue<UnknownB02C78ActionClass *, std::vector<UnknownB02C78ActionClass *>, UnknownB02C78CompareStruct> Actions;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+	SpaceClientClass *Client;									// +0x18  // NAME 3 agree qwen+sonnet: the constructor's argument
 };
 
-ClientObjectClass *Unknown_723210(SpaceClientClass *client);		// 0x723210: the main view's target (no caller; inline in 0x724180)
-void Unknown_723230(SpaceClientClass *client, ClientObjectClass *target);	// 0x723230: REQUEST_TARGET for it  // NAME 2 [target]: the packet's
+ClientObjectClass *Get_Current_Target(SpaceClientClass *client);		// 0x723210: the main view's target (no caller; inline in 0x724180)	// NAME 3 agree qwen+sonnet; was Unknown_723210
+void Send_Request_Target(SpaceClientClass *client, ClientObjectClass *target);	// 0x723230: REQUEST_TARGET for it  // NAME 3 agree qwen+sonnet [target 3 agree]; was Unknown_723230: the packet's
 ClientObjectClass *Unknown_7232D0(SpaceClientClass *client);		// 0x7232D0: a random other object of 0x6F5A10's kind, or NULL
-ClientObjectClass *Unknown_7234B0(SpaceClientClass *client);		// 0x7234B0: a random component, or NULL
+ClientObjectClass *Pick_Random_Component(SpaceClientClass *client);		// 0x7234B0: a random component, or NULL	// NAME 3 agree qwen+sonnet; was Unknown_7234B0
 
 #endif

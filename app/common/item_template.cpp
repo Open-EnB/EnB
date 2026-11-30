@@ -87,7 +87,7 @@ Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client
 }
 
 // 0x831950: three rows of four comma-separated floats
-void Unknown_831950(Matrix3D &transform, const char *text)	// NAME 1: neutral (D10)  // NAME 1 [transform, text]: what 0x7251C0 passes
+void Parse_Matrix(Matrix3D &transform, const char *text)	// NAME 3 agree qwen+sonnet [transform 1 neutral, text 1 neutral]; was Unknown_831950: neutral (D10) / what 0x7251C0 passes
 {
 	char *lasts = 0;
 	char buffer[128];

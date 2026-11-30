@@ -86,7 +86,7 @@ void UIPTermClass::Activate()
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_BEEP_6.wav", 2);
 		OpenAnimation = new MeshAnimationClass("icl01a", Layer.Scene);
-		OpenAnimation->Unknown_5DE7F0();
+		OpenAnimation->Start();
 		Show_Page(1);
 		InterfaceClass::Activate();
 	}
@@ -104,7 +104,7 @@ void UIPTermClass::Deactivate()
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_TEXT_CLICK_2.wav", 2);
-		OpenAnimation->Unknown_5DE830();
+		OpenAnimation->Stop();
 		delete OpenAnimation;
 		OpenAnimation = NULL;
 	}
@@ -113,7 +113,7 @@ void UIPTermClass::Deactivate()
 // 0x5DE410
 void UIPTermClass::Unknown_60()
 {
-	OpenAnimation->Unknown_5DE860();
+	OpenAnimation->Update();
 	if (CurrentPage == 0) {
 		Show_Page(1);
 		if (CurrentPage == 0) return;

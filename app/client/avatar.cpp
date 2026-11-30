@@ -28,7 +28,7 @@
 #include "env_map_manager.h"
 #include "..\packets\pkcolorization.h"
 #include "time_mgr.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
 
 // 0xB9CD28: the default skeletons by gender (0x781D10, 0x7826A0)
 static const char *Unknown_B9CD28[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9CD28]: neutral (D10)
@@ -56,7 +56,7 @@ float Unknown_77B760(int first, int last)	// NAME 1 [Unknown_77B760, first, last
 {
 	int i = first;
 	while (true) {
-		if ((float)Unknown_BDBB84(0, 1000) * 0.001f < 0.7f) {
+		if ((float)TheRandom(0, 1000) * 0.001f < 0.7f) {
 			return((float)i);
 		}
 		if (++i == last) {
@@ -179,9 +179,9 @@ AvatarClass::~AvatarClass()
 	Unknown_7885D0(true);
 	Unknown_788EF0();
 	Unknown_77D4A0();
-	if (Unknown0BC) {
-		Unknown0BC->Free_Morph();
-		Unknown0BC = NULL;
+	if (HeadMorph) {
+		HeadMorph->Free_Morph();
+		HeadMorph = NULL;
 	}
 	for (int a = 0; a < 2; a++) {
 		Unknown_789CD0(a);
@@ -343,7 +343,7 @@ void AvatarClass::Unknown_77D7F0()
 {
 	Init_NLP();
 	int delay = PlayerNLP->Personality->Get_Fidget_Delay() / 2;
-	Unknown224 = Unknown_BDBB84(0, delay);
+	Unknown224 = TheRandom(0, delay);
 	Unknown_77DA20();
 	if (Desc.Avatar_Type == 0) {
 		Unknown_77E830(Desc.Body_Weight);
@@ -578,8 +578,8 @@ void AvatarClass::Unknown_77DA20()
 	if (anims[0] == NULL || anims[1] == NULL || anims[2] == NULL) {
 		Message_Error("Avatar Creation", "", __FILE__, __LINE__, "Missing required Anim files for Avatar head");
 	} else {
-		Unknown0BC = Create_NEW(new HMorphAnimClass());
-		Unknown0BC->Create_New_Morph(3, anims);
+		HeadMorph = Create_NEW(new HMorphAnimClass());
+		HeadMorph->Create_New_Morph(3, anims);
 	}
 	if (Desc.Avatar_Type == 0) {
 		Unknown_77FDA0(Desc.Weapon_Unique_Num);
@@ -1630,11 +1630,11 @@ void AvatarClass::Unknown_781EA0()
 			_snprintf(name, 0x20, "bored");
 			Unknown244 = 0;
 		} else {
-			_snprintf(name, 0x20, "bored%d", Unknown_BDBB84(1, 4));
+			_snprintf(name, 0x20, "bored%d", TheRandom(1, 4));
 			Unknown244++;
 		}
 		Unknown22C = 0.0f;
-		Unknown224 = Unknown_BDBB84(0, delay / 2);
+		Unknown224 = TheRandom(0, delay / 2);
 		Unknown_785480();
 	} else if (IsHeadMode) {
 		_snprintf(name, 0x20, "stand_still");
@@ -1648,8 +1648,8 @@ void AvatarClass::Unknown_781EA0()
 	}
 	std::string anim = Unknown_781D10(PlayerNLP->Unknown_78F640(name));
 	Play_Body_Animation(anim.c_str());
-	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
-		Unknown0BC->Release_Keys();
+	if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
+		HeadMorph->Release_Keys();
 		Unknown_782FF0("");
 		Unknown_782CA0();
 		Unknown_783470();
@@ -1694,7 +1694,7 @@ void AvatarClass::Unknown_782200()
 		if (Unknown210 != 0) {
 			int delay = NLP_Of(this)->Personality->Get_Speech_Delay();
 			int phonemes[256];
-			int count = Unknown_BE856C->PhonemeConverter.Get_Phonemes(entry->Text, phonemes, 0xFF);
+			int count = ThePersonalityManager->PhonemeConverter.Get_Phonemes(entry->Text, phonemes, 0xFF);
 			anim = PlayerNLP->Unknown_78EE00(count * delay, true);
 			name = Unknown_781D10(anim); Play_Body_Animation(name.c_str());
 		} else {
@@ -1707,8 +1707,8 @@ void AvatarClass::Unknown_782200()
 			name = Unknown_781D10(anim); Play_Body_Animation(name.c_str());
 		}
 
-		if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
-			Unknown0BC->Release_Keys();
+		if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
+			HeadMorph->Release_Keys();
 			Unknown_782FF0(entry->Text);
 			name = Unknown_781D10(anim);
 			if (!Unknown_7829B0(name.c_str())) {
@@ -1750,8 +1750,8 @@ void AvatarClass::Unknown_7826A0()
 
 
 	Play_Body_Animation(name);
-	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
-		Unknown0BC->Release_Keys();
+	if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
+		HeadMorph->Release_Keys();
 		Unknown_782CA0();
 		Unknown_782FF0("");
 		Unknown_783470();
@@ -1775,8 +1775,8 @@ void AvatarClass::Unknown_782850()
 	int anim = NLP_Of(this)->Unknown_78F640(tag);
 	_snprintf(name, 0x20, "%s.ABANIM%02d-%02d", Unknown_B9CD28[Desc.Gender], (int)Desc.Personality, anim);
 	Play_Body_Animation(name);
-	if (Unknown0BC && (Unknown0C0[0] || Unknown0C0[1])) {
-		Unknown0BC->Release_Keys();
+	if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
+		HeadMorph->Release_Keys();
 		Unknown_782CA0();
 		Unknown_782FF0("");
 		Unknown_783470();
@@ -1806,8 +1806,8 @@ bool AvatarClass::Unknown_7829B0(const char *name)
 	if (frames < 3) {
 		return(false);
 	}
-	Unknown0BC->Insert_Morph_Key(1, 0, Unknown240);
-	Unknown0BC->Insert_Morph_Key(2, 0, 0);
+	HeadMorph->Insert_Morph_Key(1, 0, Unknown240);
+	HeadMorph->Insert_Morph_Key(2, 0, 0);
 	int mood = 0;
 	char section[64];
 	int index = 0;
@@ -1825,18 +1825,18 @@ bool AvatarClass::Unknown_7829B0(const char *name)
 			if (brow >= 0) {
 				int key = brow + mood * 5;
 				Unknown240 = key;
-				Unknown0BC->Insert_Morph_Key(1, frame, key);
+				HeadMorph->Insert_Morph_Key(1, frame, key);
 			}
 			int eye = ini.Get_List_Index(section, "Eye", -1, eyes);
 			if (eye >= 0) {
-				Unknown0BC->Insert_Morph_Key(2, frame, eye);
+				HeadMorph->Insert_Morph_Key(2, frame, eye);
 			}
 		}
 		index++;
 	}
 	Unknown240 = Desc.Mood_Type * 5;
-	Unknown0BC->Insert_Morph_Key(1, frames - 1, Unknown240);
-	Unknown0BC->Insert_Morph_Key(2, frames - 1, 0);
+	HeadMorph->Insert_Morph_Key(1, frames - 1, Unknown240);
+	HeadMorph->Insert_Morph_Key(2, frames - 1, 0);
 	return(true);
 }
 
@@ -1854,47 +1854,47 @@ void AvatarClass::Unknown_782CA0()
 	}
 	int count;
 	if (frames < step) {
-		count = Unknown_BDBB84(0, 1);
+		count = TheRandom(0, 1);
 		step = frames;
 	} else {
-		int n = Unknown_BDBB84(1, frames / step);
+		int n = TheRandom(1, frames / step);
 		count = (frames / 4 < n) ? frames / 4 : n;
 		step = frames / count;
 	}
 	int brow = Desc.Mood_Type * 5;
 	if (Unknown208 == 1) {
-		if (Unknown_BDBB84(0, 1) == 1) {
+		if (TheRandom(0, 1) == 1) {
 			brow += 2;
 		}
 	} else {
-		if (Unknown_BDBB84(0, 3) == 1) {
+		if (TheRandom(0, 3) == 1) {
 			brow += 2;
 		}
 	}
-	Unknown0BC->Insert_Morph_Key(1, 0, Unknown240);
+	HeadMorph->Insert_Morph_Key(1, 0, Unknown240);
 	int i;
 	for (i = 0; i < count; i++) {
 		int at = i * step + 2;
-		int key = Unknown_BDBB84(at, at - 7 + step);
-		Unknown0BC->Insert_Morph_Key(1, key, brow);
-		Unknown0BC->Insert_Morph_Key(1, key + 2, brow + 1);
-		Unknown0BC->Insert_Morph_Key(1, key + 4, brow);
+		int key = TheRandom(at, at - 7 + step);
+		HeadMorph->Insert_Morph_Key(1, key, brow);
+		HeadMorph->Insert_Morph_Key(1, key + 2, brow + 1);
+		HeadMorph->Insert_Morph_Key(1, key + 4, brow);
 	}
 	int last = frames - 1;
-	Unknown0BC->Insert_Morph_Key(1, last, brow);
+	HeadMorph->Insert_Morph_Key(1, last, brow);
 	Unknown240 = brow;
-	Unknown0BC->Insert_Morph_Key(2, 0, 0);
+	HeadMorph->Insert_Morph_Key(2, 0, 0);
 	for (i = 0; i < count; i++) {
 		int at2 = i * step;
-		int shut = Unknown_BDBB84(0, 1) * 2 + 1;
-		int hold = Unknown_BDBB84(2, step / 4);
-		int key = Unknown_BDBB84(at2 + 1, at2 - hold - 4 + step);
-		Unknown0BC->Insert_Morph_Key(2, key, 0);
-		Unknown0BC->Insert_Morph_Key(2, key + 2, shut);
-		Unknown0BC->Insert_Morph_Key(2, key + 2 + hold, shut);
-		Unknown0BC->Insert_Morph_Key(2, key + 4 + hold, 0);
+		int shut = TheRandom(0, 1) * 2 + 1;
+		int hold = TheRandom(2, step / 4);
+		int key = TheRandom(at2 + 1, at2 - hold - 4 + step);
+		HeadMorph->Insert_Morph_Key(2, key, 0);
+		HeadMorph->Insert_Morph_Key(2, key + 2, shut);
+		HeadMorph->Insert_Morph_Key(2, key + 2 + hold, shut);
+		HeadMorph->Insert_Morph_Key(2, key + 4 + hold, 0);
 	}
-	Unknown0BC->Insert_Morph_Key(2, last, 0);
+	HeadMorph->Insert_Morph_Key(2, last, 0);
 }
 
 // 0x782FF0
@@ -1910,15 +1910,15 @@ void AvatarClass::Unknown_782FF0(const char *text)
 	}
 	Unknown24C = 0;
 	int phonemes[256];
-	int count = Unknown_BE856C->PhonemeConverter.Get_Phonemes(text, phonemes, 0xFF);
-	Unknown0BC->Insert_Morph_Key(0, Unknown24C, base);
+	int count = ThePersonalityManager->PhonemeConverter.Get_Phonemes(text, phonemes, 0xFF);
+	HeadMorph->Insert_Morph_Key(0, Unknown24C, base);
 	Unknown24C += delay;
 	for (int i = 0; i < count; i++) {
-		Unknown0BC->Insert_Morph_Key(0, Unknown24C, phonemes[i] + 1 + base);
+		HeadMorph->Insert_Morph_Key(0, Unknown24C, phonemes[i] + 1 + base);
 		Unknown24C += delay;
 	}
 	Unknown24C += delay;
-	Unknown0BC->Insert_Morph_Key(0, Unknown24C, base);
+	HeadMorph->Insert_Morph_Key(0, Unknown24C, base);
 	HAnimClass **raw = (HAnimClass **)Unknown0C0;
 	int frames;
 	if (raw[1] != NULL) {
@@ -2185,8 +2185,8 @@ void AvatarClass::Unknown_783470()
 	}
 	RefCountPtr<RenderObjClass> head = Create_Get(BodyObj->Get_Sub_Object_By_Name(name));
 	if (head) {
-		if (Unknown0BC->Get_Num_Frames() > 0) {
-			head->Set_Animation(Unknown0BC.Peek(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
+		if (HeadMorph->Get_Num_Frames() > 0) {
+			head->Set_Animation(HeadMorph.Peek(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
 		} else {
 			head->Set_Animation();
 		}
@@ -2907,9 +2907,9 @@ void AvatarClass::Unknown_7854B0(float time)
 	}
 	Unknown260 -= steps * 0.05f;
 	if (Unknown26C >= Unknown270) {
-		Unknown270 = Unknown26C + Unknown_BDBB84(5, 30);
-		Unknown264 = (float)Unknown_BDBB84(-10, 10);
-		Unknown268 = (float)Unknown_BDBB84(-5, 5);
+		Unknown270 = Unknown26C + TheRandom(5, 30);
+		Unknown264 = (float)TheRandom(-10, 10);
+		Unknown268 = (float)TheRandom(-5, 5);
 	}
 	Unknown26C++;
 	for (int i = steps; i > 0; i--) {

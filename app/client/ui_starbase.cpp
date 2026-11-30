@@ -61,7 +61,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
-// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Environment_Ambient 0x762940) from the room's lights.
+// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
 
 #include "unknown_761c80.h"
@@ -72,15 +72,15 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
+	void Set_Sequential(bool b);						// 0x78B570  // NAME 3 agree qwen+sonnet [b 1 neutral]; was Unknown_78B570: neutral
 
 	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
-	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraName%02d and ExtraAnim%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
+	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraName%02d and ExtraAnim%02d)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
 	char Unknown384[0x3B9 - 0x384];					// +0x384
 	bool Sequential;									// +0x3B9 (0x642740: the INI's 'Sequential')	// NAME 3 agree qwen+sonnet; was Unknown3B9
-	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
+	char HasWalkPoints[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)	// NAME 3 agree qwen+sonnet; was Unknown3BA
 };
 #include "sbase_info.h"
 // The four rooms (the constructor's index): the key 0x698730 looks up (0xB8A870), the room's model part (0xB8A880),
@@ -275,8 +275,8 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)
 	Unknown20 = 2.0f;
 	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
 	FontSys *tag = (FontSys *)NameTag.Peek();
-	tag->Unknown494.Color = color;
-	tag->Unknown4A4 = tag->Unknown494;
+	tag->CurrentColor.Color = color;
+	tag->Unknown4A4 = tag->CurrentColor;
 	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
 }
 
@@ -413,7 +413,7 @@ void StarbaseInterface::Unknown_640810()
 	}
 	if (i) {
 		Vector3 color = TheStarbaseLightsManager->Get_Ambient_Color(a, room, c);
-		UnknownB0->Unknown70.Peek()->Set_Environment_Ambient(color);
+		UnknownB0->Unknown70.Peek()->Set_Ambient_Color(color);
 		float fill = TheStarbaseLightsManager->Unknown_764EA0(a, room, c);
 		UnknownB0->Unknown70.Peek()->Set_Fill_Intensity(fill);
 	} else {
@@ -470,7 +470,7 @@ std::vector<LightClass *> StarbaseInterface::Unknown_640DF0()
 // 0x640E90
 void StarbaseInterface::Unknown_640E90(const Vector3 &color)
 {
-	UnknownB0->Unknown70.Peek()->Set_Environment_Ambient(color);
+	UnknownB0->Unknown70.Peek()->Set_Ambient_Color(color);
 }
 
 // 0x640EC0
@@ -600,7 +600,7 @@ void StarbaseInterface::Unknown_641B70()
 #include "random.h"
 #include "aux_group.h"
 #include "..\shared\auxdata\auxdata.h"
-extern RandomClass Unknown_BDBB84; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random]; was Unknown_BDB1C0: 0xBDB1C0, as camctrl_dock.cpp's
+extern RandomClass TheRandom; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random, TheRandom]; was Unknown_BDBB84: 0xBDB1C0, as camctrl_dock.cpp's / was Unknown_BDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 static const char *Unknown_B8A8B0[10] = { "terren_space_ship_dock_1.wav", "jenquai_space_ship_dock_1.wav", "progen_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav" };	// NAME 1: neutral (D10)
 static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jenquai_space_ship_undock_1.wav", "progen_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav" };	// NAME 1: neutral (D10): the undocking sounds (0x638500)
@@ -620,7 +620,7 @@ static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jen
 // SYMBOL_CHAT_SECTION, an option a row: Cancel, Chat, Trade, Group Invite); interim placement in this file, D137
 struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the menu (0x0C bytes: 0x645510 news it)
 {
-	UIStarbaseSymbolChatOptionStruct();								// 0x644E50 (uncalled out of line: 0x645510 inlines it)
+	UIStarbaseSymbolChatOptionStruct();								// 0x644E50 (uncalled out of line: 0x645510 inlines it)	// NAME 3 agree qwen+sonnet
 	~UIStarbaseSymbolChatOptionStruct();				// 0x644E70
 	RefCountPtr<DynamicWindowClass> Window;				// +0x00 (SYMBOL_CHAT_OPTION)
 	RefCountPtr<Unknown51C800Class> Text;				// +0x04 (the option's name)
@@ -1056,7 +1056,7 @@ void StarbaseInterface::Unknown_63D2F0(int index)
 	}
 	if (Unknown13C[index]->AmbientAvatar != NULL) {
 		Unknown13C[index]->AmbientAvatar->Unknown_78A080();
-		Unknown13C[index]->AmbientAvatar->Unknown_78B570(false);
+		Unknown13C[index]->AmbientAvatar->Set_Sequential(false);
 		Matrix3D tm1 = Unknown13C[index]->AmbientAvatar->Get_Transform();
 		Matrix3D tm2 = UnknownC0.D->Avatar->Get_Transform();
 		Vector3 diff = tm2.Get_Translation() - tm1.Get_Translation();
@@ -1239,7 +1239,7 @@ void StarbaseInterface::Unknown_8C() {
 				}
 				if (Unknown13C[i]->AmbientAvatar) {
 					Unknown13C[i]->AmbientAvatar->Unknown_78A200();
-					Unknown13C[i]->AmbientAvatar->Unknown_78B570(true);
+					Unknown13C[i]->AmbientAvatar->Set_Sequential(true);
 				}
 			}
 		}
@@ -1750,11 +1750,11 @@ void StarbaseInterface::Unknown_6390A0()
 			Unknown_63E4B0(Room, -1);
 			char name[64];
 			if (ExtraBones) {
-				_snprintf(name, sizeof(name), "Spawn%02d", Unknown_BDBB84(0, 0x11));
+				_snprintf(name, sizeof(name), "Spawn%02d", TheRandom(0, 0x11));
 				Matrix3D tm = ExtraBones->Get_Bone_Transform(name);
 				Unknown_63BDB0(tm);
 			} else {
-				_snprintf(name, sizeof(name), "Spawn%02d", Unknown_BDBB84(0, 4));
+				_snprintf(name, sizeof(name), "Spawn%02d", TheRandom(0, 4));
 				Unknown_63C080(name, false, false);
 			}
 			UnknownC0.D->Avatar->Unknown_7896B0(2);
@@ -2542,7 +2542,7 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 			break;
 		case 100:
 			UnknownC0.C = index;
-			Unknown1F8->Unknown_645CE0();
+			Unknown1F8->Rebuild_Options();
 			Unknown1F8->Activate();
 			break;
 	}
@@ -4016,8 +4016,8 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 			savatar->Unknown20 = 2.0f;
 			((FontSys *)savatar->NameTag.Peek())->Change_Text("\".....\"", 0);
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
-			tag->Unknown494.Color = color;
-			tag->Unknown4A4 = tag->Unknown494;
+			tag->CurrentColor.Color = color;
+			tag->Unknown4A4 = tag->CurrentColor;
 			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
 			return;
 		}

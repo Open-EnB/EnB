@@ -82,9 +82,9 @@ public:
 	virtual ~RegistrationInterface();	// 0x5F0F10 (deleting 0x5F06C0)
 	virtual void Unknown_60();			// 0x5F1730
 	virtual bool Process_Input(int key);	// 0x5F1A10  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_5F00C0();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)
+	virtual void On_Complete();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)	// NAME 3 agree qwen+sonnet; was Unknown_5F00C0
 	virtual void Unknown_5F00E0();	// 0x5FB950 (RegistrationCallbackClass's slot +0x08)
-	virtual void Unknown_5F0100();	// 0x5FB9F0 (RegistrationCallbackClass's slot +0x0C)
+	virtual void On_Error();	// 0x5FB9F0 (RegistrationCallbackClass's slot +0x0C)	// NAME 3 agree qwen+sonnet; was Unknown_5F0100
 
 	std::vector<RegistrationCardPrefixStruct> Unknown88;	// +0x88: RG_REGDATA.INI's [CardPrefixes] (0x5F8FD0)
 	StringClass Unknown98;		// +0x98: [Connection] regserverurl (0x5F8FD0)
@@ -125,7 +125,7 @@ public:
 	struct tm Unknown124;		// +0x124: today (the constructor's gmtime)
 	int Unknown148;				// +0x148: the text field with the focus (0x5F8CD0)
 	Sub14CImplClass Sub14C;   // NAME 1 [Sub14C]: +0x14C
-	RegistrationUnknown1ACClass *Unknown1AC;	// +0x1AC (0x5FB9F0's 0x7D1AC0)
+	SubsInterfaceClass *Unknown1AC;	// +0x1AC (0x5FB9F0's 0x7D1AC0)
 	int StatusIndex;      // NAME 1 [StatusIndex]: +0x1B0
 	RefCountPtr<TextureClass> Unknown1B4;	// +0x1B4: 'RG_Radio_on.tga'
 	RefCountPtr<TextureClass> Unknown1B8;	// +0x1B8: 'RG_Radio_off.tga'

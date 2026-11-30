@@ -10,8 +10,8 @@ struct LegoModelInfoStruct					// NAME 3 agree qwen+sonnet; was Unknown729990Str
 	LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
 	LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
 
-	int AssetId;							// +0x00  // NAME 2: what 0x7294D0 passes to Create as the asset id
-	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 2: what it holds
+	int AssetId;							// +0x00  // NAME 3 agree qwen+sonnet: what 0x7294D0 passes to Create as the asset id
+	RefCountPtr<RenderObjClass> Model;		// +0x04  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale);	// NAME 1 [client, base_asset, scale]: what 0x7294D0 passes

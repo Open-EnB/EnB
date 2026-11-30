@@ -2,29 +2,29 @@
 #include "unknown_7dfed0.h"
 #include <stdlib.h>
 #include <string>
-void Sub14CImplClass::Unknown_5F00C0()
+void Sub14CImplClass::On_Complete()
 {
-	IUnknown *stream = Unknown18.Get_Unknown1C();
+	IUnknown *stream = Unknown18.Get_Stream();
 	if (stream != NULL) {
 		Unknown10->load(_variant_t(stream));
 	}
-	if (Unknown08 != NULL) {
-		Unknown08->Unknown_5F00C0();
+	if (Callback != NULL) {
+		Callback->On_Complete();
 	}
 	stream->Release();
 }
 
 void Sub14CImplClass::Unknown_5F00E0()
 {
-	if (Unknown08 != NULL) {
-		Unknown08->Unknown_5F00E0();
+	if (Callback != NULL) {
+		Callback->Unknown_5F00E0();
 	}
 }
 
-void Sub14CImplClass::Unknown_5F0100()
+void Sub14CImplClass::On_Error()
 {
-	if (Unknown08 != NULL) {
-		Unknown08->Unknown_5F0100();
+	if (Callback != NULL) {
+		Callback->On_Error();
 	}
 }
 
@@ -66,17 +66,17 @@ std::string Sub14CImplClass::Slot3(const char *path, int index, const char *name
 	return std::string((const char *)value);
 }
 
-int Sub14CImplClass::Slot4(const char *path, int index, const char *name)
+int Sub14CImplClass::Get_Int(const char *path, int index, const char *name)
 {
 	return atoi(Slot3(path, index, name).c_str());
 }
 
-float Sub14CImplClass::Slot5(const char *path, int index, const char *name)
+float Sub14CImplClass::Get_Float(const char *path, int index, const char *name)
 {
 	return (float)atof(Slot3(path, index, name).c_str());
 }
 
-int Sub14CImplClass::Slot6(const char *path)
+int Sub14CImplClass::Get_Node_Count(const char *path)
 {
 	MSXML::IXMLDOMNodeListPtr list = Unknown10->selectNodes(_bstr_t(path));
 	int count = 0;
@@ -112,7 +112,7 @@ std::string Sub14CImplClass::Slot7(const char *path, const char *name, int index
 	return std::string((const char *)value);
 }
 
-int Sub14CImplClass::Slot8(const char *path, const char *name, int index, const char *element)
+int Sub14CImplClass::Get_Attribute_Int(const char *path, const char *name, int index, const char *element)
 {
 	return atoi(Slot7(path, name, index, element).c_str());
 }
@@ -120,8 +120,8 @@ int Sub14CImplClass::Slot8(const char *path, const char *name, int index, const 
 bool Sub14CImplClass::Slot13(SubsRequestClass *request, int callback)
 {
 	Slot14();
-	Unknown08 = (RegistrationCallbackClass *)callback;
-	Unknown18.Unknown_7E2430(1, request->Url.c_str(), request->Query.c_str(), request->Unknown04, this);
+	Callback = (RegistrationCallbackClass *)callback;
+	Unknown18.Start_Request(1, request->Url.c_str(), request->Query.c_str(), request->Unknown04, this);
 	return true;
 }
 
@@ -132,7 +132,7 @@ std::string Sub14CImplClass::Slot15()
 	return std::string((const char *)xml);
 }
 
-std::string Sub14CImplClass::Slot16()
+std::string Sub14CImplClass::Get_Root_Element()
 {
 	std::string name = "";
 	MSXML::IXMLDOMDocumentTypePtr type = Unknown10->Getdoctype();
@@ -168,9 +168,9 @@ int Sub14CImplClass::Slot11()
 	return Unknown18.Unknown38;
 }
 
-const char *Sub14CImplClass::Slot12(int arg)
+const char *Sub14CImplClass::Get_Status_Text(int arg)
 {
-	return Unknown18.Unknown_7E2850(Unknown18.Unknown38);
+	return Unknown18.Get_Status_Text(Unknown18.Unknown38);
 }
 
 /*

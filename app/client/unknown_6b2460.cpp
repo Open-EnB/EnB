@@ -26,7 +26,7 @@ Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *client) :
 	Slider(NULL),
 	Top(0),
 	Selected(-1),
-	UnknownF4(0)
+	PlayerID(0)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(Rows, 0, sizeof(Rows));
@@ -90,9 +90,9 @@ void Unknown6B2460Class::Activate()
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
-		Unknown_6B3980();
+		Clear_List();
 		Top = -1;
-		Unknown_6B2F60(0);
+		Set_Slider_Range(0);
 		Unknown_6B32B0(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
@@ -106,7 +106,7 @@ void Unknown6B2460Class::Deactivate()
 {
 	if (Active) {
 		Unknown_6B32B0(false);
-		Unknown_6B3980();
+		Clear_List();
 		InterfaceClass::Deactivate();
 	}
 }
@@ -129,11 +129,11 @@ bool Unknown6B2460Class::Process_Input(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_6B35F0();
+			Reset_Selected_Mission();
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_6B3810();
+			Reset_All_Missions();
 			return(true);
 		case 6:
 		case 7:
@@ -143,7 +143,7 @@ bool Unknown6B2460Class::Process_Input(int key)
 		case 11:
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_6B3240(key - 6);
+			Select_Row(key - 6);
 			return(true);
 	}
 	return(false);
@@ -158,7 +158,7 @@ void Unknown6B2460Class::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x6B2F60
-void Unknown6B2460Class::Unknown_6B2F60(int count)
+void Unknown6B2460Class::Set_Slider_Range(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
 	Unknown_6B2FE0();
@@ -194,7 +194,7 @@ void Unknown6B2460Class::Unknown_6B3030()
 void Unknown6B2460Class::Unknown_6B30D0()
 {
 	Top = -1;
-	Unknown_6B2F60(Items.size());
+	Set_Slider_Range(Items.size());
 	Selected = -1;
 	Buttons[1]->Enable(false);
 }
@@ -215,7 +215,7 @@ void Unknown6B2460Class::Unknown_6B31A0()
 }
 
 // 0x6B3240
-void Unknown6B2460Class::Unknown_6B3240(int row)
+void Unknown6B2460Class::Select_Row(int row)
 {
 	int size = Items.size();
 	if (Top + row < size) {
@@ -246,21 +246,21 @@ void Unknown6B2460Class::Unknown_6B32B0(bool on)
 }
 
 // 0x6B3340
-void Unknown6B2460Class::Unknown_6B3340(int unknown, std::vector<std::string> *strings)
+void Unknown6B2460Class::Set_Mission_List(int unknown, std::vector<std::string> *strings)
 {
-	UnknownF4 = unknown;
+	PlayerID = unknown;
 	Items = *strings;
 	Unknown_6B38B0(0);
 	Unknown_6B32B0(true);
 }
 
 // 0x6B35F0
-void Unknown6B2460Class::Unknown_6B35F0()
+void Unknown6B2460Class::Reset_Selected_Mission()
 {
 	int index = Selected;
 	if (index != -1) {
 		index += Top;
-		GMResetMissionRequestPacketClass packet(UnknownF4, Items[index].c_str(), false);
+		GMResetMissionRequestPacketClass packet(PlayerID, Items[index].c_str(), false);
 		((ClientClass *)Client)->Send_Packet(&packet);
 		Items.erase(Items.begin() + index);
 		Unknown_6B38B0(0);
@@ -268,9 +268,9 @@ void Unknown6B2460Class::Unknown_6B35F0()
 }
 
 // 0x6B3810
-void Unknown6B2460Class::Unknown_6B3810()
+void Unknown6B2460Class::Reset_All_Missions()
 {
-	GMResetMissionRequestPacketClass packet(UnknownF4, NULL, true);
+	GMResetMissionRequestPacketClass packet(PlayerID, NULL, true);
 	((ClientClass *)Client)->Send_Packet(&packet);
 	Deactivate();
 	Closed = 1;
@@ -284,10 +284,10 @@ void Unknown6B2460Class::Unknown_6B38B0(int unknown)
 }
 
 // 0x6B3980
-void Unknown6B2460Class::Unknown_6B3980()
+void Unknown6B2460Class::Clear_List()
 {
 	Items.clear();
-	UnknownF4 = -1;
+	PlayerID = -1;
 }
 
 /*

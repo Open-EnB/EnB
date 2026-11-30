@@ -18,7 +18,7 @@ StargateCameraControllerClass::StargateCameraControllerClass(SpaceClientClass *c
 	Unknown10(0),
 	Unknown18(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7959D0
@@ -142,7 +142,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 			lookat.Obj_Look_At(avatar_tm.Get_Translation(), gate->Unknown_24(), 0.0f);
 			pos = lookat * offset;
 		}
-		{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
+		{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
 		Unknown0C->Unknown14 = true;
 		Unknown0C->TargetID = Client->AvatarID;
 		Unknown0C->Start();

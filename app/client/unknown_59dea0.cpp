@@ -15,20 +15,20 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE
 static const char *Unknown_B802A0[2] = { "yes", "no" };	// NAME 1: neutral (D10)
 
 // @0x59DEA0
-Unknown59DEA0Class::Unknown59DEA0Class(SpaceClientClass *client) :
+FoundersWindowClass::FoundersWindowClass(SpaceClientClass *client) :
 	ChatPanelUIBase(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 }
 
 // @0x59DF20
-Unknown59DEA0Class::~Unknown59DEA0Class()
+FoundersWindowClass::~FoundersWindowClass()
 {
 	InterfaceClass::Deactivate();
 }
 
 // @0x59DFA0
-void Unknown59DEA0Class::Unknown_54()
+void FoundersWindowClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("founders00a", "fa_founders00a.ini")) {
 		for (int i = 0; i < 2; i++) {
@@ -44,7 +44,7 @@ void Unknown59DEA0Class::Unknown_54()
 }
 
 // @0x59E110
-bool Unknown59DEA0Class::Process_Input(int key)
+bool FoundersWindowClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

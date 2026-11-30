@@ -153,7 +153,7 @@ public:
 	void Unknown_7CB610(const char *url);				// 0x7CB610 (LoginTaskClass::Fetch_EA_Ticket: auth.ini's LKeyUrl)
 	void Unknown_7CB6F0(int force);						// 0x7CB6F0 (the tasks' per-frame poll: the lkey check thread started when a deadline passed, its result collected)  // NAME 1 [force]: lets the +0x38 / +0x3C deadlines start it (the game task's 1)
 	bool Unknown_7CB8A0(int which);						// 0x7CB8A0 (starts the check thread unless one runs)  // NAME 1 [Unknown_7CB8A0, which]: neutral (D10)
-	bool Unknown_7CA5C0(int id, RenderObjClass *object, const char *url);	// 0x7CA5C0 (ui_registration.cpp 0x5FB030: 4, its 'LABEL_TEXT', NULL): opens browser 'id' over the object's box  // NAME 1 [Unknown_7CA5C0, id, object, url]: neutral (D10)
+	bool Open_Browser(int id, RenderObjClass *object, const char *url);	// 0x7CA5C0 (ui_registration.cpp 0x5FB030: 4, its 'LABEL_TEXT', NULL): opens browser 'id' over the object's box  // NAME 3 agree qwen+sonnet [id 1 neutral, object 1 neutral, url 1 neutral]; was Unknown_7CA5C0: neutral (D10)
 	bool Unknown_7CAD00(int id, const class AABoxClass &box, const char *url);	// 0x7CAD00: as 0x7CA5C0, over a box  // NAME 1 [Unknown_7CAD00, id, box, url]: neutral (D10)
 	bool Unknown_7CA570(int id);						// 0x7CA570 (DX8WebBrowser::Is_Browser_Open)  // NAME 1 [Unknown_7CA570, id]: neutral (D10)
 	void Unknown_7CB240(int id);						// 0x7CB240 (DX8WebBrowser::DestroyBrowser)  // NAME 1 [Unknown_7CB240, id]: neutral (D10)

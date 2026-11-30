@@ -23,7 +23,7 @@ public:
 	void *Unknown_764030(int rslid);					// 0x764030 (co.cpp's model loader: the render state list of a base asset's RSLID)  // NAME 2 [rslid]: the INI key it is read from
 	RenderStateListClass *Unknown_764060(const char *name);	// 0x764060 (0x5B8330: a one-state 'object' list for name.W3D, added at the end)  // NAME 1 [name]: neutral
 
-	VectorClass<RenderStateListClass *> Lists;			// +0x00  // NAME 1: neutral (D10)
+	VectorClass<RenderStateListClass *> Lists;			// +0x00  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif

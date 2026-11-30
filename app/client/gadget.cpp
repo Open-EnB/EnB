@@ -885,7 +885,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 			Flash->Clone->Add(scene);
 			if (indicator) {
 				Flash->Indicator = new UserClickIndicatorClass;
-				if (!Flash->Indicator->Unknown_6B3D00(view)) {
+				if (!Flash->Indicator->Initialize(view)) {
 					delete Flash->Indicator;
 					Flash->Indicator = NULL;
 				}

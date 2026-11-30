@@ -10,7 +10,7 @@
 EmoteCameraControllerClass::EmoteCameraControllerClass(SpaceClientClass *client) :
 	CameraControllerClass(client)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7931B0

@@ -47,7 +47,7 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 #include "eff_particlejet.h"	// ParticleJetEffectClass, 0x6ECC50, eff_particlejet.cpp's effect of 0x6EC950
 #include "eff_line.h"
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as ui_line_display.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as ui_line_display.cpp's
 static inline int Unknown_Time(const ClientClass *client) { return(client->Unknown10BC); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
@@ -180,7 +180,7 @@ bool EffectClass::Unknown_6E6AD0()
 					Vector3 camera = Camera->Get_Position();
 					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
 						Play_SFX();
-						int delay = Unknown_BDBB84(Unknown40, Unknown44);
+						int delay = TheRandom(Unknown40, Unknown44);
 						Unknown48 = Client->Unknown10BC + delay;
 					}
 				}
@@ -302,7 +302,7 @@ void EffectClass::Unknown_6E7260()
 	Vector3 camera = Camera->Get_Position();
 	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
 		Play_SFX();
-		int delay = Unknown_BDBB84(Unknown40, Unknown44);
+		int delay = TheRandom(Unknown40, Unknown44);
 		Unknown48 = Client->Unknown10BC + delay;
 	}
 }
@@ -563,7 +563,7 @@ void UnaryEffectClass::Unknown_6E7AA0()
 
 	FAIL_IF(!SourceObject) return;
 	if (SourceLego.Is_Empty()) {
-		SourceTransform = SourceObject->Unknown_725AD0();
+		SourceTransform = SourceObject->Get_World_Transform();
 	} else {
 		LegoIdentifierClass lego(SourceLego);
 		lego.Add(std::string("EMITTER"));
@@ -672,7 +672,7 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 	if (TargetObject) {
 		if (unknown34 == 0) {
 			Matrix3D inverse;
-			TargetObject->Unknown_725AD0().Get_Inverse(inverse);
+			TargetObject->Get_World_Transform().Get_Inverse(inverse);
 			TargetOffset.X = Vector3::Dot_Product(inverse.Get_X_Vector(), target_offset);
 			TargetOffset.Y = Vector3::Dot_Product(inverse.Get_Y_Vector(), target_offset);
 			TargetOffset.Z = Vector3::Dot_Product(inverse.Get_Z_Vector(), target_offset);

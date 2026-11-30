@@ -257,7 +257,7 @@ void BuffInterface::Update_Buffs()
 				}
 				if (BuffTable[i]) {
 					BuffTable[i]->On_Frame_Update();
-					BuffTable[i]->Unknown_671630();
+					BuffTable[i]->Clear_Button_Flags();
 				}
 				shown = true;
 			}

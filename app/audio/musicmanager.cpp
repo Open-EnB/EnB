@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "..\..\wwlib\inisup.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (soundlib.cpp's)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 #include "..\..\wwlib\argv.h"
 #include <mmsystem.h>
@@ -288,7 +288,7 @@ void MusicManagerClass::Queue_Themes(int type, int race)
 			}
 		}
 		while (themes.size() != 0) {
-			int pick = Unknown_BDBB84(0, themes.size() - 1);
+			int pick = TheRandom(0, themes.size() - 1);
 			theme = themes[pick];
 			MusicLists[type].Queue_Random_Component(theme);
 			themes.erase(&themes[pick]);
@@ -675,7 +675,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			}
 			break;
 		case 2:
-			SilenceEndTime = Unknown_BDBB84(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}
@@ -688,7 +688,7 @@ void MusicManagerClass::Update(int type, int level, int race, int theme_race)
 			} else {
 				Queue_Themes(CurrentMusicType, theme_race);
 			}
-			SilenceEndTime = Unknown_BDBB84(SilenceMin, SilenceMax) + Get_Milliseconds();
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
 			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
 				Enabled = false;
 			}

@@ -11,7 +11,7 @@
 #include <stdarg.h>
 #include <ctype.h>
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
 static const char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)
@@ -204,7 +204,7 @@ NLPClass::~NLPClass()
 bool NLPClass::Initialize(int personality, int nlp)
 {
 	Shutdown();
-	Personality = Unknown_BE856C->Unknown_790D40(personality);
+	Personality = ThePersonalityManager->Get_Personality(personality);
 	char name[64];
 	sprintf(name, "lexicon%02d.ini", nlp);
 	Lexicon = new NLPLexiconClass(name);
@@ -404,7 +404,7 @@ int NLPClass::Unknown_78EE00(int value, bool sitting)
 	char name[64];
 	if (sitting) {
 		sprintf(name, "sit_talk%d", level);
-	} else if (Unknown_BDBB84(0, 10) < 3) {
+	} else if (TheRandom(0, 10) < 3) {
 		sprintf(name, "talk%d", level);
 	} else {
 		sprintf(name, "idle_talk%d", level);
@@ -435,7 +435,7 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 	copy[len] = '\0';
 	int delay = Personality->Get_Speech_Delay();
 	int phonemes[256];
-	int value = (Unknown_BE856C->PhonemeConverter.Get_Phonemes(copy, phonemes, 0xFF) + 3) * delay;
+	int value = (ThePersonalityManager->PhonemeConverter.Get_Phonemes(copy, phonemes, 0xFF) + 3) * delay;
 	delete [] copy;
 	int level = 5;
 	for (int i = 0; i < 5; i++) {
@@ -445,7 +445,7 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 		}
 	}
 	char name[64];
-	if (Unknown_BDBB84(0, 10) < 3) {
+	if (TheRandom(0, 10) < 3) {
 		_snprintf(name, sizeof(name), "talk%d", level);
 	} else {
 		_snprintf(name, sizeof(name), "idle_talk%d", level);

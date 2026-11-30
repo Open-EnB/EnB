@@ -20,7 +20,7 @@ EnterSectorCameraControllerClass::EnterSectorCameraControllerClass(SpaceClientCl
 	Unknown0C(NULL),
 	Unknown10(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7935F0

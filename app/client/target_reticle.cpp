@@ -299,7 +299,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 			RefCountPtr<FontSys> label = gdata->NameLabel;
 			RefCountPtr<FontSys> alt_label = gdata->GuildLabel;
-			RefCountPtr<FontSys> shown = !alt_label->Unknown300 ? label : alt_label;
+			RefCountPtr<FontSys> shown = !alt_label->SoundEnabled ? label : alt_label;
 
 			int *to_justify = Text->Info.Justify; int j0 = shown->Info.Justify[0]; int j1 = shown->Info.Justify[1]; to_justify[0] = j0; to_justify[1] = j1;
 

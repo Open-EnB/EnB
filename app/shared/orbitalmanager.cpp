@@ -23,7 +23,7 @@
 #include "auth_product.h"
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0
 void Unknown_75B7B0(RenderObjClass *robj, float phase);					// 0x75B7B0 (a planet's phase)  // NAME 1 [robj, phase]: neutral
-void Unknown_75B8F0(RenderObjClass *robj, const Vector3 &dir, const Vector3 &camera);	// 0x75B8F0 (a planet lit from dir)  // NAME 1 [robj, dir, camera]: neutral
+void Update_Planet_Phase_From_Sun(RenderObjClass *robj, const Vector3 &dir, const Vector3 &camera);	// 0x75B8F0 (a planet lit from dir)  // NAME 3 agree qwen+sonnet [robj 1 neutral, dir 1 neutral, camera 1 neutral]; was Unknown_75B8F0: neutral
 
 // the main view's callback, as orbitalmanager.cpp calls it (mainview.cpp defines it: table 0xAED01C)
 class MainViewOrbitalCallbackClass
@@ -620,7 +620,7 @@ void OrbitalManager::Update(CameraClass *camera, float time, bool planet)
 			if (orb != sun) {
 				Vector3 dir = sun->Object->Get_Position() - orb->Object->Get_Position();
 				dir.Normalize();
-				Unknown_75B8F0(orb->Object, dir, camera->Get_Position());
+				Update_Planet_Phase_From_Sun(orb->Object, dir, camera->Get_Position());
 			}
 		} else {
 			float phase = time * orb->PhasePerHour;

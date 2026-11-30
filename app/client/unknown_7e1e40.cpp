@@ -2,8 +2,8 @@
 #include "unknown_7e1e40.h"
 
 Sub14CUnknown18Class::Sub14CUnknown18Class()
-	: Unknown18(NULL), Unknown1C(NULL), Unknown20(NULL), Unknown24(NULL), Unknown28(NULL), Unknown2C(NULL),
-	  Unknown30(0), Unknown34(false), Unknown35(false), Unknown38(0), Unknown3C(0), Unknown44(NULL)
+	: DownloadStream(NULL), MemoryStream(NULL), Moniker(NULL), Unknown24(NULL), Binding(NULL), PostData(NULL),
+	  Unknown30(0), Unknown34(false), Unknown35(false), Unknown38(0), Unknown3C(0), Callback(NULL)
 {
 }
 
@@ -32,13 +32,13 @@ bool Sub14CUnknown18Class::Unknown_7E2080()
 	Unknown_7E21F0();
 	if (Unknown10.length() != 0) {
 		Unknown30 = Unknown10.length();
-		Unknown2C = GlobalAlloc(GPTR, Unknown30 + 1);
-		if (Unknown2C == NULL) {
+		PostData = GlobalAlloc(GPTR, Unknown30 + 1);
+		if (PostData == NULL) {
 			return false;
 		}
-		lstrcpyA((char *)Unknown2C, (const char *)Unknown10);
+		lstrcpyA((char *)PostData, (const char *)Unknown10);
 	}
-	HRESULT hr = CreateURLMoniker(NULL, (const wchar_t *)Unknown0C, &Unknown20);
+	HRESULT hr = CreateURLMoniker(NULL, (const wchar_t *)Url, &Moniker);
 	if (SUCCEEDED(hr)) {
 		hr = CreateBindCtx(0, &Unknown24);
 		if (SUCCEEDED(hr)) {
@@ -60,51 +60,51 @@ void Sub14CUnknown18Class::Unknown_7E21F0()
 	if (Unknown24 != NULL) {
 		RevokeBindStatusCallback(Unknown24, this);
 	}
-	if (Unknown18 != NULL) {
-		Unknown18->Release();
-		Unknown18 = NULL;
+	if (DownloadStream != NULL) {
+		DownloadStream->Release();
+		DownloadStream = NULL;
 	}
-	if (Unknown1C != NULL) {
-		Unknown1C->Release();
-		Unknown1C = NULL;
+	if (MemoryStream != NULL) {
+		MemoryStream->Release();
+		MemoryStream = NULL;
 	}
 	if (Unknown24 != NULL) {
 		Unknown24->Release();
 		Unknown24 = NULL;
 	}
-	if (Unknown20 != NULL) {
-		Unknown20->Release();
-		Unknown20 = NULL;
+	if (Moniker != NULL) {
+		Moniker->Release();
+		Moniker = NULL;
 	}
-	if (Unknown2C != NULL) {
-		GlobalFree(Unknown2C);
-		Unknown2C = NULL;
+	if (PostData != NULL) {
+		GlobalFree(PostData);
+		PostData = NULL;
 	}
 	Unknown3C = 0;
-	Unknown40 = "";
+	ErrorText = "";
 	Unknown38 = 0;
 	Unknown34 = false;
 }
 
-bool Sub14CUnknown18Class::Unknown_7E23B0(int verb, const char *url, const char *query, bool async)
+bool Sub14CUnknown18Class::Start_Request_No_Callback(int verb, const char *url, const char *query, bool async)
 {
 	Unknown35 = async;
 	Unknown08 = verb;
-	Unknown0C = url;
+	Url = url;
 	Unknown10 = query;
 	Unknown_7E2080();
-	return SUCCEEDED(Unknown20->BindToStorage(Unknown24, NULL, IID_IStream, (void **)&Unknown18));
+	return SUCCEEDED(Moniker->BindToStorage(Unknown24, NULL, IID_IStream, (void **)&DownloadStream));
 }
 
-bool Sub14CUnknown18Class::Unknown_7E2430(int verb, const char *url, const char *query, bool async, RegistrationCallbackClass *callback)
+bool Sub14CUnknown18Class::Start_Request(int verb, const char *url, const char *query, bool async, RegistrationCallbackClass *callback)
 {
-	Unknown44 = callback;
+	Callback = callback;
 	Unknown35 = async;
 	Unknown08 = verb;
-	Unknown0C = url;
+	Url = url;
 	Unknown10 = query;
 	Unknown_7E2080();
-	return SUCCEEDED(Unknown20->BindToStorage(Unknown24, NULL, IID_IStream, (void **)&Unknown18));
+	return SUCCEEDED(Moniker->BindToStorage(Unknown24, NULL, IID_IStream, (void **)&DownloadStream));
 }
 
 STDMETHODIMP Sub14CUnknown18Class::QueryInterface(REFIID riid, void **ppv)
@@ -125,13 +125,13 @@ STDMETHODIMP Sub14CUnknown18Class::QueryInterface(REFIID riid, void **ppv)
 
 STDMETHODIMP Sub14CUnknown18Class::OnStartBinding(DWORD reserved, IBinding *binding)
 {
-	Unknown_7E3000();
-	if (Unknown28 != NULL) {
-		Unknown28->Release();
+	Pump_Messages();
+	if (Binding != NULL) {
+		Binding->Release();
 	}
-	Unknown28 = binding;
-	if (Unknown28 != NULL) {
-		Unknown28->AddRef();
+	Binding = binding;
+	if (Binding != NULL) {
+		Binding->AddRef();
 	}
 	return S_OK;
 }
@@ -149,16 +149,16 @@ STDMETHODIMP Sub14CUnknown18Class::OnLowResource(DWORD reserved)
 STDMETHODIMP Sub14CUnknown18Class::OnProgress(ULONG progress, ULONG progress_max, ULONG status, LPCWSTR status_text)
 {
 	char text[255] = "";
-	Unknown_7E3000();
-	lstrcpyA(text, Unknown_7E2850(status));
+	Pump_Messages();
+	lstrcpyA(text, Get_Status_Text(status));
 	if (status == BINDSTATUS_REDIRECTING) {
 		Unknown34 = true;
 	}
-	Unknown_7E30B0(progress, progress_max, status);
+	Notify_Progress(progress, progress_max, status);
 	return S_OK;
 }
 
-const char *Sub14CUnknown18Class::Unknown_7E2850(int status)
+const char *Sub14CUnknown18Class::Get_Status_Text(int status)
 {
 	switch (status) {
 		case BINDSTATUS_REDIRECTING: return "Server redirecting client...";
@@ -181,14 +181,14 @@ const char *Sub14CUnknown18Class::Unknown_7E2850(int status)
 
 STDMETHODIMP Sub14CUnknown18Class::OnStopBinding(HRESULT result, LPCWSTR error)
 {
-	Unknown_7E3000();
-	if (result == S_OK && Unknown1C != NULL) {
+	Pump_Messages();
+	if (result == S_OK && MemoryStream != NULL) {
 		LARGE_INTEGER zero;
 		zero.QuadPart = 0;
-		Unknown1C->Seek(zero, STREAM_SEEK_SET, NULL);
+		MemoryStream->Seek(zero, STREAM_SEEK_SET, NULL);
 		Unknown_7E3090();
 	} else {
-		Unknown_7E30E0(result, error);
+		Notify_Error(result, error);
 	}
 	Unknown_7E21F0();
 	return S_OK;
@@ -196,7 +196,7 @@ STDMETHODIMP Sub14CUnknown18Class::OnStopBinding(HRESULT result, LPCWSTR error)
 
 STDMETHODIMP Sub14CUnknown18Class::GetBindInfo(DWORD *flags, BINDINFO *info)
 {
-	Unknown_7E3000();
+	Pump_Messages();
 	if (Unknown34 && Unknown08 == BINDVERB_POST) {
 		Unknown08 = BINDVERB_GET;
 	}
@@ -216,9 +216,9 @@ STDMETHODIMP Sub14CUnknown18Class::GetBindInfo(DWORD *flags, BINDINFO *info)
 		case BINDVERB_GET:
 			break;
 		case BINDVERB_POST:
-			if (Unknown2C != NULL) {
+			if (PostData != NULL) {
 				info->stgmedData.tymed = TYMED_HGLOBAL;
-				info->stgmedData.hGlobal = Unknown2C;
+				info->stgmedData.hGlobal = PostData;
 				info->stgmedData.pUnkForRelease = (IBindStatusCallback *)this;
 				AddRef();
 				info->cbstgmedData = Unknown30;
@@ -232,37 +232,37 @@ STDMETHODIMP Sub14CUnknown18Class::GetBindInfo(DWORD *flags, BINDINFO *info)
 
 STDMETHODIMP Sub14CUnknown18Class::OnDataAvailable(DWORD flags, DWORD size, FORMATETC *format, STGMEDIUM *medium)
 {
-	Unknown_7E3000();
-	if ((flags & BSCF_FIRSTDATANOTIFICATION) && Unknown18 == NULL && medium->tymed == TYMED_ISTREAM) {
-		Unknown18 = medium->pstm;
-		if (Unknown18 != NULL) {
-			Unknown18->AddRef();
-			CreateStreamOnHGlobal(NULL, TRUE, &Unknown1C);
+	Pump_Messages();
+	if ((flags & BSCF_FIRSTDATANOTIFICATION) && DownloadStream == NULL && medium->tymed == TYMED_ISTREAM) {
+		DownloadStream = medium->pstm;
+		if (DownloadStream != NULL) {
+			DownloadStream->AddRef();
+			CreateStreamOnHGlobal(NULL, TRUE, &MemoryStream);
 		}
 	}
 	HRESULT hr;
 	do {
 		ULARGE_INTEGER count;
 		count.QuadPart = 1;
-		hr = Unknown18->CopyTo(Unknown1C, count, NULL, NULL);
+		hr = DownloadStream->CopyTo(MemoryStream, count, NULL, NULL);
 	} while (hr == S_OK);
 	return S_OK;
 }
 
 STDMETHODIMP Sub14CUnknown18Class::OnObjectAvailable(REFIID riid, IUnknown *object)
 {
-	Unknown_7E3000();
+	Pump_Messages();
 	return E_NOTIMPL;
 }
 
 STDMETHODIMP Sub14CUnknown18Class::BeginningTransaction(LPCWSTR url, LPCWSTR headers, DWORD reserved, LPWSTR *additional_headers)
 {
-	Unknown_7E3000();
+	Pump_Messages();
 	if (additional_headers == NULL) {
 		return E_POINTER;
 	}
 	*additional_headers = NULL;
-	if (Unknown08 == BINDVERB_POST && Unknown2C != NULL) {
+	if (Unknown08 == BINDVERB_POST && PostData != NULL) {
 		wchar_t text[] = L"Content-Type: application/x-www-form-urlencoded\r\n";
 		LPWSTR copy = (LPWSTR)CoTaskMemAlloc((wcslen(text) + 1) * sizeof(wchar_t));
 		if (copy == NULL) {
@@ -283,7 +283,7 @@ STDMETHODIMP Sub14CUnknown18Class::OnResponse(DWORD code, LPCWSTR response_heade
 	return S_OK;
 }
 
-void Sub14CUnknown18Class::Unknown_7E3000()
+void Sub14CUnknown18Class::Pump_Messages()
 {
 	MSG msg;
 	while (PeekMessageA(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -295,31 +295,31 @@ void Sub14CUnknown18Class::Unknown_7E3000()
 
 HRESULT Sub14CUnknown18Class::Unknown_7E3090()
 {
-	if (Unknown44 != NULL) {
-		Unknown44->Unknown_5F00C0();
+	if (Callback != NULL) {
+		Callback->On_Complete();
 	}
 	return S_OK;
 }
 
-HRESULT Sub14CUnknown18Class::Unknown_7E30B0(ULONG progress, ULONG progress_max, ULONG status)
+HRESULT Sub14CUnknown18Class::Notify_Progress(ULONG progress, ULONG progress_max, ULONG status)
 {
 	Unknown38 = status;
-	if (Unknown44 != NULL) {
-		Unknown44->Unknown_5F00E0();
+	if (Callback != NULL) {
+		Callback->Unknown_5F00E0();
 	}
 	return S_OK;
 }
 
-HRESULT Sub14CUnknown18Class::Unknown_7E30E0(HRESULT result, LPCWSTR error)
+HRESULT Sub14CUnknown18Class::Notify_Error(HRESULT result, LPCWSTR error)
 {
 	Unknown3C = result;
 	if (error != NULL) {
-		Unknown40 = error;
+		ErrorText = error;
 	} else {
-		Unknown40 = "";
+		ErrorText = "";
 	}
-	if (Unknown44 != NULL) {
-		Unknown44->Unknown_5F0100();
+	if (Callback != NULL) {
+		Callback->On_Error();
 	}
 	return S_OK;
 }

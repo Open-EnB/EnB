@@ -18,7 +18,7 @@ public:
 	virtual void Stop();							// +0x0C 0x793720  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_793740();								// 0x793740 (places the module)
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 };
 

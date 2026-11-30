@@ -12,7 +12,7 @@
 
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp's: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
-static const char *_BoneNames[4] = { "T", "R", "B", "L" };	// 0xB91C7C  // NAME 1: what it holds
+static const char *_BoneNames[4] = { "T", "R", "B", "L" };	// 0xB91C7C  // NAME 3 agree qwen+sonnet: what it holds
 
 
 
@@ -77,7 +77,7 @@ UserClickIndicatorClass::UserClickIndicatorClass() :
 // 0x6B3C20
 UserClickIndicatorClass::~UserClickIndicatorClass()
 {
-	Unknown_6B4400();
+	Remove_From_Scene();
 	for (int i = 0; i < 4; i++) {
 		Indicator->Release_Bone(Bones[i].Bone);
 		REF_PTR_RELEASE(Bones[i].MaterialInfo);
@@ -99,7 +99,7 @@ UserClickIndicatorClass::~UserClickIndicatorClass()
 
 
 // 0x6B3D00
-bool UserClickIndicatorClass::Unknown_6B3D00(UIViewClass *view)
+bool UserClickIndicatorClass::Initialize(UIViewClass *view)
 {
 	FAIL_IF(!Indicator) return(false);
 
@@ -113,14 +113,14 @@ bool UserClickIndicatorClass::Unknown_6B3D00(UIViewClass *view)
 	Size = ((max.X > max.Y) ? max.X : max.Y) * 1.5f;
 	Unknown38 = true;
 	RefCountPtr<SceneClass> scene = Create_Peek((SceneClass *)view->Unknown_50());
-	return(Unknown_6B3ED0(scene));
+	return(Add_To_Scene(scene));
 }
 
 
 
 
 // 0x6B3ED0
-bool UserClickIndicatorClass::Unknown_6B3ED0(const RefCountPtr<SceneClass> &scene)
+bool UserClickIndicatorClass::Add_To_Scene(const RefCountPtr<SceneClass> &scene)
 {
 	FAIL_IF(!scene) return(false);
 	if (Indicator->Peek_Scene()) {
@@ -188,7 +188,7 @@ void UserClickIndicatorClass::Unknown_6B3F50(const SphereClass &sphere)
 
 
 // 0x6B4400
-void UserClickIndicatorClass::Unknown_6B4400()
+void UserClickIndicatorClass::Remove_From_Scene()
 {
 	FAIL_IF(!Indicator) return;
 	if (Indicator->Peek_Scene()) {

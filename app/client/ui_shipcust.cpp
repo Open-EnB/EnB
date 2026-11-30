@@ -33,7 +33,7 @@
 #include "fontdatabase.h"
 #include "unknown_signalbase.h"
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
-extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
+extern RandomClass TheRandom;					// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
 void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), as tsk_login.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model
@@ -837,7 +837,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
-			if (style != NULL && style->Unknown300) { style->Set_Hidden(1); }
+			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
 			NameGadget->Unknown_74(true);
@@ -1276,7 +1276,7 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 void ShipCustomizeInterface::Unknown_624AE0(const char *style, bool on)
 {
 	RenderObjClass *model = CharacterView->ViewRObjs[0]; FontSys *font = TheFontManager->Get_Style(style, model);
-	if (font != NULL) { int hidden = !on; bool now = !font->Unknown300; if (now != hidden) {
+	if (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {
 		font->Set_Hidden(hidden); }
 	}
 }
@@ -1396,7 +1396,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 			Update_Name_Color();
 		}
 	} else { Unknown24C->Unknown08 = false; }
-	Unknown24C->Gadget->Unknown_671630();
+	Unknown24C->Gadget->Clear_Button_Flags();
 }
 
 
@@ -1843,7 +1843,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			NameGadget->Unknown_28(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
-				if (style != NULL && style->Unknown300) {
+				if (style != NULL && style->SoundEnabled) {
 					style->Set_Hidden(1);
 				}
 				NameGadget->Set_Text(Desc.Ship_Name, 0);
@@ -1911,8 +1911,8 @@ void ShipCustomizeInterface::Randomize()
 {
 	switch (Page) {
 		case 0:
-			Desc.Hull_Style = Unknown_BDBB84(0, 2);
-			Desc.Wing_Style = Unknown_BDBB84(0, 2);
+			Desc.Hull_Style = TheRandom(0, 2);
+			Desc.Wing_Style = TheRandom(0, 2);
 			Unknown_621790(CharacterView->EnvironmentMapManager, Unknown264, DecalLibrary);
 			if (ShipPreview->Unknown054.Peek() == NULL) {
 				ShipPreview->Unknown_7C(HullModel);
@@ -1928,15 +1928,15 @@ void ShipCustomizeInterface::Randomize()
 			int setting = SelectedSetting;
 			for (int s = 0; s < 2; s++) {
 				SelectedSetting = s;
-				int metal_or_paint = Unknown_BDBB84(0, 1);
-				int matte = Unknown_BDBB84(0, 1);
-				int metal = Unknown_BDBB84(0, 2);
+				int metal_or_paint = TheRandom(0, 1);
+				int matte = TheRandom(0, 1);
+				int metal = TheRandom(0, 2);
 				Vector2 uv;	// NAME 3 agree qwen+sonnet
 
 				Vector3 color;	// NAME 3 agree qwen+sonnet
 				if (metal_or_paint == 0) {
-					uv.X = (float)Unknown_BDBB84(0, 100) * 0.01f;
-					uv.Y = (float)Unknown_BDBB84(0, 100) * 0.01f;
+					uv.X = (float)TheRandom(0, 100) * 0.01f;
+					uv.Y = (float)TheRandom(0, 100) * 0.01f;
 					RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, uv.X, 1.0f - uv.Y, &color);
 				}
 				for (int p = 0; p < 4; p++) {
@@ -1962,7 +1962,7 @@ void ShipCustomizeInterface::Randomize()
 		case 2:
 		{
 			int count = DecalLibrary->TextureArray.size();
-			Unknown264 = Unknown_BDBB84(1, count);
+			Unknown264 = TheRandom(1, count);
 			count = DecalLibrary->TextureArray.size();
 			if (Unknown264 < count - 10) {
 				Unknown260 = Unknown264;
@@ -1978,7 +1978,7 @@ void ShipCustomizeInterface::Randomize()
 		case 3:
 		{
 			Vector2 *position = &Desc.Unknown3C;
-			position->X = (float)Unknown_BDBB84(0, 100) * 0.01f; position->Y = (float)Unknown_BDBB84(0, 100) * 0.01f;
+			position->X = (float)TheRandom(0, 100) * 0.01f; position->Y = (float)TheRandom(0, 100) * 0.01f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
 			RenderObjClass *robj = ((RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget())->RObj; Unknown_496C00(robj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);
 			Set_Current_Color(color);
@@ -2098,7 +2098,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 	Unknown_6259C0(2);
 
 	FontSys *none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
-	if (none != NULL && none->Unknown300) {
+	if (none != NULL && none->SoundEnabled) {
 		none->Set_Hidden(1);
 	}
 	char name[0x14];
@@ -2111,7 +2111,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 		if (Unknown260 + i == 0) {
 
 			none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
-			if (none != NULL && !none->Unknown300) {
+			if (none != NULL && !none->SoundEnabled) {
 				none->Set_Hidden(0);
 			}
 			Unknown_495FD0(sub, Unknown21C.Peek(), 0);

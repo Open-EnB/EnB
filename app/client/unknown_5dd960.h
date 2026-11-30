@@ -28,7 +28,7 @@ public:
 	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return(10); }			// +0x8C 0x5DDA90
 
-	GadgetClass *Buttons[4];							// +0x188 (the constructor's [1..3]: face, target, orient)  // NAME 2: what it holds
+	GadgetClass *Buttons[4];							// +0x188 (the constructor's [1..3]: face, target, orient)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

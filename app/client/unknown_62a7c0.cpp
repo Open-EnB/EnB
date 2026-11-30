@@ -13,7 +13,7 @@
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
 
 // @0x62A7C0
-Unknown62A7C0Class::Unknown62A7C0Class(RenderObjClass *robj) :
+ShieldGadgetClass::ShieldGadgetClass(RenderObjClass *robj) :
 	Object(NULL),
 	Percent(0.0f)
 {
@@ -32,7 +32,7 @@ Unknown62A7C0Class::Unknown62A7C0Class(RenderObjClass *robj) :
 }
 
 // @0x62A9D0
-Unknown62A7C0Class::~Unknown62A7C0Class()
+ShieldGadgetClass::~ShieldGadgetClass()
 {
 	delete Shield[0];
 	delete Shield[1];
@@ -41,24 +41,24 @@ Unknown62A7C0Class::~Unknown62A7C0Class()
 
 // @0x62AA20
 // NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates
-void Unknown62A7C0Class::Unknown_62AA20(ClientObjectClass *co)
+void ShieldGadgetClass::Set_Object(ClientObjectClass *object)
 {
-	if (co != Object) {
-		Object = co;
+	if (object != Object) {
+		Object = object;
 		Unknown_62ADE0(0.0f);
 	}
 }
 
 // @0x62AAE0
-void Unknown62A7C0Class::Unknown_00()
+void ShieldGadgetClass::Unknown_00()
 {
-	ClientObjectClass *co = Object;
-	if (co != NULL) {
-		DeltaContainer *aux = (DeltaContainer *)co->AuxData;
+	ClientObjectClass *object = Object;	// NAME 3 agree qwen+sonnet; was co
+	if (object != NULL) {
+		DeltaContainer *aux = (DeltaContainer *)object->AuxData;
 		if (aux != NULL) {
-			DurationClass now((unsigned)co->Client->Unknown10BC);
+			DurationClass now((unsigned)object->Client->Unknown10BC);
 			AuxDataName name("ShieldPercent");
-			DeltaInterpolator *percent = Unknown_Find_Valid<DeltaInterpolator>(aux, name);
+			DeltaInterpolator *percent = Unknown_Find_Valid<DeltaInterpolator>(aux, name);	// NAME 3 agree qwen+sonnet
 			if (percent) {
 				Unknown_62ADE0(percent->Get_Value(now));
 			}
@@ -67,7 +67,7 @@ void Unknown62A7C0Class::Unknown_00()
 }
 
 // @0x62ADE0
-void Unknown62A7C0Class::Unknown_62ADE0(float percent)
+void ShieldGadgetClass::Unknown_62ADE0(float percent)
 {
 	if (percent != Percent) {
 		Shield[2]->Set_UV_Offset(Vector2(0.0f, -0.71f * (WWMath::Clamp(percent, 0.0f, 1.0f / 3.0f) * 3.0f) - 0.29f));
@@ -78,7 +78,7 @@ void Unknown62A7C0Class::Unknown_62ADE0(float percent)
 }
 
 // @0x62AFA0
-void Unknown62A7C0Class::Unknown_62AFA0(UVControllerClass *shield, float fill)
+void ShieldGadgetClass::Set_Shield_Fill(UVControllerClass *shield, float fill)
 {
 	shield->Set_UV_Offset(Vector2(0.0f, -0.71f * fill - 0.29f));
 }

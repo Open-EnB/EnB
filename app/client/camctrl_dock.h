@@ -19,7 +19,7 @@ public:
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x792490
 	void Unknown_792750();								// 0x792750 (reads dock.ini, places the module and moves the ship)
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	bool Unknown14;										// +0x14 (dock.ini named a bone)
 	float Duration;									// +0x18 (dock.ini's Duration, in ms)	// NAME 3 agree qwen+sonnet; was Unknown18

@@ -30,7 +30,7 @@ PLandCameraControllerClass::PLandCameraControllerClass(SpaceClientClass *client)
 	Unknown10(0),
 	Unknown14(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7947C0
@@ -158,7 +158,7 @@ void PLandCameraControllerClass::Unknown_794A90()
 		cam_pos.Z = h + 100.0f;
 	}
 
-	{ CameraModule79C8E0Class *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
+	{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = cam_pos.X; module->Position.Y = cam_pos.Y; module->Position.Z = cam_pos.Z; }
 	Unknown0C->Unknown14 = true;
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();

@@ -95,7 +95,7 @@ void WarpButtonClass::On_Frame_Update()
 			}
 		}
 	}
-	if (UVController && Unknown74) {
+	if (UVController && IsScrolling) {
 		if (State == 1) {
 			ScrollTime += time;
 			float f = ScrollTime / Duration;

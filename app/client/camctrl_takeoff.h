@@ -20,7 +20,7 @@ public:
 	virtual bool Unknown_14();							// +0x14 0x7968F0 (two seconds since the start)
 	void Unknown_796920();								// 0x796920 (places the module, the ship's path)
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	unsigned Unknown14;									// +0x14 (the effect's id: Next_Local_ID)
 	Vector3 Unknown18;									// +0x18

@@ -1416,7 +1416,7 @@ static void Test_Verbs(SpaceClientClass *client)
 	static char fake_window[0x400];
 	Verb_Game_ID = 4400;
 	VerbManagerClass real_manager(client);
-	real_manager.Unknown_81F890(Verb_Game_ID, (VerbInterface *)fake_window);
+	real_manager.Add_Window(Verb_Game_ID, (VerbInterface *)fake_window);
 	client->VerbManager = &real_manager;
 	Memory->Incoming.push_back(Built_Message(&VerbListPacketClass(4400, verbs)));
 	client->Process_Packets();
@@ -1576,8 +1576,8 @@ static void Test_Recustomize(SpaceClientClass *client)
 // makes its GM interface (new, constructors 0x6AF220 / 0x6B2460: stand-ins here that give the object a table whose
 // slots +0x54 and +0x7C record), loads it (+0x54), opens it over the starbase view when SpaceClientClass 0x744B60 says so, else
 // the main view (+0x7C(view, 1)), then hands it the packet's int and strings (0x6B09D0 / 0x6B3340).
-class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Unknown_6B3340(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
-class Unknown6AF220Class : public InterfaceClass { public: Unknown6AF220Class(SpaceClientClass *client); void Unknown_6B09D0(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
+class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
+class GMInventoryWindowClass : public InterfaceClass { public: GMInventoryWindowClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
 static std::string GM_Log;
 static void *GM_Table[64];
 static void __stdcall GM_54_Slot() { GM_Log += "+54 "; }
@@ -1588,14 +1588,14 @@ static void __stdcall GM_7C_Slot(int view, int arg)
 	GM_Log += t;
 }
 Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6B2460 "; *(void ***)this = GM_Table; }
-Unknown6AF220Class::Unknown6AF220Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
-void Unknown6B2460Class::Unknown_6B3340(int unknown, std::vector<std::string> *strings)
+GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
+void Unknown6B2460Class::Set_Mission_List(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B3340(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());
 	GM_Log += t;
 }
-void Unknown6AF220Class::Unknown_6B09D0(int unknown, std::vector<std::string> *strings)
+void GMInventoryWindowClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B09D0(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());

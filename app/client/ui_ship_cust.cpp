@@ -411,7 +411,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-			if (style != NULL && style->Unknown300) { style->Set_Hidden(1); }
+			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) {
 				NameGadget->Set_Text(text, 0);
@@ -763,7 +763,7 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 void StarbaseShipCustomizeInterface::Unknown_61AD30(const char *style, bool on)
 {
 	RenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = TheFontManager->Get_Style(style, model);
-	if (font != NULL) { int hidden = !on; bool now = !font->Unknown300; if (now != hidden) {
+	if (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {
 		font->Set_Hidden(hidden); }
 	}
 }
@@ -873,7 +873,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 	} else {
 		Unknown300->Unknown08 = false;
 	}
-	Unknown300->Gadget->Unknown_671630();
+	Unknown300->Gadget->Clear_Button_Flags();
 }
 
 // @0x61B510
@@ -1328,7 +1328,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-				if (style != NULL && style->Unknown300) {
+				if (style != NULL && style->SoundEnabled) {
 					style->Set_Hidden(1);
 				}
 				NameGadget->Set_Text(Desc.Ship_Name, 0);
@@ -1459,7 +1459,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 	Unknown_61BCE0(2);
 
 	FontSys *none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
-	if (none != NULL && none->Unknown300) {
+	if (none != NULL && none->SoundEnabled) {
 		none->Set_Hidden(1);
 	}
 	char name[0x14];
@@ -1471,7 +1471,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 		}
 		if (Unknown314 + i == 0) {
 			none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
-			if (none != NULL && !none->Unknown300) {
+			if (none != NULL && !none->SoundEnabled) {
 				none->Set_Hidden(0);
 			}
 			Unknown_495FD0(sub, Unknown240.Peek(), 0);

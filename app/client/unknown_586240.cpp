@@ -307,7 +307,7 @@ void UISpaceLightsClass::Update_Color_Pad()
 	} else {
 		Pull->Unknown08 = false;
 	}
-	Pull->Gadget->Unknown_671630();
+	Pull->Gadget->Clear_Button_Flags();
 }
 
 // 0x587310

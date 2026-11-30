@@ -61,7 +61,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
-// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Environment_Ambient 0x762940) from the room's lights.
+// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
 
 #include "unknown_761c80.h"
@@ -72,15 +72,15 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
+	void Set_Sequential(bool b);						// 0x78B570  // NAME 3 agree qwen+sonnet [b 1 neutral]; was Unknown_78B570: neutral
 
 	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
-	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
+	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
 	char Unknown384[0x3B9 - 0x384];					// +0x384
 	bool Sequential;									// +0x3B9 (0x642740: the INI's 'Sequential')	// NAME 3 agree qwen+sonnet; was Unknown3B9
-	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
+	char HasWalkPoints[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)	// NAME 3 agree qwen+sonnet; was Unknown3BA
 };
 #include "sbase_info.h"
 // The four rooms (the constructor's index): the key 0x698730 looks up (0xB8A870), the room's model part (0xB8A880),
@@ -92,7 +92,7 @@ public:
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-extern RandomClass Unknown_BDBB84; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random]; was Unknown_BDB1C0: 0xBDB1C0, as camctrl_dock.cpp's
+extern RandomClass TheRandom; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random, TheRandom]; was Unknown_BDBB84: 0xBDB1C0, as camctrl_dock.cpp's / was Unknown_BDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)
@@ -142,13 +142,13 @@ struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the m
 class Unknown_671300Class : public GadgetClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown_671300Class(RenderObjClass *area, int bar_model, int b, int c, int flags);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 3 agree qwen+sonnet [bar_model, flags, area 1 neutral, a 1 neutral, b 1 neutral, c 1 neutral, d 1 neutral]; was unknown1, unknown4: neutral
+	Unknown_671300Class(RenderObjClass *area, int bar_model, int scroll_x, int scroll_y, int flags);	// 0x671410 (0x646360: the palette, 0, 0, 0, 0)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, area 1 neutral, a 1 neutral, b 1 neutral, c 1 neutral, d 1 neutral]; was unknown2, unknown3: neutral / was unknown1, unknown4
 	virtual bool Is_Over(float x, float y);			// +0x30 (GadgetClass's pure slot: the pad's own)  // NAME 1 [x, y]: GadgetClass's
-	void Unknown_671630();								// 0x671630 (the buttons' flags off)
+	void Clear_Button_Flags();								// 0x671630 (the buttons' flags off)	// NAME 3 agree qwen+sonnet; was Unknown_671630
 	char Unknown30[0x64 - 0x30];						// +0x30
 	bool Unknown64;										// +0x64 (the left button held)
 	bool Unknown65;										// +0x65 (the right button held)
-	char Unknown66[0x80 - 0x66];						// +0x66
+	char MiddleButtonHeld[0x80 - 0x66];						// +0x66	// NAME 3 agree qwen+sonnet; was Unknown66
 };
 
 // The pad and its pull (the panel's +0xD8), as ui_avatar_cust.cpp's UIAvatarCustGadgetHolderStruct
@@ -554,7 +554,7 @@ void StarbaseLightInterface::Unknown_647B30()
 	} else {
 		ColorPad->Unknown08 = false;
 	}
-	((Unknown_671300Class *)ColorPad->Unknown00)->Unknown_671630();
+	((Unknown_671300Class *)ColorPad->Unknown00)->Clear_Button_Flags();
 }
 
 // 0x647F30

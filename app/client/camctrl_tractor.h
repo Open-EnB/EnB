@@ -20,7 +20,7 @@ public:
 	void Restart();								// 0x797740 (stop and start again; inlined in the update)	// NAME 3 agree qwen+sonnet; was Unknown_797740
 	void Place_Module();								// 0x797770 (places the module)	// NAME 3 agree qwen+sonnet; was Unknown_797770
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	unsigned Unknown14;									// +0x14 (phase 2's end: the clock + 1000)
 	int TargetID;										// +0x18 (SpaceClientClass +0x13B4 at the start)	// NAME 3 agree qwen+sonnet; was Unknown18

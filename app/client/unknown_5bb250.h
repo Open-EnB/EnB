@@ -30,8 +30,8 @@ public:
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5BB470 (the layer onto the view's scene and camera, or off them, then InterfaceClass's)  // NAME 1 [view, arg]: InterfaceClass's
 	virtual void Unknown_88() {}						// +0x88 0x543750 (inline: emitted in ui_analyze.cpp, the first object that makes one; only the starbase window overrides it, 0x638CB0)
 	virtual void Unknown_8C() {}						// +0x8C 0x543770 (inline, as +0x88; the starbase window's 0x638DA0)
-	void Unknown_5BB4F0(GadgetClass *gadget);			// 0x5BB4F0 (onto the mesh's gadgets, 0x5B99C0)  // NAME 1 [gadget]: what 0x594040 passes
-	void Unknown_5BB520(GadgetClass *gadget);			// 0x5BB520 (the mesh's 0x5B99F0; nothing calls it)  // NAME 1 [gadget]: UIMeshClass's
+	void Unknown_5BB4F0(GadgetClass *gadget);			// 0x5BB4F0 (onto the mesh's gadgets, 0x5B99C0)  // NAME 3 agree qwen+sonnet [gadget]: what 0x594040 passes
+	void Unknown_5BB520(GadgetClass *gadget);			// 0x5BB520 (the mesh's 0x5B99F0; nothing calls it)  // NAME 3 agree qwen+sonnet [gadget]: UIMeshClass's
 
 	UIMeshClass *InterfaceMesh;							// +0x84 (the destructor deletes it)  // NAME 2 builder: the FAIL_IFs' '!InterfaceMesh' (ui_faction.cpp's 0x58D400 l.118; ui_attrb_skills.cpp's 0x549AA0 l.121 names its own +0xBC)
 	LayerClass Layer;									// +0x88 (0x24 bytes, to +0xAC: LayerClass::LayerClass in the constructors; the gadgets are made over it)  // NAME 2: what it is

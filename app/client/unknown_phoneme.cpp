@@ -9,13 +9,13 @@
 #define IS_VOWEL(c)	((c) == 'a' || (c) == 'e' || (c) == 'i' || (c) == 'o' || (c) == 'u')
 
 // 0xB9DAB8: the letter groups and their mouth shapes (-1: none), sorted by 0x791310
-struct Unknown_PhonemeGroupStruct	// NAME 1: neutral (D10)
+struct PhonemeGroupStruct	// NAME 3 agree qwen+sonnet; was Unknown_PhonemeGroupStruct: neutral (D10)
 {
 	const char *Text;
 	char Shapes[2];
 };
 
-static Unknown_PhonemeGroupStruct Unknown_B9DAB8[0x23] = {	// NAME 1 [Unknown_B9DAB8]: neutral (D10)
+static PhonemeGroupStruct PhonemeGroups[0x23] = {	// NAME 3 agree qwen+sonnet; was Unknown_B9DAB8: neutral (D10)
 	{ "air", { 2, -1 } },
 	{ "ar", { 3, -1 } },
 	{ "ch", { 8, -1 } },
@@ -57,17 +57,17 @@ static Unknown_PhonemeGroupStruct Unknown_B9DAB8[0x23] = {	// NAME 1 [Unknown_B9
 static struct { int First; int Count; } Unknown_BE8570[26];	// NAME 1 [Unknown_BE8570]: neutral (D10)
 
 // 0x7913B0
-static int __cdecl Unknown_7913B0(const void *a, const void *b)	// NAME 1: neutral (D10)
+static int __cdecl Compare_Phoneme_Groups(const void *a, const void *b)	// NAME 3 agree qwen+sonnet; was Unknown_7913B0: neutral (D10)
 {
-	return(strcmp(((const Unknown_PhonemeGroupStruct *)a)->Text, ((const Unknown_PhonemeGroupStruct *)b)->Text));
+	return(strcmp(((const PhonemeGroupStruct *)a)->Text, ((const PhonemeGroupStruct *)b)->Text));
 }
 
 // 0x791310
 Unknown_791310Class::Unknown_791310Class()
 {
-	qsort(Unknown_B9DAB8, 0x23, sizeof(Unknown_PhonemeGroupStruct), Unknown_7913B0);
+	qsort(PhonemeGroups, 0x23, sizeof(PhonemeGroupStruct), Compare_Phoneme_Groups);
 	memset(Unknown_BE8570, 0, sizeof(Unknown_BE8570));
-	Unknown_PhonemeGroupStruct *group = Unknown_B9DAB8;	// NAME 1 [group]: neutral
+	PhonemeGroupStruct *group = PhonemeGroups;	// NAME 3 agree qwen+sonnet: neutral
 	for (int i = 0; i < 0x23; i++, group++) {
 		int letter = tolower(*group->Text) - 'a';
 		if (letter >= 0 && letter < 26) {
@@ -199,12 +199,12 @@ int Unknown_791310Class::Get_Phonemes(const char *text, int *phonemes, int max)
 
 // 0x7917B0
 // NOT EXACT: functional for POC (D64), register (First and Count loaded into the other registers; 6 index forms tried)
-int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)	// NAME 1 [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument
+int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)	// NAME 3 agree qwen+sonnet [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument
 {
 	int letter = (char)tolower(*text) - 'a';
 	if (letter >= 0 && letter < 26) {
 		int count = Unknown_BE8570[letter].Count;
-		Unknown_PhonemeGroupStruct *group = &Unknown_B9DAB8[Unknown_BE8570[letter].First + count - 1];
+		PhonemeGroupStruct *group = &PhonemeGroups[Unknown_BE8570[letter].First + count - 1];	// NAME 3 agree qwen+sonnet
 		for (int i = 0; i < Unknown_BE8570[letter].Count; i++, group--) {
 			int len = strlen(group->Text);
 			if (_strnicmp(text, group->Text, len) == 0) {

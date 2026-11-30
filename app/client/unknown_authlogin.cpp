@@ -11,15 +11,15 @@
 #include <stdio.h>
 
 // The texts of the auth codes (0xB9DC90; Get_Error_Text 0x7922B0 searches it)
-struct AuthLoginErrorStruct	// NAME 1: what it holds
+struct AuthLoginErrorStruct	// NAME 3 agree qwen+sonnet: what it holds
 {
 	int Code;
 	const char *Text;
 };
 
-static const char *AuthLoginUnknownError = "Unknown Error";	// 0xB9DC88  // NAME 1: its text
+static const char *AuthLoginUnknownError = "Unknown Error";	// 0xB9DC88  // NAME 3 agree qwen+sonnet: its text
 
-static AuthLoginErrorStruct AuthLoginErrors[] = {	// 0xB9DC90  // NAME 1: what it holds
+static AuthLoginErrorStruct AuthLoginErrors[] = {	// 0xB9DC90  // NAME 3 agree qwen+sonnet: what it holds
 	{ 12, "Internal failure (bad client build or null service ID provided)" },
 	{ 20, "Please verify that your user name and password have been correctly entered" },
 	{ 110, "Your password did not match the user name specified. Please try again" },

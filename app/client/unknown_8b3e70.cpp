@@ -5,13 +5,13 @@
 #include "unknown_8b3e70.h"
 #include <string.h>
 
-static unsigned int crc32_table[256];	// NAME 2: CRC-32 table at 0xBF43E4
-static bool crc32_made = false;	// NAME 2: CRC-32 init flag at 0xBF47E4
-static unsigned __int64 crc64_table[256];	// NAME 2: CRC-64 table at 0xBF48B8
-static bool crc64_made = false;	// NAME 2: CRC-64 init flag at 0xBF50B8
+static unsigned int crc32_table[256];	// NAME 3 agree qwen+sonnet: CRC-32 table at 0xBF43E4
+static bool Crc32TableBuilt = false;	// NAME 3 agree qwen+sonnet; was crc32_made: CRC-32 init flag at 0xBF47E4
+static unsigned __int64 crc64_table[256];	// NAME 3 agree qwen+sonnet: CRC-64 table at 0xBF48B8
+static bool Crc64TableBuilt = false;	// NAME 3 agree qwen+sonnet; was crc64_made: CRC-64 init flag at 0xBF50B8
 
 // 0x8B3E70
-void Unknown_8B3E70(void)	// NAME 1: neutral placeholder (D10)
+void Build_CRC32_Table(void)	// NAME 3 agree qwen+sonnet; was Unknown_8B3E70: neutral placeholder (D10)
 {
 	for (int i = 0; i < 256; i++) {
 		unsigned int c = i;
@@ -24,15 +24,15 @@ void Unknown_8B3E70(void)	// NAME 1: neutral placeholder (D10)
 		}
 		crc32_table[i] = c;
 	}
-	crc32_made = true;
+	Crc32TableBuilt = true;
 }
 
 // 0x8B3EC0: CRC-32 over len bytes (inlined by Unknown_8B3F60; called out of line by CordCon).
-unsigned int Cord_CRC(const unsigned char *data, int len, unsigned int crc)	// NAME 1: placeholder (as cordcon.h's)
+unsigned int Cord_CRC(const unsigned char *data, int len, unsigned int crc)	// NAME 3 agree qwen+sonnet: placeholder (as cordcon.h's)
 {
 	unsigned int val = crc;
-	if (!crc32_made) {
-		Unknown_8B3E70();
+	if (!Crc32TableBuilt) {
+		Build_CRC32_Table();
 	}
 	for (int i = 0; i < len; i++) {
 		val = (val >> 8) ^ crc32_table[(data[i] ^ val) & 0xFF];
@@ -48,7 +48,7 @@ unsigned int Unknown_8B3F60(const char *str, unsigned int crc)	// NAME 1: neutra
 }
 
 // 0x8B4020
-void Unknown_8B4020(void)	// NAME 1: neutral placeholder (D10)
+void Build_CRC64_Table(void)	// NAME 3 agree qwen+sonnet; was Unknown_8B4020: neutral placeholder (D10)
 {
 	for (int i = 0; i < 256; i++) {
 		unsigned __int64 c = i;
@@ -61,15 +61,15 @@ void Unknown_8B4020(void)	// NAME 1: neutral placeholder (D10)
 		}
 		crc64_table[i] = c;
 	}
-	crc64_made = true;
+	Crc64TableBuilt = true;
 }
 
 // 0x8B40A0
 unsigned __int64 Unknown_8B40A0(const unsigned char *data, int len, unsigned __int64 crc)	// NAME 1: neutral placeholder (D10)
 {
 	unsigned __int64 val = crc;
-	if (!crc64_made) {
-		Unknown_8B4020();
+	if (!Crc64TableBuilt) {
+		Build_CRC64_Table();
 	}
 	for (int i = 0; i < len; i++) {
 		val = (val >> 8) ^ crc64_table[(data[i] ^ val) & 0xFF];
@@ -82,8 +82,8 @@ unsigned __int64 Unknown_8B41C0(const char *str, unsigned __int64 crc)	// NAME 1
 {
 	unsigned __int64 val = crc;
 	int len = strlen(str);
-	if (!crc64_made) {
-		Unknown_8B4020();
+	if (!Crc64TableBuilt) {
+		Build_CRC64_Table();
 	}
 	for (int i = 0; i < len; i++) {
 		val = (val >> 8) ^ crc64_table[((unsigned char)str[i] ^ val) & 0xFF];

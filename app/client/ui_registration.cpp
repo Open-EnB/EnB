@@ -178,9 +178,9 @@ void Unknown_Debug_Printf(const char *format, ...);
 
 static const int CardDoubled[10] = { 0, 2, 4, 6, 8, 1, 3, 5, 7, 9 };  // NAME 1 [CardDoubled]: client .rdata 0xAF6F88 (0x603820: a digit doubled, Luhn)
 
-static inline RegistrationUnknown1ACClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 0xBDA960, inlined in 0x5EF0B0
+static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 0xBDA960, inlined in 0x5EF0B0
 {
-	static RegistrationUnknown1ACClass instance;
+	static SubsInterfaceClass instance;
 	return(&instance);
 }
 
@@ -359,18 +359,18 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x2D);
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x0D), (void *)6);
 	Unknown_5F8FD0();
-	Unknown1AC->Unknown_7CEF30(&Sub14C, Unknown98, Unknown9C, UnknownA0, this);
+	Unknown1AC->Initialize(&Sub14C, Unknown98, Unknown9C, UnknownA0, this);
 	Unknown1B8 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_off.tga", (MipCountType)0, (WW3DFormat)0, true));
 	Unknown1B4 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_on.tga", (MipCountType)0, (WW3DFormat)0, true));
-	Unknown3C4.Unknown90 = true;
-	Unknown3C4.Unknown91 = true;
+	Unknown3C4.EaEmailFlag = true;
+	Unknown3C4.ThirdPartyShareFlag = true;
 	time_t now = time(NULL);
 	struct tm *today = gmtime(&now);
 	G_ASSERT(today);
 	Unknown124 = *today;
-	Unknown3C4.Unknown7C = (char)Unknown124.tm_mday;
-	Unknown3C4.Unknown7D = (char)(Unknown124.tm_mon + 1);
-	Unknown3C4.Unknown7E = (short)(Unknown124.tm_year + 1900);
+	Unknown3C4.BirthDay = (char)Unknown124.tm_mday;
+	Unknown3C4.BirthMonth = (char)(Unknown124.tm_mon + 1);
+	Unknown3C4.BirthYear = (short)(Unknown124.tm_year + 1900);
 	UnknownBC->Unknown_67AB20(0, "RG_FRAME");
 	UnknownBC->Unknown_67B4F0(0);
 	UnknownD8.push_back(UnknownD4);
@@ -399,7 +399,7 @@ void RegistrationInterface::Unknown_5F1660()
 {
 	Unknown1B8 = NULL;
 	Unknown1B4 = NULL;
-	RegistrationUnknown1ACClass::Unknown_7CF190();
+	SubsInterfaceClass::Unknown_7CF190();
 	Deactivate();
 	InterfaceClass::Deactivate();
 	Unknown_5F3600();
@@ -1384,24 +1384,24 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			break;
 		case 10:
 			{
-				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Unknown5C.c_str(), 0, 0, Unknown_BE5DAC, Unknown_B85ED0);
+				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Email.c_str(), 0, 0, Unknown_BE5DAC, Unknown_B85ED0);
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Unknown124.tm_year + 1900);
-				if (Unknown3C4.Unknown7E > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", (int)Unknown3C4.Unknown7E); Unknown108[0x16].Combo->Select_By_Text(buffer);
+				if (Unknown3C4.BirthYear > 0) { char buffer[6];
+					_snprintf(buffer, 5, "%d", (int)Unknown3C4.BirthYear); Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
 				}
 				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5); Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown3C4.Unknown7D > 0) { Unknown108[0x14].Combo->Select(Unknown3C4.Unknown7D - 1); } else { Unknown108[0x14].Combo->Select(0); } Unknown_5F2F90(0x15, "COMBO_DAY", 2, 5);
+				if (Unknown3C4.BirthMonth > 0) { Unknown108[0x14].Combo->Select(Unknown3C4.BirthMonth - 1); } else { Unknown108[0x14].Combo->Select(0); } Unknown_5F2F90(0x15, "COMBO_DAY", 2, 5);
 				Unknown_5F9460();
-				if (Unknown3C4.Unknown7C > 0) { Unknown108[0x15].Combo->Select(Unknown3C4.Unknown7C - 1); } else { Unknown108[0x15].Combo->Select(0); }
+				if (Unknown3C4.BirthDay > 0) { Unknown108[0x15].Combo->Select(Unknown3C4.BirthDay - 1); } else { Unknown108[0x15].Combo->Select(0); }
 				Unknown_5F2B20(0x17, "RADIO_MALE", 0, 0, 1, false);
 				Unknown_5F2B20(0x18, "RADIO_FEMALE", 0, 0, 1, false);
-				Unknown_5F3250((Unknown3C4.Unknown58 != 0) + 0x17);
+				Unknown_5F3250((Unknown3C4.Gender != 0) + 0x17);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (Unknown3C4.Unknown80.size() != 0) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str());
+				if (Unknown3C4.Country.size() != 0) {
+					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str());
 				} else {
 					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
 				}
@@ -1412,7 +1412,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 					UnknownBC->Get_Unknown198()->Unknown_784C90("REG8", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG8");
 				}
-				if (Unknown3C4.Unknown5C.empty()) {
+				if (Unknown3C4.Email.empty()) {
 					Unknown_5F8CD0(0x13, true);
 				}
 			}
@@ -1420,10 +1420,10 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 0xF:
 			Unknown_5F2B20(1, "RADIO_YES1", 0, 0, 1, false);
 			Unknown_5F2B20(2, "RADIO_NO1", 0, 0, 1, false);
-			Unknown_5F3250(Unknown3C4.Unknown90 ? 1 : 2);
+			Unknown_5F3250(Unknown3C4.EaEmailFlag ? 1 : 2);
 			Unknown_5F2B20(3, "RADIO_YES2", 0, 0, 2, false);
 			Unknown_5F2B20(4, "RADIO_NO2", 0, 0, 2, false);
-			Unknown_5F3250(Unknown3C4.Unknown91 ? 3 : 4);
+			Unknown_5F3250(Unknown3C4.ThirdPartyShareFlag ? 3 : 4);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C2",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C2",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C2",0,0,0);
@@ -1433,7 +1433,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			break;
 		case 16:
-			Unknown_5F2D30(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.Unknown6C.c_str(),0,0, Unknown_BE5DAC,Unknown_B85ED0);
+			Unknown_5F2D30(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, Unknown_BE5DAC,Unknown_B85ED0);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
@@ -1441,7 +1441,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				UnknownBC->Get_Unknown198()->Unknown_784C90("REG10", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG10");
 			}
-			if (Unknown3C4.Unknown6C.empty()) {
+			if (Unknown3C4.ParentalEmail.empty()) {
 				Unknown_5F8CD0(0x13, true);
 			}
 			break;
@@ -1481,16 +1481,16 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D3",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
 				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D3",2,Unknown478.Unknown54.c_str(),0x20,0,Unknown_BE5DB4, 0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,Unknown478.Unknown74.c_str(),0x21,0,Unknown_BE5DBC, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Unknown84.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
+				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DBC, Unknown_B85ED8);
+				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
 				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, Unknown_BE5DD0,0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (!Unknown478.Unknown64.empty()) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown478.Unknown64.c_str());
+				if (!Unknown478.Country.empty()) {
+					Unknown108[0x19].Combo->Select_By_Text(Unknown478.Country.c_str());
 					Unknown108[0x19].Combo->Enable(0);
-				} else if (Unknown3C4.Unknown80.size() != 0) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str());
+				} else if (Unknown3C4.Country.size() != 0) {
+					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str());
 					Unknown108[0x19].Combo->Enable(0);
 				} else {
 					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
@@ -1514,11 +1514,11 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				}
 				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5);
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown478.UnknownE8 > 0) { Unknown108[0x14].Combo->Select(Unknown478.UnknownE8 - 1); } else { Unknown108[0x14].Combo->Select(0); }
+				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
 				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
-				if (Unknown478.UnknownEC > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
+				if (Unknown478.ExpireYear > 0) { char buffer[6];
+					_snprintf(buffer, 5, "%d", Unknown478.ExpireYear);
 					Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
@@ -1680,16 +1680,16 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D4",0x32,Unknown478.Unknown34.c_str(),0x1e,0, Unknown_BE5DE4,Unknown_B85ED4);
 				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D4",0x32,Unknown478.Unknown44.c_str(),0x1f,0, Unknown_BE5DD8,0);
 				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D4",0x14,Unknown478.Unknown54.c_str(),0x20,0, Unknown_BE5DA4,0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,Unknown478.Unknown74.c_str(),0x21,0,Unknown_BE5DD4, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,Unknown478.Unknown84.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
+				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,Unknown478.PostalCode.c_str(),0x21,0,Unknown_BE5DD4, Unknown_B85ED8);
+				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,Unknown478.Phone.c_str(),0x23,0, Unknown_BE5DCC,Unknown_B85ECC);
 				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, Unknown_BE5DD0,0);
-				Unknown_5F2D30(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,Unknown478.UnknownC8.c_str(),0x26,0,Unknown_BE5DB0, 0);
-				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.UnknownD8.c_str(),0x24,0,Unknown_BE5DB0,0);
-				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.UnknownB8.c_str(),0,0,Unknown_BE5DC0, 0);
+				Unknown_5F2D30(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,Unknown478.StartMonth.c_str(),0x26,0,Unknown_BE5DB0, 0);
+				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.StartYear.c_str(),0x24,0,Unknown_BE5DB0,0);
+				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.Issuer.c_str(),0,0,Unknown_BE5DC0, 0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (!Unknown478.Unknown64.empty()) { Unknown108[0x19].Combo->Select_By_Text(Unknown478.Unknown64.c_str()); Unknown108[0x19].Combo->Enable(0); }
-				else if (Unknown3C4.Unknown80.size() != 0) { Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str()); Unknown108[0x19].Combo->Enable(0); }
+				if (!Unknown478.Country.empty()) { Unknown108[0x19].Combo->Select_By_Text(Unknown478.Country.c_str()); Unknown108[0x19].Combo->Enable(0); }
+				else if (Unknown3C4.Country.size() != 0) { Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str()); Unknown108[0x19].Combo->Enable(0); }
 				else { G_ASSERT(0);
 					Unknown108[0x19].Combo->Select_By_Text(UnknownA4); Unknown108[0x19].Combo->Enable(0); }
 
@@ -1717,11 +1717,11 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				}
 				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5);
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown478.UnknownE8 > 0) { Unknown108[0x14].Combo->Select(Unknown478.UnknownE8 - 1); } else { Unknown108[0x14].Combo->Select(0); }
+				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
 				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
-				if (Unknown478.UnknownEC > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
+				if (Unknown478.ExpireYear > 0) { char buffer[6];
+					_snprintf(buffer, 5, "%d", Unknown478.ExpireYear);
 					Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
@@ -2129,7 +2129,7 @@ void RegistrationInterface::Unknown_5F9A90()
 void RegistrationInterface::Unknown_5F9C90()
 {
 	for (std::vector<RegistrationUnknown578Struct>::iterator it = Unknown578.begin(); it != Unknown578.end(); it++) {
-		if (std::find((*it).Unknown4C.begin(), (*it).Unknown4C.end(), Unknown38C) != (*it).Unknown4C.end()) {
+		if (std::find((*it).PaymentTypes.begin(), (*it).PaymentTypes.end(), Unknown38C) != (*it).PaymentTypes.end()) {
 			Unknown108[0x29].Combo->Add_Item((*it).Unknown24.c_str());
 		}
 	}
@@ -2362,7 +2362,7 @@ void RegistrationInterface::Unknown_5FA0B0()
 			return;
 		}
 		if ((*it).Unknown10 == ProductEB) {
-			for (std::vector<int>::iterator type = (*it).Unknown4C.begin(); type != (*it).Unknown4C.end(); type++) {
+			for (std::vector<int>::iterator type = (*it).PaymentTypes.begin(); type != (*it).PaymentTypes.end(); type++) {
 				if (PaymentTypeNames[*type]) {
 					if (std::find(Unknown598.begin(), Unknown598.end(), *type) == Unknown598.end()) {
 						if (*type == 3) {
@@ -2400,7 +2400,7 @@ bool RegistrationInterface::Unknown_5FA900()
 	if (Unknown11B) {
 		StatusIndex = 0xB;
 		Unknown_5FAE90(this, 0);
-		if (Unknown1AC->Unknown_7D9790(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown328.Unknown00.c_str(), Unknown328.Unknown4C[0],
+		if (Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown328.Unknown00.c_str(), Unknown328.PaymentTypes[0],
 				Unknown_5FB330(Unknown238).c_str(), 0, 0, true, Unknown_BE8AD4)) {
 			Unknown_5F8DB0(false);
 			Unknown_5F3770(0x16);
@@ -2420,8 +2420,8 @@ bool RegistrationInterface::Unknown_5FA900()
 				return true;
 			}
 		} else {
-			if (Unknown3C4.Unknown80.length() == 0) {
-				Unknown3C4.Unknown80 = "US";
+			if (Unknown3C4.Country.length() == 0) {
+				Unknown3C4.Country = "US";
 			}
 			if (Unknown1AC->Unknown_7D5600(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown3C4, false, Unknown_BE8AD4)) {
 				Unknown_5F8DB0(false);
@@ -2495,7 +2495,7 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 void RegistrationInterface::Unknown_5FAF60(int arg)
 {
 	char buffer[1024];
-	const char *str = Sub14C.Slot12(arg);
+	const char *str = Sub14C.Get_Status_Text(arg);
 	_snprintf(buffer, 1024, "%s...", str);
 	RenderObjClass *font_id = DialogRenderObj.Peek();
 	ManagedFontClass *font = TheFontManager->Find(font_id);
@@ -2521,7 +2521,7 @@ void RegistrationInterface::Unknown_5FB030()
 	bool windowed;
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	RenderObjClass *label = DialogRenderObj->Get_Sub_Object_By_Name("LABEL_TEXT");
-	Unknown_7CA2D0()->Unknown_7CA5C0(4, label, NULL);
+	Unknown_7CA2D0()->Open_Browser(4, label, NULL);
 	UnknownC0->Mouse->Unknown_5153B0();
 	label->Release_Ref();
 }
@@ -2916,7 +2916,7 @@ void RegistrationInterface::Unknown_5F00E0()
 
 // 0x5F8560 inlined as the client (its nested map begin 0x606960, operator++(int) 0x604DF0, copy 0x60A060 and _Destroy 0x605950 out of line)
 // @0x5FB9F0
-void RegistrationInterface::Unknown_5F0100()
+void RegistrationInterface::On_Error()
 {
 	Unknown390 = Unknown1AC->Unknown_7D1AC0();
 	if (Unknown390.Unknown10 == -1) {
@@ -3047,7 +3047,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			Unknown_5F3770(0x16);
 			Unknown_5FAE90(this, "Requesting Member Names...");
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7D7480(Unknown258.c_str(), Unknown_BE8AD4)) {
+			if (Unknown1AC->Send_Screenname(Unknown258.c_str(), Unknown_BE8AD4)) {
 				return;
 			}
 			Unknown_5FB890();
@@ -3079,7 +3079,7 @@ void RegistrationInterface::Unknown_5FBD30()
 			Unknown_5F3770(0x16);
 			Unknown_5FAE90(this, "Requesting Member Password...");
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7D6FE0(Unknown248.c_str(), Unknown_BE8AD4)) {
+			if (Unknown1AC->Send_Password(Unknown248.c_str(), Unknown_BE8AD4)) {
 				return;
 			}
 			Unknown_5FB890();
@@ -3199,7 +3199,7 @@ void RegistrationInterface::Unknown_5FBD30()
 				goto bad_login;
 			}
 			StatusIndex = 0xC;
-			if (Unknown1AC->Unknown_7D7920(Unknown1D8.c_str(), Unknown208.c_str(), Unknown_BE8AD4)) {
+			if (Unknown1AC->Auth_AOL_Screen_Name(Unknown1D8.c_str(), Unknown208.c_str(), Unknown_BE8AD4)) {
 				Unknown_5F87D0();
 				Unknown_5F8DB0(false);
 				Unknown_5F3770(0x16);
@@ -3322,12 +3322,12 @@ bad_login:
 			} else if (!Unknown_5F8F60(email)) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 			} else {
-				Unknown3C4.Unknown7C = day;
-				Unknown3C4.Unknown7D = month;
-				Unknown3C4.Unknown7E = year;
-				Unknown3C4.Unknown80 = country.substr(0, 2);
-				Unknown3C4.Unknown5C = email;
-				Unknown3C4.Unknown58 = flag;
+				Unknown3C4.BirthDay = day;
+				Unknown3C4.BirthMonth = month;
+				Unknown3C4.BirthYear = year;
+				Unknown3C4.Country = country.substr(0, 2);
+				Unknown3C4.Email = email;
+				Unknown3C4.Gender = flag;
 				Unknown_5F87D0();
 				if (!Unknown1D0) {
 					if (Unknown_603A60(month, day, year, 0x12)) {
@@ -3374,7 +3374,7 @@ bad_login:
 
 
 
-			Unknown3C4.Unknown90 = selected == 1;
+			Unknown3C4.EaEmailFlag = selected == 1;
 			selected = Unknown_5F33E0(2);
 
 
@@ -3382,7 +3382,7 @@ bad_login:
 
 
 
-			Unknown3C4.Unknown91 = selected == 3;
+			Unknown3C4.ThirdPartyShareFlag = selected == 3;
 			Unknown_5F87D0();
 			Unknown_5F3770(0x11);
 			break;
@@ -3428,12 +3428,12 @@ bad_login:
 				Unknown478.Unknown34 = address2;
 				Unknown478.Unknown44 = city;
 				Unknown478.Unknown54 = state;
-				Unknown478.Unknown74 = zip;
-				Unknown478.Unknown84 = phone;
+				Unknown478.PostalCode = zip;
+				Unknown478.Phone = phone;
 				Unknown478.UnknownA8 = number;
-				Unknown478.UnknownE8 = month;
-				Unknown478.UnknownEC = year;
-				Unknown478.Unknown64 = country.substr(0, 2);
+				Unknown478.ExpireMonth = month;
+				Unknown478.ExpireYear = year;
+				Unknown478.Country = country.substr(0, 2);
 				Unknown478.Unknown94.Unknown00 = type;
 				Unknown_5F87D0();
 				if (!Unknown1D0) {
@@ -3519,16 +3519,16 @@ bad_login:
 				Unknown478.Unknown34 = address2;
 				Unknown478.Unknown44 = city;
 				Unknown478.Unknown54 = province;
-				Unknown478.Unknown74 = zip;
-				Unknown478.Unknown84 = phone;
+				Unknown478.PostalCode = zip;
+				Unknown478.Phone = phone;
 				Unknown478.UnknownA8 = number;
-				Unknown478.UnknownE8 = month;
-				Unknown478.UnknownEC = year;
-				Unknown478.Unknown64 = country.substr(0, 2);
+				Unknown478.ExpireMonth = month;
+				Unknown478.ExpireYear = year;
+				Unknown478.Country = country.substr(0, 2);
 				Unknown478.Unknown94.Unknown00 = type;
-				Unknown478.UnknownB8 = issuer;
-				Unknown478.UnknownC8 = UnknownF8[0x25].Gadget->Get_Text();
-				Unknown478.UnknownD8 = UnknownF8[0x26].Gadget->Get_Text();
+				Unknown478.Issuer = issuer;
+				Unknown478.StartMonth = UnknownF8[0x25].Gadget->Get_Text();
+				Unknown478.StartYear = UnknownF8[0x26].Gadget->Get_Text();
 				Unknown_5F87D0();
 				if (!Unknown1D0) {
 					Unknown_5F3770(0x12);
@@ -3560,10 +3560,10 @@ bad_login:
 			}
 			if (!Unknown1D0) {
 				StatusIndex = 5;
-				if (Unknown3C4.Unknown80.empty()) {
-					Unknown3C4.Unknown80 = "US";
+				if (Unknown3C4.Country.empty()) {
+					Unknown3C4.Country = "US";
 				}
-				if (Unknown1AC->Unknown_7D92A0(Unknown_5FB330(Unknown228.c_str()).c_str(), Unknown3C4.Unknown80.c_str(), Unknown_BE8AD4)) {
+				if (Unknown1AC->Get_Pricing_Selections_By_Code(Unknown_5FB330(Unknown228.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 					Unknown_5F87D0();
 					Unknown_5FAFF0("Retrieving Pricing Options...");
 					return;
@@ -3584,10 +3584,10 @@ bad_login:
 			}
 			if (!Unknown1D0) {
 				StatusIndex = 7;
-				if (Unknown3C4.Unknown80.empty()) {
-					Unknown3C4.Unknown80 = "US";
+				if (Unknown3C4.Country.empty()) {
+					Unknown3C4.Country = "US";
 				}
-				if (Unknown1AC->Unknown_7D92A0(Unknown_5FB330(Unknown238.c_str()).c_str(), Unknown3C4.Unknown80.c_str(), Unknown_BE8AD4)) {
+				if (Unknown1AC->Get_Pricing_Selections_By_Code(Unknown_5FB330(Unknown238.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 					Unknown_5F87D0();
 					Unknown_5FAFF0("Validating GameTime Code...");
 					return;
@@ -3652,7 +3652,7 @@ bad_login:
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				delete email;
 			} else {
-				Unknown3C4.Unknown6C = email;
+				Unknown3C4.ParentalEmail = email;
 				Unknown_5F87D0();
 				if (Unknown38C == 3 || Unknown1CD) {
 					Unknown_5F3770(0x12);
@@ -3678,10 +3678,10 @@ bad_login:
 static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .data 0xB85EE4 (0x600000 compares the bundle ids with it)
 static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
 // NOT EXACT: inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
-// branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Unknown_7D9790 forms, the US picks through 0x603B20;
+// branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
 // case 4's 7D8D60 request after the case's last return (goto); frame 0xB18, eight dead reads at the top, three in case 0x10: all 28 back-outs inline or call 0x5F89F0 / 0x5F86F0 as the client's; left: cross-jump choices among the copies; masked residue 167)
 // @0x600000
-void RegistrationInterface::Unknown_5F00C0()
+void RegistrationInterface::On_Complete()
 {
 
 	Unknown390 = Unknown1AC->Unknown_7D1AC0(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();   // D272: dead reads (swept 0-22 on the goto form: 8-10 give every back-out the client's inlined / called 0x5F89F0 and 0x5F86F0; 6 here with 1 in case 0x10: 196)
@@ -3742,7 +3742,7 @@ void RegistrationInterface::Unknown_5F00C0()
 				if (!Unknown11B) {
 					StatusIndex = 2;
 					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Unknown_7D7E10(Unknown1D8.c_str(), Unknown1E8.c_str(), RegistrationGameId, Unknown_BE8AD4)) {
+					if (!Unknown1AC->Login(Unknown1D8.c_str(), Unknown1E8.c_str(), RegistrationGameId, Unknown_BE8AD4)) {
 						Unknown_5FB890();
 						Unknown_5F8560();
 					}
@@ -3777,7 +3777,7 @@ void RegistrationInterface::Unknown_5F00C0()
 				Unknown478 = Unknown1AC->Unknown_7D28B0();
 				Unknown478.UnknownA8 = "";
 				Unknown478.Unknown94.Unknown00 = 0;
-				Unknown478.UnknownEC = 0;
+				Unknown478.ExpireYear = 0;
 				Unknown1D2 = true;
 			}
 			if (!Unknown1CE) {
@@ -3852,7 +3852,7 @@ request_7D8D60:
 			StatusIndex = 0xF;
 			Unknown11E = true;
 			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7D8D60(Unknown1D8.c_str(), Unknown1E8.c_str(), ProductEB, Unknown_BE8AD4)) { return; }
+			if (Unknown1AC->Get_Pricing_Selections_By_Bundle(Unknown1D8.c_str(), Unknown1E8.c_str(), ProductEB, Unknown_BE8AD4)) { return; }
 			Unknown_5FB890();
 			Unknown_5F8560();
 			return;
@@ -3868,7 +3868,7 @@ request_7D8D60:
 				} else if (!Unknown1CD) {
 					StatusIndex = 6;
 					Unknown_5FAE90(this, NULL);
-					if (Unknown1AC->Unknown_7DB850(Unknown1C8 ? NULL : Unknown1D8.c_str(), Unknown1C8 ? NULL : Unknown1E8.c_str(), Unknown3C4.Unknown80.c_str(), Unknown_BE8AD4)) {
+					if (Unknown1AC->Unknown_7DB850(Unknown1C8 ? NULL : Unknown1D8.c_str(), Unknown1C8 ? NULL : Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 						return;
 					}
 					Unknown_5FB890();
@@ -3946,7 +3946,7 @@ request_7D8D60:
 				if (Unknown38C == 3) {
 					StatusIndex = 0xA;
 					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Unknown_7D9790(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
+					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
 						Unknown_5FB330(Unknown228).c_str(), Unknown328.Unknown00.c_str(), Unknown_5FB330(Unknown238).c_str(), true, Unknown_BE8AD4)) {
 						Unknown_5FB890();
 						Unknown_603B20();
@@ -3954,13 +3954,13 @@ request_7D8D60:
 
 					return;
 				}
-				if (Unknown3C4.Unknown80.size() == 0) {
-					Unknown3C4.Unknown80 = Unknown478.Unknown64;
+				if (Unknown3C4.Country.size() == 0) {
+					Unknown3C4.Country = Unknown478.Country;
 				}
 				if (!Unknown1CD) {
 					StatusIndex = 9;
 					Unknown_5FAE90(this, NULL);
-					if (Unknown1AC->Unknown_7D6180(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown478, false, Unknown_BE8AD4)) {
+					if (Unknown1AC->Update_Billing_Info(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown478, false, Unknown_BE8AD4)) {
 						return;
 					}
 					Unknown_5FB890();
@@ -3970,7 +3970,7 @@ request_7D8D60:
 				Unknown1D4 = true;
 				StatusIndex = 0xA;
 				Unknown_5FAE90(this, NULL);
-				if (!Unknown1AC->Unknown_7D9790(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
+				if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
 					Unknown_5FB330(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
 					Unknown_5FB890();
 					Unknown_5F8560();
@@ -4003,7 +4003,7 @@ request_7D8D60:
 					Unknown1D4 = true;
 					StatusIndex = 0xA;
 					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Unknown_7D9790(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
+					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
 						Unknown_5FB330(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
 						Unknown_5FB890();
 						Unknown_603B20();
@@ -4089,7 +4089,7 @@ request_7D8D60:
 				Unknown_5FA0B0();
 				Unknown_5FAE90(this, NULL);
 				StatusIndex = 0x10;
-				if (Unknown1AC->Unknown_7DB850(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown3C4.Unknown80.c_str(), Unknown_BE8AD4)) {
+				if (Unknown1AC->Unknown_7DB850(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 					return;
 				}
 				Unknown_5FB890();
@@ -4370,7 +4370,7 @@ bool RegistrationInterface::Unknown_603A60(int month, int day, int year, int age
 // @0x603B20
 void RegistrationInterface::Unknown_603B20()
 {
-	if (Unknown3C4.Unknown80 == "US") {
+	if (Unknown3C4.Country == "US") {
 		Unknown_5F3770(0xC);
 	} else {
 		Unknown_5F3770(0xD);
@@ -4453,7 +4453,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- DialogRenderObj is the client's DialogRenderObj (G_ASSERT line 1281), a RefCountPtr<RenderObjClass> (destructor 0x4740B0).
 **	- The +0x14C member is Sub14CImplClass (0x60 bytes, tables 0xAF70DC / 0xAF70C8; slots 0x7DFED0-0x7E15B0 in their own
 **	  object) over Sub14CClass (table 0xAF7130: pure but for 0x5F0170 / 0x5F0280 / 0x5F02A0) and RegistrationCallbackClass.
-**	- +0x1AC is a function-static RegistrationUnknown1ACClass at 0xBDA960 (destructor 0x5F0680, atexit 0x5F0660).
+**	- +0x1AC is a function-static SubsInterfaceClass at 0xBDA960 (destructor 0x5F0680, atexit 0x5F0660).
 **	- The screen: 0x5F3770(state) loads RegistrationPages[state] (0xB85F08; state 0x18 only leaves), switch on the state;
 **	  G_ASSERT(0) line 1693 is in case 0xD, an empty country. Exact helpers: 0x5F3110, 0x5F2990, 0x5F2A80, 0x5F33E0,
 **	  0x5F3470, 0x5F3510, 0x5F3600, 0x5F84E0, 0x5F8520, 0x5F86F0, 0x5F87D0, 0x5F89F0, 0x5F8A90, 0x5F8DB0, 0x5F8F60, 0x603B20.

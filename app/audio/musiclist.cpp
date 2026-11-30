@@ -5,7 +5,7 @@
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\..\wwaudio\WWAudio.h"
 #include "..\..\wwlib\random.h"
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 
 // @0x437180
 MusicListClass::MusicListClass() :
@@ -98,7 +98,7 @@ void MusicListClass::Queue_Random_Component(MusicThemeClass *musictheme)
 	G_ASSERT(musictheme->Get_Num_Components());
 
 	ThemeType theme;
-	theme.push_back(musictheme->Get_Component(Unknown_BDBB84(0, musictheme->Get_Num_Components() - 1)));
+	theme.push_back(musictheme->Get_Component(TheRandom(0, musictheme->Get_Num_Components() - 1)));
 	Themes.push_back(theme);
 }
 

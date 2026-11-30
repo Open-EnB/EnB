@@ -30,7 +30,7 @@ TakeoffCameraControllerClass::TakeoffCameraControllerClass(SpaceClientClass *cli
 	Unknown10(0),
 	Unknown14(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x796280
@@ -264,7 +264,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	lookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;
-	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
+	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { WarpCameraModuleClass *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
 	Unknown0C->Unknown14 = true;
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();

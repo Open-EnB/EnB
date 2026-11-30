@@ -32,7 +32,7 @@ bool ThrustButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, un
 		if (mask & 0x44) {
 			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
 			Unknown84 = 0;
-			if (Unknown80 == 0 || Unknown80 == 1) Unknown66 = true;
+			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
 			return(true);
 		}
 		Unknown84 = 0;

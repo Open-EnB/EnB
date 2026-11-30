@@ -21,21 +21,21 @@ MeshAnimationClass::~MeshAnimationClass()
 }
 
 // 0x5DE7F0
-void MeshAnimationClass::Unknown_5DE7F0()
+void MeshAnimationClass::Start()
 {
 	Mesh->Unknown_5B9290((SimpleSceneClass *)Scene);
 	Mesh->Unknown_5B8EE0(0, 0, AnimName, false, false, false, 0, -1);
 }
 
 // 0x5DE830
-void MeshAnimationClass::Unknown_5DE830()
+void MeshAnimationClass::Stop()
 {
 	Mesh->Unknown_5B95E0(0, 0);
 	Mesh->Unknown_5B92B0();
 }
 
 // 0x5DE860
-void MeshAnimationClass::Unknown_5DE860()
+void MeshAnimationClass::Update()
 {
 	Mesh->Process();
 }

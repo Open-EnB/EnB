@@ -58,9 +58,9 @@ public:
 	virtual int Unknown_44();							// +0x44 0x70E330 (this)
 	virtual void Unknown_Dyn68(Vector3 position);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 3 agree qwen+sonnet [position]; was pos: as the base's
 	virtual void Unknown_Dyn6C(const Matrix3D &tm);		// +0x6C 0x70E460 (the base's, then the height above the ground)  // NAME 1 [tm]: as the base's
-	void Unknown_70E3B0(const Vector3 &position);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 3 agree qwen+sonnet [position]; was pos: what it reads
+	void Update_Height_Above_Ground(const Vector3 &position);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 3 agree qwen+sonnet [position 3 agree qwen+sonnet]; was Unknown_70E3B0: what it reads / was pos
 
-	float Unknown20C;									// +0x20C the height above the land's height field
+	float HeightAboveGround;									// +0x20C the height above the land's height field	// NAME 3 agree qwen+sonnet; was Unknown20C
 	char Unknown210[0x220 - 0x210];						// +0x210 (no function of the run touches it)
 	bool Unknown220;									// +0x220 false
 	char Unknown221[0x224 - 0x221];						// +0x221 (CREATE allocates 0x224 bytes)

@@ -22,12 +22,12 @@ extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknow
 static const char *Unknown_B91B80[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
 
 // 0x6AF220
-Unknown6AF220Class::Unknown6AF220Class(SpaceClientClass *client) :
+GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
 	Selected(-1),
-	Unknown104(0)
+	PlayerID(0)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(Rows, 0, sizeof(Rows));
@@ -40,7 +40,7 @@ Unknown6AF220Class::Unknown6AF220Class(SpaceClientClass *client) :
 }
 
 // 0x6AF810
-Unknown6AF220Class::~Unknown6AF220Class()
+GMInventoryWindowClass::~GMInventoryWindowClass()
 {
 	Deactivate();
 	if (Slider) {
@@ -49,7 +49,7 @@ Unknown6AF220Class::~Unknown6AF220Class()
 }
 
 // 0x6AFB10
-void Unknown6AF220Class::Unknown_54()
+void GMInventoryWindowClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
@@ -89,14 +89,14 @@ void Unknown6AF220Class::Unknown_54()
 }
 
 // 0x6AFDE0
-void Unknown6AF220Class::Activate()
+void GMInventoryWindowClass::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
 		Unknown_6B1000();
 		Top = -1;
-		Unknown_6B02C0(0);
+		Set_Slider_Range(0);
 		Unknown_6B0940(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
@@ -106,7 +106,7 @@ void Unknown6AF220Class::Activate()
 }
 
 // 0x6AFF60
-void Unknown6AF220Class::Deactivate()
+void GMInventoryWindowClass::Deactivate()
 {
 	if (Active) {
 		Unknown_6B0940(false);
@@ -116,14 +116,14 @@ void Unknown6AF220Class::Deactivate()
 }
 
 // 0x6B0040
-void Unknown6AF220Class::Unknown_60()
+void GMInventoryWindowClass::Unknown_60()
 {
-	Unknown_6B0340();
-	Unknown_6B06C0();
+	Update_Scroll();
+	Update_Highlights();
 }
 
 // 0x6B0090
-bool Unknown6AF220Class::Process_Input(int key)
+bool GMInventoryWindowClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -133,11 +133,11 @@ bool Unknown6AF220Class::Process_Input(int key)
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_6B0C80();
+			Remove_Selected();
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_6B0E90();
+			Remove_All();
 			return(true);
 		case 6:
 		case 7:
@@ -147,7 +147,7 @@ bool Unknown6AF220Class::Process_Input(int key)
 		case 11:
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_6B0820(key - 6);
+			Select_Row(key - 6);
 			Items.size();	// dead read (D130, not the client's code): spends the inline budget so the expanded 0x6B0820 calls the map's lower_bound 0x6B18E0 out of line as the client does
 			return(true);
 	}
@@ -155,7 +155,7 @@ bool Unknown6AF220Class::Process_Input(int key)
 }
 
 // 0x6B0290
-void Unknown6AF220Class::Unknown_7C(UIViewClass *view, bool arg)
+void GMInventoryWindowClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceClass::Unknown_7C(view, arg);
@@ -163,25 +163,25 @@ void Unknown6AF220Class::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // 0x6B02C0
-void Unknown6AF220Class::Unknown_6B02C0(int count)
+void GMInventoryWindowClass::Set_Slider_Range(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_6B0340();
+	Update_Scroll();
 }
 
 // 0x6B0340
-void Unknown6AF220Class::Unknown_6B0340()
+void GMInventoryWindowClass::Update_Scroll()
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Unknown_6B0460();
+		Update_Rows();
 	}
 	Slider->Unknown_66FD80(false);
 }
 
 // 0x6B0390
-bool Unknown6AF220Class::Unknown_6B0390(unsigned int index)
+bool GMInventoryWindowClass::Is_Heading(unsigned int index)
 {
 	if (index < Items.size()) {
 		if (Names.find(Items[index]) != Names.end()) {
@@ -192,12 +192,12 @@ bool Unknown6AF220Class::Unknown_6B0390(unsigned int index)
 }
 
 // 0x6B0460
-void Unknown6AF220Class::Unknown_6B0460()
+void GMInventoryWindowClass::Update_Rows()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
 		if (index < Items.size()) {
-			if (Unknown_6B0390(index)) {
+			if (Is_Heading(index)) {
 				RowTexts[i]->Change_Text(Names[Items[index]].c_str(), 0);
 				Rows[i]->Enable(false);
 			} else {
@@ -212,23 +212,23 @@ void Unknown6AF220Class::Unknown_6B0460()
 }
 
 // 0x6B05F0
-void Unknown6AF220Class::Unknown_6B05F0()
+void GMInventoryWindowClass::Reset_Selection()
 {
 	Top = -1;
-	Unknown_6B02C0(Items.size());
+	Set_Slider_Range(Items.size());
 	Selected = -1;
 	Buttons[1]->Enable(false);
 }
 
 // 0x6B06C0
-void Unknown6AF220Class::Unknown_6B06C0()
+void GMInventoryWindowClass::Update_Highlights()
 {
 	float x = 0.0f;
 	float y = 0.0f;
 	Names.size();	// dead read (D130, not the client's code): spends the inline budget so slot +0x60 calls this function out of line as the client does
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Unknown_6B0390(Top + i)) {
+		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Is_Heading(Top + i)) {
 			RowTexts[i]->Set_Has_Focus(true);
 		} else {
 			RowTexts[i]->Set_Has_Focus(false);
@@ -237,13 +237,13 @@ void Unknown6AF220Class::Unknown_6B06C0()
 }
 
 // 0x6B0820
-void Unknown6AF220Class::Unknown_6B0820(int row)
+void GMInventoryWindowClass::Select_Row(int row)
 {
 	int size = Items.size();
 	if (Top + row < size) {
 		int index = Top + row;
 		Selected = index;
-		if (Unknown_6B0390(index)) {
+		if (Is_Heading(index)) {
 			Buttons[1]->Enable(false);
 		} else {
 			Buttons[1]->Enable(true);
@@ -252,7 +252,7 @@ void Unknown6AF220Class::Unknown_6B0820(int row)
 }
 
 // 0x6B0940
-void Unknown6AF220Class::Unknown_6B0940(bool on)
+void GMInventoryWindowClass::Unknown_6B0940(bool on)
 {
 	int i;
 	for (i = 0; i < 4; i++) {
@@ -273,47 +273,47 @@ void Unknown6AF220Class::Unknown_6B0940(bool on)
 }
 
 // 0x6B09D0
-void Unknown6AF220Class::Unknown_6B09D0(int unknown, std::vector<std::string> *strings)
+void GMInventoryWindowClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
 {
-	Unknown104 = unknown;
+	PlayerID = unknown;
 	Items = *strings;
-	Unknown_6B0F30(0);
+	Refresh_List(0);
 	Unknown_6B0940(true);
 }
 
 // 0x6B0C80
-void Unknown6AF220Class::Unknown_6B0C80()
+void GMInventoryWindowClass::Remove_Selected()
 {
 	int index = Selected;
 	if (index != -1) {
-		GMDestroyItemRequestPacketClass packet(Unknown104, Items[index].c_str(), false);
+		GMDestroyItemRequestPacketClass packet(PlayerID, Items[index].c_str(), false);
 		((ClientClass *)Client)->Send_Packet(&packet);
 		Items.erase(Items.begin() + index);
-		Unknown_6B0F30(0);
+		Refresh_List(0);
 	}
 }
 
 // 0x6B0E90
-void Unknown6AF220Class::Unknown_6B0E90()
+void GMInventoryWindowClass::Remove_All()
 {
-	GMDestroyItemRequestPacketClass packet(Unknown104, NULL, true);
+	GMDestroyItemRequestPacketClass packet(PlayerID, NULL, true);
 	((ClientClass *)Client)->Send_Packet(&packet);
 	Deactivate();
 	Closed = 1;
 }
 
 // 0x6B0F30
-void Unknown6AF220Class::Unknown_6B0F30(int unknown)
+void GMInventoryWindowClass::Refresh_List(int unknown)
 {
-	Unknown_6B05F0();
-	Unknown_6B0460();
+	Reset_Selection();
+	Update_Rows();
 }
 
 // 0x6B1000
-void Unknown6AF220Class::Unknown_6B1000()
+void GMInventoryWindowClass::Unknown_6B1000()
 {
 	Items.clear();
-	Unknown104 = -1;
+	PlayerID = -1;
 }
 
 /*

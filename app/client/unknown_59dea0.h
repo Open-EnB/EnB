@@ -8,15 +8,15 @@
 class GadgetClass;
 
 // The founders window (0xA8 bytes, tables 0xAF2214 / 0xAF2208 / 0xAF21FC): 'yes' sends '/founder enable', 'no' closes it
-class Unknown59DEA0Class : public ChatPanelUIBase	// NAME 1: neutral (D10)
+class FoundersWindowClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet; was Unknown59DEA0Class: neutral (D10)
 {
 public:
-	Unknown59DEA0Class(SpaceClientClass *client);				// 0x59DEA0 (deleting 0x59DEF0)  // NAME 1 [client]: the base's
-	virtual ~Unknown59DEA0Class();						// 0x59DF20
+	FoundersWindowClass(SpaceClientClass *client);				// 0x59DEA0 (deleting 0x59DEF0)  // NAME 3 agree qwen+sonnet [client]: the base's
+	virtual ~FoundersWindowClass();						// 0x59DF20
 	virtual void Unknown_54();							// +0x54 0x59DFA0 ('founders00a': the two buttons)
 	virtual bool Process_Input(int key);					// +0x68 0x59E110 (1 'yes': '/founder enable'; 2 'no')  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 
-	GadgetClass *Buttons[2];							// +0xA0 'yes', 'no'  // NAME 2: what they are
+	GadgetClass *Buttons[2];							// +0xA0 'yes', 'no'  // NAME 3 agree qwen+sonnet: what they are
 };
 
 #endif // UNKNOWN_59DEA0_H

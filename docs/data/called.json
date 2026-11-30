@@ -3057,11 +3057,20 @@
 "data:?TheFontManager@@3PAVFontManagerClass@@A": [
 "0xBE67C4"
 ],
+"data:?TheFontSoundManager@@3PAVUnknown_6BCFB0Class@@A": [
+"0xBE67B4"
+],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
 "data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
 "0xBE5BC4"
+],
+"data:?ThePersonalityManager@@3PAVUnknown_790560Class@@A": [
+"0xBE856C"
+],
+"data:?TheRandom@@3VRandomClass@@A": [
+"0xBDBB84"
 ],
 "data:?TheStarbaseLightsManager@@3PAVUnknown_764480Class@@A": [
 "0xBE82D0"
@@ -3408,9 +3417,6 @@
 "data:?Unknown_BDB1B8@@3VRandom3Class@@A": [
 "0xBDB1B8"
 ],
-"data:?Unknown_BDBB84@@3VRandomClass@@A": [
-"0xBDBB84"
-],
 "data:?Unknown_BDBE4C@@3KA": [
 "0xBDBE4C"
 ],
@@ -3441,9 +3447,6 @@
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
 ],
-"data:?Unknown_BE67B4@@3PAVUnknown_6BCFB0Class@@A": [
-"0xBE67B4"
-],
 "data:?Unknown_BE67BC@@3PAVFontStringFilesClass@@A": [
 "0xBE67BC"
 ],
@@ -3458,9 +3461,6 @@
 ],
 "data:?Unknown_BE7C70@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
-],
-"data:?Unknown_BE856C@@3PAVUnknown_790560Class@@A": [
-"0xBE856C"
 ],
 "data:?Unknown_BE8AA0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBE8AA0"

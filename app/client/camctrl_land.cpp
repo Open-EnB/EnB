@@ -137,7 +137,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	tm.Look_At(from, to, 0.0f);
 	{ CameraModule79C4A0Class *module = Unknown0C; module->Unknown08[0] = tm[0]; module->Unknown08[1] = tm[1]; module->Unknown08[2] = tm[2]; }
 	Unknown0C->Unknown38 = The_Camera_Random(0, 1) ? Unknown_B04D30 : -Unknown_B04D30;
-	Unknown0C->Unknown3C = 2;
+	Unknown0C->Axis = 2;
 	Unknown0C->Start();
 
 	Vector3 key0 = from + dir * 100.0f;

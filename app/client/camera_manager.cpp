@@ -63,7 +63,7 @@ CameraManagerClass::CameraManagerClass(SpaceClientClass *client) :
 	CameraControllerClass *controller;
 	controller = new NullCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new CameraController01Class(Client); Controllers.push_back(controller);
-	controller = new CameraController02Class(Client); Controllers.push_back(controller);
+	controller = new WarpCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new StargateCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new EnterSectorCameraControllerClass(Client); Controllers.push_back(controller);
 	controller = new LandCameraControllerClass(Client); Controllers.push_back(controller);

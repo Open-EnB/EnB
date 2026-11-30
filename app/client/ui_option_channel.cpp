@@ -189,7 +189,7 @@ void UIOptionChannelClass::Unknown_5C9340()
 		if (Unknown_B82CAC[i]) {
 			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
-				CheckButtons[i]->Unknown_7E8030(option->Get_Value());
+				CheckButtons[i]->Set_Checked(option->Get_Value());
 			}
 		}
 	}

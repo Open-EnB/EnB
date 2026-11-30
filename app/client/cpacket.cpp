@@ -1629,7 +1629,7 @@ bool VerbUpdatePacketClass::Process_Packet(void *instance)
 	WWPROFILE("VerbUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (sclient->VerbManager) {
-		sclient->VerbManager->Unknown_81F810(GameID, &Adds, &Drops);
+		sclient->VerbManager->On_Verb_Update(GameID, &Adds, &Drops);
 	}
 	return(true);
 }
@@ -1640,7 +1640,7 @@ bool VerbListPacketClass::Process_Packet(void *instance)
 	WWPROFILE("VerbListPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	if (sclient->VerbManager) {
-		sclient->VerbManager->Unknown_81F780(GameID, &Verbs);
+		sclient->VerbManager->On_Verb_List(GameID, &Verbs);
 	}
 	return(true);
 }
@@ -3374,7 +3374,7 @@ bool GMViewMissionLogPacketClass::Process_Packet(void *instance)
 	Unknown6B2460Class *ui = new Unknown6B2460Class(sclient);
 	ui->Unknown_54();
 	if (sclient->Unknown_744B60()) ui->Unknown_7C(sclient->Unknown135C, 1); else ui->Unknown_7C(sclient->MainView, 1);
-	ui->Unknown_6B3340(Unknown0C, &Strings);
+	ui->Set_Mission_List(Unknown0C, &Strings);
 	return(true);
 }
 
@@ -3391,10 +3391,10 @@ bool GMEditPlayerInventoryPacketClass::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(sclient == 0) return(true);
-	Unknown6AF220Class *ui = new Unknown6AF220Class(sclient);
+	GMInventoryWindowClass *ui = new GMInventoryWindowClass(sclient);
 	ui->Unknown_54();
 	if (sclient->Unknown_744B60()) ui->Unknown_7C(sclient->Unknown135C, 1); else ui->Unknown_7C(sclient->MainView, 1);
-	ui->Unknown_6B09D0(Unknown0C, &Strings);
+	ui->Set_Inventory(Unknown0C, &Strings);
 	return(true);
 }
 

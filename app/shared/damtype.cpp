@@ -9,7 +9,7 @@
 #include <string.h>
 #include <vector>
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 
 // A damage type's section (0x24 bytes: 0x49D460 news it)
 struct DamageTypeInfoStruct	// NAME 1: neutral (D10)
@@ -186,8 +186,8 @@ float Get_Volatility_Multiplier(int dam_type)
 	float volatility = Get_Damage_Volatility(dam_type);
 	FAIL_IF(volatility < 0.0f) return 1.0f;
 	FAIL_IF(volatility > 1.0f) return 1.0f;
-	int range = Unknown_BDBB84(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
-	if (Unknown_BDBB84() % 2) {
+	int range = TheRandom(0, (int)(volatility * 100.0f));	// NAME 1 [range]: neutral
+	if (TheRandom() % 2) {
 		range = -range;
 	}
 	float volatility_multiplier = 1.0f + range * 0.01f;

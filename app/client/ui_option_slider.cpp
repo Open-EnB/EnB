@@ -203,7 +203,7 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 	if (Unknown_B836EC[Page]) {
 		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (option) {
-			CheckBox->Unknown_7E8030(option->Get_Value());
+			CheckBox->Set_Checked(option->Get_Value());
 		}
 	} else {
 		((RenderObjGadgetClass *)CheckBox)->Unknown_8C(true);

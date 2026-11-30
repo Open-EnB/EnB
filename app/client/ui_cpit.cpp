@@ -1425,7 +1425,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	Vector3 velocity = avatar->Unknown_2C(); char text[8];
 	float speed = velocity.Length() * 1000.0f;
 	if (Vector3::Dot_Product(velocity, avatar->Unknown_28(true).Get_X_Vector()) < 0.0f) speed = -speed;
-	if (Unknown144 == 1 || Unknown144 == 3 || ((ViewButtonClass *)ViewButton)->Unknown49) {
+	if (Unknown144 == 1 || Unknown144 == 3 || ((ViewButtonClass *)ViewButton)->IsMovingForward) {
 		Unknown16C->Set_Hidden(false);
 	} else {
 		Unknown16C->Set_Hidden(true);
@@ -1632,7 +1632,7 @@ void CockpitInterface::Unknown_583250()
 		}
 	}
 	WarpButton->On_Frame_Update();
-	WarpButton->Unknown_671630();
+	WarpButton->Clear_Button_Flags();
 }
 
 
@@ -1703,7 +1703,7 @@ void CockpitInterface::Unknown_583510()
 	if (!Unknown0C0->Is_Enabled() && !Unknown0C4->Is_Enabled()) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
 	if (!sclient) return;
-	if (Unknown0C0->Unknown66 || Unknown0C4->Unknown66) {
+	if (Unknown0C0->MiddleButtonHeld || Unknown0C4->MiddleButtonHeld) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		TurnState = 0;
 		((ClientClass *)Client)->Send_Packet(&TurnPacketClass(Unknown_Avatar_ID(Client), 0.0f));
@@ -1725,8 +1725,8 @@ void CockpitInterface::Unknown_583510()
 	}
 	Unknown0C0->On_Frame_Update();
 	Unknown0C4->On_Frame_Update();
-	Unknown0C0->Unknown_671630();
-	Unknown0C4->Unknown_671630();
+	Unknown0C0->Clear_Button_Flags();
+	Unknown0C4->Clear_Button_Flags();
 }
 template<class C> inline C *Unknown_Find_Changed_Field(char *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>((DeltaContainer *)root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10); the root by reference: 0x583790 reads it after the AuxDataName
 template<class C> inline C *Unknown_Find_Changed(char *const &root, const char *name) { return(Unknown_Find_Changed_Field<C>(root, name)); }	// NAME 1: neutral (D10)
@@ -1749,7 +1749,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 		ReverseButton->Unknown_674160(0);
 		return;
 	}
-	if (ThrottleButton->Unknown66 || ReverseButton->Unknown66
+	if (ThrottleButton->MiddleButtonHeld || ReverseButton->MiddleButtonHeld
 		|| (ThrottleButton->Unknown64 && (ThrottleButton->Unknown80 == 2 || ReverseButton->Unknown80 == 2))
 		|| (ReverseButton->Unknown64 && (ThrottleButton->Unknown80 == 2 || ReverseButton->Unknown80 == 2))) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
@@ -1804,8 +1804,8 @@ void CockpitInterface::Update_Throttle_Buttons()
 	}
 	ThrottleButton->On_Frame_Update();
 	ReverseButton->On_Frame_Update();
-	ThrottleButton->Unknown_671630();
-	ReverseButton->Unknown_671630();
+	ThrottleButton->Clear_Button_Flags();
+	ReverseButton->Clear_Button_Flags();
 }
 
 

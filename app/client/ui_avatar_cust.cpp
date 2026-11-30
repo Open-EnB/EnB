@@ -18,7 +18,7 @@
 #include "avatar.h"	// CharacterViewAvatarClass (the window's +0xBC)
 #include "aabox.h"
 #include "random.h"
-extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
+extern RandomClass TheRandom;					// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x54BD30)
 #include "gd_uimesh.h"	// ButtonGadgetClass (0x54BD30's buttons)
 #include "control_key_list.h"	// ControlKeyListClass (0x54BD30: Escape_Text)
@@ -1081,7 +1081,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 	} else {
 		pull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)pull->Unknown00)->Unknown_671630();
+	((Unknown_671300Class *)pull->Unknown00)->Clear_Button_Flags();
 }
 
 // A Vector2 point set member by member, tm[2][3] = 0, the edges declared up front, the tattoo offset built from the
@@ -1108,8 +1108,8 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 	pull->Unknown00->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = Unknown_BDBB84(0, 100) * 0.01f;
-		point.Y = Unknown_BDBB84(0, 100) * 0.01f;
+		point.X = TheRandom(0, 100) * 0.01f;
+		point.Y = TheRandom(0, 100) * 0.01f;
 	}
 	top = box.Center.Y - box.Extent.Y;
 	left = box.Center.X - box.Extent.X;
@@ -1208,7 +1208,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 	} else {
 		ColorPull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)ColorPull->Unknown00)->Unknown_671630();
+	((Unknown_671300Class *)ColorPull->Unknown00)->Clear_Button_Flags();
 }
 
 // The translations through Set_X / Set_Y_Translation with the products parenthesised (either alone leaves

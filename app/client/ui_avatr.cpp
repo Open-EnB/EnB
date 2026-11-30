@@ -82,7 +82,7 @@ public:
 
 
 void Unknown_5860B0(float *weights, Vector2 uv);		// 0x5860B0 (cdecl)  // NAME 1 [Unknown_5860B0, weights, uv]: neutral (D10)
-extern RandomClass Unknown_BDBB84; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, color, Unknown_BDBB84 1 neutral, x 1 neutral, y 1 neutral, u 1 neutral, v 1 neutral]: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
+extern RandomClass TheRandom; extern GadgetClass *Unknown_BE5F24; extern GadgetClass *Unknown_BE5F28; void Unknown_42ECF0(float *x, float *y); void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, color, TheRandom, x 1 neutral, y 1 neutral, u 1 neutral, v 1 neutral]; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's; 0x42ECF0 (the pointer, 0..1), 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -1062,8 +1062,8 @@ void AvatarCreationInterface::Unknown_5571D0()
 void AvatarCreationInterface::Unknown_558060()
 {
 	Vector2 uv;
-	uv.X = Unknown_BDBB84(0, 100) * 0.01f;
-	uv.Y = Unknown_BDBB84(0, 100) * 0.01f;
+	uv.X = TheRandom(0, 100) * 0.01f;
+	uv.Y = TheRandom(0, 100) * 0.01f;
 	float body[5]; Unknown_5860B0(body, uv);
 	float face[5]; Unknown_5860B0(face, uv);
 	Unknown08C->Peek_Unknown194()->Unknown_77E900(body);
@@ -1075,7 +1075,7 @@ void AvatarCreationInterface::Unknown_558060()
 void AvatarCreationInterface::Unknown_558170()
 {
 	int count = Unknown2EC->MaxChoice;
-	int type = Unknown_BDBB84(0, count);
+	int type = TheRandom(0, count);
 	Unknown08C->Peek_Unknown194()->Unknown_7859F0(type);
 	Unknown_55B2D0();
 	if (type == 3) {
@@ -1085,9 +1085,9 @@ void AvatarCreationInterface::Unknown_558170()
 		Unknown_55B540(0);
 		return;
 	}
-	Unknown170.X = Unknown_BDBB84(0, 100) * 0.01f;
-	Unknown170.Y = Unknown_BDBB84(0, 100) * 0.01f;
-	Unknown170.Z = Unknown_BDBB84(5, (int)(Unknown17C * 10.0f)) * 0.1f;
+	Unknown170.X = TheRandom(0, 100) * 0.01f;
+	Unknown170.Y = TheRandom(0, 100) * 0.01f;
+	Unknown170.Z = TheRandom(5, (int)(Unknown17C * 10.0f)) * 0.1f;
 	Unknown_55B540(0);
 }
 
@@ -1523,7 +1523,7 @@ void AvatarCreationInterface::Unknown_55A960()
 	} else {
 		Unknown180->Unknown08 = false;
 	}
-	((Unknown_671300Class *)Unknown180->Gadget)->Unknown_671630();
+	((Unknown_671300Class *)Unknown180->Gadget)->Clear_Button_Flags();
 }
 
 // The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Unknown3A4()
@@ -1623,8 +1623,8 @@ void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 			case 6: if (stored) uv = Unknown184[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
 		}
 	} else {
-		uv.X = Unknown_BDBB84(0, 100) * 0.01f;
-		uv.Y = Unknown_BDBB84(0, 100) * 0.01f;
+		uv.X = TheRandom(0, 100) * 0.01f;
+		uv.Y = TheRandom(0, 100) * 0.01f;
 	}
 
 
@@ -1635,10 +1635,10 @@ void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 		case 1: avatar->Set_Eye_Color(color); break;
 		case 0: avatar->Set_Hair_Color(color, true); break;
 		case 2: avatar->Unknown_780680(0, color); break;
-		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, Unknown_BDBB84(-1, 2)); break;
-		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, Unknown_BDBB84(-1, 2)); break;
-		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, Unknown_BDBB84(-1, 2)); break;
-		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, Unknown_BDBB84(-1, 2)); break;
+		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, TheRandom(-1, 2)); break;
+		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, TheRandom(-1, 2)); break;
+		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, TheRandom(-1, 2)); break;
+		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, TheRandom(-1, 2)); break;
 	}
 	Unknown184[which].X = uv.X;
 	Unknown184[which].Y = stored ? uv.Y : 1.0f - uv.Y;
@@ -1653,28 +1653,28 @@ void AvatarCreationInterface::Unknown_557290()
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	int gender = desc->Desc.Gender;
 	if (Unknown088 == 0 || Unknown088 == 1) {
-		desc->Unknown_77F000(Unknown_BDBB84(0, Unknown2DC->Get_Unknown20()));
+		desc->Unknown_77F000(TheRandom(0, Unknown2DC->Get_Unknown20()));
 		if (gender == 1) {
-			desc->Unknown_77FC20(Unknown_BDBB84(1, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FC20(TheRandom(1, Unknown2E0->Get_Unknown20()), true);
 			desc->Unknown_77FD30(0, true);
 		} else {
-			desc->Unknown_77FC20(Unknown_BDBB84(0, Unknown2E0->Get_Unknown20()), true);
-			desc->Unknown_77FD30(Unknown_BDBB84(0, Unknown2E4->Get_Unknown20()), true);
+			desc->Unknown_77FC20(TheRandom(0, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FD30(TheRandom(0, Unknown2E4->Get_Unknown20()), true);
 		}
-		desc->Unknown_77FCE0(Unknown_BDBB84(0, Unknown2F0->Get_Unknown20()), true);
-		desc->Unknown_77FC90(Unknown_BDBB84(0, Unknown2F4->Get_Unknown20()), true);
+		desc->Unknown_77FCE0(TheRandom(0, Unknown2F0->Get_Unknown20()), true);
+		desc->Unknown_77FC90(TheRandom(0, Unknown2F4->Get_Unknown20()), true);
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 0, 0);
 		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(0, 0, 0);
 		Unknown_557950(1, 0, 0);
-		desc->Unknown_7857D0(Unknown_BDBB84(0, Unknown2E8->Get_Unknown20()));
+		desc->Unknown_7857D0(TheRandom(0, Unknown2E8->Get_Unknown20()));
 		Unknown_558170();
 		Unknown_55A550(1, false, 0.0f, 0.0f);
 	}
 	if (Unknown088 == 0 || Unknown088 == 2) {
-		int body = Unknown_BDBB84(0, 2);
-		int pants = Unknown_BDBB84(0, 2);
+		int body = TheRandom(0, 2);
+		int pants = TheRandom(0, 2);
 		desc->Unknown_77E9D0(body, pants, true);
 		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(3, 0, 0);
@@ -1799,7 +1799,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 	} else {
 		pull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)pull->Gadget)->Unknown_671630();
+	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
 }
 
 // The colour pull's marker onto the chosen part's point (+0x184), in ui_avatar_cust.cpp's 0x54FFC0 form
@@ -1848,8 +1848,8 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = Unknown_BDBB84(0, 100) * 0.01f;
-		point.Y = Unknown_BDBB84(0, 100) * 0.01f;
+		point.X = TheRandom(0, 100) * 0.01f;
+		point.Y = TheRandom(0, 100) * 0.01f;
 	}
 	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;

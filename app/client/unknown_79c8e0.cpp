@@ -8,7 +8,7 @@
 #include "quat.h"
 
 // 0x79C8E0
-CameraModule79C8E0Class::CameraModule79C8E0Class(SpaceClientClass *client) :
+WarpCameraModuleClass::WarpCameraModuleClass(SpaceClientClass *client) :
 	CameraModuleClass(client),
 	Position(0.0f, 0.0f, 0.0f),
 	Unknown14(true),
@@ -18,13 +18,13 @@ CameraModule79C8E0Class::CameraModule79C8E0Class(SpaceClientClass *client) :
 
 // 0x79C970
 // NOT EXACT: shape (18 masked rows, was 184: the first product after each Inv_Sqrt comes out fld st(0); fmul mem where the client has fld mem; fmul st(1), and two stores schedule apart; attempts.csv)
-void CameraModule79C8E0Class::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
+void WarpCameraModuleClass::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
 	ClientObjectClass *obj = Client->Find_Object(TargetID);
 	if (obj) {
 		Vector3 pos = Position;
 		SphereClass sphere;
-		obj->Unknown_6FEC40(&sphere);
+		obj->Get_Bounding_Sphere(&sphere);
 		Vector3 dir = Normalize(sphere.Center - pos);
 		Vector3 up;
 		if (Unknown14) {

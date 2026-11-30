@@ -15,8 +15,8 @@ struct FontSoundStruct;	// fontdatabase.h
 struct PlayingSoundStruct															// NAME 2 [PlayingSoundStruct]: a FontSys sound and its time left (fontdatabase.h's FontSoundStruct is the ini entry: ID / Vol / Dur, Play's arguments)
 {
 	int Unknown00;																	// never written
-	AudibleSoundClass * Sound;														// NAME 2: WWAudioClass::Create_Sound_Effect's result
-	int Duration;																	// NAME 2: milliseconds left (60000 or more: no limit)
+	AudibleSoundClass * Sound;														// NAME 3 agree qwen+sonnet: WWAudioClass::Create_Sound_Effect's result
+	int Duration;																	// NAME 3 agree qwen+sonnet: milliseconds left (60000 or more: no limit)
 	unsigned long Time;																// NAME 2: timeGetTime of the last update
 };
 
@@ -29,10 +29,10 @@ class Unknown_6BCFB0Class															// NAME 1 [Unknown_6BCFB0Class]: neutral
 		Unknown_6BCFB0Class(void);												// 0x6BCFB0
 		~Unknown_6BCFB0Class(void);											// 0x6BD060
 
-		void Clear(void);															// NAME 2 [Clear]: 0x6BD190, no caller
-		void Play(FontSoundStruct entry);											// NAME 2 [Play]: 0x6BD270 (FontSys 0x6CD180 / 0x6CD6F0 / 0x6D60C0; the ini entry by value, as the callers copy it)
-		void Update(void);															// NAME 2 [Update]: 0x6BD420 (FontSys 0x6D64C0)
-		void Remove(PlayingSoundStruct * sound);										// NAME 2 [Remove]: 0x6BD530, no caller
+		void Clear(void);															// NAME 3 agree qwen+sonnet: 0x6BD190, no caller
+		void Play(FontSoundStruct entry);											// NAME 3 agree qwen+sonnet [entry, Play 2 builder]: 0x6BD270 (FontSys 0x6CD180 / 0x6CD6F0 / 0x6D60C0; the ini entry by value, as the callers copy it)
+		void Update(void);															// NAME 3 agree qwen+sonnet: 0x6BD420 (FontSys 0x6D64C0)
+		void Remove_Sound(PlayingSoundStruct * sound);										// NAME 3 agree qwen+sonnet; was Remove: 0x6BD530, no caller
 
 	protected:
 		DynamicVectorClass<PlayingSoundStruct *> Sounds;								// NAME 2 [Sounds]

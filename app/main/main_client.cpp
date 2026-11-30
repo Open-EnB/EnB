@@ -122,12 +122,12 @@ class FontManagerClass { public: FontManagerClass(); ~FontManagerClass(); char U
 class FontStringFilesClass { public: FontStringFilesClass(); ~FontStringFilesClass(); char Unknown00[0x18]; };	// 0x6C4C80, 0x6C4F50 (fontdatabase.h)
 class Unknown_6BCFB0Class { public: Unknown_6BCFB0Class(); ~Unknown_6BCFB0Class(); char Unknown00[0x18]; };	// NAME 1 [Unknown_6BCFB0Class]: 0x6BCFB0, 0x6BD060
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
-extern Unknown_6BCFB0Class *Unknown_BE67B4;			// NAME 1 [Unknown_BE67B4]: neutral (D10)
+extern Unknown_6BCFB0Class *TheFontSoundManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)
 
 // The other managers WinMain makes
 class Unknown_790560Class { public: Unknown_790560Class(); ~Unknown_790560Class(); char Unknown00[0x14]; };	// NAME 1 [Unknown_790560Class]: the personality manager (personalities\%sPersonality%02d.ini); 0x790560, 0x790870
 void Unknown_790940(Unknown_790560Class *manager);	// NAME 1 [Unknown_790940]: sets 0xBE856C  // NAME 1 [manager]: neutral
-extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutral (D10)
+extern Unknown_790560Class *ThePersonalityManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
 #include "..\client\starbase_lights.h"	// the starbase lights manager (starbase_lights.ini); 0x764480, 0x7644F0, 0x764510
 // (starbase_lights.h: Unknown_764480Class, Unknown_764510 and TheStarbaseLightsManager;
 // one line each before, kept for the line numbers below)
@@ -551,7 +551,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_Begin_Step("starting up font system");
 		fontDatabase = new FontDatabaseClass;
 		TheFontManager = new FontManagerClass;
-		Unknown_BE67B4 = new Unknown_6BCFB0Class;
+		TheFontSoundManager = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {
 			file_auto_ptr script(_TheFileFactory, "moviescript1.txt");	// NAME 1 [script]: its text
@@ -617,11 +617,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down Personality manager system");
-		delete Unknown_BE856C;
+		delete ThePersonalityManager;
 		Unknown_Debug_End_Step("ok");
 
 		Unknown_Debug_Begin_Step("shutting down font system");
-		delete Unknown_BE67B4;
+		delete TheFontSoundManager;
 		delete Unknown_BE67BC;
 		delete TheFontManager;
 		delete fontDatabase;

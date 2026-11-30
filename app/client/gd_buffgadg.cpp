@@ -218,7 +218,7 @@ void BuffGadgetClass::On_Frame_Update()
 		Unknown_B8 = 0;
 		Unknown_BC = 0;
 	}
-	if (UVController != NULL && Unknown74) {
+	if (UVController != NULL && IsScrolling) {
 		ScrollTime += frame_time;
 		UVController->Set_UV_Offset(Vector2(ScrollTime, 0));
 	}

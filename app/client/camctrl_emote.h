@@ -18,7 +18,7 @@ public:
 	protected: virtual void Stop();							// +0x0C 0x793280  // NAME 5: thunk order confirmed, binary.md 5.11
 	public: void Update_Camera_Position();								// 0x7932A0 (places the module)	// NAME 5 thunk probable; was Unknown_7932A0
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 };
 
 #endif // CAMCTRL_EMOTE_H

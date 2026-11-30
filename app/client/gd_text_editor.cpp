@@ -25,20 +25,20 @@
 #include "..\shared\auth_product.h"
 extern unsigned int Unknown_BE5F34;										// 0xBE5F34 (gadget.cpp's: the event mask)  // NAME 1: neutral (D10)
 // @0x671300
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int unknown2, int unknown3, int flags) :
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
 	ButtonGadgetClass(robj, layer, 0x77, flags),
-	Unknown64(false), Unknown65(false), Unknown66(false), UVController(NULL), ScrollTime(0), Unknown70(0), Unknown74(false),
-	Unknown78(unknown2), Unknown7C(unknown3)
+	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
+	Unknown78(scroll_x), ScrollV(scroll_y)
 {
 	if (bar_model) {
 		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
 	}
 }
 // @0x671410
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int unknown2, int unknown3, int flags) :
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags) :
 	ButtonGadgetClass(robj, 0x77, flags),
-	Unknown64(false), Unknown65(false), Unknown66(false), UVController(NULL), ScrollTime(0), Unknown70(0), Unknown74(false),
-	Unknown78(unknown2), Unknown7C(unknown3)
+	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
+	Unknown78(scroll_x), ScrollV(scroll_y)
 {
 	if (bar_model) {
 		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
@@ -68,29 +68,29 @@ bool Unknown_671300Class::Unknown_2C(KernelEventClass *event, float x, float y, 
 		}
 		if (mask & 0x44) {
 			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
-			Unknown66 = true;
+			MiddleButtonHeld = true;
 			return true;
 		}
 	}
 	return false;
 }
 // @0x671630
-void Unknown_671300Class::Unknown_671630()
+void Unknown_671300Class::Clear_Button_Flags()
 {
 	Unknown64 = false;
 	Unknown65 = false;
-	Unknown66 = false;
+	MiddleButtonHeld = false;
 }
 // @0x671650
 void Unknown_671300Class::Set_Alpha(float speed)
 {
-	Unknown74 = true;
+	IsScrolling = true;
 	Unknown70 = speed;
 }
 // @0x671670
 void Unknown_671300Class::Unknown_A8()
 {
-	Unknown74 = false;
+	IsScrolling = false;
 	ScrollTime = 0;
 	Unknown70 = 0;
 	UVController->Set_UV_Offset(Vector2(0, 0));
@@ -98,10 +98,10 @@ void Unknown_671300Class::Unknown_A8()
 // @0x6716B0
 void Unknown_671300Class::On_Frame_Update()
 {
-	if (UVController && Unknown74) {
+	if (UVController && IsScrolling) {
 		ScrollTime += WW3D::Get_Frame_Time() * 0.001f;
 		float offset = ScrollTime * Unknown70;
-		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, Unknown7C * offset));
+		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, ScrollV * offset));
 	}
 }
 // @0x671740

@@ -18,7 +18,7 @@ Unknown_6BCFB0Class::~Unknown_6BCFB0Class(void)
 {
 	int index = Sounds.Count();
 	while (--index >= 0) {
-		Remove(Sounds[index]);
+		Remove_Sound(Sounds[index]);
 	}
 	Sounds.Reset_Active();
 }
@@ -26,14 +26,14 @@ Unknown_6BCFB0Class::~Unknown_6BCFB0Class(void)
 void Unknown_6BCFB0Class::Clear(void)
 {
 	for (int index = Sounds.Count() - 1; index >= 0; index--) {
-		Remove(Sounds[index]);
+		Remove_Sound(Sounds[index]);
 	}
 	Sounds.Reset_Active();
 }
 
 // The ini entry by value (FontSys's callers copy-construct a FontSoundStruct into the argument area, FN1); with the
 // struct the Duration store and the Add branch fall where the client's do
-void Unknown_6BCFB0Class::Play(FontSoundStruct entry)	// NAME 1 [entry]: what it holds
+void Unknown_6BCFB0Class::Play(FontSoundStruct entry)	// NAME 3 agree qwen+sonnet [entry]: what it holds
 {
 	if (strlen(entry.ID) != 0) {
 		PlayingSoundStruct * sound = new PlayingSoundStruct;
@@ -71,13 +71,13 @@ void Unknown_6BCFB0Class::Update(void)
 				sound->Duration -= elapsed;
 			}
 			if (sound->Duration < 0) {
-				Remove(sound);
+				Remove_Sound(sound);
 			}
 		}
 	}
 }
 
-void Unknown_6BCFB0Class::Remove(PlayingSoundStruct * sound)
+void Unknown_6BCFB0Class::Remove_Sound(PlayingSoundStruct * sound)
 {
 	if (sound != NULL) {
 		if (sound->Sound != NULL) {
@@ -100,4 +100,4 @@ void Unknown_6BCFB0Class::Remove(PlayingSoundStruct * sound)
 */
 
 // FontSys's sounds WinMain makes (.bss 0xBE67B4, before fontdatabase.cpp's 0xBE67B8)
-Unknown_6BCFB0Class *Unknown_BE67B4;  // NAME 1 [Unknown_BE67B4]: neutral (D10)
+Unknown_6BCFB0Class *TheFontSoundManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)

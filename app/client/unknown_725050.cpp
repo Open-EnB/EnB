@@ -88,7 +88,7 @@ bool UnknownB02C90Class::Unknown_10(UnknownB02C90Class *child, int slot, int chi
 }
 
 // 0x725A90
-int UnknownB02C90Class::Unknown_725A90(int slot)
+int UnknownB02C90Class::Get_Bone(int slot)
 {
 	BufferStruct::ElementStruct *e = Buffer.Get(slot);
 	if (e == NULL) {
@@ -98,7 +98,7 @@ int UnknownB02C90Class::Unknown_725A90(int slot)
 }
 
 // 0x725AD0
-Matrix3D UnknownB02C90Class::Unknown_725AD0()
+Matrix3D UnknownB02C90Class::Get_World_Transform()
 {
 	Matrix3D result(true);
 	Matrix3D::Multiply(((ClientObjectClass *)Unknown08)->Unknown_28(true), Unknown1C, &result);
@@ -138,7 +138,7 @@ float UnknownB02C90Class::Unknown_725C60(const Vector3 &center, float radius)
 #include <new.h>
 
 // (inline in 0x725E70, twice: room for one more element)
-static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAME 1 [buffer]: what 0x725E70 passes
+static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAME 3 agree qwen+sonnet [buffer]: what 0x725E70 passes
 {
 	int count = buffer->Count + 1;
 	if (count >= buffer->Unknown04) {
@@ -198,7 +198,7 @@ void UnknownB02C90Class::Unknown_08()
 #include "strtok_r.h"
 #include <stdio.h>
 
-void Unknown_831950(Matrix3D &transform, const char *text);	// 0x831950 (cdecl; a Matrix3D from a Mount line's text)  // NAME 1 [transform, text]: what 0x7251C0 passes
+void Parse_Matrix(Matrix3D &transform, const char *text);	// 0x831950 (cdecl; a Matrix3D from a Mount line's text)  // NAME 3 agree qwen+sonnet [transform 1 neutral, text 1 neutral]; was Unknown_831950: what 0x7251C0 passes
 
 // 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
 void UnknownB02C90Class::Unknown_04(int base_asset)
@@ -230,7 +230,7 @@ void UnknownB02C90Class::Unknown_04(int base_asset)
 						element.Bone = atol(token);
 						break;
 					case 1:
-						Unknown_831950(transform, token);
+						Parse_Matrix(transform, token);
 						break;
 					case 2:
 						element.Unknown34 = (atol(token) != 0);

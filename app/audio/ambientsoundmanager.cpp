@@ -9,7 +9,7 @@
 #include "..\..\wwmath\wwmath.h"
 #include "soundlib.h"
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 
 // @0x433D00
 AmbientSoundManagerClass::AmbientSoundManagerClass(int num_channels) :
@@ -371,11 +371,11 @@ void AmbientSoundManagerClass::Play_Ambient_Sounds(int channel, int fade_out, in
 	}
 	for (std::vector<RandomSoundStruct *>::iterator random = RandomSounds[CurrentChannel].begin(); random != RandomSounds[CurrentChannel].end(); random++) {
 		RandomSoundStruct *sound = *random;
-		sound->NextTime = Unknown_BDBB84(sound->MinDelay, sound->MaxDelay) + time;
+		sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
 	for (std::vector<RandomSound3DStruct *>::iterator random3d = RandomSounds3D[CurrentChannel].begin(); random3d != RandomSounds3D[CurrentChannel].end(); random3d++) {
 		RandomSound3DStruct *sound = *random3d;
-		sound->NextTime = Unknown_BDBB84(sound->MinDelay, sound->MaxDelay) + time;
+		sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
 	}
 }
 
@@ -422,7 +422,7 @@ void AmbientSoundManagerClass::Update(int time, const Matrix3D &tm)
 				AudibleSoundClass *playing = SoundLibrary::Play_3D_Sound(sound->Name.c_str(), tm, 1, 1.0f);
 				PlayingSounds.push_back(playing);
 			}
-			sound->NextTime = Unknown_BDBB84(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
 		}
 	}
 
@@ -438,7 +438,7 @@ void AmbientSoundManagerClass::Update(int time, const Matrix3D &tm)
 
 			FAIL_IF(sound->RenderObj == NULL) return;
 			Sound3DClass *playing = SoundLibrary::Play_3D_Sound(sound->Name.c_str(), sound->RenderObj->Get_Bone_Transform(sound->BoneIndex), 1, 1.0f);
-			sound->NextTime = Unknown_BDBB84(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
 			PlayingSounds.push_back(playing);
 		}
 	}
@@ -463,7 +463,7 @@ void AmbientSoundManagerClass::Update(int time)
 				playing->Set_Pan(WWMath::Random_Float(sound->MinPan, sound->MaxPan));
 				PlayingSounds.push_back(playing);
 			}
-			sound->NextTime = Unknown_BDBB84(sound->MinDelay, sound->MaxDelay) + time;
+			sound->NextTime = TheRandom(sound->MinDelay, sound->MaxDelay) + time;
 		}
 	}
 }

@@ -9,7 +9,7 @@ CameraModule79C4A0Class::CameraModule79C4A0Class(SpaceClientClass *client) :
 	CameraModuleClass(client),
 	Unknown08(true),
 	Unknown38(0.0f),
-	Unknown3C(0),
+	Axis(0),
 	StartTime(0)
 {
 }
@@ -26,7 +26,7 @@ void CameraModule79C4A0Class::Update_Camera(Vector3 *des_pos, Quaternion *des_qu
 {
 	float angle = (float)(unsigned)(Client->Unknown10BC - StartTime) * Unknown38;
 	Matrix3D tm = Unknown08;
-	switch (Unknown3C) {
+	switch (Axis) {
 		case 0:
 			tm.Rotate_Y(angle);
 			break;

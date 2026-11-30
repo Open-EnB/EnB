@@ -200,7 +200,7 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 		G_ASSERT(chat_win->BRBone);
 	}
 	Unknown_A4();
-	ChatHistory->Unknown_67D660(count);
+	ChatHistory->Set_Level(count);
 	for (unsigned int index = 0; true; ) {
 
 		const Unknown67D430EntryStruct &entry = ChatHistory->Unknown_67D980(index++, &window);

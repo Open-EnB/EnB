@@ -424,12 +424,12 @@ void UIManuClass::Unknown_54()
 		row.OnButton = Create_Tech_Level_Button(level + 0x20, name, level, false);
 		row.OnButton->Enable(true);
 		row.OnButton->Unknown_8C(false);
-		row.OnButton->Unknown_7E8030(false);
+		row.OnButton->Set_Checked(false);
 		_snprintf(name, 32, "T_LEV_OFF_%02d", level);
 		row.OffGadget = Create_Tech_Level_Button(level + 0x2A, name, level, true);
 		row.OffGadget->Enable(false);
 		row.OffGadget->Unknown_8C(true);
-		row.OffGadget->Unknown_7E8030(false);
+		row.OffGadget->Set_Checked(false);
 	}
 
 	((ControlKeyListClass *)Unknown4C)->Add(KernelEventClass(0x1B), (void *)1);
@@ -1753,7 +1753,7 @@ void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 
 
 		G_ASSERT(source != USER_INPUT);
-		TechLevelFilters[tech_level - 1].OnButton->Unknown_7E8030(on);
+		TechLevelFilters[tech_level - 1].OnButton->Set_Checked(on);
 	} if (source == USER_INPUT) {
 		unsigned int bit = 1 << (tech_level - 1);
 		ClientClass *client = (ClientClass *)Client;
@@ -1762,9 +1762,9 @@ void UIManuClass::Set_Tech_Level_Filter(int tech_level, bool on, int source)
 		FilterRequestCount++; if (FilterRequestCount > MaxFilterRequests) {
 			Unknown_5B6D30();
 			Update_Filter_Buttons(); } } if (!on) {
-		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Unknown_7E8030(false);
+		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(false);
 	} else {
-		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Unknown_7E8030(Unknown_All_Levels_Checked());
+		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(Unknown_All_Levels_Checked());
 	}
 }
 
@@ -1806,10 +1806,10 @@ void UIManuClass::Unknown_5B6A80(bool on, int source)
 
 
 		G_ASSERT(source != USER_INPUT);
-		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Unknown_7E8030(on);
+		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(on);
 	}
 	for (int i = 0; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1; i++) {
-		TechLevelFilters[i].OnButton->Unknown_7E8030(on);
+		TechLevelFilters[i].OnButton->Set_Checked(on);
 	}
 }
 

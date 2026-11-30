@@ -126,8 +126,8 @@ void UIFriendsClass::Unknown_54()
 			_snprintf(name, sizeof(name), "check%02d", i);
 			CheckButtons[i] = Add_Check_Button(i + 10, name, NULL);
 		}
-		CheckButtons[0]->Unknown_7E8030(!RestrictedStatus);
-		CheckButtons[1]->Unknown_7E8030(RestrictedStatus);
+		CheckButtons[0]->Set_Checked(!RestrictedStatus);
+		CheckButtons[1]->Set_Checked(RestrictedStatus);
 		Slider = Add_Slider(0x15, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
 		Unknown0B0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
@@ -232,8 +232,8 @@ bool UIFriendsClass::Process_Input(int key)
 			return(true);
 		case 10:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			CheckButtons[0]->Unknown_7E8030(true);
-			CheckButtons[1]->Unknown_7E8030(false);
+			CheckButtons[0]->Set_Checked(true);
+			CheckButtons[1]->Set_Checked(false);
 			if (RestrictedStatus) {
 				RestrictedStatus = false;
 				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));
@@ -241,8 +241,8 @@ bool UIFriendsClass::Process_Input(int key)
 			return(true);
 		case 11:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			CheckButtons[0]->Unknown_7E8030(false);
-			CheckButtons[1]->Unknown_7E8030(true);
+			CheckButtons[0]->Set_Checked(false);
+			CheckButtons[1]->Set_Checked(true);
 			if (!RestrictedStatus) {
 				RestrictedStatus = true;
 				int id = ((ClientClass *)Client)->Unknown1138; ((ClientClass *)Client)->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));

@@ -176,7 +176,7 @@ bool SettingsStoreClass::Unknown_7CA570(int id)
 }
 
 // @0x7CA5C0
-bool SettingsStoreClass::Unknown_7CA5C0(int id, RenderObjClass *object, const char *url)
+bool SettingsStoreClass::Open_Browser(int id, RenderObjClass *object, const char *url)
 {
 	if (id < BROWSER_COUNT) {
 		int width;

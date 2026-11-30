@@ -18,7 +18,7 @@ ChatHistoryClass::~ChatHistoryClass()
 	Entries = NULL;
 }
 
-void ChatHistoryClass::Unknown_67D660(int level)
+void ChatHistoryClass::Set_Level(int level)
 {
 	Level = level;
 	int max = level - 1;

@@ -13,18 +13,18 @@ extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet; was Unknown_
 Matrix3D Unknown_82ECB0(const Vector3 &dir, const Vector3 &pos);	// 0x82ECB0 (a frame along dir at pos; its file is unknown)  // NAME 1 [dir, pos]: what the placements pass
 
 // 0x7979A0
-CameraController02Class::CameraController02Class(SpaceClientClass *client) :
+WarpCameraControllerClass::WarpCameraControllerClass(SpaceClientClass *client) :
 	CameraControllerClass(client),
 	Unknown0C(NULL),
 	Unknown10(0),
 	Unknown14(-1),
 	Unknown18(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // 0x797A90
-CameraController02Class::~CameraController02Class()
+WarpCameraControllerClass::~WarpCameraControllerClass()
 {
 	if (Unknown0C) {
 		delete Unknown0C;
@@ -33,7 +33,7 @@ CameraController02Class::~CameraController02Class()
 }
 
 // 0x797B10
-void CameraController02Class::Start()
+void WarpCameraControllerClass::Start()
 {
 	Unknown10 = 0;
 	Unknown_7981B0();
@@ -41,7 +41,7 @@ void CameraController02Class::Start()
 }
 
 // 0x797B50
-void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
+void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	float range = CameraManagerClass::Unknown_79B6B0();
 	switch (Unknown10) {
@@ -154,7 +154,7 @@ void CameraController02Class::Unknown_08(Vector3 *pos, Quaternion *rot, int *mod
 }
 
 // 0x798130
-void CameraController02Class::Stop()
+void WarpCameraControllerClass::Stop()
 {
 	switch (Unknown10) {
 		case 0:
@@ -177,7 +177,7 @@ void CameraController02Class::Stop()
 
 // NOT EXACT: 0x7981B0 (every instruction is the client's once stack offsets are masked, and every row of both matrix products sums (M2Z + M1Y) + M0X as the client; row 2 of frame * one loads M22 / M21 before one.Z / one.Y where the client loads the vector first, a commutative operand order only)
 // 0x7981B0
-void CameraController02Class::Unknown_7981B0()
+void WarpCameraControllerClass::Unknown_7981B0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
 	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
@@ -206,18 +206,18 @@ void CameraController02Class::Unknown_7981B0()
 	Vector3 second = frame * two;
 	Vector3 camera = Client->CameraManager->Position;
 	if ((first - camera).Length2() < (second - camera).Length2()) {
-		((CameraModule79C8E0Class *)Unknown0C)->Position = first;
+		((WarpCameraModuleClass *)Unknown0C)->Position = first;
 	} else {
-		((CameraModule79C8E0Class *)Unknown0C)->Position = second;
+		((WarpCameraModuleClass *)Unknown0C)->Position = second;
 	}
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
 
 
 // 0x798570
-void CameraController02Class::Unknown_798570()
+void WarpCameraControllerClass::Unknown_798570()
 {
 	float range = CameraManagerClass::Unknown_79B6B0();
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
@@ -238,15 +238,15 @@ void CameraController02Class::Unknown_798570()
 	offset.Scale(Vector3(1.0f, 2.0f, 2.0f));
 
 	Matrix3D frame = Unknown_82ECB0(tm.Get_X_Vector(), tm.Get_Translation());
-	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
+	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 }
 
 
 // 0x7987F0
-void CameraController02Class::Unknown_7987F0()
+void WarpCameraControllerClass::Unknown_7987F0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
 	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
@@ -269,9 +269,9 @@ void CameraController02Class::Unknown_7987F0()
 	offset.Scale(Vector3(1.0f, 1.25f, 1.25f));
 
 	Matrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());
-	((CameraModule79C8E0Class *)Unknown0C)->Position = frame * offset;
-	((CameraModule79C8E0Class *)Unknown0C)->Unknown14 = true;
-	((CameraModule79C8E0Class *)Unknown0C)->TargetID = Client->AvatarID;
+	((WarpCameraModuleClass *)Unknown0C)->Position = frame * offset;
+	((WarpCameraModuleClass *)Unknown0C)->Unknown14 = true;
+	((WarpCameraModuleClass *)Unknown0C)->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
 }

@@ -82,9 +82,9 @@ void ManagedFontClass::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *ob
 		copy.Text = split.Get(i);
 		FontSys *style = new FontSys(copy, Id, 0);
 		style->ShowDelay = (int)((i * def->TimeSpacing + def->Wait) * 1000.0f);
-		style->Unknown47C.Y += i * def->Spacing * font_height;
-		style->Unknown470 = style->Unknown47C;
-		style->Unknown454 = WWMath::Max(style->Unknown47C.Y, lines_height - box_height + style->Unknown47C.Y);
+		style->Position.Y += i * def->Spacing * font_height;
+		style->Unknown470 = style->Position;
+		style->Unknown454 = WWMath::Max(style->Position.Y, lines_height - box_height + style->Position.Y);
 		style->LineCount = count;
 		style->CurrentLine = i + 1;
 		Add_Style(style);
@@ -153,14 +153,14 @@ void ManagedFontClass::Unknown_6D07D0(int unknown)
 void ManagedFontClass::Unknown_6D0890()
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
-		style->second->Unknown_6D5D40();
+		style->second->Reset_Effects();
 	}
 }
 
 void ManagedFontClass::Unknown_All_Styles(int index, float time)
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
-		style->second->Unknown_6CD950(index, time);
+		style->second->Trigger_Effect(index, time);
 	}
 }
 
@@ -194,8 +194,8 @@ void ManagedFontClass::Unknown_6D0A70(const char *name, const char *text)
 void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 {
 	FontSys *style = Get_Style(name);
-	style->Unknown494.Color.X = color.X; style->Unknown494.Color.Y = color.Y; style->Unknown494.Color.Z = color.Z;
-	FontStyleColorStruct *c = &style->Unknown494; style->Unknown4A4.Color.X = c->Color.X; style->Unknown4A4.Color.Y = c->Color.Y; style->Unknown4A4.Color.Z = c->Color.Z; style->Unknown4A4.Unknown0C = c->Unknown0C;
+	style->CurrentColor.Color.X = color.X; style->CurrentColor.Color.Y = color.Y; style->CurrentColor.Color.Z = color.Z;
+	FontStyleColorStruct *c = &style->CurrentColor; style->Unknown4A4.Color.X = c->Color.X; style->Unknown4A4.Color.Y = c->Color.Y; style->Unknown4A4.Color.Z = c->Color.Z; style->Unknown4A4.Unknown0C = c->Unknown0C;
 }
 #pragma inline_depth()
 // 0x6D10B0 (exact with the colour typed as floats: the client copies the three dwords)

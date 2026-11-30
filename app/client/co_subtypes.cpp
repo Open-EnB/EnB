@@ -39,7 +39,7 @@ void Unknown70E5A0Class::Unknown_14(UnknownB02C90Class *parent, int slot, int ch
 {
 	ClientObjectClass *owner = (ClientObjectClass *)parent->Unknown04;
 	ParentID = owner->GameID;
-	Bone = owner->Unknown_725A90(slot);
+	Bone = owner->Get_Bone(slot);
 	owner->RenderObject->Capture_Bone(Bone);
 }
 

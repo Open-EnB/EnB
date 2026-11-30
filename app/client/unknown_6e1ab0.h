@@ -30,9 +30,9 @@ public:
 	// ~Unknown6E1AB0Class(): implicit														// 0x6DFA10 (inline: line2d.obj's copy, which 0x6E1F30 calls)
 
 	virtual int Class_ID() const { return 0x10009; }										// 0x6DF960 (line2d.obj's copy, shared by both tables)  // NAME 2: E&B's class id
-	virtual void Set_Color(const Vector4 &color);											// 0x6E21D0 (slot 122: the four vertices' color)  // NAME 1: what it does
-	virtual void Set_Size(const Vector2 &size);											// 0x6E20A0 (slot 123: vertices 1-3 moved by the size, clamped to 0..1)  // NAME 1: what it does
-	virtual void Set_Screen_Position(const Vector2 &position);								// 0x6E1F60 (slot 124)  // NAME 1: what it does
+	virtual void Set_Color(const Vector4 &color);											// 0x6E21D0 (slot 122: the four vertices' color)  // NAME 3 agree qwen+sonnet: what it does
+	virtual void Set_Size(const Vector2 &size);											// 0x6E20A0 (slot 123: vertices 1-3 moved by the size, clamped to 0..1)  // NAME 3 agree qwen+sonnet: what it does
+	virtual void Set_Screen_Position(const Vector2 &position);								// 0x6E1F60 (slot 124)  // NAME 3 agree qwen+sonnet: what it does
 };
 
 #endif

@@ -160,7 +160,7 @@ bool GutterDataClass::Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 	if (added) {
 		if (ClickIndicator) {
 			LocalInterfaceSort sort((InterfaceSceneClass *)scene.Peek(), false);
-			ClickIndicator->Unknown_6B3ED0(scene);
+			ClickIndicator->Add_To_Scene(scene);
 		}
 		return(true);
 	}
@@ -172,7 +172,7 @@ bool GutterDataClass::Remove_From_Scene()
 {
 	Remove_Labels();
 	if (ClickIndicator) {
-		ClickIndicator->Unknown_6B4400();
+		ClickIndicator->Remove_From_Scene();
 	}
 	return(RadarIconDataClass::Remove_From_Scene());
 }
@@ -362,7 +362,7 @@ bool GutterDataClass::Set_Click_Indicator(bool turn_on, UIViewClass *view)
 
 		FAIL_IF(!view) return(false);
 		ClickIndicator = new UserClickIndicatorClass;
-		if (!ClickIndicator->Unknown_6B3D00(view)) {
+		if (!ClickIndicator->Initialize(view)) {
 			Set_Click_Indicator(false, NULL);
 			return(false);
 		}
@@ -483,7 +483,7 @@ void GutterDataClass::Update_Labels()
 		label_pos.Y = (float)(label_pos.Y * -480.0f) + 240.0f;
 		NameLabel->Unknown_6D5B10(width, height);
 		float lines = 2.0f;
-		if (GuildLabel->Unknown300) {
+		if (GuildLabel->SoundEnabled) {
 			lines = 3.0f;
 		}
 		float needed = lines * height;

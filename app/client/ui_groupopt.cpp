@@ -254,7 +254,7 @@ bool UIGroupOptClass::Process_Input(int key)
 			bool checked = Is_Checked(CheckButtons[2]);
 			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 4, checked));
 			if (checked) {
-				CheckButtons[3]->Unknown_7E8030(false);
+				CheckButtons[3]->Set_Checked(false);
 			}
 			return(true);
 		}
@@ -263,7 +263,7 @@ bool UIGroupOptClass::Process_Input(int key)
 			bool checked = Is_Checked(CheckButtons[3]);
 			((ClientClass *)Client)->Send_Packet(&OptionPacketClass(game_id = ((ClientClass *)Client)->AvatarID, 5, checked));
 			if (checked) {
-				CheckButtons[2]->Unknown_7E8030(false);
+				CheckButtons[2]->Set_Checked(false);
 			}
 			return(true);
 		}
@@ -416,10 +416,10 @@ void UIGroupOptClass::Update_From_Group_Info()
 	if (group && group->Unknown70) {
 		Unknown0A0 = group->LookingForGroup.Value;
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
-		CheckButtons[0]->Unknown_7E8030(group->AllowGroupInvite.Value);
-		CheckButtons[1]->Unknown_7E8030(group->ForceAutoSplit.Value);
-		CheckButtons[2]->Unknown_7E8030(group->RestrictedLootingRights.Value);
-		CheckButtons[3]->Unknown_7E8030(group->AutoReleaseLootingRestrictions.Value);
+		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);
+		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Value);
+		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Value);
+		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Value);
 	}
 }
 

@@ -24,7 +24,7 @@ TractorCameraControllerClass::TractorCameraControllerClass(SpaceClientClass *cli
 	TargetID(0),
 	Phase(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x797410

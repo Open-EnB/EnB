@@ -153,7 +153,7 @@ void OptionFontInterface::Unknown_54()
 			if (first.Unknown98 != fontDatabase->Get_Unknown98(name)) break;
 			same = true;
 		}
-		SameCheck->Unknown_7E8030(same);
+		SameCheck->Set_Checked(same);
 		if (FontNames.size() <= 1) {
 			SameCheck->Enable(false);
 			SameCheck->Unknown_8C(true);

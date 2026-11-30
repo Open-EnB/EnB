@@ -123,7 +123,7 @@ void ENBSceneClass::Unknown_75F690(const Vector3 &sun, const Vector3 &camera)
 {
 	RefMultiListIterator<RenderObjClass> it(&UnknownA8);
 	for (it.First(); !it.Is_Done(); it.Next()) {
-		Unknown_75B8F0(it.Peek_Obj(), sun, camera);
+		Update_Planet_Phase_From_Sun(it.Peek_Obj(), sun, camera);
 	}
 }
 

@@ -30,7 +30,7 @@ public:
 	void Add_Pass(const RefCountPtr<MaterialPassClass> &pass, bool flag);	// 0x6BB8E0 (the pass and its flag onto the list's front; eff_pass.cpp's Unknown_18)  // NAME 3 agree qwen+sonnet [pass 1 neutral, flag 1 neutral]; was Unknown_6BB8E0: what Unknown_18 passes
 	void Remove_Pass(const RefCountPtr<MaterialPassClass> &pass);			// 0x6BBA20 (the pass's first entry off the list; eff_pass.cpp's Unknown_20)  // NAME 3 agree qwen+sonnet [pass 1 neutral]; was Unknown_6BBA20: what Unknown_20 passes
 
-	std::list<UnknownB007A4PassStruct> Passes;	// +0x04  // NAME 2: what it holds
+	std::list<UnknownB007A4PassStruct> PassList;	// +0x04  // NAME 3 agree qwen+sonnet; was Passes: what it holds
 };
 
 #endif

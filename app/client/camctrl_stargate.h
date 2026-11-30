@@ -18,7 +18,7 @@ public:
 	virtual void Stop();							// +0x0C 0x795C60  // NAME 5: thunk order confirmed, binary.md 5.11
 	void Place_Camera(bool phase);						// 0x795C80 (places the module for the phase)  // NAME 3 agree qwen+sonnet [phase 3 agree]; was Unknown_795C80: what the callers pass
 
-	CameraModule79C8E0Class *Unknown0C;					// +0x0C (0x79C8E0's module)
+	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)
 	int Unknown14;										// +0x14 (the phase, 0 or 1)
 	int Unknown18;										// +0x18

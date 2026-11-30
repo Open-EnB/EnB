@@ -21,7 +21,7 @@ static float Default_Speed = 0.4f;				// NAME 3 agree qwen+sonnet; was Unknown_B
 static float Default_Lead = 1000.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF4: neutral (D10): EnterLead / ExitLead default
 static float Default_Angle = 90.0f;			// NAME 3 agree qwen+sonnet; was Unknown_B04AF8: neutral (D10): Angle default (degrees)
 static float Default_Radius = 1.5f;				// NAME 3 agree qwen+sonnet; was Unknown_B04AFC: neutral (D10): Radius default
-static inline void Unknown_Dock_Set14(CameraModule79C8E0Class *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(CameraModule79C8E0Class *m, int id) { m->TargetID = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
+static inline void Unknown_Dock_Set14(WarpCameraModuleClass *m) { m->Unknown14 = true; } static inline void Unknown_Dock_Set18(WarpCameraModuleClass *m, int id) { m->TargetID = id; }	// NAME 1: neutral (D10): 0x792750's module setters (inline layers: the client's eax / ecx / eax at the +0x18 store, D16)
 // The 3x3 part of tm applied to v (0x792750's form: inline, rows built right to left, no translation)
 inline Vector3 Unknown_Rotate(const Matrix3D &tm, const Vector3 &v)	// NAME 1: neutral (D10)
 {
@@ -36,7 +36,7 @@ DockCameraControllerClass::DockCameraControllerClass(SpaceClientClass *client) :
 	Unknown14(false),
 	Duration(0)
 {
-	Unknown0C = new CameraModule79C8E0Class(Client);
+	Unknown0C = new WarpCameraModuleClass(Client);
 }
 
 // @0x7924E0
@@ -268,7 +268,7 @@ void DockCameraControllerClass::Unknown_792750()
 	Vector3 offset(lead, c * radius * scale, s * radius * scale);
 	Matrix3D tm;
 	tm.Obj_Look_At(start, end, 0.0f);
-	Vector3 position = tm * offset; { CameraModule79C8E0Class *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
+	Vector3 position = tm * offset; { WarpCameraModuleClass *module = Unknown0C; module->Position.X = position.X; module->Position.Y = position.Y; module->Position.Z = position.Z; }
 	Unknown_Dock_Set14(Unknown0C);
 	Unknown_Dock_Set18(Unknown0C, Client->AvatarID);
 	Unknown0C->Start();

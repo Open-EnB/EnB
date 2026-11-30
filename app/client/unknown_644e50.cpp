@@ -61,7 +61,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
-// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Environment_Ambient 0x762940) from the room's lights.
+// intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
 
 #include "unknown_761c80.h"
@@ -72,15 +72,15 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (c
 class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	void Unknown_78B570(bool b);						// 0x78B570  // NAME 1 [b]: neutral
+	void Set_Sequential(bool b);						// 0x78B570  // NAME 3 agree qwen+sonnet [b 1 neutral]; was Unknown_78B570: neutral
 
 	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
-	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 1 [anim, min, max, model, motion]: as unknown_78a910.cpp's
+	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
 	char Unknown384[0x3B9 - 0x384];					// +0x384
 	bool Sequential;									// +0x3B9 (0x642740: the INI's 'Sequential')	// NAME 3 agree qwen+sonnet; was Unknown3B9
-	char Unknown3BA[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)
+	char HasWalkPoints[0x3E4 - 0x3BA];					// +0x3BA (0x3E4 bytes: 0x642740's new)	// NAME 3 agree qwen+sonnet; was Unknown3BA
 };
 #include "sbase_info.h"
 // The four rooms (the constructor's index): the key 0x698730 looks up (0xB8A870), the room's model part (0xB8A880),
@@ -92,7 +92,7 @@ public:
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-extern RandomClass Unknown_BDBB84; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random]; was Unknown_BDB1C0: 0xBDB1C0, as camctrl_dock.cpp's
+extern RandomClass TheRandom; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random, TheRandom]; was Unknown_BDBB84: 0xBDB1C0, as camctrl_dock.cpp's / was Unknown_BDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)
@@ -108,7 +108,7 @@ extern RandomClass Unknown_BDBB84; extern Random4Class The_Camera_Random;	// NAM
 // What 0x634140 news for the starbase interface's +0x1F8 (0xA4 bytes, constructor 0x644F80 with the space client, table
 // 0xAF84CC, its other sides 0xAF84C0 / 0xAF84B4): the symbol chat menu ('fc_symbolchat.ini'; SYMBOL_CHAT_WINDOW with one
 // SYMBOL_CHAT_SECTION, an option a row: Cancel, Chat, Trade, Group Invite); interim placement in this file, D137
-struct UIStarbaseSymbolChatOptionStruct	// NAME 1: neutral (D10): a row of the menu (0x0C bytes: 0x645510 news it)
+struct UIStarbaseSymbolChatOptionStruct	// NAME 3 agree qwen+sonnet: neutral (D10): a row of the menu (0x0C bytes: 0x645510 news it)
 {
 	UIStarbaseSymbolChatOptionStruct();								// 0x644E50 (uncalled out of line: 0x645510 inlines it)
 	~UIStarbaseSymbolChatOptionStruct();				// 0x644E70
@@ -183,7 +183,7 @@ UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) 
 	Gadget->Set_Sort_Order(-1);
 }
 
-// The options removed through Unknown_645A60, as the chat reply list's destructor 0x56E5A0
+// The options removed through Remove_Options, as the chat reply list's destructor 0x56E5A0
 // 0x6452C0
 UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 {
@@ -191,7 +191,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 		InterfaceClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
-	Unknown_645A60();
+	Remove_Options();
 
 
 
@@ -218,7 +218,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 
 // 0x645510 (the four options made, those the player cannot use greyed; the loop's bound is i < 5: cmp esi, 5 / jl)
 // 0x645510
-void UIStarbaseUnknown1F8Class::Unknown_645510()
+void UIStarbaseUnknown1F8Class::Create_Options()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *client = ((LineDisplayClientClass *)Client)->As_Space_Client();
@@ -266,7 +266,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645510()
 }
 
 // 0x645A60
-void UIStarbaseUnknown1F8Class::Unknown_645A60()
+void UIStarbaseUnknown1F8Class::Remove_Options()
 {
 	for (std::vector<UIStarbaseSymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIStarbaseSymbolChatOptionStruct *option = *it;
@@ -323,11 +323,11 @@ void UIStarbaseUnknown1F8Class::Unknown_645CC0()
 
 
 // 0x645CE0
-void UIStarbaseUnknown1F8Class::Unknown_645CE0()
+void UIStarbaseUnknown1F8Class::Rebuild_Options()
 {
 	if (!Active) {
-		Unknown_645A60();
-		Unknown_645510();
+		Remove_Options();
+		Create_Options();
 	}
 }
 

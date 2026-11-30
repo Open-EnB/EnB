@@ -167,7 +167,7 @@ template<> int DeltaTemplateClass<bool>::UnknownGlobal = 0;
 
 // postate.cpp and extrap.cpp are in app.lib and define every state node: nothing stands in here
 #include "..\..\..\app\client\postate.h"
-// UnknownB02C90Class::BufferStruct::Insert (0x725E70) and Unknown_725AD0 (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
+// UnknownB02C90Class::BufferStruct::Insert (0x725E70) and Get_World_Transform (0x725AD0) are unknown_725050.cpp's real ones (run 2026-11-21)
 
 // ------------------------------------------------------------------------- the aux-data roots' decode (AUX_DATA 27 / 28)
 

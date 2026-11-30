@@ -55,10 +55,10 @@ public:
 	virtual void Activate();							// +0x58 0x645B20 (opened at the pointer, 'fontclick.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x645C50	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x645C80 (an option chosen: kept in +0x84)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	void Unknown_645510();								// 0x645510 (the four options made, those the player cannot use greyed)
-	void Unknown_645A60();								// 0x645A60 (the options removed)
+	void Create_Options();								// 0x645510 (the four options made, those the player cannot use greyed)	// NAME 3 agree qwen+sonnet; was Unknown_645510
+	void Remove_Options();								// 0x645A60 (the options removed)	// NAME 3 agree qwen+sonnet; was Unknown_645A60
 	void Unknown_645CC0();								// 0x645CC0 (empty; no caller)
-	void Unknown_645CE0();								// 0x645CE0 (the options rebuilt unless open; the starbase interface's 0x63B630)
+	void Rebuild_Options();								// 0x645CE0 (the options rebuilt unless open; the starbase interface's 0x63B630)	// NAME 3 agree qwen+sonnet; was Unknown_645CE0
 	int Unknown_645DC0();								// 0x645DC0 (the chosen option, cleared; the starbase interface's 0x63DFE0)
 	int Unknown84;										// +0x84 (the chosen option: 0x645C80)
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)

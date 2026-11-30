@@ -28,7 +28,7 @@ void Unknown_75B7B0(RenderObjClass *obj, float phase)
 
 // NOT EXACT: functional (D64), 0.83: the x87 order of the cross product's length and the dot product (WE5)
 // @0x75B8F0
-void Unknown_75B8F0(RenderObjClass *obj, const Vector3 &sun, const Vector3 &camera)
+void Update_Planet_Phase_From_Sun(RenderObjClass *obj, const Vector3 &sun, const Vector3 &camera)
 {
 	if (obj) {
 		StringClass name(obj->Get_Name(), true);

@@ -14,31 +14,31 @@
 #include "..\packets\pkaction.h"
 #include "..\packets\pkinventorymove.h"
 #include <list>
-static int Unknown_BE7CF0;	// 0xBE7CF0: robots made (every fifth gets the attack action)  // NAME 1: neutral (D10)
+static int Robot_Count;	// 0xBE7CF0: robots made (every fifth gets the attack action)  // NAME 3 agree qwen+sonnet; was Unknown_BE7CF0: neutral (D10)
 
 // Turn left, right or level, 4-10 s (vtable 0xB02C74, 0xC bytes)
-class UnknownB02C74Class : public UnknownB02C78ActionClass  // NAME 1: neutral (D10), its vtable's
+class TurnActionClass : public UnknownB02C78ActionClass  // NAME 3 agree qwen+sonnet; was UnknownB02C74Class: neutral (D10), its vtable's
 {
 public:
-	UnknownB02C74Class() : Turn(0) {}
+	TurnActionClass() : Turn(0) {}
 	virtual bool Execute(SpaceClientClass *client);				// 0x723E00
 	int Turn;											// +0x08 -1, 0 or 1  // NAME 2: TurnPacketClass's sign
 };
 
 // Tilt up, down or level, 6-10 s (vtable 0xB02C70, 0xC bytes)
-class UnknownB02C70Class : public UnknownB02C78ActionClass  // NAME 1: neutral (D10), its vtable's
+class TiltActionClass : public UnknownB02C78ActionClass  // NAME 3 agree qwen+sonnet; was UnknownB02C70Class: neutral (D10), its vtable's
 {
 public:
-	UnknownB02C70Class() : Tilt(0) {}
+	TiltActionClass() : Tilt(0) {}
 	virtual bool Execute(SpaceClientClass *client);				// 0x723F30
 	int Tilt;											// +0x08 -1, 0 or 1  // NAME 2: TiltPacketClass's sign
 };
 
 // Move, 8-10 s (vtable 0xB02C6C)
-class UnknownB02C6CClass : public UnknownB02C78ActionClass  // NAME 1: neutral (D10), its vtable's
+class MoveActionClass : public UnknownB02C78ActionClass  // NAME 3 agree qwen+sonnet; was UnknownB02C6CClass: neutral (D10), its vtable's
 {
 public:
-	UnknownB02C6CClass() {}
+	MoveActionClass() {}
 	virtual bool Execute(SpaceClientClass *client);				// 0x724060
 };
 
@@ -51,10 +51,10 @@ public:
 };
 
 // Fire everything at the target, 6-10 s (vtable 0xB02C5C)
-class UnknownB02C5CClass : public UnknownB02C78ActionClass  // NAME 1: neutral (D10), its vtable's
+class FireAllActionClass : public UnknownB02C78ActionClass  // NAME 3 agree qwen+sonnet; was UnknownB02C5CClass: neutral (D10), its vtable's
 {
 public:
-	UnknownB02C5CClass() {}
+	FireAllActionClass() {}
 	virtual bool Execute(SpaceClientClass *client);				// 0x7241F0
 };
 
@@ -80,7 +80,7 @@ class UnknownB02C64Class : public UnknownB02C78ActionClass  // NAME 1: neutral (
 public:
 	UnknownB02C64Class() {}
 	virtual bool Execute(SpaceClientClass *client);				// 0x724490
-	bool Attacked;										// +0x08 (set once ACTION 1 is sent)  // NAME 2: what it holds
+	bool HasAttacked;										// +0x08 (set once ACTION 1 is sent)  // NAME 3 agree qwen+sonnet; was Attacked: what it holds
 };
 
 // Swap two inventory slots, 15-20 s (vtable 0xB02C68)
@@ -91,12 +91,12 @@ public:
 	virtual bool Execute(SpaceClientClass *client);				// 0x7245C0
 };
 
-ClientObjectClass *Unknown_723210(SpaceClientClass *client)
+ClientObjectClass *Get_Current_Target(SpaceClientClass *client)
 {
 	return(client->MainView->Get_Target_Object());
 }
 
-void Unknown_723230(SpaceClientClass *client, ClientObjectClass *target)
+void Send_Request_Target(SpaceClientClass *client, ClientObjectClass *target)
 {
 	client->Send_Packet(&RequestTargetPacketClass(client->Get_Avatar_ID(), target->Get_Game_ID()));
 }
@@ -125,7 +125,7 @@ ClientObjectClass *Unknown_7232D0(SpaceClientClass *client)
 	return(NULL);
 }
 
-ClientObjectClass *Unknown_7234B0(SpaceClientClass *client)
+ClientObjectClass *Pick_Random_Component(SpaceClientClass *client)
 {
 	std::list<ClientObjectClass *> objects;
 	HashNodeClass<ClientObjectClass *> *scan = client->ObjectList.First_Valid();
@@ -149,24 +149,24 @@ ClientObjectClass *Unknown_7234B0(SpaceClientClass *client)
 	return(NULL);
 }
 
-UnknownB02C78Class::UnknownB02C78Class(SpaceClientClass *client) :
+ClientRobotClass::ClientRobotClass(SpaceClientClass *client) :
 	Client(client)
 {
-	Actions.push(new UnknownB02C74Class);
-	Actions.push(new UnknownB02C70Class);
-	Actions.push(new UnknownB02C6CClass);
+	Actions.push(new TurnActionClass);
+	Actions.push(new TiltActionClass);
+	Actions.push(new MoveActionClass);
 	Actions.push(new UnknownB02C68Class);
-	if ((Unknown_BE7CF0++ % 5) == 0) {
+	if ((Robot_Count++ % 5) == 0) {
 		Actions.push(new UnknownB02C64Class);
 	} else {
 		Actions.push(new UnknownB02C60Class);
-		Actions.push(new UnknownB02C5CClass);
+		Actions.push(new FireAllActionClass);
 		Actions.push(new UnknownB02C58Class);
 		Actions.push(new UnknownB02C54Class);
 	}
 }
 
-UnknownB02C78Class::~UnknownB02C78Class()
+ClientRobotClass::~ClientRobotClass()
 {
 	while (!Actions.empty()) {
 		delete Actions.top();
@@ -174,7 +174,7 @@ UnknownB02C78Class::~UnknownB02C78Class()
 	}
 }
 
-bool UnknownB02C78Class::Unknown_04()
+bool ClientRobotClass::Unknown_04()
 {
 	UnknownB02C78ActionClass *action = Actions.top();
 	while (action->Time < Client->Unknown10BC) {
@@ -189,7 +189,7 @@ bool UnknownB02C78Class::Unknown_04()
 	return(false);
 }
 
-bool UnknownB02C74Class::Execute(SpaceClientClass *client)
+bool TurnActionClass::Execute(SpaceClientClass *client)
 {
 	int turn;
 	if (Turn == 0) {
@@ -207,7 +207,7 @@ bool UnknownB02C74Class::Execute(SpaceClientClass *client)
 	return(true);
 }
 
-bool UnknownB02C70Class::Execute(SpaceClientClass *client)
+bool TiltActionClass::Execute(SpaceClientClass *client)
 {
 	int tilt;
 	if (Tilt == 0) {
@@ -225,7 +225,7 @@ bool UnknownB02C70Class::Execute(SpaceClientClass *client)
 	return(true);
 }
 
-bool UnknownB02C6CClass::Execute(SpaceClientClass *client)
+bool MoveActionClass::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(8000, 10000) + client->Unknown10BC;
 	int move = (rand() % 12) - 1;
@@ -245,17 +245,17 @@ bool UnknownB02C6CClass::Execute(SpaceClientClass *client)
 
 bool UnknownB02C60Class::Execute(SpaceClientClass *client)
 {
-	if (!Unknown_723210(client)) {
-		ClientObjectClass *target = Unknown_7232D0(client);
+	if (!Get_Current_Target(client)) {
+		ClientObjectClass *target = Unknown_7232D0(client);	// NAME 3 agree qwen+sonnet
 		if (target) {
-			Unknown_723230(client, target);
+			Send_Request_Target(client, target);
 		}
 	}
 	Time = client->Unknown10BC + 20000;
 	return(true);
 }
 
-bool UnknownB02C5CClass::Execute(SpaceClientClass *client)
+bool FireAllActionClass::Execute(SpaceClientClass *client)
 {
 	if (client->MainView->Get_Target_Object()) {
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), -1));
@@ -287,20 +287,20 @@ bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 bool UnknownB02C64Class::Execute(SpaceClientClass *client)
 {
 	Time = RandomClass()(10000, 20000) + client->Unknown10BC;
-	ClientObjectClass *target = client->MainView->Get_Target_Object();
+	ClientObjectClass *target = client->MainView->Get_Target_Object();	// NAME 3 agree qwen+sonnet
 	if (target) {
-		if (Attacked) {
+		if (HasAttacked) {
 			return(true);
 		}
 	} else {
-		target = Unknown_7234B0(client);
+		target = Pick_Random_Component(client);
 		if (!target) {
 			return(true);
 		}
 		client->Send_Packet(&RequestTargetPacketClass(client->Get_Avatar_ID(), target->Get_Game_ID()));
 	}
 	client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 1, target->Get_Game_ID(), 0));
-	Attacked = true;
+	HasAttacked = true;
 	return(true);
 }
 

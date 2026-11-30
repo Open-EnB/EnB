@@ -76,16 +76,16 @@ public:
 };
 
 // One personality file (0x188 bytes): its path, its data loaded on first use
-class Unknown_790260Class	// NAME 1: neutral (D10)
+class PersonalityEntryClass	// NAME 3 agree qwen+sonnet; was Unknown_790260Class: neutral (D10)
 {
 public:
-	Unknown_790260Class(const char *filename);		// 0x790260
-	~Unknown_790260Class();							// 0x790320
+	PersonalityEntryClass(const char *filename);		// 0x790260
+	~PersonalityEntryClass();							// 0x790320
 	PersonalityClass *Get_Data();			// 0x790360: the data, loaded (Personality00.ini when the file fails)  // NAME 3 agree qwen+sonnet; was Unknown_790360: neutral (D10)
 
 	char Filename[0x100];							// +0x000 (lower case)  // NAME 2: what it holds
 	char Name[0x40];								// +0x100 the file's name  // NAME 2: what it holds
-	char Unknown140[0x44];							// +0x140 (0x790E20 returns it; nothing here writes it)  // NAME 1: neutral (D10)
+	char Description[0x44];							// +0x140 (0x790E20 returns it; nothing here writes it)  // NAME 3 agree qwen+sonnet; was Unknown140: neutral (D10)
 	PersonalityClass *Data;						// +0x184  // NAME 2: what it holds
 };
 
@@ -96,7 +96,7 @@ class Unknown_791310Class	// NAME 1: neutral (D10)
 public:
 	Unknown_791310Class();							// 0x791310: sorts and indexes the table 0xB9DAB8
 	int Get_Phonemes(const char *text, int *phonemes, int max);	// 0x791400: the shapes, at most max (no repeats)  // NAME 3 agree qwen+sonnet; was Unknown_791400: neutral (D10)
-	int Unknown_7917B0(const char *text, const char *original, int *shapes);	// 0x7917B0: a table group (its length; 0 none)  // NAME 1: neutral (D10); original is unused, pointer type inferred from client 0x791486
+	int Unknown_7917B0(const char *text, const char *original, int *shapes);	// 0x7917B0: a table group (its length; 0 none)  // NAME 1 neutral [original 3 agree]: neutral (D10); original is unused, pointer type inferred from client 0x791486
 	int Convert_A(const char *text, char prev, int *shapes);	// 0x791880: 'a'  // NAME 3 agree qwen+sonnet; was Unknown_791880: neutral (D10)
 	int Convert_E(const char *text, char prev, int *shapes);	// 0x791970: 'e'  // NAME 3 agree qwen+sonnet; was Unknown_791970: neutral (D10)
 	int Convert_I(const char *text, char prev, int *shapes);	// 0x791B00: 'i'  // NAME 3 agree qwen+sonnet; was Unknown_791B00: neutral (D10)
@@ -112,21 +112,21 @@ class Unknown_790560Class	// NAME 1: neutral (D10)
 public:
 	Unknown_790560Class();							// 0x790560
 	~Unknown_790560Class();							// 0x790870
-	void Unknown_790960();							// 0x790960: loads the files again (appends)  // NAME 1: neutral (D10)
+	void Load_Personalities();							// 0x790960: loads the files again (appends)  // NAME 3 agree qwen+sonnet; was Unknown_790960: neutral (D10)
 	void Unknown_790C70();							// 0x790C70: deletes them  // NAME 1: neutral (D10)
-	Unknown_790260Class *Get_Entry(int index);	// 0x790D00  // NAME 3 agree qwen+sonnet; was Unknown_790D00: neutral (D10)
-	PersonalityClass *Unknown_790D40(int index);	// 0x790D40: the data  // NAME 1: neutral (D10)
-	const char *Unknown_790D90(int index);			// 0x790D90: the name  // NAME 1: neutral (D10)
-	Unknown_790260Class *Unknown_790DE0(int index);	// 0x790DE0  // NAME 1: neutral (D10)
-	const char *Unknown_790E20(int index);			// 0x790E20: +0x140  // NAME 1: neutral (D10)
-	int Unknown_790E70(const char *filename);		// 0x790E70: the index by path (-1)  // NAME 1: neutral (D10)
-	bool Unknown_790EE0(const char *filename);		// 0x790EE0: adds one  // NAME 1: neutral (D10)
+	PersonalityEntryClass *Get_Entry(int index);	// 0x790D00  // NAME 3 agree qwen+sonnet; was Unknown_790D00: neutral (D10)
+	PersonalityClass *Get_Personality(int index);	// 0x790D40: the data  // NAME 3 agree qwen+sonnet; was Unknown_790D40: neutral (D10)
+	const char *Get_Personality_Name(int index);			// 0x790D90: the name  // NAME 3 agree qwen+sonnet; was Unknown_790D90: neutral (D10)
+	PersonalityEntryClass *Unknown_790DE0(int index);	// 0x790DE0  // NAME 1: neutral (D10)
+	const char *Get_Personality_Description(int index);			// 0x790E20: +0x140  // NAME 3 agree qwen+sonnet; was Unknown_790E20: neutral (D10)
+	int Find_Personality_Index(const char *filename);		// 0x790E70: the index by path (-1)  // NAME 3 agree qwen+sonnet; was Unknown_790E70: neutral (D10)
+	bool Add_Personality(const char *filename);		// 0x790EE0: adds one  // NAME 3 agree qwen+sonnet; was Unknown_790EE0: neutral (D10)
 
-	std::vector<Unknown_790260Class *> Personalities;	// +0x00 (allocator, +0x04 first, +0x08 last, +0x0C end)  // NAME 2: what it holds
+	std::vector<PersonalityEntryClass *> Personalities;	// +0x00 (allocator, +0x04 first, +0x08 last, +0x0C end)  // NAME 2: what it holds
 	Unknown_791310Class PhonemeConverter;					// +0x10  // NAME 3 agree qwen+sonnet; was Phonemes: what it does
 };
 
 void Unknown_790940(Unknown_790560Class *manager);	// 0x790940: sets 0xBE856C  // NAME 1: neutral (D10)
-extern Unknown_790560Class *Unknown_BE856C;			// 0xBE856C  // NAME 1: neutral (D10)
+extern Unknown_790560Class *ThePersonalityManager;			// 0xBE856C  // NAME 3 agree qwen+sonnet; was Unknown_BE856C: neutral (D10)
 
 #endif

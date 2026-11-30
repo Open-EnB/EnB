@@ -8,7 +8,7 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\client\ui_mesh.h"
 
-extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as avatar.cpp's
+extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as avatar.cpp's
 
 // the rooms' section names in starbasesounds<n>.ini, by channel (0xB6F73C)
 static const char *_RoomSectionNames[StarbaseSoundManagerClass::NUM_ROOMS] = {	// NAME 3 agree qwen+sonnet: what it holds
@@ -156,7 +156,7 @@ void StarbaseSoundManagerClass::Update(int time, UIMeshClass *mesh)
 	RenderObjClass *obj = mesh->Peek_Object();
 	FAIL_IF(obj == NULL) return;
 	Matrix3D tm(1);
-	int bone = Unknown_BDBB84(0, obj->Get_Num_Bones() - 1);
+	int bone = TheRandom(0, obj->Get_Num_Bones() - 1);
 	tm = obj->Get_Bone_Transform(bone);
 	AmbientSoundManagerClass::Update(time, tm);
 }

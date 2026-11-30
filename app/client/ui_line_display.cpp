@@ -8,7 +8,7 @@
 #include "..\..\wwlib\random.h"
 #include "..\..\wwmath\vector3.h"
 #include "..\shared\auth_product.h"
-extern RandomClass Unknown_BDBB84;  // NAME 1 [Unknown_BDBB84]: neutral (D10): the random generator the fonts are picked with
+extern RandomClass TheRandom;  // NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10): the random generator the fonts are picked with
 
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1 [Unknown_BE67BC]: neutral (D10); sclient.h declares it so
@@ -129,7 +129,7 @@ EphemeralStruct::EphemeralStruct(int index, INIClass &ini) : Type(""), Text(""),
 
 std::string EphemeralStruct::Pick_Font()
 {
-	int roll = Unknown_BDBB84(0, TotalChance);
+	int roll = TheRandom(0, TotalChance);
 	for (int i = 0; i < 5; i++) {
 		if (Chance[i] > roll && FontType[i] != "") {
 			return FontType[i];

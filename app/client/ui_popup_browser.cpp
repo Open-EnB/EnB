@@ -131,9 +131,9 @@ void PopupBrowserInterface::Unknown_60()
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");
 		if (Url.length()) {
-			Unknown_7CA2D0()->Unknown_7CA5C0(BrowserID, browser, Url.c_str());
+			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, Url.c_str());
 		} else {
-			Unknown_7CA2D0()->Unknown_7CA5C0(BrowserID, browser, NULL);
+			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, NULL);
 		}
 		browser->Release_Ref();
 	}

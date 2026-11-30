@@ -8,7 +8,7 @@ class UnknownAF0DD0Class								// NAME 1: neutral (D10), vtable 0xAF0DD0
 {
 public:
 	virtual ~UnknownAF0DD0Class() {}
-	virtual void Unknown_04(int arg) = 0;				// +0x04 (_purecall in 0xAF0DD0)  // NAME 1 [arg]: neutral
+	virtual void Unknown_04(int node) = 0;				// +0x04 (_purecall in 0xAF0DD0)  // NAME 3 agree qwen+sonnet [node]; was arg: neutral
 	void Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, ClientObjectClass *object);	// 0x73FDB0  // NAME 1 [node, object]: neutral
 };
 
