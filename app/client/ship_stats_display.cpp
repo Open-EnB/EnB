@@ -15,7 +15,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0
-class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: as gadget.cpp's
+
 
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its Unknown70 set), else NULL (the name a local of its own:

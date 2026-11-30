@@ -77,7 +77,7 @@
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 #include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
-extern char *Unknown_BA8C20, *Unknown_BA8C24, *Unknown_BA8C28, *Unknown_BA8C2C, *Unknown_BA8C30, *Unknown_BA8C34, *Unknown_BA8C38, *Unknown_BA8C3C, *Unknown_BA8C40, *Unknown_BA8C44, *Unknown_BA8C48, *Unknown_BA8C4C, *Unknown_BA8C50;	// ui_option_channel.cpp's view of the chat channels' names (.data 0xBA8C20-0xBA8C50: General .. Enforcers)  // NAME 1: neutral (D10)
+
 // The chat channels the panel offers (0xB7C530: name, option, the destination's number as text), NULL-ended
 struct ChatChannelStruct	// NAME 1: neutral (D10)
 {

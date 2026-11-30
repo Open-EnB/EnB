@@ -14,8 +14,8 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
-extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
+
+
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
 static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 3 agree qwen+sonnet [chat 3 agree]: neutral (D10)

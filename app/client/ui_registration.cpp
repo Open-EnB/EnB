@@ -38,12 +38,12 @@
 #include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
-extern const int Unknown_B08C90;  // NAME 1 [Unknown_B08C90]: 0xB08C90 (textgadg.h's flags)
-extern const int Unknown_B08C94;  // NAME 1 [Unknown_B08C94]: 0xB08C94 (textgadg.h's flags)
-extern const int Unknown_B08C98;  // NAME 1 [Unknown_B08C98]: 0xB08C98 (textgadg.h's flags)
-extern const int TextGadgetFlags;  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: 0xB08C9C (textgadg.h's flags)
-extern const int Unknown_B08CA0;  // NAME 1 [Unknown_B08CA0]: 0xB08CA0 (textgadg.h's flags)
-extern const int Unknown_B08CB4;  // NAME 1 [Unknown_B08CB4]: 0xB08CB4 (textgadg.h's flags)
+
+
+
+
+
+
 static const int Unknown_BE5DC8 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08CB4;  // NAME 1 [Unknown_BE5DC8]: 0xBE5DC8
 static const int Unknown_BE5DC4 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DC4]: 0xBE5DC4
 static const int Unknown_BE5DE4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DE4]: 0xBE5DE4

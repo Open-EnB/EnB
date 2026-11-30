@@ -42,7 +42,7 @@ public:
 extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood: a RefCountPtr over a peek, Add_Ref)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 

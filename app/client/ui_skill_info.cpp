@@ -16,7 +16,7 @@
 #include "..\shared\ro_funcs.h"
 
 
-bool Unknown_496110(RenderObjClass *robj, float r, float g, float b);				// 0x496110 (ro_funcs.cpp)
+
 
 
 // A row of the window: an ability's name ('tsi01a_right') and its icon ('tsi01a_circle') (0x14 bytes; destructor 0x62CCC0)

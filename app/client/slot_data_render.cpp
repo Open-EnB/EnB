@@ -26,10 +26,10 @@ class Unknown6A90A0Interface { public: virtual void Unknown_00(); virtual void U
 #include "inv_manu_render.h"
 
 
-// ro_funcs.cpp's
-TextureClass *Unknown_4960C0(RenderObjClass *robj, int a);	// NAME 3 agree qwen+sonnet [robj, a 1 neutral, Unknown_496AE0 1 neutral, Unknown_4960C0 1 neutral]: neutral (D10) / neutral
+
+
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
-#include "ui_group.h"	// Unknown_496110 (0x496110, ro_funcs.cpp): a model's highlight
+
 
 void Unknown_6A93E0(const char *value, std::string &string);	const char *Unknown_6A9660(const char *serial_string, std::string &string);	// NAME 1: neutral (D10)
 

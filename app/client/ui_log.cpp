@@ -28,9 +28,9 @@
 
 
 
-// The text gadgets' flags 0x40 and 4 (textgadg.h's run 0xB08C90-0xB08CC4)
-extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
+
+
+
 
 // OptionManagerClass's +0x78 (the character's id, private there): read here so option.h stays as sclient.cpp's pad window needs it
 static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Character_ID: neutral (D10)

@@ -7,7 +7,7 @@
 #include "unknown_66b770.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h's
+#include "..\shared\ro_funcs.h"	// Unknown_496110 (ro_funcs.cpp): a model's highlight
 
 // The buttons Unknown_54 makes (ids 1-6): their models' names, font styles and tooltips
 static const char *Unknown_B840FC[7] = { "exit2", "button_01", "button_02", "button_03", "button_04", "button_05", NULL };	// NAME 1: neutral (D10)

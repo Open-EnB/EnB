@@ -15,9 +15,9 @@
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"
-extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
-extern const int TextGadgetFlags;			// 0xB08C9C (8)  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: neutral (D10)
-extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
+
+
+
 
 
 

@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern const int TextGadgetFlags;			// 0xB08C9C (8: textgadg.h's flags, as ui_registration.cpp declares it)  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: neutral (D10)
+
 
 // 0x5D6080
 UIPetitionPlayerEntryClass::UIPetitionPlayerEntryClass(SpaceClientClass *client, int unknown0B8) :

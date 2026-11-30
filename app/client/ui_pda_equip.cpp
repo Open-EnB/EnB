@@ -24,7 +24,7 @@
 #include "..\shared\g_assert.h"
 #include "ship_stats_display.h"
 #include "ship_equip_pip.h"
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "vector2i.h"
 static Vector2i Unknown_BE5D28(0x100, 0x100); class LineDisplayClientClass  // NAME 1: neutral (D10); what InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it); Unknown_BE5D28: 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it (NAME 1: neutral, D10)

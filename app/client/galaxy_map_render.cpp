@@ -17,7 +17,7 @@
 #include "wwmath.h"
 #include "matrix3d.h"
 
-extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
+
 #include "..\shared\ro_funcs.h"
 
 

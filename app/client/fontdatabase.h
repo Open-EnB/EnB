@@ -173,7 +173,7 @@ public:
 
 	std::hash_map<std::string, StringFileEntryStruct *> Files;				// +0x00  // NAME 2: what it holds
 };
-
+extern FontStringFilesClass *Unknown_BE67BC;							// 0xBE67BC (fontdatabase.cpp's; main_client.cpp creates it)  // NAME 1: neutral (D10)
 // One COLOR-n / EFFECT-n section of the font ini files (FontDatabaseClass::Colors / Effects; FontSys's effects
 // read them, unknown_6ca0c0.cpp, unknown_6cce60.cpp). Defined once here (audit 2026-11-29, item #2).
 struct ColorInfoStruct  // NAME 3 agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes)
