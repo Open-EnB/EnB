@@ -1532,7 +1532,7 @@ Base copy: reconstructed. Headers: 694 from reconstructed.
 | audio/bridgesounds.cpp | reconstructed | 10 | 0 | - | - | - |  |
 | client/buff_database.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | shared/callback_manager.cpp | reconstructed | 35 | 0 | - | - | - |  |
-| client/camctl.cpp | reconstructed | 21 | 0 | - | - | - |  |
+| client/camctl.cpp | reconstructed | 22 | 0 | - | - | - |  |
 | client/camctrl_dock.cpp | reconstructed | 18 | 0 | - | - | - |  |
 | client/camctrl_emote.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | client/camctrl_entersector.cpp | reconstructed | 15 | 0 | - | - | - |  |
