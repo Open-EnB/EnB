@@ -73,13 +73,13 @@ static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(CharacterViewClass *vi
 
 
 
-// The mode's screens (0x679160), declared as far as this file makes them
-class LoginInterface : public InterfaceClass	// NAME 5: the client's RTTI (ui_login.cpp's)
-{
-public:
-	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80
-	char Unknown84[0xDC - 0x84];
-};
+// The mode's screens (0x679160)
+#include "ui_login.h"	// LoginInterface (0x5ACB80)
+
+
+
+
+
 #include "ui_popupmsg.h"	// mode 0 CHARACTER_POPUP_MESSAGE: the end screen (0x5DB670)
 
 
@@ -92,12 +92,12 @@ public:
 
 
 
-class AvatarCreationInterface : public InterfaceClass	// NAME 3 agree qwen+sonnet: the client's RTTI (ui_avatr.cpp's window, mode 4), as far as this file makes it
-{
-public:
-	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (ui_avatr.cpp)  // NAME 1 [view, layer, keep]: as ui_avatr.cpp's
-	char Unknown84[0x2F8 - 0x84];
-};
+#include "ui_avatr.h"	// AvatarCreationInterface (0x553AF0): mode 4
+
+
+
+
+
 #include "ui_shard.h"	// ShardInterface (0x615A50): mode 5
 
 

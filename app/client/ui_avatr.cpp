@@ -55,25 +55,25 @@ class AABoxClass;
 
 
 
-// A gadget with its pull model (0x10 bytes, constructor 0x585920; the window's +0x160 / +0x16C / +0x180)
-class UIAvatrPullClass	// NAME 1: neutral (D10)
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950 (the window's destructor)
-	void Unknown_5859A0();								// 0x5859A0 (0x556290, once the gadget is in)
-	void Show(bool on)		// NAME 1: neutral (D10): inline (0x556630)
-	{
-		Gadget->Enable(on);
-		Gadget->Unknown_8C(!on);
-		Pull->Set_Hidden(!on);
-	}
+#include "ui_avatr.h"	// AvatarCreationInterface; through unknown_585920.h UIAvatrPullClass (0x585920), UIAvatrUnknown2ECStruct and 0x5860B0
 
-	Unknown_671300Class *Gadget;						// +0x00  // NAME 1: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('BODY_PULL' / 'HEAD_PULL', 0x556290)  // NAME 2: what 0x556290 puts there
-	bool Unknown08;										// +0x08
-	float Unknown0C;									// +0x0C (0.5)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5860B0 (unknown_585920.cpp): five blend weights from a point in 0 .. 1, written through its first argument
 // (the client's 0x5860B0 reads the pointer from its first slot and returns nothing in eax)
@@ -81,8 +81,8 @@ public:
 
 #include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
 
-void Unknown_5860B0(float *weights, Vector2 uv);		// 0x5860B0 (cdecl)  // NAME 1 [Unknown_5860B0, weights, uv]: neutral (D10)
-extern RandomClass TheRandom; void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// NAME 3 agree qwen+sonnet [robj, color, TheRandom, Unknown_496C00 1 neutral, u 1 neutral, v 1 neutral]; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's; 0x496C00 (ro_funcs: the texture's colour at u, v) / as gadget.cpp's / ro_funcs.cpp's
+#include "..\shared\ro_funcs.h"	// 0x495FD0, 0x496AE0, 0x496C00, 0x497300
+#include "..\main\unknown_4441e0.h"	// TheRandom (0xBDBB84)
 
 // The +0x8C object's +0x194 is avatar.h's AvatarClass (the view's AvatarRObj)
 
@@ -187,9 +187,9 @@ extern RandomClass TheRandom; void Unknown_496C00(RenderObjClass *robj, float u,
 
 
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, stage]; was unknown: as ui_manu.cpp's
+
+
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -264,7 +264,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC (sclient.h declares the pointer), as ui_cpit.cpp does
 
 
@@ -341,100 +341,100 @@ static UIAvatrPartStruct UIAvatrParts[50] = {	// NAME 1: neutral (D10)
 	{ "metal02", NULL },
 };
 
-// The window's +0x2DC .. +0x2F4 (seven of them, destructor 0x585BF0: 0x559F30), as far as 0x558170 reads +0x2EC
-class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10)
-{
-public:
-	~UIAvatrUnknown2ECStruct();							// 0x585BF0
-	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: what 0x559900 passes
-	void Unknown_585C90();								// 0x585C90 (the next choice: the odd ids)
-	void Unknown_585CC0();								// 0x585CC0 (the previous choice: the even ids)
-	void Set_Choice(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: neutral
-	void Unknown_585D10();								// 0x585D10 (+0x20: how many choices exist)
-	char Gadgets[0x18];								// +0x00	// NAME 3 agree qwen+sonnet; was Unknown00
-	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the choice; 0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
-	char TwoDigits[0x20 - 0x1C];						// +0x1C	// NAME 3 agree qwen+sonnet; was Unknown1C
-	int MaxChoice;	int Get_Unknown20() { return(MaxChoice); }	// +0x20 (how many head types 0x558170 picks from; 0x557290 reads it through the inline getter)  // NAME 3 agree qwen+sonnet [MaxChoice, Get_Unknown20 1 neutral]; was Unknown20: neutral (D10)
-};
-
-// The avatar creation window (ui_avatr.cpp's __FILE__), as far as this file's functions so far use it
-class AvatarCreationInterface : public InterfaceClass	// NAME 2 builder: the client's RTTI (0xB7B848: SignalBaseClass::MemberCallback<GadgetClass,AvatarCreationInterface,...>)
-{
-public:
-	AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep);	// 0x553AF0 (charview.cpp's 0x679160, mode 4: keep 0)  // NAME 1 [view, layer, keep]: neutral
-	virtual ~AvatarCreationInterface();					// 0x554B50 (0x554B20 the deleting one)
-	virtual void Unknown_60();							// +0x60 0x554D60 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x554E80 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	void Unknown_557290();								// 0x557290 (id 4)
-	void Unknown_557950(int a, bool b, bool c);			// 0x557950 (the constructor: 2, 1, 0 then 0 .. 6, 1, 0)  // NAME 1 [a, b, c]: neutral
-	void Unknown_5582A0();								// 0x5582A0 (id 1)
-	void Unknown_558D30(int dir);						// 0x558D30 (ids 0x26 / 0x27: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_558EA0(int dir);						// 0x558EA0 (ids 0x28 / 0x29: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_559010(int dir);						// 0x559010 (ids 0x12 / 0x13: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_5591E0(int dir);						// 0x5591E0 (ids 0x14 / 0x15: 1, 2)  // NAME 1 [dir]: neutral
-	void Unknown_559350();								// 0x559350 (id 0xF, before the next step)
-	void Unknown_559900();								// 0x559900 (the constructor)
-	void Unknown_55B9A0(int arg);						// 0x55B9A0 (ids 0x32 .. 0x34: 0, 1, 2)  // NAME 1 [arg]: neutral
-	void Unknown_555F60(int text);						// 0x555F60 (the palette's texture: 'text1' .. 'text7')  // NAME 1 [text]: neutral
-	void Unknown_5560E0();								// 0x5560E0 (the colour pull made)
-	void Unknown_556290();								// 0x556290 (the body and head pulls made)
-	void Unknown_556630(int tab, bool on);				// 0x556630 (a tab's gadgets and texts shown or hidden: 0 none, 1 head, 2 body)  // NAME 1 [tab, on]: neutral
-	void Unknown_556B20(int tab);						// 0x556B20 (the tab: 0 gender, 1 head, 2 body)  // NAME 1 [tab]: neutral
-	void Unknown_55A550(int a, bool random, float c, float d);	// 0x55A550 (ids 0x2E .. 0x31: +-0.05 in c or d) (0x556B20: 1, 0, 0, 0 on the head tab, 0, 0, 0, 0 on the body tab)  // NAME 1 [a, b, c, d]: neutral
-	void Unknown_55B110(int arg);						// 0x55B110 (0x556B20: 0x20, 0x2A on the body tab)  // NAME 1 [arg]: neutral
-	void Unknown_55B650();								// 0x55B650 (0x55B110, last)
-	void Unknown_55B2D0();								// 0x55B2D0 (0x556B20, the head tab)
-	void Unknown_556F80();								// 0x556F80
-	void Unknown_558170();								// 0x558170 (a random head type and scale)
-	void Unknown_558060();								// 0x558060 (a random point for the blend weights, kept at +0x164)
-	void Unknown_5571D0();								// 0x5571D0 (0x554D60's first half: the +0x1C5 flag)
-	void Unknown_5598A0();								// 0x5598A0 (the shared gadgets shown)
-	void Unknown_5598D0();								// 0x5598D0 (the shared gadgets hidden)
-	void Unknown_55A060(Vector2 uv); void Unknown_55A1F0(int arg);	// 0x55A060 (the blend weights from a point, kept at +0x164); 0x55A1F0 (0x554D60: 0 on the body tab, 1 on the head tab)  // NAME 1 [arg]: neutral
-	void Unknown_55A960();								// 0x55A960
-	void Unknown_55AE50();								// 0x55AE50 (0x5560E0, last)
-	void Update_Gender_Text();								// 0x55AFD0 (the gender text)	// NAME 5 thunk probable; was Unknown_55AFD0
-	void Unknown_55B540(int zoom);						// 0x55B540 (the head's scale: 1 smaller, 2 larger)  // NAME 1 [zoom]: neutral
-	void Unknown_55BAC0();								// 0x55BAC0
-	void Unknown_559F30();								// 0x559F30 (the destructor)
-	void Unknown_55BFB0();								// 0x55BFB0 (the height and weight texts)
-	void Unknown_55C280(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55C280 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 1 [sender]: as ui_avsel.h's
-	void Unknown_Set_Palette(const char *name);		// 0x55C350 (the texture of that name onto the model's COLOR_PALETTE: ui_avatar_cust.cpp's 0x5513E0)  // NAME 1: neutral (D10); NAME 1 [name]: neutral
-
-	UIMeshClass *Unknown084;							// +0x84 (the window's mesh)
-	int Unknown088;										// +0x88 (the tab, 0x556B20)
-	CharacterViewClass *Unknown08C;					// +0x8C
-	LoginTaskClass *Unknown090;					// +0x90 (the view's task)  // NAME 1: neutral (D10)
-	ShipPIPClass *Unknown094;					// +0x94
-	ButtonGadgetClass *Unknown098[16]; ButtonGadgetClass *Unknown0D8[19]; ButtonGadgetClass *Unknown124[15];	// +0x98 / +0xD8 / +0x124 (UIAvatrParts' gadgets, by tab)
-	UIAvatrPullClass *Unknown160;						// +0x160 (the body's pull)
-	Vector2 Unknown164;									// +0x164 (0x558060's point)
-	UIAvatrPullClass *Unknown16C;						// +0x16C (the head's pull)
-	Vector3 Unknown170;									// +0x170 (0x558170: the head's point X / Y and its scale Z, 0.5 .. +0x17C: 0x55B540; 0x67C340 / 0x67C380 take it as a Vector3, the constructor and 0x5582A0 set 0.5, 0.5, 1.0)
 
 
-	float Unknown17C;									// +0x17C
-	UIAvatrPullClass *Unknown180;						// +0x180 (the colour pull, 0x5560E0)
-	Vector2 Unknown184[7];								// +0x184 (0.5, 0.5 each; 0x67C200 fills them when the ship screen sent us back)
-	struct UIAvatrPartSel { int Part; int Metal; UIAvatrPartSel(int part, int metal) : Part(part), Metal(metal) {} };	// NAME 1: neutral (D10); the constructor's +0x1BC / +0x1C0 stores end in a scheduling barrier as an inline constructor's (0x553B94)
-	UIAvatrPartSel Unknown1BC;							// +0x1BC (0x55B110: Part 0 .. 6 from the button, Metal at +0x1C0 the +0x194 object's value for it)  // NAME 1: Part / Metal by 0x55B110
-	char Unknown1C4;									// +0x1C4
-	bool Unknown1C5;									// +0x1C5 (0x554D60)
-	bool Unknown1C6;									// +0x1C6
-	bool Unknown1C7;									// +0x1C7
-	bool Unknown1C8;									// +0x1C8
-	bool Unknown1C9;									// +0x1C9
-	char Unknown1CA[2];									// +0x1CA
-	AvatarDescriptionClass Unknown1CC;							// +0x1CC
-	bool Unknown2D8;									// +0x2D8
-	UIAvatrUnknown2ECStruct *Unknown2DC;				// +0x2DC (0x559F30 deletes the seven)
-	UIAvatrUnknown2ECStruct *Unknown2E0;				// +0x2E0
-	UIAvatrUnknown2ECStruct *Unknown2E4;				// +0x2E4
-	UIAvatrUnknown2ECStruct *Unknown2E8;				// +0x2E8
-	UIAvatrUnknown2ECStruct *Unknown2EC;				// +0x2EC (0x558170)
-	UIAvatrUnknown2ECStruct *Unknown2F0;				// +0x2F0
-	UIAvatrUnknown2ECStruct *Unknown2F4;				// +0x2F4
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEF988 over 0xAEDB58; its
 // members out of line after the window's: the destructor 0x55C4C0, 0x55C4E0, 0x55C500, 0x55C520, 0x55C5A0 and the

@@ -33,7 +33,7 @@
 
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -43,7 +43,7 @@ extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknow
 
 
 
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	// 0x496730 (ro_funcs.cpp, cdecl; the constructor passes the gutter, 0x20, 0)  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral]: what the constructor passes
+#include "..\shared\ro_funcs.h"	// 0x496730, 0x497300
 #include "gadget.h"	// GadgetClass::Destroy 0x65EED0 (the destructor)
 // 0x65EFB0 is GadgetClass::Set_Tooltip (variadic as gadget.h declares it)
 
@@ -205,7 +205,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 #include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
+
 
 // 0x57D830
 CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer) :
@@ -391,7 +391,7 @@ inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientCl
 
 
 
-extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
+
 static std::string Unknown_BE5BD0("critical_hit_1.wav");	// 0xBE5BD0: the sound of an EMP hit (0x583DC0 plays it when inflicted is 3; initialiser 0x57D590)  // NAME 1: neutral (D10)
 
 

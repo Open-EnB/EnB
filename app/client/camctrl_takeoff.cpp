@@ -16,7 +16,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "enbscene.h"
-extern Random4Class The_Camera_Random;				// NAME 3 agree qwen+sonnet; was Unknown_BDB1C0: 0xBDB1C0, the camera controllers' generator outside this file
+#include "..\main\unknown_4441e0.h"	// The_Camera_Random (0xBDB1C0)
 
 
 

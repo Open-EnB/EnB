@@ -24,10 +24,10 @@
 // (enbassetmgr.h declares the global as the asserts name it: AssetManager, 0x802D30)
 
 // the screen fade and the letterbox (unknown_screenfade.cpp, 0x7FF010-0x7FFC4F, before scriptedmovieline.cpp's object)
-void Unknown_7FF830(bool on, float time);							// 0x7FF830: the letterbox  // NAME 1 [on, time]: what Enable_Letterbox passes
-void Unknown_7FFA30(float red, float green, float blue, float time);	// 0x7FFA30: the fade's colour  // NAME 1 [red, green, blue, time]: what Set_Screen_Fade_Color passes
+#include "unknown_screenfade.h"	// the screen fade and the letterbox: 0x7FF230 .. 0x7FFBE0
 
-void Unknown_7FFBE0(float opacity, float time);						// 0x7FFBE0: the fade's opacity  // NAME 1 [opacity, time]: what Set_Screen_Fade_Opacity passes
+
+
 
 // 0x7FFEA0: by frame; within a frame the objects and lights are made first
 bool Unknown_7FFEA0(ScriptedMovieLineClass *a, ScriptedMovieLineClass *b)	// NAME 1: neutral (D10): std::sort's order (0x8099B0)
@@ -148,7 +148,7 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 
-void Unknown_7FF230();	// 0x7FF230 (the file before this one: the screen fade and the letterbox), the constructor calls it
+
 #include "ww3d.h"	// 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 #include "textureloader.h"	// 0xC01290 is TextureLoader::_UnknownInvalidationTime: 300000 while the scripted movie view is up (the constructor), else 0 (the destructor)
 #include "render2d.h"	// 0xC07550 is Render2DClass::ScreenResolution: the text's coordinate range
@@ -252,7 +252,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 	SoundLibrary::_PlayUndefined = true;
 }
 
-void Unknown_7FF3A0();	// 0x7FF3A0 (the file before this one: the screen fade and the letterbox), the destructor calls it
+
 
 
 
@@ -453,7 +453,7 @@ void ScriptedMovieViewClass::Shutdown()
 #include "..\..\ww3d2\render2d.h"
 #include "..\..\ww3d2\statistics.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
-void Unknown_7FF810();					// 0x7FF810 (the file before this one: the screen fade and the letterbox), their render
+
 
 // 0x8012C0: the view's render (slot +0x0C): the background, the stars, the orbitals and the dazzles, the scene, the fade;
 // with +0x171 and +0x158 the frame, the frame rate and the polygon / vertex counts as text
@@ -712,7 +712,7 @@ void ScriptedMovieViewClass::Get_Orbital_Clip_Planes(float *znear, float *zfar)
 #include "..\audio\soundlib.h"
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time
 //	(ww3d.h is included above)
-void Unknown_7FF3D0();					// 0x7FF3D0 (the file before this one: the screen fade and the letterbox), their frame
+
 
 
 

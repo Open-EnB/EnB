@@ -14,7 +14,7 @@ class UIViewClass;
 class LayerClass;
 class UIMeshClass;
 class CharacterViewClass;
-class UIAvatrLoginTaskClass;
+class LoginTaskClass;
 class ShipPIPClass;
 class ButtonGadgetClass;
 class FlashingGadgetEvent;
@@ -66,7 +66,7 @@ public:
 	UIMeshClass *Unknown084;							// +0x84 (the window's mesh)	// NAME 1 neutral
 	int Unknown088;										// +0x88 (the tab, 0x556B20)	// NAME 1 neutral
 	CharacterViewClass *Unknown08C;					// +0x8C	// NAME 1 neutral
-	UIAvatrLoginTaskClass *Unknown090;					// +0x90 (the view's task)	// NAME 1 neutral
+	LoginTaskClass *Unknown090;					// +0x90 (the view's task)	// NAME 1 neutral
 	ShipPIPClass *Unknown094;					// +0x94	// NAME 1 neutral
 	ButtonGadgetClass *Unknown098[16]; ButtonGadgetClass *Unknown0D8[19]; ButtonGadgetClass *Unknown124[15];	// +0x98 / +0xD8 / +0x124 (UIAvatrParts' gadgets, by tab)	// NAME 1 neutral [Unknown0D8 1 neutral, Unknown124 1 neutral]
 	UIAvatrPullClass *Unknown160;						// +0x160 (the body's pull)	// NAME 1 neutral
