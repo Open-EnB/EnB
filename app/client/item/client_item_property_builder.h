@@ -42,12 +42,12 @@ class UIItemExaminationPropertyRouterBaseClass;
 // An item's flags (the item's +0x58; the labels and tooltips 0x5285A0 gives them)
 struct ItemFlagsStruct  // NAME 1: neutral (D10)
 {
-	bool Is_NotTradable() const { return(NotTradable); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	bool Is_Temporary() const { return(Temporary); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	bool Is_Unique() const { return(Unique); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotStorable() const { return(NotStorable); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotDestroyable() const { return(NotDestroyable); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
-	bool Is_NotManufacturable() const { return(NotManufacturable); }	// NAME 1: neutral (D10); an inline layer the client spends budget on
+	bool Is_NotTradable() const { return(NotTradable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
+	bool Is_Temporary() const { return(Temporary); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
+	bool Is_Unique() const { return(Unique); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
+	bool Is_NotStorable() const { return(NotStorable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
+	bool Is_NotDestroyable() const { return(NotDestroyable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
+	bool Is_NotManufacturable() const { return(NotManufacturable); }	// NAME 3 agree qwen+sonnet: neutral (D10); an inline layer the client spends budget on
 	unsigned int NotTradable : 1;																		// bit 0 'Not Tradable'  // NAME 2: its label
 	unsigned int Temporary : 1;																			// bit 1 'Temporary'  // NAME 2: its label
 	unsigned int Unique : 1;																			// bit 2 'Unique'  // NAME 2: its label
@@ -68,13 +68,13 @@ public:
 	int Unknown08;																						// +0x08 (0x529810's)  // NAME 1: neutral
 	char Type[0x14 - 0x0C];	// NAME 3 agree qwen+sonnet; was Unknown0C
 	std::string Name;																					// +0x14 (0x52A360's)  // NAME 2: inv_render.cpp's Get_Name
-	std::string Description;																			// +0x24 (0x529AE0's)  // NAME 2: what 0x521C10 makes of it
+	std::string Description;																			// +0x24 (0x529AE0's)  // NAME 3 agree qwen+sonnet: what 0x521C10 makes of it
 	std::string Unknown34;																				// +0x34 (0x52C770's, flag true)  // NAME 1: neutral
 	char Unknown44[0x48 - 0x44];
 	int Level;																						// +0x48 (0x52FFB0 / 0x530070's)  // NAME 3 agree qwen+sonnet; was Unknown48: neutral
 	char Unknown4C[0x58 - 0x4C];
-	ItemFlagsStruct Flags;																				// +0x58  // NAME 2: the specials 0x5285A0 makes of them
-	RefCountPtr<ItemInfoClass> TemplateInfo;													// +0x5C  // NAME 2: the FAIL_IFs '!template_info'
+	ItemFlagsStruct Flags;																				// +0x58  // NAME 3 agree qwen+sonnet: the specials 0x5285A0 makes of them
+	RefCountPtr<ItemInfoClass> TemplateInfo;													// +0x5C  // NAME 3 agree qwen+sonnet: the FAIL_IFs '!template_info'
 };
 
 #include "..\inv_data.h"	// InvDataClass (Unknown_688830, Unknown50: 0x522860 routes 0x52AD00's property when 2)
@@ -112,7 +112,7 @@ enum { MODE_NONE_BF = 0 };																				// the mode flags' none (G_ASSERT 
 
 // What hands an item's properties to a router (16 bytes on the caller's stack: the item examination window's slot +0x94
 // 0x532640, inv_render.cpp's 0x68C3E0 and 0x68C6B0)
-class ClientItemPropertyBuilderClass  // NAME 2 d24: class-from-file (D24) for client_item_property_builder.cpp
+class ClientItemPropertyBuilderClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_builder.cpp
 {
 public:
 	ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot);	// 0x521B80  // NAME 3 agree qwen+sonnet [space_client, item, data 1 neutral, slot 1 neutral]: neutral
@@ -120,16 +120,16 @@ public:
 	void Build(UIItemExaminationPropertyRouterBaseClass &router);										// 0x521BD0  // NAME 2 [Build]: what it does; NAME 1 [router]: what it gets
 
 private:
-	void Unknown_521C10(UIItemExaminationPropertyRouterBaseClass &router);								// the name, icon, description, quality and structure  // NAME 1: neutral (D10)
-	void Unknown_522860(UIItemExaminationPropertyRouterBaseClass &router);								// the attributes and requirements  // NAME 1: neutral (D10)
-	void Unknown_527F40(UIItemExaminationPropertyRouterBaseClass &router);								// the effects  // NAME 1: neutral (D10)
-	void Unknown_5285A0(UIItemExaminationPropertyRouterBaseClass &router);								// the flags  // NAME 1: neutral (D10)
+	void Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router);								// the name, icon, description, quality and structure  // NAME 3 agree qwen+sonnet; was Unknown_521C10: neutral (D10)
+	void Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router);								// the attributes and requirements  // NAME 3 agree qwen+sonnet; was Unknown_522860: neutral (D10)
+	void Build_Effect_Properties(UIItemExaminationPropertyRouterBaseClass &router);								// the effects  // NAME 3 agree qwen+sonnet; was Unknown_527F40: neutral (D10)
+	void Build_Flag_Properties(UIItemExaminationPropertyRouterBaseClass &router);								// the flags  // NAME 3 agree qwen+sonnet; was Unknown_5285A0: neutral (D10)
 	void Unknown_528460(UIItemExaminationPropertyRouterBaseClass &router, const ItemEffectDescriptionClass &effects);	// the effects to specials  // NAME 1: neutral (D10); NAME 1 [effects]
 
-	SpaceClientClass *SpaceClient;																				// +0x00  // NAME 1: neutral
-	InvDataPeekItem *Item;																			// +0x04  // NAME 1: neutral
-	const RefCountPtr<InvDataClass> &Data;																// +0x08 (a reference: the constructor stores its address)  // NAME 1: neutral
-	int Slot;																							// +0x0C  // NAME 1: neutral
+	SpaceClientClass *SpaceClient;																				// +0x00  // NAME 3 agree qwen+sonnet: neutral
+	InvDataPeekItem *Item;																			// +0x04  // NAME 3 agree qwen+sonnet: neutral
+	const RefCountPtr<InvDataClass> &Data;																// +0x08 (a reference: the constructor stores its address)  // NAME 3 agree qwen+sonnet: neutral
+	int Slot;																							// +0x0C  // NAME 3 agree qwen+sonnet: neutral
 };
 
 #endif

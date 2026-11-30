@@ -20,18 +20,18 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyDescriptionClass : public ClientItemPropertyClass  // NAME 1: provisional (D137), class-from-file for the provisional client_item_property_description.cpp
+class ClientItemPropertyDescriptionClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: provisional (D137), class-from-file for the provisional client_item_property_description.cpp
 {
 public:
 	static RefCountPtr<ClientItemPropertyDescriptionClass> Create(const std::string &description);	// 0x529AE0  // NAME 1 [Create, description]: as the icon's
 
-	ClientItemPropertyDescriptionClass(const std::string &description);						// 0x529BB0
+	ClientItemPropertyDescriptionClass(const std::string &description);						// 0x529BB0	// NAME 3 agree qwen+sonnet
 	virtual ~ClientItemPropertyDescriptionClass();											// 0x529DA0 (deleting 0x529D70)
 	virtual int Unknown_08();																// +0x08 0x529E10  // NAME 1: neutral (D10)
 	virtual std::string Get_Tooltip();														// +0x0C 0x529E30 ('description')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x529F40 (the visitor's +0x0C)
 
-	std::string Description;																// +0x08  // NAME 2 [Description]: what it holds (the item's +0x24)
+	std::string Description;																// +0x08  // NAME 3 agree qwen+sonnet: what it holds (the item's +0x24)
 };
 
 #endif

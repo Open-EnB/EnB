@@ -22,17 +22,17 @@
 
 class ItemEffectClass;
 
-class ClientItemPropertySpecialEffectClass : public ClientItemPropertySpecialClass  // NAME 2: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes
+class ClientItemPropertySpecialEffectClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialEffectClass> Create(const ItemEffectClass &effect);	// 0x52B840  // NAME 1 [Create]: as the icon's; NAME 1 [effect]: what the builder passes
+	static RefCountPtr<ClientItemPropertySpecialEffectClass> Create(const ItemEffectClass &effect);	// 0x52B840  // NAME 3 agree qwen+sonnet [effect 1 neutral]: as the icon's / what the builder passes
 
-	ClientItemPropertySpecialEffectClass(const std::string &text, const std::string &tooltip);	// 0x52B9C0 (sort order 100)  // NAME 1 [text, tooltip]: the members they fill
+	ClientItemPropertySpecialEffectClass(const std::string &text, const std::string &tooltip);	// 0x52B9C0 (sort order 100)  // NAME 3 agree qwen+sonnet [text 1 neutral, tooltip 1 neutral]: the members they fill
 	virtual ~ClientItemPropertySpecialEffectClass();										// 0x52BBC0 (deleting 0x52BB90)
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52BC30 ('Effect: ' in bold, then Text)
 	virtual bool Is_Usable();																// +0x18 0x52BF50 (always)
 
-	std::string Text;																		// +0x24 (the effect's Get_Name_Text; the second line)  // NAME 1 [Text]: what Get_Lines does with it
+	std::string Text;																		// +0x24 (the effect's Get_Name_Text; the second line)  // NAME 3 agree qwen+sonnet: what Get_Lines does with it
 };
 
 #endif

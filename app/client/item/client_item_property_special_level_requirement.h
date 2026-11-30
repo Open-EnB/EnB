@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialLevelRequirementClass : public ClientItemPropertySpecialClass  // NAME 2: class-from-file (D24) for client_item_property_special_level_requirement.cpp (__FILE__ 0xB785C0); table 0xAEE1EC, 0x30 bytes
+class ClientItemPropertySpecialLevelRequirementClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_level_requirement.cpp (__FILE__ 0xB785C0); table 0xAEE1EC, 0x30 bytes
 {
 public:
 	enum {																					// NAME 1 [KIND_COMBAT, KIND_EXPLORE, KIND_TRADE, KIND_TOTAL]: the names Kind_Name gives them ('RPGInfo.CombatLevel' ...)
@@ -33,16 +33,16 @@ public:
 		KIND_TOTAL = 3
 	};
 
-	static RefCountPtr<ClientItemPropertySpecialLevelRequirementClass> Create(SpaceClientClass *space_client, int kind, int level);	// 0x530530  // NAME 1 [Create]: as the effect's; NAME 1 [kind, level]: the members they fill
+	static RefCountPtr<ClientItemPropertySpecialLevelRequirementClass> Create(SpaceClientClass *space_client, int kind, int level);	// 0x530530  // NAME 3 agree qwen+sonnet [kind 1 neutral, level 1 neutral]: as the effect's / the members they fill
 
-	ClientItemPropertySpecialLevelRequirementClass(SpaceClientClass *space_client, const std::string &tooltip, int kind, int level);	// 0x530A00 (sort order 4)  // NAME 1 [space_client, tooltip, kind, level]: the members they fill
+	ClientItemPropertySpecialLevelRequirementClass(SpaceClientClass *space_client, const std::string &tooltip, int kind, int level);	// 0x530A00 (sort order 4)  // NAME 3 agree qwen+sonnet [space_client 1 neutral, tooltip 1 neutral, kind 1 neutral, level 1 neutral]: the members they fill
 	virtual ~ClientItemPropertySpecialLevelRequirementClass();								// 0x530A80 (deleting 0x530A50)
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x530AA0 ('Requires level ' or 'Requires ', the kind in bold, ' level '; then Level in bold)
 	virtual bool Is_Usable();																// +0x18 0x531080 (RPGInfo.<Kind>Level is Level or more; FAIL_IFs '!aux_data', '!rpg_aux_data', '!level_aux_data')
 
-	SpaceClientClass *SpaceClient;																	// +0x24  // NAME 1 [SpaceClient]: as the builder's
-	int Kind;																				// +0x28 (KIND_COMBAT ...)  // NAME 1 [Kind]: what Kind_Name names
-	int Level;																				// +0x2C  // NAME 1 [Level]: what Get_Lines and Is_Usable do with it
+	SpaceClientClass *SpaceClient;																	// +0x24  // NAME 3 agree qwen+sonnet: as the builder's
+	int Kind;																				// +0x28 (KIND_COMBAT ...)  // NAME 3 agree qwen+sonnet: what Kind_Name names
+	int Level;																				// +0x2C  // NAME 3 agree qwen+sonnet: what Get_Lines and Is_Usable do with it
 };
 
 #endif

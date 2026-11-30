@@ -3,10 +3,10 @@
 ClientItemPropertyAttributeClass::ClientItemPropertyAttributeClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int level) :
 	Unknown08(sort),
 	Label(label),
-	Unknown1C(units),
+	Units(units),
 	Tooltip(tooltip),
 	Unknown3C(unknown),
-	Unknown40(level)
+	Level(level)
 {
 }
 

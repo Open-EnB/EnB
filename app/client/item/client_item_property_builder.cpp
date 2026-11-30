@@ -16,21 +16,21 @@ ClientItemPropertyBuilderClass::~ClientItemPropertyBuilderClass()
 
 void ClientItemPropertyBuilderClass::Build(UIItemExaminationPropertyRouterBaseClass &router)
 {
-	Unknown_521C10(router);
-	Unknown_522860(router);
-	Unknown_527F40(router);
-	Unknown_5285A0(router);
+	Build_Basic_Properties(router);
+	Build_Attribute_Properties(router);
+	Build_Effect_Properties(router);
+	Build_Flag_Properties(router);
 }
 
 static inline int Unknown_Item_Unknown08(const InvDataPeekItem *item) { return(item->Unknown08); }	// NAME 1 [Unknown_Item_Unknown08, item]: neutral (D10); inline accessor layer for 0x521C10
 // 0x521C10
-void ClientItemPropertyBuilderClass::Unknown_521C10(UIItemExaminationPropertyRouterBaseClass &router)
+void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	std::string maker = Data->Unknown_688830()->Get_Builder_Name(Slot);	// NAME 1 [maker, name, maker2, value, quality, level, structure, tooltip]: neutral
 	std::string name = Item->Name;
 	std::string maker2 = Item->Unknown34;
 	router.Route(ClientItemPropertyNameClass::Create(name));
-	router.Route(ClientItemPropertyUnknown529810Class::Create(Unknown_Item_Unknown08(Item)));
+	router.Route(ClientItemPropertyCategoryClass::Create(Unknown_Item_Unknown08(Item)));
 	router.Route(ClientItemPropertyIconClass::Create(Create_Get(((Unknown831340Class *)Item)->Unknown_831840())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
 	if (template_info->Get_Int(ITEM_INFO_TYPE, &value)) {
@@ -80,7 +80,7 @@ void ClientItemPropertyBuilderClass::Unknown_521C10(UIItemExaminationPropertyRou
 
 
 // 0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientItemPropertyClass> local at the Mode Route (the client re-reads it from its slot); each level compare sits inside its Has_Field block (the client jumps past it when the field is absent)
-void ClientItemPropertyBuilderClass::Unknown_522860(UIItemExaminationPropertyRouterBaseClass &router)
+void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	Data->Unknown_688830()->Get_Quality(Slot);
 	const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();	// NAME 1 [info, count, i, ok, base, actual, level and the cases' locals]: neutral
@@ -810,7 +810,7 @@ void ClientItemPropertyBuilderClass::Unknown_522860(UIItemExaminationPropertyRou
 
 
 // 0x527F40
-void ClientItemPropertyBuilderClass::Unknown_527F40(UIItemExaminationPropertyRouterBaseClass &router)
+void ClientItemPropertyBuilderClass::Build_Effect_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	const RefCountPtr<ItemInfoClass> &template_info = Item->Get_Template_Info();
 
@@ -840,7 +840,7 @@ void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRou
 }
 
 
-void ClientItemPropertyBuilderClass::Unknown_5285A0(UIItemExaminationPropertyRouterBaseClass &router)
+void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationPropertyRouterBaseClass &router)
 {
 	ItemFlagsStruct flags = Item->Flags;	// NAME 1 [flags, special]: neutral
 	if (flags.Is_NotTradable()) {

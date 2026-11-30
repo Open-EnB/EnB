@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-class ClientItemPropertySpecialMakerClass : public ClientItemPropertySpecialClass  // NAME 2: class-from-file (D24) for client_item_property_special_maker.cpp (__FILE__ 0xB77EA8); table 0xAEDF00, 0x34 bytes
+class ClientItemPropertySpecialMakerClass : public ClientItemPropertySpecialClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_maker.cpp (__FILE__ 0xB77EA8); table 0xAEDF00, 0x34 bytes
 {
 public:
 	enum MakerType {																		// NAME 1 [MakerType, MAKER_PLAYER, MAKER_CORPORATION]: the tooltips they select
@@ -29,14 +29,14 @@ public:
 		MAKER_CORPORATION = 1																// 'This item was manufactured by a corporation.'
 	};
 
-	static RefCountPtr<ClientItemPropertySpecialMakerClass> Create(const std::string &maker, MakerType type);	// 0x52C770 (G_ASSERT(0) on another type, line 35)  // NAME 1 [Create]: as the effect's; NAME 1 [maker, type]: what they hold
+	static RefCountPtr<ClientItemPropertySpecialMakerClass> Create(const std::string &maker, MakerType type);	// 0x52C770 (G_ASSERT(0) on another type, line 35)  // NAME 3 agree qwen+sonnet [maker 1 neutral, type 1 neutral]: as the effect's / what they hold
 
-	ClientItemPropertySpecialMakerClass(const std::string &maker, const std::string &tooltip);	// 0x52C980 (sort order 0x6E)  // NAME 1 [maker, tooltip]: the members they fill
+	ClientItemPropertySpecialMakerClass(const std::string &maker, const std::string &tooltip);	// 0x52C980 (sort order 0x6E)  // NAME 3 agree qwen+sonnet [maker 1 neutral, tooltip 1 neutral]: the members they fill
 	virtual ~ClientItemPropertySpecialMakerClass();											// 0x52CB80 (deleting 0x52CB50)
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52CBF0 ('Manufactured by: ' in bold, then Maker)
 	virtual bool Is_Usable();																// +0x18 0x52CEC0 (always)
 
-	std::string Maker;																		// +0x24 (the second line)  // NAME 1 [Maker]: what Get_Lines does with it
+	std::string Maker;																		// +0x24 (the second line)  // NAME 3 agree qwen+sonnet: what Get_Lines does with it
 };
 
 #endif

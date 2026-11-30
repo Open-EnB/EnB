@@ -21,7 +21,7 @@ class ClientItemPropertyIconClass;
 class ClientItemPropertyTypeClass;
 class ClientItemPropertySpecialClass;
 class ClientItemPropertyDescriptionClass;
-class ClientItemPropertyUnknown529810Class;
+class ClientItemPropertyCategoryClass;
 class ClientItemPropertyVisitorClass;
 
 // An item's property as the router sees it: slot +0x10 hands it to a visitor (interim, D137)
@@ -42,9 +42,9 @@ public:
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// +0x00 (0x530490)  // NAME 1: neutral (D10); NAME 1 [property]: neutral
 	virtual void Unknown_04(ClientItemPropertySpecialClass *property);				// +0x04 (0x530470)  // NAME 1: neutral (D10)
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// +0x08 (0x530450)  // NAME 1: neutral (D10)
-	virtual void Unknown_0C(ClientItemPropertyDescriptionClass *property);				// +0x0C (0x530430)  // NAME 1: neutral (D10)
+	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// +0x0C (0x530430)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// +0x10 (0x530410)  // NAME 1: neutral (D10)
-	virtual void Unknown_14(ClientItemPropertyUnknown529810Class *property);				// +0x14 (0x5303F0)  // NAME 1: neutral (D10)
+	virtual void Unknown_14(ClientItemPropertyCategoryClass *property);				// +0x14 (0x5303F0)  // NAME 1: neutral (D10)
 	virtual void Unknown_18(ClientItemPropertyIconClass *property);					// +0x18 (0x5303D0)  // NAME 1: neutral (D10)
 	virtual void Unknown_1C(ClientItemPropertyNameClass *property);						// +0x1C (0x5303B0)  // NAME 1: neutral (D10)
 	virtual void Unknown_20(void *property);												// +0x20 (0x530390)  // NAME 1: neutral (D10)
@@ -68,9 +68,9 @@ public:
 	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// 0x537A80 (the options panel)  // NAME 1: neutral (D10)
 	virtual void Unknown_04(ClientItemPropertySpecialClass *property);				// 0x537A60 (the specials panel)  // NAME 1: neutral (D10)
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// 0x537A40 (the attributes panel)  // NAME 1: neutral (D10)
-	virtual void Unknown_0C(ClientItemPropertyDescriptionClass *property);				// 0x537A10 (the description)  // NAME 1: neutral (D10)
+	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// 0x537A10 (the description)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// 0x5379F0 (the title's subtitles)  // NAME 1: neutral (D10)
-	virtual void Unknown_14(ClientItemPropertyUnknown529810Class *property);				// 0x5379B0 (nothing)  // NAME 1: neutral (D10)
+	virtual void Unknown_14(ClientItemPropertyCategoryClass *property);				// 0x5379B0 (nothing)  // NAME 1: neutral (D10)
 	virtual void Unknown_18(ClientItemPropertyIconClass *property);					// 0x5379D0 (the title's icon)  // NAME 1: neutral (D10)
 	virtual void Unknown_1C(ClientItemPropertyNameClass *property);						// 0x537990 (the title's name)  // NAME 1: neutral (D10)
 	virtual void Unknown_20(void *property);												// 0x537960 (G_ASSERT '0')  // NAME 1: neutral (D10)

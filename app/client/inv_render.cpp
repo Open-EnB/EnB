@@ -31,7 +31,7 @@ class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int
 void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1 neutral [robj 3 agree, a 1 neutral, b 1 neutral]: neutral (D10) / neutral
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cpp's inequality
 // 0x521B80: what walks an item's properties (client_item_property_builder.h's class, declared here as far as 0x68C3E0 uses it: that header's InvDataPeekItem differs from this file's)
-class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot); ~ClientItemPropertyBuilderClass(); void Build(UIItemExaminationPropertyRouterBaseClass &router); int Unknown00[4]; };	// 0x521B80 / 0x521BB0 / 0x521BD0	// NAME 3 agree qwen+sonnet [item, space_client]
+class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot); ~ClientItemPropertyBuilderClass(); void Build(UIItemExaminationPropertyRouterBaseClass &router); int Unknown00[4]; };	// 0x521B80 / 0x521BB0 / 0x521BD0	// NAME 3 agree qwen+sonnet [item 3 agree qwen+sonnet, space_client 3 agree qwen+sonnet]
 #include "item\client_item_property_special.h"	// ClientItemPropertySpecialClass (0x68C680 asks Is_Usable)
 
 const char *Get_Roman_Numeral(int value);
@@ -50,7 +50,7 @@ public:
 	virtual void Unknown_08(ClientItemPropertyAttributeClass *property) {}					// +0x08 0x68C560
 	virtual void Unknown_0C(ClientItemPropertyDescriptionClass *property) {}			// +0x0C 0x68C540
 	virtual void Unknown_10(ClientItemPropertyTypeClass *property) {}				// +0x10 0x68C520
-	virtual void Unknown_14(ClientItemPropertyUnknown529810Class *property) {}				// +0x14 0x68C500
+	virtual void Unknown_14(ClientItemPropertyCategoryClass *property) {}				// +0x14 0x68C500
 	virtual void Unknown_18(ClientItemPropertyIconClass *property) {}					// +0x18 0x68C4E0
 	virtual void Unknown_1C(ClientItemPropertyNameClass *property) {}						// +0x1C 0x68C4C0
 	virtual void Unknown_20(void *property) {}												// +0x20 0x68C4A0
