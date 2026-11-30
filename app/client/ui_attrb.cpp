@@ -87,7 +87,7 @@
 
 
 
-#include "line_display_client.h"
+
 
 
 
@@ -111,7 +111,7 @@ template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const cha
 
 // @0x546A80
 AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	TabMesh(mesh),
 	Experience(NULL),
 	AvatarPip(NULL),

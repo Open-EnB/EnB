@@ -20,16 +20,16 @@
 
 #include "gadget.h"
 
-class LineDisplayClientClass;
+class ClientClass;
 
 class CockpitCameraGadgetClass : public RectangleGadgetClass  // NAME 3 agree qwen+sonnet; was CtrnGadgetClass: (2 d24) / class-from-file (D24) for app\client\ctrngadg.cpp
 {
 public:
-	CockpitCameraGadgetClass(int x, int y, int width, int height, LineDisplayClientClass *client);	// 0x50A850 (mask 0x1080)  // NAME 1 [x, y, width, height, client]: what the cockpit passes (0, 0, 640, 480)
+	CockpitCameraGadgetClass(int x, int y, int width, int height, ClientClass *client);	// 0x50A850 (mask 0x1080)  // NAME 1 [x, y, width, height, client]: what the cockpit passes (0, 0, 640, 480)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x50ABC0 (assert 'false' line 162: the wheel; drags turn the camera)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Is_Over(float x, float y);							// +0x30 0x50AB30 (the base's hit test; with +0x44 set, Alt off and Shift or Ctrl down)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 
-	LineDisplayClientClass *Client;										// +0x40 (slot +0x2C: its slot +0x18's)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceClass's +0x40
+	ClientClass *Client;										// +0x40 (slot +0x2C: its slot +0x18's)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceClass's +0x40
 	bool Unknown44;														// +0x44 (the constructor sets it; slot +0x30 tests it)
 	float LastX;													// +0x48 (slot +0x2C: the last x)	// NAME 3 agree qwen+sonnet; was Unknown48
 	float LastY;													// +0x4C (slot +0x2C: the last y)	// NAME 3 agree qwen+sonnet; was Unknown4C

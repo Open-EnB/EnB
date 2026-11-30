@@ -23,7 +23,7 @@
 #include "..\shared\auth_product.h"
 class StarbaseViewClass;
 
-#include "line_display_client.h"
+
 
 
 

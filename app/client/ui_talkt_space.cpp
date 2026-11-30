@@ -6,14 +6,14 @@
 #include "..\shared\avatar_desc.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 
 // 0x64F310
 SpaceTalkTreeInterface::SpaceTalkTreeInterface(SpaceClientClass *client) :

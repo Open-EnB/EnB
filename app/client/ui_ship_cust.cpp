@@ -97,14 +97,14 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 #include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
-// The client at InterfaceClass +0x40, as ui_avatar_cust.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-};
+
+
+
+
+
+
+
+
 template<class C> inline C *UIShipCust_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
 template<class C> inline C *UIShipCust_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_avatar_cust.cpp's
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)

@@ -87,7 +87,7 @@ InterfaceClass::InterfaceClass(UIViewClass *view, int unknown) :
 		}
 	}
 	if (view && view->Unknown_20()) {
-		Client = (LineDisplayClientClass *)((Unknown65B810ViewClass *)view->Unknown_20())->Get_Client();
+		Client = (ClientClass *)((Unknown65B810ViewClass *)view->Unknown_20())->Get_Client();
 	} else {
 		Client = NULL;
 	}
@@ -98,7 +98,7 @@ void InterfaceClass::Unknown_60()
 {
 }
 
-InterfaceClass::InterfaceClass(LineDisplayClientClass *client) :
+InterfaceClass::InterfaceClass(ClientClass *client) :
 	Client(client),
 	Unknown44(0),
 	View(NULL),
@@ -293,7 +293,7 @@ void InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
 			ssl->Add_Interface(this);
 		}
 		if (!Client && View->Unknown_20()) {
-			Client = (LineDisplayClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client();
+			Client = (ClientClass *)((Unknown65B810ViewClass *)View->Unknown_20())->Get_Client();
 		}
 		REF_PTR_SET(((RefCountClass *&)Unknown44), ((RefCountClass *)View->Unknown_50()));
 		Unknown64.Unknown_687360(View);

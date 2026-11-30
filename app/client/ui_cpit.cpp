@@ -382,8 +382,8 @@ void CockpitInterface::Unknown_54()
 
 
 // (inline: the client reads these before the other arguments of the packets' constructors)
-inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1 neutral [client 3 agree]: neutral (D10)
-inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->PlayerID); }	// NAME 1: neutral (D10)
+inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1 neutral [client 3 agree]: neutral (D10)
+inline int Unknown_Player_ID(ClientClass *client) { return(((ClientClass *)client)->PlayerID); }	// NAME 1: neutral (D10)
 
 #include "sound_manager.h"	// SoundManagerClass, the global 0xBE82A4
 

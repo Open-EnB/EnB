@@ -33,7 +33,7 @@ static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10
 };
 
 // 0x5D7630
-PingInterface::PingInterface(LineDisplayClientClass *client) :
+PingInterface::PingInterface(ClientClass *client) :
 	InterfaceClass(client),
 	Button(NULL),
 	Unknown0AC(0),

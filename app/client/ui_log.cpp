@@ -19,7 +19,7 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-#include "line_display_client.h"
+
 
 
 

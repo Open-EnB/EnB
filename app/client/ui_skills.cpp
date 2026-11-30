@@ -15,7 +15,7 @@
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
 
 
 

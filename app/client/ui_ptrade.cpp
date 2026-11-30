@@ -23,14 +23,14 @@
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (0xBFAE3C - 0xBFAE40, read inline)
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+
+
+
+
+
+
+
+
 
 #include "..\shared\money_operators.h"	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
 

@@ -26,7 +26,7 @@
 
 
 #include "inv_data.h"	// InvDataClass and its lists (inv_data_peek.h's InvDataPeekClass)
-#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
 
 
 

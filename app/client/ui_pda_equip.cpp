@@ -27,15 +27,15 @@
 #include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "vector2i.h"
-static Vector2i Unknown_BE5D28(0x100, 0x100); class LineDisplayClientClass  // NAME 1: neutral (D10); what InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it); Unknown_BE5D28: 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it (NAME 1: neutral, D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual ClientObjectClass *Get_Player_Ship();				// +0x30 (client.h's)  // NAME 3 agree qwen+sonnet; was Get_Ship: ClientClass's slot +0x30
-};
+static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 1: neutral (D10)
+
+
+
+
+
+
+
+
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
@@ -239,7 +239,7 @@ void UIPdaEquipClass::Activate()
 		ShipPip->Add_To_View(view, 0x9C4, attach->Get_Sort_Level() + 1);
 	}
 	if (Client) {
-		ClientObjectClass *ship = Client->Get_Player_Ship();
+		ClientObjectClass *ship = Client->Get_Ship();
 		if (ship) {
 			RefCountPtr<FontSys> font = TheFontManager->Unknown_6D2700("Ship_Name", InterfaceMesh);
 			if (font) {
@@ -353,7 +353,7 @@ void UIPdaEquipClass::Unknown_B0()
 		}
 	}
 
-	ClientObjectClass *ship = Client->Get_Player_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();
 	if (!ship) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
@@ -428,7 +428,7 @@ void UIPdaEquipClass::Unknown_A4(std::string &name, int index, int bttn_idx)
 // @0x5D2B90
 void UIPdaEquipClass::Unknown_5D2B90()
 {
-	ClientObjectClass *ship = Client->Get_Player_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();
 	ShipPip->Unknown_542250(Unknown_497300(ship ? ship->RenderObject : NULL));
 }
 
@@ -449,7 +449,7 @@ void UIPdaEquipClass::Load_Mounts()
 
 
 	FAIL_IF(!Get_Client()) return;
-	ClientObjectClass *ship = Client->Get_Player_Ship();
+	ClientObjectClass *ship = Client->Get_Ship();
 	if (!ship || !ship->RenderObject) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;

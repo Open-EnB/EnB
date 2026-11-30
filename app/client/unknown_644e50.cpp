@@ -37,20 +37,20 @@
 #include "ui_attrb_skills.h"
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual void Unknown_30(); virtual void Unknown_34(); virtual void Unknown_38(); virtual void Unknown_3C(); virtual void Unknown_40();
-	virtual void Unknown_44(int arg);					// +0x44 (the starbase interface's destructor passes its +0x190's +0x90)  // NAME 1 [arg]: neutral
-	char Unknown04[0x112C - 0x04];
-	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 2 builder: client.h's
-	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
@@ -165,7 +165,7 @@ UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 // The gadget made over the window's raw pointer (Window.Peek()), as the chat reply list 0x56E2A0
 // 0x644F80
 UIStarbaseUnknown1F8Class::UIStarbaseUnknown1F8Class(SpaceClientClass *sclient) :
-	InterfaceClass((LineDisplayClientClass *)sclient),
+	InterfaceClass((ClientClass *)sclient),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -221,7 +221,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 void UIStarbaseUnknown1F8Class::Create_Options()
 {
 	InterfaceSortScopeClass scope(this);
-	SpaceClientClass *client = ((LineDisplayClientClass *)Client)->As_Space_Client();
+	SpaceClientClass *client = ((ClientClass *)Client)->As_Space_Client();
 	for (int i = 1; i < 5; i++) {
 		char name[32];
 		bool usable = false;

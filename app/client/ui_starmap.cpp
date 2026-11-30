@@ -89,7 +89,7 @@ inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfa
 
 // @0x7C63D0
 StarmapInterface::StarmapInterface(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	CurrentFrame(0),
 	MaxFrame(0),
 	MinFrame(0),

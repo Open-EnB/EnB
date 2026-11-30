@@ -177,7 +177,7 @@ static const char *Unknown_B81850[] = { "exit", "item00", "cat00", "sub00", "rec
 static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
 static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the columns' first ids (slot +0x68's cases)
 
-#include "line_display_client.h"
+
 
 
 
@@ -1511,7 +1511,7 @@ void UIManuClass::Unknown_5B4B10()
 
 #include "..\common\item_template.h"
 // 0x5B5CD0
-static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
+static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
 {
 	static std::string unknown_item("Unknown Item");
 	FAIL_IF(!auxdata) return(unknown_item);
@@ -1565,7 +1565,7 @@ void UIManuClass::Unknown_5B5320()
 	if (validity && validity->Unknown70 > 1) {
 		int value = validity->Value; std::string reason = Get_Validity_Message(value);
 		if (reason.length() && !Unknown0BB4) {
-			LineDisplayClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);
+			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x11, (char *)message.c_str(), 0);
 		}

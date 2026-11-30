@@ -22,7 +22,7 @@
 SlotInfoInterfaceClass *SlotInfoInterfaceClass::_ActiveInterface = NULL;	// 0xBE5E5C  // NAME 2 builder: the asserts' '_ActiveInterface'
 
 // 0x62FDF0
-SlotInfoInterfaceClass::SlotInfoInterfaceClass(LineDisplayClientClass *client, const char *name) :
+SlotInfoInterfaceClass::SlotInfoInterfaceClass(ClientClass *client, const char *name) :
 	DynamicWindowInterfaceClass(client, name, 8),
 	UnknownAC(0)
 {
@@ -243,11 +243,11 @@ SlotInfoInterfaceClass *Create_Slot_Info(SpaceClientClass *client, SlotDataClass
 {
 	InvDataClass *inv = slot_data->Unknown_10();
 	if (inv) {
-		return(new ItemExaminationInterface((LineDisplayClientClass *)client, Create_Peek(inv)));
+		return(new ItemExaminationInterface((ClientClass *)client, Create_Peek(inv)));
 	}
 	SkillDataClass *skill = slot_data->Unknown_14();
 	if (skill) {
-		return(new SkillInfoInterfaceClass((LineDisplayClientClass *)client, skill));
+		return(new SkillInfoInterfaceClass((ClientClass *)client, skill));
 	}
 	G_ASSERT(false);
 	return(NULL);

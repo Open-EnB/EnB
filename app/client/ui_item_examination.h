@@ -25,7 +25,7 @@ GadgetClass *Unknown_51A9C0(DynamicWindowInterfaceClass *window);									// 0x5
 class ItemExaminationInterface : public SlotInfoInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ItemExaminationInterface(LineDisplayClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 1 [client, item]: neutral
+	ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 1 [client, item]: neutral
 	virtual ~ItemExaminationInterface();														// 0x5321C0 (deleting 0x532190)
 	virtual void Unknown_54();																// 0x532480 (Escape_Text into the key list)  // NAME 1: neutral (D10)
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11

@@ -19,13 +19,13 @@
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
 #include "ui_scan.h"
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: the FAIL_IF's
-};
+
+
+
+
+
+
+
 #include "..\shared\auth_product.h"
 extern unsigned int Unknown_BE5F34;		// (gadget.cpp's: the event mask)
 extern KernelEventClass Unknown_BE5EB0;	// (gadget.cpp's: the last event)
@@ -714,7 +714,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 		return;
 	}
 
-	LineDisplayClientClass *client = Client;
+	ClientClass *client = Client;
 
 
 	FAIL_IF(!client) return;

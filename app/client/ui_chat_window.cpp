@@ -29,7 +29,7 @@
 // The interface event dispatcher (0x540A20 returns its function-local static at 0xBE5AF0), as ui_chat_panel.cpp declares it
 
 
-#include "line_display_client.h"
+
 
 
 
@@ -608,7 +608,7 @@ void ChatWindowInterface::Page_Down(int pages, unsigned int index)
 Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry)
 {
 	int type = entry.Get_Type();
-	color.Set(1.0f, 1.0f, 1.0f); LineDisplayClientClass *client = Client;
+	color.Set(1.0f, 1.0f, 1.0f); ClientClass *client = Client;
 	FAIL_IF(!client) return(color);
 	SpaceClientClass *sclient = client->As_Space_Client();
 

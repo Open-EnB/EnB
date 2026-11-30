@@ -28,7 +28,7 @@ public:
 	void Update_Menu_Fonts();								// 0x5741A0 (the menu fonts: the shown tab's lit)	// NAME 3 agree qwen+sonnet; was Unknown_5741A0
 	bool Unknown_574220(int index);						// 0x574220 (index 0..2: that tab shown, or kept to show; G_ASSERT 'false' otherwise)  // NAME 3 agree qwen+sonnet [index]: neutral
 	void Unknown_5742B0(int index);						// 0x5742B0 (index 0..2: that tab shown, or kept for activation)  // NAME 3 agree qwen+sonnet [index]: neutral
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x573E80's FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
+	ClientClass *Get_Client() { return(Client); }	// (inline: 0x573E80's FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
 
 	int CurrentTab;										// +0xAC (the shown tab, 1..3; 0 none)	// NAME 3 agree qwen+sonnet; was UnknownAC
 	int PendingTab;										// +0xB0 (the tab to show on activation; the constructor: 1)	// NAME 3 agree qwen+sonnet; was UnknownB0

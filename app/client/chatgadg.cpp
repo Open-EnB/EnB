@@ -28,7 +28,7 @@
 static std::string ModuleName("chatgadg");	// 0xBE5E78  // NAME 3 agree qwen+sonnet: neutral (D10): what it holds
 
 // 0x65BFD0
-ChatGadgetClass::ChatGadgetClass(LineDisplayClientClass *client) :
+ChatGadgetClass::ChatGadgetClass(ClientClass *client) :
 	TextGadgetClass(0xFF, Unknown_B08CA8, NULL),
 	Client((ClientClass *)client),
 	HistoryNext(0),

@@ -37,7 +37,7 @@
 #include "ui_attrb_skills.h"
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
-#include "line_display_client.h"	// LineDisplayClientClass: the client at InterfaceClass +0x40
+
 
 
 
@@ -296,7 +296,7 @@ void StarbaseLightInterface::Activate()
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
-		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->StarbaseView)->Get_Starbase().Peek();
+		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((ClientClass *)Client)->As_Space_Client()->StarbaseView)->Get_Starbase().Peek();
 		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &RoomIndex);
 		Read_Lights();
 		Unknown_6474C0(0);
@@ -322,7 +322,7 @@ void StarbaseLightInterface::Unknown_60()
 // 0x646810
 bool StarbaseLightInterface::Process_Input(int key)
 {
-	((LineDisplayClientClass *)Client)->As_Space_Client();
+	((ClientClass *)Client)->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:

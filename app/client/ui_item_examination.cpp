@@ -68,7 +68,7 @@ static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 
 
 
 
-ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *client, const RefCountPtr<InvDataClass> &item) :
+ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item) :
 	SlotInfoInterfaceClass(client, "ITEM_EXAMINATION_MAIN"),
 	Item(item),
 	State(UI_CLOSED)
@@ -199,7 +199,7 @@ void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)
 	InterfaceClass::Unknown_7C(view, arg);
 }
 class SpaceClientClass;	// The callees of Unknown_94 from files the tree does not have yet (interim here, D137)
-#include "line_display_client.h"
+
 
 
 
@@ -232,7 +232,7 @@ bool ItemExaminationInterface::Unknown_94()
 
 
 
-	LineDisplayClientClass *client = Client;
+	ClientClass *client = Client;
 	FAIL_IF(!client) return(false);
 	SpaceClientClass *space_client = client->As_Space_Client();
 	FAIL_IF(!space_client) return(false);

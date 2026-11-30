@@ -16,7 +16,7 @@
 #include "local_interface_sort.h"
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
-#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
 
 
 
@@ -109,7 +109,7 @@ bool SlotDataInterface::Unknown_9C(int slot, bool arg)
 // 0x62DE80
 
 SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	ShortcutUI(NULL),
 	Buttons(0),
 	SlotData(NULL),

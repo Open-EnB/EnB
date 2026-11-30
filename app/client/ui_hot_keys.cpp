@@ -12,7 +12,6 @@
 #include "..\packets\pkaction.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-#include "line_display_client.h"
 
 
 
@@ -21,11 +20,12 @@
 
 
 
-inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
+
+inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
 HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client)
+	InterfaceClass((ClientClass *)client)
 {
 }
 

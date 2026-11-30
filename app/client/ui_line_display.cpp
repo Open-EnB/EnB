@@ -50,7 +50,7 @@ public:
 	int Unknown135C;										// +0x135C
 };
 
-#include "line_display_client.h"
+
 
 
 
@@ -157,7 +157,7 @@ void LineDisplayStringStruct::Show(int on)
 
 
 
-LineDisplayInterface::LineDisplayInterface(LineDisplayClientClass *client) :
+LineDisplayInterface::LineDisplayInterface(ClientClass *client) :
 	InterfaceClass(0, 0),
 	Current(0),
 	HistoryIndex(-1),

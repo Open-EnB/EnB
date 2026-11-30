@@ -98,7 +98,7 @@ UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
 
 // 0x64A480
 UISymbolChatClass::UISymbolChatClass(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	Unknown84(0),
 	Window(NULL),
 	Gadget(NULL),

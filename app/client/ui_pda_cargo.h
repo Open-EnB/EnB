@@ -32,7 +32,7 @@ public:
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5D0A20(bool on);						// 0x5D0A20 (0x695DC0: the base's +0xB8 bit 0)  // NAME 1 [on]: neutral
 	void Update_Credits(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5D0A50: as ui_attrb.cpp's 0x547C20
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
+	ClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
 	void Unknown_5D0D20(bool reverse);					// 0x5D0D20 (the next sort, or the order reversed: 'Inv_Sort%d_Name', the INVENTORY_SORT packet)  // NAME 3 agree qwen+sonnet [reverse]: what it toggles
 
 	PDAInterface *PDA;								// +0xD0 (the constructor's)  // NAME 2: what it is

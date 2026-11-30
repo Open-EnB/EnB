@@ -19,7 +19,7 @@ class ButtonGadgetClass;	// gd_uimesh.h's
 class PingInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	PingInterface(LineDisplayClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 3 agree qwen+sonnet [client]: InterfaceClass's
+	PingInterface(ClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 3 agree qwen+sonnet [client]: InterfaceClass's
 	virtual ~PingInterface();								// 0x5D7A00 (deleting 0x5D79D0)
 	virtual void Unknown_54();							// +0x54 0x5D7D60 (the mesh, its gadgets, the texts)
 	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)	// NAME 5 thunk probable: override of the NAME 5 virtual

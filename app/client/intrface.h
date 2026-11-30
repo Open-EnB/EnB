@@ -29,7 +29,7 @@
 class UIViewClass;
 class INIClass;
 class ControlKeysManager;  // control_keys_manager.h's (the client's RTTI)
-class LineDisplayClientClass;  // what +0x40 points to (slot +0x18 gives the sclient)
+class ClientClass;  // what +0x40 points to (slot +0x18 gives the sclient)
 class GadgetClass;  // gadget.cpp's
 class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatcher)
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
@@ -97,7 +97,7 @@ public:
 	InterfaceStaticSortListClass *Get_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 3 agree qwen+sonnet; was Unknown_541800
 	void Set_Parent(InterfaceClass *parent);											// 0x5417D0 (+0x78: the parent's, or this)  // NAME 3 agree qwen+sonnet [parent 1 neutral]; was Unknown_5417D0: neutral
 #ifdef __INTRFACE_MEMBERS
-	InterfaceClass(LineDisplayClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 3 agree qwen+sonnet [client]: the member's
+	InterfaceClass(ClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 3 agree qwen+sonnet [client]: the member's
 	void On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager);	// (not a slot: ControlKeysManager's KeysSavedEvent callback, FAIL_IF '!key_manager')  // NAME 3 agree qwen+sonnet [key_manager 2 builder, event 1 neutral]; was Unknown_541830: the FAIL_IF's / neutral
 	void On_Gadget_Group_To_Front(GadgetGroupToFrontEvent *event, void *sender);						// 0x5418C0 (the gadgets' GadgetGroupToFrontEvent callback, FAIL_IF '!ssl')  // NAME 3 agree qwen+sonnet [event 1 neutral, sender 1 neutral]; was Unknown_5418C0: neutral
 	void Bring_To_Front();																	// 0x541930 (FAIL_IF '!ssl': the static sort list's 0x6DB950)	// NAME 3 agree qwen+sonnet; was Unknown_541930
@@ -107,7 +107,7 @@ public:
 	bool Is_Active() { return(Active); }													// (ui_group.cpp's asserts 'Get_Interface()->Is_Active()')  // NAME 3 agree qwen+sonnet: the asserts'
 	bool Is_Partially_Deactivated() { return(PartialDeactivatedGadget != NULL); }			// (ui_group.cpp's G_ASSERT line 403)  // NAME 2 builder: the assert's
 
-	LineDisplayClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)
+	ClientClass *Client;															// +0x40 (ui_line_display.cpp's assert's name; the constructor: the view's slot +0x20's +0x4C)
 	int Unknown44;																			// +0x44: nothing is shown while it is 0 (the view's scene, slot +0x50: referenced)
 	UIViewClass *View;																		// +0x48 (the destructor's G_ASSERT '!View')  // NAME 2 builder: the assert's
 #ifdef __INTRFACE_MEMBERS

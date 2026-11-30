@@ -22,7 +22,7 @@
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
 
 #include "aux_roots.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
-#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
 
 
 

@@ -54,7 +54,7 @@ public:
 	void Unknown_5D2B90();								// 0x5D2B90 (the ship's model into the PIP)
 	void Load_Mounts();								// 0x5D2C50 (FAIL_IF '!Get_Client()' l.451: Mounts from 'Inventory.Mounts')	// NAME 3 agree qwen+sonnet; was Unknown_5D2C50
 	void Clear_Mounts();								// 0x5D2EB0 (Mounts deleted and emptied; no caller: inlined into 0x5D1A00 and 0x5D2C50)	// NAME 3 agree qwen+sonnet; was Unknown_5D2EB0
-	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IF '!Get_Client()')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	ClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IF '!Get_Client()')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('tsi07a'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
 	ShipEquipPipClass *ShipPip;						// +0xD4 (the ship's PIP)  // NAME 3 agree qwen+sonnet: what it shows

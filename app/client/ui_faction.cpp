@@ -21,7 +21,7 @@
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
 
 #include "..\shared\auth_product.h"
-#include "line_display_client.h"
+
 
 
 

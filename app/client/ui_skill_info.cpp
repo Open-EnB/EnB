@@ -40,7 +40,7 @@ public:
 };
 
 // 0x62B930
-SkillInfoInterfaceClass::SkillInfoInterfaceClass(LineDisplayClientClass *client, SkillDataClass *skill) :
+SkillInfoInterfaceClass::SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill) :
 	SlotInfoInterfaceClass(client, "SKILL_INFO_MAIN"),
 	UnknownB0(NULL),
 	SkillData(skill)

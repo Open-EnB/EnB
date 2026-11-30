@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_combobox.cpp. Notes at the end of the file.
-#define __INTRFACE_MEMBERS	// intrface.h: InterfaceClass(LineDisplayClientClass *), the base of the second constructor
+#define __INTRFACE_MEMBERS	// intrface.h: InterfaceClass(ClientClass *), the base of the second constructor
 #include <string.h>
 #include <string>
 #include <vector>
@@ -153,7 +153,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
 // 0x5789E0
 UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	AttachBone(0),
 	Model(model),
 	Style(""),

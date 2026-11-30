@@ -112,19 +112,19 @@ static struct Clienttest_Sound_Manager { Clienttest_Sound_Manager() { TheSoundMa
 // ui_line_display.cpp (the handlers 32-36 through SpaceClientClass +0x1280): the members cpacket.cpp calls, as
 // ui_line_display.h declares them (non-virtual: same mangling); clienttest.cpp points LineDisplay at a fake. The
 // constructor Init calls stands in here too: from app.lib it would pull ui_line_display.obj (LNK2005 on these)
-class LineDisplayClientClass;
+class ClientClass;
 // Stays a stand-in: ui_line_display.h's class has virtuals, so the constructor here would emit its vtable (and pull ui_line_display.obj).
 class LineDisplayInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LineDisplayInterface(LineDisplayClientClass *client);
+	LineDisplayInterface(ClientClass *client);
 	void Add_Line(const char *text, int display_time, const char *font, int priority);
 	void Add_Line_7(const char *text, int display_time, const char *font);
 	void Add_Line_3(const char *text, int display_time, const char *font);
 	void Show_Ephemeral(const char *type);
 	void Flush_Lines();
 };
-LineDisplayInterface::LineDisplayInterface(LineDisplayClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
+LineDisplayInterface::LineDisplayInterface(ClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
 void LineDisplayInterface::Add_Line(const char *text, int display_time, const char *font, int priority) { Trace("stub UILineDisplayClass::Add_Line '%s' %d '%s' %d", text ? text : "(null)", display_time, font ? font : "(null)", priority); }
 void LineDisplayInterface::Add_Line_7(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_7 '%s' %d '%s'", text ? text : "(null)", display_time, font ? font : "(null)"); }
 void LineDisplayInterface::Add_Line_3(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_3 '%s' %d '%s'", Chat_Trace_Text(text).c_str(), display_time, font ? font : "(null)"); }

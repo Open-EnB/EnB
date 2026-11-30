@@ -17,7 +17,7 @@
 #include <stdarg.h>
 
 // 0x589D30
-DynamicWindowInterfaceClass::DynamicWindowInterfaceClass(LineDisplayClientClass *client, const char *name, int level) :
+DynamicWindowInterfaceClass::DynamicWindowInterfaceClass(ClientClass *client, const char *name, int level) :
 	InterfaceClass(client),
 	MainGadget(NULL),
 	NextGadgetId(0x457),

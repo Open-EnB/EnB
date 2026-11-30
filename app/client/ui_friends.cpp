@@ -22,7 +22,7 @@
 #include "option.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-#include "line_display_client.h"
+
 
 
 

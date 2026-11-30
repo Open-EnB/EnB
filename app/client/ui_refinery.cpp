@@ -21,7 +21,7 @@
 #include "..\shared\auth_product.h"
 
 
-#include "line_display_client.h"
+
 
 
 
@@ -632,7 +632,7 @@ void UIRefineryClass::Unknown_5EDCC0()
 }
 
 static std::string Unknown_5EE7F0(int validity);
-static std::string Get_Target_Item_Name(DeltaContainer *auxdata, LineDisplayClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
+static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
 
 
 void UIRefineryClass::Unknown_5EDFD0()
@@ -644,7 +644,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 			if (Unknown0B05) {
 				SelectedRow = -1;
 			} else {
-				LineDisplayClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);
+				ClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 				Client->As_Space_Client()->Unknown_74D990(0x11, (char *)message.c_str(), 0);
 			}
@@ -685,7 +685,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 
 
 // 0x5EE460
-static std::string Get_Target_Item_Name(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
+static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
 {
 	static std::string unknown_item("Unknown Item");	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!auxdata) return(unknown_item);

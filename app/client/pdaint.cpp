@@ -21,16 +21,16 @@
 #include "ui_experience.h"	// ExperienceBarsClass (+0xB4)
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 #include "..\shared\auth_product.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24();
-	virtual int Unknown_28();							// +0x28 (what the experience display shows)
-};
+
+
+
+
+
+
+
+
+
+
 
 
 #include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
@@ -54,7 +54,7 @@ static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 3 agree
 
 // 0x693140
 PDAInterface::PDAInterface(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	Experience(NULL),
 	UnknownBC(true)
 {
@@ -78,7 +78,7 @@ void PDAInterface::Unknown_54()
 	Vault->Unknown_54();
 	Character = Create_NEW(new CharacterInfoInterface(client));
 	Character->Unknown_54();
-	Ping = Create_NEW(new PingInterface((LineDisplayClientClass *)Get_Client()->As_Space_Client()));
+	Ping = Create_NEW(new PingInterface((ClientClass *)Get_Client()->As_Space_Client()));
 	Ping->Unknown_54();
 	Starmap = Create_NEW(new StarmapInterface(client));
 	Starmap->Unknown_54();
@@ -146,8 +146,8 @@ void PDAInterface::Unknown_60()
 		FAIL_IF(!Get_Client()) return;
 		SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 		if (Experience) {
-			if ((int)Experience->Get_Object() != Get_Client()->Unknown_28()) {
-				Experience->Unknown_08((ClientObjectClass *)Get_Client()->Unknown_28());
+			if (Experience->Get_Object() != Get_Client()->Get_Avatar()) {
+				Experience->Unknown_08(Get_Client()->Get_Avatar());
 			}
 			Experience->Unknown_10();
 		}

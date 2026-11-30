@@ -1442,15 +1442,15 @@
  },
  {
   "address": "0x7268E0",
-  "symbol": "?As_Space_Client@ClientClass@@UAEHXZ",
-  "evidence": "ClientClass's slot +0x18 named after the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; D243, P-G2-1; RN 2026-11-12); was Unknown_18",
-  "replaces": "?Unknown_18@ClientClass@@UAEHXZ"
+  "symbol": "?As_Space_Client@ClientClass@@UAEPAVSpaceClientClass@@XZ",
+  "evidence": "ClientClass's slot +0x18 named after the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; D243, P-G2-1; RN 2026-11-12); was Unknown_18; As_Space_Client returns SpaceClientClass * (SpaceClientClass 0x740AC0 returns this, the windows call through it; I11 2026-11-30)",
+  "replaces": "?As_Space_Client@ClientClass@@UAEHXZ"
  },
  {
   "address": "0x740AC0",
-  "symbol": "?As_Space_Client@SpaceClientClass@@UAEHXZ",
-  "evidence": "ClientClass's slot +0x18 named after the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; D243, P-G2-1; RN 2026-11-12); was Unknown_18 (SClient's override returns this)",
-  "replaces": "?Unknown_18@SpaceClientClass@@UAEHXZ"
+  "symbol": "?As_Space_Client@SpaceClientClass@@UAEPAV1@XZ",
+  "evidence": "ClientClass's slot +0x18 named after the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; D243, P-G2-1; RN 2026-11-12); was Unknown_18 (SClient's override returns this); As_Space_Client returns SpaceClientClass * (SpaceClientClass 0x740AC0 returns this, the windows call through it; I11 2026-11-30)",
+  "replaces": "?As_Space_Client@SpaceClientClass@@UAEHXZ"
  },
  {
   "address": "0x697A10",
@@ -1536,9 +1536,9 @@
  },
  {
   "address": "0x531660",
-  "symbol": "??0ItemExaminationInterface@@QAE@PAVLineDisplayClientClass@@ABV?$RefCountPtr@VInvDataClass@@@@@Z",
-  "evidence": "ui_slot_info.h's phantom UISlotInfoItemClass retired: the item examination window holds the InvDataClass ui_slot_info.cpp's 0x630280 passes it (slot_data's +0x10 Unknown_10), and the slot +0x90 returns its SlotDataClass (X1, 2026-11-14)",
-  "replaces": "??0ItemExaminationInterface@@QAE@PAVLineDisplayClientClass@@ABV?$RefCountPtr@VUISlotInfoItemClass@@@@@Z"
+  "symbol": "??0ItemExaminationInterface@@QAE@PAVClientClass@@ABV?$RefCountPtr@VInvDataClass@@@@@Z",
+  "evidence": "ui_slot_info.h's phantom UISlotInfoItemClass retired: the item examination window holds the InvDataClass ui_slot_info.cpp's 0x630280 passes it (slot_data's +0x10 Unknown_10), and the slot +0x90 returns its SlotDataClass (X1, 2026-11-14); InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
+  "replaces": "??0ItemExaminationInterface@@QAE@PAVLineDisplayClientClass@@ABV?$RefCountPtr@VInvDataClass@@@@@Z"
  },
  {
   "address": "0x5328F0",
@@ -13649,9 +13649,9 @@
  },
  {
   "address": "0x50A850",
-  "symbol": "??0CockpitCameraGadgetClass@@QAE@HHHHPAVLineDisplayClientClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CtrnGadgetClass::CtrnGadgetClass",
-  "replaces": "??0CtrnGadgetClass@@QAE@HHHHPAVLineDisplayClientClass@@@Z"
+  "symbol": "??0CockpitCameraGadgetClass@@QAE@HHHHPAVClientClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was CtrnGadgetClass::CtrnGadgetClass; InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
+  "replaces": "??0CockpitCameraGadgetClass@@QAE@HHHHPAVLineDisplayClientClass@@@Z"
  },
  {
   "address": "0x50AAE0",
@@ -20677,5 +20677,23 @@
   "evidence": "opcode 54's factory 0x869790 does push 0x18 and calls 0x8A1590, which calls ServerReadyPacketClass's constructor and stores this vtable; pkserverredirect.h's ClientRedirectPacketClass (the thunk order's name) is the one class (run 2026-11-29, I6)",
   "kind": "vtable",
   "replaces": "??_7ServerRedirectPacketClass@@6B@"
+ },
+ {
+  "address": "0x540D30",
+  "symbol": "??0InterfaceClass@@QAE@PAVClientClass@@@Z",
+  "evidence": "InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
+  "replaces": "??0InterfaceClass@@QAE@PAVLineDisplayClientClass@@@Z"
+ },
+ {
+  "address": "0x5A5410",
+  "symbol": "??0LineDisplayInterface@@QAE@PAVClientClass@@@Z",
+  "evidence": "InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
+  "replaces": "??0LineDisplayInterface@@QAE@PAVLineDisplayClientClass@@@Z"
+ },
+ {
+  "address": "0x5D7630",
+  "symbol": "??0PingInterface@@QAE@PAVClientClass@@@Z",
+  "evidence": "InterfaceClass::Client is ClientClass (LineDisplayClientClass was ClientClass seen through its vtable: slot +0x18 As_Space_Client, +0x28 Get_Avatar, +0x112C AvatarID; I11 2026-11-30)",
+  "replaces": "??0PingInterface@@QAE@PAVLineDisplayClientClass@@@Z"
  }
 ]

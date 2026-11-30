@@ -40,7 +40,7 @@ UIChatReplyListOptionStruct::~UIChatReplyListOptionStruct()
 
 // 0x56E2A0
 UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
-	InterfaceClass((LineDisplayClientClass *)client),
+	InterfaceClass((ClientClass *)client),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),

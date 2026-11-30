@@ -17,7 +17,7 @@ class UISkillInfoAbilityClass;
 class SkillInfoInterfaceClass : public SlotInfoInterfaceClass  // NAME 3 agree qwen+sonnet; was UISkillInfoClass: (2 d24) / class-from-file (D24) for app\Client\ui_skill_info.cpp
 {
 public:
-	SkillInfoInterfaceClass(LineDisplayClientClass *client, SkillDataClass *skill);				// 0x62B930  // NAME 1 [client, skill]: what 0x630280 passes
+	SkillInfoInterfaceClass(ClientClass *client, SkillDataClass *skill);				// 0x62B930  // NAME 1 [client, skill]: what 0x630280 passes
 	virtual ~SkillInfoInterfaceClass();															// 0x62BA70 (slot 0x62BA40)
 	virtual void Activate();																// 0x62C520 (beside the slot's shortcut: FAIL_IF '!window', '!scut_robj', '!bttn_sub')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x62C8E0 (the gadget let go)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
