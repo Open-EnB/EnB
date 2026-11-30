@@ -19,14 +19,14 @@
 #include "WWAudio.h"
 #include "..\kernel\kernel.h"
 
-#include "..\dbgmgr\dbgmgr.h"
+void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
 
-#include "unknown_445560.h"
-
-
-
-
-
+struct VersionStruct							// NAME 3 agree qwen+sonnet; was Unknown_VersionStruct: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's)
+{
+	VersionStruct(int major = 0, int minor = 0) : Major(major), Minor(minor) {}	// NAME 1 [major, minor]: its members
+	int Major;											// NAME 3 agree qwen+sonnet: tsk_login.cpp's
+	int Minor;											// NAME 3 agree qwen+sonnet: tsk_login.cpp's
+};
 
 unsigned long Unknown_BDBE4C;							// 0xBDBE4C: WinMain's GetTickCount at start-up  // NAME 1 [Unknown_BDBE4C]: neutral (D10)
 

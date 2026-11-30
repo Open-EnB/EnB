@@ -3,7 +3,7 @@
 #include "..\shared\g_assert.h"
 #include <ctype.h>
 
-#include "..\shared\message.h"
+void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
 
 static bool Key_Repeat_Enabled = true;					// Set_Repeat's flag: auto-repeated presses are kept  // NAME 3 agree qwen+sonnet; was Unknown_B6EA58: neutral (D10)
 static unsigned char Unknown_BDAAE8[INPUT_KEY_COUNT];	// 1: a letter, 2: a key of the numeric pad's second meaning  // NAME 1 [Unknown_BDAAE8]: neutral (D10)

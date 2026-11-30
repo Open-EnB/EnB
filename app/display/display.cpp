@@ -8,7 +8,7 @@
 **	loaders; its shut-down (0x442FF0). The texture depth report sits on the client's line 260 (D25).
 **	Notes at the end.
 */
-#include "display.h"
+
 
 
 #include <windows.h>
@@ -24,7 +24,7 @@
 #include "..\input\winmsg.h"
 #include "display.h"
 // dbgmgr.cpp's log
-#include "..\dbgmgr\dbgmgr.h"
+void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
 
 // E&B's asset manager (main_client.cpp makes it)
 #include "..\shared\enbassetmgr.h"
