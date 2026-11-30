@@ -21,7 +21,7 @@ class UnknownTextGadgetClass;
 class TextureClass;
 class GadgetClass;
 class FlashingGadgetEvent;
-class SClientUnknown1334Class;
+class DecalLibraryClass;
 class ShipCustDescClass;
 class ShipRecustomizationCostClass;
 class Vector3;
@@ -115,7 +115,7 @@ public:
 	char Unknown31C[0x320 - 0x31C];						// +0x31C
 	MoneyClass Unknown320;								// +0x320 (the destructor's EH states 5 / 6: 0x4A7780)
 	MoneyClass Unknown328;								// +0x328
-	SClientUnknown1334Class *DecalLibrary;				// +0x330 the decal library	// NAME 3 agree qwen+sonnet; was Unknown330
+	DecalLibraryClass *DecalLibrary;				// +0x330 the decal library	// NAME 3 agree qwen+sonnet; was Unknown330
 	bool Unknown334;									// +0x334
 	ShipRecustomizationCostClass RecustomizationCost;			// +0x338 (constructor 0x8499C0; 0x61F250 copies the packet's costs into it)	// NAME 3 agree qwen+sonnet; was Unknown338
 	ShipCustDescClass OriginalDesc;						// +0x36C the ship before the changes (0x61F250; 0x61F180 prices the description against it)	// NAME 3 agree qwen+sonnet; was Unknown36C

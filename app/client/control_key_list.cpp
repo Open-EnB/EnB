@@ -10,8 +10,8 @@
 struct InterfaceKeyEntryStruct  // NAME 1: neutral (D10)
 {
 	InterfaceKeyEntryStruct(const KernelEventClass &event, int data);
-	void Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721CC0: its key pushed on the dispatcher  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721CC0: what 0x721F40 passes
-	void Deactivate(LoginUnknown0CClass *dispatcher, InterfaceClass *iface);							// 0x721CF0: its key removed from the dispatcher	// NAME 3 agree qwen+sonnet; was Unknown_721CF0
+	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721CC0: its key pushed on the dispatcher  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721CC0: what 0x721F40 passes
+	void Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface);							// 0x721CF0: its key removed from the dispatcher	// NAME 3 agree qwen+sonnet; was Unknown_721CF0
 
 	KernelEventClass Event;		// +0x00
 	int Data;					// +0x10 (the handler's id: Add_Keys_To_List' handler)
@@ -21,13 +21,13 @@ struct InterfaceKeyEntryStruct  // NAME 1: neutral (D10)
 
 
 // 0x721CC0
-void InterfaceKeyEntryStruct::Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
+void InterfaceKeyEntryStruct::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
 {
 	dispatcher->Unknown_429AF0(&Event, (InputActionClass *)handler, Data, iface);
 }
 
 // 0x721CF0
-void InterfaceKeyEntryStruct::Deactivate(LoginUnknown0CClass *dispatcher, InterfaceClass *iface)
+void InterfaceKeyEntryStruct::Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface)
 {
 	dispatcher->Unknown_429D90(&Event, iface);
 }
@@ -82,7 +82,7 @@ void ControlKeyListClass::Remove(const KernelEventClass &event)
 }
 
 // 0x721F40
-void ControlKeyListClass::Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
+void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
 {
 	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
 		node->Data()->Activate(dispatcher, handler, iface);
@@ -90,7 +90,7 @@ void ControlKeyListClass::Activate(LoginUnknown0CClass *dispatcher, RefCountClas
 }
 
 // 0x721F80
-void ControlKeyListClass::Deactivate(LoginUnknown0CClass *dispatcher, InterfaceClass *iface)
+void ControlKeyListClass::Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface)
 {
 	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
 		node->Data()->Deactivate(dispatcher, iface);

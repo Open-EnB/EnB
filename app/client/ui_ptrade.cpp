@@ -58,12 +58,12 @@ PlayerTradeInterface::PlayerTradeInterface(SpaceClientClass *client) :
 	PlayerPIP(NULL),
 	OtherPIP(NULL),
 	State(UI_CLOSED),
-	Unknown0D8(0),
-	Unknown0DC(false),
-	Unknown0DD(false),
-	Unknown0DE(false)
+	CloseTimer(0),
+	PDAWasOpen(false),
+	AwaitingConfirmation(false),
+	TradeConfirmed(false)
 {
-	memset(&Unknown0B8, 0, sizeof(Unknown0B8) + sizeof(Unknown0BC));
+	memset(&Unknown0B8, 0, sizeof(Unknown0B8) + sizeof(Buttons));
 	Unknown_BE67BC->Load("fa_trade00a.ini");
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
@@ -82,7 +82,7 @@ PlayerTradeInterface::~PlayerTradeInterface()
 	G_ASSERT(State == UI_CLOSED);
 	Unknown0AC = NULL;
 	Unknown0B0 = NULL;
-	Unknown0B4 = NULL;
+	CreditsEntry = NULL;
 	delete PlayerPIP;
 	delete OtherPIP;
 	PlayerPIP = NULL;
@@ -101,10 +101,10 @@ static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00
 class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIPTradeCreditsClass> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
+	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
 
-	RefCountPtr<UIPTradeCreditsClass> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
+	RefCountPtr<UIStringEntryClass> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
 
 
@@ -117,19 +117,19 @@ void PlayerTradeInterface::Unknown_54()
 	for (int id = 1; id < 5; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850B0[id - 1]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Unknown0BC[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
-		Unknown64.Unknown_6870E0(Unknown0BC[id - 1], id, View, 1, 0);
-		Unknown_5BB4F0(Unknown0BC[id - 1]);
+		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+		Unknown64.Unknown_6870E0(Buttons[id - 1], id, View, 1, 0);
+		Unknown_5BB4F0(Buttons[id - 1]);
 		if (Unknown_B850C4[id - 1]) {
 			RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B850C4[id - 1], InterfaceMesh->Peek_Mesh_Object()));
 			font->Set_Sort_Level(robj->Get_Sort_Level() - 1);
-			((ButtonGadgetClass *)Unknown0BC[id - 1])->Set_Font_Style(font.Peek());
+			((ButtonGadgetClass *)Buttons[id - 1])->Set_Font_Style(font.Peek());
 		}
 	}
-	GadgetClass::Set_Tooltip(Unknown0BC[1], "UI_PTRADE", "CANCEL");
-	GadgetClass::Set_Tooltip(Unknown0BC[0], "UI_PTRADE", "CANCEL");
-	GadgetClass::Set_Tooltip(Unknown0BC[2], "UI_PTRADE", "CONFIRM");
-	GadgetClass::Set_Tooltip(Unknown0BC[3], "UI_PTRADE", "CREDITS");
+	GadgetClass::Set_Tooltip(Buttons[1], "UI_PTRADE", "CANCEL");
+	GadgetClass::Set_Tooltip(Buttons[0], "UI_PTRADE", "CANCEL");
+	GadgetClass::Set_Tooltip(Buttons[2], "UI_PTRADE", "CONFIRM");
+	GadgetClass::Set_Tooltip(Buttons[3], "UI_PTRADE", "CREDITS");
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
@@ -137,10 +137,10 @@ void PlayerTradeInterface::Unknown_54()
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
 	Unknown0B0->Unknown_54();
-	Unknown0B4 = Create_Get(new UIPTradeCreditsClass(sclient, 0, 9));
-	Unknown0B4->Unknown_54();
-	Unknown0B4->Unknown_64A270("Enter Amount of Credits");
-	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), Unknown0B4);
+	CreditsEntry = Create_Get(new UIStringEntryClass(sclient, 0, 9));
+	CreditsEntry->Unknown_54();
+	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
+	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);
 	Unknown64.Unknown_6870E0(credits, 6, View, 1, 0);
 	FAIL_IF(PlayerPIP) return;
 	FAIL_IF(OtherPIP) return;
@@ -159,10 +159,10 @@ RenderObjClass *UIMeshClass::Unknown_5E26D0()
 // 0x5E2F70
 void PlayerTradeInterface::Unknown_5E2F70(bool on)
 {
-	Unknown0DD = on;
+	AwaitingConfirmation = on;
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) {
-		if (Unknown0DD) font->Change_Text("Awaiting Trade Confirmation", 0);
+		if (AwaitingConfirmation) font->Change_Text("Awaiting Trade Confirmation", 0);
 		else font->Change_Text("", 0);
 	}
 }
@@ -174,7 +174,7 @@ void PlayerTradeInterface::Activate()
 		InterfaceSortScopeClass sort(this);
 		State = UI_OPEN;
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		Unknown0DC = sclient->PDAWindow->Unknown_695780(false);
+		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
 		PlayerPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
 		OtherPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
 		Unknown5BB320Class::Activate();
@@ -193,7 +193,7 @@ void PlayerTradeInterface::Activate()
 		Enable_Buttons(true);
 		Unknown_5E2F70(false);
 		Unknown0E0 = MoneyClass();
-		Unknown0D8 = 0;	// (budget-device audit 2026-11-19: a dead font.Peek() here is no longer needed (the file is exact without it))
+		CloseTimer = 0;	// (budget-device audit 2026-11-19: a dead font.Peek() here is no longer needed (the file is exact without it))
 	}
 }
 
@@ -204,9 +204,9 @@ void PlayerTradeInterface::Deactivate()
 		State = UI_CLOSED;
 		Unknown0AC->Deactivate();
 		Unknown0B0->Deactivate();
-		Unknown0B4->Deactivate();
+		CreditsEntry->Deactivate();
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		if (Unknown0DC) {
+		if (PDAWasOpen) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
 		Unknown_5E2F70(false);
@@ -226,10 +226,10 @@ void PlayerTradeInterface::Unknown_60()
 	PlayerPIP->Update_Avatar(0, ((ClientClass *)Client)->AvatarID, 0);
 	OtherPIP->Update_Avatar(0, ((ClientClass *)Client)->TradePartnerID, 0);
 	Unknown5BB320Class::Unknown_60();
-	if (Unknown0D8 > 0.0f) {
-		Unknown0D8 -= WW3D::Get_Frame_Time() * 0.001f;
-		if (Unknown0D8 < 0.0f) {
-			Unknown0D8 = 0.0f;
+	if (CloseTimer > 0.0f) {
+		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
+		if (CloseTimer < 0.0f) {
+			CloseTimer = 0.0f;
 			Deactivate();
 		}
 	}
@@ -253,13 +253,13 @@ bool PlayerTradeInterface::Process_Input(int key)
 		case 4:
 		{
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown0B4->Activate();
+			CreditsEntry->Activate();
 			char text[0x14];
 			if (Unknown0E0 > MoneyClass()) {
 				_snprintf(text, sizeof(text), "%d", Unknown0E0.Amount);
-				Unknown0B4->Unknown_64A2B0(text);
+				CreditsEntry->Unknown_64A2B0(text);
 			} else {
-				Unknown0B4->Unknown_64A2B0("");
+				CreditsEntry->Unknown_64A2B0("");
 			}
 			Enable_Buttons(false);
 			return(true);
@@ -271,7 +271,7 @@ bool PlayerTradeInterface::Process_Input(int key)
 // 0x5E2F00
 void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	if (Unknown0B4) Unknown0B4->Unknown_7C(view, false);
+	if (CreditsEntry) CreditsEntry->Unknown_7C(view, false);
 	if (Unknown0AC) Unknown0AC->Unknown_7C(view, arg);
 	if (Unknown0B0) Unknown0B0->Unknown_7C(view, arg);
 	Unknown5BB320Class::Unknown_7C(view, arg);
@@ -280,10 +280,10 @@ void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
 // 0x5E3050
 void PlayerTradeInterface::Unknown_5E3050(bool on)
 {
-	Unknown0DE = on;
+	TradeConfirmed = on;
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) {
-		if (Unknown0DE) font->Change_Text("Trade has been confirmed", 0);
+		if (TradeConfirmed) font->Change_Text("Trade has been confirmed", 0);
 		else font->Change_Text("", 0);
 	}
 }
@@ -293,7 +293,7 @@ void PlayerTradeInterface::Unknown_5E3130()
 {
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) font->Change_Text("Trading has successfully completed.", 0);
-	Unknown0D8 = 2.0f;
+	CloseTimer = 2.0f;
 	Enable_Buttons(false);
 }
 
@@ -421,7 +421,7 @@ void PlayerTradeInterface::Unknown_5E3340()
 void PlayerTradeInterface::Enable_Buttons(bool on)
 {
 	for (int i = 0; i < 4; i++) {
-		Unknown0BC[i]->Enable(on);
+		Buttons[i]->Enable(on);
 	}
 	if (on) {
 		if (!Unknown0AC->Active) Unknown0AC->Activate();
@@ -455,11 +455,11 @@ void PlayerTradeInterface::Unknown_5E37F0()
 // 0x5E39F0
 void PlayerTradeInterface::Unknown_5E39F0()
 {
-	if (Unknown0B4 && Unknown0B4->Active) {
-		int result = Unknown0B4->Unknown_64A220();
+	if (CreditsEntry && CreditsEntry->Active) {
+		int result = CreditsEntry->Unknown_64A220();
 		if (result != 0) {
 			if (result == 2) {
-				int amount = atoi(Unknown0B4->Unknown_64A240());
+				int amount = atoi(CreditsEntry->Unknown_64A240());
 				MoneyClass money;
 				DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 				DeltaTemplateClass<MoneyClass> *t = Find_Money_Field(aux, "Money");
@@ -474,7 +474,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 					Client->As_Space_Client()->Unknown_74D990(0x11, (char *)text.c_str(), 0);
 				}
 			}
-			Unknown0B4->Deactivate();
+			CreditsEntry->Deactivate();
 			Enable_Buttons(true);
 		}
 	}
@@ -506,7 +506,7 @@ bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, fl
 }
 
 // 0x5E3F40
-UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIPTradeCreditsClass> credits) :
+UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits) :
 	UIBackGadget(model)
 {
 	Credits = credits;

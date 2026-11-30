@@ -47,7 +47,7 @@ void Message_Info(const char *sender, const char *category, const char *file, in
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): the avatar's models
 // (body 0x77E9D0, head 0x77F000, weapon 0x77E0E0, accessory 0x77F960) load overbright (MODULATE2X), as FE_ROOM does
 static inline NLPClass *NLP_Of(AvatarClass *avatar) { return(avatar->PlayerNLP); } // NAME 1: neutral (D10)
-void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *env_maps,
+void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *env_maps,
 	const Vector3 *skin);	// 0x80FCE0 (shiputils.cpp)
 
 // 0x77B760: a count from first, one more while Random(0, 1000) * 0.001 stays at or above 0.7, up to last (0x781EA0
@@ -82,7 +82,7 @@ float Unknown_77B7D0(float t)	// NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 n
 
 // 0x77B870
 // (every member in the init list, in declaration order: the client stores them all before the vtable)
-AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps)
+AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapManagerClass *env_maps)
 	: CompositeRenderObjClass(),
 	  Unknown0E4(0),
 	  PlayerNLP(NULL),
@@ -1194,7 +1194,7 @@ void AvatarClass::Unknown_780790(int index, int metal)
 // a half's metal and its colour, white when the metal is an environment map (>= 0); then shiputils.cpp's 0x80FCE0 on
 // the body and the head with the skin colour
 // The region pair constructs its halves: copy ctor 0x780AC0 at Shirt, inline at Pants; vector insert uses assignment 0x62A5D0.
-void AvatarClass::Unknown_780810(EnvironmentMapManagerClass *env_maps)
+void AvatarClass::Unknown_780810(EnvMapManagerClass *env_maps)
 {
 	if (env_maps) {
 		std::vector<ColorizationRegionStruct> regions;

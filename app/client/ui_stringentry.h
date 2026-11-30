@@ -7,11 +7,11 @@
 
 class UnknownTextGadgetClass;
 class GadgetClass;
-class UIPTradeCreditsClass : public Unknown5BB320Class	// NAME 1: neutral (D10): what ui_ptrade.cpp asks it for (the tooltips' section is 'UI_STRINGENTRY')
+class UIStringEntryClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet; was UIPTradeCreditsClass: neutral (D10): what ui_ptrade.cpp asks it for (the tooltips' section is 'UI_STRINGENTRY')
 {
 public:
-	UIPTradeCreditsClass(SpaceClientClass *client, int a, int b);	// 0x649890 (the set-up passes the client, 0, 9)  // NAME 1 [client, a, b]: what the set-up passes
-	~UIPTradeCreditsClass();							// 0x649A00 (table 0xAF88BC; slot 0x6499D0)
+	UIStringEntryClass(SpaceClientClass *client, int a, int b);	// 0x649890 (the set-up passes the client, 0, 9)  // NAME 1 [client, a, b]: what the set-up passes
+	~UIStringEntryClass();							// 0x649A00 (table 0xAF88BC; slot 0x6499D0)
 	virtual void Unknown_54();							// +0x54 0x649AA0 (the buttons, the entry, the back)
 	virtual void Activate();							// +0x58 0x649E90 (activated: the entry focused and emptied)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x649F70 (deactivated)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

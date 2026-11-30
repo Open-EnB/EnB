@@ -48,7 +48,7 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 #include "eff_line.h"
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
 extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as ui_line_display.cpp's
-static inline int Unknown_Time(const ClientClass *client) { return(client->Unknown10BC); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
+static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
 EffectClass::EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
@@ -155,10 +155,10 @@ bool EffectClass::Unknown_6E6AD0()
 	bool done = false;
 	switch (Flag.State) {
 		case 0:
-			if (Client->Unknown10BC - StartTime >= 0x80000000) {
+			if (Client->CurrentTime - StartTime >= 0x80000000) {
 				break;
 			}
-			StartTime = Client->Unknown10BC;
+			StartTime = Client->CurrentTime;
 			Flag.State = 1;
 			if (!(bool)Flag.Unknown3) {
 				Play_SFX();
@@ -166,7 +166,7 @@ bool EffectClass::Unknown_6E6AD0()
 			Unknown_18();
 			Unknown_6E6FE0();
 		case 1:
-			if (Duration != (unsigned)-1 && (done = (Client->Unknown10BC - StartTime - Duration < 0x80000000)) != false) {
+			if (Duration != (unsigned)-1 && (done = (Client->CurrentTime - StartTime - Duration < 0x80000000)) != false) {
 				Flag.State = 2;
 				Unknown_20();
 				if (NextLinkID >= 0) {
@@ -178,10 +178,10 @@ bool EffectClass::Unknown_6E6AD0()
 				Unknown_1C();
 				if ((bool)Flag.Unknown3) {
 					Vector3 camera = Camera->Get_Position();
-					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
+					if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
 						Play_SFX();
 						int delay = TheRandom(Unknown40, Unknown44);
-						Unknown48 = Client->Unknown10BC + delay;
+						Unknown48 = Client->CurrentTime + delay;
 					}
 				}
 				if (Sound) {
@@ -210,7 +210,7 @@ bool EffectClass::Unknown_6E6AD0()
 // 0x6E6E30
 void EffectClass::Unknown_6E6E30()
 {
-	unsigned elapsed = Client->Unknown10BC - StartTime;
+	unsigned elapsed = Client->CurrentTime - StartTime;
 	if (elapsed < 0x80000000) {
 		Unknown_6E6F90(elapsed);
 	} else {
@@ -300,10 +300,10 @@ void EffectClass::Play_SFX()
 void EffectClass::Unknown_6E7260()
 {
 	Vector3 camera = Camera->Get_Position();
-	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->Unknown10BC - Unknown48 < 0x80000000) {
+	if ((Unknown_08(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
 		Play_SFX();
 		int delay = TheRandom(Unknown40, Unknown44);
-		Unknown48 = Client->Unknown10BC + delay;
+		Unknown48 = Client->CurrentTime + delay;
 	}
 }
 
@@ -340,7 +340,7 @@ void EffectClass::Unknown_6E73F0(const char *name, bool sfx_2d, float radius, in
 		Unknown3C = radius * radius;
 		Unknown40 = min_time;
 		Unknown44 = max_time;
-		Unknown48 = Client->Unknown10BC;
+		Unknown48 = Client->CurrentTime;
 	} else {
 		Set_Flag(8, false);
 	}

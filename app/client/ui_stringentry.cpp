@@ -26,7 +26,7 @@ RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  /
 static const char *Unknown_B8BA54[4] = { "CANCEL", "EXIT", "CONFIRM", "VALUE_BUTTON" };	// NAME 1: neutral (D10)
 
 // 0x649890
-UIPTradeCreditsClass::UIPTradeCreditsClass(SpaceClientClass *client, int a, int b) :
+UIStringEntryClass::UIStringEntryClass(SpaceClientClass *client, int a, int b) :
 	Unknown5BB320Class(new UIMeshClass("TRADE01A", 1), client),
 	Entry(NULL),
 	Result(0),
@@ -43,14 +43,14 @@ UIPTradeCreditsClass::UIPTradeCreditsClass(SpaceClientClass *client, int a, int 
 }
 
 // 0x649A00
-UIPTradeCreditsClass::~UIPTradeCreditsClass()
+UIStringEntryClass::~UIStringEntryClass()
 {
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_TRADE01A.INI");
 }
 
 // 0x649AA0
-void UIPTradeCreditsClass::Unknown_54()
+void UIStringEntryClass::Unknown_54()
 {
 	for (int i = 0; i < 4; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));	// NAME 3 agree qwen+sonnet
@@ -76,7 +76,7 @@ void UIPTradeCreditsClass::Unknown_54()
 }
 
 // 0x649E90
-void UIPTradeCreditsClass::Activate()
+void UIStringEntryClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
@@ -92,7 +92,7 @@ void UIPTradeCreditsClass::Activate()
 }
 
 // 0x649F70
-void UIPTradeCreditsClass::Deactivate()
+void UIStringEntryClass::Deactivate()
 {
 	if (Active) {
 		if (Entry) {
@@ -106,7 +106,7 @@ void UIPTradeCreditsClass::Deactivate()
 }
 
 // 0x649FE0
-void UIPTradeCreditsClass::Unknown_60()
+void UIStringEntryClass::Unknown_60()
 {
 	if (Entry) {
 		if (ConvertText) {
@@ -122,7 +122,7 @@ void UIPTradeCreditsClass::Unknown_60()
 }
 
 // 0x64A110
-bool UIPTradeCreditsClass::Process_Input(int key)
+bool UIStringEntryClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -147,13 +147,13 @@ bool UIPTradeCreditsClass::Process_Input(int key)
 }
 
 // 0x64A220
-int UIPTradeCreditsClass::Unknown_64A220()
+int UIStringEntryClass::Unknown_64A220()
 {
 	return(Result);
 }
 
 // 0x64A240
-const char *UIPTradeCreditsClass::Unknown_64A240()
+const char *UIStringEntryClass::Unknown_64A240()
 {
 	if (Entry) {
 		return(Entry->Get_Text());
@@ -162,7 +162,7 @@ const char *UIPTradeCreditsClass::Unknown_64A240()
 }
 
 // 0x64A270
-void UIPTradeCreditsClass::Unknown_64A270(const char *text)
+void UIStringEntryClass::Unknown_64A270(const char *text)
 {
 	FontSys *font = TheFontManager->Get_Style("TITLE01", InterfaceMesh->Peek_Mesh_Object());
 	if (font) {
@@ -171,7 +171,7 @@ void UIPTradeCreditsClass::Unknown_64A270(const char *text)
 }
 
 // 0x64A2B0
-void UIPTradeCreditsClass::Unknown_64A2B0(const char *text)
+void UIStringEntryClass::Unknown_64A2B0(const char *text)
 {
 	if (Entry) {
 		Entry->Set_Text(text, 0);
@@ -184,7 +184,7 @@ void UIPTradeCreditsClass::Unknown_64A2B0(const char *text)
 ** The object: 0x649890-0x64A2C8, then <string>'s guarded initialiser 0x64A2E0 (guard 0xC416FC, atexit 0x42B320) and
 ** the deleting destructor's two adjustor thunks 0x64A310 / 0x64A320 (tables 0xAF88B0, 0xAF88A4); sbaseview.json's
 ** 0x64A330 follows. No __FILE__ or assert string: the name is the tooltips' section (NAME 2, interim, D137); the class
-** keeps the name its first user gave it (UIPTradeCreditsClass) until the coordinator renames it (D24 would give
+** keeps the name its first user gave it (UIStringEntryClass) until the coordinator renames it (D24 would give
 ** UIStringEntryClass).
 ** 0x649FE0: Get_Text's copy is never deleted (the client leaks it too).
 */

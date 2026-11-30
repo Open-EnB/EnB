@@ -123,7 +123,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 Unknown5DB670InterfaceClass::~Unknown5DB670InterfaceClass()
 {
 	Deactivate();
-	TheFontManager->Unknown_6D2310(Model);
+	TheFontManager->Remove_Fonts(Model);
 	Unknown_BE67BC->Unload("end_screen00.ini");
 	Model = NULL;
 }

@@ -250,7 +250,7 @@ public:
 	virtual ~GalaxyMapRenderSectorClass();					// 0x7AB3A0 (deleting 0x7AB370)
 	virtual void Release_Item();							// +0x08 0x7AB5B0
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AB340
-	virtual bool Needs_Update() { return(Planet); }			// +0x14 0x7AB320
+	virtual bool Needs_Update() { return(IsPlanet); }			// +0x14 0x7AB320
 	virtual void Update();									// +0x18 0x7ABC60 (FAIL_IF '!robj')
 	virtual bool Add_To_Scene(const RefCountPtr<SceneClass> &scene);	// +0x1C 0x7ABB80 (FAIL_IF '!scene')
 	virtual SceneClass *Remove_From_Scene();				// +0x20 0x7ABC10
@@ -269,7 +269,7 @@ public:
 	RefCountPtr<GalaxyMapRenderSystemClass> System;			// +0x2C  // NAME 1: 0x7AB6D0 looks it up by the sector's Unknown10
 	RefCountPtr<FontSys> Name;								// +0x30 (GALAXY_MAP_SECTOR_NAME)  // NAME 2: the string template
 	RefCountPtr<RenderObjClass> Dot;						// +0x34 (sm_dot)  // NAME 2: the asset's
-	bool Planet;											// +0x38 (the data's types 7, 8)  // NAME 2: sm_planet
+	bool IsPlanet;											// +0x38 (the data's types 7, 8)  // NAME 3 agree qwen+sonnet; was Planet: sm_planet
 	bool Explored;											// +0x39  // NAME 1: 0x7A5400's
 };
 

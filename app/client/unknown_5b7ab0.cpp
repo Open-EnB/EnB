@@ -7,14 +7,14 @@
 #include "unknown_5b7ab0.h"
 #include "..\shared\auth_product.h"
 // 0x5B7AB0
-Unknown5B7AB0Class::Unknown5B7AB0Class(UIViewClass *view, const LayerClass &layer) :
+MenuInterfaceClass::MenuInterfaceClass(UIViewClass *view, const LayerClass &layer) :
 	Unknown5BB320Class(NULL, view, layer)
 {
 	InterfaceMesh = new UIMeshClass("mu01", 2);
 }
 
 // 0x5B7BA0
-Unknown5B7AB0Class::~Unknown5B7AB0Class()
+MenuInterfaceClass::~MenuInterfaceClass()
 {
 	if (InterfaceMesh) {
 		delete InterfaceMesh;
@@ -23,7 +23,7 @@ Unknown5B7AB0Class::~Unknown5B7AB0Class()
 }
 
 // 0x5B7C40
-void Unknown5B7AB0Class::Unknown_54()
+void MenuInterfaceClass::Unknown_54()
 {
 	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, 5, 3);
 	Unknown64.Unknown_6870E0(button, 1, View, 1, 0);
@@ -44,7 +44,7 @@ void Unknown5B7AB0Class::Unknown_54()
 }
 
 // 0x5B7EE0
-void Unknown5B7AB0Class::Activate()
+void MenuInterfaceClass::Activate()
 {
 	InterfaceSortScopeClass sort(this);
 	Unknown5BB320Class::Activate();
@@ -53,13 +53,13 @@ void Unknown5B7AB0Class::Activate()
 }
 
 // 0x5B7FA0
-void Unknown5B7AB0Class::Deactivate()
+void MenuInterfaceClass::Deactivate()
 {
 	Unknown5BB320Class::Deactivate();
 }
 
 // 0x5B7FC0
-bool Unknown5B7AB0Class::Process_Input(int key)
+bool MenuInterfaceClass::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -85,7 +85,7 @@ bool Unknown5B7AB0Class::Process_Input(int key)
 }
 
 // 0x5B80B0
-void Unknown5B7AB0Class::Unknown_60()
+void MenuInterfaceClass::Unknown_60()
 {
 	Unknown5BB320Class::Unknown_60();
 }

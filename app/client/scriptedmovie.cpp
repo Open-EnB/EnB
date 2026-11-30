@@ -133,8 +133,8 @@ static float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 // the members' classes as far as the constructor builds them (sclient.cpp defines them so)
 class Unknown67D360Class { public: ~Unknown67D360Class(); char Unknown00[0x14]; };	// 0x67D360  // NAME 1: neutral (D10)
 class Unknown619280Class { public: Unknown619280Class(); ~Unknown619280Class(); char Unknown00[0x44]; };	// 0x619280  // NAME 1: neutral (D10)
-// env_map_manager.cpp's object at the view's +0x140 (sclient.cpp's EnvironmentMapManagerClass), as far as Create_Skybox calls it
-class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknown10(2) {} ~EnvironmentMapManagerClass(); void Load(const char *ini); void Unknown_760770(int base_asset, bool a); std::vector<Unknown67D360Class> Unknown00; int Unknown10; INIClass INI; };	// destructor 0x679820, Load 0x760360, 0x760770  // NAME 1 [base_asset, a]: sclient.cpp's
+// env_map_manager.cpp's object at the view's +0x140 (sclient.cpp's EnvMapManagerClass), as far as Create_Skybox calls it
+class EnvMapManagerClass { public: EnvMapManagerClass() : Unknown10(2) {} ~EnvMapManagerClass(); void Load(const char *ini); void Unknown_760770(int base_asset, bool a); std::vector<Unknown67D360Class> Unknown00; int Unknown10; INIClass INI; };	// destructor 0x679820, Load 0x760360, 0x760770  // NAME 3 agree qwen+sonnet [EnvMapManagerClass, base_asset 1 neutral, a 1 neutral]; was EnvironmentMapManagerClass: sclient.cpp's
 // the skybox's interface: backint.cpp's BackInterfaceClass (backint.h, through sclient.h)
 
 
@@ -143,8 +143,8 @@ class EnvironmentMapManagerClass { public: EnvironmentMapManagerClass() : Unknow
 
 
 
-// decal.cpp's decal INIs at the view's +0x144 (sclient.h's SClientUnknown1334Class), as far as the shutdown deletes it
-class SClientUnknown1334Class { public: ~SClientUnknown1334Class(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class DefaultMaterial; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 agree qwen+sonnet [DefaultMaterial, textures 2 builder, swatches 2 builder, secret_textures 2 builder]; was Unknown74: the INI names (sclient.cpp's)
+// decal.cpp's decal INIs at the view's +0x144 (sclient.h's DecalLibraryClass), as far as the shutdown deletes it
+class DecalLibraryClass { public: ~DecalLibraryClass(); void Load(const char *textures, const char *swatches, const char *secret_textures); std::vector<int> Unknown00; std::vector<int> Unknown10; std::vector<int> Unknown20; Unknown619280Class Unknown30; Unknown619280Class DefaultMaterial; };	// 0x618A50, Load 0x75BE00 (decal.cpp)  // NAME 3 agree qwen+sonnet [DefaultMaterial, DecalLibraryClass, textures 2 builder, swatches 2 builder, secret_textures 2 builder]; was SClientUnknown1334Class: the INI names (sclient.cpp's) / was Unknown74
 // ViewerSettings (+0x68): unknown_490900.h (its first member the scene light, removed on the shutdown)
 #include "..\shared\unknown_490900.h"
 
@@ -232,9 +232,9 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, int arg, S
 		Unknown140 = sclient->EnvironmentMapManager;
 		DecalMaterialManager = sclient->Unknown1334;
 	} else {
-		Unknown140 = new EnvironmentMapManagerClass;
+		Unknown140 = new EnvMapManagerClass;
 		Unknown140->Load("envmaps.ini");
-		DecalMaterialManager = new SClientUnknown1334Class;
+		DecalMaterialManager = new DecalLibraryClass;
 		DecalMaterialManager->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
@@ -794,7 +794,7 @@ void ScriptedMovieViewClass::Process()
 
 
 #include "..\packets\pkcolorization.h"
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown);	// 0x80EFF0 (shiputils.cpp; cpacket.cpp declares it so)
 // Each region constructed from the two halves (avatar.cpp 0x780810's form): the half copy constructor 0x780AC0 called for second at the first three sites, inline at the last
 // 0x8020B0: the ship model's four colourization regions, each a then b, in a metal (shiputils.cpp's 0x80EFF0)
 void ScriptedMovieViewClass::Unknown_8020B0(RenderObjClass *model, Vector3 a, Vector3 b, int metal)
@@ -1392,7 +1392,7 @@ bool ScriptedMovieViewClass::Unknown_803310(ScriptedMovieLineClass *line)
 	if (params->Unknown_7FFD30("MAKE_SHIP_CHROME")) return(Unknown_809600(params, 0));
 	if (params->Unknown_7FFD30("ADD_NAME_DECAL")) return(Add_Name_Decal(params));
 	if (params->Unknown_7FFD30("ADD_DECAL")) return(Add_Decal_To_Ship(params));
-	if (params->Unknown_7FFD30("END_MOVIE")) return(Unknown_806AD0());
+	if (params->Unknown_7FFD30("END_MOVIE")) return(End_Movie());
 	if (params->Unknown_7FFD30("SHOW_CURRENT_FRAME")) {Unknown158 = true; return(true);}
 	if (params->Unknown_7FFD30("DONT_SHOW_CURRENT_FRAME")) {Unknown158 = false; return(true);}
 	if (params->Unknown_7FFD30("SKIP_FRAMES")) return(Skip_Frames(params));
@@ -2288,7 +2288,7 @@ bool ScriptedMovieViewClass::Set_Light_Diffuse_Color(ScriptedMovieLineClass *par
 
 
 // 0x806AD0
-bool ScriptedMovieViewClass::Unknown_806AD0()
+bool ScriptedMovieViewClass::End_Movie()
 {
 	Unknown6E = true;
 	return(true);
@@ -2499,7 +2499,7 @@ EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, Scripte
 		id = --client->LocalIDCounter;
 		Vector3 hsv(hue, saturation, value);
 		time = duration;
-		effect = Unknown_6E9490(desc_id, id, time, client->Unknown10BC, client, scale, hsv, 1.0f, -1, true);
+		effect = Unknown_6E9490(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
 	}
 
 
@@ -2910,7 +2910,7 @@ bool ScriptedMovieViewClass::Shake_Camera(ScriptedMovieLineClass *params)
 	float time = atof(param);
 
 	G_ASSERT(CameraEffects);
-	CameraEffects->Unknown_6E32E0(3, amount, time);
+	CameraEffects->Add_Effect(3, amount, time);
 	return(true);
 }
 
@@ -3383,7 +3383,7 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 
 
 #include "..\packets\pknamedecal.h"
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SClientUnknown1334Class *decal_ini);	// 0x80E8C0 (shiputils.cpp; cpacket.cpp declares it so)
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (shiputils.cpp; cpacket.cpp declares it so)
 
 
 

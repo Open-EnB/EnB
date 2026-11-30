@@ -158,7 +158,7 @@ void UIRefineryClass::Activate()
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
-		Unknown0AFC = sclient->PDAWindow->Unknown_695780(false);
+		Unknown0AFC = sclient->PDAWindow->Open_Window(false);
 		Reset_Selection();
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		char buffer[256];

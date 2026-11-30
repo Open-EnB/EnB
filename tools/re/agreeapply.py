@@ -792,6 +792,8 @@ def plan_global(tree, row, decls, new, exclude, keep=False):
         raise Park('the name is declared elsewhere too', '%s:%d %s' % (o.path, o.line, o.kind))
     if ('', old) in exclude:
         raise Park('hash-hit list renames it (BB2)')
+    if not keep and old in tree.ea_tokens:
+        raise Park('a library names it', 'e.g. a friend declaration')    # the libraries are not renamed
     for d in mine:
         if tree.is_ea(d.path):
             raise Park('a library declares it', d.path)

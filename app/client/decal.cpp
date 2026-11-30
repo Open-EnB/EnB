@@ -15,7 +15,7 @@
 #include "..\..\ww3d2\vertmaterial.h"
 // From the pseudocode; the client's frame 0x39C (section[256]), top-tested section loops (for (;true;)), the pass loop's bound read from swatch.Unknown00
 // @0x75BE00
-void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename)
+void DecalLibraryClass::Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename)
 {
 	Unknown30.Unknown00 = 1;
 	Unknown30.Unknown04[0][0] = NULL;
@@ -151,7 +151,7 @@ void SClientUnknown1334Class::Load(const char *decal_texture_ini_filename, const
 #define SECRET_DECALS 1000	// NAME 2 builder: the FAIL_IF's 'i - SECRET_DECALS'
 // The decal index's material, tinted (the tint's copy through VertexMaterialClass::Clone, as the client's slots show)
 // @0x75CB10
-void SClientUnknown1334Class::Get_Decal_Material(int i, const Vector4 &color, Unknown619280Class *mat_desc)
+void DecalLibraryClass::Get_Decal_Material(int i, const Vector4 &color, Unknown619280Class *mat_desc)
 {
 	if (i < SECRET_DECALS) {
 		FAIL_IF(i >= (int)TextureArray.size() || i < -(int)SwatchArray.size()) return;

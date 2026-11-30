@@ -29,10 +29,10 @@ public:
 
 // The decal library (0xB8 bytes): the insignia textures (decal_textures.ini), the secret ones (secret_decal_textures.ini,
 // indices from 1000) and the swatch meshes (decal_swatches.ini, negative indices)
-class SClientUnknown1334Class	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50
+class DecalLibraryClass	// NAME 3 agree qwen+sonnet; was SClientUnknown1334Class: neutral (D10): 0xB8 bytes, destructor 0x618A50
 {
 public:
-	~SClientUnknown1334Class() {}						// 0x618A50 (inline, emitted out of line by its users)
+	~DecalLibraryClass() {}						// 0x618A50 (inline, emitted out of line by its users)
 	void Load(const char *decal_texture_ini_filename, const char *decal_swatch_ini_filename, const char *secret_texture_ini_filename);	// 0x75BE00  // NAME 2: what it does
 	RefCountPtr<TextureClass> Get_Texture(int index) { return TextureArray[index]; }	// 0x61DF40 (the insignia's texture; inline, emitted out of line by ui_ship_cust.cpp, the client's copy, and ui_shipcust.cpp)  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_61DF40: neutral
 	void Get_Decal_Material(int i, const Vector4 &color, Unknown619280Class *mat_desc);	// 0x75CB10 (decal index's material, tinted)  // NAME 3 agree qwen+sonnet [i 2 builder, mat_desc 2 builder, color 1 neutral]; was Unknown_75CB10: the FAIL_IFs' / neutral

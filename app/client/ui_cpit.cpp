@@ -1069,7 +1069,7 @@ void CockpitInterface::Unknown_60()
 	if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_750B60()) {
 		if (!Unknown13D) {
 			LoadingViewClass *loading = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->LoadingView;
-			if (loading && loading->Unknown68) loading->Stop_Loading();
+			if (loading && loading->IsLoading) loading->Stop_Loading();
 			((ClientClass *)Client)->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 4));
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_745E40(0, false);
 			Unknown144 = 0;
@@ -1412,7 +1412,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 						Unknown174->Set_Hidden(false);
 						WarpButton->Set_State(2, 0);
 						WarpButton->Set_Alpha(1.0f);
-						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Unknown_6E32E0(2, 1.0f, 0);
+						MainViewClass *view = (MainViewClass *)View->As_Main_View(); view->CameraEffects->Add_Effect(2, 1.0f, 0);
 						SpaceClientClass *client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 						if (client && client->Bridge) client->Bridge->On_Warp_Done();
 						break;
@@ -1614,7 +1614,7 @@ void CockpitInterface::Unknown_583250()
 
 				FAIL_IF(!radar) return;
 				if (radar->Unknown_7BD980()) {
-					((ClientClass *)Client)->Send_Packet(&WarpPacketClass(Unknown_Player_ID(Client), radar->Unknown_7BD960()));
+					((ClientClass *)Client)->Send_Packet(&WarpPacketClass(Unknown_Player_ID(Client), radar->Get_Target_Path()));
 					sclient->Unknown_745C70(0);
 					sclient->Unknown_745B90(0);
 					sclient->Unknown_745E40(0, false);

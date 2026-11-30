@@ -70,7 +70,7 @@ public:
 	ManagedFontClass *Add(const RefCountPtr<RenderObjClass> &object);		// 0x6D1FB0  // NAME 2: describes what it does
 	ManagedFontClass *Create(const char *name, RenderObjClass *object);			// 0x6D1FD0: a font from the font database, added under its id  // NAME 2: describes what it does
 	void Remove(RenderObjClass *object);										// 0x6D2220  // NAME 3 agree qwen+sonnet: describes what it does
-	void Unknown_6D2310(const RefCountPtr<RenderObjClass> &object);						// 0x6D2310: Remove through a reference (a screen's member)  // NAME 1 [Unknown_6D2310]: neutral (D10)
+	void Remove_Fonts(const RefCountPtr<RenderObjClass> &object);						// 0x6D2310: Remove through a reference (a screen's member)  // NAME 3 agree qwen+sonnet; was Unknown_6D2310: neutral (D10)
 	void Show_Font(RenderObjClass *object);								// 0x6D2400  // NAME 3 agree qwen+sonnet; was Unknown_6D2400: neutral (D10)
 	void Hide_Font(RenderObjClass *object);								// 0x6D2480  // NAME 3 agree qwen+sonnet; was Unknown_6D2480: neutral (D10)
 	void Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown);	// 0x6D2500: the font's 0x6D0A20								// 0x6D2500  // NAME 3 agree qwen+sonnet; was Unknown_6D2500: neutral (D10)

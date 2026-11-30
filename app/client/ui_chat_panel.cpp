@@ -642,7 +642,7 @@ bool ChatPanelInterface::Unknown_5638E0(int key)
 void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (sclient->Unknown_744B60()) return;
+	if (sclient->Is_In_Space()) return;
 	InterfaceSortScopeClass sort(this);
 	ClientObjectClass *target = sclient->MainView->Get_Target_Object();
 	ClientObjectClass *co = sclient->Find_Object(id);
@@ -1555,7 +1555,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				Combos[4]->Unknown_54();
 			}
 			int count;
-			if (sclient->Unknown_744B60()) {
+			if (sclient->Is_In_Space()) {
 				count = 33;
 				for (int i = 0; i < 33; i++) {
 					if (AvatarEmoteTable[i][gender]) Combos[4]->Add_Item(AvatarEmoteTable[i][gender]);
@@ -2150,7 +2150,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 		return;
 	} }
-	if (sclient->Unknown_744B60()) {
+	if (sclient->Is_In_Space()) {
 		for (i = 0; i < 33; i++) {
 			if (!strcmp(AvatarEmoteTable[i][gender], text.c_str()) && avatar) {
 				avatar->Unknown_781760(AvatarEmoteTable[i][2]);
@@ -2324,7 +2324,7 @@ void ChatPanelInterface::Unknown_56BEF0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	if (sclient->Unknown_744B60()) return;
+	if (sclient->Is_In_Space()) return;
 	ClientObjectClass *co = NULL;
 	if (sclient->MainView) {
 		co = sclient->MainView->Get_Target_Object();

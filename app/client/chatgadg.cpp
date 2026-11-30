@@ -80,7 +80,7 @@ ChatGadgetClass::~ChatGadgetClass()
 bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
-	if (sclient->LoadingView != NULL && sclient->LoadingView->Unknown68) {
+	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {
 		return(true);
 	}
 	if (!(mask & 0x100)) {
@@ -345,7 +345,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 1:
-						if (sclient->Unknown_744B60()) {
+						if (sclient->Is_In_Space()) {
 							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
@@ -364,7 +364,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						}
 						break;
 					case 0:
-						if (sclient->Unknown_744B60()) {
+						if (sclient->Is_In_Space()) {
 							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);

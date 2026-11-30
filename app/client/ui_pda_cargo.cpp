@@ -190,7 +190,7 @@ void UIPdaCargoClass::Activate()
 		float value = Slider->Get_Value();
 		SlotDataInterface::Activate();
 		Slider->Set_Value(value, false);
-		bool here = View == sc->Unknown135C;
+		bool here = View == sc->StarbaseView;
 		Buttons5[0]->Enable(here);
 		Buttons5[0]->Unknown_8C(!here);
 		Buttons5[4]->Enable(true);

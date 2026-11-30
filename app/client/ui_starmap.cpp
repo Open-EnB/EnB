@@ -707,7 +707,7 @@ bool StarmapInterface::Unknown_7C8E50(bool force)
 		} else if (!force) {
 			return(false);
 		}
-		bool on = sclient->Unknown_744B60();	// NAME 3 agree qwen+sonnet
+		bool on = sclient->Is_In_Space();	// NAME 3 agree qwen+sonnet
 		SectorFont->Set_Hidden(on);
 		DestinationFont->Set_Hidden(on);
 		SystemTitle->Set_Hidden(!on);

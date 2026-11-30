@@ -13,7 +13,7 @@ class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's
 class FontSys;				// fontmanager.h's
 class ClientObjectClass;	// co.h's
-class UIPTradeCreditsClass;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Ignore Player')
+class UIStringEntryClass;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Ignore Player')
 
 // ui_playeropt.cpp's player options window: the ignore list (0x114 bytes; constructor 0x5D8C40 over
 // ui_chat_panel_base.cpp's 0x56D280, destructor 0x5D8E90, tables 0xAF58B0 / 0xAF58A4 / 0xAF5898)
@@ -50,7 +50,7 @@ public:
 	GadgetSlider *Slider;								// +0xA0 (0xE)  // NAME 3 agree qwen+sonnet: neutral
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: as ui_friends.h's
 	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 2 builder: the assert's
-	RefCountPtr<UIPTradeCreditsClass> IgnoreEntry;		// +0xAC ('Ignore Player')	// NAME 3 agree qwen+sonnet; was Unknown0AC
+	RefCountPtr<UIStringEntryClass> IgnoreEntry;		// +0xAC ('Ignore Player')	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	std::vector<std::string> SortedNames;				// +0xB0 the names, sorted (the assert's 'list_size')	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	std::list<std::string> Unknown0C0;					// +0xC0 the names as received
 	GadgetClass *ButtonGadgets[4];							// +0xCC the buttons ('exit', 'button01' .. 'button03', ids 1-4)	// NAME 3 agree qwen+sonnet; was Unknown0CC

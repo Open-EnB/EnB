@@ -136,7 +136,7 @@ Unknown620D20Class::Unknown620D20Class() :
 {
 }
 // @0x620E40
-Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager) :
+Unknown620D20Class::Unknown620D20Class(const ShipCustDescClass &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager) :
 	Desc(desc),
 	HullVariant(0),
 	WingVariant(0),
@@ -168,7 +168,7 @@ Unknown620D20Class::~Unknown620D20Class()
 
 
 // @0x6211D0
-void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager)
+void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanager)
 {
 	std::vector<ColorizationRegionStruct> regions;
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
@@ -231,7 +231,7 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 
 // NOT EXACT: functional (D64)
 // @0x621390
-void Unknown620D20Class::Unknown_621390(int decal, SClientUnknown1334Class *decalmaterialmanager)
+void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
 	std::vector<DecalStruct> decals;
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
@@ -483,7 +483,7 @@ void Unknown620D20Class::Unknown_6216D0(RenderObjClass *model, const char *forma
 
 
 // @0x621790
-void Unknown620D20Class::Unknown_621790(EnvironmentMapManagerClass *environmentmapmanager, int decal, SClientUnknown1334Class *decalmaterialmanager)
+void Unknown620D20Class::Unknown_621790(EnvMapManagerClass *environmentmapmanager, int decal, DecalLibraryClass *decalmaterialmanager)
 {
 	Release_Models();
 	int race = Desc.Race; char *name = Get_Part_Model_Name(race, 0, Desc.Hull_Style, HullVariant); HullModel = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
@@ -527,7 +527,7 @@ void Unknown620D20Class::Release_Models()
 	WeaponModel = NULL;
 }
 
-static EnvironmentMapManagerClass *Get_Environment_Maps(CharacterViewClass *view) { return(view->EnvironmentMapManager); }	// NAME 3 agree qwen+sonnet; was Unknown_Env_Maps: neutral (D10); a file-static accessor layer (ui_avsel.cpp reads +0x3A4 through CharacterViewClass::Get_Unknown3A4)
+static EnvMapManagerClass *Get_Environment_Maps(CharacterViewClass *view) { return(view->EnvironmentMapManager); }	// NAME 3 agree qwen+sonnet; was Unknown_Env_Maps: neutral (D10); a file-static accessor layer (ui_avsel.cpp reads +0x3A4 through CharacterViewClass::Get_Unknown3A4)
 // the three models' init-list stores, Selected_Decal through a ShipCustDescClass pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
@@ -585,7 +585,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
 	CharacterView->Unknown_67A8D0(true);
-	DecalLibrary = new SClientUnknown1334Class; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
+	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1C);
 	Unknown_621790(Get_Environment_Maps(CharacterView), Unknown264, DecalLibrary);

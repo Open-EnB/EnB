@@ -156,11 +156,11 @@ void PDAInterface::Unknown_60()
 			if (PendingWindow.Peek() == Cargo.Peek()) {
 				PendingWindow = NULL;
 				if (OpenedCargoInterface.Peek() == Equipment.Peek()) {
-					Unknown_695780(1);
+					Open_Window(1);
 					return;
 				}
 				if (OpenedCargoInterface.Peek() == Vault.Peek()) {
-					Unknown_695780(3);
+					Open_Window(3);
 					return;
 				}
 
@@ -220,7 +220,7 @@ bool PDAInterface::Process_Input(int key)
 			Unknown_695A00(4, true);
 			break;
 		}
-		Unknown_695780(4);
+		Open_Window(4);
 		PDA_Close_Chat_Window(chat);
 play40:
 		sound = "SR_scifielectronic40.wav";
@@ -230,7 +230,7 @@ play40:
 			Unknown_695A00(2, true);
 			break;
 		}
-		Unknown_695780(2);
+		Open_Window(2);
 		PDA_Close_Chat_Window(chat);
 		goto play40;
 	case 10:
@@ -249,7 +249,7 @@ play40:
 			}
 		} else {
 			Character->Unknown_5742B0(0);
-			Unknown_695780(2);
+			Open_Window(2);
 			PDA_Close_Chat_Window(chat);
 		}
 		break;
@@ -259,7 +259,7 @@ play40:
 			else Character->Unknown_5742B0(1);
 		} else {
 			Character->Unknown_5742B0(1);
-			Unknown_695780(2);
+			Open_Window(2);
 			PDA_Close_Chat_Window(chat);
 		}
 
@@ -272,7 +272,7 @@ play40:
 			}
 			Starmap->Unknown_7C8C20(0);
 		} else {
-			Starmap->Unknown_7C8C20(0); Unknown_695780(4);
+			Starmap->Unknown_7C8C20(0); Open_Window(4);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -284,7 +284,7 @@ play40:
 			}
 			Starmap->Unknown_7C8C20(1);
 		} else {
-			Starmap->Unknown_7C8C20(1); Unknown_695780(4);
+			Starmap->Unknown_7C8C20(1); Open_Window(4);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -294,15 +294,15 @@ play40:
 				Unknown_695A00(1, true);
 				break;
 			}
-		if (Unknown_695780(0)) {
+		if (Open_Window(0)) {
 			OpenedCargoInterface = Equipment;
 		} else {
-			Unknown_695780(1);
+			Open_Window(1);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
 	case 9:
-		if (!client->Unknown_744B60()) {
+		if (!client->Is_In_Space()) {
 			return(true);
 		}
 			if (PDA_Window_Active(this, 3)) {
@@ -310,10 +310,10 @@ play40:
 				Unknown_695A00(3, true);
 				break;
 			}
-		if (Unknown_695780(0)) {
+		if (Open_Window(0)) {
 			OpenedCargoInterface = Vault;
 		} else {
-			Unknown_695780(3);
+			Open_Window(3);
 		}
 		PDA_Close_Chat_Window(chat);
 		break;
@@ -325,7 +325,7 @@ play40:
 			Unknown_695A00(3, true);
 			break;
 		}
-		Unknown_695780(0);
+		Open_Window(0);
 		PDA_Close_Chat_Window(chat);
 		goto play40;
 	case 4:
@@ -528,7 +528,7 @@ RefCountPtr<InterfaceClass> PDAInterface::Unknown_6956C0(int index)
 
 
 // 0x695780
-bool PDAInterface::Unknown_695780(int index)
+bool PDAInterface::Open_Window(int index)
 {
 	FAIL_IF(!Get_Client()) return(false);
 	SpaceClientClass *sc = Get_Client()->As_Space_Client();
@@ -675,7 +675,7 @@ bool PDAInterface::Unknown_695D70(int index)
 		Unknown_695A00(index, true);
 		return(false);
 	}
-	Unknown_695780(index);
+	Open_Window(index);
 	return(true);
 }
 
@@ -684,7 +684,7 @@ void PDAInterface::Unknown_695DC0(bool on)
 {
 	Cargo->Unknown_5D0A20(on);
 	if (on) {
-		Unknown_695780(0);
+		Open_Window(0);
 	} else {
 		Unknown_695A00(0, true);
 	}

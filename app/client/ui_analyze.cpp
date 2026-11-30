@@ -185,7 +185,7 @@ void UIAnalyzeClass::Activate()
 	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(Analyze_Player_Id(sclient), 2));
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
-		Unknown118 = sclient->PDAWindow->Unknown_695780(false);
+		Unknown118 = sclient->PDAWindow->Open_Window(false);
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown_545610();
 		Unknown0D0->Unknown_69DC40();

@@ -56,8 +56,8 @@ void InvTransactionClass::Unknown_6908E0(Unknown6908E0Class *arg)
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
 		SpaceClientClass *sclient = (SpaceClientClass *)View->Client->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
 		if (sclient) {
-			if (sclient->Unknown_744B60()) {
-				DropQuery = sclient->Unknown135C->Get_Unknown34();
+			if (sclient->Is_In_Space()) {
+				DropQuery = sclient->StarbaseView->Get_Unknown34();
 			} else {
 				DropQuery = sclient->MainView->Get_Unknown34();
 			}

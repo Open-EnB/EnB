@@ -615,8 +615,8 @@ bool TextEditorGadget::Unknown_6735A0(float x, float y)
 {
 	if (Client) {
 		UIViewClass *view;
-		if (Client->Unknown_744B60()) {
-			view = Client->Unknown135C;
+		if (Client->Is_In_Space()) {
+			view = Client->StarbaseView;
 		} else {
 			view = Client->MainView;
 		}

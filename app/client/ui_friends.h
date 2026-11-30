@@ -8,13 +8,13 @@
 #include <vector>
 #include <list>
 #include "ui_chat_panel.h"
-#include "ui_group.h"		// sclient.h (UIPTradeCreditsClass: the window's +0xB0)
+#include "ui_group.h"		// sclient.h (UIStringEntryClass: the window's +0xB0)
 
 class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's
 class FontSys;				// fontmanager.h's
 class CheckBoxGadgetClass;	// ui_manu.cpp's check button (0x7E8030: checked or not)
-class UIPTradeCreditsClass;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Friend Player')
+class UIStringEntryClass;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Friend Player')
 
 // One player of the list (0x20 bytes; the window's list +0xC4 and PlayersInfo hold them)
 class FriendsInfoClass  // NAME 5: thunk order A, binary.md 5.11
@@ -67,7 +67,7 @@ public:
 	bool SortByLocation;									// +0xAC (1 from the constructor: sorted by location)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	bool RestrictedStatus;									// +0xAD ('RestrictedStatus')	// NAME 3 agree qwen+sonnet; was Unknown0AD
 	bool Unknown0AE;									// +0xAE
-	RefCountPtr<UIPTradeCreditsClass> Unknown0B0;		// +0xB0 ('Friend Player': 0x58F6B0 makes it by 0x649890; the destructor's slot +0x5C)
+	RefCountPtr<UIStringEntryClass> Unknown0B0;		// +0xB0 ('Friend Player': 0x58F6B0 makes it by 0x649890; the destructor's slot +0x5C)
 	std::vector<FriendsInfoClass *> PlayersInfo;	// +0xB4  // NAME 2 builder: the asserts'
 	std::list<FriendsInfoClass *> Unknown0C4;	// +0xC4 (the destructor erases its nodes, not the players)
 	GadgetClass *Buttons[8];							// +0xD0 (the constructor clears them; [2] and [4] on while a row is selected)	// NAME 3 agree qwen+sonnet; was Unknown0D0

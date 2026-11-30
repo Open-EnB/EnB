@@ -35,7 +35,7 @@ class ConnectionClass;
 class GlobalSetReferrerResponsePacketClass;
 class GlobalErrorPacketClass;
 class LinearBuffer;
-class LoginUnknown0CClass;
+class InputDispatcherClass;
 class LoginTaskClass;
 
 // The character view (charview.cpp: constructor 0x678450, 0x514 bytes), declared only as far as
@@ -138,7 +138,7 @@ public:
 	void Handle_Referrer_Response(GlobalSetReferrerResponsePacketClass *packet);	// 0x76B2F0 (inlined in the packet's Process_Packet)  // NAME 3 agree qwen+sonnet: what it does
 	void Kill_Kernel();									// 0x769E40 ('LoginTask: killing kernel and exiting the game')  // NAME 3 agree qwen+sonnet: what it does
 
-	LoginUnknown0CClass *InputDispatcher;					// +0x0C	// NAME 3 agree qwen+sonnet; was Unknown000C
+	InputDispatcherClass *InputDispatcher;					// +0x0C	// NAME 3 agree qwen+sonnet; was Unknown000C
 	CharacterViewClass *CharacterView;					// +0x10 (the FAIL_IFs '!CharacterView')
 	bool Unknown0014;									// +0x14: Set_Step sets it
 	LoginUnknown18Class *Mouse;					// +0x18	// NAME 3 agree qwen+sonnet; was Unknown0018

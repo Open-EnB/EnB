@@ -226,7 +226,7 @@ void UIManuClass::Activate()
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
-		PDAWasOpen = sclient->PDAWindow->Unknown_695780(false);
+		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
 		Unknown_5B2820();
 
 
@@ -533,7 +533,7 @@ slider:
 	for (int i = 0; i < 3; i++) {
 		CategoryColumns[i]->Unknown_5B7880();
 	}
-	DurationClass now; now = DurationClass((unsigned int)((ClientClass *)Client)->Unknown10BC);
+	DurationClass now; now = DurationClass((unsigned int)((ClientClass *)Client)->CurrentTime);
 	if (now.Time > NextFilterTime.Time && FilterRequestCount > 0) {
 		NextFilterTime = DurationClass(Unknown_BE5C20 * 1000 + now.Time);
 		if (--FilterRequestCount < MaxFilterRequests) {

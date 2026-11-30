@@ -963,7 +963,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EC30()
 	SpaceClientClass *client = Client->As_Space_Client();
 	client->Unknown_74C530(Client->AvatarID);
 	client->Unknown_74C3B0(Client->AvatarID, *Avatar->Get_Desc());
-	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->Unknown135C)->Get_Starbase().Peek();
+	StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)client->StarbaseView)->Get_Starbase().Peek();
 	if (starbase) {
 		starbase->Unknown_6435E0();
 	}

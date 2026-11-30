@@ -130,7 +130,7 @@ void UIFriendsClass::Unknown_54()
 		CheckButtons[1]->Set_Checked(RestrictedStatus);
 		Slider = Add_Slider(0x15, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		Unknown0B0 = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
+		Unknown0B0 = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->Unknown_54();
 		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
@@ -192,7 +192,7 @@ void UIFriendsClass::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		Buttons[3]->Enable(true);
 	} else {
 		Buttons[3]->Enable(false);
@@ -645,7 +645,7 @@ void UIFriendsClass::Add_Target_As_Friend()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		PlayersInfo.size(); PlayersInfo.size();		// dead reads: spend the inline budget so the name's _Tidy(false) stays out of line, as in the client
 		std::string name;
 		target->Get_Name(name);
@@ -735,7 +735,7 @@ void UIFriendsClass::Unknown_592090()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	SpaceClientClass *space = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!space->Unknown_744B60() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!space->Is_In_Space() && space && space->MainView && (target = space->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		Buttons[3]->Enable(true);
 	} else {
 		Buttons[3]->Enable(false);
@@ -751,7 +751,7 @@ void UIFriendsClass::Unknown_592090()
 ClientObjectClass *UIFriendsClass::Get_Target_Player()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (sclient->Unknown_744B60()) {
+	if (sclient->Is_In_Space()) {
 		return(NULL);
 	}
 	ClientObjectClass *target = NULL;

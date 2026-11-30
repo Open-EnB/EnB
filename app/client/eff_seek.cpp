@@ -85,7 +85,7 @@ void StraightSeekEffectClass::Unknown_0C(unsigned duration)
 void StraightSeekEffectClass::Unknown_1C()
 {
 	Unknown6F0580EffectClass::Unknown_1C();
-	float t = (float)(Client->Unknown10BC - StartTime) * InvDuration;
+	float t = (float)(Client->CurrentTime - StartTime) * InvDuration;
 	Vector3 direction = TargetPosition - SourcePosition;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition + direction * t);
 	RObj->Set_Transform(tm);
@@ -112,7 +112,7 @@ void SpiralSeekEffectClass::Unknown_0C(unsigned duration)
 void SpiralSeekEffectClass::Unknown_1C()
 {
 	Unknown6F0580EffectClass::Unknown_1C();
-	float t = (float)(Client->Unknown10BC - StartTime) * InvDuration;
+	float t = (float)(Client->CurrentTime - StartTime) * InvDuration;
 	float spin = (float)Duration * SpinRate;
 	float s = (float)sin(spin * t);
 	float c = (float)cos(spin * t);
@@ -219,7 +219,7 @@ void SplineRandomSeekEffectClass::Unknown_0C(unsigned duration)
 void SplineRandomSeekEffectClass::Unknown_1C()
 {
 	Unknown6F0580EffectClass::Unknown_1C();
-	float time = (float)(Client->Unknown10BC - StartTime);
+	float time = (float)(Client->CurrentTime - StartTime);
 	Vector3 point;
 	((Curve3DClass &)Spline).Evaluate(time, &point);
 	Vector3 rate;
@@ -331,7 +331,7 @@ void LinearRandomSeekEffectClass::Unknown_0C(unsigned duration)
 void LinearRandomSeekEffectClass::Unknown_1C()
 {
 	Unknown6F0580EffectClass::Unknown_1C();
-	float time = (float)(Client->Unknown10BC - StartTime);
+	float time = (float)(Client->CurrentTime - StartTime);
 	Vector3 point;
 	((Curve3DClass &)Curve).Evaluate(time, &point);
 	Vector3 direction = TargetPosition - SourcePosition;

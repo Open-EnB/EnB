@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"
@@ -74,7 +74,7 @@ class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was 
 public:
 	void Set_Sequential(bool b);						// 0x78B570  // NAME 3 agree qwen+sonnet [b 1 neutral]; was Unknown_78B570: neutral
 
-	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
 	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraName%02d and ExtraAnim%02d)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
@@ -673,7 +673,7 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01_v", "jbar01_v", "pbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v", "nbar01_v" },
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
-static inline EnvironmentMapManagerClass *Unknown_Map_Manager(SpaceClientClass *client) { return(client->EnvironmentMapManager); } static inline LayerClass &Unknown_View_Layer(StarbaseViewClass *view) { return(*view->Unknown80); } void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; Unknown_View_Layer / Unknown_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 [robj]: avatar.cpp's
+static inline EnvMapManagerClass *Unknown_Map_Manager(SpaceClientClass *client) { return(client->EnvironmentMapManager); } static inline LayerClass &Unknown_View_Layer(StarbaseViewClass *view) { return(*view->Unknown80); } void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; Unknown_View_Layer / Unknown_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 [robj]: avatar.cpp's
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
 // NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
@@ -1625,7 +1625,7 @@ void StarbaseInterface::Activate()
 	Unknown5BB320Class::Activate();
 	Unknown1F8->Unknown_7C(Get_View(), false);
 	int column = Get_Info()->Style;
-	EnvironmentMapManagerClass *env = ((LineDisplayClientClass *)Client)->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);
+	EnvMapManagerClass *env = ((LineDisplayClientClass *)Client)->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
 	Unknown1B3 = false;
@@ -2985,7 +2985,7 @@ void StarbaseInterface::Unknown_63DFE0()
 			switch (option) {
 				case 3:
 					{
-						StarbaseViewClass *view = (StarbaseViewClass *)sclient->Unknown135C;
+						StarbaseViewClass *view = (StarbaseViewClass *)sclient->StarbaseView;
 						if (view && view->PTrade && !view->PTrade->Active) {
 							sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 0x14, savatar->Unknown00, 0));
 						}
@@ -3617,7 +3617,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 
 
 
-static inline EnvironmentMapManagerClass *Unknown_Env_Maps(LineDisplayClientClass *client) { return(client->As_Space_Client()->EnvironmentMapManager); }	// (0x642740 reads the avatar's environment maps through this: read in place its arguments' registers and later temporaries are one step off the client's)  // NAME 1: neutral (D10)
+static inline EnvMapManagerClass *Unknown_Env_Maps(LineDisplayClientClass *client) { return(client->As_Space_Client()->EnvironmentMapManager); }	// (0x642740 reads the avatar's environment maps through this: read in place its arguments' registers and later temporaries are one step off the client's)  // NAME 1: neutral (D10)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
@@ -3817,13 +3817,13 @@ void StarbaseInterface::Unknown_6417D0()
 {
 	Unknown_6418F0();
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
-	EffectClass *effect = Unknown_6E9490(0x30E, ((ClientClass *)Client)->Next_Local_ID(), 0, ((ClientClass *)Client)->Unknown10BC, (ClientClass *)Client, 1.0f, hsv_shift, 1.0f, -1, 0);
+	EffectClass *effect = Unknown_6E9490(0x30E, ((ClientClass *)Client)->Next_Local_ID(), 0, ((ClientClass *)Client)->CurrentTime, (ClientClass *)Client, 1.0f, hsv_shift, 1.0f, -1, 0);
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
 		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
 	}
-	StarbaseViewClass *view = (StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown135C;
+	StarbaseViewClass *view = (StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->StarbaseView;
 	((ClientClass *)Client)->Add_Effect(effect, (int)view->Unknown_5C(), (int)view->Unknown6C.Peek());
 	Unknown220 = effect->ID;
 }

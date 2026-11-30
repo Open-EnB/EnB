@@ -41,8 +41,8 @@ void TractorCameraControllerClass::Start()
 {
 	Phase = 1;
 	Place_Module();
-	Unknown10 = Client->Unknown10BC;
-	TargetID = Client->Unknown13B4;
+	Unknown10 = Client->CurrentTime;
+	TargetID = Client->TractorTargetID;
 }
 
 // @0x797740
@@ -56,13 +56,13 @@ void TractorCameraControllerClass::Restart()
 void TractorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	Update_Phase();
-	if (Phase == 1 && TargetID != Client->Unknown13B4) {
+	if (Phase == 1 && TargetID != Client->TractorTargetID) {
 		Restart();
 	}
 	Unknown0C->Update_Camera(pos, rot);
 	if (Phase == 3) {
 		Client->CameraManager->Unknown_79B2B0(0x10);
-		Client->Unknown13B4 = 0;
+		Client->TractorTargetID = 0;
 		*mode = 1;
 		return;
 	}
@@ -77,16 +77,16 @@ void TractorCameraControllerClass::Update_Phase()
 		return;
 	}
 	if (Phase == 2) {
-		if (Client->Unknown10BC > Unknown14) {
+		if (Client->CurrentTime > Unknown14) {
 			Phase = 3;
 		}
 		return;
 	}
-	if (Client->Unknown10BC - Unknown10 > 15000) {
+	if (Client->CurrentTime - Unknown10 > 15000) {
 		Phase = 3;
 		return;
 	}
-	ClientObjectClass *target = Client->Find_Object(Client->Unknown13B4);
+	ClientObjectClass *target = Client->Find_Object(Client->TractorTargetID);
 	ClientObjectClass *ship = Client->Get_Avatar();
 	if (target) {
 		Vector3 target_pos = target->Unknown_24();
@@ -102,7 +102,7 @@ void TractorCameraControllerClass::Update_Phase()
 		return;
 	}
 	Phase = 2;
-	Unknown14 = Client->Unknown10BC + 1000;
+	Unknown14 = Client->CurrentTime + 1000;
 	Unknown0C->TargetID = ship->GameID;
 }
 
@@ -116,7 +116,7 @@ void TractorCameraControllerClass::Stop()
 // The target's id in a local first: the no-target branch then loads Client into eax as the client does (W6d)
 void TractorCameraControllerClass::Place_Module()
 {
-	int id = Client->Unknown13B4; ClientObjectClass *target = Client->Find_Object(id);
+	int id = Client->TractorTargetID; ClientObjectClass *target = Client->Find_Object(id);
 	if (!target) {
 		Client->CameraManager->Unknown_79B2B0(0x10);
 		return;
@@ -191,7 +191,7 @@ void TractorCameraControllerClass::Place_Module()
 	tm.Obj_Look_At(ship->Unknown_24(), target_pos, 0.0f);
 	Unknown0C->Position = tm * offset;
 	Unknown0C->Unknown14 = true;
-	Unknown0C->TargetID = Client->Unknown13B4;
+	Unknown0C->TargetID = Client->TractorTargetID;
 	Unknown0C->Start();
 }
 

@@ -77,7 +77,7 @@ LoginTaskClass::LoginTaskClass(int mode) :
 	Mouse = new LoginUnknown18Class(0);
 	Mouse->Set_Cursor(1);
 	Create_Character_View();
-	InputDispatcher = new LoginUnknown0CClass;
+	InputDispatcher = new InputDispatcherClass;
 }
 
 

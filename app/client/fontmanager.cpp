@@ -455,7 +455,7 @@ void FontManagerClass::Remove(RenderObjClass *object)
 	}
 }
 
-void FontManagerClass::Unknown_6D2310(const RefCountPtr<RenderObjClass> &object)
+void FontManagerClass::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)
 {
 	RenderObjClass *key = object.Peek();
 	std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(key);

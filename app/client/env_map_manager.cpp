@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 
 // 0x760360
-void EnvironmentMapManagerClass::Load(const char *env_map_ini_filename)
+void EnvMapManagerClass::Load(const char *env_map_ini_filename)
 {
 	FAIL_IF(!env_map_ini_filename || !env_map_ini_filename[0]) return;
 
@@ -49,7 +49,7 @@ void EnvironmentMapManagerClass::Load(const char *env_map_ini_filename)
 }
 
 // 0x760770
-void EnvironmentMapManagerClass::Unknown_760770(int base_asset, bool a)
+void EnvMapManagerClass::Unknown_760770(int base_asset, bool a)
 {
 	char section[256]; char name[256]; sprintf(section, "BACK-%i", base_asset, 0xFE); INI.Get_String(section, "Texture", "", name, 0xFE);
 	if (!name[0]) INI.Get_String("BACK-DEFAULT", "Texture", "", name, 0xFE);

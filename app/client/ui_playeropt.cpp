@@ -79,7 +79,7 @@ void PlayerOptionsInterface::Unknown_54()
 		}
 		Slider = Add_Slider(0xE, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		IgnoreEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
+		IgnoreEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
 		IgnoreEntry->Unknown_54();
 		IgnoreEntry->ConvertText = true;
 		IgnoreEntry->Unknown_64A270("Ignore Player");
@@ -447,7 +447,7 @@ void PlayerOptionsInterface::Update_Target_Button()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Unknown_744B60() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
 		ButtonGadgets[3]->Enable(true);
 	} else {
 		ButtonGadgets[3]->Enable(false);
@@ -472,7 +472,7 @@ void PlayerOptionsInterface::Unknown_5DAB50()
 ClientObjectClass *PlayerOptionsInterface::Unknown_5DAD50()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	if (sclient->Unknown_744B60()) {
+	if (sclient->Is_In_Space()) {
 		return(NULL);
 	}
 	ClientObjectClass *target = NULL;

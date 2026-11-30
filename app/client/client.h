@@ -196,7 +196,7 @@ public:
 	HashListClass<EffectClass *> EffectList;		// +0x444  // NAME 3 agree qwen+sonnet: what it holds
 	HashListClass<Unknown86CRecordClass *> InfluenceList;	// +0x86C	// NAME 3 agree qwen+sonnet; was Unknown86CList
 	HashListClass<ItemTemplateClass *> ItemTemplateList;	// +0xC94 (the constructor adds the 'Null Item')	// NAME 3 agree qwen+sonnet; was Unknown831340List
-	unsigned int Unknown10BC;								// +0x10BC (unsigned: 0x6A6550 / 0x6A6840 zero-extend it)
+	unsigned int CurrentTime;								// +0x10BC (unsigned: 0x6A6550 / 0x6A6840 zero-extend it)	// NAME 3 agree qwen+sonnet; was Unknown10BC
 	DurationClass ServerTimeOffset;							// +0x10C0 the server clock's offset (the packets' TimeStamp minus it; 0x728180 takes LagAccumulator / Unknown10CC from it)	// NAME 3 agree qwen+sonnet; was Unknown10C0
 	float LagAccumulator;									// +0x10C8	// NAME 3 agree qwen+sonnet; was Unknown10C8
 	int Unknown10CC;									// +0x10CC (32)
@@ -209,7 +209,7 @@ public:
 										// +0x10E8 is MaxBounds.Y
 	float FogNear;									// +0x10EC (SERVER_PARAMETERS 66: FogNear)	// NAME 3 agree qwen+sonnet; was Unknown10EC
 	float FogFar;									// +0x10F0 (SERVER_PARAMETERS 66: FogFar)	// NAME 3 agree qwen+sonnet; was Unknown10F0
-	int Unknown10F4;									// +0x10F4 (SERVER_PARAMETERS 66: DebrisMode)
+	int DebrisMode;									// +0x10F4 (SERVER_PARAMETERS 66: DebrisMode)	// NAME 3 agree qwen+sonnet; was Unknown10F4
 	bool LightBackdrop;									// +0x10F8	// NAME 3 agree qwen+sonnet; was Unknown10F8
 	bool Unknown10F9;									// +0x10F9
 	bool SwapBackdrop;									// +0x10FA	// NAME 3 agree qwen+sonnet; was Unknown10FA

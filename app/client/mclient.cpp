@@ -198,7 +198,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	}
 	unsigned int time = Get_Milliseconds();
 	if (!Synced) {
-		Unknown10BC = time;
+		CurrentTime = time;
 		WW3D::Sync(time);
 		Synced = true;
 	}
@@ -211,19 +211,19 @@ int MovieClientClass::Do_Frame(bool focused)
 		PausedTime += time - PauseStart;
 	}
 	if (Paused) {
-		WW3D::Sync(Unknown10BC);
+		WW3D::Sync(CurrentTime);
 	} else if (CreateMovie) {
 		if (++MovieFrame == 3) {
-			Unknown10BC += 34;
+			CurrentTime += 34;
 			MovieFrame = 0;
 		} else {
-			Unknown10BC += 33;
+			CurrentTime += 33;
 		}
-		WW3D::Sync(Unknown10BC);
+		WW3D::Sync(CurrentTime);
 		WW3D::Make_Screen_Shot(MovieName, 1.3f, 0);
 	} else {
-		Unknown10BC = View->Unknown164 - PausedTime + time;
-		WW3D::Sync(Unknown10BC);
+		CurrentTime = View->Unknown164 - PausedTime + time;
+		WW3D::Sync(CurrentTime);
 	}
 	View->Process();
 	Unknown_08();
@@ -301,7 +301,7 @@ void MovieClientClass::Set_Camera(CameraClass *camera)
 void MovieClientClass::End_Movie()
 {
 	if (View) {
-		View->Unknown_806AD0();
+		View->End_Movie();
 	}
 }
 

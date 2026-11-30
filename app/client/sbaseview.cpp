@@ -331,7 +331,7 @@ void StarbaseViewClass::Process()
 	}
 	Unknown_6A1B80();
 	if (Client && Starbase) {
-		StarbaseSound.Update(Client->Unknown10BC, (UIMeshClass *)Unknown_84(Starbase.Peek()));
+		StarbaseSound.Update(Client->CurrentTime, (UIMeshClass *)Unknown_84(Starbase.Peek()));
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
 		((ClientClass *)((ClientClass *)Client)->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));

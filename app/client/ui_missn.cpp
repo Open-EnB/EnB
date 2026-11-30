@@ -493,7 +493,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 			time = mission->ExpirationTime.Value.Get();
 		}
 	}
-	time -= ((ClientClass *)Client)->Unknown10BC;
+	time -= ((ClientClass *)Client)->CurrentTime;
 	if (time > 0) {
 		int secs = time / 1000;
 		int minutes = secs / 60;

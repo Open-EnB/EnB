@@ -60,15 +60,15 @@ public:
 	RefCountPtr<UIInvClass> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<UIInvClass>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)
 	RefCountPtr<UIInvClass> Unknown_695680();	// 0x695680 (the cargo window)
 	RefCountPtr<InterfaceClass> Unknown_6956C0(int index);	// 0x6956C0 (G_ASSERT 'false' past 4)  // NAME 1 [index]: neutral
-	bool Unknown_695780(int index);						// 0x695780 (asks for window 'index', the others closed)  // NAME 1 [index]: neutral
+	bool Open_Window(int index);						// 0x695780 (asks for window 'index', the others closed)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_695780: neutral
 	bool Unknown_695A00(int index, bool arg);			// 0x695A00 (closes window 'index')  // NAME 1 [index, arg]: neutral
 	bool Unknown_695C50(int index);						// 0x695C50 (window 'index' is Active)  // NAME 1 [index]: neutral
 	bool Unknown_695CE0();								// 0x695CE0 (any window Active or asked for)
 	bool Unknown_695D70(int index);						// 0x695D70 (toggles window 'index')  // NAME 1 [index]: neutral
-	void Unknown_695DC0(bool on);						// 0x695DC0 (the cargo window's 0x5D0A20, then open or close it)  // NAME 1 [on]: neutral
+	void Unknown_695DC0(bool on);						// 0x695DC0 (the cargo window's 0x5D0A20, then open or close it)  // NAME 3 agree qwen+sonnet [on]: neutral
 	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
 	void Unknown_695F40();								// 0x695F40 (SpaceClientClass 0x742530, ui_chat_panel.cpp, on every change of view: all closed)
-	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 1 [on]: neutral
+	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 3 agree qwen+sonnet [on]: neutral
 	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Unknown_60)  // NAME 3 agree qwen+sonnet: its member's
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IFs '!Get_Client()')  // NAME 3 agree qwen+sonnet: the FAIL_IFs'
 

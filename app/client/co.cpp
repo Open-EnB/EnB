@@ -367,7 +367,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 // 0x6F3ED0
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Unknown_14(Client->Unknown10BC);
+	Vector3 v = PositionalState->Unknown_14(Client->CurrentTime);
 	float x = v.Z * -500.0f;
 	float k;
 	if (Unknown_6F5A40()) {
@@ -484,7 +484,7 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
-	Matrix3D tm = PositionalState->Unknown_08(Client->Unknown10BC);
+	Matrix3D tm = PositionalState->Unknown_08(Client->CurrentTime);
 	if (thrust) {
 		Unknown_6F3FA0(tm);
 		float turn = Unknown144;
@@ -738,7 +738,7 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 // 0x6F4C20
 Vector3 ClientObjectClass::Unknown_24()
 {
-	Vector3 pos = PositionalState->Unknown_0C(Client->Unknown10BC);
+	Vector3 pos = PositionalState->Unknown_0C(Client->CurrentTime);
 	if (Type == 1) {
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
 			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
@@ -799,7 +799,7 @@ Unknown8CClass *ClientObjectClass::Unknown_6F5090()
 float ClientObjectClass::Unknown_6F4290()
 {
 	if (Unknown_6F5A40()) return(0.0f);
-	int id = Client->Unknown10BC;
+	int id = Client->CurrentTime;
 	Vector3 facing = PositionalState->Unknown_18(id);
 	float heading = facing.Z;
 	if (facing.Z < 0.0f) heading = facing.Z + 6.28318548f;
@@ -954,7 +954,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 // 0x6F5050
 Vector3 ClientObjectClass::Unknown_2C()
 {
-	return(PositionalState->Unknown_10(Client->Unknown10BC));
+	return(PositionalState->Unknown_10(Client->CurrentTime));
 }
 
 // 0x6F5120
@@ -1567,7 +1567,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				Unknown184 = false;
 			}
 			Unknown14C = Client->Next_Local_ID();
-			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->Unknown10BC, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -1609,7 +1609,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 				old->Unknown_6E6E30();
 			}
 			Unknown14C = Client->Next_Local_ID();
-			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->Unknown10BC, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -2121,7 +2121,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		return;
 	}
 	if (Client && Unknown_6F5A40()) {
-		unsigned now = Client->Unknown10BC;
+		unsigned now = Client->CurrentTime;
 		if ((unsigned)Unknown154 < now) {
 			if (Unknown104[0] == 4 || Unknown104[1] == 4 || Unknown104[2] == 4 || Unknown104[3] == 4 || Unknown104[4] == 4) {
 				SoundLibrary::Play_3D_Sound("Level_3_Ship_Damage", Unknown_28(true), 2, 1.0f);
@@ -2140,7 +2140,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		AuxDataName name("ShieldPercent");
 		DeltaInterpolator *t = Unknown_Find_Valid<DeltaInterpolator>((DeltaContainer *)AuxData, name);
 		float shield;
-		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->Unknown10BC));
+		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->CurrentTime));
 		else shield = 1.0f;
 		hull = WWMath::Clamp(1.0f - shield, 0.0f, 1.0f);
 	} else {

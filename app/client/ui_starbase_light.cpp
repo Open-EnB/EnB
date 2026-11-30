@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"
@@ -74,7 +74,7 @@ class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was 
 public:
 	void Set_Sequential(bool b);						// 0x78B570  // NAME 3 agree qwen+sonnet [b 1 neutral]; was Unknown_78B570: neutral
 
-	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps);	// 0x78A910 (0x642740: the NPC's +0x1C and description)  // NAME 1 [a]: neutral
 	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (0x642740: an Action%02d, its roll range, ExtraAnim%02d and ExtraName%02d)  // NAME 3 agree qwen+sonnet [min, max, anim 1 neutral, model 1 neutral, motion 1 neutral]: as unknown_78a910.cpp's
 	void Unknown_78B010(const Matrix3D &tm); void Unknown_78B290(const Matrix3D &tm);	// 0x78B010 / 0x78B290 (0x642740: a Location%02d's OffsetBoneName / DestBoneName bone)  // NAME 1 [tm]: neutral
 	void Unknown_78B530(int a, int b, int c, int d);	// 0x78B530 (0x642740: MinWait, MaxWait, RelocateChance, ActionChance)  // NAME 1 [a, b, c, d]: neutral
@@ -296,7 +296,7 @@ void StarbaseLightInterface::Activate()
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
-		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->Unknown135C)->Get_Starbase().Peek();
+		Starbase = (StarbaseInterface *)((StarbaseViewClass *)((LineDisplayClientClass *)Client)->As_Space_Client()->StarbaseView)->Get_Starbase().Peek();
 		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &RoomIndex);
 		Read_Lights();
 		Unknown_6474C0(0);

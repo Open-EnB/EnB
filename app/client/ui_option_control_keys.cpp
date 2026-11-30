@@ -427,7 +427,7 @@ void UIOptionControlKeysClass::Unknown_60()
 
 	if (DialogBoxUI) {
 		FAIL_IF(!DialogBoxID) return;
-		DialogBoxUI->Unknown_588870();
+		DialogBoxUI->Update_Browser();
 		int button = DialogBoxUI->Unknown_5890B0(DialogBoxID);	// NAME 1: tsk_login.h's
 		if (button) {
 			if (button == 1 && EditKey) {

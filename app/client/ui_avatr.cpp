@@ -171,7 +171,7 @@ public:
 	ClientTaskClass *Unknown14;							// +0x14 (UIViewClass's: the task)
 	char Unknown18[0x34 - 0x18];						// +0x18
 	UIAvatrUnknown08CUnknown034Struct *Unknown034;		// +0x34
-	char Unknown38[0x68 - 0x38];						// +0x38
+	char ViewPlaneMin[0x68 - 0x38];						// +0x38	// NAME 3 agree qwen+sonnet; was Unknown38
 	CameraClass *Unknown068;							// +0x68
 	char Unknown6C[0x88 - 0x6C];						// +0x6C
 	AvatarDescriptionClass Unknown088;							// +0x88
@@ -184,7 +184,7 @@ public:
 	char Unknown1C0[0x1CD - 0x1C0];						// +0x1C0
 	bool Unknown1CD;	void Set_Unknown1CD(bool on) { Unknown1CD = on; }	// +0x1CD (Unknown1CC[1]; 0x554E80 sets it through the inline setter: the client's eax)  // NAME 1 [Set_Unknown1CD]: neutral (D10)
 	char Unknown1CE[0x3A4 - 0x1CE];						// +0x1CE
-	EnvironmentMapManagerClass *EnvironmentMapManager;	EnvironmentMapManagerClass *Peek_Unknown3A4() { return(EnvironmentMapManager); }	// +0x3A4 'envmaps.ini' (0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet [EnvironmentMapManager, Peek_Unknown3A4 1 neutral]; was Unknown3A4: neutral (D10)
+	EnvMapManagerClass *EnvironmentMapManager;	EnvMapManagerClass *Peek_Unknown3A4() { return(EnvironmentMapManager); }	// +0x3A4 'envmaps.ini' (0x559010 / 0x5591E0 read it through the inline getter)  // NAME 3 agree qwen+sonnet [EnvironmentMapManager, Peek_Unknown3A4 1 neutral]; was Unknown3A4: neutral (D10)
 };
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
@@ -449,8 +449,8 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-// env_map_manager.h's EnvironmentMapManagerClass (the view's +0x3A4), as ui_class.cpp declares it
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 1: as ui_class.cpp's
+// env_map_manager.h's EnvMapManagerClass (the view's +0x3A4), as ui_class.cpp declares it
+class EnvMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 3 agree qwen+sonnet [EnvMapManagerClass, Unknown_760770 1 neutral]; was EnvironmentMapManagerClass: as ui_class.cpp's
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 

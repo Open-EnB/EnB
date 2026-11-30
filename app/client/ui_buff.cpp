@@ -95,7 +95,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 	BuffInfoClass *buffinfo = buff_gadget->BuffInfo;
 	FAIL_IF(!buffinfo) return;
-	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->Unknown10BC))) {
+	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->CurrentTime))) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
 		Play_Buff_Sound(good);
@@ -116,7 +116,7 @@ void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int sl
 	FAIL_IF(!Client) return;
 
 	// a buff that has run out is not shown
-	DurationClass now((unsigned int)((ClientClass *)Client)->Unknown10BC);
+	DurationClass now((unsigned int)((ClientClass *)Client)->CurrentTime);
 	bool permanent = info.IsPermanent;
 	if (!permanent && info.RemovalTime < now) {
 		return;
@@ -250,7 +250,7 @@ void BuffInterface::Update_Buffs()
 				if (BuffTable[i]->Unknown_666470()) {
 					Remove_Buff(i);
 				} else if (!BuffTable[i]->IsHovered && BuffTable[i]->Unknown64) {
-					View->Unknown30->Play_Hover_Sound();
+					View->ToolTip->Play_Hover_Sound();
 					BuffTable[i]->Unknown_6664E0(true);
 				} else if (BuffTable[i]->IsHovered && !BuffTable[i]->Is_Over(x, y)) {
 					BuffTable[i]->Unknown_6664E0(false);

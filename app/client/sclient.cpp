@@ -60,7 +60,7 @@ public:
 	RefCountPtr<VertexMaterialClass> Unknown34[4];		// +0x34 [pass]
 };
 
-class SClientUnknown1334Class
+class DecalLibraryClass
 {
 public:
 	// (its destructor 0x618A50 is the implicit one: ~SpaceClientClass calls it out of line, Shutdown inlines it)
@@ -81,10 +81,10 @@ public:
 	char Unknown00[0x14];
 };
 
-class EnvironmentMapManagerClass
+class EnvMapManagerClass
 {
 public:
-	EnvironmentMapManagerClass() : Unknown10(2) {}
+	EnvMapManagerClass() : Unknown10(2) {}
 	void Load(const char *ini);							// 0x760360 (env_map_manager.cpp): 'envmaps.ini'  // NAME 2: what it does
 	void Unknown_760770(int base_asset, bool a);		// 0x760770 (env_map_manager.cpp): 0x745000 / 0x745050 pass Unknown126C and Unknown1320  // NAME 1 [base_asset, a]: SERVER_PARAMETERS 66's BackdropBaseAsset; neutral
 
@@ -155,10 +155,10 @@ class SClientUnknown135CViewClass : public UIViewClass { public: char Unknown4C[
 #include "ui_line_display.h"						// UILineDisplayClass (0x5A5410, 0x100 bytes; Init passes the SClient as its client)
 
 
-class UIHotKeysClass : public InterfaceClass
+class HotKeysInterfaceClass : public InterfaceClass
 {
 public:
-	UIHotKeysClass(SpaceClientClass *client);					// 0x59C6F0	// NAME 3 agree qwen+sonnet [client]
+	HotKeysInterfaceClass(SpaceClientClass *client);					// 0x59C6F0	// NAME 3 agree qwen+sonnet [client]
 
 	// 0x84 bytes: no members of its own here
 };
@@ -300,7 +300,7 @@ static int INIUsers;									// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: wh
 struct TestEffectStruct; static std::vector<TestEffectStruct> Unknown_BE7D80;	// 0xBE7D80: testeffects.ini's records (0x74CA90; initialiser 0x740530, atexit 0x740570)  // NAME 1: neutral (D10)
 // 0x7405E0
 SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
-	Unknown1198(true),
+	IsInitializing(true),
 	Unknown126C(-1),
 	Unknown1270(NULL),
 	Mouse(NULL),
@@ -332,7 +332,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	CurrentView(0),
 	MainView(NULL),
 	Unknown1358(NULL),
-	Unknown135C(NULL),
+	StarbaseView(NULL),
 	Movie3DView(NULL),
 	ScriptedMovieView(NULL),
 	LoadingView(NULL),
@@ -346,10 +346,10 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	Unknown1388(false),
 	Unknown138C(0),
 	Unknown1390(0),
-	Unknown13AC(0),
+	DockTargetID(0),
 	Unknown13B0(0),
-	Unknown13B4(0),
-	Unknown13B8(0),
+	TractorTargetID(0),
+	LandTargetID(0),
 	Unknown13BC(0),
 	Unknown13C0(false),
 	Unknown13C1(false),
@@ -359,8 +359,8 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	Unknown14F4(0)
 {
 	PlayerVarAuxData[0] = NULL;
-	Unknown1334 = new SClientUnknown1334Class;
-	EnvironmentMapManager = new EnvironmentMapManagerClass;
+	Unknown1334 = new DecalLibraryClass;
+	EnvironmentMapManager = new EnvMapManagerClass;
 	ProjDecalManager = new ProjDecalManagerClass;
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
 	Unknown119C.size();		// dead: keeps the string's _Tidy out of line, as the client has it (D40's lever)
@@ -412,13 +412,13 @@ void SpaceClientClass::Init()
 	PxProcessList::Push(Unknown_Px_Process(this));
 	MeshClass::Legacy_Meshes_Fogged = false;
 	Unknown_745350();
-	Unknown13CC.Unknown_765010();
+	Unknown13CC.Load_From_Options();
 	INIClass metals;
 	metals.Load("metals.ini");
 	RSLRegistry->Unknown_763E70("rs.ini");
 	Unknown1334->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	ProjDecalManager->Load("proj_dec.ini");
-	Unknown1270 = new LoginUnknown0CClass;
+	Unknown1270 = new InputDispatcherClass;
 	Unknown_7451D0();
 	Load_INIs();
 	ControlKeysManager::Create(this);
@@ -433,7 +433,7 @@ void SpaceClientClass::Init()
 	PDAWindow = new PDAInterface(this);
 	PDAWindow->Unknown_54();
 	Bridge = new BridgeInterface(this);
-	HotKeys = new UIHotKeysClass(this);
+	HotKeys = new HotKeysInterfaceClass(this);
 	MainView = new MainViewClass(Task);
 	MainView->Init();
 	MainView->Init_Interface();
@@ -467,7 +467,7 @@ void SpaceClientClass::Init()
 	} else {
 		Unknown_75A5D0();
 	}
-	Unknown12B0 = Unknown10BC;
+	Unknown12B0 = CurrentTime;
 
 	CameraModeStruct &mode = Get_Current_Camera_Mode();
 	CameraManager->Set_Heading(mode.Heading);
@@ -551,8 +551,8 @@ void SpaceClientClass::Shutdown()
 	if (Unknown1358) {
 		Unknown1358->Shutdown();
 	}
-	if (Unknown135C) {
-		Unknown135C->Shutdown();
+	if (StarbaseView) {
+		StarbaseView->Shutdown();
 	}
 	if (Movie3DView) {
 		Movie3DView->Shutdown();
@@ -577,8 +577,8 @@ void SpaceClientClass::Shutdown()
 	MainView = NULL;
 	delete Unknown1358;
 	Unknown1358 = NULL;
-	delete Unknown135C;
-	Unknown135C = NULL;
+	delete StarbaseView;
+	StarbaseView = NULL;
 	delete Movie3DView;
 	Movie3DView = NULL;
 	delete ScriptedMovieView;
@@ -638,14 +638,14 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		if (inner) Unknown1278 = (int)inner->Unknown2C; else Unknown1278 = 0;
 		Mouse->Set_Scene((void *)view->Unknown_3C());
 		CurrentView->Unknown_18(true);
-		if (CurrentView == MainView || CurrentView == Unknown135C) {
+		if (CurrentView == MainView || CurrentView == StarbaseView) {
 			PDAWindow->Unknown_7C(inner, 1);
 			ChatPanel->Unknown_7C(inner, 1);
 			if (MainView) MainView->Unknown34->Deactivate();
-			if (Unknown135C) Unknown135C->Unknown34->Deactivate();
+			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
 			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Deactivate();
-			if (Unknown135C && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4 && ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)Unknown135C)->Unknown1A4->Deactivate();
+			if (StarbaseView && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4 && ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Active) ((SClientUnknown135CViewClass *)StarbaseView)->Unknown1A4->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
 			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
@@ -672,7 +672,7 @@ void SpaceClientClass::Process_Packets()
 
 	UnknownPacketBaseClass *packet;
 	while ((packet = ((BufferedConnectionClass *)Connection)->Peek()) != NULL) {
-		if (Task->Has_Focus() && LoadingView->Unknown68) {
+		if (Task->Has_Focus() && LoadingView->IsLoading) {
 			LoadingView->Render(true);
 		}
 		if (!packet->Process_Packet(this)) {
@@ -728,8 +728,8 @@ unsigned SpaceClientClass::Set_Avatar_ID(unsigned id)
 }
 #include "..\packets\pkclientchat.h"
 // 0x744D80 (out of line for 0x6B58A0, auto-inlined into 0x7436A0's camera keys; Init has the block written out). Unknown12B0 (one DurationClass) set through its Time: the conversion (the constructor and the template's user operator=) makes this too heavy to inline four times into 0x7436A0 as the client does; Init and ctrngadg assign through it (their high half from xor reg, reg, as the client's). The mode through SpaceClientOptionsClass::Get_Current_Camera_Mode(): 0x7436A0's case-3 copy reads it through this+0x1150
-void SpaceClientClass::Unknown_744D80() {
-	Unknown12B0.Time = Unknown10BC;
+void SpaceClientClass::Select_Self() {
+	Unknown12B0.Time = CurrentTime;
 	CameraModeStruct &mode = Get_Current_Camera_Mode();
 	CameraManager->Set_Heading(mode.Heading);
 	CameraManager->Set_Distance(mode.Distance);
@@ -793,12 +793,12 @@ void Unknown_42E8A0(KernelEventClass *event);			// NAME 1 [Unknown_42E8A0]: hand
 int SpaceClientClass::Do_Frame(bool focused)
 {
 	if (Connection->Is_Dead()) {
-		if (Unknown1198) {
+		if (IsInitializing) {
 			return(1);
 		}
 		SoundLibrary::Play_2D_Sound("Lost_Connection", 2);
-		if (CurrentView && CurrentView == Unknown135C) {
-			Unknown135C->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
+		if (CurrentView && CurrentView == StarbaseView) {
+			StarbaseView->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
 		} else {
 			MainView->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
 		}
@@ -817,7 +817,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 	}
 
 	// the age step: the player's aux data, then every object's (co.cpp's slot +0x1C 0x6F5120)
-	if (!Unknown1198) {
+	if (!IsInitializing) {
 		((DeltaClass *)AuxData)->Unknown_20();
 		HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 		while (node && node->Next()) {
@@ -829,12 +829,12 @@ int SpaceClientClass::Do_Frame(bool focused)
 	int saved = Frame_Toggle;
 	Frame_Toggle = Unknown1128 ^ 1; Unknown1128 = Frame_Toggle;
 	Unknown12D4 = 0;
-	Unknown10BC = Get_Milliseconds();
+	CurrentTime = Get_Milliseconds();
 
 	// input
 	if (focused) {
-		WW3D::Sync(Unknown10BC);
-		if (!LoadingView || !LoadingView->Unknown68) {
+		WW3D::Sync(CurrentTime);
+		if (!LoadingView || !LoadingView->IsLoading) {
 			KernelEventClass event;
 			Unknown_42EDB0();
 			if (Unknown1278) {
@@ -860,7 +860,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	Process_Packets();
 	TheSoundManager->Unknown_75B320();
-	if (!Unknown1198) {
+	if (!IsInitializing) {
 		Process_AI();
 		CurrentView->Process();
 		if (Bridge->Scene.Peek()) {
@@ -889,7 +889,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 
 	// the lost-connection box answered
 	if (Unknown1388) {
-		UIViewClass *view = (CurrentView && CurrentView == Unknown135C) ? Unknown135C : MainView;
+		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? StarbaseView : MainView;
 		if (view->Get_Unknown34()->Unknown_5890B0(NULL) > 0) {
 			Unknown12D4 = 1;
 			MainView->Get_Unknown34()->Deactivate();
@@ -1009,7 +1009,7 @@ void SpaceClientClass::Process_AI()
 		node->Get_Record()->Unknown_20();
 		node = node->Next();
 	}
-	if (!CurrentView || CurrentView != Unknown135C) {
+	if (!CurrentView || CurrentView != StarbaseView) {
 		CameraManager->Unknown_799E40();
 	}
 
@@ -1062,7 +1062,7 @@ void SpaceClientClass::Unknown_743380(KernelEventClass *event)
 #pragma auto_inline(on)
 // 0x743440 (no caller in the client: dead code kept): Do_Frame's input block as a function; 0x7436A0's answer unused
 void SpaceClientClass::Unknown_743440() {
-	if (LoadingView && LoadingView->Unknown68) return;
+	if (LoadingView && LoadingView->IsLoading) return;
 	KernelEventClass event; Unknown_42EDB0();
 	if (Unknown1278) { int i = 0;
 		do { event = GadgetClass::Process_Input((GadgetListManagerClass *)Unknown1278);
@@ -1110,10 +1110,10 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				Connection->Send_Packet(&MovementPacketClass(Get_Avatar_ID(), 13));
 				return(true);
 			case 2:
-				Unknown_744D80();
+				Select_Self();
 				return(true);
 			case 3:
-				if (!CurrentView || CurrentView != Unknown135C) {
+				if (!CurrentView || CurrentView != StarbaseView) {
 					BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");
 					if (CurrentCameraMode == 0) {
 						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
@@ -1123,11 +1123,11 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 						Unknown_74D990(0x17, "Camera set to 1st person mode.", 0);
 						if (option) option->Set_Value(true);
 					}
-					Unknown_744D80();
+					Select_Self();
 				}
 				return(true);
 			case 4:
-				if (CurrentView && CurrentView == Unknown135C) {
+				if (CurrentView && CurrentView == StarbaseView) {
 					Unknown_74D990(0x17, "Cannot save camera in starbase.", 0);
 				} else if (CurrentCameraMode == 0) {
 					Unknown_74D990(0x17, "Cannot save camera in first person mode.", 0);
@@ -1148,7 +1148,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				break;
 			case 5:
 			case 6:
-				if (!CurrentView || CurrentView != Unknown135C) {
+				if (!CurrentView || CurrentView != StarbaseView) {
 					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
 						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {
@@ -1156,13 +1156,13 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 						} else {
 							Unknown_74D990(0x17, "Camera set to 1st person mode without bridge.", 0);
 						}
-						Unknown_744D80();
+						Select_Self();
 					} else {
 						switch (key) {
 							case 5: Unknown_75A570(); break;
 							case 6: Unknown_75A5A0(); break;
 						}
-						Unknown_744D80();
+						Select_Self();
 						Print(0x17, "Camera set to 3rd person mode %i", CurrentCameraMode);
 					} return(true); }
 				break;
@@ -1353,7 +1353,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, turn, tilt, move_direction, fixed_speed);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);
 	}
 }
 
@@ -1362,7 +1362,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, level, auto_level);
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);
 	}
 }
 
@@ -1391,7 +1391,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -1400,7 +1400,7 @@ void SpaceClientClass::Unknown_745DD0()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, Unknown10BC, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0((int)&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
 	}
 }
 
@@ -2051,9 +2051,9 @@ bool SpaceClientClass::Unknown_74D730()
 
 
 // 0x744B60 (cpacket.cpp: REMOVE 7, GROUP 30): the current view is the +0x135C one
-bool SpaceClientClass::Unknown_744B60()
+bool SpaceClientClass::Is_In_Space()
 {
-	if (CurrentView != NULL && CurrentView == Unknown135C) return(true); return(false);
+	if (CurrentView != NULL && CurrentView == StarbaseView) return(true); return(false);
 }
 
 
@@ -2096,7 +2096,7 @@ void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleCl
 // 0x744E70
 void SpaceClientClass::Unknown_744E70(bool arg)
 {
-	if (!(CurrentView != NULL && CurrentView == Unknown135C) && !arg) {
+	if (!(CurrentView != NULL && CurrentView == StarbaseView) && !arg) {
 		ClientObjectClass *target = MainView->Get_Target_Object();
 
 
@@ -2154,7 +2154,7 @@ void SpaceClientClass::Unknown_744E70(bool arg)
 // 0x745160
 void SpaceClientClass::Unknown_745160()
 {
-	Unknown1198 = false;
+	IsInitializing = false;
 	FAIL_IF(!MainView) return;
 	CockpitInterface *cockpit = MainView->Cpit;
 	FAIL_IF(!cockpit) return;
@@ -2240,10 +2240,10 @@ void SpaceClientClass::Unknown_7451D0()
 // 0x7456B0
 void SpaceClientClass::Unknown_7456B0()
 {
-	MainView->Unknown_513CD0(Unknown10F4);
-	MainView->Unknown_513D20(1.0f);
+	MainView->Unknown_513CD0(DebrisMode);
+	MainView->Set_Debris_Density(1.0f);
 	MainView->Unknown_513600(0);
-	MainView->Unknown130 = true;
+	MainView->RenderStars = true;
 	MainView->Unknown_64()->Set_Fog_Enable(false);
 }
 
@@ -2344,7 +2344,7 @@ void SpaceClientClass::Unknown_745F30(int type)
 			break;
 
 		case 4:
-			Unknown_742530(Unknown135C);
+			Unknown_742530(StarbaseView);
 			break;
 
 		case 3:
@@ -2355,7 +2355,7 @@ void SpaceClientClass::Unknown_745F30(int type)
 			Unknown_742530(ScriptedMovieView);
 			break;
 	}
-	MainView->Unknown_514010(old_mode, type);
+	MainView->On_View_Mode_Changed(old_mode, type);
 	Unknown1374 = 3;
 }
 
@@ -2904,70 +2904,70 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 			float green = atof(green_text);
 			float blue = atof(blue_text);
 			if (stricmp(type, "context") == 0) {
-				Unknown13CC.Unknown_765E40(0, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(0, Vector3(red, green, blue));
 				Unknown_74D990(0, "This is the new (In Context) color.", 1);
 			} else if (stricmp(type, "ooc") == 0) {
-				Unknown13CC.Unknown_765E40(1, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(1, Vector3(red, green, blue));
 				Unknown_74D990(1, "This is the new (Out of Context) color.", 1);
 			} else if (stricmp(type, "broadcast") == 0) {
-				Unknown13CC.Unknown_765E40(2, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(2, Vector3(red, green, blue));
 				Unknown_74D990(2, "This is the new Broadcast message color.", 1);
 			} else if (stricmp(type, "tell") == 0 || stricmp(type, "reply") == 0) {
-				Unknown13CC.Unknown_765E40(3, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(3, Vector3(red, green, blue));
 				Unknown_74D990(3, "This is the new tell & reply color.", 1);
 			} else if (stricmp(type, "group") == 0) {
-				Unknown13CC.Unknown_765E40(4, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(4, Vector3(red, green, blue));
 				Unknown_74D990(4, "This is the new group messaging color.", 1);
 			} else if (stricmp(type, "npc") == 0) {
-				Unknown13CC.Unknown_765E40(5, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(5, Vector3(red, green, blue));
 				Unknown_74D990(5, "This is the new (NPC) color.", 1);
 			} else if (stricmp(type, "tip") == 0) {
-				Unknown13CC.Unknown_765E40(6, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(6, Vector3(red, green, blue));
 				Unknown_74D990(6, "This is the new (Tip) color.", 1);
 			} else if (stricmp(type, "local") == 0) {
-				Unknown13CC.Unknown_765E40(7, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(7, Vector3(red, green, blue));
 				Unknown_74D990(7, "This is the new local messaging color.", 1);
 			} else if (stricmp(type, "guild") == 0) {
-				Unknown13CC.Unknown_765E40(8, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(8, Vector3(red, green, blue));
 				Unknown_74D990(8, "This is the new guild messaging color.", 1);
 			} else if (stricmp(type, "general") == 0) {
-				Unknown13CC.Unknown_765E40(9, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(9, Vector3(red, green, blue));
 				Unknown_74D990(9, "This is the new general channel messaging color.", 1);
 			} else if (stricmp(type, "ooc_channel") == 0) {
-				Unknown13CC.Unknown_765E40(10, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(10, Vector3(red, green, blue));
 				Unknown_74D990(10, "This is the new ooc channel messaging color.", 1);
 			} else if (stricmp(type, "new_player") == 0) {
-				Unknown13CC.Unknown_765E40(11, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(11, Vector3(red, green, blue));
 				Unknown_74D990(11, "This is the new player channel messaging color.", 1);
 			} else if (stricmp(type, "market") == 0) {
-				Unknown13CC.Unknown_765E40(12, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(12, Vector3(red, green, blue));
 				Unknown_74D990(12, "This is the new market channel messaging color.", 1);
 			} else if (stricmp(type, "private") == 0) {
-				Unknown13CC.Unknown_765E40(13, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(13, Vector3(red, green, blue));
 				Unknown_74D990(13, "This is the new private channel messaging color.", 1);
 			} else if (stricmp(type, "race") == 0) {
-				Unknown13CC.Unknown_765E40(14, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(14, Vector3(red, green, blue));
 				Unknown_74D990(14, "This is the new race channel messaging color.", 1);
 			} else if (stricmp(type, "class") == 0) {
-				Unknown13CC.Unknown_765E40(15, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(15, Vector3(red, green, blue));
 				Unknown_74D990(15, "This is the new class channel messaging color.", 1);
 			} else if (stricmp(type, "echo") == 0) {
-				Unknown13CC.Unknown_765E40(16, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(16, Vector3(red, green, blue));
 				Unknown_74D990(16, "This is the new (Echo) color.", 1);
 			} else if (stricmp(type, "error_context") == 0) {
-				Unknown13CC.Unknown_765E40(17, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(17, Vector3(red, green, blue));
 				Unknown_74D990(17, "This is the new (In Context Error) color.", 1);
 			} else if (stricmp(type, "error_ooc") == 0) {
-				Unknown13CC.Unknown_765E40(18, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(18, Vector3(red, green, blue));
 				Unknown_74D990(18, "This is the new (Out of Context Error) color.", 1);
 			} else if (stricmp(type, "error_system") == 0) {
-				Unknown13CC.Unknown_765E40(19, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(19, Vector3(red, green, blue));
 				Unknown_74D990(19, "This is the new (System Error) color.", 1);
 			} else if (stricmp(type, "combat") == 0) {
-				Unknown13CC.Unknown_765E40(20, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(20, Vector3(red, green, blue));
 				Unknown_74D990(20, "This is the new combat messaging color.", 1);
 			} else if (stricmp(type, "warning") == 0) {
-				Unknown13CC.Unknown_765E40(21, Vector3(red, green, blue));
+				Unknown13CC.Set_Color(21, Vector3(red, green, blue));
 				Unknown_74D990(21, "This is the new warning color.", 1);
 			} else {
 				Unknown_74D990(6, "Invalid type specified. No text colors have changed.", 1);
@@ -3202,7 +3202,7 @@ static inline AvatarClass *Unknown_Player_Avatar(SpaceClientClass *client, unsig
 	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
 	if (it != client->Unknown1394.end() && (*it).second) {
 		AvatarClass *object = (*it).second->Unknown_77E3F0();
-		EnvironmentMapManagerClass *env = client->EnvironmentMapManager; object->Unknown_780810(env);
+		EnvMapManagerClass *env = client->EnvironmentMapManager; object->Unknown_780810(env);
 		return(object); }
 	return(NULL); }
 
@@ -4157,8 +4157,8 @@ static inline void Unknown_Music_Type(SpaceClientClass *client, int &type, int &
 	if (client->ViewMode == 6) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B630()) { type = -1;
 	} else if (client->CameraManager && client->CameraManager->Unknown_79B650()) { type = 4;
-	} else if (client->CurrentView && client->CurrentView == client->Unknown135C) {
-		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->Unknown135C;
+	} else if (client->CurrentView && client->CurrentView == client->StarbaseView) {
+		type = 3; StarbaseViewClass *view = (StarbaseViewClass *)client->StarbaseView;
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (client->ViewMode == 1 || client->ViewMode == 5) { type = 2; }
 
@@ -5251,7 +5251,7 @@ void SpaceClientClass::Unknown_750A70(unsigned sector)
 void SpaceClientClass::Unknown_750B30(float elevation)
 {
 	if (SectorSound) {
-		SectorSound->Update(Unknown10BC, elevation);
+		SectorSound->Update(CurrentTime, elevation);
 	}
 }
 
@@ -5289,7 +5289,7 @@ void SpaceClientClass::Unknown_750C20(int index)
 	Matrix3D tm = Get_Avatar()->Unknown_28(true);
 	Vector3 position = tm.Get_Translation() + tm.Get_X_Vector() * distance;
 	for (unsigned i = 0; i < count; i++) {
-		EffectClass *effect = Unknown_6E9490(desc_id, 0, duration, i * interval - delay + Unknown10BC, this, scale, hsv_shift, speedup, -1, 0);
+		EffectClass *effect = Unknown_6E9490(desc_id, 0, duration, i * interval - delay + CurrentTime, this, scale, hsv_shift, speedup, -1, 0);
 		if (effect) {
 			UnaryEffectClass *unary = effect->As_Unary_Effect();
 			if (unary) {
@@ -5368,7 +5368,7 @@ void SpaceClientClass::Unknown_751460(int points_total, int points_spent)
 
 	FAIL_IF(!dialog) return;
 	Unknown14F4 = points_total - points_spent;
-	Unknown49F200Class *table = Unknown_49F200(); std::vector<BuddyRewardStruct> rewards = table->Unknown_49F300(points_spent, Unknown14F4);	// NAME 1 [table]: neutral
+	ReferralRewardsClass *table = Unknown_49F200(); std::vector<BuddyRewardStruct> rewards = table->Unknown_49F300(points_spent, Unknown14F4);	// NAME 1 [table]: neutral
 	int skill_points = 0;
 	int credits = 0;
 	for (std::vector<BuddyRewardStruct>::iterator it = rewards.begin(); it != rewards.end(); it++) {
@@ -5621,8 +5621,8 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		Connection->Send_Packet(&Packet_008FClass(AvatarID));
 		return(true);
 	}
-	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == Unknown135C) {
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)Unknown135C)->Get_Starbase().Peek();
+	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
+		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
 		starbase->Unknown_640150();
 		return(true);
 	}
@@ -5672,8 +5672,8 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		ship->Get_Display_Name(name);
 		RadarSystemClass *radar;
 		if (strstr(name.c_str(), "[DEV]") && MainView && (radar = MainView->Radar) != NULL) {
-			radar->Unknown4D = !radar->Unknown4D;
-			if (radar->Unknown4D) {
+			radar->ShowObjectNames = !radar->ShowObjectNames;
+			if (radar->ShowObjectNames) {
 				Unknown_BE5F20 = this;
 				Unknown_74D990(0x17, "Showing of objects under mouse.", 0);
 			} else {
@@ -5695,8 +5695,8 @@ bool SpaceClientClass::Handle_Command(const char *text)
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()
 {
-	if (CurrentView && CurrentView == Unknown135C && ((StarbaseViewClass *)Unknown135C)->Unknown174) {
-		((StarbaseViewClass *)Unknown135C)->Unknown174->Unknown18C = true;
+	if (CurrentView && CurrentView == StarbaseView && ((StarbaseViewClass *)StarbaseView)->Unknown174) {
+		((StarbaseViewClass *)StarbaseView)->Unknown174->Unknown18C = true;
 	}
 }
 
@@ -5725,9 +5725,9 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)
 		return;
 	}
 	Vector3 color = Unknown13CC.Unknown_765DF0(channel);
-	if (CurrentView && CurrentView == Unknown135C) {
-		if (!Unknown135C) return;
-		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)Unknown135C)->Get_Starbase().Peek();
+	if (CurrentView && CurrentView == StarbaseView) {
+		if (!StarbaseView) return;
+		StarbaseInterface *starbase = (StarbaseInterface *)((StarbaseViewClass *)StarbaseView)->Get_Starbase().Peek();
 		if (!starbase) return;
 		starbase->Unknown_6425D0(sender.c_str(), color);
 		return;
@@ -5750,7 +5750,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)
 void SpaceClientClass::Render()
 {
 	ThreadClass::Switch_Thread();
-	if (Task->Has_Focus() && LoadingView->Unknown68) {
+	if (Task->Has_Focus() && LoadingView->IsLoading) {
 		ChatPanelInterface *panel = ChatPanel.Peek();
 		if (panel) {
 			panel->Unknown_5685C0();
@@ -5770,7 +5770,7 @@ void SpaceClientClass::Render()
 		Send_Packet(&ClientChatRequestPacketClass(0x1E, PlayerID));
 		Unknown14F0 = false;
 	}
-	if (Unknown1198 && !Unknown1388) {
+	if (IsInitializing && !Unknown1388) {
 		return;
 	}
 	Mouse->Update();
@@ -5796,9 +5796,9 @@ void SpaceClientClass::Render()
 		}
 	}
 	RenderObjClass *camera;
-	if (CurrentView && CurrentView == Unknown135C) {
+	if (CurrentView && CurrentView == StarbaseView) {
 		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = *(RenderObjClass **)((char *)Unknown135C + 0x6C);
+		if (camera == NULL) camera = *(RenderObjClass **)((char *)StarbaseView + 0x6C);
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = (RenderObjClass *)MainView->Unknown_7C();
@@ -5815,7 +5815,7 @@ void SpaceClientClass::Render()
 	Unknown_74BFB0();
 	if (SectorSound) {
 		float z = tm[2][3];
-		SectorSound->Update(Unknown10BC, z);
+		SectorSound->Update(CurrentTime, z);
 	}
 	SoundLibrary::On_Frame_Update();
 }
@@ -5831,15 +5831,15 @@ void SpaceClientClass::Unknown_74B680(bool request, int starbase_id)
 			int id = PlayerID;
 			Send_Packet(&StarbaseReqPacketClass(id, 0, starbase_id));
 		}
-	} else if (!Unknown135C) {
+	} else if (!StarbaseView) {
 		Unknown_745E40(0, false);
 		Unknown_745B90(0.0f);
 		Unknown_745C70(0.0f);
 		Unknown1324 = starbase_id;
 		Unknown_750A70(starbase_id);
-		Unknown135C = new StarbaseViewClass(Task, Unknown1324);
-		Unknown135C->Init();
-		Unknown135C->Init_Interface();
+		StarbaseView = new StarbaseViewClass(Task, Unknown1324);
+		StarbaseView->Init();
+		StarbaseView->Init_Interface();
 		Unknown_745F30(4);
 	}
 }
@@ -5856,11 +5856,11 @@ void SpaceClientClass::Unknown_74BA30(bool request, int starbase_id, int mode)
 			int id = PlayerID;
 			Send_Packet(&StarbaseReqPacketClass(id, 1, Unknown1324));
 		}
-	} else if (Unknown135C && starbase_id == Unknown1324) {
+	} else if (StarbaseView && starbase_id == Unknown1324) {
 		Unknown_745F30(mode);
-		Unknown135C->Shutdown();
-		delete Unknown135C;
-		Unknown135C = NULL;
+		StarbaseView->Shutdown();
+		delete StarbaseView;
+		StarbaseView = NULL;
 		Unknown1324 = 0;
 	}
 }

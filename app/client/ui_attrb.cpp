@@ -205,7 +205,7 @@ void AttributesPanelClass::Unknown_60()
 		UnknownAC = false;
 		AvatarPip->Initialize(Client->As_Space_Client(), Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), true);
 		Unknown_5473B0();
-	} else if (!Client->As_Space_Client()->Unknown_744B60()) {
+	} else if (!Client->As_Space_Client()->Is_In_Space()) {
 		Unknown_5473B0();
 	}
 	Update_Credits(false);

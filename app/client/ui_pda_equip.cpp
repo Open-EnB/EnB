@@ -176,7 +176,7 @@ UIPdaEquipClass::~UIPdaEquipClass()
 		GadgetClass::Destroy(Exit);
 		Exit = NULL;
 	}
-	TheFontManager->Unknown_6D2310(InterfaceMesh);
+	TheFontManager->Remove_Fonts(InterfaceMesh);
 	Unknown_BE67BC->Unload("fa_tsi07a.ini");
 }
 

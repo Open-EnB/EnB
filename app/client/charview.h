@@ -35,7 +35,7 @@ class DazzleLayerClass;
 class LightClass;
 class HAnimClass;
 class AudibleSoundClass;
-class EnvironmentMapManagerClass;		// sclient.cpp's: env_map_manager.cpp's 'envmaps.ini' (0x24 bytes)
+class EnvMapManagerClass;		// sclient.cpp's: env_map_manager.cpp's 'envmaps.ini' (0x24 bytes)
 #include "rendobj.h"
 
 #include "avatar.h"
@@ -98,7 +98,7 @@ public:
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
 #ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
-	EnvironmentMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
+	EnvMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	void Set_Ship_Desc(const ShipCustDescClass &desc) { ShipDesc = desc; }	// (ui_avsel.cpp's 0x55D060 copies +0x244 through it: the copy one inline level deep, 0x55D8A0 out of line)  // NAME 3 agree qwen+sonnet; was Set_Unknown244: what it stores
 #endif
@@ -187,7 +187,7 @@ public:
 	int Unknown23C;										// +0x23C
 	int Unknown240;										// +0x240
 	ShipCustDescClass ShipDesc;						// +0x244	// NAME 3 agree qwen+sonnet; was Unknown244
-	EnvironmentMapManagerClass *EnvironmentMapManager;				// +0x3A4 'envmaps.ini' (ui_login.cpp's)	// NAME 3 agree qwen+sonnet; was Unknown3A4
+	EnvMapManagerClass *EnvironmentMapManager;				// +0x3A4 'envmaps.ini' (ui_login.cpp's)	// NAME 3 agree qwen+sonnet; was Unknown3A4
 	LightClass *SceneLights[2];							// +0x3A8 the two lights of the 3-D scene +0x6C (0x67B7A0; removed with the model of type 1 or 2)	// NAME 3 agree qwen+sonnet; was Unknown3A8
 	LightClass *PlatformLights[2];							// +0x3B0 the two lights of the model of type 4 (0x67BBE0)	// NAME 3 agree qwen+sonnet; was Unknown3B0
 	AvatarClass *AvatarCache[3][3][2];		// +0x3B8 an avatar for each race, profession and gender (0x67BF20, avatar.cpp's 0x77B870)	// NAME 3 agree qwen+sonnet; was Unknown3B8

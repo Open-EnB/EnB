@@ -29,7 +29,7 @@ enum { VIEW_INTERFACE_PTR_SIZE = sizeof(RefCountPtr<InterfaceClass>) };	// NAME 
 // 0x6B4480: the input dispatcher (0x18 bytes) to +0x04
 ViewClass::ViewClass()
 {
-	Unknown04 = new LoginUnknown0CClass;
+	Unknown04 = new InputDispatcherClass;
 }
 
 

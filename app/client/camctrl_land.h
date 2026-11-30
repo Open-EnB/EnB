@@ -20,7 +20,7 @@ public:
 	Matrix3D Unknown08;									// +0x08 (0x793CE0: the camera's transform)
 	float Unknown38;									// +0x38 (0x793CE0: +-0.00002 at random)
 	int Axis;										// +0x3C (0x793CE0: 2)	// NAME 3 agree qwen+sonnet; was Unknown3C
-	int StartTime;										// +0x40 (0x79C560: the client clock Unknown10BC at the start)	// NAME 3 agree qwen+sonnet; was Unknown40
+	int StartTime;										// +0x40 (0x79C560: the client clock CurrentTime at the start)	// NAME 3 agree qwen+sonnet; was Unknown40
 };
 
 // The camera manager's sixth controller (state 5; vtable 0xB04D4C, 0x18 bytes): the landing at the target SpaceClientClass

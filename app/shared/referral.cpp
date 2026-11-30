@@ -18,7 +18,7 @@ BuddyRewardStruct::BuddyRewardStruct(int level, INIClass &ini)
 	}
 }
 
-Unknown49F200Class::Unknown49F200Class()
+ReferralRewardsClass::ReferralRewardsClass()
 {
 	INIClass ini("referral.ini");
 	if (ini.Is_Loaded()) {
@@ -31,17 +31,17 @@ Unknown49F200Class::Unknown49F200Class()
 	}
 }
 
-Unknown49F200Class::~Unknown49F200Class()
+ReferralRewardsClass::~ReferralRewardsClass()
 {
 }
 
-Unknown49F200Class *Unknown_49F200()
+ReferralRewardsClass *Unknown_49F200()
 {
-	static Unknown49F200Class rewards;	// NAME 1 [rewards]: neutral
+	static ReferralRewardsClass rewards;	// NAME 1 [rewards]: neutral
 	return &rewards;
 }
 
-const BuddyRewardStruct &Unknown49F200Class::Get_Reward_For_Level(int level)
+const BuddyRewardStruct &ReferralRewardsClass::Get_Reward_For_Level(int level)
 {
 	if (level == 0) {
 		return Rewards[0];
@@ -54,7 +54,7 @@ const BuddyRewardStruct &Unknown49F200Class::Get_Reward_For_Level(int level)
 	return Rewards.back();
 }
 
-std::vector<BuddyRewardStruct> Unknown49F200Class::Unknown_49F300(int points_spent, int points)
+std::vector<BuddyRewardStruct> ReferralRewardsClass::Unknown_49F300(int points_spent, int points)
 {
 	std::vector<BuddyRewardStruct> rewards;
 	if (points == 0) {

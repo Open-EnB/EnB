@@ -45,7 +45,7 @@ RadarSystemClass::RadarSystemClass(SpaceClientClass *client) :
 	ScanRange(0.0f),
 	GutterCount(0),
 	Unknown4C(false),
-	Unknown4D(false)
+	ShowObjectNames(false)
 {
 
 
@@ -77,7 +77,7 @@ RadarSystemClass::~RadarSystemClass()
 }
 
 // @0x7BCA40
-void RadarSystemClass::Unknown_7BCA40(bool arg)
+void RadarSystemClass::Clear_Paths(bool arg)
 {
 	WarpPath->Clear();
 	TargetPath->Clear();
@@ -122,7 +122,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 		starmap->Unknown_7C0440(Hover, Unknown4C ? &mouse_target : NULL);
 	}
 	HashNodeClass<ClientObjectClass *> *node = Client->ObjectList.First_Valid();
-	if (Unknown4D && gutter && !Unknown4C) {
+	if (ShowObjectNames && gutter && !Unknown4C) {
 		while (node) {
 			ClientObjectClass *co = node->Get_Record();
 
@@ -241,7 +241,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 	if (starmap) {
 		starmap->Unknown_7C0910(Target, WarpPath, TargetPath);
 	}
-	if (Unknown4D) {
+	if (ShowObjectNames) {
 		ClientObjectClass *target = mouse_target.Get_Target();
 		static ClientObjectClass *last;
 		if (target && last != target) {
@@ -340,7 +340,7 @@ ClientObjectClass *RadarSystemClass::Get_Previous_Starmap_Object()
 
 
 // @0x7BD6E0
-void RadarSystemClass::Unknown_7BD6E0(ClientObjectClass *target)
+void RadarSystemClass::Set_Target(ClientObjectClass *target)
 {
 	if (target == Target) {
 		return;
@@ -440,7 +440,7 @@ void RadarSystemClass::Unknown_7BD920(int index)
 }
 
 // @0x7BD960
-const NavigationListClass &RadarSystemClass::Unknown_7BD960()
+const NavigationListClass &RadarSystemClass::Get_Target_Path()
 {
 	return(*TargetPath);
 }
@@ -558,7 +558,7 @@ void RadarSystemWatchClass::Unknown_Watch_0C()
 {
 	ClientObjectClass *object = Object;
 	if (Owner->Target == object) {
-		Owner->Unknown_7BD6E0(NULL);
+		Owner->Set_Target(NULL);
 	}
 	if (Owner->Hover == object) {
 		Owner->Set_Hover(NULL);

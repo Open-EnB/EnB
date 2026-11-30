@@ -24,7 +24,7 @@ ClientClass::ClientClass() :
 	DebugMode(false),
 	Unknown11(false),
 	Kernel(NULL),
-	Unknown10BC(0),
+	CurrentTime(0),
 	ServerTimeOffset(0),
 	LagAccumulator(0),
 	Unknown10CC(32),
@@ -37,7 +37,7 @@ ClientClass::ClientClass() :
 
 	FogNear(0),
 	FogFar(0),
-	Unknown10F4(0),
+	DebrisMode(0),
 	LightBackdrop(false),
 	Unknown10F9(false),
 	SwapBackdrop(false),

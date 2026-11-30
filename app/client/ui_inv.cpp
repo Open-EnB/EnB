@@ -760,7 +760,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 			return(true);
 		} else if (SlotDrag->Unknown1C == 1 || SlotDrag->Unknown1C == 3) {
 			if (SlotDrag->Unknown20) {
-				if (sclient->CurrentView == sclient->Unknown135C) {
+				if (sclient->CurrentView == sclient->StarbaseView) {
 					int to_inv;
 					const char *to_name;
 					switch (InvType) {

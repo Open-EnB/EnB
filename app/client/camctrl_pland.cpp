@@ -46,7 +46,7 @@ PLandCameraControllerClass::~PLandCameraControllerClass()
 void PLandCameraControllerClass::Start()
 {
 	Unknown_794A90();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
 	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 
@@ -84,7 +84,7 @@ void PLandCameraControllerClass::Start()
 void PLandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	Unknown0C->Update_Camera(pos, rot);
-	if (Client->Unknown10BC - Unknown10 > 4000) {
+	if (Client->CurrentTime - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(0x0E);
 		*mode = 2;
 		return;
@@ -163,7 +163,7 @@ void PLandCameraControllerClass::Unknown_794A90()
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
-	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->Unknown10BC, Client->Unknown10BC + 4000, configured_up, up_dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	spline->Add_Key(start_pos, 0.0f); spline->Set_Tangents(0, tangent0, tangent0);
 	spline->Add_Key(end_pos, 1.0f);

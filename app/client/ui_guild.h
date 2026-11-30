@@ -16,7 +16,7 @@ class GadgetSlider;			// gd_slider.h's
 class FontSys;				// fontmanager.h's
 class UIGuildMemberClass;	// ui_guild.cpp's: one member of the list
 class UIGuildListClass;		// ui_guild_list.h's: the guild list window (+0xBC)
-class UIPTradeCreditsClass;	// the text entry (ui_ptrade.cpp's credits entry)
+class UIStringEntryClass;	// the text entry (ui_ptrade.cpp's credits entry)
 
 // The guild window (0x190 bytes; constructor 0x819420 over ui_chat_panel_base.cpp's 0x56D280, destructor 0x8196D0,
 // tables 0xB081A4 / 0xB08198 / 0xB0818C), ui_friends.cpp's twin; declared as far as the rebuilt functions use it
@@ -56,8 +56,8 @@ public:
 	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 3 agree qwen+sonnet: as ui_friends.h's
 	std::string SelectedName;								// +0xAC (the selected member's name)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	RefCountPtr<UIGuildListClass> GuildListWindow;			// +0xBC the guild list window	// NAME 3 agree qwen+sonnet; was Unknown0BC
-	RefCountPtr<UIPTradeCreditsClass> LongEntry;		// +0xC0 the long text entry (ui_ptrade.cpp's credits entry: 2, 0xFE: the message, the guild name)	// NAME 3 agree qwen+sonnet; was Unknown0C0
-	RefCountPtr<UIPTradeCreditsClass> ShortEntry;		// +0xC4 the short one (1, 0x14: a member's name, the tag)	// NAME 3 agree qwen+sonnet; was Unknown0C4
+	RefCountPtr<UIStringEntryClass> LongEntry;		// +0xC0 the long text entry (ui_ptrade.cpp's credits entry: 2, 0xFE: the message, the guild name)	// NAME 3 agree qwen+sonnet; was Unknown0C0
+	RefCountPtr<UIStringEntryClass> ShortEntry;		// +0xC4 the short one (1, 0x14: a member's name, the tag)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	int Unknown0C8;										// +0xC8 the key the entries answer (2, 7, 8, 13, 24)
 	std::vector<UIGuildMemberClass *> SortedMembers;		// +0xCC the members, sorted	// NAME 3 agree qwen+sonnet; was Unknown0CC
 	std::list<UIGuildMemberClass *> Unknown0DC;			// +0xDC the members as received

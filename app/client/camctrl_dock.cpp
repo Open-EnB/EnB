@@ -52,7 +52,7 @@ DockCameraControllerClass::~DockCameraControllerClass()
 void DockCameraControllerClass::Start()
 {
 	Unknown_792750();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 }
 
 // @0x792590
@@ -62,7 +62,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 	bool done = true;
 	if (Unknown14) {
 		Unknown0C->Update_Camera(pos, rot);
-		done = (float)(Client->Unknown10BC - Unknown10) > Duration;
+		done = (float)(Client->CurrentTime - Unknown10) > Duration;
 	}
 	if (done) {
 		if (Get_Flag(0)) {
@@ -122,7 +122,7 @@ void DockCameraControllerClass::Stop()
 // NOT EXACT: registers only (566/566 rows, 4: the module +0x18 store's Client load in ecx where the client reuses eax; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void DockCameraControllerClass::Unknown_792750()
 {
-	int id = Client->Unknown13AC;
+	int id = Client->DockTargetID;
 	ClientObjectClass *target = Client->Find_Object(id);
 	bool failed = false;
 
@@ -272,7 +272,7 @@ void DockCameraControllerClass::Unknown_792750()
 	Unknown_Dock_Set14(Unknown0C);
 	Unknown_Dock_Set18(Unknown0C, Client->AvatarID);
 	Unknown0C->Start();
-	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->Unknown10BC, ship->PositionalState);
+	ship->PositionalState = new Unknown718160Class(start, end, speed, Client->CurrentTime, ship->PositionalState);
 }
 
 /*

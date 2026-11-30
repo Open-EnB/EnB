@@ -46,8 +46,8 @@ LoadingViewClass::LoadingViewClass(ClientTaskClass *ctask) :
 	Unknown65B810ViewClass(ctask, 0),
 	Unknown50(0),
 	Unknown54(0),
-	Unknown68(false),
-	Unknown69(false)
+	IsLoading(false),
+	IsBlank(false)
 {
 	G_ASSERT(ctask);
 }
@@ -77,18 +77,18 @@ void LoadingViewClass::Shutdown()
 // START's teardown as 0x691830 inlines it: the inline layer leaves its RefCountPtr clears out of line (0x5988A0, 0x6926B0)
 static inline void Release_Screen(LoadingViewClass *view)	// NAME 3 agree qwen+sonnet: what it does
 {
-	if (view->Unknown68) {
+	if (view->IsLoading) {
 		if (view->Unknown64) {
 			view->Unknown64->Remove();
 		}
 		view->Unknown58->Remove();
-		TheFontManager->Unknown_6D2310(view->Unknown58);
+		TheFontManager->Remove_Fonts(view->Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		view->Unknown58 = NULL;
 		view->Unknown5C = NULL;
 		view->Unknown60 = NULL;
 		view->Unknown64 = NULL;
-		view->Unknown68 = false;
+		view->IsLoading = false;
 	}
 }
 
@@ -107,9 +107,9 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 
 	LocalInterfaceSort sort((InterfaceSceneClass *)Unknown_50(), false);
 	if (source_sector.length() == 0 && source_system.length() == 0 && name.length() == 0 && system.length() == 0) {
-		Unknown69 = true;
+		IsBlank = true;
 	} else {
-		Unknown69 = false;
+		IsBlank = false;
 	}
 	Unknown58 = NULL;
 	Unknown5C = NULL;
@@ -122,7 +122,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 	Unknown_BE67BC->Load("fc_map_load00.INI");
 	TheFontManager->Add(Unknown58);
 
-	if (Unknown69) {
+	if (IsBlank) {
 		RenderObjClass *text = Unknown58->Get_Sub_Object_By_Name("text00");
 		text->Set_Hidden(true);
 		text->Release_Ref();
@@ -190,7 +190,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 	}
 	Unknown58->Add(Unknown1C);
-	Unknown68 = true;
+	IsLoading = true;
 }
 
 // 0x692160: SERVER_HANDOFF's screen with no names (SpaceClientClass 0x74BA30, 0x7992F0)
@@ -203,18 +203,18 @@ void LoadingViewClass::Unknown_692160()
 // 0x692330: START 5: the loading screen's objects and fonts away, then Miles' mixing back
 void LoadingViewClass::Stop_Loading()
 {
-	if (Unknown68) {
+	if (IsLoading) {
 		if (Unknown64) {
 			Unknown64->Remove();
 		}
 		Unknown58->Remove();
-		TheFontManager->Unknown_6D2310(Unknown58);
+		TheFontManager->Remove_Fonts(Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		Unknown58 = NULL;
 		Unknown5C = NULL;
 		Unknown60 = NULL;
 		Unknown64 = NULL;
-		Unknown68 = false;
+		IsLoading = false;
 	}
 	AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
 	AIL_serve();
@@ -244,18 +244,18 @@ int LoadingViewClass::Render(bool on)
 	int result = UIViewClass::Render(on);
 	((SpaceClientClass *)Client->As_Space_Client())->Text->Reset();
 	if (((SpaceClientClass *)Client->As_Space_Client())->Unknown_750B60()) {
-		if (Unknown68) {
+		if (IsLoading) {
 			if (Unknown64) {
 				Unknown64->Remove();
 			}
 			Unknown58->Remove();
-			TheFontManager->Unknown_6D2310(Unknown58);
+			TheFontManager->Remove_Fonts(Unknown58);
 			Unknown_BE67BC->Unload("fc_map_load00.ini");
 			Unknown58 = NULL;
 			Unknown5C = NULL;
 			Unknown60 = NULL;
 			Unknown64 = NULL;
-			Unknown68 = false;
+			IsLoading = false;
 		}
 		AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
 		AIL_serve();

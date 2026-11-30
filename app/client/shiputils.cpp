@@ -36,7 +36,7 @@ static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) {
 // tinted by its colour): the mesh made unique, its passes, two texture stages, shader and vertex material replaced and
 // its material info rebuilt; anything else recurses over its sub-objects
 // @0x80EAF0
-static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, SClientUnknown1334Class *decal_ini)	// NAME 1 [all]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
+static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, DecalLibraryClass *decal_ini)	// NAME 1 [all]: what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro)
 {
 	FAIL_IF(!robj) return;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -141,7 +141,7 @@ static void Unknown_80F020(RenderObjClass *robj, std::vector<ColorizationRegionS
 
 // 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
 // @0x80EFF0
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown)
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)
 {
 	Unknown_80F020(model, regions, 0, unknown->Unknown10);
 }
@@ -334,7 +334,7 @@ void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
 // @0x80FCE0
 void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
-	EnvironmentMapManagerClass *env_maps, const Vector3 *skin)
+	EnvMapManagerClass *env_maps, const Vector3 *skin)
 {
 	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
 }
@@ -420,7 +420,7 @@ static void Unknown_810130(RenderObjClass *robj, TextureClass *texture, const Ve
 
 
 // @0x80E8C0
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SClientUnknown1334Class *decal_ini)
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini)
 {
 	DecalStruct slots[MAX_NUM_DECAL_SLOTS];
 	int i;
@@ -914,7 +914,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 		return(0);
 	}
 	int effect_id = client->Next_Local_ID();
-	TrackingUnaryEffectClass *effect = new TrackingUnaryEffectClass(client, effect_id, client->Unknown10BC, (unsigned)-1, 0);
+	TrackingUnaryEffectClass *effect = new TrackingUnaryEffectClass(client, effect_id, client->CurrentTime, (unsigned)-1, 0);
 	effect->Set_Source_Object_ID(object_id);
 	effect->Flags |= 0x100;	// the unary end's GoAwayWhenSourceDoes
 	effect->Unknown_6E73F0(sound, false, -1.0f, 0, 0);

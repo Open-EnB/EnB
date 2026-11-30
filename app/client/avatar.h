@@ -14,7 +14,7 @@ class LightClass;
 class HAnimClass;
 class HMorphAnimClass;
 class AudibleSoundClass;
-class EnvironmentMapManagerClass;
+class EnvMapManagerClass;
 class NLPClass;
 class MeshClass;
 
@@ -43,7 +43,7 @@ struct Unknown_AvatarQueueStruct	// NAME 1: neutral (D10)
 class AvatarClass : public CompositeRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)
+	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)
 	virtual ~AvatarClass();				// 0x77C080
 	virtual RenderObjClass *Clone() const;				// 0x77C870
 	virtual void Set_Transform(const Matrix3D &m);		// 0x77D1E0 (the body too; +0x330 keeps it unless +0x36C)
@@ -160,7 +160,7 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	void Unknown_77FDA0(int num);						// 0x77FDA0 (Weapon_Unique_Num set and its weapon made onto the leg / arm bone, with a body; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
 	void Unknown_77FE20(int num);						// 0x77FE20 (Weapon_Hip_Num's, WEAPHIP; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
 	void Unknown_77FE70(int num);						// 0x77FE70 (Weapon_Back_Num's, WEAPBAK; unreferenced: 0x77DA20 inlines it)  // NAME 1 [num]: neutral
-	void Unknown_780810(EnvironmentMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 1 [env_maps]: neutral
+	void Unknown_780810(EnvMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 1 [env_maps]: neutral
 	void Set_Eye_Color(const Vector3 &color);			// 0x7804A0 (Eye_Color onto LEYE010..4 / REYE010..4)	// NAME 5 thunk probable [color 1]; was Unknown_7804A0
 	void Unknown_77E830(const float *weights);			// 0x77E830 (the body morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 1 [weights]: its assert's
 	void Unknown_77E900(const float *weights);			// 0x77E900 (the head morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 1 [weights]: its assert's

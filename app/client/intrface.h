@@ -31,7 +31,7 @@ class INIClass;
 class ControlKeysManager;  // control_keys_manager.h's (the client's RTTI)
 class LineDisplayClientClass;  // what +0x40 points to (slot +0x18 gives the sclient)
 class GadgetClass;  // gadget.cpp's
-class LoginUnknown0CClass;  // sclient.h's: the views' +0x04 (the input dispatcher)
+class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatcher)
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceClass;
 class SignalMap;
@@ -44,8 +44,8 @@ public:
 #ifdef __INTRFACE_MEMBERS
 	InterfaceUnknown64Class();																// 0x686FA0
 	~InterfaceUnknown64Class();																// 0x686FD0
-	void Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, parent 1 neutral]; was Unknown_6871D0: what intrface.cpp passes
-	void Unknown_6872A0(LoginUnknown0CClass *dispatcher, InterfaceClass *parent);			// 0x6872A0 (deactivated)  // NAME 1 [dispatcher, parent]: what intrface.cpp passes
+	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, parent 1 neutral]; was Unknown_6871D0: what intrface.cpp passes
+	void Unknown_6872A0(InputDispatcherClass *dispatcher, InterfaceClass *parent);			// 0x6872A0 (deactivated)  // NAME 1 [dispatcher, parent]: what intrface.cpp passes
 	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 [view]: what intrface.cpp passes
 #endif
 	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 [gadget, id, view, active, unknown]: the entry's members (stored as bytes)

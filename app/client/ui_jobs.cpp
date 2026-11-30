@@ -175,8 +175,8 @@ void UIJobsClass::Activate()
 		SortReversed = false;
 		Unknown_5A32B0();
 		Unknown0B0->Unknown_7C(View, true);
-		if (sclient->Unknown135C) {
-			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC40();
+		if (sclient->StarbaseView) {
+			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC40();
 		}
 		Unknown5BB320Class::Activate();
 		Refresh_Rows();
@@ -193,8 +193,8 @@ void UIJobsClass::Deactivate()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
-		if (sclient->Unknown135C) {
-			((StarbaseViewClass *)sclient->Unknown135C)->Unknown_69DC60();
+		if (sclient->StarbaseView) {
+			((StarbaseViewClass *)sclient->StarbaseView)->Unknown_69DC60();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(Jobs_Player_Id(sclient), 9, 0));
 		Unknown0B0->Deactivate();

@@ -181,7 +181,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 		mouse->Set_Cursor(2);
 	} else {
 		IsTurning = true;
-		if (!lock_orient && Unknown4C->Unknown_00(sclient->Unknown10BC, x, y)) {
+		if (!lock_orient && Unknown4C->Unknown_00(sclient->CurrentTime, x, y)) {
 			float turn_intensity = (x - 0.5f) + (x - 0.5f);
 			float tilt_intensity = (y - 0.5f) * -2.0f;
 			sclient->Send_Packet(&TurnPacketClass(avatar, turn_intensity));
@@ -241,7 +241,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 		} else {
 			mouse->Set_Cursor(2);
 			if (mask & 1) {
-				sclient->Unknown_744D80();
+				sclient->Select_Self();
 			}
 		}
 	}

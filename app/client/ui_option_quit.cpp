@@ -146,7 +146,7 @@ void UIOptionQuitClass::Update_Note_Visibility()
 {
 	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
 	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
-	if (space_client->Unknown_744B60()) {
+	if (space_client->Is_In_Space()) {
 		note->Set_Hidden(true);
 	} else {
 		note->Set_Hidden(false);

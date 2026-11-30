@@ -47,7 +47,7 @@ void TakeoffCameraControllerClass::Start()
 {
 	Unknown_796920();
 	Unknown5C = false;
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
 	EffectClass *effect = Unknown_6E9490(0x170, Unknown14, 5000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 
@@ -125,7 +125,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		return;
 	}
 	Unknown0C->Update_Camera(pos, rot);
-	unsigned int elapsed = Client->Unknown10BC - Unknown10;
+	unsigned int elapsed = Client->CurrentTime - Unknown10;
 	if (elapsed < 2000) {
 		float t = (float)elapsed * 0.0005f;
 		Quaternion q;
@@ -134,7 +134,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p = Lerp(Unknown24, Unknown30, t);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->Unknown10BC, tm);
+			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
 
 
 		}
@@ -158,7 +158,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p; Lerp(Unknown30, Unknown18, t, &p);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->Unknown10BC, tm);
+			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
 
 
 		}
@@ -204,7 +204,7 @@ void TakeoffCameraControllerClass::Stop()
 // @0x7968F0
 bool TakeoffCameraControllerClass::Unknown_14()
 {
-	return(Client->Unknown10BC - Unknown10 > 2000);
+	return(Client->CurrentTime - Unknown10 > 2000);
 }
 // @0x796920
 // NOT EXACT: shape: the retry counter's slot, loop entry and scheduling; every call, literal and member offset is the client's; functional
@@ -269,7 +269,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Unknown0C->TargetID = Client->AvatarID;
 	Unknown0C->Start();
 
-	ship->PositionalState = new Unknown718D70Class(Client->Unknown10BC, ship->Unknown_28(true), ship->PositionalState);
+	ship->PositionalState = new Unknown718D70Class(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
 }
 
 /*

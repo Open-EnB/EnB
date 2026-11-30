@@ -50,7 +50,7 @@ class MainViewOrbitalCallbackClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 public:
 	MainViewOrbitalCallbackClass(MainViewClass *view) : View(view) {}	// NAME 3 agree qwen+sonnet [view]: neutral
 	virtual SimpleSceneClass *Unknown_00() { return(View->Unknown_74()); }	// 0x50C2B0
-	virtual unsigned Unknown_04() { return(View->Unknown1C8); }			// 0x50C2D0 (the sector)
+	virtual unsigned Unknown_04() { return(View->Sector); }			// 0x50C2D0 (the sector)
 	MainViewClass *View;							// +0x04  // NAME 2: what it holds
 };
 
@@ -158,15 +158,15 @@ static const float BridgeNear = 1.0f, BridgeFar = 150.0f;	// NAME 3 agree qwen+s
 MainViewClass::MainViewClass(ClientTaskClass *ctask) :
 	Unknown65B810ViewClass(ctask, 0),
 	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),
-	Gamma(0), LandPolyBudget(0), LandLOD(0), PolyBudget(0), TextureReduction(0), Radar(NULL), Unknown84(0),
-	Scene(NULL), Unknown110(NULL), Unknown114(NULL), Unknown118(NULL), Unknown11C(NULL), Unknown120(NULL),
-	DazzleLayer(NULL), Unknown128(0), Camera(NULL), Unknown130(true),
-	Unknown138(NULL), Land(NULL), Orbitals(NULL),
+	Gamma(0), LandPolyBudget(0), LandLOD(0), PolyBudget(0), TextureReduction(0), Radar(NULL), GutterRadar(0),
+	Scene(NULL), Unknown110(NULL), StarScene(NULL), Unknown118(NULL), Unknown11C(NULL), BridgeScene(NULL),
+	DazzleLayer(NULL), DazzleHandler(0), Camera(NULL), RenderStars(true),
+	Debris(NULL), Land(NULL), Orbitals(NULL),
 	Unknown168(false), Unknown16C(0.0f, 0.0f, 0.0f),
 	Lighting(),
 
-	SeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Unknown1C8(0), Unknown1CC(false),
-	Cpit(NULL), Unknown1D4(NULL), Group(NULL), Unknown1DC(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)
+	SeaFogNear(0), SeaFogFar(0), SeaColor(1.0f, 1.0f, 1.0f), Wind(0.0f, 0.0f, 0.0f), Sector(0), Unknown1CC(false),
+	Cpit(NULL), Unknown1D4(NULL), Group(NULL), BackInterface(NULL), Unknown1E0(NULL), Unknown1E4(NULL), ProfileIterator(NULL)
 {
 	// (the members above are the client's order: 0x50B360 stores them before the table)
 	// (the base 0x65B810 clears +0x48; the view's helper is made last)
@@ -187,18 +187,18 @@ void MainViewClass::Init()
 	UIViewClass::Init();
 	Unknown1C->Set_Fog_Enable(false);
 	Unknown110 = new SimpleSceneClass;
-	Unknown114 = new SimpleSceneClass;
+	StarScene = new SimpleSceneClass;
 	Scene = new ENBSceneClass;
 	Unknown118 = new SimpleSceneClass;
 	Unknown11C = new SimpleSceneClass;
-	Unknown120 = new SimpleSceneClass;
+	BridgeScene = new SimpleSceneClass;
 	DazzleLayer = new DazzleLayerClass;
-	Unknown128 = new MainViewDazzleHandlerClass(Client);
-	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(Unknown128);
+	DazzleHandler = new MainViewDazzleHandlerClass(Client);
+	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(DazzleHandler);
 	Radar = new RadarSystemClass((SpaceClientClass *)Client->As_Space_Client());
-	Unknown84 = new GutterRadarClass((SpaceClientClass *)Client->As_Space_Client(), Create_Peek((SimpleSceneClass *)Unknown_50()));
+	GutterRadar = new GutterRadarClass((SpaceClientClass *)Client->As_Space_Client(), Create_Peek((SimpleSceneClass *)Unknown_50()));
 	Unknown110->Set_Fog_Enable(false);
-	Unknown114->Set_Fog_Enable(false);
+	StarScene->Set_Fog_Enable(false);
 	Scene->Set_Fog_Enable(false);
 	Unknown118->Set_Fog_Enable(false);
 	Orbitals = new OrbitalManager(Get_Client(), new MainViewOrbitalCallbackClass(this));
@@ -207,11 +207,11 @@ void MainViewClass::Init()
 		Unknown144[i]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
 		Unknown144[i]->Set_Diffuse(Vector3(0.0f, 0.0f, 0.0f));
 		Unknown144[i]->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown154[i] = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
-		Unknown154[i]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown154[i]->Set_Diffuse(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown154[i]->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown120->Add_Render_Object(Unknown154[i].Peek());
+		BridgeLights[i] = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
+		BridgeLights[i]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
+		BridgeLights[i]->Set_Diffuse(Vector3(0.0f, 0.0f, 0.0f));
+		BridgeLights[i]->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
+		BridgeScene->Add_Render_Object(BridgeLights[i].Peek());
 	}
 	Unknown164 = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 	Unknown164->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
@@ -220,7 +220,7 @@ void MainViewClass::Init()
 	WWProfileManager::Reset();
 	ProfileIterator = WWProfileManager::Get_Iterator();
 	StarField = Create_NEW(new StarFieldClass(Get_Client()->StarBudget));
-	Unknown114->Add_Render_Object(StarField.Peek());
+	StarScene->Add_Render_Object(StarField.Peek());
 	Unknown_514480();
 	GraphicsChanged = true;
 	DefaultChanged = true;
@@ -233,8 +233,8 @@ void MainViewClass::Shutdown()
 {
 	UIViewClass::Shutdown();
 	for (int i = 0; i < 4; i++) {
-		Unknown120->Remove_Render_Object(Unknown154[i].Peek());
-		Unknown154[i] = NULL;
+		BridgeScene->Remove_Render_Object(BridgeLights[i].Peek());
+		BridgeLights[i] = NULL;
 	}
 	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(NULL);
 	DazzleRenderObjClass::Set_Current_Dazzle_Layer(NULL);
@@ -243,28 +243,28 @@ void MainViewClass::Shutdown()
 	REF_PTR_RELEASE(Unknown1D4);
 	REF_PTR_RELEASE(Group);
 	REF_PTR_RELEASE(Unknown1E4);
-	REF_PTR_RELEASE(Unknown1DC);
-	REF_PTR_RELEASE(Unknown138);
+	REF_PTR_RELEASE(BackInterface);
+	REF_PTR_RELEASE(Debris);
 	delete DazzleLayer;
 	DazzleLayer = NULL;
 	delete CameraEffects;
 	CameraEffects = NULL;
 	delete Radar;
 	Radar = NULL;
-	delete Unknown84;
-	Unknown84 = NULL;
+	delete GutterRadar;
+	GutterRadar = NULL;
 	REF_PTR_RELEASE(Camera);
 	REF_PTR_RELEASE(Unknown110);
-	REF_PTR_RELEASE(Unknown114);
+	REF_PTR_RELEASE(StarScene);
 	REF_PTR_RELEASE(Scene);
 	REF_PTR_RELEASE(Unknown118);
 	REF_PTR_RELEASE(Unknown11C);
-	REF_PTR_RELEASE(Unknown120);
+	REF_PTR_RELEASE(BridgeScene);
 	REF_PTR_RELEASE(Land);
 	delete Orbitals;
 	Orbitals = NULL;
-	delete Unknown128;
-	Unknown128 = NULL;
+	delete DazzleHandler;
+	DazzleHandler = NULL;
 	WWProfileManager::Release_Iterator(ProfileIterator);
 }
 
@@ -322,14 +322,14 @@ void MainViewClass::Init_Interface()
 	Unknown1E4 = new PlayerTradeInterface(Client);
 	Unknown1E4->Unknown_54();
 	Unknown1E4->Unknown_7C(this, 0);
-	Unknown1DC = new BackInterfaceClass(this, Unknown110);
-	Unknown1DC->Unknown_54();
-	Unknown1DC->Activate();
-	Unknown_6B4940(Unknown1DC);
-	Unknown138 = new DebrisInterfaceClass(this, Scene, settings_ini);
-	Unknown138->Unknown_54();
-	Unknown138->Activate();
-	Unknown_6B4940(Unknown138);
+	BackInterface = new BackInterfaceClass(this, Unknown110);
+	BackInterface->Unknown_54();
+	BackInterface->Activate();
+	Unknown_6B4940(BackInterface);
+	Debris = new DebrisInterfaceClass(this, Scene, settings_ini);
+	Debris->Unknown_54();
+	Debris->Activate();
+	Unknown_6B4940(Debris);
 }
 
 
@@ -390,7 +390,7 @@ int MainViewClass::Render(bool on)
 {
 	float znear, zfar;
 	Camera->Get_Clip_Planes(znear, zfar);
-	if (Client->Unknown1198) {
+	if (Client->IsInitializing) {
 		return(Render_Initializing());
 	}
 	switch (Client->ViewMode) {
@@ -421,7 +421,7 @@ float MainViewClass::Unknown_50CC10()
 	Camera->Set_Clip_Planes(Unknown110Near, Unknown110Far);
 	Unknown110->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(BackdropNear, BackdropFar);
-	Unknown114->Visibility_Check(Camera);
+	StarScene->Visibility_Check(Camera);
 	Camera->Set_Clip_Planes(znear, zfar);
 	Unknown1C->Visibility_Check(Unknown20.Peek());
 	Unknown24->Visibility_Check(Unknown28);
@@ -479,13 +479,13 @@ void MainViewClass::Unknown_50CF70()
 	Camera->Get_Depth_Range(&zmin, &zmax);
 	Camera->Set_Depth_Range(Unknown_AECEF8, Unknown_AECEF8);
 	Camera->Set_Clip_Planes(0.0f, 1.0f);
-	Unknown_510D40(Unknown16C);
+	Render_Sea_Tint(Unknown16C);
 	Camera->Set_Clip_Planes(old_near, old_far);
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
 static inline bool Unknown_50D060_Helper(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// NAME 3 agree qwen+sonnet [client]; was c: neutral (D10)
-void MainViewClass::Unknown_50D060()
+void MainViewClass::Render_Backdrop()
 {
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
@@ -506,14 +506,14 @@ void MainViewClass::Unknown_50D060()
 
 void MainViewClass::Render_Stars()
 {
-	if (Unknown130) {
+	if (RenderStars) {
 		float old_near, old_far;
 		Camera->Get_Clip_Planes(old_near, old_far);
 		float zmin, zmax;
 		Camera->Get_Depth_Range(&zmin, &zmax);
 		Camera->Set_Depth_Range(Unknown_AECEE8, Unknown_AECEE8);
 		Camera->Set_Clip_Planes(BackdropNear, BackdropFar);
-		WW3D::Render(Unknown114, Camera);
+		WW3D::Render(StarScene, Camera);
 		Camera->Set_Clip_Planes(old_near, old_far);
 		Camera->Set_Depth_Range(zmin, zmax);
 	}
@@ -547,7 +547,7 @@ void MainViewClass::Render_Dazzles(float znear, float zfar)
 
 // 0x50D520: the bridge (+0x120, in the bridge's camera space), the base view's 2-D scene, the debug texts
 // (exact: depth range 0xAECF30/0xAECF2C, Matrix3D rot copy + Rotate_Vector(rot, dir, &dir), Get_Client() on +0x05 / StarBudget)
-void MainViewClass::Unknown_50D520()
+void MainViewClass::Render_Overlays()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	BridgeInterface *bridge = sclient->Bridge;
@@ -560,13 +560,13 @@ void MainViewClass::Unknown_50D520()
 		camera->Set_Clip_Planes(BridgeNear, BridgeFar);
 		camera->Set_Transform(bridge->CameraTransform);	Matrix3D rot = tm;
 		for (int i = 0; i < 4; i++) {
-			LightClass *light = Unknown154[i].Peek();
+			LightClass *light = BridgeLights[i].Peek();
 			*light = *Unknown144[i].Peek();
 			Vector3 dir; light->Get_Spot_Direction(dir);
 			Matrix3D::Rotate_Vector(rot, dir, &dir);	light->Set_Spot_Direction(dir);
 		}
-		Unknown120->Set_Ambient_Light(Scene->Get_Ambient_Light());
-		WW3D::Render(Unknown120, camera, false, true, Vector3(0.0f, 0.0f, 0.0f));
+		BridgeScene->Set_Ambient_Light(Scene->Get_Ambient_Light());
+		WW3D::Render(BridgeScene, camera, false, true, Vector3(0.0f, 0.0f, 0.0f));
 		camera->Set_Transform(tm);
 		camera->Set_Clip_Planes(old_near, old_far);
 		camera->Set_Depth_Range(zmin, zmax);
@@ -604,7 +604,7 @@ WW3DErrorType MainViewClass::Render_Initializing()
 	if (error != WW3D_ERROR_OK) {
 		return(error);
 	}
-	Unknown_50D520();
+	Render_Overlays();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
@@ -636,10 +636,10 @@ WW3DErrorType MainViewClass::Render_Gas_Giant_Mode(float znear, float zfar)
 	if (budget <= 0.0f) budget = 0.0f;
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
 	Unknown_50CE00(near2, far2);
-	Unknown_50D060();
+	Render_Backdrop();
 	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
-	Unknown_50D520();
+	Render_Overlays();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
@@ -671,15 +671,15 @@ WW3DErrorType MainViewClass::Render_Space_Mode(float znear, float zfar)
 	if (Get_Client()->SwapBackdrop) {
 		Render_Stars();
 		Unknown_50CE00(near2, far2);
-		Unknown_50D060();
+		Render_Backdrop();
 	} else {
-		Unknown_50D060();
+		Render_Backdrop();
 		Render_Stars();
 		Unknown_50CE00(near2, far2);
 	}
 	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
-	Unknown_50D520();
+	Render_Overlays();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
@@ -715,7 +715,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 	PredictiveLODOptimizerClass::Optimize_LODs(budget);
 	if (Get_Client()->SwapBackdrop) {
 		if (!under) {
-			Unknown_50D060();
+			Render_Backdrop();
 			Render_Stars();
 			Unknown_50CE00(near2, far2);
 		}
@@ -724,12 +724,12 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 		Unknown_50CE00(near2, far2);
 		if (!under) {
 			Unknown_50CF70();
-			Unknown_50D060();
+			Render_Backdrop();
 		}
 	}
 	Render_Main_Scene(znear, zfar);
 	Render_Dazzles(near2, far2);
-	Unknown_50D520();
+	Render_Overlays();
 	WW3D::End_Render(true);
 	return(WW3D_ERROR_OK);
 }
@@ -894,7 +894,7 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 // The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls
 // DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
-static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->Unknown10BC) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
+static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// NAME 3 agree qwen+sonnet; was Unknown_Server_Time: neutral (D10)
 static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// NAME 1: neutral (D10)
 // NOT EXACT: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
@@ -993,7 +993,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 		Scene->Set_Fog_Color(sky);
 		Scene->Set_Fog_Enable(true);
 		Scene->Set_Fog_Range(Get_Client()->FogNear, Get_Client()->FogFar);
-		Unknown138->Update_Wind(hours * Wind);
+		Debris->Update_Wind(hours * Wind);
 		break;
 	default:
 
@@ -1212,7 +1212,7 @@ void MainViewClass::Unknown_5103F0(int index)
 	if (index > -1) ProfileIterator->Enter_Child(index);
 }
 
-void MainViewClass::Unknown_510420()
+void MainViewClass::Profile_Enter_Parent()
 {
 	ProfileIterator->Enter_Parent();
 }
@@ -1226,7 +1226,7 @@ void MainViewClass::Unknown_510420()
 #include "..\..\ww3d2\shader.h"
 // 0x510D40: one corner local set per vertex gives the client's frame (four Vector3 temporaries took slots at the top of it; C1, run 2026-11-28-night)
 // 0x510D40, the sea's tint over the whole screen in the colour arg (0x50CF70 passes +0x16C), no texture
-void MainViewClass::Unknown_510D40(Vector3 &arg)
+void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 {
 	Matrix4 view, proj;	// NAME 3 agree qwen+sonnet [view]
 	Matrix4 identity(true);
@@ -1453,7 +1453,7 @@ void MainViewClass::Unknown_512400()
 	ClientObjectClass *co = client->Find_Object(target->Value);
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
-		if (Radar) Radar->Unknown_7BD6E0(NULL);
+		if (Radar) Radar->Set_Target(NULL);
 		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
 		return;
 	}
@@ -1464,7 +1464,7 @@ void MainViewClass::Unknown_512400()
 			client->ChatPanel->Unknown_563910(0, false);
 		}
 	}
-	if (Radar) Radar->Unknown_7BD6E0(co);
+	if (Radar) Radar->Set_Target(co);
 	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
 }
 
@@ -1611,7 +1611,7 @@ void MainViewClass::Update_Radar()
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
-	Radar->Unknown_7BCA70(Unknown84, ((StarmapInterface *)pda->UnknownA8)->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
+	Radar->Unknown_7BCA70(GutterRadar, ((StarmapInterface *)pda->UnknownA8)->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
 }
 
 
@@ -1913,15 +1913,15 @@ void MainViewClass::Unknown_513540(int base_asset)
 	}
 	float hsv[3] = { 0.0f, 0.0f, 0.0f };
 	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, hsv);
-	Unknown1DC->Unknown_88(model);
+	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 }
 
-void MainViewClass::Unknown_513600(int arg) { Unknown1DC->Unknown_8C((RenderObjClass *)arg); }
+void MainViewClass::Unknown_513600(int arg) { BackInterface->Unknown_8C((RenderObjClass *)arg); }
 
 void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level)
 {
-	if (Radar) Radar->Unknown_7BD6E0(target);
+	if (Radar) Radar->Set_Target(target);
 	if (Cpit) Cpit->Scan->Unknown_60E540(target, assessment, sound, level);
 }
 
@@ -1955,7 +1955,7 @@ ClientObjectClass *MainViewClass::Get_Target_Object()
 // 0x513700: the sector's stars and orbital%04d.ini (cpacket.cpp: SERVER_PARAMETERS 66)
 void MainViewClass::Unknown_513700(unsigned sector)
 {
-	Unknown1C8 = sector;
+	Sector = sector;
 	StarField->Init(sector);
 	Orbitals->Unknown_4F3310();
 	char filename[100];
@@ -2010,23 +2010,23 @@ void MainViewClass::Unknown_513B90(unsigned sector)
 	Wind.Z = ini.Get_Float("GENERAL", "WINDZ", 0.0f);
 	Wind *= 3600.0f;
 }
-void MainViewClass::Unknown_513CD0(int mode) { Unknown138->Set_Mode(mode); }
-int MainViewClass::Unknown_513D00() { return(Unknown138->Mode); }
-void MainViewClass::Unknown_513D20(float value) { Unknown138->Set_Density(value); }
+void MainViewClass::Unknown_513CD0(int mode) { Debris->Set_Mode(mode); }
+int MainViewClass::Unknown_513D00() { return(Debris->Mode); }
+void MainViewClass::Set_Debris_Density(float value) { Debris->Set_Density(value); }
 
-float MainViewClass::Unknown_513D50() { return(true ? Unknown138->Unknown_53E0B0() : 0.0f); }	// the float getters tail-jump (jmp) as the client only through a ternary; plain gives call / ret (workflow.md 3.9 ro_proxy.cpp)
-float MainViewClass::Unknown_513D70() { return(true ? Unknown138->Get_Spacing() : 0.0f); }
-void MainViewClass::Unknown_513D90(float arg) { Unknown138->Set_Spacing(arg); }
-float MainViewClass::Unknown_513DC0() { return(true ? Unknown138->Get_Size() : 0.0f); }
-void MainViewClass::Unknown_513DE0(float arg) { Unknown138->Set_Size(arg); }
-void MainViewClass::Unknown_513E10(Vector3 &arg) { Unknown138->Get_Color(arg); }
-void MainViewClass::Unknown_513E40(const Vector3 &arg) { Unknown138->Set_Color(arg); }
-float MainViewClass::Unknown_513E70() { return(true ? Unknown138->Get_Alpha() : 0.0f); }
-void MainViewClass::Unknown_513E90(float arg) { Unknown138->Set_Alpha(arg); }
-float MainViewClass::Unknown_513EC0() { return(true ? Unknown138->Get_Min_Dist() : 0.0f); }
-void MainViewClass::Unknown_513EE0(float arg) { Unknown138->Set_Min_Dist(arg); }
-float MainViewClass::Unknown_513F10() { return(true ? Unknown138->Get_Max_Dist() : 0.0f); }
-void MainViewClass::Unknown_513F30(float arg) { Unknown138->Set_Max_Dist(arg); }
+float MainViewClass::Get_Debris_Density() { return(true ? Debris->Unknown_53E0B0() : 0.0f); }	// the float getters tail-jump (jmp) as the client only through a ternary; plain gives call / ret (workflow.md 3.9 ro_proxy.cpp)
+float MainViewClass::Get_Debris_Spacing() { return(true ? Debris->Get_Spacing() : 0.0f); }
+void MainViewClass::Set_Debris_Spacing(float arg) { Debris->Set_Spacing(arg); }
+float MainViewClass::Get_Debris_Size() { return(true ? Debris->Get_Size() : 0.0f); }
+void MainViewClass::Set_Debris_Size(float arg) { Debris->Set_Size(arg); }
+void MainViewClass::Get_Debris_Color(Vector3 &arg) { Debris->Get_Color(arg); }
+void MainViewClass::Set_Debris_Color(const Vector3 &arg) { Debris->Set_Color(arg); }
+float MainViewClass::Get_Debris_Alpha() { return(true ? Debris->Get_Alpha() : 0.0f); }
+void MainViewClass::Set_Debris_Alpha(float arg) { Debris->Set_Alpha(arg); }
+float MainViewClass::Get_Debris_Min_Dist() { return(true ? Debris->Get_Min_Dist() : 0.0f); }
+void MainViewClass::Set_Debris_Min_Dist(float arg) { Debris->Set_Min_Dist(arg); }
+float MainViewClass::Get_Debris_Max_Dist() { return(true ? Debris->Get_Max_Dist() : 0.0f); }
+void MainViewClass::Unknown_513F30(float arg) { Debris->Set_Max_Dist(arg); }
 void MainViewClass::Unknown_513F60(FileClass *file, int indent) {}
 void MainViewClass::Unknown_513F80(int arg) {}
 void MainViewClass::Unknown_513FA0() {}
@@ -2146,13 +2146,13 @@ void MainViewClass::Unknown_513FC0()
 // 0x514010: the view mode changed (SpaceClientClass 0x745F30): between the space modes 0, 1 and 5 the +0x10C scene is emptied
 // (+0x138 paused around it when its +0x7C is set); then each mode's off and on (cockpit, +0x138, mode 1's camera and land)
 // NOT EXACT: shape (the second switch's case 0 / 5 block sits after the dispatch in the client); attempts.csv 0x514010
-void MainViewClass::Unknown_514010(int oldmode, int newmode)
+void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 {
 	if ((oldmode == 5 || oldmode == 0 || oldmode == 1) && (newmode == 5 || newmode == 0 || newmode == 1)) {
-		bool on = Unknown138->Active;
-		if (on) Unknown138->Deactivate();
+		bool on = Debris->Active;
+		if (on) Debris->Deactivate();
 		Scene->Remove_All_Render_Objects();
-		if (on) Unknown138->Activate();
+		if (on) Debris->Activate();
 	}
 	Client->Unknown_7511A0();
 	if (oldmode == newmode) return;
@@ -2161,7 +2161,7 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 		case 0:
 		case 5:
 			Cpit->Deactivate();
-			Unknown138->Deactivate();
+			Debris->Deactivate();
 			break;
 		case 1:
 			Cpit->Deactivate();
@@ -2172,11 +2172,11 @@ void MainViewClass::Unknown_514010(int oldmode, int newmode)
 		case 0:
 		case 5:
 			Cpit->Activate();
-			Unknown138->Activate();
+			Debris->Activate();
 			break;
 		case 1:
 			Cpit->Activate();
-			Unknown138->Deactivate();
+			Debris->Deactivate();
 			if (Land) Scene->Add_Render_Object(Land);
 			break;
 	}
@@ -2317,7 +2317,7 @@ void MainViewClass::Unknown_514480()
 }
 
 // 0x5146A0: reloads the Graphics_* options, marks both flags dirty and applies them
-void MainViewClass::Unknown_5146A0()
+void MainViewClass::Reload_Graphics_Options()
 {
 	Unknown_514480();
 	GraphicsChanged = true;
@@ -2364,7 +2364,7 @@ use_sliders:
 
 void MainViewClass::Unknown_18(bool arg)
 {
-	if (Radar) Radar->Unknown_7BCA40(arg);
+	if (Radar) Radar->Clear_Paths(arg);
 }
 
 /*
@@ -2402,6 +2402,6 @@ void MainViewClass::Unknown_18(bool arg)
 **	colour as one Vector3 copy, the sun direction bound to a reference before the camera position (Orbitals in edi
 **	across Get_Position: the register choices of the whole function follow), fognear read first, the projector
 **	manager in a local, the debug hour offset in a local (loaded before the stored hours).
-**	Unknown_510D40's shader is _PresetAdditiveSolidShader (0x511256 reads 0xC01134: its initialiser 0x93B300 writes
+**	Render_Sea_Tint's shader is _PresetAdditiveSolidShader (0x511256 reads 0xC01134: its initialiser 0x93B300 writes
 **	0x84433), so the sea's tint adds to the scene instead of covering it (run 2026-11-21 PRESET).
 */

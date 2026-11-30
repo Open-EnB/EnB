@@ -163,7 +163,7 @@ bool VerbInterface::Process_Input(int event)
 			case VERB_LAND:
 				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Target()->Get_Game_ID(), 0));
 				client->CameraManager->Unknown_79B2B0(8);
-				client->Unknown13B8 = Get_Target()->Get_Game_ID();
+				client->LandTargetID = Get_Target()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);
 				client->Get_Ship()->Stop_Warp_Effects();
@@ -184,7 +184,7 @@ bool VerbInterface::Process_Input(int event)
 				if (client->Get_Avatar_ID() == Get_Target()->Get_Game_ID()) {
 					client->Unknown_74D990(0x11, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
-				} else if (!client->Unknown_744B60() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
+				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Target()->Get_Game_ID(), 0));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}

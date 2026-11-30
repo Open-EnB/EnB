@@ -37,7 +37,7 @@ void WarpCameraControllerClass::Start()
 {
 	Unknown10 = 0;
 	Unknown_7981B0();
-	Unknown14 = Client->Unknown10BC + 2000;
+	Unknown14 = Client->CurrentTime + 2000;
 }
 
 // 0x797B50
@@ -49,9 +49,9 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((Flags & 1) || (unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((Flags & 1) || (unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 1;
-				Unknown14 = Client->Unknown10BC + 6000;
+				Unknown14 = Client->CurrentTime + 6000;
 				Clear_Flag(0);
 			}
 			break;
@@ -62,10 +62,10 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
-				Unknown14 = Client->Unknown10BC + 5000;
-				Unknown18 = Client->Unknown10BC;
+				Unknown14 = Client->CurrentTime + 5000;
+				Unknown18 = Client->CurrentTime;
 				Unknown0C->Stop();
 				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
 				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
@@ -75,8 +75,8 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
-				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Unknown_7BD960();
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
+				NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Get_Target_Path();
 				if (path.Is_Last()) {
 					ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 					if (dest) {
@@ -87,7 +87,7 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 						if (speed <= 0.001f) {
 							speed = 0.001f;
 						}
-						if ((dist - 1000.0f) / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
+						if ((dist - 1000.0f) / speed < 2000.0f && (unsigned)(Client->CurrentTime - Unknown18) > 3000) {
 							Unknown10 = 4;
 							Unknown14 = -1;
 							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
@@ -103,9 +103,9 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 						if (speed <= 0.001f) {
 							speed = 0.001f;
 						}
-						if (dist / speed < 2000.0f && (unsigned)(Client->Unknown10BC - Unknown18) > 3000) {
+						if (dist / speed < 2000.0f && (unsigned)(Client->CurrentTime - Unknown18) > 3000) {
 							Unknown10 = 3;
-							Unknown14 = Client->Unknown10BC + 4000;
+							Unknown14 = Client->CurrentTime + 4000;
 							Client->CameraManager->Get_Player_Chase_Camera_Module()->Stop();
 							Unknown_798570();
 						}
@@ -117,10 +117,10 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			if (Get_Flag(1)) {
 				Client->CameraManager->Unknown_79B2B0(5);
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Unknown10 = 2;
-				Unknown14 = Client->Unknown10BC + 5000;
-				Unknown18 = Client->Unknown10BC;
+				Unknown14 = Client->CurrentTime + 5000;
+				Unknown18 = Client->CurrentTime;
 				Unknown0C->Stop();
 				Client->CameraManager->Get_Player_Chase_Camera_Module()->Set_Target_ID(Client->AvatarID);
 				Client->CameraManager->Get_Player_Chase_Camera_Module()->Start();
@@ -128,9 +128,9 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			break;
 		case 4:
 			if (Get_Flag(1)) {
-				Unknown14 = Client->Unknown10BC + 2000;
+				Unknown14 = Client->CurrentTime + 2000;
 				Clear_Flag(1);
-			} else if ((unsigned)Client->Unknown10BC > (unsigned)Unknown14) {
+			} else if ((unsigned)Client->CurrentTime > (unsigned)Unknown14) {
 				Client->CameraManager->Unknown_79B2B0(5);
 			}
 			break;
@@ -180,7 +180,7 @@ void WarpCameraControllerClass::Stop()
 void WarpCameraControllerClass::Unknown_7981B0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
 		Vector3 target = dest->Unknown_24();
@@ -221,7 +221,7 @@ void WarpCameraControllerClass::Unknown_798570()
 {
 	float range = CameraManagerClass::Unknown_79B6B0();
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	float dist = 1000.0f;
 	float angle;
 	if (dest) {
@@ -249,7 +249,7 @@ void WarpCameraControllerClass::Unknown_798570()
 void WarpCameraControllerClass::Unknown_7987F0()
 {
 	Matrix3D tm = Client->Get_Avatar()->Unknown_28(true);
-	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Unknown_7BD960()).Get_Current());
+	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
 		Vector3 target = dest->Unknown_24();

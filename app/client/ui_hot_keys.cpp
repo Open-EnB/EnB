@@ -24,18 +24,18 @@ public:
 inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10), as ui_cpit.cpp's
 
 // @0x59C6F0
-UIHotKeysClass::UIHotKeysClass(SpaceClientClass *client) :
+HotKeysInterfaceClass::HotKeysInterfaceClass(SpaceClientClass *client) :
 	InterfaceClass((LineDisplayClientClass *)client)
 {
 }
 
 // @0x59C760
-UIHotKeysClass::~UIHotKeysClass()
+HotKeysInterfaceClass::~HotKeysInterfaceClass()
 {
 }
 
 // @0x59C790
-void UIHotKeysClass::Add_Keys(ControlKeysManager *manager)
+void HotKeysInterfaceClass::Add_Keys(ControlKeysManager *manager)
 {
 	manager->Add_Keys_To_List(&Unknown4C, "Autofollow", (void *)0, 0);
 	manager->Add_Keys_To_List(&Unknown4C, "Fire All Weapons", (void *)1, 0);
@@ -58,7 +58,7 @@ void UIHotKeysClass::Add_Keys(ControlKeysManager *manager)
 }
 
 // @0x59D180
-void UIHotKeysClass::Remove_Control_Keys(ControlKeysManager *manager)
+void HotKeysInterfaceClass::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	manager->Remove_Keys_From_List(&Unknown4C, "Autofollow", 0);
 	manager->Remove_Keys_From_List(&Unknown4C, "Fire All Weapons", 0);
@@ -81,7 +81,7 @@ void UIHotKeysClass::Remove_Control_Keys(ControlKeysManager *manager)
 }
 
 // @0x59DB10
-bool UIHotKeysClass::Process_Input(int key)
+bool HotKeysInterfaceClass::Process_Input(int key)
 {
 
 

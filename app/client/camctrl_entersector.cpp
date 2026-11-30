@@ -36,14 +36,14 @@ EnterSectorCameraControllerClass::~EnterSectorCameraControllerClass()
 void EnterSectorCameraControllerClass::Start()
 {
 	Unknown_793740();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 }
 
 // @0x7936A0
 void EnterSectorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	Unknown0C->Update_Camera(pos, rot);
-	if (Client->Unknown10BC - Unknown10 > 5000) {
+	if (Client->CurrentTime - Unknown10 > 5000) {
 		Client->CameraManager->Unknown_79B2B0(7);
 		*mode = 2;
 		return;

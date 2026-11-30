@@ -208,7 +208,7 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp
+class EnvMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };	// NAME 3 agree qwen+sonnet [EnvMapManagerClass, Unknown_760770 2 d24]; was EnvironmentMapManagerClass: by convention (D24) from the client's env_map_manager.cpp
 bool Unknown_5FAE70();									// NAME 1 [Unknown_5FAE70]: ui_registration.cpp
 
 

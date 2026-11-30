@@ -176,10 +176,10 @@ void UIGuildClass::Unknown_54()
 		}
 		GuildListWindow = Create_Get(new UIGuildListClass(Client->As_Space_Client()));
 		GuildListWindow->Unknown_54();
-		LongEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 2, 0xFE));
+		LongEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 2, 0xFE));
 		LongEntry->Unknown_54();
 		LongEntry->ConvertText = false;
-		ShortEntry = Create_Get(new UIPTradeCreditsClass(Client->As_Space_Client(), 1, 0x14));
+		ShortEntry = Create_Get(new UIStringEntryClass(Client->As_Space_Client(), 1, 0x14));
 		ShortEntry->Unknown_54();
 		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);
@@ -639,7 +639,7 @@ int UIGuildClass::Get_Rank_Number(std::string rank)
 // 0x81CB90
 void UIGuildClass::Unknown_81CB90()
 {
-	RefCountPtr<UIPTradeCreditsClass> entry;
+	RefCountPtr<UIStringEntryClass> entry;
 	if (ShortEntry && ShortEntry->Active) {
 		entry = ShortEntry;
 	} else if (LongEntry && LongEntry->Active) {

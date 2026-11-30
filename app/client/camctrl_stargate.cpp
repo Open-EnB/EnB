@@ -34,7 +34,7 @@ StargateCameraControllerClass::~StargateCameraControllerClass()
 void StargateCameraControllerClass::Start()
 {
 	Place_Camera(0);
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = 0;
 }
 
@@ -77,7 +77,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 					close = true;
 				} }
 			static float Unknown_B05038 = 7000.0f;
-			if ((float)(Client->Unknown10BC - Unknown10) > Unknown_B05038 || close) {
+			if ((float)(Client->CurrentTime - Unknown10) > Unknown_B05038 || close) {
 				Unknown14 = 1;
 				Unknown0C->Stop();
 				Place_Camera(1);
@@ -185,7 +185,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 		}
 		Vector3 gate_pos = gate->Unknown_24();
 		Vector3 ship_pos = ship->Unknown_24();
-		ship->PositionalState = new Unknown718160Class(ship_pos, gate_pos, Unknown_B04FF8, Client->Unknown10BC, ship->PositionalState);
+		ship->PositionalState = new Unknown718160Class(ship_pos, gate_pos, Unknown_B04FF8, Client->CurrentTime, ship->PositionalState);
 	}
 }
 

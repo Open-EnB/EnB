@@ -20,7 +20,7 @@
 #include "slist.h"
 #include "..\kernel\kernel.h"	// KernelEventClass
 
-class LoginUnknown0CClass;
+class InputDispatcherClass;
 class RefCountClass;
 class InterfaceClass;
 struct InterfaceKeyEntryStruct;
@@ -32,8 +32,8 @@ public:
 	~ControlKeyListClass();																	// 0x721D80
 	void Add(const KernelEventClass &event, void *handler);									// 0x721E60  // NAME 2: describes what it does
 	void Remove(const KernelEventClass &event);												// 0x721EF0  // NAME 3 agree qwen+sonnet: describes what it does
-	void Activate(LoginUnknown0CClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721F40 (activated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721F40: what intrface.cpp passes
-	void Deactivate(LoginUnknown0CClass *dispatcher, InterfaceClass *iface);			// 0x721F80 (deactivated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, iface 1 neutral]; was Unknown_721F80: what intrface.cpp passes
+	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface);	// 0x721F40 (activated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, iface 1 neutral]; was Unknown_721F40: what intrface.cpp passes
+	void Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface);			// 0x721F80 (deactivated)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, iface 1 neutral]; was Unknown_721F80: what intrface.cpp passes
 
 	SList<InterfaceKeyEntryStruct> List;													// +0x00 (0x0C bytes)
 };

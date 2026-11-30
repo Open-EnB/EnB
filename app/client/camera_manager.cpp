@@ -103,10 +103,10 @@ void CameraManagerClass::Unknown_7992F0()
 	if (Client->LoadingView) {
 		Client->LoadingView->Unknown_692160();
 	}
-	int id = Client->Unknown13AC;
+	int id = Client->DockTargetID;
 	FAIL_IF(id == -1) {return;}
 	Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 7, id, 0));
-	Client->Unknown13AC = -1;
+	Client->DockTargetID = -1;
 }
 
 
@@ -127,10 +127,10 @@ void CameraManagerClass::Unknown_7993E0()
 
 void CameraManagerClass::Unknown_7994D0()
 {
-	int id = Client->Unknown13B8;
+	int id = Client->LandTargetID;
 	FAIL_IF(id == -1) {return;}
 	Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 8, id, 0));
-	Client->Unknown13B8 = -1;
+	Client->LandTargetID = -1;
 }
 
 // 0x799590
@@ -229,7 +229,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 
 
 
-static inline int Camera_Target_ID(SpaceClientClass *client) { return(client->Unknown13B4); }	// NAME 3 agree qwen+sonnet: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
+static inline int Camera_Target_ID(SpaceClientClass *client) { return(client->TractorTargetID); }	// NAME 3 agree qwen+sonnet: neutral (D10): one inline layer at 0x799E40's bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers, workflow.md 3.1.2 off-by-one rotation)
 
 // 0x799DA0
 bool CameraManagerClass::Unknown_799DA0(int *new_state, int state)
@@ -265,7 +265,7 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(1)) {
 		Unknown_799DA0(&new_state, 0);
 	} else if (Unknown_79B330(2)) {
-		NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Unknown_7BD960();
+		NavigationListClass &path = (NavigationListClass &)Client->MainView->Radar->Get_Target_Path();
 		bool warp = true;
 		if (path.Is_Last()) {
 			ClientObjectClass *dest = Client->Find_Object(path.Get_Current());

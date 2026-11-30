@@ -13,11 +13,11 @@
 
 // the interface object of the view at SpaceClientClass +0x1358 (0xAC bytes, tables 0xAF30A8 / 0xAF309C / 0xAF3090): the mesh
 // mu01 and its five option buttons MU01A.OPTION1..5 (ids 1..5), with the animations mu01a.mu01-idl / -on / -o1..o5
-class Unknown5B7AB0Class : public Unknown5BB320Class	// NAME 1: neutral (D10)
+class MenuInterfaceClass : public Unknown5BB320Class	// NAME 3 agree qwen+sonnet; was Unknown5B7AB0Class: neutral (D10)
 {
 public:
-	Unknown5B7AB0Class(UIViewClass *view, const LayerClass &layer);	// 0x5B7AB0 (0x514E70 passes its view and a layer of the base's +0x1C / +0x20; the mesh made after the base)  // NAME 1 [view, layer]: what 0x514E70 passes
-	virtual ~Unknown5B7AB0Class();						// +0x00 0x5B7BA0 (deletes the mesh first; the deleting destructor 0x5B7B70)
+	MenuInterfaceClass(UIViewClass *view, const LayerClass &layer);	// 0x5B7AB0 (0x514E70 passes its view and a layer of the base's +0x1C / +0x20; the mesh made after the base)  // NAME 1 [view, layer]: what 0x514E70 passes
+	virtual ~MenuInterfaceClass();						// +0x00 0x5B7BA0 (deletes the mesh first; the deleting destructor 0x5B7B70)
 	virtual void Unknown_54();							// +0x54 0x5B7C40 (the five option buttons, then slot +0x10)
 	virtual void Activate();							// +0x58 0x5B7EE0 (the base's under a sort scope, then the idle and on animations)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5B7FA0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

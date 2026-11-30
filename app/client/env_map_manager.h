@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (PROVISIONAL: app\Client\env_map_manager.h beside env_map_manager.cpp, D137)
 **
-**	EnvironmentMapManagerClass: the environment maps (0x24 bytes): SpaceClientClass +0x1338 and CharacterViewClass
+**	EnvMapManagerClass: the environment maps (0x24 bytes): SpaceClientClass +0x1338 and CharacterViewClass
 **	+0x3A4 make one and Load 'envmaps.ini' into it; 0x760770 builds the reflection textures from it.
 **	sclient.cpp, charview.cpp and scriptedmovie.cpp still declare their own views of it (same layout).
 */
@@ -36,10 +36,10 @@ public:
 	RefCountPtr<SurfaceClass> Surface;					// +0x10 (the assert's 'BaseGridTextures.back().Surface')
 };
 
-class EnvironmentMapManagerClass	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp
+class EnvMapManagerClass	// NAME 3 agree qwen+sonnet; was EnvironmentMapManagerClass: (2 d24) / by convention (D24) from the client's env_map_manager.cpp
 {
 public:
-	EnvironmentMapManagerClass() : Unknown10(2) {}
+	EnvMapManagerClass() : Unknown10(2) {}
 	void Load(const char *env_map_ini_filename);		// 0x760360: 'envmaps.ini'  // NAME 2: what it does
 	void Unknown_760770(int base_asset, bool a);		// 0x760770: the reflection textures from BACK-%i  // NAME 1 [base_asset, a]: sclient.cpp's
 

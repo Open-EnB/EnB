@@ -891,7 +891,7 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 		DeltaInterpolator *percent = Unknown_MFD_Find<DeltaInterpolator>(aux, "ShieldPercent");
 		if (percent != NULL) {
 			DurationClass time;
-			time = DurationClass((unsigned)value.Target->Client->Unknown10BC);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
+			time = DurationClass((unsigned)value.Target->Client->CurrentTime);	// assigned, not constructed: the inline operator= spends the budget that sends Cast 0x5BF350 out of line as the client
 			if (as_float) {
 				value.Float = percent->Get_Value(time);
 				value.Flags |= 8;

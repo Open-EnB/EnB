@@ -17,14 +17,14 @@ CameraModule79C4A0Class::CameraModule79C4A0Class(SpaceClientClass *client) :
 // 0x79C560
 void CameraModule79C4A0Class::Start()
 {
-	StartTime = Client->Unknown10BC;
+	StartTime = Client->CurrentTime;
 	CameraModuleClass::Start();
 }
 
 // 0x79C590
 void CameraModule79C4A0Class::Update_Camera(Vector3 *des_pos, Quaternion *des_quat)
 {
-	float angle = (float)(unsigned)(Client->Unknown10BC - StartTime) * Unknown38;
+	float angle = (float)(unsigned)(Client->CurrentTime - StartTime) * Unknown38;
 	Matrix3D tm = Unknown08;
 	switch (Axis) {
 		case 0:

@@ -229,7 +229,7 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 		pilot.Personality = pilot.Gender ? 9 : 8;
 		Avatar = Create_NEW(new AvatarClass(&pilot, false, false, NULL));
 		Avatar->Unknown_77E610();
-		EnvironmentMapManagerClass *env_maps = ((SpaceClientClass *)Peek_Client()->As_Space_Client())->EnvironmentMapManager;
+		EnvMapManagerClass *env_maps = ((SpaceClientClass *)Peek_Client()->As_Space_Client())->EnvironmentMapManager;
 		Avatar->Unknown_780810(env_maps);
 		Avatar->Unknown_77E3D0(1);
 		Avatar->Unknown215 = true;
@@ -288,7 +288,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<RefCountClass> &scene)
 	InTransition = false;
 	if (Scene) {
 		if (Avatar && Peek_Client()) {
-			Sounds.Play_Sounds(Avatar->Desc.Race, Peek_Client()->Unknown10BC);
+			Sounds.Play_Sounds(Avatar->Desc.Race, Peek_Client()->CurrentTime);
 		}
 	} else {
 		Sounds.Unknown_437070();
@@ -350,7 +350,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	camera->Set_Transform(view);
 
 	// the bridge leans with the ship's turn (not while the PDA is open)
-	Vector3 turn = pship->PositionalState->Unknown_14(Client->Unknown10BC);
+	Vector3 turn = pship->PositionalState->Unknown_14(Client->CurrentTime);
 	if (View == VIEW_MAIN) {
 		turn *= 50.0f;
 	} else {
@@ -402,7 +402,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 
 
 	FAIL_IF(Client == NULL) return;
-	Sounds.Update(Client->Unknown10BC);
+	Sounds.Update(Client->CurrentTime);
 }
 
 

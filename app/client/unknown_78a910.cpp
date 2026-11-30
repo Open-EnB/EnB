@@ -43,7 +43,7 @@ struct Unknown78A910AnimStruct	// NAME 1: neutral (D10)
 class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a]: neutral
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a]: neutral
 	virtual ~StarbaseAvatarClass();				// 0x78AA80
 	virtual void Unknown_1C4();							// 0x78ACE0 (0x78B660 when +0x384 is 3, then the base's)
 
@@ -80,7 +80,7 @@ public:
 };
 
 // 0x78A910
-StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
+StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps)
 	: AvatarClass(desc, true, false, env_maps),
 	  Unknown384(a),
 	  Unknown3B8(false),

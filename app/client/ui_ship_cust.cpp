@@ -202,7 +202,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	ShipPreview->Set_Last_Sort_Group(1);
 	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 	Unknown64.Unknown_6870E0(ShipPreview, 0x33, View, 1, 0);
-	DecalLibrary = new SClientUnknown1334Class;
+	DecalLibrary = new DecalLibraryClass;
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	((ControlKeyListClass *)&Unknown4C)->Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();

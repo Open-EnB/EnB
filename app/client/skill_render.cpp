@@ -230,7 +230,7 @@ void SkillRenderClass::Update_Render(bool force)
 		RangeGauge->Update(TargetDistance, range, (flags & 0x3F8) ? 0 : (((flags2 & 0x34) != 0) ? 2 : 0), true);
 	}
 
-	__int64 now = sclient->Unknown10BC;
+	__int64 now = sclient->CurrentTime;
 	bool ready = (((const UnknownDurationSum &)skill.Get_Last_Activation(slot) + (const UnknownDurationSum &)skill.Get_Recycle_Time(slot)).Value <= now);
 	if (force || flags != LastFlags || Unknown58 != ready) {
 		Set_Indicator((flags & 0x170) != 0, WrongTargetTypeIndicator);

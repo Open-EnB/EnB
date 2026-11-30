@@ -45,11 +45,11 @@ struct InputRecordStruct	// NAME 1 [InputRecordStruct]: neutral (D10): the clien
 	InputRecordStruct *Next;			// +0x0C: the record below it  // NAME 2: what it holds
 };
 
-class LoginUnknown0CClass	// NAME 1: neutral (D10): what LoginTaskClass +0x0C points to (inpdsp.cpp)
+class InputDispatcherClass	// NAME 3 agree qwen+sonnet; was LoginUnknown0CClass: neutral (D10): what LoginTaskClass +0x0C points to (inpdsp.cpp)
 {
 public:
-	LoginUnknown0CClass();																// 0x429630 (0x18 bytes)
-	~LoginUnknown0CClass();																// 0x429800
+	InputDispatcherClass();																// 0x429630 (0x18 bytes)
+	~InputDispatcherClass();																// 0x429800
 	bool Process_Event(KernelEventClass *event);										// 0x429A20: the top record's action takes the event  // NAME 3 agree qwen+sonnet; was Unknown_429A20: neutral (D10)
 	bool Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner);	// 0x429AF0: pushes a record (false: the owner has one)  // NAME 1 [Unknown_429AF0]: neutral (D10)
 	bool Unknown_429D90(KernelEventClass *event, void *owner);							// 0x429D90: removes the owner's record of a key  // NAME 1 [Unknown_429D90]: neutral (D10)

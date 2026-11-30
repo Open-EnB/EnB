@@ -10,13 +10,13 @@
 #include "..\packets\pknamedecal.h"
 
 class RenderObjClass;
-class EnvironmentMapManagerClass;
-class SClientUnknown1334Class;
+class EnvMapManagerClass;
+class DecalLibraryClass;
 
 // The packet's decals on the model, with the decal library (cpacket.cpp's DECAL 16, ui_shipcust.cpp's 0x621390)
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, SClientUnknown1334Class *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 [model, decals, decal_ini]: as cpacket.cpp's
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 [model, decals, decal_ini]: as cpacket.cpp's
 // The colourization regions on the model (cpacket.cpp's COLORIZATION 17, ui_shipcust.cpp's 0x6211D0)
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (cdecl)  // NAME 1 [model, regions, unknown]: as cpacket.cpp's
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown);	// 0x80EFF0 (cdecl)  // NAME 1 [model, regions, unknown]: as cpacket.cpp's
 
 // The ship's colorization regions onto a new model (co.cpp's 0x6FCB70): the meshes under '~weap' bones take their
 // region's first colour (a metal's from metal_equivalent_rgbs.ini) on their '~s1' vertex materials

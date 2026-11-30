@@ -16,8 +16,8 @@ class UnknownTextGadgetClass;
 class TextureClass;
 class RenderObjClass;
 class CharacterViewClass;
-class EnvironmentMapManagerClass;
-class SClientUnknown1334Class;
+class EnvMapManagerClass;
+class DecalLibraryClass;
 class FlashingGadgetEvent;
 class ShipPIPClass;
 class UIAvatrPullClass;
@@ -27,17 +27,17 @@ class UIAvatrPullClass;
 class Unknown620D20Class	// NAME 1: neutral (D10)
 {
 public:
-	Unknown620D20Class(const ShipCustDescClass &desc, EnvironmentMapManagerClass *environmentmapmanager, SClientUnknown1334Class *decalmaterialmanager);	// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral
+	Unknown620D20Class(const ShipCustDescClass &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager);	// 0x620E40; description/reference spelling inferred (no callers)  // NAME 1 [desc, environmentmapmanager, decalmaterialmanager]: neutral
 	Unknown620D20Class();								// 0x620D20
 	~Unknown620D20Class();								// 0x6210A0 (0x621E20, then the five models released)
 
-	void Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager);	// 0x6211D0 (G_ASSERT 'environmentmapmanager != NULL' l.174): the parts' colours onto the model  // NAME 2 builder [environmentmapmanager]: the assert's
-	void Unknown_621390(int decal, SClientUnknown1334Class *decalmaterialmanager);	// 0x621390 (G_ASSERT 'decalmaterialmanager != NULL' l.237): the insignia onto the model  // NAME 2 builder [decalmaterialmanager]: the assert's; NAME 1 [decal]: neutral
+	void Unknown_6211D0(EnvMapManagerClass *environmentmapmanager);	// 0x6211D0 (G_ASSERT 'environmentmapmanager != NULL' l.174): the parts' colours onto the model  // NAME 2 builder [environmentmapmanager]: the assert's
+	void Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager);	// 0x621390 (G_ASSERT 'decalmaterialmanager != NULL' l.237): the insignia onto the model  // NAME 2 builder [decalmaterialmanager]: the assert's; NAME 1 [decal]: neutral
 	void Update_Name_Color();								// 0x621500 (the name onto the model)	// NAME 3 agree qwen+sonnet; was Unknown_621500
 	char *Get_Part_Model_Name(int race, int part, int style, int variant);	// 0x621530 (a part's model name, 'S' race part style variant; this unused: 0x621790 sets ecx)  // NAME 3 agree qwen+sonnet [all 1 neutral]; was Unknown_621530: neutral
 	bool Unknown_621610(RenderObjClass *model, RenderObjClass *part, const char *format);	// 0x621610 (copies of part on the model's numbered bones; this unused)  // NAME 1 [all]: neutral
 	void Unknown_6216D0(RenderObjClass *model, const char *format);	// 0x6216D0 (the numbered bones' sub-objects taken off; this unused)  // NAME 1 [all]: neutral
-	void Unknown_621790(EnvironmentMapManagerClass *environmentmapmanager, int decal, SClientUnknown1334Class *decalmaterialmanager);	// 0x621790 (G_ASSERTs 'result' l.501, 505): the models built from the description  // NAME 1 [all]: as 0x6211D0's / 0x621390's
+	void Unknown_621790(EnvMapManagerClass *environmentmapmanager, int decal, DecalLibraryClass *decalmaterialmanager);	// 0x621790 (G_ASSERTs 'result' l.501, 505): the models built from the description  // NAME 1 [all]: as 0x6211D0's / 0x621390's
 	void Release_Models();								// 0x621E20 (the models taken apart and released)	// NAME 3 agree qwen+sonnet; was Unknown_621E20
 
 	ShipCustDescClass Desc;								// +0x000 (a member: the ctor 0x620D20 and dtor 0x6210A0 store no table of their own)  // NAME 3 agree qwen+sonnet: neutral (D10)
@@ -131,7 +131,7 @@ public:
 	int SelectedSetting;									// +0x25C the part's setting (primary, secondary)	// NAME 3 agree qwen+sonnet; was Unknown25C
 	int Unknown260;									// +0x260 the insignia list's first
 	int Unknown264;									// +0x264 the insignia (0 none)
-	SClientUnknown1334Class *DecalLibrary;			// +0x268 the decal library (decal_textures.ini ...)	// NAME 3 agree qwen+sonnet; was Unknown268
+	DecalLibraryClass *DecalLibrary;			// +0x268 the decal library (decal_textures.ini ...)	// NAME 3 agree qwen+sonnet; was Unknown268
 };
 
 typedef ShipCustomizeInterface Unknown622180InterfaceClass;	// NAME 1 [Unknown622180InterfaceClass]: transition alias (charview.cpp)

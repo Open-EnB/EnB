@@ -113,7 +113,7 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 
 
 // charview.h's CharacterViewClass (the view's slot +0x28), avatar.h's AvatarClass (the five avatars)
-// and env_map_manager.h's EnvironmentMapManagerClass (the view's +0x3A4)
+// and env_map_manager.h's EnvMapManagerClass (the view's +0x3A4)
 #include "charview.h"
 #include "env_map_manager.h"
 

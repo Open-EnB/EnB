@@ -168,7 +168,7 @@ BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, c
 	if (robj) {
 		robj->Add_Sub_Object(BuffCount.Peek());
 	}
-	Update_Info(info, DurationClass((unsigned int)Client->Unknown10BC));
+	Update_Info(info, DurationClass((unsigned int)Client->CurrentTime));
 	Unknown_666570();
 	Set_Unknown14(TooltipText.c_str());
 }
@@ -190,7 +190,7 @@ void BuffGadgetClass::On_Frame_Update()
 {
 	float frame_time = (float)WW3D::Get_Frame_Time();
 	frame_time *= 0.001f;
-	DurationClass now((unsigned int)Client->Unknown10BC);
+	DurationClass now((unsigned int)Client->CurrentTime);
 	DurationClass left(0);
 	if (!Unknown_666470()) {
 		left = Info.RemovalTime - now;
@@ -274,7 +274,7 @@ bool BuffGadgetClass::Unknown_666470()
 	if (Info.RemovalTime == 0) {
 		return true;
 	}
-	return DurationClass((unsigned int)Client->Unknown10BC).Time > Info.RemovalTime.Time;
+	return DurationClass((unsigned int)Client->CurrentTime).Time > Info.RemovalTime.Time;
 }
 
 // 0x6664E0

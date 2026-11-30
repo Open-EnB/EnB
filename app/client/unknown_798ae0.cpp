@@ -20,7 +20,7 @@ NullCameraControllerClass::~NullCameraControllerClass()
 // 0x798B60
 void NullCameraControllerClass::Start()
 {
-	Unknown0C = Client->Unknown10BC;
+	Unknown0C = Client->CurrentTime;
 	Unknown10 = Client->Get_Avatar() != NULL;
 	Unknown11 = (Flags & 1) != 0;
 	Clear_Flag(0);
@@ -38,7 +38,7 @@ void NullCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			*mode = 0;
 			return;
 		}
-		if ((unsigned)(Client->Unknown10BC - Unknown0C) > 15000 || Unknown11) {
+		if ((unsigned)(Client->CurrentTime - Unknown0C) > 15000 || Unknown11) {
 			Client->CameraManager->Unknown_79B2B0(0x16);
 		}
 		*mode = 0;
@@ -51,7 +51,7 @@ void NullCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 			return;
 		}
 		int *state = mode;
-		Unknown0C = Client->Unknown10BC;
+		Unknown0C = Client->CurrentTime;
 		Unknown10 = true;
 		*state = 0;
 		return;

@@ -59,7 +59,7 @@
 #include "..\..\..\app\input\input.h"
 #include "..\..\..\app\client\sclient.h"
 #include "..\..\..\app\client\bridge_int.h"	// SClient's +0x128C (main() makes a real one)
-#include "..\..\..\app\input\inpdsp.h"	// LoginUnknown0CClass, InputActionClass (Frame's dispatcher)
+#include "..\..\..\app\input\inpdsp.h"	// InputDispatcherClass, InputActionClass (Frame's dispatcher)
 #include "..\..\..\app\client\camera_manager.h"
 #include "..\..\..\app\client\option.h"
 #include <new>
@@ -100,7 +100,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 static FILE *Out;
 static int Lines = 0;
 static int Failures = 0;
-// SpaceClientClass::Unknown_744B60 (sclient.cpp, rebuilt): true when the current view is +0x135C; the tests set the view
+// SpaceClientClass::Is_In_Space (sclient.cpp, rebuilt): true when the current view is +0x135C; the tests set the view
 static UIViewClass *View_Before_744B60 = NULL;
 static bool Set_744B60 = false;
 static void Set_View_744B60(SpaceClientClass *client, bool on)
@@ -108,7 +108,7 @@ static void Set_View_744B60(SpaceClientClass *client, bool on)
 	if (on) {
 		if (!Set_744B60) View_Before_744B60 = client->CurrentView;
 		Set_744B60 = true;
-		client->CurrentView = client->Unknown135C;
+		client->CurrentView = client->StarbaseView;
 	} else if (Set_744B60) {
 		client->CurrentView = View_Before_744B60;
 		Set_744B60 = false;
@@ -982,11 +982,11 @@ class FrameInputActionClass : public InputActionClass
 public:
 	virtual bool Unknown_08(int data) { Trace("the input dispatcher takes the frame's event"); return(true); }
 };
-static LoginUnknown0CClass *Frame_Dispatcher()
+static InputDispatcherClass *Frame_Dispatcher()
 {
-	static LoginUnknown0CClass *dispatcher = NULL;
+	static InputDispatcherClass *dispatcher = NULL;
 	if (!dispatcher) {
-		dispatcher = new LoginUnknown0CClass;
+		dispatcher = new InputDispatcherClass;
 		KernelEventClass event;
 		dispatcher->Unknown_429AF0(&event, new FrameInputActionClass, 0, dispatcher);
 	}
@@ -996,7 +996,7 @@ static int Frame(SpaceClientClass *client, unsigned ticks, bool focused)
 {
 	Test_Ticks = ticks;
 	Trace("frame at %u%s", ticks, focused ? ", focused" : "");
-	LoginUnknown0CClass *dispatcher = client->Unknown1270;
+	InputDispatcherClass *dispatcher = client->Unknown1270;
 	client->Unknown1270 = Frame_Dispatcher();
 	int result = client->Do_Frame(focused);
 	client->Unknown1270 = dispatcher;
@@ -1078,11 +1078,11 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 		Check(false, "the memory connection");
 		return;
 	}
-	int clock = client->Unknown10BC;		// what the lag average reads: put back for (3)
+	int clock = client->CurrentTime;		// what the lag average reads: put back for (3)
 	float lag = client->LagAccumulator;
 	int lags = client->Unknown10D0;
 	int toggle = client->Unknown1128;
-	client->Unknown1198 = false;		// client->Bridge is main()'s real one: its Scene NULL, so Do_Frame doesn't call it
+	client->IsInitializing = false;		// client->Bridge is main()'s real one: its Scene NULL, so Do_Frame doesn't call it
 	client->CurrentView = (UIViewClass *)main_view;
 	Path_Views = true;
 	// 0x512A00 (Do_Frame, the main view current): a radar (its 0x7BCA70 is client_stubs.cpp's) and a PDA whose +0xA8
@@ -1121,7 +1121,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Memory->Incoming.push_back(Built_Message(&first));
 	int transforms = model->Transforms;
 	int result = Frame(client, 1500, true);
-	Check(result == 0 && client->Unknown10BC == 1500, "Do_Frame returns 0 and sets the clock from Get_Milliseconds");
+	Check(result == 0 && client->CurrentTime == 1500, "Do_Frame returns 0 and sets the clock from Get_Milliseconds");
 	Check(object->PositionalState != 0 && object->PositionalState->Get_Type() == 3, "SIMPLE_POSITIONAL_UPDATE 8 (time 1000) replaced it with the simple state (type 3)");
 	Matrix3D want(orient, pos + vel * 500.0f);
 	Trace_Matrix("model", model->LastTransform);
@@ -1164,10 +1164,10 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Path_Views = false;
 	*(void **)&main_view->Unknown04[0x80 - 0x04] = 0;	// the radar back to NULL (WARP_INDEX 156's FAIL_IF in (3))
 	Test_Ticks = 0;
-	client->Unknown1198 = true;
+	client->IsInitializing = true;
 	client->CurrentView = 0;
 	client->Unknown1128 = toggle;
-	client->Unknown10BC = clock;
+	client->CurrentTime = clock;
 	client->LagAccumulator = lag;
 	client->Unknown10D0 = lags;
 	Memory->Received = 0;
@@ -1480,7 +1480,7 @@ static void Test_Starbase(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	char *view = (char *)fake_view;
@@ -1489,12 +1489,12 @@ static void Test_Starbase(SpaceClientClass *client)
 	*(int *)(starbase + 0xAC) = 3;		// its room
 	*(bool *)(starbase + 0x7C) = true;
 	*(char **)(view + 0x60) = starbase;
-	client->Unknown135C = 0;
+	client->StarbaseView = 0;
 	Starbase_Log = "";
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	client->Process_Packets();
 	Check(Starbase_Log == "", "STARBASE_AVATAR_UPDATE 158 without a starbase view: nothing called");
-	client->Unknown135C = (UIViewClass *)view;
+	client->StarbaseView = (UIViewClass *)view;
 	Memory->Incoming.push_back(Starbase_Avatar_Message(77, 1.5f, 10.0f, 20.0f, 30.0f, 2, 3));
 	Memory->Incoming.push_back(Starbase_Avatar_Message(78, 0.5f, 1.0f, 2.0f, 3.0f, 1, 4));
 	client->Process_Packets();
@@ -1512,7 +1512,7 @@ static void Test_Starbase(SpaceClientClass *client)
 	client->Process_Packets();
 	Trace("starbase calls: %s", Starbase_Log.c_str());
 	Check(Starbase_Log == "63CF30(77, 4) ", "STARBASE_AVATAR_ROOM_UPDATE 160: avatar 77's new room 4 (0x63CF30); with +0x7C clear neither handler calls");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1537,14 +1537,14 @@ static void Test_Recustomize(SpaceClientClass *client)
 		Check(false, "the memory connection");
 		return;
 	}
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
 	static double fake_starbase[0x100 / 8];
 	static double fake_avatar_ui[0x3D0 / 8];
 	char *view = (char *)fake_view;
 	*(int *)((char *)fake_starbase + 0x3C) = 5;
 	*(double **)(view + 0x60) = fake_starbase;
-	client->Unknown135C = (UIViewClass *)view;
+	client->StarbaseView = (UIViewClass *)view;
 	// 129 and 131 are called directly: their cost classes (shipcust / recustomization costs) are stand-ins here, so
 	// the packets can't go through Build and the factory; 133 goes through the connection
 	ShipCustDescClass desc;
@@ -1568,7 +1568,7 @@ static void Test_Recustomize(SpaceClientClass *client)
 	Trace("recustomize calls: %s", Recustomize_Log.c_str());
 	Check(Recustomize_Log == "551C40(cost) 6437A0(7, desc) ",
 		"129: +0x1A0's 0x61F250 gets the description, the costs and +0x1A4..+0x1B0; 131: +0x19C's 0x551C40 the costs; 133: the interface's 0x6437A0 its int 7 and the description");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1584,7 +1584,7 @@ static void __stdcall GM_54_Slot() { GM_Log += "+54 "; }
 static void __stdcall GM_7C_Slot(int view, int arg)
 {
 	char t[48];
-	sprintf(t, "+7C(%s, %d) ", view == (int)The_Client->MainView ? "main view" : view == (int)The_Client->Unknown135C ? "starbase view" : "?", arg);
+	sprintf(t, "+7C(%s, %d) ", view == (int)The_Client->MainView ? "main view" : view == (int)The_Client->StarbaseView ? "starbase view" : "?", arg);
 	GM_Log += t;
 }
 Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6B2460 "; *(void ***)this = GM_Table; }
@@ -1613,9 +1613,9 @@ static void Test_GM(SpaceClientClass *client)
 	}
 	GM_Table[0x54 / 4] = (void *)GM_54_Slot;
 	GM_Table[0x7C / 4] = (void *)GM_7C_Slot;
-	UIViewClass *saved = client->Unknown135C;
+	UIViewClass *saved = client->StarbaseView;
 	static double fake_view[0x200 / 8];
-	client->Unknown135C = (UIViewClass *)fake_view;
+	client->StarbaseView = (UIViewClass *)fake_view;
 	std::vector<std::string> strings;
 	strings.push_back("mission one");
 	strings.push_back("mission two");
@@ -1630,7 +1630,7 @@ static void Test_GM(SpaceClientClass *client)
 	Trace("GM calls: %s", GM_Log.c_str());
 	Check(GM_Log == "new 6B2460 +54 +7C(main view, 1) 6B3340(5, 2 strings, 'mission one') new 6AF220 +54 +7C(starbase view, 1) 6B09D0(6, 2 strings, 'mission one') ",
 		"GM_VIEW_MISSION_LOG 235 makes 0x6B2460's interface, loads it and opens it over the main view (0x744B60 false), then 0x6B3340(5, the strings); GM_EDIT_PLAYER_INVENTORY 234 the same with 0x6AF220 over the starbase view (0x744B60 true) and 0x6B09D0");
-	client->Unknown135C = saved;
+	client->StarbaseView = saved;
 	Memory->Received = 0;
 }
 
@@ -1774,7 +1774,7 @@ static void Test_Chat(SpaceClientClass *client)
 	*(char **)((char *)fake_sbview + 0x1A4) = (char *)fake_trade;
 	char *main = (char *)client->MainView;
 	void *saved_trade = *(void **)(main + 0x1E4);
-	UIViewClass *saved_view = client->Unknown135C;
+	UIViewClass *saved_view = client->StarbaseView;
 	*(void **)(main + 0x1E4) = 0;
 	Trade_Log = "";
 	Memory->Incoming.push_back(Trade_Message(44, 0));
@@ -1795,7 +1795,7 @@ static void Test_Chat(SpaceClientClass *client)
 	Check(Trade_Log == "+58 +5C 40(0) 40(0) 40(0) 40(0) [2 0 0] [2 1 0] [2 0 0] [2 0 1] [2 0 0] " && client->TradePartnerID == 0,
 		"TRADE 31 in space: types 0-6 to the main view's trade interface (slots +0x58 / +0x5C; 0x5E3130: +0xD8 = 2, the buttons off; 0x5E2F70 / 0x5E3050: +0xDD / +0xDE), 7 ignored, +0x1134 cleared");
 	Trade_Log = "";
-	client->Unknown135C = (UIViewClass *)fake_sbview;
+	client->StarbaseView = (UIViewClass *)fake_sbview;
 	Set_View_744B60(client, true);
 	Memory->Incoming.push_back(Trade_Message(45, 0));
 	Memory->Incoming.push_back(Trade_Message(45, 2));
@@ -1805,7 +1805,7 @@ static void Test_Chat(SpaceClientClass *client)
 	Check(Trade_Log == "+58 640110(8) 40(0) 40(0) 40(0) 40(0) 640110(0) " && *(int *)((char *)fake_starbase + 0x3C) == 5,
 		"TRADE 31 docked: the starbase view's +0x1A4 and the starbase interface's 0x640110(8) / (0); its count back to 5");
 	Set_View_744B60(client, false);
-	client->Unknown135C = saved_view;
+	client->StarbaseView = saved_view;
 	*(void **)(main + 0x1E4) = saved_trade;
 
 	// NOTE_CONTENT 184 (its handler prints through SpaceClientClass::Print and the real 0x74D990: the stubs trace the line display and the chat panel)
@@ -2161,7 +2161,7 @@ int main(int argc, char **argv)
 	}
 	Fake_Dialog_Storage[0] = (int)Dialog_Table;
 	client->PDAWindow = (PDAInterface *)Switch_Pda;
-	client->HotKeys = (UIHotKeysClass *)Switch_Hot_Keys;
+	client->HotKeys = (HotKeysInterfaceClass *)Switch_Hot_Keys;
 	// Unknown_742530 calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;

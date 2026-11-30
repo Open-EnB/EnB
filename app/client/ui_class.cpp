@@ -27,7 +27,7 @@
 
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
-class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };
+class EnvMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };
 
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_avsel.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -266,7 +266,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->connect(NULL, new UIClassCallbackClass(this, function));
 
-	CharacterViewClass *cv = CharacterView; cv->Unknown30->NoDelayScale = true;
+	CharacterViewClass *cv = CharacterView; cv->ToolTip->NoDelayScale = true;
 }
 
 

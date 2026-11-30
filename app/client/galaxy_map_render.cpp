@@ -1310,7 +1310,7 @@ void GalaxyMapRenderSystemClass::Unknown_7AAED0(bool on)
 
 
 GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapSectorClass> &data) :
-	Data(data), Planet(false), Explored(false)
+	Data(data), IsPlanet(false), Explored(false)
 {
 	const char *name;
 	bool big = false;
@@ -1322,7 +1322,7 @@ GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyM
 		case 7:
 		case 8:
 			name = "sm_planet";
-			Planet = true;
+			IsPlanet = true;
 			big = true;
 			break;
 		default:

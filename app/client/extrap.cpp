@@ -1959,7 +1959,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 		}
 	}
 	if (velocity || speed) {
-		Vector3 move = state->Unknown_10(Client->Unknown10BC);
+		Vector3 move = state->Unknown_10(Client->CurrentTime);
 		if (velocity) {
 			*velocity = move;
 		}
@@ -1968,7 +1968,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 		}
 	}
 	if (rotrate) {
-		*rotrate = state->Unknown_14(Client->Unknown10BC);
+		*rotrate = state->Unknown_14(Client->CurrentTime);
 	}
 }
 

@@ -177,7 +177,7 @@ ClientRobotClass::~ClientRobotClass()
 bool ClientRobotClass::Unknown_04()
 {
 	UnknownB02C78ActionClass *action = Actions.top();
-	while (action->Time < Client->Unknown10BC) {
+	while (action->Time < Client->CurrentTime) {
 		Actions.pop();
 		if (action->Execute(Client)) {
 			Actions.push(action);
@@ -203,7 +203,7 @@ bool TurnActionClass::Execute(SpaceClientClass *client)
 		client->Unknown_745B90((float)turn);
 		Turn = turn;
 	}
-	Time = RandomClass()(4000, 10000) + client->Unknown10BC;
+	Time = RandomClass()(4000, 10000) + client->CurrentTime;
 	return(true);
 }
 
@@ -221,13 +221,13 @@ bool TiltActionClass::Execute(SpaceClientClass *client)
 		client->Unknown_745C70((float)tilt);
 		Tilt = tilt;
 	}
-	Time = RandomClass()(6000, 10000) + client->Unknown10BC;
+	Time = RandomClass()(6000, 10000) + client->CurrentTime;
 	return(true);
 }
 
 bool MoveActionClass::Execute(SpaceClientClass *client)
 {
-	Time = RandomClass()(8000, 10000) + client->Unknown10BC;
+	Time = RandomClass()(8000, 10000) + client->CurrentTime;
 	int move = (rand() % 12) - 1;
 	if (move == -1) {
 		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 1));
@@ -251,7 +251,7 @@ bool UnknownB02C60Class::Execute(SpaceClientClass *client)
 			Send_Request_Target(client, target);
 		}
 	}
-	Time = client->Unknown10BC + 20000;
+	Time = client->CurrentTime + 20000;
 	return(true);
 }
 
@@ -260,13 +260,13 @@ bool FireAllActionClass::Execute(SpaceClientClass *client)
 	if (client->MainView->Get_Target_Object()) {
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), -1));
 	}
-	Time = RandomClass()(6000, 10000) + client->Unknown10BC;
+	Time = RandomClass()(6000, 10000) + client->CurrentTime;
 	return(true);
 }
 
 bool UnknownB02C58Class::Execute(SpaceClientClass *client)
 {
-	Time = RandomClass()(5000, 10000) + client->Unknown10BC;
+	Time = RandomClass()(5000, 10000) + client->CurrentTime;
 	if ((rand() % 5) == 0) {
 		int slot = rand() % 3;
 		client->Send_Packet(&InvPacketClass(client->Get_Avatar_ID(), (InventoryEnum)1, slot, (InventoryEnum)2, -1, -1));
@@ -276,7 +276,7 @@ bool UnknownB02C58Class::Execute(SpaceClientClass *client)
 
 bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 {
-	Time = RandomClass()(10000, 15000) + client->Unknown10BC;
+	Time = RandomClass()(10000, 15000) + client->CurrentTime;
 	if (client->MainView->Get_Target_Object()) {
 		int slot = (rand() % 3) + 3;
 		client->Send_Packet(&FirePacketClass(client->Get_Avatar_ID(), slot));
@@ -286,7 +286,7 @@ bool UnknownB02C54Class::Execute(SpaceClientClass *client)
 
 bool UnknownB02C64Class::Execute(SpaceClientClass *client)
 {
-	Time = RandomClass()(10000, 20000) + client->Unknown10BC;
+	Time = RandomClass()(10000, 20000) + client->CurrentTime;
 	ClientObjectClass *target = client->MainView->Get_Target_Object();	// NAME 3 agree qwen+sonnet
 	if (target) {
 		if (HasAttacked) {
@@ -306,7 +306,7 @@ bool UnknownB02C64Class::Execute(SpaceClientClass *client)
 
 bool UnknownB02C68Class::Execute(SpaceClientClass *client)
 {
-	Time = RandomClass()(15000, 20000) + client->Unknown10BC;
+	Time = RandomClass()(15000, 20000) + client->CurrentTime;
 	int bank = (rand() % 2) * 3;
 	int from = rand() % 3;
 	int to = rand() % 3;

@@ -128,7 +128,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 	LastY = y;
 	if (shift || ctrl) {
 		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
-		sclient->Unknown12B0 = sclient->Unknown10BC;
+		sclient->Unknown12B0 = sclient->CurrentTime;
 
 	}
 	float speed = WW3D::Get_Frame_Time() * 0.1f;

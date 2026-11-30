@@ -37,7 +37,7 @@ LandCameraControllerClass::~LandCameraControllerClass()
 void LandCameraControllerClass::Start()
 {
 	Unknown_793CE0();
-	Unknown10 = Client->Unknown10BC;
+	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
 	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 
@@ -81,7 +81,7 @@ void LandCameraControllerClass::Start()
 void LandCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
 	Unknown0C->Update_Camera(pos, rot);
-	if (Client->Unknown10BC - Unknown10 > 4000) {
+	if (Client->CurrentTime - Unknown10 > 4000) {
 		Client->CameraManager->Unknown_79B2B0(9);
 		*mode = 2;
 		return;
@@ -112,7 +112,7 @@ void LandCameraControllerClass::Stop()
 // NOT EXACT: registers only (432/432 rows, the client's stack slots, residue 19; the target's id in an int local as 0x797770 fixes both early exits' vtable registers; D5 2026-11-24: every call, member offset and constant audited against the client's bytes)
 void LandCameraControllerClass::Unknown_793CE0()
 {
-	int id = Client->Unknown13B8; ClientObjectClass *target = Client->Find_Object(id);
+	int id = Client->LandTargetID; ClientObjectClass *target = Client->Find_Object(id);
 	FAIL_IF(!target) {
 		return;
 	}
@@ -143,7 +143,7 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 key0 = from + dir * 100.0f;
 	offset.Normalize();
 	Vector3 key1 = key0 + (offset - dir) * 1000.0f;
-	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->Unknown10BC, Client->Unknown10BC + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
+	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
 	HermiteSpline3DClass *spline = state->Unknown_30();
 	dir *= 100.0f;
 	offset *= 1000.0f;

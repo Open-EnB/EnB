@@ -346,7 +346,7 @@ void ShipPositionalStateClass::Unknown_716140(int time, AdvancedPositionalUpdate
 void ShipPositionalStateClass::Unknown_716220(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet)
 {
 	if (Unknown_B9489E) {
-		unsigned int time = client->Unknown10BC;
+		unsigned int time = client->CurrentTime;
 		StateNode *next = new FormationNode(client, packet);
 		unsigned int end = time + 5000;
 		Extrap = new Unknown7125F0Class(Extrap, next, time, end);

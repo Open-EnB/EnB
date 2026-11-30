@@ -213,7 +213,7 @@ void LineEffectClass::Apply_Offsets(Vector3 *start, Vector3 *end)
 void LineEffectClass::Unknown_6E5E00(Vector3 *start, Vector3 *end)
 {
 	FAIL_IF(!start || !end) return;
-	unsigned now = Client->Unknown10BC;
+	unsigned now = Client->CurrentTime;
 	if (now < StartTime) {
 		return; }
 	unsigned elapsed = now - StartTime;

@@ -19,11 +19,11 @@ struct BuddyRewardStruct	// NAME 2: what SpaceClientClass 0x751460 sums from it
 };
 
 // the rewards of referral.ini's [RewardLevel0] .. [RewardLevel9] (0x14 bytes, vtable 0xAEA9BC)
-class Unknown49F200Class	// NAME 1: neutral (D10)
+class ReferralRewardsClass	// NAME 3 agree qwen+sonnet; was Unknown49F200Class: neutral (D10)
 {
 public:
-	Unknown49F200Class();								// 0x49EFE0
-	virtual ~Unknown49F200Class();						// 0x49F1C0
+	ReferralRewardsClass();								// 0x49EFE0
+	virtual ~ReferralRewardsClass();						// 0x49F1C0
 
 	const BuddyRewardStruct &Get_Reward_For_Level(int level);	// 0x49F270 (inlined in 0x49F300)  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_49F270: compared with RewardLevel
 	std::vector<BuddyRewardStruct> Unknown_49F300(int points_spent, int points);	// 0x49F300 (SpaceClientClass 0x751460)  // NAME 1 [points_spent, points]: what 0x751460 passes
@@ -32,6 +32,6 @@ protected:
 	std::vector<BuddyRewardStruct> Rewards;				// +0x04  // NAME 1: neutral
 };
 
-Unknown49F200Class *Unknown_49F200();					// 0x49F200 (no this: the rewards' instance)
+ReferralRewardsClass *Unknown_49F200();					// 0x49F200 (no this: the rewards' instance)
 
 #endif

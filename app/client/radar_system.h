@@ -44,11 +44,11 @@ class RadarSystemClass	// NAME 2 d24: class-from-file (D24) for radar_system.cpp
 public:
 	RadarSystemClass(SpaceClientClass *client);					// 0x7BC770 (the main view's 0x50BA60)  // NAME 2 [client]: what it stores
 	~RadarSystemClass();								// 0x7BC930 (the main view's Shutdown 0x50C2F0)
-	void Unknown_7BD920(int index);						// 0x7BD920 (cpacket.cpp: WARP_INDEX 156)  // NAME 1 [index]: the packet's Index
-	void Unknown_7BD6E0(ClientObjectClass *target);		// 0x7BD6E0 (the main view's 0x513630 / 0x512400: the target)  // NAME 2 [target]: what 0x512400 passes
-	void Unknown_7BCA40(bool arg);						// 0x7BCA40 (the main view's slot +0x18): both paths cleared  // NAME 1 [arg]: never read
+	void Unknown_7BD920(int index);						// 0x7BD920 (cpacket.cpp: WARP_INDEX 156)  // NAME 3 agree qwen+sonnet [index]: the packet's Index
+	void Set_Target(ClientObjectClass *target);		// 0x7BD6E0 (the main view's 0x513630 / 0x512400: the target)  // NAME 3 agree qwen+sonnet [target 2 builder]; was Unknown_7BD6E0: what 0x512400 passes
+	void Clear_Paths(bool arg);						// 0x7BCA40 (the main view's slot +0x18): both paths cleared  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7BCA40: never read
 	bool Unknown_7BD980();								// 0x7BD980: the warp path is built
-	const NavigationListClass &Unknown_7BD960();		// 0x7BD960
+	const NavigationListClass &Get_Target_Path();		// 0x7BD960	// NAME 3 agree qwen+sonnet; was Unknown_7BD960
 	void Unknown_7BCA70(GutterRadarClass *object, StarmapPIPClass *arg, const RefCountPtr<RefCountClass> &scene);	// 0x7BCA70 (the main view's 0x512A00, every frame)  // NAME 2 [object, arg, scene]: the gutter, the starmap, the scene
 
 	ClientObjectClass *Get_Next_Starmap_Object();				// 0x7BD4C0: the next object on the starmap after the target	// NAME 3 agree qwen+sonnet; was Unknown_7BD4C0
@@ -66,7 +66,7 @@ public:
 	float ScanRange;									// +0x44 (the avatar's aux field)  // NAME 3 agree qwen+sonnet: what it holds
 	int GutterCount;									// +0x48  // NAME 2: what it holds
 	bool Unknown4C;										// +0x4C: the mouse is on the starmap
-	bool Unknown4D;										// +0x4D: names of the objects under the mouse ('/art name', 0x74ABC0)
+	bool ShowObjectNames;										// +0x4D: names of the objects under the mouse ('/art name', 0x74ABC0)	// NAME 3 agree qwen+sonnet; was Unknown4D
 };
 
 #endif //__RADAR_SYSTEM_H
