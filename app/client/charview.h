@@ -96,7 +96,9 @@ public:
 	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
-#ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
+#ifdef __CHARVIEW_AVSEL_MEMBERS	// ui_avsel.cpp and ui_avatr.cpp only: other files' declaration counts move sclient.cpp's SEND_SYMBOL_PAD window (workflow.md 3.4), so they do not see these
+	AvatarClass *Peek_Unknown194() { return(AvatarRObj); }	// (ui_avatr.cpp reads +0x194 through it)  // NAME 1: neutral (D10)
+	void Set_Unknown1CD(bool on) { Unknown1CC[1] = on; }	// (ui_avatr.cpp's 0x554E80 sets +0x1CD through it: the client's eax)  // NAME 1 [Set_Unknown1CD, on]: neutral (D10)
 	LayerClass *Get_Layer() { return(Unknown070); }	// (ui_avsel.cpp's 0x55E370 reads +0x70 through it)  // NAME 3 agree qwen+sonnet; was Get_Unknown070: neutral (D10)
 	EnvMapManagerClass *Get_Unknown3A4() { return(EnvironmentMapManager); }	// (ui_avsel.cpp's 0x55E370 reads +0x3A4 through it)  // NAME 1: neutral (D10)
 	void Set_Avatar_Description(AvatarDescriptionClass desc);			// 0x5594B0 (+0x88 = desc, by value; out of line in ui_avatr.cpp, ui_avsel.cpp calls it)  // NAME 1 [desc]: neutral  // NAME 5: thunk order probable, binary.md 5.11

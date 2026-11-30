@@ -5,7 +5,9 @@
 **
 **	EnvMapManagerClass: the environment maps (0x24 bytes): SpaceClientClass +0x1338 and CharacterViewClass
 **	+0x3A4 make one and Load 'envmaps.ini' into it; 0x760770 builds the reflection textures from it.
-**	sclient.cpp, charview.cpp and scriptedmovie.cpp still declare their own views of it (same layout).
+**	charview.cpp, scriptedmovie.cpp, ui_avatr.cpp, ui_class.cpp and ui_login.cpp include this header; sclient.cpp still
+**	declares its own view (same layout). The destructors are implicit: 0x67D360 (Unknown67D360Class) and 0x679820
+**	(EnvMapManagerClass, emitted in charview.cpp) are their out-of-line copies.
 */
 
 #if defined(_MSC_VER)
