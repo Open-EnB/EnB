@@ -320,6 +320,22 @@
    "moved_to": null,
    "decision": "D293",
    "note": "RegistrationInterface::Unknown_5F3770: I4a (audit item #2) adds String_To_Value(Vector3) to strconv_lib.h and the seven missing 0xB08C90-0xB08CC4 flag declarations to textgadg.h, both reached by ui_registration.cpp; explain.py: relocation (ours references Create_Get 0x6A25B0, the client 0x57B6B0: which identical instance the tie-break credits). Regain: one round (declarations included in place of each copy, lines kept)."
+  },
+  {
+   "address": "0x812390",
+   "lib": "app",
+   "file": "shiputils",
+   "moved_to": null,
+   "decision": "D293",
+   "note": "Lost in the full verify after wt/i5's header changes (ui_proc.h, slot / font / packet copies to their headers), though shiputils.cpp includes none of them: EXACT when shiputils.cpp is compiled alone (appfile.py match, same tree). A cross-TU tie-break inside one cl.exe process (audit item #1, run 2026-11-29 D1). Lost until regained."
+  },
+  {
+   "address": "0x6A7C00",
+   "lib": "app",
+   "file": "slot_data_render",
+   "moved_to": null,
+   "decision": "D293",
+   "note": "Include-order sensitive (wt/i6 regained it by including slot_data.h first); lost in the i5 + i2 batch, whose header moves (ui_proc.h, formula_entry.h, owner headers) change what earlier TUs and this one see. Symbol-table tie-break, audit item #1. Lost until regained."
   }
  ]
 }
