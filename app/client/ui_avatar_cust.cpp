@@ -179,9 +179,9 @@
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58)
 #include "unknown_signalbase.h"
 
-// money.cpp's comparisons (cdecl, not rebuilt)
-bool operator==(const MoneyClass &a, const MoneyClass &b);	// 0x4F0600  // NAME 1 [a, b]: neutral
-bool operator>=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0740  // NAME 1 [a, b]: neutral
+#include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
+
+
 
 // The window's buttons and their texts (0xB7A324: 40 entries, the gadgets' order at +0x1CC / +0x204 / +0x240; the
 // metal models' buttons are their bones, 0x550A10)

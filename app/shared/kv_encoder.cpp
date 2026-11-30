@@ -5,11 +5,11 @@
 
 #include "observer.h"
 
-// strconv_lib.cpp's conversions of the wwmath types
-char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750
-bool String_To_Value(const char *text, Vector3 *value);					// 0x4A3810
-char *Value_To_String(char *buf, int size, const Matrix3D &value);		// 0x4A3850
-bool String_To_Value(const char *text, Matrix3D *value);					// 0x4A3990
+// strconv_lib.cpp's conversions of the wwmath types are strconv_lib.h's; their pairs' type names
+
+
+
+
 inline const char *Type_Name(Vector3 *) { return "Vector3"; }
 inline const char *Type_Name(Matrix3D *) { return "Matrix3D"; }
 

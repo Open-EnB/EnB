@@ -7,11 +7,11 @@
 // (lines 7-64 hold the rest of the client's file, not rebuilt yet: the asserts below are on the
 // client's lines 69 and 86)
 
-// money.cpp's (not rebuilt), declared here only: in money.h / strconv_lib.h any new declaration moves
-// aux_roots.cpp's inline budget (six of its functions, TK5); the comparisons are free functions
+// money.cpp's free comparisons: money_operators.h (not money.h: a declaration there moves co.cpp's aux pad)
+
 #include "..\strconv_lib.h"
-bool operator==(const MoneyClass &a, const MoneyClass &b);	// 0x4F0600
-bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640 (MoneyClass's member != stands in elsewhere)
+#include "..\money_operators.h"	// == 0x4F0600, != 0x4F0640 (MoneyClass's member != stands in elsewhere)
+
 
 // The pair's type name passes the value (0x4A7600, as the guild rank's 0x708240) and its change test
 // calls money.cpp's != (0x4A7670); Set_Value tests money.cpp's == (0x4A7150, inlined in the accessor's

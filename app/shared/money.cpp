@@ -6,7 +6,7 @@
 #include "g_assert.h"
 #define __MONEY_MEMBERS
 #include "money.h"
-
+#include "money_operators.h"
 #include "unknown_4a1590.h"
 #include "unknown_4fac20.h"
 #include "unknown_8b4560.h"

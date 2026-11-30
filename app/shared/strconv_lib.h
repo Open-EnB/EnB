@@ -8,8 +8,8 @@
 **	type: bool "true"/"false", parsing true/on/yes/1 and false/off/no/0; float and double "%f" / atof;
 **	char, unsigned char, int, short, long, unsigned long, unsigned int through sprintf / sscanf;
 **	std::string) and strconv_lib.cpp's (0x4A3750-0x4A3AB0: Vector3, Matrix3D, __int64).
-**	Only the ones the key/value pairs share are declared here; the others where they are used (a new
-**	declaration here moves aux_roots.cpp's SYMBOL_PAD window, workflow.md 3.3). The names are
+**	The ones other files call are declared here, each once (a declaration here counts in co.cpp's aux
+**	pad, workflow.md 3.4: the char, Vector3 and Matrix3D ones came in 2026-11-30). The names are
 **	guesses (D10).
 */
 
@@ -34,6 +34,15 @@ bool String_To_Value(const char *text, unsigned int *value);			// 0x4A35C0 (ssca
 // Vector3's reader (sscanf "%f,%f,%f"), which the effect and relationship tables call
 class Vector3;
 bool String_To_Value(const char *text, Vector3 *value);					// 0x4A3810  // NAME 2 [text 2 builder, value 2 builder]: as the pairs'
+
+// The char pair's (unknown_strconv.cpp; avatar_desc.cpp's pairs) and the wwmath writers and Matrix3D reader
+// (strconv_lib.cpp; kv_encoder.cpp's pairs): one declaration each (audit 2026-11-29, item #2)
+class Matrix3D;
+char *Value_To_String(char *buf, int size, char value);					// 0x4A32E0 ("%d")  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+bool String_To_Value(const char *text, char *value);						// 0x4A3310 (sscanf "%d", -128..127)  // NAME 2 builder [text 2, value 1]: as the pairs'
+char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+char *Value_To_String(char *buf, int size, const Matrix3D &value);		// 0x4A3850  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+bool String_To_Value(const char *text, Matrix3D *value);					// 0x4A3990  // NAME 2 builder [text 2, value 1]: as the pairs'
 
 // The money pair's are MoneyClass's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
 // 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)

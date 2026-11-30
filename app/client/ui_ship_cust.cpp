@@ -94,9 +94,9 @@ public:
 // The hull and wing styles' texts (0xB894C0, 0xB894CC)
 static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
 static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
-// money.cpp's comparisons (cdecl, not rebuilt), as ui_avatar_cust.cpp declares them
-bool operator==(const MoneyClass &a, const MoneyClass &b);	// 0x4F0600  // NAME 1 [a, b]: neutral
-bool operator>=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0740  // NAME 1 [a, b]: neutral
+#include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
+
+
 // The client at InterfaceClass +0x40, as ui_avatar_cust.cpp declares it
 class LineDisplayClientClass  // NAME 1: neutral (D10)
 {

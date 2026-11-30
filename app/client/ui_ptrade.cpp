@@ -32,10 +32,10 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
-// money.cpp's arithmetic and comparisons (cdecl, not rebuilt)
-MoneyClass operator+(const MoneyClass &a, const MoneyClass &b);	// 0x4F0500  // NAME 1 [a, b]: neutral
-bool operator>=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0740  // NAME 1 [a, b]: neutral
-bool operator>(const MoneyClass &a, const MoneyClass &b);	// 0x4F0700  // NAME 1 [a, b]: neutral
+#include "..\shared\money_operators.h"	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
+
+
+
 
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
