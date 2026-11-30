@@ -2730,6 +2730,9 @@
 "data:?AssetManager@@3PAVENBAssetManager@@A": [
 "0xBDADC0"
 ],
+"data:?AudioInstance@SoundLibrary@@2PAVWWAudioClass@@A": [
+"0xBDAC68"
+],
 "data:?AvatarDefinitions@AvatarDescriptionClass@@2VINIClass@@A": [
 "0xBE55D8"
 ],
@@ -3494,9 +3497,6 @@
 ],
 "data:?_AllSkills@SkillNamesDatabase@@0V?$vector@PAVSkillNameClass@@V?$allocator@PAVSkillNameClass@@@std@@@std@@A": [
 "0xBE8E28"
-],
-"data:?_Audio@SoundLibrary@@2PAVWWAudioClass@@A": [
-"0xBDAC68"
 ],
 "data:?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB": [
 "0xAE70A4"

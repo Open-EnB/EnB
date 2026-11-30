@@ -402,9 +402,9 @@ public:
 	virtual void Play_2D_Audio(const char *name) { SoundLibrary::Play_2D_Sound(name, 2); }	// 0x4402B0
 	virtual void Stop_Playing_Audio(const char *name) {}	// not in the client's vtable (two slots)
 };
-static SoundLibBridgeClass _Bridge;		// 0xBDAC40  // NAME 2: what it holds
+static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree qwen+sonnet; was _Bridge: what it holds
 
-WWAudioClass *SoundLibrary::_Audio;
+WWAudioClass *SoundLibrary::AudioInstance;
 AudibleSoundClass *SoundLibrary::_CurrentDialog;
 SoundDefClass *SoundLibrary::_NextDialogDef;
 char *SoundLibrary::_NextDialogName;
@@ -413,10 +413,10 @@ bool SoundLibrary::_PlayUndefined;
 
 void SoundLibrary::Init()
 {
-	_Audio = new WWAudioClass;
-	_Audio->Initialize("Software\\Westwood Studios\\Earth and Beyond\\Sound");
-	_Audio->Set_File_Factory(NULL);
-	AnimatedSoundMgrClass::Set_Sound_Library(&_Bridge);
+	AudioInstance = new WWAudioClass;
+	AudioInstance->Initialize("Software\\Westwood Studios\\Earth and Beyond\\Sound");
+	AudioInstance->Set_File_Factory(NULL);
+	AnimatedSoundMgrClass::Set_Sound_Library(&TheSoundLibraryBridge);
 	Init_Definitions();
 }
 
@@ -433,8 +433,8 @@ void SoundLibrary::Init_Definitions()
 
 void SoundLibrary::Shutdown()
 {
-	delete _Audio;
-	_Audio = NULL;
+	delete AudioInstance;
+	AudioInstance = NULL;
 	Free_Definitions();
 }
 
@@ -846,12 +846,12 @@ void SoundLibrary::Load(const char *filename)
 	delete ini;
 }
 
-float SoundLibrary::_DefaultDropOffRadius = 1200.0F;
-float SoundLibrary::_DefaultMaxVolRadius = 400.0F;
-float SoundLibrary::_DefaultPriority = 0.9F;
-float SoundLibrary::_DefaultVolume = 0.8F;
-float SoundLibrary::_DefaultDialogVolume = 0.8F;
-int SoundLibrary::_DefaultMaxInstances = 4;
+float SoundLibrary::_DefaultDropOffRadius = 1200.0F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultMaxVolRadius = 400.0F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultPriority = 0.9F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultVolume = 0.8F;	// NAME 3 agree qwen+sonnet
+float SoundLibrary::_DefaultDialogVolume = 0.8F;	// NAME 3 agree qwen+sonnet
+int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 
 /*
 **	Reconstruction notes

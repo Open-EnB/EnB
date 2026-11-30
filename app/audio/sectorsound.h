@@ -16,24 +16,24 @@ class SectorSoundClass : public AmbientSoundManagerClass  // NAME 2 d24: class-f
 {
 public:
 	// one channel's elevation band (0xC bytes; the vector's insert is 0x43CEA0)
-	struct ElevationStruct  // NAME 2: what it holds
+	struct ElevationBandStruct  // NAME 3 agree qwen+sonnet; was ElevationStruct: what it holds
 	{
-		int Channel;			// +0x00  // NAME 2: what Play_Ambient_Sounds gets
-		float MaxElevation;		// +0x04  // NAME 2: the ini's MaxElevation
-		float MinElevation;		// +0x08: the next lower section's MaxElevation, -9999.0 for the lowest  // NAME 2: what it holds
+		int Channel;			// +0x00  // NAME 3 agree qwen+sonnet: what Play_Ambient_Sounds gets
+		float MaxElevation;		// +0x04  // NAME 3 agree qwen+sonnet: the ini's MaxElevation
+		float MinElevation;		// +0x08: the next lower section's MaxElevation, -9999.0 for the lowest  // NAME 3 agree qwen+sonnet: what it holds
 	};
 
-	SectorSoundClass(unsigned sector);	// 0x43C4A0  // NAME 1 [sector]: what 0x750A70 passes; sectorsounds%d.ini's number
+	SectorSoundClass(unsigned sector);	// 0x43C4A0  // NAME 3 agree qwen+sonnet [sector]: what 0x750A70 passes; sectorsounds%d.ini's number
 	~SectorSoundClass();					// 0x43C560
 	void Reset();							// 0x43C630: the base's Reset, then Load_INI  // NAME 2: as BridgeSoundManagerClass's
 	void Update(int time, float elevation);	// 0x43C660: the channel of elevation's band started when the band changes, then the base's Update  // NAME 2: what it does
 	void Load_INI();						// 0x43C780 ('sectorsounds%d.ini')  // NAME 2: as BridgeSoundManagerClass's
 	void Load_Section(INIClass *ini, const char *section_name, int channel);	// 0x43CB70 (FAIL_IF 'ini == NULL', l.260; section_name is the client's)  // NAME 2: as BridgeSoundManagerClass's
 
-	int CurrentElevation;						// +0x2C: index into Elevations, -1 none  // NAME 2: what it holds
-	std::vector<ElevationStruct> Elevations;	// +0x30  // NAME 2: what it holds
-	unsigned Sector;							// +0x40  // NAME 2: what it holds
-	int FadeOut;								// +0x44: 500  // NAME 2: the ini's FadeOut
+	int CurrentBand;						// +0x2C: index into ElevationBands, -1 none  // NAME 3 agree qwen+sonnet; was CurrentElevation: what it holds
+	std::vector<ElevationBandStruct> ElevationBands;	// +0x30  // NAME 3 agree qwen+sonnet; was Elevations: what it holds
+	unsigned Sector;							// +0x40  // NAME 3 agree qwen+sonnet: what it holds
+	int FadeOut;								// +0x44: 500  // NAME 3 agree qwen+sonnet: the ini's FadeOut
 	float DefaultMinDelay;						// +0x48: 10.0  // NAME 2: the ini's DefaultMinDelay
 	float DefaultMaxDelay;						// +0x4C: 20.0  // NAME 2: the ini's DefaultMaxDelay
 	float DefaultMinPan;						// +0x50: 0.5  // NAME 2: the ini's DefaultMinPan

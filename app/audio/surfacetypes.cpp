@@ -10,7 +10,7 @@
 #include "..\..\ww3d2\w3d_file.h"
 #include "..\..\wwmath\matrix3d.h"
 
-class SoundINIClass : public INIClass		// NAME 1 [SoundINIClass]: an INIClass with its own vtable 0xAE7500 (destructor only)
+class SoundINIClass : public INIClass		// NAME 3 agree qwen+sonnet: an INIClass with its own vtable 0xAE7500 (destructor only)
 {
 public:
 	SoundINIClass(FileClass &file) : INIClass(file) {}
@@ -99,7 +99,7 @@ void Unknown_442870()							// NAME 1 [Unknown_442870]: 0x442870, surfacetypes.c
 
 
 // @0x4428E0
-void Unknown_4428E0(int surfacetype, const Matrix3D &tm)	// NAME 1 [Unknown_4428E0]: 0x4428E0
+void Play_Running_Sound(int surfacetype, const Matrix3D &tm)	// NAME 3 agree qwen+sonnet; was Unknown_4428E0: 0x4428E0
 {
 	if (surfacetype < 0 || surfacetype >= SURFACE_TYPE_MAX) {
 		surfacetype = 0;
@@ -114,7 +114,7 @@ void Unknown_4428E0(int surfacetype, const Matrix3D &tm)	// NAME 1 [Unknown_4428
 
 
 // @0x442930
-void Unknown_442930(int surfacetype, const Matrix3D &tm)	// NAME 1 [Unknown_442930]: 0x442930
+void Play_Walking_Sound(int surfacetype, const Matrix3D &tm)	// NAME 3 agree qwen+sonnet; was Unknown_442930: 0x442930
 {
 	if (surfacetype < 0 || surfacetype >= SURFACE_TYPE_MAX) {
 		surfacetype = 0;

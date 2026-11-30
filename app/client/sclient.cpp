@@ -5757,7 +5757,7 @@ void SpaceClientClass::Render()
 			panel->Unknown_568690(); }
 		LoadingView->Render(true);
 		if (MusicManager) {
-			MusicManager->Update(MusicManagerClass::MUSIC_THEME_WANDER, 0, 0, 8);
+			MusicManager->Update(MusicManagerClass::MUSIC_TYPE_WANDER, 0, 0, 8);
 			SoundLibrary::On_Frame_Update();
 		}
 		if (SectorSound) {

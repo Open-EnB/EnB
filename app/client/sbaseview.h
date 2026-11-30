@@ -362,7 +362,7 @@ struct SBaseViewChannelStruct	// NAME 1: neutral (D10)
 	float Frame;	// +0x0C  // NAME 2: what it holds
 	bool Backward;	// +0x10: played from the last frame down  // NAME 2: what it does
 };
-#include "..\audio\starbasesound.h"	// StarbaseSoundClass: the starbase view's +0x1F4 (0x4C bytes: the view is 0x240, SClient 0x74B680)
+#include "..\audio\starbasesound.h"	// StarbaseSoundManagerClass: the starbase view's +0x1F4 (0x4C bytes: the view is 0x240, SClient 0x74B680)
 
 
 
@@ -477,7 +477,7 @@ public:
 	Vector3 Unknown1D4;	// +0x1D4 (six zero dwords: as two Vector3s the constructor stores them before the +0x1F4 call, as the client)  // NAME 1 [Unknown1D4]: neutral; the type from the store order only
 	Vector3 Unknown1E0;	// +0x1E0  // NAME 1 [Unknown1E0]: neutral; as Unknown1D4
 	bool Unknown1EC; bool Unknown1ED; bool Unknown1EE; bool Unknown1EF; bool Unknown1F0;	// +0x1EC..+0x1F0 (0x6A23E0 / 0x6A2430)
-	StarbaseSoundClass StarbaseSound;	// +0x1F4: the rooms' ambient sounds (0x6A2480 resets it)  // NAME 2: what it holds
+	StarbaseSoundManagerClass StarbaseSound;	// +0x1F4: the rooms' ambient sounds (0x6A2480 resets it)  // NAME 2: what it holds
 };
 
 /*

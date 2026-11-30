@@ -7,10 +7,10 @@
 
 // One piece of music of a theme: music.ini's Component-NN of a [MusicTheme-NNN] section. 0xC bytes (made at
 // MusicThemeClass::Add_Component 0x43C100).
-class MusicComponentClass  // NAME 2 d24: class-from-file (D24) for audio\musiccomponent.cpp
+class MusicComponentClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for audio\musiccomponent.cpp
 {
 public:
-	MusicComponentClass(const char *name, float fade_in, float fade_out);	// 0x4370C0 (G_ASSERT 'name', l.45; the times are seconds)  // NAME 2 [fade_in, fade_out]: the ini's FadeIn-NN, read twice
+	MusicComponentClass(const char *name, float fade_in, float fade_out);	// 0x4370C0 (G_ASSERT 'name', l.45; the times are seconds)  // NAME 3 agree qwen+sonnet [fade_in 2 builder, fade_out 2 builder]: the ini's FadeIn-NN, read twice
 	~MusicComponentClass();					// 0x437140 (G_ASSERT 'ThemeName', l.67)
 
 	char *ThemeName;	// +0x00: nstrdup(name), the sound file's name (WWAudioClass::Create_Sound_Effect gets it)

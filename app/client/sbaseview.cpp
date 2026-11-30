@@ -1671,14 +1671,14 @@ void StarbaseViewClass::Unknown_6A2480()
 // 0x6A24C0: the room's 2-D sounds of section name, then its sounds at model's bones
 void StarbaseViewClass::Unknown_6A24C0(int room, RenderObjClass *model, const char *name)
 {
-	StarbaseSound.Load_Section(room, name);
-	StarbaseSound.Load_Section(room, model, name);
+	StarbaseSound.Load_Room_Sounds(room, name);
+	StarbaseSound.Load_Room_Sounds(room, model, name);
 }
 
 // 0x6A2500: the room's sounds at robj's bones
 void StarbaseViewClass::Unknown_6A2500(int room, RenderObjClass *robj, const char *name)
 {
-	StarbaseSound.Load_Section(room, robj, name);
+	StarbaseSound.Load_Room_Sounds(room, robj, name);
 }
 
 /*

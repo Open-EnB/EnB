@@ -2314,9 +2314,9 @@ void AvatarClass::Unknown_783620(float time)
 				float part = Unknown0CC[i] / last;
 				if ((Unknown238 == 0 && part > 0.1f) || (Unknown238 == 1 && part > 0.6f)) {
 					if (Unknown2F4) {
-						Unknown_4428E0(Unknown23C, Unknown330);
+						Play_Running_Sound(Unknown23C, Unknown330);
 					} else {
-						Unknown_442930(Unknown23C, Unknown330);
+						Play_Walking_Sound(Unknown23C, Unknown330);
 					}
 					Unknown238++;
 					if (Unknown238 == 1 && part > 0.6f) {
@@ -3162,9 +3162,9 @@ void AvatarClass::Unknown_7862D0()
 void AvatarClass::Play_Footstep_Sound()
 {
 	if (Unknown2F4) {
-		Unknown_4428E0(Unknown23C, Unknown330);
+		Play_Running_Sound(Unknown23C, Unknown330);
 	} else {
-		Unknown_442930(Unknown23C, Unknown330);
+		Play_Walking_Sound(Unknown23C, Unknown330);
 	}
 }
 

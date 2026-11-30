@@ -11,8 +11,8 @@ extern RandomClass Unknown_BDBB84;	// NAME 1 [Unknown_BDBB84]: neutral (D10), as
 MusicListClass::MusicListClass() :
 	CurrentComponent(0),
 	Music(NULL),
-	FadingOut(false),
-	FadingIn(false),
+	IsFadingOut(false),
+	IsFadingIn(false),
 	LastTheme(NULL),
 	Looping(false)
 {
@@ -92,7 +92,7 @@ MusicListClass::~MusicListClass()
 
 
 // @0x437920
-void MusicListClass::Add_Theme(MusicThemeClass *musictheme)
+void MusicListClass::Queue_Random_Component(MusicThemeClass *musictheme)
 {
 	FAIL_IF(musictheme == NULL) return;
 	G_ASSERT(musictheme->Get_Num_Components());
@@ -138,7 +138,7 @@ void MusicListClass::Add_Theme(MusicThemeClass *musictheme)
 int MusicListClass::Update(int fade_in)
 {
 	if (Music != NULL && Music->Is_Playing()) {
-		Update_Fade_Out();
+		Check_Fade_Out();
 		return 0;
 	}
 	if (Music == NULL && Themes.size() == 0) {
@@ -169,7 +169,7 @@ int MusicListClass::Update(int fade_in)
 		Music->Set_Volume(1.0f);
 		if (CurrentComponent == 0) {
 			Music->Fade_In((int)theme[0]->FadeIn);
-		} else if (FadingIn == true) {
+		} else if (IsFadingIn == true) {
 			Music->Fade_In(fade_in);
 		}
 		CurrentComponent++;
@@ -188,16 +188,16 @@ int MusicListClass::Update(int fade_in)
 }
 
 // @0x438070
-void MusicListClass::Update_Fade_Out()
+void MusicListClass::Check_Fade_Out()
 {
 	if (Music != NULL) {
 		ThemeType theme = Themes.front();
-		if (!FadingOut && CurrentComponent == theme.size()) {
+		if (!IsFadingOut && CurrentComponent == theme.size()) {
 			int time = (int)theme[CurrentComponent - 1]->FadeOut;
 			int start = Music->Get_Duration() - time;
 			int position = Music->Get_Play_Position();
 			if (position >= start) {
-				FadingOut = true;
+				IsFadingOut = true;
 				Music->Fade_Out(time);
 			}
 		}
@@ -211,8 +211,8 @@ void MusicListClass::Stop()
 		Music->Stop(true);
 		Music->Release_Ref();
 		Music = NULL;
-		FadingOut = false;
-		FadingIn = false;
+		IsFadingOut = false;
+		IsFadingIn = false;
 	}
 }
 
@@ -237,7 +237,7 @@ void MusicListClass::Fade_In(int time)
 {
 	if (Music != NULL) {
 		Music->Fade_In(time);
-		FadingIn = true;
+		IsFadingIn = true;
 	}
 }
 
@@ -371,7 +371,7 @@ Reconstruction notes:
 musiclist.cpp holds MusicListClass, the play list of one kind of music (MusicManagerClass holds five at +0x50). It is
 an object of its own, 0x437180-0x439C40 (MusicListClass's functions to 0x438800, then the deque's and vector's
 instances), linked right before musicmanager.cpp's 0x439E40 by name. Evidence: musicmanager.cpp calls Reset 0x438460,
-Fade_Out 0x438230, Fade_In 0x438430 (31 bytes), Add_Theme 0x437920 and Get_Current_Name 0x438800 out of line
+Fade_Out 0x438230, Fade_In 0x438430 (31 bytes), Queue_Random_Component 0x437920 and Get_Current_Name 0x438800 out of line
 (0x43A040, 0x43ACE0, 0x43AD70, 0x43B860, 0x43B190), where /Ob2 inlines them in one translation unit: built through an
 `#include "musiclist.cpp"` in musicmanager.cpp they went inline and those five musicmanager.cpp functions stopped
 matching. musiclist.cpp's literals lie before musicmanager.cpp's in .data (0xB6EFB8-0xB6F080, then 'music.ini'

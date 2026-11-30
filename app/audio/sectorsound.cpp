@@ -8,7 +8,7 @@
 // @0x43C4A0
 SectorSoundClass::SectorSoundClass(unsigned sector) :
 	AmbientSoundManagerClass(0),
-	CurrentElevation(-1),
+	CurrentBand(-1),
 	Sector(sector)
 {
 	FadeOut = 500;
@@ -23,7 +23,7 @@ SectorSoundClass::SectorSoundClass(unsigned sector) :
 SectorSoundClass::~SectorSoundClass()
 {
 	AmbientSoundManagerClass::Reset();
-	Elevations.clear();
+	ElevationBands.clear();
 }
 
 // @0x43C630
@@ -36,17 +36,17 @@ void SectorSoundClass::Reset()
 // @0x43C660
 void SectorSoundClass::Update(int time, float elevation)
 {
-	if (Elevations.size() != 0) {
-		if (CurrentElevation == -1 || elevation > Elevations[CurrentElevation].MaxElevation || elevation < Elevations[CurrentElevation].MinElevation) {
-			for (unsigned index = 0; index < Elevations.size(); index++) {
-				if (elevation >= Elevations[index].MinElevation && elevation <= Elevations[index].MaxElevation) {
-					CurrentElevation = index;
-					Play_Ambient_Sounds(Elevations[index].Channel, FadeOut, time);
+	if (ElevationBands.size() != 0) {
+		if (CurrentBand == -1 || elevation > ElevationBands[CurrentBand].MaxElevation || elevation < ElevationBands[CurrentBand].MinElevation) {
+			for (unsigned index = 0; index < ElevationBands.size(); index++) {
+				if (elevation >= ElevationBands[index].MinElevation && elevation <= ElevationBands[index].MaxElevation) {
+					CurrentBand = index;
+					Play_Ambient_Sounds(ElevationBands[index].Channel, FadeOut, time);
 					break;
 				}
 			}
 		}
-		if (CurrentElevation != -1) {
+		if (CurrentBand != -1) {
 			AmbientSoundManagerClass::Update(time);
 		}
 	}
@@ -56,8 +56,8 @@ void SectorSoundClass::Update(int time, float elevation)
 // NOT EXACT: register-only (explain.py, same length, 0.76): the frame is the client's since num_channels == 0 returns (D252); the client loads 'this' for Load_Section before the pushes and &ini into eax
 void SectorSoundClass::Load_INI()
 {
-	CurrentElevation = -1;
-	Elevations.clear();
+	CurrentBand = -1;
+	ElevationBands.clear();
 	INIClass ini;
 	char filename[128];
 	sprintf(filename, "sectorsounds%d.ini", Sector);
@@ -90,22 +90,22 @@ void SectorSoundClass::Load_INI()
 		float max_elevation = ini.Get_Float(section_name, "MaxElevation", -9999.999f);
 		if (max_elevation != -9999.999f) {
 			Load_Section(&ini, section_name, channel);
-			ElevationStruct elevation;
+			ElevationBandStruct elevation;
 			elevation.MaxElevation = max_elevation;
 			elevation.MinElevation = -9999.0f;
 			elevation.Channel = channel;
-			Elevations.push_back(elevation);
+			ElevationBands.push_back(elevation);
 			channel++;
 		}
 	}
-	for (unsigned index = 0; index < Elevations.size(); index++) {
+	for (unsigned index = 0; index < ElevationBands.size(); index++) {
 		float min_elevation = -9999.999f;
-		for (unsigned other = 0; other < Elevations.size(); other++) {
-			if (index != other && Elevations[other].MaxElevation < Elevations[index].MaxElevation && min_elevation < Elevations[other].MaxElevation) {
-				min_elevation = Elevations[other].MaxElevation;
+		for (unsigned other = 0; other < ElevationBands.size(); other++) {
+			if (index != other && ElevationBands[other].MaxElevation < ElevationBands[index].MaxElevation && min_elevation < ElevationBands[other].MaxElevation) {
+				min_elevation = ElevationBands[other].MaxElevation;
 			}
 		}
-		Elevations[index].MinElevation = min_elevation;
+		ElevationBands[index].MinElevation = min_elevation;
 	}
 }
 

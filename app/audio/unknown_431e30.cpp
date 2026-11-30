@@ -14,7 +14,7 @@ Unknown431E30Class::Unknown431E30Class() :
 	Sound(NULL),
 	Track(0),
 	State(1),
-	PlayingState(1),
+	CurrentTrack(1),
 	Paused(false),
 	Sector(0)
 {
@@ -30,7 +30,7 @@ Unknown431E30Class::~Unknown431E30Class()
 		_Instance = NULL;
 	}
 	Tracks.clear();
-	SectorMusic.clear();
+	SectorMusicMap.clear();
 }
 
 // @0x4322B0
@@ -50,7 +50,7 @@ void Unknown431E30Class::Load_INI()
 		ini.Get_String("General", entry, "Destination.MP3", name, sizeof(name));
 		Tracks.push_back(std::string(name));
 	}
-	SectorMusic.clear();
+	SectorMusicMap.clear();
 	int music = 0;
 	while (true) {
 		_snprintf(section, sizeof(section), "Music-%03d", music);
@@ -59,7 +59,7 @@ void Unknown431E30Class::Load_INI()
 		}
 		int sector = ini.Get_Int(section, "Sector", 0);
 		int track = ini.Get_Int(section, "DefaultMusic", 1);
-		SectorMusic[sector] = track; SectorMusic.size();	// a dead read: it sends operator[] (0x433410) out of line, as the client has it (workflow.md 3.1.2, inline budget)
+		SectorMusicMap[sector] = track; SectorMusicMap.size();	// a dead read: it sends operator[] (0x433410) out of line, as the client has it (workflow.md 3.1.2, inline budget)
 		music++;
 	}
 	float volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
@@ -103,7 +103,7 @@ void Unknown431E30Class::Stop()
 		}
 		Sound->Release_Ref();
 		Sound = NULL;
-		PlayingState = 0;
+		CurrentTrack = 0;
 	}
 }
 
@@ -125,7 +125,7 @@ int Unknown431E30Class::Is_Playing()
 }
 
 // @0x4328B0
-// The lookup's const_iterator: the client converts end() through _Hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; the three dead size() reads after the Get_Sector_Music call are budget devices (no bytes, D272) that keep that conversion out of line as the client
+// The lookup's const_iterator: the client converts end() through _Hashtable_const_iterator(const iterator &) 0x432C00, called out of line here; the three dead size() reads after the Get_Default_Music call are budget devices (no bytes, D272) that keep that conversion out of line as the client
 void Unknown431E30Class::Update(bool flag)
 {
 	float volume = WWAudioClass::Get_Instance()->Get_Music_Volume();
@@ -136,11 +136,11 @@ void Unknown431E30Class::Update(bool flag)
 		}
 		if (Sound != NULL) {
 			Stop();
-			PlayingState = MUSIC_PAUSED;
+			CurrentTrack = MUSIC_PAUSED;
 		}
 		return;
 	}
-	if (State != PlayingState) {
+	if (State != CurrentTrack) {
 		if (volume > 0.05) {
 			WWAudioClass::Get_Instance()->Set_Music_Volume(volume - 0.02);
 			return;
@@ -149,11 +149,11 @@ void Unknown431E30Class::Update(bool flag)
 		if (State != 0) {
 			int track = State;
 			if (State == MUSIC_SECTOR) {
-				track = Get_Sector_Music(flag); if (0) { SectorMusic.size(); } if (0) { SectorMusic.size(); } if (0) { SectorMusic.size(); }
+				track = Get_Default_Music(flag); if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }
 			}
 			Play(track, true);
 		}
-		PlayingState = State;
+		CurrentTrack = State;
 		return;
 	}
 	volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
@@ -164,10 +164,10 @@ void Unknown431E30Class::Update(bool flag)
 }
 
 // @0x432B00
-int Unknown431E30Class::Get_Sector_Music(bool flag)
+int Unknown431E30Class::Get_Default_Music(bool flag)
 {
-	std::hash_map<int, int>::const_iterator it = SectorMusic.find(Sector);
-	if (it == SectorMusic.end()) {
+	std::hash_map<int, int>::const_iterator it = SectorMusicMap.find(Sector);
+	if (it == SectorMusicMap.end()) {
 		return flag ? 2 : 1;
 	}
 	return (*it).second;
