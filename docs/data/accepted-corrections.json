@@ -304,6 +304,22 @@
    "moved_to": null,
    "decision": "D203",
    "note": "A near miss (D203): 0x6A1180 holds only while every file compiled before sbaseview.cpp in the one cl process keeps its header text: one added enum constant in a class charview.cpp includes flips its ecx / edx register tie (8 rows at 0x6A1379, frame_count / frame_allocs before the Format pushes). Lost by ui_shipcust.h's Unknown220[3] -> three members, the client's init-order stores at +0x220 / 0x224 / 0x228 that make 0x622180 ShipCustomizeInterface's ctor exact (run 2026-11-27 night, B6x). Regain: a Format form whose registers do not depend on the earlier files."
+  },
+  {
+   "address": "0x53EB00",
+   "lib": "app",
+   "file": "frameint",
+   "moved_to": null,
+   "decision": "D240",
+   "note": "FrameInterfaceClass::Unknown_60: register-only flip from the 2026-11-29 census's thunk-order renames (wt/bb2, 247 slots, NAME 5 thunk: the client's own decorated names hashed onto LINK's thunk order, binary.md 5.11). No row isolable (27 changed headers in the TU); a symbol-table tie-break, audit item #1. Lost until regained."
+  },
+  {
+   "address": "0x812390",
+   "lib": "app",
+   "file": "shiputils",
+   "moved_to": null,
+   "decision": "D240",
+   "note": "shiputils order-only flip from the 2026-11-29 census's thunk-order renames (wt/bb2, NAME 5 thunk, binary.md 5.11); shiputils.cpp's note says it moves with the declarations above it (28 changed headers in the TU). Symbol-table tie-break, audit item #1. Lost until regained."
   }
  ]
 }
