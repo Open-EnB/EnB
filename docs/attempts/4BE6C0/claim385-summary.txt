@@ -1,0 +1,58 @@
+Claim385: MessageFilterClass::Format_Text at0x4BE6C0
+
+Base: 0250483e8c930384d4e97e630fff7f33e03b3f00
+Final source hashes: {"app/shared/message.h": "b84f32c85671852413be79da9b13e4dada90575385de40f559084286b3c2da6f", "app/shared/message_filter.cpp": "be53b2d09203cb66cd3771094b0d04a8a266807ef38fd5671e09749f254d65b4"}
+
+Omitted163-byte formatter uses an ordinary128-byte local char buffer and
+sprintf format S%s`%d`%s`%s`%s. Name is read unconditionally. Modules/Files/
+Prefix use length/get and exactly one ASCII space when empty; existing Type
+is formatted as a signed decimal. Actual getter evaluation order is Prefix,
+Files, Modules, then Type and Name, followed by sprintf and output.set(buffer).
+No new guards, escaping, bounds policy or parsing behavior. All163executable
+bytes,13references and addends, both complete literal payloads, branches and
+ret4 match. Calls resolve to actual Wstring length8B7040/get8B6FC0/set8B7570
+via their real thunks, and CRT sprintfA266DA. No EH state or cleanup applies.
+
+The client has no known direct callers. Its final set returns a char which
+remains in the result register; this does not prove whether the original
+formatter returned void or forwarded char/bit8. The chosen void declaration
+and Wstring& argument are conservative reconstruction choices, the reference
+following the exact companion parser family. No original prototype or name
+is claimed proved. The exact emitted return/register behavior is preserved.
+
+One fresh Terra high worker tested one source form (terra_01);15narrow pairs
+become16, target gained and none lost. All15old graphs unchanged. No repeated,
+compiler-invalid or semantically-invalid source forms. One raw/masked target
+output group. The naming tool first lacked local retail configuration; its
+corrected read-only test was not testable, not a HIT. No other compiles.
+Root integrates the exact worker sources without further edits. Fresh Terra
+xhigh review independently checks actual code,13references, both literals,
+evaluation order, graph preservation and prototype limits. No unmatched target
+remains, so Sol/Astra escalation was unnecessary.
+
+Only a normal nonvirtual declaration and body are added; no layout/vtable or
+existing caller/body change. The header declaration replaces a blank line.
+Current source has no later guarded expressions moved by body insertion; all
+existing assertion/log guards pass. D292tags describe Format_Text, text and
+buffer at2builder. Existing client-key-backed fields stay unchanged. Three
+name candidates were not testable; no speculative score5 or rename. Census
+zero untagged changed declarations, names.py zero malformed tags.
+
+Canonical combined record43148 ->43149, exactly app/message_filter4BE6C0
+gained, none lost; only its ledger shard changes. Precommit matching uses one
+fresh final TU and759unchanged source-hashed app objects, not a fresh full build.
+Independent final object audit and15old file graphs pass; all32269original
+exact app graphs across746TUs unchanged in full context. The final
+committed preflight separately rebuilds1049registered sources and root repeats
+target/preservation checks on those fresh objects. Actual final receipts stay
+in .work/claim-385.
+
+Source-only JSON worker and final-source control records retain actual inputs,
+base/result hashes and lossless edits. Final control is identical, not a second
+hypothesis. Apply edits in reverse offset order against the named base and
+verify hashes. Individual evidence files under64KB; no binary, raw retail
+bytes/listings, captures or install data committed. Scripts accept explicit
+objects/sources/results for reproduction.
+
+Models: gpt-6.1-terra high individual, fresh gpt-6.1-terra xhigh review, Codex
+root integration/naming/independent proof. Accountable: @vessellaj.
