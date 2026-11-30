@@ -21,46 +21,46 @@ class UIMeshClass;
 class LayerClass;
 #include "unknown_671300.h"
 
-// ui_avatr.cpp's pull: a gadget with its pull model (0x10 bytes; the avatar window's +0x160 / +0x16C / +0x180)
-class UIAvatrPullClass	// NAME 1: neutral (D10), as ui_avatr.cpp's
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950
-	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
-	void Unknown_585A80();								// 0x585A80 (the gadget's model and the pull shown)
-	void Hide();								// 0x585AC0 (the gadget's model and the pull hidden)	// NAME 3 agree qwen+sonnet; was Unknown_585AC0
-	void Unknown_585B00(float delta);					// 0x585B00 (+0x0C moved, wrapping in 0 .. 1)  // NAME 3 agree qwen+sonnet [delta]: neutral
+#include "unknown_585920.h"	// UIAvatrPullClass, UIAvatrUnknown2ECStruct
 
-	Unknown_671300Class *Gadget;								// +0x00  // NAME 1: neutral (D10)
-	RenderObjClass *Pull;								// +0x04  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
-	bool Unknown08;										// +0x08
-	float Unknown0C;									// +0x0C (0.5)
-};
 
-// ui_avatr.cpp's choice (its +0x2DC .. +0x2F4; ui_avatar_cust.cpp's +0x368 .. +0x378 are the same class)
-class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10), as ui_avatr.cpp's
-{
-public:
-	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: what ui_avatr.cpp's 0x559900 passes
-	~UIAvatrUnknown2ECStruct();							// 0x585BF0 (ui_avatr.cpp's 0x559F30)
-	void Unknown_585C90();								// 0x585C90 (the next choice, wrapping to 0)
-	void Unknown_585CC0();								// 0x585CC0 (the previous choice, wrapping to +0x20)
-	void Set_Choice(int choice);					// 0x585CF0 (+0x18 set)  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: neutral
-	void Unknown_585D10();								// 0x585D10 (+0x20: how many '%s%02d' models, or '%s%02d.tga' textures, exist)
-	void Enable_Gadgets();								// 0x585F30 (both gadgets' slot +0x40 on)	// NAME 3 agree qwen+sonnet; was Unknown_585F30
-	void Disable_Gadgets();								// 0x585F60 (both gadgets' slot +0x40 off)	// NAME 3 agree qwen+sonnet; was Unknown_585F60
-	void Unknown_585F90();								// 0x585F90 (empty)
-	void Unknown_585FB0();								// 0x585FB0 (empty)
-	GadgetClass *Gadgets[2];							// +0x00 (0x585BF0 destroys them)	// NAME 3 agree qwen+sonnet; was Unknown00
-	RenderObjClass *Unknown08;							// +0x08 (the window's model, referenced)
-	char *Unknown0C;									// +0x0C (the models' name)
-	char *TextureName;									// +0x10 (the textures' name)	// NAME 3 agree qwen+sonnet; was Unknown10
-	char *Unknown14;									// +0x14 (the part: 'HEAD', 'HAIR', 'BEARD', 'FACE', 'TATTOO', ...)
-	int Unknown18;										// +0x18 (the choice)
-	bool TwoDigits;										// +0x1C ('%s%02d00' instead of '%s%02d')	// NAME 3 agree qwen+sonnet; was Unknown1C
-	int MaxChoice;										// +0x20 (the last choice)	// NAME 3 agree qwen+sonnet; was Unknown20
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Interim placement (D137)
 // @0x585920

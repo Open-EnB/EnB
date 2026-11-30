@@ -77,20 +77,20 @@ class UIMeshClass;
 
 
 
-// The colour palette and its pull (0x10 bytes, constructor 0x585920), as far as this file reads it (ui_shipcust.cpp's
-// UIAvatrPullClass, as unknown_585920.cpp declares it)
-class UIAvatrPullClass	// NAME 1: neutral (D10), as ui_avatr.cpp's
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950
-	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
+#include "unknown_585920.h"	// UIAvatrPullClass: the colour palette and its pull (0x10 bytes, constructor 0x585920)
 
-	Unknown_671300Class *Gadget;					// +0x00  // NAME 3 agree qwen+sonnet: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('PULL_COLOR')  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
-	bool Unknown08;										// +0x08 (dragging)
-	float Unknown0C;									// +0x0C (0.5)
-};
+
+
+
+
+
+
+
+
+
+
+
+
 // The hull and wing styles' texts (0xB894C0, 0xB894CC)
 static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
 static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)

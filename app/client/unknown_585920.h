@@ -31,7 +31,7 @@ public:
 		Pull->Set_Hidden(!on);
 	}
 
-	Unknown_671300Class *Gadget;								// +0x00  // NAME 1: neutral (D10)
+	Unknown_671300Class *Gadget;								// +0x00  // NAME 3 agree qwen+sonnet: neutral (D10), ui_ship_cust.cpp's copy's score
 	RenderObjClass *Pull;								// +0x04  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
 	bool Unknown08;										// +0x08 (dragged)	// NAME 1 neutral
 	float Unknown0C;									// +0x0C (0.5)	// NAME 1 neutral
