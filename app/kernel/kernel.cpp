@@ -18,8 +18,8 @@
 #include "ww3d.h"			// WW3D::Unknown_Restore_Device (0x9179D0): the device check
 #include <string>	// the client object ends with <string>'s guard 0x4441B0 (CRT entry 16)
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
-bool Unknown_42EA80(KernelEventClass *event);	// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp)
-void Unknown_42E8A0(KernelEventClass *event);	// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp)
+#include "..\input\input.h"	// Unknown_42EA80 / Unknown_42E8A0 (input.cpp): the input queue
+
 
 KernelClass *KernelClass::Instance = NULL;
 

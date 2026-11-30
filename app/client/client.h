@@ -120,7 +120,7 @@ public:
 	virtual unsigned Set_Avatar_ID(unsigned id);		// +0x24 0x728010: returns the previous id  // NAME 2: what it does (D131: sets AvatarID, D123; sends the DEBUG packet)
 	virtual ClientObjectClass *Get_Avatar() { return(Find_Object(AvatarID)); }	// +0x28 0x726940 (D123)  // NAME 2: what it does
 	virtual unsigned Set_Ship_ID(unsigned id) { unsigned old = ShipID; ShipID = id; return(old); }	// +0x2C 0x726A00  // NAME 3 agree qwen+sonnet: what it does (Get_Ship's id)
-	virtual ClientObjectClass *Get_Ship() { return(Find_Object(ShipID)); }	// +0x30 0x726A30  // NAME 2: client.cpp's FAIL_IF '!ship' on its result
+	virtual ClientObjectClass *Get_Ship() { return(Find_Object(ShipID)); }	// +0x30 0x726A30  // NAME 5 thunk probable; the windows' copy said Get_Player_Ship (NAME 3): client.cpp's FAIL_IF '!ship' on its result
 	virtual bool Handle_Command(const char *text);			// +0x34 0x7281F0: false (SpaceClientClass 0x74ABC0: the chat line's commands)  // NAME 5 thunk [text 3 agree]: SpaceClientClass's / thunk order probable, binary.md 5.11
 	virtual bool Toggle_Debug_Mode(int unused);			// +0x38 0x728210 (ret 4: an argument it ignores)  // NAME 2: what it does  // NAME 1 [unused]: never read
 	virtual void Set_Debug_Mode(bool on);				// +0x3C 0x728240 (SpaceClientClass's override logs 'Debug mode turned %s.')  // NAME 2: what it does

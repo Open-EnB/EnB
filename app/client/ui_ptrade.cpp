@@ -37,7 +37,7 @@
 
 
 
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
+
 
 #include "avatar.h"	// CharacterViewAvatarClass: what SClient 0x74C7B0 returns (its ~RefCountPtr 0x53CF80 is the unwind funclets' jmp; Desc at +0xF8)
 

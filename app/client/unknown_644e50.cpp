@@ -51,12 +51,12 @@
 
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
+
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
+#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
 
-bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
+
 
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
@@ -92,7 +92,7 @@ public:
 #include "coltest.h"
 #include "random.h"
 // (ui_starbase.cpp's auxdata.h left out: the client's object opens with no _PermStringInit)
-extern RandomClass TheRandom; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random, TheRandom]; was Unknown_BDBB84: 0xBDB1C0, as camctrl_dock.cpp's / was Unknown_BDB1C0
+#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 // What 0x634140 news for the starbase interface's +0xB8: UIStarbaseGadget6B6050Class (0x44 bytes, constructor 0x6B6050,
 // table 0xAFE174), in its own file unknown_6b6050.cpp (the client's object sits between viewbttn.cpp and wnd_file.cpp)

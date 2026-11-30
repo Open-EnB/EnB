@@ -259,8 +259,8 @@ HAND_TYPES = {
     0xB00A00: (None, r'''// leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
 #include "vector3.h"
 inline const char *Type_Name(Vector3 *) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0
-char *Value_To_String(char *buf, int size, const Vector3 &value);	// 0x4A3750 (strconv_lib.cpp)
-bool String_To_Value(const char *text, Vector3 *value);	// 0x4A3810 (strconv_lib.cpp)
+// its writer and reader are strconv_lib.h's (strconv_lib.cpp 0x4A3750 Value_To_String,
+// 0x4A3810 String_To_Value)
 '''),
     0xB00A58: (None, r'''#include "..\common\guild_defs.h"	// GuildRankType (KVPair vtable 0xB01AF4, leaf vtable 0xB00A58), its Type_Name 0x83D8B0 and converters 0x83D7D0 / 0x83D860
 

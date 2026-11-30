@@ -51,12 +51,12 @@
 
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
+
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
-void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
+#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
 
-bool Unknown_42EC60(int key, int arg);		// 0x42EC60 (input.cpp: a button or key down)  // NAME 1 [button, arg]: neutral
+
 
 
 // The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
@@ -600,7 +600,7 @@ void StarbaseInterface::Unknown_641B70()
 #include "random.h"
 #include "aux_group.h"
 #include "..\shared\auxdata\auxdata.h"
-extern RandomClass TheRandom; extern Random4Class The_Camera_Random;	// NAME 3 agree qwen+sonnet [The_Camera_Random, TheRandom]; was Unknown_BDBB84: 0xBDB1C0, as camctrl_dock.cpp's / was Unknown_BDB1C0
+#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)
 static const char *Unknown_B8A8B0[10] = { "terren_space_ship_dock_1.wav", "jenquai_space_ship_dock_1.wav", "progen_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav", "terren_space_ship_dock_1.wav" };	// NAME 1: neutral (D10)
 static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jenquai_space_ship_undock_1.wav", "progen_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav", "terren_space_ship_undock_1.wav" };	// NAME 1: neutral (D10): the undocking sounds (0x638500)
@@ -4037,7 +4037,7 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 
 
 static inline void Unknown_Set_2F4(FontSys *font, float value) { font->Unknown2F4[0] = value; font->Unknown4C5 = false; }	// (inline setter for FontSys::Unknown2F4[0] + Unknown4C5, as fontsys.h's Set_Alpha: keeps the FontSys * in eax across both stores in 0x63F490)  // NAME 1: neutral (D10)
-void Unknown_585FD0(CameraClass *camera, const Vector3 &point, Vector3 *screen);	// 0x585FD0 (cdecl: a point to the screen, z < 0 in front)  // NAME 1 [camera, point, screen]: neutral
+#include "unknown_585920.h"	// Unknown_585FD0: a point to the screen (cdecl)
 // (0.0f stored to [2][3] in both branches of screen.Z < 0.0f so VC6 keeps 0.0f on x87; WWMath::Min(2.0f, 25.0f/distance))
 // 0x63F490 (0x63AC60: an avatar's name tags put on the screen above its 'ROOTTRANSFORM' bone, sized by its distance from
 // the camera (25 / distance, at most 2), hidden when it is too far or the room's model is between them)

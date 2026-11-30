@@ -22,7 +22,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 
 
 

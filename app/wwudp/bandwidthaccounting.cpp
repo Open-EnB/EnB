@@ -25,8 +25,8 @@
 // the file and line, the column and row, then printf's. Not rebuilt: the program defines it.
 // (This block keeps the six lines the stand-in class took: the calls sit on the client's lines, D25.)
 //
-void Message_Stat(const char *window, const char *sender, const char *file, int line, int x, int y,
-	const char *format, ...);	// NAME 5 [Message_Stat]: the client's WWPROFILE("Message_Stat") label (D198)
+#include "..\shared\message.h"	// Message_Stat: the client's WWPROFILE label (D198)
+
 
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
 

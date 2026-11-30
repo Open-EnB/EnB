@@ -7,11 +7,11 @@
 #include "wwmemlog.h"
 #include "..\shared\g_assert.h"
 #include "dbgmgr.h"
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC000 (message.h)
-void Message_Warn(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC130 (message.h)
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (message.h)
+#include "..\shared\message.h"	// Message_Info / Message_Warn / Message_Error 0x4BC000 / 0x4BC130 / 0x4BC260
+
+
 #include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds, the aux-data clock 0x4A3B40
-void Unknown_509C40(int type, const char *buf);	// NAME 1 [Unknown_509C40]: the log's output (WWDebug's handler 0x509C10 and the print forms)
+
 
 struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x5C bytes (44 to a deque block of 0xFD0)
 	char Name[80];				// +0x00 Begin_Step's text

@@ -12,7 +12,7 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 
 
 

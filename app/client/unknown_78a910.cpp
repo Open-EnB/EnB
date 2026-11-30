@@ -14,7 +14,7 @@
 #include "matrix3d.h"
 #include "random.h"
 
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
+#include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84
 
 static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// NAME 1 [Unknown_B9D55C]: neutral (D10): this object's own copy of avatar.cpp's 0xB9CD28
 

@@ -105,9 +105,9 @@ class SectorSoundClass;		// audio\sectorsound.h: what SpaceClientClass +0x1330 p
 class ProjDecalManagerClass;		// NAME 2 d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector)
 class AvatarClass;	// avatar.h: the values of SpaceClientClass +0x1394 (0x77B870's 0x384 bytes)
 
-// fontdatabase.h's FontStringFilesClass at 0xBE67BC (P-H12-3: its callers include fontdatabase.h)
-class FontStringFilesClass;
-extern FontStringFilesClass *Unknown_BE67BC;		// NAME 1: neutral (D10); fontdatabase.h declares it too
+
+
+
 class AvatarDescriptionClass;				// avatar_desc.h
 struct GuildRankNameStruct;			// pkguildranknamesrequestclient.h
 

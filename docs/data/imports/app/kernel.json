@@ -5,6 +5,7 @@
  "expected": {},
  "in_tree": [
   "0x42B320",
+  "0x42F250",
   "0x443020",
   "0x443050",
   "0x443070",
@@ -55,6 +56,7 @@
  "name": "kernel/kernel.cpp",
  "shared": [
   "0x42B320",
+  "0x42F250",
   "0x444160"
  ],
  "short_known": [

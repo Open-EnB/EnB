@@ -27,8 +27,8 @@
 
 
 #include "..\shared\auth_product.h"
-extern unsigned int Unknown_BE5F34;		// (gadget.cpp's: the event mask)
-extern KernelEventClass Unknown_BE5EB0;	// (gadget.cpp's: the last event)
+
+
 static DurationClass UIScanInterruptDelay(2000);	// 0xBE5E10 (its initialiser 0x60D7D0): how long the threat's interrupt message stays  // NAME 1: neutral (D10)
 // 0xB8892C (the two target buttons, ids 6 and 7)
 static const char *UIScanButtonNames[] = {	// NAME 2: what it holds

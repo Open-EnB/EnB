@@ -39,7 +39,7 @@
 
 
 
-extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
 #include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
