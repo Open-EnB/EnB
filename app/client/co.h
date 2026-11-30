@@ -67,15 +67,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 
 
 
-// co.cpp's +0x8C object (the destructor deletes it through its slot +0x00)
-class Unknown8CClass								// NAME 1: neutral (D10)
-{
-public:
-	Unknown8CClass();								// 0x73FA60 (not rebuilt; 0x6F5090 news the object, 0x1C bytes)
-	virtual ~Unknown8CClass();
-
-	char Unknown04[0x1C - 0x04];					// +0x04
-};
+#include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 // co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
 // 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with

@@ -39,16 +39,7 @@ class INIClass;
 class UnaryEffectClass;
 class BinaryEffectClass;
 
-#ifndef CLIENT_H	// client.h, included first, declares it
-// An object watcher: the base with only a virtual destructor (vtable 0xAF0DD0, its deleting destructor 0x57DBC0 first emitted
-// in ui_cpit.cpp; influence.h's record has the same base)
-class UnknownAF0DD0Class	// NAME 1: neutral (D10)
-{
-public:
-	virtual ~UnknownAF0DD0Class() {}
-	void Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, ClientObjectClass *object);	// 0x73FDB0 (the node out of its list, then into the object's (0x6F5090) with this as its value)  // NAME 1 [node, object]: what the effects pass
-};
-#endif
+#include "unknown_73fa60.h"	// UnknownAF0DD0Class, the effects' base
 
 class EffectClass : public UnknownAF0DD0Class  // NAME 5: thunk order A, binary.md 5.11
 {

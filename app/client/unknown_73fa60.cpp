@@ -2,28 +2,28 @@
 #include <stdlib.h>
 #include "..\..\wwlib\listnode.h"
 #include <string>	// the client object ends with <string>'s guard 0x73FE70 (CRT entry 588)
-class ClientObjectClass;
+#include "unknown_73fa60.h"
+#include "co.h"	// ClientObjectClass::Unknown_6F5090 (the +0x8C list)
 
-class UnknownAF0DD0Class								// NAME 1: neutral (D10), vtable 0xAF0DD0
-{
-public:
-	virtual ~UnknownAF0DD0Class() {}
-	virtual void Unknown_04(int node) = 0;				// +0x04 (_purecall in 0xAF0DD0)  // NAME 3 agree qwen+sonnet [node]; was arg: neutral
-	void Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, ClientObjectClass *object);	// 0x73FDB0  // NAME 1 [node, object]: neutral
-};
 
-class Unknown8CClass : public GenericList				// NAME 1: neutral (D10), co.h +0x8C list (vtable 0xB03194)
-{
-public:
-	Unknown8CClass();									// 0x73FA60
-	virtual ~Unknown8CClass();							// 0x73FB20 (scalar deleting dtor 0x73FAF0)
-};
 
-class ClientObjectClass
-{
-public:
-	Unknown8CClass *Unknown_6F5090();					// co.cpp's +0x8C accessor (0x6F5090)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Unknown8CClass::Unknown8CClass()
 {
