@@ -16,14 +16,14 @@
 #include "local_interface_sort.h"
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_inv.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18
-};
+#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
+
+
+
+
+
+
 #include "..\shared\auth_product.h"
 #include "drag_slot_data.h"	// SlotDragClass (+0xA0)
 
@@ -71,7 +71,7 @@ public:
 // slot_data_render.cpp's factory, as it declares itself
 class Unknown6A90A0Interface;
 SlotDataRenderClass *Unknown_6A90A0(int kind, Unknown6A90A0Interface *iface, RenderObjClass *robj);	// 0x6A90A0  // NAME 1 [kind, iface, robj]: as slot_data_render.cpp's
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (as avatar.cpp declares it)  // NAME 1: neutral (D10)
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
 // What a button's render's slot +0x18 answers, as 0x62F620 writes it
 struct SlotDataRenderUnknown18Struct	// NAME 1: neutral (D10)

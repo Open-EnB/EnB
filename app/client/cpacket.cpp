@@ -91,7 +91,7 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 
 
-extern SoundManagerClass *TheSoundManager;	// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
+
 
 // the per-object records of navigation_data.cpp, the gutter data and the emote data (co_data.h's
 // Get_Navigation_Data, Get_Gutter_Data, Get_Emote_Data); the gutter data's declared as far as the handlers call it
@@ -289,9 +289,9 @@ bool CreatePacketClass::Process_Packet(void *instance)
 
 
 // co_player_relationship.cpp's handlers of the relationship packets (cdecl)
-void Unknown_70CC40(SpaceClientClass *sclient, PlayerObjectRelationshipPacket *packet);	// 0x70CC40 (RELATIONSHIP 137)  // NAME 1 [sclient, packet]: what the handler passes
-void Unknown_70CC90(SpaceClientClass *sclient, PlayerObjectReactionUpdatePacket *packet);	// 0x70CC90 (138)  // NAME 1 [sclient, packet]: what the handler passes
-void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePacket *packet);	// 0x70CD50 (ATTACKER_UPDATES 139)  // NAME 1 [sclient, packet]: what the handler passes
+#include "co_player_relationship.h"	// co_player_relationship.cpp's handlers (cdecl): Unknown_70CC40 (137), Unknown_70CC90 (138), Unknown_70CD50 (139)
+
+
 
 // 0x733A50
 bool SubPartsPacket::Process_Packet(void *instance)
@@ -1340,7 +1340,7 @@ bool SplinePacketClass::Process_Packet(void *instance)
 
 // NOT EXACT: shape (residue 52 with the copies in the client's load order +0x10, +0x18, +0xC, +0x14; the __int64 sums and differences in other registers and order; frame and size as the client's; attempts.py show 0x737960)
 // 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
-extern unsigned int State_Blend_Time;	// 0xBE71D4 (postate.cpp: the state blend time; CLIENT_SET_TIME 52 stores the round trip time in it)	// NAME 3 agree qwen+sonnet; was Unknown_BE71D4
+#include "postate.h"	// State_Blend_Time (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");

@@ -23,7 +23,7 @@ unsigned int Get_Milliseconds();	// 0x4A3B40 (delta_time.cpp; unknown_root.h's, 
 #include <string.h>
 #include <ctype.h>
 #include "..\..\shared\auth_product.h"
-void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), the log line
+#include "..\..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Print 0x509E30: the log line
 #include "..\..\packets\pkglobalcreatecharacter.h"	// opcode 114 (GlobalCreateCharacterPacketClass; this file's view before)
 #include "..\..\packets\pkglobalconnect.h"	// opcode 109 (GlobalConnectPacketClass, 0x863400 / 0x863570)
 #include "..\..\shared\message.h"	// Message_Info, Message_Warn (D198)
@@ -33,8 +33,8 @@ static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonn
 static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
-struct VersionStruct { int Major; int Minor; };	// NAME 3 agree qwen+sonnet [VersionStruct]; was Unknown_VersionStruct: the version 0x4456C0 returns (0xBDBE78)
-VersionStruct *Unknown_4456C0();				// NAME 1 [Unknown_4456C0]: neutral (D10)
+#include "..\..\main\unknown_445560.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
+
 #include "..\time_mgr.h"
 
 #include "..\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)

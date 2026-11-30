@@ -18,7 +18,7 @@
 #include "..\shared\auxdata\delta_money.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 #include "..\common\itemtype.h"	// Trade_Category_Names (0xBAE854): the categories' names ('Devices', ...)
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 bool operator<(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??M@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
@@ -36,14 +36,14 @@ struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10): as far 
 // The money field's lookup through two inline layers (as ui_ptrade.cpp's): the client calls the Cast out of line
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 
-// The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
+
+
+
+
+
+
 #include <hash_set.h>
 #include "texture.h"
 #include "gd_proxy.h"
@@ -61,7 +61,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C, keyed by kernel.h's KernelEventClass
 // intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
 class InterfaceUnknown58Class { public: void Add_Render_Object(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 3 agree qwen+sonnet; was Unknown_686CC0: neutral (D10)
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
 inline void TradeInterfaceClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
 

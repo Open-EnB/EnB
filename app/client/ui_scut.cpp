@@ -16,7 +16,7 @@
 
 
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 
 // local_interface_sort.cpp's sort object (8 bytes; view.cpp, mainview.cpp and ui_line_display.cpp declare it too)
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x541980 / 0x6E18B0)
@@ -61,7 +61,7 @@ extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknow
 
 
 
-bool Unknown_42EC60(int key, int arg);					// 0x42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C; 0x610980 passes 0x12, 0)  // NAME 3 agree qwen+sonnet [key, arg 1 neutral]: neutral
+#include "..\input\input.h"	// Unknown_42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C)
 
 
 

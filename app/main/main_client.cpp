@@ -38,42 +38,42 @@
 #include "..\client\ui_registration.h"
 
 // dbgmgr.cpp's log (the step texts, D38)
-void Unknown_Debug_Printf(const char *format, ...);	// 0x509DC0 (dbgmgr.cpp, D38)
-void Unknown_Debug_Begin_Step(const char *text);	// NAME 1 [Unknown_Debug_Begin_Step]: 0x509EF0 (dbgmgr.cpp), WinMain's step log
-void Debug_End_Step(const char *text);		// NAME 3 agree qwen+sonnet; was Unknown_Debug_End_Step: 0x50A1E0 (dbgmgr.cpp)
-void Unknown_509E70();								// NAME 1 [Unknown_509E70]: dbgmgr.cpp, opens the log ('Earth and Beyond')
-void Unknown_509EB0();								// NAME 1 [Unknown_509EB0]: dbgmgr.cpp, closes it (the allocation count assert, WWMemoryLog's Release_Log)
+#include "..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Printf, Unknown_Debug_Begin_Step, Debug_End_Step, Unknown_509E70 (opens the log), Unknown_509EB0 (closes it)
+
+
+
+
 #include "..\shared\message.h"	// Message_Info (D198)
 
 // ui_registration.h: Unknown_5FAD50, Unknown_5FADE0
 // dialogs (optdlg.cpp's neighbours)
 #include "..\common\unknown_847d20.h"					// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
-bool Unknown_846C90();								// NAME 1 [Unknown_846C90]: the -MENU dialog; false ends the program
+#include "..\common\optdlg.h"	// Unknown_846C90: the -MENU dialog; false ends the program
 
 // main.cpp's (the object at 0x445330-0x445725, 'Main.cpp:' in its log texts): the exception hooks, the build texts, the
 // window-message handlers
-int Unknown_445330(EXCEPTION_POINTERS *info);		// NAME 1 [Unknown_445330]: Exception_Handler(code, info) (cdecl)  // NAME 1 [info]: its type
-void Application_Exception_Callback();								// NAME 3 agree qwen+sonnet; was Unknown_445350: the application's exception callback
-char *Unknown_445560();								// NAME 1 [Unknown_445560]: string resource 1
-char *Get_Build_Date();	// NAME 5 thunk probable; was Unknown_445590: string resource 2
-char *Unknown_445610();								// NAME 1 [Unknown_445610]: 'Release'
-int Unknown_445420(int unknown, int active);			// NAME 1 [Unknown_445420]: WM_ACTIVATEAPP: the kernel's rendering on / off  // NAME 1 [unknown, active]: its reads
-int Unknown_4454A0(int unknown, int unknown2);			// NAME 1 [Unknown_4454A0]: WM_DESTROY  // NAME 1 [unknown, unknown2]: neutral
-int On_Close(int unknown, int unknown2);			// NAME 3 agree qwen+sonnet [unknown 1 neutral, unknown2 1 neutral]; was Unknown_4454C0: WM_CLOSE / neutral
-extern unsigned long Unknown_BDBE4C;				// NAME 1 [Unknown_BDBE4C]: GetTickCount at start-up (main.cpp)
+#include "main.h"	// main.cpp's: Unknown_445330 (Exception_Handler), Application_Exception_Callback, the WM_ACTIVATEAPP / WM_DESTROY / WM_CLOSE handlers
+#include "unknown_445560.h"	// Unknown_445560 / Get_Build_Date / Unknown_445610 (the string resources), Unknown_BDBE4C (GetTickCount at start-up)
+
+
+
+
+
+
+
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
-HWND Create_Main_Window(HINSTANCE instance, int width, int height, bool topmost);	// NAME 5 thunk probable [instance 1, width 1, height 1, topmost 1]; was Unknown_431CA0: registers the class, makes the 'Earth & Beyond' window (w32window.cpp)
+#include "..\input\w32window.h"	// Create_Main_Window: the 'Earth & Beyond' window
 #include "..\input\input.h"	// Unknown_42E4A0 (start-up), Unknown_42EE00 (key repeat), Unknown_42E7B0 (shut-down)
 
 
 #include "..\input\winmsg.h"	// Unknown_42F940 / Remove_Message_Handler: the window-message handlers
 
-bool Unknown_4581E0();								// NAME 1 [Unknown_4581E0]: the render state class's start-up (a critical section, an event; rs.cpp)
-void Unknown_458250();								// NAME 1 [Unknown_458250]: its shut-down
-void Unknown_442AC0(HWND window);					// NAME 1 [Unknown_442AC0]: display.cpp's start-up  // NAME 1 [window]: what WinMain passes
-void Unknown_442FF0();								// NAME 1 [Unknown_442FF0]: display.cpp's shut-down (WW3D::Shutdown)
-extern int Display_Window;							// NAME 3 agree qwen+sonnet; was Unknown_BDADB8: display.cpp's (0: no display; WinMain skips to the assets)
+#include "..\shared\rs.h"	// Unknown_4581E0 / Unknown_458250: the render state class's start-up and shut-down
+
+#include "..\display\display.h"	// Unknown_442AC0 / Unknown_442FF0 (display.cpp's start-up / shut-down), Display_Window
+
+
 #include "..\client\deffont.h"	// Load_Default_Palette, Default_Palette (WW3D::Init's), Unknown_6832C0 / Unknown_683940
 
 
@@ -114,15 +114,15 @@ extern int Display_Window;							// NAME 3 agree qwen+sonnet; was Unknown_BDADB8
 
 
 
-extern SoundManagerClass *TheSoundManager;				// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
+
 
 // The font system's four objects: fontdatabase.h's FontDatabaseClass (0xBE67B8) and FontStringFilesClass (0xBE67BC),
 #include "..\client\fontmanager.h"	// FontManagerClass (0xBE67C4) over fontdatabase.h
 #include "..\client\unknown_fontsound.h"	// Unknown_6BCFB0Class (0xBE67B4)
 
 
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
-extern Unknown_6BCFB0Class *TheFontSoundManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)
+
+
 
 // The other managers WinMain makes
 #include "..\client\personality.h"	// PersonalityManagerClass (0x790560, 0x790870), Unknown_790940, ThePersonalityManager

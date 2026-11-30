@@ -15,14 +15,14 @@
 #include "..\kernel\kernel.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_inv.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18
-};
+#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
+
+
+
+
+
+
 
 #include "drag_slot_data.h"	// SlotDragClass (SlotDataInterface's +0xA0)
 

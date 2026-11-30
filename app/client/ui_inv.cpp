@@ -26,14 +26,14 @@ struct InvDataPeekItemStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #include "inv_data.h"	// InvDataClass and its lists (inv_data_peek.h's InvDataPeekClass)
-// The client at InterfaceClass +0x40, as this file calls it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18
-};
+#include "line_display_client.h"	// LineDisplayClientClass: InterfaceClass's +0x40 (ClientClass's table)
+
+
+
+
+
+
+
 
 #include "drag_slot_data.h"	// SlotDragClass (the slot window's +0xA0)
 
@@ -89,7 +89,7 @@ struct UIInvViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44,
 
 #include "ui_mesh.h"	// the strips' models
 #include "rendobj.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (avatar.cpp declares it the same)
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
 
 
