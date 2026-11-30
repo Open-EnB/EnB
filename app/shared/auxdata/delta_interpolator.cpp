@@ -171,7 +171,7 @@ void DeltaInterpolator::Unknown_3C(DeltaClass *delta)
 }
 
 // the time since the first call (0x4A3B40, timeGetTime through a pointer; not rebuilt yet)
-unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "unknown_root.h"
 
 // The interpolator's value for the encoder (vtable 0xAEAF08): read-only
 class CurrentValueAccessorClass : public KVAccessorClass<float>  // NAME 3 agree qwen+sonnet; was DeltaInterpolatorValueClass: describes what it does

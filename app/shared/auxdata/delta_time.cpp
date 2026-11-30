@@ -63,7 +63,7 @@ bool DeltaTemplateClass<DurationClass>::Write(LinearBuffer &buf)
 
 
 // the time since the first call (0x4A3B40; delta_interpolator.cpp uses it too)
-unsigned int Get_Milliseconds();	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "unknown_root.h"
 
 // The time field's value as the key/value pairs see it (vtable 0xAEB244, size 0xC): whole seconds
 // of wall-clock time (time()), 0 for a zero time. The name is a guess (D10).
