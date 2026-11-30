@@ -120,6 +120,17 @@ bit8 MessageFilterClass::Unknown_4BE2C0(MessageRecordClass *message)
 	return pass;
 }
 
+// 0x4BE6C0
+void MessageFilterClass::Format_Text(Wstring &text)
+{
+	char buffer[128]; // NAME 2 builder
+	sprintf(buffer, "S%s`%d`%s`%s`%s", Name.get(), Type,
+		Modules.length() ? Modules.get() : " ",
+		Files.length() ? Files.get() : " ",
+		Prefix.length() ? Prefix.get() : " ");
+	text.set(buffer);
+}
+
 // 0x4BE7A0
 bit8 MessageFilterClass::Unknown_4BE7A0(Wstring &text)
 {

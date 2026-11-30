@@ -1,0 +1,6 @@
+Names raised to 5: none. Existing client-key-backed fields remain unchanged.
+Names given at 2: Format_Text, parameter text and local buffer (three descriptive names). No placeholders introduced or existing names renamed.
+Thunk test: Format_Text, Write_Text and Serialize were not testable because the target has no decorated source name in the naming state. No client-name HIT or signature miss claimed.
+Shared-header changes: only a new nonvirtual method declaration, replacing a blank line; no layout, vtable or existing member-name change.
+Prototype limits: the client has no known direct callers; void versus forwarded char/bit8 is not established, nor pointer versus reference. The implementation uses void and follows its companion parser's Wstring-reference convention. The exact body retains the result register from the final set call. No claim that the original source prototype was proved.
+Census: zero untagged changed declarations; names.py: zero malformed tags. No census false positives.

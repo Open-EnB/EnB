@@ -1,0 +1,41 @@
+{
+  "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+  "before_pairs": 43148,
+  "after_pairs": 43149,
+  "comparison": {
+    "gained": [
+      [
+        "app",
+        "message_filter",
+        "0x4BE6C0"
+      ]
+    ],
+    "raw_lost": [],
+    "lost": [],
+    "corrected": [],
+    "pad_held": [],
+    "moves": [],
+    "outright": [],
+    "symbol_gained": [],
+    "symbol_lost": []
+  },
+  "baseline_result": "/home/dev/Projects/EnB/.git/local-vc6-preflight/cache/builds/cc91af81b285fa5664bd6951ceebeba021d31be4fb491b2782aab618f38be131/result.json",
+  "candidate_result": "/home/dev/Projects/EnB/.work/claim-385/metadata-result/result.json",
+  "source_sha256": {
+    "app/shared/message_filter.cpp": "be53b2d09203cb66cd3771094b0d04a8a266807ef38fd5671e09749f254d65b4",
+    "app/shared/message.h": "b84f32c85671852413be79da9b13e4dada90575385de40f559084286b3c2da6f"
+  },
+  "metadata_artifacts": {
+    "tree": "/home/dev/Projects/EnB/.work/claim-385/metadata-tree",
+    "updated": [
+      {
+        "path": "docs/data/imports/app/message_filter.json",
+        "sha256": "ce1cbe8982a16e3223436d0f92566c735a5cf6207c72b792c2b7375e27e4f54d"
+      }
+    ],
+    "removed": [],
+    "document_regeneration": false,
+    "scope": "Canonical ledger.save_state and verify.save_called outputs; no working-tree updates."
+  },
+  "precommit_staging": "One fresh message_filter TU plus 759 unchanged source-hashed app objects. New nonvirtual declaration changes no layout; final committed preflight recompiles all 1049 registered sources."
+}

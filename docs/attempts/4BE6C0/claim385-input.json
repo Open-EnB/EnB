@@ -1,0 +1,36 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x4BE6C0",
+  "source_provenance": {
+    "run": "terra_01",
+    "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+    "inputs": [
+      {
+        "unit": "app/shared/message_filter.cpp",
+        "base_sha256": "5e00c66924f7c822eb3bd45f4bc040d9f302f971ba0b7691d65103089d80c25a",
+        "input_sha256": "be53b2d09203cb66cd3771094b0d04a8a266807ef38fd5671e09749f254d65b4",
+        "edits": [
+          {
+            "start": 2986,
+            "end": 2986,
+            "text": "// 0x4BE6C0\nvoid MessageFilterClass::Format_Text(Wstring &text)\n{\n\tchar buffer[128]; // NAME 2 builder\n\tsprintf(buffer, \"S%s`%d`%s`%s`%s\", Name.get(), Type,\n\t\tModules.length() ? Modules.get() : \" \",\n\t\tFiles.length() ? Files.get() : \" \",\n\t\tPrefix.length() ? Prefix.get() : \" \");\n\ttext.set(buffer);\n}\n\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/shared/message.h",
+        "base_sha256": "c9e937cca088c34ac2579baed7c36347b6394dcc6b796ac8c9e61b0b8b36759d",
+        "input_sha256": "b84f32c85671852413be79da9b13e4dada90575385de40f559084286b3c2da6f",
+        "edits": [
+          {
+            "start": 2929,
+            "end": 2930,
+            "text": "\tvoid Format_Text(Wstring &text); // NAME 2 builder [text 2]\n"
+          }
+        ]
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "one valid compiled source hypothesis, matched"
+}
