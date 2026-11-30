@@ -1,0 +1,55 @@
+Claim 381: RectangleGadgetClass::Is_Over at0x660DD0
+
+Base: 0250483e8c930384d4e97e630fff7f33e03b3f00
+Final source hashes: {"app/client/gadget.cpp": "77216561b9cdf8d8fc3d2adbc2c27122f0667a0e4099b0caf18d45a144a0fb8a", "app/client/gadget.h": "11b5e5ae9cbeb040c029cced72375262eb56b1b40cc87cbd8d331ffff4ca80c9"}
+
+One fresh Terra high worker tested one source form, terra-direct. Replace
+cached left/top locals by blank lines and use the four direct inclusive bound
+checks, x>=X, x<=Width+X, y>=Y, y<=Height+Y. All physical lines preserved.
+Fresh narrow baseline61pairs becomes62, exactly the claimed gain, no losses.
+All75executablebytes match retail without relocation masks. No relocations,
+calls, globals, literals or EH. The four x87 C0 tests reject unordered and
+strict less, admit equality including signedzero; additions load Width/Height
+then add X/Y in the observed order. No width/height normalization or new guard.
+Read order and x87 precision follow retail; source alone is not a claim that
+intermediate sums round independently. All61original narrow graphs unchanged.
+
+Fresh Terra xhigh group review independently checked actual inputs, objects,
+source hashes, raw body equality and IEEE/x87 branch behavior, existing sibling
+evidence, assertion/log line preservation and naming evidence. No claimed
+unmatched function remains; Sol/Astra escalation was unnecessary. One compiled
+form only, no repeats/compiler-invalid/semantic-invalid forms. Initial naming
+tool launch lacked local client configuration and failed before any compilation;
+the correctly configured read-only test ran and was not testable for the
+unanchored concrete class. No direct concrete-class thunk HIT is claimed.
+
+D292 naming pass: no names renamed. The existing Is_Over family has confirmed
+client thunk evidence (eight entries in thunk-names.tsv group260:12; the target
+belongs to that override family). The concrete declaration now explicitly
+inherits that grade5 evidence; x/y parameters and descriptive X/Y/Width/Height
+fields are tagged2builder. Shared header edits change only trailing comments,
+with every noncomment line fragment and every physical line preserved.
+Census reports0untagged declarations and names.py0malformedtags. Full naming
+report separately records scope/evidence/limitations and no header rename proposal.
+
+Current master has a fresh full1049registered-source baseline, distinct from
+older claims' caches. Precommit native metadata staging freshly compiles final
+gadget.cpp and reuses759unchanged source-hashed appobjects; header changes are
+proved comment-only and line-preserving. This staging is not represented as
+a fresh full build. Canonical pairs 43148 -> 43149, exactly
+app/gadget0x660DD0 gained, none lost; only gadget's shard changes. Target audit
+is repeated on this finalsource object. All32269original exact app symbol
+graphs across746TUs are preserved in fullcanonicalcontext; the rest
+of the app objects here are cached controls. The final committed preflight
+separately recompiles all1049sources, and root repeats body and fullappgraph
+checks on those fresh finalobjects. Actual postcommit receipt stays in scratch.
+
+Source-only JSON input and integrated naming-control records preserve all
+actual source edits with Git base/result hashes and lossless replay. Apply
+edits in reverse offset order against the named base; check the hashes. The
+naming control is not a second source hypothesis. Evidence files stay below
+64KB. No binaries, raw retail byte strings/listings, captures or install data
+are committed. Reproducible scripts accept explicit final objects/results.
+
+Models: gpt-6.1-terra high, fresh gpt-6.1-terra xhigh group; Codex root
+coordination, naming pass and independent proof. Accountable: @vessellaj.

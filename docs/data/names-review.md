@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1030 | 736 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1031 | 736 |
 | 4 | unused | 33 | 33 |
-| 3 | two models agree, and the name follows the conventions | 2269 | 2269 |
-| 2 | one namer's description of what it is or does | 5270 | 5260 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26727 | 9473 |
+| 3 | two models agree, and the name follows the conventions | 2268 | 2268 |
+| 2 | one namer's description of what it is or does | 5276 | 5260 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 26723 | 9469 |
 
 ## For review (score 3 and below)
 
@@ -4215,10 +4215,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `d` | `app/client/gadget.h:152` | neutral |
 | 1 | `e` | `app/client/gadget.h:152` | neutral |
 | 1 | `box` | `app/client/gadget.h:154` | what it fills |
-| 1 | `X` | `app/client/gadget.h:156` | what 0x660DD0 tests |
-| 1 | `Y` | `app/client/gadget.h:157` | what 0x660DD0 tests |
-| 1 | `Width` | `app/client/gadget.h:158` | what 0x660DD0 tests |
-| 1 | `Height` | `app/client/gadget.h:159` | what 0x660DD0 tests |
 | 1 | `gadget` | `app/client/gadget.h:169` | neutral |
 | 1 | `Gadget` | `app/client/gadget.h:171` | neutral (D10) |
 | 1 | `iface` | `app/client/gadget.h:177` | neutral |
@@ -27725,6 +27721,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Last_Sort_Group` | `app/client/gadget.h:117` | as Set_Last_Sort_Group |
 | 2 | `Id` | `app/client/gadget.h:121` | what slot +0x2C writes into the event |
 | 2 | `RectangleGadgetClass` | `app/client/gadget.h:149` | what it is, a screen rectangle (X / Y / Width / Height; D239 renamed it from InterfaceDeactivationGadgetClass: intrface.cpp's partial deactivation is one use of it) |
+| 2 | `x` | `app/client/gadget.h:153` | builder: parameter of Is_Over |
+| 2 | `y` | `app/client/gadget.h:153` | builder: parameter of Is_Over |
+| 2 | `X` | `app/client/gadget.h:156` | builder: rectangle coordinate or extent used by the hit test |
+| 2 | `Y` | `app/client/gadget.h:157` | builder: rectangle coordinate or extent used by the hit test |
+| 2 | `Width` | `app/client/gadget.h:158` | builder: rectangle coordinate or extent used by the hit test |
+| 2 | `Height` | `app/client/gadget.h:159` | builder: rectangle coordinate or extent used by the hit test |
 | 2 | `name` | `app/client/gadget_list_manager.h:45` | the FAIL_IF's |
 | 2 | `gadget` | `app/client/gadget_list_manager.h:48` | the asserts' |
 | 2 | `add` | `app/client/gadget_list_manager.h:48` | the asserts' |
@@ -32297,7 +32299,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Destroyed` | `app/client/gadget.h:140` | the assert's |
 | 3 | `FirstSortGroup` | `app/client/gadget.h:143` | the FAIL_IF's |
 | 3 | `LastSortGroup` | `app/client/gadget.h:144` | the FAIL_IF's |
-| 3 | `Is_Over` | `app/client/gadget.h:153` | override of the NAME 5 virtual |
 | 3 | `Get_Bounding_Box` | `app/client/gadget.h:154` | override of the NAME 5 virtual |
 | 3 | `gadget_list_manager.h` | `app/client/gadget_list_manager.h:18` | header name assumed from the client's gadget_list_manager.cpp |
 | 3 | `GadgetListManagerClass` | `app/client/gadget_list_manager.h:36` | class-from-file (D24) for app\client\gadget_list_manager.cpp |
@@ -34297,7 +34298,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 279 |
 | thunk B | 2 |
 | thunk C | 9 |
-| thunk confirmed | 2 |
+| thunk confirmed | 3 |
 
 | Thunk order | Name | Where |
 |---|---|---|

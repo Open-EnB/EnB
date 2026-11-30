@@ -1,0 +1,39 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x660DD0",
+  "source_provenance": {
+    "base_revision": "0250483e8c930384d4e97e630fff7f33e03b3f00",
+    "inputs": [
+      {
+        "unit": "app/client/gadget.cpp",
+        "base_sha256": "08ae32584ac307c7a5620d046134a9b3947b1fb015f8878ed6cc3f91582c6a7d",
+        "input_sha256": "77216561b9cdf8d8fc3d2adbc2c27122f0667a0e4099b0caf18d45a144a0fb8a",
+        "edits": [
+          {
+            "start": 17713,
+            "end": 17820,
+            "text": "\n\n\treturn(x >= X && x <= Width + X && y >= Y && y <= Height + Y);\n"
+          }
+        ]
+      },
+      {
+        "unit": "app/client/gadget.h",
+        "base_sha256": "7891941f18d6ab8e5619b48fedc4112ef00db08eefc10e7f4697d0f2a4b6415a",
+        "input_sha256": "11b5e5ae9cbeb040c029cced72375262eb56b1b40cc87cbd8d331ffff4ca80c9",
+        "edits": [
+          {
+            "start": 14210,
+            "end": 14318,
+            "text": "\tvirtual bool Is_Over(float x, float y);\t\t\t\t\t\t\t// +0x30 0x660DD0  // NAME 5 thunk confirmed [x 2 builder, y 2 builder]: override of GadgetClass's confirmed Is_Over family\n"
+          },
+          {
+            "start": 14473,
+            "end": 14831,
+            "text": "\tfloat X;\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t// +0x30 (the constructor's a / 640: 0x660DD0's test, 0x660E40's box)  // NAME 2 builder: rectangle coordinate or extent used by the hit test\n\tfloat Y;\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t// +0x34 (b / 480)  // NAME 2 builder: rectangle coordinate or extent used by the hit test\n\tfloat Width;\t\t\t\t\t\t\t\t\t\t\t\t\t\t// +0x38 (c / 640)  // NAME 2 builder: rectangle coordinate or extent used by the hit test\n\tfloat Height;\t\t\t\t\t\t\t\t\t\t\t\t\t\t// +0x3C (d / 480)  // NAME 2 builder: rectangle coordinate or extent used by the hit test\n"
+          }
+        ]
+      }
+    ]
+  },
+  "classification": "final verification control with line-preserving declaration tags; not a second per-function hypothesis"
+}

@@ -1,0 +1,18 @@
+{
+  "object_sha256": "e72ca38335e6d6d3f4bfab24d1ae1ae74db81b940e0fca7ad61182e7c5a9abbe",
+  "source_sha256": "77216561b9cdf8d8fc3d2adbc2c27122f0667a0e4099b0caf18d45a144a0fb8a",
+  "functions": [
+    {
+      "symbol": "?Is_Over@RectangleGadgetClass@@UAE_NMM@Z",
+      "va": "0x660dd0",
+      "length": 75,
+      "relocations": [],
+      "handler": null,
+      "states": [],
+      "predecessors": []
+    }
+  ],
+  "semantic_graph_pass": true,
+  "full_literal_payload_parity": true,
+  "exceptions": []
+}

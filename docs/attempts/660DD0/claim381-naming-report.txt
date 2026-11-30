@@ -1,0 +1,7 @@
+Names raised to 5: RectangleGadgetClass::Is_Over declaration tag now explicitly cites the existing confirmed Is_Over override family, group260:12 (eight confirmed thunk names). This is family evidence, not a new concrete-class HIT.
+Names given at 2: six existing descriptive names (parameters x,y and fields X,Y,Width,Height); names retained.
+Placeholders left at 1 in rebuilt function: zero; no new names or local declarations remain.
+Shared-header renames proposed: none. Header edits are tags only; all noncomment fragments and physical lines identical.
+Thunk test: concrete RectangleGadgetClass name lacks a confirmed anchor, so 0x660DD0 is not testable. No signature miss inferred. Existing family evidence independently checked by the group reviewer in thunk-names.tsv and signature-audit-families.tsv.
+Census: 0 untagged declarations on changed lines; names.py: 0 malformed tags. No census false positives.
+Tool diagnostic: initial tryname launch lacked the local retail path; corrected ENB_RETAIL_INSTALL and designated native Python worked. Neither invocation compiled code.
