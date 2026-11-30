@@ -2,7 +2,7 @@
 // process, 0x5DCCE0-0x5DD960; the asserts sit on the client's lines). Notes at the end of the file (UP1, 2026-11-07).
 #include <stdio.h>
 #include <math.h>
-#include "ui_proc_impl.h"
+#include "ui_proc.h"
 #include "ui_mesh.h"
 #include "argv.h"
 #include "wwmath.h"

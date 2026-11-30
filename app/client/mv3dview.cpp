@@ -6,7 +6,7 @@
 #include <stdarg.h>
 #include <time.h>
 #include <string>
-#include "ui_proc_impl.h"
+#include "ui_proc.h"
 #include "sclient.h"
 #include "mv3dview.h"
 #include "ui_mesh.h"

@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mesh.cpp, the animated mesh (UIMeshClass, 0x5B8120-0x5BB240). Notes at the end.
-#include "ui_proc_impl.h"
+#include "ui_proc.h"
 #include <stdlib.h>
 #include <string.h>
 #include "sclient.h"
