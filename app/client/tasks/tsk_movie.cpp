@@ -10,19 +10,19 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-// Renegade's BINKMovie (Code\BinkMovie\BINKMovie.h, client 0xA161B0-0xA162D0), E&B's version: Play
-// takes a volume (BinkSetVolume) where Renegade's takes a subtitle font. Declared here only.
-class BINKMovie
-{
-public:
-	static void Play(const char *filename, const char *subtitlename, int volume);	// 0xA161B0  // NAME 2 [volume]: BinkSetVolume's argument
-	static void Stop();					// 0xA16220
-	static void Update();				// 0xA16250
-	static void Render();				// 0xA16280
-	static void Init();					// 0xA16290
-	static void Shutdown();				// 0xA162A0
-	static bool Is_Complete();			// 0xA162D0
-};
+#include "..\..\..\binkmovie\BINKMovie.h"
+
+
+
+
+
+
+
+
+
+
+
+
 #include "..\..\input\input.h"
 
 

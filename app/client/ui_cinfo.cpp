@@ -16,14 +16,14 @@
 #include "..\shared\auth_product.h"
 
 
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_avatar_cust.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
 
 
 

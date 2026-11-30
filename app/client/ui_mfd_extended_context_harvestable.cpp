@@ -12,7 +12,7 @@
 #include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t == NULL || t->Unknown70 == 0) return(NULL); return(t); }	// (cameraeffects.cpp's)  // NAME 1: neutral (D10)
-class SkillNamesDatabase { public: static int Find_Skill(const char *name); };	// 0x818520 (skillnam.cpp's: a skill's index by its name)  // NAME 3 agree qwen+sonnet; was Unknown_818520: neutral (D10)
+#include "skillnam.h"
 
 static const char *HarvestableName = "HarvestableResources";	// 0xB82294  // NAME 2: what it holds
 

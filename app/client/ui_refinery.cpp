@@ -21,14 +21,14 @@
 #include "..\shared\auth_product.h"
 
 
-// The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
 
 #include "..\shared\ro_funcs.h"
 
@@ -203,31 +203,31 @@ void UIRefineryClass::Deactivate()
 	sclient->Unknown_744560(0x1E);
 }
 
-#include "aux_manu.h"				// (after auxdata.h, as ui_manu.cpp): 'Validity' is DeltaTemplateClass<UnknownB01394Enum>
-class FormulaEntryClass : public DeltaContainer	// NAME 3 agree qwen+sonnet; was UIManuEntryClass: neutral (D10): as ui_manu.cpp's
-{
-public:
-	char Unknown09C[0x120 - 0x9C];						// +0x09C
-	const char *Unknown120;								// +0x120: the name ("" ends the list)
-	char Unknown124[0x1A8 - 0x124];						// +0x124
-	int Unknown1A8;										// +0x1A8: the item id (0x5ED530's)
-};
-class UIManuListClass : public DeltaItemArrayClass<DeltaKnownFormulaClass>	// NAME 1: neutral (D10): as ui_manu.cpp's ('KnownFormula')
-{
-public:
-	// UnknownGlobal: the base's (0xC41628)
-};
-class UIManuComponentsClass : public DeltaItemArrayClass<DeltaItemClass>	// NAME 1: neutral (D10): as ui_manu.cpp's ('ManufactureComponents', 'ManufactureTarget')
-{
-public:
-	// UnknownGlobal: the base's (0xC41624)
-};
-class UIManuTechLevelFilterClass : public DeltaTemplateClass<unsigned int>	// NAME 1: neutral (D10): as ui_manu.cpp's (here 'AdditionalIterations')
-{
-public:
-	// UnknownGlobal: the base's (0xC4163C); Value: the base's (+0x84)
+#include "formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 bool Is_Validity_Attempt(UnknownB01394Enum validity);				// 0x846210 (manufacturing_defs.h keeps it from aux_roots.cpp's declaration count)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as ui_manu.cpp's

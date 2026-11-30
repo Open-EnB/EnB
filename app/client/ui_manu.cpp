@@ -177,14 +177,14 @@ static const char *Unknown_B81850[] = { "exit", "item00", "cat00", "sub00", "rec
 static const char *Unknown_B81840[] = { "item", "cat", "sub", "not used" };	// NAME 1: neutral (D10)
 static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the columns' first ids (slot +0x68's cases)
 
-// The client at InterfaceClass +0x40, as this file calls it (the FAIL_IF '!Client->As_Space_Client()')
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: the FAIL_IF's
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
 
 
 
@@ -346,22 +346,22 @@ public:
 
 // 0x65EFB0 is GadgetClass::Set_Tooltip (the static above, variadic as gadget.h declares it: the client pops each call's arguments on its own)
 
-// The formula lists under the target item's aux data ('KnownFormula', 'PreviousAttempts'; their class's global at +0x04 is
-// 0xC41628) and their entries, as far as this file reads them
-class FormulaEntryClass : public DeltaContainer	// NAME 3 agree qwen+sonnet; was UIManuEntryClass: neutral (D10)
-{
-public:
-	char Unknown09C[0x120 - 0x9C];						// +0x09C
-	const char *Unknown120;								// +0x120: the name ("" ends the list)
-	char Unknown124[0x1A8 - 0x124];						// +0x124
-	int Unknown1A8;										// +0x1A8: the item id (0x5B39B0's)
-};
-#include "aux_manu.h"				// (after auxdata.h, as ui_cpit.cpp): 'Validity' is DeltaManufacturingLabClass's DeltaTemplateClass<UnknownB01394Enum> (0xC41640)
-class UIManuListClass : public DeltaItemArrayClass<DeltaKnownFormulaClass>	// NAME 1: neutral (D10)
-{
-public:
-	// UnknownGlobal: the base's (0xC41628, numbered by 0x5B71A0, stored by 0x6FA6F0)
-};
+#include "formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class UIManuCategoriesClass : public DeltaItemArrayClass<DeltaPrimaryCategoryClass>	// NAME 1: neutral (D10): 'PrimaryCategories' (the tree UIManuNodeClass reads)
 {
@@ -382,11 +382,11 @@ public:
 
 };
 
-class UIManuComponentsClass : public DeltaItemArrayClass<DeltaItemClass>	// NAME 1: neutral (D10): 'ManufactureComponents' (its global is the item arrays', 0xC41624)
-{
-public:
-	// UnknownGlobal: the base's (0xC41624)
-};
+
+
+
+
+
 
 bool Is_Validity_Attempt(UnknownB01394Enum validity);				// 0x846210 (manufacturing_defs.h keeps it from aux_roots.cpp's declaration count)
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
@@ -1439,13 +1439,13 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 // The money and float fields 0x5B4B10 / 0x5B5320 read (here, not at the top: the asserts sit on the client's lines)
 
 
-// 'TechLevelFilterBitfield' (bit n - 1 set: tech level n shown)
-class UIManuTechLevelFilterClass : public DeltaTemplateClass<unsigned int>	// NAME 1: neutral (D10)
-{
-public:
-	// UnknownGlobal: the base's (0xC4163C, numbered by 0x5B6FD0, stored by 0x6FA6F0); Value: the base's (+0x84)
 
-};
+
+
+
+
+
+
 
 
 // 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); five dead size reads after the ExpectedQuality site (D272)

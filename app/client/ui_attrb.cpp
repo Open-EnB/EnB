@@ -78,25 +78,25 @@
 
 
 
-// skillnam.cpp's, as far as this file calls them (cdecl)
-class SkillNamesDatabase { public: static int Max_Skill();	// 0x818590 (skillnam.h's)
-	static const char *Get_Category(int skill);	// 0x8184D0: 'Combat', 'Trade' or 'Explore'  // NAME 3 agree qwen+sonnet; was Unknown_8184D0: neutral (D10)
-	static const char *Unknown_818200(int skill);					// 0x818200: the skill's name  // NAME 1: neutral (D10)
-	static const char *Get_Skill_Description(int skill);					// 0x818250: its description  // NAME 3 agree qwen+sonnet; was Unknown_818250: neutral (D10)
-	static const char *Unknown_8182A0(int skill, int level);		// 0x8182A0: a level's detail  // NAME 1: neutral (D10)
-	static const char *Unknown_818640(int skill, int index); };	// 0x818640: not yet trained  // NAME 1: neutral (D10)
+#include "skillnam.h"
 
 
-// What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24();
-	virtual ClientObjectClass *Get_Avatar();			// +0x28 (client.h's)  // NAME 2: ClientClass's slot +0x28
-};
+
+
+
+
+
+
+#include "line_display_client.h"
+
+
+
+
+
+
+
+
+
 
 #include "..\common\chartemplate.h"
 

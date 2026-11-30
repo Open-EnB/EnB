@@ -21,12 +21,12 @@
 
 #include "..\dbgmgr\dbgmgr.h"
 
-struct VersionStruct							// NAME 3 agree qwen+sonnet; was Unknown_VersionStruct: two ints (tsk_login.cpp reads Major / Minor of 0x4456C0's)
-{
-	VersionStruct(int major = 0, int minor = 0) : Major(major), Minor(minor) {}	// NAME 1 [major, minor]: its members
-	int Major;											// NAME 3 agree qwen+sonnet: tsk_login.cpp's
-	int Minor;											// NAME 3 agree qwen+sonnet: tsk_login.cpp's
-};
+#include "unknown_445560.h"
+
+
+
+
+
 
 unsigned long Unknown_BDBE4C;							// 0xBDBE4C: WinMain's GetTickCount at start-up  // NAME 1 [Unknown_BDBE4C]: neutral (D10)
 

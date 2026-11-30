@@ -19,14 +19,14 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-// The client at InterfaceClass +0x40, as ui_chat_panel.cpp declares it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
 
 // The text gadgets' flags 0x40 and 4 (textgadg.h's run 0xB08C90-0xB08CC4)
 extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
@@ -41,33 +41,33 @@ static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Ch
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)
 #include "ui_guild.h"
 
-// The log book: a page of free text per character and page number, saved as player%d_log-%d.ini (0xCC bytes;
-// constructor 0x5AAE40 over ui_chat_panel_base.cpp's 0x56D280, destructor 0x5AAF60, tables 0xAF2A74 / 0xAF2A68 / 0xAF2A5C)
-class UILogClass : public ChatPanelUIBase	// NAME 1: neutral, after its tooltip section 'UI_LOG'
-{
-public:
-	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 3 agree qwen+sonnet [client]: ChatPanelUIBase's
-	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)
-	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)
-	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	void Previous_Page();								// 0x5AB9E0  // NAME 3 agree qwen+sonnet: what it does
-	void Next_Page();									// 0x5AB8B0  // NAME 3 agree qwen+sonnet: what it does
-	void Insert_Date_Stamp();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 3 agree qwen+sonnet; was Insert_Date: what it does
-	void Load_Page();									// 0x5ABCC0 (player%d_log-%d.ini's LINE-%04d)  // NAME 2: what it does
-	void Save_Page();									// 0x5AC0D0 (the same, unless the text is '<blank>')  // NAME 3 agree qwen+sonnet: what it does
-	std::string Escape_Text(const std::string &text);		// 0x5AC580 (';' to '/:,': the ini's comment character)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Escape: what it does / neutral
-	std::string Unescape_Text(const std::string &text);		// 0x5AC750 ('/:,' back to ';')  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unescape: what it does / neutral
+#include "ui_log.h"
 
-	GadgetClass *Buttons[6];							// +0xA0 by id ('exit2', 'previous', 'next', 'date_stamp', 'Entry_Field00', ids 1-5; [0] unused)  // NAME 3 agree qwen+sonnet: neutral
-	GadgetSlider *Slider;								// +0xB8 (id 9)  // NAME 3 agree qwen+sonnet: neutral
-	TextEditorGadget *Editor;						// +0xBC ('message', id 7)  // NAME 3 agree qwen+sonnet: neutral
-	UnknownTextGadgetClass *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 3 agree qwen+sonnet: neutral
-	int Page;											// +0xC4 (1-999; the option 'Current_Log_Page')  // NAME 2: what it holds
-	bool DateInserted;									// +0xC8 (a date inserted: the editor redrawn next frame)	// NAME 3 agree qwen+sonnet; was Unknown0C8
-	bool Unknown0C9;									// +0xC9 (the page entry open)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The buttons' models and their texts (0xB80F58, 0xB80F74)
 static const char *Unknown_B80F58[] = { "exit2", "previous", "next", "date_stamp", "Entry_Field00" };	// NAME 1: neutral (D10)

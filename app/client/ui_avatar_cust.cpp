@@ -127,30 +127,30 @@
 #include "..\input\input.h"
 
 
-// The client at InterfaceClass +0x40, as this file calls it
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
+#include "line_display_client.h"
 
-	char Unknown04[0x112C - 0x04];						// +0x04
-	unsigned AvatarID;									// +0x112C (0x54EC30)  // NAME 2 builder: client.h's ClientClass::AvatarID
-};
 
-// An object whose first member is a gadget (the window's +0x2FC / +0x308 / +0x31C, as far as 0x551B20 reads them;
-// ui_avatr.cpp's pull, UIAvatrPullClass: its destructor 0x585950)
-class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avatr.cpp name it
-{ public:
-	UIAvatrPullClass();					// 0x585920 (0x10 bytes)
-	~UIAvatrPullClass();					// 0x585950 (the window's destructor)
-	void Unknown_5859A0();								// 0x5859A0 (once the gadget is in)
-	Unknown_671300Class *Unknown00;						// +0x00 (unknown_671300.h's: 0x54D8A0 makes it)
-	RenderObjClass *Unknown04;							// +0x04 (the pull: 'PULL_COLOR')
-	bool Unknown08;										// +0x08 (dragged: 0x54F390)
-	char Unknown09[0x10 - 0x09];						// +0x09
-};
+
+
+
+
+
+#include "unknown_585920.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -264,21 +264,21 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
 template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70 > 1) return(t); return(NULL); }	// NAME 1: neutral (D10)
 
-// What the window holds at +0x368..+0x378 (its destructor 0x585BF0 not inlined; 0x54F2B0 deletes them)
-class UIAvatrUnknown2ECStruct	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avatr.cpp name it
-{
-public:
-	~UIAvatrUnknown2ECStruct();						// 0x585BF0
-	UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits);	// 0x585B50 (0x24 bytes)  // NAME 1 [model, name, texture, part, two_digits]: as ui_avatr.cpp's
-	void Set_Choice(int choice);					// 0x585CF0  // NAME 3 agree qwen+sonnet [choice 3 agree qwen+sonnet]; was Unknown_585CF0: as ui_avatr.cpp's
-	void Unknown_585D10();								// 0x585D10 (how many choices exist)
-	void Unknown_585C90();								// 0x585C90 (0x54EAD0: any direction but 1)
-	void Unknown_585CC0();								// 0x585CC0 (0x54EAD0: direction 1)
 
-	char Gadgets[0x18];								// +0x00	// NAME 3 agree qwen+sonnet; was Unknown00
-	int Unknown18;	int Get_Value() { return(Unknown18); }	// +0x18 (the value: 0x54EAD0 hands it to the avatar's 0x77FD30; 0x54CBC0's 0x14-0x19 and 0x54E950 read it through the inline getter)  // NAME 3 agree qwen+sonnet; was Get_Unknown18: neutral (D10)
-	char TwoDigits[0x24 - 0x1C];						// +0x1C (0x24 bytes: 0x54EEC0)	// NAME 3 agree qwen+sonnet; was Unknown1C
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "ui_avatar_cust.h"	// StarbaseAvatarCreationInterface and its UIAvatarCustPairStruct (moved there; the blank lines keep the asserts' lines)
 
@@ -699,13 +699,13 @@ void StarbaseAvatarCreationInterface::Unknown_54D8A0()
 	ColorPull = new UIAvatrPullClass;
 	RenderObjClass *palette = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("COLOR_PALETTE");
 	Unknown_496AE0(palette, 0);
-	ColorPull->Unknown00 = new Unknown_671300Class(palette, 0, *Unknown0AC, 0, 0, 0);
-	ColorPull->Unknown00->Unknown2C_0A = true;
+	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Unknown0AC, 0, 0, 0);
+	ColorPull->Gadget->Unknown2C_0A = true;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
-	ColorPull->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
-	Unknown_496AE0(ColorPull->Unknown04, 1);
-	Unknown64.Unknown_6870E0(ColorPull->Unknown00, 0x2F, View, 1, 1);
+	ColorPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
+	Unknown_496AE0(ColorPull->Pull, 1);
+	Unknown64.Unknown_6870E0(ColorPull->Gadget, 0x2F, View, 1, 1);
 	Unknown_54FFC0();
 }
 
@@ -715,12 +715,12 @@ void StarbaseAvatarCreationInterface::Unknown_54DA50()
 	HeadPull = new UIAvatrPullClass;
 	RefCountPtr<RenderObjClass> area = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
-	HeadPull->Unknown00 = new Unknown_671300Class(area.Peek(), 0, *Unknown0AC, 0, 0, 0);
-	HeadPull->Unknown00->Unknown2C_0A = true;
+	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Unknown0AC, 0, 0, 0);
+	HeadPull->Gadget->Unknown2C_0A = true;
 	HeadPull->Unknown_5859A0();
-	HeadPull->Unknown04 = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
-	Unknown_496AE0(HeadPull->Unknown04, 1);
-	Unknown64.Unknown_6870E0(HeadPull->Unknown00, 0x2E, View, 1, 1);
+	HeadPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
+	Unknown_496AE0(HeadPull->Pull, 1);
+	Unknown64.Unknown_6870E0(HeadPull->Gadget, 0x2E, View, 1, 1);
 }
 
 // 0x54DC20
@@ -739,14 +739,14 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				}
 			}
 			if (ColorPull) {
-				ColorPull->Unknown00->Enable(on);
-				ColorPull->Unknown00->Unknown_8C(!on);
-				ColorPull->Unknown04->Set_Hidden(!on);
+				ColorPull->Gadget->Enable(on);
+				ColorPull->Gadget->Unknown_8C(!on);
+				ColorPull->Pull->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
-				Unknown2FC->Unknown00->Enable(false);
-				Unknown2FC->Unknown00->Unknown_8C(true);
-				Unknown2FC->Unknown04->Set_Hidden(true);
+				Unknown2FC->Gadget->Enable(false);
+				Unknown2FC->Gadget->Unknown_8C(true);
+				Unknown2FC->Pull->Set_Hidden(true);
 			}
 			if (Avatar->Get_Desc()->Gender == 1) {
 				Unknown204[2]->Enable(false);
@@ -767,19 +767,19 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				}
 			}
 			if (ColorPull) {
-				ColorPull->Unknown00->Enable(on);
-				ColorPull->Unknown00->Unknown_8C(!on);
-				ColorPull->Unknown04->Set_Hidden(!on);
+				ColorPull->Gadget->Enable(on);
+				ColorPull->Gadget->Unknown_8C(!on);
+				ColorPull->Pull->Set_Hidden(!on);
 			}
 			if (Unknown2FC) {
-				Unknown2FC->Unknown00->Enable(false);
-				Unknown2FC->Unknown00->Unknown_8C(true);
-				Unknown2FC->Unknown04->Set_Hidden(true);
+				Unknown2FC->Gadget->Enable(false);
+				Unknown2FC->Gadget->Unknown_8C(true);
+				Unknown2FC->Pull->Set_Hidden(true);
 			}
 			if (HeadPull) {
-				HeadPull->Unknown00->Enable(false);
-				HeadPull->Unknown00->Unknown_8C(true);
-				HeadPull->Unknown04->Set_Hidden(true);
+				HeadPull->Gadget->Enable(false);
+				HeadPull->Gadget->Unknown_8C(true);
+				HeadPull->Pull->Set_Hidden(true);
 			}
 			break;
 	}
@@ -1047,12 +1047,12 @@ static inline bool Left_Held(Unknown_671300Class *gadget) { return gadget->Unkno
 void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 {
 	UIAvatrPullClass *pull = HeadPull;
-	if (Left_Held((Unknown_671300Class *)pull->Unknown00)) {
+	if (Left_Held((Unknown_671300Class *)pull->Gadget)) {
 		pull->Unknown08 = true;
 	}
-	if ((((Unknown_671300Class *)pull->Unknown00)->Unknown64 || ((Unknown_671300Class *)pull->Unknown00)->Unknown65) && pull->Unknown08) {
+	if ((((Unknown_671300Class *)pull->Gadget)->Unknown64 || ((Unknown_671300Class *)pull->Gadget)->Unknown65) && pull->Unknown08) {
 		AABoxClass box;
-		pull->Unknown00->Get_Bounding_Box(box);
+		pull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		float top, left, width, height;
@@ -1064,9 +1064,9 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
-		int bone = model->Get_Sub_Object_Bone_Index(pull->Unknown04);
+		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
 		model->Capture_Bone(bone);
-		Matrix3D tm = pull->Unknown04->Get_Transform();
+		Matrix3D tm = pull->Pull->Get_Transform();
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		tm[2][3] = 0.0f;
@@ -1081,7 +1081,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 	} else {
 		pull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)pull->Unknown00)->Clear_Button_Flags();
+	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
 }
 
 // A Vector2 point set member by member, tm[2][3] = 0, the edges declared up front, the tattoo offset built from the
@@ -1105,7 +1105,7 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 		point.Y = WWMath::Max(point.Y + dv, 0.0f);
 	}
 	AABoxClass box;
-	pull->Unknown00->Get_Bounding_Box(box);
+	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
 		point.X = TheRandom(0, 100) * 0.01f;
@@ -1116,9 +1116,9 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 	width = box.Extent.X * 2.0f;
 	height = box.Extent.Y * 2.0f;
 	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
-	int bone = model->Get_Sub_Object_Bone_Index(pull->Unknown04);
+	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
 	model->Capture_Bone(bone);
-	Matrix3D tm = pull->Unknown04->Get_Transform();
+	Matrix3D tm = pull->Pull->Get_Transform();
 	tm.Set_X_Translation((width * point.X) + left - box.Center.X);
 	tm.Set_Y_Translation((height * point.Y) + top - box.Center.Y);
 	tm[2][3] = 0.0f;
@@ -1131,12 +1131,12 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 // 0x54FAA0
 void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 {
-	if (((Unknown_671300Class *)ColorPull->Unknown00)->Unknown64) {
+	if (((Unknown_671300Class *)ColorPull->Gadget)->Unknown64) {
 		ColorPull->Unknown08 = true;
 	}
-	if ((((Unknown_671300Class *)ColorPull->Unknown00)->Unknown64 || ((Unknown_671300Class *)ColorPull->Unknown00)->Unknown65) && ColorPull->Unknown08) {
+	if ((((Unknown_671300Class *)ColorPull->Gadget)->Unknown64 || ((Unknown_671300Class *)ColorPull->Gadget)->Unknown65) && ColorPull->Unknown08) {
 		AABoxClass box;
-		ColorPull->Unknown00->Get_Bounding_Box(box);
+		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -1147,9 +1147,9 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RenderObjClass *model = InterfaceMesh->Peek_Object();
-		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Unknown04);
+		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);
 		model->Capture_Bone(bone);
-		Matrix3D tm = ColorPull->Unknown04->Get_Transform();
+		Matrix3D tm = ColorPull->Pull->Get_Transform();
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
@@ -1173,7 +1173,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 			cv = point.Y;
 		}
 		Vector3 color;
-		RenderObjGadgetClass *area = ColorPull->Unknown00->As_RObjGadget();
+		RenderObjGadgetClass *area = ColorPull->Gadget->As_RObjGadget();
 		Unknown_496C00(area->RObj, cu, 1.0f - cv, &color);
 		Unknown320[CurrentPart].Set(cu, cv);
 		switch (CurrentPart) {
@@ -1208,7 +1208,7 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 	} else {
 		ColorPull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)ColorPull->Unknown00)->Clear_Button_Flags();
+	((Unknown_671300Class *)ColorPull->Gadget)->Clear_Button_Flags();
 }
 
 // The translations through Set_X / Set_Y_Translation with the products parenthesised (either alone leaves
@@ -1217,15 +1217,15 @@ void StarbaseAvatarCreationInterface::Unknown_54FAA0()
 void StarbaseAvatarCreationInterface::Unknown_54FFC0()
 {
 	AABoxClass box;
-	ColorPull->Unknown00->Get_Bounding_Box(box);
+	ColorPull->Gadget->Get_Bounding_Box(box);
 	float top = box.Center.Y - box.Extent.Y;
 	float left = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f;
 	float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Unknown04);
+	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);
 	model->Capture_Bone(bone);
-	Matrix3D tm = ColorPull->Unknown04->Get_Transform();
+	Matrix3D tm = ColorPull->Pull->Get_Transform();
 	tm.Set_X_Translation((width * Unknown320[CurrentPart].Unknown00) + left - box.Center.X);
 	tm.Set_Y_Translation((height * Unknown320[CurrentPart].Unknown04) + top - box.Center.Y);
 	model->Control_Bone(bone, tm, false);
@@ -1277,9 +1277,9 @@ void StarbaseAvatarCreationInterface::Unknown_5502F0()
 	desc.Get_Facial_Feature(movable, scale);
 	MaxZoom = (float)scale;
 	if (Unknown0B0 == 1) {
-		HeadPull->Unknown00->Enable(movable);
-		HeadPull->Unknown00->Unknown_8C(!movable);
-		HeadPull->Unknown04->Set_Hidden(!movable);
+		HeadPull->Gadget->Enable(movable);
+		HeadPull->Gadget->Unknown_8C(!movable);
+		HeadPull->Pull->Set_Hidden(!movable);
 		if (!movable) {
 			Unknown30C.X = 0.5f;
 			Unknown30C.Y = 0.5f;
@@ -2308,8 +2308,8 @@ void StarbaseAvatarCreationInterface::Unknown_551B20(bool on)
 		if (Unknown240[i]) Unknown240[i]->Enable(on);
 	}
 	if (ShipPip) ShipPip->Enable(on);
-	if (ColorPull) ColorPull->Unknown00->Enable(on);
-	if (HeadPull) HeadPull->Unknown00->Enable(on);
+	if (ColorPull) ColorPull->Gadget->Enable(on);
+	if (HeadPull) HeadPull->Gadget->Enable(on);
 }
 
 // 0x551BF0

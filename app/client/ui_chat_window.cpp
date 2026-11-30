@@ -18,25 +18,25 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-// chatgadg.cpp's text entry (0x80 bytes, constructor 0x65BFD0, table 0xAF99D8), as far as this file calls it
-class ChatGadgetClass : public TextGadgetClass	// chatgadg.h
-{
-public:
-	void Unknown_65E7C0(bool is_reply);					// 0x65E7C0 (slot +0xAC's)  // NAME 3 agree qwen+sonnet [is_reply]; was reply: as chatgadg.h
-	void Unknown_65EBF0(char *buffer, int size, int &cursorpos, bool &insert);	// 0x65EBF0: the text, the cursor position and the insert mode  // NAME 1 [buffer, size, cursorpos, insert]: what 0x571470 does with them
-};
+#include "chatgadg.h"
+
+
+
+
+
+
 
 // The interface event dispatcher (0x540A20 returns its function-local static at 0xBE5AF0), as ui_chat_panel.cpp declares it
 
 
-// What InterfaceClass::Client points to, as far as this file calls it (as ui_chat_panel.cpp declares it)
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();					// +0x18 (ClientClass::As_Space_Client; SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
 
 
 

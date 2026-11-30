@@ -50,17 +50,17 @@ public:
 	int Unknown135C;										// +0x135C
 };
 
-class LineDisplayClientClass  // NAME 1: neutral (D10)
-{
-public:
-	virtual void Unknown_00();
-	virtual void Unknown_04();
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10();
-	virtual void Unknown_14();
-	virtual LineDisplaySClientClass *Unknown_18();			// +0x18: the sclient
-};
+#include "line_display_client.h"
+
+
+
+
+
+
+
+
+
+
 
 #include "..\shared\unknown_font_split_string.h"	// FontSplitStringClass: the text wrapper Add_Line splits a text with (0x2C bytes, constructor 0x4FA8F0)
 
@@ -407,7 +407,7 @@ void LineDisplayInterface::Unknown_60()
 	if (Style == "Simple" || Style == "MessageLine") {
 		LineDisplaySClientClass *sclient;
 		LineDisplayUnknown138Class *object;
-		if (Client && (sclient = Client->Unknown_18()) != 0 && sclient->Unknown127C && (object = sclient->Unknown127C->Unknown138) != 0) {
+		if (Client && (sclient = (LineDisplaySClientClass *)Client->As_Space_Client()) != 0 && sclient->Unknown127C && (object = sclient->Unknown127C->Unknown138) != 0) {
 			Vector3 offset(0.0f, object->UnknownC8, 0.0f);
 			text->Set_Position(offset);
 		}
@@ -591,7 +591,7 @@ void LineDisplayInterface::Flush_Lines()
 void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 {
 	Clear();
-	LineDisplaySClientClass *sclient = Client ? Client->Unknown_18() : 0;
+	LineDisplaySClientClass *sclient = Client ? (LineDisplaySClientClass *)Client->As_Space_Client() : 0;
 	FAIL_IF(!sclient) {
 		view = 0;
 	}
@@ -654,7 +654,7 @@ void LineDisplayInterface::Skip()
 // 0x5A8350: the mission messages (the stage, completed, expired and failed lines and their sounds); the client's Add_Line_3 / Add_Line_7 wrappers and the stage item in a local
 void LineDisplayInterface::Update_Mission_Messages()
 {
-	LineDisplaySClientClass *sclient = Client->Unknown_18();
+	LineDisplaySClientClass *sclient = (LineDisplaySClientClass *)Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 
 	DeltaPlayerClass *ad_player = sclient->AuxData;

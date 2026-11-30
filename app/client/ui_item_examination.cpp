@@ -199,13 +199,13 @@ void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)
 	InterfaceClass::Unknown_7C(view, arg);
 }
 class SpaceClientClass;	// The callees of Unknown_94 from files the tree does not have yet (interim here, D137)
-class LineDisplayClientClass  // NAME 1: neutral (D10), as ui_cinfo.cpp declares it
-{
-public:
-	virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C();
-	virtual void Unknown_10(); virtual void Unknown_14();
-	virtual SpaceClientClass *As_Space_Client();							// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
-};
+#include "line_display_client.h"
+
+
+
+
+
+
 
 #include "item\client_item_property_builder.h"	// ClientItemPropertyBuilderClass (0x521B80 / 0x521BB0 / 0x521BD0)
 #include "ui_item_examination_property_router.h"	// UIItemExaminationPropertyRouterClass (0x537830 / 0x5378C0)
