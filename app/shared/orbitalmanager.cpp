@@ -25,13 +25,13 @@
 #include "..\client\unknown_75b7b0.h"
 
 
-// the main view's callback, as orbitalmanager.cpp calls it (mainview.cpp defines it: table 0xAED01C)
-class MainViewOrbitalCallbackClass
-{
-public:
-	virtual SimpleSceneClass *Unknown_00();
-	virtual unsigned Unknown_04();
-};
+#include "..\client\mainview_orbital_callback.h"	// MainViewOrbitalCallbackClass: the main view's callback (table 0xAED01C), its two slots
+
+
+
+
+
+
 
 // one orbital of orbital%04d.ini's [ORBITAL%3.3d] (0x70 bytes)
 class OrbitalObject		// NAME 2: the client's (OrbitalObject::Update)

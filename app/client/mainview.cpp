@@ -44,15 +44,15 @@ class StarmapInterface { public: StarmapPIPClass *Get_Starmap_PIP(bool on); };  
 
 
 
-// the orbitals' callback (table 0xAED01C: 0x50C2B0 / 0x50C2D0)
-class MainViewOrbitalCallbackClass	// NAME 3 agree qwen+sonnet: neutral (D10)
-{
-public:
-	MainViewOrbitalCallbackClass(MainViewClass *view) : View(view) {}	// NAME 3 agree qwen+sonnet [view]: neutral
-	virtual SimpleSceneClass *Unknown_00() { return(View->Unknown_74()); }	// 0x50C2B0
-	virtual unsigned Unknown_04() { return(View->Sector); }			// 0x50C2D0 (the sector)
-	MainViewClass *View;							// +0x04  // NAME 2: what it holds
-};
+#include "mainview_orbital_callback.h"	// MainViewOrbitalCallbackClass (table 0xAED01C), the orbitals' callback: its slots
+inline SimpleSceneClass *MainViewOrbitalCallbackClass::Unknown_00() { return(View->Unknown_74()); }	// 0x50C2B0  // NAME 1 neutral: the orbital scene
+inline unsigned MainViewOrbitalCallbackClass::Unknown_04() { return(View->Sector); }			// 0x50C2D0 (the sector)  // NAME 1 neutral: the sector
+
+
+
+
+
+
 
 // local_interface_sort.cpp's sort object (8 bytes; ui_line_display.cpp declares it too, with its constructor 0x6E1090)
 #include "local_interface_sort.h"	// InterfaceSortClass (0x6E0E80-0x6E18B0) and the windows' scope 0x541980

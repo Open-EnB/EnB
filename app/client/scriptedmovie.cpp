@@ -1610,7 +1610,7 @@ bool ScriptedMovieViewClass::Unknown_804A70(ScriptedMovieLineClass *params)
 
 
 
-// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), laid out as mainview.cpp's MainViewOrbitalCallbackClass
+// the scripted movie's orbital callback (8 bytes, table 0xB07CFC), laid out as mainview_orbital_callback.h's MainViewOrbitalCallbackClass
 // (OrbitalManager takes that type: Create_Orbital casts to it)
 class ScriptedMovieOrbitalCallbackClass	// NAME 1: neutral (D10)
 {
