@@ -20,6 +20,7 @@
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (read inline)
 #include "..\shared\auth_product.h"
 
+
 // The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
 {
@@ -30,6 +31,7 @@ public:
 };
 
 #include "..\shared\ro_funcs.h"
+
 #include "..\shared\unknown_4a1590.h"
 
 // The control keys event slot +0x54 registers (0x10 bytes; as ui_jobs.cpp's)

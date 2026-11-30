@@ -23,7 +23,6 @@
 #include "sphereobj.h"
 #include "..\input\winmsg.h"
 #include "display.h"
-
 // dbgmgr.cpp's log
 #include "..\dbgmgr\dbgmgr.h"
 

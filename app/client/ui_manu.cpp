@@ -31,6 +31,7 @@
 
 
 
+
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 
 // gadget.cpp's gadget, gd_slider.cpp's slider, the buttons (gd_uimesh.h's ButtonGadgetClass) and the
@@ -342,6 +343,7 @@ public:
 };
 
 #include "..\shared\ro_funcs.h"
+
 // 0x65EFB0 is GadgetClass::Set_Tooltip (the static above, variadic as gadget.h declares it: the client pops each call's arguments on its own)
 
 // The formula lists under the target item's aux data ('KnownFormula', 'PreviousAttempts'; their class's global at +0x04 is

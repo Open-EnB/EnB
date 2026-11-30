@@ -29,6 +29,10 @@ inline void UIComboBoxClass::Update_Text_Field() { if (!Has_Label()) TextField->
 
 #include "..\input\input.h"
 
+
+
+
+
 // 0x578120
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :
 	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, 5),

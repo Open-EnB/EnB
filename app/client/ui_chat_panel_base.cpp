@@ -19,6 +19,8 @@
 
 
 
+
+
 // 0x56D280
 ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
 	InterfaceClass((LineDisplayClientClass *)client),

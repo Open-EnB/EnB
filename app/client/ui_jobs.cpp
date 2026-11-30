@@ -18,6 +18,7 @@
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
 
+
 // The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
 {
@@ -28,6 +29,7 @@ public:
 };
 
 #include "..\shared\ro_funcs.h"
+
 
 // The control keys event slot +0x54 registers (0x10 bytes; as ui_avatr.cpp's)
 

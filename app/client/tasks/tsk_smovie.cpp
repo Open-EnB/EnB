@@ -52,6 +52,7 @@
 
 
 
+
 // 0x76C670
 ScriptedMovieTaskClass::ScriptedMovieTaskClass(const char *moviename, int script_number) :
 	Movie_Name(NULL),

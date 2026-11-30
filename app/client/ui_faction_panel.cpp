@@ -15,6 +15,7 @@
 
 
 
+
 UIFactionPanelClass::UIFactionPanelClass(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("TSI30B", 1), client),
 	UnknownBC(0),

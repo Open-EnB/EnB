@@ -37,6 +37,7 @@ public:
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
+
 // the PDA's window calls: sclient.h's PDAInterface 0x695780 (open window 'index') / 0x695A00 (close it)
 // and SpaceClientClass 0x744560 (slot +0x58 passes 0x19, slot +0x5C 0x1A)
 
@@ -50,6 +51,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 // The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_manu.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+
 
 
 

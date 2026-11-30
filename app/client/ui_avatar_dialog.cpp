@@ -23,6 +23,8 @@
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"
 
+
+
 static inline EnvMapManagerClass *Unknown_Inline_Env_Maps(SpaceClientClass *sclient) { return(sclient->EnvironmentMapManager); }	// NAME 1: neutral (D10)
 // The buttons Unknown_54 makes (ids 1-9): their models' names and their font styles (0xB7AD2C / 0xB7AD54)
 static const char *Unknown_B7AD2C[10] = { "MORE", "SKILL", "TRADE", "EXIT", "ANSWER00", "ANSWER01", "ANSWER02", "ANSWER03", "ANSWER04", NULL };	// NAME 1: neutral (D10)

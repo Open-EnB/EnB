@@ -42,6 +42,7 @@
 #include <stdio.h>
 #include <string.h>
 
+
 // NAME 2: the distance (in field cells) of level 1 per lod setting, doubled per level (0xB7188C: eight entries, VIDTEST's
 // Land LOD 0..7 indexes it directly)
 int LandLodDistances[8] = { 8, 16, 24, 32, 48, 64, 96, 128 };

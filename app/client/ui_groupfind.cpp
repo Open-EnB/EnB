@@ -31,6 +31,7 @@ public:
 };
 
 
+
 #define NUMBER_PLAYER_RACES		3	// NAME 2 builder: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
 #define MAX_PLAYER_PROFESSIONS	3	// NAME 2 builder: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
 

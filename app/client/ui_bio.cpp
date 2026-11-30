@@ -11,6 +11,7 @@
 // (no permstr.h: 0x560880 follows this object's <string> initialiser 0x560830, so it opens ui_buff.cpp's)
 #include "..\shared\auth_product.h"
 
+
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 
 

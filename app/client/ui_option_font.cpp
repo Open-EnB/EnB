@@ -14,6 +14,7 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 
+
 // fontDatabase (0xBE67B8) is declared by fontdatabase.h / tsk_game.h under the client's FAIL_IF name
 
 

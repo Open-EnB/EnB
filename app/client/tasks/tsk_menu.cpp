@@ -17,6 +17,9 @@
 #include "..\..\dbgmgr\dbgmgr.h"
 #include "..\ui_registration.h"
 
+
+
+
 // 0x76BC50
 MainMenuTaskClass::MainMenuTaskClass() :
 	Done(false)

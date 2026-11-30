@@ -17,6 +17,7 @@
 #include "ui_attrb.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
 #include "..\shared\auxdata\delta_numbering.h"	// 0x548210 numbers the int field's global
+
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
@@ -98,6 +99,7 @@ public:
 };
 
 #include "..\common\chartemplate.h"
+
 
 // auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10), as ui_avatar_cust.cpp's

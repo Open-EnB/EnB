@@ -13,6 +13,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 
+
 // The buttons Unknown_54 makes: their models' names and their texts (0xB835F0 / 0xB83608)
 static const char *Unknown_B835F0[5] = { "exit", "bttn03", "bttn00", "bttn01", "bttn02" };	// NAME 1: neutral (D10)
 static const char *Unknown_B83608[5] = { NULL, "cancel_opt02a", "Quit_opt02a", "Login_opt02a", NULL };	// NAME 1: neutral (D10)

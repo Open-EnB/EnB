@@ -16,6 +16,7 @@
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
 
+
 // The buttons Unknown_54 makes: their models' names (0xB7E4D4), also their tooltips' entries
 static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
 

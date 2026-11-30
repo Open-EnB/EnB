@@ -7,6 +7,7 @@
 #include "fontdatabase.h"
 #include "control_keys_manager.h"
 #include "..\shared\auxdata\permstr.h"
+
 #include "inv_data.h"	// InvDataClass::Unknown_688830 (0x688830) and inv_data_peek.h's Get_Item (0x68AAA0)
 static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 agree qwen+sonnet: what it sizes
 

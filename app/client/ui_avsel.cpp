@@ -64,6 +64,7 @@
 #include "ui_group.h"
 #include "..\shared\ro_funcs.h"
 #include "..\input\input.h"
+
 // (FlashingGadgetEvent, the client's RTTI name 0xB7C068: gadget.h)
 
 
@@ -75,6 +76,7 @@
 // fontmanager.h (with fontdatabase.h; its 0xBE67B8 is tsk_game.h's since P-H12-3)
 
 #include "fontmanager.h"
+
 
 
 
@@ -261,6 +263,7 @@ class LoginTaskClass;
 // +0x4C is fontsys_cursor.h's FontSysCursor (Rectangle3DClass::Set_Color 0x6E2A20)
 #include "textgadg.h"
 #include "fontsys_cursor.h"
+
 
 
 

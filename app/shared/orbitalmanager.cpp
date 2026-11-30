@@ -24,6 +24,7 @@
 #include "ro_funcs.h"
 #include "..\client\unknown_75b7b0.h"
 
+
 // the main view's callback, as orbitalmanager.cpp calls it (mainview.cpp defines it: table 0xAED01C)
 class MainViewOrbitalCallbackClass
 {

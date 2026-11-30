@@ -18,6 +18,7 @@
 #include "ui_power.h"		// UIPowerClass (the members' +0x2C)
 #include "..\shared\auth_product.h"
 
+
 class UIGroupAvatarClass : public RefCountClass { public: char Unknown[0x1CC - sizeof(RefCountClass)]; char Name[1]; };	// NAME 1: neutral (D10): what SpaceClientClass 0x74C7B0 returns, as far as 0x595530 reads it (the name at +0x1CC)
 // gadget.cpp's gadget and the buttons (gd_uimesh.h's ButtonGadgetClass: 0x675240 / 0x675310)
 #include "gadget.h"
@@ -87,6 +88,7 @@ static const char *Unknown_B7F4F4[] = { "FORMATION", "GROUP_HELP", "GRP_LEAVE", 
 static const char *Unknown_B7F518[] = { NULL, NULL, NULL, "FORM_UP_TSI03A", "LEAVE_TSI03A", "DISBAND_TSI03A", NULL, NULL, NULL };	// NAME 1: neutral (D10)
 
 // The SignalMap the group events go to: a function-static instance (co.cpp's 0x4F7EF0), not rebuilt
+
 #include "client_object_events.h"
 
 
@@ -721,6 +723,7 @@ void GroupInterface::Unknown_60()
 
 
 #include "target_find.h"	// (0x7C43A0; SClient +0x12A4 derives from it: constructor 0x7C6120)
+
 
 
 

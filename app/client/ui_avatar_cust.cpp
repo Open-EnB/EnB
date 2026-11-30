@@ -126,6 +126,7 @@
 #include "..\shared\ro_funcs.h"
 #include "..\input\input.h"
 
+
 // The client at InterfaceClass +0x40, as this file calls it
 class LineDisplayClientClass  // NAME 1: neutral (D10)
 {
@@ -152,6 +153,8 @@ class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avat
 };
 
 
+
+
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
 
@@ -163,7 +166,10 @@ class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avat
 
 
 
+
+
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
+
 
 
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC (sclient.h declares the pointer), as ui_avatr.cpp does

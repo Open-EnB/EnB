@@ -15,6 +15,7 @@
 #include "ui_cinfo.h"
 #include "..\shared\auth_product.h"
 
+
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_avatar_cust.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
 {

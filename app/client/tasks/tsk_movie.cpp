@@ -25,6 +25,7 @@ public:
 };
 #include "..\..\input\input.h"
 
+
 // 0x76BF40
 MovieTaskClass::MovieTaskClass() :
 	Index(0),

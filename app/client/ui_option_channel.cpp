@@ -16,6 +16,19 @@
 #include "..\shared\auth_product.h"
 // The chat channels' names (.data 0xBA8C20-0xBA8C50, also read by ui_chat_panel.cpp's initialiser 0x568700)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 // The channel each check joins or leaves (0xBE5CB8, filled by the initialiser 0x5C8CC0), NULL for none
 static const char *Unknown_BE5CB8[21] = {	// NAME 1: neutral (D10)
 	NULL, Unknown_BA8C20, Unknown_BA8C3C, NULL, Unknown_BA8C24, Unknown_BA8C40, NULL,
