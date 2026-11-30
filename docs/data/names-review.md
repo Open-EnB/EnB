@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1332 | 665 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1333 | 665 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6350 | 0 |
-| 2 | one namer's description of what it is or does | 5278 | 3268 |
+| 2 | one namer's description of what it is or does | 5277 | 3268 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18975 | 5515 |
 
 ## For review (score 3 and below)
@@ -19156,7 +19156,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaSubCategoryClass` | `app/client/aux_roots_manu.h:18` | net7: Net-7 AuxSubCategory confirmed by structure (Net-7 Construct 3 = ours; AuxSubCategories holds SubCategory[5]; C# fields = ours (same names, same order)); C# ItemSubcategoryEntry |
 | 2 | `DeltaCategoryClass` | `app/client/aux_roots_manu.h:43` | net7: Net-7 AuxCategory confirmed by structure (Net-7 Construct 3 = ours; AuxCategories holds Category[5]; C# fields = ours (same names, same order)); C# ItemCategoryEntry |
 | 2 | `DeltaPrimaryCategoryClass` | `app/client/aux_roots_manu.h:68` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
-| 2 | `DeltaKnownFormulaClass` | `app/client/aux_roots_manu.h:79` | net7: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula |
 | 2 | `DeltaManufacturingLabClass` | `app/client/aux_roots_manu.h:91` | d24: the client's root string "ManufacturingLab", Westwood XxxClass (D24); structure = Net-7 AuxManufacturingIndex / C# ManufacturingLabObject (C# fields = ours (same names, same order); Net-7 Construct 21 children = ours) |
 | 2 | `DeltaReputationClass` | `app/client/aux_roots_player.h:94` | net7: Net-7 AuxReputation confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# PilotReputation |
 | 2 | `DeltaPlayerClass` | `app/client/aux_roots_player.h:149` | d24: the client's root string "Player", Westwood XxxClass (D24); structure = Net-7 AuxPlayerIndex / C# PilotData (C# fields = ours (same names, same order); Net-7 Construct 18 children = ours) |
@@ -30634,7 +30633,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 2 |
 | string | 6 |
 | thunk | 25 |
-| thunk A | 263 |
+| thunk A | 264 |
 | thunk B | 2 |
 | thunk C | 9 |
 | thunk confirmed | 157 |

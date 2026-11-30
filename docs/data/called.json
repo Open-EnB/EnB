@@ -3227,9 +3227,6 @@
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaItemClass@@@@2HA": [
 "0xC41624"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaKnownFormulaClass@@@@2HA": [
-"0xC41628"
-],
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaMission@@@@2HA": [
 "0xC415FC"
 ],
@@ -3250,6 +3247,9 @@
 ],
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaSubCategoryClass@@@@2HA": [
 "0xC4160C"
+],
+"data:?UnknownGlobal@?$DeltaItemArrayClass@VKnownFormulaData@@@@2HA": [
+"0xC41628"
 ],
 "data:?UnknownGlobal@?$DeltaTemplateClass@H@@2HA": [
 "0xC416A8"

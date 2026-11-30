@@ -483,11 +483,9 @@ def retail_names(text):
 
 
 _RETAIL = _CONFIDENCE = None
-# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/):
-# DeltaKnownFormulaClass -> KnownFormulaData came with tier1d.py (7bee6bb90) after the renames ran, and
-# formula_entry.h, aux_roots_manu.h and co.cpp still spell DeltaKnownFormulaClass. Drop a row here once
-# classrename.py has renamed it in the source.
-RENAME_NOT_APPLIED = {'DeltaKnownFormulaClass'}
+# keep rows of class-renames.tsv the source has not applied yet (the class keeps its Delta<X>Class name in app/).
+# Empty since run 2026-11-30 (AUD2): DeltaKnownFormulaClass -> KnownFormulaData (tier1d.py, 7bee6bb90) is applied.
+RENAME_NOT_APPLIED = set()
 # The renamed definitions' tag as the source holds it: classrename.py writes nametag.py's new form
 # `// NAME 5 thunk A: binary.md 5.11` (aa49bc30a), the source keeps the D56 form of the renames
 # (`// NAME 5: thunk order A, binary.md 5.11`, 75989fd71), and the tag moved behind `before the rename`

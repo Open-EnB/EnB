@@ -1257,7 +1257,7 @@ void DeltaShipClass::Add(int narrow, DeltaClass *child)
 
 // ManufacturingLab.KnownFormula.N (0x6FB760)
 inline
-DeltaKnownFormulaClass::DeltaKnownFormulaClass(const char *name) :
+KnownFormulaData::KnownFormulaData(const char *name) :
 	DeltaContainer(name),
 	ItemName("ItemName", ""),
 	ItemID("ItemID", -1),
