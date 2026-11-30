@@ -5,8 +5,8 @@
 **	client's 0xB9F270)
 **
 **	The radar (the main view's +0x80): each frame it walks the client's objects for the gutter and the starmap, and holds
-**	the hovered and the targeted object. 0x50 bytes, no virtuals. Included before sclient.h, whose stand-in of the same
-**	layout gives way to this one (interim placement, D137: the rest of the tree still reads sclient.h's).
+**	the hovered and the targeted object. 0x50 bytes, no virtuals. sclient.h includes this header at its end (run
+**	2026-11-29, I8: its stand-in of the same layout went).
 */
 
 #if defined(_MSC_VER)
@@ -17,7 +17,7 @@
 #define __RADAR_SYSTEM_H
 
 #include "ref_ptr.h"
-#include "ui_cpit.h"
+#include "object_watch.h"	// ObjectWatchClass (RadarSystemWatchClass's base)
 
 class SpaceClientClass;
 class GutterRadarClass;

@@ -1611,7 +1611,7 @@ void MainViewClass::Update_Radar()
 	SpaceClientClass *sclient = (SpaceClientClass *)Client->As_Space_Client();
 	PDAInterface *pda = sclient->PDAWindow;
 	LocalInterfaceSort sort(this, 0);
-	Radar->Unknown_7BCA70(GutterRadar, ((StarmapInterface *)pda->UnknownA8)->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
+	Radar->Unknown_7BCA70(GutterRadar, pda->Starmap->Get_Starmap_PIP(true), Create_Peek((SceneClass *)Unknown_64()));
 }
 
 

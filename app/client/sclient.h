@@ -329,44 +329,8 @@ public:
 };
 
 class RadarSystemClass;
-#ifndef __RADAR_SYSTEM_H
-// radar_system.cpp's radar (the main view's +0x80), declared as far as cpacket.cpp calls it
-class RadarSystemClass	// NAME 2 d24: class-from-file (D24) for radar_system.cpp
-{
-public:
-	RadarSystemClass(SpaceClientClass *client);					// 0x7BC770 (0x50 bytes; the main view's 0x50BA60)  // NAME 1 [client]: what 0x50BA60 passes
-	~RadarSystemClass();								// 0x7BC930 (the main view's Shutdown 0x50C2F0)
-	void Unknown_7BD920(int index);						// 0x7BD920 (cpacket.cpp: WARP_INDEX 156)  // NAME 3 agree qwen+sonnet [index]: the packet's Index
-	void Set_Target(ClientObjectClass *target);	// 0x7BD6E0 (the main view's 0x513630 / 0x512400: the target)  // NAME 3 agree qwen+sonnet [target 1 neutral]; was Unknown_7BD6E0: what 0x512400 passes
-	void Clear_Paths(bool arg); bool Unknown_7BD980(); const class NavigationListClass &Get_Target_Path();	// 0x7BCA40 (the main view's slot +0x18); 0x7BD980: the warp path is built, 0x7BD960 the path (ui_cpit.cpp's warp button 0x583250)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7BCA40: neutral
-	void Unknown_7BCA70(GutterRadarClass *object, StarmapPIPClass *arg, const RefCountPtr<RefCountClass> &scene);	// 0x7BCA70 (the main view's 0x512A00, every frame; the scene's RefCountPtr: VC6 binds Create_Peek(SceneClass *) to 0x50BA60's RefCountPtr<RefCountClass>, and a named RefCountPtr<SceneClass> adds a frame slot the client lacks)  // NAME 1 [object, arg, scene]: what 0x512A00 passes
 
-	char Unknown00[0x4D]; bool ShowObjectNames; char Unknown4E[0x50 - 0x4E];	// +0x4D: names of the objects under the mouse ('/art name', 0x74ABC0)	// NAME 3 agree qwen+sonnet [ShowObjectNames]; was Unknown4D
-};
-#endif
-
-// what the PDA's +0xA8 points to, as far as the main view's 0x512A00 calls it
-class PDAInterfaceUnknownA8Class	// NAME 1: neutral (D10)
-{
-public:
-	StarmapPIPClass *Get_Starmap_PIP(bool on);	// 0x7C8DB0 (its +0xA0, or NULL when its +0x7C is set and +0xA0's 0x693040 says no)  // NAME 1 [on]: what 0x512A00 passes  // NAME 5: thunk order probable, binary.md 5.11
-};
-
-#ifndef PDAINT_H	// pdaint.cpp's PDA (SpaceClientClass +0x1284; Init news it, 0xC0 bytes), as far as SpaceClientClass and the main view's 0x512A00 use it (pdaint.h's class where it comes first)
-class PDAInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	PDAInterface(SpaceClientClass *client);					// 0x693140
-	void Unknown_695F40();								// 0x695F40 (SpaceClientClass 0x742530, ui_chat_panel.cpp, on every change of view)
-	void Unknown_695FE0(bool on);						// 0x695FE0 (the starbase view's 0x69CDE0 passes true)  // NAME 3 agree qwen+sonnet [on]: neutral
-	bool Open_Window(int index);						// 0x695780 (ui_ptrade.cpp's slot +0x58 passes false: the trade window's +0xDC)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_695780: neutral (pdaint.h)
-	bool Unknown_695A00(int index, bool arg);	// 0x695A00 (ui_cinfo.cpp's key 4 passes 2, 1)  // NAME 1 [index, arg]: neutral (pdaint.h)
-
-	char Unknown84[0xA8 - 0x84];
-	PDAInterfaceUnknownA8Class *UnknownA8;				// +0xA8 (0x512A00 calls its 0x7C8DB0)
-	char UnknownAC[0xC0 - 0xAC];
-};
-#endif
+class PDAInterface;	// pdaint.h (included at the end)
 // ui_scan.cpp's scanner (the cockpit's +0xD4): ui_scan.h
 class ScannerInterface;
 
@@ -1092,5 +1056,9 @@ public:
 
 	SpaceClientClass *Client;									// +0x04  // NAME 2: what it holds
 };
+
+
+#include "radar_system.h"	// RadarSystemClass (the main view's +0x80)
+#include "pdaint.h"	// PDAInterface (SpaceClientClass +0x1284)
 
 #endif

@@ -2,8 +2,8 @@
 // 'e:\build\beta\G\app\Client\pdaint.cpp'; this header's name is provisional, NAME 1). Laid out from the constructor
 // 0x693140, the destructor 0x693950 and the set-up 0x693230 (PD1, 2026-11-08).
 //
-// sclient.h holds a stand-in view of this class for the files that only call it (SpaceClientClass, the main view, the
-// windows): it is skipped where this header comes first (#ifndef PDAINT_H), so pdaint.cpp includes this one first.
+// The one declaration of the class (run 2026-11-29, I8): sclient.h includes this header at its end, in place of the
+// stand-in view it held for the files that only call the PDA.
 #ifndef PDAINT_H  // NAME 1 [pdaint.h]: provisional header name for pdaint.cpp
 #define PDAINT_H
 

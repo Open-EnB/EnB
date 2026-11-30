@@ -9,7 +9,7 @@
 #include "rendobj.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-#include "pdaint.h"	// PDAInterface::Unknown_695E10 (before sclient.h, whose view of the class it replaces)
+#include "pdaint.h"	// PDAInterface::Unknown_695E10
 #include "inv_data.h"	// InvDataClass, its list InvDataPeekClass (inv_data_peek.h)
 #include "item\client_item_property_builder.h"	// InvDataPeekItem
 #include "sclient.h"	// SpaceClientClass (its PDAWindow +0x1284), Unknown_BE67BC

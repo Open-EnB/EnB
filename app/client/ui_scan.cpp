@@ -477,11 +477,11 @@ void ScannerInterface::Unknown_60()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (sclient != NULL) {
 		RadarSystemClass *radar = sclient->MainView->Radar;
-		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount; sclient.h declares the class as far as cpacket.cpp calls it)
+		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
 			if (Buttons[2]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[1], *(int *)&radar->Unknown00[0x48]);
+				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
 			} else if (Buttons[1]->Is_Unknown2C_08()) {
-				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[0], *(int *)&radar->Unknown00[0x48]);
+				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[0], radar->GutterCount);
 			}
 		}
 	}

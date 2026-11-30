@@ -19,24 +19,7 @@ class AvatarDescriptionClass;
 class FontSys;
 class CockpitInterface;
 
-// UnknownAF0DD0Class, the object watcher's base: client.h (through sclient.h) or eff_o.h declares it
-
-// A watched object pointer over UnknownAF0DD0Class (0x18 bytes before a subclass's own members; slots +0x04 / +0x08
-// 0x57DC20 / 0x57DBF0 first emitted in ui_cpit.cpp, shared by the cockpit's two watchers and the 0x28-byte object
-// 0x5DBFC0 at its +0xD0): slot +0x0C is the subclass's notice that the object goes (interim placement: D137)
-class ObjectWatchClass : public UnknownAF0DD0Class	// NAME 3 agree qwen+sonnet; was UnknownObjectWatchClass: neutral (D10)
-{
-public:
-	ObjectWatchClass() : Object(NULL) {}
-	virtual void Unknown_04(int arg) { Unknown_Watch_0C(); Unknown_08(NULL); }	// +0x04 0x57DC20 (the object's node goes)  // NAME 1 [arg]: eff_o.h's
-	virtual void Unknown_08(ClientObjectClass *object) { Object = object; Unknown_73FDB0(&Node, object); }	// +0x08 0x57DBF0  // NAME 1 [object]: what it holds
-	virtual void Unknown_Watch_0C() = 0;						// +0x0C
-	operator ClientObjectClass * () { return(Object); }	// (the asserts' 'CurrentHarvestable == 0' / '!= 0' read +0x04)
-	void operator = (ClientObjectClass *object) { Unknown_08(object); }	// (a virtual call to slot +0x08 where the member is set)
-
-	ClientObjectClass *Object;							// +0x04  // NAME 3 agree qwen+sonnet: what it holds
-	DataNode<UnknownAF0DD0Class *> Node;				// +0x08 (vtable 0xAF0DDC; constructor 0x584C50)  // NAME 2: eff_o.h's watch nodes'
-};
+#include "object_watch.h"	// ObjectWatchClass, the base of the cockpit's watchers
 
 // The cockpit's watcher of the hulk being looted (+0xF4; vtable 0xAF0DBC, constructor 0x584A80)
 class UICpitHulkWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
