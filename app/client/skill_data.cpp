@@ -3,8 +3,8 @@
 #include "skill_data.h"
 #include "aux_skill.h"
 #include "..\shared\auth_product.h"
-// (0x818590's assert names it; skillnam.cpp is not rebuilt yet)
-class SkillNamesDatabase { public: static int Max_Skill(); };	// NAME 5: 0x6A4F40's assert
+#include "skillnam.h"	// SkillNamesDatabase
+// (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)
 // as co.cpp's
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
 // (+0x10BC of the client: the time; sclient.h does not hold it, skill_render.cpp's stand-in does)

@@ -15,7 +15,6 @@
 #include "..\packets\pkgmresetmission.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The buttons Unknown_54 makes: their models' names (0xB91C40)
 static const char *Unknown_B91C40[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)

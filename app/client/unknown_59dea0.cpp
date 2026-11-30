@@ -9,7 +9,7 @@
 #include "..\audio\soundlib.h"
 #include "..\packets\pkclientchat.h"
 #include "..\shared\auth_product.h"
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
 // The buttons' models (0xB802A0)
 static const char *Unknown_B802A0[2] = { "yes", "no" };	// NAME 1: neutral (D10)

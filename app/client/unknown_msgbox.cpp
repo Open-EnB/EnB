@@ -26,9 +26,10 @@
 
 // InterfaceClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+#include "..\shared\ro_funcs.h"	// Unknown_497240
+#include "unknown_msgbox.h"	// its own: Unknown_589CA0
 
 
-void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (ro_funcs.cpp: MeshGeometryClass::ALLOW_NPATCHES on every mesh's model, through the sub-objects)  // NAME 1 [Unknown_497240, robj, on]: neutral (D10)
 
 // 0x587570
 ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()

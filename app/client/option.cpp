@@ -8,7 +8,7 @@
 #include "..\..\wwlib\point.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-void Message_Info(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// NAME 5 [Message_Info]: the client's WWPROFILE("Message_Info") label (D198)
+#include "..\shared\message.h"	// Message_Info
 
 OptionManagerClass *OptionManagerClass::Instance;
 

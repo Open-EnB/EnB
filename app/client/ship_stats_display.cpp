@@ -14,9 +14,9 @@
 #include "fontmanager.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
+#include "..\shared\ro_funcs.h"	// Unknown_495FD0
 class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: as gadget.cpp's
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 3 agree qwen+sonnet [robj, tex 1 neutral, index 1 neutral]: as avatar.cpp's
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
+
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its Unknown70 set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)

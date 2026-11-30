@@ -6,6 +6,7 @@
 #include "wwprofile.h"
 #include "..\..\wwlib\wwstring.h"
 #include <string.h>
+#include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
 
 // fontdatabase.cpp defines it in its own file; its layout restated here (data members only, as unknown_6ca0c0.cpp does).
 struct ColorInfoStruct  // fontdatabase.cpp's (0x10 bytes)
@@ -26,9 +27,8 @@ struct EffectInfoStruct  // fontdatabase.cpp's (0x24 bytes)
 	TPoint2D<float> Offset;													// +0x1C
 };
 
-extern Unknown_6BCFB0Class *TheFontSoundManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10): FontSys's sounds (main_client.cpp declares it so)
-void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (cdecl): the pointer's position, 0..1 (gadget.cpp, scriptedmovie.cpp declare it so)  // NAME 1 [x, y]: neutral
-bool Unknown_42EC60(int key, int arg);	// 0x42EC60 (cdecl): a button down (gadget.cpp declares it so)  // NAME 1 [button, arg]: neutral
+// (two lines in place of the removed local declarations: the assert below keeps the client's __LINE__)
+
 static inline void Add_Dots(StringClass &text) { text += "..."; }	// NAME 3 agree qwen+sonnet: what it does; the one-line layer spends the budget so the client's += calls Get_Length and Store_Length out of line (0x6CCFDC / 0x6CD009)
 // 0x6CCE60: Update_Text's countdowns after the effects (+0x254 .. +0x268, one per frame): at zero each puts back what
 // its effect changed (+0x488 the offset, +0x27C, +0x4A4 the colour from Colors[+0x44C], +0x284, +0x288, and +0x29C

@@ -10,7 +10,7 @@
 #include "unknown_signalbase.h"
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
-unsigned int Get_Milliseconds();				// 0x4A3B40, the aux-data clock	// NAME 5 thunk probable; was Unknown_Get_Ticks
+#include "..\shared\auxdata\unknown_root.h"	// Get_Milliseconds
 #include "..\shared\auth_product.h"
 
 

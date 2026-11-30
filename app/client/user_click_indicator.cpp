@@ -9,8 +9,8 @@
 #include "..\..\wwmath\sphere.h"
 #include "..\..\wwmath\matrix3d.h"
 #include "..\shared\g_assert.h"
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp's: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
 static const char *_BoneNames[4] = { "T", "R", "B", "L" };	// 0xB91C7C  // NAME 3 agree qwen+sonnet: what it holds
 

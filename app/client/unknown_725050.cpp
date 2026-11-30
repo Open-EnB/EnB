@@ -197,8 +197,8 @@ void UnknownB02C90Class::Unknown_08()
 #include "ini.h"
 #include "strtok_r.h"
 #include <stdio.h>
+#include "..\common\item_template.h"	// Parse_Matrix
 
-void Parse_Matrix(Matrix3D &transform, const char *text);	// 0x831950 (cdecl; a Matrix3D from a Mount line's text)  // NAME 3 agree qwen+sonnet [transform 1 neutral, text 1 neutral]; was Unknown_831950: what 0x7251C0 passes
 
 // 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
 void UnknownB02C90Class::Unknown_04(int base_asset)

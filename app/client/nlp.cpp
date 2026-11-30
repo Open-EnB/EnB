@@ -10,8 +10,8 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <ctype.h>
+#include "..\main\unknown_4441e0.h"	// TheRandom
 
-extern RandomClass TheRandom;	// NAME 3 agree qwen+sonnet; was Unknown_BDBB84: neutral (D10), as eff_o.cpp's
 
 // 0xB9D668: the talk animations' levels (the first one above the value; 5 past the last)
 static const char Talk_Anim_Levels[5] = { 7, 15, 30, 45, 60 };	// NAME 3 agree qwen+sonnet; was Unknown_B9D668: neutral (D10)

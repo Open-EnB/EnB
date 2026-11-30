@@ -13,7 +13,7 @@
 #include "..\packets\pkmove.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-bool Unknown_42EC60(int key, int arg);							// 0x42EC60 (a key down: input.cpp's)  // NAME 1 [button, arg]: neutral
+#include "..\input\input.h"	// Unknown_42EC60
 inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
 // NOT EXACT: the client keeps an EH state around the new UnknownAFE0B8Class (a byte state store before Get_Bool, attempts.csv); ours has none
 ViewButtonClass::ViewButtonClass(int x, int y, int width, int height, MainViewClass *view) :

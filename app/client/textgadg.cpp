@@ -16,6 +16,7 @@
 #include "ww3d.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
+#include "..\shared\ro_funcs.h"	// Unknown_497300
 
 
 
@@ -24,7 +25,6 @@
 
 
 
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
 typedef char Unknown_RefCountPtr_Scene_Size[sizeof(RefCountPtr<SceneClass>)];	// NAME 1: not the client's: instantiates RefCountPtr<SceneClass> so its friend Create_Peek (0x514960) is visible (VC6 injects a template's friends on instantiation, as sclient.cpp)
 

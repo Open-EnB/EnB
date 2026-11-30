@@ -11,7 +11,7 @@
 #include <algorithm>
 #include "..\shared\auth_product.h"
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
-bool Unknown_70B3D0(ClientObjectClass *object);								// 0x70B3D0 (co_player_relationship.cpp)
+#include "co_player_relationship.h"	// Unknown_70B3D0
 
 // @0x7C3F10
 TargetFindClass::TargetFindClass(SpaceClientClass *client) :

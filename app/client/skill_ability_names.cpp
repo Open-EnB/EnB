@@ -11,14 +11,14 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\kv_tripl.h"
 #include "..\shared\split_string.h"
+#include "..\shared\kv_util.h"	// Unknown_4BB3F0
 namespace std { template<> inline hashtable<pair<std::string const, unsigned int >, std::string, hash<std::string >, _Select1st<pair<std::string const, unsigned int > >, equal_to<std::string >, allocator<unsigned int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(_Select1st<pair<std::string const, unsigned int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = _M_next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x42C650 (inpkeys.cpp's copy, the one the static initialiser 0x8143D0 calls)
-// skillnam.cpp's (not rebuilt yet)
-class SkillNamesDatabase { public: static int Max_Skill();	// NAME 5: 0x6A4F40's assert
-	static int Get_Skill_Index(const std::string &name);	// NAME 3 agree qwen+sonnet; was Unknown_818170: neutral (D10)
-	static int Get_Skill_Range(int skill, unsigned int level);	// NAME 3 agree qwen+sonnet; was Unknown_818340: neutral (D10)
-	static TextureClass *Get_Skill_Icon(int skill); };	// NAME 3 agree qwen+sonnet; was Unknown_818430: neutral (D10)
-// kv_util.cpp's
-bool Unknown_4BB3F0(KVTripleListClass &list, INIClass &ini, const char *section);	// NAME 1: neutral (D10)
+#include "skillnam.h"	// SkillNamesDatabase
+// (blank lines in place of the removed local declarations: the asserts below keep the client's __LINE__ values)
+
+
+
+
 
 std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
 std::vector<SkillAbilitiesStruct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts

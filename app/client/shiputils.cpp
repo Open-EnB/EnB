@@ -574,7 +574,7 @@ void Set_Engine_Glow(RenderObjClass *robj, bool on)	// NAME 3 agree qwen+sonnet:
 #include "eff_o.h"
 #include "sclient.h"
 #include "client.h"
-extern Random2Class Unknown_BDADC8;	// NAME 1 [Unknown_BDADC8]: 0xBDADC8, a global generator outside this file (soundlib.cpp's)
+#include "..\main\unknown_4441e0.h"	// Unknown_BDADC8
 enum { DAMAGE_NO_CHANGE = 0 };	// NAME 2: a level of 0 leaves the bone as it is (scriptedmovie.cpp's DAMAGE_PARTICLES_NO_CHANGE); 1 only clears it
 int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned object_id);	// 0x812210, defined after 0x8117D0 (the client's order)
 static inline void Remove_Damage_Objects(RenderObjClass *robj, int bone)	// NAME 2 [all]: what it does: a bone's 'd4m' / 'mobdam' objects taken off (inline in 0x810CF0 and 0x8117D0, twice each)

@@ -30,6 +30,7 @@
 #include "..\..\ww3d2\layer.h"
 #include "..\shared\auxdata\permstr.h"
 #include "..\shared\auth_product.h"
+#include "..\shared\unknown_490900.h"	// Unknown_491550
 static Vector3 CoordsColor(0.0f, 0.5f, 1.0f);		// 0xBE87A0 (0x7BF870): the avatar's or the map's position  // NAME 1: what 0x7C1C50 shows in it
 static Vector3 PointerCoordsColor(0.1f, 1.0f, 0.1f);	// 0xBE87B0 (0x7BF8A0): the pointer's  // NAME 1: what 0x7C1C50 shows in it
 static Vector3 TargetCoordsColor(1.0f, 0.1f, 0.1f);	// 0xBE8790 (0x7BF8D0): the target's  // NAME 1: what 0x7C1C50 shows in it
@@ -72,7 +73,6 @@ StarmapPIPClass::StarmapPIPClass(SpaceClientClass *client) :
 	ShowCoords = OptionManagerClass::Instance->Get_Int("Starmap_ShowCoords");
 	LabelMode = OptionManagerClass::Instance->Get_Int("Starmap_Label");
 }
-
 
 // @0x7BFF20
 StarmapPIPClass::~StarmapPIPClass()
@@ -274,7 +274,7 @@ void StarmapPIPClass::Unknown_7C0EA0(bool on)
 
 
 
-float Unknown_7BF630();								// 0x7BF630 (starmap_data.cpp: the PC icon size)
+
 // NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client;
 // a named layer (the client re-takes its address) and Position through a reference (X read through the address)
 // @0x7C0440
@@ -351,7 +351,7 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 
 
 
-void Unknown_491550(float *x, float *y);			// 0x491550 (unknown_490900.cpp; not in its header: sbaseview.h reaches sclient.cpp, whose send pad 0x758210 moves with a declaration more)  // NAME 1: neutral (D10)
+
 // @0x7C0620
 void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 {

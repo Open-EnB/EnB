@@ -9,8 +9,8 @@
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\shared\g_assert.h"
+#include "..\shared\ro_funcs.h"	// Unknown_496AE0
 
-void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 
 // 0x6A4500 (no callers: the functions below inline it; the client emits it last)
 void ShortcutRangeGaugeClass::Stop_Sound()
