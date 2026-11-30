@@ -29,85 +29,85 @@
 #include "control_keys_manager.h"						// ControlKeysManager::Create / Destroy (0x719D50 / 0x719E10): Init's and the destructor's
 #include "mousetbl.h"									// Unknown_7228C0 / Unknown_723150 (0x7228C0 / 0x723150): the cursor table's loader / unloader
 														// (as tsk_login.cpp)
-void Load_Actions(const char *ini);					// 0x6766E0: 'action.ini'
-void Unload_Actions();									// 0x676A00: Load_INIs' 0x6766E0 undone
-class SkillNamesDatabase { public: static void Unknown_817070(const char *ini, const char *ex_ini);	// 0x817070: 'cskill_t.ini', 'cskill_ex_t.ini'
-	static void Unload(); };						// 0x816E60	// NAME 3 agree qwen+sonnet; was Unknown_816E60
-class SkillAbilityNamesDatabase { public: static void Unknown_814620(const char *ini, const char *ex_ini);	// 0x814620: 'cskill_ability_t.ini', 'cskill_ability_ex_t.ini'
-	static void Unload(); };						// 0x814430	// NAME 3 agree qwen+sonnet; was Unknown_814430
+#include "acticon.h"							// Load_Actions 0x6766E0, Unload_Actions 0x676A00
+
+#include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
+
+#include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
+
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
-void Unknown_70A7E0(const std::string &ini);			// 0x70A7E0: 'gutter_color.ini'
-void Unknown_70AD70();									// 0x70AD70
+#include "inisup.h"								// INISection, before co_player_relationship.h's "class INISection;" (VC6 takes the first key: Section private)
+#include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
 #include "client_lego_impl.h"							// the bone maps of cbasset.ini: Init_Bone_Maps 0x729BF0, Shutdown_Bone_Maps 0x729D60
 #include "mv3dview.h"									// Movie3DViewClass: view mode 3
-extern HWND Main_Window;							// 0xBDAA7C (input.cpp's: the window Init was given): what Pump_Messages redraws
+#include "..\input\input.h"						// Main_Window 0xBDAA7C, Unknown_42EDB0 / 42EA80 / 42E8A0
 #include "..\shared\auth_product.h"
 // The object at 0xC404D8 is WWAudioClass::_theInstance (WWAudioClass's ctor and dtor set it): the constructor
 // sets its +0x19A5, which queues sounds started during the load
 #include "WWAudio.h"
 #include "avatar.h"
 #include "vertmaterial.h"
-// The members' classes as far as the constructor and destructor build and free them (decal.h's layouts)
-class Unknown619280Class		// NAME 1: neutral (D10): 0x44 bytes, constructor 0x619280 (before ui_ship_cust.cpp)
-{
-public:
-	Unknown619280Class();								// 0x619280
-	// (its destructor 0x618C10 is the implicit one: Shutdown inlines it)
+// The members' classes the constructor and destructor build and free
+#include "decal.h"									// Unknown619280Class, DecalLibraryClass
 
-	int Unknown00;										// +0x00 the pass count
-	RefCountPtr<TextureClass> Unknown04[4][2];			// +0x04 [pass][stage]
-	ShaderClass Unknown24[4];							// +0x24 [pass]
-	RefCountPtr<VertexMaterialClass> Unknown34[4];		// +0x34 [pass]
-};
 
-class DecalLibraryClass
-{
-public:
-	// (its destructor 0x618A50 is the implicit one: ~SpaceClientClass calls it out of line, Shutdown inlines it)
-	void Load(const char *textures, const char *swatches, const char *secret_textures);	// 0x75BE00 (decal.cpp)  // NAME 2: what it does  // NAME 2 builder [textures, swatches, secret_textures]: the INI names
 
-	std::vector<RefCountPtr<TextureClass> > Unknown00;	// +0x00 (decal.h's TextureArray)
-	std::vector<RefCountPtr<TextureClass> > Unknown10;	// +0x10 (SecretTextureArray)
-	std::vector<Unknown619280Class> Unknown20;			// +0x20 (SwatchArray)
-	Unknown619280Class Unknown30;						// +0x30
-	Unknown619280Class DefaultMaterial;						// +0x74	// NAME 3 agree qwen+sonnet; was Unknown74
-};
 
-class Unknown67D360Class		// NAME 1: neutral (D10): 0x14 bytes, destructor 0x67D360
-{
-public:
-	~Unknown67D360Class();								// 0x67D360
 
-	char Unknown00[0x14];
-};
 
-class EnvMapManagerClass
-{
-public:
-	EnvMapManagerClass() : Unknown10(2) {}
-	void Load(const char *ini);							// 0x760360 (env_map_manager.cpp): 'envmaps.ini'  // NAME 2: what it does
-	void Unknown_760770(int base_asset, bool a);		// 0x760770 (env_map_manager.cpp): 0x745000 / 0x745050 pass Unknown126C and Unknown1320  // NAME 1 [base_asset, a]: SERVER_PARAMETERS 66's BackdropBaseAsset; neutral
 
-	std::vector<Unknown67D360Class> Unknown00;			// +0x00 (its destructor 0x67CEA0)
-	int Unknown10;										// +0x10 (2)
-	INIClass INI;										// +0x14  // NAME 2: what it is
-};
 
-class ProjectedDecalAssetClass		// NAME 3 agree qwen+sonnet; was Unknown758F40Class: neutral (D10): 0x0C bytes, destructor 0x758F40
-{
-public:
-	// (the destructor 0x758F40 is the implicit one: Shutdown inlines it, the vector's 0x755CE0 calls it)
 
-	float BaseSize; RefCountPtr<TextureClass> Texture; bool Lighting;	// +0x00 / +0x04 / +0x08 (proj_decal_manager.h's)
-};
 
-class ProjDecalManagerClass
-{
-public:
-	void Load(const char *ini);							// 0x763050 (proj_decal_manager.cpp): 'proj_dec.ini'  // NAME 2: what it does
 
-	std::vector<ProjectedDecalAssetClass> Unknown00;			// +0x00 (its destructor 0x755CE0)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "env_map_manager.h"						// Unknown67D360Class, EnvMapManagerClass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "proj_decal_manager.h"						// ProjectedDecalAssetClass, ProjDecalManagerClass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The interface objects Init creates (each file's constructor before its first assert; kernel-map-step9.md
 // 9f's interface base not rebuilt). The reference-counted ones keep their count in a second base at +0x38
@@ -155,21 +155,21 @@ class SClientUnknown135CViewClass : public UIViewClass { public: char Unknown4C[
 #include "ui_line_display.h"						// UILineDisplayClass (0x5A5410, 0x100 bytes; Init passes the SClient as its client)
 
 
-class HotKeysInterfaceClass : public InterfaceClass
-{
-public:
-	HotKeysInterfaceClass(SpaceClientClass *client);					// 0x59C6F0	// NAME 3 agree qwen+sonnet [client]
+#include "ui_hot_keys.h"
 
-	// 0x84 bytes: no members of its own here
-};
 
-class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	SpaceTalkTreeInterface(SpaceClientClass *client);				// 0x64F310
-	void Unknown_64EED0();								// 0x64EED0 (0x742530, for the main and +0x135C views)
-	char Unknown180[0x184 - 0x180];
-};
+
+
+
+
+
+#include "ui_talkt_space.h"
+
+
+
+
+
+
 
 #include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
 
@@ -183,14 +183,14 @@ public:
 
 
 
-class GalaxyMapClient  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	GalaxyMapClient();								// 0x7A4830
-	virtual ~GalaxyMapClient();
+#include "galaxy_map_client.h"
 
-	char Unknown04[0xCC - 0x04];
-};
+
+
+
+
+
+
 
 #include "targeting.h"
 
@@ -239,12 +239,12 @@ public:
 
 
 
-class SClientUnknown12BCClass
-{
-public:
-	virtual ~SClientUnknown12BCClass();
-	virtual bool Unknown_04();							// +0x04 (Do_Frame deletes the object when it is true)
-};
+#include "unknown_723210.h"
+
+
+
+
+
 
 // The 0x50-byte view at SpaceClientClass +0x1358 (constructor 0x514CC0): sclient.h
 
@@ -293,7 +293,7 @@ static void Unknown_740050(const char *text, const char *delimiters, unsigned ma
 // 0xC07550 is Render2DClass::ScreenResolution (render2d.h, included above): the text's coordinate range
 // (Init, Shutdown and Do_Frame push PxProcess on px_process.h's PxProcessList::Push 0x455D10 and pop it with
 // PxProcessList::Pop 0x455F60)
-void Unknown_6E6A90(EffectClass *effect);			// 0x6E6A90 (eff_o.cpp): Shutdown, per effect left
+
 
 static std::string Unknown_BE81B0("megan_wlc.wav");	// 0xBE81B0: not used (its initialiser 0x740400 and atexit destructor 0x7404C0 sit between 0x740050 and the constructor)  // NAME 1 [Unknown_BE81B0]: neutral (D10)
 static int INIUsers;									// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
@@ -770,20 +770,20 @@ void SpaceClientClass::Unknown_7429B0()
 #pragma auto_inline(on)
 
 
-// sound_manager.cpp's sound manager (the global 0xBE82A4), as far as Do_Frame calls it (cpacket.cpp declares its other members)
-class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\sound_manager.cpp
-{
-public:
-	void Unknown_75B320();								// 0x75B320 (Do_Frame, after Process_Packets)
-};
-extern SoundManagerClass *TheSoundManager;					// 0xBE82A4  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
-extern int Frame_Toggle;								// NAME 3 agree qwen+sonnet; was Unknown_BE350C: neutral (D10): Do_Frame sets it to the base's toggled +0x1128 for the frame
-extern unsigned int Unknown_BE5F34;						// gadget.cpp's: Do_Frame takes up to 20 more events while it has 0x1100
-unsigned int Get_Milliseconds();						// 0x4A3B40, the aux-data clock (unknown_root.h)	// NAME 5 thunk probable; was Unknown_Get_Ticks
 
-void Unknown_42EDB0();									// NAME 1 [Unknown_42EDB0]: neutral (D10) (input.cpp's neighbourhood), as tsk_login.cpp
-bool Unknown_42EA80(KernelEventClass *event);			// NAME 1 [Unknown_42EA80]: the input queue's next event (input.cpp), as tsk_login.cpp
-void Unknown_42E8A0(KernelEventClass *event);			// NAME 1 [Unknown_42E8A0]: hands the event on (input.cpp), as tsk_login.cpp
+#include "sound_manager.h"							// SoundManagerClass, TheSoundManager 0xBE82A4
+
+
+
+
+
+#include "..\shared\observer.h"					// Frame_Toggle
+
+#include "..\shared\auxdata\unknown_root.h"		// Get_Milliseconds 0x4A3B40
+
+
+
+
 #include "gadget.h"										// 0x65F780: GadgetClass::Process_Input over the view's gadgets, as tsk_login.cpp
 
 #include "..\audio\soundlib.h"
@@ -2680,7 +2680,7 @@ bool SpaceClientClass::Unknown_745FF0(const char *text)
 
 
 
-extern unsigned int State_Blend_Time;	// 0xBE71D4 (postate.cpp: the state blend time; 0x7472A0's waggle)
+
 // 0x7472A0 (no caller: dead code kept): '/latency get send|recv' and '/latency set send|recv|waggle = N' on the
 // connection's option slot +0x30 (0, 1 read; 2, 3 set), the waggle into the state blend time 0xBE71D4
 bool SpaceClientClass::Unknown_7472A0(const char *text)
@@ -4512,7 +4512,7 @@ void SpaceClientClass::Unknown_744560(int arg)
 
 
 
-bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *co);	// 0x70BAC0 (cdecl; 0x74D780 skips such an object)  // NAME 1 [client, co]: what 0x74D780 passes
+
 
 // 0x74D780
 bool SpaceClientClass::Is_PVP_Attackable(ClientObjectClass *co)

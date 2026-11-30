@@ -28,7 +28,7 @@
 
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-SignalMap &Unknown_4F7EF0();
+#include "unknown_signalbase.h"	// Unknown_4F7EF0
 
 // The data next to the object's code (.data 0xB93ACC-0xB93AE7): the pool sizes the constructor hands
 // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply
@@ -864,7 +864,7 @@ template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDa
 
 
 
-void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 (g_assert.h's reporter)
+#include "..\shared\message.h"	// Message_Error 0x4BC260
 static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, float *hsv);
 
 // 0x6F5140
@@ -1730,15 +1730,15 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 template<class T> static inline DeltaTemplateClass<T> *Unknown_Get_Item(DeltaArrayClass<T> *array, unsigned index) { std::vector<DeltaClass *> &Items = array->Children; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplateClass<T> *)Items[index]); }	// NAME 2: what it does; the client's name is unknown (D198)
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
 #define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
-class ProjDecalManagerClass	// NAME 2 builder: the FAIL_IF's 'proj_decal_manager' (sclient.cpp declares its other members)
-{
-public:
-	void Unknown_7633E0(DecalGeneratorClass *generator, const ProjectedDecalClass &decal, RenderObjClass *model);	// 0x7633E0 (the damage decals 0x6FD310: an aux item's value onto the model)  // NAME 1 [generator, decal, model]: what 0x6FD310 passes
-};
-void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions);	// 0x80F220 (cdecl, shiputils.cpp): the colorization regions onto a new model  // NAME 1 [model, regions]: what 0x6FCB70 passes
+#include "proj_decal_manager.h"
+
+
+
+
+#include "shiputils.h"	// Apply_Ship_Colorization, Update_Damage_Particles, Update_Blood_Particles
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);
+
 inline void ClientObjectClass::Unknown_Damage_Reset() { if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) { int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1; Set_Engine_Glow(RenderObject, 0); Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150); UnknownFC = false; for (int j = 0; j < 4; j++) Unknown104[j] = 1; Unknown104[4] = 1; } }
 // NOT EXACT: inline budget (the client calls the IsOrganic find 0x705450, the fourth 0x6F5140 and the RefCountPtr assignments 0x4153B6 out of line, ours inlines them; the client holds the 1 in edi; attempts.py show 0x6FCB70)
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
@@ -2106,10 +2106,10 @@ void ClientObjectClass::Unknown_6FDBD0()
 
 
 
-// shiputils.cpp's damage-state calls, as far as the damage state 0x6FE1E0 makes them (cdecl, not rebuilt): the ship's
-// four quadrant levels and its hull level (type 1), or the hull level with the view (the other types); both return +0x150
-int Update_Damage_Particles(RenderObjClass *model, int *levels, int hull_level, ClientClass *client, unsigned id, int unknown);	// 0x810CF0  // NAME 1 [model, levels, hull_level, client, id, unknown]: what 0x6FE1E0 passes
-int Update_Blood_Particles(RenderObjClass *model, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int unknown);	// 0x8117D0  // NAME 1 [model, hull_level, number, id, organic, view, client, unknown]: what 0x6FE1E0 passes
+
+
+
+
 // a damage fraction's level: 4 from one half, 3 from a quarter, 2 above 0, else 1 (inline in 0x6FE1E0)
 static inline int Unknown_Damage_Level(const float &damage) { if (damage >= 0.5f) return(4); if (damage >= 0.25f) return(3); if (damage > 0.0f) return(2); return(1); }	// NAME 1 [damage]: what it is
 
@@ -2270,7 +2270,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 #include "client_lego_impl.h"	// the sub parts' legos (SUBPARTS 0x6FEF70)
 // 0x6FEF70 (cpacket.cpp's SUBPARTS 180): the +0xB4 object drops the old sub parts' legos (last first), the
 // list takes the packet's names, and each gets its lego from 0x7294D0; then 0x6FCB70
-RefCountPtr<LegoClass> Unknown_7294D0(const LegoIdentifierClass &id, int kind, int value, ClientClass *client, float scale);	// 0x7294D0 (cdecl, client.cpp's run; not rebuilt)  // NAME 1 [id, kind, value, client, scale]: what 0x6FEF70 passes
+#include "unknown_7294d0.h"
 void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 {	UnknownB8.size();	// a dead read (no code) spends the inline budget: the vector's _Destroy 0x700E60 then stays out of line as the client's (P-IB1-1)
 	if (UnknownB4) {
