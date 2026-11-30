@@ -339,4 +339,6 @@ struct Unknown714E10Struct	// NAME 1: neutral (D10)
 	int Time;						// +0x2C  // NAME 2: what it holds
 };
 
+extern unsigned int State_Blend_Time;	// 0xBE71D4 (postate.cpp: 0x7179A0's blend time; CLIENT_SET_TIME 52 stores the round trip time in it)  // NAME 3 agree qwen+sonnet; was Unknown_BE71D4: neutral (D10)
+
 #endif

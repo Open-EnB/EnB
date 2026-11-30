@@ -176,4 +176,6 @@ inline void Track_Mouse(int delta)	// NAME 3 agree qwen+sonnet [delta 1 neutral]
 
 
 
+bool Unknown_42EC60(int key, int unknown2);	// 0x42EC60 (cdecl): *0xBDAA70's slot +0x0C, a button or key down  // NAME 3 agree qwen+sonnet [key, Unknown_42EC60 1 neutral, unknown2 1 neutral]: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1
+
 #endif //__INPUT_H

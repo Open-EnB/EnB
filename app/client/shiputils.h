@@ -41,4 +41,6 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 // two 'Level<n>' models per level on random bones; returns the looping sound's effect id, else effect_id (0 once ended)
 int Update_Blood_Particles(RenderObjClass *robj, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int effect_id);	// 0x8117D0 (cdecl; FAIL_IFs l.790 / l.859)  // NAME 2: what it does
 
+void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *env_maps, const Vector3 *skin);	// 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)  // NAME 1 [Unknown_80FCE0, robj, regions, env_maps, skin]: neutral (D10)
+
 #endif // SHIPUTILS_H

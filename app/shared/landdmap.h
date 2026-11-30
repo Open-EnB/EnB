@@ -75,4 +75,6 @@ public:
 	float							Unknown8C;							// NAME 1: +0x8C, never written
 };
 
+extern DisplacementMapLandClass *TheDisplacementMapLand;	// 0xBDC0D8 (landdmap.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
+
 #endif //__LANDDMAP_H

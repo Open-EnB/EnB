@@ -45,4 +45,6 @@ public:
 	AudibleSoundClass *Sounds[NUM_CHANNELS];										// +0x300 (Play_2D_Sound's, 0x75B0D0)  // NAME 2: what they hold
 };
 
+extern SoundManagerClass *TheSoundManager;	// 0xBE82A4 (sound_manager.cpp)  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
+
 #endif //SOUND_MANAGER_H

@@ -49,4 +49,7 @@ public:
 	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 3 agree qwen+sonnet: the INI entry and the assert
 };
 
+void Load_Actions(const char *filename);	// 0x6766E0: 'action.ini'  // NAME 3 agree qwen+sonnet [filename 2 builder]; was Unknown_6766E0
+void Unload_Actions();	// 0x676A00: Load_Actions undone  // NAME 3 agree qwen+sonnet; was Unknown_676A00
+
 #endif

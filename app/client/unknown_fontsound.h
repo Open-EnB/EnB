@@ -38,4 +38,6 @@ class Unknown_6BCFB0Class															// NAME 1 [Unknown_6BCFB0Class]: neutral
 		DynamicVectorClass<PlayingSoundStruct *> Sounds;								// NAME 2 [Sounds]
 };
 
+extern Unknown_6BCFB0Class *TheFontSoundManager;	// 0xBE67B4 (unknown_fontsound.cpp): FontSys's sounds  // NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)
+
 #endif

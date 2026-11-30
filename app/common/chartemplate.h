@@ -52,4 +52,7 @@ public:
 	static int _References;							// 0xBF3084: the client's assert
 };
 
+int Unknown_82F350(int race, int prof);	// 0x82F350: race and profession to the class index  // NAME 1 [Unknown_82F350]: neutral (D10); NAME 2 [race, prof]: the FAIL_IFs'
+const char *Unknown_82F3C0(int template_idx);	// 0x82F3C0: a character template's name  // NAME 1 [Unknown_82F3C0]: neutral (D10); NAME 2 [template_idx]: the FAIL_IF's
+
 #endif

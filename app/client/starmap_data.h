@@ -48,4 +48,6 @@ private:
 	void Create_Mesh();									// 0x7BEF50  // NAME 3 agree qwen+sonnet: what it does
 };
 
+float Unknown_7BF630();	// 0x7BF630: the PC icon size  // NAME 1 [Unknown_7BF630]: neutral (D10)
+
 #endif //__STARMAP_DATA_H

@@ -45,4 +45,14 @@ struct GutterColorsClass	// NAME 3 agree qwen+sonnet; was GutterColorSetStruct: 
 GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70B0A0 (radar_data.cpp)  // NAME 1 [Unknown_70B0A0]: the gutter colours of an object
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70BAC0  // NAME 1 [Unknown_70BAC0]: the object is a player in the client's group
 
+class PlayerObjectRelationshipPacket;
+class PlayerObjectReactionUpdatePacket;
+class PlayerObjectIsAttackingUpdatePacket;
+void Unknown_70A7E0(const std::basic_string<char, std::char_traits<char>, std::allocator<char> > &filename);	// 0x70A7E0: 'gutter_color.ini'  // NAME 1 [Unknown_70A7E0, filename 2 builder]: sclient.cpp's name
+void Unknown_70AD70();	// 0x70AD70: empties the table  // NAME 1 [Unknown_70AD70]: sclient.cpp's name
+bool Unknown_70B3D0(ClientObjectClass *object);	// 0x70B3D0: false for the seven object types Neutral skips (0x7C4940's caller)  // NAME 1 [Unknown_70B3D0, object 2 builder]: neutral (D10)
+void Unknown_70CC40(SpaceClientClass *sclient, PlayerObjectRelationshipPacket *packet);	// 0x70CC40: cpacket.cpp's RELATIONSHIP 137 handler  // NAME 1 [Unknown_70CC40, sclient, packet]: what the handler passes
+void Unknown_70CC90(SpaceClientClass *sclient, PlayerObjectReactionUpdatePacket *packet);	// 0x70CC90: cpacket.cpp's 138 handler  // NAME 1 [Unknown_70CC90, sclient, packet]: what the handler passes
+void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePacket *packet);	// 0x70CD50: cpacket.cpp's ATTACKER_UPDATES 139 handler  // NAME 1 [Unknown_70CD50, sclient, packet]: what the handler passes
+
 #endif //__CO_PLAYER_RELATIONSHIP_H
