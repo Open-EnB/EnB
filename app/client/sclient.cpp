@@ -3,7 +3,7 @@
 **	Original location: e:\build\beta\G\app\Client\sclient.cpp (client 0x7405E0-0x7429B0, the skeleton); SpaceClientClass (sclient.h). Notes at the end.
 */
 #include <windows.h>
-#include "eff_o.h"							// before client.h, which declares EffectObjectClass only as far as the lists need it
+#include "eff_o.h"
 #include "sclient.h"
 #include "..\common\connect.h"
 #include "..\packets\pk.h"

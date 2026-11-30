@@ -39,21 +39,7 @@ class ItemInfoClass;
 
 #include "co.h"
 
-#ifndef EFF_O_H	// eff_o.cpp's effect object as far as the lists need it (eff_o.h, included first, declares it all)
-class EffectClass  // NAME 5: thunk order A, binary.md 5.11
-{
-public:
-	virtual ~EffectClass();						// +0x00
-	void Unknown_6E74B0(int arg);						// 0x6E74B0 (eff_o.cpp)
-	void Unknown_6E6ED0(int arg);						// 0x6E6ED0 (eff_o.cpp)
-	void Unknown_6E6E30();								// 0x6E6E30 (eff_o.cpp; cpacket.cpp's REMOVE_EFFECT 15)
-	bool Unknown_6E6AD0();								// 0x6E6AD0 (eff_o.cpp; SpaceClientClass::Process_AI removes the effect when it is false)
-
-	HashNodeClass<EffectClass *> Node;			// +0x04 ClientClass::EffectList's node  // NAME 2: what it is
-	char Unknown20[0x30 - 0x20];						// +0x20
-	unsigned ID;										// +0x30 the list's key  // NAME 2: what it is
-};
-#endif
+#include "eff_o.h"	// EffectClass, ClientClass::EffectList's objects
 
 // The objects of ClientClass's third list: influence.cpp's base (vtable 0xB07730, 0x28 bytes; NebulaInfluenceClass in influence.h
 // derives from it through UnknownObjectInfluenceClass)
@@ -109,19 +95,7 @@ class PxList;
 // px_process.cpp's list (0x0C bytes, constructor 0x455A90, destructor 0x455AB0; app\shared\px_process.h)
 #include "..\shared\px_process.h"
 
-// The 0x10-byte object at ClientClass +0x18 (constructor 0x763E00, destructor 0x763E30: between
-// proj_decal_manager.cpp and tsk_game.cpp; file unknown)
-class RSLRegistryClass	// NAME 2 d24: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1)
-{
-public:
-	RSLRegistryClass();								// 0x763E00
-	void Unknown_763E70(const char *ini);				// 0x763E70: SpaceClientClass::Init passes 'rs.ini'	// NAME 3 agree qwen+sonnet [ini_name]
-	void *Unknown_764030(int rslid); class RenderStateListClass *Unknown_764060(const char *name);	// 0x764060: the render state list of that name (ui_mesh.cpp's 0x5B8330 asserts 'list')  // NAME 3 agree qwen+sonnet [name, rslid]: neutral; 0x764030 (co.cpp's model loader: the render state list of a base asset's RSLID) / the INI key it is read from
-	void Shutdown();								// 0x763FF0 (SpaceClientClass::Shutdown, before the delete)  // NAME 5: thunk order probable, binary.md 5.11
-	~RSLRegistryClass();								// 0x763E30
-
-	char Unknown00[0x10];
-};
+#include "unknown_763e00.h"	// RSLRegistryClass, ClientClass +0x18 (0x10 bytes, constructor 0x763E00, destructor 0x763E30)
 
 #pragma pack(push, 4)		// the client's layout: the vtable pointer isn't padded for ServerTimeOffset (as tsk_game.h)
 class ClientClass		// NAME 2 d24: class-from-file (D24) for client.cpp; the client names no class

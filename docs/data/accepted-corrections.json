@@ -324,7 +324,7 @@
   {
    "address": "0x812390",
    "lib": "app",
-   "file": "shiputils",
+   "file": "frameint",
    "moved_to": null,
    "decision": "D293",
    "note": "Lost in the full verify after wt/i5's header changes (ui_proc.h, slot / font / packet copies to their headers), though shiputils.cpp includes none of them: EXACT when shiputils.cpp is compiled alone (appfile.py match, same tree). A cross-TU tie-break inside one cl.exe process (audit item #1, run 2026-11-29 D1). Lost until regained."
