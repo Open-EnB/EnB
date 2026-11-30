@@ -14,18 +14,18 @@ class UIMeshClass;
 class UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UIProcessClass(UIMeshClass *uimesh) : UIMesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
+	UIProcessClass(UIMeshClass *uimesh) : Mesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
 	virtual ~UIProcessClass() {}							// 0x5B97E0 (deleting 0x5B97B0)
 	virtual bool Unknown_04() { Unknown_5DCCE0(1, -1); return(true); }	// +0x04 0x5B9790: started
-	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 1 [time]: what 0x5B9410 passes
+	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 3 agree qwen+sonnet [time]: what 0x5B9410 passes
 	virtual void Unknown_0C() { Unknown_5DCCE0(2, -1); }	// +0x0C 0x5B96D0: ended
 	virtual int Unknown_10() { return(0); }				// +0x10 0x5B96F0
 	void Unknown_5DCCE0(int event, int arg);			// 0x5DCCE0: { this, event, arg } to the mesh's observers (0x49EAB0)  // NAME 1 [event, arg]: neutral
 
-	DataNode<UIProcessClass *> Node;						// +0x04  // NAME 1: what it is
-	UIMeshClass *UIMesh;								// +0x14  // NAME 2: the FAIL_IFs' 'uimesh'
-	int Slot;											// +0x18: the mesh's channel (-1: none)  // NAME 1: neutral
-	int Id;												// +0x1C (0x5B9550 / 0x5B98B0 remove by it)  // NAME 1: neutral
+	DataNode<UIProcessClass *> Node;						// +0x04  // NAME 3 agree qwen+sonnet: what it is
+	UIMeshClass *Mesh;								// +0x14  // NAME 3 agree qwen+sonnet; was UIMesh: the FAIL_IFs' 'uimesh'
+	int Slot;											// +0x18: the mesh's channel (-1: none)  // NAME 3 agree qwen+sonnet: neutral
+	int Id;												// +0x1C (0x5B9550 / 0x5B98B0 remove by it)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // The animation process (0x30 bytes, table 0xAF5D94; constructor 0x5DCD20, destructor 0x5DD2E0)
@@ -37,10 +37,10 @@ public:
 };
 
 // The morph process (0x30 bytes, table 0xAF5D94's class too; constructor 0x5DCF00)
-class UIProc5DCF00Class : public UIProcessClass	// NAME 1: neutral (D10)
+class UIMorphProcessClass : public UIProcessClass	// NAME 3 agree qwen+sonnet; was UIProc5DCF00Class: neutral (D10)
 {
 public:
-	UIProc5DCF00Class(UIMeshClass *uimesh, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5DCF00  // NAME 2 builder [uimesh, morph_anim]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
+	UIMorphProcessClass(UIMeshClass *uimesh, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5DCF00  // NAME 2 builder [uimesh, morph_anim]: the FAIL_IFs'; NAME 1 [loop, a..d]: neutral
 	char Unknown20[0x30 - 0x20];						// +0x20
 };
 

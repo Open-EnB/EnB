@@ -21,27 +21,27 @@ class PDAInterface;		// pdaint.h's PDA
 class UIPdaCargoClass : public UIInvClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_pda_cargo.cpp
 {
 public:
-	enum { NUM_BUTTONS = 5 };							// NAME 1: the set-up's loop over 0xB83820 (gadgets 13..17)
+	enum { NUM_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB83820 (gadgets 13..17)
 	UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda);	// 0x5CF9B0 (the kind 10; deleting 0x5CFCB0)  // NAME 1 [client, pda]: what the PDA passes
 	virtual ~UIPdaCargoClass();							// 0x5CFCE0
 	virtual void Unknown_54();							// +0x54 0x5CFE40 (FAIL_IFs '!InterfaceMesh' l.118, '!first_bttn' l.129; G_ASSERT 'font' l.167)
 	virtual void Activate();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D05E0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x5D09B0 (every frame: the credits when changed, the combo's, the base's)
-	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceClass's
 	void Unknown_5D0A20(bool on);						// 0x5D0A20 (0x695DC0: the base's +0xB8 bit 0)  // NAME 1 [on]: neutral
-	void Unknown_5D0A50(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 1 [all]: as ui_attrb.cpp's 0x547C20
+	void Update_Credits(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5D0A50: as ui_attrb.cpp's 0x547C20
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: the FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
-	void Unknown_5D0D20(bool reverse);					// 0x5D0D20 (the next sort, or the order reversed: 'Inv_Sort%d_Name', the INVENTORY_SORT packet)  // NAME 2 [reverse]: what it toggles
+	void Unknown_5D0D20(bool reverse);					// 0x5D0D20 (the next sort, or the order reversed: 'Inv_Sort%d_Name', the INVENTORY_SORT packet)  // NAME 3 agree qwen+sonnet [reverse]: what it toggles
 
 	PDAInterface *PDA;								// +0xD0 (the constructor's)  // NAME 2: what it is
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD4 ('TSI04A'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
 	ButtonGadgetClass *Buttons5[NUM_BUTTONS];			// +0xD8 ('BUTTON01' vault, 'BUTTON02' equipment, 'BUTTON03' sort / reverse, 'EXIT')  // NAME 1: neutral (the base has Buttons)
-	RefCountPtr<UIComboBoxClass> Filter;				// +0xEC ('filter', 'Combo01'; the items 0xB83834)  // NAME 2: its sub-object's name
-	GadgetInvSlider *Slider;							// +0xF0 (gadget 19)  // NAME 2: its type's file
-	int SortIndex;										// +0xF4 (0..2: 'Inv_Sort%d_Name'; the option 'Inv_Sort_Cargo')  // NAME 2: what it holds
-	bool SortReverse;									// +0xF8 (the option 'Inv_Sort_Cargo_Reverse')  // NAME 2: the option's
+	RefCountPtr<UIComboBoxClass> Filter;				// +0xEC ('filter', 'Combo01'; the items 0xB83834)  // NAME 3 agree qwen+sonnet: its sub-object's name
+	GadgetInvSlider *Slider;							// +0xF0 (gadget 19)  // NAME 3 agree qwen+sonnet: its type's file
+	int SortIndex;										// +0xF4 (0..2: 'Inv_Sort%d_Name'; the option 'Inv_Sort_Cargo')  // NAME 3 agree qwen+sonnet: what it holds
+	bool SortReverse;									// +0xF8 (the option 'Inv_Sort_Cargo_Reverse')  // NAME 3 agree qwen+sonnet: the option's
 	std::string FilterName;								// +0xFC (the option 'Inv_Filter_Cargo')  // NAME 2: the option's
 };
 

@@ -81,7 +81,7 @@ bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x49611
 
 
 static const char *Unknown_B846BC[] = { "logo00", "logo01", "logo02", "logo03", "logo04", "ebweb", "exit" };	// NAME 1: neutral (D10)
-static const char *Unknown_B846DC[NUM_SITES] = {	// NAME 1: neutral (D10)
+static const char *Site_URLs[NUM_SITES] = {	// NAME 3 agree qwen+sonnet; was Unknown_B846DC: neutral (D10)
 	"http://www.ebgames.com/ebx/categories/products/product.asp?pf_id=224120",
 	"http://www.gamestop.com/product.asp?product%5Fid=644886",
 	"http://www.amazon.com/exec/obidos/ASIN/B000067O0P/qid=1027574831/sr=8-154/ref=sr_8_154/103-3882812-1780658",
@@ -171,7 +171,7 @@ bool Unknown5DB670InterfaceClass::Process_Input(int key)
 		case 4:
 		case 5:
 		case 6:
-			Unknown_5DBD50(key - 1);
+			Open_Site(key - 1);
 		case 7:
 			Task->Unknown_7693E0();
 			return(true);
@@ -180,7 +180,7 @@ bool Unknown5DB670InterfaceClass::Process_Input(int key)
 }
 
 // 0x5DBD50
-void Unknown5DB670InterfaceClass::Unknown_5DBD50(int site)
+void Unknown5DB670InterfaceClass::Open_Site(int site)
 {
 	StringClass url = Get_Site_URL(site);
 	if (!url.Is_Empty()) {
@@ -195,7 +195,7 @@ const char *Unknown5DB670InterfaceClass::Get_Site_URL(int site)
 {
 	G_ASSERT(site >= 0 && site < NUM_SITES);
 	if (site >= 0 && site < NUM_SITES) {
-		return(Unknown_B846DC[site]);
+		return(Site_URLs[site]);
 	}
 	return("");
 }

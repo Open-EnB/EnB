@@ -229,7 +229,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 			NameGadget->Dirty = true;
 			Unknown_61F180();
 		}
-		NameGadget->Unknown_6AAD10();
+		NameGadget->Update();
 	}
 	Unknown_61A4D0();
 	Process_Confirmation();
@@ -747,7 +747,7 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 	while (it != Gadgets.end()) {
 		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
-			FontSys *font = TheFontManager->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+			FontSys *font = TheFontManager->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Set_Alpha(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}

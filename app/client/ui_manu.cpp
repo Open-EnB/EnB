@@ -802,10 +802,10 @@ void UIManuClass::Update_Buttons()
 	bool valid = (validity && validity->Unknown70 && validity->Value == 13) ? true : false;
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
-		go->Unknown_Set_2FC(1.0f);
+		go->Set_Alpha(1.0f);
 	} else {
 		Unknown0CC[6]->Enable(false);
-		go->Unknown_Set_2FC(0.33f);
+		go->Set_Alpha(0.33f);
 		Unknown_5B1AF0(2, true, "");
 		Unknown_5B1AF0(3, true, "");
 	}
@@ -1287,7 +1287,7 @@ void UIManuClass::Unknown_5B4850()
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Unknown0CC[6]->Enable(false);
 	RefCountPtr<FontSys> go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
-	go->Unknown_Set_2FC(0.33f);
+	go->Set_Alpha(0.33f);
 	Unknown_5B1AF0(2, true, "");
 	Unknown_5B1AF0(3, true, "");
 }
@@ -1509,7 +1509,7 @@ void UIManuClass::Unknown_5B4B10()
 	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
 }
 
-Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 1: neutral (D10)  // NAME 2 builder [item_template_id]: the FAIL_IF's
+Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client);	// item_template.cpp's (client.h's item template)  // NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / the FAIL_IF's
 // 0x5B5CD0
 static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisplayClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
 {
@@ -1525,7 +1525,7 @@ static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, LineDisp
 	int item_template_id = ((DeltaItemClass *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	Unknown831340Class *item_template = Unknown_8318B0(item_template_id, (ClientClass *)client);
+	Unknown831340Class *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }

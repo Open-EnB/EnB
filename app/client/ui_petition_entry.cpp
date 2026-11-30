@@ -47,7 +47,7 @@ void UIPetitionEntryClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B83EC8[i - 1], Unknown_B83EDC[i - 1]);	// NAME 1: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B83EC8[i - 1], Unknown_B83EDC[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_ENTRY", Unknown_B83EC8[i - 1]);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
@@ -61,7 +61,7 @@ void UIPetitionEntryClass::Unknown_54()
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
 		SubjectEditor = new UnknownTextGadgetClass(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
 		SubjectEditor->Set_Text("Enter Subject Here", 0);
-		SubjectEditor->Set_Unknown3B(false);
+		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
 
 		Unknown64.Unknown_6870E0(Slider, 7, Get_View(), 1, 1);
@@ -155,9 +155,9 @@ void UIPetitionEntryClass::Unknown_60()
 {
 	FAIL_IF(!SubjectEditor) return;
 	DetailsEditor->Update();
-	SubjectEditor->Unknown_6AAD10();
-	if (SubjectEditor->Unknown39) {
-		SubjectEditor->Unknown39 = false;
+	SubjectEditor->Update();
+	if (SubjectEditor->EnterPressed) {
+		SubjectEditor->EnterPressed = false;
 		DetailsEditor->Take_Focus();
 	}
 	if (Confirm) {
@@ -255,7 +255,7 @@ void UIPetitionEntryClass::Unknown_94()
 bool UIPetitionEntryClass::Has_Text(bool warn)
 {
 	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
-		std::string text = DetailsEditor->Get_Text();	// NAME 1: neutral (D10)
+		std::string text = DetailsEditor->Get_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (Has_Printable(text.c_str(), 3)) {
 			text = SubjectEditor->Get_Text();
 			if (Has_Printable(text.c_str(), 3)) {
@@ -340,7 +340,7 @@ bool UIPetitionEntryClass::Close_Dialog()
 bool UIPetitionEntryClass::Has_Printable(const char *text, unsigned int count)
 {
 	if (!text && !*text) return(false);
-	unsigned int found = 0;	// NAME 1: neutral (D10)
+	unsigned int found = 0;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (; *text; text++) {
 		if (*text > ' ' && ++found > count) return(true);
 	}

@@ -320,12 +320,12 @@ void UIFriendsClass::Refresh_Rows()
 			Unknown0F0[i]->Enable(true);
 			if (stricmp(info->Location.c_str(), "offline") == 0) {
 				Unknown114[i]->Set_Underline(false);
-				Unknown114[i]->Unknown_Set_2FC(0.5f);
-				Unknown130[i]->Unknown_Set_2FC(0.5f);
+				Unknown114[i]->Set_Alpha(0.5f);
+				Unknown130[i]->Set_Alpha(0.5f);
 			} else {
 				Unknown114[i]->Set_Underline(true);
-				Unknown114[i]->Unknown_Set_2FC(1.0f);
-				Unknown130[i]->Unknown_Set_2FC(1.0f);
+				Unknown114[i]->Set_Alpha(1.0f);
+				Unknown130[i]->Set_Alpha(1.0f);
 			}
 		} else {
 			Unknown114[i]->Change_Text(" ", 0);
@@ -403,17 +403,17 @@ void UIFriendsClass::Unknown_590C70()
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
 			Unknown114[i]->Set_Has_Focus(true);
-			Unknown114[i]->Unknown_Set_2FC(1.0f);
+			Unknown114[i]->Set_Alpha(1.0f);
 			if (selected) {
 				Unknown130[i]->Set_Has_Focus(true);
-				Unknown130[i]->Unknown_Set_2FC(1.0f);
+				Unknown130[i]->Set_Alpha(1.0f);
 			}
 		} else {
 			Unknown114[i]->Set_Has_Focus(false);
 			Unknown130[i]->Set_Has_Focus(false);
 			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
-				Unknown114[i]->Unknown_Set_2FC(0.5f);
-				Unknown130[i]->Unknown_Set_2FC(0.5f);
+				Unknown114[i]->Set_Alpha(0.5f);
+				Unknown130[i]->Set_Alpha(0.5f);
 			}
 		}
 	}

@@ -17258,5 +17258,77 @@
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown5C3920Class@@6B@",
   "replaces": "??_7Unknown5C3920Class@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x5DBD50",
+  "symbol": "?Open_Site@Unknown5DB670InterfaceClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5DB670InterfaceClass::Unknown_5DBD50",
+  "replaces": "?Unknown_5DBD50@Unknown5DB670InterfaceClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x5DD030",
+  "symbol": "?Init_Anim@UIAnimProcessClass@@QAEXPAVHAnimClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIAnimProcessClass::Unknown_5DD030",
+  "replaces": "?Unknown_5DD030@UIAnimProcessClass@@QAEXPAVHAnimClass@@@Z"
+ },
+ {
+  "address": "0x610E10",
+  "symbol": "?Find_Shortcut@ShortcutInterface@@QAE_NPAVGadgetClass@@PAH11@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ShortcutInterface::Unknown_610E10",
+  "replaces": "?Unknown_610E10@ShortcutInterface@@QAE_NPAVGadgetClass@@PAH11@Z"
+ },
+ {
+  "address": "0x6112B0",
+  "symbol": "?Set_Help_Sections@UIScutBarClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIScutBarClass::Unknown_6112B0",
+  "replaces": "?Unknown_6112B0@UIScutBarClass@@QAEXXZ"
+ },
+ {
+  "address": "0x611BD0",
+  "symbol": "?Set_Shortcut@UIScutBarClass@@QAE_NPAVGadgetClass@@HH_N@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIScutBarClass::Unknown_611BD0",
+  "replaces": "?Unknown_611BD0@UIScutBarClass@@QAE_NPAVGadgetClass@@HH_N@Z"
+ },
+ {
+  "address": "0x611E20",
+  "symbol": "?Clear_Shortcut@UIScutBarClass@@QAE_NPAVGadgetClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIScutBarClass::Unknown_611E20",
+  "replaces": "?Unknown_611E20@UIScutBarClass@@QAE_NPAVGadgetClass@@@Z"
+ },
+ {
+  "address": "0x611E70",
+  "symbol": "?Find_Shortcut@UIScutBarClass@@QAE_NPAVGadgetClass@@PAH1@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIScutBarClass::Unknown_611E70",
+  "replaces": "?Unknown_611E70@UIScutBarClass@@QAE_NPAVGadgetClass@@PAH1@Z"
+ },
+ {
+  "address": "0x611F60",
+  "symbol": "?Show_Group@UIScutBarClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIScutBarClass::Unknown_611F60",
+  "replaces": "?Unknown_611F60@UIScutBarClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x6172A0",
+  "symbol": "?Scroll_Down@ShardInterface@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ShardInterface::Unknown_6172A0",
+  "replaces": "?Unknown_6172A0@ShardInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x62F190",
+  "symbol": "?Create_Slots@SlotDataInterface@@UAE_NPAVRenderObjClass@@PBDH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SlotDataInterface::Unknown_C4",
+  "replaces": "?Unknown_C4@SlotDataInterface@@UAE_NPAVRenderObjClass@@PBDH@Z"
+ },
+ {
+  "address": "0x697300",
+  "symbol": "??1?$vector@PAUPersonRecordStruct@@V?$allocator@PAUPersonRecordStruct@@@std@@@std@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAUUnknown696CD0RecordStruct@@V?$allocator@PAUUnknown696CD0RecordStruct@@@std@@@std@@QAE@XZ",
+  "replaces": "??1?$vector@PAUUnknown696CD0RecordStruct@@V?$allocator@PAUUnknown696CD0RecordStruct@@@std@@@std@@QAE@XZ"
+ },
+ {
+  "address": "0x6D2500",
+  "symbol": "?Set_Text@FontManagerClass@@QAEXPBD0PAVRenderObjClass@@H@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was FontManagerClass::Unknown_6D2500",
+  "replaces": "?Unknown_6D2500@FontManagerClass@@QAEXPBD0PAVRenderObjClass@@H@Z"
  }
 ]

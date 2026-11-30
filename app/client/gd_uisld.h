@@ -37,7 +37,7 @@ public:
 	virtual int Unknown_A8() { return(Unknown0B4); }	// +0xA8 0x675460 (the first row shown)
 	virtual int Unknown_AC() { return(Unknown0AC); }	// +0xAC 0x675480
 	virtual int Unknown_B0() { return(Unknown0B0); }	// +0xB0 0x6754A0
-	void Unknown_675CF0(int count, int a, int b);		// 0x675CF0 (+0xAC, +0xB0, then slot +0xA4)  // NAME 1 [count, a, b]: neutral
+	void Set_Range(int count, int a, int b);		// 0x675CF0 (+0xAC, +0xB0, then slot +0xA4)  // NAME 3 agree qwen+sonnet [count 1 neutral, a 1 neutral, b 1 neutral]; was Unknown_675CF0: neutral
 
 	void Initialize(const char *pull, const char *bar, bool horizontal, float extra);	// 0x6755E0 (the constructors': the pull's bone captured, the track's length)  // NAME 3 agree qwen+sonnet [pull 1 neutral, bar 1 neutral, horizontal 1 neutral, extra 1 neutral]; was Unknown_6755E0: as the constructors'
 	void Unknown_675F00(Vector2 point);					// 0x675F00 (the row under a screen point)  // NAME 3 agree qwen+sonnet [point]: neutral

@@ -6,7 +6,7 @@
 **
 **	The player's options ('Client Options' in its reports): five SGI hash_maps (libs/sgistl, D87)
 **	keyed by the option's name, one per value type (bool, int, float, Vector3, std::string), each
-**	value a new'd option holding its name, its value and its default. Saved per character as
+**	value a new'd option holding its name, its value and its default. SavedShortcuts per character as
 **	player<id>_options.ini, sections BOOL-000, INT-000, FLOAT-000, VECTOR3-000, STRING-000 with
 **	OptionName / OptionValue. The object is WinMain's 'options manager' at 0xBE8B38
 **	(docs/kernel-map-step9.md); tsk_game.h (for sclient.cpp, mainview.cpp, tsk_game.cpp),

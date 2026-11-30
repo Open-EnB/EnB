@@ -92,7 +92,7 @@ bool Unknown_42EC60(int key, int arg);					// 0x42EC60 (cdecl: the input object 
 // What the software mouse holds at +0x2C (0x612430: its +0x10 is 2 when a shortcut is let go)
 class UIScutMouseUnknown2CClass { public: char Unknown00[0x10]; int Unknown10; };	// NAME 1: neutral (D10)
 // The software mouse (SpaceClientClass +0x1274; the view's slot +0x44), as far as the shortcut bars use it
-class UIScutMouseClass { public: char Unknown00[0x28]; int Unknown28; UIScutMouseUnknown2CClass *Unknown2C; };	// NAME 1: neutral (D10): +0x28 a nesting count (0x6120E0)
+class UIScutMouseClass { public: char Unknown00[0x28]; int NestingCount; UIScutMouseUnknown2CClass *Unknown2C; };	// NAME 3 agree qwen+sonnet [NestingCount, UIScutMouseClass 1 neutral, Unknown00 1 neutral, Unknown2C 1 neutral]; was Unknown28: neutral (D10): +0x28 a nesting count (0x6120E0)
 
 // The bank toggle of a bar (0x70 bytes, table 0xAF7490; constructor 0x6125B0, destructor 0x612740): its group models
 class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' model
@@ -100,11 +100,11 @@ class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' 
 public:
 	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
 	virtual ~UIScutBankGadgetClass();					// 0x612740 (slot 0x612710)
-	virtual void Enable(bool on);					// +0x40 0x6127E0  // NAME 1 [on]: the base's
-	void Unknown_612820(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 2 builder [num]: the FAIL_IFs'
+	virtual void Enable(bool visible);					// +0x40 0x6127E0  // NAME 3 agree qwen+sonnet [visible]; was on: the base's
+	void Set_Group(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 3 agree qwen+sonnet [num 2 builder]; was Unknown_612820: the FAIL_IFs'
 
 	RenderObjClass *GroupRObj[NUM_GROUPS];				// +0x64 (FAIL_IF '!GroupRObj[lp]' l.978)  // NAME 2 builder: the FAIL_IF's
-	int Group;											// +0x6C  // NAME 2: what it holds
+	int Group;											// +0x6C  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 
@@ -122,7 +122,7 @@ ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
 		Bars[lp] = new UIScutBarClass(this, InterfaceMesh, layer, lp, &id, lp);
 	}
 	for (lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-		Bars[lp]->Unknown_6112B0();
+		Bars[lp]->Set_Help_Sections();
 	}
 }
 
@@ -156,7 +156,7 @@ void ShortcutInterface::Unknown_54()
 {
 	Initialize();
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-		Bars[lp]->Unknown_611F60(0);
+		Bars[lp]->Show_Group(0);
 	}
 }
 
@@ -171,11 +171,11 @@ void ShortcutInterface::Unknown_60()
 		UnknownB4 = down;
 		if (down) {
 			for (lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-				Bars[lp]->Unknown_611F60(Bars[lp]->Group + 1);
+				Bars[lp]->Show_Group(Bars[lp]->Group + 1);
 			}
 		} else {
 			for (lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-				Bars[lp]->Unknown_611F60(Bars[lp]->Group - 1);
+				Bars[lp]->Show_Group(Bars[lp]->Group - 1);
 			}
 		}
 	}
@@ -256,7 +256,7 @@ bool ShortcutInterface::Process_Input(int key)
 	switch (key) {
 		default: {
 			for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-				if (Bars[lp]->Unknown_6120E0(key)) {
+				if (Bars[lp]->On_Key(key)) {
 					return(true);
 				}
 			}
@@ -265,7 +265,7 @@ bool ShortcutInterface::Process_Input(int key)
 		case 1: {
 			UIScutProxyGadgetClass *proxy = Unknown_610F30();
 			if (proxy) {
-				proxy->Owner->Unknown_611BD0(NULL, proxy->ButtonIndex, CURRENT_GROUP, true);
+				proxy->Owner->Set_Shortcut(NULL, proxy->ButtonIndex, CURRENT_GROUP, true);
 			}
 			return(false);
 		}
@@ -273,17 +273,17 @@ bool ShortcutInterface::Process_Input(int key)
 }
 
 // A free button of a bar, for the sort (0x10 bytes: 0x610B00 sorts one a bar)
-struct ShortcutSlotStruct	// NAME 1: neutral (D10)
+struct ShortcutSlotStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	ShortcutSlotStruct() : Found(false), Group(0), Bttn(0), Bar(0) {}
-	bool Found;											// +0x00  // NAME 1: neutral
-	int Group;											// +0x04  // NAME 1: neutral
+	bool Found;											// +0x00  // NAME 3 agree qwen+sonnet: neutral
+	int Group;											// +0x04  // NAME 3 agree qwen+sonnet: neutral
 	int Bttn;											// +0x08  // NAME 1: neutral
 	int Bar;											// +0x0C  // NAME 2 builder: the assert's 'a.Bar'
 };
 
 // The sort's order (0x613090, out of line in the sort): found first, then the lower group, then the lower bar
-struct ShortcutSlotCompareStruct	// NAME 1: neutral (D10)
+struct ShortcutSlotCompareStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	int operator () (const ShortcutSlotStruct &a, const ShortcutSlotStruct &b) const
 	{
@@ -306,7 +306,7 @@ bool ShortcutInterface::Unknown_610B00(GadgetClass *gadget)
 	}
 	std::sort(slots.begin(), slots.end(), ShortcutSlotCompareStruct());
 	if (slots[0].Found) {
-		return(Bars[slots[0].Bar]->Unknown_611BD0(gadget, slots[0].Bttn, slots[0].Group, true));
+		return(Bars[slots[0].Bar]->Set_Shortcut(gadget, slots[0].Bttn, slots[0].Group, true));
 	}
 	return(false);
 }
@@ -325,7 +325,7 @@ bool ShortcutInterface::Unknown_610C70(GadgetClass *gadget, unsigned int bar)
 	FAIL_IF(bar >= NUM_SHORTCUT_BARS) return(false);
 	int group, bttn_idx;
 	if (Bars[bar]->Unknown_611B10(&group, &bttn_idx)) {
-		return(Bars[bar]->Unknown_611BD0(gadget, bttn_idx, group, true));
+		return(Bars[bar]->Set_Shortcut(gadget, bttn_idx, group, true));
 	}
 	return(false);
 }
@@ -334,7 +334,7 @@ bool ShortcutInterface::Unknown_610C70(GadgetClass *gadget, unsigned int bar)
 bool ShortcutInterface::Unknown_610D00(GadgetClass *gadget, unsigned int bar, int group, int bttn_idx)
 {
 	FAIL_IF(bar >= NUM_SHORTCUT_BARS) return(false);
-	return(Bars[bar]->Unknown_611BD0(gadget, bttn_idx, group, false));
+	return(Bars[bar]->Set_Shortcut(gadget, bttn_idx, group, false));
 }
 
 
@@ -342,20 +342,20 @@ bool ShortcutInterface::Unknown_610D70(GadgetClass *gadget)
 {
 	bool found = false;
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-		if (Bars[lp]->Unknown_611E20(gadget)) found = true;
+		if (Bars[lp]->Clear_Shortcut(gadget)) found = true;
 	}
 	return(found);
 }
 
 
-bool ShortcutInterface::Unknown_610E10(GadgetClass *gadget, int *bar, int *group, int *bttn_idx)
+bool ShortcutInterface::Find_Shortcut(GadgetClass *gadget, int *bar, int *group, int *bttn_idx)
 {
 	FAIL_IF(!gadget) return(false);
 	FAIL_IF(!bttn_idx) return(false);
 	FAIL_IF(!group) return(false);
 	FAIL_IF(!bar) return(false);
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
-		if (Bars[lp]->Unknown_611E70(gadget, group, bttn_idx)) {
+		if (Bars[lp]->Find_Shortcut(gadget, group, bttn_idx)) {
 			*bar = lp;
 			return(true);
 		}
@@ -473,7 +473,7 @@ UIScutBarClass::~UIScutBarClass()
 
 
 
-void UIScutBarClass::Unknown_6112B0()
+void UIScutBarClass::Set_Help_Sections()
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		FAIL_IF(!ProxyButtons[lp]) continue;
@@ -583,7 +583,7 @@ bool UIScutBarClass::Unknown_611B10(int *group, int *bttn_idx)
 
 
 
-bool UIScutBarClass::Unknown_611BD0(GadgetClass *gadget, int bttn_idx, int group, bool show)
+bool UIScutBarClass::Set_Shortcut(GadgetClass *gadget, int bttn_idx, int group, bool show)
 {
 	InterfaceSortScopeClass sort(Get_Owner());
 	if (bttn_idx < 0 || bttn_idx > NUM_SHORTCUT_BUTTONS) {
@@ -617,7 +617,7 @@ bool UIScutBarClass::Unknown_611BD0(GadgetClass *gadget, int bttn_idx, int group
 		GadgetClass::Set_Tooltip(ProxyButtons[bttn_idx], "UI_SCUT", "SHORTCUTS");
 	}
 	if (show) {
-		Unknown_611F60(group);
+		Show_Group(group);
 	} else if (gadget) {
 		Bank->Enable(true);
 	}
@@ -625,13 +625,13 @@ bool UIScutBarClass::Unknown_611BD0(GadgetClass *gadget, int bttn_idx, int group
 }
 
 
-bool UIScutBarClass::Unknown_611E20(GadgetClass *gadget)
+bool UIScutBarClass::Clear_Shortcut(GadgetClass *gadget)
 {
 	bool found = false;
 	for (int g = 0; g < NUM_GROUPS; g++) {
 		for (int b = 0; b < NUM_SHORTCUT_BUTTONS; b++) {
 			if (Shortcuts[g][b] == gadget) {
-				Unknown_611BD0(NULL, b, g, false);
+				Set_Shortcut(NULL, b, g, false);
 				found = true;
 			}
 		}
@@ -677,7 +677,7 @@ bool UIScutBarClass::Unknown_611E20(GadgetClass *gadget)
 
 
 
-bool UIScutBarClass::Unknown_611E70(GadgetClass *gadget, int *group_ptr, int *bttn_idx_ptr)
+bool UIScutBarClass::Find_Shortcut(GadgetClass *gadget, int *group_ptr, int *bttn_idx_ptr)
 {
 	FAIL_IF(!gadget) return(false);
 	FAIL_IF(!bttn_idx_ptr) return(false);
@@ -695,7 +695,7 @@ bool UIScutBarClass::Unknown_611E70(GadgetClass *gadget, int *group_ptr, int *bt
 }
 
 
-void UIScutBarClass::Unknown_611F60(int group)
+void UIScutBarClass::Show_Group(int group)
 {
 	InterfaceSortScopeClass sort(Get_Owner());
 	int groups = 1;
@@ -716,7 +716,7 @@ void UIScutBarClass::Unknown_611F60(int group)
 	}
 	if (Group != group) {
 		Group = group;
-		Bank->Unknown_612820(group);
+		Bank->Set_Group(group);
 		SoundLibrary::Play_2D_Sound(Group != 0 ? "bank_toggle_a_sn_1.wav" : "bank_toggle_b_sn_1.wav", 2);
 		Mesh->Peek_Object()->Set_Sub_Object_Transforms_Dirty(true);
 		for (lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
@@ -787,11 +787,11 @@ void UIScutBarClass::Unknown_611F60(int group)
 
 
 // 0x6120E0: the shortcut's transform copied by value (Matrix3D pos, as 0x7C8490 does) gives the client's fld x, fld y before the mask
-bool UIScutBarClass::Unknown_6120E0(int key)
+bool UIScutBarClass::On_Key(int key)
 {
 	if (Bank->Unknown1C == key) {
 		SoundLibrary::Play_2D_Sound("SR_generalclick04.wav", 2);
-		Unknown_611F60(Group + 1);
+		Show_Group(Group + 1);
 		return(true);
 	}
 	if (Get_Owner()->View == NULL) return(true);
@@ -811,14 +811,14 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 				return(true);
 			}
 			KernelEventClass event;
-			mouse->Unknown28++;
+			mouse->NestingCount++;
 			ProxyButtons[index]->Set_Sticky(false);
 			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = true;
 			ProxyButtons[index]->Restore_Sticky();
-			mouse->Unknown28--;
+			mouse->NestingCount--;
 		}
 		return(true);
 	}
@@ -826,7 +826,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 		int index = key - SecondId;
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (ProxyButtons[index]->Pressed) {
-			mouse->Unknown28++;
+			mouse->NestingCount++;
 			KernelEventClass event(0, 0x1000);
 			ProxyButtons[index]->Set_Sticky(true);
 			if (shortcut) {
@@ -836,7 +836,7 @@ bool UIScutBarClass::Unknown_6120E0(int key)
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = false;
 			ProxyButtons[index]->Restore_Sticky();
-			mouse->Unknown28--;
+			mouse->NestingCount--;
 			return(true);
 		}
 	}
@@ -908,14 +908,14 @@ void UIScutBarClass::Unknown_612430()
 		if (mouse->Unknown2C == NULL) {
 			ActiveShortcut = NULL;
 		} else if (mouse->Unknown2C->Unknown10 == 2) {
-			Unknown_611BD0(NULL, ActiveShortcut->ButtonIndex, CURRENT_GROUP, true);
+			Set_Shortcut(NULL, ActiveShortcut->ButtonIndex, CURRENT_GROUP, true);
 			ActiveShortcut = NULL;
 		}
 	}
 }
 
 
-void UIScutBarClass::Unknown_6124F0(UIScutProxyGadgetClass *gadget)
+void UIScutBarClass::Set_Active_Shortcut(UIScutProxyGadgetClass *gadget)
 {
 	ActiveShortcut = gadget;
 }
@@ -978,7 +978,7 @@ UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerCl
 		FAIL_IF(!GroupRObj[lp]) continue;
 		GroupRObj[lp]->Set_Hidden(true);
 	}
-	Unknown_612820(Group);
+	Set_Group(Group);
 }
 
 
@@ -990,16 +990,16 @@ UIScutBankGadgetClass::~UIScutBankGadgetClass()
 }
 
 
-void UIScutBankGadgetClass::Enable(bool on)
+void UIScutBankGadgetClass::Enable(bool visible)
 {
-	GroupRObj[Group]->Set_Hidden(!on);
-	ButtonGadgetClass::Enable(on);
+	GroupRObj[Group]->Set_Hidden(!visible);
+	ButtonGadgetClass::Enable(visible);
 }
 
 
 
 // NOT EXACT: the client pops sprintf's arguments before calling 0x65EFB0, ours merges the pops
-void UIScutBankGadgetClass::Unknown_612820(int num)
+void UIScutBankGadgetClass::Set_Group(int num)
 {
 	FAIL_IF(num < 0) return;
 	FAIL_IF(num >= NUM_GROUPS) return;

@@ -62,7 +62,7 @@ public:
 	virtual bool Unknown_B8(int key);					// +0xB8 0x5711C0 (0x5638E0 hands slot +0x68's key on: each window's slot +0x14)  // NAME 3 agree qwen+sonnet [key]: what 0x5638E0 passes
 	virtual void Scroll_Up(int lines, unsigned int index);	// +0xBC 0x571860 (scrolled by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_BC
 	virtual void Scroll_Down(int lines, unsigned int index);	// +0xC0 0x5718B0 (scrolled back by lines)	// NAME 5 thunk probable [lines 1, index 1]; was Unknown_C0
-	virtual void Page_Up(int pages, unsigned int index);	// +0xC4 0x571900 (scrolled by pages: the window's +0x48 lines)	// NAME 5 thunk probable [pages 1, index 1]; was Unknown_C4
+	virtual void Page_Up(int pages, unsigned int index);	// +0xC4 0x571900 (scrolled by pages: the window's +0x48 lines)	// NAME 5 thunk probable [pages 1, index 1]; was Create_Slots
 	virtual void Page_Down(int pages, unsigned int index);	// +0xC8 0x571950 (scrolled back by pages)	// NAME 5 thunk probable [pages 1, index 1]; was Unknown_C8
 	virtual void Unknown_CC();							// +0xCC 0x570E40 (the viewport, the windows redrawn)
 

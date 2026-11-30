@@ -657,7 +657,7 @@ void ShipCustomizeInterface::Unknown_60()
 			Unknown_621500();
 			NameGadget->Dirty = true;
 		}
-		NameGadget->Unknown_6AAD10();
+		NameGadget->Update();
 	}
 	Unknown_624270();
 	Unknown22C->Unknown_78();
@@ -1259,7 +1259,7 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 	while (it != Gadgets.end()) {
 		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
-			FontSys *font = TheFontManager->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+			FontSys *font = TheFontManager->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Set_Alpha(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}

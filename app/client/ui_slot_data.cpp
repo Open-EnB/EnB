@@ -752,7 +752,7 @@ SlotDataGadget *SlotDataInterface::Unknown_AC(RenderObjClass *robj, const int *s
 
 
 // 0x62F190
-bool SlotDataInterface::Unknown_C4(RenderObjClass *robj, const char *format, int count)
+bool SlotDataInterface::Create_Slots(RenderObjClass *robj, const char *format, int count)
 {
 	for (int i = 0; i < count; i++) {
 		char name[32];
@@ -769,7 +769,7 @@ bool SlotDataInterface::Unknown_C4(RenderObjClass *robj, const char *format, int
 // 0x62F260
 bool SlotDataInterface::Unknown_C0(RefCountPtr<RenderObjClass> &robj, const char *format, int count)
 {
-	return(Unknown_C4(robj.Peek(), format, count));
+	return(Create_Slots(robj.Peek(), format, count));
 }
 
 

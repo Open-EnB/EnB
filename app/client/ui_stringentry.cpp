@@ -16,7 +16,7 @@
 #include "..\shared\auth_product.h"
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
-extern const int Unknown_B08C9C;			// 0xB08C9C (8)  // NAME 1: neutral (D10)
+extern const int TextGadgetFlags;			// 0xB08C9C (8)  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
 
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
@@ -64,7 +64,7 @@ void UIPTradeCreditsClass::Unknown_54()
 	if (Unknown0C4 == 0) {
 		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
 	} else if (Unknown0C4 == 1) {
-		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), Unknown_B08C9C | Unknown_B08CAC, 0);
+		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), TextGadgetFlags | Unknown_B08CAC, 0);
 	} else {
 		Unknown0AC = new UnknownTextGadgetClass(this, Unknown0C8, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
 	}
@@ -113,7 +113,7 @@ void UIPTradeCreditsClass::Unknown_60()
 			Unknown0AC->Set_Text(Unknown_4BE9D0(Unknown0AC->Get_Text()).c_str(), 0);
 		}
 		Unknown0AC->Dirty = true;
-		Unknown0AC->Unknown_6AAD10();
+		Unknown0AC->Update();
 	}
 	if (Unknown0CC && !Unknown0AC->Active && Unknown0C0 == 0) {
 		Unknown0C0 = 2;

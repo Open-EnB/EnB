@@ -58,7 +58,7 @@ void UIRadioListClass::Unknown_54()
 			Buttons[i] = Add_Button(i + 1, Unknown_B856CC[i], NULL);
 		}
 		for (i = 0; i < 7; i++) {
-			char name[0x20];	// NAME 1: neutral (D10)
+			char name[0x20];	// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(name, sizeof(name), "NAME%02d", i);
 			Rows[i] = Add_Button(i + 5, name, NULL);
 			Rows[i]->Unknown2C_0A = true;
@@ -76,13 +76,13 @@ void UIRadioListClass::Unknown_54()
 void UIRadioListClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort_scope(this);	// NAME 3 agree qwen+sonnet; was sort: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Unknown_5E80E0();
+		Clear_Names();
 		Unknown_5E81A0();
 		Top = -1;
 		Unknown_5E7F90(0);
-		Unknown_5E8930();
+		Request_List();
 		Unknown_5E8860(true);
 		Unknown_5E8040();
 		if (Buttons[0]) {
@@ -96,7 +96,7 @@ void UIRadioListClass::Deactivate()
 {
 	if (Active) {
 		Unknown_5E8860(false);
-		Unknown_5E80E0();
+		Clear_Names();
 		Unknown_5E81A0();
 		InterfaceClass::Deactivate();
 	}
@@ -105,7 +105,7 @@ void UIRadioListClass::Deactivate()
 // 0x5E7DA0
 void UIRadioListClass::Unknown_60()
 {
-	Unknown_5E8000();
+	Update_Top();
 	Unknown_5E84F0();
 }
 
@@ -141,13 +141,13 @@ bool UIRadioListClass::Process_Input(int key)
 void UIRadioListClass::Unknown_5E7F90(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_5E8000();
+	Update_Top();
 }
 
 // 0x5E8000
-void UIRadioListClass::Unknown_5E8000()
+void UIRadioListClass::Update_Top()
 {
-	int top = (int)Slider->Value;	// NAME 1: neutral (D10)
+	int top = (int)Slider->Value;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Top != top) {
 		Top = top;
 		Unknown_5E8040();
@@ -170,7 +170,7 @@ void UIRadioListClass::Unknown_5E8040()
 }
 
 // 0x5E80E0
-void UIRadioListClass::Unknown_5E80E0()
+void UIRadioListClass::Clear_Names()
 {
 	Names.clear();
 }
@@ -186,12 +186,12 @@ void UIRadioListClass::Unknown_5E81A0()
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
 void UIRadioListClass::Unknown_5E8240()
 {
-	Unknown_5E80E0();
+	Clear_Names();
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); ++it) {
-		std::string name = *it;	// NAME 1: neutral (D10)
+		std::string name = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		std::vector<std::string>::iterator pos;
 		for (pos = Names.begin(); pos != Names.end(); pos++) {
-			std::string other = *pos;	// NAME 1: neutral (D10)
+			std::string other = *pos;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			int result = wcscoll((const wchar_t *)name.c_str(), (const wchar_t *)other.c_str());
 			if (result < 0) {
 				break;
@@ -235,24 +235,24 @@ void UIRadioListClass::Unknown_5E8580(int index)
 // 0x5E85F0 (the two dead Names.size() after the packet's name assign spend the inline budget: its self-assign branch's erase called out of line, as the client's; D272)
 void UIRadioListClass::Unknown_5E85F0(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	switch (State) {
 		case 0:
 			if (key == 2) {
 				Deactivate();
 				Closed = 1;
 				if (Selection >= 0) {
-					int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
-					ClientChatRequestPacketClass packet(6, id);
+					int player_id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+					ClientChatRequestPacketClass packet(6, player_id);
 					packet.Unknown24 = Names[Selection]; Names.size(); Names.size();
 					((ClientClass *)Client)->Send_Packet(&packet);
 				}
 			} else if (key == 3) {
 				Deactivate();
 				Closed = 1;
-				if (chat) {
-					chat->Unknown_565F60(2);
+				if (chat_panel) {
+					chat_panel->Set_Window(2);
 				}
 			}
 			break;
@@ -260,8 +260,8 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 			if (key == 2) {
 				Deactivate();
 				Closed = 1;
-				if (chat) {
-					chat->Unknown_565F60(1);
+				if (chat_panel) {
+					chat_panel->Set_Window(1);
 				}
 			}
 			break;
@@ -293,19 +293,19 @@ void UIRadioListClass::Unknown_5E8860(bool on)
 }
 
 // 0x5E8930
-void UIRadioListClass::Unknown_5E8930()
+void UIRadioListClass::Request_List()
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	if (State == 0) {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
-		ClientChatRequestPacketClass packet(0x19, id);
-		packet.Unknown24 = chat->Unknown_5682C0();
+		int player_id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		ClientChatRequestPacketClass packet(0x19, player_id);
+		packet.Unknown24 = chat_panel->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);
 	} else if (State == 1) {
-		int id = ((ClientClass *)Client)->Unknown1138;	// NAME 1: neutral (D10)
-		ClientChatRequestPacketClass packet(0x1B, id);
-		packet.Unknown24 = chat->Unknown_5682C0();
+		int player_id = ((ClientClass *)Client)->Unknown1138;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		ClientChatRequestPacketClass packet(0x1B, player_id);
+		packet.Unknown24 = chat_panel->Unknown_5682C0();
 		((ClientClass *)Client)->Send_Packet(&packet);
 	}
 }
@@ -343,7 +343,7 @@ void UIRadioListClass::Unknown_5E8C20()
 }
 
 // 0x5E8E30
-void UIRadioListClass::Unknown_5E8E30(int state, std::vector<std::string> names)
+void UIRadioListClass::Set_Channel_List(int state, std::vector<std::string> names)
 {
 	if (state != State) {
 		return;
@@ -375,7 +375,7 @@ void UIRadioListClass::Unknown_5E9160(int state, std::string name)
 		return;
 	}
 	for (std::list<std::string>::iterator it = Unknown0C0.begin(); it != Unknown0C0.end(); it++) {
-		std::string other = *it;	// NAME 1: neutral (D10)
+		std::string other = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (strcmp(other.c_str(), name.c_str()) == 0) {
 			Unknown0C0.erase(it);
 			break;

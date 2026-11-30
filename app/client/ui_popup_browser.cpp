@@ -42,14 +42,14 @@ PopupBrowserInterface::PopupBrowserInterface(SpaceClientClass *client, int brows
 	} else {
 		Title = "";
 	}
-	UnknownC8 = browser_id;
+	BrowserID = browser_id;
 }
 
 // @0x5DB170
 PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
+		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
 		InterfaceClass::Deactivate();
 		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
@@ -59,8 +59,8 @@ PopupBrowserInterface::~PopupBrowserInterface()
 extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // Unknown_54's button: its model's name (0xB8463C) and its text (0xBE5D70: zero, nothing writes it)
-static const char *Unknown_B8463C[1] = { "exit_button" };	// NAME 1: neutral (D10)
-const char *Unknown_BE5D70[1];	// NAME 1: neutral (D10)
+static const char *ExitButtonName[1] = { "exit_button" };	// NAME 3 agree qwen+sonnet; was Unknown_B8463C: neutral (D10)
+const char *ExitButtonText[1];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: neutral (D10)
 
 
 
@@ -79,7 +79,7 @@ const char *Unknown_BE5D70[1];	// NAME 1: neutral (D10)
 void PopupBrowserInterface::Unknown_54()
 {
 	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
-		ExitButton = Add_Button(1, Unknown_B8463C[0], Unknown_BE5D70[0]);
+		ExitButton = Add_Button(1, ExitButtonName[0], ExitButtonText[0]);
 		ExitButton->Set_First_Sort_Group(true);
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
 		FAIL_IF(!font) return;
@@ -105,7 +105,7 @@ void PopupBrowserInterface::Activate()
 void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(UnknownC8);
+		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
 		InterfaceClass::Deactivate();
 		((LineDisplayClientClass *)Client)->As_Space_Client()->Mouse->Unknown_515400();
 	}
@@ -131,9 +131,9 @@ void PopupBrowserInterface::Unknown_60()
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");
 		if (Url.length()) {
-			Unknown_7CA2D0()->Unknown_7CA5C0(UnknownC8, browser, Url.c_str());
+			Unknown_7CA2D0()->Unknown_7CA5C0(BrowserID, browser, Url.c_str());
 		} else {
-			Unknown_7CA2D0()->Unknown_7CA5C0(UnknownC8, browser, NULL);
+			Unknown_7CA2D0()->Unknown_7CA5C0(BrowserID, browser, NULL);
 		}
 		browser->Release_Ref();
 	}

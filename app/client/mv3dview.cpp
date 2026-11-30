@@ -139,7 +139,7 @@ void Movie3DViewClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 			Sounds->Set_Frame(id, info->Arg);
 			break;
 		case 1:
-			Sounds->Unknown_7EE690(id, 0, info->Proc->UIMesh->InterfaceMesh);
+			Sounds->Unknown_7EE690(id, 0, info->Proc->Mesh->InterfaceMesh);
 			break;
 		case 2:
 			Sounds->Unknown_7EE700(id);

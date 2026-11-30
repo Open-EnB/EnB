@@ -23,8 +23,8 @@ struct ShortcutDataStruct	// NAME 2: what it holds
 
 	std::string Key;									// +0x00 (%d_Key; +0x04 the text)  // NAME 2: the entry's
 	int Bar;											// +0x10 (%d_Bar; FAIL_IF 'bar < 0')  // NAME 2 builder: the FAIL_IF's
-	int Group;											// +0x14 (%d_Group; FAIL_IF 'group < 0')  // NAME 2 builder: the FAIL_IF's
-	int Button;											// +0x18 (%d_Button; FAIL_IF 'button < 0')  // NAME 2 builder: the FAIL_IF's
+	int Group;											// +0x14 (%d_Group; FAIL_IF 'group < 0')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	int Button;											// +0x18 (%d_Button; FAIL_IF 'button < 0')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
 
 // The gadgets on the shortcut bars and their saving in shortcut.ini (0x48 bytes, table 0xAF75DC, abstract: ui_slot_scut.cpp's
@@ -35,7 +35,7 @@ public:
 	enum {
 		STATE_NO_UI,		// NAME 2: Get_State's first return
 		STATE_NOT_RESTORED,	// (G_ASSERT 'Get_State() != STATE_NOT_RESTORED' l.135)  // NAME 2 builder: the FAIL_IF's
-		STATE_RESTORED		// NAME 2: Get_State's other return
+		STATE_RESTORED		// NAME 3 agree qwen+sonnet: Get_State's other return
 	};
 
 	ShortcutGadgetsInterface(const std::string &name, SpaceClientClass *sclient);	// 0x6136D0 (FAIL_IF '!sclient' l.65)  // NAME 2 builder [sclient]: the FAIL_IF's; NAME 2 [name]: Section's last part
@@ -50,10 +50,10 @@ public:
 	int Get_State();									// 0x613F50 (the G_ASSERT's)  // NAME 2 builder: the FAIL_IF's
 	bool Restore();										// 0x613F80 (FAIL_IF l.135)  // NAME 2: what it does
 	bool Restore(const std::list<ShortcutDataStruct> &list);	// 0x614040 (G_ASSERTs 'added' l.160, '!restored' l.166)  // NAME 2: what it does; NAME 1 [list]: neutral
-	RenderObjGadgetClass *Create_Shortcut(int slot, UIScutProxyGadgetClass *button);	// 0x614360 (FAIL_IF '!ShortcutUI' l.187; 'shortcut_created_sn_1.wav')  // NAME 2: what it does; NAME 2 builder [slot]: ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740; NAME 2 [button]: the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20)
+	RenderObjGadgetClass *Create_Shortcut(int slot, UIScutProxyGadgetClass *button);	// 0x614360 (FAIL_IF '!ShortcutUI' l.187; 'shortcut_created_sn_1.wav')  // NAME 3 agree qwen+sonnet [slot 2 builder, button 2 builder]: what it does / ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740 / the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20)
 	bool Delete_Shortcut(int scut);						// 0x614660 (FAIL_IFs l.235, l.238)  // NAME 2: what it does; NAME 2 builder [scut]: the FAIL_IF's
 	void Delete_All();									// 0x614730 (no direct caller)  // NAME 2: what it does
-	void Delete_Gadgets();								// (inline in the .cpp: a budget layer, see the notes; 0x613BA0 calls 0x614660 out of line through it)  // NAME 1: neutral
+	void Delete_Gadgets();								// (inline in the .cpp: a budget layer, see the notes; 0x613BA0 calls 0x614660 out of line through it)  // NAME 3 agree qwen+sonnet: neutral
 	void Clean();										// 0x614840 (FAIL_IF l.304; no direct caller): the gadgets whose slot +0x88 says gone, unless held  // NAME 2: what it does
 	void Load(std::list<ShortcutDataStruct> &list);		// 0x614980 (FAIL_IFs l.334-342)  // NAME 2: what it does; NAME 1 [list]: neutral
 	void Save(const std::list<ShortcutDataStruct> &list);	// 0x614D90  // NAME 2: what it does; NAME 1 [list]: neutral
@@ -61,11 +61,11 @@ public:
 	void Save_Current();								// 0x6152C0  // NAME 2: what it does
 	void Init_Name(ClientClass *client);				// 0x6153B0 (FAIL_IF '!client' l.434; no direct caller)  // NAME 2: what it does; NAME 2 builder [client]: the FAIL_IF's
 
-	RefCountPtr<ShortcutInterface> ShortcutUI;				// +0x04 (FAIL_IF '!ShortcutUI' l.187)  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<ShortcutInterface> ShortcutUI;				// +0x04 (FAIL_IF '!ShortcutUI' l.187)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	std::vector<RenderObjGadgetClass *> ShortcutGadgets;		// +0x08 (FAIL_IF '(unsigned)scut >= ShortcutGadgets.size()' l.235)  // NAME 2 builder: the FAIL_IF's
 	std::string Section;								// +0x18: <the player's id>_<name>  // NAME 2: what it is in shortcut.ini
 	std::string Name;									// +0x28 (shortcut.ini's 'Name')  // NAME 2: the entry's
-	std::list<ShortcutDataStruct> Saved;				// +0x38  // NAME 2: what it holds
+	std::list<ShortcutDataStruct> SavedShortcuts;				// +0x38  // NAME 3 agree qwen+sonnet; was Saved: what it holds
 	bool ShortcutBeenCreated;							// +0x44 (shortcut.ini's 'ShortcutBeenCreated')  // NAME 2: the entry's
 };
 

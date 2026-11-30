@@ -304,7 +304,7 @@ void UISliderGadget::Unknown_8C(bool on)
 	Unknown_A4(Unknown0B4);
 }
 
-void UISliderGadget::Unknown_675CF0(int count, int a, int b)
+void UISliderGadget::Set_Range(int count, int a, int b)
 {
 	Unknown0AC = count;
 	Unknown0B0 = a;

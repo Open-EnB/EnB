@@ -21,9 +21,9 @@ class UIPowerGaugeClass : public TrailGaugeGadgetClass	// NAME 1: neutral (D10)
 public:
 	UIPowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 1 [mesh, format, sound]: what 0x5DBFC0 passes
 	virtual ~UIPowerGaugeClass();						// +0x00 0x5DCBC0 (deleting 0x5DCB90)
-	virtual bool Set_Value(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 1 [value]: the base's
+	virtual bool Set_Value(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 3 agree qwen+sonnet [value]: the base's
 
-	const char *Sound;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 2: what the warning's name takes
+	const char *SoundName;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 3 agree qwen+sonnet; was Sound: what the warning's name takes
 };
 
 // (two inline layers, AuxDataName and the root copy in the inner one: ui_mfd.cpp's form, the find 0x5BF2B0 out of line)
@@ -106,7 +106,7 @@ void UIPowerClass::Unknown_10()
 	DurationClass time((unsigned)Object->Client->Unknown10BC);
 	if (EnergyGauge->Exists) {
 		DeltaInterpolator *percent = Unknown_Power_Find<DeltaInterpolator>(aux, "EnergyPercent");
-		float value = percent ? percent->Get_Value(time) : 0.0f;
+		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Set_Value(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
 			DeltaTemplateClass<float> *field = Unknown_Power_Find<DeltaTemplateClass<float> >(aux, "MaxEnergyPower");
@@ -122,7 +122,7 @@ void UIPowerClass::Unknown_10()
 	}
 	if (ShieldGauge->Exists) {
 		DeltaInterpolator *percent = Unknown_Power_Find<DeltaInterpolator>(aux, "ShieldPercent");
-		float value = percent ? percent->Get_Value(time) : 0.0f;
+		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Set_Value(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
 			DeltaTemplateClass<float> *field = Unknown_Power_Field<DeltaTemplateClass<float> >(aux, "MaxShieldPower");
@@ -174,7 +174,7 @@ void UIPowerClass::Unknown_5DCAE0()
 // @0x5DCB50
 UIPowerGaugeClass::UIPowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound) :
 	TrailGaugeGadgetClass(mesh, format),
-	Sound(sound)
+	SoundName(sound)
 {
 }
 
@@ -190,7 +190,7 @@ bool UIPowerGaugeClass::Set_Value(float value)
 	if (TrailGaugeGadgetClass::Set_Value(value)) {
 		if (Current.Value < 2.0f && old >= 2.0f) {
 			char name[256];
-			sprintf(name, "TALK_%s_ENERGY_LOW_1.wav", Sound);
+			sprintf(name, "TALK_%s_ENERGY_LOW_1.wav", SoundName);
 			SoundLibrary::Play_2D_Sound(name, 2);
 		}
 		return(false);

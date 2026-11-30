@@ -115,7 +115,7 @@ void UIVaultClass::Unknown_54()
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
-	bool made = Unknown_C4(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);
+	bool made = Create_Slots(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 
 

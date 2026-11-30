@@ -498,11 +498,11 @@ int UITreeMClass::Find(int id)
 void UITreeMClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
-		ScrollBar->Unknown_675CF0(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	int count = TopCount - 1;
 	if (count != ScrollBar->Unknown0AC) {
-		ScrollBar->Unknown_675CF0(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
 }
 

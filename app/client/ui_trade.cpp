@@ -151,7 +151,7 @@ void UITradeClass::Unknown_54()
 	TheFontManager->Add(InterfaceMesh.Peek());
 	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
-	if (Unknown_C4(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
+	if (Create_Slots(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
 		int i;
 		for (i = 0; i < 5; i++) {
 			SlotDataGadget *bttn = Buttons[i];

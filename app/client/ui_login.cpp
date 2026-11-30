@@ -407,16 +407,16 @@ void LoginInterface::Unknown_60()
 	bool tab = false;
 	Unknown_5ADA50();
 	if (NameGadget) {
-		NameGadget->Unknown_6AAD10();
-		if (NameGadget->Unknown39) {
-			NameGadget->Unknown39 = false;
+		NameGadget->Update();
+		if (NameGadget->EnterPressed) {
+			NameGadget->EnterPressed = false;
 			Unknown_5AE390();
 		}
 	}
 	if (PasswordGadget) {
-		PasswordGadget->Unknown_6AAD10();
-		if (PasswordGadget->Unknown39) {
-			PasswordGadget->Unknown39 = false;
+		PasswordGadget->Update();
+		if (PasswordGadget->EnterPressed) {
+			PasswordGadget->EnterPressed = false;
 			Focus = -1;
 			tab = true;
 		}
@@ -664,12 +664,12 @@ void LoginInterface::Enable_Buttons()
 			Buttons[i]->Enable(true);
 			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(1.0f);
+				text->Set_Alpha(1.0f);
 			}
 		}
 	}
-	NameGadget->Text->Unknown_Set_2FC(1.0f);
-	PasswordGadget->Text->Unknown_Set_2FC(1.0f);
+	NameGadget->Text->Set_Alpha(1.0f);
+	PasswordGadget->Text->Set_Alpha(1.0f);
 }
 
 
@@ -685,12 +685,12 @@ void LoginInterface::Disable_Buttons()
 			Buttons[i]->Enable(false);
 			FontSys *text = TheFontManager->Get_Style(Unknown_B810F4[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(0.33f);
+				text->Set_Alpha(0.33f);
 			}
 		}
 	}
-	NameGadget->Text->Unknown_Set_2FC(0.33f);
-	PasswordGadget->Text->Unknown_Set_2FC(0.33f);
+	NameGadget->Text->Set_Alpha(0.33f);
+	PasswordGadget->Text->Set_Alpha(0.33f);
 }
 
 
@@ -839,7 +839,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 			AccountButtons[i]->Enable(on);
 			FontSys *text = TheFontManager->Get_Style(Unknown_B8111C[i], AccountMenu.Peek());
 			if (text) {
-				text->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+				text->Set_Alpha(on ? 1.0f : 0.33f);
 			}
 		}
 	}
@@ -847,7 +847,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 		AccountButtons[2]->Enable(false);
 		FontSys *text = TheFontManager->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 }

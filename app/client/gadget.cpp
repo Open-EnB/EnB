@@ -1127,7 +1127,7 @@ void RectangleGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 extern const int Unknown_B08C90 = 0x1;
 extern const int Unknown_B08C94 = 0x2;
 extern const int Unknown_B08C98 = 0x4;
-extern const int Unknown_B08C9C = 0x8;
+extern const int TextGadgetFlags = 0x8;	// NAME 3 agree qwen+sonnet; was Unknown_B08C9C
 extern const int Unknown_B08CA0 = 0x10;
 extern const int Unknown_B08CA8 = 0x40;
 extern const int Unknown_B08CAC = 0x80;

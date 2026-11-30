@@ -73,7 +73,7 @@ public:
 	void Unknown_6D2310(const RefCountPtr<RenderObjClass> &object);						// 0x6D2310: Remove through a reference (a screen's member)  // NAME 1 [Unknown_6D2310]: neutral (D10)
 	void Show_Font(RenderObjClass *object);								// 0x6D2400  // NAME 3 agree qwen+sonnet; was Unknown_6D2400: neutral (D10)
 	void Hide_Font(RenderObjClass *object);								// 0x6D2480  // NAME 3 agree qwen+sonnet; was Unknown_6D2480: neutral (D10)
-	void Unknown_6D2500(const char *name, const char *text, RenderObjClass *object, int unknown);	// 0x6D2500: the font's 0x6D0A20								// 0x6D2500  // NAME 1 [Unknown_6D2500]: neutral (D10)
+	void Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown);	// 0x6D2500: the font's 0x6D0A20								// 0x6D2500  // NAME 3 agree qwen+sonnet; was Unknown_6D2500: neutral (D10)
 	void Set_Style_Color(const char *name, Vector3 color, RenderObjClass *object);	// 0x6D2580: a font's style color  // NAME 3 agree qwen+sonnet; was Unknown_6D2580: neutral (D10)
 	FontSys *Get_Style(const char *name, RenderObjClass *object);		// 0x6D25D0: a font's named style, else the debug font  // NAME 3 agree qwen+sonnet: describes what it does
 	RefCountPtr<FontSys> Unknown_6D2700(const char *name, const RefCountPtr<RenderObjClass> &object);	// 0x6D2700: a font's named style, else the debug font  // NAME 1 [Unknown_6D2700]: neutral (D10)

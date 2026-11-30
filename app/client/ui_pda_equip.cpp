@@ -34,7 +34,7 @@ public:
 	virtual void Unknown_10(); virtual void Unknown_14();
 	virtual SpaceClientClass *As_Space_Client();					// +0x18 (as ui_manu.cpp's)  // NAME 2 builder: the FAIL_IF's in ui_manu.cpp
 	virtual void Unknown_1C(); virtual void Unknown_20(); virtual void Unknown_24(); virtual void Unknown_28(); virtual void Unknown_2C();
-	virtual ClientObjectClass *Get_Ship();				// +0x30 (client.h's)  // NAME 2: ClientClass's slot +0x30
+	virtual ClientObjectClass *Get_Player_Ship();				// +0x30 (client.h's)  // NAME 3 agree qwen+sonnet; was Get_Ship: ClientClass's slot +0x30
 };
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10): as co.cpp's
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
@@ -43,10 +43,10 @@ UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
 	UIInvClass(client, 11),
 	ShipPip(NULL),
 	Unknown124(0), Unknown128(0), Unknown12C(0), Unknown130(0), Unknown134(0), Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(0),
-	Stats(NULL),
+	StatsDisplay(NULL),
 	Exit(NULL)
 {
-	memset(Frames, 0, sizeof(Frames));
+	memset(SlotFrames, 0, sizeof(SlotFrames));
 	Unknown_BE67BC->Load("fa_tsi07a.ini");
 }
 #include "..\shared\auth_product.h"
@@ -122,15 +122,15 @@ void UIPdaEquipClass::Unknown_54()
 	int i;
 	for (i = 0; i < NUM_WEAPONS; i++) {
 		sprintf(name, "w%02df", i);
-		Frames[i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
+		SlotFrames[i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
 	}
 	for (i = 0; i < NUM_DEVICES; i++) {
 		sprintf(name, "s%02df", i);
-		Frames[FIRST_SYSTEM_SLOT + i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
+		SlotFrames[FIRST_SYSTEM_SLOT + i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
 	}
 	for (i = 0; i < NUM_COMPONENTS; i++) {
 		sprintf(name, "c%02df", i);
-		Frames[SHIELD_SLOT + i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
+		SlotFrames[SHIELD_SLOT + i] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));
 	}
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("skills01"));
@@ -149,7 +149,7 @@ void UIPdaEquipClass::Unknown_54()
 	Unknown58.Unknown_686DA0(*(RenderObjClass **)&InterfaceMesh, NULL);
 
 	TheFontManager->Add(InterfaceMesh);
-	Stats = new ShipStatsDisplayClass(Client->As_Space_Client(), InterfaceMesh);
+	StatsDisplay = new ShipStatsDisplayClass(Client->As_Space_Client(), InterfaceMesh);
 	ShipPip = new ShipEquipPipClass(Client->As_Space_Client());
 	GadgetShipEquipPipClass *pip = new GadgetShipEquipPipClass(ShipPip);
 	Unknown64.Unknown_6870E0(pip, 0x12, View, 1, 0);
@@ -160,17 +160,17 @@ void UIPdaEquipClass::Unknown_54()
 // @0x5D1A00
 UIPdaEquipClass::~UIPdaEquipClass()
 {
-	if (Stats) {
-		delete Stats;
+	if (StatsDisplay) {
+		delete StatsDisplay;
 	}
-	Stats = NULL;
+	StatsDisplay = NULL;
 	if (ShipPip) {
 		delete ShipPip;
 	}
 	ShipPip = NULL;
-	Unknown_5D2EB0();
+	Clear_Mounts();
 	for (int i = 0; i < NUM_FRAMES; i++) {
-		Frames[i] = NULL;
+		SlotFrames[i] = NULL;
 	}
 	if (Exit) {
 		GadgetClass::Destroy(Exit);
@@ -222,7 +222,7 @@ void UIPdaEquipClass::Activate()
 	if (Active) return;
 	InterfaceSortScopeClass scope(this);
 	SlotDataInterface::Activate();
-	Stats->Unknown_6A34E0(true);
+	StatsDisplay->Unknown_6A34E0(true);
 	Exit->Enable(true);
 	RefCountPtr<RenderObjClass> attach = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("ship"));
 
@@ -239,7 +239,7 @@ void UIPdaEquipClass::Activate()
 		ShipPip->Add_To_View(view, 0x9C4, attach->Get_Sort_Level() + 1);
 	}
 	if (Client) {
-		ClientObjectClass *ship = Client->Get_Ship();
+		ClientObjectClass *ship = Client->Get_Player_Ship();
 		if (ship) {
 			RefCountPtr<FontSys> font = TheFontManager->Unknown_6D2700("Ship_Name", InterfaceMesh);
 			if (font) {
@@ -266,7 +266,7 @@ void UIPdaEquipClass::Deactivate()
 void UIPdaEquipClass::Unknown_60()
 {
 	UIInvClass::Unknown_60();
-	Stats->Unknown_6A34E0(false);
+	StatsDisplay->Unknown_6A34E0(false);
 	Unknown_5D2B90();
 }
 
@@ -276,7 +276,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 {
 	FAIL_IF(!InterfaceMesh) return(false);
 	switch (key) {
-		case 0x10: Stats->Unknown_6A3C10(); break;
+		case 0x10: StatsDisplay->Unknown_6A3C10(); break;
 		case 0x11:
 			Close_PDA_Of(Get_Client()->As_Space_Client());
 			return(true);
@@ -296,12 +296,12 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 void UIPdaEquipClass::Unknown_B0()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	Unknown_5D2C50();
+	Load_Mounts();
 	int i;
 	for (i = 0; i < NUM_FRAMES; i++) {
 		Unknown_B4(-1, i);
-		if (Frames[i]) {
-			Frames[i]->Set_Hidden(1);
+		if (SlotFrames[i]) {
+			SlotFrames[i]->Set_Hidden(1);
 		}
 	}
 	int weapon_idx = 0;
@@ -348,12 +348,12 @@ void UIPdaEquipClass::Unknown_B0()
 				break;
 		}
 		Unknown_B4(mount->Index, bttn_idx);
-		if (Frames[bttn_idx]) {
-			Frames[bttn_idx]->Set_Hidden(0);
+		if (SlotFrames[bttn_idx]) {
+			SlotFrames[bttn_idx]->Set_Hidden(0);
 		}
 	}
 
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Player_Ship();
 	if (!ship) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
@@ -371,8 +371,8 @@ void UIPdaEquipClass::Unknown_B0()
 	for (i = weapons; i < future_weapon_count; ) {
 
 		FAIL_IF(weapon_idx > LAST_WEAPON_SLOT) break;
-		if (Frames[weapon_idx]) {
-			Frames[weapon_idx]->Set_Hidden(0);
+		if (SlotFrames[weapon_idx]) {
+			SlotFrames[weapon_idx]->Set_Hidden(0);
 			Buttons[weapon_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[weapon_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[weapon_idx], "UI_PDA_EQUIP", "FUTURE_WEAPON");
@@ -384,8 +384,8 @@ void UIPdaEquipClass::Unknown_B0()
 
 
 		FAIL_IF(device_idx > LAST_SYSTEM_SLOT) break;
-		if (Frames[device_idx]) {
-			Frames[device_idx]->Set_Hidden(0);
+		if (SlotFrames[device_idx]) {
+			SlotFrames[device_idx]->Set_Hidden(0);
 			Buttons[device_idx]->RenderObjGadgetClass::Set_Texture(blank.Peek());
 			Buttons[device_idx]->Unknown_8C(false);
 			GadgetClass::Set_Tooltip(Buttons[device_idx], "UI_PDA_EQUIP", "FUTURE_DEVICE");
@@ -428,7 +428,7 @@ void UIPdaEquipClass::Unknown_A4(std::string &name, int index, int bttn_idx)
 // @0x5D2B90
 void UIPdaEquipClass::Unknown_5D2B90()
 {
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Player_Ship();
 	ShipPip->Unknown_542250(Unknown_497300(ship ? ship->RenderObject : NULL));
 }
 
@@ -440,16 +440,16 @@ void UIPdaEquipClass::Unknown_5D2B90()
 
 // functional from the pseudocode (D64); 0x5D2EB0 inlined
 // @0x5D2C50
-void UIPdaEquipClass::Unknown_5D2C50()
+void UIPdaEquipClass::Load_Mounts()
 {
 	if (Mounts.size()) {
-		Unknown_5D2EB0(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget, so erase 0x5D2F90 is called out of line under the inlined clear)
+		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget, so erase 0x5D2F90 is called out of line under the inlined clear)
 	}
 
 
 
 	FAIL_IF(!Get_Client()) return;
-	ClientObjectClass *ship = Client->Get_Ship();
+	ClientObjectClass *ship = Client->Get_Player_Ship();
 	if (!ship || !ship->RenderObject) return;
 	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
 	if (!aux) return;
@@ -470,7 +470,7 @@ void UIPdaEquipClass::Unknown_5D2C50()
 
 
 // @0x5D2EB0
-void UIPdaEquipClass::Unknown_5D2EB0()
+void UIPdaEquipClass::Clear_Mounts()
 {
 	for (std::vector<UnknownMountSlotStruct *>::iterator it = Mounts.begin(); it != Mounts.end(); it++) {
 		delete *it;

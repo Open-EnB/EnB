@@ -55,7 +55,7 @@ TextGadgetClass::TextGadgetClass(int length, unsigned int flags, const char *cha
 	Edit(NULL),
 	PasswordEdit(NULL),
 	Dirty(false),
-	Unknown39(false),
+	EnterPressed(false),
 	EscapePressed(false),
 	TextChanged(false),
 	Active(false),
@@ -85,7 +85,7 @@ bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 					if (Next != NULL) {
 						Next->Unknown_74(true);
 					} else {
-						Unknown39 = true;
+						EnterPressed = true;
 					}
 					break;
 				case 0x0D:
@@ -388,7 +388,7 @@ void UnknownTextGadgetClass::Unknown_74(bool on)
 
 // 0x6AAD10: the box as a reference (Get_Bounding_Box called before any argument is pushed); the first two flag
 // tests read Flags through a this pointer local (test ecx, eax with Flags first, as in the client)
-void UnknownTextGadgetClass::Unknown_6AAD10()
+void UnknownTextGadgetClass::Update()
 {
 	bool changed = Dirty;
 	Dirty = false;

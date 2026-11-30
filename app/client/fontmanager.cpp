@@ -475,7 +475,7 @@ void FontManagerClass::Hide_Font(RenderObjClass *object)
 	Peek_Font(object)->Unknown_6D0550(NULL);
 }
 
-void FontManagerClass::Unknown_6D2500(const char *name, const char *text, RenderObjClass *object, int unknown)
+void FontManagerClass::Set_Text(const char *name, const char *text, RenderObjClass *object, int unknown)
 {
 	Peek_Font(object)->Change_Style_Text(name, text, unknown);
 }

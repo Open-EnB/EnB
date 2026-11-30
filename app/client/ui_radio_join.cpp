@@ -18,7 +18,7 @@ extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
-static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->Unknown225); }	// NAME 1: neutral (D10)
+static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->RequestPending); }	// NAME 3 agree qwen+sonnet [chat 3 agree]: neutral (D10)
 
 // The buttons Unknown_54 makes: their models' names (0xB85AB0)
 static const char *Unknown_B85AB0[4] = { "EXIT", "TEXT_FIELD", "BUTTON01", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -28,7 +28,7 @@ UIRadioJoinClass::UIRadioJoinClass(SpaceClientClass *client, int state) :
 	ChatPanelUIBase(client),
 	State(state),
 	Entry(NULL),
-	UnknownA8(false)
+	EntryFocused(false)
 {
 }
 
@@ -66,7 +66,7 @@ void UIRadioJoinClass::Activate()
 		}
 		Entry->Unknown_74(true);
 		Entry->Set_Text("", 0);
-		UnknownA8 = true;
+		EntryFocused = true;
 	}
 }
 
@@ -82,8 +82,8 @@ void UIRadioJoinClass::Deactivate()
 void UIRadioJoinClass::Unknown_60()
 {
 	if (Entry) {
-		Entry->Unknown_6AAD10();
-		if (UnknownA8 && !Entry->Active) {
+		Entry->Update();
+		if (EntryFocused && !Entry->Active) {
 			Deactivate();
 			Closed = 1;
 			Unknown_5EB2F0();
@@ -92,11 +92,11 @@ void UIRadioJoinClass::Unknown_60()
 }
 
 // 0x5EAF30
-bool UIRadioJoinClass::Process_Input(int key)
+bool UIRadioJoinClass::Process_Input(int button_id)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	switch (key) {
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	switch (button_id) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Entry->Unknown_74(false);
@@ -108,7 +108,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 			if (Entry) {
 				Entry->Unknown_74(true);
 				Entry->Set_Text("", 0);
-				UnknownA8 = true;
+				EntryFocused = true;
 			}
 			return(true);
 		case 3:
@@ -117,7 +117,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 			Deactivate();
 			Closed = 1;
 			if (chat) {
-				chat->Unknown_565F60(2);
+				chat->Set_Window(2);
 			}
 			return(true);
 		case 4:
@@ -132,7 +132,7 @@ bool UIRadioJoinClass::Process_Input(int key)
 }
 
 // 0x5EB0B0
-void UIRadioJoinClass::Unknown_5EB0B0(RefCountPtr<FontSys> font, const char *text)
+void UIRadioJoinClass::Set_Font_Text(RefCountPtr<FontSys> font, const char *text)
 {
 	if (font) {
 		font->Change_Text(text, 0);
@@ -144,14 +144,14 @@ void UIRadioJoinClass::Unknown_5EB140()
 {
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> wrap = Create_Peek(TheFontManager->Get_Style("WRAP_TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 3 agree qwen+sonnet: neutral (D10)
 	switch (State) {
 		case 0:
-			Unknown_5EB0B0(title, "Join Private Channel");
+			Set_Font_Text(title, "Join Private Channel");
 			font->Unknown_6D0A70("WRAP_TITLE01_Cht03", "Enter the channel number you wish to join.");
 			break;
 		case 1:
-			Unknown_5EB0B0(title, "Channel Does not exist");
+			Set_Font_Text(title, "Channel Does not exist");
 			font->Unknown_6D0A70("WRAP_TITLE01_Cht03", "The channel you have selected does not exist. Please enter another channel.");
 			break;
 	}
@@ -162,7 +162,7 @@ static inline const std::string &Channel_Text(const std::string &text) { return(
 void UIRadioJoinClass::Unknown_5EB2F0()
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Is_Request_Pending(chat)) {
 		((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x13, "Another request is pending. Cannot join a new channel. ", 0);
 		return;
@@ -179,7 +179,7 @@ void UIRadioJoinClass::Unknown_5EB2F0()
 	packet.Unknown34 = std::string("");
 	((ClientClass *)Client)->Send_Packet(&packet);
 	chat->Unknown_5680B0(Channel_Text(std::string(Entry->Get_Text())));
-	chat->Unknown225 = true;
+	chat->RequestPending = true;
 }
 
 /*

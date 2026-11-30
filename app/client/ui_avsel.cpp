@@ -399,7 +399,7 @@ void AvatarSelectionInterface::Unknown_60()
 	Update_Highlight();
 	Unknown_55D9C0();
 	if (ReferralEditBox) {
-		ReferralEditBox->Unknown_6AAD10();
+		ReferralEditBox->Update();
 	}
 	float elapsed = (WW3D::Get_Frame_Time()) * 0.001f;
 	if (Unknown0F0 > 0.0f && (Unknown0F0 -= elapsed) < 0.0f) {
@@ -901,7 +901,7 @@ void AvatarSelectionInterface::Enable_Buttons()
 				ReferralButtons[i]->Enable(true);
 				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
-					text->Unknown_Set_2FC(1.0f);
+					text->Set_Alpha(1.0f);
 				}
 			}
 		}
@@ -912,7 +912,7 @@ void AvatarSelectionInterface::Enable_Buttons()
 			Unknown09C[i]->Enable(true);
 			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(1.0f);
+				text->Set_Alpha(1.0f);
 			}
 		}
 	}
@@ -920,25 +920,25 @@ void AvatarSelectionInterface::Enable_Buttons()
 		ReferralButton->Enable(true);
 		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(1.0f);
+			text->Set_Alpha(1.0f);
 		}
 		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(1.0f);
+			text->Set_Alpha(1.0f);
 		}
 	}
 	if (SelectedSlot < 0 || !SlotUsed[SelectedSlot]) {
 		Unknown09C[5]->Enable(false);
 		text = TheFontManager->Get_Style(Unknown_B7B904[5], CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 	if (SelectedSlot < 0) {
 		Unknown09C[6]->Enable(false);
 		text = TheFontManager->Get_Style(Unknown_B7B904[6], CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 	Unknown0F9 = false;
@@ -955,7 +955,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 				ReferralButtons[i]->Enable(false);
 				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
-					text->Unknown_Set_2FC(0.33f);
+					text->Set_Alpha(0.33f);
 				}
 			}
 		}
@@ -966,7 +966,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 			Unknown09C[i]->Enable(false);
 			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
-				text->Unknown_Set_2FC(0.33f);
+				text->Set_Alpha(0.33f);
 			}
 		}
 	}
@@ -974,11 +974,11 @@ void AvatarSelectionInterface::Disable_Buttons()
 		ReferralButton->Enable(false);
 		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
-			text->Unknown_Set_2FC(0.33f);
+			text->Set_Alpha(0.33f);
 		}
 	}
 }
@@ -1239,7 +1239,7 @@ void AvatarSelectionInterface::Unknown_55FDC0(bool enabled)
 			ReferralButtons[i]->Enable(enabled);
 			FontSys *text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 			if (text) {
-				text->Unknown_Set_2FC(enabled ? 1.0f : 0.33f);
+				text->Set_Alpha(enabled ? 1.0f : 0.33f);
 			}
 		}
 	}

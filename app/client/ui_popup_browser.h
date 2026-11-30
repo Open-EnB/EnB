@@ -20,11 +20,11 @@ public:
 	virtual void Unknown_60();							// +0x60 0x5DB580 (every frame: the browser opened on the count's last frame)
 	virtual bool Process_Input(int id);					// +0x68 0x5DB530 (a button: 1 closes the panel)  // NAME 1 [id]: neutral  // NAME 2 d24: override of the NAME 5 virtual
 
-	GadgetClass *ExitButton;							// +0xA0 'exit_button' (Unknown_54)  // NAME 2: its model's name
+	GadgetClass *ExitButton;							// +0xA0 'exit_button' (Unknown_54)  // NAME 3 agree qwen+sonnet: its model's name
 	int UnknownA4;										// +0xA4 (frames until the browser opens)
-	std::string Url;									// +0xA8 (empty: none)  // NAME 1: neutral
-	std::string Title;									// +0xB8  // NAME 1: neutral
-	int UnknownC8;										// +0xC8 (the browser's id at the settings store)
+	std::string Url;									// +0xA8 (empty: none)  // NAME 3 agree qwen+sonnet: neutral
+	std::string Title;									// +0xB8  // NAME 3 agree qwen+sonnet: neutral
+	int BrowserID;										// +0xC8 (the browser's id at the settings store)	// NAME 3 agree qwen+sonnet; was UnknownC8
 };
 
 #endif // UI_POPUP_BROWSER_H

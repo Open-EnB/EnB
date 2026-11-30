@@ -8,10 +8,10 @@
 
 // The stuck page (0xB8 bytes, tables 0xAF55F4 / 0xAF55E8 / 0xAF55DC): the entry window whose submit sends a
 // PetitionPacketClass with the subject and the details
-class UIPetitionStuckClass : public UIPetitionEntryClass	// NAME 1: neutral, after the file
+class UIPetitionStuckClass : public UIPetitionEntryClass	// NAME 3 agree qwen+sonnet: neutral, after the file
 {
 public:
-	UIPetitionStuckClass(SpaceClientClass *client, int unknown0B4);	// 0x5D7370 (deleting 0x5D73C0)  // NAME 1 [client, unknown0B4]: neutral
+	UIPetitionStuckClass(SpaceClientClass *client, int unknown0B4);	// 0x5D7370 (deleting 0x5D73C0)  // NAME 3 agree qwen+sonnet [client 1 neutral, unknown0B4 1 neutral]: neutral
 	virtual ~UIPetitionStuckClass();					// 0x5D73F0
 	virtual bool Unknown_A0();							// +0xA0 0x5D7420 (FAIL_IF '!Get_Client()': the petition sent)
 

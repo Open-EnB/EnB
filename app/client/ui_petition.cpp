@@ -12,14 +12,14 @@
 bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral]: as ui_group.h's
 
 // The buttons' colours (initialisers 0x5D3320 / 0x5D3350 / 0x5D3380)
-static Vector3 Unknown_BE5D58(0.0f, 0.66f, 0.0f);		// NAME 1: neutral (D10)
-static Vector3 Unknown_BE5D48(0.99f, 0.99f, 0.33f);	// NAME 1: neutral (D10)
-static Vector3 Unknown_BE5D38(0.66f, 0.0f, 0.0f);		// NAME 1: neutral (D10)
+static Vector3 GreenColor(0.0f, 0.66f, 0.0f);		// NAME 3 agree qwen+sonnet; was Unknown_BE5D58: neutral (D10)
+static Vector3 YellowColor(0.99f, 0.99f, 0.33f);	// NAME 3 agree qwen+sonnet; was Unknown_BE5D48: neutral (D10)
+static Vector3 RedColor(0.66f, 0.0f, 0.0f);		// NAME 3 agree qwen+sonnet; was Unknown_BE5D38: neutral (D10)
 
 // The buttons Unknown_54 makes (ids 1-7): their models' names (also their tooltips), font styles and colours
 static const char *Unknown_B83CD0[8] = { "EXIT2", "KNOWLEDGE", "BUG", "BILLING", "GAMEPLAY", "STUCK", "PLAYER", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B83CF0[8] = { NULL, "KNOWLEDGE_hsi01a", "BUG_hsi01a", "BILLING_hsi01a", "GAMEPLAY_hsi01a", "STUCK_hsi01a", "PLAYER_hsi01a", NULL };	// NAME 1: neutral (D10)
-static const Vector3 *Unknown_B83D10[8] = { NULL, &Unknown_BE5D58, &Unknown_BE5D48, &Unknown_BE5D48, &Unknown_BE5D38, &Unknown_BE5D38, &Unknown_BE5D38, NULL };	// NAME 1: neutral (D10)
+static const Vector3 *Button_Colors[8] = { NULL, &GreenColor, &YellowColor, &YellowColor, &RedColor, &RedColor, &RedColor, NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B83D10: neutral (D10)
 
 // 0x5D33B0
 UIPetitionClass::UIPetitionClass(SpaceClientClass *client) :
@@ -40,19 +40,19 @@ void UIPetitionClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi01a", "fa_hsi01a.ini")) {
 		for (int i = 1; i < 8; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B83CD0[i - 1], Unknown_B83CF0[i - 1]);	// NAME 1: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B83CD0[i - 1], Unknown_B83CF0[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION", Unknown_B83CD0[i - 1]);
 			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;
 			((Unknown_66B770Class *)button)->Unknown5C_03 = false;
-			const Vector3 *color = Unknown_B83D10[i - 1];	// NAME 1: neutral (D10)
-			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 1: neutral (D10)
+			const Vector3 *color = Button_Colors[i - 1];	// NAME 3 agree qwen+sonnet: neutral (D10)
+			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (color) {
 				Unknown_496110(robj, color->X, color->Y, color->Z);
 			}
 		}
-		Vector3 offset(0.0f, 0.0f, 0.0f);	// NAME 1: neutral (D10)
-		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 1: neutral (D10)
+		Vector3 offset(0.0f, 0.0f, 0.0f);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (frame) {
 			offset = frame->Get_Transform().Get_Translation();
 		}

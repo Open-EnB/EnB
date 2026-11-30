@@ -2811,6 +2811,9 @@
 "data:?Error@?$Int@$0EA@@@2HA": [
 "0xC1F250"
 ],
+"data:?ExitButtonText@@3PAPBDA": [
+"0xBE5D70"
+],
 "data:?FontData@@3PAPAXA": [
 "0xBE63B8"
 ],
@@ -3045,6 +3048,9 @@
 "data:?Templates@CharTemplateClass@@2V?$vector@PAVCharTemplateClass@@V?$allocator@PAVCharTemplateClass@@@std@@@std@@A": [
 "0xBF3070"
 ],
+"data:?TextGadgetFlags@@3HB": [
+"0xB08C9C"
+],
 "data:?TheDX8MeshRenderer@@3VDX8MeshRendererClass@@A": [
 "0xC07630"
 ],
@@ -3234,9 +3240,6 @@
 "data:?Unknown_B08C98@@3HB": [
 "0xB08C98"
 ],
-"data:?Unknown_B08C9C@@3HB": [
-"0xB08C9C"
-],
 "data:?Unknown_B08CA0@@3HB": [
 "0xB08CA0"
 ],
@@ -3422,9 +3425,6 @@
 ],
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"
-],
-"data:?Unknown_BE5D70@@3PAPBDA": [
-"0xBE5D70"
 ],
 "data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
 "0xBE5EB0"

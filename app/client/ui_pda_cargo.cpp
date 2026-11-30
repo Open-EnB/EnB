@@ -38,7 +38,7 @@ public:
 };
 
 // 0xB83820: the buttons, gadgets 13..17 (tooltips from section 'UI_PDA_CARGO'; 'BUTTON03' twice: sort and reverse)
-static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 1: neutral (D10)
+static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"BUTTON01",
 	"BUTTON02",
 	"BUTTON03",
@@ -47,7 +47,7 @@ static const char *CargoButtonNames[UIPdaCargoClass::NUM_BUTTONS] = {	// NAME 1:
 };
 
 // 0xB83834: the filter's items
-static const char *CargoFilterNames[] = {	// NAME 1: neutral (D10)
+static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"All",
 	"Beams",
 	"Missile Launchers",
@@ -118,7 +118,7 @@ void UIPdaCargoClass::Unknown_54()
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
-	bool made = Unknown_C4(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
+	bool made = Create_Slots(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 
 
@@ -194,7 +194,7 @@ void UIPdaCargoClass::Activate()
 		Buttons5[0]->Enable(here);
 		Buttons5[0]->Unknown_8C(!here);
 		Buttons5[4]->Enable(true);
-		Unknown_5D0A50(true);
+		Update_Credits(true);
 		Filter->Activate();
 		((GadgetListManagerClass *)Client->As_Space_Client()->Unknown1278)->Has_Gadgets(this);
 	}
@@ -266,7 +266,7 @@ bool UIPdaCargoClass::Process_Input(int key)
 // 0x5D09B0
 void UIPdaCargoClass::Unknown_60()
 {
-	Unknown_5D0A50(false);
+	Update_Credits(false);
 	Filter->Unknown_60();
 	UIInvClass::Unknown_60();
 }
@@ -292,7 +292,7 @@ void UIPdaCargoClass::Unknown_5D0A20(bool on)
 
 template<class C> inline C *Cargo_Find_Valid(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70) ? t : NULL; } template<class C> inline C *Cargo_Find_Valid_Outer(DeltaContainer *root, const char *str) { return Cargo_Find_Valid<C>(root, str); } template<class C> inline C *Cargo_Find_Changed(DeltaContainer *root, const char *str) { AuxDataName n(str); C *t = Unknown_Find_Field<C>(root, n); return (t && t->Unknown70 > 1) ? t : NULL; } // NAME 1: neutral; two lookup layers as ui_attrb_skills.cpp 0x54A640
 // 0x5D0A50
-void UIPdaCargoClass::Unknown_5D0A50(bool all)
+void UIPdaCargoClass::Update_Credits(bool all)
 {
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
 	MoneyClass money;

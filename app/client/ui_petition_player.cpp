@@ -33,16 +33,16 @@ void UIPetitionPlayerClass::Unknown_54()
 {
 	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
-			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 1: neutral (D10)
+			GadgetClass *button = Add_Button(i, Unknown_B840FC[i - 1], Unknown_B84118[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER", Unknown_B84134[i - 1]);
 			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;
 			((Unknown_66B770Class *)button)->Unknown5C_03 = false;
-			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 1: neutral (D10)
+			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Unknown_496110(robj, 0.33f, 0.33f, 0.99f);
 		}
 		Vector3 offset(0.0f, 0.0f, 0.0f);	// NAME 1: neutral (D10)
-		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 1: neutral (D10)
+		RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("frame04"));	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (frame) {
 			offset = frame->Get_Transform().Get_Translation();
 		}

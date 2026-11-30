@@ -2603,7 +2603,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (!strnicmp(chan, "Sector", 6)) return(true);
 			panel->Unknown_5679A0(7, std::string(chan), std::string(name), Unknown10 != 0);
 			if (e8) {
-				e8->Unknown_5E5EF0(Get_Unknown14());
+				e8->Add_Member(Get_Unknown14());
 			} else if (e4) {
 				e4->Unknown_5E8FF0(1, Get_Unknown14());
 			}
@@ -2612,7 +2612,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (!strnicmp(chan, "Sector", 6)) return(true);
 			panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0);
 			if (e8) {
-				e8->Unknown_5E6030(Get_Unknown14());
+				e8->Remove_Member(Get_Unknown14());
 			} else if (e4) {
 				e4->Unknown_5E9160(1, Get_Unknown14());
 			}
@@ -2676,7 +2676,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Unknown_5E6030(Get_Unknown54());
+				e8->Remove_Member(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s banned %s.", chan, from, text);
 			break;
@@ -2688,7 +2688,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Unknown_5E6030(Get_Unknown54());
+				e8->Remove_Member(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s kicked %s.", chan, from, target);
 			break;
@@ -2859,11 +2859,11 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 			PlayerOptionsInterface *d8 = panel->UnknownD8; if (d8) { d8->Unknown_5DA600(Unknown20); goto done; } }
 			break;
 		case 3: {
-			UIRadioListClass *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Unknown_5E8E30(0, Unknown20); goto done; } }
+			UIRadioListClass *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }
 			break;
 		case 2: {
-			UIRadioListClass *e4 = panel->UnknownE4; UIRadioAdminClass *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Unknown_5E8E30(1, Unknown20); goto done; }
-			if (e8) { e8->Unknown_5E5D70(Unknown20); goto done; } }
+			UIRadioListClass *e4 = panel->UnknownE4; UIRadioAdminClass *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }
+			if (e8) { e8->Set_Member_List(Unknown20); goto done; } }
 			break;
 		default:
 			goto done;

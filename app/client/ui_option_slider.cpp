@@ -186,10 +186,10 @@ void UIOptionSliderClass::Unknown_5CF580()
 			_snprintf(name, sizeof(name), "text%02d_opt04a", i + 1);
 			RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700(name, InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (CheckBox->Checked) {
-				text->Unknown_Set_2FC(0.33f);
+				text->Set_Alpha(0.33f);
 				Sliders[i]->Enable(false);
 			} else {
-				text->Unknown_Set_2FC(1.0f);
+				text->Set_Alpha(1.0f);
 				Sliders[i]->Enable(true);
 			}
 		}

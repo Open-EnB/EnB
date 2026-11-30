@@ -77,7 +77,7 @@ TextureClass *Unknown831340Class::Unknown_831840()
 }
 
 // 0x8318B0: ClientClass's item template list's Find, inlined
-Unknown831340Class *Unknown_8318B0(int item_template_id, ClientClass *client)	// NAME 1: neutral (D10)  // NAME 2 builder [item_template_id]: ui_manu.cpp's FAIL_IF
+Unknown831340Class *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
 {
 	HashNodeClass<Unknown831340Class *> *node = client->Unknown831340List.Find(item_template_id);
 	if (node) {

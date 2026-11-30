@@ -504,9 +504,9 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 				FontSys *font = TheFontManager->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
 				if (font) {
 					if (arg) {
-						font->Unknown_Set_2FC(1.0f);
+						font->Set_Alpha(1.0f);
 					} else {
-						font->Unknown_Set_2FC(0.33f);
+						font->Set_Alpha(0.33f);
 					}
 				}
 			}

@@ -146,7 +146,7 @@ void UILogClass::Activate()
 void UILogClass::Unknown_60()
 {
 	Editor->Update();
-	PageEntry->Unknown_6AAD10();
+	PageEntry->Update();
 	if (DateInserted && Editor->Unknown_6732A0()) {
 		((RenderObjGadgetClass *)Buttons[4])->Unknown_66C360();
 		Editor->Update_Lines(true);

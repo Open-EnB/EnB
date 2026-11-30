@@ -38,17 +38,17 @@ class Unknown696320Class  // NAME 1: neutral (D10)
 public:
 	Unknown696320Class();								// 0x696320
 	~Unknown696320Class();								// 0x696700
-	Unknown696320RecordStruct *Unknown_6967A0(int idx);	// 0x6967A0 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
+	Unknown696320RecordStruct *Get_Record(int idx);	// 0x6967A0 (G_ASSERT 'idx >= 0')  // NAME 3 agree qwen+sonnet [idx 2 builder]; was Unknown_6967A0: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
 	std::vector<Unknown696320RecordStruct *> List;		// +0x00  // NAME 1: what it holds
 };
 
 // One news item of pt_news.ini (0x10 bytes; a section '%d' each)
-struct Unknown696810RecordStruct  // NAME 1: neutral (D10)
+struct NewsRecordStruct  // NAME 3 agree qwen+sonnet; was Unknown696810RecordStruct: neutral (D10)
 {
-	Unknown696810RecordStruct() { memset(this, 0, sizeof(*this)); }
-	~Unknown696810RecordStruct() { free(Date); free(Location); free(Headline); delete [] Story; }
+	NewsRecordStruct() { memset(this, 0, sizeof(*this)); }
+	~NewsRecordStruct() { free(Date); free(Location); free(Headline); delete [] Story; }
 
 	char *Date;											// +0x00 (the row's date)  // NAME 2: its ini key 'Date'
 	char *Location;										// +0x04 (the row's location)  // NAME 2: its ini key 'Location'
@@ -57,22 +57,22 @@ struct Unknown696810RecordStruct  // NAME 1: neutral (D10)
 };
 
 // pt_data.cpp's news list (0x10 bytes: constructor 0x696810, destructor 0x696BC0)
-class Unknown696810Class  // NAME 1: neutral (D10)
+class NewsListClass  // NAME 3 agree qwen+sonnet; was Unknown696810Class: neutral (D10)
 {
 public:
-	Unknown696810Class();								// 0x696810
-	~Unknown696810Class();								// 0x696BC0
-	Unknown696810RecordStruct *Unknown_696C60(int idx);	// 0x696C60 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
+	NewsListClass();								// 0x696810
+	~NewsListClass();								// 0x696BC0
+	NewsRecordStruct *Get_Record(int idx);	// 0x696C60 (G_ASSERT 'idx >= 0')  // NAME 3 agree qwen+sonnet [idx 2 builder]; was Unknown_696C60: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
-	std::vector<Unknown696810RecordStruct *> List;		// +0x00  // NAME 1: what it holds
+	std::vector<NewsRecordStruct *> List;		// +0x00  // NAME 1: what it holds
 };
 
 // One person of pt_people.ini (0x20 bytes; a section '%d' each)
-struct Unknown696CD0RecordStruct  // NAME 1: neutral (D10)
+struct PersonRecordStruct  // NAME 3 agree qwen+sonnet; was Unknown696CD0RecordStruct: neutral (D10)
 {
-	Unknown696CD0RecordStruct() { memset(this, 0, sizeof(*this)); }
-	~Unknown696CD0RecordStruct() { free(Name); free(Profession); free(Location); delete [] Background; }
+	PersonRecordStruct() { memset(this, 0, sizeof(*this)); }
+	~PersonRecordStruct() { free(Name); free(Profession); free(Location); delete [] Background; }
 
 	char *Name;											// +0x00 (the row's name)  // NAME 2: its ini key 'Name'
 	char *Profession;									// +0x04 (the row's profession)  // NAME 3 agree qwen+sonnet: its ini key 'Profession'
@@ -85,15 +85,15 @@ struct Unknown696CD0RecordStruct  // NAME 1: neutral (D10)
 };
 
 // pt_data.cpp's people list (0x10 bytes: constructor 0x696CD0, destructor 0x697110)
-class Unknown696CD0Class  // NAME 1: neutral (D10)
+class PeopleListClass  // NAME 3 agree qwen+sonnet; was Unknown696CD0Class: neutral (D10)
 {
 public:
-	Unknown696CD0Class();								// 0x696CD0
-	~Unknown696CD0Class();								// 0x697110
-	Unknown696CD0RecordStruct *Unknown_6971B0(int idx);	// 0x6971B0 (G_ASSERT 'idx >= 0')  // NAME 2 builder [idx]: the G_ASSERT's
+	PeopleListClass();								// 0x696CD0
+	~PeopleListClass();								// 0x697110
+	PersonRecordStruct *Get_Record(int idx);	// 0x6971B0 (G_ASSERT 'idx >= 0')  // NAME 3 agree qwen+sonnet [idx 2 builder]; was Unknown_6971B0: the G_ASSERT's
 	int Count() { return(List.size()); }				// NAME 1: what it returns
 
-	std::vector<Unknown696CD0RecordStruct *> List;		// +0x00  // NAME 1: what it holds
+	std::vector<PersonRecordStruct *> List;		// +0x00  // NAME 1: what it holds
 };
 
 #endif

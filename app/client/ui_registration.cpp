@@ -41,16 +41,16 @@ inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the a
 extern const int Unknown_B08C90;  // NAME 1 [Unknown_B08C90]: 0xB08C90 (textgadg.h's flags)
 extern const int Unknown_B08C94;  // NAME 1 [Unknown_B08C94]: 0xB08C94 (textgadg.h's flags)
 extern const int Unknown_B08C98;  // NAME 1 [Unknown_B08C98]: 0xB08C98 (textgadg.h's flags)
-extern const int Unknown_B08C9C;  // NAME 1 [Unknown_B08C9C]: 0xB08C9C (textgadg.h's flags)
+extern const int TextGadgetFlags;  // NAME 3 agree qwen+sonnet; was Unknown_B08C9C: 0xB08C9C (textgadg.h's flags)
 extern const int Unknown_B08CA0;  // NAME 1 [Unknown_B08CA0]: 0xB08CA0 (textgadg.h's flags)
 extern const int Unknown_B08CB4;  // NAME 1 [Unknown_B08CB4]: 0xB08CB4 (textgadg.h's flags)
 static const int Unknown_BE5DC8 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08CB4;  // NAME 1 [Unknown_BE5DC8]: 0xBE5DC8
 static const int Unknown_BE5DC4 = Unknown_B08CAC | Unknown_B08CA0 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DC4]: 0xBE5DC4
 static const int Unknown_BE5DE4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DE4]: 0xBE5DE4
 static const int Unknown_BE5DCC = Unknown_B08CB0 | Unknown_B08C98;  // NAME 1 [Unknown_BE5DCC]: 0xBE5DCC
-static const int Unknown_BE5DA8 = Unknown_B08CB0 | Unknown_B08C9C | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DA8]: 0xBE5DA8
-static const int Unknown_BE5DB4 = Unknown_B08CB0 | Unknown_B08C9C | Unknown_B08C90;  // NAME 1 [Unknown_BE5DB4]: 0xBE5DB4
-static const int Unknown_BE5DA4 = Unknown_B08CB0 | Unknown_B08C9C;  // NAME 1 [Unknown_BE5DA4]: 0xBE5DA4
+static const int Unknown_BE5DA8 = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DA8]: 0xBE5DA8
+static const int Unknown_BE5DB4 = Unknown_B08CB0 | TextGadgetFlags | Unknown_B08C90;  // NAME 1 [Unknown_BE5DB4]: 0xBE5DB4
+static const int Unknown_BE5DA4 = Unknown_B08CB0 | TextGadgetFlags;  // NAME 1 [Unknown_BE5DA4]: 0xBE5DA4
 static const int Unknown_BE5DBC = Unknown_B08CB0 | Unknown_B08C98 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DBC]: 0xBE5DBC
 static const int Unknown_BE5DD4 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB8 | Unknown_B08C90;  // NAME 1 [Unknown_BE5DD4]: 0xBE5DD4
 static const int Unknown_BE5DD8 = Unknown_B08CB0 | Unknown_B08CA0 | Unknown_B08CB4 | Unknown_B08CB8;  // NAME 1 [Unknown_BE5DD8]: 0xBE5DD8
@@ -415,7 +415,7 @@ void RegistrationInterface::Unknown_60()
 {
 	Unknown_5F2280();
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text++) {
-		(*text).second.Gadget->Unknown_6AAD10();
+		(*text).second.Gadget->Update();
 	}
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
 	while (combo != Unknown108.end()) {
@@ -518,8 +518,8 @@ bool RegistrationInterface::Process_Input(int key)
 		case 0x2F:
 			if (!UnknownF8[Unknown148].Gadget->Active) {
 				TextGadgetClass *gadget = UnknownF8[Unknown148].Gadget;
-				if (gadget->Unknown39) {
-					gadget->Unknown39 = false;
+				if (gadget->EnterPressed) {
+					gadget->EnterPressed = false;
 					Unknown_5F8AD0();
 				}
 			}
@@ -750,7 +750,7 @@ void RegistrationInterface::Unknown_5F2990(bool on)
 			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : UnknownBC->Peek_Model();
 			FontSys *style = TheFontManager->Get_Style((*button).second.Style, model);
 			if (style) {
-				style->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+				style->Set_Alpha(on ? 1.0f : 0.33f);
 			}
 		}
 		button++;

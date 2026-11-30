@@ -20,16 +20,16 @@ class HAnimComboDataClass;
 class UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UIProcessClass(UIMeshClass *uimesh) : UIMesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
+	UIProcessClass(UIMeshClass *uimesh) : Mesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
 	virtual ~UIProcessClass() {}							// 0x5B97E0 (deleting 0x5B97B0)
 	virtual bool Unknown_04() { Unknown_5DCCE0(1, -1); return(true); }	// +0x04 0x5B9790: started
-	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 1 [time]: what 0x5B9410 passes
+	virtual bool Unknown_08(float time) { return(true); }	// +0x08 0x5B96B0: false when done (0x5B9410 passes the frame's seconds)  // NAME 3 agree qwen+sonnet [time]: what 0x5B9410 passes
 	virtual void Unknown_0C() { Unknown_5DCCE0(2, -1); }	// +0x0C 0x5B96D0: ended
 	virtual UIAnimProcessClass *Unknown_10() { return(0); }	// +0x10 0x5B96F0: the animation process (0x5DCEB0) or NULL
 	void Unknown_5DCCE0(int event, int arg);			// 0x5DCCE0: { this, event, arg } to the mesh's observers (0x49EAB0)  // NAME 1 [event, arg]: neutral
 
 	DataNode<UIProcessClass *> Node;						// +0x04  // NAME 1: what it is
-	UIMeshClass *UIMesh;								// +0x14  // NAME 2: the FAIL_IFs' 'uimesh'
+	UIMeshClass *Mesh;								// +0x14  // NAME 3 agree qwen+sonnet; was UIMesh: the FAIL_IFs' 'uimesh'
 	int Slot;											// +0x18: the mesh's channel (-1: none)  // NAME 1: neutral
 	int Id;												// +0x1C (0x5B9550 / 0x5B98B0 remove by it)  // NAME 1: neutral
 };
@@ -50,17 +50,17 @@ public:
 	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCD20  // NAME 2 builder [uimesh, anim_name]: the FAIL_IFs'; NAME 2 [cycle, delete_self, start_frame, end_frame]: the members'; NAME 1 [reverse]: neutral
 	UIAnimProcessClass(UIMeshClass *uimesh, HAnimClass *morph_anim, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCF00  // NAME 2 builder [uimesh, morph_anim]: the FAIL_IFs'; NAME 2 [cycle, delete_self, start_frame, end_frame]: the members'; NAME 1 [reverse]: neutral
 	virtual ~UIAnimProcessClass();						// 0x5DD2E0 (deleting 0x5DCED0)
-	virtual bool Unknown_08(float time);				// +0x08 0x5DD3C0: the next frame; false when done  // NAME 1 [time]: neutral
+	virtual bool Unknown_08(float time);				// +0x08 0x5DD3C0: the next frame; false when done  // NAME 3 agree qwen+sonnet [time]: neutral
 	virtual void Unknown_0C();							// +0x0C 0x5DD720: off the combo, ended
 	virtual UIAnimProcessClass *Unknown_10() { return(this); }	// +0x10 0x5DCEB0
-	void Unknown_5DD030(HAnimClass *anim);				// 0x5DD030: the combo data for anim, the frames clamped  // NAME 1 [anim]: neutral
+	void Init_Anim(HAnimClass *anim);				// 0x5DD030: the combo data for anim, the frames clamped  // NAME 3 agree qwen+sonnet [anim 3 agree]; was Unknown_5DD030: neutral
 
 	HAnimComboDataClass *AnimComboData;					// +0x20  // NAME 2 builder: the FAIL_IFs' '!AnimComboData'
-	bool Cycle;											// +0x24  // NAME 2 builder: the FAIL_IF's 'Cycle && DeleteSelf'
-	char DeleteSelf;									// +0x25: a byte stored from an int argument (ui_mesh.h passes ints)  // NAME 2 builder: the FAIL_IF's
-	char Unknown26;										// +0x26: played backwards from EndFrame (a byte, as DeleteSelf)
-	int StartFrame;										// +0x28  // NAME 2 builder: the FAIL_IF's 'StartFrame > EndFrame'
-	int EndFrame;										// +0x2C  // NAME 2 builder: the FAIL_IF's
+	bool Cycle;											// +0x24  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'Cycle && DeleteSelf'
+	char DeleteSelf;									// +0x25: a byte stored from an int argument (ui_mesh.h passes ints)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	char Reverse;										// +0x26: played backwards from EndFrame (a byte, as DeleteSelf)	// NAME 3 agree qwen+sonnet; was Unknown26
+	int StartFrame;										// +0x28  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'StartFrame > EndFrame'
+	int EndFrame;										// +0x2C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
 
 // table 0xAF325C (0x24 bytes, made by 0x5B95E0)

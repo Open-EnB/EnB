@@ -53,12 +53,12 @@ public:
 	int Get_Text_Length();												// 0x6AA690  // NAME 2: what it does
 	char *Get_Text();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 3 agree qwen+sonnet: what it does
 	char *Get_Hidden_Text();											// 0x6AA6F0 (a copy of the stars)  // NAME 2: what it does
-	void Set_Unknown3B(bool on) { TextChanged = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 1 neutral [on 3 agree]: neutral (D10)
+	void Set_Has_Text(bool on) { TextChanged = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 3 agree qwen+sonnet [on 3 agree]; was Set_Unknown3B: neutral (D10)
 
 	StringEditClass *Edit;													// +0x30 (the text)  // NAME 2: what it holds
 	StringEditClass *PasswordEdit;												// +0x34 (the password's stars, 0x6AA5F0)  // NAME 3 agree qwen+sonnet; was Hidden: what it holds
 	bool Dirty;														// +0x38 (0x6AAD10 redraws and clears it)  // NAME 3 agree qwen+sonnet; was Changed: what 0x6AAD10 does with it
-	bool Unknown39;														// +0x39 (tab with no next box: ui_login.cpp clears it)
+	bool EnterPressed;														// +0x39 (tab with no next box: ui_login.cpp clears it)	// NAME 3 agree qwen+sonnet; was Unknown39
 	bool EscapePressed;														// +0x3A (escape)	// NAME 3 agree qwen+sonnet; was Unknown3A
 	bool TextChanged;														// +0x3B (a key changed the text: the focus keeps it)	// NAME 3 agree qwen+sonnet; was Unknown3B
 	bool Active;														// +0x3C (slot +0x74's)  // NAME 2: what slot +0x74 sets
@@ -76,7 +76,7 @@ public:
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 3 agree qwen+sonnet [on]: neutral
 
-	void Unknown_6AAD10();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)
+	void Update();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)	// NAME 3 agree qwen+sonnet; was Unknown_6AAD10
 	void Set_Unknown58(float scale) { Unknown58 = scale; Dirty = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)
 	static char *Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp);	// 0x6AB190 (FAIL_IF 'pwidth <= 0.0f', G_ASSERT 'cp >= 0': the string clipped to the width around the cursor)	// NAME 5 thunk probable [pwidth 2, cp 2, string 1, font 1]; was Unknown_6AB190
 

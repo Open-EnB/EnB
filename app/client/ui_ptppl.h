@@ -24,15 +24,15 @@ class RefCountClass;
 class TextureClass;
 class FontSys;
 class UISliderGadget;
-class Unknown696CD0Class;
+class PeopleListClass;
 
 // One row of the people list (0x10 bytes): its four text styles
 struct UIPTPplRowStruct  // NAME 1: neutral (D10)
 {
-	FontSys *Name;										// +0x00 ('Name_%02d_PT_PEOPLE')  // NAME 1: the style's name
-	FontSys *Prof;										// +0x04 ('Prof_%02d_PT_PEOPLE')  // NAME 1: the style's name
-	FontSys *Loc;										// +0x08 ('Loc_%02d_PT_PEOPLE')  // NAME 1: the style's name
-	FontSys *Level;										// +0x0C ('Level_%02d_PT_PEOPLE')  // NAME 1: the style's name
+	FontSys *Name;										// +0x00 ('Name_%02d_PT_PEOPLE')  // NAME 3 agree qwen+sonnet: the style's name
+	FontSys *Prof;										// +0x04 ('Prof_%02d_PT_PEOPLE')  // NAME 3 agree qwen+sonnet: the style's name
+	FontSys *Loc;										// +0x08 ('Loc_%02d_PT_PEOPLE')  // NAME 3 agree qwen+sonnet: the style's name
+	FontSys *Level;										// +0x0C ('Level_%02d_PT_PEOPLE')  // NAME 3 agree qwen+sonnet: the style's name
 };
 
 // The people page (0xE4 bytes, tables 0xAF6388 / 0xAF637C / 0xAF6370)
@@ -46,23 +46,23 @@ public:
 	virtual void Deactivate();							// 0x5E11E0 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x5E12F0 (empty)
 	virtual bool Process_Input(int key);					// 0x5E1310 (the buttons: 1 the list, 6.. a row)  // NAME 2 d24: override of the NAME 5 virtual
-	void Unknown_5E1390(int index);						// 0x5E1390: a person selected  // NAME 1 [index]: neutral
+	void Select_Person(int index);						// 0x5E1390: a person selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5E1390: neutral
 	void Unknown_5E15F0();								// 0x5E15F0: the rows filled from the list
-	void Unknown_Make_Rows();							// (inline in 0x5E0E00: a row per 'Name_%02d_PT_PEOPLE' style)  // NAME 1: neutral (D10)
-	void Unknown_Make_Buttons();						// (inline in 0x5E0E00: the rows' and the page's buttons, once)  // NAME 1: neutral (D10)
+	void Create_Rows();							// (inline in 0x5E0E00: a row per 'Name_%02d_PT_PEOPLE' style)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Rows: neutral (D10)
+	void Create_Buttons();						// (inline in 0x5E0E00: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
-	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 1: what it holds
-	RenderObjClass *ListScreen;							// +0xA8 ('TLI08A')  // NAME 2 builder: the G_ASSERT's
+	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
+	RenderObjClass *ListScreen;							// +0xA8 ('TLI08A')  // NAME 3 agree qwen+sonnet: the G_ASSERT's
 	RenderObjClass *DescScreen;							// +0xAC ('TLI09A')  // NAME 2 builder: the G_ASSERT's
-	Unknown696CD0Class *Unknown0B0;						// +0xB0 (pt_data.cpp's people list)
-	std::vector<UIPTPplRowStruct *> Unknown0B4;			// +0xB4 (the rows)
-	UISliderGadget *Unknown0C4;				// +0xC4 (the list's scroll bar)
+	PeopleListClass *PeopleList;						// +0xB0 (pt_data.cpp's people list)	// NAME 3 agree qwen+sonnet; was Unknown0B0
+	std::vector<UIPTPplRowStruct *> Rows;			// +0xB4 (the rows)	// NAME 3 agree qwen+sonnet; was Unknown0B4
+	UISliderGadget *ScrollBar;				// +0xC4 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	RefCountClass *Unknown0C8;							// +0xC8 (released on close; nothing here sets it)
 	int Unknown0CC;										// +0xCC
-	TextureClass *Unknown0D0;							// +0xD0 ('IF_TERR.TGA')
-	TextureClass *Unknown0D4;							// +0xD4 ('IF_CIR20.TGA')
-	int Unknown0D8;										// +0xD8 (the selected person, -1 none)
-	int Unknown0DC;										// +0xDC (the selected row)
+	TextureClass *TerrainTexture;							// +0xD0 ('IF_TERR.TGA')	// NAME 3 agree qwen+sonnet; was Unknown0D0
+	TextureClass *CircleTexture;							// +0xD4 ('IF_CIR20.TGA')	// NAME 3 agree qwen+sonnet; was Unknown0D4
+	int SelectedPerson;										// +0xD8 (the selected person, -1 none)	// NAME 3 agree qwen+sonnet; was Unknown0D8
+	int SelectedRow;										// +0xDC (the selected row)	// NAME 3 agree qwen+sonnet; was Unknown0DC
 	bool Unknown0E0;									// +0xE0 (the buttons made)
 };
 

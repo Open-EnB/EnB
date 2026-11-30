@@ -248,18 +248,18 @@ int UIStringListClass::Find(int id)
 inline void UIStringListClass::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
-		ScrollBar->Unknown_675CF0(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	unsigned int lines = Lines.size();
 	unsigned int items = Items.size();
 	if (lines >= items) {
 		if (ScrollBar->Unknown0AC != 0) {
-			ScrollBar->Unknown_675CF0(0, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+			ScrollBar->Set_Range(0, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 		}
 	} else {
 		int count = items - lines;
 		if (count != ScrollBar->Unknown0AC) {
-			ScrollBar->Unknown_675CF0(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
+			ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 		}
 	}
 }

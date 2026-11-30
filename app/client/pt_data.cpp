@@ -81,7 +81,7 @@ Unknown696320Class::~Unknown696320Class()
 
 
 // 0x6967A0
-Unknown696320RecordStruct *Unknown696320Class::Unknown_6967A0(int idx)
+Unknown696320RecordStruct *Unknown696320Class::Get_Record(int idx)
 {
 	G_ASSERT(idx >= 0);
 	if (idx >= Count()) return(NULL);
@@ -89,14 +89,14 @@ Unknown696320RecordStruct *Unknown696320Class::Unknown_6967A0(int idx)
 }
 
 // 0x696810
-Unknown696810Class::Unknown696810Class()
+NewsListClass::NewsListClass()
 {
 	INIClass ini("pt_news.ini");
 	for (int i = 0; ; i++) {
 		char section[12];
 		sprintf(section, "%d", i);
 		if (!ini.Is_Present(section)) break;
-		Unknown696810RecordStruct *record = new Unknown696810RecordStruct;
+		NewsRecordStruct *record = new NewsRecordStruct;
 		record->Date = ini.Get_Alloc_String(section, "Date", "Not Set");
 		record->Location = ini.Get_Alloc_String(section, "Location", "Not Set");
 		record->Headline = ini.Get_Alloc_String(section, "Headline", "Not Set");
@@ -109,7 +109,7 @@ Unknown696810Class::Unknown696810Class()
 }
 
 // 0x696BC0
-Unknown696810Class::~Unknown696810Class()
+NewsListClass::~NewsListClass()
 {
 	for (int i = 0; i < Count(); i++) {
 		delete List[i];
@@ -134,7 +134,7 @@ Unknown696810Class::~Unknown696810Class()
 
 
 // 0x696C60
-Unknown696810RecordStruct *Unknown696810Class::Unknown_696C60(int idx)
+NewsRecordStruct *NewsListClass::Get_Record(int idx)
 {
 	G_ASSERT(idx >= 0);
 	if (idx >= Count()) return(NULL);
@@ -142,14 +142,14 @@ Unknown696810RecordStruct *Unknown696810Class::Unknown_696C60(int idx)
 }
 
 // 0x696CD0
-Unknown696CD0Class::Unknown696CD0Class()
+PeopleListClass::PeopleListClass()
 {
 	INIClass ini("pt_people.ini");
 	for (int i = 0; ; i++) {
 		char section[32];
 		sprintf(section, "%d", i);
 		if (!ini.Is_Present(section)) break;
-		Unknown696CD0RecordStruct *record = new Unknown696CD0RecordStruct;
+		PersonRecordStruct *record = new PersonRecordStruct;
 		record->Name = ini.Get_Alloc_String(section, "Name", "Not Set");
 		record->Profession = ini.Get_Alloc_String(section, "Profession", "Not Set");
 		record->Location = ini.Get_Alloc_String(section, "Location", "Not Set");
@@ -166,7 +166,7 @@ Unknown696CD0Class::Unknown696CD0Class()
 }
 
 // 0x697110
-Unknown696CD0Class::~Unknown696CD0Class()
+PeopleListClass::~PeopleListClass()
 {
 	for (int i = 0; i < Count(); i++) {
 		delete List[i];
@@ -192,7 +192,7 @@ Unknown696CD0Class::~Unknown696CD0Class()
 
 
 // 0x6971B0
-Unknown696CD0RecordStruct *Unknown696CD0Class::Unknown_6971B0(int idx)
+PersonRecordStruct *PeopleListClass::Get_Record(int idx)
 {
 	G_ASSERT(idx >= 0);
 	if (idx >= Count()) return(NULL);

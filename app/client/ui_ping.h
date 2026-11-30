@@ -19,28 +19,28 @@ class ButtonGadgetClass;	// gd_uimesh.h's
 class PingInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	PingInterface(LineDisplayClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 1 [client]: InterfaceClass's
+	PingInterface(LineDisplayClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 3 agree qwen+sonnet [client]: InterfaceClass's
 	virtual ~PingInterface();								// 0x5D7A00 (deleting 0x5D79D0)
 	virtual void Unknown_54();							// +0x54 0x5D7D60 (the mesh, its gadgets, the texts)
 	virtual void Activate();							// +0x58 0x5D83D0 (activated: the texts updated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D8460 (deactivated: the dialog box taken off)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// +0x60 0x5D84A0 (every frame: the texts once a second)
-	virtual bool Process_Input(int key);					// +0x68 0x5D8510 (key 1: the dialog box on / off)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x5D8510 (key 1: the dialog box on / off)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	void Unknown_5D85B0();								// 0x5D85B0 (the connection's stats: FAIL_IF '!client' line 256, 'NET_STATS' lines 265-271)
 
-	RefCountPtr<RenderObjClass> Mesh;					// +0x84 ('TSI05C')  // NAME 1: neutral
-	RefCountPtr<FontSys> Efficiency;					// +0x88 ('PING_EFFICIENCY' on the mesh's bone 'value')  // NAME 1: its style's
-	RefCountPtr<DynamicWindowClass> Window;				// +0x8C ('DIALOG_BOX_WINDOW', level 3)  // NAME 1: as unknown_msgbox.cpp's
-	RefCountPtr<DynamicWindowClass> Info;				// +0x90 ('DIALOG_BOX_INFO', 1: the header's row)  // NAME 1: as unknown_msgbox.cpp's
+	RefCountPtr<RenderObjClass> Mesh;					// +0x84 ('TSI05C')  // NAME 3 agree qwen+sonnet: neutral
+	RefCountPtr<FontSys> Efficiency;					// +0x88 ('PING_EFFICIENCY' on the mesh's bone 'value')  // NAME 3 agree qwen+sonnet: its style's
+	RefCountPtr<DynamicWindowClass> Window;				// +0x8C ('DIALOG_BOX_WINDOW', level 3)  // NAME 3 agree qwen+sonnet: as unknown_msgbox.cpp's
+	RefCountPtr<DynamicWindowClass> Info;				// +0x90 ('DIALOG_BOX_INFO', 1: the header's row)  // NAME 3 agree qwen+sonnet: as unknown_msgbox.cpp's
 	RefCountPtr<Unknown51C800Class> Header;				// +0x94 ('HEADER_INFO')  // NAME 1: its style's
 	RefCountPtr<DynamicWindowClass> Unknown098;			// +0x98 ('DIALOG_BOX_INFO', 4: the rows)
-	RefCountPtr<Unknown51C800Class> Rows[3];			// +0x9C ('PING_INFO_0': latency, data volume, efficiency)  // NAME 1: neutral
-	ButtonGadgetClass *Button;							// +0xA8 (the mesh's 'color', gadget 1)  // NAME 1: neutral
+	RefCountPtr<Unknown51C800Class> Rows[3];			// +0x9C ('PING_INFO_0': latency, data volume, efficiency)  // NAME 3 agree qwen+sonnet: neutral
+	ButtonGadgetClass *Button;							// +0xA8 (the mesh's 'color', gadget 1)  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0AC;										// +0xAC
 	int Unknown0B0;										// +0xB0
 	int Unknown0B4;										// +0xB4
-	float Timer;										// +0xB8 (seconds since the texts were updated)  // NAME 1: neutral
-	bool Shown;											// +0xBC (the dialog box is in the scene)  // NAME 1: neutral
+	float Timer;										// +0xB8 (seconds since the texts were updated)  // NAME 3 agree qwen+sonnet: neutral
+	bool Shown;											// +0xBC (the dialog box is in the scene)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 #endif // UI_PING_H

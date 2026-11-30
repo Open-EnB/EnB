@@ -63,15 +63,15 @@ extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unkn
 UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	Layer(*layer),
-	Unknown0B0(NULL),
-	Unknown0C8(-1),
-	Unknown0CC(-1),
-	Unknown0D0(false)
+	ScrollBar(NULL),
+	SelectedMission(-1),
+	SelectedRow(-1),
+	ButtonsMade(false)
 {
 	ListScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI03A"); G_ASSERT(ListScreen);
 	DescScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI06A"); G_ASSERT(DescScreen);
-	Unknown0B0 = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
-	Unknown64.Unknown_6870E0(Unknown0B0, 1, View, 1, 1);
+	ScrollBar = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
+	Unknown64.Unknown_6870E0(ScrollBar, 1, View, 1, 1);
 	Unknown0B4 = new Unknown696320Class;
 }
 
@@ -79,8 +79,8 @@ UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
 UIPTMisClass::~UIPTMisClass()
 {
 	Deactivate();
-	GadgetClass::Destroy(Unknown0B0);
-	Unknown0B0 = NULL;
+	GadgetClass::Destroy(ScrollBar);
+	ScrollBar = NULL;
 	delete Unknown0B4;
 	ListScreen->Release_Ref();
 	DescScreen->Release_Ref();
@@ -92,7 +92,7 @@ void UIPTMisClass::Unknown_54()
 	Initialize();
 }
 
-inline void UIPTMisClass::Unknown_Make_Rows()
+inline void UIPTMisClass::Create_Rows()
 {
 	char name[32];
 	int i = 0;
@@ -101,7 +101,7 @@ inline void UIPTMisClass::Unknown_Make_Rows()
 		FontSys *mission = TheFontManager->Get_Style(name, ListScreen);
 		if (!mission) break;
 		UIPTMisRowStruct *row = new UIPTMisRowStruct;
-		Unknown0B8.push_back(row);
+		Rows.push_back(row);
 		row->Mission = mission;
 		sprintf(name, "Request%02d_PT_MIS", i);
 		row->Request = TheFontManager->Get_Style(name, ListScreen);
@@ -111,12 +111,12 @@ inline void UIPTMisClass::Unknown_Make_Rows()
 	}
 }
 
-inline void UIPTMisClass::Unknown_Make_Buttons()
+inline void UIPTMisClass::Create_Buttons()
 {
 	char name[32];
-	if (!Unknown0D0) {
+	if (!ButtonsMade) {
 		unsigned int j;
-		for (j = 0; j < Unknown0B8.size(); j++) {
+		for (j = 0; j < Rows.size(); j++) {
 			sprintf(name, "B%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
 			GadgetClass *button = new ButtonGadgetClass(robj, Layer, 0x55, 0);
@@ -130,7 +130,7 @@ inline void UIPTMisClass::Unknown_Make_Buttons()
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
 		}
-		Unknown0D0 = true;
+		ButtonsMade = true;
 	}
 }
 
@@ -143,10 +143,10 @@ void UIPTMisClass::Activate()
 		DescScreen->Add(Layer.Peek_Scene());
 		TheFontManager->Add(ListScreen);
 		TheFontManager->Add(DescScreen);
-		Unknown_Make_Rows();
-		Unknown_Make_Buttons();
+		Create_Rows();
+		Create_Buttons();
 		InterfaceClass::Activate();
-		Unknown_5DF340(-1);
+		Select_Mission(-1);
 	}
 }
 
@@ -158,10 +158,10 @@ void UIPTMisClass::Deactivate()
 		TheFontManager->Remove(DescScreen);
 		ListScreen->Remove();
 		DescScreen->Remove();
-		for (std::vector<UIPTMisRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
+		for (std::vector<UIPTMisRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 			delete *it;
 		}
-		Unknown0B8.clear();
+		Rows.clear();
 		InterfaceClass::Deactivate();
 	}
 }
@@ -185,23 +185,23 @@ bool UIPTMisClass::Process_Input(int key)
 		case 4:
 			return(true);
 	}
-	Unknown_5DF340(Unknown0B0->Unknown_A8() + key - 5);
+	Select_Mission(ScrollBar->Unknown_A8() + key - 5);
 	return(true);
 }
 
 // 0x5DF340
-void UIPTMisClass::Unknown_5DF340(int index)
+void UIPTMisClass::Select_Mission(int index)
 {
 	if (index < Unknown0B4->Count()) {
-		if (Unknown0C8 != index || index == -1) {
-			Unknown0C8 = index;
+		if (SelectedMission != index || index == -1) {
+			SelectedMission = index;
 			Unknown_5DF410();
 		}
 		ManagedFontClass *font = TheFontManager->Find(DescScreen);
-		if (Unknown0C8 <= -1) {
+		if (SelectedMission <= -1) {
 			font->Unknown_6D0A70("WRAP_Mission_desc_PT_MIS", "Select Mission");
 		} else {
-			font->Unknown_6D0A70("WRAP_Mission_desc_PT_MIS", Unknown0B4->Unknown_6967A0(Unknown0C8)->Desc);
+			font->Unknown_6D0A70("WRAP_Mission_desc_PT_MIS", Unknown0B4->Get_Record(SelectedMission)->Desc);
 		}
 	}
 }
@@ -209,31 +209,31 @@ void UIPTMisClass::Unknown_5DF340(int index)
 // 0x5DF410
 void UIPTMisClass::Unknown_5DF410()
 {
-	if (Unknown0B0->Unknown0B0) {
-		Unknown0B0->Unknown_675CF0(Unknown0B0->Unknown0AC, 0, Unknown0B0->Unknown0B4);
+	if (ScrollBar->Unknown0B0) {
+		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);
 	}
 	int count = Unknown0B4->Count() < 0 ? 0 : Unknown0B4->Count();
 
-	if (count != Unknown0B0->Unknown0AC) {
-		Unknown0B0->Unknown_675CF0(count, Unknown0B0->Unknown0B0, Unknown0B0->Unknown0B4);
+	if (count != ScrollBar->Unknown0AC) {
+		ScrollBar->Set_Range(count, ScrollBar->Unknown0B0, ScrollBar->Unknown0B4);
 	}
-	int index = Unknown0B0->Unknown_A8();
-	int old = Unknown0CC;
+	int index = ScrollBar->Unknown_A8();	// NAME 3 agree qwen+sonnet
+	int old = SelectedRow;
 	int row = 0;
-	Unknown0CC = Unknown0C8 - index;
-	for (std::vector<UIPTMisRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
+	SelectedRow = SelectedMission - index;
+	for (std::vector<UIPTMisRowStruct *>::iterator it = Rows.begin(); it != Rows.end(); it++) {
 		if (old == row) {
 			(*it)->Mission->Set_Has_Focus(false);
 			(*it)->Request->Set_Has_Focus(false);
 			(*it)->Payout->Set_Has_Focus(false);
 		}
-		if (Unknown0CC == row) {
+		if (SelectedRow == row) {
 			(*it)->Mission->Set_Has_Focus(true);
 			(*it)->Request->Set_Has_Focus(true);
 			(*it)->Payout->Set_Has_Focus(true);
 		}
 		row++;
-		Unknown696320RecordStruct *record = Unknown0B4->Unknown_6967A0(index++);
+		Unknown696320RecordStruct *record = Unknown0B4->Get_Record(index++);
 		if (record) {
 			(*it)->Mission->Change_Text(record->Type, 0);
 			(*it)->Request->Change_Text(record->Sponsor, 0);

@@ -98,13 +98,13 @@ static const char *Unknown_B850B0[] = { "exit", "cancel", "confirm", "money", NU
 static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00", "MONEY_TRADE00", NULL };	// NAME 1: neutral (D10)
 
 // The credits button (0x64 bytes, table 0xAF6578, over 0x674260's gadget): pressed, it counts only while the credits entry is closed
-class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 1: neutral (D10)
+class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIPTradeCreditsClass> credits);	// 0x5E3F40  // NAME 1 [model, credits]: what the set-up passes
+	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIPTradeCreditsClass> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
 
-	RefCountPtr<UIPTradeCreditsClass> Unknown60;		// +0x60
+	RefCountPtr<UIPTradeCreditsClass> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
 
 
@@ -396,21 +396,21 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 
 // The money field's lookups through two inline layers: with them the client's find 0x5466A0 stays out of line (as ui_avatar_cust.cpp's)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Unknown70) return(t); return(NULL); }	// NAME 1: neutral (D10)
-static inline DeltaTemplateClass<MoneyClass> *Unknown_Find_Money(DeltaContainer *aux, const char *field) { return(Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, field)); }	// NAME 1: neutral (D10)
+static inline DeltaTemplateClass<MoneyClass> *Find_Money_Field(DeltaContainer *aux, const char *field) { return(Unknown_Find_Valid<DeltaTemplateClass<MoneyClass> >(aux, field)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Money: neutral (D10)
 
 // 0x5E3340
 void PlayerTradeInterface::Unknown_5E3340()
 {
 	MoneyClass money;
 	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Money(aux, "Money");
+	DeltaTemplateClass<MoneyClass> *t = Find_Money_Field(aux, "Money");
 	if (t) money = t->Value;
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134)) {
 		money = MoneyClass();
 		DeltaContainer *other = (DeltaContainer *)((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134)->AuxData;
-		t = Unknown_Find_Money(other, "TradeMoney");
+		t = Find_Money_Field(other, "TradeMoney");
 		if (t) money = t->Value;
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
@@ -433,8 +433,8 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 }
 
 // Whether the object's field changed (above 1: LookupClass's test, or the money field's own)
-static inline bool Unknown_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Unknown_Test_70_Above_1(name)); }	// NAME 1: neutral (D10)
-static inline bool Unknown_Changed_Money(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyClass> >(aux, name); return(t && t->Unknown70 > 1); }	// NAME 1: neutral (D10)
+static inline bool Is_Field_Changed(ClientObjectClass *object, const char *field) { AuxDataName name(field); return(((DeltaContainer *)object->AuxData)->Get_Lookup()->Unknown_Test_70_Above_1(name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed: neutral (D10)
+static inline bool Is_Money_Changed(ClientObjectClass *object, const char *field) { DeltaContainer *aux = (DeltaContainer *)object->AuxData; AuxDataName name(field); DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Field<DeltaTemplateClass<MoneyClass> >(aux, name); return(t && t->Unknown70 > 1); }	// NAME 3 agree qwen+sonnet; was Unknown_Changed_Money: neutral (D10)
 
 // 0x5E37F0
 void PlayerTradeInterface::Unknown_5E37F0()
@@ -442,10 +442,10 @@ void PlayerTradeInterface::Unknown_5E37F0()
 	ClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		if (Unknown_Changed(avatar, "Inventory.PlayerTrade") || Unknown_Changed(avatar, "TradeMoney")) {
+		if (Is_Field_Changed(avatar, "Inventory.PlayerTrade") || Is_Field_Changed(avatar, "TradeMoney")) {
 			int id = ((ClientClass *)Client)->Unknown1134; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));
 			Unknown_5E3340();
-		} else if (((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134) && Unknown_Changed_Money(((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134), "TradeMoney")) {
+		} else if (((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134) && Is_Money_Changed(((ClientClass *)Client)->Find_Object(((ClientClass *)Client)->Unknown1134), "TradeMoney")) {
 			Unknown_5E3340();
 		}
 	}
@@ -462,7 +462,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				int amount = atoi(Unknown0B4->Unknown_64A240());
 				MoneyClass money;
 				DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-				DeltaTemplateClass<MoneyClass> *t = Unknown_Find_Money(aux, "Money");
+				DeltaTemplateClass<MoneyClass> *t = Find_Money_Field(aux, "Money");
 				if (t) money = t->Value;
 				if (money + Unknown0E0 >= MoneyClass(amount)) {
 					Unknown0E0.Amount = amount;
@@ -500,7 +500,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (GadgetClass::Unknown_34(event, x, y, mask)) {
-		return(Unknown60->Active ? false : true);
+		return(Credits->Active ? false : true);
 	}
 	return(false);
 }
@@ -509,7 +509,7 @@ bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, fl
 UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIPTradeCreditsClass> credits) :
 	UIBackGadget(model)
 {
-	Unknown60 = credits;
+	Credits = credits;
 }
 
 // Reconstruction note: 0x5E2CE0 is exact when the avatar and partner IDs are assigned at the

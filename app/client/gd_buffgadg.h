@@ -78,7 +78,7 @@ public:
 	float Unknown_B8;									// +0xB8 (the pulse's length, seconds; 0x666440 sets 1)
 	float Unknown_BC;									// +0xBC (the pulse's time)
 	RefCountPtr<FontSys> BuffCount;						// +0xC0 (the count of elements, 'BuffCount' on the model)  // NAME 2 builder: the assert's
-	std::string TooltipText;								// +0xC4 (the tooltip's text)	// NAME 3 agree qwen+sonnet; was Unknown_C4
+	std::string TooltipText;								// +0xC4 (the tooltip's text)	// NAME 3 agree qwen+sonnet; was Create_Slots
 	ClientClass *Client;								// +0xD4 (its +0x10BC: the time)  // NAME 3 agree qwen+sonnet: its type
 };
 

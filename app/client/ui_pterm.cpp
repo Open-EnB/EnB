@@ -23,14 +23,14 @@ static const char *Unknown_B84C30[UIPTermClass::MAX_BUTTONS] = { "not used", "TL
 // 0x5DDCA0
 UIPTermClass::UIPTermClass(UIViewClass *view, LayerClass *layer) :
 	Unknown5BB320Class(new UIMeshClass("TLI10A", 2), view, *layer),
-	Unknown0AC(0),
-	Unknown0D0(NULL),
-	Unknown0D4(false)
+	CurrentPage(0),
+	OpenAnimation(NULL),
+	ExitPressed(false)
 {
 	for (int i = 1; i < MAX_BUTTONS; i++) {
 		int flags = (i != 4) ? 3 : 0;
 		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, Unknown_B84C30[i], Layer, 0x55, flags);
-		Unknown0BC[i] = button;
+		Buttons[i] = button;
 		Unknown64.Unknown_6870E0(button, i, View, 1, 0);
 		Unknown_5BB4F0(button);
 	}
@@ -44,9 +44,9 @@ UIPTermClass::UIPTermClass(UIViewClass *view, LayerClass *layer) :
 // 0x5DDEF0
 UIPTermClass::~UIPTermClass()
 {
-	REF_PTR_RELEASE(Unknown0B4);
-	REF_PTR_RELEASE(Unknown0B0);
-	REF_PTR_RELEASE(Unknown0B8);
+	REF_PTR_RELEASE(NewsPage);
+	REF_PTR_RELEASE(MissionsPage);
+	REF_PTR_RELEASE(PeoplePage);
 	Unknown_BE67BC->Unload("fa_pterm.ini");
 	Unknown_BE67BC->Unload("fa_ptmis.ini");
 	Unknown_BE67BC->Unload("fa_ptppl.ini");
@@ -57,24 +57,24 @@ UIPTermClass::~UIPTermClass()
 void UIPTermClass::Unknown_54()
 {
 	InterfaceClass::Unknown_54();
-	Unknown0B4 = new UIPTNewClass(View, &Layer);
-	Unknown0B4->Unknown_54();
-	View->Unknown_6B4940(Unknown0B4);
-	Unknown0B0 = new UIPTMisClass(View, &Layer);
-	Unknown0B0->Unknown_54();
-	View->Unknown_6B4940(Unknown0B0);
-	Unknown0B8 = new UIPTPplClass(View, &Layer);
-	Unknown0B8->Unknown_54();
-	View->Unknown_6B4940(Unknown0B8);
+	NewsPage = new UIPTNewClass(View, &Layer);
+	NewsPage->Unknown_54();
+	View->Unknown_6B4940(NewsPage);
+	MissionsPage = new UIPTMisClass(View, &Layer);
+	MissionsPage->Unknown_54();
+	View->Unknown_6B4940(MissionsPage);
+	PeoplePage = new UIPTPplClass(View, &Layer);
+	PeoplePage->Unknown_54();
+	View->Unknown_6B4940(PeoplePage);
 }
 
 // 0x5DE1C0
 void UIPTermClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	InterfaceClass::Unknown_7C(view, arg);
-	Unknown0B4->Unknown_7C(view, false);
-	Unknown0B0->Unknown_7C(view, false);
-	Unknown0B8->Unknown_7C(view, false);
+	NewsPage->Unknown_7C(view, false);
+	MissionsPage->Unknown_7C(view, false);
+	PeoplePage->Unknown_7C(view, false);
 }
 
 // 0x5DE230
@@ -82,12 +82,12 @@ void UIPTermClass::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
-		Unknown0D4 = false;
+		ExitPressed = false;
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_BEEP_6.wav", 2);
-		Unknown0D0 = new Unknown5DE6E0Class("icl01a", Layer.Scene);
-		Unknown0D0->Unknown_5DE7F0();
-		Unknown_5DE500(1);
+		OpenAnimation = new MeshAnimationClass("icl01a", Layer.Scene);
+		OpenAnimation->Unknown_5DE7F0();
+		Show_Page(1);
 		InterfaceClass::Activate();
 	}
 }
@@ -96,27 +96,27 @@ void UIPTermClass::Activate()
 void UIPTermClass::Deactivate()
 {
 	if (Active) {
-		if (Unknown0AC == 0) {
+		if (CurrentPage == 0) {
 			InterfaceClass::Deactivate();
 		} else {
-			Unknown_5DE500(0);
+			Show_Page(0);
 			Unknown5BB320Class::Deactivate();
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_TEXT_CLICK_2.wav", 2);
-		Unknown0D0->Unknown_5DE830();
-		delete Unknown0D0;
-		Unknown0D0 = NULL;
+		OpenAnimation->Unknown_5DE830();
+		delete OpenAnimation;
+		OpenAnimation = NULL;
 	}
 }
 
 // 0x5DE410
 void UIPTermClass::Unknown_60()
 {
-	Unknown0D0->Unknown_5DE860();
-	if (Unknown0AC == 0) {
-		Unknown_5DE500(1);
-		if (Unknown0AC == 0) return;
+	OpenAnimation->Unknown_5DE860();
+	if (CurrentPage == 0) {
+		Show_Page(1);
+		if (CurrentPage == 0) return;
 		InterfaceClass::Deactivate();
 		Unknown5BB320Class::Activate();
 	}
@@ -128,57 +128,57 @@ bool UIPTermClass::Process_Input(int key)
 {
 	switch (key) {
 		case 2:
-			Unknown_5DE500(2);
+			Show_Page(2);
 			return(true);
 		case 1:
-			Unknown_5DE500(1);
+			Show_Page(1);
 			return(true);
 		case 3:
-			Unknown_5DE500(3);
+			Show_Page(3);
 			return(true);
 		case 4:
-			Unknown0D4 = true;
+			ExitPressed = true;
 			return(true);
 	}
 	return(false);
 }
 
 // 0x5DE500
-void UIPTermClass::Unknown_5DE500(int page)
+void UIPTermClass::Show_Page(int page)
 {
-	if (!Unknown0D0->Unknown_5DE880()) return;
-	if (page == Unknown0AC) return;
+	if (!OpenAnimation->Unknown_5DE880()) return;
+	if (page == CurrentPage) return;
 	FontSys *font = NULL;
-	switch (Unknown0AC) {
+	switch (CurrentPage) {
 		case 1:
 			font = TheFontManager->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
-			Unknown0B0->Deactivate();
+			MissionsPage->Deactivate();
 			break;
 		case 2:
-			Unknown0B4->Deactivate();
+			NewsPage->Deactivate();
 			font = TheFontManager->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
 			font = TheFontManager->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
-			Unknown0B8->Deactivate();
+			PeoplePage->Deactivate();
 			break;
 	}
 	if (font) {
 		font->Unknown301 = false;
 		font = NULL;
 	}
-	Unknown0AC = page;
+	CurrentPage = page;
 	switch (page) {
 		case 1:
-			Unknown0B0->Activate();
+			MissionsPage->Activate();
 			font = TheFontManager->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 2:
-			Unknown0B4->Activate();
+			NewsPage->Activate();
 			font = TheFontManager->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
-			Unknown0B8->Activate();
+			PeoplePage->Activate();
 			font = TheFontManager->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 	}

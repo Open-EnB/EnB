@@ -223,7 +223,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 	Unknown204(""),
 	PrivateChannelName(""),
 	Unknown224(false),
-	Unknown225(false),
+	RequestPending(false),
 	ChatRequestsSent(false),
 	CurrentChannelName(""),
 	Unknown248(""),
@@ -1091,7 +1091,7 @@ void ChatPanelInterface::Unknown_565F30(int arg)
 }
 
 // 0x565F60
-void ChatPanelInterface::Unknown_565F60(int window)
+void ChatPanelInterface::Set_Window(int window)
 {
 	UnknownFC = window;
 }
@@ -1292,13 +1292,13 @@ void ChatPanelInterface::Unknown_5679A0(int event, const std::string &channel, c
 			UnknownFC = 8;
 			SoundLibrary::Play_2D_Sound("success_1.wav", 2);
 			Unknown224 = true;
-			Unknown225 = false;
+			RequestPending = false;
 			break;
 		case 7:
 			if (strcmp(PrivateChannelName.c_str(), channel.c_str()) != 0) Unknown224 = false;
 			if (flag) {
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
-				Unknown225 = false;
+				RequestPending = false;
 			}
 			break;
 		case 8:
@@ -1324,7 +1324,7 @@ void ChatPanelInterface::On_Chat_Error(int code)
 	switch (code) {
 		case 12:
 			UnknownFC = 6;
-			Unknown225 = false;
+			RequestPending = false;
 			return;
 		case 13:
 			UnknownFC = 7;
@@ -1341,7 +1341,7 @@ void ChatPanelInterface::On_Chat_Error(int code)
 			return;
 	}
 	SoundLibrary::Play_2D_Sound("cost.wav", 2);
-	Unknown225 = false;
+	RequestPending = false;
 }
 
 // 0x5680B0

@@ -26,7 +26,7 @@ RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj);	//
 
 inline RenderObjClass *UIPing_Peek_Model(ButtonGadgetClass *button) { return(button->RObj); }	// (an inline accessor: 0x5D85B0 loads the model in each branch)  // NAME 1: neutral
 // 0xB84410: the rows' labels
-static const char *UIPingLabels[3] = {	// NAME 1: neutral (D10)
+static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"Latency : ",
 	"Data Vol : ",
 	"Efficiency : "
@@ -252,7 +252,7 @@ bool PingInterface::Process_Input(int key)
 void PingInterface::Unknown_5D85B0()
 {
 	Timer = 0;
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 
 	float send, recv, rtt, win_size, win_used, pct_loss;
