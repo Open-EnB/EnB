@@ -12,9 +12,9 @@ class ClientObjectClass;
 class UnknownAF0DD0Class								// NAME 1: neutral (D10), vtable 0xAF0DD0
 {
 public:
-	virtual ~UnknownAF0DD0Class() {}
-	virtual void Unknown_04(int node) = 0;				// +0x04 (_purecall in 0xAF0DD0; 0x73FB20 passes the node going)  // NAME 3 agree qwen+sonnet [node]; was arg: neutral
-	void Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, ClientObjectClass *object);	// 0x73FDB0 (the node out of its list, then into the object's (0x6F5090) with this as its value)  // NAME 1 [node, object]: what the effects pass
+	virtual ~UnknownAF0DD0Class() {}	// NAME 1 neutral: the placeholder class's destructor
+	virtual void Unknown_04(int node) = 0;				// +0x04 (_purecall in 0xAF0DD0; 0x73FB20 passes the node going)  // NAME 1 neutral [node 3 agree]; was arg
+	void Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, ClientObjectClass *object);	// 0x73FDB0 (the node out of its list, then into the object's (0x6F5090) with this as its value)  // NAME 1 neutral [node 2 builder, object 2 builder]: what the effects pass
 };
 
 // ClientObjectClass's +0x8C object (0x1C bytes; 0x6F5090 news it on first use, the object's destructor deletes it
@@ -22,8 +22,8 @@ public:
 class Unknown8CClass : public GenericList				// NAME 1: neutral (D10), co.h +0x8C list (vtable 0xB03194)
 {
 public:
-	Unknown8CClass();									// 0x73FA60
-	virtual ~Unknown8CClass();							// 0x73FB20 (scalar deleting dtor 0x73FAF0)
+	Unknown8CClass();									// 0x73FA60  // NAME 1 neutral: the placeholder class's constructor
+	virtual ~Unknown8CClass();							// 0x73FB20 (scalar deleting dtor 0x73FAF0)  // NAME 1 neutral: the placeholder class's destructor
 };
 
 #endif // UNKNOWN_73FA60_H

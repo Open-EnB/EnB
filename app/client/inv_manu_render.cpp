@@ -13,8 +13,8 @@ class ItemTemplateClass { public: class TextureClass *Get_Icon_Texture(); char U
 typedef InvDataPeekClass Unknown688830Class;	// inv_data_peek.h's view of an inventory list, under this file's old name  // NAME 1: neutral (D10)
 class InvDataClass { public: Unknown688830Class *Unknown_688830(); Unknown688830Class *Unknown_688850(); };	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
 class SlotDataClass { public: virtual void Unknown_00(); virtual void Unknown_04(); virtual void Unknown_08(); virtual void Unknown_0C(); virtual InvDataClass *Unknown_10(); };	// NAME 2 builder: slot_data_render.h's
-// ro_funcs.cpp's
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	void Unknown_496AE0(RenderObjClass *robj, bool a);	bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral, Unknown_496730 1 neutral, Unknown_496AE0 1 neutral, Unknown_496110 1 neutral]: neutral (D10) / neutral
+#include "..\shared\ro_funcs.h"	// Unknown_496730, Unknown_496AE0
+bool Unknown_496110(RenderObjClass *robj, float a, float b, float c);	// 0x496110 (ro_funcs.cpp, cdecl; ro_funcs.h lacks it): a model's highlight  // NAME 3 agree qwen+sonnet [robj, a 1 neutral, b 1 neutral, c 1 neutral, Unknown_496110 1 neutral]: neutral (D10)
 const char *Get_Roman_Numeral(int value);	// inv_render.cpp's
 #include "..\shared\auth_product.h"
 // 0x68B370

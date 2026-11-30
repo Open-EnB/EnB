@@ -30,7 +30,7 @@ bool Unknown_5FAE70();
 #ifdef __UI_REGISTRATION_MEMBERS
 // ui_registration.cpp's classes (provisional place, D137: only that file sees them)
 #include "unknown_7cef30.h"
-
+#include "ui_combobox.h"	// UIComboBoxClass (RegistrationComboStruct::Combo)
 #include "unknown_7dfed0.h"
 
 class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D137)

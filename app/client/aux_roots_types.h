@@ -89,11 +89,11 @@ inline bool operator!=(const InvSlotStruct &a, const InvSlotStruct &b) { return 
 inline const char *Type_Name(InvSlotStruct *) { return "InvSlotStruct"; }
 inline char *Value_To_String(char *buf, int, const InvSlotStruct &value) { sprintf(buf, "%d,%d,%d", value.I00, value.I04, value.I08); return buf; }	// Get_Value_String 0x709CA0 (the size unused)
 inline bool String_To_Value(const char *text, InvSlotStruct *value) { return sscanf(text, "%d,%d,%d", &value->I00, &value->I04, &value->I08) == 3; }	// Set_Value_String 0x709E10
-// NAME 5: the client's Get_Type_Name string 'ItemStateEnum' (KVPair vtable 0xB019F4, 0x707FF0 inline), leaf vtable 0xB017EC
-enum ItemStateEnum { UNKNOWN_B017EC_0 };	// vtable 0xB017EC, 4 bytes
-inline const char *Type_Name(ItemStateEnum *) { return "ItemStateEnum"; }
-bool String_To_Value(const char *text, ItemStateEnum *value);	// 0x842930
-char *Value_To_String(char *buf, int size, ItemStateEnum value);	// 0x842970
+#include "..\common\item_state.h"	// ItemStateEnum (KVPair vtable 0xB019F4, leaf vtable 0xB017EC) and its converters 0x842930 / 0x842970
+inline const char *Type_Name(ItemStateEnum *) { return "ItemStateEnum"; }	// the client's Get_Type_Name string (0x707FF0 inline)  // NAME 2 builder: strconv_lib.h's type-name overload
+
+
+
 // NAME 5: the client's Get_Type_Name string 'EffectGeneratorUsageBF' (KVPair vtable 0xB0194C, 0x707BA0, Type_Name 0x835370), leaf vtable 0xB01844
 enum EffectGeneratorUsageBF { UNKNOWN_B01844_0 };	// vtable 0xB01844, 4 bytes
 const char *Type_Name(EffectGeneratorUsageBF value);	// 0x835370 ('EffectGeneratorUsageBF')

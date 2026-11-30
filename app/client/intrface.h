@@ -65,22 +65,7 @@ class SceneClass;
 
 #include "control_key_list.h"	// ControlKeyListClass / InterfaceKeyListClass (+0x4C)
 
-// intrlist.cpp's (InterfaceClass +0x58, 0x0C bytes)
-class InterfaceUnknown58Class  // NAME 1: neutral (D10)
-{
-public:
-	InterfaceUnknown58Class();																// 0x686B50
-	~InterfaceUnknown58Class();																// 0x686B80
-	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);							// 0x686CC0	// NAME 3 agree qwen+sonnet [scene 3 agree]; was Unknown_686CC0
-	void Unknown_686DA0(RenderObjClass *&robj, SceneClass *scene);							// 0x686DA0	// NAME 3 agree qwen+sonnet [scene]
-	void Unknown_686DD0(RenderObjClass *robj);												// 0x686DD0
-	void Activate();																	// 0x686E90 (activated)	// NAME 3 agree qwen+sonnet; was Unknown_686E90
-	void Deactivate();																	// 0x686EE0 (deactivated)	// NAME 3 agree qwen+sonnet; was Unknown_686EE0
-	void Unknown_686F10(SceneClass *scene);													// 0x686F10 (onto a new view: its scene)  // NAME 3 agree qwen+sonnet [scene]: what intrface.cpp passes
-	void Unknown_686F10(int scene) { Unknown_686F10((SceneClass *)scene); }	// NAME 3 agree qwen+sonnet [scene]
-
-	SList<InterfaceRenderObjEntryStruct> List;												// +0x00 (0x0C bytes)
-};
+#include "intrlist.h"	// InterfaceUnknown58Class (+0x58)
 
 class InterfaceKeyHandlerClass;
 #endif
