@@ -430,8 +430,9 @@ NESTED_SPLITS = {
 # objects otherwise; sclient.cpp (aux_ship_player.h parses the ship inventory first) is unchanged.
 SPLIT_SWAP = ('aux_roots_shipinv.h', 'aux_roots_lego.h')
 # Splits whose classes also stay in aux_roots.h, behind the split header's guard: replaced by an include there, the
-# decoration's class costs client_lego_impl's canary 0x72D5F0 (the bone map's constructor; DE, 2026-11-18).
-SPLITS_KEPT = {'aux_roots_decoration.h'}
+# decoration's class costs client_lego_impl's canary 0x72D5F0 (the bone map's constructor; DE, 2026-11-18). Empty since
+# run 2026-11-29 (I8, audit item #2: one definition of DeltaDecorationClass, aux_roots.h includes the split's header).
+SPLITS_KEPT = set()
 GROUP_VTS = (0xB039C8, 0xB038B8)       # GroupMember, GroupInfo (adjacent in the class order)
 GROUP_CTORS = {0x7548D0, 0x754DB0}     # GroupInfo, GroupMember (in Player's tree, SEND_HEADER_ROOTS)
 FORMATION_VT = 0xB03970
