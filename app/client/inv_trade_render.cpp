@@ -70,7 +70,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 	bool hidden = true;	// NAME 1 [hidden, data, cost, stack, slots, owned, name, item]: neutral
 	if (slot != -1) {
 		hidden = false;
-		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
+		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();	// NAME 1 neutral: the inventory list (a filler name)
 		if (!force && !data->Slot_Changed(slot)) {
 			return;
 		}
