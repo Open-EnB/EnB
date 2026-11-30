@@ -13,7 +13,7 @@
 #include "assetmgr.h"
 #include "ui_ptppl.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 
 
@@ -106,17 +106,17 @@ inline void UIPTPplClass::Unknown_Make_Rows()
 	int i = 0;
 	while (true) {
 		sprintf(name, "Name%02d_PT_PEOPLE", i);
-		FontSys *person = Unknown_BE67C4->Get_Style(name, ListScreen);
+		FontSys *person = TheFontManager->Get_Style(name, ListScreen);
 		if (!person) break;
 		UIPTPplRowStruct *row = new UIPTPplRowStruct;
 		Unknown0B4.push_back(row);
 		row->Name = person;
 		sprintf(name, "Prof%02d_PT_PEOPLE", i);
-		row->Prof = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Prof = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Loc%02d_PT_PEOPLE", i);
-		row->Loc = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Loc = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Level%02d_PT_PEOPLE", i);
-		row->Level = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Level = TheFontManager->Get_Style(name, ListScreen);
 		i++;
 	}
 }
@@ -151,8 +151,8 @@ void UIPTPplClass::Activate()
 		InterfaceSortScopeClass sort(this);
 		ListScreen->Add(Layer.Peek_Scene());
 		DescScreen->Add(Layer.Peek_Scene());
-		Unknown_BE67C4->Add(ListScreen);
-		Unknown_BE67C4->Add(DescScreen);
+		TheFontManager->Add(ListScreen);
+		TheFontManager->Add(DescScreen);
 		Unknown_Make_Rows();
 		Unknown_Make_Buttons();
 		InterfaceClass::Activate();
@@ -164,8 +164,8 @@ void UIPTPplClass::Activate()
 void UIPTPplClass::Deactivate()
 {
 	if (Active) {
-		Unknown_BE67C4->Remove(ListScreen);
-		Unknown_BE67C4->Remove(DescScreen);
+		TheFontManager->Remove(ListScreen);
+		TheFontManager->Remove(DescScreen);
 		ListScreen->Remove();
 		DescScreen->Remove();
 		for (std::vector<UIPTPplRowStruct *>::iterator it = Unknown0B4.begin(); it != Unknown0B4.end(); it++) {
@@ -210,12 +210,12 @@ void UIPTPplClass::Unknown_5E1390(int index)
 			Unknown0D8 = index;
 			Unknown_5E15F0();
 		}
-		ManagedFontClass *font = Unknown_BE67C4->Find(DescScreen);
-		FontSys *combat = Unknown_BE67C4->Get_Style("Combat_PT_PEOPLE", DescScreen);
-		FontSys *trade = Unknown_BE67C4->Get_Style("Trade_PT_PEOPLE", DescScreen);
-		FontSys *explore = Unknown_BE67C4->Get_Style("Explore_PT_PEOPLE", DescScreen);
-		FontSys *profession = Unknown_BE67C4->Get_Style("Profession_PT_PEOPLE", DescScreen);
-		FontSys *person = Unknown_BE67C4->Get_Style("Person_Name_PT_PEOPLE", DescScreen);
+		ManagedFontClass *font = TheFontManager->Find(DescScreen);
+		FontSys *combat = TheFontManager->Get_Style("Combat_PT_PEOPLE", DescScreen);
+		FontSys *trade = TheFontManager->Get_Style("Trade_PT_PEOPLE", DescScreen);
+		FontSys *explore = TheFontManager->Get_Style("Explore_PT_PEOPLE", DescScreen);
+		FontSys *profession = TheFontManager->Get_Style("Profession_PT_PEOPLE", DescScreen);
+		FontSys *person = TheFontManager->Get_Style("Person_Name_PT_PEOPLE", DescScreen);
 		if (Unknown0D8 <= -1) {
 			font->Unknown_6D0A70("WRAP_Profile00_PT_PEOPLE", "Select Person");
 			combat->Change_Text(" ", 0);

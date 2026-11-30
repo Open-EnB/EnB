@@ -15,7 +15,7 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // The buttons Unknown_54 makes: their models' names (0xB7E4D4), also their tooltips' entries
 static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
@@ -55,12 +55,12 @@ void UICommandsClass::Unknown_54()
 			Rows[i] = Add_Button(i + 4, name, NULL);
 			Rows[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi29a", i);
-			Texts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
+			RowFonts[i] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 		}
 		Slider = Add_Slider(12, false);
 		Slider->Attach(InterfaceMesh, 0, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		Unknown_57C480();
+		Load_Commands();
 	}
 }
 
@@ -70,7 +70,7 @@ void UICommandsClass::Activate()
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		Top = -1;
-		Unknown_57C8B0(Commands.size());
+		Set_Slider_Range(Commands.size());
 		Unknown_57CB20(true);
 		if (Buttons[0] != NULL) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
@@ -90,8 +90,8 @@ void UICommandsClass::Deactivate()
 // @0x57C210
 void UICommandsClass::Unknown_60()
 {
-	Unknown_57C980();
-	Unknown_57CA20();
+	Update_Top_Row();
+	Update_Selection_Highlight();
 }
 
 // @0x57C320
@@ -127,7 +127,7 @@ void UICommandsClass::Unknown_7C(UIViewClass *view, bool arg)
 }
 
 // @0x57C480
-void UICommandsClass::Unknown_57C480()
+void UICommandsClass::Load_Commands()
 {
 	Commands.clear();
 	INIClass ini("slash_commands.ini");
@@ -159,45 +159,45 @@ void UICommandsClass::Unknown_57C480()
 }
 
 // @0x57C8B0
-void UICommandsClass::Unknown_57C8B0(int count)
+void UICommandsClass::Set_Slider_Range(int count)
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Unknown_57C980();
+	Update_Top_Row();
 }
 
 // @0x57C980
-void UICommandsClass::Unknown_57C980()
+void UICommandsClass::Update_Top_Row()
 {
 	int value = (int)Slider->Value;
 	if (Top != value) {
 		Top = value;
-		Unknown_57CAA0();
+		Update_Row_Texts();
 	}
 }
 
 // @0x57CA20
-void UICommandsClass::Unknown_57CA20()
+void UICommandsClass::Update_Selection_Highlight()
 {
 	float x, y;
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Top + i == Selected) {
-			Texts[i]->Set_Has_Focus(true);
+			RowFonts[i]->Set_Has_Focus(true);
 		} else {
-			Texts[i]->Set_Has_Focus(false);
+			RowFonts[i]->Set_Has_Focus(false);
 		}
 	}
 }
 
 // @0x57CAA0
-void UICommandsClass::Unknown_57CAA0()
+void UICommandsClass::Update_Row_Texts()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
 		if (index < Commands.size()) {
-			Texts[i]->Change_Text(Commands[index].Command.c_str(), 0);
+			RowFonts[i]->Change_Text(Commands[index].Command.c_str(), 0);
 		} else {
-			Texts[i]->Change_Text("", 0);
+			RowFonts[i]->Change_Text("", 0);
 		}
 	}
 }
@@ -217,7 +217,7 @@ void UICommandsClass::Unknown_57CB60(int row)
 {
 	Selected = Top + row;
 	if ((unsigned int)Selected < Commands.size()) {
-		ManagedFontClass *font = Unknown_BE67C4->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
+		ManagedFontClass *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
 		if (font != NULL) {
 			font->Unknown_6D0A70("WRAP_DESC_TSI29A", Commands[Selected].Desc.c_str());
 		}

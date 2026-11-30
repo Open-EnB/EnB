@@ -3045,8 +3045,14 @@
 "data:?TheDX8MeshRenderer@@3VDX8MeshRendererClass@@A": [
 "0xC07630"
 ],
+"data:?TheFontManager@@3PAVFontManagerClass@@A": [
+"0xBE67C4"
+],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
+],
+"data:?TheOpenComboBox@@3PAVUIComboBoxClass@@A": [
+"0xBE5BC4"
 ],
 "data:?TheTutorialManager@TutorialManagerClass@@2PAV1@A": [
 "0xBE66C8"
@@ -3417,9 +3423,6 @@
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"
 ],
-"data:?Unknown_BE5BC4@@3PAVUIComboBoxClass@@A": [
-"0xBE5BC4"
-],
 "data:?Unknown_BE5D70@@3PAPBDA": [
 "0xBE5D70"
 ],
@@ -3440,9 +3443,6 @@
 ],
 "data:?Unknown_BE67BC@@3PAVFontStringFilesClass@@A": [
 "0xBE67BC"
-],
-"data:?Unknown_BE67C4@@3PAVFontManagerClass@@A": [
-"0xBE67C4"
 ],
 "data:?Unknown_BE67D0@@3HA": [
 "0xBE67D0"

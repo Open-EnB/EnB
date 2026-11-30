@@ -86,7 +86,7 @@ void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 	}
 }
 
-void RenderObjGadgetClass::Unknown_98(FontSys *style)
+void RenderObjGadgetClass::Set_Font_Style(FontSys *style)
 {
 	if (style) {
 		style->Add_Ref();

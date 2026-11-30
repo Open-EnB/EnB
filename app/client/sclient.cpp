@@ -4658,14 +4658,14 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		if (message_type == 3) {
 			guild->Unknown_81C380(lines);
 		} else if (message_type == 2) {
-			if (((InterfaceClass *)guild->Unknown0BC.Peek())->Active) guild->Unknown_81C060(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
-			else guild->Unknown_81C1F0(lines);
+			if (((InterfaceClass *)guild->GuildListWindow.Peek())->Active) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
+			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
 		for (int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {
 			if (*type == message_type) {
 				UIGuildClass *panel = ChatPanel->UnknownE0;
-				if (panel && panel->Active && Unknown_728300()) panel->Unknown_81BF40();
+				if (panel && panel->Active && Unknown_728300()) panel->Request_Member_List();
 				break;
 			}
 		}
@@ -4724,7 +4724,7 @@ void SpaceClientClass::Unknown_750210()
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
 		if (panel && panel->Active && Unknown_728300()) {
-			panel->Unknown_81BF40();
+			panel->Request_Member_List();
 		}
 	}
 }
@@ -4913,7 +4913,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	if (changed && ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
 		if (panel && panel->Active && Unknown_728300()) {
-			panel->Unknown_81BF40();
+			panel->Request_Member_List();
 		}
 	}
 }
@@ -5429,7 +5429,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
 		if (panel && panel->Active && Unknown_728300()) {
-			panel->Unknown_81C5E0(a, b, c, d);
+			panel->Set_Rank_Rights(a, b, c, d);
 		}
 	}
 }
@@ -5440,7 +5440,7 @@ void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 	if (ChatPanel) {
 		UIGuildClass *panel = ChatPanel->UnknownE0;
 		if (panel && panel->Active && Unknown_728300()) {
-			panel->Unknown_81C630(ranks);
+			panel->Set_Rank_Names(ranks);
 		}
 	}
 }

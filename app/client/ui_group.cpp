@@ -18,7 +18,7 @@
 #include "ui_power.h"		// UIPowerClass (the members' +0x2C)
 #include "..\shared\auth_product.h"
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 class UIGroupAvatarClass : public RefCountClass { public: char Unknown[0x1CC - sizeof(RefCountClass)]; char Name[1]; };	// NAME 1: neutral (D10): what SpaceClientClass 0x74C7B0 returns, as far as 0x595530 reads it (the name at +0x1CC)
 // gadget.cpp's gadget and the buttons (gd_uimesh.h's ButtonGadgetClass: 0x675240 / 0x675310)
 #include "gadget.h"
@@ -150,7 +150,7 @@ SignalMap &Unknown_4F7EF0();
 // 0x592910
 
 UIGroupUnknownE8Class::UIGroupUnknownE8Class(GroupInterface *owner) :
-	Unknown00(owner)
+	Owner(owner)
 {
 	int *p = &Unknown20;
 	p[0] = 0;
@@ -159,9 +159,9 @@ UIGroupUnknownE8Class::UIGroupUnknownE8Class(GroupInterface *owner) :
 	Unknown2C = -1;
 	Unknown30 = 0;
 	for (int i = 0; i < 6; i++) {
-		Unknown08[i] = NULL;
+		ShipModels[i] = NULL;
 	}
-	Unknown_592C50();
+	Build_Formation_Model();
 }
 
 
@@ -173,23 +173,23 @@ UIGroupUnknownE8Class::~UIGroupUnknownE8Class()
 
 
 // 0x592A80
-void UIGroupUnknownE8Class::Unknown_592A80()
+void UIGroupUnknownE8Class::Update_Highlight()
 {
 	int index = Unknown2C;
-	if (index >= 0 && index < 6 && Unknown08[index] != NULL && Unknown30 > 0.0f) {
+	if (index >= 0 && index < 6 && ShipModels[index] != NULL && Unknown30 > 0.0f) {
 		Unknown30 -= (WW3D::Get_Frame_Time()) * 0.001f;
 		float fraction = Unknown30 - (int)Unknown30;
 		if (Unknown30 < 0.0f) {
 			if (Unknown2C == 0) {
-				Unknown_496110(Unknown08[index].Peek(), 1.0f, 0.6f, 0.0f);
+				Unknown_496110(ShipModels[index].Peek(), 1.0f, 0.6f, 0.0f);
 			} else {
-				Unknown_496110(Unknown08[index].Peek(), 1.0f, 1.0f, 1.0f);
+				Unknown_496110(ShipModels[index].Peek(), 1.0f, 1.0f, 1.0f);
 			}
 			Unknown30 = 0;
 			Unknown2C = -1;
 			return;
 		}
-		Unknown_496110(Unknown08[index].Peek(), fraction, 0.0f, 0.0f);
+		Unknown_496110(ShipModels[index].Peek(), fraction, 0.0f, 0.0f);
 	}
 }
 
@@ -201,16 +201,16 @@ void UIGroupUnknownE8Class::Unknown_592A80()
 void UIGroupUnknownE8Class::Unknown_592BB0()
 {
 	for (int i = 0; i < 6; i++) {
-		if (Unknown08[i]) {
-			if (Unknown04) {
-				Unknown04->Remove_Sub_Object(Unknown08[i].Peek());
+		if (ShipModels[i]) {
+			if (FormationModel) {
+				FormationModel->Remove_Sub_Object(ShipModels[i].Peek());
 			}
-			Unknown08[i] = NULL;
+			ShipModels[i] = NULL;
 		}
 	}
-	if (Unknown04) {
-		Unknown04->Remove();
-		Unknown04 = NULL;
+	if (FormationModel) {
+		FormationModel->Remove();
+		FormationModel = NULL;
 	}
 	Unknown20 = 0;
 	Unknown24 = 0;
@@ -224,15 +224,15 @@ template<class C> inline C *Unknown_Group_Find(DeltaContainer *root, const AuxDa
 
 // 0x592C50
 // NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / Unknown70 with the zero in ebx; ours gives the loop's its own slot and tests)
-void UIGroupUnknownE8Class::Unknown_592C50()
+void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
-	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Unknown00->Client)->As_Space_Client())->AuxData;
+	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Owner->Client)->As_Space_Client())->AuxData;
 
 	if (!aux) {
-		Unknown04 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
-		Unknown_496AE0(Unknown04.Peek(), 1);
-		Unknown04->Set_Hidden(1);
+		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
+		Unknown_496AE0(FormationModel.Peek(), 1);
+		FormationModel->Set_Hidden(1);
 		return;
 	}
 	DeltaGroupInfoClass *group = Unknown_Group_Find<DeltaGroupInfoClass>(aux, "GroupInfo");
@@ -247,36 +247,36 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 				formation = 3;
 			}
 		}
-		char model[64];
+		char model[64];	// NAME 3 agree qwen+sonnet
 		_snprintf(model, sizeof(model), "tsi03a_form%d", formation);
-		Unknown04 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
-		Unknown_496AE0(Unknown04.Peek(), 1);
+		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+		Unknown_496AE0(FormationModel.Peek(), 1);
 		if (formation) {
 			char bone[64];
 			int position = group->Position.Value;
 			if (position >= 0) {
-				Unknown08[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipLrg"));
-				Unknown_496AE0(Unknown08[position].Peek(), 0);
+				ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipLrg"));
+				Unknown_496AE0(ShipModels[position].Peek(), 0);
 				if (position == 0) {
-					Unknown_496110(Unknown08[0].Peek(), 1.0f, 0.6f, 0.0f);
+					Unknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);
 				} else {
-					Unknown_496110(Unknown08[position].Peek(), 1.0f, 1.0f, 1.0f);
+					Unknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);
 				}
 				_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
-				Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+				FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
 			}
 			for (int i = 0; i < 5; i++) {
 				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; position = member->Position.Value;
 				if (position >= 0) {
-					Unknown08[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
-					Unknown_496AE0(Unknown08[position].Peek(), 0);
+					ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
+					Unknown_496AE0(ShipModels[position].Peek(), 0);
 					if (position == 0) {
-						Unknown_496110(Unknown08[0].Peek(), 1.0f, 0.6f, 0.0f);
+						Unknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);
 					} else {
-						Unknown_496110(Unknown08[position].Peek(), 1.0f, 1.0f, 1.0f);
+						Unknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);
 					}
 					_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
-					Unknown04->Add_Sub_Object_To_Bone(Unknown08[position].Peek(), bone);
+					FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
 				}
 			}
 		}
@@ -294,12 +294,12 @@ void UIGroupUnknownE8Class::Unknown_592C50()
 
 
 // 0x593180
-void UIGroupUnknownE8Class::Unknown_593180(int index)
+void UIGroupUnknownE8Class::Highlight_Ship(int index)
 {
-	if (index >= 0 && index < 6 && Unknown08[index] != NULL) {
+	if (index >= 0 && index < 6 && ShipModels[index] != NULL) {
 		int old = Unknown2C;
 		RenderObjClass *robj;
-		if (old >= 0 && (robj = Unknown08[old].Peek()) != NULL) {
+		if (old >= 0 && (robj = ShipModels[old].Peek()) != NULL) {
 			if (old == 0) {
 				Unknown_496110(robj, 1.0f, 0.6f, 0.0f);
 			} else {
@@ -307,7 +307,7 @@ void UIGroupUnknownE8Class::Unknown_593180(int index)
 			}
 		}
 		Unknown2C = index;
-		Unknown30 = 2.0f; Unknown08[index].Peek(); Unknown08[index].Peek();
+		Unknown30 = 2.0f; ShipModels[index].Peek(); ShipModels[index].Peek();
 	}
 }
 
@@ -325,11 +325,11 @@ UIGroupMemberClass::UIGroupMemberClass(GroupInterface *owner) :
 	Unknown24(0),
 	Unknown28(NULL),
 	Unknown2C(NULL),
-	Unknown3C(NULL),
-	Unknown40(NULL),
-	Unknown44(NULL),
+	SymbolButton(NULL),
+	InfoButton(NULL),
+	TargetButton(NULL),
 	Unknown48(NULL),
-	Unknown4C(NULL)
+	HelpButton(NULL)
 {
 }
 
@@ -401,25 +401,25 @@ UIGroupMemberClass::~UIGroupMemberClass()
 void UIGroupMemberClass::Unknown_5934A0()
 {
 	G_ASSERT(Get_Interface()->Is_Partially_Deactivated() || !Get_Interface()->Is_Active());
-	if (Unknown40) {
-		Get_Interface()->Unknown64.Unknown_687150(Unknown40);
-		GadgetClass::Destroy(Unknown40);
-		Unknown40 = NULL;
+	if (InfoButton) {
+		Get_Interface()->Unknown64.Remove_Gadget(InfoButton);
+		GadgetClass::Destroy(InfoButton);
+		InfoButton = NULL;
 	}
-	if (Unknown44) {
-		Get_Interface()->Unknown64.Unknown_687150(Unknown44);
-		GadgetClass::Destroy(Unknown44);
-		Unknown44 = NULL;
+	if (TargetButton) {
+		Get_Interface()->Unknown64.Remove_Gadget(TargetButton);
+		GadgetClass::Destroy(TargetButton);
+		TargetButton = NULL;
 	}
 	if (Unknown48) {
-		Get_Interface()->Unknown64.Unknown_687150(Unknown48);
+		Get_Interface()->Unknown64.Remove_Gadget(Unknown48);
 		GadgetClass::Destroy(Unknown48);
 		Unknown48 = NULL;
 	}
-	if (Unknown4C) {
-		Get_Interface()->Unknown64.Unknown_687150(Unknown4C);
-		GadgetClass::Destroy(Unknown4C);
-		Unknown4C = NULL;
+	if (HelpButton) {
+		Get_Interface()->Unknown64.Remove_Gadget(HelpButton);
+		GadgetClass::Destroy(HelpButton);
+		HelpButton = NULL;
 	}
 	if (Unknown34) {
 		Unknown34->Remove();
@@ -455,7 +455,7 @@ void UIGroupMemberClass::Unknown_5935C0()
 		if (Unknown24 < 0.0f) {
 			G_ASSERT(Get_Interface()->Is_Active());
 			Get_Interface()->Deactivate();
-			Unknown_593B50();
+			Clear_Symbol();
 
 
 
@@ -492,8 +492,8 @@ void UIGroupMemberClass::Unknown_5935C0()
 // 0x593750
 bool UIGroupMemberClass::Unknown_593750()
 {
-	ClientClass *client = (ClientClass *)Get_Interface()->Client;
-	ClientObjectClass *object = client->Find_Object(ID);
+	ClientClass *client = (ClientClass *)Get_Interface()->Client;	// NAME 3 agree qwen+sonnet
+	ClientObjectClass *object = client->Find_Object(ID);	// NAME 3 agree qwen+sonnet
 	if ((Unknown1C && object == NULL) || (!Unknown1C && object != NULL)) { return(true); }
 	return(false);
 }
@@ -502,7 +502,7 @@ bool UIGroupMemberClass::Unknown_593750()
 // 0x593790
 void UIGroupMemberClass::Unknown_593790()
 {
-	Unknown_593B50();
+	Clear_Symbol();
 
 	if (Unknown2C) { Unknown2C->Unknown_5DCAE0(); delete Unknown2C; Unknown2C = NULL; }
 	Unknown30 = NULL;
@@ -540,23 +540,23 @@ void UIGroupMemberClass::Unknown_593830(const RefCountPtr<RenderObjClass> &objec
 
 
 // 0x5938A0
-void UIGroupMemberClass::Unknown_5938A0(const char *text, float time, int index)
+void UIGroupMemberClass::Show_Symbol(const char *text, float time, int index)
 {
 	if (Unknown28 == NULL || strcmp(Unknown28, text) != 0) {
 		if (Unknown28) { delete Unknown28; Unknown28 = NULL; }
 		Unknown28 = nstrdup(text);
 	}
-	Unknown_593B50();
+	Clear_Symbol();
 
-	Unknown38 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown28));
-	if (Unknown38 != NULL && Unknown30 != NULL) {
-		Unknown_496AE0(Unknown38.Peek(), 0);
-		Unknown30->Add_Sub_Object_To_Bone(Unknown38.Peek(), "icon");
+	SymbolModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown28));
+	if (SymbolModel != NULL && Unknown30 != NULL) {
+		Unknown_496AE0(SymbolModel.Peek(), 0);
+		Unknown30->Add_Sub_Object_To_Bone(SymbolModel.Peek(), "icon");
 		if (Unknown1D) {
-			Unknown3C = new ButtonGadgetClass(Unknown38.Peek(), 5, 3);
-			Get_Interface()->Unknown64.Unknown_6870E0(Unknown3C, index + 0x17, Get_Interface()->View, 1, 1);
-			Unknown3C->Set_Sort_Order(-1);
-			GadgetClass::Set_Tooltip(Unknown3C, "UI_GROUP", "CONTEXT");
+			SymbolButton = new ButtonGadgetClass(SymbolModel.Peek(), 5, 3);
+			Get_Interface()->Unknown64.Unknown_6870E0(SymbolButton, index + 0x17, Get_Interface()->View, 1, 1);
+			SymbolButton->Set_Sort_Order(-1);
+			GadgetClass::Set_Tooltip(SymbolButton, "UI_GROUP", "CONTEXT");
 		}
 		Unknown24 = time;
 	} else {
@@ -568,16 +568,16 @@ void UIGroupMemberClass::Unknown_5938A0(const char *text, float time, int index)
 
 
 // 0x593B50
-void UIGroupMemberClass::Unknown_593B50()
+void UIGroupMemberClass::Clear_Symbol()
 {
-	if (Unknown3C) {
-		Get_Interface()->Unknown64.Unknown_687150(Unknown3C);
-		GadgetClass::Destroy(Unknown3C);
-		Unknown3C = NULL;
+	if (SymbolButton) {
+		Get_Interface()->Unknown64.Remove_Gadget(SymbolButton);
+		GadgetClass::Destroy(SymbolButton);
+		SymbolButton = NULL;
 	}
-	if (Unknown38) {
-		Unknown38->Remove();
-		Unknown38 = NULL;
+	if (SymbolModel) {
+		SymbolModel->Remove();
+		SymbolModel = NULL;
 	}
 }
 
@@ -607,10 +607,10 @@ GroupInterface::GroupInterface(SpaceClientClass *client) :
 	Unknown0F1(false)
 {
 	for (int i = 0; i < 9; i++) {
-		Unknown0C0[i] = NULL;
+		FormationButtons[i] = NULL;
 	}
 	Unknown_BE67BC->Load("FA_TSI03A.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 // 0x593D70
@@ -618,9 +618,9 @@ GroupInterface::~GroupInterface()
 {
 	Deactivate();
 	for (int i = 0; i < 9; i++) {
-		if (Unknown0C0[i]) {
-			GadgetClass::Destroy(Unknown0C0[i]);
-			Unknown0C0[i] = NULL;
+		if (FormationButtons[i]) {
+			GadgetClass::Destroy(FormationButtons[i]);
+			FormationButtons[i] = NULL;
 		}
 	}
 	SymbolChatUI = NULL;
@@ -629,7 +629,7 @@ GroupInterface::~GroupInterface()
 	}
 	Members.clear();
 	Unknown_5954C0();
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_TSI03A.INI");
 	delete Unknown0E8;
 	Unknown0E8 = NULL;
@@ -648,9 +648,9 @@ void GroupInterface::Unknown_54()
 	SymbolChatUI->Unknown_64B2C0();
 	Unknown0E8 = new UIGroupUnknownE8Class(this);
 	for (int i = 0; i < 9; i++) {
-		RefCountPtr<RenderObjClass> model;
+		RefCountPtr<RenderObjClass> model;	// NAME 3 agree qwen+sonnet
 		if (i == 0) {
-			model = Unknown0E8->Unknown_5944A0();
+			model = Unknown0E8->Get_Formation_Model();
 			Unknown_496AE0(model.Peek(), 0);
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(model.Peek(), "formation_bone");
 		} else {
@@ -658,30 +658,30 @@ void GroupInterface::Unknown_54()
 		}
 		if (model != NULL) {
 			Unknown_496AE0(model.Peek(), 0);
-			Unknown0C0[i] = new ButtonGadgetClass(model.Peek(), Layer, 0x55, 3);
+			FormationButtons[i] = new ButtonGadgetClass(model.Peek(), Layer, 0x55, 3);
 			if (Unknown_B7F4F4[i]) {
-				GadgetClass::Set_Tooltip(Unknown0C0[i], "UI_FORMATION", Unknown_B7F4F4[i]);
+				GadgetClass::Set_Tooltip(FormationButtons[i], "UI_FORMATION", Unknown_B7F4F4[i]);
 			}
-			Unknown64.Unknown_6870E0(Unknown0C0[i], i + 1, Get_View(), 1, 1);
-			Unknown_5BB4F0(Unknown0C0[i]);
+			Unknown64.Unknown_6870E0(FormationButtons[i], i + 1, Get_View(), 1, 1);
+			Unknown_5BB4F0(FormationButtons[i]);
 			if (Unknown_B7F518[i]) {
-				FontSys *style = Unknown_BE67C4->Get_Style(Unknown_B7F518[i], InterfaceMesh->Peek_Mesh_Object());
+				FontSys *style = TheFontManager->Get_Style(Unknown_B7F518[i], InterfaceMesh->Peek_Mesh_Object());
 				if (style) {
-					Unknown0C0[i]->Unknown_98(style);
+					FormationButtons[i]->Set_Font_Style(style);
 				}
 			}
 		}
-		Unknown0C0[i]->Enable(false);
-		Unknown0C0[i]->Unknown_8C(true);
+		FormationButtons[i]->Enable(false);
+		FormationButtons[i]->Unknown_8C(true);
 	}
 	Unknown0E4 = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("formation_butto"));
 	Unknown0E4->Set_Hidden(1);
 }
 
 // 0x5944A0
-RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Unknown_5944A0()
+RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Get_Formation_Model()
 {
-	return(Unknown04);
+	return(FormationModel);
 }
 
 
@@ -690,7 +690,7 @@ RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Unknown_5944A0()
 void GroupInterface::Unknown_60()
 {
 	Unknown_596770(false);
-	Unknown0E8->Unknown_592A80();
+	Unknown0E8->Update_Highlight();
 	Unknown_5966A0();
 	Process_Symbol_Chat();
 	Unknown_597650();
@@ -698,13 +698,13 @@ void GroupInterface::Unknown_60()
 		Unknown0EC -= (WW3D::Get_Frame_Time()) * 0.001f;
 		if (Unknown0EC < 0.0f) {
 			Unknown0EC = 0;
-			ButtonGadgetClass **buttons = Unknown0C0;
+			ButtonGadgetClass **buttons = FormationButtons;
 			(*buttons)->Unknown2C_0B = false;
 			(*buttons)->Stop_Flashing();
 			Unknown5BB320Class::Unknown_60();
 			return;
 		}
-		Unknown0C0[0]->Start_Flashing(0, NULL);
+		FormationButtons[0]->Start_Flashing(0, NULL);
 	}
 	Unknown5BB320Class::Unknown_60();
 }
@@ -750,7 +750,7 @@ bool GroupInterface::Process_Input(int key)
 
 				FAIL_IF(!targeting) return(false);
 				targeting->Select_Group_Member(k);
-				Unknown0E8->Unknown_593180(Members[k]->Unknown18);
+				Unknown0E8->Highlight_Ship(Members[k]->Unknown18);
 			} }
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
 		default:
@@ -825,13 +825,13 @@ bool GroupInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
 		case 1:
 			if (modifier) return(true);
-			if (!Unknown0F1 && Unknown0C0[0]) {
-				Unknown0C0[0]->Unknown2C_0B = false;
-				Unknown0C0[0]->Stop_Flashing();
+			if (!Unknown0F1 && FormationButtons[0]) {
+				FormationButtons[0]->Unknown2C_0B = false;
+				FormationButtons[0]->Stop_Flashing();
 				Unknown0EC = 0;
 			}
 			Update_Formation_Display();
-			Unknown_597E40(!Unknown0F0);
+			Set_Formation_Buttons_Visible(!Unknown0F0);
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 2:
@@ -851,42 +851,42 @@ bool GroupInterface::Process_Input(int key)
 			return(true);
 		case 6:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 9));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 4:
 			if (modifier || sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 7));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 5:
 			if (modifier || sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 8));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 7:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 4));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 9:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 5));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 8:
 			if (modifier || !sclient->Is_Group_Leader()) return(true);
-			Unknown_597E40(false);
+			Set_Formation_Buttons_Visible(false);
 
 			((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 6));
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -894,12 +894,12 @@ bool GroupInterface::Process_Input(int key)
 		case 47:
 			if (modifier || !sclient->Is_In_Group() || sclient->Is_Group_Leader()) return(true);
 			if (!Unknown_597A60() && Unknown_5979A0()) {
-				Unknown_597E40(false);
+				Set_Formation_Buttons_Visible(false);
 
 				ClientClass *c = (ClientClass *)Client; ((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));
 			} else if (Unknown_597A60()) {
 
-				Unknown_597E40(false);
+				Set_Formation_Buttons_Visible(false);
 
 				((ClientClass *)Client)->Send_Packet(&CTARequestPacketClass(((ClientClass *)Client)->Get_Avatar_ID(), 0, 8));
 			} else return(true);
@@ -1013,7 +1013,7 @@ void GroupInterface::Unknown_5954C0()
 	char name[32];
 	for (int i = 0; i < 5; i++) {
 		_snprintf(name, sizeof(name), "NAME%02d_TSI03A", i);
-		Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object())->Set_Hidden(1);
+		TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object())->Set_Hidden(1);
 	}
 }
 // 0x595530
@@ -1033,20 +1033,20 @@ void GroupInterface::Unknown_595530()
 			_snprintf(bone, sizeof(bone), "group%02d", index);
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(member->Unknown34.Peek(), bone);
 			RefCountPtr<RenderObjClass> frame = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("group"));
-			member->Unknown40 = new ButtonGadgetClass(frame.Peek(), Layer, 5, 3);
-			member->Unknown40->Set_Sort_Order(-1);
-			Unknown64.Unknown_6870E0(member->Unknown40, index + 11, Get_View(), 1, 1);
-			Unknown_5BB4F0(member->Unknown40);
-			GadgetClass::Set_Tooltip(member->Unknown40, "UI_GROUP", "INFO");
+			member->InfoButton = new ButtonGadgetClass(frame.Peek(), Layer, 5, 3);
+			member->InfoButton->Set_Sort_Order(-1);
+			Unknown64.Unknown_6870E0(member->InfoButton, index + 11, Get_View(), 1, 1);
+			Unknown_5BB4F0(member->InfoButton);
+			GadgetClass::Set_Tooltip(member->InfoButton, "UI_GROUP", "INFO");
 			if (Unknown0F1) {
-				member->Unknown40->Enable(false);
+				member->InfoButton->Enable(false);
 			}
-			member->Unknown44 = new ButtonGadgetClass(frame.Peek(), Layer, 0x50, 3);
-			member->Unknown44->Set_Sort_Order(-1);
-			Unknown64.Unknown_6870E0(member->Unknown44, index + 17, Get_View(), 1, 1);
-			Unknown_5BB4F0(member->Unknown44);
+			member->TargetButton = new ButtonGadgetClass(frame.Peek(), Layer, 0x50, 3);
+			member->TargetButton->Set_Sort_Order(-1);
+			Unknown64.Unknown_6870E0(member->TargetButton, index + 17, Get_View(), 1, 1);
+			Unknown_5BB4F0(member->TargetButton);
 			if (Unknown0F1) {
-				member->Unknown44->Enable(false);
+				member->TargetButton->Enable(false);
 			}
 			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
 			Unknown_496AE0(target.Peek(), 1);
@@ -1060,30 +1060,30 @@ void GroupInterface::Unknown_595530()
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->Unknown4C = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
-			member->Unknown4C->Set_Sort_Order(-1);
-			GadgetClass::Set_Tooltip(member->Unknown4C, "UI_FORMATION", "HELP");
-			Unknown64.Unknown_6870E0(member->Unknown4C, index + 29, Get_View(), 1, 1);
-			Unknown_5BB4F0(member->Unknown4C);
+			member->HelpButton = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
+			member->HelpButton->Set_Sort_Order(-1);
+			GadgetClass::Set_Tooltip(member->HelpButton, "UI_FORMATION", "HELP");
+			Unknown64.Unknown_6870E0(member->HelpButton, index + 29, Get_View(), 1, 1);
+			Unknown_5BB4F0(member->HelpButton);
 			if (Unknown0F1) {
-				member->Unknown4C->Enable(false);
+				member->HelpButton->Enable(false);
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->Unknown50 = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
-			member->Unknown50->Set_Sort_Order(-1);
-			Unknown64.Unknown_6870E0(member->Unknown50, index + 35, Get_View(), 1, 1);
-			Unknown_5BB4F0(member->Unknown50);
+			member->BootButton = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
+			member->BootButton->Set_Sort_Order(-1);
+			Unknown64.Unknown_6870E0(member->BootButton, index + 35, Get_View(), 1, 1);
+			Unknown_5BB4F0(member->BootButton);
 			if (((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
-				GadgetClass::Set_Tooltip(member->Unknown50, "UI_FORMATION", "BOOT");
+				GadgetClass::Set_Tooltip(member->BootButton, "UI_FORMATION", "BOOT");
 			} else {
-				member->Unknown50->Unknown_8C(true);
-				member->Unknown50->Enable(false);
+				member->BootButton->Unknown_8C(true);
+				member->BootButton->Enable(false);
 			}
 			member->Unknown_593790();
 			member->Unknown_593830(member->Unknown34);
 			member->Unknown2C = new UIPowerClass(member->Unknown34.Peek(), &Layer, (CockpitInterface *)this, -1);
-			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(member->ID);
+			ClientObjectClass *object = ((ClientClass *)Client)->Find_Object(member->ID);	// NAME 3 agree qwen+sonnet
 			if (object) {
 				member->Unknown2C->Unknown_08(object);
 				Unknown_597310(member->Unknown34, false);
@@ -1094,15 +1094,15 @@ void GroupInterface::Unknown_595530()
 				member->Unknown1C = false;
 			}
 			if (member->Unknown28 && member->Unknown24 != 0.0f) {
-				member->Unknown_5938A0(member->Unknown28, member->Unknown24, index);
-				if (member->Unknown3C) {
-					member->Unknown3C->Unknown_28(&Layer);
-					Unknown_5BB4F0(member->Unknown3C);
+				member->Show_Symbol(member->Unknown28, member->Unknown24, index);
+				if (member->SymbolButton) {
+					member->SymbolButton->Unknown_28(&Layer);
+					Unknown_5BB4F0(member->SymbolButton);
 				}
 			}
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
-			FontSys *text = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
+			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 			RefCountPtr<UIGroupAvatarClass> avatar = Create_NEW((UIGroupAvatarClass *)((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74C7B0(member->ID));
 			if (avatar) {
 				text->Change_Text(avatar->Name, 0);
@@ -1159,7 +1159,7 @@ std::vector<UIGroupMemberClass *>::iterator GroupInterface::Get_Member(const std
 
 
 // 0x596130
-void GroupInterface::Add_Member(const std::string &name, int id, int unknown)
+void GroupInterface::Add_Member(const std::string &name, int id, int position)
 {
 	UIGroupMemberClass *member;
 	FAIL_IF(Get_Member(name) != Members.end()) return;
@@ -1172,7 +1172,7 @@ void GroupInterface::Add_Member(const std::string &name, int id, int unknown)
 	member = new UIGroupMemberClass(this);
 	member->Name = name;
 	member->ID = id;
-	member->Unknown18 = unknown;
+	member->Unknown18 = position;
 	Members.push_back(member);
 	Unknown_597820(id);
 }
@@ -1196,7 +1196,7 @@ void GroupInterface::Remove_Member(const std::string &name)
 std::vector<UIGroupMemberClass *>::iterator GroupInterface::Remove_Member(const std::vector<UIGroupMemberClass *>::iterator &it)
 {
 	FAIL_IF(it == Members.end()) return(it);
-	int id = (*it)->ID;
+	int id = (*it)->ID;	// NAME 3 agree qwen+sonnet
 	delete *it;
 	std::vector<UIGroupMemberClass *>::iterator next = Members.erase(it);
 	Unknown_597820(id);
@@ -1251,12 +1251,12 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Unknown_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// NAME 1: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Unknown_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
+template<class C> inline C *Unknown_Find_Aux_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Aux_Field<C>(root, name)); } static inline DeltaGroupMember *Get_Group_Member(DeltaGroupInfoClass *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read)
 // 0x596770
-// exact (W9b): both loops read the group's i-th member through Unknown_Group_Member (the first loop's compare and the second loop's head are the client's) and one dead grower (void)(count + 1) after the count gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
+// exact (W9b): both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's) and one dead grower (void)(count + 1) after the count gives the two std::string temporaries the client's inline cut (night 2026-11-28 lever: dead spenders + growers, 0x44C900); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
 
@@ -1266,10 +1266,10 @@ void GroupInterface::Unknown_596770(bool arg)
 	FAIL_IF(!aux) return;
 	DeltaGroupInfoClass *group;
 	if (arg) {
-		DeltaGroupInfoClass *t = Unknown_Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
 		group = (t && t->Unknown70) ? t : NULL;
 	} else {
-		DeltaGroupInfoClass *t = Unknown_Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
+		DeltaGroupInfoClass *t = Find_Aux<DeltaGroupInfoClass>(aux, "GroupInfo");
 		group = (t && t->Unknown70 > 1) ? t : NULL;
 	}
 	if (group) {
@@ -1278,7 +1278,7 @@ void GroupInterface::Unknown_596770(bool arg)
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == Unknown_Group_Member(group, i)->Name.String) {
+				if ((*it)->Name == Get_Group_Member(group, i)->Name.String) {
 					found = true;
 					break;
 				}
@@ -1290,10 +1290,10 @@ void GroupInterface::Unknown_596770(bool arg)
 			}
 		}
 		for (int i = 0; i < 5; i++) {
-			int id = Unknown_Group_Member(group, i)->GameID.Value;
-			const char *name = Unknown_Group_Member(group, i)->Name.String;
-			int position = Unknown_Group_Member(group, i)->Position.Value;
-			int formation = Unknown_Group_Member(group, i)->Formation.Value;
+			int id = Get_Group_Member(group, i)->GameID.Value;	// NAME 3 agree qwen+sonnet
+			const char *name = Get_Group_Member(group, i)->Name.String;
+			int position = Get_Group_Member(group, i)->Position.Value;
+			int formation = Get_Group_Member(group, i)->Formation.Value;
 			if (!name || !*name) break;
 			if (!position && formation) {
 				Unknown_597B70(true);
@@ -1396,7 +1396,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		}
 		char message[128];
 		_snprintf(message, sizeof(message), "<S>%d%s`%s", leader ? 1 : 0, name, text);
-		int id = ((ClientClass *)Client)->AvatarID;
+		int id = ((ClientClass *)Client)->AvatarID;	// NAME 3 agree qwen+sonnet
 		((ClientClass *)Client)->Send_Packet(&ClientChatPacketClass(id, message, 1, NULL));
 	}
 }
@@ -1422,10 +1422,10 @@ void GroupInterface::Unknown_597000(bool on)
 {
 	for (std::vector<UIGroupMemberClass *>::iterator it = Members.begin(); it != Members.end(); it++) {
 		UIGroupMemberClass *member = *it;
-		member->Unknown40->Enable(on);
-		member->Unknown44->Enable(on);
+		member->InfoButton->Enable(on);
+		member->TargetButton->Enable(on);
 		member->Unknown48->Enable(on);
-		member->Unknown4C->Enable(on);
+		member->HelpButton->Enable(on);
 	}
 }
 
@@ -1439,10 +1439,10 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 			if (name == member->Name) {	// (name on the left: the client loads it first with any headers; the other way round the order follows the symbol count)
 				InterfaceClass::Deactivate();
 				member->Unknown1D = (index != 0);
-				member->Unknown_5938A0(text, 5.0f, i);
-				if (member->Unknown3C) {
-					member->Unknown3C->Unknown_28(&Layer);
-					Unknown_5BB4F0(member->Unknown3C);
+				member->Show_Symbol(text, 5.0f, i);
+				if (member->SymbolButton) {
+					member->SymbolButton->Unknown_28(&Layer);
+					Unknown_5BB4F0(member->SymbolButton);
 				}
 				InterfaceClass::Activate();
 				SoundLibrary::Play_2D_Sound("symbol_chat_1.wav", 2);
@@ -1590,9 +1590,9 @@ void GroupInterface::Unknown_5978A0(unsigned int id)
 // 0x597920
 void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 {
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
-	ClientObjectClass *object = client->Find_Object(id);
+	ClientObjectClass *object = client->Find_Object(id);	// NAME 3 agree qwen+sonnet
 	if (!object) return;
 	ClientGroupEvent event(value);
 	Unknown_4F7EF0().emit(object, event);
@@ -1648,7 +1648,7 @@ bool GroupInterface::Unknown_597A60()
 // 0x597B00
 bool GroupInterface::Is_Group_Leader()
 {
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return(false);
 	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
 
@@ -1661,7 +1661,7 @@ bool GroupInterface::Is_Group_Leader()
 // 0x597B70
 void GroupInterface::Unknown_597B70(bool value)
 {
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
 
@@ -1685,22 +1685,22 @@ void GroupInterface::Unknown_597BF0()
 	for (int i = 1; i <= 3; i++) {
 		if (Unknown0F1) {
 			if (i == 3) {
-				Unknown0C0[2]->Enable(true);
+				FormationButtons[2]->Enable(true);
 			} else {
-				Unknown0C0[i - 1]->Enable(false);
+				FormationButtons[i - 1]->Enable(false);
 			}
 		} else {
-			Unknown0C0[i - 1]->Enable(true);
+			FormationButtons[i - 1]->Enable(true);
 		}
-		Unknown0C0[i - 1]->Unknown_8C(false);
+		FormationButtons[i - 1]->Unknown_8C(false);
 	}
-	if (Unknown0C0[2] && ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
-		GadgetClass::Set_Tooltip(Unknown0C0[2], "UI_FORMATION", "GRP_DISBAND");
-		Unknown_597E40(0);
+	if (FormationButtons[2] && ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Is_Group_Leader()) {
+		GadgetClass::Set_Tooltip(FormationButtons[2], "UI_FORMATION", "GRP_DISBAND");
+		Set_Formation_Buttons_Visible(0);
 		return;
 	}
-	GadgetClass::Set_Tooltip(Unknown0C0[2], "UI_FORMATION", "GRP_LEAVE");
-	Unknown_597E40(0);
+	GadgetClass::Set_Tooltip(FormationButtons[2], "UI_FORMATION", "GRP_LEAVE");
+	Set_Formation_Buttons_Visible(0);
 }
 
 
@@ -1717,16 +1717,16 @@ void GroupInterface::Unknown_597D10()
 	}
 	Update_Formation_Display();
 	for (int i = 0; i < 3; i++) {
-		Unknown0C0[i]->Enable(false);
-		Unknown0C0[i]->Unknown_8C(true);
+		FormationButtons[i]->Enable(false);
+		FormationButtons[i]->Unknown_8C(true);
 	}
-	if (Unknown0C0[0]) {
-		Unknown0C0[0]->Unknown2C_0B = false;
-		Unknown0C0[0]->Stop_Flashing();
+	if (FormationButtons[0]) {
+		FormationButtons[0]->Unknown2C_0B = false;
+		FormationButtons[0]->Stop_Flashing();
 	}
 	Unknown0EC = 0;
 	Unknown0E4->Set_Hidden(1);
-	Unknown_597E40(0);
+	Set_Formation_Buttons_Visible(0);
 	Unknown_597B70(false);
 }
 
@@ -1747,9 +1747,9 @@ template<class C> inline C *Unknown_Group_FieldC(DeltaContainer *root, const Aux
 
 // 0x597E40
 
-void GroupInterface::Unknown_597E40(bool value)
+void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 {
-	ClientClass *client = (ClientClass *)Client;
+	ClientClass *client = (ClientClass *)Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = (SpaceClientClass *)client->As_Space_Client();
 
@@ -1759,29 +1759,29 @@ void GroupInterface::Unknown_597E40(bool value)
 	}
 	Unknown0F0 = value;
 	for (int i = 3; i < 9; i++) {
-		Unknown0C0[i]->Enable(Unknown0F0);
-		Unknown0C0[i]->Unknown_8C(!Unknown0F0);
+		FormationButtons[i]->Enable(Unknown0F0);
+		FormationButtons[i]->Unknown_8C(!Unknown0F0);
 	}
 	if (!value) return;
 	if (sclient->Is_Group_Leader()) {
-		Unknown0C0[3]->Enable(false);
-		Unknown0C0[4]->Enable(false);
+		FormationButtons[3]->Enable(false);
+		FormationButtons[4]->Enable(false);
 		DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 		if (aux) {
 			DeltaGroupInfoClass *group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo");
 			if (group && group->Formation.Value) return;
 		}
-		Unknown0C0[5]->Enable(false);
+		FormationButtons[5]->Enable(false);
 		return;
 	}
-	Unknown0C0[5]->Enable(false);
-	Unknown0C0[6]->Enable(false);
-	Unknown0C0[8]->Enable(false);
-	Unknown0C0[7]->Enable(false);
+	FormationButtons[5]->Enable(false);
+	FormationButtons[6]->Enable(false);
+	FormationButtons[8]->Enable(false);
+	FormationButtons[7]->Enable(false);
 	DeltaContainer *aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	DeltaGroupInfoClass *group;
 	if (!aux || !(group = Unknown_Group_FieldA<DeltaGroupInfoClass>(aux, "GroupInfo")) || !group->Formation.Value) {
-		Unknown0C0[4]->Enable(false);
+		FormationButtons[4]->Enable(false);
 	}
 	aux = ((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->AuxData;
 	if (aux) {
@@ -1797,7 +1797,7 @@ void GroupInterface::Unknown_597E40(bool value)
 		}
 	}
 set:
-	Unknown0C0[3]->Enable(false);
+	FormationButtons[3]->Enable(false);
 }
 
 
@@ -1806,12 +1806,12 @@ set:
 void GroupInterface::Unknown_5981B0()
 {
 	if (!Unknown0F1) {
-		if (Unknown0C0[0]) {
-			Unknown0C0[0]->Unknown2C_0B = false;
-			Unknown0C0[0]->Stop_Flashing();
+		if (FormationButtons[0]) {
+			FormationButtons[0]->Unknown2C_0B = false;
+			FormationButtons[0]->Stop_Flashing();
 		}
 		Unknown0EC = 0;
-		Unknown_597E40(0);
+		Set_Formation_Buttons_Visible(0);
 	}
 }
 
@@ -1819,19 +1819,19 @@ void GroupInterface::Unknown_5981B0()
 void GroupInterface::Unknown_598200(bool on)
 {
 	if (!Unknown0F1) {
-		if (Unknown0C0[0]) {
-			Unknown0C0[0]->Unknown2C_0B = on;
+		if (FormationButtons[0]) {
+			FormationButtons[0]->Unknown2C_0B = on;
 			if (on) {
-				Unknown0C0[0]->Start_Flashing(0, NULL);
+				FormationButtons[0]->Start_Flashing(0, NULL);
 				Unknown0EC = 15.0f;
 			} else {
-				Unknown0C0[0]->Stop_Flashing();
+				FormationButtons[0]->Stop_Flashing();
 				Unknown0EC = 0;
 				return;
 			}
 		}
 		if (on) {
-			Unknown_597E40(0);
+			Set_Formation_Buttons_Visible(0);
 		}
 	}
 }
@@ -1862,12 +1862,12 @@ template<class C> inline C *Unknown_Group_Find_Set(DeltaContainer *root, const A
 void GroupInterface::Update_Formation_Display()
 {
 	if (!Unknown0F1) {
-		if (Unknown0C0[0]) {
-			Unknown0C0[0]->Set_Render_Obj(NULL);
+		if (FormationButtons[0]) {
+			FormationButtons[0]->Set_Render_Obj(NULL);
 			InterfaceMesh->Peek_Object()->Remove_Sub_Objects_From_Bone("formation_bone");
-			Unknown0E8->Unknown_592C50();
-			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Unknown_5944A0().Peek(), "formation_bone");
-			Unknown0C0[0]->Set_Render_Obj(Unknown0E8->Unknown_5944A0().Peek());
+			Unknown0E8->Build_Formation_Model();
+			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
+			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
 		DeltaContainer *aux = sclient->AuxData;

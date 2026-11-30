@@ -19,7 +19,7 @@
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time (read inline)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -160,11 +160,11 @@ void UIRefineryClass::Activate()
 		State = UI_OPEN;
 		Unknown0AFC = sclient->PDAWindow->Unknown_695780(false);
 		Unknown_5ED230();
-		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		char buffer[256];
 		for (int i = 0; i < 10; i++) {
 			_snprintf(buffer, sizeof(buffer), "desc%02d_TSM03a", i);
-			Unknown0F4[i] = Create_Peek(Unknown_BE67C4->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
+			Unknown0F4[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
 			Unknown0F4[i]->Set_Sort_Level(Unknown0CC[i]->RObj->Get_Sort_Level() - 1);
 			Unknown0F4[i]->Change_Text("", 0);
 		}
@@ -198,7 +198,7 @@ void UIRefineryClass::Deactivate()
 		sclient->PDAWindow->Unknown_695A00(0, 1);
 	}
 	Unknown0AEC = 0;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown5BB320Class::Deactivate();
 	sclient->Unknown_744560(0x1E);
 }
@@ -386,7 +386,7 @@ bool UIRefineryClass::Process_Input(int key)
 // @0x5ECBB0
 void UIRefineryClass::Unknown_5ECBB0(int index, bool show, const char *text)
 {
-	const char *name = Unknown_B85C48[index]; RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	const char *name = Unknown_B85C48[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
@@ -436,8 +436,8 @@ void UIRefineryClass::Unknown_5ECE20()
 void UIRefineryClass::Unknown_5ECEF0()
 {
 	RefCountPtr<FontSys> go;
-	go = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
-	RefCountPtr<FontSys> stack = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
+	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
 	DeltaTemplateClass<UnknownB01394Enum> *v = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(Unknown0AEC, "Validity");
 	DeltaTemplateClass<UnknownB01394Enum> *validity = (v && v->Unknown70) ? v : NULL;
 	UIManuTechLevelFilterClass *n = Unknown_Manu_Raw<UIManuTechLevelFilterClass>(Unknown0AEC, "AdditionalIterations");
@@ -556,9 +556,9 @@ void UIRefineryClass::Unknown_5ED5F0()
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
-		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
+		font = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font->Change_Text("Refine Stack", 0);
 	}
@@ -573,9 +573,9 @@ void UIRefineryClass::Unknown_5ED800()
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
-		font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
+		font = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
 		font->Unknown_Set_2FC(0.33f);
 		font->Change_Text("Refine Stack", 0);
 	}

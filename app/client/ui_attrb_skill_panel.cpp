@@ -16,7 +16,7 @@
 #include "..\audio\soundlib.h"
 #include "ui_attrb.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
@@ -28,7 +28,7 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\g_assert.h"
 #include "..\common\race.h"		// RaceNames (0xBB06E0)
-#include "ui_experience.h"	// UIExperienceClass (+0x8C)
+#include "ui_experience.h"	// ExperienceBarsClass (+0x8C)
 // What 0x6A5640 returns for a skill (0x548D60 reads it), as far as this file reads it
 struct SkillLevelAvailabilityStruct  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
@@ -95,13 +95,13 @@ SkillPanelClass::SkillPanelClass(SpaceClientClass *client) :
 	UnknownBC(NULL)
 {
 	Unknown_BE67BC->Load("fa_tsi12c.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 // @0x548440
 SkillPanelClass::~SkillPanelClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi12c.ini");
 }
 
@@ -112,14 +112,14 @@ void SkillPanelClass::Unknown_54()
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
 	UpgradeButton = new ButtonGadgetClass(InterfaceMesh, "UPGRADE", 0x55, 3);
 	Unknown64.Unknown_6870E0(UpgradeButton, 2, View, 1, 0);
-	UnknownBC = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
-	UnknownC0 = Create_Peek(Unknown_BE67C4->Get_Style("LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownC4 = Create_Peek(Unknown_BE67C4->Get_Style("NOT_ACQUIRED_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownC8 = Create_Peek(Unknown_BE67C4->Get_Style("NEXT_LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownCC = Create_Peek(Unknown_BE67C4->Get_Style("UPGRADE_BUTTON_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownD0 = Create_Peek(Unknown_BE67C4->Get_Style("POINTS_AVAILABLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownD4 = Create_Peek(Unknown_BE67C4->Get_Style("UPGRADE_REQUIRES_ATT", InterfaceMesh->Peek_Mesh_Object()));
-	UnknownD8 = Create_Peek(Unknown_BE67C4->Get_Style("UPGRADE_COSTS_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownBC = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
+	UnknownC0 = Create_Peek(TheFontManager->Get_Style("LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownC4 = Create_Peek(TheFontManager->Get_Style("NOT_ACQUIRED_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownC8 = Create_Peek(TheFontManager->Get_Style("NEXT_LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownCC = Create_Peek(TheFontManager->Get_Style("UPGRADE_BUTTON_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownD0 = Create_Peek(TheFontManager->Get_Style("POINTS_AVAILABLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownD4 = Create_Peek(TheFontManager->Get_Style("UPGRADE_REQUIRES_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	UnknownD8 = Create_Peek(TheFontManager->Get_Style("UPGRADE_COSTS_ATT", InterfaceMesh->Peek_Mesh_Object()));
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 3, View, 1, 0);
 	Initialize();
@@ -163,7 +163,7 @@ void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 	bool maxed = (info->Unknown00 == 3 || level >= max);
 	const char *category = SkillNamesDatabase::Get_Category(UnknownAC);
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_ATT", InterfaceMesh->Peek_Mesh_Object()));
 	char buffer[0x40];
 	if (strcmp(category, "Combat") == 0) {
 		_snprintf(buffer, sizeof(buffer), "%s %s", Unknown_B79F04[level], name);

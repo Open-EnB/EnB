@@ -171,7 +171,7 @@ extern GadgetClass *Unknown_BE5F28;					// NAME 1 [Unknown_BE5F28]: 0xBE5F28
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC (sclient.h declares the pointer), as ui_avatr.cpp does
 
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
@@ -454,9 +454,9 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 	if (Avatar) {
 		Avatar = NULL;
 	}
-	Unknown64.Unknown_687150((GadgetClass *)ShipPip);
+	Unknown64.Remove_Gadget((GadgetClass *)ShipPip);
 	Unknown_54F2B0();
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Object());
 	Unknown_BE67BC->Unload("fa_buy_avatar00.ini");
 	GadgetClass::Get_Signal_Map().Remove((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::Unknown_551320, FlashingGadgetEvent(NULL));
 }
@@ -481,7 +481,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown30C = Avatar->Desc.Tattoo_Offset;
 	Unknown30C.Y = 1.0f - Unknown30C.Y;
 	Unknown_BE67BC->Load("fa_buy_avatar00.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Object());
 	for (i = 0; i < 14; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
@@ -536,7 +536,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
-	FontSys *title = Unknown_BE67C4->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
+	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
 		title->Change_Text(Avatar->Desc.Get_Full_Name().c_str(), 0);
 	}
@@ -734,7 +734,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				Unknown204[i - 14]->Enable(on);
 				Unknown204[i - 14]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i].Text) {
-					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -753,7 +753,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				Unknown204[2]->Unknown_8C(true);
 				Unknown204[3]->Enable(false);
 				Unknown204[3]->Unknown_8C(true);
-				FontSys *text = Unknown_BE67C4->Get_Style("beard_buy_avatar00", model.Peek());
+				FontSys *text = TheFontManager->Get_Style("beard_buy_avatar00", model.Peek());
 				if (text) text->Set_Hidden(true);
 			}
 			break;
@@ -762,7 +762,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 				Unknown240[i - 29]->Enable(on);
 				Unknown240[i - 29]->Unknown_8C(!on);
 				if (UIAvatarCustParts[i].Text) {
-					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatarCustParts[i].Text, model.Peek());
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -2244,14 +2244,14 @@ void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 	}
 	if (money) {
 		Credits = money->Value;
-		FontSys *text = Unknown_BE67C4->Get_Style("credits_buy_avatar00", InterfaceMesh->Peek_Object());
+		FontSys *text = TheFontManager->Get_Style("credits_buy_avatar00", InterfaceMesh->Peek_Object());
 		if (text) {
 			std::string line("Credits: ");
 			line += Credits.Amount_As_Text(true);
 			text->Change_Text(line.c_str(), 0);
 		}
 	}
-	FontSys *text = Unknown_BE67C4->Get_Style("cost_buy_avatar00", InterfaceMesh->Peek_Object());
+	FontSys *text = TheFontManager->Get_Style("cost_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (text) {
 		std::string line("Cost: ");
 		line += Unknown388.Amount_As_Text(true);

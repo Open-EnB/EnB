@@ -18,7 +18,7 @@
 #include "..\shared\auxdata\delta_money.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\common\itemtype.h"	// Unknown_BAE854 (0xBAE854): the categories' names ('Devices', ...)
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??9@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
 bool operator<(const MoneyClass &a, const MoneyClass &b);	// money.cpp's (out of line, ??M@YA_NABVMoneyClass@@0@Z)  // NAME 1 [a, b]: neutral
@@ -110,7 +110,7 @@ UITradeClass::UITradeClass(SpaceClientClass *client) : UIInvClass(client, 7), Un
 UITradeClass::~UITradeClass()
 {
 	SlotDataInterface::Unknown_BC();
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_ce02a.ini");
 	Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	GadgetClass::Destroy(Slider);
@@ -148,7 +148,7 @@ void UITradeClass::Unknown_54()
 
 
 
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
+	TheFontManager->Add(InterfaceMesh.Peek());
 	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
 	if (Unknown_C4(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
@@ -205,7 +205,7 @@ void UITradeClass::Unknown_54()
 			if (i != 12) {
 				char style[64];
 				sprintf(style, "%s_ce02a", Unknown_B8BE98[i]);
-				FontSys *s = Unknown_BE67C4->Get_Style(style, InterfaceMesh.Peek()); button->Unknown_98(s);
+				FontSys *s = TheFontManager->Get_Style(style, InterfaceMesh.Peek()); button->Set_Font_Style(s);
 			}
 		}
 		GadgetClass *back = new UIBackGadget(InterfaceMesh);
@@ -695,7 +695,7 @@ void UITradeClass::Unknown_652450(bool force)
 		MoneyClass money = t->Value;
 		if (operator!=(Money, money) || force) {
 			Money = money;
-			FontSys *font = Unknown_BE67C4->Get_Style("credits00_ce02a", Get_Unknown0D0());
+			FontSys *font = TheFontManager->Get_Style("credits00_ce02a", Get_Unknown0D0());
 			FAIL_IF(!font) return;
 			font->Change_Text(Money.Amount_As_Text(true).c_str(), 0);
 		}

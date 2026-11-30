@@ -25,7 +25,7 @@
 #include "ship_stats_display.h"
 #include "ship_equip_pip.h"
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "vector2i.h"
 static Vector2i Unknown_BE5D28(0x100, 0x100); class LineDisplayClientClass  // NAME 1: neutral (D10); what InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it); Unknown_BE5D28: 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it (NAME 1: neutral, D10)
 {
@@ -148,7 +148,7 @@ void UIPdaEquipClass::Unknown_54()
 	Unknown_62F4D0(InterfaceMesh, 0xFFF);
 	Unknown58.Unknown_686DA0(*(RenderObjClass **)&InterfaceMesh, NULL);
 
-	Unknown_BE67C4->Add(InterfaceMesh);
+	TheFontManager->Add(InterfaceMesh);
 	Stats = new ShipStatsDisplayClass(Client->As_Space_Client(), InterfaceMesh);
 	ShipPip = new ShipEquipPipClass(Client->As_Space_Client());
 	GadgetShipEquipPipClass *pip = new GadgetShipEquipPipClass(ShipPip);
@@ -176,7 +176,7 @@ UIPdaEquipClass::~UIPdaEquipClass()
 		GadgetClass::Destroy(Exit);
 		Exit = NULL;
 	}
-	Unknown_BE67C4->Unknown_6D2310(InterfaceMesh);
+	TheFontManager->Unknown_6D2310(InterfaceMesh);
 	Unknown_BE67BC->Unload("fa_tsi07a.ini");
 }
 
@@ -241,7 +241,7 @@ void UIPdaEquipClass::Activate()
 	if (Client) {
 		ClientObjectClass *ship = Client->Get_Ship();
 		if (ship) {
-			RefCountPtr<FontSys> font = Unknown_BE67C4->Unknown_6D2700("Ship_Name", InterfaceMesh);
+			RefCountPtr<FontSys> font = TheFontManager->Unknown_6D2700("Ship_Name", InterfaceMesh);
 			if (font) {
 				font->Change_Text(ship->Get_Decal_Name().c_str(), 0);
 			}

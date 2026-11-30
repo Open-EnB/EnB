@@ -11,7 +11,7 @@
 #include "ui_mesh.h"
 #include "ui_string_list.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 
 
@@ -54,7 +54,7 @@ UIStringListClass::UIStringListClass(UIMeshClass *mesh, UIViewClass *view, Layer
 	for (i = 0; i < count; i++) {
 		sprintf(name, "DESC%02d", i);
 		sprintf(name, format, i);
-		FontSys *string = Unknown_BE67C4->Get_Style(name, mesh->Peek_Object());
+		FontSys *string = TheFontManager->Get_Style(name, mesh->Peek_Object());
 
 		G_ASSERT(string);
 		if (string) {

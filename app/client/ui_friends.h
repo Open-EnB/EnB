@@ -24,55 +24,55 @@ public:
 	~FriendsInfoClass() {}						// 0x590780 (inline, called out of line from the deleting destructor 0x590C40)
 
 	std::string Name;									// +0x00 (the rows' 'name%02d_TSI28A' styles)  // NAME 2: its style's
-	std::string Location;								// +0x10 ('offline' when not on; 'LOCATION%02d_TSI28A'; the assert's 'location_list_size')  // NAME 2: its style's
+	std::string Location;								// +0x10 ('offline' when not on; 'LOCATION%02d_TSI28A'; the assert's 'location_list_size')  // NAME 3 agree qwen+sonnet: its style's
 };
 
 // ui_friends.cpp's friends window (0x14C bytes; constructor 0x58F210 over ui_chat_panel_base.cpp's 0x56D280,
 // destructor 0x58F450, table 0xAF1AD4)
-class UIFriendsClass : public ChatPanelUIBase	// NAME 2 d24: class-from-file (D24) for app\client\ui_friends.cpp
+class UIFriendsClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_friends.cpp
 {
 public:
-	UIFriendsClass(SpaceClientClass *client);					// 0x58F210  // NAME 1 [client]: ChatPanelUIBase's
+	UIFriendsClass(SpaceClientClass *client);					// 0x58F210  // NAME 3 agree qwen+sonnet [client 1 neutral]: ChatPanelUIBase's
 	virtual ~UIFriendsClass();							// 0x58F450 (deleting 0x58F420)
 	virtual void Unknown_54();							// +0x54 0x58F6B0 ('tsi28a', 'fa_tsi28a.ini': the buttons, the rows, the check buttons, the slider, the 'Friend Player' entry)
-	virtual bool Process_Input(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	void Unknown_591C30();								// 0x591C30 (key 8)
 	void Unknown_5908B0();								// 0x5908B0: PlayersInfo rebuilt from +0xC4, sorted (by name, or by location with 'offline' last)
-	void Unknown_5906C0();								// 0x5906C0: PlayersInfo's players deleted, the vector emptied (0x5908B0 expands it; the destructor calls it)
+	void Clear_Players_Info();								// 0x5906C0: PlayersInfo's players deleted, the vector emptied (0x5908B0 expands it; the destructor calls it)	// NAME 3 agree qwen+sonnet; was Unknown_5906C0
 	void Unknown_590810();								// 0x590810: +0xC4's players deleted, the list emptied (the destructor calls it)
-	void Unknown_591030(bool on);						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected  // NAME 1 [on]: neutral
+	void Set_Buttons_Enabled(bool on);						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_591030: neutral
 	virtual void Activate();							// +0x58 0x58FBA0 (activated: both lists emptied, request 0x18 sent, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x58FDD0 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// +0x60 0x58FF00 (every frame: the slider, the rows, the symbol chat; [3] with a target, [7] in a group)
-	void Unknown_591350();								// 0x591350 (slot +0x60 once +0xAE is set, slot +0x58: request 0x18 sent)
+	void Request_Friend_List();								// 0x591350 (slot +0x60 once +0xAE is set, slot +0x58: request 0x18 sent)	// NAME 3 agree qwen+sonnet; was Unknown_591350
 	void Unknown_5913E0(std::vector<std::string> names, std::vector<std::string> locations);	// 0x5913E0 (cpacket.cpp: CLIENT_CHAT_LIST 164 type 0; FAIL_IF 'player_list_size != location_list_size', line 610)  // NAME 1 [names, locations]: the assert's
-	void Unknown_5916B0(std::string name, std::string location);	// 0x5916B0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 21 'is now friends with')  // NAME 1 [name, location]: the members they set
-	void Unknown_591880(std::string name);				// 0x591880 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 22 'is no longer friends with')  // NAME 1 [name]: what it compares
-	void Unknown_591A30();								// 0x591A30 (request 8 with the target's name, when the target is a player)
+	void Add_Friend(std::string name, std::string location);	// 0x5916B0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 21 'is now friends with')  // NAME 3 agree qwen+sonnet [name 1 neutral, location 1 neutral]; was Unknown_5916B0: the members they set
+	void Remove_Friend(std::string name);				// 0x591880 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 22 'is no longer friends with')  // NAME 3 agree qwen+sonnet [name 1 neutral]; was Unknown_591880: what it compares
+	void Add_Target_As_Friend();								// 0x591A30 (request 8 with the target's name, when the target is a player)	// NAME 3 agree qwen+sonnet; was Unknown_591A30
 	void Unknown_592090();								// 0x592090 (no caller: slot +0x60's last part, [3] with a player target, [7] in a group)
-	ClientObjectClass *Unknown_592150();				// 0x592150 (no caller: the main view's target when it is a player, else NULL)
-	void Unknown_5910D0();								// 0x5910D0 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 586: request 9 with the selected player's name)
+	ClientObjectClass *Get_Target_Player();				// 0x592150 (no caller: the main view's target when it is a player, else NULL)	// NAME 3 agree qwen+sonnet; was Unknown_592150
+	void Remove_Selected_Friend();								// 0x5910D0 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 586: request 9 with the selected player's name)	// NAME 3 agree qwen+sonnet; was Unknown_5910D0
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x590430 (the symbol chat moved too; +0xAE set)  // NAME 1 [view, arg]: InterfaceClass's
-	void Unknown_590480(int count);						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  // NAME 1 [count]: neutral
+	void Set_Slider_Range(int count);						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  // NAME 3 agree qwen+sonnet [count 1 neutral]; was Unknown_590480: neutral
 	void Unknown_590500();								// 0x590500 (Top from the slider's value; the rows refreshed when it moved)
-	void Unknown_590550();								// 0x590550 (0x5908B0: the rows from the slider's position)
+	void Refresh_Rows();								// 0x590550 (0x5908B0: the rows from the slider's position)	// NAME 3 agree qwen+sonnet; was Unknown_590550
 	void Unknown_590C70();								// 0x590C70 (slot +0x60, every frame: the rows under the pointer or selected lit)
 	void Unknown_590DB0(int index);						// 0x590DB0: a row clicked (twice: 0x591EE0)  // NAME 1 [index]: neutral
 	void Unknown_590E50();								// 0x590E50 (slot +0x60: a symbol picked is sent, request 8)
-	void Unknown_591EE0();								// 0x591EE0 (FAIL_IFs 'Selection < 0 || Selection >= (int)PlayersInfo.size()', '!friend_info')
+	void Chat_With_Selected();								// 0x591EE0 (FAIL_IFs 'Selection < 0 || Selection >= (int)PlayersInfo.size()', '!friend_info')	// NAME 3 agree qwen+sonnet; was Unknown_591EE0
 
-	GadgetSlider *Slider;								// +0xA0 (the destructor's 0x66E460; 0x5908B0: the list's length, 7 rows)  // NAME 1: neutral
-	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 1: neutral
+	GadgetSlider *Slider;								// +0xA0 (the destructor's 0x66E460; 0x5908B0: the list's length, 7 rows)  // NAME 3 agree qwen+sonnet: neutral
+	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: neutral
 	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 2 builder: the asserts'
-	bool Unknown0AC;									// +0xAC (1 from the constructor: sorted by location)
-	bool Unknown0AD;									// +0xAD ('RestrictedStatus')
+	bool SortByLocation;									// +0xAC (1 from the constructor: sorted by location)	// NAME 3 agree qwen+sonnet; was Unknown0AC
+	bool RestrictedStatus;									// +0xAD ('RestrictedStatus')	// NAME 3 agree qwen+sonnet; was Unknown0AD
 	bool Unknown0AE;									// +0xAE
 	RefCountPtr<UIPTradeCreditsClass> Unknown0B0;		// +0xB0 ('Friend Player': 0x58F6B0 makes it by 0x649890; the destructor's slot +0x5C)
 	std::vector<FriendsInfoClass *> PlayersInfo;	// +0xB4  // NAME 2 builder: the asserts'
 	std::list<FriendsInfoClass *> Unknown0C4;	// +0xC4 (the destructor erases its nodes, not the players)
-	GadgetClass *Unknown0D0[8];							// +0xD0 (the constructor clears them; [2] and [4] on while a row is selected)
+	GadgetClass *Buttons[8];							// +0xD0 (the constructor clears them; [2] and [4] on while a row is selected)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	GadgetClass *Unknown0F0[7];							// +0xF0 the rows (slot +0x30: the pointer over one)
-	CheckBoxGadgetClass *Unknown10C[2];				// +0x10C the check buttons ('check%02d', ids 10 / 11: not restricted, restricted)
+	CheckBoxGadgetClass *CheckButtons[2];				// +0x10C the check buttons ('check%02d', ids 10 / 11: not restricted, restricted)	// NAME 3 agree qwen+sonnet; was Unknown10C
 	RefCountPtr<FontSys> Unknown114[7];					// +0x114 the rows' names (eh vector constructor 0x553A80, destructor 0x51C630)
 	RefCountPtr<FontSys> Unknown130[7];					// +0x130 the rows' locations ('offline': 0.5 alpha)
 };

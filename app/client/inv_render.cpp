@@ -28,7 +28,7 @@ extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
 class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
 // ro_funcs.cpp's
-void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1: neutral (D10); NAME 1 [robj, a, b]: neutral
+void Unknown_496730(RenderObjClass *robj, int a, bool b);	// NAME 1 neutral [robj 3 agree, a 1 neutral, b 1 neutral]: neutral (D10) / neutral
 bool operator!=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0640: money.cpp's inequality
 // 0x521B80: what walks an item's properties (client_item_property_builder.h's class, declared here as far as 0x68C3E0 uses it: that header's InvDataPeekItem differs from this file's)
 class ClientItemPropertyBuilderClass { public: ClientItemPropertyBuilderClass(SpaceClientClass *space_client, InvDataPeekItem *item, const RefCountPtr<InvDataClass> &data, int slot); ~ClientItemPropertyBuilderClass(); void Build(UIItemExaminationPropertyRouterBaseClass &router); int Unknown00[4]; };	// 0x521B80 / 0x521BB0 / 0x521BD0	// NAME 3 agree qwen+sonnet [item, space_client]

@@ -35,7 +35,7 @@
 #include "tutorial_manager.h"
 #define __UI_REGISTRATION_MEMBERS
 #include "ui_registration.h"
-extern FontManagerClass *Unknown_BE67C4;  // NAME 1: 0xBE67C4
+extern FontManagerClass *TheFontManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
 extern const int Unknown_B08C90;  // NAME 1 [Unknown_B08C90]: 0xB08C90 (textgadg.h's flags)
@@ -154,7 +154,7 @@ static const int DaysInMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
 
 extern int Unknown_BE8AD4;  // NAME 1 [Unknown_BE8AD4]: 0xBE8AD4 (0x7CF190 zeroes it; the registration requests' last argument)
 void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...);
-extern UIComboBoxClass *Unknown_BE5BC4;	// NAME 1: neutral (D10): the open combo box (ui_combobox.cpp)
+extern UIComboBoxClass *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (ui_combobox.cpp)
 extern FontStringFilesClass *Unknown_BE67BC;  // NAME 1: 0xBE67BC (fontdatabase.h's)
 extern const int Unknown_B08CBC;  // NAME 1 [Unknown_B08CBC]: 0x800, what 0x5F2D30 adds to the text gadgets' flags
 extern const int Unknown_B08CC0;  // NAME 1 [Unknown_B08CC0]: 0x1000
@@ -551,7 +551,7 @@ bool RegistrationInterface::Process_Input(int key)
 				Unknown384 = Unknown108[0x29].Combo->Selected;
 				Unknown270 = Unknown578[Unknown384];
 				const char *text = Unknown578[Unknown384].Unknown34.c_str();
-				ManagedFontClass *font = Unknown_BE67C4->Find(DialogRenderObj.Peek());
+				ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
 				if (font) {
 					font->Unknown_6D0A70("WRAP_LABEL_DESC_RG_F1", text);
 					return false;
@@ -560,7 +560,7 @@ bool RegistrationInterface::Process_Input(int key)
 			break;
 		case 0x30:
 			{
-				UIComboBoxClass *open = Unknown_BE5BC4;
+				UIComboBoxClass *open = TheOpenComboBox;
 				if (open == NULL) {
 					Unknown_5F2990(true);
 					Unknown_5F2A80(true, NULL);
@@ -748,7 +748,7 @@ void RegistrationInterface::Unknown_5F2990(bool on)
 		(*button).second.Gadget->Enable(on);
 		if ((*button).second.Style) {
 			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : UnknownBC->Peek_Model();
-			FontSys *style = Unknown_BE67C4->Get_Style((*button).second.Style, model);
+			FontSys *style = TheFontManager->Get_Style((*button).second.Style, model);
 			if (style) {
 				style->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 			}
@@ -946,12 +946,12 @@ void RegistrationInterface::Unknown_5F2F90(int id, const char *name, int a, int 
 void RegistrationInterface::Unknown_5F3110()
 {
 	for (std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin(); button != UnknownE8.end(); button = UnknownE8.begin()) {
-		Unknown64.Unknown_687150((*button).second.Gadget);
+		Unknown64.Remove_Gadget((*button).second.Gadget);
 		UnknownE8.erase(UnknownE8.begin());
 	}
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text = UnknownF8.begin()) {
 		(*text).second.Gadget->Unknown_74(false);
-		Unknown64.Unknown_687150((*UnknownF8.begin()).second.Gadget);
+		Unknown64.Remove_Gadget((*UnknownF8.begin()).second.Gadget);
 		UnknownF8.erase(UnknownF8.begin());
 	}
 	for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); combo = Unknown108.begin()) {
@@ -1013,7 +1013,7 @@ void RegistrationInterface::Unknown_5F3510(int id, bool on)
 	const char *style = UnknownE8[id].Style;
 	gadget->Unknown_8C(on);
 	if (style) {
-		FontSys *font = Unknown_BE67C4->Get_Style(style, DialogRenderObj.Peek());
+		FontSys *font = TheFontManager->Get_Style(style, DialogRenderObj.Peek());
 		if (font) {
 			font->Set_Hidden(on != 0);
 		}
@@ -1036,9 +1036,9 @@ void RegistrationInterface::Unknown_5F3600()
 			break;
 	}
 	if (Unknown118) {
-		Unknown_BE67C4->Remove(UnknownBC->Peek_Model());
+		TheFontManager->Remove(UnknownBC->Peek_Model());
 		Unknown_BE67BC->Unload("RG_FRAME.INI");
-		Unknown_BE67C4->Remove(DialogRenderObj.Peek());
+		TheFontManager->Remove(DialogRenderObj.Peek());
 		Unknown_BE67BC->Unload(RegistrationPages[UnknownD4].Ini);
 		Unknown118 = false;
 	}
@@ -1281,9 +1281,9 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	G_ASSERT(DialogRenderObj);
 	frame->Add_Sub_Object(DialogRenderObj.Peek());
 	Unknown_BE67BC->Load("RG_FRAME.INI");
-	Unknown_BE67C4->Add(frame);
+	TheFontManager->Add(frame);
 	Unknown_BE67BC->Load(RegistrationPages[state].Ini);
-	Unknown_BE67C4->Add(DialogRenderObj.Peek());
+	TheFontManager->Add(DialogRenderObj.Peek());
 	Unknown118 = true;
 	Unknown_5F2B20(0x2E, "Button_Privacy", "BUTTON_PRIVACY_RG_FRAME", 0, 0, true);
 	if (state == 0x15 || state == 0x16) Unknown_5F8DB0(false); else Unknown_5F8DB0(true);
@@ -1387,7 +1387,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Unknown5C.c_str(), 0, 0, Unknown_BE5DAC, Unknown_B85ED0);
 				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Unknown124.tm_year + 1900);
 				if (Unknown3C4.Unknown7E > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", (int)Unknown3C4.Unknown7E); Unknown108[0x16].Combo->Select_Text(buffer);
+					_snprintf(buffer, 5, "%d", (int)Unknown3C4.Unknown7E); Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
 				}
@@ -1401,9 +1401,9 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
 				if (Unknown3C4.Unknown80.size() != 0) {
-					Unknown108[0x19].Combo->Select_Text(Unknown3C4.Unknown80.c_str());
+					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str());
 				} else {
-					Unknown108[0x19].Combo->Select_Text(UnknownA4);
+					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
 				}
 				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C1",0,0,0);
 				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C1",0,0,0);
@@ -1487,13 +1487,13 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
 				if (!Unknown478.Unknown64.empty()) {
-					Unknown108[0x19].Combo->Select_Text(Unknown478.Unknown64.c_str());
+					Unknown108[0x19].Combo->Select_By_Text(Unknown478.Unknown64.c_str());
 					Unknown108[0x19].Combo->Enable(0);
 				} else if (Unknown3C4.Unknown80.size() != 0) {
-					Unknown108[0x19].Combo->Select_Text(Unknown3C4.Unknown80.c_str());
+					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str());
 					Unknown108[0x19].Combo->Enable(0);
 				} else {
-					Unknown108[0x19].Combo->Select_Text(UnknownA4);
+					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
 				}
 
 
@@ -1519,7 +1519,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
 				if (Unknown478.UnknownEC > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
-					Unknown108[0x16].Combo->Select_Text(buffer);
+					Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
 				}
@@ -1688,10 +1688,10 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.UnknownB8.c_str(),0,0,Unknown_BE5DC0, 0);
 				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (!Unknown478.Unknown64.empty()) { Unknown108[0x19].Combo->Select_Text(Unknown478.Unknown64.c_str()); Unknown108[0x19].Combo->Enable(0); }
-				else if (Unknown3C4.Unknown80.size() != 0) { Unknown108[0x19].Combo->Select_Text(Unknown3C4.Unknown80.c_str()); Unknown108[0x19].Combo->Enable(0); }
+				if (!Unknown478.Unknown64.empty()) { Unknown108[0x19].Combo->Select_By_Text(Unknown478.Unknown64.c_str()); Unknown108[0x19].Combo->Enable(0); }
+				else if (Unknown3C4.Unknown80.size() != 0) { Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Unknown80.c_str()); Unknown108[0x19].Combo->Enable(0); }
 				else { G_ASSERT(0);
-					Unknown108[0x19].Combo->Select_Text(UnknownA4); Unknown108[0x19].Combo->Enable(0); }
+					Unknown108[0x19].Combo->Select_By_Text(UnknownA4); Unknown108[0x19].Combo->Enable(0); }
 
 
 
@@ -1722,7 +1722,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
 				if (Unknown478.UnknownEC > 0) { char buffer[6];
 					_snprintf(buffer, 5, "%d", Unknown478.UnknownEC);
-					Unknown108[0x16].Combo->Select_Text(buffer);
+					Unknown108[0x16].Combo->Select_By_Text(buffer);
 				} else {
 					Unknown108[0x16].Combo->Select(0);
 				}
@@ -1859,7 +1859,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 // @0x5F84E0
 void RegistrationInterface::Unknown_5F84E0(const char *name, const char *text)
 {
-	ManagedFontClass *font = Unknown_BE67C4->Find(DialogRenderObj.Peek());
+	ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
 	if (font) {
 		font->Unknown_6D0A70(name, text);
 	}
@@ -1868,7 +1868,7 @@ void RegistrationInterface::Unknown_5F84E0(const char *name, const char *text)
 // @0x5F8520
 void RegistrationInterface::Unknown_5F8520(const char *name, const char *text)
 {
-	FontSys *style = Unknown_BE67C4->Get_Style(name, DialogRenderObj.Peek());
+	FontSys *style = TheFontManager->Get_Style(name, DialogRenderObj.Peek());
 	if (style) {
 		style->Change_Text(text, 0);
 	}
@@ -1986,7 +1986,7 @@ void RegistrationInterface::Unknown_5F8DB0(bool arg)
 {
 	RenderObjClass *frame = UnknownBC->Peek_Model();
 	RenderObjClass *button = frame->Get_Sub_Object_By_Name("Button_Privacy");
-	FontSys *style = Unknown_BE67C4->Get_Style("BUTTON_PRIVACY_RG_FRAME", frame);
+	FontSys *style = TheFontManager->Get_Style("BUTTON_PRIVACY_RG_FRAME", frame);
 	if (arg) {
 		button->Set_Hidden(0);
 		if (style) {
@@ -2475,14 +2475,14 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 		va_start(args, format);
 		vsprintf(buffer, format, args);
 		va_end(args);
-		FontManagerClass *fm = Unknown_BE67C4;
+		FontManagerClass *fm = TheFontManager;
 		RenderObjClass *font_id = self->DialogRenderObj.Peek();
 		ManagedFontClass *font = fm->Find(font_id);
 		if (font) {
 			font->Unknown_6D0A70("WRAP_TEXT_MAIN_RG_X1", buffer);
 		}
 	} else {
-		FontManagerClass *fm = Unknown_BE67C4;
+		FontManagerClass *fm = TheFontManager;
 		const char *text = StatusStrings[self->StatusIndex];
 		ManagedFontClass *font = fm->Find(self->DialogRenderObj.Peek());
 		if (font) {
@@ -2498,7 +2498,7 @@ void RegistrationInterface::Unknown_5FAF60(int arg)
 	const char *str = Sub14C.Slot12(arg);
 	_snprintf(buffer, 1024, "%s...", str);
 	RenderObjClass *font_id = DialogRenderObj.Peek();
-	ManagedFontClass *font = Unknown_BE67C4->Find(font_id);
+	ManagedFontClass *font = TheFontManager->Find(font_id);
 	if (font) {
 		font->Unknown_6D0A70("WRAP_STATUS_TEXT_RG_X1", buffer);
 	}

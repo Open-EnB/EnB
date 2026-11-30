@@ -14,5 +14,5 @@ static FontManagerClass *Empty_Font_Manager()
 	new (&manager->Fonts) std::hash_map<RenderObjClass *, ManagedFontClass *>;
 	return manager;
 }
-extern FontManagerClass *Unknown_BE67C4;	// 0xBE67C4 (fontmanager.cpp's, app.lib), set at start-up
-static struct Clienttest_Font_Manager { Clienttest_Font_Manager() { Unknown_BE67C4 = Empty_Font_Manager(); } } Clienttest_Font_Manager_Set;
+extern FontManagerClass *TheFontManager;	// 0xBE67C4 (fontmanager.cpp's, app.lib), set at start-up
+static struct Clienttest_Font_Manager { Clienttest_Font_Manager() { TheFontManager = Empty_Font_Manager(); } } Clienttest_Font_Manager_Set;

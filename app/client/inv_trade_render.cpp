@@ -16,7 +16,7 @@ class PDAInterface { public: void Unknown_695E10(int type, int *num_items, int *
 class SpaceClientClass { public: char Unknown00[0x1284]; PDAInterface *Unknown1284; };  // NAME 5: thunk order A, binary.md 5.11; sclient.cpp's, as far as this file reads it
 class InvDataClass { public: Unknown688830Class *Unknown_688830(); char Unknown00[0x20]; SpaceClientClass *Client; };	// NAME 2 builder: Peek_Inv_Data, inv_data's __FILE__ 0xB90004
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\shared\auth_product.h"
 
 // 0x68FB60
@@ -159,11 +159,11 @@ void InvTradeRenderClass::Unknown_6902E0(RenderObjClass *robj, int index, const 
 
 
 
-	DescriptionGroup = Unknown_BE67C4->Find(robj);
+	DescriptionGroup = TheFontManager->Find(robj);
 	G_ASSERT(DescriptionGroup);
 	DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), " ");
 	sprintf(name, "cost%02d_%s", index, suffix);
-	CostText = Create_Get(Unknown_BE67C4->Get_Style(name, robj));
+	CostText = Create_Get(TheFontManager->Get_Style(name, robj));
 
 
 
@@ -171,17 +171,17 @@ void InvTradeRenderClass::Unknown_6902E0(RenderObjClass *robj, int index, const 
 	if (CostText) CostText->Set_Hidden(true);
 
 	sprintf(name, "stack%02d_%s", index, suffix);
-	StackText = Create_Get(Unknown_BE67C4->Get_Style(name, robj));
+	StackText = Create_Get(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(StackText);
 	if (StackText) StackText->Set_Hidden(true);
 
 	sprintf(name, "owned_title%02d_%s", index, suffix);
-	OwnedText = Create_Get(Unknown_BE67C4->Get_Style(name, robj));
+	OwnedText = Create_Get(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(OwnedText);
 	if (OwnedText) OwnedText->Set_Hidden(true);
 
 	sprintf(name, "owned%02d_%s", index, suffix);
-	OwnedTextValue = Create_Get(Unknown_BE67C4->Get_Style(name, robj));
+	OwnedTextValue = Create_Get(TheFontManager->Get_Style(name, robj));
 	G_ASSERT(OwnedTextValue);
 	if (OwnedTextValue) OwnedTextValue->Set_Hidden(true);
 }

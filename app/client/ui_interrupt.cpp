@@ -135,8 +135,8 @@ void Unknown59E2C0Class::Unknown_10()
 // @0x59E970
 void Unknown59E2C0Class::Unknown_59E970()
 {
-	Owner->Unknown64.Unknown_687150(Unknown1C);
-	Owner->Unknown64.Unknown_687150(Unknown20);
+	Owner->Unknown64.Remove_Gadget(Unknown1C);
+	Owner->Unknown64.Remove_Gadget(Unknown20);
 }
 
 /*

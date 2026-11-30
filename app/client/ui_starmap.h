@@ -24,7 +24,7 @@
 
 class NavigationListClass;
 class GalaxyMapPIPClass;
-class UIDynamicWindowClass;
+class DynamicWindowInterfaceClass;
 class ButtonGadgetClass;
 class HAnimClass;
 class SpaceClientClass;
@@ -44,7 +44,7 @@ public:
 
 	float Get_Frame() { return(Frame); }				// (the x87 load before the inlined 0x7C8E00)  // NAME 2: what it does
 	float Get_Min_Frame() { return(MinFrame); }			// (the same, 0x7C6BF0)  // NAME 2: what it does
-	void Unknown_Show_How_To(const RefCountPtr<UIDynamicWindowClass> &window, const Vector3 &position);	// (inlined twice in 0x7C8490)  // NAME 2: what it does
+	void Unknown_Show_How_To(const RefCountPtr<DynamicWindowInterfaceClass> &window, const Vector3 &position);	// (inlined twice in 0x7C8490)  // NAME 2: what it does
 	bool Unknown_7C8BA0(int mode);						// 0x7C8BA0 (0 the star map is current, 1 the galaxy map)  // NAME 1 [mode]: neutral
 	void Unknown_7C8C20(int mode);						// 0x7C8C20 (switches the current PIP)  // NAME 1 [mode]: neutral
 	bool Unknown_7C8D90();								// 0x7C8D90
@@ -75,8 +75,8 @@ public:
 	unsigned long Destination;							// +0xCC (the id the label shows)  // NAME 2: what it holds
 	RefCountPtr<RenderObjClass> ResizeUp;				// +0xD0 ('RESIZE_UP')  // NAME 2: the sub-object's
 	RefCountPtr<RenderObjClass> ResizeDown;				// +0xD4 ('RESIZE_DOWN')  // NAME 2: the sub-object's
-	RefCountPtr<UIDynamicWindowClass> HowToStarmap;		// +0xD8 ('STARMAP_HOW_TO')  // NAME 2: what it holds
-	RefCountPtr<UIDynamicWindowClass> HowToGalaxyMap;	// +0xDC ('STARMAP_HOW_TO')  // NAME 2: what it holds
+	RefCountPtr<DynamicWindowInterfaceClass> HowToStarmap;		// +0xD8 ('STARMAP_HOW_TO')  // NAME 2: what it holds
+	RefCountPtr<DynamicWindowInterfaceClass> HowToGalaxyMap;	// +0xDC ('STARMAP_HOW_TO')  // NAME 2: what it holds
 	ButtonGadgetClass *Buttons[7];						// +0xE0 (0xB9F8B8's)  // NAME 2: what it holds
 	int ZoomDirection;									// +0xFC (0x7C8980 zooms while it is not 0)  // NAME 2: what it holds
 	int Unknown100;										// +0x100 (0x7C8E50: the galaxy map's +0x7C last seen)

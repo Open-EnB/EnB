@@ -1003,7 +1003,7 @@ void FontSys::Set_Height(float height)
 	Unknown2F4[0] = height;
 }
 
-void FontSys::Unknown_6D8970(bool on)
+void FontSys::Set_Underline(bool on)
 {
 	Underline = on;
 	if (on) {

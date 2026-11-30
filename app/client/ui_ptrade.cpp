@@ -37,7 +37,7 @@ MoneyClass operator+(const MoneyClass &a, const MoneyClass &b);	// 0x4F0500  // 
 bool operator>=(const MoneyClass &a, const MoneyClass &b);	// 0x4F0740  // NAME 1 [a, b]: neutral
 bool operator>(const MoneyClass &a, const MoneyClass &b);	// 0x4F0700  // NAME 1 [a, b]: neutral
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 #include "avatar.h"	// CharacterViewAvatarClass: what SClient 0x74C7B0 returns (its ~RefCountPtr 0x53CF80 is the unwind funclets' jmp; Desc at +0xF8)
 
@@ -65,7 +65,7 @@ PlayerTradeInterface::PlayerTradeInterface(SpaceClientClass *client) :
 {
 	memset(&Unknown0B8, 0, sizeof(Unknown0B8) + sizeof(Unknown0BC));
 	Unknown_BE67BC->Load("fa_trade00a.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 
@@ -87,7 +87,7 @@ PlayerTradeInterface::~PlayerTradeInterface()
 	delete OtherPIP;
 	PlayerPIP = NULL;
 	OtherPIP = NULL;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_trade00a.ini");
 }
 
@@ -121,9 +121,9 @@ void PlayerTradeInterface::Unknown_54()
 		Unknown64.Unknown_6870E0(Unknown0BC[id - 1], id, View, 1, 0);
 		Unknown_5BB4F0(Unknown0BC[id - 1]);
 		if (Unknown_B850C4[id - 1]) {
-			RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B850C4[id - 1], InterfaceMesh->Peek_Mesh_Object()));
+			RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B850C4[id - 1], InterfaceMesh->Peek_Mesh_Object()));
 			font->Set_Sort_Level(robj->Get_Sort_Level() - 1);
-			((ButtonGadgetClass *)Unknown0BC[id - 1])->Unknown_98(font.Peek());
+			((ButtonGadgetClass *)Unknown0BC[id - 1])->Set_Font_Style(font.Peek());
 		}
 	}
 	GadgetClass::Set_Tooltip(Unknown0BC[1], "UI_PTRADE", "CANCEL");
@@ -132,10 +132,10 @@ void PlayerTradeInterface::Unknown_54()
 	GadgetClass::Set_Tooltip(Unknown0BC[3], "UI_PTRADE", "CREDITS");
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
-	Unknown0AC->Unknown_5417D0(this);
+	Unknown0AC->Set_Parent(this);
 	Unknown0AC->Unknown_54();
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
-	Unknown0B0->Unknown_5417D0(this);
+	Unknown0B0->Set_Parent(this);
 	Unknown0B0->Unknown_54();
 	Unknown0B4 = Create_Get(new UIPTradeCreditsClass(sclient, 0, 9));
 	Unknown0B4->Unknown_54();
@@ -160,7 +160,7 @@ RenderObjClass *UIMeshClass::Unknown_5E26D0()
 void PlayerTradeInterface::Unknown_5E2F70(bool on)
 {
 	Unknown0DD = on;
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) {
 		if (Unknown0DD) font->Change_Text("Awaiting Trade Confirmation", 0);
 		else font->Change_Text("", 0);
@@ -179,7 +179,7 @@ void PlayerTradeInterface::Activate()
 		OtherPIP->Unknown_7E36B0(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
 		Unknown5BB320Class::Activate();
 		Unknown_5E3340();
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		int id = ((ClientClass *)Client)->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));
 		if (avatar && font) {
 			std::string name;
@@ -188,7 +188,7 @@ void PlayerTradeInterface::Activate()
 		} else {
 			G_ASSERT(0);
 		}
-		font = Create_Peek(Unknown_BE67C4->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
+		font = Create_Peek(TheFontManager->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		if (font) font->Change_Text("", 0);
 		Enable_Buttons(true);
 		Unknown_5E2F70(false);
@@ -281,7 +281,7 @@ void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
 void PlayerTradeInterface::Unknown_5E3050(bool on)
 {
 	Unknown0DE = on;
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) {
 		if (Unknown0DE) font->Change_Text("Trade has been confirmed", 0);
 		else font->Change_Text("", 0);
@@ -291,7 +291,7 @@ void PlayerTradeInterface::Unknown_5E3050(bool on)
 // 0x5E3130
 void PlayerTradeInterface::Unknown_5E3130()
 {
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) font->Change_Text("Trading has successfully completed.", 0);
 	Unknown0D8 = 2.0f;
 	Enable_Buttons(false);
@@ -388,7 +388,7 @@ void PlayerTradeInterface::Unknown_5E3130()
 // 0x5E3210
 void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const char *text)
 {
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!visible);
@@ -484,7 +484,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 // 0x5E3C90
 void PlayerTradeInterface::Unknown_5E3C90()
 {
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();

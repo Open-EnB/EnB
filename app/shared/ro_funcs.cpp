@@ -254,7 +254,7 @@ bool Unknown_496620(RenderObjClass *robj)	// NAME 3 agree qwen+sonnet [robj, Unk
 }
 
 // 0x496730
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// NAME 1 [Unknown_496730, robj, sort_level, dec_if_match]: neutral (D10)
+void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match)	// NAME 3 agree qwen+sonnet [robj, Unknown_496730 1 neutral, sort_level 1 neutral, dec_if_match 1 neutral]: neutral (D10)
 {
 	if (robj == NULL) {
 		return;

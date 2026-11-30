@@ -17,7 +17,7 @@
 #include "ui_treem.h"
 #include "..\audio\soundlib.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 
 
@@ -85,7 +85,7 @@ UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *lay
 		Unknown64.Unknown_6870E0(line->PlusMinus, id++, view, 1, 0);
 
 		sprintf(name, format, i);
-		line->String = Unknown_BE67C4->Get_Style(name, mesh.Peek_Object());
+		line->String = TheFontManager->Get_Style(name, mesh.Peek_Object());
 
 
 		G_ASSERT(line->String);

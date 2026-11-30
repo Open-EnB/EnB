@@ -10,7 +10,7 @@
 #include "ui_bio.h"
 // (no permstr.h: 0x560880 follows this object's <string> initialiser 0x560830, so it opens ui_buff.cpp's)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 
@@ -22,12 +22,12 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 // 0x5603E0
 BioInterface::BioInterface(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("TSI10A", 2), client),
-	UnknownAC(NULL)
+	Slider(NULL)
 {
 	Unknown_BE67BC->Load("fa_bio.ini");
-	UnknownAC = new GadgetSlider(false);
-	UnknownAC->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
-	Unknown64.Unknown_6870E0(UnknownAC, 1, View, 1, 0);
+	Slider = new GadgetSlider(false);
+	Slider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	Unknown64.Unknown_6870E0(Slider, 1, View, 1, 0);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
 	Unknown64.Unknown_6870E0(gadget, 2, View, 1, 0);
 }
@@ -36,8 +36,8 @@ BioInterface::BioInterface(SpaceClientClass *client) :
 BioInterface::~BioInterface()
 {
 	Unknown_BE67BC->Unload("fa_bio.ini");
-	if (UnknownAC) {
-		UnknownAC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
+	if (Slider) {
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
@@ -51,7 +51,7 @@ void BioInterface::Unknown_54()
 void BioInterface::Activate()
 {
 	if (!Active) {
-		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown5BB320Class::Activate();
 	}
 }
@@ -60,7 +60,7 @@ void BioInterface::Activate()
 void BioInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		Unknown5BB320Class::Deactivate();
 	}
 }

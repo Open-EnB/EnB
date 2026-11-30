@@ -31,7 +31,7 @@
 
 
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 
 // gadget.cpp's gadget, gd_slider.cpp's slider, the buttons (gd_uimesh.h's ButtonGadgetClass) and the
@@ -234,18 +234,18 @@ void UIManuClass::Activate()
 
 
 
-		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object(); Unknown_BE67C4->Add(mesh);	// NAME 1 [mesh]: neutral (D10)
-		RefCountPtr<FontSys> name_text = Create_Peek(Unknown_BE67C4->Get_Style("Name_tsm01a", InterfaceMesh->Peek_Mesh_Object()));
+		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object(); TheFontManager->Add(mesh);	// NAME 1 [mesh]: neutral (D10)
+		RefCountPtr<FontSys> name_text = Create_Peek(TheFontManager->Get_Style("Name_tsm01a", InterfaceMesh->Peek_Mesh_Object()));
 		RefCountPtr<RenderObjClass> name_obj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("name"));
 		int name_sort_level = name_obj->Get_Sort_Level() - 1; name_text->Set_Sort_Level(name_sort_level);	// NAME 1 [name_sort_level]: neutral (D10)
 		char buffer[256];
 		for (int i = 0; i < 10; i++) {
 			sprintf(buffer, "desc%02d_tsm01a", i);
-			Unknown16C[i] = Create_Peek(Unknown_BE67C4->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
+			Unknown16C[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
 			int row_sort_level = Unknown0E8[i]->RObj->Get_Sort_Level() + 1; Unknown16C[i]->Set_Sort_Level(row_sort_level);	// NAME 1 [row_sort_level]: neutral (D10)
 			Unknown16C[i]->Change_Text("", 0);
 			sprintf(buffer, "var%02d_tsm01a", i);
-			Unknown194[i] = Create_Peek(Unknown_BE67C4->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
+			Unknown194[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
 			Unknown194[i]->Change_Text("", 0);
 		}
 		Unknown0AC->Unknown_69DC40();
@@ -282,7 +282,7 @@ void UIManuClass::Deactivate()
 		sclient->PDAWindow->Unknown_695A00(0, 1);
 	}
 	Unknown0BA0 = 0;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown5BB320Class::Deactivate();
 	sclient->Unknown_744560(0x18);
 	for (int i = 0; i < 10; i++) {
@@ -647,7 +647,7 @@ template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, 
 // 0x5B1AF0
 void UIManuClass::Unknown_5B1AF0(int index, bool show, const char *text)
 {
-	int i = index; const char *name = Unknown_B81868[i]; RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local: the same code out of line, but its inline copies in 0x5B5320 / 0x5B4850 load the name first as the client's
+	int i = index; const char *name = Unknown_B81868[i]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local: the same code out of line, but its inline copies in 0x5B5320 / 0x5B4850 load the name first as the client's
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
@@ -796,7 +796,7 @@ void UIManuClass::Unknown_5B2480()
 			Unknown0CC[i + 2]->Unknown2C_0B = 0;
 		}
 	}
-	go = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
+	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
 	DeltaTemplateClass<UnknownB01394Enum> *validity = Unknown_Manu_Raw<DeltaTemplateClass<UnknownB01394Enum> >(Unknown0BA0, "Validity");
 	bool valid = (validity && validity->Unknown70 && validity->Value == 13) ? true : false;
@@ -1061,7 +1061,7 @@ void UIManuClass::Unknown_5B3A70()
 			Unknown0BC->Unknown_62F5B0(false);
 		}
 		Unknown0CC[6]->Enable(false);
-		FontSys *style = Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
+		FontSys *style = TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
 		style->Unknown2F4[2] = 0.33f;
 		style->Unknown4C5 = false;
 	}
@@ -1286,7 +1286,7 @@ void UIManuClass::Unknown_5B4850()
 	int player = Client->As_Space_Client()->Unknown1138;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Unknown0CC[6]->Enable(false);
-	RefCountPtr<FontSys> go = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 	go->Unknown_Set_2FC(0.33f);
 	Unknown_5B1AF0(2, true, "");
 	Unknown_5B1AF0(3, true, "");
@@ -1858,7 +1858,7 @@ void UIManuClass::Unknown_5B6D30()
 **	while the constructor's are a memset. The tree checks 0x5B3B90 / 0x5B3CA0 call the next level's check (inlined: the
 **	level pointer hoisted, the vector indexed again on every pass). 0x5B1AF0 reads the name into a local before the
 **	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
-**	names, as co.cpp's Unknown_Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
+**	names, as co.cpp's Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
 **	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
 **	+0x1138 (ClientClass::Unknown1138).
 **

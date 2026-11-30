@@ -51,7 +51,7 @@ public:
 	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 2 builder: client.h's
 	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
 };
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
@@ -448,16 +448,16 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 			}
 		}
 		char buffer[64];
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("near_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("near_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Near %d", (int)Slider[0]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("far_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("far_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Far %d", (int)Slider[1]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Int_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Int_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Int %0.2f", Slider[2]->Get_Value());
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Fill_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Fill_light02a", InterfaceMesh);
 		_snprintf(buffer, sizeof(buffer), "Fill %0.2f", Slider[3]->Get_Value());
 		text->Change_Text(buffer, 0);
 	}
@@ -484,7 +484,7 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 			SliderValue[i] = Slider[i]->Get_Value();
 		}
 		Unknown_647F30(Position[Current]);
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("GO_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("GO_light02a", InterfaceMesh);
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Light %02d", Current);
 		text->Change_Text(buffer, 0);
@@ -497,17 +497,17 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[1]->Enable(false);
 		Slider[2]->Enable(false);
 		Unknown_647F30(AmbientPosition);
-		RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700("GO_light02a", InterfaceMesh);
+		RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700("GO_light02a", InterfaceMesh);
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Ambient Light", Current);
 		text->Change_Text(buffer, 0);
-		text = Unknown_BE67C4->Unknown_6D2700("near_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("near_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("far_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("far_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Int_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Int_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
-		text = Unknown_BE67C4->Unknown_6D2700("Fill_light02a", InterfaceMesh);
+		text = TheFontManager->Unknown_6D2700("Fill_light02a", InterfaceMesh);
 		text->Change_Text(" ", 0);
 	}
 }

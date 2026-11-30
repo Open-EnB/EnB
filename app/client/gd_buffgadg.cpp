@@ -155,7 +155,7 @@ void BuffDataClass::Sort_Elements()
 BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, const BuffDataClass &info, RenderObjClass *robj, int unknown, const LayerClass &layer) :
 	Unknown_671300Class(robj, unknown, layer, 0, 0, 3),
 	BuffInfo(buffinfo),
-	Unknown84(false),
+	IsHovered(false),
 	Unknown_B8(0),
 	Unknown_BC(0),
 	TooltipText(""),
@@ -235,7 +235,7 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 	bool later = info.RemovalTime.Time > now.Time && !(*(volatile bool *)&was_permanent) && info.RemovalTime.Time > Info.RemovalTime.Time;	// provisional (workflow.md 3.1.2): pins now -> edx, info low -> ecx at 0x66625E
 	Info = info;
 	Unknown_666570();
-	if (!Unknown84) {
+	if (!IsHovered) {
 		Set_Unknown14(TooltipText.c_str());
 	}
 	if (!was_permanent && Info.RemovalTime != info.RemovalTime) {
@@ -280,8 +280,8 @@ bool BuffGadgetClass::Unknown_666470()
 // 0x6664E0
 void BuffGadgetClass::Unknown_6664E0(bool on)
 {
-	if (on != Unknown84) {
-		Unknown84 = on;
+	if (on != IsHovered) {
+		IsHovered = on;
 		if (on) {
 			Unknown2C_06 = true;
 			if (BuffInfo != NULL) {

@@ -146,7 +146,7 @@ void InterfaceUnknown64Class::Unknown_6870E0(GadgetClass *gadget, int id, UIView
 	List.Add_Head(new InterfaceGadgetEntryStruct(gadget, id, view, active, unknown));
 }
 // @0x687150
-void InterfaceUnknown64Class::Unknown_687150(GadgetClass *gadget)
+void InterfaceUnknown64Class::Remove_Gadget(GadgetClass *gadget)
 {
 	SLNode<InterfaceGadgetEntryStruct> *next;
 	for (SLNode<InterfaceGadgetEntryStruct> *node = List.Head(); node != NULL; node = next) {

@@ -16,7 +16,7 @@
 // file calls them (fontdatabase.h's 0xBE67B8 clashes with tsk_game.h's, so neither header can be included here)
 class FontStringFilesClass { public: void Load(const char *name); void Unload(const char *name); };	// NAME 2: fontdatabase.h's
 class ManagedFontClass; class FontManagerClass { public: ManagedFontClass *Add(RenderObjClass *object); };	// NAME 2 builder: fontmanager.h's (0x6D1D80; a void return linked to no definition: the POC's generated stand-in)
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // local_interface_sort.cpp's sort object (8 bytes; view.cpp, mainview.cpp and ui_line_display.cpp declare it too)
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x541980 / 0x6E18B0)
@@ -116,7 +116,7 @@ ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
 		Bars[lp] = NULL;
 	}
 	Unknown_BE67BC->Load("fc_scut.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Object());
 	int id = 2;
 	for (lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp] = new UIScutBarClass(this, InterfaceMesh, layer, lp, &id, lp);

@@ -443,7 +443,7 @@ void VerbInterface::Clear_Buttons()
 	if (Verb_Count(Buttons) != 0) {
 		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
 			InterfaceMesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
-			Unknown64.Unknown_687150(*it);
+			Unknown64.Remove_Gadget(*it);
 			GadgetClass::Destroy(*it);
 		}
 		Buttons.clear();

@@ -39,7 +39,7 @@ public:
 
 
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Unknown_42EB20 (0x42EB20)
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood: a RefCountPtr over a peek, Add_Ref)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
@@ -90,7 +90,7 @@ TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
 TalkTreeInterface::~TalkTreeInterface()
 {
 	TalkTreeInterface::Deactivate();
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload(FontFile);
 	delete [] FontFile;
 	FontFile = NULL;
@@ -112,10 +112,10 @@ void TalkTreeInterface::Unknown_54()
 	sprintf(name, "fa_%s.ini", Unknown_B8BBC4[Mode]);
 	FontFile = nstrdup(name);
 	Unknown_BE67BC->Load(FontFile);
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	for (int lp = 0; lp < NPC_LINE_COUNT; lp++) {
 		sprintf(name, "Talk%02d_%s", lp, Unknown_B8BBC4[Mode]);
-		NPCLines[lp] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+		NPCLines[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 
 
 
@@ -179,19 +179,19 @@ void TalkTreeInterface::Unknown_54()
 	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", 0x55, 4);
 	Buttons[BTTN_MORE] = button;
 	sprintf(name, "More_%s", Unknown_B8BBC4[Mode]);
-	button->Unknown_98(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_MORE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_MORE], "UI_TALKTREE", "MORE");
 	button = new ButtonGadgetClass(InterfaceMesh, "SKILL", 0x55, 4);
 	Buttons[BTTN_SKILL] = button;
 	sprintf(name, "Skill_%s", Unknown_B8BBC4[Mode]);
-	button->Unknown_98(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_SKILL, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_SKILL], "UI_TALKTREE", "SKILLS");
 	button = new ButtonGadgetClass(InterfaceMesh, "TRADE", 0x55, 4);
 	Buttons[BTTN_TRADE] = button;
 	sprintf(name, "Trade_%s", Unknown_B8BBC4[Mode]);
-	button->Unknown_98(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_TRADE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_TRADE], "UI_TALKTREE", "TRADE");
 	Buttons[BTTN_EXIT] = new ButtonGadgetClass(InterfaceMesh, "EXIT", 0x55, 3);
@@ -239,9 +239,9 @@ void TalkTreeInterface::Unknown_54()
 		PlayerLineWidth = NPCLineWidth;
 	}
 	sprintf(name, "Reply_%s", Unknown_B8BBC4[Mode]);
-	Reply = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	Reply = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	sprintf(name, "NAME_%s", Unknown_B8BBC4[Mode]);
-	NPCName = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	NPCName = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Set_NPC_Name(std::string(" "));
 	Unknown168 = Create_NEW(new DynamicWindowClass("TALK_TREE_WINDOW", 10));
 	Unknown168->Set_Level(3);
@@ -751,7 +751,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 	for (int lp = 0; lp < ANSWER_COUNT; lp++) {
 		char name[64];
 		sprintf(name, "Answer%02d_%s", lp, Unknown_B8BBC4[Mode]);
-		FontSys *font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
+		FontSys *font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 
 
 

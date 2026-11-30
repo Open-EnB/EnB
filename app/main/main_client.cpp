@@ -121,7 +121,7 @@ class FontDatabaseClass { public: FontDatabaseClass(); ~FontDatabaseClass(); cha
 class FontManagerClass { public: FontManagerClass(); ~FontManagerClass(); char Unknown00[0x1C]; };		// 0x6D16E0, 0x6D1920 (fontmanager.h)
 class FontStringFilesClass { public: FontStringFilesClass(); ~FontStringFilesClass(); char Unknown00[0x18]; };	// 0x6C4C80, 0x6C4F50 (fontdatabase.h)
 class Unknown_6BCFB0Class { public: Unknown_6BCFB0Class(); ~Unknown_6BCFB0Class(); char Unknown00[0x18]; };	// NAME 1 [Unknown_6BCFB0Class]: 0x6BCFB0, 0x6BD060
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 extern Unknown_6BCFB0Class *Unknown_BE67B4;			// NAME 1 [Unknown_BE67B4]: neutral (D10)
 
 // The other managers WinMain makes
@@ -550,7 +550,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		Unknown_Debug_Begin_Step("starting up font system");
 		fontDatabase = new FontDatabaseClass;
-		Unknown_BE67C4 = new FontManagerClass;
+		TheFontManager = new FontManagerClass;
 		Unknown_BE67B4 = new Unknown_6BCFB0Class;
 		Unknown_BE67BC = new FontStringFilesClass;
 		if (!purchase) {
@@ -623,7 +623,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_Debug_Begin_Step("shutting down font system");
 		delete Unknown_BE67B4;
 		delete Unknown_BE67BC;
-		delete Unknown_BE67C4;
+		delete TheFontManager;
 		delete fontDatabase;
 		Unknown_Debug_End_Step("ok");
 

@@ -18,7 +18,7 @@
 // The check box (unknown_7e7e00.h: 0x68 bytes, table 0xB075E4)
 #include "unknown_7e7e00.h"
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 // The buttons Unknown_54 makes (0xB8369C), each page's ini (0xB836B0) and texts (0xB836BC)
 static const char *Unknown_B8369C[4] = { "exit", "ok", "cancel", "resolution" };	// NAME 1: neutral (D10)
@@ -184,7 +184,7 @@ void UIOptionSliderClass::Unknown_5CF580()
 		for (int i = 0; i < 5; i++) {
 			char name[32];
 			_snprintf(name, sizeof(name), "text%02d_opt04a", i + 1);
-			RefCountPtr<FontSys> text = Unknown_BE67C4->Unknown_6D2700(name, InterfaceMesh);	// NAME 1: neutral (D10)
+			RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700(name, InterfaceMesh);	// NAME 1: neutral (D10)
 			if (Check->Checked) {
 				text->Unknown_Set_2FC(0.33f);
 				Sliders[i]->Enable(false);

@@ -10,7 +10,7 @@
 #include "..\shared\g_assert.h"
 #include "ui_attrb_skills.h"
 #include "avatar.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 #include "gd_attrb_skills.h"
 #include "..\shared\auth_product.h"
 
@@ -75,7 +75,7 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 	}
 	MaximizeButton = NULL;
 	MinimizeButton = NULL;
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_att.ini");
 }
 
@@ -122,14 +122,14 @@ void AttributeSkillsInterface::Unknown_54()
 
 	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
+	TheFontManager->Add(InterfaceMesh.Peek());
 
 	UnknownC0 = Create_NEW(new AttributesPanelClass(Client->As_Space_Client(), InterfaceMesh));
-	UnknownC0->Unknown_5417D0(this);
+	UnknownC0->Set_Parent(this);
 	UnknownC0->Unknown_54();
 
 	UnknownFC = Create_NEW(new SkillPanelClass(Client->As_Space_Client()));
-	UnknownFC->Unknown_5417D0(this);
+	UnknownFC->Set_Parent(this);
 	UnknownFC->Unknown_54();
 
 	UnknownD4 = new GadgetSlider(false);
@@ -194,7 +194,7 @@ void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 		SkillPoints = points->Value;
 		char text[32];
 		_snprintf(text, 32, "%d", SkillPoints);
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("SKILL_VAL_ATT", InterfaceMesh.Peek()));
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("SKILL_VAL_ATT", InterfaceMesh.Peek()));
 		if (font) {
 			font->Change_Text(text, 0);
 		}
@@ -490,7 +490,7 @@ void AttributeSkillsInterface::Unknown_54B050()
 		AttributeSkillsGadget *gadget = *it;
 		FAIL_IF(!gadget) continue;
 		gadget->Unknown_664430();
-		Unknown64.Unknown_687150(gadget);
+		Unknown64.Remove_Gadget(gadget);
 		GadgetClass::Destroy(gadget);
 	}
 	UnknownC4.clear();

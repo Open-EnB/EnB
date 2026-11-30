@@ -193,7 +193,7 @@ bool ToolTipClass::Unknown_6AB890()
 }
 
 
-void ToolTipClass::Unknown_6AB8C0()
+void ToolTipClass::Play_Hover_Sound()
 {
 	if (CurGadget) {
 		ShowTime = Get_Milliseconds();
@@ -258,7 +258,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 					Unknown0E = ((Unknown65B810ViewClass *)view)->Client->DebugMode;
 				}
 			}
-			Unknown_6AB8C0();
+			Play_Hover_Sound();
 		}
 	} else {
 		ShowTime = 0;

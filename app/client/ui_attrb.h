@@ -9,7 +9,7 @@
 
 class RenderObjClass;
 class AvatarPipClass;		// avatar_pip.h's (+0xA8)
-class UIExperienceClass;	// ui_experience.h's experience bars (+0x8C)
+class ExperienceBarsClass;	// ui_experience.h's experience bars (+0x8C)
 class FontSys;
 template<class T> class DeltaTemplateClass;
 
@@ -37,7 +37,7 @@ public:
 
 	RefCountPtr<RenderObjClass> TabMesh;				// +0x84 (the tab's mesh: the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown84
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x88 ('TSI12A')  // NAME 3 agree qwen+sonnet: as pdaint.h's
-	UIExperienceClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's
+	ExperienceBarsClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's
 	RefCountPtr<FontSys> Unknown90;						// +0x90 'CHARACTER_NAME_ATT'
 	RefCountPtr<FontSys> LevelFont;						// +0x94 'CHARACTER_LEVEL_ATT'	// NAME 3 agree qwen+sonnet; was Unknown94
 	RefCountPtr<FontSys> ClassNameFont;						// +0x98 'CHARACTER_CLASS_NAME_ATT'	// NAME 3 agree qwen+sonnet; was Unknown98

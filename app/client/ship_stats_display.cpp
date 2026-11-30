@@ -16,7 +16,7 @@
 #include "..\shared\g_assert.h"
 class TextureClass *Unknown_4960C0(RenderObjClass *robj, int arg);		// 0x4960C0 (ro_funcs.cpp)  // NAME 3 agree qwen+sonnet [robj, arg 1 neutral]: as gadget.cpp's
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the mesh's stage index  // NAME 3 agree qwen+sonnet [robj, tex 1 neutral, index 1 neutral]: as avatar.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "..\shared\auth_product.h"
 // The field named string under root when it holds a value (its Unknown70 set), else NULL (the name a local of its own:
 // the two finds of each pair share the caller's two name slots)
@@ -115,7 +115,7 @@ ShipStatsDisplayClass::ShipStatsDisplayClass(SpaceClientClass *client, RefCountP
 	for (int lp = 0; lp < SSDC::NUM_SHIP_DISPLAY_FIELDS; lp++) {
 		const char *name = ShipDisplayFields.Get_String(lp);
 		if (*name) {
-			Fonts[lp] = Unknown_BE67C4->Unknown_6D2700(name, Display);
+			Fonts[lp] = TheFontManager->Unknown_6D2700(name, Display);
 		}
 		char buf[128];
 		_snprintf(buf, sizeof(buf), "ud%02d", lp);

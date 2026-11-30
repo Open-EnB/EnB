@@ -12,7 +12,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The chat panel's request flag (+0x225), read through an inline as the client does (al loaded, then tested)
 static inline bool Is_Request_Pending(ChatPanelInterface *chat) { return(chat->Unknown225); }	// NAME 1: neutral (D10)
@@ -167,11 +167,11 @@ void UIRadioMainClass::Unknown_5E9AD0(RefCountPtr<FontSys> font, const char *tex
 // 0x5E9BB0
 void UIRadioMainClass::Unknown_5E9BB0()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("title_Cht01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button1 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button2 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON02_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button3 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON03_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("title_Cht01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button1 = Create_Peek(TheFontManager->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button2 = Create_Peek(TheFontManager->Get_Style("BUTTON02_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button3 = Create_Peek(TheFontManager->Get_Style("BUTTON03_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	char buffer[256];	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:

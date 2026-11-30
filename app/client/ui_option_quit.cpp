@@ -12,7 +12,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB835F0 / 0xB83608)
 static const char *Unknown_B835F0[5] = { "exit", "bttn03", "bttn00", "bttn01", "bttn02" };	// NAME 1: neutral (D10)
@@ -144,7 +144,7 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 // 0x5CECB0
 void UIOptionQuitClass::Unknown_5CECB0()
 {
-	RefCountPtr<FontSys> note = Unknown_BE67C4->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
 	if (sclient->Unknown_744B60()) {
 		note->Set_Hidden(true);

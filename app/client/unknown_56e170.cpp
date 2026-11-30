@@ -65,7 +65,7 @@ UIChatReplyListClass::~UIChatReplyListClass()
 	}
 	Unknown_56EC50();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -107,7 +107,7 @@ void UIChatReplyListClass::Unknown_56EC50()
 {
 	for (std::vector<UIChatReplyListOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIChatReplyListOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();
@@ -168,7 +168,7 @@ void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg
 }
 
 // 0x56EFB0
-int UIChatReplyListClass::Unknown_56EFB0()
+int UIChatReplyListClass::Get_Selected_Index()
 {
 	int option = Unknown84;
 	Unknown84 = 0;

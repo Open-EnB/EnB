@@ -171,7 +171,7 @@ bool MapPIPClass::Unknown_08()
 	}
 	Unknown_0C(false);
 	if (ViewportGadget) {
-		Interface->Unknown64.Unknown_687150(ViewportGadget);
+		Interface->Unknown64.Remove_Gadget(ViewportGadget);
 		GadgetClass::Destroy(ViewportGadget);
 		ViewportGadget = NULL;
 	}

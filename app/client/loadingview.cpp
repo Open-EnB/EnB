@@ -12,7 +12,7 @@ unsigned int Get_Milliseconds();	// 0x4A3B40, the aux-data clock (unknown_root.h
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC (P-H12-3)
 
 
@@ -82,7 +82,7 @@ static inline void Release_Screen(LoadingViewClass *view)	// NAME 3 agree qwen+s
 			view->Unknown64->Remove();
 		}
 		view->Unknown58->Remove();
-		Unknown_BE67C4->Unknown_6D2310(view->Unknown58);
+		TheFontManager->Unknown_6D2310(view->Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		view->Unknown58 = NULL;
 		view->Unknown5C = NULL;
@@ -120,7 +120,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 	WW3D::Enable_Overbright_Modify_On_Load(false);
 	Unknown58 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_load00"));
 	Unknown_BE67BC->Load("fc_map_load00.INI");
-	Unknown_BE67C4->Add(Unknown58);
+	TheFontManager->Add(Unknown58);
 
 	if (Unknown69) {
 		RenderObjClass *text = Unknown58->Get_Sub_Object_By_Name("text00");
@@ -162,7 +162,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 
 		char buffer[1024];
-		FontSys *text = Unknown_BE67C4->Get_Style("Source_Text_map_load00", Unknown58.Peek());
+		FontSys *text = TheFontManager->Get_Style("Source_Text_map_load00", Unknown58.Peek());
 		if (source_sector.empty() && source_system.empty()) {
 			buffer[0] = '\0';
 		} else {
@@ -170,7 +170,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		text = Unknown_BE67C4->Get_Style("Dest_Text_map_load00", Unknown58.Peek());
+		text = TheFontManager->Get_Style("Dest_Text_map_load00", Unknown58.Peek());
 		if (name.empty() && system.empty()) {
 			buffer[0] = '\0';
 		} else if (system.empty()) {
@@ -180,7 +180,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek())->Set_Sort_Level(1);
+		TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek())->Set_Sort_Level(1);
 
 		if (from != to && from != 0 && to != 0) {
 			Unknown64 = Create_NEW(new GalaxyMapLineRObj);
@@ -208,7 +208,7 @@ void LoadingViewClass::Stop_Loading()
 			Unknown64->Remove();
 		}
 		Unknown58->Remove();
-		Unknown_BE67C4->Unknown_6D2310(Unknown58);
+		TheFontManager->Unknown_6D2310(Unknown58);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
 		Unknown58 = NULL;
 		Unknown5C = NULL;
@@ -229,7 +229,7 @@ int LoadingViewClass::Render(bool on)
 	unsigned int now = Get_Milliseconds();
 	WW3D::Sync(now);
 	if (now - last > 1000) {
-		FontSys *text = Unknown_BE67C4->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
+		FontSys *text = TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
 		if (++dot_count > 5) {
 			dot_count = 1;
 		}
@@ -249,7 +249,7 @@ int LoadingViewClass::Render(bool on)
 				Unknown64->Remove();
 			}
 			Unknown58->Remove();
-			Unknown_BE67C4->Unknown_6D2310(Unknown58);
+			TheFontManager->Unknown_6D2310(Unknown58);
 			Unknown_BE67BC->Unload("fc_map_load00.ini");
 			Unknown58 = NULL;
 			Unknown5C = NULL;

@@ -51,7 +51,7 @@ public:
 	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 2 builder: client.h's
 	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
 };
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
@@ -201,7 +201,7 @@ UIStarbaseUnknown1F8Class::~UIStarbaseUnknown1F8Class()
 
 
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -270,7 +270,7 @@ void UIStarbaseUnknown1F8Class::Unknown_645A60()
 {
 	for (std::vector<UIStarbaseSymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIStarbaseSymbolChatOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();

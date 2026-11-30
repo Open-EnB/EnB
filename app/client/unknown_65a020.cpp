@@ -12,7 +12,7 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The client at InterfaceClass +0x40, as this file calls it (as ui_jobs.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -35,14 +35,14 @@ Unknown65A020Class::Unknown65A020Class(SpaceClientClass *client) :
 {
 	memset(Unknown0AC, 0, sizeof(Unknown0AC));
 	Unknown_BE67BC->Load("FA_JWEB00.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 // @0x65A160
 Unknown65A020Class::~Unknown65A020Class()
 {
 	Deactivate();
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_JWEB00.INI");
 }
 

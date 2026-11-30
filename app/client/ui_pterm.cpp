@@ -16,7 +16,7 @@
 #include "unknown_5de6e0.h"
 #include "ui_pterm.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 static const char *Unknown_B84C30[UIPTermClass::MAX_BUTTONS] = { "not used", "TLI10A.BUTTON00", "TLI10A.BUTTON01", "TLI10A.BUTTON02", "TLI10A.EXIT" };	// NAME 1: neutral (D10)
 
@@ -83,7 +83,7 @@ void UIPTermClass::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
 		Unknown0D4 = false;
-		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_BEEP_6.wav", 2);
 		Unknown0D0 = new Unknown5DE6E0Class("icl01a", Layer.Scene);
 		Unknown0D0->Unknown_5DE7F0();
@@ -102,7 +102,7 @@ void UIPTermClass::Deactivate()
 			Unknown_5DE500(0);
 			Unknown5BB320Class::Deactivate();
 		}
-		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		SoundLibrary::Play_2D_Sound("SN_SCIFI_TEXT_CLICK_2.wav", 2);
 		Unknown0D0->Unknown_5DE830();
 		delete Unknown0D0;
@@ -151,15 +151,15 @@ void UIPTermClass::Unknown_5DE500(int page)
 	FontSys *font = NULL;
 	switch (Unknown0AC) {
 		case 1:
-			font = Unknown_BE67C4->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			Unknown0B0->Deactivate();
 			break;
 		case 2:
 			Unknown0B4->Deactivate();
-			font = Unknown_BE67C4->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
-			font = Unknown_BE67C4->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			Unknown0B8->Deactivate();
 			break;
 	}
@@ -171,15 +171,15 @@ void UIPTermClass::Unknown_5DE500(int page)
 	switch (page) {
 		case 1:
 			Unknown0B0->Activate();
-			font = Unknown_BE67C4->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("MISSIONS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 2:
 			Unknown0B4->Activate();
-			font = Unknown_BE67C4->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("NEWS_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 		case 3:
 			Unknown0B8->Activate();
-			font = Unknown_BE67C4->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
+			font = TheFontManager->Get_Style("PEOPLE_PTERM", InterfaceMesh->Peek_Mesh_Object());
 			break;
 	}
 	if (font) {

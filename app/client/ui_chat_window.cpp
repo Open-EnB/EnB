@@ -22,7 +22,7 @@
 class ChatGadgetClass : public TextGadgetClass	// chatgadg.h
 {
 public:
-	void Unknown_65E7C0(bool reply);					// 0x65E7C0 (slot +0xAC's)  // NAME 3 agree qwen+sonnet [reply]: as chatgadg.h
+	void Unknown_65E7C0(bool is_reply);					// 0x65E7C0 (slot +0xAC's)  // NAME 3 agree qwen+sonnet [is_reply]; was reply: as chatgadg.h
 	void Unknown_65EBF0(char *buffer, int size, int &cursorpos, bool &insert);	// 0x65EBF0: the text, the cursor position and the insert mode  // NAME 1 [buffer, size, cursorpos, insert]: what 0x571470 does with them
 };
 
@@ -55,12 +55,12 @@ inline ChatWinStruct::~ChatWinStruct()
 }
 
 // 0x56F420
-ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit) :
+ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit) :
 	ChatPanelUIBase(client),
 	ChatHistory(history),
-	UnknownA4(edit),
-	UnknownDC(NULL),
-	UnknownE4(false)
+	EntryGadget(edit),
+	DestButton(NULL),
+	IsHidden(false)
 {
 	Unknown_BE67BC->Load("fc_chat.ini");
 }
@@ -68,11 +68,11 @@ ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, Unknown67D430
 // 0x56F560
 ChatWindowInterface::~ChatWindowInterface()
 {
-	Unknown64.Unknown_687150(UnknownA4);
-	UnknownA4 = NULL;
-	if (UnknownDC) {
-		GadgetClass::Destroy(UnknownDC);
-		UnknownDC = NULL;
+	Unknown64.Remove_Gadget(EntryGadget);
+	EntryGadget = NULL;
+	if (DestButton) {
+		GadgetClass::Destroy(DestButton);
+		DestButton = NULL;
 	}
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		delete *it;
@@ -119,9 +119,9 @@ void ChatWindowInterface::Unknown_54()
 	FAIL_IF(!Interface_Mesh()) return;
 	UnknownB8 = Create_NEW(new FontSys("Chat_Line", 0, NULL));
 	UnknownB8->Set_Sort_Level(10);
-	UnknownD8 = Unknown_685680(this, Create_Peek((RenderObjClass *)Unknown44));
-	UnknownD8->Set_Sort_Level(9);
-	Unknown64.Unknown_6870E0(UnknownA4, 7, View, true, true);
+	EntryCursor = Unknown_685680(this, Create_Peek((RenderObjClass *)Unknown44));
+	EntryCursor->Set_Sort_Level(9);
+	Unknown64.Unknown_6870E0(EntryGadget, 7, View, true, true);
 	Initialize();
 	Unknown_5715F0(false, true);
 }
@@ -151,14 +151,14 @@ bool ChatWindowInterface::Load_Interface_Mesh(const char *name, const char *ini)
 	DestBttnText = Create_NEW(new FontSys("Chat_Dest_Bttn", 0, NULL));
 	Viewport.TLBone = InterfaceMesh->Get_Bone_Index("chat_vp_tl");
 	Viewport.BRBone = InterfaceMesh->Get_Bone_Index("chat_vp_br");
-	UnknownD4 = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TEXTBOX"));
+	TextBox = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TEXTBOX"));
 	RefCountPtr<RenderObjClass> dest_box = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("DEST_BOX"));
 	if (dest_box) {
-		UnknownDC = new ButtonGadgetClass(dest_box.Peek(), 0x55, 3);
-		Unknown64.Unknown_6870E0(UnknownDC, 1, View, true, true);
+		DestButton = new ButtonGadgetClass(dest_box.Peek(), 0x55, 3);
+		Unknown64.Unknown_6870E0(DestButton, 1, View, true, true);
 		int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(dest_box.Peek());
 		InterfaceMesh->Add_Sub_Object_To_Bone(DestBttnText.Peek(), bone);
-		UnknownDC->Unknown_98(DestBttnText.Peek());
+		DestButton->Set_Font_Style(DestBttnText.Peek());
 	} else {
 		G_ASSERT(false);
 	}
@@ -218,7 +218,7 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 
 
 		FAIL_IF(!chat_win) continue;
-		Vector3 color; chat_win->Unknown_0C(Unknown_5719A0(color, entry), entry.Text);
+		Vector3 color; chat_win->Unknown_0C(Get_Line_Color(color, entry), entry.Text);
 	}
 	Unknown_CC();
 }
@@ -226,8 +226,8 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 // 0x5701C0
 void ChatWindowInterface::Activate()
 {
-	UnknownA4->Enable(true);
-	if (UnknownDC->Is_Enabled()) {
+	EntryGadget->Enable(true);
+	if (DestButton->Is_Enabled()) {
 		Unknown_5715F0(true, true);
 		Unknown_571470(true);
 	}
@@ -237,9 +237,9 @@ void ChatWindowInterface::Activate()
 // 0x570210
 void ChatWindowInterface::Deactivate()
 {
-	UnknownA4->Enable(false);
+	EntryGadget->Enable(false);
 	if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
-	UnknownD8->Hide();
+	EntryCursor->Hide();
 	InterfaceClass::Deactivate();
 }
 
@@ -257,7 +257,7 @@ void ChatWindowInterface::Unknown_60()
 {
 	Unknown_571470(false);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
-		(*it)->ChatWindow->Unknown_67FFD0();
+		(*it)->ChatWindow->Update();
 	}
 }
 
@@ -372,14 +372,14 @@ void ChatWindowInterface::Unknown_CC()
 // 0x570F20
 ChatGadgetClass *ChatWindowInterface::Unknown_570F20()
 {
-	return((UnknownA4 != NULL && UnknownA4->Active) ? UnknownA4 : NULL);
+	return((EntryGadget != NULL && EntryGadget->Active) ? EntryGadget : NULL);
 }
 
 // 0x570F50
-void ChatWindowInterface::Unknown_AC(bool reply)
+void ChatWindowInterface::Unknown_AC(bool is_reply)
 {
 	InterfaceSortScopeClass scope(this);
-	UnknownA4->Unknown_65E7C0(reply);
+	EntryGadget->Unknown_65E7C0(is_reply);
 	const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
 }
 
@@ -413,7 +413,7 @@ void ChatWindowInterface::Unknown_B0()
 
 
 	FAIL_IF(!chat_win) return;
-	Vector3 color; chat_win->Add_Text(Unknown_5719A0(color, entry), entry.Text);
+	Vector3 color; chat_win->Add_Text(Get_Line_Color(color, entry), entry.Text);
 }
 
 
@@ -453,23 +453,23 @@ bool ChatWindowInterface::Unknown_B8(int key)
 // 0x571210
 void ChatWindowInterface::Unknown_A8()
 {
-	UnknownE4 = !UnknownE4;
+	IsHidden = !IsHidden;
 	const char *names[] = { "NEW_FRAME01", "center bar", NULL };
 	if (names[0] != NULL) {
 		const char **name = names; do {
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(*name));
-			if (robj) robj->Set_Hidden(UnknownE4);
+			if (robj) robj->Set_Hidden(IsHidden);
 			name++; } while (*name != NULL);
 	}
 	int bar = 0;
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		ChatWinStruct *window = *it;
 		FAIL_IF(!window || !window->ChatWindow) continue;
-		window->ChatWindow->Unknown_680700(UnknownE4);
+		window->ChatWindow->Unknown_680700(IsHidden);
 		char bar_name[32];
 		sprintf(bar_name, "bar_cargo%02d", bar++);
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(bar_name));
-		if (robj) robj->Set_Hidden(UnknownE4);
+		if (robj) robj->Set_Hidden(IsHidden);
 	}
 }
 
@@ -484,7 +484,7 @@ void ChatWindowInterface::Unknown_571430()
 // 0x571470
 void ChatWindowInterface::Unknown_571470(bool force)
 {
-	if (UnknownA4 == NULL) return;
+	if (EntryGadget == NULL) return;
 	ChatGadgetClass *edit = Unknown_570F20();
 	if (edit != NULL) {
 		Unknown_5715F0(true, false);
@@ -496,10 +496,10 @@ void ChatWindowInterface::Unknown_571470(bool force)
 			bool insert; FontSys *line = UnknownB8.Peek();
 			edit->Unknown_65EBF0(buffer, sizeof(buffer), cursorpos, insert);
 			int width = (int)(Viewport.Rect.Right - Viewport.Rect.Left);
-			char *text = UnknownTextGadgetClass::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);
+			char *text = UnknownTextGadgetClass::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);	// NAME 3 agree qwen+sonnet
 			Vector3 position(Viewport.Rect.Left, (Viewport.Rect.Top - Viewport.Rect.Bottom) * 0.5f + Viewport.Rect.Bottom, 0.0f);
 			UnknownB8->Set_Position(position);
-			UnknownD8->Unknown_685AB0(UnknownB8, cursorpos, insert, false);
+			EntryCursor->Unknown_685AB0(UnknownB8, cursorpos, insert, false);
 		}
 	} else {
 		Unknown_5715F0(false, false);
@@ -509,21 +509,21 @@ void ChatWindowInterface::Unknown_571470(bool force)
 // 0x5715F0
 void ChatWindowInterface::Unknown_5715F0(bool on, bool force)
 {
-	if (on == UnknownDC->Is_Enabled() && !force) return;
+	if (on == DestButton->Is_Enabled() && !force) return;
 	if (on) {
 		if (!Unknown44) return;
 		InterfaceSortScopeClass scope(this);
-		UnknownDC->Enable(true);
-		UnknownDC->Unknown_8C(false);
+		DestButton->Enable(true);
+		DestButton->Unknown_8C(false);
 		const int &scene = Unknown44; if (!UnknownB8->Peek_Scene()) UnknownB8->Add((SceneClass *)scene);	// NAME 1 [scene]: neutral (D10)
-		UnknownD4->Set_Hidden(false);
-		UnknownD8->Set_Scene(Create_Peek((SceneClass *)scene));
+		TextBox->Set_Hidden(false);
+		EntryCursor->Set_Scene(Create_Peek((SceneClass *)scene));
 	} else {
-		UnknownDC->Enable(false);
-		UnknownDC->Unknown_8C(true);
+		DestButton->Enable(false);
+		DestButton->Unknown_8C(true);
 		if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
-		UnknownD4->Set_Hidden(true);
-		UnknownD8->Set_Scene(RefCountPtr<SceneClass>());
+		TextBox->Set_Hidden(true);
+		EntryCursor->Set_Scene(RefCountPtr<SceneClass>());
 	}
 }
 
@@ -605,7 +605,7 @@ void ChatWindowInterface::Page_Down(int pages, unsigned int index)
 
 
 // 0x5719A0 (its callers 0x56FD30 / 0x570FF0 inline it; the colour goes into the caller's slot, as the client's)
-Vector3 &ChatWindowInterface::Unknown_5719A0(Vector3 &color, const Unknown67D430EntryStruct &entry)
+Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry)
 {
 	int type = entry.Get_Type();
 	color.Set(1.0f, 1.0f, 1.0f); LineDisplayClientClass *client = Client;

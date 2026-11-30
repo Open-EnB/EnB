@@ -34,7 +34,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
 
@@ -160,14 +160,14 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 	Deactivate();
 	Unknown2E0->Unknown_80();
 	Unknown2E0->Unknown_80C180();
-	Unknown64.Unknown_687150(Unknown2E0);
+	Unknown64.Remove_Gadget(Unknown2E0);
 	if (NameGadget) {
-		Unknown64.Unknown_687150(NameGadget);
+		Unknown64.Remove_Gadget(NameGadget);
 	}
 	NameGadget = NULL;
 	Unknown_61AF50();
 	if (Unknown2FC) {
-		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
+		TheFontManager->Remove(InterfaceMesh->Peek_Object());
 		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
 		Unknown2FC = false;
 	}
@@ -410,7 +410,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 		case 0x1A:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			FontSys *style = Unknown_BE67C4->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
+			FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
 			if (style != NULL && style->Unknown300) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) {
@@ -747,7 +747,7 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 	while (it != Gadgets.end()) {
 		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
-			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+			FontSys *font = TheFontManager->Get_Style(it->second.Style, InterfaceMesh->Peek_Object()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
@@ -762,7 +762,7 @@ void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
 // @0x61AD30
 void StarbaseShipCustomizeInterface::Unknown_61AD30(const char *style, bool on)
 {
-	RenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = Unknown_BE67C4->Get_Style(style, model);
+	RenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = TheFontManager->Get_Style(style, model);
 	if (font != NULL) { int hidden = !on; bool now = !font->Unknown300; if (now != hidden) {
 		font->Set_Hidden(hidden); }
 	}
@@ -794,7 +794,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 void StarbaseShipCustomizeInterface::Unknown_61AF50()
 {
 	while (Gadgets.begin() != Gadgets.end()) {
-		Unknown64.Unknown_687150(Gadgets.begin()->second.Gadget);
+		Unknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);
 		Gadgets.erase(Gadgets.begin());
 	}
 }
@@ -1174,14 +1174,14 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	Deactivate();
 	Unknown_61AF50();
 	if (Unknown2FC) {
-		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Object());
+		TheFontManager->Remove(InterfaceMesh->Peek_Object());
 		Unknown_BE67BC->Unload(Unknown_B894A0[Page][1]);
 		Unknown2FC = false;
 	}
 	switch (Page) {
 		case 1:
 			Unknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;
-			Unknown64.Unknown_687150(Unknown300->Gadget);
+			Unknown64.Remove_Gadget(Unknown300->Gadget);
 			if (Unknown300) { delete Unknown300; }
 			Unknown300 = NULL;
 			break;
@@ -1189,9 +1189,9 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown240 = NULL;
 			break;
 		case 3:
-			Unknown64.Unknown_687150(NameGadget);
+			Unknown64.Remove_Gadget(NameGadget);
 			NameGadget = NULL;
-			Unknown64.Unknown_687150(Unknown300->Gadget);
+			Unknown64.Remove_Gadget(Unknown300->Gadget);
 			if (Unknown300) { delete Unknown300; }
 			Unknown300 = NULL;
 			break;
@@ -1201,7 +1201,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	InterfaceMesh->Load_Model(Unknown_B894A0[page][0], true);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
 	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	Page = page;
 	Unknown2FC = true;
 	Unknown_61ADA0(1, "HULL_TAB", "hull_tab_buy_ship", 0, 0);
@@ -1327,7 +1327,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = Unknown_BE67C4->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
 				if (style != NULL && style->Unknown300) {
 					style->Set_Hidden(1);
 				}
@@ -1458,7 +1458,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 {
 	Unknown_61BCE0(2);
 
-	FontSys *none = Unknown_BE67C4->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
+	FontSys *none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
 	if (none != NULL && none->Unknown300) {
 		none->Set_Hidden(1);
 	}
@@ -1470,7 +1470,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			continue;
 		}
 		if (Unknown314 + i == 0) {
-			none = Unknown_BE67C4->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
+			none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
 			if (none != NULL && !none->Unknown300) {
 				none->Set_Hidden(0);
 			}
@@ -2054,10 +2054,10 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 		Unknown320 = money->Value; Gadgets.size(); Gadgets.size(); Gadgets.size();	// dead reads (D272): with the cost line's direct append they spend what the client spent (its inline _Eos in the credits line, the cost line's append inlined; 1-2 do not)
 		FontSys *text = NULL;
 		switch (Page) {
-			case 0: text = Unknown_BE67C4->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;
-			case 1: text = Unknown_BE67C4->Get_Style("credits_buy_ship02", InterfaceMesh->Peek_Object()); break;
-			case 2: text = Unknown_BE67C4->Get_Style("credits_buy_ship03", InterfaceMesh->Peek_Object()); break;
-			case 3: text = Unknown_BE67C4->Get_Style("credits_buy_ship04", InterfaceMesh->Peek_Object()); break;
+			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;
+			case 1: text = TheFontManager->Get_Style("credits_buy_ship02", InterfaceMesh->Peek_Object()); break;
+			case 2: text = TheFontManager->Get_Style("credits_buy_ship03", InterfaceMesh->Peek_Object()); break;
+			case 3: text = TheFontManager->Get_Style("credits_buy_ship04", InterfaceMesh->Peek_Object()); break;
 		}
 		if (text) {
 			std::string line("Credits: ");
@@ -2067,10 +2067,10 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	}
 	FontSys *text = NULL;
 	switch (Page) {
-		case 0: text = Unknown_BE67C4->Get_Style("cost_buy_ship01", InterfaceMesh->Peek_Object()); break;
-		case 1: text = Unknown_BE67C4->Get_Style("cost_buy_ship02", InterfaceMesh->Peek_Object()); break;
-		case 2: text = Unknown_BE67C4->Get_Style("cost_buy_ship03", InterfaceMesh->Peek_Object()); break;
-		case 3: text = Unknown_BE67C4->Get_Style("cost_buy_ship04", InterfaceMesh->Peek_Object()); break;
+		case 0: text = TheFontManager->Get_Style("cost_buy_ship01", InterfaceMesh->Peek_Object()); break;
+		case 1: text = TheFontManager->Get_Style("cost_buy_ship02", InterfaceMesh->Peek_Object()); break;
+		case 2: text = TheFontManager->Get_Style("cost_buy_ship03", InterfaceMesh->Peek_Object()); break;
+		case 3: text = TheFontManager->Get_Style("cost_buy_ship04", InterfaceMesh->Peek_Object()); break;
 	}
 	if (text) {
 		std::string line("Cost: ");
@@ -2079,10 +2079,10 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	}
 	FontSys *name = NULL;
 	switch (Page) {
-		case 0: name = Unknown_BE67C4->Get_Style("HULL_buy_ship01", InterfaceMesh->Peek_Object()); break;
-		case 1: name = Unknown_BE67C4->Get_Style("Paint_buy_ship02", InterfaceMesh->Peek_Object()); break;
-		case 2: name = Unknown_BE67C4->Get_Style("insignia_buy_ship03", InterfaceMesh->Peek_Object()); break;
-		case 3: name = Unknown_BE67C4->Get_Style("Ship_buy_ship04", InterfaceMesh->Peek_Object()); break;
+		case 0: name = TheFontManager->Get_Style("HULL_buy_ship01", InterfaceMesh->Peek_Object()); break;
+		case 1: name = TheFontManager->Get_Style("Paint_buy_ship02", InterfaceMesh->Peek_Object()); break;
+		case 2: name = TheFontManager->Get_Style("insignia_buy_ship03", InterfaceMesh->Peek_Object()); break;
+		case 3: name = TheFontManager->Get_Style("Ship_buy_ship04", InterfaceMesh->Peek_Object()); break;
 	}
 	if (name) {
 		name->Change_Text(Desc.Ship_Name, 0);

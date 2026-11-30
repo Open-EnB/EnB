@@ -18,7 +18,7 @@ class UIItemExaminationOptionsClass;
 class InvDataClass;
 
 // From dynamic_window_move.cpp (not in the tree yet)
-GadgetClass *Unknown_51A9C0(UIDynamicWindowClass *window);									// 0x51A9C0 (dynamic_window_move.cpp: the window's move gadget)  // NAME 1 [window]: neutral
+GadgetClass *Unknown_51A9C0(DynamicWindowInterfaceClass *window);									// 0x51A9C0 (dynamic_window_move.cpp: the window's move gadget)  // NAME 1 [window]: neutral
 
 // The item examination window (0xDC bytes; tables 0xAEE2C8 / 0xAEE2BC / 0xAEE2B0 / 0xAEE298; ui_slot_info.cpp's
 // 0x630280 makes it)

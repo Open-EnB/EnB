@@ -15,7 +15,7 @@
 #include "..\packets\pkgmresetmission.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The buttons Unknown_54 makes: their models' names (0xB91C40)
 static const char *Unknown_B91C40[4] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
@@ -54,7 +54,7 @@ void Unknown6B2460Class::Unknown_54()
 			Buttons[i] = Add_Button(i + 1, Unknown_B91C40[i], NULL);
 			if (i > 0) {
 				_snprintf(name, sizeof(name), "button%02d_tsi27a", i);
-				FontSys *style = Unknown_BE67C4->Get_Style(name, Interface_Mesh());
+				FontSys *style = TheFontManager->Get_Style(name, Interface_Mesh());
 				if (style) {
 					if (i == 1) {
 						style->Change_Text("Reset", 0);
@@ -72,9 +72,9 @@ void Unknown6B2460Class::Unknown_54()
 			Rows[i] = Add_Button(i + 6, name, NULL);
 			Rows[i]->Unknown2C_0A = true;
 			_snprintf(name, 0x20, "name%02d_tsi27a", i);
-			RowTexts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			RowTexts[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
-		FontSys *title = Unknown_BE67C4->Get_Style("ignore00_tsi27a", Interface_Mesh());
+		FontSys *title = TheFontManager->Get_Style("ignore00_tsi27a", Interface_Mesh());
 		if (title) {
 			title->Change_Text("Mission Log", 0);
 		}

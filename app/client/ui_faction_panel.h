@@ -26,7 +26,7 @@ class ManagedFontClass;		// fontmanager.h's (+0xC4)
 class UIFactionPanelClass : public Unknown5BB320Class	// NAME 2 [UIFactionPanelClass]: class from file (D24), ui_faction_panel.cpp
 {
 public:
-	UIFactionPanelClass(SpaceClientClass *client);				// 0x58EB50 (0xC8 bytes)  // NAME 1 [client]: as BioInterface's
+	UIFactionPanelClass(SpaceClientClass *client);				// 0x58EB50 (0xC8 bytes)  // NAME 3 agree qwen+sonnet [client]: as BioInterface's
 	virtual ~UIFactionPanelClass();						// 0x58ECB0 (deleting 0x58EC80, its thunk 0x58F080)
 	virtual void Unknown_54();							// +0x54 0x58EDC0 (the exit button and the back gadget; G_ASSERT 'WrapGroup')
 	virtual bool Process_Input(int key);					// +0x68 0x58EF80 (key 1: a sound and Unknown_5C)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
@@ -35,7 +35,7 @@ public:
 
 	std::string UnknownAC;								// +0xAC (only made and freed here)  // NAME 1: neutral (D10)
 	int UnknownBC;										// +0xBC (0)  // NAME 1: neutral (D10)
-	ButtonGadgetClass *ExitButton;						// +0xC0 ('EXIT01', gadget 1)  // NAME 1 [ExitButton]: its model 'EXIT01'
+	ButtonGadgetClass *ExitButton;						// +0xC0 ('EXIT01', gadget 1)  // NAME 3 agree qwen+sonnet: its model 'EXIT01'
 	ManagedFontClass *WrapGroup;						// +0xC4 (G_ASSERT 'WrapGroup')
 };
 

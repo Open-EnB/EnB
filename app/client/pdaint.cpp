@@ -18,7 +18,7 @@
 #include "..\audio\soundlib.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\shared\g_assert.h"
-#include "ui_experience.h"	// UIExperienceClass (+0xB4)
+#include "ui_experience.h"	// ExperienceBarsClass (+0xB4)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
 #include "..\shared\auth_product.h"
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
@@ -93,7 +93,7 @@ void PDAInterface::Unknown_54()
 	}
 
 	Unknown64.Unknown_6870E0(new UIBackGadget(InterfaceMesh), 0xE, View, 1, 0);
-	Experience = new UIExperienceClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceBarsClass(InterfaceMesh.Peek(), this);
 	Initialize();
 }
 
@@ -107,7 +107,7 @@ PDAInterface::~PDAInterface()
 		Unknown58.Unknown_686DD0(InterfaceMesh.Peek());
 	}
 	if (Experience) {
-		Experience->Unknown_58CF60();
+		Experience->Remove_Bars();
 		delete Experience;
 		Experience = NULL;
 	}

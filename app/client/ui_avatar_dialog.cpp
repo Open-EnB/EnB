@@ -21,7 +21,7 @@
 #include "..\shared\unknown_font_split_string.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: as ui_avatr.cpp's
 
@@ -49,7 +49,7 @@ AvatarDialogClass::AvatarDialogClass(SpaceClientClass *client) :
 		Talk[j] = NULL;
 	}
 	Unknown_BE67BC->Load("fc_TLI01A.ini");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 
@@ -87,7 +87,7 @@ AvatarDialogClass::~AvatarDialogClass()
 	Pip = NULL;
 	delete Split;
 	Split = NULL;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fc_TLI01A.ini");
 }
 
@@ -113,11 +113,11 @@ void AvatarDialogClass::Unknown_54()
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 		if (Unknown_B7AD54[id - 1]) {
-			RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(Unknown_B7AD54[id - 1], InterfaceMesh->Peek_Mesh_Object()));
+			RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B7AD54[id - 1], InterfaceMesh->Peek_Mesh_Object()));
 			G_ASSERT(font);
 			if (font) {
 				font->Set_Sort_Level(robj->Get_Sort_Level() - 1);
-				Buttons[id]->Unknown_98(font.Peek());
+				Buttons[id]->Set_Font_Style(font.Peek());
 			}
 		}
 		if (id < 4) {
@@ -128,7 +128,7 @@ void AvatarDialogClass::Unknown_54()
 	for (int j = 0; j < 6; j++) {
 		char name[32];
 		_snprintf(name, sizeof(name), "Talk%02d_TLI01A_AV", j);
-		Talk[j] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		Talk[j] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
 	Split = new FontSplitStringClass(Talk[0]->Font);
 	GadgetClass *gadget = new UIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()));
@@ -155,7 +155,7 @@ void AvatarDialogClass::Activate()
 				Buttons[i + 5]->RObj->Set_Hidden(true);
 			}
 		}
-		RefCountPtr<FontSys> reply = Create_Peek(Unknown_BE67C4->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
+		RefCountPtr<FontSys> reply = Create_Peek(TheFontManager->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
 		if (reply) {
 			reply->Set_Hidden(false);
 		}
@@ -222,7 +222,7 @@ void AvatarDialogClass::Select_Answer(int answer)
 		Buttons[i + 5]->Enable(false);
 		Buttons[i + 5]->RObj->Set_Hidden(true);
 	}
-	RefCountPtr<FontSys> reply = Create_Peek(Unknown_BE67C4->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> reply = Create_Peek(TheFontManager->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
 	if (reply) {
 		reply->Set_Hidden(true);
 	}
@@ -306,13 +306,13 @@ void AvatarDialogClass::Unknown_552FC0(AvatarDescriptionClass *desc)
 
 
 	int level = Buttons[4]->RObj->Get_Sort_Level() - 1;
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("NAME_TLI01A_AV", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("NAME_TLI01A_AV", InterfaceMesh->Peek_Object()));
 	FAIL_IF(!font) return;
 	std::string name;
 	(AvatarRObj.Peek())->Desc.Get_Full_Name(name);
 	font->Set_Sort_Level(level);
 	font->Change_Text(name.c_str(), 0);
-	font = Create_Peek(Unknown_BE67C4->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
+	font = Create_Peek(TheFontManager->Get_Style("Reply_TLI01A_AV", InterfaceMesh->Peek_Object()));
 
 
 

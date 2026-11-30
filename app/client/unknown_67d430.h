@@ -22,11 +22,11 @@ struct Unknown67D430EntryStruct  // NAME 1: neutral (D10): 0x14 bytes, a message
 	std::string Text;  // +0x04  // NAME 2: 0x67D780's second argument
 };
 
-class Unknown67D430Class  // NAME 1: neutral (D10): 0x70 bytes
+class ChatHistoryClass  // NAME 3 agree qwen+sonnet; was Unknown67D430Class: neutral (D10): 0x70 bytes
 {
 public:
-	Unknown67D430Class(unsigned int capacity);
-	~Unknown67D430Class();
+	ChatHistoryClass(unsigned int capacity);
+	~ChatHistoryClass();
 
 	void Unknown_67D660(int level);  // NAME 1 [Unknown_67D660, level]: neutral (D10): each type's colour from the level count
 	Unknown67D430EntryStruct &Unknown_67D780(int type, const std::string &text);  // NAME 1 [Unknown_67D780, type, text]: neutral (D10): adds a message

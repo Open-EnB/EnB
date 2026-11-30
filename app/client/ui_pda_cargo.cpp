@@ -26,7 +26,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as eff_o.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as pdaint.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -87,7 +87,7 @@ UIPdaCargoClass::UIPdaCargoClass(SpaceClientClass *client, PDAInterface *pda) :
 // 0x5CFCE0
 UIPdaCargoClass::~UIPdaCargoClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_pdainv.ini");
 	Slider = NULL;
 }
@@ -116,7 +116,7 @@ void UIPdaCargoClass::Unknown_54()
 	UIInvClass::Unknown_54();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
+	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
 	bool made = Unknown_C4(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
@@ -149,15 +149,15 @@ void UIPdaCargoClass::Unknown_54()
 	}
 
 	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
-	Filter->Unknown_5417D0(this);
+	Filter->Set_Parent(this);
 	Filter->Unknown_54();
 	Filter->Add_Items(CargoFilterNames);
-	Filter->Select_Text(FilterName.c_str());
+	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
 	Unknown_62F620(FilterName.c_str());
 
-	FontSys *font = Unknown_BE67C4->Get_Style("Vault_inv", InterfaceMesh.Peek());
+	FontSys *font = TheFontManager->Get_Style("Vault_inv", InterfaceMesh.Peek());
 
 
 
@@ -165,7 +165,7 @@ void UIPdaCargoClass::Unknown_54()
 
 
 	G_ASSERT(font);
-	Buttons5[0]->Unknown_98(font);
+	Buttons5[0]->Set_Font_Style(font);
 
 	Slider = new GadgetInvSlider(this, NULL);
 	Slider->Set_Sort_Order(first);
@@ -304,7 +304,7 @@ void UIPdaCargoClass::Unknown_5D0A50(bool all)
 	}
 	if (!all && !field) return;
 	if (field) money = field->Value;
-	FontSys *font = Unknown_BE67C4->Get_Style("Credits", InterfaceMesh.Peek());
+	FontSys *font = TheFontManager->Get_Style("Credits", InterfaceMesh.Peek());
 	if (font) {
 		std::string text = "Credits: ";
 		text += money.Amount_As_Text(true);

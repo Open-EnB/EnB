@@ -13,7 +13,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
 
@@ -142,9 +142,9 @@ void UIRadioJoinClass::Unknown_5EB0B0(RefCountPtr<FontSys> font, const char *tex
 // 0x5EB140
 void UIRadioJoinClass::Unknown_5EB140()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> wrap = Create_Peek(Unknown_BE67C4->Get_Style("WRAP_TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> wrap = Create_Peek(TheFontManager->Get_Style("WRAP_TITLE01_Cht03", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
 			Unknown_5EB0B0(title, "Join Private Channel");

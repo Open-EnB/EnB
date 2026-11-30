@@ -16,7 +16,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as dynamic_window_background.cpp
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10)
 
 
@@ -36,9 +36,9 @@ ChatPanelUIBase::~ChatPanelUIBase()
 	if (MovableBackGadget != NULL) {
 		GadgetClass::Get_Signal_Map().disconnect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved, MovableUIBackGadgetMoved());
 	}
-	const char *name = IniName.c_str();
+	const char *name = FontIniName.c_str();
 	if (name != NULL) {
-		Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+		TheFontManager->Remove(InterfaceMesh.Peek());
 		Unknown_BE67BC->Unload(name);
 	}
 	if (InterfaceMesh->Get_Container() != NULL) {
@@ -99,8 +99,8 @@ ButtonGadgetClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, co
 	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (text != NULL) {
-		FontSys *style = Unknown_BE67C4->Get_Style(text, InterfaceMesh.Peek());
-		gadget->Unknown_98(style);
+		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());
+		gadget->Set_Font_Style(style);
 	}
 	return(gadget);
 }
@@ -119,8 +119,8 @@ CheckBoxGadgetClass *ChatPanelUIBase::Add_Check_Button(int id, const char *bttn_
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	gadget->Set_Sort_Order(-1);
 	if (text != NULL) {
-		FontSys *style = Unknown_BE67C4->Get_Style(text, InterfaceMesh.Peek());
-		gadget->Unknown_98(style);
+		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());
+		gadget->Set_Font_Style(style);
 	}
 	return(gadget);
 }
@@ -164,9 +164,9 @@ bool ChatPanelUIBase::Load_Interface_Mesh(const char *name, const char *ini)
 		Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
 	}
 	if (ini != NULL) {
-		IniName = ini;
+		FontIniName = ini;
 		Unknown_BE67BC->Load(ini);
-		Unknown_BE67C4->Add(InterfaceMesh.Peek());
+		TheFontManager->Add(InterfaceMesh.Peek());
 	}
 	return(true);
 }

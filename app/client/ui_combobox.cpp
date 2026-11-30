@@ -22,10 +22,10 @@
 
 template<class T> inline T Unknown_Clamp(T val, T lo, T hi) { if (val < lo) return(lo); if (val > hi) return(hi); return(val); }	// 0x57BA10 (out of line for unsigned: 0x579DC0)  // NAME 1: neutral (D10): WWMath::Clamp_Int's form, unsigned (0x57A330's top row)
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
-UIComboBoxClass *Unknown_BE5BC4;	// NAME 1: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
+UIComboBoxClass *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
 
 // (the header's inline: the text field shows the selected item unless it shows a label)
-inline void UIComboBoxClass::Show_Selected() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
+inline void UIComboBoxClass::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
 
 void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (ro_funcs.cpp, cdecl: no N-patches on the model's meshes)  // NAME 1 [robj, on]: neutral
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
@@ -36,7 +36,7 @@ extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: 0xBE67BC (fontdatabase.h
 // 0x578120
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :
 	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, 5),
-	Hover(false),
+	IsHovered(false),
 	Selected(false),
 	Layer(layer),
 	Mesh(mesh),
@@ -50,7 +50,7 @@ UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, La
 // 0x578210
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width) :
 	UIMeshGadgetClass((RenderObjClass *)NULL, 5),
-	Hover(false),
+	IsHovered(false),
 	Selected(false),
 	Mesh(mesh),
 	Width(width),
@@ -93,16 +93,16 @@ bool UIComboBoxTextClass::Is_Over(float x, float y)
 		int px = (int)(x * 640.0f - 320.0f);
 		int py = (int)-(y * 480.0f - 240.0f);
 		if (px >= pos.X && px <= Width + pos.X && py >= pos.Y - height && py <= pos.Y + height) {
-			Hover = true;
+			IsHovered = true;
 		} else {
-			Hover = false;
+			IsHovered = false;
 		}
-		if ((!Selected || HoverOnly) && !Hover && strcmp(Text->Unknown_6D87D0(), "-send to:-") != 0) {
+		if ((!Selected || HoverOnly) && !IsHovered && strcmp(Text->Unknown_6D87D0(), "-send to:-") != 0) {
 			Text->Set_Has_Focus(false);
 		} else {
 			Text->Set_Has_Focus(true);
 		}
-		return(Hover);
+		return(IsHovered);
 	}
 	return(false);
 }
@@ -135,7 +135,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 	ToggleKey(toggle_key),
 	State(0),
 	RowsShown(0),
-	Arrow(NULL),
+	ArrowButton(NULL),
 	Slider(NULL),
 	TopItem(0),
 	Selected(0),
@@ -165,7 +165,7 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client
 	ToggleKey(toggle_key),
 	State(0),
 	RowsShown(0),
-	Arrow(NULL),
+	ArrowButton(NULL),
 	Slider(NULL),
 	TopItem(0),
 	Selected(0),
@@ -187,14 +187,14 @@ UIComboBoxClass::~UIComboBoxClass()
 	Model->Remove_Sub_Objects_From_Bone(AttachBone);
 	if (Slider) {
 		Slider->Attach(RefCountPtr<RenderObjClass>(), false, 0);
-		Unknown64.Unknown_687150(Slider);
+		Unknown64.Remove_Gadget(Slider);
 	}
 	while (Rows.size()) {
-		Unknown64.Unknown_687150(Rows.back());
+		Unknown64.Remove_Gadget(Rows.back());
 		Rows.pop_back();
 	}
-	Unknown64.Unknown_687150(Arrow);
-	Unknown64.Unknown_687150(TextField);
+	Unknown64.Remove_Gadget(ArrowButton);
+	Unknown64.Remove_Gadget(TextField);
 	WidthAnim = NULL;
 	DropAnim = NULL;
 	delete Anim;
@@ -202,7 +202,7 @@ UIComboBoxClass::~UIComboBoxClass()
 	Unknown_BE67BC->Unload("fc_combobox.ini");
 }
 
-// the Arrow registration reads the view through Get_View(): its inline expansion spends the budget so Style == "Combo01" calls compare(II PBD I) out of line as the client (&Style in ebx, the scale in ebp)
+// the ArrowButton registration reads the view through Get_View(): its inline expansion spends the budget so Style == "Combo01" calls compare(II PBD I) out of line as the client (&Style in ebx, the scale in ebp)
 // 0x5790C0: client NULL (the first constructor): the gadgets on Layer; else on an empty layer
 void UIComboBoxClass::Init(SpaceClientClass *client)
 {
@@ -258,13 +258,13 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 		Rows.push_back(row);
 	}
 	if (client) {
-		Arrow = new ButtonGadgetClass(Mesh, "ARROWBOX00", 5, 3);
+		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", 5, 3);
 	} else {
-		Arrow = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, 5, 3);
+		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, 5, 3);
 	}
-	Arrow->Set_Sort_Order(-2);
-	Unknown_496AE0(Arrow->RObj, false);
-	Unknown64.Unknown_6870E0(Arrow, 1, Get_View(), true, false);
+	ArrowButton->Set_Sort_Order(-2);
+	Unknown_496AE0(ArrowButton->RObj, false);
+	Unknown64.Unknown_6870E0(ArrowButton, 1, Get_View(), true, false);
 	Matrix3D left_tm = Mesh->Get_Bone_Transform("TEXTFIELD00");
 	int left = (int)left_tm.Get_X_Translation();
 	tm = Mesh->Get_Bone_Transform("TEXTFIELD02");
@@ -378,22 +378,22 @@ void UIComboBoxClass::Select(int index)
 		index = Items.size() - 1;
 	}
 	Selected = index;
-	Show_Selected();
+	Update_Text_Field();
 	Owner->Process_Input(SelectKey);
 }
 
 // 0x57AD50
-void UIComboBoxClass::Select_Text(const char *text)
+void UIComboBoxClass::Select_By_Text(const char *text)
 {
 	for (unsigned i = 0; i < Items.size(); i++) {
 		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
 			Selected = i;
-			Show_Selected();
+			Update_Text_Field();
 			return;
 		}
 	}
 	Selected = 0;
-	Show_Selected();
+	Update_Text_Field();
 }
 
 // 0x57A330
@@ -414,7 +414,7 @@ void UIComboBoxClass::Update_Drop_Down()
 				drop->Set_Hidden(1);
 				Rows[0]->Enable(false);
 				Rows[0]->Unknown_8C(true);
-				Unknown_BE5BC4 = NULL;
+				TheOpenComboBox = NULL;
 				if ((int)Items.size() > NumRows) {
 					Deactivate();
 					Slider->Unknown_66E3A0();
@@ -434,7 +434,7 @@ void UIComboBoxClass::Update_Drop_Down()
 			break;
 		case 1:
 			if (drop->Is_Hidden()) {
-				Unknown_BE5BC4 = this;
+				TheOpenComboBox = this;
 				Owner->Process_Input(ToggleKey);
 				Deactivate();
 				drop->Set_Hidden(0);
@@ -487,9 +487,9 @@ void UIComboBoxClass::Update_Drop_Down()
 // 0x57AE70
 void UIComboBoxClass::Toggle_Drop_Down()
 {
-	if (Unknown_BE5BC4 && Unknown_BE5BC4 != this) {
-		Unknown_BE5BC4->Close_Drop_Down();
-		Unknown_BE5BC4 = NULL;
+	if (TheOpenComboBox && TheOpenComboBox != this) {
+		TheOpenComboBox->Close_Drop_Down();
+		TheOpenComboBox = NULL;
 	}
 	switch (State) {
 		case 0:
@@ -517,7 +517,7 @@ void UIComboBoxClass::Add_Item(const char *text)
 	Items.size(); Items.size();	// dead reads (D272): they spend the nested budget, so the string's _Tidy goes out of line as in the client
 	if (Items.size() == 1) {
 		Selected = 0;
-		Show_Selected();
+		Update_Text_Field();
 	}
 }
 
@@ -553,8 +553,8 @@ void UIComboBoxClass::Scroll_To_Selected()
 // 0x57B3C0
 void UIComboBoxClass::Enable(bool on)
 {
-	if (Arrow) {
-		Arrow->Enable(on);
+	if (ArrowButton) {
+		ArrowButton->Enable(on);
 	}
 	if (TextField) {
 		TextField->Enable(on);
@@ -590,8 +590,8 @@ bool UIComboBoxClass::Has_Label()
 void UIComboBoxClass::Hide_Arrow(bool on)
 {
 	ArrowHidden = on;
-	Arrow->Enable(!on);
-	Arrow->Unknown_8C(on);
+	ArrowButton->Enable(!on);
+	ArrowButton->Unknown_8C(on);
 }
 
 // 0x57B5C0

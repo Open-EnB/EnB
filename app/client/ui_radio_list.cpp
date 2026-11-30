@@ -16,7 +16,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (the pointer's position)  // NAME 1 [x, y]: neutral
 
 // The buttons Unknown_54 makes: their models' names (0xB856CC)
@@ -63,7 +63,7 @@ void UIRadioListClass::Unknown_54()
 			Rows[i] = Add_Button(i + 5, name, NULL);
 			Rows[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_Cht02", i);
-			Texts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Texts[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		Unknown_5E8C20();
 		Slider = Add_Slider(0x0D, 0);
@@ -313,9 +313,9 @@ void UIRadioListClass::Unknown_5E8930()
 // 0x5E8C20
 void UIRadioListClass::Unknown_5E8C20()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button1 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON01_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> button2 = Create_Peek(Unknown_BE67C4->Get_Style("BUTTON02_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button1 = Create_Peek(TheFontManager->Get_Style("BUTTON01_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> button2 = Create_Peek(TheFontManager->Get_Style("BUTTON02_Cht02", Interface_Mesh()));	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
 			if (title) {

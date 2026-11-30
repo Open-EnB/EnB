@@ -19,7 +19,7 @@
 #include "ui_missn.h"
 #include "..\shared\auxdata\auxdata.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 #include "aux_roots.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -72,8 +72,8 @@ MissionInterface::~MissionInterface()
 {
 	REF_PTR_RELEASE(StandardBttnTexture);
 	REF_PTR_RELEASE(SelectedBttnTexture);
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown_BE67C4->Remove(DescriptionPanel);
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(DescriptionPanel);
 	Unknown_BE67BC->Unload("fa_TSI22A.ini");
 	REF_PTR_RELEASE(DescriptionPanel);
 	REF_PTR_RELEASE(UnknownC4);
@@ -124,8 +124,8 @@ void MissionInterface::Unknown_54()
 
 	DescriptionPanel->Set_Hidden(true);
 	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
-	Unknown_BE67C4->Add(DescriptionPanel);
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(DescriptionPanel);
 
 	for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
 		char name[32];
@@ -159,7 +159,7 @@ void MissionInterface::Unknown_54()
 	Unknown_5BB4F0(button);
 	forfeit->Release_Ref();
 	if (UnknownD8[4]->Is_Enabled()) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
@@ -237,7 +237,7 @@ void MissionInterface::Unknown_60()
 	}
 	if (!on) {
 		if (UnknownD8[4]->Is_Enabled() != false) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
@@ -245,7 +245,7 @@ void MissionInterface::Unknown_60()
 		}
 	} else {
 		if (UnknownD8[4]->Is_Enabled() != true) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(true);
 			if (font) {
 				font->Set_Hidden(false);
@@ -397,17 +397,17 @@ void MissionInterface::Unknown_5C5500(unsigned int cur_mission_idx)
 	FAIL_IF(cur_mission_idx >= MISSIONS_PER_PAGE) return;
 	char num_name[64];
 	sprintf(num_name, "%d_TSI22A", cur_mission_idx + 1);
-	FontSys *mission_num_font = Unknown_BE67C4->Get_Style(num_name, InterfaceMesh->Peek_Mesh_Object());
+	FontSys *mission_num_font = TheFontManager->Get_Style(num_name, InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!mission_num_font) return;
 	char title_name[64];
 	sprintf(title_name, "WRAP_Title%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *title_grp = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
+	ManagedFontClass *title_grp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!title_grp) return;
 	char desc_name[64];
 	sprintf(desc_name, "WRAP_DESC%02d_TSI22A", cur_mission_idx);
-	ManagedFontClass *textgrp = Unknown_BE67C4->Find(InterfaceMesh->Peek_Mesh_Object());
+	ManagedFontClass *textgrp = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 
 	FAIL_IF(!textgrp) return;
 
@@ -476,7 +476,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 	char name[64];
 	sprintf(name, "Time%02d_TSI22A", cur_mission_idx);
-	FontSys *time_font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
+	FontSys *time_font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 
 
 
@@ -518,7 +518,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		UnknownC4->Deactivate();
 	}
 	if (UnknownD8[4]->Is_Enabled()) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		UnknownD8[4]->Enable(false);
 		if (font) {
 			font->Set_Hidden(true);
@@ -583,7 +583,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		text += step;
 		text += "\n";
 	}
-	ManagedFontClass *grp = Unknown_BE67C4->Find(DescriptionPanel);
+	ManagedFontClass *grp = TheFontManager->Find(DescriptionPanel);
 	if (grp) {
 		Unknown_Strip_Tags(text);
 		grp->Unknown_6D0A70("WRAP_DESC_DETAIL_TSI22A", text.c_str());
@@ -602,14 +602,14 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		UnknownC0 = true;
 		label = "Forfeit";
 	}
-	FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+	FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 	if (label) {
 		if (font) {
 			font->Change_Text(label, 0);
 		}
 		if (!sclient->Unknown1298 || !sclient->Unknown1298->Active) {
 			if (UnknownD8[4]->Is_Enabled() != true) {
-				FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+				FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 				UnknownD8[4]->Enable(true);
 				if (font) {
 					font->Set_Hidden(false);
@@ -618,7 +618,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 		}
 	} else {
 		if (UnknownD8[4]->Is_Enabled()) {
-			FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 			UnknownD8[4]->Enable(false);
 			if (font) {
 				font->Set_Hidden(true);
@@ -704,7 +704,7 @@ void MissionInterface::Unknown_5C66D0()
 void MissionInterface::Unknown_5C68C0(bool arg)
 {
 	if (UnknownD8[4]->Is_Enabled() != arg) {
-		FontSys *font = Unknown_BE67C4->Get_Style("Forfeit_TSI22A", DescriptionPanel);
+		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
 		if (arg) {
 			UnknownD8[4]->Enable(true);
 			if (font) font->Set_Hidden(false);

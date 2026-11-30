@@ -39,7 +39,7 @@ public:
 	bool Unknown_65E3E0(int index);										// 0x65E3E0 (the same FAIL_IFs: quick message index inserted)  // NAME 5 [index]: the FAIL_IFs'
 	bool Insert_Position();												// 0x65E520 (the avatar's position inserted; 0x65DE90 inlines it)	// NAME 3 agree qwen+sonnet; was Unknown_65E520
 	bool Insert_Target_Position();												// 0x65E5E0 (the target's name and position inserted, or 'No target.')	// NAME 3 agree qwen+sonnet; was Unknown_65E5E0
-	void Unknown_65E7C0(bool reply);									// 0x65E7C0 (the chat window's slot +0xAC: activated, emptied; with reply only when 0x65E840 finds the target's owner)  // NAME 3 agree qwen+sonnet [reply]: what 0x744E70's argument means
+	void Unknown_65E7C0(bool is_reply);									// 0x65E7C0 (the chat window's slot +0xAC: activated, emptied; with reply only when 0x65E840 finds the target's owner)  // NAME 3 agree qwen+sonnet [is_reply]; was reply: what 0x744E70's argument means
 	bool Reply_To_Target();												// 0x65E840 (FAIL_IF '!sclient', '!chatpanel': a reply to the target's owner, its '[...]' cut)	// NAME 3 agree qwen+sonnet; was Unknown_65E840
 	void Unknown_65EBF0(char *print, int s_size, int &cursorpos, bool &insert);	// 0x65EBF0 (G_ASSERT 's_size > 10', 'print': the text to draw, no prompt)  // NAME 5 [print, s_size]: the asserts'; NAME 1 [cursorpos, insert]: what 0x571470 does with them
 

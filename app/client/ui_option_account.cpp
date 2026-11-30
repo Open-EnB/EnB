@@ -10,7 +10,7 @@
 #include "control_keys_manager.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB82B7C / 0xB82B88)
 static const char *Unknown_B82B7C[2] = { "exit", "ok" };	// NAME 1: neutral (D10)
@@ -101,9 +101,9 @@ bool UIOptionAccountClass::Process_Input(int key)
 void UIOptionAccountClass::Unknown_5C8B90()
 {
 	if (Mode == 1) {
-		RefCountPtr<FontSys> title = Unknown_BE67C4->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 1: neutral (D10)
 		title->Change_Text("Screen Resolution Info", 0);
-		ManagedFontClass *font = Unknown_BE67C4->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
+		ManagedFontClass *font = TheFontManager->Find(InterfaceMesh.Peek());	// NAME 1: neutral (D10)
 		font->Unknown_6D0A70("WRAP_message_opt05a", "Please exit the game and run EBConfig.exe to reconfigure the resolution settings for the game.");
 	}
 }

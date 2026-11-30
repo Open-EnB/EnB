@@ -11,25 +11,25 @@
 extern unsigned int Unknown_BE5F34;		// 0xBE5F34 (gadget.cpp's: the event mask; 0x10 for slot +0x68's keys 0x65 / 0x66)  // NAME 1: neutral (D10)
 
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl: effect.ini's ResetMappers)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: what the helpers pass
-static const char *Unknown_B7D938[] = { "tsi05f", "tsi05d", "tsi05e" };	// 0xB7D938 (the kinds' models: slot +0x98's names, the animations '<model>.<model>-1' / '-2')  // NAME 1: neutral (D10)
+static const char *ModelNames[] = { "tsi05f", "tsi05d", "tsi05e" };	// 0xB7D938 (the kinds' models: slot +0x98's names, the animations '<model>.<model>-1' / '-2')  // NAME 3 agree qwen+sonnet; was Unknown_B7D938: neutral (D10)
 
 // 0x571F00
-ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, Unknown67D430Class *history, ChatGadgetClass *edit, int kind) :
+ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit, int kind) :
 	ChatWindowInterface(client, history, edit),
-	UnknownE8(kind),
+	Kind(kind),
 	UnknownEC(NULL),
-	Unknown118(kind == 2),
-	Unknown11C(NULL)
+	IsHorizontal(kind == 2),
+	OptionPrefix(NULL)
 {
-	switch (UnknownE8) {
+	switch (Kind) {
 		case 0:
-			Unknown11C = "ChatWinSplit_None";
+			OptionPrefix = "ChatWinSplit_None";
 			break;
 		case 1:
-			Unknown11C = "ChatWinSplit_Vert";
+			OptionPrefix = "ChatWinSplit_Vert";
 			break;
 		case 2:
-			Unknown11C = "ChatWinSplit_Horz";
+			OptionPrefix = "ChatWinSplit_Horz";
 			break;
 	}
 }
@@ -79,27 +79,27 @@ ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, Unk
 // 0x572040  // NOT EXACT: register-only (D11, residue 3): the second Remove_Anim_Combo_Data argument loads into eax after this; the client's into ecx, pushed before this is loaded
 ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
-	std::string name; name = Unknown11C;
+	std::string name; name = OptionPrefix;
 	name += "Size";
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int(name.c_str());
 	if (option) {
-		option->Value = UnknownF0.Unknown08;
+		option->Value = SizeHandle.Unknown08;
 	} else {
 		G_ASSERT(false);
 	}
 
-	name = Unknown11C;
+	name = OptionPrefix;
 	name += "Split";
 	option = OptionManagerClass::Instance->Find_Int(name.c_str());
 	if (option) {
-		option->Value = Unknown104.Unknown08;
+		option->Value = SplitHandle.Unknown08;
 	} else {
 		G_ASSERT(false);
 	}
 	if (UnknownEC) {
-		HAnimComboDataClass *size = UnknownF0.Unknown00;
+		HAnimComboDataClass *size = SizeHandle.AnimData;
 		UnknownEC->Remove_Anim_Combo_Data(size);
-		HAnimComboDataClass *split = Unknown104.Unknown00;
+		HAnimComboDataClass *split = SplitHandle.AnimData;
 		UnknownEC->Remove_Anim_Combo_Data(split);
 	}
 	delete UnknownEC;
@@ -114,77 +114,77 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 // 0x5723B0
 void ChatWindowSplitInterface::Unknown_54()
 {
-	if (!Load_Interface_Mesh(Unknown_B7D938[UnknownE8], NULL)) return;
+	if (!Load_Interface_Mesh(ModelNames[Kind], NULL)) return;
 	ChatWindowInterface::Unknown_54();
 
 	UnknownEC = new HAnimComboClass;
-	Unknown104.Unknown00 = new HAnimComboDataClass(true);
-	UnknownF0.Unknown00 = new HAnimComboDataClass(true);
+	SplitHandle.AnimData = new HAnimComboDataClass(true);
+	SizeHandle.AnimData = new HAnimComboDataClass(true);
 
-	std::string name(Unknown_B7D938[UnknownE8]);
+	std::string name(ModelNames[Kind]);
 	name += '.';
-	name += Unknown_B7D938[UnknownE8];
+	name += ModelNames[Kind];
 	name += "-1";
 	HAnimClass *anim = WW3DAssetManager::Get_Instance()->Get_HAnim(name.c_str());
 	G_ASSERT(anim);
-	UnknownF0.Unknown00->Give_HAnim(anim);
+	SizeHandle.AnimData->Give_HAnim(anim);
 
 
 
 	name[name.length() - 1] = '2';
 	anim = WW3DAssetManager::Get_Instance()->Get_HAnim(name.c_str());
 	G_ASSERT(anim);
-	Unknown104.Unknown00->Give_HAnim(anim);
+	SplitHandle.AnimData->Give_HAnim(anim);
 
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("GIZMO_HORIZ01"));
 	Unknown_496AE0(robj.Peek(), 0);
-	UnknownF0.Unknown04 = new ResizeGadget(robj);
-	GadgetClass::Set_Tooltip(UnknownF0.Unknown04, "UI_CHAT_WINDOW_SPLIT", "Resize");
-	Unknown64.Unknown_6870E0(UnknownF0.Unknown04, 0x65, View, 1, 1);
+	SizeHandle.Gadget = new ResizeGadget(robj);
+	GadgetClass::Set_Tooltip(SizeHandle.Gadget, "UI_CHAT_WINDOW_SPLIT", "Resize");
+	Unknown64.Unknown_6870E0(SizeHandle.Gadget, 0x65, View, 1, 1);
 
-	if (UnknownE8) {
+	if (Kind) {
 		robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("GIZMO_HORIZ"));
 		Unknown_496AE0(robj.Peek(), 0);
 	} else {
 		robj = NULL;
 	}
-	Unknown104.Unknown04 = new ResizeGadget(robj);
-	GadgetClass::Set_Tooltip(Unknown104.Unknown04, "UI_CHAT_WINDOW_SPLIT", Unknown11C);
-	Unknown64.Unknown_6870E0(Unknown104.Unknown04, 0x66, View, 1, 1);
+	SplitHandle.Gadget = new ResizeGadget(robj);
+	GadgetClass::Set_Tooltip(SplitHandle.Gadget, "UI_CHAT_WINDOW_SPLIT", OptionPrefix);
+	Unknown64.Unknown_6870E0(SplitHandle.Gadget, 0x66, View, 1, 1);
 
-	UnknownF0.Unknown00->Build_Active_Pivot_Map();
-	Unknown104.Unknown00->Build_Active_Pivot_Map();
-	UnknownF0.Unknown10 = (UnknownF0.Unknown00->Peek_HAnim()->Get_Num_Frames() > 360) ? 360 : UnknownF0.Unknown00->Peek_HAnim()->Get_Num_Frames();
-	Unknown104.Unknown10 = Unknown104.Unknown00->Peek_HAnim()->Get_Num_Frames();
+	SizeHandle.AnimData->Build_Active_Pivot_Map();
+	SplitHandle.AnimData->Build_Active_Pivot_Map();
+	SizeHandle.Unknown10 = (SizeHandle.AnimData->Peek_HAnim()->Get_Num_Frames() > 360) ? 360 : SizeHandle.AnimData->Peek_HAnim()->Get_Num_Frames();
+	SplitHandle.Unknown10 = SplitHandle.AnimData->Peek_HAnim()->Get_Num_Frames();
 	Unknown_5732A0(0, 0);
-	UnknownF0.Unknown04->Unknown_66BDA0();
-	Unknown104.Unknown04->Unknown_66BDA0();
+	SizeHandle.Gadget->Unknown_66BDA0();
+	SplitHandle.Gadget->Unknown_66BDA0();
 
-	switch (UnknownE8) {
+	switch (Kind) {
 		case 0:
-			UnknownF0.Unknown04->Set_Unknown78(0, UnknownF0.Unknown10 - 1);
+			SizeHandle.Gadget->Set_Unknown78(0, SizeHandle.Unknown10 - 1);
 			break;
 		case 1:
-			UnknownF0.Unknown04->Set_Unknown78(0, UnknownF0.Unknown10 - 1);
-			Unknown104.Unknown04->Set_Unknown70(Unknown104.Unknown10 * 0.1, 0);
-			Unknown104.Unknown04->Set_Unknown78(Unknown104.Unknown10 * 0.9, 0);
-			Unknown104.Unknown0C = Unknown104.Unknown10 * 0.9;
+			SizeHandle.Gadget->Set_Unknown78(0, SizeHandle.Unknown10 - 1);
+			SplitHandle.Gadget->Set_Min(SplitHandle.Unknown10 * 0.1, 0);
+			SplitHandle.Gadget->Set_Unknown78(SplitHandle.Unknown10 * 0.9, 0);
+			SplitHandle.Unknown0C = SplitHandle.Unknown10 * 0.9;
 			break;
 		case 2:
-			UnknownF0.Unknown04->Set_Unknown78(0, UnknownF0.Unknown10 - 1);
-			Unknown104.Unknown04->Set_Unknown78(0, Unknown104.Unknown10 - 1);
+			SizeHandle.Gadget->Set_Unknown78(0, SizeHandle.Unknown10 - 1);
+			SplitHandle.Gadget->Set_Unknown78(0, SplitHandle.Unknown10 - 1);
 			break;
 	}
 
 	std::string option;
-	option = Unknown11C;
+	option = OptionPrefix;
 	option += "Size";
 	int size = OptionManagerClass::Instance->Get_Int(option.c_str());
-	option = Unknown11C;
+	option = OptionPrefix;
 	option += "Split";
 	Unknown_5732A0(size, OptionManagerClass::Instance->Get_Int(option.c_str()));
-	int kind = (UnknownE8 != 0) + 1; Create_Windows(kind);	// a named local: the closing RefCountPtr Release_Ref then loads the vtable into eax as the client
+	int kind = (Kind != 0) + 1; Create_Windows(kind);	// a named local: the closing RefCountPtr Release_Ref then loads the vtable into eax as the client
 }
 
 
@@ -204,17 +204,17 @@ void ChatWindowSplitInterface::Deactivate()
 // 0x572E20
 void ChatWindowSplitInterface::Unknown_60()
 {
-	if (UnknownF0.Unknown04->Unknown88) {
-		Unknown_5732A0((int)UnknownF0.Unknown04->Unknown68.Y, Unknown104.Unknown08);
+	if (SizeHandle.Gadget->Unknown88) {
+		Unknown_5732A0((int)SizeHandle.Gadget->Unknown68.Y, SplitHandle.Unknown08);
 	}
-	if (Unknown104.Unknown04->Unknown88) {
-		switch (UnknownE8) {
+	if (SplitHandle.Gadget->Unknown88) {
+		switch (Kind) {
 			case 1:
-				Unknown_5732A0(UnknownF0.Unknown08, (int)Unknown104.Unknown04->Unknown68.X);
+				Unknown_5732A0(SizeHandle.Unknown08, (int)SplitHandle.Gadget->Unknown68.X);
 				break;
 			case 2: {
-				int split = (int)Unknown104.Unknown04->Unknown68.Y;
-				Unknown_5732A0(UnknownF0.Unknown08 - Unknown104.Unknown08 + split, split);
+				int split = (int)SplitHandle.Gadget->Unknown68.Y;
+				Unknown_5732A0(SizeHandle.Unknown08 - SplitHandle.Unknown08 + split, split);
 				break;
 			}
 		}
@@ -229,27 +229,27 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 	switch (key) {
 		case 0x65:
 			if (mask & 0x10) {
-				std::string name; name = Unknown11C;
+				std::string name; name = OptionPrefix;
 				name += "Size";
 				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());
-				if (UnknownF0.Unknown08 == def) {
-					Unknown_5732A0(UnknownF0.Unknown0C, Unknown104.Unknown08);
+				if (SizeHandle.Unknown08 == def) {
+					Unknown_5732A0(SizeHandle.Unknown0C, SplitHandle.Unknown08);
 				} else {
-					UnknownF0.Unknown0C = UnknownF0.Unknown08;
-					Unknown_5732A0(def, Unknown104.Unknown08);
+					SizeHandle.Unknown0C = SizeHandle.Unknown08;
+					Unknown_5732A0(def, SplitHandle.Unknown08);
 				}
 			}
 			break;
 		case 0x66:
 			if (mask & 0x10) {
-				std::string name; name.size(); name = Unknown11C;
+				std::string name; name.size(); name = OptionPrefix;
 				name += "Split";
 				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());
-				if (Unknown104.Unknown08 == def) {
-					Unknown_5732A0(UnknownF0.Unknown08, Unknown104.Unknown0C);
+				if (SplitHandle.Unknown08 == def) {
+					Unknown_5732A0(SizeHandle.Unknown08, SplitHandle.Unknown0C);
 				} else {
-					Unknown104.Unknown0C = Unknown104.Unknown08;
-					Unknown_5732A0(UnknownF0.Unknown08, def);
+					SplitHandle.Unknown0C = SplitHandle.Unknown08;
+					Unknown_5732A0(SizeHandle.Unknown08, def);
 				}
 			}
 			break;
@@ -263,12 +263,12 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 void ChatWindowSplitInterface::Unknown_A8()
 {
 	ChatWindowInterface::Unknown_A8();
-	if (UnknownE4) {
-		UnknownF0.Unknown04->Enable(false);
-		if (UnknownE8) Unknown104.Unknown04->Enable(false);
+	if (IsHidden) {
+		SizeHandle.Gadget->Enable(false);
+		if (Kind) SplitHandle.Gadget->Enable(false);
 	} else {
-		UnknownF0.Unknown04->Enable(true);
-		if (UnknownE8) Unknown104.Unknown04->Enable(true);
+		SizeHandle.Gadget->Enable(true);
+		if (Kind) SplitHandle.Gadget->Enable(true);
 	}
 }
 
@@ -329,23 +329,23 @@ void ChatWindowSplitInterface::Unknown_A8()
 void ChatWindowSplitInterface::Unknown_5732A0(unsigned int size, unsigned int split)
 {
 	FAIL_IF(!UnknownEC) return;
-	if (size >= UnknownF0.Unknown10) size = UnknownF0.Unknown10;
-	if (Unknown118) {
+	if (size >= SizeHandle.Unknown10) size = SizeHandle.Unknown10;
+	if (IsHorizontal) {
 		if (split >= size) split = size;
 	} else {
-		unsigned int max = Unknown104.Unknown10;
+		unsigned int max = SplitHandle.Unknown10;
 		if (split < max) max = split;
 		split = max;
 	}
-	if (UnknownF0.Unknown08 != size || Unknown104.Unknown08 != split) {
-		UnknownF0.Unknown08 = size;
-		Unknown104.Unknown08 = split;
+	if (SizeHandle.Unknown08 != size || SplitHandle.Unknown08 != split) {
+		SizeHandle.Unknown08 = size;
+		SplitHandle.Unknown08 = split;
 		UnknownEC->Reset();
-		UnknownF0.Unknown00->Set_Frame((float)UnknownF0.Unknown08);
-		UnknownEC->Append_Anim_Combo_Data(UnknownF0.Unknown00);
-		if (UnknownE8) {
-			Unknown104.Unknown00->Set_Frame((float)Unknown104.Unknown08);
-			UnknownEC->Append_Anim_Combo_Data(Unknown104.Unknown00);
+		SizeHandle.AnimData->Set_Frame((float)SizeHandle.Unknown08);
+		UnknownEC->Append_Anim_Combo_Data(SizeHandle.AnimData);
+		if (Kind) {
+			SplitHandle.AnimData->Set_Frame((float)SplitHandle.Unknown08);
+			UnknownEC->Append_Anim_Combo_Data(SplitHandle.AnimData);
 		}
 		InterfaceMesh->Set_Animation(UnknownEC);
 		InterfaceMesh->Update_Sub_Object_Transforms();
@@ -358,10 +358,10 @@ void ChatWindowSplitInterface::Unknown_5732A0(unsigned int size, unsigned int sp
 // 0x573430 (out of line for the destructor's unwinding; inline in 0x572040)
 inline ChatWinSplitResizeStruct::~ChatWinSplitResizeStruct()
 {
-	delete Unknown00;
-	Unknown00 = NULL;
-	GadgetClass::Destroy(Unknown04);
-	Unknown04 = NULL;
+	delete AnimData;
+	AnimData = NULL;
+	GadgetClass::Destroy(Gadget);
+	Gadget = NULL;
 }
 
 /*

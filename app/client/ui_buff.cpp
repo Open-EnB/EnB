@@ -43,7 +43,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE
 
 
 // 0x5608D0
-BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unknown5BB320Class(new UIMeshClass("TSI02A", 1), view, layer), UnknownAC(0)
+BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : Unknown5BB320Class(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)
 {
 	((int *)Unknown70)[1] = 2;	// InterfaceClass's +0x74 (typed only for intrface.cpp)
 	Unknown_BE67BC->Load("fc_buff.ini");
@@ -61,25 +61,25 @@ BuffInterface::~BuffInterface()
 // 0x560B30
 void BuffInterface::Activate()
 {
-	if (UnknownAC == 0) {
+	if (IsShown == 0) {
 		Unknown5BB320Class::Activate();
-		UnknownAC = 1;
+		IsShown = 1;
 	}
 }
 
 // 0x560B60
 void BuffInterface::Deactivate()
 {
-	if (UnknownAC == 1) {
+	if (IsShown == 1) {
 		Unknown5BB320Class::Deactivate();
-		UnknownAC = 0;
+		IsShown = 0;
 	}
 }
 
 // 0x560B90
 void BuffInterface::Unknown_60()
 {
-	Unknown_561030();
+	Update_Buffs();
 	Unknown5BB320Class::Unknown_60();
 }
 
@@ -98,7 +98,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)((ClientClass *)Client)->Unknown10BC))) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
-		Unknown_561B40(good);
+		Play_Buff_Sound(good);
 	}
 }
 
@@ -108,7 +108,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 
 // 0x560D20
-void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, int slot)
+void BuffInterface::Add_Buff(const char *type, const BuffDataClass &info, int slot)
 {
 
 
@@ -147,7 +147,7 @@ void BuffInterface::Unknown_560D20(const char *type, const BuffDataClass &info, 
 		Unknown_5BB4F0(BuffTable[slot]);
 		buff_obj->Release_Ref();
 		BuffTable[slot]->Unknown_666440(buffinfo->IsGoodBuff);
-		Unknown_561B40(buffinfo->IsGoodBuff);
+		Play_Buff_Sound(buffinfo->IsGoodBuff);
 	}
 	InterfaceClass::Activate();
 }
@@ -159,7 +159,7 @@ void BuffInterface::Remove_Buff(int slot)
 		InterfaceClass::Deactivate();
 		RenderObjClass *robj = BuffTable[slot]->Peek_Render_Obj();
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj);
-		Unknown64.Unknown_687150(BuffTable[slot]);
+		Unknown64.Remove_Gadget(BuffTable[slot]);
 		GadgetClass::Destroy(BuffTable[slot]);
 		BuffTable[slot] = NULL;
 		InterfaceClass::Activate();
@@ -185,7 +185,7 @@ void BuffInterface::Remove_Buff(int slot)
 void Unknown_42ECF0(float *x, float *y);				// 0x42ECF0 (the pointer's position, 0..1; as gadget.cpp declares it)  // NAME 1 [x, y]: neutral
 
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
-template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Unknown_Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 1: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
+template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
 // (the removal time a named local, its own slot as the client's; three dead Children.size() reads on the empty path: D272)
 static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 [Unknown_5615C0, info, buff]: neutral (D10)
@@ -213,14 +213,14 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 
 // 0x561030: the ship's BuffArray to the slots (a new buff made, a changed one updated, an emptied one taken off), then
 // each gadget's state, and the mesh's 'frame' hidden without buffs (slot +0x60)
-static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Unknown_560D20(type, info, slot); }	// NAME 1: neutral (D10)
-void BuffInterface::Unknown_561030()
+static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// NAME 1: neutral (D10)
+void BuffInterface::Update_Buffs()
 {
 	ClientObjectClass *avatar = ((ClientClass *)Client)->Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);
-		DeltaBuffsClass *field = Unknown_Find_Aux<DeltaBuffsClass>(avatar, "BuffArray");
+		DeltaBuffsClass *field = Find_Aux<DeltaBuffsClass>(avatar, "BuffArray");
 		DeltaBuffsClass *buffs = (field && field->Unknown70 > 1) ? field : NULL;
 
 
@@ -249,10 +249,10 @@ void BuffInterface::Unknown_561030()
 			if (BuffTable[i]) {
 				if (BuffTable[i]->Unknown_666470()) {
 					Remove_Buff(i);
-				} else if (!BuffTable[i]->Unknown84 && BuffTable[i]->Unknown64) {
-					View->Unknown30->Unknown_6AB8C0();
+				} else if (!BuffTable[i]->IsHovered && BuffTable[i]->Unknown64) {
+					View->Unknown30->Play_Hover_Sound();
 					BuffTable[i]->Unknown_6664E0(true);
-				} else if (BuffTable[i]->Unknown84 && !BuffTable[i]->Is_Over(x, y)) {
+				} else if (BuffTable[i]->IsHovered && !BuffTable[i]->Is_Over(x, y)) {
 					BuffTable[i]->Unknown_6664E0(false);
 				}
 				if (BuffTable[i]) {
@@ -270,7 +270,7 @@ void BuffInterface::Unknown_561030()
 }
 
 // 0x561B40
-void BuffInterface::Unknown_561B40(bool good)
+void BuffInterface::Play_Buff_Sound(bool good)
 {
 	if (good) {
 		SoundLibrary::Play_2D_Sound("click1c.wav", 2);

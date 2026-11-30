@@ -14,7 +14,7 @@
 #include "ui_missn.h"
 #include "ui_cinfo.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_avatar_cust.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -49,18 +49,18 @@ public:
 
 
 
-static const char *ButtonNames[CharacterInfoInterface::MAX_BUTTONS] = { "not used", "TSI15A.BUTTON00", "TSI15A.BUTTON01", "TSI15A.BUTTON02", "TSI15A.EXIT" };	// 0xB7DA4C  // NAME 1: neutral (D10)
-static const char *MenuNames[] = { "ATTRIBUTES_MENU", "MISSIONS_MENU", "FACTION_MENU", NULL };	// 0xB7DA60 (the tooltips of buttons 1..3 and the menu fonts)  // NAME 1: neutral (D10)
+static const char *ButtonNames[CharacterInfoInterface::MAX_BUTTONS] = { "not used", "TSI15A.BUTTON00", "TSI15A.BUTTON01", "TSI15A.BUTTON02", "TSI15A.EXIT" };	// 0xB7DA4C  // NAME 3 agree qwen+sonnet: neutral (D10)
+static const char *MenuNames[] = { "ATTRIBUTES_MENU", "MISSIONS_MENU", "FACTION_MENU", NULL };	// 0xB7DA60 (the tooltips of buttons 1..3 and the menu fonts)  // NAME 3 agree qwen+sonnet: neutral (D10)
 
 // 0x5734D0
 CharacterInfoInterface::CharacterInfoInterface(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("TSI15A", 2), client),
-	UnknownAC(0),
-	UnknownB0(1)
+	CurrentTab(0),
+	PendingTab(1)
 {
 	for (int i = 1; i < MAX_BUTTONS; i++) {
 		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, ButtonNames[i], 0x55, 3);
-		UnknownC4[i] = button;
+		Buttons[i] = button;
 		Unknown64.Unknown_6870E0(button, i, View, 1, 0);
 		Unknown_5BB4F0(button);
 		if (i == 4) {
@@ -84,17 +84,17 @@ CharacterInfoInterface::~CharacterInfoInterface()
 void CharacterInfoInterface::Unknown_54()
 {
 	InterfaceClass::Unknown_54();
-	UnknownB4 = Create_NEW(new AttributeSkillsInterface(Client->As_Space_Client()));
-	UnknownB4->Unknown_5417D0(this);
-	UnknownB4->Unknown_54();
-	UnknownB8 = Create_NEW(new MissionInterface(Client->As_Space_Client()));
-	UnknownB8->Unknown_5417D0(this);
-	UnknownB8->Unknown_54();
-	UnknownBC = Create_NEW(new FactionInterface(Client->As_Space_Client()));
-	UnknownBC->Unknown_5417D0(this);
-	UnknownBC->Unknown_54();
+	AttributesTab = Create_NEW(new AttributeSkillsInterface(Client->As_Space_Client()));
+	AttributesTab->Set_Parent(this);
+	AttributesTab->Unknown_54();
+	MissionTab = Create_NEW(new MissionInterface(Client->As_Space_Client()));
+	MissionTab->Set_Parent(this);
+	MissionTab->Unknown_54();
+	FactionTab = Create_NEW(new FactionInterface(Client->As_Space_Client()));
+	FactionTab->Set_Parent(this);
+	FactionTab->Unknown_54();
 	UnknownC0 = Create_NEW(new BioInterface(Client->As_Space_Client()));
-	UnknownC0->Unknown_5417D0(this);
+	UnknownC0->Set_Parent(this);
 	UnknownC0->Unknown_54();
 }
 
@@ -102,9 +102,9 @@ void CharacterInfoInterface::Unknown_54()
 void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
 	Unknown5BB320Class::Unknown_7C(view, arg);
-	UnknownB4->Unknown_7C(view, false);
-	UnknownB8->Unknown_7C(view, false);
-	UnknownBC->Unknown_7C(view, false);
+	AttributesTab->Unknown_7C(view, false);
+	MissionTab->Unknown_7C(view, false);
+	FactionTab->Unknown_7C(view, false);
 	UnknownC0->Unknown_7C(view, false);
 }
 
@@ -113,9 +113,9 @@ void CharacterInfoInterface::Activate()
 {
 	if (!Active) {
 		Unknown5BB320Class::Activate();
-		Unknown_BE67C4->Add(InterfaceMesh->InterfaceMesh);
-		Unknown_573E80(UnknownB0);
-		UnknownC4[4]->Enable(true);
+		TheFontManager->Add(InterfaceMesh->InterfaceMesh);
+		Unknown_573E80(PendingTab);
+		Buttons[4]->Enable(true);
 	}
 }
 
@@ -123,9 +123,9 @@ void CharacterInfoInterface::Activate()
 void CharacterInfoInterface::Deactivate()
 {
 	if (Active) {
-		UnknownB0 = UnknownAC;
+		PendingTab = CurrentTab;
 		Unknown_573E80(0);
-		Unknown_BE67C4->Remove(InterfaceMesh->InterfaceMesh);
+		TheFontManager->Remove(InterfaceMesh->InterfaceMesh);
 		Unknown5BB320Class::Deactivate();
 	}
 }
@@ -149,7 +149,7 @@ bool CharacterInfoInterface::Process_Input(int key)
 	case 4:
 		SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 		{
-			SpaceClientClass *client = Client->As_Space_Client();
+			SpaceClientClass *client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet
 			client->PDAWindow->Unknown_695A00(2, 1);
 		}
 		return(true);
@@ -224,48 +224,48 @@ bool CharacterInfoInterface::Process_Input(int key)
 // The mesh through UIMeshClass::Peek_Mesh_Object() (the accessor ui_attrb_skill_panel.cpp's Get_Style calls use): the client loads the font manager into ecx before the mesh's +0x1C
 void CharacterInfoInterface::Unknown_573E80(int tab)
 {
-	if (tab == UnknownAC) {
+	if (tab == CurrentTab) {
 		return;
 	}
 	FontSys *font = NULL;
-	switch (UnknownAC) {
+	switch (CurrentTab) {
 	case 1:
-		UnknownB4->Deactivate();
-		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
+		AttributesTab->Deactivate();
+		font = TheFontManager->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		break;
 	case 2:
-		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
-		UnknownB8->Deactivate();
+		font = TheFontManager->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
+		MissionTab->Deactivate();
 		break;
 	case 3:
-		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
-		UnknownBC->Deactivate();
+		font = TheFontManager->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
+		FactionTab->Deactivate();
 		break;
 	}
 	if (font) {
 		font->Unknown301 = false;
 		font = NULL;
 	}
-	UnknownAC = tab;
+	CurrentTab = tab;
 	FAIL_IF(!Get_Client()) return;
-	SpaceClientClass *client = Get_Client()->As_Space_Client();
-	switch (UnknownAC) {
+	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
+	switch (CurrentTab) {
 	case 1:
-		UnknownB4->Activate();
-		font = Unknown_BE67C4->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
-		Unknown_5741A0();
+		AttributesTab->Activate();
+		font = TheFontManager->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
+		Update_Menu_Fonts();
 		client->Unknown_744560(4);
 		break;
 	case 2:
-		UnknownB8->Activate();
-		font = Unknown_BE67C4->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
-		Unknown_5741A0();
+		MissionTab->Activate();
+		font = TheFontManager->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
+		Update_Menu_Fonts();
 		client->Unknown_744560(5);
 		break;
 	case 3:
-		UnknownBC->Activate();
-		font = Unknown_BE67C4->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
-		Unknown_5741A0();
+		FactionTab->Activate();
+		font = TheFontManager->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
+		Update_Menu_Fonts();
 		client->Unknown_744560(6);
 		break;
 	}
@@ -276,14 +276,14 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 
 // 0x5741A0
 // The mesh through Peek_Mesh_Object() as 0x573E80's (this and the index then take the client's ebx / edi)
-void CharacterInfoInterface::Unknown_5741A0()
+void CharacterInfoInterface::Update_Menu_Fonts()
 {
 	for (int i = 0; i < 4; i++) {
 		const char *name = MenuNames[i];
 		if (name) {
-			FontSys *font = Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
+			FontSys *font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 			if (font) {
-				if (UnknownAC - 1 == i) {
+				if (CurrentTab - 1 == i) {
 					font->Unknown_6CE7D0(0);
 				} else {
 					font->Unknown_6CE7D0(1);
@@ -321,7 +321,7 @@ void CharacterInfoInterface::Unknown_5741A0()
 // 0x574220
 bool CharacterInfoInterface::Unknown_574220(int index)
 {
-	int tab;
+	int tab;	// NAME 3 agree qwen+sonnet
 	switch (index) {
 	case 0:
 		tab = 1;
@@ -337,9 +337,9 @@ bool CharacterInfoInterface::Unknown_574220(int index)
 		return(false);
 	}
 	if (Active) {
-		return(tab == UnknownAC);
+		return(tab == CurrentTab);
 	}
-	return(tab == UnknownB0);
+	return(tab == PendingTab);
 }
 
 
@@ -356,7 +356,7 @@ void CharacterInfoInterface::Unknown_5742B0(int index)
 	if (Unknown_574220(index)) {
 		return;
 	}
-	int tab;
+	int tab;	// NAME 3 agree qwen+sonnet
 	switch (index) {
 	case 0:
 		tab = 1;
@@ -374,7 +374,7 @@ void CharacterInfoInterface::Unknown_5742B0(int index)
 	if (Active) {
 		Unknown_573E80(tab);
 	} else {
-		UnknownB0 = tab;
+		PendingTab = tab;
 	}
 }
 

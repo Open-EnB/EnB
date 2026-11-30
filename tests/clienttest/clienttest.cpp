@@ -1730,7 +1730,7 @@ sint32 Wstring::getToken(int pos, char *delimiters, Wstring &token) const
 char *Wstring::get(void) const { static char empty[1]; return(str ? str : empty); }
 
 class FindMemberPacketClass;
-// (UIGroupFindClass::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through UIGroupOptClass::FindUI: the
+// (UIGroupFindClass::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through UIGroupOptClass::GroupFindWindow: the
 // test stops before a call would reach it with a fake window)
 static void *Find_Iface_Table[64];
 static double Find_90[0x100 / 8];

@@ -40,7 +40,7 @@ public:
 	void Unknown_56EC50();								// 0x56EC50 (the rows removed; uncalled out of line)
 	void Unknown_56EEB0();								// 0x56EEB0 (empty; no caller)
 	void Unknown_56EED0(std::list<std::string> &names, int arg);	// 0x56EED0 (the rows rebuilt unless open; the panel's 0x567540)  // NAME 1 [names, arg]: what 0x567540 passes
-	int Unknown_56EFB0();								// 0x56EFB0 (the row chosen (1-based), cleared; 0 for none; the panel's 0x567760)
+	int Get_Selected_Index();								// 0x56EFB0 (the row chosen (1-based), cleared; 0 for none; the panel's 0x567760)	// NAME 3 agree qwen+sonnet; was Unknown_56EFB0
 	int Unknown84;										// +0x84 (the row chosen: 0x56EE70)
 	RefCountPtr<DynamicWindowClass> Window;				// +0x88 (SYMBOL_CHAT_WINDOW)
 	RefCountPtr<DynamicWindowClass> Section;			// +0x8C (SYMBOL_CHAT_SECTION)

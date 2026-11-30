@@ -608,4 +608,4 @@ ManagedFontClass *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjCl
 */
 
 // The font manager WinMain makes (.bss 0xBE67C4, before fonttexture.cpp's 0xBE67C8)
-FontManagerClass *Unknown_BE67C4;  // NAME 1 [Unknown_BE67C4]: neutral (D10)
+FontManagerClass *TheFontManager;  // NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)

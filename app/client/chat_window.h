@@ -67,7 +67,7 @@ public:
 	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11
 	bool Resize_Fonts(unsigned int max_lines);  // 0x67F7F0  // NAME 3 agree qwen+sonnet [max_lines 3 agree]; was Unknown_67F7F0: neutral (D10)
 	void Unknown_67FC60();  // 0x67FC60 (FAIL_IF l.413, l.421)  // NAME 1: neutral (D10)
-	void Unknown_67FFD0();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 1: neutral (D10)
+	void Update();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 3 agree qwen+sonnet; was Unknown_67FFD0: neutral (D10)
 	void Set_Rect(const RectClass &rect);  // 0x6804E0: called with Rect  // NAME 3 agree qwen+sonnet [rect 2 builder]; was Unknown_6804E0: copied to Rect
 	int Get_Slider_Value() const { return Slider->UnknownD8; }  // NAME 2: reads the slider's floor of Value
 	void Unknown_680670();  // 0x680670  // NAME 1: neutral (D10)

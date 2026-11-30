@@ -2050,7 +2050,7 @@ bool IncapacitanceDetailsPacket::Process_Packet(void *instance)
 
 	FAIL_IF(!sclient) return(true);
 	sclient->CameraManager->Unknown_79B2B0(0x19);
-	sclient->MainView->Cpit->Unknown_584690(this);
+	sclient->MainView->Cpit->On_Incapacitance_Details(this);
 	return(true);
 }
 
@@ -2477,7 +2477,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "..\packets\pkfindmember.h"
 #include "..\packets\pkmessagechatstream.h"
 #include "..\packets\pktrade.h"
-// The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose FindUI is ui_groupfind.cpp's list
+// The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose GroupFindWindow is ui_groupfind.cpp's list
 #include "ui_groupopt.h"	// UIGroupOptClass (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's UIGroupFindClass (its 0x59A400 while it is active)
 
 
@@ -2619,7 +2619,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 		guild:
 			if (!stricmp(chan, "guild")) {
 				if (sclient->Unknown_728300() && sclient->ChatPanel && sclient->ChatPanel->UnknownE0 && sclient->ChatPanel->UnknownE0->Active) {
-					sclient->ChatPanel->UnknownE0->Unknown_81BF40();
+					sclient->ChatPanel->UnknownE0->Request_Member_List();
 				}
 			}
 			return(true);
@@ -2645,14 +2645,14 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			return(true);
 		case 21:
 			if (panel->UnknownDC) {
-				panel->UnknownDC->Unknown_5916B0(Get_Unknown54(), Get_Unknown64());
+				panel->UnknownDC->Add_Friend(Get_Unknown54(), Get_Unknown64());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is now friends with %s.", from, text);
 			sclient->Unknown_74D990(0, buffer, 0);
 			return(true);
 		case 22:
 			if (panel->UnknownDC) {
-				panel->UnknownDC->Unknown_591880(Get_Unknown54()); Unknown54.size(); Unknown54.size();
+				panel->UnknownDC->Remove_Friend(Get_Unknown54()); Unknown54.size(); Unknown54.size();
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", from, text);
 			sclient->Unknown_74D990(0, buffer, 0);
@@ -2819,8 +2819,8 @@ bool FindMemberPacketClass::Process_Packet(void *instance)
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
 	UIGroupOptClass *find = (UIGroupOptClass *)panel->Get_UnknownF8().Peek()->Unknown_90();
 	if (!find) return(true);
-	if (find->FindUI && find->FindUI->Is_Active()) {
-		find->FindUI->Unknown_59A400(this);
+	if (find->GroupFindWindow && find->GroupFindWindow->Is_Active()) {
+		find->GroupFindWindow->Unknown_59A400(this);
 	}
 	return(true);
 }
@@ -2978,14 +2978,14 @@ bool ClientChatErrorPacketClass::Process_Packet(void *instance)
 			case 5: _snprintf(buffer, sizeof(buffer), "Could not remove channel %s. (%s)", channel, error); break;
 			case 6:
 				if (Unknown0C == 12) {
-					panel->Unknown_567DF0(Unknown0C);
+					panel->On_Chat_Error(Unknown0C);
 				} else if (Unknown0C == 13) {
-					panel->Unknown_567DF0(Unknown0C);
+					panel->On_Chat_Error(Unknown0C);
 				} else if (Unknown0C == 10) {
-					panel->Unknown_567DF0(Unknown0C);
+					panel->On_Chat_Error(Unknown0C);
 					_snprintf(buffer, sizeof(buffer), "You have been banned from entering channel: %s", channel);
 				} else if (strnicmp(channel, "Sector", 6)) {
-					panel->Unknown_567DF0(2);
+					panel->On_Chat_Error(2);
 					_snprintf(buffer, sizeof(buffer), "Could not enter channel %s. (%s)", channel, error);
 				}
 				break;

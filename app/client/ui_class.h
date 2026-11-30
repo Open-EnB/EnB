@@ -27,7 +27,7 @@ public:
 	ClassSelectInterface(UIViewClass *view, LayerClass *layer);	// 0x574710 (charview.cpp's 0x679160, step 3)  // NAME 1 [view, layer]: neutral
 	virtual ~ClassSelectInterface();				// 0x575220 (0x5751F0 the deleting one)
 	virtual void Unknown_60();						// +0x60 0x5754E0 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 
 	void Unknown_577B80();							// 0x577B80
 	void Unknown_5779D0();							// 0x5779D0
@@ -35,7 +35,7 @@ public:
 	void Unknown_576270();							// 0x576270
 	void Unknown_576360();							// 0x576360 (0x5779D0 calls it)
 	void Unknown_5767F0();							// 0x5767F0 (0x5779D0 calls it)
-	void Unknown_576AC0();							// 0x576AC0 (Unknown_60: the planet and moons turned)
+	void Update_Planet_Rotation();							// 0x576AC0 (Unknown_60: the planet and moons turned)	// NAME 3 agree qwen+sonnet; was Unknown_576AC0
 	void Unknown_575D50();							// 0x575D50
 	void Unknown_577DA0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x577DA0  // NAME 1: neutral (D10); NAME 1 [sender]: neutral
 	void Unknown_575CD0();							// 0x575CD0 (Unknown_60 inlines it)
@@ -50,13 +50,13 @@ public:
 	void Unknown_Dialog(const char *name);			// inline (ui_class.cpp): the layer the constructor's four dialog calls go through (0x574710: _Grow out of line with no dead read)  // NAME 1: neutral (no client name; provisional placement: an inline of CharacterViewClass would do the same); NAME 1 [name]: 0x67C920's
 	CharacterViewClass *CharacterView;				// +0x84
 	LoginTaskClass *LoginTask;						// +0x88
-	int Unknown8C;									// +0x8C
+	int CurrentClassIndex;									// +0x8C	// NAME 3 agree qwen+sonnet; was Unknown8C
 	GadgetClass *Buttons[14];						// +0x90
 	RefCountPtr<RenderObjClass> Models[7];			// +0xC8
-	float UnknownE4;								// +0xE4 (20.0f)
-	float UnknownE8;								// +0xE8 (20.0f)
-	float UnknownEC;								// +0xEC (the planet turn's time left, 1.0f at its start: 0x5779D0, 0x576AC0)
-	float UnknownF0;								// +0xF0 (the moons' turn, 0.33 per second: 0x576AC0)
+	float CurrentPlanetAngle;								// +0xE4 (20.0f)	// NAME 3 agree qwen+sonnet; was UnknownE4
+	float TargetPlanetAngle;								// +0xE8 (20.0f)	// NAME 3 agree qwen+sonnet; was UnknownE8
+	float PlanetTurnTimeLeft;								// +0xEC (the planet turn's time left, 1.0f at its start: 0x5779D0, 0x576AC0)	// NAME 3 agree qwen+sonnet; was UnknownEC
+	float MoonAngle;								// +0xF0 (the moons' turn, 0.33 per second: 0x576AC0)	// NAME 3 agree qwen+sonnet; was UnknownF0
 	GadgetClass *SkillGadgets[8];					// +0xF4
 	std::vector<std::string> Descriptions;			// +0x114
 	std::vector<std::string> SkillDescriptions;		// +0x124

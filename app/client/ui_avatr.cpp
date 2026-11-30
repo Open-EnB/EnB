@@ -264,7 +264,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	/
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 // fontdatabase.h's FontStringFilesClass at 0xBE67BC (sclient.h declares the pointer), as ui_cpit.cpp does
 
 
@@ -530,7 +530,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	}
 	Unknown08C->Unknown_67B4F0(false);
 	Unknown_BE67BC->Load("fa_fe_avatar00.ini");
-	Unknown_BE67C4->Add(model.Peek());
+	TheFontManager->Add(model.Peek());
 
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
@@ -634,9 +634,9 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	}
 	Unknown094->Unknown_80();
 	Unknown094->Unknown_80C180();
-	Unknown64.Unknown_687150((GadgetClass *)Unknown094);
+	Unknown64.Remove_Gadget((GadgetClass *)Unknown094);
 	Unknown_559F30();
-	Unknown_BE67C4->Remove(Unknown08C->Peek_Model());
+	TheFontManager->Remove(Unknown08C->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
 	Unknown08C->Unknown_67A9B0(0);
 	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::Unknown_55C280;
@@ -932,7 +932,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					Unknown0D8[i - 16]->Enable(on);
 					Unknown0D8[i - 16]->Unknown_8C(!on);
 					if (UIAvatrParts[i].Text) {
-						FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
+						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 						if (text) text->Set_Hidden(!on);
 					}
 				}
@@ -952,7 +952,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 					Unknown0D8[2]->Unknown_8C(true);
 					Unknown0D8[3]->Enable(false);
 					Unknown0D8[3]->Unknown_8C(true);
-					FontSys *text = Unknown_BE67C4->Get_Style("beard_fe_avatar00", model.Peek());
+					FontSys *text = TheFontManager->Get_Style("beard_fe_avatar00", model.Peek());
 					if (text) text->Set_Hidden(true);
 				}
 			}
@@ -962,7 +962,7 @@ void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 				Unknown124[i - 35]->Enable(on);
 				Unknown124[i - 35]->Unknown_8C(!on);
 				if (UIAvatrParts[i].Text) {
-					FontSys *text = Unknown_BE67C4->Get_Style(UIAvatrParts[i].Text, model.Peek());
+					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 					if (text) text->Set_Hidden(!on);
 				}
 			}
@@ -1205,7 +1205,7 @@ void AvatarCreationInterface::Update_Gender_Text()
 {
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	FontSys *text = Unknown_BE67C4->Get_Style("male_fe_avatar00", model.Peek());
+	FontSys *text = TheFontManager->Get_Style("male_fe_avatar00", model.Peek());
 	if (Unknown08C->Peek_Unknown194()->Desc.Gender == 1) {
 		text->Change_Text("Gender: Female", 0);
 	} else {
@@ -1922,12 +1922,12 @@ void AvatarCreationInterface::Unknown_55BFB0()
 	int hbase = UIAvatrHeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int hrange = UIAvatrHeightRange[desc->Desc.Race * 2 + desc->Desc.Gender]; int inches = (int)((hrange * Unknown164.Y) + hbase);
 	char text[64];
 	_snprintf(text, 0x40, "%d lbs", lbs);
-	FontSys *weight = Unknown_BE67C4->Get_Style("weight_var_fe_avatar00", model.Peek());
+	FontSys *weight = TheFontManager->Get_Style("weight_var_fe_avatar00", model.Peek());
 	if (strcmp(text, *(const char **)((char *)weight + 0xFC)) != 0) {
 		weight->Change_Text(text, 0);
 	}
 	_snprintf(text, 0x40, "%d ft, %d inch", inches / 12, inches % 12);
-	FontSys *height = Unknown_BE67C4->Get_Style("height_var_fe_avatar00", model.Peek());
+	FontSys *height = TheFontManager->Get_Style("height_var_fe_avatar00", model.Peek());
 	if (strcmp(text, *(const char **)((char *)height + 0xFC)) != 0) {
 		height->Change_Text(text, 0);
 	}

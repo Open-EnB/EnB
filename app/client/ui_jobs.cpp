@@ -17,7 +17,7 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The client at InterfaceClass +0x40, as this file calls it (as ui_manu.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -73,7 +73,7 @@ UIJobsClass::UIJobsClass(SpaceClientClass *client) :
 	Unknown1EC[1] = 1;
 	Unknown1EC[2] = 2;
 	Unknown_BE67BC->Load("FA_JNEWS00.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_5A3930(NULL, NULL, NULL);
 }
 
@@ -100,7 +100,7 @@ UIJobsClass::~UIJobsClass()
 		Unknown0AC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 	Unknown0B0 = NULL;
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_JNEWS00.INI");
 }
 
@@ -116,8 +116,8 @@ void UIJobsClass::Unknown_54()
 			Unknown_5BB4F0(Unknown0F8[id]);
 		}
 		if (id == 10) {
-			RefCountPtr<FontSys> text = Create_Peek(Unknown_BE67C4->Get_Style("Accept_JNEWS00", InterfaceMesh->Peek_Object()));
-			Unknown0F8[10]->Unknown_98(text.Peek());
+			RefCountPtr<FontSys> text = Create_Peek(TheFontManager->Get_Style("Accept_JNEWS00", InterfaceMesh->Peek_Object()));
+			Unknown0F8[10]->Set_Font_Style(text.Peek());
 		}
 	}
 	char name[64];
@@ -127,13 +127,13 @@ void UIJobsClass::Unknown_54()
 		Unknown64.Unknown_6870E0(Unknown124[i], i + 12, View, 1, 0);
 		Unknown_5BB4F0(Unknown124[i]);
 		_snprintf(name, sizeof(name), "Type%02d_JNEWS00", i + 1);
-		Unknown14C[i].Type = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		Unknown14C[i].Type = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Level%02d_JNEWS00", i + 1);
-		Unknown14C[i].Level = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		Unknown14C[i].Level = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Sponsor%02d_JNEWS00", i + 1);
-		Unknown14C[i].Sponsor = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		Unknown14C[i].Sponsor = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 		_snprintf(name, sizeof(name), "Reward%02d_JNEWS00", i + 1);
-		Unknown14C[i].Reward = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Object()));
+		Unknown14C[i].Reward = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
 	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
@@ -376,7 +376,7 @@ void UIJobsClass::Unknown_5A2730(int row)
 // @0x5A2900
 void UIJobsClass::Unknown_5A2900(int index, bool show, const char *text)
 {
-	const char *name = Unknown_B807A8[index]; RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
+	const char *name = Unknown_B807A8[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);
@@ -578,7 +578,7 @@ void UIJobsClass::Unknown_5A3440(int category)
 			Unknown0F8[id]->Stop_Flashing();
 		}
 	}
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JNEWS00", InterfaceMesh->Peek_Mesh_Object()));
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE_JNEWS00", InterfaceMesh->Peek_Mesh_Object()));
 	switch (Unknown0D4) {
 		case 0:
 			title->Change_Text("COMBAT JOBS", 0);
@@ -623,19 +623,19 @@ void UIJobsClass::Unknown_5A3890()
 // @0x5A3930
 void UIJobsClass::Unknown_5A3930(const char *title, const char *detail, const char *item)
 {
-	RefCountPtr<FontSys> title_text = Create_Peek(Unknown_BE67C4->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> title_text = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	if (title && *title) {
 		title_text->Change_Text(title, 0);
 	} else {
 		title_text->Change_Text(" ", 0);
 	}
-	ManagedFontClass *font = Unknown_BE67C4->Find(InterfaceMesh->Peek_Object());
+	ManagedFontClass *font = TheFontManager->Find(InterfaceMesh->Peek_Object());
 	if (detail && *detail) {
 		font->Unknown_6D0A70("WRAP_DETAIL_JNEWS00", detail);
 	} else {
 		font->Unknown_6D0A70("WRAP_DETAIL_JNEWS00", " ");
 	}
-	RefCountPtr<FontSys> item_text = Create_Peek(Unknown_BE67C4->Get_Style("ITEM_NAME_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> item_text = Create_Peek(TheFontManager->Get_Style("ITEM_NAME_JNEWS00", InterfaceMesh->Peek_Object()));
 	if (item && *item) {
 		item_text->Change_Text(item, 0);
 	} else {
@@ -822,7 +822,7 @@ inline void UIJobsClass::Unknown_Remove_Job(int job_id)
 // @0x5A3FB0
 void UIJobsClass::Unknown_5A3FB0(JobAcceptReplyPacketClass *packet)
 {
-	RefCountPtr<FontSys> jobtitle = Create_Peek(Unknown_BE67C4->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
+	RefCountPtr<FontSys> jobtitle = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	FAIL_IF(!jobtitle) return;
 	Unknown0C4 = 0;
 	char buffer[128];

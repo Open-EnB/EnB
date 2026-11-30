@@ -16,7 +16,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (the pointer's position)  // NAME 1 [x, y]: neutral
 
 // The buttons Unknown_54 makes: their models' names, also their tooltips (0xB85344)
@@ -62,7 +62,7 @@ void UIRadioAdminClass::Unknown_54()
 			Rows[i] = Add_Button(i + 9, name, NULL);
 			Rows[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_Cht05", i);
-			Texts[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Texts[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0x11, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);

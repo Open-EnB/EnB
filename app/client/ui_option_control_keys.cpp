@@ -15,7 +15,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 #include "gd_key_press.h"
 
@@ -97,12 +97,12 @@ void UIOptionControlKeysClass::Unknown_54()
 			char name[64];
 			char bttn_name[64];
 			sprintf(name, "LABEL_TEXT%02d_tsi31a", lp);
-			KeyName[lp] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
+			KeyName[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 			sprintf(bttn_name, "Prime_Key%02d", lp);
 			sprintf(name, "PRIME_KEY%02d_tsi31a", lp);
 			Primary[lp] = Add_Button(lp + 15, bttn_name, name);
 			((Unknown_66B770Class *)Primary[lp])->Unknown60 |= 5;
-			HardCodedKey[lp] = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh.Peek()));
+			HardCodedKey[lp] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 			sprintf(bttn_name, "Alt_Key%02d", lp);
 			sprintf(name, "ALT_KEY%02d_tsi31a", lp);
 			Secondary[lp] = Add_Button(lp + 26, bttn_name, name);

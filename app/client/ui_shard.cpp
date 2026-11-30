@@ -26,8 +26,8 @@
 #include "local_interface_sort.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-extern FontManagerClass *Unknown_BE67C4;
-extern const int Unknown_B08C9C;					// 0xB08C9C (8: or'ed with textgadg.h's Unknown_B08CAC for the name's gadget)  // NAME 1: neutral (D10)			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;
+extern const int Unknown_B08C9C;					// 0xB08C9C (8: or'ed with textgadg.h's Unknown_B08CAC for the name's gadget)  // NAME 1: neutral (D10)			// NAME 1 [TheFontManager]: 0xBE67C4
 #include "..\shared\auth_product.h"
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_class.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -102,7 +102,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 		CharacterView->Unknown_67A8D0(0);
 	}
 	Unknown_BE67BC->Load("fa_fe02a.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
@@ -158,7 +158,7 @@ ShardInterface::~ShardInterface()
 		GadgetClass::Destroy(NameGadget);
 		NameGadget = NULL;
 	}
-	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe02a.ini");
 	CharacterView->Unknown_67A9B0(0);
 }
@@ -343,9 +343,9 @@ void ShardInterface::Unknown_616DA0()
 	if ((int)SortedGalaxies.size() <= Unknown8C) {
 		for (row = 0; row < 6; row++) {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			Buttons[row]->Stop_Flashing();
 			Buttons[row]->Unknown2C_0B = 0;
 		}
@@ -355,7 +355,7 @@ void ShardInterface::Unknown_616DA0()
 	row = 0;
 	for (int index = Unknown8C; index < (int)SortedGalaxies.size() && row < 6; row++, index++) {
 		sprintf(name, "Galaxy%02d_fe02a", row);
-		Unknown_BE67C4->Unknown_6D2500(name, SortedGalaxies[index].Name, model, 0);
+		TheFontManager->Unknown_6D2500(name, SortedGalaxies[index].Name, model, 0);
 		sprintf(name, "Pop%02d_fe02a", row);
 		float capacity = (float)(unsigned int)SortedGalaxies[index].Unknown58 * 0.9f;
 		if (capacity == 0.0f) {
@@ -367,7 +367,7 @@ void ShardInterface::Unknown_616DA0()
 		} else {
 			_snprintf(text, sizeof(text), "%.0f%% full", (double)full);
 		}
-		Unknown_BE67C4->Unknown_6D2500(name, text, model, 0);
+		TheFontManager->Unknown_6D2500(name, text, model, 0);
 		if (ShardSelection == row + Unknown8C) {
 			Buttons[row]->Start_Flashing(false, NULL);
 			Buttons[row]->Unknown2C_0B = 1;
@@ -380,9 +380,9 @@ void ShardInterface::Unknown_616DA0()
 		int count = 6 - row;
 		do {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			Unknown_BE67C4->Unknown_6D2500(name, Unknown_BDA908, model, 0);
+			TheFontManager->Unknown_6D2500(name, Unknown_BDA908, model, 0);
 			Buttons[row]->Stop_Flashing();
 			Buttons[row]->Unknown2C_0B = 0;
 			row++;
@@ -439,11 +439,11 @@ void ShardInterface::Enable_Buttons()
 	for (i = 0; i < 10; i++) {
 		if ((i != 6 || Unknown9E) && Buttons[i] != NULL) {
 			Buttons[i]->Enable(true);
-			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(1.0f);
+			TheFontManager->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(1.0f);
 		}
 	}
 	for (i = 0; i < 6; i++) {
-		FontSys *pop = Unknown_BE67C4->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
+		FontSys *pop = TheFontManager->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
 		if (Unknown8C + i >= (int)SortedGalaxies.size()) {
 			Buttons[i]->Enable(false);
 			pop->Set_Hidden(1);
@@ -461,7 +461,7 @@ void ShardInterface::Enable_Buttons()
 		return;
 	}
 	Buttons[8]->Enable(false);
-	Unknown_BE67C4->Get_Style("Accept_fe02a", CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+	TheFontManager->Get_Style("Accept_fe02a", CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
 }
 
 
@@ -472,11 +472,11 @@ void ShardInterface::Disable_Buttons()
 	for (i = 0; i < 10; i++) {
 		if (Buttons[i] != NULL) {
 			Buttons[i]->Enable(false);
-			Unknown_BE67C4->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+			TheFontManager->Get_Style(Unknown_B89048[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
 		}
 	}
 	for (i = 0; i < 6; i++) {
-		Unknown_BE67C4->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
+		TheFontManager->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model())->Unknown_Set_2FC(0.33f);
 	}
 	NameGadget->Text->Unknown_Set_2FC(0.33f);
 	for (i = 0; i < 2; i++) {
@@ -713,7 +713,7 @@ int ShardInterface::Unknown_617A10()
 void ShardInterface::Unknown_617AA0()
 {
 	Unknown9D = !Unknown9D;
-	FontSys *skip = Unknown_BE67C4->Get_Style("Skip_fe02a", CharacterView->Peek_Model());
+	FontSys *skip = TheFontManager->Get_Style("Skip_fe02a", CharacterView->Peek_Model());
 	if (skip) {
 		if (Unknown9D) {
 			skip->Change_Text("Skipping Beginner Tutorial", 0);

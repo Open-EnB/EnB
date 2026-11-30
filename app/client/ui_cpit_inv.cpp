@@ -24,7 +24,7 @@ public:
 UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient, int kind) :
 	UIInvClass(sclient, kind),
 	Cpit(cpit),
-	UIMesh(NULL),
+	Mesh(NULL),
 	Unknown0D8(NULL),
 	Slider(NULL),
 	Unknown0E0(false),
@@ -35,8 +35,8 @@ UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient
 // @0x585210
 UICpitInvClass::~UICpitInvClass()
 {
-	delete UIMesh;
-	UIMesh = NULL;
+	delete Mesh;
+	Mesh = NULL;
 	Cpit = NULL;
 	Unknown0D8 = NULL;
 	Slider = NULL;
@@ -74,7 +74,7 @@ void UICpitInvClass::Activate()
 
 
 	FAIL_IF(!View) return;
-	UIMesh->Unknown_5B9290((SimpleSceneClass *)View->Unknown_50());
+	Mesh->Unknown_5B9290((SimpleSceneClass *)View->Unknown_50());
 	if (!Unknown0E0) {
 		Unknown_585840();
 	}
@@ -89,7 +89,7 @@ void UICpitInvClass::Deactivate()
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
-	UIMesh->Unknown_5B92B0();
+	Mesh->Unknown_5B92B0();
 	UIInvClass::Deactivate();
 }
 
@@ -97,11 +97,11 @@ void UICpitInvClass::Deactivate()
 void UICpitInvClass::Unknown_54()
 {
 	UIInvClass::Unknown_54();
-	UIMesh = new UIMeshClass("PSI09A", 1);
-	RefCountPtr<RenderObjClass> robj = Create_Peek(UIMesh->Peek_Object());
+	Mesh = new UIMeshClass("PSI09A", 1);
+	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
 	Unknown_C4(robj.Peek(), "PSI09A.s%02d", 8);
-	Unknown0D8 = new ButtonGadgetClass(UIMesh, "X_SPECIALS", 0x55, 3);
+	Unknown0D8 = new ButtonGadgetClass(Mesh, "X_SPECIALS", 0x55, 3);
 	GadgetClass::Set_Tooltip(Unknown0D8, "UI_CPIT", "X_SPECIALS");
 	Unknown64.Unknown_6870E0(Unknown0D8, 9, View, 1, 0);
 	Slider = new GadgetInvSlider(this, NULL);
@@ -129,9 +129,9 @@ bool UICpitInvClass::Process_Input(int key)
 // @0x5857C0
 void UICpitInvClass::Unknown_60()
 {
-	UIMesh->Process();
+	Mesh->Process();
 	if (Unknown0E1) {
-		if (UIMesh->Unknown_5BA320(0, !Unknown0E0)) {
+		if (Mesh->Unknown_5BA320(0, !Unknown0E0)) {
 			Slider->Unknown_66FD80(false);
 			Unknown0E1 = false;
 		}
@@ -142,13 +142,13 @@ void UICpitInvClass::Unknown_60()
 // @0x585840
 void UICpitInvClass::Unknown_585840()
 {
-	UIMesh->Unknown_5B9930(-1);
-	UIMesh->Unknown_5B9830();
+	Mesh->Unknown_5B9930(-1);
+	Mesh->Unknown_5B9830();
 	Unknown0E0 = !Unknown0E0;
 	if (Unknown0E0) {
-		UIMesh->Unknown_5B8EE0(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
+		Mesh->Unknown_5B8EE0(0, 0, "PSI09A.PSI09A-1", false, false, false, 0, -1);
 	} else {
-		UIMesh->Unknown_5B8EE0(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
+		Mesh->Unknown_5B8EE0(0, 1, "PSI09A.PSI09A-1", false, false, true, 0, -1);
 	}
 	Unknown0E1 = true;
 }

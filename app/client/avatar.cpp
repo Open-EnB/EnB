@@ -67,7 +67,7 @@ float Unknown_77B760(int first, int last)	// NAME 1 [Unknown_77B760, first, last
 
 // 0x77B7D0
 // 0..1 eased: a half cosine below 0.5, a half sine above (0x576AC0's planet turn, sbaseview 0x69ED80); interim placement (D137)
-float Unknown_77B7D0(float t)	// NAME 1 [Unknown_77B7D0, t]: neutral (D10)
+float Unknown_77B7D0(float t)	// NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 neutral]: neutral (D10)
 {
 	if (t >= 1.0f) {
 		t = 1.0f;

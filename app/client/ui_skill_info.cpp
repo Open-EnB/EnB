@@ -13,7 +13,7 @@
 #include "dynamic_window_class.h"
 #include "local_interface_sort.h"
 #include "..\shared\g_assert.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10), as inv_trade_render.cpp declares it
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10), as inv_trade_render.cpp declares it
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);				// 0x496AE0 (ro_funcs.cpp)
 bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);			// 0x495FD0 (ro_funcs.cpp)
 bool Unknown_496110(RenderObjClass *robj, float r, float g, float b);				// 0x496110 (ro_funcs.cpp)
@@ -97,7 +97,7 @@ bool UISkillInfoClass::Unknown_94()
 		if (ability->Unknown18 <= level) {
 			robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_right"));
 			Unknown_496AE0(robj.Peek(), false);
-			ManagedFontClass *font_group = Unknown_BE67C4->Add(robj);
+			ManagedFontClass *font_group = TheFontManager->Add(robj);
 
 
 
@@ -263,7 +263,7 @@ void UISkillInfoClass::Unknown_62CBB0()
 	Remove_All(true);
 	for (std::vector<UISkillInfoAbilityClass *>::iterator it = UnknownBC.begin(); it != UnknownBC.end(); ++it) {
 		UISkillInfoAbilityClass *ability = *it;
-		Unknown_BE67C4->Remove(ability->Robj.Peek());
+		TheFontManager->Remove(ability->Robj.Peek());
 		ability->Circle->Remove();
 		delete ability;
 	}

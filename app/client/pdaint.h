@@ -22,7 +22,7 @@ class CharacterInfoInterface;			// ui_cinfo.h's character window (0x5734D0)
 class StarmapInterface;		// ui_starmap.h's star map window (0x7C63D0)
 class PingInterface;			// ui_ping.h's ping window (0x5D7630)
 
-class UIExperienceClass;	// ui_experience.h's experience bars (0x58C450)
+class ExperienceBarsClass;	// ui_experience.h's experience bars (0x58C450)
 
 
 
@@ -81,7 +81,7 @@ public:
 	RefCountPtr<StarmapInterface> Starmap;				// +0xA8 (window 4; the main view's 0x512A00 calls its 0x7C8DB0)  // NAME 3 agree qwen+sonnet: its class's
 	RefCountPtr<InterfaceClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 2 builder: the assert's
 	RefCountPtr<InterfaceClass> PendingWindow;				// +0xB0 (the window asked for: Active on the next frame without a bridge request)	// NAME 3 agree qwen+sonnet; was UnknownB0
-	UIExperienceClass *Experience;						// +0xB4 (0x58C450)  // NAME 3 agree qwen+sonnet: its file's
+	ExperienceBarsClass *Experience;						// +0xB4 (0x58C450)  // NAME 3 agree qwen+sonnet: its file's
 	RefCountPtr<PingInterface> Ping;						// +0xB8 (the key 'Toggle Ping')  // NAME 2: its key's
 	bool UnknownBC;										// +0xBC (the keys taken; the constructor: true)
 };

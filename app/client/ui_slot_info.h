@@ -17,7 +17,7 @@ class SlotDataClass;
 
 // ui_slot_info.cpp's screen (0xB0 bytes; tables 0xAF814C / 0xAF8140 / 0xAF8134 / 0xAF811C; 0x630280 makes the
 // item examination window or 0x62B930's)
-class UISlotInfoClass : public UIDynamicWindowClass  // NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
+class UISlotInfoClass : public DynamicWindowInterfaceClass  // NAME 2 d24: class-from-file (D24) for app\Client\ui_slot_info.cpp
 {
 public:
 	UISlotInfoClass(LineDisplayClientClass *client, const char *name);						// 0x62FDF0 (flags 8)  // NAME 1 [client, name]: the base's

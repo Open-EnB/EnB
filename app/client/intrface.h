@@ -49,7 +49,7 @@ public:
 	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 [view]: what intrface.cpp passes
 #endif
 	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 [gadget, id, view, active, unknown]: the entry's members (stored as bytes)
-	void Unknown_687150(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 1 [gadget]: what ui_group.cpp passes
+	void Remove_Gadget(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_687150: what ui_group.cpp passes
 	SList<InterfaceGadgetEntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
 };
 
@@ -110,7 +110,7 @@ public:
 	virtual void Partial_Deactivate();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual void Unknown_84();																// 0x541690 (FAIL_IF '!PartialDeactivatedGadget', '!Active')
 	InterfaceStaticSortListClass *Get_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 3 agree qwen+sonnet; was Unknown_541800
-	void Unknown_5417D0(InterfaceClass *parent);											// 0x5417D0 (+0x78: the parent's, or this)  // NAME 1 [parent]: neutral
+	void Set_Parent(InterfaceClass *parent);											// 0x5417D0 (+0x78: the parent's, or this)  // NAME 3 agree qwen+sonnet [parent 1 neutral]; was Unknown_5417D0: neutral
 #ifdef __INTRFACE_MEMBERS
 	InterfaceClass(LineDisplayClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 3 agree qwen+sonnet [client]: the member's
 	void On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager);	// (not a slot: ControlKeysManager's KeysSavedEvent callback, FAIL_IF '!key_manager')  // NAME 3 agree qwen+sonnet [key_manager 2 builder, event 1 neutral]; was Unknown_541830: the FAIL_IF's / neutral

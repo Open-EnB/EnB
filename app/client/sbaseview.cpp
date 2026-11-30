@@ -36,7 +36,7 @@
 #include "unknown_761c80.h"	// Unknown761C80Class
 #include "ui_refinery.h"	// UIRefineryClass (+0x184, 0x69F8F0)
 #include "ui_analyze.h"	// UIAnalyzeClass (+0x188, 0x69F8F0: the dismantling window)
-float Unknown_77B7D0(float t);	// 0x77B7D0: an easing of 0..1 (0x69ED80)  // NAME 1 [Unknown_77B7D0, t]: neutral (D10)
+float Unknown_77B7D0(float t);	// 0x77B7D0: an easing of 0..1 (0x69ED80)  // NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 neutral]: neutral (D10)
 #include "sbase_info.h"	// StarbaseInfoClass (+0x1B4; LOUNGE_NPC 0x6A0FD0, 0x6A2120)
 #include "ui_avatar_cust.h"	// AvatarUI (+0x19C, 0x69F8F0)
 #include "render2d.h"	// SClient's Text (0x6A1180)

@@ -12,7 +12,7 @@
 #include "assetmgr.h"
 #include "ui_ptmis.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 
 
@@ -98,15 +98,15 @@ inline void UIPTMisClass::Unknown_Make_Rows()
 	int i = 0;
 	while (true) {
 		sprintf(name, "Mission%02d_PT_MIS", i);
-		FontSys *mission = Unknown_BE67C4->Get_Style(name, ListScreen);
+		FontSys *mission = TheFontManager->Get_Style(name, ListScreen);
 		if (!mission) break;
 		UIPTMisRowStruct *row = new UIPTMisRowStruct;
 		Unknown0B8.push_back(row);
 		row->Mission = mission;
 		sprintf(name, "Request%02d_PT_MIS", i);
-		row->Request = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Request = TheFontManager->Get_Style(name, ListScreen);
 		sprintf(name, "Payoutval%02d_PT_MIS", i);
-		row->Payout = Unknown_BE67C4->Get_Style(name, ListScreen);
+		row->Payout = TheFontManager->Get_Style(name, ListScreen);
 		i++;
 	}
 }
@@ -141,8 +141,8 @@ void UIPTMisClass::Activate()
 		InterfaceSortScopeClass sort(this);
 		ListScreen->Add(Layer.Peek_Scene());
 		DescScreen->Add(Layer.Peek_Scene());
-		Unknown_BE67C4->Add(ListScreen);
-		Unknown_BE67C4->Add(DescScreen);
+		TheFontManager->Add(ListScreen);
+		TheFontManager->Add(DescScreen);
 		Unknown_Make_Rows();
 		Unknown_Make_Buttons();
 		InterfaceClass::Activate();
@@ -154,8 +154,8 @@ void UIPTMisClass::Activate()
 void UIPTMisClass::Deactivate()
 {
 	if (Active) {
-		Unknown_BE67C4->Remove(ListScreen);
-		Unknown_BE67C4->Remove(DescScreen);
+		TheFontManager->Remove(ListScreen);
+		TheFontManager->Remove(DescScreen);
 		ListScreen->Remove();
 		DescScreen->Remove();
 		for (std::vector<UIPTMisRowStruct *>::iterator it = Unknown0B8.begin(); it != Unknown0B8.end(); it++) {
@@ -197,7 +197,7 @@ void UIPTMisClass::Unknown_5DF340(int index)
 			Unknown0C8 = index;
 			Unknown_5DF410();
 		}
-		ManagedFontClass *font = Unknown_BE67C4->Find(DescScreen);
+		ManagedFontClass *font = TheFontManager->Find(DescScreen);
 		if (Unknown0C8 <= -1) {
 			font->Unknown_6D0A70("WRAP_Mission_desc_PT_MIS", "Select Mission");
 		} else {

@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\unknown_4be9d0.h"	// 0x4BE9D0: a name turned into another
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
 extern const int Unknown_B08C9C;			// 0xB08C9C (8)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
@@ -39,13 +39,13 @@ UIPTradeCreditsClass::UIPTradeCreditsClass(SpaceClientClass *client, int a, int 
 		Unknown0B0[i] = NULL;
 	}
 	Unknown_BE67BC->Load("FA_TRADE01A.INI");
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 }
 
 // 0x649A00
 UIPTradeCreditsClass::~UIPTradeCreditsClass()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_TRADE01A.INI");
 }
 
@@ -164,7 +164,7 @@ const char *UIPTradeCreditsClass::Unknown_64A240()
 // 0x64A270
 void UIPTradeCreditsClass::Unknown_64A270(const char *text)
 {
-	FontSys *font = Unknown_BE67C4->Get_Style("TITLE01", InterfaceMesh->Peek_Mesh_Object());
+	FontSys *font = TheFontManager->Get_Style("TITLE01", InterfaceMesh->Peek_Mesh_Object());
 	if (font) {
 		font->Change_Text(text, 0);
 	}

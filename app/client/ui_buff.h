@@ -14,7 +14,7 @@ struct BuffDataClass;		// gd_buffgadg.h's buff values
 class BuffInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	enum { MAX_BUFFS = 15 };	// NAME 1: the ship's BuffArray's count (the loops' 15)
+	enum { MAX_BUFFS = 15 };	// NAME 3 agree qwen+sonnet: the ship's BuffArray's count (the loops' 15)
 
 	BuffInterface(UIViewClass *view, const LayerClass &layer);	// 0x5608D0 (0xEC bytes; slot 0x5609E0)  // NAME 1 [view, layer]: the base 0x5BB250's (0x50C690 passes the main view)
 	virtual ~BuffInterface();								// 0x560A10
@@ -23,12 +23,12 @@ public:
 	virtual void Unknown_60();							// 0x560B90 (0x561030, then the base's)
 
 	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 2 builder [slot]: the asserts' 'BuffTable[slot]'
-	void Unknown_560D20(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 1 [type, info]: neutral; NAME 2 builder [slot]: the asserts'
+	void Add_Buff(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 3 agree qwen+sonnet [type 1 neutral, info 1 neutral, slot 2 builder]; was Unknown_560D20: neutral / the asserts'
 	private: void Remove_Buff(int slot); public:						// 0x560FA0 (the slot's gadget taken off; inlined into the others)  // NAME 2 builder [slot]: the asserts'  // NAME 5: thunk order probable, binary.md 5.11
-	void Unknown_561B40(bool good);					// 0x561B40 (click1c.wav for a good buff, else cost.wav; inlined into the others)  // NAME 1 [good]: what it tells (BuffInfoClass::IsGoodBuff)
-	void Unknown_561030();								// 0x561030 (the ship's BuffArray to the slots; 'frame' hidden without buffs)
+	void Play_Buff_Sound(bool good);					// 0x561B40 (click1c.wav for a good buff, else cost.wav; inlined into the others)  // NAME 3 agree qwen+sonnet [good 1 neutral]; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff)
+	void Update_Buffs();								// 0x561030 (the ship's BuffArray to the slots; 'frame' hidden without buffs)	// NAME 3 agree qwen+sonnet; was Unknown_561030
 
-	int UnknownAC;										// +0xAC: 1 while slot +0x58 has run (slot +0x5C clears it)
+	int IsShown;										// +0xAC: 1 while slot +0x58 has run (slot +0x5C clears it)	// NAME 3 agree qwen+sonnet; was UnknownAC
 	BuffGadgetClass *BuffTable[MAX_BUFFS];			// +0xB0  // NAME 2 builder: the asserts' 'BuffTable[slot]'
 };
 

@@ -126,7 +126,7 @@ UISymbolChatClass::~UISymbolChatClass()
 	}
 	Unknown_64AF80();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -189,7 +189,7 @@ void UISymbolChatClass::Unknown_64AF80()
 {
 	for (std::vector<UISymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UISymbolChatOptionStruct *option = *it;
-		Unknown64.Unknown_687150(option->Gadget);
+		Unknown64.Remove_Gadget(option->Gadget);
 		delete option;
 	}
 	Options.clear();

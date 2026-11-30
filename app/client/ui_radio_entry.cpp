@@ -14,7 +14,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // The buttons Unknown_54 makes: their models' names (0xB853D0)
 static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
@@ -223,10 +223,10 @@ void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *te
 // 0x5E6BA0
 void UIRadioEntryClass::Unknown_5E6BA0()
 {
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> password = Create_Peek(Unknown_BE67C4->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	RefCountPtr<FontSys> verify = Create_Peek(Unknown_BE67C4->Get_Style("VARIFY_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> password = Create_Peek(TheFontManager->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> verify = Create_Peek(TheFontManager->Get_Style("VARIFY_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
 			Unknown_5E6B10(title, "Enter Password");
@@ -311,8 +311,8 @@ void UIRadioEntryClass::Unknown_5E70A0()
 		Closed = 1;
 		return;
 	}
-	RefCountPtr<FontSys> title = Create_Peek(Unknown_BE67C4->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = Unknown_BE67C4->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
+	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	if (PasswordGadget->Get_Text_Length() != 0) {
 		Unknown_5E6B10(title, "Passwords do not match");
 		font->Unknown_6D0A70("WRAP_MAIN_Cht04", "The passwords did not match. Please try re-entering them again.");

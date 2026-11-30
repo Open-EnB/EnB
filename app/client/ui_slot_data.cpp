@@ -132,7 +132,7 @@ static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// NAME 1:
 {
 	int count = Unknown_Button_Count(window);
 	for (int i = 0; i < count; i++) {
-		window->Unknown64.Unknown_687150((GadgetClass *)window->Buttons[i]);
+		window->Unknown64.Remove_Gadget((GadgetClass *)window->Buttons[i]);
 		GadgetClass::Destroy((GadgetClass *)window->Buttons[i]);
 		window->Buttons[i] = NULL;
 	}
@@ -662,7 +662,7 @@ void SlotDataInterface::Unknown_BC()
 {
 	int count = Buttons.size();
 	for (int i = 0; i < count; i++) {
-		Unknown64.Unknown_687150((GadgetClass *)Buttons[i]);
+		Unknown64.Remove_Gadget((GadgetClass *)Buttons[i]);
 		GadgetClass::Destroy((GadgetClass *)Buttons[i]);
 		Buttons[i] = NULL;
 	}

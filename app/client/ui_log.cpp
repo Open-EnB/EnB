@@ -39,7 +39,7 @@ static inline int Unknown_Character_ID()	// NAME 1: neutral (D10)
 }
 
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)
-std::string Unknown_8192C0(const char *format, ...);	// NAME 1: neutral (D10)
+std::string Format_String(const char *format, ...);	// NAME 3 agree qwen+sonnet; was Unknown_8192C0: neutral (D10)
 
 // The log book: a page of free text per character and page number, saved as player%d_log-%d.ini (0xCC bytes;
 // constructor 0x5AAE40 over ui_chat_panel_base.cpp's 0x56D280, destructor 0x5AAF60, tables 0xAF2A74 / 0xAF2A68 / 0xAF2A5C)
@@ -137,7 +137,7 @@ void UILogClass::Activate()
 {
 	Page = OptionManagerClass::Instance->Get_Int("Current_Log_Page");
 	Page = (Page >= 999) ? 999 : ((Page < 1) ? 1 : Page);
-	PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+	PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	Load_Page();
 	ChatPanelUIBase::Activate();
 }
@@ -167,7 +167,7 @@ void UILogClass::Unknown_60()
 		Save_Page();
 		int page = atoi(PageEntry->Get_Text());
 		Page = (page >= 999) ? 999 : ((page < 1) ? 1 : page);
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 		Load_Page();
 		Unknown0C9 = false;
 	}
@@ -230,7 +230,7 @@ void UILogClass::Next_Page()
 		Save_Page();
 		Page++;
 		Load_Page();
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	}
 }
 
@@ -245,7 +245,7 @@ void UILogClass::Previous_Page()
 		Save_Page();
 		Page--;
 		Load_Page();
-		PageEntry->Set_Text(Unknown_8192C0("%d", Page).c_str(), 0);
+		PageEntry->Set_Text(Format_String("%d", Page).c_str(), 0);
 	}
 }
 

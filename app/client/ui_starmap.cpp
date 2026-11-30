@@ -27,7 +27,7 @@
 #include "galaxy_map_pip.h"
 #include "ui_starmap.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 extern unsigned int Unknown_BE5F34;			// (gadget.cpp's: the event mask)
 extern KernelEventClass Unknown_BE5EB0;		// (gadget.cpp's: the last event)
 
@@ -77,9 +77,9 @@ public:
 	std::string Unknown_BC;								// +0xBC (the starbase's name)  // NAME 1: neutral (D10)
 };
 
-// (0x58B160 is ui_dynamicwindow.h's UIDynamicWindowClass::Add_Text, cdecl)
+// (0x58B160 is ui_dynamicwindow.h's DynamicWindowInterfaceClass::Add_Text, cdecl)
 
-inline void StarmapInterface::Unknown_Show_How_To(const RefCountPtr<UIDynamicWindowClass> &window, const Vector3 &position)
+inline void StarmapInterface::Unknown_Show_How_To(const RefCountPtr<DynamicWindowInterfaceClass> &window, const Vector3 &position)
 {
 	window->Unknown_58A580(Vector2(0.0f, 0.0f));
 	Vector2 size = window->MainWindow->Get_Size();
@@ -215,15 +215,15 @@ void StarmapInterface::Unknown_54()
 	MeshAnim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("tsi26a.tsi26a-1"));
 
 	FAIL_IF(!MeshAnim) return;
-	Unknown_BE67C4->Add(InterfaceMesh);
-	DestinationFont = Create_Peek(Unknown_BE67C4->Get_Style("DESTINATION_TSI26A", InterfaceMesh.Peek()));
-	SectorFont = Create_Peek(Unknown_BE67C4->Get_Style("SYSTEM_TSI26A", InterfaceMesh.Peek()));
-	SystemTitle = Create_Peek(Unknown_BE67C4->Get_Style("SYSTEM_TITLE_TSI26A", InterfaceMesh.Peek()));
-	SystemName = Create_Peek(Unknown_BE67C4->Get_Style("SYSTEM_NAME_TSI26A", InterfaceMesh.Peek()));
-	SectorTitle = Create_Peek(Unknown_BE67C4->Get_Style("SECTOR_TITLE_TSI26A", InterfaceMesh.Peek()));
-	SectorName = Create_Peek(Unknown_BE67C4->Get_Style("SECTOR_NAME_TSI26A", InterfaceMesh.Peek()));
-	StarbaseTitle = Create_Peek(Unknown_BE67C4->Get_Style("STARBASE_TITLE_TSI26A", InterfaceMesh.Peek()));
-	StarbaseName = Create_Peek(Unknown_BE67C4->Get_Style("STARBASE_NAME_TSI26A", InterfaceMesh.Peek()));
+	TheFontManager->Add(InterfaceMesh);
+	DestinationFont = Create_Peek(TheFontManager->Get_Style("DESTINATION_TSI26A", InterfaceMesh.Peek()));
+	SectorFont = Create_Peek(TheFontManager->Get_Style("SYSTEM_TSI26A", InterfaceMesh.Peek()));
+	SystemTitle = Create_Peek(TheFontManager->Get_Style("SYSTEM_TITLE_TSI26A", InterfaceMesh.Peek()));
+	SystemName = Create_Peek(TheFontManager->Get_Style("SYSTEM_NAME_TSI26A", InterfaceMesh.Peek()));
+	SectorTitle = Create_Peek(TheFontManager->Get_Style("SECTOR_TITLE_TSI26A", InterfaceMesh.Peek()));
+	SectorName = Create_Peek(TheFontManager->Get_Style("SECTOR_NAME_TSI26A", InterfaceMesh.Peek()));
+	StarbaseTitle = Create_Peek(TheFontManager->Get_Style("STARBASE_TITLE_TSI26A", InterfaceMesh.Peek()));
+	StarbaseName = Create_Peek(TheFontManager->Get_Style("STARBASE_NAME_TSI26A", InterfaceMesh.Peek()));
 
 
 
@@ -251,7 +251,7 @@ void StarmapInterface::Unknown_54()
 	}
 	Unknown64.Unknown_6870E0(new BoundedUIBackGadget(InterfaceMesh), 9, View, 1, 0);
 	Unknown_7C8E00(Get_Min_Frame());
-	HowToStarmap = Create_Get(new UIDynamicWindowClass(Client, "STARMAP_HOW_TO", 2));
+	HowToStarmap = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
 	HowToStarmap->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Starmap Click Controls:");
 	HowToStarmap->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click an object icon to select warp destination");
 	HowToStarmap->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click on map to center location");
@@ -261,7 +261,7 @@ void StarmapInterface::Unknown_54()
 	HowToStarmap->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
 	HowToStarmap->UnknownA8 = false;
 	HowToStarmap->Unknown_7C(View, false);
-	HowToGalaxyMap = Create_Get(new UIDynamicWindowClass(Client, "STARMAP_HOW_TO", 2));
+	HowToGalaxyMap = Create_Get(new DynamicWindowInterfaceClass(Client, "STARMAP_HOW_TO", 2));
 	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
 	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
 	HowToGalaxyMap->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click anywhere to zoom out from a location");

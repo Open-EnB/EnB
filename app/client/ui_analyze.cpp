@@ -36,7 +36,7 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	/
 
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // the PDA's window calls: sclient.h's PDAInterface 0x695780 (open window 'index') / 0x695A00 (close it)
 // and SpaceClientClass 0x744560 (slot +0x58 passes 0x19, slot +0x5C 0x1A)
@@ -186,7 +186,7 @@ void UIAnalyzeClass::Activate()
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
 		Unknown118 = sclient->PDAWindow->Unknown_695780(false);
-		Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown_545610();
 		Unknown0D0->Unknown_69DC40();
 		Unknown0D4->Activate();
@@ -221,7 +221,7 @@ void UIAnalyzeClass::Deactivate()
 		if (Unknown118) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
-		Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		Unknown5BB320Class::Deactivate();
 		sclient->Unknown_744560(0x1A);
 	}
@@ -479,7 +479,7 @@ bool UIAnalyzeClass::Process_Input(int key)
 // @0x544C50
 void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 {
-	int i = index; const char *name = Unknown_B7967C[i]; RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local (as ui_manu.cpp's 0x5B1AF0): the same code out of line, its inline copies in 0x5443F0 load the name first as the client's
+	int i = index; const char *name = Unknown_B7967C[i]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local (as ui_manu.cpp's 0x5B1AF0): the same code out of line, its inline copies in 0x5443F0 load the name first as the client's
 	FAIL_IF(!font) return;
 	font->Change_Text(text, 0);
 	font->Set_Hidden(!show);

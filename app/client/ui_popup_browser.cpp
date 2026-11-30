@@ -56,7 +56,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 }
 
 // The font manager (0xBE67C4), as ui_login.cpp's
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // Unknown_54's button: its model's name (0xB8463C) and its text (0xBE5D70: zero, nothing writes it)
 static const char *Unknown_B8463C[1] = { "exit_button" };	// NAME 1: neutral (D10)
@@ -81,7 +81,7 @@ void PopupBrowserInterface::Unknown_54()
 	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
 		ExitButton = Add_Button(1, Unknown_B8463C[0], Unknown_BE5D70[0]);
 		ExitButton->Set_First_Sort_Group(true);
-		RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("TITLE_JWEB01", Interface_Mesh()));	// NAME 1: neutral (D10)
 		FAIL_IF(!font) return;
 		font->Change_Text(Title.c_str(), 0);
 		UIBackGadget *back = Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)

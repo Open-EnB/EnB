@@ -18,7 +18,7 @@
 
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // gd_uimesh.cpp's button gadget (the screen's seven buttons)
 #include "gd_uimesh.h"
@@ -106,7 +106,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 	Model = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("end_screen00"));
 	Model->Add(Layer.Peek_Scene());
 	Unknown_BE67BC->Load("end_screen00.ini");
-	Unknown_BE67C4->Add(Model);
+	TheFontManager->Add(Model);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown_B846BC[i]) {
 			RefCountPtr<RenderObjClass> robj = Create_Get(Model->Get_Sub_Object_By_Name(Unknown_B846BC[i]));
@@ -123,7 +123,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 Unknown5DB670InterfaceClass::~Unknown5DB670InterfaceClass()
 {
 	Deactivate();
-	Unknown_BE67C4->Unknown_6D2310(Model);
+	TheFontManager->Unknown_6D2310(Model);
 	Unknown_BE67BC->Unload("end_screen00.ini");
 	Model = NULL;
 }
@@ -157,7 +157,7 @@ void Unknown5DB670InterfaceClass::Unknown_60()
 	}
 	char text[64];
 	_snprintf(text, 64, "Exit in %d sec", (int)(30.0f - Unknown0B4 + 0.5));
-	RefCountPtr<FontSys> style = Create_Peek(Unknown_BE67C4->Get_Style("EXIT_end_screen00", Model.Peek()));
+	RefCountPtr<FontSys> style = Create_Peek(TheFontManager->Get_Style("EXIT_end_screen00", Model.Peek()));
 	style->Change_Text(text, 0);
 }
 

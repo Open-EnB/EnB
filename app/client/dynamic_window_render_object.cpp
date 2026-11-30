@@ -4,7 +4,7 @@
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 
-void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);	// 0x496730 (ro_funcs.cpp, cdecl)  // NAME 1 [robj, sort_level, dec_if_match]: ui_cpit.cpp's
+void Unknown_496730(RenderObjClass *robj, int sort_level, bool dec_if_match);	// 0x496730 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, sort_level 1 neutral, dec_if_match 1 neutral]: ui_cpit.cpp's
 
 DynamicWindowRenderObjectClass::DynamicWindowRenderObjectClass(unsigned int flags) :
 	RenderObject(),

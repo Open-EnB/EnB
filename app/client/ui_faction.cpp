@@ -19,7 +19,7 @@
 #include "cfaction_database.h"
 #include "ui_faction.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 #include "..\shared\auth_product.h"
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_cinfo.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)
@@ -46,22 +46,22 @@ class Unknown58E210Class : public ButtonGadgetClass  // NAME 1: neutral (D10)
 public:
 	Unknown58E210Class(UIMeshClass *mesh, int index);	// 0x58E210 (FAIL_IFs '!uimesh' / '!robj' / '!sobj': 'HIGHLIGHT%02d', 'LOVE_BAR%02d', 'HATE_BAR%02d', 'NAME%02d_TSI30A')  // NAME 1 [mesh, index]: neutral
 	virtual ~Unknown58E210Class();						// 0x58E620 (deleting 0x58E5F0)
-	virtual void Enable(bool on);					// +0x40 0x58E6F0 (the gauges hidden when off, then the base's)  // NAME 1 [on]: GadgetClass's
-	void Unknown_58E740(const std::string &faction, float reaction);	// 0x58E740 (the faction's name, the reaction / 10000 on the two gauges)  // NAME 1 [faction, reaction]: neutral
+	virtual void Enable(bool on);					// +0x40 0x58E6F0 (the gauges hidden when off, then the base's)  // NAME 3 agree qwen+sonnet [on]: GadgetClass's
+	void Set_Faction(const std::string &faction, float reaction);	// 0x58E740 (the faction's name, the reaction / 10000 on the two gauges)  // NAME 3 agree qwen+sonnet [faction 1 neutral, reaction 1 neutral]; was Unknown_58E740: neutral
 
-	std::string Unknown64;								// +0x64 (the faction: what 0x58EFC0 takes)
-	GaugeGadgetClass *Unknown74;						// +0x74 ('LOVE_BAR%02d')
-	GaugeGadgetClass *Unknown78;						// +0x78 ('HATE_BAR%02d')
+	std::string FactionName;								// +0x64 (the faction: what 0x58EFC0 takes)	// NAME 3 agree qwen+sonnet; was Unknown64
+	GaugeGadgetClass *LoveBar;						// +0x74 ('LOVE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown74
+	GaugeGadgetClass *HateBar;						// +0x78 ('HATE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown78
 };
 // 0x58D080
 FactionInterface::FactionInterface(SpaceClientClass *client) :
 	Unknown5BB320Class(new UIMeshClass("tsi30a", 2), client),
-	UnknownBC(NULL),
+	Slider(NULL),
 	UnknownC0(0),
-	UnknownC4(-1)
+	SelectedFaction(-1)
 {
 	FactionDatabaseClass::Init();
-	memset(UnknownC8, 0, sizeof(UnknownC8));
+	memset(FactionButtons, 0, sizeof(FactionButtons));
 
 
 	Unknown_BE67BC->Load("fa_tsi30a.ini");
@@ -70,19 +70,19 @@ FactionInterface::FactionInterface(SpaceClientClass *client) :
 // 0x58D1E0
 FactionInterface::~FactionInterface()
 {
-	Unknown_BE67C4->Remove(InterfaceMesh->Peek_Mesh_Object());
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi30a.ini");
-	if (UnknownBC) {
-		UnknownBC->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
+	if (Slider) {
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
-	UnknownAC = NULL;
+	FactionPanel = NULL;
 	FactionDatabaseClass::Shutdown();
 }
 
 // 0x58D3C0
 void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
 {
-	UnknownAC->Unknown_7C(view, false);
+	FactionPanel->Unknown_7C(view, false);
 	Unknown5BB320Class::Unknown_7C(view, arg);
 }
 
@@ -119,16 +119,16 @@ void FactionInterface::Unknown_54()
 	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Mesh_Object());
 	FAIL_IF(!mesh) return;
 
-	UnknownAC = Create_NEW(new UIFactionPanelClass(Client->As_Space_Client()));
-	UnknownAC->Unknown_54();
+	FactionPanel = Create_NEW(new UIFactionPanelClass(Client->As_Space_Client()));
+	FactionPanel->Unknown_54();
 
-	Unknown_BE67C4->Add(InterfaceMesh->Peek_Mesh_Object());
-	UnknownB8 = Create_Peek(Unknown_BE67C4->Get_Style("AFFILIATED_TSI30A", InterfaceMesh->Peek_Mesh_Object()));
+	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
+	AffiliationFont = Create_Peek(TheFontManager->Get_Style("AFFILIATED_TSI30A", InterfaceMesh->Peek_Mesh_Object()));
 
 	Unknown58E210Class *button;
 	for (int i = 0; i < 6; i++) {
 		button = new Unknown58E210Class(InterfaceMesh, i);
-		UnknownC8[i] = button;
+		FactionButtons[i] = button;
 		Unknown64.Unknown_6870E0(button, i + 1, View, 1, 0);
 		Unknown_5BB4F0(button);
 	}
@@ -146,9 +146,9 @@ void FactionInterface::Unknown_54()
 	GadgetClass *gadget = new UIBackGadget(frame);
 	Unknown64.Unknown_6870E0(gadget, 9, View, 1, 0);
 
-	UnknownBC = new GadgetSlider(false);
-	UnknownBC->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
-	Unknown64.Unknown_6870E0(UnknownBC, 8, View, 1, 0);
+	Slider = new GadgetSlider(false);
+	Slider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	Unknown64.Unknown_6870E0(Slider, 8, View, 1, 0);
 
 	Initialize();
 }
@@ -170,7 +170,7 @@ void FactionInterface::Activate()
 void FactionInterface::Deactivate()
 {
 	if (Active) {
-		UnknownAC->Deactivate();
+		FactionPanel->Deactivate();
 		Unknown5BB320Class::Deactivate();
 	}
 }
@@ -193,7 +193,7 @@ bool FactionInterface::Process_Input(int key)
 {
 	if (key >= 1 && key <= 6) {
 		int index = key - 1;
-		if (index == UnknownC4) {
+		if (index == SelectedFaction) {
 			Unknown_Select(-1);
 		} else {
 			Unknown_Select(index);
@@ -203,7 +203,7 @@ bool FactionInterface::Process_Input(int key)
 	switch (key) {
 		case 8:
 			{
-				int value = UnknownBC->Value;
+				int value = Slider->Value;
 				if (UnknownC0 != value) {
 					UnknownC0 = value;
 					Unknown_58DC20(true);
@@ -245,7 +245,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	}
 	if (!reputation) return;
 
-	const char *affiliation = reputation->Affiliation.Get(); UnknownB8->Change_Text(affiliation, 0);	// NAME 2 [affiliation]: what it holds
+	const char *affiliation = reputation->Affiliation.Get(); AffiliationFont->Change_Text(affiliation, 0);	// NAME 2 [affiliation]: what it holds
 	int count = reputation->Faction.Children.size();
 	int shown = 0;
 	int listed = 0;
@@ -268,17 +268,17 @@ void FactionInterface::Unknown_58DC20(bool arg)
 			listed++;
 			if (i >= UnknownC0 && shown < 6) {
 				float reaction = ((DeltaFaction *)reputation->Faction.Children[index])->Reaction.Value;
-				UnknownC8[shown]->Unknown_58E740(name, reaction);
-				UnknownC8[shown]->Enable(true);
+				FactionButtons[shown]->Set_Faction(name, reaction);
+				FactionButtons[shown]->Enable(true);
 				char text[32];
 				_snprintf(text, 32, "Reaction : %1.1f", reaction);
-				UnknownC8[shown]->Set_Unknown14(text);
+				FactionButtons[shown]->Set_Unknown14(text);
 				shown++;
 			}
 		}
 	}
 	for (; shown < 6; shown++) {
-		UnknownC8[shown]->Enable(false);
+		FactionButtons[shown]->Enable(false);
 	}
 
 	if (UnknownC0 && UnknownC0 + 6 > listed) {
@@ -286,9 +286,9 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		Unknown_58DC20(true);
 		return;
 	}
-	UnknownBC->Set_Range((float)listed, 6.0f, true);
-	if ((int)UnknownBC->Value != UnknownC0) {
-		UnknownBC->Set_Value((float)UnknownC0, false);
+	Slider->Set_Range((float)listed, 6.0f, true);
+	if ((int)Slider->Value != UnknownC0) {
+		Slider->Set_Value((float)UnknownC0, false);
 	}
 	reputation->Faction.Children.size(); reputation->Faction.Children.size();	// dead reads (no code): they spend the inline budget, as the client's
 }
@@ -305,12 +305,12 @@ void FactionInterface::Unknown_58DC20(bool arg)
 // 0x58E1C0
 void FactionInterface::Unknown_Select(int index)
 {
-	if (UnknownC4 != -1) {
-		UnknownAC->Deactivate();
+	if (SelectedFaction != -1) {
+		FactionPanel->Deactivate();
 	}
-	UnknownC4 = index;
+	SelectedFaction = index;
 	if (index != -1) {
-		UnknownAC->Set_Faction(UnknownC8[index]->Unknown64);
+		FactionPanel->Set_Faction(FactionButtons[index]->FactionName);
 	}
 }
 
@@ -328,8 +328,8 @@ void FactionInterface::Unknown_Select(int index)
 // 0x58E210
 Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 	ButtonGadgetClass((RenderObjClass *)NULL, 5, 5),
-	Unknown74(NULL),
-	Unknown78(NULL)
+	LoveBar(NULL),
+	HateBar(NULL)
 {
 	FAIL_IF(!uimesh) return;
 
@@ -344,15 +344,15 @@ Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 	Set_Render_Obj(sobj.Peek());
 
 	sprintf(name, "LOVE_BAR%02d", index);
-	Unknown74 = new GaugeGadgetClass(robj.Peek(), name);
-	Unknown74->Force_Value(0);
+	LoveBar = new GaugeGadgetClass(robj.Peek(), name);
+	LoveBar->Force_Value(0);
 	sprintf(name, "HATE_BAR%02d", index);
-	Unknown78 = new GaugeGadgetClass(robj.Peek(), name);
-	Unknown78->Force_Value(0);
+	HateBar = new GaugeGadgetClass(robj.Peek(), name);
+	HateBar->Force_Value(0);
 
 	sprintf(name, "NAME%02d_TSI30A", index);
-	RefCountPtr<FontSys> font = Create_Peek(Unknown_BE67C4->Get_Style(name, robj.Peek()));
-	Unknown_98(font.Peek());
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, robj.Peek()));
+	Set_Font_Style(font.Peek());
 }
 
 
@@ -367,24 +367,24 @@ Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 // 0x58E620
 Unknown58E210Class::~Unknown58E210Class()
 {
-	GadgetClass::Destroy(Unknown74);
-	Unknown74 = NULL;
-	GadgetClass::Destroy(Unknown78);
-	Unknown78 = NULL;
+	GadgetClass::Destroy(LoveBar);
+	LoveBar = NULL;
+	GadgetClass::Destroy(HateBar);
+	HateBar = NULL;
 }
 
 // 0x58E6F0
 void Unknown58E210Class::Enable(bool on)
 {
-	Unknown74->Unknown_8C(!on);
-	Unknown78->Unknown_8C(!on);
+	LoveBar->Unknown_8C(!on);
+	HateBar->Unknown_8C(!on);
 	GadgetClass::Enable(on);
 }
 
 // 0x58E740
-void Unknown58E210Class::Unknown_58E740(const std::string &faction, float reaction)
+void Unknown58E210Class::Set_Faction(const std::string &faction, float reaction)
 {
-	Unknown64 = faction;
+	FactionName = faction;
 	const std::string &name = FactionDatabaseClass::Get_Name(faction);
 	if (Unknown34 != NULL) {
 		Unknown34->Change_Text(name.c_str(), 0);
@@ -392,17 +392,17 @@ void Unknown58E210Class::Unknown_58E740(const std::string &faction, float reacti
 
 	float value = WWMath::Clamp(reaction * 0.0001f, -1.0f, 1.0f);
 	if (value >= 0.0f && value < 0.1f) {
-		Unknown74->Force_Value(value + 0.05f);
-		Unknown78->Force_Value(0.05f - value);
+		LoveBar->Force_Value(value + 0.05f);
+		HateBar->Force_Value(0.05f - value);
 	} else if (value < 0.0f && -value < 0.1f) {
-		Unknown78->Force_Value(0.05f - value);
-		Unknown74->Force_Value(value + 0.05f);
+		HateBar->Force_Value(0.05f - value);
+		LoveBar->Force_Value(value + 0.05f);
 	} else if (value >= 0.0f) {
-		Unknown74->Force_Value(value);
-		Unknown78->Force_Value(0.0f);
+		LoveBar->Force_Value(value);
+		HateBar->Force_Value(0.0f);
 	} else {
-		Unknown74->Force_Value(0.0f);
-		Unknown78->Force_Value(-value);
+		LoveBar->Force_Value(0.0f);
+		HateBar->Force_Value(-value);
 	}
 	faction.size();		// a dead read (no code): it spends the inline budget so the assign above is called out of line, as in the client
 }

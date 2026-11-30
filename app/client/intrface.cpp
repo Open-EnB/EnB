@@ -341,7 +341,7 @@ void InterfaceClass::Unknown_84()
 	PartialDeactivatedGadget = NULL;
 }
 
-void InterfaceClass::Unknown_5417D0(InterfaceClass *parent)
+void InterfaceClass::Set_Parent(InterfaceClass *parent)
 {
 	if (parent) {
 		Unknown78 = parent->Unknown78;

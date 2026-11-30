@@ -132,7 +132,7 @@ bool UIPetitionClass::Process_Input(int key)
 				return(true);
 			}
 			Page = Create_Get(new UIPetitionStuckClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client(), (key == 6) ? 2 : 1));
-			Page->Unknown_5417D0(this);
+			Page->Set_Parent(this);
 			Page->Unknown_54();
 			Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
 			Page->Unknown_7C(View, 1);
@@ -145,7 +145,7 @@ bool UIPetitionClass::Process_Input(int key)
 			}
 			Deactivate();
 			Page = Create_Get(new UIPetitionPlayerClass((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client()));
-			Page->Unknown_5417D0(this);
+			Page->Set_Parent(this);
 			Page->Unknown_54();
 			Page->Unknown_7C(View, 1);
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);

@@ -51,7 +51,7 @@ public:
 	unsigned int AvatarID;								// +0x112C (client.h's ClientClass::AvatarID)  // NAME 2 builder: client.h's
 	unsigned int Get_Avatar_ID() { return(AvatarID); }	// client.h's
 };
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1 [Unknown_BE67C4]: 0xBE67C4, as ui_login.cpp's
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs: the texture's colour at u, v)  // NAME 3 agree qwen+sonnet [robj, u 1 neutral, v 1 neutral, color 1 neutral]: as ui_avatar_cust.cpp's
 void Unknown_42ECF0(float *x, float *y);			// 0x42ECF0 (the pointer, 0..1)  // NAME 1 [x, y]: as ui_avatar_cust.cpp's
@@ -1462,8 +1462,8 @@ void StarbaseInterface::Unknown_60()
 	SpaceClientClass *sclient = ((LineDisplayClientClass *)Client)->As_Space_Client();
 	if (sclient && sclient->PDAWindow) {
 		CharacterInfoInterface *cinfo = sclient->PDAWindow->Get_Character().Peek();
-		if (cinfo && cinfo->UnknownB4 && cinfo->UnknownB4->UnknownC0 && cinfo->UnknownB4->UnknownC0->Active) {
-			cinfo->UnknownB4->UnknownC0->Unknown_5473B0();
+		if (cinfo && cinfo->AttributesTab && cinfo->AttributesTab->UnknownC0 && cinfo->AttributesTab->UnknownC0->Active) {
+			cinfo->AttributesTab->UnknownC0->Unknown_5473B0();
 		}
 	}
 }
@@ -2717,7 +2717,7 @@ void StarbaseInterface::Unknown_63C890()
 		savatar->Avatar->Unknown_7885D0(false);
 		savatar->Avatar->Unknown_786E60();
 		if (savatar->Unknown14) {
-			Unknown64.Unknown_687150(savatar->Unknown14);
+			Unknown64.Remove_Gadget(savatar->Unknown14);
 		}
 		delete savatar;
 	}
@@ -2838,7 +2838,7 @@ void StarbaseInterface::Unknown_63D060(unsigned int id)
 			Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Removing avatar %s from room %d", UnknownC0.D->Avatar->Desc.First_Name, savatar->Avatar->Desc.First_Name, Room);
 			savatar->Avatar->Unknown_788EF0();
 			if (savatar->Unknown14) {
-				Unknown64.Unknown_687150(savatar->Unknown14);
+				Unknown64.Remove_Gadget(savatar->Unknown14);
 			}
 			delete savatar;
 		}
@@ -3473,7 +3473,7 @@ void StarbaseInterface::Unknown_640360()
 	if (Unknown18C) {
 		Unknown5BB320Class::Deactivate();
 		if (Unknown180) {
-			Unknown64.Unknown_687150(Unknown180);
+			Unknown64.Remove_Gadget(Unknown180);
 			GadgetClass::Destroy(Unknown180);
 			Unknown180 = NULL;
 		}

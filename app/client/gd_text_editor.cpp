@@ -82,7 +82,7 @@ void Unknown_671300Class::Unknown_671630()
 	Unknown66 = false;
 }
 // @0x671650
-void Unknown_671300Class::Unknown_A4(float speed)
+void Unknown_671300Class::Set_Alpha(float speed)
 {
 	Unknown74 = true;
 	Unknown70 = speed;
@@ -108,7 +108,7 @@ void Unknown_671300Class::On_Frame_Update()
 void Unknown_671300Class::Unknown_671740(bool on, float speed)
 {
 	if (on) {
-		Unknown_A4(speed);
+		Set_Alpha(speed);
 		Unknown_66C2D0();
 		return;
 	}

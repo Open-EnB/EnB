@@ -28,7 +28,7 @@ public:
 	virtual SpaceClientClass *As_Space_Client();					// +0x18 (SpaceClientClass's returns itself)  // NAME 2 builder: ui_manu.cpp's FAIL_IF's
 };
 
-extern FontManagerClass *Unknown_BE67C4;				// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // The buttons' models and tooltips (0xB84594)
 static const char *Unknown_B84594[] = { "exit", "button01", "button02", "button03" };	// NAME 1: neutral (D10)
@@ -75,7 +75,7 @@ void PlayerOptionsInterface::Unknown_54()
 			Unknown0DC[i] = Add_Button(i + 6, name, NULL);
 			Unknown0DC[i]->Unknown2C_0A = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi27a", i);
-			Unknown0F8[i] = Create_Peek(Unknown_BE67C4->Get_Style(name, Interface_Mesh()));
+			Unknown0F8[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
 		Slider = Add_Slider(0xE, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);

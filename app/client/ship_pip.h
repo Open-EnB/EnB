@@ -74,7 +74,7 @@ public:
 	Matrix3D Unknown06C;												// +0x6C the camera before the pan (identity; slot +0x8C's Look_At)
 	int Unknown09C;														// +0x9C the drag's last x (slot +0x2C)
 	int Unknown0A0;														// +0xA0 the drag's last y (slot +0x2C)
-	int PointerX;														// +0xA4 the pointer's x in the picture (slot +0x30)	// NAME 3 agree qwen+sonnet; was Unknown0A4
+	int PointerX;														// +0xA4 the pointer's x in the picture (slot +0x30)	// NAME 3 agree qwen+sonnet; was LastAvatarID
 	int PointerY;														// +0xA8 the pointer's y in the picture (slot +0x30)	// NAME 3 agree qwen+sonnet; was Unknown0A8
 	float MaxDistance;													// +0xAC the farthest distance (the model's radius * +0xF0)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	float MinDistance;													// +0xB0 the nearest distance (the radius * +0xEC)	// NAME 3 agree qwen+sonnet; was Unknown0B0

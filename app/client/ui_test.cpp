@@ -10,7 +10,7 @@
 #include "fontdatabase.h"
 #include "..\..\wwlib\argv.h"
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // 0x64F790
 UITestClass::UITestClass(UIViewClass *view, const LayerClass &layer) :
@@ -73,7 +73,7 @@ void UITestClass::Activate()
 			Windows[i]->Unknown_54();
 			Windows[i]->Activate();
 			View->Unknown_6B4940(Windows[i]);
-			Unknown_BE67C4->Add(mesh->InterfaceMesh);
+			TheFontManager->Add(mesh->InterfaceMesh);
 			i++;
 		}
 	}
@@ -85,7 +85,7 @@ void UITestClass::Deactivate()
 	Ini.Clear();
 	while (Windows.Count()) {
 		Windows[0]->Unknown_7C(NULL, false);
-		Unknown_BE67C4->Remove(Windows[0]->InterfaceMesh->InterfaceMesh);
+		TheFontManager->Remove(Windows[0]->InterfaceMesh->InterfaceMesh);
 		REF_PTR_RELEASE(Windows[0]);
 	}
 	while (Files.Count()) {

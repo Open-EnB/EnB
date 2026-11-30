@@ -77,7 +77,7 @@ void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE
 
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 
 
@@ -323,7 +323,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
 	CharacterView->Unknown068->Set_Clip_Planes(1.0f, 500.0f);
 	Unknown_BE67BC->Load("FA_FE12A.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	for (i = 0; i < 8; i++) {
 		char name[64];
 		strcpy(name, Unknown_B7B8E0[i]);
@@ -384,7 +384,7 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 			Avatars[i] = NULL;
 		}
 	}
-	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("FA_FE12A.ini");
 	CharacterView->Unknown_67A9B0(0);
 	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::Unknown_55F6D0;
@@ -765,7 +765,7 @@ void AvatarSelectionInterface::Update_Highlight()
 // 0x55E2E0
 void AvatarSelectionInterface::Unknown_55E2E0(int text, const char *string, bool selected)
 {
-	FontSys *textptr = Unknown_BE67C4->Get_Style(Unknown_B7B904[text], CharacterView->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style(Unknown_B7B904[text], CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text(string, 0);
 	textptr->Set_Has_Focus(selected);
@@ -792,7 +792,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 				Avatars[i] = NULL;
 			}
 			if (AvatarGadgets[i]) {
-				Unknown64.Unknown_687150(AvatarGadgets[i]);
+				Unknown64.Remove_Gadget(AvatarGadgets[i]);
 				GadgetClass::Destroy(AvatarGadgets[i]);
 				AvatarGadgets[i] = NULL;
 			}
@@ -899,7 +899,7 @@ void AvatarSelectionInterface::Enable_Buttons()
 		for (i = 0; i < 2; i++) {
 			if (ReferralButtons[i]) {
 				ReferralButtons[i]->Enable(true);
-				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
 					text->Unknown_Set_2FC(1.0f);
 				}
@@ -910,7 +910,7 @@ void AvatarSelectionInterface::Enable_Buttons()
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && !Unknown09C[i]->Is_Enabled()) {
 			Unknown09C[i]->Enable(true);
-			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
+			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(1.0f);
 			}
@@ -918,25 +918,25 @@ void AvatarSelectionInterface::Enable_Buttons()
 	}
 	if (ReferralButton && !ReferralButton->Is_Enabled()) {
 		ReferralButton->Enable(true);
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(1.0f);
 		}
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(1.0f);
 		}
 	}
 	if (SelectedSlot < 0 || !SlotUsed[SelectedSlot]) {
 		Unknown09C[5]->Enable(false);
-		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[5], CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style(Unknown_B7B904[5], CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
 		}
 	}
 	if (SelectedSlot < 0) {
 		Unknown09C[6]->Enable(false);
-		text = Unknown_BE67C4->Get_Style(Unknown_B7B904[6], CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style(Unknown_B7B904[6], CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
 		}
@@ -953,7 +953,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 		for (i = 0; i < 2; i++) {
 			if (ReferralButtons[i]) {
 				ReferralButtons[i]->Enable(false);
-				text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+				text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 				if (text) {
 					text->Unknown_Set_2FC(0.33f);
 				}
@@ -964,7 +964,7 @@ void AvatarSelectionInterface::Disable_Buttons()
 	for (i = 0; i < 8; i++) {
 		if (Unknown09C[i] && Unknown09C[i]->Is_Enabled()) {
 			Unknown09C[i]->Enable(false);
-			text = Unknown_BE67C4->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
+			text = TheFontManager->Get_Style(Unknown_B7B904[i], CharacterView->Peek_Model());
 			if (text) {
 				text->Unknown_Set_2FC(0.33f);
 			}
@@ -972,11 +972,11 @@ void AvatarSelectionInterface::Disable_Buttons()
 	}
 	if (ReferralButton && ReferralButton->Is_Enabled()) {
 		ReferralButton->Enable(false);
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
 		}
-		text = Unknown_BE67C4->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
+		text = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 		if (text) {
 			text->Unknown_Set_2FC(0.33f);
 		}
@@ -1043,25 +1043,25 @@ void AvatarSelectionInterface::Unknown_55F140()
 	if (SelectedSlot == -1 || !SlotUsed[SelectedSlot]) {
 		return;
 	}
-	FontSys *textptr = Unknown_BE67C4->Get_Style("fe12_Race_Title", CharacterView->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style("fe12_Race_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	int race = Avatars[SelectedSlot]->Desc.Race;
 	textptr->Change_Text(Unknown_B7B928[race], 0);
 
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Desc.Profession + race * 3], 0);
 
 
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_Level_Title", CharacterView->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Level_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	char level[64];
 	sprintf(level, "Level: %d", chars[SelectedSlot].Level_Combat + chars[SelectedSlot].Level_Explore + chars[SelectedSlot].Level_Trade);
 	textptr->Change_Text(level, 0);
 
-	ManagedFontClass *font = Unknown_BE67C4->Find(CharacterView->Peek_Model());
+	ManagedFontClass *font = TheFontManager->Find(CharacterView->Peek_Model());
 	if (font) {
 		const char *sector = chars[SelectedSlot].Sector_Name;
 		if (strlen(sector)) {
@@ -1084,7 +1084,7 @@ void AvatarSelectionInterface::Unknown_55F140()
 	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
 	galaxies.size();	// dead reads: they spend the inline budget the client spends here, so the FAIL_IF's ~list
 	galaxies.size();	// inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line
-	textptr = Unknown_BE67C4->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text("", 0);
 	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
@@ -1160,7 +1160,7 @@ void AvatarSelectionInterface::Unknown_55F760()
 	G_ASSERT(BuddyReferralUI);
 	model->Add_Sub_Object(BuddyReferralUI.Peek());
 	Unknown_BE67BC->Load("fc_buddyref1.ini");
-	Unknown_BE67C4->Add(BuddyReferralUI);
+	TheFontManager->Add(BuddyReferralUI);
 	for (int i = 0; i < 2; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(BuddyReferralUI->Get_Sub_Object_By_Name(Unknown_B7B958[i]));
 		Unknown_496AE0(robj.Peek(), 0);
@@ -1203,13 +1203,13 @@ void AvatarSelectionInterface::Unknown_55F760()
 void AvatarSelectionInterface::Unknown_55FBB0()
 {
 	Deactivate();
-	Unknown64.Unknown_687150(ReferralEditBox);
+	Unknown64.Remove_Gadget(ReferralEditBox);
 	ReferralEditBox = NULL;
 	for (int i = 0; i < 2; i++) {
-		Unknown64.Unknown_687150(ReferralButtons[i]);
+		Unknown64.Remove_Gadget(ReferralButtons[i]);
 		ReferralButtons[i] = NULL;
 	}
-	Unknown_BE67C4->Remove(BuddyReferralUI.Peek());
+	TheFontManager->Remove(BuddyReferralUI.Peek());
 	Unknown_BE67BC->Unload("fc_buddyref1.ini");
 	RenderObjClass *model = CharacterView->Peek_Model();
 	G_ASSERT(BuddyReferralUI);
@@ -1237,7 +1237,7 @@ void AvatarSelectionInterface::Unknown_55FDC0(bool enabled)
 	for (int i = 0; i < 2; i++) {
 		if (ReferralButtons[i]) {
 			ReferralButtons[i]->Enable(enabled);
-			FontSys *text = Unknown_BE67C4->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
+			FontSys *text = TheFontManager->Get_Style(Unknown_B7B960[i], BuddyReferralUI.Peek());
 			if (text) {
 				text->Unknown_Set_2FC(enabled ? 1.0f : 0.33f);
 			}
@@ -1254,11 +1254,11 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 	G_ASSERT(robj);
 	robj->Set_Hidden(hidden);
 
-	FontSys *textptr = Unknown_BE67C4->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
+	FontSys *textptr = TheFontManager->Get_Style("fe12_ReferralText", CharacterView->Peek_Model());
 	G_ASSERT(textptr);
 	textptr->Set_Hidden(hidden);
 
-	textptr = Unknown_BE67C4->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
+	textptr = TheFontManager->Get_Style("fe12_ReferralButton", CharacterView->Peek_Model());
 	G_ASSERT(textptr);
 	textptr->Set_Hidden(hidden);
 }

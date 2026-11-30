@@ -87,7 +87,7 @@ ViewUnknown34Class::~ViewUnknown34Class()
 	Deactivate();
 	Unknown_588340();
 	if (Gadget) {
-		Unknown64.Unknown_687150(Gadget);
+		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
 		Gadget = NULL;
 	}
@@ -177,7 +177,7 @@ void ViewUnknown34Class::Unknown_588340()
 			OptionTexts[i] = NULL;
 		}
 		if (OptionGadgets[i]) {
-			Unknown64.Unknown_687150(OptionGadgets[i]);
+			Unknown64.Remove_Gadget(OptionGadgets[i]);
 			GadgetClass::Destroy(OptionGadgets[i]);
 			OptionGadgets[i] = NULL;
 		}

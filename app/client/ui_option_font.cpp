@@ -14,7 +14,7 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 
-extern FontManagerClass *Unknown_BE67C4;	// NAME 1: neutral (D10)
+extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 // fontDatabase (0xBE67B8) is declared by fontdatabase.h / tsk_game.h under the client's FAIL_IF name
 
 
@@ -129,7 +129,7 @@ void OptionFontInterface::Unknown_54()
 		KernelEventClass escape(0x1B);	((ControlKeyListClass *)&Unknown4C)->Add(escape, (void *)1);	// NAME 1: neutral (D10)
 		FAIL_IF(FontNames.empty()) return;
 
-		RefCountPtr<FontSys> title = Unknown_BE67C4->Unknown_6D2700("title_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
+		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
 		if (title) {
 			title->Change_Text(Title.c_str(), 0);
 		} else {
@@ -157,7 +157,7 @@ void OptionFontInterface::Unknown_54()
 		if (FontNames.size() <= 1) {
 			SameCheck->Enable(false);
 			SameCheck->Unknown_8C(true);
-			RefCountPtr<FontSys> same_text = Unknown_BE67C4->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
+			RefCountPtr<FontSys> same_text = TheFontManager->Unknown_6D2700("same_opt_font", InterfaceMesh);	// NAME 1: neutral (D10)
 			if (same_text) {
 				same_text->Set_Hidden(true);
 			}
@@ -165,7 +165,7 @@ void OptionFontInterface::Unknown_54()
 		for (int k = 0; k < OPTION_FONT_SLIDERS; k++) {
 			char text_name[128];							// NAME 1: neutral (D10)
 			sprintf(text_name, "slider_text_opt_font_%02d", k);
-			SliderText[k] = Unknown_BE67C4->Unknown_6D2700(text_name, InterfaceMesh);
+			SliderText[k] = TheFontManager->Unknown_6D2700(text_name, InterfaceMesh);
 			Sliders[k] = Add_Slider(k + 6, false);
 			Sliders[k]->Attach(InterfaceMesh, true, k);
 			char track_name[32];						// NAME 1: neutral (D10)

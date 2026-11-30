@@ -100,9 +100,9 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 					ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 					chatpanel->Unknown_565120();
 					if (event->Is_Shift()) {
-						chatpanel->Unknown_565390(true);
+						chatpanel->Cycle_Channel(true);
 					} else {
-						chatpanel->Unknown_565390(false);
+						chatpanel->Cycle_Channel(false);
 					}
 				}
 				break;
@@ -700,10 +700,10 @@ bool ChatGadgetClass::Insert_Target_Position()
 }
 
 // 0x65E7C0
-void ChatGadgetClass::Unknown_65E7C0(bool reply)
+void ChatGadgetClass::Unknown_65E7C0(bool is_reply)
 {
 	if (!Active) {
-		if (reply && !Reply_To_Target()) {
+		if (is_reply && !Reply_To_Target()) {
 			return;
 		}
 		Unknown_74(true);

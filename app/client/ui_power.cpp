@@ -166,9 +166,9 @@ void UIPowerClass::Unknown_10()
 // @0x5DCAE0
 void UIPowerClass::Unknown_5DCAE0()
 {
-	if (EnergyGauge->Exists) Parent->Unknown64.Unknown_687150(EnergyGauge);
-	if (ShieldGauge->Exists) Parent->Unknown64.Unknown_687150(ShieldGauge);
-	if (HullGauge->Exists) Parent->Unknown64.Unknown_687150(HullGauge);
+	if (EnergyGauge->Exists) Parent->Unknown64.Remove_Gadget(EnergyGauge);
+	if (ShieldGauge->Exists) Parent->Unknown64.Remove_Gadget(ShieldGauge);
+	if (HullGauge->Exists) Parent->Unknown64.Remove_Gadget(HullGauge);
 }
 
 // @0x5DCB50

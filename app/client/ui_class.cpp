@@ -25,7 +25,7 @@
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 class EnvironmentMapManagerClass { public: void Unknown_760770(int base_asset, bool a); };
 
@@ -58,7 +58,7 @@ void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs; 0x577B80 calls
 void Unknown_42ECF0(float *x, float *y);	// 0x42ECF0 (the pointer's position, 0..1)
 void Unknown_6CDBC0(const char *text, int a);	// 0x6CDBC0
 void Unknown_65F2D0(const char *text);	// 0x65F2D0
-float Unknown_77B7D0(float t);	// 0x77B7D0 (cdecl: 0..1 eased with sin / cos; 0x576AC0 passes the turn time left)  // NAME 1 [t]: neutral
+float Unknown_77B7D0(float t);	// 0x77B7D0 (cdecl: 0..1 eased with sin / cos; 0x576AC0 passes the turn time left)  // NAME 3 agree qwen+sonnet [t]: neutral
 const char *Unknown_82F3C0(int index);	// 0x82F3C0
 
 struct ClassSelectInfoStruct {
@@ -113,12 +113,12 @@ static ClassSelectButtonDefStruct Unknown_B7DC44[8] = {
 };
 
 struct ClassSelectTitleStruct {	// NAME 1: neutral (D10): the class select title and subtitle (0x5779D0)
-	const char *Title;		// +0x00 (0x82F3C0's name for the class)  // NAME 1: what 0x5779D0 shows it in
-	const char *Subtitle;	// +0x04 ('Terran Warrior' ...)  // NAME 1: what 0x5779D0 shows it in
+	const char *Title;		// +0x00 (0x82F3C0's name for the class)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
+	const char *Subtitle;	// +0x04 ('Terran Warrior' ...)  // NAME 3 agree qwen+sonnet: what 0x5779D0 shows it in
 };
 
 // 0xBE5B6C (the dynamic initialiser 0x5745B0 fills it: 0x82F3C0(0, 2, 1, 8, 7, 6, 3, 4, 5) in Unknown_B7DB60's order)
-static ClassSelectTitleStruct Unknown_BE5B6C[9] = {
+static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; was Unknown_BE5B6C
 	{ Unknown_82F3C0(0), "Terran Warrior" },
 	{ Unknown_82F3C0(2), "Terran Explorer" },
 	{ Unknown_82F3C0(1), "Terran Tradesman" },
@@ -158,11 +158,11 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	InterfaceClass(view, (int)layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
-	Unknown8C(0),
-	UnknownE4((float)Unknown_B7DB60[0].Angle),
-	UnknownE8((float)Unknown_B7DB60[0].Angle),
-	UnknownEC(0),
-	UnknownF0(0),
+	CurrentClassIndex(0),
+	CurrentPlanetAngle((float)Unknown_B7DB60[0].Angle),
+	TargetPlanetAngle((float)Unknown_B7DB60[0].Angle),
+	PlanetTurnTimeLeft(0),
+	MoonAngle(0),
 	Slider(NULL),
 	SliderValue(0)
 	// Flags (+0x13C): its own constructor (ui_class.h)
@@ -204,7 +204,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	CharacterView->Unknown_67B4F0(1);
 	INI.Load("fa_fe_class00.ini");
 	Unknown_BE67BC->Load("fa_fe_class00.ini");
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 
 	for (i = 0; i < 14; i++) {
 		if (Unknown_B7DBCC[i].Name != NULL) {
@@ -222,7 +222,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
 			Unknown64.Unknown_6870E0(SkillGadgets[i], i + 0x11, View, 1, 0);
 			if (Unknown_B7DC44[i].SubObject != NULL) {
-				FontSys *style = Unknown_BE67C4->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Unknown_98(style);
+				FontSys *style = TheFontManager->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);
 			}
 		}
 	}
@@ -239,13 +239,13 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 	for (i = 0; i < 9; i++) {
 		if (Unknown_B7DB60[i].Race == CharacterView->Unknown088.Race &&
 		    Unknown_B7DB60[i].Profession == CharacterView->Unknown088.Profession) {
-			Unknown8C = i;
+			CurrentClassIndex = i;
 			break;
 		}
 	}
 
-	UnknownE8 = UnknownE4 = (float)Unknown_B7DB60[Unknown8C].Angle;
-	CharacterView->Unknown_67C440(Unknown_B7DB60[Unknown8C].Race, 1);
+	TargetPlanetAngle = CurrentPlanetAngle = (float)Unknown_B7DB60[CurrentClassIndex].Angle;
+	CharacterView->Unknown_67C440(Unknown_B7DB60[CurrentClassIndex].Race, 1);
 	Unknown_5779D0();
 	Unknown_576A80();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, 1);
@@ -256,7 +256,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		TutorialManagerClass::TheTutorialManager->Set_Completed("ClassSelectionIntro");
 	}
 
-	bool back = LoginTask->Previous_Step == 4; if (!back && Unknown8C == 0) {
+	bool back = LoginTask->Previous_Step == 4; if (!back && CurrentClassIndex == 0) {
 		Unknown_Dialog("1492_00_344se.mp3");
 		Unknown_Dialog("1492_00_345se.mp3");
 		Unknown_Dialog("1492_00_346se.mp3");
@@ -277,7 +277,7 @@ ClassSelectInterface::~ClassSelectInterface()
 	Deactivate();
 	Descriptions.clear();
 	SkillDescriptions.clear();
-	Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_class00.ini");
 	CharacterView->Unknown_67A9B0(0);
 
@@ -291,7 +291,7 @@ ClassSelectInterface::~ClassSelectInterface()
 // @0x5754E0
 void ClassSelectInterface::Unknown_60()
 {
-	Unknown_576AC0();
+	Update_Planet_Rotation();
 	Unknown_577D30();
 	Unknown_577EE0();
 	Unknown_577F20();
@@ -330,17 +330,17 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(true);
 		case 3: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = Unknown8C - 1;
+			int next = CurrentClassIndex - 1;
 			if (next < 0) next = 8;
 			if (Unknown_B7DC98[next]) next = Unknown_5746C0(next, false);
-			Unknown8C = next;
+			CurrentClassIndex = next;
 			Unknown_5779D0();
 			return(true);
 		}
 		case 4: {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			int next = (Unknown8C + 1) % 9;
-			Unknown8C = Unknown_B7DC98[next] ? Unknown_5746C0(next, true) : next;
+			int next = (CurrentClassIndex + 1) % 9;
+			CurrentClassIndex = Unknown_B7DC98[next] ? Unknown_5746C0(next, true) : next;
 			Unknown_5779D0();
 			return(true);
 		}
@@ -354,74 +354,74 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 0) {
+			if (CurrentClassIndex == 0) {
 				break;
 			}
-			Unknown8C = 0;
+			CurrentClassIndex = 0;
 			Unknown_5779D0();
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C != 1) {
-				Unknown8C = 1;
+			if (CurrentClassIndex != 1) {
+				CurrentClassIndex = 1;
 				Unknown_5779D0();
 			}
 			return(true);
 
 		case 8:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 2) {
+			if (CurrentClassIndex == 2) {
 				break;
 			}
-			Unknown8C = 2;
+			CurrentClassIndex = 2;
 			Unknown_5779D0();
 			return(true);
 		case 9:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 3) {
+			if (CurrentClassIndex == 3) {
 				break;
 			}
-			Unknown8C = 3;
+			CurrentClassIndex = 3;
 			Unknown_5779D0();
 			return(true);
 		case 10:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 4) {
+			if (CurrentClassIndex == 4) {
 				break;
 			}
-			Unknown8C = 4;
+			CurrentClassIndex = 4;
 			Unknown_5779D0();
 			return(true);
 		case 11:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 5) {
+			if (CurrentClassIndex == 5) {
 				break;
 			}
-			Unknown8C = 5;
+			CurrentClassIndex = 5;
 			Unknown_5779D0();
 			return(true);
 		case 12:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 6) {
+			if (CurrentClassIndex == 6) {
 				break;
 			}
-			Unknown8C = 6;
+			CurrentClassIndex = 6;
 			Unknown_5779D0();
 			return(true);
 		case 13:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 7) {
+			if (CurrentClassIndex == 7) {
 				break;
 			}
-			Unknown8C = 7;
+			CurrentClassIndex = 7;
 			Unknown_5779D0();
 			return(true);
 		case 14:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (Unknown8C == 8) {
+			if (CurrentClassIndex == 8) {
 				break;
 			}
-			Unknown8C = 8;
+			CurrentClassIndex = 8;
 			Unknown_5779D0();
 			return(true);
 		case 17:
@@ -490,7 +490,7 @@ void ClassSelectInterface::Unknown_575CD0()
 void ClassSelectInterface::Unknown_575D50()
 {
 	AvatarDescriptionClass *desc = &CharacterView->Unknown088;
-	CharacterView->Unknown088 = AvatarDescriptionClass(Unknown_B7DB60[Unknown8C].Race, Unknown_B7DB60[Unknown8C].Profession, desc->Gender);
+	CharacterView->Unknown088 = AvatarDescriptionClass(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession, desc->Gender);
 }
 
 
@@ -501,7 +501,7 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 		if (Buttons[i]) {
 			Buttons[i]->Enable(arg);
 			if (Unknown_B7DBCC[i].SubObject) {
-				FontSys *font = Unknown_BE67C4->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
+				FontSys *font = TheFontManager->Get_Style(Unknown_B7DBCC[i].SubObject, CharacterView->Peek_Model());
 				if (font) {
 					if (arg) {
 						font->Unknown_Set_2FC(1.0f);
@@ -514,7 +514,7 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 	}
 	Buttons[4]->Enable(false);
 	((RenderObjGadgetClass *)Buttons[4])->Unknown_8C(true);
-	Unknown_BE67C4->Get_Style("skill_fe_class00", CharacterView->Peek_Model())->Set_Hidden(1);
+	TheFontManager->Get_Style("skill_fe_class00", CharacterView->Peek_Model())->Set_Hidden(1);
 }
 
 
@@ -522,13 +522,13 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 // @0x5761D0
 void ClassSelectInterface::Unknown_5761D0()
 {
-	FontSys *title = Unknown_BE67C4->Get_Style("title_fe_class00", CharacterView->Peek_Model());
+	FontSys *title = TheFontManager->Get_Style("title_fe_class00", CharacterView->Peek_Model());
 	if (title) {
-		title->Change_Text(Unknown_BE5B6C[Unknown8C].Title, 0);
+		title->Change_Text(ClassTitles[CurrentClassIndex].Title, 0);
 	}
-	FontSys *subtitle = Unknown_BE67C4->Get_Style("subtitle_fe_class00", CharacterView->Peek_Model());
+	FontSys *subtitle = TheFontManager->Get_Style("subtitle_fe_class00", CharacterView->Peek_Model());
 	if (subtitle) {
-		subtitle->Change_Text(Unknown_BE5B6C[Unknown8C].Subtitle, 0);
+		subtitle->Change_Text(ClassTitles[CurrentClassIndex].Subtitle, 0);
 	}
 }
 
@@ -563,17 +563,17 @@ void ClassSelectInterface::Unknown_5779D0()
 	Unknown_5761D0();
 	Unknown_576360();
 	Unknown_5767F0();
-	CharacterView->Unknown_67C440(Unknown_B7DB60[Unknown8C].Race, false);
-	int angle = Unknown_B7DB60[Unknown8C].Angle;
-	if ((float)angle != UnknownE4) {
-		int delta = (int)((float)angle - UnknownE4);
+	CharacterView->Unknown_67C440(Unknown_B7DB60[CurrentClassIndex].Race, false);
+	int angle = Unknown_B7DB60[CurrentClassIndex].Angle;
+	if ((float)angle != CurrentPlanetAngle) {
+		int delta = (int)((float)angle - CurrentPlanetAngle);
 		if (delta > 180) {
 			delta -= 360;
 		} else if (delta < -180) {
 			delta += 360;
 		}
-		UnknownEC = 1.0f;
-		UnknownE8 = (float)delta + UnknownE4;
+		PlanetTurnTimeLeft = 1.0f;
+		TargetPlanetAngle = (float)delta + CurrentPlanetAngle;
 		SoundLibrary::Play_2D_Sound("planet_spin.wav", 2);
 	}
 	CharacterView->Stop_Speech();
@@ -951,7 +951,7 @@ void ClassSelectInterface::Unknown_577D30()
 {
 	for (int i = 0; i < 9; i++) {
 		if (Buttons[i + 5]) {
-			if (Unknown8C == i) {
+			if (CurrentClassIndex == i) {
 				Buttons[i + 5]->Unknown2C_0B = 1;
 				Buttons[i + 5]->Start_Flashing(0, 0);
 			} else {
@@ -976,7 +976,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 	if (gadget->Flash != NULL && gadget->Is_Mouse_Over()) {
 		// the client's last test compares the gadget with +0x8C itself (cmp eax, [ecx+0x8C]), not a button
 		if (gadget == Buttons[0] || gadget == Buttons[1] || gadget == Buttons[2] ||
-		    gadget == Buttons[3] || gadget == Buttons[4] || gadget == (GadgetClass *)Unknown8C) {
+		    gadget == Buttons[3] || gadget == Buttons[4] || gadget == (GadgetClass *)CurrentClassIndex) {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 		}
 	}
@@ -1028,7 +1028,7 @@ void ClassSelectInterface::Unknown_576360()
 {
 	char section[64];
 	char entry[64];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[Unknown8C].Race, Unknown_B7DB60[Unknown8C].Profession);
+	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
 	Descriptions.clear();
 	SkillDescriptions.clear();
 	int i = 0;
@@ -1045,7 +1045,7 @@ void ClassSelectInterface::Unknown_576360()
 			if (!text.Is_Empty()) {
 				std::string name = (const char *)text;
 				Descriptions.push_back(name);
-				std::string key = name + " " + Unknown_BE5B6C[Unknown8C].Title;
+				std::string key = name + " " + ClassTitles[CurrentClassIndex].Title;	// NAME 3 agree qwen+sonnet
 				if (INI.Find_Entry("SKILL_TOOL_TIPS", key.c_str()) != NULL) {
 					INI.Get_String(tip, "SKILL_TOOL_TIPS", key.c_str(), " ");
 				} else {
@@ -1071,7 +1071,7 @@ void ClassSelectInterface::Unknown_5767F0()
 	char name[64];
 	char bone[64];
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[Unknown8C].Race, Unknown_B7DB60[Unknown8C].Profession);
+	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
 	for (int i = 0; i < 7; i++) {
 		if (Models[i]) {
 			model->Remove_Sub_Object(Models[i].Peek());
@@ -1109,7 +1109,7 @@ void ClassSelectInterface::Unknown_576A60()
 // @0x576A80
 void ClassSelectInterface::Unknown_576A80()
 {
-	CharacterView->Unknown_67B390(Unknown_B7DB60[Unknown8C].Race, Unknown_B7DB60[Unknown8C].Profession);
+	CharacterView->Unknown_67B390(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
 }
 
 
@@ -1117,7 +1117,7 @@ void ClassSelectInterface::Unknown_576A80()
 static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// NAME 1: neutral (D10)
 static inline CharacterViewClass *View_Of(ClassSelectInterface *c) { return c->CharacterView; }	// NAME 1: neutral (D10)
 // @0x576AC0
-void ClassSelectInterface::Unknown_576AC0()
+void ClassSelectInterface::Update_Planet_Rotation()
 {
 	Descriptions.size();
 	Descriptions.size();
@@ -1126,22 +1126,22 @@ void ClassSelectInterface::Unknown_576AC0()
 	RefCountPtr<RenderObjClass> model = Unknown_497300(Planet_Of(this));
 	int bone = model->Get_Bone_Index("planet");
 	Enable_Buttons(true); float angle;
-	if (UnknownEC > 0.0f) {
+	if (PlanetTurnTimeLeft > 0.0f) {
 		Enable_Buttons(false);
 
-		UnknownEC -= frame;
-		if (UnknownEC < 0.0f) {
-			UnknownE4 = UnknownE8;
-			UnknownEC = 0.0f;
-			if (UnknownE4 > 360.0f) {
-				UnknownE4 -= 360.0f;
-			} else if (UnknownE4 < 0.0f) {
-				UnknownE4 += 360.0f;
+		PlanetTurnTimeLeft -= frame;
+		if (PlanetTurnTimeLeft < 0.0f) {
+			CurrentPlanetAngle = TargetPlanetAngle;
+			PlanetTurnTimeLeft = 0.0f;
+			if (CurrentPlanetAngle > 360.0f) {
+				CurrentPlanetAngle -= 360.0f;
+			} else if (CurrentPlanetAngle < 0.0f) {
+				CurrentPlanetAngle += 360.0f;
 			}
-			int idx = Unknown8C; angle = UnknownE4;
+			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
 			View_Of(this)->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
 			CharacterView->Stop_Speech();
-			switch (Unknown8C) {
+			switch (CurrentClassIndex) {
 				case 0:
 					CharacterView->Queue_Speech("1492_00_344se.mp3");
 					CharacterView->Queue_Speech("1492_00_345se.mp3");
@@ -1174,22 +1174,22 @@ void ClassSelectInterface::Unknown_576AC0()
 					break;
 			}
 		} else {
-			float t = Unknown_77B7D0(UnknownEC);
-			angle = t * UnknownE4 + (1.0f - t) * UnknownE8;
+			float t = Unknown_77B7D0(PlanetTurnTimeLeft);	// NAME 3 agree qwen+sonnet
+			angle = t * CurrentPlanetAngle + (1.0f - t) * TargetPlanetAngle;
 		}
 		angle /= 180.0f;
 		tm.Rotate_Z(angle * WWMATH_PI);
 	} else {
-		angle = UnknownE4 / 180.0f;
+		angle = CurrentPlanetAngle / 180.0f;
 		tm.Rotate_Z(angle * WWMATH_PI);
 	}
 	model->Capture_Bone(bone);
 	model->Control_Bone(bone, tm, false);
-	UnknownF0 += frame * 0.33f;
+	MoonAngle += frame * 0.33f;
 	for (int i = 0; i < 9; i++) {
 		Matrix3D moon(true);
 		int moon_bone = model->Get_Bone_Index(Unknown_82F3C0(i));
-		moon.Rotate_Z(UnknownF0);
+		moon.Rotate_Z(MoonAngle);
 		model->Capture_Bone(moon_bone);
 		model->Control_Bone(moon_bone, moon, false);
 	}

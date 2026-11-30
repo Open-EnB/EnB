@@ -32,7 +32,7 @@
 #include "fontmanager.h"
 #include "fontdatabase.h"
 #include "unknown_signalbase.h"
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
 void Unknown_Debug_Print(const char *text);			// NAME 1 [Unknown_Debug_Print]: 0x509E30 (dbgmgr.cpp), as tsk_login.cpp's
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
@@ -613,9 +613,9 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 	InterfaceClass::Deactivate();
 	Unknown22C->Unknown_80();
 	Unknown22C->Unknown_80C180();
-	Unknown64.Unknown_687150(Unknown22C);
+	Unknown64.Remove_Gadget(Unknown22C);
 	if (NameGadget) {
-		Unknown64.Unknown_687150(NameGadget);
+		Unknown64.Remove_Gadget(NameGadget);
 	}
 	NameGadget = NULL;
 	Unknown_624D00();
@@ -623,7 +623,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 
 
 	if (Unknown248) {
-		Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+		TheFontManager->Remove(CharacterView->Peek_Model());
 		Unknown_BE67BC->Unload(Unknown_B89C60[Page][1]);
 		Unknown248 = false;
 	}
@@ -836,7 +836,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 		case 0x1B:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			FontSys *style = Unknown_BE67C4->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
+			FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
 			if (style != NULL && style->Unknown300) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
@@ -1259,7 +1259,7 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 	while (it != Gadgets.end()) {
 		it->second.Gadget->Enable(on);
 		if (it->second.Style != NULL) {
-			FontSys *font = Unknown_BE67C4->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
+			FontSys *font = TheFontManager->Get_Style(it->second.Style, CharacterView->Peek_Model()); font->Unknown_Set_2FC(on ? 1.0f : 0.33f);
 		}
 		it++;
 	}
@@ -1275,7 +1275,7 @@ void ShipCustomizeInterface::Unknown_6249D0(bool on)
 // @0x624AE0
 void ShipCustomizeInterface::Unknown_624AE0(const char *style, bool on)
 {
-	RenderObjClass *model = CharacterView->ViewRObjs[0]; FontSys *font = Unknown_BE67C4->Get_Style(style, model);
+	RenderObjClass *model = CharacterView->ViewRObjs[0]; FontSys *font = TheFontManager->Get_Style(style, model);
 	if (font != NULL) { int hidden = !on; bool now = !font->Unknown300; if (now != hidden) {
 		font->Set_Hidden(hidden); }
 	}
@@ -1311,7 +1311,7 @@ void ShipCustomizeInterface::Unknown_624B50(int id, const char *name, const char
 void ShipCustomizeInterface::Unknown_624D00()
 {
 	while (Gadgets.begin() != Gadgets.end()) {
-		Unknown64.Unknown_687150(Gadgets.begin()->second.Gadget);
+		Unknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);
 		Gadgets.erase(Gadgets.begin());
 	}
 }
@@ -1674,14 +1674,14 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 	InterfaceClass::Deactivate();
 	Unknown_624D00();
 	if (Unknown248) {
-		Unknown_BE67C4->Remove(CharacterView->Peek_Model());
+		TheFontManager->Remove(CharacterView->Peek_Model());
 		Unknown_BE67BC->Unload(Unknown_B89C60[Page][1]);
 		Unknown248 = false;
 	}
 	switch (Page) {
 		case 1:
 			(&Unknown220)[0] = NULL; (&Unknown220)[1] = NULL; (&Unknown220)[2] = NULL;	// (&Unknown220)[k] here and on page 3: a register lever (the array form's element expressions keep a later _Eos's ecx), not known to be the client's source
-			Unknown64.Unknown_687150(Unknown24C->Gadget);
+			Unknown64.Remove_Gadget(Unknown24C->Gadget);
 			if (Unknown24C) { delete Unknown24C; }
 			Unknown24C = NULL;
 			break;
@@ -1689,9 +1689,9 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 			Unknown21C = NULL;
 			break;
 		case 3:
-			Unknown64.Unknown_687150(NameGadget);
+			Unknown64.Remove_Gadget(NameGadget);
 			NameGadget = NULL;
-			Unknown64.Unknown_687150(Unknown24C->Gadget);
+			Unknown64.Remove_Gadget(Unknown24C->Gadget);
 			if (Unknown24C) { delete Unknown24C; }
 			Unknown24C = NULL;
 			break;
@@ -1702,7 +1702,7 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 	CharacterView->Unknown_67AB20(0, Unknown_B89C60[page][0]);
 	RenderObjClass *model = CharacterView->Peek_Model();
 	Unknown_BE67BC->Load(Unknown_B89C60[page][1]);
-	Unknown_BE67C4->Add(model);
+	TheFontManager->Add(model);
 	Page = page;
 	Unknown248 = true;
 	Unknown_624B50(1, "HULL_TAB", "hull_tab_fa_ship", 0, 0);
@@ -1842,7 +1842,7 @@ void ShipCustomizeInterface::Unknown_625A60(int page)
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = Unknown_BE67C4->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
+				FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
 				if (style != NULL && style->Unknown300) {
 					style->Set_Hidden(1);
 				}
@@ -2097,7 +2097,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 {
 	Unknown_6259C0(2);
 
-	FontSys *none = Unknown_BE67C4->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
+	FontSys *none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
 	if (none != NULL && none->Unknown300) {
 		none->Set_Hidden(1);
 	}
@@ -2110,7 +2110,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 		}
 		if (Unknown260 + i == 0) {
 
-			none = Unknown_BE67C4->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
+			none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
 			if (none != NULL && !none->Unknown300) {
 				none->Set_Hidden(0);
 			}

@@ -17,7 +17,7 @@
 #include "ui_attrb.h"
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
 #include "..\shared\auxdata\delta_numbering.h"	// 0x548210 numbers the int field's global
-extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
+extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
@@ -29,7 +29,7 @@ extern FontManagerClass *Unknown_BE67C4;			// NAME 1 [Unknown_BE67C4]: 0xBE67C4
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\g_assert.h"
 #include "..\common\race.h"		// RaceNames (0xBB06E0)
-#include "ui_experience.h"	// UIExperienceClass (+0x8C)
+#include "ui_experience.h"	// ExperienceBarsClass (+0x8C)
 // (the skill panel's declarations left with it for ui_attrb_skill_panel.cpp; the blank lines below keep the asserts
 // on the client's lines 237 and 382)
 #include "..\shared\auth_product.h"
@@ -128,7 +128,7 @@ AttributesPanelClass::~AttributesPanelClass()
 		InterfaceClass::Deactivate();
 	}
 	if (Experience) {
-		Experience->Unknown_58CF60();
+		Experience->Remove_Bars();
 		delete Experience;
 		Experience = NULL;
 	}
@@ -136,7 +136,7 @@ AttributesPanelClass::~AttributesPanelClass()
 		delete AvatarPip;
 		AvatarPip = NULL;
 	}
-	Unknown_BE67C4->Remove(InterfaceMesh.Peek());
+	TheFontManager->Remove(InterfaceMesh.Peek());
 	Unknown_BE67BC->Unload("fa_att.ini");
 }
 
@@ -145,18 +145,18 @@ void AttributesPanelClass::Unknown_54()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
-	Unknown_BE67C4->Add(InterfaceMesh.Peek());
-	Experience = new UIExperienceClass(InterfaceMesh.Peek(), this);
+	TheFontManager->Add(InterfaceMesh.Peek());
+	Experience = new ExperienceBarsClass(InterfaceMesh.Peek(), this);
 	if (Experience) {
 		Experience->Unknown_08(Client->Get_Avatar());
 	}
 	AvatarPip = new AvatarPipClass;
-	Unknown90 = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_NAME_ATT", InterfaceMesh.Peek()));
-	LevelFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_LEVEL_ATT", InterfaceMesh.Peek()));
-	ClassNameFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CLASS_NAME_ATT", InterfaceMesh.Peek()));
-	RankFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_RANK_ATT", InterfaceMesh.Peek()));
-	CreditsFont = Create_Peek(Unknown_BE67C4->Get_Style("CHARACTER_CREDITS_ATT", InterfaceMesh.Peek()));
-	UnknownA4 = Create_Peek(Unknown_BE67C4->Get_Style("EXP_DEBT_ATT", InterfaceMesh.Peek()));
+	Unknown90 = Create_Peek(TheFontManager->Get_Style("CHARACTER_NAME_ATT", InterfaceMesh.Peek()));
+	LevelFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_LEVEL_ATT", InterfaceMesh.Peek()));
+	ClassNameFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_CLASS_NAME_ATT", InterfaceMesh.Peek()));
+	RankFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_RANK_ATT", InterfaceMesh.Peek()));
+	CreditsFont = Create_Peek(TheFontManager->Get_Style("CHARACTER_CREDITS_ATT", InterfaceMesh.Peek()));
+	UnknownA4 = Create_Peek(TheFontManager->Get_Style("EXP_DEBT_ATT", InterfaceMesh.Peek()));
 	Initialize();
 }
 
@@ -258,7 +258,7 @@ int AttributesPanelClass::Set_Level_Text(DeltaTemplateClass<int> *field, const c
 	int value = field ? field->Value : -1;
 	char text[256];
 	_snprintf(text, sizeof(text), "%d", value);
-	FontSys *font = Unknown_BE67C4->Get_Style(style, InterfaceMesh.Peek());
+	FontSys *font = TheFontManager->Get_Style(style, InterfaceMesh.Peek());
 	font->Change_Text(text, 0);
 	return(value);
 }

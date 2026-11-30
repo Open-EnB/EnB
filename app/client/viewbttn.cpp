@@ -176,7 +176,7 @@ bool ViewButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	bool turn = (!shift && ((mask & 0x20) || ((mask & 0x10) && hover == NULL)));
 	bool lock_speed = false;
 	bool lock_orient = false;
-	Unknown_57D6C0(sclient, &lock_speed, &lock_orient);
+	Get_Lock_States(sclient, &lock_speed, &lock_orient);
 	if (!turn || (lock_orient && lock_speed)) {
 		mouse->Set_Cursor(2);
 	} else {

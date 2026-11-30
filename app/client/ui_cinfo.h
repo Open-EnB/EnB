@@ -15,27 +15,27 @@ class BioInterface;			// ui_bio.h's bio tab (0xB0 bytes)
 class CharacterInfoInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	enum { MAX_BUTTONS = 5 };							// NAME 1: the constructor's loop (buttons 1..4)
-	CharacterInfoInterface(SpaceClientClass *client);						// 0x5734D0 (0xD8 bytes; deleting 0x573740)  // NAME 1 [client]: what the base's 0x5BB320 takes
+	enum { MAX_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the constructor's loop (buttons 1..4)
+	CharacterInfoInterface(SpaceClientClass *client);						// 0x5734D0 (0xD8 bytes; deleting 0x573740)  // NAME 3 agree qwen+sonnet [client]: what the base's 0x5BB320 takes
 	virtual ~CharacterInfoInterface();							// 0x573770 ('fa_cinfo.ini' unloaded)
 	virtual void Unknown_54();							// 0x5738B0 (the four tabs made, parented and initialised)
 	virtual void Activate();							// 0x573CE0 (activated: the mesh's fonts, the tab +0xB0 shown, the exit button on)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x573D50 (deactivated: the shown tab kept in +0xB0)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Unknown_60();							// 0x573DA0 (the base's)
-	virtual bool Process_Input(int key);					// 0x573DC0 (keys 1..3 the tabs, 4 the PDA, 6 taken)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// 0x573DC0 (keys 1..3 the tabs, 4 the PDA, 6 taken)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x573C70 (the base's, then each tab's with false)  // NAME 1 [view, arg]: InterfaceClass's
-	void Unknown_573E80(int tab);						// 0x573E80 (the shown tab, 1..3 or 0: the old one off, the new one on)  // NAME 1 [tab]: neutral
-	void Unknown_5741A0();								// 0x5741A0 (the menu fonts: the shown tab's lit)
-	bool Unknown_574220(int index);						// 0x574220 (index 0..2: that tab shown, or kept to show; G_ASSERT 'false' otherwise)  // NAME 1 [index]: neutral
-	void Unknown_5742B0(int index);						// 0x5742B0 (index 0..2: that tab shown, or kept for activation)  // NAME 1 [index]: neutral
+	void Unknown_573E80(int tab);						// 0x573E80 (the shown tab, 1..3 or 0: the old one off, the new one on)  // NAME 3 agree qwen+sonnet [tab]: neutral
+	void Update_Menu_Fonts();								// 0x5741A0 (the menu fonts: the shown tab's lit)	// NAME 3 agree qwen+sonnet; was Unknown_5741A0
+	bool Unknown_574220(int index);						// 0x574220 (index 0..2: that tab shown, or kept to show; G_ASSERT 'false' otherwise)  // NAME 3 agree qwen+sonnet [index]: neutral
+	void Unknown_5742B0(int index);						// 0x5742B0 (index 0..2: that tab shown, or kept for activation)  // NAME 3 agree qwen+sonnet [index]: neutral
 	LineDisplayClientClass *Get_Client() { return(Client); }	// (inline: 0x573E80's FAIL_IF '!Get_Client()')  // NAME 2 builder: the FAIL_IF's
 
-	int UnknownAC;										// +0xAC (the shown tab, 1..3; 0 none)
-	int UnknownB0;										// +0xB0 (the tab to show on activation; the constructor: 1)
-	RefCountPtr<AttributeSkillsInterface> UnknownB4;			// +0xB4 (the first tab, ui_attrb_skills.cpp's)
-	RefCountPtr<MissionInterface> UnknownB8;				// +0xB8 (the second tab, ui_missn.cpp's)
-	RefCountPtr<FactionInterface> UnknownBC;				// +0xBC (the third tab, ui_faction.cpp's)
+	int CurrentTab;										// +0xAC (the shown tab, 1..3; 0 none)	// NAME 3 agree qwen+sonnet; was UnknownAC
+	int PendingTab;										// +0xB0 (the tab to show on activation; the constructor: 1)	// NAME 3 agree qwen+sonnet; was UnknownB0
+	RefCountPtr<AttributeSkillsInterface> AttributesTab;			// +0xB4 (the first tab, ui_attrb_skills.cpp's)	// NAME 3 agree qwen+sonnet; was UnknownB4
+	RefCountPtr<MissionInterface> MissionTab;				// +0xB8 (the second tab, ui_missn.cpp's)	// NAME 3 agree qwen+sonnet; was UnknownB8
+	RefCountPtr<FactionInterface> FactionTab;				// +0xBC (the third tab, ui_faction.cpp's)	// NAME 3 agree qwen+sonnet; was UnknownBC
 	RefCountPtr<BioInterface> UnknownC0;					// +0xC0 (the bio tab)
-	ButtonGadgetClass *UnknownC4[MAX_BUTTONS];			// +0xC4 (the constructor fills 1..4: 'TSI15A.BUTTON00'..'02', 'TSI15A.EXIT')
+	ButtonGadgetClass *Buttons[MAX_BUTTONS];			// +0xC4 (the constructor fills 1..4: 'TSI15A.BUTTON00'..'02', 'TSI15A.EXIT')	// NAME 3 agree qwen+sonnet; was UnknownC4
 };
 #endif // UI_CINFO_H

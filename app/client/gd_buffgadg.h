@@ -73,7 +73,7 @@ public:
 	void Unknown_666570();								// 0x666570 (the tooltip text +0xC4: the tool tip, (type), a line per element)
 
 	BuffInfoClass *BuffInfo;							// +0x80  // NAME 3 agree qwen+sonnet: the assert's 'buffinfo' (ui_buff.cpp)
-	bool Unknown84;										// +0x84 (0x6664E0: the alternative tooltip shown)
+	bool IsHovered;										// +0x84 (0x6664E0: the alternative tooltip shown)	// NAME 3 agree qwen+sonnet; was Unknown84
 	BuffDataClass Info;								// +0x88  // NAME 3 agree qwen+sonnet: its type
 	float Unknown_B8;									// +0xB8 (the pulse's length, seconds; 0x666440 sets 1)
 	float Unknown_BC;									// +0xBC (the pulse's time)

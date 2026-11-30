@@ -427,7 +427,7 @@ void ChatWindowClass::Unknown_67FC60()
 	}
 }
 
-void ChatWindowClass::Unknown_67FFD0()
+void ChatWindowClass::Update()
 {
 	if (Hidden) {
 		return;

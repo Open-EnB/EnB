@@ -31,22 +31,22 @@ public:
 	LinearOffsetTextureMapperClass *Find_Mapper(RenderObjClass *model, const char *name);	// 0x59C430 (G_ASSERT 'false' l.161)  // NAME 2 [all]: what it does
 	void Set(float damage, bool immediate);									// 0x59C560  // NAME 2 [all]: what it does
 
-	LinearOffsetTextureMapperClass *Mapper0;	// +0x00  // NAME 2: the first sub object's mapper
-	LinearOffsetTextureMapperClass *Mapper1;	// +0x04  // NAME 2: the second sub object's mapper
+	LinearOffsetTextureMapperClass *Mapper0;	// +0x00  // NAME 3 agree qwen+sonnet: the first sub object's mapper
+	LinearOffsetTextureMapperClass *Mapper1;	// +0x04  // NAME 3 agree qwen+sonnet: the second sub object's mapper
 	AccelClass Offset;							// +0x08 (the mappers' U offset)  // NAME 2: what it holds
 	float Last;									// +0x18 (-1 at first: the last target)  // NAME 2: what it holds
 };
 
-class UIHullDamageClass  // NAME 2 [UIHullDamageClass]: ui_hdamg.cpp's class, its Message_Stat category 'HullDamage'
+class HullDamageDisplayClass  // NAME 3 agree qwen+sonnet; was UIHullDamageClass: ui_hdamg.cpp's class, its Message_Stat category 'HullDamage'
 {
 public:
-	UIHullDamageClass(RenderObjClass *model);			// 0x59BF30
-	~UIHullDamageClass();									// 0x59C0B0
+	HullDamageDisplayClass(RenderObjClass *model);			// 0x59BF30
+	~HullDamageDisplayClass();									// 0x59C0B0
 	void Set_Object(ClientObjectClass *object);			// 0x59C150  // NAME 2 [all]: what it does
-	virtual void Update();									// 0x59C190 (Message_Stat 'HullDamage' l.111)  // NAME 2: what it does
+	virtual void Update();									// 0x59C190 (Message_Stat 'HullDamage' l.111)  // NAME 3 agree qwen+sonnet: what it does
 
-	UIHullDamageQuadrantClass Quadrant[4];				// +0x04 (rt/rb, br/bl, lb/lt, tl/tr)  // NAME 2: 'VisibleQuadrantDamagePercent'
-	ClientObjectClass *Object;								// +0x74 (its +0x88 aux data)  // NAME 2: what it holds
+	UIHullDamageQuadrantClass Quadrants[4];				// +0x04 (rt/rb, br/bl, lb/lt, tl/tr)  // NAME 3 agree qwen+sonnet; was Quadrant: 'VisibleQuadrantDamagePercent'
+	ClientObjectClass *Object;								// +0x74 (its +0x88 aux data)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif
