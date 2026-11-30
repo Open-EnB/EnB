@@ -1,0 +1,22 @@
+"""Prove the renamed minimum against the unchanged exact caller's data edge."""
+from pathlib import Path
+import argparse,hashlib,json,os,struct,sys
+R=Path('/home/dev/Projects/EnB');sys.path.insert(0,str(R/'tools/re'))
+os.environ['ENB_RETAIL_INSTALL']='/home/dev/Games/earth-and-beyond/prefix/drive_c/Program Files (x86)/EA GAMES/Earth & Beyond'
+from objmatch import CoffObject
+from clientimage import ClientImage
+p=argparse.ArgumentParser();p.add_argument('before');p.add_argument('after');p.add_argument('--out',required=True);a=p.parse_args()
+old=CoffObject(a.before);new=CoffObject(a.after);img=ClientImage()
+names=['?Unknown_B8D438@@3HB','?MinimumThumbLength@@3HB'];proof=[]
+for obj,name in [(old,names[0]),(new,names[1])]:
+    sym=next(s for s in obj.symbols if s['name']==name and s['section']>0)
+    sec=obj.sections[sym['section']-1];off=sec['raw']+sym['value'];payload=obj.data[off:off+4]
+    assert struct.unpack('<i',payload)[0]==16 and payload==img.data[img.offset(0xB8D438):img.offset(0xB8D438)+4]
+    f=next(f for f in obj.functions() if f[0].startswith('?Set_Range@GadgetSlider@@'))
+    edges=[(off,width,kind,add) for off,width,kind,s,add in obj.reloc_targets(f[1],f[2],f[3]-f[2]) if s['name']==name]
+    assert edges and all(w==4 and k==6 and add==bytes(4) for off,w,k,add in edges)
+    for offset,width,kind,add in edges:assert img.u32(0x66FA90+offset)==0xB8D438
+    proof.append(dict(symbol=name,payload_value=16,anchor='GadgetSlider::Set_Range at0x66FA90',edge_offsets=[off for off,w,k,add in edges]))
+assert proof[0]['edge_offsets']==proof[1]['edge_offsets']
+Path(a.out).write_text(json.dumps(dict(address='0xB8D438',proof=proof,known_map={n:['0xB8D438'] for n in names},aliases={n:'0xB8D438' for n in names}),indent=2)+'\n')
+print('PASS: minimum data payload and all anchored caller edges')

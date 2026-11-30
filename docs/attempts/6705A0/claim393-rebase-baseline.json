@@ -1,0 +1,24 @@
+{
+  "format": "claim-source-replay-v1",
+  "target": "0x6705A0",
+  "source_provenance": {
+    "run": "baseline",
+    "base_revision": "bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a",
+    "inputs": [
+      {
+        "unit": "app/client/gd_slider.cpp",
+        "base_sha256": "ffbdf3487347435562718f65efbdae2238ac40c68dc5a321a705b67d09eb5a78",
+        "input_sha256": "ffbdf3487347435562718f65efbdae2238ac40c68dc5a321a705b67d09eb5a78",
+        "edits": []
+      },
+      {
+        "unit": "app/client/gd_slider.h",
+        "base_sha256": "c43e3ac93bfcf497a889006124e9479501d52556c0da56fcd68165e15d883b0c",
+        "input_sha256": "c43e3ac93bfcf497a889006124e9479501d52556c0da56fcd68165e15d883b0c",
+        "edits": []
+      }
+    ],
+    "replay_verified": true
+  },
+  "classification": "upstream rebase verification control, not another functional hypothesis"
+}

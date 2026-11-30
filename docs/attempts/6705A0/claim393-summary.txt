@@ -1,3 +1,5 @@
+Historical pre-rebase report for 4f9099d0a; final integrated source and proof are in claim393-rebase-summary.txt.
+
 Claim #393: GadgetSlider::Get_Thumb_Frame, 0x6705A0, 34 executable bytes.
 Base: 4f9099d0ab916d0159c74ba83213ebeaf947b402
 Final source hashes: {"app/client/gd_slider.cpp": "5e2efcf23b81d88f7b039a0d0d03b774ae0851e8e53b2e204aec8de0e162d5bb", "app/client/gd_slider.h": "6e48157415e92c5d0f509fcf430215f613ec844c228252e52c28d33922609891"}

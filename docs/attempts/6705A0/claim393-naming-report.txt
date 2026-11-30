@@ -1,3 +1,5 @@
+Historical pre-rebase report for 4f9099d0a; final integrated source and proof are in claim393-rebase-summary.txt.
+
 Claim393 naming pass; coordinator approves the shared-header changes.
 Raised to5: none.
 Descriptive2: Get_Thumb_Frame, ThumbLength, MinimumThumbLength, frame,
