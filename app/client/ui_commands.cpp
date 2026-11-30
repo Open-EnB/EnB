@@ -15,7 +15,6 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // The buttons Unknown_54 makes: their models' names (0xB7E4D4), also their tooltips' entries
 static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)

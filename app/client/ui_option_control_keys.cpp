@@ -15,7 +15,6 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 #include "gd_key_press.h"
 

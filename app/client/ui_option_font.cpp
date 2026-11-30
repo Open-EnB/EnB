@@ -14,7 +14,6 @@
 #include "unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 // fontDatabase (0xBE67B8) is declared by fontdatabase.h / tsk_game.h under the client's FAIL_IF name
 
 

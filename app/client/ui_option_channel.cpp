@@ -15,19 +15,6 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
 // The chat channels' names (.data 0xBA8C20-0xBA8C50, also read by ui_chat_panel.cpp's initialiser 0x568700)
-extern char *Unknown_BA8C20;	// NAME 1: neutral (D10): 'General'
-extern char *Unknown_BA8C24;	// NAME 1: neutral (D10): 'Out of Context'
-extern char *Unknown_BA8C28;	// NAME 1: neutral (D10): 'Market'
-extern char *Unknown_BA8C2C;	// NAME 1: neutral (D10): 'New Players'
-extern char *Unknown_BA8C30;	// NAME 1: neutral (D10): 'Terran'
-extern char *Unknown_BA8C34;	// NAME 1: neutral (D10): 'Jenquai'
-extern char *Unknown_BA8C38;	// NAME 1: neutral (D10): 'Progen'
-extern char *Unknown_BA8C3C;	// NAME 1: neutral (D10): 'Explorers'
-extern char *Unknown_BA8C40;	// NAME 1: neutral (D10): 'Warriors'
-extern char *Unknown_BA8C44;	// NAME 1: neutral (D10): 'Tradesmen'
-extern char *Unknown_BA8C48;	// NAME 1: neutral (D10): 'Sentinels'
-extern char *Unknown_BA8C4C;	// NAME 1: neutral (D10): 'Defenders'
-extern char *Unknown_BA8C50;	// NAME 1: neutral (D10): 'Enforcers'
 
 // The channel each check joins or leaves (0xBE5CB8, filled by the initialiser 0x5C8CC0), NULL for none
 static const char *Unknown_BE5CB8[21] = {	// NAME 1: neutral (D10)

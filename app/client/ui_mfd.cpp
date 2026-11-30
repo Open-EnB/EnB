@@ -20,7 +20,6 @@
 #include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5C8C, initialised by 0x5BB6D0)
 #include "ui_mfd.h"
 #include "ui_power.h"		// UIPowerClass (+0xC8)
-extern unsigned int Unknown_BE5F34;
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t != NULL && t->Unknown70 != 0) ? t : NULL); }	// (cameraeffects.cpp's)  // NAME 1: neutral (D10)
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 #define MFD_RAD_TO_DEG 57.29577791868204	// 0xAF3630  // NAME 2: what it holds

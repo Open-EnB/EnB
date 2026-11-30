@@ -54,7 +54,6 @@ static inline void Delete_Player(FriendsInfoClass *info)	// NAME 3 agree qwen+so
 
 
 
-extern FontManagerClass *TheFontManager;				// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // The buttons' models and tooltips (0xB7F268)
 static const char *Unknown_B7F268[] = { "exit", "add", "remove", "add_target", "send_message", "name", "status", "add_group" };	// NAME 1: neutral (D10)

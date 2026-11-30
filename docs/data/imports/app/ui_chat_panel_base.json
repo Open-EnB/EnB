@@ -1,5 +1,7 @@
 {
- "ambiguous": [],
+ "ambiguous": [
+  "0x474080"
+ ],
  "copy": "reconstructed",
  "description": "ChatPanelUIBase, the chat panel's base (ui_chat_panel_base.cpp's __FILE__ 0xB7D504; client 0x56D280-0x56E2A0): the constructor, destructor, slots +0x58, +0x88, +0x8C, +0x98 and the button and slider helpers so far",
  "expected": {},
@@ -14,7 +16,6 @@
   "0x45CC10",
   "0x474080",
   "0x4740B0",
-  "0x47D2E0",
   "0x4A1930",
   "0x4A19A0",
   "0x4A19C0",
@@ -41,13 +42,7 @@
   "0x56D300",
   "0x56D330",
   "0x56D4F0",
-  "0x56D510",
-  "0x56D6F0",
   "0x56D8D0",
-  "0x56D970",
-  "0x56DB20",
-  "0x56DD80",
-  "0x56DE60",
   "0x56DEE0",
   "0x56DF10",
   "0x56DF30",
@@ -77,7 +72,6 @@
   "0x45CC10",
   "0x474080",
   "0x4740B0",
-  "0x47D2E0",
   "0x4A1930",
   "0x4A19A0",
   "0x4A19C0",

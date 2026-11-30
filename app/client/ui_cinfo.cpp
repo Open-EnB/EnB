@@ -14,7 +14,6 @@
 #include "ui_missn.h"
 #include "ui_cinfo.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
 
 // What InterfaceClass's +0x40 points to, as far as this file calls it (as ui_avatar_cust.cpp declares it)
 class LineDisplayClientClass  // NAME 1: neutral (D10)

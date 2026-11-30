@@ -36,7 +36,6 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 
 
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: neutral (D10)
 
 // the PDA's window calls: sclient.h's PDAInterface 0x695780 (open window 'index') / 0x695A00 (close it)
 // and SpaceClientClass 0x744560 (slot +0x58 passes 0x19, slot +0x5C 0x1A)

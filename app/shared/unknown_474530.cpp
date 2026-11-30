@@ -42,7 +42,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern DisplacementMapLandClass *TheDisplacementMapLand;	// NAME 3 agree qwen+sonnet; was Unknown_BDC0D8: unknown
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 

@@ -10,7 +10,6 @@
 #include "control_keys_manager.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\auth_product.h"
-extern FontManagerClass *TheFontManager;	// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4, as ui_login.cpp's
 
 // The buttons Unknown_54 makes: their models' names and their texts (0xB82B7C / 0xB82B88)
 static const char *Unknown_B82B7C[2] = { "exit", "ok" };	// NAME 1: neutral (D10)
