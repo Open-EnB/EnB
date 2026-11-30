@@ -74,16 +74,7 @@ public:
 static ENBAssetManager BDADC0;
 extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
 static struct Replay_Asset_Manager { Replay_Asset_Manager() { AssetManager = &BDADC0; } } Replay_Asset_Manager_Set;
-// Stays a copy of tests/kerneltest/unknown_bfaee0.h's: this program's build stage does not copy tests/kerneltest (C1083).
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() {}
-};
+#include "unknown_bfaee0.h"	// UnknownBFAEE0Class: kerneltest's stand-in for 0xBFAEE0 (the build stage copies it)
 static UnknownBFAEE0Class BFAEE0;
 UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;
 

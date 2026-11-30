@@ -48,7 +48,8 @@ public:
 	bool Unknown4074;
 };
 static ENBAssetManager BDADC0;
-ENBAssetManager *AssetManager = &BDADC0;
+extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
+static struct Kerneltest_Asset_Manager { Kerneltest_Asset_Manager() { AssetManager = &BDADC0; } } Kerneltest_Asset_Manager_Set;
 // WW3DAssetManager::TheInstance (0xBFAEE0): Shutdown calls its slot +0x10, Release_Unused_Assets. This
 // object stands in for it, so ww3d2.lib(assetmgr.obj), and through it ww3d.obj (taskstest.cpp's
 // WW3D::Begin_Render / End_Render), stays out of the link

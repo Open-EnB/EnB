@@ -68,17 +68,9 @@ public:
 	bool Unknown4074;
 };
 static ENBAssetManager BDADC0;
-ENBAssetManager *AssetManager = &BDADC0;
-// Stays a copy of tests/kerneltest/unknown_bfaee0.h's: this program's build stage does not copy tests/kerneltest (C1083).
-class UnknownBFAEE0Class
-{
-public:
-	virtual void Unknown_00() {}
-	virtual void Unknown_04() {}
-	virtual void Unknown_08() {}
-	virtual void Unknown_0C() {}
-	virtual void Unknown_10() {}
-};
+extern ENBAssetManager *AssetManager;	// 0xBDADC0: kernel.cpp's (compiled here), set at start-up
+static struct Movietest_Asset_Manager { Movietest_Asset_Manager() { AssetManager = &BDADC0; } } Movietest_Asset_Manager_Set;
+#include "unknown_bfaee0.h"	// UnknownBFAEE0Class: kerneltest's stand-in for 0xBFAEE0 (the build stage copies it)
 static UnknownBFAEE0Class BFAEE0;
 UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;
 void G_Assert_Report(const char *expr, const char *file, int line) { Movie_Log("G_ASSERT %s (%s %d)\n", expr, file, line); }

@@ -16,5 +16,5 @@ static FontStringFilesClass *Empty_String_Files()
 	new (&files->Files) std::hash_map<std::string, StringFileEntryStruct *>;
 	return files;
 }
-extern FontStringFilesClass *Unknown_BE67BC;	// 0xBE67BC (fontdatabase.cpp's, app.lib), set at start-up
+
 static struct Clienttest_String_Files { Clienttest_String_Files() { Unknown_BE67BC = Empty_String_Files(); } } Clienttest_String_Files_Set;
