@@ -46,7 +46,7 @@ class SkillNamesDatabase { public: static const char *Unknown_818200(int skill);
 	static unsigned int Unknown_8185C0(int skill, int index); };	// NAME 1: neutral (D10)
 bool Unknown_496960(RenderObjClass *robj, float x, float y, const LayerClass &layer);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int index);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// ro_funcs.cpp's  // NAME 1: neutral (D10)
 
 // 0x662DC0
 AttributeSkillsGadget::AttributeSkillsGadget() :

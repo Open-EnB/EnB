@@ -397,6 +397,6 @@ char *Damage_Spread_Name(char *buffer, int size, int a)
 //   caller (workflow.md 3.1.2); Damage_Spread_From_Name (line 376) is inlined in it. 0x49D760 is placed by position
 //   (no assert): it frees the vector the file owns.
 // - Nothing in the client calls Load_Damage_Types or the accessors; only Unknown_49E210 has a caller
-//   (UIItemExaminationTitleClass::Set_Subtitles 0x53A2F0). The tables: 0xB727E8 (the names, NULL-ended), 0xB72810 (the
+//   (ItemExaminationTitleClass::Set_Subtitles 0x53A2F0). The tables: 0xB727E8 (the names, NULL-ended), 0xB72810 (the
 //   display names, "" for the last three), 0xB72834 (the marks, NULL-ended), 0xB72848 (the spreads, NULL-ended).
 // - Has_Application_Interval returns an int (mov eax, 1), not a bool.

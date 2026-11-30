@@ -35,7 +35,7 @@
 #include "..\shared\auxdata\delta_template.h"
 #include "..\shared\auth_product.h"
 extern FontManagerClass *TheFontManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE67C4: 0xBE67C4
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp)
 
 void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 0x496C00 (ro_funcs.cpp, cdecl): the model's texture colour at (u, v)  // NAME 1 [all]: as ui_shipcust.cpp's
@@ -1320,7 +1320,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
-			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), Unknown_B08CC4 | Unknown_B08CB8, 0);
+			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);

@@ -5,7 +5,7 @@
 **
 **	The key list of a screen (InterfaceClass +0x4C): the key events a screen answers and the
 **	handler id of each. ControlKeysManager::Add_Keys_To_List / Remove_Keys_From_List fill it from the user's key
-**	mappings; the screens add their fixed keys (Escape, Return) themselves. The keys are the
+**	mappings; the screens add their fixed keys (Escape_Text, Return) themselves. The keys are the
 **	kernel's input events (kernel.h's KernelEventClass, 16 bytes): the entry 0x721C70 copies one
 **	whole and hands it to the input dispatcher (0x429AF0 / 0x429D90).
 */

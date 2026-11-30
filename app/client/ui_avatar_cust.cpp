@@ -21,7 +21,7 @@
 extern RandomClass Unknown_BDBB84;					// NAME 1 [Unknown_BDBB84]: neutral (D10), as eff_o.cpp's
 #include "local_interface_sort.h"	// InterfaceSortScopeClass (0x54BD30)
 #include "gd_uimesh.h"	// ButtonGadgetClass (0x54BD30's buttons)
-#include "control_key_list.h"	// ControlKeyListClass (0x54BD30: Escape)
+#include "control_key_list.h"	// ControlKeyListClass (0x54BD30: Escape_Text)
 
 
 
@@ -153,7 +153,7 @@ class UIAvatrPullClass	// NAME 1: neutral (D10), as unknown_585920.cpp / ui_avat
 };
 
 RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl, ro_funcs.cpp's neighbourhood)  // NAME 3 agree qwen+sonnet [robj]: neutral
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int unknown);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, unknown 1 neutral]: as ui_manu.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, stage]; was unknown: as ui_manu.cpp's
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)

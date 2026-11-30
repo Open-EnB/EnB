@@ -16,9 +16,9 @@
 #include "..\..\ww3d2\vertmaterial.h"
 #include "..\..\ww3d2\scene.h"
 
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);
 
-UIMeshClass::UIMeshClass(const char *name, int count) : ObserverSubjectClass(2), InterfaceMesh(NULL), Unknown2C(NULL), Unknown6C(0), Unknown70(0)
+UIMeshClass::UIMeshClass(const char *name, int count) : ObserverSubjectClass(2), InterfaceMesh(NULL), AnimCombo(NULL), ChannelCount(0), Unknown70(0)
 {
 	Load_Model(name, count);
 }
@@ -33,7 +33,7 @@ UIMeshClass::UIMeshClass(const char *name, int count) : ObserverSubjectClass(2),
 
 
 // 0x5B8330 (the hsv zeros are a Vector3 temporary inside the new expression: the client stores them after the allocation's null test)
-UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjectClass(2), Unknown6C(1), Unknown70(0)
+UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjectClass(2), ChannelCount(1), Unknown70(0)
 {
 	G_ASSERT(client);
 	RenderStateListClass *list = client->RSLRegistry->Unknown_764060(name);
@@ -45,11 +45,11 @@ UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjec
 
 
 	G_ASSERT((InterfaceMesh != 0) && "Can't find mesh");
-	Unknown2C = new HAnimComboClass;
-	Unknown4C.Resize(Unknown6C);
-	Unknown5C.Resize(Unknown6C);
-	for (int i = 0; i < Unknown6C; i++) {
-		Unknown4C[i] = new UIProcListClass;
+	AnimCombo = new HAnimComboClass;
+	ChannelQueues.Resize(ChannelCount);
+	Unknown5C.Resize(ChannelCount);
+	for (int i = 0; i < ChannelCount; i++) {
+		ChannelQueues[i] = new UIProcListClass;
 		Unknown5C[i] = false;
 	}
 }
@@ -66,20 +66,20 @@ void UIMeshClass::Load_Model(const char *name, int count)
 		InterfaceMesh->Remove();
 		InterfaceMesh->Release_Ref();
 		InterfaceMesh = NULL;
-		delete Unknown2C;
-		Unknown2C = NULL;
-		for (int i = 0; i < Unknown6C; i++) {
-			for (DataNode<UIProcessClass *> *node = Unknown4C[i]->First_Valid(); node != NULL; node = Unknown4C[i]->First_Valid()) {
+		delete AnimCombo;
+		AnimCombo = NULL;
+		for (int i = 0; i < ChannelCount; i++) {
+			for (DataNode<UIProcessClass *> *node = ChannelQueues[i]->First_Valid(); node != NULL; node = ChannelQueues[i]->First_Valid()) {
 				delete node->Get();
 			}
-			delete Unknown4C[i];
-			Unknown4C[i] = NULL;
+			delete ChannelQueues[i];
+			ChannelQueues[i] = NULL;
 			Unknown5C[i] = false;
 		}
-		for (DataNode<UIProcessClass *> *node = Unknown30.First_Valid(); node != NULL; node = Unknown30.First_Valid()) {
+		for (DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid(); node != NULL; node = RunningProcesses.First_Valid()) {
 			delete node->Get();
 		}
-		Unknown6C = 0;
+		ChannelCount = 0;
 		Unknown70 = 0;
 	}
 	if (name != NULL) {
@@ -100,12 +100,12 @@ void UIMeshClass::Load_Model(const char *name, int count)
 
 		FAIL_IF(!InterfaceMesh) {
 		} else {
-			Unknown2C = new HAnimComboClass;
-			Unknown6C = count;
-			Unknown4C.Resize(count);
+			AnimCombo = new HAnimComboClass;
+			ChannelCount = count;
+			ChannelQueues.Resize(count);
 			Unknown5C.Resize(count);
-			for (int i = 0; i < Unknown6C; i++) {
-				Unknown4C[i] = new UIProcListClass;
+			for (int i = 0; i < ChannelCount; i++) {
+				ChannelQueues[i] = new UIProcListClass;
 				Unknown5C[i] = false;
 			}
 		}
@@ -188,7 +188,7 @@ void UIMeshClass::Unknown_5B8DF0(int id, const char *anim_name, bool loop, bool 
 {
 	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, a, b, c, d);
 	proc->Id = id;
-	Unknown30.Add_Head(&proc->Node);
+	RunningProcesses.Add_Head(&proc->Node);
 }
 
 // NOT EXACT: 0x5B8EE0 (0.50): register choice (slot in edx, the node through lea ecx)
@@ -197,16 +197,16 @@ void UIMeshClass::Unknown_5B8EE0(int slot, int id, const char *anim_name, bool l
 	UIProcessClass *proc = new UIAnimProcessClass(this, anim_name, loop, a, b, c, d);
 	proc->Slot = slot;
 	proc->Id = id;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 // NOT EXACT: 0x5B8FF0 (0.50): as 0x5B8EE0
-void UIMeshClass::Unknown_5B8FF0(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d)
+void UIMeshClass::Queue_Morph_Animation(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d)
 {
 	UIProcessClass *proc = new UIAnimProcessClass(this, (HAnimClass *)morph_anim, loop, a, b, c, d);
 	proc->Slot = slot;
 	proc->Id = id;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 void UIMeshClass::Attach_Object(const char *bone_name, RenderObjClass *object)
@@ -250,12 +250,12 @@ UIProcessClass *UIMeshClass::Unknown_5B92D0(int slot)
 		return(NULL);
 	}
 	DataNode<UIProcessClass *> *node;
-	while ((node = Unknown4C[slot]->First_Valid()) != NULL) {
+	while ((node = ChannelQueues[slot]->First_Valid()) != NULL) {
 		UIProcessClass *proc = node->Get();
 		if (proc->Unknown_04()) {
 			Unknown5C[slot] = true;
 			node->Unlink();
-			Unknown30.Add_Head(node);
+			RunningProcesses.Add_Head(node);
 			return(proc);
 		}
 		delete proc;
@@ -270,14 +270,14 @@ void UIMeshClass::Unknown_00()
 
 void UIMeshClass::Process()
 {
-	for (int i = 0; i < Unknown6C; i++) {
+	for (int i = 0; i < ChannelCount; i++) {
 		Unknown_5B92D0(i);
 	}
 	float time = WW3D::Get_Frame_Time() * 0.001f;
-	if (Unknown2C->Get_Num_Anims() != 0) {
-		Unknown2C->Reset();
+	if (AnimCombo->Get_Num_Anims() != 0) {
+		AnimCombo->Reset();
 	}
-	DataNode<UIProcessClass *> *node = Unknown30.First_Valid();
+	DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid();
 	while (node != NULL) {
 		DataNode<UIProcessClass *> *next = node->Next_Valid();
 		UIProcessClass *proc = node->Get();
@@ -294,9 +294,9 @@ void UIMeshClass::Process()
 		}
 		node = next;
 	}
-	if (Unknown2C->Get_Num_Anims() != 0) {
-		Unknown2C->Normalize_Weights();
-		InterfaceMesh->Set_Animation(Unknown2C);
+	if (AnimCombo->Get_Num_Anims() != 0) {
+		AnimCombo->Normalize_Weights();
+		InterfaceMesh->Set_Animation(AnimCombo);
 	} else {
 		InterfaceMesh->Set_Animation();
 	}
@@ -304,7 +304,7 @@ void UIMeshClass::Process()
 
 void UIMeshClass::Unknown_5B9550(int id)
 {
-	DataNode<UIProcessClass *> *node = Unknown30.First_Valid();
+	DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid();
 	while (node != NULL) {
 		DataNode<UIProcessClass *> *next = node->Next_Valid();
 		UIProcessClass *proc = node->Get();
@@ -323,12 +323,12 @@ void UIMeshClass::Unknown_5B95E0(int slot, int arg)
 {
 	UIProcessClass *proc = new UIProc5DD7E0Class(this, arg);
 	proc->Slot = slot;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 void UIMeshClass::Unknown_5B9830()
 {
-	DataNode<UIProcessClass *> *node = Unknown30.First_Valid();
+	DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid();
 	while (node != NULL) {
 		DataNode<UIProcessClass *> *next = node->Next_Valid();
 		UIProcessClass *proc = node->Get();
@@ -343,7 +343,7 @@ void UIMeshClass::Unknown_5B9830()
 
 void UIMeshClass::Unknown_5B98B0(int slot, int id)
 {
-	DataNode<UIProcessClass *> *node = Unknown4C[slot]->First_Valid();
+	DataNode<UIProcessClass *> *node = ChannelQueues[slot]->First_Valid();
 	while (node != NULL) {
 		DataNode<UIProcessClass *> *next = node->Next_Valid();
 		UIProcessClass *proc = node->Get();
@@ -356,7 +356,7 @@ void UIMeshClass::Unknown_5B98B0(int slot, int id)
 
 void UIMeshClass::Unknown_5B9930(int id)
 {
-	for (int i = 0; i < Unknown6C; i++) {
+	for (int i = 0; i < ChannelCount; i++) {
 		Unknown_5B98B0(i, id);
 	}
 }
@@ -384,14 +384,14 @@ void UIMeshClass::Unknown_5B9A70(int slot, int arg, bool on)
 {
 	UIProcessClass *proc = new UIProc5DD770Class(this, arg, on);
 	proc->Slot = slot;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 void UIMeshClass::Unknown_5B9BC0(int slot, const char *name, int arg)
 {
 	UIProcessClass *proc = new UIProc5DD830Class(this, name, arg);
 	proc->Slot = slot;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 
@@ -452,7 +452,7 @@ void UIMeshClass::Queue_Set_Hidden(int slot, const char *name, bool on)
 {
 	UIProcessClass *proc = new UIProc5DD8A0Class(this, name, on);
 	proc->Slot = slot;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 void UIMeshClass::Unknown_5B9FB0(const char *name, bool hide)
@@ -482,7 +482,7 @@ void UIMeshClass::Queue_Play_Sound(int slot, const char *name)
 {
 	UIProcessClass *proc = new UIProc5DD910Class(this, name);
 	proc->Slot = slot;
-	Unknown4C[slot]->Add_Tail(&proc->Node);
+	ChannelQueues[slot]->Add_Tail(&proc->Node);
 }
 
 void UIMeshClass::Play_Sound(const char *name)
@@ -495,10 +495,10 @@ bool UIMeshClass::Unknown_5BA2A0(int slot)
 	if (Unknown5C[slot]) {
 		return(false);
 	}
-	if (Unknown4C[slot]->First_Valid() != NULL) {
+	if (ChannelQueues[slot]->First_Valid() != NULL) {
 		return(false);
 	}
-	for (DataNode<UIProcessClass *> *node = Unknown30.First_Valid(); node != NULL; node = node->Next_Valid()) {
+	for (DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid(); node != NULL; node = node->Next_Valid()) {
 		if (node->Get()->Slot == slot) {
 			return(false);
 		}
@@ -508,7 +508,7 @@ bool UIMeshClass::Unknown_5BA2A0(int slot)
 
 bool UIMeshClass::Unknown_5BA320(int index, bool reverse)
 {
-	HAnimComboDataClass *data = Unknown2C->Peek_Anim_Combo_Data(index);
+	HAnimComboDataClass *data = AnimCombo->Peek_Anim_Combo_Data(index);
 	if (data == NULL) {
 		return(true);
 	}
@@ -542,7 +542,7 @@ bool UIMeshClass::Unknown_5BA320(int index, bool reverse)
 int UIMeshClass::Unknown_5BA3B0(int slot)
 {
 	if (Unknown5C[slot]) {
-		for (DataNode<UIProcessClass *> *node = Unknown30.First_Valid(); node != NULL; node = node->Next_Valid()) {
+		for (DataNode<UIProcessClass *> *node = RunningProcesses.First_Valid(); node != NULL; node = node->Next_Valid()) {
 			UIProcessClass *proc = node->Get();
 			if (proc->Slot == slot) {
 				return(proc->Id);

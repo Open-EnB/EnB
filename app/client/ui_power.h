@@ -5,7 +5,7 @@
 #ifndef UI_POWER_H  // NAME 1 [ui_power.h]: provisional header name
 #define UI_POWER_H
 
-#include "ui_cpit.h"		// UnknownObjectWatchClass (interim placement, D137)
+#include "ui_cpit.h"		// ObjectWatchClass (interim placement, D137)
 
 class RenderObjClass;
 class LayerClass;
@@ -18,7 +18,7 @@ class UIPowerGaugeClass;	// ui_power.cpp's (over gd_gauge.h's gauge)
 // The parent's holder: a plain base declared first (the constructor stores Parent before the watcher's vtable and
 // node, 0x5DBFE3); VC6 lays the polymorphic watcher out first, so Parent sits at +0x18 (ui_experience.cpp's twin)
 class UnknownPowerParentClass { public: UnknownPowerParentClass(InterfaceClass *parent) : Parent(parent) {} InterfaceClass *Parent; };	// NAME 1: neutral (D10)
-class UIPowerClass : public UnknownPowerParentClass, public UnknownObjectWatchClass	// NAME 1: neutral (D10), from the tooltips' section UI_POWER
+class UIPowerClass : public UnknownPowerParentClass, public ObjectWatchClass	// NAME 1: neutral (D10), from the tooltips' section UI_POWER
 {
 public:
 	UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg);	// 0x5DBFC0 ('reactor_bar%d', 'shield_bar%d', 'hull_bar%d')  // NAME 1 [mesh, layer, parent, arg]: what the set-ups pass

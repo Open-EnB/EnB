@@ -40,7 +40,7 @@ public:
 class InterfaceUnknown58Class  // NAME 1: neutral (D10)
 {
 public:
-	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);	void Unknown_686DD0(RenderObjClass *robj);	// 0x686CC0 / 0x686DD0
+	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);	void Unknown_686DD0(RenderObjClass *robj);	// 0x686CC0 / 0x686DD0	// NAME 3 agree qwen+sonnet; was Unknown_686CC0
 };
 
 // 0x549640
@@ -120,7 +120,7 @@ void AttributeSkillsInterface::Unknown_54()
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
+	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(InterfaceMesh.Peek(), (SceneClass *)Unknown44);	// (InterfaceClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 

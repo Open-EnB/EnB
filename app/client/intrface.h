@@ -71,7 +71,7 @@ class InterfaceUnknown58Class  // NAME 1: neutral (D10)
 public:
 	InterfaceUnknown58Class();																// 0x686B50
 	~InterfaceUnknown58Class();																// 0x686B80
-	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);							// 0x686CC0	// NAME 3 agree qwen+sonnet [scene]
+	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);							// 0x686CC0	// NAME 3 agree qwen+sonnet [scene 3 agree qwen+sonnet]; was Unknown_686CC0
 	void Unknown_686DA0(RenderObjClass *&robj, SceneClass *scene);							// 0x686DA0	// NAME 3 agree qwen+sonnet [scene]
 	void Unknown_686DD0(RenderObjClass *robj);												// 0x686DD0
 	void Activate();																	// 0x686E90 (activated)	// NAME 3 agree qwen+sonnet; was Unknown_686E90

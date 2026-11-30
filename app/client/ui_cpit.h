@@ -24,10 +24,10 @@ class CockpitInterface;
 // A watched object pointer over UnknownAF0DD0Class (0x18 bytes before a subclass's own members; slots +0x04 / +0x08
 // 0x57DC20 / 0x57DBF0 first emitted in ui_cpit.cpp, shared by the cockpit's two watchers and the 0x28-byte object
 // 0x5DBFC0 at its +0xD0): slot +0x0C is the subclass's notice that the object goes (interim placement: D137)
-class UnknownObjectWatchClass : public UnknownAF0DD0Class	// NAME 1: neutral (D10)
+class ObjectWatchClass : public UnknownAF0DD0Class	// NAME 3 agree qwen+sonnet; was UnknownObjectWatchClass: neutral (D10)
 {
 public:
-	UnknownObjectWatchClass() : Object(NULL) {}
+	ObjectWatchClass() : Object(NULL) {}
 	virtual void Unknown_04(int arg) { Unknown_Watch_0C(); Unknown_08(NULL); }	// +0x04 0x57DC20 (the object's node goes)  // NAME 1 [arg]: eff_o.h's
 	virtual void Unknown_08(ClientObjectClass *object) { Object = object; Unknown_73FDB0(&Node, object); }	// +0x08 0x57DBF0  // NAME 1 [object]: what it holds
 	virtual void Unknown_Watch_0C() = 0;						// +0x0C
@@ -39,7 +39,7 @@ public:
 };
 
 // The cockpit's watcher of the hulk being looted (+0xF4; vtable 0xAF0DBC, constructor 0x584A80)
-class UICpitHulkWatchClass : public UnknownObjectWatchClass	// NAME 1: neutral (D10)
+class UICpitHulkWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
 {
 public:
 	UICpitHulkWatchClass(CockpitInterface *owner);			// 0x584A80  // NAME 2 [owner]: what it holds
@@ -50,7 +50,7 @@ public:
 };
 
 // The cockpit's watcher of the object being harvested (+0x110; vtable 0xAF0DA8, constructor 0x584B70)
-class UICpitHarvestWatchClass : public UnknownObjectWatchClass	// NAME 1: neutral (D10)
+class UICpitHarvestWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
 {
 public:
 	UICpitHarvestWatchClass(CockpitInterface *owner);		// 0x584B70  // NAME 2 [owner]: what it holds

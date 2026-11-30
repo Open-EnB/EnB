@@ -62,7 +62,7 @@ TextGadgetClass::TextGadgetClass(int length, unsigned int flags, const char *cha
 	Next(NULL)
 {
 	Edit = new StringEditClass(length, NULL, flags, chars);
-	PasswordEdit = new StringEditClass(length, NULL, Unknown_B08CC4, NULL);
+	PasswordEdit = new StringEditClass(length, NULL, TEXT_GADGET_FLAGS, NULL);
 }
 
 TextGadgetClass::~TextGadgetClass()

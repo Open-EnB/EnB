@@ -183,7 +183,7 @@ void ExperienceBarsClass::Unknown_Watch_0C()
 void ExperienceBarsClass::Unknown_08(ClientObjectClass *object)
 {
 	Unknown_58C7B0();
-	UnknownObjectWatchClass::Unknown_08(object);
+	ObjectWatchClass::Unknown_08(object);
 }
 
 // @0x58CB50  (CombatExp through Unknown_Experience_Find: Unknown_Find_Field out of line there under the file end's inline_depth; named names at the other two)

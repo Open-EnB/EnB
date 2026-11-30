@@ -36,7 +36,7 @@ public:
 };
 
 // drag_slot_data.cpp's drag of a slot (the slot window's +0xA0), as this file calls it
-class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04();
@@ -60,7 +60,7 @@ struct UIInvSlotGadgetStruct	// NAME 1: neutral (D10): a slot gadget's +0x68, as
 struct UIInvEventStruct	// NAME 1: neutral (D10): the event 0x59FE30 and 0x5A05B0 test, as far as they read it
 {
 	unsigned short Unknown00;
-	unsigned short Flags;								// +0x02 (0x100, 0x200, 0x1000)  // NAME 2: what it holds
+	unsigned short Flags;								// +0x02 (0x100, 0x200, 0x1000)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 // A slot gadget's table as far as 0x59FE30 calls it (slot +0xA4)
@@ -84,7 +84,7 @@ public:
 struct UIInvViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it
 {
 	char Unknown00[0x2C];
-	DragSlotDataClass *Unknown2C;				// +0x2C
+	SlotDragClass *Unknown2C;				// +0x2C
 };
 
 #include "ui_mesh.h"	// the strips' models
@@ -107,20 +107,20 @@ void UIInvStripClass::Add(RenderObjClass *robj)
 {
 	FAIL_IF(!robj) return;
 	robj->Add_Ref();
-	Robjs.push_back(robj);
+	SlotObjects.push_back(robj);
 }
 
 // 0x59F2C0
 void UIInvStripClass::Unknown_54()
 {
 	UIInvClass::Unknown_54();
-	int count = Robjs.size();
+	int count = SlotObjects.size();
 	for (int i = 0; i < count; i++) {
-		Unknown_496AE0(Robjs[i], true);
-		Unknown_AC(Robjs[i], NULL);
-		REF_PTR_RELEASE(Robjs[i]);
+		Unknown_496AE0(SlotObjects[i], true);
+		Unknown_AC(SlotObjects[i], NULL);
+		REF_PTR_RELEASE(SlotObjects[i]);
 	}
-	Robjs.clear();
+	SlotObjects.clear();
 }
 
 // 0x59F3D0
@@ -179,14 +179,14 @@ void UIInvClass::Unknown_54()
 			Name = "SHIP_CARGO";
 			UnknownB0 = -1;
 			InvType = 1;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			UnknownC8 = 0x1000;
 			break;
 		case 1:
 			Name = "SHIP_EQUIP";
 			InvType = 2;
 			UnknownB0 = -1;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
 		case 2:
@@ -211,32 +211,32 @@ void UIInvClass::Unknown_54()
 			Name = "COMMOD_EXCHANGE_CARGO";
 			InvType = 1;
 			UnknownB8_0 = true;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 6:
 			Name = "COMMOD_EXCHANGE_VENDOR";
 			InvType = 4;
 			UnknownB8_0 = true;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 7:
 			Name = "VENDOR_TRADE";
 			UnknownB0 = -1;
 			InvType = 4;
 			UnknownB8_0 = true;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 8:
 			Name = "SHIP_EQUIP_CARGO";
 			InvType = 1;
 			UnknownB8_0 = true;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 9:
 			Name = "SHIP_EQUIP_EQUIP";
 			InvType = 2;
 			UnknownB8_0 = true;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 10:
 			Name = "PDA_CARGO";
@@ -244,13 +244,13 @@ void UIInvClass::Unknown_54()
 			InvType = 1;
 			UnknownC8 = 0x1000;
 			UnknownB8_3 = false;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 11:
 			Name = "PDA_EQUIP";
 			InvType = 2;
 			UnknownB0 = -1;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
 		case 12:
@@ -259,48 +259,48 @@ void UIInvClass::Unknown_54()
 			UnknownB0 = -1;
 			UnknownB8_0 = false;
 			UnknownB8_1 = false;
-			UnknownB8_2 = false;
+			AllowDrag = false;
 			break;
 		case 13:
 			Name = "MANUFACTURE_SLOT";
 			InvType = 12;
 			UnknownB0 = -1;
 			UnknownB8_0 = false;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 14:
 			Name = "MANUFACTURING_OVERRIDE";
 			InvType = 14;
 			UnknownB0 = -1;
 			UnknownB8_0 = false;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 15:
 			Name = "PLAYER_TRADE_DISPLAY";
 			UnknownB0 = -1;
 			InvType = 16;
 			UnknownB8_0 = false;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 16:
 			Name = "TARGET_TRADE_DISPLAY";
 			UnknownB0 = -1;
 			InvType = 17;
 			UnknownB8_0 = false;
-			UnknownB8_2 = false;
+			AllowDrag = false;
 			break;
 		case 17:
 			Name = "PLAYER_VAULT";
 			UnknownB0 = -1;
 			InvType = 3;
-			UnknownB8_2 = true;
+			AllowDrag = true;
 			break;
 		case 18:
 			Name = "REWARD_SLOT";
 			UnknownB0 = -1;
 			InvType = 19;
 			UnknownB8_0 = false;
-			UnknownB8_2 = false;
+			AllowDrag = false;
 			break;
 	}
 	G_ASSERT(InvType != INV_NONE);
@@ -472,7 +472,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 {
 	bool down = ((UIInvEventStruct *)event)->Flags >> 12 & 1;
 	bool button = (mask & 0xF0) != 0;
-	int slot = slot_gadget->Unknown_670910();
+	int slot = slot_gadget->Get_Slot();
 	if (down && button && SlotDrag->Unknown10 != 2) {
 		switch (SlotDrag->Unknown1C) {
 			case 0:
@@ -501,7 +501,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 		return(true);
 	}
 	if (down) {
-		if (UnknownB8_2 && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Unknown_5A0740(slot_gadget)) {
+		if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(slot_gadget)) {
 			SlotDrag->Unknown_0C();
 		}
 	} else {
@@ -541,7 +541,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 {
 	G_ASSERT(InvType == INV_VENDOR);
-	int slot = UnknownB4;
+	int slot = SelectedSlot;
 
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return;
 	InvDataClass *inv = SlotData->Unknown_10();
@@ -568,7 +568,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 bool UIInvClass::Unknown_5A02E0(bool arg)
 {
 	G_ASSERT(InvType == INV_VENDOR);
-	int slot = UnknownB4;
+	int slot = SelectedSlot;
 
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return(false);
 	int num = 1;
@@ -599,7 +599,7 @@ bool UIInvClass::Unknown_5A02E0(bool arg)
 // 0x5A03B0
 bool UIInvClass::Unknown_5A03B0(bool arg)
 {
-	int slot = UnknownB4;
+	int slot = SelectedSlot;
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return(false);
 	int num = 1;
 	if (arg) {
@@ -651,16 +651,16 @@ void UIInvClass::Unknown_5A0450(int type, int *num_items, int *num_slots)
 void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg)
 {
 	if (!Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
-		int slot = gadget->Unknown_670910();
+		int slot = gadget->Get_Slot();
 		if (UnknownB8_0) {
 			InvDataClass *inv = SlotData->Unknown_10();
 			int id = inv->Unknown_688830()->Get_Item_Template_ID(slot);
 			if (id == -1 || id == -2) return;
-			UnknownB4 = slot;
+			SelectedSlot = slot;
 			Unknown_C8();
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 		}
-		if (UnknownB8_2) {
+		if (AllowDrag) {
 			int mode = 2;
 			if (((UIInvEventStruct *)event)->Flags & 0x200) {
 				mode = 1;
@@ -675,7 +675,7 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 // 0x5A06C0
 void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 {
-	if (UnknownB8_2 && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Unknown_5A0740(gadget)) {
+	if (AllowDrag && !Is_Busy() && ((UIInvViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag && Handle_Drop(gadget)) {
 		SlotDrag->Unknown_0C();
 	}
 }
@@ -738,7 +738,7 @@ void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 
 // the drop: a shortcut gadget uses the item, a cargo / vault view transfers it, a vendor buys / sells it, the drag onto a gadget makes a shortcut or moves it (0x5A0D00 / 0x5A0EB0); the inventory-gadget branch returns !Is_Busy() itself (VC6 merges the two tails as the client's registers show) and the use packet takes the ship's ID through a game_id local as the slot event Unknown_98 0x59FE30 above does (l.488); R10d, attempts.py show 0x5A0740
 // 0x5A0740
-bool UIInvClass::Unknown_5A0740(SlotDataGadget *slot_gadget)
+bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return(true);
@@ -967,9 +967,9 @@ bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
 
 
 	FAIL_IF(!to) return(false);
-	int to_slot = inv_gadget->Unknown_670910();
+	int to_slot = inv_gadget->Get_Slot();
 	bool all = (SlotDrag->Unknown1C == 3 || (SlotDrag->Unknown1C == 2 && SlotDrag->Unknown20));
-	UnknownB4 = -1;
+	SelectedSlot = -1;
 	Unknown_C8();
 	int to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->InvType, to_slot));
 }
@@ -999,7 +999,7 @@ bool UIInvClass::Unknown_5A0EB0(int slot, int mode)
 // 0x59EA30 (MODEL = UIMeshClass), 0x59EDC0 (MODEL = RenderObjClass): the model's sub-objects named by the format and
 // the index, each kept for the set-up (Add inline: its FAIL_IF l.108)
 template<class MODEL>
-UIInvStripOfClass<MODEL>::UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind) :
+UIInvStripOfClass<MODEL>::UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet
 	UIInvStripClass(client, kind)
 {
 	for (int i = 0; i < count; i++) {

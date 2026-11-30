@@ -2092,7 +2092,7 @@ bool JobDescriptionPacketClass::Process_Packet(void *instance)
 	if (sclient->Unknown135C) {
 		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->Unknown135C)->Get_Jobs();
 		if (jobs) {
-			jobs->Unknown_5A3F10(this);
+			jobs->On_Job_Description(this);
 		}
 	}
 	return(true);
@@ -2106,7 +2106,7 @@ bool JobDeletePacketClass::Process_Packet(void *instance)
 	if (sclient->Unknown135C) {
 		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->Unknown135C)->Get_Jobs();
 		if (jobs) {
-			jobs->Unknown_5A4430(JobID);
+			jobs->On_Job_Delete(JobID);
 		}
 	}
 	return(true);
@@ -2120,7 +2120,7 @@ bool JobAcceptReplyPacketClass::Process_Packet(void *instance)
 	if (sclient->Unknown135C) {
 		RefCountPtr<UIJobsClass> jobs = ((StarbaseViewClass *)sclient->Unknown135C)->Get_Jobs();
 		if (jobs) {
-			jobs->Unknown_5A3FB0(this);
+			jobs->On_Job_Accept_Reply(this);
 		}
 	}
 	return(true);

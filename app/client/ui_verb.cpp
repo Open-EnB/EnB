@@ -269,7 +269,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *object)
 			Clear_Buttons();
 			VerbMangerPtr->Unknown_81F6A0(old->Get_Game_ID(), this);
 		}
-		UnknownObjectWatchClass::operator = (object);
+		ObjectWatchClass::operator = (object);
 		if (object != NULL) {
 
 

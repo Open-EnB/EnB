@@ -44,11 +44,11 @@ UIOptionSliderClass::UIOptionSliderClass(SpaceClientClass *client, int page, boo
 	ChatPanelUIBase(client),
 	Page(page),
 	Mode(mode),
-	Check(NULL)
+	CheckBox(NULL)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(Sliders, 0, sizeof(Sliders));
-	memset(Values, 0, sizeof(Values));
+	memset(SavedValues, 0, sizeof(SavedValues));
 }
 
 // 0x5CEEC0
@@ -82,13 +82,13 @@ void UIOptionSliderClass::Unknown_54()
 			} else {
 				char name[32];
 				_snprintf(name, sizeof(name), "track%02d", i);
-				RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));	// NAME 1: neutral (D10)
+				RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(name));	// NAME 3 agree qwen+sonnet: neutral (D10)
 				track->Set_Hidden(true);
 				Sliders[i]->Enable(false);
 				Sliders[i]->Unknown_8C(true);
 			}
 		}
-		Check = Add_Check_Button(12, "check00", NULL);
+		CheckBox = Add_Check_Button(12, "check00", NULL);
 		if (Page) {
 			Buttons[3]->Enable(false);
 			((RenderObjGadgetClass *)Buttons[3])->Unknown_8C(true);
@@ -101,7 +101,7 @@ void UIOptionSliderClass::Unknown_54()
 void UIOptionSliderClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ChatPanelUIBase::Activate();
 		Unknown_5CF6C0();
 		Unknown_5CF580();
@@ -120,19 +120,19 @@ void UIOptionSliderClass::Deactivate()
 void UIOptionSliderClass::Unknown_60()
 {
 	if (!Closed) {
-		Unknown_5CF880(false);
+		Apply_Sound_Options(false);
 	}
 }
 
 // 0x5CF310
 bool UIOptionSliderClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Unknown_5CF880(true);
+			Apply_Sound_Options(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Deactivate();
@@ -154,7 +154,7 @@ bool UIOptionSliderClass::Process_Input(int key)
 			if (!Mode) {
 				chat->Unknown_565F30(1);
 			}
-			Unknown_5CF880(true);
+			Apply_Sound_Options(true);
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Unknown_514480();
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->MainView->Update_Settings();
 			Deactivate();
@@ -184,8 +184,8 @@ void UIOptionSliderClass::Unknown_5CF580()
 		for (int i = 0; i < 5; i++) {
 			char name[32];
 			_snprintf(name, sizeof(name), "text%02d_opt04a", i + 1);
-			RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700(name, InterfaceMesh);	// NAME 1: neutral (D10)
-			if (Check->Checked) {
+			RefCountPtr<FontSys> text = TheFontManager->Unknown_6D2700(name, InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			if (CheckBox->Checked) {
 				text->Unknown_Set_2FC(0.33f);
 				Sliders[i]->Enable(false);
 			} else {
@@ -199,24 +199,24 @@ void UIOptionSliderClass::Unknown_5CF580()
 // 0x5CF6C0
 void UIOptionSliderClass::Unknown_5CF6C0()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
-		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 1: neutral (D10)
+		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (option) {
-			Check->Unknown_7E8030(option->Get_Value());
+			CheckBox->Unknown_7E8030(option->Get_Value());
 		}
 	} else {
-		((RenderObjGadgetClass *)Check)->Unknown_8C(true);
-		Check->Enable(false);
+		((RenderObjGadgetClass *)CheckBox)->Unknown_8C(true);
+		CheckBox->Enable(false);
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
 			Sliders[i]->Set_Range(100.0f, 1.0f, true);
-			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
+			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				Sliders[i]->Set_Value(option->Get_Value(), false);
 			}
-			Values[i] = option->Get_Value();
+			SavedValues[i] = option->Get_Value();
 		}
 	}
 }
@@ -224,16 +224,16 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 // 0x5CF7E0
 void UIOptionSliderClass::Unknown_5CF7E0()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
-		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 1: neutral (D10)
+		BoolOptionStruct *option = options->Find_Bool(Unknown_B836EC[Page]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (option) {
-			option->Set_Value(Check->Checked);
+			option->Set_Value(CheckBox->Checked);
 		}
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Unknown_B836F8[Page][i]) {
-			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
+			FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				option->Set_Value(Sliders[i]->Get_Value());
 			}
@@ -242,15 +242,15 @@ void UIOptionSliderClass::Unknown_5CF7E0()
 }
 
 // 0x5CF880
-void UIOptionSliderClass::Unknown_5CF880(bool restore)
+void UIOptionSliderClass::Apply_Sound_Options(bool restore)
 {
 	if (Page == 1) {
-		OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+		OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		for (int i = 0; i < 5; i++) {
 			if (Unknown_B836F8[Page][i]) {
-				FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 1: neutral (D10)
+				FloatOptionStruct *option = options->Find_Float(Unknown_B836F8[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (option) {
-					option->Value = restore ? Values[i] : Sliders[i]->Value;
+					option->Value = restore ? SavedValues[i] : Sliders[i]->Value;
 				}
 			}
 		}

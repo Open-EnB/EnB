@@ -142,11 +142,11 @@ public:
 	virtual long __stdcall Unknown_0C(unsigned short **text);	// 0x7C96F0
 };
 
-class Unknown_7CA2D0Class								// NAME 1 [Unknown_7CA2D0Class]: the settings store 0x7CA2D0 returns; table 0xB0734C, 0x70 bytes
+class SettingsStoreClass								// NAME 3 agree qwen+sonnet; was Unknown_7CA2D0Class: the settings store 0x7CA2D0 returns; table 0xB0734C, 0x70 bytes
 {
 public:
-	Unknown_7CA2D0Class();									// 0x7C97B0 (the constructor; the accessor 0x7CA2D0 runs it once)
-	virtual ~Unknown_7CA2D0Class();						// 0x7CA340 (0x7CA160)
+	SettingsStoreClass();									// 0x7C97B0 (the constructor; the accessor 0x7CA2D0 runs it once)
+	virtual ~SettingsStoreClass();						// 0x7CA340 (0x7CA160)
 	void Set_String(const char *key, const char *value);	// 0x7CCB30  // NAME 1: what it does
 	void Set_Int(const char *key, int value);			// 0x7CCE80 ('%d')  // NAME 1: what it does
 	void Set_Int64(const char *key, __int64 value);		// 0x7CCED0  // NAME 1: what it does
@@ -182,7 +182,7 @@ public:
 	std::string Unknown50;								// +0x50: the lkey URL's format (0x7CB610's; empty: no checks)
 	std::map<std::string, std::string> Unknown60;		// +0x60: the settings (Set_String / Get_String's canonicalised keys and values)  // NAME 1: neutral (D10)
 };
-Unknown_7CA2D0Class *Unknown_7CA2D0();					// NAME 1 [Unknown_7CA2D0]: a function-static instance
+SettingsStoreClass *Unknown_7CA2D0();					// NAME 1 [Unknown_7CA2D0]: a function-static instance
 #include "..\option.h"								// OptionClass, option.cpp's object at 0xBE8B38 (D107)
 class FontDatabaseClass;								// fontdatabase.h's (P-H12-3)
 extern FontDatabaseClass *fontDatabase;				// NAME 5: the client's FAIL_IF '!::fontDatabase' (ui_option_font.cpp 0x5CD780; P-CP2-1); fontdatabase.h declares it too

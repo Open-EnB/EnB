@@ -27,7 +27,7 @@ class ItemExaminationInterface : public UISlotInfoClass  // NAME 5: thunk order 
 public:
 	ItemExaminationInterface(LineDisplayClientClass *client, const RefCountPtr<InvDataClass> &item);	// 0x531660  // NAME 1 [client, item]: neutral
 	virtual ~ItemExaminationInterface();														// 0x5321C0 (deleting 0x532190)
-	virtual void Unknown_54();																// 0x532480 (Escape into the key list)  // NAME 1: neutral (D10)
+	virtual void Unknown_54();																// 0x532480 (Escape_Text into the key list)  // NAME 1: neutral (D10)
 	virtual void Activate();																// 0x5324D0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Deactivate();																// 0x532500 (the panels cleared)	// NAME 5 thunk confirmed; was Unknown_5C: (D10)
 	virtual void Unknown_60();																// 0x5325C0 (the base's)  // NAME 1: neutral (D10)
@@ -36,17 +36,17 @@ public:
 	virtual SlotDataClass *Peek_Slot_Data();													// 0x532460 (Item)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual bool Unknown_94();																// 0x532640 (FAIL_IF 'State != UI_CLOSED', '!client', '!space_client')  // NAME 1: neutral (D10)
 
-	enum { UI_CLOSED = 0 };																	// (the FAIL_IF 'State != UI_CLOSED')  // NAME 2 builder: the FAIL_IF's
+	enum { UI_CLOSED = 0 };																	// (the FAIL_IF 'State != UI_CLOSED')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 
-	RefCountPtr<InvDataClass> Item;														// +0xB0  // NAME 1: neutral (D10)
-	ControlKeyListClass Keys;																// +0xB4  // NAME 1: neutral (D10)
-	int State;																				// +0xC0 (FAIL_IF 'State != UI_CLOSED')  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<UIItemExaminationTitleClass> Title;											// +0xC4  // NAME 1: neutral (D10)
+	RefCountPtr<InvDataClass> Item;														// +0xB0  // NAME 3 agree qwen+sonnet: neutral (D10)
+	ControlKeyListClass Keys;																// +0xB4  // NAME 3 agree qwen+sonnet: neutral (D10)
+	int State;																				// +0xC0 (FAIL_IF 'State != UI_CLOSED')  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	RefCountPtr<ItemExaminationTitleClass> Title;											// +0xC4  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RefCountPtr<DynamicWindowIconClass> CloseButton;										// +0xC8 (G_ASSERT 'CloseButton')  // NAME 2 builder: the assert's
-	RefCountPtr<UIItemExaminationAttributesClass> Attributes;								// +0xCC  // NAME 1: neutral (D10)
-	RefCountPtr<UIItemExaminationSpecialsClass> Specials;									// +0xD0  // NAME 1: neutral (D10)
-	RefCountPtr<UIItemExaminationOptionsClass> Options;										// +0xD4  // NAME 1: neutral (D10)
-	RefCountPtr<UIItemExaminationDescriptionClass> Description;								// +0xD8  // NAME 1: neutral (D10)
+	RefCountPtr<UIItemExaminationAttributesClass> Attributes;								// +0xCC  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<UIItemExaminationSpecialsClass> Specials;									// +0xD0  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<UIItemExaminationOptionsClass> Options;										// +0xD4  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<UIItemExaminationDescriptionClass> Description;								// +0xD8  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif

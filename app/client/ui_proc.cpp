@@ -185,7 +185,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 		AnimComboData->Set_Frame(next);
 		moved = true;
 	}
-	UIMesh->Unknown2C->Append_Anim_Combo_Data(AnimComboData);
+	UIMesh->AnimCombo->Append_Anim_Combo_Data(AnimComboData);
 	if (freed) {
 		Unknown_5DCCE0(3, -1);
 	}
@@ -199,7 +199,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 // @0x5DD720
 void UIAnimProcessClass::Unknown_0C()
 {
-	UIMesh->Unknown2C->Remove_Anim_Combo_Data(AnimComboData);
+	UIMesh->AnimCombo->Remove_Anim_Combo_Data(AnimComboData);
 	Unknown_5DCCE0(2, -1);
 }
 

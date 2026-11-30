@@ -181,7 +181,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 				FAIL_IF(!scut_gadg) continue;
 				if (scut_gadg->Is_On_Shortcut_Bar()) {
-					std::set<int>::iterator found = added.find(scut_gadg->Unknown_670910());
+					std::set<int>::iterator found = added.find(scut_gadg->Get_Slot());
 					if (found != added.end()) {
 						added.erase(found);
 						if (!added.size()) break;

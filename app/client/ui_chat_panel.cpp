@@ -254,7 +254,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 #include "ui_guild.h"	// UIGuildClass (0x819420, 0x190 bytes: 'Guild Info', kept at +0xE0)
 #include "ui_commands.h"	// UICommandsClass (0x57BAD0, 0xFC bytes: 'Commands')
 #include "ui_petition.h"	// UIPetitionClass (0x5D33B0, 0xCC bytes: 'Get Help')
-class UILogClass : public ChatPanelUIBase { public: UILogClass(SpaceClientClass *client); char Unknown0A0[0xCC - 0xA0]; };	// ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log'; declared in ui_log.cpp, no header)
+class UILogClass : public ChatPanelUIBase { public: UILogClass(SpaceClientClass *client); char Unknown0A0[0xCC - 0xA0]; };	// ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log'; declared in ui_log.cpp, no header)	// NAME 3 agree qwen+sonnet [client]
 #include "..\packets\pkchatstream.h"	// AvatarEmotePacketClass (0x87DEC0: the avatar's emotes)
 #include "camera_manager.h"	// CameraManagerClass (SClient +0x12A8; 0x79B600 before the ship's emotes)
 // (4 dead size() reads send _Eos out of line; the combo through 0x568910 and the chat window through 0x56C6A0 inlined give 0x56CC30, Remove 0x56CE40 and ChatInt=NULL 0x56CD50 out of line; the deletes' own null tests)

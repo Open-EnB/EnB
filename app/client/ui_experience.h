@@ -5,7 +5,7 @@
 #ifndef UI_EXPERIENCE_H  // NAME 2 builder [ui_experience.h]: provisional header name for ui_experience.cpp
 #define UI_EXPERIENCE_H
 
-#include "ui_cpit.h"		// UnknownObjectWatchClass (interim placement, D137)
+#include "ui_cpit.h"		// ObjectWatchClass (interim placement, D137)
 
 class RenderObjClass;
 class InterfaceClass;
@@ -17,7 +17,7 @@ class UIExperienceBarClass;
 // The parent's holder: a plain base declared first (the constructor stores Parent before the watcher's vtable and
 // node, 0x58C473); VC6 lays the polymorphic watcher out first, so Parent sits at +0x18 (ui_power.cpp's twin)
 class UnknownExperienceParentClass { public: UnknownExperienceParentClass(InterfaceClass *parent) : Parent(parent) {} InterfaceClass *Parent; };	// NAME 1: neutral (D10)
-class ExperienceBarsClass : public UnknownExperienceParentClass, public UnknownObjectWatchClass	// NAME 3 agree qwen+sonnet; was UIExperienceClass: (2 d24) / class-from-file (D24) for app\client\ui_experience.cpp
+class ExperienceBarsClass : public UnknownExperienceParentClass, public ObjectWatchClass	// NAME 3 agree qwen+sonnet; was UIExperienceClass: (2 d24) / class-from-file (D24) for app\client\ui_experience.cpp
 {
 public:
 	ExperienceBarsClass(RenderObjClass *mesh, InterfaceClass *parent);	// 0x58C450 ('combat_bar', 'trade_bar', 'explore_bar'; tooltips UI_EXPERIENCE)  // NAME 1 [mesh, parent]: what its callers pass

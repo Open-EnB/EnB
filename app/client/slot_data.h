@@ -31,7 +31,7 @@ public:
 	int Value;															// +0x00 2 or 1: Unknown_20's answer  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-class SlotDataClass : public UnknownObjectWatchClass, public RefCountClass	// NAME 5: the client's RTTI, 0xB8A5C8
+class SlotDataClass : public ObjectWatchClass, public RefCountClass	// NAME 5: the client's RTTI, 0xB8A5C8
 {
 public:
 	SlotDataClass(SpaceClientClass *client);								// 0x6A7420  // NAME 2 builder [client]: the assert's Get_Client()

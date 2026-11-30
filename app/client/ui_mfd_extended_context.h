@@ -31,7 +31,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 
 // The panel kept while an object's 'HarvestableResources' has no contents yet (0x20 bytes, vtable 0xAF395C): it makes the
 // real panel, ExtendedContext, once the field is set and drops it when it empties
-class UIMFDExtendedContextWatchClass : public UIMFDExtendedContextClass	// NAME 1: neutral (D10)
+class UIMFDExtendedContextWatchClass : public UIMFDExtendedContextClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	UIMFDExtendedContextWatchClass(DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner) :

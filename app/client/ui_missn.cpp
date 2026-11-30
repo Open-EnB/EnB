@@ -34,7 +34,7 @@ public:
 class InterfaceUnknown58Class  // NAME 1: neutral (D10)
 {
 public:
-	void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene);	// 0x686CC0
+	void Add_Render_Object(RenderObjClass *robj, SceneClass *scene);	// 0x686CC0	// NAME 3 agree qwen+sonnet; was Unknown_686CC0
 };
 
 // ui_talkt_space.cpp's talk tree window (SpaceClientClass +0x1298), as far as this file reads it
@@ -56,7 +56,7 @@ MissionInterface::MissionInterface(SpaceClientClass *client) :
 	DescriptionPanel(NULL),
 	StandardBttnTexture(NULL),
 	SelectedBttnTexture(NULL),
-	UnknownB8(NULL),
+	Slider(NULL),
 	UnknownBC(0),
 	UnknownC0(false),
 	UnknownC4(NULL),
@@ -77,8 +77,8 @@ MissionInterface::~MissionInterface()
 	Unknown_BE67BC->Unload("fa_TSI22A.ini");
 	REF_PTR_RELEASE(DescriptionPanel);
 	REF_PTR_RELEASE(UnknownC4);
-	if (UnknownB8) {
-		UnknownB8->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
+	if (Slider) {
+		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
 }
 
@@ -123,7 +123,7 @@ void MissionInterface::Unknown_54()
 	FAIL_IF(!DescriptionPanel) return;
 
 	DescriptionPanel->Set_Hidden(true);
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
+	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(DescriptionPanel, NULL);	// (InterfaceClass +0x58)
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	TheFontManager->Add(DescriptionPanel);
 
@@ -171,15 +171,15 @@ void MissionInterface::Unknown_54()
 	gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(gadget, 7, View, 1, 0);
 
-	UnknownB8 = new GadgetSlider(false);
-	UnknownB8->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
-	Unknown64.Unknown_6870E0(UnknownB8, 6, View, 1, 0);
+	Slider = new GadgetSlider(false);
+	Slider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 0);
+	Unknown64.Unknown_6870E0(Slider, 6, View, 1, 0);
 
 	Initialize();
 }
 
 // auxdata.h's find through a wrapper whose six dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline C *Unknown_Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 1: neutral (D10)
+template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)
 
 
 
@@ -202,7 +202,7 @@ void MissionInterface::Deactivate()
 		if (UnknownC4 && UnknownC4->Active) {
 			UnknownC4->Deactivate();
 		}
-		Unknown_5C5DB0(-1);
+		Select_Mission(-1);
 		Unknown5BB320Class::Deactivate();
 	}
 }
@@ -217,7 +217,7 @@ void MissionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
-	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
+	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
 	if (missions && missions->Unknown70 > 1) {
 		Unknown_5C5330(false);
 	} else {
@@ -262,10 +262,10 @@ bool MissionInterface::Process_Input(int key)
 	if (key >= 1 && key <= MISSIONS_PER_PAGE) {
 		int index = key - 1;
 		if (index == CurrentMission) {
-			Unknown_5C5DB0(-1);
+			Select_Mission(-1);
 		} else {
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
-			Unknown_5C5DB0(index);
+			Select_Mission(index);
 		}
 		return(true);
 	}
@@ -280,7 +280,7 @@ bool MissionInterface::Process_Input(int key)
 			return(true);
 		case 6:
 			{
-				int value = UnknownB8->Value;
+				int value = Slider->Value;
 				if (UnknownBC != value) {
 					UnknownBC = value;
 					Unknown_5C5330(true);
@@ -335,7 +335,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 // 0x5C5330
 void MissionInterface::Unknown_5C5330(bool arg)
 {
-	std::vector<DeltaMission *> missions;
+	std::vector<DeltaMission *> missions;	// NAME 3 agree qwen+sonnet
 	Unknown_5C4FC0(missions);
 	int count = missions.size();
 	while (UnknownBC && UnknownBC + MISSIONS_PER_PAGE > count) {
@@ -356,14 +356,14 @@ void MissionInterface::Unknown_5C5330(bool arg)
 		if (update) {
 			Unknown_5C5500(i);
 			if (i == CurrentMission) {
-				Unknown_5C5DB0(CurrentMission);
+				Select_Mission(CurrentMission);
 			}
 		} else {
 			Render_Time(i, true);
 		}
 	}
-	UnknownB8->Set_Range((float)count, 3.0f, true);
-	GadgetSlider *slider = UnknownB8;
+	Slider->Set_Range((float)count, 3.0f, true);
+	GadgetSlider *slider = Slider;
 	int page = UnknownBC;
 	if ((int)slider->Value != page) {
 		slider->Set_Value((float)page, false);
@@ -512,7 +512,7 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 // 0x5C5DB0
 // Two devices without bytes, neither known to be the client's text (measured 2026-11-25, attempts.py show 0x5C5DB0): (1) the summary load is written at the end of both branches of the failure test: VC6 counts both as uses of the mission, then merges the equal tails into the one load the client has; with the reward local the client's code shows (Reward held in esi across the 'Reward: ' append) that one use keeps the mission in ebx and this in ebp (without it this takes ebx for the whole function); (2) the dead reads at the end bring the appends' inline / out-of-line mix to the client's: 9 append calls, the loop's inline
-void MissionInterface::Unknown_5C5DB0(int new_mission)
+void MissionInterface::Select_Mission(int new_mission)
 {
 	if (UnknownC4 && UnknownC4->Active) {
 		UnknownC4->Deactivate();
@@ -544,7 +544,7 @@ void MissionInterface::Unknown_5C5DB0(int new_mission)
 	}
 	DeltaMission *mission = CurrentMissions[CurrentMission];
 	if (!mission) {
-		Unknown_5C5DB0(NO_CURRENT_MISSION);
+		Select_Mission(NO_CURRENT_MISSION);
 		return;
 	}
 	if (!DescriptionPanel->Is_Hidden()) {
@@ -697,7 +697,7 @@ void MissionInterface::Unknown_5C66D0()
 	} else {
 		((ClientClass *)Client)->Send_Packet(&MissionDismissPacketClass(playerid, m->ID.Value));
 	}
-	Unknown_5C5DB0(-1);
+	Select_Mission(-1);
 }
 
 // 0x5C68C0

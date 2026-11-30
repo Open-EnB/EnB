@@ -65,9 +65,9 @@ void UIOptionQuitClass::Unknown_54()
 void UIOptionQuitClass::Activate()
 {
 	if (!Active) {
-		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
+		InterfaceSortScopeClass sort_scope(this);	// NAME 3 agree qwen+sonnet; was sort: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Unknown_5CECB0();
+		Update_Note_Visibility();
 	}
 }
 
@@ -82,8 +82,8 @@ void UIOptionQuitClass::Deactivate()
 // 0x5CEB00
 bool UIOptionQuitClass::Process_Input(int key)
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
@@ -94,26 +94,26 @@ bool UIOptionQuitClass::Process_Input(int key)
 			Deactivate();
 			Closed = 1;
 			if (!Mode) {
-				chat->Unknown_565F30(1);
+				chat_panel->Unknown_565F30(1);
 			}
 			return(true);
 		case 3:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(1);
+			space_client->Unknown_74BB50(1);
 			Deactivate();
 			Deactivate();
 			Closed = 1;
 			return(true);
 		case 4:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(3);
+			space_client->Unknown_74BB50(3);
 			Deactivate();
 			Deactivate();
 			Closed = 1;
 			return(true);
 		case 5:
 			OptionManagerClass::Instance->Save();
-			sclient->Unknown_74BB50(2);
+			space_client->Unknown_74BB50(2);
 			Deactivate();
 			Deactivate();
 			Closed = 1;
@@ -127,7 +127,7 @@ void UIOptionQuitClass::Unknown_7C(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceClass::Unknown_7C(view, arg);
-		Unknown_5CECB0();
+		Update_Note_Visibility();
 	}
 }
 
@@ -142,11 +142,11 @@ void UIOptionQuitClass::Unknown_5CEC70(bool on)
 }
 
 // 0x5CECB0
-void UIOptionQuitClass::Unknown_5CECB0()
+void UIOptionQuitClass::Update_Note_Visibility()
 {
 	RefCountPtr<FontSys> note = TheFontManager->Unknown_6D2700("Note_opt02a", InterfaceMesh);	// NAME 1: neutral (D10)
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 1: neutral (D10)
-	if (sclient->Unknown_744B60()) {
+	SpaceClientClass *space_client = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
+	if (space_client->Unknown_744B60()) {
 		note->Set_Hidden(true);
 	} else {
 		note->Set_Hidden(false);

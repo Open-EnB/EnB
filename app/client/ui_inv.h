@@ -44,7 +44,7 @@ public:
 	void Unknown_5A0450(int type, int *num_items, int *num_slots);	// 0x5A0450 (FAIL_IFs l.629 / 630; pdaint.cpp's 0x695E10 adds the three windows')  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs; NAME 1 [type]: neutral
 	void Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg);	// 0x5A05B0 (0x59FE30: a click, 'TextClick03.wav')  // NAME 1 [gadget, event, arg]: neutral
 	void Unknown_5A06C0(SlotDataGadget *gadget);	// 0x5A06C0 (no direct caller: 0x5A0740 when idle and the view's drag is ours)  // NAME 1 [gadget]: neutral
-	bool Unknown_5A0740(SlotDataGadget *gadget);	// 0x5A0740 (FAIL_IFs '!sclient' l.744, 'from_slot == InvDataClass::NO_SLOT' l.751: the drop)  // NAME 1 [gadget]: neutral
+	bool Handle_Drop(SlotDataGadget *gadget);	// 0x5A0740 (FAIL_IFs '!sclient' l.744, 'from_slot == InvDataClass::NO_SLOT' l.751: the drop)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_5A0740: neutral
 	bool Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget);	// 0x5A0D00 (FAIL_IFs '!inv_gadget' l.942, '!to' l.969)  // NAME 2 builder [inv_gadget]: the FAIL_IF's; NAME 1 [slot]: neutral
 	bool Unknown_5A0EB0(int slot, int mode);			// 0x5A0EB0 (0x5A0740)  // NAME 1 [slot, mode]: neutral
 	bool Is_Busy() { return(InvTransaction->State != 0 || InvTransaction->Unknown_6910C0()); }	// (inline: 0x59FDA0, 0x59FE30, 0x5A05B0, 0x5A06C0)  // NAME 2: what it returns
@@ -66,10 +66,10 @@ public:
 
 
 	UIInvStripClass(SpaceClientClass *client, int kind) : UIInvClass(client, kind) {}	// (inline: 0x59EA30, 0x59EDC0)  // NAME 1 [client]: neutral; NAME 2 [kind]: UIInvClass's
-	virtual void Unknown_54();							// 0x59F2C0 (UIInvClass's, then a button for each of Robjs through slot +0xAC, and Robjs emptied)
+	virtual void Unknown_54();							// 0x59F2C0 (UIInvClass's, then a button for each of SlotObjects through slot +0xAC, and SlotObjects emptied)
 	void Add(RenderObjClass *robj);						// 0x59F060 (FAIL_IF '!robj' l.108; no caller left: inline in the constructors)  // NAME 2: what it does; NAME 2 builder [robj]: the FAIL_IF's
 
-	std::vector<RenderObjClass *> Robjs;				// +0xD0 (the slots' sub-objects, a reference each, until the set-up)  // NAME 2: the FAIL_IF's 'robj', plural
+	std::vector<RenderObjClass *> SlotObjects;				// +0xD0 (the slots' sub-objects, a reference each, until the set-up)  // NAME 3 agree qwen+sonnet; was Robjs: the FAIL_IF's 'robj', plural
 };
 
 // The strip made from a model's sub-objects named by a format ('TSM01A.E%02d' and the index, count of them). Two of
@@ -79,12 +79,12 @@ public:
 // 0xAF2638 / 0xAF262C, destructor 0x59EF70, deleting 0x59EF40; the manufacture, analyze, refinery, jobs and player
 // trade windows' slot +0x54). The tables differ from UIInvClass's only at +0x00 and +0x54.
 template<class MODEL>
-class UIInvStripOfClass : public UIInvStripClass	// NAME 1: neutral (D10)
+class UIInvStripOfClass : public UIInvStripClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind);	// 0x59EA30, 0x59EDC0 (6 'TSM01A.E%02d' 12, 1 'TSM01A.RESULT' 13, 1 'TSM01A.OVER' 14, 6 'TRADE00A.C%02d' 15, 1 'JNEWS00.C00' 18)  // NAME 1 [client, model]: neutral; NAME 2 [count, format, kind]: what it does with them
 };
 
-typedef UIInvStripOfClass<RenderObjClass> UIInvRobjStripClass;	// NAME 1: neutral (D10)
+typedef UIInvStripOfClass<RenderObjClass> UIInvRobjStripClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 #endif // UI_INV_H

@@ -215,7 +215,7 @@ int Unknown_8433C0(const char *buf)
 }
 
 // 0x843440
-const char *Unknown_843440(int mount_type)
+const char *Get_Mount_Type_Name(int mount_type)
 {
 	const char *name;
 	for (int i = 0; (name = _ItemTypeMasks[i].Name) != NULL; i++) {

@@ -161,7 +161,7 @@ bool ChatPanelUIBase::Load_Interface_Mesh(const char *name, const char *ini)
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
 	FAIL_IF(!InterfaceMesh) return(false);
 	if (InterfaceMesh->Get_Container() == NULL && InterfaceMesh->Peek_Scene() == NULL) {
-		Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+		Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	}
 	if (ini != NULL) {
 		FontIniName = ini;
@@ -194,7 +194,7 @@ void ChatPanelUIBase::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
 {
 	FAIL_IF(robj.Peek() != InterfaceMesh->Get_Container()) return;
 	InterfaceMesh->Remove();
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 }
 
 // 0x56DEE0

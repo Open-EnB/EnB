@@ -21,7 +21,7 @@ static const char *Unknown_B82D80[2][3] = {	// NAME 1: neutral (D10)
 };
 
 // The option each page's checks show (0xB82D98; option.cpp's bools), NULL for an unused check
-static const char *Unknown_B82D98[2][12] = {	// NAME 1: neutral (D10)
+static const char *Option_Names[2][12] = {	// NAME 3 agree qwen+sonnet; was Unknown_B82D98: neutral (D10)
 	{ "Chat_Tell", "Chat_NPC", "Chat_Tips", "Chat_Status_IC", "Chat_Warnings", "Chat_Errors_IC", "Chat_Attention" },
 	{ "Camera_Ship", "Camera_Warp", "Camera_Loot", "Camera_Gate", "Camera_Land", "Camera_Dock", "Camera_Bridge" },
 };
@@ -36,7 +36,7 @@ static const char *Unknown_B82D98[2][12] = {	// NAME 1: neutral (D10)
 
 
 
-// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape)
+// kernel.h's input event, as ui_option_account.cpp's (Unknown_54's Escape_Text)
 
 
 
@@ -54,7 +54,7 @@ UIOptionCheckClass::UIOptionCheckClass(SpaceClientClass *client, int page, bool 
 	Mode(mode)
 {
 	memset(Buttons, 0, sizeof(Buttons));
-	memset(Checks, 0, sizeof(Checks));
+	memset(CheckButtons, 0, sizeof(CheckButtons));
 }
 
 // 0x5C99C0
@@ -77,13 +77,13 @@ void UIOptionCheckClass::Unknown_54()
 		for (i = 0; i < 12; i++) {
 			char name[32];
 			_snprintf(name, sizeof(name), "check%02d", i);
-			Checks[i] = Add_Check_Button(i + 5, name, NULL);
-			if (Unknown_B82D98[Page][i]) {
-				Checks[i]->Enable(true);
-				((RenderObjGadgetClass *)Checks[i])->Unknown_8C(false);
+			CheckButtons[i] = Add_Check_Button(i + 5, name, NULL);
+			if (Option_Names[Page][i]) {
+				CheckButtons[i]->Enable(true);
+				((RenderObjGadgetClass *)CheckButtons[i])->Unknown_8C(false);
 			} else {
-				Checks[i]->Enable(false);
-				((RenderObjGadgetClass *)Checks[i])->Unknown_8C(true);
+				CheckButtons[i]->Enable(false);
+				((RenderObjGadgetClass *)CheckButtons[i])->Unknown_8C(true);
 			}
 		}
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -156,8 +156,8 @@ void UIOptionCheckClass::Unknown_5C9E40(bool on)
 		}
 	}
 	for (i = 0; i < 12; i++) {
-		if (Checks[i]) {
-			Checks[i]->Enable(on);
+		if (CheckButtons[i]) {
+			CheckButtons[i]->Enable(on);
 		}
 	}
 }
@@ -165,12 +165,12 @@ void UIOptionCheckClass::Unknown_5C9E40(bool on)
 // 0x5C9EB0
 void UIOptionCheckClass::Unknown_5C9EB0()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {
-		if (Unknown_B82D98[Page][i]) {
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82D98[Page][i]);	// NAME 1: neutral (D10)
+		if (Option_Names[Page][i]) {
+			BoolOptionStruct *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
-				Checks[i]->Unknown_7E8030(option->Get_Value());
+				CheckButtons[i]->Unknown_7E8030(option->Get_Value());
 			}
 		}
 	}
@@ -179,12 +179,12 @@ void UIOptionCheckClass::Unknown_5C9EB0()
 // 0x5C9F20
 void UIOptionCheckClass::Unknown_5C9F20()
 {
-	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 1: neutral (D10)
+	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {
-		if (Unknown_B82D98[Page][i]) {
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82D98[Page][i]);	// NAME 1: neutral (D10)
+		if (Option_Names[Page][i]) {
+			BoolOptionStruct *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
-				option->Set_Value(Checks[i]->Checked);
+				option->Set_Value(CheckButtons[i]->Checked);
 			}
 		}
 	}

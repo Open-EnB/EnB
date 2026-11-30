@@ -26,11 +26,11 @@ public:
 };
 #include "..\shared\auth_product.h"
 // drag_slot_data.cpp's drag of a slot (+0xA0), as this file calls it (as ui_inv.cpp declares it)
-class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
-	DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (0x24 bytes)  // NAME 1 [client, render]: what 0x62DF90 passes
-	virtual ~DragSlotDataClass();						// +0x00
+	SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (0x24 bytes)  // NAME 1 [client, render]: what 0x62DF90 passes
+	virtual ~SlotDragClass();						// +0x00
 	virtual void Unknown_04();
 	virtual bool Unknown_08();							// +0x08 (a drop onto a gadget)
 	virtual void Unknown_0C();							// +0x0C (the drag dropped)
@@ -92,11 +92,11 @@ SlotDataInterface::SlotDataInterface(UIViewClass *view, int unknown) :
 	UnknownA8(0),
 	VisibleButtons(0),
 	UnknownB0(-1),
-	UnknownB4(-1)
+	SelectedSlot(-1)
 {
 	UnknownB8_0 = false;
 	UnknownB8_1 = false;
-	UnknownB8_2 = false;
+	AllowDrag = false;
 	UnknownB8_3 = true;
 }
 
@@ -119,10 +119,10 @@ SlotDataInterface::SlotDataInterface(SpaceClientClass *client) :
 	UnknownA8(0),
 	VisibleButtons(0),
 	UnknownB0(-1),
-	UnknownB4(-1),
+	SelectedSlot(-1),
 	UnknownB8_0(false),
 	UnknownB8_1(false),
-	UnknownB8_2(false),
+	AllowDrag(false),
 	UnknownB8_3(true)
 {
 }
@@ -149,7 +149,7 @@ void SlotDataInterface::Unknown_54()
 	G_ASSERT(!SlotData);
 	SlotData = Unknown_88();
 	SlotDataRenderClass *render = Unknown_6A90A0(2, (Unknown6A90A0Interface *)this, NULL);
-	SlotDrag = new DragSlotDataClass(Client->As_Space_Client(), render);
+	SlotDrag = new SlotDragClass(Client->As_Space_Client(), render);
 	if (render) {
 		render->Release_Ref();
 	}
@@ -285,7 +285,7 @@ void SlotDataInterface::Deactivate()
 {
 	Unknown9C->Deactivate();
 	SlotDrag->Unknown_0C();
-	UnknownB4 = -1;
+	SelectedSlot = -1;
 	Unknown_C8();
 	InterfaceClass::Deactivate();
 }
@@ -316,7 +316,7 @@ bool SlotDataInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *eve
 		bool up = event->Up;
 		if (up && Unknown_A0(gadget)) {
 			UIViewClass *view = View;
-			Unknown9C->Unknown_630070(view, gadget->Unknown_670910(), true, false);
+			Unknown9C->Unknown_630070(view, gadget->Get_Slot(), true, false);
 			Client->As_Space_Client()->Unknown_744560(0xE);
 			return(true);
 		}
@@ -787,8 +787,8 @@ void SlotDataInterface::Unknown_C8()
 	if (SelectedHilight->Peek_Scene()) {
 		SelectedHilight->Remove();
 	}
-	if (UnknownB4 != -1) {
-		int index = SlotData->Unknown_6A79C0(UnknownB4) - UnknownA8;
+	if (SelectedSlot != -1) {
+		int index = SlotData->Unknown_6A79C0(SelectedSlot) - UnknownA8;
 		if (index >= 0 && index < VisibleButtons) {
 			InterfaceSortScopeClass sort(this);
 			Matrix3D tm = Buttons[index]->Get_Transform();
@@ -826,7 +826,7 @@ void SlotDataInterface::Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int i
 // 0x62F5B0
 void SlotDataInterface::Unknown_62F5B0(bool on)
 {
-	UnknownB8_2 = on;
+	AllowDrag = on;
 	for (std::vector<SlotDataGadget *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
 		if (*it) {
 			(*it)->Unknown_670C90(on);

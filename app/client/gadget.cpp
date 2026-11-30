@@ -1136,4 +1136,4 @@ extern const int Unknown_B08CB4 = 0x200;
 extern const int Unknown_B08CB8 = 0x400;
 extern const int Unknown_B08CBC = 0x800;
 extern const int Unknown_B08CC0 = 0x1000;
-extern const int Unknown_B08CC4 = 0x2C0;
+extern const int TEXT_GADGET_FLAGS = 0x2C0;

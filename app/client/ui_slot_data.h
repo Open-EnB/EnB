@@ -17,7 +17,7 @@ class SlotDataClass;			// slot_data.h's (+0x98)
 class SlotDataEventDataChange;	// slot_data.h's (the signal's event)
 struct KernelEventClass;
 class ShortcutGadgetsInterface;		// ui_scut_gadgets.h's (+0x84)
-class DragSlotDataClass;		// drag_slot_data.cpp's (+0xA0)
+class SlotDragClass;		// drag_slot_data.cpp's (+0xA0)
 class UISlotInfoClass;			// ui_slot_info.h's (+0x9C)
 
 // ui_slot_data.cpp's slot window (0xBC bytes, constructors 0x62DE80 / 0x62DD20, destructor 0x62E320 (deleting 0x62DE50);
@@ -66,22 +66,22 @@ public:
 	void Unknown_62EDC0(int count);						// 0x62EDC0 (VisibleButtons, at most the buttons)  // NAME 1 [count]: neutral
 	SlotDataGadget *Unknown_62F290(unsigned int idx);	// 0x62F290 (FAIL_IF 'idx >= Buttons.size()' l.780)  // NAME 2 builder [idx]: the FAIL_IF's
 	void Unknown_62F4D0(RefCountPtr<RenderObjClass> &frame, int id);	// 0x62F4D0 (FAIL_IF '!robj' l.822: a back gadget; the attributes tab passes its 'new_frame' and 0x138C)  // NAME 1 [frame, id]: neutral
-	void Unknown_62F5B0(bool on);						// 0x62F5B0 (UnknownB8_2 and every button's 0x670C90)  // NAME 1 [on]: neutral
+	void Unknown_62F5B0(bool on);						// 0x62F5B0 (AllowDrag and every button's 0x670C90)  // NAME 1 [on]: neutral
 	void Unknown_62F620(const char *name);				// 0x62F620 (a name into every button's render)  // NAME 1 [name]: neutral
 
 	ShortcutGadgetsInterface *ShortcutUI;					// +0x84 (0x62E150 news it: FAIL_IF 'ShortcutUI' l.172; ui_inv.cpp's 0x5A0740 makes the shortcut)  // NAME 2 builder: the assert's
 	std::vector<SlotDataGadget *> Buttons;		// +0x88 (the slots' gadgets: the trade window's 0x652890 reads 0..4 as '!bttn')  // NAME 2 builder: the FAIL_IF 'idx >= Buttons.size()'
 	SlotDataClass *SlotData;							// +0x98 (referenced; FAIL_IF '!SlotData' l.149)  // NAME 2 builder: the FAIL_IF's
 	UISlotInfoClass *Unknown9C;							// +0x9C (referenced: ui_slot_info.cpp's 0x630280 makes it)  // NAME 1: neutral (D10)
-	DragSlotDataClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
+	SlotDragClass *SlotDrag;						// +0xA0 (0x62DF90 news it, drag_slot_data.cpp's 0x6851B0)  // NAME 2 builder: ui_skills.cpp's assert 'from_slot != SlotDrag->Get_Slot()'
 	RenderObjClass *SelectedHilight;					// +0xA4 ('select01', referenced)  // NAME 2 builder: the G_ASSERT's
 	int UnknownA8;										// +0xA8 (the first slot shown)  // NAME 1: neutral (D10)
 	int VisibleButtons;									// +0xAC  // NAME 2 builder: the FAIL_IFs '(VisibleButtons % notch_size) != 0'
 	int UnknownB0;										// +0xB0 (-1: the buttons' 0x65FFA0)
-	int UnknownB4;										// +0xB4 (the selected slot, -1 none: the trade window sets -1 before slot +0xC8)  // NAME 1: neutral (D10)
+	int SelectedSlot;										// +0xB4 (the selected slot, -1 none: the trade window sets -1 before slot +0xC8)  // NAME 3 agree qwen+sonnet; was UnknownB4: neutral (D10)
 	unsigned char UnknownB8_0 : 1;						// +0xB8 bit 0 (ui_inv.cpp's 0x5A05B0: a click selects)  // NAME 1: neutral (D10)
 	unsigned char UnknownB8_1 : 1;						// +0xB8 bit 1 (ui_inv.cpp's 0x59FE30: a drop tractors)  // NAME 1: neutral (D10)
-	unsigned char UnknownB8_2 : 1;						// +0xB8 bit 2 (ui_inv.cpp's 0x5A05B0: a drag starts)  // NAME 1: neutral (D10)
+	unsigned char AllowDrag : 1;						// +0xB8 bit 2 (ui_inv.cpp's 0x5A05B0: a drag starts)  // NAME 3 agree qwen+sonnet; was UnknownB8_2: neutral (D10)
 	unsigned char UnknownB8_3 : 1;						// +0xB8 bit 3 (the constructor: set; 0x62EB90: empty buttons hidden)  // NAME 1: neutral (D10)
 };
 

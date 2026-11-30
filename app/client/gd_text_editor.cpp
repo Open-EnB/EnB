@@ -141,7 +141,7 @@ TextEditorGadget::TextEditorGadget(InterfaceClass *iface, const RefCountPtr<Rend
 		slider->Unknown_65FFC0(-1, this);
 	}
 	Cursor = Unknown_685680(iface, RefCountPtr<RenderObjClass>());
-	Edit = new StringEditClass(maxlen, text, Unknown_B08CC4, NULL);
+	Edit = new StringEditClass(maxlen, text, TEXT_GADGET_FLAGS, NULL);
 	Split = new FontSplitStringClass(RefCountPtr<Font32Bit>());
 	Split->Set_Escaped_New_Lines(false);
 	Split->Set_Trim_Last(false);

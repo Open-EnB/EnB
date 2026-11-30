@@ -16887,5 +16887,376 @@
   "symbol": "??C?$RefCountPtr@VDynamicWindowInterfaceClass@@@@QBEPAVDynamicWindowInterfaceClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??C?$RefCountPtr@VUIDynamicWindowClass@@@@QBEPAVUIDynamicWindowClass@@XZ",
   "replaces": "??C?$RefCountPtr@VUIDynamicWindowClass@@@@QBEPAVUIDynamicWindowClass@@XZ"
+ },
+ {
+  "address": "0x532930",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VItemExaminationTitleClass@@@@PAVItemExaminationTitleClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Create_NEW",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationTitleClass@@@@PAVUIItemExaminationTitleClass@@@Z"
+ },
+ {
+  "address": "0x532960",
+  "symbol": "??1?$RefCountPtr@VItemExaminationTitleClass@@@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$RefCountPtr@VUIItemExaminationTitleClass@@@@QAE@XZ",
+  "replaces": "??1?$RefCountPtr@VUIItemExaminationTitleClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x537830",
+  "symbol": "??0UIItemExaminationPropertyRouterClass@@QAE@AAVItemExaminationTitleClass@@AAVUIItemExaminationAttributesClass@@AAVUIItemExaminationSpecialsClass@@AAVUIItemExaminationOptionsClass@@AAVUIItemExaminationDescriptionClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass",
+  "replaces": "??0UIItemExaminationPropertyRouterClass@@QAE@AAVUIItemExaminationTitleClass@@AAVUIItemExaminationAttributesClass@@AAVUIItemExaminationSpecialsClass@@AAVUIItemExaminationOptionsClass@@AAVUIItemExaminationDescriptionClass@@@Z"
+ },
+ {
+  "address": "0x538910",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationSpecialRowClass@@@@PAVUIItemExaminationSpecialRowClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Create_NEW",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationSpecialClass@@@@PAVUIItemExaminationSpecialClass@@@Z"
+ },
+ {
+  "address": "0x538940",
+  "symbol": "??1?$RefCountPtr@VUIItemExaminationSpecialRowClass@@@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$RefCountPtr@VUIItemExaminationSpecialClass@@@@QAE@XZ",
+  "replaces": "??1?$RefCountPtr@VUIItemExaminationSpecialClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x539980",
+  "symbol": "??0ItemExaminationTitleClass@@QAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::UIItemExaminationTitleClass",
+  "replaces": "??0UIItemExaminationTitleClass@@QAE@XZ"
+ },
+ {
+  "address": "0x539E50",
+  "symbol": "??_GItemExaminationTitleClass@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::scalar deleting dtor",
+  "replaces": "??_GUIItemExaminationTitleClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x539E80",
+  "symbol": "??1ItemExaminationTitleClass@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::~UIItemExaminationTitleClass",
+  "replaces": "??1UIItemExaminationTitleClass@@UAE@XZ"
+ },
+ {
+  "address": "0x539F70",
+  "symbol": "?Clear@ItemExaminationTitleClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Clear",
+  "replaces": "?Clear@UIItemExaminationTitleClass@@QAEXXZ"
+ },
+ {
+  "address": "0x53A0A0",
+  "symbol": "?Set_Name@ItemExaminationTitleClass@@QAEXABVClientItemPropertyNameClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Name",
+  "replaces": "?Set_Name@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyNameClass@@@Z"
+ },
+ {
+  "address": "0x53A2C0",
+  "symbol": "?Set_Icon@ItemExaminationTitleClass@@QAEXABVClientItemPropertyIconClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Icon",
+  "replaces": "?Set_Icon@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyIconClass@@@Z"
+ },
+ {
+  "address": "0x53A2F0",
+  "symbol": "?Set_Subtitles@ItemExaminationTitleClass@@QAEXABVClientItemPropertyTypeClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Subtitles",
+  "replaces": "?Set_Subtitles@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyTypeClass@@@Z"
+ },
+ {
+  "address": "0x57DBF0",
+  "symbol": "?Unknown_08@ObjectWatchClass@@UAEXPAVClientObjectClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownObjectWatchClass::Unknown_08",
+  "replaces": "?Unknown_08@UnknownObjectWatchClass@@UAEXPAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x57DC20",
+  "symbol": "?Unknown_04@ObjectWatchClass@@UAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownObjectWatchClass::Unknown_04",
+  "replaces": "?Unknown_04@UnknownObjectWatchClass@@UAEXH@Z"
+ },
+ {
+  "address": "0x58AA60",
+  "symbol": "?Add_Gadget@DynamicWindowInterfaceClass@@UAEXPAVGadgetClass@@HH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DynamicWindowInterfaceClass::Unknown84_08",
+  "replaces": "?Unknown84_08@DynamicWindowInterfaceClass@@UAEXPAVGadgetClass@@HH@Z"
+ },
+ {
+  "address": "0x58AD80",
+  "symbol": "?Get_Next_Gadget_Id@DynamicWindowInterfaceClass@@UAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was DynamicWindowInterfaceClass::Unknown84_10",
+  "replaces": "?Unknown84_10@DynamicWindowInterfaceClass@@UAEHXZ"
+ },
+ {
+  "address": "0x5B21A0",
+  "symbol": "?Highlight_Row@UIManuClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B21A0",
+  "replaces": "?Unknown_5B21A0@UIManuClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x5B28E0",
+  "symbol": "?Set_Slider_Top@UIManuClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B28E0",
+  "replaces": "?Unknown_5B28E0@UIManuClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x5B2950",
+  "symbol": "?Update_Scroll_Position@UIManuClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B2950",
+  "replaces": "?Unknown_5B2950@UIManuClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5B2990",
+  "symbol": "?Scroll_To_Pick@UIManuClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B2990",
+  "replaces": "?Unknown_5B2990@UIManuClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5B2B40",
+  "symbol": "?Clear_List@UIManuClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B2B40",
+  "replaces": "?Unknown_5B2B40@UIManuClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5B3580",
+  "symbol": "?Update_Previous_Attempts@UIManuClass@@QAEX_N@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B3580",
+  "replaces": "?Unknown_5B3580@UIManuClass@@QAEX_N@Z"
+ },
+ {
+  "address": "0x5B3A70",
+  "symbol": "?Start_Manufacture@UIManuClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B3A70",
+  "replaces": "?Unknown_5B3A70@UIManuClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5B3B90",
+  "symbol": "?Is_Category_Empty@UIManuClass@@QAE_NPAVUIManuNodeClass@@H@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B3B90",
+  "replaces": "?Unknown_5B3B90@UIManuClass@@QAE_NPAVUIManuNodeClass@@H@Z"
+ },
+ {
+  "address": "0x5B3CA0",
+  "symbol": "?Is_Subcategory_Empty@UIManuClass@@QAE_NPAVUIManuNodeClass@@HH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B3CA0",
+  "replaces": "?Unknown_5B3CA0@UIManuClass@@QAE_NPAVUIManuNodeClass@@HH@Z"
+ },
+ {
+  "address": "0x5B42F0",
+  "symbol": "?Update_Category_Icon@UIManuClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B42F0",
+  "replaces": "?Unknown_5B42F0@UIManuClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x5B6060",
+  "symbol": "?Get_Validity_Message@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_5B6060",
+  "replaces": "?Unknown_5B6060@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z"
+ },
+ {
+  "address": "0x5B6410",
+  "symbol": "?Create_Tech_Level_Button@UIManuClass@@QAEPAVCheckBoxGadgetClass@@HPBDH_N@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B6410",
+  "replaces": "?Unknown_5B6410@UIManuClass@@QAEPAVCheckBoxGadgetClass@@HPBDH_N@Z"
+ },
+ {
+  "address": "0x5B6CA0",
+  "symbol": "?Update_Filter_Buttons@UIManuClass@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIManuClass::Unknown_5B6CA0",
+  "replaces": "?Unknown_5B6CA0@UIManuClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5BBAD0",
+  "symbol": "??_GObjectWatchClass@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownObjectWatchClass::scalar deleting dtor",
+  "replaces": "??_GUnknownObjectWatchClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C0110",
+  "symbol": "?Get_String_Name@UIMFDExtendedContextHarvestableClass@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIMFDExtendedContextHarvestableClass::Get_Font_Name",
+  "replaces": "?Get_Font_Name@UIMFDExtendedContextHarvestableClass@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z"
+ },
+ {
+  "address": "0x5C3650",
+  "symbol": "??0UIMFDExtendedContextItemClass@@QAE@PAVMFDInterface@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown5C3650Class",
+  "replaces": "??0Unknown5C3650Class@@QAE@PAVMFDInterface@@@Z"
+ },
+ {
+  "address": "0x5C3680",
+  "symbol": "?Unknown_2C@UIMFDExtendedContextItemClass@@UAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_2C",
+  "replaces": "?Unknown_2C@Unknown5C3650Class@@UAEHXZ"
+ },
+ {
+  "address": "0x5C36A0",
+  "symbol": "??_GUIMFDExtendedContextItemClass@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::scalar deleting dtor",
+  "replaces": "??_GUnknown5C3650Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C36D0",
+  "symbol": "??1UIMFDExtendedContextItemClass@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::~Unknown5C3650Class",
+  "replaces": "??1Unknown5C3650Class@@UAE@XZ"
+ },
+ {
+  "address": "0x5C3790",
+  "symbol": "?Unknown_04@UIMFDExtendedContextItemClass@@UAEXPAVClientObjectClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_04",
+  "replaces": "?Unknown_04@Unknown5C3650Class@@UAEXPAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x5C38A0",
+  "symbol": "?Unknown_08@UIMFDExtendedContextItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_08",
+  "replaces": "?Unknown_08@Unknown5C3650Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5C38C0",
+  "symbol": "?Unknown_0C@UIMFDExtendedContextItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_0C",
+  "replaces": "?Unknown_0C@Unknown5C3650Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5C38E0",
+  "symbol": "?Unknown_10@UIMFDExtendedContextItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_10",
+  "replaces": "?Unknown_10@Unknown5C3650Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5C3900",
+  "symbol": "?Unknown_14@UIMFDExtendedContextItemClass@@UAE_NXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3650Class::Unknown_14",
+  "replaces": "?Unknown_14@Unknown5C3650Class@@UAE_NXZ"
+ },
+ {
+  "address": "0x5C3920",
+  "symbol": "??0UIMFDPositionItemClass@@QAE@PAVMFDInterface@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown5C3920Class",
+  "replaces": "??0Unknown5C3920Class@@QAE@PAVMFDInterface@@@Z"
+ },
+ {
+  "address": "0x5C3A60",
+  "symbol": "?Unknown_28@UIMFDPositionItemClass@@UAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown_28",
+  "replaces": "?Unknown_28@Unknown5C3920Class@@UAEHXZ"
+ },
+ {
+  "address": "0x5C3A80",
+  "symbol": "??_GUIMFDPositionItemClass@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::scalar deleting dtor",
+  "replaces": "??_GUnknown5C3920Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C3AB0",
+  "symbol": "??1UIMFDPositionItemClass@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::~Unknown5C3920Class",
+  "replaces": "??1Unknown5C3920Class@@UAE@XZ"
+ },
+ {
+  "address": "0x5C3B40",
+  "symbol": "?Unknown_14@UIMFDPositionItemClass@@UAE_NXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown_14",
+  "replaces": "?Unknown_14@Unknown5C3920Class@@UAE_NXZ"
+ },
+ {
+  "address": "0x5C3B80",
+  "symbol": "?Unknown_08@UIMFDPositionItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown_08",
+  "replaces": "?Unknown_08@Unknown5C3920Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5C3C00",
+  "symbol": "?Unknown_0C@UIMFDPositionItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown_0C",
+  "replaces": "?Unknown_0C@Unknown5C3920Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5C3C40",
+  "symbol": "?Unknown_10@UIMFDPositionItemClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown5C3920Class::Unknown_10",
+  "replaces": "?Unknown_10@Unknown5C3920Class@@UAEXXZ"
+ },
+ {
+  "address": "0x60EC70",
+  "symbol": "?Set_Start_Time@Unknown59E2C0Class@@QAEXVDurationClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown59E2C0Class::Unknown_60EC70",
+  "replaces": "?Unknown_60EC70@Unknown59E2C0Class@@QAEXVDurationClass@@@Z"
+ },
+ {
+  "address": "0x60ECA0",
+  "symbol": "?Set_Activation_Time@Unknown59E2C0Class@@QAEXVDurationClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown59E2C0Class::Unknown_60ECA0",
+  "replaces": "?Unknown_60ECA0@Unknown59E2C0Class@@QAEXVDurationClass@@@Z"
+ },
+ {
+  "address": "0x670910",
+  "symbol": "?Get_Slot@SlotDataGadget@@QAEHXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SlotDataGadget::Unknown_670910",
+  "replaces": "?Unknown_670910@SlotDataGadget@@QAEHXZ"
+ },
+ {
+  "address": "0x686CC0",
+  "symbol": "?Add_Render_Object@InterfaceUnknown58Class@@QAEXPAVRenderObjClass@@PAVSceneClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InterfaceUnknown58Class::Unknown_686CC0",
+  "replaces": "?Unknown_686CC0@InterfaceUnknown58Class@@QAEXPAVRenderObjClass@@PAVSceneClass@@@Z"
+ },
+ {
+  "address": "0x7CB610",
+  "symbol": "?Unknown_7CB610@SettingsStoreClass@@QAEXPBD@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_7CA2D0Class::Unknown_7CB610",
+  "replaces": "?Unknown_7CB610@Unknown_7CA2D0Class@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x7CB6F0",
+  "symbol": "?Unknown_7CB6F0@SettingsStoreClass@@QAEXH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_7CA2D0Class::Unknown_7CB6F0",
+  "replaces": "?Unknown_7CB6F0@Unknown_7CA2D0Class@@QAEXH@Z"
+ },
+ {
+  "address": "0x7CCE80",
+  "symbol": "?Set_Int@SettingsStoreClass@@QAEXPBDH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_7CA2D0Class::Set_Int",
+  "replaces": "?Set_Int@Unknown_7CA2D0Class@@QAEXPBDH@Z"
+ },
+ {
+  "address": "0x7CCED0",
+  "symbol": "?Set_Int64@SettingsStoreClass@@QAEXPBD_J@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_7CA2D0Class::Set_Int64",
+  "replaces": "?Set_Int64@Unknown_7CA2D0Class@@QAEXPBD_J@Z"
+ },
+ {
+  "address": "0xAEE808",
+  "symbol": "??_7ItemExaminationTitleClass@@6BDynamicWindowContainerClass@@@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UIItemExaminationTitleClass@@6BDynamicWindowContainerClass@@@",
+  "replaces": "??_7UIItemExaminationTitleClass@@6BDynamicWindowContainerClass@@@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAEE818",
+  "symbol": "??_7ItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UIItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
+  "replaces": "??_7UIItemExaminationTitleClass@@6BDynamicWindowElementClass@@@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF35F8",
+  "symbol": "??_7ObjectWatchClass@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7UnknownObjectWatchClass@@6B@",
+  "replaces": "??_7UnknownObjectWatchClass@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF3B78",
+  "symbol": "??_7UIMFDExtendedContextItemClass@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown5C3650Class@@6B@",
+  "replaces": "??_7Unknown5C3650Class@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF3BB4",
+  "symbol": "??_7UIMFDPositionItemClass@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown5C3920Class@@6B@",
+  "replaces": "??_7Unknown5C3920Class@@6B@",
+  "kind": "vtable"
  }
 ]

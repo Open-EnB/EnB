@@ -34,7 +34,7 @@ public:
 
 	void Set_Text(const RefCountPtr<FontSys> &text);	// 0x66AAD0 (FAIL_IF 'Is_Enabled()' l.135: the text the key is shown in)  // NAME 3 agree qwen+sonnet [text 2 builder]: the client's FAIL_IF 'KeyPressGadget::Set_Text()' / the member it sets
 	void Update_Text();								// 0x66AB50 (FAIL_IF '!Text' l.146: the key's name into the text, "????" for none)	// NAME 3 agree qwen+sonnet; was Unknown_66AB50
-	void Clear_Event() { memset(&Event, 0, sizeof(Event)); }	// (inline: ui_option_control_keys.cpp's Escape)  // NAME 3 agree qwen+sonnet: what it does
+	void Clear_Event() { memset(&Event, 0, sizeof(Event)); }	// (inline: ui_option_control_keys.cpp's Escape_Text)  // NAME 3 agree qwen+sonnet: what it does
 
 	RefCountPtr<FontSys> Text;							// +0x30  // NAME 2 builder: the client's FAIL_IF '!Text'
 	KernelEventClass Event;								// +0x34 (the key taken)  // NAME 2: what it holds

@@ -105,7 +105,7 @@ void SlotDataGadget::Set_Slot(int slot)
 }
 
 
-int SlotDataGadget::Unknown_670910()
+int SlotDataGadget::Get_Slot()
 {
 	FAIL_IF(!SlotRender) return(-1);
 	return(SlotRender->Unknown20);

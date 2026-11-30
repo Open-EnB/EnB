@@ -27,26 +27,26 @@
 class GadgetCollectionInterface;
 class DynamicElementGadgetClass;
 
-class UIItemExaminationSpecialClass : public HorizontalDynamicWindow  // NAME 2 [UIItemExaminationSpecialClass]: as the attributes panel's row
+class UIItemExaminationSpecialRowClass : public HorizontalDynamicWindow  // NAME 3 agree qwen+sonnet; was UIItemExaminationSpecialClass: as the attributes panel's row
 {
 public:
-	UIItemExaminationSpecialClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener);	// 0x538350  // NAME 1 [special, listener]
-	virtual ~UIItemExaminationSpecialClass();												// +0x04 0x538770 (deleting 0x538740)
+	UIItemExaminationSpecialRowClass(const RefCountPtr<ClientItemPropertySpecialClass> &special, GadgetCollectionInterface *listener);	// 0x538350  // NAME 1 [special, listener]
+	virtual ~UIItemExaminationSpecialRowClass();												// +0x04 0x538770 (deleting 0x538740)
 
 protected:
 	GadgetCollectionInterface *Listener;													// +0x64 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 1 [Gadget]: what it holds
+	DynamicElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationSpecialsClass : public DynamicWindowBackgroundClass  // NAME 2 [UIItemExaminationSpecialsClass]: from 'ITEM_EXAMINATION_SPECIALS', as UIItemExaminationOptionsClass
+class UIItemExaminationSpecialsClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_SPECIALS', as UIItemExaminationOptionsClass
 {
 public:
-	UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener]
+	UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
 	virtual ~UIItemExaminationSpecialsClass();											// +0x04 0x537F00 (deleting 0x537ED0)
 
 	void Add_Special(ClientItemPropertySpecialClass *special);						// 0x5380B0  // NAME 1 [Add_Special, special]: appends to Specials
-	void Rebuild();																			// 0x538150  // NAME 1 [Rebuild]: one row per special, as the options panel's
-	void Clear();																			// 0x5382B0  // NAME 1 [Clear]: as the options panel's
+	void Rebuild();																			// 0x538150  // NAME 3 agree qwen+sonnet: one row per special, as the options panel's
+	void Clear();																			// 0x5382B0  // NAME 3 agree qwen+sonnet: as the options panel's
 
 protected:
 	GadgetCollectionInterface *Listener;											// +0x64  // NAME 1 [Listener]: passed to each row

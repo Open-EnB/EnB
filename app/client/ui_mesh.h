@@ -22,24 +22,24 @@ typedef List<DataNode<UIProcessClass *> *> UIProcListClass;	// table 0xAF3218 (d
 
 // The mesh (0x74 bytes, table 0xAF31DC; observer.cpp's subject at +0x04, its constructor 0x49E890 and destructor 0x49E950
 // called out of line, the destructor's through a null-checked this + 4): a model, its animation channels and the processes playing on them
-class UIMeshClass : public ObserverSubjectClass	// NAME 2 d24: class-from-file (D24) for ui_mesh.cpp
+class UIMeshClass : public ObserverSubjectClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_mesh.cpp
 {
 public:
-	UIMeshClass(const char *name, int count);			// 0x5B8120 (ui_scut.cpp's 0x610570 passes 2)  // NAME 1 [name, count]: what Create_Object passes / what 0x5B8850 does with it
-	UIMeshClass(const char *name, ClientClass *client);	// 0x5B8330 (a ship's: Create_Object; the model a render state track)  // NAME 2 builder [client]: the assert's
+	UIMeshClass(const char *name, int count);			// 0x5B8120 (ui_scut.cpp's 0x610570 passes 2)  // NAME 3 agree qwen+sonnet [name 1 neutral, count 1 neutral]: what Create_Object passes / what 0x5B8850 does with it
+	UIMeshClass(const char *name, ClientClass *client);	// 0x5B8330 (a ship's: Create_Object; the model a render state track)  // NAME 3 agree qwen+sonnet [client]: the assert's
 	~UIMeshClass();										// 0x5B8640 (Destroy_Object deletes it)
 	virtual void Unknown_00();							// +0x00 0x5B93F0: 0x5B9410
 
 	void Load_Model(const char *name, int count);	// 0x5B8850: the model of that name with count channels (ui_ship_cust.cpp's 0x61BD80: the page's style name, 1)  // NAME 3 agree qwen+sonnet [name 1 neutral, count 1 neutral]; was Unknown_5B8850: neutral
 	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 2 builder: the assert's
 	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5: thunk order probable, binary.md 5.11
-	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 2: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239); NAME 1 [name]: neutral
+	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 3 agree qwen+sonnet [name 1 neutral]: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239) / neutral
 	void Set_Emissive(RenderObjClass *robj, float r, float g, float b);	// 0x5B8C10: every vertex material's emissive	// NAME 5 thunk probable [robj 1, r 1, g 1, b 1]; was Unknown_5B8C10
 	void Unknown_5B8CB0(RenderObjClass *robj);			// 0x5B8CB0: the same, 0.35 grey
 	void Unknown_5B8D50(RenderObjClass *robj);			// 0x5B8D50: the same, white
 	void Unknown_5B8DF0(int id, const char *anim_name, bool loop, bool a, bool b, int c, int d);	// 0x5B8DF0: an animation onto the mesh  // NAME 1 [id, loop, a..d]: neutral; NAME 2 [anim_name]: 0x5DCD20's FAIL_IF
 	void Unknown_5B8EE0(int slot, int id, const char *anim_name, bool loop, bool a, bool b, int c, int d);	// 0x5B8EE0: the same onto a channel (ui_verb.cpp: the button's index twice, its animation, 0s, -1)  // NAME 1 [slot, id, loop, a..d]: neutral
-	void Unknown_5B8FF0(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5B8FF0: a morph onto a channel  // NAME 2 [morph_anim]: 0x5DCF00's FAIL_IF; NAME 1 [slot, id, loop, a..d]: neutral
+	void Queue_Morph_Animation(int slot, int id, const char *morph_anim, bool loop, bool a, bool b, int c, int d);	// 0x5B8FF0: a morph onto a channel  // NAME 3 agree qwen+sonnet [morph_anim 2 builder, slot 1 neutral, id 1 neutral, loop 1 neutral, a..d 1 neutral]; was Unknown_5B8FF0: 0x5DCF00's FAIL_IF / neutral
 	void Attach_Object(const char *bone_name, RenderObjClass *object);	// 0x5B9100: object onto the mesh's bone	// NAME 5 thunk probable [bone_name 2, object 1]; was Unknown_5B9100
 	void Unknown_5B9130(const char *bone_name, UIMeshClass *child);	// 0x5B9130: child onto the mesh's bone (Attach_To_Bone)  // NAME 2 [bone_name, child]: the asserts' / FAIL_IF's
 	int Get_Bone_Index(const char *bone_name);			// 0x5B9160: the bone's index  // NAME 5 [Get_Bone_Index]: ui_treem.cpp's assert 'mesh.Get_Bone_Index(name)'; [bone_name] NAME 1: neutral
@@ -74,12 +74,12 @@ public:
 	RenderObjClass *Peek_Mesh_Object() { return(InterfaceMesh); }
 
 	RenderObjClass *InterfaceMesh;						// +0x1C: the model  // NAME 2 builder: the asserts' '(InterfaceMesh != 0)' (l.47) / FAIL_IF '!InterfaceMesh' (l.101)
-	SList<GadgetClass> Gadgets;							// +0x20 (table 0xAF321C)  // NAME 1: what it holds
-	HAnimComboClass *Unknown2C;							// +0x2C: the channels' blend
-	UIProcListClass Unknown30;							// +0x30: the running processes
-	VectorClass<UIProcListClass *> Unknown4C;			// +0x4C (table 0xAF31FC): each channel's waiting processes
+	SList<GadgetClass> Gadgets;							// +0x20 (table 0xAF321C)  // NAME 3 agree qwen+sonnet: what it holds
+	HAnimComboClass *AnimCombo;							// +0x2C: the channels' blend	// NAME 3 agree qwen+sonnet; was Unknown2C
+	UIProcListClass RunningProcesses;							// +0x30: the running processes	// NAME 3 agree qwen+sonnet; was Unknown30
+	VectorClass<UIProcListClass *> ChannelQueues;			// +0x4C (table 0xAF31FC): each channel's waiting processes	// NAME 3 agree qwen+sonnet; was Unknown4C
 	VectorClass<bool> Unknown5C;						// +0x5C (table 0xAF31E0): each channel busy
-	int Unknown6C;										// +0x6C: the channels
+	int ChannelCount;										// +0x6C: the channels	// NAME 3 agree qwen+sonnet; was Unknown6C
 	int Unknown70;										// +0x70: flags (the Play_Animation commands clear bit 0, set or clear bit 1)
 };
 

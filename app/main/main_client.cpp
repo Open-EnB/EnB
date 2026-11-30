@@ -151,7 +151,7 @@ extern Unknown_790560Class *Unknown_BE856C;			// NAME 1 [Unknown_BE856C]: neutra
 **	* No EH frame although the ComboFileFactoryClass local and the file_auto_ptr have destructors: the
 **	  file compiles to the client's bytes with the app flags (/GX) all the same.
 **	* 0x7CA2D0 (the function-static settings store) is called once before DX8WebBrowser::Initialize, its
-**	  value unused, and twice at the end around 0x7CB3D0 (tsk_game.h's Unknown_7CA2D0Class).
+**	  value unused, and twice at the end around 0x7CB3D0 (tsk_game.h's SettingsStoreClass).
 **	* The kernel's slot +0x00 (KernelClass::Cycle_Focus) right after `new KernelClass`; the WM_ACTIVATEAPP
 **	  (0x1C), WM_DESTROY (2) and WM_CLOSE (0x10) handlers 0x445420, 0x4454A0, 0x4454C0 go to 0x42F940 and
 **	  come off with 0x42FAC0.

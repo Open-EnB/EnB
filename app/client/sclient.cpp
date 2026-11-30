@@ -158,7 +158,7 @@ class SClientUnknown135CViewClass : public UIViewClass { public: char Unknown4C[
 class UIHotKeysClass : public InterfaceClass
 {
 public:
-	UIHotKeysClass(SpaceClientClass *client);					// 0x59C6F0
+	UIHotKeysClass(SpaceClientClass *client);					// 0x59C6F0	// NAME 3 agree qwen+sonnet [client]
 
 	// 0x84 bytes: no members of its own here
 };

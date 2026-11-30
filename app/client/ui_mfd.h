@@ -17,7 +17,7 @@ class GadgetClass;
 class UIMFDItemClass	// NAME 1: neutral (D10)
 {
 public:
-	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 2 [owner]: what it holds
+	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner]: what it holds
 	virtual ~UIMFDItemClass() {}						// 0x5BBC90
 	virtual void Unknown_04(ClientObjectClass *object) {}	// +0x04 0x5BBB50 (0x5BC9E0: the display's new object)  // NAME 2 [object]: what 0x5BC9E0 passes
 	virtual void Unknown_08() {}						// +0x08 0x5BBB70 (0x5BC940, 0x5BCB30: shown)
@@ -41,11 +41,11 @@ public:
 struct UIMFDValueStruct	// NAME 1: neutral (D10)
 {
 	ClientObjectClass *Self;							// +0x00 (the client's slot +0x28)  // NAME 2: what it holds
-	ClientObjectClass *Target;							// +0x04 (the display's object)  // NAME 2: what it holds
+	ClientObjectClass *Target;							// +0x04 (the display's object)  // NAME 3 agree qwen+sonnet: what it holds
 	union {
 		int Int;										// NAME 2: flag 4, 0x10, 0x20, 0x40
-		float Float;									// NAME 2: flag 8
-		const char *String;								// NAME 2: flags 1, 2
+		float Float;									// NAME 3 agree qwen+sonnet: flag 8
+		const char *String;								// NAME 3 agree qwen+sonnet: flags 1, 2
 	};													// +0x08
 	union {
 		unsigned int Flags;								// +0x0C (1 string to free, 2 string, 0x10 kilo, 0x20 time, 0x40 left or right)  // NAME 2: what it holds
@@ -59,11 +59,11 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
 // 0x5BC2E0; 'fc_mfd.ini'): watches the target object through its second base; slot +0x90 is pure (0xAF35D4 _purecall)
-class MFDInterface : public InterfaceClass, public UnknownObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class MFDInterface : public InterfaceClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	// One of the two value lines (0x48 bytes, the constructor's loop)
-	struct InfoLineStruct	// NAME 1: neutral (D10)
+	struct InfoLineStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 	{
 		InfoLineStruct() : Font(NULL), Type(0) { memset(Text, 0, sizeof(Text)); }
 		char Text[0x40];								// +0x00 (what was shown last; its first dword the last int or float, -1 when the type changes)  // NAME 2: what it holds
@@ -114,11 +114,11 @@ public:
 	RenderObjClass *RObj;								// +0xA0  // NAME 5: the client's assert
 	LayerClass Layer;									// +0xA4
 	UIPowerClass *UnknownC8;					// +0xC8 (0x28 bytes: 0x5DBFC0 in 0x5BBF70; the destructor deletes it)
-	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 2: what it holds
+	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 3 agree qwen+sonnet: what it holds
 	bool UnknownDC;										// +0xDC (0x5BC940: the current item shown once again)
-	int Current;										// +0xE0 (the index into Items)  // NAME 2: what it holds
+	int CurrentItemIndex;										// +0xE0 (the index into Items)  // NAME 3 agree qwen+sonnet; was Current: what it holds
 	int UnknownE4;										// +0xE4
-	InfoLineStruct Lines[2];							// +0xE8, +0x130  // NAME 2: 'MFD_INFO_VALUE_%02d'
+	InfoLineStruct InfoLines[2];							// +0xE8, +0x130  // NAME 3 agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d'
 	GadgetClass *Gadgets[4];							// +0x178 (of 0x5BBF70's table 0xB8207C, 1..3; [1] with the mask 0x1055)  // NAME 2: what it holds
 };
 

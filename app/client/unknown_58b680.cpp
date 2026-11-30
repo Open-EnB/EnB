@@ -17,7 +17,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\lookup.h"
 #include "..\shared\auth_product.h"
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model  // NAME 1 [all]: as ui_shipcust.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage);	// 0x495FD0 (ro_funcs.cpp): the texture onto the model  // NAME 1 [all]: as ui_shipcust.cpp's
 
 #include "..\shared\robj2texture.h"
 
@@ -127,7 +127,7 @@ void UIMountHullClass::Toggle()
 				bool visible = false;
 				ClientObjectClass *ship = ((ClientClass *)Client)->Get_Ship();
 				if (ship) {
-					visible = ship->UnknownB0;
+					visible = ship->IsHidden;
 					ship->Unknown_6FCB20(false);
 				}
 				RObj2Texture r2t(Vector2i(0x100, 0x100), Vector2i(9, 9), Vector2i(0, 0));

@@ -29,7 +29,7 @@ class RadarSystemDataCacheClass;
 class RefCountClass;
 
 // The radar's watch of a client object (vtable 0xB06858)
-class RadarSystemWatchClass : public UnknownObjectWatchClass	// NAME 1: neutral (D10)
+class RadarSystemWatchClass : public ObjectWatchClass	// NAME 1: neutral (D10)
 {
 public:
 	RadarSystemWatchClass(RadarSystemClass *owner) : Owner(owner) {}	// (inline: 0x7BC770)  // NAME 2 [owner]: what it holds

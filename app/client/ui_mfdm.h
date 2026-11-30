@@ -31,9 +31,9 @@ public:
 	virtual int Unknown_18() { return((int)this); }		// 0x5C2420
 	virtual RenderObjClass *Get_RObj() = 0;				// +0x30  // NAME 2: what it returns
 
-	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 2: what it holds
-	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 2: what it holds
-	Matrix3D Transform;									// +0x10 (the camera's when UnknownBool is set)  // NAME 2: what it holds
+	RefCountPtr<CameraClass> Camera;					// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<SimpleSceneClass> Scene;				// +0x0C  // NAME 3 agree qwen+sonnet: what it holds
+	Matrix3D CameraTransform;									// +0x10 (the camera's when UnknownBool is set)  // NAME 3 agree qwen+sonnet; was Transform: what it holds
 	bool UnknownBool;									// +0x40 (0: the camera looks at the object)  // NAME 1: neutral (D10)
 	RenderObjClass *PIPVP;								// +0x44  // NAME 5: the client's assert
 	Vector2 Size;										// +0x48 (the viewport's)  // NAME 2: what it holds
@@ -52,7 +52,7 @@ public:
 	virtual int Unknown_1C() { return((int)this); }		// 0x5C2D70
 	virtual RenderObjClass *Get_RObj();					// 0x5C2E40
 
-	ProxyRenderObjClass *Carrier;						// +0x54  // NAME 2: what it holds
+	ProxyRenderObjClass *Proxy;						// +0x54  // NAME 3 agree qwen+sonnet; was Carrier: what it holds
 };
 
 // 0x5BE570's item: the object rendered once into the viewport's texture (0xC bytes; constructor 0x5C3030, vtable 0xAF3B3C)
@@ -67,15 +67,15 @@ public:
 	virtual bool Unknown_14();							// 0x5C3130
 	virtual int Unknown_20() { return((int)this); }		// 0x5C3060
 
-	TextureClass *Texture;								// +0x08 (the viewport's own, kept for 0x5C34C0)  // NAME 2: what it holds
+	TextureClass *OriginalTexture;								// +0x08 (the viewport's own, kept for 0x5C34C0)  // NAME 3 agree qwen+sonnet; was Texture: what it holds
 };
 
 // 0x5BEA00's item: the object's extended context (0xC bytes; constructor 0x5C3650, vtable 0xAF3B78)
-class Unknown5C3650Class : public UIMFDItemClass	// NAME 1: neutral (D10)
+class UIMFDExtendedContextItemClass : public UIMFDItemClass	// NAME 3 agree qwen+sonnet; was Unknown5C3650Class: neutral (D10)
 {
 public:
-	Unknown5C3650Class(MFDInterface *owner);				// 0x5C3650
-	virtual ~Unknown5C3650Class();						// 0x5C36D0
+	UIMFDExtendedContextItemClass(MFDInterface *owner);				// 0x5C3650
+	virtual ~UIMFDExtendedContextItemClass();						// 0x5C36D0
 	virtual void Unknown_04(ClientObjectClass *object);	// 0x5C3790
 	virtual void Unknown_08();							// 0x5C38A0
 	virtual void Unknown_0C();							// 0x5C38C0
@@ -87,20 +87,20 @@ public:
 };
 
 // 0x5BE570's item: position, heading, pitch and direction lines (0x44 bytes; constructor 0x5C3920, vtable 0xAF3BB4)
-class Unknown5C3920Class : public UIMFDItemClass	// NAME 1: neutral (D10)
+class UIMFDPositionItemClass : public UIMFDItemClass	// NAME 3 agree qwen+sonnet; was Unknown5C3920Class: neutral (D10)
 {
 public:
-	Unknown5C3920Class(MFDInterface *owner);				// 0x5C3920
-	virtual ~Unknown5C3920Class();						// 0x5C3AB0
+	UIMFDPositionItemClass(MFDInterface *owner);				// 0x5C3920
+	virtual ~UIMFDPositionItemClass();						// 0x5C3AB0
 	virtual void Unknown_08();							// 0x5C3B80
 	virtual void Unknown_0C();							// 0x5C3C00
 	virtual void Unknown_10();							// 0x5C3C40
 	virtual bool Unknown_14();							// 0x5C3B40
 	virtual int Unknown_28() { return((int)this); }		// 0x5C3A60
 
-	FontSys *Lines[8];									// +0x08 ('MFD_X_DIRECTION' ...)  // NAME 2: what it holds
-	int Pitch;											// +0x28  // NAME 2 builder: its label 'Pitch: %d'
-	int Heading;										// +0x2C  // NAME 2 builder: its label 'Heading: %d'
+	FontSys *Fonts[8];									// +0x08 ('MFD_X_DIRECTION' ...)  // NAME 3 agree qwen+sonnet; was Lines: what it holds
+	int Pitch;											// +0x28  // NAME 3 agree qwen+sonnet: its label 'Pitch: %d'
+	int Heading;										// +0x2C  // NAME 3 agree qwen+sonnet: its label 'Heading: %d'
 	int Unknown30;										// +0x30
 	char DirectionY;									// +0x34  // NAME 2: 'Y %c'
 	char DirectionX;									// +0x35  // NAME 2: 'X %c'

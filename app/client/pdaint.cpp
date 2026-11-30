@@ -67,7 +67,7 @@ PDAInterface::PDAInterface(SpaceClientClass *client) :
 void PDAInterface::Unknown_54()
 {
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI14A"));
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	Equipment = Create_NEW(new UIPdaEquipClass(client));

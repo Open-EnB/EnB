@@ -43,7 +43,7 @@
 
 
 // 0x495FD0
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index)	// NAME 3 agree qwen+sonnet [robj, Unknown_495FD0 1 neutral, tex 1 neutral, index 1 neutral]: neutral (D10)
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int stage)	// NAME 3 agree qwen+sonnet [robj, Unknown_495FD0 1 neutral, tex 1 neutral, index 1 neutral]: neutral (D10)
 {
 	if (robj == NULL || tex == NULL) {
 		return false;
@@ -53,13 +53,13 @@ bool Unknown_495FD0(RenderObjClass *robj, TextureClass *tex, int index)	// NAME 
 		return false;
 	}
 	G_ASSERT(robj->Class_ID()==RenderObjClass::CLASSID_MESH);
-	TextureClass *old_tex = matinfo->Peek_Texture(index);
+	TextureClass *old_tex = matinfo->Peek_Texture(stage);
 	if (old_tex == tex) {
 		matinfo->Release_Ref();
 		return true;
 	}
 	((MeshClass *)robj)->Replace_Texture(old_tex, tex);
-	matinfo->Replace_Texture(index, tex);
+	matinfo->Replace_Texture(stage, tex);
 	matinfo->Release_Ref();
 	return false;
 }

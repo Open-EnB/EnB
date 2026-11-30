@@ -9,7 +9,7 @@
 #include "..\shared\auxdata\permstr.h"
 extern FontStringFilesClass *Unknown_BE67BC;	// NAME 1: neutral (D10), as sclient.h declares it
 #include "inv_data.h"	// InvDataClass::Unknown_688830 (0x688830) and inv_data_peek.h's Get_Item (0x68AAA0)
-static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 1: what it sizes
+static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 agree qwen+sonnet: what it sizes
 
 
 
@@ -81,7 +81,7 @@ ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *clien
 	GadgetClass *main_gadget = Get_Main_Gadget();
 	FAIL_IF(!main_gadget) return;
 
-	Title = Create_NEW(new UIItemExaminationTitleClass());
+	Title = Create_NEW(new ItemExaminationTitleClass());
 	Add_Element(Title, 0);
 
 	CloseButton = DynamicWindowIconClass::Create("if_x.tga", CloseButtonSize, 0x60);
@@ -92,7 +92,7 @@ ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *clien
 		DynamicWindowGadgetClass *gadget = new DynamicWindowGadgetClass(CloseButton, 0x55, 3, false);
 		gadget->Set_Unknown14("Close this window");
 		gadget->Unknown2C_06 = false;
-		Unknown84_08(gadget, 1, -2);
+		Add_Gadget(gadget, 1, -2);
 		gadget->Set_Sort_Order(-1000);
 		gadget->Unknown5C_03 = true;
 	}
@@ -109,7 +109,7 @@ ItemExaminationInterface::ItemExaminationInterface(LineDisplayClientClass *clien
 	Add_Element(left, 1);
 	Add_Element(right, 1);
 	GadgetClass *mover = Unknown_51A9C0(this);	// NAME 1 [mover]: neutral
-	Unknown84_08(mover, 2, -2);
+	Add_Gadget(mover, 2, -2);
 	mover->Unknown_65FFC0(-1, main_gadget);
 }
 

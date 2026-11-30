@@ -163,9 +163,9 @@ LineDisplayInterface::LineDisplayInterface(LineDisplayClientClass *client) :
 	HistoryIndex(-1),
 	HistoryMode(false),
 	UnknownAD(true),
-	UnknownB8(false),
+	MissionsInitialized(false),
 	Style(""),
-	UnknownFC(true)
+	IsPersistent(true)
 {
 	Unknown_BE67BC->Load("fc_line_display.ini");
 	Client = client;
@@ -178,19 +178,19 @@ LineDisplayInterface::~LineDisplayInterface()
 {
 	Unknown_BE67BC->Unload("fc_line_display.ini");
 	Clear();
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Lines.begin(); line != Lines.end(); ++line) {
+	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
 		delete *line;
 	}
-	Lines.clear();
+	Queue.clear();
 	for (line = History.begin(); line != History.end(); ++line) {
 		delete *line;
 	}
 	History.clear();
 	std::hash_map<std::string, EphemeralStruct *>::iterator e;
-	for (e = Ephemerals.begin(); e != Ephemerals.end(); ++e) {
+	for (e = EphemeralMap.begin(); e != EphemeralMap.end(); ++e) {
 		delete (*e).second;
 	}
-	Ephemerals.clear();
+	EphemeralMap.clear();
 	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
 	for (s = Strings.begin(); s != Strings.end(); ++s) {
 		delete (*s).second;
@@ -203,7 +203,7 @@ void LineDisplayInterface::Unknown_54()
 {
 	char section[64];
 	INIClass ini("ephemeral.ini");
-	Ephemerals.clear();
+	EphemeralMap.clear();
 	int index = 0;
 	while (true) {
 		_snprintf(section, sizeof(section), "Ephemeral-%02d", index);
@@ -211,7 +211,7 @@ void LineDisplayInterface::Unknown_54()
 			break;
 		}
 		EphemeralStruct *ephemeral = new EphemeralStruct(index, ini);
-		Ephemerals[ephemeral->Get_Type()] = ephemeral;
+		EphemeralMap[ephemeral->Get_Type()] = ephemeral;
 		index++;
 	}
 	Strings.clear();
@@ -236,7 +236,7 @@ void LineDisplayInterface::Unknown_54()
 
 void LineDisplayInterface::Activate()
 {
-	UnknownB8 = false;
+	MissionsInitialized = false;
 	InterfaceClass::Activate();
 }
 
@@ -316,7 +316,7 @@ static inline void Push_Line(std::vector<LineDisplayLineStruct *> &lines, LineDi
 // 0x5A69B0: the trim's push_back goes through Push_Line, so insert(P, x) 0x5A8DD0 is called out of line as in the client
 void LineDisplayInterface::Unknown_60()
 {
-	Unknown_5A8350();
+	Update_Mission_Messages();
 	if (!Unknown44) {
 		return;
 	}
@@ -329,18 +329,18 @@ void LineDisplayInterface::Unknown_60()
 					HistoryIndex = -1;
 					Clear();
 				} else {
-					if (Lines.size() && Current == Lines[0]) {
+					if (Queue.size() && Current == Queue[0]) {
 						while (History.size() >= 30) {
 							delete History[0];
 							History.erase(History.begin());
 						}
 						Push_Line(History, Current);
-						Lines.erase(Lines.begin());
+						Queue.erase(Queue.begin());
 					}
 					Clear();
 				}
 			} else {
-				if (!HistoryMode && Lines.size() && Current != Lines[0]) {
+				if (!HistoryMode && Queue.size() && Current != Queue[0]) {
 					Clear();
 				} else {
 					Current->DisplayTimeMS -= elapsed;
@@ -358,9 +358,9 @@ void LineDisplayInterface::Unknown_60()
 			if (!((text->Unknown440 == 2 && text->Is_Complete()) || text->Unknown440 == 3 || text->Unknown_6D89C0())) {
 				return;
 			}
-			if (Lines.size() && Current == Lines[0]) {
+			if (Queue.size() && Current == Queue[0]) {
 				History.push_back(Current);
-				Lines.erase(Lines.begin());
+				Queue.erase(Queue.begin());
 			}
 			Clear();
 		}
@@ -375,8 +375,8 @@ void LineDisplayInterface::Unknown_60()
 	FAIL_IF(Current) {
 		Current = 0;
 	}
-	if (Lines.size()) {
-		Current = Lines[0];
+	if (Queue.size()) {
+		Current = Queue[0];
 	}
 	if (!Current || Current->DisplayTimeMS) {
 		if (HistoryIndex >= 0) {
@@ -394,9 +394,9 @@ void LineDisplayInterface::Unknown_60()
 		return;
 	}
 	if (Current->DisplayTimeMS) {
-		UnknownFC = false;
+		IsPersistent = false;
 	} else {
-		UnknownFC = true;
+		IsPersistent = true;
 	}
 	text->Set_Has_Focus(HistoryMode);
 	if (HistoryMode) {
@@ -422,7 +422,7 @@ bool LineDisplayInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			if (HistoryIndex == -1) {
-				if (!UnknownFC && Style != "") {
+				if (!IsPersistent && Style != "") {
 					Clear();
 				}
 				HistoryIndex = History.size() - 1;
@@ -485,8 +485,8 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 		if (!count) {
 			return;
 		}
-		std::vector<LineDisplayLineStruct *>::iterator pos = Lines.begin();
-		while (pos != Lines.end() && (*pos)->Priority <= priority) {
+		std::vector<LineDisplayLineStruct *>::iterator pos = Queue.begin();
+		while (pos != Queue.end() && (*pos)->Priority <= priority) {
 			pos++;
 		}
 		for (int index = count - 1; index >= 0; index--) {
@@ -497,7 +497,7 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 				line->Text = Format_Line(line_text, count, index);
 				line->DisplayTimeMS = display_time;
 				line->Priority = priority;
-				pos = Lines.insert(pos, line);
+				pos = Queue.insert(pos, line);
 			}
 		}
 		delete wrap;
@@ -531,10 +531,10 @@ void LineDisplayInterface::Show_Ephemeral(const char *type)
 
 void LineDisplayInterface::Flush_Lines()
 {
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Lines.begin(); line != Lines.end(); ++line) {
+	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
 		History.push_back(*line);
 	}
-	Lines.erase(Lines.begin(), Lines.end());
+	Queue.erase(Queue.begin(), Queue.end());
 	Clear();
 }
 
@@ -588,23 +588,23 @@ void LineDisplayInterface::Flush_Lines()
 
 
 // The iterator declared before the loop (registers as the client); the called string in a named local (the client loads it before the argument)
-void LineDisplayInterface::Unknown_7C(UIViewClass *unknown1, bool unknown2)
+void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 {
 	Clear();
 	LineDisplaySClientClass *sclient = Client ? Client->Unknown_18() : 0;
 	FAIL_IF(!sclient) {
-		unknown1 = 0;
+		view = 0;
 	}
 	Vector3 offset(0.0f, 0.0f, 0.0f);
-	if (unknown1) {
-		if (unknown1 == (UIViewClass *)sclient->Unknown1354) {
+	if (view) {
+		if (view == (UIViewClass *)sclient->Unknown1354) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = false;
-		} else if (unknown1 == (UIViewClass *)sclient->Unknown135C) {
+		} else if (view == (UIViewClass *)sclient->Unknown135C) {
 			offset.Set(0.0f, -161.0f, 0.0f);
 			UnknownAD = true;
 		} else {
-			unknown1 = 0;
+			view = 0;
 		}
 	}
 	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
@@ -612,7 +612,7 @@ void LineDisplayInterface::Unknown_7C(UIViewClass *unknown1, bool unknown2)
 		LineDisplayStringStruct *string = (*s).second;
 		string->Get_Text()->Set_Position(offset);
 	}
-	InterfaceClass::Unknown_7C(unknown1, unknown2);
+	InterfaceClass::Unknown_7C(view, unknown2);
 }
 
 
@@ -620,7 +620,7 @@ void LineDisplayInterface::Unknown_7C(UIViewClass *unknown1, bool unknown2)
 void LineDisplayInterface::Clear()
 {
 	Style = "";
-	UnknownFC = false;
+	IsPersistent = false;
 	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
 	for (s = Strings.begin(); s != Strings.end(); ++s) {
 		LineDisplayStringStruct *string = (*s).second;
@@ -652,7 +652,7 @@ void LineDisplayInterface::Skip()
 
 
 // 0x5A8350: the mission messages (the stage, completed, expired and failed lines and their sounds); the client's Add_Line_3 / Add_Line_7 wrappers and the stage item in a local
-void LineDisplayInterface::Unknown_5A8350()
+void LineDisplayInterface::Update_Mission_Messages()
 {
 	LineDisplaySClientClass *sclient = Client->Unknown_18();
 	FAIL_IF(!sclient) return;
@@ -663,7 +663,7 @@ void LineDisplayInterface::Unknown_5A8350()
 	AuxDataName name("Missions");
 	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);
 	if (missions && missions->Unknown70 > 1) {
-		if (UnknownB8) {
+		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {
 				DeltaMission *delta_item = (DeltaMission *)missions->Children[i];
 
@@ -748,7 +748,7 @@ void LineDisplayInterface::Unknown_5A8350()
 				}
 			}
 		}
-		UnknownB8 = true;
+		MissionsInitialized = true;
 	}
 }
 
@@ -756,8 +756,8 @@ void LineDisplayInterface::Unknown_5A8350()
 
 EphemeralStruct *LineDisplayInterface::Find_Ephemeral(const char *type)
 {
-	std::hash_map<std::string, EphemeralStruct *>::const_iterator i = Ephemerals.find(std::string(type));
-	if (i == Ephemerals.end()) {
+	std::hash_map<std::string, EphemeralStruct *>::const_iterator i = EphemeralMap.find(std::string(type));
+	if (i == EphemeralMap.end()) {
 		return NULL;
 	}
 	return (*i).second;

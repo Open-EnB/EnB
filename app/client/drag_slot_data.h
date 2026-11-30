@@ -13,11 +13,11 @@ class SlotDataRenderClass;	// slot_data_render.h's (reference counted)
 
 // drag_slot_data.cpp's drag of a slot window's slot (0x24 bytes; ui_slot_data.cpp's 0x62DF90 news it as the window's
 // SlotDrag): the dragged slot's render follows the pointer
-class DragSlotDataClass : public SMouseDragClass	// NAME 2 d24: class-from-file (D24) for app\Client\drag_slot_data.cpp
+class SlotDragClass : public SMouseDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for app\Client\drag_slot_data.cpp
 {
 public:
-	DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (FAIL_IF '!SlotRender' l.64)  // NAME 1 [client, render]: what 0x62DF90 passes
-	virtual ~DragSlotDataClass();						// +0x00 0x6852F0 (deleting 0x6852C0)
+	SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render);	// 0x6851B0 (FAIL_IF '!SlotRender' l.64)  // NAME 1 [client, render]: what 0x62DF90 passes
+	virtual ~SlotDragClass();						// +0x00 0x6852F0 (deleting 0x6852C0)
 	virtual bool Drop();								// +0x08 0x685570 ('TextClick02.wav')
 	virtual bool Cancel();								// +0x0C 0x6855A0 (FAIL_IF '!SlotRender' l.196)
 	virtual bool Update(float x, float y);				// +0x10 0x685380 (FAIL_IFs '!SlotRender' l.99, '!scene' l.113; 'SR_ziprollover02.wav')  // NAME 1 [x, y]: the base's

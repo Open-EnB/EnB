@@ -68,7 +68,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 		Gadget = new DynamicElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		Gadget->Unknown2C_06 = false;
-		Listener->Unknown84_08(Gadget, Listener->Unknown84_10(), -2);
+		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
 	}
 }
 

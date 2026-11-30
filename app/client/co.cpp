@@ -93,7 +93,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Scale(1.0f),
 	BaseAsset(-1),
 	RenderObject(0),
-	UnknownB0(false),
+	IsHidden(false),
 	UnknownB8(0),
 	Sphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
 	WarpState(0),
@@ -1717,8 +1717,8 @@ void ClientObjectClass::Unknown_6FC9A0()
 void ClientObjectClass::Unknown_6FCB20(bool visible)
 {
 
-	if (visible != !UnknownB0) {
-		UnknownB0 = !visible;
+	if (visible != !IsHidden) {
+		IsHidden = !visible;
 		if (UnknownB4) {
 			UnknownB4->Unknown_18(visible);
 		}

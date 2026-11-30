@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "ui_cpit.h"
-#include "ui_scan.h"	// ScannerInterface (0x60D800): +0x88 is UIMFDClass's watched Object (UnknownObjectWatchClass at +0x84)
+#include "ui_scan.h"	// ScannerInterface (0x60D800): +0x88 is UIMFDClass's watched Object (ObjectWatchClass at +0x84)
 #include "client.h"
 #include "..\packets\pkaction.h"
 #include "..\packets\pkskillstringrq.h"
@@ -382,7 +382,7 @@ void CockpitInterface::Unknown_54()
 
 
 // (inline: the client reads these before the other arguments of the packets' constructors)
-inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1: neutral (D10)
+inline unsigned Unknown_Avatar_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->AvatarID); }	// NAME 1 neutral [client 3 agree]: neutral (D10)
 inline int Unknown_Player_ID(LineDisplayClientClass *client) { return(((ClientClass *)client)->Unknown1138); }	// NAME 1: neutral (D10)
 
 // sound_manager.cpp's sound manager (the global 0xBE82A4), as far as the damage texts call it (cpacket.cpp declares it too)

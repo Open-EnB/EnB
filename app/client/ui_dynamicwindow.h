@@ -31,9 +31,9 @@ public:
 	virtual void Unknown_60();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 1: neutral (D10)
 	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
 	virtual GadgetClass *Get_Main_Gadget();														// 0x58AA40  // NAME 3 agree qwen+sonnet; was Unknown84_04: neutral (D10)
-	virtual void Unknown84_08(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 1: neutral (D10)
+	virtual void Add_Gadget(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 3 agree qwen+sonnet; was Unknown84_08: neutral (D10)
 	virtual void Unknown84_0C(GadgetClass *gadget);											// 0x58AD00  // NAME 1: neutral (D10)
-	virtual int Unknown84_10();																// 0x58AD80  // NAME 1: neutral (D10)
+	virtual int Get_Next_Gadget_Id();																// 0x58AD80  // NAME 3 agree qwen+sonnet; was Unknown84_10: neutral (D10)
 	RefCountPtr<RenderObjClass> Get_Render_Object();										// 0x58A530 (MainWindow's +0x08, or NULL; dynamic_window_move.cpp's 0x51A9C0)  // NAME 3 agree qwen+sonnet: DynamicWindowRenderObjectClass's
 	void Add_Object(DynamicWindowElement *object, int row_index);						// 0x58A670 (FAIL_IF '!object'; MainWindow's)  // NAME 1 [Add_Object, object, row_index]: DynamicWindowClass's
 	void Remove_Object(DynamicWindowElement *object);									// 0x58A6C0 (FAIL_IF '!object'; MainWindow's Remove_Child)  // NAME 1 [Remove_Object, object]: DynamicWindowClass's

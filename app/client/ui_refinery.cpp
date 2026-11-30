@@ -204,7 +204,7 @@ void UIRefineryClass::Deactivate()
 }
 
 #include "aux_manu.h"				// (after auxdata.h, as ui_manu.cpp): 'Validity' is DeltaTemplateClass<UnknownB01394Enum>
-class UIManuEntryClass : public DeltaContainer	// NAME 1: neutral (D10): as ui_manu.cpp's
+class FormulaEntryClass : public DeltaContainer	// NAME 3 agree qwen+sonnet; was UIManuEntryClass: neutral (D10): as ui_manu.cpp's
 {
 public:
 	char Unknown09C[0x120 - 0x9C];						// +0x09C
@@ -532,7 +532,7 @@ void UIRefineryClass::Unknown_5ED470()
 		AuxDataName name("KnownFormula");
 		UIManuListClass *list = Unknown_Find_Field<UIManuListClass>(Unknown0AEC, name);
 		if (list && list->Unknown70) {
-			Unknown_5ED530(((UIManuEntryClass *)list->Children[pick])->Unknown1A8);
+			Unknown_5ED530(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}
 	}
 }
@@ -589,7 +589,7 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 	if (list) {
 		Unknown0AE4 = list->Children.size();
 		for (i = 0; i < Unknown0AE4; i++) {
-			UIManuEntryClass *entry = (UIManuEntryClass *)list->Children[i];
+			FormulaEntryClass *entry = (FormulaEntryClass *)list->Children[i];
 			const char *name = entry->Unknown120;
 			if (strcmp(name, "") == 0) {
 				Unknown0AE4 = i;

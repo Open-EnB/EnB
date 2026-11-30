@@ -585,10 +585,10 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		ClientObjectClass *target = Object;
 		if (!target || !target->AuxData) return;
 		InterruptInfo->Unknown2C->Unknown_59E600();
-		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Unknown_60EC70(Scan_Clock(client)); }
+		{ ClientClass *client = (ClientClass *)Client; InterruptInfo->Unknown2C->Set_Start_Time(Scan_Clock(client)); }
 		DeltaTemplateClass<DurationClass> *time = Unknown_Scan_Find<DeltaTemplateClass<DurationClass> >(target->AuxData, "InterruptibleActivationTime");
 		if (time) {
-			InterruptInfo->Unknown2C->Unknown_60ECA0(time->Get_Value());
+			InterruptInfo->Unknown2C->Set_Activation_Time(time->Get_Value());
 		}
 		RenderObjClass *robj = RObj;
 
@@ -628,13 +628,13 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 }
 
 // @0x60EC70
-void Unknown59E2C0Class::Unknown_60EC70(DurationClass time)
+void Unknown59E2C0Class::Set_Start_Time(DurationClass time)
 {
 	StartTime = time;
 }
 
 // @0x60ECA0
-void Unknown59E2C0Class::Unknown_60ECA0(DurationClass time)
+void Unknown59E2C0Class::Set_Activation_Time(DurationClass time)
 {
 	ActivationTime = time;
 }

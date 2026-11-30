@@ -35,18 +35,18 @@ public:
 
 protected:
 	GadgetCollectionInterface *Listener;													// +0x64 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 1 [Gadget]: what it holds
+	DynamicElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationAttributesClass : public DynamicWindowBackgroundClass  // NAME 2 [UIItemExaminationAttributesClass]: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass
+class UIItemExaminationAttributesClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass
 {
 public:
-	UIItemExaminationAttributesClass(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener]
+	UIItemExaminationAttributesClass(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
 	virtual ~UIItemExaminationAttributesClass();											// +0x04 0x533000 (deleting 0x532FD0)
 
 	void Add_Attribute(ClientItemPropertyAttributeClass *attribute);						// 0x5331B0  // NAME 1 [Add_Attribute, attribute]: appends to Attributes
-	void Rebuild();																			// 0x533250  // NAME 1 [Rebuild]: one row per attribute, as the options panel's
-	void Clear();																			// 0x5333B0  // NAME 1 [Clear]: as the options panel's
+	void Rebuild();																			// 0x533250  // NAME 3 agree qwen+sonnet: one row per attribute, as the options panel's
+	void Clear();																			// 0x5333B0  // NAME 3 agree qwen+sonnet: as the options panel's
 
 protected:
 	GadgetCollectionInterface *Listener;											// +0x64  // NAME 1 [Listener]: passed to each row

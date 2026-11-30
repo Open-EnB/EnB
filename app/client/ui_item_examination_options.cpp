@@ -78,7 +78,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 		Gadget = new DynamicElementGadgetClass(this);
 		Gadget->Set_Unknown14(tooltip.c_str());
 		GadgetClass::Set_Tooltip_Name(Gadget, "ItemOptionObject");
-		Listener->Unknown84_08(Gadget, Listener->Unknown84_10(), -1);
+		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -1);
 	}
 }
 

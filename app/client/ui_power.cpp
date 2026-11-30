@@ -95,7 +95,7 @@ void UIPowerClass::Unknown_Watch_0C()
 void UIPowerClass::Unknown_08(ClientObjectClass *object)
 {
 	Unknown_5DC390();
-	UnknownObjectWatchClass::Unknown_08(object);
+	ObjectWatchClass::Unknown_08(object);
 }
 
 // @0x5DC4A0

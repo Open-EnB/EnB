@@ -36,7 +36,7 @@ extern const int Unknown_B08CB0;			// 0xB08CB0 (0x100: the text's x offset from 
 extern const int Unknown_B08CB8;			// 0xB08CB8 (0x400: the text scrolled to fit the box)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CBC;			// 0xB08CBC (0x800: the model as given, not its top container)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CC0;			// 0xB08CC0 (0x1000: the cursor blinks)  // NAME 1: neutral (D10)
-extern const int Unknown_B08CC4;			// 0xB08CC4 (0x2C0: the login boxes' flags)  // NAME 1: neutral (D10)
+extern const int TEXT_GADGET_FLAGS;			// 0xB08CC4 (0x2C0: the login boxes' flags)  // NAME 3 agree qwen+sonnet; was Unknown_B08CC4: neutral (D10)
 
 class TextGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {

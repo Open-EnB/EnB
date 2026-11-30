@@ -4,7 +4,7 @@
 #include "texture.h"
 #include "ref_ptr.h"
 
-bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int index);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, index 1 neutral]: gd_robj.cpp's
+bool Unknown_495FD0(RenderObjClass *robj, TextureClass *texture, int stage);	// 0x495FD0 (ro_funcs.cpp, cdecl): the texture onto the model  // NAME 3 agree qwen+sonnet [robj, texture, index 1 neutral]: gd_robj.cpp's
 
 CheckBoxGadgetClass::CheckBoxGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int flags) :
 	ButtonGadgetClass(robj, layer, 0x11, flags),

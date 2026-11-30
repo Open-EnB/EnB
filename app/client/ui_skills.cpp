@@ -25,7 +25,7 @@ public:
 };
 
 // drag_slot_data.cpp's drag of a slot (SlotDataInterface's +0xA0), as this file calls it (as ui_inv.cpp declares it)
-class DragSlotDataClass	// NAME 2 d24: class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
+class SlotDragClass	// NAME 3 agree qwen+sonnet; was DragSlotDataClass: (2 d24) / class-from-file (D24) for drag_slot_data.cpp (0x6851B0, 0x685500, 0x685610)
 {
 public:
 	virtual void Unknown_00(); virtual void Unknown_04();
@@ -40,7 +40,7 @@ public:
 struct UISkillsViewUnknown44Struct	// NAME 1: neutral (D10): the view's slot +0x44, as this file reads it (as ui_inv.cpp's)
 {
 	char Unknown00[0x2C];
-	DragSlotDataClass *Unknown2C;						// +0x2C (the drag under way)
+	SlotDragClass *Unknown2C;						// +0x2C (the drag under way)
 };
 
 class UISkillInfoClass;
@@ -188,7 +188,7 @@ SkillDataClass *UISkillsClass::Get_Skill_Data()
 void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 {
 	if (!gadget) return;
-	if (gadget->Unknown_670910() == -1) return;
+	if (gadget->Get_Slot() == -1) return;
 	SkillRenderClass *skill_render = Unknown_6A7380(gadget);
 	FAIL_IF(!skill_render) return;
 	SkillDataClass *data = skill_render->Peek_Skill_Data();
@@ -218,7 +218,7 @@ void UISkillsClass::Unknown_62D730(SlotDataGadget *gadget)
 void UISkillsClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
 {
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == NULL) {
-		int slot = gadget->Unknown_670910();
+		int slot = gadget->Get_Slot();
 		SlotDrag->Unknown_685500(slot, 1, false);
 		SlotDataRenderClass *render = SlotDrag->Unknown18;
 		FAIL_IF(!render) return;
@@ -238,7 +238,7 @@ void UISkillsClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *eve
 void UISkillsClass::Unknown_62DA30(SlotDataGadget *gadget)
 {
 	if (((UISkillsViewUnknown44Struct *)View->Unknown_44())->Unknown2C == SlotDrag) {
-		int from_slot = gadget->Unknown_670910();
+		int from_slot = gadget->Get_Slot();
 		FAIL_IF(from_slot != SlotDrag->Get_Slot()) return;
 		if (!SlotDrag->Unknown_08()) {
 			Unknown_62D730((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());

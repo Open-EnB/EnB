@@ -25,7 +25,7 @@ public:
 	virtual void Unknown_0C() = 0;						// +0x0C hidden (0x5C38C0)
 	virtual void Unknown_10() = 0;						// +0x10 every frame (0x5C38E0)
 
-	static RefCountPtr<UIMFDExtendedContextClass> Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF4F0  // NAME 2: what it does; NAME 1 [self]: neutral (D10)
+	static RefCountPtr<UIMFDExtendedContextClass> Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF4F0  // NAME 3 agree qwen+sonnet [self 1 neutral]: what it does / neutral (D10)
 
 	MFDInterface *Owner;									// +0x08  // NAME 2: what it holds
 };

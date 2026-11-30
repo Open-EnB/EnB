@@ -16,7 +16,7 @@ class Unknown65A020Class : public Unknown5BB320Class	// NAME 1: neutral (D10)
 public:
 	Unknown65A020Class(SpaceClientClass *client);				// 0x65A020 (the starbase view's 0x69F8F0, case 9)  // NAME 1 [client]: what 0x69F8F0 passes
 	virtual ~Unknown65A020Class();						// 0x65A160 (slot +0x5C's body inline; deleting 0x65A130)
-	virtual void Unknown_54();							// 0x65A250 (the buttons 'exit' / 'exit_button', Escape, the back 'Box01')
+	virtual void Unknown_54();							// 0x65A250 (the buttons 'exit' / 'exit_button', Escape_Text, the back 'Box01')
 	virtual void Activate();							// 0x65A4A0 (the browser opened 20 frames on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x65A4E0 (the browser shut)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Unknown_60();							// 0x65A530 (the countdown: the browser opened over 'BROWSER')

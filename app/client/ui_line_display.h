@@ -39,15 +39,15 @@ typedef FontSys LineDisplayTextClass;  // NAME 1: neutral (D10): what the line d
 struct EphemeralStruct  // NAME 2: what it holds (the ini's section name)
 {
 	EphemeralStruct(int index, INIClass &ini);												// 0x5A4B50
-	std::string Pick_Font();																// 0x5A5080: a FontType by the FontChance weights  // NAME 2: describes what it does
-	std::string Get_Type() const { return Type; }											// 0x5A6200 (out of line in Load)  // NAME 2: describes what it does
+	std::string Pick_Font();																// 0x5A5080: a FontType by the FontChance weights  // NAME 3 agree qwen+sonnet: describes what it does
+	std::string Get_Type() const { return Type; }											// 0x5A6200 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does
 	std::string Get_Text() const { return Text; }											// 0x5A7C60  // NAME 2: describes what it does
 
 	std::string Type;																		// +0x00, Type  // NAME 2: the ini key
 	std::string Text;																		// +0x10, Text  // NAME 2: the ini key
 	std::string FontType[5];																// +0x20, FontType%02d  // NAME 2: the ini key
 	int Chance[5];																			// +0x70, FontChance%02d summed up  // NAME 2: the ini key
-	int TotalChance;																		// +0x84  // NAME 2: describes what it holds
+	int TotalChance;																		// +0x84  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 
 // One STR-n section of fc_line_display.ini (0x14 bytes)
@@ -55,7 +55,7 @@ struct LineDisplayStringStruct  // NAME 2: what it holds (the ini's section name
 {
 	LineDisplayStringStruct(const char *name);												// 0x5A52A0
 	void Show(int on);																		// 0x5A53E0  // NAME 2: describes what it does
-	std::string Get_Name() const { return Name; }											// 0x5A6380 (out of line in Load)  // NAME 2: describes what it does
+	std::string Get_Name() const { return Name; }											// 0x5A6380 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does
 	RefCountPtr<LineDisplayTextClass> Get_Text() const { return Text; }					// 0x5A80D0  // NAME 2: describes what it does
 
 	std::string Name;																		// +0x00, StringID  // NAME 2: the ini key
@@ -68,7 +68,7 @@ struct LineDisplayLineStruct  // NAME 2: what it holds
 	std::string Text;																		// +0x00  // NAME 2: describes what it holds
 	std::string Font;																		// +0x10  // NAME 2: describes what it holds
 	unsigned int DisplayTimeMS;																		// +0x20 (the assert's name)
-	unsigned int Priority;																			// +0x24  // NAME 2: describes what it holds
+	unsigned int Priority;																			// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 
 // the UI kit's base classes: intrface.h
@@ -85,7 +85,7 @@ public:
 	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);								// 0x5A6550: registers the history keys	// NAME 3 agree qwen+sonnet; was Unknown_70
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5A7E80
+	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5A7E80	// NAME 3 agree qwen+sonnet [view]; was unknown1
 
 	std::string Format_Line(const char *text, int count, int index);				// 0x5A72B0: one of count lines, '...' where it was split  // NAME 2: describes what it does
 	void Add_Line(const char *text, int display_time, const char *font, int priority);	// 0x5A7690  // NAME 2: describes what it does
@@ -95,24 +95,24 @@ public:
 	void Flush_Lines();																		// 0x5A7DE0: every queued line into the history  // NAME 2: describes what it does
 	void Clear();																			// 0x5A8100  // NAME 2: describes what it does
 	void Skip();																			// 0x5A8310  // NAME 2: describes what it does
-	void Unknown_5A8350();																	// 0x5A8350: the mission messages
-	EphemeralStruct *Find_Ephemeral(const char *type);										// 0x5A8B60  // NAME 2: describes what it does
+	void Update_Mission_Messages();																	// 0x5A8350: the mission messages	// NAME 3 agree qwen+sonnet; was Unknown_5A8350
+	EphemeralStruct *Find_Ephemeral(const char *type);										// 0x5A8B60  // NAME 3 agree qwen+sonnet: describes what it does
 	RefCountPtr<LineDisplayTextClass> Find_Text(const char *name);							// 0x5A8C70  // NAME 2: describes what it does
 
 private:
 	LineDisplayLineStruct *Current;															// +0x84 (the assert's name)
-	std::vector<LineDisplayLineStruct *> Lines;												// +0x88: queued, by priority  // NAME 2: describes what it holds
-	std::vector<LineDisplayLineStruct *> History;											// +0x98: shown  // NAME 2: describes what it holds
-	int HistoryIndex;																		// +0xA8: -1 when not browsing  // NAME 2: describes what it holds
+	std::vector<LineDisplayLineStruct *> Queue;												// +0x88: queued, by priority  // NAME 3 agree qwen+sonnet; was Lines: describes what it holds
+	std::vector<LineDisplayLineStruct *> History;											// +0x98: shown  // NAME 3 agree qwen+sonnet: describes what it holds
+	int HistoryIndex;																		// +0xA8: -1 when not browsing  // NAME 3 agree qwen+sonnet: describes what it holds
 	bool HistoryMode;																		// +0xAC  // NAME 2: describes what it holds
 	bool UnknownAD;																			// +0xAD
 	int UnknownB0;																			// +0xB0
 	int UnknownB4;																			// +0xB4
-	bool UnknownB8;																			// +0xB8
-	std::hash_map<std::string, EphemeralStruct *> Ephemerals;								// +0xBC  // NAME 2: describes what it holds
+	bool MissionsInitialized;																			// +0xB8	// NAME 3 agree qwen+sonnet; was UnknownB8
+	std::hash_map<std::string, EphemeralStruct *> EphemeralMap;								// +0xBC  // NAME 3 agree qwen+sonnet; was Ephemerals: describes what it holds
 	std::hash_map<std::string, LineDisplayStringStruct *> Strings;							// +0xD4  // NAME 2: describes what it holds
 	std::string Style;																		// +0xEC: "Simple", "MessageLine"  // NAME 2: describes what it holds
-	bool UnknownFC;																			// +0xFC
+	bool IsPersistent;																			// +0xFC	// NAME 3 agree qwen+sonnet; was UnknownFC
 };
 
 #endif //__UI_LINE_DISPLAY_H

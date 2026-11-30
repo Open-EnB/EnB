@@ -287,7 +287,7 @@ public:
 	float Scale;										// +0xA4 1.0f (co.cpp's FAIL_IF 'Scale <= 0.0f', l.331)
 	int BaseAsset;										// +0xA8 -1 (CREATE 4 and CHANGE_BASE_ASSET 38 store the packet's BaseAsset; 0x6F39F0's 'BASE-%d' number; D121)
 	RenderObjClass *RenderObject;						// +0xAC (cpacket.cpp's render-state handlers: Class_ID, then rs_track.cpp's methods): co.cpp's G_ASSERT 'RenderObject != 0', l.361
-	bool UnknownB0;										// +0xB0 (0x6FCB20 toggles it)
+	bool IsHidden;										// +0xB0 (0x6FCB20 toggles it)	// NAME 3 agree qwen+sonnet; was UnknownB0
 	char UnknownB1[0xB4 - 0xB1];						// +0xB1
 	RefCountPtr<ClientLegoRootClass> UnknownB4;				// +0xB4 (the constructor assigns 0x731FA0's result)
 	std::vector<LegoIdentifierClass> UnknownB8;			// +0xB8 (constructed with a count of 0)

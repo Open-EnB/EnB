@@ -148,7 +148,7 @@ void UIMFDExtendedContextHarvestableClass::Unknown_10()
 }
 
 // 0x5C0110
-std::string UIMFDExtendedContextHarvestableClass::Get_Font_Name(int index)
+std::string UIMFDExtendedContextHarvestableClass::Get_String_Name(int index)
 {
 	char name[32];
 	sprintf(name, "TEXT%02d_HARV", index);

@@ -93,7 +93,7 @@ PingInterface::~PingInterface()
 void PingInterface::Unknown_54()
 {
 	Mesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI05C"));
-	Unknown58.Unknown_686CC0(Mesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(Mesh.Peek(), NULL);
 
 	RefCountPtr<RenderObjClass> color = Create_Get(Mesh->Get_Sub_Object_By_Name("color"));
 	if (color) {

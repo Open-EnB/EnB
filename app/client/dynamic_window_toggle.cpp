@@ -83,9 +83,9 @@ ToggleButtonDynamicWindow::ToggleButtonDynamicWindow(const std::vector< RefCount
 	FAIL_IF(StateRenderObjects.empty()) return;
 	StateRenderObjects.size();
 	Set_Render_Object(StateRenderObjects[0]);
-	GadgetId = collection->Unknown84_10();
+	GadgetId = collection->Get_Next_Gadget_Id();
 	Gadget = new DynamicElementGadgetClass(this);
-	Collection->Unknown84_08(Gadget, GadgetId, -2);
+	Collection->Add_Gadget(Gadget, GadgetId, -2);
 	Unknown_4F7EF0().connect(collection, this, &ToggleButtonDynamicWindow::On_Gadget_Event);
 }
 

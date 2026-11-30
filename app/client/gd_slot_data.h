@@ -61,7 +61,7 @@ public:
 	virtual void Unknown_A8(bool arg);									// +0xA8 0x670CB0 (the render's +0x2C)  // NAME 1 [arg]: neutral
 	virtual void Set_Slot(int slot);									// +0xAC 0x670890 (the render's +0x40, the tooltip)  // NAME 5 thunk [slot 3 agree]: as the render's / thunk order probable, binary.md 5.11
 
-	int Unknown_670910();												// 0x670910 (the render's +0x20, or -1)
+	int Get_Slot();												// 0x670910 (the render's +0x20, or -1)	// NAME 3 agree qwen+sonnet; was Unknown_670910
 	int Unknown_670950();												// 0x670950 (the render's +0x08, or 0)
 	void Unknown_670C90(bool on);										// 0x670C90 (Unknown68)  // NAME 1 [on]: neutral
 

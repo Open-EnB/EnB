@@ -299,7 +299,7 @@ GadgetClass *DynamicWindowInterfaceClass::Get_Main_Gadget()
 }
 
 // 0x58AA60
-void DynamicWindowInterfaceClass::Unknown84_08(GadgetClass *gadget, int arg1, int arg2)
+void DynamicWindowInterfaceClass::Add_Gadget(GadgetClass *gadget, int arg1, int arg2)
 {
 	FAIL_IF(Is_Active()) return;
 
@@ -320,7 +320,7 @@ void DynamicWindowInterfaceClass::Unknown84_0C(GadgetClass *gadget)
 }
 
 // 0x58AD80
-int DynamicWindowInterfaceClass::Unknown84_10()
+int DynamicWindowInterfaceClass::Get_Next_Gadget_Id()
 {
 	return(NextGadgetId++);
 }

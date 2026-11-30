@@ -3036,6 +3036,9 @@
 "data:?TCPManager@TCPConnectionClass@@2VTCPMgr@@A": [
 "0xBE9180"
 ],
+"data:?TEXT_GADGET_FLAGS@@3HB": [
+"0xB08CC4"
+],
 "data:?Task@CordMgrTask@@2PAV1@A": [
 "0xBF16C4"
 ],
@@ -3257,9 +3260,6 @@
 ],
 "data:?Unknown_B08CC0@@3HB": [
 "0xB08CC0"
-],
-"data:?Unknown_B08CC4@@3HB": [
-"0xB08CC4"
 ],
 "data:?Unknown_B704A0@@3PADA": [
 "0xB704A0"

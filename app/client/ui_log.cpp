@@ -33,7 +33,7 @@ extern const int Unknown_B08C98;			// 0xB08C98 (4)  // NAME 1: neutral (D10)
 extern const int Unknown_B08CA8;			// 0xB08CA8 (0x40)  // NAME 1: neutral (D10)
 
 // OptionManagerClass's +0x78 (the character's id, private there): read here so option.h stays as sclient.cpp's pad window needs it
-static inline int Unknown_Character_ID()	// NAME 1: neutral (D10)
+static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Character_ID: neutral (D10)
 {
 	return(*(int *)((char *)OptionManagerClass::Instance + 0x78));
 }
@@ -46,26 +46,26 @@ std::string Format_String(const char *format, ...);	// NAME 3 agree qwen+sonnet;
 class UILogClass : public ChatPanelUIBase	// NAME 1: neutral, after its tooltip section 'UI_LOG'
 {
 public:
-	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 1 [client]: ChatPanelUIBase's
+	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 3 agree qwen+sonnet [client]: ChatPanelUIBase's
 	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)
 	virtual void Unknown_54();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)
 	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_60();							// +0x60 0x5AB510 (every frame)
 	virtual bool Process_Input(int key);					// +0x68 0x5AB720 (the buttons 1-5, the editor 7, the entry's 8 and the slider 9)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	void Previous_Page();								// 0x5AB9E0  // NAME 2: what it does
-	void Next_Page();									// 0x5AB8B0  // NAME 2: what it does
-	void Insert_Date();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 2: what it does
+	void Previous_Page();								// 0x5AB9E0  // NAME 3 agree qwen+sonnet: what it does
+	void Next_Page();									// 0x5AB8B0  // NAME 3 agree qwen+sonnet: what it does
+	void Insert_Date_Stamp();									// 0x5ABB10 ('%B %d, %Y: ' at the cursor)  // NAME 3 agree qwen+sonnet; was Insert_Date: what it does
 	void Load_Page();									// 0x5ABCC0 (player%d_log-%d.ini's LINE-%04d)  // NAME 2: what it does
-	void Save_Page();									// 0x5AC0D0 (the same, unless the text is '<blank>')  // NAME 2: what it does
-	std::string Escape(const std::string &text);		// 0x5AC580 (';' to '/:,': the ini's comment character)  // NAME 2: what it does; NAME 1 [text]: neutral
-	std::string Unescape(const std::string &text);		// 0x5AC750 ('/:,' back to ';')  // NAME 2: what it does; NAME 1 [text]: neutral
+	void Save_Page();									// 0x5AC0D0 (the same, unless the text is '<blank>')  // NAME 3 agree qwen+sonnet: what it does
+	std::string Escape_Text(const std::string &text);		// 0x5AC580 (';' to '/:,': the ini's comment character)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Escape: what it does / neutral
+	std::string Unescape_Text(const std::string &text);		// 0x5AC750 ('/:,' back to ';')  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unescape: what it does / neutral
 
-	GadgetClass *Buttons[6];							// +0xA0 by id ('exit2', 'previous', 'next', 'date_stamp', 'Entry_Field00', ids 1-5; [0] unused)  // NAME 1: neutral
-	GadgetSlider *Slider;								// +0xB8 (id 9)  // NAME 1: neutral
-	TextEditorGadget *Editor;						// +0xBC ('message', id 7)  // NAME 1: neutral
-	UnknownTextGadgetClass *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 1: neutral
+	GadgetClass *Buttons[6];							// +0xA0 by id ('exit2', 'previous', 'next', 'date_stamp', 'Entry_Field00', ids 1-5; [0] unused)  // NAME 3 agree qwen+sonnet: neutral
+	GadgetSlider *Slider;								// +0xB8 (id 9)  // NAME 3 agree qwen+sonnet: neutral
+	TextEditorGadget *Editor;						// +0xBC ('message', id 7)  // NAME 3 agree qwen+sonnet: neutral
+	UnknownTextGadgetClass *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 3 agree qwen+sonnet: neutral
 	int Page;											// +0xC4 (1-999; the option 'Current_Log_Page')  // NAME 2: what it holds
-	bool Unknown0C8;									// +0xC8 (a date inserted: the editor redrawn next frame)
+	bool DateInserted;									// +0xC8 (a date inserted: the editor redrawn next frame)	// NAME 3 agree qwen+sonnet; was Unknown0C8
 	bool Unknown0C9;									// +0xC9 (the page entry open)
 };
 
@@ -79,7 +79,7 @@ UILogClass::UILogClass(SpaceClientClass *client) :
 	Slider(NULL),
 	Editor(NULL),
 	Page(1),
-	Unknown0C8(false),
+	DateInserted(false),
 	Unknown0C9(false)
 {
 	for (int i = 0; i < 6; i++) {
@@ -147,11 +147,11 @@ void UILogClass::Unknown_60()
 {
 	Editor->Update();
 	PageEntry->Unknown_6AAD10();
-	if (Unknown0C8 && Editor->Unknown_6732A0()) {
+	if (DateInserted && Editor->Unknown_6732A0()) {
 		((RenderObjGadgetClass *)Buttons[4])->Unknown_66C360();
 		Editor->Update_Lines(true);
 		Editor->Unknown_672A60();
-		Unknown0C8 = false;
+		DateInserted = false;
 	}
 	if (Page <= 1) {
 		Buttons[2]->Enable(false);
@@ -200,7 +200,7 @@ bool UILogClass::Process_Input(int key)
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Insert_Date();
+			Insert_Date_Stamp();
 			return(true);
 		case 5:
 			PageEntry->Set_Text("", 0);
@@ -251,7 +251,7 @@ void UILogClass::Previous_Page()
 
 
 // 0x5ABB10
-void UILogClass::Insert_Date() {
+void UILogClass::Insert_Date_Stamp() {
 	bool active = PageEntry->Active;
 	if (active) {
 		PageEntry->Unknown_74(false);
@@ -263,16 +263,16 @@ void UILogClass::Insert_Date() {
 	std::string text(date);
 	Editor->Insert_Text(text);
 	Editor->Unknown_6732A0();
-	Unknown0C8 = true;
+	DateInserted = true;
 }
 
 // 0x5ABCC0
 void UILogClass::Load_Page()
 {
 	std::string text("<blank>");
-	Editor->Set_Unknown60(true);
+	Editor->Set_First_Text(true);
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Unknown_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = ini.Get_Int("NUM_LINES", "LINES", 0);
 	int i = 0;
@@ -281,7 +281,7 @@ void UILogClass::Load_Page()
 		_snprintf(key, sizeof(key), "LINE-%04d", i);
 		StringClass line;
 		ini.Get_String(line, key, "TEXT", "");
-		Editor->Set_Unknown60(false);
+		Editor->Set_First_Text(false);
 		if (i == 0) {
 			text = line;
 		} else {
@@ -292,7 +292,7 @@ void UILogClass::Load_Page()
 		}
 		i++;
 	}
-	Editor->Set_Text(Unescape(text));
+	Editor->Set_Text(Unescape_Text(text));
 	Editor->Unknown_672A60();
 }
 
@@ -327,20 +327,20 @@ void UILogClass::Save_Page()
 		return;
 	}
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Unknown_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = lines.size();
 	ini.Put_Int("NUM_LINES", "LINES", count, 0);
 	for (int i = 0; i < count; i++) {
 		char key[0x40];
 		_snprintf(key, sizeof(key), "LINE-%04d", i);
-		ini.Put_String(key, "TEXT", Escape(lines[i]).c_str());
+		ini.Put_String(key, "TEXT", Escape_Text(lines[i]).c_str());
 	}
 	ini.Save(name);
 }
 
 // 0x5AC580
-std::string UILogClass::Escape(const std::string &text)
+std::string UILogClass::Escape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;
@@ -351,7 +351,7 @@ std::string UILogClass::Escape(const std::string &text)
 }
 
 // 0x5AC750
-std::string UILogClass::Unescape(const std::string &text)
+std::string UILogClass::Unescape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;

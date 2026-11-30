@@ -58,7 +58,7 @@ class SlotDataGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, bi
 public:
 	virtual SlotDataGadget *As_SlotDataShortcutGadget();			// +0xA4 (0x6309F0: 'scut_gadg')	// NAME 5 thunk confirmed; was Unknown_A4
 	virtual void Unknown_A8(int arg);					// +0xA8 (0x6309F0 passes 0)  // NAME 1 [arg]: neutral
-	int Unknown_670910();								// 0x670910 (its render's slot)
+	int Get_Slot();								// 0x670910 (its render's slot)	// NAME 3 agree qwen+sonnet; was Unknown_670910
 
 	char Unknown60[0x64 - sizeof(RenderObjGadgetClass)];
 	SlotDataRenderClass *SlotRender;					// +0x64 (0x670910's FAIL_IF '!SlotRender')  // NAME 2 builder: the FAIL_IF's

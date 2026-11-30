@@ -117,7 +117,7 @@ void UIPdaCargoClass::Unknown_54()
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
-	Unknown58.Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	bool made = Unknown_C4(InterfaceMesh.Peek(), "TSI04A.C%02d", 12);
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 

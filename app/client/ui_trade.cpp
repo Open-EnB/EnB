@@ -60,7 +60,7 @@ public:
 static const char *Unknown_B8BE98[13] = { "category00", "category01", "category02", "category03", "category04", "category05", "buy", "buy_stack", "sell", "sellall", "compare", "sort", "exit" };	// (0xB8BE98: the buttons' sub-objects, Init's)  // NAME 1: neutral (D10)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C, keyed by kernel.h's KernelEventClass
 // intrlist.cpp's list (InterfaceClass +0x58; intrface.h declares it only under __INTRFACE_MEMBERS), as far as this file calls it
-class InterfaceUnknown58Class { public: void Unknown_686CC0(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 1: neutral (D10)
+class InterfaceUnknown58Class { public: void Add_Render_Object(RenderObjClass *robj, SceneClass *scene); };	// 0x686CC0  // NAME 3 agree qwen+sonnet; was Unknown_686CC0: neutral (D10)
 void Unknown_496AE0(RenderObjClass *robj, bool make_geometry_unique);	// 0x496AE0 (ro_funcs.cpp, cdecl)  // NAME 3 agree qwen+sonnet [robj, make_geometry_unique 1 neutral]: as ui_manu.cpp's
 inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// (0x651510 reads it through st0: an accessor's return)  // NAME 1: neutral (D10)
 inline void UITradeClass::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
@@ -149,7 +149,7 @@ void UITradeClass::Unknown_54()
 
 
 	TheFontManager->Add(InterfaceMesh.Peek());
-	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Unknown_686CC0(InterfaceMesh.Peek(), NULL);
+	((InterfaceUnknown58Class *)&Unknown4C[0x58 - 0x4C])->Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
 	if (Unknown_C4(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;
 		int i;
@@ -272,24 +272,24 @@ void UITradeClass::Unknown_60()
 	bool can_sell_stack = false;
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695680();
 	if (cargo) {
-		int selected = cargo->UnknownB4;
+		int selected = cargo->SelectedSlot;
 		if (Unknown140 != selected) {
 			if (Get_View() && Get_View()->Get_Unknown34()) {
 				Get_View()->Get_Unknown34()->Unknown_5896C0("BUY_CONFIRMATION");
 			}
 			Unknown174 = 0;
-			int current = cargo->UnknownB4;
+			int current = cargo->SelectedSlot;
 			Unknown140 = current;
 		}
-		if (cargo && cargo->UnknownB4 != -1) {
+		if (cargo && cargo->SelectedSlot != -1) {
 			InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
-			int selected = cargo->UnknownB4;
+			int selected = cargo->SelectedSlot;
 			int count = peek->Get_Stack_Count(selected);
 			if (count > 0) {
 				can_sell = true;
 			} else {
 				UIInvClass *window = cargo.Peek();
-				window->UnknownB4 = -1;
+				window->SelectedSlot = -1;
 				window->Unknown_C8();
 			}
 			if (count > 1) can_sell_stack = true;
@@ -308,7 +308,7 @@ void UITradeClass::Unknown_60()
 	}
 	Unknown0D4[8]->Enable(can_sell);
 	Unknown0D4[9]->Enable(can_sell_stack);
-	int slot = UnknownB4;
+	int slot = SelectedSlot;
 	bool can_buy = false;
 	bool can_buy_stack = false;
 	if (slot >= 0) {
@@ -495,7 +495,7 @@ void UITradeClass::Unknown_D0()
 void UITradeClass::Unknown_C8()
 {
 	if ((unsigned int)Unknown170 < 5) Unknown108[Unknown170]->Set_Texture(StandardBttnTexture.Peek());
-	int slot = UnknownB4;
+	int slot = SelectedSlot;
 	bool changed = (Unknown170 != slot);
 	Unknown170 = slot;
 	if (slot != -1) {
@@ -620,7 +620,7 @@ void UITradeClass::Unknown_651F60(int index)
 		Unknown13C = -2;
 	}
 	Unknown_652360();
-	UnknownB4 = -1;
+	SelectedSlot = -1;
 	Unknown_C8();
 	Unknown170 = -1;
 	Unknown_653450();
@@ -630,7 +630,7 @@ void UITradeClass::Unknown_651F60(int index)
 void UITradeClass::Unknown_652030()
 {
 	if (Unknown13C != -3) {
-		UnknownB4 = -1;
+		SelectedSlot = -1;
 		Unknown_C8();
 		Unknown170 = -1;
 	}
@@ -784,7 +784,7 @@ void UITradeClass::Unknown_652C60()
 	MoneyClass total;
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
 	if (cargo) {
-		int slot = cargo->UnknownB4;
+		int slot = cargo->SelectedSlot;
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
 		MoneyClass price = peek->Get_Price(slot);
 		unsigned int count = peek->Get_Stack_Count(slot);
@@ -825,7 +825,7 @@ bool UITradeClass::Unknown_652EB0()
 	if (Unknown174 != 1) {
 		RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
 		if (!cargo) return(false);
-		int slot = cargo->UnknownB4;
+		int slot = cargo->SelectedSlot;
 		if (slot == -1) return(false);
 		InvDataClass *inv = cargo->Unknown_59FE10();
 		InvDataPeekClass *peek = inv->Unknown_688830();
@@ -881,7 +881,7 @@ void UITradeClass::Unknown_6531F0(bool arg)
 	if (!Unknown_652EB0()) return;
 	RefCountPtr<UIInvClass> cargo = PDA->Unknown_695630();
 	if (cargo) {
-		int slot = cargo->UnknownB4;
+		int slot = cargo->SelectedSlot;
 		InvDataPeekClass *peek = cargo->Unknown_59FE10()->Unknown_688830();
 		MoneyClass price = peek->Get_Price(slot);
 		float value = peek->Get_Average_Cost(slot);
@@ -962,7 +962,7 @@ void UITradeClass::Unknown_6539A0()
 	option->Value = !option->Value;
 	Unknown_653A80();
 	if (Unknown13C == -3) {
-		UnknownB4 = -1;
+		SelectedSlot = -1;
 		Unknown_C8();
 		Unknown170 = -1;
 		Unknown_652030();

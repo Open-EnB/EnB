@@ -13,7 +13,7 @@ class RenderObjClass;
 // One mount point's button (0x28 bytes; the window holds 20, Inventory.Mounts' count)
 struct UIMountPointStruct	// NAME 1: neutral (D10)
 {
-	RenderObjClass *Button;								// +0x00 'Equipbtn'  // NAME 2: the model's name
+	RenderObjClass *Button;								// +0x00 'Equipbtn'  // NAME 3 agree qwen+sonnet: the model's name
 	RenderObjClass *Bttn;								// +0x04 the button's sub-object 'bttn'  // NAME 2: its name
 	RenderObjClass *MntPoint;							// +0x08 'MntPoint', at the bone's projection  // NAME 2: the model's name
 	int Unknown0C;										// +0x0C (the button's slot +0x7C of Bttn)  // NAME 1: neutral (D10)
@@ -27,10 +27,10 @@ struct UIMountPointStruct	// NAME 1: neutral (D10)
 
 // The mount points window (0x404 bytes, tables 0xAF3DE8 / 0xAF3DDC / 0xAF3DD0; 0x58B680 makes it): the player ship's
 // mount bones (Inventory.MountBoneNames on Inventory.EquipMountModel) projected through the camera, a button at each
-class UIMountClass : public UIInvClass  // NAME 2 d24: class-from-file (D24) for ui_mount.cpp
+class UIMountClass : public UIInvClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_mount.cpp
 {
 public:
-	UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused);	// 0x5C73B0 (deleting 0x5C7470; 0x58B680 passes 0 last)  // NAME 1 [client, camera, kind, unused]: what it does with them
+	UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused);	// 0x5C73B0 (deleting 0x5C7470; 0x58B680 passes 0 last)  // NAME 3 agree qwen+sonnet [client 1 neutral, camera 1 neutral, kind 1 neutral, unused 1 neutral]: what it does with them
 	virtual ~UIMountClass();							// 0x5C74D0
 	virtual void Unknown_54();							// 0x5C74A0 (the base's, then Build)
 	virtual void Activate();							// 0x5C7570 (Build under a sort scope; built: hidden, the base's)  // NAME 2 d24: override of the NAME 5 virtual
@@ -39,14 +39,14 @@ public:
 	virtual void Show() { if (!Shown) Toggle(); }		// +0xD8 (inline: 0x58B790)  // NAME 2: what it does
 	virtual void Hide() { if (Shown) Toggle(); }		// +0xDC (inline: 0x58B7C0)  // NAME 2: what it does
 	virtual void Toggle();								// +0xE0 0x5C7630 (the points into the view's scene, or out of it)  // NAME 2: what it does
-	void Build();										// 0x5C77A0  // NAME 2: what it does
+	void Build_Mount_Points();										// 0x5C77A0  // NAME 3 agree qwen+sonnet; was Build: what it does
 	void Clear();										// 0x5C85D0  // NAME 2: what it does
 
-	CameraClass *Camera;								// +0xD0 (the constructor's, referenced)  // NAME 2: what it is
+	CameraClass *Camera;								// +0xD0 (the constructor's, referenced)  // NAME 3 agree qwen+sonnet: what it is
 	UIMountPointStruct Points[20];						// +0xD4  // NAME 2: what they are
 	int Unknown3F4;										// +0x3F4 (not set by the constructor)  // NAME 1: neutral (D10)
 	RenderObjClass *Model;								// +0x3F8 Inventory.EquipMountModel, while Build runs  // NAME 2: the field's name
-	float Distance;										// +0x3FC the camera's distance that shows the model whole (-1)  // NAME 2: describes what it holds
+	float CameraDistance;										// +0x3FC the camera's distance that shows the model whole (-1)  // NAME 3 agree qwen+sonnet; was Distance: describes what it holds
 	bool Built;											// +0x400  // NAME 2: describes what it holds
 	bool Unknown401;									// +0x401 (true)  // NAME 1: neutral (D10)
 	bool Unknown402;									// +0x402 (chooses the model's transform: Matrix3D::RotateZ90 0xBF92D0 when set, else Matrix3D::Identity 0xBF9330)  // NAME 1: neutral (D10)

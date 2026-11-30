@@ -114,8 +114,8 @@ void InterfaceGadgetEntryStruct::Set_View(UIViewClass *view, LayerClass *layer)
 
 InterfaceUnknown58Class::InterfaceUnknown58Class() {}
 InterfaceUnknown58Class::~InterfaceUnknown58Class() { SLNode<InterfaceRenderObjEntryStruct> *next; for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = next) { InterfaceRenderObjEntryStruct *e = n->Data(); next = n->Next(); List.Remove(e); delete e; } }
-void InterfaceUnknown58Class::Unknown_686CC0(RenderObjClass *r, SceneClass *s) { List.Add_Head(new InterfaceRenderObjEntryStruct(r, s)); }
-void InterfaceUnknown58Class::Unknown_686DA0(RenderObjClass *&r, SceneClass *s) { Unknown_686CC0(r, s); }
+void InterfaceUnknown58Class::Add_Render_Object(RenderObjClass *r, SceneClass *s) { List.Add_Head(new InterfaceRenderObjEntryStruct(r, s)); }
+void InterfaceUnknown58Class::Unknown_686DA0(RenderObjClass *&r, SceneClass *s) { Add_Render_Object(r, s); }
 void InterfaceUnknown58Class::Unknown_686DD0(RenderObjClass *r) { SLNode<InterfaceRenderObjEntryStruct> *next; for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = next) { InterfaceRenderObjEntryStruct *e = n->Data(); next = n->Next(); if (r == e->RObj) List.Remove(e); delete e; } }
 // @0x686E90
 void InterfaceUnknown58Class::Activate() { for (SLNode<InterfaceRenderObjEntryStruct> *n = List.Head(); n; n = n->Next()) { n->Data()->Add(); } }

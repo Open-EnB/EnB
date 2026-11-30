@@ -11,7 +11,7 @@
 // 0x5C1090
 UIMFDExtendedContextStringsClass::UIMFDExtendedContextStringsClass(ClientObjectClass *co, MFDInterface *owner) :
 	UIMFDExtendedContextClass(owner),
-	UnknownCount(0)
+	NonEmptyLineCount(0)
 {
 }
 
@@ -33,7 +33,7 @@ void UIMFDExtendedContextStringsClass::Create_Fonts()
 {
 	int level = 15;
 	MFDInterface *owner = Owner;
-	FontSys *fontbase = owner->Lines[0].Font;
+	FontSys *fontbase = owner->InfoLines[0].Font;
 
 
 
@@ -52,7 +52,7 @@ void UIMFDExtendedContextStringsClass::Create_Fonts()
 	}
 	int index = 0;
 	while (true) {
-		std::string name = Get_Font_Name(index);
+		std::string name = Get_String_Name(index);
 		if (name.length() == 0) {
 			break;
 		}
@@ -70,7 +70,7 @@ void UIMFDExtendedContextStringsClass::Create_Fonts()
 // 0x5C1670
 void UIMFDExtendedContextStringsClass::Set_Texts()
 {
-	UnknownCount = 0;
+	NonEmptyLineCount = 0;
 	unsigned int count = Fonts.size();
 	for (unsigned int i = 0; i < count; i++) {
 
@@ -87,7 +87,7 @@ void UIMFDExtendedContextStringsClass::Set_Texts()
 		StringEmpty[i] = empty;
 		font->Change_Text(text.c_str(), 2);
 		if (!empty) {
-			UnknownCount++;
+			NonEmptyLineCount++;
 		}
 	}
 }
@@ -96,7 +96,7 @@ void UIMFDExtendedContextStringsClass::Set_Texts()
 void UIMFDExtendedContextStringsClass::Unknown_08()
 {
 	Vector3 position;
-	FontSys *fontbase = Owner->Lines[0].Font;
+	FontSys *fontbase = Owner->InfoLines[0].Font;
 	G_ASSERT(0 != fontbase);
 	if (fontbase != NULL) {
 		position = fontbase->Get_Position();
@@ -142,13 +142,13 @@ void UIMFDExtendedContextStringsClass::Unknown_10()
 			continue;
 		if (Line_Changed(i)) {
 			if (!StringEmpty[i]) {
-				UnknownCount--;
+				NonEmptyLineCount--;
 			}
 			std::string text = Get_Line_Text(i);
 			bool empty = (text.length() == 0);
 			StringEmpty[i] = empty;
 			if (!empty) {
-				UnknownCount++;
+				NonEmptyLineCount++;
 			}
 			font->Change_Text(text.c_str(), 0);
 		}
