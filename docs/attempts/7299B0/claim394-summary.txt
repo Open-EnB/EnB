@@ -1,0 +1,40 @@
+Claim394 constructor0x7299B0, 27 executable bytes.
+Base bdc1f1f1c8e34b0162c4dade3834900ce2b93a8a; final sources {"app/client/unknown_7294d0.cpp": "0daf2e936634d56ee07404dbff2602659bfb9b55ec1071182ef93baf99b8e857", "app/client/unknown_7294d0.h": "938dad28b6960dbcd9046a873c9a5324277c1d276a765c1793a3ddc3dcfcf94c"}.
+The real upstream LegoModelInfoStruct keeps its int AssetId at0 and
+RefCountPtr<RenderObjClass> Model at4, class/member names and scores unchanged.
+Ordinary constructor definitions in the owner CPP replace the automatic-inline
+header bodies. Initializer lists are unchanged. Default sets -1/null and returns
+this; value copies the integer and referenced model pointer, increments the
+nonnull referent's actual reference count at+4, returns this, and pops8bytes.
+No fake callers, address anchors, invented operations or compiler options.
+
+Fresh Terrahigh per constructor tested one purposeful source form apiece.
+The value worker built on the approved default form and preserved its gain.
+Each target has one raw/masked code group, no invalid or rejected forms.
+Root's unchanged combined control is separate from the two hypotheses.
+Fresh Terraxhigh reviewed actual source/output, source family and consumers,
+both full bodies, zero relocations/EH, and all11old narrow graphs. No unmatched
+claim target remains; Sol/Astra escalation was unnecessary.
+
+Independent root canonical proof 43170->43172,
+exactly729990and7299B0 gained, zero raw losses. Full target bodies/branches/
+returns agree, with no references, literal payloads or EH to resolve. All
+11 old owner and36 old client_lego_root graphs,
+and all32291 original app graphs across746
+translation units pass preservation. Precommit matching uses two fresh direct
+consumer TUs plus758unchanged source-hashed app objects; it is not a fresh full
+candidate build. Header bodies are unavailable to other TUs after the move;
+only owner can still inline them. Owner, client_lego_root andco.cpp directly
+include the header, and final committed preflight freshly compiles all1049
+registered sources to verify every consumer. Final audits bind those objects
+to the actual final committed hashes. Receipts stay in.work/claim-394.
+
+Constructor declaration names/parameters are descriptive2. Shared class and
+member score3 tags are retained. Both thunk tests are not testable, no original
+spelling claimed. Census0untagged, names0malformed. RefCountPtr<CharacterView-
+AvatarClass>6438E0 is an unrelated parked template-family textual dependency,
+not retried. Existing guards/line counts are unchanged. Every input has its
+actual base/result hashes and lossless edits; replay in reverse offset order.
+Source-only evidence, individual files below64KB; no binaries/retail listings.
+Accountable @vessellaj; models Terrahigh(default), Terrahigh(value), fresh
+Terraxhigh(group), Codex coordinator integration and independent proof.

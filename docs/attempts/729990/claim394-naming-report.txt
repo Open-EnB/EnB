@@ -1,0 +1,8 @@
+No names raised to5 or renamed. Constructor declarations and value parameters
+have descriptive2tags. Existing LegoModelInfoStruct/AssetId/Model score3 tags
+are unchanged. Shared-header definition move is coordinator approved and
+requires fresh full-consumer proof. No new original-name evidence is claimed.
+Both constructor thunk tests with two class-name candidates: not testable,
+no decorated name of ours to vary. NoHIT or signature inference.
+No placeholders remain in either rebuilt constructor. No census false positives.
+Changed-line census0untagged; names.py0malformed. No assertion/log lines moved.
