@@ -304,6 +304,14 @@
    "moved_to": null,
    "decision": "D203",
    "note": "A near miss (D203): 0x6A1180 holds only while every file compiled before sbaseview.cpp in the one cl process keeps its header text: one added enum constant in a class charview.cpp includes flips its ecx / edx register tie (8 rows at 0x6A1379, frame_count / frame_allocs before the Format pushes). Lost by ui_shipcust.h's Unknown220[3] -> three members, the client's init-order stores at +0x220 / 0x224 / 0x228 that make 0x622180 ShipCustomizeInterface's ctor exact (run 2026-11-27 night, B6x). Regain: a Format form whose registers do not depend on the earlier files."
+  },
+  {
+   "address": "0x603EC0",
+   "lib": "app",
+   "file": "scriptedmovie",
+   "moved_to": null,
+   "decision": "D66",
+   "note": "D66 (shared holder), run 2026-11-29 (77ce7f1c8, I7): 0x603EC0 is vector<int>'s destructor, a COMDAT scriptedmovie.cpp emitted only through its local copy of DecalLibraryClass / Unknown619280Class (the stand-in member type); with decal.h in its place scriptedmovie no longer instantiates it, and ui_registration / unknown_7cef30 still hold the address."
   }
  ]
 }
