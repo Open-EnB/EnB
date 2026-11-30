@@ -536,8 +536,11 @@ def unresolved(out, report):
 # ('dir' None), no stubs.lib ('stubs' False). The link fails on any unresolved symbol (link_program).
 BINKW32_LIB = r'C:\EnBDevelopment\SDK\radtools\lib\binkw32.lib'
 PROGRAMS = {
+    # app.lib's message*.obj (Message_*, D198) reach wlib / wnet (Wstring, Wtime, ConfigFile), as the client's link
     'vidtest': {'dir': os.path.join('programs', 'vidtest'), 'flags': I.LIB_FLAGS['ww3d2'],
-                'subsystem': 'windows', 'runtime': []},
+                'subsystem': 'windows', 'runtime': [],
+                'libs': ['app', 'wnet', 'wlib', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload', 'wwmath', 'wwlib',
+                         'wwdebug']},
     'client': {'dir': None, 'flags': I.LIB_FLAGS['app'],
                'defines': I.APP_LIBS['app']['defines'], 'subsystem': 'windows', 'runtime': [],
                'libs': ['app', 'wnet', 'wlib', 'binkmovie', 'wwshade', 'ww3d2', 'wwaudio', 'wwsaveload',
