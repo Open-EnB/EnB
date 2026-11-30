@@ -107,18 +107,18 @@ class UIMeshClass;
 
 
 
-class UIAvatrPullClass	// NAME 1: neutral (D10), as ui_avatr.cpp's
-{
-public:
-	UIAvatrPullClass();									// 0x585920
-	~UIAvatrPullClass();								// 0x585950
-	void Unknown_5859A0();								// 0x5859A0 (the pull model onto the gadget's box centre)
+#include "unknown_585920.h"
 
-	Unknown_671300Class *Gadget;					// +0x00  // NAME 1: neutral (D10)
-	RenderObjClass *Pull;								// +0x04 ('PULL_COLOR')  // NAME 2: what ui_avatr.cpp's 0x556290 puts there
-	bool Unknown08;										// +0x08 (dragging)
-	float Unknown0C;									// +0x0C (0.5)
-};
+
+
+
+
+
+
+
+
+
+
 
 
 static char Unknown_BE5E2C[0xF];					// 0xBE5E2C (0x621530's name)  // NAME 1: neutral (D10)

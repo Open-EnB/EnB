@@ -11,7 +11,7 @@
 #include <string>	// <string>'s guard 0x445540 (CRT entry 23) closes the object
 #define MAIN_CPP
 #include "main_client.cpp"	// WinMain (its __FILE__ 'e:\build\beta\G\app\main\main_client.cpp'): the client's main.obj held it (notes)
-
+#include "main.h"
 #include "..\dbgmgr\dbgmgr.h"
 static bool Unknown_BDBE50;								// 0xBDBE50  // NAME 1 [Unknown_BDBE50]: neutral (D10)
 

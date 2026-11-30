@@ -5,11 +5,11 @@
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\..\wwaudio\Sound3D.h"
 #include "..\..\ww3d2\rendobj.h"
-#include "..\..\wwlib\random.h"
+#include "..\main\unknown_4441e0.h"
 #include "..\..\wwmath\wwmath.h"
 #include "soundlib.h"
 
-#include "..\main\unknown_4441e0.h"
+
 
 // @0x433D00
 AmbientSoundManagerClass::AmbientSoundManagerClass(int num_channels) :

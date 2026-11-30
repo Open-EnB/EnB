@@ -10,11 +10,11 @@
 #include "..\..\ww3d2\w3d_file.h"
 #include "..\..\wwmath\matrix3d.h"
 
-class SoundINIClass : public INIClass		// NAME 3 agree qwen+sonnet: an INIClass with its own vtable 0xAE7500 (destructor only)
-{
-public:
-	SoundINIClass(FileClass &file) : INIClass(file) {}
-};
+#include "sound_ini.h"
+
+
+
+
 
 static char *SoundWalking[SURFACE_TYPE_MAX];	// 0xBDAC84  // NAME 2: what it holds
 static char *SoundRunning[SURFACE_TYPE_MAX];	// 0xBDAD04  // NAME 2: what it holds

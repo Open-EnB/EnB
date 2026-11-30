@@ -53,8 +53,8 @@ TargetSummaryStrings Target_Summary_Text(unsigned char flags, int radius)	// NAM
 	return(text);
 }
 
-// aux_roots.h's, for these three (that header is the generated roots', far too much for this object)
-enum TargetGeneratorSummaryBF { UNKNOWN_B0189C_0 };	// NAME 5: the client's Get_Type_Name string 'TargetGeneratorSummaryBF'
+// The flags type and its converters: one declaration, in this file's header (aux_roots_types.h held a copy)
+#include "target_generator_summary.h"
 
 #include "..\shared\unknown_4fac20.h"
 #include "..\shared\unknown_4a1590.h"

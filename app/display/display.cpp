@@ -8,7 +8,7 @@
 **	loaders; its shut-down (0x442FF0). The texture depth report sits on the client's line 260 (D25).
 **	Notes at the end.
 */
-
+#include "display.h"
 
 
 #include <windows.h>

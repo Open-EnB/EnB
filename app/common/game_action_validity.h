@@ -4,6 +4,13 @@
 
 #include <string>
 
+// NAME 5: the client's Get_Type_Name string 'GameActionValidityBitFlag' (KVPair vtable 0xB019BC, 0x707E80, Type_Name 0x83D270), leaf vtable 0xB018F4
+// (one declaration of the type and its converters, game_action_validity.cpp's; aux_roots_types.h held a copy)
+enum GameActionValidityBitFlag { UNKNOWN_B018F4_0 };	// vtable 0xB018F4, 4 bytes
+const char *Type_Name(GameActionValidityBitFlag value);	// 0x83D270 ('GameActionValidityBitFlag')
+bool String_To_Value(const char *text, GameActionValidityBitFlag *value);	// 0x83D290
+char *Value_To_String(char *buf, int size, GameActionValidityBitFlag value);	// 0x83D490
+
 // A game action's validity: the GameActionValidityBitFlag bits that stop it (0 when it is valid) and the
 // first reason given (0x14 bytes; its members are out of line and the client calls none of them)
 class GameActionValidityClass	// NAME 3 agree qwen+sonnet: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds

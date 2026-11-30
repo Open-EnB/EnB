@@ -797,11 +797,11 @@ void SoundLibrary::Apply_Volumes()
 	WWAudioClass::Get_Instance()->Set_Dialog_Volume(volume);
 }
 
-class SoundINIClass : public INIClass		// NAME 1 [SoundINIClass]: an INIClass with its own vtable 0xAE7500 (destructor only)
-{
-public:
-	SoundINIClass(FileClass &file) : INIClass(file) {}
-};
+#include "sound_ini.h"
+
+
+
+
 
 
 
