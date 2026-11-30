@@ -60,10 +60,11 @@ the committed data) and the verify compares functions, never the stubs, so none 
 written; in "our code" they would only cap both shares near 96 %. They come back with the relink like thunks.
 
 READABLE NAMES. tools/re/declcensus.py counts every declaration (types, functions, members, globals,
-parameters, locals) in app/, stubs/, programs/ and tests/ and scores it on D56's scale by its
-`// NAME n:` tag; an untagged name that is not a placeholder is its own category, 0 "untagged" (5 needs
-a NAME 5 tag: the client's RTTI, asserts, strings or thunk order), an untagged `Unknown...` name scores 1.
-The imported EA library code is counted apart.
+parameters, locals) in app/ and scores it on the name-certainty scale (conventions.md) by its `// NAME` tag
+(5 the client names it, 3 two models agree, 2 one namer's description, 1 does not describe). An untagged
+declaration scores 1; one that is not an `Unknown...` placeholder is shown as its own category so the tagging
+still to do is visible. stubs/, programs/, tests/ and the imported EA library code are outside the scale; the
+EA code is counted apart.
 
 HISTORY. docs/data/progress-history.csv has one row per day, measured on that day's last commit
 (`git show REF:path`). The counting rule changed on 2026-10-25 (D80: identical functions that differ
@@ -689,8 +690,8 @@ COLORS = {'exact': '#3fb950', 'notexact': '#d29922', 'stub': '#a371f7', 'third':
           'linker': '#1b4d2b', 'unattr': '#30363d'}
 COLORS_LIGHT = {'exact': '#1a7f37', 'third': '#4ac26b', 'linker': '#aceebb', 'unattr': '#d0d7de'}
 NAME_COLORS = {5: '#2ea043', 4: '#56d364', 3: '#d29922', 2: '#f0883e', 1: '#f85149', 0: '#6e7681'}
-NAME_LABELS = {5: '5 client-named', 4: '4 EA / structure', 3: '3 convention',
-               2: '2 descriptive', 1: '1 placeholder', 0: '0 untagged'}
+NAME_LABELS = {5: '5 client-named', 4: '4 unused', 3: '3 two models agree',
+               2: '2 descriptive', 1: '1 placeholder', 0: 'untagged (1)'}
 STYLE = '''  <style>
     .card { fill: #0d1117; stroke: #30363d; } .strong { fill: #f0f6fc; } .muted { fill: #8b949e; }
     .grid { stroke: #30363d; } .up { fill: #3fb950; } .down { fill: #f85149; }
@@ -795,8 +796,8 @@ def render_card(r, names, hist, today_label):
              % (fmt(own), pct(c['exact'], own), pct(c['notexact'], own)))
     # bar 3: names
     unt = eb[0]
-    o.append('    <text x="28" y="248" class="strong" font-size="15" font-weight="600">Readable names (D56 scale)</text>\n')
-    o.append('    <text x="852" y="248" class="strong" font-size="20" font-weight="700" text-anchor="end">%.1f%% at 4-5</text>\n'
+    o.append('    <text x="28" y="248" class="strong" font-size="15" font-weight="600">Readable names (certainty scale)</text>\n')
+    o.append('    <text x="852" y="248" class="strong" font-size="20" font-weight="700" text-anchor="end">%.1f%% at 5</text>\n'
              % pct(eb[5] + eb[4], ntot))
     o.append('    ' + stacked(28, 258, 824, 16, [(k, eb[k]) for k in (5, 4, 3, 2, 1, 0)], cls_prefix='', colors=NAME_COLORS) + '\n')
     lx = 28
@@ -806,7 +807,7 @@ def render_card(r, names, hist, today_label):
         o.append('<text x="%d" y="292.5" class="muted" font-size="11.5">%s</text>\n' % (lx + 14, esc(label)))
         lx += 14 + int(len(label) * 6.1) + 12
     o.append('    <text x="28" y="312" class="muted" font-size="12.5">%s declarations in E&amp;B code (types, functions, members, '
-             'globals, parameters, locals). 0 = no NAME tag yet: %s, mostly parameters and locals.</text>\n'
+             'globals, parameters, locals; app/ only). No NAME tag yet, so score 1: %s, mostly parameters and locals.</text>\n'
              % (fmt(ntot), fmt(unt)))
     o.append('    <text x="28" y="332" class="muted" font-size="12.5">Beside the scale: %s declarations in the imported EA '
              'library code (EA source, EA\'s names, not scored).</text>\n' % fmt(names['ea']))
@@ -1004,7 +1005,7 @@ def update_readme(r, names):
     line = ("As of %s, **%.2f%%** of client.exe's `.text` is rebuilt: %.2f%% byte for byte from source, "
             "%.2f%% runtime libraries and linker output. Of E&B's own code (`.text` less runtime and linker output), "
             "**%.2f%%** is byte-exact (%s functions) and **%.2f%%** written in C++. "
-            "Of %s declarations in E&B's code, **%.1f%%** score 4-5 on D56's name scale "
+            "Of %s declarations in E&B's code, **%.1f%%** score 5 on the name-certainty scale "
             "(%.1f%% carry no tag yet)."
             % (datetime.date.today().isoformat(), pct(sum(c[s] for s in REBUILT), tot), pct(c['exact'], tot),
                pct(c['third'] + c['linker'], tot), pct(c['exact'], own), fmt(r.exact_functions),

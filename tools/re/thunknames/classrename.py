@@ -15,7 +15,7 @@ What it renames, as whole identifiers only:
   - the source trees (SRC_DIRS): code and comments. String and character literals are left alone (they are the
     client's own bytes: assert texts, ini keys, file names in #include), and so is a double-quoted span inside a
     comment (a quoted client string). No line is added or removed (__LINE__ in asserts).
-  - the class's definition gets the D56 tag `// NAME 5: thunk order A, binary.md 5.11`, A / B / C being the row's
+  - the class's definition gets the tag `// NAME 5 thunk A: binary.md 5.11` (tools/re/nametag.py's form), A / B / C being the row's
     confidence (an older NAME tag on that line is replaced; one on the comment line above is kept behind the
     new tag).
   - docs/data/symbols.json and tools/re/symbols_named.json: the decorated names, through mangle.rename_all.
@@ -51,9 +51,9 @@ TOOL_FILES = ['tools/re/auxroots.py', 'tools/re/objmatch.py', 'tools/re/test_obj
               'tools/re/crtseq.py', 'tools/re/symbols.py', 'tools/re/behaudit_known.tsv', 'tools/re/test_behaudit.py',
               'tools/re/test_trybatch.py', 'tools/test_linkgate.py', 'tools/test_standins.py',
               'tools/harness/clienttest.py', 'tools/harness/msglisten.py', 'tools/harness/udpreplay.py']
-TAG = '// NAME 5: thunk order %s, binary.md 5.11'      # % the row's confidence (A, B or C)
+TAG = '// NAME 5 thunk %s: binary.md 5.11'      # % the row's confidence (A, B or C)
 IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
-NAME_TAG = re.compile(r'//\s*NAME\s+\d\s*:')
+NAME_TAG = re.compile(r'//\s*NAME\s+\d\b')      # either form of the tag
 
 
 def load_rows(verdicts=('keep',)):
